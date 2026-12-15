@@ -414,3 +414,66 @@ fn cm19_boundary_pairs() {
         );
     }
 }
+
+#[test]
+fn cm19_joint_boundary() {
+    use std::collections::{BTreeMap, BTreeSet};
+    // Multiply on the right, starting with the last letter.
+    let matrix = |word: &str, modulus: i64| {
+        word.bytes()
+            .rev()
+            .fold([1i64, 0, 0, 1], |[a, b, c, d], bit| {
+                match bit {
+                    b'0' => [a, 3 * b - a, c, 3 * d - c],
+                    b'1' => [3 * a + 5 * b, b, 3 * c + 5 * d, d],
+                    _ => unreachable!(),
+                }
+                .map(|x| x.rem_euclid(modulus))
+            })
+    };
+    for m in 1..=8u32 {
+        let power = 3i64.pow(m);
+        let modulus = 11 * power;
+        let k = m.saturating_sub(2);
+        let n = (k + 5 + m) as usize;
+        let mut seen = BTreeMap::new();
+        let mut pairs = BTreeSet::new();
+        let mut split = 0;
+        for i in 0..1u32 << n {
+            let word = format!("{i:0n$b}");
+            let mat = matrix(&word, modulus);
+            for r in [power, 11] {
+                let [a, c] = apply_word(&word, 1, 0, r);
+                let [b, d] = apply_word(&word, 0, 1, r);
+                assert_eq!(mat.map(|x| x % r), [a, b, c, d]);
+            }
+            if let Some(j) = seen.insert(mat, i) {
+                let other = format!("{j:0n$b}");
+                assert_eq!(i % 2, j % 2);
+                assert_ne!(
+                    matrix(&word[..n - 1], modulus),
+                    matrix(&other[..n - 1], modulus)
+                );
+                assert_ne!(matrix(&word, 3 * modulus), matrix(&other, 3 * modulus));
+                let separates = matrix(&word, 121) != matrix(&other, 121);
+                split += usize::from(separates);
+                pairs.insert((j, i, separates));
+            }
+        }
+        let mut expected = BTreeSet::new();
+        for p in 0..1u32 << k {
+            let dual = (0..k).fold(0, |a, i| 2 * a + 1 - ((p >> i) & 1));
+            for h in 0..1u32 << m.min(2) {
+                let insert = |block: u32| (((p << 5) | block) << m) | (dual << 2) | h;
+                expected.insert((insert(0), insert(31), false));
+                expected.insert((insert(10), insert(21), true));
+            }
+        }
+        assert_eq!(pairs, expected);
+        assert_eq!(split, 1 << m);
+        println!(
+            "{}",
+            json!({"m":m,"length":n,"actions":seen.len(),"pairs":pairs.len(),"split_at_121":split})
+        );
+    }
+}
