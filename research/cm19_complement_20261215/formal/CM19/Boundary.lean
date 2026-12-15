@@ -803,4 +803,24 @@ theorem jointScalarLaw (e x y n:R) :
 #print axioms unitIdempotent
 #print axioms orthogonalComponents
 #print axioms jointScalarLaw
+
+theorem pairPrimary :
+    let x : Int := 1973379585
+    (922*x^3+388*x^6-16341293)%1977296453=0 := by decide
+
+theorem pairOther :
+    let x : Int := 1973379585
+    (-1798*x^8-3757*x^9+16341292)%1977296453=0 := by decide
+
+theorem pairWeights :
+    2^10 < (1310:Nat) ∧ 1310 ≤ 2^11 ∧
+    2^12 < (5555:Nat) ∧ 5555 ≤ 2^13 := by decide
+
+theorem mixtureDifference (r k:Nat) :
+    821*r+820*k+25*k = 730*r+845*k+91*r := by omega
+
+#print axioms pairPrimary
+#print axioms pairOther
+#print axioms pairWeights
+#print axioms mixtureDifference
 end CM19

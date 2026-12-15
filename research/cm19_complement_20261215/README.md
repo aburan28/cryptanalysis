@@ -1113,3 +1113,16 @@ The least weight for e is 1310 at 922π³+388π⁶. For 1−e it is 5555 at −1
 A validated affine input lies in R exactly when both coordinates have zero coefficients in positions one through ten. Since it then belongs to D and projects to itself, it can be returned directly. The identity also returns immediately. [DK](dk/tests.stdout) at 03316e166 checked all orders and reconstructed both prefixed panels. After prefixing all four methods, the seventeen-shift graph never spends more extension multiplications than CX. On the original fixture the totals are 117,501 versus 117,776. On AE neither total changes. [pcc:unverified]
 
 The fixed prefix adds 242 infinity tests and 4,820 coefficient comparisons on the original fixture, or 363 and 7,260 on AE. In particular it adds work without a field saving on AE. Among nonrational inputs the seventeen-shift graph saves 177 multiplications for each rejection versus direct cached evaluation and spends 237 more per admission across all orders. Thus the threshold 59/138 holds on that subpopulation independently of its order mixture. [pcc:unverified]
+
+## DL. Two stronger split controls
+
+[DL](dl/tests.stdout) at d265cff3e compared both DJ witnesses with DF. Form conjugates in increasing order and retain the earlier one. Use a leading joint binary column, precomputing the pair sum only if a column uses both inputs. For the negative witness keep the unsigned sum to recover the first component by adding P and negate once to output the other. All methods verify recomposition. [pcc:unverified]
+
+| Both outputs including setup, fixture and check | Original | AE |
+|---|---:|---:|
+| Scalar | 519,208 | 855,582 |
+| Other component first | 343,083 | 585,687 |
+| Primary component first | 287,536 | 459,006 |
+| Rotated word | 184,904 | 306,210 |
+
+Both two-conjugate controls improve on the scalar and lose to the rotated word. DJ minimizes coefficient weight. It does not minimize joint binary cost or select the fastest implementation. These are extension multiplication counts on a mathematical fixture. [pcc:unverified]

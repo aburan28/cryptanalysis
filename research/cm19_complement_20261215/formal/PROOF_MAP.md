@@ -186,3 +186,5 @@ CX–CZ use sharedEleven for the trace identity, reuseComparison for substitutin
 DA–DD use treeSplit for regrouping leaves and treeExpansion for the projection formula. The closed integer propositions treeComplement and treeRational verify the two endpoint scalars by kernel computation without axioms. Audit 54 passed 223 declarations. The identification of the input classes, the excluded shorter schedules and the coordinate replay are independent of those propositions. [pcc:unverified]
 
 DF uses thirdRotation, unitIdempotent and orthogonalComponents for identities in the endomorphism ring or the primary residue ring as appropriate. jointScalarLaw expresses the two-component criterion in cyclic coordinates. Audit 55 passed 227 declarations. Identification of the cyclic components, scheduling and cost comparisons remain separate. [pcc:unverified]
+
+DI–DL use mixtureDifference for the cost identity at orders eleven and 253, pairPrimary and pairOther for the closed scalar congruences, and pairWeights for the power-of-two comparisons. Audit 56 passed 231 declarations. The affine branch argument, centered search and point checks are external. [pcc:unverified]
