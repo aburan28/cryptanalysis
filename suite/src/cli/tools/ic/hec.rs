@@ -195,6 +195,10 @@ struct IcArgs {
     /// (the hyperelliptic involution, or y -> zeta*y on the plane quartics).
     #[arg(long)]
     no_fold: bool,
+    /// With an applicable line-relation fold, collect twice representative-columns + extra
+    /// relations instead of unfolded-factor-base + extra. Off by default.
+    #[arg(long)]
+    fold_relations: bool,
     /// Baby-step giant-step threshold inside Pohlig-Hellman, in bits.
     #[arg(long = "bsgs-below-bits", default_value_t = PH_BSGS_BITS, value_parser = clap::value_parser!(u32).range(3..=40))]
     bsgs_below_bits: u32,
@@ -241,8 +245,9 @@ struct IcArgs {
     /// by Euler's criterion and one square root instead of the generic extension-polynomial
     /// root finder: the same places in the same order with the same random draws, so the
     /// relations, the logarithm and the counted group operations are identical; only the
-    /// factor-base field operations and time change. y^2 = f(x) over a prime field of odd
-    /// characteristic; a no-op elsewhere. Off by default.
+    /// factor-base field operations and time change. y^2 = f(x) over a field of odd
+    /// characteristic whose size fits a machine word (a prime field F_p or an odd
+    /// extension field F_{p^k}, e.g. F_{p^2}); a no-op elsewhere. Off by default.
     #[arg(long)]
     fast_places: bool,
     /// Test whether a reduced divisor's Mumford u(x) is 1-smooth with a
@@ -509,6 +514,7 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
             })
             .transpose()?,
         fold: !ic.no_fold,
+        fold_relations: ic.fold_relations,
         ph_bsgs_bits: ic.bsgs_below_bits,
         wiedemann: ic.wiedemann,
         weight_cap: ic.weight_cap,
