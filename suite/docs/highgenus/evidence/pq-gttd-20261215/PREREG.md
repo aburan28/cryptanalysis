@@ -307,3 +307,54 @@ need not beat `base` on a ladder this small, and may be worse at the smallest si
 disclosure; the `class_size` rho-denominator check; counted units primary and wall secondary behind the A/A floor; the ladder
 `{2003, 8009, 20011, 40009}`; the seed manifest; the decision rules and stop/kill conditions. All arms of a cell still share one instance.
 `[pcc:unverified]`
+
+### Amendment 3 (2026-12-15, before any pilot or measured cell; adds an arm, removes nothing)
+
+**What prompted it.** `ca-ic hec inspect --model plane-quartic` reports a `reduced_factor_base` block that documents this study's method by
+name and gives the engine's own sizing for it:
+
+> `{"fb_limit": 159.0, "large_primes": 2, "note": "Gaudry-Thome-Theriault-Diem double large primes: a base of about p^(1-1/g) degree-1 places,
+> the other degree-1 places as large primes (run with --bound 1 --fb-limit N --large-primes 2)"}`
+
+at `P = 2003`. This is further confirmation of Amendment 2 -- the engine not only has the capability, it names the method and prints the recipe.
+It also exposes a defect in what this pre-registration froze, which is recorded here rather than left to be noticed after the outcome.
+
+**The defect in the frozen `ALPHA`.** `ALPHA` was frozen at 0.5 and described as "a design constant of the method". It is not: in the
+Gaudry-Theriault-Thome-Diem construction the reduced base is `~ q^(1-1/g)` places out of the `~ q` rational points, so the base fraction
+**shrinks with `q`** (`alpha ~ q^(-1/g)`, here `q^(-1/3)`; at `P = 2003` the engine's own figure is `159 / 2004 = 0.079`, not 0.5). A
+**constant** `alpha` keeps the base at `Theta(q)` and the linear algebra at `Theta~(q^2)`, so the `q^(4/3)` behaviour this study exists to test
+**cannot appear at any ladder size under `ALPHA = 0.5`**, however the measurement comes out. The frozen arm therefore measures a different
+thing from the stated hypothesis. `[pcc:unverified]`
+
+**What changes.** Nothing frozen is removed or re-chosen. `ALPHA` stays at 0.5 and the `dlp` and `dlp1` arms stay exactly as frozen, so every
+pre-registered prediction and decision rule still has its arm. One arm is **added**:
+
+| arm | flags | role |
+|---|---|---|
+| **dlpg** | `--fb-limit round(P^(1-1/g)) --large-primes 2` | the method at its **own** asymptotic sizing (`g = 3`, so `round(P^(2/3))`) |
+
+`N` for this arm is a closed form in `P` and `g` alone -- `round(P^(2/3))`, which is 159, 400, 737 and 1170 at `P` = 2003, 8009, 20011 and
+40009. It is not read from any run, any pilot or any outcome, so this is not outcome-based tuning; it is the sizing the method and this engine
+both prescribe. `--bound 1` from the engine's note is already in force on this path: `plan_places_by_degree` and the runs' `factor_base.by_degree`
+are `[0, <count>]`, i.e. degree-1 places only.
+
+**Feasibility checked before amending, on a pilot seed, not assumed.** At `P = 2003`, seed `2170582160`, `--fb-limit 159 --large-primes 2`
+gives `factor_base.size = 159` of `2004` (`limit = 159`), `large_primes.accepted_by_count = [4, 173, 1670]`, `large_primes.columns = 1574`, and
+recovers `2382784` at the same `group.n` as `base`, `verified = true`. So the arm runs, closes and satisfies E0. `[pcc:unverified]`
+
+**A mechanism this makes visible, stated before the grid.** With a base of 159 the run still presents `columns_in = 1733`, because the 1574
+large-prime columns are added back: shrinking the base does not by itself shrink the matrix unless the elimination removes the large-prime
+columns faster than they are created. **H2 is therefore extended** to report, per size and arm, `factor_base.size + large_primes.columns`
+against `linear_algebra.stats.columns_in`, so the report shows whether the reduced base actually reduced the linear algebra or merely moved
+columns from the base into the large-prime block. No prediction is attached to it here beyond P4, which already says the two effects trade off.
+`[pcc:unverified]`
+
+**Predictions for the added arm, written before its measured data.** **P7.** `dlpg` enters the regime more strongly than `dlp` (a far smaller
+base, a much larger share of two-large-prime relations). **P8.** On this ladder `dlpg` is nonetheless **worse** than `base` in `total` at the
+smallest sizes, because the asymptotic gain needs `q` far above 40009 while the large-prime elimination cost is paid immediately; as with P5, a
+null or a loss is a real outcome and no `alpha` is re-chosen to rescue it. **P9.** If any arm does beat `base` robustly it is more likely
+`dlpg` than `dlp`, because `dlp` cannot reach the asymptotic regime by construction (above). `[pcc:unverified]`
+
+**Unchanged:** `ALPHA = 0.5` for `dlp`/`dlp1`; gates G0 (vacuous, per Amendment 2) and E0; Amendment 1's `nb` pinning and its residual-spread
+disclosure; the `class_size` rho-denominator check; the ladder, seed manifest, metrics, decision rules and stop/kill conditions; counted units
+primary, wall secondary behind the A/A floor. `[pcc:unverified]`
