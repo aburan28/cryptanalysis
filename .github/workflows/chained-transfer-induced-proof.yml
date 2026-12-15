@@ -172,6 +172,9 @@ jobs:
             suite/research/multiset_thirty_eight_20261214/ThirtyEight.lean
             suite/research/multiset_thirty_eight_20261214/lakefile.toml
             suite/research/multiset_thirty_eight_20261214/lean-toolchain
+            suite/research/multiset_one_miss_20261214/OneMiss.lean
+            suite/research/multiset_one_miss_20261214/lakefile.toml
+            suite/research/multiset_one_miss_20261214/lean-toolchain
             suite/research/multiset_omissions_20261214/Omissions.lean
             suite/research/multiset_omissions_20261214/lakefile.toml
             suite/research/multiset_omissions_20261214/lean-toolchain
