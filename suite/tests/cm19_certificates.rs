@@ -309,3 +309,6 @@ mod divisor_a;
 mod elliptic_a;
 #[path = "cm19/mixed.rs"]
 mod mixed;
+
+#[path = "cm19/lines.rs"]
+mod lines;
