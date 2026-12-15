@@ -327,4 +327,21 @@ theorem exchangeShear (x:R) (v:R × R) :
 #print axioms returnColumn
 #print axioms exchangeLetter
 #print axioms exchangeShear
+
+theorem tailChoice (a c b d x y t:R) (cross:(a*d-b*c)*t=1)
+    (nz:x≠0 ∨ y≠0) : a*y-c*x≠0 ∨ b*y-d*x≠0 := by
+  apply Classical.byContradiction
+  intro fail
+  have h:a*y-c*x=0 := by grind
+  have k:b*y-d*x=0 := by grind
+  have hx:(a*d-b*c)*x=0 := by grind
+  have hy:(a*d-b*c)*y=0 := by grind
+  have zero (z:R) (e:(a*d-b*c)*z=0) : z=0 := by
+    calc
+      z=((a*d-b*c)*t)*z := by rw [cross]; grind
+      _=t*((a*d-b*c)*z) := by grind
+      _=0 := by rw [e]; grind
+  exact nz.elim (fun n => n (zero x hx)) (fun n => n (zero y hy))
+
+#print axioms tailChoice
 end CM19
