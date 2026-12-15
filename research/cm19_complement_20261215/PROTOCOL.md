@@ -409,3 +409,7 @@ Return to H and the stable domain D. Search signed linear combinations of π⁰ 
 ## CO. Exact sparsity by cyclic coefficients
 
 Use 2U−11T with ascending coefficients (1,5,5,3,1,−1,−3,−5,−7,−9,−11) as a seed in the cyclic order. Vary all eleven integral carries against the relation 7+3π+π²=0 with cyclic subscripts. Bound the absolute maximum carry by (weight+11)/3. Search budgets up from twelve through at most 30 using partial absolute sums. Enumerate the full minimum layer and check it by order divisibility and transport to the ten other lifts. Count minimizers, support sizes and maximum coefficients. Preserve the lower bound if no solution occurs. Same limits as AC. [pcc:unverified]
+
+## CP. Can five group additions suffice?
+
+Allow free copies, negations and arbitrary powers of π on H. By CO any five-addition solution must have dependency depth five. Enumerate normalized chains of five steps, each adding the latest result to a shifted signed previous value, including itself. Track the induced scalar on K via U and on R via coefficient sum modulo eleven. Require zero on K and ±1 on R. Check all surviving normalized words on H modulo π¹¹−1 and record counts and representatives. Include the known weight-seventeen expression as a positive residue control. Same limits as AC. [pcc:unverified]
