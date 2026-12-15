@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261215T0157Z-prime-table-ic-e2e-r1",
+  "latest_record": "20261215T1721Z-hec-fq2mul",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 95,
+    "measured": 96,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -2534,6 +2534,190 @@
         }
       ],
       "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.346,
+      "latest": 0.346,
+      "latest_derived": {},
+      "metric": "d2_relations_seconds_m1_over_m0_p197",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 0.346
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.363,
+      "latest": 0.363,
+      "latest_derived": {},
+      "metric": "d2_seconds_m1_over_m0_p101",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 0.363
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.38,
+      "latest": 0.38,
+      "latest_derived": {},
+      "metric": "d2_seconds_m1_over_m0_p163",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 0.38
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.398,
+      "latest": 0.398,
+      "latest_derived": {},
+      "metric": "d2_seconds_m1_over_m0_p197",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 0.398
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 108.17,
+      "latest": 108.17,
+      "latest_derived": {},
+      "metric": "d2_seconds_total_m0_p197",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 108.17
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 43.336,
+      "latest": 43.336,
+      "latest_derived": {},
+      "metric": "d2_seconds_total_m1_p197",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 43.336
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.18,
+      "latest": 0.18,
+      "latest_derived": {},
+      "metric": "fq2_mul_product_ratio_on_over_off_p101",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 0.18
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.935,
+      "latest": 0.935,
+      "latest_derived": {},
+      "metric": "walk_seconds_m1_over_m0_p163",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 0.935
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
       "unit": "ratio"
     },
     {
