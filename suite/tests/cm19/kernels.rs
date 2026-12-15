@@ -280,14 +280,18 @@ fn completed_shell(norms: &[Vec<Order>], mixed: bool, level: i64) -> Vec<Vector>
 }
 #[test]
 fn cm19_higher_polarized() {
-    let norms = norm_buckets(1210 * 9);
+    shell_table(1210, false);
+}
+fn shell_table(limit: i64, separable: bool) -> Vec<[i64; 11]> {
+    let mut rows = Vec::new();
+    let norms = norm_buckets(limit * 9);
     let residue = |[a, b]: Order| (a + b).rem_euclid(11);
     let lift = |[a, b]: Order| (a + 23 * b).rem_euclid(121);
     for src in [false, true] {
         for dst in [false, true] {
             let mut first = [0; 11];
             let mut last = 0;
-            for h in (11..=1210).step_by(11) {
+            for h in (11..=limit).step_by(11) {
                 last = h;
                 let (l, r, cross) = if src {
                     (3 * h, 2 * h, [2 * h, h])
@@ -325,6 +329,9 @@ fn cm19_higher_polarized() {
                         let det = add(mul(a, d), mul([-1, 0], mul(b, c)));
                         assert_eq!(norm(det), h * h);
                         assert_eq!(lift(det), 44 * k % 121);
+                        if separable && det[0] % 7 == 0 {
+                            continue;
+                        }
                         first[k as usize] = h;
                         println!(
                             "{}",
@@ -341,8 +348,10 @@ fn cm19_higher_polarized() {
                 "{}",
                 serde_json::json!({"src":src,"dst":dst,"last":last,"first":&first[1..]})
             );
+            rows.push(first);
         }
     }
+    rows
 }
 
 fn determinant_shell(h: i64) -> Vec<Order> {
@@ -363,6 +372,12 @@ fn determinant_shell(h: i64) -> Vec<Order> {
 
 #[test]
 fn cm19_reconstructed_columns() {
+    reconstruct(false);
+}
+
+fn reconstruct(separable: bool) -> (Vec<[i64; 11]>, Option<[Order; 4]>) {
+    let mut rows = Vec::new();
+    let mut witness = None;
     let norms = norm_buckets(5500 * 6);
     let lift = |[a, b]: Order| (a + 23 * b).rem_euclid(121);
     for (src, dst, early) in [
@@ -381,7 +396,7 @@ fn cm19_reconstructed_columns() {
             let total = if dst { 2 * l } else { l };
             let dets: Vec<_> = determinant_shell(h)
                 .into_iter()
-                .filter(|&z| lift(z) != 0)
+                .filter(|&z| lift(z) != 0 && (!separable || z[0] % 7 != 0))
                 .collect();
             for i in 0..=total as usize {
                 for &a in &norms[i] {
@@ -424,6 +439,9 @@ fn cm19_reconstructed_columns() {
                             assert_eq!(inner(dst, [b, d], [b, d]), [r, 0]);
                             assert_eq!(add(mul(a, d), mul([-1, 0], mul(b, c))), det);
                             assert_eq!(norm(det), h * h);
+                            if src && dst && k == 1 {
+                                witness = Some([a, b, c, d]);
+                            }
                             first[k as usize] = h;
                             println!(
                                 "{}",
@@ -441,6 +459,10 @@ fn cm19_reconstructed_columns() {
             "{}",
             serde_json::json!({"src":src,"dst":dst,"first":&first[1..]})
         );
+        rows.push(first);
+        if separable {
+            continue;
+        }
         for k in 1..=10 {
             let expected = early[k.min(11 - k) - 1];
             if expected == 0 {
@@ -450,4 +472,25 @@ fn cm19_reconstructed_columns() {
             }
         }
     }
+    (rows, witness)
+}
+#[test]
+fn cm19_separable_polarized() {
+    let (rows, witness) = reconstruct(true);
+    let control = shell_table(2200, true);
+    for (a, b) in rows.iter().zip(&control) {
+        assert_eq!(a.map(|x| if x > 2200 { 0 } else { x }), *b);
+    }
+    let old = [[-5, -4], [0, 0], [1, 1], [-7, -4]];
+    let new = witness.unwrap();
+    for (h, [a, b, c, d], sep) in [(77, old, false), (rows[3][1], new, true)] {
+        let det = add(mul(a, d), mul([-1, 0], mul(b, c)));
+        assert_eq!(det[0] % 7 != 0, sep);
+        assert_eq!(inner(true, [a, c], [a, c]), [3 * h, 0]);
+        assert_eq!(inner(true, [a, c], [b, d]), [2 * h, h]);
+        assert_eq!(inner(true, [b, d], [b, d]), [2 * h, 0]);
+        assert_eq!([a, c].map(|[x, y]| (x + y).rem_euclid(11)), [2, 2]);
+        assert_eq!([b, d].map(|[x, y]| (x + 23 * y).rem_euclid(121)), [0, 22]);
+    }
+    super::eleven::polarized_costs([old, new]);
 }

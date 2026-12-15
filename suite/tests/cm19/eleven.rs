@@ -2352,6 +2352,7 @@ fn cm19_readout_lifts() {
 
 #[derive(Clone, Copy)]
 enum Readout {
+    Polarized([[i64; 2]; 4]),
     Joint,
     Integer,
     Trace,
@@ -2370,7 +2371,7 @@ fn paired_readout(
     } else {
         f.add(z, leading(f, b, q))
     };
-    if matches!(arm, Readout::Joint) {
+    if matches!(arm, Readout::Joint | Readout::Polarized(_)) {
         let apply = |p| apply_quotient(f, p, f.pi(p), coeff[0], coeff[1], true);
         let x = apply(w);
         if x.is_some_and(|(x, y)| x[1..] != [0; 10] || y[1..] != [0; 10]) {
@@ -2378,6 +2379,27 @@ fn paired_readout(
         }
         let neg = |q: Point| q.map(|(x, y)| (x, scale(-1, y)));
         let u = apply(q);
+        if let Readout::Polarized([a, b, c, d]) = arm {
+            let signed = |p, n: i64| {
+                if n == 0 {
+                    None
+                } else if n > 0 {
+                    leading(f, n, p)
+                } else {
+                    neg(leading(f, -n, p))
+                }
+            };
+            let pi = f.pi(u);
+            let eval = |[i, j]: [i64; 2], [k, l]: [i64; 2]| {
+                // x is rational. Use its Frobenius eigenvalue one.
+                let left = signed(x, i + j);
+                if k == 0 && l == 0 {
+                    return left;
+                }
+                f.add(left, f.add(signed(u, k), signed(pi, l)))
+            };
+            return Some([eval(a, b), eval(c, d)]);
+        }
         let diff = f.add(f.pi(u), neg(u));
         let y = f.add(diff, diff);
         let first = f.add(f.add(x, x), leading(f, 11, y));
@@ -2387,7 +2409,7 @@ fn paired_readout(
     let project = |p| short_admit(f, p, 0, Arm::Quotient, Some(coeff), true);
     let first = project(w)?;
     let second = match arm {
-        Readout::Joint => unreachable!(),
+        Readout::Joint | Readout::Polarized(_) => unreachable!(),
         Readout::Trace => {
             let shift = |p, n| (0..n).fold(p, |r, _| f.pi(r));
             let two = f.add(q, f.pi(q));
@@ -2418,6 +2440,14 @@ fn cm19_frobenius_readout() {
 }
 
 fn readout_panel(geometric: bool, joint: bool) {
+    readout_comparison(geometric, joint, &[]);
+}
+
+pub(super) fn polarized_costs(matrices: [[[i64; 2]; 4]; 2]) {
+    readout_comparison(false, false, &matrices);
+}
+
+fn readout_comparison(geometric: bool, joint: bool, matrices: &[[[i64; 2]; 4]]) {
     use std::collections::BTreeSet;
     take_cost();
     let f = Field { a: 1, b: 1 };
@@ -2506,6 +2536,12 @@ fn readout_panel(geometric: bool, joint: bool) {
         let mixed = joint.then(|| measure(Readout::Joint));
         let independent = measure(Readout::Integer);
         let shared = measure(Readout::Trace);
+        for &m in matrices {
+            let cost = measure(Readout::Polarized(m));
+            assert_eq!(cost, measure(Readout::Polarized(m)));
+            assert_eq!(cost[0], shared[0]);
+            println!("{}", json!({"row":index,"matrix":m,"accepted":cost[1]}));
+        }
         if let Some(cost) = mixed {
             assert_eq!(measure(Readout::Joint), cost);
             assert_eq!(cost[0], shared[0]);
