@@ -369,3 +369,7 @@ Enumerate pullback vectors of mixed lengths one through three, both by shell and
 ## CE. Minimum cover degrees for every rational direction
 
 For the twelve lines of the rational plane in the mixed coordinates, determine the first degree of a pullback and of a push separately. Require primitive columns, checked by ideal index. Record the first occurrence without that constraint too. Check all shells in increasing order through degree 30 or full coverage on both sides. Report minimum degrees, multiplicities up to sign and representatives. Compare with the split enumeration and test whether each minimum can be paired with a second primitive column of degree at most 30 giving a basis. No optimality claim beyond the search where coverage fails. Same limits as AC. [pcc:unverified]
+
+## CF. Prescribe both directions on the same cover
+
+Use the oriented primitive columns and the mixed adjoint row. Classify all 144 ordered pairs of rational pullback and push directions by their minimum common degree through 66. Check the reciprocal column obtained by rotating the adjoint row by ninety degrees. Verify its degree, integrality, double application, and induced symmetry of the minima. Test whether the twelve incidence pairs, where the row kills the column, occur precisely in degrees divisible by eleven among the representatives. Preserve any unreachable cases. Same limits as AC. [pcc:unverified]

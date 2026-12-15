@@ -849,3 +849,14 @@ Work over F7 with the fixed target E, identifying covers up to translation and t
 Reducing pullbacks and adjoint rows at π=1 modulo eleven gives six distinct directions on each side. With slope second entry divided by first, the pullbacks give ∞,1,0,2,10,3 and the pushes give 10,0,1,7,∞,5 respectively. These are actual rows, not the lines they annihilate. This calculation concerns the rational action on E[π−1], without any claim that different directions reduce scalar recovery cost. [pcc:unverified]
 
 Build the CB–CD report from reports with two passes of pdflatex on run-20261215T2119Z/covers.tex. The tables use CB, CC and CD. The [integrated target](combined-cd/tests.stdout) and [isolated lint](lint-cd/command) share a source revision.
+
+## CE. Every rational direction has a low-degree representative
+
+The [shell test](ce/tests.stdout) at 2324a1b9a compared all mixed and split columns through degree 30. The split disk has norm at most 60, so the CB square identity gives |b|≤3 and |a|≤13. Primitivity means the coordinates generate the unit ideal. The gcd of the two-row minors of their integer generators and π multiples computes its index. This detects exactly the columns extendible to an integral basis by Bézout. [pcc:unverified]
+
+| Slope | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | ∞ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pullback degree | 3 | 2 | 3 | 3 | 6 | 7 | 4 | 4 | 7 | 6 | 3 | 2 |
+| Push degree | 2 | 3 | 7 | 4 | 7 | 3 | 6 | 3 | 6 | 4 | 3 | 2 | 3 |
+
+The primitive restriction leaves every minimum unchanged. Indeed any common nonunit in this principal order costs a norm of at least four and the remaining nonzero column has degree at least two. All degree-four and degree-seven minima have two choices up to sign. The rest are unique. The pool contains 382 primitive columns up to sign, and every minimum admits a basis partner of degree at most eight by the recorded unit determinants. [pcc:unverified]
