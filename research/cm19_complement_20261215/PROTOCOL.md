@@ -313,3 +313,7 @@ The BO2 matrix has all entries divisible by three. Repeat the multiplier-eleven-
 ## BQ. Counting geometric maps instead of words
 
 Select the first outgoing cubic transition per source and kernel line. Enumerate primitive prefixes by never killing the previous image line. Pair each with every compatible multiplier-eleven final step into the mixed form. Check the predicted 4·3ⁿ⁻¹ prefixes at every positive depth through ten, with no repeated full matrices. Recover nonprimitive maps at depth n by adding multiples 3ʲ of the primitive maps at depths n−2j. Tabulate distinct geometric matrices per target and content, verify Gram and determinant constraints for each accepted matrix, compare the resulting primitive minima with BP and ensure the earlier BM witnesses occur. Same limits as AC. [pcc:unverified]
+
+## BR. Kernel coincidences in the shortest polarized families
+
+Classify the 260 BQ matrices by embedded kernel. Predict equality for opposite signs via the mixed reflection ((1,0),(−conjugate(w),−1)). Check that it is integral, isometric and gives a bijection on the two lists for each depth. Enumerate mixed isometries and test whether any nonidentity fixes the rational square. Independently test every same-depth pair via integrality of the second matrix times the polarized adjoint of the first divided by the multiplier. Verify predicted Smith factors after removing U using integer lattice index and the determinant. Preserve a failure if the proposed equivalence misses any pair. Same limits as AC. [pcc:unverified]

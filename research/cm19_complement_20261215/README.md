@@ -729,3 +729,17 @@ Build the BK–BO report from reports with two passes of pdflatex on run-2026121
 Call a matrix primitive at three when its reduction modulo three is nonzero. Every cubic step has rank one there. A nonzero product through the most recent cubic step has the same image line as that step. A new cubic step kills it precisely when that image equals its kernel, after which no continuation restores primitivity. The final multiplier-eleven matrix is invertible modulo three. Thus augmenting the BL states with the current image line suffices to keep exactly the primitive possibilities, and BM ensures completeness with the final position fixed. [pcc:unverified]
 
 The [BP replay](bp/tests.stdout) found a common factor of three exactly once in the earlier BM witnesses for ±1 and ±5. The other six were already primitive at three. All ten targets still admit primitive witnesses at their original minimum depths. In particular the earlier k=1 example is replaceable at depth nine by a matrix with rows (6−191π,418+187π) and (1265+376π,−378+191π). [pcc:unverified]
+
+## Counting the actual matrices
+
+Choose one outgoing cubic step per kernel line for each source form. A primitive map has rank one modulo three. Its kernel line forces the first choice, which right-divides it by BM. The quotient is still primitive since divisibility by three would survive multiplication. Repeating gives a unique path with a final multiplier-eleven step. Conversely there are four initial choices and exactly three continuing choices, since exactly one kills the current image. All compatible last steps preserve primitivity. For any nonprimitive map with common power 3ʲ, dividing removes exactly 2j from the cubic depth. [pcc:unverified]
+
+The [canonical enumeration](bq/tests.stdout) sorted all primitive products at each depth, with no duplicates. At depth ten it reached 78,732 prefixes and 2,937,088 primitive mixed-to-mixed matrices before imposing the target. Reintroducing scalar powers recovered every earlier BM witness. Counts below are per individual sign at the first depth, in fixed coordinates. [pcc:unverified]
+
+| k up to sign | Depth | Primitive | One factor of three | Two factors | Total |
+|---|---:|---:|---:|---:|---:|
+| 2 | 6 | 2 | 0 | 0 | 2 |
+| 5 | 7 | 4 | 2 | 0 | 6 |
+| 4 | 8 | 8 | 0 | 0 | 8 |
+| 1 | 9 | 16 | 2 | 0 | 18 |
+| 3 | 10 | 86 | 8 | 2 | 96 |
