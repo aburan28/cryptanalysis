@@ -357,3 +357,7 @@ Use the ten shortest BY words, fixed before timing, and the same four pairs and 
 ## CB. Recover the mixed polarization independently
 
 Avoid gamma, saved class tables and prior cross-pairing hypotheses. Check the original cubic H₃ and both quadratic maps as rational functions on the smooth sextic over F7. Compute pullbacks of dx/y and use the two quotient involutions to recover the differentials of h p₁* and h p₂*. Bound the sum of their degrees by the polarized splitting identity. Enumerate every order element allowed by that bound and retain all pairs compatible with the differentials and exact degree sum. If unique, deduce the mixed Gram matrix and universal inverse as homomorphisms. Identify external geometric facts used and any unresolved relation for K. Same limits as AC. [pcc:unverified]
+
+## CC. Identify the second row from the complementary cover
+
+Repeat the CB calculation for the complementary cubic using only its displayed numerator, denominator and ordinate. Record every differential-compatible pair. To distinguish them compute the first push on the p₁ fibre of (1,3), including the infinity subtraction. Confirm the resulting two columns after the quadratic splitting against 3r−conj(w)h. Prove equality of induced morphisms by cancellation on the splitting isogeny. Distinguish this from equality up to translation on the curve. Same limits as AC. [pcc:unverified]
