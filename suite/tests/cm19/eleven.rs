@@ -2142,7 +2142,7 @@ fn cm19_run_cost() {
             };
             let actual = run();
             let runs = take_cost();
-            for (&mut pair, &expected) in panel.iter().zip(&actual) {
+            for (mut pair, &expected) in panel.iter().copied().zip(&actual) {
                 pair[bit] = f.add(pair[bit], leading(f, k, pair[1 - bit]));
                 assert_eq!(pair, expected);
             }
