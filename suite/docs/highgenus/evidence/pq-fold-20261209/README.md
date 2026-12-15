@@ -33,12 +33,12 @@ Medians over the three frozen seeds. Picard ladder P ∈ {1009, 2011, 4021, 6007
 |---|---|
 | end-to-end path | verified at all 18 cells (fold and nofold recover the same logarithm; E0 holds) |
 | **E0 identity gate** | **PASS** at all 18 cells (fold/nofold agree on recovered log, `group.n`, `factor_base.size`, lines smooth, LA **rows**; the fold changes only columns, mulmods, group_ops, field_ops, timings) |
-| **fold column cut** | LA columns **÷3** (picard, 0.333 at every size) / **÷4** (quartic-y4, 0.25) — exact |
+| **fold column cut** | LA columns **≈÷3** (picard, ratio 0.333–0.335) and **exactly ÷4** (quartic-y4, 3/3 seeds). Not exactly ÷m on picard: `fold_cols × m ≠ nofold_cols` in **10 of 18** cells, per-seed ratio 0.3328–0.3347 (orbit sizes are uneven where a place is fixed by the automorphism) |
 | **fold LA-mulmods cut** | ratio falls **0.45 → 0.32 → 0.27 → 0.27 → 0.23** along the picard ladder (÷2.2 up to ÷4.3) |
 | **fold `total` cut** | ratio falls **1.00 → 0.96 → 0.81 → 0.63 → 0.43** — the fold buys more as p grows; **robust** (S_8, S_32) at p ≥ 2011 |
 | **mechanism (H4), confirmed** | LA share of `total` rises **0.018 → 0.088 → 0.327 → 0.518 → 0.758**; relation-collection share falls **0.983 → 0.242**; **crossover at p ≈ 6007** — this is why the fold's `total` cut grows with p |
 | **scaling (H3)** | fold `total` slope **0.74 [0.53, 0.79]** vs nofold **1.11 [0.90, 1.18]** — disjoint CIs: the fold lowers the `total` scaling exponent in p **over the measured range** (nb ~16–31; no extrapolation) |
-| distance to rho | **not comparable across cells** (see H2): each cell has its own `(p, nb)`; IC cost tracks p, rho tracks nb, and realized nb varies non-monotonically (17–31). **No beats-rho claim at any cell, including the three reading below 1** — those are instance artifacts |
+| distance to rho | **not comparable across cells, and carries no usable signal** (see H2): each cell has its own `(p, nb)`; IC cost tracks p, rho tracks nb; per-curve realized nb spans **16–33** non-monotonically, and the per-seed ratio spans over an order of magnitude *within* a single cell (0.24–8.21 at p=1009). The rho model used is also **weaker than the PREREG describes** (no negation map, ~1.41× favourable to IC). **No beats-rho claim at any cell, including the three reading below 1** |
 | A/A replay | every counted unit identical pass-1 ↔ pass-2 (24/24); seconds swing ±~20 % (container contention) |
 | framing | **ablation of a default-on feature** — the fold robustly reduces the counted units, growing with p; this is what the shipped default buys, not a new improvement over the baseline of record |
 
@@ -52,9 +52,12 @@ cells; 0 FAILED.** (Unlike the null study, E0 excludes `columns_in`, which the f
 
 **Statistical convention (needed to reproduce these digits).** Every ratio in this README and in `tables_as_frozen.md` is a **ratio of medians**
 (median over the three seeds of the numerator, divided by the median of the denominator), as the frozen summarizer computes it — *not* a median of
-per-seed ratios. The two differ slightly: e.g. the p=6007 `total` ratio is 0.626 as a ratio of medians and 0.620 as a median of ratios, and the p=8011
-folded rho distance is 11.5 vs 10.9. Every verdict below (the `/m` column cut, the crossover size, the slope ordering, E0, A/A determinism) is
-unchanged under either convention. `[pcc:unverified]`
+per-seed ratios. The two differ by up to ~6 %: the largest divergences are the LA-mulmods ratio at p=4021 (0.267 vs 0.284, 6.4 %) and p=2011 (0.316 vs
+0.334, 5.8 %) and the H4 LA share at p=4021 (0.327 vs 0.308, 5.9 %); also e.g. the p=6007 `total` ratio 0.626 vs 0.620 and the p=8011 folded rho
+distance 11.5 vs 10.9. Every verdict below (the column cut, the crossover size, the slope ordering, E0, A/A determinism) is unchanged under either
+convention. One presentational artifact of the convention: because numerator and denominator medians can come from different seeds, the H4 LA and
+relation shares need not sum to 1 (they sum to 1.042 at p=4021 and 0.989 at p=6007; per-seed they sum to exactly 1 by construction).
+`[pcc:unverified]`
 
 <!-- from tables_as_frozen.md; medians over 3 seeds -->
 
@@ -63,16 +66,20 @@ unchanged under either convention. `[pcc:unverified]`
 | picard:1009 | 3 | 17 | 0.335 | 0.451 | 1.00 | no (inert at tiny nb) | no reduction |
 | picard:2011 | 3 | 27 | 0.333 | 0.316 | 0.962 | yes | reduces (3/3 seeds) |
 | picard:4021 | 3 | 26 | 0.333 | 0.267 | 0.805 | yes | reduces (3/3 seeds) |
-| picard:6007 | 3 | 31 | 0.333 | 0.265 | 0.626 | yes | contention-limited* |
-| picard:8011 | 3 | 19 | 0.333 | 0.234 | 0.430 | yes | contention-limited* |
+| picard:6007 | 3 | 31 | 0.333 | 0.265 | 0.626 | yes | **False** (frozen rule) — fold *slower*: 3.497 s vs 3.486 s, faster in 1/3 seeds* |
+| picard:8011 | 3 | 19 | 0.333 | 0.234 | 0.430 | yes | **False** (frozen rule) — fold *slower*: 5.509 s vs 4.328 s, faster in 0/3 seeds* |
 | quartic-y4:1009 | 4 | 20 | 0.25 | 0.218 | 1.03 | no (inert/slightly worse at tiny nb) | no reduction |
 
 The fold **robustly reduces the counted units** (`total`, S_8, S_32) at every picard size p ≥ 2011, and the reduction **grows with p** (to ÷2.3 in
 `total` at p = 8011). At the smallest sizes (p=1009, quartic-y4 p=1009) it is inert-to-slightly-negative on `total` — the orbit bookkeeping is not
-repaid when the linear algebra is a tiny share of the cost. `*` At p = 6007/8011 the median `total` is clearly lower but the **end-to-end-seconds**
-leg of the frozen "reduces" verdict is not met in ≥2/3 seeds: the A/A replay shows ±~20 % wall swings from the seven sibling lever sessions sharing
-the container, so the seconds claim is contention-limited, not a null. Counted units are primary exactly for this reason. This is the **ablation
-effect** (what the default-on fold buys), not an improvement over the baseline of record. `[pcc:unverified]`
+repaid when the linear algebra is a tiny share of the cost.
+
+`*` **At p = 6007 and p = 8011 the frozen "reduces" verdict is `False`, and the median end-to-end seconds are actually *higher* for the folded arm**
+(3.497 s vs 3.486 s, and 5.509 s vs 4.328 s), with the fold faster in only 1/3 and 0/3 seeds. So at the two largest sizes the fold cuts the counted
+units substantially while **not** making the run faster in wall-clock terms here. Part of that is the ±~20 % A/A contention floor from the seven
+sibling lever sessions sharing the container, and part may be real orbit bookkeeping cost; **this measurement cannot separate the two**, so no
+wall-clock benefit is claimed at any size, and the frozen `False` stands. Counted units are primary exactly for this reason. This is the **ablation
+effect** (what the default-on fold buys in counted units), not an improvement over the baseline of record. `[pcc:unverified]`
 
 ## Where the cost is, and the LA-overtakes-relation-collection crossover (H4)
 
@@ -90,7 +97,7 @@ mulmods, ic_mul, shares, cols, rows, total) in [`tables_as_frozen.md`](tables_as
 ## Scaling (H3)
 
 OLS slope on `log(p)` over the picard ladder, seed bootstrap 95 % CI (B = 2000, master `0xad32900a3440df82`). **Reported over the measured range only
-(nb ~16–31, one instance family, one container); not extrapolated.** `[pcc:unverified]`
+(p = 1009–8011, per-curve realized nb 16–33, one instance family, one container); not extrapolated.** `[pcc:unverified]`
 
 | series | slope | 95 % bootstrap CI |
 |---|--:|---|
@@ -116,8 +123,24 @@ factor-base / matrix size), while matched rho tracks `nb` (the planted largest-p
 | 27 | picard:2011 | 0.346 | 0.454 | 0.777 | 0.606 |
 | 31 | picard:6007 | 0.163 | 0.225 | 0.409 | 0.383 |
 
+**The rho model actually used is weaker than this PREREG describes — quantified.** The PREREG's Arms section and `fold_ab.sh`'s header both describe
+`rhop` as the matched rho cost model "negation map". The runs do **not** apply it: all 18 predictions carry `automorphism: "none"` and
+`class_size: 1.0`, and `expected_group_ops` equals plain `sqrt(pi*N/2)` to full precision at every cell (p=1009: 232.107, the negation-map value
+would be 164.124). The denominator is therefore `sqrt(2) ≈ 1.41×` **larger** than the design states, so **every ratio in the table above is ~1.41×
+more favourable to the index calculus than the pre-registered comparison would have been**. Further, a rho exploiting both the negation map and the
+order-`m` automorphism — available in principle on these curves, though the engine's `--rho-automorphism` is hyperelliptic-only and unused here —
+would be `sqrt(2m) = 2.449×` cheaper on picard; applied to the sub-1 cells that would move p=4021 from 0.492 to ≈1.21 and p=2011 from 0.346 to ≈0.85.
+This weakness cuts **against** the index calculus's apparent standing, never for it, and it is one more reason nothing is concluded from this column.
+`[pcc:unverified]`
+
+**The per-seed spread inside a single cell exceeds the spread between cells.** The table's medians hide it. Per-seed realized nb and per-seed
+`fold total/rho`: p=1009 nb [16,17,27] ratio 0.236–8.21; p=2011 nb [25,27,33] ratio 0.039–0.640; p=4021 nb [19,26,29] ratio 0.253–6.49; p=6007
+nb [26,31,33] ratio 0.071–0.874; p=8011 nb [19,19,22] ratio 5.69–11.60. A single cell therefore ranges over more than an order of magnitude, and the
+"nb = 31 at p = 6007 → 0.163" style of statement below is a *median-cell label*, not a per-seed fact. `[pcc:unverified]`
+
 **No "the fold beats rho" claim is made at any cell, including the three that read below 1.** The realized nb is a property of each random curve's
-`#Jac` factorization, not something this study targets, and it varies non-monotonically with p (17, 27, 26, 31, 19). A cell whose planted subgroup
+`#Jac` factorization, not something this study targets. **Per-curve realized nb spans 16–33 across the 18 cells**; the figures 17, 27, 26, 31, 19
+quoted per size are per-cell *medians*, and they vary non-monotonically with p. A cell whose planted subgroup
 happened to come out small makes rho cheap and the index calculus look bad (nb=19 at p=8011 → 11.5); a cell that drew a near-full-size subgroup makes
 rho expensive and the index calculus look good (nb=31 at p=6007 → 0.163). **Any cell reading below 1 is an artifact of the instance drawn, not a
 result of the fold or of the index calculus.** Sorting by nb does not repair this either — nb=17 at p=1009 reads 4.66 while nb=19 at p=8011 reads
@@ -135,8 +158,10 @@ all 24 arm-cells; end-to-end seconds vary by ratio 0.87–1.41 (±~20 %), the co
 
 1. **E0 holds** at every cell: the fold changes only the column count and the accounting, never the recovered logarithm or the relation set.
 2. **The ablation (H1):** the default-on fold **robustly reduces the counted units** (`total`, S_8, S_32) at p ≥ 2011, and the reduction **grows with
-   p** (÷1.04 at p=2011 to ÷2.3 at p=8011), driven by the `/m` column cut; it is inert at the smallest sizes. This is **what the shipped fold buys**,
-   reported as a mechanism measurement — **not** an improvement over the baseline of record (the default is already folded). `[pcc:unverified]`
+   p** (÷1.04 at p=2011 to ÷2.3 at p=8011), driven by the ≈`/m` column cut; it is inert at the smallest sizes. **No wall-clock benefit is claimed at
+   any size** — at the two largest the frozen seconds verdict is `False` and the folded arm was in fact slower in median seconds. This is **what the
+   shipped fold buys in counted units**, reported as a mechanism measurement — **not** an improvement over the baseline of record (the default is
+   already folded). `[pcc:unverified]`
 3. **Mechanism (H4) confirmed:** the LA share of `total` overtakes the relation-collection share at p ≈ 6007, explaining the size-growing effect.
 4. **Scaling (H3):** over the measured range the fold lowers the `total` scaling exponent in p (0.74 [0.53,0.79] vs 1.11 [0.90,1.18], disjoint); no
    extrapolation beyond p = 8011. `[pcc:unverified]`
@@ -168,7 +193,25 @@ to rho. `[pcc:unverified]`
    published technique.
 5. The quartic-y4 p=1009 row is a single-point check that the `/m` column cut generalizes to m=4; it is outside the scaling fit and carries no
    ladder-slope verdict.
-6. An **independent fact-check** of these tables is recorded in the PR body (recompute from raw, no summarizer). `[pcc:unverified]`
+6. **Independent fact-check: done, and it changed this document.** A separate agent recomputed every published figure from the 96 raw JSONs with its
+   own loader (never importing `fold_summary.py`). Verdict: **all 8 checked items PASS** — E0 18/18, A/A 24/24 identical, the column cut, the H4
+   crossover, the H3 slopes, the nb non-monotonicity, the distance-to-rho behaviour and all three framing checks — and **every published digit in the
+   README and `tables_as_frozen.md` reproduces to its printed precision** under the stated ratio-of-medians convention, with no verdict flipping under
+   medians-of-ratios. It also raised six findings, **all of which have been folded into this document**: the over-rounded/"exact" column-cut claim
+   (now corrected — ≈÷3, not exact in 10/18 cells), the wrong realized-nb range (now 16–33), the rho model's missing negation map (now quantified at
+   ~1.41×, plus the `sqrt(2m)` figure), the softened seconds verdict (now shows the frozen `False` and that the folded arm was slower), the
+   unpublished within-cell nb/ratio spread (now published), and the share-sum artifact (now noted). The one thing it could not reproduce exactly is
+   the bootstrap CI digits, since it did not reimplement the frozen RNG; its own 2000-resample bootstrap gave [0.928, 1.169] and [0.541, 0.778]
+   against the published [0.902, 1.180] and [0.525, 0.785] — same point estimates, same disjointness. An earlier fact-check attempt was cut off by a
+   rate limit and its unreviewed output was **not** relied on. `[pcc:unverified]`
+7. **Verification provenance.** All 96 raw JSONs carry `binary_blake3 9d2045e2…0d614e` and `git_commit 5c3fbd1b03d3…` (the Amendment 1 commit),
+   independently confirmed. The author's own recomputation of the headline figures is recorded in the session but is **not** independent and is not
+   offered as the fact-check. `[pcc:unverified]`
+8. **One stale note in the sealed bench record.** `benchmarks/records/20261209T0145Z-pq-fold-line-ic.json` was closed before the fact-check, and its
+   `fold_column_ratio_picard` metric carries the note "fold cuts LA columns to 1/m **exactly** (m=3 picard), all sizes". Per finding D-1 that word is
+   wrong: the cut is not exact in 10 of 18 cells (per-seed 0.3328–0.3347). The recorded **value** (0.333) is unaffected to its stated precision. The
+   record is sealed and `benchrec` offers no amend path, so it is **not** hand-edited — the correction lives here and in PREREG Amendment 2 §3.
+   `[pcc:unverified]`
 
 ## Raw data
 

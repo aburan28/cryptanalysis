@@ -234,3 +234,24 @@ formulas and the ablation (fold-vs-nofold) definition are **unchanged** by the a
 
   The summarizer `fold_summary.py` presentation is updated to this frame (ablation wording; folded-arm absolute rho distance; H4 cost shares); no metric
   formula, gate, seed, ladder or the E0 field set changes. `[pcc:unverified]`
+
+- **Amendment 2 -- 2026-12-15 (post-measurement factual corrections; no rule, metric, gate, seed, ladder or raw datum changes).** The independent
+  fact-check found two statements in the frozen text above that do not match what was run or measured. The runner ran verbatim and the raw JSONs are
+  untouched; these corrections are recorded here rather than edited into the frozen body.
+  1. **The matched rho model does NOT apply the negation map, contrary to the Arms section** (and to `fold_ab.sh`'s header comment, which repeats the
+     same wording). The Arms section describes `rhop` as "matched rho cost model, negation-map; no walk". In every one of the 18 predictions the run
+     JSON reports `automorphism: "none"` and `class_size: 1.0`, and `rho.prediction.expected_group_ops` equals plain `sqrt(pi*N/2)` to full precision
+     (p=1009: 232.107; the negation-map value would be 164.124). The flag `--rho-predict-only` does not enable a negation-map class walk on this path.
+     **Consequence:** the matched-rho denominator is `sqrt(2) ~ 1.41x` larger than the design states, so every distance-to-rho ratio reported by this
+     study is ~1.41x **more favourable to the index calculus** than the pre-registered comparison. A rho also exploiting the order-`m` automorphism
+     would be `sqrt(2m) = 2.449x` cheaper on picard. This changes **no verdict**, because H2 is explicitly not a gate and the study draws no
+     fold-vs-rho conclusion; it is recorded, and quantified in the README, because it is the one place a reader could over-read the rho column. The
+     design is **not** changed to fix it (that would alter a frozen arm after the outcome); a negation-map/automorphism-aware matched rho is left to a
+     future pre-registration. `[pcc:unverified]`
+  2. **The realized-nb range stated in Amendment 1 section 5 ("nb ~16-27") is wrong.** The per-curve realized nb across the 18 measured cells is
+     **16 to 33** (min 16 at picard:1009; max 33 at picard:2011 and picard:6007). The figures 17, 27, 26, 31, 19 are per-cell *medians*, not the range
+     of realized nb. Scaling claims remain bounded to the measured range, now stated correctly as p = 1009-8011 with per-curve nb 16-33.
+     `[pcc:unverified]`
+  3. For the record, prediction **P2 (fold/nofold `columns_in` within `1/m +/- 0.05`) HOLDS at all 18 cells**, but the cut is **not exact** on picard:
+     `fold_cols * m != nofold_cols` in 10 of 18 cells (per-seed ratio 0.3328-0.3347); quartic-y4 is exactly `/4` in 3/3. The README's headline wording
+     ("0.333 at every size -- exact") was an overstatement and has been corrected there. `[pcc:unverified]`

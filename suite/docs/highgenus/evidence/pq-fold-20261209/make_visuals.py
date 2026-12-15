@@ -93,18 +93,21 @@ def build():
     lines = [
         ("Baseline of record", "the DEFAULT (folded) config; --no-fold is the ablation reference (fold is default-ON)"),
         ("E0 identity gate", f"PASS at all {e0pass} cells; the fold changes only columns + accounting, never the recovered log"),
-        ("Fold column cut", "x3 (picard) / x4 (quartic-y4), exact at every size"),
-        ("Fold total cut", "ratio 1.00 -> 0.43 along p=1009..8011; robust (S8,S32) at p>=2011; grows with p"),
+        ("Fold column cut", "~x3 (picard, 0.333-0.335; not exact in 10/18 cells) / exactly x4 (quartic-y4)"),
+        ("Fold total cut", "ratio 1.00 -> 0.43 along p=1009..8011; robust (S8,S32) at p>=2011; counted units only"),
+        ("Wall clock", "NO wall benefit claimed: frozen seconds verdict False at p=6007/8011 (fold slower in median)"),
         ("Mechanism (H4)", "LA share overtakes relation-collection share at p ~ 6007 -> drives the size-growing cut"),
         ("Scaling (H3)", f"fold total slope {ci(sc.get('boot_fold_total'))} vs nofold {ci(sc.get('boot_nofold_total'))} (disjoint; measured range only)"),
-        ("Distance to rho", "nb-confounded (random largest-prime subgroup 17..31); reported per cell, no clean fold-vs-rho claim"),
+        ("Distance to rho", "no signal: per-curve nb 16..33, per-seed ratio spans >10x within a cell; rho model lacks"),
+        ("", "the negation map (~1.41x favourable to IC). No beats-rho claim at any cell."),
         ("A/A replay", "counted units identical pass1<->pass2" if aa_ident else "see tables"),
         ("Verdict", "ablation: the default fold robustly shrinks the LA phase (to ~x2.3 of total at the top size); NOT a new improvement"),
     ]
     y = H - 114 * mm
     d.add(String(20 * mm, y + 6 * mm, "Measured verdicts (PREREG as amended; numbers from summary_as_frozen.json)", fontSize=9, fontName="Helvetica-Bold", fillColor=BLACK))
     for k, v in lines:
-        d.add(String(22 * mm, y, k + ":", fontSize=7.3, fontName="Helvetica-Bold", fillColor=BLACK))
+        if k:
+            d.add(String(22 * mm, y, k + ":", fontSize=7.3, fontName="Helvetica-Bold", fillColor=BLACK))
         d.add(String(62 * mm, y, v, fontSize=7.3, fillColor=BLACK))
         y -= 6.0 * mm
 
