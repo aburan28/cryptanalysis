@@ -370,4 +370,75 @@ theorem liftOnOffsets (b k x y:Int) :
 #print axioms rowExtension
 #print axioms liftSeparation
 #print axioms liftOnOffsets
+
+theorem exactDet (a b c d k:Int) :
+    ((1+11*a)*(11*k+121*d)-121*b*(1+11*c))%121 = (11*k)%121 := by
+  have h:(1+11*a)*(11*k+121*d)-121*b*(1+11*c) =
+      11*k+121*(a*k+d+11*a*d-b*(1+11*c)) := by grind
+  rw [h]
+  omega
+
+theorem determinantDisk (a b:Int) :
+    4*(a*a-3*a*b+7*b*b)=(2*a-3*b)*(2*a-3*b)+19*b*b := by grind
+
+theorem exactBasisBox (a b:Int) (row:(a+23*b)%121=11)
+    (lo:-5≤b) (hi:b≤5) (left:-22≤2*a-3*b) (right:2*a-3*b≤22)
+    (edge:b=5 → 2*a-3*b≤3) :
+    a=11 ∧ b=0 := by
+  have split : b = -5 ∨ b = -4 ∨ b = -3 ∨ b = -2 ∨ b = -1 ∨ b = 0 ∨
+      b = 1 ∨ b = 2 ∨ b = 3 ∨ b = 4 ∨ b = 5 := by omega
+  rcases split with h|h|h|h|h|h|h|h|h|h|h <;> subst b <;> omega
+
+#print axioms exactDet
+#print axioms determinantDisk
+#print axioms exactBasisBox
+
+theorem exactBasisDisk (a b:Int) (row:(a+23*b)%121=11)
+    (disk:a*a-3*a*b+7*b*b≤121) : a=11 ∧ b=0 := by
+  have norm := determinantDisk a b
+  let x := 2*a-3*b
+  have square (u:Int) : 0≤u*u := by
+    by_cases h:0≤u
+    · exact Int.mul_nonneg h h
+    · have v:0≤ -u := by omega
+      have w := Int.mul_nonneg v v
+      rw [Int.neg_mul_neg] at w
+      exact w
+  have xx := square x
+  have bb := square b
+  have bounds : x*x+19*(b*b)≤484 := by
+    have h:19*b*b=19*(b*b) := by grind
+    rw [h] at norm
+    change 4*_=x*x+19*(b*b) at norm
+    omega
+  apply exactBasisBox a b row
+  · by_cases h:b≤ -6
+    · have e := Int.mul_nonneg (show 0≤ -b-6 by omega) (show 0≤ -b+6 by omega)
+      have k:(-b-6)*(-b+6)=b*b-36 := by grind
+      omega
+    · omega
+  · by_cases h:6≤b
+    · have e := Int.mul_nonneg (show 0≤ b-6 by omega) (show 0≤ b+6 by omega)
+      have k:(b-6)*(b+6)=b*b-36 := by grind
+      omega
+    · omega
+  · by_cases h:x≤ -23
+    · have e := Int.mul_nonneg (show 0≤ -x-23 by omega) (show 0≤ -x+23 by omega)
+      have k:(-x-23)*(-x+23)=x*x-529 := by grind
+      omega
+    · omega
+  · by_cases h:23≤x
+    · have e := Int.mul_nonneg (show 0≤ x-23 by omega) (show 0≤ x+23 by omega)
+      have k:(x-23)*(x+23)=x*x-529 := by grind
+      omega
+    · omega
+  · intro h
+    have v:b*b=25 := by rw [h]; decide
+    by_cases u:4≤x
+    · have e := Int.mul_nonneg (show 0≤ x-4 by omega) (show 0≤ x+4 by omega)
+      have k:(x-4)*(x+4)=x*x-16 := by grind
+      omega
+    · omega
+
+#print axioms exactBasisDisk
 end CM19
