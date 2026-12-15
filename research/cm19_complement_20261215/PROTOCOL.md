@@ -349,3 +349,7 @@ Require exact equality with (ρW,ρW+kTQ) on H² for each nonzero k modulo eleve
 ## BZ. Independent lower bound and higher depths
 
 Rule out equality at the earlier BL minima by checking the complete BR set against both first-column digits. Independently try to construct witnesses for N at depths 11 through 20. Use cubic inverses via polarized adjoints and grow possible residual targets from the input side by right division. Compare to products built from the last step, with a split differing from BY where feasible. Recheck each integral witness and determine whether scalar padding by 3⁵, of cubic depth ten, proves the full depth criterion. Use the period of three modulo 121. Same limits as AC. [pcc:unverified]
+
+## CA. Cost of the first unrestricted words
+
+Use the ten shortest BY words, fixed before timing, and the same four pairs and offsets as BX. Replay all prefixes in coordinates against the primary table after both U applications. Compare literal execution with evaluation of the composed matrix, the reduced scalars 2 and 22k after U, and 2UW with kTQ by short trace. Charge setup, generation and verification separately. Repeat fresh calls to check counters. No rejection applies. Same limits as AC. [pcc:unverified]
