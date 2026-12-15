@@ -569,3 +569,11 @@ Search mixed-to-mixed cubic words for the exact residual C modulo π−1. Keep t
 ## EC. Least separable chain with two proper factors
 
 For each separable DX residual with composite h through 729, test the smaller factor at either end by exact division using its polarized adjoint. Enumerate that factor by transitions_at for every divisor from two through the square root. Confirm the complementary identity and the exact product. Record the first success for each intermediate form or the finite exclusion. Compressing either side of any internal cut to one map gives the same lower bound for longer paths through that form. Same limits as AC. [pcc:unverified]
+
+## ED. Independent exclusion and complete factorizations at 153
+
+Extend DY determinant reconstruction to 153. Enumerate separable composite residuals below and at that level. For each such level directly join every ordered pair of proper multiplier shells through both forms, testing the exact result against the independent reconstruction. Include 21 without the separability filter to check EA. Count signed paths and distinct products by factor order. Same limits as AC. [pcc:unverified]
+
+## EE. Matched evaluations of proper paths
+
+Replay the two EC representatives and the EB cubic chain on the same two trace panels as DZ. Compare literal residual steps after trace, their integral products after trace, and the common direct control with the same output and subtraction checks. Same limits as AC. [pcc:unverified]

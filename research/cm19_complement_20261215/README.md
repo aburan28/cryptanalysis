@@ -1237,3 +1237,19 @@ Instead of joining the two shells, take the first column (a,c) by the completion
 [DZ](dz/tests.stdout) at a44e7b492 covers all 121 trace pairs in each DV panel. The two-block minimum takes 118,596,062 and 120,177,562 base products literally or 116,431,363 and 120,058,871 with blocks composed. The full direct matrices for h=21 and 67 take respectively 68,414,341 and 77,798,496 on the first panel. Extracting both traces first lowers these to 10,624,143 and 19,056,893. Direct traces and addition repeat DV exactly at 8,195,893 and 8,267,701 including setup and verification. Every residual acts by C on rational pairs, so reducing its coefficients there recovers that same control. No evaluation advantage follows from the geometric minima. [pcc:unverified]
 
 Build the Direct polarized minima report from reports with two passes of pdflatex on run-20261215T2332Z/direct.tex. The [integrated target](combined-dz/tests.stdout) and [isolated lint](lint-dz/command) share a source revision.
+
+## EA. Factor order changes the intermediate surface
+
+[EA](ea/tests.stdout) at df3863ea4 found one eligible residual at 21 and one at 67. The only proper integral multiplier factors of 21 are three and seven. Applying three first gives eight signed pairs through the product and none through the mixed surface. Applying seven first gives four through the mixed surface and none through the product. Every pair gives the same integral matrix. Counts include changes of intermediate basis. The 21 map is inseparable and 67 is prime, excluding proper polarized factorizations of the separable minimum in these forms. These restrictions concern the residual after extracting T. [pcc:unverified]
+
+## EB. Five cubic transitions suffice
+
+[EB](eb/tests.stdout) at cfb270e44 found transition indices 16,4,16,1,36 in transitions_at(3). Their product has rows (21+12π,−16+6π) and (−48−6π,−27−16π), determinant −243 and multiplier 243. Reduction gives exactly C. It suffices to keep the current form and matrix modulo π−1 since every continuation acts by left multiplication there. [pcc:unverified]
+
+Independently, both Gram determinants are one, so each step determinant has norm nine. Three is inert since the order polynomial reduces to X²+1 modulo three. Dividing by three leaves a unit, necessarily ±1 by the norm form. To reach determinant −1 modulo eleven, the signed power of three must have positive exponent divisible by five, as the unsigned cycle is 3,9,5,4,1. The identity fails the prescribed residue. Thus length five is minimal. [pcc:unverified]
+
+## EC. Least separable residual chain
+
+For a cut with product M=LR let k be the smaller multiplier. When R is smaller the only possible L is M times the polarized adjoint of R divided by k. When L is smaller use its adjoint on the left. Integrality is tested entrywise in the order basis. The search includes equal multipliers once by choosing R. Compressing longer chains at any internal cut yields exactly this case since multipliers multiply and each side has multiplier greater than one. [pcc:unverified]
+
+[EC](ec/tests.stdout) at f3e3bbceb tested 184 divisions and found 153 through both forms. One product through the split form applies 51 then 3. One through the mixed form applies 3 then 51. The test checks both differential determinants and reconstructs M. EA excludes any proper chain at 67 and DX excludes smaller separable maps. The conclusion assumes all intermediate forms are among the two tested and the trace has already been extracted. [pcc:unverified]
