@@ -1833,3 +1833,112 @@ fn cm19_padded_synthesis() {
         json!({"cases":cases,"targets":targets.len(),"lengths":lengths,"pad_to":20*period,"sufficient":20*period+32})
     );
 }
+
+fn rotated(seed: &Runs, k: i64, bit: usize) -> Runs {
+    let mut path = vec![(bit, k)];
+    path.extend(seed.iter().map(|&(b, n)| (b ^ bit, n)));
+    path.last_mut().unwrap().1 -= k;
+    assert_eq!(word_length(&path), LARGE - 1);
+    path
+}
+
+fn period_cover() -> (Vec<Runs>, Vec<(usize, i64)>) {
+    let p = LARGE;
+    let l = p - 1;
+    let mut logs = vec![-1; p as usize];
+    let mut powers = Vec::new();
+    let mut a = 1;
+    for i in 0..l {
+        assert_eq!(logs[a as usize], -1);
+        logs[a as usize] = i;
+        powers.push(a);
+        a = a * 3 % p;
+    }
+    let inverse = |u: i64| powers[((l - logs[u as usize]) % l) as usize];
+    let [aa, bb] = successors(ID).map(|m| {
+        (1..=512)
+            .map(|i| (55 * i, power(m, 55 * i, p)))
+            .collect::<Vec<_>>()
+    });
+    let mut witnesses = vec![(usize::MAX, 0); p as usize];
+    let mut seeds = Vec::new();
+    let (mut tried, mut accepted, mut covered, mut rotations, mut sampled) = (0, 0, 0, 0i64, 0);
+    'search: for &(x, bx) in &bb {
+        for &(y, ay) in &aa {
+            let prefix = product(ay, bx, p);
+            for &(z, bz) in &bb {
+                if tried == 5_000_000 {
+                    break 'search;
+                }
+                tried += 1;
+                let [r, _, s, _] = product(bz, prefix, p);
+                if s == 0 {
+                    continue;
+                }
+                let scale = (5 * (2 * r + s - 2) * inverse(9 * s % p)).rem_euclid(p);
+                let w = logs[scale as usize];
+                if w % 55 != 0 {
+                    continue;
+                }
+                let rr = (r + (1 - scale) * s % p * ((p + 1) / 2)).rem_euclid(p);
+                if rr == 0 {
+                    continue;
+                }
+                let v = logs[inverse(rr) as usize];
+                let t = l - x - y - z - w - v;
+                if v % 55 != 0 || t <= 0 {
+                    continue;
+                }
+                let seed = vec![(1, x), (0, y), (1, z), (0, w), (1, v), (0, t)];
+                let mut coeff = evaluate_runs(&seed, p)[1];
+                assert_eq!(evaluate_runs(&seed, p), shear(0, coeff));
+                if coeff == 0 {
+                    continue;
+                }
+                accepted += 1;
+                let before = covered;
+                for k in 0..=t {
+                    if k % 997 == 0 || k == t {
+                        sampled += 1;
+                        for bit in 0..2 {
+                            let path = rotated(&seed, k, bit);
+                            for q in [11, 23, p] {
+                                let expected = if q == p {
+                                    shear(bit, if bit == 0 { coeff } else { -5 * coeff })
+                                } else {
+                                    ID
+                                };
+                                assert_eq!(evaluate_runs(&path, q), expected);
+                            }
+                        }
+                    }
+                    let entry = &mut witnesses[coeff as usize];
+                    if entry.0 == usize::MAX {
+                        *entry = (seeds.len(), k);
+                        covered += 1;
+                    }
+                    rotations += 1;
+                    coeff = coeff * 3 % p;
+                }
+                if before != covered {
+                    println!("{}", json!({"seed":seed,"covered":covered,"tried":tried}));
+                    seeds.push(seed);
+                }
+                if covered == l {
+                    break 'search;
+                }
+            }
+        }
+    }
+    println!(
+        "{}",
+        json!({"covered":covered,"tried":tried,"accepted":accepted,"useful":seeds.len(),"rotations":rotations,"sampled":sampled})
+    );
+    (seeds, witnesses)
+}
+
+#[test]
+fn cm19_single_period() {
+    let (_, witnesses) = period_cover();
+    assert!(witnesses[1..].iter().all(|v| v.0 != usize::MAX));
+}
