@@ -1317,3 +1317,102 @@ fn cm19_separate_blocks() {
         json!({"sufficient":bound,"witnesses":witnesses,"joint_slice":1320*12144,"union":1320*12144*55})
     );
 }
+
+fn slice(p: i64, depth: i64) -> Vec<Matrix> {
+    let det = power([3, 0, 0, 1], depth, p)[0];
+    let mut all = Vec::new();
+    for a in 0..p {
+        for b in 0..p {
+            for c in 0..p {
+                for d in 0..p {
+                    if (a * d - b * c).rem_euclid(p) == det {
+                        all.push([a, b, c, d]);
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(all.len() as i64, p * (p * p - 1));
+    all
+}
+
+fn transitions(p: i64, depth: i64, g: [Matrix; 2]) -> Vec<[usize; 4]> {
+    let prev = slice(p, depth - 1);
+    let next = slice(p, depth);
+    let edges: Vec<[usize; 4]> = prev
+        .into_iter()
+        .map(|m| {
+            std::array::from_fn(|k| {
+                let target = if k < 2 {
+                    product(g[k], m, p)
+                } else {
+                    product(m, g[k - 2], p)
+                };
+                next.binary_search(&target).unwrap()
+            })
+        })
+        .collect();
+    for k in 0..4 {
+        let mut seen = vec![false; edges.len()];
+        for row in &edges {
+            assert!(!std::mem::replace(&mut seen[row[k]], true));
+        }
+    }
+    edges
+}
+
+fn matrices_from_points(f: Field, t: Point, p: i64) -> [Matrix; 2] {
+    pair_steps(f, t, p as usize).map(|perm| {
+        let x = perm[p as usize] as i64;
+        let y = perm[1] as i64;
+        let m = [x / p, y / p, x % p, y % p];
+        for (i, &out) in perm.iter().enumerate() {
+            let [a, _, c, _] = product(m, [i as i64 / p, 0, i as i64 % p, 0], p);
+            assert_eq!((a * p + c) as usize, out);
+        }
+        m
+    })
+}
+
+#[test]
+fn cm19_joint_saturation() {
+    let f = Field { a: 1, b: 1 };
+    let [_, t] = complement_basis(f);
+    let left = matrices_from_points(f, Some((digits(1), digits(3))), 11);
+    let right = matrices_from_points(f, f.times(710491, t), 23);
+    let width = 12144;
+    let mut front = vec![0u8; 1320 * width];
+    let id = |p| slice(p, 0).binary_search(&ID).unwrap();
+    front[id(11) * width + id(23)] = 3;
+    let mut first_missing = None;
+    for depth in 1..=40 {
+        let x = transitions(11, depth, left);
+        let y = transitions(23, depth, right);
+        let mut next = vec![0u8; front.len()];
+        for (row, a) in front.chunks_exact(width).zip(x) {
+            let offsets = a.map(|i| i * width);
+            for (&reachable, b) in row.iter().zip(&y) {
+                if reachable == 0 {
+                    continue;
+                }
+                for k in 0..4 {
+                    next[offsets[k] + b[k]] |= if k < 2 { 1 } else { 2 };
+                }
+            }
+        }
+        assert!(next.iter().all(|&v| v == 0 || v == 3));
+        let count = next.iter().filter(|&&v| v == 3).count();
+        println!("{}", json!({"depth":depth,"size":count}));
+        if count == next.len() {
+            println!(
+                "{}",
+                json!({"first_full":depth,"missing_previous":first_missing,"generators":[left,right]})
+            );
+            return;
+        }
+        let j = next.iter().position(|&v| v == 0).unwrap();
+        first_missing = Some([slice(11, depth)[j / width], slice(23, depth)[j % width]]);
+        front = next;
+    }
+    panic!("no full slice through 40")
+}
