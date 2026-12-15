@@ -1183,3 +1183,78 @@ fn cm19_mixed_reflection() {
         serde_json::json!({"isometries":isometries.len(),"matrices":all.len(),"pairs":pairs,"same":same,"kernels":per_depth})
     );
 }
+
+fn common_index([a, b, c, d]: Block, [e, f, g, h]: Block) -> Z {
+    let mut cols = Vec::new();
+    for [x, y] in [[a, b], [c, d], [e, f], [g, h]] {
+        for v in [[1, 0], [0, 1]] {
+            let [u, w] = mul(x, v);
+            let [r, s] = mul(y, v);
+            cols.push([u, w, r, s].map(Z::from));
+        }
+    }
+    let mut index = Z::from(0);
+    for i in 0..5 {
+        for j in i + 1..6 {
+            for k in j + 1..7 {
+                for l in k + 1..8 {
+                    index = gcd(index, det4(&cols[i], &cols[j], &cols[k], &cols[l]));
+                }
+            }
+        }
+    }
+    index
+}
+fn canonical_path(mut matrix: Block, depth: u32, cubics: &[Transition]) -> Vec<usize> {
+    let mut src = true;
+    let mut path = Vec::new();
+    for _ in 0..depth {
+        let (i, &step) = cubics
+            .iter()
+            .enumerate()
+            .find(|(_, t)| t.src == src && zero_three(compose_order(matrix, adjoint(**t))))
+            .unwrap();
+        let quotient = compose_order(matrix, adjoint(step)).map(|x| x.map(|a| a / 3));
+        assert_eq!(compose_order(quotient, step.entries), matrix);
+        assert!(!zero_three(quotient));
+        path.push(i);
+        src = step.dst;
+        matrix = quotient;
+    }
+    let adj = adjoint(Transition {
+        src,
+        dst: true,
+        entries: matrix,
+    });
+    assert_eq!(compose_order(adj, matrix), ONE.map(|x| mul([11, 0], x)));
+    path
+}
+
+#[test]
+fn cm19_kernel_prefixes() {
+    let cubics = transitions_at(3);
+    let matrices = canonical_matrices();
+    for depth in 6..=10 {
+        let selected: Vec<_> = matrices
+            .iter()
+            .filter(|&&(n, k, m)| depth == n && k <= 5 && !zero_three(m))
+            .map(|&(_, _, m)| (m, canonical_path(m, depth, &cubics)))
+            .collect();
+        assert_eq!(selected.len(), [2, 4, 8, 16, 86][(depth - 6) as usize]);
+        let mut histogram = vec![0; depth as usize + 1];
+        for (i, (a, u)) in selected.iter().enumerate() {
+            assert_eq!(common_index(*a, ONE.map(|x| mul(x, [11, 0]))), Z::from(121));
+            for (b, v) in &selected[..i] {
+                let l = u.iter().zip(v).take_while(|(p, q)| p == q).count();
+                let index = common_index(*a, *b);
+                assert_eq!(index, Z::from(121) * Z::from(9).pow(l as u32));
+                histogram[l] += 1;
+            }
+        }
+        println!(
+            "{}",
+            serde_json::json!({"depth":depth,"primitive":selected.len(),"pairs_by_prefix":histogram})
+        );
+        assert_eq!(histogram[depth as usize], 0);
+    }
+}
