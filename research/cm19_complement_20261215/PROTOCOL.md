@@ -577,3 +577,7 @@ Extend DY determinant reconstruction to 153. Enumerate separable composite resid
 ## EE. Matched evaluations of proper paths
 
 Replay the two EC representatives and the EB cubic chain on the same two trace panels as DZ. Compare literal residual steps after trace, their integral products after trace, and the common direct control with the same output and subtraction checks. Same limits as AC. [pcc:unverified]
+
+## EF. Scalar translations and the centralizer
+
+Derive the minimal polynomial and adjoint of the 21 witness M. Characterize its integral centralizer in the order and which of those matrices are polarized with the exact residue. Compare the full predicted set through 729 with an independent filter of DX by commutation. Count separable and primitive integer translations separately, including negative shifts. Test the action of powers on the rational square and distinguish repeating a residual from repeating the trace. Same limits as AC. [pcc:unverified]

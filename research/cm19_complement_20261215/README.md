@@ -1253,3 +1253,11 @@ Independently, both Gram determinants are one, so each step determinant has norm
 For a cut with product M=LR let k be the smaller multiplier. When R is smaller the only possible L is M times the polarized adjoint of R divided by k. When L is smaller use its adjoint on the left. Integrality is tested entrywise in the order basis. The search includes equal multipliers once by choosing R. Compressing longer chains at any internal cut yields exactly this case since multipliers multiply and each side has multiplier greater than one. [pcc:unverified]
 
 [EC](ec/tests.stdout) at f3e3bbceb tested 184 divisions and found 153 through both forms. One product through the split form applies 51 then 3. One through the mixed form applies 3 then 51. The test checks both differential determinants and reconstructs M. EA excludes any proper chain at 67 and DX excludes smaller separable maps. The conclusion assumes all intermediate forms are among the two tested and the trace has already been extracted. [pcc:unverified]
+
+## ED. Reconstruct the separable minimum without division
+
+[ED](ed/tests.stdout) at a7f66ced0 extended DY to 56,464 matrices through 153. The only eligible separable composite level is 153 and the unique matrix there is M+11I for M the 21 witness. Direct joins recover EA and give 24 signed pairs at 153. Starting with 3 or 17 gives four each through the mixed form. Starting with 9 or 51 gives eight each through the split form. Every other cut count is zero. [pcc:unverified]
+
+## EE. Fewer steps can still cost more
+
+[EE](ee/tests.stdout) at ce466dabd replayed both EC chains after extracting traces. On the first panel the split route takes 18,528,433 base products and the mixed route 22,887,663. Their integral compositions coincide and cost 13,589,523 each. The five cubic steps take 18,970,723 literally and 23,175,733 composed. All six cost more than 8,195,893 for direct traces and addition. Every count increases by 71,808 on the translated panel, leaving both orderings unchanged. These are costs for specific representatives only. [pcc:unverified]
