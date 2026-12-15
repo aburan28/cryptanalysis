@@ -383,6 +383,7 @@ fn measure_panel(arm: Arm, fresh: bool) -> (u64, Cost, Cost, Cost, Cost) {
                 panel[j] += build[j];
             }
             let answer = match arm {
+                Arm::Seven | Arm::TraceSeven => seven_admit(f, input, arm == Arm::TraceSeven),
                 Arm::Project if fresh => {
                     let z = leading(f, k, input);
                     z.is_none_or(|(x, y)| x[1..] == [0; 10] && y[1..] == [0; 10])
@@ -427,6 +428,8 @@ enum Arm {
     Trace,
     Short,
     ShortQuotient,
+    Seven,
+    TraceSeven,
     Quotient,
 }
 
@@ -3335,5 +3338,97 @@ pub(super) fn measure_full_word(
     println!(
         "{}",
         json!({"k":k,"prefixes":steps.len()*4,"setup":setup,"generation":generation,"verification":checks,"totals":totals,"min_mul_including_ties":minima})
+    );
+}
+
+const SEVEN: [(usize, usize, i64); 7] = [
+    (0, 3, 1),
+    (1, 2, -1),
+    (1, 0, 1),
+    (0, 1, -1),
+    (3, 2, -1),
+    (4, 1, -1),
+    (5, 2, -1),
+];
+fn negate_point(p: Point) -> Point {
+    p.map(|(x, y)| (x, scale(-1, y)))
+}
+fn seven_steps(f: Field, p: Point) -> [Point; 8] {
+    let mut v = [None; 8];
+    v[0] = p;
+    for (i, (j, k, s)) in SEVEN.into_iter().enumerate() {
+        let t = (0..k).fold(v[j], |q, _| f.pi(q));
+        v[i + 1] = f.add(v[i], if s < 0 { negate_point(t) } else { t });
+    }
+    v
+}
+fn seven_admit(f: Field, p: Point, trace_first: bool) -> Option<Point> {
+    if trace_first {
+        let shift = |x, n| (0..n).fold(x, |q, _| f.pi(q));
+        let two = f.add(p, f.pi(p));
+        let four = f.add(two, shift(two, 2));
+        let five = f.add(p, f.pi(four));
+        let ten = f.add(five, shift(five, 5));
+        if f.add(p, f.pi(ten)).is_some() {
+            return None;
+        }
+    }
+    let z = negate_point(seven_steps(f, p)[7]);
+    z.is_none_or(|(x, y)| x[1..] == [0; 10] && y[1..] == [0; 10])
+        .then_some(z)
+}
+
+pub(super) fn replay_seven() {
+    let direct = measure_panel(Arm::Quotient, true);
+    let short = measure_panel(Arm::ShortQuotient, true);
+    let seven = measure_panel(Arm::Seven, true);
+    let guard = measure_panel(Arm::TraceSeven, true);
+    assert_eq!(direct.0, 474408);
+    assert_eq!(short.0, 241725);
+    for (arm, cost) in [
+        (Arm::Quotient, direct),
+        (Arm::ShortQuotient, short),
+        (Arm::Seven, seven),
+        (Arm::TraceSeven, guard),
+    ] {
+        assert_eq!(cost, measure_panel(arm, true));
+        assert_eq!((cost.1, cost.2), (direct.1, direct.2));
+    }
+    let mut coeff = vec![[1, 0]];
+    for (j, k, s) in SEVEN {
+        let [a, b] = *coeff.last().unwrap();
+        let [x, y] = (0..k).fold(coeff[j], |[x, y], _| [-7 * y, x - 3 * y]);
+        coeff.push([a + s * x, b + s * y]);
+    }
+    println!("{}", json!({"coeff":coeff}));
+    take_cost();
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let (table, t) = primary_table(f);
+    let offsets = [2, 3, 5].map(|n| f.times(n, t));
+    let setup = take_cost();
+    let mut checks = 0;
+    for z in offsets {
+        for (i, &base) in table[..121].iter().enumerate() {
+            let p = f.add(base, z);
+            let pi = f.pi(p);
+            let v = seven_steps(f, p);
+            let signed = |n: i64, q| {
+                if n < 0 {
+                    negate_point(f.times(-n, q))
+                } else {
+                    f.times(n, q)
+                }
+            };
+            for (&[a, b], &q) in coeff.iter().zip(&v).skip(1) {
+                assert_eq!(f.add(signed(a, p), signed(b, pi)), q);
+                checks += 1;
+            }
+            assert_eq!(negate_point(v[7]), table[56 * i % 121]);
+        }
+    }
+    println!(
+        "{}",
+        json!({"oracle_setup":setup,"prefix_checks":checks,"oracle":take_cost()})
     );
 }

@@ -3535,3 +3535,8 @@ fn seven_witnesses(limit: usize, cap: usize) -> Vec<(usize, usize, [ShiftStep; 7
 fn cm19_seven_shifts() {
     seven_witnesses(3_000_000, 32);
 }
+
+#[test]
+fn cm19_seven_points() {
+    super::eleven::replay_seven();
+}
