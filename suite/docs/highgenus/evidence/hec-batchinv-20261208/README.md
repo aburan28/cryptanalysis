@@ -50,7 +50,26 @@ flag `--batch-inv`, branch `claude/hec-batch-inv-20261208`. [pcc:unverified]
   sparsity from its parent**, so its "clean worktree" figures were sparse too.
   The pinning rule is therefore: quote a count only with its commit **and** a
   checkout confirmed complete — check `git config core.sparseCheckout` where the
-  measurement was taken, and remember a worktree inherits it.
+  measurement was taken, and remember a worktree inherits it. What must be materialised
+  is the **manifests**, not the raw data: for much of `main` the raw files are
+  not on disk and not tracked anywhere, and it is the `.artifacts.json` beside
+  them that satisfies the record, through the manifest branch of `stored_ok()`.
+  A cone omitting manifest directories therefore hides the satisfying evidence
+  rather than the data. The check that settles it for any tree is
+
+  ```sh
+  git config core.sparseCheckout                                   # expect unset/false
+  find . -name .artifacts.json -not -path './.git/*' | wc -l       # on disk
+  git ls-tree -r --name-only HEAD | grep -c '\.artifacts\.json$'   # in the tree
+  ```
+
+  with the last two agreeing. Run here in a worktree of `6d0e9f3a3`: not sparse,
+  **993 manifests on disk against 994 in the tree** (902 of them under
+  `experiments/`, the directory whose absence inflated the other session's
+  figure), and 144,508 of 144,571 tracked files present. So this container's
+  checkout is complete for this purpose and its 707 is a property of that
+  commit, not of the container — which the clean `exit 0` on current `main` from
+  the same container independently confirms.
 
   **One cause was wrongly attributed three times in this programme and is
   refuted in the source:** no credential or S3 state can affect this gate, because
