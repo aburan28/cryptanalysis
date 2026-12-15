@@ -783,3 +783,9 @@ The [BU replay](bu/tests.stdout) multiplied the axes and perpendicular vector by
 These action counts distinguish the chosen signs on three-power torsion only. They give an upper bound on the field degree required for the full action. Other components may distinguish maps sooner. Kernel separation is different because all non-three components of the kernels agree. [pcc:unverified]
 
 Build the BS–BU report from reports with two passes of pdflatex on run-20261215T2057Z/overlap.tex. Its table uses BT and BU. The [integrated target](combined-bu/tests.stdout) and [isolated lint](lint-bu/command) share a source revision.
+
+## BV. Whole curve groups separate actions earlier
+
+For z=πⁿ−1 the geometric kernel is precisely the finite group over the extension of degree n. Since z is separable, an endomorphism killing it factors through z by the quotient property. Conversely every multiple kills it. Thus the two coordinate axes test all four matrix differences independently, and x modulo z is encoded injectively by x·conj(z) modulo N(z), by cancellation. This requires the full endomorphism order O established above. [pcc:unverified]
+
+[Replay](bv/tests.stdout) at ea29b73be gives 1, 103, 127, 128 and 130 actions in degrees one to five with either choice of common factor. Quadratic coordinates on both axes reproduce every pair decision using all 55 points. The quadratic group already separates 8,358 pairs and the cubic group separates the remaining 27. Their combined tests suffice even though neither field alone suffices. Degrees six through twelve distinguish all except that restoring U leaves only 96 actions at eleven. Indeed the kernel of U lies in degree eleven and intersects other groups in this range only in rational points, on which U acts by a unit. These are tests on unrestricted inputs. [pcc:unverified]

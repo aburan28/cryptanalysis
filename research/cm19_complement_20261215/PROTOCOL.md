@@ -333,3 +333,7 @@ In the free module over O/(3ˢ) construct generators for each residual kernel at
 ## BV. First fields distinguishing complete actions
 
 For the same 130 sign representatives, compare both the residual matrix and the complete isogeny with common scalar U over every extension degree one through twelve. Two entries agree as maps on the whole finite curve group exactly if their difference is divisible by πⁿ−1 in O. Use conjugate multiplication and norm reduction for canonical classes. Check the first field distinguishing all maps and record the number of pairs first distinguished at each degree. Validate the quadratic case on the full set of elliptic curve points with both coordinate axes. Preserve any collisions and separate action equality from kernel equality. Same limits as AC. [pcc:unverified]
+
+## BW. Which degree-eleven differences are observable?
+
+For the BV sign representatives restore U and evaluate on H² and D × H using π=23 on the cyclic component of order 121. Classify action counts per k and jointly. Count equalities of pairs by the rank of the two difference rows modulo eleven after removing the common rational residue. Independently enumerate all 121 residue input pairs and check their coincidence counts. Determine the maximum number of different outputs attainable on one input and exhibit a smallest input set distinguishing all distinct actions on each domain. Use (W,Q) coordinates, no change to required outputs. Same limits as AC. [pcc:unverified]
