@@ -910,3 +910,9 @@ Represent each nonzero coefficient pair modulo eleven up to negation by the smal
 On reduced divisors all seven independent-row totals reproduce CH. For the two letters where the retained factors beat those rows, the shared program totals were 846,117 and 846,337, below the retained totals of 881,647 and 881,867. For the diameter word the shared control reached 822,397. All arms include split extraction and reconstruction. The apparent single-letter advantage vanishes against the shared control. This is a finite evaluation comparison only. [pcc:unverified]
 
 Build the CH–CJ report from reports with two passes of pdflatex on run-20261215T2131Z/sums.tex. Its table uses CH and CJ. The [integrated target](combined-cj/tests.stdout) and [isolated lint](lint-cj/command) share a source revision.
+
+## CK. Stronger scalar controls overturn universal savings
+
+Split extraction is fixed on each input. Each determinant-one action permutes the 121 split pairs, so the sum of reconstruction costs over all outputs is fixed too. The [identity pass](ck/tests.stdout) at a7c1013eb checks extraction and reconstruction at 743,427 multiplications in total. The same offset recovers all seven full shared-program totals in CJ from their corresponding split costs. [pcc:unverified]
+
+Skipping zero coefficients and using literal copies changes the shared programs' win, tie and loss counts to 1,290, 20 and 10 against independent rows. Caching scalar multiples, with either 4+1 or 3+2 for five chosen per input column but fixed across the point panel, gives 1,144, 88 and 88. The largest loss was 330 multiplications on rows (10,1),(10,0). Universal savings do not survive. On the CH diameter word the best cached scalar control used 883,717 including conversions, still above 822,397. The cached scalar control remains more expensive than the shared program for all seven CH cases. [pcc:unverified]
