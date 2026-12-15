@@ -122,3 +122,7 @@ Trace.lean proves the completed square identity and the lower bound four over al
 ## AH
 
 Trace.lean proves the exact determinant, reduction to a scalar matrix and normalized action on both inputs. Passing to the residue ring, factoring isogenies, identifying their degrees and the lower bound use the written proof. [pcc:unverified]
+
+## AI
+
+Boundary.lean proves commutation with a common factor for arbitrary lists, reflection of zero on elements killed by eleven and equivalent admission. The proof uses 4·3−11=1. Applying the ring calculation to Frobenius operators on points is a written step. Attempt 28 failed to infer cancellation. Attempt 29 passed. [pcc:unverified]

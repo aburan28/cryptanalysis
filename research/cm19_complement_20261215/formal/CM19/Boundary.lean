@@ -157,4 +157,54 @@ theorem residualInverse (w b:R) (norm:w*b=5) (x y:Bool) (p:R × R) :
 #print axioms originalPair
 #print axioms originalTail
 #print axioms residualInverse
+
+def history (w b:R) : List Bool → R × R → R × R
+  | [], p => p
+  | e::es, p => history w b es (project w b e p)
+
+theorem historyCommutes (w b z:R) (es:List Bool) (p:R × R) :
+    history w b es (pairScale z p) = pairScale z (history w b es p) := by
+  have step (e:Bool) (v:R × R) :
+      project w b e (pairScale z v) = pairScale z (project w b e v) := by
+    cases e <;> simp [pairScale,project] <;> grind
+  induction es generalizing p with
+  | nil => rfl
+  | cons e es ih => rw [history,step,ih,history]
+
+theorem historyReflectsZero (w b:R) (es:List Bool) (p:R × R)
+    (killed : pairScale 11 p = (0,0)) :
+    history w b es p = (0,0) ↔ p = (0,0) := by
+  induction es generalizing p with
+  | nil => exact Iff.rfl
+  | cons e es ih =>
+    have next : pairScale 11 (project w b e p) = (0,0) := by
+      cases e <;> simp [pairScale,project] at * <;> grind
+    rw [history, ih _ next]
+    have cancel (x:R) (hx:11*x=0) (ht:3*x=0) : x=0 := by
+      calc
+        x = 4*(3*x) - 11*x := by grind
+        _ = 0 := by rw [ht,hx]; grind
+    obtain ⟨x,y⟩ := p
+    simp only [pairScale,Prod.mk.injEq] at killed
+    cases e <;> simp [project]
+    · constructor
+      · intro h
+        have hy := cancel y killed.2 h.2
+        grind
+      · grind
+    · constructor
+      · intro h
+        have hx := cancel x killed.1 h.1
+        grind
+      · grind
+
+theorem historyAdmission (w b tr:R) (es:List Bool) (p:R × R)
+    (killed : pairScale 11 (pairScale tr p) = (0,0)) :
+    pairScale tr (history w b es p) = (0,0) ↔ pairScale tr p = (0,0) := by
+  rw [← historyCommutes]
+  exact historyReflectsZero w b es _ killed
+
+#print axioms historyCommutes
+#print axioms historyReflectsZero
+#print axioms historyAdmission
 end CM19

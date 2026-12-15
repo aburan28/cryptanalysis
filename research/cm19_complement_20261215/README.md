@@ -401,3 +401,18 @@ For attainment choose an integer s inverse to r modulo eleven and a minimum-norm
 The determinant is t because rs(2−rs)+(rs−1)²=1. Both off-diagonal entries vanish modulo δ, and the lower diagonal reduces to sr²=r. Thus the lower bound is sharp. At e=11 use r=2, s=6 and t=3+π. The multiplier is seven instead of sixteen for separate normalization. The corresponding map on rational pairs is exactly the same. [pcc:unverified]
 
 The [AH2 check](ah2/tests.stdout) covered all 121 rational pairs for each of ten residues. Changing the upper right entry by one broke exactly 110 outputs each time. In degree eleven all 484 ordered pairs of admitted AC inputs matched. Preparing the 22 quotient images and checking them took 42,797 extension multiplications in common. The literal mixed postfactor used 1,040,600 more, versus 52,800 more for two doublings. These counts use ordinary binary evaluation for each nonzero matrix coefficient, without common-subexpression optimization. On admitted inputs one can simply use the two doublings because both restrictions agree. This comparison gives no computational advantage. The [first build](ah/compile.stderr) lacked explicit integer types for the enumeration bounds. [pcc:unverified]
+
+## Moving the projection through a chain
+
+In degree eleven, pair admission means both traces vanish. The two step matrices have entries in the commutative Frobenius ring. Thus they commute with coordinatewise trace and 2U. On trace outputs both matrices are invertible since their determinant is three, a unit modulo eleven. Every history therefore preserves and reflects admission, and the two evaluation orders return identical projected pairs on the admitted domain. This says nothing about recovering an input from its projection. [pcc:unverified]
+
+The [AI comparison](ai2/tests.stdout) ran six histories on all 121 inputs per panel in each order. Each arm charged 51 extension multiplications for setup and 42,037 for fixture construction once. Here are the query counts for chronological 01010. For each slot, the shortcut returns rational inputs immediately and uses π=1 after projection. All group operations still run in the extension field. [pcc:unverified]
+
+| Translation | Project first | Project last | First with shortcut |
+|---|---:|---:|---:|
+| (O,O) | 413,470 | 413,470 | 124,720 |
+| (T,2T) | 438,550 | 458,150 | 429,200 |
+| (S+T,2T) | 298,529 | 452,199 | 298,529 |
+| (S+T,S+2T) | 292,578 | 446,248 | 292,578 |
+
+Projecting first used fewer multiplications on each of the twelve rejection cells. The ordinary ordering tied on the rational panel for this word. The two length-five alternating histories returned identical rational answers. The repeated first arm matched exactly. The [initial compile](ai/compile.stderr) needed an explicit pair type. [pcc:unverified]
