@@ -3314,3 +3314,129 @@ fn cm19_five_shifts() {
         serde_json::json!({"powers":powers,"counts":search.counts,"hits":search.hits})
     );
 }
+
+fn signed_orbits(lambda: i64) -> Vec<i32> {
+    let mut orbit = vec![0; K_ORDER as usize];
+    for a in 1..K_ORDER {
+        if orbit[a as usize] != 0 {
+            continue;
+        }
+        let mut x = a;
+        for _ in 0..11 {
+            assert_eq!(orbit[x as usize], 0);
+            assert_eq!(orbit[(K_ORDER - x) as usize], 0);
+            orbit[x as usize] = a as i32;
+            orbit[(K_ORDER - x) as usize] = -(a as i32);
+            x = x * lambda % K_ORDER;
+        }
+        assert_eq!(x, a);
+    }
+    for a in 1..K_ORDER {
+        assert_ne!(orbit[a as usize], 0);
+        assert_eq!(orbit[a as usize], orbit[(a * lambda % K_ORDER) as usize]);
+        assert_eq!(orbit[a as usize], -orbit[(K_ORDER - a) as usize]);
+    }
+    orbit
+}
+
+struct SixSearch {
+    orbit: Vec<i32>,
+    powers: [i64; 11],
+    stack: [[i64; 2]; 6],
+    labels: [i32; 6],
+    steps: [(usize, usize, usize, i64); 6],
+    counts: [u64; 6],
+    hits: [u64; 11],
+}
+
+impl SixSearch {
+    fn finish(&mut self) {
+        let [a, b] = self.stack[5];
+        let label = self.labels[5];
+        for j in 0..=5 {
+            if label.abs() != self.labels[j].abs() {
+                continue;
+            }
+            let [x, y] = self.stack[j];
+            for s in [1, -1] {
+                let total = (b + s * y).rem_euclid(11);
+                if !matches!(total, 1 | 10) {
+                    continue;
+                }
+                for k in 0..if j == 5 { 6 } else { 11 } {
+                    if (a + s * x * self.powers[k]) % K_ORDER != 0 {
+                        continue;
+                    }
+                    self.steps[5] = (5, j, k, s);
+                    let mut values = [[0; 11]; 7];
+                    values[0][0] = 1;
+                    for (i, &(l, r, t, sign)) in self.steps.iter().enumerate() {
+                        let mut v = values[r];
+                        v.rotate_right(t);
+                        values[i + 1] = std::array::from_fn(|u| values[l][u] + sign * v[u]);
+                    }
+                    let sign = if total == 1 { 1 } else { -1 };
+                    let digits = values[6].map(|v| v * sign);
+                    let lift = which_lift(digits);
+                    if self.hits[lift] == 0 {
+                        println!(
+                            "{}",
+                            serde_json::json!({"steps":self.steps,"sign":sign,"digits":digits,"lift":lift})
+                        );
+                    }
+                    self.hits[lift] += 1;
+                }
+            }
+        }
+    }
+    fn visit(&mut self, i: usize) {
+        self.counts[i] += 1;
+        if i == 5 {
+            self.finish();
+            return;
+        }
+        for l in (if i == 4 { 4 } else { 0 })..=i {
+            let [a, b] = self.stack[l];
+            for j in 0..=l {
+                let [x, y] = self.stack[j];
+                for k in 0..if l == j { 6 } else { 11 } {
+                    let p = x * self.powers[k] % K_ORDER;
+                    for s in [1, -1] {
+                        if l == j && k == 0 && s < 0 {
+                            continue;
+                        }
+                        let z = (a + s * p).rem_euclid(K_ORDER);
+                        self.stack[i + 1] = [z, (b + s * y).rem_euclid(11)];
+                        self.labels[i + 1] = self.orbit[z as usize];
+                        self.steps[i] = (l, j, k, s);
+                        self.visit(i + 1);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn cm19_six_shifts() {
+    let powers = shift_scalars();
+    let mut search = SixSearch {
+        orbit: signed_orbits(powers[1]),
+        powers,
+        stack: [[1, 1]; 6],
+        labels: [1; 6],
+        steps: [(0, 0, 0, 1); 6],
+        counts: [0; 6],
+        hits: [0; 11],
+    };
+    search.visit(0);
+    let mut expected = 1;
+    for (count, mul) in search.counts.into_iter().zip([1, 11, 44, 99, 176, 99]) {
+        expected *= mul;
+        assert_eq!(count, expected);
+    }
+    println!(
+        "{}",
+        serde_json::json!({"counts":search.counts,"hits":search.hits})
+    );
+}
