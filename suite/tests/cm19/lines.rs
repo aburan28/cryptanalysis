@@ -399,3 +399,113 @@ fn cm19_kernel_history() {
         );
     }
 }
+
+fn history_lift(word: &str) -> ([i64; 4], i64) {
+    let (mut a, mut b, mut c, mut d) = (1, 0, 0, 1);
+    let mut modulus = 1;
+    for bit in word.bytes() {
+        (a, b, c, d) = match bit {
+            b'0' => (a - c, b - d, 3 * c, 3 * d),
+            b'1' => (3 * a, 3 * b, 5 * a + c, d + 5 * b),
+            _ => unreachable!(),
+        };
+        modulus *= 3;
+    }
+    let (x, y) = if a % 3 != 0 { (a, b) } else { (c, d) };
+    let (g, inv, _) = bezout(x, modulus);
+    assert_eq!(g, 1);
+    ([a, b, c, d], (-y * inv).rem_euclid(modulus))
+}
+
+#[test]
+fn cm19_rational_closure() {
+    use std::collections::{btree_map::Entry, BTreeSet};
+    let data: Value = serde_json::from_str(include_str!(
+        "../../../research/cm19_complement_20261215/qualification/cli.stdout"
+    ))
+    .unwrap();
+    let rows = data["classes"].as_array().unwrap();
+    let mut step = [[0usize; 121]; 2];
+    let g = Some((1, 3));
+    let mut coords = [[0i64; 2]; 121];
+    // Only a finite group-law control over the public eleven-element fixture.
+    // This table does not enter the point evaluator.
+    let labels: BTreeMap<EP, i64> = (0..11).map(|i| (g.scale(i), i)).collect();
+    assert_eq!(labels.len(), 11);
+    for (id, row) in rows.iter().enumerate() {
+        for (index, (i, j)) in [(4, 7), (6, 5)].into_iter().enumerate() {
+            step[index][id] = rows
+                .iter()
+                .position(|v| v[0] == row[i] && v[1] == row[j])
+                .unwrap();
+        }
+        let entry = |i: usize| -> EP { serde_json::from_value(row[i].clone()).unwrap() };
+        coords[id] = [labels[&entry(0)], labels[&entry(1)]];
+    }
+    assert_eq!(coords.iter().collect::<BTreeSet<_>>().len(), 121);
+    let identity: [usize; 121] = std::array::from_fn(|i| i);
+    let mut front = BTreeMap::from([(identity, ([1i64, 0, 0, 1], String::new()))]);
+    let mut union = BTreeSet::from([identity]);
+    let mut counts = Vec::new();
+    let mut det = 1;
+    let mut full = None;
+    let mut seen = BTreeSet::new();
+    let mut example = None;
+    for n in 1..=100 {
+        det = det * 3 % 11;
+        let mut new = BTreeMap::new();
+        for (action, ([a, b, c, d], word)) in &front {
+            for (bit, perm) in step.iter().enumerate() {
+                let image = action.map(|i| perm[i]);
+                let m = if bit == 0 {
+                    [*a - 3 * c, *b - 3 * d, 3 * c, 3 * d]
+                } else {
+                    [3 * a, 3 * b, c - 2 * a, d - 2 * b]
+                }
+                .map(|x| x.rem_euclid(11));
+                let [i, j, k, l] = m;
+                assert_eq!((i * l - j * k).rem_euclid(11), det);
+                for (&point, &[x, y]) in image.iter().zip(coords.iter()) {
+                    assert_eq!(coords[point], [(i * x + j * y) % 11, (k * x + l * y) % 11]);
+                }
+                let path = format!("{word}{bit}");
+                match new.entry(image) {
+                    Entry::Vacant(slot) => {
+                        slot.insert((m, path));
+                    }
+                    Entry::Occupied(slot) => {
+                        let (prior, old): &([i64; 4], String) = slot.get();
+                        assert_eq!(m, *prior);
+                        if example.is_none() {
+                            assert_ne!(old, &path);
+                            let (left, s) = history_lift(old);
+                            let (right, t) = history_lift(&path);
+                            assert_ne!(left, right);
+                            example = Some(
+                                json!({"depth":n,"words":[old,path],"matrices":[left,right],"slopes":[s,t],"rational":m}),
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        union.extend(new.keys().copied());
+        counts.push([n, det as usize, new.len(), union.len()]);
+        if new.len() == 1320 {
+            full.get_or_insert(n);
+        }
+        if full.is_some_and(|level| n >= level + 4) {
+            break;
+        }
+        if !seen.insert(new.values().map(|(m, _)| *m).collect::<BTreeSet<_>>()) {
+            break;
+        }
+        front = new;
+    }
+    println!(
+        "{}",
+        json!({"depth_det_frontier_union":counts,"first_full":full,"collision":example})
+    );
+    assert_eq!(union.len(), 6600);
+    assert!(full.is_some());
+}
