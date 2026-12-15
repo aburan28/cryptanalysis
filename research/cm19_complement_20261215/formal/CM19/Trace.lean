@@ -79,4 +79,40 @@ theorem correctionResidue (s:R) (h:(11:R)=0) :
 
 #print axioms liftEleven
 #print axioms correctionResidue
+
+def trace11 (x:R) := 1+x+x^2+x^3+x^4+x^5+x^6+x^7+x^8+x^9+x^10
+
+theorem shortTrace (x:R) :
+    let two := 1+x
+    let four := two+x^2*two
+    let five := 1+x*four
+    let ten := five+x^5*five
+    1+x*ten = trace11 x := by
+  unfold trace11
+  dsimp
+  grind
+
+theorem quotientTrace (x:R) (h:x^2+3*x+7=0) :
+    (x-1)*(4535+388*x) = trace11 x := by
+  unfold trace11
+  grind
+
+theorem quotientNorm (x:R) (h:x^2+3*x+7=0) :
+    (4535+388*x)*(4535+388*(-3-x)) = 16341293 := by grind
+
+theorem quotientOnFixed (x p:R) (fixed:x*p=p) (torsion:11*p=0) :
+    2*((4535+388*x)*p)=p := by grind
+
+theorem quotientAdmit (x p:R) (h:x^2+3*x+7=0) :
+    x*((4535+388*x)*p)=(4535+388*x)*p ↔ trace11 x*p=0 := by
+  rw [← quotientTrace x h]
+  have cancel (y:R) : x*y=y ↔ (x-1)*y=0 := by clear h; constructor <;> intro h1 <;> grind
+  rw [Semiring.mul_assoc (x-1) (4535+388*x) p]
+  exact cancel _
+
+#print axioms shortTrace
+#print axioms quotientTrace
+#print axioms quotientNorm
+#print axioms quotientOnFixed
+#print axioms quotientAdmit
 end CM19

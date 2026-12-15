@@ -106,3 +106,7 @@ Trace.lean formalizes preservation of repeated addition and the obstruction from
 ## AA valuation step
 
 Trace.lean checks the exact binomial factorization for a single lift and the correction factor modulo eleven. Hensel lifting, point counts, cyclicity, the subgroup argument and the relative trace construction remain written. [pcc:unverified]
+
+## AC and AD
+
+Trace.lean proves the five-addition identity, the exact quotient and norm, the normalized action on fixed eleven-torsion and the equivalent acceptance conditions. Applying these ring facts to elliptic points and the primary decomposition remains written. Attempt 20 failed during direct normalization. Concatenating its ordered build.log.part files recovers the original log. Attempt 21 separates a cancellation lemma and passes. [pcc:unverified]
