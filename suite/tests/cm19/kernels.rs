@@ -3707,6 +3707,7 @@ fn trace_shift_cost(word: TraceWord, r: [usize; 6]) -> usize {
     uses.into_iter().sum()
 }
 struct TraceSchedules {
+    records: Vec<TraceWord>,
     powers: [i64; 11],
     word: TraceWord,
     stack: [[i64; 2]; 6],
@@ -3737,6 +3738,7 @@ impl TraceSchedules {
             );
         }
         self.accepted[span] += 1;
+        self.records.push(self.word);
         if span >= self.best.0 {
             return;
         }
@@ -3799,6 +3801,7 @@ fn cm19_trace_schedules() {
     assert_eq!(trace_digits(candidate), [1; 11]);
     assert_eq!(trace_shift_cost(candidate, [0; 6]), 10);
     let mut s = TraceSchedules {
+        records: Vec::new(),
         powers: shift_scalars(),
         word: candidate,
         stack: [[1, 1]; 6],
@@ -3811,5 +3814,93 @@ fn cm19_trace_schedules() {
     println!(
         "{}",
         serde_json::json!({"spans":s.accepted,"tested":s.tested,"best":s.best})
+    );
+}
+
+type ReducedMap = [i64; 2];
+fn canonical_stable([a, b]: ReducedMap, powers: &[i64; 11]) -> ReducedMap {
+    powers
+        .iter()
+        .flat_map(|p| [1, -1].map(|s| [(s * p * a).rem_euclid(K_ORDER), (s * b).rem_euclid(11)]))
+        .min()
+        .unwrap()
+}
+fn apply_stable(
+    [a, b]: ReducedMap,
+    [c, d]: ReducedMap,
+    k: usize,
+    s: i64,
+    powers: &[i64; 11],
+) -> ReducedMap {
+    [
+        (a + s * c * powers[k]).rem_euclid(K_ORDER),
+        (b + s * d).rem_euclid(11),
+    ]
+}
+
+fn trace_catalog() -> std::collections::BTreeMap<Vec<ReducedMap>, TraceWord> {
+    let mut search = TraceSchedules {
+        powers: shift_scalars(),
+        word: [(0, 0, 0, 0); 5],
+        stack: [[1, 1]; 6],
+        accepted: [0; 11],
+        best: (10, [(0, 0, 0, 0); 5], [0; 6]),
+        tested: 0,
+        records: Vec::new(),
+    };
+    search.visit(0);
+    assert_eq!(search.records.len(), 1530);
+    let mut catalog = std::collections::BTreeMap::new();
+    let mut self_count = 0;
+    let mut exceptional = 0;
+    for w in search.records {
+        self_count += usize::from(w[4].0 == w[4].1);
+        let mut values = [[1, 1]; 6];
+        for (i, (a, b, k, s)) in w.into_iter().enumerate() {
+            values[i + 1] = apply_stable(values[a], values[b], k, s, &search.powers);
+        }
+        assert_eq!(values[5], [0, 0]);
+        let mut key: Vec<_> = values[..5]
+            .iter()
+            .map(|&v| canonical_stable(v, &search.powers))
+            .collect();
+        exceptional += usize::from(!key[..4].contains(&key[4]));
+        key.sort_unstable();
+        key.dedup();
+        catalog.entry(key).or_insert(w);
+    }
+    println!(
+        "{}",
+        serde_json::json!({"self":self_count,"exceptional":exceptional})
+    );
+    catalog
+}
+
+#[test]
+fn cm19_admission_catalog() {
+    let powers = shift_scalars();
+    let catalog = trace_catalog();
+    let mut target = vec![[1, 1]];
+    for (j, k, s) in PROJECTION_WORD {
+        target.push(apply_stable(
+            *target.last().unwrap(),
+            target[j],
+            k,
+            s,
+            &powers,
+        ));
+    }
+    let labels: Vec<_> = target
+        .iter()
+        .map(|&v| canonical_stable(v, &powers))
+        .collect();
+    let mut hist = std::collections::BTreeMap::new();
+    for maps in catalog.keys() {
+        let shared = labels[1..].iter().filter(|v| maps.contains(v)).count();
+        *hist.entry((maps.len(), shared)).or_insert(0) += 1;
+    }
+    println!(
+        "{}",
+        serde_json::json!({"catalog":catalog.len(),"groups":hist.into_iter().collect::<Vec<_>>(),"projection":labels})
     );
 }
