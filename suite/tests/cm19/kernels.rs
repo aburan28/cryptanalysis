@@ -2446,3 +2446,121 @@ fn cm19_class_word_cost() {
         );
     }
 }
+
+type Program = Vec<(i64, i64)>;
+fn signed_code(a: i64, b: i64) -> i64 {
+    let p = a.rem_euclid(11) * 11 + b.rem_euclid(11);
+    let n = (-a).rem_euclid(11) * 11 + (-b).rem_euclid(11);
+    if p < n {
+        p
+    } else {
+        -n
+    }
+}
+fn unpack(x: i64) -> [i64; 2] {
+    [x / 11, x % 11]
+}
+fn bit(x: i64) -> u64 {
+    let [a, b] = unpack(x.abs());
+    assert!((a == 0 && (1..=5).contains(&b)) || (1..=5).contains(&a));
+    1 << if a == 0 { b - 1 } else { 5 + (a - 1) * 11 + b }
+}
+fn sum_code(x: i64, y: i64) -> i64 {
+    let [a, b] = unpack(x);
+    let [c, d] = unpack(y);
+    signed_code(a + c, b + d)
+}
+fn rows_mask([a, b, c, d]: Plane) -> u64 {
+    bit(signed_code(a, b)) | bit(signed_code(c, d))
+}
+
+fn shared_programs() -> std::collections::BTreeMap<Plane, Program> {
+    use std::collections::{BTreeMap, BTreeSet};
+    let mut goals = BTreeMap::<_, Vec<_>>::new();
+    for i in 0i64..14641 {
+        let m @ [a, b, c, d] = [i / 1331, i / 121 % 11, i / 11 % 11, i % 11];
+        if (a * d - b * c).rem_euclid(11) == 1 {
+            goals.entry(rows_mask(m)).or_default().push(m);
+        }
+    }
+    let mut output = BTreeMap::new();
+    let root = bit(11) | bit(1);
+    let mut level = vec![(root, vec![11, 1], Program::new())];
+    let mut visited = 1;
+    for depth in 0..=6 {
+        for (mask, values, path) in &level {
+            let added = *values.last().unwrap();
+            for &v in &values[..values.len() - 1] {
+                if let Some(group) = goals.remove(&(bit(v) | bit(added))) {
+                    let mut replay = root;
+                    for &(x, y) in path {
+                        assert_ne!(replay & bit(x), 0);
+                        assert_ne!(replay & bit(y), 0);
+                        let z = bit(sum_code(x, y));
+                        assert_eq!(replay & z, 0);
+                        replay |= z;
+                    }
+                    assert_eq!(replay, *mask);
+                    for m in group {
+                        assert_eq!(rows_mask(m) & replay, rows_mask(m));
+                        output.insert(m, path.clone());
+                    }
+                }
+            }
+        }
+        println!(
+            "{}",
+            serde_json::json!({"depth":depth,"states":level.len(),"visited":visited,"covered":output.len()})
+        );
+        if goals.is_empty() || depth == 6 {
+            break;
+        }
+        let mut seen = BTreeSet::new();
+        let mut next = Vec::new();
+        for (mask, values, path) in level {
+            for (i, &x) in values.iter().enumerate() {
+                for &v in &values[..=i] {
+                    for y in [v, -v] {
+                        let z = sum_code(x, y);
+                        if z == 0 || mask & bit(z) != 0 {
+                            continue;
+                        }
+                        let new = mask | bit(z);
+                        if !seen.insert(new) {
+                            continue;
+                        }
+                        visited += 1;
+                        assert!(visited <= 2_000_000);
+                        let mut p = path.clone();
+                        p.push((x, y));
+                        let mut w = values.clone();
+                        w.push(z.abs());
+                        next.push((new, w, p));
+                    }
+                }
+            }
+        }
+        level = next;
+    }
+    output
+}
+
+const CH_MATRICES: [Plane; 7] = [
+    [1, 0, 4, 1],
+    [1, 0, 7, 1],
+    [4, 6, 4, 9],
+    [4, 5, 7, 9],
+    [9, 6, 4, 4],
+    [9, 5, 7, 4],
+    [8, 6, 7, 4],
+];
+#[test]
+fn cm19_shared_programs() {
+    let programs = shared_programs();
+    for m in CH_MATRICES {
+        println!(
+            "{}",
+            serde_json::json!({"matrix":m,"program":programs.get(&m)})
+        );
+    }
+}
