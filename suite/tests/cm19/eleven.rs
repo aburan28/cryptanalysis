@@ -1416,3 +1416,86 @@ fn cm19_joint_saturation() {
     }
     panic!("no full slice through 40")
 }
+
+fn halves(n: usize) -> Vec<(Matrix, usize)> {
+    (0..1usize << n)
+        .map(|code| {
+            let m = (0..n).rev().fold(ID, |m, i| successors(m)[(code >> i) & 1]);
+            (m.map(|x| x.rem_euclid(253)), code)
+        })
+        .collect()
+}
+
+#[test]
+fn cm19_last_scalar() {
+    let mut det = 1;
+    let mut degrees = Vec::new();
+    let mut required = 0;
+    for depth in 0..=86 {
+        if depth == 31 {
+            required = det;
+        }
+        if det % 11 == 25 % 11 && det % 23 == 225 % 23 {
+            degrees.push(depth);
+        }
+        assert_eq!(det == 1, depth % 55 == 0);
+        det = 3 * det % 253;
+    }
+    assert_eq!(degrees, [31, 86]);
+    let mut targets = Vec::new();
+    for x in 0..253i64 {
+        if x * x % 253 == required {
+            targets.push(([x, 0, 0, x], 31usize));
+        }
+    }
+    assert_eq!(targets.len(), 4);
+    let missing = targets
+        .iter()
+        .find(|([x, _, _, _], _)| x % 11 == 5 && x % 23 == 15)
+        .unwrap()
+        .0;
+    targets.extend(successors(missing).map(|a| (a.map(|x| x.rem_euclid(253)), 32)));
+    let f = Field { a: 1, b: 1 };
+    let [_, t] = complement_basis(f);
+    let bases = [(11, Some((digits(1), digits(3)))), (23, f.times(710491, t))];
+    let mut prefixes = [halves(15), halves(16)];
+    for v in &mut prefixes {
+        v.sort_unstable();
+    }
+    let suffixes = halves(16);
+    for (target, n) in targets {
+        let prefix = &prefixes[n - 31];
+        let mut count = 0;
+        let mut witness = None;
+        for &(m @ [a, b, c, d], code) in &suffixes {
+            let determinant = (a * d - b * c).rem_euclid(253);
+            let inv = (1..253).find(|z| z * determinant % 253 == 1).unwrap();
+            let inverse = [d, -b, -c, a].map(|x| (x * inv).rem_euclid(253));
+            assert_eq!(product(m, inverse, 253), ID);
+            let need = product(inverse, target, 253);
+            let lo = prefix.partition_point(|&(p, _)| p < need);
+            let hi = prefix.partition_point(|&(p, _)| p <= need);
+            count += hi - lo;
+            if lo < hi && witness.is_none() {
+                let path = (prefix[lo].1 << 16) | code;
+                let word = format!("{path:0n$b}");
+                let [a, b, c, d] = target;
+                for (order, g) in bases {
+                    let w = f.add(f.pi(g), f.add(g, g));
+                    for (pair, x, y) in [([w, None], a, c), ([None, g], b, d)] {
+                        assert_eq!(
+                            raw_history(f, pair, &word, false),
+                            [f.times(x % order, w), f.times(y % order, g)]
+                        );
+                    }
+                }
+                witness = Some(word);
+            }
+        }
+        assert_eq!(count == 0, target == missing);
+        println!(
+            "{}",
+            json!({"length":n,"matrix":target,"count":count,"word":witness})
+        );
+    }
+}
