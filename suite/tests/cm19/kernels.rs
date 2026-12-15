@@ -2289,3 +2289,160 @@ fn cm19_incident_chains() {
         serde_json::json!({"witnesses":letters.into_iter().collect::<Vec<_>>()})
     );
 }
+
+type Plane = [i64; 4];
+
+fn degree_eleven_letters() -> std::collections::BTreeMap<Plane, (Plane, Plane)> {
+    let mut letters = std::collections::BTreeMap::new();
+    let s = [1, 0, 9, 2];
+    let inv = [1, 0, 1, 6];
+    assert_eq!(plane_product(s, inv), [1, 0, 0, 1]);
+    for v in shell(true, 11) {
+        if v != orientation(v) || ideal_index(&v) != Z::from(1) {
+            continue;
+        }
+        let r = cover_dual(v);
+        let [x, y] = v.map(|[a, b]| (a + b).rem_euclid(11));
+        let [a, b] = r.map(|[a, b]| (a + b).rem_euclid(11));
+        let col = plane_product(s, [x, 0, y, 0]);
+        let row = plane_product([a, b, 0, 0], inv);
+        let matrix = on_plane(shear(v, r));
+        let [a, b, c, d] = plane_product(plane_product(s, matrix), inv);
+        assert_eq!(
+            plane_product(col, row),
+            [a - 1, b, c, d - 1].map(|n| n.rem_euclid(11))
+        );
+        letters.insert(matrix, (col, row));
+    }
+    assert_eq!(letters.len(), 6);
+    letters
+}
+
+fn diameter_word(alphabet: &[Plane]) -> Vec<Plane> {
+    use std::collections::{BTreeSet, VecDeque};
+    let id = [1, 0, 0, 1];
+    let mut reached = BTreeSet::from([id]);
+    let mut todo = VecDeque::from([(id, Vec::new())]);
+    while let Some((m, path)) = todo.pop_front() {
+        if path.len() == 6 {
+            return path;
+        }
+        for &t in alphabet {
+            let z = plane_product(t, m);
+            if reached.insert(z) {
+                let mut p = path.clone();
+                p.push(t);
+                todo.push_back((z, p));
+            }
+        }
+    }
+    panic!("missing sixth layer");
+}
+
+type Inputs = [super::elliptic_a::EP; 2];
+
+fn centered(p: super::elliptic_a::EP, n: i64) -> super::elliptic_a::EP {
+    use super::elliptic_a::add_base;
+    let n = n.rem_euclid(11);
+    if n == 0 {
+        return None;
+    }
+    let q = if n > 5 {
+        p.map(|(x, y)| (x, super::field_d::sub(0, y)))
+    } else {
+        p
+    };
+    let k = n.min(11 - n);
+    let mut out = q;
+    for i in (0..k.ilog2()).rev() {
+        out = add_base(out, out);
+        if (k >> i) & 1 != 0 {
+            out = add_base(out, q);
+        }
+    }
+    out
+}
+
+fn eval_plane([a, b, c, d]: Plane, [x, y]: Inputs) -> Inputs {
+    use super::elliptic_a::add_base;
+    let row = |u, v| add_base(centered(x, u), centered(y, v));
+    [row(a, b), row(c, d)]
+}
+
+#[test]
+fn cm19_class_word_cost() {
+    use super::divisor_a::{cantor, gamma, pull1, pull2, push, Div};
+    use super::elliptic_a::{add_base, points};
+    use super::field_d::{counts, reset};
+    use std::collections::BTreeMap;
+    let letters = degree_eleven_letters();
+    let alphabet: Vec<_> = letters.keys().copied().collect();
+    let mut words: Vec<_> = alphabet.iter().map(|&v| vec![v]).collect();
+    words.push(diameter_word(&alphabet));
+    let extract = |d: &Div| {
+        let (p, q) = push(d).pair;
+        [p, q]
+    };
+    let recover = |[p, q]: Inputs| cantor(&pull1(centered(p, 6)), &pull2(centered(q, 6)));
+    let correction = |[x, y]: Inputs, ([a, _, b, _], [c, d, _, _]): (Plane, Plane)| {
+        let p = add_base(centered(x, c), centered(y, d));
+        [centered(p, a), centered(p, b)]
+    };
+    reset();
+    let mut classes = BTreeMap::new();
+    let pts = points();
+    for &p in &pts {
+        for &q in &pts {
+            classes.insert([p, q], cantor(&gamma(p), &pull2(q)));
+        }
+    }
+    assert_eq!(classes.len(), 121);
+    let setup = counts();
+    for word in words {
+        let factors: Vec<_> = word.iter().map(|m| letters[m]).collect();
+        let m = word.iter().fold([1, 0, 0, 1], |v, &t| plane_product(t, v));
+        let direct = plane_product(plane_product([1, 0, 9, 2], m), [1, 0, 1, 6]);
+        let mut verified = [0; 3];
+        let mut totals = [[0; 3]; 3];
+        let sum = |dest: &mut [u64; 3], cost: [u64; 3]| {
+            for (x, y) in dest.iter_mut().zip(cost) {
+                *x += y;
+            }
+        };
+        for (&v, input) in &classes {
+            reset();
+            let mut cursor = v;
+            let mut div = input.clone();
+            for (&t, &factor) in word.iter().zip(&factors) {
+                cursor = eval_plane(t, cursor);
+                div = cantor(&div, &recover(correction(extract(&div), factor)));
+                assert_eq!(div, classes[&cursor]);
+            }
+            assert_eq!(cursor, eval_plane(m, v));
+            sum(&mut verified, counts());
+            let execute = |arm| match arm {
+                0 => factors.iter().fold(input.clone(), |z, &factor| {
+                    cantor(&z, &recover(correction(extract(&z), factor)))
+                }),
+                1 => recover(factors.iter().fold(extract(input), |z, &factor| {
+                    let [p, q] = correction(z, factor);
+                    [add_base(z[0], p), add_base(z[1], q)]
+                })),
+                _ => recover(eval_plane(direct, extract(input))),
+            };
+            for (arm, total) in totals.iter_mut().enumerate() {
+                reset();
+                assert_eq!(execute(arm), div);
+                let cost = counts();
+                reset();
+                assert_eq!(execute(arm), div);
+                assert_eq!(cost, counts());
+                sum(total, cost);
+            }
+        }
+        println!(
+            "{}",
+            serde_json::json!({"word":word,"split_matrix":direct,"setup":setup,"verified":verified,"totals":totals})
+        );
+    }
+}
