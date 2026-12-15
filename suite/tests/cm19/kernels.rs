@@ -5195,3 +5195,79 @@ fn cm19_direct_trace_minimum() {
         serde_json::json!({"tested":tested,"counts":counts,"first":first})
     );
 }
+
+const SHORT_BRIDGE: Block = [[2, 0], [-2, 0], [3, 0], [3, 0]];
+const TRACE_MINIMA: [Block; 2] = [
+    [[1, -1], [0, 1], [10, 2], [0, 1]],
+    [[-12, 1], [-16, -5], [-15, -6], [6, -5]],
+];
+
+#[test]
+fn cm19_independent_trace_matrices() {
+    let norms = norm_buckets(6 * 67);
+    let mut direct = [i64::MAX; 2];
+    let mut bridge = [i64::MAX; 2];
+    let mut score = [i64::MAX; 2];
+    let mut seen = [false; 3];
+    let mut count = 0u64;
+    for h in 1..=67 {
+        let dets = determinant_shell(h);
+        for i in 0..=6 * h {
+            for &a in &norms[i as usize] {
+                for &z in &norms[(6 * h - i) as usize] {
+                    let v = add(z, mul([1, 1], a));
+                    if v.iter().any(|x| x % 2 != 0) {
+                        continue;
+                    }
+                    let c = v.map(|x| x / 2);
+                    let left = [a, c];
+                    assert_eq!(inner(true, left, left), [3 * h, 0]);
+                    let f = inner(true, left, [[1, 0], [0, 0]]);
+                    let g = inner(true, left, [[0, 0], [1, 0]]);
+                    for &det in &dets {
+                        let lb = add(mul([2 * h, h], a), mul(g, det.map(|x| -x)));
+                        let ld = add(mul([2 * h, h], c), mul(f, det));
+                        if lb.iter().chain(&ld).any(|x| x % (3 * h) != 0) {
+                            continue;
+                        }
+                        let b = lb.map(|x| x / (3 * h));
+                        let d = ld.map(|x| x / (3 * h));
+                        let m = [a, b, c, d];
+                        assert_eq!(add(mul(a, d), mul(b, c).map(|x| -x)), det);
+                        verify_mixed(m, h);
+                        count += 1;
+                        let [p, q, r, s] = residue_matrix(m);
+                        let sep = usize::from(det[0] % 7 != 0);
+                        for j in 0..=sep {
+                            if [p % 11, q % 11, r % 11, s % 11] == [0, 1, 1, 1] {
+                                direct[j] = direct[j].min(h);
+                            }
+                            if (p + q) % 121 == 0 && q % 11 != 0 && (r + s) % 11 != 0 {
+                                let k = invertible_digit(q);
+                                let l = invertible_digit(r + s);
+                                bridge[j] = bridge[j].min(h);
+                                score[j] = score[j]
+                                    .min(h * 3i64.pow(minimum_depth(k) + minimum_depth(l) - 22));
+                            }
+                        }
+                        for (v, t) in [SHORT_BRIDGE, TRACE_MINIMA[0], TRACE_MINIMA[1]]
+                            .into_iter()
+                            .enumerate()
+                        {
+                            seen[v] |= m == t;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(seen, [true; 3]);
+    assert_eq!((bridge, score, direct), ([12; 2], [36; 2], [21, 67]));
+    let t = Z::from(norm(frobenius_value([1; 11])));
+    let outer = Z::from(36) * Z::from(3).pow(22) * &t * &t;
+    let one = direct.map(|v| (Z::from(v) * &t).to_string());
+    println!(
+        "{}",
+        serde_json::json!({"checked":count,"direct":direct,"score":score,"outer_multiplier":outer.to_string(),"direct_multipliers":one,"common_ratio_numerator":(&outer/&t).to_string()})
+    );
+}
