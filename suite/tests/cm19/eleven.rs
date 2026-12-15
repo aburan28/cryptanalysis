@@ -1145,3 +1145,103 @@ fn cm19_complementary_action() {
         );
     }
 }
+
+fn pair_steps(f: Field, gen: Point, n: usize) -> [Vec<usize>; 2] {
+    let mut pts = vec![None];
+    for i in 1..n {
+        let point = f.add(pts[i - 1], gen);
+        assert!(!pts.contains(&point));
+        pts.push(point);
+    }
+    assert_eq!(f.add(pts[n - 1], gen), None);
+    let locate = |x| pts.iter().position(|&p| p == x).unwrap();
+    ["0", "1"].map(|bit| {
+        let mut perm = Vec::new();
+        for &p in &pts {
+            for &q in &pts {
+                let [u, v] = raw_history(f, [p, q], bit, false);
+                perm.push(n * locate(u) + locate(v));
+            }
+        }
+        let mut sorted = perm.clone();
+        sorted.sort_unstable();
+        assert!(sorted.into_iter().eq(0..n * n));
+        perm
+    })
+}
+
+#[test]
+fn cm19_coordinate_collisions() {
+    use std::collections::BTreeMap;
+    let f = Field { a: 1, b: 1 };
+    let [w, t] = complement_basis(f);
+    let v = f.times(710491, t);
+    let steps = [
+        pair_steps(f, Some((digits(1), digits(3))), 11),
+        pair_steps(f, v, 23),
+    ];
+    let mut front = vec![[(0..121).collect::<Vec<usize>>(), (0..529).collect()]];
+    let mut matrices = vec![ID];
+    let line: Vec<_> = (0..529)
+        .filter(|i| {
+            let p = f.times(i / 23, v);
+            let q = f.times(i % 23, v);
+            let wq = f.add(f.pi(q), f.add(q, q));
+            f.add(p, f.add(wq, wq)).is_none()
+        })
+        .map(|i| i as usize)
+        .collect();
+    assert_eq!(line.len(), 23);
+    let mut complete = Vec::new();
+    let mut partial = false;
+    for depth in 1..=13 {
+        let mut next = Vec::new();
+        for pair in front {
+            for bit in 0..2 {
+                let images: [Vec<usize>; 2] =
+                    std::array::from_fn(|k| pair[k].iter().map(|&x| steps[k][bit][x]).collect());
+                next.push(images);
+            }
+        }
+        front = next;
+        matrices = matrices.into_iter().flat_map(successors).collect();
+        let mut groups = BTreeMap::new();
+        for (i, pair) in front.iter().enumerate() {
+            groups.entry(&pair[0]).or_insert_with(Vec::new).push(i);
+        }
+        let mut counts = BTreeMap::new();
+        for words in groups.values() {
+            for (k, &j) in words.iter().enumerate() {
+                for &i in &words[..k] {
+                    let same: Vec<_> = (0..529)
+                        .filter(|&z| front[i][1][z] == front[j][1][z])
+                        .collect();
+                    let diff = std::array::from_fn(|l| matrices[i][l] - matrices[j][l]);
+                    assert_eq!(kernel_size(diff, COMPLEMENT), same.len() as i64);
+                    *counts.entry(same.len()).or_insert(0usize) += 1;
+                    if (depth, i, j) == (9, 87, 258) {
+                        assert_eq!(same, line);
+                        partial = true;
+                    }
+                    if depth == 10 && same.len() == 529 {
+                        let words = [i, j].map(|n| format!("{n:010b}"));
+                        let outputs = words.each_ref().map(|word| {
+                            [[f.times(23, w), None], [None, f.times(23, t)]]
+                                .map(|p| raw_history(f, p, word, false))
+                        });
+                        assert_ne!(outputs[0], outputs[1]);
+                        assert_eq!(kernel_size(diff, 710491), 1);
+                        complete.push(words);
+                    }
+                }
+            }
+        }
+        println!(
+            "{}",
+            json!({"depth":depth,"rational_classes":groups.len(),"matches":counts})
+        );
+    }
+    assert!(partial);
+    assert_eq!(complete.len(), 2);
+    println!("{}", json!({"line_indices":line,"complete":complete}));
+}
