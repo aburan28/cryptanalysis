@@ -4402,3 +4402,45 @@ fn cm19_tree_schedule() {
         serde_json::json!({"words":words,"choices":choices.len(),"tested":tested,"min":min,"extra":best,"guard":guard,"tail":tail,"cached":cached,"used":used,"check":check,"digits":d[9],"lift":lift})
     );
 }
+
+#[test]
+fn cm19_primary_idempotent() {
+    let mut digits = expand_shifts(&PROJECTION_WORD).map(|v| -v);
+    digits.rotate_right(3);
+    assert_eq!(which_lift(digits), 6);
+    let lambda = shift_scalars()[1];
+    let trace = frobenius_value([1; 11]);
+    let modulus = mul([-1, 1], trace);
+    let mut keep = Vec::new();
+    let mut actions = Vec::new();
+    for j in 0..11 {
+        let lift = add([9070, 776], mul([j, 0], trace));
+        let on_k = (lift[0] + lambda * lift[1]).rem_euclid(K_ORDER);
+        assert_eq!(on_k, 0);
+        let u = (lift[0] + 23 * lift[1]).rem_euclid(121);
+        actions.push(u);
+        let square = mul(lift, lift);
+        let diff = add(square, [-lift[0], -lift[1]]);
+        let integral = mul(diff, conj(modulus))
+            .iter()
+            .all(|v| v % norm(modulus) == 0);
+        for i in 0..121 {
+            let y = u * i % 121;
+            let z = (i - y).rem_euclid(121);
+            assert_eq!((y + z) % 121, i);
+            if j == 6 {
+                assert_eq!((y, z), (i, 0));
+            }
+        }
+        assert_eq!(integral, (0..121).all(|i| u * u * i % 121 == u * i % 121));
+        if integral {
+            keep.push(j);
+        }
+    }
+    assert_eq!(keep, [6]);
+    println!(
+        "{}",
+        serde_json::json!({"digits":digits,"actions":actions,"idempotent":keep})
+    );
+    super::eleven::primary_panels();
+}

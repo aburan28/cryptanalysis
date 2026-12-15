@@ -350,61 +350,32 @@ fn measure_panel(arm: Arm, fresh: bool) -> (u64, Cost, Cost, Cost, Cost) {
         _ => None,
     };
     let setup = take_cost();
-    let x = digits(9);
-    let p = f.checked(x, f.pow(f.rhs(x), (SIZE + 1) / 4));
-    let s = f.times(a, p);
-    let t = f.times(121, p);
-    assert!(t.is_some());
-    assert_eq!(f.times(a, t), None);
-    let mut cyclic = vec![None];
-    for i in 1..=121 {
-        cyclic.push(f.add(cyclic[i - 1], s));
-    }
-    assert_eq!(cyclic[121], None);
-    assert_eq!(cyclic[11], Some((digits(1), digits(3))));
-    let shifts = if fresh {
-        let values = [2, 3, 5].map(|n| f.times(n, t));
-        for (j, q) in values.iter().enumerate() {
-            assert!(q.is_some() && !values[..j].contains(q));
-        }
-        values.to_vec()
-    } else {
-        vec![None, t]
-    };
-    let fixture = take_cost();
+    let (panel, inputs) = panel_inputs(f, fresh);
     let mut totals = [[0; 4]; 2];
     let mut counts = [0; 2];
-    let mut panel = fixture;
-    for shift in shifts {
-        for (i, &expected) in cyclic[..121].iter().enumerate() {
-            let input = f.add(expected, shift);
-            let build = take_cost();
-            for j in 0..4 {
-                panel[j] += build[j];
+    for (i, expected, _, input) in inputs {
+        let answer = match arm {
+            Arm::TreeNine => tree_nine(f, input),
+            Arm::CachedSeven
+            | Arm::EqualSeven
+            | Arm::EqualQuotient
+            | Arm::SharedSeven
+            | Arm::SharedTen => cached_seven(f, input, arm),
+            Arm::Seven | Arm::TraceSeven => seven_admit(f, input, arm == Arm::TraceSeven),
+            Arm::Project if fresh => {
+                let z = leading(f, k, input);
+                z.is_none_or(|(x, y)| x[1..] == [0; 10] && y[1..] == [0; 10])
+                    .then_some(z)
             }
-            let answer = match arm {
-                Arm::TreeNine => tree_nine(f, input),
-                Arm::CachedSeven
-                | Arm::EqualSeven
-                | Arm::EqualQuotient
-                | Arm::SharedSeven
-                | Arm::SharedTen => cached_seven(f, input, arm),
-                Arm::Seven | Arm::TraceSeven => seven_admit(f, input, arm == Arm::TraceSeven),
-                Arm::Project if fresh => {
-                    let z = leading(f, k, input);
-                    z.is_none_or(|(x, y)| x[1..] == [0; 10] && y[1..] == [0; 10])
-                        .then_some(z)
-                }
-                Arm::Project | Arm::Trace => admission(f, input, k, arm == Arm::Trace),
-                _ => short_admit(f, input, k, arm, coeff, fresh),
-            };
-            let delta = take_cost();
-            assert_eq!(answer, (i % 11 == 0).then_some(expected));
-            let row = usize::from(answer.is_some());
-            counts[row] += 1;
-            for (sum, n) in totals[row].iter_mut().zip(delta) {
-                *sum += n;
-            }
+            Arm::Project | Arm::Trace => admission(f, input, k, arm == Arm::Trace),
+            _ => short_admit(f, input, k, arm, coeff, fresh),
+        };
+        let delta = take_cost();
+        assert_eq!(answer, (i % 11 == 0).then_some(expected));
+        let row = usize::from(answer.is_some());
+        counts[row] += 1;
+        for (sum, n) in totals[row].iter_mut().zip(delta) {
+            *sum += n;
         }
     }
     assert_eq!(counts, if fresh { [330, 33] } else { [220, 22] });
@@ -3446,6 +3417,11 @@ pub(super) fn replay_seven() {
 }
 
 fn cached_seven(f: Field, p: Point, arm: Arm) -> Option<Point> {
+    let out = cached_word(f, p, arm)?;
+    out.is_none_or(|(x, y)| x[1..] == [0; 10] && y[1..] == [0; 10])
+        .then_some(out)
+}
+fn cached_word(f: Field, p: Point, arm: Arm) -> Option<Point> {
     let shift = |x, n| (0..n).fold(x, |q, _| f.pi(q));
     let pi = f.pi(p);
     if matches!(arm, Arm::EqualQuotient | Arm::EqualSeven) {
@@ -3486,9 +3462,7 @@ fn cached_seven(f: Field, p: Point, arm: Arm) -> Option<Point> {
     let x5 = f.add(x4, negate_point(shift(x3, 2)));
     let x6 = f.add(x5, negate_point(f.pi(x4)));
     let x7 = f.add(x6, negate_point(shift(x5, 2)));
-    let out = negate_point(x7);
-    out.is_none_or(|(x, y)| x[1..] == [0; 10] && y[1..] == [0; 10])
-        .then_some(out)
+    Some(negate_point(x7))
 }
 
 #[test]
@@ -3561,6 +3535,101 @@ fn cm19_tree_nine() {
             let cost = measure_panel(arm, fresh);
             assert_eq!((cost.1, cost.2), (baseline.1, baseline.2));
             assert_eq!(cost, measure_panel(arm, fresh));
+        }
+    }
+}
+type PanelInput = (usize, Point, Point, Point);
+fn panel_inputs(f: Field, fresh: bool) -> (Cost, Vec<PanelInput>) {
+    let a = 16_341_293;
+    let x = digits(9);
+    let p = f.checked(x, f.pow(f.rhs(x), (SIZE + 1) / 4));
+    let s = f.times(a, p);
+    let t = f.times(121, p);
+    assert!(t.is_some());
+    assert_eq!(f.times(a, t), None);
+    let mut cyclic = vec![None];
+    for i in 1..=121 {
+        cyclic.push(f.add(cyclic[i - 1], s));
+    }
+    assert_eq!(cyclic[121], None);
+    assert_eq!(cyclic[11], Some((digits(1), digits(3))));
+    let shifts = if fresh {
+        let values = [2, 3, 5].map(|n| f.times(n, t));
+        for (j, q) in values.iter().enumerate() {
+            assert!(q.is_some() && !values[..j].contains(q));
+        }
+        values.to_vec()
+    } else {
+        vec![None, t]
+    };
+    let fixture = take_cost();
+    let mut inputs = Vec::new();
+    let mut panel = fixture;
+    for shift in shifts {
+        for (i, &expected) in cyclic[..121].iter().enumerate() {
+            let input = f.add(expected, shift);
+            let build = take_cost();
+            for j in 0..4 {
+                panel[j] += build[j];
+            }
+            inputs.push((i, expected, shift, input));
+        }
+    }
+    (panel, inputs)
+}
+
+#[derive(Debug, Clone, Copy)]
+enum SplitMethod {
+    Rotated,
+    Scalar,
+    Cofactor,
+}
+
+fn split_cost(method: SplitMethod, fresh: bool) -> (Cost, Cost, Cost) {
+    take_cost();
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let m = 16_341_293;
+    let inv = (1..121).find(|j| j * m % 121 == 1).unwrap();
+    let setup = take_cost();
+    let (panel, inputs) = panel_inputs(f, fresh);
+    let mut eval = [0; 4];
+    for (_, expected, shift, p) in inputs {
+        let primary = match method {
+            SplitMethod::Rotated => {
+                let y = cached_word(f, p, Arm::CachedSeven).unwrap();
+                f.pi(f.pi(f.pi(y)))
+            }
+            SplitMethod::Scalar => leading(f, m * inv, p),
+            SplitMethod::Cofactor => leading(f, inv, leading(f, m, p)),
+        };
+        let other = f.add(p, negate_point(primary));
+        assert_eq!(f.add(primary, other), p);
+        let delta = take_cost();
+        for j in 0..4 {
+            eval[j] += delta[j];
+        }
+        assert_eq!((primary, other), (expected, shift));
+    }
+    let total: Cost = std::array::from_fn(|i| setup[i] + panel[i] + eval[i]);
+    println!(
+        "{}",
+        json!({"method":format!("{method:?}"),"fresh":fresh,"inverse":inv,"setup":setup,"panel":panel,"eval":eval,"total":total})
+    );
+    (setup, panel, eval)
+}
+
+pub(super) fn primary_panels() {
+    for fresh in [true, false] {
+        let baseline = measure_panel(Arm::CachedSeven, fresh);
+        for method in [
+            SplitMethod::Rotated,
+            SplitMethod::Scalar,
+            SplitMethod::Cofactor,
+        ] {
+            let result = split_cost(method, fresh);
+            assert_eq!((result.0, result.1), (baseline.1, baseline.2));
+            assert_eq!(result, split_cost(method, fresh));
         }
     }
 }
