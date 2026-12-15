@@ -1,6 +1,6 @@
 # matched-|V| presentation sweep of the F4 wall — flat, tower, QRS quotient-ring, aux-curve kernel, unstructured random (closes IDEA-20261109-42f44f and LEAD-SYN-S2/B5)
 
-Status: in progress. The draft PR was opened as the task's first step (owner rule, 2026-11-16).
+Status: **complete**. Decision word **OPEN LEAD** (`REPORT.md`): the brief's prediction P3 fails - the Kummer tower is 12-34 % narrower than the random, flat and kernel bases at `m = 2` and one degree lower at `|V| = 16`, while those three bases agree with each other - and the lead falsifier does not fire [pcc:unverified]. The draft PR was opened as the task's first step (owner rule, 2026-11-16).
 Branch `research/prime-presentation-sweep-20261214` · PR #2827 · Conductor `T-736`.
 
 ## Question
@@ -30,10 +30,12 @@ contrast is `random-qrs` against `kummer-qrs` at matched `(N, m)`.
 | --- | --- |
 | [`PROTOCOL.md`](PROTOCOL.md) | the frozen protocol: hypotheses, instances, arms, controls, cost boundary, falsifiers. Frozen before any measurement. |
 | [`SEEDS.json`](SEEDS.json) | the frozen seed manifest (`experiment-seeds/v1`): root, PRNG, child-stream rules, the two prime instances and their auxiliary curves. |
-| [`native/presentation-wall/`](native/presentation-wall/) | the zero-dependency Rust instrument: field and curve arithmetic with charged counters, Semaev `S_3`, the four bases, the two presentations, the exact oracle, the msolve driver, the matched negation-map Pollard rho arm, and the SVG renderer. |
-| `lean/PresentationWall.lean` | the Lean 4 proof of chain faithfulness and the Kummer collapse. |
-| `REPORT.md`, `REPORT.svg` | the report and its figure. |
-| `results-summary.json`, `cells.csv` | the raw receipts, one row per cell including every failure and censored cell. |
+| [`native/presentation-wall/`](native/presentation-wall/) | the zero-dependency Rust instrument: field and curve arithmetic with charged counters, Semaev `S_3`, the four bases, the two presentations, the exact oracle, the msolve driver, the matched negation-map Pollard rho arm, the SVG renderer, and the `report` subcommand that computes every table of `REPORT.md` from the receipts (no Python is committed). |
+| `lean/PresentationWall.lean` | core Lean 4 proof of chain faithfulness for every depth, the bit-indexed product identity and the Kummer collapse; `lean/lean-receipt.json` is the kernel-check and axioms receipt. |
+| [`REPORT.md`](REPORT.md), `REPORT.svg` | the report (decision word, tables, verdicts, Lean proof map, claim limits) and its figure. |
+| `results-summary.json`, `cells.csv` | the receipts, one row per cell including every failure and censored cell. |
+| `rerun/` | the censor-audit re-run of the eight censored msolve cells. |
+| `msolve/` | every cell's msolve input, output and verbose log (three logs over 64 KiB are in the artifacts store). |
 
 ## Reproduce
 
@@ -47,7 +49,13 @@ cargo build --release
   --out ../../SEEDS.json          # must reproduce the committed file byte for byte
 taskset -c 15 ./target/release/presentation-wall run \
   --seeds ../../SEEDS.json --out ../.. --timeout 300 --mem-kb 3500000
-./target/release/presentation-wall svg --results ../../results-summary.json --out ../../REPORT.svg
+./target/release/presentation-wall report --results ../../results-summary.json --logs ../../msolve \
+  --pilot ../../cells-pilot.jsonl --rerun ../../rerun/results-summary.json
+./target/release/presentation-wall svg --results ../../results-summary.json --out ../../REPORT.svg --logs ../../msolve
+cd ../../lean && lake build && lean PresentationWall.lean
+# raw rows are in the artifacts store (see .artifacts.json):
+ARTIFACTS_REMOTE=file://<clone of isogeny-labs/artifacts>/store \
+  python3 tools/artifacts/artifacts.py pull research/prime_field_presentation_wall_20261214
 ```
 
 ## Standing
