@@ -76,6 +76,30 @@ pub enum M4RatchetAction {
     BaseRelations(M4BaseRelationsArgs),
     /// Stage-9: generic arity-4 pair-table index calculus end to end against matched rho.
     TableIc(M4TableIcArgs),
+    /// Stage-10: the same over a wide window with a baby-step giant-step curve search.
+    TableIcWide(M4TableIcWideArgs),
+}
+
+#[derive(Args, Clone, Debug)]
+pub struct M4TableIcWideArgs {
+    /// Frozen Stage-10 `PROTOCOL.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_table_ic_wide_20261214/PROTOCOL.json"
+    )]
+    pub protocol: PathBuf,
+    /// Frozen Stage-10 `SEEDS.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_table_ic_wide_20261214/SEEDS.json"
+    )]
+    pub seeds: PathBuf,
+    /// Summary JSON output path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_table_ic_wide_20261214/results-summary.json"
+    )]
+    pub summary_out: PathBuf,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -5025,7 +5049,183 @@ pub fn solve_dlp_table_ic(
     })
 }
 
+fn mulmod_u128(a: u64, b: u64, m: u64) -> u64 {
+    ((a as u128 * b as u128) % m as u128) as u64
+}
+
+fn powmod_u128(mut base: u64, mut exp: u64, m: u64) -> u64 {
+    let mut acc = 1u64;
+    base %= m;
+    while exp > 0 {
+        if exp & 1 == 1 {
+            acc = mulmod_u128(acc, base, m);
+        }
+        base = mulmod_u128(base, base, m);
+        exp >>= 1;
+    }
+    acc
+}
+
+/// Deterministic Miller-Rabin for all `u64`.
+pub fn is_prime_u64(n: u64) -> bool {
+    if n < 2 {
+        return false;
+    }
+    for q in [2u64, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] {
+        if n == q {
+            return true;
+        }
+        if n.is_multiple_of(q) {
+            return false;
+        }
+    }
+    let mut d = n - 1;
+    let mut s = 0u32;
+    while d.is_multiple_of(2) {
+        d /= 2;
+        s += 1;
+    }
+    'witness: for a in [2u64, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] {
+        let mut x = powmod_u128(a, d, n);
+        if x == 1 || x == n - 1 {
+            continue;
+        }
+        for _ in 0..s - 1 {
+            x = mulmod_u128(x, x, n);
+            if x == n - 1 {
+                continue 'witness;
+            }
+        }
+        return false;
+    }
+    true
+}
+
+fn isqrt_u64(n: u64) -> u64 {
+    let mut x = (n as f64).sqrt() as u64;
+    while x.saturating_mul(x) > n {
+        x -= 1;
+    }
+    while (x + 1).saturating_mul(x + 1) <= n {
+        x += 1;
+    }
+    x
+}
+
+/// Prime-order curve search without a point scan. For a random curve and point `P`, a baby-step
+/// giant-step search over the Hasse interval finds every `N` with `N * P = O`. Accepting a prime
+/// `N != p` with `N >= 23` is sound: `ord(P) = N`, and the interval is shorter than `N`, so
+/// `#E(F_p) = N`.
+pub fn select_prime_order_curve_bsgs(p: u64, cell_seed: u64) -> Result<CurveRecord, String> {
+    let sq = isqrt_u64(p);
+    let lo = p + 1 - 2 * sq - 2;
+    let hi = p + 1 + 2 * sq + 2;
+    let m = isqrt_u64(hi - lo) + 1;
+    for attempt in 0..4096u64 {
+        let ha = hash_words("prime-table-ic/v1/curve", &[cell_seed, p, attempt, 0]);
+        let hb = hash_words("prime-table-ic/v1/curve", &[cell_seed, p, attempt, 1]);
+        let a = 1 + word_be(&ha[0..8]) % (p - 1);
+        let b = 1 + word_be(&hb[0..8]) % (p - 1);
+        let a3 = mulmod_u128(mulmod_u128(a, a, p), a, p);
+        let b2 = mulmod_u128(b, b, p);
+        let disc = (mulmod_u128(4 % p, a3, p) + mulmod_u128(27 % p, b2, p)) % p;
+        if disc == 0 {
+            continue;
+        }
+        let curve = CurveRecord {
+            p,
+            a,
+            b,
+            group_order: None,
+            generator: None,
+        };
+        // A point P with y != 0.
+        let mut point = None;
+        for xi in 0..256u64 {
+            let hx = hash_words("prime-table-ic/v1/point", &[cell_seed, p, attempt, xi]);
+            let x = word_be(&hx[0..8]) % p;
+            let rhs = (mulmod_u128(mulmod_u128(x, x, p), x, p) + mulmod_u128(a, x, p) + b) % p;
+            if rhs == 0 {
+                continue;
+            }
+            if let Some(y) = tonelli_shanks_counted(rhs, p) {
+                if y != 0 {
+                    point = Some([x, y.min(p - y)]);
+                    break;
+                }
+            }
+        }
+        let Some(pt) = point else { continue };
+        let mut field = LocalField::new(p);
+        // Baby steps j*P for j = 1..=m; a short order of P is rejected.
+        let mut baby: BTreeMap<u64, Vec<(u64, u64)>> = BTreeMap::new();
+        let mut cur: Option<Point> = None;
+        let mut short = false;
+        for j in 1..=m {
+            cur = point_add(&mut field, &curve, cur, Some(pt));
+            match cur {
+                None => {
+                    short = true;
+                    break;
+                }
+                Some(c) => baby.entry(c[0]).or_default().push((j, c[1])),
+            }
+        }
+        if short {
+            continue;
+        }
+        let a0 = scalar_mul(&mut field, &curve, pt, lo);
+        let bstep = scalar_mul(&mut field, &curve, pt, m).ok_or("short giant step")?;
+        let neg_b = point_neg(&mut field, bstep);
+        let mut g = a0.map(|q| point_neg(&mut field, q));
+        let mut candidates: BTreeSet<u64> = BTreeSet::new();
+        for i in 0..=m {
+            let base_n = lo + i * m;
+            match g {
+                None => {
+                    candidates.insert(base_n);
+                }
+                Some(gp) => {
+                    if let Some(list) = baby.get(&gp[0]) {
+                        for &(j, y) in list {
+                            if y == gp[1] {
+                                candidates.insert(base_n + j);
+                            } else if y == point_neg(&mut field, gp)[1] && base_n >= j {
+                                candidates.insert(base_n - j);
+                            }
+                        }
+                    }
+                }
+            }
+            g = point_add(&mut field, &curve, g, Some(neg_b));
+        }
+        for &n in &candidates {
+            if n < lo || n > hi || n == p || n < 23 || !is_prime_u64(n) {
+                continue;
+            }
+            if scalar_mul(&mut field, &curve, pt, n).is_none() {
+                return Ok(CurveRecord {
+                    p,
+                    a,
+                    b,
+                    group_order: Some(n),
+                    generator: Some(pt),
+                });
+            }
+        }
+    }
+    Err(format!("no prime-order curve found for p = {p}"))
+}
+
 pub fn run_table_ic_suite(seeds_path: &PathBuf) -> Result<Value, String> {
+    run_table_ic_suite_with(seeds_path, false, &[1.0, 2.0, 4.0, 8.0])
+}
+
+pub fn run_table_ic_suite_with(
+    seeds_path: &PathBuf,
+    bsgs: bool,
+    f_grid: &[f64],
+) -> Result<Value, String> {
     let seeds_val: Value =
         serde_json::from_slice(&fs::read(seeds_path).map_err(|e| e.to_string())?)
             .map_err(|e| e.to_string())?;
@@ -5044,9 +5244,13 @@ pub fn run_table_ic_suite(seeds_path: &PathBuf) -> Result<Value, String> {
             16,
         )
         .map_err(|e| e.to_string())?;
-        let fcurve = fresh_select_curve(p, seed)?;
-        let order = fcurve.record.group_order.ok_or("missing order")?;
-        let gen = fcurve.record.generator.ok_or("missing generator")?;
+        let record = if bsgs {
+            select_prime_order_curve_bsgs(p, seed)?
+        } else {
+            fresh_select_curve(p, seed)?.record
+        };
+        let order = record.group_order.ok_or("missing order")?;
+        let gen = record.generator.ok_or("missing generator")?;
         let r4 = (order as f64).powf(0.25);
         let mut eval_field = LocalField::new(p);
         let scalars: Vec<u64> = (0..8u64)
@@ -5057,13 +5261,13 @@ pub fn run_table_ic_suite(seeds_path: &PathBuf) -> Result<Value, String> {
             .collect();
         let targets: Vec<Point> = scalars
             .iter()
-            .map(|&d| scalar_mul(&mut eval_field, &fcurve.record, gen, d).ok_or("identity target"))
+            .map(|&d| scalar_mul(&mut eval_field, &record, gen, d).ok_or("identity target"))
             .collect::<Result<_, _>>()?;
 
         let mut rho_ops = Vec::new();
         let mut rho_steps = Vec::new();
         for (idx, &q) in targets.iter().enumerate() {
-            let r = solve_rho_negation_coordinate_only(&fcurve.record, gen, order, q, seed)?;
+            let r = solve_rho_negation_coordinate_only(&record, gen, order, q, seed)?;
             if r.recovered_scalar != scalars[idx] {
                 return Err(format!("{cname}: rho mismatch on instance {idx}"));
             }
@@ -5073,14 +5277,14 @@ pub fn run_table_ic_suite(seeds_path: &PathBuf) -> Result<Value, String> {
         let mean = |v: &[f64]| v.iter().sum::<f64>() / (v.len().max(1) as f64);
 
         let mut grid = Vec::new();
-        for f in [1usize, 2, 4, 8] {
-            let n = ((f as f64) * r4).ceil() as usize;
+        for &f in f_grid {
+            let n = (f * r4).ceil() as usize;
             let mut outs: Vec<Value> = Vec::new();
             let mut ok = true;
             let mut totals = Vec::new();
             let mut comp = [0f64; 7];
             for (idx, &q) in targets.iter().enumerate() {
-                match solve_dlp_table_ic(&fcurve.record, gen, order, q, n, seed) {
+                match solve_dlp_table_ic(&record, gen, order, q, n, seed) {
                     Ok(o) => {
                         if o.recovered_scalar != scalars[idx] {
                             return Err(format!("{cname}: table IC wrong scalar at f={f}"));
@@ -5132,7 +5336,7 @@ pub fn run_table_ic_suite(seeds_path: &PathBuf) -> Result<Value, String> {
             "cell": cname,
             "p": p,
             "order": order,
-            "curve": fcurve.record,
+            "curve": record,
             "matched_rho_mean_ops": mean(&rho_ops),
             "matched_rho_mean_group_steps": mean(&rho_steps),
             "grid": grid,
@@ -5768,6 +5972,32 @@ pub fn run_cli(args: &M4RatchetCliArgs) -> Result<Value, String> {
                 "summary_out": a.summary_out,
             }))
         }
+        M4RatchetAction::TableIcWide(a) => {
+            let proto_bytes = fs::read(&a.protocol).map_err(|e| e.to_string())?;
+            let seeds_bytes = fs::read(&a.seeds).map_err(|e| e.to_string())?;
+            let res = run_table_ic_suite_with(&a.seeds, true, &[1.0, 1.5, 2.0, 3.0, 4.0])?;
+            let summary = json!({
+                "schema": "isogeny-labs/prime-table-ic-wide-results/v1",
+                "study_id": "PRIME-FIELD-TABLE-IC-WIDE-20261214",
+                "protocol_sha256": sha256_hex(&proto_bytes),
+                "seeds_sha256": sha256_hex(&seeds_bytes),
+                "result": res,
+            });
+            if let Some(parent) = a.summary_out.parent() {
+                fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            }
+            fs::write(
+                &a.summary_out,
+                serde_json::to_string_pretty(&summary).unwrap() + "\n",
+            )
+            .map_err(|e| e.to_string())?;
+            Ok(json!({
+                "schema_version": 1,
+                "operation": "m4-ratchet.table-ic-wide",
+                "status": "complete",
+                "summary_out": a.summary_out,
+            }))
+        }
         M4RatchetAction::Suite(a) => {
             let proto_bytes = fs::read(&a.protocol).map_err(|e| e.to_string())?;
             let seeds_bytes = fs::read(&a.seeds).map_err(|e| e.to_string())?;
@@ -5916,6 +6146,24 @@ mod tests {
             .map(|(k, v)| (k.clone(), *v))
             .collect();
         assert_eq!(small.len(), 1);
+    }
+
+    #[test]
+    fn bsgs_curve_search_matches_full_point_count() {
+        let _guard = TEST_SERIAL_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        for (p, seed) in [(1031u64, 7u64), (4099, 11), (16411, 13)] {
+            let rec = select_prime_order_curve_bsgs(p, seed).expect("bsgs curve");
+            let order = rec.group_order.unwrap();
+            let (pts, _) = fresh_curve_points(p, rec.a, rec.b);
+            assert_eq!(pts.len() as u64 + 1, order, "p = {p}");
+            assert!(is_prime_u64(order));
+            let mut f = LocalField::new(p);
+            assert_eq!(
+                scalar_mul(&mut f, &rec, rec.generator.unwrap(), order),
+                None
+            );
+        }
+        assert!(is_prime_u64(17179869209) && !is_prime_u64(17179869211));
     }
 
     #[test]
