@@ -1,8 +1,19 @@
 # Active research tasks
 
 ## Active items
+- [x] Construct 38 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-thirty-eight-20261214, PR #2921)
+- [x] Full-selection intervals at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-full-interval-20261214, PR #2920)
+- [x] Minimum count with four common rows (Codex, started 2026-12-14, branch research/multiset-four-min-20261214, PR #2919)
+- [x] Common packs with twelve seven-large lows (Codex, started 2026-12-14, branch research/multiset-twelve-20261214, PR #2918)
+- [x] Site 93 at the minimum seven-large count (Codex, started 2026-12-14, branch research/multiset-site93-20261214, PR #2917)
+- [x] Joint endpoint tests at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-joint-endpoints-20261214, PR #2916)
+- [x] Five-fiber integrality obstruction for scaled singletons (Codex, started 2026-12-14, branch research/multiset-half-count-20261214, PR #2915)
 - [x] Prime-field IC lead `prime_field_validation_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-14, branch `research/prime-validation-20261214`, PR #2885) — validation of #2794/#2795/#2796 done: confirmed-with-exceptions / confirmed / confirmed-with-exceptions `[pcc:unverified]`, decision words entailed
+- [x] Joint selection counts at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-joint-counts-20261214, PR #2911)
+- [x] Support 14 and the minimum seven-fiber count (Codex, started 2026-12-14, branch research/multiset-support14-20261214, PR #2914)
+- [x] Large fibers skipped by low forms at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-low-misses-20261214, PR #2910)
 - [x] Land the completed Cheon/two-torsion prescribed-lift panel (lane 9a successor, `research/prime_field_relation_next_20261211/cheon_lifting`): frozen protocol, byte-replayed REPORT, evidence and the `suite/src/cryptanalysis/cheon_lift.rs` feature land via PR; then the documented next experiment -- a same-sign/squareclass silent selector on fresh coordinate-only targets and larger-prime held-out cells, retaining exact non-alias and direct-cost gates (OpenCode, started 2026-12-14, branch research/prime-field-relation-cheon-lifting-20261211, PR #2895, conductor T-811; selector panel run, all six frozen predictions hold, byte replay f59ef8d4; merged 2026-12-14, merge commit 1b0cc11fe) [pcc:unverified]
+- [x] Test residual completions with 19 low forms (Codex, started 2026-12-14, branch research/multiset-residual-completion-20261214, PR #2913)
 - [x] Limits on seven-fiber lows at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-seven-limit-20261214, PR #2909)
 - [x] Compulsory site 199 at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-site-199-20261214, PR #2908)
 - [x] Prime-field IC lead `prime_field_weak_class_instruments_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report (pi, started 2026-12-14, completed 2026-12-14, branch `research/prime-weak-class-instruments-20261214`, PR #2883)

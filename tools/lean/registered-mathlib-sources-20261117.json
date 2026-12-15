@@ -1997,6 +1997,208 @@
         "SevenLimit.endpoint",
         "SevenLimit.remainder"
       ]
+    },
+    "suite/research/multiset_low_misses_20261214/LowMisses.lean": {
+      "sha256": "de5d4879bf14dc5e2760d03e83728244f9218f3d63fa875b6f45f6510ccfffbb",
+      "project_inputs": {
+        "suite/research/multiset_low_misses_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_low_misses_20261214/lakefile.toml": "38b739d2b52dc7b2b031369f4f628d7ee229b740cf0553dbb0c046e658cc86dc"
+      },
+      "requested": [
+        "split",
+        "budget",
+        "remaining"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "LowMisses.split",
+        "LowMisses.budget",
+        "LowMisses.remaining"
+      ]
+    },
+    "suite/research/multiset_joint_counts_20261214/JointCounts.lean": {
+      "sha256": "bcbd6479d25f35e7086f3ed0882cb498315d409b6d0c562d5c5dec206b42c2c2",
+      "project_inputs": {
+        "suite/research/multiset_joint_counts_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_joint_counts_20261214/lakefile.toml": "6421081628466e467af9bb5ff11b011fb41e49706bfc6426ac13df3eb62090dd"
+      },
+      "requested": [
+        "lower",
+        "upper",
+        "budget"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "JointCounts.lower",
+        "JointCounts.upper",
+        "JointCounts.budget"
+      ]
+    },
+    "suite/research/multiset_residual_completion_20261214/ResidualCompletion.lean": {
+      "sha256": "907dafa46e518bebc146103d905521e8e2249393b558226ccbf0d103692381f1",
+      "project_inputs": {
+        "suite/research/multiset_residual_completion_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_residual_completion_20261214/lakefile.toml": "599d338c4246ba29b39846bce1c834a9d4b08d34629b9b5ad13b960843d6298b"
+      },
+      "requested": [
+        "heavy",
+        "forced",
+        "capacity"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "ResidualCompletion.heavy",
+        "ResidualCompletion.forced",
+        "ResidualCompletion.capacity"
+      ]
+    },
+    "suite/research/multiset_support14_20261214/Support14.lean": {
+      "sha256": "f55a5ec4e0bd5435f06a4d49ce3f9a156b2c8102e0f0903e01a4fb56d8aa35da",
+      "project_inputs": {
+        "suite/research/multiset_support14_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_support14_20261214/lakefile.toml": "836de52e568d10a2e961c52ba471f89fd0b9bf911a5a267d435ca62076fdbe5f"
+      },
+      "requested": [
+        "minimumCount",
+        "support14",
+        "endpoint"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Support14.minimumCount",
+        "Support14.support14",
+        "Support14.endpoint"
+      ]
+    },
+    "suite/research/multiset_half_count_20261214/HalfCount.lean": {
+      "sha256": "f047b524510bd663468e0e4afb8f969cb371b50542068796a415cb664a93929a",
+      "project_inputs": {
+        "suite/research/multiset_half_count_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_half_count_20261214/lakefile.toml": "5e2f21f80801626677cc79a0cc26878c82820e107eb8c911f7e0cc53f11b9478"
+      },
+      "requested": [
+        "rowFloor",
+        "budget",
+        "half"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "HalfCount.rowFloor",
+        "HalfCount.budget",
+        "HalfCount.half"
+      ]
+    },
+    "suite/research/multiset_joint_endpoints_20261214/JointEndpoints.lean": {
+      "sha256": "105faabaf6eb9157d7b817e3afcae0babaad5bc63f2684af14738f66bc8220cd",
+      "project_inputs": {
+        "suite/research/multiset_joint_endpoints_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_joint_endpoints_20261214/lakefile.toml": "808be8434ac9e39698f3d6c2c2828904891a173e6578aa0a843d9d16a27e7dc2"
+      },
+      "requested": [
+        "split",
+        "endpoint",
+        "twoFamilies"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "JointEndpoints.split",
+        "JointEndpoints.endpoint",
+        "JointEndpoints.twoFamilies"
+      ]
+    },
+    "suite/research/multiset_site93_20261214/Site93.lean": {
+      "sha256": "e57e2177e8f1212ee0a77a79e2e8751a9000ca0ac778ea1b9bb38cd06935d58c",
+      "project_inputs": {
+        "suite/research/multiset_site93_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_site93_20261214/lakefile.toml": "6dff3df02c89dc23faf8a4fdfa50f1fc11273983145870bdb26a28421e3d1a26"
+      },
+      "requested": [
+        "exchange",
+        "minimum",
+        "interval"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Site93.exchange",
+        "Site93.minimum",
+        "Site93.interval"
+      ]
+    },
+    "suite/research/multiset_twelve_20261214/Twelve.lean": {
+      "sha256": "1754649fe2052ad2d26fafefb9a2cc2c0fca3afecd0f42843c89014076acedec",
+      "project_inputs": {
+        "suite/research/multiset_twelve_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_twelve_20261214/lakefile.toml": "31387b73e91380c83561a3d09e5de7cb0ded9db8d6790f6dce92e95c8f1d373d"
+      },
+      "requested": [
+        "shift",
+        "cover",
+        "force19",
+        "thirteen"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Twelve.shift",
+        "Twelve.cover",
+        "Twelve.force19",
+        "Twelve.thirteen"
+      ]
+    },
+    "suite/research/multiset_four_min_20261214/FourMin.lean": {
+      "sha256": "3feaced4a2089c6b99688450a48cc757ed9016516a8650c31704e92a93188001",
+      "project_inputs": {
+        "suite/research/multiset_four_min_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_four_min_20261214/lakefile.toml": "8b80366e04bfa156f645554aab24d8df01d3bb0d5a87d865a9041e86c5ddcedc"
+      },
+      "requested": [
+        "shift",
+        "excess",
+        "forced",
+        "requireNine"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "FourMin.shift",
+        "FourMin.excess",
+        "FourMin.forced",
+        "FourMin.requireNine"
+      ]
+    },
+    "suite/research/multiset_full_interval_20261214/FullInterval.lean": {
+      "sha256": "aa673d331812e0e69a14ae9dac1cdd77ebe06067a9f1ead502e9579ec31a4012",
+      "project_inputs": {
+        "suite/research/multiset_full_interval_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_full_interval_20261214/lakefile.toml": "0a6e23feee9745ec24e200f5dae326f81fced5bcdcd51f52d2c0f6755151d81b"
+      },
+      "requested": [
+        "inner",
+        "five",
+        "extreme"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "FullInterval.inner",
+        "FullInterval.five",
+        "FullInterval.extreme"
+      ]
+    },
+    "suite/research/multiset_thirty_eight_20261214/ThirtyEight.lean": {
+      "sha256": "3ad8bedf65b8d4d235f9dec35216b7e6f159ec04f66396c98eb434717b1c8e8f",
+      "project_inputs": {
+        "suite/research/multiset_thirty_eight_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_thirty_eight_20261214/lakefile.toml": "650d2ecf7b7ed7ba50ca5f2c3bc5b34aa8e25e7d0b65d299a169f6ac0f9f33c2"
+      },
+      "requested": [
+        "upper",
+        "misses",
+        "cost"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "ThirtyEight.upper",
+        "ThirtyEight.misses",
+        "ThirtyEight.cost"
+      ]
     }
   }
 }
