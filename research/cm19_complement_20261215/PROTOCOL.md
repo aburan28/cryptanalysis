@@ -205,3 +205,9 @@ Start from M in AP before powering. Use the primitive order of three to move its
 ## AR. Fixed-length coverage for three components
 
 Reduce consecutive runs of the same letter modulo L. Predict each AQ base reduces to 4L and every scaled shear to at most 5L. Exhaust all scaling exponents, counting lengths and comparing the coefficient orbit to all nonzero elements. Verify matrix agreement before and after reduction on the two extremes, zero, and a deterministic stride of 997. Decompose determinant-one targets into at most four shears using both pivot cases. Test a fixed grid of products U(x)L(y)U(z) with x,y,z in 0,1,2,−1,17, plus upper triangular targets with diagonals 1,2,−1,17 and upper entries from the same grid. Pad to 20L, checking identity on both small fields, the large target and exact length. Retain the sufficient bound separately from the minimum. Same limits as AC. [pcc:unverified]
+
+## AS. Single-period isolated shears
+
+Search for length-L upper shear words by fixing the first column. Use chronological runs Bˣ Aʸ Bᶻ Aʷ Bᵛ Aᵗ with positive x,y,z in the first 512 multiples of 55. Determine w,v modulo L to return the first column to (1,0), require multiples of 55 and x+y+z+w+v<L, then take t as the remainder. Skip singular or scalar cases. Inspect at most 5,000,000 triples in lexicographic order. Preserve partial coverage if the cap binds. [pcc:unverified]
+
+Moving k copies from the final A run to the start preserves length and small-group identity while multiplying the upper shear coefficient by 3ᵏ. Test whether such intervals cover all nonzero coefficients. Verify every accepted seed on all three primes, every coefficient by recurrence and regularly sampled rotations by direct matrix powers. Exchange A and B to test lower shears by conjugation. Same limits as AC, no timing claim.

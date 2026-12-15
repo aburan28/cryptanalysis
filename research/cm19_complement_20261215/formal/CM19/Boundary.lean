@@ -263,4 +263,39 @@ theorem lastReturn (n:Nat) (small:n < 86) (same:n%55=31) : n=31 := by omega
 #print axioms fillLastGap
 #print axioms cumulativeWindow
 #print axioms lastReturn
+
+def upper (x:R) (v:R × R) := (v.1+x*v.2,v.2)
+def lower (y:R) (v:R × R) := (v.1,v.2+y*v.1)
+
+theorem scaleUpper (k z x:R) (v:R × R) :
+    let g := fun w:R × R => (w.1+z*w.2,k*w.2)
+    g (upper (k*x) v) = upper x (g v) := by
+  simp [upper]; grind
+
+theorem scaleLower (k z x:R) (v:R × R) :
+    let g := fun w:R × R => (k*w.1,w.2+z*w.1)
+    g (lower (k*x) v) = lower x (g v) := by
+  simp [lower]; grind
+
+theorem threeShears (a b c d t:R) (det:a*d-b*c=1) (inv:c*t=1) (p q:R) :
+    upper ((a-1)*t) (lower c (upper ((d-1)*t) (p,q))) =
+    (a*p+b*q,c*p+d*q) := by
+  have cross : b=(a*d-1)*t := by
+    calc
+      b=b*(c*t) := by rw [inv]; grind
+      _=(a*d-1)*t := by grind
+  simp only [upper,lower,Prod.mk.injEq]
+  rw [cross]
+  grind
+
+theorem pivotShears (a b d:R) (det:a*d=1) (p q:R) :
+    lower (-1) (upper ((a-1)*d) (lower a (upper ((b+d-1)*d) (p,q)))) =
+    (a*p+b*q,d*q) := by
+  rw [threeShears a b a (b+d) d (by grind) det]
+  simp [lower]; grind
+
+#print axioms scaleUpper
+#print axioms scaleLower
+#print axioms threeShears
+#print axioms pivotShears
 end CM19

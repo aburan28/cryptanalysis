@@ -138,3 +138,7 @@ Boundary.lean verifies the exact integer difference for chronological words 87 a
 ## AN and AO
 
 Boundary.lean proves fillLastGap for two surjections whose images of the last missing input differ. The two window lemmas check the residue arithmetic for lengths 32 through 86. Instantiating the permutations, the determinant periods and the exact frontier uses the written argument and finite enumeration. [pcc:unverified]
+
+## AP through AR
+
+Boundary.lean proves the upper and lower conjugation identities and the three- and four-shear formulas under explicit unit and determinant hypotheses. The field orders, eigenvalue search, isolation and positive word lengths are computational or written arguments. [pcc:unverified]
