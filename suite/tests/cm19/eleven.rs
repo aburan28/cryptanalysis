@@ -1617,3 +1617,109 @@ fn cm19_large_component() {
         json!({"periods":periods,"period":period,"i":i,"j":j,"matrix":m,"lambda":lambda,"power":e,"u":u,"bit":bit,"v":v,"line_det":det})
     );
 }
+
+type Runs = Vec<(usize, i64)>;
+
+fn evaluate_runs(path: &Runs, p: i64) -> Matrix {
+    let letters = successors(ID);
+    path.iter().fold(ID, |m, &(b, n)| {
+        assert!(n >= 0);
+        product(power(letters[b], n, p), m, p)
+    })
+}
+
+fn reverse_runs(path: &Runs) -> Runs {
+    path.iter()
+        .rev()
+        .map(|&(b, n)| (b, (-n).rem_euclid(LARGE - 1)))
+        .collect()
+}
+
+fn conjugate_runs(path: &Runs, bit: usize, k: i64) -> Runs {
+    let mut out = vec![(bit, (-k).rem_euclid(LARGE - 1))];
+    out.extend_from_slice(path);
+    out.push((bit, k));
+    out
+}
+
+fn shear(bit: usize, x: i64) -> Matrix {
+    let mut out = ID;
+    out[1 + bit] = x.rem_euclid(LARGE);
+    out
+}
+
+fn isolated_paths() -> [Runs; 2] {
+    let p = LARGE;
+    let (i, j, m) = repeated_root();
+    let lambda = (m[0] + m[3]) * (p + 1) / 2 % p;
+    let [x, y] = fixed_column([m[0] - lambda, m[1], m[2], m[3] - lambda]);
+    [0, 1].map(|bit| {
+        let step = successors(ID)[1 - bit];
+        let mut line = [x, 0, y, 0];
+        let k = (0..p - 1)
+            .find(|_| {
+                if line[2 - 2 * bit] == 0 {
+                    return true;
+                }
+                line = product(step, line, p);
+                false
+            })
+            .expect("axis not reached");
+        let h = conjugate_runs(&vec![(0, i), (1, j)], 1 - bit, k);
+        let g = evaluate_runs(&h, p);
+        assert_eq!((g[0], g[3], g[2 - bit]), (lambda, lambda, 0));
+        assert_ne!(g[1 + bit], 0);
+        let mut path = reverse_runs(&h);
+        path.extend(conjugate_runs(&h, bit, 55));
+        let result = evaluate_runs(&path, p);
+        assert_ne!(result, ID);
+        assert_eq!(result, shear(bit, result[1 + bit]));
+        for q in [11, 23] {
+            assert_eq!(evaluate_runs(&path, q), ID);
+        }
+        path
+    })
+}
+
+fn scaled_path(base: &Runs, bit: usize, x: i64) -> Runs {
+    let p = LARGE;
+    if x.rem_euclid(p) == 0 {
+        return Vec::new();
+    }
+    let mut value = x.rem_euclid(p);
+    let target = evaluate_runs(base, p)[1 + bit];
+    let k = (0..p - 1)
+        .find(|_| {
+            if value == target {
+                return true;
+            }
+            value = 3 * value % p;
+            false
+        })
+        .unwrap();
+    conjugate_runs(base, bit, k)
+}
+
+#[test]
+fn cm19_isolated_shears() {
+    for (bit, base) in isolated_paths().iter().enumerate() {
+        println!(
+            "{}",
+            json!({"axis":bit,"base":base,"matrix":evaluate_runs(base,LARGE)})
+        );
+        for x in [0, 1, 2, -1, 17] {
+            let path = scaled_path(base, bit, x);
+            assert_eq!(evaluate_runs(&path, LARGE), shear(bit, x));
+            for q in [11, 23] {
+                assert_eq!(evaluate_runs(&path, q), ID);
+            }
+            let length = path.iter().map(|&(_, n)| n).sum::<i64>();
+            assert_eq!(length % (LARGE - 1), 0);
+            assert!(length <= 6 * (LARGE - 1));
+            println!(
+                "{}",
+                json!({"axis":bit,"coefficient":x,"length":length,"runs":path})
+            );
+        }
+    }
+}
