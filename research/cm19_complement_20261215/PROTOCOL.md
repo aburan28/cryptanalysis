@@ -433,3 +433,7 @@ Retain CR’s seven-step dependency graph. Allow independent cyclic rotations of
 ## CU. Share the trace test with the projection
 
 Compare on the unchanged AE panel. Use direct cached seven, trace via T₁₁=P+πT₁₀ tested by equality with −P, and a trace test sharing X₁=P+π³P with the projection. Compute T₆=X₁+πX₁+π²X₁ and test T₆+π⁶T₆=P since T₁₂=T₁₁+P. On acceptance retain both πP and X₁ and any intermediate Frobenius shifts already computed. For matched controls use equality-based admission before the quotient and the previous trace-first word. Charge input, setup, accepted and rejected cases and repeat all arms. Record the break-even accepted fraction for the measured class averages, keeping workloads explicit. Same limits as AC. [pcc:unverified]
+
+## CV. Lower bound for one-equality membership
+
+Can a single equality between two computed points test D with fewer than four group additions? Search all normalized circuits through four additions including the final subtraction. A nonzero map with kernel D must be zero on K and a nonzero multiple of eleven modulo 121 on S. Check the trace as a positive control. Retain any counterexample and distinguish this model from coordinate tests or multibranch algorithms. Same limits as AC. [pcc:unverified]

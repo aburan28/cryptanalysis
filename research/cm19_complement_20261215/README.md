@@ -997,3 +997,19 @@ The [rotation test](ct/tests.stdout) at e165fc4c0 covered 11⁷ assignments and 
 The [first 90-test pass](combined-cs/tests.stdout) was followed by an isolated [parity lint failure](lint-cs/stderr). The correction uses the unsigned integer divisibility method and retains the original CR sample. [pcc:unverified]
 
 Build the Seven additions report from reports with two passes of pdflatex on run-20261215T2153Z/seven.tex. The [integrated target](combined-ct/tests.stdout) and [isolated lint](lint-ct/command) share a source revision.
+
+## CU. Which admission test pays for itself?
+
+A trace-zero test only needs to compare πT₁₀(P) with −P. A second version uses X₁=P+π³P and T₆=X₁+πX₁+π²X₁. The equality T₆+π⁶T₆=P tests the same condition because π¹¹P=P. Retain πP, X₁ and π²X₁ for the seven-addition word. The two extra shared terms save a sum and further shifts on accepted inputs, but computing the test requires an extra Frobenius on every rejection. [pcc:unverified]
+
+[CU](cu/tests.stdout) at 6d2e95cd2 gives the following extension multiplication counts with the same AE fixture. The first version followed by the cached word minimizes the observed total, saving 20,592 over CS trace-first. The savings come from testing equality directly and retaining intermediate values. [pcc:unverified]
+
+| Arm | 33 admitted | 330 rejected | Total including 33,918 common |
+|---|---:|---:|---:|
+| CS trace-first | 33,021 | 153,450 | 220,389 |
+| Direct cached | 19,062 | 192,390 | 245,370 |
+| Equality then quotient | 54,357 | 133,980 | 222,255 |
+| Equality then cached | 31,899 | 133,980 | 199,797 |
+| Shared test and word | 28,269 | 139,590 | 201,777 |
+
+Hold each class average fixed and vary the accepted fraction p. The first equality test with the cached word costs 17 fewer multiplications per rejection than the shared test, but 110 more per acceptance. They tie at p=17/127. The shared test saves 160 per rejection against the direct cached word and loses 279 per acceptance, tying at 160/439. Thus the least-cost choice among these arms passes from equality to shared to direct at those thresholds. This interpolation does not estimate a real acceptance distribution. [pcc:unverified]
