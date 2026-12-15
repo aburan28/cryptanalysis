@@ -2775,3 +2775,124 @@ fn cm19_scalar_controls() {
         serde_json::json!({"conversion":conversion,"independent_cached":stats,"max_loss":losses.iter().max()})
     );
 }
+
+fn sign_plan(m: Plane, path: &Program, flags: usize) -> (Program, [i64; 2], u32) {
+    let mut live = [bit(11) | bit(1), 0];
+    let mut changes = 0;
+    let mut steps = Vec::new();
+    let request = |x: i64, live: &mut [u64; 2], changes: &mut u32| {
+        let slot = usize::from(x < 0);
+        if live[slot] & bit(x) == 0 {
+            assert_ne!(live[1 - slot] & bit(x), 0);
+            *changes += 1;
+            live[slot] |= bit(x);
+        }
+    };
+    for (i, &(a, b)) in path.iter().enumerate() {
+        let sign = if flags & (1 << i) == 0 { 1 } else { -1 };
+        let (x, y) = (sign * a, sign * b);
+        request(x, &mut live, &mut changes);
+        request(y, &mut live, &mut changes);
+        steps.push((x, y));
+        let z = sum_code(x, y);
+        live[usize::from(z < 0)] |= bit(z);
+    }
+    let [a, b, c, d] = m;
+    let rows = [signed_code(a, b), signed_code(c, d)];
+    for x in rows {
+        request(x, &mut live, &mut changes);
+    }
+    (steps, rows, changes)
+}
+
+fn scheduled(p: Inputs, plan: &(Program, [i64; 2], u32)) -> Inputs {
+    use super::elliptic_a::{add_base, EP};
+    let mut slots = [None; 132];
+    let index = |a: i64| a.unsigned_abs() as usize + 66 * usize::from(a < 0);
+    slots[index(11)] = Some(p[0]);
+    slots[index(1)] = Some(p[1]);
+    let fetch = |x: i64, slots: &mut [Option<EP>; 132]| {
+        if let Some(q) = slots[index(x)] {
+            return q;
+        }
+        let q = slots[index(-x)]
+            .unwrap()
+            .map(|(x, y)| (x, super::field_d::sub(0, y)));
+        slots[index(x)] = Some(q);
+        q
+    };
+    for &(a, b) in &plan.0 {
+        let r = add_base(fetch(a, &mut slots), fetch(b, &mut slots));
+        slots[index(sum_code(a, b))] = Some(r);
+    }
+    plan.1.map(|x| fetch(x, &mut slots))
+}
+
+#[test]
+fn cm19_sign_plan() {
+    use super::elliptic_a::points;
+    use super::field_d::{counts, reset};
+    let pts = points();
+    let mut stats = [[0; 3]; 7];
+    let mut changes = std::collections::BTreeMap::new();
+    let mut losses = Vec::new();
+    let mut prior = [0; 3];
+    for (m, path) in shared_programs() {
+        let best = (0..1 << path.len())
+            .map(|flags| sign_plan(m, &path, flags))
+            .min_by_key(|t| t.2)
+            .unwrap();
+        let old = sign_plan(m, &path, 0);
+        let mut cost = [0u64; 7];
+        for &x in &pts {
+            for &y in &pts {
+                let p = [x, y];
+                reset();
+                let z = scheduled(p, &best);
+                cost[0] += counts()[1];
+                reset();
+                assert_eq!(scheduled(p, &old), z);
+                cost[1] += counts()[1];
+                reset();
+                assert_eq!(eval_shared(m, &path, p), z);
+                cost[2] += counts()[1];
+                for (i, total) in cost[3..].iter_mut().enumerate() {
+                    reset();
+                    assert_eq!(scalar_control(m, p, i + 1), z);
+                    *total += counts()[1];
+                }
+            }
+        }
+        assert_eq!(cost[1] - cost[0], 110 * u64::from(old.2 - best.2));
+        assert!(cost[2] >= cost[0]);
+        let cached = *cost[3..].iter().min().unwrap();
+        let bucket = |c| {
+            if c < cached {
+                0
+            } else if c == cached {
+                1
+            } else {
+                2
+            }
+        };
+        stats[path.len()][bucket(cost[0])] += 1;
+        prior[bucket(cost[2])] += 1;
+        *changes
+            .entry((bucket(cost[2]), bucket(cost[0])))
+            .or_insert(0) += 1;
+        if cost[0] > cached {
+            losses.push((cost[0] - cached, m));
+        }
+        if CH_MATRICES.contains(&m) {
+            println!(
+                "{}",
+                serde_json::json!({"m":m,"best":best,"cost":cost,"cached":cached})
+            );
+        }
+    }
+    assert_eq!(prior, [1144, 88, 88]);
+    println!(
+        "{}",
+        serde_json::json!({"stats":stats,"changes":changes.into_iter().collect::<Vec<_>>(),"worst":losses.iter().max()})
+    );
+}
