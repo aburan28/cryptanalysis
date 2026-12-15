@@ -246,3 +246,13 @@ For sharpness put C=A₀−A₁. Direct multiplication gives A₀ C A₁=3C and 
 This vanishes at precision m and survives at m+1. At m=1 use 00 versus 10, with difference A₀ C divisible by three but not nine. Appending the same steps gives collisions at every longer length. Thus for n≥2 the least sufficient exponent is ceil((n+2)/2). This shows exactly how much geometric information a prescribed torsion test can certify in this family. It gives no scalar solver. [pcc:unverified]
 
 The [boundary enumeration](precision-u/tests.stdout) tested every word through the first collision for m=1,…,9. At m=9 the first sixteen levels were injective. The 131,072 length-17 words gave 130,560 distinct actions. Both basis columns matched a separate modular recurrence. For m=1 all 81 pairs of archived quartic torsion inputs gave equal results under 00 and 10. These are exact geometric torsion controls. They do not imply any reduction in scalar recovery cost. [pcc:unverified]
+
+## Which words collide at the boundary?
+
+For m≥2 put k=m−2. At length 2m−1, the common prefix of k letters and the common suffix of m letters leave only one possible differing bit. For a prefix p, write p* for its reversal with every bit toggled. Then all boundary collisions are precisely [pcc:unverified]
+
+    p 0 p* h     versus     p 1 p* h,     length(h)=2.
+
+To see sufficiency, write P for the prefix matrix and P* for that of p*. The two identities A₀ C A₁=A₁ C A₀=3C give P* C P = 3ᵏ C by successively removing the innermost complementary pair. Each column of C satisfies Z=4Q modulo nine. By R every two-letter matrix H therefore kills these columns modulo nine. Hence H P* C P vanishes modulo 3ᵐ. [pcc:unverified]
+
+For necessity take an arbitrary suffix matrix S of length m with S C P zero modulo 3ᵐ. The image of C P contains a primitive vector because C modulo three has kernel the diagonal and P modulo three has image an axis, or P is the identity for k=0. A primitive vector belongs to only one graph line Z=sQ at this precision, since its second coordinate must be a unit. The kernel of S therefore coincides with the kernel of H P* for either choice of each final bit. By R this forces its first k letters to be p*. There are 2ᵏ choices of p and four of h. Each collision class has exactly two words and there are 2ᵐ such pairs. For m=1 the last bit alone distinguishes the two actions, again giving two pairs. [pcc:unverified]

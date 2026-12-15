@@ -91,3 +91,9 @@ Predict that 01010 minus 10101 is [11] times N=((2,w),(b,−2)), with N²=[9]I i
 ## U. Sharp detection by full 3-power torsion
 
 At precision 3ᵐ compare matrices on the entire torsion module. Predict first same-length collisions at depth two for m=1 and at depth 2m−1 for m≥2. Prove separation using the prefix from R and cancellation of the last step modulo three. For sharpness use C=A₀−A₁, A₀ C A₁=3C, and A₀² C divisible by nine. Check exact-length matrix counts and the constructed colliding words at m=1 through 9. Require the candidate pair to separate at the next precision. Use a literal matrix product and a separate action on the two basis inputs. Compare an actual level-one collision with all archived three-torsion points. No randomized sampling, wall-clock or solver comparison.
+
+## V. Classify every pair at the first collision depth
+
+Post hoc model suggested by U. At m≥2 let k=m−2. Predict every collision at length 2m−1 has the form prefix, one differing bit, reversed complemented prefix, two identical terminal bits. The last two bits mean a common two-bit word, allowing 00,01,10,11. There should be 2ᵐ unordered pairs and no larger classes. At m=1 both one-bit suffixes should collide on changing the first bit.
+
+Group two-column actions by their full modular matrix independently of the predicted label. Require equality of the actual and predicted sets of unordered pairs. Use m=1 through 10, with level ten held out from U. Check a one-bit perturbation for every matched interior when m≥3. Test direct divisibility and separation at the next precision. Preserve every mismatch.
