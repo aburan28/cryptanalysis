@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Common packs with twelve seven-large lows (Codex, started 2026-12-14, branch research/multiset-twelve-20261214, PR #2918)
 - [x] Site 93 at the minimum seven-large count (Codex, started 2026-12-14, branch research/multiset-site93-20261214, PR #2917)
 - [x] Joint endpoint tests at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-joint-endpoints-20261214, PR #2916)
 - [x] Five-fiber integrality obstruction for scaled singletons (Codex, started 2026-12-14, branch research/multiset-half-count-20261214, PR #2915)
