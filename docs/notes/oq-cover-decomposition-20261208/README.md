@@ -324,6 +324,42 @@ like-for-like `rhop`. These are ratios at one size on one toy family with a
 special order-14 automorphism, reported as distance remaining, **not** as a
 beat-rho claim or an exponent. `[pcc:unverified]`
 
+### 6.1 A sub-1 distance-to-rho cell is an artifact of the planted subgroup order `N`, not the method (cross-lever)
+
+A caution that applies to every distance-to-rho column in this programme, not
+just this note's. **Derived-here:** the matched-rho cost is `√(πN/2)` in the
+prime subgroup of order `N` that the instance plants (§2), so it scales as
+`√N`. The index-calculus `total` (factor base `≈ q`, relations, and the sparse
+linear algebra) depends on `q` and the genus, and is **essentially independent
+of which prime subgroup of that fixed `#J` is targeted** — at fixed `q` it does
+not move with `N`. Hence the ratio
+
+> `total / rho_model ≈ IC(q) / (c · √N)`
+
+rises and falls with `√N` at fixed `q`. On a toy instance whose planted prime
+subgroup happens to be small, index calculus can read **below** the rho model
+for a reason that has nothing to do with the method — it is an instance
+artifact of a small `N`, not a measured sub-rho exponent.
+
+**Evidence (cross-lever, `[pcc:unverified]`).** Two sibling levers show the
+ratio tracking `N`, not the lever and not `q`:
+
+* **Lever 7** (`hec-fq2-20261208`, checked against its README here): at a single
+  `p = 197` (fixed `q = p² `), the `total`/`rhop`-model ratio is `79.70`, (mid),
+  `0.873` for the three sub-instances with `N = 31, 41, 44` bits
+  ([table](../../../suite/docs/highgenus/evidence/hec-fq2-20261208/README.md)) —
+  a ~90× swing driven only by `N`, with the `N = 44`-bit (near-`q³`) cell the
+  only one below 1.
+* **Lever 5** (folded arm; figures reported cross-session by the orchestrating
+  session and **not independently checked in this checkout**, pending its
+  evidence PR): `total`/rho-model `4.66, 0.346, 0.492, 0.163, 11.5` across
+  `p = 1009 … 8011` — non-monotone in `p`, tracking the planted `N`.
+
+**Therefore:** any distance-to-rho cell below `1` is an instance artifact; cells
+at different `nb` (different `N`) are not comparable; and **no beats-rho claim
+follows from any of them.** This note's own below-1 cells in §6 (the order-14
+arm vs `rhopa`) are reported under exactly this caveat. `[pcc:unverified]`
+
 ---
 
 ## 7. Summary: derived exponents for `g = 3`
