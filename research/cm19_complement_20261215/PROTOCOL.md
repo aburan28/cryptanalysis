@@ -305,3 +305,7 @@ For the fixed-last search at depths zero through twelve, count the invertible pr
 ## BO. Literal polarized chains on points
 
 Replay the first BM mixed k=1 witness, indices 21,5,30,13,33,23,0,17,7,167, on the AX panel. Verify the exact product. After W admission evaluate UQ and compare literal chronological steps, the collapsed geometric matrix, and reduction to the known Frobenius eigenvalue on the primary group. All three must match the shared trace control. Apply signed leading-bit ladders, share Frobenius images within each matrix, avoid multiplying zero and repeat the first arm. Check each prefix against direct action of the cumulative matrix in the primary module outside the arithmetic counters. Record separate rejection and admission vectors, common setup and verification. Same AC limits. [pcc:unverified]
+
+## BP. Primitive polarized chains at three
+
+The BO2 matrix has all entries divisible by three. Repeat the multiplier-eleven-last search for all ten targets, requiring the composite matrix nonzero modulo three. Track the image line of the cubic prefix over the nine-element field, discarding a transition precisely when it kills that line. Show why this extra state suffices and why the final step does not affect primitivity. Check all first witnesses over the order and compare to BL, through at most twelve cubic steps. Retain any delays or missing cases. Count the common powers of three in all BM witnesses as a separate control. Same limits as AC. [pcc:unverified]

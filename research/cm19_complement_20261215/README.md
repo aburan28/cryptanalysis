@@ -706,3 +706,18 @@ Hence F′=FC*/3 is integral, has multiplier 11·3ⁿ⁻¹ and F′C=F. Inductio
 Write the accepted columns as v modulo eleven and 11w modulo 121. The pair (v,w) acts on the two retained coordinates. Its determinant, when nonzero, is ±3ⁿ by the determinant argument in BL. The [slice enumeration](bn/tests.stdout) matched the variable-position and fixed-last sets through depth eight. At depth seven there are 1,144 invertible actions per sign into the product and 1,292 into the mixed form. At eight both reach the upper bound of 1,320 per sign, with 120 additional singular actions per form. [pcc:unverified]
 
 At least one cubic transition enters each endpoint. On the projected pair it acts by the same invertible reduced matrix on both columns. Its determinant is ±3, so a pair of full slices maps onto the next pair of full slices. Thus all invertible actions with these determinants occur at every depth from eight onward. For the ten prescribed mixed targets the exact criterion is n≥6 and 4k=±3ⁿ modulo eleven. The two additional depths follow directly from BK and BN. This does not make the two-output map faithful on the entire input, since the rational kernel line remains. [pcc:unverified]
+
+## A ten-step chain on the curve
+
+BO2 used the BM witness for k=1, a sequence of nine cubic steps then one multiplier-eleven step. It yields the matrix with rows (369−147π,330+33π) and (462+123π,513+147π). Each step acts on coordinates after applying U to the admitted W and the companion Q. The [point replay](bo2/tests.stdout) checked all 1,320 intermediate pairs separately against the cumulative matrices acting on the cyclic primary table. The [initial build failure](bo/compile.stderr) required explicit quadratic coefficient types. [pcc:unverified]
+
+The four accepted vectors in each record use this order. Each block has eleven admitted pairs. [pcc:unverified]
+
+| Evaluation | First block multiplications | Range over twelve blocks |
+|---|---:|---:|
+| Literal steps | 74,230 | 73,957–77,508 |
+| Collapsed matrix | 76,370 | 72,042–79,648 |
+| Primary reduction | 31,260 | 31,260–34,538 |
+| Shared trace | 19,496 | 19,496–22,774 |
+
+The literal steps require fewer multiplications than the collapsed matrix in eleven blocks. The comparison reverses in row two. Primary reduction uses Frobenius scalar 23 on the 121-primary part and rationality on the first coordinate. Shared trace avoids the second quotient and won every block. The four arms agreed on the 110 rejected queries per direction including their arithmetic costs. Setup cost 12,200 and panel generation 14,160 multiplications. Prefix verification is separately charged. These counts apply to the stated signed ladders and affine implementation. No solver advantage follows. [pcc:unverified]
