@@ -541,3 +541,11 @@ Using the complete shell enumeration from BG, test mixed-to-mixed similitudes wi
 ## DV. Coordinate replay of the two polarized transfers with five intermediate cubics
 
 Use the fixed CA words for k=2 and l=5 with the depth-five DU word. Recompose each matrix, check polarization, and verify the two trace outputs on all 121 quotient representatives W=iS+T₀, Q=jS+2T₀ for i,j from zero to ten, where T₀ is the order-B test generator. Replay a second panel translated by rational points. Compare literal matrix steps, three composed matrices, DQ plus trace on either side of the composed bridge and the direct two-trace formula with the same outputs. Include the U factors in geometric execution. Use DP arithmetic with setup and input generation. Check output distinctness and recover both traces. This tests the mixed coordinates on the finite group, with no assertion about a general solver. Same limits as AC. [pcc:unverified]
+
+## DW. Minimum multiplier for the exact two-block construction
+
+For an integral mixed-to-mixed intermediate matrix of multiplier h require s=0 modulo 121 and the output (TQ,TQ+TW). Require bk=1 and tl=1 modulo eleven with DT notation. Test all h through 729 by completed shells, including multiples of eleven if the determinant is a unit on the primary component. Bucket the second columns by first entry modulo 121. Record the first feasible h, first separable h, and the least h·3^(n(k)+n(l)−22) using the BY minimum depths for both outer blocks, with and without separability. Verify each winning matrix by independent Gram and residue evaluation. DV gives a bound 243·3^(11+12−22)=729. This optimization keeps both outer blocks in the fixed family. Same limits as AC. [pcc:unverified]
+
+## DX. Direct mixed polarized realization of the trace pair
+
+Prove the entrywise divisibility condition by T for every integral matrix inducing (TQ,TQ+TW) on H². Reduce the mixed multiplier problem to a residual matrix acting by rows (0,1),(1,1) modulo π−1. Search completed shells through residual multiplier 729 for both unrestricted and separable minima. Check any winner by Gram identity, primary and complementary actions and determinant. Preserve the finite exclusion if none qualify. Compare geometric multipliers with DW separately from evaluation costs. Same limits as AC. [pcc:unverified]

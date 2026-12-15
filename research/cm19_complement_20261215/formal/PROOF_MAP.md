@@ -190,3 +190,5 @@ DF uses thirdRotation, unitIdempotent and orthogonalComponents for identities in
 DI–DL use mixtureDifference for the cost identity at orders eleven and 253, pairPrimary and pairOther for the closed scalar congruences, and pairWeights for the power-of-two comparisons. Audit 56 passed 231 declarations. The affine branch argument, centered search and point checks are external. [pcc:unverified]
 
 DM–DP use complementaryRecovery for subtraction, matrixSetupSaving for the source count inequality, normBlocks for regrouping conjugates and normInverse for the inversion formula. Audit 57 passed 235 declarations. Finite search coverage, field construction, implementation and benchmarks are checked separately. [pcc:unverified]
+
+DR–DV use traceThree for the short trace multiple, bridgeFormula in the scalar ring for the composition, bridgeDeterminant and bridgeRecovery for the two rational rows. Audit 58 passed 239 declarations. The polarized paths, residue enumeration and mixed-coordinate costs are separate checks. [pcc:unverified]

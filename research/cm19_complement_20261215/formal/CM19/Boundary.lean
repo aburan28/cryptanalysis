@@ -842,4 +842,27 @@ theorem normInverse (x t v:R) (hn:x*t=v) (hu:v^6=1) :
 #print axioms matrixSetupSaving
 #print axioms normBlocks
 #print axioms normInverse
+
+theorem traceThree (x:R) (h:x^11=1) :
+    let v := (1+x)*(1+x^2)*(1+x^3)*(1+x^4)
+    v+x^2+x^5*v=3*(1+x+x^2+x^3+x^4+x^5+x^6+x^7+x^8+x^9+x^10) := by grind
+
+theorem bridgeFormula (r t k l a b c d x y:R) (hr:r*t=t) (ht:t^2=0) :
+    let p := r*x
+    let q := p+k*t*y
+    let z := r^2*(a+b)*x+b*k*t*y
+    r*(a*p+b*q)=z ∧ r*(a*p+b*q)+l*t*(c*p+d*q)=z+l*(c+d)*t*x := by grind
+
+theorem bridgeDeterminant (w b k l t:R) :
+    w*(b*k)-(w+l*t)*(b*k)= -(b*k*l*t) := by grind
+
+theorem bridgeRecovery (u v a b c x y:R) (ha:u*a=1) (hb:v*b=1) :
+    let p := c*x+a*y
+    let q := p+b*x
+    v*(q-p)=x ∧ u*(p-c*(v*(q-p)))=y := by grind
+
+#print axioms traceThree
+#print axioms bridgeFormula
+#print axioms bridgeDeterminant
+#print axioms bridgeRecovery
 end CM19

@@ -1194,3 +1194,18 @@ If s=11w then b and t are units by the determinant condition sd−bt. Dividing b
 [DU](du/tests.stdout) at 8f5588717 used the complete norm shells of BG. There are no mixed similitudes with first row sum zero modulo eleven for multipliers one through three. At multiplier four exactly four of sixteen qualify, all separable. One has rows (−2−2π,4) and (5+π,2+2π). Separability follows from the constant term of the determinant being nonzero modulo seven, since dπ=0. Through multiplier ten no first row sum vanishes modulo 121. The stricter condition is open above that range for general multipliers. [pcc:unverified]
 
 For purely cubic intermediate paths, the current form and the image of (1,1) modulo 121 suffice to determine every next state. Retaining one representative at each exact depth preserves reachability, since both tests depend only on the terminal form and first coordinate. The first depths are four for vanishing modulo eleven and five modulo 121. Recomposing the selected words gave multipliers 81 and 243 and verified the mixed Gram identity. The five-step word has residues (49,72,103,60) in row order. It has s=0 modulo 121, b=6 and t=9 modulo eleven. Taking k=2 and l=5 therefore gives (TQ,TQ+TW) exactly. [pcc:unverified]
+
+## DV. Thirty polarized transitions recover both traces
+
+Compose the twelve CA steps at k=2, the five DU steps and the thirteen CA steps at l=5 in that order. Each CA block also includes U on both inputs. The two scalar applications are separate from the thirty counted transitions. The intermediate residues and DT give the output (TQ,TQ+TW). Subtraction returns TW. This preserves and reflects relations on H²/D². The full input has kernel D². [pcc:unverified]
+
+[DV](dv/tests.stdout) at a62f29dbd406 covers every trace pair on each of two panels. The baseline uses W=iS+T₀ and Q=jS+2T₀ with i,j from zero through ten and T₀ of order B. The second adds 11S and 22S respectively. Both added points have zero trace. Each method returned 121 distinct answers per panel and recovered both traces. All methods use DP and include matrix setup, fixture and the final subtraction check. Literal means the induced matrix action of every step in mixed coordinates. The counts exclude construction and evaluation of curve correspondences in divisor coordinates. [pcc:unverified]
+
+| Coefficient products | Baseline | Translated |
+|---|---:|---:|
+| Literal steps | 129,976,668 | 131,477,600 |
+| Three matrix products applied separately | 128,005,628 | 132,377,465 |
+| DQ plus trace around the middle matrix | 30,571,447 | 31,355,569 |
+| Two direct traces and a sum | 8,195,893 | 8,267,701 |
+
+The direct control dominates on both panels. Precomposing each block reverses its ranking relative to literal steps under translation. The geometric construction establishes realizability but gives no measured solver advantage. [pcc:unverified]
