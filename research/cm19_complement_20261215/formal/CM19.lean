@@ -10,3 +10,4 @@ import CM19.Trace
 import CM19.Alternate
 import CM19.History
 import CM19.Collision
+import CM19.Boundary
