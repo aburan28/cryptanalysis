@@ -337,3 +337,7 @@ For the same 130 sign representatives, compare both the residual matrix and the 
 ## BW. Which degree-eleven differences are observable?
 
 For the BV sign representatives restore U and evaluate on H² and D × H using π=23 on the cyclic component of order 121. Classify action counts per k and jointly. Count equalities of pairs by the rank of the two difference rows modulo eleven after removing the common rational residue. Independently enumerate all 121 residue input pairs and check their coincidence counts. Determine the maximum number of different outputs attainable on one input and exhibit a smallest input set distinguishing all distinct actions on each domain. Use (W,Q) coordinates, no change to required outputs. Same limits as AC. [pcc:unverified]
+
+## BX. Full action evaluation on coordinates
+
+Take all 130 representatives and four coefficient pairs (1,0), (0,1), (1,4), (11,1), with nonzero complementary offsets t,2t as in BO. Verify every output against the primary coordinate table. Compare residual matrix evaluation after U on each input, direct residue scalars after both U evaluations, and the BW formula using ρW, TW=(π−1)UW and the short sum TQ. Charge setup and generation separately. Use independent fresh calls, replay costs and report totals per pair in the existing field counters. This evaluates unrestricted maps with no membership test or rejection by design. No extrapolation to the earlier admission comparison. Same limits as AC. [pcc:unverified]
