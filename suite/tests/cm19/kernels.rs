@@ -5406,3 +5406,80 @@ fn cm19_cubic_trace() {
         serde_json::json!({"dequeued":layers,"seen":seen.len(),"capped":capped,"winner":winner})
     );
 }
+
+fn split_transition(
+    m: Block,
+    h: i64,
+    t: Transition,
+    k: i64,
+    first: bool,
+) -> Option<(Block, Block)> {
+    let scaled = if first {
+        compose_order(m, adjoint(t))
+    } else {
+        compose_order(adjoint(t), m)
+    };
+    if scaled.iter().flatten().any(|v| v % k != 0) {
+        return None;
+    }
+    let rest = scaled.map(|x| x.map(|v| v / k));
+    let other = Transition {
+        src: if first { t.dst } else { true },
+        dst: if first { true } else { t.src },
+        entries: rest,
+    };
+    let (r, l) = if first { (t, other) } else { (other, t) };
+    assert!(r.src && r.dst == l.src && l.dst);
+    assert_eq!(compose_order(l.entries, r.entries), m);
+    for (step, v) in [(t, k), (other, h / k)] {
+        let [a, b, c, d] = step.entries;
+        assert_eq!(
+            compose_order(adjoint(step), step.entries),
+            ONE.map(|z| z.map(|x| x * v))
+        );
+        let det = add(mul(a, d), mul(b, c).map(|x| -x));
+        assert_ne!(det[0] % 7, 0);
+    }
+    Some((r.entries, l.entries))
+}
+#[test]
+fn cm19_separable_chain() {
+    use std::collections::BTreeMap;
+    let mut factors = BTreeMap::new();
+    let mut minima = [None; 2];
+    let mut tested = 0;
+    for h in 68i64..=729 {
+        let divisors: Vec<_> = (2..=h.isqrt()).filter(|v| h % v == 0).collect();
+        if divisors.is_empty() {
+            continue;
+        }
+        for m in trace_winners(h) {
+            if !bridge_check(m, h) {
+                continue;
+            }
+            for &k in &divisors {
+                let small = factors.entry(k).or_insert_with(|| transitions_at(k));
+                for &t in small.iter() {
+                    for first in [true, false] {
+                        if !(if first { t.src } else { t.dst }) || (!first && k * k == h) {
+                            continue;
+                        }
+                        let via = if first { t.dst } else { t.src };
+                        tested += 1;
+                        if let Some((r, l)) = split_transition(m, h, t, k, first) {
+                            let first_multiplier = if first { k } else { h / k };
+                            minima[usize::from(via)].get_or_insert((h, first_multiplier, r, l));
+                        }
+                    }
+                }
+            }
+        }
+        if minima.iter().all(Option::is_some) {
+            break;
+        }
+    }
+    println!(
+        "{}",
+        serde_json::json!({"divisions":tested,"split_mixed":minima})
+    );
+}
