@@ -745,4 +745,21 @@ theorem shiftedPrimary (s:R) (h:s^2=0) (n:Nat) :
 #print axioms sharedTwelve
 #print axioms traceDifference
 #print axioms shiftedPrimary
+
+theorem sharedEleven (x:R) :
+    let v := (1+x^3)*(1+x+x^2)
+    v+x^5*(v-1)=1+x+x^2+x^3+x^4+x^5+x^6+x^7+x^8+x^9+x^10 := by grind
+
+theorem reuseComparison (u v a b c:R) (h:u+a*v=0) :
+    b*u+c = c-b*a*v := by grind
+
+theorem signedCancellation (a b u v s t:R) (hk:a+s*b=0)
+    (hr:u+s*v=t) (ht:t*t=1) :
+    t*(a+s*b)=0 ∧ t*(u+s*v)=1 := by
+  rw [hk, hr]
+  grind
+
+#print axioms sharedEleven
+#print axioms reuseComparison
+#print axioms signedCancellation
 end CM19

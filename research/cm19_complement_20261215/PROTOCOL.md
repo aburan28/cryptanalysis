@@ -453,3 +453,7 @@ Recover all 1,530 CW successes. For each, restrict the input and four computed m
 ## CZ. Test four further additions for every minimal comparison
 
 Starting from each of the 140 available sets of CY, allow arbitrary signed Frobenius shifts. Try two arbitrary sums, a third consuming the second and a fourth consuming the third, using the CQ reassociation and the CY lower bound. Index signed scalar orbits to test whether the last K component can cancel while R becomes ±1. Check final arithmetic for every match. Retain one representative per successful set with its comparison and tail. Preserve the lower bound if none succeed. Same limits as AC. [pcc:unverified]
+
+## DA. Search for a five-addition continuation
+
+Take the CY sets in sorted order. For each try the first 16,384 triples of predecessor-consuming sums in fixed pseudorandom order with replacement, using one continuous xorshift64 stream seeded with 19 (shifts 13, 7, 17). Each choice indexes the 22m−11 normalized latest-consuming options modulo their count. Exhaust the fourth latest-consuming sum and test a fifth by signed orbit filtering as in CZ. Stop at the first successful triple and retain its key, comparison and tail with scalar replay. A miss is inconclusive. A hit still requires independent replay on coordinates and accounting for shifts. Same limits as AC. [pcc:unverified]
