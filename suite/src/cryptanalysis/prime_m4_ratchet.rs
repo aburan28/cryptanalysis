@@ -74,6 +74,30 @@ pub enum M4RatchetAction {
     Scaling(M4ScalingArgs),
     /// Stage-8 diagnostic: identity-summing signed subsets of the split-graph base points.
     BaseRelations(M4BaseRelationsArgs),
+    /// Stage-9: generic arity-4 pair-table index calculus end to end against matched rho.
+    TableIc(M4TableIcArgs),
+}
+
+#[derive(Args, Clone, Debug)]
+pub struct M4TableIcArgs {
+    /// Frozen Stage-9 `PROTOCOL.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_table_ic_e2e_20261214/PROTOCOL.json"
+    )]
+    pub protocol: PathBuf,
+    /// Frozen Stage-9 `SEEDS.json` path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_table_ic_e2e_20261214/SEEDS.json"
+    )]
+    pub seeds: PathBuf,
+    /// Summary JSON output path.
+    #[arg(
+        long,
+        default_value = "research/prime_field_table_ic_e2e_20261214/results-summary.json"
+    )]
+    pub summary_out: PathBuf,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -4741,6 +4765,382 @@ pub fn run_base_relations(
     Ok(json!({ "cells": cells }))
 }
 
+#[derive(Clone, Debug)]
+pub struct TableIcOutcome {
+    pub recovered_scalar: u64,
+    pub n: usize,
+    pub targets_used: usize,
+    pub relations_inserted: usize,
+    pub table_entries: usize,
+    pub lookups: u64,
+    pub base_ops: u64,
+    pub build_ops: u64,
+    pub target_ops: u64,
+    pub query_ops: u64,
+    pub elimination_ops: u64,
+    pub verify_ops: u64,
+    pub total_ops: u64,
+}
+
+#[derive(Clone, Copy, Debug)]
+struct TableIcEntry {
+    i: usize,
+    j: usize,
+    sj: i8,
+    pt: Point,
+}
+
+/// Generic arity-4 pair-table index calculus (a non-IC reference): factor base of the `n`
+/// smallest-abscissa points, table of all signed pair sums, per-target query that shifts `R`
+/// by every signed pair sum and looks up the difference, dense elimination over `Z/rZ`.
+/// Receives only `(E, G, order, Q, n, seed)`.
+pub fn solve_dlp_table_ic(
+    curve: &CurveRecord,
+    generator: Point,
+    order: u64,
+    target_q: Point,
+    n: usize,
+    cell_seed: u64,
+) -> Result<TableIcOutcome, String> {
+    let p = curve.p;
+    // Factor base: the n smallest-abscissa points.
+    let mut pts: Vec<Point> = Vec::with_capacity(n);
+    let (_, base_fops) = with_field_op_counting(|| {
+        let mut x = 1u64;
+        while pts.len() < n && x < p {
+            let x2 = mulmod(x, x, p);
+            let x3 = mulmod(x2, x, p);
+            let ax = mulmod(curve.a % p, x, p);
+            let rhs = addmod(addmod(x3, ax, p), curve.b % p, p);
+            if rhs != 0 {
+                if let Some(y) = tonelli_shanks_counted(rhs, p) {
+                    if y != 0 {
+                        pts.push([x, y.min(p - y)]);
+                    }
+                }
+            }
+            x += 1;
+        }
+    });
+    if pts.len() < n {
+        return Err("factor base smaller than requested".into());
+    }
+    let base_ops = LocalField::from_f4(base_fops).charged_field_ops();
+
+    // Pair table.
+    let mut entries: Vec<TableIcEntry> = Vec::with_capacity(n * (n - 1));
+    let (_, build_fops) = with_field_op_counting(|| {
+        let mut idx = Vec::new();
+        let mut diffs = Vec::new();
+        for i in 0..n {
+            for j in (i + 1)..n {
+                idx.push((i, j));
+                diffs.push(submod_counted(pts[i][0], pts[j][0], p));
+            }
+        }
+        let invs = montgomery_batch_invert_counted(&diffs, p);
+        for (&(i, j), &inv) in idx.iter().zip(invs.iter()) {
+            let pj = pts[j];
+            let neg_pj = [pj[0], negmod_counted(pj[1], p)];
+            for (sj, q) in [(1i8, pj), (-1i8, neg_pj)] {
+                if let Some(sum) = add_with_inv_dx_counted(curve.a, p, pts[i], q, inv) {
+                    entries.push(TableIcEntry { i, j, sj, pt: sum });
+                }
+            }
+        }
+    });
+    let build_ops = LocalField::from_f4(build_fops).charged_field_ops();
+    let mut table: BTreeMap<u64, Vec<usize>> = BTreeMap::new();
+    for (e, ent) in entries.iter().enumerate() {
+        table.entry(ent.pt[0]).or_default().push(e);
+    }
+
+    let n_unknowns = n + 1;
+    let d_col = n;
+    let rhs_col = n + 1;
+    let mut rf = LocalField::new(order);
+    let mut pivots: Vec<Option<Vec<u64>>> = vec![None; n_unknowns];
+    let mut rank = 0usize;
+    let mut relations_inserted = 0usize;
+    let mut target_ops_total = Ops::default();
+    let mut query_ops = 0u64;
+    let mut lookups = 0u64;
+    let mut found: Option<u64> = None;
+    let max_targets = 8 * n + 64;
+    let mut targets_used = 0usize;
+
+    'targets: for t in 0..max_targets {
+        // Random target R = a*G + b*Q.
+        let ha = hash_words("prime-table-ic/v1/ab", &[cell_seed, p, t as u64, 0]);
+        let hb = hash_words("prime-table-ic/v1/ab", &[cell_seed, p, t as u64, 1]);
+        let a = 1 + word_be(&ha[0..8]) % (order - 1);
+        let b = 1 + word_be(&hb[0..8]) % (order - 1);
+        let mut tf = LocalField::new(p);
+        let ga = scalar_mul(&mut tf, curve, generator, a);
+        let qb = scalar_mul(&mut tf, curve, target_q, b);
+        let r_pt = point_add(&mut tf, curve, ga, qb);
+        target_ops_total.add_assign(&tf.ops);
+        let Some(r_pt) = r_pt else { continue };
+        targets_used += 1;
+
+        // Query: R = s*S1 + t*S2 over disjoint table entries.
+        let mut quads: BTreeSet<[(usize, i8); 4]> = BTreeSet::new();
+        let mut local_lookups = 0u64;
+        let (_, q_fops) = with_field_op_counting(|| {
+            let rx = r_pt[0] % p;
+            let diffs: Vec<u64> = entries
+                .iter()
+                .map(|e| submod_counted(rx, e.pt[0], p))
+                .collect();
+            let invs = montgomery_batch_invert_counted(&diffs, p);
+            for (e1, &inv) in entries.iter().zip(invs.iter()) {
+                let neg_s = [e1.pt[0], negmod_counted(e1.pt[1], p)];
+                for (s, shift_pt) in [(1i8, neg_s), (-1i8, e1.pt)] {
+                    let Some(tpt) = add_with_inv_dx_counted(curve.a, p, r_pt, shift_pt, inv) else {
+                        continue;
+                    };
+                    local_lookups += 1;
+                    let Some(bucket) = table.get(&tpt[0]) else {
+                        continue;
+                    };
+                    for &f in bucket {
+                        let e2 = &entries[f];
+                        let tsign = if e2.pt[1] == tpt[1] {
+                            1i8
+                        } else if e2.pt[1] == negmod_counted(tpt[1], p) {
+                            -1i8
+                        } else {
+                            continue;
+                        };
+                        if e2.i == e1.i || e2.i == e1.j || e2.j == e1.i || e2.j == e1.j {
+                            continue;
+                        }
+                        let mut quad = [
+                            (e1.i, s),
+                            (e1.j, s * e1.sj),
+                            (e2.i, tsign),
+                            (e2.j, tsign * e2.sj),
+                        ];
+                        quad.sort_unstable_by_key(|&(idx, _)| idx);
+                        quads.insert(quad);
+                    }
+                }
+            }
+        });
+        query_ops += LocalField::from_f4(q_fops).charged_field_ops();
+        lookups += local_lookups;
+
+        // Insert a bounded, evenly spaced sample of the relations.
+        let all: Vec<[(usize, i8); 4]> = quads.into_iter().collect();
+        let cap = 3 * (n + 2);
+        let step = (all.len() / cap).max(1);
+        for quad in all.iter().step_by(step).take(cap) {
+            let mut row = vec![0u64; n + 2];
+            for &(idx, sg) in quad {
+                row[idx] = if sg > 0 {
+                    rf.add(row[idx], 1)
+                } else {
+                    rf.sub(row[idx], 1)
+                };
+            }
+            row[d_col] = rf.neg(b);
+            row[rhs_col] = a;
+            relations_inserted += 1;
+            // Insert with full reduction.
+            for col in 0..n_unknowns {
+                if row[col] == 0 {
+                    continue;
+                }
+                if let Some(piv) = &pivots[col] {
+                    let factor = row[col];
+                    for j in col..=rhs_col {
+                        if piv[j] != 0 {
+                            let prod = rf.mul(factor, piv[j]);
+                            row[j] = rf.sub(row[j], prod);
+                        }
+                    }
+                } else {
+                    let inv = rf.inv(row[col]);
+                    for item in row.iter_mut().take(rhs_col + 1).skip(col) {
+                        if *item != 0 {
+                            *item = rf.mul(*item, inv);
+                        }
+                    }
+                    for prev in pivots.iter_mut().flatten() {
+                        if prev[col] != 0 {
+                            let factor = prev[col];
+                            for (j, &rj) in row.iter().enumerate().take(rhs_col + 1).skip(col) {
+                                if rj != 0 {
+                                    let prod = rf.mul(factor, rj);
+                                    prev[j] = rf.sub(prev[j], prod);
+                                }
+                            }
+                        }
+                    }
+                    pivots[col] = Some(row);
+                    rank += 1;
+                    break;
+                }
+            }
+            if let Some(d_row) = &pivots[d_col] {
+                if (0..n_unknowns).all(|c| c == d_col || d_row[c] == 0) {
+                    let cand = d_row[rhs_col];
+                    found = Some(cand);
+                    break 'targets;
+                }
+            }
+            if rank == n_unknowns {
+                break;
+            }
+        }
+    }
+
+    let cand = found.ok_or_else(|| {
+        format!("table IC hit target cap {max_targets} at rank {rank}/{n_unknowns}")
+    })?;
+    let mut vf = LocalField::new(p);
+    let check = scalar_mul(&mut vf, curve, generator, cand);
+    if check != Some(target_q) {
+        return Err(format!("table IC produced wrong scalar {cand}"));
+    }
+    let target_ops = target_ops_total.charged_field_ops();
+    let elimination_ops = rf.ops.charged_field_ops();
+    let verify_ops = vf.ops.charged_field_ops();
+    let total_ops =
+        base_ops + build_ops + target_ops + query_ops + lookups + elimination_ops + verify_ops;
+    Ok(TableIcOutcome {
+        recovered_scalar: cand,
+        n,
+        targets_used,
+        relations_inserted,
+        table_entries: entries.len(),
+        lookups,
+        base_ops,
+        build_ops,
+        target_ops,
+        query_ops,
+        elimination_ops,
+        verify_ops,
+        total_ops,
+    })
+}
+
+pub fn run_table_ic_suite(seeds_path: &PathBuf) -> Result<Value, String> {
+    let seeds_val: Value =
+        serde_json::from_slice(&fs::read(seeds_path).map_err(|e| e.to_string())?)
+            .map_err(|e| e.to_string())?;
+    let mut cells_out = Vec::new();
+    for row in seeds_val["cells"]
+        .as_array()
+        .ok_or("SEEDS.json missing cells")?
+    {
+        let cname = row["cell"].as_str().ok_or("missing cell")?.to_string();
+        let p = row["p"].as_u64().ok_or("missing p")?;
+        let seed = u64::from_str_radix(
+            row["cell_seed_hex"]
+                .as_str()
+                .ok_or("missing cell_seed_hex")?
+                .trim_start_matches("0x"),
+            16,
+        )
+        .map_err(|e| e.to_string())?;
+        let fcurve = fresh_select_curve(p, seed)?;
+        let order = fcurve.record.group_order.ok_or("missing order")?;
+        let gen = fcurve.record.generator.ok_or("missing generator")?;
+        let r4 = (order as f64).powf(0.25);
+        let mut eval_field = LocalField::new(p);
+        let scalars: Vec<u64> = (0..8u64)
+            .map(|i| {
+                let h = hash_words("prime-table-ic/v1/scalar", &[seed, p, i]);
+                1 + word_be(&h[0..8]) % (order - 1)
+            })
+            .collect();
+        let targets: Vec<Point> = scalars
+            .iter()
+            .map(|&d| scalar_mul(&mut eval_field, &fcurve.record, gen, d).ok_or("identity target"))
+            .collect::<Result<_, _>>()?;
+
+        let mut rho_ops = Vec::new();
+        let mut rho_steps = Vec::new();
+        for (idx, &q) in targets.iter().enumerate() {
+            let r = solve_rho_negation_coordinate_only(&fcurve.record, gen, order, q, seed)?;
+            if r.recovered_scalar != scalars[idx] {
+                return Err(format!("{cname}: rho mismatch on instance {idx}"));
+            }
+            rho_ops.push(r.charged_field_ops as f64);
+            rho_steps.push(r.group_steps_gae as f64);
+        }
+        let mean = |v: &[f64]| v.iter().sum::<f64>() / (v.len().max(1) as f64);
+
+        let mut grid = Vec::new();
+        for f in [1usize, 2, 4, 8] {
+            let n = ((f as f64) * r4).ceil() as usize;
+            let mut outs: Vec<Value> = Vec::new();
+            let mut ok = true;
+            let mut totals = Vec::new();
+            let mut comp = [0f64; 7];
+            for (idx, &q) in targets.iter().enumerate() {
+                match solve_dlp_table_ic(&fcurve.record, gen, order, q, n, seed) {
+                    Ok(o) => {
+                        if o.recovered_scalar != scalars[idx] {
+                            return Err(format!("{cname}: table IC wrong scalar at f={f}"));
+                        }
+                        totals.push(o.total_ops as f64);
+                        let parts = [
+                            o.base_ops + o.build_ops,
+                            o.target_ops,
+                            o.query_ops,
+                            o.lookups,
+                            o.elimination_ops,
+                            o.verify_ops,
+                            o.targets_used as u64,
+                        ];
+                        for (c, v) in comp.iter_mut().zip(parts.iter()) {
+                            *c += *v as f64;
+                        }
+                        outs.push(json!({
+                            "instance": idx,
+                            "total_ops": o.total_ops,
+                            "targets_used": o.targets_used,
+                            "relations_inserted": o.relations_inserted,
+                        }));
+                    }
+                    Err(e) => {
+                        ok = false;
+                        outs.push(json!({ "instance": idx, "error": e }));
+                    }
+                }
+            }
+            let k = totals.len().max(1) as f64;
+            grid.push(json!({
+                "f": f,
+                "n": n,
+                "all_recovered": ok,
+                "successes": totals.len(),
+                "mean_total_ops": if ok { json!(mean(&totals)) } else { Value::Null },
+                "mean_setup_ops_base_and_table": comp[0] / k,
+                "mean_target_generation_ops": comp[1] / k,
+                "mean_query_ops": comp[2] / k,
+                "mean_lookups": comp[3] / k,
+                "mean_elimination_ops": comp[4] / k,
+                "mean_verify_ops": comp[5] / k,
+                "mean_targets_used": comp[6] / k,
+                "instances": outs,
+            }));
+        }
+        cells_out.push(json!({
+            "cell": cname,
+            "p": p,
+            "order": order,
+            "curve": fcurve.record,
+            "matched_rho_mean_ops": mean(&rho_ops),
+            "matched_rho_mean_group_steps": mean(&rho_steps),
+            "grid": grid,
+        }));
+    }
+    Ok(json!({ "cells": cells_out }))
+}
+
 pub fn run_pairshift_track_a(
     seeds_map: &BTreeMap<String, (u64, usize, u64)>,
     pruned: bool,
@@ -5338,6 +5738,32 @@ pub fn run_cli(args: &M4RatchetCliArgs) -> Result<Value, String> {
             Ok(json!({
                 "schema_version": 1,
                 "operation": "m4-ratchet.base-relations",
+                "status": "complete",
+                "summary_out": a.summary_out,
+            }))
+        }
+        M4RatchetAction::TableIc(a) => {
+            let proto_bytes = fs::read(&a.protocol).map_err(|e| e.to_string())?;
+            let seeds_bytes = fs::read(&a.seeds).map_err(|e| e.to_string())?;
+            let res = run_table_ic_suite(&a.seeds)?;
+            let summary = json!({
+                "schema": "isogeny-labs/prime-table-ic-e2e-results/v1",
+                "study_id": "PRIME-FIELD-TABLE-IC-E2E-20261214",
+                "protocol_sha256": sha256_hex(&proto_bytes),
+                "seeds_sha256": sha256_hex(&seeds_bytes),
+                "result": res,
+            });
+            if let Some(parent) = a.summary_out.parent() {
+                fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            }
+            fs::write(
+                &a.summary_out,
+                serde_json::to_string_pretty(&summary).unwrap() + "\n",
+            )
+            .map_err(|e| e.to_string())?;
+            Ok(json!({
+                "schema_version": 1,
+                "operation": "m4-ratchet.table-ic",
                 "status": "complete",
                 "summary_out": a.summary_out,
             }))
