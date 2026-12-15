@@ -1,0 +1,21 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study_id": "CHEON-WIDENING-REGIME-20261215",
+  "master_seed": "0x4348454f4e574944",
+  "seed_width_bits": 64,
+  "seed_encoding": "fixed public hexadecimal label; no random draws are made",
+  "randomized": false,
+  "prng": null,
+  "child_stream_derivation": "none; deterministic exhaustive enumeration, selector congruence solve and mod-prime screen",
+  "streams": [],
+  "panel": [
+    {"phase": "regime", "primes": [43, 101, 131, 353, 461, 563], "bounds": [8, 16, 32], "base_rule": "fixed6", "pairs": "all unordered fixed-base pairs; selector+screen arm per bound; box arm at bound 8 as the paired reference"},
+    {"phase": "targets", "primes": [43, 101, 131, 353, 461, 563], "bounds": [8], "base_rule": "fixed6", "pairs": "all nonzero d in 1..r-1 on both arms"}
+  ],
+  "materialization": "The prime order, base rule, sign-arm order, representative order, ordinate-shift order, selector s-scan order, screen-prime order, witness-scan order, bound-arm order and coefficient-tuple order are fixed in input.json and PROTOCOL.md before outcomes. All nonzero target scalars are exhausted in increasing order.",
+  "replay": "One complete second execution reuses the deterministic stream for byte-identical repeatability; it is not an independent replicate.",
+  "target_custody": "Only the outer evaluator knows the fixture scalar d used to construct Q. The coordinate-only solvers receive p and the coordinates of G and Q, never d. Public fixed-base multiples and their known coefficients are solver inputs.",
+  "input_path": "research/prime_field_relation_next_20261211/cheon_widening_regime_20261215/input.json",
+  "protocol_path": "research/prime_field_relation_next_20261211/cheon_widening_regime_20261215/PROTOCOL.md",
+  "predictions_path": "research/prime_field_relation_next_20261211/cheon_widening_regime_20261215/PREDICTIONS.json"
+}
