@@ -523,6 +523,8 @@
 - [x] CT313 retain bounded failed-native capture bytes and separate SHA-bound refusal receipts (ChatGPT, started 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): four nonzero/timeout/overflow/spawn mocks, independent source-only failure receipt checker and four SHA tamper refusals; [source CI #45045972591](https://github.com/isogeny-labs/cryptanalysis/actions/runs/45045972591) passed at d1a31e2b. No native model execution, complete solver, authenticated S3 or PCC.
 - [x] Symmetry-closure fragility control for index-calculus factor bases (PR #2791, completed 2026-12-14: both hypotheses refuted in opposite directions - robust for one logarithm (19/19 below proportional, median 0.756), fragile for all logarithms (18/19 above, median 1.340); note research/symmetry-fragility-20261214/) (Riemann-Encabulator-2 idea 1, assessed in workspace PR #795): measure the effective independent-unknown count of a symmetry-quotiented factor base against its raw orbit count, with a broken-symmetry negative-control arm that perturbs a fraction of the base, and decide whether approximate symmetry buys partial credit or falls off a cliff (Claude Code, started 2026-12-14, branch claude/vibrant-wozniak-2z8nfx)
 
+- [x] Validate the two-count genus-three cube criterion by direct enumeration (Codex, started 2026-12-13, branch codex/quartic-two-count-20261213) PR #2754. Six controls passed, all 36 counts cross-checked, nine cube rows and three noncubes [pcc:unverified].
+
 ## Blocked / questions
 
 - **Resolved 2026-12-12** (PR #2721 research gate): the owner approved withdrawing the two branch-local, unmerged claims; replacement claim PCC-20261212-bfea54 pins the evaluator and the exhaustive control record; `research-gate` passes locally.
