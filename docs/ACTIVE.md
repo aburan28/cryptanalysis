@@ -526,6 +526,10 @@
 
 - [x] Validate the two-count genus-three cube criterion by direct enumeration (Codex, started 2026-12-13, branch codex/quartic-two-count-20261213) PR #2754. Six controls passed, all 36 counts cross-checked, nine cube rows and three noncubes [pcc:unverified].
 
+- [x] Check quartic order constraints from principal divisors (Codex, started 2026-12-13, branch codex/quartic-order-witness-20261213) PR #2758. P-224 predicted order contradicted, P-256 opposite sign excluded [pcc:unverified].
+
+- [x] Bound false acceptance for the P-256 quartic rank test (Codex, started 2026-12-13, branch codex/quartic-rank-screen-20261213) PR #2759. Frozen P-256 trial passed, deterministic rank remains open [pcc:unverified].
+
 ## Blocked / questions
 
 - **Resolved 2026-12-12** (PR #2721 research gate): the owner approved withdrawing the two branch-local, unmerged claims; replacement claim PCC-20261212-bfea54 pins the evaluator and the exhaustive control record; `research-gate` passes locally.
