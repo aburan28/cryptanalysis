@@ -680,3 +680,9 @@ The multiplier-77 implementation used 34,410 to 37,688 field multiplications per
 Build the BE–BJ report from reports with two passes of pdflatex on run-20261215T2033Z/polarization.tex. The table uses BI and BJ. The [integrated target](combined-bj2/tests.stdout) and [isolated lint](lint-bj/command) use the same source. From BE onward the isolated runner also links the suite’s locked num-bigint 0.4 library.
 
 The first verbose BJ suite output exceeded the Git artifact limit at 70,925 bytes. No artifact remote was configured. The [native digest](combined-bj/native.sha256), invocation, source, guards, stderr and exit code are retained. The original stdout is workspace-local under scratch/cm19-combined-bj. The per-experiment raw outputs above carry the individual measurements. The standard release replay uses default test output capture.
+
+## A chain of actual polarized steps
+
+Consider one multiplier-eleven step and any number of multiplier-three steps between the two principal forms. The exact transition sets contain 156 and 40 matrices respectively, including ((1,−w),(0,3)) from product to mixed. Left and right extension from a single multiplier-eleven step covers all such words by induction. Evaluation at π=23 modulo 121 is a ring map. Retaining both endpoint forms and that full matrix suffices for future extensions and acceptance, though it does not identify geometric maps. [pcc:unverified]
+
+The [BK search](bk/tests.stdout) reached 159,012 states at six cubic steps, below the cap. No mixed-to-mixed target appeared at smaller depth. Both k=2 and k=9 first appeared at six, with total residual multiplier 8,019. The printed paths index the ordered cubic list followed by the multiplier-eleven list, using zero-based indices in chronological order. Full products recovered the required Gram identities. No conclusion about larger depths follows from the cutoff. [pcc:unverified]
