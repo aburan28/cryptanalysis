@@ -2556,3 +2556,92 @@ fn cm19_exact_basis() {
         }
     }
 }
+
+fn norm_disk(limit: i128, lambda: i128, e: i128) -> [i128; 11] {
+    let mut minima = [limit + 1; 11];
+    let r = (4 * limit).isqrt();
+    let width = (4 * limit / 19).isqrt();
+    for b in -width..=width {
+        let bound = (r + 3 * b.abs()) / 2;
+        for a in -bound..=bound {
+            let n = a * a - 3 * a * b + 7 * b * b;
+            if n == 0 || n > limit {
+                continue;
+            }
+            let val = (a + b * lambda).rem_euclid(11 * e);
+            if val % e == 0 {
+                let i = (val / e) as usize;
+                minima[i] = minima[i].min(n);
+            }
+        }
+    }
+    minima
+}
+
+fn sum_powers(x: i128, n: i128, m: i128) -> (i128, i128) {
+    if n == 0 {
+        return (1, 0);
+    }
+    let (u, s) = sum_powers(x, n / 2, m);
+    let square = u * u % m;
+    let sum = s * (1 + u) % m;
+    if n % 2 == 0 {
+        (square, sum)
+    } else {
+        (square * x % m, (sum + square) % m)
+    }
+}
+
+#[test]
+fn cm19_degree_tower() {
+    let (mut lambda, mut e) = (1i128, 1i128);
+    let mut delta = [1i128, 0i128];
+    let mut factor = 1;
+    let small = norm_disk(11, 1, 1);
+    for v in 1..=10 {
+        e *= 11;
+        let modulus = 11 * e;
+        let roots: Vec<_> = (0..11)
+            .map(|j| lambda + e * j)
+            .filter(|&x| (x * x + 3 * x + 7) % modulus == 0)
+            .collect();
+        assert_eq!(roots.len(), 1);
+        lambda = roots[0];
+        assert_eq!(sum_powers(lambda, e, modulus), (1, e));
+        let [a, b] = delta;
+        delta = [-a - 7 * b, a - 4 * b];
+        factor = 2 * factor % 11;
+        let [c, d] = delta;
+        assert_eq!(c * c - 3 * c * d + 7 * d * d, e);
+        assert_eq!((c + d * lambda).rem_euclid(modulus), factor * e);
+        let mut degrees = [0i128; 11];
+        for k in 1..11i128 {
+            let r = (1..11).find(|&j| j * factor % 11 == k).unwrap();
+            let best = small[r as usize];
+            assert!(best <= 11);
+            let mut hits = 0;
+            for u in -6..=6i128 {
+                for w in -1..=1i128 {
+                    if (u + w).rem_euclid(11) != r || u * u - 3 * u * w + 7 * w * w != best {
+                        continue;
+                    }
+                    let x = c * u - 7 * d * w;
+                    let y = c * w + d * u - 3 * d * w;
+                    assert_eq!((x + y * lambda).rem_euclid(modulus), e * k);
+                    assert_eq!(x * x - 3 * x * y + 7 * y * y, e * best);
+                    hits += 1;
+                }
+            }
+            assert!(hits > 0);
+            degrees[k as usize] = e * best;
+        }
+        if v <= 4 {
+            assert_eq!(norm_disk(modulus, lambda, e)[1..], degrees[1..]);
+        }
+        assert_eq!(degrees[1..].iter().min(), Some(&e));
+        println!(
+            "{}",
+            json!({"v":v,"e":e,"lambda":lambda,"factor":factor,"degrees":&degrees[1..],"direct_disk":v<=4})
+        );
+    }
+}
