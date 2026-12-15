@@ -1,6 +1,6 @@
 # A complementary cubic and its geometric kernel
 
-[Polarized descent](reports/run-20261215T2033Z/polarization.pdf) · [Minimum kernels](reports/run-20261215T2020Z/kernels.pdf) · [Rational outputs](reports/run-20261215T2011Z/readouts.pdf) · [Isolated shears](reports/run-20261215T1958Z/isolated.pdf) · [Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
+[Polarized chains](reports/run-20261215T2044Z/chains.pdf) · [Polarized descent](reports/run-20261215T2033Z/polarization.pdf) · [Minimum kernels](reports/run-20261215T2020Z/kernels.pdf) · [Rational outputs](reports/run-20261215T2011Z/readouts.pdf) · [Isolated shears](reports/run-20261215T1958Z/isolated.pdf) · [Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
 
 [First collisions](reports/run-20261215T0700Z/detection.pdf) · [Geometric histories](reports/run-20261215T0700Z/paths.pdf) · [Rational image](reports/run-20261215T0700Z/rational.pdf) · [Quartic trace](reports/run-20261215T0700Z/trace-map.pdf)
 
@@ -15,8 +15,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. All 55 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-bj2/tests.stdout) |
-| Core Lean | 126 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. All 60 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-bo/tests.stdout) |
+| Core Lean | 129 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -721,3 +721,5 @@ The four accepted vectors in each record use this order. Each block has eleven a
 | Shared trace | 19,496 | 19,496–22,774 |
 
 The literal steps require fewer multiplications than the collapsed matrix in eleven blocks. The comparison reverses in row two. Primary reduction uses Frobenius scalar 23 on the 121-primary part and rationality on the first coordinate. Shared trace avoids the second quotient and won every block. The four arms agreed on the 110 rejected queries per direction including their arithmetic costs. Setup cost 12,200 and panel generation 14,160 multiplications. Prefix verification is separately charged. These counts apply to the stated signed ladders and affine implementation. No solver advantage follows. [pcc:unverified]
+
+Build the BK–BO report from reports with two passes of pdflatex on run-20261215T2044Z/chains.tex. Its tables use BL and BN. The [integrated target](combined-bo/tests.stdout) and [isolated lint](lint-bo/command) share a source revision.
