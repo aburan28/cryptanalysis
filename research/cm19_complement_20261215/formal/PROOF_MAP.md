@@ -78,3 +78,7 @@ Trace.lean derives the trace scalar from the characteristic equation. On imposin
 ## Q alternating chain
 
 Alternate.lean checks the iterated matrix coefficients using formal ring elements for both inputs, the determinant recurrence, the modulo-three coefficient pair and the elimination identity. To read off the matrix columns one may take the two basis vectors. The passage to geometric torsion and the inverse second projection relies on the written argument.
+
+## R kernel histories
+
+History.lean verifies the two graph preimage rules, the next second coordinate, first common digit, separating digit and exact difference identities. The induction with valuations, identification of geometric kernels and surjectivity cancellation use the written argument.

@@ -8,3 +8,4 @@ import CM19.Lift
 import CM19.Lines
 import CM19.Trace
 import CM19.Alternate
+import CM19.History
