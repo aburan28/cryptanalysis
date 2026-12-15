@@ -5773,3 +5773,91 @@ fn cm19_non_coprime() {
         serde_json::json!({"minima":minima,"matches":observed.len()})
     );
 }
+
+fn rational_power(n: usize) -> [i64; 4] {
+    (0..n).fold(trace_digit(ONE), |v, _| {
+        primary_product(TRACE_RESIDUE, v).map(|x| x % 11)
+    })
+}
+fn minimal_returns(n: usize) -> [Vec<Block>; 2] {
+    let mut result = [Vec::new(), Vec::new()];
+    let norms = norm_buckets(9 * 131);
+    let target = rational_power(n);
+    for h in 1..=131 {
+        let needed = result.each_ref().map(Vec::is_empty);
+        if !needed[1] {
+            break;
+        }
+        let right: Vec<_> = completed_shell(&norms, true, 2 * h)
+            .into_iter()
+            .filter(|[b, d]| {
+                (b[0] + b[1]).rem_euclid(11) == target[1]
+                    && (d[0] + d[1]).rem_euclid(11) == target[3]
+            })
+            .collect();
+        for [a, c] in completed_shell(&norms, true, 3 * h) {
+            for &[b, d] in &right {
+                let m = [a, b, c, d];
+                if trace_digit(m) != target
+                    || inner(true, [a, c], [b, d]) != [2 * h, h]
+                    || residual_kernel(m) != 1
+                {
+                    continue;
+                }
+                verify_mixed(m, h);
+                let sep = bridge_check(m, h);
+                for j in 0..=usize::from(sep) {
+                    if needed[j] {
+                        result[j].push(m);
+                    }
+                }
+            }
+        }
+    }
+    assert!(result.iter().all(|v| !v.is_empty()));
+    result
+}
+#[test]
+fn cm19_exact_returns() {
+    let lifts: [_; 10] = std::array::from_fn(minimal_returns);
+    let mut signs = std::collections::BTreeSet::new();
+    let mut f = 1;
+    for _ in 0..11 {
+        signs.extend([f, CYCLIC_SIZE - f]);
+        f = f * FULL_FROBENIUS % CYCLIC_SIZE;
+    }
+    assert_eq!(f, 1);
+    for (i, classes) in lifts.iter().enumerate() {
+        for (j, choices) in classes.iter().enumerate() {
+            let inverse = &lifts[(10 - i) % 10][j];
+            let mut scalars = Vec::new();
+            let mut exact = 0;
+            for &m in choices {
+                let [a, b, c, d] = m;
+                let s = if i % 2 == 0 { 1 } else { -1 };
+                let dual = [
+                    mul([s, 0], d),
+                    mul([-s, 0], b),
+                    mul([-s, 0], c),
+                    mul([s, 0], a),
+                ];
+                assert!(inverse.contains(&dual));
+                let product = compose_order(dual, m);
+                assert_eq!(product, ONE.map(|x| mul(x, product[0])));
+                let scalar = full_action(product)[0];
+                scalars.push((scalar, signs.contains(&scalar)));
+                for &q in inverse {
+                    let r = compose_order(q, m);
+                    assert_eq!(full_action(r) == full_action(ONE), r == ONE);
+                    exact += usize::from(r == ONE);
+                }
+            }
+            let [a, _, c, _] = choices[0];
+            let h = inner(true, [a, c], [a, c])[0] / 3;
+            println!(
+                "{}",
+                serde_json::json!({"power":i,"separable":j,"h":h,"scalars":scalars,"exact":exact})
+            );
+        }
+    }
+}
