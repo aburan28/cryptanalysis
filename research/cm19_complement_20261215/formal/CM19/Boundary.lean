@@ -785,4 +785,22 @@ theorem treeRational :
 #print axioms treeExpansion
 #print axioms treeComplement
 #print axioms treeRational
+
+theorem thirdRotation (p r t:R) (h:(p-1)*r=2*t) (ht:p*t=t) :
+    p^3*r=r+6*t := by grind
+
+theorem unitIdempotent (e u:R) (hu:u*e=1) (he:e*e=e) :
+    e=1 := by grind
+
+theorem orthogonalComponents (e:R) (he:e*e=e) :
+    (1-e)*(1-e)=1-e ∧ e*(1-e)=0 := by grind
+
+theorem jointScalarLaw (e x y n:R) :
+    (y=n*x) ↔ (e*y=n*(e*x) ∧ (1-e)*y=n*((1-e)*x)) := by
+  constructor <;> intro h <;> grind
+
+#print axioms thirdRotation
+#print axioms unitIdempotent
+#print axioms orthogonalComponents
+#print axioms jointScalarLaw
 end CM19

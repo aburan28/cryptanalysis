@@ -481,3 +481,7 @@ Use the eleven lifts of ρ on H. Determine exactly which are idempotent and whic
 ## DG. Schedule both DE trees after exactly ten shifts
 
 For each DE witness enumerate every comparison with that key, every ten-shift orientation, and every signed source representation including the compared copy. Optimize the tail rotations with caching as in DC. Check each winning lift in the quadratic order. Preserve both schedules for matched coordinate replay. Claim minima only for these exact graphs. Same limits as AC. [pcc:unverified]
+
+## DH. Replay the two ten-shift admissions with five more sums
+
+Compare DG's two oriented programs against CX, DD and the direct cached word on both panels twice. Cache repeated shifts and signed values. Include the same setup, fixtures and verification. Predict equal rejection multiplication totals to CX, and a lower acceptance multiplication cost for the first DG program because two more shifts should cost less than one addition. Compute any updated acceptance threshold from the matched totals. Same limits as AC. [pcc:unverified]
