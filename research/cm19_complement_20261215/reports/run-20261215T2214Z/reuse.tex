@@ -1,0 +1,26 @@
+\input{reuse-common}
+\begin{document}
+\heading{SHARED ARITHMETIC / CX--CZ}{What carries over after admission?}
+On the degree-eleven fixture a single sum can serve both the membership test and the seven-addition projection. This cuts the cost of accepting a point while leaving the multiplication cost of rejection unchanged.
+\subhead{Share the first sum}
+Form $X=P+\pi^3P$ and $V=X+\pi X+\pi^2X$. Compare $V$ with $-\pi^5(V-P)$. The difference is exactly the eleven-term trace. This takes four additions and ten shifts. Keep $X$, $\pi P$ and $\pi^2X$. Another six additions and five shifts complete the projection on success.
+\par
+The \evidence{cx/tests.stdout}{coordinate replay} counts extension multiplications, including inversion and powering. The totals below include 33,918 for setup and generation.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Schedule & 33 admitted & 330 rejected & Total\\
+\midrule
+Direct cached & 19,062 & 192,390 & 245,370\\
+Separate comparison & 31,899 & 133,980 & 199,797\\
+Shared comparison & 27,708 & 133,980 & 195,606\\
+\bottomrule
+\end{tabular}
+\end{center}
+At fixed class averages, direct evaluation wins above an acceptance fraction of $177/439$. This is a projection cost comparison only.
+\subhead{Could four more additions suffice?}
+The \evidence{cy/tests.stdout}{1,530 minimum comparisons} leave 140 distinct sets of values up to sign and shift. On admitted points the equality makes the fourth sum redundant. Three further additions would therefore contradict the seven-addition minimum.
+\par
+For four further additions, reassociation lets the third use the second and the fourth use the third. The \evidence{cz/tests.stdout}{exhaustive search} tested all 819,896,000 normalized prefixes for cancellation on the complement and unit action up to sign on the rational component. None succeeded. This leaves five or six additions after a minimum-addition comparison, even with shifts free.
+\finishreport
+\end{document}
