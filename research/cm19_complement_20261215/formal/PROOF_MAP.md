@@ -70,3 +70,7 @@ CM19.mixedInverse derives the left inverse from the original pairing data, addit
 ## O endomorphism slopes
 
 The slopeIdeal lemma checks both ideal inclusions by explicit linear combinations. exceptionalResidue characterizes the vanishing class in characteristic three. slopeDecoder converts the two Bézout identities into a left inverse. Neither local chart enumeration nor the rank-two torsion identification is assumed to be formalized.
+
+## P quartic projection
+
+Trace.lean derives the trace scalar from the characteristic equation. On imposing the quartic fixed-point relation it derives an annihilator and checks both complementary idempotents, their orders as annihilation bounds and the Frobenius-fixed image. The counts and eigenspace identification are external.

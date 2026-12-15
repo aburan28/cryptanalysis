@@ -11,7 +11,7 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Core Lean | 46 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Core Lean | 49 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -172,3 +172,11 @@ The [precision-81 replay](slopes-o/tests.stdout) used all 6,561 affine lines (α
 | 4 | 6,561 | 648 | 72 | 8 | 1 |
 
 For a separate count at precision 3ᵐ, the second chart never contributes a loss. In the first chart the condition for height at least j, with 1≤j≤min(m,n), fixes α modulo 3ʲ because 2 is invertible. This leaves 9^(m−j) lifts. Taking adjacent differences gives the exact smaller height counts. In particular exactly one tenth of the lines lose some geometric input at every positive depth. This fraction describes uniform projective residues, with no inference about a distribution of real algorithms or their costs. [pcc:unverified]
+
+## A prime-field projection and its exact cost in lost points
+
+The trace to F7 on E(F2401) simplifies to a scalar. Indeed π²+3π+7=0 gives 1+π+π²+π³=15 in the endomorphism ring. The trace on E(F7) is multiplication by four. Its inverse there is three because 3·4 = 1 modulo eleven. Thus the actual retraction is [45], with complementary projection [−44]. [pcc:unverified]
+
+The equation π⁴−1=15(π−1) makes every geometric 15-torsion point rational over F2401. Since gcd(11,15)=1, the two projections split E(F2401) as E(F7) plus E[15]. The characteristic polynomial gives trace −5 for π² and −73 for π⁴, hence 55 and 2,475 points over the quadratic and quartic fields. The 11·225 sums already account for the quartic group. Every fibre of [45] has 225 elements. In particular this is a descent to the prime field for coordinates, with a precise kernel. On an input already in the prime-field subgroup its effect is the identity. It does not recover the scalar. [pcc:unverified]
+
+The [native test](../../suite/tests/cm19/trace.rs) uses a different decomposition for the check. The π²-fixed points and the π²-negated points are E(F49) and the twist (2+i)y²=x³+2x+6 over F49. They intersect trivially since the first has odd order. The 55 and 45 points found on them therefore give all 2,475 quartic points without duplicates. The code forms group tables in the two components, checks associativity and Frobenius compatibility, and replays the projection on every pair of components. For the twist the chord slope has been divided by z, so its square needs the factor z²=2+i in the addition formula. The twist contains all nine archived three-torsion points. On these coordinates exactly the line (w:1) killed the eight nonzero inputs among the ten residue lines. [Raw receipt](trace-p/tests.stdout) · [Ring identities](formal/CM19/Trace.lean). [pcc:unverified]

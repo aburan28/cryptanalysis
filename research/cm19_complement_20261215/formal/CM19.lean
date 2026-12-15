@@ -6,3 +6,4 @@ import CM19.Mixed
 import CM19.Chain
 import CM19.Lift
 import CM19.Lines
+import CM19.Trace
