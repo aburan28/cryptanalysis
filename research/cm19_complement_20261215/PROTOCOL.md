@@ -417,3 +417,7 @@ Allow free copies, negations and arbitrary powers of π on H. By CO any five-add
 ## CQ. Test the six-addition boundary
 
 Enumerate four arbitrary normalized additions. By minimality the final addition uses the fifth value. If the fifth addition does not use the fourth, the final one must use it and reassociation can place it in the fifth. Thus normalize the last two steps to consume their immediate predecessors. Index Frobenius orbits on K to find a cancelling final operand, checking the rational coefficient separately, both signs and the self case. Validate positive witnesses by exact order divisibility. Verify counts of all tested prefix levels and the orbit table. Report absence or a six-step construction. Same limits as AC. [pcc:unverified]
+
+## CR. Construct a matching upper bound
+
+Use the normalized full-depth five-step space of CP in a fixed arithmetic progression starting at index 0 with increment 104729 modulo 152193195. For at most three million sampled prefixes try every normalized predecessor-consuming sixth addition. Use signed orbit labels to recover a possible final addition as in CQ. Stop after 32 valid words or the stated cap. Verify each successful word by expanding its cyclic coefficients and checking exact full-group divisibility and rationality. Report the shortest total shift count among sampled words, breaking ties by negative signs and then word order. This is a construction only. A miss gives no stronger lower bound. Same limits as AC. [pcc:unverified]
