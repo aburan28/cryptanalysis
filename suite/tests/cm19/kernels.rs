@@ -4702,3 +4702,52 @@ fn cm19_complement_six() {
         serde_json::json!({"counts":search.counts,"hits":search.hits})
     );
 }
+
+#[test]
+fn cm19_split_rotations() {
+    let hits = seven_witnesses(3_000_000, 32);
+    assert_eq!(hits.len(), 18);
+    let mut costs = Vec::new();
+    for (idx, (_, _, steps, sign)) in hits.into_iter().enumerate() {
+        let digits = expand_shifts(&steps).map(|v| sign * v);
+        let lift = which_lift(digits);
+        let target = (0..11).find(|&k| (lift + 2 * k) % 11 == 6).unwrap();
+        let mut best = usize::MAX;
+        let mut first = [0; 8];
+        let mut ways = 0u64;
+        for mut code in 0..11usize.pow(7) {
+            let mut r = [0; 8];
+            for x in &mut r[1..] {
+                *x = code % 11;
+                code /= 11;
+            }
+            let cost = shift_needs(&steps, r).iter().sum::<usize>() + (11 + target - r[7]) % 11;
+            if cost < best {
+                best = cost;
+                first = r;
+                ways = 0;
+            }
+            if cost == best {
+                ways += 1;
+            }
+        }
+        let end = (11 + target - first[7]) % 11;
+        let mut d = rotated_digits(&steps, first).map(|x| -sign * x);
+        d.rotate_right(end);
+        let mut direct = digits;
+        direct.rotate_right(target);
+        assert_eq!(direct, d);
+        assert_eq!(which_lift(d), 6);
+        println!(
+            "{}",
+            serde_json::json!({"idx":idx,"steps":steps,"sign":sign,"lift":lift,"target":target,"r":first,"needs":shift_needs(&steps,first),"end":end,"cost":best,"ways":ways,"digits":d})
+        );
+        costs.push(best);
+    }
+    let min = *costs.iter().min().unwrap();
+    let ties = costs.iter().filter(|&&x| x == min).count();
+    println!(
+        "{}",
+        serde_json::json!({"min":min,"ties":ties,"costs":costs})
+    );
+}
