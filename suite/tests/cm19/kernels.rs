@@ -5293,3 +5293,65 @@ fn cm19_minimum_pair_cost() {
     let full = TRACE_MINIMA.map(|m| m.map(|v| mul(trace, v)));
     super::eleven::minimum_pair_cost(&blocks, SHORT_BRIDGE, TRACE_MINIMA, full);
 }
+
+const TRACE_RESIDUE: [i64; 4] = [0, 1, 1, 1];
+fn trace_digit(m: Block) -> [i64; 4] {
+    m.map(|[x, y]| (x + y).rem_euclid(11))
+}
+fn trace_winners(h: i64) -> std::collections::BTreeSet<Block> {
+    let norms = norm_buckets(9 * h);
+    let right: Vec<_> = completed_shell(&norms, true, 2 * h)
+        .into_iter()
+        .filter(|v| v.iter().all(|[a, b]| (a + b).rem_euclid(11) == 1))
+        .collect();
+    let mut out = std::collections::BTreeSet::new();
+    for [a, c] in completed_shell(&norms, true, 3 * h) {
+        for &[b, d] in &right {
+            let m = [a, b, c, d];
+            if trace_digit(m) == TRACE_RESIDUE && inner(true, [a, c], [b, d]) == [2 * h, h] {
+                verify_mixed(m, h);
+                assert!(out.insert(m));
+            }
+        }
+    }
+    out
+}
+#[test]
+fn cm19_factor_trace() {
+    use std::collections::BTreeSet;
+    let winners = trace_winners(21);
+    let prime = trace_winners(67);
+    assert!(!winners.is_empty() && !prime.is_empty());
+    assert!(winners.iter().all(|&m| !bridge_check(m, 21)));
+    assert!(prime.iter().all(|&m| bridge_check(m, 67)));
+    let mut union = BTreeSet::new();
+    for first in [3, 7] {
+        let left = transitions_at(21 / first);
+        let right = transitions_at(first);
+        for via in [false, true] {
+            let mut paths = 0;
+            let mut products = BTreeSet::new();
+            for r in right.iter().filter(|t| t.src && t.dst == via) {
+                for l in left.iter().filter(|t| t.src == via && t.dst) {
+                    let m = compose_order(l.entries, r.entries);
+                    verify_mixed(m, 21);
+                    if trace_digit(m) == TRACE_RESIDUE {
+                        assert!(!bridge_check(m, 21));
+                        assert!(winners.contains(&m));
+                        products.insert(m);
+                        union.insert(m);
+                        paths += 1;
+                    }
+                }
+            }
+            println!(
+                "{}",
+                serde_json::json!({"first":first,"mixed":via,"paths":paths,"products":products})
+            );
+        }
+    }
+    println!(
+        "{}",
+        serde_json::json!({"minimum":winners,"prime":prime,"missing":winners.difference(&union).collect::<Vec<_>>() })
+    );
+}
