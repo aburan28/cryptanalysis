@@ -46,6 +46,7 @@ pub mod fold;
 pub mod orbit;
 pub mod fp;
 pub mod fpext;
+pub mod ghs_cover;
 #[cfg(test)]
 mod fq_tests;
 pub mod ic;
