@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Construct 38 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-thirty-eight-20261214)
 - [x] Full-selection intervals at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-full-interval-20261214, PR #2920)
 - [x] Minimum count with four common rows (Codex, started 2026-12-14, branch research/multiset-four-min-20261214, PR #2919)
 - [x] Common packs with twelve seven-large lows (Codex, started 2026-12-14, branch research/multiset-twelve-20261214, PR #2918)
