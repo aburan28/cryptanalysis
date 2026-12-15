@@ -857,6 +857,6 @@ The [shell test](ce/tests.stdout) at 2324a1b9a compared all mixed and split colu
 | Slope | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | ∞ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Pullback degree | 3 | 2 | 3 | 3 | 6 | 7 | 4 | 4 | 7 | 6 | 3 | 2 |
-| Push degree | 2 | 3 | 7 | 4 | 7 | 3 | 6 | 3 | 6 | 4 | 3 | 2 | 3 |
+| Push degree | 2 | 3 | 7 | 4 | 7 | 3 | 6 | 3 | 6 | 4 | 2 | 3 |
 
 The primitive restriction leaves every minimum unchanged. Indeed any common nonunit in this principal order costs a norm of at least four and the remaining nonzero column has degree at least two. All degree-four and degree-seven minima have two choices up to sign. The rest are unique. The pool contains 382 primitive columns up to sign, and every minimum admits a basis partner of degree at most eight by the recorded unit determinants. [pcc:unverified]
