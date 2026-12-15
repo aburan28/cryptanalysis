@@ -361,3 +361,7 @@ Avoid gamma, saved class tables and prior cross-pairing hypotheses. Check the or
 ## CC. Identify the second row from the complementary cover
 
 Repeat the CB calculation for the complementary cubic using only its displayed numerator, denominator and ordinate. Record every differential-compatible pair. To distinguish them compute the first push on the p₁ fibre of (1,3), including the infinity subtraction. Confirm the resulting two columns after the quadratic splitting against 3r−conj(w)h. Prove equality of induced morphisms by cancellation on the splitting isogeny. Distinguish this from equality up to translation on the curve. Same limits as AC. [pcc:unverified]
+
+## CD. Exhaust the smallest elliptic covers
+
+Enumerate pullback vectors of mixed lengths one through three, both by shell and by the two quadratic push coordinates whose norm sum is twice the length. Retain precisely the split pairs yielding integral coordinates in the proven mixed basis. Identify the four known covers up to sign, any additional vectors, and every pair attaining a basis. For each degree group compare pullback and push directions on rational eleven-torsion and count orthogonal pairs. Distinguish maps up to translation and sign from multiple representations. Same limits as AC. [pcc:unverified]
