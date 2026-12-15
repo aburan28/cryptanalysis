@@ -4220,3 +4220,106 @@ fn cm19_reordered() {
         }
     }
 }
+
+fn trace_multiple(f: Field, q: Point, k: i64) -> Point {
+    let shift = |p, n| (0..n).fold(p, |r, _| f.pi(r));
+    let two = f.add(q, f.pi(q));
+    let four = f.add(two, shift(two, 2));
+    let five = f.add(q, f.pi(four));
+    let ten = f.add(five, shift(five, 5));
+    let trace = f.add(q, f.pi(ten));
+    let z = leading(f, k.min(11 - k), trace);
+    if k <= 5 {
+        z
+    } else {
+        negate_point(z)
+    }
+}
+
+fn chain_result(
+    f: Field,
+    [w, q]: [Point; 2],
+    k: i64,
+    steps: &[RingMatrix],
+    m: RingMatrix,
+    arm: usize,
+) -> [Point; 2] {
+    let [a, b, _] = quotient(COMPLEMENT);
+    let apply = |p| apply_quotient(f, p, f.pi(p), a, b, true);
+    let rho = |p| cached_word(f, p, Arm::Reordered).unwrap();
+    if arm < 2 {
+        let pair = [apply(w), apply(q)];
+        if arm == 0 {
+            return steps.iter().fold(pair, |v, &step| ring_action(f, v, step));
+        }
+        return ring_action(f, pair, m);
+    }
+    let first = if arm <= 3 {
+        let u = apply(w);
+        f.add(u, u)
+    } else {
+        rho(w)
+    };
+    let delta = match arm {
+        2 => leading(f, 22 * k % 121, apply(q)),
+        3 | 4 => trace_multiple(f, q, k),
+        5 => {
+            let r = 6 * k % 11;
+            let z = rho(q);
+            let y = (0..r.min(11 - r)).fold(z, |v, _| f.pi(v));
+            if r <= 5 {
+                f.add(y, negate_point(z))
+            } else {
+                f.add(z, negate_point(y))
+            }
+        }
+        _ => unreachable!(),
+    };
+    [first, f.add(first, delta)]
+}
+
+pub(super) fn matched_chains(k: i64, steps: &[RingMatrix], m: RingMatrix) {
+    for mode in [0, 2] {
+        let mut common = None;
+        let mut totals = Vec::new();
+        let mut evals = Vec::new();
+        for arm in 0..6 {
+            let mut row = Vec::new();
+            let total = arithmetic_cost(mode, true, || {
+                let f = Field { a: 1, b: 1 };
+                assert!(f.irreducible());
+                let (table, t) = primary_table(f);
+                let tt = f.add(t, t);
+                let pairs = [(1usize, 0usize), (0, 1), (1, 4), (11, 1)].map(|(i, j)| {
+                    let w = f.add(table[i], t);
+                    let q = f.add(table[j], tt);
+                    let first = 56 * i % 121;
+                    let second = (first + 11 * k as usize * j) % 121;
+                    ([w, q], [table[first], table[second]])
+                });
+                let mut cost = take_cost();
+                let setup = (cost, APPLIED.get(), INVERSES.get());
+                assert_eq!(*common.get_or_insert(setup), setup);
+                for (input, want) in pairs {
+                    let c = APPLIED.get();
+                    let n = INVERSES.get();
+                    assert_eq!(chain_result(f, input, k, steps, m, arm), want);
+                    let res = take_cost();
+                    let mut base = base_counts(res, APPLIED.get() - c);
+                    base[0] += 3 * (INVERSES.get() - n);
+                    row.push([res[0], base[0], base[1]]);
+                    for (x, y) in cost.iter_mut().zip(res) {
+                        *x += y;
+                    }
+                }
+                cost
+            });
+            totals.push(total);
+            evals.push(row);
+        }
+        println!(
+            "{}",
+            json!({"k":k,"mode":mode,"setup_fixture":common,"eval":evals,"totals":totals})
+        );
+    }
+}

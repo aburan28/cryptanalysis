@@ -1805,6 +1805,15 @@ fn cm19_lift_period() {
 
 #[test]
 fn cm19_full_word_cost() {
+    replay_full_paths(false);
+}
+
+#[test]
+fn cm19_matched_chains() {
+    replay_full_paths(true);
+}
+
+fn replay_full_paths(matched: bool) {
     let mut all = transitions_at(3);
     let n = all.len();
     all.extend(transitions_at(11));
@@ -1849,7 +1858,11 @@ fn cm19_full_word_cost() {
             })
             .collect();
         assert_eq!(residue_matrix(m), [2, 0, 2, 22 * k % 121]);
-        super::eleven::measure_full_word(k, &steps, m, &prefixes);
+        if matched {
+            super::eleven::matched_chains(k, &steps, m);
+        } else {
+            super::eleven::measure_full_word(k, &steps, m, &prefixes);
+        }
     }
 }
 
