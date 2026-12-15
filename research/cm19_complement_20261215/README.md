@@ -15,8 +15,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. All 27 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-ah/tests.stdout) |
-| Core Lean | 96 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. All 29 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-aj/tests.stdout) |
+| Core Lean | 100 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -416,3 +416,9 @@ The [AI comparison](ai2/tests.stdout) ran six histories on all 121 inputs per pa
 | (S+T,S+2T) | 292,578 | 446,248 | 292,578 |
 
 Projecting first used fewer multiplications on each of the twelve rejection cells. The ordinary ordering tied on the rational panel for this word. The two length-five alternating histories returned identical rational answers. The repeated first arm matched exactly. The [initial compile](ai/compile.stderr) needed an explicit pair type. [pcc:unverified]
+
+## A collision created by projection
+
+Over degree eleven the alternating histories 01010 and 10101 agree before projection exactly on R². Their difference is [11]N with N²=[9]I by T. The group has order 1,977,296,453, prime to nine, so N is invertible on the pair group. Thus agreement means both inputs are killed by eleven. The cyclic primary subgroup in Z implies these are precisely the rational inputs. After projection the two histories agree on every admitted pair by AI. Rejection is outside this comparison. [pcc:unverified]
+
+The [AJ test](aj/tests.stdout) checked both components of the difference on all 484 inputs. For the 121 pairs translated by (T,2T) no raw answers agreed, yet every projected answer agreed. The test separately projected the nonzero difference to zero. The rational panel gave 121 raw and 121 projected agreements. The other 242 inputs were rejected and contributed no agreements. A successful equality check after projection cannot certify equality on the original domain. [pcc:unverified]

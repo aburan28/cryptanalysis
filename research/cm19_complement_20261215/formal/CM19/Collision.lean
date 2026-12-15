@@ -35,4 +35,31 @@ theorem elevenFactors (x:R) : (x-1)*(x-7) = x^2+3*x+7-11*x := by grind
 #print axioms collisionSquare
 #print axioms agreementGraph
 #print axioms elevenFactors
+
+theorem degreeElevenAgreement (w b p q:R) (norm:w*b=5)
+    (hp:1977296453*p=0) (hq:1977296453*q=0) :
+    (11*(2*p+w*q)=0 ∧ 11*(b*p-2*q)=0) ↔ (11*p=0 ∧ 11*q=0) := by
+  have cancel (z:R) (h:1977296453*z=0) (k:99*z=0) : 11*z=0 := by
+    calc
+      11*z = 219699606*(99*z)-11*(1977296453*z) := by grind
+      _ = 0 := by rw [h,k]; grind
+  constructor
+  · intro h
+    obtain ⟨a,c⟩ := collisionSquare w b p q norm
+    have first : 99*p=0 := by
+      calc
+        99*p = 11*(9*p) := by grind
+        _ = 2*(11*(2*p+w*q))+w*(11*(b*p-2*q)) := by rw [← a]; grind
+        _ = 0 := by rw [h.1,h.2]; grind
+    have second : 99*q=0 := by
+      calc
+        99*q = 11*(9*q) := by grind
+        _ = b*(11*(2*p+w*q))-2*(11*(b*p-2*q)) := by rw [← c]; grind
+        _ = 0 := by rw [h.1,h.2]; grind
+    exact ⟨cancel p hp first,cancel q hq second⟩
+  · intro h
+    obtain ⟨a,c⟩ := h
+    grind
+
+#print axioms degreeElevenAgreement
 end CM19

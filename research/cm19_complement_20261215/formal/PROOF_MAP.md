@@ -126,3 +126,7 @@ Trace.lean proves the exact determinant, reduction to a scalar matrix and normal
 ## AI
 
 Boundary.lean proves commutation with a common factor for arbitrary lists, reflection of zero on elements killed by eleven and equivalent admission. The proof uses 4·3−11=1. Applying the ring calculation to Frobenius operators on points is a written step. Attempt 28 failed to infer cancellation. Attempt 29 passed. [pcc:unverified]
+
+## AJ
+
+Collision.lean proves degreeElevenAgreement in a commutative ring under explicit annihilation and norm hypotheses. It uses the square of the difference factor and a Bézout identity to remove nine. The order calculation and identification of the rational points with the eleven-torsion inside the degree-eleven group use Z. [pcc:unverified]
