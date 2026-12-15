@@ -240,3 +240,107 @@ fn cm19_polarized_minima() {
         }
     }
 }
+
+fn norm_buckets(bound: i64) -> Vec<Vec<Order>> {
+    let width = (4 * bound / 19).isqrt();
+    let mut buckets = vec![Vec::new(); bound as usize + 1];
+    for b in -width..=width {
+        let span = (4 * bound - 19 * b * b).isqrt();
+        for z in -span..=span {
+            if (z + 3 * b) % 2 != 0 {
+                continue;
+            }
+            let x = [(z + 3 * b) / 2, b];
+            buckets[norm(x) as usize].push(x);
+        }
+    }
+    buckets
+}
+fn completed_shell(norms: &[Vec<Order>], mixed: bool, level: i64) -> Vec<Vector> {
+    let total = (if mixed { 3 * level } else { level }) as usize;
+    let mut vectors = Vec::new();
+    for (i, ys) in norms[..=total].iter().enumerate() {
+        for &y in ys {
+            for &z in &norms[total - i] {
+                let x = if mixed {
+                    let t = add(z, mul([-2, -1], y));
+                    if t.iter().any(|a| a % 3 != 0) {
+                        continue;
+                    }
+                    t.map(|a| a / 3)
+                } else {
+                    z
+                };
+                assert_eq!(inner(mixed, [x, y], [x, y]), [level, 0]);
+                vectors.push([x, y]);
+            }
+        }
+    }
+    vectors
+}
+#[test]
+fn cm19_higher_polarized() {
+    let norms = norm_buckets(1210 * 9);
+    let residue = |[a, b]: Order| (a + b).rem_euclid(11);
+    let lift = |[a, b]: Order| (a + 23 * b).rem_euclid(121);
+    for src in [false, true] {
+        for dst in [false, true] {
+            let mut first = [0; 11];
+            let mut last = 0;
+            for h in (11..=1210).step_by(11) {
+                last = h;
+                let (l, r, cross) = if src {
+                    (3 * h, 2 * h, [2 * h, h])
+                } else {
+                    (h, h, [0, 0])
+                };
+                let mut left = completed_shell(&norms, dst, l);
+                let mut right = completed_shell(&norms, dst, r);
+                if h == 11 {
+                    for (v, n) in [(&mut left, l), (&mut right, r)] {
+                        let mut old = shell(dst, n);
+                        old.sort();
+                        v.sort();
+                        assert_eq!(*v, old);
+                    }
+                }
+                left.retain(|v| v.map(residue) == [2, 2]);
+                if h == 11 {
+                    assert!(left
+                        .iter()
+                        .all(|&v| right.iter().all(|&w| inner(dst, v, w) != cross)));
+                }
+                for [b, d] in right {
+                    if lift(b) != 0 || residue(d) != 0 || lift(d) == 0 {
+                        continue;
+                    }
+                    let k = lift(d) / 11 * 6 % 11;
+                    if first[k as usize] != 0 {
+                        continue;
+                    }
+                    for &[a, c] in &left {
+                        if inner(dst, [a, c], [b, d]) != cross {
+                            continue;
+                        }
+                        let det = add(mul(a, d), mul([-1, 0], mul(b, c)));
+                        assert_eq!(norm(det), h * h);
+                        assert_eq!(lift(det), 44 * k % 121);
+                        first[k as usize] = h;
+                        println!(
+                            "{}",
+                            serde_json::json!({"src":src,"dst":dst,"k":k,"h":h,"witness":[a,b,c,d]})
+                        );
+                        break;
+                    }
+                }
+                if !first[1..].contains(&0) {
+                    break;
+                }
+            }
+            println!(
+                "{}",
+                serde_json::json!({"src":src,"dst":dst,"last":last,"first":&first[1..]})
+            );
+        }
+    }
+}
