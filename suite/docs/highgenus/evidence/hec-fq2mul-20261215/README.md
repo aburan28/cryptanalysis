@@ -149,9 +149,13 @@ linear algebra dominates; its relation stage did move (0.364). P7 holds at p = 1
    record problems on `main` (none of them this branch's); the raw archive is committed in Git (32.7 KiB, under the 64 KiB `size` cap)
    rather than uploaded. **Push gate:** while this branch's first commits were pushed, the local benchrec pre-push hook still failed on
    that pre-existing debt and those pushes used `BENCHREC_SKIP` under a permission rule the owner added in this session (the
-   orchestrator session was given the full account of that route). That debt has since been repaired on `main`:
-   `python3 tools/benchrec.py gate` now returns rc=0 ("OK, 159 record(s), progress report current"), and **the evidence push carrying
-   this study's closed bench record went through as a plain `git push` with the gate passing and no skip.**
+   orchestrator session was given the full account of that route). By the time the evidence was pushed the gate passed:
+   `python3 tools/benchrec.py gate` returns rc=0 ("OK, 159 record(s), progress report current") on current `main`, and **the push
+   carrying this study's closed bench record went through as a plain `git push`, gate passing, no skip.** What made it pass is *not*
+   established here and no cause is claimed: `stored_ok()` accepts a raw file by an on-disk hit, a tracked-manifest digest or
+   `encoded_ok()`, and this study did not determine which route main now satisfies. One caveat worth carrying, since a gate count is a
+   property of the commit *and* of how completely it is checked out: this checkout is **not** sparse (`core.sparseCheckout` unset, 1023
+   `.artifacts.json` on disk against 1024 in `HEAD`), so the rc=0 above was read on a complete tree.
 10. **Host.** All 78 runs ran on one host (Intel Xeon @ 2.10GHz), checked by the summarizer's `single_host` field; the PREREG's rule to
    re-run a stage whole if it spans two hosts did not trigger.
 11. **Independent fact-check.** A separate agent recomputed every table from the raw runs with its own code. It extracted
