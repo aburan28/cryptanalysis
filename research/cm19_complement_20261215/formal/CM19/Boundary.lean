@@ -298,4 +298,33 @@ theorem pivotShears (a b d:R) (det:a*d=1) (p q:R) :
 #print axioms scaleLower
 #print axioms threeShears
 #print axioms pivotShears
+
+theorem returnColumn (r s W V h t:R)
+    (two: 2*t=1) (scale: 9*s*W=5*(2*r+s-2))
+    (middle: 2*h=2*r+(1-W)*s) (last: V*h=1) :
+    (V*h, 5*t*(V-1)*h + W*s) = (1,0) := by
+  have e : 2*(2*W*s-5*(h-1))=0 := by grind
+  have f : 2*W*s-5*(h-1)=0 := by
+    calc
+      _ = t*(2*(2*W*s-5*(h-1))) := by grind
+      _ = 0 := by rw [e]; grind
+  simp only [Prod.mk.injEq]
+  refine ⟨last, ?_⟩
+  calc
+    _ = t*(2*W*s-5*(h-1))+5*t*(V*h-1) := by grind
+    _ = 0 := by rw [f,last]; grind
+
+def exchange (v:R × R) := (v.2,-5*v.1)
+
+theorem exchangeLetter (e:Bool) (v:R × R) :
+    exchange (letter e v) = letter (!e) (exchange v) := by
+  cases e <;> simp [exchange,letter] <;> grind
+
+theorem exchangeShear (x:R) (v:R × R) :
+    exchange (upper x v) = lower (-5*x) (exchange v) := by
+  simp [exchange,upper,lower]; grind
+
+#print axioms returnColumn
+#print axioms exchangeLetter
+#print axioms exchangeShear
 end CM19

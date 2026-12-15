@@ -142,3 +142,5 @@ Boundary.lean proves fillLastGap for two surjections whose images of the last mi
 ## AP through AR
 
 Boundary.lean proves the upper and lower conjugation identities and the three- and four-shear formulas under explicit unit and determinant hypotheses. The field orders, eigenvalue search, isolation and positive word lengths are computational or written arguments. [pcc:unverified]
+
+AS in Boundary.lean uses returnColumn for the constrained column and exchangeLetter and exchangeShear for the direction swap. The finite coverage check remains computational. [pcc:unverified]
