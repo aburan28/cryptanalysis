@@ -1,6 +1,6 @@
 # A complementary cubic and its geometric kernel
 
-[Minimum kernels](reports/run-20261215T2020Z/kernels.pdf) · [Rational outputs](reports/run-20261215T2011Z/readouts.pdf) · [Isolated shears](reports/run-20261215T1958Z/isolated.pdf) · [Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
+[Polarized descent](reports/run-20261215T2033Z/polarization.pdf) · [Minimum kernels](reports/run-20261215T2020Z/kernels.pdf) · [Rational outputs](reports/run-20261215T2011Z/readouts.pdf) · [Isolated shears](reports/run-20261215T1958Z/isolated.pdf) · [Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
 
 [First collisions](reports/run-20261215T0700Z/detection.pdf) · [Geometric histories](reports/run-20261215T0700Z/paths.pdf) · [Rational image](reports/run-20261215T0700Z/rational.pdf) · [Quartic trace](reports/run-20261215T0700Z/trace-map.pdf)
 
@@ -15,8 +15,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. All 49 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-bd/tests.stdout) |
-| Core Lean | 124 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. All 55 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-bj2/tests.stdout) |
+| Core Lean | 126 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -661,3 +661,22 @@ A second enumeration uses the other square completion for the first mixed column
 | Mixed to mixed | 77 | 517 | 935 | 176 | 220 |
 
 These are the first residual multipliers for k modulo eleven. Both signs were tested. BI recovered all 38 previous entries and resolved both missing entries at 1,551. One mixed-to-mixed witness for k=1 has rows (−5−4π,0) and (1+π,−7−4π). Its determinant has zero differential in characteristic seven. The table allows inseparable maps. [pcc:unverified]
+
+## Separability in the fixed mixed basis
+
+Since U is separable, the differential test is det M evaluated at π=0 modulo seven. In the [BJ run](bj/tests.stdout), determinant reconstruction and independent shell pairing agreed on every first separable multiplier. Only these entries changed. [pcc:unverified]
+
+| Source to target | k | All | Separable |
+|---|---|---:|---:|
+| Product to mixed | ±1 | 770 | 803 |
+| Mixed to product | ±2 | 693 | 1364 |
+| Mixed to product | ±4 | 1155 | 1507 |
+| Mixed to mixed | ±1 | 77 | 1100 |
+
+For k=1 in the mixed basis a first separable matrix has rows (−38−4π,0) and (−45−30π,10−10π). Both this and the earlier multiplier-77 matrix were checked by Gram identities and primary congruences, then run on the same AX pairs. Computing W is included as input preparation. The polarized interpretation is in (W,Q), without treating the change from (Z,Q) as an isometry. [pcc:unverified]
+
+The multiplier-77 implementation used 34,410 to 37,688 field multiplications per eleven accepted pairs, the separable one 41,325 to 45,448, and shared trace 19,496 to 22,774. All rejected costs matched. The matrix arms used rationality of UW and evaluated the other column on UQ and its Frobenius image. On this admitted domain the shared evaluation reproduces the same outputs. These comparisons do not estimate a discrete logarithm cost. [pcc:unverified]
+
+Build the BE–BJ report from reports with two passes of pdflatex on run-20261215T2033Z/polarization.tex. The table uses BI and BJ. The [integrated target](combined-bj2/tests.stdout) and [isolated lint](lint-bj/command) use the same source. From BE onward the isolated runner also links the suite’s locked num-bigint 0.4 library.
+
+The first verbose BJ suite output exceeded the Git artifact limit at 70,925 bytes. No artifact remote was configured. The [native digest](combined-bj/native.sha256), invocation, source, guards, stderr and exit code are retained. The original stdout is workspace-local under scratch/cm19-combined-bj. The per-experiment raw outputs above carry the individual measurements. The standard release replay uses default test output capture.
