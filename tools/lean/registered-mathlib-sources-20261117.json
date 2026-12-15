@@ -2163,6 +2163,24 @@
         "FourMin.forced",
         "FourMin.requireNine"
       ]
+    },
+    "suite/research/multiset_full_interval_20261214/FullInterval.lean": {
+      "sha256": "aa673d331812e0e69a14ae9dac1cdd77ebe06067a9f1ead502e9579ec31a4012",
+      "project_inputs": {
+        "suite/research/multiset_full_interval_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_full_interval_20261214/lakefile.toml": "0a6e23feee9745ec24e200f5dae326f81fced5bcdcd51f52d2c0f6755151d81b"
+      },
+      "requested": [
+        "inner",
+        "five",
+        "extreme"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "FullInterval.inner",
+        "FullInterval.five",
+        "FullInterval.extreme"
+      ]
     }
   }
 }
