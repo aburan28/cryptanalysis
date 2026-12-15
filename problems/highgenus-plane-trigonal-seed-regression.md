@@ -176,12 +176,15 @@ test covers.
   they are `debug_assert!`s, plus an overflow panic at `fpext.rs:513`.
   (2) The CI proposal in "What would unblock it" — a workflow running
   `cargo test --release --lib` in `suite/` — would, as specified, **not surface
-  any of those nine**, and would meet two tests that never terminate
+  any of those nine**. Whether it would also meet the two tests that never
+  terminate in debug
   (`sym_techniques::trails::tests::{milp_present_bit_level_reaches_2_rounds_shortfall_vs_published_5,
-  sat_agrees_with_value_engine_on_toyspn}`), so a run in either profile currently
-  prints no `test result:` line at all. The profile question is therefore a
-  decision with consequences, not a default, and is tracked in the companion
-  record. This note changes no conclusion of this record: the `plane_trigonal`
+  sat_agrees_with_value_engine_on_toyspn}`) is **not established**:
+  non-termination was observed in debug only, and this record's own account
+  above of the cipher-registry session's full-lib release runs suggests release
+  may terminate. A full-lib release run to completion has not been done and
+  would settle it. The profile question is therefore a decision with
+  consequences, not a default, and is tracked in the companion record. This note changes no conclusion of this record: the `plane_trigonal`
   bisect to `66aae4523` stands, and a sibling's release run independently found
   that test red where the other ten were green, which is consistent with the
   bisect and makes it the profile-independent failure of the set.
