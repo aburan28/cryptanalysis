@@ -3,7 +3,43 @@
 #[path = "../src/cryptanalysis/cm19/field49_a.rs"]
 mod field49_a;
 #[path = "../src/cryptanalysis/cm19/field_d.rs"]
-mod field_d;
+mod raw_field;
+
+// Keep the accounting local to this test. Expand the two compound
+// operations in the pinned field_d.rs, without counting them twice.
+mod field_d {
+    use super::raw_field;
+    use std::cell::Cell;
+    thread_local! {
+        static COUNTS: Cell<[u64;3]> = const { Cell::new([0;3]) };
+    }
+    pub fn counts() -> [u64; 3] {
+        COUNTS.get()
+    }
+    pub fn reset() {
+        COUNTS.set([0; 3]);
+    }
+    fn charge(a: u64, m: u64, i: u64) {
+        let [x, y, z] = counts();
+        COUNTS.set([x + a, y + m, z + i]);
+    }
+    pub fn add(a: u8, b: u8) -> u8 {
+        charge(1, 0, 0);
+        raw_field::add(a, b)
+    }
+    pub fn mul(a: u8, b: u8) -> u8 {
+        charge(0, 1, 0);
+        raw_field::mul(a, b)
+    }
+    pub fn sub(a: u8, b: u8) -> u8 {
+        charge(1, 1, 0);
+        raw_field::sub(a, b)
+    }
+    pub fn inv(a: u8) -> u8 {
+        charge(0, 5, 1);
+        raw_field::inv(a)
+    }
+}
 use field49_a::{BASE as F, K};
 use field_d::{inv, mul, sub};
 use serde_json::Value;
@@ -47,7 +83,8 @@ fn fibre(point: Point, n: [u8; 4], d: [u8; 4], r: [u8; 4]) -> Fibre {
     let raw = point.map_or(den, |(x, _)| {
         std::array::from_fn(|j| F.sub(F.base(n[j]), F.scale(x, d[j])))
     });
-    let u = raw.map(|x| F.mul(x, F.inv(raw[3])));
+    let scale = F.inv(raw[3]);
+    let u = raw.map(|x| F.mul(x, scale));
     let mut rows = [[0; 9]; 6];
     for col in 0..=8 {
         let a = if col == 8 {
@@ -109,34 +146,8 @@ fn cm19_certificates_from_frobenius_orbits() {
         "../../research/cm19_complement_20261215/qualification/cli.stdout"
     ))
     .unwrap();
-    let points: Vec<Point> = data["kernel"]["points"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .map(|p| {
-            let raw: Option<[[u8; 4]; 2]> = serde_json::from_value(p.clone()).unwrap();
-            raw.map(|[[a, b, c, d], [e, f, g, h]]| {
-                assert_eq!([c, d, e, f], [0; 4]);
-                let x = K([a, b]);
-                let y = K([g, h]);
-                assert_eq!(
-                    F.mul(Z2, F.mul(y, y)),
-                    F.add(F.pow(x, 3), F.add(F.scale(x, 2), F.base(6)))
-                );
-                assert_eq!(phi(phi(y)), F.neg(y));
-                (x, y)
-            })
-        })
-        .collect();
-    assert_eq!(points.len(), 9);
-    assert_eq!(points[0], None);
-    let next: Vec<_> = points
-        .iter()
-        .map(|p| {
-            let image = p.map(|(x, y)| (F.conjugate(x), phi(y)));
-            points.iter().position(|&q| q == image).unwrap()
-        })
-        .collect();
+    let points = parse_points(&data);
+    let next = permutation(&points);
     let mut records = [None; 81];
     let mut orbits = 0;
     let mut nonzero = 0;
@@ -166,6 +177,47 @@ fn cm19_certificates_from_frobenius_orbits() {
         assert_eq!((9 * j + i, v), (index, initial));
     }
     assert_eq!((orbits, nonzero), (21, 2));
+    check_records(&data, records);
+    println!("21 systems, 2 nonzero witness orbits, 81 records matched");
+}
+
+fn parse_points(data: &Value) -> Vec<Point> {
+    let points: Vec<Point> = data["kernel"]["points"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| {
+            let raw: Option<[[u8; 4]; 2]> = serde_json::from_value(p.clone()).unwrap();
+            raw.map(|[[a, b, c, d], [e, f, g, h]]| {
+                assert_eq!([c, d, e, f], [0; 4]);
+                let x = K([a, b]);
+                let y = K([g, h]);
+                assert_eq!(
+                    F.mul(Z2, F.mul(y, y)),
+                    F.add(F.pow(x, 3), F.add(F.scale(x, 2), F.base(6)))
+                );
+                assert_eq!(phi(phi(y)), F.neg(y));
+                (x, y)
+            })
+        })
+        .collect();
+    assert_eq!(points.len(), 9);
+    assert_eq!(points[0], None);
+    points
+}
+fn permutation(points: &[Point]) -> Vec<usize> {
+    let next: Vec<_> = points
+        .iter()
+        .map(|p| {
+            let image = p.map(|(x, y)| (F.conjugate(x), phi(y)));
+            points.iter().position(|&q| q == image).unwrap()
+        })
+        .collect();
+    next
+}
+
+type Table = [Option<Option<Cubic>>; 81];
+fn check_records(data: &Value, records: Table) {
     let pairs = data["kernel"]["pairs"].as_array().unwrap();
     assert_eq!(pairs.len(), 81);
     for (index, record) in records.into_iter().enumerate() {
@@ -175,5 +227,73 @@ fn cm19_certificates_from_frobenius_orbits() {
             serde_json::json!([index % 9, index / 9, digits])
         );
     }
-    println!("21 systems, 2 nonzero witness orbits, 81 records matched");
+}
+fn table(data: &Value, orbit: bool) -> (Table, [u64; 3], [u64; 3], usize) {
+    field_d::reset();
+    let points = parse_points(data);
+    let left: Vec<_> = points
+        .iter()
+        .map(|&p| fibre(p, [3, 1, 5, 1], [1, 4, 1, 6], [2, 1, 0, 2]))
+        .collect();
+    let right: Vec<_> = points
+        .iter()
+        .map(|&q| fibre(q, [5, 0, 0, 6], [1, 3, 1, 1], [1, 6, 1, 2]))
+        .collect();
+    let setup = field_d::counts();
+    let next = orbit.then(|| permutation(&points));
+    let mut records = [None; 81];
+    let mut systems = 0;
+    for index in 0..81 {
+        if records[index].is_some() {
+            continue;
+        }
+        systems += 1;
+        let (mut i, mut j) = (index % 9, index / 9);
+        let (a, b) = (&left[i], &right[j]);
+        let mut v = solve(a, b).filter(|&x| norm(a, b, x, Z2));
+        if let Some(step) = &next {
+            let initial = v;
+            for _ in 0..if index == 0 { 1 } else { 4 } {
+                assert!(records[9 * j + i].replace(v).is_none());
+                (i, j) = (step[i], step[j]);
+                v = v.map(|w| w.map(phi));
+            }
+            assert_eq!((9 * j + i, v), (index, initial));
+        } else {
+            records[index] = Some(v);
+        }
+    }
+    let total = field_d::counts();
+    check_records(data, records);
+    (records, setup, total, systems)
+}
+
+#[test]
+fn cm19_paired_counts() {
+    field_d::reset();
+    assert_eq!(field_d::add(6, 2), 1);
+    assert_eq!(sub(2, 4), 5);
+    assert_eq!(mul(5, 6), 2);
+    assert_eq!(inv(2), 4);
+    assert_eq!(field_d::counts(), [2, 7, 1]);
+    let data: Value = serde_json::from_str(include_str!(
+        "../../research/cm19_complement_20261215/qualification/cli.stdout"
+    ))
+    .unwrap();
+    let reference = table(&data, false);
+    let reduced = table(&data, true);
+    let repeat = table(&data, false);
+    assert_eq!(reference, repeat);
+    assert_eq!(reference.0, reduced.0);
+    assert_eq!(reference.1, reduced.1);
+    assert_eq!((reference.3, reduced.3), (81, 21));
+    for (arm, (_, setup, total, systems)) in ["exhaustive", "orbit", "repeat"]
+        .into_iter()
+        .zip([reference, reduced, repeat])
+    {
+        println!(
+            "{}",
+            serde_json::json!({"arm":arm,"systems":systems,"units":["add","mul","inv_included"],"setup":setup,"total":total})
+        );
+    }
 }
