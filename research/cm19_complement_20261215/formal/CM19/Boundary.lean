@@ -611,4 +611,30 @@ theorem quadraticCoordinates (x y b:R) :
 #print axioms originalRow
 #print axioms complementaryRow
 #print axioms quadraticCoordinates
+
+theorem oppositeDual (a b c d x y:R) (det:a*d-b*c=1) :
+    (a*(-(b*x+d*y))+b*(a*x+c*y),c*(-(b*x+d*y))+d*(a*x+c*y))=(-y,x) := by
+  have hx:(a*d-b*c)*x=x := by rw [det]; grind
+  have hy:(a*d-b*c)*y=y := by rw [det]; grind
+  simp only [Prod.mk.injEq]
+  grind
+
+theorem rotatedNorm (x y r s:R) :
+    (-y)*(-s)+x*r=r*x+s*y := by grind
+
+theorem rankOneSquare (x y r s u v:R) :
+    r*(x*(r*u+s*v))+s*(y*(r*u+s*v))=(r*x+s*y)*(r*u+s*v) := by grind
+
+#print axioms oppositeDual
+#print axioms rotatedNorm
+#print axioms rankOneSquare
+
+theorem coverShearDet (x y r s:R) :
+    (1+x*r)*(1+y*s)-(x*s)*(y*r)=1+r*x+s*y := by grind
+
+theorem coverLiftDet (x y t:R) :
+    (1-x*t*y)*(1+y*t*x)-(x*t*x)*(-y*t*y)=1 := by grind
+
+#print axioms coverShearDet
+#print axioms coverLiftDet
 end CM19

@@ -168,3 +168,5 @@ BV–BX use normQuotient under a cancellation hypothesis, stableRows on an input
 BY–CA use divideRight for inverse-column cancellation, padFive for scalar padding on the primary group and exactFirst for uniqueness with a unit input coefficient. Audit 45 passed 190 declarations. Enumeration, adjoint existence and coordinate costs remain separate. [pcc:unverified]
 
 CB–CD use orderDiskIdentity for the norm bound, originalRow and complementaryRow for the finite filters on the displayed list and quadraticCoordinates for the split parametrization. Audit 46 passed 194 declarations. The finite filters use kernel reduction. Completeness of the disk, the geometric facts and the coordinate calculations are separate. [pcc:unverified]
+
+CE–CG use oppositeDual for the determinant-one identity on the conjugate column, rotatedNorm for preservation of degree, rankOneSquare for composition and coverShearDet and coverLiftDet for the two determinants. Audit 47 passed 199 declarations. Ideal primitivity, shell coverage and graph distances remain separate. [pcc:unverified]
