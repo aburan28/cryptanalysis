@@ -620,3 +620,11 @@ By the adjugate identity the residual kernel lies in E[α]². Modulo α the matr
 Pullback along the surjective diag(U,T) keeps kernels distinct. Each pair of distinct kernels intersects exactly in the kernel of diag(U,T), of order B²h. For kr equal up to sign to 1,2,3,4,5 the resulting counts are 1,5,6,8,12 respectively. Each count occurred on twenty residue pairs. These are counts of distinct subgroups. Multiple isogenies can have the same kernel. The two kernels in BC arise from the two coordinate axes over the field of four elements. [pcc:unverified]
 
 Build the BA–BD report from reports with two passes of pdflatex on run-20261215T2020Z/kernels.tex. The kernel table follows BD2. The [integrated target](combined-bd/tests.stdout) and [isolated lint](lint-bd/command) use the same revision.
+
+## When every point of a minimum kernel becomes rational
+
+All subgroups here are Frobenius stable. Their points need not be fixed. For e=11ᵛu with v positive, the least field fixing ker U pointwise has degree e. It divides e, and the size B of ker U exceeds the Hasse upper bound for every proper subfield. Indeed B≥7ᵉ/(44e), whereas a proper subfield has at most 4·7^(e/2) points on the curve. The inequality 7^(e/2)>176e holds from e=11 onward by induction. Hence every splitting degree for the joint kernel is a multiple ej. [pcc:unverified]
+
+For m=1 degree e suffices. Otherwise let t be the order of π in the multiplicative group modulo α, and ℓ the characteristic of that field. For a point over a residual line put X=UW,Y=TQ. Applying π^(ej)−1 to the pair gives the geometric sum of j powers of πᵉ times (δ^(v+1)X,δY). Since δ is a unit modulo α, all points are fixed precisely when the sum is zero in the residual field. If t does not divide e the least degree is lcm(t,e). Otherwise the least degree is eℓ. This includes the separable degree-seven case. [pcc:unverified]
+
+The [BE check](be/tests.stdout) verified 80 cases by the geometric sum and separate arbitrary-precision divisions by Uα and Tα for all candidate multiples up to each minimum. At e=11 the five degrees up to sign are 11,33,44,33,110. At e=33 the norm-seven case requires 231. The cubic two-torsion of BC contributes a factor of three to 33 in the norm-four case at e=11. [pcc:unverified]

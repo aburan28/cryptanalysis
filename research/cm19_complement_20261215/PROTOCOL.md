@@ -265,3 +265,7 @@ BD correction after 7bd21ff5f. The lower-then-upper right product reached four i
 ## BE. Splitting fields of minimum kernels
 
 For e=11ᵛu with v positive, determine the least extension degree over F7 making every point in a minimum kernel rational. Distinguish individual point rationality from Frobenius stability of the subgroup. Predict degree e when m=1. For m>1 write t for the order of π modulo α and ℓ for the characteristic of the residue field. Predict lcm(e,t) if t does not divide e and eℓ otherwise. Derive a criterion using the Frobenius sum on the residual line. Test e=11,22,33,44,55,66,110,121 and all ten residues, checking the first vanishing sum directly against the closed formula. Independently verify divisibility of πⁿ−1 by Uα and Tα using modular quadratic-order arithmetic at multiples n of e, with negatives below the claimed minimum. Include the cubic two-torsion from BC. Same limits as AC. [pcc:unverified]
+
+## BF. Isomorphism type versus embedded kernels
+
+Predict all BD kernels at fixed e and residue are isomorphic over F7 despite their different embeddings, with Smith factors U and αT over Z[π]. Prove the unit ideal criterion and check it for representatives of every residual line at e=11 for every nonzero k. Independently compare counts of fixed points via the integer presentation of the two-dimensional map and via the two Smith factors. Use extension degrees 1 through 12 and 22,33,44,55,110. Include agreement of the first full counts with BE and distinct embedding witnesses from BC. Same AC limits. [pcc:unverified]
