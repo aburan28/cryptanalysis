@@ -17,6 +17,8 @@ pub const ARITIES: [usize; 2] = [2, 3];
 pub const REPLICATES: usize = 3;
 pub const R_MIN: u64 = 10_000;
 pub const PM1_FACTORS: [u64; 2] = [2, 3];
+/// Draws attempted for one planted target before the cell is censored.
+pub const PLANTED_DRAWS: usize = 4000;
 const MSOLVE_BIN: &str = "/usr/bin/msolve";
 
 fn now_utc() -> String {
@@ -182,7 +184,7 @@ fn target_abscissa(
         if fb.on_curve.len() < 2 {
             return None;
         }
-        for _ in 0..4000 {
+        for _ in 0..PLANTED_DRAWS {
             let mut chosen = Vec::with_capacity(m);
             let mut acc = Point::Infinity;
             for _ in 0..m {
@@ -211,6 +213,52 @@ fn target_abscissa(
     }
 }
 
+/// Why a cell could not be constructed, stated precisely enough to be
+/// checked against the receipts of its sibling cells.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CensorReason {
+    /// `V ∩ E(F_p)` has fewer than 2 abscissae, so no planted target whose
+    /// summands lie in `V` can be drawn (PROTOCOL.md §5).
+    PlantedNeedsTwoOnCurve { on_curve: usize, n: usize },
+    /// Enough on-curve abscissae, but every draw summed to `O`.
+    PlantedDrawExhausted { draws: usize },
+    /// The frozen `targets` stream produced no affine point.
+    RandomTargetDrawExhausted,
+    /// No auxiliary curve with a point of order `2N+1` was frozen at this `N`.
+    NoAuxiliaryCurve { n: usize },
+    /// The base builder returned the wrong size.
+    WrongBaseSize { got: usize, want: usize },
+    MsolveLaunch(String),
+}
+
+impl std::fmt::Display for CensorReason {
+    fn fmt(&self, out: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            CensorReason::PlantedNeedsTwoOnCurve { on_curve, n } => write!(
+                out,
+                "the on-curve part of V has {on_curve} of {n} abscissae (< 2), so no planted target with summands in V exists; kept as a censored row"
+            ),
+            CensorReason::PlantedDrawExhausted { draws } => write!(
+                out,
+                "{draws} planted draws all summed to O; kept as a censored row"
+            ),
+            CensorReason::RandomTargetDrawExhausted => write!(
+                out,
+                "the targets stream produced no affine random target; kept as a censored row"
+            ),
+            CensorReason::NoAuxiliaryCurve { n } => write!(
+                out,
+                "no auxiliary curve with a point of order {} was frozen at N = {n}; kept as a censored row",
+                2 * n + 1
+            ),
+            CensorReason::WrongBaseSize { got, want } => {
+                write!(out, "the base has {got} elements, expected {want}; kept as a censored row")
+            }
+            CensorReason::MsolveLaunch(e) => write!(out, "msolve could not be launched: {e}; kept as a censored row"),
+        }
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 fn run_cell(
     cell: &Cell,
@@ -221,13 +269,25 @@ fn run_cell(
     workdir: &std::path::Path,
     timeout_s: u64,
     mem_kb: u64,
-) -> Option<String> {
-    let fb = build_base(inst, f, c, cell.set, cell.n, cell.rep, root)?;
+) -> Result<String, CensorReason> {
+    let fb = build_base(inst, f, c, cell.set, cell.n, cell.rep, root)
+        .ok_or(CensorReason::NoAuxiliaryCurve { n: cell.n })?;
     assert_eq!(fb.kind, cell.set, "the built base does not match the cell's set");
     if fb.n() != cell.n {
-        return None;
+        return Err(CensorReason::WrongBaseSize { got: fb.n(), want: cell.n });
     }
-    let (xr, planted) = target_abscissa(inst, c, &fb, cell.m, cell.target_kind, cell.rep, root)?;
+    let (xr, planted) = target_abscissa(inst, c, &fb, cell.m, cell.target_kind, cell.rep, root)
+        .ok_or({
+            if cell.target_kind == "planted" {
+                if fb.on_curve.len() < 2 {
+                    CensorReason::PlantedNeedsTwoOnCurve { on_curve: fb.on_curve.len(), n: fb.n() }
+                } else {
+                    CensorReason::PlantedDrawExhausted { draws: PLANTED_DRAWS }
+                }
+            } else {
+                CensorReason::RandomTargetDrawExhausted
+            }
+        })?;
 
     // Presentation-equivalence control: both presentations must describe V.
     let equivalence_ok = present::membership_agrees(&fb.v, f);
@@ -258,7 +318,7 @@ fn run_cell(
         timeout_s,
         mem_kb,
     )
-    .ok()?;
+    .map_err(|e| CensorReason::MsolveLaunch(e.to_string()))?;
 
     // The planted decomposition must be in the oracle's answer set.
     let planted_found = if cell.target_kind == "planted" {
@@ -272,23 +332,31 @@ fn run_cell(
     // every solved cell, so it is the primary comparison; the parametrisation
     // degree from the `-o` file is used only when msolve left that field out.
     let msolve_count = rep.degree_of_ideal.or(rep.parametrisation_degree);
-    let agreement = if rep.status != "ok" {
-        "censored"
-    } else if orc.closure == u64::MAX {
-        "oracle_positive_dimension"
-    } else {
+    let agreement = if rep.status == "ok" {
         match msolve_count {
             Some(d) if d == orc.closure => "agree",
             Some(_) => "disagree",
             None if orc.closure == 0 => "agree",
             None => "no_msolve_count",
         }
+    } else if rep.fglm_complete {
+        // F4 and FGLM both finished and msolve printed its closure count; only
+        // the rational parametrisation (and with it the cost) was cut off.
+        match msolve_count {
+            Some(d) if d == orc.closure => "agree_cost_censored",
+            Some(_) => "disagree_cost_censored",
+            None => "censored",
+        }
+    } else if orc.closure == u64::MAX {
+        "oracle_positive_dimension"
+    } else {
+        "censored"
     };
 
     let log_path = workdir.join(format!("{}.log", cell.id()));
     let _ = std::fs::write(&log_path, &rep.raw_log);
 
-    Some(j::obj(&[
+    Ok(j::obj(&[
         j::s("cell", &cell.id()),
         j::n("p", inst.p),
         j::n("m", cell.m),
@@ -316,6 +384,8 @@ fn run_cell(
         j::n("f4_rounds", rep.rounds),
         j::n("solving_degree", rep.solving_degree),
         j::b("solving_degree_is_lower_bound", rep.solving_degree_is_lower_bound),
+        j::b("f4_complete", rep.f4_complete),
+        j::b("fglm_complete", rep.fglm_complete),
         j::n("macaulay_width", rep.macaulay_width),
         j::n("max_matrix_rows", rep.max_matrix_rows),
         j::n("max_matrix_cols", rep.max_matrix_cols),
@@ -357,7 +427,9 @@ fn run_cell(
 // run
 // ---------------------------------------------------------------------------
 
-pub fn run(seeds_path: &str, out_dir: &str, timeout_s: u64, mem_kb: u64) {
+/// Run the sweep. `only` restricts the sweep to the named cell ids (a censor
+/// audit re-run of specific cells); `None` runs the whole frozen panel.
+pub fn run(seeds_path: &str, out_dir: &str, timeout_s: u64, mem_kb: u64, only: Option<&std::collections::HashSet<String>>) {
     let seeds = std::fs::read_to_string(seeds_path).expect("reading SEEDS.json");
     let root = j::field_of(&seeds, "root").expect("SEEDS.json must carry the root");
     let seeds_sha = hex(&sha256(seeds.as_bytes()));
@@ -440,18 +512,27 @@ pub fn run(seeds_path: &str, out_dir: &str, timeout_s: u64, mem_kb: u64) {
                                 if done.contains(&cell.id()) {
                                     continue;
                                 }
+                                if let Some(only) = only {
+                                    if !only.contains(&cell.id()) {
+                                        continue;
+                                    }
+                                }
                                 let t_cell = std::time::Instant::now();
                                 let row = match run_cell(
                                     &cell, &inst, &f, &c, &root, &workdir, timeout_s, mem_kb,
                                 ) {
-                                    Some(row) => row,
-                                    None => j::obj(&[
+                                    Ok(row) => row,
+                                    Err(reason) => j::obj(&[
                                         j::s("cell", &cell.id()),
+                                        j::n("p", cell.p),
+                                        j::n("m", cell.m),
+                                        j::n("N", cell.n),
+                                        j::s("set", cell.set.tag()),
+                                        j::s("presentation", cell.pres.tag()),
+                                        j::s("target_kind", cell.target_kind),
+                                        j::n("replicate", cell.rep),
                                         j::s("msolve_status", "not_constructed"),
-                                        j::s(
-                                            "note",
-                                            "the cell could not be constructed (no auxiliary curve at this N, or no usable target); kept as a censored row",
-                                        ),
+                                        j::s("note", &reason.to_string()),
                                     ]),
                                 };
                                 eprintln!(
@@ -663,6 +744,20 @@ mod tests {
         }
         let o = oracle(2, &fb.v, inst.a, inst.b, xr, &f);
         assert!(o.rational > 0, "the planted decomposition must be in the oracle set");
+    }
+
+    #[test]
+    fn censor_reasons_are_stated_precisely() {
+        // The three committed cells of the first sweep that could not be built
+        // all have a base with ZERO on-curve abscissae on the measured curve;
+        // the reason must name that number, not a generic "no usable target".
+        let r = CensorReason::PlantedNeedsTwoOnCurve { on_curve: 0, n: 4 };
+        let text = r.to_string();
+        assert!(text.contains("0 of 4 abscissae"), "{text}");
+        assert!(text.contains("censored"));
+        assert!(!text.contains("auxiliary curve"));
+        assert!(CensorReason::NoAuxiliaryCurve { n: 4 }.to_string().contains("order 9"));
+        assert!(CensorReason::PlantedDrawExhausted { draws: 4000 }.to_string().contains("4000"));
     }
 
     #[test]

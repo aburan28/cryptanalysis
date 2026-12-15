@@ -6,9 +6,25 @@
 //! All metrics below are read from msolve's own `-v 2` report:
 //!
 //! * `solving_degree` = the largest `deg` column over all F4 rounds, i.e. the
-//!   highest degree at which a matrix was reduced. A run that was censored
-//!   reports the largest degree it reached as a **lower bound**, never a value.
+//!   highest degree at which a matrix was reduced.
 //! * `macaulay_width` = the largest column count over all rounds.
+//!
+//! Censoring is split by PHASE. msolve prints its end-of-Gröbner block
+//! (`reduce final basis`, then a TIMINGS block with `overall(elapsed)`) only
+//! once F4 has finished; everything after it (`fglm steps`, the rational
+//! parametrisation) is post-processing that does not change the solving degree
+//! or the Macaulay width. So:
+//!
+//! * `f4_complete = true`, status `timeout`  -> F4 finished; `solving_degree`
+//!   and `macaulay_width` are FINAL values, only the msolve cost and the
+//!   parametrisation degree are censored (`solving_degree_is_lower_bound` is
+//!   false);
+//! * `f4_complete = false`, status `timeout` -> F4 itself was interrupted;
+//!   the reached degree and width are **lower bounds**, never values.
+//!
+//! (The first sweep's driver marked every censored row's degree as a lower
+//! bound; `report --logs` reclassifies those rows from the retained logs with
+//! the same `f4_complete` rule, so the committed receipts are not rewritten.)
 //! * `max_matrix` = the round with the largest row x column product.
 
 use std::io::Write;
@@ -22,6 +38,12 @@ pub struct MsolveReport {
     pub rounds: usize,
     pub solving_degree: u32,
     pub solving_degree_is_lower_bound: bool,
+    /// msolve printed its end-of-Gröbner block, so the solving degree and the
+    /// Macaulay width are final even if post-processing was cut off.
+    pub f4_complete: bool,
+    /// msolve printed `degree of ideal`, i.e. its FGLM step finished and the
+    /// closure count is available for the oracle cross-check.
+    pub fglm_complete: bool,
     pub macaulay_width: u64,
     pub max_matrix_rows: u64,
     pub max_matrix_cols: u64,
@@ -76,6 +98,67 @@ fn parse_rounds(log: &str) -> (usize, u32, u64, u64, u64) {
         }
     }
     (rounds, max_deg, max_cols, br, bc)
+}
+
+/// msolve's `-v 2` output ends the Gröbner-basis computation with a
+/// `reduce final basis` line followed by a TIMINGS block whose first entry is
+/// `overall(elapsed)`. Neither is printed while F4 is still running, so their
+/// conjunction marks a completed F4 phase.
+pub fn f4_complete(log: &str) -> bool {
+    let Some(rb) = log.find("reduce final basis") else {
+        return false;
+    };
+    log[rb..].contains("overall(elapsed)")
+}
+
+pub const INPUT_HEADER: &str = "--------------- INPUT DATA ---------------";
+
+/// One Gröbner-basis computation inside an msolve run. msolve 0.9.4 restarts
+/// F4 several times while building its rational parametrisation, and each
+/// restart prints a fresh `INPUT DATA` header, so a cell's log is a SEQUENCE
+/// of such computations. The solving degree is the same in all of them; the
+/// matrices are not, the wall cap can cut the sequence short, and the
+/// recorded `macaulay_width` of a cell is the maximum over the computations
+/// that completed. The first computation is the Gröbner basis of the input
+/// system and is reproducible at fixed input; it is the quantity compared
+/// across arms.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct BasisBlock {
+    pub rounds: usize,
+    pub max_deg: u32,
+    pub max_cols: u64,
+    pub max_matrix_rows: u64,
+    pub max_matrix_cols: u64,
+    /// msolve printed its end-of-basis block inside this computation.
+    pub complete: bool,
+    pub elapsed_s: Option<f64>,
+    pub cpu_s: Option<f64>,
+    pub degree_of_ideal: Option<u64>,
+}
+
+/// Split a retained msolve log into its Gröbner-basis computations.
+pub fn basis_blocks(log: &str) -> Vec<BasisBlock> {
+    let starts: Vec<usize> = log.match_indices(INPUT_HEADER).map(|(i, _)| i).collect();
+    starts
+        .iter()
+        .enumerate()
+        .map(|(k, &s)| {
+            let e = starts.get(k + 1).copied().unwrap_or(log.len());
+            let b = &log[s..e];
+            let (rounds, max_deg, max_cols, max_matrix_rows, max_matrix_cols) = parse_rounds(b);
+            BasisBlock {
+                rounds,
+                max_deg,
+                max_cols,
+                max_matrix_rows,
+                max_matrix_cols,
+                complete: f4_complete(b),
+                elapsed_s: parse_time(b, "overall(elapsed)"),
+                cpu_s: parse_time(b, "overall(cpu)"),
+                degree_of_ideal: parse_labelled(b, "degree of ideal"),
+            }
+        })
+        .collect()
 }
 
 fn parse_labelled(log: &str, label: &str) -> Option<u64> {
@@ -175,6 +258,8 @@ pub fn run_cell(
     }
     .to_string();
     let censored = status != "ok";
+    let f4_done = f4_complete(&log);
+    let fglm_done = log.contains("degree of ideal");
 
     let solution_text = std::fs::read_to_string(&out_path).unwrap_or_default();
     let (pdeg, okind) = if censored {
@@ -188,7 +273,12 @@ pub fn run_cell(
         exit_code,
         rounds,
         solving_degree: max_deg,
-        solving_degree_is_lower_bound: censored,
+        // A lower bound only when F4 itself was interrupted. When F4 finished
+        // and the cap cut off msolve's post-processing, the degree and the
+        // width are final F4 values; the msolve cost stays censored either way.
+        solving_degree_is_lower_bound: censored && !f4_done,
+        f4_complete: f4_done,
+        fglm_complete: fglm_done,
         macaulay_width: max_cols,
         max_matrix_rows: br,
         max_matrix_cols: bc,
@@ -200,12 +290,11 @@ pub fn run_cell(
         elapsed_s: parse_time(&log, "overall(elapsed)").unwrap_or(f64::NAN),
         cpu_s: parse_time(&log, "overall(cpu)").unwrap_or(f64::NAN),
         parametrisation_degree: pdeg,
-        degree_of_ideal: if censored { None } else { parse_labelled(&log, "degree of ideal") },
-        squarefree_elim_degree: if censored {
-            None
-        } else {
-            parse_labelled(&log, "deg. sqfr. elim. pol.")
-        },
+        // `degree of ideal` is read whenever msolve printed it, censored or
+        // not: it is the closure count of the FGLM step, independent of the
+        // rational parametrisation that the cap may have cut off.
+        degree_of_ideal: parse_labelled(&log, "degree of ideal"),
+        squarefree_elim_degree: parse_labelled(&log, "deg. sqfr. elim. pol."),
         output_kind: okind,
         raw_log: log,
     })
@@ -268,6 +357,47 @@ deg. sqfr. elim. pol.             2
         assert_eq!(parse_labelled(SAMPLE, "#zero reductions"), Some(1));
         assert_eq!(parse_labelled(SAMPLE, "nope"), None);
         assert_eq!(parse_time(SAMPLE, "overall(elapsed)"), Some(1.23));
+    }
+
+    #[test]
+    fn f4_completion_is_detected_from_the_end_of_basis_block() {
+        // F4 finished (reduce final basis + TIMINGS), msolve killed later in the
+        // rational parametrisation: the degree is final, not a lower bound.
+        let killed_after_f4 = format!(
+            "{SAMPLE}fglm steps\nStaircase is not generic\nand too many normal forms need to be computed\n"
+        );
+        assert!(f4_complete(&killed_after_f4));
+        // Interrupted inside F4: no end-of-basis block, only round lines.
+        let killed_in_f4 = "  4       1       1       2 x 5          60.00%        1 new       0 zero         0.00 | 0.00\n  6       3       7      12 x 41         70.00%";
+        assert!(!f4_complete(killed_in_f4));
+        // `overall(elapsed)` before `reduce final basis` does not count: the
+        // marker must come after the final-basis line.
+        assert!(!f4_complete("overall(elapsed) 1.00 sec\n  6       3       7      12 x 41\n"));
+        assert!(!f4_complete(""));
+    }
+
+    #[test]
+    fn a_log_is_split_into_its_basis_computations() {
+        // Two Gröbner computations in one run: the second (a parametrisation
+        // restart) was cut inside F4. Widths differ; the degree does not.
+        let two = format!(
+            "{INPUT_HEADER}\n#variables 13\n{SAMPLE}degree of ideal                  61\n\
+             {INPUT_HEADER}\n#variables 13\n  6       3       7      12 x 45         70.00%\n"
+        );
+        let b = basis_blocks(&two);
+        assert_eq!(b.len(), 2);
+        assert_eq!((b[0].rounds, b[0].max_deg, b[0].max_cols), (3, 6, 41));
+        assert!(b[0].complete);
+        assert_eq!((b[0].elapsed_s, b[0].cpu_s), (Some(1.23), Some(1.25)));
+        assert_eq!(b[0].degree_of_ideal, Some(61));
+        assert_eq!((b[1].rounds, b[1].max_deg, b[1].max_cols), (1, 6, 45));
+        assert!(!b[1].complete, "the second computation was interrupted inside F4");
+        assert_eq!((b[1].elapsed_s, b[1].degree_of_ideal), (None, None));
+        // The cell-level audit reads the whole log: the first computation
+        // completed, so the degree is exact even though the run was cut.
+        assert!(f4_complete(&two));
+        assert!(basis_blocks("").is_empty());
+        assert!(basis_blocks(SAMPLE).is_empty(), "text before the first header is not a computation");
     }
 
     #[test]
