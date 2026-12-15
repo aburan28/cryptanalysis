@@ -954,18 +954,7 @@ fn cm19_primitive_polar() {
     let mut steps = transitions_at(3);
     let n = steps.len();
     steps.extend(transitions_at(11));
-    let previous: &[(i64, &[usize])] = &[
-        (2, &[21, 9, 36, 33, 16, 11, 181]),
-        (9, &[21, 9, 36, 33, 16, 11, 180]),
-        (5, &[23, 10, 32, 16, 1, 31, 10, 181]),
-        (6, &[23, 10, 32, 16, 1, 31, 10, 180]),
-        (4, &[21, 9, 36, 29, 1, 38, 30, 0, 180]),
-        (7, &[21, 9, 36, 29, 1, 38, 30, 0, 181]),
-        (1, &[21, 5, 30, 13, 33, 23, 0, 17, 7, 167]),
-        (10, &[21, 5, 30, 13, 33, 23, 0, 17, 7, 166]),
-        (3, &[38, 19, 9, 37, 23, 1, 36, 39, 16, 1, 167]),
-        (8, &[38, 19, 9, 37, 23, 1, 36, 39, 16, 1, 166]),
-    ];
+    let previous = BM_WORDS;
     for &(k, word) in previous {
         replay_polar(&steps, word, n, k);
         let matrix = word
@@ -1031,4 +1020,103 @@ fn cm19_primitive_polar() {
     for (v, expected) in first.into_iter().zip([9, 6, 10, 8, 7, 7, 8, 10, 6, 9]) {
         assert!(v == 0 || v >= expected);
     }
+}
+
+const BM_WORDS: &[(i64, &[usize])] = &[
+    (2, &[21, 9, 36, 33, 16, 11, 181]),
+    (9, &[21, 9, 36, 33, 16, 11, 180]),
+    (5, &[23, 10, 32, 16, 1, 31, 10, 181]),
+    (6, &[23, 10, 32, 16, 1, 31, 10, 180]),
+    (4, &[21, 9, 36, 29, 1, 38, 30, 0, 180]),
+    (7, &[21, 9, 36, 29, 1, 38, 30, 0, 181]),
+    (1, &[21, 5, 30, 13, 33, 23, 0, 17, 7, 167]),
+    (10, &[21, 5, 30, 13, 33, 23, 0, 17, 7, 166]),
+    (3, &[38, 19, 9, 37, 23, 1, 36, 39, 16, 1, 167]),
+    (8, &[38, 19, 9, 37, 23, 1, 36, 39, 16, 1, 166]),
+];
+
+#[test]
+fn cm19_geometric_counts() {
+    use std::collections::{BTreeMap, BTreeSet};
+    let mut steps = transitions_at(3);
+    let mut canonical = BTreeMap::new();
+    for &t in &steps {
+        canonical
+            .entry((t.src, line_label(adjoint(t))))
+            .or_insert(t);
+    }
+    assert_eq!(canonical.len(), 8);
+    let last = transitions_at(11);
+    steps.extend_from_slice(&last);
+    let mut prefix = vec![(true, ONE)];
+    let mut counts = BTreeMap::new();
+    let mut accepted = BTreeSet::new();
+    let mut minima = [None; 10];
+    for depth in 0..=10u32 {
+        let size = if depth == 0 {
+            1
+        } else {
+            4 * 3usize.pow(depth - 1)
+        };
+        assert_eq!(prefix.len(), size);
+        let mut unique = Vec::new();
+        for &(form, v) in &prefix {
+            for step in last.iter().filter(|t| t.src == form && t.dst) {
+                let product = compose_order(step.entries, v);
+                assert!(!zero_three(product));
+                unique.push(product);
+                let [x, y, z, w] = residue_matrix(product);
+                if y != 0 || x % 11 != z % 11 || w == 0 || w % 11 != 0 {
+                    continue;
+                }
+                for j in 0..=(10 - depth) / 2 {
+                    let factor = 3i64.pow(j);
+                    if factor * x % 11 != 2 {
+                        continue;
+                    }
+                    let k = w / 11 * factor * 6 % 11;
+                    let n = depth + 2 * j;
+                    let m @ [a, b, c, d] = product.map(|t| mul([factor, 0], t));
+                    assert_eq!(three_content(m), j as usize);
+                    let h = 11 * 3i64.pow(n);
+                    let det = add(mul(a, d), mul([-1, 0], mul(b, c)));
+                    assert_eq!(norm(det), h * h);
+                    assert_eq!(inner(true, [a, c], [a, c]), [3 * h, 0]);
+                    assert_eq!(inner(true, [b, d], [b, d]), [2 * h, 0]);
+                    assert_eq!(inner(true, [a, c], [b, d]), [2 * h, h]);
+                    assert!(accepted.insert((n, k, m)));
+                    *counts.entry((n, k, j)).or_insert(0usize) += 1;
+                    if j == 0 {
+                        minima[k as usize - 1].get_or_insert(depth);
+                    }
+                }
+            }
+        }
+        unique.sort_unstable();
+        assert!(unique.windows(2).all(|x| x[0] != x[1]));
+        println!(
+            "{}",
+            serde_json::json!({"depth":depth,"prefixes":size,"primitive_matrices":unique.len()})
+        );
+        if depth < 10 {
+            let mut next = Vec::new();
+            for (form, v) in prefix {
+                for t in canonical.values().filter(|t| t.src == form) {
+                    let m = compose_order(t.entries, v);
+                    if !zero_three(m) {
+                        next.push((t.dst, m));
+                    }
+                }
+            }
+            prefix = next;
+        }
+    }
+    for &(k, word) in BM_WORDS {
+        let m = word
+            .iter()
+            .fold(ONE, |v, &i| compose_order(steps[i].entries, v));
+        assert!(accepted.contains(&((word.len() - 1) as u32, k, m)));
+    }
+    assert_eq!(minima, [9, 6, 10, 8, 7, 7, 8, 10, 6, 9].map(Some));
+    println!("(depth, k, exponent) counts {counts:?}");
 }
