@@ -344,3 +344,110 @@ fn cm19_higher_polarized() {
         }
     }
 }
+
+fn determinant_shell(h: i64) -> Vec<Order> {
+    let mut values = Vec::new();
+    let width = (4 * h * h / 19).isqrt();
+    for y in -width..=width {
+        let n = 4 * h * h - 19 * y * y;
+        let z = n.isqrt();
+        if z * z == n && (z + 3 * y) % 2 == 0 {
+            values.push([(3 * y + z) / 2, y]);
+            if z != 0 {
+                values.push([(3 * y - z) / 2, y]);
+            }
+        }
+    }
+    values
+}
+
+#[test]
+fn cm19_reconstructed_columns() {
+    let norms = norm_buckets(5500 * 6);
+    let lift = |[a, b]: Order| (a + 23 * b).rem_euclid(121);
+    for (src, dst, early) in [
+        (false, false, [682, 880, 858, 781, 825]),
+        (false, true, [770, 88, 110, 550, 550]),
+        (true, false, [1012, 693, 858, 1155, 0]),
+        (true, true, [77, 517, 935, 176, 220]),
+    ] {
+        let mut first = [0; 11];
+        for h in (11..=5500).step_by(11) {
+            let (l, r, t) = if src {
+                (3 * h, 2 * h, [2 * h, h])
+            } else {
+                (h, h, [0, 0])
+            };
+            let total = if dst { 2 * l } else { l };
+            let dets: Vec<_> = determinant_shell(h)
+                .into_iter()
+                .filter(|&z| lift(z) != 0)
+                .collect();
+            for i in 0..=total as usize {
+                for &a in &norms[i] {
+                    if lift(a) % 11 != 2 {
+                        continue;
+                    }
+                    for &z in &norms[total as usize - i] {
+                        let c = if dst {
+                            let v = add(z, mul([1, 1], a));
+                            if v.iter().any(|x| x % 2 != 0) {
+                                continue;
+                            }
+                            v.map(|x| x / 2)
+                        } else {
+                            z
+                        };
+                        if lift(c) % 11 != 2 {
+                            continue;
+                        }
+                        let v = [a, c];
+                        assert_eq!(inner(dst, v, v), [l, 0]);
+                        let f = inner(dst, v, [[1, 0], [0, 0]]);
+                        let g = inner(dst, v, [[0, 0], [1, 0]]);
+                        for &det in &dets {
+                            let k = lift(det) / 11 * 3 % 11;
+                            if first[k as usize] != 0 {
+                                continue;
+                            }
+                            let lb = add(mul(t, a), mul(mul([-1, 0], g), det));
+                            let ld = add(mul(t, c), mul(f, det));
+                            if lb.iter().chain(&ld).any(|x| x % l != 0) {
+                                continue;
+                            }
+                            let b = lb.map(|x| x / l);
+                            let d = ld.map(|x| x / l);
+                            if lift(b) != 0 || lift(d) != 22 * k % 121 {
+                                continue;
+                            }
+                            assert_eq!(inner(dst, v, [b, d]), t);
+                            assert_eq!(inner(dst, [b, d], [b, d]), [r, 0]);
+                            assert_eq!(add(mul(a, d), mul([-1, 0], mul(b, c))), det);
+                            assert_eq!(norm(det), h * h);
+                            first[k as usize] = h;
+                            println!(
+                                "{}",
+                                serde_json::json!({"src":src,"dst":dst,"k":k,"h":h,"witness":[a,b,c,d]})
+                            );
+                        }
+                    }
+                }
+            }
+            if !first[1..].contains(&0) {
+                break;
+            }
+        }
+        println!(
+            "{}",
+            serde_json::json!({"src":src,"dst":dst,"first":&first[1..]})
+        );
+        for k in 1..=10 {
+            let expected = early[k.min(11 - k) - 1];
+            if expected == 0 {
+                assert!(first[k] == 0 || first[k] > 1210);
+            } else {
+                assert_eq!(first[k], expected);
+            }
+        }
+    }
+}

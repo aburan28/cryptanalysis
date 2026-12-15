@@ -458,4 +458,20 @@ theorem traceDeterminant (r u t:R) :
 #print axioms jointDeterminant
 #print axioms jointOutputs
 #print axioms traceDeterminant
+
+def mixedNorm (x y X Y w b:R) := X*(3*x+w*y)+Y*(b*x+2*y)
+
+theorem mixedSquares (x y X Y w b:R) (cm:w*b=5) :
+    3*mixedNorm x y X Y w b=(3*X+b*Y)*(3*x+w*y)+Y*y ∧
+    2*mixedNorm x y X Y w b=(2*Y+w*X)*(2*y+b*x)+X*x := by
+  unfold mixedNorm
+  grind
+
+theorem secondColumn (a b c d f g h t:R)
+    (length:f*a+g*c=h) (cross:f*b+g*d=t) :
+    h*b=t*a-g*(a*d-b*c) ∧ h*d=t*c+f*(a*d-b*c) := by
+  grind
+
+#print axioms mixedSquares
+#print axioms secondColumn
 end CM19
