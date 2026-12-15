@@ -293,3 +293,7 @@ Search mixed-to-mixed descent realizations assembled from one residual similitud
 ## BL. Shortest polarized chains by one-sided extension
 
 Search chronological paths from the mixed form through at most sixteen cubic steps and exactly one multiplier-eleven step. Before that step retain the current form, the second column modulo 121 and determinant modulo eleven. After it discard states whose second column is nonzero modulo eleven. Retain the form, first column modulo eleven and second column modulo 121. Prove sufficiency, compare all depths through six to BK and test the determinant constraint 4k=±3ⁿ modulo eleven. Stop if every k has a first witness. Verify each selected full product and Gram identity. Same limits as AC. [pcc:unverified]
+
+## BM. Does the cubic alphabet suffice?
+
+For each source form enumerate isotropic lines over O/(3) and compare them with kernels of the exact cubic transitions. Test that the scaled polarized adjoint of each transition is integral with image modulo three exactly its kernel. Enumerate all two-by-two matrices over the field of nine elements for both source and target forms with both Gram and reversed adjoint products zero. Each must right-divide by some cubic transition in the sense that its product with that scaled inverse vanishes modulo three. If coverage holds, prove that any integral similitude of multiplier 11·3ⁿ factors through n cubic steps and a final multiplier-eleven step. Independently recover all first depths using this fixed position. Same limits as AC. [pcc:unverified]
