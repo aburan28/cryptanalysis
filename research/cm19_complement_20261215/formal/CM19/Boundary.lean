@@ -563,4 +563,25 @@ theorem sharedAdjustment (x y a c k:R) (h:121*x=0) :
 #print axioms normQuotient
 #print axioms stableRows
 #print axioms sharedAdjustment
+
+theorem divideRight (a b c d x y u v:R)
+    (left:a*u+b*v=1) (right:c*u+d*v=0) :
+    (x*a+y*c)*u+(x*b+y*d)*v=x := by
+  have h:x=x*(a*u+b*v) := by rw [left]; grind
+  have g:y*(c*u+d*v)=0 := by rw [right]; grind
+  grind
+
+theorem padFive (x:R) (h:121*x=0) :
+    (3:R)^5*x=x := by grind
+
+theorem exactFirst (a x:R) (unit:∃ y:R,x*y=1)
+    (agree:a*x=2*x) : a=2 := by
+  obtain ⟨y,h⟩ := unit
+  have u:a*(x*y)=2*(x*y) := by grind
+  rw [h] at u
+  grind
+
+#print axioms divideRight
+#print axioms padFive
+#print axioms exactFirst
 end CM19

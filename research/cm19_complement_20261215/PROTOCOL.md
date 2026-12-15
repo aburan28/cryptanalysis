@@ -353,3 +353,7 @@ Rule out equality at the earlier BL minima by checking the complete BR set again
 ## CA. Cost of the first unrestricted words
 
 Use the ten shortest BY words, fixed before timing, and the same four pairs and offsets as BX. Replay all prefixes in coordinates against the primary table after both U applications. Compare literal execution with evaluation of the composed matrix, the reduced scalars 2 and 22k after U, and 2UW with kTQ by short trace. Charge setup, generation and verification separately. Repeat fresh calls to check counters. No rejection applies. Same limits as AC. [pcc:unverified]
+
+## CB. Recover the mixed polarization independently
+
+Avoid gamma, saved class tables and prior cross-pairing hypotheses. Check the original cubic H₃ and both quadratic maps as rational functions on the smooth sextic over F7. Compute pullbacks of dx/y and use the two quotient involutions to recover the differentials of h p₁* and h p₂*. Bound the sum of their degrees by the polarized splitting identity. Enumerate every order element allowed by that bound and retain all pairs compatible with the differentials and exact degree sum. If unique, deduce the mixed Gram matrix and universal inverse as homomorphisms. Identify external geometric facts used and any unresolved relation for K. Same limits as AC. [pcc:unverified]

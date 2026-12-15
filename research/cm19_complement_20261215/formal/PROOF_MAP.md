@@ -164,3 +164,5 @@ BP–BR use factorThroughLine to propagate vanishing along a line, mixedReflecti
 BS–BU use perpendicularBasis and perpendicularAction for the direct generator argument and prefixMinor for the common right factor in mixed minors. Audit 43 passed 184 declarations. The torsion module identification, local valuation arguments and finite tests are separate. [pcc:unverified]
 
 BV–BX use normQuotient under a cancellation hypothesis, stableRows on an input killed by eleven, and sharedAdjustment modulo 121. Audit 44 passed 187 declarations. The geometric quotient criterion, exhaustive action counts and coordinate replay remain separate. The first source check was interrupted by the executor. The retry completed. [pcc:unverified]
+
+BY–CA use divideRight for inverse-column cancellation, padFive for scalar padding on the primary group and exactFirst for uniqueness with a unit input coefficient. Audit 45 passed 190 declarations. Enumeration, adjoint existence and coordinate costs remain separate. [pcc:unverified]
