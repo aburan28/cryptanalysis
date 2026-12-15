@@ -178,6 +178,19 @@ to rho. `[pcc:unverified]`
 
 ## Run report
 
-- Model: configured `claude-fable-5-2`; served `claude-opus-4-8` (resolved from the session).
-- Run hash ID: `tools/run_hash.py --model-id claude-opus-4-8 --thinking <effort_level>` — filled in the PR body from this session's effort level.
+- **Models.** Configured `claude-fable-5-2`. Served `claude-opus-4-8` for the frozen scaffold, the pilot and the **whole measured grid** (through
+  2026-12-09); the session owner switched it to `claude-opus-5` on 2026-12-15, which served the verification, the nb-confound reporting change and
+  this write-up. No measured cell was produced after the switch — the raw JSONs are unchanged since 2026-12-09, and the binary is identical throughout
+  (`binary_blake3 9d2045e2…0d614e`).
+- **Canonical run hash ID** (`tools/run_hash.py`; covers model name, version and thinking level over the fixed canonical text — nothing session- or
+  branch-specific, so no session/branch value is mixed in). **Effort level: unresolved — no row is selected.**
+
+  | thinking | claude-opus-4-8 (measured grid) | claude-opus-5 (verification / write-up) |
+  |---|---|---|
+  | low | `rh1-8c1593bb4d9fb52f` | `rh1-a88a294688661856` |
+  | medium | `rh1-45ae416ff2e21b41` | `rh1-f33478c69ab0e9c4` |
+  | high | `rh1-ec4120ac149c78c3` | `rh1-db6e950f2343ae0b` |
+  | xhigh | `rh1-8536ebcedccb3112` | `rh1-6057df903b09c044` |
+  | max | `rh1-8003eac661b9b5df` | `rh1-5043716fb97b7056` |
+
 - Session `session_01QejjB277YZJkLbzs3AvaS2`; head commit filled at PR time.

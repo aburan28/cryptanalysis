@@ -210,6 +210,18 @@ In the PREREG's wording (outcome table), on the measured ladder {2003, 8009, 200
 
 ## Run report
 
-- Model: configured `claude-fable-5-2`; served `claude-opus-4-8` (resolved from the session).
-- Run hash ID: `tools/run_hash.py --model-id claude-opus-4-8 --thinking <effort_level>` — filled in the PR body from this session's effort level.
+- **Models.** Configured `claude-fable-5-2`. Served `claude-opus-4-8` for this study in full — the frozen scaffold, the pilot and the whole measured
+  grid (2026-12-08/09). The session owner later switched it to `claude-opus-5` (2026-12-15), after this study's measurement was complete; nothing in
+  this study's raw data or tables was produced after the switch.
+- **Canonical run hash ID** (`tools/run_hash.py`; covers model name, version and thinking level over the fixed canonical text — nothing session- or
+  branch-specific). **Effort level: unresolved — no row is selected.**
+
+  | thinking | claude-opus-4-8 (this study) | claude-opus-5 (later session work) |
+  |---|---|---|
+  | low | `rh1-8c1593bb4d9fb52f` | `rh1-a88a294688661856` |
+  | medium | `rh1-45ae416ff2e21b41` | `rh1-f33478c69ab0e9c4` |
+  | high | `rh1-ec4120ac149c78c3` | `rh1-db6e950f2343ae0b` |
+  | xhigh | `rh1-8536ebcedccb3112` | `rh1-6057df903b09c044` |
+  | max | `rh1-8003eac661b9b5df` | `rh1-5043716fb97b7056` |
+
 - Session `session_01QejjB277YZJkLbzs3AvaS2`; head commit filled at PR time.
