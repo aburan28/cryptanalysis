@@ -129,9 +129,16 @@ factor-base / matrix size), while matched rho tracks `nb` (the planted largest-p
 would be 164.124). The denominator is therefore `sqrt(2) ≈ 1.41×` **larger** than the design states, so **every ratio in the table above is ~1.41×
 more favourable to the index calculus than the pre-registered comparison would have been**. Further, a rho exploiting both the negation map and the
 order-`m` automorphism — available in principle on these curves, though the engine's `--rho-automorphism` is hyperelliptic-only and unused here —
-would be `sqrt(2m) = 2.449×` cheaper on picard; applied to the sub-1 cells that would move p=4021 from 0.492 to ≈1.21 and p=2011 from 0.346 to ≈0.85.
-This weakness cuts **against** the index calculus's apparent standing, never for it, and it is one more reason nothing is concluded from this column.
-`[pcc:unverified]`
+would be `sqrt(2m) = 2.449×` cheaper on picard; applied to the sub-1 cells that would, **as a back-of-envelope estimate and not a recomputed result**,
+move p=4021 from 0.492 to ≈1.21 and p=2011 from 0.346 to ≈0.85. This weakness cuts **against** the index calculus's apparent standing, never for it,
+and it is one more reason nothing is concluded from this column. `[pcc:unverified]`
+
+**This is a finding about *this* path, not about `--rho-predict-only` in general.** The hyperelliptic `F_{p^2}` path was checked directly against its
+committed raw data (`../hec-fq2-20261208/fq2-runs.tar.gz` on `main`): all 12 of its `rhop` runs report `class_size: 2.0` and
+`expected_group_ops / sqrt(pi*N/2) = 0.70711` — exactly `1/sqrt(2)` — so **that path does apply the class walk and its distance-to-rho figures already
+carry the negation-map factor**. No `sqrt(2)` correction should be propagated to it. Note also that the deciding field is **`class_size`**, not
+`automorphism`: both paths report `automorphism: "none"`, yet this study's superelliptic line path reports `class_size: 1.0` while the hyperelliptic
+path reports `2.0`. `[pcc:unverified]`
 
 **The per-seed spread inside a single cell exceeds the spread between cells.** The table's medians hide it. Per-seed realized nb and per-seed
 `fold total/rho`: p=1009 nb [16,17,27] ratio 0.236–8.21; p=2011 nb [25,27,33] ratio 0.039–0.640; p=4021 nb [19,26,29] ratio 0.253–6.49; p=6007

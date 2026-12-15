@@ -241,7 +241,10 @@ formulas and the ablation (fold-vs-nofold) definition are **unchanged** by the a
   1. **The matched rho model does NOT apply the negation map, contrary to the Arms section** (and to `fold_ab.sh`'s header comment, which repeats the
      same wording). The Arms section describes `rhop` as "matched rho cost model, negation-map; no walk". In every one of the 18 predictions the run
      JSON reports `automorphism: "none"` and `class_size: 1.0`, and `rho.prediction.expected_group_ops` equals plain `sqrt(pi*N/2)` to full precision
-     (p=1009: 232.107; the negation-map value would be 164.124). The flag `--rho-predict-only` does not enable a negation-map class walk on this path.
+     (p=1009: 232.107; the negation-map value would be 164.124). The flag `--rho-predict-only` does not enable a negation-map class walk **on this
+     path**; it is **not** a general property of the flag — the hyperelliptic `F_{p^2}` path was checked against its committed raw and reports
+     `class_size: 2.0` with `expected_group_ops / sqrt(pi*N/2) = 0.70711` on all 12 of its `rhop` runs, i.e. it does apply the class walk. The
+     deciding field is `class_size` (1.0 here, 2.0 there), not `automorphism`, which reads `"none"` on both.
      **Consequence:** the matched-rho denominator is `sqrt(2) ~ 1.41x` larger than the design states, so every distance-to-rho ratio reported by this
      study is ~1.41x **more favourable to the index calculus** than the pre-registered comparison. A rho also exploiting the order-`m` automorphism
      would be `sqrt(2m) = 2.449x` cheaper on picard. This changes **no verdict**, because H2 is explicitly not a gate and the study draws no
