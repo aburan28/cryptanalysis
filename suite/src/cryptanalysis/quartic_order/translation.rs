@@ -117,6 +117,12 @@ impl Algebra<'_> {
     }
 }
 fn check_fiber(c: &Curve, v: &Space, x: &N, y: &N, q: &Row, r: &Row) {
+    check_curve(c, q, r);
+    let p = &c.p;
+    let alg = Algebra { p, q: q.clone() };
+    check_ratio(v, x, y, r, &alg);
+}
+fn check_curve(c: &Curve, q: &Row, r: &Row) {
     let p = &c.p;
     let alg = Algebra { p, q: q.clone() };
     let mut val = vec![z(); 3];
@@ -133,6 +139,9 @@ fn check_fiber(c: &Curve, v: &Space, x: &N, y: &N, q: &Row, r: &Row) {
         }
     }
     assert_eq!(val, vec![z(); 3]);
+}
+fn check_ratio(v: &Space, x: &N, y: &N, r: &Row, alg: &Algebra<'_>) {
+    let p = alg.p;
     let at = values(x, y, p);
     let f = dot(&v[0], &at, p);
     let g = dot(&v[1], &at, p);
@@ -145,7 +154,8 @@ fn check_fiber(c: &Curve, v: &Space, x: &N, y: &N, q: &Row, r: &Row) {
     assert_eq!(alg.lin(&h, &table), vec![z(); 3]);
     assert_ne!(alg.norm(&alg.lin(&v[0], &table)), z());
 }
-fn evaluate(c: &Curve, u: &[Space], h: &Space, y0: &N, q: Row, y: Row) -> Row {
+pub(super) fn evaluate(c: &Curve, u: &[Space], h: &Space, y0: &N, q: Row, y: Row) -> Row {
+    check_curve(c, &q, &y);
     let p = &c.p;
     let alg = Algebra { p, q };
     assert_ne!(
