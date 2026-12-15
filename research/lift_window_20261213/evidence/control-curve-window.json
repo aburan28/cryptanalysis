@@ -1,0 +1,76 @@
+{
+ "binary": {
+  "path": "/home/user/cryptanalysis/suite/target/release/ca-ic",
+  "sha256": "9e982351c583f3a0e569c0582c2de3039b8694c275512592309546135493f9c8"
+ },
+ "control_curve": {
+  "a": 1016,
+  "b": 15,
+  "gx": 2,
+  "gy": 400,
+  "n": 977,
+  "p": 1019
+ },
+ "evaluator": {
+  "imports": {
+   "path": "/home/user/cryptanalysis/research/lift_bounded_oracle_20261212/validation/eval_point.py",
+   "sha256": "2a274168bb3255471b483f77900a24cdd9689273855d768b0a5bd35a4dec8d99"
+  },
+  "path": "/home/user/cryptanalysis/research/lift_window_20261213/validation/eval_point.py",
+  "sha256": "4476557907ef9724aff118235ffdcf2cb66343d630df7b3793881cb6d6ea135c"
+ },
+ "finished_at": "2026-12-13T03:45:51+00:00",
+ "host": {
+  "cpus": 4,
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39"
+ },
+ "lead_id": "LIFT-02-lift-window",
+ "m": 2,
+ "max_trials_per_query": 20000,
+ "note": "Every number is [pcc:unverified] until a claim cites this file. The control curve is toy-sized: these rates are the p = 1019 point of the window law, not the phase-1 measurement. An unsolved scalar is an arm that used max_trials without a logarithm.",
+ "rate_ratio_shift1_over_shift0": 10.843878359655184,
+ "rho_runs_per_query": 16,
+ "schema": "eval-point.window/v1",
+ "size": 24,
+ "started_at": "2026-12-13T03:41:45+00:00",
+ "wall_seconds": 245.8,
+ "windows": {
+  "0": {
+   "bounded_modp_relations": 917992,
+   "cells_per_candidate": 1.0,
+   "command_template": "/home/user/cryptanalysis/suite/target/release/ca-ic bench --prime-curve 1019,1016,15,977,2,400 --target-point QX,QY --factor-base prime-abscissa:size=24 --oracle lift-bounded:mode=lift,sieve=p,shift=0,m=2 --rho-runs 16 --repeats 1 --seed 20261213 --max-trials 20000 --json",
+   "exact_certified": 18416,
+   "exact_certified_naive": 18416,
+   "failures": [],
+   "lift_candidates": 917992,
+   "lift_cells": 917992,
+   "realization_rate": 0.020061177003721165,
+   "s_geomean": 1387.4709992549222,
+   "s_over_rho_geomean": 404.3460025667502,
+   "scalars": 976,
+   "solved": 973,
+   "unsolved_exhausted": 3,
+   "window_cells_per_candidate": 1,
+   "window_only_certified": 0
+  },
+  "1": {
+   "bounded_modp_relations": 64204,
+   "cells_per_candidate": 602.5906174070151,
+   "command_template": "/home/user/cryptanalysis/suite/target/release/ca-ic bench --prime-curve 1019,1016,15,977,2,400 --target-point QX,QY --factor-base prime-abscissa:size=24 --oracle lift-bounded:mode=lift,sieve=p,shift=1,m=2 --rho-runs 16 --repeats 1 --seed 20261213 --max-trials 20000 --json",
+   "exact_certified": 13967,
+   "exact_certified_naive": 1147,
+   "failures": [],
+   "lift_candidates": 64204,
+   "lift_cells": 38688728,
+   "realization_rate": 0.21754096317986418,
+   "s_geomean": 1216.4227235678743,
+   "s_over_rho_geomean": 354.7375488505798,
+   "scalars": 976,
+   "solved": 976,
+   "unsolved_exhausted": 0,
+   "window_cells_per_candidate": 729,
+   "window_only_certified": 12820
+  }
+ },
+ "work_ratio_cells_per_candidate": 602.5906174070151
+}

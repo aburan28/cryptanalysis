@@ -46,6 +46,12 @@
 //! argument (a selected-lift height comparison plus Lang's conjecture)
 //! predicts that fraction is tiny.  This oracle measures it directly:
 //!
+//! A certified lift at the zero shift tuple is counted apart as
+//! `lift_exact_certified_naive`: with a window `shift = J > 0` the oracle
+//! tries `(2J+1)^6` prescribed lifts per candidate, and that split says how
+//! many of the certified relations the window found and how many `shift = 0`
+//! already had.
+//!
 //! - `mode=lift` (default) returns only relations certified over `Q`;
 //! - `mode=modp` returns the bounded finite-field relations themselves,
 //!   the control arm that is the ceiling of what lifting can give;
@@ -83,6 +89,12 @@ use crate::cryptanalysis::ic_boundary::{
     PrimeInstance, PrimePoint,
 };
 
+/// The zero shift tuple: the *naive* lift, the representative of each
+/// point in `[0, p)`.  A certified lift at this tuple is one `shift = 0`
+/// already finds, so counting those apart separates what a wider window
+/// adds from what it merely repeats.
+const NO_SHIFT: [i64; 6] = [0; 6];
+
 /// The largest `m` the oracle accepts: the lead-sweep ladder's top.
 pub const MAX_SUMMANDS: u32 = 9;
 /// The widest lift window per coordinate: `(2J + 1)^6` lifts per cell.
@@ -110,7 +122,7 @@ pub enum Sieve {
 // ── single-word arithmetic modulo a prime below 2^62 ───────────────
 
 #[inline]
-fn mmul(a: u64, b: u64, l: u64) -> u64 {
+pub(crate) fn mmul(a: u64, b: u64, l: u64) -> u64 {
     ((a as u128 * b as u128) % l as u128) as u64
 }
 
@@ -133,7 +145,7 @@ fn msub(a: u64, b: u64, l: u64) -> u64 {
     }
 }
 
-fn minv(a: u64, l: u64) -> Option<u64> {
+pub(crate) fn minv(a: u64, l: u64) -> Option<u64> {
     if a == 0 {
         return None;
     }
@@ -151,7 +163,7 @@ fn minv(a: u64, l: u64) -> Option<u64> {
 }
 
 #[inline]
-fn reduce(v: i128, l: u64) -> u64 {
+pub(crate) fn reduce(v: i128, l: u64) -> u64 {
     v.rem_euclid(l as i128) as u64
 }
 
@@ -175,15 +187,15 @@ impl LiftZ {
 
 /// `y² = x³ + a_2 x² + a_4 x + a_6` modulo a prime `ℓ < 2^62`.
 #[derive(Clone, Copy, Debug)]
-struct ModCurve {
-    l: u64,
-    a2: u64,
-    a4: u64,
-    a6: u64,
+pub(crate) struct ModCurve {
+    pub(crate) l: u64,
+    pub(crate) a2: u64,
+    pub(crate) a4: u64,
+    pub(crate) a6: u64,
 }
 
 /// A point modulo `ℓ`; `None` is the identity.
-type ModPt = Option<(u64, u64)>;
+pub(crate) type ModPt = Option<(u64, u64)>;
 
 impl ModCurve {
     /// The curve through three lifted points, reduced modulo `ℓ`, or
@@ -222,7 +234,7 @@ impl ModCurve {
 
     /// `Δ = −b_2² b_8 − 8 b_4³ − 27 b_6² + 9 b_2 b_4 b_6` with
     /// `b_2 = 4a_2`, `b_4 = 2a_4`, `b_6 = 4a_6`, `b_8 = 4a_2a_6 − a_4²`.
-    fn discriminant(&self) -> u64 {
+    pub(crate) fn discriminant(&self) -> u64 {
         let l = self.l;
         let b2 = mmul(4, self.a2, l);
         let b4 = mmul(2, self.a4, l);
@@ -239,16 +251,16 @@ impl ModCurve {
         msub(t4, madd(madd(t1, t2, l), t3, l), l)
     }
 
-    fn reduce_pt(&self, q: LiftZ) -> ModPt {
+    pub(crate) fn reduce_pt(&self, q: LiftZ) -> ModPt {
         Some((reduce(q.x, self.l), reduce(q.y, self.l)))
     }
 
-    fn neg(&self, q: ModPt) -> ModPt {
+    pub(crate) fn neg(&self, q: ModPt) -> ModPt {
         q.map(|(x, y)| (x, if y == 0 { 0 } else { self.l - y }))
     }
 
     /// One group operation (the caller charges it).
-    fn add(&self, a: ModPt, b: ModPt) -> ModPt {
+    pub(crate) fn add(&self, a: ModPt, b: ModPt) -> ModPt {
         let l = self.l;
         let (Some((x1, y1)), Some((x2, y2))) = (a, b) else {
             return a.or(b);
@@ -440,6 +452,7 @@ pub struct LiftBoundedOracle<'i> {
     sieve_survivors: u64,
     exact_checks: u64,
     exact_certified: u64,
+    exact_certified_naive: u64,
     exact_rejected: u64,
     reduction_mismatch: u64,
     exact_ns: u64,
@@ -467,6 +480,7 @@ impl<'i> LiftBoundedOracle<'i> {
             sieve_survivors: 0,
             exact_checks: 0,
             exact_certified: 0,
+            exact_certified_naive: 0,
             exact_rejected: 0,
             reduction_mismatch: 0,
             exact_ns: 0,
@@ -526,17 +540,27 @@ impl<'i> LiftBoundedOracle<'i> {
     }
 
     /// Every `(u, v)` shift triple of the window, as six small integers.
-    fn shifts(&self) -> Vec<[i64; 6]> {
+    ///
+    /// The zero tuple comes first, so a candidate that lifts naively is
+    /// certified at the naive lift whatever the window: the order does not
+    /// change which relations are found (the shift chooses the lift curve,
+    /// not the relation), only which lift reports them, and with the naive
+    /// one first `lift_exact_certified_naive` counts exactly the certified
+    /// relations `shift = 0` would also have found.
+    pub(crate) fn shifts(&self) -> Vec<[i64; 6]> {
         let j = self.shift;
         let range = || -j..=j;
-        let mut out = Vec::new();
+        let mut out = vec![NO_SHIFT];
         for a in range() {
             for b in range() {
                 for c in range() {
                     for d in range() {
                         for e in range() {
                             for f in range() {
-                                out.push([a, b, c, d, e, f]);
+                                let t = [a, b, c, d, e, f];
+                                if t != NO_SHIFT {
+                                    out.push(t);
+                                }
                             }
                         }
                     }
@@ -546,7 +570,13 @@ impl<'i> LiftBoundedOracle<'i> {
         out
     }
 
-    fn lifts(&self, r: PrimePoint, p1: PrimePoint, p2: PrimePoint, s: &[i64; 6]) -> [LiftZ; 3] {
+    pub(crate) fn lifts(
+        &self,
+        r: PrimePoint,
+        p1: PrimePoint,
+        p2: PrimePoint,
+        s: &[i64; 6],
+    ) -> [LiftZ; 3] {
         let p = self.p();
         [
             LiftZ::of(r, p, s[0], s[1]),
@@ -575,7 +605,7 @@ impl<'i> LiftBoundedOracle<'i> {
     }
 
     /// Exact certification of `c_1 P̂_1 + c_2 P̂_2 = R̂` in `Ê(Q)`.
-    fn holds_exactly(&mut self, lifts: &[LiftZ; 3], c1: i32, c2: i32) -> bool {
+    pub(crate) fn holds_exactly(&mut self, lifts: &[LiftZ; 3], c1: i32, c2: i32) -> bool {
         let started = Instant::now();
         self.exact_checks += 1;
         let ok = match RatCurve::through(lifts) {
@@ -603,7 +633,7 @@ impl<'i> LiftBoundedOracle<'i> {
     /// Confirm one cell at one lift: the remaining sieve primes, then the
     /// exact certificate.  `skip` is the auxiliary prime already used as
     /// the first sieve, if any.
-    fn confirm_at(
+    pub(crate) fn confirm_at(
         &mut self,
         lifts: &[LiftZ; 3],
         c1: i32,
@@ -641,6 +671,9 @@ impl<'i> LiftBoundedOracle<'i> {
             self.lift_cells += 1;
             let lifts = self.lifts(r, p1, p2, &s);
             if self.confirm_at(&lifts, c1, c2, None, ops) {
+                if s == NO_SHIFT {
+                    self.exact_certified_naive += 1;
+                }
                 return true;
             }
         }
@@ -831,6 +864,9 @@ impl<'i> LiftBoundedOracle<'i> {
                             self.lift_candidates += 1;
                             let (sc1, sc2) = (s1 * c1 as i32, s2 * c2 as i32);
                             if self.confirm_at(&lifts, sc1, sc2, Some(l), ops) {
+                                if *s == NO_SHIFT {
+                                    self.exact_certified_naive += 1;
+                                }
                                 return self.reduced(ctx, fb, ops, r, i1, sc1, i2, sc2);
                             }
                         }
@@ -940,6 +976,10 @@ impl DecompositionOracle<PrimeCurve> for LiftBoundedOracle<'_> {
         out.insert("lift_sieve_survivors".into(), self.sieve_survivors);
         out.insert("lift_exact_checks".into(), self.exact_checks);
         out.insert("lift_exact_certified".into(), self.exact_certified);
+        out.insert(
+            "lift_exact_certified_naive".into(),
+            self.exact_certified_naive,
+        );
         out.insert("lift_exact_rejected".into(), self.exact_rejected);
         out.insert("lift_reduction_mismatch".into(), self.reduction_mismatch);
         out.insert("lift_exact_ns".into(), self.exact_ns);
@@ -1094,6 +1134,8 @@ mod tests {
         xs.sort_unstable();
         assert!(xs == vec![3, 4] || xs == vec![3, 20], "{xs:?}");
         assert_eq!(o.exact_certified, 1);
+        // the planted relation lifts naively, with no shift
+        assert_eq!(o.exact_certified_naive, 1);
         assert_eq!(o.reduction_mismatch, 0);
         // m = 3: 2·(2,1) + (3,4) = (10,31)
         let mut o3 = LiftBoundedOracle::new(3, &inst);
@@ -1144,6 +1186,9 @@ mod tests {
         xs.sort_unstable();
         assert_eq!(xs, vec![3, 4]);
         assert_eq!(wide.exact_certified, 1);
+        // the window found it, not the naive lift the first oracle tried
+        assert_eq!(wide.exact_certified_naive, 0);
+        assert_eq!(naive.exact_certified_naive, 0);
 
         let mut control = LiftBoundedOracle::new(2, &inst);
         control.configure(&params(&[("mode", "modp")])).unwrap();
@@ -1200,6 +1245,23 @@ mod tests {
                 modp > 0,
                 "the control finds bounded relations on a 10-bit curve"
             );
+        }
+    }
+
+    /// The window enumerates the naive lift first and every tuple once.
+    #[test]
+    fn the_window_tries_the_naive_lift_first_and_each_cell_once() {
+        let inst = planted();
+        for (j, n) in [(0u32, 1usize), (1, 729), (2, 15625)] {
+            let mut o = LiftBoundedOracle::new(2, &inst);
+            o.configure(&params(&[("shift", &j.to_string())])).unwrap();
+            let s = o.shifts();
+            assert_eq!(s.len(), n, "shift {j}");
+            assert_eq!(s[0], NO_SHIFT, "shift {j}: the naive lift comes first");
+            let mut sorted = s.clone();
+            sorted.sort_unstable();
+            sorted.dedup();
+            assert_eq!(sorted.len(), n, "shift {j}: every cell once");
         }
     }
 
