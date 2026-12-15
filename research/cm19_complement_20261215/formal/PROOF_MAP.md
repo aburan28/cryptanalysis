@@ -28,3 +28,7 @@ python3 -m unittest tools.lean.test_current_corpus_gate.CoreLeanProjectControls
 ```
 
 The native [audit](../lean-evidence/audit.log) includes eleven explicit declarations and the generated equation for delta. The [focused corpus gate](../lean-evidence/cm19-core.log) rebuilt the project and checked each explicit axiom listing. The twelve core-project checker controls passed. The only project registration change adds the library and its exact toolchain to CORE_LEAN_PROJECTS. No full historical corpus rerun is claimed. [pcc:unverified]
+
+## Affine chart extension
+
+CM19.poleUnits gives explicit multiplicative inverses of N, R (called V in Lean) and G when F vanishes. CM19.affineImage evaluates the exact target cubic for any point of the affine source and inverse t of F. Both live in the same characteristic-seven ring class as the first four identities. Neither result asserts the existence of a local parameter, a proper extension of the map or the group-scheme bridge. The first receipt above concerns the earlier module in d43ec6f3. See the [expanded audit](../lean-evidence-2/audit.log) and [expanded registration check](../lean-evidence-2/core.log). [pcc:unverified]
