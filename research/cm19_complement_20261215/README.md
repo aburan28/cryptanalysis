@@ -356,3 +356,16 @@ Write Tⱼ for the sum of the first j conjugates. Compute T₂, T₄=T₂+π²T�
 | Quotient with rationality check | 27,740 | 265,980 | 312,940 |
 
 Direct U used the fewest multiplications on accepted inputs. Short trace followed by U had the lowest panel total. Every arm matched the 22 positives and 220 negatives and the short scalar repeat was exact. These costs depend on this evaluator, including its affine inversion and final unused doubling in binary multiplication. No inference about solver cost follows. [pcc:unverified]
+
+## Three new translations with matched doubling
+
+The first [AE compile](ae/compile.stderr) failed at a JSON macro expression. The [corrected comparison](ae2/tests.stdout) grouped the predicate, without changing its meaning. The three input blocks translate by 2T, 3T and 5T, all distinct and nonzero. Scalar and joint evaluation both start with a leading bit. Normalizing the quotient takes one doubling. [pcc:unverified]
+
+| Multiplications | Accepted (33) | Rejected (330) | Total including setup and panel |
+|---|---:|---:|---:|
+| Scalar | 70,674 | 708,510 | 813,102 |
+| Short trace then scalar | 84,072 | 153,450 | 271,440 |
+| Short trace then quotient | 54,357 | 153,450 | 241,725 |
+| Direct quotient | 41,520 | 398,970 | 474,408 |
+
+Each arm used 51 setup and 33,867 panel multiplications. Direct quotient again cost less on the admitted subset. The filter reduced work on the much larger rejected subset. The rejected totals matched exactly between both short filters. These are deterministic field costs on a selected subgroup and three translations, without any scalar recovery benchmark. [pcc:unverified]
