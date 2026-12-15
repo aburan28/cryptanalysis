@@ -4097,3 +4097,110 @@ fn cm19_tail_five_sample() {
         serde_json::json!({"hit":false,"sampled":sampled,"tested":tested})
     );
 }
+
+type PairOp = (usize, usize, usize, i64);
+
+fn pair_ops(i: usize) -> Vec<PairOp> {
+    (0..(22 * i + 11))
+        .map(|t| {
+            let (j, k, s) = shift_step(i, t);
+            (i, j, k, s)
+        })
+        .collect()
+}
+
+fn pair_value(values: &[ReducedMap], (i, j, k, s): PairOp, powers: &[i64; 11]) -> ReducedMap {
+    apply_stable(values[i], values[j], k, s, powers)
+}
+
+fn pair_label([x, y]: ReducedMap, orbit: &[i32]) -> (usize, u16, u16) {
+    let id = orbit[x as usize];
+    let r = if id < 0 { (11 - y) % 11 } else { y };
+    let mut mask = 1u16 << r;
+    if id == 0 {
+        mask |= 1u16 << ((11 - r) % 11);
+    }
+    let targets = (1u16 << ((r + 1) % 11)) | (1u16 << ((r + 10) % 11));
+    (id.unsigned_abs() as usize, mask, targets)
+}
+
+fn tree_endpoint(
+    values: &[ReducedMap],
+    ops: &[PairOp],
+    powers: &[i64; 11],
+) -> (PairOp, PairOp, usize, i64, i64) {
+    let last = *ops.last().unwrap();
+    let u = pair_value(values, last, powers);
+    for &op in ops {
+        let v = pair_value(values, op, powers);
+        for k in 0..11 {
+            for s in [1, -1] {
+                let [x, y] = apply_stable(u, v, k, s, powers);
+                if x == 0 && matches!(y, 1 | 10) {
+                    return (last, op, k, s, if y == 1 { 1 } else { -1 });
+                }
+            }
+        }
+    }
+    panic!("unreplayable pair match")
+}
+
+#[test]
+fn cm19_tail_tree() {
+    let powers = shift_scalars();
+    let orbit = signed_orbits(powers[1]);
+    let mut masks = vec![0u16; K_ORDER as usize];
+    let ops: Vec<_> = (0..6).flat_map(pair_ops).collect();
+    assert_eq!(ops.len(), 396);
+    let mut values = [[0; 2]; 6];
+    let mut ids = [0; 396];
+    let mut old = [0; 396];
+    let mut prefixes = 0u64;
+    let mut tested = 0u64;
+    for (key, word) in trace_catalog() {
+        values[..4].copy_from_slice(&key);
+        for a in 0..176 {
+            values[4] = pair_value(&values, ops[a], &powers);
+            for b in 0..275 {
+                let v = pair_value(&values, ops[b], &powers);
+                let (id, mask, _) = pair_label(v, &orbit);
+                ids[b] = id;
+                old[b] = masks[id];
+                masks[id] |= mask;
+            }
+            for b in a + 1..275 {
+                values[5] = pair_value(&values, ops[b], &powers);
+                prefixes += 1;
+                for t in 275..396 {
+                    tested += 1;
+                    let w = pair_value(&values, ops[t], &powers);
+                    let (id, mask, targets) = pair_label(w, &orbit);
+                    ids[t] = id;
+                    old[t] = masks[id];
+                    masks[id] |= mask;
+                    if masks[id] & targets != 0 {
+                        let hit = tree_endpoint(&values, &ops[..=t], &powers);
+                        println!(
+                            "{}",
+                            serde_json::json!({"key":key,"word":word,"prefix":[ops[a],ops[b]],"values":values,"hit":hit,"prefixes":prefixes,"tested":tested})
+                        );
+                        return;
+                    }
+                }
+                for t in (275..396).rev() {
+                    masks[ids[t]] = old[t];
+                }
+            }
+            for t in (0..275).rev() {
+                masks[ids[t]] = old[t];
+            }
+        }
+    }
+    assert_eq!(prefixes, 140 * (176 * 175 / 2 + 176 * 99));
+    assert_eq!(tested, prefixes * 121);
+    assert!(masks.iter().all(|&x| x == 0));
+    println!(
+        "{}",
+        serde_json::json!({"prefixes":prefixes,"tested":tested,"hit":false})
+    );
+}
