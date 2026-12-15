@@ -2664,3 +2664,114 @@ fn cm19_shared_cost() {
         );
     }
 }
+
+fn scalar_control(m: Plane, inputs: Inputs, route: usize) -> Inputs {
+    use super::elliptic_a::{add_base, EP};
+    fn prefix(memory: &mut [Option<EP>; 11], k: usize, alternate: bool) -> EP {
+        if let Some(v) = memory[k] {
+            return v;
+        }
+        let out = if k > 5 {
+            prefix(memory, 11 - k, alternate).map(|(x, y)| (x, super::field_d::sub(0, y)))
+        } else {
+            let (a, b) = match k {
+                2 => (1, 1),
+                3 => (2, 1),
+                4 => (2, 2),
+                5 if alternate => (3, 2),
+                5 => (4, 1),
+                _ => unreachable!(),
+            };
+            add_base(prefix(memory, a, alternate), prefix(memory, b, alternate))
+        };
+        memory[k] = Some(out);
+        out
+    }
+    let mut cache = [[None; 11]; 2];
+    cache[0][1] = Some(inputs[0]);
+    cache[1][1] = Some(inputs[1]);
+    std::array::from_fn(|i| {
+        let a = m[2 * i];
+        let b = m[2 * i + 1];
+        let mut term = |j: usize, n: i64| {
+            if route == 0 {
+                centered(inputs[j], n)
+            } else {
+                prefix(&mut cache[j], n as usize, (route - 1) & (1 << j) != 0)
+            }
+        };
+        if a == 0 {
+            term(1, b)
+        } else if b == 0 {
+            term(0, a)
+        } else {
+            add_base(term(0, a), term(1, b))
+        }
+    })
+}
+
+#[test]
+fn cm19_scalar_controls() {
+    use super::divisor_a::{cantor, gamma, pull1, pull2, push};
+    use super::elliptic_a::points;
+    use super::field_d::{counts, reset};
+    let pts = points();
+    let mut conversion = 0;
+    for &x in &pts {
+        for &y in &pts {
+            let d = cantor(&gamma(x), &pull2(y));
+            reset();
+            let (p, q) = push(&d).pair;
+            assert_eq!(cantor(&pull1(centered(p, 6)), &pull2(centered(q, 6))), d);
+            conversion += counts()[1];
+        }
+    }
+    let mut stats = [[[0; 3]; 7]; 2];
+    let programs = shared_programs();
+    assert_eq!(programs.len(), 1320);
+    let mut losses = Vec::new();
+    for (m, path) in programs {
+        let mut totals = [0; 6];
+        for &x in &pts {
+            for &y in &pts {
+                reset();
+                let target = eval_shared(m, &path, [x, y]);
+                totals[5] += counts()[1];
+                for (route, total) in totals[..5].iter_mut().enumerate() {
+                    reset();
+                    assert_eq!(scalar_control(m, [x, y], route), target);
+                    *total += counts()[1];
+                }
+            }
+        }
+        let cached = *totals[1..5].iter().min().unwrap();
+        for (record, c) in stats.iter_mut().zip([totals[0], cached]) {
+            let bucket = if totals[5] < c {
+                0
+            } else if totals[5] == c {
+                1
+            } else {
+                2
+            };
+            record[path.len()][bucket] += 1;
+        }
+        if cached < totals[5] {
+            losses.push((totals[5] - cached, m));
+        }
+        if let Some(i) = CH_MATRICES.iter().position(|&v| v == m) {
+            let classes = [totals[0], cached, totals[5]].map(|n| n + conversion);
+            assert_eq!(
+                classes[2],
+                [793297, 793517, 843497, 843277, 846117, 846337, 822397][i]
+            );
+            println!(
+                "{}",
+                serde_json::json!({"matrix":m,"split":totals,"classes":classes})
+            );
+        }
+    }
+    println!(
+        "{}",
+        serde_json::json!({"conversion":conversion,"independent_cached":stats,"max_loss":losses.iter().max()})
+    );
+}
