@@ -109,3 +109,11 @@ Enumerate all words at the boundary for m=1 through 8. Compare the product modul
 For W with m≥2 predict the difference is [c·3ᵐ] times an integral automorphism in original coordinates, where c is 121 or −11. Hence the agreement kernel should be exactly E[|c|·3ᵐ]², including away from the normalized chart. Exclude m=1 because a single terminal letter gives a different determinant. [pcc:unverified]
 
 Test both families at m=2,3,4 over both quartic summands. Check the entire difference vector on every ordered input for every predicted word pair, with all four terminal words. Require determinant −1, 121 agreements in the plus part and 81 in the minus part, hence 9,801 quartic agreements per pair. Test both directions of the kernel criterion and preserve failures. [pcc:unverified]
+
+## Y. One terminal letter
+
+For the four W pairs with m=1, predict the residual determinant is −3 and its kernel is P=wQ on E[3]. On each of the two quartic summands require equality of the actual difference with the proposed integral formula on all inputs. Independently check the enlarged three-primary kernel on scalar pairs modulo nine by direct word action. Expect 27 scalar pairs and 729 geometric pairs there. [pcc:unverified]
+
+## Z. Does any homomorphic retraction exist?
+
+For E(F7) inside E(F7ᵉ), predict a homomorphic retraction exists exactly when eleven does not divide e. Positive controls use scaled trace. Negative control at degree eleven must exhibit a point of exact order 121 with nonzero rational elevenfold multiple. Verify the field modulus by Frobenius, the curve equation at each operation, the order by repeated addition and the trace independently of the scalar formula. Check all 121 points of that cyclic subgroup. No large field search. Try the first 128 polynomial-basis abscissas in increasing base-seven order, applying the prime-to-eleven cofactor after lifting. Fail if none gives a witness. [pcc:unverified]
