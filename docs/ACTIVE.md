@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Package the toy Riemann–Roch norm and Macaulay degree comparison (Codex, started 2026-12-12, branch codex/rr-norm-macaulay-20261212, PR #2621).
 - [x] Reconcile archived IC timing and field-operation summaries (Codex, started 2026-12-14, branch codex/ic-evidence-20261214, PR #2790)
 - [x] Add offline APS timing report (Codex, started 2026-12-14, branch codex/aps-timing-report-20261214, PR #2833)
 - [ ] Add a safe eccbias harness install without python-ecdsa while preserving existing research plans (Codex, started 2026-12-13, branch codex/eccbias-python-ecdsa-opt-in-20261213, PR #2739)
@@ -525,6 +526,7 @@
 - [x] Symmetry-closure fragility control for index-calculus factor bases (PR #2791, completed 2026-12-14: both hypotheses refuted in opposite directions - robust for one logarithm (19/19 below proportional, median 0.756), fragile for all logarithms (18/19 above, median 1.340); note research/symmetry-fragility-20261214/) (Riemann-Encabulator-2 idea 1, assessed in workspace PR #795): measure the effective independent-unknown count of a symmetry-quotiented factor base against its raw orbit count, with a broken-symmetry negative-control arm that perturbs a fraction of the base, and decide whether approximate symmetry buys partial credit or falls off a cliff (Claude Code, started 2026-12-14, branch claude/vibrant-wozniak-2z8nfx)
 
 - [x] Verify Frobenius coefficient parity from quartic bitangents (Codex, started 2026-12-13, branch codex/quartic-frobenius-parity-20261213, PR #2742). Both mod-two comparisons passed. Integer polynomials remain open.
+- [x] Determine rational automorphisms of the P-256 quartic from its contact pair (Codex, started 2026-12-13, branch codex/quartic-contact-symmetry-20261213) PR #2761. Six contact symmetries and an elliptic quotient proof of the P-256 polynomial [pcc:unverified].
 - [x] Validate the two-count genus-three cube criterion by direct enumeration (Codex, started 2026-12-13, branch codex/quartic-two-count-20261213) PR #2754. Six controls passed, all 36 counts cross-checked, nine cube rows and three noncubes [pcc:unverified].
 
 - [x] Check quartic order constraints from principal divisors (Codex, started 2026-12-13, branch codex/quartic-order-witness-20261213) PR #2758. P-224 predicted order contradicted, P-256 opposite sign excluded [pcc:unverified].
