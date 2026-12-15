@@ -132,6 +132,13 @@ fn cm19_primitive_lines() {
             .filter(|r| r[1] == j && !r[2].is_null())
             .collect();
         assert_eq!(hits.len(), 1);
+        let graph = q.map(|(x, y)| {
+            use super::F;
+            let l = F.add(F.base(3), F.add(x, F.scale(F.pow(x, 2), 5)));
+            let m = F.add(F.add(l, F.base(3)), F.pow(x, 3));
+            (l, F.mul(y, m))
+        });
+        assert_eq!(torsion[hits[0][0].as_u64().unwrap() as usize], graph);
         if q.is_some() {
             assert_ne!(pi[j], j);
             assert_ne!(hits[0][0], 0);
