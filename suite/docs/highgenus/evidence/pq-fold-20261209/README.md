@@ -248,11 +248,17 @@ to rho. `[pcc:unverified]`
    `small_primes_match_reference`), `fpext::tests::odd_extension_fields_are_fields`, and
    `plane_trigonal::tests::genus_four_plane_line_rows_feed_a_verified_dlp`. **So "the engine's unit tests were passing" is NOT among this study's
    claims.** What can be said instead, checked rather than assumed:
-   - **None of the nine named `highgenus` failures lies on the code path these studies exercised.** `cm_jacobi` is reached only from
-     `prepare_jacobi_large`, the `--source jacobi` path; all **176** run JSONs here that built an instance record `shape.source = "random"` (the
-     remaining 35 are the refused cells, which never built one), so the Jacobi-sum construction was never invoked. `plane_trigonal` (genus-4
-     trigonal) and `fpext` (extension fields) are not referenced from `quartic.rs`, `lines.rs` or `pipeline.rs`; these studies run genus-3 quartic
-     models over prime fields.
+   - **None of the nine named `highgenus` failures lies on the code path these studies exercised**, established per module:
+     - `cm_jacobi` (7 failures) is reached from exactly one call site, `pipeline.rs` `candidate_orbit_norms`, on the `--source jacobi` path. All
+       **176** run JSONs here that built an instance record `shape.source = "random"` (the remaining 35 are the refused cells, which never built
+       one), so the Jacobi-sum construction was never invoked.
+     - `plane_trigonal` (genus-4 trigonal) is a leaf: crate-wide it appears only in its own `pub mod` declaration in `highgenus/mod.rs` and is
+       referenced from nowhere else.
+     - `fpext` **is** reachable from this path and a direct-reference search would miss it -- the route is transitive. Every `--source random` run
+       calls `Fp::new_ext(&p, spec.ext_degree)` in `pipeline.rs`, and `new_ext` leads to `fpext::odd_modulus` and the `OddExt` arithmetic dispatch.
+       It is excluded by a **run-level** fact instead: `new_ext` short-circuits with `if k == 1 { return Self::new_big(p); }` **before** reaching
+       `odd_modulus`, `ext_degree` defaults to 1, and **all 176 built runs report `ext_degree == 1`** in their own output. So `Kind::Ext` was never
+       set and the `OddExt` dispatch never fired. (`quartic.rs`'s two `new_ext` calls are inside `#[cfg(test)]` and are not production.)
    - **The comparisons that carry the results are structurally insulated from a shared engine defect**: E0 is an equality on one engine, and every
      verdict here is a ratio between two arms on the *same* instance, so a defect common to both arms cancels. The A/A replay was bit-identical and
      the independent fact-check reproduced every published figure from the raw JSONs.
