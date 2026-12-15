@@ -1053,3 +1053,9 @@ Build the Joint admission report from reports with two passes of pdflatex on run
 ## DA. The sampled chains miss
 
 [DA](da/tests.stdout) at c06df7092 tried 2,293,760 sampled triples with replacement and 328,007,680 fourth steps without a completion. The initial sum always involved the last element of the sorted key. This misses entire graph shapes and is no lower bound. [pcc:unverified]
+
+## DB. Five additions suffice
+
+After two new sums, a three-addition tree expands to four signed shifted leaves from the six available values. The converse also holds, since two pair sums followed by one addition evaluate it. At least one leaf must involve the second new value by CZ. Independent first sums can be ordered by operation index, omitting identical choices as redundant. For each prefix index all normalized pairs by signed orbit on K and record the R residues after correcting the sign. A pair using the latest value can be combined with any previous pair or itself. For nonzero K, shift to align equal signed orbits and subtract, so the corrected residues must differ by ±1. For zero K record both signs. A trivial self-subtraction would waste an addition and CZ excludes it. [pcc:unverified]
+
+[DB](db/tests.stdout) at c2e9b51a0 stopped on prefix 1,102,513 and latest pair 133,404,066. Use the four CY classes in the recorded order V₀,…,V₃. Write A=V₂+π⁸V₁ and B=A+π⁷V₃. Return (B+π²B)−π⁹(B+π²V₁). On K this is zero by substituting the logged B scalar 9006213 and V₁ scalar 38899 with π=12424425 modulo 16341293. On R it is 2·6−(6+5)=1 modulo eleven. The explicit last shift and sign were replayed without the orbit lookup. Hence five is exact after a four-addition comparison when shifts and signs are free. This positive witness makes the deferred internal reuse search unnecessary for the addition minimum. It leaves actual shift and coordinate costs open. [pcc:unverified]
