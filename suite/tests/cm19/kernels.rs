@@ -3686,3 +3686,130 @@ fn cm19_trace_bounds() {
     assert_eq!(b.layers, [1, 11, 484, 47916, 8433216]);
     println!("{}", serde_json::json!({"layers":b.layers,"hits":b.hits}));
 }
+
+type TraceWord = [(usize, usize, usize, i64); 5];
+fn trace_digits(word: TraceWord) -> Digits11 {
+    let mut d = [[0; 11]; 6];
+    d[0][0] = 1;
+    for (i, (a, b, k, s)) in word.into_iter().enumerate() {
+        let mut y = d[b];
+        y.rotate_right(k);
+        d[i + 1] = std::array::from_fn(|j| d[a][j] + s * y[j]);
+    }
+    d[5]
+}
+fn trace_shift_cost(word: TraceWord, r: [usize; 6]) -> usize {
+    let mut uses = [0; 5];
+    for (i, (a, b, k, _)) in word.into_iter().enumerate() {
+        uses[a] = uses[a].max((11 + r[i + 1] - r[a]) % 11);
+        uses[b] = uses[b].max((11 + r[i + 1] + k - r[b]) % 11);
+    }
+    uses.into_iter().sum()
+}
+struct TraceSchedules {
+    powers: [i64; 11],
+    word: TraceWord,
+    stack: [[i64; 2]; 6],
+    accepted: [usize; 11],
+    best: (usize, TraceWord, [usize; 6]),
+    tested: usize,
+}
+impl TraceSchedules {
+    fn record(&mut self) {
+        let v = trace_digits(self.word);
+        let d = frobenius_value(v);
+        let t = frobenius_value([1; 11]);
+        let div = mul(d, conj(t)).map(|x| x / norm(t));
+        assert_eq!(mul(div, t), d);
+        assert_ne!((div[0] + div[1]).rem_euclid(11), 0);
+        let span = (0..11)
+            .map(|i| {
+                let mut u = v;
+                u.rotate_right(i);
+                u.iter().rposition(|&x| x != 0).unwrap()
+            })
+            .min()
+            .unwrap();
+        if self.accepted[span] == 0 {
+            println!(
+                "{}",
+                serde_json::json!({"span":span,"vector":v,"word":self.word})
+            );
+        }
+        self.accepted[span] += 1;
+        if span >= self.best.0 {
+            return;
+        }
+        for mut index in 0..11usize.pow(5) {
+            let mut r = [0; 6];
+            for x in &mut r[1..] {
+                *x = index % 11;
+                index /= 11;
+            }
+            let cost = trace_shift_cost(self.word, r);
+            assert!(cost >= span);
+            if cost < self.best.0 {
+                self.best = (cost, self.word, r);
+                if cost == span {
+                    return;
+                }
+            }
+        }
+    }
+    fn visit(&mut self, i: usize) {
+        if i == 5 {
+            self.tested += 1;
+            let [x, y] = self.stack[i];
+            if x == 0 && y != 0 && y % 11 == 0 {
+                self.record();
+            }
+            return;
+        }
+        for a in (if i == 4 { 4 } else { 0 })..=i {
+            let [x, y] = self.stack[a];
+            for b in 0..=a {
+                let [u, v] = self.stack[b];
+                for k in 0..if a == b { 6 } else { 11 } {
+                    let p = u * self.powers[k] % K_ORDER;
+                    let q = v * (1 + 22 * k as i64) % 121;
+                    for s in [1, -1] {
+                        if a == b && k == 0 && s < 0 {
+                            continue;
+                        }
+                        self.stack[i + 1] =
+                            [(x + s * p).rem_euclid(K_ORDER), (y + s * q).rem_euclid(121)];
+                        self.word[i] = (a, b, k, s);
+                        self.visit(i + 1);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn cm19_trace_schedules() {
+    let candidate = [
+        (0, 0, 1, 1),
+        (1, 1, 2, 1),
+        (0, 2, 1, 1),
+        (3, 3, 5, 1),
+        (0, 4, 1, 1),
+    ];
+    assert_eq!(trace_digits(candidate), [1; 11]);
+    assert_eq!(trace_shift_cost(candidate, [0; 6]), 10);
+    let mut s = TraceSchedules {
+        powers: shift_scalars(),
+        word: candidate,
+        stack: [[1, 1]; 6],
+        accepted: [0; 11],
+        best: (10, candidate, [0; 6]),
+        tested: 0,
+    };
+    s.visit(0);
+    assert_eq!(s.tested, 8_433_216 * 99);
+    println!(
+        "{}",
+        serde_json::json!({"spans":s.accepted,"tested":s.tested,"best":s.best})
+    );
+}
