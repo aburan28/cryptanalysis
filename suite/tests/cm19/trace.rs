@@ -477,3 +477,66 @@ fn cm19_joint_boundary() {
         );
     }
 }
+
+#[test]
+fn cm19_joint_kernel() {
+    let plus = Group::new(F.base(1));
+    let minus = Group::new(Z2);
+    plus.check(false);
+    minus.check(true);
+    for m in 2..=4usize {
+        let k = m - 2;
+        let mut pairs = 0;
+        for prefix in 0..1usize << k {
+            let p = if k == 0 {
+                String::new()
+            } else {
+                format!("{prefix:0k$b}")
+            };
+            let rev: String = p
+                .bytes()
+                .rev()
+                .map(|e| if e == b'0' { '1' } else { '0' })
+                .collect();
+            for (left, right, c) in [("00000", "11111", 121i64), ("01010", "10101", -11)] {
+                for (h, [a, b, d, e]) in [
+                    ("00", [2, -1, -1, 2]),
+                    ("01", [1, -1, 0, -1]),
+                    ("10", [1, 0, -1, -1]),
+                    ("11", [-2, -1, -1, -2]),
+                ] {
+                    assert_eq!(a * e - 5 * b * d, -1);
+                    let x = format!("{p}{left}{rev}{h}");
+                    let y = format!("{p}{right}{rev}{h}");
+                    let scalar = c * 3i64.pow(m as u32);
+                    for (g, count) in [(&plus, 121), (&minus, 81)] {
+                        let n = g.points.len();
+                        let mul = |v: i64, t| g.mul(v.rem_euclid(n as i64) as usize, t);
+                        let mut hits = 0;
+                        for i in 0..n {
+                            for j in 0..n {
+                                let u = g.run(&x, i, j);
+                                let v = g.run(&y, i, j);
+                                let r = g.add[mul(a, i)][mul(b, g.w(j))];
+                                let s = g.add[mul(d, g.dual(i))][mul(e, j)];
+                                assert_eq!(
+                                    (g.minus(u.0, v.0), g.minus(u.1, v.1)),
+                                    (mul(scalar, r), mul(scalar, s))
+                                );
+                                assert_eq!(u == v, mul(scalar, i) == 0 && mul(scalar, j) == 0);
+                                hits += usize::from(u == v);
+                            }
+                        }
+                        assert_eq!(hits, count);
+                    }
+                    pairs += 1;
+                }
+            }
+        }
+        assert_eq!(pairs, 1 << (m + 1));
+        println!(
+            "{}",
+            json!({"precision":m,"pairs":pairs,"inputs_per_pair":[plus.points.len().pow(2),minus.points.len().pow(2)],"agreements_per_pair":[121,81]})
+        );
+    }
+}
