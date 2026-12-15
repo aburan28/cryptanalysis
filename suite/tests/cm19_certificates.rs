@@ -312,3 +312,6 @@ mod mixed;
 
 #[path = "cm19/lines.rs"]
 mod lines;
+
+#[path = "cm19/trace.rs"]
+mod trace;
