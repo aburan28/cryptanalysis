@@ -71,3 +71,21 @@ Here is a separate check on the difference. Count pairs of additions and multipl
 One conjugation costs (1,3). Transport of one coefficient costs (13,35), including the three products to construct the multiplier. The eight affine input points each take one conjugation and one transport. Cycle closure transports 36 coefficients including the origin. Thus the orbit overhead is (580,1564). Subtraction gives (33296,72596) fewer operations in this model, agreeing with the two total rows. [pcc:unverified]
 
 Counts are deterministic source calls including trivial operands. The [test command](counts-i/run.sh) used one worker and [Rust 1.99.1](counts-i/rustc.txt) on a [shared CPU](counts-i/cpu.json). The host was also compiling Rust. No elapsed-time comparison or confidence interval applies. Both tables matched each other and every archived slot. The repeated baseline matched in both output and counts. Outside the boundary are field self-tests, point generation, general curve checks beyond the input equations, storage, lookups, allocation, control flow, mutation checks and the final reference comparison. This measures one certificate procedure only. It cannot establish a solver cost or compare against rho.
+
+## One formula over the prime field for all nonzero graph points
+
+[Symbolic Rust test](../../suite/tests/cm19/symbolic.rs) · [Exact coefficients](generic-j/tests.stdout) · [Input digests](generic-j/inputs.sha256) · [Direct build](generic-j/run.sh)
+
+Let m = X⁴+4X²+3X+1 and f = X³+2X+6. Work in the finite algebra B = F7[X]/m. It is reduced because m and its derivative are coprime. The three-division polynomial is 3m. Adjoin Y with Y² = f. The coordinate Y is a unit here. For Q = (X,Y), the graph image is P = πQ−Q since 2Q = −Q. The slope through πQ and −Q equals Y s with s = (f³+1)/(X⁷−X). Elliptic addition gives L = fs²−X⁷−X and M = 1+s(X−L). Reduction gives P = (L,Y M) with [pcc:unverified]
+
+    L = 3 + X + 5X²
+    M = 6 + X + 5X² + X³.
+
+Write A = Y T and T = T₀ + T₁ W + T₂ W² + T₃ W³. The two congruences for T are linear over B. For the first use T R_H ≡ M G² modulo N_H−L G. For the other use T R ≡ F² modulo N−X F. Monic normalization and elimination use only units witnessed by polynomial Bézout identities. All six equations hold for [pcc:unverified]
+
+    T₀ =     4X      + 5X³
+    T₁ = 3 + 3X + 6X² + 4X³
+    T₂ = 5 +  X + 2X²
+    T₃ = 2 + 2X + 3X² + 4X³.
+
+With U₁,U₂ the two monic moduli, the exact norm is f T² − H = (3+X+X²+3X³) U₁ U₂. The multiplier is a unit. The earlier multiplicity argument therefore applies in every geometric component. The symbolic construction at 4cfcd345 takes no witness or point list as input. Changing the constant in T or the ordinate multiplier in the first congruence invalidated the equations. Specialization then recovered the eight nonzero witnesses. The origin was supplied separately. The negative cells still rely on the prior complete solve. This is a prime-field description of the kernel certificates. No reduction of the order-eleven scalar problem follows. [pcc:unverified]
