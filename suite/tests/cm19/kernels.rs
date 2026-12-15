@@ -1346,3 +1346,83 @@ fn cm19_content_intersections() {
         serde_json::json!({"level_counts":histogram,"extension":degrees,"longest_prefix":max_common})
     );
 }
+
+fn residue_action([a, b, c, d]: Block, [x, y]: Vector, modulus: i64) -> Vector {
+    [add(mul(a, x), mul(b, y)), add(mul(c, x), mul(d, y))].map(|v| v.map(|u| u.rem_euclid(modulus)))
+}
+
+fn generators(m: Block, modulus: i64) -> [Vector; 3] {
+    let mut r = m;
+    while zero_three(r) {
+        r = r.map(|x| x.map(|y| y / 3));
+    }
+    let [a, b, c, d] = r;
+    let [p, q] = if [a, b].map(mod_three) == [[0, 0]; 2] {
+        [c, d]
+    } else {
+        [a, b]
+    };
+    let mut basis = [[[1, 0], [0, 0]], [[0, 0], [1, 0]], [q.map(|v| -v), p]];
+    for v in &mut basis {
+        while residue_action(m, *v, modulus) != [[0, 0]; 2] {
+            *v = v.map(|x| x.map(|y| 3 * y));
+        }
+        *v = v.map(|x| x.map(|y| y.rem_euclid(modulus)));
+        assert_eq!(residue_action(m, *v, modulus), [[0, 0]; 2]);
+    }
+    basis
+}
+
+#[test]
+fn cm19_separating_inputs() {
+    use std::collections::BTreeSet;
+    let matrices: Vec<_> = canonical_matrices()
+        .into_iter()
+        .filter_map(|(_, k, m)| (k <= 5).then_some(m))
+        .collect();
+    assert_eq!(matrices.len(), 130);
+    let mut seen = BTreeSet::new();
+    for s in 1..=8 {
+        let modulus = 3i64.pow(s);
+        let actions: BTreeSet<_> = matrices
+            .iter()
+            .map(|m| m.map(|x| x.map(|y| y.rem_euclid(modulus))))
+            .collect();
+        let basis: Vec<_> = matrices.iter().map(|&m| generators(m, modulus)).collect();
+        let mut classes = 0;
+        let mut new = 0;
+        for (i, &a) in matrices.iter().enumerate() {
+            let mut unique = true;
+            for (j, &b) in matrices[..i].iter().enumerate() {
+                let test = |v| residue_action(a, v, modulus) == [[0, 0]; 2];
+                let other = |v| residue_action(b, v, modulus) == [[0, 0]; 2];
+                let witness = basis[i]
+                    .iter()
+                    .find(|&&v| !other(v))
+                    .or_else(|| basis[j].iter().find(|&&v| !test(v)));
+                if let Some(&v) = witness {
+                    assert_ne!(test(v), other(v));
+                    if seen.insert((i, j)) {
+                        new += 1;
+                        if s == 8 {
+                            println!(
+                                "{}",
+                                serde_json::json!({"matrices":[a,b],"input":v,"outputs":[residue_action(a,v,modulus),residue_action(b,v,modulus)]})
+                            );
+                        }
+                    }
+                } else {
+                    assert!(!seen.contains(&(i, j)));
+                    unique = false;
+                }
+            }
+            classes += usize::from(unique);
+        }
+        println!(
+            "{}",
+            serde_json::json!({"level":s,"actions":actions.len(),"kernels":classes,"new":new})
+        );
+        assert_eq!(new, [6668, 1110, 395, 138, 54, 16, 2, 2][s as usize - 1]);
+    }
+    assert_eq!(seen.len(), 8385);
+}
