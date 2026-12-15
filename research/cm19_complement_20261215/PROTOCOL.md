@@ -103,3 +103,9 @@ Group two-column actions by their full modular matrix independently of the predi
 Combine S and V. Predict the first simultaneous collision at length six for m=1 and 2m+3 otherwise. The two possible central blocks are 00000 versus 11111 and 01010 versus 10101. Predict four pairs at m=1 and 2^(m+1) otherwise. Each should separate at the next ternary level. Raising the eleven-adic precision by one should separate exactly the alternating half. [pcc:unverified]
 
 Enumerate all words at the boundary for m=1 through 8. Compare the product modulus against separate evaluations on the two basis vectors. Require every equal pair to agree with the predicted labels and no larger classes. Check the preceding level by testing for a common last bit of a colliding pair with equal prefixes after deletion. Any earlier equality would persist by appending identical steps. Preserve mismatches.
+
+## X. Full agreement kernels without division by w
+
+For W with m≥2 predict the difference is [c·3ᵐ] times an integral automorphism in original coordinates, where c is 121 or −11. Hence the agreement kernel should be exactly E[|c|·3ᵐ]², including away from the normalized chart. Exclude m=1 because a single terminal letter gives a different determinant. [pcc:unverified]
+
+Test both families at m=2,3,4 over both quartic summands. Check the entire difference vector on every ordered input for every predicted word pair, with all four terminal words. Require determinant −1, 121 agreements in the plus part and 81 in the minus part, hence 9,801 quartic agreements per pair. Test both directions of the kernel criterion and preserve failures. [pcc:unverified]
