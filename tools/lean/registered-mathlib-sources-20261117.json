@@ -2143,6 +2143,26 @@
         "Twelve.force19",
         "Twelve.thirteen"
       ]
+    },
+    "suite/research/multiset_four_min_20261214/FourMin.lean": {
+      "sha256": "3feaced4a2089c6b99688450a48cc757ed9016516a8650c31704e92a93188001",
+      "project_inputs": {
+        "suite/research/multiset_four_min_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_four_min_20261214/lakefile.toml": "8b80366e04bfa156f645554aab24d8df01d3bb0d5a87d865a9041e86c5ddcedc"
+      },
+      "requested": [
+        "shift",
+        "excess",
+        "forced",
+        "requireNine"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "FourMin.shift",
+        "FourMin.excess",
+        "FourMin.forced",
+        "FourMin.requireNine"
+      ]
     }
   }
 }
