@@ -146,3 +146,5 @@ Boundary.lean proves the upper and lower conjugation identities and the three- a
 AS in Boundary.lean uses returnColumn for the constrained column and exchangeLetter and exchangeShear for the direction swap. The finite coverage check remains computational. [pcc:unverified]
 
 AT adds tailChoice in Boundary.lean. A unit cross determinant rules out simultaneous vanishing of both transverse coordinates on a nonzero vector. The numerical determinant is checked in Rust. [pcc:unverified]
+
+AV–AW in Boundary.lean use rowDivision for the necessary congruence, rowExtension for the lifted expression, liftSeparation on the transverse generator and liftOnOffsets for its rational restriction. The cyclic decomposition, count of extensions and word coverage remain written or computational. Audit 36 passed 166 declarations. [pcc:unverified]

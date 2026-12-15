@@ -344,4 +344,30 @@ theorem tailChoice (a c b d x y t:R) (cross:(a*d-b*c)*t=1)
   exact nz.elim (fun n => n (zero x hx)) (fun n => n (zero y hy))
 
 #print axioms tailChoice
+
+theorem rowDivision (F : Int → Int → Int) (a b x y:Int)
+    (hom:F (11*x) (11*y) % 121=11*F x y % 121)
+    (killed:11*F x y % 121=0)
+    (prescribed:F (11*x) (11*y) % 121=(11*(a*x+b*y))%121) :
+    (a*x+b*y)%11=0 := by
+  rw [hom,killed] at prescribed
+  omega
+
+theorem rowExtension (x y b s k:Int) (admit:x+b*y=11*s) :
+    x+(b+11*k)*y=11*(s+k*y) := by grind
+
+theorem liftSeparation (b k j:Int)
+    (eq:(-b+(b+11*k)*1)%121=(-b+(b+11*j)*1)%121) :
+    k%11=j%11 := by omega
+
+theorem liftOnOffsets (b k x y:Int) :
+    (11*x+(b+11*k)*(11*y))%121=(11*(x+b*y))%121 := by
+  have h:11*x+(b+11*k)*(11*y)=11*(x+b*y)+121*(k*y) := by grind
+  rw [h]
+  omega
+
+#print axioms rowDivision
+#print axioms rowExtension
+#print axioms liftSeparation
+#print axioms liftOnOffsets
 end CM19
