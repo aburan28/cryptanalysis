@@ -2731,3 +2731,117 @@ fn cm19_joint_descent() {
     assert_eq!(comparisons[2], 0);
     readout_panel(false, true);
 }
+
+// Compare in the invertible output basis (first, second minus first).
+// Columns are (2X, -11X) and (Y,22Y,-120Y) for X=UW and Y=TQ.
+fn compare_minimizers<P: Copy + Eq + std::fmt::Debug>(
+    points: &[P],
+    zero: P,
+    add: impl Fn(P, P) -> P,
+    pi: impl Fn(P) -> P,
+    expected: impl Fn(usize, usize) -> bool,
+) -> [usize; 4] {
+    let mul = |k: i64, p: P| {
+        let mut z = zero;
+        for i in (0..=k.ilog2()).rev() {
+            z = add(z, z);
+            if k >> i & 1 == 1 {
+                z = add(z, p);
+            }
+        }
+        z
+    };
+    let columns: Vec<_> = points
+        .iter()
+        .map(|&p| {
+            let x = add(mul(4535, p), mul(388, pi(p)));
+            let px = pi(x);
+            // Keep the negative contributions on the opposite side of
+            // each equality, avoiding an order assumption.
+            [
+                mul(2, x),
+                mul(11, x),
+                px,
+                x,
+                mul(22, px),
+                mul(22, x),
+                mul(120, px),
+                mul(120, x),
+            ]
+        })
+        .collect();
+    let mut counts = [0; 4];
+    for (i, &[xx, c, ..]) in columns.iter().enumerate() {
+        for (j, &[_, _, px, x, h, g, r, s]) in columns.iter().enumerate() {
+            let same = h == g && add(px, add(c, r)) == add(x, s);
+            let direct = xx == zero && px == x;
+            let mixed = add(xx, h) == g && add(c, r) == s;
+            assert_eq!(same, expected(i, j));
+            if !same && counts[0] == i * points.len() + j {
+                println!("separated {:?} {:?}", points[i], points[j]);
+            }
+            for (n, ok) in counts
+                .iter_mut()
+                .zip([same, direct, mixed, direct && mixed])
+            {
+                *n += usize::from(ok);
+            }
+        }
+    }
+    counts
+}
+
+#[test]
+fn cm19_distinct_minimizers() {
+    use super::elliptic_a::{add, valid, EK};
+    use super::field49_a::{BASE, K};
+    BASE.validate();
+    let mut points = vec![None];
+    let elements: Vec<_> = (0..49).map(|i| K([i % 7, i / 7])).collect();
+    for &x in &elements {
+        for &y in &elements {
+            if valid(BASE, Some((x, y))) {
+                points.push(Some((x, y)));
+            }
+        }
+    }
+    assert_eq!(points.len(), 55);
+    let pi = |p: EK| p.map(|(x, y)| (BASE.conjugate(x), BASE.conjugate(y)));
+    let quad = compare_minimizers(
+        &points,
+        None,
+        |p, q| add(BASE, p, q),
+        pi,
+        |i, j| [i, j].into_iter().all(|k| pi(points[k]) == points[k]),
+    );
+    assert_eq!(quad, [121, 11, 11, 11]);
+
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let (table, t) = primary_table(f);
+    let panel: Vec<_> = table[..121].iter().map(|&p| f.add(p, t)).collect();
+    let ext = compare_minimizers(
+        &panel,
+        None,
+        |p, q| f.add(p, q),
+        |p| f.pi(p),
+        |i, _| i % 11 == 0,
+    );
+    assert_eq!(ext, [1331, 11, 11, 11]);
+
+    // No rational root, so Frobenius cycles the three nonidentity
+    // two-torsion points. Their sum is zero, represented by XOR.
+    assert!((0..7).all(|x| (x * x * x + 2 * x + 6) % 7 != 0));
+    let two = compare_minimizers(
+        &[0u8, 1, 2, 3],
+        0,
+        |x, y| x ^ y,
+        |x| [0, 2, 3, 1][x as usize],
+        |i, j| i == 0 && j == 0,
+    );
+    assert_eq!(two, [1, 4, 4, 1]);
+    println!(
+        "{}",
+        json!({"quadratic":quad,"translated_primary":ext,"two_torsion":two})
+    );
+}
