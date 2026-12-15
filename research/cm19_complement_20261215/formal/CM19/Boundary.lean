@@ -695,4 +695,33 @@ theorem doubledWeight (x y b:Nat) (p:x≤b) (q:y≤b) :
 #print axioms sameAdmission
 #print axioms carryCap
 #print axioms doubledWeight
+
+theorem shiftReassociate (a b c u v:R) :
+    u*(a+b)+v*c=(v*c+u*a)+u*b := by grind
+
+theorem signedSwap (a u v:R) (h:u*v=1) :
+    u*(a+v*a)=a+u*a ∧ (-u)*(a-v*a)=a-u*a := by grind
+
+theorem sevenPolynomial (p:R) :
+    let x := 1+p^3
+    let y := x-p^2*x
+    let z := y+x
+    let u := z-p
+    let v := u-p^2*z
+    let w := v-p*u
+    (-(w-p^2*v))= -2+3*p+4*p^2-4*p^3-2*p^4+5*p^5-4*p^7+p^9 := by
+  grind
+
+#print axioms shiftReassociate
+#print axioms signedSwap
+#print axioms sevenPolynomial
+
+theorem sevenReduction (p:R) (h:p^2+3*p+7=0) :
+    -2+3*p+4*p^2-4*p^3-2*p^4+5*p^5-4*p^7+p^9=9070+776*p := by
+  have z:(p^2+3*p+7)*(p^7-3*p^6-2*p^5+27*p^4-62*p^3-5*p^2+445*p-1296)=0 := by
+    rw [h]
+    grind
+  grind
+
+#print axioms sevenReduction
 end CM19

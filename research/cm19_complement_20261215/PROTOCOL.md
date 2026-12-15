@@ -425,3 +425,7 @@ Use the normalized full-depth five-step space of CP in a fixed arithmetic progre
 ## CS. Literal seven-addition replay
 
 Use CR's selected word exactly. Check its unreduced order element, the output of every step on actual points by an independent oracle, membership and the final primary coefficient. On the AE fresh panel compare direct word and trace-first word against the earlier direct quotient and trace-first quotient with identical setup, rejection, coordinate check and fixture. Keep Frobenius by seventh powers and charge signs. Do not reuse shifts between the trace and word for this first comparison. Report accepted and rejected field counters separately, repeat for determinism, and account for oracle costs separately. Same limits as AC. [pcc:unverified]
+
+## CT. Minimize the Frobenius work for the fixed word
+
+Retain CR’s seven-step dependency graph. Allow independent cyclic rotations of intermediate points, sign changes and caching of all positive Frobenius iterates. One paid shift maps an available point to its next iterate. All shifts must use forward powers modulo eleven. Determine the minimum number of shifts for an unrestricted final lift, for exact 2U on H, and for the same two objectives when P and πP are already available. Require a certificate of minimality by exact dynamic programming or bounded enumeration and validate every schedule by coefficient expansion. Record the difference between freely rotating the final lift on D and restoring it on H. No arithmetic cost inference until matched replay. Same limits as AC. [pcc:unverified]

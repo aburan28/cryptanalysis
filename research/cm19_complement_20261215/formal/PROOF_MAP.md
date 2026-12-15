@@ -176,3 +176,5 @@ CH–CJ use mixedSplitRows, signedAddition and sharedFive for the split inverse,
 CK–CM use signedCache for operand orientation, independentCoordinates for the adjugate identity and missingCost for the pruning inequality. Audit 49 passed 205 declarations. Measured point costs, completeness of the graph search and the model restriction remain separate. [pcc:unverified]
 
 CN–CP use rotateProjection and sameAdmission for the lift orbit, carryCap for the coefficient bound at a positive extremum after possible sign reversal and doubledWeight for one depth step. Audit 50 passed 209 declarations. Order reduction, carry enumeration and addition graph coverage remain separate. [pcc:unverified]
+
+CQ–CS use shiftReassociate and signedSwap for the search normalization, sevenPolynomial for the word and sevenReduction for the exact order identity. Audit 51 passed 213 declarations. The first local expression needed parentheses around the leading negation after a let binding. Its parser output is retained. Finite search coverage, correspondence with endomorphisms and point costs remain separate. [pcc:unverified]

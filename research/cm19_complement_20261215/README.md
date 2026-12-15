@@ -972,3 +972,18 @@ The [deterministic sample](cr/tests.stdout) at 0ab47f6407 compares 363,000,000 s
     X₇ = X₆ − π²X₅.
 
 Return −X₇. The expansion (−2,3,4,−4,−2,5,0,−4,0,1,0) agrees with 2U on H by exact division. This proves the seven-addition upper bound without relying on sampling coverage. CQ gives the matching lower bound. All other lifts can be obtained by a final shift. The word uses eleven applications of π and six signs if evaluated literally. Neither count is proved minimal. The expanded weight is 25, so minimum addition count does not require minimum signed weight. [pcc:unverified]
+
+## CS. A faster projection on the AE panel
+
+The seven-addition identity holds already in O. Subtract 9070+776X from the displayed CR polynomial. The result is (X²+3X+7) times the polynomial with ascending coefficients (−1296,445,−5,−62,27,−2,−3,1). Lean checks both the expansion and this reduction. Thus the word computes the same geometric endomorphism, independently of any finite-group identification. [pcc:unverified]
+
+[Coordinate replay](cs/tests.stdout) at 15fe36f10 used the same 33 accepted and 330 rejected inputs as AE. All 2,541 prefixes were checked by applying the integer coefficients of 1 and π directly to each point. The oracle used 12,678 setup and 3,561,951 checking multiplications, outside the compared arms. All four online counters reproduced on repeat. The table counts extension-field multiplications. Each total includes the same 51 setup and 33,867 fixture multiplications. [pcc:unverified]
+
+| Evaluation | Accepted | Rejected | Total |
+|---|---:|---:|---:|
+| Direct quotient | 41,520 | 398,970 | 474,408 |
+| Trace then quotient | 54,357 | 153,450 | 241,725 |
+| Direct seven additions | 19,623 | 198,000 | 251,541 |
+| Trace then seven additions | 33,021 | 153,450 | 220,389 |
+
+The direct word is cheapest on accepted points. With this rejection-heavy fixture, the trace-first word saves 21,336 multiplications over trace then quotient. Neither timing nor a scalar recovery advantage is implied. The Frobenius calls still use seventh powers and coordinate verification. [pcc:unverified]
