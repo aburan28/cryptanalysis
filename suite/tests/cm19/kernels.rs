@@ -3904,3 +3904,113 @@ fn cm19_admission_catalog() {
         serde_json::json!({"catalog":catalog.len(),"groups":hist.into_iter().collect::<Vec<_>>(),"projection":labels})
     );
 }
+
+type FourTail = [(usize, usize, usize, i64); 4];
+struct TailSearch {
+    orbit: Vec<i32>,
+    powers: [i64; 11],
+    stack: [ReducedMap; 7],
+    labels: [i32; 7],
+    steps: FourTail,
+    counts: [u64; 4],
+    hits: u64,
+    first: Option<(FourTail, i64)>,
+}
+impl TailSearch {
+    fn finish(&mut self) {
+        let [a, b] = self.stack[6];
+        let label = self.labels[6];
+        for j in 0..=6 {
+            if label.abs() != self.labels[j].abs() {
+                continue;
+            }
+            let [x, y] = self.stack[j];
+            for s in [1, -1] {
+                let sign: i64 = match (b + s * y).rem_euclid(11) {
+                    1 => 1,
+                    10 => -1,
+                    _ => continue,
+                };
+                for k in 0..if j == 6 { 6 } else { 11 } {
+                    if (a + s * x * self.powers[k]) % K_ORDER != 0 {
+                        continue;
+                    }
+                    self.steps[3] = (6, j, k, s);
+                    let mut replay = [[0; 2]; 8];
+                    replay[..4].copy_from_slice(&self.stack[..4]);
+                    for (i, (l, r, t, u)) in self.steps.into_iter().enumerate() {
+                        replay[i + 4] = apply_stable(replay[l], replay[r], t, u, &self.powers);
+                    }
+                    assert_eq!(replay[7], [0, sign.rem_euclid(11i64)]);
+                    self.hits += 1;
+                    self.first.get_or_insert((self.steps, sign));
+                }
+            }
+        }
+    }
+    fn visit(&mut self, i: usize) {
+        self.counts[i - 3] += 1;
+        if i == 6 {
+            self.finish();
+            return;
+        }
+        for l in (if i == 5 { 5 } else { 0 })..=i {
+            let [a, b] = self.stack[l];
+            for j in 0..=l {
+                let [x, y] = self.stack[j];
+                for k in 0..if l == j { 6 } else { 11 } {
+                    let p = x * self.powers[k] % K_ORDER;
+                    for s in [1, -1] {
+                        if l == j && k == 0 && s < 0 {
+                            continue;
+                        }
+                        let z = (a + s * p).rem_euclid(K_ORDER);
+                        self.stack[i + 1] = [z, (b + s * y).rem_euclid(11)];
+                        self.labels[i + 1] = self.orbit[z as usize];
+                        self.steps[i - 3] = (l, j, k, s);
+                        self.visit(i + 1);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn cm19_tail_four() {
+    let powers = shift_scalars();
+    let mut search = TailSearch {
+        orbit: signed_orbits(powers[1]),
+        powers,
+        stack: [[0; 2]; 7],
+        labels: [0; 7],
+        steps: [(0, 0, 0, 0); 4],
+        counts: [0; 4],
+        hits: 0,
+        first: None,
+    };
+    let mut sets = 0;
+    for (key, word) in trace_catalog() {
+        search.stack[..4].copy_from_slice(&key);
+        for (i, m) in key.iter().enumerate() {
+            search.labels[i] = search.orbit[m[0] as usize];
+        }
+        search.visit(3);
+        if let Some((tail, sign)) = search.first.take() {
+            sets += 1;
+            println!(
+                "{}",
+                serde_json::json!({"key":key,"word":word,"tail":tail,"sign":sign})
+            );
+        }
+    }
+    let mut expected = 140;
+    for (count, mul) in search.counts.into_iter().zip([1, 176, 275, 121]) {
+        expected *= mul;
+        assert_eq!(count, expected);
+    }
+    println!(
+        "{}",
+        serde_json::json!({"counts":search.counts,"hits":search.hits,"sets":sets})
+    );
+}
