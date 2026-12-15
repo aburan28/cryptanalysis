@@ -2900,11 +2900,11 @@ fn cm19_residual_kernels() {
             let mut kernels = BTreeSet::new();
             for &x in &shifts {
                 for &y in &shifts {
-                    // Lower shear followed on the right by an upper shear.
-                    let aa = add(a, mul(b, x));
-                    let cc = add(c, mul(d, x));
-                    let bb = add(b, mul(aa, y));
-                    let dd = add(d, mul(cc, y));
+                    // Right multiplication by upper then lower reaches both charts.
+                    let bb = add(b, mul(a, x));
+                    let dd = add(d, mul(c, x));
+                    let aa = add(a, mul(bb, y));
+                    let cc = add(c, mul(dd, y));
                     assert_eq!(add(mul(aa, dd), mul([-1, 0], mul(bb, cc))), alpha);
                     assert_eq!([aa, bb, cc, dd].map(rational), [r, 0, 0, k]);
                     let mut line = BTreeSet::new();
