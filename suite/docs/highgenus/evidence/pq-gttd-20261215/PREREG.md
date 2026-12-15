@@ -1,0 +1,187 @@
+# Pre-registration: reduced-base double-large-prime (Diem / GTTD) on the plane-quartic line path (study `pq-gttd-20261215`)
+
+Frozen 2026-12-15, **before any implementation, pilot or measured run**. Successor (b) to the `../pq-diem-20261208/` NULL study and the
+`../pq-fold-20261209/` fold ablation; lever 5 of 8 of the owner's parallel "All in parallel" programme. The orchestrator authorised
+**pre-registration only**: no engine code, no pilot, no measured cell and no benchmark record are created by this document, and none may be started
+from a sibling session's message. Pre-registration before implementation is the required order here.
+
+Everything below is `[pcc:unverified]`; none of it is a result. Nothing here may be edited after the first run; a change needs a dated amendment
+stating what it replaces and why, made before the outcome it affects.
+
+## The baseline of record, and whether the lever is already on (checked from data, not from the flag name)
+
+In the fold study the thing being varied turned out to be **already the shipped default**, found only after measuring. `[pcc:unverified]`
+That made it an ablation rather than a win over the baseline of record. So the check is made **here, first, from committed data**:
+
+- **The reduced-base double-large-prime regime is ABSENT on this path today.** In the null study's measured raw (`../pq-diem-20261208/raw/
+  measured-raw.tar.gz`, 18 `lp`-arm cells with `--large-primes 2`): every cell reports `large_primes.accepted_by_count = [N, 0, 0]` and
+  `large_primes.columns = 0` — no relation ever carries a large prime and no large-prime column is ever formed. Every cell also reports
+  `factor_base.limit = 0` and `factor_base.size == factor_base.size_before_limit` — the base is never reduced. The `lp` arm's counted `total` is
+  **identical to the `base` arm in 18 of 18 cells**. `[pcc:unverified]`
+- **Mechanism:** a line `y - L(x)` meets the quartic in four points, and a relation requires *all four* to lie in the factor base; `--fb-cap` below the
+  degree-1 place count is refused for exactly that reason. So with the full base there is no place that can be "large", and `--large-primes` is inert.
+- **Therefore:** the **baseline of record is the current shipped full-base line index calculus** (`ca-ic hec run --model plane-quartic`, no new flag),
+  and the reduced-base double-large-prime path is a **new capability** that does not exist yet. Unlike the fold, a measured win here would be a genuine
+  **improvement over the baseline of record**, not an ablation of an existing default. This is stated now so the framing cannot be chosen after the
+  outcome. `[pcc:unverified]`
+
+## What would be built (specified, NOT implemented by this document)
+
+Rust in `suite/src/highgenus/`, behind a **default-off** flag, with unit tests and the clippy gate, per the repository's "Rust first" rule:
+
+- **Flag:** `--reduced-base <alpha>` (a fraction in `(0, 1]`), default **unset = today's full base**. With the flag unset the code path must be
+  **byte-identical in behaviour** to the current engine; that is the fallback, and it is the thing the identity gate G0 below checks.
+- **Semantics when set:** keep only `alpha * #(degree-1 places)` of the rational points as the factor base (a deterministic, seed-independent rule:
+  the first `alpha` fraction under the engine's existing stable place ordering, so the reduced base is reproducible from `--field`, `--seed` and
+  `alpha` alone). A line whose four intersection points are **not all** in the reduced base is no longer discarded outright: up to
+  `--large-primes k` of the out-of-base *rational* intersection points are admitted as large primes, giving a partial relation.
+- **Combination:** partial relations are combined through the existing large-prime graph machinery (`large_primes.columns`, singleton filtering, the
+  elimination that already exists for the hyperelliptic path) into full relations over the reduced base.
+- **Requires** `--large-primes >= 1`; `--reduced-base` with `--large-primes 0` is refused with that reason.
+- **Not built here.** This section fixes the design so the measurement cannot be redefined around whatever gets implemented.
+
+## What is being measured, and why
+
+The null study measured the full-base quartic line index calculus at `Theta~(q^2)` (linear algebra over `~q` columns), against a matched rho at
+`Theta~(q^{3/2})`, and found the index calculus **above** rho at every size with the gap widening. The Diem / Gaudry-Theriault-Thome-Diem
+double-large-prime variant replaces the full base with a reduced one plus large primes and is expected to reach `Theta~(q^{4/3})` for genus 3. That is
+the only route identified in this lever's programme that could narrow the asymptotic gap to rho. This study freezes the measurement of that route
+against the **full-base baseline of record**, through the same counted units as both predecessor studies.
+
+Scope, stated before the data: random smooth plane quartics over `F_p` (`--source random`), `--order-from auto`, one planted target per instance,
+recovered and checked by a real scalar multiplication in `Pic^0`. Toy / synthetic public benchmark instances only.
+
+## Prior art and its status
+
+Diem's plane-curve index calculus and the Gaudry-Theriault-Thome-Diem double-large-prime variant are published; the reduced-base-plus-large-prime
+construction is theirs, not new here. The `research-kb` MCP server is unreachable from this session and `ecdb` rejected its auth header, so **no
+novelty claim is made**: the contribution under test is an implementation of a published method on this engine and its measured comparison against
+this path's own baseline. `[pcc:unverified]`
+
+## Ladder, arms and seeds
+
+**Ladder (same as the null study, so the two compare directly):** `P in {2003, 8009, 20011, 40009}`. The null study's top rung 80021 is excluded: it
+is already known to refuse (auto-order does not plant at a ~49-bit group, `LATTICE_FB_CAP = 2000` < places) for all six of its seeds.
+
+`ca-ic hec <arm> --model plane-quartic --field P --seed SEED --order-from auto --force --fb-cap 500000 --max-seconds 3600 --json`,
+`RAYON_NUM_THREADS=1`, one instance per `(P, SEED)` shared by every arm of the cell.
+
+| arm | flags | role |
+|---|---|---|
+| **base** | (none added) | full-base line IC -- **the baseline of record** |
+| **dlp** | `--reduced-base ALPHA --large-primes 2` | reduced base + double large primes -- the treatment |
+| **dlp1** | `--reduced-base ALPHA --large-primes 1` | single large prime, to separate "reduced base" from "two large primes" |
+| **rhop** | `rho --rho-predict-only` | matched rho cost model |
+| **rho** | `rho` | matched rho, measured walk, where it finishes in the cell timeout |
+
+`ALPHA` is **frozen at 0.5** for the measured grid. It is a design constant of the method, not a tuned parameter: it is fixed here, before any run,
+and is **not** selected from pilot output. If the pilot shows the relation search cannot close at `alpha = 0.5` at some size, that size is reported as
+**not measured** at that alpha; `alpha` is not re-chosen to rescue it, because choosing `alpha` on outcomes would make the comparison a tuned one.
+A separate pre-registration may later sweep `alpha`.
+
+Arm order inside a cell is the stable hash order of `sha256("pq-gttd-20261215/order/v1|<master>|<P>|<seed>|<arm>")`. Single thread throughout; per-cell
+timeout 1800 s; a run over it is **not measured**.
+
+**Seed manifest** (`docs/experiment-seeds.md` scheme, which reproduces the null study's published seeds). Study `pq-gttd-20261215`; master
+`0x5968a5a9d200330e` = first 8 bytes of `sha256("pq-gttd-20261215/master/v1")`; child seeds `sha256("<study>/seed/v1|<master>|<role>|<i>")[:4]` as a
+big-endian u32:
+
+| role | i=1 | i=2 | i=3 |
+|---|---|---|---|
+| measured | 1659921965 | 3112559730 | 4244745805 |
+| measured (replacement) | 2319357538 | 747315836 | 3860550977 |
+| pilot | 2170582160 | 3749259195 | 3021323583 |
+
+Replay (pass 2): every cell of measured seed 1 again, as the A/A timing control. **No-instance / no-recovery rule:** if every arm of a `(P, seed)` cell
+reports no instance and no recovery that passes the run gate, that cell is replaced, at that P only and in pass 1 only, by the next unused replacement seed.
+
+## Gates
+
+1. **Run gate.** Reported only if `index_calculus.verified == true` and `matches_planted` (for `base`/`dlp`/`dlp1`), or `expected_group_ops > 0` with
+   `c_j.add_mul > 0` (`rhop`), or `rho.verified == true` (`rho`). `relations.walk_threads == 1`. Over the cell timeout = **not measured**.
+2. **G0, the fallback gate (new code must not disturb the baseline).** With `--reduced-base` **unset**, the `base` arm must reproduce the null study's
+   committed results **exactly** on a shared `(P, seed)`: same `index_calculus.recovered`, `group.n`, `factor_base.size`,
+   `relations.lines.smooth` and `linear_algebra.stats.{columns_in, rows_in}`. A difference means the new code changed the default path and the study
+   stops until that is fixed. `[pcc:unverified]`
+3. **E0, the identity gate (per cell, across `base`, `dlp`, `dlp1`).** `index_calculus.recovered` and `group.n` are equal across the arms that solve.
+   These two fields only: the reduced base is **designed** to change `factor_base.size`, `relations.*`, `linear_algebra.stats.*` and the `field_ops`,
+   so those are excluded from E0 exactly as `columns_in` was excluded in the fold study. A cell failing E0 is **FAILED**, named with the differing
+   fields, and contributes to no verdict. `[pcc:unverified]`
+
+## Metrics
+
+As in both predecessor studies. **total** = `linear_algebra.stats.mulmods` + `field_ops.index_calculus.mul`; **S_w** = `total + w *
+field_ops.index_calculus.inv`, `w in {8, 32}`; **end-to-end seconds** = `seconds_total`; **wall** = `factor_base + relations + linear_algebra` seconds;
+**outside** = end-to-end - wall; **counted group operations** = `index_calculus.group_ops`; **realized nb** = `group.n`.bit_length().
+
+New to this study, reported per cell and arm: `factor_base.{size, size_before_limit, limit}` (to show the base really was reduced),
+`large_primes.{columns, accepted_by_count, max_per_relation}` (to show large primes really were formed and combined), the count of partial relations
+discarded as singletons, and `linear_algebra.stats.{columns_in, rows_in}`.
+
+**Counted units are primary; wall is secondary.** Sibling lever sessions share this container's CPU, so `host.log` records the per-cell loadavg, and
+**no wall-clock claim is made without first clearing the A/A replay noise floor** measured in the same grid. The fold study's A/A floor was +/-20 %.
+
+## The matched-rho denominator (applying this lever's own earlier finding in advance)
+
+The fold study found, only after measuring, that the matched-rho model on this engine's line path does **not** apply the negation-map class walk. That
+check is therefore specified in advance here:
+
+- The denominator is read from `rho.prediction.class_size` and cross-checked as `expected_group_ops / sqrt(pi*N/2)`: **1.0 = no class walk**,
+  **0.70711 = negation map**. `rho.prediction.automorphism` is **not** the deciding field -- it reads `"none"` on both the superelliptic line path
+  (`class_size` 1.0) and the hyperelliptic `F_{p^2}` path (`class_size` 2.0).
+- **Expected on this path: `class_size = 1.0`, no class walk**, as measured in the fold study. If that is what the runs report, the matched rho is the
+  plain `sqrt(pi*N/2)` model and **every distance-to-rho figure is ~`sqrt(2)` = 1.41x more favourable to the index calculus than a negation-map rho
+  would be**; this is stated in the report whatever the outcome, not discovered afterwards.
+- **Distance to rho is reported per cell against its realized nb, never as a trend across cells**, because the fold study found the realized nb varies
+  non-monotonically and the within-cell per-seed spread exceeds the between-cell spread. No "beats rho" claim is made from any individual cell.
+  `[pcc:unverified]`
+
+## Decision rules (medians over the three measured seeds, per size)
+
+An arm **improves on** another at size P iff its `total` **and** its end-to-end seconds are both lower in the median **and** in at least 2 of 3 seeds. `[pcc:unverified]`
+A verdict is **robust** only if it also holds for `S_8` and `S_32`. A relabelling or accounting change is not an improvement.
+
+- **H1, the headline: does `dlp` improve on `base`?** Per size, with robustness. Because `base` is the **baseline of record**, a `dlp` win that holds
+  with E0 and G0 passing and is robust is reported as a **measured improvement over the path's own index-calculus baseline** -- the owner's success
+  criterion. A loss or a wash is reported exactly as measured. `[pcc:unverified]`
+- **H2, which half does the work.** `dlp1` vs `dlp` vs `base`, to separate the reduced base from the second large prime.
+- **H3, distance to rho.** Per cell against nb, for `base` and `dlp`, with the `class_size` disclosure above. Reported, never a gate.
+- **H4, scaling.** OLS slope of `log(total)` on `log(q)` for `base` and `dlp` over the ladder, with a seed bootstrap 95 % interval (B = 2000, seeded
+  from the master). "Grows more slowly" is stated only if one interval's upper end is below the other's lower end, and **only over the measured range**
+  -- the predicted `q^{4/3}` vs `q^2` separation is asymptotic and the ladder is small, so no extrapolation is made.
+- **H5, where the cost is.** Per size and arm: factor-base / relations / linear-algebra seconds and counts, the large-prime block, the LA and
+  relation-collection **shares of `total`**, wall, outside, end-to-end seconds and `total`.
+
+## Predictions written before the data (reported; none is a decision rule)
+
+- **P1.** G0 holds: with the flag unset, `base` reproduces the null study's committed figures exactly on a shared `(P, seed)`.
+- **P2.** E0 holds: `base`, `dlp` and `dlp1` recover the same logarithm and the same `group.n` at every cell.
+- **P3.** `dlp` genuinely reduces the matrix: `factor_base.size` is about `alpha` times the `base` value, `large_primes.columns > 0`, and
+  `accepted_by_count` has non-zero entries beyond index 0 -- i.e. the regime the null study could not reach is actually entered.
+- **P4.** `dlp` has **more** relation-collection work and **fewer** linear-algebra columns than `base`; the two effects trade off.
+- **P5.** On a ladder this small (`nb ~16-30`, `q <= 40009`) the asymptotic `q^{4/3}` advantage **may not yet appear**: the honest prediction is that
+  `dlp` is **not** better than `base` in `total` at every measured size, and may be worse at the smallest. A null is a real outcome here.
+- **P6.** Both `base` and `dlp` remain **above** matched rho at every measured size.
+
+## Stop / kill conditions
+
+- **G0 fails** -> stop; the new code disturbed the default path.
+- **E0 fails** -> that cell is FAILED and contributes to nothing; systematic E0 failure means the reduced-base relations are not sound and the study
+  stops and reports that.
+- **The large-prime graph cannot close** (too few full relations after singleton filtering within the trial budget) at a size -> that size is reported
+  **not measured at `alpha = 0.5`**, and `alpha` is **not** re-tuned to rescue it.
+- A null or a loss is reported faithfully; the owner's criterion counts a verified measured improvement as success, and this design is willing to
+  return "no improvement". `[pcc:unverified]`
+
+## Execution rules (for when implementation is authorised)
+
+Implementation first, with unit tests and clippy, behind the default-off flag; then one executable for the whole study, `binary_blake3` in the bench
+record; serial runs; `host.log` per cell; resume checkpoint and a benchmark record **before the first pilot run**; raw archived in the record and the
+PR; pilot and measured stage separate invocations of the same runner; an independent fact-check recomputing every table from raw before the final
+report. The push block applies as for the predecessor studies: no `BENCHREC_SKIP` and no workaround without the owner's authorisation.
+
+## Not in scope
+
+Sweeping `alpha`; large primes of degree > 1; the superelliptic / Picard families (the fold study's path); hyperelliptic `--decomp-fold` and
+`--rho-automorphism`; a negation-map or automorphism-aware matched rho (recorded as a known weakness of the denominator, not fixed here); the
+supersingular source; any claim about the algorithm's exponent beyond the reported OLS slopes over the measured range. `[pcc:unverified]`
