@@ -441,3 +441,7 @@ Can a single equality between two computed points test D with fewer than four gr
 ## CW. Minimum forward shifts for a minimal equality test
 
 Enumerate normalized five-step differences with the last two steps consuming the immediately previous result, by the same reassociation as CQ. Reconstruct cyclic coefficients of every successful kernel test. For a schedule with t forward Frobenius applications any retained term has an exponent between zero and t before cyclic reduction. Use the shortest cyclic interval covering the support, invariant under normalization, as a lower bound on t. If a successful word escapes the ten-shift bound, preserve the word and test whether it can be scheduled with fewer than ten shifts. Verify a concrete equality at the best upper bound. Same limits as AC. [pcc:unverified]
+
+## CX. Share an optimal comparison with the first projection step
+
+Form X₁=P+π³P and V=X₁+πX₁+π²X₁. Test V=−π⁵(V−P), using T₁₁=V+π⁵(V−P). Cache πP, X₁ and π²X₁ for the word. Compare with the four cached or equality arms of CU and the direct quotient on the same AE panel. Charge setup, accepted and rejected costs and all signs. Repeat on the earlier panel including zero shift, and keep its conditioning separate. Check every returned point and compute the acceptance thresholds for each fixture. Distinguish optimal work counts from implementation-dependent field costs. Same limits as AC. [pcc:unverified]

@@ -724,4 +724,25 @@ theorem sevenReduction (p:R) (h:p^2+3*p+7=0) :
   grind
 
 #print axioms sevenReduction
+
+theorem sharedTwelve (x:R) (h:x^11=1) :
+    (1+x^6)*(1+x+x^2)*(1+x^3)=
+    1+(1+x+x^2+x^3+x^4+x^5+x^6+x^7+x^8+x^9+x^10) := by grind
+
+theorem traceDifference (x y:R) :
+    (x+y=0) ↔ (y= -x) := by
+  constructor <;> intro h <;> grind
+
+attribute [local instance] Semiring.natCast
+theorem shiftedPrimary (s:R) (h:s^2=0) (n:Nat) :
+    (1+s)^n=1+(n:R)*s := by
+  induction n with
+  | zero => grind
+  | succ n ih =>
+    rw [Lean.Grind.Semiring.pow_succ, ih]
+    grind
+
+#print axioms sharedTwelve
+#print axioms traceDifference
+#print axioms shiftedPrimary
 end CM19
