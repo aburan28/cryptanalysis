@@ -4865,3 +4865,95 @@ fn cm19_trace_six_classes() {
         serde_json::json!({"prefixes":search.counts,"counts":counts})
     );
 }
+
+fn primary_product([a, b, c, d]: [i64; 4], [e, f, g, h]: [i64; 4]) -> [i64; 4] {
+    [a * e + b * g, a * f + b * h, c * e + d * g, c * f + d * h].map(|x| x.rem_euclid(121))
+}
+fn transfer_matrix(k: i64) -> [i64; 4] {
+    [56, 0, 56, 11 * k]
+}
+fn linked_transfers(k: i64, l: i64, m: [i64; 4]) -> [i64; 4] {
+    primary_product(transfer_matrix(l), primary_product(m, transfer_matrix(k)))
+}
+#[test]
+fn cm19_two_transfers() {
+    let mut classes = [0u64; 2];
+    let mut products = std::collections::BTreeSet::new();
+    let mut checked = 0u64;
+    for code in 0..14641i64 {
+        let [a, b, c, d] = std::array::from_fn(|i| code / 11i64.pow(i as u32) % 11);
+        if (a * d - b * c) % 11 == 0 {
+            continue;
+        }
+        let rational = (a + b) % 11 == 0;
+        classes[usize::from(rational)] += 1;
+        for w in 0..11 {
+            let s = a + 11 * w + b;
+            let t = c + d;
+            for k in 1..11 {
+                for l in 1..11 {
+                    let m = linked_transfers(k, l, [a + 11 * w, b, c, d]);
+                    let [p, q, r, u] = m;
+                    assert_eq!(
+                        m,
+                        [
+                            56 * 56 * s,
+                            11 * k * b,
+                            56 * 56 * s + 11 * l * t,
+                            11 * k * b
+                        ]
+                        .map(|x| x % 121)
+                    );
+                    if rational {
+                        assert!(m.iter().all(|x| x % 11 == 0));
+                        assert_ne!(((p / 11) * (u / 11) - (q / 11) * (r / 11)) % 11, 0);
+                    } else {
+                        assert_ne!(p % 11, 0);
+                        assert_eq!((p * u - q * r) % 121, 0);
+                    }
+                    products.insert(m);
+                    checked += 1;
+                }
+            }
+        }
+    }
+    assert_eq!(classes, [12100, 1100]);
+    let mut inputs = 0u64;
+    for k in 1..11 {
+        for l in 1..11 {
+            for swap in [false, true] {
+                let bridge = if swap { [-1, 1, 1, 0] } else { [1, 0, 0, 1] };
+                let [a, b, c, d] = linked_transfers(k, l, bridge);
+                let mut image = std::collections::BTreeSet::new();
+                let mut kernel = 0;
+                for x in 0..121 {
+                    for y in 0..121 {
+                        let out = [(a * x + b * y) % 121, (c * x + d * y) % 121];
+                        let expected = if swap {
+                            [11 * k * y, 11 * k * y + 11 * l * x]
+                        } else {
+                            [56 * 56 * x, (56 * 56 + 11 * l) * x]
+                        };
+                        assert_eq!(out, expected.map(|v| v % 121));
+                        assert_eq!(
+                            out == [0, 0],
+                            if swap {
+                                x % 11 == 0 && y % 11 == 0
+                            } else {
+                                x == 0
+                            }
+                        );
+                        kernel += usize::from(out == [0, 0]);
+                        image.insert(out);
+                        inputs += 1;
+                    }
+                }
+                assert_eq!((image.len(), kernel), (121, 121));
+            }
+        }
+    }
+    println!(
+        "{}",
+        serde_json::json!({"classes":classes,"checked":checked,"distinct":products.len(),"inputs":inputs})
+    );
+}
