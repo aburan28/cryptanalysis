@@ -185,4 +185,21 @@ theorem degreeNormalizeTwo (a b:Int) (h:(a+b)%11=2) : 4 ≤ cmDegree a b := by
 
 #print axioms degreeSquare
 #print axioms degreeNormalizeTwo
+
+theorem productLiftDet (r s t:R) :
+    r*(s*(2-r*s)*t)-(r*s-1)*((1-r*s)*t)=t := by grind
+
+theorem productLiftResidue (r s t:R) (inv:r*s=1) (res:t=r*r) :
+    r*s-1=0 ∧ (1-r*s)*t=0 ∧ s*(2-r*s)*t=r := by grind
+
+theorem productLiftAction (r s t p q:R) (inv:r*s=1) (res:t=r*r) :
+    r*(s*p)+(r*s-1)*(s*q)=p ∧
+    (1-r*s)*t*(s*p)+s*(2-r*s)*t*(s*q)=q := by
+  obtain ⟨h1,h2,h3⟩ := productLiftResidue r s t inv res
+  rw [h1,h2,h3]
+  grind
+
+#print axioms productLiftDet
+#print axioms productLiftResidue
+#print axioms productLiftAction
 end CM19

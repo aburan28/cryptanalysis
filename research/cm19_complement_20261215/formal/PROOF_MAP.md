@@ -118,3 +118,7 @@ Trace.lean proves sumExpansion, quotientFactor, quotientResidue and quotientLift
 ## AG
 
 Trace.lean proves the completed square identity and the lower bound four over all integer pairs with residue two. The isogeny factorization, maximal order and degree interpretation are written steps. Other residues use a bounded enumeration justified by the square identity. [pcc:unverified]
+
+## AH
+
+Trace.lean proves the exact determinant, reduction to a scalar matrix and normalized action on both inputs. Passing to the residue ring, factoring isogenies, identifying their degrees and the lower bound use the written proof. [pcc:unverified]

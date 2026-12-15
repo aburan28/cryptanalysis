@@ -15,8 +15,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. All 26 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-ag/tests.stdout) |
-| Core Lean | 93 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. All 27 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-ah/tests.stdout) |
+| Core Lean | 96 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -387,3 +387,17 @@ Consider curve endomorphisms over F7 sending the largest stable domain into R an
 The curve is ordinary since its trace −3 is prime to seven. The order Z[π] has fundamental discriminant −19, so it is already the maximal endomorphism order. Thus the required factor is a+bπ with a+b congruent modulo eleven to r=(u·6ᵛ)⁻¹. Conversely every such factor works. Its degree is N=a²−3ab+7b². A centered integer representative of r gives N≤25. Since 4N=(2a−3b)²+19b², any minimizer has |b|≤2 and |a|≤8. [pcc:unverified]
 
 The [AG enumeration](ag/tests.stdout) and a wider multiplication-matrix check agree. The minimum m(r) for r=±1,±2,±3,±4,±5 respectively is 1,4,5,7,11. Therefore the exact minimum degree is B·m(r). At e=11 the minimum is 65,365,172 and 2U attains it. The two nonzero lower-degree factors ±1 both failed to fix all ten nonidentity rational inputs after U. Degree alone does not measure evaluation cost. [pcc:unverified]
+
+## Mixing coordinates lowers the degree but the literal evaluation costs more
+
+For F7-defined isogenies on E² that send the square of the largest stable domain into R² and fix R² pointwise, the minimum degree is B²·m(r²). Here m takes the residue modulo eleven. Via the earlier unpolarized isomorphism the result also applies to the corresponding Jacobian and domain, conditional on the mixed pairings. [pcc:unverified]
+
+Apply AG to the restrictions of each output to each axis. All four entries kill K, hence every candidate is M composed with Uₑ on both inputs. Modulo δ the matrix M must reduce to rI, forcing det M to have residue r². Its degree is the norm of its determinant. Indeed on a rational prime-to-seven Tate module the two embeddings of the quadratic field, after extending scalars to a splitting field, give the two conjugate determinants. Their product is the determinant on the full Tate module and equals the isogeny degree. This proves the lower bound. [pcc:unverified]
+
+For attainment choose an integer s inverse to r modulo eleven and a minimum-norm representative t of r². Use the following matrix. [pcc:unverified]
+
+    M = ((r, rs−1), ((1−rs)t, s(2−rs)t)).
+
+The determinant is t because rs(2−rs)+(rs−1)²=1. Both off-diagonal entries vanish modulo δ, and the lower diagonal reduces to sr²=r. Thus the lower bound is sharp. At e=11 use r=2, s=6 and t=3+π. The multiplier is seven instead of sixteen for separate normalization. The corresponding map on rational pairs is exactly the same. [pcc:unverified]
+
+The [AH2 check](ah2/tests.stdout) covered all 121 rational pairs for each of ten residues. Changing the upper right entry by one broke exactly 110 outputs each time. In degree eleven all 484 ordered pairs of admitted AC inputs matched. Preparing the 22 quotient images and checking them took 42,797 extension multiplications in common. The literal mixed postfactor used 1,040,600 more, versus 52,800 more for two doublings. These counts use ordinary binary evaluation for each nonzero matrix coefficient, without common-subexpression optimization. On admitted inputs one can simply use the two doublings because both restrictions agree. This comparison gives no computational advantage. The [first build](ah/compile.stderr) lacked explicit integer types for the enumeration bounds. [pcc:unverified]
