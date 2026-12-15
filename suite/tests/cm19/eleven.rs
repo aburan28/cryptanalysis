@@ -828,11 +828,20 @@ fn ordered(
         }
     };
     let both = |[p, q]: [Point; 2]| project(p).zip(project(q)).map(|(x, y)| [x, y]);
-    let mut pair = if order == Order::After {
+    let pair = if order == Order::After {
         input
     } else {
         both(input)?
     };
+    let pair = raw_history(f, pair, word, fast);
+    if order == Order::After {
+        both(pair)
+    } else {
+        Some(pair)
+    }
+}
+
+fn raw_history(f: Field, mut pair: [Point; 2], word: &str, fast: bool) -> [Point; 2] {
     for bit in word.bytes() {
         let [p, q] = pair;
         let x = if bit == b'0' { q } else { p };
@@ -847,11 +856,7 @@ fn ordered(
             _ => unreachable!(),
         };
     }
-    if order == Order::After {
-        both(pair)
-    } else {
-        Some(pair)
-    }
+    pair
 }
 
 fn order_panel(order: Order) -> Vec<Cost> {
@@ -939,5 +944,67 @@ fn cm19_chain_order() {
                 json!({"index":i,"rejected":j,"early_cheaper":early[k][0]<late[k][0]})
             );
         }
+    }
+}
+
+#[test]
+fn cm19_erased_difference() {
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let x = digits(9);
+    let seed = f.checked(x, f.pow(f.rhs(x), (SIZE + 1) / 4));
+    let s = f.times(16_341_293, seed);
+    let t = f.times(121, seed);
+    let two = f.add(t, t);
+    let st = f.add(s, t);
+    let offsets = [[None, None], [t, two], [st, two], [st, f.add(s, two)]];
+    let coeff = quotient(16_341_293);
+    let gate = |p| short_admit(f, p, 16_341_293, Arm::Quotient, Some(coeff), true);
+    let project = |[p, q]: [Point; 2]| gate(p).zip(gate(q));
+    let neg = |p: Point| p.map(|(x, y)| (x, scale(-1, y)));
+    let points: Vec<_> = super::elliptic_a::points()
+        .into_iter()
+        .map(|p| p.map(|(x, y)| (digits(i64::from(x)), digits(i64::from(y)))))
+        .collect();
+    for (panel, [i, j]) in offsets.into_iter().enumerate() {
+        let (mut raw, mut projected, mut erased, mut rejected) = (0, 0, 0, 0);
+        for &u in &points {
+            for &v in &points {
+                let p = f.add(u, i);
+                let q = f.add(v, j);
+                let a = raw_history(f, [p, q], "01010", false);
+                let b = raw_history(f, [p, q], "10101", false);
+                let diff = [f.add(a[0], neg(b[0])), f.add(a[1], neg(b[1]))];
+                let sum = f.add(p, q);
+                let double = f.add(sum, sum);
+                let predicted = [
+                    f.times(11, f.add(double, f.pi(q))),
+                    f.times(11, neg(f.add(f.add(sum, q), f.pi(p)))),
+                ];
+                assert_eq!(diff, predicted);
+                assert_eq!(a == b, panel == 0);
+                raw += usize::from(a == b);
+                match (project(a), project(b)) {
+                    (Some(left), Some(right)) => {
+                        assert!(panel < 2);
+                        assert_eq!(left, right);
+                        assert_eq!(project(diff), Some((None, None)));
+                        projected += 1;
+                        erased += usize::from(a != b);
+                    }
+                    (None, None) => {
+                        assert!(panel >= 2);
+                        rejected += 1;
+                    }
+                    _ => panic!("asymmetric admission"),
+                }
+            }
+        }
+        assert_eq!(projected + rejected, 121);
+        assert_eq!(erased, if panel == 1 { 121 } else { 0 });
+        println!(
+            "{}",
+            json!({"panel":panel,"raw":raw,"projected":projected,"erased":erased,"rejected":rejected})
+        );
     }
 }
