@@ -730,3 +730,115 @@ fn cm19_shortest_polar() {
         after = b;
     }
 }
+
+type Block = [Order; 4];
+const ONE: Block = [[1, 0], [0, 0], [0, 0], [1, 0]];
+const GRAM: Block = [[3, 0], [2, 1], [-1, -1], [2, 0]];
+const INVERSE: Block = [[2, 0], [-2, -1], [1, 1], [3, 0]];
+fn adjoint(t: Transition) -> Block {
+    let [a, b, c, d] = t.entries;
+    compose_order(
+        if t.src { INVERSE } else { ONE },
+        compose_order([a, c, b, d].map(conj), if t.dst { GRAM } else { ONE }),
+    )
+}
+fn mod_three(x: Order) -> Order {
+    x.map(|v| v.rem_euclid(3))
+}
+fn zero_three(m: Block) -> bool {
+    m.map(mod_three) == [[0, 0]; 4]
+}
+fn image_three([a, b, c, d]: Block, [x, y]: Vector) -> Vector {
+    [add(mul(a, x), mul(b, y)), add(mul(c, x), mul(d, y))].map(mod_three)
+}
+
+#[test]
+fn cm19_cubic_division() {
+    use std::collections::BTreeSet;
+    let cubic = transitions_at(3);
+    assert_eq!(compose_order(GRAM, INVERSE), ONE);
+    let field: Vec<_> = (0..9).map(|n| [n % 3, n / 3]).collect();
+    let vectors: Vec<_> = field
+        .iter()
+        .flat_map(|&x| field.iter().map(move |&y| [x, y]))
+        .collect();
+    for src in [false, true] {
+        let isotropic: BTreeSet<_> = vectors
+            .iter()
+            .filter(|&&v| mod_three(inner(src, v, v)) == [0, 0])
+            .copied()
+            .collect();
+        let mut lines = BTreeSet::new();
+        let mut divisors = Vec::new();
+        for &t in cubic.iter().filter(|t| t.src == src) {
+            let adj = adjoint(t);
+            assert_eq!(compose_order(t.entries, adj), ONE.map(|z| mul(z, [3, 0])));
+            assert_eq!(compose_order(adj, t.entries), ONE.map(|z| mul(z, [3, 0])));
+            let image: BTreeSet<_> = vectors.iter().map(|&v| image_three(adj, v)).collect();
+            let kernel: BTreeSet<_> = vectors
+                .iter()
+                .filter(|&&v| image_three(t.entries, v) == [[0, 0]; 2])
+                .copied()
+                .collect();
+            assert_eq!(image, kernel);
+            assert_eq!(image.len(), 9);
+            assert!(image.is_subset(&isotropic));
+            lines.insert(image);
+            divisors.push(adj);
+        }
+        let covered: BTreeSet<_> = lines.iter().flatten().copied().collect();
+        println!(
+            "{}",
+            serde_json::json!({"mixed":src,"lines":lines.len(),"isotropic":isotropic.len(),"covered":covered.len(),"steps":divisors.len()})
+        );
+        assert_eq!(covered, isotropic);
+        assert_eq!(lines.len(), 4);
+        for dst in [false, true] {
+            let mut count = 0;
+            for &[a, c] in &vectors {
+                for &[b, d] in &vectors {
+                    let entries = [a, b, c, d];
+                    let adj = adjoint(Transition { src, dst, entries });
+                    if zero_three(compose_order(entries, adj))
+                        && zero_three(compose_order(adj, entries))
+                    {
+                        assert!(divisors
+                            .iter()
+                            .any(|&t| zero_three(compose_order(entries, t))));
+                        count += 1;
+                    }
+                }
+            }
+            println!(
+                "{}",
+                serde_json::json!({"src":src,"dst":dst,"eligible":count})
+            );
+        }
+    }
+
+    let n = cubic.len();
+    let mut steps = cubic;
+    steps.extend(transitions_at(11));
+    let mut before = Layer::from([((true, [1, 0, 0, 1]), ([1, 0, 0, 1], vec![]))]);
+    let mut first = [0; 10];
+    for depth in 0..=10 {
+        let mut last = Layer::new();
+        grow(&before, &mut last, &steps, n..steps.len(), true);
+        for k in 1..11i64 {
+            if let Some((_, path)) = last.get(&(true, [2, 0, 2, 22 * k % 121])) {
+                let i = k as usize - 1;
+                if first[i] == 0 {
+                    assert!(depth > 0);
+                    first[i] = depth;
+                    replay_polar(&steps, path, n, k);
+                }
+            }
+        }
+        if depth < 10 {
+            let mut next = Layer::new();
+            grow(&before, &mut next, &steps, 0..n, false);
+            before = next;
+        }
+    }
+    assert_eq!(first, [9, 6, 10, 8, 7, 7, 8, 10, 6, 9]);
+}
