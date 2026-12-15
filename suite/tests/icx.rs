@@ -465,3 +465,11 @@ fn split_graph_fresh_and_verify_cli_expose_frozen_contracts() {
         .status
         .success());
 }
+
+#[test]
+fn cm19_complement_coordinates() {
+    let report = run_json(&["cm19-complement"]);
+    assert_eq!(report["f"], serde_json::json!([1, 3, 1, 1]));
+    assert_eq!(report["fibres"].as_array().unwrap().len(), 11);
+    assert_eq!(report["classes"].as_array().unwrap().len(), 121);
+}

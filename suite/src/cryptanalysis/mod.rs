@@ -104,6 +104,7 @@ pub mod auto_attack;
 pub use crypto_analysis_core::avalanche;
 pub mod b_seed_profile;
 pub mod bielliptic_quartic;
+pub mod cm19;
 pub mod binary_isogeny;
 pub mod binary_semaev;
 pub mod binary_semaev_s4;
