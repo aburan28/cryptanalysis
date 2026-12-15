@@ -494,3 +494,136 @@ fn cm19_separable_polarized() {
     }
     super::eleven::polarized_costs([old, new]);
 }
+
+#[derive(Clone, Copy, Debug)]
+struct Transition {
+    src: bool,
+    dst: bool,
+    entries: [Order; 4],
+}
+
+fn transitions_at(h: i64) -> Vec<Transition> {
+    let mut out = Vec::new();
+    for src in [false, true] {
+        for dst in [false, true] {
+            let (l, r, t) = if src {
+                (3 * h, 2 * h, [2 * h, h])
+            } else {
+                (h, h, [0, 0])
+            };
+            let right = shell(dst, r);
+            for [a, c] in shell(dst, l) {
+                for &[b, d] in &right {
+                    if inner(dst, [a, c], [b, d]) == t {
+                        out.push(Transition {
+                            src,
+                            dst,
+                            entries: [a, b, c, d],
+                        });
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
+fn compose_order([a, b, c, d]: [Order; 4], [e, f, g, h]: [Order; 4]) -> [Order; 4] {
+    [
+        add(mul(a, e), mul(b, g)),
+        add(mul(a, f), mul(b, h)),
+        add(mul(c, e), mul(d, g)),
+        add(mul(c, f), mul(d, h)),
+    ]
+}
+fn residue_matrix(entries: [Order; 4]) -> [i64; 4] {
+    entries.map(|[a, b]| (a + 23 * b).rem_euclid(121))
+}
+
+#[test]
+fn cm19_polar_chains() {
+    use std::collections::BTreeMap;
+    let mut steps = transitions_at(3);
+    let n = steps.len();
+    assert!(steps
+        .iter()
+        .any(|s| !s.src && s.dst && s.entries == [[1, 0], [-2, -1], [0, 0], [3, 0]]));
+    steps.extend(transitions_at(11));
+    assert_eq!(steps.len() - n, 156);
+    let mut states = BTreeMap::new();
+    for (index, t) in steps.iter().enumerate().skip(n) {
+        states
+            .entry((t.src, t.dst, residue_matrix(t.entries)))
+            .or_insert_with(|| vec![index]);
+    }
+    let mut found = [false; 11];
+    println!("{}", serde_json::json!({"cubic":n,"bridge":steps.len()-n}));
+    for depth in 0..=6 {
+        for (&(src, dst, [a, b, c, d]), path) in &states {
+            if !(src && dst && a % 11 == 2 && c % 11 == 2 && b == 0 && d != 0 && d % 11 == 0) {
+                continue;
+            }
+            let k = (d / 11 * 6 % 11) as usize;
+            if std::mem::replace(&mut found[k], true) {
+                continue;
+            }
+            let mut form = true;
+            let mut m = [[1, 0], [0, 0], [0, 0], [1, 0]];
+            for &i in path {
+                assert_eq!(form, steps[i].src);
+                form = steps[i].dst;
+                m = compose_order(steps[i].entries, m);
+            }
+            assert!(form);
+            assert_eq!(path.len(), depth + 1);
+            assert_eq!(path.iter().filter(|&&i| i >= n).count(), 1);
+            assert_eq!(residue_matrix(m), [a, b, c, d]);
+            let [p, q, r, s] = m;
+            let h = 11 * 3i64.pow(depth as u32);
+            assert_eq!(inner(true, [p, r], [p, r]), [3 * h, 0]);
+            assert_eq!(inner(true, [q, s], [q, s]), [2 * h, 0]);
+            assert_eq!(inner(true, [p, r], [q, s]), [2 * h, h]);
+            println!(
+                "{}",
+                serde_json::json!({"depth":depth,"k":k,"indices":path,"matrix":m,"h":h})
+            );
+        }
+        println!(
+            "{}",
+            serde_json::json!({"depth":depth,"complete":states.len(),"found":&found[1..]})
+        );
+        if depth == 6 || found[1..].iter().all(|&b| b) {
+            break;
+        }
+        let mut next = BTreeMap::new();
+        for ((src, dst, m), path) in states {
+            let lifted = m.map(|a| [a, 0]);
+            for (i, t) in steps[..n].iter().enumerate() {
+                if t.src == dst {
+                    let a = residue_matrix(compose_order(t.entries, lifted));
+                    next.entry((src, t.dst, a)).or_insert_with(|| {
+                        let mut p = path.clone();
+                        p.push(i);
+                        p
+                    });
+                }
+                if t.dst == src {
+                    let a = residue_matrix(compose_order(lifted, t.entries));
+                    next.entry((t.src, dst, a)).or_insert_with(|| {
+                        let mut p = vec![i];
+                        p.extend_from_slice(&path);
+                        p
+                    });
+                }
+                if next.len() >= 200000 {
+                    println!(
+                        "{}",
+                        serde_json::json!({"partial_depth":depth+1,"cap":next.len()})
+                    );
+                    return;
+                }
+            }
+        }
+        states = next;
+    }
+}
