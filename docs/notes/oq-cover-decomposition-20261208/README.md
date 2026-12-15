@@ -351,9 +351,13 @@ ratio tracking `N`, not the lever and not `q`:
   a ~90× swing driven only by `N`, with the `N = 44`-bit (near-`q³`) cell the
   only one below 1.
 * **Lever 5** (folded arm; figures reported cross-session by the orchestrating
-  session and **not independently checked in this checkout**, pending its
-  evidence PR): `total`/rho-model `4.66, 0.346, 0.492, 0.163, 11.5` across
-  `p = 1009 … 8011` — non-monotone in `p`, tracking the planted `N`.
+  session and **not checkable in this checkout because that study is unpushed** —
+  its commits are not objects on `origin`, so there is nothing here to check
+  against, and these numbers are cited on a strictly weaker footing than lever
+  7's): `total`/rho-model `4.66, 0.346, 0.492, 0.163, 11.5` across
+  `p = 1009 … 8011` — reported as non-monotone in `p`, tracking the planted `N`.
+  (If that study is later pushed, the citation may be upgraded in a follow-up,
+  not by reopening this note's merged PR.)
 
 **Therefore:** any distance-to-rho cell below `1` is an instance artifact; cells
 at different `nb` (different `N`) are not comparable; and **no beats-rho claim
