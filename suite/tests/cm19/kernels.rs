@@ -5730,3 +5730,46 @@ fn cm19_reversible_powers() {
     }
     println!("{}", serde_json::json!({"checked":checked}));
 }
+
+#[test]
+fn cm19_non_coprime() {
+    use std::collections::BTreeSet;
+    let mut predicted = BTreeSet::new();
+    let mut observed = BTreeSet::new();
+    let mut minima = [[None; 2]; 2];
+    for (index, (p, g)) in [(11i64, [-4, -1]), (23, [1, 2])].into_iter().enumerate() {
+        assert_eq!(norm(g), p);
+        let lambda = FULL_FROBENIUS % p;
+        let bar = (-3 - lambda).rem_euclid(p);
+        assert_ne!((g[0] + lambda * g[1]) % p, 0);
+        assert_eq!((g[0] + bar * g[1]) % p, 0);
+        visit_mixed(924 / p, |k, r, _| {
+            let m = r.map(|v| mul(g, v));
+            if trace_digit(m) == TRACE_RESIDUE && residual_kernel(m) == 1 {
+                predicted.insert((p, k * p, m));
+            }
+        });
+        for h in (p..=924).step_by(p as usize) {
+            for m in trace_winners(h) {
+                if residual_kernel(m) != 1 {
+                    continue;
+                }
+                assert!(m.iter().all(|[x, y]| (x + y * bar) % p == 0));
+                observed.insert((p, h, m));
+                let [a, b, c, d] = m;
+                let [x, y] = add(mul(a, d), mul(b, c).map(|v| -v));
+                let scalar = (x + y * FULL_FROBENIUS).rem_euclid(CYCLIC_SIZE);
+                let sep = bridge_check(m, h);
+                for slot in minima[index].iter_mut().take(1 + usize::from(sep)) {
+                    slot.get_or_insert((h, m, scalar));
+                }
+            }
+        }
+    }
+    assert_eq!(predicted, observed);
+    assert!(!observed.is_empty());
+    println!(
+        "{}",
+        serde_json::json!({"minima":minima,"matches":observed.len()})
+    );
+}
