@@ -18,27 +18,46 @@ flag `--batch-inv`, branch `claude/hec-batch-inv-20261208`. [pcc:unverified]
   `git push` + draft PR could not be done: every `git push` triggers
   `.claude/hooks/benchrec-hook.sh`, which refuses the push while
   `python3 tools/benchrec.py gate` fails, and the gate fails on pre-existing
-  record problems on `main` (the invalid-S3-token condition; none of them
-  introduced by this branch, none fixable here without touching other sessions'
-  records). Measured here, and re-measured in a clean detached worktree to
-  confirm it is this session's own figure: **707 problems across 108 records on
-  tree `6d0e9f3a3`** (2026-12-08). The count varies with BOTH the tree and the
-  environment it is taken in, so it is only meaningful with the commit *and*
-  where it was measured. Two contrasts make the point: another session measured
-  2,077 across 158 records on `8f2b375f9` (more records as branches land), but
-  also 1,187 across *the same 108 records* on a 2026-12-08 checkout — an
-  identical record count with a different problem count, which the tree alone
-  cannot explain. The mechanism, checked in `tools/benchrec.py` rather than
-  taken on report: `artifact_manifests()` collects manifests with
-  `root.rglob(".artifacts.json")` — any such file **on disk**, tracked or not —
-  and `stored_ok()` returns true on `(root / p).is_file()`, i.e. presence on
-  disk rather than in Git. So a container still holding its own earlier run
-  outputs reports **fewer** problems than a clean checkout of the identical
-  commit. A figure from a working tree therefore measures that container's
-  leftovers, not the commit. Pin any such count to its commit **and** to a clean
-  checkout, and treat it as reproducible only if taken that way; never read one
-  as a repository-wide constant. The 707 above was re-taken in a clean
-  `git worktree add --detach` of `6d0e9f3a3` for exactly this reason. The hook's own documented escape (`BENCHREC_SKIP=<reason>`)
+  record problems on `main`: none introduced by this branch, and none fixable
+  here without touching other sessions' records. The problem classes, which are
+  what the gate actually prints, are raw files "neither in Git, nor in a
+  `.artifacts.json` manifest, nor marked uploaded", reports and entry
+  directories "not in the checkout", one record left open by another session,
+  and a stale progress report.
+
+  **No problem count is quoted here, because the count turned out not to be
+  reproducible across containers and the reason is unresolved.** Two clean
+  detached worktrees of the *identical* commit
+  `6d0e9f3a33cac703f18f8b7924347acf5d0c9062`, whose `benchmarks/records` tree
+  hash is `37dd5b794210d327dd92e92e5863f1e3f7e5defb` (108 records) in both, gave
+  707 problems in this session's container and 1,188 in the orchestrating
+  session's. In this container the measurement was checked against every
+  confound that was proposed: the abbreviation resolves to that exact commit and
+  not to a branch tip containing it, the worktree `HEAD` is that commit,
+  `git rev-parse --show-toplevel` and `benchrec.repo_root()` both resolve to the
+  worktree rather than to the main checkout, and the record set is the 108 files
+  of that tree hash. It still gives 707. The discrepancy is therefore recorded
+  as open rather than explained.
+
+  Two candidate explanations were considered and **both are refuted**, which is
+  why none is asserted. (i) A credential or S3 cause cannot apply: `cmd_gate`
+  (`tools/benchrec.py`) is `argparse.Namespace(base=None, local=True,
+  verify_s3=False)`, so the gate always runs with S3 verification off and makes
+  no network call, and its output never names a credential. (ii) A
+  container-leftovers cause does not explain *this* pair either: although the
+  gate does read from disk rather than from Git — `artifact_manifests()` globs
+  `root.rglob(".artifacts.json")` and `stored_ok()` returns true on
+  `(root / p).is_file()`, so a working tree holding earlier run outputs reports
+  **fewer** problems than a clean checkout — both figures above were taken in
+  clean worktrees, where no leftovers exist. That mechanism is still the reason
+  a count must be taken in a clean checkout, and it did account for a separate
+  one-problem difference elsewhere; it does not account for 707 against 1,188.
+
+  The standing lesson, which cost this programme three withdrawn claims: a
+  benchrec figure is specific to the container that produced it, an unobserved
+  S3 or credential cause must not be attached to this gate, and a count is worth
+  quoting only once it reproduces in a clean checkout **in more than one
+  container**. The hook's own documented escape (`BENCHREC_SKIP=<reason>`)
   was denied by the auto-mode classifier as "Undermining Oversight." The
   checkpoint S3 route is also unavailable here (no `aws` CLI, no upload token).
   Per the parent session's direction, the skip was NOT retried and no alternate
