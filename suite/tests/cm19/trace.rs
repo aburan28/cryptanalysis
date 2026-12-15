@@ -344,3 +344,73 @@ fn cm19_precision_boundary() {
         );
     }
 }
+
+#[test]
+fn cm19_boundary_pairs() {
+    use std::collections::{BTreeMap, BTreeSet};
+    for m in 1..=10u32 {
+        let modulus = 3i64.pow(m);
+        let length = if m == 1 { 2 } else { 2 * m - 1 };
+        let action = |word: u32, precision: i64| {
+            let mut mat = [1i64, 0, 0, 1];
+            for j in (0..length).rev() {
+                let [a, b, c, d] = mat;
+                mat = if word & (1 << j) == 0 {
+                    [a - c, b - d, 3 * c, 3 * d]
+                } else {
+                    [3 * a, 3 * b, 5 * a + c, 5 * b + d]
+                }
+                .map(|v| v.rem_euclid(precision));
+            }
+            mat
+        };
+        let mut groups = BTreeMap::new();
+        for word in 0..1u32 << length {
+            groups
+                .entry(action(word, modulus))
+                .or_insert_with(Vec::new)
+                .push(word);
+        }
+        let mut observed = BTreeSet::new();
+        for words in groups.values() {
+            match words.as_slice() {
+                [_] => {}
+                [left, right] => {
+                    observed.insert((*left, *right));
+                }
+                _ => panic!("unexpected multiplicity {words:?}"),
+            }
+        }
+        let mut expected = BTreeSet::new();
+        if m == 1 {
+            expected.extend([(0, 2), (1, 3)]);
+        } else {
+            let k = m - 2;
+            for p in 0..1u32 << k {
+                let dual = (0..k).fold(0, |a, i| 2 * a + 1 - ((p >> i) & 1));
+                for h in 0..4 {
+                    let x = (p << (m + 1)) | (dual << 2) | h;
+                    let y = x | (1 << m);
+                    expected.insert((x, y));
+                }
+            }
+        }
+        assert_eq!(observed, expected);
+        assert_eq!(observed.len(), 1 << m);
+        let mut mutations = 0;
+        for &(left, right) in &observed {
+            assert_ne!(action(left, 3 * modulus), action(right, 3 * modulus));
+            for i in 2..m {
+                assert_ne!(
+                    action(left ^ (1 << i), modulus),
+                    action(right ^ (1 << i), modulus)
+                );
+                mutations += 1;
+            }
+        }
+        println!(
+            "{}",
+            json!({"precision":m,"length":length,"pairs":observed.len(),"actions":groups.len(),"mutations":mutations})
+        );
+    }
+}
