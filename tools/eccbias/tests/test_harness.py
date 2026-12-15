@@ -9,6 +9,21 @@ from eccbias import harness
 slow = pytest.mark.slow
 
 
+def test_weierstrass_verify_without_python_ecdsa(monkeypatch):
+    from eccbias.core.key import ECKey
+
+    monkeypatch.setattr('eccbias.harness.synthetic._ecdsa_curves', lambda: {})
+    key = ECKey(curve='P-256', d=1,
+                x=0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296,
+                y=0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5)
+    assert harness.verify_key(key) is True
+    key['x'] ^= 1
+    assert harness.verify_key(key) is False
+    key['x'] ^= 1
+    key['d'] = 0
+    assert harness.verify_key(key) is False
+
+
 def _run(name, curve, n=3, **opts):
     gen = harness.get_generator(name, **opts)
     if not gen.available():
