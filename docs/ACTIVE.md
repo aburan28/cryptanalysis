@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Publish the M31 one-witness rank argument and forward census (Codex, started 2026-12-15, branch codex/m31-one-witness-rank-20261215)
 - [x] Package the toy Riemann–Roch norm and Macaulay degree comparison (Codex, started 2026-12-12, branch codex/rr-norm-macaulay-20261212, PR #2621).
 - [x] Reconcile archived IC timing and field-operation summaries (Codex, started 2026-12-14, branch codex/ic-evidence-20261214, PR #2790)
 - [x] Add offline APS timing report (Codex, started 2026-12-14, branch codex/aps-timing-report-20261214, PR #2833)
