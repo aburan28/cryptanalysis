@@ -261,3 +261,86 @@ fn cm19_agreement_locus() {
         json!({"fixed_11":fixed.as_slice(),"plus":plus,"minus":minus,"quartic":plus*minus,"image_11":images.len()})
     );
 }
+
+// Compare independently propagated basis inputs to exact integer products.
+fn apply_word(word: &str, mut z: i64, mut q: i64, modulus: i64) -> [i64; 2] {
+    for step in word.bytes() {
+        (z, q) = match step {
+            b'0' => ((z - q).rem_euclid(modulus), 3 * q % modulus),
+            b'1' => (3 * z % modulus, (5 * z + q) % modulus),
+            _ => unreachable!(),
+        }
+    }
+    [z, q]
+}
+
+#[test]
+fn cm19_precision_boundary() {
+    use std::collections::BTreeSet;
+    let g = Group::new(Z2);
+    let data = serde_json::from_str(include_str!(
+        "../../../research/cm19_complement_20261215/qualification/cli.stdout"
+    ))
+    .unwrap();
+    let torsion: Vec<_> = super::parse_points(&data)
+        .iter()
+        .map(|p| g.points.iter().position(|x| x == p).unwrap())
+        .collect();
+    for &p in &torsion {
+        for &q in &torsion {
+            assert_eq!(g.run("00", p, q), g.run("10", p, q));
+        }
+    }
+    for m in 1..=9usize {
+        let modulus = 3i64.pow(m as u32);
+        let boundary = if m == 1 { 2 } else { 2 * m - 1 };
+        let mut front = vec![([1i64, 0, 0, 1], String::new())];
+        let mut counts = vec![];
+        for n in 1..=boundary {
+            let mut seen = BTreeSet::new();
+            let mut next = Vec::with_capacity(2 * front.len());
+            for ([a, b, c, d], path) in front {
+                for (bit, product) in [
+                    [a - c, b - d, 3 * c, 3 * d],
+                    [3 * a, 3 * b, 5 * a + c, 5 * b + d],
+                ]
+                .into_iter()
+                .enumerate()
+                {
+                    let word = format!("{path}{bit}");
+                    let [x, z] = apply_word(&word, 1, 0, modulus);
+                    let [y, t] = apply_word(&word, 0, 1, modulus);
+                    let residue = product.map(|v| v.rem_euclid(modulus));
+                    assert_eq!(residue, [x, y, z, t]);
+                    seen.insert(residue);
+                    next.push((product, word));
+                }
+            }
+            assert_eq!(seen.len() == next.len(), n < boundary);
+            counts.push(seen.len());
+            front = next;
+        }
+        let prefix = "1".repeat(m.saturating_sub(2));
+        let suffix = "0".repeat(m);
+        let words = [format!("{prefix}0{suffix}"), format!("{prefix}1{suffix}")];
+        let diff = if m == 1 {
+            [1, -1, -5, 2]
+        } else {
+            [2, -1, -5, 2]
+        };
+        let find = |word: &str| front.iter().find(|(_, w)| w == word).unwrap().0;
+        let a = find(&words[0]);
+        let b = find(&words[1]);
+        for i in 0..4 {
+            assert_eq!(a[i] - b[i], modulus * diff[i]);
+        }
+        assert_ne!(
+            a.map(|x| x.rem_euclid(3 * modulus)),
+            b.map(|x| x.rem_euclid(3 * modulus))
+        );
+        println!(
+            "{}",
+            json!({"precision":m,"boundary":boundary,"words":words,"distinct":counts})
+        );
+    }
+}
