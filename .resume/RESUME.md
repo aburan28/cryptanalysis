@@ -1,31 +1,31 @@
-# Resume: cryptanalysis @ research/elliptic-code-list-decoding-20261213
+# Resume: cryptanalysis @ research/prime-field-relation-cheon-lifting-20261211
 
 ## Goal
-Pursue lead **LEAD-ICP-elliptic-code-list-decoding** (atlas: `crypto-autoresearcher:knowledge/leads/ecdlp/ic-prime/LEAD-ICP-elliptic-code-list-decoding.yaml`): decide, with a costed paired test, whether Zhang–Liu elliptic-code list decoding (ePrint 2018/795, ProvSec 2019) finds the minimum-weight codewords of the factor-base evaluation code — i.e. the k-subsets of the factor base decomposing the target — more cheaply than plain enumeration of k-subsets, at p ≈ 2^16, B ≈ 2^8, k = 2..6. Draft PR #2757 tracks the work. Public toy curves only; every measured figure `[pcc:unverified]`.
+
+Continue lane 9a with the H-XEDN-4a5b50 Cheon/two-torsion prescribed-lift family: land the completed frozen panel via PR (#2895, cryptanalysis repo), then the documented next experiment — a same-sign/squareclass silent selector that avoids full ordinate-box enumeration on fresh coordinate-only targets and larger-prime held-out cells, retaining exact non-alias and direct-cost gates. Owner instruction 2026-12-14: work this thread; every item lands as a PR.
 
 ## Lead / hypothesis
-The lead card's desk check (report `ecdlp-leads-desk-20261104`, conclusions quoted on the card) predicts **no**: the Guruswami–Sudan agreement bound `t > sqrt(n·deg G)` exceeds `k` whenever `B > k`, so list decoding around a fixed received word cannot reach minimum-weight codewords (agreement with the zero word is exactly `k`); any received-word strategy must supply the missing agreement itself — about `k` guessed zero positions — which predicts enumeration-level cost. The authors' own 2019 talk says the method "is not efficient currently, and it is even not of square-root time". The card asks for a costed test to confirm or refute. **Prediction (frozen before runs):** arm L (exact list decoding) finds exactly the same relations as arm E (enumeration) at work per relation not below enumeration; the agreement profile shows every minimum-weight codeword at agreement exactly `k`, below both GS radius forms; verdict "enumeration in disguise", lead closes at cost-model scope with LEAD-ICP-generic-table-decomposition.
+
+H-XEDN-4a5b50 asks whether same-sign squareclasses permit a small exact dependency outside the conditional signed-square independence lemma. The silent-selector hypothesis: for a same-sign arm the box's two divisibility checks collapse to one congruence `det | Delta(j,k)` (Delta = C + B*m + A*s + p*s*m, m=j+k, s=j-k), so one linear solve per s in [-16,16] replaces the 289-cell box per representative pair, exactly (lossless) and cheaper. Design-time check: 18 frozen fixtures + 6,956 rep-pairs brute-force match, zero mismatches.
 
 ## Spec
-- Preregistration (cells, seeds, arms, accounting, deviations): module docs of `suite/src/cryptanalysis/ic_framework/elliptic_code_decoding.rs` (frozen 2026-12-13, before any measurement run).
-- Instrument: `suite/src/cryptanalysis/ic_framework/elliptic_code_decoding.rs` (+ `_tests.rs`), registered in `ic_framework/mod.rs`; measurement driver `suite/examples/elliptic_code_decoding_measure.rs`.
-- Literature grounding: `KN-LIT-643` (vault), desk-report conclusions via the lead card, abstract + search-indexed PDF excerpts (full text behind Cloudflare — access limit recorded, fidelity check against the full text remains owed).
-- Sources checked: research-kb `source:a72c3e22133bbec0e82a5f9c3cc5b59e` (lead card), `source:41f99c2724cff9892d4a711de0f38753` (KN-LIT-643); catalog `/srv/research-kb/data/catalog.sqlite`.
+
+Frozen selector protocol `research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/` (PROTOCOL.md, PREDICTIONS.json, input.json, seed_manifest.json, FREEZE.json; freeze commit 85c97375b, before outcomes). Source curve y^2=x(x^2-x+16); dev primes 31/43 (equivalence vs box), held-out 59/83 (bridge) and 101/103/107/109 (larger, fresh). All parameters carried over from the frozen panel (t_max=64, 4 representatives, shifts [-8,8], |a|,|b|<=8, base k=min(6,r-1)). Rust capability `suite/src/cryptanalysis/cheon_selector.rs`; thin driver under the research directory. Cost = charged API operations only; no timing.
 
 ## State
-- Construction verified by 7/7 module tests (dimension `k`, planted correspondence both directions, arm L == arm E set equality on toy cells, agreement bound `≤ k` below GS radius, mechanism check can fail, named refusals, reproducibility) `[pcc:unverified]`.
-- Clippy gate run; the module is clean; pre-existing clippy errors on `origin/main` in untouched files (`characteristic_search.rs`, `ic/mod.rs`, `bsgs_fast.rs`, `ecc2k130_campaign.rs`, clippy 1.100) are reported on the PR, not fixed here.
-- Measurement runs: not started at the time of this checkpoint.
+
+Selector implemented and run. Frozen-panel regression: the refactored cheon_lift.rs reproduces results.json byte-identically at SHA-256 aced3ff...f229 (the first RelationRecorder pass miscounted non-alias rank — caught by this regression, fixed before any selector run). Selector panel results (SHA-256 f59ef8d4...860a8, two runs byte-identical): all six frozen predictions hold — P1 ordered relation identity on dev cells; P2 selector strictly below box on all six non-vacuous cells (ratios 0.4137-0.7456; p=43: 103,206 vs 175,048); P3 all dependencies same-sign, mixed-arm fallback found none (exercised at p=101); P4 non-alias rank zero everywhere; P5 identical recovery sets (p=101: 5/10, p=103/107: 4/6, p=109: 0/1), coverage incomplete; P6 held_out_promotion=false. Nine new certified dependencies at larger primes (p=101: 1, encoding the base identity 4G=2*(2G); p=103: 4; p=107: 4), all line aliases. Unit controls: 6 selector tests + 12 cheon_lift tests pass; clippy and rustfmt clean on the new files. PR #2895 (draft) carries the landing + this study.
 
 ## Next steps
-1. Run the fast pre-registered cells: `cd suite && cargo run --release --example elliptic_code_decoding_measure` (writes `research/elliptic_code_decoding_20261213/measurements.json`).
-2. Run the heavy cell S1.5 under `exp compute --` in the background; record censoring/extrapolation for S1.6 arm E (B = 256, k = 6) and the S3.6 B = 96 probe.
-3. Write `research/elliptic_code_decoding_20261213/REPORT.md` (question, workload, controls, revisions+hashes, hardware, commands, raw measurements, correctness checks, costs, interpretation, limits); commit measurements JSON (< 64 KiB) with it.
-4. Update the PR body with the measured table and verdict; mark ready; enable auto-merge; track to merge.
-5. Follow-up owed (needs the vault key, unavailable on this host): update the atlas lead row disposition in `crypto-autoresearcher`.
+
+1. Track PR #2895 to merge: CI (suite fmt/clippy/tests, research gate, pcc gate) green -> mark ready + `gh pr merge 2895 --auto --merge`. Pre-existing tree-wide fmt/clippy noise (files identical to origin/main) is reported, not fixed here.
+2. If the owner wants the thread continued after landing: the selector's dense-yield behavior (p=101 ratio 0.73) suggests charging the rational tail too — e.g. early-reject candidates whose (j,k) cannot yield |a|,|b|<=8 dependencies — or moving to larger subgroups (r > 11) where the box's rejection density differs.
+3. Retain limits: original 32-pair corpus not replayed; vacuous cells p=31/p=109 retained; verification cells charged separately; mixed arms out of selector scope by design.
 
 ## Runs in flight
-None yet. (S1.5 arm E will run under `exp compute` once started; command recorded in Next steps.)
+
+None. Panel runs complete (run1 1m35.6s, run2 byte-identical; build 8m56s — both within the frozen budgets of 90m/45m). All raw outputs committed under research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/.
 
 ## Stop and success conditions
-Success: every pre-registered fast cell measured with set equality `true` where both arms ran; heavy cells measured or openly censored with extrapolation; REPORT.md committed; PR #2757 merged. Stop: if a cell's arm L is infeasible within the wall budget, record the censoring and the exact command + extrapolation rather than shrinking the requirement silently; if the set equality fails anywhere, stop and diagnose before reporting anything else.
+
+Success = PR #2895 merged with the landing panel, the selector study and the byte-identical frozen regression all in-tree; every result [pcc:unverified]. Stop after merge + session log + ACTIVE.md tick. Any new protocol/corpus/prediction change requires a dated pre-outcome amendment; never substitute the original corpus claim or another 5077.a1 panel.
