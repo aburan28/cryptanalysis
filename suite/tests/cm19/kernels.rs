@@ -5355,3 +5355,54 @@ fn cm19_factor_trace() {
         serde_json::json!({"minimum":winners,"prime":prime,"missing":winners.difference(&union).collect::<Vec<_>>() })
     );
 }
+
+#[test]
+fn cm19_cubic_trace() {
+    use std::collections::{BTreeSet, VecDeque};
+    let all = transitions_at(3);
+    let start = (true, trace_digit(ONE));
+    let mut seen = BTreeSet::from([start]);
+    let mut queue = VecDeque::from([(start, Vec::<usize>::new())]);
+    let mut layers = [0usize; 21];
+    let mut capped = false;
+    let mut winner = None;
+    while let Some(((form, res), word)) = queue.pop_front() {
+        layers[word.len()] += 1;
+        if form && res == TRACE_RESIDUE {
+            let mut m = ONE;
+            let mut current = true;
+            for &i in &word {
+                assert_eq!(current, all[i].src);
+                current = all[i].dst;
+                m = compose_order(all[i].entries, m);
+            }
+            assert!(current);
+            let h = 3i64.pow(word.len() as u32);
+            verify_mixed(m, h);
+            assert_eq!(trace_digit(m), res);
+            let [a, b, c, d] = m;
+            let det = add(mul(a, d), mul([-1, 0], mul(b, c)));
+            assert!(det == [h, 0] || det == [-h, 0]);
+            assert_ne!(det[0] % 7, 0);
+            winner = Some((word, m, h, det));
+            break;
+        }
+        for (i, t) in all.iter().enumerate().filter(|(_, t)| t.src == form) {
+            let next = (
+                t.dst,
+                primary_product(trace_digit(t.entries), res).map(|x| x % 11),
+            );
+            if word.len() == 20 {
+                capped |= !seen.contains(&next);
+            } else if seen.insert(next) {
+                let mut path = word.clone();
+                path.push(i);
+                queue.push_back((next, path));
+            }
+        }
+    }
+    println!(
+        "{}",
+        serde_json::json!({"dequeued":layers,"seen":seen.len(),"capped":capped,"winner":winner})
+    );
+}
