@@ -1,36 +1,31 @@
-# Resume: cryptanalysis @ research/prime-m3-all8-pencil-ratchet-20261213
+# Resume: cryptanalysis @ research/prime-field-relation-cheon-lifting-20261211
 
 ## Goal
-Advance prime-field ECDLP index-calculus relation solving and end-to-end coordinate-only DLP cost (`ic:prime-split-graph-secant-lane1`) beyond PR #2736 across four coupled tracks: (1) complete 8-sign arity-3 cubic-quotient elimination (`cq-horner-m3-all8`), (2) first complete solving-work evaluation of the Boolean-offset ordinate pencil (`FB1h29cc024e755c` and prospective prime-field cells) comparing 5/7/9-variable selector F4 arms against selector-free `pencil-qq-horner-pseudogcd`, (3) sublinear-`p` Gray-code barycentric Frobenius split-graph setup (`O(d^2 log p)` per trial, zero full-field curve scan), and (4) end-to-end coordinate-only `eval_point(E, G, Q)` cold `S` and `charged_field_ops` ratchet against PR #2736 and matched Teske negation Pollard rho, backed by kernel-checked Lean 4 theorems. Draft PR #2755. Public toy/historical curves only. Every empirical figure `[pcc:unverified]`.
+
+Continue lane 9a with the H-XEDN-4a5b50 Cheon/two-torsion prescribed-lift family: land the completed frozen panel via PR (#2895, cryptanalysis repo), then the documented next experiment — a same-sign/squareclass silent selector that avoids full ordinate-box enumeration on fresh coordinate-only targets and larger-prime held-out cells, retaining exact non-alias and direct-cost gates. Owner instruction 2026-12-14: work this thread; every item lands as a PR.
 
 ## Lead / hypothesis
-1. **Complete 8-sign `cq-horner-m3-all8` (`LEAD-ICP-split-graph-secant-presentation`, `source:abae5c25dda31ef721a7d9e56490c7c3`):** Same-sign `cq-horner-m3` in PR #2736 captured 2 of 8 sign combinations. For the 6 mixed-sign branches (2 unordered sign orbits `(eps, eps, -eps)`), `D_eps(T) = E_2 T^2 + E_1 T + E_0` has two distinct non-2-torsion roots in common with `Q_{u,w}(T)`, forcing `E_2 != 0`, remainder `M_1 = M_0 = 0`, Vieta third root `x_3 = (E_1 - c_2 E_2)/E_2` satisfying `M_2 = E_2^2 D_{-eps}(x_3) = 0`, `Q_{u,w}(T) | (h(T)^2 - f(T))`, and universal non-vanishing pure-monomial leading coefficient `lc_{w^{2d-2}}(M_1) = h_d^2 u^2 != 0` across all `d >= 3` `[pcc:unverified]`.
-2. **Boolean-offset ordinate pencil (`pencil_search_20261101`, `four_tracks_20261101`, `source:292a4a43a6b9a268efa5131d2ce21443`):** Prior work proved canonical homogeneous degrees `7` (7-var linear), `6` (7-var XOR), and `5` (9-var one-hot) vs `9` (2-var dense) on `FB1h29cc024e755c` (`p=17, 8` columns) and left 1-bit-per-slot quartic projection and affine solving work unmeasured. We hypothesize selector-variable F4 loses to 2-var dense F4 due to Macaulay column blowup, whereas `pencil-qq-horner-pseudogcd` shares one degree-`d0` Horner division `h0(T) mod Q_m(T)` per target and solves all offset pairs via constant-shifted `upoly_pseudogcd` without selector variables or complete-splitting setup `[pcc:unverified]`.
-3. **Sublinear-`p` setup & online `S` ratchet:** Replacing `O(d*p)` per-trial root scanning with Gray-code barycentric sign flips + nodal quotient `R_sigma(X) = (h_sigma(X)^2 - f(X))/N(X)` + Frobenius `X^p == X mod R_sigma(X)`, and replacing 32-scalar-mul walk initialization + arity-2-only online probing with a 12-addition balanced-ternary walk table + tiered `m=2 / m=3-all8` decomposition lowers cold `S` by `>= 2x` below PR #2736 `[pcc:unverified]`.
+
+H-XEDN-4a5b50 asks whether same-sign squareclasses permit a small exact dependency outside the conditional signed-square independence lemma. The silent-selector hypothesis: for a same-sign arm the box's two divisibility checks collapse to one congruence `det | Delta(j,k)` (Delta = C + B*m + A*s + p*s*m, m=j+k, s=j-k), so one linear solve per s in [-16,16] replaces the 289-cell box per representative pair, exactly (lossless) and cheaper. Design-time check: 18 frozen fixtures + 6,956 rep-pairs brute-force match, zero mismatches.
 
 ## Spec
-- Frozen protocol, predictions, and seed manifest:
-  - `research/prime_field_m3_pencil_ratchet_20261213/PROTOCOL.json`
-  - `research/prime_field_m3_pencil_ratchet_20261213/PREDICTIONS.md`
-  - `research/prime_field_m3_pencil_ratchet_20261213/SEEDS.json`
-- Native Rust implementation: `suite/src/cryptanalysis/prime_m3_pencil_ratchet.rs`, wired into `suite/src/cryptanalysis/mod.rs` and `ca-icx m3-pencil-ratchet` (`suite/src/cli/tools/icx.rs`), plus coordinate-only `research/prime_field_m3_pencil_ratchet_20261213/validation/eval_point.py`.
-- Formal Lean 4 proof: `research/prime_field_m3_pencil_ratchet_20261213/lean/PrimeM3PencilRatchet.lean` (`leanprover/lean4:v4.35.0-rc4`, `audited 14 theorems; 0 failing, 0 trusted`), registered in `tools/lean/registered-mathlib-sources-20261117.json` and `.github/workflows/chained-transfer-induced-proof.yml`.
+
+Frozen selector protocol `research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/` (PROTOCOL.md, PREDICTIONS.json, input.json, seed_manifest.json, FREEZE.json; freeze commit 85c97375b, before outcomes). Source curve y^2=x(x^2-x+16); dev primes 31/43 (equivalence vs box), held-out 59/83 (bridge) and 101/103/107/109 (larger, fresh). All parameters carried over from the frozen panel (t_max=64, 4 representatives, shifts [-8,8], |a|,|b|<=8, base k=min(6,r-1)). Rust capability `suite/src/cryptanalysis/cheon_selector.rs`; thin driver under the research directory. Cost = charged API operations only; no timing.
 
 ## State
-- Opened worktree `/home/adamburan/work/wt-prime-m3-pencil-ratchet-20261213` off `origin/main` (`3a363305e`), committed `docs/ACTIVE.md`, pushed branch, and opened draft PR #2755.
-- Frozen `PROTOCOL.json`, `SEEDS.json`, and `PREDICTIONS.md` (`374391e50`) prior to code or benchmark execution.
-- Kernel-checked and registered `PrimeM3PencilRatchet.lean` (`14/14` theorems, `0` custom axioms).
-- Implemented `prime_m3_pencil_ratchet.rs` (`4/4` `--release` unit tests passing, `0` clippy/rustdoc findings on our files) and `eval_point.py` (`138/138` exhaustive on `fresh-p131-d3`).
-- Executed and closed benchmark record `benchmarks/records/20261213T1933Z-prime-m3-all8-pencil-ratchet-r1.json` (`measured`) and rendered `REPORT.md`, `REPORT.svg`, and `REPORT.pdf` (`47,924` bytes `< 64 KiB`, `lint-prose: 0 finding(s)`).
+
+Selector implemented and run. Frozen-panel regression: the refactored cheon_lift.rs reproduces results.json byte-identically at SHA-256 aced3ff...f229 (the first RelationRecorder pass miscounted non-alias rank — caught by this regression, fixed before any selector run). Selector panel results (SHA-256 f59ef8d4...860a8, two runs byte-identical): all six frozen predictions hold — P1 ordered relation identity on dev cells; P2 selector strictly below box on all six non-vacuous cells (ratios 0.4137-0.7456; p=43: 103,206 vs 175,048); P3 all dependencies same-sign, mixed-arm fallback found none (exercised at p=101); P4 non-alias rank zero everywhere; P5 identical recovery sets (p=101: 5/10, p=103/107: 4/6, p=109: 0/1), coverage incomplete; P6 held_out_promotion=false. Nine new certified dependencies at larger primes (p=101: 1, encoding the base identity 4G=2*(2G); p=103: 4; p=107: 4), all line aliases. Unit controls: 6 selector tests + 12 cheon_lift tests pass; clippy and rustfmt clean on the new files. PR #2895 (draft) carries the landing + this study.
 
 ## Next steps
-1. Merge `origin/main`, run all pre-push verification gates, push checkpoint + branch, update PR #2755 body, mark ready, and track CI to merge.
+
+1. Track PR #2895 to merge: CI (suite fmt/clippy/tests, research gate, pcc gate) green -> mark ready + `gh pr merge 2895 --auto --merge`. Pre-existing tree-wide fmt/clippy noise (files identical to origin/main) is reported, not fixed here.
+2. If the owner wants the thread continued after landing: the selector's dense-yield behavior (p=101 ratio 0.73) suggests charging the rational tail too — e.g. early-reject candidates whose (j,k) cannot yield |a|,|b|<=8 dependencies — or moving to larger subgroups (r > 11) where the box's rejection density differs.
+3. Retain limits: original 32-pair corpus not replayed; vacuous cells p=31/p=109 retained; verification cells charged separately; mixed arms out of selector scope by design.
 
 ## Runs in flight
-None (benchmark record `20261213T1933Z-prime-m3-all8-pencil-ratchet-r1` completed and closed).
+
+None. Panel runs complete (run1 1m35.6s, run2 byte-identical; build 8m56s — both within the frozen budgets of 90m/45m). All raw outputs committed under research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/.
 
 ## Stop and success conditions
-- 100% bijection against exhaustive ground-truth signed triples (Track 1) and ordered pairs (Track 2) with 0 undetermined solves and 0 witness discrepancies `[pcc:unverified]`.
-- Sublinear-`p` split-graph setup eliminates full-field curve scans and lowers cold setup ops on `d=5..6` cells `[pcc:unverified]`.
-- Coordinate-only `eval_point(E, G, Q)` recovers `138/138` (`p=131`), `16/16` (`p=1009`), and `16/16` (`p=4099`) scalars with strictly lower cold `S` than PR #2736 (`27.30` and `15.64`) `[pcc:unverified]`.
-- All Lean 4 proofs pass with 0 `sorry` and 0 custom axioms, and all pre-push and CI checks pass on PR #2755.
+
+Success = PR #2895 merged with the landing panel, the selector study and the byte-identical frozen regression all in-tree; every result [pcc:unverified]. Stop after merge + session log + ACTIVE.md tick. Any new protocol/corpus/prediction change requires a dated pre-outcome amendment; never substitute the original corpus claim or another 5077.a1 panel.
