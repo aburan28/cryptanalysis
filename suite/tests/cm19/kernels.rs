@@ -5631,3 +5631,67 @@ fn cm19_trace_centralizer() {
         serde_json::json!({"rows":rows,"powers":powers,"total":total})
     );
 }
+
+const CYCLIC_SIZE: i64 = 121 * K_ORDER;
+const FULL_FROBENIUS: i64 = 1_973_379_585;
+fn full_action(m: Block) -> [i64; 4] {
+    m.map(|[x, y]| (x + y * FULL_FROBENIUS).rem_euclid(CYCLIC_SIZE))
+}
+fn presentation_index([a, b, c, d]: [i64; 4]) -> Z {
+    let n = Z::from(CYCLIC_SIZE);
+    let det = Z::from(a) * d - Z::from(b) * c;
+    [a, b, c, d]
+        .into_iter()
+        .fold(gcd(det, &n * &n), |g, x| gcd(g, &n * x))
+}
+fn residual_kernel(m: Block) -> i64 {
+    let action = full_action(m);
+    assert_eq!(residue_matrix(m), action.map(|v| v % 121));
+    let [p, q, r, s] = trace_digit(m);
+    assert_ne!((p * s - r * q) % 11, 0);
+    let mut size = 1;
+    for prime in [23, 710491] {
+        let [a, b, c, d] = m.map(|[x, y]| (x + 12_424_425 * y).rem_euclid(prime));
+        assert_eq!([a, b, c, d], action.map(|v| v % prime));
+        if (a * d - b * c) % prime == 0 {
+            size *= prime;
+            if [a, b, c, d] == [0; 4] {
+                size *= prime;
+            }
+        }
+    }
+    assert_eq!(presentation_index(action), Z::from(size));
+    size
+}
+#[test]
+fn cm19_reversible_residuals() {
+    let mut types = std::collections::BTreeMap::new();
+    let mut exceptional = Vec::new();
+    let trace = frobenius_value([1; 11]);
+    assert_eq!(FULL_FROBENIUS % 121, 23);
+    assert_eq!(FULL_FROBENIUS % K_ORDER, 12_424_425);
+    let mut total = 0;
+    for h in 1..=729 {
+        for m in trace_winners(h) {
+            total += 1;
+            let size = residual_kernel(m);
+            let sep = bridge_check(m, h);
+            let coprime = gcd(Z::from(h), Z::from(CYCLIC_SIZE)) == Z::from(1);
+            assert!(!coprime || size == 1);
+            *types.entry((size, sep, coprime)).or_insert(0usize) += 1;
+            if !coprime {
+                exceptional.push((h, size, m));
+            }
+            let full = m.map(|x| mul(x, trace));
+            assert_eq!(
+                presentation_index(full_action(full)),
+                Z::from(11 * K_ORDER).pow(2)
+            );
+        }
+    }
+    assert_eq!(total, 85);
+    println!(
+        "{}",
+        serde_json::json!({"kernel_sep_coprime":types.into_iter().collect::<Vec<_>>(),"exceptional":exceptional})
+    );
+}
