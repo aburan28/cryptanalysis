@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Reconcile archived IC timing and field-operation summaries (Codex, started 2026-12-14, branch codex/ic-evidence-20261214, PR #2790)
 - [x] Add offline APS timing report (Codex, started 2026-12-14, branch codex/aps-timing-report-20261214, PR #2833)
 - [ ] Add a safe eccbias harness install without python-ecdsa while preserving existing research plans (Codex, started 2026-12-13, branch codex/eccbias-python-ecdsa-opt-in-20261213, PR #2739)
 - [ ] Cross-run collision scan for the local ECC2K-130 DP endpoint corpus: compare every archived run (local walker + RunPod contributor pods) against one incremental index, scheduled every 30 min (OpenCode, started 2026-12-11, branch ops/ecc2k130-collision-scan-20261211, PR #2639)
@@ -525,6 +526,10 @@
 
 - [x] Determine rational automorphisms of the P-256 quartic from its contact pair (Codex, started 2026-12-13, branch codex/quartic-contact-symmetry-20261213) PR #2761. Six contact symmetries and an elliptic quotient proof of the P-256 polynomial [pcc:unverified].
 - [x] Validate the two-count genus-three cube criterion by direct enumeration (Codex, started 2026-12-13, branch codex/quartic-two-count-20261213) PR #2754. Six controls passed, all 36 counts cross-checked, nine cube rows and three noncubes [pcc:unverified].
+
+- [x] Check quartic order constraints from principal divisors (Codex, started 2026-12-13, branch codex/quartic-order-witness-20261213) PR #2758. P-224 predicted order contradicted, P-256 opposite sign excluded [pcc:unverified].
+
+- [x] Bound false acceptance for the P-256 quartic rank test (Codex, started 2026-12-13, branch codex/quartic-rank-screen-20261213) PR #2759. Frozen P-256 trial passed, deterministic rank remains open [pcc:unverified].
 
 ## Blocked / questions
 
