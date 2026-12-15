@@ -13,8 +13,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. The final 19 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-z/tests.stdout) |
-| Core Lean | 80 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. The expanded 20 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-aa/tests.stdout) |
+| Core Lean | 82 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -306,3 +306,13 @@ For positive e the sum of the first e Frobenius powers lands in the rational gro
 An independent derivation starts from any geometric R with [11]R=Q for a nonzero rational Q. Such a lift exists by surjectivity of multiplication. Put S=9(π−7)R. Then [11]S=−54Q=Q. The characteristic polynomial gives (π−1)(π−7)=−11π, so πS−S=−9Q. Iterating eleven times fixes S, as required. [pcc:unverified]
 
 The [Rust witness](../../suite/tests/cm19/eleven.rs) works modulo X¹¹−X−1. The polynomial divides X^(7¹¹)−X and has no linear factor, which proves irreducibility since eleven is prime. The order recurrence gave 1,977,296,453 points. The first successful abscissa was X+2. Multiplication by 16,341,293 produced S. Repeated addition and binary multiplication agreed throughout its order-121 subgroup. On that subgroup π acted by 23 and the unscaled trace by 11. Thus the trace is onto even in this example where no retraction exists. [pcc:unverified]
+
+## Minimum exponent when the whole extension is the domain
+
+Write e=du with d=11ᵛ and u prime to eleven. For this curve the smallest possible exponent of a finite abelian target admitting a homomorphism from E(F7ᵉ) injective on the rational subgroup is exactly 11d. For two copies, faithfulness on the whole rational product forces a subgroup isomorphic to two copies of the cyclic group of order 11d. These are structural bounds, independent of the cost of evaluating a map. [pcc:unverified]
+
+First consider degree d alone. The two roots of the Frobenius polynomial lift uniquely from 1 and 7 modulo eleven by Hensel's lemma. Call them λ and μ respectively. Since the polynomial takes value 11 at one and 1−μ is a unit, λ−1 has valuation one. For x congruent to one modulo eleven, the binomial expansion gives v₁₁(x¹¹−1)=1+v₁₁(x−1) for x≠1. Thus λᵈ−1 has valuation v+1. Meanwhile μᵈ is still 7 modulo eleven since d is one modulo ten. The point count (1−λᵈ)(1−μᵈ) therefore has eleven-part 11d. The two distinct eigenvalues modulo eleven imply a one-dimensional fixed space on E[11], so the eleven-primary subgroup H at degree d is cyclic. [pcc:unverified]
+
+Every nontrivial subgroup of H contains its order-eleven subgroup, which is E(F7). Hence any map faithful on rational inputs is injective on H. The same kernel argument works on H² since any nonzero subgroup contains a point of order eleven. To attain the bound, take relative trace from degree e to d. It acts by u on H. If the degree-d group has order 11d·a, follow trace by the scalar a·(au)⁻¹, with the inverse taken modulo 11d. This kills the prime-to-eleven part and fixes H. It works coordinatewise and transports across the mixed isomorphism under the earlier hypotheses. The image need not consist of rational points when d>1. [pcc:unverified]
+
+The [35 companion checks](combined-aa/tests.stdout) used v=0 through 6 with u=1,2,5,10,13. All seven determinant valuations matched exactly. The lifted vector separated one digit higher and relative trace scaled by the inverse of u fixed it at the predicted precision. At u=10 the independent order-eleven direction was rational over the extension and mapped to zero. These are module checks. Z supplies the separate degree-eleven point calculation. [pcc:unverified]

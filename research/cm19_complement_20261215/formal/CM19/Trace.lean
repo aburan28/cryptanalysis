@@ -59,4 +59,24 @@ theorem scaledTraceIdentity (e k t x:R) (bezout:k*e = 1+11*t) (torsion:11*x=0) :
 #print axioms mapRepeat
 #print axioms divisionObstruction
 #print axioms scaledTraceIdentity
+
+-- A unit correction after extracting eleven from the geometric sum.
+def correctionEleven (t:R) :=
+  5*t + 15*t^2 + 30*t^3 + 42*t^4 + 42*t^5 + 30*t^6 +
+    15*t^7 + 5*t^8 + t^9
+
+theorem liftEleven (s:R) :
+    (1+11*s)^11 - 1 =
+    11*(11*s)*(1 + correctionEleven (11*s) + (11*s)^9*s) := by
+  unfold correctionEleven
+  grind
+
+theorem correctionResidue (s:R) (h:(11:R)=0) :
+    1 + correctionEleven (11*s) + (11*s)^9*s = 1 := by
+  rw [h]
+  unfold correctionEleven
+  grind
+
+#print axioms liftEleven
+#print axioms correctionResidue
 end CM19

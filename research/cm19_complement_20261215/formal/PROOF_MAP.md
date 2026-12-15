@@ -102,3 +102,7 @@ Boundary.lean proves the complementary-pair identity, the four terminal factoriz
 ## Z retraction
 
 Trace.lean formalizes preservation of repeated addition and the obstruction from a nonzero divisible input for arbitrary zero-preserving additive maps. It also checks the scaled trace identity in a commutative ring. Irreducibility, point arithmetic, field inclusions and the Frobenius interpretation remain computational or written. [pcc:unverified]
+
+## AA valuation step
+
+Trace.lean checks the exact binomial factorization for a single lift and the correction factor modulo eleven. Hensel lifting, point counts, cyclicity, the subgroup argument and the relative trace construction remain written. [pcc:unverified]
