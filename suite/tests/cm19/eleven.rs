@@ -3056,3 +3056,129 @@ fn cm19_splitting_fields() {
         println!("{}", json!({"degree":e,"splitting":degrees}));
     }
 }
+
+type RingMatrix = [[i64; 2]; 4];
+
+fn ring_action(f: Field, [p, q]: [Point; 2], [a, b, c, d]: RingMatrix) -> [Point; 2] {
+    let pi = |p, s: [i64; 2], t: [i64; 2]| {
+        if s[1] != 0 || t[1] != 0 {
+            f.pi(p)
+        } else {
+            None
+        }
+    };
+    let fp = pi(p, a, c);
+    let fq = pi(q, b, d);
+    let row = |[i, j], [k, l]| {
+        let mut terms = [(i, p), (j, fp), (k, q), (l, fq)]
+            .into_iter()
+            .filter(|&(n, _)| n != 0)
+            .map(|(n, x): (i64, Point)| {
+                let t = leading(f, n.abs(), x);
+                if n < 0 {
+                    t.map(|(x, y)| (x, scale(-1, y)))
+                } else {
+                    t
+                }
+            });
+        let first = terms.next().unwrap();
+        terms.fold(first, |x, y| f.add(x, y))
+    };
+    [row(a, b), row(c, d)]
+}
+
+pub(super) fn measure_polar_chain(steps: &[RingMatrix], matrix: RingMatrix, prefixes: &[Matrix]) {
+    take_cost();
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let (table, t) = primary_table(f);
+    let tt = f.add(t, t);
+    let coeff = quotient(COMPLEMENT);
+    let apply = |p| apply_quotient(f, p, f.pi(p), coeff[0], coeff[1], true);
+    let setup = take_cost();
+    let mut panel = Vec::new();
+    for x in 0..11 {
+        for y in 0..11 {
+            let i = x + 11 * y;
+            let j = y + 11 * x;
+            panel.push(([i, j], [f.add(table[i], t), f.add(table[j], tt)]));
+        }
+    }
+    println!("{}", json!({"setup":setup,"generation":take_cost()}));
+    let scalar = (coeff[0] + 23 * coeff[1]) % 121;
+    for index in 0..12 {
+        let b = index % 11;
+        let mut totals = [[[0; 4]; 2]; 4];
+        let mut counts = [0; 2];
+        let mut checks = [0; 4];
+        for &(mut ij, mut pair) in &panel {
+            if index == 11 {
+                ij.swap(0, 1);
+                pair.swap(0, 1);
+            }
+            let [i, j] = ij;
+            let r = (i + b * j) % 121;
+            let want = (r % 11 == 0).then_some([table[r], table[(r + 11 * j) % 121]]);
+            let cell = usize::from(want.is_some());
+            counts[cell] += 1;
+            let [z, q] = pair;
+            let prepare = || {
+                let w = if b == 0 {
+                    z
+                } else {
+                    f.add(z, leading(f, b as i64, q))
+                };
+                let x = apply(w);
+                if x.is_some_and(|(a, b)| a[1..] != [0; 10] || b[1..] != [0; 10]) {
+                    return None;
+                }
+                Some([x, apply(q)])
+            };
+            let literal = || prepare().map(|v| steps.iter().fold(v, |x, &m| ring_action(f, x, m)));
+            assert_eq!(literal(), want);
+            let raw = take_cost();
+            assert_eq!(prepare().map(|v| ring_action(f, v, matrix)), want);
+            let collapsed = take_cost();
+            assert_eq!(
+                prepare().map(|[x, y]| {
+                    let first = f.add(x, x);
+                    [first, f.add(first, leading(f, 22, y))]
+                }),
+                want
+            );
+            let reduced = take_cost();
+            assert_eq!(
+                paired_readout(f, pair, b as i64, coeff, Readout::Trace),
+                want
+            );
+            let shared = take_cost();
+            assert_eq!(literal(), want);
+            assert_eq!(take_cost(), raw);
+            for (sum, cost) in totals.iter_mut().zip([raw, collapsed, reduced, shared]) {
+                if cell == 0 {
+                    assert_eq!(cost, raw);
+                }
+                for (a, v) in sum[cell].iter_mut().zip(cost) {
+                    *a += v;
+                }
+            }
+            if let Some(mut v) = prepare() {
+                for (&step, &[a, b, c, d]) in steps.iter().zip(prefixes) {
+                    v = ring_action(f, v, step);
+                    let at = |x: i64, y: i64| {
+                        table[((x * r as i64 + y * j as i64) * scalar % 121) as usize]
+                    };
+                    assert_eq!(v, [at(a, b), at(c, d)]);
+                }
+            }
+            for (a, v) in checks.iter_mut().zip(take_cost()) {
+                *a += v;
+            }
+        }
+        assert_eq!(counts, [110, 11]);
+        println!(
+            "{}",
+            json!({"row":index,"counts":counts,"verification":checks,"rejected":totals[0][0],"accepted":totals.map(|x|x[1])})
+        );
+    }
+}

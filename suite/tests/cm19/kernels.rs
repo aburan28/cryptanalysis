@@ -902,3 +902,20 @@ fn cm19_polar_saturation() {
         }
     }
 }
+
+#[test]
+fn cm19_polarized_points() {
+    let mut all = transitions_at(3);
+    let n = all.len();
+    all.extend(transitions_at(11));
+    let path = [21, 5, 30, 13, 33, 23, 0, 17, 7, 167];
+    replay_polar(&all, &path, n, 1);
+    let steps = path.map(|i| all[i].entries);
+    let mut m = ONE;
+    let prefixes = steps.map(|t| {
+        m = compose_order(t, m);
+        residue_matrix(m)
+    });
+    assert_eq!(m, [[369, -147], [330, 33], [462, 123], [513, 147]]);
+    super::eleven::measure_polar_chain(&steps, m, &prefixes);
+}
