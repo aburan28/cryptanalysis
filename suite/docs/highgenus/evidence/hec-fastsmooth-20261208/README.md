@@ -50,6 +50,15 @@ of trials, the linear algebra, or the asymptotic exponent (H4 slopes overlap: `f
 1.106→1.083). The distance remaining is the gap between this toy within-engine model and a real matched-rho
 wall-clock crossover at scale, which this lever does not close. `[pcc:unverified]`
 
+> **These rho ratios are not comparable across `nb`, and a value below 1 is an instance artifact, not a win.**
+> Carried over from the findings of levers 5 and 7 of this programme: the figures are confounded by the planted
+> subgroup size `N`, because the matched-rho model scales with `√N` while the index calculus is essentially
+> `N`-independent. So a cell at one `nb` cannot be set beside a cell at another, the apparent fall of the ratio
+> from nb 40 to nb 52 is that confound and not a trend, and no claim here rests on these numbers. **The verdict of
+> this study does not depend on them at all**: the lever leaves `S = group operations / √N` unchanged by
+> construction (E0), so the only quantity it moves is the per-trial field-operation constant, measured by the
+> on/off ratios in T1. The column is kept for continuity with the predecessor studies. `[pcc:unverified]`
+
 ## Setup
 
 `ca-ic hec <arm> --model hyperelliptic --genus 3 --source jacobi --n-bits NB,56 --seed SEED --no-fold
