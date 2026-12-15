@@ -2105,6 +2105,24 @@
         "JointEndpoints.endpoint",
         "JointEndpoints.twoFamilies"
       ]
+    },
+    "suite/research/multiset_site93_20261214/Site93.lean": {
+      "sha256": "e57e2177e8f1212ee0a77a79e2e8751a9000ca0ac778ea1b9bb38cd06935d58c",
+      "project_inputs": {
+        "suite/research/multiset_site93_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_site93_20261214/lakefile.toml": "6dff3df02c89dc23faf8a4fdfa50f1fc11273983145870bdb26a28421e3d1a26"
+      },
+      "requested": [
+        "exchange",
+        "minimum",
+        "interval"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "Site93.exchange",
+        "Site93.minimum",
+        "Site93.interval"
+      ]
     }
   }
 }
