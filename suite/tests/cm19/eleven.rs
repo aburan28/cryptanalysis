@@ -65,7 +65,7 @@ impl Field {
     }
     fn pi(self, p: Point) -> Point {
         let (x, y) = p?;
-        self.checked(self.pow(x, 7), self.pow(y, 7))
+        self.checked(self.seventh(x), self.seventh(y))
     }
     fn add(self, p: Point, q: Point) -> Point {
         charge(3);
@@ -3915,6 +3915,118 @@ fn cm19_pair_controls() {
             let r = split_cost(method, fresh);
             assert_eq!((r.0, r.1), (baseline.0, baseline.1));
             assert_eq!(r, split_cost(method, fresh));
+        }
+    }
+}
+
+thread_local! {
+    static LINEAR: std::cell::RefCell<Option<[Element;11]>> = const {std::cell::RefCell::new(None)};
+    static APPLIED:std::cell::Cell<u64> = const {std::cell::Cell::new(0)};
+}
+fn apply_columns(columns: &[Element; 11], x: Element) -> Element {
+    let mut result = [0; 11];
+    for (col, a) in columns.iter().zip(x) {
+        for (r, b) in result.iter_mut().zip(col) {
+            *r += a * b;
+        }
+    }
+    result.map(|v| v % 7)
+}
+impl Field {
+    fn seventh(self, x: Element) -> Element {
+        LINEAR.with_borrow(|matrix| {
+            if let Some(cols) = matrix {
+                assert_eq!((self.a, self.b), (1, 1));
+                APPLIED.set(APPLIED.get() + 1);
+                apply_columns(cols, x)
+            } else {
+                self.pow(x, 7)
+            }
+        })
+    }
+    fn columns(self) -> [Element; 11] {
+        let mut c = [[0; 11]; 11];
+        c[0][0] = 1;
+        c[1][7] = 1;
+        for i in 2..11 {
+            c[i] = self.mul(c[i - 1], c[1]);
+        }
+        c
+    }
+}
+struct ResetLinear;
+impl Drop for ResetLinear {
+    fn drop(&mut self) {
+        LINEAR.set(None);
+    }
+}
+fn base_counts([m, a, s, _]: Cost, calls: u64) -> [u64; 2] {
+    [
+        141 * m + 11 * s + 121 * calls,
+        141 * m + 11 * a + 121 * calls,
+    ]
+}
+fn matrix_pair(name: &str, fresh: bool, baseline: u64, run: impl Fn() -> Cost) {
+    APPLIED.set(0);
+    let before = run();
+    assert_eq!(before[0], baseline);
+    assert_eq!(APPLIED.get(), 0);
+    let f = Field { a: 1, b: 1 };
+    take_cost();
+    let cols = f.columns();
+    let init = take_cost();
+    assert_eq!(init, [9, 0, 0, 0]);
+    assert!(LINEAR.replace(Some(cols)).is_none());
+    let reset = ResetLinear;
+    let after = run();
+    drop(reset);
+    let calls = APPLIED.get();
+    assert_eq!(before[0], after[0] + 6 * calls);
+    assert_eq!(before[1..], after[1..]);
+    let charged = std::array::from_fn(|i| after[i] + init[i]);
+    println!(
+        "{}",
+        json!({"name":name,"fresh":fresh,"calls":calls,"before":before,"after":charged,"power_base":base_counts(before,0),"linear_base":base_counts(charged,calls),"warm_base":base_counts(after,calls)})
+    );
+}
+
+#[test]
+fn cm19_linear_shift() {
+    let f = Field { a: 1, b: 1 };
+    let cols = f.columns();
+    for (i, &col) in cols.iter().enumerate() {
+        let mut x = [0; 11];
+        x[i] = 1;
+        assert_eq!(f.pow(x, 7), col);
+        assert_eq!(apply_columns(&cols, x), col);
+        assert_eq!((0..11).fold(x, |v, _| apply_columns(&cols, v)), x);
+    }
+    for fresh in [false, true] {
+        for (arm, base) in [
+            (Arm::TenFirst, [125711, 194781]),
+            (Arm::SharedTen, [125076, 195606]),
+            (Arm::CachedSeven, [158504, 245370]),
+        ] {
+            matrix_pair(&format!("{arm:?}"), fresh, base[usize::from(fresh)], || {
+                let (_, s, p, a, b) = measure_panel(arm, fresh);
+                std::array::from_fn(|i| s[i] + p[i] + a[i] + b[i])
+            });
+        }
+        for (method, base) in [
+            (SplitMethod::Rotated, [184904, 306210]),
+            (SplitMethod::PrimaryPair, [287536, 459006]),
+            (SplitMethod::OtherPair, [343083, 585687]),
+            (SplitMethod::Scalar, [519208, 855582]),
+        ] {
+            matrix_pair(
+                &format!("{method:?}"),
+                fresh,
+                base[usize::from(fresh)],
+                || {
+                    let (s, p, e) = split_cost(method, fresh);
+                    std::array::from_fn(|i| s[i] + p[i] + e[i])
+                },
+            );
         }
     }
 }
