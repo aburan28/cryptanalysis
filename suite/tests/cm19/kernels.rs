@@ -5147,3 +5147,51 @@ fn cm19_bridge_minimum() {
         serde_json::json!({"tested":tested,"counts":counts,"first":first,"best":best})
     );
 }
+
+#[test]
+fn cm19_direct_trace_minimum() {
+    let norms = norm_buckets(9 * 729);
+    let trace = frobenius_value([1; 11]);
+    assert_eq!(norm(trace), 11 * K_ORDER);
+    let mut first = [None; 2];
+    let mut counts = [0u64; 2];
+    let mut tested = 0u64;
+    let reduction = |[a, b]: Order| (a + b).rem_euclid(11);
+    for h in 1..=729 {
+        let right: Vec<_> = completed_shell(&norms, true, 2 * h)
+            .into_iter()
+            .filter(|&[b, d]| reduction(b) == 1 && reduction(d) == 1)
+            .collect();
+        for [a, c] in completed_shell(&norms, true, 3 * h) {
+            if reduction(a) != 0 || reduction(c) != 1 {
+                continue;
+            }
+            for &[b, d] in &right {
+                tested += 1;
+                if inner(true, [a, c], [b, d]) != [2 * h, h] {
+                    continue;
+                }
+                let m = [a, b, c, d];
+                let sep = bridge_check(m, h);
+                verify_mixed(m, h);
+                let full = m.map(|v| mul(v, trace));
+                verify_mixed(full, h * norm(trace));
+                assert_eq!(residue_matrix(full), [0, 11, 11, 11]);
+                let lambda = 12_424_425;
+                for [x, y] in full {
+                    assert_eq!((x + lambda * y) % K_ORDER, 0);
+                }
+                let det = add(mul(full[0], full[3]), mul([-1, 0], mul(full[1], full[2])));
+                assert_eq!(det[0] % 7 != 0, sep);
+                for i in 0..=usize::from(sep) {
+                    counts[i] += 1;
+                    first[i].get_or_insert((h, m, full, det));
+                }
+            }
+        }
+    }
+    println!(
+        "{}",
+        serde_json::json!({"tested":tested,"counts":counts,"first":first})
+    );
+}

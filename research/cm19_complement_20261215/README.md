@@ -1211,3 +1211,9 @@ Compose the twelve CA steps at k=2, the five DU steps and the thirteen CA steps 
 The direct control dominates on both panels. Precomposing each block reverses its ranking relative to literal steps under translation. The geometric construction establishes realizability but gives no measured solver advantage. [pcc:unverified]
 
 Build the Two transfers report from reports with two passes of pdflatex on run-20261215T2314Z/bridge.tex. The [integrated target](combined-dv/tests.stdout) and [isolated lint](lint-dv/command) share a source revision.
+
+## DW. A smaller polarized intermediate matrix
+
+For the exact target the first output forces s=0 modulo 121 and bk=1 modulo eleven. The difference forces tl=1 modulo eleven. These imply the residue matrix is invertible since its determinant reduces to −bt. Each outer block contributes multiplier 11·N(U)·3ⁿ with n at least eleven. Factoring out (11·N(U))²·3²² leaves score h·3^(n(k)+n(l)−22). DV has score 729, so no h above 729 can improve or tie it. [pcc:unverified]
+
+[DW](dw/tests.stdout) at GitHub 1c743bfcae15 checked 42,188,204 column pairs after the row-sum and unit filters. Completing the norm square as in BG covers each shell. The off-diagonal product and a second full matrix multiplication verify the polarized identity. There are 8,668 eligible matrices through 729, including 7,060 separable ones. The first multiplier is twelve and the minimum score is 36 in both cases. One minimizer has integral rows (2,−2) and (3,3) with k=5 and l=2. Its determinant is twelve, s=0, bk=−10 and tl=12. Thus both required products equal one modulo eleven. This result keeps the prescribed outer family and bases. [pcc:unverified]
