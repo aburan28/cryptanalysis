@@ -243,3 +243,67 @@ pilot and no measured cell of this study exist, so every amendment below is pre-
 
   **Still not authorised by this amendment:** implementation. No engine code, no pilot and no measured cell may be started until the orchestrator
   releases them. `[pcc:unverified]`
+
+### Amendment 2 (2026-12-15, before any pilot or measured cell of this study)
+
+**What this replaces.** The section "What would be built" (a new default-off `--reduced-base <alpha>` flag implemented in
+`suite/src/highgenus/`, with unit tests and the clippy gate) and the baseline section's conclusion that "the reduced-base double-large-prime
+path is a **new capability** that does not exist yet".
+
+**Why.** That conclusion was drawn from the null study's measured raw, which does show the regime absent **in those runs**
+(`factor_base.limit = 0`, `size == size_before_limit`, `large_primes.columns = 0`). The inference from "absent in those runs" to "absent from
+the engine" was wrong. The capability ships today, and the two halves of it are exactly the frozen semantics:
+
+- **The reduced base** is `--fb-limit <N>` ("Keep only this many places, degree first (a reduced factor base); 0 keeps all.",
+  `suite/src/cli/tools/ic/hec.rs:134`). It is applied through `ordered_factor_base` (`suite/src/highgenus/pipeline.rs:4303`), which sorts by
+  `(degree, pi.c, r.c)` and truncates -- a deterministic, seed-independent prefix of the engine's existing stable place ordering, which is what
+  this pre-registration froze. Nothing restricts it to the decomposition source: `fb_limit_eff` (`pipeline.rs:4808`) falls through to
+  `params.fb_limit` on the line path.
+- **The large primes** are `--large-primes <k>`, already wired into the line path: `collect_line_relations`
+  (`suite/src/highgenus/lines.rs:430`) resolves each line's intersection places through `resolve_places`
+  (`suite/src/highgenus/ic.rs:531`), which admits up to `max_per_relation` distinct out-of-base places as large-prime columns and feeds the
+  existing singleton-filtering and elimination machinery.
+
+**Measured, before amending, rather than read off the flag names** (the fold study's lesson applied one level up). Scratch probe at the
+smallest rung `P = 2003` with pilot seed `2170582160`, single-threaded, both arms on the same instance:
+
+| | `factor_base.size` | `size_before_limit` | `limit` | `recovered` | `group.n` | `large_primes.accepted_by_count` | `large_primes.columns` | `verified` |
+|---|---|---|---|---|---|---|---|---|
+| `base` (no added flags) | 2004 | 2004 | 0 | 2382784 | 14727463 | (no block) | (no block) | true |
+| `--fb-limit 1002 --large-primes 2` | 1002 | 2004 | 1002 | 2382784 | 14727463 | `[424, 888, 492]` | 839 | true |
+
+So the base really is reduced to `alpha = 0.5`, large primes really are formed and combined (888 one-large-prime and 492 two-large-prime
+relations, 839 large-prime columns), and the same logarithm and the same `group.n` come back. The regime the null study could not reach is
+entered **with no engine change**. `[pcc:unverified]`
+
+**What the arms become.** `dlp` = `--fb-limit <N> --large-primes 2`, `dlp1` = `--fb-limit <N> --large-primes 1`, with
+`N = round(ALPHA * factor_base.by_degree[1])` taken from the `base` arm of the **same cell**, so `N` is a function of the instance and
+`ALPHA` alone and is still never chosen on outcomes. `ALPHA` stays frozen at 0.5. At `P = 2003` that is `N = 1002`.
+
+**Consequences for the gates, stated now and not after the outcome.**
+
+- **G0 is now vacuous, and is reported as vacuous rather than as a gate that passed.** G0 asks that new code not disturb the default path;
+  this amendment writes no engine code, so there is nothing that could disturb it. Reporting a vacuous gate as a pass would be exactly the
+  accounting move this study's own decision rules forbid.
+- **E0 stands unchanged** and is already met in the probe above (same `recovered`, same `group.n`).
+- **P3 is confirmed before the measured grid**, by the probe above, and is reported that way -- as a design precondition that was verified,
+  not as a prediction the grid tested. [pcc:unverified]
+- **No implementation, unit tests or clippy gate are required**, so that part of the execution rules is **not applicable** for the stated
+  reason, rather than silently skipped. The "Rust first" rule is satisfied: the capability is already Rust in the suite and the study drives
+  the existing `ca-ic` release binary; nothing is prototyped in Sage or `python3`.
+
+**The fold interaction, checked from data.** `params.fb_limit == 0` and `!lp_on` (`lp_on = params.large_primes > 0`) are both preconditions
+of the fold plan (`suite/src/highgenus/pipeline.rs:5249-5251`), so a reduced base or any large prime disables the superelliptic fold -- which
+would confound every `base`-vs-`dlp` comparison if the fold were active on this model. It is not: neither probe run above reports a `fold`
+block at all, consistent with a general smooth plane quartic not being superelliptic and so having no `y -> zeta_m y` automorphism to fold.
+The exclusion therefore introduces no confound **on `--model plane-quartic`**, and this is stated before the grid rather than discovered in it.
+If any measured cell does report a fold block, the affected comparison is reported as confounded. `[pcc:unverified]`
+
+**Not a result.** The probe is a feasibility check on a **pilot** seed and contributes to no verdict, no median and no table. Its `total`
+figures are deliberately not quoted here as an outcome; the measured grid's three measured seeds decide H1, and prediction P5 (that `dlp`
+need not beat `base` on a ladder this small, and may be worse at the smallest size) still stands untouched. `[pcc:unverified]`
+
+**Unchanged by this amendment:** `ALPHA` frozen at 0.5 and never tuned on outcomes; E0; the `nb` pinning of Amendment 1 and its residual-spread
+disclosure; the `class_size` rho-denominator check; counted units primary and wall secondary behind the A/A floor; the ladder
+`{2003, 8009, 20011, 40009}`; the seed manifest; the decision rules and stop/kill conditions. All arms of a cell still share one instance.
+`[pcc:unverified]`
