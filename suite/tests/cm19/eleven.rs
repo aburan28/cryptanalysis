@@ -3784,3 +3784,96 @@ fn cm19_order_mixture() {
         json!({"arms":format!("{arms:?}"),"sizes":sizes,"totals":totals})
     );
 }
+
+fn screened_cost(f: Field, p: Point, arm: Arm) -> (Option<Point>, Cost, [u64; 2]) {
+    let Some((x, y)) = p else {
+        return (Some(None), [0; 4], [1, 0]);
+    };
+    let mut constant = true;
+    let mut compared = 0;
+    for &c in x[1..].iter().chain(&y[1..]) {
+        constant &= c == 0;
+        compared += 1;
+    }
+    let (out, cost) = if constant {
+        (Some(p), [0; 4])
+    } else {
+        class_cost(f, p, arm)
+    };
+    (out, cost, [1, compared])
+}
+
+#[test]
+fn cm19_rational_shortcut() {
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let x = digits(9);
+    let g = f.checked(x, f.pow(f.rhs(x), (SIZE + 1) / 4));
+    let arms = [
+        Arm::SharedTen,
+        Arm::TenFirst,
+        Arm::TenSecond,
+        Arm::CachedSeven,
+    ];
+    let mut rows = std::collections::BTreeMap::new();
+    for a in [1, 11, 121] {
+        for b in [1, 23, LARGE, COMPLEMENT] {
+            let d = a * b;
+            let p = f.times(121 * COMPLEMENT / d, g);
+            let expected = (a != 121).then(|| f.times(COMPLEMENT, p));
+            let costs = arms.map(|arm| {
+                let (out, base) = class_cost(f, p, arm);
+                let (check, cost, scan) = screened_cost(f, p, arm);
+                assert_eq!(out, expected);
+                assert_eq!(check, expected);
+                assert_eq!(scan, [1, if d == 1 { 0 } else { 20 }]);
+                assert_eq!(cost, if 11 % d == 0 { [0; 4] } else { base });
+                cost
+            });
+            assert!(costs[1][0] <= costs[0][0]);
+            rows.insert(d, costs);
+            println!("{}", json!({"order":d,"costs":costs}));
+        }
+    }
+    for fresh in [false, true] {
+        for (index, arm) in arms.into_iter().enumerate() {
+            let (base, setup, fixture, _, _) = measure_panel(arm, fresh);
+            take_cost();
+            assert!(f.irreducible());
+            assert_eq!(take_cost(), setup);
+            let (panel, inputs) = panel_inputs(f, fresh);
+            assert_eq!(panel, fixture);
+            let mut scan = [0u64; 2];
+            let mut totals = [[0u64; 4]; 2];
+            let mut predicted = [[0u64; 4]; 2];
+            for (i, y, z, p) in inputs {
+                let (out, cost, checks) = screened_cost(f, p, arm);
+                assert_eq!(out, (i % 11 == 0).then_some(y));
+                let a = if i == 0 {
+                    1
+                } else if i % 11 == 0 {
+                    11
+                } else {
+                    121
+                };
+                let b = if z.is_some() { COMPLEMENT } else { 1 };
+                let row = usize::from(out.is_some());
+                for (v, n) in scan.iter_mut().zip(checks) {
+                    *v += n;
+                }
+                for (v, n) in totals[row].iter_mut().zip(cost) {
+                    *v += n;
+                }
+                for (v, n) in predicted[row].iter_mut().zip(rows[&(a * b)][index]) {
+                    *v += n;
+                }
+            }
+            assert_eq!(totals, predicted);
+            let total = setup[0] + panel[0] + totals[0][0] + totals[1][0];
+            println!(
+                "{}",
+                json!({"arm":format!("{arm:?}"),"fresh":fresh,"scan":scan,"base":base,"total":total,"totals":totals})
+            );
+        }
+    }
+}
