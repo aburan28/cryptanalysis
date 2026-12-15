@@ -58,3 +58,7 @@ CM19.mixedInverse derives the left inverse from the original pairing data, addit
 ## L iterates
 
 [Chain.lean](CM19/Chain.lean) gives the geometric sum identity, the exact power of the triangular map, the kernel equivalence for every depth, the conserved linear combination and the fifth return on groups of exponent dividing eleven. The identification with the conjugated Jacobian map uses the pairing and surjectivity arguments in K. Degree and separability rely on the geometric interpretation.
+
+## M kernel fields
+
+[CM19/Lift.lean](CM19/Lift.lean) proves the fourth-power factorization and norm, the exact cubing formula, its iteration, invertibility of the normalized factor in characteristic three and the residual exponent expansion. The argument that a lifted endomorphism is invertible on E[3ⁿ] by its reduction, the rank-two description, and counting the kernel are external.
