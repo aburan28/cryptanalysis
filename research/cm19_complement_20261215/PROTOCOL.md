@@ -549,3 +549,11 @@ For an integral mixed-to-mixed intermediate matrix of multiplier h require s=0 m
 ## DX. Direct mixed polarized realization of the trace pair
 
 Prove the entrywise divisibility condition by T for every integral matrix inducing (TQ,TQ+TW) on H². Reduce the mixed multiplier problem to a residual matrix acting by rows (0,1),(1,1) modulo π−1. Search completed shells through residual multiplier 729 for both unrestricted and separable minima. Check any winner by Gram identity, primary and complementary actions and determinant. Preserve the finite exclusion if none qualify. Compare geometric multipliers with DW separately from evaluation costs. Same limits as AC. [pcc:unverified]
+
+## DY. Independent reconstruction of both minimum problems
+
+Use the other completion of the mixed norm and determine the second column from the first and the determinant as in BI. Through h=67 inclusive test direct residual and exact intermediate conditions independently. Recover the unrestricted and separable direct minima and intermediate score and confirm the displayed witnesses occur. The bound 67 includes every feasible improvement to 36, since the score is at least h. Check the arithmetic leading to the full multiplier ratio with arbitrary precision. Same limits as AC. [pcc:unverified]
+
+## DZ. Compare minimum-degree constructions on the trace pair
+
+Use DV's two complete panels with the same DP counter, output oracle and subtraction. Compare the explicit DW matrix between the CA paths with k=5 and l=2, the two DX matrices applied as full endomorphisms, their residual actions on the pair of traces, and the direct two traces plus sum. Replay each arm with shared field setup rules. Distinguish the cost of evaluating an integral presentation from its restricted action. Same limits as AC. [pcc:unverified]
