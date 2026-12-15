@@ -466,3 +466,15 @@ On the product of the two small components the normalized ring is Z/253 by the C
 | 215 | 248 |
 
 Both one-letter continuations of the missing scalar matrix had 68 representations at length 32. The test checked a witness for each nonempty target on both basis columns of both original coordinate groups. The determinant of the missing pair reappears at 86. The check isolates the last obstruction. The complete frontier in AN supplies uniqueness. This is an action on R and the order-23 subgroup only. It neither classifies the 710491 component at length 32 nor supplies a solver improvement. [pcc:unverified]
+
+## The joint image on the entire stable domain in degree eleven
+
+Put p=710491. The stable domain D is the direct sum of cyclic groups of orders 11, 23 and p. Use the basis (wT,O),(O,T) on each component, taking T to mean a generator of that component. Since wb=5 this normalization is invertible on each. Write A and B for the two normalized letters from U. The [AP check](ap/tests.stdout) found orders 5, 11 and 710490 for the determinant three on these components. In each case both letters have that same order, since their eigenvalues are one and three. [pcc:unverified]
+
+**The union over all lengths consists of every matrix triple with determinants given by one common power of three.** The length constraint matters. Since 710490 is a multiple of 55, the determinant on the large component fixes both smaller determinants. There is no further restriction in this union. [pcc:unverified]
+
+Here is an explicit reason. The normalized matrix M=B¹¹⁹⁶A² modulo p has repeated eigenvalue 130625 and is nonscalar. Raising it to e=130730160 kills both small actions since e is divisible by 1320 and 12144, multiples of the exponents of the two small general linear groups. Indeed a semisimple element has order dividing q²−1 and the unipotent part has order dividing q in these prime fields. The exponent e also kills the repeated eigenvalue and is prime to p. Thus the power on the large component is U=I+N with N nonzero and N²=0. AP checked M on both original coordinate columns using the 1198 letters, and the powered columns via the two-term binomial formula. [pcc:unverified]
+
+The conjugate V=AUA⁻¹ is also identity on both small components. The first columns of U−I and V−I have determinant 262667 modulo p. In the basis of these two columns the unipotents are nontrivial upper and lower shears. Their powers give every shear since the field is prime. These generate SL₂ by elimination. All inverses used here are positive powers since the matrices have finite order. [pcc:unverified]
+
+For a desired compatible triple choose a length at least 32 in the required residue class modulo 710490. AN realizes the two desired small matrices at this length. The large output then has the right determinant, and a correction in SL₂ on the left fixes it without changing the small components. The correction may increase the length. This argument gives no precise minimum for full saturation on D². It concerns only the group action and yields no scalar recovery improvement. [pcc:unverified]
