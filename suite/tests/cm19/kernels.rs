@@ -5204,63 +5204,33 @@ const TRACE_MINIMA: [Block; 2] = [
 
 #[test]
 fn cm19_independent_trace_matrices() {
-    let norms = norm_buckets(6 * 67);
     let mut direct = [i64::MAX; 2];
     let mut bridge = [i64::MAX; 2];
     let mut score = [i64::MAX; 2];
     let mut seen = [false; 3];
     let mut count = 0u64;
-    for h in 1..=67 {
-        let dets = determinant_shell(h);
-        for i in 0..=6 * h {
-            for &a in &norms[i as usize] {
-                for &z in &norms[(6 * h - i) as usize] {
-                    let v = add(z, mul([1, 1], a));
-                    if v.iter().any(|x| x % 2 != 0) {
-                        continue;
-                    }
-                    let c = v.map(|x| x / 2);
-                    let left = [a, c];
-                    assert_eq!(inner(true, left, left), [3 * h, 0]);
-                    let f = inner(true, left, [[1, 0], [0, 0]]);
-                    let g = inner(true, left, [[0, 0], [1, 0]]);
-                    for &det in &dets {
-                        let lb = add(mul([2 * h, h], a), mul(g, det.map(|x| -x)));
-                        let ld = add(mul([2 * h, h], c), mul(f, det));
-                        if lb.iter().chain(&ld).any(|x| x % (3 * h) != 0) {
-                            continue;
-                        }
-                        let b = lb.map(|x| x / (3 * h));
-                        let d = ld.map(|x| x / (3 * h));
-                        let m = [a, b, c, d];
-                        assert_eq!(add(mul(a, d), mul(b, c).map(|x| -x)), det);
-                        verify_mixed(m, h);
-                        count += 1;
-                        let [p, q, r, s] = residue_matrix(m);
-                        let sep = usize::from(det[0] % 7 != 0);
-                        for j in 0..=sep {
-                            if [p % 11, q % 11, r % 11, s % 11] == [0, 1, 1, 1] {
-                                direct[j] = direct[j].min(h);
-                            }
-                            if (p + q) % 121 == 0 && q % 11 != 0 && (r + s) % 11 != 0 {
-                                let k = invertible_digit(q);
-                                let l = invertible_digit(r + s);
-                                bridge[j] = bridge[j].min(h);
-                                score[j] = score[j]
-                                    .min(h * 3i64.pow(minimum_depth(k) + minimum_depth(l) - 22));
-                            }
-                        }
-                        for (v, t) in [SHORT_BRIDGE, TRACE_MINIMA[0], TRACE_MINIMA[1]]
-                            .into_iter()
-                            .enumerate()
-                        {
-                            seen[v] |= m == t;
-                        }
-                    }
-                }
+    visit_mixed(67, |h, m, det| {
+        count += 1;
+        let [p, q, r, s] = residue_matrix(m);
+        let sep = usize::from(det[0] % 7 != 0);
+        for j in 0..=sep {
+            if [p % 11, q % 11, r % 11, s % 11] == [0, 1, 1, 1] {
+                direct[j] = direct[j].min(h);
+            }
+            if (p + q) % 121 == 0 && q % 11 != 0 && (r + s) % 11 != 0 {
+                let k = invertible_digit(q);
+                let l = invertible_digit(r + s);
+                bridge[j] = bridge[j].min(h);
+                score[j] = score[j].min(h * 3i64.pow(minimum_depth(k) + minimum_depth(l) - 22));
             }
         }
-    }
+        for (v, t) in [SHORT_BRIDGE, TRACE_MINIMA[0], TRACE_MINIMA[1]]
+            .into_iter()
+            .enumerate()
+        {
+            seen[v] |= m == t;
+        }
+    });
     assert_eq!(seen, [true; 3]);
     assert_eq!((bridge, score, direct), ([12; 2], [36; 2], [21, 67]));
     let t = Z::from(norm(frobenius_value([1; 11])));
@@ -5482,4 +5452,94 @@ fn cm19_separable_chain() {
         "{}",
         serde_json::json!({"divisions":tested,"split_mixed":minima})
     );
+}
+
+fn visit_mixed(limit: i64, mut visit: impl FnMut(i64, Block, Order)) {
+    let norms = norm_buckets(6 * limit);
+    for h in 1..=limit {
+        let dets = determinant_shell(h);
+        for i in 0..=6 * h {
+            for &a in &norms[i as usize] {
+                for &z in &norms[(6 * h - i) as usize] {
+                    let v = add(z, mul([1, 1], a));
+                    if v.iter().any(|x| x % 2 != 0) {
+                        continue;
+                    }
+                    let c = v.map(|x| x / 2);
+                    let left = [a, c];
+                    assert_eq!(inner(true, left, left), [3 * h, 0]);
+                    let f = inner(true, left, [[1, 0], [0, 0]]);
+                    let g = inner(true, left, [[0, 0], [1, 0]]);
+                    for &det in &dets {
+                        let lb = add(mul([2 * h, h], a), mul(g, det.map(|x| -x)));
+                        let ld = add(mul([2 * h, h], c), mul(f, det));
+                        if lb.iter().chain(&ld).any(|x| x % (3 * h) != 0) {
+                            continue;
+                        }
+                        let b = lb.map(|x| x / (3 * h));
+                        let d = ld.map(|x| x / (3 * h));
+                        let m = [a, b, c, d];
+                        assert_eq!(add(mul(a, d), mul(b, c).map(|x| -x)), det);
+                        verify_mixed(m, h);
+                        visit(h, m, det);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn cm19_join_trace() {
+    use std::collections::{BTreeMap, BTreeSet};
+    let mut targets = BTreeMap::<i64, BTreeSet<Block>>::new();
+    let mut checked = 0;
+    visit_mixed(153, |h, m, det| {
+        checked += 1;
+        if (det[0] % 7 != 0 || h == 21)
+            && (2..=h.isqrt()).any(|k| h % k == 0)
+            && residue_matrix(m).map(|v| v % 11) == TRACE_RESIDUE
+        {
+            assert!(targets.entry(h).or_default().insert(m));
+        }
+    });
+    let mut minima = [None; 2];
+    let mut shells = BTreeMap::new();
+    for (h, eligible) in targets {
+        let mut union = BTreeSet::new();
+        for k in (2..h).filter(|k| h % k == 0) {
+            for v in [k, h / k] {
+                shells.entry(v).or_insert_with(|| transitions_at(v));
+            }
+            for via in [false, true] {
+                let mut products = BTreeSet::new();
+                let mut paths = 0;
+                for r in shells[&k].iter().filter(|t| t.src && t.dst == via) {
+                    for l in shells[&(h / k)].iter().filter(|t| t.src == via && t.dst) {
+                        let m = compose_order(l.entries, r.entries);
+                        if trace_digit(m) == TRACE_RESIDUE && (h == 21 || bridge_check(m, h)) {
+                            verify_mixed(m, h);
+                            assert!(eligible.contains(&m));
+                            products.insert(m);
+                            union.insert(m);
+                            paths += 1;
+                            if h != 21 {
+                                minima[usize::from(via)].get_or_insert(h);
+                            }
+                        }
+                    }
+                }
+                println!(
+                    "{}",
+                    serde_json::json!({"h":h,"first":k,"mixed":via,"paths":paths,"products":products.len()})
+                );
+            }
+        }
+        println!(
+            "{}",
+            serde_json::json!({"h":h,"eligible":eligible,"distinct":union.len()})
+        );
+    }
+    println!("{}", serde_json::json!({"checked":checked,"minima":minima}));
+    assert_eq!(minima, [Some(153); 2]);
 }
