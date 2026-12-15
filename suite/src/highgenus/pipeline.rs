@@ -4050,6 +4050,15 @@ pub struct RunParams {
     /// machine word (a prime field `F_p` or an odd extension field `F_{p^k}`, e.g. `F_{p²}`);
     /// no-op elsewhere. Off by default. See [`super::cantor::HyperellipticCurve::fast_degree_one_places`].
     pub fast_places: bool,
+    /// Test whether a reduced divisor's Mumford `u(x)` is `1`-smooth with the
+    /// discriminant-accelerated [`super::poly::Poly::is_1_smooth_fast`] instead
+    /// of the generic squarefree + distinct-degree Frobenius (`--fast-smooth`).
+    /// The same accept/reject decision, with no random draws, so the relations,
+    /// the logarithm and the counted group operations are identical; only the
+    /// field operations and time of the per-trial smoothness test change.
+    /// `y² = f(x)` over a prime field of odd characteristic (`p >= 5`) only; a
+    /// no-op elsewhere. Off by default.
+    pub fast_smooth: bool,
     /// Use the explicit genus-3 addition and doubling formulas for the generic
     /// weight-3 case of `y² = f(x)`, `deg f = 7`, `h = 0` (`--explicit-add`),
     /// instead of generic Cantor composition and reduction. The same divisors
@@ -4118,6 +4127,7 @@ impl Default for RunParams {
             decomp_fold14: false,
             restart_comb: 0,
             fast_places: false,
+            fast_smooth: false,
             explicit_add: false,
             rho_predict_only: false,
             rho_automorphism: false,
@@ -4541,6 +4551,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
 ) -> Result<(Value, Option<RelationStore<C::Elem>>), String> {
     let t_all = Instant::now();
     prep.curve.set_fast_places(params.fast_places);
+    prep.curve.set_fast_smooth(params.fast_smooth);
     prep.curve.set_explicit_add(params.explicit_add);
     let ops_run0 = prep.curve.group_ops();
     let err = |e: HgError| e.to_string();
@@ -5681,6 +5692,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             "seconds": rel_seconds, "group_ops": rel_ops, "replay_group_ops": replay_ops,
             "restart_comb": params.restart_comb,
             "fast_places": params.fast_places,
+            "fast_smooth": params.fast_smooth,
             "explicit_add": params.explicit_add,
             "explicit_fallbacks": prep.curve.explicit_fallbacks(),
             "reused": reused.map(|(rows, other, from)| json!({
@@ -6454,6 +6466,7 @@ pub fn run_spec(spec: &CurveSpec, params: &RunParams) -> Result<Value, String> {
 /// Curve facts and the bound plan, without solving.
 pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams) -> Value {
     prep.curve.set_fast_places(params.fast_places);
+    prep.curve.set_fast_smooth(params.fast_smooth);
     prep.curve.set_explicit_add(params.explicit_add);
     let g = prep.genus as usize;
     let deg_f = prep.curve.rhs_degree();
