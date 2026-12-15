@@ -497,3 +497,7 @@ For each pair of distinct Frobenius powers on a full-order point, bound signed a
 ## DK. Remove the exceptional class by a rational coordinate check
 
 On validated input return the point directly when it is infinity or both coordinates are constant. Test this prefix on all four DI arms and all order classes. Replay both panels and recover totals from order weights. For a fixed scan charge the infinity test and twenty nonconstant coefficient comparisons on every affine input separately from field operations. Include the original unprefixed controls. Check whether the seventeen-shift graph weakly dominates CX on extension multiplications at every order. Keep control-flow and field counts separate. Same limits as AC. [pcc:unverified]
+
+## DL. Stronger split controls on coordinates
+
+Implement both minimum-weight DJ witnesses with cached successive shifts, a joint binary expansion starting at the leading column, and a precomputed sum only when a column needs it. Subtract the first result from P for the other component. Repeat both panels with DF's recomposition, leading-bit scalar baseline and rotated projection. Count all operations as in DF. Treat weight and evaluation cost as separate objectives. Same limits as AC. [pcc:unverified]
