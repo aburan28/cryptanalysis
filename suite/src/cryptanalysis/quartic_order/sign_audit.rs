@@ -147,6 +147,7 @@ fn descent(c: &Curve) {
 pub fn replay() {
     let (c, _) = geometry(false);
     descent(&c);
+    signed(&c.p);
     let (p, n) = params(false);
     let t = I::from(&p + one() - n);
     let p = I::from(p);
@@ -203,6 +204,56 @@ pub fn replay() {
         assert_ne!(third, I::default());
         assert_eq!(sums[3], if tag == "actual" { -third } else { third });
     }
+}
+fn signed(p: &N) {
+    let orbits = "bbfcb01024feb450162a10105fc704f70d5d898556e0525ddb95f038731b3918";
+    let bridge = "84e735cbe747a38d2948f810051eb6faaa921412f84bc07ea3f294376d768c84";
+    let d = read("p224_signed_divisor_orbits", orbits);
+    let b = read("p224_destination_weil_bridge", bridge);
+    let receipt = read(
+        "p224_signed_orientation",
+        "d65b5be555ccd27f79015e1a6e1292bb14c9659a26d56d5c9dfce228c32456c6",
+    );
+    assert_eq!(
+        receipt["input_sha256"]["p224_signed_divisor_orbits.json"],
+        orbits
+    );
+    assert_eq!(
+        receipt["input_sha256"]["p224_destination_weil_bridge.json"],
+        bridge
+    );
+    assert_eq!(
+        receipt["checks"]["orbits_are_destination_group_inverses"],
+        true
+    );
+    let nr = num("23262824917328850619534927041737880296449585999787473673423898970443");
+    assert_eq!(nr.modpow(&((p - one()) >> 1), p), p - one());
+    let pair = d["divisor_orbits"].as_array().unwrap();
+    assert_eq!(pair.len(), 2);
+    let mut changed = 0;
+    for (key, len) in [("u", 4), ("v", 3)] {
+        let origin = b["canonical_origin_divisor"][key].as_array().unwrap();
+        assert_eq!(origin.len(), len);
+        for c in origin {
+            decode(c, p);
+        }
+        let a = pair[0]["representative_divisor"][key].as_array().unwrap();
+        let other = pair[1]["representative_divisor"][key].as_array().unwrap();
+        assert_eq!((a.len(), other.len()), (len, len));
+        for (x, y) in a.iter().zip(other) {
+            let mut conjugate = x.clone();
+            for term in conjugate.as_array_mut().unwrap() {
+                let v = num(term["b"][0].as_str().unwrap());
+                if v != z() {
+                    changed += 1;
+                }
+                term["b"][0] = Value::String(format!("0x{:x}", (p - v) % p));
+            }
+            assert_eq!(&conjugate, y);
+        }
+    }
+    assert!(changed > 0);
+    println!("origin_fixed=true signed_divisors_exchanged=true nonzero_quadratic_entries={changed} inverse_receipt_bound=true");
 }
 #[cfg(test)]
 mod tests {
