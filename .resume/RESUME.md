@@ -82,8 +82,15 @@ Resumption session (pi, 2026-12-14 19:20 local = 2026-12-15 03:20 UTC onward):
   `m = 2, 3, 4`. The brief's general theorem is being written: a minimal polynomial ring in
   core Lean 4, `G^t(C) = prod (X - rho_i^{2^t})` by induction on `t`, and the membership
   equivalence over a field.
-- No panel cell has been run by this session; no measurement is recorded anywhere.
-Raw output, once produced, lands in
+- No panel cell had been run by this session before 2026-12-15T03:55Z; **first full run**
+  (commit `cfe253079`, 03:55-04:06 UTC, 11 min): every registered cell ran, 7056 samples, 0
+  disagreements, P1/P2/P5 hold, P3 fails (Graeffe dearer than the quotient-ring tower in
+  78/84 cells, fitted exponent 1.585/1.643), P4 fails in 9 cells; its outputs are kept in
+  `data-run1/` (never committed: over the size threshold; store only).
+- Code then gained the report tables (`src/tables.rs`), the in-product guard and label offsets
+  (commit `7632272ae`); the **second and published run** uses exactly those sources and writes
+  `data/`, `results-summary.json`, `report.svg`, `report.pdf`, `data/tables.md`.
+Raw output lands in
 `research/prime_field_graeffe_membership_20261214/data/` (per-sample JSONL) and
 `results-summary.json`, `report.svg`, `report.pdf`; files over 64 KiB go to the private
 store `isogeny-labs/artifacts` with tracked `.artifacts.json` pointers (S3 is not to be
@@ -104,7 +111,12 @@ relied on, owner direction 2026-12-14).
    `gh pr merge 2884 --auto --merge`, track to merge, `conductor task done T-788`.
 
 ## Runs in flight
-none
+- Second (published) full run, launched 2026-12-15 about 04:25 UTC from commit `7632272ae`:
+  `cd /home/adamburan/work/wt-prime-graeffe-membership-20261214/research/prime_field_graeffe_membership_20261214 && GRAEFE_PIN_CPU=21 setsid nohup taskset -c 21 bash -c 'ulimit -v 4194304; exec ./native/graeffe-membership/target/release/graeffe-membership all --out data --max-level 6' > data-run2.stdout.log 2> data-run2.stderr.log`
+  host `wrx90`, CPU 21, pid in `data/run.pid`, logs `data/run.stderr.log` (stage progress),
+  outputs `data/rows.jsonl`, `data/rho.jsonl`, `data/msolve-systems/`, `data/tables.md`,
+  `results-summary.json`, `report.svg`, `report.pdf`; expected about 8 minutes. If it died,
+  re-run the same command once (deterministic: identical verdicts and counters).
 
 ## Stop and success conditions
 Budget: single thread on CPU 21 only (never CPUs 0-3 / 32-35), under 4 GiB RSS, msolve

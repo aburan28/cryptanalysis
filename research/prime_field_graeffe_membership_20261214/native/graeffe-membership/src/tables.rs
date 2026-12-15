@@ -356,7 +356,7 @@ pub fn render(summary: &J) -> String {
             let want = if is_g {
                 Some(2u64.checked_pow(k).unwrap_or(u64::MAX))
             } else {
-                Some((1u64.checked_pow(k).unwrap_or(u64::MAX)).saturating_sub(m.saturating_sub(1) as u64))
+                Some((2u64.checked_pow(k).unwrap_or(u64::MAX)).saturating_sub(m.saturating_sub(1) as u64))
             };
             l.1 == want
         });
@@ -466,13 +466,13 @@ pub fn render(summary: &J) -> String {
     let p3 = p3a && p3b && p3c && p3d;
     writeln!(
         s,
-        "- **P3 (cost law): {v}.** (a) `mul_graeffe(m, t)` is affine in `t` with the closed form `t (m+1)^2 + m(m+1)/2` (Kummer; `+ t m(m+1)/2` for Dickson), and `mul_qring = t (3m^2 - m)/2`: {n_match} of {n_cells} cells match both closed forms exactly. (b) Fitted log-log exponent of the per-step slope in `m` over `m in {{2,3,4,5,6,8}}`: Kummer {exp_k:.3} (slopes {sk}), Dickson {exp_d:.3} (slopes {sd}); both must lie in `[1.8, 2.2]`: {vb}. Falsifier F2 did {f2} fire. (c) `mul_graeffe < mul_qring` in every registered cell: {n_a_lt_b} of {n_cells} cells ({vc}). (d) median of the per-cell `mul_qring / mul_graeffe` = {ratio_med:.3}, required in `[1.5, 4.0]`: {vd}. Supplementary arm A' `graeffe_sym` is cheaper than `qring` in {n_sym_lt_b} of {n_cells} cells (not a registered prediction).",
+        "- **P3 (cost law): {v}.** (a) `mul_graeffe(m, t)` is affine in `t` with the closed form `t (m+1)^2 + m(m+1)/2` (Kummer; `+ t m(m+1)/2` for Dickson), and `mul_qring = t (3m^2 - m)/2`: {n_match} of {n_cells} cells match both closed forms exactly. (b) Fitted log-log exponent of the per-step slope in `m` over `m in {{2,3,4,5,6,8}}`: Kummer {exp_k:.3} (slopes {sk}), Dickson {exp_d:.3} (slopes {sd}); both must lie in `[1.8, 2.2]`: {vb}. Falsifier F2 {f2}. (c) `mul_graeffe < mul_qring` in every registered cell: {n_a_lt_b} of {n_cells} cells ({vc}). (d) median of the per-cell `mul_qring / mul_graeffe` = {ratio_med:.3}, required in `[1.5, 4.0]`: {vd}. Supplementary arm A' `graeffe_sym` is cheaper than `qring` in {n_sym_lt_b} of {n_cells} cells (not a registered prediction).",
         v = yn(p3),
         n_match = if p3a { "all" } else { "NOT all" },
         sk = slopes(&slopes_k),
         sd = slopes(&slopes_d),
         vb = yn(p3b),
-        f2 = if p3b { "not" } else { "FIRE" },
+        f2 = if p3b { "did not fire" } else { "fired" },
         vc = yn(p3c),
         vd = yn(p3d),
     )
@@ -518,7 +518,7 @@ pub fn render(summary: &J) -> String {
     writeln!(
         s,
         "Every registered cell was run: **{vc}** ({samples} samples in {n_cells} cells; A/A replay and ordering null above). Registered per-class verdict pattern: {vcp}. Predictions: P1 {v1}, P2 {v2}, P3 {v3}, P4 {v4}, P5 {v5}. Decision: **{decision}**.",
-        vc = yn(complete),
+        vc = if complete { "yes" } else { "NO" },
         vcp = yn(class_pattern_ok),
         v1 = yn(p1),
         v2 = yn(p2),

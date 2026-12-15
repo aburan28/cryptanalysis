@@ -1,0 +1,78 @@
+
+--------------- INPUT DATA ---------------
+#variables                       3
+#equations                       3
+#invalid equations               0
+field characteristic          8191
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         1
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------
+reduce final basis        3 x 85         70.59%        3 new       0 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.00 sec
+overall(cpu)            0.00 sec
+select                  0.00 sec   0.0%
+symbolic prep.          0.00 sec   0.4%
+update                  0.00 sec  12.8%
+convert                 0.00 sec  26.9%
+linear algebra          0.00 sec   4.7%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     3
+#terms in basis                 132
+#pairs reduced                    0
+#GM criterion                     3
+#redundant elements               0
+#rows reduced                     3
+#zero reductions                  0
+max. matrix data                  3 x 85 (70.588%)
+max. symbolic hash table size  2^11
+max. basis hash table size     2^16
+-----------------------------------------
+
+#Reduced Groebner basis data
+#---
+#field characteristic: 8191
+#variable order:       e0, e1, e2
+#monomial order:       graded reverse lexicographical
+#length of basis:      3 elements sorted by increasing leading monomials
+#---
+[1*e2^8+8183*e1^1*e2^6+20*e1^2*e2^4+8*e0^1*e2^5+8183*e2^6+8175*e1^3*e2^2+8159*e0^1*e1^1*e2^3+48*e1^1*e2^4+2*e1^4+24*e0^1*e1^2*e2^1+12*e0^2*e2^2+8119*e1^2*e2^2+8143*e0^1*e2^3+20*e2^4+8183*e0^2*e1^1+16*e1^3+96*e0^1*e1^1*e2^1+8111*e1^1*e2^2+8167*e0^2+40*e1^2+80*e0^1*e2^1+8175*e2^2+32*e1^1+5887,
+1*e1^8+8183*e0^1*e1^6*e2^1+20*e0^2*e1^4*e2^2+8183*e1^6*e2^2+8175*e0^3*e1^2*e2^3+48*e0^1*e1^4*e2^3+2*e0^4*e2^4+8119*e0^2*e1^2*e2^4+20*e1^4*e2^4+16*e0^3*e2^5+8111*e0^1*e1^2*e2^5+40*e0^2*e2^6+8175*e1^2*e2^6+32*e0^1*e2^7+8*e0^2*e1^5+16*e1^7+8159*e0^3*e1^3*e2^1+8095*e0^1*e1^5*e2^1+24*e0^4*e1^1*e2^2+96*e0^2*e1^3*e2^2+8111*e1^5*e2^2+64*e0^3*e1^1*e2^3+320*e0^1*e1^3*e2^3+8111*e0^2*e1^1*e2^4+96*e1^3*e2^4+7999*e0^1*e1^1*e2^5+12*e0^4*e1^2+104*e0^2*e1^4+104*e1^6+8183*e0^5*e2^1+7967*e0^3*e1^2*e2^1+7727*e0^1*e1^4*e2^1+8183*e0^4*e2^2+16*e0^2*e1^2*e2^2+7887*e1^4*e2^2+32*e0^3*e2^3+832*e0^1*e1^2*e2^3+8079*e0^2*e2^4+128*e1^2*e2^4+7935*e0^1*e2^5+80*e0^4*e1^1+544*e0^2*e1^3+352*e1^5+7743*e0^3*e1^1*e2^1+7039*e0^1*e1^3*e2^1+7743*e0^2*e1^1*e2^2+7679*e1^3*e2^2+1024*e0^1*e1^1*e2^3+132*e0^4+1424*e0^2*e1^2+656*e1^4+8031*e0^3*e2^1+6591*e0^1*e1^2*e2^1+7839*e0^2*e2^2+7871*e1^2*e2^2+640*e0^1*e2^3+1856*e0^2*e1^1+640*e1^3+6911*e0^1*e1^1*e2^1+960*e0^2+256*e1^2+7679*e0^1*e2^1+7975,
+1*e0^8+8183*e0^6*e1^2+20*e0^4*e1^4+8175*e0^2*e1^6+16*e0^7*e2^1+8111*e0^5*e1^2*e2^1+96*e0^3*e1^4*e2^1+104*e0^6*e2^2+7887*e0^4*e1^2*e2^2+128*e0^2*e1^4*e2^2+352*e0^5*e2^3+7679*e0^3*e1^2*e2^3+656*e0^4*e2^4+7871*e0^2*e1^2*e2^4+640*e0^3*e2^5+256*e0^2*e2^6+8143*e0^6*e1^1+224*e0^4*e1^3+7935*e0^2*e1^5+7743*e0^5*e1^1*e2^1+1024*e0^3*e1^3*e2^1+6591*e0^4*e1^1*e2^2+1280*e0^2*e1^3*e2^2+5631*e0^3*e1^1*e2^3+6655*e0^2*e1^1*e2^4+8111*e0^6+928*e0^4*e1^2+6527*e0^2*e1^4+7487*e0^5*e2^1+4096*e0^3*e1^2*e2^1+5823*e0^4*e2^2+4864*e0^2*e1^2*e2^2+4607*e0^3*e2^3+6143*e0^2*e2^4+1664*e0^4*e1^1+2559*e0^2*e1^3+7168*e0^3*e1^1*e2^1+1*e0^2*e1^1*e2^2+1088*e0^4+5886*e0^2*e1^2+4608*e0^3*e2^1+5120*e0^2*e2^2+6142*e0^2*e1^1+4095*e0^2+2041]:
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.00 sec (elapsed) /  0.00 sec (cpu)
+------------------------------------------------------------------------------------
+
