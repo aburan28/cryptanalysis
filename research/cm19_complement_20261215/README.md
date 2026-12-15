@@ -1,5 +1,7 @@
 # A complementary cubic and its geometric kernel
 
+[Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
+
 [First collisions](reports/run-20261215T0700Z/detection.pdf) · [Geometric histories](reports/run-20261215T0700Z/paths.pdf) · [Rational image](reports/run-20261215T0700Z/rational.pdf) · [Quartic trace](reports/run-20261215T0700Z/trace-map.pdf)
 
 [Slope classification](reports/run-20261215T0642Z/classification.pdf) · [Kernel fields](reports/run-20261215T0634Z/extensions.pdf) · [Five-step chain](reports/run-20261215T0630Z/iteration.pdf) · [Operation counts](reports/run-20261215T0620Z/operations.pdf) · [Two-page result](reports/report.pdf) · [Build history](reports/preparation.pdf) · [Qualification](reports/run-20261215T0608Z/qualification.pdf) · [Live queue](https://github.com/isogeny-labs/crypto/issues/3904)

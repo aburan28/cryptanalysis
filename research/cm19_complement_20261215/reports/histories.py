@@ -81,3 +81,29 @@ ax.set_xlabel("Index of the point over F₇")
 ax.set_ylabel("Quartic preimages")
 ax.set_title("Every fibre has the same size",color=teal,fontsize=11,pad=10)
 save(fig,"trace")
+
+latest = records("combined-aa")
+joint = [r for r in latest if "split_at_121" in r]
+single = [r for r in latest if "mutations" in r]
+fig, ax = axes()
+for series, key, label, color in [
+    (single, "precision", "Torsion alone", copper),
+    (joint, "m", "Torsion and rational pairs", teal),
+]:
+    ax.plot([r[key] for r in series], [r["length"] for r in series],
+            "o-", color=color, label=label)
+ax.set(xticks=range(1, 11), yticks=[2,6,10,14,18], xlabel="Ternary precision m",
+       ylabel="First collision depth")
+legend(ax)
+save(fig, "joint")
+
+tower = [r for r in latest if "det_next_digit" in r]
+fig, ax = axes()
+ax.set_yscale("log")
+ax.plot([r["v"] for r in tower], [r["exponent"] for r in tower],
+        "o-", color=teal, label="Minimum exponent")
+ax.set(xlabel="Power of eleven in the extension degree", ylim=(3, 500000000))
+ax.set_yticks([11, 1331, 161051, 19487171], ["11", "1,331", "161,051", "19,487,171"])
+fig.subplots_adjust(left=.18)
+legend(ax)
+save(fig, "minimum")
