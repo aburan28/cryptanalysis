@@ -437,3 +437,7 @@ Compare on the unchanged AE panel. Use direct cached seven, trace via T₁₁=P+
 ## CV. Lower bound for one-equality membership
 
 Can a single equality between two computed points test D with fewer than four group additions? Search all normalized circuits through four additions including the final subtraction. A nonzero map with kernel D must be zero on K and a nonzero multiple of eleven modulo 121 on S. Check the trace as a positive control. Retain any counterexample and distinguish this model from coordinate tests or multibranch algorithms. Same limits as AC. [pcc:unverified]
+
+## CW. Minimum forward shifts for a minimal equality test
+
+Enumerate normalized five-step differences with the last two steps consuming the immediately previous result, by the same reassociation as CQ. Reconstruct cyclic coefficients of every successful kernel test. For a schedule with t forward Frobenius applications any retained term has an exponent between zero and t before cyclic reduction. Use the shortest cyclic interval covering the support, invariant under normalization, as a lower bound on t. If a successful word escapes the ten-shift bound, preserve the word and test whether it can be scheduled with fewer than ten shifts. Verify a concrete equality at the best upper bound. Same limits as AC. [pcc:unverified]

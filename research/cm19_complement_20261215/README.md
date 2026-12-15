@@ -1013,3 +1013,7 @@ A trace-zero test only needs to compare πT₁₀(P) with −P. A second version
 | Shared test and word | 28,269 | 139,590 | 201,777 |
 
 Hold each class average fixed and vary the accepted fraction p. The first equality test with the cached word costs 17 fewer multiplications per rejection than the shared test, but 110 more per acceptance. They tie at p=17/127. The shared test saves 160 per rejection against the direct cached word and loses 279 per acceptance, tying at 160/439. Thus the least-cost choice among these arms passes from equality to shared to direct at those thresholds. This interpolation does not estimate a real acceptance distribution. [pcc:unverified]
+
+## CV. A single equality needs four additions
+
+Assume one comparison of two points computed by signed sums, copies and Frobenius shifts. Its difference is a homomorphism, evaluated with at most one more addition. It has kernel exactly D if and only if its complementary scalar is zero and its primary scalar is nonzero and divisible by eleven modulo 121. Multiplication by eleven kills exactly the order-eleven subgroup of the cyclic component. The [complete enumeration](cv/tests.stdout) at 811ea3e3d found no such difference using at most four additions, testing all 8,433,216 normalized four-step words and every shorter length. Both CU equality tests therefore attain the four-addition minimum before comparison. This excludes neither several comparisons nor direct coordinate predicates. [pcc:unverified]
