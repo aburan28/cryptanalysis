@@ -154,6 +154,8 @@ pub struct TowerGrowth {
     /// `Some(reason)` when the sequence was stopped by a resource limit; the level reached is
     /// the last entry of `levels`.
     pub censored: Option<String>,
+    /// The level `k` at which the expansion was stopped (that level is **not** in `levels`).
+    pub censored_at_level: Option<u32>,
 }
 
 fn stats(coeffs: &[MPoly]) -> (Option<u32>, usize) {
@@ -173,12 +175,95 @@ fn symbolic_c(p: u64, m: usize) -> Vec<MPoly> {
 /// 4 GiB RSS cap (recorded as such; it is not a separate gate on the science).
 pub const LEVEL_TIME_LIMIT_MS: u128 = 120_000;
 pub const MONOMIAL_BUDGET: usize = 20_000_000;
+/// The resident-set cap that stops a level from inside. `PROTOCOL.md` section 4 names 4 GiB; the
+/// guard fires at 3 GiB so that the process stays strictly under the shared-host 4 GiB rule even
+/// accounting for the allocator's lag. The value actually applied is recorded in the output.
+pub const RSS_LIMIT_BYTES: u64 = 3 * 1024 * 1024 * 1024;
+/// x86_64 page size; `resident` in `/proc/self/statm` is counted in pages.
+pub const PAGE_SIZE: u64 = 4096;
+/// The guard is consulted after this many coefficient multiplications.
+pub const CHECK_INTERVAL: u64 = 1 << 20;
+
+/// Resident set size of this process in bytes, from `/proc/self/statm` (`None` if unreadable).
+pub fn resident_bytes() -> Option<u64> {
+    let s = std::fs::read_to_string("/proc/self/statm").ok()?;
+    let mut it = s.split_whitespace();
+    it.next()?;
+    let pages: u64 = it.next()?.parse().ok()?;
+    Some(pages * PAGE_SIZE)
+}
+
+/// Mid-level resource guard. A level is censored **at** 120 s wall or at the RSS cap, whichever
+/// comes first (`PROTOCOL.md` section 4): the expansion loops call `tick` with their running
+/// coefficient-multiplication count and stop as soon as it returns `false`.
+#[derive(Debug)]
+pub struct Guard {
+    t0: Instant,
+    limited: bool,
+    next_check: u64,
+    pub reason: Option<String>,
+}
+
+impl Default for Guard {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl Guard {
+    /// A guarded level started now.
+    pub fn new() -> Self {
+        Self {
+            t0: Instant::now(),
+            limited: true,
+            next_check: CHECK_INTERVAL,
+            reason: None,
+        }
+    }
+
+    /// No limits (used by the small msolve-stage expansions).
+    pub fn unlimited() -> Self {
+        let mut g = Self::new();
+        g.limited = false;
+        g
+    }
+
+    /// `false` once the level must be abandoned; the reason is in `reason`.
+    pub fn tick(&mut self, muls: u64) -> bool {
+        if self.reason.is_some() {
+            return false;
+        }
+        if !self.limited {
+            return true;
+        }
+        if muls >= self.next_check {
+            self.next_check = muls.saturating_add(CHECK_INTERVAL);
+            let ms = self.t0.elapsed().as_millis();
+            if ms > LEVEL_TIME_LIMIT_MS {
+                self.reason = Some(format!(
+                    "level time limit: {ms} ms > {LEVEL_TIME_LIMIT_MS} ms, abandoned inside the level"
+                ));
+                return false;
+            }
+            if let Some(rss) = resident_bytes() {
+                if rss > RSS_LIMIT_BYTES {
+                    self.reason = Some(format!(
+                        "rss limit: {rss} bytes > {RSS_LIMIT_BYTES} bytes, abandoned inside the level"
+                    ));
+                    return false;
+                }
+            }
+        }
+        true
+    }
+}
 
 /// Expand the Graeffe tower symbolically: `G(C)(x^2) = (-1)^m C(x) C(-x)`, repeated.
 pub fn graeffe_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerGrowth {
     let mut coeffs = symbolic_c(p, m);
     let mut levels = Vec::new();
     let mut censored = None;
+    let mut censored_at = None;
     let (d0, n0) = stats(&coeffs);
     levels.push(Level {
         k: 0,
@@ -191,6 +276,7 @@ pub fn graeffe_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerG
     for k in 1..=max_level {
         let t0 = Instant::now();
         let mut muls = 0u64;
+        let mut guard = Guard::new();
         // C(-x)
         let cneg: Vec<MPoly> = coeffs
             .iter()
@@ -209,7 +295,18 @@ pub fn graeffe_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerG
                 }
                 let t = a.mul(b, &mut muls);
                 prod[i + j].add_assign(&t);
+                if !guard.tick(muls) {
+                    break;
+                }
             }
+            if guard.reason.is_some() {
+                break;
+            }
+        }
+        if let Some(r) = guard.reason.take() {
+            censored = Some(r);
+            censored_at = Some(k);
+            break;
         }
         let mut next: Vec<MPoly> = Vec::with_capacity(m + 1);
         for j in 0..=m {
@@ -217,7 +314,12 @@ pub fn graeffe_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerG
             next.push(if m % 2 == 1 { v.neg() } else { v.clone() });
         }
         if dickson {
-            next = symbolic_taylor_shift_2(&next, p, &mut muls);
+            next = symbolic_taylor_shift_2(&next, p, &mut muls, &mut guard);
+            if let Some(r) = guard.reason.take() {
+                censored = Some(r);
+                censored_at = Some(k);
+                break;
+            }
         }
         coeffs = next;
         let (d, n) = stats(&coeffs);
@@ -231,12 +333,14 @@ pub fn graeffe_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerG
         });
         if ms > LEVEL_TIME_LIMIT_MS {
             censored = Some(format!("level time limit: {ms} ms > {LEVEL_TIME_LIMIT_MS} ms"));
+            censored_at = Some(k + 1);
             break;
         }
         if n > MONOMIAL_BUDGET {
             censored = Some(format!(
                 "monomial budget (RSS proxy for the 4 GiB cap): {n} > {MONOMIAL_BUDGET}"
             ));
+            censored_at = Some(k + 1);
             break;
         }
     }
@@ -249,11 +353,13 @@ pub fn graeffe_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerG
         m,
         levels,
         censored,
+        censored_at_level: censored_at,
     }
 }
 
-/// Symbolic Taylor shift by `+2` (the Dickson step), by repeated synthetic division.
-fn symbolic_taylor_shift_2(g: &[MPoly], p: u64, muls: &mut u64) -> Vec<MPoly> {
+/// Symbolic Taylor shift by `+2` (the Dickson step), by repeated synthetic division. Returns an
+/// empty vector when the guard fires; the caller then reads `guard.reason`.
+fn symbolic_taylor_shift_2(g: &[MPoly], p: u64, muls: &mut u64, guard: &mut Guard) -> Vec<MPoly> {
     let n = g.len();
     let two = MPoly::constant(p, 2);
     let mut out = vec![MPoly::zero(p); n];
@@ -271,12 +377,18 @@ fn symbolic_taylor_shift_2(g: &[MPoly], p: u64, muls: &mut u64) -> Vec<MPoly> {
             let mut s = cur[j + 1].clone();
             s.add_assign(&t);
             q[j] = s;
+            if !guard.tick(*muls) {
+                return Vec::new();
+            }
         }
         let t = two.mul(&q[0], muls);
         let mut s = cur[0].clone();
         s.add_assign(&t);
         *item = s;
         cur = q;
+        if !guard.tick(*muls) {
+            return Vec::new();
+        }
     }
     out
 }
@@ -294,6 +406,7 @@ pub fn qring_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerGro
     }
     let mut levels = Vec::new();
     let mut censored = None;
+    let mut censored_at = None;
     let (d0, n0) = stats(&r);
     levels.push(Level {
         k: 0,
@@ -306,6 +419,7 @@ pub fn qring_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerGro
     for k in 1..=max_level {
         let t0 = Instant::now();
         let mut muls = 0u64;
+        let mut guard = Guard::new();
         // square
         let mut sq: Vec<MPoly> = vec![MPoly::zero(p); 2 * m - 1];
         for (i, a) in r.iter().enumerate() {
@@ -318,21 +432,40 @@ pub fn qring_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerGro
                 }
                 let t = a.mul(b, &mut muls);
                 sq[i + j].add_assign(&t);
+                if !guard.tick(muls) {
+                    break;
+                }
+            }
+            if guard.reason.is_some() {
+                break;
             }
         }
-        // reduce mod the monic symbolic C
-        for i in (m..sq.len()).rev() {
-            let coeff = std::mem::replace(&mut sq[i], MPoly::zero(p));
-            if coeff.is_zero() {
-                continue;
+        if guard.reason.is_none() {
+            // reduce mod the monic symbolic C
+            for i in (m..sq.len()).rev() {
+                let coeff = std::mem::replace(&mut sq[i], MPoly::zero(p));
+                if coeff.is_zero() {
+                    continue;
+                }
+                for (j, cj) in c.iter().enumerate().take(m) {
+                    let t = coeff.mul(cj, &mut muls);
+                    let idx = i - m + j;
+                    let mut cur = std::mem::replace(&mut sq[idx], MPoly::zero(p));
+                    cur.sub_assign(&t);
+                    sq[idx] = cur;
+                    if !guard.tick(muls) {
+                        break;
+                    }
+                }
+                if guard.reason.is_some() {
+                    break;
+                }
             }
-            for j in 0..m {
-                let t = coeff.mul(&c[j], &mut muls);
-                let idx = i - m + j;
-                let mut cur = std::mem::replace(&mut sq[idx], MPoly::zero(p));
-                cur.sub_assign(&t);
-                sq[idx] = cur;
-            }
+        }
+        if let Some(rr) = guard.reason.take() {
+            censored = Some(rr);
+            censored_at = Some(k);
+            break;
         }
         sq.truncate(m);
         if dickson {
@@ -351,12 +484,14 @@ pub fn qring_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerGro
         });
         if ms > LEVEL_TIME_LIMIT_MS {
             censored = Some(format!("level time limit: {ms} ms > {LEVEL_TIME_LIMIT_MS} ms"));
+            censored_at = Some(k + 1);
             break;
         }
         if n > MONOMIAL_BUDGET {
             censored = Some(format!(
                 "monomial budget (RSS proxy for the 4 GiB cap): {n} > {MONOMIAL_BUDGET}"
             ));
+            censored_at = Some(k + 1);
             break;
         }
     }
@@ -369,7 +504,123 @@ pub fn qring_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerGro
         m,
         levels,
         censored,
+        censored_at_level: censored_at,
     }
+}
+
+
+/// The symbolic `x`-coefficients of the Graeffe tower after `t` levels (for the msolve stage).
+pub fn graeffe_coeffs(p: u64, m: usize, t: u32, dickson: bool) -> (Vec<MPoly>, u64) {
+    let mut coeffs = symbolic_c(p, m);
+    let mut muls = 0u64;
+    for _ in 0..t {
+        let cneg: Vec<MPoly> = coeffs
+            .iter()
+            .enumerate()
+            .map(|(i, c)| if i % 2 == 1 { c.neg() } else { c.clone() })
+            .collect();
+        let mut prod: Vec<MPoly> = vec![MPoly::zero(p); 2 * m + 1];
+        for (i, a) in coeffs.iter().enumerate() {
+            if a.is_zero() {
+                continue;
+            }
+            for (j, b) in cneg.iter().enumerate() {
+                if b.is_zero() {
+                    continue;
+                }
+                let tt = a.mul(b, &mut muls);
+                prod[i + j].add_assign(&tt);
+            }
+        }
+        let mut next: Vec<MPoly> = Vec::with_capacity(m + 1);
+        for j in 0..=m {
+            let v = &prod[2 * j];
+            next.push(if m % 2 == 1 { v.neg() } else { v.clone() });
+        }
+        coeffs = if dickson {
+            let mut guard = Guard::unlimited();
+            let r = symbolic_taylor_shift_2(&next, p, &mut muls, &mut guard);
+            debug_assert!(guard.reason.is_none());
+            r
+        } else {
+            next
+        };
+    }
+    (coeffs, muls)
+}
+
+/// The symbolic residue `R^(t)` of the quotient-ring tower (for the msolve stage).
+pub fn qring_coeffs(p: u64, m: usize, t: u32, dickson: bool) -> (Vec<MPoly>, u64) {
+    let c = symbolic_c(p, m);
+    let mut r: Vec<MPoly> = (0..m).map(|_| MPoly::zero(p)).collect();
+    if m >= 2 {
+        r[1] = MPoly::constant(p, 1);
+    } else {
+        r[0] = MPoly::var(p, 0).neg();
+    }
+    let mut muls = 0u64;
+    for _ in 0..t {
+        let mut sq: Vec<MPoly> = vec![MPoly::zero(p); 2 * m - 1];
+        for (i, a) in r.iter().enumerate() {
+            if a.is_zero() {
+                continue;
+            }
+            for (j, b) in r.iter().enumerate() {
+                if b.is_zero() {
+                    continue;
+                }
+                let tt = a.mul(b, &mut muls);
+                sq[i + j].add_assign(&tt);
+            }
+        }
+        for i in (m..sq.len()).rev() {
+            let coeff = std::mem::replace(&mut sq[i], MPoly::zero(p));
+            if coeff.is_zero() {
+                continue;
+            }
+            for (j, cj) in c.iter().enumerate().take(m) {
+                let tt = coeff.mul(cj, &mut muls);
+                let idx = i - m + j;
+                let mut cur = std::mem::replace(&mut sq[idx], MPoly::zero(p));
+                cur.sub_assign(&tt);
+                sq[idx] = cur;
+            }
+        }
+        sq.truncate(m);
+        if dickson {
+            let two = MPoly::constant(p, 2);
+            sq[0].sub_assign(&two);
+        }
+        r = sq;
+    }
+    (r, muls)
+}
+
+/// Render one `MPoly` in msolve's input syntax over the variables `e0..e{m-1}`.
+pub fn render_msolve(poly: &MPoly, m: usize) -> String {
+    if poly.is_zero() {
+        return "0".to_string();
+    }
+    let mut keys: Vec<(&Mono, &u64)> = poly.terms.iter().collect();
+    // Deterministic order: descending total degree, then lexicographic on the exponent vector.
+    keys.sort_by(|a, b| {
+        let da: u32 = a.0.iter().map(|&e| e as u32).sum();
+        let db: u32 = b.0.iter().map(|&e| e as u32).sum();
+        db.cmp(&da).then(a.0.cmp(b.0))
+    });
+    let mut parts = Vec::with_capacity(keys.len());
+    for (mono, coef) in keys {
+        let mut term = format!("{coef}");
+        for (i, &e) in mono.iter().enumerate().take(m) {
+            if e == 1 {
+                term.push_str(&format!("*e{i}"));
+            } else if e > 1 {
+                term.push_str(&format!("*e{i}^{e}"));
+            }
+        }
+        parts.push(term);
+    }
+    parts.join("+")
 }
 
 #[cfg(test)]
@@ -435,8 +686,7 @@ mod tests {
             let mut rng = crate::hash::SplitMix64::from_state(5);
             for _ in 0..20 {
                 let e: Vec<u64> = (0..m).map(|_| rng.below(P)).collect();
-                let mut cnum: Vec<u64> = e.clone();
-                cnum.push(1);
+                let cnum: Vec<u64> = e.iter().copied().chain([1]).collect();
                 let want = poly::graeffe_full(&mut f, &cnum).unwrap();
                 for (j, sym) in coeffs.iter().enumerate() {
                     let mut acc = 0u64;
@@ -506,8 +756,8 @@ mod tests {
                 if coeff.is_zero() {
                     continue;
                 }
-                for j in 0..m {
-                    let t = coeff.mul(&c[j], &mut muls);
+                for (j, cj) in c.iter().enumerate().take(m) {
+                    let t = coeff.mul(cj, &mut muls);
                     let idx = i - m + j;
                     let mut cur = std::mem::replace(&mut sq[idx], MPoly::zero(P));
                     cur.sub_assign(&t);
@@ -520,8 +770,7 @@ mod tests {
         let mut rng = crate::hash::SplitMix64::from_state(909);
         for _ in 0..20 {
             let e: Vec<u64> = (0..m).map(|_| rng.below(P)).collect();
-            let mut cnum: Vec<u64> = e.clone();
-            cnum.push(1);
+            let cnum: Vec<u64> = e.iter().copied().chain([1]).collect();
             let mut rn = poly::rem_monic(&mut f, &[0, 1], &cnum);
             for _ in 0..3 {
                 let s = poly::square(&mut f, &rn);
@@ -542,115 +791,4 @@ mod tests {
             }
         }
     }
-}
-
-/// The symbolic `x`-coefficients of the Graeffe tower after `t` levels (for the msolve stage).
-pub fn graeffe_coeffs(p: u64, m: usize, t: u32, dickson: bool) -> (Vec<MPoly>, u64) {
-    let mut coeffs = symbolic_c(p, m);
-    let mut muls = 0u64;
-    for _ in 0..t {
-        let cneg: Vec<MPoly> = coeffs
-            .iter()
-            .enumerate()
-            .map(|(i, c)| if i % 2 == 1 { c.neg() } else { c.clone() })
-            .collect();
-        let mut prod: Vec<MPoly> = vec![MPoly::zero(p); 2 * m + 1];
-        for (i, a) in coeffs.iter().enumerate() {
-            if a.is_zero() {
-                continue;
-            }
-            for (j, b) in cneg.iter().enumerate() {
-                if b.is_zero() {
-                    continue;
-                }
-                let tt = a.mul(b, &mut muls);
-                prod[i + j].add_assign(&tt);
-            }
-        }
-        let mut next: Vec<MPoly> = Vec::with_capacity(m + 1);
-        for j in 0..=m {
-            let v = &prod[2 * j];
-            next.push(if m % 2 == 1 { v.neg() } else { v.clone() });
-        }
-        coeffs = if dickson {
-            symbolic_taylor_shift_2(&next, p, &mut muls)
-        } else {
-            next
-        };
-    }
-    (coeffs, muls)
-}
-
-/// The symbolic residue `R^(t)` of the quotient-ring tower (for the msolve stage).
-pub fn qring_coeffs(p: u64, m: usize, t: u32, dickson: bool) -> (Vec<MPoly>, u64) {
-    let c = symbolic_c(p, m);
-    let mut r: Vec<MPoly> = (0..m).map(|_| MPoly::zero(p)).collect();
-    if m >= 2 {
-        r[1] = MPoly::constant(p, 1);
-    } else {
-        r[0] = MPoly::var(p, 0).neg();
-    }
-    let mut muls = 0u64;
-    for _ in 0..t {
-        let mut sq: Vec<MPoly> = vec![MPoly::zero(p); 2 * m - 1];
-        for (i, a) in r.iter().enumerate() {
-            if a.is_zero() {
-                continue;
-            }
-            for (j, b) in r.iter().enumerate() {
-                if b.is_zero() {
-                    continue;
-                }
-                let tt = a.mul(b, &mut muls);
-                sq[i + j].add_assign(&tt);
-            }
-        }
-        for i in (m..sq.len()).rev() {
-            let coeff = std::mem::replace(&mut sq[i], MPoly::zero(p));
-            if coeff.is_zero() {
-                continue;
-            }
-            for j in 0..m {
-                let tt = coeff.mul(&c[j], &mut muls);
-                let idx = i - m + j;
-                let mut cur = std::mem::replace(&mut sq[idx], MPoly::zero(p));
-                cur.sub_assign(&tt);
-                sq[idx] = cur;
-            }
-        }
-        sq.truncate(m);
-        if dickson {
-            let two = MPoly::constant(p, 2);
-            sq[0].sub_assign(&two);
-        }
-        r = sq;
-    }
-    (r, muls)
-}
-
-/// Render one `MPoly` in msolve's input syntax over the variables `e0..e{m-1}`.
-pub fn render_msolve(poly: &MPoly, m: usize) -> String {
-    if poly.is_zero() {
-        return "0".to_string();
-    }
-    let mut keys: Vec<(&Mono, &u64)> = poly.terms.iter().collect();
-    // Deterministic order: descending total degree, then lexicographic on the exponent vector.
-    keys.sort_by(|a, b| {
-        let da: u32 = a.0.iter().map(|&e| e as u32).sum();
-        let db: u32 = b.0.iter().map(|&e| e as u32).sum();
-        db.cmp(&da).then(a.0.cmp(b.0))
-    });
-    let mut parts = Vec::with_capacity(keys.len());
-    for (mono, coef) in keys {
-        let mut term = format!("{coef}");
-        for (i, &e) in mono.iter().enumerate().take(m) {
-            if e == 1 {
-                term.push_str(&format!("*e{i}"));
-            } else if e > 1 {
-                term.push_str(&format!("*e{i}^{e}"));
-            }
-        }
-        parts.push(term);
-    }
-    parts.join("+")
 }

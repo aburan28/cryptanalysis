@@ -2,6 +2,16 @@
 //!
 //! Coefficients are little-endian: `c[i]` multiplies `x^i`. A "monic polynomial of degree `m`"
 //! is stored with exactly `m + 1` coefficients and `c[m] == 1`.
+//!
+//! # Dense counting
+//!
+//! No routine below inspects a coefficient's **value** to skip work: a product with a zero
+//! coefficient is computed and charged like any other (`PROTOCOL.md` section 2, "the full
+//! coefficient convolution"). With value-dependent skips the count would depend on the planted
+//! structure of the input (for `t = 1` every root lies in a two-element `V`, so half the
+//! coefficients of `C` vanish) and the A-versus-B comparison would measure that structure, not
+//! the algorithms. Degree-dependent control flow (the Euclidean loop of `gcd`, making a polynomial
+//! monic) is algorithmic and is kept.
 
 use crate::field::Fp;
 
@@ -14,12 +24,7 @@ pub fn trim(c: &mut Vec<u64>) {
 
 /// Degree, with the zero polynomial reported as `None`.
 pub fn degree(c: &[u64]) -> Option<usize> {
-    for i in (0..c.len()).rev() {
-        if c[i] != 0 {
-            return Some(i);
-        }
-    }
-    None
+    (0..c.len()).rev().find(|&i| c[i] != 0)
 }
 
 /// Monic `prod (x - r_i)`, built with counted arithmetic.
@@ -42,13 +47,7 @@ pub fn from_roots(f: &mut Fp, roots: &[u64]) -> Vec<u64> {
 pub fn mul(f: &mut Fp, a: &[u64], b: &[u64]) -> Vec<u64> {
     let mut out = vec![0u64; a.len() + b.len() - 1];
     for (i, &ai) in a.iter().enumerate() {
-        if ai == 0 {
-            continue;
-        }
         for (j, &bj) in b.iter().enumerate() {
-            if bj == 0 {
-                continue;
-            }
             let t = f.mul(ai, bj);
             out[i + j] = f.add(out[i + j], t);
         }
@@ -56,22 +55,17 @@ pub fn mul(f: &mut Fp, a: &[u64], b: &[u64]) -> Vec<u64> {
     out
 }
 
-/// Square, exploiting symmetry: the cross terms are computed once and doubled.
-/// This is the strongest form of the squaring step, and is used by the `qring`
-/// baseline so the baseline is not handicapped (`PROTOCOL.md` section 2).
+/// Square, exploiting symmetry: the cross terms are computed once and doubled. This is
+/// value-independent (it is the same work for every input), so it is the strongest form of the
+/// squaring step, and is used by the `qring` baseline so the baseline is not handicapped
+/// (`PROTOCOL.md` section 2).
 pub fn square(f: &mut Fp, a: &[u64]) -> Vec<u64> {
     let n = a.len();
     let mut out = vec![0u64; 2 * n - 1];
     for i in 0..n {
-        if a[i] == 0 {
-            continue;
-        }
         let sq = f.mul(a[i], a[i]);
         out[2 * i] = f.add(out[2 * i], sq);
         for j in (i + 1)..n {
-            if a[j] == 0 {
-                continue;
-            }
             let t = f.mul(a[i], a[j]);
             let t2 = f.add(t, t);
             out[i + j] = f.add(out[i + j], t2);
@@ -91,9 +85,6 @@ pub fn rem_monic(f: &mut Fp, a: &[u64], m: &[u64]) -> Vec<u64> {
     }
     for i in (dm..r.len()).rev() {
         let coeff = r[i];
-        if coeff == 0 {
-            continue;
-        }
         r[i] = 0;
         for j in 0..dm {
             let t = f.mul(coeff, m[j]);
@@ -120,13 +111,11 @@ pub fn divrem_monic(f: &mut Fp, a: &[u64], m: &[u64]) -> (Vec<u64>, Vec<u64>) {
     let mut q = vec![0u64; r.len() - dm];
     for i in (dm..r.len()).rev() {
         let coeff = r[i];
-        if coeff != 0 {
-            q[i - dm] = coeff;
-            r[i] = 0;
-            for j in 0..dm {
-                let t = f.mul(coeff, m[j]);
-                r[i - dm + j] = f.sub(r[i - dm + j], t);
-            }
+        q[i - dm] = coeff;
+        r[i] = 0;
+        for j in 0..dm {
+            let t = f.mul(coeff, m[j]);
+            r[i - dm + j] = f.sub(r[i - dm + j], t);
         }
     }
     r.truncate(dm.max(1));
@@ -206,7 +195,7 @@ pub fn graeffe_full(f: &mut Fp, c: &[u64]) -> Option<Vec<u64>> {
     // C(-x): coefficient i carries (-1)^i.
     let mut cneg = c.to_vec();
     for (i, v) in cneg.iter_mut().enumerate() {
-        if i % 2 == 1 && *v != 0 {
+        if i % 2 == 1 {
             *v = f.neg(*v);
         }
     }
@@ -367,8 +356,7 @@ mod tests {
         let mut rng = crate::hash::SplitMix64::from_state(7);
         for m in 1..=9usize {
             for _ in 0..40 {
-                let mut c: Vec<u64> = (0..m).map(|_| rng.below(12289)).collect();
-                c.push(1);
+                let c: Vec<u64> = (0..m).map(|_| rng.below(12289)).chain([1]).collect();
                 let a = graeffe_full(&mut f, &c).expect("odd coefficients must vanish");
                 let b = graeffe_sym(&mut f, &c);
                 assert_eq!(a, b, "m={m} c={c:?}");
@@ -449,6 +437,63 @@ mod tests {
         for n in 1..=10usize {
             let a: Vec<u64> = (0..n).map(|_| rng.below(12289)).collect();
             assert_eq!(square(&mut f, &a), mul(&mut f, &a, &a));
+        }
+    }
+
+    #[test]
+    fn counts_are_dense_and_value_independent() {
+        // The closed-form costs the report cites, enforced: they must not depend on any
+        // coefficient's value (PROTOCOL.md section 2, "full coefficient convolution").
+        let mut f = p_small();
+        for m in 1..=8usize {
+            let dense: Vec<u64> = (0..m).map(|i| 3 + i as u64).chain([1]).collect();
+            let mut zeros = vec![0u64; m];
+            zeros.push(1);
+
+            f.reset();
+            let _ = graeffe_full(&mut f, &dense).unwrap();
+            let a = f.snapshot();
+            f.reset();
+            let _ = graeffe_full(&mut f, &zeros).unwrap();
+            let b = f.snapshot();
+            assert_eq!((a.mul, a.add), (b.mul, b.add), "graeffe_full m={m}");
+            assert_eq!(a.mul, ((m + 1) * (m + 1)) as u64, "graeffe_full m={m}");
+
+            f.reset();
+            let _ = graeffe_sym(&mut f, &dense);
+            let a = f.snapshot();
+            f.reset();
+            let _ = graeffe_sym(&mut f, &zeros);
+            let b = f.snapshot();
+            assert_eq!((a.mul, a.add), (b.mul, b.add), "graeffe_sym m={m}");
+            assert_eq!(a.mul, ((m + 1) + m * m / 4) as u64, "graeffe_sym m={m}");
+
+            f.reset();
+            let _ = taylor_shift(&mut f, &dense, 2);
+            assert_eq!(f.snapshot().mul, (m * (m + 1) / 2) as u64, "taylor_shift m={m}");
+
+            let low: Vec<u64> = (0..m).map(|i| 5 + i as u64).collect();
+            f.reset();
+            let _ = mul(&mut f, &low, &low);
+            assert_eq!(f.snapshot().mul, (m * m) as u64, "mul m={m}");
+            f.reset();
+            let _ = square(&mut f, &low);
+            assert_eq!(f.snapshot().mul, (m * (m + 1) / 2) as u64, "square m={m}");
+        }
+    }
+
+    #[test]
+    fn rem_monic_of_a_square_costs_m_times_m_minus_one() {
+        // Exactly the quotient-ring tower's reduction: a degree-(2m-2) product reduced by the monic C.
+        let mut f = p_small();
+        for m in 2..=8usize {
+            let c: Vec<u64> = (0..m).map(|i| 3 + i as u64).chain([1]).collect();
+            let r: Vec<u64> = (0..m).map(|i| 9 + i as u64).collect();
+            let s = square(&mut f, &r);
+            assert_eq!(s.len(), 2 * m - 1);
+            f.reset();
+            let _ = rem_monic(&mut f, &s, &c);
+            assert_eq!(f.snapshot().mul, (m * (m - 1)) as u64, "m={m}");
         }
     }
 }

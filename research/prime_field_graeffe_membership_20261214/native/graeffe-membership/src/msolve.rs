@@ -61,48 +61,142 @@ fn write_system(path: &std::path::Path, p: u64, m: usize, eqs: &[MPoly]) -> std:
     std::fs::write(path, s)
 }
 
-/// Pull the structural numbers out of msolve's `-v 2` trace.
+/// Pull the structural numbers out of msolve's `-v 2` trace. Round lines read
+/// `deg sel pairs R x C density ...` and the summary lines `reduce final basis R x C ...` /
+/// `max. matrix data R x C ...`; the dimensions are written `R x C` with spaces.
 fn parse_verbose(text: &str) -> (Option<u64>, Option<u64>, Option<u64>) {
     let mut max_deg: Option<u64> = None;
     let mut max_rows: Option<u64> = None;
     let mut max_cols: Option<u64> = None;
     for line in text.lines() {
-        let l = line.trim();
-        // msolve prints round lines containing the step degree and the matrix dimensions.
-        if let Some(rest) = l.strip_prefix("deg ") {
-            if let Some(tok) = rest.split_whitespace().next() {
-                if let Ok(d) = tok.trim_end_matches(',').parse::<u64>() {
+        let toks: Vec<&str> = line.split_whitespace().collect();
+        for k in 0..toks.len().saturating_sub(2) {
+            if toks[k + 1] != "x" {
+                continue;
+            }
+            let (Ok(r), Ok(c)) = (
+                toks[k].trim_end_matches(',').parse::<u64>(),
+                toks[k + 2].trim_end_matches(',').parse::<u64>(),
+            ) else {
+                continue;
+            };
+            if r == 0 || c == 0 {
+                continue;
+            }
+            // a round line starts with its F4 degree
+            if k >= 1 {
+                if let Ok(d) = toks[0].parse::<u64>() {
                     max_deg = Some(max_deg.map_or(d, |x: u64| x.max(d)));
                 }
             }
-        }
-        if l.contains('x') {
-            for tok in l.split_whitespace() {
-                if let Some((a, b)) = tok.split_once('x') {
-                    if let (Ok(r), Ok(c)) = (a.parse::<u64>(), b.parse::<u64>()) {
-                        if r > 0 && c > 0 {
-                            max_rows = Some(max_rows.map_or(r, |x: u64| x.max(r)));
-                            max_cols = Some(max_cols.map_or(c, |x: u64| x.max(c)));
-                        }
-                    }
-                }
-            }
+            max_rows = Some(max_rows.map_or(r, |x: u64| x.max(r)));
+            max_cols = Some(max_cols.map_or(c, |x: u64| x.max(c)));
+            break;
         }
     }
     (max_deg, max_rows, max_cols)
 }
 
+/// Is `mono` a pure power `e{i}` or `e{i}^k` of a single variable?
+fn pure_power_var(mono: &str) -> Option<usize> {
+    let rest = mono.strip_prefix('e')?;
+    let digits: String = rest.chars().take_while(|c| c.is_ascii_digit()).collect();
+    if digits.is_empty() {
+        return None;
+    }
+    let tail = &rest[digits.len()..];
+    let ok = tail.is_empty()
+        || (tail.starts_with('^') && tail[1..].chars().all(|c| c.is_ascii_digit()) && tail.len() > 1);
+    if ok {
+        digits.parse::<usize>().ok()
+    } else {
+        None
+    }
+}
+
+/// From the `-g 2` tail (`#length of basis: N ...` and the bracketed basis with each element's
+/// leading monomial first): the basis length and whether the quotient algebra is zero-dimensional
+/// (every variable has a pure-power leading monomial).
+fn parse_basis(text: &str, nvars: usize) -> (Option<u64>, Option<bool>) {
+    let mut basis_len = None;
+    let mut pure: Vec<bool> = vec![false; nvars];
+    let mut in_basis = false;
+    let mut seen_any = false;
+    for raw in text.lines() {
+        let l = raw.trim();
+        if let Some(rest) = l.strip_prefix("#length of basis:") {
+            if let Some(tok) = rest.split_whitespace().next() {
+                basis_len = tok.parse::<u64>().ok();
+            }
+            continue;
+        }
+        let starts = l.starts_with('[');
+        if !in_basis && !starts {
+            continue;
+        }
+        in_basis = true;
+        let mut body = l.trim_start_matches('[');
+        let ends = body.ends_with("]:") || body.ends_with(']');
+        body = body.trim_end_matches("]:").trim_end_matches(']').trim_end_matches(',');
+        if !body.is_empty() {
+            seen_any = true;
+            let head = body.split('+').next().unwrap_or("");
+            // strip a leading coefficient `N*`
+            let mono = match head.split_once('*') {
+                Some((coef, m)) if coef.chars().all(|c| c.is_ascii_digit()) && !coef.is_empty() => m,
+                _ => head,
+            };
+            if let Some(i) = pure_power_var(mono) {
+                if i < nvars {
+                    pure[i] = true;
+                }
+            }
+        }
+        if ends {
+            break;
+        }
+    }
+    let zero_dim = if seen_any && nvars > 0 {
+        Some(pure.iter().all(|&b| b))
+    } else {
+        None
+    };
+    (basis_len, zero_dim)
+}
+
+/// The Debian package version of `/usr/bin/msolve` (msolve 0.9.4 has no `--version` flag).
+fn msolve_package_version() -> Option<String> {
+    let out = Command::new("dpkg-query")
+        .args(["-W", "-f=${Package} ${Version}\n", "msolve"])
+        .output()
+        .ok()?;
+    let s = String::from_utf8_lossy(&out.stdout).trim().to_string();
+    if s.is_empty() {
+        None
+    } else {
+        Some(s)
+    }
+}
+
 /// Run one msolve cell under the frozen limits.
 fn run_one(path: &std::path::Path) -> (String, Option<i32>, u128, bool) {
     let t0 = std::time::Instant::now();
-    // taskset pins to CPU 22 (the only CPU this cgroup exposes); ulimit caps address space at
-    // 4 GiB; timeout enforces the 60 s frozen limit.
+    // ulimit caps address space at 4 GiB; timeout enforces the 60 s frozen limit. The CPU pin
+    // comes from GRAEFE_PIN_CPU (the session's single allowed CPU); unset, the child inherits the
+    // parent's affinity.
     let cmd = format!(
         "ulimit -v 4194304; exec timeout {TIMEOUT_S} {MSOLVE_BIN} -g 2 -v 2 -t 1 -f {}",
         path.display()
     );
-    let child = Command::new("taskset")
-        .args(["-c", "22", "bash", "-lc", &cmd])
+    let mut command = Command::new("bash");
+    if let Ok(cpu) = std::env::var("GRAEFE_PIN_CPU") {
+        if !cpu.is_empty() {
+            command = Command::new("taskset");
+            command.args(["-c", &cpu, "bash"]);
+        }
+    }
+    let child = command
+        .args(["-lc", &cmd])
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .output();
@@ -155,30 +249,29 @@ pub fn run_cells(outdir: &std::path::Path) -> std::io::Result<J> {
                 let path = sysdir.join(&name);
                 write_system(&path, p, m, &eqs)?;
 
-                let (status, code, ms, timed_out, deg, rows, cols, log_name) = if available {
+                let (status, code, ms, timed_out, deg, rows, cols, log_name, basis_len, zero_dim) = if available {
                     let (text, code, ms, timed_out) = run_one(&path);
                     let (deg, rows, cols) = parse_verbose(&text);
+                    let (basis_len, zero_dim) = parse_basis(&text, m);
                     let log_name = format!("{which}-{}-m{m}-t{t}.log", kind.as_str());
                     let mut lf = std::fs::File::create(sysdir.join(&log_name))?;
                     lf.write_all(text.as_bytes())?;
                     let status = if timed_out {
                         "censored_timeout".to_string()
                     } else if code == Some(0) {
-                        if text.contains("[0]") || text.contains("1") {
-                            "solved".to_string()
-                        } else {
-                            "solved".to_string()
-                        }
+                        "solved".to_string()
                     } else {
                         format!("error_exit_{code:?}")
                     };
-                    (status, code, ms, timed_out, deg, rows, cols, Some(log_name))
+                    (status, code, ms, timed_out, deg, rows, cols, Some(log_name), basis_len, zero_dim)
                 } else {
                     (
                         "obstructed_msolve_absent".to_string(),
                         None,
                         0u128,
                         false,
+                        None,
+                        None,
                         None,
                         None,
                         None,
@@ -205,6 +298,14 @@ pub fn run_cells(outdir: &std::path::Path) -> std::io::Result<J> {
                     ("f4_max_degree", J::opt_u(deg)),
                     ("max_matrix_rows", J::opt_u(rows)),
                     ("max_matrix_cols", J::opt_u(cols)),
+                    ("basis_length", J::opt_u(basis_len)),
+                    (
+                        "zero_dimensional",
+                        match zero_dim {
+                            Some(b) => J::Bool(b),
+                            None => J::Null,
+                        },
+                    ),
                     (
                         "log_file",
                         match log_name {
@@ -218,6 +319,20 @@ pub fn run_cells(outdir: &std::path::Path) -> std::io::Result<J> {
     }
     Ok(J::obj(vec![
         ("msolve_binary", J::s(MSOLVE_BIN)),
+        (
+            "msolve_package_version",
+            match msolve_package_version() {
+                Some(v) => J::s(&v),
+                None => J::Null,
+            },
+        ),
+        (
+            "msolve_pin_cpu",
+            match std::env::var("GRAEFE_PIN_CPU") {
+                Ok(c) if !c.is_empty() => J::s(&format!("taskset -c {c}")),
+                _ => J::s("inherited from the parent process"),
+            },
+        ),
         ("msolve_available", J::Bool(available)),
         ("timeout_s", J::U(TIMEOUT_S)),
         ("cells", J::A(out)),
@@ -297,5 +412,25 @@ mod tests {
         assert_eq!(s1, s2);
         assert!(!s1.contains("e2"), "only e0,e1 may appear: {s1}");
         assert!(s1.contains('e'), "{s1}");
+    }
+
+    #[test]
+    fn verbose_and_basis_parsers_read_the_real_format() {
+        // Shapes copied from msolve 0.9.4 `-v 2 -g 2` output.
+        let text = "deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)\n\
+                     1     2     1          2 x 5          50.00%        2 new       0 zero         0.00 | 0.00\n\
+                     2     1     0          4 x 9          10.00%        1 new       3 zero         0.00 | 0.00\n\
+                     reduce final basis        2 x 3          66.67%        2 new       0 zero         0.00 | 0.00\n\
+                     max. matrix data                  4 x 9 (10.000%)\n\
+                     #length of basis:      2 elements sorted by increasing leading monomials\n\
+                     [1*e1^2+12288,\n\
+                     1*e0^2+12288]:\n";
+        assert_eq!(parse_verbose(text), (Some(2), Some(4), Some(9)));
+        assert_eq!(parse_basis(text, 2), (Some(2), Some(true)));
+        assert_eq!(pure_power_var("e12^3"), Some(12));
+        assert_eq!(pure_power_var("e0*e1"), None);
+        assert_eq!(pure_power_var("1"), None);
+        let mixed = "#length of basis:      2 elements\n[e0*e1+3,\n1*e0^2+1]:\n";
+        assert_eq!(parse_basis(mixed, 2), (Some(2), Some(false)));
     }
 }

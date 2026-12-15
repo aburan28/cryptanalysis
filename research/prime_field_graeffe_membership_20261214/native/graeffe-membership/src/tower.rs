@@ -69,9 +69,9 @@ pub fn least_primitive_root(f: &Fp) -> u64 {
     let mut r = n;
     let mut d = 2u64;
     while d * d <= r {
-        if r % d == 0 {
+        if r.is_multiple_of(d) {
             factors.push(d);
-            while r % d == 0 {
+            while r.is_multiple_of(d) {
                 r /= d;
             }
         }
@@ -95,12 +95,12 @@ pub fn build_factor_base(f: &mut Fp, kind: Kind, t: u32, a: u64, b: u64) -> Opti
     let want = 1u64 << t;
     match kind {
         Kind::Kummer => {
-            if (p - 1) % want != 0 {
+            if !(p - 1).is_multiple_of(want) {
                 return None;
             }
         }
         Kind::Dickson => {
-            if (p + 1) % want != 0 {
+            if !(p + 1).is_multiple_of(want) {
                 return None;
             }
         }
@@ -472,25 +472,60 @@ mod tests {
 
     #[test]
     fn graeffe_cost_is_affine_in_the_tower_depth() {
-        // P3's first clause: the Graeffe arm's multiplication count is exactly affine in t, so the
-        // per-step slope is well defined. (Whether that slope beats the quotient-ring tower is a
-        // measured question, resolved in REPORT.md, not asserted here.)
-        let mut f = Fp::new(12289);
+        // P3's first clause, as an exact identity rather than a fit: under dense counting the
+        // Graeffe arm's multiplication count is `t (m+1)^2 + m(m+1)/2` (Kummer; the last term is
+        // the cold `(x - c_top)^m` target) plus `t m(m+1)/2` Taylor-shift work in the Dickson
+        // case; the quotient-ring tower costs `t (3m^2 - m)/2` in both towers. (Whether A beats B
+        // is a measured question, resolved in REPORT.md, not asserted here.)
         let mut rng = SplitMix64::from_state(77);
-        for m in [2usize, 4, 6, 8] {
-            let mut costs = Vec::new();
-            for t in [2u32, 3, 4, 5, 6] {
-                let fb = build_factor_base(&mut f, Kind::Kummer, t, 3, 9).unwrap();
-                let roots = rng.sample_without_replacement(&fb.v, m.min(fb.v.len()));
-                let c = poly::from_roots(&mut f, &roots);
-                costs.push(arm_graeffe(&mut f, &c, &fb).mul);
+        for kind in [Kind::Kummer, Kind::Dickson] {
+            let (p, a, b) = match kind {
+                Kind::Kummer => (12289u64, 3u64, 9u64),
+                Kind::Dickson => (8191, 3, 2),
+            };
+            let mut f = Fp::new(p);
+            for m in [2usize, 4, 6, 8] {
+                let mut costs = Vec::new();
+                for t in [2u32, 3, 4, 5, 6] {
+                    if (1u64 << t) < m as u64 {
+                        continue; // not a registered cell: V is too small to hold m distinct roots
+                    }
+                    let fb = build_factor_base(&mut f, kind, t, a, b).unwrap();
+                    let roots = rng.sample_without_replacement(&fb.v, m);
+                    let c = poly::from_roots(&mut f, &roots);
+                    let g = arm_graeffe(&mut f, &c, &fb).mul;
+                    let gs = arm_graeffe_sym(&mut f, &c, &fb).mul;
+                    let q = arm_qring(&mut f, &c, &fb).mul;
+                    let target = (m * (m + 1) / 2) as u64;
+                    let shift = if kind == Kind::Dickson { (m * (m + 1) / 2) as u64 } else { 0 };
+                    assert_eq!(
+                        g,
+                        t as u64 * ((m + 1) * (m + 1)) as u64 + t as u64 * shift + target,
+                        "{:?} m={m} t={t}",
+                        kind
+                    );
+                    assert_eq!(
+                        gs,
+                        t as u64 * ((m + 1) + m * m / 4) as u64 + t as u64 * shift + target,
+                        "{:?} sym m={m} t={t}",
+                        kind
+                    );
+                    assert_eq!(
+                        q,
+                        t as u64 * ((3 * m * m - m) / 2) as u64,
+                        "{:?} qring m={m} t={t}",
+                        kind
+                    );
+                    costs.push(g);
+                }
+                let diffs: Vec<u64> = costs.windows(2).map(|w| w[1] - w[0]).collect();
+                assert!(
+                    diffs.windows(2).all(|w| w[0] == w[1]),
+                    "{:?} m={m}: per-step cost must be constant, got {costs:?} -> {diffs:?}",
+                    kind
+                );
+                assert!(diffs[0] > 0);
             }
-            let diffs: Vec<u64> = costs.windows(2).map(|w| w[1] - w[0]).collect();
-            assert!(
-                diffs.windows(2).all(|w| w[0] == w[1]),
-                "m={m}: per-step cost must be constant, got {costs:?} -> {diffs:?}"
-            );
-            assert!(diffs[0] > 0);
         }
     }
 

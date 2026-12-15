@@ -110,7 +110,7 @@ impl Fp {
     /// Counted inversion via Fermat. Charged as one inversion **and** the multiplications it
     /// actually performs, so an arm cannot hide work behind the inversion counter.
     pub fn inv(&mut self, a: u64) -> u64 {
-        assert!(a % self.p != 0, "inversion of zero");
+        assert!(!a.is_multiple_of(self.p), "inversion of zero");
         self.c.inv += 1;
         self.pow(a, self.p - 2)
     }
@@ -147,7 +147,7 @@ impl Fp {
     }
 
     pub fn raw_inv(&self, a: u64) -> u64 {
-        assert!(a % self.p != 0, "inversion of zero");
+        assert!(!a.is_multiple_of(self.p), "inversion of zero");
         self.raw_pow(a, self.p - 2)
     }
 
@@ -176,7 +176,7 @@ impl Fp {
         // p - 1 = q * 2^s with q odd.
         let mut q = self.p - 1;
         let mut s = 0u32;
-        while q % 2 == 0 {
+        while q.is_multiple_of(2) {
             q /= 2;
             s += 1;
         }
@@ -188,7 +188,7 @@ impl Fp {
         let mut m = s;
         let mut c = self.raw_pow(z, q);
         let mut t = self.raw_pow(a, q);
-        let mut r = self.raw_pow(a, (q + 1) / 2);
+        let mut r = self.raw_pow(a, q.div_ceil(2));
         while t != 1 {
             let mut i = 0u32;
             let mut t2 = t;
@@ -212,12 +212,12 @@ pub fn is_prime(n: u64) -> bool {
     if n < 2 {
         return false;
     }
-    if n % 2 == 0 {
+    if n.is_multiple_of(2) {
         return n == 2;
     }
     let mut d = 3u64;
     while d * d <= n {
-        if n % d == 0 {
+        if n.is_multiple_of(d) {
             return false;
         }
         d += 2;

@@ -48,8 +48,13 @@ fn key(pt: Point) -> (u64, u64) {
 /// Solve `Q = [d] G` for a single target by an `r`-adding walk with the negation map.
 ///
 /// Every visited canonical point is stored, so a collision — fruitless or productive — is always
-/// detected. A fruitless collision (trivial relation) restarts the walk from a fresh seeded
-/// start; the restart count is reported and its cost is charged to the same target.
+/// detected. A fruitless collision (a cycle whose coefficient vector returns to its start, e.g.
+/// the negation-map 2-cycle through `-S_i / 2`) restarts the walk with a **fresh step table and
+/// a fresh start point**: with a fixed table the walk's functional graph is fixed, so a restart
+/// would fall back into the same fruitless cycle (that was the defect that trapped one of the
+/// unit-test targets). Both the table and the start are drawn from the `rho` stream, which
+/// `SEEDS.json` assigns to "the negation-map walk randomization". The restart count is reported
+/// and all of its cost is charged to the same target.
 #[allow(clippy::too_many_arguments)]
 pub fn solve(
     f: &mut Fp,
@@ -67,25 +72,26 @@ pub fn solve(
     let q = curve.mul(f, target_scalar, g);
     group_ops += 64;
 
-    const R: usize = 16;
-    let mut step_a = [0u64; R];
-    let mut step_b = [0u64; R];
-    let mut step_pt = [Point::Infinity; R];
-    for i in 0..R {
-        step_a[i] = rng.below(n);
-        step_b[i] = rng.below(n);
-        let p1 = curve.mul(f, step_a[i], g);
-        let p2 = curve.mul(f, step_b[i], q);
-        step_pt[i] = curve.add(f, p1, p2);
-        group_ops += 3;
-    }
-
     let mut steps = 0u64;
     let mut restarts = 0u64;
     let mut recovered = 0u64;
     let mut verified = false;
 
     'outer: while steps < max_steps {
+        // A fresh r-adding step table per walk (see the doc comment).
+        const R: usize = 16;
+        let mut step_a = [0u64; R];
+        let mut step_b = [0u64; R];
+        let mut step_pt = [Point::Infinity; R];
+        for i in 0..R {
+            step_a[i] = rng.below(n);
+            step_b[i] = rng.below(n);
+            let p1 = curve.mul(f, step_a[i], g);
+            let p2 = curve.mul(f, step_b[i], q);
+            step_pt[i] = curve.add(f, p1, p2);
+            group_ops += 3;
+        }
+
         let mut seen: HashMap<(u64, u64), (u64, u64)> = HashMap::new();
         // Invariant, maintained exactly (not up to sign): cur == [ca]G + [cb]Q.
         // The negation map is applied by negating the coefficients whenever it negates the point.

@@ -65,8 +65,8 @@ pub fn instances() -> Vec<Instance> {
 pub fn t_admissible(inst: &Instance, t: u32) -> bool {
     let want = 1u64 << t;
     match inst.kind {
-        Kind::Kummer => (inst.p - 1) % want == 0,
-        Kind::Dickson => (inst.p + 1) % want == 0,
+        Kind::Kummer => (inst.p - 1).is_multiple_of(want),
+        Kind::Dickson => (inst.p + 1).is_multiple_of(want),
     }
 }
 
@@ -106,6 +106,7 @@ fn draw_violator(rng: &mut SplitMix64, p: u64, v: &[u64]) -> u64 {
 }
 
 /// Build every sample of one class for one cell, in the frozen order.
+#[allow(clippy::too_many_arguments)]
 pub fn build_samples(
     f: &mut Fp,
     fb: &FactorBase,
@@ -714,12 +715,33 @@ pub fn run_symbolic(max_level: u32) -> (J, Vec<symbolic::TowerGrowth>) {
                             None => J::Null,
                         },
                     ),
+                    ("censored_at_level", J::opt_u(g.censored_at_level.map(u64::from))),
+                    ("levels_requested", J::U(max_level as u64)),
                 ]));
                 growths.push(g);
             }
         }
     }
-    (J::A(entries), growths)
+    (
+        J::obj(vec![
+            ("p", J::U(p)),
+            ("note", J::s("a level is abandoned at the wall or RSS limit, whichever comes first; the abandoned level is not in `levels` and is named by `censored_at_level`")),
+            (
+                "limits",
+                J::obj(vec![
+                    ("level_time_limit_ms", J::U(symbolic::LEVEL_TIME_LIMIT_MS as u64)),
+                    ("rss_limit_bytes", J::U(symbolic::RSS_LIMIT_BYTES)),
+                    ("monomial_budget", J::U(symbolic::MONOMIAL_BUDGET as u64)),
+                    (
+                        "note",
+                        J::s("PROTOCOL.md names a 4 GiB RSS cap; the in-process guard fires at 3 GiB so the process stays strictly under the shared-host 4 GiB rule"),
+                    ),
+                ]),
+            ),
+            ("towers", J::A(entries)),
+        ]),
+        growths,
+    )
 }
 
 /// Hex SHA-256 of every source file of this crate, for the report's input-hash table.

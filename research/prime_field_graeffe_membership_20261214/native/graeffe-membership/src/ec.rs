@@ -37,13 +37,13 @@ impl Curve {
     /// `j != 0, 1728` test via the discriminant / `j`-invariant numerator.
     /// `j = 1728 * 4a^3 / (4a^3 + 27b^2)`: `j = 0` iff `a = 0`, `j = 1728` iff `b = 0`.
     pub fn is_ordinary_shape(&self) -> bool {
-        self.a % self.p != 0 && self.b % self.p != 0
+        !self.a.is_multiple_of(self.p) && !self.b.is_multiple_of(self.p)
     }
 
     pub fn nonsingular(&self, f: &Fp) -> bool {
         let a3 = f.raw_mul(f.raw_mul(self.a, self.a), self.a);
         let disc = f.raw_add(f.raw_mul(4, a3), f.raw_mul(27, f.raw_mul(self.b, self.b)));
-        disc % self.p != 0
+        !disc.is_multiple_of(self.p)
     }
 
     /// Counted point addition (affine, with the counted inversion).

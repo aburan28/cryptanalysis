@@ -98,6 +98,7 @@ impl Canvas {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub fn text(&mut self, x: f64, y: f64, size: f64, t: &str, anchor: Anchor, color: &str, bold: bool) {
         self.prims.push(Prim::Text {
             x,
