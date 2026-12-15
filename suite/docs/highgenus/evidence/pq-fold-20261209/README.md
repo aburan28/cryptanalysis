@@ -191,17 +191,20 @@ to rho. `[pcc:unverified]`
 
 1. Feasibility scratch (fold ÷m confirmation, planting ceiling, congruence) informed the PREREG and is excluded from every measured cell; it is
    `[pcc:unverified]` exploratory context, **not evidence** (Amendment 1).
-2. **Process blocker (unchanged from the null study), stated as observed.** The branch cannot be pushed and the draft PR cannot be opened: the
-   `benchrec` pre-push hook refuses every push while `tools/benchrec.py gate` fails. **Observed gate output (2026-12-15): 706 problems across 110
-   pre-existing records** — 701 of the form "raw `<path>` is neither in Git, nor in a `.artifacts.json` manifest, nor marked uploaded", 3 report PDFs
-   "not in the checkout or a `.artifacts.json` manifest", and 1 record "still open". **None of this study's two records is among them; both validate
-   clean.** The gate output names **no credential and no storage service**, so the *cause* of those 706 problems is **not verified here**; an earlier
-   description of this blocker as "an invalid `ARTIFACTS_AWS_*` S3 token" was an inherited inference and has been withdrawn. (The repository does
-   separately record credential failures in the *CI* `pcc-gate`/`records` jobs; whether those and these record problems share a cause is untested.)
-   `BENCHREC_SKIP` skips the gate rather than satisfying it and is auto-mode-classifier denied without the owner's authorisation, which has not been
-   given. No workaround was used (orchestrator-confirmed). The ACTIVE line, PREREG, runner, summarizer, bench record and these results are committed
-   to the branch and are reconstructible from origin via the checkpoint bundle; the draft and evidence PRs will be opened once pushing is enabled.
-   `[pcc:unverified]`
+2. **Process blocker — RESOLVED 2026-12-15, and the earlier diagnosis was wrong.** For about a week this branch could not be pushed and the
+   mandated draft PR could not be opened: the `benchrec` pre-push hook refuses every push while `tools/benchrec.py gate` fails, and on this branch it
+   failed with **706 problems across 110 records**. Two successive explanations given for that were both wrong, and both are withdrawn:
+   - *"An invalid `ARTIFACTS_AWS_*` S3 token."* An inherited inference. The gate's output names no credential and no storage service; grepping it for
+     `aws|s3|token|credential|denied|forbidden|expired` returns zero credential errors. Withdrawn.
+   - *"~706 pre-existing problems on `main`."* Also wrong: those records were never broken **on main**. They were the state of records at this
+     branch's ~2026-12-08 fork point. **Current `origin/main` (`8f2b375f`) gates clean: `OK, 158 record(s), progress report current`, exit 0**,
+     measured directly in a fresh worktree. The branch was simply stale, and a problem count is a property of the tree it is measured on, so each
+     figure below is given with its commit rather than only a date.
+   **The fix needed no `BENCHREC_SKIP` and no workaround**: merging current `main` into the branch cleared the gate, which now reports
+   `OK, 160 record(s)`, exit 0 (main's 158 plus this work's 2 closed records). Measured figures: `83da7148` (this branch, pre-merge) 706 problems /
+   110 records; `8f2b375f` (origin/main) 0 problems / 158 records; `86fa68e7` (post-merge) 0 problems / 160 records. Neither of this work's records
+   was ever among the failures. `[pcc:unverified]`
+
 3. **Container contention.** Seven sibling lever sessions shared the host; the A/A replay shows the ±~20 % wall noise this induces, which is why
    counted units are primary and wall is secondary and never quoted as an improvement on its own.
 4. `research-kb` MCP was unreachable and `ecdb` rejected its auth header, so **no novelty claim** is made; the fold is an existing engine feature and a

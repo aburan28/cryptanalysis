@@ -185,16 +185,18 @@ In the PREREG's wording (outcome table), on the measured ladder {2003, 8009, 200
 
 1. Feasibility scratch (size ladder, lever carry-over probe) informed the PREREG predictions and is excluded from every measured cell; raw in
    `suite/{feas_ladder.tsv, probe_*.json}` (not committed; scratch).
-2. **Process blocker (recorded per the parent session's direction), stated as observed.** The mandated "ACTIVE-line-and-draft-PR-first" step could not
-   be completed: the repository's `benchrec` pre-push hook refuses every `git push` and `gh pr create` while `tools/benchrec.py gate` fails. **Observed
-   gate output (2026-12-15): 706 problems across 110 pre-existing records** — 701 "raw `<path>` is neither in Git, nor in a `.artifacts.json` manifest,
-   nor marked uploaded", 3 missing report PDFs, 1 record "still open". (An earlier count of ~1187 was observed at the start of this work on 2026-12-08;
-   the figure moved as other branches landed.) **This study's own record is not among them and validates clean.** The gate output names **no credential
-   and no storage service**, so the *cause* is **not verified here**; describing this blocker as "an invalid `ARTIFACTS_AWS_*` S3 token" was an
-   inherited inference and is withdrawn. `BENCHREC_SKIP` skips the gate rather than satisfying it and was refused by the auto-mode classifier absent
-   owner authorisation. Per the programme policy, no workaround was used (no `BENCHREC_SKIP` without owner approval, no hook or settings edit, no
-   alternate transport). The ACTIVE line, PREREG, runner, summarizer, bench record and these results were committed to the branch and are
-   reconstructible from origin via the checkpoint bundle; the draft PR and the evidence PR will be opened once pushing is enabled. `[pcc:unverified]`
+2. **Process blocker — RESOLVED 2026-12-15; the mandated "ACTIVE-line-and-draft-PR-first" step was blocked for about a week, and the diagnosis
+   given for it was wrong twice.** The `benchrec` pre-push hook refuses every `git push` and `gh pr create` while `tools/benchrec.py gate` fails, and
+   on this branch it failed with **706 problems across 110 records** (an earlier reading of ~1187 / 108 records was taken on this branch on
+   2026-12-08). Both explanations offered for that are withdrawn:
+   - *"An invalid `ARTIFACTS_AWS_*` S3 token"* — an inherited inference; the gate names no credential and no storage service.
+   - *"Pre-existing problems on `main`"* — wrong: those records were never broken on main. They were the state of records at this branch's
+     ~2026-12-08 fork point, which main has since fixed. **Current `origin/main` (`8f2b375f`) gates clean: `OK, 158 record(s)`, exit 0.** The branch
+     was stale. A problem count is a property of the tree measured, so figures are quoted with their commit, not just a date.
+   **Resolved without `BENCHREC_SKIP` and without any workaround** by merging current `main`: the gate now reports `OK, 160 record(s)`, exit 0.
+   Measured: `83da7148` (pre-merge branch) 706 / 110; `8f2b375f` (main) 0 / 158; `86fa68e7` (post-merge) 0 / 160. This study's own record was never
+   among the failures and always validated clean. No hook or settings edit and no alternate transport was used at any point. `[pcc:unverified]`
+
 3. The measured raw lands in `out/measured/` (git-excluded during the run); archived into the bench record and this directory at close. The A/A
    replay (pass 2, measured seed 1) is a repeatability / timing control, not an independent replicate.
 4. One launch of the measured grid was mistakenly double-detached (`nohup` inside a backgrounded call); it was killed after completing P=2003 seed 1
