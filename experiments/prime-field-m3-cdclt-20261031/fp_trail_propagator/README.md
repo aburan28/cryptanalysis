@@ -57,6 +57,49 @@ overlapping-window fixture, out-of-range-word fixture — plus the four
 instance-level mutations inside the ground-truth receipt); determinism of
 two independent runs; and that the theory was actually exercised.
 
+## Seeded development census (continuation lead 1)
+
+`run_census.py` drives the typed-IR generator (`ca-icx fp-m3-ir census`,
+module `suite/src/cryptanalysis/prime_fp_m3_ir.rs`) over the disclosed
+census: three development primes x three semantic classes (planted /
+natural / exact-UNSAT), two instances per cell, seed manifest recorded in
+each census directory. Per instance it checks model-set agreement under both
+target-sign expansions, explanation soundness, completed UNSAT enumeration,
+and planted-witness membership. The protocol is a draft: no frozen protocol
+hash, no held-out data; the dev seed derivation is recorded in the manifest
+and replaced by the protocol-hash derivation at freeze.
+
+## Checked UNSAT proof logs (continuation lead 1, PR #2764)
+
+`run_proof_check.py` implements the protocol requirement that "an UNSAT row
+additionally requires a proof log whose Boolean steps and admitted theory
+lemmas both replay". For each UNSAT fixture the solver is run with
+`--proof-log` (text DRAT via CaDiCaL 3.0.1 `trace_proof`, `binary=0`),
+`--lemma-log` (structured JSONL: every emitted lemma with kind, emission
+parameters and clause) and `--extended-cnf` (the exact skeleton + admitted
+lemma formula solved). Then:
+
+1. **Boolean steps**: `drat-trim` (independent verifier codebase) verifies
+   the written DRAT offline against the extended CNF — "s VERIFIED", rc 0.
+2. **Theory lemmas**: `ca-icx fp-m3-ir proof-replay` re-checks every lemma
+   against the fixture semantics, independent of the C++ solver: a non-lift
+   lemma must have a candidate with no rational lift and exactly the clause
+   `[-sel(w,j)]`; a blocking lemma must record a combination where the
+   predicate fails and exactly the implied blocking clause. Any corruption
+   of inputs or clause is rejected (unit-tested).
+3. **Mutation controls**: deleting one proof addition line makes drat-trim
+   fail; flipping one clause literal makes the replay fail.
+
+Measured drat-trim tolerance (recorded, not hidden): deletion of a
+non-occurring clause and of non-core lemmas is tolerated (warning / still
+VERIFIED), which is why the proof mutation control deletes an addition line
+(reliably rejected) rather than flipping a deletion polarity.
+
+Fixtures: `fixtures/fixture_p7_unsat_nonlift.txt` (x=0 has no rational lift),
+`fixtures/fixture_p7_unsat_rich.txt` (all lifts present; 16 combination
+lemmas from the group law), plus a census exact-UNSAT instance. Summary:
+`proof_check_receipt.json`.
+
 ## Development fixtures (disclosed, not held-out)
 
 | prime | curve | order | windows | FP2 candidates | projected models |

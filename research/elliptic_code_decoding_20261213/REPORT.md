@@ -71,19 +71,64 @@ evidence; the Zhang–Liu full text is unreachable from this session (below),
 so arm L is the card-permitted brute force and the GS/KV decoder itself is
 not implemented.
 
-## Literature access limit (recorded, not disguised)
+## Literature access limit — resolved 2026-12-13 (fidelity check done)
 
-`eprint.iacr.org/2018/795`: abstract page reachable; PDF behind a Cloudflare
-challenge (403 for both curl and the fetch tool); `ia.cr` short URL same;
-ACM DL 403; reader proxy needs auth. Used instead: the abstract, search-
-engine-indexed excerpts of the PDF (section structure and contribution list),
-the lab's `KN-LIT-643` record, the desk-report conclusions quoted on the lead
-card, and the authors' own 2019 talk quote ("not efficient currently, and it
-is even not of square-root time"). **Owed:** a fidelity check of the
-implemented procedure against the full text (e.g. from the ProvSec/Springer
-version or the authors' copy) — recorded as the remaining open item for this
-lead, together with the atlas-row update (needs the vault key, unavailable on
-this host).
+`eprint.iacr.org/2018/795` blocked automated access (abstract page reachable; PDF
+behind a Cloudflare challenge — 403 for curl and the fetch tool; `ia.cr` same; ACM
+DL and Springer subscription-only). The full text was then obtained from the
+CC-BY mirror `https://opencryptology.org/2018/795.pdf` (GitHub mirror of ePrint
+2018/795; PDF SHA-256
+`c4c68b7232bfb0c8c3596ad684d0988e072282f689722e84f6e6aef9206faa63`,
+23 pages, text extracted with pymupdf; the desk-report conclusions and `KN-LIT-643`
+had been the interim grounding).
+
+**Fidelity check of the implemented procedure against the full text** (the owed
+item, now closed):
+
+- **Construction matches.** The paper's elliptic code `C(D, G)` evaluates
+  `L(G)` (their pole basis is exactly `{1, x, y, x², xy, …, xⁱyʲ}`, `j ∈ {0,1}`,
+  `2i+3j ≤ deg G` — the same monomial basis this module uses), and its AMDS
+  criterion ("`C(D,G)` is AMDS iff some k points of `D` have `P_i1+…+P_ik−G`
+  principal") is the correspondence implemented here; the lead card's target
+  shift `G = (k−1)O + R` is the variant that decomposes `R` instead of `O`.
+- **Radius matches.** GS applies at `t = n − √(nk)` (§2.4) — the lead card's
+  `sqrt(B·k)` form, computed by arm T as `gs_radius_card_form`.
+- **The paper's actual algorithm is a perturbed-word strategy**, not zero-word
+  decoding: `FindCodeword` picks a random codeword `c`, a weight-`u` error `e`,
+  list-decodes `c′ = c + e` at radius `d′−u`, and takes the minimal-weight
+  difference `cᵢ − c` from the list (§3.1). Arm T profiles the zero-word
+  agreement bound the desk check used; the perturbed-word variant's cost is
+  governed by the paper's own Theorem 3 (via Lemma 2):
+  `Pr[success] ≈ µ·C(d,u) / [C(n,u)·(q−1)^u]`.
+- **The paper's own analysis makes the route astronomically expensive at these
+  parameters.** Expected `FindCodeword` invocations per minimum-weight codeword,
+  evaluated from Theorem 3 at the optimal `u ∈ [d−tm, ⌊d/2⌋]` (cell parameters
+  from the pre-registration; µ the measured relation counts):
+
+  | cell | n | k | q | µ | tm | Pr (best u) | invocations/codeword |
+  |------|--:|--:|--:|--:|--:|--:|--:|
+  | S1.2 | 256 | 2 | 65537 | 2 | 234 | 8.0×10⁻⁹⁷ (u=20) | ~1.3×10⁹⁶ |
+  | S2.2 | 64 | 2 | 509 | 2 | 53 | 7.2×10⁻⁵⁵ (u=20) | ~1.4×10⁵⁴ |
+  | S2.3 | 64 | 3 | 509 | 74 | 51 | 1.8×10⁻⁵³ (u=20) | ~5.6×10⁵² |
+  | S2.4 | 64 | 4 | 509 | 1235 | 48 | 1.8×10⁻³⁰ (u≈20) | ~5.6×10²⁹ |
+
+  Each invocation costs `O(λ⁶n³)` (§3.1; Beelen–Brander improve it to
+  `O(λ⁵n² log²(λn) log log(λn))`). Even one relation at S2.4 would cost
+  `~10³⁵` field operations against enumeration's measured `12,647`
+  mul-equivalents per relation. The `(q−1)^u` denominator is the agreement bound
+  in another guise: for `p ≫ B` the perturbed word almost never lands near a
+  minimum-weight codeword.
+- **The paper agrees with the verdict itself.** §3.2: elliptic codes "seem
+  impossible" to list-decode up to the Singleton radius, "otherwise P = NP"
+  (minimum distance of elliptic codes is NP-hard under RP-reduction); the
+  authors' 2019 talk: "not efficient currently, and it is even not of
+  square-root time"; their own instantiation is a Magma example on a `[20, 4]`
+  code over `F₁₂₇` — toy scale.
+
+So the measured negative is not an artifact of the brute-force arm: the
+polynomial-time GS-based procedure the paper actually proposes is ~10²⁹–10⁹⁶
+invocations away from feasible at these parameters, by the paper's own
+Theorem 3. The lead closes at cost-model scope, as the card directs.
 
 ## Hardware, revisions, commands
 
@@ -183,6 +228,7 @@ yield-heuristic agreement.
 ## Next action
 
 Per the card: close the lead at cost-model scope with
-`LEAD-ICP-generic-table-decomposition`, record the two owed follow-ups (full-
-text fidelity check; atlas-row disposition update, blocked on the vault key),
-and move to the next lead.
+`LEAD-ICP-generic-table-decomposition`. The full-text fidelity check is done
+(above); the one remaining owed follow-up is the atlas-row disposition update
+in `crypto-autoresearcher`, blocked on the vault key (unavailable on this
+host). Then move to the next lead.
