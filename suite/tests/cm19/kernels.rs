@@ -842,3 +842,63 @@ fn cm19_cubic_division() {
     }
     assert_eq!(first, [9, 6, 10, 8, 7, 7, 8, 10, 6, 9]);
 }
+
+#[test]
+fn cm19_polar_saturation() {
+    let mut steps = transitions_at(3);
+    let n = steps.len();
+    for dst in [false, true] {
+        assert!(steps.iter().any(|t| t.dst == dst));
+    }
+    steps.extend(transitions_at(11));
+    let mut before = Layer::from([((true, [1, 0, 0, 1]), ([1, 0, 0, 1], vec![]))]);
+    let mut flexible = Layer::new();
+    let mut full = None;
+    for depth in 0..=12 {
+        let mut last = Layer::new();
+        grow(&before, &mut last, &steps, n..steps.len(), true);
+        if depth <= 8 {
+            flexible.extend(last.clone());
+            assert!(last.keys().eq(flexible.keys()));
+        }
+        let det = 3i64.pow(depth) % 11;
+        let mut counts = [[0; 3]; 2];
+        for &(dst, [a, b, c, d]) in last.keys() {
+            let determinant = (a * (d / 11) - c * (b / 11)).rem_euclid(11);
+            let index = [0, det, 11 - det]
+                .iter()
+                .position(|&x| x == determinant)
+                .unwrap();
+            counts[usize::from(dst)][index] += 1;
+        }
+        let complete = counts.iter().all(|row| row[1..] == [1320, 1320]);
+        if full.is_some() {
+            assert!(complete);
+        }
+        if complete && full.is_none() {
+            full = Some(depth);
+        }
+        let mut achieved = Vec::new();
+        for k in 1..11 {
+            let hit = last.contains_key(&(true, [2, 0, 2, 22 * k % 121]));
+            assert_eq!(hit, depth >= 6 && [det, 11 - det].contains(&(4 * k % 11)));
+            if hit {
+                achieved.push(k);
+            }
+        }
+        println!(
+            "{}",
+            serde_json::json!({"depth":depth,"singular_plus_minus":counts,"targets":achieved,"first_full":full})
+        );
+        if depth < 12 {
+            let mut next = Layer::new();
+            grow(&before, &mut next, &steps, 0..n, false);
+            before = next;
+        }
+        if depth < 8 {
+            let mut next = Layer::new();
+            grow(&flexible, &mut next, &steps, 0..n, true);
+            flexible = next;
+        }
+    }
+}
