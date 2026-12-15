@@ -169,3 +169,9 @@ Use fresh field and panel setup per arm. Charge all four field and curve counter
 ## AJ. Where projection creates an equality
 
 Use the two alternating length-five histories and the same four panels as AI. Compare unprojected coordinate outputs to each other before testing admission. Require raw equality exactly on the rational panel, check the difference vector against the T formula and require equality after admission on both positive panels. Never count two rejected evaluations as an agreement. Verify the 121 translated inputs have nonzero output difference erased by the projection. Require the formula on all 484 inputs and preserve failures. Same limits as AC. [pcc:unverified]
+
+## AK. Agreement on the complementary subgroup
+
+Let K be the prime-to-eleven summand of E(F7¹¹), of order a=16,341,293. Test that K is cyclic by trial division and explicit point orders. Try T first, then the first 128 base-seven abscissas of Z after multiplication by 121 if needed. Stop the coordinate claim if a generator is unavailable. Use the normalization P=wZ since wb=5 is invertible on K. [pcc:unverified]
+
+Enumerate all binary histories of equal length through 13. Group by the entire rational action modulo eleven. For each unordered pair within each group compare the number of agreements on K² by two formulas, Smith invariants and the gcd of the two-row minors after adjoining a times the identity. Retain the first nontrivial agreement and a histogram at each length. Predict no identical actions on K² in this range. Treat nonzero agreements as an open question. Through depth nine independently propagate the actual columns (wT,O) and (O,T) in original coordinates, replacing T with the verified generator if necessary. Require the full equality partition to match the matrices. No random sampling, no timing or solver claim. Same isolated limits as AC.
