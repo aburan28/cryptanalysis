@@ -2345,12 +2345,19 @@ fn cm19_readout_lifts() {
     }
 }
 
+#[derive(Clone, Copy)]
+enum Readout {
+    Integer,
+    Trace,
+    Frobenius,
+}
+
 fn paired_readout(
     f: Field,
     [z, q]: [Point; 2],
     b: i64,
     coeff: [i64; 3],
-    shared: bool,
+    arm: Readout,
 ) -> Option<[Point; 2]> {
     let w = if b == 0 {
         z
@@ -2359,21 +2366,37 @@ fn paired_readout(
     };
     let project = |p| short_admit(f, p, 0, Arm::Quotient, Some(coeff), true);
     let first = project(w)?;
-    let second = if shared {
-        let shift = |p, n| (0..n).fold(p, |r, _| f.pi(r));
-        let two = f.add(q, f.pi(q));
-        let four = f.add(two, shift(two, 2));
-        let five = f.add(q, f.pi(four));
-        let ten = f.add(five, shift(five, 5));
-        f.add(first, f.add(q, f.pi(ten)))
-    } else {
-        project(f.add(w, leading(f, 11, q))).unwrap()
+    let second = match arm {
+        Readout::Trace => {
+            let shift = |p, n| (0..n).fold(p, |r, _| f.pi(r));
+            let two = f.add(q, f.pi(q));
+            let four = f.add(two, shift(two, 2));
+            let five = f.add(q, f.pi(four));
+            let ten = f.add(five, shift(five, 5));
+            f.add(first, f.add(q, f.pi(ten)))
+        }
+        Readout::Integer => project(f.add(w, leading(f, 11, q))).unwrap(),
+        Readout::Frobenius => {
+            let delta = f.add(f.pi(q), q.map(|(x, y)| (x, scale(-1, y))));
+            let raw = project(f.add(w, delta)).unwrap();
+            // On R, six is the inverse of two.
+            leading(f, 6, f.add(first, raw))
+        }
     };
     Some([first, second])
 }
 
 #[test]
 fn cm19_paired_readout() {
+    readout_panel(false);
+}
+
+#[test]
+fn cm19_frobenius_readout() {
+    readout_panel(true);
+}
+
+fn readout_panel(geometric: bool) {
     use std::collections::BTreeSet;
     take_cost();
     let f = Field { a: 1, b: 1 };
@@ -2412,6 +2435,31 @@ fn cm19_paired_readout() {
         }
         assert_eq!(kernel, multiples);
         assert_eq!((kernel.len(), image.len()), (11, 121));
+        if geometric {
+            let mut lines = 0;
+            for i in 0..11 {
+                for j in 0..11 {
+                    let z = table[11 * i];
+                    let q = table[11 * j];
+                    let w = f.add(z, f.times(b as i64, q));
+                    assert_eq!(f.pi(q), q);
+                    assert_eq!(f.times(11, q), None);
+                    assert_eq!(w.is_none(), (i + b * j) % 11 == 0);
+                    lines += usize::from(w.is_none());
+                }
+            }
+            assert_eq!(lines, 11);
+            for j in 0..121 {
+                let q = table[j];
+                let delta = f.add(f.pi(q), q.map(|(x, y)| (x, scale(-1, y))));
+                assert_eq!(delta, table[22 * j % 121]);
+                assert_eq!(delta.is_none(), j % 11 == 0);
+            }
+            println!(
+                "{}",
+                json!({"row":index,"rational_kernel":lines,"verification":take_cost()})
+            );
+        }
         let measure = |shared| {
             let mut costs = [[0; 4]; 2];
             let mut count = [0; 2];
@@ -2433,9 +2481,16 @@ fn cm19_paired_readout() {
             assert_eq!(count, [110, 11]);
             costs
         };
-        let independent = measure(false);
-        let shared = measure(true);
-        assert_eq!(measure(false), independent);
+        let frobenius = geometric.then(|| measure(Readout::Frobenius));
+        let independent = measure(Readout::Integer);
+        let shared = measure(Readout::Trace);
+        if let Some(cost) = frobenius {
+            assert_eq!(measure(Readout::Frobenius), cost);
+            assert_eq!(cost[0], independent[0]);
+            println!("{}", json!({"row":index,"frobenius":cost[1]}));
+        } else {
+            assert_eq!(measure(Readout::Integer), independent);
+        }
         assert_eq!(independent[0], shared[0]);
         println!(
             "{}",
