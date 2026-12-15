@@ -19,4 +19,5 @@ pub mod rho;
 pub mod run;
 pub mod svg;
 pub mod symbolic;
+pub mod tables;
 pub mod tower;

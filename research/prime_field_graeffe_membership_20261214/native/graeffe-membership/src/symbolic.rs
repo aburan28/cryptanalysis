@@ -104,12 +104,16 @@ impl MPoly {
     }
 
     /// Counted sparse multiplication; `mul_counter` accumulates coefficient multiplications.
-    pub fn mul(&self, other: &MPoly, mul_counter: &mut u64) -> MPoly {
+    ///
+    /// The guard is consulted **inside** the double loop (every `CHECK_INTERVAL` products), so a
+    /// single product of two large coefficients cannot overshoot the level limits: when the guard
+    /// fires, the partial result is returned and `guard.reason` is set; the caller discards it.
+    pub fn mul(&self, other: &MPoly, mul_counter: &mut u64, guard: &mut Guard) -> MPoly {
         let mut out = MPoly::zero(self.p);
         if self.is_zero() || other.is_zero() {
             return out;
         }
-        for (ma, ca) in &self.terms {
+        'products: for (ma, ca) in &self.terms {
             for (mb, cb) in &other.terms {
                 let mut m = [0u8; 8];
                 for i in 0..8 {
@@ -118,6 +122,9 @@ impl MPoly {
                         .expect("monomial exponent overflowed u8");
                 }
                 *mul_counter += 1;
+                if !guard.tick(*mul_counter) {
+                    break 'products;
+                }
                 let v = (ca * cb) % self.p;
                 if v == 0 {
                     continue;
@@ -293,7 +300,7 @@ pub fn graeffe_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerG
                 if b.is_zero() {
                     continue;
                 }
-                let t = a.mul(b, &mut muls);
+                let t = a.mul(b, &mut muls, &mut guard);
                 prod[i + j].add_assign(&t);
                 if !guard.tick(muls) {
                     break;
@@ -373,7 +380,7 @@ fn symbolic_taylor_shift_2(g: &[MPoly], p: u64, muls: &mut u64, guard: &mut Guar
         let mut q = vec![MPoly::zero(p); d];
         q[d - 1] = cur[d].clone();
         for j in (0..d - 1).rev() {
-            let t = two.mul(&q[j + 1], muls);
+            let t = two.mul(&q[j + 1], muls, guard);
             let mut s = cur[j + 1].clone();
             s.add_assign(&t);
             q[j] = s;
@@ -381,7 +388,7 @@ fn symbolic_taylor_shift_2(g: &[MPoly], p: u64, muls: &mut u64, guard: &mut Guar
                 return Vec::new();
             }
         }
-        let t = two.mul(&q[0], muls);
+        let t = two.mul(&q[0], muls, guard);
         let mut s = cur[0].clone();
         s.add_assign(&t);
         *item = s;
@@ -430,7 +437,7 @@ pub fn qring_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerGro
                 if b.is_zero() {
                     continue;
                 }
-                let t = a.mul(b, &mut muls);
+                let t = a.mul(b, &mut muls, &mut guard);
                 sq[i + j].add_assign(&t);
                 if !guard.tick(muls) {
                     break;
@@ -448,7 +455,7 @@ pub fn qring_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerGro
                     continue;
                 }
                 for (j, cj) in c.iter().enumerate().take(m) {
-                    let t = coeff.mul(cj, &mut muls);
+                    let t = coeff.mul(cj, &mut muls, &mut guard);
                     let idx = i - m + j;
                     let mut cur = std::mem::replace(&mut sq[idx], MPoly::zero(p));
                     cur.sub_assign(&t);
@@ -513,6 +520,7 @@ pub fn qring_growth(p: u64, m: usize, max_level: u32, dickson: bool) -> TowerGro
 pub fn graeffe_coeffs(p: u64, m: usize, t: u32, dickson: bool) -> (Vec<MPoly>, u64) {
     let mut coeffs = symbolic_c(p, m);
     let mut muls = 0u64;
+    let mut guard = Guard::unlimited();
     for _ in 0..t {
         let cneg: Vec<MPoly> = coeffs
             .iter()
@@ -528,7 +536,7 @@ pub fn graeffe_coeffs(p: u64, m: usize, t: u32, dickson: bool) -> (Vec<MPoly>, u
                 if b.is_zero() {
                     continue;
                 }
-                let tt = a.mul(b, &mut muls);
+                let tt = a.mul(b, &mut muls, &mut guard);
                 prod[i + j].add_assign(&tt);
             }
         }
@@ -538,7 +546,6 @@ pub fn graeffe_coeffs(p: u64, m: usize, t: u32, dickson: bool) -> (Vec<MPoly>, u
             next.push(if m % 2 == 1 { v.neg() } else { v.clone() });
         }
         coeffs = if dickson {
-            let mut guard = Guard::unlimited();
             let r = symbolic_taylor_shift_2(&next, p, &mut muls, &mut guard);
             debug_assert!(guard.reason.is_none());
             r
@@ -559,6 +566,7 @@ pub fn qring_coeffs(p: u64, m: usize, t: u32, dickson: bool) -> (Vec<MPoly>, u64
         r[0] = MPoly::var(p, 0).neg();
     }
     let mut muls = 0u64;
+    let mut guard = Guard::unlimited();
     for _ in 0..t {
         let mut sq: Vec<MPoly> = vec![MPoly::zero(p); 2 * m - 1];
         for (i, a) in r.iter().enumerate() {
@@ -569,7 +577,7 @@ pub fn qring_coeffs(p: u64, m: usize, t: u32, dickson: bool) -> (Vec<MPoly>, u64
                 if b.is_zero() {
                     continue;
                 }
-                let tt = a.mul(b, &mut muls);
+                let tt = a.mul(b, &mut muls, &mut guard);
                 sq[i + j].add_assign(&tt);
             }
         }
@@ -579,7 +587,7 @@ pub fn qring_coeffs(p: u64, m: usize, t: u32, dickson: bool) -> (Vec<MPoly>, u64
                 continue;
             }
             for (j, cj) in c.iter().enumerate().take(m) {
-                let tt = coeff.mul(cj, &mut muls);
+                let tt = coeff.mul(cj, &mut muls, &mut guard);
                 let idx = i - m + j;
                 let mut cur = std::mem::replace(&mut sq[idx], MPoly::zero(p));
                 cur.sub_assign(&tt);
@@ -634,13 +642,14 @@ mod tests {
     #[test]
     fn mpoly_arithmetic_is_consistent() {
         let mut muls = 0;
+        let mut guard = Guard::unlimited();
         let a = MPoly::var(P, 0);
         let b = MPoly::var(P, 1);
         let mut s = a.clone();
         s.add_assign(&b);
         assert_eq!(s.n_terms(), 2);
         assert_eq!(s.total_degree(), Some(1));
-        let prod = s.mul(&s, &mut muls);
+        let prod = s.mul(&s, &mut muls, &mut guard);
         // (e0 + e1)^2 = e0^2 + 2 e0 e1 + e1^2
         assert_eq!(prod.n_terms(), 3);
         assert_eq!(prod.total_degree(), Some(2));
@@ -660,6 +669,7 @@ mod tests {
             // Rebuild the symbolic coefficients at level 1 by re-running one step.
             let mut coeffs = symbolic_c(P, m);
             let mut muls = 0;
+            let mut guard = Guard::unlimited();
             let cneg: Vec<MPoly> = coeffs
                 .iter()
                 .enumerate()
@@ -668,7 +678,7 @@ mod tests {
             let mut prod: Vec<MPoly> = vec![MPoly::zero(P); 2 * m + 1];
             for (i, a) in coeffs.iter().enumerate() {
                 for (j, b) in cneg.iter().enumerate() {
-                    let t = a.mul(b, &mut muls);
+                    let t = a.mul(b, &mut muls, &mut guard);
                     prod[i + j].add_assign(&t);
                 }
             }
@@ -743,11 +753,12 @@ mod tests {
         let mut r: Vec<MPoly> = (0..m).map(|_| MPoly::zero(P)).collect();
         r[1] = MPoly::constant(P, 1);
         let mut muls = 0;
+        let mut guard = Guard::unlimited();
         for _ in 0..3 {
             let mut sq: Vec<MPoly> = vec![MPoly::zero(P); 2 * m - 1];
             for (i, a) in r.iter().enumerate() {
                 for (j, b) in r.iter().enumerate() {
-                    let t = a.mul(b, &mut muls);
+                    let t = a.mul(b, &mut muls, &mut guard);
                     sq[i + j].add_assign(&t);
                 }
             }
@@ -757,7 +768,7 @@ mod tests {
                     continue;
                 }
                 for (j, cj) in c.iter().enumerate().take(m) {
-                    let t = coeff.mul(cj, &mut muls);
+                    let t = coeff.mul(cj, &mut muls, &mut guard);
                     let idx = i - m + j;
                     let mut cur = std::mem::replace(&mut sq[idx], MPoly::zero(P));
                     cur.sub_assign(&t);

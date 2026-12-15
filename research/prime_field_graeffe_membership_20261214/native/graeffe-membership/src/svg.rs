@@ -63,8 +63,9 @@ pub fn build_canvas(cells: &[CellRow], growths: &[TowerGrowth]) -> Canvas {
     let pa = Panel { x0: 90.0, y0: 110.0, w: 330.0, h: 200.0, xmin: 2.0, xmax: 8.0, ymin_log: lo, ymax_log: hi };
     c.frame(&pa, "A. Cost vs degree m (K1, Kummer, t = 8)", "degree m of C", "F_p muls", &[2.0, 3.0, 4.0, 5.0, 6.0, 8.0]);
     c.series(&pa, &a_r, SERIES[2], "rootfind");
-    c.series(&pa, &a_q, SERIES[1], "qring");
-    c.series(&pa, &a_g, SERIES[0], "graeffe");
+    // graeffe and qring end within a few percent of each other: keep the end labels apart
+    c.series_at(&pa, &a_q, SERIES[1], "qring", -10.0);
+    c.series_at(&pa, &a_g, SERIES[0], "graeffe", 10.0);
 
     // ---- Panel B: cost vs t at the largest degree, instance K1 ----
     let m_fix = 8usize;
@@ -75,8 +76,8 @@ pub fn build_canvas(cells: &[CellRow], growths: &[TowerGrowth]) -> Canvas {
     let pb = Panel { x0: 570.0, y0: 110.0, w: 300.0, h: 200.0, xmin: 3.0, xmax: 8.0, ymin_log: lo, ymax_log: hi };
     c.frame(&pb, "B. Cost vs tower depth t (K1, m = 8)", "tower depth t", "F_p muls", &[3.0, 4.0, 6.0, 8.0]);
     c.series(&pb, &b_r, SERIES[2], "rootfind");
-    c.series(&pb, &b_q, SERIES[1], "qring");
-    c.series(&pb, &b_g, SERIES[0], "graeffe");
+    c.series_at(&pb, &b_q, SERIES[1], "qring", -10.0);
+    c.series_at(&pb, &b_g, SERIES[0], "graeffe", 10.0);
 
     // ---- Panel C: the two Graeffe step forms ----
     let c_full = pick(cells, 0, |c| c.instance == "K1" && c.t == t_fix, |c| c.m as f64);
@@ -112,8 +113,8 @@ pub fn build_canvas(cells: &[CellRow], growths: &[TowerGrowth]) -> Canvas {
         "total degree",
         &(0..d_g.len().max(1)).map(|i| i as f64).collect::<Vec<_>>(),
     );
-    c.series(&pd, &d_q, SERIES[1], "qring tower");
-    c.series(&pd, &d_g, SERIES[0], "Graeffe tower");
+    c.series_at(&pd, &d_q, SERIES[1], "qring tower", -10.0);
+    c.series_at(&pd, &d_g, SERIES[0], "Graeffe tower", 10.0);
 
     c.text(
         40.0,
@@ -194,5 +195,7 @@ mod tests {
         }
         // every series is directly labelled (contrast-warning relief)
         assert!(s.matches("polyline").count() >= 8);
+        // the end labels that would collide are displaced (leader lines present)
+        assert!(s.matches("<line").count() >= 10, "displaced end labels need leader lines");
     }
 }

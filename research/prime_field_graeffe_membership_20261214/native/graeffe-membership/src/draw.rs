@@ -164,8 +164,9 @@ impl Canvas {
         self.text(p.x0 - 44.0, p.y0 - 10.0, 11.0, ylabel, Anchor::Start, TEXT_SECONDARY, false);
     }
 
-    /// A 2px series polyline with >=8px markers and a direct end label.
-    pub fn series(&mut self, p: &Panel, pts: &[(f64, f64)], color: &str, label: &str) {
+    /// A 2px series polyline with >=8px markers and a direct end label `dy` pixels off the data point
+    /// (used to keep two end labels apart when the series end close together).
+    pub fn series_at(&mut self, p: &Panel, pts: &[(f64, f64)], color: &str, label: &str, dy: f64) {
         if pts.is_empty() {
             return;
         }
@@ -196,7 +197,16 @@ impl Canvas {
             });
         }
         let (lx, ly) = *dev.last().unwrap();
-        self.text(lx + 7.0, ly + 3.5, 10.0, label, Anchor::Start, TEXT_PRIMARY, false);
+        // a short leader from the data point to a displaced label
+        if dy.abs() > 0.5 {
+            self.line(lx + 5.0, ly, lx + 5.0, ly + dy, 1.0, color);
+        }
+        self.text(lx + 7.0, ly + dy + 3.5, 10.0, label, Anchor::Start, TEXT_PRIMARY, false);
+    }
+
+    /// A 2px series polyline with >=8px markers and a direct end label.
+    pub fn series(&mut self, p: &Panel, pts: &[(f64, f64)], color: &str, label: &str) {
+        self.series_at(p, pts, color, label, 0.0)
     }
 
     pub fn to_svg(&self) -> String {

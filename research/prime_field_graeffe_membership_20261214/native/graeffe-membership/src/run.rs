@@ -272,6 +272,8 @@ pub fn run_panel(outdir: &std::path::Path) -> std::io::Result<(J, Vec<CellRow>)>
     let mut p2_total = 0usize;
     let mut sym_mismatch = 0usize;
     let mut perturbed_accidental = 0usize;
+    // Per input class: samples and accepts per arm (the registered class patterns of section 4).
+    let mut by_class: BTreeMap<&'static str, ([usize; 4], usize)> = BTreeMap::new();
 
     for inst in &insts {
         let mut f = Fp::new(inst.p);
@@ -338,9 +340,12 @@ pub fn run_panel(outdir: &std::path::Path) -> std::io::Result<(J, Vec<CellRow>)>
 
                         agg.n += 1;
                         total_samples += 1;
+                        let e = by_class.entry(class).or_insert(([0; 4], 0));
+                        e.1 += 1;
                         for (i, v) in verdicts.iter().enumerate() {
                             if v.accept {
                                 agg.accept[i] += 1;
+                                e.0[i] += 1;
                             }
                             agg.mul[i].push(v.mul);
                             agg.ns[i].push(v.ns);
@@ -508,6 +513,26 @@ pub fn run_panel(outdir: &std::path::Path) -> std::io::Result<(J, Vec<CellRow>)>
                     "sat_perturbed_accidentally_accepted",
                     J::U(perturbed_accidental as u64),
                 ),
+                (
+                    "by_class",
+                    J::O(
+                        by_class
+                            .iter()
+                            .map(|(class, (acc, n))| {
+                                (
+                                    (*class).to_string(),
+                                    J::obj(vec![
+                                        ("n", J::U(*n as u64)),
+                                        (ARMS[0], J::U(acc[0] as u64)),
+                                        (ARMS[1], J::U(acc[1] as u64)),
+                                        (ARMS[2], J::U(acc[2] as u64)),
+                                        (ARMS[3], J::U(acc[3] as u64)),
+                                    ]),
+                                )
+                            })
+                            .collect(),
+                    ),
+                ),
             ]),
         ),
     ]), cell_rows))
@@ -629,6 +654,8 @@ pub fn run_rho(outdir: &std::path::Path) -> std::io::Result<J> {
         let mut muls = Vec::new();
         let mut gops = Vec::new();
         let mut solved = 0usize;
+        let mut restarts = 0u64;
+        let mut max_steps = 0u64;
         for i in 0..32 {
             let d = 1 + rng.below(inst.n - 1);
             f.reset();
@@ -638,6 +665,8 @@ pub fn run_rho(outdir: &std::path::Path) -> std::io::Result<J> {
                 muls.push(r.mul);
                 gops.push(r.group_ops);
             }
+            restarts += r.restarts;
+            max_steps = max_steps.max(r.steps);
             let row = J::obj(vec![
                 ("instance", J::s(inst.id)),
                 ("target_index", J::U(i)),
@@ -661,6 +690,8 @@ pub fn run_rho(outdir: &std::path::Path) -> std::io::Result<J> {
             ("solved_and_verified", J::U(solved as u64)),
             ("median_mul_per_dlp", J::opt_u(median_u64(&mut muls))),
             ("median_group_ops_per_dlp", J::opt_u(median_u64(&mut gops))),
+            ("total_restarts", J::U(restarts)),
+            ("max_steps", J::U(max_steps)),
             (
                 "note",
                 J::s("matched same-target negation-map Pollard rho; context anchor, not a speedup comparison: the membership test is one inner step of relation collection"),

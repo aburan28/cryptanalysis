@@ -2,7 +2,7 @@
 //!
 //! `all` runs every stage and writes `data/`, `results-summary.json`, `report.svg`, `report.pdf`.
 
-use graeffe_membership::{json::J, msolve, pdf, run, svg};
+use graeffe_membership::{json::J, msolve, pdf, run, svg, tables};
 use std::path::PathBuf;
 
 fn usage() -> ! {
@@ -131,15 +131,16 @@ fn main() -> std::io::Result<()> {
                 ]),
             ),
         );
-        std::fs::write(
-            study.join("results-summary.json"),
-            J::O(summary.into_iter().map(|(k, v)| (k.to_string(), v)).collect()).to_pretty(),
-        )?;
+        let tree = J::O(summary.into_iter().map(|(k, v)| (k.to_string(), v)).collect());
+        std::fs::write(study.join("results-summary.json"), tree.to_pretty())?;
+        // Every table of REPORT.md, produced from the same in-memory results.
+        std::fs::write(out.join("tables.md"), tables::render(&tree))?;
         eprintln!(
-            "[report] wrote {}, {}, {}",
+            "[report] wrote {}, {}, {}, {}",
             study.join("results-summary.json").display(),
             study.join("report.svg").display(),
-            study.join("report.pdf").display()
+            study.join("report.pdf").display(),
+            out.join("tables.md").display()
         );
     } else {
         std::fs::write(
