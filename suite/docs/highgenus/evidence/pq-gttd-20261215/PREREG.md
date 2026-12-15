@@ -226,6 +226,16 @@ pilot and no measured cell of this study exist, so every amendment below is pre-
   5. **Reporting.** Realized `N` and `nb` are reported per cell whether or not the pin succeeded, together with the number of seed draws used. The
      distance-to-rho table is reported **only across cells whose `nb` is in the band**, and it states the band in its caption.
 
+  6. **"Pinned" is not "constant" -- the residual variation the band permits, stated so no reader over-reads it.** `nb` is
+     `group.n.bit_length()`, so `nb = 30` means `N` in `[2^29, 2^30)` and the band `nb in [30, 33]` admits `N` anywhere in **`[2^29, 2^33)`** -- a
+     spread of up to **16x in `N`**, hence up to **4x in the rho cost model's `sqrt(N)`** between two cells that are both "in band". That is a large
+     reduction but not elimination: the fold study's uncontrolled range (`nb` 16-33) admits `N` across `[2^15, 2^33)`, a spread of about `2^18` in `N`
+     and **512x in `sqrt(N)`**. So pinning cuts the rho-side confound from roughly 512x to roughly 4x. Distance-to-rho comparisons across pinned cells
+     are therefore **much** more comparable than the unpinned ones, but a residual factor of up to 4 remains attributable to the instance rather than
+     to the method, and no conclusion may rest on a difference smaller than that. The realized `N` per cell is reported precisely so this can be
+     checked. (A narrower band would shrink the residual but is more often unattainable at the top rung; the band is not changed after the fact in
+     either direction.) `[pcc:unverified]`
+
   **Unchanged by this amendment:** `ALPHA` stays frozen at 0.5 and is still never tuned on outcomes; gate **G0** (with the flag unset the code must
   reproduce the committed figures exactly) stands; gate **E0** stands; prediction **P5** stands, including that a null is a real outcome; the
   `class_size` rho-denominator check stands; counted units remain primary with wall secondary behind the A/A floor; the ladder stays
