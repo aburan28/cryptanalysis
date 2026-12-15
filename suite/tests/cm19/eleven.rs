@@ -356,6 +356,7 @@ fn measure_panel(arm: Arm, fresh: bool) -> (u64, Cost, Cost, Cost, Cost) {
     for (i, expected, _, input) in inputs {
         let answer = match arm {
             Arm::TreeNine => tree_nine(f, input),
+            Arm::TenFirst | Arm::TenSecond => ten_tree(f, input, arm),
             Arm::CachedSeven
             | Arm::EqualSeven
             | Arm::EqualQuotient
@@ -413,6 +414,8 @@ enum Arm {
     SharedSeven,
     SharedTen,
     TreeNine,
+    TenFirst,
+    TenSecond,
     Quotient,
 }
 
@@ -3630,6 +3633,64 @@ pub(super) fn primary_panels() {
             let result = split_cost(method, fresh);
             assert_eq!((result.0, result.1), (baseline.1, baseline.2));
             assert_eq!(result, split_cost(method, fresh));
+        }
+    }
+}
+
+fn ten_tree(f: Field, p: Point, arm: Arm) -> Option<Point> {
+    let shift = |x, n| (0..n).fold(x, |q, _| f.pi(q));
+    let out = if arm == Arm::TenFirst {
+        let w1 = f.add(p, f.pi(p));
+        let u = shift(w1, 3);
+        let w2 = f.add(shift(u, 4), p);
+        let w3 = f.add(w2, u);
+        let w4 = f.add(f.pi(w3), p);
+        if f.pi(w4) != negate_point(w3) {
+            return None;
+        }
+        let v = negate_point(shift(w2, 4));
+        let a = f.add(negate_point(w4), v);
+        let b = f.add(a, v);
+        let c = f.add(b, negate_point(f.pi(a)));
+        let d = f.add(b, v);
+        f.add(shift(c, 2), negate_point(d))
+    } else {
+        assert_eq!(arm, Arm::TenSecond);
+        let pi2 = shift(p, 2);
+        let w1 = f.add(p, f.pi(pi2));
+        let u = shift(w1, 4);
+        let w2 = f.add(shift(u, 2), w1);
+        let w3 = f.add(w2, pi2);
+        let w4 = f.add(w2, u);
+        let neg = negate_point(w3);
+        if f.pi(w4) != neg {
+            return None;
+        }
+        let a = f.add(neg, negate_point(p));
+        let b = f.add(a, f.pi(w3));
+        let v = shift(a, 4);
+        let c = f.add(b, negate_point(v));
+        let d = f.add(b, v);
+        f.add(c, negate_point(shift(d, 4)))
+    };
+    out.is_none_or(|(x, y)| x[1..] == [0; 10] && y[1..] == [0; 10])
+        .then_some(out)
+}
+
+#[test]
+fn cm19_ten_trees() {
+    for fresh in [true, false] {
+        let baseline = measure_panel(Arm::SharedTen, fresh);
+        for arm in [
+            Arm::CachedSeven,
+            Arm::SharedTen,
+            Arm::TreeNine,
+            Arm::TenFirst,
+            Arm::TenSecond,
+        ] {
+            let cost = measure_panel(arm, fresh);
+            assert_eq!((cost.1, cost.2), (baseline.1, baseline.2));
+            assert_eq!(cost, measure_panel(arm, fresh));
         }
     }
 }
