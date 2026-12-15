@@ -194,3 +194,15 @@ Write Bⁿ=uB+vI. Start at (0,1) and update to (u+v,−9u). The determinant 9u²
 Compare (S†S)ⁿ=[3ⁿ]I. Its kernel E[3ⁿ]² has the same size 81ⁿ but exponent 3ⁿ, whereas the alternating kernel has exponent 9ⁿ. The latter is fully rational first at extension degree 4·3^(2n−1). Equal degrees conceal a genuine difference in the transferred subgroups. [pcc:unverified]
 
 The [direct test](../../suite/tests/cm19/lines.rs) read the two transitions from the archived pushes and checked all rational periods, scalar relations and both orders. It also compared every pair in the companion model of E[81]² with the graph equations for n=1,2. Of 81 and 6,561 kernel pairs, respectively 72 and 6,480 lay outside the corresponding adjoint kernels. [Native output](alternating-q/tests.stdout) · [Lean identities](formal/CM19/Alternate.lean). This changes the intermediate kernels but still yields a finite rational cycle. [pcc:unverified]
+
+## How much of the history does a kernel remember?
+
+For any nonempty word of n steps from T and T′, the geometric kernel is a graph P=w sQ on E[3ⁿ]. Two length-n words have the same kernel exactly when their first max(n−2,0) choices agree. In particular distinct kernels first appear at depth three. [pcc:unverified]
+
+To see this, the product has determinant 3ⁿ and the adjugate forces any kernel point to be killed by 3ⁿ. On that torsion w is invertible because bw=5. In coordinates P=wZ the two matrices have rows ((1,−1),(0,3)) and ((3,0),(5,1)). Each one-step kernel is the graph Z=Q on E[3]. Prepending a step to a suffix with slope s gives [pcc:unverified]
+
+    f₀(s) = 1+3s,          f₁(s) = s/(3−5s).
+
+For the first step this follows by setting Z−Q=s(3Q). For the other, 3Z=s(5Z+Q). The denominator is a unit at three since s≡1 modulo three. The output second coordinate in the latter case is 3Q/(3−5s), which is killed by the required power of three. In both cases the graph condition is sufficient and necessary. Each recursion raises the precision by one digit. In fact f₀(s)−f₀(t)=3(s−t), and f₁(s)−f₁(t)=3(s−t)/((3−5s)(3−5t)). [pcc:unverified]
+
+At depth two both slopes equal 4 modulo 9. All subsequent slopes stay in that residue class. On this ball f₀ gives 13 modulo 27 and f₁ gives 22 modulo 27. Thus when two histories first differ after j common initial steps and have at least three steps left, their slopes differ at valuation exactly j+2. With fewer steps left the kernels coincide. Their intersection is the graph restricted to E[3^min(n,j+2)], because w remains invertible there. In particular there are 2^max(n−2,0) distinct kernels and every kernel at depth at least two comes from exactly four histories. This identifies redundancy in the kernel description alone. The outputs can differ, as Q demonstrates. [pcc:unverified]
