@@ -1,6 +1,6 @@
 # A complementary cubic and its geometric kernel
 
-[Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
+[Isolated shears](reports/run-20261215T1958Z/isolated.pdf) · [Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
 
 [First collisions](reports/run-20261215T0700Z/detection.pdf) · [Geometric histories](reports/run-20261215T0700Z/paths.pdf) · [Rational image](reports/run-20261215T0700Z/rational.pdf) · [Quartic trace](reports/run-20261215T0700Z/trace-map.pdf)
 
@@ -15,8 +15,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. All 34 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-ao2/tests.stdout) |
-| Core Lean | 105 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. All 40 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-au/tests.stdout) |
+| Core Lean | 113 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -522,3 +522,5 @@ The [first build](au/compile.stderr) failed on a mutable reference pattern. The 
 | 355245 | 154584 | 155673 | 20943 |
 
 Common setup cost 15,576 multiplications and generating the panel cost 298. The full vectors also count field additions, small scalings and point additions. Every run replay gave identical outputs and counts. Direct lifting won all ten comparisons. Collapsing the word gives access to that same implementation. Integer preprocessing, unknown-point admission, conversion to normalized coordinates and history discovery are outside these counts. No solver advantage follows. [pcc:unverified]
+
+Build the AP–AU report from reports with two passes of pdflatex on run-20261215T1958Z/isolated.tex. The diagram and interval table use the AT reconstruction. The report links the [full release run](combined-au/tests.stdout) and its exact command. The [isolated Clippy check](lint-au/command) covers the certificate target alone.
