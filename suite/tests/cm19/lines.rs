@@ -227,3 +227,89 @@ fn cm19_projective_lines() {
         "sizes":[1,9,81,729,6561],"depths":hist})
     );
 }
+
+#[test]
+fn cm19_alternating_chain() {
+    let data: Value = serde_json::from_str(include_str!(
+        "../../../research/cm19_complement_20261215/qualification/cli.stdout"
+    ))
+    .unwrap();
+    let mut first = BTreeMap::new();
+    let mut second = BTreeMap::new();
+    for row in data["classes"].as_array().unwrap() {
+        let get = |i: usize| -> EP { serde_json::from_value(row[i].clone()).unwrap() };
+        first.insert((get(0), get(1)), (get(4), get(7)));
+        second.insert((get(0), get(1)), (get(6), get(5)));
+    }
+    let next = |z| second[&first[&z]];
+    let scale = |(x, y): (EP, EP), n| (x.scale(n), y.scale(n));
+    let mut periods = [0; 10];
+    let mut differ = 0;
+    let mut erased = 0;
+    for &z in first.keys() {
+        let image = next(z);
+        let square = next(image);
+        differ += usize::from(image != first[&second[&z]]);
+        assert_eq!(
+            square,
+            (image.0.add(z.0.scale(-9)), image.1.add(z.1.scale(-9)))
+        );
+        if z.0.is_none() && z.1.is_some() {
+            assert!(square.1.is_none() && square.0.is_some());
+            erased += 1;
+        }
+        for n in 0..11 {
+            assert_eq!(next(scale(z, n)), scale(image, n));
+        }
+        let mut state = z;
+        let mut period = None;
+        for j in 0..10 {
+            state = next(state);
+            if state == z && period.is_none() {
+                period = Some(j);
+            }
+        }
+        assert_eq!(state, z);
+        periods[period.unwrap()] += 1;
+    }
+    assert_eq!(periods, [1, 10, 0, 0, 0, 0, 0, 0, 0, 110]);
+    assert!(differ > 0);
+    assert_eq!(erased, 10);
+
+    // Exhaust the torsion pair space without supplying the predicted
+    // second row to either step. Reuse scalar tables for the comparison.
+    let zero = Vector(0, 0);
+    let pts: Vec<_> = (0..81)
+        .flat_map(|i| (0..81).map(move |j| Vector(i, j)))
+        .collect();
+    let mut kernels = [0u32; 2];
+    let mut beyond = [0u32; 2];
+    for &p in &pts {
+        let bp = p.add(p.w().scale(-1));
+        let killed = [p.scale(9) == zero, p.scale(81) == zero];
+        for &q in &pts {
+            let (mut x, mut y) = (p, q);
+            for (n, d) in [-2, -11].into_iter().enumerate() {
+                let a = x.add(y.w().scale(-1));
+                let c = y.scale(3);
+                (x, y) = (a.scale(3), a.add(a.w().scale(-1)).add(c));
+                let in_kernel = (x, y) == (zero, zero);
+                let row = bp.add(q.scale(d));
+                assert_eq!(y, row);
+                assert_eq!(in_kernel, killed[n] && row == zero);
+                if in_kernel {
+                    kernels[n] += 1;
+                    let m = [3, 9][n];
+                    beyond[n] += u32::from(p.scale(m) != zero || q.scale(m) != zero);
+                }
+            }
+        }
+    }
+    assert_eq!(kernels, [81, 6561]);
+    assert_eq!(beyond, [72, 6480]);
+    println!(
+        "{}",
+        json!({"periods":periods,"different_orders":differ,"vertical_erased":erased,
+        "kernel_sizes":kernels,"outside_adjoint":beyond})
+    );
+}
