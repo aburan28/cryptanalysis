@@ -3448,7 +3448,11 @@ fn shift_step(i: usize, t: usize) -> ShiftStep {
     if t > 22 * i {
         return (i, 1 + (t - 22 * i - 1) / 2, if t % 2 == 1 { 1 } else { -1 });
     }
-    (t / 22, (t % 22) / 2, if t % 2 == 0 { 1 } else { -1 })
+    (
+        t / 22,
+        (t % 22) / 2,
+        if t.is_multiple_of(2) { 1 } else { -1 },
+    )
 }
 
 fn seven_witnesses(limit: usize, cap: usize) -> Vec<(usize, usize, [ShiftStep; 7], i64)> {
@@ -3539,4 +3543,82 @@ fn cm19_seven_shifts() {
 #[test]
 fn cm19_seven_points() {
     super::eleven::replay_seven();
+}
+
+const PROJECTION_WORD: [ShiftStep; 7] = [
+    (0, 3, 1),
+    (1, 2, -1),
+    (1, 0, 1),
+    (0, 1, -1),
+    (3, 2, -1),
+    (4, 1, -1),
+    (5, 2, -1),
+];
+type Rotations = [usize; 8];
+
+fn shift_needs(word: &[ShiftStep; 7], r: Rotations) -> Rotations {
+    let mut needs = [0; 8];
+    for (i, &(j, k, _)) in word.iter().enumerate() {
+        let left = (11 + r[i + 1] - r[i]) % 11;
+        let right = (11 + r[i + 1] + k - r[j]) % 11;
+        needs[i] = needs[i].max(left);
+        needs[j] = needs[j].max(right);
+    }
+    needs
+}
+
+fn rotated_digits(word: &[ShiftStep; 7], r: Rotations) -> Digits11 {
+    let mut table = [[0; 11]; 8];
+    table[0][0] = 1;
+    for (i, &(j, k, s)) in word.iter().enumerate() {
+        let mut x = table[i];
+        let mut y = table[j];
+        x.rotate_right((11 + r[i + 1] - r[i]) % 11);
+        y.rotate_right((11 + r[i + 1] + k - r[j]) % 11);
+        table[i + 1] = std::array::from_fn(|t| x[t] + s * y[t]);
+    }
+    table[7].map(|x| -x)
+}
+
+#[test]
+fn cm19_rotate_seven() {
+    let mut costs = [[usize::MAX; 11]; 2];
+    let mut ways = [[0u64; 11]; 2];
+    let mut first = [[[0usize; 8]; 11]; 2];
+    for code in 0..11usize.pow(7) {
+        let mut index = code;
+        let mut r = [0; 8];
+        for i in &mut r[1..] {
+            *i = index % 11;
+            index /= 11;
+        }
+        let needs = shift_needs(&PROJECTION_WORD, r);
+        let total = needs.iter().sum::<usize>();
+        let t = r[7];
+        for initial in 0..=1 {
+            let cost = total - initial.min(needs[0]);
+            if cost < costs[initial][t] {
+                costs[initial][t] = cost;
+                ways[initial][t] = 0;
+                first[initial][t] = r;
+            }
+            if cost == costs[initial][t] {
+                ways[initial][t] += 1;
+            }
+        }
+    }
+    for i in 0..2 {
+        for (t, &r) in first[i].iter().enumerate() {
+            let d = rotated_digits(&PROJECTION_WORD, r);
+            let mut expected = expand_shifts(&PROJECTION_WORD).map(|a| -a);
+            expected.rotate_right(t);
+            assert_eq!(d, expected);
+            assert_eq!(which_lift(d), 2 * t % 11);
+            let needs = shift_needs(&PROJECTION_WORD, r);
+            println!(
+                "{}",
+                serde_json::json!({"given":i,"rotation":t,"shifts":costs[i][t],"count":ways[i][t],"r":r,"needs":needs})
+            );
+        }
+    }
 }
