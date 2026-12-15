@@ -540,3 +540,45 @@ fn cm19_joint_kernel() {
         );
     }
 }
+
+#[test]
+fn cm19_one_letter() {
+    let groups = [Group::new(F.base(1)), Group::new(Z2)];
+    for (l, r, c) in [("00000", "11111", 121i64), ("01010", "10101", -11)] {
+        for (h, a, e) in [("0", 1, 2), ("1", -2, -1)] {
+            let left = format!("{l}{h}");
+            let right = format!("{r}{h}");
+            assert_eq!(a * e - 5, -3);
+            for g in &groups {
+                let n = g.points.len();
+                let mul = |x: i64, i| g.mul(x.rem_euclid(n as i64) as usize, i);
+                for i in 0..n {
+                    for j in 0..n {
+                        let u = g.run(&left, i, j);
+                        let v = g.run(&right, i, j);
+                        let x = g.minus(mul(a, i), g.w(j));
+                        let y = g.minus(mul(e, j), g.dual(i));
+                        assert_eq!(
+                            (g.minus(u.0, v.0), g.minus(u.1, v.1)),
+                            (mul(3 * c, x), mul(3 * c, y))
+                        );
+                        assert_eq!((x, y) == (0, 0), i == g.w(j) && mul(3, j) == 0);
+                    }
+                }
+            }
+            let mut hits = 0;
+            for i in 0..9 {
+                for j in 0..9 {
+                    let equal = apply_word(&left, i, j, 9) == apply_word(&right, i, j, 9);
+                    assert_eq!(equal, i % 3 == j % 3);
+                    hits += usize::from(equal);
+                }
+            }
+            assert_eq!(hits, 27);
+            println!(
+                "{}",
+                json!({"left":left,"right":right,"scalar_pairs":hits,"geometric_pairs":hits*hits})
+            );
+        }
+    }
+}
