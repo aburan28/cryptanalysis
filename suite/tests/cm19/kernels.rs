@@ -5045,3 +5045,40 @@ fn cm19_mixed_bridges() {
     }
     println!("{}", serde_json::json!({"found":found}));
 }
+
+#[test]
+fn cm19_polar_trace_pair() {
+    let mut all = transitions_at(3);
+    let n = all.len();
+    all.extend(transitions_at(11));
+    let left = [34, 30, 1, 17, 6, 25, 10, 34, 20, 3, 34, 167];
+    let middle = [25, 4, 34, 31, 6];
+    let right = [29, 8, 33, 23, 6, 37, 29, 10, 23, 9, 18, 0, 167];
+    replay_polar(&all, &left, n, 2);
+    replay_polar(&all, &right, n, 5);
+    let paths: [&[usize]; 3] = [&left, &middle, &right];
+    let blocks = paths.map(|path| {
+        let mut form = true;
+        let mut m = ONE;
+        let steps: Vec<_> = path
+            .iter()
+            .map(|&j| {
+                let t = all[j];
+                assert_eq!(form, t.src);
+                form = t.dst;
+                m = compose_order(t.entries, m);
+                t.entries
+            })
+            .collect();
+        assert!(form);
+        (steps, m)
+    });
+    assert!(bridge_check(blocks[1].1, 243));
+    assert_eq!(residue_matrix(blocks[0].1), [2, 0, 2, 44]);
+    assert_eq!(residue_matrix(blocks[2].1), [2, 0, 2, 110]);
+    assert_eq!(
+        linked_transfers(2, 5, residue_matrix(blocks[1].1)),
+        [0, 11, 11, 11]
+    );
+    super::eleven::polar_trace_pair(&blocks);
+}

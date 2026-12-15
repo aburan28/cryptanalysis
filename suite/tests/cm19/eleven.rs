@@ -4323,3 +4323,61 @@ pub(super) fn matched_chains(k: i64, steps: &[RingMatrix], m: RingMatrix) {
         );
     }
 }
+
+pub(super) fn polar_trace_pair(blocks: &[(Vec<RingMatrix>, RingMatrix); 3]) {
+    for offset in [0usize, 11] {
+        let mut common = None;
+        for arm in 0..4 {
+            let mut fixture = None;
+            let total = arithmetic_cost(2, true, || {
+                let f = Field { a: 1, b: 1 };
+                assert!(f.irreducible());
+                let (table, t) = primary_table(f);
+                let tt = f.add(t, t);
+                let mut pairs = Vec::new();
+                for i in 0..11 {
+                    for j in 0..11 {
+                        let w = f.add(table[i + offset], t);
+                        let q = f.add(table[j + 2 * offset], tt);
+                        pairs.push(([w, q], i, j));
+                    }
+                }
+                let mut cost = take_cost();
+                let stats = (cost, APPLIED.get(), INVERSES.get());
+                fixture = Some(stats);
+                assert_eq!(*common.get_or_insert(stats), stats);
+                let mut outputs = std::collections::BTreeSet::new();
+                for ([w, q], i, j) in pairs {
+                    let result = if arm == 3 {
+                        let a = trace_multiple(f, q, 1);
+                        let b = trace_multiple(f, w, 1);
+                        [a, f.add(a, b)]
+                    } else {
+                        let algorithm = [0, 1, 4][arm];
+                        let first =
+                            chain_result(f, [w, q], 2, &blocks[0].0, blocks[0].1, algorithm);
+                        let mid = if arm == 0 {
+                            blocks[1].0.iter().fold(first, |v, &m| ring_action(f, v, m))
+                        } else {
+                            ring_action(f, first, blocks[1].1)
+                        };
+                        chain_result(f, mid, 5, &blocks[2].0, blocks[2].1, algorithm)
+                    };
+                    assert!(outputs.insert(result));
+                    assert_eq!(result, [table[11 * j], table[11 * ((i + j) % 11)]]);
+                    assert_eq!(f.add(result[1], negate_point(result[0])), table[11 * i]);
+                    let delta = take_cost();
+                    for (v, n) in cost.iter_mut().zip(delta) {
+                        *v += n;
+                    }
+                }
+                assert_eq!(outputs.len(), 121);
+                cost
+            });
+            println!(
+                "{}",
+                json!({"offset":offset,"arm":arm,"fixture":fixture,"total":total})
+            );
+        }
+    }
+}
