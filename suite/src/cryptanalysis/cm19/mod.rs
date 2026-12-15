@@ -6,6 +6,7 @@ mod divisor_a;
 mod elliptic_a;
 mod field49_a;
 mod field_d;
+mod kernel;
 mod poly_d;
 mod rational;
 
@@ -14,7 +15,7 @@ use divisor_a::{cantor, gamma, neg, pull1, pull2, scalar, Div, H};
 use elliptic_a::{add_base, mul_base, EP};
 use field49_a::{Quadratic, K};
 use field_d::{add, inv, mul};
-use poly_d::{addp, bezout, derivative, divrem, evaluate, pow, scale, subp, times, P};
+use poly_d::{addp, bezout, derivative, divrem, evaluate, pow, scale, subp, times};
 use rational::{exact, PointFn, Rat};
 use serde_json::{json, Value};
 
@@ -153,7 +154,7 @@ pub fn check() -> Value {
     for a in [&F, &G] {
         assert!((0..7).all(|x| evaluate(a, x) != 0))
     }
-    for a in [n, r, &G.to_vec()] {
+    for a in [n.as_slice(), r.as_slice(), &G] {
         assert_eq!(bezout(a, &F).0, vec![1]);
     }
     let mut bad = n.clone();
@@ -166,11 +167,24 @@ pub fn check() -> Value {
         &subp(&times(&derivative(n), &F), &times(n, &derivative(&F))),
         r,
     );
-    assert_eq!(diff.len(), 2);
+    assert_eq!(diff, [6, 3]);
+    assert_eq!(n.as_slice(), [5, 0, 0, 6]);
+    assert_eq!(r.as_slice(), [1, 6, 1, 2]);
     assert_eq!((n.len(), r.len()), (4, 4));
     let field = Quadratic { u0: 1, u1: 0 };
+    field.validate();
     let infinity = Some((field.base(n[3]), K([0, r[3]])));
     assert!(elliptic_a::valid(field, infinity));
+    let opposite = Some((field.base(n[3]), field.neg(K([0, r[3]]))));
+    assert_eq!(elliptic_a::add(field, infinity, opposite), None);
+    // The second cubic shares the two branch values with H3, but its
+    // ramification points have W=5. Require full multiplicity at each.
+    for (y, v) in [(2, 6), (5, 1)] {
+        assert_eq!(mul(y, y), evaluate(&H, 5));
+        let ramified = fibre(&k, Some((4, v)));
+        assert_eq!(ramified.u, times(&pow(&[2, 1], 2), &[1, 1]));
+        assert_eq!(evaluate(&ramified.v, 5), y);
+    }
     let points = elliptic_a::points();
     assert_eq!(points.len(), 11);
     let mut fibres = Vec::new();
@@ -204,7 +218,8 @@ pub fn check() -> Value {
         }
     }
     assert_eq!(classes.len(), 121);
-    json!({"curve":"EC1P3Ccm19hf49aa6b9d975","n":n,"f":F,"r":r,"differential_factor":diff,
+    json!({"schema_version":1,"operation":"cm19-complement","status":"checks_passed",
+      "kernel":kernel::check(),"curve":"EC1P3Ccm19hf49aa6b9d975","n":n,"f":F,"r":r,"differential_factor":diff,
       "infinity_x":n[3],"infinity_eta_multiplier":r[3],"fibres":fibres,
       "columns":["P","Q","u","v","p1","p2","H3","K","roots"],"classes":rows})
 }
