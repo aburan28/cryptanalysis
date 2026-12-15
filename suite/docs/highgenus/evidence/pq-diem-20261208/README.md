@@ -197,6 +197,16 @@ In the PREREG's wording (outcome table), on the measured ladder {2003, 8009, 200
    Measured: `83da7148` (pre-merge branch) 706 / 110; `8f2b375f` (main) 0 / 158; `86fa68e7` (post-merge) 0 / 160. This study's own record was never
    among the failures and always validated clean. No hook or settings edit and no alternate transport was used at any point. `[pcc:unverified]`
 
+   **A third wrong diagnosis, and the generalisable lesson.** After the merge, the programme orchestrator reported that current `main` still failed
+   with 2077 problems across 158 records and warned that any passing gate was an artifact of leftover run outputs. That was also wrong, and it was
+   traced: its container is a **sparse checkout** (13,090 of 144,556 tracked files on disk), and `git worktree add` **inherits the sparse
+   configuration**, so every "clean worktree" it measured in was equally sparse and simply lacked the files the gate looks for. With
+   `git sparse-checkout disable` it reproduces `OK, 158 record(s)`, exit 0. The checkout used for the figures in this study is complete (not sparse,
+   not a partial clone; 150,485 of 150,485 tracked files present). So the lesson that generalises past this study: **a gate problem count is a
+   property of a commit AND of how completely that commit is checked out** — a partial or sparse checkout inflates it arbitrarily, and such a count
+   is not reproducible by anyone else. Quote counts as "N problems across M records, measured on `<sha>` in a complete checkout", and verify
+   completeness before drawing a conclusion from a failure. `[pcc:unverified]`
+
 3. The measured raw lands in `out/measured/` (git-excluded during the run); archived into the bench record and this directory at close. The A/A
    replay (pass 2, measured seed 1) is a repeatability / timing control, not an independent replicate.
 4. One launch of the measured grid was mistakenly double-detached (`nohup` inside a backgrounded call); it was killed after completing P=2003 seed 1

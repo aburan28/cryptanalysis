@@ -205,6 +205,16 @@ to rho. `[pcc:unverified]`
    110 records; `8f2b375f` (origin/main) 0 problems / 158 records; `86fa68e7` (post-merge) 0 problems / 160 records. Neither of this work's records
    was ever among the failures. `[pcc:unverified]`
 
+   **A third wrong diagnosis, and the generalisable lesson.** After the merge, the programme orchestrator reported that current `main` still failed
+   with 2077 problems across 158 records and warned that any passing gate was an artifact of leftover run outputs. That was also wrong, and it was
+   traced: its container is a **sparse checkout** (13,090 of 144,556 tracked files on disk), and `git worktree add` **inherits the sparse
+   configuration**, so every "clean worktree" it measured in was equally sparse and simply lacked the files the gate looks for. With
+   `git sparse-checkout disable` it reproduces `OK, 158 record(s)`, exit 0. The checkout used for the figures in this study is complete (not sparse,
+   not a partial clone; 150,485 of 150,485 tracked files present). So the lesson that generalises past this study: **a gate problem count is a
+   property of a commit AND of how completely that commit is checked out** — a partial or sparse checkout inflates it arbitrarily, and such a count
+   is not reproducible by anyone else. Quote counts as "N problems across M records, measured on `<sha>` in a complete checkout", and verify
+   completeness before drawing a conclusion from a failure. `[pcc:unverified]`
+
 3. **Container contention.** Seven sibling lever sessions shared the host; the A/A replay shows the ±~20 % wall noise this induces, which is why
    counted units are primary and wall is secondary and never quoted as an improvement on its own.
 4. `research-kb` MCP was unreachable and `ecdb` rejected its auth header, so **no novelty claim** is made; the fold is an existing engine feature and a
