@@ -318,3 +318,5 @@ mod trace;
 
 #[path = "cm19/eleven.rs"]
 mod eleven;
+#[path = "cm19/kernels.rs"]
+mod kernels;
