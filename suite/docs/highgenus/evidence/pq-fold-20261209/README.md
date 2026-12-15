@@ -38,7 +38,7 @@ Medians over the three frozen seeds. Picard ladder P ∈ {1009, 2011, 4021, 6007
 | **fold `total` cut** | ratio falls **1.00 → 0.96 → 0.81 → 0.63 → 0.43** — the fold buys more as p grows; **robust** (S_8, S_32) at p ≥ 2011 |
 | **mechanism (H4), confirmed** | LA share of `total` rises **0.018 → 0.088 → 0.327 → 0.518 → 0.758**; relation-collection share falls **0.983 → 0.242**; **crossover at p ≈ 6007** — this is why the fold's `total` cut grows with p |
 | **scaling (H3)** | fold `total` slope **0.74 [0.53, 0.79]** vs nofold **1.11 [0.90, 1.18]** — disjoint CIs: the fold lowers the `total` scaling exponent in p **over the measured range** (nb ~16–31; no extrapolation) |
-| distance to rho | **nb-confounded** (see H2): realized nb varies 17–31 per curve; the folded arm is below its matched rho where nb is large, above where nb is small — not a clean claim |
+| distance to rho | **not comparable across cells** (see H2): each cell has its own `(p, nb)`; IC cost tracks p, rho tracks nb, and realized nb varies non-monotonically (17–31). **No beats-rho claim at any cell, including the three reading below 1** — those are instance artifacts |
 | A/A replay | every counted unit identical pass-1 ↔ pass-2 (24/24); seconds swing ±~20 % (container contention) |
 | framing | **ablation of a default-on feature** — the fold robustly reduces the counted units, growing with p; this is what the shipped default buys, not a new improvement over the baseline of record |
 
@@ -79,7 +79,12 @@ effect** (what the default-on fold buys), not an improvement over the baseline o
 The mechanism behind the size-growing `total` cut, tested directly (Amendment 1) rather than asserted: along the picard ladder the **linear-algebra
 share of `total` rises** (nofold: 0.018, 0.088, 0.327, 0.518, 0.758) while the **relation-collection share falls** (0.983, 0.912, 0.715, 0.471,
 0.242). The two cross near **p ≈ 6007**. Because the fold cuts only the linear algebra (`/m` columns), its effect on `total` is proportional to the LA
-share — negligible at small p (LA is ~2–9 % of `total`), substantial once LA dominates (~76 % at p = 8011). Full per-arm breakdown (rel/LA seconds,
+share — negligible at small p (LA is ~2–9 % of `total`), substantial once LA dominates (~76 % at p = 8011).
+
+**The crossover is indexed by `p` (the factor-base / matrix size), not by nb.** This distinction matters because nb is non-monotonic in p here
+(17, 27, 26, 31, 19): the crossover cell p = 6007 has nb 31 while the largest-p cell p = 8011 has nb 19, so describing the crossover as happening "by
+nb ≈ 27" would be wrong. The linear-algebra cost depends on the number of factor-base places (`~p`), not on the size of the planted subgroup.
+`[pcc:unverified]` Full per-arm breakdown (rel/LA seconds,
 mulmods, ic_mul, shares, cols, rows, total) in [`tables_as_frozen.md`](tables_as_frozen.md). `[pcc:unverified]`
 
 ## Scaling (H3)
@@ -98,23 +103,28 @@ is `Theta~(p^2)`, per the null study.) No claim is made beyond p = 8011. `[pcc:u
 
 ## Distance to matched rho (H2) — the distance remaining, and why it is nb-confounded
 
-The folded (default, baseline-of-record) arm's absolute distance to its matched rho, per cell:
+**These numbers are NOT comparable across cells.** The index-calculus cost is essentially independent of the subgroup size and tracks `p` (the field /
+factor-base / matrix size), while matched rho tracks `nb` (the planted largest-prime subgroup, `~sqrt(N)` work). Each cell therefore has its own
+`(p, nb)` pair, and the ratio confounds the two. The table is ordered **by nb**, not by p, to keep that visible:
 
-| model:P | nb | fold total/rho-model | fold S_8/rho | fold S_32/rho | fold sec/model-s | outcome |
-|---|--:|--:|--:|--:|--:|:--|
-| picard:1009 | 17 | 4.66 | 5.87 | 9.48 | 8.9 | above rho |
-| picard:2011 | 27 | 0.346 | 0.454 | 0.777 | 0.606 | below rho |
-| picard:4021 | 26 | 0.492 | 0.681 | 1.25 | 1.01 | mixed |
-| picard:6007 | 31 | 0.163 | 0.225 | 0.409 | 0.383 | below rho |
-| picard:8011 | 19 | 11.5 | 15.6 | 27.9 | 33.8 | above rho |
-| quartic-y4:1009 | 20 | 1.67 | 2.05 | 3.20 | 3.13 | above rho |
+| nb | model:P | fold total/rho-model | fold S_8/rho | fold S_32/rho | fold sec/model-s |
+|--:|---|--:|--:|--:|--:|
+| 17 | picard:1009 | 4.66 | 5.87 | 9.48 | 8.9 |
+| 19 | picard:8011 | 11.5 | 15.6 | 27.9 | 33.8 |
+| 20 | quartic-y4:1009 | 1.67 | 2.05 | 3.20 | 3.13 |
+| 26 | picard:4021 | 0.492 | 0.681 | 1.25 | 1.01 |
+| 27 | picard:2011 | 0.346 | 0.454 | 0.777 | 0.606 |
+| 31 | picard:6007 | 0.163 | 0.225 | 0.409 | 0.383 |
 
-**This is not a clean IC-vs-rho trend, and no "the fold beats rho" claim is made.** The index-calculus cost tracks `p` (the field / factor-base size),
-while matched rho tracks `nb` (the planted largest-prime subgroup, `~sqrt(N)` work). For these random curves nb is a property of each `#Jac`
-factorization and varies widely and non-monotonically (17, 27, 26, 31, 19), so the ratio swings from 0.163 (p=6007, nb=31: large subgroup, rho
-expensive) to 11.5 (p=8011, nb=19: small subgroup, rho cheap). The cells where the folded IC sits below its matched rho are the ones that happened to
-draw a near-full-size subgroup; they are **nb artifacts, not evidence that the fold closes the asymptotic gap**. The distance remaining is reported
-per cell with its nb; drawing comparable-nb instances is left to a future design. `[pcc:unverified]`
+**No "the fold beats rho" claim is made at any cell, including the three that read below 1.** The realized nb is a property of each random curve's
+`#Jac` factorization, not something this study targets, and it varies non-monotonically with p (17, 27, 26, 31, 19). A cell whose planted subgroup
+happened to come out small makes rho cheap and the index calculus look bad (nb=19 at p=8011 → 11.5); a cell that drew a near-full-size subgroup makes
+rho expensive and the index calculus look good (nb=31 at p=6007 → 0.163). **Any cell reading below 1 is an artifact of the instance drawn, not a
+result of the fold or of the index calculus.** Sorting by nb does not repair this either — nb=17 at p=1009 reads 4.66 while nb=19 at p=8011 reads
+11.5, because the larger p also makes the index calculus itself more expensive. A fair IC-vs-rho comparison needs instances drawn at comparable nb;
+that is an instance-generation change, deliberately **not** made here (it would alter the frozen design), and it is a programme-level issue — the same
+shape appears in the sibling `F_{p^2}` lever at one fixed p across three seeds. The distance remaining is reported per cell with its nb and nothing is
+concluded from the spread. `[pcc:unverified]`
 
 ## A/A replay (repeatability)
 
@@ -130,8 +140,9 @@ all 24 arm-cells; end-to-end seconds vary by ratio 0.87–1.41 (±~20 %), the co
 3. **Mechanism (H4) confirmed:** the LA share of `total` overtakes the relation-collection share at p ≈ 6007, explaining the size-growing effect.
 4. **Scaling (H3):** over the measured range the fold lowers the `total` scaling exponent in p (0.74 [0.53,0.79] vs 1.11 [0.90,1.18], disjoint); no
    extrapolation beyond p = 8011. `[pcc:unverified]`
-5. **Distance to rho (H2):** reported per cell as the distance remaining; **nb-confounded** by the random largest-prime subgroup, so no clean
-   fold-vs-rho conclusion. `[pcc:unverified]`
+5. **Distance to rho (H2):** reported per cell against its nb as the distance remaining. The column is **not comparable across cells** (IC cost
+   tracks p, matched rho tracks nb, and nb is a random property of each curve). **No beats-rho claim is made at any cell, including the three that
+   read below 1** — a sub-1 reading is an artifact of the subgroup that instance happened to draw. `[pcc:unverified]`
 6. **Overall:** a faithful **mechanism/ablation** result — the engine's default fold measurably and robustly shrinks the linear-algebra phase of the
    superelliptic line IC (by `/m` columns, growing to ÷2.3 of `total` at the top measured size), with the crossover that drives it confirmed and the
    scaling bounded to the measured range. No improvement over the baseline of record is claimed (the fold is the shipped default). `[pcc:unverified]`
