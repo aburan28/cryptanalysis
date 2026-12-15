@@ -81,7 +81,7 @@ impl Field {
         } else {
             (plus(v, scale(-1, y)), plus(u, scale(-1, x)))
         };
-        let slope = self.mul(n, self.pow(d, SIZE - 2));
+        let slope = self.mul(n, self.denominator_inverse(d));
         assert_eq!(self.mul(slope, d), n);
         let z = plus(self.mul(slope, slope), scale(-1, plus(x, u)));
         self.checked(
@@ -3958,6 +3958,7 @@ struct ResetLinear;
 impl Drop for ResetLinear {
     fn drop(&mut self) {
         LINEAR.set(None);
+        USE_NORM.set(false);
     }
 }
 fn base_counts([m, a, s, _]: Cost, calls: u64) -> [u64; 2] {
@@ -4027,6 +4028,101 @@ fn cm19_linear_shift() {
                     std::array::from_fn(|i| s[i] + p[i] + e[i])
                 },
             );
+        }
+    }
+}
+
+thread_local! {
+    static USE_NORM:std::cell::Cell<bool>=const {std::cell::Cell::new(false)};
+    static INVERSES:std::cell::Cell<u64>=const {std::cell::Cell::new(0)};
+}
+
+impl Field {
+    fn denominator_inverse(self, x: Element) -> Element {
+        if !USE_NORM.get() {
+            return self.pow(x, SIZE - 2);
+        }
+        INVERSES.set(INVERSES.get() + 1);
+        let shift = |y, n| (0..n).fold(y, |v, _| self.seventh(v));
+        let two = self.mul(x, self.seventh(x));
+        let four = self.mul(two, shift(two, 2));
+        let five = self.mul(x, self.seventh(four));
+        let ten = self.mul(five, shift(five, 5));
+        let t = self.seventh(ten);
+        let norm = self.mul(x, t);
+        assert_eq!(norm[1..], [0; 10]);
+        assert_ne!(norm[0], 0);
+        let v = norm[0];
+        let square = v * v % 7;
+        let fourth = square * square % 7;
+        scale(fourth * v % 7, t)
+    }
+}
+
+fn inversion_pair(name: &str, fresh: bool, run: impl Fn() -> Cost) {
+    let mut records = Vec::new();
+    for enabled in [false, true] {
+        let f = Field { a: 1, b: 1 };
+        take_cost();
+        let cols = f.columns();
+        let init = take_cost();
+        assert_eq!(init, [9, 0, 0, 0]);
+        assert!(LINEAR.replace(Some(cols)).is_none());
+        let reset = ResetLinear;
+        APPLIED.set(0);
+        INVERSES.set(0);
+        USE_NORM.set(enabled);
+        let cost = run();
+        let charged: Cost = std::array::from_fn(|i| cost[i] + init[i]);
+        drop(reset);
+        let mut base = base_counts(charged, APPLIED.get());
+        base[0] += 3 * INVERSES.get();
+        records.push((charged, APPLIED.get(), INVERSES.get(), base));
+    }
+    let (a, ca, zero, _) = records[0];
+    let (b, cb, n, _) = records[1];
+    let power = u64::from((SIZE - 2).ilog2() + 1 + (SIZE - 2).count_ones());
+    assert_eq!(zero, 0);
+    assert_eq!(a[0], b[0] + n * (power - 5));
+    assert_eq!((a[1], a[2] + n, a[3]), (b[1], b[2], b[3]));
+    assert_eq!(ca + 10 * n, cb);
+    println!(
+        "{}",
+        json!({"name":name,"fresh":fresh,"power":power,"records":records})
+    );
+}
+
+#[test]
+fn cm19_norm_cost() {
+    let f = Field { a: 1, b: 1 };
+    assert!(LINEAR.replace(Some(f.columns())).is_none());
+    let reset = ResetLinear;
+    USE_NORM.set(true);
+    for i in 1..=121 {
+        for x in [digits(i), digits(SIZE - i)] {
+            let y = f.denominator_inverse(x);
+            assert_eq!(y, f.pow(x, SIZE - 2));
+            assert_eq!(f.mul(x, y), digits(1));
+        }
+    }
+    drop(reset);
+    for fresh in [false, true] {
+        for arm in [Arm::TenFirst, Arm::SharedTen, Arm::CachedSeven] {
+            inversion_pair(&format!("{arm:?}"), fresh, || {
+                let (_, s, p, a, b) = measure_panel(arm, fresh);
+                std::array::from_fn(|i| s[i] + p[i] + a[i] + b[i])
+            });
+        }
+        for method in [
+            SplitMethod::Rotated,
+            SplitMethod::PrimaryPair,
+            SplitMethod::OtherPair,
+            SplitMethod::Scalar,
+        ] {
+            inversion_pair(&format!("{method:?}"), fresh, || {
+                let (s, p, e) = split_cost(method, fresh);
+                std::array::from_fn(|i| s[i] + p[i] + e[i])
+            });
         }
     }
 }
