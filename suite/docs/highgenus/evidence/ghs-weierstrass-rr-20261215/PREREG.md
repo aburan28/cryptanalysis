@@ -110,3 +110,80 @@ by a stated normalisation before solving.
 * research-kb queried before any novelty claim; if unreachable, **no novelty
   claim is made**.
 * No asymptotic, speed or comparison claim of any kind.
+
+---
+
+## Amendment 1 (2026-12-15, before any evidential run)
+
+Raised against the frozen text: the feasibility/cost argument rested on
+`dim_{F_{p²}} V₁ = 2` as a **measurement at `p = 5` on one fixture**, so a
+general feasibility claim could not rest on it. **This amendment replaces that
+measurement with a structural result**, derived and then checked; it tightens
+the claim rather than weakening a gate, and no gate, prediction or kill
+criterion is changed.
+
+Write the σ-condition as the kernel of the `F_{p²}`-linear map
+
+```
+Ψ(φ) = (α₂−α₁)·φ − (α₂−α₀)·σφ + (α₁−α₀)·σ²φ,     V₁ = ker Ψ ⊆ F_{p^6}.
+```
+
+Then:
+
+* `Ψ(1) = (α₂−α₁) − (α₂−α₀) + (α₁−α₀) = 0`, so `F_{p²}·1 ⊆ V₁`.
+* `Ψ(α₀) = (α₂−α₁)α₀ − (α₂−α₀)α₁ + (α₁−α₀)α₂ = 0` identically, so
+  `F_{p²}·α₀ ⊆ V₁`.
+* `Ψ(α₀²) = α₀²(α₂−α₁) − α₁²(α₂−α₀) + α₂²(α₁−α₀)`, which is exactly the
+  **Vandermonde determinant** `(α₁−α₀)(α₂−α₀)(α₂−α₁)`, and is nonzero precisely
+  when the `αᵢ` are distinct.
+
+Distinctness of the `αᵢ` is exactly the predecessor's gate **G0** (Frobenius
+orbit of size 3), already required for a non-degenerate instance. So `Ψ` has
+rank exactly 1, and for **every** non-degenerate instance at **every** odd `p`:
+
+```
+dim_{F_{p²}} V₁ = 2    and    V₁ = F_{p²} ⊕ F_{p²}·α₀   (explicitly).
+```
+
+Checked at `p = 5` (scratch, not evidence): `Ψ(1) = Ψ(α₀) = 0`,
+`Ψ(α₀²)` equals the Vandermonde and is nonzero, and the brute-forced `V₁`
+(625 elements) is **set-equal** to `span_{F_{p²}}{1, α₀}`.
+
+Two consequences:
+
+1. The staged-solve cost model is **structural, not a `p = 5` observation**, so
+   the feasibility statement is general in `p` rather than confined to one
+   fixture. `[pcc:unverified]`
+2. The implementation does **not** compute `V₁` by search: it uses the basis
+   `{1, α₀}` directly, which removes the only step whose cost grew with the
+   field.
+
+### Clarifications to the gates (no change of substance)
+
+* **W3 is necessary, not sufficient.** `#H_f(F_{p²}) = p²+1` (Frobenius trace 0)
+  is construction-independent and a wrong `f` generally fails it, but a wrong
+  `f` that happens to have trace 0 would pass. It is a strong filter, not a
+  proof of correctness, and must not be read as decisive on its own.
+* **W4 is the strongest gate in the set** and is the one to carry into any
+  abstract: `#Jac(H_f)(F_{p²})` from the genus-3 L-polynomial against
+  `#E(F_{p^6})` computed independently on `E` is the **first genuinely
+  independent recomputation of the divisibility**. The predecessor could only
+  assert it through the decomposition identity `Jac(H) ~ Res_{K/k}(E)`, which is
+  not the same thing.
+
+### Implementation constraints added
+
+* **No `debug_assert!` for anything load-bearing.** AGENTS.md specifies
+  `cargo clippy --release` and `cargo test --release`, and release strips
+  `debug_assert!` and overflow checks, so a `debug_assert!` invariant is invisible
+  to every documented gate. Load-bearing invariants in this study use real
+  `assert!`, or a test that runs in release.
+  *Observation on the predecessor, recorded not fixed here:*
+  `multiquadratic_genus` in the merged `ghs_cover.rs` guards its
+  Riemann–Hurwitz invariant with `debug_assert!`, so that internal check is
+  inert in release; the genus itself is still asserted in release by the unit
+  tests via `assert_eq!`, so no result depends on it.
+* **Overflow-safe bounds.** Guard comparisons are written so that no product
+  can wrap in release (a wrapped guard can admit exactly the case it exists to
+  forbid), preferring a direct bound on the input such as `p < (1u64 << 31)`
+  over a computed product compared against a limit.
