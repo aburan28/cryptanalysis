@@ -17,13 +17,16 @@ fn digits(mut n: i64) -> Element {
     })
 }
 fn plus(x: Element, y: Element) -> Element {
+    charge(1);
     std::array::from_fn(|i| (x[i] + y[i]) % 7)
 }
 fn scale(n: i64, x: Element) -> Element {
+    charge(2);
     x.map(|v| (n * v).rem_euclid(7))
 }
 impl Field {
     fn mul(self, x: Element, y: Element) -> Element {
+        charge(0);
         let mut p = [0; 21];
         for (i, u) in x.iter().enumerate() {
             for (j, v) in y.iter().enumerate() {
@@ -65,6 +68,7 @@ impl Field {
         self.checked(self.pow(x, 7), self.pow(y, 7))
     }
     fn add(self, p: Point, q: Point) -> Point {
+        charge(3);
         let (Some((x, y)), Some((u, v))) = (p, q) else {
             return p.or(q);
         };
@@ -297,4 +301,98 @@ fn cm19_intermediate_domains() {
     }
     assert_eq!(totals, [[10, 10], [3, 3]]);
     assert_eq!(max, [10, 1]);
+}
+
+type Cost = [u64; 4];
+thread_local! {
+    static COST: std::cell::Cell<Cost> = const { std::cell::Cell::new([0;4]) };
+}
+fn charge(i: usize) {
+    let mut cost = COST.get();
+    cost[i] += 1;
+    COST.set(cost);
+}
+fn take_cost() -> Cost {
+    COST.replace([0; 4])
+}
+
+fn admission(f: Field, p: Point, k: i64, trace_first: bool) -> Option<Point> {
+    if trace_first {
+        let mut q = p;
+        let mut tr = p;
+        for _ in 1..11 {
+            q = f.pi(q);
+            tr = f.add(tr, q);
+        }
+        if tr.is_some() {
+            return None;
+        }
+    }
+    let z = f.times(k, p);
+    let rational = z.is_none_or(|(x, y)| x[1..] == [0; 10] && y[1..] == [0; 10]);
+    if trace_first {
+        assert!(rational);
+    }
+    rational.then_some(z)
+}
+
+fn coordinate_panel(trace_first: bool) -> (u64, Cost, Cost, Cost, Cost) {
+    take_cost();
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let a = 16_341_293;
+    let k = a * (1..11).find(|v| v * a % 11 == 1).unwrap();
+    let setup = take_cost();
+    let x = digits(9);
+    let p = f.checked(x, f.pow(f.rhs(x), (SIZE + 1) / 4));
+    let s = f.times(a, p);
+    let t = f.times(121, p);
+    assert!(t.is_some());
+    assert_eq!(f.times(a, t), None);
+    let mut cyclic = vec![None];
+    for i in 1..=121 {
+        cyclic.push(f.add(cyclic[i - 1], s));
+    }
+    assert_eq!(cyclic[121], None);
+    assert_eq!(cyclic[11], Some((digits(1), digits(3))));
+    let fixture = take_cost();
+    let mut totals = [[0; 4]; 2];
+    let mut counts = [0; 2];
+    let mut panel = fixture;
+    for shift in [None, t] {
+        for (i, &expected) in cyclic[..121].iter().enumerate() {
+            let input = f.add(expected, shift);
+            let build = take_cost();
+            for j in 0..4 {
+                panel[j] += build[j];
+            }
+            let answer = admission(f, input, k, trace_first);
+            let delta = take_cost();
+            assert_eq!(answer, (i % 11 == 0).then_some(expected));
+            let row = usize::from(answer.is_some());
+            counts[row] += 1;
+            for (sum, n) in totals[row].iter_mut().zip(delta) {
+                *sum += n;
+            }
+        }
+    }
+    assert_eq!(counts, [220, 22]);
+    let total: Cost = std::array::from_fn(|i| setup[i] + panel[i] + totals[0][i] + totals[1][i]);
+    println!(
+        "{}",
+        json!({"trace_first":trace_first,"k":k,"setup":setup,"fixture":panel,"rejected":totals[0],"accepted":totals[1],"counts":counts,"total":total})
+    );
+    (total[0], setup, panel, totals[0], totals[1])
+}
+
+#[test]
+fn cm19_admission() {
+    let project = coordinate_panel(false);
+    let trace = coordinate_panel(true);
+    assert_eq!(project, coordinate_panel(false));
+    assert_eq!((project.1, project.2), (trace.1, trace.2));
+    println!(
+        "{}",
+        json!({"trace_saves_multiplications":trace.0<project.0})
+    );
 }
