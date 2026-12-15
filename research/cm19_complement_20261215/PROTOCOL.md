@@ -445,3 +445,7 @@ Enumerate normalized five-step differences with the last two steps consuming the
 ## CX. Share an optimal comparison with the first projection step
 
 Form X₁=P+π³P and V=X₁+πX₁+π²X₁. Test V=−π⁵(V−P), using T₁₁=V+π⁵(V−P). Cache πP, X₁ and π²X₁ for the word. Compare with the four cached or equality arms of CU and the direct quotient on the same AE panel. Charge setup, accepted and rejected costs and all signs. Repeat on the earlier panel including zero shift, and keep its conditioning separate. Check every returned point and compute the acceptance thresholds for each fixture. Distinguish optimal work counts from implementation-dependent field costs. Same limits as AC. [pcc:unverified]
+
+## CY. Joint reuse after comparison
+
+Recover all 1,530 CW successes. For each, restrict the input and four computed maps to D. Identify results up to Frobenius shift and global sign by the scalar pair on K and R, and merge identical available sets. Record set sizes, self comparisons and overlap with the seven CR intermediates. Bound additional additions needed after admission using CQ. Preserve any exceptional comparison not permitting removal of its fourth computed value. Same limits as AC. [pcc:unverified]
