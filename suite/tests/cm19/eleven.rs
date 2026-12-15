@@ -706,3 +706,101 @@ fn cm19_normalization_degree() {
     }
     assert_eq!(cheaper, 2);
 }
+
+#[test]
+fn cm19_product_normalization() {
+    use super::elliptic_a::{add_base, mul_base, points};
+    let ps = points();
+    let norm = |[a, b]: [i64; 2]| a * a - 3 * a * b + 7 * b * b;
+    let least = |r: i64| {
+        (-2..=2)
+            .flat_map(|b| (-8..=8).map(move |a| [a, b]))
+            .filter(|&[a, b]| (a + b).rem_euclid(11) == r)
+            .min_by_key(|&x| norm(x))
+            .unwrap()
+    };
+    for r in 1..11i64 {
+        let s = (1..11).find(|k| k * r % 11 == 1).unwrap();
+        let t = least(r * r % 11);
+        let [a, b, c, d] = [
+            [r, 0],
+            [r * s - 1, 0],
+            t.map(|x| x * (1 - r * s)),
+            t.map(|x| x * s * (2 - r * s)),
+        ];
+        let det = [a[0] * d[0] - b[0] * c[0], a[0] * d[1] - b[0] * c[1]];
+        assert_eq!(det, t);
+        let factor = |z: [i64; 2]| (z[0] + z[1]).rem_euclid(11) as usize;
+        assert_eq!([a, b, c, d].map(factor), [r as usize, 0, 0, r as usize]);
+        let mut mutations = 0;
+        for &p in &ps {
+            for &q in &ps {
+                let u = mul_base(p, s as usize);
+                let v = mul_base(q, s as usize);
+                let row = |x, y| add_base(mul_base(u, factor(x)), mul_base(v, factor(y)));
+                assert_eq!((row(a, b), row(c, d)), (p, q));
+                mutations += usize::from(row(a, [b[0] + 1, 0]) != p);
+            }
+        }
+        assert_eq!(mutations, 110);
+        println!(
+            "{}",
+            json!({"residue":r,"mixed":norm(t),"diagonal":norm(least(r)).pow(2),"matrix":[a,b,c,d],"mutations":mutations})
+        );
+        if r != 2 {
+            continue;
+        }
+        assert_eq!(norm(t), 7);
+        let f = Field { a: 1, b: 1 };
+        let x = digits(9);
+        let p = f.checked(x, f.pow(f.rhs(x), (SIZE + 1) / 4));
+        let shift = f.times(121, p);
+        let step = f.times(11, f.times(16_341_293, p));
+        let mut samples = Vec::new();
+        let mut expected = None;
+        for _ in 0..11 {
+            for offset in [None, shift] {
+                let z = f.add(expected, offset);
+                let w = f.add(f.times(4535, z), f.times(388, f.pi(z)));
+                assert_eq!(f.pi(w), w);
+                samples.push((w, expected));
+            }
+            expected = f.add(expected, step);
+        }
+        let upstream = take_cost();
+        let apply = |[i, j]: [i64; 2], p: Point| {
+            let signed = |v: i64, q| {
+                let h = f.times(v.abs(), q);
+                if v < 0 {
+                    h.map(|(x, y)| (x, scale(-1, y)))
+                } else {
+                    h
+                }
+            };
+            if j == 0 {
+                signed(i, p)
+            } else {
+                f.add(signed(i, p), signed(j, f.pi(p)))
+            }
+        };
+        let mut diagonal = [0; 4];
+        let mut mixed = [0; 4];
+        for &(u, p) in &samples {
+            for &(v, q) in &samples {
+                assert_eq!((f.add(u, u), f.add(v, v)), (p, q));
+                for (sum, k) in diagonal.iter_mut().zip(take_cost()) {
+                    *sum += k;
+                }
+                let row = |x, y| f.add(apply(x, u), apply(y, v));
+                assert_eq!((row(a, b), row(c, d)), (p, q));
+                for (sum, k) in mixed.iter_mut().zip(take_cost()) {
+                    *sum += k;
+                }
+            }
+        }
+        println!(
+            "{}",
+            json!({"common":upstream,"literal":mixed,"doubling":diagonal,"pairs":samples.len().pow(2)})
+        );
+    }
+}
