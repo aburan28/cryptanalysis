@@ -125,4 +125,36 @@ theorem jointDifference (es : List Bool) (a b alt : Bool) (p:R × R) :
 #print axioms fiveDiff
 #print axioms mirrorScale
 #print axioms jointDifference
+
+-- Original coordinates. Neither w nor b needs to be a unit.
+def project (w b:R) (e:Bool) (p:R × R) :=
+  if e then (3*p.1,b*p.1+p.2) else (p.1-w*p.2,3*p.2)
+
+def projectionDiff (w b:R) (p:R × R) :=
+  pairDiff (project w b false p) (project w b true p)
+
+def residual (w b:R) (x y:Bool) (p:R × R) : R × R :=
+  match x,y with
+  | false,false => (2*p.1-w*p.2,-b*p.1+2*p.2)
+  | false,true => (p.1-w*p.2,-p.2)
+  | true,false => (p.1,-b*p.1-p.2)
+  | true,true => (-2*p.1-w*p.2,-b*p.1-2*p.2)
+
+theorem originalPair (w b:R) (norm:w*b=5) (e:Bool) (p:R × R) :
+    project w b (!e) (projectionDiff w b (project w b e p)) =
+      pairScale 3 (projectionDiff w b p) := by
+  cases e <;> simp [project,projectionDiff,pairDiff,pairScale] <;> grind
+
+theorem originalTail (w b:R) (norm:w*b=5) (x y:Bool) (p:R × R) :
+    project w b y (project w b x (projectionDiff w b p)) =
+      pairScale 9 (residual w b x y p) := by
+  cases x <;> cases y <;> simp [project,projectionDiff,pairDiff,pairScale,residual] <;> grind
+
+theorem residualInverse (w b:R) (norm:w*b=5) (x y:Bool) (p:R × R) :
+    residual w b (!y) (!x) (residual w b x y p) = p := by
+  cases x <;> cases y <;> simp [residual,Prod.mk.injEq] <;> grind
+
+#print axioms originalPair
+#print axioms originalTail
+#print axioms residualInverse
 end CM19

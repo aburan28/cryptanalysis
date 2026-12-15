@@ -94,3 +94,7 @@ Boundary.lean verifies the adjugate step, the complementary letter law and its g
 ## W joint action
 
 Boundary.lean proves both length-five differences and propagates their factors through an arbitrary prefix, its mirrored complement and two last letters. Classifying all possible middle blocks uses S. The precision bound and the valuation comparison use the written argument. [pcc:unverified]
+
+## X original coordinates
+
+Boundary.lean proves the complementary-pair identity, the four terminal factorizations and their explicit inverses using only wb=5. Applying the ring identities in the commutative Frobenius subring, iterating the pair identity and identifying the geometric kernel are written steps. [pcc:unverified]

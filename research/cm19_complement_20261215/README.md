@@ -13,7 +13,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Core Lean | 74 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. All 17 expanded certificates then passed. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-x/tests.stdout) |
+| Core Lean | 77 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -274,3 +275,20 @@ Indeed, two histories that agree on the torsion have a common prefix of length k
 Both factors are units modulo three. Therefore replacing the middle bit in V by either block pair preserves the exact ternary condition in both directions. This proves minimality and gives precisely 2^(m+1) pairs, including four at m=1. The common factors and C are invertible modulo eleven, so the two families have exact eleven-adic valuations two and one respectively. At modulus 121 only the constant blocks still collide. [pcc:unverified]
 
 The [joint check](joint-w/tests.stdout) used reverse matrix products modulo 11·3ᵐ and separate forward evaluations modulo eleven and 3ᵐ. All predicted sets matched for m=1 through 8. At m=8, 524,288 histories gave 523,776 actions. All 512 pairs separated at the next ternary precision, and 256 separated modulo 121. The latter is a geometric matrix control, since E(F7) itself has only eleven points. [pcc:unverified]
+
+## Exact agreement in original coordinates
+
+When m≥2, the difference for each joint collision is multiplication by c·3ᵐ followed by an automorphism of E², with c=121 for constant blocks and c=−11 for alternating blocks. In particular the full geometric agreement kernel is E[|c|·3ᵐ]². This conclusion needs no assumption that w acts invertibly. [pcc:unverified]
+
+Use the two original letters and C′=((−2,−w),(−b,2)). Direct multiplication using wb=5 gives the same five-letter differences c C′. Each complementary pair contributes a factor three by the original-coordinate identity. The last two letters h contribute nine times the following matrix U(h), obtained by multiplying their product into C′. [pcc:unverified]
+
+| h | First row | Second row |
+|---|---|---|
+| 00 | (2,−w) | (−b,2) |
+| 01 | (1,−w) | (0,−1) |
+| 10 | (1,0) | (−b,−1) |
+| 11 | (−2,−w) | (−b,−2) |
+
+All four determinants are −1. Reversing h and toggling both bits gives the inverse. Thus the only kernel is that of the scalar, even on the five-primary part where cancellation by w would be invalid. The case m=1 has only one final letter and is outside this statement. [pcc:unverified]
+
+The [integrated test](combined-x/tests.stdout) checked both components of the actual difference for 56 word pairs across m=2 through 4. Each pair agreed on 121 of 3,025 inputs in the plus summand and 81 of 2,025 in the minus summand. By direct sum this is 9,801 quartic agreements per pair. [pcc:unverified]
