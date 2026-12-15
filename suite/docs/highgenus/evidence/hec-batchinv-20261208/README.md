@@ -20,10 +20,18 @@ flag `--batch-inv`, branch `claude/hec-batch-inv-20261208`. [pcc:unverified]
   `python3 tools/benchrec.py gate` fails, and the gate fails on pre-existing
   record problems on `main` (the invalid-S3-token condition; none of them
   introduced by this branch, none fixable here without touching other sessions'
-  records). Measured here: **707 problems across 108 records on tree
-  `6d0e9f3a3`** (2026-12-08). That count is tree-dependent and rises as branches
-  land — another session measured 2,077 across 158 records on `8f2b375f9` — so
-  it is only meaningful with the commit it was measured on. The hook's own documented escape (`BENCHREC_SKIP=<reason>`)
+  records). Measured here, and re-measured in a clean detached worktree to
+  confirm it is this session's own figure: **707 problems across 108 records on
+  tree `6d0e9f3a3`** (2026-12-08). The count varies with BOTH the tree and the
+  environment it is taken in, so it is only meaningful with the commit *and*
+  where it was measured. Two contrasts make the point: another session measured
+  2,077 across 158 records on `8f2b375f9` (more records as branches land), but
+  also 1,187 across *the same 108 records* on a 2026-12-08 checkout — an
+  identical record count with a different problem count, which the tree alone
+  cannot explain and which is most likely down to how much of the gate's
+  S3-dependent checking runs in a given container. Treat any such figure as
+  specific to its commit and container, never as a repository-wide
+  constant. The hook's own documented escape (`BENCHREC_SKIP=<reason>`)
   was denied by the auto-mode classifier as "Undermining Oversight." The
   checkpoint S3 route is also unavailable here (no `aws` CLI, no upload token).
   Per the parent session's direction, the skip was NOT retried and no alternate
