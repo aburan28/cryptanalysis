@@ -3838,7 +3838,7 @@ fn apply_stable(
     ]
 }
 
-fn trace_catalog() -> std::collections::BTreeMap<Vec<ReducedMap>, TraceWord> {
+fn comparison_words() -> Vec<TraceWord> {
     let mut search = TraceSchedules {
         powers: shift_scalars(),
         word: [(0, 0, 0, 0); 5],
@@ -3850,6 +3850,11 @@ fn trace_catalog() -> std::collections::BTreeMap<Vec<ReducedMap>, TraceWord> {
     };
     search.visit(0);
     assert_eq!(search.records.len(), 1530);
+    search.records
+}
+
+fn trace_catalog() -> std::collections::BTreeMap<Vec<ReducedMap>, TraceWord> {
+    let powers = shift_scalars();
     let mut catalog = std::collections::BTreeMap::new();
     let mut self_count = 0;
     let mut exceptional = 0;
@@ -4202,5 +4207,139 @@ fn cm19_tail_tree() {
     println!(
         "{}",
         serde_json::json!({"prefixes":prefixes,"tested":tested,"hit":false})
+    );
+}
+
+const TREE_KEY: [ReducedMap; 4] = [[1, 1], [38899, 5], [249318, 3], [1221577, 9]];
+type Wire = (usize, usize, i64);
+type Oriented = [(Wire, Wire); 5];
+fn rotations_five(mut i: usize) -> [usize; 5] {
+    std::array::from_fn(|_| {
+        let j = i % 11;
+        i /= 11;
+        j
+    })
+}
+fn rotate_wire((i, k, s): Wire, r: usize, base: usize) -> Wire {
+    (i, (11 + k + r - base) % 11, s)
+}
+fn digit_sum(d: &[Digits11], (l, r): (Wire, Wire)) -> Digits11 {
+    let term = |(i, k, s): Wire, j: usize| s * d[i][(11 + j - k) % 11];
+    std::array::from_fn(|j| term(l, j) + term(r, j))
+}
+#[test]
+fn cm19_tree_schedule() {
+    let powers = shift_scalars();
+    let mut words = 0;
+    let mut min = usize::MAX;
+    let mut choices = Vec::new();
+    for w in comparison_words() {
+        let mut maps = [[1, 1]; 5];
+        for (i, &op) in w[..4].iter().enumerate() {
+            maps[i + 1] = pair_value(&maps, op, &powers);
+        }
+        let mut sources: [Vec<Wire>; 4] = std::array::from_fn(|_| Vec::new());
+        for (i, &v) in maps.iter().enumerate() {
+            for (k, &p) in powers.iter().enumerate() {
+                for s in [1, -1] {
+                    let z = [
+                        (s * p * v[0]).rem_euclid(K_ORDER),
+                        (s * v[1]).rem_euclid(11),
+                    ];
+                    if let Some(index) = TREE_KEY.iter().position(|&key| z == key) {
+                        sources[index].push((i, k, s));
+                    }
+                }
+            }
+        }
+        if sources.iter().any(Vec::is_empty) {
+            continue;
+        }
+        assert_eq!(sources.iter().map(Vec::len).sum::<usize>(), 5);
+        words += 1;
+        for code in 0..11usize.pow(5) {
+            let mut r = [0; 6];
+            r[1..].copy_from_slice(&rotations_five(code));
+            let cost = trace_shift_cost(w, r);
+            if cost < min {
+                min = cost;
+                choices.clear();
+            }
+            if cost == min {
+                choices.push((w, r, sources.clone()));
+            }
+        }
+    }
+    let mut best = usize::MAX;
+    let mut record = None;
+    let mut tested = 0u64;
+    for (w, r, sources) in &choices {
+        let guard: Oriented = std::array::from_fn(|i| {
+            let (a, b, k, s) = w[i];
+            (
+                rotate_wire((a, 0, 1), r[i + 1], r[a]),
+                rotate_wire((b, k, s), r[i + 1], r[b]),
+            )
+        });
+        let mut cached = [0usize; 9];
+        for (a, b) in guard {
+            for (i, k, _) in [a, b] {
+                cached[i] = cached[i].max(k);
+            }
+        }
+        assert_eq!(cached.iter().sum::<usize>(), min);
+        for &v2 in &sources[2] {
+            for &v1 in &sources[1] {
+                for &v3 in &sources[3] {
+                    for &last in &sources[1] {
+                        for code in 0..11usize.pow(5) {
+                            tested += 1;
+                            let q = rotations_five(code);
+                            let source = |v: Wire, k, i: usize| rotate_wire(v, q[i] + k, r[v.0]);
+                            let node =
+                                |j: usize, k, s, i: usize| rotate_wire((5 + j, k, s), q[i], q[j]);
+                            let tail = [
+                                (source(v2, 0, 0), source(v1, 8, 0)),
+                                (node(0, 0, 1, 1), source(v3, 7, 1)),
+                                (node(1, 0, 1, 2), node(1, 2, 1, 2)),
+                                (node(1, 0, 1, 3), source(last, 2, 3)),
+                                (node(2, 0, 1, 4), node(3, 9, -1, 4)),
+                            ];
+                            let mut used = cached;
+                            for (a, b) in tail {
+                                for (i, k, _) in [a, b] {
+                                    used[i] = used[i].max(k);
+                                }
+                            }
+                            let extra = used.iter().sum::<usize>() - min;
+                            if extra < best {
+                                best = extra;
+                                record = Some((guard, tail, cached, used));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let (guard, tail, cached, used) = record.unwrap();
+    let mut d = [[0; 11]; 10];
+    d[0][0] = 1;
+    for (i, &op) in guard[..4].iter().enumerate() {
+        d[i + 1] = digit_sum(&d, op);
+    }
+    let check = digit_sum(&d, guard[4]);
+    let t = frobenius_value([1; 11]);
+    let z = frobenius_value(check);
+    let factor = mul(z, conj(t)).map(|x| x / norm(t));
+    assert_eq!(mul(factor, t), z);
+    assert_ne!((factor[0] + factor[1]).rem_euclid(11), 0);
+    for (i, op) in tail.into_iter().enumerate() {
+        d[i + 5] = digit_sum(&d, op);
+    }
+    let lift = which_lift(d[9]);
+    println!(
+        "{}",
+        serde_json::json!({"words":words,"choices":choices.len(),"tested":tested,"min":min,"extra":best,"guard":guard,"tail":tail,"cached":cached,"used":used,"check":check,"digits":d[9],"lift":lift})
     );
 }
