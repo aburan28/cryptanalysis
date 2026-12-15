@@ -578,3 +578,11 @@ The [finite norm check](az/tests.stdout) found the following unique minimizers. 
 For k=1 the rectangular bounds alone permit (17,5). Its norm is 209. At b=5 the disk requires |2a−3b|≤3. The [formal proof](formal/CM19/Boundary.lean) derives this edge condition from the norm and proves uniqueness throughout the disk. The gap between degrees 121 and eleven concerns geometric preprocessing in a fixed basis. It does not lower the arithmetic cost of the shared trace. [pcc:unverified]
 
 Build the AV–AZ report from reports with two passes of pdflatex on run-20261215T2011Z/readouts.tex. The degree table follows the signed pairs in AZ. The [integrated target](combined-az/tests.stdout) and [isolated lint](lint-az/command) use the same source revision.
+
+## Exact preprocessing across the degree tower
+
+For e=11ᵛ with v positive the eleven-primary group is cyclic of order 11e by AA. On its generator the lifted root λ satisfies λ≡23 modulo 121. The trace acts as e modulo 11e. Indeed the sum of powers expands as e plus terms binomial(e,j)(λ−1)^(j−1) for j≥2, of valuation at least v−v₁₁(j)+j−1≥v+1. The determinant test of AZ now requires Δ(λ)≡ke modulo 11e, by the same two columns. Conversely (W,W+ΔQ) realizes the desired output for any such determinant. [pcc:unverified]
+
+In Z[π], an element a+bπ evaluates to zero modulo eleven at λ precisely when a+b is divisible by eleven, equivalently when δ divides it. Since δ(λ) has valuation one this criterion iterates. Write Δ=δᵛα. Dividing the congruence by e leaves α(1)≡k·2⁻ᵛ modulo eleven. Therefore the exact minimum is e·m(k·2⁻ᵛ) with m from AG. A rational output change permits any nonzero k and gives degree e. For the fixed trace output k=1 the ratio to e repeats after five levels, because 2⁵≡−1 and m is even under sign. [pcc:unverified]
+
+The [BA model](ba/tests.stdout) verified the lifted root, trace sum and all ten degree witnesses at each of ten levels. A separate unfactored disk search agreed for v through four. The higher levels use a cyclic module, with no extension-coordinate or timing claim. [pcc:unverified]
