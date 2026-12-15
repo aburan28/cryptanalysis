@@ -761,3 +761,15 @@ Remove U and consider primitive matrices at the same minimum depth, using one si
 After a common prefix of length l the two remaining primitive maps have different first cubic kernel lines, hence their kernels on three-torsion intersect trivially. A nontrivial common three-primary subgroup would have an element of order three. Pulling back gives exactly the kernel of the common prefix on the three-primary part, of order 9ˡ. Identical complete prefixes would force identical geometric kernels. The common residual kernel thus has order 121·9ˡ. Restoring U multiplies this by B². [pcc:unverified]
 
 The [BS test](bs/tests.stdout) compared 3,810 pairs by stacking their four rows over the order and taking the index via maximal integer minors. Smith form of the stack identifies this index with the common kernel order since its factors divide a separable determinant. At depth ten the 86 primitive representatives gave counts 2,773, 558, 214, 66, 34, 10 at common lengths zero through five, with no longer matches. [pcc:unverified]
+
+## All pairwise intersections and field thresholds
+
+For two of the 130 representatives write n,m for the cubic depths and i,j for their common scalar exponents. Divide out 3ⁱ and 3ʲ and let l be the common length of the resulting canonical cubic paths. The order of the intersection before restoring U is [pcc:unverified]
+
+    121 · 9^min(n,m,i+j+l).
+
+Indeed the common eleven-primary argument from BS also works at different depths. At three, stack the rows of the two residual matrices. The two internal determinants have valuations n,m. Each mixed minor has the factor 3^(i+j) and the determinant of the common prefix, of valuation l. After removing these factors some mixed minor is a unit. If both paths continue, the first distinct kernel lines give independent row spaces modulo three. If a path ends, the remaining multiplier-eleven matrix is invertible there. Thus the two Smith valuations of the stack are min(i,j) and the displayed exponent of nine minus min(i,j). [pcc:unverified]
+
+On E[3ˢ]² the kernel length over the residue field is the sum of each Smith valuation truncated at s. The first distinguishing level is min(i,j)+1 for unequal exponents and i+l+1 for equal exponents. In the second case the truncated common kernel first has smaller size than at least one individual kernel at that level. Equal full paths of equal content cannot represent distinct kernels. Since π²≡−1 modulo three and π⁴−1=15δ, the least field degree giving three-primary level s is 4·3^(s−1) by lifting the valuation one step at a time. No other prime distinguishes these kernels. Restoring U preserves the levels because B is coprime to three and the other components agree. [pcc:unverified]
+
+The [BT test](bt/tests.stdout) compared all 8,385 pairs by integer index and local Smith minors, then checked the Frobenius recurrence through level ten. The first differing levels one through eight had counts 6,668, 1,110, 395, 138, 54, 16, 2, 2. The last two pairs require extension degree 8,748. This is a torsion module result. No coordinates were built over that field. [pcc:unverified]

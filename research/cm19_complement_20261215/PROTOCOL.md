@@ -325,3 +325,7 @@ For the primitive shortest matrices take one representative of each reflected pa
 ## BT. Arbitrary content and field separation
 
 Take all 130 sign representatives at possibly different depths n and m. Let i,j be the common powers of three in the two matrices and l the common length of the canonical primitive prefixes after removing those powers. Predict residual intersection order 121·9^min(n,m,i+j+l). Check all 8,385 pairs by stacked minors. Independently compute the first level s where their embedded kernels on E[3ˢ]² differ by reducing the stacked and individual Smith data. Check the least extension degree 4·3^(s−1) from the Frobenius recurrence. Record any pair not distinguished by level ten. Same limits as AC. [pcc:unverified]
+
+## BU. Direct torsion witnesses
+
+In the free module over O/(3ˢ) construct generators for each residual kernel at levels one through eight using a primitive row and its perpendicular vector. Account for scalar content and include the second generator needed after the determinant vanishes to insufficient order. Verify generator images directly. Compare pairwise inclusion in both directions with BT without using canonical paths or Smith data to decide the inclusion. Record the number of equivalence classes at each level, the two latest separating inputs and the earliest level where the full matrix actions are all distinct for the 130 chosen signs. State distinctions between actions, kernels and geometric points. Same AC limits. [pcc:unverified]
