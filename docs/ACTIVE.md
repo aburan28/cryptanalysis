@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Joint endpoint tests at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-joint-endpoints-20261214, PR #2916)
 - [x] Five-fiber integrality obstruction for scaled singletons (Codex, started 2026-12-14, branch research/multiset-half-count-20261214, PR #2915)
 - [x] Prime-field IC lead `prime_field_validation_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-14, branch `research/prime-validation-20261214`, PR #2885) — validation of #2794/#2795/#2796 done: confirmed-with-exceptions / confirmed / confirmed-with-exceptions `[pcc:unverified]`, decision words entailed
 - [x] Joint selection counts at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-joint-counts-20261214, PR #2911)
