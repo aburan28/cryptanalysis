@@ -2209,3 +2209,83 @@ fn cm19_joint_covers() {
         serde_json::json!({"total":total,"incident_by_multiple":incidence,"unreached":minima.iter().flatten().filter(|&&h|h==0).count()})
     );
 }
+
+fn shear(v: Vector, r: Vector) -> Block {
+    std::array::from_fn(|i| add(ONE[i], mul(v[i / 2], r[i % 2])))
+}
+
+fn on_plane(m: Block) -> [i64; 4] {
+    m.map(|[a, b]| (a + b).rem_euclid(11))
+}
+
+fn plane_product(x: [i64; 4], y: [i64; 4]) -> [i64; 4] {
+    prod121(x, y).map(|a| a % 11)
+}
+
+#[test]
+fn cm19_incident_chains() {
+    use std::collections::{BTreeMap, BTreeSet};
+    let id = on_plane(ONE);
+    let mut letters = BTreeMap::new();
+    let mut lines = BTreeSet::new();
+    for h in [11, 22, 33] {
+        for v in shell(true, h) {
+            if v != orientation(v) || ideal_index(&v) != Z::from(1) {
+                continue;
+            }
+            let row = cover_dual(v);
+            let m @ [a, b, c, d] = shear(v, row);
+            assert_eq!(add(mul(a, d), mul([-1, 0], mul(b, c))), [h + 1, 0]);
+            let image = on_plane(m);
+            assert_ne!(image, id);
+            let mut power = id;
+            for i in 1..=11 {
+                power = plane_product(image, power);
+                assert_eq!(power == id, i == 11);
+            }
+            lines.insert(cover_line(v).unwrap());
+            let scalar = (1..11)
+                .find(|&t| on_plane(shear(v, rotate(v).map(|x| mul([t, 0], x)))) == image)
+                .unwrap();
+            let [e, f, g, j] = shear(v, rotate(v).map(|x| mul([scalar, 0], x)));
+            assert_eq!(add(mul(e, j), mul([-1, 0], mul(f, g))), [1, 0]);
+            letters.entry(image).or_insert((h, v, scalar));
+        }
+        for inverse in [false, true] {
+            let mut alphabet: BTreeSet<_> = letters.keys().copied().collect();
+            if inverse {
+                for &[a, b, c, d] in letters.keys() {
+                    alphabet.insert([d, (-b).rem_euclid(11), (-c).rem_euclid(11), a]);
+                }
+            }
+            let mut reached = BTreeSet::from([id]);
+            let mut layer = vec![id];
+            let mut profile = Vec::new();
+            let mut orbit = BTreeSet::new();
+            while !layer.is_empty() {
+                let mut next = Vec::new();
+                for x in &layer {
+                    orbit.insert(cover_line([[x[0], 0], [x[2], 0]]).unwrap());
+                    for &y in &alphabet {
+                        let z @ [a, b, c, d] = plane_product(y, *x);
+                        assert_eq!((a * d - b * c).rem_euclid(11), 1);
+                        if reached.insert(z) {
+                            next.push(z);
+                        }
+                    }
+                }
+                profile.push((layer.len(), orbit.len()));
+                layer = next;
+            }
+            println!(
+                "{}",
+                serde_json::json!({"h":h,"inverse":inverse,"letters":alphabet.len(),"lines":lines,"profile":profile,"size":reached.len()})
+            );
+            assert_eq!(reached.len(), 1320);
+        }
+    }
+    println!(
+        "{}",
+        serde_json::json!({"witnesses":letters.into_iter().collect::<Vec<_>>()})
+    );
+}
