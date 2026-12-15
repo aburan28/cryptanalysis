@@ -273,3 +273,7 @@ Predict all BD kernels at fixed e and residue are isomorphic over F7 despite the
 ## BG. Polarization at the minimum degree
 
 At e=11 fix the input pair (W,Q) and the output pair (ρW,ρW+kTQ) in those bases. Test both product and mixed Jacobian polarizations on each side. Predict the square-degree obstruction leaves only k=3,8. With U removed, enumerate all matrices M with M† Hout M=11 Hin and the BB restrictions modulo δ on the first column and modulo δ² on the second. Require exact determinant and off-diagonal equality. Use 3H(x,y)=N(3x+w y)+N(y) for the mixed form, w=π+2. Keep empty cases and compare with counts before imposing the descent conditions. Findings involving the Jacobian are conditional on the geometric pairings. Same AC limits. [pcc:unverified]
+
+## BH. First higher polarized multipliers
+
+Test all four fixed form pairs for the ten nonzero differences at e=11. The determinant is divisible by δ, so the residual multiplier is divisible by eleven. Enumerate multiples eleven through 1,210 inclusive, stopping a form pair early if all ten first occurrences are established. For each column shell use separate norm buckets and complete the square, filtering the first column modulo δ and the second modulo δ² before testing the cross pairing. Verify every witness by determinant norm and residue, retain a first matrix, record all unresolved cases and check BG counts of passing first columns with valid cross pairing at eleven. Same AC time and memory limits. [pcc:unverified]

@@ -636,3 +636,9 @@ The order O has class number one. The imaginary quadratic Minkowski bound 2√19
 For z=πⁿ−1 the points simultaneously killed by z and a scalar c form the kernel of a generator of (z,c) by Bézout. Its degree equals the ideal index, and it is separable since it divides z. Multiplying the two indices gives the fixed count. A separate computation forms the integer columns for the full matrix and zI in the basis 1,π. The gcd of the maximal minors is the index of their span. Unimodular Smith operations preserve that index and yield precisely the two scalar indices. [pcc:unverified]
 
 At e=11 the [BF replay](bf/tests.stdout) used every residual line for each of ten targets. Counts agreed in all 1,088 comparisons, in field degrees 1 through 12, then 22,33,44,55,110. At k=1 all five kernels have 44 cubic points despite the distinct two-torsion embeddings in BC. The first full counts match BE. [pcc:unverified]
+
+## The minimum does not preserve either chosen polarization
+
+Fix e=11. Keep the input (W,Q) and output (ρW,ρW+kTQ) bases unchanged. Write I for the product form and G=((3,w),(conjugate(w),2)) for the mixed principal form, w=π+2. The interpretation of G on the Jacobian uses the earlier pairing hypotheses. For each choice of source and target form a polarized similitude of multiplier n has geometric degree n². The minimum B²·11·m(2k) is square only at k=3 or 8. Removing U leaves a matrix M of multiplier eleven. [pcc:unverified]
+
+For target G the identities 3G(x,y)=N(3x+w y)+N(y) and 2G(x,y)=N(2y+conjugate(w)x)+N(x) bound a vector of length L by N(x)≤2L and N(y)≤3L. The [BG search](bg/tests.stdout) enumerated both vector shells and imposed the exact cross pairing. It found 64 product-to-product matrices, 24 in each cross direction and 44 mixed-to-mixed. None had first column (2,2) modulo δ. Thus none implements the required fixed-basis descent. The result leaves higher multipliers and different bases open. [pcc:unverified]
