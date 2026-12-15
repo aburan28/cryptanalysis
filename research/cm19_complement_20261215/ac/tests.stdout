@@ -1,0 +1,10 @@
+
+running 1 test
+test eleven::cm19_admission ... {"accepted":[45108,6059,4536,836],"counts":[220,22],"fixture":[19169,2590,1940,451],"k":16341293,"rejected":[472560,63470,47520,8360],"setup":[51,0,0,0],"total":[536888,72119,53996,9647],"trace_first":false}
+{"accepted":[59839,8012,5880,1056],"counts":[220,22],"fixture":[19169,2590,1940,451],"k":16341293,"rejected":[167200,22000,15400,2200],"setup":[51,0,0,0],"total":[246259,32602,23220,3707],"trace_first":true}
+{"accepted":[45108,6059,4536,836],"counts":[220,22],"fixture":[19169,2590,1940,451],"k":16341293,"rejected":[472560,63470,47520,8360],"setup":[51,0,0,0],"total":[536888,72119,53996,9647],"trace_first":false}
+{"trace_saves_multiplications":true}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.12s
+
