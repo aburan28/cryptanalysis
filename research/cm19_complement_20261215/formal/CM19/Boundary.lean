@@ -659,4 +659,22 @@ theorem sharedFive (x y:R) (q:11*x=0) (r:11*y=0) :
 #print axioms mixedSplitRows
 #print axioms signedAddition
 #print axioms sharedFive
+
+theorem signedCache (a b x y:R) :
+    (-a)*x+(-b)*y= -(a*x+b*y) := by grind
+
+theorem independentCoordinates (a b c d x y:R) :
+    (d*(a*x+b*y)-b*(c*x+d*y),a*(c*x+d*y)-c*(a*x+b*y))=
+    ((a*d-b*c)*x,(a*d-b*c)*y) := by
+  simp only [Prod.mk.injEq]
+  grind
+
+theorem missingCost (spent lower left extra budget:Nat)
+    (estimate:budget≤spent+lower*left) (need:left≤extra) :
+    budget≤spent+lower*extra := by
+  exact Nat.le_trans estimate (Nat.add_le_add_left (Nat.mul_le_mul_left lower need) spent)
+
+#print axioms signedCache
+#print axioms independentCoordinates
+#print axioms missingCost
 end CM19
