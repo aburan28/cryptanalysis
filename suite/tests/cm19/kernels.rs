@@ -3201,3 +3201,116 @@ fn cm19_cyclic_carries() {
         serde_json::json!({"summary":summary.into_iter().collect::<Vec<_>>(),"first":hits.first(),"last":hits.last()})
     );
 }
+
+const K_ORDER: i64 = 16_341_293;
+type ShiftStep = (usize, usize, i64);
+
+fn shift_scalars() -> [i64; 11] {
+    let lambda = (0..K_ORDER)
+        .find(|x| (4535 + 388 * x) % K_ORDER == 0)
+        .unwrap();
+    assert_eq!((lambda * lambda + 3 * lambda + 7) % K_ORDER, 0);
+    let mut p = 1;
+    let powers = std::array::from_fn(|_| {
+        let t = p;
+        p = p * lambda % K_ORDER;
+        t
+    });
+    assert_eq!(p, 1);
+    assert_ne!(lambda, 1);
+    powers
+}
+
+fn expand_shifts(steps: &[ShiftStep]) -> Digits11 {
+    let mut seed = [0; 11];
+    seed[0] = 1;
+    let mut stack = vec![seed];
+    for &(j, k, s) in steps {
+        let mut t = stack[j];
+        t.rotate_right(k);
+        let v = stack.last().unwrap();
+        stack.push(std::array::from_fn(|i| v[i] + s * t[i]));
+    }
+    *stack.last().unwrap()
+}
+
+fn which_lift(d: Digits11) -> usize {
+    let trace = frobenius_value([1; 11]);
+    let z = mul([-1, 1], trace);
+    let diff = add(frobenius_value(d), [-9070, -776]);
+    (0..11)
+        .find(|&j| {
+            let v = add(diff, mul([-(j as i64), 0], trace));
+            mul(v, conj(z)).iter().all(|a| a % norm(z) == 0)
+        })
+        .unwrap()
+}
+
+struct FiveSearch {
+    powers: [i64; 11],
+    stack: [[i64; 2]; 6],
+    steps: [ShiftStep; 5],
+    counts: [u64; 6],
+    hits: [u64; 11],
+}
+impl FiveSearch {
+    fn visit(&mut self, i: usize) {
+        self.counts[i] += 1;
+        let [a, b] = self.stack[i];
+        if i == 5 {
+            if a == 0 && matches!(b, 1 | 10) {
+                let sign = if b == 1 { 1 } else { -1 };
+                let d = expand_shifts(&self.steps).map(|x| x * sign);
+                let lift = which_lift(d);
+                assert!(signed_weight(d) >= 17);
+                if self.hits[lift] == 0 {
+                    println!(
+                        "{}",
+                        serde_json::json!({"steps":self.steps,"sign":sign,"digits":d,"lift":lift})
+                    );
+                }
+                self.hits[lift] += 1;
+            }
+            return;
+        }
+        for j in 0..=i {
+            let [x, y] = self.stack[j];
+            for k in 0..if i == j { 6 } else { 11 } {
+                let t = x * self.powers[k] % K_ORDER;
+                for s in [1, -1] {
+                    if i == j && k == 0 && s < 0 {
+                        continue;
+                    }
+                    self.stack[i + 1] =
+                        [(a + s * t).rem_euclid(K_ORDER), (b + s * y).rem_euclid(11)];
+                    self.steps[i] = (j, k, s);
+                    self.visit(i + 1);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn cm19_five_shifts() {
+    let powers = shift_scalars();
+    let mut search = FiveSearch {
+        powers,
+        stack: [[1, 1]; 6],
+        steps: [(0, 0, 1); 5],
+        counts: [0; 6],
+        hits: [0; 11],
+    };
+    let v = minimum_lift_digits()[0];
+    assert_eq!(
+        v.iter().zip(powers).map(|(x, t)| x * t).sum::<i64>() % K_ORDER,
+        0
+    );
+    assert_eq!(v.iter().sum::<i64>().rem_euclid(11), 1);
+    assert_eq!(which_lift(v), 0);
+    search.visit(0);
+    println!(
+        "{}",
+        serde_json::json!({"powers":powers,"counts":search.counts,"hits":search.hits})
+    );
+}
