@@ -2845,3 +2845,101 @@ fn cm19_distinct_minimizers() {
         json!({"quadratic":quad,"translated_primary":ext,"two_torsion":two})
     );
 }
+
+#[test]
+fn cm19_residual_kernels() {
+    use std::collections::{BTreeMap, BTreeSet};
+    type O = [i64; 2];
+    let add = |[a, b]: O, [c, d]: O| [a + c, b + d];
+    let mul = |[a, b]: O, [c, d]: O| [a * c - 7 * b * d, a * d + b * c - 3 * b * d];
+    let norm = |[a, b]: O| a * a - 3 * a * b + 7 * b * b;
+    let rational = |[a, b]: O| (a + b).rem_euclid(11);
+    let delta = [-1, 1];
+    let mut totals = BTreeMap::new();
+    for r in 1..11 {
+        let s = (1..11).find(|&s| s * r % 11 == 1).unwrap();
+        for k in 1..11 {
+            let mut disk: Vec<_> = (-6..=6)
+                .flat_map(|a| (-1..=1).map(move |b| [a, b]))
+                .filter(|&x| rational(x) == r * k % 11 && norm(x) <= 11)
+                .collect();
+            disk.sort_by_key(|&x| norm(x));
+            let alpha @ [u, v] = disk[0];
+            let m = norm(alpha);
+            assert_eq!(disk.iter().filter(|&&x| norm(x) == m).count(), 1);
+            assert_ne!(u % 7, 0);
+            let rem = |x| mul(x, [u - 3 * v, -v]).map(|z| z.rem_euclid(m));
+            let mut reps = BTreeMap::new();
+            for a in 0..m {
+                for b in 0..m {
+                    reps.entry(rem([a, b])).or_insert([a, b]);
+                }
+            }
+            let elements: Vec<_> = reps.into_values().collect();
+            assert_eq!(elements.len(), m as usize);
+            let zero = rem([0, 0]);
+            let unit = rem([1, 0]);
+            for &x in &elements {
+                if rem(x) != zero {
+                    assert!(elements.iter().any(|&y| rem(mul(x, y)) == unit));
+                }
+            }
+            let shifts: Vec<_> = elements.iter().map(|&x| mul(delta, x)).collect();
+            assert_eq!(
+                shifts
+                    .iter()
+                    .map(|&x| rem(x))
+                    .collect::<BTreeSet<_>>()
+                    .len(),
+                elements.len()
+            );
+            let a = [r, 0];
+            let b = mul([r * s - 1, 0], alpha);
+            let c = [1 - r * s, 0];
+            let d = mul([s * (2 - r * s), 0], alpha);
+            let mut kernels = BTreeSet::new();
+            for &x in &shifts {
+                for &y in &shifts {
+                    // Lower shear followed on the right by an upper shear.
+                    let aa = add(a, mul(b, x));
+                    let cc = add(c, mul(d, x));
+                    let bb = add(b, mul(aa, y));
+                    let dd = add(d, mul(cc, y));
+                    assert_eq!(add(mul(aa, dd), mul([-1, 0], mul(bb, cc))), alpha);
+                    assert_eq!([aa, bb, cc, dd].map(rational), [r, 0, 0, k]);
+                    let mut line = BTreeSet::new();
+                    for &i in &elements {
+                        for &j in &elements {
+                            if rem(add(mul(aa, i), mul(bb, j))) == zero
+                                && rem(add(mul(cc, i), mul(dd, j))) == zero
+                            {
+                                line.insert((i, j));
+                            }
+                        }
+                    }
+                    assert_eq!(line.len(), elements.len());
+                    kernels.insert(line);
+                }
+            }
+            let count = if m == 1 { 1 } else { m + 1 };
+            assert_eq!(kernels.len(), count as usize);
+            for (i, line) in kernels.iter().enumerate() {
+                for other in kernels.iter().take(i) {
+                    assert_eq!(line.intersection(other).count(), 1);
+                }
+            }
+            if (r, k) == (2, 1) {
+                assert_eq!(alpha, [2, 0]);
+                for axis in [0, 1] {
+                    assert!(kernels
+                        .iter()
+                        .any(|line| line.iter().all(|&(i, j)| [i, j][axis] == [0, 0])));
+                }
+            }
+            *totals.entry((m, count)).or_insert(0usize) += 1;
+        }
+    }
+    println!("residual (norm, kernels) and case counts {totals:?}");
+    assert_eq!(totals.len(), 5);
+    assert!(totals.values().all(|&v| v == 20));
+}
