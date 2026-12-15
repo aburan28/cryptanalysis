@@ -827,7 +827,7 @@ fn ordered(
             short_admit(f, p, 16_341_293, Arm::Quotient, Some(coeff), true)
         }
     };
-    let both = |[p, q]| project(p).zip(project(q)).map(|(x, y)| [x, y]);
+    let both = |[p, q]: [Point; 2]| project(p).zip(project(q)).map(|(x, y)| [x, y]);
     let mut pair = if order == Order::After {
         input
     } else {
