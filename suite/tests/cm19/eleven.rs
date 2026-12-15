@@ -1500,3 +1500,120 @@ fn cm19_last_scalar() {
         );
     }
 }
+
+const LARGE: i64 = 710491;
+fn lcm(x: i64, y: i64) -> i64 {
+    x / gcd(x, y) * y
+}
+
+fn period_three(p: i64) -> i64 {
+    let mut x = 1;
+    for k in 1..p {
+        x = x * 3 % p;
+        if x == 1 {
+            for letter in successors(ID) {
+                assert_eq!(power(letter, k, p), ID);
+            }
+            return k;
+        }
+    }
+    panic!("no period")
+}
+
+fn repeated_root() -> (i64, i64, Matrix) {
+    let [a, b] = successors(ID);
+    let mut left = ID;
+    for i in 1..=4096 {
+        left = product(left, a, LARGE);
+        let mut m = left;
+        for j in 1..=4096 {
+            m = product(b, m, LARGE);
+            let [x, y, z, t] = m;
+            if ((x - t) * (x - t) + 4 * y * z) % LARGE == 0 && (x != t || y != 0 || z != 0) {
+                return (i, j, m);
+            }
+        }
+    }
+    panic!("box exhausted")
+}
+
+fn nilpotent(m: Matrix) -> Matrix {
+    let n = std::array::from_fn(|i| (m[i] - ID[i]).rem_euclid(LARGE));
+    assert_ne!(n, [0; 4]);
+    assert_eq!(product(n, n, LARGE), [0; 4]);
+    n
+}
+
+fn fixed_column([a, b, c, d]: Matrix) -> [i64; 2] {
+    if a != 0 || c != 0 {
+        [a, c]
+    } else {
+        [b, d]
+    }
+}
+
+#[test]
+fn cm19_large_component() {
+    let p = LARGE;
+    for d in 2..p {
+        if d * d > p {
+            break;
+        }
+        assert_ne!(p % d, 0);
+    }
+    let periods = [11, 23, p].map(period_three);
+    let period = lcm(55, periods[2]);
+    let (i, j, m) = repeated_root();
+    let [a, b] = successors(ID);
+    let word = |q| product(power(b, j, q), power(a, i, q), q);
+    assert_eq!(word(p), m);
+    let lambda = ((m[0] + m[3]) * (p + 1) / 2) % p;
+    let e = lcm(lcm(1320, 12144), p - 1);
+    assert_eq!(gcd(e, p), 1);
+    for q in [11, 23] {
+        assert_eq!(power(word(q), e, q), ID);
+    }
+    let u = power(m, e, p);
+    let n = nilpotent(u);
+    let [x, y] = fixed_column(n);
+    let (bit, g, v, det) = [a, b]
+        .into_iter()
+        .enumerate()
+        .find_map(|(bit, g)| {
+            let v = product(product(g, u, p), power(g, period - 1, p), p);
+            let [z, t] = fixed_column(nilpotent(v));
+            let det = (x * t - y * z).rem_euclid(p);
+            (det != 0).then_some((bit, g, v, det))
+        })
+        .unwrap();
+    assert_eq!(power(u, p, p), ID);
+    assert_eq!(power(v, p, p), ID);
+    let f = Field { a: 1, b: 1 };
+    let [wt, t] = complement_basis(f).map(|r| f.times(23, r));
+    let path = format!("{}{}", "0".repeat(i as usize), "1".repeat(j as usize));
+    assert!(path.len() <= 10000);
+    let scale = |z: i64, point| f.times(z.rem_euclid(p), point);
+    let column = |h: Matrix, k: usize| [scale(h[k], wt), scale(h[2 + k], t)];
+    let inv = power([lambda, 0, 0, lambda], p - 2, p)[0];
+    assert_eq!(lambda * inv % p, 1);
+    for (k, input) in [[wt, None], [None, t]].into_iter().enumerate() {
+        let output = raw_history(f, input, &path, false);
+        assert_eq!(output, column(m, k));
+        // (lambda I+H)^e = I + e/lambda H because H^2=0.
+        let coeff = e % p * inv % p;
+        let image = std::array::from_fn(|z| f.add(scale(1 - e, input[z]), scale(coeff, output[z])));
+        assert_eq!(image, column(u, k));
+        let after = raw_history(f, image, if bit == 0 { "0" } else { "1" }, false);
+        let combine = |z| {
+            f.add(
+                scale(g[k], column(v, 0)[z]),
+                scale(g[k + 2], column(v, 1)[z]),
+            )
+        };
+        assert_eq!(after, [combine(0), combine(1)]);
+    }
+    println!(
+        "{}",
+        json!({"periods":periods,"period":period,"i":i,"j":j,"matrix":m,"lambda":lambda,"power":e,"u":u,"bit":bit,"v":v,"line_det":det})
+    );
+}
