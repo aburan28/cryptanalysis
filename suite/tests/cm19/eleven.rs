@@ -713,8 +713,8 @@ fn cm19_product_normalization() {
     let ps = points();
     let norm = |[a, b]: [i64; 2]| a * a - 3 * a * b + 7 * b * b;
     let least = |r: i64| {
-        (-2..=2)
-            .flat_map(|b| (-8..=8).map(move |a| [a, b]))
+        (-2i64..=2)
+            .flat_map(|b| (-8i64..=8).map(move |a| [a, b]))
             .filter(|&[a, b]| (a + b).rem_euclid(11) == r)
             .min_by_key(|&x| norm(x))
             .unwrap()
