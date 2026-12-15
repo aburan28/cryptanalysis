@@ -2069,6 +2069,24 @@
         "Support14.support14",
         "Support14.endpoint"
       ]
+    },
+    "suite/research/multiset_half_count_20261214/HalfCount.lean": {
+      "sha256": "f047b524510bd663468e0e4afb8f969cb371b50542068796a415cb664a93929a",
+      "project_inputs": {
+        "suite/research/multiset_half_count_20261214/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "suite/research/multiset_half_count_20261214/lakefile.toml": "5e2f21f80801626677cc79a0cc26878c82820e107eb8c911f7e0cc53f11b9478"
+      },
+      "requested": [
+        "rowFloor",
+        "budget",
+        "half"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "HalfCount.rowFloor",
+        "HalfCount.budget",
+        "HalfCount.half"
+      ]
     }
   }
 }

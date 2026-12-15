@@ -151,6 +151,9 @@ jobs:
             suite/research/multiset_support14_20261214/Support14.lean
             suite/research/multiset_support14_20261214/lakefile.toml
             suite/research/multiset_support14_20261214/lean-toolchain
+            suite/research/multiset_half_count_20261214/HalfCount.lean
+            suite/research/multiset_half_count_20261214/lakefile.toml
+            suite/research/multiset_half_count_20261214/lean-toolchain
             suite/research/multiset_omissions_20261214/Omissions.lean
             suite/research/multiset_omissions_20261214/lakefile.toml
             suite/research/multiset_omissions_20261214/lean-toolchain
