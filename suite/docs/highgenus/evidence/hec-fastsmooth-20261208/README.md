@@ -156,9 +156,22 @@ end-to-end reported beside. `[pcc:unverified]`
    owner allows it, no hook or settings edits, no commits through the REST API, no other transport"*), so the
    `docs/ACTIVE.md` line was committed locally as `2963d7f61` and the work was held on the branch and in the
    checkpoint git ref until the session owner, asked directly, approved a permission rule. The line was then
-   pushed alone and the draft PR opened before the rest. **On the merged tree at `04e29047c` the gate now passes
-   on its own** (`benchrec: OK, 159 record(s), progress report current`, exit 0) because other branches landing on
-   `main` brought the missing raw files, and the final push of this branch needed no skip at all. `[pcc:unverified]`
+   pushed alone and the draft PR opened before the rest. **The block has since cleared: on this branch's merged tree the
+   gate passes on its own** (`benchrec: OK, 159 record(s), progress report current`, exit 0) and the last pushes of
+   this branch carried no skip at all. What cleared it is PR #2562 (`fix/bench-records-evidence-loss-20261210`,
+   commit `2b52020fa`), which declared the previously-undeclared raw evidence through digest-pinned
+   `.artifacts.json` manifests; `stored_ok` accepts a referenced file either on disk **or** through such a
+   manifest, and 1022 of those manifests are tracked at this head.
+
+   That verdict was measured in a **clean detached worktree of this head with zero untracked files and
+   `core.sparseCheckout` unset** (150441 of 150504 tracked files materialised), and the same check passes on a
+   clean worktree of `main` alone. The condition matters and is the generalisable point: `stored_ok` tests
+   `(root / p).is_file()` and `artifact_manifests` globs `.artifacts.json` by `root.rglob`, both against **disk**,
+   so a gate count is a property of the commit *and* of how completely that commit is checked out — a sparse or
+   partial checkout inflates it without limit by hiding the very manifests that satisfy it. Anyone quoting a count
+   should confirm `core.sparseCheckout` is not set where they measured it. An earlier version of this disclosure
+   reported the passing gate from a live working container before any clean-tree check had been run; the claim
+   survived that check, but it should not have been made before it. `[pcc:unverified]`
 3. **Where `*_SKIP` was used.** One use for the scratch feasibility profile of PREREG Disclosure 1. For the
    pushes: none was attempted until the session owner approved a permission rule, an initial attempt having been
    left unretried when the auto-mode classifier denied it; after that approval the branch's pushes carried
