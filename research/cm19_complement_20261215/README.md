@@ -11,7 +11,7 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Core Lean | 27 explicit theorems including eight generic certificate checks | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Core Lean | 30 explicit theorems including the mixed inverse and eight generic certificate checks | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -91,3 +91,24 @@ Write A = Y T and T = T₀ + T₁ W + T₂ W² + T₃ W³. The two congruences f
 With U₁,U₂ the two monic moduli, the exact norm is f T² − H = (3+X+X²+3X³) U₁ U₂. The multiplier is a unit. The earlier multiplicity argument therefore applies in every geometric component. The symbolic construction at 4cfcd345 takes no witness or point list as input. Changing the constant in T or the ordinate multiplier in the first congruence invalidated the equations. Specialization then recovered the eight nonzero witnesses. The origin was supplied separately. The negative cells still rely on the prior complete solve. This is a prime-field description of the kernel certificates. No reduction of the order-eleven scalar problem follows. [pcc:unverified]
 
 The [Lean certificate](formal/CM19/Generic.lean) also gives a check independent of finite enumeration. For the tangent slope a at Q with 2Y a unit, (2Y)²(a²−3X) = −3m(X). The equality of the doubled and original abscissas therefore cuts out m = 0. A finite nonidentity point cannot equal its double, so this means 2Q = −Q. The derivative m′ = 4f is a unit on these roots. The [auxiliary Rust record](generic-j2/tests.stdout) prints the six inverses, slope factor and both quotient polynomials. The formal identities check the corresponding values in every characteristic-seven commutative ring subject to the stated hypotheses. [pcc:unverified]
+
+## A mixed basis with an explicit inverse
+
+There is a useful distinction between the two-cubic map and a mixed map. Write l, r, h, k for the pushes along p₁, p₂, H₃, K, respectively. Use d and c for the pullbacks along H₃ and p₂. Then the morphisms over F7 [pcc:unverified]
+
+    D(P,Q) = dP + cQ                 R(A) = (lA, kA)
+
+are inverse isomorphisms of unpolarized abelian varieties, given the earlier geometric pairing identities. Indeed k = 3r − b h, and [pcc:unverified]
+
+    lD(P,Q) = P
+    kD(P,Q) = 3(bP + 2Q) − b(3P + wQ) = Q
+
+by bw = 5. This is an identity of homomorphisms. The kernel of D is therefore trivial as a group scheme. Its image is closed by properness and has dimension two by the fibre dimension theorem. The target is an irreducible surface, so the image is all of it. Consequently D R equals the identity after precomposition by a surjection, hence everywhere since the source is reduced and the target separated. This argument uses the proper maps, independently of the finite table. [pcc:unverified]
+
+The pulled-back principal polarization has matrix D†D = ((3,w),(b,2)) in these coordinates. Its off-diagonal entries preclude treating D as a polarized product identification. The two-cubic map factors as [pcc:unverified]
+
+    dP + δQ = D(P − wQ, 3Q).
+
+Thus the degree-nine step is a triangular change followed by tripling one coordinate and the mixed isomorphism. Its kernel is exactly the graph already checked. In particular the mixed inverse needs no division, even on three-torsion. This also exposes a limitation. For a rational input on any cyclic line, applying the mixed inverse yields two elliptic coordinate problems with the same scalar. Multiple coordinates alone provide no demonstrated reduction in scalar recovery cost. [pcc:unverified]
+
+The [suite control](../../suite/tests/cm19/mixed.rs) used Cantor composition of the older pullbacks, consumed each saved class by its reduced u,v, and compared all four pushes. It also verified the transition above, recomposition through p₁ and p₂, all 121 inverses and all 14,641 ordered additions. Swapping the coordinates failed on every one of the 110 off-diagonal pairs. The historical gamma routine uses a scalar inverse on the odd-order rational subgroup to construct d. The division-free assertion pertains to the inverse R on the actual Jacobian. [First compile failure](mixed-k/compile.stderr) · [Successful receipt](mixed-k2/tests.stdout) · [Formal hypotheses](formal/CM19/Mixed.lean). [pcc:unverified]

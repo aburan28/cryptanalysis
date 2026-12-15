@@ -50,3 +50,7 @@ The same characteristic-seven ring interface handles the conjugation of two base
 | normCertificate | The full norm after clearing the two unit leading coefficients |
 
 The [second Rust receipt](../generic-j2/tests.stdout) prints the quotient polynomials and inverses. Lean checks the values directly with ring normalization. No native Rust arithmetic is trusted by the proof.
+
+## K mixed product
+
+CM19.mixedInverse derives the left inverse from the original pairing data, additivity and bw = 5. CM19.triangularChange factors the two-cubic map into a shear, a triple and the mixed map. CM19.mixedRecompose derives the opposite inverse conditional on surjectivity. The equal-dimension geometric argument for surjectivity and the pullback polarization remain written mathematics.
