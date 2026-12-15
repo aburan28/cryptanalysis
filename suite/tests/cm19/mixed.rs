@@ -1,6 +1,6 @@
 //! Rebuild the entire rational table from the mixed basis. Only the older
 //! divisor primitive and second pullback are used for construction.
-use super::divisor_a::{cantor, gamma, pull1, pull2, push, scalar, Div};
+use super::divisor_a::{cantor, gamma, neg, pull1, pull2, push, scalar, Div};
 use super::elliptic_a::{add_base as plus, mul_base as times, points, EP};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -56,6 +56,7 @@ fn cm19_mixed_product() {
     assert_eq!((tab.len(), swapped), (121, 110));
     let mut additions = 0;
     for (&(p, q), a) in &tab {
+        assert_eq!(neg(a), tab[&(times(p, 10), times(q, 10))]);
         for (&(r, s), b) in &tab {
             assert_eq!(cantor(a, b), tab[&(plus(p, r), plus(q, s))]);
             additions += 1;
