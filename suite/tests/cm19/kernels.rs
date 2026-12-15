@@ -1962,3 +1962,96 @@ fn cm19_second_row() {
     );
     assert_eq!(candidates, vec![(minus_b, other)]);
 }
+
+fn orientation(v: Vector) -> Vector {
+    v.max(v.map(|[a, b]| [-a, -b]))
+}
+
+#[test]
+fn cm19_low_covers() {
+    use std::collections::BTreeSet;
+    let named = [
+        [[2, 0], [1, 1]],
+        [[0, 0], [1, 0]],
+        [[1, 0], [0, 0]],
+        [[-2, -1], [3, 0]],
+    ];
+    let mut vectors = Vec::new();
+    let mut disk = Vec::new();
+    for b in -1..=1 {
+        for a in -4..=4 {
+            if norm([a, b]) <= 6 {
+                disk.push([a, b]);
+            }
+        }
+    }
+    let direction = |v: Vector| {
+        let [a, b] = v.map(|[x, y]| (x + y).rem_euclid(11));
+        assert_ne!([a, b], [0, 0]);
+        if a == 0 {
+            [0, 1]
+        } else {
+            [1, (1..11).find(|i| a * i % 11 == 1).unwrap() * b % 11]
+        }
+    };
+    for h in 1..=3 {
+        let mut split = BTreeSet::new();
+        for &x in &disk {
+            for &y in &disk {
+                if norm(x) + norm(y) != 2 * h {
+                    continue;
+                }
+                let [a, b] = add(y, mul([1, 1], x));
+                if a % 2 == 0 && b % 2 == 0 {
+                    split.insert([x, [a / 2, b / 2]]);
+                }
+            }
+        }
+        assert_eq!(split, shell(true, h).into_iter().collect());
+        let mut push = BTreeSet::new();
+        let mut pull = BTreeSet::new();
+        for v in split.into_iter().map(orientation).collect::<BTreeSet<_>>() {
+            let dual = [
+                inner(true, v, [[1, 0], [0, 0]]),
+                inner(true, v, [[0, 0], [1, 0]]),
+            ];
+            let name = named.iter().position(|&w| orientation(w) == v);
+            push.insert(direction(dual));
+            pull.insert(direction(v));
+            println!(
+                "{}",
+                serde_json::json!({"index":vectors.len(),"degree":h,"vector":v,"named":name,"pull":direction(v),"push":direction(dual)})
+            );
+            vectors.push(v);
+        }
+        println!(
+            "{}",
+            serde_json::json!({"degree":h,"pull":pull,"push":push})
+        );
+    }
+    for v in named {
+        assert!(vectors.contains(&orientation(v)));
+    }
+    let mut bases = Vec::new();
+    let mut orthogonal = Vec::new();
+    for (i, &v @ [a, c]) in vectors.iter().enumerate() {
+        for (j, &w @ [b, d]) in vectors[..i].iter().enumerate() {
+            let x = inner(true, v, w);
+            let degree = norm(add(mul(a, d), mul([-1, 0], mul(c, b))));
+            assert_eq!(
+                degree + norm(x),
+                inner(true, v, v)[0] * inner(true, w, w)[0]
+            );
+            if degree == 1 {
+                bases.push((j, i));
+            }
+            if x == [0, 0] {
+                orthogonal.push((j, i));
+            }
+        }
+    }
+    println!(
+        "{}",
+        serde_json::json!({"bases":bases,"orthogonal":orthogonal})
+    );
+}
