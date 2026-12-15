@@ -2055,3 +2055,109 @@ fn cm19_three_periods() {
         json!({"cross":cross,"tails":chosen,"sufficient":3*l+42})
     );
 }
+
+const STABLE_N: i64 = 11 * COMPLEMENT;
+
+fn run_action(f: Field, [z, q]: [Point; 2], &(bit, n): &(usize, i64)) -> [Point; 2] {
+    let modulus = STABLE_N;
+    let m = ((power([3, 0, 0, 3], n, modulus)[0] - 1) * ((modulus + 1) / 2)).rem_euclid(modulus);
+    if m == 0 {
+        return [z, q];
+    }
+    let u = leading(f, m, if bit == 0 { q } else { z });
+    let twice = f.add(u, u);
+    if bit == 0 {
+        [f.add(z, u.map(|(x, y)| (x, scale(-1, y)))), f.add(q, twice)]
+    } else {
+        [f.add(z, twice), f.add(q, f.add(f.add(twice, twice), u))]
+    }
+}
+
+#[test]
+fn cm19_run_cost() {
+    let p = LARGE;
+    let l = p - 1;
+    let seeds = [
+        (326089, [55, 4125, 25080, 27720, 3795, 649715]),
+        (242433, [55, 8965, 20350, 151910, 104555, 424655]),
+    ]
+    .map(|(start, ns)| {
+        let path: Runs = ns
+            .into_iter()
+            .enumerate()
+            .map(|(i, n)| (1 - i % 2, n))
+            .collect();
+        for k in [0, ns[5]] {
+            assert_eq!(
+                evaluate_runs(&rotated(&path, k, 0), p),
+                shear(0, power([3, 0, 0, 3], start + k, p)[0])
+            );
+        }
+        (start, ns[5], path)
+    });
+    let mut logs = vec![-1; p as usize];
+    let mut y = 1;
+    for e in 0..l {
+        assert!(seeds.iter().any(|(a, t, _)| (e - a).rem_euclid(l) <= *t));
+        assert_eq!(logs[y as usize], -1);
+        logs[y as usize] = e;
+        y = y * 3 % p;
+    }
+    take_cost();
+    let f = Field { a: 1, b: 1 };
+    let [_, t] = complement_basis(f);
+    let g = f.add(t, f.checked(digits(1), digits(3)));
+    assert_eq!(f.times(STABLE_N, g), None);
+    for q in [11, 23, p] {
+        assert!(f.times(STABLE_N / q, g).is_some());
+    }
+    let setup = take_cost();
+    let pts = [1, 2, 7].map(|i| leading(f, i, g));
+    let panel: Vec<_> = pts.iter().flat_map(|&z| pts.map(|q| [z, q])).collect();
+    println!(
+        "{}",
+        json!({"setup":setup,"generation":take_cost(),"size":panel.len()})
+    );
+    let lift = 253 * power([253, 0, 0, 253], p - 2, p)[0];
+    for bit in 0..2 {
+        for x in [1i64, 2, -1, 17, 355245] {
+            let e = (logs[x.rem_euclid(p) as usize]
+                - if bit == 1 { logs[(p - 5) as usize] } else { 0 })
+            .rem_euclid(l);
+            let (a, _, seed) = seeds
+                .iter()
+                .find(|(a, t, _)| (e - a).rem_euclid(l) <= *t)
+                .unwrap();
+            let path = rotated(seed, (e - a).rem_euclid(l), bit);
+            let k = (lift * x).rem_euclid(STABLE_N);
+            let matrix = evaluate_runs(&path, STABLE_N);
+            let mut want = ID;
+            want[bit + 1] = k;
+            assert_eq!(matrix, want);
+            let run = || {
+                panel
+                    .iter()
+                    .map(|&pair| path.iter().fold(pair, |v, r| run_action(f, v, r)))
+                    .collect::<Vec<_>>()
+            };
+            let actual = run();
+            let runs = take_cost();
+            for (&mut pair, &expected) in panel.iter().zip(&actual) {
+                pair[bit] = f.add(pair[bit], leading(f, k, pair[1 - bit]));
+                assert_eq!(pair, expected);
+            }
+            let direct = take_cost();
+            for (&[z, q], &expected) in panel.iter().zip(&actual) {
+                let row = |i: usize| f.add(f.times(matrix[i], z), f.times(matrix[i + 1], q));
+                assert_eq!([row(0), row(2)], expected);
+            }
+            let oracle = take_cost();
+            assert_eq!(run(), actual);
+            assert_eq!(take_cost(), runs);
+            println!(
+                "{}",
+                json!({"bit":bit,"x":x,"runs":runs,"direct":direct,"oracle":oracle,"lift":k})
+            );
+        }
+    }
+}
