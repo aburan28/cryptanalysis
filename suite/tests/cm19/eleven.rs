@@ -383,6 +383,9 @@ fn measure_panel(arm: Arm, fresh: bool) -> (u64, Cost, Cost, Cost, Cost) {
                 panel[j] += build[j];
             }
             let answer = match arm {
+                Arm::CachedSeven | Arm::EqualSeven | Arm::EqualQuotient | Arm::SharedSeven => {
+                    cached_seven(f, input, arm)
+                }
                 Arm::Seven | Arm::TraceSeven => seven_admit(f, input, arm == Arm::TraceSeven),
                 Arm::Project if fresh => {
                     let z = leading(f, k, input);
@@ -430,6 +433,10 @@ enum Arm {
     ShortQuotient,
     Seven,
     TraceSeven,
+    CachedSeven,
+    EqualSeven,
+    EqualQuotient,
+    SharedSeven,
     Quotient,
 }
 
@@ -3431,4 +3438,61 @@ pub(super) fn replay_seven() {
         "{}",
         json!({"oracle_setup":setup,"prefix_checks":checks,"oracle":take_cost()})
     );
+}
+
+fn cached_seven(f: Field, p: Point, arm: Arm) -> Option<Point> {
+    let shift = |x, n| (0..n).fold(x, |q, _| f.pi(q));
+    let pi = f.pi(p);
+    if matches!(arm, Arm::EqualQuotient | Arm::EqualSeven) {
+        let two = f.add(p, pi);
+        let four = f.add(two, shift(two, 2));
+        let five = f.add(p, f.pi(four));
+        let ten = f.add(five, shift(five, 5));
+        if f.pi(ten) != negate_point(p) {
+            return None;
+        }
+        if arm == Arm::EqualQuotient {
+            let [a, b, _] = quotient(COMPLEMENT);
+            let u = apply_quotient(f, p, pi, a, b, true);
+            let out = f.add(u, u);
+            return out
+                .is_none_or(|(x, y)| x[1..] == [0; 10] && y[1..] == [0; 10])
+                .then_some(out);
+        }
+    }
+    let x1 = f.add(p, shift(pi, 2));
+    let z = f.pi(x1);
+    let zz = f.pi(z);
+    if arm == Arm::SharedSeven {
+        let six = f.add(f.add(x1, z), zz);
+        if f.add(six, shift(six, 6)) != p {
+            return None;
+        }
+    }
+    let x2 = f.add(x1, negate_point(zz));
+    let x3 = f.add(x2, x1);
+    let x4 = f.add(x3, negate_point(pi));
+    let x5 = f.add(x4, negate_point(shift(x3, 2)));
+    let x6 = f.add(x5, negate_point(f.pi(x4)));
+    let x7 = f.add(x6, negate_point(shift(x5, 2)));
+    let out = negate_point(x7);
+    out.is_none_or(|(x, y)| x[1..] == [0; 10] && y[1..] == [0; 10])
+        .then_some(out)
+}
+
+#[test]
+fn cm19_shared_admission() {
+    let baseline = measure_panel(Arm::TraceSeven, true);
+    assert_eq!(baseline.0, 220389);
+    for arm in [
+        Arm::TraceSeven,
+        Arm::CachedSeven,
+        Arm::EqualQuotient,
+        Arm::EqualSeven,
+        Arm::SharedSeven,
+    ] {
+        let costs = measure_panel(arm, true);
+        assert_eq!(costs, measure_panel(arm, true));
+        assert_eq!((costs.1, costs.2), (baseline.1, baseline.2));
+    }
 }
