@@ -1087,3 +1087,9 @@ The eleven extensions act by 56+11j on S and zero on K. These residues are units
 ## DG. Scheduling after ten shifts
 
 [DG](dg/tests.stdout) at ea0f87097 expanded each DE program into oriented wires using every available source representation independently. For the first key there are 16 ten-shift assignments and 4,509,428 tail schedules. The best adds seven shifts and gives lift 10. The second has 11 assignments and 4,026,275 schedules. The best adds nine shifts and gives lift 8. Both comparisons are exactly the eleven-term trace. These are minima within the specified graphs and source convention of DC. [pcc:unverified]
+
+## DH. The ordering changes with the translation
+
+[DH](dh/tests.stdout) at 6e2a7e03a repeated both point panels with identical outputs and costs. On AE both new schedules tie CX at 133,980 rejection multiplications. For 33 admissions the seventeen-shift graph uses 26,883 versus 27,708 for CX and 28,005 for nineteen shifts. Totals with setup and fixture are 194,781, 195,606 and 195,903. Thus the first graph saves 25 per acceptance on average. Against direct cached evaluation it saves 177 per rejection but spends (26,883−19,062)/33=237 more per acceptance. With these averages fixed its break-even fraction is 177/414=59/138. [pcc:unverified]
+
+On the original fixture the three totals are 125,711, 125,076 and 126,445. Rejections again tie at 89,320, but the first graph costs 635 more for the 22 acceptances than CX. Thus CX retains its earlier threshold there. Admission frequency alone cannot predict the ranking if the conditional input distribution also changes. Neither comparison includes log recovery. [pcc:unverified]

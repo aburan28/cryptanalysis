@@ -485,3 +485,11 @@ For each DE witness enumerate every comparison with that key, every ten-shift or
 ## DH. Replay the two ten-shift admissions with five more sums
 
 Compare DG's two oriented programs against CX, DD and the direct cached word on both panels twice. Cache repeated shifts and signed values. Include the same setup, fixtures and verification. Predict equal rejection multiplication totals to CX, and a lower acceptance multiplication cost for the first DG program because two more shifts should cost less than one addition. Compute any updated acceptance threshold from the matched totals. Same limits as AC. [pcc:unverified]
+
+## DI. Explain the fixture reversal by exact order classes
+
+Use a generator of H and verify full order by removing each prime factor. Take a representative of each order 11^i·23^j·710491^k for i from zero to two and j,k from zero to one. Compare CX, both DG trees and the direct cached word on coordinates with operation counts. Check a second generator of each nontrivial subgroup. Justify constancy on generators from the affine branches and the scalar Frobenius action. Reconstruct both observed panels by their order multiplicities and predict uniform group costs weighted by Euler totients. Keep one-time setup and fixture generation separate. Same limits as AC. [pcc:unverified]
+
+## DJ. Independent lower bound for splitting with two conjugates
+
+For each pair of distinct Frobenius powers on a full-order point, bound signed addition counts to compute either primary component eP or (1−e)P. Obtain the unique Frobenius scalar on H by CRT from R's primary lift and K, checking its quadratic and period relations. Divide the scalar congruence by the first power and enumerate the second coefficient in increasing absolute value. For each choose a centered representative for the other coefficient. Stop once the second coefficient alone cannot improve a known witness. Report exact minimum weights, witnesses and addition lower bounds for both outputs separately and for the joint split. Include arbitrary shifts on either initial input, but no further shifts of sums. Verify winners by independent primary substitutions. Compare to DF and reserve coordinate replay for the resulting stronger controls. Same limits as AC. [pcc:unverified]
