@@ -1,6 +1,6 @@
 # A complementary cubic and its geometric kernel
 
-[Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
+[Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
 
 [First collisions](reports/run-20261215T0700Z/detection.pdf) · [Geometric histories](reports/run-20261215T0700Z/paths.pdf) · [Rational image](reports/run-20261215T0700Z/rational.pdf) · [Quartic trace](reports/run-20261215T0700Z/trace-map.pdf)
 
@@ -15,8 +15,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. All 29 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-aj/tests.stdout) |
-| Core Lean | 100 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. All 34 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-ao2/tests.stdout) |
+| Core Lean | 105 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -39,7 +39,7 @@ bash "$d/compare-lint.sh"
 bash "$d/merged-lint/compare-lint.sh"
 ```
 
-The [original invocation](qualification/cli.argv) used a separately hashed read-only copy of the release executable. The [digests](qualification/elf.sha256) identify local binaries. The [test](test-f/) and [CLI](qualification/) records retain their own source revisions. The figures use only recorded fields. In reports run `python3 figures.py`, `python3 counts.py`, `python3 cycle.py`, `python3 fields.py`, `python3 slopes.py`, `python3 histories.py`, `python3 admit.py`, `python3 product.py`, `python3 order.py` and `sh build.sh /tmp/cm19-new` with an unused output path.
+The [original invocation](qualification/cli.argv) used a separately hashed read-only copy of the release executable. The [digests](qualification/elf.sha256) identify local binaries. The [test](test-f/) and [CLI](qualification/) records retain their own source revisions. The figures use only recorded fields. In reports run `python3 figures.py`, `python3 counts.py`, `python3 cycle.py`, `python3 fields.py`, `python3 slopes.py`, `python3 histories.py`, `python3 admit.py`, `python3 product.py`, `python3 order.py`, `python3 joint-slice.py` and `sh build.sh /tmp/cm19-new` with an unused output path.
 
 ## Failures and next checks
 
