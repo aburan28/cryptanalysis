@@ -1037,6 +1037,10 @@ const BM_WORDS: &[(i64, &[usize])] = &[
 
 #[test]
 fn cm19_geometric_counts() {
+    assert_eq!(canonical_matrices().len(), 260);
+}
+
+fn canonical_matrices() -> std::collections::BTreeSet<(u32, i64, Block)> {
     use std::collections::{BTreeMap, BTreeSet};
     let mut steps = transitions_at(3);
     let mut canonical = BTreeMap::new();
@@ -1119,4 +1123,63 @@ fn cm19_geometric_counts() {
     }
     assert_eq!(minima, [9, 6, 10, 8, 7, 7, 8, 10, 6, 9].map(Some));
     println!("(depth, k, exponent) counts {counts:?}");
+    accepted
+}
+
+#[test]
+fn cm19_mixed_reflection() {
+    let reflection = [[1, 0], [0, 0], [1, 1], [-1, 0]];
+    let isometries: Vec<_> = transitions_at(1)
+        .into_iter()
+        .filter(|t| t.src && t.dst)
+        .map(|t| t.entries)
+        .collect();
+    assert!(isometries.contains(&reflection));
+    assert_eq!(compose_order(reflection, reflection), ONE);
+    let rational = |m: Block| m.map(|[a, b]| (a + b).rem_euclid(11));
+    assert_eq!(rational(reflection), [1, 0, 2, 10]);
+    let trivial: Vec<_> = isometries
+        .iter()
+        .filter(|&&m| rational(m) == [1, 0, 0, 1])
+        .collect();
+    assert_eq!(trivial, vec![&ONE]);
+    let all = canonical_matrices();
+    let mut pairs = 0;
+    let mut same = 0;
+    let mut per_depth = [0; 5];
+    for (i, &(depth, k, m)) in all.iter().enumerate() {
+        let h = 11 * 3i64.pow(depth);
+        let content = 3i64.pow(three_content(m) as u32);
+        assert_eq!(ideal_index(&m), Z::from(content * content));
+        let [a, b, c, d] = m;
+        let det = add(mul(a, d), mul([-1, 0], mul(b, c)));
+        assert!(det == [h, 0] || det == [-h, 0]);
+        assert_eq!(h % (content * content), 0);
+        let reflected = compose_order(reflection, m);
+        assert!(all.contains(&(depth, 11 - k, reflected)));
+        let adj = adjoint(Transition {
+            src: true,
+            dst: true,
+            entries: m,
+        });
+        for &(n, l, other) in all.iter().take(i) {
+            if depth != n {
+                continue;
+            }
+            pairs += 1;
+            let quotient = compose_order(other, adj);
+            let integral = quotient.iter().flatten().all(|v| v % h == 0);
+            assert_eq!(integral, l == 11 - k && other == reflected);
+            if integral {
+                assert_eq!(quotient.map(|x| x.map(|v| v / h)), reflection);
+                same += 1;
+                per_depth[(depth - 6) as usize] += 1;
+            }
+        }
+    }
+    assert_eq!(2 * same, all.len());
+    println!(
+        "{}",
+        serde_json::json!({"isometries":isometries.len(),"matrices":all.len(),"pairs":pairs,"same":same,"kernels":per_depth})
+    );
 }
