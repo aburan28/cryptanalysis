@@ -449,3 +449,7 @@ Form X₁=P+π³P and V=X₁+πX₁+π²X₁. Test V=−π⁵(V−P), using T₁
 ## CY. Joint reuse after comparison
 
 Recover all 1,530 CW successes. For each, restrict the input and four computed maps to D. Identify results up to Frobenius shift and global sign by the scalar pair on K and R, and merge identical available sets. Record set sizes, self comparisons and overlap with the seven CR intermediates. Bound additional additions needed after admission using CQ. Preserve any exceptional comparison not permitting removal of its fourth computed value. Same limits as AC. [pcc:unverified]
+
+## CZ. Test four further additions for every minimal comparison
+
+Starting from each of the 140 available sets of CY, allow arbitrary signed Frobenius shifts. Try two arbitrary sums, a third consuming the second and a fourth consuming the third, using the CQ reassociation and the CY lower bound. Index signed scalar orbits to test whether the last K component can cancel while R becomes ±1. Check final arithmetic for every match. Retain one representative per successful set with its comparison and tail. Preserve the lower bound if none succeed. Same limits as AC. [pcc:unverified]
