@@ -3622,3 +3622,67 @@ fn cm19_rotate_seven() {
         }
     }
 }
+
+struct TraceBounds {
+    powers: [i64; 11],
+    values: [[i64; 2]; 5],
+    path: [(usize, usize, usize, i64); 4],
+    layers: [usize; 5],
+    hits: [usize; 5],
+}
+impl TraceBounds {
+    fn walk(&mut self, i: usize) {
+        self.layers[i] += 1;
+        let [x, y] = self.values[i];
+        if x == 0 && y % 11 == 0 && y != 0 {
+            self.hits[i] += 1;
+            if self.hits[i] == 1 {
+                println!(
+                    "{}",
+                    serde_json::json!({"depth":i,"word":&self.path[..i],"scalar":y})
+                );
+            }
+        }
+        if i == 4 {
+            return;
+        }
+        for l in 0..=i {
+            let [a, b] = self.values[l];
+            for j in 0..=l {
+                let [c, d] = self.values[j];
+                for k in 0..if l == j { 6 } else { 11 } {
+                    let q = self.powers[k] * c % K_ORDER;
+                    let r = 23_i64.pow(k as u32) % 121;
+                    for sign in [1, -1] {
+                        if l == j && k == 0 && sign < 0 {
+                            continue;
+                        }
+                        self.values[i + 1] = [
+                            (a + sign * q).rem_euclid(K_ORDER),
+                            (b + sign * d * r).rem_euclid(121),
+                        ];
+                        self.path[i] = (l, j, k, sign);
+                        self.walk(i + 1);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn cm19_trace_bounds() {
+    let mut b = TraceBounds {
+        powers: shift_scalars(),
+        values: [[1, 1]; 5],
+        path: [(0, 0, 0, 1); 4],
+        layers: [0; 5],
+        hits: [0; 5],
+    };
+    let trace = |x: i64, m: i64| (0..11).fold(0, |a, _| (a * x + 1) % m);
+    assert_eq!(trace(b.powers[1], K_ORDER), 0);
+    assert_eq!(trace(23, 121), 11);
+    b.walk(0);
+    assert_eq!(b.layers, [1, 11, 484, 47916, 8433216]);
+    println!("{}", serde_json::json!({"layers":b.layers,"hits":b.hits}));
+}
