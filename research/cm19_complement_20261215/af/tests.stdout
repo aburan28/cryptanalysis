@@ -1,0 +1,41 @@
+
+running 1 test
+test eleven::cm19_extension_quotient ... {"degree":1,"inverse":1,"mu_level":0,"single":null,"unit":1,"v":0}
+{"degree":2,"inverse":6,"mu_level":0,"single":null,"unit":2,"v":0}
+{"degree":5,"inverse":9,"mu_level":0,"single":null,"unit":5,"v":0}
+{"degree":10,"inverse":10,"mu_level":1,"single":null,"unit":10,"v":0}
+{"degree":13,"inverse":6,"mu_level":0,"single":null,"unit":2,"v":0}
+{"degree":11,"inverse":2,"mu_level":0,"single":6,"unit":6,"v":1}
+{"degree":22,"inverse":1,"mu_level":0,"single":1,"unit":1,"v":1}
+{"degree":55,"inverse":7,"mu_level":0,"single":8,"unit":8,"v":1}
+{"degree":110,"inverse":9,"mu_level":2,"single":5,"unit":5,"v":1}
+{"degree":143,"inverse":1,"mu_level":0,"single":1,"unit":1,"v":1}
+{"degree":121,"inverse":4,"mu_level":0,"single":0,"unit":3,"v":2}
+{"degree":242,"inverse":2,"mu_level":0,"single":0,"unit":6,"v":2}
+{"degree":605,"inverse":3,"mu_level":0,"single":0,"unit":4,"v":2}
+{"degree":1210,"inverse":7,"mu_level":3,"single":0,"unit":8,"v":2}
+{"degree":1573,"inverse":2,"mu_level":0,"single":0,"unit":6,"v":2}
+{"degree":1331,"inverse":8,"mu_level":0,"single":0,"unit":7,"v":3}
+{"degree":2662,"inverse":4,"mu_level":0,"single":0,"unit":3,"v":3}
+{"degree":6655,"inverse":6,"mu_level":0,"single":0,"unit":2,"v":3}
+{"degree":13310,"inverse":3,"mu_level":4,"single":0,"unit":4,"v":3}
+{"degree":17303,"inverse":4,"mu_level":0,"single":0,"unit":3,"v":3}
+{"degree":14641,"inverse":5,"mu_level":0,"single":0,"unit":9,"v":4}
+{"degree":29282,"inverse":8,"mu_level":0,"single":0,"unit":7,"v":4}
+{"degree":73205,"inverse":1,"mu_level":0,"single":0,"unit":1,"v":4}
+{"degree":146410,"inverse":6,"mu_level":5,"single":0,"unit":2,"v":4}
+{"degree":190333,"inverse":8,"mu_level":0,"single":0,"unit":7,"v":4}
+{"degree":161051,"inverse":10,"mu_level":0,"single":0,"unit":10,"v":5}
+{"degree":322102,"inverse":5,"mu_level":0,"single":0,"unit":9,"v":5}
+{"degree":805255,"inverse":2,"mu_level":0,"single":0,"unit":6,"v":5}
+{"degree":1610510,"inverse":1,"mu_level":6,"single":0,"unit":1,"v":5}
+{"degree":2093663,"inverse":5,"mu_level":0,"single":0,"unit":9,"v":5}
+{"degree":1771561,"inverse":9,"mu_level":0,"single":0,"unit":5,"v":6}
+{"degree":3543122,"inverse":10,"mu_level":0,"single":0,"unit":10,"v":6}
+{"degree":8857805,"inverse":4,"mu_level":0,"single":0,"unit":3,"v":6}
+{"degree":17715610,"inverse":2,"mu_level":7,"single":0,"unit":6,"v":6}
+{"degree":23030293,"inverse":10,"mu_level":0,"single":0,"unit":10,"v":6}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+

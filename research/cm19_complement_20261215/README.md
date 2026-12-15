@@ -15,8 +15,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. All 24 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-ae/tests.stdout) |
-| Core Lean | 87 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. All 25 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-af/tests.stdout) |
+| Core Lean | 91 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -369,3 +369,13 @@ The first [AE compile](ae/compile.stderr) failed at a JSON macro expression. The
 | Direct quotient | 41,520 | 398,970 | 474,408 |
 
 Each arm used 51 setup and 33,867 panel multiplications. Direct quotient again cost less on the admitted subset. The filter reduced work on the much larger rejected subset. The rejected totals matched exactly between both short filters. These are deterministic field costs on a selected subgroup and three translations, without any scalar recovery benchmark. [pcc:unverified]
+
+## Exact division by Frobenius minus one
+
+Let δ=π−1 and e=u·11ᵛ with u prime to eleven. In Z[π] write πᵉ−1=δ^(v+1)Uₑ. Then Uₑ is integral and has residue u·6ᵛ modulo δ. For the base case use the u-term geometric sum. The quotient ring modulo δ is F11 because the characteristic polynomial takes value eleven at one. [pcc:unverified]
+
+For the induction put y=πᵉ=1+δt. The sum 1+y+⋯+y¹⁰ starts with 11+55δt and all other terms are multiples of δ². Use 11=δ(−4−π). Dividing this sum by δ therefore gives −5 modulo δ, or six. Multiplication by this quotient advances from e to 11e. This proves exact divisibility since the residue stays nonzero. [pcc:unverified]
+
+On E(F7ᵉ) the image of Uₑ is killed by δ^(v+1). The kernel of δ^(v+1) is the cyclic λ-component H of AA. Indeed δ has degree eleven and is separable, so this kernel has 11^(v+1) points. It contains H since λ−1 has valuation one. The residue calculation shows Uₑ is an automorphism on H. It kills the remaining components because it commutes with Frobenius, preserves each component and takes values in H. Hence UₑP is rational exactly on the largest stable domain of AB. Multiplication by the inverse of u·6ᵛ modulo eleven then gives the retraction on that domain. Relative trace and scalar projection in AA provide a separate existence proof. [pcc:unverified]
+
+The [35 AF checks](af/tests.stdout) divided integer pairs modulo 11^(2v+3), discarding one digit after each exact division. They covered both lifted eigenlines and the relevant orders on each line. At e=121, dividing the trace just once gives zero on rational inputs. The second division restores a nonzero residue. Only degree eleven has the direct coordinates of AC–AE. No evaluation cost for the larger fields follows from this recurrence. [pcc:unverified]

@@ -115,4 +115,43 @@ theorem quotientAdmit (x p:R) (h:x^2+3*x+7=0) :
 #print axioms quotientNorm
 #print axioms quotientOnFixed
 #print axioms quotientAdmit
+
+-- The last term of the binomial sum has coefficient one.
+def nextQuotient (x t:R) :=
+  let z := (x-1)*t
+  0-4-x + t*(55+165*z+330*z^2+462*z^3+462*z^4+330*z^5+
+    165*z^6+55*z^7+11*z^8+z^9)
+
+theorem sumExpansion (z:R) :
+    trace11 (1+z) = 11+z*(55+165*z+330*z^2+462*z^3+462*z^4+
+      330*z^5+165*z^6+55*z^7+11*z^8+z^9) := by
+  unfold trace11
+  grind
+
+theorem quotientFactor (x t:R) (h:x^2+3*x+7=0) :
+    trace11 (1+(x-1)*t) = (x-1)*nextQuotient x t := by
+  rw [sumExpansion]
+  have dist (a:R) : 11+(x-1)*t*a = (x-1)*(0-4-x+t*a) := by grind
+  exact dist _
+
+theorem quotientResidue (t:R) (h:(11:R)=0) :
+    nextQuotient 1 t = 6 := by
+  unfold nextQuotient
+  dsimp
+  grind
+
+theorem quotientLift (x y t a q:R) (h:x^2+3*x+7=0)
+    (cong:y=1+(x-1)*t) (factor:y-1=a*q) :
+    y^11-1 = (a*(x-1))*(q*nextQuotient x t) := by
+  have telescoping : y^11-1=(y-1)*trace11 y := by unfold trace11; grind
+  have step : trace11 y = (x-1)*nextQuotient x t := by
+    rw [cong,quotientFactor x t h]
+  rw [telescoping,factor,step]
+  clear h cong factor step telescoping
+  grind
+
+#print axioms sumExpansion
+#print axioms quotientFactor
+#print axioms quotientResidue
+#print axioms quotientLift
 end CM19

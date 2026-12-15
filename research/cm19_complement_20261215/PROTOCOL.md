@@ -149,3 +149,7 @@ Use three new translations [2]T, [3]T, [5]T from the AC point, verifying they ar
 Write δ=π−1, e=11ᵛu with eleven not dividing u. Predict that πᵉ−1 is divisible in Z[π] by precisely δ^(v+1). Let Uₑ be this quotient. Predict the largest stable domain equals the set where UₑP is rational. On it normalizing Uₑ by the inverse of its rational scalar should retract to E(F7). [pcc:unverified]
 
 Use v=0 through 6 and u=1,2,5,10,13. Compute in Z[π] modulo 11^(2v+3) so division loses at most v+1 digits. Compare Uₑ on both lifted eigenlines at precision 11^(v+1). For the second line check all fixed orders allowed by the valuation of μᵉ−1, capped at this precision. Check nondivisibility by one more δ. Require agreement with U at e=11 and test the case v=2 where the single trace quotient cannot recover a rational generator. Use the same isolated limits as AC. No full group enumeration at high degrees. [pcc:unverified]
+
+## AG. Minimum degree among endomorphisms inducing the stable projection
+
+Compare endomorphism degrees, independently of evaluation costs. In Z[π] minimize the norm of a+bπ at each nonzero residue a+b modulo eleven. Predict minimum four at residue two and hence minimum degree 4·16,341,293 for normalized projection in degree eleven. Test all ten classes twice, once with the quadratic form and once by multiplication matrices in a wider box. Check the degree-eleven quotient and all strictly cheaper postfactors on rational coordinates. No conclusion about computational optimality. Same limits as AC. [pcc:unverified]
