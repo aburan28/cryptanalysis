@@ -218,6 +218,26 @@ In the PREREG's wording (outcome table), on the measured ladder {2003, 8009, 200
    80021 refusals all reproduced to and beyond displayed precision, with **zero discrepancies**. The only figures not reproducible from the raw alone
    are the H3 bootstrap interval widths (they need the summarizer's seeded RNG); the three OLS point slopes were reproduced. `[pcc:unverified]`
 
+9. **Limitation: the engine's own unit tests were not known to be passing while these grids ran.** A repository audit (2026-12-12) found that
+   `cargo test --release` could not build the suite's examples, so `make suite-test` compiled **zero** suite tests for roughly three weeks spanning
+   the period in which this lever's measured grids ran. A later full run by a sibling session reports **at least 26** failing tests, not the 5 the
+   audit listed, and that run did not terminate. Nine are in `highgenus`: seven in `cm_jacobi` (including `pinned_jacobi_sums_are_exact` and
+   `small_primes_match_reference`), `fpext::tests::odd_extension_fields_are_fields`, and
+   `plane_trigonal::tests::genus_four_plane_line_rows_feed_a_verified_dlp`. **So "the engine's unit tests were passing" is NOT among this study's
+   claims.** What can be said instead, checked rather than assumed:
+   - **None of the nine named `highgenus` failures lies on the code path these studies exercised.** `cm_jacobi` is reached only from
+     `prepare_jacobi_large`, the `--source jacobi` path; all **176** run JSONs here that built an instance record `shape.source = "random"` (the
+     remaining 35 are the refused cells, which never built one), so the Jacobi-sum construction was never invoked. `plane_trigonal` (genus-4
+     trigonal) and `fpext` (extension fields) are not referenced from `quartic.rs`, `lines.rs` or `pipeline.rs`; these studies run genus-3 quartic
+     models over prime fields.
+   - **The comparisons that carry the results are structurally insulated from a shared engine defect**: E0 is an equality on one engine, and every
+     verdict here is a ratio between two arms on the *same* instance, so a defect common to both arms cancels. The A/A replay was bit-identical and
+     the independent fact-check reproduced every published figure from the raw JSONs.
+   - **What is not insulated** is any absolute statement about the curves themselves — "this was measured on a random smooth plane quartic over
+     `F_p`" is a claim about the family, resting on engine code whose tests were not running. No such absolute claim is load-bearing here, and it is
+     flagged so a reader does not supply one.
+   - The ">= 26" failures are **not fully enumerated**, so the absence of an unnamed failure on this path is **not** established. `[pcc:unverified]`
+
 ## Raw data
 
 `out/measured/*.json` (per (P, seed, arm, pass)); `out/measured/runs.tsv` (exit codes and wall per cell); `out/measured/host.log`. Summaries
