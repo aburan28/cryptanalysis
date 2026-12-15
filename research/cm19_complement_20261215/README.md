@@ -932,3 +932,9 @@ Remove zero results, additions with zero and unused computations. A repeated non
 In CH order the exact split costs are 49,870, 49,980, 94,720, 94,500, 94,720, 94,500 and 78,970. Four fixed programs improve. Adding 743,427 gives the corresponding totals with the fixed conversions. The [optimal witnesses](cm/tests.stdout) were evaluated at every point pair. The minimum is specific to the stated primitive set and distribution. It excludes optimization of the conversions and says nothing about scalar recovery complexity. [pcc:unverified]
 
 Build the CK–CM report from reports with two passes of pdflatex on run-20261215T2139Z/weights.tex. Its tables use CK, CL and CM. The [integrated target](combined-cm/tests.stdout) and [isolated lint](lint-cm/command) share a source revision.
+
+## CN. A negative sparsity result for descent
+
+Return to H=E(F₇¹¹), D=ker T and ρ=2U. All extensions of this action from D to H differ by jT, since T induces an isomorphism H/D→E(F₇) of order eleven and H has a unique order-eleven subgroup. On H, (π−1)(ρ+jT)=2T, so every lift is rational exactly on D. Also π(ρ+jT)=ρ+(j+2)T on H. Rotating the eleven coefficients of an expression thus cycles through all lifts, preserving absolute weight. [pcc:unverified]
+
+The [two-half search](cn/tests.stdout) at 9cb18d165 found 227,129 distinct residues reachable with at most six signed conjugates and no two summing to any lift. Residues are exact by BV. Breadth-first insertion gives every such residue since adding a signed conjugate depends only on the residue. Any expression of weight at most twelve splits into two such sums. Hence the minimum is at least thirteen, even allowing repetitions. This is a bound on the number of terms after expansion, not on shared additions. [pcc:unverified]

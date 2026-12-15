@@ -405,3 +405,7 @@ Use the fixed point addition and negation primitives and uniform aggregate over 
 ## CN. Sparse Frobenius expressions for the degree-eleven projection
 
 Return to H and the stable domain D. Search signed linear combinations of π⁰ through π¹⁰ with minimum total absolute coefficient weight. Compare the exact 2U action on H with every lift 2U+jT, j modulo eleven, agreeing on D. Use reduction in the order modulo π¹¹−1 and meet two signed sums of weight at most six each. Record lower bounds if weight twelve does not suffice. Verify every solution by exact divisibility, and interpret the search limit in terms of sums of conjugates only. Check that all successful lifts give the same rationality test on H. No cost or solver inference from sparsity. Same limits as AC. [pcc:unverified]
+
+## CO. Exact sparsity by cyclic coefficients
+
+Use 2U−11T with ascending coefficients (1,5,5,3,1,−1,−3,−5,−7,−9,−11) as a seed in the cyclic order. Vary all eleven integral carries against the relation 7+3π+π²=0 with cyclic subscripts. Bound the absolute maximum carry by (weight+11)/3. Search budgets up from twelve through at most 30 using partial absolute sums. Enumerate the full minimum layer and check it by order divisibility and transport to the ten other lifts. Count minimizers, support sizes and maximum coefficients. Preserve the lower bound if no solution occurs. Same limits as AC. [pcc:unverified]
