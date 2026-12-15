@@ -90,3 +90,7 @@ Collision.lean expands both words in the original coordinates, proves the scaled
 ## U and V first collisions
 
 Boundary.lean verifies the adjugate step, the complementary letter law and its generalization to an arbitrary list. It checks all four final products, handles coordinate subtraction and derives equality of the two boundary words in every ring satisfying the displayed modulus. The argument that no earlier collision exists and the necessity of the prefix rule remain external. [pcc:unverified]
+
+## W joint action
+
+Boundary.lean proves both length-five differences and propagates their factors through an arbitrary prefix, its mirrored complement and two last letters. Classifying all possible middle blocks uses S. The precision bound and the valuation comparison use the written argument. [pcc:unverified]

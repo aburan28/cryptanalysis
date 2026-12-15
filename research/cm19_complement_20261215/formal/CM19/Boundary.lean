@@ -97,4 +97,32 @@ theorem boundaryEquality (es:List Bool) (a b:Bool) (p:R × R)
 #print axioms stepDiff
 #print axioms mirrorDiff
 #print axioms boundaryEquality
+
+def five (alt e : Bool) (p:R × R) :=
+  let f := if alt then !e else e
+  forward [e,f,e,f,e] p
+
+theorem fiveDiff (alt : Bool) (p:R × R) :
+    pairDiff (five alt false p) (five alt true p) =
+      pairScale (if alt then -11 else 121) (pairDiff (letter false p) (letter true p)) := by
+  cases alt <;> simp [five,forward,letter,pairDiff,pairScale] <;> grind
+
+theorem mirrorScale (es : List Bool) (x:R) (p:R × R) :
+    mirror es (pairScale x p) = pairScale x (mirror es p) := by
+  induction es generalizing p with
+  | nil => rfl
+  | cons e es ih => rw [mirror,ih,letterScale,mirror]
+
+theorem jointDifference (es : List Bool) (a b alt : Bool) (p:R × R) :
+    let wrap := fun v => letter b (letter a (mirror es v))
+    let v := forward es p
+    pairDiff (wrap (five alt false v)) (wrap (five alt true v)) =
+      pairScale (if alt then -11 else 121)
+        (pairDiff (wrap (letter false v)) (wrap (letter true v))) := by
+  dsimp
+  simp only [stepDiff,mirrorDiff,fiveDiff,mirrorScale,letterScale]
+
+#print axioms fiveDiff
+#print axioms mirrorScale
+#print axioms jointDifference
 end CM19

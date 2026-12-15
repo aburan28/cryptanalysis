@@ -13,7 +13,7 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Core Lean | 71 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Core Lean | 74 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -261,3 +261,16 @@ To see sufficiency, write P for the prefix matrix and P* for that of p*. The two
 For necessity take an arbitrary suffix matrix S of length m with S C P zero modulo 3ᵐ. The image of C P contains a primitive vector because C modulo three has kernel the diagonal and P modulo three has image an axis, or P is the identity for k=0. A primitive vector belongs to only one graph line Z=sQ at this precision, since its second coordinate must be a unit. The kernel of S therefore coincides with the kernel of H P* for either choice of each final bit. By R this forces its first k letters to be p*. There are 2ᵏ choices of p and four of h. Each collision class has exactly two words and there are 2ᵐ such pairs. For m=1 the last bit alone distinguishes the two actions, again giving two pairs. [pcc:unverified]
 
 The [pair control](boundary-v/tests.stdout) grouped equal matrix actions before generating predicted labels. Every observed pair agreed with the rule at each of ten precisions. At the new precision m=10, all 524,288 histories of length 19 gave 523,264 distinct matrices, with 1,024 doubletons and no larger class. Flipping the same interior suffix bit on both sides broke the collision for each of 8,192 tested positions. Every pair separated at the next precision. The [formal construction](formal/CM19/Boundary.lean) proves the equality for any prefix and any two final bits in every commutative ring annihilated by the indicated power of three. The necessity argument and classification of image lines remain written mathematics. [pcc:unverified]
+
+## Combining rational and torsion tests
+
+For histories of a given length, adding the entire rational action extends the separation threshold by exactly four steps. The first collision moves from two to six for m=1 and from 2m−1 to 2m+3 for m≥2. Here m denotes the precision on E[3ᵐ]². This is a statement about distinguishing maps. It gives no scalar recovery algorithm. [pcc:unverified]
+
+Indeed, two histories that agree on the torsion have a common prefix of length k=max(0,m−2) and a common suffix of length m whenever their length allows a collision, by U. On the rational group the common factors are invertible, so the middle blocks must agree modulo eleven. The [rational enumeration](closure-s/tests.stdout) is injective through length four and gives 30 distinct actions at length five. Direct multiplication gives two disjoint relations, accounting for the entire deficit of two. In the normalized coordinates with C=A₀−A₁, the differences in chronological order are [pcc:unverified]
+
+    00000 − 11111   →   121 C
+    01010 − 10101   →   −11 C
+
+Both factors are units modulo three. Therefore replacing the middle bit in V by either block pair preserves the exact ternary condition in both directions. This proves minimality and gives precisely 2^(m+1) pairs, including four at m=1. The common factors and C are invertible modulo eleven, so the two families have exact eleven-adic valuations two and one respectively. At modulus 121 only the constant blocks still collide. [pcc:unverified]
+
+The [joint check](joint-w/tests.stdout) used reverse matrix products modulo 11·3ᵐ and separate forward evaluations modulo eleven and 3ᵐ. All predicted sets matched for m=1 through 8. At m=8, 524,288 histories gave 523,776 actions. All 512 pairs separated at the next ternary precision, and 256 separated modulo 121. The latter is a geometric matrix control, since E(F7) itself has only eleven points. [pcc:unverified]
