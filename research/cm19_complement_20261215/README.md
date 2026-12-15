@@ -11,7 +11,7 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Core Lean | Six coordinate identities and seven conditional group results | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Core Lean | Six coordinate identities, seven conditional group results and six certificate lemmas | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -39,7 +39,7 @@ The [original invocation](qualification/cli.argv) used a separately hashed read-
 
 Builds [A](build-a/) and [B](build-b/) lacked tracked native dependencies. [C](build-c/) compiled and remained unexecuted. [D](strict-d/) failed strict lint and [E](test-e/) lacked a newly merged fixture. Rust 1.100.1 Clippy with warnings denied exited 101 on [base](stable-base/) and [feature](stable-head/). All 41 diagnostics match from the first error through EOF. Later targets remain unqualified. The comparison script checks this failure without suppressing warnings.
 
-1. Test descent of principal-divisor certificates by conjugation against every raw witness. Preserve inconsistent systems.
+1. Completed the certificate comparison below. Measure the work of reconstruction against an exhaustive check with shared fibres.
 2. Instantiate the formal hypotheses for the proper Jacobian maps. Keep the rational table separate from geometric torsion.
 3. Evaluate complete same-target costs only with a controlled baseline and full construction charges. The original prime-field scalar problem remains open.
 

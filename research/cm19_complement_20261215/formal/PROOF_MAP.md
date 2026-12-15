@@ -32,3 +32,7 @@ The native [audit](../lean-evidence/audit.log) includes eleven explicit declarat
 ## Affine chart extension
 
 CM19.poleUnits gives explicit multiplicative inverses of N, R (called V in Lean) and G when F vanishes. CM19.affineImage evaluates the exact target cubic for any point of the affine source and inverse t of F. Both live in the same characteristic-seven ring class as the first four identities. Neither result asserts the existence of a local parameter, a proper extension of the map or the group-scheme bridge. The first receipt above concerns the earlier module in d43ec6f3. See the [expanded audit](../lean-evidence-2/audit.log) and [expanded registration check](../lean-evidence-2/core.log). [pcc:unverified]
+
+## H certificate reduction
+
+The same characteristic-seven ring interface handles the conjugation of two base digits, the seventh-power twist, its squared multiplier, the norm scaling and the vanishing fixed component. The general module argument derives the sign of the solution from injectivity, equivariance and the sign of the data. Rank and equivariance for the particular fibre matrices still require the written argument and the finite controls. No field construction or geometric torsion instance is imported.
