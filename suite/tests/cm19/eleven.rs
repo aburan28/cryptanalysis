@@ -4325,9 +4325,28 @@ pub(super) fn matched_chains(k: i64, steps: &[RingMatrix], m: RingMatrix) {
 }
 
 pub(super) fn polar_trace_pair(blocks: &[(Vec<RingMatrix>, RingMatrix); 3]) {
+    run_trace_panel(4, |f, [w, q], arm| {
+        if arm == 3 {
+            let a = trace_multiple(f, q, 1);
+            let b = trace_multiple(f, w, 1);
+            [a, f.add(a, b)]
+        } else {
+            let algorithm = [0, 1, 4][arm];
+            let first = chain_result(f, [w, q], 2, &blocks[0].0, blocks[0].1, algorithm);
+            let mid = if arm == 0 {
+                blocks[1].0.iter().fold(first, |v, &m| ring_action(f, v, m))
+            } else {
+                ring_action(f, first, blocks[1].1)
+            };
+            chain_result(f, mid, 5, &blocks[2].0, blocks[2].1, algorithm)
+        }
+    });
+}
+
+fn run_trace_panel(arms: usize, evaluate: impl Fn(Field, [Point; 2], usize) -> [Point; 2]) {
     for offset in [0usize, 11] {
         let mut common = None;
-        for arm in 0..4 {
+        for arm in 0..arms {
             let mut fixture = None;
             let total = arithmetic_cost(2, true, || {
                 let f = Field { a: 1, b: 1 };
@@ -4348,21 +4367,7 @@ pub(super) fn polar_trace_pair(blocks: &[(Vec<RingMatrix>, RingMatrix); 3]) {
                 assert_eq!(*common.get_or_insert(stats), stats);
                 let mut outputs = std::collections::BTreeSet::new();
                 for ([w, q], i, j) in pairs {
-                    let result = if arm == 3 {
-                        let a = trace_multiple(f, q, 1);
-                        let b = trace_multiple(f, w, 1);
-                        [a, f.add(a, b)]
-                    } else {
-                        let algorithm = [0, 1, 4][arm];
-                        let first =
-                            chain_result(f, [w, q], 2, &blocks[0].0, blocks[0].1, algorithm);
-                        let mid = if arm == 0 {
-                            blocks[1].0.iter().fold(first, |v, &m| ring_action(f, v, m))
-                        } else {
-                            ring_action(f, first, blocks[1].1)
-                        };
-                        chain_result(f, mid, 5, &blocks[2].0, blocks[2].1, algorithm)
-                    };
+                    let result = evaluate(f, [w, q], arm);
                     assert!(outputs.insert(result));
                     assert_eq!(result, [table[11 * j], table[11 * ((i + j) % 11)]]);
                     assert_eq!(f.add(result[1], negate_point(result[0])), table[11 * i]);
@@ -4380,4 +4385,29 @@ pub(super) fn polar_trace_pair(blocks: &[(Vec<RingMatrix>, RingMatrix); 3]) {
             );
         }
     }
+}
+
+pub(super) fn minimum_pair_cost(
+    blocks: &[(Vec<RingMatrix>, RingMatrix)],
+    bridge: RingMatrix,
+    residual: [RingMatrix; 2],
+    full: [RingMatrix; 2],
+) {
+    run_trace_panel(7, |f, [w, q], arm| match arm {
+        0 | 1 => {
+            let head = chain_result(f, [w, q], 5, &blocks[0].0, blocks[0].1, arm);
+            let mid = ring_action(f, head, bridge);
+            chain_result(f, mid, 2, &blocks[1].0, blocks[1].1, arm)
+        }
+        2 | 3 => ring_action(f, [w, q], full[arm - 2]),
+        _ => {
+            let a = trace_multiple(f, w, 1);
+            let b = trace_multiple(f, q, 1);
+            if arm < 6 {
+                ring_action(f, [a, b], residual[arm - 4])
+            } else {
+                [b, f.add(a, b)]
+            }
+        }
+    });
 }

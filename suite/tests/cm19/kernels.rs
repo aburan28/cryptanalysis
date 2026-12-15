@@ -5271,3 +5271,25 @@ fn cm19_independent_trace_matrices() {
         serde_json::json!({"checked":count,"direct":direct,"score":score,"outer_multiplier":outer.to_string(),"direct_multipliers":one,"common_ratio_numerator":(&outer/&t).to_string()})
     );
 }
+
+#[test]
+fn cm19_minimum_pair_cost() {
+    let mut all = transitions_at(3);
+    let n = all.len();
+    all.extend(transitions_at(11));
+    let paths: &[(i64, &[usize])] = &[
+        (5, &[29, 8, 33, 23, 6, 37, 29, 10, 23, 9, 18, 0, 167]),
+        (2, &[34, 30, 1, 17, 6, 25, 10, 34, 20, 3, 34, 167]),
+    ];
+    let mut blocks = Vec::new();
+    for &(k, path) in paths {
+        replay_polar(&all, path, n, k);
+        let steps: Vec<_> = path.iter().map(|&j| all[j].entries).collect();
+        let m = steps.iter().fold(ONE, |m, &v| compose_order(v, m));
+        assert_eq!(residue_matrix(m), [2, 0, 2, 22 * k % 121]);
+        blocks.push((steps, m));
+    }
+    let trace = frobenius_value([1; 11]);
+    let full = TRACE_MINIMA.map(|m| m.map(|v| mul(trace, v)));
+    super::eleven::minimum_pair_cost(&blocks, SHORT_BRIDGE, TRACE_MINIMA, full);
+}
