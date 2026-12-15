@@ -453,3 +453,16 @@ Consequently every length n=11i+5j with i≥17 and j≥20 gives the whole joint 
 The [AN check](an/tests.stdout) found the first full joint slice at length 32. At lengths 28, 29, 30 and 31 the numbers missing were respectively 1,353, 22, 2 and 1. The final missing pair at depth 31 was (5I,15I), in the order eleven then 23. Each slice uses the prescribed determinant in each component. Coordinate permutations supplied both letter matrices. The recurrence compared growing every current action by a letter on the left with growing it on the right. For every depth, the two computed sets agreed entry for entry. [pcc:unverified]
 
 The recurrence is exhaustive by induction on word length. At length 31 the two images under the next letter each miss one element. These elements differ because the two letters differ and the missing pair is invertible. Their union is therefore full. Later slices stay full by one-letter bijectivity. The joint determinant has period 55. All slices have occurred full by depth 86, using lengths 32 through 86. This is sharp for cumulative coverage since the missing pair at 31 cannot occur at any other nonnegative length below 86. [pcc:unverified]
+
+## Independent check of the final missing scalar
+
+On the product of the two small components the normalized ring is Z/253 by the Chinese remainder theorem. The scalar (5,15) corresponds to 38. For each target M at depth 31, the [AO check](ao/tests.stdout) enumerated all prefix matrices P of length 15 and suffix matrices S of length 16. Every word splits uniquely, and SP=M if and only if P=S⁻¹M. The inverse exists since three is a unit. Sorted prefix ranges keep all multiplicities. The same comparison at depth 32 used two halves of length 16. [pcc:unverified]
+
+| Scalar modulo 253 | Length-31 words |
+|---:|---:|
+| 38 | 0 |
+| 61 | 186 |
+| 192 | 124 |
+| 215 | 248 |
+
+Both one-letter continuations of the missing scalar matrix had 68 representations at length 32. The test checked a witness for each nonempty target on both basis columns of both original coordinate groups. The determinant of the missing pair reappears at 86. The check isolates the last obstruction. The complete frontier in AN supplies uniqueness. This is an action on R and the order-23 subgroup only. It neither classifies the 710491 component at length 32 nor supplies a solver improvement. [pcc:unverified]

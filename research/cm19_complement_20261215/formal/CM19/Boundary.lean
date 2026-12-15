@@ -236,4 +236,31 @@ theorem firstLineCriterion (p q:R) (hp:23*p=0) (hq:23*q=0) :
 
 #print axioms firstLineDifference
 #print axioms firstLineCriterion
+
+-- The determinant slices may be different types at successive lengths.
+theorem fillLastGap {A B : Type} (f g : A → B) (miss:A) (seen:A → Prop)
+    (others:∀ a, a ≠ miss → seen a)
+    (ontoF:∀ y, ∃ a, f a=y) (ontoG:∀ y, ∃ a, g a=y)
+    (different:f miss ≠ g miss) (y:B) :
+    ∃ a, seen a ∧ (f a=y ∨ g a=y) := by
+  obtain ⟨u,hu⟩ := ontoF y
+  obtain ⟨v,hv⟩ := ontoG y
+  by_cases h:u=miss
+  · have ne : v ≠ miss := by
+      intro hv'
+      apply different
+      rw [h] at hu
+      rw [hv'] at hv
+      exact hu.trans hv.symm
+    exact ⟨v,others v ne,Or.inr hv⟩
+  · exact ⟨u,others u h,Or.inl hu⟩
+
+theorem cumulativeWindow (n:Nat) (lo:32 ≤ n) (hi:n ≤ 86) (j:Nat)
+    (small:j < 32) (same:j%55=n%55) : n=j+55 := by omega
+
+theorem lastReturn (n:Nat) (small:n < 86) (same:n%55=31) : n=31 := by omega
+
+#print axioms fillLastGap
+#print axioms cumulativeWindow
+#print axioms lastReturn
 end CM19

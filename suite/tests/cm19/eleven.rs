@@ -1197,9 +1197,10 @@ fn cm19_coordinate_collisions() {
     for depth in 1..=13 {
         let mut next = Vec::new();
         for pair in front {
-            for bit in 0..2 {
+            for (rational, small) in steps[0].iter().zip(&steps[1]) {
+                let step = [rational, small];
                 let images: [Vec<usize>; 2] =
-                    std::array::from_fn(|k| pair[k].iter().map(|&x| steps[k][bit][x]).collect());
+                    std::array::from_fn(|k| pair[k].iter().map(|&x| step[k][x]).collect());
                 next.push(images);
             }
         }

@@ -134,3 +134,7 @@ Collision.lean proves degreeElevenAgreement in a commutative ring under explicit
 ## AK through AM
 
 Boundary.lean verifies the exact integer difference for chronological words 87 and 258 and its criterion on inputs killed by 23. The Smith and lattice formulas, order verification, count of matrices at fixed determinant and block argument remain external. [pcc:unverified]
+
+## AN and AO
+
+Boundary.lean proves fillLastGap for two surjections whose images of the last missing input differ. The two window lemmas check the residue arithmetic for lengths 32 through 86. Instantiating the permutations, the determinant periods and the exact frontier uses the written argument and finite enumeration. [pcc:unverified]
