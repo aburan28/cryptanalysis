@@ -302,3 +302,10 @@ fn cm19_paired_counts() {
 mod poly_d;
 #[path = "cm19/symbolic.rs"]
 mod symbolic;
+
+#[path = "../src/cryptanalysis/cm19/divisor_a.rs"]
+mod divisor_a;
+#[path = "../src/cryptanalysis/cm19/elliptic_a.rs"]
+mod elliptic_a;
+#[path = "cm19/mixed.rs"]
+mod mixed;
