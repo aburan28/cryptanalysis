@@ -1141,12 +1141,12 @@ def check_core_lean_projects(paths: set[str]) -> dict[str, str]:
 # its own workflow and left this gate red on main until it was admitted here.
 RECEIPT_BOUND_SOURCES = {
     "research/multipair_cover_20261215/MultiPair.lean": {
-        "sha256": "97dd70034c0fd6e2522a46b68e7a4f400e877c2eb5cd51ba14d5576a3c85b043",
+        "sha256": "d9c78f8a4c19a2db3fdb0629a2c2db49de067805740870fc179cc93454815713",
         "checker": "research/multipair_cover_20261215/verify_lean.py",
         "checker_sha256": "4a4f6ab72fa03755bbdc285bfd9cee83c0615e1dc09d97568a6b5dcca297bef9",
         "namespace": "MultiPair",
         "theorems": frozenset({"mem_grid", "distinct", "packed", "sumRows", "count",
-                               "unique", "lower", "valid", "dispersed", "upper"}),
+                               "unique", "lower", "valid", "dispersed", "upper", "expanded", "attained"}),
     },
     # Pinned Mathlib project: check every identity, and compile its exact Lake
     # configuration through the same native checker. No frozen corpus pin changes.

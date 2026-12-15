@@ -183,6 +183,76 @@ theorem upper (B h : Nat) :
     simp only [emit, show 2*b-c+(c-b)=b by omega, show 2*b-c+2*(c-b)=c by omega, ite_eq_right e]
     exact ⟨rfl,rfl⟩
 
+-- Even without residue separation, the number of explicitly listed
+-- pair entries has the singleton floor. The same pair may occur many times.
+structure Batch where
+  slots : Slots
+  entries : List (Nat × Nat)
+
+def listed (g : Batch) : Guard := ⟨g.slots, fun a b => (a,b) ∈ g.entries⟩
+
+def paid (B : Nat) (gs : List Batch) : Prop :=
+  ∀ i j k : Nat, i < j → j < k → k < B → ∃ g ∈ gs, hit (listed g) i (j-1) (k-2)
+
+theorem expanded (B : Nat) (big : 3 ≤ B) (gs : List Batch) (hc : paid B gs) :
+    cost (B-2) ≤ (gs.flatMap Batch.entries).length := by
+  let expand := fun g : Batch => g.entries.map (fun p => tile 1 g.slots p.1 p.2)
+  have cov : covers B 1 (gs.flatMap expand) := by
+    constructor
+    · intro guard guardmem
+      obtain ⟨g,_,hg⟩ := List.mem_flatMap.mp guardmem
+      obtain ⟨p,_,rfl⟩ := List.mem_map.mp hg
+      apply valid
+    intro i j k ij jk kb
+    obtain ⟨g,hg,yes⟩ := hc i j k ij jk kb
+    let p := pair g.slots i (j-1) (k-2)
+    have mem : p ∈ g.entries := by simpa [hit,listed,p] using yes
+    refine ⟨_,List.mem_flatMap.mpr ⟨g,hg,List.mem_map_of_mem mem⟩,?_⟩
+    simp [hit,tile,p]
+  have h := lower B 1 big (by decide) _ cov
+  rw [Nat.div_one, show B-3+1=B-2 by omega] at h
+  have le : (gs.flatMap expand).length = (gs.flatMap Batch.entries).length := by
+    clear h cov hc
+    induction gs with
+    | nil => rfl
+    | cons g gs ih =>
+      simp only [List.flatMap_cons, List.length_append, ih]
+      simp [expand]
+  exact le ▸ h
+
+theorem attained (B : Nat) :
+    ∃ gs, paid B gs ∧ (gs.flatMap Batch.entries).length = cost (B-2) := by
+  let n := B-2
+  let batch := fun p : Nat × Nat =>
+    if 2*(p.1+p.2) < n then Batch.mk .xy [(p.1,p.1+p.2)]
+    else Batch.mk .yz [(p.1+p.2,p.1+2*p.2)]
+  refine ⟨(pack n).map batch, ?_, ?_⟩
+  · intro i j k hij hjk hk
+    let b := j-1
+    let c := k-2
+    by_cases e : 2*b < n
+    · have mem : (i,b-i) ∈ pack n := (packed _ _).mpr (by dsimp; omega)
+      refine ⟨_,List.mem_map_of_mem mem,?_⟩
+      simp only [batch, show i+(b-i)=b by omega, ite_eq_left e]
+      exact List.mem_singleton.mpr rfl
+    · have mem : (2*b-c,c-b) ∈ pack n := (packed _ _).mpr (by dsimp; omega)
+      refine ⟨_,List.mem_map_of_mem mem,?_⟩
+      simp only [batch, show 2*b-c+(c-b)=b by omega,
+        show 2*b-c+2*(c-b)=c by omega, ite_eq_right e]
+      exact List.mem_singleton.mpr rfl
+  · suffices eq : ∀ xs : List (Nat × Nat),
+        ((xs.map batch).flatMap Batch.entries).length = xs.length by
+      rw [eq,count]
+    intro xs
+    induction xs with
+    | nil => rfl
+    | cons p ps ih =>
+      simp only [List.map_cons, List.flatMap_cons, List.length_append, ih, List.length_cons]
+      unfold batch
+      split <;> simp [Nat.add_comm]
+
+#print axioms attained
+#print axioms expanded
 #print axioms mem_grid
 #print axioms distinct
 #print axioms packed
