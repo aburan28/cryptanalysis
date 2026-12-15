@@ -1,5 +1,7 @@
 name: CLI release
 
+# artifacts-scope: job
+# make install builds source and binaries; it reads no moved research evidence
 on:
   pull_request:
     branches: [main]

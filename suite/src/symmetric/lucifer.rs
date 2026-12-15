@@ -86,16 +86,16 @@
 // ── Constants ────────────────────────────────────────────────────────
 
 /// Two 4-bit S-boxes (Sorkin 1984 §3).
-const S0: [u8; 16] = [12, 15, 7, 10, 14, 13, 11, 0, 2, 6, 3, 1, 9, 4, 5, 8];
-const S1: [u8; 16] = [7, 2, 14, 9, 3, 11, 0, 4, 12, 13, 1, 10, 6, 15, 8, 5];
+pub(crate) const S0: [u8; 16] = [12, 15, 7, 10, 14, 13, 11, 0, 2, 6, 3, 1, 9, 4, 5, 8];
+pub(crate) const S1: [u8; 16] = [7, 2, 14, 9, 3, 11, 0, 4, 12, 13, 1, 10, 6, 15, 8, 5];
 
 /// Diffusion pattern: `o[bit]` is the byte offset (mod 8) the
 /// transformed bit `bit` is XORed into.
-const O: [usize; 8] = [7, 6, 2, 1, 5, 0, 3, 4];
+pub(crate) const O: [usize; 8] = [7, 6, 2, 1, 5, 0, 3, 4];
 
 /// Inverse fixed permutation `pr[bit]`: selects which bit of the
 /// S-box output `tr[]` and which key bit to use.
-const PR: [usize; 8] = [2, 5, 4, 0, 3, 1, 7, 6];
+pub(crate) const PR: [usize; 8] = [2, 5, 4, 0, 3, 1, 7, 6];
 
 // ── Bit-array helpers ────────────────────────────────────────────────
 //

@@ -26,15 +26,27 @@ be read as quoting it.
 | WP | Scope (from the citations) | State |
 |----|----------------------------|-------|
 | WP0 | `sym_ir` structural IR + checked primitive descriptions | Implemented — 22 checked primitive descriptions (`sym_ir/mod.rs`, `sym_ir/primitives/`) |
-| WP1–WP5 | Technique library: common `Technique` trait, `TechniqueResult`, applicability rules, registered techniques | Implemented — 19 `TechniqueId` variants (`sym_techniques/mod.rs:41-77`), 15 registered in `wp_techniques()` (`sym_techniques/panel.rs:1444-1462`); per-technique modules under `sym_techniques/` (trails, integral, arx, hash sub-libraries) |
+| WP1–WP5 | Technique library: common `Technique` trait, `TechniqueResult`, applicability rules, registered techniques | Implemented — 19 `TechniqueId` variants (`sym_techniques/mod.rs`), 16 registered in `wp_techniques()` (`sym_techniques/panel.rs`); per-technique modules under `sym_techniques/` (trails, integral, arx, hash sub-libraries; algebraic/XSL added 2026-12-08) |
+| WP1–WP5 | Technique library: common `Technique` trait, `TechniqueResult`, applicability rules, registered techniques | Implemented — 21 `TechniqueId` variants (`sym_techniques/mod.rs`), 18 registered in `wp_techniques()` (`sym_techniques/panel.rs`); per-technique modules under `sym_techniques/` (trails, integral, arx, slide, algebraic, truncated, hash sub-libraries) |
 
 ## Known remaining gaps (recorded so this pointer is not read as "complete")
 
 Recorded in `docs/DEFERRED.md` D-9 and in the feature-expansion backlog:
 
-- Technique panel gaps: slide, distance, algebraic/linearisation (XSL),
-  cube/interpolation, conditional-differential, rotation-symmetric, bounce,
-  invariant-subspace, generic truncated-differential.
+- Technique panel gaps: distance,
+  cube/interpolation, conditional-differential, rotation-symmetric, bounce.
+  (Landed 2026-12-08/09: algebraic/linearisation (XSL) —
+  `sym_techniques/algebraic.rs`, `TechniqueId::AlgebraicXsl` (#2535); slide —
+  `sym_techniques/slide.rs`, `TechniqueId::Slide` (#2518); truncated-
+  differential — `sym_techniques/truncated.rs`,
+  `TechniqueId::TruncatedDifferential`; invariant-subspace —
+  `sym_techniques/invariant_subspace.rs`, `TechniqueId::InvariantSubspace`.
+  Per-gap design analysis for the remaining five: DEFERRED D-9.)
+- Cipher registry coverage: **complete** — every cipher module in
+  `suite/src/symmetric/` is a registered `sym_ir` Primitive (PRs #2502–#2531,
+  merged 2026-12-08/09; the 5 non-cipher modules — `aes_cbc`, `cmac`, `pmac`,
+  `visualize`, `mod` — are modes/MACs/utilities, outside the registry's
+  block-cipher scope).
 - Cipher registry coverage: `cipher_registry.rs` registers ~35 of the 47
   implemented ciphers in `suite/src/symmetric/`.
 - The AES-specific deferred attacks (MILP/SAT trail search, Demirci-Selçuk

@@ -285,21 +285,24 @@ and every place orbit `{σ^i P}` folds to **one** column: a place `σ^i P`
 used with coefficient `c` contributes `c·λ^i (mod N)` to the
 representative's column. This shrinks the unknown count by the orbit size
 — up to `×2` (hyperelliptic, `λ = −1`), `×3` (Picard `y³ = f₄`) or `×4`
-(`y⁴ = f₃`) — so proportionally fewer relations are needed. `λ` is read
+(`y⁴ = f₃`). The default still collects the unfolded-factor-base relation
+target. With `--fold-relations`, an applicable line-relation fold instead
+targets twice the representative-column count plus `--extra`; the factor two
+covers the rank deficit of the historical one-round controls. `λ` is read
 off `σ(D₁) = [λ]D₁` over the roots of unity; if none matches (`σ` not
 `F_q`-rational, or not acting as a scalar), folding is declined. The log
 is still verified by a scalar multiplication, so an invalid fold cannot
 pass ([`fold.rs`](../../src/highgenus/fold.rs)).
 
 Folding is enabled automatically only for the **line-relation**
-(plane-quartic) regime, where relation collection binds the wall and
-reducing the unknown count is a measured end-to-end speed-up. For
-**walk** relations (hyperelliptic) the cost is the irreducible
-dense-core tangle at a roughly fixed fraction of the factor base, which
-the `±1` relabelling does not shrink, so the automatic fold is off there.
-`--no-fold` turns it off everywhere. The `fold` report section records
-whether it applied, the automorphism order, the column reduction and the
-orbit-size histogram.
+(plane-quartic) regime. For **walk** relations (hyperelliptic) the cost is
+the irreducible dense-core tangle at a roughly fixed fraction of the factor
+base, which the `±1` relabelling does not shrink, so the automatic fold is
+off there. `--no-fold` turns it off everywhere. The LA input-column count
+versus the factor-base size records whether the fold applied. Fresh-seed
+Picard measurements of `--fold-relations` are in
+`evidence/fold-genus3-scaling-20261209/fold-relations/`; they are toy-regime
+results, not an asymptotic proof. `[pcc:unverified]`
 
 ## Factor-base bound
 
