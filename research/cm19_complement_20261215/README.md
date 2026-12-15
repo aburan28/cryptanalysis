@@ -1,6 +1,6 @@
 # A complementary cubic and its geometric kernel
 
-[Rational outputs](reports/run-20261215T2011Z/readouts.pdf) · [Isolated shears](reports/run-20261215T1958Z/isolated.pdf) · [Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
+[Minimum kernels](reports/run-20261215T2020Z/kernels.pdf) · [Rational outputs](reports/run-20261215T2011Z/readouts.pdf) · [Isolated shears](reports/run-20261215T1958Z/isolated.pdf) · [Small components](reports/run-20261215T1943Z/small-components.pdf) · [Chain order](reports/run-20261215T1933Z/chain-order.pdf) · [Product degree](reports/run-20261215T1926Z/product-degree.pdf) · [Admission costs](reports/run-20261215T1917Z/admission.pdf) · [Intermediate domains](reports/run-20261215T0720Z/domains.pdf) · [Prime-field retractions](reports/run-20261215T0717Z/descent.pdf) · [Joint checks](reports/run-20261215T0717Z/joint-action.pdf)
 
 [First collisions](reports/run-20261215T0700Z/detection.pdf) · [Geometric histories](reports/run-20261215T0700Z/paths.pdf) · [Rational image](reports/run-20261215T0700Z/rational.pdf) · [Quartic trace](reports/run-20261215T0700Z/trace-map.pdf)
 
@@ -15,8 +15,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. All 45 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-az/tests.stdout) |
-| Core Lean | 121 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. All 49 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-bd/tests.stdout) |
+| Core Lean | 124 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -618,3 +618,5 @@ At minimum degree det N is the unique element α of norm m=m(kr) in the required
 By the adjugate identity the residual kernel lies in E[α]². Modulo α the matrix has rank one, since rank zero would imply α² divides its determinant. Hence the possible kernels are lines. To obtain them all, start from the BB matrix before adding the outputs and remove the factor δᵛ from its second column. Modulo α the second column vanishes. Right multiplication by upper then lower shears with parameters x,y divisible by δ preserves the prescribed rational reduction and determinant. Modulo α the surviving row direction is (1+xy,x). Since δ is a unit there, x=0 gives one direction and x=1 gives all others. The [lower-first attempt](bd/tests.stderr) missed one direction. [pcc:unverified]
 
 Pullback along the surjective diag(U,T) keeps kernels distinct. Each pair of distinct kernels intersects exactly in the kernel of diag(U,T), of order B²h. For kr equal up to sign to 1,2,3,4,5 the resulting counts are 1,5,6,8,12 respectively. Each count occurred on twenty residue pairs. These are counts of distinct subgroups. Multiple isogenies can have the same kernel. The two kernels in BC arise from the two coordinate axes over the field of four elements. [pcc:unverified]
+
+Build the BA–BD report from reports with two passes of pdflatex on run-20261215T2020Z/kernels.tex. The kernel table follows BD2. The [integrated target](combined-bd/tests.stdout) and [isolated lint](lint-bd/command) use the same revision.
