@@ -13,8 +13,8 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Merged release | Four library, two CLI and eight earlier certificates passed. All 17 expanded certificates then passed. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-x/tests.stdout) |
-| Core Lean | 77 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Merged release | Four library, two CLI and eight earlier certificates passed. The final 19 certificates passed together. | [Merged run](merged-release/tests.stdout) · [Identical CLI bytes](merged-cli/output.sha256) · [Expanded suite](combined-z/tests.stdout) |
+| Core Lean | 80 explicit theorems including the mixed inverse, generic certificate, iterates and lifting | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -292,3 +292,17 @@ Use the two original letters and C′=((−2,−w),(−b,2)). Direct multiplicat
 All four determinants are −1. Reversing h and toggling both bits gives the inverse. Thus the only kernel is that of the scalar, even on the five-primary part where cancellation by w would be invalid. The case m=1 has only one final letter and is outside this statement. [pcc:unverified]
 
 The [integrated test](combined-x/tests.stdout) checked both components of the actual difference for 56 word pairs across m=2 through 4. Each pair agreed on 121 of 3,025 inputs in the plus summand and 81 of 2,025 in the minus summand. By direct sum this is 9,801 quartic agreements per pair. [pcc:unverified]
+
+## One final letter leaves an extra graph
+
+For m=1 the difference factors as [3c] times V, with rows (1,−w),(−b,2) for a final zero and (−2,−w),(−b,−1) for a final one. Each determinant is −3. Its adjugate forces the kernel of V into E[3]², where either two-row condition reduces to P=wQ. Hence agreement on the three-primary part is the inverse image of this graph under [3]. There are nine graph points and each has 81 preimages. On the eleven-primary part V is invertible and agreement is exactly E[|c|]². No other primes occur. All four word pairs passed the [coordinate and modulus-nine checks](combined-z/tests.stdout), including 27 scalar solutions per torsion basis component. [pcc:unverified]
+
+## When can an extension retract onto the prime field?
+
+**For this curve a group homomorphism from E(F7ᵉ) to E(F7) fixing all rational points exists exactly when 11 does not divide e.** If 11 divides e, every such homomorphism into the rational group is zero on the rational subgroup, even without a Frobenius-equivariance condition. This excludes any composition of homomorphisms defined on the entire extension group and ending in a group of exponent eleven as a faithful transfer of these rational inputs. It leaves open maps defined on smaller domains. [pcc:unverified]
+
+For positive e the sum of the first e Frobenius powers lands in the rational group and acts there as multiplication by e. If e is prime to eleven, multiplying the trace by its inverse scalar modulo eleven gives a retraction. Conversely the [explicit witness](combined-z/tests.stdout) over degree eleven satisfies [11]S=(1,3), which generates the rational group. This field embeds in every extension of degree divisible by eleven. Any homomorphism to a group killed by eleven sends [11]S to zero. The same obstruction applies to both coordinates of the elliptic product and, under the mixed isomorphism, to the Jacobian. [pcc:unverified]
+
+An independent derivation starts from any geometric R with [11]R=Q for a nonzero rational Q. Such a lift exists by surjectivity of multiplication. Put S=9(π−7)R. Then [11]S=−54Q=Q. The characteristic polynomial gives (π−1)(π−7)=−11π, so πS−S=−9Q. Iterating eleven times fixes S, as required. [pcc:unverified]
+
+The [Rust witness](../../suite/tests/cm19/eleven.rs) works modulo X¹¹−X−1. The polynomial divides X^(7¹¹)−X and has no linear factor, which proves irreducibility since eleven is prime. The order recurrence gave 1,977,296,453 points. The first successful abscissa was X+2. Multiplication by 16,341,293 produced S. Repeated addition and binary multiplication agreed throughout its order-121 subgroup. On that subgroup π acted by 23 and the unscaled trace by 11. Thus the trace is onto even in this example where no retraction exists. [pcc:unverified]

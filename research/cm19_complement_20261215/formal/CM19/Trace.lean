@@ -28,4 +28,35 @@ theorem quarticProjectors (x:R) (h : x^2+3*x+7=0) (fixed : x^4=1) :
 #print axioms traceFour
 #print axioms quarticExponent
 #print axioms quarticProjectors
+
+-- An obstruction that does not require the candidate map to commute with Frobenius.
+def repeatAdd {A : Type} (zero:A) (add:A → A → A) (p:A) : Nat → A
+  | 0 => zero
+  | n+1 => add (repeatAdd zero add p n) p
+
+theorem mapRepeat {A B:Type} (za:A) (zb:B) (aa:A → A → A) (ab:B → B → B)
+    (f:A → B) (hz:f za = zb) (ha:∀ p q, f (aa p q) = ab (f p) (f q))
+    (p:A) (n:Nat) :
+    f (repeatAdd za aa p n) = repeatAdd zb ab (f p) n := by
+  induction n with
+  | zero => exact hz
+  | succ n ih => rw [repeatAdd,ha,ih,repeatAdd]
+
+theorem divisionObstruction {A B:Type} (za:A) (zb:B) (aa:A → A → A) (ab:B → B → B)
+    (inc:B → A) (p:A) (q:B) (n:Nat) (nonzero:q ≠ zb)
+    (division:repeatAdd za aa p n = inc q)
+    (killed:∀ y, repeatAdd zb ab y n = zb)
+    (f:A → B) (hz:f za = zb) (ha:∀ u v, f (aa u v) = ab (f u) (f v)) :
+    f (inc q) ≠ q := by
+  rw [← division, mapRepeat za zb aa ab f hz ha, killed]
+  exact Ne.symm nonzero
+
+theorem scaledTraceIdentity (e k t x:R) (bezout:k*e = 1+11*t) (torsion:11*x=0) :
+    k*(e*x) = x := by
+  rw [← Semiring.mul_assoc,bezout]
+  grind
+
+#print axioms mapRepeat
+#print axioms divisionObstruction
+#print axioms scaledTraceIdentity
 end CM19

@@ -98,3 +98,7 @@ Boundary.lean proves both length-five differences and propagates their factors t
 ## X original coordinates
 
 Boundary.lean proves the complementary-pair identity, the four terminal factorizations and their explicit inverses using only wb=5. Applying the ring identities in the commutative Frobenius subring, iterating the pair identity and identifying the geometric kernel are written steps. [pcc:unverified]
+
+## Z retraction
+
+Trace.lean formalizes preservation of repeated addition and the obstruction from a nonzero divisible input for arbitrary zero-preserving additive maps. It also checks the scaled trace identity in a commutative ring. Irreducibility, point arithmetic, field inclusions and the Frobenius interpretation remain computational or written. [pcc:unverified]
