@@ -218,3 +218,13 @@ Every step on the 121 rational inputs has determinant three modulo eleven. Its m
 The [finite closure](closure-s/tests.stdout) reaches 1,320 for the first time at depth 17. Left multiplication by either invertible generator maps a full determinant slice bijectively to the next one. Thus all later depths are full in their slice. The union has 6,597 elements at depth 20 and reaches 6,600 at depth 21. Consequently the rational image consists exactly of the invertible matrices of square determinant. The search kept one representative per permutation at a fixed depth. Equal permutations have equal continuations, so this loses no reachable action. At each step an independent modulo-eleven matrix was checked on all 121 inputs. The finite label table is local to this control. It does not enter the coordinate evaluator. [pcc:unverified]
 
 One first-depth collision is 01010 versus 10101 in chronological order. In original rational coordinates both actions are ((0,2),(5,0)). In normalized integral coordinates their matrices are ((−11,8),(15,−33)) and ((−33,−3),(−40,−11)). The kernel slopes 67 and 103 modulo 243 differ by 36 and hence agree exactly through the second ternary digit. Their geometric kernels intersect in 81 points. This pair is a concrete obstruction to inferring equality of geometric chains by exhaustive rational tests. [pcc:unverified]
+
+## Where the colliding maps agree
+
+For the two histories in S, multiply the original step matrices using bw=5. Their difference on the elliptic product is [pcc:unverified]
+
+    Δ = [11] N,       N = ((2,w),(b,−2)),       N² = [9] I.
+
+The off-diagonal terms cancel upon squaring N. Thus Δ kills all pairs of eleven-torsion points and its kernel lies in E[99]², since NΔ=[99]I. Decompose this torsion by coprimality of 9 and 11. On E[9]², eleven is a unit and the first row of N forces P=−(w/2)Q, where 2 is invertible modulo nine. This suffices for the second row by bw=5. Hence the full agreement locus is the direct sum of E[11]² and this graph over E[9]. It is étale in characteristic seven. [pcc:unverified]
+
+On E[11] the characteristic polynomial has the distinct roots 1 and 7 modulo eleven. The order of 7 modulo eleven is ten. The rational size of E[11] is thus 121 in degrees divisible by ten and eleven otherwise. Square this quantity and multiply by the level-two fixed count from M to obtain the number of agreeing pairs. Agreement on the full group first fails in extension degree two, where E(F49) has 55 points and only 121 pairs agree. Over the quartic extension the predicted agreement count is 1,089. Full geometric agreement torsion becomes rational first at degree lcm(10,12)=60. [pcc:unverified]
