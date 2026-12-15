@@ -1,6 +1,6 @@
 # A complementary cubic and its geometric kernel
 
-[Five-step chain](reports/run-20261215T0630Z/iteration.pdf) · [Operation counts](reports/run-20261215T0620Z/operations.pdf) · [Two-page result](reports/report.pdf) · [Build history](reports/preparation.pdf) · [Qualification](reports/run-20261215T0608Z/qualification.pdf) · [Live queue](https://github.com/isogeny-labs/crypto/issues/3904)
+[Kernel fields](reports/run-20261215T0634Z/extensions.pdf) · [Five-step chain](reports/run-20261215T0630Z/iteration.pdf) · [Operation counts](reports/run-20261215T0620Z/operations.pdf) · [Two-page result](reports/report.pdf) · [Build history](reports/preparation.pdf) · [Qualification](reports/run-20261215T0608Z/qualification.pdf) · [Live queue](https://github.com/isogeny-labs/crypto/issues/3904)
 
 On EC1P3Ccm19hf49aa6b9d975 over F7 the pullback δ along the complementary cubic has left inverse p₂ push. Applying these two maps to an input pair preserves and reflects the scalar relation. Pushing instead along the original cubic kills both images. The direct left inverse also means that this construction alone supplies no reason to expect a cheaper discrete logarithm. [pcc:unverified]
 
@@ -33,7 +33,7 @@ bash tools/lean/proof-gate.sh --out "$(mktemp -d)" "$d/formal"
 bash "$d/compare-lint.sh"
 ```
 
-The [original invocation](qualification/cli.argv) used a separately hashed read-only copy of the release executable. The [digests](qualification/elf.sha256) identify local binaries. The [test](test-f/) and [CLI](qualification/) records retain their own source revisions. The figures use only recorded fields. In reports run `python3 figures.py`, `python3 counts.py`, `python3 cycle.py` and `sh build.sh /tmp/cm19-new` with an unused output path.
+The [original invocation](qualification/cli.argv) used a separately hashed read-only copy of the release executable. The [digests](qualification/elf.sha256) identify local binaries. The [test](test-f/) and [CLI](qualification/) records retain their own source revisions. The figures use only recorded fields. In reports run `python3 figures.py`, `python3 counts.py`, `python3 cycle.py`, `python3 fields.py` and `sh build.sh /tmp/cm19-new` with an unused output path.
 
 ## Failures and next checks
 
