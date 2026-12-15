@@ -465,3 +465,7 @@ After two arbitrary additions to a CY key, suppose the last three additions form
 ## DC. Recover and schedule the five-addition witness
 
 Recover all comparisons giving the DB key. Enumerate forward rotations as in CW, minimizing admission shifts first. For those attaining the minimum, allow either compared value as a source after admission, retaining all its cached shifts. Enumerate rotations of A, B, both pair sums and the final difference. Minimize further shifts on this graph, with free signs. Verify a winning schedule by expanding cyclic integral coefficients on the original input and evaluating in the quadratic order. Demand a nonzero multiple of trace on the primary generator for the comparison and one of the eleven retraction lifts for the result. Save the oriented schedule for coordinate replay. Same limits as AC. [pcc:unverified]
+
+## DD. Replay the scheduled nine-addition projection
+
+Implement the winning DC wires on the fixed coordinate fixture with cached successive Frobenius images, comparing without an extra point addition. Repeat both original and AE panels twice against CX shared ten, the direct cached word and the quotient. Include setup, fixture and point checks as before. Report both acceptance classes and the full totals even if the saved addition costs more after charging shifts. Same limits as AC. [pcc:unverified]
