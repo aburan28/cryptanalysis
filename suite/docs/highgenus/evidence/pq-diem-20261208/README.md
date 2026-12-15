@@ -185,12 +185,16 @@ In the PREREG's wording (outcome table), on the measured ladder {2003, 8009, 200
 
 1. Feasibility scratch (size ladder, lever carry-over probe) informed the PREREG predictions and is excluded from every measured cell; raw in
    `suite/{feas_ladder.tsv, probe_*.json}` (not committed; scratch).
-2. **Process blocker (recorded per the parent session's direction).** The mandated "ACTIVE-line-and-draft-PR-first" step could not be completed: the
-   repository's `benchrec` pre-push hook refuses every `git push` and `gh pr create` while `tools/benchrec.py gate` fails, and the gate fails on
-   ~1187 pre-existing record problems on `main` (an invalid `ARTIFACTS_AWS_*` S3 token — not this work), and the sanctioned `BENCHREC_SKIP` opt-out
-   was refused by the auto-mode classifier. Per the programme policy, no workaround was used (no `BENCHREC_SKIP` without owner approval, no hook or
-   settings edit, no alternate transport). The ACTIVE line, PREREG, runner, summarizer, bench record and these results were committed to the branch
-   and preserved in the git checkpoint ref; the draft PR and the evidence PR will be opened once the owner enables pushing. `[pcc:unverified]`
+2. **Process blocker (recorded per the parent session's direction), stated as observed.** The mandated "ACTIVE-line-and-draft-PR-first" step could not
+   be completed: the repository's `benchrec` pre-push hook refuses every `git push` and `gh pr create` while `tools/benchrec.py gate` fails. **Observed
+   gate output (2026-12-15): 706 problems across 110 pre-existing records** — 701 "raw `<path>` is neither in Git, nor in a `.artifacts.json` manifest,
+   nor marked uploaded", 3 missing report PDFs, 1 record "still open". (An earlier count of ~1187 was observed at the start of this work on 2026-12-08;
+   the figure moved as other branches landed.) **This study's own record is not among them and validates clean.** The gate output names **no credential
+   and no storage service**, so the *cause* is **not verified here**; describing this blocker as "an invalid `ARTIFACTS_AWS_*` S3 token" was an
+   inherited inference and is withdrawn. `BENCHREC_SKIP` skips the gate rather than satisfying it and was refused by the auto-mode classifier absent
+   owner authorisation. Per the programme policy, no workaround was used (no `BENCHREC_SKIP` without owner approval, no hook or settings edit, no
+   alternate transport). The ACTIVE line, PREREG, runner, summarizer, bench record and these results were committed to the branch and are
+   reconstructible from origin via the checkpoint bundle; the draft PR and the evidence PR will be opened once pushing is enabled. `[pcc:unverified]`
 3. The measured raw lands in `out/measured/` (git-excluded during the run); archived into the bench record and this directory at close. The A/A
    replay (pass 2, measured seed 1) is a repeatability / timing control, not an independent replicate.
 4. One launch of the measured grid was mistakenly double-detached (`nohup` inside a backgrounded call); it was killed after completing P=2003 seed 1

@@ -191,11 +191,17 @@ to rho. `[pcc:unverified]`
 
 1. Feasibility scratch (fold ÷m confirmation, planting ceiling, congruence) informed the PREREG and is excluded from every measured cell; it is
    `[pcc:unverified]` exploratory context, **not evidence** (Amendment 1).
-2. **Process blocker (unchanged from the null study).** The branch cannot be pushed and the draft PR cannot be opened: the `benchrec` pre-push hook
-   refuses every push on ~706 pre-existing record problems on `main` (invalid `ARTIFACTS_AWS_*` S3 token — not this work; this study's own record
-   validates clean), and `BENCHREC_SKIP` is auto-mode-classifier denied. No workaround was used (orchestrator-confirmed). The ACTIVE line, PREREG,
-   runner, summarizer, bench record and these results are committed to the branch and preserved in the git checkpoint ref; the draft and evidence PRs
-   will be opened once the owner enables pushing. `[pcc:unverified]`
+2. **Process blocker (unchanged from the null study), stated as observed.** The branch cannot be pushed and the draft PR cannot be opened: the
+   `benchrec` pre-push hook refuses every push while `tools/benchrec.py gate` fails. **Observed gate output (2026-12-15): 706 problems across 110
+   pre-existing records** — 701 of the form "raw `<path>` is neither in Git, nor in a `.artifacts.json` manifest, nor marked uploaded", 3 report PDFs
+   "not in the checkout or a `.artifacts.json` manifest", and 1 record "still open". **None of this study's two records is among them; both validate
+   clean.** The gate output names **no credential and no storage service**, so the *cause* of those 706 problems is **not verified here**; an earlier
+   description of this blocker as "an invalid `ARTIFACTS_AWS_*` S3 token" was an inherited inference and has been withdrawn. (The repository does
+   separately record credential failures in the *CI* `pcc-gate`/`records` jobs; whether those and these record problems share a cause is untested.)
+   `BENCHREC_SKIP` skips the gate rather than satisfying it and is auto-mode-classifier denied without the owner's authorisation, which has not been
+   given. No workaround was used (orchestrator-confirmed). The ACTIVE line, PREREG, runner, summarizer, bench record and these results are committed
+   to the branch and are reconstructible from origin via the checkpoint bundle; the draft and evidence PRs will be opened once pushing is enabled.
+   `[pcc:unverified]`
 3. **Container contention.** Seven sibling lever sessions shared the host; the A/A replay shows the ±~20 % wall noise this induces, which is why
    counted units are primary and wall is secondary and never quoted as an improvement on its own.
 4. `research-kb` MCP was unreachable and `ecdb` rejected its auth header, so **no novelty claim** is made; the fold is an existing engine feature and a
