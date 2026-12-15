@@ -87,3 +87,7 @@ From the archived columns generate the semigroup of permutations on all 121 rati
 ## T. Agreement locus for the first collision
 
 Predict that 01010 minus 10101 is [11] times N=((2,w),(b,−2)), with N²=[9]I in original elliptic coordinates. Check the formula and agreement counts on all pairs in each quartic eigenspace by direct addition-table replay. Their product gives the quartic locus because the maps respect the eigenspace split. Predict exactly 121 agreeing pairs over F49 and 1089 over F2401. Require a concrete disagreement over F49. Check injectivity of N on eleven-torsion in the companion representation and the fixed-vector count over all extension degrees through 60. Derive the full geometric kernel before execution. No solver comparison.
+
+## U. Sharp detection by full 3-power torsion
+
+At precision 3ᵐ compare matrices on the entire torsion module. Predict first same-length collisions at depth two for m=1 and at depth 2m−1 for m≥2. Prove separation using the prefix from R and cancellation of the last step modulo three. For sharpness use C=A₀−A₁, A₀ C A₁=3C, and A₀² C divisible by nine. Check exact-length matrix counts and the constructed colliding words at m=1 through 9. Require the candidate pair to separate at the next precision. Use a literal matrix product and a separate action on the two basis inputs. Compare an actual level-one collision with all archived three-torsion points. No randomized sampling, wall-clock or solver comparison.

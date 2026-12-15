@@ -230,3 +230,17 @@ The off-diagonal terms cancel upon squaring N. Thus Δ kills all pairs of eleven
 On E[11] the characteristic polynomial has the distinct roots 1 and 7 modulo eleven. The order of 7 modulo eleven is ten. The rational size of E[11] is thus 121 in degrees divisible by ten and eleven otherwise. Square this quantity and multiply by the level-two fixed count from M to obtain the number of agreeing pairs. Agreement on the full group first fails in extension degree two, where E(F49) has 55 points and only 121 pairs agree. Over the quartic extension the predicted agreement count is 1,089. Full geometric agreement torsion becomes rational first at degree lcm(10,12)=60. [pcc:unverified]
 
 A [quadratic disagreement](collision-t/tests.stdout) is already visible at (O,(0,i)) with i²=−1. The history 01010 gives ((6,2i),(6,5i)), whereas 10101 gives ((6,5i),(0,6i)). The two eigenspaces had 121 and nine agreeing pairs. Their product gives 1,089 over the quartic field. The test also found all 14,641 distinct images of N on the eleven-torsion pair module and verified each of the 60 fixed counts. [Lean factors](formal/CM19/Collision.lean). [pcc:unverified]
+
+## Sharp torsion precision for distinguishing histories
+
+Suppose the length n is given. Viewing the entire chain on E[3ᵐ]² distinguishes all length-n projection histories exactly up to depth one for m=1, and up to depth 2m−2 for m≥2. This concerns full actions at a prescribed torsion level. It is stronger than comparing kernels and different from testing the group of rational points. [pcc:unverified]
+
+Use the integer matrices A₀=((1,−1),(0,3)) and A₁=((3,0),(5,1)) in normalized coordinates. They act on the two scalar components of any torsion basis identically. Equality on the entire module is equivalent to equality of the two matrices modulo 3ᵐ. Modulo three their images are the two distinct coordinate axes and their kernels are the same diagonal. Neither image is contained in this kernel. Thus every nonempty product is nonzero modulo three and its image identifies the last step. If the last steps agree, multiplying on the left by that step's adjugate and cancelling three recovers equality of the shorter matrices modulo 3^(m−1). This identifies the last min(m,n) choices. [pcc:unverified]
+
+If n>m, the kernel on E[3ᵐ]² is the earlier graph reduced to that level. By R it determines the first max(m−2,0) choices. The two intervals cover every choice if n≤2m−2. For m=1 the last choice alone covers n=1. [pcc:unverified]
+
+For sharpness put C=A₀−A₁. Direct multiplication gives A₀ C A₁=3C and A₀² C = 9((2,−1),(−5,2)). For m≥2 take a prefix of m−2 ones, a single differing bit, and a suffix of m zeroes, in chronological order. The matrix difference is [pcc:unverified]
+
+    A₀ᵐ C A₁^(m−2) = 3ᵐ ((2,−1),(−5,2)).
+
+This vanishes at precision m and survives at m+1. At m=1 use 00 versus 10, with difference A₀ C divisible by three but not nine. Appending the same steps gives collisions at every longer length. Thus for n≥2 the least sufficient exponent is ceil((n+2)/2). This shows exactly how much geometric information a prescribed torsion test can certify in this family. It gives no scalar solver. [pcc:unverified]
