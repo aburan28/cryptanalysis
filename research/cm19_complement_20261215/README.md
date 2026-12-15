@@ -1166,3 +1166,11 @@ Among nonrational admissions let h be the fraction of order 23. For a positive s
 | 2 | 37, 68−h | 8867, 14203−141h | 8847, 14296−141h |
 
 Build the Eight additions report from reports with two passes of pdflatex on run-20261215T2259Z/norm.tex. The [integrated target](combined-dq/tests.stdout) and [isolated lint](lint-dq/command) share a source revision.
+
+## DR. A direct control beats the unrestricted polarized paths
+
+Write Fₖ(W,Q)=(ρW,ρW+kTQ) for the unrestricted action. On ⟨S⟩, ρ acts by 56 and T by eleven. Both kill K. Thus the kernel is K×D and the image consists of primary pairs differing by a rational point, of order 1331. The map reflects a common scalar relation on a subgroup precisely when that subgroup intersects the kernel trivially. Equivalently for arbitrary inputs a passing output relation puts the input discrepancy in K×D. [pcc:unverified]
+
+[DR](dr/tests.stdout) at 4240f21ba reproduced the ten CA paths on all four input pairs under both field models. In order the arms are literal, composed, primary scalar after U, quotient plus trace, DQ plus trace, and DQ plus rotation difference. The last uses (πʳ−1)ρ=2rT and chooses the shorter direction with sign correction. Totals include identical fixture construction within each mode, and nine extra setup products in the matrix mode. [pcc:unverified]
+
+On all ten paths the DQ plus trace control had the smallest aggregate base product count of the six. In mode 2 its four-input totals ranged from 936,280 to 969,766. The rotation difference used 974,666 to 986,303, literal execution 2,582,441 to 3,226,462 and the product 2,231,788 to 2,695,777. These counts cover evaluation of the induced finite-group actions and exclude construction of the geometric maps. [pcc:unverified]
