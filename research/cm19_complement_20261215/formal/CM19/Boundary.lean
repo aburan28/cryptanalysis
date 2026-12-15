@@ -474,4 +474,34 @@ theorem secondColumn (a b c d f g h t:R)
 
 #print axioms mixedSquares
 #print axioms secondColumn
+
+theorem columnAmbiguity (x y a c p q u v:R)
+    (primitive:u*x+v*y=1) (same:a*y-c*x=p*y-q*x) :
+    ∃ t:R, a-p=t*x ∧ c-q=t*y := by
+  refine ⟨u*(a-p)+v*(c-q), ?_, ?_⟩
+  · calc
+      a-p=(a-p)*(u*x+v*y) := by rw [primitive]; grind
+      _=_ := by grind
+  · calc
+      c-q=(c-q)*(u*x+v*y) := by rw [primitive]; grind
+      _=_ := by grind
+
+theorem killedAmbiguity (x y a c p q t f g:R)
+    (h:a-p=t*x) (k:c-q=t*y) (kill:f*x+g*y=0) :
+    f*a+g*c=f*p+g*q := by grind
+
+theorem kernelPullback {X Y Z : Type} (C:X → Y) (A:Y → X)
+    (F:X → Z) (D:Y → Z) (sx:X → X) (sz:Z → Z)
+    (cancel:∀ p q, sz p=sz q → p=q)
+    (adj:∀ p, A (C p)=sx p)
+    (commute:∀ p, F (sx p)=sz (F p))
+    (division:∀ q, F (A q)=sz (D q)) :
+    ∀ p, D (C p)=F p := by
+  intro p
+  apply cancel
+  rw [← division,adj,commute]
+
+#print axioms columnAmbiguity
+#print axioms killedAmbiguity
+#print axioms kernelPullback
 end CM19

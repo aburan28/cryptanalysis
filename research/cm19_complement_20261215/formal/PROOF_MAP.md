@@ -156,3 +156,5 @@ AZ uses exactDet for the column congruence, determinantDisk for the norm identit
 BB uses jointDeterminant, jointOutputs and traceDeterminant in Boundary.lean for the mixed matrix, its reduction on torsion and the simpler k=1 determinant. The factorization through U and the point calculations are separate. [pcc:unverified]
 
 BG–BI use mixedSquares for both completions and secondColumn for integral Cramer identities in Boundary.lean. Audit 40 passed 175 declarations. Enumeration, the polarization interpretation and integrality checks remain separate. [pcc:unverified]
+
+BL–BM use columnAmbiguity and killedAmbiguity over a commutative ring, and kernelPullback for cancellation of the scalar on the free coefficient module. This cancellation is on matrices over the order, where three is injective. The local finite coverage, construction of the integral quotient and geometric interpretation remain separate. Audit 41 passed 178 declarations. [pcc:unverified]

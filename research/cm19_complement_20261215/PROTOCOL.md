@@ -301,3 +301,7 @@ For each source form enumerate isotropic lines over O/(3) and compare them with 
 ## BN. Eventual exact depth for projected actions
 
 For the fixed-last search at depths zero through twelve, count the invertible projected actions by endpoint and determinant. Use the first column modulo eleven and the second divided by eleven modulo eleven. Compare each of the four slices with 1,320 matrices. Check full-rank results against the unrestricted bridge position for depths through eight. Predict both signs and forms saturate from depth eight. If full, prove persistence by extending with compatible cubic steps into each endpoint. Keep singular counts separate. Verify whether the determinant condition alone suffices for the ten mixed targets from depth six onward. Same limits as AC. [pcc:unverified]
+
+## BO. Literal polarized chains on points
+
+Replay the first BM mixed k=1 witness, indices 21,5,30,13,33,23,0,17,7,167, on the AX panel. Verify the exact product. After W admission evaluate UQ and compare literal chronological steps, the collapsed geometric matrix, and reduction to the known Frobenius eigenvalue on the primary group. All three must match the shared trace control. Apply signed leading-bit ladders, share Frobenius images within each matrix, avoid multiplying zero and repeat the first arm. Check each prefix against direct action of the cumulative matrix in the primary module outside the arithmetic counters. Record separate rejection and admission vectors, common setup and verification. Same AC limits. [pcc:unverified]
