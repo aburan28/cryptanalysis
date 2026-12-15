@@ -143,3 +143,9 @@ Use the AC panel and instrumentation. Form sums of 2,4,5,10 and 11 consecutive c
 ## AE. Independent translations and matched scalar arithmetic
 
 Use three new translations [2]T, [3]T, [5]T from the AC point, verifying they are distinct and nonzero. Use all 121 offsets in each block. Test a leading-bit scalar ladder without a discarded final doubling. Apply the same leading-bit convention to U and double the admitted result once. Compare both with and without short trace on this new panel, repeating the first arm. Include all table preparation per query. Record setup and generation separately and report the accepted and rejected strata, without fitting a workload mix. Require identical outputs to repeated addition for every query. If a translation is zero or repeated, retain the failure. Predict direct U still has the lowest accepted multiplication count and the two short filters tie on rejected work. Same limits as AC. [pcc:unverified]
+
+## AF. A projector across extension degrees
+
+Write δ=π−1, e=11ᵛu with eleven not dividing u. Predict that πᵉ−1 is divisible in Z[π] by precisely δ^(v+1). Let Uₑ be this quotient. Predict the largest stable domain equals the set where UₑP is rational. On it normalizing Uₑ by the inverse of its rational scalar should retract to E(F7). [pcc:unverified]
+
+Use v=0 through 6 and u=1,2,5,10,13. Compute in Z[π] modulo 11^(2v+3) so division loses at most v+1 digits. Compare Uₑ on both lifted eigenlines at precision 11^(v+1). For the second line check all fixed orders allowed by the valuation of μᵉ−1, capped at this precision. Check nondivisibility by one more δ. Require agreement with U at e=11 and test the case v=2 where the single trace quotient cannot recover a rational generator. Use the same isolated limits as AC. No full group enumeration at high degrees. [pcc:unverified]
