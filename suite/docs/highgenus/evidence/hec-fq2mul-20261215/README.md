@@ -158,7 +158,20 @@ linear algebra dominates; its relation stage did move (0.364). P7 holds at p = 1
    `.artifacts.json` on disk against 1024 in `HEAD`), so the rc=0 above was read on a complete tree.
 10. **Host.** All 78 runs ran on one host (Intel Xeon @ 2.10GHz), checked by the summarizer's `single_host` field; the PREREG's rule to
    re-run a stage whole if it spans two hosts did not trigger.
-11. **Independent fact-check.** A separate agent recomputed every table from the raw runs with its own code. It extracted
+11. **`fpext` suite test, checked on both sides.** Another session reported `highgenus::fpext::tests::
+    odd_extension_fields_are_fields` failing on `main`, which matters here because the reachability is exact: `Fp::new_ext(p, 2)` with
+    odd `p` sets `Kind::Ext`, `Fp::mul` dispatches `Kind::Ext => self.odd_ext()`, and `OddExt::mul` is what this lever changes — so
+    that test exercises the code this study's d2 arm executes, and E0′ (an equality with the same arithmetic on both sides) could not
+    detect a defect shared by both arms. Checked directly, name verified against `cargo test -- --list`, both checkouts non-sparse:
+    **green on this branch's head (`f4e7a53ed`) and green on `origin/main` (`0363f42bf`)**. The reported failure did not reproduce
+    here, so it is environment-, ordering- or fixture-dependent rather than a property of either commit; no cause is claimed.
+12. **Process-global flag, and why it is safe in the test binary.** `--fast-fq-mul` is carried by a process-global `AtomicBool`
+    because an `OddExt` is rebuilt from `Fp` on every operation; in a run it is set once before work starts and runs are single
+    threaded. In the *test* binary, though, one test flips it while others execute in parallel, so a neighbouring test can take the
+    fast path mid-flight. That is safe only because the path is bit-identical — which is the unit test's own claim — and it was
+    verified rather than assumed: the whole `highgenus::fpext` + `highgenus::fq_tests` group was run together in one binary,
+    **29 passed, 0 failed**, with `odd_extension_fields_are_fields` among them. `[pcc:unverified]`
+13. **Independent fact-check.** A separate agent recomputed every table from the raw runs with its own code. It extracted
    `fq2mul-runs.tar.gz` into an isolated directory and SHA-256'd every file: 78 JSONs, **zero content mismatches** against the measured
    runs, so the committed archive is byte-identical to what was measured. All 20 published median ratios reproduced to the printed
    digits (max deviation 0.0005); the A/A range and every per-row "A/A min" matched value-for-value; the per-run invariants, the
