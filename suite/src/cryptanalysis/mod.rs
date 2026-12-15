@@ -121,6 +121,7 @@ pub mod cheon_attack;
 pub mod cheon_lift;
 pub mod cheon_selector;
 pub mod cheon_tail_screen;
+pub mod cheon_widening_regime;
 pub mod cipher_registry;
 pub mod cm_canonical_lift;
 pub mod coleman_integration;
