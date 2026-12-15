@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Cheon tail screen: mod-prime early reject for the rational dependency tail (`research/prime_field_relation_next_20261211/cheon_tail_screen_20261214`): lossless mod-good-prime screen over the exact relation box; P1/P2/P4/P5 hold, P3 misses at p=103 (retained); rational tail -44% to -56% on the dense cells, identical relation output vs the frozen selector panel (OpenCode, started 2026-12-14, branch research/cheon-tail-screen-20261214, PR #2928, conductor T-855) [pcc:unverified]
 - [x] Construct 38 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-thirty-eight-20261214, PR #2921)
 - [x] Full-selection intervals at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-full-interval-20261214, PR #2920)
 - [x] Minimum count with four common rows (Codex, started 2026-12-14, branch research/multiset-four-min-20261214, PR #2919)
