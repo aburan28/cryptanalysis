@@ -358,6 +358,7 @@ fn measure_panel(arm: Arm, fresh: bool) -> (u64, Cost, Cost, Cost, Cost) {
             Arm::TreeNine => tree_nine(f, input),
             Arm::TenFirst | Arm::TenSecond => ten_tree(f, input, arm),
             Arm::CachedSeven
+            | Arm::Reordered
             | Arm::EqualSeven
             | Arm::EqualQuotient
             | Arm::SharedSeven
@@ -409,6 +410,7 @@ enum Arm {
     Seven,
     TraceSeven,
     CachedSeven,
+    Reordered,
     EqualSeven,
     EqualQuotient,
     SharedSeven,
@@ -3463,6 +3465,10 @@ fn cached_word(f: Field, p: Point, arm: Arm) -> Option<Point> {
     let x3 = f.add(x2, x1);
     let x4 = f.add(x3, negate_point(pi));
     let x5 = f.add(x4, negate_point(shift(x3, 2)));
+    if arm == Arm::Reordered {
+        let y = f.add(f.pi(x5), x4);
+        return Some(f.add(f.pi(y), negate_point(x5)));
+    }
     let x6 = f.add(x5, negate_point(f.pi(x4)));
     let x7 = f.add(x6, negate_point(shift(x5, 2)));
     Some(negate_point(x7))
@@ -3583,6 +3589,7 @@ fn panel_inputs(f: Field, fresh: bool) -> (Cost, Vec<PanelInput>) {
 
 #[derive(Debug, Clone, Copy)]
 enum SplitMethod {
+    Reordered,
     PrimaryPair,
     OtherPair,
     Rotated,
@@ -3603,8 +3610,13 @@ fn split_cost(method: SplitMethod, fresh: bool) -> (Cost, Cost, Cost) {
         let first = match method {
             SplitMethod::PrimaryPair => joint_pair(f, p, 3, 6, 922, 388),
             SplitMethod::OtherPair => joint_pair(f, p, 8, 9, 1798, 3757),
-            SplitMethod::Rotated => {
-                let y = cached_word(f, p, Arm::CachedSeven).unwrap();
+            SplitMethod::Rotated | SplitMethod::Reordered => {
+                let arm = if matches!(method, SplitMethod::Reordered) {
+                    Arm::Reordered
+                } else {
+                    Arm::CachedSeven
+                };
+                let y = cached_word(f, p, arm).unwrap();
                 f.pi(f.pi(f.pi(y)))
             }
             SplitMethod::Scalar => leading(f, m * inv, p),
@@ -3707,7 +3719,7 @@ fn class_cost(f: Field, p: Point, arm: Arm) -> (Option<Point>, Cost) {
     take_cost();
     let out = match arm {
         Arm::TenFirst | Arm::TenSecond => ten_tree(f, p, arm),
-        Arm::SharedTen | Arm::CachedSeven => cached_seven(f, p, arm),
+        Arm::SharedTen | Arm::CachedSeven | Arm::Reordered => cached_seven(f, p, arm),
         _ => unreachable!(),
     };
     (out, take_cost())
@@ -4123,6 +4135,88 @@ fn cm19_norm_cost() {
                 let (s, p, e) = split_cost(method, fresh);
                 std::array::from_fn(|i| s[i] + p[i] + e[i])
             });
+        }
+    }
+}
+
+fn arithmetic_cost(mode: usize, setup: bool, run: impl FnOnce() -> Cost) -> (Cost, [u64; 2]) {
+    let f = Field { a: 1, b: 1 };
+    take_cost();
+    if mode > 0 {
+        assert!(LINEAR.replace(Some(f.columns())).is_none());
+    }
+    let init = take_cost();
+    let reset = ResetLinear;
+    APPLIED.set(0);
+    INVERSES.set(0);
+    USE_NORM.set(mode == 2);
+    let mut total = run();
+    if setup {
+        for (v, n) in total.iter_mut().zip(init) {
+            *v += n;
+        }
+    }
+    drop(reset);
+    let mut base = base_counts(total, APPLIED.get());
+    base[0] += 3 * INVERSES.get();
+    (total, base)
+}
+
+#[test]
+fn cm19_reordered() {
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let x = digits(9);
+    let g = f.checked(x, f.pow(f.rhs(x), (SIZE + 1) / 4));
+    for a in [1, 11, 121] {
+        for b in [1, 23, LARGE, COMPLEMENT] {
+            let d = a * b;
+            let p = f.times(121 * COMPLEMENT / d, g);
+            let primary = f.times(COMPLEMENT, p);
+            let other = f.add(p, negate_point(primary));
+            for mode in 0..3 {
+                let direct = [Arm::TenFirst, Arm::CachedSeven, Arm::Reordered].map(|arm| {
+                    arithmetic_cost(mode, false, || {
+                        let (out, cost) = class_cost(f, p, arm);
+                        assert_eq!(out, (a != 121).then_some(primary));
+                        cost
+                    })
+                });
+                let split = [Arm::CachedSeven, Arm::Reordered].map(|arm| {
+                    arithmetic_cost(mode, false, || {
+                        let z = cached_word(f, p, arm).unwrap();
+                        let y = f.pi(f.pi(f.pi(z)));
+                        let t = f.add(p, negate_point(y));
+                        assert_eq!((y, t), (primary, other));
+                        assert_eq!(f.add(y, t), p);
+                        take_cost()
+                    })
+                });
+                println!(
+                    "{}",
+                    json!({"d":d,"mode":mode,"direct":direct,"split":split})
+                );
+            }
+        }
+    }
+    for fresh in [false, true] {
+        for mode in 0..3 {
+            let direct = [Arm::TenFirst, Arm::CachedSeven, Arm::Reordered].map(|arm| {
+                arithmetic_cost(mode, true, || {
+                    let (_, s, p, a, b) = measure_panel(arm, fresh);
+                    std::array::from_fn(|i| s[i] + p[i] + a[i] + b[i])
+                })
+            });
+            let split = [SplitMethod::Rotated, SplitMethod::Reordered].map(|method| {
+                arithmetic_cost(mode, true, || {
+                    let (s, p, e) = split_cost(method, fresh);
+                    std::array::from_fn(|i| s[i] + p[i] + e[i])
+                })
+            });
+            println!(
+                "{}",
+                json!({"fresh":fresh,"mode":mode,"direct":direct,"split":split})
+            );
         }
     }
 }
