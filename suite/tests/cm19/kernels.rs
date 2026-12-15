@@ -4014,3 +4014,86 @@ fn cm19_tail_four() {
         serde_json::json!({"counts":search.counts,"hits":search.hits,"sets":sets})
     );
 }
+
+#[test]
+fn cm19_tail_five_sample() {
+    let powers = shift_scalars();
+    let orbit = signed_orbits(powers[1]);
+    let mut stream = 19u64;
+    let mut sampled = 0u64;
+    let mut tested = 0u64;
+    let mut steps = [(0, 0, 1); 5];
+    let mut values = [[0; 2]; 9];
+    let mut labels = [0; 8];
+    for (key, word) in trace_catalog() {
+        values[..4].copy_from_slice(&key);
+        for i in 0..4 {
+            labels[i] = orbit[values[i][0] as usize];
+        }
+        for _ in 0..16384 {
+            sampled += 1;
+            for i in 3..6 {
+                stream ^= stream << 13;
+                stream ^= stream >> 7;
+                stream ^= stream << 17;
+                let (j, k, s) = shift_step(i, (stream % (22 * i + 11) as u64) as usize);
+                steps[i - 3] = (j, k, s);
+                values[i + 1] = apply_stable(values[i], values[j], k, s, &powers);
+                labels[i + 1] = orbit[values[i + 1][0] as usize];
+            }
+            let mut found = None;
+            for t in 0..143 {
+                tested += 1;
+                let (j, k, s) = shift_step(6, t);
+                steps[3] = (j, k, s);
+                values[7] = apply_stable(values[6], values[j], k, s, &powers);
+                labels[7] = orbit[values[7][0] as usize];
+                for h in 0..8 {
+                    if labels[h].abs() != labels[7].abs() {
+                        continue;
+                    }
+                    for u in [1, -1] {
+                        if !matches!((values[7][1] + u * values[h][1]).rem_euclid(11), 1 | 10) {
+                            continue;
+                        }
+                        for f in 0..if h == 7 { 6 } else { 11 } {
+                            values[8] = apply_stable(values[7], values[h], f, u, &powers);
+                            if values[8][0] != 0 {
+                                continue;
+                            }
+                            steps[4] = (h, f, u);
+                            let sign = if values[8][1] == 1 { 1 } else { -1 };
+                            let mut check = key.clone();
+                            for (r, b, c) in steps {
+                                let last = *check.last().unwrap();
+                                let mut x = check[r][0];
+                                for _ in 0..b {
+                                    x = x * powers[1] % K_ORDER;
+                                }
+                                check.push([
+                                    (last[0] + c * x).rem_euclid(K_ORDER),
+                                    (last[1] + c * check[r][1]).rem_euclid(11),
+                                ]);
+                            }
+                            assert_eq!(check, values);
+                            found.get_or_insert((steps, sign, values));
+                        }
+                    }
+                }
+            }
+            if let Some((tail, sign, replay)) = found {
+                println!(
+                    "{}",
+                    serde_json::json!({"key":key,"word":word,"tail":tail,"sign":sign,"values":replay,"sampled":sampled,"tested":tested})
+                );
+                return;
+            }
+        }
+    }
+    assert_eq!(sampled, 140 * 16384);
+    assert_eq!(tested, sampled * 143);
+    println!(
+        "{}",
+        serde_json::json!({"hit":false,"sampled":sampled,"tested":tested})
+    );
+}
