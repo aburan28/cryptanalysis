@@ -1128,3 +1128,9 @@ The fixed prefix adds 242 infinity tests and 4,820 coefficient comparisons on th
 Both two-conjugate controls improve on the scalar and lose to the rotated word. DJ minimizes coefficient weight. It does not minimize joint binary cost or select the fastest implementation. These are extension multiplication counts on a mathematical fixture. [pcc:unverified]
 
 Build the Order classes report from reports with two passes of pdflatex on run-20261215T2246Z/orders.tex. The [integrated target](combined-dl/tests.stdout) and [isolated lint](lint-dl/command) share a source revision.
+
+## DM. Eight additions are necessary and sufficient for the split
+
+A word for e on H also gives the rational retraction on D, so CQ excludes six additions. A five-addition word for 1−e would give e by one more subtraction. Hence if six suffice for 1−e then every addition matters and CQ's reassociation applies. Normalize as in CQ but retain primary residues modulo 121. For the last addition the primary residue must vanish. The complement scalar must lie in the signed Frobenius orbit of one, a necessary and sufficient condition up to free signs and rotations. [pcc:unverified]
+
+[DM](dm/tests.stdout) at a0539b78a checked 834,888,384 prefixes. For each final operand the mask lists exactly the signed shifts giving primary zero by successive multiplication by 23 modulo 121. The low sixteen bits of each signed power on K flag candidates, followed by exact equality against all powers with both signs. No hit survived. To return both components, different nonzero maps with different kernels cannot be signed shifts of each other. Each therefore requires a distinct output position. Neither can appear before addition seven, so both require at least eight. DF attains eight before recomposition, with signs and shifts free. [pcc:unverified]
