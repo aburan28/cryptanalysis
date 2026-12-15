@@ -477,3 +477,7 @@ Enumerate the CW comparison rotations, retaining every CY key admitting a four-a
 ## DF. Preserve both primary components without rejecting inputs
 
 Use the eleven lifts of ρ on H. Determine exactly which are idempotent and which lift projects H onto the full order-121 subgroup along K. Test the predicted lift ρ+6T=π³ρ modulo π¹¹−1 by quadratic division, all primary residues and the generator of K. Check the complementary map and reconstruction. On explicit coordinate panels include the previously rejected inputs. Compare extracting both components by the seven-sum word followed by three shifts and subtraction, the corresponding scalar CRT projector using a leading bit, and direct multiplication by the existing cofactor followed by normalization. Charge identical setup and fixtures, output verification, all additions and shifts. Report the scope of preservation of scalar relations separately from the rational retraction and solver costs. Same limits as AC. [pcc:unverified]
+
+## DG. Schedule both DE trees after exactly ten shifts
+
+For each DE witness enumerate every comparison with that key, every ten-shift orientation, and every signed source representation including the compared copy. Optimize the tail rotations with caching as in DC. Check each winning lift in the quadratic order. Preserve both schedules for matched coordinate replay. Claim minima only for these exact graphs. Same limits as AC. [pcc:unverified]

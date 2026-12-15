@@ -1073,3 +1073,7 @@ Across 51,375,269 assignments with these admission counts the minimum further co
 On AE each rejection costs 51 more multiplications, exactly three extra affine Frobenius calls at 17 each (two powering loops of six multiplications each plus five in the curve check). Each acceptance costs 26 more on average, so the extra shifts consume the savings from the addition. This comparison depends on explicit seventh powering and the chosen point checks. It leaves other graphs and linear Frobenius evaluation open. [pcc:unverified]
 
 Build the Five more additions report from reports with two passes of pdflatex on run-20261215T2225Z/tree.tex. The [integrated target](combined-dd/tests.stdout) and [isolated lint](lint-dd/command) share a source revision.
+
+## DE. Two ten-shift keys have tree completions
+
+[DE](de/tests.stdout) at bf531454a found 4,142 schedules for 626 comparisons meeting the ten-shift bound. They give 78 distinct keys. Two keys have tree completions, with explicit scalar witnesses. The search stopped at the first per successful key after 304,678,190 latest-pair tests in total. Each of the remaining 76 exhausted (176·175/2+176·99)·121 latest pairs. This excludes only the four-leaf case on those keys. The two positives resolve simultaneous attainability of the minimum admission counts and a five-addition tail. The cost of their additional shifts remains open. [pcc:unverified]
