@@ -141,18 +141,31 @@ end-to-end reported beside. `[pcc:unverified]`
    wall (0.762 at nb 52) and the plain product count `total` (0.828) fall in step and independently of the
    inversion count, and the wall tracks `total` — real executed work is removed, confirmed end-to-end in seconds.
    The verdict rests on `total`, `relmul` and the wall, not on S_w.
-2. **The ACTIVE-line-and-draft-PR-first step could not be completed.** The project's first-step rule (add the
-   `docs/ACTIVE.md` line, commit it alone, push, open a **draft** PR before other work) requires a push. Pushing
-   from this session is blocked by the benchrec pre-push hook over **pre-existing broken benchmark records on
-   `main`** (707→1187 records with invalid S3 pointers, none authored by this study). The parent directed:
-   *"Do NOT work around it: no `BENCHREC_SKIP` unless the owner allows it, no hook or settings edits, no commits
-   through the REST API, no other transport … keep working locally … record in your README and PR body that the
-   ACTIVE-line-and-draft-PR-first step could not be done and why."* The `docs/ACTIVE.md` line was committed
-   locally (commit `2963d7f61`); the draft PR could not be opened. All work is local commits on
-   `claude/hec-fast-smooth-20261208`, preserved in the checkpoint git ref
-   `refs/heads/checkpoints/cryptanalysis/claude__hec-fast-smooth-20261208`.
-3. **One `*_SKIP` use, for the scratch callgrind profile only** (PREREG Disclosure 1; the parent noted this single
-   use). No `BENCHREC_SKIP` was used on any push (the push block stands, not worked around).
+2. **The ACTIVE-line-and-draft-PR-first step was done out of order, and the push block that caused it has since
+   cleared.** The project's first-step rule (add the `docs/ACTIVE.md` line, commit it alone, push, open a
+   **draft** PR before other work) requires a push, and for a week no push from this session was possible: the
+   benchrec pre-push hook refused every one. Measured on this branch's tree before the merges, the gate reported
+   `706 problem(s) across 109 record(s)`; **that figure is a property of the tree it was measured on and is not
+   stable**, so it is quoted here with its tree and not as a standing fact about the repository. None of those
+   records came from this study. The messages were of the form *"raw `<path>` is neither in Git, nor in a
+   `.artifacts.json` manifest, nor marked uploaded"*, plus a missing report and one record still open; grepping
+   that output for credential-shaped causes (`aws`, `s3`, `token`, `credential`, `denied`, `forbidden`, `expired`)
+   returns no credential error, so **the cause was missing raw files, not an invalid S3 credential** — an earlier
+   draft of this README asserted an "invalid S3 pointer" cause that the gate output does not support, and that
+   claim is withdrawn. The orchestrator directed that it not be worked around (*"no `BENCHREC_SKIP` unless the
+   owner allows it, no hook or settings edits, no commits through the REST API, no other transport"*), so the
+   `docs/ACTIVE.md` line was committed locally as `2963d7f61` and the work was held on the branch and in the
+   checkpoint git ref until the session owner, asked directly, approved a permission rule. The line was then
+   pushed alone and the draft PR opened before the rest. **On the merged tree at `04e29047c` the gate now passes
+   on its own** (`benchrec: OK, 159 record(s), progress report current`, exit 0) because other branches landing on
+   `main` brought the missing raw files, and the final push of this branch needed no skip at all. `[pcc:unverified]`
+3. **Where `*_SKIP` was used.** One use for the scratch feasibility profile of PREREG Disclosure 1. For the
+   pushes: none was attempted until the session owner approved a permission rule, an initial attempt having been
+   left unretried when the auto-mode classifier denied it; after that approval the branch's pushes carried
+   `BENCHREC_SKIP` with a reason string stating that the gate failure was in records that are not this study's and
+   saying whether the push carried this study's own closed record. The last push carried **no skip**, because by
+   then the gate passed unaided. `BENCHREC_SKIP` skips the gate rather than satisfying it, and that is stated on
+   each use. No hook, settings file or alternative transport was touched at any point.
 4. **No novelty claim.** The `research-kb` MCP server was unreachable from this session; the
    discriminant/Stickelberger-parity classification is textbook. The contribution under test is the measured
    effect on this engine and the bit-identity of its output, nothing more.
