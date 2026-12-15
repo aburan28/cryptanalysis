@@ -3583,6 +3583,8 @@ fn panel_inputs(f: Field, fresh: bool) -> (Cost, Vec<PanelInput>) {
 
 #[derive(Debug, Clone, Copy)]
 enum SplitMethod {
+    PrimaryPair,
+    OtherPair,
     Rotated,
     Scalar,
     Cofactor,
@@ -3598,7 +3600,9 @@ fn split_cost(method: SplitMethod, fresh: bool) -> (Cost, Cost, Cost) {
     let (panel, inputs) = panel_inputs(f, fresh);
     let mut eval = [0; 4];
     for (_, expected, shift, p) in inputs {
-        let primary = match method {
+        let first = match method {
+            SplitMethod::PrimaryPair => joint_pair(f, p, 3, 6, 922, 388),
+            SplitMethod::OtherPair => joint_pair(f, p, 8, 9, 1798, 3757),
             SplitMethod::Rotated => {
                 let y = cached_word(f, p, Arm::CachedSeven).unwrap();
                 f.pi(f.pi(f.pi(y)))
@@ -3606,7 +3610,11 @@ fn split_cost(method: SplitMethod, fresh: bool) -> (Cost, Cost, Cost) {
             SplitMethod::Scalar => leading(f, m * inv, p),
             SplitMethod::Cofactor => leading(f, inv, leading(f, m, p)),
         };
-        let other = f.add(p, negate_point(primary));
+        let (primary, other) = if matches!(method, SplitMethod::OtherPair) {
+            (f.add(p, first), negate_point(first))
+        } else {
+            (first, f.add(p, negate_point(first)))
+        };
         assert_eq!(f.add(primary, other), p);
         let delta = take_cost();
         for j in 0..4 {
@@ -3874,6 +3882,39 @@ fn cm19_rational_shortcut() {
                 "{}",
                 json!({"arm":format!("{arm:?}"),"fresh":fresh,"scan":scan,"base":base,"total":total,"totals":totals})
             );
+        }
+    }
+}
+
+fn joint_pair(f: Field, p: Point, i: usize, j: usize, a: u64, b: u64) -> Point {
+    let u = (0..i).fold(p, |q, _| f.pi(q));
+    let v = (i..j).fold(u, |q, _| f.pi(q));
+    let table = [None, u, v, if a & b != 0 { f.add(u, v) } else { None }];
+    let column = |k: u32| table[(((a >> k) & 1) + 2 * ((b >> k) & 1)) as usize];
+    let top = (a | b).ilog2();
+    let mut z = column(top);
+    for k in (0..top).rev() {
+        z = f.add(z, z);
+        if ((a | b) >> k) & 1 != 0 {
+            z = f.add(z, column(k));
+        }
+    }
+    z
+}
+
+#[test]
+fn cm19_pair_controls() {
+    for fresh in [true, false] {
+        let baseline = split_cost(SplitMethod::Rotated, fresh);
+        for method in [
+            SplitMethod::Rotated,
+            SplitMethod::PrimaryPair,
+            SplitMethod::OtherPair,
+            SplitMethod::Scalar,
+        ] {
+            let r = split_cost(method, fresh);
+            assert_eq!((r.0, r.1), (baseline.0, baseline.1));
+            assert_eq!(r, split_cost(method, fresh));
         }
     }
 }
