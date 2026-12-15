@@ -160,3 +160,5 @@ BG–BI use mixedSquares for both completions and secondColumn for integral Cram
 BL–BM use columnAmbiguity and killedAmbiguity over a commutative ring, and kernelPullback for cancellation of the scalar on the free coefficient module. This cancellation is on matrices over the order, where three is injective. The local finite coverage, construction of the integral quotient and geometric interpretation remain separate. Audit 41 passed 178 declarations. [pcc:unverified]
 
 BP–BR use factorThroughLine to propagate vanishing along a line, mixedReflection for the Hermitian form and signReflection for the rational output change. Enumeration of maps, the isometry group and use of the isogeny quotient remain computational or written. Audit 42 passed 181 declarations. [pcc:unverified]
+
+BS–BU use perpendicularBasis and perpendicularAction for the direct generator argument and prefixMinor for the common right factor in mixed minors. Audit 43 passed 184 declarations. The torsion module identification, local valuation arguments and finite tests are separate. [pcc:unverified]

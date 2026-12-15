@@ -522,4 +522,24 @@ theorem factorThroughLine (x y a b c d:R)
 #print axioms mixedReflection
 #print axioms signReflection
 #print axioms factorThroughLine
+
+theorem perpendicularBasis (a b x y u v:R) (unit:a*u+b*v=1) :
+    (x,y)=(u*(a*x+b*y)-b*(u*y-v*x),v*(a*x+b*y)+a*(u*y-v*x)) := by
+  have p:x=(a*u+b*v)*x := by rw [unit]; grind
+  have q:y=(a*u+b*v)*y := by rw [unit]; grind
+  simp only [Prod.mk.injEq]
+  grind
+
+theorem perpendicularAction (a b c d t:R) :
+    (a*(-b*t)+b*(a*t),c*(-b*t)+d*(a*t))=(0,(a*d-b*c)*t) := by
+  simp only [Prod.mk.injEq]
+  grind
+
+theorem prefixMinor (a b c d x y z w:R) :
+    (x*a+y*c)*(z*b+w*d)-(x*b+y*d)*(z*a+w*c)=(x*w-y*z)*(a*d-b*c) := by
+  grind
+
+#print axioms perpendicularBasis
+#print axioms perpendicularAction
+#print axioms prefixMinor
 end CM19

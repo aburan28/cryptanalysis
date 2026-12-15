@@ -329,3 +329,7 @@ Take all 130 sign representatives at possibly different depths n and m. Let i,j 
 ## BU. Direct torsion witnesses
 
 In the free module over O/(3ˢ) construct generators for each residual kernel at levels one through eight using a primitive row and its perpendicular vector. Account for scalar content and include the second generator needed after the determinant vanishes to insufficient order. Verify generator images directly. Compare pairwise inclusion in both directions with BT without using canonical paths or Smith data to decide the inclusion. Record the number of equivalence classes at each level, the two latest separating inputs and the earliest level where the full matrix actions are all distinct for the 130 chosen signs. State distinctions between actions, kernels and geometric points. Same AC limits. [pcc:unverified]
+
+## BV. First fields distinguishing complete actions
+
+For the same 130 sign representatives, compare both the residual matrix and the complete isogeny with common scalar U over every extension degree one through twelve. Two entries agree as maps on the whole finite curve group exactly if their difference is divisible by πⁿ−1 in O. Use conjugate multiplication and norm reduction for canonical classes. Check the first field distinguishing all maps and record the number of pairs first distinguished at each degree. Validate the quadratic case on the full set of elliptic curve points with both coordinate axes. Preserve any collisions and separate action equality from kernel equality. Same limits as AC. [pcc:unverified]
