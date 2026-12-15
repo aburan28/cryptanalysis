@@ -2161,3 +2161,112 @@ fn cm19_run_cost() {
         }
     }
 }
+
+// Canonical row directions (1,b), then (0,1). Keep the full lift of the
+// earliest representative, since reducing modulo 11 changes some readouts.
+fn row_chains() -> Vec<(usize, usize, Matrix)> {
+    let mut rows = vec![None; 12];
+    for n in 0..=17 {
+        for code in 0..1usize << n {
+            let m = (0..n).rev().fold(ID, |m, i| successors(m)[(code >> i) & 1]);
+            let i = if m[0] % 11 == 0 {
+                assert_ne!(m[1] % 11, 0);
+                11
+            } else {
+                (0..11).find(|&j| (m[0] * j - m[1]) % 11 == 0).unwrap() as usize
+            };
+            rows[i].get_or_insert((n, code, m));
+        }
+        if rows.iter().all(Option::is_some) {
+            break;
+        }
+    }
+    rows.into_iter().map(Option::unwrap).collect()
+}
+
+fn primary_table(f: Field) -> (Vec<Point>, Point) {
+    let x = digits(9);
+    let seed = f.checked(x, f.pow(f.rhs(x), (SIZE + 1) / 4));
+    let s = f.times(COMPLEMENT, seed);
+    let t = f.times(121, seed);
+    assert!(t.is_some() && f.times(COMPLEMENT, t).is_none());
+    let mut table = vec![None];
+    for i in 0..121 {
+        let next = f.add(table[i], s);
+        assert_eq!(next.is_none(), i == 120);
+        table.push(next);
+    }
+    assert_eq!(table[11], Some((digits(1), digits(3))));
+    (table, t)
+}
+
+#[test]
+fn cm19_single_row() {
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let (table, t) = primary_table(f);
+    let tt = f.add(t, t);
+    assert!(tt.is_some() && tt != t);
+    let coeff = quotient(COMPLEMENT);
+    let mut multiplicities = [0; 121];
+    let mut domains = Vec::new();
+    for (index, (n, code, [a, b, _, _])) in row_chains().into_iter().enumerate() {
+        let mut domain = Vec::new();
+        let mut count = 0;
+        let mut witnesses = 0;
+        for x in 0..11i64 {
+            for y in 0..11i64 {
+                let r = (a * x + b * y).rem_euclid(121);
+                let admitted = r % 11 == 0;
+                if admitted {
+                    domain.push(11 * x + y);
+                    multiplicities[(11 * x + y) as usize] += 1;
+                } else {
+                    // Multiplication by 11 maps this preimage to a rational
+                    // pair with prescribed nonzero output, impossible in R.
+                    assert!(table[(11 * r % 121) as usize].is_some());
+                    witnesses += 1;
+                }
+                for i in 0..11 {
+                    for j in 0..11 {
+                        let z = (a * (x + 11 * i) + b * (y + 11 * j)).rem_euclid(121);
+                        assert_eq!(z % 11 == 0, admitted);
+                        if admitted {
+                            assert_eq!(z / 11, (r / 11 + a * i + b * j).rem_euclid(11));
+                            count += 1;
+                        }
+                    }
+                }
+                let mut pair = [f.add(table[x as usize], t), f.add(table[y as usize], tt)];
+                for i in (0..n).rev() {
+                    pair = run_action(f, pair, &((code >> i) & 1, 1));
+                }
+                let projected = short_admit(f, pair[0], 0, Arm::Quotient, Some(coeff), true);
+                assert_eq!(projected, admitted.then_some(table[r as usize]));
+            }
+        }
+        let lost: Vec<_> = (0..12)
+            .filter(|&h| {
+                if h == 11 {
+                    b % 11 == 0
+                } else {
+                    (a + b * h) % 11 == 0
+                }
+            })
+            .collect();
+        assert_eq!(lost.len(), 1);
+        assert_eq!((domain.len(), count, witnesses), (11, 1331, 110));
+        println!(
+            "{}",
+            json!({"row":index,"length":n,"code":code,"lift":[a,b],"lost":lost,"accepted":count,"obstructions":witnesses})
+        );
+        domains.push(domain);
+    }
+    for (i, d) in domains.iter().enumerate() {
+        for e in &domains[..i] {
+            assert_eq!(d.iter().filter(|v| e.contains(v)).count(), 1);
+        }
+    }
+    assert_eq!(multiplicities[0], 12);
+    assert!(multiplicities[1..].iter().all(|&m| m == 1));
+}
