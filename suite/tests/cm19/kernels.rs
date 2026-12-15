@@ -1802,3 +1802,53 @@ fn cm19_lift_period() {
         }
     }
 }
+
+#[test]
+fn cm19_full_word_cost() {
+    let mut all = transitions_at(3);
+    let n = all.len();
+    all.extend(transitions_at(11));
+    let words: &[(i64, &[usize])] = &[
+        (2, &[34, 30, 1, 17, 6, 25, 10, 34, 20, 3, 34, 167]),
+        (9, &[29, 14, 17, 0, 17, 5, 36, 38, 38, 18, 0, 167]),
+        (5, &[29, 8, 33, 23, 6, 37, 29, 10, 23, 9, 18, 0, 167]),
+        (6, &[32, 16, 3, 39, 34, 23, 1, 25, 8, 20, 4, 34, 167]),
+        (4, &[25, 10, 38, 39, 20, 5, 25, 11, 20, 3, 32, 19, 13, 167]),
+        (7, &[29, 2, 35, 18, 10, 38, 16, 8, 28, 14, 35, 19, 13, 167]),
+        (
+            1,
+            &[25, 10, 25, 6, 28, 1, 31, 11, 24, 11, 32, 16, 4, 34, 167],
+        ),
+        (
+            10,
+            &[25, 4, 25, 6, 38, 39, 24, 8, 38, 33, 25, 5, 25, 13, 167],
+        ),
+        (
+            3,
+            &[
+                32, 18, 13, 35, 33, 16, 11, 17, 12, 29, 3, 38, 21, 4, 36, 167,
+            ],
+        ),
+        (
+            8,
+            &[
+                25, 4, 38, 23, 11, 35, 38, 31, 12, 33, 24, 8, 37, 34, 34, 167,
+            ],
+        ),
+    ];
+    assert_eq!(words.len(), 10);
+    for &(k, path) in words {
+        replay_polar(&all, path, n, k);
+        let steps: Vec<_> = path.iter().map(|&i| all[i].entries).collect();
+        let mut m = ONE;
+        let prefixes: Vec<_> = steps
+            .iter()
+            .map(|&v| {
+                m = compose_order(v, m);
+                residue_matrix(m)
+            })
+            .collect();
+        assert_eq!(residue_matrix(m), [2, 0, 2, 22 * k % 121]);
+        super::eleven::measure_full_word(k, &steps, m, &prefixes);
+    }
+}

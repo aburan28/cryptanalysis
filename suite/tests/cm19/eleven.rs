@@ -3253,3 +3253,87 @@ pub(super) fn measure_complete_actions(cases: &[(i64, RingMatrix, [i64; 4])]) {
         );
     }
 }
+
+pub(super) fn measure_full_word(
+    k: i64,
+    steps: &[RingMatrix],
+    m: RingMatrix,
+    prefixes: &[[i64; 4]],
+) {
+    take_cost();
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let (table, t) = primary_table(f);
+    let tt = f.add(t, t);
+    let [a, b, _] = quotient(COMPLEMENT);
+    let apply = |p| apply_quotient(f, p, f.pi(p), a, b, true);
+    let setup = take_cost();
+    let mut totals = [[0; 4]; 4];
+    let mut checks = [0; 4];
+    let mut generation = [0; 4];
+    let mut minima = [0; 4];
+    let accumulate = |out: &mut Cost, v: Cost| {
+        for (x, y) in out.iter_mut().zip(v) {
+            *x += y;
+        }
+    };
+    for (i, j) in [(1, 0), (0, 1), (1, 4), (11, 1)] {
+        let w = f.add(table[i], t);
+        let q = f.add(table[j], tt);
+        accumulate(&mut generation, take_cost());
+        let at = |r: i64, s: i64| table[((r * i as i64 + s * j as i64) * 28 % 121) as usize];
+        let want = [at(2, 0), at(2, 22 * k)];
+        let evaluate = |arm| {
+            let x = apply(w);
+            match arm {
+                0 => steps
+                    .iter()
+                    .fold([x, apply(q)], |v, &step| ring_action(f, v, step)),
+                1 => ring_action(f, [x, apply(q)], m),
+                2 => {
+                    let first = f.add(x, x);
+                    [first, f.add(first, leading(f, 22 * k % 121, apply(q)))]
+                }
+                _ => {
+                    let first = f.add(x, x);
+                    let shift = |p, n| (0..n).fold(p, |r, _| f.pi(r));
+                    let two = f.add(q, f.pi(q));
+                    let four = f.add(two, shift(two, 2));
+                    let five = f.add(q, f.pi(four));
+                    let ten = f.add(five, shift(five, 5));
+                    let trace = f.add(q, f.pi(ten));
+                    let delta = if k <= 5 {
+                        leading(f, k, trace)
+                    } else {
+                        leading(f, 11 - k, trace).map(|(x, y)| (x, scale(-1, y)))
+                    };
+                    [first, f.add(first, delta)]
+                }
+            }
+        };
+        let mut costs = [0; 4];
+        for (arm, total) in totals.iter_mut().enumerate() {
+            assert_eq!(evaluate(arm), want);
+            let cost = take_cost();
+            assert_eq!(evaluate(arm), want);
+            assert_eq!(take_cost(), cost);
+            costs[arm] = cost[0];
+            accumulate(total, cost);
+        }
+        let min = *costs.iter().min().unwrap();
+        for (v, c) in minima.iter_mut().zip(costs) {
+            *v += usize::from(c == min);
+        }
+        let mut v = [apply(w), apply(q)];
+        assert_eq!(prefixes.len(), steps.len());
+        for (&step, &[r, s, u, z]) in steps.iter().zip(prefixes) {
+            v = ring_action(f, v, step);
+            assert_eq!(v, [at(r, s), at(u, z)]);
+        }
+        accumulate(&mut checks, take_cost());
+    }
+    println!(
+        "{}",
+        json!({"k":k,"prefixes":steps.len()*4,"setup":setup,"generation":generation,"verification":checks,"totals":totals,"min_mul_including_ties":minima})
+    );
+}
