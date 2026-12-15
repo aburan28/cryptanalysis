@@ -42,3 +42,15 @@ Builds [A](build-a/) and [B](build-b/) lacked tracked native dependencies. [C](b
 1. Test descent of principal-divisor certificates by conjugation against every raw witness. Preserve inconsistent systems.
 2. Instantiate the formal hypotheses for the proper Jacobian maps. Keep the rational table separate from geometric torsion.
 3. Evaluate complete same-target costs only with a controlled baseline and full construction charges. The original prime-field scalar problem remains open.
+
+## Descent of the certificate equations
+
+The [follow-up Rust integration test](../../suite/tests/cm19_certificates.rs) reproduced all 81 recorded cells from 21 prime-field systems. Two length-four orbits contain the eight nonzero witnesses. The identity pair gives the zero polynomial. The remaining 18 orbits are negative. This was a post hoc test on the same inputs. [Direct release-mode receipt](certificates-h/tests.stdout) and [source and input hashes](certificates-h/inputs.sha256). The test compiled directly with rustc and the existing release dependency. Its Cargo target is `cargo test --release --locked --test cm19_certificates -- --nocapture`. [pcc:unverified]
+
+Write σ for seventh powers and put t = 2+i. Since i² = −1, t has norm 5, a nonsquare in F7. For z² = t one has σ(z) = t³z and σ²(z) = 5³z = −z. Each nonidentity point has x in F49 and y in z F49 because σ² acts as negation on the three-torsion. These assertions also hold directly in the recorded coordinates. [pcc:unverified]
+
+Apply σ² to both fibre congruences. Their left-hand matrices are fixed and both right sides change sign, including the zero right side at O. Rank four implies uniqueness whenever the system is consistent. Thus σ²(A) = −A. In the decomposition A = B + zC over F49 the fixed part satisfies 2B = 0, so B vanishes. Conversely solve for C using y/z and check t C² − H = λ U₁ U₂ with λ nonzero. Multiplying the congruences by z and substituting A = zC recovers the original certificate. Splitting each coefficient on 1 and i gives twelve scalar equations in eight unknowns over F7. [pcc:unverified]
+
+All map coefficients are in F7. Seventh powers permute the systems, preserve inconsistency and transport C to t³ times its coefficientwise conjugate. Every pair except (O,O) has period four because squared Frobenius negates both entries. The implementation checks disjointness, closure, full rank and every output digit. A changed constant, an omitted t in the norm and plain conjugation of C all failed on both nonzero representative witnesses. [pcc:unverified]
+
+The reduction concerns the auxiliary geometric kernel. It does not move the original scalar problem to a smaller field. The number of systems excludes matrix construction, expansion, normalization, transport and verification. Comparing 21 larger systems with 81 quartic systems by count alone would be misleading.
