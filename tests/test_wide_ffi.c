@@ -84,6 +84,22 @@ int main(void)
     uint64_t sx[4] = {98765, 0, 0, 0}, hx[9];
     CHECK(caw_mul(k1, hx, G, sx) == CA_OK);
     CHECK(caw_dlog(k1, G, hx, &o, x, NULL) == CA_ERR_UNSUPPORTED);
+
+    /* An operand that is not on the curve.  caw_is_identity and caw_equal are
+     * predicates, so they must answer 0; they used to return CA_ERR_INVALID
+     * through the DEC macro, which is 1 and so reads as "true" -- an off-curve
+     * point reported itself as the identity and compared equal to everything. */
+    {
+        uint64_t off[9];
+        memcpy(off, Q, sizeof(off));
+        off[0] ^= 1; /* perturb one limb of x: almost surely off the curve */
+        if (!caw_validate(k1, off)) {
+            CHECK(caw_is_identity(k1, off) == 0);
+            CHECK(caw_equal(k1, off, Q) == 0);
+            CHECK(caw_equal(k1, Q, off) == 0);
+            CHECK(caw_equal(k1, off, off) == 0);
+        }
+    }
     caw_free(k1);
 
     /* ---- rho in a 36-bit subgroup of a 256-bit curve ---- */
@@ -139,21 +155,6 @@ int main(void)
     caw_u256_format(zs, buf, sizeof(buf));
     CHECK(strcmp(buf, "123456789012345678901234567890") == 0);
 
-    /* An operand that is not on the curve.  caw_is_identity and caw_equal are
-     * predicates, so they must answer 0; they used to return CA_ERR_INVALID
-     * through the DEC macro, which is 1 and so reads as "true" -- an off-curve
-     * point reported itself as the identity and compared equal to everything. */
-    {
-        uint64_t off[9];
-        memcpy(off, Q, sizeof(off));
-        off[0] ^= 1; /* perturb one limb of x: almost surely off the curve */
-        if (!caw_validate(k1, off)) {
-            CHECK(caw_is_identity(k1, off) == 0);
-            CHECK(caw_equal(k1, off, Q) == 0);
-            CHECK(caw_equal(k1, Q, off) == 0);
-            CHECK(caw_equal(k1, off, off) == 0);
-        }
-    }
     printf("wide FFI: secp256k1 mul/intervals, rho subgroup, PH on 128-bit Zp, helpers ok\n");
     TEST_MAIN_END();
 }
