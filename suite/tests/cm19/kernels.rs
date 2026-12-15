@@ -4647,10 +4647,10 @@ impl ComplementSearch {
             }
         }
     }
-    fn visit(&mut self, i: usize) {
+    fn visit(&mut self, i: usize, finish: &mut impl FnMut(&mut Self)) {
         self.counts[i] += 1;
         if i == 5 {
-            self.finish();
+            finish(self);
             return;
         }
         for l in (if i == 4 { 4 } else { 0 })..=i {
@@ -4667,7 +4667,7 @@ impl ComplementSearch {
                         self.stack[i + 1] =
                             [(a + s * p).rem_euclid(K_ORDER), (b + s * q).rem_euclid(121)];
                         self.word[i] = (l, j, k, s);
-                        self.visit(i + 1);
+                        self.visit(i + 1, finish);
                     }
                 }
             }
@@ -4708,7 +4708,7 @@ fn cm19_complement_six() {
         counts: [0; 6],
         hits: 0,
     };
-    search.visit(0);
+    search.visit(0, &mut ComplementSearch::finish);
     assert_eq!(search.counts, [1, 11, 484, 47916, 8433216, 834888384]);
     println!(
         "{}",
@@ -4807,4 +4807,61 @@ fn cm19_trace_five_classes() {
         }
     }
     println!("{}", serde_json::json!({"counts":counts,"witness":witness}));
+}
+
+#[test]
+fn cm19_trace_six_classes() {
+    let powers = shift_scalars();
+    let orbit = signed_orbits(powers[1]);
+    let mut search = ComplementSearch {
+        powers,
+        allowed: Vec::new(),
+        filter: Vec::new(),
+        stack: [[1, 1]; 6],
+        word: [(0, 0, 0, 0); 6],
+        counts: [0; 6],
+        hits: 0,
+    };
+    let mut counts = [0u64; 11];
+    search.visit(0, &mut |path| {
+        let [x, y] = path.stack[5];
+        let label = orbit[x as usize].abs();
+        for j in 0..6 {
+            let [u, v] = path.stack[j];
+            if orbit[u as usize].abs() != label {
+                continue;
+            }
+            for s in [1, -1] {
+                if (y + s * v) % 11 != 0 {
+                    continue;
+                }
+                for (k, &p) in powers.iter().enumerate().take(if j == 5 { 6 } else { 11 }) {
+                    let primary = (y + s * v * (1 + 22 * k as i64)).rem_euclid(121);
+                    if primary == 0 || (x + s * u * p) % K_ORDER != 0 {
+                        continue;
+                    }
+                    let h = (primary / 11) as usize;
+                    if counts[h] == 0 {
+                        path.word[5] = (5, j, k, s);
+                        let mut d = [[0; 11]; 7];
+                        d[0][0] = 1;
+                        for (i, (l, r, t, sign)) in path.word.into_iter().enumerate() {
+                            d[i + 1] = digit_sum(&d, ((l, 0, 1), (r, t, sign)));
+                        }
+                        assert_eq!(trace_scalar(d[6]), h);
+                        println!(
+                            "{}",
+                            serde_json::json!({"k":h,"digits":d[6],"word":path.word})
+                        );
+                    }
+                    counts[h] += 1;
+                }
+            }
+        }
+    });
+    assert_eq!(search.counts, [1, 11, 484, 47916, 8433216, 834888384]);
+    println!(
+        "{}",
+        serde_json::json!({"prefixes":search.counts,"counts":counts})
+    );
 }
