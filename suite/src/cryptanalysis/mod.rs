@@ -99,6 +99,7 @@
 pub mod aes;
 pub mod ai_schoof;
 pub mod algebra_cache;
+pub mod atjcs_tensor_jet_ic;
 pub mod aut_folded_rho;
 pub mod auto_attack;
 pub use crypto_analysis_core::avalanche;
@@ -267,6 +268,8 @@ pub mod prime_split_graph_replay;
 pub use prime_field_auxiliary_ic as prime_auxiliary_index_calculus;
 pub mod quantum_estimator;
 pub mod quantum_coordinate;
+pub mod quartic_parity;
+pub mod quartic_symmetry;
 pub mod quartic_order;
 pub mod quartic_two_count;
 pub mod quasi_subfield;
