@@ -2270,3 +2270,77 @@ fn cm19_single_row() {
     assert_eq!(multiplicities[0], 12);
     assert!(multiplicities[1..].iter().all(|&m| m == 1));
 }
+
+fn normalize_row([a, b]: [i64; 2]) -> ([i64; 2], i64) {
+    let pivot = if a % 11 != 0 { a } else { b };
+    let inv = (1..121)
+        .find(|&k| (k * pivot).rem_euclid(121) == 1)
+        .unwrap();
+    ([a, b].map(|x| (x * inv).rem_euclid(121)), inv)
+}
+
+#[test]
+fn cm19_readout_lifts() {
+    use std::collections::{BTreeMap, BTreeSet, VecDeque};
+    let mut shortest = BTreeMap::from([([1, 0], 0usize)]);
+    let mut queue = VecDeque::from([[1, 0]]);
+    while let Some(row @ [a, b]) = queue.pop_front() {
+        let depth = shortest[&row];
+        for child in [[a, 3 * b - a], [3 * a + 5 * b, b]] {
+            let next = normalize_row(child).0;
+            shortest.entry(next).or_insert_with(|| {
+                queue.push_back(next);
+                depth + 1
+            });
+        }
+    }
+    let diameter = *shortest.values().max().unwrap();
+    let mut words = BTreeMap::new();
+    let mut counts = Vec::new();
+    for n in 0..=diameter.min(17) {
+        let before = words.len();
+        for code in 0..1usize << n {
+            let [a, b, _, _] = (0..n).rev().fold(ID, |m, i| successors(m)[(code >> i) & 1]);
+            let (row, inv) = normalize_row([a, b]);
+            words.entry(row).or_insert((n, code, inv));
+        }
+        counts.push(words.len() - before);
+    }
+    println!(
+        "{}",
+        json!({"reached":shortest.len(),"diameter":diameter,"new":counts})
+    );
+    assert_eq!(words.len(), 132);
+    assert_eq!(words.len(), shortest.len());
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let (table, t) = primary_table(f);
+    let tt = f.add(t, t);
+    let coeff = quotient(COMPLEMENT);
+    let mut results = BTreeMap::<_, BTreeSet<_>>::new();
+    for ([a, b], (n, code, inv)) in words {
+        assert_eq!(n, shortest[&[a, b]]);
+        let base = [a % 11, b % 11];
+        let x = (-base[1]).rem_euclid(11);
+        let y = base[0];
+        let value = (a * x + b * y) % 121;
+        assert_eq!(value % 11, 0);
+        assert!(results.entry(base).or_default().insert(value / 11));
+        for (u, v) in [(x, y), (11, 0), (0, 11)] {
+            let mut pair = [f.add(table[u as usize], t), f.add(table[v as usize], tt)];
+            for i in (0..n).rev() {
+                pair = run_action(f, pair, &((code >> i) & 1, 1));
+            }
+            let out = short_admit(f, pair[0], 0, Arm::Quotient, Some(coeff), true).unwrap();
+            assert_eq!(
+                leading(f, inv % 11, out),
+                table[((a * u + b * v) % 121) as usize]
+            );
+        }
+    }
+    assert_eq!(results.len(), 12);
+    for (row, outputs) in results {
+        assert_eq!(outputs.len(), 11);
+        println!("{}", json!({"base":row,"outputs":outputs}));
+    }
+}
