@@ -2943,3 +2943,80 @@ fn cm19_residual_kernels() {
     assert_eq!(totals.len(), 5);
     assert!(totals.values().all(|&v| v == 20));
 }
+
+#[test]
+fn cm19_splitting_fields() {
+    use num_bigint::BigInt as Z;
+    type O = [Z; 2];
+    let multiply = |[a, b]: &O, [c, d]: &O| [a * c - b * d * 7, a * d + b * c - b * d * 3];
+    let divide = |x: &O, [a, b]: &O| {
+        let denominator = a * a - a * b * 3 + b * b * 7;
+        let z = multiply(x, &[a - b * 3, -b]);
+        z.iter()
+            .all(|v| v % &denominator == Z::from(0))
+            .then(|| z.map(|v| v / &denominator))
+    };
+    let delta = [Z::from(-1), Z::from(1)];
+    let numerator = |n: i64| {
+        let mut p = [Z::from(1), Z::from(0)];
+        for _ in 0..n {
+            let [a, b] = p;
+            p = [-&b * 7, a - b * 3];
+        }
+        p[0] -= 1;
+        p
+    };
+    for e in [11, 22, 33, 44, 55, 66, 110, 121] {
+        let z = numerator(e);
+        let trace = divide(&z, &delta).unwrap();
+        let mut quotient = divide(&trace, &delta).unwrap();
+        if e == 121 {
+            quotient = divide(&quotient, &delta).unwrap();
+        }
+        let mut degrees = Vec::new();
+        for residue in 1..11 {
+            let norm = |[a, b]: [i128; 2]| a * a - 3 * a * b + 7 * b * b;
+            let alpha @ [a, b] = (-6..=6i128)
+                .flat_map(|i| (-1..=1i128).map(move |j| [i, j]))
+                .filter(|[i, j]| (i + j).rem_euclid(11) == residue)
+                .min_by_key(|&x| norm(x))
+                .unwrap();
+            let m = norm(alpha);
+            let zero = |x| ring_mul(x, [a - 3 * b, -b], m) == [0, 0];
+            let times = if m == 1 {
+                1
+            } else {
+                let t = (1..=10)
+                    .find(|&n| {
+                        let [x, y] = ring_power(n, m);
+                        zero([x - 1, y])
+                    })
+                    .unwrap();
+                let characteristic = if m == 4 { 2 } else { m as i64 };
+                if e % t == 0 {
+                    characteristic
+                } else {
+                    t / gcd(e, t)
+                }
+            };
+            let factor = alpha.map(Z::from);
+            let left = multiply(&quotient, &factor);
+            let right = multiply(&trace, &factor);
+            let mut sum = [0, 0];
+            for j in 1..=times {
+                let power = ring_power(e * (j - 1), m);
+                sum = [sum[0] + power[0], sum[1] + power[1]];
+                let target = numerator(e * j);
+                let split = j == times;
+                assert_eq!(zero(sum), split);
+                assert_eq!(divide(&target, &left).is_some(), split);
+                assert_eq!(divide(&target, &right).is_some(), split);
+            }
+            degrees.push(e * times);
+        }
+        if e == 11 {
+            assert_eq!(degrees[1], 33);
+        }
+        println!("{}", json!({"degree":e,"splitting":degrees}));
+    }
+}
