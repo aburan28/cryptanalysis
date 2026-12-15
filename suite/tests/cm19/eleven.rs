@@ -804,3 +804,140 @@ fn cm19_product_normalization() {
         );
     }
 }
+
+#[derive(Copy, Clone, Debug, PartialEq)]
+enum Order {
+    Before,
+    After,
+    Fast,
+}
+
+fn ordered(
+    f: Field,
+    input: [Point; 2],
+    word: &str,
+    order: Order,
+    coeff: [i64; 3],
+) -> Option<[Point; 2]> {
+    let fast = order == Order::Fast;
+    let project = |p: Point| {
+        if fast && p.is_none_or(|(x, y)| x[1..] == [0; 10] && y[1..] == [0; 10]) {
+            Some(p)
+        } else {
+            short_admit(f, p, 16_341_293, Arm::Quotient, Some(coeff), true)
+        }
+    };
+    let both = |[p, q]| project(p).zip(project(q)).map(|(x, y)| [x, y]);
+    let mut pair = if order == Order::After {
+        input
+    } else {
+        both(input)?
+    };
+    for bit in word.bytes() {
+        let [p, q] = pair;
+        let x = if bit == b'0' { q } else { p };
+        let pi = if fast { x } else { f.pi(x) };
+        let twice = f.add(x, x);
+        let triple = f.add(twice, x);
+        let v = if bit == b'0' { twice } else { x };
+        let neg = f.add(pi, v).map(|(a, b)| (a, scale(-1, b)));
+        pair = match bit {
+            b'0' => [f.add(p, neg), triple],
+            b'1' => [triple, f.add(q, neg)],
+            _ => unreachable!(),
+        };
+    }
+    if order == Order::After {
+        both(pair)
+    } else {
+        Some(pair)
+    }
+}
+
+fn order_panel(order: Order) -> Vec<Cost> {
+    use super::elliptic_a::{add_base, mul_base, points, EP};
+    let embed = |p: EP| p.map(|(x, y)| (digits(i64::from(x)), digits(i64::from(y))));
+    let oracle = |word: &str, mut p: EP, mut q: EP| {
+        for bit in word.bytes() {
+            (p, q) = match bit {
+                b'0' => (add_base(p, mul_base(q, 8)), mul_base(q, 3)),
+                b'1' => (mul_base(p, 3), add_base(q, mul_base(p, 9))),
+                _ => unreachable!(),
+            };
+        }
+        [embed(p), embed(q)]
+    };
+    take_cost();
+    let f = Field { a: 1, b: 1 };
+    assert!(f.irreducible());
+    let coeff = quotient(16_341_293);
+    let setup = take_cost();
+    let x = digits(9);
+    let seed = f.checked(x, f.pow(f.rhs(x), (SIZE + 1) / 4));
+    let s = f.times(16_341_293, seed);
+    let t = f.times(121, seed);
+    let two = f.add(t, t);
+    let st = f.add(s, t);
+    let offsets = [[None, None], [t, two], [st, two], [st, f.add(s, two)]];
+    let ps = points();
+    assert_eq!(ps.len(), 11);
+    let mut panels = Vec::new();
+    for [i, j] in offsets {
+        let mut inputs = Vec::new();
+        for &p in &ps {
+            for &q in &ps {
+                inputs.push(([f.add(embed(p), i), f.add(embed(q), j)], p, q));
+            }
+        }
+        panels.push(inputs);
+    }
+    let fixture = take_cost();
+    let mut costs = vec![setup, fixture];
+    println!(
+        "{}",
+        json!({"order":format!("{order:?}"),"setup":setup,"fixture":fixture})
+    );
+    for word in ["0", "1", "01", "10", "01010", "10101"] {
+        for (index, inputs) in panels.iter().enumerate() {
+            let mut counts = [0; 4];
+            for &(pair, p, q) in inputs {
+                let result = ordered(f, pair, word, order, coeff);
+                for (sum, value) in counts.iter_mut().zip(take_cost()) {
+                    *sum += value;
+                }
+                let expected = (index < 2).then(|| oracle(word, p, q));
+                assert_eq!(result, expected);
+                if word == "10101" {
+                    assert_eq!(expected, (index < 2).then(|| oracle("01010", p, q)));
+                }
+                take_cost();
+            }
+            costs.push(counts);
+            println!(
+                "{}",
+                json!({"order":format!("{order:?}"),"word":word,"panel":index,"calls":inputs.len(),"cost":counts})
+            );
+        }
+    }
+    costs
+}
+
+#[test]
+fn cm19_chain_order() {
+    let early = order_panel(Order::Before);
+    let late = order_panel(Order::After);
+    let fast = order_panel(Order::Fast);
+    assert_eq!(early, order_panel(Order::Before));
+    assert_eq!(&early[..2], &late[..2]);
+    assert_eq!(&early[..2], &fast[..2]);
+    for i in 0..6 {
+        for j in [2, 3] {
+            let k = 2 + 4 * i + j;
+            assert_eq!(early[k], fast[k]);
+            println!(
+                "{}",
+                json!({"index":i,"rejected":j,"early_cheaper":early[k][0]<late[k][0]})
+            );
+        }
+    }
+}
