@@ -151,3 +151,85 @@ fn cm19_eleven_obstruction() {
         json!({"a":f.a,"b":f.b,"order":order,"cofactor":cofactor,"index":index,"S":s,"eleven_S":points[11],"fixed":fixed,"checked":121})
     );
 }
+
+// Companion arithmetic only. The columns are the images of 1 and pi.
+type Matrix = [i64; 4];
+const ID: Matrix = [1, 0, 0, 1];
+const PI: Matrix = [0, -7, 1, -3];
+
+fn product([a, b, c, d]: Matrix, [e, f, g, h]: Matrix, n: i64) -> Matrix {
+    [a * e + b * g, a * f + b * h, c * e + d * g, c * f + d * h].map(|x| x.rem_euclid(n))
+}
+fn power(mut a: Matrix, mut k: i64, n: i64) -> Matrix {
+    let mut r = ID;
+    while k > 0 {
+        if k % 2 == 1 {
+            r = product(r, a, n);
+        }
+        a = product(a, a, n);
+        k /= 2;
+    }
+    r
+}
+fn root(mut r: i64, n: i64) -> i64 {
+    let mut m = 11;
+    while m < n {
+        let lifts: Vec<_> = (0..11)
+            .map(|i| r + i * m)
+            .filter(|x| (x * x + 3 * x + 7) % (11 * m) == 0)
+            .collect();
+        assert_eq!(lifts.len(), 1);
+        r = lifts[0];
+        m *= 11;
+    }
+    r
+}
+#[test]
+fn cm19_minimum_exponent() {
+    for v in 0..=6 {
+        let d = 11i64.pow(v);
+        let exponent = 11 * d;
+        let n = 11 * exponent;
+        let g = power(PI, d, n);
+        let [a, b, c, h] = g;
+        let det = ((a - 1) * (h - 1) - b * c).rem_euclid(n);
+        assert_eq!(det % exponent, 0);
+        assert_ne!(det, 0);
+        let column = |r: i64| [r + 3, 0, 1, 0];
+        let l = root(1, n);
+        let s = column(l);
+        let t = column(root(7, n));
+        let reduce = |x: Matrix| x.map(|z| z.rem_euclid(exponent));
+        assert_eq!(product(PI, s, n), s.map(|z| z * l % n));
+        assert_eq!(product(g, s, exponent), reduce(s));
+        assert_ne!(product(g, s, n), s);
+        assert_ne!(product(g, t, 11), t.map(|z| z % 11));
+        for u in [1, 2, 5, 10, 13] {
+            let whole = power(PI, d * u, n);
+            assert_eq!(product(whole, s, exponent), reduce(s));
+            assert_ne!(product(whole, s, n), s);
+            let mut trace = [0; 4];
+            for _ in 0..u {
+                let next = product(g, trace, n);
+                trace = std::array::from_fn(|i| (next[i] + ID[i]) % n);
+            }
+            let inv = (0..u)
+                .map(|i| 1 + i * exponent)
+                .find(|x| x % u == 0)
+                .unwrap()
+                / u;
+            let projection = trace.map(|x| x * inv % exponent);
+            assert_eq!(product(projection, s, exponent), reduce(s));
+            assert_eq!(product(whole, t, 11) == t.map(|x| x % 11), u == 10);
+            if u == 10 {
+                let other = t.map(|x| x * d % exponent);
+                assert_ne!(other, [0; 4]);
+                assert_eq!(product(projection, other, exponent), [0; 4]);
+            }
+        }
+        println!(
+            "{}",
+            json!({"v":v,"degree":d,"exponent":exponent,"det_next_digit":det/exponent,"lift":l,"multipliers":[1,2,5,10,13]})
+        );
+    }
+}
