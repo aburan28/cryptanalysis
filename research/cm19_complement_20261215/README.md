@@ -1049,3 +1049,7 @@ By CY all four additions would have to be used. If the third did not consume the
 [CZ](cz/tests.stdout) at 7b3f40fb7 reached exactly 140 × 176 × 275 × 121 = 819,896,000 prefixes with no completion. Thus after any minimum-addition single comparison the stable retraction needs five or six more additions. CX attains six. The bound allows any number of free signed shifts and concerns this comparison model only. It does not cover arbitrary branching or a different map on R. [pcc:unverified]
 
 Build the Joint admission report from reports with two passes of pdflatex on run-20261215T2214Z/reuse.tex. The [integrated target](combined-cz/tests.stdout) and [isolated lint](lint-cz/command) share a source revision.
+
+## DA. The sampled chains miss
+
+[DA](da/tests.stdout) at c06df7092 tried 2,293,760 sampled triples with replacement and 328,007,680 fourth steps without a completion. The initial sum always involved the last element of the sorted key. This misses entire graph shapes and is no lower bound. [pcc:unverified]
