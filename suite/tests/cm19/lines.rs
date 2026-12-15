@@ -151,3 +151,79 @@ fn cm19_primitive_lines() {
         json!({"lines":lines,"rational":rational,"vectors":vectors,"nonzero_graph_kernel":killed})
     );
 }
+
+// Coordinates of a+b*pi in the cyclic basis chosen in the field test.
+// For vector q evaluate a q + b pi(q) independently of the line norm.
+fn apply(coef: Vector, q: Vector) -> Vector {
+    let pi = Vector(-7 * q.1, q.0 - 3 * q.1);
+    q.scale(coef.0).add(pi.scale(coef.1))
+}
+
+#[test]
+fn cm19_projective_lines() {
+    let zero = Vector(0, 0);
+    let one = Vector(1, 0);
+    let w = one.w();
+    let mut hist = [[0u32; 5]; 4];
+    let mut residues = [0u32; 10];
+    let mut lost = [0u32; 10];
+    let mut lines = 0;
+    for (alpha, gamma) in (0..81).flat_map(|x| {
+        (0..81).flat_map(move |y| {
+            let a = Vector(x, y);
+            std::iter::once((a, one)).chain((x % 3 == 0 && y % 3 == 0).then_some((one, a)))
+        })
+    }) {
+        lines += 1;
+        let slot = if gamma == one {
+            (alpha.0 % 3 + 3 * (alpha.1 % 3)) as usize
+        } else {
+            9
+        };
+        residues[slot] += 1;
+        let mut counts = [0u32; 4];
+        // Derive the predicted order directly from the two polynomial
+        // coefficients, without using the companion action in this step.
+        let z0 = 2 * alpha.0 + 2 * gamma.0 - 7 * gamma.1;
+        let z1 = 2 * alpha.1 + gamma.0 - gamma.1;
+        let height = (1..=4u32)
+            .take_while(|&h| z0 % 3i64.pow(h) == 0 && z1 % 3i64.pow(h) == 0)
+            .count();
+        for i in 0..81 {
+            for j in 0..81 {
+                let q = Vector(i, j);
+                let (mut x, mut y) = (apply(alpha, q), apply(gamma, q));
+                for (n, count) in counts.iter_mut().enumerate() {
+                    (x, y) = (x.add(y.w().scale(-1)), y.scale(3));
+                    if (x, y) == (zero, zero) {
+                        *count += 1;
+                        assert_eq!(q.scale(3i64.pow(height.min(n + 1) as u32)), zero);
+                    }
+                }
+            }
+        }
+        for (depth, count) in counts.into_iter().enumerate() {
+            let h = height.min(depth + 1);
+            assert_eq!(count, 9u32.pow(h as u32), "{alpha:?} {gamma:?} {depth}");
+            hist[depth][h] += 1;
+        }
+        if counts[0] > 1 {
+            lost[slot] += 1;
+        }
+        if alpha == w && gamma == one {
+            assert_eq!(counts, [9; 4]);
+        }
+        // 40 = -1/2 modulo 81 represents the lift (-w:2).
+        if alpha == w.scale(40) && gamma == one {
+            assert_eq!(counts, [9, 81, 729, 6561]);
+        }
+    }
+    assert_eq!(lines, 7290);
+    assert_eq!(residues, [729; 10]);
+    assert_eq!(lost, [0, 0, 0, 0, 0, 729, 0, 0, 0, 0]);
+    println!(
+        "{}",
+        json!({"lines":lines,"residues":residues,"noninjective":lost,
+        "sizes":[1,9,81,729,6561],"depths":hist})
+    );
+}
