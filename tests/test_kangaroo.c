@@ -215,7 +215,7 @@ int main(void)
         const uint64_t kp_ = 2000003, kn = 1000001, gw = 361777;
         const uint64_t hi = UINT64_MAX, lo = UINT64_MAX - 500;
         CHECK(ca_group_zp_init(&kg, kp_, kn) == CA_OK);
-        uint64_t kw[4] = {gw, 0, 0, 0};
+        const uint64_t kw[4] = {gw, 0, 0, 0};
         CHECK(ca_group_encode(&kg, &kgen, kw));
         for (int32_t dpb = 0; dpb <= 7; dpb++) {
             for (int i = 0; i < 4; i++) {

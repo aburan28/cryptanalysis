@@ -1472,7 +1472,10 @@ ca_status ca_linsolve_mod_prime_mt(const ca_spmat *A, const uint64_t *b, uint64_
                  * every unknown marked known.  A zero right-hand side is a
                  * vacuous row and is still dropped.  indexcalc.c emits exactly
                  * this row shape and relies on the solver reporting it. */
-                if (b[i] % q != 0) { rc = CA_ERR_SINGULAR; goto out2; }
+                if (b[i] % q != 0) {
+                    rc = CA_ERR_SINGULAR;
+                    goto out2;
+                }
                 continue;
             }
             if (ca_spmat_add_row(&Ared, tc, tv, n) != CA_OK) { rc = CA_ERR_NOMEM; goto out2; }
