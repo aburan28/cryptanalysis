@@ -36,3 +36,17 @@ CM19.poleUnits gives explicit multiplicative inverses of N, R (called V in Lean)
 ## H certificate reduction
 
 The same characteristic-seven ring interface handles the conjugation of two base digits, the seventh-power twist, its squared multiplier, the norm scaling and the vanishing fixed component. The general module argument derives the sign of the solution from injectivity, equivariance and the sign of the data. Rank and equivariance for the particular fibre matrices still require the written argument and the finite controls. No field construction or geometric torsion instance is imported.
+
+## J generic kernel certificate
+
+[Generic.lean](CM19/Generic.lean) works uniformly in any commutative ring of characteristic seven. In particular take the polynomial ring in W over F7[X]/m. The displayed equations hold as polynomial identities including repeated factors, because the variable W is unrestricted in every such ring. The tangent calculation uses a unit 2Y. Results still require the conventional geometric interpretation of the elliptic group law and of the principal divisor.
+
+| Declaration | Polynomial content |
+|---|---|
+| tangentCriterion, simpleDivisorRoots | The doubling abscissa test is equivalent to m(X)=0 under the slope and curve laws. The derivative of m is a unit on its zero scheme. |
+| graphUnits | Inverses of f, the secant denominator, both leading coefficients, the norm multiplier and the ordinate factor |
+| graphSecant, graphOnCurve | The secant through πQ and −Q gives these coordinates, which satisfy the target equation |
+| firstCongruence, secondCongruence | Explicit cubic quotients before monic normalization |
+| normCertificate | The full norm after clearing the two unit leading coefficients |
+
+The [second Rust receipt](../generic-j2/tests.stdout) prints the quotient polynomials and inverses. Lean checks the values directly with ring normalization. No native Rust arithmetic is trusted by the proof.

@@ -11,7 +11,7 @@ The [pre-execution derivation](DERIVATION.md) gives the formulas and the geometr
 | Rational fibres and class sums | 11 inputs and 121 historical rows matched | [Six release tests](test-f/tests.stdout) |
 | Split geometric kernel | Nine principal pairs and 72 negatives, including all witness coefficients for positives | [Complete CLI output](qualification/cli.stdout) |
 | Existing split-model regression controls | Five passed separately | [Balanced tests](balanced/cm19-balanced.stdout) |
-| Core Lean | Six coordinate identities, seven conditional group results and six certificate lemmas | [Scope and assumptions](formal/PROOF_MAP.md) |
+| Core Lean | 27 explicit theorems including eight generic certificate checks | [Scope and assumptions](formal/PROOF_MAP.md) |
 
 These are unsigned fixed-instance checks. The proof of properness and the Jacobian interpretation remain written mathematics. The formal statements require explicit hypotheses. No new PCC claim, solver timing, paid storage or independent certification. [pcc:unverified]
 
@@ -39,7 +39,7 @@ The [original invocation](qualification/cli.argv) used a separately hashed read-
 
 Builds [A](build-a/) and [B](build-b/) lacked tracked native dependencies. [C](build-c/) compiled and remained unexecuted. [D](strict-d/) failed strict lint and [E](test-e/) lacked a newly merged fixture. Rust 1.100.1 Clippy with warnings denied exited 101 on [base](stable-base/) and [feature](stable-head/). All 41 diagnostics match from the first error through EOF. Later targets remain unqualified. The comparison script checks this failure without suppressing warnings.
 
-1. Completed the certificate comparison below. Measure the work of reconstruction against an exhaustive check with shared fibres.
+1. Completed the certificate comparison below. The paired source counts and generic certificate are complete.
 2. Instantiate the formal hypotheses for the proper Jacobian maps. Keep the rational table separate from geometric torsion.
 3. Evaluate complete same-target costs only with a controlled baseline and full construction charges. The original prime-field scalar problem remains open.
 
@@ -89,3 +89,5 @@ Write A = Y T and T = T₀ + T₁ W + T₂ W² + T₃ W³. The two congruences f
     T₃ = 2 + 2X + 3X² + 4X³.
 
 With U₁,U₂ the two monic moduli, the exact norm is f T² − H = (3+X+X²+3X³) U₁ U₂. The multiplier is a unit. The earlier multiplicity argument therefore applies in every geometric component. The symbolic construction at 4cfcd345 takes no witness or point list as input. Changing the constant in T or the ordinate multiplier in the first congruence invalidated the equations. Specialization then recovered the eight nonzero witnesses. The origin was supplied separately. The negative cells still rely on the prior complete solve. This is a prime-field description of the kernel certificates. No reduction of the order-eleven scalar problem follows. [pcc:unverified]
+
+The [Lean certificate](formal/CM19/Generic.lean) also gives a check independent of finite enumeration. For the tangent slope a at Q with 2Y a unit, (2Y)²(a²−3X) = −3m(X). The equality of the doubled and original abscissas therefore cuts out m = 0. A finite nonidentity point cannot equal its double, so this means 2Q = −Q. The derivative m′ = 4f is a unit on these roots. The [auxiliary Rust record](generic-j2/tests.stdout) prints the six inverses, slope factor and both quotient polynomials. The formal identities check the corresponding values in every characteristic-seven commutative ring subject to the stated hypotheses. [pcc:unverified]
