@@ -259,6 +259,58 @@ fn theta_ratio(z: &Series, t: &Series, b: usize) -> Option<Series> {
     )
 }
 
+// Integral signed-cone expansion of Λ(t)Θ(Z^b,t)/Θ(Z,t).
+// Independent enumeration keeps the ν=0 reflection paired before evaluating Z.
+fn cone_ratio(z: &Series, t: &Series, b: i64) -> Option<Series> {
+    let precision = i64::try_from(t.0.len() - 1).ok()?;
+    let triangular = |i: i64| i * (i - 1) / 2;
+    let mut result = z.integer(0);
+    let mut accumulate = |l: i64, nu: i64, k: i64, sign: i128| -> Option<()> {
+        let degree = triangular(l) + triangular(nu + 1) + nu * k;
+        if degree > precision {
+            return Some(());
+        }
+        let parity = if (l + nu).rem_euclid(2) == 0 { 1 } else { -1 };
+        let term = t.pow(degree as usize).mul(&signed_pow(z, b * l + k)?);
+        result = result.add(&term.scale(sign * parity));
+        Some(())
+    };
+
+    for j in 0..=precision + 1 {
+        if triangular(-j) > precision {
+            break;
+        }
+        for k in 0..b * (2 * j + 1) {
+            accumulate(-j, 0, k, 1)?;
+        }
+    }
+    for l in -(precision + 1)..=precision + 1 {
+        let exponent_l = triangular(l);
+        if exponent_l > precision {
+            continue;
+        }
+        for nu in -(precision + 1)..=precision + 1 {
+            if nu == 0 {
+                continue;
+            }
+            let remaining = precision - exponent_l - triangular(nu + 1);
+            if remaining < 0 {
+                continue;
+            }
+            if nu > 0 {
+                for k in 0..=remaining / nu {
+                    accumulate(l, nu, k, 1)?;
+                }
+            } else {
+                for k_abs in 1..=remaining / -nu {
+                    accumulate(l, nu, -k_abs, -1)?;
+                }
+            }
+        }
+    }
+    Some(result)
+}
+
 struct TateNet<'a> {
     u: &'a Series,
     v: &'a Series,
@@ -321,6 +373,17 @@ fn check_net_formula(family: &Family, u: &Series, v: &Series) -> Option<bool> {
     let one = u.integer(1);
     let w = |i, j| net.entry(i, j);
     let quotient = net.quotient(1, -1, 3)?;
+    let mut lambda = family.t.integer(1);
+    for n in 1..family.t.0.len() {
+        lambda = lambda.mul(&family.t.integer(1).sub(&family.t.pow(n)).pow(3));
+    }
+    // Compare the signed form against the triple product for an ordinary
+    // argument and at Z=1, where a raw theta quotient would divide by zero.
+    for z in [u.mul(&v.inverse()?), one.clone()] {
+        if cone_ratio(&z, &family.t, 3)? != lambda.mul(&theta_ratio(&z, &family.t, 3)?) {
+            return Some(false);
+        }
+    }
     // A Ward identity, with normalized anchors at (1,0), (0,1), (1,1).
     let lhs = w(3, 2)?.mul(&w(1, 0)?).mul(&w(1, 0)?.pow(2));
     let rhs = w(3, 1)?

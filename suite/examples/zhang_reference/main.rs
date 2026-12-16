@@ -6,8 +6,11 @@ use num_bigint::{BigInt, BigUint};
 use num_traits::{Signed, ToPrimitive, Zero};
 use std::collections::BTreeMap;
 mod binary;
+mod gaussian;
 mod interpolate;
+mod precision;
 mod prime;
+mod scalar_node;
 mod shells;
 mod tate;
 mod toy;
@@ -304,8 +307,14 @@ fn demo() -> Result<(), &'static str> {
     if !binary::check_public_fields() || !prime::check_public_field() {
         return Err("Certicom field point relation check failed");
     }
-    if !tate::check_fixture() || !interpolate::check_fixture() || !shells::check_fixture() {
-        return Err("Tate, interpolation or shell coefficient check failed");
+    if !tate::check_fixture()
+        || !interpolate::check_fixture()
+        || !shells::check_fixture()
+        || !scalar_node::check_fixture()
+        || !gaussian::check_fixture()
+        || !precision::check_fixture()
+    {
+        return Err("Tate, interpolation, shell, scalar-node or Gaussian check failed");
     }
     Ok(())
 }
