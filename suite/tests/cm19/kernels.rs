@@ -7593,3 +7593,46 @@ fn cm19_elliptic_planes() {
         serde_json::json!({"span_ranks":histogram,"frobenius_eleven":t,"possible_orbits":orbit_options})
     );
 }
+
+fn binary_remainder(mut x: u64, d: u64) -> u64 {
+    while x != 0 && x.ilog2() >= d.ilog2() {
+        x ^= d << (x.ilog2() - d.ilog2());
+    }
+    x
+}
+fn binary_coprime(mut x: u64, mut y: u64) -> bool {
+    while y != 0 {
+        (x, y) = (y, binary_remainder(x, y));
+    }
+    x == 1
+}
+fn branch_cycles(n: u32, limit: u32, p: u64, target: u64) -> (usize, usize) {
+    if n == 0 {
+        return (1, usize::from(p == target));
+    }
+    let mut result = (0, 0);
+    for k in 1..=limit.min(n) {
+        let (a, b) = branch_cycles(n - k, k, p ^ (p << k), target);
+        result.0 += a;
+        result.1 += b;
+    }
+    result
+}
+#[test]
+fn cm19_branch_cycles() {
+    let p = trace_kernel_polynomial()
+        .into_iter()
+        .fold(0u64, |v, x| (v << 1) | (x & 1) as u64);
+    assert_eq!(p ^ (p << 1) ^ (p << 2), 1 | (1 << 11) | (1 << 22));
+    assert_eq!(binary_remainder((1 << 33) | 1, p), 0);
+    for k in 1..33 {
+        assert!(binary_coprime(p, (1 << k) | 1));
+    }
+    let counts = branch_cycles(22, 22, 1, p ^ (p << 2));
+    assert_eq!(counts, (1002, 0));
+
+    println!(
+        "{}",
+        serde_json::json!({"binary":format!("{p:b}"),"order":33,"partitions":counts.0,"matches":counts.1})
+    );
+}
