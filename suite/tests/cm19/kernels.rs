@@ -8616,3 +8616,128 @@ fn cm19_mixed_units() {
         );
     }
 }
+
+fn correction_box<const N: usize>(
+    basis: &[(Transport, Transport)],
+    mut f: impl FnMut(Transport, [i64; N]),
+) {
+    assert_eq!(basis.len(), N);
+    let mut word = [-15; N];
+    let mut v = [1; 4];
+    for &(_, inv) in basis {
+        v = transport_product(v, transport_power(inv, 15));
+    }
+    let reset: [Transport; N] = std::array::from_fn(|i| transport_power(basis[i].1, 30));
+    loop {
+        f(v, word);
+        let mut k = 0;
+        while k < N && word[k] == 15 {
+            word[k] = -15;
+            v = transport_product(v, reset[k]);
+            k += 1;
+        }
+        if k == N {
+            break;
+        }
+        word[k] += 1;
+        v = transport_product(v, basis[k].0);
+    }
+}
+fn canonical_transport(mut v: Transport) -> (i64, bool) {
+    let flip = v[1] > 5;
+    if flip {
+        for j in 1..4 {
+            v[j] = TRANSPORT_MODULI[j] - v[j];
+        }
+    }
+    let key = v
+        .into_iter()
+        .zip(TRANSPORT_MODULI)
+        .fold(0, |a, (x, m)| a * m + x);
+    (key, flip)
+}
+fn check_word(word: [i64; 9], negative: bool, target: Transport) {
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let basis = correction_basis();
+    let mut v = if negative {
+        [1, 10, 22, 710490]
+    } else {
+        [1; 4]
+    };
+    for ((x, y), k) in basis.into_iter().zip(word) {
+        let a = if k < 0 { y } else { x };
+        v = transport_product(v, transport_power(transport_vector(a, &parts), k.abs()));
+    }
+    assert_eq!(v, target);
+    for (i, m) in TRANSPORT_MODULI.into_iter().enumerate() {
+        let mut value = short_unit(1, 1);
+        if negative {
+            value[0][0] = -1;
+        }
+        for ((x, y), k) in basis.into_iter().zip(word) {
+            for _ in 0..k.abs() {
+                value = cyclo_product(value, if k < 0 { y } else { x })
+                    .map(|p| p.map(|t| t.rem_euclid(m)));
+            }
+        }
+        if i == 0 {
+            assert_eq!(graph_ratio(value, &parts), [target[i], 0]);
+        } else {
+            let pi = FULL_FROBENIUS.rem_euclid(m);
+            let s = trace_power(pi, m - 2, m);
+            let got = value
+                .into_iter()
+                .rev()
+                .fold(0, |a, [b, c]| (a * s + b + c * pi).rem_euclid(m));
+            assert_eq!(got, target[i]);
+        }
+    }
+}
+#[test]
+fn cm19_short_corrections() {
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let basis =
+        correction_basis().map(|(x, y)| (transport_vector(x, &parts), transport_vector(y, &parts)));
+    let mut table = std::collections::HashMap::with_capacity(31usize.pow(4));
+    let mut entries = Vec::new();
+    correction_box::<4>(&basis[..4], |v, w| {
+        let (key, flip) = canonical_transport(v);
+        let prev = table.insert(key, entries.len());
+        entries.push((w, flip, prev));
+    });
+    let rest = basis[4..].iter().map(|&(v, t)| (t, v)).collect::<Vec<_>>();
+    let goals = [[12732, 1, 1, 1], [12732, 3, 20, 670227]];
+    let mut solutions = [Vec::new(), Vec::new()];
+    let mut checked = 0;
+    correction_box::<5>(&rest, |v, w| {
+        checked += 1;
+        for (i, target) in goals.iter().enumerate() {
+            let (key, flip) = canonical_transport(transport_product(v, *target));
+            let mut entry = table.get(&key).copied();
+            while let Some(index) = entry {
+                let (left, sign, prev) = entries[index];
+                let mut word = [0; 9];
+                word[..4].copy_from_slice(&left);
+                word[4..].copy_from_slice(&w);
+                let negative = sign != flip;
+                check_word(word, negative, *target);
+                solutions[i].push((
+                    word.map(i64::abs).into_iter().max().unwrap(),
+                    word.map(i64::abs).iter().sum::<i64>(),
+                    word,
+                    negative,
+                ));
+                entry = prev;
+            }
+        }
+    });
+    assert_eq!(checked, 31_i64.pow(5));
+    assert_eq!(entries.len(), 31usize.pow(4));
+    for s in &mut solutions {
+        s.sort();
+    }
+    println!(
+        "{}",
+        serde_json::json!({"left":entries.len(),"keys":table.len(),"right":checked,"solutions":solutions})
+    );
+}

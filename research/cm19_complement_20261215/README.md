@@ -1609,3 +1609,9 @@ In generator order the exponents (435530370,1481371650,958451010,1748515890,0,0)
 Taking ratio one also gives arbitrary invertible actions on D by rational automorphisms of each underlying exceptional target. Indeed the corresponding unit stabilizes its graph, as does the inverse. This does not assert polarization preservation. The quotient action on rational points is identified via the rational bijections of FW. These large exponents give existence without a practical evaluation bound. [pcc:unverified]
 
 Build the Quotient cycle report from reports with two passes of pdflatex on run-20261216T0157Z/cycle.tex. The [integrated target](combined-fz/tests.stdout) and [isolated lint](lint-fz/command) share a source revision.
+
+## GA. Mixed cyclotomic units
+
+Choose a primitive nineteenth root ξ such that its sum over nonzero quadratic residue exponents equals π+1. The other sum is −π−2 by the quadratic Gauss sum identity. For i from one to four put s=σⁱ and vᵢ=s⁻¹⁰∏(1−ξʳs), over the nine residues. This belongs to D₀ by invariance. Complex conjugation gives −vᵢ because the residues sum to zero modulo nineteen and 20−9=11. Changing only ξ to its inverse gives a companion whose product with vᵢ is the centered sum of length nineteen in s. Since 19·7=133 is one modulo eleven, multiplying the companion by the centered sum of length seven in s¹⁹ gives an integral inverse. [pcc:unverified]
+
+[GA](ga/tests.stdout) at 7c1af125f expands all 512 subsets, checks both identities in the order and verifies the actions and inverses in all four components. It independently evaluates each rational component by Horner substitution. The ordered list for GB consists of the first five FZ units followed by v₁ through v₄. No assertion of linear independence is needed. [pcc:unverified]
