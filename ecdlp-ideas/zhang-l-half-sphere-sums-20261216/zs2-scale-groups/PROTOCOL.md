@@ -1,0 +1,120 @@
+# ZS-2 protocol: does the (9.3) scale-group product concentrate?
+
+Preregistered 2026-12-16, before any number was computed. Frozen at the commit
+that adds this file; a change after the first result is a dated amendment below
+and says what it changes and why.
+
+Study `zhang-l-half-sphere-sums-20261216/zs2-scale-groups`, PR #2973, branch
+`aburan28/admiring-edison-9k3xhl`. Follow-up to the constant map of PR #2970.
+
+## 1. The question
+
+Zhang's sphere-sum schedule pays `n^{d/2}` per frequency tuple, (10.2):
+
+```
+2^{O(sqrt n + d log log(n+4))} (1 + X_n)^d n^{O(1)}  <=  D* n^{d/2}
+```
+
+and `(1 + X_n)^d = n^{(d/2)(1+o(1))}` only because `X_n = sqrt(n log2 n)`. The
+factor is the scale-group count of (9.3),
+
+```
+N_G = prod_i (1 + 2 J_i),    J_i = ceil(log2(2 A_0 L_i)) = O(X_n),
+```
+
+from Section 9.2: each of the `d` interval restrictions is smoothed by
+
+```
+Phi(x) = int_{-inf}^{x} e^{-pi v^2} dv,          F = Phi - 1/2,
+E_sigma(u) = Phi((u - beta)/sigma) - Phi((u - beta - L)/sigma),   beta = a - 1/2,
+E_{sigma_0} + sum_{j=1..J} (E_{sigma_j} - E_{2 sigma_j}),         sigma_j = L / 2^j,
+```
+
+and the `d` telescopes are **multiplied out**, each scale term split at its two
+endpoints, giving `1 + 2J_i` terms per coordinate and `N_G` groups in all.
+
+PR #2970 showed this is the only exponent that matters: `e_outer = 10` is slack,
+no single lever reaches strictly below `sqrt6`, and this one (`smooth-cutoffs`,
+the `nu` axis) lands exactly on it and appears in every two-axis route below it.
+
+**Question.** Of the `N_G` groups, how many does the error budget actually need?
+
+## 2. Hypotheses
+
+* **H0 (the paper's bound is tight).** The needed count grows like the full
+  product: `k(J) ~ J^d`, i.e. fitted `gamma = d`. Then `nu = 2` is real, the
+  `smooth-cutoffs` axis is dead as stated, every two-axis route below `sqrt6`
+  dies with it, and only the three-axis routes of PR #2970 survive.
+* **H1 (scales share).** `gamma <= d/2`, which is the `nu = 4` the constant map
+  needs for `c = sqrt6`.
+* **H2 (simplex concentration).** `|C_g|` decays geometrically in the *sum* of
+  the group's scale indices, `|C_g| <~ 2^{-kappa sum_i j_i}` with `kappa > 0`,
+  so the needed groups are the simplex `{sum_i j_i <= A}` with `A` set by the
+  precision, not by `J`. Then the needed count is `C(A+d, d)`, the `J`-dependence
+  disappears (`gamma = 0`) and the whole factor becomes `2^{O(d log log n)}` —
+  already absorbed in `D*`.
+
+H2 implies H1. The mechanism H2 predicts: `E_{sigma_j} - E_{2 sigma_j}` is
+supported within `O(sigma_j)` of an endpoint, so a group with scale indices
+`(j_1..j_d)` draws on a corner of relative volume `prod_i 2^{-j_i}`.
+
+## 3. Instance family
+
+Lattice `z in Z^d` in a box `|z_i| <= N`, Gaussian weight and quadratic phase as
+in Section 9, intervals as the `d` restrictions:
+
+```
+W(z) = exp(-pi |z|^2 / R^2) * e(Q(z)),   Q(z) = sum_{i<=k} q_{ik} z_i z_k + sum_i c_i z_i,
+restriction i:  z_i in [a_i, a_i + L),    beta_i = a_i - 1/2,
+S_sharp  = sum_z W(z) prod_i 1[z_i in [a_i, a_i + L)],
+S_smooth = sum_z W(z) prod_i E_{sigma_J}(z_i),
+C_g      = sum_z W(z) prod_i T_{t_i}(z_i)   for a group g = (t_1..t_d),
+```
+
+with `T_0 = E_{sigma_0}`, `T_{2j-1}` and `T_{2j}` the left and right endpoint
+pieces of `E_{sigma_j} - E_{sigma_{j-1}}`, so `sum_t T_t = E_{sigma_J}` exactly
+and there are `1 + 2J` terms per coordinate, as in (9.3).
+
+Grid: `d in {1, 2, 3}` (and `d = 4` at a reduced box if it fits in memory),
+`L in {1, 2, 4, 8, 16}` so `J = ceil(log2(2 A_0 L))` with `A_0 = 4` sweeps
+`J = 3..7`, `R = 24`, `N = 4R = 96`, three instances per cell from the seed
+manifest. `q_{ik}, c_i, a_i` drawn uniformly from a seeded splitmix64 stream;
+seeds and streams recorded in `seeds.json` before the run (policy
+`isogeny-labs/experiment-seeds/v1`).
+
+## 4. Predictions, observables, criteria
+
+| id | observable | prediction | falsified if |
+|---|---|---|---|
+| P1 | `|S_smooth - S_sharp|` | at most `d * 2 * e^{-pi A_0^2} * sum_z |W(z)|`, the paper's own smoothing bound at half-integer endpoints | any cell exceeds it |
+| P2 | `k(J, eps)`, the least `k` with `|sum of the k largest-magnitude C_g - S_smooth| <= eps |S_smooth|`, `eps in {2^-10, 2^-20}` | H2: `gamma ~ 0`; H1: `gamma <= d/2`; H0: `gamma ~ d` | the fitted `gamma` and its spread over instances decide between them |
+| P3 | `log2 max{|C_g| : sum_i j_i = m}` against `m` | slope `-kappa` with `kappa >= 1` | slope `> -0.25` (no geometric decay) |
+| P4 | simplex rule: least `A` with `{sum_i j_i <= A}` meeting `eps`, and its count `C(A+d, d)` | `A` set by `eps`, not by `J` | `A` grows with `J` at fixed `eps` |
+
+**Positive control (the measurement can see a product).** Replace the telescope
+by an equal-mass partition of each interval into `1 + 2J` equal pieces. Every
+group then carries comparable mass, so the same pipeline must report
+`gamma ~ d`, `kappa ~ 0` and `k ~ N_G`. If it does not, the pipeline cannot
+certify concentration anywhere and the run is void.
+
+**Precision floor.** Everything is double precision; a cell whose
+`|S_smooth|` is below `2^-30` times the absolute mass is reported and excluded
+from the `eps = 2^-20` fits.
+
+## 5. What a result here would and would not mean
+
+Numerics on toy instances cannot establish a worst-case bound. A confirmed H2
+is evidence that the `n^{d/2}` factor of (10.2) is an artifact of multiplying
+per-coordinate scale counts, and a conjecture — with a stated mechanism — for
+the author to prove or refute; it is **not** a proof, not an implementation of
+Sections 5-10, and not a measurement of any curve. A confirmed H0 is a negative
+result that closes the `smooth-cutoffs` axis and, with it, every two-axis route
+below `sqrt6` found in PR #2970. `[pcc:unverified]` either way.
+
+## 6. Artifacts
+
+`PROTOCOL.md` (this file), `seeds.json`, `results.jsonl`, `REPORT.md`,
+`TABLES.md`, `REPORT.pdf`, `figures/`. Instrument:
+`suite/src/cryptanalysis/zhang_scale_groups.rs` with
+`suite/examples/zhang_scale_groups_run.rs`; unit tests cover `Phi`, the exact
+telescope identity, the term count `1 + 2J`, P1 on a tiny cell and the control.
