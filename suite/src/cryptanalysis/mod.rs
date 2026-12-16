@@ -120,6 +120,7 @@ pub mod certicom_dlp_cli;
 pub mod cga_hnc;
 pub mod cheon_attack;
 pub mod cheon_lift;
+pub mod cheon_screen_set;
 pub mod cheon_selector;
 pub mod cheon_cert_screen;
 pub mod cheon_tail_screen;
