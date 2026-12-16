@@ -829,3 +829,11 @@ For finite nonzero P in the degree-eleven field and nonzero K on the degree-ten 
 ## GP. Reuse a single coefficient projection
 
 Accelerate GO by first checking a single degree-eleven basis coefficient in the cyclotomic convolution and verifying all surviving candidates. Compare all outputs and include the extra filter work. Use a second panel of valid tuples with all levels, both signs and at least two rational anchors, and retain adverse cases. State whether the product and addition rankings change. Same limits as AC. [pcc:unverified]
+
+## GQ. Exact admission beyond the primary tower
+
+For a general geometric representative derive a kernel test from its Frobenius defect. Separate the eleven-primary and exceptional components by small scalars, including a guard against other orders. Determine whether annihilation by rational CM endomorphisms alone can identify a specified graph. Test the alternative of recognizing the union of admissible graphs via a single alternating pairing with Frobenius. Verify the criterion for all projective directions on each of the five sources, counting zero and the coordinate axes separately. Use the finite torsion model and distinguish it from extension-field evaluation. Same limits as AC. [pcc:unverified]
+
+## GR. Recognition of one specified graph
+
+Given an explicit nonzero generator for a graph as a line over the quadratic Frobenius field, test membership by orthogonality to the generator and its Frobenius translate. Determine the number of independent prime-field linear conditions needed, the effect of an omitted condition and the fields of definition of the inputs and pairing values. Compare with GQ and verify the pairwise tests on the finite torsion model without enumerating the entire four-dimensional space. Same limits as AC. [pcc:unverified]

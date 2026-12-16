@@ -1146,4 +1146,37 @@ theorem scalarExtent : (11:Nat)*351=3861 ∧ 11*22=242 ∧ 11*3197=35167 := by d
 #print axioms momentIdentity
 #print axioms scalarExtent
 
+
+theorem towerTwist : (7:Nat)^5+1-33=11*1525 ∧ 7^5%11=10 := by decide
+
+theorem rotatePowers : (7:Nat)^11%11=7 ∧ 322%10=2 ∧ 351%10=1 ∧ 7^2%11=5 := by decide
+
+theorem towerReturns :
+    (7^2+7:Nat)%11=1 ∧ 7^3%11=2 ∧ 5554^3%19183=14804 := by decide
+
+theorem towerPanel :
+    (916400+713100:Nat)+257650=930500+956650 ∧
+    458506+85731+199845+192960=937042 ∧ 937042-839542=97500 := by decide
+
+theorem slotNumerator (n d m x a y u v:R)
+    (h:m*d=n) (i:u=m*m-x-a) (j:v=m*(x-u)-y) :
+    u*d^2=n^2-(x+a)*d^2 ∧ v*d^3=n*(x*d^2-u*d^2)-y*d^3 := by grind
+
+theorem towerLine (x y a b h r:R) :
+    (-y-b)*(h-a)=(r-b)*(x-a) ↔ a*y+b*x=h*(y+b)+r*(x-a) := by grind
+
+theorem towerCounts : (295305:Nat)*141+14955*11=41802510 ∧
+    46805*141+184170*11=8625375 := by decide
+
+theorem coefficientCheck (u v w z:R) (h:u+v=w+z) : u-w=z-v := by grind
+
+#print axioms towerTwist
+#print axioms rotatePowers
+#print axioms towerReturns
+#print axioms towerPanel
+#print axioms slotNumerator
+#print axioms towerLine
+#print axioms towerCounts
+#print axioms coefficientCheck
+
 end CM19
