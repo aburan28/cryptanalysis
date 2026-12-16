@@ -46,6 +46,23 @@ pub fn recovery_amplitude(s: u64, h: u64, d: u64) -> BigUint {
     (BigUint::one() << (h * (s + 1))) * BigUint::from(d)
 }
 
+/// `Nat.clog 2 D` for an arbitrary positive `BigInt`.
+pub fn nat_clog2_big(d: &BigInt) -> u64 {
+    if *d <= BigInt::one() { return 0; }
+    let x = (d - BigInt::one()).magnitude().clone();
+    x.bits()
+}
+
+/// Lean `Moment.bits s h D` with arbitrary-precision `D`.
+pub fn recovery_bits_big(s: u64, h: u64, d: &BigInt) -> u64 {
+    h * (s + 1) + nat_clog2_big(d) + 4
+}
+
+/// Lean `Moment.amplitude s h D` with arbitrary-precision `D`.
+pub fn recovery_amplitude_big(s: u64, h: u64, d: &BigInt) -> BigInt {
+    (BigInt::one() << (h * (s + 1)) as usize) * d
+}
+
 /// Lean `Moment.Centered k z`: strict centred signed range in both parts.
 pub fn centered(k: u64, z: &GaussianInt) -> bool {
     let bound = BigInt::one() << k;

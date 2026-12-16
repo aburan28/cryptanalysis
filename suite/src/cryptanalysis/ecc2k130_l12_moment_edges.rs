@@ -5,7 +5,7 @@ use num_bigint::BigInt;
 use num_rational::BigRational;
 use num_traits::{One, Zero};
 
-use crate::cryptanalysis::ecc2k130_l12_gaussian_int::GaussianQ;
+use crate::cryptanalysis::ecc2k130_l12_gaussian_int::{GaussianInt, GaussianQ};
 use crate::cryptanalysis::ecc2k130_l12_integral::{eval_at, Pair, taylor};
 use crate::cryptanalysis::ecc2k130_l12_transfer::{GMod, Transfer};
 
@@ -338,6 +338,124 @@ fn invert_den_mod2k(mut d: BigInt, k: u64) -> BigInt {
     t
 }
 
+fn gcd_big(mut a: BigInt, mut b: BigInt) -> BigInt {
+    if a < BigInt::zero() { a = -a; }
+    if b < BigInt::zero() { b = -b; }
+    while !b.is_zero() {
+        let r = &a % &b;
+        a = b;
+        b = r;
+    }
+    a
+}
+
+fn lcm_big(a: BigInt, b: &BigInt) -> BigInt {
+    if a.is_zero() || b.is_zero() { return BigInt::zero(); }
+    let g = gcd_big(a.clone(), b.clone());
+    (a / g) * b
+}
+
+/// Common positive integer clearing the Gaussian-rational denominators of
+/// `quadratic(Q,u,c)` (Lean `Moment.denominator_exists`).
+pub fn common_polynomial_denominator(
+    q: &[Vec<GaussianQ>],
+    u: &[GaussianQ],
+    c: &GaussianQ,
+) -> BigInt {
+    let mut d = BigInt::one();
+    let mut absorb = |x: &GaussianQ, d: &mut BigInt| {
+        *d = lcm_big(d.clone(), x.re.denom());
+        *d = lcm_big(d.clone(), x.im.denom());
+    };
+    for row in q {
+        for x in row { absorb(x, &mut d); }
+    }
+    for x in u { absorb(x, &mut d); }
+    absorb(c, &mut d);
+    d
+}
+
+/// Full Lean `Moment.recover` readout for Gaussian-rational quadratic data:
+/// builds `edges`/`vertexVector`, picks `commonScale`, `denominator`, and
+/// `bits`, evaluates `pathTotal` over `Z[i]/(2^k)`, and returns the unique
+/// centered Gaussian integer `z` with
+/// `z / amplitude = integrateTaylor(Q,u,c,N)`.
+pub struct RecoveredMomentIntegral {
+    pub z: GaussianInt,
+    pub denominator: BigInt,
+    pub common_scale: u64,
+    pub recovery_bits: u64,
+    pub amplitude: BigInt,
+}
+
+pub fn recover_rational_integral(
+    n: usize,
+    q: &[Vec<GaussianQ>],
+    u: &[GaussianQ],
+    c: &GaussianQ,
+    n_order: usize,
+) -> Result<RecoveredMomentIntegral, String> {
+    use crate::cryptanalysis::ecc2k130_l12_gaussian_int::{
+        centered, recovery_amplitude_big, recovery_bits_big,
+        recover_centered_from_path_total, GaussianInt,
+    };
+    use crate::cryptanalysis::ecc2k130_l12_integral::taylor_denominator_big;
+    use crate::cryptanalysis::ecc2k130_l12_transfer::{
+        common_scale_gq_data, path_total, residue_blocks_from_gq, residue_vector_from_gq,
+        Transfer,
+    };
+    if q.len() != n || u.len() != n || q.iter().any(|r| r.len() != n) {
+        return Err("quadratic dimension mismatch".into());
+    }
+    for i in 0..n {
+        for j in 0..n {
+            if q[i][j] != q[j][i] {
+                return Err("quadratic form matrix is not symmetric".into());
+            }
+        }
+    }
+    let d = common_polynomial_denominator(q, u, c);
+    if d <= BigInt::zero() {
+        return Err("nonpositive common denominator".into());
+    }
+    let d_big = taylor_denominator_big(n as u64, &d, n_order as u64);
+    let (blocks, verts_q, states) = build_gq_transfer_edges(n, q, u, c, n_order)?;
+    let h = common_scale_gq_data(&blocks, &verts_q);
+    let k = recovery_bits_big(n as u64, h, &d_big);
+    let blocks_mod = residue_blocks_from_gq(k, h, &blocks)?;
+    let verts_mod = residue_vector_from_gq(k, h, &verts_q)?;
+    let slots = n_order + n + 1;
+    let tr = Transfer {
+        k,
+        states: states.len(),
+        slots,
+        blocks: blocks_mod,
+    };
+    let root = states
+        .iter()
+        .position(|s| s.iter().all(|x| x.is_none()))
+        .ok_or("root state missing")?;
+    let zero_states: Vec<usize> = states
+        .iter()
+        .enumerate()
+        .filter(|(_, s)| s.iter().all(|x| x.is_some()))
+        .map(|(i, _)| i)
+        .collect();
+    let path = path_total(n, &tr, &verts_mod, root, &zero_states, n_order + 1)?;
+    let z = recover_centered_from_path_total(k, &d_big, &path.z)?;
+    if !centered(k, &z) {
+        return Err("recovered Gaussian integer is not strictly centered".into());
+    }
+    let amplitude = recovery_amplitude_big(n as u64, h, &d_big);
+    Ok(RecoveredMomentIntegral {
+        z,
+        denominator: d_big,
+        common_scale: h,
+        recovery_bits: k,
+        amplitude,
+    })
+}
+
 /// Compute `integrateTaylor` using exact rational tensor quadrature.
 pub fn integrate_taylor_reference(
     dim: usize,
@@ -346,22 +464,22 @@ pub fn integrate_taylor_reference(
     c: &GaussianQ,
     n_order: usize,
 ) -> Result<GaussianQ, String> {
-    let r_q = MapRational;
     let pair = eval_at(dim, &BigRational::one(), n_order, |x| {
-        let _ = &r_q;
-        let mut val = c.re.clone();
+        let mut re = c.re.clone();
+        let mut im = c.im.clone();
         for i in 0..dim {
-            val += &u[i].re * &x[i];
+            re += &u[i].re * &x[i];
+            im += &u[i].im * &x[i];
             for j in 0..dim {
-                val += &q[i][j].re * &x[i] * &x[j];
+                let w = &x[i] * &x[j];
+                re += &q[i][j].re * &w;
+                im += &q[i][j].im * &w;
             }
         }
-        (val, BigRational::zero())
+        (re, im)
     })?;
     Ok(GaussianQ::new(pair.0, pair.1))
 }
-
-struct MapRational;
 
 #[cfg(test)]
 mod tests {
@@ -478,6 +596,38 @@ mod tests {
         let expected = GaussianInt::new(BigInt::from(72i64), BigInt::zero());
         assert_eq!(z, expected);
         assert!(centered(k, &z));
+    }
+
+    #[test]
+    fn full_moment_recover_matches_complex_rational_integral() {
+        use num_rational::BigRational;
+        // 2D complex Gaussian-rational quadratic with nontrivial fractional data.
+        let rat = |a: i64, b: i64| BigRational::new(BigInt::from(a), BigInt::from(b));
+        let gq = |a: i64, b: i64, c: i64, d: i64| {
+            GaussianQ::new(rat(a, b), rat(c, d))
+        };
+        let n = 2usize;
+        let q = vec![
+            vec![gq(1, 2, 1, 4), gq(1, 4, -1, 8)],
+            vec![gq(1, 4, -1, 8), gq(-1, 2, 1, 2)],
+        ];
+        let u = vec![gq(1, 4, -1, 4), gq(1, 8, 1, 8)];
+        let c = gq(1, 2, -1, 4);
+        let n_order = 2usize;
+        let rec = recover_rational_integral(n, &q, &u, &c, n_order).unwrap();
+        let reference = integrate_taylor_reference(n, &q, &u, &c, n_order).unwrap();
+        // y = z / amplitude must equal the exact rational Taylor integral.
+        let amp = BigRational::from_integer(rec.amplitude.clone());
+        let y_re = BigRational::from_integer(rec.z.re.clone()) / &amp;
+        let y_im = BigRational::from_integer(rec.z.im.clone()) / &amp;
+        assert_eq!(y_re, reference.re);
+        assert_eq!(y_im, reference.im);
+        // And the recovered numerator is the scaled exact denominator times I.
+        let dref = &rec.denominator;
+        let scaled_re = &reference.re * dref;
+        let scaled_im = &reference.im * dref;
+        assert_eq!(scaled_re.denom(), &BigInt::one());
+        assert_eq!(scaled_im.denom(), &BigInt::one());
     }
 
 }

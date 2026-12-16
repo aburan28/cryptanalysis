@@ -230,15 +230,19 @@ mod tests {
 
 /// Lean `Moment.denominator s d N = d^N * N! * ((2N+1)!)^s`.
 pub fn taylor_denominator(s: u64, d: u64, n: u64) -> BigInt {
+    taylor_denominator_big(s, &BigInt::from(d), n)
+}
+
+/// Arbitrary-precision `Moment.denominator`.
+pub fn taylor_denominator_big(s: u64, d: &BigInt, n: u64) -> BigInt {
     let mut dn = BigInt::one();
-    for _ in 0..n { dn *= BigInt::from(d); }
+    for _ in 0..n { dn *= d; }
     let nf = factorial(n);
-    let mut two_n_plus_1_fact = factorial(2 * n + 1);
+    let two_n_plus_1_fact = factorial(2 * n + 1);
     let mut denom = dn * nf;
     for _ in 0..s {
         denom *= &two_n_plus_1_fact;
     }
-    two_n_plus_1_fact = two_n_plus_1_fact; // keep variable used
     denom
 }
 
