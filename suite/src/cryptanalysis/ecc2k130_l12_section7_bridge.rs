@@ -1111,6 +1111,38 @@ pub fn site_outer_factor(
 
 /// Evaluate one Section 7 plan-rectangle cell value by summing its retained
 /// sites through the Moment centered readout.
+pub fn evaluate_cell_moment_with_transport(
+    tr: &RationalTransport,
+    a_box: &[i64],
+    b: &[u64],
+    l: &[QRat],
+    d_phase: &QRat,
+    plan: &[TagMode],
+    v: &RectIndex,
+    P: u64,
+    taylor_order: usize,
+    retention_bound: &QRat,
+    pi_ratio: &QRat,
+) -> Result<(C64, usize), String> {
+    let r = plan.len();
+    if r == 0 { return Err("empty plan".into()); }
+    let delta_i = spacing(P, r);
+    if delta_i == 0 { return Err("zero rectangle spacing".into()); }
+    let delta = BigRational::from_integer(BigInt::from(delta_i));
+    let zero_x = vec![(BigRational::zero(), BigRational::zero()); r];
+    let c0 = centers(a_box, b, &delta, plan, v, &zero_x)?;
+    let p0 = tr.state_at(l, &c0)?;
+    let sites = retained_sites(&tr.tau, &p0, retention_bound)?;
+    let mut total = C64::zero();
+    for y in &sites {
+        let (q, u, c) = site_exponent_quadratic(tr, l, a_box, b, &delta, plan, v, y)?;
+        let z = moment_cube_integral(&q, &u, &c, pi_ratio, taylor_order)?;
+        let coef = site_outer_factor(tr, l, a_box, b, &delta, plan, v, &p0, y, d_phase)?;
+        total = total.add(coef.mul(z));
+    }
+    Ok((total, sites.len()))
+}
+
 pub fn evaluate_cell_moment(
     a_int: &[Vec<i64>],
     m: u64,
@@ -1128,13 +1160,6 @@ pub fn evaluate_cell_moment(
     let r = plan.len();
     if r == 0 { return Err("empty plan".into()); }
     let tr = transport_for_plan(a_int, m, b, plan)?;
-    let delta_i = spacing(P, r);
-    if delta_i == 0 { return Err("zero rectangle spacing".into()); }
-    let delta = BigRational::from_integer(BigInt::from(delta_i));
-    let zero_x = vec![(BigRational::zero(), BigRational::zero()); r];
-    let c0 = centers(a_box, b, &delta, plan, v, &zero_x)?;
-    let p0 = tr.state_at(l, &c0)?;
-    let sites = retained_sites(&tr.tau, &p0, retention_bound)?;
     let local_pi;
     let pi_ratio = match pi_ratio {
         Some(x) => x,
@@ -1143,14 +1168,99 @@ pub fn evaluate_cell_moment(
             &local_pi
         }
     };
-    let mut total = C64::zero();
-    for y in &sites {
-        let (q, u, c) = site_exponent_quadratic(&tr, l, a_box, b, &delta, plan, v, y)?;
-        let z = moment_cube_integral(&q, &u, &c, pi_ratio, taylor_order)?;
-        let coef = site_outer_factor(&tr, l, a_box, b, &delta, plan, v, &p0, y, d_phase)?;
-        total = total.add(coef.mul(z));
+    evaluate_cell_moment_with_transport(
+        &tr, a_box, b, l, d_phase, plan, v, P, taylor_order, retention_bound, pi_ratio,
+    )
+}
+
+/// All Section 7 smoothing plans for a box of side lengths `b` at precision
+/// `P`: each axis independently chooses the coarse tag or one of the four
+/// signed endpoint tags at each dyadic level `0..depth_i-1`.
+pub fn smoothing_plans(P: u64, b: &[u64]) -> Result<Vec<Vec<TagMode>>, String> {
+    if b.is_empty() { return Err("empty box".into()); }
+    if b.iter().any(|&x| x == 0) { return Err("box side lengths must be positive".into()); }
+    let mut per_axis: Vec<Vec<TagMode>> = Vec::with_capacity(b.len());
+    for &bi in b {
+        let depth = levels(P, bi);
+        let mut choices = vec![TagMode::Coarse];
+        for level in 0..depth as usize {
+            for endpoint_first in [true, false] {
+                for sign_plus in [true, false] {
+                    choices.push(TagMode::Fine { level, endpoint_first, sign_plus });
+                }
+            }
+        }
+        per_axis.push(choices);
     }
-    Ok((total, sites.len()))
+    let mut out: Vec<Vec<TagMode>> = vec![Vec::new()];
+    for choices in per_axis {
+        let mut next = Vec::with_capacity(out.len() * choices.len());
+        for prefix in &out {
+            for tag in &choices {
+                let mut v = prefix.clone();
+                v.push(tag.clone());
+                next.push(v);
+            }
+        }
+        out = next;
+    }
+    Ok(out)
+}
+
+/// Configuration for the Section 7 all-plan box evaluator.
+#[derive(Clone, Debug)]
+pub struct Section7BoxConfig {
+    pub precision: u64,
+    pub taylor_order: usize,
+    /// Override of the rational approximation of pi (defaults to `piApprox P`).
+    pub pi_ratio_override: Option<QRat>,
+    /// Override of the retained-site ell bound (defaults to `70^2 P`).
+    pub retention_bound_override: Option<QRat>,
+}
+
+/// Sum the Moment cell values over an explicit list of smoothing plans and
+/// all of their `Smoothing.rectangles P plan` rectangles.  This is the
+/// reusable core used by both the full all-plan evaluator and focused tests.
+pub fn evaluate_phase_plans_moment(
+    phase: &QuadraticPhase,
+    plans: &[Vec<TagMode>],
+    cfg: &Section7BoxConfig,
+) -> Result<(C64, usize), String> {
+    let data = quadratic_phase_to_theta_data(phase)?;
+    let a_box: Vec<i64> = phase.box_axes.iter()
+        .map(|ax| ax.low.checked_sub(1).ok_or("box start overflow".to_string()))
+        .collect::<Result<Vec<_>, _>>()?;
+    let b: Vec<u64> = phase.box_axes.iter().map(|ax| ax.len).collect();
+    let local_pi = cfg.pi_ratio_override.clone().unwrap_or_else(|| pi_approx(cfg.precision));
+    let bound = cfg.retention_bound_override.clone().unwrap_or_else(|| {
+        BigRational::from_integer(BigInt::from(70u64 * 70u64 * cfg.precision))
+    });
+    let mut total = C64::zero();
+    let mut cells = 0usize;
+    for plan in plans {
+        if plan.len() != phase.dim { return Err("plan dimension mismatch".into()); }
+        let tr = transport_for_plan(&data.a_int, data.modulus, &b, plan)?;
+        let rects = rectangles(cfg.precision, plan)?;
+        for v in &rects {
+            let (val, _) = evaluate_cell_moment_with_transport(
+                &tr, &a_box, &b, &data.l, &data.d, plan, v,
+                cfg.precision, cfg.taylor_order, &bound, &local_pi,
+            )?;
+            total = total.add(val);
+            cells += 1;
+        }
+    }
+    Ok((total, cells))
+}
+
+/// Full Section 7 all-plan rectangle aggregation for one quadratic-phase box.
+pub fn evaluate_phase_box_section7(
+    phase: &QuadraticPhase,
+    cfg: &Section7BoxConfig,
+) -> Result<(C64, usize), String> {
+    let b: Vec<u64> = phase.box_axes.iter().map(|ax| ax.len).collect();
+    let plans = smoothing_plans(cfg.precision, &b)?;
+    evaluate_phase_plans_moment(phase, &plans, cfg)
 }
 
 #[cfg(test)]
@@ -1419,6 +1529,48 @@ mod tests {
         // Box start -1 => reference center -1/2; retained sites -1 and 0.
         assert_eq!(sites, 2);
         assert!((val.re - 2.0).abs() < 1e-12 && val.im.abs() < 1e-12);
+    }
+
+    #[test]
+    fn smoothing_plans_enumerate_all_dyadic_groups() {
+        // P=1, b=1 => radius=1 => depth = ceil(log2(4)) = 2; each axis has
+        // 1 + 4*2 = 9 tags, so two axes give 81 plans.
+        let plans = smoothing_plans(1, &[1, 1]).unwrap();
+        assert_eq!(plans.len(), 81);
+        for axis in 0..2 {
+            let count_coarse = plans.iter().filter(|p| p[axis] == TagMode::Coarse).count();
+            assert_eq!(count_coarse, 9);
+            let count_level1 = plans.iter().filter(|p| matches!(p[axis], TagMode::Fine { level: 1, .. })).count();
+            assert_eq!(count_level1, 9 * 4);
+        }
+    }
+
+    #[test]
+    fn explicit_plan_subset_sum_wires_cells_and_config() {
+        let phase = QuadraticPhase::new(
+            1,
+            7,
+            vec![vec![0i64]],
+            vec![0i64],
+            0,
+            vec![crate::cryptanalysis::ecc2k130_l12_phase::BoxAxis { low: 0, len: 1 }],
+        ).unwrap();
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 0,
+            pi_ratio_override: Some(qrat(314159, 100000)),
+            retention_bound_override: Some(qrat(1, 1)),
+        };
+        let plans = vec![vec![TagMode::Coarse]];
+        let (sum, cells) = evaluate_phase_plans_moment(&phase, &plans, &cfg).unwrap();
+        assert_eq!(cells, 1);
+        let (single, sites) = evaluate_phase_cell_moment(
+            &phase, &plans[0], &RectIndex::zero(1), 1, 0,
+            cfg.retention_bound_override.as_ref().unwrap(),
+            cfg.pi_ratio_override.as_ref(),
+        ).unwrap();
+        assert_eq!(sites, 2);
+        assert!((sum.re - single.re).abs() < 1e-12 && (sum.im - single.im).abs() < 1e-12);
     }
 
 }
