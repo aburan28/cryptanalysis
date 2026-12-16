@@ -8076,3 +8076,66 @@ fn cm19_direct_planes() {
         serde_json::json!({"other_prime_residues":possible,"degree":EXCEPTIONAL.pow(2),"action":action})
     );
 }
+
+#[test]
+fn cm19_prime_class_order() {
+    let g = [-4, -1];
+    assert_eq!(mul(g, conj(g)), [11, 0]);
+    let u = [105, 70];
+    assert_eq!(add(mul(u, u), [11 * 46 * 46, 0]), [1, 0]);
+    assert!(norm(u) < 153 * 153 && 11 * 46 * 46 < 153 * 153);
+    assert!(306_i64.pow(2) * 11 < 33_i64.pow(4));
+    let mut av = Vec::new();
+    let mut bv = Vec::new();
+    direct_disk(66 * 66, |x| av.push(x));
+    direct_disk(20 * 20, |x| bv.push(x));
+    assert_eq!(
+        av.len(),
+        norm_buckets(4356).iter().map(Vec::len).sum::<usize>()
+    );
+    assert_eq!(
+        bv.len(),
+        norm_buckets(400).iter().map(Vec::len).sum::<usize>()
+    );
+    for (gen, root) in [(g, 1), (conj(g), 7)] {
+        let residue = (gen[0] + root * gen[1]).rem_euclid(11);
+        let allowed: Vec<_> = (1..=10)
+            .filter(|&k| matches!(trace_power(residue, k, 11), 1 | 10))
+            .collect();
+        assert_eq!(allowed, [5, 10]);
+        let mut hits = Vec::new();
+        let mut checked = 0;
+        for &a in &av {
+            for &b in &bv {
+                if (a[0] - b[0]) % 2 != 0 || (a[1] - b[1]) % 2 != 0 {
+                    continue;
+                }
+                checked += 1;
+                let z = add(mul(a, a), mul([11, 0], mul(b, b)));
+                for sign in [-1, 1] {
+                    if z == mul([sign * 4, 0], gen) {
+                        assert_eq!(norm(z), 176);
+                        hits.push((a, b, sign));
+                    }
+                }
+            }
+        }
+        let t = [5, 2];
+        let (a, b) = (mul(g, conj(t)), t);
+        let (a, b) = if root == 1 {
+            (a, b)
+        } else {
+            (conj(a), conj(b))
+        };
+        assert!(hits.contains(&(a.map(|z| 2 * z), b.map(|z| 2 * z), -1)));
+        assert_eq!(norm(a) + 11 * norm(b), 506);
+        assert_eq!(
+            add(mul(b, conj(a)), mul(a, conj(b)).map(|z| -z)),
+            [105, 70].map(|z| if root == 1 { -z } else { z })
+        );
+        println!(
+            "{}",
+            serde_json::json!({"generator":gen,"residue":residue,"allowed":allowed,"disks":[av.len(),bv.len()],"pairs":checked,"hits":hits,"period":if hits.is_empty(){10}else{5}})
+        );
+    }
+}
