@@ -6128,3 +6128,131 @@ fn cm19_joint_exact() {
         serde_json::json!({"best":best,"tested":tested,"ties":solutions.len(),"first":first,"shells":cache.len(),"separable":solutions.iter().filter(|v|v.7&&v.8).count()})
     );
 }
+
+fn direct_disk(bound: i64, mut accept: impl FnMut(Order)) {
+    let width = (4 * bound / 19).isqrt();
+    let span = (4 * bound).isqrt();
+    for y in -width..=width {
+        for x in (3 * y - span) / 2 - 1..=(3 * y + span) / 2 + 1 {
+            if norm([x, y]) <= bound {
+                accept([x, y]);
+            }
+        }
+    }
+}
+fn reverse_shell(u: i64, delta: Order) -> Vec<Block> {
+    let buckets = norm_buckets(4 * u);
+    let mut found = Vec::new();
+    for i in 0..=4 * u {
+        for &b in &buckets[i as usize] {
+            let s = (b[0] + b[1]).rem_euclid(11);
+            if s == 0 || (delta[0] + delta[1] + s * s) % 11 != 0 {
+                continue;
+            }
+            for &v in &buckets[(4 * u - i) as usize] {
+                let twice = add(v, mul([1, 1], b));
+                if twice.iter().any(|x| x % 2 != 0) {
+                    continue;
+                }
+                let d = twice.map(|x| x / 2);
+                if (d[0] + d[1]).rem_euclid(11) != s {
+                    continue;
+                }
+                let f = inner(true, [b, d], [[1, 0], [0, 0]]);
+                let g = inner(true, [b, d], [[0, 0], [1, 0]]);
+                let x = add(mul([-u, -u], b), mul(g, delta));
+                let y = add(mul([-u, -u], d), mul(f, delta).map(|z| -z));
+                if x.iter().chain(&y).any(|v| v % (2 * u) != 0) {
+                    continue;
+                }
+                let m = [x.map(|v| v / (2 * u)), b, y.map(|v| v / (2 * u)), d];
+                if trace_digit(m) != [0, s, s, s] || ideal_index(&m) != Z::from(1) {
+                    continue;
+                }
+                verify_mixed(m, u);
+                assert_eq!(compose_order(m, ordinary_adjugate(m))[0], delta);
+                found.push(m);
+            }
+        }
+    }
+    found
+}
+fn reverse_contents(r: Order) -> std::collections::BTreeSet<Order> {
+    let mut found = std::collections::BTreeSet::new();
+    direct_disk(norm(r).isqrt(), |x| {
+        if x == [0, 0] {
+            return;
+        }
+        let [a, b] = x;
+        let [c, d] = r;
+        let n = norm(x);
+        let p = (a - 3 * b) * c + 7 * b * d;
+        let q = a * d - b * c;
+        if p % n == 0 && q % n == 0 {
+            let y = [p / n, q / n];
+            assert_eq!(mul(x, y), r);
+            found.extend([x, y]);
+        }
+    });
+    found
+}
+type RoundPair = (i64, i64, Block, Block);
+fn reverse_winners() -> std::collections::BTreeSet<RoundPair> {
+    use std::collections::{BTreeMap, BTreeSet};
+    let alpha = group_annihilator();
+    let mut cache = BTreeMap::new();
+    let mut found = BTreeSet::new();
+    let mut checked = 0;
+    direct_disk(525, |z| {
+        let lambda = add([1, 0], mul(alpha, z));
+        let total = norm(lambda);
+        if total > JOINT_LIMIT {
+            return;
+        }
+        for u in 1..=total.isqrt() {
+            if total % (u * u) != 0 {
+                continue;
+            }
+            for delta in determinant_shell(u) {
+                let Some(r) = exact_order_division(lambda, delta) else {
+                    continue;
+                };
+                checked += 1;
+                let shell = cache
+                    .entry((u, delta))
+                    .or_insert_with(|| reverse_shell(u, delta));
+                for &m in shell.iter() {
+                    for gamma in reverse_contents(r) {
+                        let a = m.map(|x| mul(gamma, x));
+                        if trace_digit(a) != TRACE_RESIDUE {
+                            continue;
+                        }
+                        let eta = exact_order_division(r, gamma).unwrap();
+                        let b = ordinary_adjugate(m).map(|x| mul(eta, x));
+                        let h = norm(gamma) * u;
+                        let k = norm(eta) * u;
+                        assert_eq!(h * k, JOINT_LIMIT);
+                        verify_mixed(a, h);
+                        verify_mixed(b, k);
+                        let product = compose_order(a, b);
+                        assert_eq!(product, compose_order(b, a));
+                        assert_eq!(product, ONE.map(|v| mul(v, lambda)));
+                        assert_eq!(full_action(product), full_action(ONE));
+                        assert_eq!(residual_kernel(a), 1);
+                        assert_eq!(residual_kernel(b), 1);
+                        found.insert((h, k, a, b));
+                    }
+                }
+            }
+        }
+    });
+    assert_eq!(checked, 2842);
+    assert_eq!(found.len(), 8);
+    found
+}
+#[test]
+fn cm19_reverse_winners() {
+    let pairs = reverse_winners();
+    assert_eq!(pairs.iter().map(|v| v.0.max(v.1)).min(), Some(74_192_979));
+    println!("{}", serde_json::json!({"pairs":pairs}));
+}
