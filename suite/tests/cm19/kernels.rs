@@ -6728,3 +6728,38 @@ fn cm19_tame_branch() {
         serde_json::json!({"group":group.len(),"quotient_fixed":possibilities,"fixed_orbit_options":orbits})
     );
 }
+
+#[test]
+fn cm19_frobenius_tangents() {
+    let mut orbit = Vec::new();
+    let mut x = 1;
+    while !orbit.contains(&x) {
+        orbit.push(x);
+        x = x * 7 % 11;
+    }
+    assert_eq!(x, 1);
+    assert_eq!(orbit.len(), 10);
+    let mut checked = 0;
+    let mut fixed = Vec::new();
+    for a in 1..=10 {
+        for b in a..=10 {
+            for c in b..=10 {
+                for d in c..=10 {
+                    let r = [a, b, c, d];
+                    let mut t = r.map(|j| 7 * j % 11);
+                    t.sort();
+                    checked += 1;
+                    if t == r {
+                        fixed.push(r);
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(checked, 715);
+    assert!(fixed.is_empty());
+    println!(
+        "{}",
+        serde_json::json!({"orbit":orbit,"checked":checked,"fixed":fixed})
+    );
+}
