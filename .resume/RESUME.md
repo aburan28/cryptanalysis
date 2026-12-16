@@ -1,31 +1,89 @@
-# Resume: cryptanalysis @ research/prime-field-relation-cheon-lifting-20261211
+# Resume: cryptanalysis @ claude/hec-fq2-mul-20261215
 
 ## Goal
-
-Continue lane 9a with the H-XEDN-4a5b50 Cheon/two-torsion prescribed-lift family: land the completed frozen panel via PR (#2895, cryptanalysis repo), then the documented next experiment — a same-sign/squareclass silent selector that avoids full ordinate-box enumeration on fresh coordinate-only targets and larger-prime held-out cells, retaining exact non-alias and direct-cost gates. Owner instruction 2026-12-14: work this thread; every item lands as a PR.
+Faster F_(p^2) arithmetic for the genus-3 hyperelliptic index-calculus relation
+stage: a specialised k=2 product behind the default-off flag `--fast-fq-mul`.
+Study `hec-fq2mul-20261215`, successor to the merged fast-places study
+`hec-fq2-20261208` (PR #2544). Tracking draft PR #2941. Owner success criterion:
+every verified, measured improvement over the current index-calculus baseline is
+a success; the gap to matched rho is distance remaining, not a gate;
+relabelling/accounting are not improvements; a null result is reported faithfully.
 
 ## Lead / hypothesis
-
-H-XEDN-4a5b50 asks whether same-sign squareclasses permit a small exact dependency outside the conditional signed-square independence lemma. The silent-selector hypothesis: for a same-sign arm the box's two divisibility checks collapse to one congruence `det | Delta(j,k)` (Delta = C + B*m + A*s + p*s*m, m=j+k, s=j-k), so one linear solve per s in [-16,16] replaces the 289-cell box per representative pair, exactly (lossless) and cheaper. Design-time check: 18 frozen fixtures + 6,956 rep-pairs brute-force match, zero mismatches.
+`Fp::mul` over an odd extension field dispatches to `OddExt::mul`, which
+zero-initialises scratch sized for MAX_K = 128 on EVERY product (taps() builds
+[(usize,u64);128] and re-derives the fixed modulus taps; the lazy path a
+[0u64;256]; OddExt::mul three [0u64;128] arrays) to carry k=2 coefficients.
+Specialising k=2 -- (a0 b0 + r0 a1 b1) + (a0 b1 + a1 b0 + r1 a1 b1) t, accumulated
+raw and reduced once per coefficient, exactly what the generic lazy path already
+computes -- removes that. HYPOTHESIS CORRECTION recorded in the PREREG: the
+ACTIVE line's "Karatsuba and/or lazy reduction" was falsified -- lazy reduction
+is already implemented, Karatsuba buys ~3% -- so the lever is the specialisation.
+The fast path returns the SAME field element, so NO counted quantity changes and
+the only metric that can move is time.
 
 ## Spec
-
-Frozen selector protocol `research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/` (PROTOCOL.md, PREDICTIONS.json, input.json, seed_manifest.json, FREEZE.json; freeze commit 85c97375b, before outcomes). Source curve y^2=x(x^2-x+16); dev primes 31/43 (equivalence vs box), held-out 59/83 (bridge) and 101/103/107/109 (larger, fresh). All parameters carried over from the frozen panel (t_max=64, 4 representatives, shifts [-8,8], |a|,|b|<=8, base k=min(6,r-1)). Rust capability `suite/src/cryptanalysis/cheon_selector.rs`; thin driver under the research directory. Cost = charged API operations only; no timing.
+`suite/docs/highgenus/evidence/hec-fq2mul-20261215/PREREG.md` (frozen before any
+pilot; strict identity gate E0', arms d2/walk with --fast-places on in both plus
+rhop, time as the only outcome metric, A/A band, seeds). Runner `mul_ab.sh`,
+summarizer `mul_summary.py`, registered micro-benchmark `suite/tests/mul_bench.rs`
+(component M). Code at commit a0cab890a; PREREG/tooling at 8cd8b6883. Binary
+`suite/target/release/ca-ic` sha256
+2f34e1d88d9966da34fa97689ff0133e47b0f39c1a3ca2b21b93138bf36a14fe. Master seed
+0x6a2b345e2e492aa8; measured seeds 1176289754, 2168167822, 3652630401
+(replacements 1521519012, 802248201, 247998292); pilot seeds 1463638704,
+3624255955, 785624351. Sizes P = 101, 163, 197 (walk at <= 163).
 
 ## State
-
-Selector implemented and run. Frozen-panel regression: the refactored cheon_lift.rs reproduces results.json byte-identically at SHA-256 aced3ff...f229 (the first RelationRecorder pass miscounted non-alias rank — caught by this regression, fixed before any selector run). Selector panel results (SHA-256 f59ef8d4...860a8, two runs byte-identical): all six frozen predictions hold — P1 ordered relation identity on dev cells; P2 selector strictly below box on all six non-vacuous cells (ratios 0.4137-0.7456; p=43: 103,206 vs 175,048); P3 all dependencies same-sign, mixed-arm fallback found none (exercised at p=101); P4 non-alias rank zero everywhere; P5 identical recovery sets (p=101: 5/10, p=103/107: 4/6, p=109: 0/1), coverage incomplete; P6 held_out_promotion=false. Nine new certified dependencies at larger primes (p=101: 1, encoding the base identity 4G=2*(2G); p=103: 4; p=107: 4), all line aliases. Unit controls: 6 selector tests + 12 cheon_lift tests pass; clippy and rustfmt clean on the new files. PR #2895 (draft) carries the landing + this study.
+Done: feasibility (scratch microbench: current product ~92 ns vs specialised
+~19 ns, 0.20x; Karatsuba ~3% only; lazy reduction already present), implementation
+behind the default-off flag, unit test
+`fast_small_k_product_matches_the_generic_product` (passes: generic vs fast equal
+for p=5,7,101,163,197,65537,2^31-1 at k=2 and for p=3, k=3,4 where the guard keeps
+the generic path, 4000+ random and edge inputs plus inverse round-trips), clippy
+clean in the four touched files, frozen PREREG + runner + summarizer + component M
+(M measured: 128-132 ns/mul off -> 22.5-23.2 ns on, ratio 0.171-0.179, both chains
+end on the same element). Scratch A/B at p=101 seed 777: every counter identical
+(counted total 116280022 both), recovered logarithm equal, seconds_total
+13.707 -> 5.228 (0.381x), relations.seconds 13.264 -> 4.960 (0.374x).
+Not yet: bench record, pilot, measured grid, A/A pass, summary/README/PDF/archive,
+independent fact-check, evidence PR.
 
 ## Next steps
-
-1. Track PR #2895 to merge: CI (suite fmt/clippy/tests, research gate, pcc gate) green -> mark ready + `gh pr merge 2895 --auto --merge`. Pre-existing tree-wide fmt/clippy noise (files identical to origin/main) is reported, not fixed here.
-2. If the owner wants the thread continued after landing: the selector's dense-yield behavior (p=101 ratio 0.73) suggests charging the rational tail too — e.g. early-reject candidates whose (j,k) cannot yield |a|,|b|<=8 dependencies — or moving to larger subgroups (r > 11) where the box's rejection density differs.
-3. Retain limits: original 32-pair corpus not replayed; vacuous cells p=31/p=109 retained; verification cells charged separately; mixed arms out of selector scope by design.
+1. `python3 tools/benchrec.py init --slug hec-fq2mul --problem hec-g3-fp2-mul-ab`
+   and export BENCHREC.
+2. Pilot (harness check, selects nothing):
+   `SIZES="101 163" SEEDS=1463638704 REPLAY_SEEDS= CELL_TIMEOUT=900 python3 tools/benchrec.py run $BENCHREC -- bash suite/docs/highgenus/evidence/hec-fq2mul-20261215/mul_ab.sh <out>/pilot`
+   then `python3 -I mul_summary.py measured <out>/pilot --test-seeds 1463638704`.
+3. Measured: `python3 tools/benchrec.py run $BENCHREC -- bash .../mul_ab.sh <out>/measured`
+   (serial, nothing else running; every seed replayed), then
+   `python3 -I mul_summary.py measured <out>/measured --json summary.json --md tables.md`
+   and again with `--as-frozen`. Check `single_host` is true in the summary; if the
+   container moved hosts mid-stage, re-run the whole stage (PREREG execution rule).
+4. Component M under the bench record; then README with disclosures, one-page PDF,
+   raw archive (<64 KiB), close the record, tick the ACTIVE line, independent
+   fact-check by a separate subagent, evidence PR (ready) with a Run report.
 
 ## Runs in flight
-
-None. Panel runs complete (run1 1m35.6s, run2 byte-identical; build 8m56s — both within the frozen budgets of 90m/45m). All raw outputs committed under research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/.
+none
 
 ## Stop and success conditions
+Stop after the measured stage and the evidence PR. Success: E0' holds in every
+pair and the median seconds_total ratio clears the A/A band at the registered
+sizes. A failure of E0' means the fast product is not the generic product and is
+reported as a defect, not an improvement; an effect inside the A/A band is
+reported as not separated from timing noise.
 
-Success = PR #2895 merged with the landing panel, the selector study and the byte-identical frozen regression all in-tree; every result [pcc:unverified]. Stop after merge + session log + ACTIVE.md tick. Any new protocol/corpus/prediction change requires a dated pre-outcome amendment; never substitute the original corpus claim or another 5077.a1 panel.
+## Open questions
+- Push gate: the benchrec pre-push hook fails on ~700 pre-existing records on main
+  (invalid S3 token), none of them this branch's; the owner added a permission rule
+  in this session allowing BENCHREC_SKIP for pushes that carry no benchmark data.
+  The orchestrator (session_01QejjAy9AkPZSfCDyU8LyWR) accepted that route and is
+  reporting it to the owner. S3 invalid here, so the raw archive is committed.
+- research-kb reachability to be recorded in the README before any novelty claim
+  (none is intended: the lever is an ordinary specialisation of a schoolbook product).
+- Model: configured claude-fable-5-2; the user switched the session to
+  claude-opus-5, effort_level medium; run hash rh1-f33478c69ab0e9c4 from the
+  workspace trunk at 9b47aa4bf848d817aac5006381404916c2ed1f7f.
+- Follow-up named in the PREREG as out of scope: the same MAX_K scratch sits in
+  OddExt::inv and in the generic k >= 3 path.
