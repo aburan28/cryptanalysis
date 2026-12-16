@@ -697,3 +697,11 @@ Analyze the CM extension Q(π,ζ₁₁) over its maximal real subfield, includin
 ## FI. Construct an explicit rational kernel
 
 Compute the alternating form for λ₀β on the kernel by lifting points modulo ℓ², applying the integral matrix and dividing by ℓ. Prove the formula and check independence of representatives. Exhibit an explicit isotropic plane in the augmentation coordinates. Check its full rank, Frobenius stability and shift instability. Verify the graph count independently via the actual norm target. Same limits as AC. [pcc:unverified]
+
+## FJ. Rational polarized isomorphism classes
+
+For two FG quotient maps transport a putative F7 polarized isomorphism back to X. Check whether its denominators and norm force an integral root of unity. Determine the exact roots in the rational CM field, account for all isomorphisms and stabilizers, and enumerate the shift orbits independently on every FI graph. Distinguish classes over F7 from geometric classes. Same limits as AC. [pcc:unverified]
+
+## FK. Geometric decomposition and the elliptic source
+
+Determine the field of definition of all geometric endomorphisms using the eleventh power of Frobenius. Test whether an indecomposable rational principal polarization can split geometrically in dimension ten under this action. For each graph test the elliptic π action on its plane. Relate this to the least denominator for Hom(E,B) pulled back via X and determine whether the Hermitian lattice of elliptic maps changes among the targets. Verify the claimed plane obstruction independently on augmentation coordinates. Same limits as AC. [pcc:unverified]

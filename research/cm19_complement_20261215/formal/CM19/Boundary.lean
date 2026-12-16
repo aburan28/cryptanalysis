@@ -1027,4 +1027,23 @@ theorem tangentOrbit (a b c d e f g h i j:Nat)
 #print axioms tameEleven
 #print axioms fourBranches
 #print axioms tangentOrbit
+
+theorem fourBlockBound (a b c d e f : Nat) (ha:a≤1) (hb:b≤2)
+    (hc:c≤2) (hd:d≤2) (he:e≤2) (hf:f=0) : a+b+c+d+e+f<10 := by omega
+
+theorem graphArea (a b t x y u v:R) :
+    (a*x-7*b*y)*(b*u+(a+t*b)*v)-(a*u-7*b*v)*(b*x+(a+t*b)*y)=
+    (a*a+t*a*b+7*b*b)*(x*v-u*y) := by grind
+
+theorem normFiber (a b t n:R) (h:a*a+t*a*b+7*b*b=n) :
+    (2*a+t*b)^2=4*n+(t*t-28)*b*b := by grind
+
+theorem planeNumerics :
+    (3744:Nat)^2 % 19183=13946 ∧
+    (8117+8485*13946:Nat)%19183=0 ∧ (19183:Nat)^2=367987489 := by decide
+
+#print axioms fourBlockBound
+#print axioms graphArea
+#print axioms normFiber
+#print axioms planeNumerics
 end CM19
