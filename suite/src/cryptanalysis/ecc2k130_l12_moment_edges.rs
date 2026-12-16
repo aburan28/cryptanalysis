@@ -174,18 +174,20 @@ fn state_index(states: &[Vec<Option<bool>>], s: &[Option<bool>]) -> usize {
 
 /// Construct Lean `edges` and `vertexVector` for small n and Taylor order N,
 /// over Gaussian rationals (then reduced mod 2^k for pathTotal testing).
-pub fn build_transfer_edges(
+pub fn build_gq_transfer_edges(
     n: usize,
     q: &[Vec<GaussianQ>],
     u: &[GaussianQ],
     c: &GaussianQ,
     n_order: usize,
-    k_mod: u64,
-) -> Result<(Transfer, Vec<Vec<GMod>>, Vec<Vec<Option<bool>>>), String> {
+) -> Result<(Vec<Vec<Vec<Vec<GaussianQ>>>>, Vec<Vec<GaussianQ>>, Vec<Vec<Option<bool>>>), String> {
     let states = all_states(n);
     let slots = n_order + n + 1;
-    let mut tr = Transfer::zero(k_mod, states.len(), slots);
-    let mut verts: Vec<Vec<GMod>> = vec![vec![GMod::zero(k_mod); slots]; states.len()];
+    let mut blocks = vec![
+        vec![vec![vec![GaussianQ::zero(); slots]; slots]; states.len()];
+        states.len()
+    ];
+    let mut verts: Vec<Vec<GaussianQ>> = vec![vec![GaussianQ::zero(); slots]; states.len()];
 
     // Terminal states: vertexVector = sliceC^j / j!
     for (si, state) in states.iter().enumerate() {
@@ -196,7 +198,7 @@ pub fn build_transfer_edges(
             let mut fact = BigRational::one();
             for j in 0..slots {
                 let gq = pow.scale(&(&BigRational::one() / &fact));
-                verts[si][j] = gq_to_mod(k_mod, &gq);
+                verts[si][j] = gq;
                 pow = pow.mul(&cc);
                 fact *= BigRational::from_integer(BigInt::from((j + 1) as u64));
             }
@@ -260,17 +262,44 @@ pub fn build_transfer_edges(
                 }
                 for j in 0..slots {
                     for kk in 0..slots {
-                        let zval = gq_to_mod(k_mod, &block[j][kk]);
-                        if !zval.is_zero() {
-                            tr.blocks[fi][ci][j][kk] = tr.blocks[fi][ci][j][kk].add(&zval);
+                        if !block[j][kk].is_zero_gq() {
+                            blocks[fi][ci][j][kk] =
+                                blocks[fi][ci][j][kk].add(&block[j][kk]);
                         }
                     }
                 }
             }
         }
     }
-    Ok((tr, verts, states))
+    Ok((blocks, verts, states))
 }
+
+
+pub fn build_transfer_edges(
+    n: usize,
+    q: &[Vec<GaussianQ>],
+    u: &[GaussianQ],
+    c: &GaussianQ,
+    n_order: usize,
+    k_mod: u64,
+) -> Result<(Transfer, Vec<Vec<GMod>>, Vec<Vec<Option<bool>>>), String> {
+    use crate::cryptanalysis::ecc2k130_l12_transfer::{
+        common_scale_gq_data, residue_blocks_from_gq, residue_vector_from_gq,
+    };
+    let (blocks, verts_q, states) = build_gq_transfer_edges(n, q, u, c, n_order)?;
+    let h = common_scale_gq_data(&blocks, &verts_q);
+    let blocks_mod = residue_blocks_from_gq(k_mod, h, &blocks)?;
+    let verts_mod = residue_vector_from_gq(k_mod, h, &verts_q)?;
+    let slots = n_order + n + 1;
+    let tr = Transfer {
+        k: k_mod,
+        states: states.len(),
+        slots,
+        blocks: blocks_mod,
+    };
+    Ok((tr, verts_mod, states))
+}
+
 
 fn gq_to_mod(k: u64, z: &GaussianQ) -> GMod {
     // For rational denominators odd relative to 2^k, use denominator inverse
@@ -357,9 +386,9 @@ mod tests {
             .collect();
         let path = path_total(n, &tr, &verts, root, &zero_states, n_order + 1).unwrap();
         let integ = integrate_taylor_reference(n, &q, &u, &c, n_order).unwrap();
-        // Path total should equal 2^(h*(s+1)) * I mod 2^k for some h; here
-        // chosen integral/odd denominators should make h=0 and match directly.
-        let expected = gq_to_mod(k_mod, &integ);
+        // commonScale h=1 (a 1/2! vertex occurs), so pathTotal = 2^(h*(s+1)) I.
+        let scaled = integ.scale(&BigRational::from_integer(BigInt::from(4u8)));
+        let expected = gq_to_mod(k_mod, &scaled);
         assert_eq!(path, expected);
     }
     #[test]
@@ -415,6 +444,38 @@ mod tests {
         let path = path_total(n, &tr, &verts, root, &zero_states, n_order + 1).unwrap();
         let z = recover_centered_from_path_total(k, &BigInt::from(denom_u64), &path.z).unwrap();
         let expected = GaussianInt::new(BigInt::from(denom_u64 * 3), BigInt::zero());
+        assert_eq!(z, expected);
+        assert!(centered(k, &z));
+    }
+
+    #[test]
+    fn moment_residue_scaling_recovers_integral_with_h1() {
+        use crate::cryptanalysis::ecc2k130_l12_gaussian_int::{
+            centered, recover_centered_from_path_total, recovery_bits, GaussianInt,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_integral::taylor_denominator;
+        // q=3,u=0,c=1,N=1,n=1: I=3, commonScale h=1, D=6,
+        // amplitude = 2^(1*2)*6 = 24, z_expected = 24*3 = 72.
+        let n = 1usize;
+        let q = vec![vec![GaussianQ::from_i64(3)]];
+        let u = vec![GaussianQ::zero()];
+        let c = GaussianQ::from_i64(1);
+        let n_order = 1usize;
+        let s = n as u64;
+        let denom_u64: u64 = taylor_denominator(s, 1, n_order as u64).to_string().parse().unwrap();
+        let h = 1u64;
+        let k = recovery_bits(s, h, denom_u64);
+        let (tr, verts, states) = build_transfer_edges(n, &q, &u, &c, n_order, k).unwrap();
+        let root = state_index(&states, &vec![None]);
+        let zero_states: Vec<usize> = states
+            .iter()
+            .enumerate()
+            .filter(|(_, st)| st.iter().all(|x| x.is_some()))
+            .map(|(i, _)| i)
+            .collect();
+        let path = path_total(n, &tr, &verts, root, &zero_states, n_order + 1).unwrap();
+        let z = recover_centered_from_path_total(k, &BigInt::from(denom_u64), &path.z).unwrap();
+        let expected = GaussianInt::new(BigInt::from(72i64), BigInt::zero());
         assert_eq!(z, expected);
         assert!(centered(k, &z));
     }
