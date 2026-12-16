@@ -853,3 +853,7 @@ Compute the relative class number of D₀ using the abelian CM relative class nu
 ## GV. Count principal sources with full CM order
 
 Use the norm on ideal classes to the narrow class group and the GS unit signatures to count polarized full-order sources in the ordinary isogeny class. Verify the ramification hypotheses and distinguish rational classes from geometric ones. If the count exceeds five, look for another explicit prime or difference of conjugate primes supporting independent classes and check a rigorously justified lower bound. Do not claim enumeration from the analytic count alone. Same limits as AC. [pcc:unverified]
+
+### GV explicit test fixed after GU
+
+Set Q=(π=9,σ=2) over 23 and let τ send its residue pair to (9,4) while fixing π. Test the norm-one ideal I=Q conj(τQ)/(conj(Q) τQ). Were it principal, GS would allow a generator of relative norm one. Multiplying by 23 gives an integer with all absolute values 23, supported modulo 23 only at the two denominator primes. Enumerate the two inverse Fourier coefficients modulo 23, then all compatible integral lifts in the trace bound with constant coefficient fixed to zero. Check the full relative norm on survivors. If nonprincipal, determine its order by the GU count and Galois action. Verify the support against F=1 and give an explicit route to rational-point-preserving representatives. Same limits as AC. [pcc:unverified]

@@ -1,0 +1,17 @@
+
+running 1 test
+test kernels::cm19_relative_class ... {"conductor":19,"index":0,"sum":[-19,0,0,0,0]}
+{"conductor":11,"index":1,"sum":[-9,7,-3,-5,-1]}
+{"conductor":209,"index":2,"sum":[418,0,0,-836,418]}
+{"conductor":11,"index":3,"sum":[-9,-3,-1,7,-5]}
+{"conductor":209,"index":4,"sum":[418,-836,0,418,0]}
+{"conductor":11,"index":5,"sum":[-11,0,0,0,0]}
+{"conductor":209,"index":6,"sum":[418,0,418,0,-836]}
+{"conductor":11,"index":7,"sum":[-9,-5,7,-1,-3]}
+{"conductor":209,"index":8,"sum":[418,418,-836,0,0]}
+{"conductor":11,"index":9,"sum":[-9,-1,-5,-3,7]}
+{"cyclo_norm":"21296","index":"11","mixed_norm":"1679066189680","relative":"55"}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 196 filtered out; finished in 0.00s
+
