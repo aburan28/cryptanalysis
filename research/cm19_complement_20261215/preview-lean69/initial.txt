@@ -1,0 +1,57 @@
+import Init
+open Lean.Grind
+namespace CM19
+variable {R : Type} [CommRing R]
+
+theorem defectSplit (x:R) :
+    1744*(11*x)-19183*x=x := by grind
+
+theorem residueDeterminant (a b:R) :
+    a*(a+10230*b)-b*(-7*b)=a*a+10230*a*b+7*b*b := by grind
+
+theorem linearKernelCount :
+    (19183:Nat)^3-19183^2=7058736013998 := by decide
+
+theorem signatureKernelSize :
+    (512:Nat)*2=1024 ∧ 22*872=19184 ∧ 11*1744=19184 := by decide
+
+theorem relativeNormCount :
+    (418:Nat)^4*55=1679066189680 ∧ 44*21296=2^6*11^4 := by decide
+
+theorem deviationPair (x y z:R) :
+    (x-y)^2+(x+y-2*z)^2=2*((x-z)^2+(y-z)^2) := by grind
+
+theorem classCounts :
+    (55:Nat)*1744=95920 ∧ 55*19184=1055120 ∧ 11*8720=95920 := by decide
+
+theorem normProduct (x y a b:R) (h:x*y=a) : (x*b)*y=a*b := by grind
+
+theorem compositeDegree :
+    (23:Nat)^10*11=455691623350139 ∧ 8*11990=95920 := by decide
+
+theorem unitRatioCancellation (r h:R) (t:r*h^2=1) (n:Nat) :
+    r^n*(h^2)^n=1 := by
+  induction n with
+  | zero => grind
+  | succ n ih => rw [pow_succ, pow_succ (h^2)]; grind
+
+theorem cycleParity (m:Nat) (h:m=872) : 2*m=1744 := by grind
+
+theorem smallerSteps :
+    (2:Nat)^10>22 ∧ 3^5>22 ∧ 5^5>22 ∧ 7^10>22 ∧
+    13^2>22 ∧ 17^2>22 ∧ 19^2>22 := by decide
+
+#print axioms defectSplit
+#print axioms residueDeterminant
+#print axioms linearKernelCount
+#print axioms signatureKernelSize
+#print axioms relativeNormCount
+#print axioms deviationPair
+#print axioms classCounts
+#print axioms normProduct
+#print axioms compositeDegree
+#print axioms unitRatioCancellation
+#print axioms cycleParity
+#print axioms smallerSteps
+
+end CM19

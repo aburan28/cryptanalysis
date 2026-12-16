@@ -885,3 +885,11 @@ For each successful GZ direction use Q²=(δ)C and the GX return, transported by
 ## HB. Sharp maximum transition degree
 
 For a chain inside the 95,920 classes, determine whether any rational isogenies of degree less than 23 can suffice for transitivity, allowing arbitrary rational isogenies and no polarization compatibility. Use the common saturated lattices at the exceptional prime to compare the underlying full-order sources. Enumerate residue degrees at every smaller prime and check the resulting connected-component count against FW. Verify an explicit correction word for HA and the cycles at the proposed bound. Distinguish a maximum step bound from total degree or runtime. Same limits as AC. [pcc:unverified]
+
+## HC. Affine kernel of the transitive degree-23 step
+
+Construct the prime (π=11,σ=9) on the augmentation variety over the quadratic extension of the degree-eleven field. Use the quadratic twist to obtain a nonzero point of exact order 23 with the required elliptic eigenvalue. Verify the tuple sum, shift and Frobenius action, the correction unit and nonrational field degree directly in affine coordinates. Confirm that the kernel is disjoint from the rational group and distinguish it from the exceptional vertical graph. Same limits as AC. [pcc:unverified]
+
+## HD. One horizontal step in representatives
+
+For the first degree-23 step in HB, compute the corrected horizontal map on rational source representatives. Add all 23 possible kernel translates and recover the unique rational representative by a low-degree Frobenius expression, verifying the output against an independent elliptic control. Include representative admission and negative controls. Compare literal and reduced evaluation of the unit, charging setup. State what remains implicit in the exceptional target coordinates. Same limits as AC. [pcc:unverified]
