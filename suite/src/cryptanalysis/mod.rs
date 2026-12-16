@@ -156,6 +156,7 @@ pub mod ecc2k130_l12_marks;
 pub mod ecc2k130_l12_anchor;
 pub mod ecc2k130_l12_solve;
 pub mod ecc2k130_l12_branch;
+pub mod ecc2k130_l12_quotient;
 pub(crate) mod ecc2k130_matrix;
 pub mod ecc2k130_pairs;
 pub mod ecc2k130_search;
