@@ -22,6 +22,25 @@ passes the same checks. [pcc:unverified]
   workload sizes and include setup, transfers and recovery.
   [pcc:unverified]
 
-The draft builds on PR #2963. The existing Rust reference and the separate
+Draft PR #2968 builds on PR #2963. The existing Rust reference and the separate
 Lean replay provide test oracles. The published Lean policy takes its
 finite-scan branch at all three Certicom field sizes. [pcc:unverified]
+
+## First integration checkpoint
+
+The `zhang_query` example lowers products of nonzero auxiliary-field bases
+with signed quadratic exponents to one quadratic phase. A request passes
+along the inclusive box, windows and coefficient tables. The fixture checks
+the lowered sum against independently evaluated field products. The rounding
+interface checks that a backend's reported enclosure admits the required
+nonnegative integer. The connected fixture still obtains its result through
+exact enumeration. [pcc:unverified]
+
+From `suite/`:
+
+```sh
+exp build -- cargo test --locked --release --example zhang_query
+exp build -- cargo build --locked --release --example zhang_query
+target/release/examples/zhang_query
+target/release/examples/zhang_query --request
+```
