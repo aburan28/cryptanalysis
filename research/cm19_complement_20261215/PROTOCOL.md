@@ -757,3 +757,11 @@ Transport the graphs themselves through the five steps of FV. Compare their two 
 ## FX. Orbits of corrected transports
 
 Given a successful FW transport, follow a fixed choice of correction around all five sources. Determine its first return on graph planes, on polarized classes and on rational points using exact residue arithmetic. Check the graph cycles independently by permutation enumeration. Distinguish the maps on exceptional targets from computing composites on the source. Same limits as AC. [pcc:unverified]
+
+## FY. Forget the polarization
+
+Classify isomorphisms after forgetting the principal polarization, first over F7 and then over the algebraic closure. Use saturation by the full CM order at the exceptional prime to constrain rational isomorphisms. Check the orbit size predicted by FW on every graph. For geometric isomorphisms test whether the planes belong to one orbit under elliptic linear changes of basis and whether such changes lift integrally. Same limits as AC. [pcc:unverified]
+
+## FZ. Control the rational action independently
+
+Evaluate the simultaneous image of S₃,S₅,S₇,S₉,u and the sign on the graph ratio and the three rational factors. Use prime-power components to avoid enumerating the entire product. Test whether one can transport with the FW ratio and identity action on D in the first four transitions and after including the fifth-step z. Check any exponent witness by direct modular powers. Any failure bounds this unit subgroup only. Same limits as AC. [pcc:unverified]
