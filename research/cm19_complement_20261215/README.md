@@ -1813,3 +1813,9 @@ The corresponding integral ideal has that norm by the ordinary lattice descripti
 Conversely the (11,9) prime of HA with correcting unit S₃⁵S₅⁵ realizes the degree-23 cycle. HB verifies the ratio 4175 by direct multiplication, transports the first full fibre and rechecks the period for all return choices modulo shifts. Thus 23 is the minimum possible maximum step degree for transitivity within this family. This measures neither total degree nor coordinate effort. [pcc:unverified]
 
 Build the Prime transitions report from reports with two passes of pdflatex on run-20261216T0316Z/prime.tex. The [integrated target](combined-hb/tests.stdout) and [isolated lint](lint-hb/command) share a source revision.
+
+## HC. Explicit kernel of the transitive step
+
+[HC](hc/tests.stdout) at 9963d2df3 uses the degree-eleven field of FQ and adjoins a square root of minus one since 7¹¹ is three modulo four. The twist order is 1,977,357,035. At abscissa X+1 the twist point multiplied by 85,972,045 gives e of order 23 with πe=11e, checked directly. Put vᵢ=18ⁱe. Since 9·18=1 modulo 23, the cyclic shift acts by nine. The sum is zero, F acts by seven and the first return has degree 22. No nonzero multiple is fixed. The correction S₃⁵S₅⁵ acts on this line by thirteen, checked by literal repeated tuple additions. [pcc:unverified]
+
+This is the horizontal kernel on A before descending through the exceptional graph. Its image on the target has the same order and Frobenius action since the vertical degree is prime to 23. This construction does not give affine coordinates on that exceptional target. [pcc:unverified]

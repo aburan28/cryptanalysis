@@ -10072,3 +10072,17 @@ fn cm19_sharp_transition() {
         serde_json::json!({"degrees":degrees,"blocks":blocks,"word":word,"ratio":h,"periods":periods})
     );
 }
+
+pub(super) fn hb_reduced_unit() -> (i64, Order) {
+    let mut u = short_unit(1, 1);
+    for n in [3, 5] {
+        for _ in 0..5 {
+            u = cyclo_product(u, short_unit(n, 1));
+        }
+    }
+    let scalar = cyclo_evaluate(u).rem_euclid(TRACE_SIZE);
+    let v = small_representative(scalar);
+    assert_eq!(source_scalar(v), scalar);
+    assert_eq!(gcd(Z::from(scalar), Z::from(TRACE_SIZE)), Z::from(1));
+    (scalar, v)
+}

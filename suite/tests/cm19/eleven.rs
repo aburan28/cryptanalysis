@@ -5437,3 +5437,81 @@ fn cm19_affine_prime_kernel() {
         json!({"degree":degree,"unit":scalar,"setup":setup,"verification":take_cost()})
     );
 }
+
+fn minus22(p: Point22) -> Point22 {
+    p.map(|(x, y)| (x, y.scale(-1)))
+}
+fn expand22(mut p: Point) -> Tuple22 {
+    std::array::from_fn(|_| {
+        let u = p.map(|(x, y)| (Quad22::base(x), Quad22::base(y)));
+        p = BASE11.pi(p);
+        u
+    })
+}
+fn admit22(q: &Tuple22, table: &[Tuple22]) -> Option<Tuple22> {
+    if q.iter().copied().fold(None, add22).is_some() {
+        return None;
+    }
+    let f = frob22(q);
+    let defect: Tuple22 = std::array::from_fn(|i| add22(f[i], minus22(q[i])));
+    if !table.contains(&defect) {
+        return None;
+    }
+    let twice = frob22(&f);
+    let triple = frob22(&twice);
+    Some(std::array::from_fn(|i| {
+        add22(add22(twice[i], triple[i]), minus22(q[i]))
+    }))
+}
+#[test]
+fn cm19_horizontal_step() {
+    let _ = take_cost();
+    let (a, [b, c]) = super::kernels::hb_reduced_unit();
+    let k = kernel23();
+    let mut table = vec![[None; 11]];
+    for i in 0..22 {
+        table.push(std::array::from_fn(|j| add22(table[i][j], k[j])));
+    }
+    let (primary, g) = primary_table(BASE11);
+    let p = BASE11.add(primary[11], g);
+    let source = expand22(p);
+    assert_eq!(source.into_iter().fold(None, add22), None);
+    let setup = take_cost();
+    let reference = expand22(BASE11.times(a, p));
+    let control = take_cost();
+    let literal = hb_unit22(source);
+    let raw = take_cost();
+    let reduced = expand22(apply_quotient(BASE11, p, BASE11.pi(p), b, c, false));
+    let compact = take_cost();
+    assert_eq!(literal, reference);
+    assert_eq!(reduced, reference);
+    assert_ne!(reference, [None; 11]);
+    println!(
+        "{}",
+        json!({"setup":setup,"scalar":a,"pair":[b,c],"control":control,"literal":raw,"reduced":compact})
+    );
+    let mut costs = [0u64; 4];
+    for t in &table {
+        let v = std::array::from_fn(|i| add22(reference[i], t[i]));
+        let fixture = take_cost();
+        assert_eq!(admit22(&v, &table), Some(reference));
+        let counts = take_cost();
+        for (x, y) in costs.iter_mut().zip(counts) {
+            *x += y;
+        }
+        println!("{}", json!({"fixture":fixture,"cost":counts}));
+    }
+    let mut swapped = k;
+    swapped.swap(0, 1);
+    let mut bad = reference;
+    bad[0] = add22(bad[0], k[0]);
+    let off = std::array::from_fn(|i| add22(reference[i], swapped[i]));
+    assert_eq!(off.into_iter().fold(None, add22), None);
+    let extra = take_cost();
+    assert_eq!(admit22(&off, &table), None);
+    assert_eq!(admit22(&bad, &table), None);
+    println!(
+        "{}",
+        json!({"admitted":costs,"negative_setup":extra,"rejected":take_cost()})
+    );
+}
