@@ -7079,11 +7079,16 @@ fn real_mul(x: RealOrder, y: RealOrder) -> RealOrder {
 fn real_trace(x: RealOrder) -> i64 {
     -2 * x[..5].iter().sum::<i64>() + 3 * x[5..].iter().sum::<i64>()
 }
-fn positive_det(mut m: Vec<Vec<Z>>) -> Z {
+fn positive_det(m: Vec<Vec<Z>>) -> Z {
+    positive_test(m).unwrap()
+}
+fn positive_test(mut m: Vec<Vec<Z>>) -> Option<Z> {
     let mut d = Z::from(1);
     for i in 0..m.len() {
         let row = m[i].clone();
-        assert!(row[i] > Z::from(0));
+        if row[i] <= Z::from(0) {
+            return None;
+        }
         for r in m.iter_mut().skip(i + 1) {
             for j in i + 1..row.len() {
                 let v = &row[i] * &r[j] - &row[j] * &r[i];
@@ -7093,7 +7098,7 @@ fn positive_det(mut m: Vec<Vec<Z>>) -> Z {
         }
         d = row[i].clone();
     }
-    d
+    Some(d)
 }
 fn verify_positive(x: RealOrder) {
     let gram = |y| {
@@ -7936,4 +7941,104 @@ fn cm19_fix_rational() {
         "{}",
         serde_json::json!({"unit":scalar,"norm":value,"adjusted":shifted,"period":period,"inverse":inv,"lift":lift})
     );
+}
+
+fn real_coordinates(x: Cyclo) -> RealOrder {
+    let normalized = cyclo_product(x, short_unit(1, 1));
+    let v = normalized.map(|z| add(z, normalized[0].map(|w| -w)));
+    let r = std::array::from_fn(|i| v[i % 5 + 1][i / 5]);
+    assert_eq!(expand_real(r), v);
+    r
+}
+fn real_form(x: RealOrder) -> Vec<Vec<Z>> {
+    (0..10)
+        .map(|i| {
+            (0..10)
+                .map(|j| {
+                    Z::from(real_trace(real_mul(
+                        x,
+                        real_mul(real_unit(i), real_unit(j)),
+                    )))
+                })
+                .collect()
+        })
+        .collect()
+}
+fn principal_trial(mask: usize) -> (RealOrder, RealOrder) {
+    let (a, b) = correcting_units();
+    let mut u = cyclo_product(a, short_unit(9, 5));
+    let mut v = cyclo_product(b, short_unit(5, 1));
+    for (i, n) in [3, 5, 7, 9].into_iter().enumerate() {
+        if mask & (1 << i) != 0 {
+            let k = (1..22).step_by(2).find(|x| n * x % 11 == 1).unwrap();
+            u = cyclo_product(u, short_unit(n, 1));
+            v = cyclo_product(v, short_unit(k, n));
+        }
+    }
+    assert_eq!(cyclo_product(u, v), short_unit(1, 1));
+    let mut delta = [[0, 0]; 11];
+    delta[1] = [1, 0];
+    delta[10] = [-1, 0];
+    let mut inverse = [[0, 0]; 11];
+    for k in 0..11i64 {
+        inverse[(-2 * k - 1).rem_euclid(11) as usize] = [-k, 0];
+    }
+    let sign = if mask < 16 { 1 } else { -1 };
+    let m = real_coordinates(cyclo_product(u, delta)).map(|x| x * sign);
+    let back = real_coordinates(cyclo_product(v, inverse)).map(|x| x * sign);
+    assert_eq!(
+        real_mul(m, back),
+        std::array::from_fn(|i| if i < 5 { -11 } else { 0 })
+    );
+    (m, back)
+}
+fn integral_polarization(back: RealOrder) -> TorsionMatrix {
+    let op = geometric_operator(back);
+    let mut p = [[0; 20]; 20];
+    for (i, row) in p.iter_mut().enumerate() {
+        for (j, x) in row.iter_mut().enumerate() {
+            let v = op[i][j] + (0..10).map(|k| op[2 * k + i % 2][j]).sum::<i64>();
+            assert_eq!(v % 11, 0);
+            *x = v / 11;
+        }
+    }
+    let weighted: TorsionMatrix = std::array::from_fn(|i| {
+        std::array::from_fn(|j| {
+            if i % 2 == 0 {
+                2 * p[i][j] - 3 * p[i + 1][j]
+            } else {
+                14 * p[i][j] - 3 * p[i - 1][j]
+            }
+        })
+    });
+    assert_eq!(
+        weighted,
+        std::array::from_fn(|i| std::array::from_fn(|j| weighted[j][i]))
+    );
+    let det = positive_det(weighted.map(|row| row.map(Z::from).to_vec()).to_vec());
+    assert_eq!(det, Z::from(19).pow(10));
+    p
+}
+#[test]
+fn cm19_principal_trace_kernel() {
+    let one = std::array::from_fn(|i| if i < 5 { -1 } else { 0 });
+    let expected = positive_det(real_form(one)) * 11;
+    let mut hits = Vec::new();
+    for mask in 0..32 {
+        let (x, y) = principal_trial(mask);
+        let form = real_form(x);
+        assert_eq!(lattice_volume(form.clone()), expected);
+        if positive_test(form).is_some() {
+            let p = integral_polarization(y);
+            let op = geometric_operator(x);
+            for (i, row) in p.iter().enumerate() {
+                for (j, _) in op[0].iter().enumerate() {
+                    let value: i64 = (0..20).map(|k| row[k] * op[k][j]).sum();
+                    assert_eq!(value, i64::from(i % 2 == j % 2) + i64::from(i == j));
+                }
+            }
+            hits.push((mask, x, y));
+        }
+    }
+    println!("{}", serde_json::json!({"hits":hits}));
 }
