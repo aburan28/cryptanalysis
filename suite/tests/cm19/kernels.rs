@@ -7431,8 +7431,10 @@ fn induced_form(m: &TorsionMatrix, x: TorsionVector, y: TorsionVector) -> i64 {
 }
 #[test]
 fn cm19_explicit_plane() {
+    verify_plane_graphs(geometric_operator(REAL_WITNESS));
+}
+fn verify_plane_graphs(raw: TorsionMatrix) {
     let (f, s) = frobenius_shift();
-    let raw = geometric_operator(REAL_WITNESS);
     let m = raw.map(|r| r.map(residue_l));
     let components = exceptional_components(&m);
     let x = components[0].1[0];
@@ -8041,4 +8043,36 @@ fn cm19_principal_trace_kernel() {
         }
     }
     println!("{}", serde_json::json!({"hits":hits}));
+}
+
+#[test]
+fn cm19_direct_planes() {
+    let (z, q) = principal_trial(23);
+    assert!(positive_test(real_form(z)).is_some());
+    integral_polarization(q);
+    let raw = geometric_operator(real_mul(q, REAL_WITNESS));
+    assert_eq!(null_l(raw.map(|r| r.map(residue_l))).len(), 4);
+    verify_plane_graphs(raw);
+    let roots: Vec<_> = elliptic_roots(11);
+    assert_eq!(roots, [1, 7]);
+    let mut possible = Vec::new();
+    for root in roots {
+        for sign in [-1i64, 1] {
+            let value = (sign * (root - 1)).rem_euclid(11);
+            if value != 0 {
+                possible.push(value);
+            }
+        }
+    }
+    assert!(possible.iter().all(|&x| x != 1));
+    for x in 1..11 {
+        assert_eq!(trace_power(x, 10, 11), 1);
+    }
+    let (_, action) = dual_reduction();
+    assert_eq!(action, 67_722_959);
+    assert_eq!(gcd(Z::from(action), Z::from(TRACE_SIZE)), Z::from(1));
+    println!(
+        "{}",
+        serde_json::json!({"other_prime_residues":possible,"degree":EXCEPTIONAL.pow(2),"action":action})
+    );
 }
