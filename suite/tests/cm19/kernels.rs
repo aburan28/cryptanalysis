@@ -5910,3 +5910,57 @@ fn cm19_scalar_rigidity() {
         serde_json::json!({"alpha":alpha,"columns":[left.len(),right.len()],"hits":hits})
     );
 }
+
+fn ordinary_adjugate([a, b, c, d]: Block) -> Block {
+    [d, b.map(|v| -v), c.map(|v| -v), a]
+}
+fn exact_scalar_return(m: Block, h: i64) -> (i64, Order, Block, bool) {
+    let alpha = group_annihilator();
+    let adj = ordinary_adjugate(m);
+    let det = compose_order(m, adj)[0];
+    assert!(det == [h, 0] || det == [-h, 0]);
+    let mut best = None;
+    for &z in norm_buckets(4 * h * h).iter().flatten() {
+        let lambda = add([1, 0], mul(alpha, z));
+        let total = norm(lambda);
+        let scaled = adj.map(|v| mul(v, lambda));
+        if scaled.iter().flatten().any(|x| x % h != 0) {
+            continue;
+        }
+        let back = scaled.map(|x| x.map(|v| v / det[0]));
+        assert_eq!(total % h, 0);
+        let value = total / h;
+        verify_mixed(back, value);
+        let p = ONE.map(|v| mul(v, lambda));
+        assert_eq!(compose_order(back, m), p);
+        assert_eq!(compose_order(m, back), p);
+        assert_eq!(full_action(p), full_action(ONE));
+        let sep = compose_order(back, ordinary_adjugate(back))[0][0] % 7 != 0;
+        let candidate = (value, lambda, back, sep);
+        if best.is_none_or(|b| candidate < b) {
+            best = Some(candidate);
+        }
+    }
+    let winner = best.unwrap();
+    let total = winner.0 * h;
+    assert!(total < (2 * h - 1).pow(2) * CYCLIC_SIZE);
+    assert!(36 * total < CYCLIC_SIZE.pow(2));
+    winner
+}
+#[test]
+fn cm19_least_exact_return() {
+    for i in 1..10 {
+        for (j, choices) in minimal_returns(i).iter().enumerate() {
+            assert_eq!(choices.len(), 1);
+            let m = choices[0];
+            let h = inner(true, [m[0], m[2]], [m[0], m[2]])[0] / 3;
+            let (k, lambda, back, sep) = exact_scalar_return(m, h);
+            assert_eq!(trace_digit(back), rational_power(10 - i));
+            assert_eq!(residual_kernel(back), 1);
+            println!(
+                "{}",
+                serde_json::json!({"power":i,"filter":j,"h":h,"k":k,"scalar":lambda,"sep":sep,"back":back})
+            );
+        }
+    }
+}
