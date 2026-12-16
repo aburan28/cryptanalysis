@@ -7862,3 +7862,78 @@ fn cm19_dual_source_cost() {
     }
     super::eleven::quotient_source_cost(&options);
 }
+
+type Cyclo = [Order; 11];
+fn cyclo_product(a: Cyclo, b: Cyclo) -> Cyclo {
+    let mut v = [[0, 0]; 11];
+    for (i, p) in a.iter().enumerate() {
+        for (j, q) in b.iter().enumerate() {
+            v[(i + j) % 11] = add(v[(i + j) % 11], mul(*p, *q));
+        }
+    }
+    let minus = v[10].map(|z| -z);
+    v.map(|x| add(x, minus))
+}
+fn cyclo_bar(a: Cyclo) -> Cyclo {
+    std::array::from_fn(|i| conj(a[(11 - i) % 11]))
+}
+fn cyclo_evaluate(a: Cyclo) -> i64 {
+    let s = trace_power(FULL_FROBENIUS, 10, TRACE_SIZE);
+    a.into_iter()
+        .enumerate()
+        .map(|(i, v)| source_scalar(v) * trace_power(s, i as i64, TRACE_SIZE) % TRACE_SIZE)
+        .sum::<i64>()
+        % TRACE_SIZE
+}
+fn short_unit(n: i64, step: i64) -> Cyclo {
+    let mut z = [[0, 0]; 11];
+    for j in -(n / 2)..=n / 2 {
+        z[(j * step).rem_euclid(11) as usize] = [1, 0];
+    }
+    z
+}
+fn correcting_units() -> (Cyclo, Cyclo) {
+    let one = short_unit(1, 1);
+    let mut gauss = [[0, 0]; 11];
+    for (i, slot) in gauss.iter_mut().enumerate().skip(1) {
+        *slot = [
+            if (1..11).any(|j| j * j % 11 == i) {
+                1
+            } else {
+                -1
+            },
+            0,
+        ];
+    }
+    assert_eq!(cyclo_product(gauss, gauss), one.map(|v| mul(v, [-11, 0])));
+    let mut u = gauss.map(|v| mul(v, [46, 0]));
+    u[0] = [105, 70];
+    let mut v = u;
+    v[0] = [-105, -70];
+    let v = v.map(|x| x.map(|w| -w));
+    assert_eq!(cyclo_product(u, v), one);
+    assert_eq!(cyclo_bar(u), u.map(|x| x.map(|w| -w)));
+    let a = cyclo_product(u, short_unit(5, 1));
+    let b = cyclo_product(v, short_unit(9, 5));
+    assert_eq!(cyclo_product(a, b), one);
+    (a, b)
+}
+#[test]
+fn cm19_fix_rational() {
+    let (a, b) = correcting_units();
+    let scalar = cyclo_evaluate(a);
+    assert_eq!(scalar * cyclo_evaluate(b) % TRACE_SIZE, 1);
+    let n = cyclo_product(a, cyclo_bar(a));
+    let value = cyclo_evaluate(n);
+    assert_eq!(value, scalar * cyclo_evaluate(cyclo_bar(a)) % TRACE_SIZE);
+    let shifted = value * dual_reduction().1 % TRACE_SIZE;
+    let (period, inv) = dual_period(shifted);
+    assert_eq!(shifted % 11, 1);
+    assert!((1..11).all(|j| 7 * j * j % 11 != 1));
+    let lift = small_representative(shifted);
+    assert_eq!(source_scalar(lift), shifted);
+    println!(
+        "{}",
+        serde_json::json!({"unit":scalar,"norm":value,"adjusted":shifted,"period":period,"inverse":inv,"lift":lift})
+    );
+}
