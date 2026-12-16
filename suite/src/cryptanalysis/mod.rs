@@ -159,6 +159,7 @@ pub mod ecc2k130_l12_branch;
 pub mod ecc2k130_l12_quotient;
 pub mod ecc2k130_l12_assembly;
 pub mod ecc2k130_l12_scalar;
+pub mod ecc2k130_l12_scalar_crt;
 pub mod ecc2k130_l12_phase;
 pub mod ecc2k130_l12_fourier;
 pub mod ecc2k130_l12_period;
