@@ -4898,3 +4898,83 @@ fn cm19_direct_tower() {
         );
     }
 }
+
+fn primary_member(mut v: TowerTuple, level: usize) -> bool {
+    if v == [None; 11] {
+        return true;
+    }
+    if level == 0 {
+        return false;
+    }
+    for (x, y) in v.into_iter().flatten() {
+        if x.rotate(10) != x || y.rotate(10) != y.scale(-1) {
+            return false;
+        }
+    }
+    for _ in 0..level {
+        let mut w = v;
+        w.rotate_right(1);
+        v = tower_diff(&w, &v);
+        if v == [None; 11] {
+            return true;
+        }
+    }
+    false
+}
+fn tower_admit(q: &TowerTuple, level: usize, first: bool) -> Option<TowerTuple> {
+    if q.iter().copied().fold(None, tower_sum).is_some() {
+        return None;
+    }
+    if first && !primary_member(tower_diff(&tower_frob(q), q), level) {
+        return None;
+    }
+    let p = tower_direct(q, &[(0, -1), (3542, 1), (3861, 1)]);
+    if !first && (tower_frob(&p) != p || !primary_member(tower_diff(q, &p), level)) {
+        return None;
+    }
+    Some(p)
+}
+fn admission_fixtures() -> (TowerTuple, Vec<TowerTuple>) {
+    let (p, mut lifts) = tower_fixture();
+    let r = Some((Tower::small(1), Tower::small(3)));
+    let wrong = std::array::from_fn(|i| tower_sum(p[i], tower_multiple(i as i64, r)));
+    assert_ne!(tower_frob(&wrong), wrong);
+    assert_eq!(wrong.into_iter().fold(None, tower_sum), None);
+    lifts.push(wrong);
+    let mut bad = p;
+    bad[0] = tower_sum(bad[0], r);
+    assert_eq!(bad.into_iter().fold(None, tower_sum), r);
+    lifts.push(bad);
+    (p, lifts)
+}
+#[test]
+fn cm19_lift_admission() {
+    for first in [true, false] {
+        let _ = take_cost();
+        let (p, lifts) = admission_fixtures();
+        let setup = take_cost();
+        let mut totals = [[0; 4]; 2];
+        let mut accepted = 0;
+        for claimed in 0..=4 {
+            for (level, q) in lifts.iter().enumerate() {
+                let got = tower_admit(q, claimed, first);
+                let cost = take_cost();
+                assert_eq!(got, (level <= claimed).then_some(p));
+                let ok = usize::from(got.is_some());
+                accepted += ok;
+                for (v, w) in totals[ok].iter_mut().zip(cost) {
+                    *v += w;
+                }
+                println!(
+                    "{}",
+                    json!({"admit_first":first,"claimed":claimed,"fixture":level,"accepted":ok,"counts":cost})
+                );
+            }
+        }
+        assert_eq!(accepted, 15);
+        println!(
+            "{}",
+            json!({"admit_first":first,"setup":setup,"accepted":totals[1],"rejected":totals[0]})
+        );
+    }
+}

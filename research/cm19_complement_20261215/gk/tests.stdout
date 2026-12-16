@@ -1,0 +1,28 @@
+
+running 1 test
+test eleven::cm19_direct_tower ... {"a":2,"cofactor":1525,"k":1,"twist":16775}
+{"setup":[338786,378980,16147,427]}
+{"arm":0,"direct":[78100,92070,4455,55],"level":0,"sequential":[397540,144210,9669,55]}
+{"arm":1,"direct":[0,770,396,33],"level":0,"sequential":[5096520,849530,85272,33]}
+{"arm":2,"direct":[39600,46750,2299,33],"level":0,"sequential":[83160,53350,2959,33]}
+{"level":0,"reversal":true}
+{"arm":0,"direct":[78100,92070,4455,55],"level":1,"sequential":[397540,144210,9669,55]}
+{"arm":1,"direct":[38500,45540,2288,33],"level":1,"sequential":[5135020,894300,87164,33]}
+{"arm":2,"direct":[39600,46750,2299,33],"level":1,"sequential":[83160,53350,2959,33]}
+{"level":1,"reversal":true}
+{"arm":0,"direct":[78100,92070,4455,55],"level":2,"sequential":[397540,144210,9669,55]}
+{"arm":1,"direct":[35000,41470,2116,33],"level":2,"sequential":[5131520,890230,86992,33]}
+{"arm":2,"direct":[39600,46750,2299,33],"level":2,"sequential":[83160,53350,2959,33]}
+{"level":2,"reversal":true}
+{"arm":0,"direct":[78100,92070,4455,55],"level":3,"sequential":[397540,144210,9669,55]}
+{"arm":1,"direct":[31500,37400,1944,33],"level":3,"sequential":[5128020,886160,86820,33]}
+{"arm":2,"direct":[39600,46750,2299,33],"level":3,"sequential":[83160,53350,2959,33]}
+{"level":3,"reversal":true}
+{"arm":0,"direct":[78100,92070,4455,55],"level":4,"sequential":[397540,144210,9669,55]}
+{"arm":1,"direct":[28000,33330,1772,33],"level":4,"sequential":[5124520,882090,86648,33]}
+{"arm":2,"direct":[39600,46750,2299,33],"level":4,"sequential":[83160,53350,2959,33]}
+{"level":4,"reversal":true}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 186 filtered out; finished in 2.76s
+

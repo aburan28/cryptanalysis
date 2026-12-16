@@ -1677,3 +1677,9 @@ Take the tuple of successive conjugates of the FQ point 11S+g. Add tuples with c
 [GJ](gj/tests.stdout) at 893fa4eeb recovers the known rational tuple in all fifteen trials. The counters record degree-eleven multiplications, additions, scalings and point-add calls including identity inputs. Setup is separate at (338786,378980,16147,427). With sequential seventh powers, GE costs 397,540 degree-eleven multiplications per tuple. GG costs 5,096,520 to 5,135,020 despite using fewer group additions. In this field 2−T³ suffices because 7³=2 modulo eleven. It costs 83,160, but acts by 4381 on the exceptional component, so cannot replace the universal formulas in general. [pcc:unverified]
 
 The level-two fixture presented at level one still gives rational output under GE. Its difference from that output is not shift-fixed, so the original input is invalid for level one. A rational output test alone is insufficient. No cost above includes representative validation. [pcc:unverified]
+
+## GK. The tower reverses the ranking
+
+On this compositum T fixes the degree-eleven coefficients and sends t to t⁷ since 7¹¹=7 modulo eleven. Thus each T power is a permutation of the eleven coefficient slots before subtracting the last slot to restore the ten-term basis. [GK](gk/tests.stdout) at 7058516fd preserves the signed order and compares outputs and costs directly with sequential evaluation. [pcc:unverified]
+
+The three-term formula uses between zero and 38,500 degree-eleven products and the five-term formula uses 78,100. The ordering reverses on every fixture. The primary-only control uses 39,600. At level zero the first two GG terms cancel, so the zero product count still includes 770 additions, 396 scalings and 33 point-add calls. This depends on the basis, exceptional branches and input distribution. No extrapolation to a tower containing nonzero exceptional components follows. [pcc:unverified]
