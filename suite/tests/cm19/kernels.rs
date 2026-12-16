@@ -9926,3 +9926,76 @@ fn cm19_prime_degree() {
     }
     assert_eq!(places.len(), 10);
 }
+
+fn substitute_shift(x: Cyclo, k: usize) -> Cyclo {
+    let mut y = [[0, 0]; 11];
+    for (i, v) in x.into_iter().enumerate() {
+        y[i * k % 11] = v;
+    }
+    y
+}
+fn prime_square_ratios() -> Vec<(Order, Order)> {
+    let alpha = reduce55(&return55(), EXCEPTIONAL);
+    let mut factor = short_unit(1, 1);
+    factor[0] = conj([5, 2]);
+    let mut out = Vec::new();
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let ratio = |x| graph_ratio(x, &parts);
+    let d = expand_real([-5, -37, -46, -30, -20, 10, 5, -5, -6, -2]);
+    for k in 1..11 {
+        let z = substitute_shift(d, k);
+        let root = (2..23)
+            .find(|&s| trace_power(s, 11, 23) == 1 && real_eval23(real_coordinates(z), s) == 0)
+            .unwrap();
+        let [a, b] = ratio(z);
+        assert_eq!(b, 0);
+        if trace_power(a, (EXCEPTIONAL - 1) / 2, EXCEPTIONAL) != 1 {
+            continue;
+        }
+        assert!([3, 18].contains(&root));
+        let num = substitute_shift(alpha, k);
+        for (q, x, t) in [
+            ([9, root], num, factor),
+            (
+                [11, trace_power(root, 21, 23)],
+                cyclo_bar(num),
+                cyclo_bar(factor),
+            ),
+        ] {
+            if q[0] * q[1] % 23 == 1 {
+                continue;
+            }
+            let f = ratio(t);
+            assert_eq!(extension_norm(f), 1);
+            let r = extension_product(ratio(x), orbit_power(f, 19184 - 55));
+            assert_eq!(extension_norm(r), 1);
+            out.push((q, r));
+        }
+    }
+    assert_eq!(out.len(), 3);
+    out
+}
+#[test]
+fn cm19_prime_cycles() {
+    let group = graph_parameters(1);
+    for (p, r) in prime_square_ratios() {
+        let sq = (1..=1744)
+            .find(|&k| orbit_power(r, 11 * k) == [1, 0])
+            .unwrap();
+        let mut histogram = std::collections::BTreeMap::new();
+        for &w in &group {
+            if orbit_power(w, 22) == orbit_power(r, 11) {
+                let period = (1..=1744)
+                    .find(|&k| orbit_power(w, 11 * k) == [1, 0])
+                    .unwrap();
+                assert_eq!(period / if period % 2 == 0 { 2 } else { 1 }, sq);
+                *histogram.entry(period).or_insert(0) += 1;
+            }
+        }
+        assert_eq!(histogram.values().sum::<i64>(), 22);
+        println!(
+            "{}",
+            serde_json::json!({"prime":p,"squared_ratio":r,"squared_order":sq,"class_orders":histogram})
+        );
+    }
+}
