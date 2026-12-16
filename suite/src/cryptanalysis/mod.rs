@@ -164,6 +164,7 @@ pub mod ecc2k130_l12_fourier;
 pub mod ecc2k130_l12_hkz;
 pub mod ecc2k130_l12_cost;
 pub mod ecc2k130_l12_evaluator;
+pub mod ecc2k130_l12_pipeline;
 pub(crate) mod ecc2k130_matrix;
 pub mod ecc2k130_pairs;
 pub mod ecc2k130_search;
