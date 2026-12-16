@@ -85,7 +85,7 @@ impl ScreenRuntime {
 
 /// Modular addition on `Y^2 = X^3 + a*X^2 + b*X` mod `ell` (odd prime,
 /// good reduction).  `None` is the point at infinity.
-fn mod_add(
+pub(crate) fn mod_add(
     p: Option<(u64, u64)>,
     q: Option<(u64, u64)>,
     a: u64,
