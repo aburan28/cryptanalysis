@@ -915,4 +915,42 @@ theorem centralizerBound (a b:R) :
 
 #print axioms centralizerNorm
 #print axioms centralizerBound
+
+theorem relationTransport (a b c d u v x y:R) :
+    (u*d-v*c)*(a*x+b*y)+(v*a-u*b)*(c*x+d*y) =
+    (a*d-b*c)*(u*x+v*y) := by grind
+
+theorem twoIdeals (a b u v x y:R) (hc:u*a+v*b=1) (he:a*x=b*y) :
+    a*x=a*b*(u*y+v*x) := by grind
+
+theorem scalarProductReturn (a b c d x y u v l:R)
+    (h₁:x*a+y*c=l) (h₂:x*b+y*d=0) (h₃:u*a+v*c=0) (h₄:u*b+v*d=l) :
+    let t:=a*d-b*c
+    t*x=l*d ∧ t*y= -l*b ∧ t*u= -l*c ∧ t*v=l*a := by grind
+
+theorem scalarThreshold (n h r:Int) (hn:0<n) (hr:r^2≤36*h)
+    (hb:36*h<n^2) (hd:n ∣ r) : r=0 := by
+  obtain ⟨s,hs⟩:=hd
+  have hh:r^2<n^2:=Int.lt_of_le_of_lt hr hb
+  have hrn:r<n := by
+    apply Classical.byContradiction
+    intro h
+    have he:=Int.mul_self_le_mul_self (Int.le_of_lt hn) (Int.le_of_not_gt h)
+    grind
+  have hl: -r<n := by
+    apply Classical.byContradiction
+    intro h
+    have he:=Int.mul_self_le_mul_self (Int.le_of_lt hn) (Int.le_of_not_gt h)
+    grind
+  rcases Int.lt_trichotomy s 0 with h|h|h
+  · have he:=Int.mul_le_mul_of_nonneg_left (show s≤ -1 by omega) (Int.le_of_lt hn)
+    grind
+  · grind
+  · have he:=Int.mul_le_mul_of_nonneg_left (show 1≤s by omega) (Int.le_of_lt hn)
+    grind
+
+#print axioms relationTransport
+#print axioms twoIdeals
+#print axioms scalarProductReturn
+#print axioms scalarThreshold
 end CM19

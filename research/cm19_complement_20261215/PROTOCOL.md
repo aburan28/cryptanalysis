@@ -605,3 +605,11 @@ Prove that a mixed similitude P acting identically on H² is scalar modulo the i
 ## EL. Least exact polarized return after a fixed minimum lift
 
 For each nonidentity EH minimum and its separable version, minimize the multiplier of an integral polarized B such that BA is identity on H². Reduce scalar returns to λ equal to one modulo α and divisible by the denominator ideal of the inverse. Search via the order norm and certify coverage. Use EK to exclude all cheaper nonscalar returns or preserve the remaining gap. Verify exact product, both component actions and separability of each return. Same limits as AC. [pcc:unverified]
+
+## EM. Joint product candidates for C
+
+Minimize the total polarized multiplier of a forward lift of C and an exact return, allowing both to vary. Use the EL witness with h=21 as upper bound. Prove scalar rigidity throughout this range. For each λ=1+αz of norm within this bound, take a primitive forward matrix A₀ after removing common content. Show det(A₀) divides λ. Enumerate candidate primitive multipliers u with u² dividing N(λ), and possible determinants of norm u² dividing λ in the order. Preserve every candidate including u=1. Same limits as AC. [pcc:unverified]
+
+## EN. Exact joint product by primitive factorization
+
+For the EM candidates enumerate primitive polarized matrices with the required determinant and projective residue proportional to C. Enumerate divisors of λ/det(A₀) up to units, including the complementary divisors, to restore content with the exact residue. Verify both products, actions, Gram identities and separability. Report least total and a balanced choice among ties, or explicit incomplete coverage if a shell exceeds the AC limits. Separate this objective from the fixed-lift minima. Same limits as AC. [pcc:unverified]

@@ -1,0 +1,24 @@
+research/cm19_complement_20261215/formal/CM19/Boundary.lean:936:5: error: unknown tactic
+research/cm19_complement_20261215/formal/CM19/Boundary.lean:935:18: error: unsolved goals
+n h r : Int
+hn : 0 < n
+hr : r ^ 2 ≤ 36 * h
+hb : 36 * h < n ^ 2
+s : Int
+hs : r = n * s
+hh : r ^ 2 < n ^ 2
+⊢ r < n
+research/cm19_complement_20261215/formal/CM19/Boundary.lean:932:38: error: unsolved goals
+n h r : Int
+hn : 0 < n
+hr : r ^ 2 ≤ 36 * h
+hb : 36 * h < n ^ 2
+s : Int
+hs : r = n * s
+hh : r ^ 2 < n ^ 2
+hrn : r < n
+⊢ r = 0
+'CM19.relationTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.twoIdeals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.scalarProductReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.scalarThreshold' depends on axioms: [propext, sorryAx]
