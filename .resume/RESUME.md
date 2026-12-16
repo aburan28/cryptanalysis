@@ -1,58 +1,77 @@
-# Resume: cryptanalysis @ feat/upbeat-dirac-429syq
+# Resume: cryptanalysis @ aburan28/loving-hypatia-n0122d
 
 ## Goal
-Stage A falsification test of the search layer (Sections 3 and 4) of K. Zhang,
-"Elliptic Curve Discrete Logarithms in L[1/2] Time" (preprint 2026-12-16,
-kzoacn/math), tailored to the ECC2K-130 family (owner instruction 2026-12-16:
-"make sure the code is tailored to ecc2k130"). Follow-up to the assessment
-merged in PR #2962 (`ecdlp-ideas/zhang-l-half-sphere-sums-20261216/ASSESSMENT.md`).
-Tracking: docs/ACTIVE.md line, draft PR #2964. Nothing is claimed as an ECDLP
-result; the instrument is brute force and tests the paper's weights and search
-exactly, not its cost.
+Measure the performance of the lab's elliptic-net implementation for ECDLP:
+what the existing Rust code costs per unit of work and how that cost scales
+with group size, against the matched Pollard rho reference at the same sizes.
+Second task of this session; the first (the implementation-state assessment)
+landed in `crypto` PR #8513, which is back in draft until this one is done.
+Tracking: `crypto:docs/ACTIVE.md` line, `cryptanalysis:docs/ACTIVE.md` line.
+Nothing is claimed as an ECDLP result: both instruments are brute force by
+construction, and no leaderboard row is proposed.
 
 ## Lead / hypothesis
-Proposition 3.2 (`Omega(v) != 0` iff `R_v = O`) and the Section 4.2 sphere
-search (least witness = order; logarithm search = least `i` or absence) hold
-when the sums are evaluated exactly, in characteristic 2 on the Koblitz shape
-`y^2 + xy = x^3 + a x^2 + 1` over GF(2^m) (ECC2K-130's field polynomial at
-m = 131) and on prime-field toys. A failure of P1 or P2 is a counterexample to
-the paper's search layer as read.
+The implemented elliptic-net search (`zhang_sphere_sum.rs`, Sections 3-4 with
+brute-force sums) costs at least linearly in the group order, and the
+structural EDS instrument (`eds_residue.rs::analyze`) at least linearly in
+`p`, so both sit far above rho's `Theta(sqrt(N))` reference. The point of the
+measurement is the size of that gap per unit and as a fitted exponent, not a
+pass/fail verdict.
 
 ## Spec
-`ecdlp-ideas/zhang-l-half-sphere-sums-20261216/stage-a/PROTOCOL.md` and
-`seeds.json` (master seed afb01db6...57c91, blake3 derive_key
-"isogeny-labs/zhang-stage-a/v1"). Instrument:
-`suite/src/cryptanalysis/zhang_sphere_sum.rs` (generic Field trait: Fp and
-F2m backends; long Weierstrass curve; Stange net by the (3.4) doubling
-recursion; C_{b,v} by (3.6)/(3.7); Omega (3.9); Section 4 search with
-brute-force sums; Ecc2k130 constants from ecc2k130_index_calculus.rs) and
-runner `suite/examples/zhang_stage_a.rs`. Panel: Koblitz a=0 m=13 (r=2003),
-a=1 m=17 (r=65587), a=0 m=17 (137*239, enumerated blocks), a=0 m=19
-(r=130873); F_p cross-check 12/14 bits; one j=1728 absence instance; ECC2K-130
-single-weight spot checks at 131 bits.
+`ecdlp-ideas/elliptic-net-performance-20261216/{PROTOCOL.md,seeds.json}`
+(frozen 2026-12-16 before any timed run; policy
+`isogeny-labs/experiment-seeds/v1`). Instruments, used unchanged:
+`suite/examples/zhang_stage_a.rs` driving
+`suite/src/cryptanalysis/zhang_sphere_sum.rs` (arm A), `ca-ic rho` (arm R),
+and a new timing harness `suite/examples/eds_cost.rs` over
+`suite/src/cryptanalysis/eds_residue.rs` (arm B). Panels, metrics M1-M6,
+predictions P1-P4, controls (positive, negative, A/A, replay) and the host
+conditions are in PROTOCOL.md sections 2-6.
 
 ## State
-RUN DONE 2026-12-16 (commit e334483ae protocol; results in stage-a/results.jsonl, REPORT.md: outcome confirmed, 21/21, 0 P1 violations, 16/16 controls failed as required, ECC2K-130 16/16). Remaining: commit + push + PR #2964 ready + auto-merge + track CI.
-Done earlier: assessment merged (#2962); module written, 9 unit tests pass
-(`cargo test --release --lib zhang_sphere_sum`), incl. Example 3.3 fixture,
-F2m vs suite F2mElement cross-check, Lucas order vs published ECC2K-130 r,
-Koblitz-13 zero set and (3.4), end-to-end sphere solves on Koblitz-13 and
-F_4099, ECC2K-130 weights at 131 bits. Clippy clean on the new files (one
-pre-existing clippy error elsewhere: sym_techniques/hash/characteristic_search.rs:611).
-Not yet: pilot timing, final PROTOCOL/seeds for the Koblitz panel committed,
-run, analysis, REPORT.md, bench record close, PR ready.
+Done and written up. All four arms ran; all four controls passed. Evidence in
+`ecdlp-ideas/elliptic-net-performance-20261216/`: PROTOCOL.md (frozen, two
+dated pre-outcome amendments plus a labelling-only note), RUN_MANIFEST.md
+(every command, including a disclosed post-run clippy fix to `eds_cost.rs`
+whose materiality was checked and is nil), seeds.json, results/ (5 files),
+replay/ (4 files + REPLAY.json), metrics.json, metrics_rho32.json, TABLES.md,
+REPORT.md, report.typ/report.pdf (4 pages, every page inspected), figures/
+(one labelled diagram, two quantitative graphs, all under 64 KB).
+Bench record `20261216T2238Z-elliptic-net-perf` closed `measured` with 12
+metrics, 11 raw files and the regenerated progress report; entry
+`benchmarks/20261216-elliptic-net-perf/` with a row in `benchmarks/README.md`.
+Headline: fast per unit, enumerative per solve; on the one exactly matched
+instance (`K_1/GF(2^17)`, r = 65587) 110.9 s against the matched rho's
+0.035 ms, a factor 3.1e6, reported as the distance remaining.
+`cargo test --release --lib -- cryptanalysis::eds cryptanalysis::zhang`:
+44 passed, 0 failed, 9.15 s. clippy clean on the new example.
+
+## Runs in flight
+None. Every run is finished and recorded; nothing is pending on a machine.
 
 ## Next steps
-1. `cargo build --release --example zhang_stage_a`; pilot one Koblitz-13 instance
-   to time Omega; fix replicate counts in PROTOCOL.md; commit protocol + seeds.
-2. Run: `cd suite && cargo run --release --example zhang_stage_a -- --koblitz
-   0:13:6,1:17:6,0:17:4,0:19:2 --fp 12:2,14:2 --absence 1 --ecc2k130-spots 1
-   --seed-hex <manifest> --commit <head> --out
-   ../ecdlp-ideas/zhang-l-half-sphere-sums-20261216/stage-a/results.jsonl`
-3. `python3 -I .../stage-a/analyze.py results.jsonl` -> REPORT.md; benchrec
-   metric/close; tick ACTIVE line; PR ready + auto-merge.
+1. Commit and push this work on `aburan28/loving-hypatia-n0122d`; mark
+   cryptanalysis PR #2974 ready for review and enable auto-merge.
+2. Tick the `docs/ACTIVE.md` line here and the matching one in `crypto`.
+3. Append the crypto session-log entry for the performance work, mark crypto
+   PR #8513 ready again and re-enable auto-merge.
+4. Record a `tools/lessons.py` outcome for this run.
+5. Track both PRs to merge (subscriptions / spaced check-ins).
+
+## Stop and success conditions
+Stop when M1-M6 are recorded with their spreads and the four predictions are
+each marked consistent, falsified or inconclusive by the rule in PROTOCOL.md
+section 4, or earlier if a control fails (positive control false on any timed
+cell, negative control returning a logarithm, or arm R's exponent outside
+[0.35, 0.65], which voids M5). Success is a recorded, replayable cost table
+with its fits and the honest gap to matched rho; a falsified prediction is an
+outcome, not a failure. No further cells are added after the fits are read.
 
 ## Blockers
-Checkpoint S3 upload has no token in this session (documented in
-docs/ACTIVE.md "Blocked / questions"); research-kb MCP/CLI and the lead atlas
-are unavailable; prior art checked against the three checkouts.
+Carried forward, all recorded in REPORT.md section 7 rather than worked
+around. `perf` is not installed in this container, so no cycles or IPC (the `perf-ipc`
+route is unavailable and recorded as such). The host is a shared 4-CPU
+container, not an isolated machine, so wall numbers carry its spread.
+Checkpoint S3 upload has no token in this session (as in the 2026-12-16 Stage A
+session); the fallback is the append-only Git ref.
