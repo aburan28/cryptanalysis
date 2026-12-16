@@ -161,6 +161,7 @@ pub mod ecc2k130_l12_assembly;
 pub mod ecc2k130_l12_scalar;
 pub mod ecc2k130_l12_phase;
 pub mod ecc2k130_l12_fourier;
+pub mod ecc2k130_l12_period;
 pub mod ecc2k130_l12_hkz;
 pub mod ecc2k130_l12_cost;
 pub mod ecc2k130_l12_evaluator;
