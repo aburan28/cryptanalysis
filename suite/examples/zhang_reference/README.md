@@ -7,9 +7,10 @@ inputs to a future accelerated evaluator. [pcc:unverified]
 From `suite/` run the following commands.
 
 ```sh
-cargo test --locked --release --example zhang_reference
-cargo run --locked --release --example zhang_reference
-cargo run --locked --release --example zhang_reference -- 47 5 8 0 14 26 18
+exp build -- cargo test --locked --release --example zhang_reference
+exp build -- cargo build --locked --release --example zhang_reference
+target/release/examples/zhang_reference
+target/release/examples/zhang_reference 47 5 8 0 14 26 18
 ```
 
 The coordinate arguments are `P A B PX PY QX QY [M]`, with the curve
@@ -36,7 +37,7 @@ enclosure against the known value √2. It can take several minutes in
 release mode. [pcc:unverified]
 
 ```sh
-cargo run --locked --release --example zhang_reference -- --analytic-shell
+exp compute -- target/release/examples/zhang_reference --analytic-shell
 ```
 
 Sources are the
