@@ -8206,3 +8206,106 @@ fn cm19_principal_period() {
         }
     }
 }
+
+fn graph_ratio(x: Cyclo, parts: &[(Order, Vec<TorsionVector>)]) -> Order {
+    let at = |s: Order| {
+        let pi = extension_product([0, 1], [residue_l(s[0] + 10230 * s[1]), residue_l(-s[1])]);
+        assert_eq!(extension_norm(s), 1);
+        assert_eq!(extension_norm(pi), 7);
+        x.into_iter().rev().fold([0, 0], |v, [a, b]| {
+            add(extension_product(v, s), add([a, 0], pi.map(|z| z * b))).map(residue_l)
+        })
+    };
+    let [a, b] = at(parts[0].0);
+    let inv = inverse_l(extension_norm([a, b]));
+    let inverse = [residue_l((a + 10230 * b) * inv), residue_l(-b * inv)];
+    assert_eq!(extension_product(inverse, [a, b]), [1, 0]);
+    extension_product(at(parts[1].0), inverse)
+}
+const FAMILY_NORMS: [i64; 6] = [4745, 13946, 11165, 1160, 18307, 13362];
+fn transport_unit() -> (usize, Cyclo) {
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let ratio = |x| graph_ratio(x, &parts);
+    let step = residue_l(13946 * inverse_l(4745));
+    assert_ne!(step, 1);
+    for w in FAMILY_NORMS.windows(2) {
+        assert_eq!(residue_l(w[0] * step), w[1]);
+    }
+    assert_eq!(
+        ratio(expand_real(principal_trial(23).0)),
+        [inverse_l(step), 0]
+    );
+    assert_eq!(residue_l(extension_norm(ratio(period_map())) * 13362), 4745);
+    let (a, _) = correcting_units();
+    let units = [
+        short_unit(3, 1),
+        short_unit(5, 1),
+        short_unit(7, 1),
+        short_unit(9, 1),
+        cyclo_product(a, short_unit(9, 5)),
+    ];
+    let generators = units.map(|x| {
+        let [a, b] = ratio(x);
+        assert_eq!(b, 0);
+        a
+    });
+    let mut paths = std::collections::BTreeMap::from([(1i64, Vec::<usize>::new())]);
+    let mut queue = std::collections::VecDeque::from([1]);
+    while let Some(v) = queue.pop_front() {
+        let p = paths[&v].clone();
+        for (i, &g) in generators.iter().enumerate() {
+            let next = residue_l(v * g);
+            paths.entry(next).or_insert_with(|| {
+                queue.push_back(next);
+                let mut q = p.clone();
+                q.push(i);
+                q
+            });
+        }
+    }
+    for j in 1..=2 {
+        let target = trace_power(step, j, EXCEPTIONAL);
+        let roots: Vec<_> = (1..EXCEPTIONAL)
+            .filter(|v| residue_l(v * v) == target)
+            .collect();
+        let options: Vec<_> = roots.iter().filter_map(|v| paths.get(v)).collect();
+        println!(
+            "{}",
+            serde_json::json!({"steps":j,"generators":generators,"size":paths.len(),"roots":roots,"paths":options,"wrap":ratio(period_map())})
+        );
+        if let Some(p) = options.iter().min_by_key(|p| p.len()) {
+            let unit = p
+                .iter()
+                .fold(short_unit(1, 1), |x, &i| cyclo_product(x, units[i]));
+            assert_eq!(extension_norm(ratio(unit)), target);
+            return (j as usize, unit);
+        }
+        assert!(roots.is_empty());
+    }
+    unreachable!()
+}
+#[test]
+fn cm19_graph_transport() {
+    let (j, unit) = transport_unit();
+    let scalar = cyclo_evaluate(unit).rem_euclid(TRACE_SIZE);
+    assert_eq!(gcd(Z::from(scalar), Z::from(TRACE_SIZE)), Z::from(1));
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let r = graph_ratio(unit, &parts);
+    let wrap = graph_ratio(period_map(), &parts);
+    for k in 0..5 {
+        let factor = if k + j >= 5 {
+            extension_product(r, wrap)
+        } else {
+            r
+        };
+        let mut next = graph_parameters(FAMILY_NORMS[(k + j) % 5]);
+        for w in graph_parameters(FAMILY_NORMS[k]) {
+            assert!(next.remove(&extension_product(w, factor)));
+        }
+        assert!(next.is_empty());
+    }
+    println!(
+        "{}",
+        serde_json::json!({"step":j,"scalar":scalar,"unit":unit,"factor":r})
+    );
+}
