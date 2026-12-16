@@ -705,3 +705,11 @@ For two FG quotient maps transport a putative F7 polarized isomorphism back to X
 ## FK. Geometric decomposition and the elliptic source
 
 Determine the field of definition of all geometric endomorphisms using the eleventh power of Frobenius. Test whether an indecomposable rational principal polarization can split geometrically in dimension ten under this action. For each graph test the elliptic π action on its plane. Relate this to the least denominator for Hom(E,B) pulled back via X and determine whether the Hermitian lattice of elliptic maps changes among the targets. Verify the claimed plane obstruction independently on augmentation coordinates. Same limits as AC. [pcc:unverified]
+
+## FL. Geometric class count and hyperelliptic obstruction
+
+Check whether rational polarized classes can merge geometrically by analyzing Frobenius orbits on the finite isomorphism sets. Independently test a geometric hyperelliptic Jacobian hypothesis via its branch set action on two-torsion, allowing the Torelli sign and any branch cycle type on 22 points. Verify the Frobenius polynomial modulo two, possible eigenvalue orders and degree-twenty quotient characteristic polynomials independently. Same limits as AC. [pcc:unverified]
+
+## FM. Possible curve automorphism groups
+
+Under the remaining smooth Jacobian hypothesis bound the geometric automorphism group via order-eleven Galois action on the quotient by signs. For each possible prime examine invariant Sylow subgroups, orbit congruences, tame Riemann–Hurwitz and the ordinary characteristic-seven case. Compute the prime-power bounds, enumerate exceptional signatures and retain all unresolved possibilities. State implications conditionally. Same limits as AC. [pcc:unverified]
