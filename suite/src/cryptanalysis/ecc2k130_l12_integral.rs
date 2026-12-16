@@ -213,4 +213,36 @@ mod tests {
         assert!((a1f - std::f64::consts::PI).abs() > (f - std::f64::consts::PI).abs());
     }
 
+    #[test]
+    fn lean_denominator_and_exp_tail_formula() {
+        // denominator(2,3,4) = 3^4 * 4! * 9!^2
+        let got = taylor_denominator(2, 3, 4);
+        let expected = BigInt::from(81u32)
+            * BigInt::from(24u32)
+            * BigInt::from(362880u64) * BigInt::from(362880u64);
+        assert_eq!(got, expected);
+        let b = exp_tail_bound(1.0, 4);
+        assert!(b > 0.0 && b < 4.0);
+    }
+
+}
+
+
+/// Lean `Moment.denominator s d N = d^N * N! * ((2N+1)!)^s`.
+pub fn taylor_denominator(s: u64, d: u64, n: u64) -> BigInt {
+    let mut dn = BigInt::one();
+    for _ in 0..n { dn *= BigInt::from(d); }
+    let nf = factorial(n);
+    let mut two_n_plus_1_fact = factorial(2 * n + 1);
+    let mut denom = dn * nf;
+    for _ in 0..s {
+        denom *= &two_n_plus_1_fact;
+    }
+    two_n_plus_1_fact = two_n_plus_1_fact; // keep variable used
+    denom
+}
+
+/// Lean `Moment.exp_tail`: `||exp z - sum_{j<n} z^j/j!|| <= exp(2||z||)/2^n`.
+pub fn exp_tail_bound(norm_z: f64, n: u64) -> f64 {
+    (2.0 * norm_z).exp() / 2f64.powi(n as i32)
 }
