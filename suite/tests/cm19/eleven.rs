@@ -4448,3 +4448,49 @@ pub(super) fn exact_return_cost(cases: &[[[RingMatrix; 2]; 2]]) {
     });
     assert!(reference.into_inner().is_empty());
 }
+
+fn fused_twenty_one(f: Field, [x, y]: [Point; 2], back: bool) -> [Point; 2] {
+    let delta = f.add(y, negate_point(x));
+    let z = f.add(x, f.pi(delta));
+    let d = leading(f, 3, f.add(leading(f, 3, x), f.pi(x)));
+    let w = f.add(z, d);
+    if back {
+        [f.add(z, negate_point(x)), f.add(w, negate_point(y))]
+    } else {
+        [z, w]
+    }
+}
+pub(super) fn relation_return_cost(a: RingMatrix, b: RingMatrix, correction: i64) {
+    let reference = std::cell::RefCell::new(std::collections::BTreeMap::new());
+    run_trace_panel(5, |f, input, arm| {
+        let expected = input.map(|p| negate_point(leading(f, 21, p)));
+        let [x, y] = input;
+        let (mid, end) = match arm {
+            0 => {
+                let sum = f.add(x, y);
+                ([y, sum], [f.add(sum, negate_point(y)), y])
+            }
+            1 | 3 => {
+                let mid = ring_action(f, input, a);
+                let end = ring_action(f, mid, b);
+                assert!(reference.borrow_mut().insert(input, mid).is_none());
+                (mid, end)
+            }
+            _ => {
+                let mid = fused_twenty_one(f, input, false);
+                assert_eq!(reference.borrow_mut().remove(&input), Some(mid));
+                (mid, fused_twenty_one(f, mid, true))
+            }
+        };
+        if arm == 0 {
+            assert_eq!(end, input);
+        } else {
+            assert_eq!(end, expected);
+            if arm >= 3 {
+                assert_eq!(end.map(|p| leading(f, correction, p)), input);
+            }
+        }
+        mid.map(|p| trace_multiple(f, p, 1))
+    });
+    assert!(reference.into_inner().is_empty());
+}

@@ -6411,3 +6411,35 @@ fn cm19_relation_classes() {
         serde_json::json!({"classes_including_integer":reps.len(),"rows":rows})
     );
 }
+
+const PRIMITIVE_SIXTY: Block = [[7, 4], [2, 2], [-5, -2], [2, 2]];
+fn signed_return(m: Block) -> Block {
+    ordinary_adjugate(m).map(|v| v.map(|x| -x))
+}
+#[test]
+fn cm19_relation_return() {
+    let a = TRACE_MINIMA[0];
+    let p = PRIMITIVE_SIXTY;
+    assert_eq!(ideal_index(&p), Z::from(1));
+    verify_mixed(p, 60);
+    assert_eq!(trace_digit(p), [0, 4, 4, 4]);
+    for (m, h, t) in [(a, 21, -21), (p.map(|v| mul([3, 0], v)), 540, 540)] {
+        let back = signed_return(m);
+        verify_mixed(m, h);
+        verify_mixed(back, h);
+        assert_eq!(residual_kernel(m), 1);
+        assert_eq!(residual_kernel(back), 1);
+        assert_eq!(trace_digit(m), TRACE_RESIDUE);
+        assert_eq!(trace_digit(back), rational_power(9));
+        let product = compose_order(back, m);
+        assert_eq!(product, ONE.map(|x| mul(x, [t, 0])));
+        assert_eq!(t.rem_euclid(11), 1);
+        assert_eq!(gcd(Z::from(t), Z::from(CYCLIC_SIZE)), Z::from(1));
+        assert!(relation_class(product, ONE));
+    }
+    let k = (1..21).find(|v| (v * CYCLIC_SIZE - 1) % 21 == 0).unwrap();
+    let correction = (k * CYCLIC_SIZE - 1) / 21;
+    assert_eq!((-21 * correction).rem_euclid(CYCLIC_SIZE), 1);
+    println!("{}", serde_json::json!({"correction":correction}));
+    super::eleven::relation_return_cost(a, signed_return(a), correction);
+}
