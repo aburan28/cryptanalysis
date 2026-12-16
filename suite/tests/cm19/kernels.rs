@@ -6352,3 +6352,62 @@ fn cm19_reduced_return_cost() {
         .collect();
     super::eleven::exact_return_cost(&cases);
 }
+
+fn content_root(m: Block) -> Order {
+    let size = i64::try_from(ideal_index(&m)).unwrap();
+    let mut root = None;
+    let width = (4 * size / 19).isqrt();
+    for y in -width..=width {
+        let t = 4 * size - 19 * y * y;
+        let z = t.isqrt();
+        if z * z != t || (3 * y + z) % 2 != 0 {
+            continue;
+        }
+        for sign in [-1, 1] {
+            let gamma = [(3 * y + sign * z) / 2, y];
+            if m.iter().all(|&v| exact_order_division(v, gamma).is_some()) {
+                root = Some(gamma);
+            }
+        }
+    }
+    root.unwrap()
+}
+fn relation_class(a: Block, b: Block) -> bool {
+    let x = full_action(a);
+    let y = full_action(b);
+    let minors = (0..4).all(|i| (0..i).all(|j| (x[i] * y[j] - x[j] * y[i]) % CYCLIC_SIZE == 0));
+    let [p, q, r, s] = full_action(compose_order(a, ordinary_adjugate(b)));
+    let scalar = p == s && q == 0 && r == 0 && gcd(Z::from(p), Z::from(CYCLIC_SIZE)) == Z::from(1);
+    assert_eq!(minors, scalar);
+    scalar
+}
+#[test]
+fn cm19_relation_classes() {
+    let direct = TRACE_RESIDUE.map(|x| [x, 0]);
+    let mut reps = vec![direct];
+    let mut rows = Vec::new();
+    for (h, _, a, _) in reverse_winners()
+        .into_iter()
+        .chain(reverse_bound(SEP_BOUND, true))
+    {
+        let g = content_root(a);
+        let m = a.map(|x| exact_order_division(x, g).unwrap());
+        let u = h / norm(g);
+        assert_eq!(ideal_index(&m), Z::from(1));
+        verify_mixed(m, u);
+        assert_eq!(residual_kernel(m), 1);
+        assert!(relation_class(m, a));
+        let id = reps
+            .iter()
+            .position(|&b| relation_class(a, b))
+            .unwrap_or_else(|| {
+                reps.push(a);
+                reps.len() - 1
+            });
+        rows.push((h, id, u, g, m, trace_digit(m)));
+    }
+    println!(
+        "{}",
+        serde_json::json!({"classes_including_integer":reps.len(),"rows":rows})
+    );
+}
