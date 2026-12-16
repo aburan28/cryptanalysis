@@ -845,3 +845,11 @@ Test the signature rank in the maximal real subfield using −1, the four center
 ## GT. Principal polarizability of arbitrary non-axis graphs
 
 For every rational Frobenius graph, without the isotropy constraint, compute the rational endomorphism order by gluing the two exceptional residues. Determine the isomorphism count and whether the family supports a rational principal polarization. Check whether the FZ unit image and GS signatures force the original polarized classes to exhaust the possibilities. Restrict the claim to this quotient construction, and keep any remaining norm ambiguity explicit. Same limits as AC. [pcc:unverified]
+
+## GU. Size of the maximal-order polarization problem
+
+Compute the relative class number of D₀ using the abelian CM relative class number formula with primitive odd characters. Verify the conductor and root-of-unity factors, Hasse unit index and sign of the product. Compute the nontrivial character products in two independent exact representations. Compare with the five classes of FU, preserving any index gap. Same limits as AC. [pcc:unverified]
+
+## GV. Count principal sources with full CM order
+
+Use the norm on ideal classes to the narrow class group and the GS unit signatures to count polarized full-order sources in the ordinary isogeny class. Verify the ramification hypotheses and distinguish rational classes from geometric ones. If the count exceeds five, look for another explicit prime or difference of conjugate primes supporting independent classes and check a rigorously justified lower bound. Do not claim enumeration from the analytic count alone. Same limits as AC. [pcc:unverified]
