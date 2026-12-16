@@ -6,7 +6,9 @@ use num_rational::BigRational;
 
 use crate::cryptanalysis::ecc2k130_l12_fourier::C64;
 use crate::cryptanalysis::ecc2k130_l12_hkz::{lattice_gaussian_sum_centered, lattice_gaussian_sum_phase};
-use crate::cryptanalysis::ecc2k130_l12_period::{reduce_period_2d, Period2D};
+use crate::cryptanalysis::ecc2k130_l12_period::{
+    reduce_period_2d, reduce_period_nd_loop, Period2D, PeriodND,
+};
 use crate::cryptanalysis::ecc2k130_l12_phase::{smoothed_indicator, BoxAxis, QuadraticPhase};
 
 #[derive(Clone, Debug)]
@@ -476,6 +478,38 @@ pub fn evaluate_plan_complex_gaussian_with_period(
     Ok((re, im, period.deberge_condition()))
 }
 
+
+/// General-rank plan evaluator: evaluate the complex Gaussian term, build
+/// the rank-n complex period from the phase quadratic matrix, apply exact
+/// rational-Gram LLL basis reduction to `Im(tau)`, then run cyclic repeated
+/// Poisson reduction.
+pub fn evaluate_plan_complex_gaussian_with_period_nd(
+    phase: &QuadraticPhase,
+    plan: &[AxisPlanMode],
+    j_level: u32,
+) -> Result<(f64, f64, usize, bool), String> {
+    let (re, im) = evaluate_plan_complex_gaussian_term(phase, plan, j_level)?;
+    let n = phase.dim;
+    let mut tau = vec![vec![C64::zero(); n]; n];
+    for i in 0..n {
+        for j in 0..n {
+            // Real symmetric phase quadratic matrix; Gaussian damping I on
+            // the imaginary part ensures positive definiteness.
+            tau[i][j] = C64::new(phase.f[i][j] as f64, if i == j { 1.0 } else { 0.0 });
+        }
+    }
+    let c = vec![C64::new(0.0, 0.0); n];
+    let w: Vec<C64> = phase
+        .v
+        .iter()
+        .map(|x| C64::new(*x as f64 / phase.modulus as f64, 0.0))
+        .collect();
+    let mut period = PeriodND::new(tau, c, w, C64::new(phase.c0 as f64 / phase.modulus as f64, 0.0))?;
+    period.apply_lll_basis_from_imag()?;
+    let steps = reduce_period_nd_loop(&mut period)?;
+    Ok((re, im, steps, period.all_diag_at_least_half()))
+}
+
 #[cfg(test)]
 mod gaussian_plan_tests {
     use super::*;
@@ -551,6 +585,33 @@ mod gaussian_plan_tests {
             evaluate_plan_complex_gaussian_with_period(&phase, &plan, 2).unwrap();
         assert!(re.is_finite() && im.is_finite());
         assert!(stopped);
+    }
+
+    #[test]
+    fn general_rank_plan_evaluator_applies_lll_and_poisson_loop() {
+        let phase = QuadraticPhase::new(
+            3,
+            7,
+            vec![
+                vec![1i64, 0, 0],
+                vec![0, 1, 0],
+                vec![0, 0, 1],
+            ],
+            vec![0i64, 0, 0],
+            0,
+            vec![
+                BoxAxis { low: 0, len: 2 },
+                BoxAxis { low: 0, len: 2 },
+                BoxAxis { low: 0, len: 2 },
+            ],
+        )
+        .unwrap();
+        let plan = vec![AxisPlanMode::Coarse; 3];
+        let (re, im, steps, stopped) =
+            evaluate_plan_complex_gaussian_with_period_nd(&phase, &plan, 2).unwrap();
+        assert!(re.is_finite() && im.is_finite());
+        assert!(stopped);
+        let _ = steps;
     }
 
 }

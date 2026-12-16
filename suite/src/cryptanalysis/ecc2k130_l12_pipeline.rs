@@ -23,8 +23,9 @@ use crate::cryptanalysis::ecc2k130_l12_cost::ecc2k130_budget;
 use crate::cryptanalysis::ecc2k130_l12_digits::ecc2k130_formal_schedule;
 use crate::cryptanalysis::ecc2k130_l12_evaluator::{
     evaluate_damped_phase, evaluate_gaussian_integral_plan, evaluate_plan_complex_gaussian_with_period,
-    evaluate_plans_complex_gaussian, evaluate_plans_via_hkz_gaussian, evaluate_with_rectangle_plans,
-    AxisPlanMode, EvaluationConfig, GaussianIntegralPlan,
+    evaluate_plan_complex_gaussian_with_period_nd, evaluate_plans_complex_gaussian,
+    evaluate_plans_via_hkz_gaussian, evaluate_with_rectangle_plans, AxisPlanMode,
+    EvaluationConfig, GaussianIntegralPlan,
 };
 use crate::cryptanalysis::ecc2k130_l12_fourier::DampedTable;
 use crate::cryptanalysis::ecc2k130_l12_fourier::gauss_reduce_2d;
@@ -184,6 +185,12 @@ pub fn run_ecc2k130_component_pipeline(
         2,
     )?;
     assert!(reduced);
+    let (_, _, _, reduced_nd) = evaluate_plan_complex_gaussian_with_period_nd(
+        &phase,
+        &[AxisPlanMode::Coarse, AxisPlanMode::Coarse],
+        2,
+    )?;
+    assert!(reduced_nd);
     let _table = DampedTable::new(2, 16, 1.0, vec![1.0, 2.0, 3.0])?;
     let two = BigRational::from_integer(BigInt::from(2u8));
     let _red = gauss_reduce_2d(
