@@ -11,7 +11,7 @@
 //! executed in unit tests.
 
 use num_bigint::{BigInt, BigUint};
-use num_traits::ToPrimitive;
+use num_traits::{ToPrimitive, Zero};
 
 use crate::binary_ecc::f2m::{F2mElement, IrreduciblePoly};
 use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
@@ -22,7 +22,8 @@ use crate::cryptanalysis::ecc2k130_l12_branch::BranchNet;
 use crate::cryptanalysis::ecc2k130_l12_cost::ecc2k130_budget;
 use crate::cryptanalysis::ecc2k130_l12_digits::ecc2k130_formal_schedule;
 use crate::cryptanalysis::ecc2k130_l12_evaluator::{
-    evaluate_damped_phase, evaluate_with_rectangle_plans, EvaluationConfig,
+    evaluate_damped_phase, evaluate_gaussian_integral_plan, evaluate_with_rectangle_plans,
+    EvaluationConfig, GaussianIntegralPlan,
 };
 use crate::cryptanalysis::ecc2k130_l12_fourier::DampedTable;
 use crate::cryptanalysis::ecc2k130_l12_fourier::gauss_reduce_2d;
@@ -155,6 +156,23 @@ pub fn run_ecc2k130_component_pipeline(
     let (sm_re, sm_im) = phase.smoothed_sum(0.5_f64.powi(3));
     assert!((plan_re - sm_re).abs() < 1e-8);
     assert!((plan_im - sm_im).abs() < 1e-8);
+    let gplan = GaussianIntegralPlan {
+        basis: vec![
+            vec![BigInt::from(2u8), BigInt::from(1u8)],
+            vec![BigInt::from(1u8), BigInt::from(2u8)],
+        ],
+        radius_sq: BigRational::from_integer(BigInt::from(30u8)),
+        center: vec![
+            BigRational::new(BigInt::from(1u8), BigInt::from(2u8)),
+            BigRational::zero(),
+        ],
+        frequency: vec![
+            BigRational::new(BigInt::from(1u8), BigInt::from(4u8)),
+            BigRational::zero(),
+        ],
+    };
+    let (gr, gi) = evaluate_gaussian_integral_plan(&gplan)?;
+    assert!(gr.is_finite() && gi.is_finite());
     let _table = DampedTable::new(2, 16, 1.0, vec![1.0, 2.0, 3.0])?;
     let two = BigRational::from_integer(BigInt::from(2u8));
     let _red = gauss_reduce_2d(

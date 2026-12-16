@@ -1,5 +1,10 @@
 //! Adaptive multi-axis Section 7.1 smoothed evaluator wired to `QuadraticPhase`.
 
+use num_bigint::BigInt;
+use num_traits::Zero;
+use num_rational::BigRational;
+
+use crate::cryptanalysis::ecc2k130_l12_hkz::lattice_gaussian_sum_centered;
 use crate::cryptanalysis::ecc2k130_l12_phase::{smoothed_indicator, QuadraticPhase};
 
 #[derive(Clone, Debug)]
@@ -260,4 +265,52 @@ pub fn evaluate_with_rectangle_plans(
         total_im += im;
     }
     (total_re, total_im, retained_plans)
+}
+
+/// Production Section 7.2 lattice-Gaussian period evaluation block:
+/// wraps the HKZ-reduced centered linear-phase lattice Gaussian sum.
+pub struct GaussianIntegralPlan {
+    pub basis: Vec<Vec<BigInt>>,
+    pub radius_sq: BigRational,
+    pub center: Vec<BigRational>,
+    pub frequency: Vec<BigRational>,
+}
+
+pub fn evaluate_gaussian_integral_plan(plan: &GaussianIntegralPlan) -> Result<(f64, f64), String> {
+    let mut basis = plan.basis.clone();
+    lattice_gaussian_sum_centered(
+        &mut basis,
+        &plan.radius_sq,
+        &plan.center,
+        &plan.frequency,
+    )
+}
+
+#[cfg(test)]
+mod gaussian_plan_tests {
+    use super::*;
+    use num_traits::Zero;
+
+    #[test]
+    fn gaussian_integral_plan_uses_hkz_lattice_sum() {
+        let basis = vec![
+            vec![BigInt::from(2u8), BigInt::from(1u8)],
+            vec![BigInt::from(1u8), BigInt::from(2u8)],
+        ];
+        let plan = GaussianIntegralPlan {
+            basis,
+            radius_sq: BigRational::from_integer(BigInt::from(30u8)),
+            center: vec![
+                BigRational::new(BigInt::from(1u8), BigInt::from(2u8)),
+                BigRational::zero(),
+            ],
+            frequency: vec![
+                BigRational::new(BigInt::from(1u8), BigInt::from(4u8)),
+                BigRational::zero(),
+            ],
+        };
+        let (re, im) = evaluate_gaussian_integral_plan(&plan).unwrap();
+        assert!(re.is_finite() && im.is_finite());
+        assert!(re.abs() > 0.1);
+    }
 }
