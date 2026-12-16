@@ -1,39 +1,64 @@
 # Codex goals for Zhang's weighted net queries
 
-1. **Validate bounded Gaussian-backed recovery on CPU.** Compare answers
-   with independent finite-field arithmetic. Check scalar recovery on F47,
-   absence in independent 7-torsion, cancellation, and signed exponents.
-   Exercise the same tests through the published Cargo examples.
-2. **Replace explicit sphere-term enumeration for one bounded query family.**
-   Compile the constraints and coefficient tables without evaluating every
-   digit vector. Compare the certified result with the exhaustive reference
-   on frozen queries, including cancellation and repeated representations.
-   Record how many coefficients and Gaussian calls each evaluation uses.
-3. **Extend the verified query family.** Work from small binary and prime-field
-   controls to bounded queries on ECC2K-130, ECC2-130 and ECCp-130. Check
-   expected support and recovered witnesses with independent point arithmetic.
-   [pcc:unverified]
+Draft PR #2968 builds on PR #2963. Start from the first open goal whose
+prerequisites are complete. A parent stays open until all its required
+children pass. If a check fails, record the smallest reproducible case
+as a child goal and fix it before marking the parent complete.
 
-The current work is CPU correctness. Challenge-scale solving and RTX PRO 4500
-throughput remain later milestones. Measure GPU throughput after the GPU path
-passes the same query and recovery checks. [pcc:unverified]
+## Active goal tree
 
-Draft PR #2968 builds on PR #2963. The existing Rust reference and separate
-Lean replay provide test oracles. The published Lean policy takes its
-finite-scan branch at all three Certicom field sizes. [pcc:unverified]
+- [ ] **Build a bounded, certified CPU evaluator for weighted net queries
+  and use it in scalar recovery.**
+  - [x] **Establish a reference path.**
+    - [x] Lower signed field powers to a quadratic phase and preserve the
+      box, windows and weight tables. Check against direct field products.
+    - [x] Certify Gaussian residue selectors with rational enclosures and
+      bound the positive aliases. Check integer rounding, cancellation
+      and repeated representations.
+    - [x] Use the certified backend for every sphere and digit query on
+      the F47 fixture. Recover 17 in 11 queries and check [17]P = Q.
+    - [x] Check a no-solution case with independent 7-torsion points.
+      Both locked release example test suites passed. [pcc:unverified]
+  - [ ] **Replace Cartesian enumeration in one bounded query family.**
+    - [ ] **Next:** Add a separable control with a product box, a quadratic
+      phase without cross terms, and coordinate-local weight tables.
+      Compute axis sums independently. Freeze at least two nontrivial
+      cases and a cancellation case before comparing against the
+      exhaustive oracle.
+    - [ ] Lower one nontrivial weighted sphere query as coefficient
+      extraction from a product of per-axis tables. Preserve the exact
+      squared norm and scalar index. Check a boundary norm, a cancelled
+      sum and two representations of the same scalar.
+    - [ ] Count per-axis terms, intermediate coefficients, Gaussian calls
+      and exhaustive digit-vector visits on those same inputs. Confirm
+      that the new query path avoids a full Cartesian walk.
+    - [ ] Route eligible recovery queries through the new path. Report
+      which queries use the conformance fallback. Verify the recovered
+      scalar independently and repeat the absence check.
+  - [ ] **Extend coverage after the bounded query passes.**
+    - [ ] Validate the same lowering on another prime-field fixture.
+    - [ ] Validate it on a small binary-field fixture, including exact
+      cancellation in characteristic two.
+    - [ ] Freeze bounded query windows for ECC2K-130, ECC2-130 and
+      ECCp-130. Check support and witnesses with independent point
+      arithmetic, and record the query sizes. [pcc:unverified]
+
+## Later milestones
+
+Challenge-scale solving and RTX PRO 4500 throughput remain separate.
+Before measuring GPU throughput, identify a query that benefits from GPU
+execution and pass the CPU parity fixtures on the device. Time setup,
+transfers, query execution and scalar recovery separately. Publish a
+full-solver rate only after an end-to-end solve has been measured.
+[pcc:unverified]
 
 ## Current integration
 
-The scalar-node example lowers signed powers to a quadratic phase and
-retains the box, windows and weight tables. The conformance evaluator
-forms rational enclosures for individual Gaussian residue selectors with
-Fourier inversion and an explicit bound on the positive aliases. It combines
-those intervals and certifies integer rounding. It still visits each digit
-vector to form the coefficient. [pcc:unverified]
-
-The F47 recovery example now uses that backend for sphere and digit queries.
-Sphere terms are still enumerated to form the requests. Repeated
-representations of a scalar are counted with their multiplicities.
+The certified conformance path visits digit vectors to construct coefficients.
+It does this even when the Gaussian enclosure used for the answer is
+certified. The next goal changes how the coefficients are constructed.
+The separate Lean replay remains a correctness oracle. Its published policy
+takes the finite-scan branch at all three Certicom field sizes.
 [pcc:unverified]
 
 From `suite/`:
