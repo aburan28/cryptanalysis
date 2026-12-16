@@ -7275,3 +7275,88 @@ fn cm19_positive_multiplier() {
         );
     }
 }
+
+fn geometric_operator(x: RealOrder) -> TorsionMatrix {
+    let s = augment(rotate_eleven());
+    let mut m = [[0; 20]; 20];
+    for (k, [a, b]) in expand_real(x).into_iter().enumerate() {
+        let action = augmentation_power(s, k);
+        let scalar = [[a, -7 * b], [b, a - 3 * b]];
+        for (i, row) in m.iter_mut().enumerate() {
+            for (j, v) in row.iter_mut().enumerate() {
+                *v += action[i / 2][j / 2] * scalar[i % 2][j % 2];
+            }
+        }
+    }
+    m
+}
+fn geometric_gram() -> TorsionMatrix {
+    std::array::from_fn(|i| {
+        std::array::from_fn(|j| (1 + i64::from(i / 2 == j / 2)) * [[2, -3], [-3, 14]][i % 2][j % 2])
+    })
+}
+fn positive_geometric(x: RealOrder) -> TorsionMatrix {
+    let m = geometric_operator(x);
+    let g = geometric_gram();
+    let h: TorsionMatrix =
+        std::array::from_fn(|i| std::array::from_fn(|j| (0..20).map(|k| g[i][k] * m[k][j]).sum()));
+    assert_eq!(h, std::array::from_fn(|i| std::array::from_fn(|j| h[j][i])));
+    let det = |a: TorsionMatrix| positive_det(a.map(|row| row.map(Z::from).to_vec()).to_vec());
+    assert_eq!(det(h), det(g) * Z::from(EXCEPTIONAL).pow(4));
+    m.map(|row| row.map(residue_l))
+}
+const REAL_WITNESS: RealOrder = [-15, -15, -13, -13, -19, 0, -1, 0, 2, -2];
+fn exceptional_components(m: &TorsionMatrix) -> Vec<(Order, Vec<TorsionVector>)> {
+    let (f, s) = frobenius_shift();
+    let pi = [0, 1];
+    let z = mul(pi, pi).map(|x| residue_l(x * inverse_l(7)));
+    let mut power = [1, 0];
+    let mut out = Vec::new();
+    for _ in 0..10 {
+        power = mul(power, z).map(residue_l);
+        let [x, y] = mul(pi, power).map(residue_l);
+        if residue_l(2 * x - 3 * y) != 10230 {
+            continue;
+        }
+        let b = residue_l(power[1] * inverse_l(y));
+        let a = residue_l(power[0] - b * x);
+        let diff = std::array::from_fn(|i| {
+            std::array::from_fn(|j| residue_l(s[i][j] - a * i64::from(i == j) - b * f[i][j]))
+        });
+        let v = null_l(diff);
+        assert_eq!(v.len(), 2);
+        for &p in &v {
+            assert_eq!(apply_l(m, p), [0; 20]);
+            let q = apply_l(&f, p);
+            assert_eq!(
+                apply_l(&f, q),
+                std::array::from_fn(|i| residue_l(10230 * q[i] - 7 * p[i]))
+            );
+        }
+        out.push(([a, b], v));
+    }
+    assert_eq!(out.len(), 2);
+    assert_ne!(out[0].0, out[1].0);
+    out
+}
+#[test]
+fn cm19_positive_quotient() {
+    let m = positive_geometric(REAL_WITNESS);
+    let kernel = null_l(m);
+    assert_eq!(kernel.len(), 4);
+    let parts = exceptional_components(&m);
+    assert!((0..EXCEPTIONAL).all(|x| residue_l(x * x - 10230 * x + 7) != 0));
+    let mut squares = vec![0i64; EXCEPTIONAL as usize];
+    for x in 0..EXCEPTIONAL {
+        squares[residue_l(x * x) as usize] += 1;
+    }
+    let count: i64 = (0..EXCEPTIONAL)
+        .map(|y| squares[residue_l(4 + (10230i64.pow(2) - 28) * y * y) as usize])
+        .sum();
+    assert_eq!(count, EXCEPTIONAL + 1);
+    assert_eq!(gcd(Z::from(EXCEPTIONAL), Z::from(11 * K_ORDER)), Z::from(1));
+    println!(
+        "{}",
+        serde_json::json!({"shift_coefficients":[parts[0].0,parts[1].0],"dimension":kernel.len(),"norm_one":count,"degree":EXCEPTIONAL.pow(2)})
+    );
+}
