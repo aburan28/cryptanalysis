@@ -6031,3 +6031,100 @@ fn cm19_joint_candidates() {
         serde_json::json!({"counts":counts,"rows":rows.len(),"limit":JOINT_LIMIT})
     );
 }
+
+fn primitive_at(u: i64, d: Order) -> Vec<Block> {
+    let norms = norm_buckets(9 * u);
+    let mut out = Vec::new();
+    for [a, c] in completed_shell(&norms, true, 3 * u) {
+        let s = (c[0] + c[1]).rem_euclid(11);
+        if s == 0 || (a[0] + a[1]) % 11 != 0 {
+            continue;
+        }
+        let f = inner(true, [a, c], [[1, 0], [0, 0]]);
+        let g = inner(true, [a, c], [[0, 0], [1, 0]]);
+        let x = add(mul([2 * u, u], a), mul(g, d).map(|v| -v));
+        let y = add(mul([2 * u, u], c), mul(f, d));
+        if x.iter().chain(&y).any(|v| v % (3 * u) != 0) {
+            continue;
+        }
+        let m = [a, x.map(|v| v / (3 * u)), c, y.map(|v| v / (3 * u))];
+        if trace_digit(m) != [0, s, s, s] || ideal_index(&m) != Z::from(1) {
+            continue;
+        }
+        verify_mixed(m, u);
+        assert_eq!(compose_order(m, ordinary_adjugate(m))[0], d);
+        out.push(m);
+    }
+    out
+}
+fn content_choices(r: Order) -> std::collections::BTreeSet<Order> {
+    let mut out = std::collections::BTreeSet::new();
+    for &v in norm_buckets(norm(r).isqrt()).iter().skip(1).flatten() {
+        if let Some(q) = exact_order_division(r, v) {
+            out.extend([v, q]);
+        }
+    }
+    out
+}
+fn differential_unit(m: Block) -> bool {
+    compose_order(m, ordinary_adjugate(m))[0][0] % 7 != 0
+}
+#[test]
+fn cm19_joint_exact() {
+    use std::collections::{BTreeMap, BTreeSet};
+    let mut cache = BTreeMap::new();
+    let mut best = JOINT_LIMIT;
+    let mut solutions = BTreeSet::new();
+    let mut tested = 0;
+    for (total, lambda, u, d) in joint_candidates() {
+        if total > best {
+            break;
+        }
+        let primitives = cache.entry((u, d)).or_insert_with(|| primitive_at(u, d));
+        if primitives.is_empty() {
+            continue;
+        }
+        let r = exact_order_division(lambda, d).unwrap();
+        let divisors = content_choices(r);
+        for &m in primitives.iter() {
+            for &gamma in &divisors {
+                tested += 1;
+                let a = m.map(|x| mul(x, gamma));
+                if trace_digit(a) != TRACE_RESIDUE {
+                    continue;
+                }
+                let eta = exact_order_division(r, gamma).unwrap();
+                let b = ordinary_adjugate(m).map(|x| mul(x, eta));
+                let h = u * norm(gamma);
+                let k = u * norm(eta);
+                assert_eq!(total, h * k);
+                verify_mixed(a, h);
+                verify_mixed(b, k);
+                let p = ONE.map(|x| mul(x, lambda));
+                assert_eq!(compose_order(b, a), p);
+                assert_eq!(compose_order(a, b), p);
+                assert_eq!(full_action(p), full_action(ONE));
+                assert_eq!(residual_kernel(a), 1);
+                assert_eq!(residual_kernel(b), 1);
+                assert_eq!(trace_digit(b), rational_power(9));
+                best = total;
+                solutions.insert((
+                    h.max(k),
+                    h,
+                    k,
+                    u,
+                    lambda,
+                    a,
+                    b,
+                    differential_unit(a),
+                    differential_unit(b),
+                ));
+            }
+        }
+    }
+    let first = solutions.first().unwrap();
+    println!(
+        "{}",
+        serde_json::json!({"best":best,"tested":tested,"ties":solutions.len(),"first":first,"shells":cache.len(),"separable":solutions.iter().filter(|v|v.7&&v.8).count()})
+    );
+}
