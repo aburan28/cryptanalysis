@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+  "latest_record": "20261216T2047Z-zhang-zs1a-weight-tables",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 99,
+    "measured": 100,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11238,6 +11238,101 @@
       ],
       "problem": "zhang-l-half-sphere-sum-search-layer",
       "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 27.0,
+      "latest": 27.0,
+      "latest_derived": {},
+      "metric": "cells",
+      "points": [
+        {
+          "commit": "c71fcb5601f3",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": null,
+          "record": "20261216T2047Z-zhang-zs1a-weight-tables",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-1a: minimal common-weight table length H_min(B,h) tracks the orbit-row count B^h/(4^h h!) up to the paper's Theta(h B^2) ceiling; h=2 exponent 1.84 (1.97 on B>=65) kills the short-table lever at the exponent level; constant-level gain ~120x per level over the paper's bound; exact computation, no cost claim",
+          "value": 27.0
+        }
+      ],
+      "problem": "zhang-sphere-sum-common-weight-table-length",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1.837,
+      "latest": 1.837,
+      "latest_derived": {},
+      "metric": "hmin_exponent_h2",
+      "points": [
+        {
+          "commit": "c71fcb5601f3",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": 7,
+          "record": "20261216T2047Z-zhang-zs1a-weight-tables",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.777,
+            1.897
+          ],
+          "summary": "ZS-1a: minimal common-weight table length H_min(B,h) tracks the orbit-row count B^h/(4^h h!) up to the paper's Theta(h B^2) ceiling; h=2 exponent 1.84 (1.97 on B>=65) kills the short-table lever at the exponent level; constant-level gain ~120x per level over the paper's bound; exact computation, no cost claim",
+          "value": 1.837
+        }
+      ],
+      "problem": "zhang-sphere-sum-common-weight-table-length",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0223,
+      "latest": 0.0223,
+      "latest_derived": {},
+      "metric": "hmin_over_b2_h2_b257",
+      "points": [
+        {
+          "commit": "c71fcb5601f3",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": null,
+          "record": "20261216T2047Z-zhang-zs1a-weight-tables",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-1a: minimal common-weight table length H_min(B,h) tracks the orbit-row count B^h/(4^h h!) up to the paper's Theta(h B^2) ceiling; h=2 exponent 1.84 (1.97 on B>=65) kills the short-table lever at the exponent level; constant-level gain ~120x per level over the paper's bound; exact computation, no cost claim",
+          "value": 0.0223
+        }
+      ],
+      "problem": "zhang-sphere-sum-common-weight-table-length",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 119.7,
+      "latest": 119.7,
+      "latest_derived": {},
+      "metric": "hpaper_over_hmin_h2_b257",
+      "points": [
+        {
+          "commit": "c71fcb5601f3",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": null,
+          "record": "20261216T2047Z-zhang-zs1a-weight-tables",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-1a: minimal common-weight table length H_min(B,h) tracks the orbit-row count B^h/(4^h h!) up to the paper's Theta(h B^2) ceiling; h=2 exponent 1.84 (1.97 on B>=65) kills the short-table lever at the exponent level; constant-level gain ~120x per level over the paper's bound; exact computation, no cost claim",
+          "value": 119.7
+        }
+      ],
+      "problem": "zhang-sphere-sum-common-weight-table-length",
+      "unit": "ratio"
     }
   ],
   "units": {
