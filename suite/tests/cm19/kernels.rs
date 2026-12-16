@@ -7360,3 +7360,58 @@ fn cm19_positive_quotient() {
         serde_json::json!({"shift_coefficients":[parts[0].0,parts[1].0],"dimension":kernel.len(),"norm_one":count,"degree":EXCEPTIONAL.pow(2)})
     );
 }
+
+fn fh_order(a: i64) -> i64 {
+    let mut x = 1;
+    for k in 1..=10 {
+        x = x * a % 11;
+        if x == 1 {
+            return k;
+        }
+    }
+    panic!()
+}
+fn elliptic_roots(p: i64) -> Vec<i64> {
+    (0..p).filter(|x| (x * x + 3 * x + 7) % p == 0).collect()
+}
+#[test]
+fn cm19_degree_parity() {
+    let squares: std::collections::BTreeSet<_> = (1..19).map(|i| i * i % 19).collect();
+    let s = EXCEPTIONAL % 19;
+    assert!(!squares.contains(&s));
+    assert_eq!(fh_order(19), 10);
+    assert_eq!(EXCEPTIONAL % 11, 10);
+    assert_eq!(elliptic_roots(7), [0, 4]);
+    assert_eq!(elliptic_roots(11), [1, 7]);
+    assert!(elliptic_roots(EXCEPTIONAL).is_empty());
+    let mut quotient = std::collections::BTreeSet::new();
+    let mut inertia_11 = std::collections::BTreeSet::new();
+    let mut inertia_19 = std::collections::BTreeSet::new();
+    for e in [-1, 1] {
+        for i in 1..=10 {
+            let representative = if e == 1 { i } else { 11 - i };
+            quotient.insert(representative);
+            if e == 1 {
+                inertia_11.insert(representative);
+            }
+            if i == 1 {
+                inertia_19.insert(representative);
+            }
+        }
+    }
+    assert_eq!(
+        (quotient.len(), inertia_11.len(), inertia_19.len()),
+        (10, 10, 2)
+    );
+    let mut checked = 0;
+    for p in 2..=997i64 {
+        if p != 19 && (2..=p.isqrt()).all(|i| p % i != 0) {
+            assert_eq!(!elliptic_roots(p).is_empty(), squares.contains(&(p % 19)));
+            checked += 1;
+        }
+    }
+    println!(
+        "{}",
+        serde_json::json!({"squares":squares,"ell_mod_19":s,"order_19":fh_order(19),"checked":checked,"inertia":[inertia_11.len(),inertia_19.len()]})
+    );
+}
