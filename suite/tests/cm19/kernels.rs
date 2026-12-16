@@ -9274,3 +9274,65 @@ fn cm19_graph_gluing() {
         );
     }
 }
+
+fn odd_sum(j: usize) -> (i128, [i128; 5]) {
+    let conductor = if j == 0 {
+        19
+    } else if j % 2 == 1 {
+        11
+    } else {
+        209
+    };
+    let mut s = [0; 5];
+    for a in 1..conductor {
+        if (j > 0 && a % 11 == 0) || (j.is_multiple_of(2) && a % 19 == 0) {
+            continue;
+        }
+        let exp = if j == 0 {
+            0
+        } else {
+            j * (0..10).find(|&k| 2i128.pow(k) % 11 == a % 11).unwrap() as usize
+        };
+        let mut sign = if exp % 2 == 1 { -1 } else { 1 };
+        if j.is_multiple_of(2) && !(1..19).any(|b| b * b % 19 == a % 19) {
+            sign = -sign;
+        }
+        s[exp % 5] += sign * a;
+    }
+    (conductor, s)
+}
+fn fifth_norm(x: [i128; 5]) -> i128 {
+    let corr = |k: usize| (0..5).map(|i| x[i] * x[(i + k) % 5]).sum::<i128>();
+    let a = corr(0) - corr(2);
+    let b = corr(1) - corr(2);
+    a * a - a * b - b * b
+}
+#[test]
+fn cm19_relative_class() {
+    let mut p = [1i128, 0, 0, 0, 0];
+    let mut denom = 1;
+    for j in 0..10 {
+        let (f, x) = odd_sum(j);
+        denom *= 2 * f;
+        p = std::array::from_fn(|k| -(0..5).map(|i| p[i] * x[(5 + k - i) % 5]).sum::<i128>());
+        println!(
+            "{}",
+            serde_json::json!({"index":j,"conductor":f,"sum":x.map(|z|z as i64)})
+        );
+    }
+    assert!(p[1..].iter().all(|&z| z == p[1]));
+    let numerator = p[0] - p[1];
+    assert_eq!(odd_sum(0).1, [-19, 0, 0, 0, 0]);
+    assert_eq!(odd_sum(5).1, [-11, 0, 0, 0, 0]);
+    let (a, b) = (fifth_norm(odd_sum(1).1), fifth_norm(odd_sum(2).1));
+    assert_eq!(numerator, a * b * 11 * 19);
+    assert_eq!(44 * a, 2i128.pow(6) * 11i128.pow(4));
+    let relative = 44 * numerator / denom;
+    assert_eq!(relative * denom, 44 * numerator);
+    assert_eq!(relative * 418i128.pow(4), b);
+    assert_eq!(relative % 5, 0);
+    println!(
+        "{}",
+        serde_json::json!({"relative":relative.to_string(),"cyclo_norm":a.to_string(),"mixed_norm":b.to_string(),"index":(relative/5).to_string()})
+    );
+}
