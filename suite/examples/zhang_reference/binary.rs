@@ -13,6 +13,14 @@ struct Element<'a> {
     polynomial: &'a IrreduciblePoly,
 }
 
+impl PartialEq for Element<'_> {
+    fn eq(&self, other: &Self) -> bool {
+        self.value == other.value
+            && self.polynomial.degree == other.polynomial.degree
+            && self.polynomial.low_terms == other.polynomial.low_terms
+    }
+}
+
 impl NetField for Element<'_> {
     fn cast_integer(&self, n: &BigUint) -> Self {
         let m = self.polynomial.degree;
@@ -116,16 +124,43 @@ pub(super) fn check_public_fields() -> bool {
         };
 
         // Q=2P gives the zero at (2,-1) and at odd multiples thereof.
-        let zero = net.entry((2.into(), (-1).into()));
+        let relation = net.entry((2.into(), (-1).into()));
         let regular_x = net
             .entry((1.into(), (-1).into()))
             .mul(&net.entry((3.into(), (-1).into())))
             .neg();
         let cuts = [BigUint::from(0u8), curve.order.clone()];
+        let (BinaryPoint::Affine { x: px, .. }, BinaryPoint::Affine { x: qx, .. }) =
+            (&curve.generator, &target)
+        else {
+            return false;
+        };
+        let wrap = |value: F2mElement| Element {
+            value,
+            polynomial: &curve.irreducible,
+        };
+        let field = wrap(F2mElement::z(curve.m));
+        let one = field.cast_integer(&1u8.into());
+        let zero = field.cast_integer(&0u8.into());
+        let coefficients = [
+            one,
+            wrap(curve.a.clone()),
+            zero.clone(),
+            zero,
+            wrap(curve.b.clone()),
+        ];
+        if !super::tate::check_extension(
+            &coefficients,
+            &wrap(px.clone()),
+            &wrap(qx.clone()),
+            &field,
+        ) {
+            return false;
+        }
         if !verify_sphere(curve, &target, &mut net, &cuts) {
             return false;
         }
-        zero.is_zero()
+        relation.is_zero()
             && net.entry((6.into(), (-3).into())).is_zero()
             && !regular_x.is_zero()
             && !net.small_weight(2, -1, &cuts).is_zero()
@@ -156,8 +191,67 @@ fn verify_sphere(
     consistent && hit == Some(2)
 }
 
+/// End-to-end odd-block control in characteristic two. This tiny field uses
+/// the same net and sphere code as the full-width weight controls.
+pub(super) fn check_binary_toy() -> bool {
+    let m = 5;
+    let field_element = |n: u8| F2mElement::from_biguint(&BigUint::from(n), m);
+    let mut curve = BinaryCurve {
+        m,
+        irreducible: IrreduciblePoly {
+            degree: m,
+            low_terms: vec![0, 2],
+        },
+        a: field_element(0),
+        b: field_element(1),
+        generator: BinaryPoint::Infinity,
+        order: BigUint::from(11u8),
+        cofactor: 4u8.into(),
+    };
+    // Koblitz a=0 over F32 has cardinality 44. The group-law check
+    // confirms the chosen cofactor-cleared point has exact order eleven.
+    let base = (0..32)
+        .flat_map(|x| (0..32).map(move |y| (x, y)))
+        .find_map(|(x, y)| {
+            let candidate = BinaryPoint::Affine {
+                x: field_element(x),
+                y: field_element(y),
+            };
+            if !curve.is_on_curve(&candidate) {
+                return None;
+            }
+            let p = scalar_mul(&curve, &candidate, &curve.cofactor);
+            (p != BinaryPoint::Infinity
+                && scalar_mul(&curve, &p, &curve.order) == BinaryPoint::Infinity)
+                .then_some(p)
+        });
+    let Some(base) = base else { return false };
+    curve.generator = base.clone();
+    let q = scalar_mul(&curve, &base, &7u8.into());
+    let Some(mut net) = chart(&curve, &q) else {
+        return false;
+    };
+    let zero = net.row0[0].clone();
+    let cuts = [0u8.into(), curve.order.clone()];
+    let mut weights = |i| {
+        if (0..11).contains(&i) {
+            net.small_weight(i, -1, &cuts)
+        } else {
+            zero.clone()
+        }
+    };
+    let hit = (0..=3).find_map(|norm| super::witness(&mut weights, &zero, &[1, 3, 9], 5, norm));
+    let Some(hit) = hit else { return false };
+    scalar_mul(&curve, &base, &BigUint::from(hit as u128)) == q
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn recovers_a_discrete_log_on_the_binary_order_eleven_control() {
+        assert!(super::check_binary_toy());
+    }
+
     #[test]
     fn evaluates_a_regularized_relation_on_both_binary_challenge_fields() {
         assert!(super::check_public_fields());

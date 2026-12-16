@@ -109,6 +109,73 @@ impl IntegerSum {
     }
 }
 
+/// Exercise the auxiliary-prime path on a weighted polynomial without
+/// giving the reconstruction code its coefficients.
+fn check_node_reconstruction() -> Option<bool> {
+    let primes = [17u64, 19, 23];
+    let mut samples = [vec![], vec![], vec![]];
+    for prime in primes {
+        let roots = (2..prime).find_map(|rho| roots_of_generator(prime, rho))?;
+        let logarithm = |value| roots.iter().position(|r| r == &BigUint::from(value));
+        let mut nodes = Vec::new();
+        for x in 1..prime {
+            let a = (3 + 2 * x) % prime;
+            let b = (1 + x) % prime;
+            if a == 0 || b == 0 {
+                continue;
+            }
+            let a_log = BigInt::from(logarithm(a)?);
+            let b_log = BigInt::from(logarithm(b)?);
+            let first = 2u8 * &a_log;
+            // (0,0) gives a², (1,0) gives -b, (0,1) gives 2a.
+            let request = IntegerSum {
+                bounds: vec![0..=1, 0..=1],
+                phase: Quadratic {
+                    constant: first.clone(),
+                    linear: vec![
+                        b_log + BigInt::from((prime - 1) / 2) - &first,
+                        a_log - first,
+                    ],
+                    terms: Vec::new(),
+                },
+                intervals: vec![(
+                    Quadratic {
+                        constant: 0.into(),
+                        linear: vec![1.into(), 1.into()],
+                        terms: Vec::new(),
+                    },
+                    0.into()..=1.into(),
+                )],
+                tables: vec![(
+                    Quadratic {
+                        constant: 0.into(),
+                        linear: vec![0.into(), 1.into()],
+                        terms: Vec::new(),
+                    },
+                    vec![1u8.into(), 2u8.into()],
+                )],
+            };
+            let value = request.evaluate(&roots)? % prime;
+            nodes.push((BigUint::from(x), value));
+            if nodes.len() == samples.len() {
+                break;
+            }
+        }
+        let modulus = BigUint::from(prime);
+        for (target, coefficient) in samples
+            .iter_mut()
+            .zip(super::interpolate::interpolate(&nodes, &modulus).ok()?)
+        {
+            target.push((coefficient, modulus.clone()));
+        }
+    }
+    let expected = [14, 15, 4].map(BigInt::from);
+    Some(samples.iter().zip(expected).all(|(residues, coefficient)| {
+        super::interpolate::reconstruct_signed(residues, &15u8.into())
+            .is_ok_and(|actual| actual == coefficient)
+    }))
+}
+
 pub(super) fn check_fixture() -> bool {
     let phase = Quadratic {
         constant: (-1).into(),
@@ -144,7 +211,7 @@ pub(super) fn check_fixture() -> bool {
             Some((3u64.pow(exponent) % 17) * weight)
         })
         .sum();
-    request.evaluate(&roots) == Some(expected.into())
+    request.evaluate(&roots) == Some(expected.into()) && check_node_reconstruction() == Some(true)
 }
 
 #[cfg(test)]

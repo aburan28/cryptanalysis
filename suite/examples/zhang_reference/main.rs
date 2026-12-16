@@ -6,6 +6,7 @@ use num_bigint::{BigInt, BigUint};
 use num_traits::{Signed, ToPrimitive, Zero};
 use std::collections::BTreeMap;
 mod binary;
+mod confluent;
 mod gaussian;
 mod interpolate;
 mod precision;
@@ -16,12 +17,6 @@ mod tate;
 mod toy;
 
 type Index = (BigInt, BigInt);
-
-fn pow(base: &FieldElement, exponent: u128) -> FieldElement {
-    // This reference uses public data and variable-time field operations.
-    let value = base.value.modpow(&exponent.into(), &base.modulus);
-    FieldElement::new(value, base.modulus.clone())
-}
 
 fn square(value: &FieldElement) -> FieldElement {
     value.mul(value)
@@ -285,6 +280,15 @@ fn fixture() -> (Net, CurveParams, Point) {
 
 fn main() -> Result<(), &'static str> {
     let values: Vec<_> = std::env::args().skip(1).collect();
+    if values == ["--analytic-shell"] {
+        return match precision::analytic_shell() {
+            Some(true) => {
+                println!("Certified Fourier and Gaussian replay contains the exact shell sum √2");
+                Ok(())
+            }
+            _ => Err("quadratic Gaussian oracle did not certify the analytic shell at the requested precision"),
+        };
+    }
     if !values.is_empty() {
         return toy::run(&values);
     }
@@ -304,7 +308,8 @@ fn demo() -> Result<(), &'static str> {
         return Err("sphere witness failed the curve-group check");
     }
     println!("F47 exhaustive sphere oracle recovered and checked k={log}");
-    if !binary::check_public_fields() || !prime::check_public_field() {
+    if !binary::check_public_fields() || !prime::check_public_field() || !binary::check_binary_toy()
+    {
         return Err("Certicom field point relation check failed");
     }
     if !tate::check_fixture()
@@ -313,6 +318,10 @@ fn demo() -> Result<(), &'static str> {
         || !scalar_node::check_fixture()
         || !gaussian::check_fixture()
         || !precision::check_fixture()
+        || !precision::check_doubling_fixture()
+        || !precision::check_damped_filter()
+        || !precision::check_window_reciprocal()
+        || !confluent::check_fixture()
     {
         return Err("Tate, interpolation, shell, scalar-node or Gaussian check failed");
     }

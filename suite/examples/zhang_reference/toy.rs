@@ -1,5 +1,5 @@
 //! Coordinate-only interface to the exhaustive odd-block reference.
-use super::{prime, square, witness, BigUint, CurveParams, Net, Point};
+use super::{inverse, prime, square, witness, BigUint, CurveParams, FieldElement, Net, Point};
 use cryptanalysis_suite::cryptanalysis::{
     ai_schoof::count_points_small, pohlig_hellman::crt_combine,
 };
@@ -147,6 +147,62 @@ fn walk_primary(curve: &CurveParams, p: &Point, q: &Point, block: u64) -> (u64, 
     unreachable!("the group cardinality annihilates each primary component")
 }
 
+/// Coefficient of w in a Miller function at infinity, with leading monomial
+/// removed. The local parameter is w=x/y on the short equation.
+fn slope_coefficient(curve: &CurveParams, left: &Point, right: &Point) -> Option<FieldElement> {
+    let (Point::Affine { x, y }, Point::Affine { x: u, y: v }) = (left, right) else {
+        return Some(curve.fe(0u8.into()));
+    };
+    if x == u {
+        if y != v || y.is_zero() {
+            return Some(curve.fe(0u8.into()));
+        }
+        let numerator = curve.fe(3u8.into()).mul(&square(x)).add(&curve.a_fe());
+        Some(numerator.mul(&inverse(&y.add(y))?).neg())
+    } else {
+        Some(v.sub(y).mul(&inverse(&u.sub(x))?).neg())
+    }
+}
+
+fn differential(curve: &CurveParams, point: &Point) -> Option<FieldElement> {
+    let mut coefficient = curve.fe(0u8.into());
+    let a = curve.a_fe();
+    let mut multiple = Point::Infinity;
+    for bit in (0..curve.p.bits()).rev() {
+        coefficient = coefficient
+            .add(&coefficient)
+            .add(&slope_coefficient(curve, &multiple, &multiple)?);
+        multiple = multiple.double(&a);
+        if curve.p.bit(bit) {
+            coefficient = coefficient.add(&slope_coefficient(curve, &multiple, point)?);
+            multiple = multiple.add_vartime(point, &a);
+        }
+    }
+    (multiple == Point::Infinity).then_some(coefficient)
+}
+
+fn characteristic_component(
+    curve: &CurveParams,
+    base: &Point,
+    target: &Point,
+    p: u64,
+) -> Result<(u64, Option<u64>), &'static str> {
+    if *base == Point::Infinity {
+        return Ok((1, (*target == Point::Infinity).then_some(0)));
+    }
+    let denominator = differential(curve, base)
+        .and_then(|value| inverse(&value))
+        .ok_or("nonzero base must have an invertible differential coefficient")?;
+    let Some(value) = differential(curve, target) else {
+        return Ok((p, None));
+    };
+    let residue = value.mul(&denominator).value;
+    if base.scalar_mul(&residue, &curve.a_fe()) != *target {
+        return Ok((p, None));
+    }
+    Ok((p, residue.to_u64()))
+}
+
 fn solve_toy(curve: &CurveParams, target: &Point) -> Result<(u64, Option<u64>), &'static str> {
     let p = curve
         .p
@@ -171,11 +227,11 @@ fn solve_toy(curve: &CurveParams, target: &Point) -> Result<(u64, Option<u64>), 
             block *= prime;
         }
         if block > 1 {
-            components.push((block, true));
+            components.push((block, prime));
         }
     }
     if odd > 1 {
-        components.push((odd, false));
+        components.push((odd, 0));
     }
     let coefficient = curve.a_fe();
     let mut combined_order = 1;
@@ -185,10 +241,12 @@ fn solve_toy(curve: &CurveParams, target: &Point) -> Result<(u64, Option<u64>), 
         let projection = BigUint::from(cardinality / block);
         let projected_base = base.scalar_mul(&projection, &coefficient);
         let projected_target = target.scalar_mul(&projection, &coefficient);
-        let (order, result) = if primary {
-            walk_primary(curve, &projected_base, &projected_target, block)
-        } else {
-            solve_odd(curve, &projected_base, &projected_target, block)?
+        let (order, result) = match primary {
+            0 => solve_odd(curve, &projected_base, &projected_target, block)?,
+            characteristic if characteristic == p && block == p => {
+                characteristic_component(curve, &projected_base, &projected_target, p)?
+            }
+            _ => walk_primary(curve, &projected_base, &projected_target, block),
         };
         combined_order *= order;
         if let Some(k) = result {

@@ -1,19 +1,19 @@
 //! Exact, truncated Tate lifts for the prime-field reference.
-use super::{inverse, FieldElement};
+use super::{inverse, FieldElement, NetField};
 
 #[derive(Clone, PartialEq, Debug)]
-struct Series(Vec<FieldElement>);
+struct Series<F = FieldElement>(Vec<F>);
 
-impl Series {
-    fn constant(value: &FieldElement, degree: usize) -> Self {
-        let mut coefficients = vec![FieldElement::zero(value.modulus.clone()); degree + 1];
+impl<F: NetField> Series<F> {
+    fn constant(value: &F, degree: usize) -> Self {
+        let mut coefficients = vec![value.cast_integer(&0u8.into()); degree + 1];
         coefficients[0] = value.clone();
         Self(coefficients)
     }
 
     fn integer(&self, value: i128) -> Self {
         let field = &self.0[0];
-        let absolute = FieldElement::new(value.unsigned_abs().into(), field.modulus.clone());
+        let absolute = field.cast_integer(&value.unsigned_abs().into());
         Self::constant(
             &if value < 0 { absolute.neg() } else { absolute },
             self.0.len() - 1,
@@ -59,7 +59,7 @@ impl Series {
     }
 
     fn inverse(&self) -> Option<Self> {
-        let leading = inverse(&self.0[0])?;
+        let leading = self.0[0].inverse()?;
         let mut out = Self::constant(&leading, self.0.len() - 1);
         for k in 1..self.0.len() {
             let mut sum = self.0[0].sub(&self.0[0]);
@@ -72,7 +72,7 @@ impl Series {
     }
 }
 
-fn tate_coefficients(t: &Series) -> [Series; 2] {
+fn tate_coefficients<F: NetField>(t: &Series<F>) -> [Series<F>; 2] {
     let mut a4 = t.integer(0);
     let mut a6 = t.integer(0);
     // The implicit lift works with t(0)=0. Terms beyond the precision vanish.
@@ -88,7 +88,7 @@ fn tate_coefficients(t: &Series) -> [Series; 2] {
     [a4, a6]
 }
 
-fn tate_point(u: &Series, t: &Series) -> Option<[Series; 2]> {
+fn tate_point<F: NetField>(u: &Series<F>, t: &Series<F>) -> Option<[Series<F>; 2]> {
     let pole = u.integer(1).sub(u).inverse()?;
     let mut x = u.mul(&pole.pow(2));
     let mut y = u.pow(2).mul(&pole.pow(3));
@@ -109,17 +109,17 @@ fn tate_point(u: &Series, t: &Series) -> Option<[Series; 2]> {
     Some([x, y])
 }
 
-struct Family {
-    coefficients: [Series; 5],
-    gamma: Series,
-    w: Series,
-    r: Series,
-    z: Series,
-    t: Series,
+struct Family<F = FieldElement> {
+    coefficients: [Series<F>; 5],
+    gamma: Series<F>,
+    w: Series<F>,
+    r: Series<F>,
+    z: Series<F>,
+    t: Series<F>,
 }
 
-impl Family {
-    fn residual(&self) -> [Series; 5] {
+impl<F: NetField + PartialEq> Family<F> {
+    fn residual(&self) -> [Series<F>; 5] {
         let [a1, a2, a3, a4, a6] = &self.coefficients;
         let Self {
             gamma, w, r, z, t, ..
@@ -145,8 +145,8 @@ impl Family {
         ]
     }
 
-    fn lift(input: &[FieldElement; 5], degree: usize) -> Self {
-        let zero = Series::constant(&FieldElement::zero(input[0].modulus.clone()), degree);
+    fn lift(input: &[F; 5], degree: usize) -> Self {
+        let zero = Series::constant(&input[0].cast_integer(&0u8.into()), degree);
         let mut family = Self {
             coefficients: std::array::from_fn(|_| zero.clone()),
             gamma: zero.integer(1),
@@ -169,7 +169,7 @@ impl Family {
         }
 
         // At S=0 the Jacobian is upper triangular with diagonal ±1.
-        let c = |n: u8| FieldElement::new(n.into(), one.modulus.clone());
+        let c = |n: u8| one.cast_integer(&n.into());
         for k in 1..=degree {
             let [e0, e1, e2, e3, e4] = family.residual().map(|s| s.0[k].clone());
             let t = e4.neg();
@@ -186,13 +186,13 @@ impl Family {
         family
     }
 
-    fn branch(&self, input_x: &FieldElement, nodal_u: &FieldElement) -> Option<[Series; 3]> {
+    fn branch(&self, input_x: &F, nodal_u: &F) -> Option<[Series<F>; 3]> {
         let degree = self.t.0.len() - 1;
-        let one = FieldElement::one(nodal_u.modulus.clone());
+        let one = nodal_u.cast_integer(&1u8.into());
         let delta = one.sub(nodal_u);
-        let nodal_x = nodal_u.mul(&inverse(&super::square(&delta))?);
-        let jacobian = one.add(nodal_u).mul(&inverse(&super::pow(&delta, 3))?);
-        let jacobian_inv = inverse(&jacobian)?;
+        let nodal_x = nodal_u.mul(&delta.mul(&delta).inverse()?);
+        let jacobian = one.add(nodal_u).mul(&delta.pow(&3u8.into()).inverse()?);
+        let jacobian_inv = jacobian.inverse()?;
         let mut x = Series::constant(&nodal_x, degree);
         if degree > 0 {
             x.0[1] = input_x.sub(&nodal_x);
@@ -212,12 +212,12 @@ impl Family {
             .mul(&ty)
             .add(&self.w.mul(&scaled_x))
             .add(&self.z);
-        debug_assert_eq!(x, actual_x);
+        debug_assert!(x == actual_x);
         Some([actual_x, actual_y, u])
     }
 }
 
-fn signed_pow(base: &Series, exponent: i64) -> Option<Series> {
+fn signed_pow<F: NetField>(base: &Series<F>, exponent: i64) -> Option<Series<F>> {
     let magnitude = usize::try_from(exponent.unsigned_abs()).ok()?;
     if exponent < 0 {
         Some(base.inverse()?.pow(magnitude))
@@ -228,7 +228,7 @@ fn signed_pow(base: &Series, exponent: i64) -> Option<Series> {
 
 /// The unit product in the Jacobi triple product, with the factor 1-Z
 /// removed. All factors have constant coefficient one.
-fn theta_unit(z: &Series, t: &Series) -> Option<Series> {
+fn theta_unit<F: NetField>(z: &Series<F>, t: &Series<F>) -> Option<Series<F>> {
     let mut result = z.integer(1);
     let z_inv = z.inverse()?;
     for a in 1..t.0.len() {
@@ -241,13 +241,13 @@ fn theta_unit(z: &Series, t: &Series) -> Option<Series> {
     Some(result)
 }
 
-fn theta(z: &Series, t: &Series) -> Option<Series> {
+fn theta<F: NetField>(z: &Series<F>, t: &Series<F>) -> Option<Series<F>> {
     Some(z.integer(1).sub(z).mul(&theta_unit(z, t)?))
 }
 
 /// Evaluate Θ(Z^b,t)/Θ(Z,t) by cancelling the linear factor symbolically.
 /// This stays defined even at Z=1.
-fn theta_ratio(z: &Series, t: &Series, b: usize) -> Option<Series> {
+fn theta_ratio<F: NetField>(z: &Series<F>, t: &Series<F>, b: usize) -> Option<Series<F>> {
     let mut geometric = z.integer(0);
     for _ in 0..b {
         geometric = geometric.mul(z).add(&z.integer(1));
@@ -259,9 +259,34 @@ fn theta_ratio(z: &Series, t: &Series, b: usize) -> Option<Series> {
     )
 }
 
+/// Compute the unique nonzero piece of the telescoping slope partition.
+/// Endpoints are compared as integers so equality has the paper's convention.
+fn cone_piece(nu: i64, k: i64, radix: i64, levels: u32, precision: i64) -> Option<(u32, i128)> {
+    if precision <= 0 || radix <= 1 || (nu >= 0) == (k < 0) {
+        return None;
+    }
+    let scale = 8 * i128::from(precision) * i128::from(nu);
+    let boundary = 2 * i128::from(k) + 1;
+    let base = i128::from(radix);
+    let mut power = 1i128;
+    let mut previous = nu >= 0;
+    for j in 0..=levels {
+        let next = scale >= power.checked_mul(boundary)?;
+        if previous != next {
+            return Some((j, i128::from(previous) - i128::from(next)));
+        }
+        previous = next;
+        if j < levels {
+            power = power.checked_mul(base)?.checked_mul(base)?;
+        }
+    }
+    let last = k < 0;
+    (previous != last).then_some((levels + 1, i128::from(previous) - i128::from(last)))
+}
+
 // Integral signed-cone expansion of Λ(t)Θ(Z^b,t)/Θ(Z,t).
 // Independent enumeration keeps the ν=0 reflection paired before evaluating Z.
-fn cone_ratio(z: &Series, t: &Series, b: i64) -> Option<Series> {
+fn cone_ratio<F: NetField>(z: &Series<F>, t: &Series<F>, b: i64) -> Option<Series<F>> {
     let precision = i64::try_from(t.0.len() - 1).ok()?;
     let triangular = |i: i64| i * (i - 1) / 2;
     let mut result = z.integer(0);
@@ -299,11 +324,13 @@ fn cone_ratio(z: &Series, t: &Series, b: i64) -> Option<Series> {
             }
             if nu > 0 {
                 for k in 0..=remaining / nu {
-                    accumulate(l, nu, k, 1)?;
+                    let (_, sign) = cone_piece(nu, k, 5, 2, precision)?;
+                    accumulate(l, nu, k, sign)?;
                 }
             } else {
                 for k_abs in 1..=remaining / -nu {
-                    accumulate(l, nu, -k_abs, -1)?;
+                    let (_, sign) = cone_piece(nu, -k_abs, 5, 2, precision)?;
+                    accumulate(l, nu, -k_abs, sign)?;
                 }
             }
         }
@@ -311,18 +338,18 @@ fn cone_ratio(z: &Series, t: &Series, b: i64) -> Option<Series> {
     Some(result)
 }
 
-struct TateNet<'a> {
-    u: &'a Series,
-    v: &'a Series,
-    t: &'a Series,
-    scale: Series,
-    anchor_u: Series,
-    anchor_v: Series,
-    anchor_uv: Series,
+struct TateNet<'a, F> {
+    u: &'a Series<F>,
+    v: &'a Series<F>,
+    t: &'a Series<F>,
+    scale: Series<F>,
+    anchor_u: Series<F>,
+    anchor_v: Series<F>,
+    anchor_uv: Series<F>,
 }
 
-impl<'a> TateNet<'a> {
-    fn new(u: &'a Series, v: &'a Series, family: &'a Family) -> Option<Self> {
+impl<'a, F: NetField> TateNet<'a, F> {
+    fn new(u: &'a Series<F>, v: &'a Series<F>, family: &'a Family<F>) -> Option<Self> {
         let t = &family.t;
         let mut lambda = t.integer(1);
         for a in 1..t.0.len() {
@@ -339,7 +366,7 @@ impl<'a> TateNet<'a> {
         })
     }
 
-    fn factors(&self, i: i64, j: i64) -> Option<(Series, Series)> {
+    fn factors(&self, i: i64, j: i64) -> Option<(Series<F>, Series<F>)> {
         let z = signed_pow(self.u, i)?.mul(&signed_pow(self.v, j)?);
         let d = i * i + j * j - i * j;
         let factor = signed_pow(&self.scale, d - 1)?
@@ -351,12 +378,12 @@ impl<'a> TateNet<'a> {
         Some((z, factor))
     }
 
-    fn entry(&self, i: i64, j: i64) -> Option<Series> {
+    fn entry(&self, i: i64, j: i64) -> Option<Series<F>> {
         let (z, factor) = self.factors(i, j)?;
         Some(factor.mul(&theta(&z, self.t)?))
     }
 
-    fn quotient(&self, i: i64, j: i64, b: usize) -> Option<Series> {
+    fn quotient(&self, i: i64, j: i64, b: usize) -> Option<Series<F>> {
         let index = i64::try_from(b).ok()?;
         let (z, factor) = self.factors(i, j)?;
         let (_, multiple) = self.factors(i.checked_mul(index)?, j.checked_mul(index)?)?;
@@ -368,7 +395,11 @@ impl<'a> TateNet<'a> {
     }
 }
 
-fn check_net_formula(family: &Family, u: &Series, v: &Series) -> Option<bool> {
+fn check_net_formula<F: NetField + PartialEq>(
+    family: &Family<F>,
+    u: &Series<F>,
+    v: &Series<F>,
+) -> Option<bool> {
     let net = TateNet::new(u, v, family)?;
     let one = u.integer(1);
     let w = |i, j| net.entry(i, j);
@@ -400,6 +431,115 @@ fn check_net_formula(family: &Family, u: &Series, v: &Series) -> Option<bool> {
     )
 }
 
+/// Assemble one rank-two value over the four branch choices. The caller
+/// supplies a denominator-clearing series and the branch evaluator.
+fn assemble(
+    branches: &[[[Series; 3]; 2]; 2],
+    ordinates: &[FieldElement; 2],
+    clear_denominators: &Series,
+    mut evaluate: impl FnMut(&Series, &Series) -> Option<Series>,
+) -> Option<Series> {
+    let mut projections = Vec::with_capacity(2);
+    for (options, ordinate) in branches.iter().zip(ordinates) {
+        let constant = Series::constant(ordinate, clear_denominators.0.len() - 1);
+        let forward = options[0][1].sub(&options[1][1]).inverse()?;
+        let first = constant.sub(&options[1][1]).mul(&forward);
+        let second = constant.sub(&options[0][1]).mul(&forward).scale(-1);
+        projections.push([first, second]);
+    }
+    let mut out = clear_denominators.integer(0);
+    for p in 0..2 {
+        for q in 0..2 {
+            let product = clear_denominators
+                .mul(&projections[0][p])
+                .mul(&projections[1][q]);
+            out = out.add(&product.mul(&evaluate(&branches[0][p][2], &branches[1][q][2])?));
+        }
+    }
+    Some(out)
+}
+
+fn check_specialization(family: &Family) -> Option<bool> {
+    let f = |n: u8| FieldElement::new(n.into(), family.t.0[0].modulus.clone());
+    let branches = |x: u8, u: u8| -> Option<_> {
+        let u = f(u);
+        Some([
+            family.branch(&f(x), &u)?,
+            family.branch(&f(x), &inverse(&u)?)?,
+        ])
+    };
+    let branches = [branches(0, 3)?, branches(26, 2)?];
+    let ordinates = [f(0), f(43)];
+    let one = family.t.integer(1);
+    let eval_at_one = |series: Series| {
+        series
+            .0
+            .iter()
+            .fold(f(0), |sum, coefficient| sum.add(coefficient))
+    };
+
+    // Both entries are polynomial in the curve coefficients and ordinates
+    // after the tangent-coordinate change. The degree-six series contains
+    // all coefficients for these two input polynomials.
+    let first = assemble(&branches, &ordinates, &one, |u, v| {
+        TateNet::new(u, v, family)?.entry(2, 0)
+    })?;
+    let second = assemble(&branches, &ordinates, &one, |u, v| {
+        TateNet::new(u, v, family)?.entry(-2, 1)
+    })?;
+    let expected = f(28).mul(&f(43).add(&f(44).mul(&f(26))).add(&f(28))).neg();
+    Some(eval_at_one(first) == f(28) && eval_at_one(second) == expected)
+}
+
+/// A complete low-degree specialization of one term of the gate weight.
+/// Taking M=3 and a rank-one index 0 or -1 reduces the polynomial degree
+/// enough that no large degree bound or numerical reconstruction is needed.
+fn check_order_three_gate() -> Option<bool> {
+    let f = |n: u8| FieldElement::new(n.into(), 13u8.into());
+    // On y²=x³+1, P=(0,1) has order three. Q=(2,3) is a second chart anchor.
+    let family = Family::lift(&[f(0), f(0), f(0), f(0), f(1)], 6);
+    let points = [[f(0), f(1)], [f(2), f(3)]];
+    let branches = |x: &FieldElement, nodal: &FieldElement| -> Option<_> {
+        Some([
+            family.branch(x, nodal)?,
+            family.branch(x, &inverse(nodal)?)?,
+        ])
+    };
+    let branches = [
+        branches(&points[0][0], &f(2))?,
+        branches(&points[1][0], &f(3))?,
+    ];
+    let ordinates = [points[0][1].clone(), points[1][1].clone()];
+    let gate = |i| {
+        assemble(&branches, &ordinates, &family.t.integer(1), |u, v| {
+            let net = TateNet::new(u, v, &family)?;
+            Some(net.quotient(i, 0, 3)?.mul(&net.entry(3 * i + 2, 0)?))
+        })
+        .map(|series| series.0.iter().fold(f(0), |sum, c| sum.add(c)))
+    };
+    Some(gate(0)? == f(6) && gate(-1)?.is_zero())
+}
+
+pub(super) fn check_extension<F: NetField + PartialEq>(
+    equation: &[F; 5],
+    x: &F,
+    y: &F,
+    nodal: &F,
+) -> bool {
+    let family = Family::lift(equation, 4);
+    let Some([_, _, u]) = family.branch(x, nodal) else {
+        return false;
+    };
+    let Some([_, _, v]) = family.branch(y, &nodal.mul(nodal)) else {
+        return false;
+    };
+    family
+        .residual()
+        .iter()
+        .all(|s| s.0.iter().all(NetField::is_zero))
+        && check_net_formula(&family, &u, &v) == Some(true)
+}
+
 /// Check both branches against the deformed curve equation coefficientwise.
 pub(super) fn check_fixture() -> bool {
     let modulus = 47u8.into();
@@ -424,7 +564,10 @@ pub(super) fn check_fixture() -> bool {
     let Some([_, _, u]) = family.branch(&f(0), &f(3)) else {
         return false;
     };
-    if check_net_formula(&family, &u, &v) != Some(true) {
+    if check_net_formula(&family, &u, &v) != Some(true)
+        || check_specialization(&family) != Some(true)
+        || check_order_three_gate() != Some(true)
+    {
         return false;
     }
     let [a1, a2, a3, a4, a6] = &family.coefficients;
@@ -436,6 +579,20 @@ pub(super) fn check_fixture() -> bool {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn slope_partition_retains_the_original_signed_support() {
+        for nu in -32..=32 {
+            for k in -32..=32 {
+                let expected = i128::from(nu >= 0) - i128::from(k < 0);
+                let piece = super::cone_piece(nu, k, 5, 3, 67);
+                assert_eq!(piece.map_or(0, |(_, sign)| sign), expected);
+                if nu == 0 && k >= 0 {
+                    assert_eq!(piece, Some((0, 1)));
+                }
+            }
+        }
+    }
+
     #[test]
     fn lifts_both_tate_branches_through_degree_six() {
         assert!(super::check_fixture());

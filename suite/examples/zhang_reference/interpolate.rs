@@ -7,7 +7,7 @@ fn subtract_mod(a: &BigUint, b: &BigUint, modulus: &BigUint) -> BigUint {
 }
 
 /// Reconstruct ascending monomial coefficients from (node, value) pairs.
-fn interpolate(
+pub(super) fn interpolate(
     nodes: &[(BigUint, BigUint)],
     modulus: &BigUint,
 ) -> Result<Vec<BigUint>, &'static str> {
@@ -45,7 +45,7 @@ fn interpolate(
 /// Reconstruct a signed integer when a proven magnitude bound makes the
 /// centered representative unique. The same auxiliary moduli can be reused
 /// across polynomial coefficients.
-fn reconstruct_signed(
+pub(super) fn reconstruct_signed(
     residues: &[(BigUint, BigUint)],
     magnitude_bound: &BigUint,
 ) -> Result<BigInt, &'static str> {

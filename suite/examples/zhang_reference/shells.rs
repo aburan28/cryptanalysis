@@ -3,6 +3,7 @@
 //! than enumerating all tuples of residue labels.
 
 use super::{inverse, BigUint, FieldElement};
+use std::collections::BTreeMap;
 
 struct Shells {
     radix: usize,
@@ -140,6 +141,77 @@ impl Shells {
     }
 }
 
+/// Enumerate one redundant-digit level, collecting the next target after
+/// subtraction and exact division by the odd radix. This is a small control
+/// for the common-ball reduction, not used to build the theta span.
+fn digit_level(
+    shell: &Shells,
+    weights: &[FieldElement],
+    targets: &[i64],
+) -> BTreeMap<Vec<i64>, FieldElement> {
+    fn visit(
+        shell: &Shells,
+        weights: &[FieldElement],
+        targets: &[i64],
+        next: &mut Vec<i64>,
+        used: usize,
+        out: &mut BTreeMap<Vec<i64>, FieldElement>,
+    ) {
+        let Some(&target) = targets.get(next.len()) else {
+            out.entry(next.clone())
+                .and_modify(|value| *value = value.add(&weights[used]))
+                .or_insert_with(|| weights[used].clone());
+            return;
+        };
+        let radix = shell.radix as i64;
+        let remainder = shell.precision - used;
+        let radius = (2 * remainder).isqrt() as i64;
+        for v in -radius..=radius {
+            for w in -radius..=radius {
+                let degree = (v * v + shell.cross * v * w + w * w) as usize;
+                let difference = target - v - shell.shear * w;
+                if degree > remainder || difference.rem_euclid(radix) != 0 {
+                    continue;
+                }
+                next.push(difference / radix);
+                visit(shell, weights, targets, next, used + degree, out);
+                next.pop();
+            }
+        }
+    }
+    let mut result = BTreeMap::new();
+    visit(shell, weights, targets, &mut Vec::new(), 0, &mut result);
+    result
+}
+
+fn check_common_ball(shell: &Shells, weights: &[FieldElement]) -> Option<bool> {
+    let single = Shells::parameters(2, 1, 13)?;
+    let single_weights = single.weights(1, &single.theta())?;
+    let targets = [18i64, -7];
+    let first = digit_level(shell, weights, &targets);
+    let mut total = shell.zero.clone();
+    // Upper bound for both top digits, using the triangle inequality on
+    // the signed low digits in the two truncated shell constraints.
+    let bound = |target: i64, levels: u32| {
+        let (base, max_digit) = (
+            shell.radix as i64,
+            (1 + shell.shear.abs()) * (2 * shell.precision).isqrt() as i64,
+        );
+        let scale = base.pow(levels);
+        (target.abs() + max_digit * ((scale - 1) / (base - 1)) + scale - 1) / scale
+    };
+    let ball = bound(targets[0], 1).pow(2) + bound(targets[1], 2).pow(2);
+    for (remaining, coefficient) in first {
+        for (carry, next_coefficient) in digit_level(&single, &single_weights, &remaining[1..]) {
+            if remaining[0].pow(2) + carry[0].pow(2) > ball {
+                return Some(false);
+            }
+            total = total.add(&coefficient.mul(&next_coefficient));
+        }
+    }
+    Some(total == shell.one)
+}
+
 pub(super) fn check_fixture() -> bool {
     let Some(odd) = Shells::parameters(2, 2, 13) else {
         return false;
@@ -158,7 +230,9 @@ pub(super) fn check_fixture() -> bool {
             .add(&inverse(&f(3)).unwrap().mul(&row[66]));
         published_total == odd.one && odd.evaluate(&row, &weights) == odd.one
     };
-    if !(0..odd.radix).all(|z| (0..odd.radix).all(|w| published(z, w))) {
+    if !(0..odd.radix).all(|z| (0..odd.radix).all(|w| published(z, w)))
+        || check_common_ball(&odd, &weights) != Some(true)
+    {
         return false;
     }
     let Some(binary) = Shells::parameters(3, 1, 2) else {
