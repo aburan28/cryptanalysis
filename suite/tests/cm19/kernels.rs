@@ -6443,3 +6443,45 @@ fn cm19_relation_return() {
     println!("{}", serde_json::json!({"correction":correction}));
     super::eleven::relation_return_cost(a, signed_return(a), correction);
 }
+
+fn normalized_contents(m: Block, u: i64, limit: i64) -> std::collections::BTreeSet<(i64, Block)> {
+    let mut out = std::collections::BTreeSet::new();
+    direct_disk(limit / u, |g| {
+        let x = m.map(|v| mul(v, g));
+        if trace_digit(x) == TRACE_RESIDUE && residual_kernel(x) == 1 {
+            let h = norm(g) * u;
+            verify_mixed(x, h);
+            out.insert((h, x));
+        }
+    });
+    out
+}
+#[test]
+fn cm19_rigid_relations() {
+    let classes = [(TRACE_MINIMA[0], 21), (PRIMITIVE_SIXTY, 60)];
+    let mut seen = classes.map(|_| std::collections::BTreeSet::new());
+    visit_mixed(540, |h, m, _| {
+        if trace_digit(m) != TRACE_RESIDUE || residual_kernel(m) != 1 {
+            return;
+        }
+        for (i, (p, _)) in classes.iter().enumerate() {
+            if relation_class(m, *p) {
+                seen[i].insert((h, m));
+            }
+        }
+    });
+    for (i, (p, u)) in classes.into_iter().enumerate() {
+        assert_eq!(ideal_index(&p), Z::from(1));
+        let predicted = normalized_contents(p, u, 540);
+        assert_eq!(seen[i], predicted);
+        let floor = (CYCLIC_SIZE.pow(2) - 1) / (36 * u) + 1;
+        let sep = predicted
+            .iter()
+            .filter_map(|&(h, x)| differential_unit(x).then_some(h))
+            .min();
+        println!(
+            "{}",
+            serde_json::json!({"primitive":u,"count":predicted.len(),"escape_bound":floor,"first":predicted.first(),"separable":sep})
+        );
+    }
+}
