@@ -6206,15 +6206,19 @@ fn reverse_contents(r: Order) -> std::collections::BTreeSet<Order> {
 }
 type RoundPair = (i64, i64, Block, Block);
 fn reverse_winners() -> std::collections::BTreeSet<RoundPair> {
+    reverse_bound(JOINT_LIMIT, false)
+}
+const SEP_BOUND: i64 = 2_525_004_763_200;
+fn reverse_bound(limit: i64, sep: bool) -> std::collections::BTreeSet<RoundPair> {
     use std::collections::{BTreeMap, BTreeSet};
     let alpha = group_annihilator();
     let mut cache = BTreeMap::new();
     let mut found = BTreeSet::new();
     let mut checked = 0;
-    direct_disk(525, |z| {
+    direct_disk((limit.isqrt() + 2).pow(2) / CYCLIC_SIZE + 1, |z| {
         let lambda = add([1, 0], mul(alpha, z));
         let total = norm(lambda);
-        if total > JOINT_LIMIT {
+        if total > limit || (sep && lambda[0] % 7 == 0) {
             return;
         }
         for u in 1..=total.isqrt() {
@@ -6239,7 +6243,8 @@ fn reverse_winners() -> std::collections::BTreeSet<RoundPair> {
                         let b = ordinary_adjugate(m).map(|x| mul(eta, x));
                         let h = norm(gamma) * u;
                         let k = norm(eta) * u;
-                        assert_eq!(h * k, JOINT_LIMIT);
+                        assert_eq!(h * k, limit);
+                        assert!(!sep || (differential_unit(a) && differential_unit(b)));
                         verify_mixed(a, h);
                         verify_mixed(b, k);
                         let product = compose_order(a, b);
@@ -6254,8 +6259,12 @@ fn reverse_winners() -> std::collections::BTreeSet<RoundPair> {
             }
         }
     });
-    assert_eq!(checked, 2842);
-    assert_eq!(found.len(), 8);
+    if !sep {
+        assert_eq!(checked, 2842);
+    } else {
+        println!("separable candidates {checked}");
+    }
+    assert_eq!(found.len(), if sep { 2 } else { 8 });
     found
 }
 #[test]
@@ -6289,4 +6298,11 @@ fn cm19_exact_round_cost() {
 #[test]
 fn cm19_separable_joint() {
     optimize_joint(67 * 124_982_786_709, true);
+}
+
+#[test]
+fn cm19_reverse_separable() {
+    let pairs = reverse_bound(SEP_BOUND, true);
+    assert_eq!(pairs.iter().map(|v| v.0.max(v.1)).min(), Some(223_847_940));
+    println!("{}", serde_json::json!({"pairs":pairs}));
 }
