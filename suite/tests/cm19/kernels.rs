@@ -9089,3 +9089,46 @@ fn cm19_graph_union() {
         serde_json::json!({"projective":ell*ell+1,"accepted":ell+1,"sources":5,"zero":true,"axes":false,"bezout":[inv,c]})
     );
 }
+
+#[test]
+fn cm19_graph_orthogonality() {
+    let ell = EXCEPTIONAL;
+    let mu = (1..ell).find(|&k| trace_power(7, k, ell) == 1).unwrap();
+    assert_eq!(mu, 3197);
+    assert_eq!(orbit_power([0, 1], mu * 11), [1, 0]);
+    let mut checked = 0;
+    for &target in &FAMILY_NORMS[..5] {
+        let words = graph_parameters(target);
+        let anchor = [[1, 0], *words.first().unwrap()];
+        let mut members = 0;
+        let mut half = 0;
+        for w in words {
+            let u = [[1, 0], w];
+            let fu = graph_frob(u);
+            assert_eq!(graph_form(target, u, fu), 0);
+            let test = |v| [graph_form(target, v, u), graph_form(target, v, fu)];
+            let z = [3, 5];
+            assert_eq!(test([z, extension_product(z, w)]), [0, 0]);
+            let [a, b] = test([[1, 0], [0, 0]]);
+            let [c, d] = test([[0, 1], [0, 0]]);
+            assert_eq!(residue_l(a * d - b * c), residue_l(target * target));
+            assert_eq!(a, 0);
+            assert_ne!(b, 0);
+            let [x, y] = test(anchor);
+            half += i64::from(x == 0);
+            members += i64::from(x == 0 && y == 0);
+            assert_eq!(x == 0 && y == 0, u == anchor);
+            checked += 1;
+        }
+        assert_eq!(members, 1);
+        println!(
+            "{}",
+            serde_json::json!({"norm":target,"first_only":half,"both":members})
+        );
+    }
+    assert_eq!(checked, 95920);
+    println!(
+        "{}",
+        serde_json::json!({"checked":checked,"value_degree":mu,"point_degree":mu*11,"false_if_drop_one":ell.pow(3)-ell.pow(2)})
+    );
+}
