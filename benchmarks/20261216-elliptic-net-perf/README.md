@@ -36,7 +36,7 @@ tenancy, no `perf` counters, no isolation tier. Blockers recorded in REPORT.md Â
 
 | file | what |
 |---|---|
-| `report.pdf` | the inspected 4-page report |
+| `../../ecdlp-ideas/elliptic-net-performance-20261216/report.pdf` | the inspected 4-page report. One copy only: at 207 KB it is over the artifact-store size policy (`docs/artifacts.md`) and this runtime has no credentials to push it to the store, so it is not duplicated here. The bench record's `reports.pdf` names that path. |
 | `measurement_map.svg` | labelled diagram: the three arms, their records, metrics and controls |
 | `cost_vs_order.svg` / `.png` | wall-clock per solve vs group order, both arms, with the matched rho row |
 | `per_unit_costs.svg` / `.png` | M1 cost per support weight vs field size; M6 the structural EDS instrument |
