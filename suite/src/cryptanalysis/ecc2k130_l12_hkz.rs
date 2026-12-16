@@ -817,6 +817,64 @@ pub fn lattice_gaussian_sum_centered(
     Ok((sum_re, sum_im))
 }
 
+
+fn gram_from_u(g: &[Vec<BigRational>], u: &[Vec<i64>]) -> Vec<Vec<BigRational>> {
+    let n = u.len();
+    let mut out = vec![vec![BigRational::zero(); n]; n];
+    for i in 0..n {
+        for j in 0..n {
+            let mut acc = BigRational::zero();
+            for r in 0..n {
+                for t in 0..n {
+                    if u[r][i] == 0 || u[t][j] == 0 { continue; }
+                    acc += BigRational::from_integer(BigInt::from(u[r][i] * u[t][j])) * &g[r][t];
+                }
+            }
+            out[i][j] = acc;
+        }
+    }
+    out
+}
+
+/// Exact rational LLL in an arbitrary positive-definite rational Gram
+/// metric.  Returns the unimodular integer matrix `U` (columns are new basis
+/// vectors in the original coordinates) realizing `U^T G U`.
+pub fn lll_reduce_gram(g: &[Vec<BigRational>]) -> Result<Vec<Vec<i64>>, String> {
+    let n = g.len();
+    if n == 0 { return Err("empty Gram matrix".into()); }
+    let mut u: Vec<Vec<i64>> = (0..n)
+        .map(|i| (0..n).map(|j| if i == j { 1 } else { 0 }).collect())
+        .collect();
+    let three_q = BigRational::new(BigInt::from(3u8), BigInt::from(4u8));
+    let mut cur = g.to_vec();
+    let mut k = 1usize;
+    let mut it = 0usize;
+    while k < n {
+        it += 1;
+        if it > 100_000 { return Err("Gram LLL iteration limit".into()); }
+        let (l, d) = ldl_gram(&cur)?;
+        for j in (0..k).rev() {
+            let q = round_rat(&l[k][j]);
+            if !q.is_zero() {
+                let qi = q.to_string().parse::<i64>().map_err(|_| "LLL coefficient overflow")?;
+                for r in 0..n { u[r][k] -= qi * u[r][j]; }
+                cur = gram_from_u(g, &u);
+            }
+        }
+        let (l2, d2) = ldl_gram(&cur)?;
+        let mut rhs = three_q.clone() - &l2[k][k - 1] * &l2[k][k - 1];
+        if rhs < BigRational::zero() { rhs = BigRational::zero(); }
+        if d2[k] >= rhs * &d2[k - 1] {
+            k += 1;
+        } else {
+            for r in 0..n { u[r].swap(k, k - 1); }
+            cur = gram_from_u(g, &u);
+            k = (k - 1).max(1);
+        }
+    }
+    Ok(u)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1013,6 +1071,19 @@ mod tests {
         let (er, ei) = lattice_gaussian_sum_phase(&mut b2, &radius, &center, &phase).unwrap();
         assert!((re-er).abs()<1e-12 && (im-ei).abs()<1e-12);
         assert!(re.is_finite() && im.is_finite());
+    }
+
+    #[test]
+    fn rational_gram_lll_reduces_non_euclidean_metric() {
+        let r = |a: i64| BigRational::from_integer(BigInt::from(a));
+        let g = vec![vec![r(10), r(3)], vec![r(3), r(1)]];
+        let u = lll_reduce_gram(&g).unwrap();
+        let cur = gram_from_u(&g, &u);
+        assert!(cur[0][0] <= cur[1][1]);
+        assert!(cur[0][1].abs() * BigRational::from_integer(BigInt::from(2u8)) <= cur[0][0]);
+        // determinant preserved (here det 1)
+        let det = &cur[0][0] * &cur[1][1] - &cur[0][1] * &cur[0][1];
+        assert_eq!(det, BigRational::from_integer(BigInt::from(1u8)));
     }
 
 }

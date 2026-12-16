@@ -1,7 +1,12 @@
 //! Section 7.2 complex period reduction: one-dimensional Poisson transform
 //! (equation (7.5)) for a rank-two complex period `tau = V + iG`.
 
+use num_bigint::BigInt;
+use num_rational::BigRational;
+use num_traits::Zero;
+
 use crate::cryptanalysis::ecc2k130_l12_fourier::C64;
+use crate::cryptanalysis::ecc2k130_l12_hkz::lll_reduce_gram;
 
 fn cadd(a: C64, b: C64) -> C64 { a.add(b) }
 fn cneg(a: C64) -> C64 { C64::new(-a.re, -a.im) }
@@ -403,6 +408,25 @@ pub fn reduce_period_nd_with_basis(
     reduce_period_nd_loop(p)
 }
 
+
+impl PeriodND {
+    /// Apply an exact rational LLL basis change derived from the imaginary
+    /// Gram matrix `G = Im(tau)`, with entries quantized to rationals.
+    pub fn apply_lll_basis_from_imag(&mut self) -> Result<(), String> {
+        let n = self.n;
+        let scale = 1_000_000_000i64;
+        let mut g = vec![vec![BigRational::zero(); n]; n];
+        for i in 0..n {
+            for j in 0..n {
+                let scalar = (self.tau[i][j].im * scale as f64).round() as i64;
+                g[i][j] = BigRational::new(BigInt::from(scalar), BigInt::from(scale));
+            }
+        }
+        let u = lll_reduce_gram(&g)?;
+        self.apply_integer_basis(&u)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -515,6 +539,25 @@ mod tests {
         assert!(p.g_det() > 0.0);
         assert!((p.g_det() - det_before).abs() < 1e-10);
         // Shear is unimodular so determinant of imaginary Gram is invariant.
+    }
+
+    #[test]
+    fn period_nd_applies_rational_lll_imag_basis() {
+        let tau = vec![
+            vec![C64::new(0.1, 2.0), C64::new(0.2, 0.3)],
+            vec![C64::new(0.2, 0.3), C64::new(0.3, 1.7)],
+        ];
+        let mut p = PeriodND::new(
+            tau,
+            vec![C64::new(0.4, 0.1), C64::new(-0.2, 0.3)],
+            vec![C64::new(0.5, 0.0), C64::new(0.1, 0.2)],
+            C64::new(0.2, 0.0),
+        )
+        .unwrap();
+        let det_before = p.g_det();
+        p.apply_lll_basis_from_imag().unwrap();
+        assert!(p.g_det() > 0.0);
+        assert!((p.g_det() - det_before).abs() < 1e-8);
     }
 
 }
