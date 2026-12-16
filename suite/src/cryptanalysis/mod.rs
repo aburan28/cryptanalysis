@@ -159,6 +159,7 @@ pub mod ecm;
 pub mod eds_mov;
 pub mod eds_net;
 pub mod eds_residue;
+pub mod zhang_sphere_sum;
 pub mod eds_tate;
 pub mod f4_batch;
 pub mod f4_fp;
