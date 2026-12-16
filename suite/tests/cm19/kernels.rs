@@ -8533,3 +8533,86 @@ fn cm19_joint_transport_image() {
         serde_json::json!({"index":size/image,"hits":hits,"partial_exponents":witnesses})
     );
 }
+
+fn mixed_unit(step: i64) -> (Cyclo, Cyclo) {
+    let mut counts = [[0i64; 19]; 10];
+    let square = |i: usize| (1..19).any(|j| j * j % 19 == i);
+    let roots: Vec<_> = (1..19).filter(|&i| square(i)).collect();
+    assert_eq!(roots.len(), 9);
+    for mask in 0..512usize {
+        let index = roots
+            .iter()
+            .enumerate()
+            .filter(|(j, _)| mask & (1 << j) != 0)
+            .map(|(_, x)| x)
+            .sum::<usize>()
+            % 19;
+        let k = mask.count_ones() as usize;
+        counts[k][index] += if k.is_multiple_of(2) { 1 } else { -1 };
+    }
+    let mut value = [[0, 0]; 11];
+    for (k, row) in counts.iter().enumerate() {
+        for i in 1..19 {
+            assert_eq!(row[i], row[if square(i) { 1 } else { 2 }]);
+        }
+        let power = ((k as i64 - 10) * step).rem_euclid(11) as usize;
+        value[power] = [row[0] + row[1] - 2 * row[2], row[1] - row[2]];
+    }
+    let one = short_unit(1, 1);
+    let other = value.map(conj);
+    let x = cyclo_product(one, value);
+
+    assert_eq!(cyclo_product(one, cyclo_bar(x)), x.map(|v| v.map(|z| -z)));
+    assert_eq!(
+        cyclo_product(x, other),
+        cyclo_product(one, short_unit(19, step))
+    );
+    let inverse = cyclo_product(other, short_unit(7, 19 * step));
+    assert_eq!(cyclo_product(x, inverse), one);
+    (x, inverse)
+}
+fn correction_basis() -> [(Cyclo, Cyclo); 9] {
+    let (a, b) = correcting_units();
+    std::array::from_fn(|k| match k {
+        0..=3 => {
+            let n = 3 + 2 * k as i64;
+            let m = (1..22).step_by(2).find(|j| j * n % 11 == 1).unwrap();
+            (short_unit(n, 1), short_unit(m, n))
+        }
+        4 => (
+            cyclo_product(a, short_unit(9, 5)),
+            cyclo_product(b, short_unit(5, 1)),
+        ),
+        _ => mixed_unit(k as i64 - 4),
+    })
+}
+fn transport_vector(x: Cyclo, parts: &[(Order, Vec<TorsionVector>)]) -> Transport {
+    let [r, b] = graph_ratio(x, parts);
+    assert_eq!(b, 0);
+    let mut out = TRANSPORT_MODULI.map(|m| cyclo_evaluate(x).rem_euclid(m));
+    out[0] = r;
+    out
+}
+#[test]
+fn cm19_mixed_units() {
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    for (i, (x, y)) in correction_basis().into_iter().enumerate() {
+        assert_eq!(cyclo_product(x, y), short_unit(1, 1));
+        let v = transport_vector(x, &parts);
+        assert_eq!(transport_product(v, transport_vector(y, &parts)), [1; 4]);
+        for j in 1..4 {
+            let m = TRANSPORT_MODULI[j];
+            let pi = FULL_FROBENIUS.rem_euclid(m);
+            let s = trace_power(pi, m - 2, m);
+            let z = x
+                .into_iter()
+                .rev()
+                .fold(0, |v, [a, b]| (v * s + a + b * pi).rem_euclid(m));
+            assert_eq!(z, v[j]);
+        }
+        println!(
+            "{}",
+            serde_json::json!({"index":i,"unit":x,"inverse":y,"image":v})
+        );
+    }
+}
