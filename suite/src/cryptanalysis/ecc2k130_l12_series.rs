@@ -142,6 +142,15 @@ impl<'a> F2Series<'a> {
         acc
     }
 
+    pub fn pow_i64(&self, e: i64) -> Self {
+        if e >= 0 {
+            self.pow_u64(e as u64)
+        } else {
+            let inv = self.inv_unit();
+            inv.pow_u64(e.unsigned_abs())
+        }
+    }
+
     pub fn scale(&self, field_element: &F2mElement) -> Self {
         let coeff = self
             .coeff
