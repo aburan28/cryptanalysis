@@ -111,7 +111,7 @@ pub fn ecc2k130_schedule() -> L12Schedule {
 /// stores a polynomial in the public polynomial basis; multiplication needs
 /// the defining irreducible polynomial, so all operations go through this
 /// context.
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub struct F2Ctx<'a> {
     pub irr: &'a IrreduciblePoly,
     pub m: u32,
