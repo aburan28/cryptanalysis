@@ -781,3 +781,11 @@ Seek an F7 homomorphism A→A that factors through every composite quotient A→
 ## GD. Matched cost for the shared rational coordinate
 
 If GC succeeds, compute its forward and inverse actions on the two source-coordinate panels of FQ. Compare centered scalars, the literal forward order element and a reduced inverse, and two reduced elements. Validate against independent scalar multiplication, charge setup and report all panels including regressions. State which evaluations use the source identification and which need a quotient representative. Same limits as AC. [pcc:unverified]
+
+## GE. Canonical rational recovery from an arbitrary lift
+
+For a geometric point of A representing a rational point on any exceptional quotient, recover the unique rational lift by a common integral polynomial in T=F¹¹. Compute the scalar residues of T on the two kernel parts independently. Search signed sums of T powers of degree at most 32 and coefficient sum one, minimizing weight then degree. Include repeated exponents. Check through weight nine or the first successful weight. Verify annihilation and identity independently. This is a group operation model on geometric representatives. Same limits as AC. [pcc:unverified]
+
+## GF. Sparse recovery without restricting to eleventh powers
+
+Search all signed sums in F itself through degree 32, with the same normalization. Model F on 𝔭⁴ by the truncated ring modulo eleven and on the exceptional graph by the quadratic field. Use exact matching through weight nine or first success, and test the winning GE word as a control at its actual degree. Compare weight and Frobenius extent and preserve any negative. Same limits as AC. [pcc:unverified]
