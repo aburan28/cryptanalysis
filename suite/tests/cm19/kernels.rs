@@ -9733,3 +9733,71 @@ fn cm19_wrap_fifty_five() {
         serde_json::json!({"ratio":r,"order":order,"class_order":classes,"cycles":1744/classes,"action":a,"period":dual_period(a).0})
     );
 }
+
+fn multiply_l(x: Cyclo, y: Cyclo) -> Cyclo {
+    cyclo_product(x.map(|v| v.map(residue_l)), y.map(|v| v.map(residue_l)))
+        .map(|v| v.map(residue_l))
+}
+#[test]
+fn cm19_combined_cycle() {
+    let alpha = return55();
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let ratio = |x| graph_ratio(x, &parts);
+    let a = reduce55(&alpha, EXCEPTIONAL);
+    let (j, c) = transport_unit();
+    assert_eq!(j, 1);
+    let z = period_map();
+    let b = (0..5).fold(z, |x, _| multiply_l(x, c));
+    assert_eq!(ratio(b), [14149, 10122]);
+    let mut found = false;
+    for n in 0..=20 {
+        let sources = 55 / i64::try_from(gcd(Z::from(55), Z::from(1 + 11 * n))).unwrap();
+        if sources != 55 {
+            continue;
+        }
+        let r = extension_product(ratio(a), orbit_power(ratio(b), 11 * n));
+        assert_eq!(extension_norm(r), 1);
+        let combined = (0..11 * n).fold(a, |x, _| multiply_l(x, b));
+        assert_eq!(ratio(combined), r);
+        let po = (1..=1744)
+            .find(|&k| orbit_power(r, k * 11) == [1, 0])
+            .unwrap();
+        println!(
+            "{}",
+            serde_json::json!({"n":n,"class_period":55*po,"ratio":r})
+        );
+        if po != 1744 {
+            continue;
+        }
+        let mut rem = graph_parameters(4745);
+        let mut lengths = Vec::new();
+        while let Some(&w) = rem.first() {
+            let mut v = w;
+            let mut k = 0i64;
+            loop {
+                assert!(rem.remove(&v));
+                v = extension_product(v, r);
+                k += 1;
+                if v == w {
+                    break;
+                }
+            }
+            lengths.push(k);
+        }
+        let k = lengths[0];
+        assert!(lengths.iter().all(|&d| d == k));
+        let m = TRACE_SIZE;
+        let val = |x| cyclo_evaluate(x).rem_euclid(m);
+        let action = val(reduce55(&alpha, m))
+            * trace_power(val(z) * trace_power(val(c), 5, m) % m, 11 * n, m)
+            % m;
+        let exact = trace_power(action, k, m);
+        println!(
+            "{}",
+            serde_json::json!({"n":n,"step_degree":(Z::from(23).pow(10)*Z::from(11).pow(n as u32)).to_string(),"orbits":lengths,"graph_period":55*k,"action55":action,"order55":dual_period(action).0,"graph_action":exact,"graph_order":dual_period(exact).0})
+        );
+        found = true;
+        break;
+    }
+    assert!(found);
+}
