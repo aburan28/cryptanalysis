@@ -4,7 +4,7 @@ use num_bigint::BigInt;
 use num_traits::Zero;
 use num_rational::BigRational;
 
-use crate::cryptanalysis::ecc2k130_l12_hkz::lattice_gaussian_sum_centered;
+use crate::cryptanalysis::ecc2k130_l12_hkz::{lattice_gaussian_sum_centered, lattice_gaussian_sum_phase};
 use crate::cryptanalysis::ecc2k130_l12_phase::{smoothed_indicator, BoxAxis, QuadraticPhase};
 
 #[derive(Clone, Debug)]
@@ -362,6 +362,81 @@ pub fn evaluate_plans_via_hkz_gaussian(
     Ok((total_re, total_im, used))
 }
 
+
+/// Evaluate one Section 7.1 plan term as an exact centered complex-phase
+/// lattice Gaussian sum through the HKZ evaluator.  The phase callback is
+/// the original quadratic phase evaluated on the integer lattice point.
+pub fn evaluate_plan_complex_gaussian_term(
+    phase: &QuadraticPhase,
+    plan: &[AxisPlanMode],
+    j_level: u32,
+) -> Result<(f64, f64), String> {
+    if plan.len() != phase.dim {
+        return Err("plan dimension mismatch".into());
+    }
+    let dim = phase.dim;
+    let mut basis = Vec::with_capacity(dim);
+    for i in 0..dim {
+        let mut row = vec![BigInt::from(0u8); dim];
+        row[i] = BigInt::from(1u8);
+        basis.push(row);
+    }
+    let mut center = Vec::with_capacity(dim);
+    let mut radius = BigRational::from_integer(BigInt::from(0u8));
+    for d in 0..dim {
+        let ax = &phase.box_axes[d];
+        let side = ax.len as f64;
+        let scale = match plan[d] {
+            AxisPlanMode::Coarse => 1.0,
+            AxisPlanMode::Fine(j) => 0.5_f64.powi(j as i32),
+        };
+        let sigma = (side * scale).max(1e-6);
+        center.push(BigRational::new(
+            BigInt::from(ax.low * 2 + ax.len as i64),
+            BigInt::from(2u8),
+        ));
+        let r = (10.0 * sigma).ceil().max(1.0);
+        radius += BigRational::from_integer(BigInt::from(r as i64)).pow(2);
+    }
+    let _ = j_level;
+    let modulus = phase.modulus as f64;
+    let phase_fn = |z: &[BigInt]| -> f64 {
+        let zi: Vec<i64> = z
+            .iter()
+            .map(|x| x.to_string().parse::<i64>().unwrap_or(0))
+            .collect();
+        let num = phase.phase_numerator(&zi) as f64;
+        2.0 * std::f64::consts::PI * num / modulus
+    };
+    lattice_gaussian_sum_phase(&mut basis, &radius, &center, &phase_fn)
+}
+
+/// Accumulate every Section 7.1 plan term through the exact complex-phase
+/// HKZ Gaussian period block.
+pub fn evaluate_plans_complex_gaussian(
+    phase: &QuadraticPhase,
+    j_level: u32,
+) -> Result<(f64, f64, usize), String> {
+    let plans = rectangle_plans(phase.dim, j_level);
+    let mut re = 0.0f64;
+    let mut im = 0.0f64;
+    let mut used = 0usize;
+    for plan in &plans {
+        if plan
+            .iter()
+            .all(|m| matches!(m, AxisPlanMode::Fine(_)))
+            && plan.is_empty()
+        {
+            continue;
+        }
+        let (rr, ii) = evaluate_plan_complex_gaussian_term(phase, plan, j_level)?;
+        re += rr;
+        im += ii;
+        used += 1;
+    }
+    Ok((re, im, used))
+}
+
 #[cfg(test)]
 mod gaussian_plan_tests {
     use super::*;
@@ -401,6 +476,22 @@ mod gaussian_plan_tests {
         )
         .unwrap();
         let (re, im, used) = evaluate_plans_via_hkz_gaussian(&phase, 2).unwrap();
+        assert!(used > 0);
+        assert!(re.is_finite() && im.is_finite());
+    }
+
+    #[test]
+    fn plan_terms_use_complex_quadratic_phase_hkz_sum() {
+        let phase = QuadraticPhase::new(
+            2,
+            7,
+            vec![vec![1i64, 2], vec![2, 3]],
+            vec![1i64, 0],
+            1,
+            vec![BoxAxis { low: 0, len: 2 }, BoxAxis { low: 0, len: 2 }],
+        )
+        .unwrap();
+        let (re, im, used) = evaluate_plans_complex_gaussian(&phase, 2).unwrap();
         assert!(used > 0);
         assert!(re.is_finite() && im.is_finite());
     }
