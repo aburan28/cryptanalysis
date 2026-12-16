@@ -8427,3 +8427,109 @@ fn cm19_underlying_classes() {
         serde_json::json!({"rational":total,"geometric_base":first,"rank_four":95920})
     );
 }
+
+const TRANSPORT_MODULI: [i64; 4] = [EXCEPTIONAL, 11, 23, 710491];
+type Transport = [i64; 4];
+fn transport_power(x: Transport, k: i64) -> Transport {
+    std::array::from_fn(|i| trace_power(x[i], k, TRANSPORT_MODULI[i]))
+}
+fn transport_product(x: Transport, y: Transport) -> Transport {
+    std::array::from_fn(|i| x[i] * y[i] % TRANSPORT_MODULI[i])
+}
+#[test]
+fn cm19_joint_transport_image() {
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let (a, _) = correcting_units();
+    let minus = short_unit(1, 1).map(|x| x.map(|v| -v));
+    let units = [
+        short_unit(3, 1),
+        short_unit(5, 1),
+        short_unit(7, 1),
+        short_unit(9, 1),
+        cyclo_product(a, short_unit(9, 5)),
+        minus,
+    ];
+    let vectors = units.map(|x| {
+        let [r, b] = graph_ratio(x, &parts);
+        assert_eq!(b, 0);
+        let mut v = TRANSPORT_MODULI.map(|m| cyclo_evaluate(x).rem_euclid(m));
+        v[0] = r;
+        v
+    });
+    let mut exponent = 1;
+    let mut size = 1;
+    for m in TRANSPORT_MODULI {
+        exponent =
+            exponent * (m - 1) / i64::try_from(gcd(Z::from(exponent), Z::from(m - 1))).unwrap();
+        size *= m - 1;
+    }
+    let mut wrap = TRANSPORT_MODULI.map(|m| trace_power(cyclo_evaluate(period_map()), m - 2, m));
+    wrap[0] = 12732;
+    let goals = [[12732, 1, 1, 1], wrap];
+    println!(
+        "{}",
+        serde_json::json!({"vectors":vectors,"goals":goals,"order":size,"exponent":exponent})
+    );
+    let mut witnesses = [[0; 6]; 2];
+    let mut hits = [true; 2];
+    let mut n = exponent;
+    let mut p = 2;
+    let mut image = 1;
+    while n > 1 {
+        if n % p != 0 {
+            p += 1;
+            continue;
+        }
+        let mut q = 1;
+        while n % p == 0 {
+            q *= p;
+            n /= p;
+        }
+        let e = exponent / q;
+        let proj = e * (1..q).find(|v| e * v % q == 1).unwrap();
+        let gens = vectors.map(|x| transport_power(x, proj));
+        let mut paths = std::collections::BTreeMap::from([([1; 4], [0i64; 6])]);
+        let mut todo = std::collections::VecDeque::from([[1; 4]]);
+        while let Some(x) = todo.pop_front() {
+            let path = paths[&x];
+            for (i, &v) in gens.iter().enumerate() {
+                let y = transport_product(x, v);
+                paths.entry(y).or_insert_with(|| {
+                    let mut next = path;
+                    next[i] += 1;
+                    todo.push_back(y);
+                    next
+                });
+            }
+        }
+        image *= paths.len() as i64;
+        let local = goals.map(|x| paths.get(&transport_power(x, proj)).copied());
+        println!(
+            "{}",
+            serde_json::json!({"prime":p,"power":q,"size":paths.len(),"local":local})
+        );
+        for (i, option) in local.into_iter().enumerate() {
+            if let Some(path) = option {
+                for (v, t) in witnesses[i].iter_mut().zip(path) {
+                    *v = (*v + proj * t) % exponent;
+                }
+            } else {
+                hits[i] = false;
+            }
+        }
+    }
+    assert_eq!(size % image, 0);
+    for (i, target) in goals.iter().enumerate() {
+        let value = vectors
+            .into_iter()
+            .zip(witnesses[i])
+            .fold([1; 4], |v, (x, k)| {
+                transport_product(v, transport_power(x, k))
+            });
+        assert_eq!(value == *target, hits[i]);
+    }
+    println!(
+        "{}",
+        serde_json::json!({"index":size/image,"hits":hits,"partial_exponents":witnesses})
+    );
+}

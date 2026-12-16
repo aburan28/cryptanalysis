@@ -1,0 +1,7 @@
+
+running 1 test
+test kernels::cm19_underlying_classes ... {"geometric_base":[0,1977],"rank_four":95920,"rational":4360}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 174 filtered out; finished in 0.52s
+
