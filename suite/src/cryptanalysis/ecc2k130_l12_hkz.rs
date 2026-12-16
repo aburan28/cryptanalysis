@@ -338,6 +338,130 @@ pub fn closest_vector_coeffs(
     Ok((best_z, best))
 }
 
+
+fn identity_big(n: usize) -> Vec<Vec<BigInt>> {
+    (0..n)
+        .map(|i| (0..n).map(|j| if i == j { BigInt::from(1u8) } else { BigInt::zero() }).collect())
+        .collect()
+}
+
+fn lll_rational_with_transform(
+    vecs: &mut Vec<Vec<BigRational>>,
+    trans: &mut Vec<Vec<BigInt>>,
+) -> Result<(), String> {
+    let n = vecs.len();
+    if n <= 1 {
+        return Ok(());
+    }
+    let three_q = BigRational::new(BigInt::from(3u8), BigInt::from(4u8));
+    let mut k = 1usize;
+    let mut it = 0usize;
+    while k < n {
+        it += 1;
+        if it > 100_000 { return Err("rational LLL iteration limit".into()); }
+        let (_, _, mu) = gram_schmidt(vecs)?;
+        for j in (0..k).rev() {
+            let q = round_rat(&mu[k][j]);
+            if !q.is_zero() {
+                let qr = BigRational::from_integer(q.clone());
+                let bj = vecs[j].clone();
+                for t in 0..vecs[k].len() { vecs[k][t] -= &qr * &bj[t]; }
+                let trj = trans[j].clone();
+                for t in 0..n { trans[k][t] -= &q * &trj[t]; }
+            }
+        }
+        let (_, bn, mu) = gram_schmidt(vecs)?;
+        let mut rhs = three_q.clone() - &mu[k][k-1] * &mu[k][k-1];
+        if rhs < BigRational::zero() { rhs = BigRational::zero(); }
+        if bn[k] >= rhs * &bn[k-1] {
+            k += 1;
+        } else {
+            vecs.swap(k, k-1);
+            trans.swap(k, k-1);
+            k = (k - 1).max(1);
+        }
+    }
+    Ok(())
+}
+
+fn hkz_recursive(
+    vecs: &mut Vec<Vec<BigRational>>,
+    trans: &mut Vec<Vec<BigInt>>,
+) -> Result<(), String> {
+    lll_rational_with_transform(vecs, trans)?;
+    let n = vecs.len();
+    if n <= 1 { return Ok(()); }
+    let b0 = vecs[0].clone();
+    let b0n = dot_rat(&b0, &b0);
+    if b0n.is_zero() { return Err("zero leading vector in HKZ recursion".into()); }
+    let dim = b0.len();
+    let mut suffix = Vec::with_capacity(n - 1);
+    for k in 1..n {
+        let mu = dot_rat(&vecs[k], &b0) / &b0n;
+        let mut v = vecs[k].clone();
+        for t in 0..dim { v[t] -= &mu * &b0[t]; }
+        suffix.push(v);
+    }
+    let mut subtrans = identity_big(n - 1);
+    hkz_recursive(&mut suffix, &mut subtrans)?;
+    // Lift the suffix unimodular transformation back to the ambient basis.
+    let old_suffix = vecs[1..].to_vec();
+    let old_rows = trans[1..].to_vec();
+    for k in 0..(n - 1) {
+        let mut nv = vec![BigRational::zero(); dim];
+        let mut nt = vec![BigInt::zero(); n];
+        for j in 0..(n - 1) {
+            let c = &subtrans[k][j];
+            if c.is_zero() { continue; }
+            let cr = BigRational::from_integer(c.clone());
+            for t in 0..dim { nv[t] += &cr * &old_suffix[j][t]; }
+            for t in 0..n { nt[t] += c * &old_rows[j][t]; }
+        }
+        vecs[k + 1] = nv;
+        trans[k + 1] = nt;
+    }
+    // Size-reduce the lifted suffix against the first vector.
+    for k in 1..n {
+        let q = round_rat(&(dot_rat(&vecs[k], &vecs[0]) / dot_rat(&vecs[0], &vecs[0])));
+        if !q.is_zero() {
+            let qr = BigRational::from_integer(q.clone());
+            let b0 = vecs[0].clone();
+            for t in 0..dim { vecs[k][t] -= &qr * &b0[t]; }
+            let tr0 = trans[0].clone();
+            for t in 0..n { trans[k][t] -= &q * &tr0[t]; }
+        }
+    }
+    lll_rational_with_transform(vecs, trans)?;
+    Ok(())
+}
+
+/// Exact recursive HKZ-style suffix reduction on an integer basis.  Reduces
+/// the full lattice with LLL, recursively reduces the projected suffix
+/// orthogonal to the leading vector, lifts the unimodular suffix transform,
+/// size-reduces, and re-runs LLL.  The lattice and determinant are preserved.
+pub fn hkz_reduce(basis: &mut Vec<Vec<BigInt>>) -> Result<(), String> {
+    let n = basis.len();
+    if n == 0 { return Ok(()); }
+    let original = basis.clone();
+    let mut vecs = basis_as_rat(basis);
+    let mut trans = identity_big(n);
+    hkz_recursive(&mut vecs, &mut trans)?;
+    let dim = original.first().map_or(0, Vec::len);
+    let mut out = vec![vec![BigInt::zero(); dim]; n];
+    for i in 0..n {
+        for j in 0..n {
+            let c = &trans[i][j];
+            if c.is_zero() { continue; }
+            for t in 0..dim {
+                out[i][t] += c * &original[j][t];
+            }
+        }
+    }
+    *basis = out;
+    lll_reduce(basis)?;
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -402,4 +526,36 @@ mod tests {
         assert!(!z.is_empty());
         assert!(dist >= BigRational::zero());
     }
+    #[test]
+    fn recursive_hkz_preserves_lattice_and_reduces_suffix() {
+        let orig = vec![
+            vec![BigInt::from(4u8), BigInt::from(1u8), BigInt::from(0u8)],
+            vec![BigInt::from(1u8), BigInt::from(5u8), BigInt::from(1u8)],
+            vec![BigInt::from(0u8), BigInt::from(1u8), BigInt::from(6u8)],
+        ];
+        let mut basis = orig.clone();
+        hkz_reduce(&mut basis).unwrap();
+        let (_, bn, _) = gram_schmidt(&basis_as_rat(&basis)).unwrap();
+        // LLL/HKZ GSO length separation.
+        for i in 0..bn.len().saturating_sub(1) {
+            assert!(bn[i + 1] >= BigRational::new(BigInt::from(3u8), BigInt::from(4u8)) * &bn[i]);
+        }
+        // Shortest vector in the transformed lattice still matches brute
+        // force; determinant absolute value unchanged.
+        let z = shortest_vector_coeffs(&basis).unwrap();
+        let norm = basis_norm_sq(&basis, &z);
+        let bsimple: Vec<Vec<i64>> = basis.iter().map(|r| r.iter().map(|x| x.to_string().parse::<i64>().unwrap()).collect()).collect();
+        let brute = brute_shortest(&bsimple, 3);
+        assert_eq!(norm, brute);
+        let det = |b: &Vec<Vec<BigInt>>| -> BigInt {
+            let m: Vec<Vec<i64>> = b.iter().map(|r| r.iter().map(|x| x.to_string().parse::<i64>().unwrap()).collect()).collect();
+            BigInt::from(
+                m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])
+                - m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])
+                + m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]),
+            )
+        };
+        assert_eq!(det(&basis).abs(), det(&orig).abs());
+    }
+
 }

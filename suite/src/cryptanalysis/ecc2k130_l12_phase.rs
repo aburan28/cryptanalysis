@@ -78,6 +78,49 @@ impl QuadraticPhase {
             .fold(BigUint::one(), |acc, a| acc * BigUint::from(a.len))
     }
 
+    /// Multi-axis smoothed box sum using the product of the Section 7.1
+    /// Gaussian-smoothed interval indicators.  `sigma_scale` is the width
+    /// relative to each box side; as it tends to zero this converges to the
+    /// exact box indicator sum.  Enumerates a padded window around each axis.
+    pub fn smoothed_sum(&self, sigma_scale: f64) -> (f64, f64) {
+        let mut re = 0.0f64;
+        let mut im = 0.0f64;
+        let mut z = vec![0i64; self.dim];
+        fn rec(
+            p: &QuadraticPhase,
+            axis: usize,
+            z: &mut [i64],
+            sigma_scale: f64,
+            weight: f64,
+            re: &mut f64,
+            im: &mut f64,
+        ) {
+            if axis == p.dim {
+                if weight.abs() < 1e-300 { return; }
+                let num = p.reduced_phase_num(z) as f64;
+                let angle = 2.0 * std::f64::consts::PI * num / p.modulus as f64;
+                *re += weight * angle.cos();
+                *im += weight * angle.sin();
+                return;
+            }
+            let ax = &p.box_axes[axis];
+            let side = ax.len as f64;
+            let sigma = (side * sigma_scale).max(1e-6);
+            let pad = (10.0 * sigma).ceil() as i64 + 1;
+            let start = ax.low - pad;
+            let end = ax.low + ax.len as i64 + pad;
+            let a_endpoint = ax.low as f64 - 0.5;
+            for x in start..=end {
+                let w = smoothed_indicator(x as f64, a_endpoint, side, sigma);
+                if w.abs() < 1e-300 { continue; }
+                z[axis] = x;
+                rec(p, axis + 1, z, sigma_scale, weight * w, re, im);
+            }
+        }
+        rec(self, 0, &mut z, sigma_scale, 1.0, &mut re, &mut im);
+        (re, im)
+    }
+
     /// Direct evaluation of the box sum as `(real, imag)` using the
     /// `sin/cos` reference.  This is only for small correctness tests; the
     /// production path uses Section 7.1-7.4 damping/Fourier.
@@ -196,6 +239,16 @@ mod tests {
         assert_eq!(p.phase_numerator(&[3]), 9);
         assert_eq!(p.reduced_phase_num(&[3]), 4);
         let (re, im) = p.naive_sum();
+        let (sre, sim) = p.smoothed_sum(0.001);
+        assert!((sre - re).abs() < 1e-2);
+        assert!((sim - im).abs() < 1e-2);
+        // Multi-axis smoothing: 2D box at zero phase sums to box volume.
+        let p2 = QuadraticPhase::new(
+            2, 7, vec![vec![0i64, 0i64], vec![0i64, 0i64]], vec![0i64, 0i64], 0,
+            vec![BoxAxis{low:-1,len:2}, BoxAxis{low:1,len:3}],
+        ).unwrap();
+        let (r2, i2) = p2.smoothed_sum(0.001);
+        assert!((r2 - 6.0).abs() < 0.05 && i2.abs() < 0.05);
         let (mut er, mut ei) = (0.0, 0.0);
         for z in 0..5i64 {
             let ang = 2.0 * std::f64::consts::PI * ((z * z) % 5) as f64 / 5.0;
