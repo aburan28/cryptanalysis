@@ -865,3 +865,77 @@ mod tests {
         assert!(j.contains("\"counter_or_verdict_mismatches\":0"), "{j}");
     }
 }
+
+/// Replace every timing counter (`"ns":<n>`, `"ns_exploratory":<n>`) by `0` so two JSONL rows
+/// compare equal iff every verdict and every counted operation is identical.
+fn blunt_ns(line: &str) -> String {
+    let b = line.as_bytes();
+    let mut out = String::with_capacity(line.len());
+    let mut i = 0;
+    while i < b.len() {
+        let rest = &line[i..];
+        if rest.starts_with("\"ns\":") || rest.starts_with("\"ns_exploratory\":") {
+            let key_len = if rest.starts_with("\"ns\":") { 5 } else { 17 };
+            out.push_str(&rest[..key_len]);
+            i += key_len;
+            let mut j = i;
+            while j < b.len() && b[j].is_ascii_digit() {
+                j += 1;
+            }
+            out.push('0');
+            i = j;
+        } else {
+            let ch = line[i..].chars().next().unwrap();
+            out.push(ch);
+            i += ch.len_utf8();
+        }
+    }
+    out
+}
+
+/// The replay check required by the brief: the panel is re-run from the frozen streams into
+/// `outdir/replay/` and every row is compared with the published `outdir/rows.jsonl`, with the
+/// wall-time counters blunted. A repeatability check, not an independent sample.
+pub fn replay_check(outdir: &std::path::Path) -> std::io::Result<J> {
+    let replay_dir = outdir.join("replay");
+    let (_summary, cells) = run_panel(&replay_dir)?;
+    let mut diffs = 0usize;
+    let mut rows = 0usize;
+    let primary = std::fs::read_to_string(outdir.join("rows.jsonl"))?;
+    let replay = std::fs::read_to_string(replay_dir.join("rows.jsonl"))?;
+    for (a, b) in primary.lines().zip(replay.lines()) {
+        rows += 1;
+        if blunt_ns(a) != blunt_ns(b) {
+            diffs += 1;
+        }
+    }
+    let rho_a = std::fs::read_to_string(outdir.join("rho.jsonl")).ok();
+    let rho_b = std::fs::read_to_string(replay_dir.join("rho.jsonl")).ok();
+    let rho_diffs = match (&rho_a, &rho_b) {
+        (Some(x), Some(y)) => x.lines().zip(y.lines()).filter(|(a, b)| blunt_ns(a) != blunt_ns(b)).count(),
+        _ => usize::MAX,
+    };
+    let same_len = primary.lines().count() == replay.lines().count();
+    Ok(J::obj(vec![
+        ("note", J::s("replay check: the panel re-run from the frozen streams; verdicts and counted operations must be identical; wall times are blunted; a repeatability check, not an independent sample")),
+        ("primary_rows", J::U(primary.lines().count() as u64)),
+        ("replay_rows", J::U(replay.lines().count() as u64)),
+        ("compared_rows", J::U(rows as u64)),
+        ("rows_differing_in_verdict_or_counters", J::U(diffs as u64)),
+        ("cells", J::U(cells.len() as u64)),
+        ("rho_rows_differing", J::U(rho_diffs.min(u64::MAX as usize / 2) as u64)),
+        ("identical", J::Bool(diffs == 0 && same_len && rho_a.is_some() && rho_diffs == 0)),
+    ]))
+}
+
+#[cfg(test)]
+mod replay_tests {
+    #[test]
+    fn blunt_ns_removes_only_timings() {
+        let a = super::blunt_ns("{\"arms\":{\"graeffe\":{\"accept\":true,\"mul\":12,\"inv\":0,\"add\":3,\"ns\":12345,\"defect\":false}},\"ns_exploratory\":999}");
+        let b = super::blunt_ns("{\"arms\":{\"graeffe\":{\"accept\":true,\"mul\":12,\"inv\":0,\"add\":3,\"ns\":7,\"defect\":false}},\"ns_exploratory\":1}");
+        let c = super::blunt_ns("{\"arms\":{\"graeffe\":{\"accept\":false,\"mul\":12,\"inv\":0,\"add\":3,\"ns\":7,\"defect\":false}},\"ns_exploratory\":1}");
+        assert_eq!(a, b);
+        assert_ne!(a, c);
+    }
+}

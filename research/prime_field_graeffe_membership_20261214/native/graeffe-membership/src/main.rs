@@ -8,7 +8,7 @@ use std::path::PathBuf;
 fn usage() -> ! {
     eprintln!(
         "usage: graeffe-membership <stage> [--out DIR] [--max-level K]\n\
-         stages: run | symbolic | msolve | all"
+         stages: run | replay-check | symbolic | msolve | all"
     );
     std::process::exit(2);
 }
@@ -50,7 +50,7 @@ fn main() -> std::io::Result<()> {
         .to_path_buf();
 
     let all = stage == "all";
-    if !matches!(stage.as_str(), "run" | "symbolic" | "msolve" | "all") {
+    if !matches!(stage.as_str(), "run" | "replay-check" | "symbolic" | "msolve" | "all") {
         usage();
     }
 
@@ -71,6 +71,14 @@ fn main() -> std::io::Result<()> {
         summary.push(("aa_replay", aa));
         summary.push(("ordering_null", null));
         summary.push(("rho_reference", rho));
+    }
+
+    if stage == "replay-check" {
+        eprintln!("[replay-check] re-running the panel from the frozen streams ...");
+        let j = run::replay_check(&out)?;
+        std::fs::write(out.join("replay-check.json"), j.to_pretty())?;
+        eprintln!("[replay-check] wrote {}", out.join("replay-check.json").display());
+        return Ok(());
     }
 
     let mut growths = Vec::new();
