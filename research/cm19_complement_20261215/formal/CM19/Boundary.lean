@@ -985,4 +985,46 @@ theorem nearestRadius (x y u v:Int)
 #print axioms contentReturn
 #print axioms reverseColumn
 #print axioms nearestRadius
+
+theorem scalarRelations (s t a b x y:R) (h:t*s=1) :
+    a*(s*x)+b*(s*y)=0 ↔ a*x+b*y=0 := by
+  constructor
+  · intro k
+    have j:=congrArg (fun z=>t*z) k
+    grind
+  · intro k
+    grind
+
+theorem fusedForward (x y p:R) :
+    let z:=x+p*(y-x)
+    z=(1-p)*x+p*y ∧ z+3*(3*x+p*x)=(10+2*p)*x+p*y := by grind
+
+theorem fusedRound (x y p:R) (hp:p*p= -3*p-7) :
+    let z:=x+p*(y-x)
+    let w:=z+3*(3*x+p*x)
+    p*(w-z)= -21*x ∧ z+p*(w-z)+3*(3*z+p*z)-w= -21*y := by grind
+
+theorem shiftCongruence (a b s u x y:R) (hs:u*s=1)
+    (hx:x=a*s) (hy:y=b*s) : u*x=a ∧ u*y=b := by grind
+
+theorem diagonalKernel (x t:R) (hx:x+t=0) (ht:t=10*x) : 11*x=0 := by grind
+
+theorem tameEleven (g r:Int) (hg:0≤g) (hr:0≤r)
+    (he:18=11*(2*g-2)+10*r) : g=0 ∧ r=4 := by omega
+
+theorem fourBranches (i j:Nat) (hi:i≤2) : i+5*j≠4 := by omega
+
+theorem tangentOrbit (a b c d e f g h i j:Nat)
+    (ha:a=b) (hb:b=c) (hc:c=d) (hd:d=e) (he:e=f)
+    (hf:f=g) (hg:g=h) (hh:h=i) (hi:i=j) :
+    a+b+c+d+e+f+g+h+i+j≠4 := by omega
+
+#print axioms scalarRelations
+#print axioms fusedForward
+#print axioms fusedRound
+#print axioms shiftCongruence
+#print axioms diagonalKernel
+#print axioms tameEleven
+#print axioms fourBranches
+#print axioms tangentOrbit
 end CM19
