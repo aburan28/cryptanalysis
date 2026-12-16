@@ -1,0 +1,27 @@
+# Goal for Zhang's weighted net queries
+
+Build a certified evaluator for weighted elliptic-net sphere queries and use
+its results to recover the least discrete logarithm from curve coordinates.
+First validate against exhaustive CPU queries on small prime and binary
+curves. Then check bounded queries on ECC2K-130, ECC2-130 and ECCp-130.
+Measure solver throughput on the RTX PRO 4500 after the GPU execution path
+passes the same checks. [pcc:unverified]
+
+## Acceptance checks
+
+- Check signed net values and regularized weights at zeros and away from
+  zeros. Use independent curve-group arithmetic for the expected support.
+- Convert the weighted query to finite constraints and quadratic phases.
+  Certify the Gaussian error bounds, then round and reconstruct each scalar
+  node. Compare complete query answers with the exhaustive evaluator,
+  including zero sums and cancellation.
+- Route every search and digit-recovery query through the certified evaluator.
+  Check the returned scalar by computing [k]P and check at least one
+  no-solution case in a noncyclic group.
+- Keep kernel, query and full-solver throughput separate. Report measured
+  workload sizes and include setup, transfers and recovery.
+  [pcc:unverified]
+
+The draft builds on PR #2963. The existing Rust reference and the separate
+Lean replay provide test oracles. The published Lean policy takes its
+finite-scan branch at all three Certicom field sizes. [pcc:unverified]
