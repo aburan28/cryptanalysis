@@ -5278,3 +5278,162 @@ fn cm19_filtered_line() {
         json!({"panel_setup":setup,"expanded":totals.map(|c|base_counts(c,0)),"regressions":regressions})
     );
 }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Quad22(Element, Element);
+type Point22 = Option<(Quad22, Quad22)>;
+type Tuple22 = [Point22; 11];
+impl Quad22 {
+    fn base(x: Element) -> Self {
+        Self(x, digits(0))
+    }
+    fn add(self, v: Self) -> Self {
+        Self(plus(self.0, v.0), plus(self.1, v.1))
+    }
+    fn scale(self, a: i64) -> Self {
+        Self(scale(a, self.0), scale(a, self.1))
+    }
+    fn sub(self, v: Self) -> Self {
+        self.add(v.scale(-1))
+    }
+    fn mul(self, v: Self) -> Self {
+        let f = BASE11;
+        Self(
+            plus(f.mul(self.0, v.0), scale(-1, f.mul(self.1, v.1))),
+            plus(f.mul(self.0, v.1), f.mul(self.1, v.0)),
+        )
+    }
+    fn inverse(self) -> Self {
+        let f = BASE11;
+        let m = plus(f.mul(self.0, self.0), f.mul(self.1, self.1));
+        let n = f.denominator_inverse(m);
+        let r = Self(f.mul(n, self.0), scale(-1, f.mul(n, self.1)));
+        assert_eq!(self.mul(r), Self::base(digits(1)));
+        r
+    }
+    fn pi(self) -> Self {
+        Self(BASE11.seventh(self.0), scale(-1, BASE11.seventh(self.1)))
+    }
+    fn rhs(self) -> Self {
+        self.mul(self)
+            .add(Self::base(digits(2)))
+            .mul(self)
+            .add(Self::base(digits(6)))
+    }
+}
+fn add22(p: Point22, q: Point22) -> Point22 {
+    charge(3);
+    let (Some((x, y)), Some((a, b))) = (p, q) else {
+        return p.or(q);
+    };
+    if x == a && y == b.scale(-1) {
+        return None;
+    }
+    let s = if x == a {
+        assert_eq!(y, b);
+        x.mul(x)
+            .scale(3)
+            .add(Quad22::base(digits(2)))
+            .mul(y.scale(2).inverse())
+    } else {
+        y.sub(b).mul(x.sub(a).inverse())
+    };
+    let u = s.mul(s).sub(x).sub(a);
+    let v = s.mul(x.sub(u)).sub(y);
+    assert_eq!(v.mul(v), u.rhs());
+    Some((u, v))
+}
+fn times22(mut p: Point22, mut n: i64) -> Point22 {
+    let mut v = None;
+    while n > 0 {
+        if n % 2 == 1 {
+            v = add22(v, p);
+        }
+        p = add22(p, p);
+        n /= 2;
+    }
+    v
+}
+fn pi22(p: Point22) -> Point22 {
+    p.map(|(x, y)| (x.pi(), y.pi()))
+}
+fn frob22(v: &Tuple22) -> Tuple22 {
+    std::array::from_fn(|i| pi22(v[(i + 10) % 11]))
+}
+fn kernel23() -> Tuple22 {
+    let f = BASE11;
+    assert!(f.irreducible());
+    assert_eq!(SIZE % 4, 3);
+    let mut tr = (2, -3);
+    for _ in 2..=11 {
+        tr = (tr.1, -3 * tr.1 - 7 * tr.0);
+    }
+    let twist = SIZE + 1 + tr.1;
+    assert_eq!(tr.1, 30291);
+    assert_eq!(twist % 23, 0);
+    for index in 7..77 {
+        let x = digits(index);
+        let y = f.pow(scale(-1, f.rhs(x)), (SIZE + 1) / 4);
+        let a = Quad22::base(x);
+        let b = Quad22(digits(0), y);
+        if b.mul(b) != a.rhs() {
+            continue;
+        }
+        let e = times22(Some((a, b)), twist / 23);
+        if e.is_none() {
+            continue;
+        }
+        assert_eq!(times22(e, 23), None);
+        assert_eq!(pi22(e), times22(e, 11));
+        println!(
+            "{}",
+            json!({"index":index,"twist":twist,"cofactor":twist/23,"x":e.unwrap().0.0,"y_imaginary":e.unwrap().1.1})
+        );
+        let mut r = 1;
+        return std::array::from_fn(|_| {
+            let p = times22(e, r);
+            r = r * 18 % 23;
+            p
+        });
+    }
+    panic!("no twist witness")
+}
+fn hb_unit22(mut v: Tuple22) -> Tuple22 {
+    for n in [3, 5] {
+        for _ in 0..5 {
+            v = std::array::from_fn(|i| {
+                (0..n).fold(None, |a, j| add22(a, v[(i + 11 + n / 2 - j) % 11]))
+            });
+        }
+    }
+    v
+}
+#[test]
+fn cm19_affine_prime_kernel() {
+    let _ = take_cost();
+    let v = kernel23();
+    let setup = take_cost();
+    assert_eq!(v.into_iter().fold(None, add22), None);
+    let mut shift = v;
+    shift.rotate_right(1);
+    assert_eq!(shift, v.map(|p| times22(p, 9)));
+    assert_eq!(frob22(&v), v.map(|p| times22(p, 7)));
+    let mut x = v;
+    let degree = (1..=22)
+        .find(|_| {
+            x = frob22(&x);
+            x == v
+        })
+        .unwrap();
+    assert_eq!(degree, 22);
+    let w = hb_unit22(v);
+    let scalar = (1..23).find(|&i| times22(v[0], i) == w[0]).unwrap();
+    assert_eq!(w, v.map(|p| times22(p, scalar)));
+    for i in 1..23 {
+        assert_ne!(times22(v[0], i), times22(v[0], i * 7 % 23));
+    }
+    println!(
+        "{}",
+        json!({"degree":degree,"unit":scalar,"setup":setup,"verification":take_cost()})
+    );
+}
