@@ -167,6 +167,7 @@ pub mod ecc2k130_l12_integral;
 pub mod ecc2k130_l12_gaussian_int;
 pub mod ecc2k130_l12_transfer;
 pub mod ecc2k130_l12_moment_edges;
+pub mod ecc2k130_l12_section7_bridge;
 pub mod ecc2k130_l12_cost;
 pub mod ecc2k130_l12_evaluator;
 pub mod ecc2k130_l12_pipeline;
