@@ -733,3 +733,11 @@ Test the FO composite, inverse and exact return on two explicit panels in D incl
 ## FR. Can preprocessing by units fix the rational subgroup?
 
 Study replacement of f by f composed with an automorphism of the unpolarized source. Compute the effect of the induced CM norm on R. Compare real units and general CM units, justify any claimed unit-index constraint or construct an exact witness. Preserve any unresolved unit obstruction. Same limits as AC. [pcc:unverified]
+
+## FS. Can the trace kernel itself be principally polarized?
+
+Try multiplying σ−σ⁻¹ by the FR imaginary unit and by signed products of the centered real cyclotomic units of lengths 3,5,7,9. Test all 32 sign choices by exact positivity and norm. For a totally positive norm-eleven witness prove that its kernel equals the diagonal eleven-torsion. Divide the original restricted product polarization by this endomorphism and verify integrality, symmetry, positivity and unimodularity in independent geometric coordinates. Same limits as AC. [pcc:unverified]
+
+## FT. Sharpness from A itself
+
+If FS succeeds, repeat the FG quotient construction from the resulting principal A directly. Recompute the induced form using the new polarization and test every corresponding rational graph. Verify shift loss, kernel size and the rational action on the original D. Determine the exact degree bound from A and compare its principal targets with FI by rational polarized isomorphisms. Otherwise preserve the outstanding degree-eleven factor. Same limits as AC. [pcc:unverified]

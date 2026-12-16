@@ -1521,3 +1521,21 @@ Now G is a two-group with center precisely the signs. If G modulo its center is 
 For each graph quotient f:X→B write f† for the adjoint using the two principal polarizations. The pullback formula gives f†f=β. Identify X(F7) with D via EZ. Since F=πσ is one on rational points, the shift acts there by π⁻¹. The order description of β therefore reduces on D by ζ=π¹⁰. The inverse is well defined because π¹¹=1 on H. [pcc:unverified]
 
 [FO](fo/tests.stdout) at 06d522d71 reduced β to 115878−51279π and independently applied the geometric matrix to the ten conjugate coordinates of a generator of D. On the cyclic group of order 179,754,223 it acts by 67,722,959, with inverse 176,311,374 and order 710,490. On the factors of orders 11,23,710491 the scalars are 7,11,226314. In particular the composite preserves every linear relation and does not fix R pointwise. The quotient f already gives a bijection on rational points by coprimality. This identifies a rational action without evaluating any intermediate B coordinates. [pcc:unverified]
+
+## FP. Least norm representatives on D
+
+The order action on the cyclic group D is onto Z/(11B) by the integers. The trace T kills D and has norm 11B, giving its entire annihilator ideal by index. For each centered integer lift subtract a multiple of T by truncating the two basis coordinates of the fraction. Then apply the ES radius with T in place of α. Independently, for bound h solve x+λy equal to the intended scalar modulo 11B with 19y²≤4h and |2x−3y|≤√(4h−19y²). The permitted x range lies strictly within one modulus of zero for these bounds. [pcc:unverified]
+
+[FP](fp/tests.stdout) at a8c0d1770 finds unique minima −7389−568π of norm 44,264,833 and −4822−1330π of norm 16,394,204 for the dual composite and its inverse. Their product minus one is (−1538−919π)T. Its action before subtracting one on all of H is 1,258,279,562, so the domain restriction is essential. [pcc:unverified]
+
+## FQ. Coordinate replay on the elliptic source
+
+[FQ](fq/tests.stdout) at de80cc0c6 uses two panels with complementary strides one and thirteen. In each, the 121 pairs of digits give points i(11S)+jg. Two further points generate the two prime factors of K. An additional S must fail trace admission. All arms produce identical forward points on the 123 accepted inputs, test uniqueness and recover every input. The DP counters include setup, fixture, admission and rejection. The recorded inverse columns isolate inverse arithmetic. The comparisons exclude offline parameter selection. [pcc:unverified]
+
+On the first panel the centered integer pair costs 32,574,356 base products. The FO order expression with the FP inverse costs 25,650,266. Both FP minima together cost 23,744,442 including 8,988,781 for the inverse. The second panel costs 32,591,099, 25,667,009 and 23,761,185 respectively. These timings in field operations apply to the composite on elliptic coordinates alone. They do not measure evaluation at intermediate quotient points, an end-to-end reduction or a solver. [pcc:unverified]
+
+## FR. A CM unit fixes the prime-field action
+
+Changing f to f composed with a unit a of End(X) replaces β by βa conj(a). A real unit contributes a square modulo eleven, which cannot cancel the nonsquare seven. Let G be the quadratic Gauss sum of the eleventh roots of unity. Then G²=−11 and conjugation negates it. The element u=35(2π+3)+46G is imaginary and has inverse 35(2π+3)−46G since 11·46²−19·35²=1. Its relative norm on R is −1 since G evaluates to zero there and 2π+3 to five. [pcc:unverified]
+
+Multiply u by the centered sum of five consecutive powers of σ, from −2 to 2. This real unit has inverse the centered sum of nine powers of σ⁵, since their product sums 45 consecutive powers and complete periods vanish. The extra norm factor is 25 on R. Thus 7 times the norm of a is one modulo eleven. [FR](fr/tests.stdout) at 27a7cf93b checks the integral inverses and gives adjusted action 65,369,734 with period 710,490, inverse 116,656,486 and lift −9043−1164π. This retains all relations on D and now fixes R pointwise. The unpolarized unit changes the pullback polarization. [pcc:unverified]
