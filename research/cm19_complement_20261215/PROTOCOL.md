@@ -653,3 +653,15 @@ Allow a mixed forward and return pair preserving the selected ET classes in the 
 ## EX. Cheap exact correction on the same points
 
 On the EU panels compare the unsigned scalar correction for −21 with centered signed and least order norm lifts and a correction moved before the return. Use the same independent oracle and verify all intermediate actions before correction. Charge setup and verification, keep an integer reference and report only comparisons between stated implementations. Same limits as AC. [pcc:unverified]
+
+## EY. Prime-field descent of the trace kernel
+
+Identify the connected kernel A of the sum on the Weil restriction of E from degree eleven to F7. Derive its Frobenius polynomial and prove or refute simplicity over the prime field using the orbit of a twisted root. Check coefficients independently by the integral companion action and by division of the restriction polynomial. Test the rational order, primary kernels and the exact lower dimension for a nonzero transfer on K induced by prime-field abelian variety homomorphisms. Separate arbitrary finite-group maps. Same limits as AC. [pcc:unverified]
+
+## EZ. Natural principal quotients
+
+For the restricted product polarization on A, compute its geometric kernel and the Frobenius action on it. Enumerate stable maximal isotropic subgroups, check rational kernels on A and K, and determine the principal quotients retaining the entire trace kernel on rational points. Verify the permutation action on the polarization and on both quotients. Same limits as AC. [pcc:unverified]
+
+## FA. Genus-ten Jacobian obstruction
+
+Test whether the geometric automorphisms of the two EZ polarized quotients include an order-eleven permutation normalized nontrivially by order five. Check survival on the quotients. Under a Jacobian hypothesis use strong Torelli, tame Riemann–Hurwitz and the induced action on the branch set. Enumerate all numerical ramification possibilities and independently check the permutation relations. Limit any exclusion to the stated polarizations. Same limits as AC. [pcc:unverified]
