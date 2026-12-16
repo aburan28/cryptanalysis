@@ -713,3 +713,11 @@ Check whether rational polarized classes can merge geometrically by analyzing Fr
 ## FM. Possible curve automorphism groups
 
 Under the remaining smooth Jacobian hypothesis bound the geometric automorphism group via order-eleven Galois action on the quotient by signs. For each possible prime examine invariant Sylow subgroups, orbit congruences, tame Riemann–Hurwitz and the ordinary characteristic-seven case. Compute the prime-power bounds, enumerate exceptional signatures and retain all unresolved possibilities. State implications conditionally. Same limits as AC. [pcc:unverified]
+
+## FN. Unconditional geometric automorphism bound
+
+Remove the smooth curve assumption from FM. Use the faithful characteristic-zero representation on the ten elliptic factors and conjugation by the shift. Examine the characters of invariant Sylow centers and, for a two-group with central signs only, the induced characters of the center modulo signs inside the endomorphism algebra. Check the finite orbit and dimension bounds. Preserve any surviving cases. Same limits as AC. [pcc:unverified]
+
+## FO. Prime-field action of the quotient and dual
+
+For each FI quotient f compute the rational action of its polarized dual composed with f. Establish the identification of X(F7) with D, including the orientation of σ, and compute the multiplier on R and K by two independent reductions. Determine the exact order, whether it fixes R and how to correct it on D. Distinguish the cost of evaluating this composite on source coordinates from processing the intermediate quotient. Same limits as AC. [pcc:unverified]
