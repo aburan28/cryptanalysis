@@ -7044,3 +7044,234 @@ fn cm19_exceptional_isotropy() {
         serde_json::json!({"trace_degree_dimension_cap":summary,"bound":bound})
     );
 }
+
+type RealOrder = [i64; 10];
+type RealEmb = [f64; 10];
+fn real_unit(i: usize) -> RealOrder {
+    std::array::from_fn(|j| i64::from(i == j))
+}
+fn expand_real(x: RealOrder) -> [Order; 11] {
+    let mut c = [[0, 0]; 11];
+    for i in 1..=5 {
+        c[i] = [x[i - 1], x[i + 4]];
+        c[11 - i] = conj(c[i]);
+    }
+    c
+}
+fn real_mul(x: RealOrder, y: RealOrder) -> RealOrder {
+    let mut c = [[0, 0]; 11];
+    let v = expand_real(y);
+    for (i, p) in expand_real(x).into_iter().enumerate() {
+        for (j, q) in v.into_iter().enumerate() {
+            let k = (i + j) % 11;
+            c[k] = add(c[k], mul(p, q));
+        }
+    }
+    assert_eq!(c[0][1], 0);
+    std::array::from_fn(|i| {
+        if i < 5 {
+            c[i + 1][0] - c[0][0]
+        } else {
+            c[i - 4][1]
+        }
+    })
+}
+fn real_trace(x: RealOrder) -> i64 {
+    -2 * x[..5].iter().sum::<i64>() + 3 * x[5..].iter().sum::<i64>()
+}
+fn positive_det(mut m: Vec<Vec<Z>>) -> Z {
+    let mut d = Z::from(1);
+    for i in 0..m.len() {
+        let row = m[i].clone();
+        assert!(row[i] > Z::from(0));
+        for r in m.iter_mut().skip(i + 1) {
+            for j in i + 1..row.len() {
+                let v = &row[i] * &r[j] - &row[j] * &r[i];
+                assert_eq!(&v % &d, Z::from(0));
+                r[j] = v / &d;
+            }
+        }
+        d = row[i].clone();
+    }
+    d
+}
+fn verify_positive(x: RealOrder) {
+    let gram = |y| {
+        positive_det(
+            (0..10)
+                .map(|i| {
+                    (0..10)
+                        .map(|j| {
+                            Z::from(real_trace(real_mul(
+                                y,
+                                real_mul(real_unit(i), real_unit(j)),
+                            )))
+                        })
+                        .collect()
+                })
+                .collect(),
+        )
+    };
+    let one = std::array::from_fn(|i| if i < 5 { -1 } else { 0 });
+    assert_eq!(real_mul(one, x), x);
+    assert_eq!(gram(x), gram(one) * EXCEPTIONAL.pow(2));
+    assert!(real_trace(real_mul(x, x)) <= 40_000);
+}
+fn real_places() -> [(i64, RealOrder); 10] {
+    let pi = [0, 1];
+    let z = mul(pi, pi).map(|x| residue_l(x * inverse_l(7)));
+    let mut s = [1, 0];
+    std::array::from_fn(|_| {
+        s = mul(s, z).map(residue_l);
+        let mut p = [1, 0];
+        let mut row = [0; 10];
+        for i in 0..5 {
+            p = mul(p, s).map(residue_l);
+            row[i] = residue_l(add(p, conj(p))[0]);
+            let q = mul(pi, p);
+            row[i + 5] = residue_l(add(q, conj(q))[0]);
+        }
+        (row[5], row)
+    })
+}
+fn vanishes(x: RealOrder, y: RealOrder) -> bool {
+    residue_l(x.into_iter().zip(y).map(|(p, q)| p * q).sum()) == 0
+}
+fn congruence_lattice(mut p: RealOrder, mut q: RealOrder) -> Augment {
+    let i = p.iter().position(|&x| x != 0).unwrap();
+    p = p.map(|x| residue_l(x * inverse_l(p[i])));
+    q = std::array::from_fn(|k| residue_l(q[k] - q[i] * p[k]));
+    let j = q.iter().position(|&x| x != 0).unwrap();
+    q = q.map(|x| residue_l(x * inverse_l(q[j])));
+    p = std::array::from_fn(|k| residue_l(p[k] - p[j] * q[k]));
+    std::array::from_fn(|k| {
+        let mut v = real_unit(k);
+        if k == i || k == j {
+            v[k] = EXCEPTIONAL;
+        } else {
+            v[i] = -p[k];
+            v[j] = -q[k];
+        }
+        v
+    })
+}
+fn real_dot(x: RealEmb, y: RealEmb) -> f64 {
+    x.into_iter().zip(y).map(|(p, q)| p * q).sum()
+}
+fn orthogonal(b: &Augment, emb: &[RealEmb; 10]) -> ([RealEmb; 10], RealEmb) {
+    let mut w = [[0.; 10]; 10];
+    let mut mu = [[0.; 10]; 10];
+    let mut sq = [0.; 10];
+    for (i, row) in b.iter().enumerate() {
+        let mut v = emb.map(|r| real_dot(row.map(|x| x as f64), r));
+        for j in 0..i {
+            mu[i][j] = real_dot(v, w[j]) / sq[j];
+            v = std::array::from_fn(|k| v[k] - mu[i][j] * w[j][k]);
+        }
+        w[i] = v;
+        sq[i] = real_dot(v, v);
+    }
+    (mu, sq)
+}
+fn reduce_real(b: &mut Augment, emb: &[RealEmb; 10]) {
+    let mut i = 1;
+    while i < 10 {
+        for j in (0..i).rev() {
+            let q = orthogonal(b, emb).0[i][j].round() as i64;
+            b[i] = std::array::from_fn(|k| b[i][k] - q * b[j][k]);
+        }
+        let (mu, sq) = orthogonal(b, emb);
+        if sq[i] >= (0.95 - mu[i][i - 1].powi(2)) * sq[i - 1] {
+            i += 1;
+        } else {
+            b.swap(i, i - 1);
+            i = (i - 1).max(1);
+        }
+    }
+}
+struct PositiveSearch {
+    b: Augment,
+    emb: [RealEmb; 10],
+    mu: [RealEmb; 10],
+    sq: RealEmb,
+    tried: usize,
+}
+impl PositiveSearch {
+    fn visit(&mut self, n: usize, mut c: RealOrder, bound: f64) -> Option<RealOrder> {
+        if n == 0 {
+            self.tried += 1;
+            let x: RealOrder = std::array::from_fn(|k| (0..10).map(|i| c[i] * self.b[i][k]).sum());
+            let mut prod = 1.;
+            for &r in &self.emb {
+                let value = real_dot(x.map(|v| v as f64), r);
+                if value <= 0. {
+                    return None;
+                }
+                prod *= value;
+            }
+            return ((prod - EXCEPTIONAL.pow(2) as f64).abs() < 0.1).then_some(x);
+        }
+        let i = n - 1;
+        let center: f64 = (n..10).map(|j| -self.mu[j][i] * c[j] as f64).sum();
+        let radius = (bound / self.sq[i]).sqrt();
+        let lo = (center - radius).ceil() as i64;
+        let hi = (center + radius).floor() as i64;
+        let mut vals: Vec<_> = (lo..=hi).collect();
+        vals.sort_by_key(|v| v.abs());
+        for v in vals {
+            if self.tried >= 500_000 {
+                break;
+            }
+            c[i] = v;
+            let rem = bound - self.sq[i] * (v as f64 - center).powi(2);
+            if rem >= 0. {
+                if let Some(hit) = self.visit(i, c, rem) {
+                    return Some(hit);
+                }
+            }
+        }
+        None
+    }
+}
+#[test]
+fn cm19_positive_multiplier() {
+    let emb = std::array::from_fn(|j| {
+        std::array::from_fn(|i| {
+            let angle = std::f64::consts::TAU * ((j + 1) * (1 + i % 5)) as f64 / 11.;
+            if i < 5 {
+                2. * angle.cos()
+            } else {
+                -3. * angle.cos() - 19f64.sqrt() * angle.sin()
+            }
+        })
+    });
+    for (t, block) in exceptional_blocks() {
+        if block.len() != 4 {
+            continue;
+        }
+        let places = real_places();
+        let rows: Vec<_> = places.iter().filter(|v| v.0 == t).collect();
+        assert_eq!(rows.len(), 2);
+        let mut b = congruence_lattice(rows[0].1, rows[1].1);
+        reduce_real(&mut b, &emb);
+        let (mu, sq) = orthogonal(&b, &emb);
+        let mut search = PositiveSearch {
+            b,
+            emb,
+            mu,
+            sq,
+            tried: 0,
+        };
+        let hit = search.visit(10, [0; 10], 40000.);
+        if let Some(x) = hit {
+            verify_positive(x);
+            for (tag, r) in places {
+                assert_eq!(vanishes(x, r), tag == t);
+            }
+        }
+        println!(
+            "{}",
+            serde_json::json!({"trace":t,"tried":search.tried,"hit":hit})
+        );
+    }
+}
