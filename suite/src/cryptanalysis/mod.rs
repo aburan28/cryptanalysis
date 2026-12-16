@@ -177,6 +177,7 @@ pub mod ecc2k130_l12_digitboxes;
 pub mod ecc2k130_l12_boxsum;
 pub mod ecc2k130_l12_exponents;
 pub mod ecc2k130_l12_thetaexp;
+pub mod ecc2k130_l12_qexpansion;
 pub(crate) mod ecc2k130_matrix;
 pub mod ecc2k130_pairs;
 pub mod ecc2k130_search;
