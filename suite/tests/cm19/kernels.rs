@@ -5635,7 +5635,10 @@ fn cm19_trace_centralizer() {
 const CYCLIC_SIZE: i64 = 121 * K_ORDER;
 const FULL_FROBENIUS: i64 = 1_973_379_585;
 fn full_action(m: Block) -> [i64; 4] {
-    m.map(|[x, y]| (x + y * FULL_FROBENIUS).rem_euclid(CYCLIC_SIZE))
+    m.map(|[x, y]| {
+        (i128::from(x) + i128::from(y) * i128::from(FULL_FROBENIUS))
+            .rem_euclid(i128::from(CYCLIC_SIZE)) as i64
+    })
 }
 fn presentation_index([a, b, c, d]: [i64; 4]) -> Z {
     let n = Z::from(CYCLIC_SIZE);
@@ -5758,7 +5761,8 @@ fn cm19_non_coprime() {
                 observed.insert((p, h, m));
                 let [a, b, c, d] = m;
                 let [x, y] = add(mul(a, d), mul(b, c).map(|v| -v));
-                let scalar = (x + y * FULL_FROBENIUS).rem_euclid(CYCLIC_SIZE);
+                let scalar = (i128::from(x) + i128::from(y) * i128::from(FULL_FROBENIUS))
+                    .rem_euclid(i128::from(CYCLIC_SIZE)) as i64;
                 let sep = bridge_check(m, h);
                 for slot in minima[index].iter_mut().take(1 + usize::from(sep)) {
                     slot.get_or_insert((h, m, scalar));
@@ -6305,4 +6309,46 @@ fn cm19_reverse_separable() {
     let pairs = reverse_bound(SEP_BOUND, true);
     assert_eq!(pairs.iter().map(|v| v.0.max(v.1)).min(), Some(223_847_940));
     println!("{}", serde_json::json!({"pairs":pairs}));
+}
+
+fn nearest_entry(x: Order, alpha: Order) -> Order {
+    let mut best = (norm(x), x);
+    direct_disk(4 * norm(x) / norm(alpha), |z| {
+        let y = add(x, mul(alpha, z));
+        best = best.min((norm(y), y));
+    });
+    assert!(exact_order_division(add(best.1, x.map(|v| -v)), alpha).is_some());
+    best.1
+}
+fn minimum_norm_loop(a: Block, b: Block) -> [Block; 2] {
+    let alpha = group_annihilator();
+    [a, b].map(|m| {
+        let reduced = m.map(|x| nearest_entry(x, alpha));
+        assert_eq!(full_action(m), full_action(reduced));
+        reduced
+    })
+}
+#[test]
+fn cm19_reduced_return_cost() {
+    let cases: Vec<_> = reverse_winners()
+        .into_iter()
+        .chain(reverse_bound(SEP_BOUND, true))
+        .map(|(h, k, a, b)| {
+            let reduced = minimum_norm_loop(a, b);
+            let product = compose_order(reduced[1], reduced[0]);
+            assert_eq!(full_action(product), full_action(ONE));
+            let changed = [a, b]
+                .iter()
+                .flatten()
+                .zip(reduced.iter().flatten())
+                .filter(|(x, y)| x != y)
+                .count();
+            println!(
+                "{}",
+                serde_json::json!({"h":h,"k":k,"changed":changed,"reduced":reduced})
+            );
+            [[a, b], reduced]
+        })
+        .collect();
+    super::eleven::exact_return_cost(&cases);
 }
