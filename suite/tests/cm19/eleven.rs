@@ -5620,3 +5620,54 @@ fn cm19_horizontal_coordinates() {
         json!({"digits":prime_digits(),"setup":setup,"forward":forward,"inverse":back,"checks":take_cost()})
     );
 }
+
+#[test]
+fn cm19_horizontal_replay() {
+    let rows = super::kernels::horizontal_digits();
+    let check = super::kernels::horizontal_reference();
+    let (_, [u, v]) = super::kernels::hb_reduced_unit();
+    let _ = take_cost();
+    let f = BASE11;
+    let (tab, g) = primary_table(f);
+    let seed = f.add(g, tab[11]);
+    let mut t = seed;
+    let mut points: [Point; 10] = std::array::from_fn(|_| {
+        let p = t;
+        t = f.pi(t);
+        p
+    });
+    let mut single = seed;
+    let setup = take_cost();
+    let mut counts = [[0u64; 4]; 4];
+    let mut seen = std::collections::BTreeSet::new();
+    for (j, (row, control)) in rows.into_iter().zip(check).enumerate() {
+        points = points.map(|p| apply_quotient(f, p, f.pi(p), u, v, false));
+        let correction = take_cost();
+        let base = points[0];
+        points[0] = negate_point(f.add(base, f.times(2, f.pi(base))));
+        for (z, &d) in points[1..].iter_mut().zip(&row[1..]) {
+            let r = f.times(d.abs(), base);
+            *z = f.add(*z, if d < 0 { r } else { negate_point(r) });
+        }
+        let step = take_cost();
+        single = f.times(66_859_097, single);
+        let scalar = take_cost();
+        assert_eq!(points[0], single);
+        assert!(seen.insert(single));
+        assert_eq!(points, control.map(|k| f.times(k, seed)));
+        let reference = take_cost();
+        let costs = [correction, step, scalar, reference];
+        for (sum, part) in counts.iter_mut().zip(costs) {
+            for (a, b) in sum.iter_mut().zip(part) {
+                *a += b;
+            }
+        }
+        println!("{}", json!({"step":j+1,"counts":costs,"first":single}));
+    }
+    assert_eq!(seen.len(), 55);
+    assert_eq!(single, f.times(168_920_971, seed));
+    println!(
+        "{}",
+        json!({"setup":setup,"counts":counts,"base":counts.map(|c|base_counts(c,0))})
+    );
+}

@@ -10172,3 +10172,29 @@ fn cm19_compatible_horizontal() {
         serde_json::json!({"beta":beta,"corrected":action,"period":dual_period(action).0,"last_coordinate":trace_power(action,55,TRACE_SIZE),"call_bound":total,"peak":peak,"last_target":target})
     );
 }
+
+pub(super) fn horizontal_reference() -> Vec<[i64; 10]> {
+    let m = TRACE_SIZE;
+    let c = hb_reduced_unit().0;
+    let b = source_scalar([-1, -2]);
+    let mut digits = [0i64; 10];
+    let mut t = 1;
+    let mut u = 1;
+    horizontal_digits()
+        .into_iter()
+        .map(|v| {
+            for (a, w) in digits.iter_mut().zip(v) {
+                *a = (*a + t * w).rem_euclid(m);
+            }
+            t = t * b % m;
+            u = u * c % m;
+            std::array::from_fn(|i| {
+                if i == 0 {
+                    t * u % m
+                } else {
+                    (trace_power(FULL_FROBENIUS, i as i64, m) - digits[i]).rem_euclid(m) * u % m
+                }
+            })
+        })
+        .collect()
+}
