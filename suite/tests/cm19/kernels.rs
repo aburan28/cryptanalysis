@@ -8961,3 +8961,62 @@ fn cm19_full_recovery() {
         verify_recovery(&x, &y);
     }
 }
+
+#[test]
+fn cm19_three_term_return() {
+    let ell_order = (1..EXCEPTIONAL)
+        .find(|&i| trace_power(5554, i, EXCEPTIONAL) == 1)
+        .unwrap();
+    let order = (1..=10 * ell_order)
+        .find(|i| i % 10 == 0 && i % ell_order == 0)
+        .unwrap();
+    let f_order = (1..=11 * ell_order)
+        .find(|&k| orbit_power([0, 1], k) == [1, 0])
+        .unwrap();
+    assert_eq!(f_order, 11 * ell_order);
+    for j in 1..=4 {
+        let d = (1..=110)
+            .find(|&k| lift_power(k)[..j] == [1, 0, 0, 0][..j])
+            .unwrap();
+        assert_eq!(d, if j == 1 { 10 } else { 110 });
+    }
+    let mut powers = std::collections::BTreeMap::new();
+    let mut t = [1, 1];
+    for k in 0..order {
+        assert!(powers.insert(t, k).is_none());
+        t = [t[0] * 7 % 11, t[1] * 5554 % EXCEPTIONAL];
+    }
+    assert_eq!(t, [1, 1]);
+    let mut options = Vec::new();
+    for (&[a, b], &k) in &powers {
+        if let Some(&h) = powers.get(&[(1 - a).rem_euclid(11), residue_l(1 - b)]) {
+            options.push((k.max(h), [k, h], 0));
+        }
+        if let Some(&h) = powers.get(&[(1 + a) % 11, residue_l(1 + b)]) {
+            options.push((k.max(h), [0, k], h));
+        }
+    }
+    options.sort();
+    println!(
+        "{}",
+        serde_json::json!({"scalar_order":order,"exceptional_f":f_order,"eleven_f":[10,110],"options":options.len(),"first":options.first()})
+    );
+    if let Some(&(d, a, b)) = options.first() {
+        verify_recovery(&a.map(|k| 11 * k as usize), &[11 * b as usize]);
+        let table: Vec<_> = (0..=d)
+            .map(|k| {
+                [
+                    trace_power(7, k, 11),
+                    0,
+                    0,
+                    0,
+                    trace_power(5554, k, EXCEPTIONAL),
+                    0,
+                ]
+            })
+            .collect();
+        let (x, y) = lift_search(&table).unwrap();
+        assert_eq!(*x.iter().chain(&y).max().unwrap(), d as usize);
+        assert_eq!(x.len() + y.len(), 3);
+    }
+}
