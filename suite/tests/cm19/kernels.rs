@@ -6763,3 +6763,79 @@ fn cm19_frobenius_tangents() {
         serde_json::json!({"orbit":orbit,"checked":checked,"fixed":fixed})
     );
 }
+
+fn lattice_volume(mut a: Vec<Vec<Z>>) -> Z {
+    let n = a.len();
+    let mut last = Z::from(1);
+    for i in 0..n {
+        let Some(p) = (i..n).find(|&j| a[j][i] != Z::from(0)) else {
+            return Z::from(0);
+        };
+        a.swap(i, p);
+        let row = a[i].clone();
+        for r in a.iter_mut().skip(i + 1) {
+            for j in i + 1..n {
+                let v = &r[j] * &row[i] - &r[i] * &row[j];
+                assert_eq!(&v % &last, Z::from(0));
+                r[j] = v / &last;
+            }
+        }
+        last = row[i].clone();
+    }
+    Z::from(last.magnitude().clone())
+}
+fn shift_coordinates(k: i64, x: Order) -> Vec<Z> {
+    let j = k.rem_euclid(11);
+    (0..10)
+        .flat_map(|i| {
+            if j == 10 {
+                x.map(|v| Z::from(-v))
+            } else if i == j {
+                x.map(Z::from)
+            } else {
+                [Z::from(0), Z::from(0)]
+            }
+        })
+        .collect()
+}
+fn power_coordinate(k: i64) -> Vec<Z> {
+    let t = if k >= 0 { [0, 1] } else { [-3, -1] };
+    shift_coordinates(k, (0..k.abs()).fold([1, 0], |x, _| mul(x, t)))
+}
+#[test]
+fn cm19_shift_index() {
+    let mut basis: Vec<_> = (-9..=10).map(power_coordinate).collect();
+    let shift = shift_coordinates(1, [1, 0]);
+    let volume = lattice_volume(basis.clone());
+    assert_ne!(volume, Z::from(0));
+    let mut v = volume.clone();
+    for i in 0..20 {
+        let old = std::mem::replace(&mut basis[i], shift.clone());
+        v = gcd(v, lattice_volume(basis.clone()));
+        basis[i] = old;
+    }
+    let index = &volume / &v;
+    let [a, b] = (0..10).fold([1, 0], |x, _| mul(x, [-3, -1]));
+    assert_eq!(index, Z::from(a.abs()));
+    let c = trace_kernel_polynomial();
+    let mut reduced = power_coordinate(10);
+    for j in 1..=10 {
+        let k = 10 - j;
+        for sign in if k == 0 { &[1][..] } else { &[1, -1][..] } {
+            let col = power_coordinate(k * sign);
+            for (r, x) in reduced.iter_mut().zip(col) {
+                *r += x * c[j as usize];
+            }
+        }
+    }
+    for ((r, f), s) in reduced.into_iter().zip(power_coordinate(1)).zip(shift) {
+        assert_eq!(-r - f * b, s * a);
+    }
+    let primes: Vec<_> = (2..=a.abs())
+        .filter(|p| a % p == 0 && (2..=p.isqrt()).all(|d| p % d != 0))
+        .collect();
+    println!(
+        "{}",
+        serde_json::json!({"volume":volume.to_string(),"index":index.to_string(),"coefficients":[a,b],"primes":primes})
+    );
+}
