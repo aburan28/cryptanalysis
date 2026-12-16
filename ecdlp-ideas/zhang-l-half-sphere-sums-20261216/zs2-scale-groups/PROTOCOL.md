@@ -118,3 +118,24 @@ below `sqrt6` found in PR #2970. `[pcc:unverified]` either way.
 `suite/src/cryptanalysis/zhang_scale_groups.rs` with
 `suite/examples/zhang_scale_groups_run.rs`; unit tests cover `Phi`, the exact
 telescope identity, the term count `1 + 2J`, P1 on a tiny cell and the control.
+
+## 7. Amendments
+
+### A1, 2026-12-16, before any result: how the positive control is built
+
+§4 asked for "an equal-mass partition of each interval into `1 + 2J` equal
+pieces". On this lattice that is not defined for the small cells: at `L = 1` the
+interval holds one lattice point and `1 + 2J = 7` pieces, so most pieces would be
+empty and the control would read as *concentration* where there is none - the
+opposite of what a positive control is for.
+
+The control is therefore built as **equal-mass renormalisation**: the same
+`1 + 2J` terms, each rescaled so that every term carries the same absolute mass
+over the lattice. The supports are unchanged and no term is small by
+construction, which is exactly the property the control must have: a
+decomposition whose pieces carry equal mass cannot concentrate, so the pipeline
+must report `gamma ~ d`, `kappa ~ 0` and `needed ~ N_G` on it. The control no
+longer sums to `E_{sigma_J}`; it is a test of the measurement, not of the
+preprint, and its `needed k` is measured against its own total.
+
+Written before the first run. Nothing else in the protocol changes.
