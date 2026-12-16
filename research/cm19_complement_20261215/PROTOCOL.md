@@ -721,3 +721,15 @@ Remove the smooth curve assumption from FM. Use the faithful characteristic-zero
 ## FO. Prime-field action of the quotient and dual
 
 For each FI quotient f compute the rational action of its polarized dual composed with f. Establish the identification of X(F7) with D, including the orientation of σ, and compute the multiplier on R and K by two independent reductions. Determine the exact order, whether it fixes R and how to correct it on D. Distinguish the cost of evaluating this composite on source coordinates from processing the intermediate quotient. Same limits as AC. [pcc:unverified]
+
+## FP. Least degree presentations on the elliptic source
+
+Prove the exact kernel ideal of the order acting on D. Find the least norm representatives of the FO composite and inverse using the CM norm. Verify the minima independently by solving congruences one coefficient at a time. Include centered integer representatives and show which claims require the input to lie in D. Same limits as AC. [pcc:unverified]
+
+## FQ. Full source benchmark for the principal quotient composite
+
+Test the FO composite, inverse and exact return on two explicit panels in D including both axes, mixed points, zero and a generator of each complementary prime factor. Compare centered integer scalars with FP least norm representatives, measure the literal FO expression, and use the same field setup, membership and result checks. Include a rejected point outside D. Report the cost of the source action, with no intermediate-coordinate or solver inference. Same limits as AC. [pcc:unverified]
+
+## FR. Can preprocessing by units fix the rational subgroup?
+
+Study replacement of f by f composed with an automorphism of the unpolarized source. Compute the effect of the induced CM norm on R. Compare real units and general CM units, justify any claimed unit-index constraint or construct an exact witness. Preserve any unresolved unit obstruction. Same limits as AC. [pcc:unverified]
