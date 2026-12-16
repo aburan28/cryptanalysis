@@ -8823,3 +8823,93 @@ fn cm19_shared_coordinate_cost() {
     println!("{}", serde_json::json!({"options":options}));
     super::eleven::quotient_source_cost(&options);
 }
+
+type LiftResidues = [i64; 6];
+const LIFT_MOD: [i64; 6] = [11, 11, 11, 11, EXCEPTIONAL, EXCEPTIONAL];
+fn lift_add(a: LiftResidues, b: LiftResidues) -> LiftResidues {
+    std::array::from_fn(|i| (a[i] + b[i]).rem_euclid(LIFT_MOD[i]))
+}
+fn lift_terms(
+    powers: &[LiftResidues],
+    index: usize,
+    word: &mut [usize],
+    sum: LiftResidues,
+    visit: &mut impl FnMut(LiftResidues, &[usize]),
+) {
+    if index == word.len() {
+        visit(sum, word);
+        return;
+    }
+    let start = if index == 0 { 0 } else { word[index - 1] };
+    for (i, &v) in powers.iter().enumerate().skip(start) {
+        word[index] = i;
+        lift_terms(powers, index + 1, word, lift_add(sum, v), visit);
+    }
+}
+fn lift_search(powers: &[LiftResidues]) -> Option<(Vec<usize>, Vec<usize>)> {
+    for n in 0..=4 {
+        let mut neg = std::collections::HashMap::new();
+        lift_terms(powers, 0, &mut vec![0; n], [0; 6], &mut |sum, w| {
+            let key = (*w.last().unwrap_or(&0), w.to_vec());
+            let value = neg.entry(sum).or_insert_with(|| key.clone());
+            if key < *value {
+                *value = key;
+            }
+        });
+        let mut best = None;
+        let mut matched = 0;
+        lift_terms(powers, 0, &mut vec![0; n + 1], [0; 6], &mut |sum, w| {
+            if let Some((d, z)) = neg.get(&sum) {
+                matched += 1;
+                let key = ((*d).max(w[n]), w.to_vec(), z.clone());
+                if best.as_ref().is_none_or(|old| key < *old) {
+                    best = Some(key);
+                }
+            }
+        });
+        println!(
+            "{}",
+            serde_json::json!({"weight":2*n+1,"negative_keys":neg.len(),"matched_positive":matched,"best":best})
+        );
+        if let Some((_, a, b)) = best {
+            return Some((a, b));
+        }
+    }
+    None
+}
+fn scalar_recovery() -> (Vec<usize>, Vec<usize>) {
+    let [s, b] = orbit_power([0, 1], 11);
+    assert_eq!(b, 0);
+    let pi11 = (0..11).fold([1, 0], |x, _| mul(x, [0, 1]));
+    assert_eq!(pi11, [-13629, -19183]);
+    assert_eq!(s, residue_l(pi11[0]));
+    assert_eq!((pi11[0] + 7 * pi11[1]).rem_euclid(11), 7);
+    let powers: Vec<_> = (0..=32)
+        .map(|j| {
+            [
+                trace_power(7, j, 11),
+                0,
+                0,
+                0,
+                trace_power(s, j, EXCEPTIONAL),
+                0,
+            ]
+        })
+        .collect();
+    let (pos, neg) = lift_search(&powers).unwrap();
+    assert_eq!(pos.len(), neg.len() + 1);
+    for (r, m) in [(7, 11), (s, EXCEPTIONAL)] {
+        let mut z = 0;
+        for i in (0..=32).rev() {
+            let count = |w: &[usize]| w.iter().filter(|&&j| i == j).count() as i64;
+            z = (z * r + count(&pos) - count(&neg)).rem_euclid(m);
+        }
+        assert_eq!(z, 0);
+    }
+    (pos, neg)
+}
+#[test]
+fn cm19_scalar_recovery() {
+    let (a, b) = scalar_recovery();
+    assert!(a.iter().all(|i| !b.contains(i)));
+}
