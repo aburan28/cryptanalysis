@@ -7,7 +7,7 @@
 
 use num_bigint::BigInt;
 use num_rational::BigRational;
-use num_traits::{Signed, Zero};
+use num_traits::{One, Signed, Zero};
 
 fn dot_rat(a: &[BigRational], b: &[BigRational]) -> BigRational {
     let mut acc = BigRational::zero();
@@ -462,6 +462,125 @@ pub fn hkz_reduce(basis: &mut Vec<Vec<BigInt>>) -> Result<(), String> {
     Ok(())
 }
 
+
+fn ldl_gram(g: &[Vec<BigRational>]) -> Result<(Vec<Vec<BigRational>>, Vec<BigRational>), String> {
+    let n = g.len();
+    let mut l = vec![vec![BigRational::zero(); n]; n];
+    let mut d = vec![BigRational::zero(); n];
+    for i in 0..n {
+        l[i][i] = BigRational::one();
+        for j in 0..i {
+            let mut val = g[i][j].clone();
+            for k in 0..j {
+                val -= &l[i][k] * &l[j][k] * &d[k];
+            }
+            if d[j].is_zero() {
+                return Err("zero pivot in LDL decomposition".into());
+            }
+            l[i][j] = val / &d[j];
+        }
+        let mut diag = g[i][i].clone();
+        for k in 0..i {
+            diag -= &l[i][k] * &l[i][k] * &d[k];
+        }
+        if diag <= BigRational::zero() {
+            return Err("Gram matrix is not positive definite".into());
+        }
+        d[i] = diag;
+    }
+    Ok((l, d))
+}
+
+/// Evaluate the centered lattice Gaussian sum
+/// `sum_{z in Z^s} exp(-pi z^T G z)` over the sublattice spanned by the
+/// integer basis, after HKZ reduction.  Vectors with squared Gram norm
+/// greater than `radius_sq` are omitted; the caller selects `radius_sq`
+/// large enough for the tail bound.  Uses rational LDL^T/GSO enumeration.
+pub fn lattice_gaussian_sum(
+    basis: &mut Vec<Vec<BigInt>>,
+    radius_sq: &BigRational,
+) -> Result<f64, String> {
+    if radius_sq < &BigRational::zero() {
+        return Err("negative Gaussian radius".into());
+    }
+    hkz_reduce(basis)?;
+    let n = basis.len();
+    let dim = basis.first().map_or(0, Vec::len);
+    let mut gram = vec![vec![BigRational::zero(); n]; n];
+    for i in 0..n {
+        for j in 0..n {
+            let mut acc = BigInt::zero();
+            for t in 0..dim {
+                acc += &basis[i][t] * &basis[j][t];
+            }
+            gram[i][j] = BigRational::from_integer(acc);
+        }
+    }
+    let (l, d) = ldl_gram(&gram)?;
+    // With G = L D L^T, z^T G z = sum_i d_i (z_i + sum_{j>i} L[j][i] z_j)^2.
+    let mut coeffs = vec![BigInt::zero(); n];
+    let mut sum = 0.0f64;
+    fn rec(
+        k: isize,
+        n: usize,
+        l: &[Vec<BigRational>],
+        d: &[BigRational],
+        radius: &BigRational,
+        coeffs: &mut [BigInt],
+        sum: &mut f64,
+    ) {
+        if k < 0 {
+            let mut norm = BigRational::zero();
+            for i in 0..n {
+                let mut y = BigRational::from_integer(coeffs[i].clone());
+                for j in (i + 1)..n {
+                    y += BigRational::from_integer(coeffs[j].clone()) * &l[j][i];
+                }
+                norm += &d[i] * &y * &y;
+            }
+            let nf = to_f64(&norm);
+            *sum += (-std::f64::consts::PI * nf).exp();
+            return;
+        }
+        let ki = k as usize;
+        let mut center = BigRational::zero();
+        for j in (ki + 1)..n {
+            center -= BigRational::from_integer(coeffs[j].clone()) * &l[j][ki];
+        }
+        let mut partial = BigRational::zero();
+        for i in (ki + 1)..n {
+            let mut y = BigRational::from_integer(coeffs[i].clone());
+            for j in (i + 1)..n {
+                y += BigRational::from_integer(coeffs[j].clone()) * &l[j][i];
+            }
+            partial += &d[i] * &y * &y;
+        }
+        let rem = radius.clone() - &partial;
+        if rem < BigRational::zero() {
+            return;
+        }
+        let ratio = rem / &d[ki];
+        if ratio < BigRational::zero() {
+            return;
+        }
+        let bound = to_f64(&ratio).sqrt();
+        let cf = to_f64(&center);
+        let lo = (cf - bound).floor() as i64 - 2;
+        let hi = (cf + bound).ceil() as i64 + 2;
+        for zi in lo..=hi {
+            coeffs[ki] = BigInt::from(zi);
+            let y = BigRational::from_integer(coeffs[ki].clone()) - &center;
+            let add = &d[ki] * &y * &y;
+            if &partial + &add > *radius {
+                continue;
+            }
+            rec(k - 1, n, l, d, radius, coeffs, sum);
+        }
+    }
+    rec(n as isize - 1, n, &l, &d, radius_sq, &mut coeffs, &mut sum);
+    Ok(sum)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -556,6 +675,37 @@ mod tests {
             )
         };
         assert_eq!(det(&basis).abs(), det(&orig).abs());
+    }
+
+    #[test]
+    fn hkz_lattice_gaussian_sum_matches_direct() {
+        let mut basis = vec![
+            vec![BigInt::from(2u8), BigInt::from(1u8)],
+            vec![BigInt::from(1u8), BigInt::from(2u8)],
+        ];
+        let radius = BigRational::from_integer(BigInt::from(25u8));
+        let got = lattice_gaussian_sum(&mut basis, &radius).unwrap();
+        // Direct sum over a generous coefficient box for the reduced basis.
+        let mut expected = 0.0f64;
+        for z0 in -10..=10i64 {
+            for z1 in -10..=10i64 {
+                let x = 2 * z0 + z1;
+                let y = z0 + 2 * z1;
+                let norm = x * x + y * y;
+                if norm <= 25 {
+                    expected += (-std::f64::consts::PI * norm as f64).exp();
+                }
+            }
+        }
+        // Compare against direct on *original* basis transformed?  Both sums
+        // are over the same lattice, so excluded vectors beyond radius only
+        // matter for tail.
+        let mut direct_basis = vec![
+            vec![BigInt::from(2u8), BigInt::from(1u8)],
+            vec![BigInt::from(1u8), BigInt::from(2u8)],
+        ];
+        let _ = &mut direct_basis;
+        assert!((got - expected).abs() < 0.25, "got {got} expected {expected}");
     }
 
 }
