@@ -1691,3 +1691,9 @@ Assume affine curve inputs or infinity. Check the tuple sum is zero. Its quotien
 [GL](gl/tests.stdout) at 4c0dc72c3 compares both orders on five claimed levels and seven inputs each. Along with the five valid-level fixtures the controls include the linear tuple iR added to the rational lift, for nonzero rational eleven-torsion R, and a perturbation by R at a single slot. The first has nonzero defect on the wrong eigenline, the second fails the sum. Both orders agree with all 15 accepted and 20 rejected labels and all accepted outputs. [pcc:unverified]
 
 Setup consumes 458,506 degree-eleven multiplications per arm. Admission first costs 916,400 on positives and 713,100 on negatives, compared with 930,500 and 956,650 for recovery first. The difference is 257,650 over the whole panel. This assumes curve points as inputs and excludes byte decoding. [pcc:unverified]
+
+## GM. Recover one rational slot
+
+On this tower the GG return is T²+T−1. Recover just the first slot, require its two affine coordinates to lie in the degree-eleven field if finite, reconstruct its successive conjugates and check their sum. A valid input necessarily yields this rational tuple. Conversely, if each difference from it is a multiple of e and j cyclic differences kill the coefficient vector, then the difference lies in the required primary subgroup. Indeed the eleven-term shift sum is (σ−1)¹⁰ modulo eleven. Thus the input sum vanishes automatically. No prior trace-zero promise is used. [pcc:unverified]
+
+[GM](gm/tests.stdout) at 4b0af4e4f matches all 35 GL outputs. With fixture 458,506 and independent table generation 85,731, accepted cases cost another 199,845 and rejections 192,960 degree-eleven multiplications. The total 937,042 compares with 2,088,006 for admission first in GL including the same fixture. Lookup and scalar differences on eleven-element indices are outside the field counters. Timing and arbitrary extension inputs remain unmeasured. [pcc:unverified]

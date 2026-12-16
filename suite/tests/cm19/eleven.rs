@@ -5063,3 +5063,69 @@ fn slot_panel(test: SlotTest) {
 fn cm19_slot_admission() {
     slot_panel(affine_slot);
 }
+
+fn numerator_slot(q: TowerPoint, p: TowerPoint, table: &TowerTuple) -> Option<usize> {
+    if p == q {
+        return Some(0);
+    }
+    let (Some((x, y)), Some((a, b))) = (q, p) else {
+        let t = q.or_else(|| p.map(|(u, v)| (u, v.scale(-1))));
+        return table.iter().position(|&w| w == t);
+    };
+    let (n, d) = if x == a {
+        assert_eq!(y, b.scale(-1));
+        (x.times(x).scale(3).plus(Tower::small(2)), y.scale(2))
+    } else {
+        (y.plus(b), x.minus(a))
+    };
+    assert_ne!(d, Tower::small(0));
+    let d2 = d.times(d);
+    let d3 = d2.times(d);
+    let u = n.times(n).minus(x.plus(a).times(d2));
+    let v = n.times(x.times(d2).minus(u)).minus(y.times(d3));
+    table
+        .iter()
+        .position(|t| t.is_some_and(|(s, r)| s.times(d2) == u && r.times(d3) == v))
+}
+#[test]
+fn cm19_numerator_admission() {
+    slot_panel(numerator_slot);
+    let _ = take_cost();
+    let table = eigen_table();
+    let (p, mut rows) = admission_fixtures();
+    rows.extend([
+        [None; 11],
+        [table[1]; 11],
+        p.map(|r| r.map(|(x, y)| (x, y.scale(-1)))),
+    ]);
+    let mut bad = [None; 11];
+    bad[3] = table[1];
+    rows.push(bad);
+    let mut points = table.to_vec();
+    points.extend([p[0], p[0].map(|(x, y)| (x, y.scale(-1))), rows[1][0]]);
+    let extra_setup = take_cost();
+    let mut costs = [0; 2];
+    for &q in &points {
+        for &r in &points {
+            let expected = affine_slot(q, r, &table);
+            costs[0] += take_cost()[0];
+            assert_eq!(numerator_slot(q, r, &table), expected);
+            costs[1] += take_cost()[0];
+        }
+    }
+    let mut panel = [0; 3];
+    for j in 0..=4 {
+        for q in &rows {
+            let expected = tower_admit(q, j, true);
+            panel[0] += take_cost()[0];
+            assert_eq!(slot_admit(q, j, &table, affine_slot), expected);
+            panel[1] += take_cost()[0];
+            assert_eq!(slot_admit(q, j, &table, numerator_slot), expected);
+            panel[2] += take_cost()[0];
+        }
+    }
+    println!(
+        "{}",
+        json!({"extra_setup":extra_setup,"pairs":points.len().pow(2),"pair_costs":costs,"panel":panel,"cases":rows.len()*5})
+    );
+}
