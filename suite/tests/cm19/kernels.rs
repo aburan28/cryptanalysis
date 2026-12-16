@@ -9999,3 +9999,76 @@ fn cm19_prime_cycles() {
         );
     }
 }
+
+#[test]
+fn cm19_sharp_transition() {
+    let degrees = [2, 3, 5, 7, 13, 17, 19].map(|p| {
+        let k = (1..=10).find(|&k| trace_power(p, k, 11) == 1).unwrap();
+        assert!(p.pow(k as u32) >= 23);
+        (p, k)
+    });
+    let mut blocks = std::collections::BTreeMap::new();
+    for i in 0..55 {
+        *blocks.entry(i % 11).or_insert(0) += 1744;
+        assert_eq!(i % 11, ((i + 11) % 55) % 11);
+        assert_eq!(i % 11, ((i + 44) % 55) % 11);
+    }
+    assert_eq!(blocks.len(), 11);
+    assert!(blocks.values().all(|&n| n == 8720));
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let basis = correction_basis();
+    let mut generators = Vec::new();
+    for (i, &(x, y)) in basis[..4].iter().enumerate() {
+        for (sign, v) in [(1, x), (-1, y)] {
+            let [a, b] = graph_ratio(v, &parts);
+            assert_eq!(b, 0);
+            generators.push((i, sign, a));
+        }
+    }
+    let mut paths = std::collections::BTreeMap::from([(1, [0i64; 4])]);
+    let mut queue = std::collections::VecDeque::from([1]);
+    while let Some(v) = queue.pop_front() {
+        let w = paths[&v];
+        for &(i, sign, a) in &generators {
+            let next = residue_l(v * a);
+            paths.entry(next).or_insert_with(|| {
+                queue.push_back(next);
+                let mut z = w;
+                z[i] += sign;
+                z
+            });
+        }
+    }
+    let (&h, &word) = paths
+        .iter()
+        .filter(|(a, _)| residue_l(1327 * **a * **a) == 1)
+        .min_by_key(|(_, v)| v.iter().map(|a| a.abs()).sum::<i64>())
+        .unwrap();
+    let mut unit = short_unit(1, 1);
+    for (k, (a, b)) in word.into_iter().zip(basis) {
+        for _ in 0..k.abs() {
+            unit = multiply_l(unit, if k < 0 { b } else { a });
+        }
+    }
+    assert_eq!(graph_ratio(unit, &parts), [h, 0]);
+    let mut next = graph_parameters(residue_l(4745 * inverse_l(1327)));
+    for w in graph_parameters(4745) {
+        assert!(next.remove(&w.map(|v| residue_l(h * v))));
+    }
+    assert!(next.is_empty());
+    let sq = [10691, 18369];
+    let mut periods = std::collections::BTreeSet::new();
+    for v in graph_parameters(1) {
+        if orbit_power(v, 22) == orbit_power(sq, 11) {
+            let k = (1..=1744)
+                .find(|&t| orbit_power(v, 11 * t) == [1, 0])
+                .unwrap();
+            periods.insert(k * 55);
+        }
+    }
+    assert_eq!(periods, std::collections::BTreeSet::from([95920]));
+    println!(
+        "{}",
+        serde_json::json!({"degrees":degrees,"blocks":blocks,"word":word,"ratio":h,"periods":periods})
+    );
+}
