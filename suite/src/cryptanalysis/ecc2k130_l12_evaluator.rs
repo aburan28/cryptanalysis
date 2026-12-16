@@ -1,6 +1,6 @@
 //! Adaptive multi-axis Section 7.1 smoothed evaluator wired to `QuadraticPhase`.
 
-use crate::cryptanalysis::ecc2k130_l12_phase::QuadraticPhase;
+use crate::cryptanalysis::ecc2k130_l12_phase::{smoothed_indicator, QuadraticPhase};
 
 #[derive(Clone, Debug)]
 pub struct EvaluationConfig {
@@ -80,6 +80,25 @@ mod tests {
     use crate::cryptanalysis::ecc2k130_l12_phase::{BoxAxis, QuadraticPhase};
 
     #[test]
+    fn rectangle_plan_decomposition_matches_smoothed_sum() {
+        let phase = QuadraticPhase::new(
+            2,
+            7,
+            vec![vec![1i64, 2], vec![2, 0]],
+            vec![1i64, 3],
+            1,
+            vec![BoxAxis { low: -1, len: 2 }, BoxAxis { low: 0, len: 2 }],
+        )
+        .unwrap();
+        let j = 2u32;
+        let (pr, pi, plans) = evaluate_with_rectangle_plans(&phase, j);
+        let (sr, si) = phase.smoothed_sum(0.5_f64.powi(j as i32));
+        assert!(plans > 0);
+        assert!((pr - sr).abs() < 1e-9, "re plan {pr} smoothed {sr}");
+        assert!((pi - si).abs() < 1e-9, "im plan {pi} smoothed {si}");
+    }
+
+    #[test]
     fn adaptive_smoothed_evaluator_matches_direct_box_sum() {
         let phase = QuadraticPhase::new(
             2,
@@ -106,4 +125,139 @@ mod tests {
         assert!((out.im - direct.1).abs() < 0.1, "im {} vs {}", out.im, direct.1);
         assert!(out.smoothing_error_bound >= 0.0);
     }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AxisPlanMode {
+    /// Coarse scale sigma = side.
+    Coarse,
+    /// Difference E_{sigma_j} - E_{sigma_{j-1}}, sigma_j = side / 2^j.
+    Fine(u32),
+}
+
+/// Section 7.1 telescoping plans for a J-level smoothing:
+/// `E_{h/2^J} = E_h + sum_{j=1}^J (E_{h/2^j} - E_{h/2^{j-1}})`.
+pub fn rectangle_plans(dim: usize, j_level: u32) -> Vec<Vec<AxisPlanMode>> {
+    let mut modes_axis: Vec<AxisPlanMode> = vec![AxisPlanMode::Coarse];
+    for j in 1..=j_level {
+        modes_axis.push(AxisPlanMode::Fine(j));
+    }
+    let mut out = vec![vec![]];
+    for _ in 0..dim {
+        let mut next = Vec::with_capacity(out.len() * modes_axis.len());
+        for pref in &out {
+            for m in &modes_axis {
+                let mut v = pref.clone();
+                v.push(*m);
+                next.push(v);
+            }
+        }
+        out = next;
+    }
+    out
+}
+
+fn plan_axis_weight(
+    mode: AxisPlanMode,
+    x: f64,
+    low: i64,
+    side: f64,
+    sigma_scale: f64,
+) -> f64 {
+    let a_end = low as f64 - 0.5;
+    let sigma0 = side * sigma_scale;
+    match mode {
+        AxisPlanMode::Coarse => {
+            // E_h at scale h (the bottom of the telescoping sum).
+            smoothed_indicator(x, a_end, side, side.max(1e-12))
+        }
+        AxisPlanMode::Fine(j) => {
+            let s_j = side / (2f64).powi(j as i32);
+            let s_prev = side / (2f64).powi((j - 1) as i32);
+            let _ = sigma0;
+            smoothed_indicator(x, a_end, side, s_j) - smoothed_indicator(x, a_end, side, s_prev)
+        }
+    }
+}
+
+/// Full telescoping rectangle-plan summation: expand the product of axis
+/// indicators into plans, sum each plan over its padded integer window, and
+/// accumulate.  The result equals the direct smoothed sum at
+/// `sigma = side / 2^J`.
+pub fn evaluate_with_rectangle_plans(
+    phase: &QuadraticPhase,
+    j_level: u32,
+) -> (f64, f64, usize) {
+    let plans = rectangle_plans(phase.dim, j_level);
+    let sigma_scale = 0.5_f64.powi(j_level as i32);
+    let mut total_re = 0.0f64;
+    let mut total_im = 0.0f64;
+    let mut retained_plans = 0usize;
+    for plan in &plans {
+        // Estimate the finest scale on each axis for the padded window.
+        let mut re = 0.0f64;
+        let mut im = 0.0f64;
+        let mut z = vec![0i64; phase.dim];
+        fn rec(
+            phase: &QuadraticPhase,
+            plan: &[AxisPlanMode],
+            axis: usize,
+            z: &mut [i64],
+            sigma_scale: f64,
+            weight: f64,
+            re: &mut f64,
+            im: &mut f64,
+            used: &mut bool,
+        ) {
+            if axis == phase.dim {
+                if weight.abs() < 1e-300 { return; }
+                *used = true;
+                let num = phase.reduced_phase_num(z) as f64;
+                let angle = 2.0 * std::f64::consts::PI * num / phase.modulus as f64;
+                *re += weight * angle.cos();
+                *im += weight * angle.sin();
+                return;
+            }
+            let ax = &phase.box_axes[axis];
+            let side = ax.len as f64;
+            let sigma = (side * sigma_scale).max(1e-6);
+            let pad = (10.0 * side.max(1.0)).ceil() as i64 + 1;
+            let start = ax.low - pad;
+            let end = ax.low + ax.len as i64 + pad;
+            for x in start..=end {
+                let w = plan_axis_weight(plan[axis], x as f64, ax.low, side, sigma_scale);
+                if w.abs() < 1e-300 { continue; }
+                z[axis] = x;
+                rec(
+                    phase,
+                    plan,
+                    axis + 1,
+                    z,
+                    sigma_scale,
+                    weight * w,
+                    re,
+                    im,
+                    used,
+                );
+            }
+        }
+        let mut used = false;
+        rec(
+            phase,
+            plan,
+            0,
+            &mut z,
+            sigma_scale,
+            1.0,
+            &mut re,
+            &mut im,
+            &mut used,
+        );
+        if used {
+            retained_plans += 1;
+        }
+        total_re += re;
+        total_im += im;
+    }
+    (total_re, total_im, retained_plans)
 }
