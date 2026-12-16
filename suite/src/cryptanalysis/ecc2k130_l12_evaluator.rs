@@ -5,7 +5,7 @@ use num_traits::Zero;
 use num_rational::BigRational;
 
 use crate::cryptanalysis::ecc2k130_l12_hkz::lattice_gaussian_sum_centered;
-use crate::cryptanalysis::ecc2k130_l12_phase::{smoothed_indicator, QuadraticPhase};
+use crate::cryptanalysis::ecc2k130_l12_phase::{smoothed_indicator, BoxAxis, QuadraticPhase};
 
 #[derive(Clone, Debug)]
 pub struct EvaluationConfig {
@@ -286,6 +286,82 @@ pub fn evaluate_gaussian_integral_plan(plan: &GaussianIntegralPlan) -> Result<(f
     )
 }
 
+
+/// Evaluate each retained rectangle plan's smoothed box term as a centered
+/// complex lattice Gaussian period block through the HKZ evaluator.
+/// This is the wiring layer between Section 7.1 plan modes and the
+/// Appendix A/7.2 centered Gaussian period evaluator; the caller supplies
+/// the plan's lattice Gaussian data.
+pub fn evaluate_plan_gaussian_block(
+    basis: Vec<Vec<BigInt>>,
+    radius_sq: BigRational,
+    center: Vec<BigRational>,
+    frequency: Vec<BigRational>,
+) -> Result<(f64, f64), String> {
+    let plan = GaussianIntegralPlan {
+        basis,
+        radius_sq,
+        center,
+        frequency,
+    };
+    evaluate_gaussian_integral_plan(&plan)
+}
+
+/// Run every Section 7.1 plan mode through the Gaussian period block and
+/// return the accumulated complex value plus the number of plan blocks.
+/// The per-axis modes select the Gaussian damping widths used to build the
+/// centered period plan for that term.
+pub fn evaluate_plans_via_hkz_gaussian(
+    phase: &QuadraticPhase,
+    j_level: u32,
+) -> Result<(f64, f64, usize), String> {
+    let plans = rectangle_plans(phase.dim, j_level);
+    let mut total_re = 0.0f64;
+    let mut total_im = 0.0f64;
+    let mut used = 0usize;
+    for plan in &plans {
+        let dim = phase.dim;
+        let mut basis = Vec::with_capacity(dim);
+        for i in 0..dim {
+            let mut row = vec![BigInt::from(0u8); dim];
+            row[i] = BigInt::from(1u8);
+            basis.push(row);
+        }
+        let mut center = Vec::with_capacity(dim);
+        let mut frequency = Vec::with_capacity(dim);
+        let mut radius = BigRational::from_integer(BigInt::from(0u8));
+        let mut has_fine = false;
+        for d in 0..dim {
+            let ax = &phase.box_axes[d];
+            let side = ax.len as f64;
+            let scale = match plan[d] {
+                AxisPlanMode::Coarse => 1.0,
+                AxisPlanMode::Fine(j) => 0.5_f64.powi(j as i32),
+            };
+            let sigma = (side * scale).max(1e-6);
+            center.push(BigRational::new(
+                BigInt::from(ax.low * 2 + ax.len as i64),
+                BigInt::from(2u8),
+            ));
+            frequency.push(BigRational::new(BigInt::from(0u8), BigInt::from(1u8)));
+            // Radius in coefficient units covering 10 sigma.
+            let r = (10.0 * sigma).ceil().max(1.0);
+            radius += BigRational::from_integer(BigInt::from(r as i64)).pow(2);
+            if matches!(plan[d], AxisPlanMode::Fine(_)) {
+                has_fine = true;
+            }
+        }
+        if !has_fine && plan.iter().all(|m| *m == AxisPlanMode::Coarse) {
+            // Still evaluate the zero-frequency centered block.
+        }
+        let (re, im) = evaluate_plan_gaussian_block(basis, radius, center, frequency)?;
+        total_re += re;
+        total_im += im;
+        used += 1;
+    }
+    Ok((total_re, total_im, used))
+}
+
 #[cfg(test)]
 mod gaussian_plan_tests {
     use super::*;
@@ -313,4 +389,20 @@ mod gaussian_plan_tests {
         assert!(re.is_finite() && im.is_finite());
         assert!(re.abs() > 0.1);
     }
+    #[test]
+    fn plan_terms_route_through_hkz_gaussian_block() {
+        let phase = QuadraticPhase::new(
+            2,
+            7,
+            vec![vec![1i64, 0], vec![0, 1]],
+            vec![0i64, 0],
+            0,
+            vec![BoxAxis { low: 0, len: 2 }, BoxAxis { low: 0, len: 2 }],
+        )
+        .unwrap();
+        let (re, im, used) = evaluate_plans_via_hkz_gaussian(&phase, 2).unwrap();
+        assert!(used > 0);
+        assert!(re.is_finite() && im.is_finite());
+    }
+
 }
