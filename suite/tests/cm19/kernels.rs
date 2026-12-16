@@ -6964,3 +6964,83 @@ fn cm19_exceptional_lines() {
         serde_json::json!({"roots":roots.into_iter().collect::<Vec<_>>(),"linear":linear,"lines":lines,"stable":stable})
     );
 }
+
+fn trace_pairing(v: TorsionVector, w: TorsionVector) -> i64 {
+    let mut z = 0;
+    for i in 0..10 {
+        for j in 0..10 {
+            z += (1 + i64::from(i == j)) * (v[2 * i] * w[2 * j + 1] - v[2 * i + 1] * w[2 * j]);
+        }
+    }
+    residue_l(z)
+}
+fn exceptional_blocks() -> Vec<(i64, Vec<TorsionVector>)> {
+    let (f, _) = frobenius_shift();
+    let mut blocks = Vec::new();
+    for ([a, b], multiplicity) in exceptional_roots() {
+        let c = conj([a, b]).map(residue_l);
+        if [a, b] > c {
+            continue;
+        }
+        let tr = residue_l(a + c[0]);
+        assert_eq!(residue_l(norm([a, b])), 7);
+        let m = std::array::from_fn(|i| {
+            std::array::from_fn(|j| {
+                let square: i64 = (0..20).map(|k| f[i][k] * f[k][j]).sum();
+                residue_l(square - tr * f[i][j] + 7 * i64::from(i == j))
+            })
+        });
+        let block = null_l(m);
+        assert_eq!(block.len(), multiplicity * if b == 0 { 1 } else { 2 });
+        blocks.push((tr, block));
+    }
+    blocks
+}
+#[test]
+fn cm19_exceptional_isotropy() {
+    let (f, s) = frobenius_shift();
+    let blocks = exceptional_blocks();
+    let basis: Vec<_> = blocks
+        .iter()
+        .flat_map(|(t, v)| v.iter().map(|&x| (*t, x)))
+        .collect();
+    let columns: TorsionMatrix = std::array::from_fn(|i| basis[i].1);
+    assert_eq!(basis.len(), 20);
+    assert!(null_l(columns).is_empty());
+    for &(t, x) in &basis {
+        for &(u, y) in &basis {
+            let b = trace_pairing(x, y);
+            if t != u {
+                assert_eq!(b, 0);
+            }
+            assert_eq!(
+                trace_pairing(apply_l(&f, x), apply_l(&f, y)),
+                residue_l(7 * b)
+            );
+            assert_eq!(trace_pairing(apply_l(&s, x), apply_l(&s, y)), b);
+        }
+    }
+    let mut bound = 0;
+    let mut summary = Vec::new();
+    for (tr, v) in blocks {
+        let linear = (0..EXCEPTIONAL).any(|x| residue_l(x * x - tr * x + 7) == 0);
+        let degree = if linear { 1 } else { 2 };
+        let cap = (v.len() / 2 / degree) * degree;
+        bound += cap;
+        let gram = std::array::from_fn(|i| {
+            std::array::from_fn(|j| {
+                if i < v.len() && j < v.len() {
+                    trace_pairing(v[i], v[j])
+                } else {
+                    i64::from(i == j)
+                }
+            })
+        });
+        assert!(null_l(gram).is_empty());
+        summary.push((tr, degree, v.len(), cap));
+    }
+    println!(
+        "{}",
+        serde_json::json!({"trace_degree_dimension_cap":summary,"bound":bound})
+    );
+}
