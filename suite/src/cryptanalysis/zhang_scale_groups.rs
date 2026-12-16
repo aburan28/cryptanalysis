@@ -330,11 +330,26 @@ impl Instance {
     /// The sharply restricted sum the smoothing approximates.
     #[must_use]
     pub fn sharp_sum(&self) -> C64 {
+        self.sharp_sum_ordered(false)
+    }
+
+    /// The round-off noise of these sums, measured rather than assumed: the
+    /// same sum accumulated in the opposite order. Double precision is the
+    /// floor P1 is tested against where it is above the preprint's own bound.
+    #[must_use]
+    pub fn summation_noise(&self) -> f64 {
+        self.sharp_sum_ordered(false).sub(self.sharp_sum_ordered(true)).abs()
+    }
+
+    /// The sharp sum accumulated forwards or backwards over the box.
+    #[must_use]
+    pub fn sharp_sum_ordered(&self, reverse: bool) -> C64 {
         let m = self.m();
         let mut z = vec![0i64; self.d];
         let mut acc = C64::ZERO;
         let total = m.pow(self.d as u32);
-        for idx in 0..total {
+        for step in 0..total {
+            let idx = if reverse { total - 1 - step } else { step };
             let mut r = idx;
             let mut keep = true;
             for i in 0..self.d {
@@ -619,6 +634,15 @@ pub fn simplex_group_count(d: usize, j: usize, a: usize) -> usize {
     ways.iter().take(a + 1).sum()
 }
 
+/// The P1 criterion: the preprint's own bound, or the measured round-off noise
+/// where that is larger. At `A_0 = 4` the preprint's bound is `1e-22` times the
+/// mass, below what double precision can show, so the comparison wouldmeasure only
+/// arithmetic; `A_0 = 3` puts it at `1e-12` times the mass, above the floor.
+#[must_use]
+pub fn p1_tolerance(d: usize, a0: f64, absolute_mass: f64, noise: f64) -> f64 {
+    smoothing_error_bound(d, a0, absolute_mass).max(8.0 * noise)
+}
+
 /// The P1 bound: the preprint's own smoothing error at half-integer endpoints.
 #[must_use]
 pub fn smoothing_error_bound(d: usize, a0: f64, absolute_mass: f64) -> f64 {
@@ -631,6 +655,9 @@ pub fn smoothing_error_bound(d: usize, a0: f64, absolute_mass: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The study's `A_0`; see amendment A2 of the protocol.
+    const A0_TEST: f64 = 3.0;
 
     fn simpson(f: impl Fn(f64) -> f64, a: f64, b: f64, n: usize) -> f64 {
         let h = (b - a) / (n as f64);
@@ -656,7 +683,7 @@ mod tests {
     fn the_telescope_sums_to_the_finest_smoothed_indicator() {
         let iv = Interval { a: -3.0, len: 8.0 };
         let n = 24;
-        let tab = TermTable::build(&iv, 4.0, n, Decomposition::Telescope);
+        let tab = TermTable::build(&iv, A0_TEST, n, Decomposition::Telescope);
         let sigma_j = iv.len / f64::from(1u32 << tab.j as u32);
         for slot in 0..(2 * n + 1) as usize {
             let u = (slot as i64 - n) as f64;
@@ -673,10 +700,12 @@ mod tests {
     fn term_count_is_the_one_plus_two_j_of_9_3() {
         for &len in &[1.0, 2.0, 4.0, 8.0, 16.0] {
             let iv = Interval { a: 0.0, len };
-            let j = iv.j_scales(4.0);
-            let tab = TermTable::build(&iv, 4.0, 8, Decomposition::Telescope);
+            let j = iv.j_scales(A0_TEST);
+            let tab = TermTable::build(&iv, A0_TEST, 8, Decomposition::Telescope);
             assert_eq!(tab.len(), 1 + 2 * j);
-            assert_eq!(j, (2.0f64 * 4.0 * len).log2().ceil() as usize);
+            assert_eq!(j, (2.0f64 * A0_TEST * len).log2().ceil() as usize);
+            // A_0 = 3 and A_0 = 4 give the same J on this study's grid.
+            assert_eq!(j, Interval { a: 0.0, len }.j_scales(4.0));
         }
         // (9.3) is the product over the d coordinates.
         assert_eq!(simplex_group_count(2, 3, 6), 49);
@@ -719,10 +748,10 @@ mod tests {
         let tables: Vec<TermTable> = inst
             .intervals
             .iter()
-            .map(|iv| TermTable::build(iv, 4.0, inst.n, Decomposition::Telescope))
+            .map(|iv| TermTable::build(iv, A0_TEST, inst.n, Decomposition::Telescope))
             .collect();
         let gs = group_sums(&inst, &tables);
-        let direct = smoothed_sum(&inst, 4.0);
+        let direct = smoothed_sum(&inst, A0_TEST);
         assert!(
             gs.total().sub(direct).abs() <= 1e-10 * direct.abs().max(1e-12),
             "group total {:?} vs direct {:?}",
@@ -730,10 +759,10 @@ mod tests {
             direct
         );
         let sharp = inst.sharp_sum();
-        let bound = smoothing_error_bound(inst.d, 4.0, inst.absolute_mass());
+        let tol = p1_tolerance(inst.d, A0_TEST, inst.absolute_mass(), inst.summation_noise());
         assert!(
-            direct.sub(sharp).abs() <= bound,
-            "P1: |smooth - sharp| = {} exceeds {bound}",
+            direct.sub(sharp).abs() <= tol,
+            "P1: |smooth - sharp| = {} exceeds {tol}",
             direct.sub(sharp).abs()
         );
     }
@@ -742,7 +771,7 @@ mod tests {
     fn the_equal_mass_control_does_not_concentrate_but_the_telescope_does() {
         let inst = Instance::sampled(2, 28, 7.0, 4.0, (11, 12, 13), 1);
         let build = |how| -> Vec<TermTable> {
-            inst.intervals.iter().map(|iv| TermTable::build(iv, 4.0, inst.n, how)).collect()
+            inst.intervals.iter().map(|iv| TermTable::build(iv, A0_TEST, inst.n, how)).collect()
         };
         let tele = analyse(&group_sums(&inst, &build(Decomposition::Telescope)), 2f64.powi(-10));
         let ctrl = analyse(&group_sums(&inst, &build(Decomposition::EqualMass)), 2f64.powi(-10));

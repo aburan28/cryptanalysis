@@ -11,14 +11,16 @@
 //! ```
 
 use cryptanalysis_suite::cryptanalysis::zhang_scale_groups::{
-    analyse, group_sums, least_squares, smoothed_sum, smoothing_error_bound, Concentration,
-    Decomposition, Instance, TermTable,
+    analyse, group_sums, least_squares, p1_tolerance, smoothed_sum, smoothing_error_bound,
+    Concentration, Decomposition, Instance, TermTable,
 };
 
 const SEED_QUAD: u64 = 7_719_216_443_002_511_171;
 const SEED_LIN: u64 = 2_863_311_530_482_048_843;
 const SEED_IV: u64 = 1_181_783_497_276_652_981;
-const A0: f64 = 4.0;
+/// Protocol amendment A2: the preprint's bound at A_0 = 4 is below the f64
+/// floor; A_0 = 3 puts it above, and gives the same J on this grid.
+const A0: f64 = 3.0;
 const LENGTHS: [f64; 5] = [1.0, 2.0, 4.0, 8.0, 16.0];
 const INSTANCES: u64 = 3;
 const EPS: [i32; 2] = [-10, -20];
@@ -46,7 +48,7 @@ fn box_for(d: usize) -> (i64, f64) {
 fn main() {
     let jsonl = std::env::args().any(|a| a == "--jsonl");
     let mut cells: Vec<Cell> = Vec::new();
-    let mut p1: Vec<(usize, f64, u64, f64, f64, f64)> = Vec::new();
+    let mut p1: Vec<(usize, f64, u64, f64, f64, f64, f64)> = Vec::new();
     let mut shell_demo: Vec<(usize, usize, f64, f64)> = Vec::new();
 
     for &d in &[1usize, 2, 3] {
@@ -59,7 +61,9 @@ fn main() {
                 let sharp = inst.sharp_sum();
                 let mass = inst.absolute_mass();
                 let bound = smoothing_error_bound(d, A0, mass);
-                p1.push((d, len, instance, smooth.sub(sharp).abs(), bound, smooth.abs()));
+                let noise = inst.summation_noise();
+                let tol = p1_tolerance(d, A0, mass, noise);
+                p1.push((d, len, instance, smooth.sub(sharp).abs(), bound, tol, noise));
 
                 for control in [false, true] {
                     let how =
@@ -99,10 +103,12 @@ fn main() {
     }
 
     if jsonl {
-        for (d, len, instance, err, bound, abs) in &p1 {
+        for (d, len, instance, err, bound, tol, noise) in &p1 {
             println!(
                 "{{\"record\":\"p1\",\"d\":{d},\"L\":{len},\"instance\":{instance},\
-\"smooth_minus_sharp\":{err:.6e},\"bound\":{bound:.6e},\"abs_smooth\":{abs:.6e}}}"
+\"smooth_minus_sharp\":{err:.6e},\"paper_bound\":{bound:.6e},\"tolerance\":{tol:.6e},\
+\"summation_noise\":{noise:.6e},\"pass\":{}}}",
+                err <= tol
             );
         }
         for c in &cells {
@@ -138,12 +144,17 @@ fn main() {
     println!("# ZS-2: scale-group concentration in Zhang's (9.3)");
     println!("# protocol ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs2-scale-groups/PROTOCOL.md");
 
-    println!("\n# P1 - the smoothed sum against the sharp one (bound = the paper's own)");
-    println!("{:>3} {:>5} {:>4} {:>14} {:>14} {:>8}", "d", "L", "inst", "|smooth-sharp|", "bound", "pass");
-    for (d, len, instance, err, bound, _) in &p1 {
+    println!("\n# P1 - the smoothed sum against the sharp one");
+    println!("# tolerance = max(the preprint's own bound at A_0 = 3, 8x the measured round-off)");
+    println!(
+        "{:>3} {:>5} {:>4} {:>14} {:>13} {:>13} {:>13} {:>5}",
+        "d", "L", "inst", "|smooth-sharp|", "paper bound", "round-off", "tolerance", "pass"
+    );
+    for (d, len, instance, err, bound, tol, noise) in &p1 {
         println!(
-            "{d:>3} {len:>5.0} {instance:>4} {err:>14.3e} {bound:>14.3e} {:>8}",
-            if err <= bound { "yes" } else { "NO" }
+            "{d:>3} {len:>5.0} {instance:>4} {err:>14.3e} {bound:>13.3e} {noise:>13.3e} \
+{tol:>13.3e} {:>5}",
+            if err <= tol { "yes" } else { "NO" }
         );
     }
 

@@ -139,3 +139,28 @@ longer sums to `E_{sigma_J}`; it is a test of the measurement, not of the
 preprint, and its `needed k` is measured against its own total.
 
 Written before the first run. Nothing else in the protocol changes.
+
+### A2, 2026-12-16, after the instrument's first self-test, before any result: `A_0` and the P1 tolerance
+
+The first test run of the instrument failed P1, and the cause is arithmetic,
+not the hypothesis: with `A_0 = 4` the preprint's own smoothing bound is
+`2 d e^{-pi A_0^2} sum_z |W|` = about `1e-22` times the mass, which is below
+what double precision can represent in a sum of thousands of terms. The
+observed `|S_smooth - S_sharp| = 2.2e-16` was the f64 round-off floor, and P1 as
+written could never pass, whatever the smoothing did.
+
+Changes, both to the instrument:
+
+1. **`A_0 = 3`.** The preprint's bound is then `2 d e^{-9 pi} sum_z |W|`, about
+   `1e-12` times the mass, comfortably above the floor. On this study's grid
+   `J = ceil(log2(2 A_0 L))` is **unchanged** for every `L in {1,2,4,8,16}`
+   (`J = 3,4,5,6,7` either way), so no cell, no group count and no prediction
+   moves; a unit test asserts that equality.
+2. **The P1 tolerance is `max(the preprint's bound, 8 x the measured
+   round-off)`,** where the round-off is measured, not assumed: the same sharp
+   sum accumulated forwards and backwards over the box, and the difference
+   taken. The run reports all four numbers per cell.
+
+P2, P3, P4, the control and the instance family are untouched, and no result
+had been produced when this was written. The failed first P1 and its cause are
+reported in `REPORT.md`.
