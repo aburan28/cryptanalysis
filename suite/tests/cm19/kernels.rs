@@ -7415,3 +7415,84 @@ fn cm19_degree_parity() {
         serde_json::json!({"squares":squares,"ell_mod_19":s,"order_19":fh_order(19),"checked":checked,"inertia":[inertia_11.len(),inertia_19.len()]})
     );
 }
+
+fn induced_form(m: &TorsionMatrix, x: TorsionVector, y: TorsionVector) -> i64 {
+    let q = m.map(|row| {
+        let value: i64 = row.into_iter().zip(x).map(|(a, b)| a * b).sum();
+        assert_eq!(value % EXCEPTIONAL, 0);
+        residue_l(value / EXCEPTIONAL)
+    });
+    trace_pairing(q, y.map(residue_l))
+}
+#[test]
+fn cm19_explicit_plane() {
+    let (f, s) = frobenius_shift();
+    let raw = geometric_operator(REAL_WITNESS);
+    let m = raw.map(|r| r.map(residue_l));
+    let components = exceptional_components(&m);
+    let x = components[0].1[0];
+    let y = components[1].1[0];
+    let fx = apply_l(&f, x);
+    let fy = apply_l(&f, y);
+    let pair = |a, b| induced_form(&raw, a, b);
+    let basis = [x, fx, y, fy];
+    for p in basis {
+        assert_eq!(pair(p, p), 0);
+        for q in basis {
+            let v = pair(p, q);
+            assert_eq!(residue_l(v + pair(q, p)), 0);
+            assert_eq!(pair(apply_l(&f, p), apply_l(&f, q)), residue_l(7 * v));
+            assert_eq!(pair(apply_l(&s, p), apply_l(&s, q)), v);
+            for i in 0..20 {
+                let mut z = p;
+                z[i] += EXCEPTIONAL;
+                assert_eq!(pair(z, q), v);
+                assert_eq!(pair(q, z), residue_l(-v));
+            }
+        }
+    }
+    for p in [x, fx] {
+        for q in [y, fy] {
+            assert_eq!(pair(p, q), 0);
+        }
+    }
+    let (c, d) = (pair(x, fx), pair(y, fy));
+    assert_ne!(c, 0);
+    let target = residue_l(-c * inverse_l(d));
+    let mut squares = vec![Vec::new(); EXCEPTIONAL as usize];
+    for a in 0..EXCEPTIONAL {
+        squares[residue_l(a * a) as usize].push(a);
+    }
+    let mut count = 0;
+    let mut first = None;
+    for b in 0..EXCEPTIONAL {
+        let disc = residue_l(4 * target + (10230i64.pow(2) - 28) * b * b);
+        for &r in &squares[disc as usize] {
+            let a = residue_l((r - 10230 * b) * inverse_l(2));
+            assert_eq!(residue_l(a * a + 10230 * a * b + 7 * b * b), target);
+            let v = std::array::from_fn(|i| residue_l(x[i] + a * y[i] + b * fy[i]));
+            let w = apply_l(&f, v);
+            assert_eq!(apply_l(&m, v), [0; 20]);
+            assert_eq!(apply_l(&m, w), [0; 20]);
+            assert_eq!(
+                apply_l(&f, w),
+                std::array::from_fn(|i| residue_l(10230 * w[i] - 7 * v[i]))
+            );
+            assert!(v
+                .iter()
+                .enumerate()
+                .any(|(i, &z)| (0..i).any(|j| residue_l(z * w[j] - v[j] * w[i]) != 0)));
+            assert_eq!(pair(v, w), 0);
+            let sv = apply_l(&s, v);
+            let obstruction = [pair(sv, v), pair(sv, w)];
+            assert_ne!(obstruction, [0, 0]);
+            first.get_or_insert((a, b, v, w, obstruction));
+            count += 1;
+        }
+    }
+    assert_eq!(count, EXCEPTIONAL + 1);
+    println!(
+        "{}",
+        serde_json::json!({"coefficients":[c,d],"target":target,"count":count,"first":first})
+    );
+}
