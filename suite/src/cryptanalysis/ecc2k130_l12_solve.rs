@@ -30,6 +30,9 @@ pub struct AnchorSeries<'a> {
     pub u: F2Series<'a>,
     pub g: F2Series<'a>,
     pub t: F2Series<'a>,
+    pub a: F2Series<'a>,
+    pub r0: F2Series<'a>,
+    pub s: F2Series<'a>,
     pub e: [F2Series<'a>; 3],
 }
 
@@ -64,24 +67,31 @@ fn pow_u64(ctx: F2Ctx<'_>, base: &F2mElement, exp: u64) -> F2mElement {
     acc
 }
 
-fn build_e_series<'a>(
+fn build_anchor_linear_series<'a>(
     ctx: F2Ctx<'a>,
     initial: &AnchorRow,
     target: &AnchorTarget,
     len: usize,
-) -> [F2Series<'a>; 3] {
+) -> (F2Series<'a>, F2Series<'a>, F2Series<'a>) {
     let a = scalar_linear_series(ctx, &initial.a0, &target.a, len);
     let r0 = scalar_linear_series(ctx, &initial.r0, &target.r0, len);
     let s = scalar_linear_series(ctx, &initial.s0, &target.s, len);
-    let _one = F2Series::one(ctx, len);
+    (a, r0, s)
+}
 
+fn build_e_series<'a>(
+    _ctx: F2Ctx<'a>,
+    a: &F2Series<'a>,
+    r0: &F2Series<'a>,
+    s: &F2Series<'a>,
+) -> [F2Series<'a>; 3] {
     let e2 = a.clone();
-    let a2 = a.mul(&a);
+    let a2 = a.mul(a);
     let e3 = s.mul(&a2);
     let a4 = a2.mul(&a2);
-    let rs = r0.mul(&s);
+    let rs = r0.mul(s);
     // r0*s - a = r0*s + a in characteristic two.
-    let inside = rs.add(&a);
+    let inside = rs.add(a);
     let e4 = a4.mul(&inside);
     [e2, e3, e4]
 }
@@ -238,7 +248,9 @@ pub fn solve_anchor_series<'a>(
         return Err("series length must be positive".into());
     }
     let initial = initial_anchor_row(ctx, &mark.zeta)?;
-    let e = build_e_series(ctx, &initial, target, len);
+    let (a_series, r0_series, s_series) =
+        build_anchor_linear_series(ctx, &initial, target, len);
+    let e = build_e_series(ctx, &a_series, &r0_series, &s_series);
     let jac = constant_jacobian(ctx, &mark.zeta, &initial);
 
     let mut u = F2Series::constant(ctx, len, &mark.zeta);
@@ -268,8 +280,153 @@ pub fn solve_anchor_series<'a>(
         u,
         g,
         t,
+        a: a_series,
+        r0: r0_series,
+        s: s_series,
         e,
     })
+}
+
+
+fn build_xi_series<'a>(
+    ctx: F2Ctx<'a>,
+    mark: &Mark,
+    branch_bit: bool,
+    anchor_zeta: &F2mElement,
+    target_x: &F2mElement,
+    len: usize,
+) -> Result<F2Series<'a>, String> {
+    let w = branch_parameter(ctx, mark, branch_bit);
+    let chi_w = chi_mark(ctx, &w).ok_or_else(|| "chi(w_j) undefined".to_string())?;
+    let chi_anchor = chi_mark(ctx, anchor_zeta)
+        .ok_or_else(|| "chi(anchor zeta) undefined".to_string())?;
+    let xi0 = ctx.add(&chi_w, &chi_anchor);
+    let mut xi = F2Series::zero(ctx, len);
+    xi.coeff[0] = xi0.clone();
+    if len > 1 {
+        xi.coeff[1] = ctx.add(target_x, &xi0);
+    }
+    Ok(xi)
+}
+
+/// Solve one branch's ordinate series `Y_j(T)` from
+///
+/// ```text
+///   Y_j^2 + L_j Y_j = R_j,
+///   L_j = r0(T) xi_j(T) + a(T),
+///   R_j = xi_j(T)^3 + s(T) xi_j(T)^2,
+/// ```
+///
+/// with the initial value read from the marked net entry
+/// `W(e_j+2e_o)` in Section 5.2.
+pub fn solve_branch_y_series<'a>(
+    ctx: F2Ctx<'a>,
+    mark: &Mark,
+    branch_bit: bool,
+    anchor_mark_zeta: &F2mElement,
+    anchor_series: &AnchorSeries<'a>,
+    target_x: &F2mElement,
+    len: usize,
+) -> Result<F2Series<'a>, String> {
+    if len == 0 {
+        return Err("series length must be positive".into());
+    }
+    let w = branch_parameter(ctx, mark, branch_bit);
+    let xi = build_xi_series(ctx, mark, branch_bit, anchor_mark_zeta, target_x, len)?;
+    let u_j = solve_branch_u_series(
+        ctx,
+        mark,
+        branch_bit,
+        anchor_mark_zeta,
+        &anchor_series.u,
+        &anchor_series.g,
+        &anchor_series.t,
+        target_x,
+        len,
+    )?;
+    let _ = u_j;
+
+    let l_series = anchor_series.r0.mul(&xi).add(&anchor_series.a);
+    let xi2 = xi.mul(&xi);
+    let xi3 = xi2.mul(&xi);
+    let r_series = xi3.add(&anchor_series.s.mul(&xi2));
+
+    // Initial ordinate from the Section 5.2 marked net entry:
+    // y0 = zeta (1+w)(1+w zeta^2) xi(0)^2 /
+    //      [a(0) (1+zeta)^2 (1+w zeta)^2]   in characteristic two.
+    let one = ctx.one();
+    let zeta = anchor_mark_zeta;
+    let xi0 = xi.coeff[0].clone();
+    let xi0_sq = ctx.square(&xi0);
+    let one_plus_w = ctx.add(&one, &w);
+    let zeta2 = ctx.square(zeta);
+    let one_plus_wz2 = ctx.add(&one, &ctx.mul(&w, &zeta2));
+    let num = ctx.mul(
+        &ctx.mul(zeta, &one_plus_w),
+        &ctx.mul(&one_plus_wz2, &xi0_sq),
+    );
+    let one_plus_z = ctx.add(&one, zeta);
+    let one_plus_wz = ctx.add(&one, &ctx.mul(&w, zeta));
+    let denom = ctx.mul(
+        &ctx.mul(&anchor_series.a.coeff[0], &ctx.square(&one_plus_z)),
+        &ctx.square(&one_plus_wz),
+    );
+    if denom.is_zero() {
+        return Err("zero ordinate initial denominator".into());
+    }
+    let y0 = ctx.mul(&num, &ctx.inv(&denom));
+
+    // Verify the initial root; if it is the other root, leave a diagnostic.
+    let l0 = l_series.coeff[0].clone();
+    let r0_check = ctx.add(
+        &ctx.add(&ctx.square(&y0), &ctx.mul(&l0, &y0)),
+        &r_series.coeff[0],
+    );
+    if !r0_check.is_zero() {
+        // Some target triples need the conjugate initial root y0 + L0.
+        let y0_alt = ctx.add(&y0, &l0);
+        let check_alt = ctx.add(
+            &ctx.add(&ctx.square(&y0_alt), &ctx.mul(&l0, &y0_alt)),
+            &r_series.coeff[0],
+        );
+        if check_alt.is_zero() {
+            return solve_y_with_initial(ctx, &l_series, &r_series, &y0_alt, len);
+        }
+        return Err("initial marked ordinate does not satisfy Y^2+L Y=R".into());
+    }
+    solve_y_with_initial(ctx, &l_series, &r_series, &y0, len)
+}
+
+fn solve_y_with_initial<'a>(
+    ctx: F2Ctx<'a>,
+    l_series: &F2Series<'a>,
+    r_series: &F2Series<'a>,
+    y0: &F2mElement,
+    len: usize,
+) -> Result<F2Series<'a>, String> {
+    let l0 = l_series.coeff[0].clone();
+    if l0.is_zero() {
+        return Err("L_j(0)=0; coefficientwise ordinate solve is singular".into());
+    }
+    let l0_inv = ctx.inv(&l0);
+    let mut y = F2Series::zero(ctx, len);
+    y.coeff[0] = y0.clone();
+    for order in 1..len {
+        // (Y^2)_order is y_{order/2}^2 when order is even.
+        let mut rhs = r_series.coeff[order].clone();
+        if order % 2 == 0 {
+            let half = order / 2;
+            let sq = ctx.square(&y.coeff[half]);
+            rhs = ctx.add(&rhs, &sq);
+        }
+        // Add sum_{i=1}^{order} L_i y_{order-i}.
+        for i in 1..=order {
+            let term = ctx.mul(&l_series.coeff[i], &y.coeff[order - i]);
+            rhs = ctx.add(&rhs, &term);
+        }
+        y.coeff[order] = ctx.mul(&rhs, &l0_inv);
+    }
+    Ok(y)
 }
 
 #[cfg(test)]
@@ -322,6 +479,43 @@ mod tests {
         let check = chi_uj.add(&chi_uo).add(&gamma_inv_sq.mul(&xi));
         for order in 0..len {
             assert!(check.coeff[order].is_zero(), "branch U_j order {order}");
+        }
+    }
+
+
+    #[test]
+    fn solves_branch_y_series_over_f256() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let marks = choose_marks(ctx, 3).unwrap();
+        let zeta = marks[0].zeta.clone();
+        let target = AnchorTarget {
+            a: ctx.add(&zeta, &ctx.one()),
+            r0: ctx.square(&zeta),
+            s: ctx.add(&ctx.square(&zeta), &ctx.one()),
+        };
+        let len = 4;
+        let anchor = solve_anchor_series(ctx, &marks[0], &target, len).unwrap();
+        let x_target = ctx.add(&ctx.square(&zeta), &ctx.one());
+        let branch_bit = false;
+        let y = solve_branch_y_series(
+            ctx,
+            &marks[1],
+            branch_bit,
+            &zeta,
+            &anchor,
+            &x_target,
+            len,
+        )
+        .unwrap();
+        let xi = build_xi_series(ctx, &marks[1], branch_bit, &zeta, &x_target, len).unwrap();
+        let l = anchor.r0.mul(&xi).add(&anchor.a);
+        let xi2 = xi.mul(&xi);
+        let r = xi2.mul(&xi).add(&anchor.s.mul(&xi2));
+        let y2 = y.mul(&y);
+        let check = y2.add(&l.mul(&y)).add(&r);
+        for order in 0..len {
+            assert!(check.coeff[order].is_zero(), "ordinate equation order {order}");
         }
     }
 
