@@ -9227,3 +9227,50 @@ fn cm19_unit_signatures() {
         serde_json::json!({"signatures":signatures,"image":images.len(),"positive":positive,"height":height})
     );
 }
+
+#[test]
+fn cm19_graph_gluing() {
+    let ell = EXCEPTIONAL;
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let mut shift = [[0, 0]; 11];
+    shift[1] = [1, 0];
+    let rho = graph_ratio(shift, &parts);
+    let orbit = orbit_power(rho, ell - 1);
+    let key = |w: Order| orbit_power(w, (ell - 1) * 11);
+    let mut classes = std::collections::BTreeMap::new();
+    let mut ratios = std::collections::BTreeSet::new();
+    for v in (0..ell).map(|i| [1, i]).chain([[0, 1]]) {
+        let t = orbit_power(v, ell - 1);
+        assert!(ratios.insert(t));
+        assert_eq!(extension_norm(t), 1);
+        let sign = trace_power(extension_norm(v), (ell - 1) / 2, ell);
+        assert_eq!(orbit_power(t, (ell + 1) / 2), [sign, 0]);
+        let id = key(v);
+        assert_eq!(orbit_power(t, 11), id);
+        assert_eq!(key(extension_product(v, rho)), id);
+        let entry = classes.entry(id).or_insert((sign, 0));
+        assert_eq!(entry.0, sign);
+        entry.1 += 1;
+    }
+    assert_eq!(ratios, graph_parameters(1));
+    assert_eq!(classes.len(), 1744);
+    assert!(classes.values().all(|&(_, n)| n == 11));
+    assert_ne!(orbit, [1, 0]);
+    assert_eq!(orbit_power(orbit, 11), [1, 0]);
+    for &target in &FAMILY_NORMS[..5] {
+        let sign = trace_power(target, (ell - 1) / 2, ell);
+        let mut eligible = std::collections::BTreeMap::new();
+        for w in graph_parameters(target) {
+            let id = key(w);
+            assert_eq!(classes[&id].0, sign);
+            *eligible.entry(id).or_insert(0) += 1;
+        }
+        assert_eq!(eligible.len(), 872);
+        assert!(eligible.values().all(|&n| n == 22));
+        assert_eq!(classes.values().filter(|&&(s, _)| s == sign).count(), 872);
+        println!(
+            "{}",
+            serde_json::json!({"target":target,"square_class":sign,"underlying":classes.len(),"represented":eligible.len(),"gluing_index":ell.pow(2)})
+        );
+    }
+}
