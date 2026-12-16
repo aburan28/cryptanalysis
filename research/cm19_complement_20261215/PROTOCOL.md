@@ -805,3 +805,11 @@ Build the degree-110 compositum as the degree-eleven field of FQ extended by an 
 ## GJ. Recover mixed tuples with operation counts
 
 Run GE and GG on the GI tuples by sequential Frobenius and affine addition. Compare a primary-only retraction and include a malformed representative designed to expose insufficient validation. Charge setup separately. Test field-level computation against known rational lifts. Do not extrapolate to a geometric representative carrying a nonzero exceptional component. Same limits as AC. [pcc:unverified]
+
+## GK. Direct tower automorphisms
+
+Evaluate GJ by direct action of T on the cyclotomic basis instead of successive seventh powers, preserving the signed terms and evaluation order. Verify agreement against the original sequential values and compare all cost counters. Determine whether the GE versus GG ordering reverses. Record the role of the particular field representation. Same limits as AC. [pcc:unverified]
+
+## GL. Exact lift admission on the compositum
+
+Test the condition FQ−Q in the required primary subgroup for a trace-zero input on the degree-110 tower. Prove why no exceptional component can occur. Compare admission before recovery against recovery followed by checking the discarded component and rationality. Use the five GI fixtures at each claimed level plus off-eigenline and nonzero-trace controls. Include trace, setup, rejection and output costs. Check actual points and compare every verdict with independent labels. Same limits as AC. [pcc:unverified]
