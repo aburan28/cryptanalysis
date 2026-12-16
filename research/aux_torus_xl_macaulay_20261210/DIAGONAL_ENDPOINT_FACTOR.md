@@ -13,13 +13,6 @@ S3(u,u,x) = -4*( u*(u^2+a) + b )*x + (u^2-a)^2 - 8*b*u.
 At the two simple Chebyshev endpoints this becomes
 
 ```text
-S3( 1, 1,x) = -4*(a+b+1)*x + (a+3)^2   when a+b+1=0,
-S3(-1,-1,x) =  4*(a-b+1)*x + (a+3)^2   when a-b+1=0.
-```
-
-More explicitly,
-
-```text
 S3( 1, 1,x) = -4*(a+b+1)*x + (a-1)^2 - 8*b,
 S3(-1,-1,x) =  4*(a-b+1)*x + (a-1)^2 + 8*b,
 ```
@@ -30,19 +23,27 @@ constant is `(a+3)^2 ≠ 0`; the endpoint is still a unit, but its local inverse
 no longer grows linearly with `x`. This is a plausible source of the observed
 leading-`xR` cancellation.
 
-This matches the 2026-12-15 `N=8` rational reconstructions: both degree-drop
-examples `(a,b)=(2,3)` and `(a,b)=(10,11)` satisfy `a-b+1=0`. The candidate
-explicit leading-factor set is therefore
+Dense `N=8` rational-reconstruction sampling over `F_1000003` confirmed the
+picture. Generic off-line controls had `x`-degree 55. Every sampled nonsingular
+point on `b=a+1` or `b=-a-1` dropped to degree 51:
 
 ```text
-(a-b+1)*(a+b+1) = 0,
+b=a+1:   a=0,1,2,3,10,100      -> degree 51
+b=-a-1:  a=0,1,2,3,10,100      -> degree 51
+controls: (2,4),(10,12),(3,3),(7,9),(123,456),(0,100) -> degree 55
 ```
 
-with possible additional lower-order factors from interior diagonal roots and
-from `b=0`. For P-256, `a=-3`; the intersecting points `b=±2` on these lines
-are singular (`4a^3+27b^2=0`), so the endpoint-line mechanism does not give a
-nonsingular P-256 exceptional curve by itself.
+The line `b=0` also drops, but to a different pattern:
 
-Next check: sample `N=8` reconstructions densely on `b=a+1`, `b=-a-1`, and
-`b=0`, and test whether every nonsingular point on the first two lines drops
-below the generic `x`-degree 55 while off-line controls do not.
+```text
+(a,b)=(1,0) -> degree 50
+(a,b)=(2,0),(5,0),(10,0),(100,0) -> degree 52
+```
+
+Thus `(a-b+1)(a+b+1)` explains the uniform four-degree drop from 55 to 51,
+while `b=0` is an independent lower-order exceptional factor. For P-256,
+`a=-3`; the endpoint-line intersections `b=±2` are singular
+(`4a^3+27b^2=0`), so the endpoint-line mechanism does not give a nonsingular
+P-256 exceptional curve by itself. The `b=0` factor is not applicable to
+P-256 either (`b != 0`), but it must be included in a complete explicit
+curve-exceptional set.
