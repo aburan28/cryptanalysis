@@ -6256,3 +6256,24 @@ fn cm19_reverse_winners() {
     assert_eq!(pairs.iter().map(|v| v.0.max(v.1)).min(), Some(74_192_979));
     println!("{}", serde_json::json!({"pairs":pairs}));
 }
+
+#[test]
+fn cm19_exact_round_cost() {
+    let scalar = |m| {
+        full_action(m).map(|v| {
+            [
+                if v > CYCLIC_SIZE / 2 {
+                    v - CYCLIC_SIZE
+                } else {
+                    v
+                },
+                0,
+            ]
+        })
+    };
+    let cases: Vec<_> = reverse_winners()
+        .into_iter()
+        .map(|(_, _, a, b)| [[a, b], [scalar(a), scalar(b)]])
+        .collect();
+    super::eleven::exact_return_cost(&cases);
+}

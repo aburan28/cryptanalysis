@@ -4423,3 +4423,28 @@ pub(super) fn proper_path_cost(paths: &[Vec<RingMatrix>; 3], products: [RingMatr
         }
     });
 }
+
+pub(super) fn exact_return_cost(cases: &[[[RingMatrix; 2]; 2]]) {
+    let reference = std::cell::RefCell::new(std::collections::BTreeMap::new());
+    run_trace_panel(2 * cases.len() + 1, |f, input, arm| {
+        let [x, y] = input;
+        let (mid, end) = if arm == 0 {
+            let sum = f.add(x, y);
+            ([y, sum], [f.add(sum, negate_point(y)), y])
+        } else {
+            let i = (arm - 1) / 2;
+            let mode = (arm - 1) % 2;
+            let [a, b] = cases[i][mode];
+            let mid = ring_action(f, input, a);
+            if mode == 0 {
+                assert!(reference.borrow_mut().insert((i, input), mid).is_none());
+            } else {
+                assert_eq!(reference.borrow_mut().remove(&(i, input)), Some(mid));
+            }
+            (mid, ring_action(f, mid, b))
+        };
+        assert_eq!(end, input);
+        mid.map(|p| trace_multiple(f, p, 1))
+    });
+    assert!(reference.into_inner().is_empty());
+}
