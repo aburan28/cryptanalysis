@@ -3,6 +3,7 @@
 //! `Centered`, and modular arithmetic in `Z[i]/(2^k)`.
 
 use num_bigint::{BigInt, BigUint, Sign};
+use num_rational::BigRational;
 use num_traits::{One, Signed, Zero};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -132,6 +133,52 @@ pub fn recover_centered_from_path_total(
     centered_lift(k, &scaled).ok_or_else(|| "residue has no strict centered lift".into())
 }
 
+
+/// Gaussian rational `a+bi` with exact `BigRational` coordinates.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GaussianQ {
+    pub re: BigRational,
+    pub im: BigRational,
+}
+
+fn v2_big(n: BigInt) -> u64 {
+    if n.is_zero() { return 0; }
+    let mut x = n.magnitude().clone();
+    let mut c = 0u64;
+    while !x.is_zero() && !x.bit(0) {
+        x >>= 1u32;
+        c += 1;
+    }
+    c
+}
+
+impl GaussianQ {
+    pub fn new(re: BigRational, im: BigRational) -> Self { Self { re, im } }
+    pub fn zero() -> Self { Self { re: BigRational::zero(), im: BigRational::zero() } }
+
+    /// Minimal `h` such that `2^h * z` has odd denominator in both
+    /// coordinates (the Lean `Moment.height` for Gaussian rationals).
+    pub fn height(&self) -> u64 {
+        let dr = v2_big(self.re.denom().clone());
+        let di = v2_big(self.im.denom().clone());
+        dr.max(di)
+    }
+
+    /// Whether after scaling by `2^h` both coordinates have odd denominator.
+    pub fn has_odd_den_after_scale(&self, h: u64) -> bool {
+        let scale = BigRational::from_integer(BigInt::one() << h);
+        let r = &self.re * &scale;
+        let i = &self.im * &scale;
+        v2_big(r.denom().clone()) == 0 && v2_big(i.denom().clone()) == 0
+    }
+}
+
+/// Lean `Moment.commonScale`: maximum binary denominator height over all
+/// transfer blocks and vertex vectors.
+pub fn common_scale_gaussian_q(blocks: &[GaussianQ], vertices: &[GaussianQ]) -> u64 {
+    blocks.iter().chain(vertices.iter()).map(GaussianQ::height).max().unwrap_or(0)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -173,6 +220,18 @@ mod tests {
         // Boundary half-residue has no strict centered lift.
         let boundary = GaussianInt::new(BigInt::one() << (k - 1), BigInt::zero());
         assert!(centered_lift(k, &boundary).is_none());
+    }
+
+    #[test]
+    fn gaussian_rational_height_and_common_scale() {
+        let r = BigRational::new(BigInt::from(3u8), BigInt::from(8u8)); // 2^3 denom
+        let i = BigRational::new(BigInt::from(5u8), BigInt::from(4u8)); // 2^2 denom
+        let z = GaussianQ::new(r, i);
+        assert_eq!(z.height(), 3);
+        assert!(!z.has_odd_den_after_scale(2));
+        assert!(z.has_odd_den_after_scale(3));
+        let common = common_scale_gaussian_q(&[z.clone()], &[GaussianQ::zero()]);
+        assert_eq!(common, 3);
     }
 
 }
