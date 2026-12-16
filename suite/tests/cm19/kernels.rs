@@ -8375,3 +8375,55 @@ fn cm19_transport_cycles() {
         serde_json::json!({"return_ratio":r,"cycles":counts,"graph_steps":5*order,"class_steps":5*classes,"shift":offset,"five_action":b,"five_period":p,"exact_action":exact,"exact_period":q,"corrected":corrected,"corrected_period":h,"joint_steps":5*order*q,"joint_corrected":5*classes*h})
     );
 }
+
+#[test]
+fn cm19_underlying_classes() {
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let mut s = [[0, 0]; 11];
+    s[1] = [1, 0];
+    let rho = graph_ratio(s, &parts);
+    let flip = [EXCEPTIONAL - 1, 0];
+    let mut first = None;
+    let mut total = 0;
+    let (f, _) = frobenius_shift();
+    let x = parts[0].1[0];
+    let y = parts[1].1[0];
+    let fy = apply_l(&f, y);
+    for &target in &FAMILY_NORMS[..5] {
+        let mut remaining = graph_parameters(target);
+        for &[a, b] in &remaining {
+            let w = [a, b];
+            let v = std::array::from_fn(|i| residue_l(x[i] + a * y[i] + b * fy[i]));
+            let fv = apply_l(&f, v);
+            let cols = [v, fv, elliptic_pi_l(v), elliptic_pi_l(fv)];
+            let matrix = std::array::from_fn(|i| if i < 4 { cols[i] } else { [0; 20] });
+            assert_eq!(null_l(matrix).len(), 16);
+            let base = *first.get_or_insert(w);
+            let inv = inverse_l(target);
+            let r = extension_product(
+                base,
+                [residue_l((a + 10230 * b) * inv), residue_l(-b * inv)],
+            );
+            assert_eq!(extension_product(w, r), base);
+            assert_ne!(extension_norm(r), 0);
+        }
+        let mut count = 0;
+        while let Some(&w) = remaining.first() {
+            let mut t = w;
+            for _ in 0..11 {
+                assert!(remaining.remove(&t));
+                assert!(remaining.remove(&extension_product(t, flip)));
+                t = extension_product(t, rho);
+            }
+            assert_eq!(t, w);
+            count += 1;
+        }
+        assert_eq!(count, 872);
+        total += count;
+    }
+    assert_eq!(total, 4360);
+    println!(
+        "{}",
+        serde_json::json!({"rational":total,"geometric_base":first,"rank_four":95920})
+    );
+}
