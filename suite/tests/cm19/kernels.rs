@@ -8741,3 +8741,58 @@ fn cm19_short_corrections() {
         serde_json::json!({"left":entries.len(),"keys":table.len(),"right":checked,"solutions":solutions})
     );
 }
+
+fn shared_coordinate() -> (Cyclo, Order, i64) {
+    let t = [5, 2];
+    let mut theta = std::array::from_fn(|i| {
+        if (1..11).any(|j| j * j % 11 == i) {
+            t
+        } else {
+            t.map(|z| -z)
+        }
+    });
+    theta[0] = mul([-4, -1], conj(t));
+    let x = cyclo_product(theta, expand_real(REAL_WITNESS));
+    let mut value = [0, 0];
+    for (i, v) in x.into_iter().enumerate() {
+        let p = (0..(11 - i) % 11).fold([1, 0], |z, _| mul(z, [0, 1]));
+        value = add(value, mul(p, v));
+    }
+    let b = source_scalar(value);
+    assert_eq!(b, cyclo_evaluate(x).rem_euclid(TRACE_SIZE));
+    assert_eq!(
+        b,
+        cyclo_evaluate(theta).rem_euclid(TRACE_SIZE) * dual_reduction().1 % TRACE_SIZE
+    );
+    assert_eq!(gcd(Z::from(b), Z::from(TRACE_SIZE)), Z::from(1));
+    (x, value, b)
+}
+#[test]
+fn cm19_shared_coordinate() {
+    let (x, literal, b) = shared_coordinate();
+    let s = augment(rotate_eleven());
+    let mut m = [[0; 20]; 20];
+    for (k, [a, c]) in x.into_iter().enumerate() {
+        let power = augmentation_power(s, k);
+        let v = [[a, -7 * c], [c, a - 3 * c]];
+        for (i, row) in m.iter_mut().enumerate() {
+            for (j, r) in row.iter_mut().enumerate() {
+                *r += v[i % 2][j % 2] * power[i / 2][j / 2];
+            }
+        }
+    }
+    let degree = lattice_volume(m.map(|r| r.map(Z::from).to_vec()).to_vec());
+    assert_eq!(degree, Z::from(11).pow(5) * Z::from(EXCEPTIONAL).pow(4));
+    let kernel = null_l(m.map(|r| r.map(residue_l)));
+    assert_eq!(kernel.len(), 4);
+    for p in kernel {
+        assert_eq!(apply_l(&geometric_operator(REAL_WITNESS), p), [0; 20]);
+    }
+    let orders = [2, 3, 5, 7].map(|p| (1..=10).find(|&k| trace_power(p, k, 11) == 1).unwrap());
+    assert_eq!(orders, [10, 5, 5, 10]);
+    let (period, inv) = dual_period(b);
+    println!(
+        "{}",
+        serde_json::json!({"degree":degree.to_string(),"orders":orders,"literal":literal,"action":b,"inverse":inv,"period":period,"reduced":[small_representative(b),small_representative(inv)]})
+    );
+}
