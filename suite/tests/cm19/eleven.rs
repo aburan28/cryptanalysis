@@ -5566,15 +5566,12 @@ fn invert_horizontal(v: Point22) -> Point {
     assert_eq!(y.1, digits(0));
     let p = BASE11.checked(x.0, y.0);
     let order = SIZE + 1 - 30291;
-    let (mut a, mut b, mut u, mut w) = (23, order, 1, 0);
-    while b != 0 {
-        let k = a / b;
-        (a, b) = (b, a - k * b);
-        (u, w) = (w, u - k * w);
-    }
-    assert_eq!(a, 1);
-    let t = BASE11.add(BASE11.times(5, p), BASE11.times(2, BASE11.pi(p)));
-    BASE11.times(u.rem_euclid(order), t)
+    let (r, s) = (-13628i64, -19183i64);
+    let (a, b) = (5 * r - 14 * s, 2 * r - s);
+    assert_eq!(a % 23, 0);
+    assert_eq!(b % 23, 0);
+    let t = apply_quotient(BASE11, p, BASE11.pi(p), a / 23, b / 23, false);
+    BASE11.times((order + 1) / 2, t)
 }
 #[test]
 fn cm19_horizontal_coordinates() {
