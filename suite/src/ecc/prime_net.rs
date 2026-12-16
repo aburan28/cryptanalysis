@@ -51,6 +51,61 @@ fn multiples(point: &Point, coefficient: &FieldElement, end: usize) -> Vec<Point
     out
 }
 
+// Store the even division polynomials with their factor of 2y removed.
+// This form computes the axes without a division, including at torsion points.
+fn axis(curve: &CurveParams, x: &FieldElement, y: &FieldElement, end: usize) -> Vec<FieldElement> {
+    let c = |n: u8| curve.fe(n.into());
+    let square = |v: &FieldElement| v.mul(v);
+    let cube = |v: &FieldElement| v.mul(&square(v));
+    let a = curve.a_fe();
+    let b = curve.fe(curve.b.clone());
+    let x2 = square(x);
+    let x3 = x.mul(&x2);
+    let x4 = square(&x2);
+    let a2 = square(&a);
+    let psi3 = c(3)
+        .mul(&x4)
+        .add(&c(6).mul(&a).mul(&x2))
+        .add(&c(12).mul(&b).mul(x))
+        .sub(&a2);
+    let psi4_reduced = c(2).mul(
+        &square(&x3)
+            .add(&c(5).mul(&a).mul(&x4))
+            .add(&c(20).mul(&b).mul(&x3))
+            .sub(&c(5).mul(&a2).mul(&x2))
+            .sub(&c(4).mul(&a).mul(&b).mul(x))
+            .sub(&c(8).mul(&square(&b)))
+            .sub(&a.mul(&a2)),
+    );
+    let psi2 = y.add(y);
+    let psi2_fourth = square(&square(&psi2));
+    let mut w = vec![c(0), c(1), c(1), psi3, psi4_reduced];
+    for i in 5..=end {
+        let k = i / 2;
+        let value = if i % 2 == 0 {
+            w[k].mul(
+                &w[k + 2]
+                    .mul(&square(&w[k - 1]))
+                    .sub(&w[k - 2].mul(&square(&w[k + 1]))),
+            )
+        } else {
+            let left = w[k + 2].mul(&cube(&w[k]));
+            let right = w[k - 1].mul(&cube(&w[k + 1]));
+            if k % 2 == 0 {
+                left.mul(&psi2_fourth).sub(&right)
+            } else {
+                left.sub(&right.mul(&psi2_fourth))
+            }
+        };
+        w.push(value);
+    }
+    w.truncate(end + 1);
+    for v in w.iter_mut().step_by(2) {
+        *v = v.mul(&psi2);
+    }
+    w
+}
+
 /// Evaluate the rectangle [0,a_max] × [0,b_max].
 ///
 /// The caller supplies a nonsingular curve over a prime field of
@@ -84,44 +139,15 @@ pub fn evaluate(
     }
 
     let one = FieldElement::one(curve.p.clone());
-    let zero = FieldElement::zero(curve.p.clone());
     let coefficient = curve.a_fe();
     let ap = multiples(p, &coefficient, a_max);
     let bq = multiples(q, &coefficient, b_max);
     let mut w = vec![vec![None; columns]; rows];
-    w[0][0] = Some(zero);
-    for (end, base_x, base_y, points, axis) in
-        [(a_max, px, py, &ap, true), (b_max, qx, qy, &bq, false)]
-    {
-        let mut prev = Some(one.clone());
-        let mut curr = Some(base_y.add(base_y));
-        if end >= 1 {
-            if axis {
-                w[0][1] = Some(one.clone());
-            } else {
-                w[1][0] = Some(one.clone());
-            }
-        }
-        for i in 2..=end {
-            if axis {
-                w[0][i] = curr.clone();
-            } else {
-                w[i][0] = curr.clone();
-            }
-            if i < end {
-                let next = step(
-                    base_x,
-                    &points[i],
-                    &points[i + 1],
-                    prev.as_ref(),
-                    curr.as_ref(),
-                );
-                // Once an axis division is unresolved, later zeros are still
-                // determined from the group law, but division cannot resume.
-                prev = curr;
-                curr = next;
-            }
-        }
+    for (a, value) in axis(curve, px, py, a_max).into_iter().enumerate() {
+        w[0][a] = Some(value);
+    }
+    for (b, value) in axis(curve, qx, qy, b_max).into_iter().enumerate() {
+        w[b][0] = Some(value);
     }
 
     if a_max >= 1 && b_max >= 1 {
