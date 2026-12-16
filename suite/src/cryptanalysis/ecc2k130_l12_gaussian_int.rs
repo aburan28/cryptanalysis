@@ -155,6 +155,26 @@ fn v2_big(n: BigInt) -> u64 {
 impl GaussianQ {
     pub fn new(re: BigRational, im: BigRational) -> Self { Self { re, im } }
     pub fn zero() -> Self { Self { re: BigRational::zero(), im: BigRational::zero() } }
+    pub fn one() -> Self { Self { re: BigRational::one(), im: BigRational::zero() } }
+    pub fn from_rat(r: BigRational) -> Self { Self { re: r, im: BigRational::zero() } }
+    pub fn from_i64(v: i64) -> Self {
+        Self::from_rat(BigRational::from_integer(BigInt::from(v)))
+    }
+    pub fn add(&self, o: &Self) -> Self { Self { re: &self.re + &o.re, im: &self.im + &o.im } }
+    pub fn sub(&self, o: &Self) -> Self { Self { re: &self.re - &o.re, im: &self.im - &o.im } }
+    pub fn mul(&self, o: &Self) -> Self {
+        Self {
+            re: &self.re * &o.re - &self.im * &o.im,
+            im: &self.re * &o.im + &self.im * &o.re,
+        }
+    }
+    pub fn scale(&self, r: &BigRational) -> Self { Self { re: &self.re * r, im: &self.im * r } }
+    pub fn inv(&self) -> Option<Self> {
+        let den = &self.re * &self.re + &self.im * &self.im;
+        if den.is_zero() { return None; }
+        Some(Self { re: &self.re / &den, im: -&self.im / &den })
+    }
+    pub fn div(&self, o: &Self) -> Option<Self> { Some(self.mul(&o.inv()?)) }
 
     /// Minimal `h` such that `2^h * z` has odd denominator in both
     /// coordinates (the Lean `Moment.height` for Gaussian rationals).
