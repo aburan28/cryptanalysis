@@ -881,3 +881,7 @@ Search for a totally positive generator of the real prime below Q=(9,2) with nor
 ## HA. Class periods for admissible degree-23 maps
 
 For each successful GZ direction use Q²=(δ)C and the GX return, transported by the corresponding field automorphism. Compute the square of the corrected 55-step graph ratio modulo shifts, accounting for the norm-one unit ambiguity and the principal elliptic factor. Determine all possible orders of the ratio itself and check them by enumeration of the norm-one group. Include the conjugate directions and exclude any kernel with a rational fixed point. Test whether a repeated degree-23 step is transitive on polarized classes. Same limits as AC. [pcc:unverified]
+
+## HB. Sharp maximum transition degree
+
+For a chain inside the 95,920 classes, determine whether any rational isogenies of degree less than 23 can suffice for transitivity, allowing arbitrary rational isogenies and no polarization compatibility. Use the common saturated lattices at the exceptional prime to compare the underlying full-order sources. Enumerate residue degrees at every smaller prime and check the resulting connected-component count against FW. Verify an explicit correction word for HA and the cycles at the proposed bound. Distinguish a maximum step bound from total degree or runtime. Same limits as AC. [pcc:unverified]
