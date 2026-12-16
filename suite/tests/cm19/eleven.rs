@@ -4854,3 +4854,47 @@ fn cm19_tower_recovery() {
         json!({"rejected_for_level":1,"actual_level":2,"primary_exceptional_residue":(2i64-5554i64.pow(3)).rem_euclid(19183)})
     );
 }
+
+fn tower_direct(q: &TowerTuple, word: &[(usize, i64)]) -> TowerTuple {
+    let mut out = [None; 11];
+    for &(j, sign) in word {
+        assert!(j.is_multiple_of(11));
+        let k = (0..j / 11 % 10).fold(1, |r, _| 7 * r % 11);
+        for (r, p) in out.iter_mut().zip(q) {
+            *r = tower_sum(*r, p.map(|(x, y)| (x.rotate(k), y.rotate(k).scale(sign))));
+        }
+    }
+    out
+}
+#[test]
+fn cm19_direct_tower() {
+    let _ = take_cost();
+    let (p, lifts) = tower_fixture();
+    println!("{}", json!({"setup":take_cost()}));
+    let words: &[&[(usize, i64)]] = &[
+        &[(0, 1), (110, 1), (121, 1), (176, -1), (242, -1)],
+        &[(0, -1), (3542, 1), (3861, 1)],
+        &[(0, 1), (0, 1), (33, -1)],
+    ];
+    for (j, q) in lifts.iter().enumerate() {
+        let mut products = Vec::new();
+        for (arm, word) in words.iter().enumerate() {
+            let seq = tower_recover(q, word);
+            let before = take_cost();
+            let result = tower_direct(q, word);
+            let after = take_cost();
+            assert_eq!(seq, result);
+            assert_eq!(result, p);
+            assert_eq!(before[3], after[3]);
+            products.push([before[0], after[0]]);
+            println!(
+                "{}",
+                json!({"arm":arm,"level":j,"sequential":before,"direct":after})
+            );
+        }
+        println!(
+            "{}",
+            json!({"level":j,"reversal":products[0][0]<products[1][0]&&products[0][1]>products[1][1]})
+        );
+    }
+}
