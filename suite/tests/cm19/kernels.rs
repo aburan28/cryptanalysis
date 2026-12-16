@@ -7693,3 +7693,35 @@ fn cm19_curve_symmetries() {
         serde_json::json!({"tame_primes":primes,"sylow":powers,"signatures":hits,"wild_max":9*7/5})
     );
 }
+
+#[test]
+fn cm19_automorphism_dimensions() {
+    let degrees: Vec<_> = (1..=10).filter(|n| 11 % n == 0).collect();
+    assert_eq!(degrees, [1]);
+    let mut possible = Vec::new();
+    for d in 1..=10 {
+        if (1usize << d) % 11 == 1 {
+            possible.push((d, 1usize << d));
+        }
+    }
+    assert_eq!(possible, [(10, 1024)]);
+    let mut remaining: std::collections::BTreeSet<u64> = (1..1024).collect();
+    let mut orbits = Vec::new();
+    while let Some(&v) = remaining.first() {
+        let mut t = v;
+        let mut orbit = Vec::new();
+        while remaining.remove(&t) {
+            orbit.push(t);
+            t = binary_remainder(t << 1, 2047);
+        }
+        assert_eq!(t, v);
+        assert_eq!(orbit.len(), 11);
+        orbits.push(orbit);
+    }
+    let dimension = augment(rotate_eleven()).len();
+    assert!(possible[0].1 > dimension * dimension);
+    println!(
+        "{}",
+        serde_json::json!({"character_orbit_sizes":degrees,"two_ranks":possible,"nonzero_orbits":orbits.len(),"endomorphism_bound":dimension*dimension})
+    );
+}
