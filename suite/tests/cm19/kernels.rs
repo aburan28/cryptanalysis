@@ -9801,3 +9801,128 @@ fn cm19_combined_cycle() {
     }
     assert!(found);
 }
+
+fn real_eval23(x: RealOrder, s: i64) -> i64 {
+    expand_real(x)
+        .into_iter()
+        .rev()
+        .fold(0, |t, [a, b]| (t * s + a + 9 * b).rem_euclid(23))
+}
+fn small_prime23() -> Option<RealOrder> {
+    let emb = std::array::from_fn(|j| {
+        std::array::from_fn(|i| {
+            let a = std::f64::consts::TAU * ((j + 1) * (1 + i % 5)) as f64 / 11.;
+            if i < 5 {
+                2. * a.cos()
+            } else {
+                -3. * a.cos() - 19f64.sqrt() * a.sin()
+            }
+        })
+    });
+    let row: RealOrder = std::array::from_fn(|i| real_eval23(real_unit(i), 2));
+    let t = trace_power(row[0], 21, 23);
+    assert_ne!(t, 0);
+    let mut b: Augment = std::array::from_fn(|i| {
+        let mut v = real_unit(i);
+        v[0] = if i == 0 {
+            23
+        } else {
+            (-row[i] * t).rem_euclid(23)
+        };
+        v
+    });
+    reduce_real(&mut b, &emb);
+    let base = positive_det(real_form(real_coordinates(short_unit(1, 1))));
+    for r in [1i64, 2] {
+        let radix = 2 * r + 1;
+        for mut code in 0..radix.pow(10) {
+            let mut x = [0; 10];
+            for v in b {
+                let k = code % radix - r;
+                code /= radix;
+                x = std::array::from_fn(|i| x[i] + k * v[i]);
+            }
+            let prod = emb
+                .iter()
+                .map(|&y| real_dot(x.map(|z| z as f64), y))
+                .product::<f64>();
+            if (prod - 23.).abs() < 0.001 && lattice_volume(real_form(x)) == &base * 23 {
+                assert_eq!(real_eval23(x, 2), 0);
+                return Some(x);
+            }
+        }
+    }
+    None
+}
+fn positive_prime23(x: RealOrder) -> RealOrder {
+    let (a, _) = correcting_units();
+    let u = cyclo_product(a, short_unit(9, 5));
+    let words: [Cyclo; 6] =
+        std::array::from_fn(|k| if k == 0 { u } else { mixed_unit(k as i64).0 });
+    let mut best = None;
+    for mask in 0..1024usize {
+        let mut y = expand_real(x);
+        if mask % 2 == 1 {
+            y = y.map(|v| v.map(|z| -z));
+        }
+        for k in 1..=4 {
+            if mask & (1 << k) != 0 {
+                y = sign_product(y, short_unit(2 * k + 1, 1));
+            }
+        }
+        let mut bar = false;
+        for (k, v) in words.into_iter().enumerate() {
+            let left = k > 0 && mask & (1 << (4 + k)) != 0;
+            let right = k < 5 && mask & (1 << (5 + k)) != 0;
+            if left != right {
+                y = sign_product(y, if bar { cyclo_bar(v) } else { v });
+                bar = !bar;
+            }
+        }
+        let q = real_coordinates(y);
+        let height = q.map(i64::abs).into_iter().max().unwrap();
+        assert!(height < 1_000_000_000_000_000);
+        if positive_test(real_form(q)).is_some() && best.is_none_or(|prev| (height, q) < prev) {
+            best = Some((height, q));
+        }
+    }
+    best.unwrap().1
+}
+#[test]
+fn cm19_prime_degree() {
+    let Some(x) = small_prime23() else {
+        println!("no small generator");
+        return;
+    };
+    let y = positive_prime23(x);
+    let base = positive_det(real_form(real_coordinates(short_unit(1, 1))));
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let mut places = std::collections::BTreeSet::new();
+    for k in 1..11 {
+        let mut v = [[0, 0]; 11];
+        for (i, b) in expand_real(y).into_iter().enumerate() {
+            v[i * k % 11] = b;
+        }
+        let z = real_coordinates(v);
+        assert_eq!(positive_det(real_form(z)), &base * 23);
+        let root = trace_power(
+            2,
+            (1..11)
+                .find(|&j| trace_power(j, 1, 11) * k as i64 % 11 == 1)
+                .unwrap(),
+            23,
+        );
+        assert_eq!(real_eval23(z, root), 0);
+        assert!(places.insert(root));
+        let [r, s] = graph_ratio(v.map(|u| u.map(residue_l)), &parts);
+        assert_eq!(s, 0);
+        let roots: Vec<_> = (1..EXCEPTIONAL)
+            .filter(|&i| residue_l(i * i * r) == 1)
+            .collect();
+        println!(
+            "{}",
+            serde_json::json!({"prime":root,"norm_generator":z,"ratio":r,"corrections":roots})
+        );
+    }
+    assert_eq!(places.len(), 10);
+}
