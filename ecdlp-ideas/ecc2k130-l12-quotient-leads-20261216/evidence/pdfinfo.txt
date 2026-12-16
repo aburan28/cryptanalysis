@@ -1,11 +1,11 @@
 Title:           Build Quotient Controls Before Analytic Acceleration
 Subject:         ECC2K-130 Zhang elliptic-net sphere-sum implementation leads
 Keywords:        
-Author:          Proposal-only research synthesis
+Author:          Implementation research synthesis
 Creator:         (unspecified)
 Producer:        ReportLab PDF Library - (opensource)
-CreationDate:    Wed Dec 16 11:28:52 2026 PST
-ModDate:         Wed Dec 16 11:28:52 2026 PST
+CreationDate:    Wed Dec 16 13:01:17 2026 PST
+ModDate:         Wed Dec 16 13:01:17 2026 PST
 Custom Metadata: no
 Metadata Stream: no
 Tagged:          no
@@ -13,10 +13,10 @@ UserProperties:  no
 Suspects:        no
 Form:            none
 JavaScript:      no
-Pages:           7
+Pages:           8
 Encrypted:       no
 Page size:       595.276 x 841.89 pts (A4)
 Page rot:        0
-File size:       104830 bytes
+File size:       105675 bytes
 Optimized:       no
 PDF version:     1.4

@@ -158,6 +158,8 @@ pub mod ecdsa_audit;
 pub mod ecm;
 pub mod eds_mov;
 pub mod eds_net;
+pub mod zhang_binary_net;
+pub mod zhang_binary_sphere;
 pub mod eds_residue;
 pub mod eds_tate;
 pub mod f4_batch;
