@@ -1,6 +1,10 @@
 //! Coordinate-only interface to the exhaustive odd-block reference.
 use super::{prime, square, witness, BigUint, CurveParams, Net, Point};
+use cryptanalysis_suite::cryptanalysis::{
+    ai_schoof::count_points_small, pohlig_hellman::crt_combine,
+};
 use cryptanalysis_suite::highgenus::fp::is_prime_u64;
+use num_traits::ToPrimitive;
 
 const MAX_ANNIHILATOR: u64 = 2_048;
 
@@ -54,8 +58,9 @@ fn search_interval(net: &mut Net, cuts: &[BigUint], y: i128, lo: u64, hi: u64) -
         .map(|index| index as u64)
 }
 
-fn solve(
+fn solve_odd(
     curve: &CurveParams,
+    p: &Point,
     target: &Point,
     annihilator: u64,
 ) -> Result<(u64, Option<u64>), &'static str> {
@@ -66,13 +71,15 @@ fn solve(
     {
         return Err("M must be odd, coprime to p and at most 2048 for this exhaustive reference");
     }
-    let p = curve.generator();
     let a = curve.a_fe();
-    if !curve.is_on_curve(&p) || !curve.is_on_curve(target) {
+    if !curve.is_on_curve(p) || !curve.is_on_curve(target) {
         return Err("point is off the curve");
     }
     if p.scalar_mul(&annihilator.into(), &a) != Point::Infinity {
         return Err("M does not annihilate the base");
+    }
+    if *p == Point::Infinity {
+        return Ok((1, (*target == Point::Infinity).then_some(0)));
     }
     let twice = p.double(&a);
     if twice == p.neg() {
@@ -83,7 +90,7 @@ fn solve(
                 .find_map(|(k, point)| (point == *target).then_some(k)),
         ));
     }
-    let mut order_net = prime::chart(curve, &p, &twice).ok_or("base cannot seed the net chart")?;
+    let mut order_net = prime::chart(curve, p, &twice).ok_or("base cannot seed the net chart")?;
     let cuts = [0u8.into(), annihilator.into()];
     // Multiple periods may cancel on a sphere, so split the interval until
     // a query has a witness. The single-element interval {M} has nonzero weight.
@@ -92,19 +99,19 @@ fn solve(
     if p.scalar_mul(&period.into(), &a) != Point::Infinity {
         return Err("order weight produced a point that is not infinity");
     }
-    let order = least_order(curve, &p, period);
+    let order = least_order(curve, p, period);
 
     if target.scalar_mul(&annihilator.into(), &a) != Point::Infinity {
         return Ok((order, None));
     }
     let log = if *target == Point::Infinity {
         Some(0)
-    } else if *target == p {
+    } else if target == p {
         Some(1)
     } else if *target == p.neg() {
         Some(order - 1)
     } else {
-        let mut net = prime::chart(curve, &p, target).ok_or("target cannot seed the net chart")?;
+        let mut net = prime::chart(curve, p, target).ok_or("target cannot seed the net chart")?;
         search_interval(&mut net, &cuts, -1, 0, order - 1)
     };
     if log.is_some_and(|k| p.scalar_mul(&k.into(), &a) != *target) {
@@ -124,15 +131,104 @@ fn find_period(net: &mut Net, cuts: &[BigUint], lo: u64, hi: u64) -> Option<u64>
     find_period(net, cuts, lo, midpoint).or_else(|| find_period(net, cuts, midpoint + 1, hi))
 }
 
+fn walk_primary(curve: &CurveParams, p: &Point, q: &Point, block: u64) -> (u64, Option<u64>) {
+    let mut current = Point::Infinity;
+    let mut hit = None;
+    let coefficient = curve.a_fe();
+    for k in 0..block {
+        if current == *q && hit.is_none() {
+            hit = Some(k);
+        }
+        current = current.add_vartime(p, &coefficient);
+        if current == Point::Infinity {
+            return (k + 1, hit);
+        }
+    }
+    unreachable!("the group cardinality annihilates each primary component")
+}
+
+fn solve_toy(curve: &CurveParams, target: &Point) -> Result<(u64, Option<u64>), &'static str> {
+    let p = curve
+        .p
+        .to_u64()
+        .ok_or("toy point count requires p at most 2048")?;
+    if p > MAX_ANNIHILATOR {
+        return Err("toy point count requires p at most 2048");
+    }
+    let base = curve.generator();
+    if !curve.is_on_curve(&base) || !curve.is_on_curve(target) {
+        return Err("point is off the curve");
+    }
+    let a = curve.a.to_u64().ok_or("noncanonical a")?;
+    let b = curve.b.to_u64().ok_or("noncanonical b")?;
+    let cardinality = count_points_small(p, a, b);
+    let mut odd = cardinality;
+    let mut components = Vec::new();
+    for prime in [2, p] {
+        let mut block = 1;
+        while odd.is_multiple_of(prime) {
+            odd /= prime;
+            block *= prime;
+        }
+        if block > 1 {
+            components.push((block, true));
+        }
+    }
+    if odd > 1 {
+        components.push((odd, false));
+    }
+    let coefficient = curve.a_fe();
+    let mut combined_order = 1;
+    let mut residues = Vec::new();
+    let mut found = true;
+    for (block, primary) in components {
+        let projection = BigUint::from(cardinality / block);
+        let projected_base = base.scalar_mul(&projection, &coefficient);
+        let projected_target = target.scalar_mul(&projection, &coefficient);
+        let (order, result) = if primary {
+            walk_primary(curve, &projected_base, &projected_target, block)
+        } else {
+            solve_odd(curve, &projected_base, &projected_target, block)?
+        };
+        combined_order *= order;
+        if let Some(k) = result {
+            if order > 1 {
+                residues.push((BigUint::from(order), BigUint::from(k)));
+            }
+        } else {
+            found = false;
+        }
+    }
+    if !found {
+        return Ok((combined_order, None));
+    }
+    let log = if residues.is_empty() {
+        0
+    } else {
+        crt_combine(&residues)
+            .and_then(|n| n.to_u64())
+            .ok_or("CRT failed")?
+            % combined_order
+    };
+    if base.scalar_mul(&log.into(), &coefficient) != *target {
+        return Err("combined logarithm failed the curve-group check");
+    }
+    Ok((combined_order, Some(log)))
+}
+
 pub(super) fn run(args: &[String]) -> Result<(), &'static str> {
     let values: Vec<u64> = args
         .iter()
         .map(|arg| arg.parse())
         .collect::<Result<_, _>>()
         .map_err(|_| "expected decimal integers")?;
-    let &[p, a, b, px, py, qx, qy, m] = values.as_slice() else {
-        return Err("usage: zhang_reference P A B PX PY QX QY M");
+    let [p, a, b, px, py, qx, qy, optional @ ..] = values.as_slice() else {
+        return Err("usage: zhang_reference P A B PX PY QX QY [M]");
     };
+    if optional.len() > 1 {
+        return Err("usage: zhang_reference P A B PX PY QX QY [M]");
+    }
+    let (p, a, b, px, py, qx, qy) = (*p, *a, *b, *px, *py, *qx, *qy);
     if p <= 3 || !is_prime_u64(p) || values[1..7].iter().any(|&v| v >= p) {
         return Err("P must be a prime above three and all coordinates and coefficients canonical");
     }
@@ -143,7 +239,7 @@ pub(super) fn run(args: &[String]) -> Result<(), &'static str> {
         b: b.into(),
         gx: px.into(),
         gy: py.into(),
-        n: m.into(),
+        n: optional.first().copied().unwrap_or(0).into(),
         h: 1,
     };
     let field_a = curve.a_fe();
@@ -163,7 +259,10 @@ pub(super) fn run(args: &[String]) -> Result<(), &'static str> {
         x: curve.fe(qx.into()),
         y: curve.fe(qy.into()),
     };
-    let (order, log) = solve(&curve, &q, m)?;
+    let (order, log) = match optional {
+        [m] => solve_odd(&curve, &curve.generator(), &q, *m)?,
+        _ => solve_toy(&curve, &q)?,
+    };
     match log {
         Some(k) => println!("order {order}, logarithm {k}"),
         None => println!("order {order}, no logarithm"),
@@ -178,10 +277,48 @@ mod tests {
     #[test]
     fn recovers_order_and_log_from_f47_coordinates() {
         let (_, curve, q) = super::super::fixture();
-        assert_eq!(solve(&curve, &q, 53), Ok((53, Some(17))));
-        assert_eq!(solve(&curve, &q, 159), Ok((53, Some(17))));
-        assert_eq!(solve(&curve, &q.neg(), 53), Ok((53, Some(36))));
-        assert_eq!(solve(&curve, &q, 55), Err("M does not annihilate the base"));
+        assert_eq!(
+            solve_odd(&curve, &curve.generator(), &q, 53),
+            Ok((53, Some(17)))
+        );
+        assert_eq!(
+            solve_odd(&curve, &curve.generator(), &q, 159),
+            Ok((53, Some(17)))
+        );
+        assert_eq!(
+            solve_odd(&curve, &curve.generator(), &q.neg(), 53),
+            Ok((53, Some(36)))
+        );
+        assert_eq!(
+            solve_odd(&curve, &curve.generator(), &q, 55),
+            Err("M does not annihilate the base")
+        );
+    }
+
+    #[test]
+    fn counts_points_and_reassembles_primary_components() {
+        let curve = CurveParams {
+            name: "toy mixed order",
+            p: 97u8.into(),
+            a: 2u8.into(),
+            b: 3u8.into(),
+            gx: 0u8.into(),
+            gy: 10u8.into(),
+            n: 0u8.into(),
+            h: 1,
+        };
+        let q = curve.generator().scalar_mul(&17u8.into(), &curve.a_fe());
+        assert_eq!(solve_toy(&curve, &q), Ok((50, Some(17))));
+        let mut anomalous = curve.clone();
+        anomalous.p = 5u8.into();
+        anomalous.a = 3u8.into();
+        anomalous.b = 2u8.into();
+        anomalous.gx = 1u8.into();
+        anomalous.gy = 1u8.into();
+        let q = anomalous
+            .generator()
+            .scalar_mul(&3u8.into(), &anomalous.a_fe());
+        assert_eq!(solve_toy(&anomalous, &q), Ok((5, Some(3))));
     }
 
     #[test]
@@ -202,6 +339,6 @@ mod tests {
             x: curve.fe(qx.into()),
             y: curve.fe(qy.into()),
         };
-        assert_eq!(solve(&curve, &q, 7), Ok((7, None)));
+        assert_eq!(solve_odd(&curve, &curve.generator(), &q, 7), Ok((7, None)));
     }
 }

@@ -1,7 +1,7 @@
 //! Characteristic-two specialization of the chart on the Certicom field.
 use super::{BigUint, Net, NetField};
 use cryptanalysis_suite::binary_ecc::{
-    curve::{point_double, BinaryCurve, BinaryPoint},
+    curve::{point_double, point_neg, scalar_mul, BinaryCurve, BinaryPoint},
     F2mElement, IrreduciblePoly,
 };
 use cryptanalysis_suite::cryptanalysis::ecc2k130_index_calculus;
@@ -122,12 +122,38 @@ pub(super) fn check_public_fields() -> bool {
             .mul(&net.entry((3.into(), (-1).into())))
             .neg();
         let cuts = [BigUint::from(0u8), curve.order.clone()];
+        if !verify_sphere(curve, &target, &mut net, &cuts) {
+            return false;
+        }
         zero.is_zero()
             && net.entry((6.into(), (-3).into())).is_zero()
             && !regular_x.is_zero()
             && !net.small_weight(2, -1, &cuts).is_zero()
             && net.small_weight(3, -1, &cuts).is_zero()
     })
+}
+
+fn verify_sphere(
+    curve: &BinaryCurve,
+    target: &BinaryPoint,
+    net: &mut Net<Element<'_>>,
+    cuts: &[BigUint],
+) -> bool {
+    let zero = net.row0[0].clone();
+    let mut consistent = true;
+    let mut evaluate = |i: i128| {
+        let mut point = scalar_mul(curve, &curve.generator, &BigUint::from(i.unsigned_abs()));
+        if i < 0 {
+            point = point_neg(&point);
+        }
+        let weight = net.small_weight(i, -1, cuts);
+        if weight.is_zero() == (point == *target) {
+            consistent = false;
+        }
+        weight
+    };
+    let hit = super::witness(&mut evaluate, &zero, &[1, 5], 0, 4);
+    consistent && hit == Some(2)
 }
 
 #[cfg(test)]

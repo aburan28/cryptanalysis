@@ -201,13 +201,13 @@ impl<F: NetField> Net<F> {
 
 /// Compute a sphere sum on the remaining digits. The infinite sequence of
 /// lattice points is restricted by the exact remaining squared norm.
-fn sphere_sum(
-    weights: &mut impl FnMut(i128) -> FieldElement,
-    zero: &FieldElement,
+fn sphere_sum<F: NetField>(
+    weights: &mut impl FnMut(i128) -> F,
+    zero: &F,
     powers: &[i128],
     center: i128,
     norm: u32,
-) -> FieldElement {
+) -> F {
     let Some((&power, remaining)) = powers.split_last() else {
         return if norm == 0 {
             weights(center)
@@ -227,9 +227,9 @@ fn sphere_sum(
     })
 }
 
-fn witness(
-    weights: &mut impl FnMut(i128) -> FieldElement,
-    zero: &FieldElement,
+fn witness<F: NetField>(
+    weights: &mut impl FnMut(i128) -> F,
+    zero: &F,
     powers: &[i128],
     mut center: i128,
     mut norm: u32,
@@ -369,6 +369,21 @@ mod tests {
                 .collect();
             assert_eq!(hits, [k]);
         }
+    }
+
+    #[test]
+    fn regularized_x_can_vanish_away_from_the_relation() {
+        let (mut net, _, _) = fixture();
+        let e = BigInt::from(1);
+        let w = net.entry((-&e, 0.into()));
+        let regular_x = net
+            .entry((0.into(), 0.into()))
+            .mul(&net.entry(((-2).into(), 0.into())))
+            .neg();
+        let cuts = [0u8, 3, 28, 53].map(BigUint::from);
+        assert!(!w.is_zero());
+        assert!(regular_x.is_zero());
+        assert!(net.small_weight(-1, 0, &cuts).is_zero());
     }
 
     #[test]
