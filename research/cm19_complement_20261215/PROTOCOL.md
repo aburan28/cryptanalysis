@@ -813,3 +813,11 @@ Evaluate GJ by direct action of T on the cyclotomic basis instead of successive 
 ## GL. Exact lift admission on the compositum
 
 Test the condition FQ−Q in the required primary subgroup for a trace-zero input on the degree-110 tower. Prove why no exceptional component can occur. Compare admission before recovery against recovery followed by checking the discarded component and rationality. Use the five GI fixtures at each claimed level plus off-eigenline and nonzero-trace controls. Include trace, setup, rejection and output costs. Check actual points and compare every verdict with independent labels. Same limits as AC. [pcc:unverified]
+
+## GM. A single rational slot
+
+Recover the first slot by the direct GG formula and require degree-eleven coordinates. Reconstruct the rational tuple and test trace on the base extension. For the difference tuple check the required primary level by lookup in the eleven-element eigenline and scalar finite differences. Compare against GL on identical fixtures, charging construction of the table separately and including it in totals. Avoid disclosing any assumption of trace-zero input to the evaluator. Same limits as AC. [pcc:unverified]
+
+## GN. Inversion-free membership in the small eigenline
+
+Replace affine tuple subtractions in GM by exact projective numerator and denominator checks against the small table. Preserve exceptional inputs, identity and doubling cases. Cross-check both acceptance and actual recovered outputs on GL fixtures, then add zero, pure torsion, wrong trace and collision cases. Include table setup and all costs or preserve a regression. Same limits as AC. [pcc:unverified]
