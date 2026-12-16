@@ -46,3 +46,27 @@ and the
 [December 16 Lean repository](https://github.com/kzoacn/math/tree/2497f9b/lean/ec-dlog-lean).
 The latter uses its own summation scheme and publishes the F47 weight
 fixture shared by the reference. [pcc:unverified]
+
+## December 16 solver replay
+
+[`CertifiedReplay.lean`](CertifiedReplay.lean) is a small adapter for the
+upstream implementation at `2497f9b`. The adapter accepts preset examples or
+short-Weierstrass prime-field inputs as `P A B PX PY QX QY`. The default uses
+the upstream short-order branch with the ordinary algorithm behind it.
+`--no-shortcut` calls the ordinary algorithm directly. [pcc:unverified]
+
+Use the upstream checker with `--build-dir` to retain the project object
+files. Put that directory and every pinned dependency's
+`.lake/build/lib/lean` directory on `LEAN_PATH`. Run from `suite/` with
+the pinned toolchain. [pcc:unverified]
+
+```sh
+exp compute -- env LEAN_PATH="$ZHANG_LEAN_PATH" lean +leanprover/lean4:v4.30.0-rc2 \
+  --run examples/zhang_reference/CertifiedReplay.lean 47 5 8 0 14 26 18
+```
+
+The upstream ordinary algorithm uses its finite scan when
+`Bounds.tableSize q > q`. The 131-bit binary parameters meet that fallback
+condition under its published default policy. The adapter is a reference
+for executable behavior and does not replace the December 15 sphere-sum
+pipeline. [pcc:unverified]
