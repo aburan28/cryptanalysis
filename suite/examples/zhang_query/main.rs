@@ -1,6 +1,12 @@
 //! Lower a bounded multiplicative scalar node to the integer quadratic-phase
 //! request consumed by an auxiliary-prime summation backend.
 mod node;
+#[allow(
+    dead_code,
+    reason = "the sibling reference also uses the elementary and quadratic controls"
+)]
+#[path = "../zhang_reference/precision.rs"]
+mod precision;
 
 fn main() -> Result<(), &'static str> {
     let (request, expected) = node::fixture()?;
@@ -12,15 +18,12 @@ fn main() -> Result<(), &'static str> {
     if !args.is_empty() {
         return Err("usage: zhang_query [--request]");
     }
-    let result = request.replay()?;
-    // The exact replay provides a zero-width enclosure for testing the
-    // rounding interface before connecting an independent Gaussian backend.
-    let residue = request.rounded_residue(&result.into(), &0u8.into(), &0u8.into(), &1u8.into())?;
-    if residue != expected {
+    let residue = request.certified_residue()?;
+    if residue != expected || request.replay()? != expected {
         return Err("lowered scalar node disagrees with direct field products");
     }
     println!(
-        "Compiled scalar node matched direct field evaluation modulo {}",
+        "Certified Gaussian scalar node matched direct field evaluation modulo {}",
         request.prime()
     );
     Ok(())

@@ -11,6 +11,12 @@ mod gaussian;
 mod interpolate;
 mod precision;
 mod prime;
+#[allow(
+    dead_code,
+    reason = "the sibling example also exposes the standalone node and wire fixtures"
+)]
+#[path = "../zhang_query/node.rs"]
+mod query_node;
 mod scalar_node;
 mod shells;
 mod tate;
@@ -194,8 +200,23 @@ impl<F: NetField> Net<F> {
     }
 }
 
-/// Compute a sphere sum on the remaining digits. The infinite sequence of
-/// lattice points is restricted by the exact remaining squared norm.
+/// Visit every representation at the exact remaining squared norm.
+fn visit_sphere(powers: &[i128], center: i128, norm: u32, visit: &mut impl FnMut(i128)) {
+    if let Some((&power, remaining)) = powers.split_last() {
+        let radius = i128::from(norm.isqrt());
+        for digit in -radius..=radius {
+            visit_sphere(
+                remaining,
+                center + power * digit,
+                norm - (digit * digit) as u32,
+                visit,
+            );
+        }
+    } else if norm == 0 {
+        visit(center);
+    }
+}
+
 fn sphere_sum<F: NetField>(
     weights: &mut impl FnMut(i128) -> F,
     zero: &F,
@@ -203,47 +224,104 @@ fn sphere_sum<F: NetField>(
     center: i128,
     norm: u32,
 ) -> F {
-    let Some((&power, remaining)) = powers.split_last() else {
-        return if norm == 0 {
-            weights(center)
-        } else {
-            zero.clone()
+    let mut sum = zero.clone();
+    visit_sphere(powers, center, norm, &mut |i| sum = sum.add(&weights(i)));
+    sum
+}
+
+fn witness_by<E>(
+    query_is_nonzero: &mut impl FnMut(&[i128], i128, u32) -> Result<bool, E>,
+    powers: &[i128],
+    mut center: i128,
+    mut norm: u32,
+) -> Result<Option<i128>, E> {
+    if !query_is_nonzero(powers, center, norm)? {
+        return Ok(None);
+    }
+    for i in (0..powers.len()).rev() {
+        let radius = i128::from(norm.isqrt());
+        let mut branch = None;
+        for digit in -radius..=radius {
+            let next = center + powers[i] * digit;
+            let next_norm = norm - (digit * digit) as u32;
+            if query_is_nonzero(&powers[..i], next, next_norm)? {
+                branch = Some((next, next_norm));
+                break;
+            }
+        }
+        let Some((next, next_norm)) = branch else {
+            return Ok(None);
         };
-    };
-    let radius = i128::from(norm.isqrt());
-    (-radius..=radius).fold(zero.clone(), |sum, digit| {
-        sum.add(&sphere_sum(
-            weights,
-            zero,
-            remaining,
-            center + power * digit,
-            norm - (digit * digit) as u32,
-        ))
-    })
+        center = next;
+        norm = next_norm;
+    }
+    Ok(Some(center))
 }
 
 fn witness<F: NetField>(
     weights: &mut impl FnMut(i128) -> F,
     zero: &F,
     powers: &[i128],
-    mut center: i128,
-    mut norm: u32,
+    center: i128,
+    norm: u32,
 ) -> Option<i128> {
-    if sphere_sum(weights, zero, powers, center, norm).is_zero() {
-        return None;
+    witness_by(
+        &mut |d, c, j| {
+            Ok::<_, std::convert::Infallible>(!sphere_sum(weights, zero, d, c, j).is_zero())
+        },
+        powers,
+        center,
+        norm,
+    )
+    .unwrap()
+}
+
+fn certified_weight_query(
+    net: &mut Net,
+    cuts: &[BigUint],
+    prime: u64,
+    powers: &[i128],
+    center: i128,
+    norm: u32,
+) -> Result<u64, &'static str> {
+    let mut weights = Vec::new();
+    visit_sphere(powers, center, norm, &mut |i| {
+        let w = net.small_weight(i, -1, cuts);
+        if !w.is_zero() {
+            weights.push(w.value);
+        }
+    });
+    if weights.is_empty() {
+        return query_node::certify_weights(prime, weights);
     }
-    for i in (0..powers.len()).rev() {
-        let radius = i128::from(norm.isqrt());
-        let (next, next_norm) = (-radius..=radius).find_map(|digit| {
-            let next = center + powers[i] * digit;
-            let next_norm = norm - (digit * digit) as u32;
-            (!sphere_sum(weights, zero, &powers[..i], next, next_norm).is_zero())
-                .then_some((next, next_norm))
-        })?;
-        center = next;
-        norm = next_norm;
+    // Chunking limits the selector box, while retaining repeated terms
+    // when distinct digit vectors represent the same scalar.
+    weights.chunks(5).try_fold(0, |sum, block| {
+        let residue = query_node::certify_weights(prime, block.to_vec())?;
+        Ok(((u128::from(sum) + u128::from(residue)) % u128::from(prime)) as u64)
+    })
+}
+
+fn certified_demo() -> Result<(BigUint, usize), &'static str> {
+    let (mut net, curve, target) = fixture();
+    let cuts = [0u8, 3, 28, 53].map(BigUint::from);
+    let mut queries = 0;
+    let mut query = |powers: &[i128], center, norm| {
+        queries += 1;
+        Ok::<_, &'static str>(
+            certified_weight_query(&mut net, &cuts, 47, powers, center, norm)? != 0,
+        )
+    };
+    for norm in 0..=12 {
+        if let Some(witness) = witness_by(&mut query, &[1, 5, 25], 0, norm)? {
+            let log = BigUint::from(witness.rem_euclid(53) as u32);
+            if curve.generator().scalar_mul(&log, &curve.a_fe()) != target {
+                return Err("certified sphere witness failed the curve-group check");
+            }
+            return Ok((log, queries));
+        }
     }
-    Some(center)
+    Err("certified queries found no witness")
 }
 
 fn fixture() -> (Net, CurveParams, Point) {
@@ -280,6 +358,11 @@ fn fixture() -> (Net, CurveParams, Point) {
 
 fn main() -> Result<(), &'static str> {
     let values: Vec<_> = std::env::args().skip(1).collect();
+    if values == ["--certified-recovery"] {
+        let (log, queries) = certified_demo()?;
+        println!("F47 recovered k={log} with {queries} certified sphere queries");
+        return Ok(());
+    }
     if values == ["--analytic-shell"] {
         return match precision::analytic_shell() {
             Some(true) => {
@@ -393,6 +476,46 @@ mod tests {
         assert!(!w.is_zero());
         assert!(regular_x.is_zero());
         assert!(net.small_weight(-1, 0, &cuts).is_zero());
+    }
+
+    #[test]
+    fn certified_queries_drive_every_recovery_branch() {
+        let (log, queries) = certified_demo().unwrap();
+        assert_eq!(log, 17u8.into());
+        assert!(queries > 3);
+    }
+
+    #[test]
+    fn certified_queries_find_no_solution_in_independent_torsion() {
+        let (a, b, (px, py), (qx, qy)) =
+            cryptanalysis_suite::cryptanalysis::eds_net::find_full_torsion(1009, 7).unwrap();
+        let curve = CurveParams {
+            name: "full 7-torsion",
+            p: 1009u16.into(),
+            a: a.into(),
+            b: b.into(),
+            gx: px.into(),
+            gy: py.into(),
+            n: 7u8.into(),
+            h: 1,
+        };
+        let base = curve.generator();
+        let target = Point::Affine {
+            x: curve.fe(qx.into()),
+            y: curve.fe(qy.into()),
+        };
+        assert!((0u8..7).all(|i| base.scalar_mul(&i.into(), &curve.a_fe()) != target));
+        let mut net = prime::chart(&curve, &base, &target).unwrap();
+        let cuts = [0u8, 7].map(BigUint::from);
+        let mut query = |powers: &[i128], center, norm| {
+            Ok::<_, &'static str>(
+                certified_weight_query(&mut net, &cuts, 1009, powers, center, norm)? != 0,
+            )
+        };
+        // The balanced radix-3 two-digit box centered at 3 covers 0..6.
+        for norm in 0..=2 {
+            assert_eq!(witness_by(&mut query, &[1, 3], 3, norm), Ok(None));
+        }
     }
 
     #[test]

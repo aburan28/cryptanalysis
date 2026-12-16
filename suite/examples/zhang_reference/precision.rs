@@ -1,6 +1,6 @@
 //! Exact rational enclosures for phase and Gaussian primitives. This small
 //! oracle checks elementary-function accuracy independently of f64 doubling.
-use num_bigint::BigInt;
+use num_bigint::{BigInt, BigUint};
 use num_rational::BigRational as Rational;
 use num_traits::{One, Signed, ToPrimitive, Zero};
 use std::collections::BTreeMap;
@@ -753,6 +753,104 @@ pub(super) fn check_damped_filter() -> bool {
         && real.lo <= exact_root.hi
         && exact_root.lo <= real.hi
         && imaginary.contains(&Rational::zero())
+}
+
+/// Real intervals for the compensated Gaussian mass of each residue in
+/// [-radius,radius]. Fourier inversion selects the residue; subtracting an
+/// enclosure of the positive aliases leaves the contribution of its center.
+pub(super) fn gaussian_selectors(radius: u32, bits: u32) -> Option<GaussianSelectors> {
+    // Work grows with the inverse Gaussian at the edge of the box.
+    // Larger requests must be split into bounded boxes by the caller.
+    if radius > 8 || bits > 256 {
+        return None;
+    }
+    let mut period = 2 * radius + 4;
+    while period * (period - 2 * radius) < bits + 4 {
+        period += 2;
+    }
+    let work = bits + 6 * radius * radius + 16;
+    let one = Rational::one();
+    let zero = Rational::zero();
+    let mut transform = Vec::new();
+    for k in 0..=period / 2 {
+        let frequency = Rational::new(k.into(), period.into());
+        let (re, _) = gaussian_sum_1d(&one, &zero, &zero, &frequency, &zero, work)?;
+        transform.push(re.outward(work));
+    }
+    let alias = Interval::new(zero, error(period * (period - 2 * radius) - 2));
+    let mut masses = Vec::new();
+    for offset in 0..=radius {
+        let mut mass = transform[0].clone();
+        for k in 1..=period / 2 {
+            let turns = Rational::new((k * offset).into(), period.into());
+            let (cosine, _) = phase(&turns, work);
+            let multiplicity = integer(if k == period / 2 { 1 } else { 2 });
+            mass = mass.add(&transform[k as usize].multiply(&cosine).scale(&multiplicity));
+        }
+        // For every k ≠ 0, (offset+kP)^2-offset² ≥ |k|P(P-2r).
+        // With π > ln(2), both normalized alias tails are below
+        // 4 * 2^(-P(P-2r)). They are nonnegative.
+        let g = gaussian(&integer(i64::from(offset * offset)), work);
+        let compensation = g
+            .reciprocal_positive(work)?
+            .scale(&integer(i64::from(period)).recip());
+        masses.push(
+            mass.multiply(&compensation)
+                .add(&alias.neg())
+                .outward(bits + 2),
+        );
+    }
+    Some(GaussianSelectors { masses, bits })
+}
+
+pub(super) struct GaussianSelectors {
+    masses: Vec<Interval>,
+    bits: u32,
+}
+
+pub(super) struct GaussianSum {
+    interval: Interval,
+    bits: u32,
+}
+
+impl GaussianSelectors {
+    pub(super) fn sum(&self) -> GaussianSum {
+        GaussianSum {
+            interval: Interval::new(Rational::zero(), Rational::zero()),
+            bits: self.bits,
+        }
+    }
+}
+
+impl GaussianSum {
+    pub(super) fn add(
+        &mut self,
+        axes: &[&GaussianSelectors],
+        offsets: &[usize],
+        weight: BigUint,
+    ) -> Option<()> {
+        if axes.len() != offsets.len() {
+            return None;
+        }
+        let magnitude = Rational::from_integer(weight.into());
+        let mut term = Interval::new(magnitude.clone(), magnitude);
+        for (axis, &offset) in axes.iter().zip(offsets) {
+            term = term.multiply(axis.masses.get(offset)?).outward(self.bits);
+        }
+        self.interval = self.interval.add(&term);
+        Some(())
+    }
+
+    /// Real midpoint and a common dyadic radius; sine terms cancel exactly.
+    pub(super) fn enclosure(&self) -> (BigInt, BigInt, BigInt) {
+        let denominator = BigInt::one() << self.bits;
+        let scale = Rational::from_integer(denominator.clone());
+        let low = (&self.interval.lo * &scale).floor().to_integer();
+        let high = (&self.interval.hi * scale).ceil().to_integer();
+        let midpoint: BigInt = (&low + &high) / 2u8;
+        let error = (&midpoint - low).max(high - &midpoint);
+        (midpoint, error, denominator)
+    }
 }
 
 /// Connected analytic control. Evaluate a damped shell via Poisson and

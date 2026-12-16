@@ -198,23 +198,96 @@ impl PhaseRequest {
         (rounded % self.prime).to_u64().ok_or("residue exceeds u64")
     }
 
-    /// Exact control for the handoff. This enumerates the finite box so an
-    /// independent Gaussian backend has a scalar answer to match.
+    /// Evaluate a bounded request with interval-valued Gaussian selectors.
+    /// This conformance backend still visits every digit vector to form
+    /// its coefficient. It is deliberately independent of the exact sum.
+    pub(super) fn certified_residue(&self) -> Result<u64, &'static str> {
+        if self.bounds.iter().any(RangeInclusive::is_empty) {
+            return Ok(0);
+        }
+        let mut axes = Vec::new();
+        let mut cached = std::collections::BTreeMap::new();
+        let mut volume = BigUint::from(1u8);
+        for bound in &self.bounds {
+            let diameter = i128::from(*bound.end()) - i128::from(*bound.start());
+            let center = i128::from(*bound.start()) + diameter / 2;
+            let radius = u32::try_from((diameter + 1) / 2).map_err(|_| "Gaussian box too wide")?;
+            volume *= BigUint::from((diameter + 1) as u128);
+            axes.push((center, radius));
+        }
+        let mut weight_bound = volume * self.prime;
+        for (_, values) in &self.tables {
+            let Some(maximum) = values.iter().max() else {
+                return Ok(0);
+            };
+            weight_bound *= maximum;
+        }
+        if weight_bound.is_zero() {
+            return Ok(0);
+        }
+        let bits = u32::try_from(weight_bound.bits().saturating_add(24))
+            .map_err(|_| "Gaussian precision bound too large")?;
+        for &(_, radius) in &axes {
+            if let std::collections::btree_map::Entry::Vacant(entry) = cached.entry(radius) {
+                entry.insert(
+                    super::precision::gaussian_selectors(radius, bits)
+                        .ok_or("Gaussian box or precision exceeds the conformance backend")?,
+                );
+            }
+        }
+        let centers: Vec<_> = axes.iter().map(|&(center, _)| center).collect();
+        let selectors: Vec<_> = axes.iter().map(|&(_, radius)| &cached[&radius]).collect();
+        let mut sum = if let Some(first) = selectors.first() {
+            first.sum()
+        } else {
+            // The zero-dimensional query contains exactly one digit vector.
+            return Ok((self.coefficient(&[])? % self.prime).to_u64().unwrap());
+        };
+        self.visit(&mut Vec::new(), &mut |digits| {
+            let coefficient = self.coefficient(digits)?;
+            if !coefficient.is_zero() {
+                let offsets: Vec<_> = digits
+                    .iter()
+                    .zip(&centers)
+                    .map(|(&x, &center)| (i128::from(x) - center).unsigned_abs() as usize)
+                    .collect();
+                sum.add(&selectors, &offsets, coefficient)
+                    .ok_or("invalid Gaussian selector")?;
+            }
+            Ok(())
+        })?;
+        let (real, error, denominator) = sum.enclosure();
+        self.rounded_residue(&real, &0u8.into(), &error, &denominator)
+    }
+
+    /// Exact control for the handoff.
     pub(super) fn replay(&self) -> Result<u64, &'static str> {
-        let sum = self.sum(&mut Vec::with_capacity(self.bounds.len()))?;
+        let mut sum = BigUint::zero();
+        self.visit(&mut Vec::new(), &mut |digits| {
+            sum += self.coefficient(digits)?;
+            Ok(())
+        })?;
         (sum % self.prime).to_u64().ok_or("residue exceeds u64")
     }
 
-    fn sum(&self, digits: &mut Vec<i64>) -> Result<BigUint, &'static str> {
+    fn visit(
+        &self,
+        digits: &mut Vec<i64>,
+        consume: &mut impl FnMut(&[i64]) -> Result<(), &'static str>,
+    ) -> Result<(), &'static str> {
         if let Some(bound) = self.bounds.get(digits.len()) {
-            let mut sum = BigUint::zero();
             for x in bound.clone() {
                 digits.push(x);
-                sum += self.sum(digits)?;
+                self.visit(digits, consume)?;
                 digits.pop();
             }
-            return Ok(sum);
+            Ok(())
+        } else {
+            consume(digits)
         }
+    }
+
+    fn coefficient(&self, digits: &[i64]) -> Result<BigUint, &'static str> {
         if self
             .windows
             .iter()
@@ -233,6 +306,40 @@ impl PhaseRequest {
         let index = phase.to_usize().ok_or("phase index is out of range")?;
         Ok(weight * self.roots[index])
     }
+}
+
+/// Feed an explicit range of field weights into the certified scalar backend.
+#[allow(
+    dead_code,
+    reason = "the sibling sphere recovery example uses this adapter"
+)]
+pub(super) fn certify_weights(prime: u64, weights: Vec<BigUint>) -> Result<u64, &'static str> {
+    if weights.is_empty() {
+        return Ok(0);
+    }
+    let last = i64::try_from(weights.len() - 1).map_err(|_| "weight range too wide")?;
+    // The phase is constant 0 in this special case. No primitive-root
+    // construction is needed to select the multiplicative identity.
+    PhaseRequest {
+        prime,
+        roots: vec![1],
+        bounds: vec![0..=last],
+        phase: Form {
+            constant: 0.into(),
+            linear: vec![0.into()],
+            quadratic: vec![],
+        },
+        windows: vec![],
+        tables: vec![(
+            Form {
+                constant: 0.into(),
+                linear: vec![1.into()],
+                quadratic: vec![],
+            },
+            weights,
+        )],
+    }
+    .certified_residue()
 }
 
 pub(super) fn fixture() -> Result<(PhaseRequest, u64), &'static str> {
@@ -284,6 +391,7 @@ mod tests {
     fn lowered_node_matches_direct_products_with_signed_exponents_and_shell_weights() {
         let (request, expected) = fixture().unwrap();
         assert_eq!(request.replay(), Ok(expected));
+        assert_eq!(request.certified_residue(), Ok(expected));
         assert_ne!(expected, 0);
         let json = request.request_json();
         assert_eq!(json["format"], "zhang-scalar-phase-v1");
@@ -316,6 +424,19 @@ mod tests {
             request.rounded_residue(&(-1).into(), &0i8.into(), &1i8.into(), &16i8.into()),
             Ok(0)
         );
+    }
+
+    #[test]
+    fn gaussian_enclosure_preserves_modular_cancellation_and_multiplicity() {
+        assert_eq!(
+            certify_weights(47, vec![46u8.into(), 1u8.into(), 0u8.into()]),
+            Ok(0)
+        );
+        assert_eq!(
+            certify_weights(47, vec![46u8.into(), 46u8.into(), 1u8.into()]),
+            Ok(46)
+        );
+        assert_eq!(certify_weights(47, vec![]), Ok(0));
     }
 
     #[test]

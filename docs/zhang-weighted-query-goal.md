@@ -1,46 +1,47 @@
-# Goal for Zhang's weighted net queries
+# Codex goals for Zhang's weighted net queries
 
-Build a certified evaluator for weighted elliptic-net sphere queries and use
-its results to recover the least discrete logarithm from curve coordinates.
-First validate against exhaustive CPU queries on small prime and binary
-curves. Then check bounded queries on ECC2K-130, ECC2-130 and ECCp-130.
-Measure solver throughput on the RTX PRO 4500 after the GPU execution path
-passes the same checks. [pcc:unverified]
+1. **Validate bounded Gaussian-backed recovery on CPU.** Compare answers
+   with independent finite-field arithmetic. Check scalar recovery on F47,
+   absence in independent 7-torsion, cancellation, and signed exponents.
+   Exercise the same tests through the published Cargo examples.
+2. **Replace explicit sphere-term enumeration for one bounded query family.**
+   Compile the constraints and coefficient tables without evaluating every
+   digit vector. Compare the certified result with the exhaustive reference
+   on frozen queries, including cancellation and repeated representations.
+   Record how many coefficients and Gaussian calls each evaluation uses.
+3. **Extend the verified query family.** Work from small binary and prime-field
+   controls to bounded queries on ECC2K-130, ECC2-130 and ECCp-130. Check
+   expected support and recovered witnesses with independent point arithmetic.
+   [pcc:unverified]
 
-## Acceptance checks
+The current work is CPU correctness. Challenge-scale solving and RTX PRO 4500
+throughput remain later milestones. Measure GPU throughput after the GPU path
+passes the same query and recovery checks. [pcc:unverified]
 
-- Check signed net values and regularized weights at zeros and away from
-  zeros. Use independent curve-group arithmetic for the expected support.
-- Convert the weighted query to finite constraints and quadratic phases.
-  Certify the Gaussian error bounds, then round and reconstruct each scalar
-  node. Compare complete query answers with the exhaustive evaluator,
-  including zero sums and cancellation.
-- Route every search and digit-recovery query through the certified evaluator.
-  Check the returned scalar by computing [k]P and check at least one
-  no-solution case in a noncyclic group.
-- Keep kernel, query and full-solver throughput separate. Report measured
-  workload sizes and include setup, transfers and recovery.
-  [pcc:unverified]
-
-Draft PR #2968 builds on PR #2963. The existing Rust reference and the separate
+Draft PR #2968 builds on PR #2963. The existing Rust reference and separate
 Lean replay provide test oracles. The published Lean policy takes its
 finite-scan branch at all three Certicom field sizes. [pcc:unverified]
 
-## First integration checkpoint
+## Current integration
 
-The `zhang_query` example lowers products of nonzero auxiliary-field bases
-with signed quadratic exponents to one quadratic phase. A request passes
-along the inclusive box, windows and coefficient tables. The fixture checks
-the lowered sum against independently evaluated field products. The rounding
-interface checks that a backend's reported enclosure admits the required
-nonnegative integer. The connected fixture still obtains its result through
-exact enumeration. [pcc:unverified]
+The scalar-node example lowers signed powers to a quadratic phase and
+retains the box, windows and weight tables. The conformance evaluator
+forms rational enclosures for individual Gaussian residue selectors with
+Fourier inversion and an explicit bound on the positive aliases. It combines
+those intervals and certifies integer rounding. It still visits each digit
+vector to form the coefficient. [pcc:unverified]
+
+The F47 recovery example now uses that backend for sphere and digit queries.
+Sphere terms are still enumerated to form the requests. Repeated
+representations of a scalar are counted with their multiplicities.
+[pcc:unverified]
 
 From `suite/`:
 
 ```sh
-exp build -- cargo test --locked --release --example zhang_query
-exp build -- cargo build --locked --release --example zhang_query
+exp build -- cargo test --locked --release --example zhang_query --example zhang_reference
+exp build -- cargo build --locked --release --example zhang_query --example zhang_reference
 target/release/examples/zhang_query
 target/release/examples/zhang_query --request
+target/release/examples/zhang_reference --certified-recovery
 ```
