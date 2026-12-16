@@ -6556,3 +6556,69 @@ fn cm19_correction_cost() {
     println!("{}", serde_json::json!({"options":options}));
     super::eleven::correction_cost(options);
 }
+
+type Augment = [[i64; 10]; 10];
+fn augment(sigma: [usize; 11]) -> Augment {
+    std::array::from_fn(|i| {
+        std::array::from_fn(|j| i64::from(sigma[j] == i) - i64::from(sigma[10] == i))
+    })
+}
+fn rotate_eleven() -> [usize; 11] {
+    std::array::from_fn(|i| (i + 1) % 11)
+}
+fn trace_kernel_polynomial() -> [i128; 21] {
+    let shift = augment(rotate_eleven());
+    let f: [[i128; 20]; 20] = std::array::from_fn(|i| {
+        std::array::from_fn(|j| i128::from(shift[i / 2][j / 2]) * [[0, -7], [1, -3]][i % 2][j % 2])
+    });
+    let mut power: [[i128; 20]; 20] =
+        std::array::from_fn(|i| std::array::from_fn(|j| i128::from(i == j)));
+    let mut traces = [0i128; 21];
+    let mut c = [0i128; 21];
+    c[0] = 1;
+    for k in 1..=20 {
+        power = std::array::from_fn(|i| {
+            std::array::from_fn(|j| (0..20).map(|t| power[i][t] * f[t][j]).sum())
+        });
+        traces[k] = (0..20).map(|i| power[i][i]).sum();
+        let sum: i128 = (1..=k).map(|i| traces[i] * c[k - i]).sum();
+        assert_eq!(sum % k as i128, 0);
+        c[k] = -sum / k as i128;
+    }
+    c
+}
+#[test]
+fn cm19_prime_descent() {
+    let c = trace_kernel_polynomial();
+    let mut t = [0i128; 12];
+    t[0] = 2;
+    t[1] = -3;
+    for i in 2..=11 {
+        t[i] = -3 * t[i - 1] - 7 * t[i - 2];
+    }
+    let mut full = [0i128; 23];
+    full[0] = 1;
+    full[11] = -t[11];
+    full[22] = 7i128.pow(11);
+    let mut rem = full;
+    for i in 0..=20 {
+        assert_eq!(rem[i], c[i]);
+        rem[i + 1] -= 3 * c[i];
+        rem[i + 2] -= 7 * c[i];
+    }
+    assert_eq!(&rem[21..], &[0, 0]);
+    assert_eq!(full.iter().sum::<i128>(), i128::from(CYCLIC_SIZE));
+    assert_eq!(c.iter().sum::<i128>(), i128::from(11 * K_ORDER));
+    let trace = frobenius_value([1; 11]);
+    assert_eq!(full_action(ONE.map(|x| mul(x, trace)))[0] % 121, 11);
+    assert_eq!(full_action(ONE.map(|x| mul(x, trace)))[0] % K_ORDER, 0);
+    assert_eq!(norm(trace), 11 * K_ORDER);
+    assert_eq!(
+        gcd(Z::from(CYCLIC_SIZE), Z::from(FULL_FROBENIUS - 1)),
+        Z::from(11)
+    );
+    println!(
+        "{}",
+        serde_json::json!({"descending":c,"power_trace":t[11],"order":norm(trace),"trace":trace})
+    );
+}
