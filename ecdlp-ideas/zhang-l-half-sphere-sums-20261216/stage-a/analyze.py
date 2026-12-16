@@ -61,6 +61,11 @@ def main():
             if r["kind"] == "absence":
                 # the companion is a positive solve, not a shifted control
                 ctl_txt = "companion ok" if (ctl["order_matches"] and ctl["log_matches"] and not ctl["bad_witnesses"]) else "companion FAILED"
+            elif "sphere" not in p2["path"]:
+                # the control shifts the logarithm *table*; an instance solved
+                # entirely by enumeration has no table, so the control is not
+                # applicable there (protocol section 3, "Negative control")
+                ctl_txt = "n/a (no sphere block, no table)"
             else:
                 controls_total += 1
                 failed = (ctl["log"] != r["expected_log"]) or bool(ctl["bad_witnesses"])
@@ -88,7 +93,7 @@ def main():
         f"P2: {p2_ok}/{p2_total} instances with order and logarithm (or absence) recovered and no bad witness.",
         f"Negative controls: {controls_failed_as_required}/{controls_total} failed as required.",
         f"ECC2K-130 spot checks: {spot_pass}/{spot_total} all-pass.",
-        f"Outcome word: **{outcome}**.",
+        f"Outcome word: **{outcome}**. [pcc:unverified]",
     ]
     text = "\n".join(summary) + "\n\n" + "\n".join(lines) + "\n\n" + "\n".join(spot_lines) + "\n"
     if excluded:

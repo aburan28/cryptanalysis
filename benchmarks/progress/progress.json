@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261215T1721Z-hec-fq2mul",
+  "latest_record": "20261216T1844Z-zhang-stage-a-sphere-sum",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 98,
+    "measured": 99,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11100,6 +11100,144 @@
       ],
       "problem": "xedni:lift-success-toy-primes",
       "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 16.0,
+      "latest": 16.0,
+      "latest_derived": {},
+      "metric": "ecc2k130_weights_with_predicted_support",
+      "points": [
+        {
+          "commit": "7625d8a09b25",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": 16,
+          "record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Stage A: Zhang sphere-sum search layer confirmed exactly on the ECC2K-130 family at toy sizes (21/21 instances, 0 of 1,666,688 support violations, 16/16 controls failed as required) and on 16/16 planted ECC2K-130 weights at 131 bits; brute-force instrument, no cost claim",
+          "value": 16.0
+        }
+      ],
+      "problem": "zhang-l-half-sphere-sum-search-layer",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1978493.0,
+      "latest": 1978493.0,
+      "latest_derived": {},
+      "metric": "omega_evaluations_search",
+      "points": [
+        {
+          "commit": "7625d8a09b25",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": null,
+          "record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Stage A: Zhang sphere-sum search layer confirmed exactly on the ECC2K-130 family at toy sizes (21/21 instances, 0 of 1,666,688 support violations, 16/16 controls failed as required) and on 16/16 planted ECC2K-130 weights at 131 bits; brute-force instrument, no cost claim",
+          "value": 1978493.0
+        }
+      ],
+      "problem": "zhang-l-half-sphere-sum-search-layer",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "p1_support_violations",
+      "points": [
+        {
+          "commit": "7625d8a09b25",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": 17,
+          "record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Stage A: Zhang sphere-sum search layer confirmed exactly on the ECC2K-130 family at toy sizes (21/21 instances, 0 of 1,666,688 support violations, 16/16 controls failed as required) and on 16/16 planted ECC2K-130 weights at 131 bits; brute-force instrument, no cost claim",
+          "value": 0.0
+        }
+      ],
+      "problem": "zhang-l-half-sphere-sum-search-layer",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 21.0,
+      "latest": 21.0,
+      "latest_derived": {},
+      "metric": "p2_instances_recovered",
+      "points": [
+        {
+          "commit": "7625d8a09b25",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": 21,
+          "record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Stage A: Zhang sphere-sum search layer confirmed exactly on the ECC2K-130 family at toy sizes (21/21 instances, 0 of 1,666,688 support violations, 16/16 controls failed as required) and on 16/16 planted ECC2K-130 weights at 131 bits; brute-force instrument, no cost claim",
+          "value": 21.0
+        }
+      ],
+      "problem": "zhang-l-half-sphere-sum-search-layer",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 2643.7,
+      "latest": 2643.7,
+      "latest_derived": {},
+      "metric": "run_wall",
+      "points": [
+        {
+          "commit": "7625d8a09b25",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": null,
+          "record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Stage A: Zhang sphere-sum search layer confirmed exactly on the ECC2K-130 family at toy sizes (21/21 instances, 0 of 1,666,688 support violations, 16/16 controls failed as required) and on 16/16 planted ECC2K-130 weights at 131 bits; brute-force instrument, no cost claim",
+          "value": 2643.7
+        }
+      ],
+      "problem": "zhang-l-half-sphere-sum-search-layer",
+      "unit": "wall_s"
+    },
+    {
+      "better": "neutral",
+      "first": 70425621.0,
+      "latest": 70425621.0,
+      "latest_derived": {},
+      "metric": "sphere_queries",
+      "points": [
+        {
+          "commit": "7625d8a09b25",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": null,
+          "record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Stage A: Zhang sphere-sum search layer confirmed exactly on the ECC2K-130 family at toy sizes (21/21 instances, 0 of 1,666,688 support violations, 16/16 controls failed as required) and on 16/16 planted ECC2K-130 weights at 131 bits; brute-force instrument, no cost claim",
+          "value": 70425621.0
+        }
+      ],
+      "problem": "zhang-l-half-sphere-sum-search-layer",
+      "unit": "count"
     }
   ],
   "units": {

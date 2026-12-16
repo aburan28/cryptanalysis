@@ -76,7 +76,7 @@ Weierstrass form; the ECC2K family is `y^2 + xy = x^3 + a x^2 + 1`.
   eight places: logarithm column `k`, `k+1`, `k-1`, `k+r`; order column
   `0`, `1`, `r`, `r-1`. Expected support: nonzero at `k`, `k+r`, `0`, `r`;
   zero elsewhere. This is Proposition 3.2 at 131 bits; no search is run
-  there, and none could be.
+  there, and none could be. [pcc:unverified]
 
 Unit tests committed with the module and run before the data: the paper's
 Example 3.3 (`F_13`, `P = (4,2)`, endpoints 0, 1, 4, 9: `Omega = 10, 0,
@@ -88,7 +88,7 @@ irreducibility of the toy polynomials; the Lucas-sequence order
 (3.4) on large triples, (3.6) and (3.7); `Omega` support on both columns
 of Koblitz-13; end-to-end sphere solves on Koblitz-13 (with its negative
 control) and on `F_4099`; and two nonzero and two zero `Omega` values on
-ECC2K-130 at 131 bits.
+ECC2K-130 at 131 bits. [pcc:unverified]
 
 ## 3. Population and arms
 
@@ -123,7 +123,7 @@ gives `#E = 2 l^2` and full rational `l`-torsion. `P, Q` independent of
 order `l`: expected order `l`, expected **absence**. A positive companion
 `Q' = [k]P` on the same block is solved as well. (The odd blocks of the
 ECC2K family are cyclic, so absence cannot occur there; this is the one
-characteristic-`p` instance with no other substitute.)
+characteristic-`p` instance with no other substitute.) [pcc:unverified]
 
 **ECC2K-130 spot checks.** 2 planted logarithms, 8 weights each, as in
 Section 2.
@@ -131,7 +131,7 @@ Section 2.
 **Negative control.** Each panel and cross-check instance is solved a
 second time with the logarithm table's support shifted by one
 (`lookup(i) = Omega(i+1)`, points unshifted). The sphere search must then
-find nothing or extract witnesses that fail the point check.
+find nothing or extract witnesses that fail the point check. [pcc:unverified]
 
 **Positive control.** The exact expected answer from the generator and the
 group check on every witness; the companion solve on the absence curve.
