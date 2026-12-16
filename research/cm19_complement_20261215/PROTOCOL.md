@@ -857,3 +857,11 @@ Use the norm on ideal classes to the narrow class group and the GS unit signatur
 ### GV explicit test fixed after GU
 
 Set Q=(π=9,σ=2) over 23 and let τ send its residue pair to (9,4) while fixing π. Test the norm-one ideal I=Q conj(τQ)/(conj(Q) τQ). Were it principal, GS would allow a generator of relative norm one. Multiplying by 23 gives an integer with all absolute values 23, supported modulo 23 only at the two denominator primes. Enumerate the two inverse Fourier coefficients modulo 23, then all compatible integral lifts in the trace bound with constant coefficient fixed to zero. Check the full relative norm on survivors. If nonprincipal, determine its order by the GU count and Galois action. Verify the support against F=1 and give an explicit route to rational-point-preserving representatives. Same limits as AC. [pcc:unverified]
+
+## GW. A single rational-point-preserving source cycle
+
+Determine the five-component of C by relative norms to the elliptic field. If C generates all 55 source classes, use one fixed degree-23¹⁰ transition to visit them and verify the local polarization and rational retention conditions. Compare with all 1,024 choices of one prime per conjugate pair above 23. Test the family count for non-axis exceptional quotients over all 55 sources, proving any geometric separation at the target level. Same limits as AC. [pcc:unverified]
+
+## GX. Connect the exceptional families across the 23-cycle
+
+Using the GW transition, transport a fixed admissible graph and determine the wraparound ratio modulo unit ratios without assuming an explicit generator of the principal 55th power. Test whether the resulting graph cycles can be joined by the FW degree-eleven maps. Give a constructive transitivity bound or preserve the obstruction. Distinguish polarized class returns from rational actions. Same limits as AC. [pcc:unverified]
