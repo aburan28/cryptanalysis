@@ -1,0 +1,17 @@
+error[E0282]: type annotations needed for `std::vec::Vec<_>`
+    --> suite/tests/cm19/kernels.rs:6655:13
+     |
+6655 |         let mut line = Vec::new();
+     |             ^^^^^^^^
+...
+6661 |             for &[p, q] in &line {
+     |                  ------ type must be known at this point
+     |
+help: consider giving `line` an explicit type, where the type for type parameter `T` is specified
+     |
+6655 |         let mut line: std::vec::Vec<T> = Vec::new();
+     |                     ++++++++++++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0282`.

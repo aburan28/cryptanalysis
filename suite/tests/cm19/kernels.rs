@@ -6622,3 +6622,58 @@ fn cm19_prime_descent() {
         serde_json::json!({"descending":c,"power_trace":t[11],"order":norm(trace),"trace":trace})
     );
 }
+
+fn augmentation_product(a: Augment, b: Augment) -> Augment {
+    std::array::from_fn(|i| std::array::from_fn(|j| (0..10).map(|k| a[i][k] * b[k][j]).sum()))
+}
+fn gram_permutation(s: [usize; 11]) {
+    let a = augment(s);
+    let g = std::array::from_fn(|i| std::array::from_fn(|j| 1 + i64::from(i == j)));
+    let at = std::array::from_fn(|i| std::array::from_fn(|j| a[j][i]));
+    assert_eq!(augmentation_product(at, augmentation_product(g, a)), g);
+    for row in a {
+        assert_eq!(row.iter().sum::<i64>().rem_euclid(11), 1);
+    }
+}
+#[test]
+fn cm19_principal_lines() {
+    for i in 0..10 {
+        let mut s = std::array::from_fn(|j| j);
+        s.swap(i, i + 1);
+        gram_permutation(s);
+    }
+    let g: Augment = std::array::from_fn(|i| std::array::from_fn(|j| 1 + i64::from(i == j)));
+    let inverse = std::array::from_fn(|i| std::array::from_fn(|j| 11 * i64::from(i == j) - 1));
+    let scaled = augmentation_product(g, inverse);
+    assert_eq!(
+        scaled,
+        std::array::from_fn(|i| std::array::from_fn(|j| 11 * i64::from(i == j)))
+    );
+    let mut stable = Vec::new();
+    let mut covered = std::collections::BTreeSet::new();
+    for [x, y] in (0..11).map(|k| [1, k]).chain([[0, 1]]) {
+        let mut line: Vec<[i64; 2]> = Vec::new();
+        for k in 0..11 {
+            let v = [x * k % 11, y * k % 11];
+            if k > 0 {
+                assert!(covered.insert(v));
+            }
+            for &[p, q] in &line {
+                assert_eq!((p * v[1] - q * v[0]) % 11, 0);
+            }
+            line.push(v);
+        }
+        let f = |[a, b]: [i64; 2]| [a, 7 * b % 11];
+        if line.contains(&f([x, y])) {
+            let fixed = line.iter().filter(|&&v| f(v) == v).count();
+            stable.push(([x, y], fixed));
+        }
+    }
+    assert_eq!(covered.len(), 120);
+    assert_eq!(stable, vec![([1, 0], 11), ([0, 1], 1)]);
+    assert_ne!(K_ORDER % 11, 0);
+    println!(
+        "{}",
+        serde_json::json!({"stable":stable,"covered":covered.len(),"generators":10})
+    );
+}
