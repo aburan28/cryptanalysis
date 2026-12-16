@@ -5142,6 +5142,9 @@ fn small_convolution(x: Tower, h: Tower) -> Tower {
     Tower::normalize(w)
 }
 fn line_slot(q: TowerPoint, p: TowerPoint, table: &TowerTuple) -> Option<usize> {
+    line_compare(q, p, table, false)
+}
+fn line_compare(q: TowerPoint, p: TowerPoint, table: &TowerTuple, filter: bool) -> Option<usize> {
     if q == p {
         return Some(0);
     }
@@ -5162,7 +5165,9 @@ fn line_slot(q: TowerPoint, p: TowerPoint, table: &TowerTuple) -> Option<usize> 
     let v = x.minus(a);
     table.iter().position(|t| {
         t.is_some_and(|(h, r)| {
-            (h, r) != neg && small_convolution(u, h).plus(small_convolution(v, r)) == lhs
+            (h, r) != neg
+                && (!filter || plus(first_coefficient(u, h), first_coefficient(v, r)) == lhs.0[0])
+                && small_convolution(u, h).plus(small_convolution(v, r)) == lhs
         })
     })
 }
@@ -5211,4 +5216,65 @@ fn subfield_comparison(tests: &[SlotTest]) {
 #[test]
 fn cm19_subfield_line() {
     subfield_comparison(&[numerator_slot, line_slot]);
+}
+
+fn first_coefficient(x: Tower, h: Tower) -> Element {
+    let mut value = digits(0);
+    for (i, s) in h.0.into_iter().enumerate() {
+        assert_eq!(s, digits(s[0]));
+        let j = (11 - i) % 11;
+        if j < 10 {
+            value = plus(value, scale(s[0], x.0[j]));
+        }
+        if i > 0 {
+            value = plus(value, scale(-s[0], x.0[10 - i]));
+        }
+    }
+    value
+}
+fn filtered_slot(q: TowerPoint, p: TowerPoint, table: &TowerTuple) -> Option<usize> {
+    line_compare(q, p, table, true)
+}
+#[test]
+fn cm19_filtered_line() {
+    let tests: [SlotTest; 3] = [numerator_slot, line_slot, filtered_slot];
+    subfield_comparison(&tests);
+    let _ = take_cost();
+    let (p, rows) = tower_fixture();
+    let table = eigen_table();
+    let mut panel = Vec::new();
+    for k in [1, 13] {
+        let base = p.map(|v| tower_multiple(k, v));
+        for (j, q) in rows.iter().enumerate() {
+            let diff = tower_diff(q, &p);
+            for sign in [1, -1] {
+                let v = std::array::from_fn(|i| {
+                    tower_sum(base[i], diff[i].map(|(x, y)| (x, y.scale(sign))))
+                });
+                panel.push((k, j, sign, v, base));
+            }
+        }
+    }
+    let setup = take_cost();
+    let mut totals = [[0; 4]; 3];
+    let mut regressions = 0;
+    for (k, j, sign, q, expected) in panel {
+        let mut costs = [[0; 2]; 3];
+        for (i, method) in tests.into_iter().enumerate() {
+            assert_eq!(slot_admit(&q, j, &table, method), Some(expected));
+            let cost = take_cost();
+            for (a, b) in totals[i].iter_mut().zip(cost) {
+                *a += b;
+            }
+            costs[i] = base_counts(cost, 0);
+        }
+        if costs[2][0] > costs[1][0] {
+            regressions += 1;
+        }
+        println!("{}", json!({"anchor":k,"level":j,"sign":sign,"base":costs}));
+    }
+    println!(
+        "{}",
+        json!({"panel_setup":setup,"expanded":totals.map(|c|base_counts(c,0)),"regressions":regressions})
+    );
 }
