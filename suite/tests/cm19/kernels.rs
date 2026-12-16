@@ -8913,3 +8913,51 @@ fn cm19_scalar_recovery() {
     let (a, b) = scalar_recovery();
     assert!(a.iter().all(|i| !b.contains(i)));
 }
+
+fn lift_power(k: usize) -> LiftResidues {
+    let mut v = [1, 0, 0, 0];
+    for _ in 0..k {
+        v = std::array::from_fn(|i| 7 * (v[i] + if i == 0 { 0 } else { v[i - 1] }) % 11);
+    }
+    let [a, b] = orbit_power([0, 1], k as i64);
+    [v[0], v[1], v[2], v[3], a, b]
+}
+fn verify_recovery(pos: &[usize], neg: &[usize]) {
+    assert_eq!(pos.len(), neg.len() + 1);
+    let degree = *pos.iter().chain(neg).max().unwrap();
+    let mut coefficients = vec![0i64; degree + 1];
+    for &k in pos {
+        coefficients[k] += 1;
+    }
+    for &k in neg {
+        coefficients[k] -= 1;
+    }
+    let mut poly = coefficients.clone();
+    for _ in 0..4 {
+        for j in (1..poly.len()).rev() {
+            poly[j - 1] = (poly[j - 1] + 7 * poly[j]).rem_euclid(11);
+        }
+        assert_eq!(poly.remove(0), 0);
+    }
+    let (f, _) = frobenius_shift();
+    for (_, basis) in exceptional_components(&positive_geometric(REAL_WITNESS)) {
+        for v in basis {
+            let mut w = [0; 20];
+            for &c in coefficients.iter().rev() {
+                let x = apply_l(&f, w);
+                w = std::array::from_fn(|i| residue_l(x[i] + c * v[i]));
+            }
+            assert_eq!(w, [0; 20]);
+        }
+    }
+}
+#[test]
+fn cm19_full_recovery() {
+    let (a, b) = scalar_recovery();
+    let scale = |v: Vec<usize>| v.into_iter().map(|i| 11 * i).collect::<Vec<_>>();
+    verify_recovery(&scale(a), &scale(b));
+    let powers: Vec<_> = (0..=32).map(lift_power).collect();
+    if let Some((x, y)) = lift_search(&powers) {
+        verify_recovery(&x, &y);
+    }
+}
