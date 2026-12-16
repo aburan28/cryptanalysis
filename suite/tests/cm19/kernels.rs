@@ -8796,3 +8796,30 @@ fn cm19_shared_coordinate() {
         serde_json::json!({"degree":degree.to_string(),"orders":orders,"literal":literal,"action":b,"inverse":inv,"period":period,"reduced":[small_representative(b),small_representative(inv)]})
     );
 }
+
+#[test]
+fn cm19_shared_coordinate_cost() {
+    let (_, literal, b) = shared_coordinate();
+    let inv = dual_period(b).1;
+    let center = |x| {
+        [
+            if x > TRACE_SIZE / 2 {
+                x - TRACE_SIZE
+            } else {
+                x
+            },
+            0,
+        ]
+    };
+    let options = [
+        [center(b), center(inv)],
+        [literal, small_representative(inv)],
+        [small_representative(b), small_representative(inv)],
+    ];
+    for [x, y] in options {
+        assert_eq!(source_scalar(x), b);
+        assert_eq!(source_scalar(y), inv);
+    }
+    println!("{}", serde_json::json!({"options":options}));
+    super::eleven::quotient_source_cost(&options);
+}
