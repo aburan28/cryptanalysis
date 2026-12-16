@@ -773,3 +773,11 @@ Use the nine quadratic residues modulo nineteen to form the norm of 1−ζ₁₉
 ## GB. Bounded simultaneous corrections
 
 Meet in the middle on signed exponents of the nine non-sign generators in GA and FZ. Allow the free global sign. Search the symmetric box of radius 15 for each of the two FZ targets, certifying least maximum absolute exponent inside the box and breaking ties by exponent one-norm. Preserve a miss. Recheck successful words by component powers and separately via the cyclotomic ring modulo the relevant primes. Distinguish exponent length from coordinate cost. Same limits as AC. [pcc:unverified]
+
+## GC. A shared rational coordinate through every quotient
+
+Seek an F7 homomorphism A→A that factors through every composite quotient A→Yⱼ→B with j from zero to four, and is bijective on D. Use the full CM order and projection of the graph onto both exceptional components to obtain a degree lower bound. Test θβ as witness and bound the extra ideal factor at eleven independently by residue degrees. Check the resulting endomorphism degree by a determinant on the geometric coordinates and verify the rational restriction two ways. Distinguish a faithful coordinate on rational points from a geometric embedding. Same limits as AC. [pcc:unverified]
+
+## GD. Matched cost for the shared rational coordinate
+
+If GC succeeds, compute its forward and inverse actions on the two source-coordinate panels of FQ. Compare centered scalars, the literal forward order element and a reduced inverse, and two reduced elements. Validate against independent scalar multiplication, charge setup and report all panels including regressions. State which evaluations use the source identification and which need a quotient representative. Same limits as AC. [pcc:unverified]
