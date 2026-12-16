@@ -212,6 +212,63 @@ use num_rational::BigRational;
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::cryptanalysis::ecc2k130_l12_prefix::{
+        search_log_from_prefix_distinguished, search_order_from_prefix, LogPrefixOutcome,
+        PrefixOracle, PrefixShift,
+    };
+    use num_traits::Zero;
+
+    struct ProfileSupportOracle {
+        order: BigUint,
+        log: BigUint,
+        m: u32,
+    }
+
+    impl PrefixOracle for ProfileSupportOracle {
+        type Weight = F2mElement;
+        fn prefix(&mut self, shift: PrefixShift, n: &BigUint) -> F2mElement {
+            let one = F2mElement::one(self.m);
+            let zero = F2mElement::zero(self.m);
+            let parity: bool = match shift {
+                PrefixShift::Zero => {
+                    // A(0) plus number of positive multiples of order < N.
+                    let mut count = if n.is_zero() { 0u64 } else { 1u64 };
+                    if n > &BigUint::from(1u8) {
+                        let upper = n - BigUint::from(1u8);
+                        let q = &upper / &self.order;
+                        count += q.to_u64().unwrap_or(0) % 2;
+                    }
+                    count % 2 == 1
+                }
+                PrefixShift::MinusE2 => {
+                    // For N <= r, the single shifted support lies at log.
+                    n > &self.log
+                }
+            };
+            if parity { one } else { zero }
+        }
+    }
+
+    #[test]
+    fn ecc2k130_profile_prefix_driver_recovers_order_and_log_without_full_search() {
+        let order = BigUint::parse_bytes(
+            b"680564733841876926932320129493409985129",
+            10,
+        )
+        .unwrap();
+        let log = BigUint::from(3u8);
+        let mut oracle = ProfileSupportOracle {
+            order: order.clone(),
+            log: log.clone(),
+            m: 131,
+        };
+        let out = search_order_from_prefix(&mut oracle, &order).expect("profile order driver");
+        assert_eq!(out.value, order);
+        match search_log_from_prefix_distinguished(&mut oracle, &out.value) {
+            LogPrefixOutcome::Found(l) => assert_eq!(l.value, log),
+            LogPrefixOutcome::Absent { .. } => panic!("profile log absent"),
+        }
+    }
 
     #[test]
     fn ecc2k130_actual_field_component_pipeline_end_to_end() {
