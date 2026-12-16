@@ -4,7 +4,11 @@
 use num_bigint::{BigInt, Sign};
 use num_traits::Zero;
 
-use crate::cryptanalysis::ecc2k130_l12_gaussian_int::{reduce_gaussian, GaussianInt};
+use crate::cryptanalysis::ecc2k130_l12_gaussian_int::{
+    reduce_gaussian, GaussianInt, GaussianQ,
+};
+use num_rational::BigRational;
+use num_traits::One;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct GMod {
@@ -143,6 +147,109 @@ pub fn path_total(
     Ok(total)
 }
 
+
+fn mod_2k(x: &BigInt, k: u64) -> BigInt {
+    let m = BigInt::one() << k;
+    let mut v = x % &m;
+    if v < BigInt::zero() { v += &m; }
+    v
+}
+
+fn odd_inverse_mod_2k(d: &BigInt, k: u64) -> Result<BigInt, String> {
+    let m = BigInt::one() << k;
+    let mut a = mod_2k(d, k);
+    if (&a % 2i32).is_zero() { return Err("even denominator in residue block".into()); }
+    let (mut old_r, mut r) = (a.clone(), m.clone());
+    let (mut old_s, mut s) = (BigInt::one(), BigInt::zero());
+    while !r.is_zero() {
+        let q = &old_r / &r;
+        let nr = &old_r - &q * &r;
+        old_r = r; r = nr;
+        let ns = &old_s - &q * &s;
+        old_s = s; s = ns;
+    }
+    if old_r != BigInt::one() { return Err("denominator not invertible".into()); }
+    a = mod_2k(&old_s, k);
+    Ok(a)
+}
+
+/// Lean `Moment.readMod k` applied to `2^h * x` for a Gaussian rational.
+pub fn read_mod_gaussian_q(k: u64, h: u64, x: &GaussianQ) -> Result<GMod, String> {
+    let scale = BigRational::from_integer(BigInt::one() << h);
+    let re = &x.re * &scale;
+    let im = &x.im * &scale;
+    let lift = |r: &BigRational| -> Result<BigInt, String> {
+        let den = r.denom();
+        if (den % 2i32).is_zero() {
+            return Err("2^h*x still has even denominator".into());
+        }
+        let inv = odd_inverse_mod_2k(den, k)?;
+        Ok(mod_2k(&(r.numer() * inv), k))
+    };
+    let gz = GaussianInt::new(lift(&re)?, lift(&im)?);
+    Ok(GMod::new(k, gz))
+}
+
+/// Common binary scaling exponent for rational transfer blocks and vertices
+/// (Lean `Moment.commonScale`).
+pub fn common_scale_gq_data(
+    blocks: &[Vec<Vec<Vec<GaussianQ>>>],
+    vertices: &[Vec<GaussianQ>],
+) -> u64 {
+    let mut h = 0u64;
+    for fb in blocks {
+        for gb in fb {
+            for row in gb {
+                for x in row { h = h.max(x.height()); }
+            }
+        }
+    }
+    for v in vertices {
+        for x in v { h = h.max(x.height()); }
+    }
+    h
+}
+
+/// Lean `Moment.residueBlocks`: map all rational transfer blocks through
+/// `readMod k (2^h * ·)`.
+pub fn residue_blocks_from_gq(
+    k: u64,
+    h: u64,
+    blocks: &[Vec<Vec<Vec<GaussianQ>>>],
+) -> Result<Vec<Vec<Vec<Vec<GMod>>>>, String> {
+    let states = blocks.len();
+    let mut out = Vec::with_capacity(states);
+    for f in 0..states {
+        let mut rows = Vec::with_capacity(states);
+        for g in 0..states {
+            let mut mat = Vec::with_capacity(blocks[f][g].len());
+            for row in &blocks[f][g] {
+                let mut r = Vec::with_capacity(row.len());
+                for x in row { r.push(read_mod_gaussian_q(k, h, x)?); }
+                mat.push(r);
+            }
+            rows.push(mat);
+        }
+        out.push(rows);
+    }
+    Ok(out)
+}
+
+/// Lean `Moment.residueVector`.
+pub fn residue_vector_from_gq(
+    k: u64,
+    h: u64,
+    vertices: &[Vec<GaussianQ>],
+) -> Result<Vec<Vec<GMod>>, String> {
+    let mut out = Vec::with_capacity(vertices.len());
+    for v in vertices {
+        let mut row = Vec::with_capacity(v.len());
+        for x in v { row.push(read_mod_gaussian_q(k, h, x)?); }
+        out.push(row);
+    }
+    Ok(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -185,4 +292,20 @@ mod tests {
         let direct = vec[0].add(&vec[1]);
         assert_eq!(total, direct);
     }
+    #[test]
+    fn residue_blocks_scale_by_common_height() {
+        let half = BigRational::new(BigInt::from(1u8), BigInt::from(2u8));
+        let quarter = BigRational::new(BigInt::from(1u8), BigInt::from(4u8));
+        let blocks = vec![vec![vec![vec![GaussianQ::new(half.clone(), BigRational::zero())]]]];
+        let verts = vec![vec![GaussianQ::new(quarter.clone(), BigRational::zero())]];
+        let h = common_scale_gq_data(&blocks, &verts);
+        assert_eq!(h, 2);
+        let k = 8u64;
+        let rb = residue_blocks_from_gq(k, h, &blocks).unwrap();
+        let rv = residue_vector_from_gq(k, h, &verts).unwrap();
+        // 2^2 * 1/2 = 2; 2^2 * 1/4 = 1 mod 2^8.
+        assert_eq!(rb[0][0][0][0].z.re, BigInt::from(2u8));
+        assert_eq!(rv[0][0].z.re, BigInt::from(1u8));
+    }
+
 }
