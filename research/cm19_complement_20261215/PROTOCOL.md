@@ -877,3 +877,7 @@ Combine one GW transition with n corrected FW steps. Test least n≥0 yielding o
 ## GZ. A single prime above 23
 
 Search for a totally positive generator of the real prime below Q=(9,2) with norm 23 by a bounded real lattice search and correcting unit signatures as necessary. Certify any positive and its conjugates by exact trace forms. Determine the resulting source class order and whether unit corrections can transport the exceptional slopes across one such transition. Record any nonsquare obstruction. Same limits as AC. [pcc:unverified]
+
+## HA. Class periods for admissible degree-23 maps
+
+For each successful GZ direction use Q²=(δ)C and the GX return, transported by the corresponding field automorphism. Compute the square of the corrected 55-step graph ratio modulo shifts, accounting for the norm-one unit ambiguity and the principal elliptic factor. Determine all possible orders of the ratio itself and check them by enumeration of the norm-one group. Include the conjugate directions and exclude any kernel with a rational fixed point. Test whether a repeated degree-23 step is transitive on polarized classes. Same limits as AC. [pcc:unverified]
