@@ -597,3 +597,11 @@ If a prime dividing N also divides h, use invertibility on the chosen component 
 ## EJ. Exact round trips on the full group
 
 For each power in EH enumerate minimum reversible witnesses with and without separability by the independent completed-shell method through 131. Check the signed adjugate and determine its round-trip scalar on H, including whether that scalar is a sign or Frobenius power. Check whether any pair of minimum lifts gives exact identity on H². Bound when congruence to identity on H² forces equality of integral matrices using the annihilator norm and the completed column bounds. Same limits as AC. [pcc:unverified]
+
+## EK. Scalar rigidity and the first exact return
+
+Prove that a mixed similitude P acting identically on H² is scalar modulo the integer N by combining the chosen and conjugate evaluation ideals. Derive a multiplier threshold below which it must be scalar over the order. Find the least proper multiplier giving identity on H², both unrestricted and separable. Independently test every possible column of (P−I)/α through the larger witness by completed shells and the triangle inequality. Same limits as AC. [pcc:unverified]
+
+## EL. Least exact polarized return after a fixed minimum lift
+
+For each nonidentity EH minimum and its separable version, minimize the multiplier of an integral polarized B such that BA is identity on H². Reduce scalar returns to λ equal to one modulo α and divisible by the denominator ideal of the inverse. Search via the order norm and certify coverage. Use EK to exclude all cheaper nonscalar returns or preserve the remaining gap. Verify exact product, both component actions and separability of each return. Same limits as AC. [pcc:unverified]

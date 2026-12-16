@@ -1287,3 +1287,15 @@ Coprimality of h and N suffices by the polarized adjoint. It characterizes these
 [EH](eh/tests.stdout) at 2b278a38c tested 1,287,920 mixed matrices. For exponents one through ten the minimum reversible multipliers are 21,111,78,131,56,131,78,111,21,1. Requiring separability raises the first and ninth to 67 and the fifth to 87. Every displayed minimum lies within the exhaustive bound. Literal powers of M have multipliers 21ⁿ. The integer matrix C itself has determinant −1 and preserves H² without a polarization requirement. Both controls were checked at every exponent. They need only agree with the minima on rational pairs. [pcc:unverified]
 
 The symmetry follows by replacing A with (−1)ⁿ adj(A), where adj denotes the ordinary adjugate. This has residue C to power −n, the same determinant and the same multiplier since it is the polarized adjoint times det(A)/h of norm one. Applying the correspondence twice restores A. The round trip scales by (−1)ⁿ det(A), which need not act as one on H. [pcc:unverified]
+
+## EI. The first noncoprime bijection
+
+Suppose a prime p divides h and N. Modulo the chosen factor of p the matrix is invertible. The identity A*GA=hG then implies that the conjugate transpose vanishes there since det G=1. Equivalently every entry vanishes at the conjugate root. Up to 924 only p=11 or 23 can occur. For these primes take g=−4−π or 1+2π respectively. Each has norm p and vanishes at the conjugate root alone, so the ideal it generates is exactly that evaluation kernel by index. Thus A=gR with R integral of multiplier h/p. [pcc:unverified]
+
+[EI](ei/tests.stdout) at 5c29c375d compares this reduced determinant search with completed shells at every multiple of either prime through 924. The unique match is 2(−4−π)M at 924. Its determinant acts by 332,212,649 on H. This is an inseparable bijection on the finite square. There is no separable example within the bound. [pcc:unverified]
+
+## EJ. A nontrivial minimum pair always leaves a scalar
+
+[EJ](ej/tests.stdout) at a446f1928 reproduced all minima by joining completed shells. Each minimum has one witness. For powers one to five the signed adjugate returns the scalars −21,111,78,−131,56 respectively. Requiring separability changes −21 to 67 and 56 to −87. Inverse exponents give the same values. None occur among the 22 signed Frobenius actions. Only the identity control returns exactly. [pcc:unverified]
+
+For a mixed similitude P of multiplier h the two completions bound every entry norm by 9h. If P acts as identity on H² then P−I has entries divisible by α=π¹¹−1. Every nonzero entry therefore has norm at least N. Thus 3√h+1 below √N forces equality P=I, excluding a proper return at all tested minimum products. [pcc:unverified]
