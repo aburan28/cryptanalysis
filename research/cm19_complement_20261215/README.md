@@ -1313,3 +1313,17 @@ Fix an EH minimum A at multiplier h. Its determinant is ±h in each case, checke
 For exponents 1 to 5 the least return multipliers are 49,338,331,035, 21,144,575,259, 66,746,376,762, 165,247,711,865 and 24,186,531,208. Choosing the separable forward minima changes the first to 124,982,786,709 and the fifth to 13,477,423,605. All five returns for those separable forward minima are separable. The inverse exponents give the same costs. This optimizes the geometric return for fixed A. The finite group inverse and the direct integer lift have no such presentation requirement. [pcc:unverified]
 
 Build the Exact returns report from reports with two passes of pdflatex on run-20261216T0004Z/return.tex. The [integrated target](combined-el/tests.stdout) and [isolated lint](lint-el/command) share a source revision.
+
+## EM. Primitive determinants in the joint problem
+
+For variable forward A with residue C and exact return B the EL example gives L≤21·49,338,331,035. By EK every competitor within the bound has BA=λI with λ=1+αz. Thus |z|≤(√L+1)/√N. The order is principal by the earlier Minkowski argument. Remove the common entry ideal to write A=γA₀ with A₀ primitive. The latter has integral multiplier u by the coprime diagonals argument of DX. Its determinant d has norm u². [pcc:unverified]
+
+Now B=λ adj(A₀)/(γd). The adjugate entries generate the unit ideal, so B is integral precisely when γd divides λ. This also proves the converse construction. For each scalar enumerate u by square divisibility of N(λ), enumerate the determinant shell and require actual division in the order. The primitive projective condition is A₀ equal to a nonzero scalar times C modulo π−1. Exact residue is restored by checking γ. [pcc:unverified]
+
+[EM](em/tests.stdout) at 1b7ed8252 gives 2,842 scalar and signed determinant combinations through L=1,036,104,951,735. For u=1 both unit determinants occur for each scalar, so 1,516 such combinations give 758 possible scalars including one. The maximum candidate u is 16,807. These conditions alone do not ensure a compatible matrix. [pcc:unverified]
+
+## EN. Joint exact optimum
+
+[EN](en/tests.stdout) at 10ce65190 reconstructs the second column by DY from a first column generated using the other norm completion. The entry ideal must have index one. To factor r=λ/d enumerate nonzero γ of norm at most √N(r) and include the complementary divisor for every exact division. Each pair is checked on both sides. Sorting λ by norm permits stopping at the first strict increase after a solution. [pcc:unverified]
+
+The search covered 228 distinct primitive multiplier and determinant combinations and 96 content trials. Eight distinct forward and return pairs attain the EL bound of 1,036,104,951,735. None is separable in both directions. Minimizing the larger multiplier among those ties gives 13,965 forward and 74,192,979 back, compared with 21 and 49,338,331,035 for EL. This does not establish the least possible maximum without fixing the total. [pcc:unverified]

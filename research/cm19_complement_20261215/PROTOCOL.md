@@ -613,3 +613,15 @@ Minimize the total polarized multiplier of a forward lift of C and an exact retu
 ## EN. Exact joint product by primitive factorization
 
 For the EM candidates enumerate primitive polarized matrices with the required determinant and projective residue proportional to C. Enumerate divisors of λ/det(A₀) up to units, including the complementary divisors, to restore content with the exact residue. Verify both products, actions, Gram identities and separability. Report least total and a balanced choice among ties, or explicit incomplete coverage if a shell exceeds the AC limits. Separate this objective from the fixed-lift minima. Same limits as AC. [pcc:unverified]
+
+## EO. Independent enumeration of joint winners
+
+Independently enumerate λ in the EM disk from the order coordinates of z. Generate square divisors by an integer sieve or independent factorization and reconstruct the first column from the second using the opposite norm completion. Check primitive content via the ideal index. Enumerate content divisors directly in coordinate bounds, verify full actions and the exact products, compare all eight solutions and retain every pair. Same limits as AC. [pcc:unverified]
+
+## EP. Full input round-trip arithmetic
+
+On both DV panels evaluate every EO pair on explicit points and verify exact recovery, the prescribed rational action by tracing the intermediate pair, and uniqueness on the panel. Include the direct integer C and its inverse and a scalar action control on exactly the same intermediate and return actions using the Frobenius eigenvalue on H. Charge field setup, fixture, traces and verification with the DP model. Report finite coordinate costs separately from geometric multiplier and from offline matrix selection. Same limits as AC. [pcc:unverified]
+
+## EQ. Separable optimum
+
+Extend the joint search to the EL separable bound 67 times 124,982,786,709. Restrict λ to scalars with nonzero differential, equivalently both factors separable. Verify both products, the minimum and the best balance at that total. Check all lower scalar products within the registered AC limits or record the untested region. [pcc:unverified]
