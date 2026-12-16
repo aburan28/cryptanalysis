@@ -7556,3 +7556,40 @@ fn cm19_rational_classes() {
         serde_json::json!({"ratio":factor,"orbit_count":reps.len(),"first":reps[0],"odd_orders_totients":orders})
     );
 }
+
+fn elliptic_pi_l(v: TorsionVector) -> TorsionVector {
+    std::array::from_fn(|i| {
+        if i % 2 == 0 {
+            residue_l(-7 * v[i + 1])
+        } else {
+            residue_l(v[i - 1] - 3 * v[i])
+        }
+    })
+}
+#[test]
+fn cm19_elliptic_planes() {
+    let (f, s) = frobenius_shift();
+    let m = positive_geometric(REAL_WITNESS);
+    let parts = exceptional_components(&m);
+    let x = parts[0].1[0];
+    let y = parts[1].1[0];
+    let fy = apply_l(&f, y);
+    let mut histogram = [0usize; 5];
+    for [a, b] in graph_parameters(13946) {
+        let v = std::array::from_fn(|i| residue_l(x[i] + a * y[i] + b * fy[i]));
+        let w = apply_l(&f, v);
+        assert_eq!(elliptic_pi_l(apply_l(&s, v)), w);
+        let cols = [v, w, elliptic_pi_l(v), elliptic_pi_l(w)];
+        let matrix = std::array::from_fn(|i| if i < 4 { cols[i] } else { [0; 20] });
+        let rank = 20 - null_l(matrix).len();
+        histogram[rank] += 1;
+    }
+    let t = add(group_annihilator(), [1, 0]);
+    assert_eq!(t, [-13629, -19183]);
+    let orbit_options: Vec<_> = (1..=10).filter(|n| 11 % n == 0).collect();
+    assert_eq!(orbit_options, [1]);
+    println!(
+        "{}",
+        serde_json::json!({"span_ranks":histogram,"frobenius_eleven":t,"possible_orbits":orbit_options})
+    );
+}
