@@ -180,6 +180,7 @@ pub mod ecc2k130_l12_thetaexp;
 pub mod ecc2k130_l12_qexpansion;
 pub mod ecc2k130_l12_pack;
 pub mod ecc2k130_l12_packphase;
+pub mod ecc2k130_l12_scalarbox;
 pub(crate) mod ecc2k130_matrix;
 pub mod ecc2k130_pairs;
 pub mod ecc2k130_search;
