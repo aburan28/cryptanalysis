@@ -8309,3 +8309,69 @@ fn cm19_graph_transport() {
         serde_json::json!({"step":j,"scalar":scalar,"unit":unit,"factor":r})
     );
 }
+
+fn orbit_power(x: Order, mut k: i64) -> Order {
+    let mut b = x;
+    let mut r = [1, 0];
+    while k > 0 {
+        if k % 2 == 1 {
+            r = extension_product(r, b);
+        }
+        b = extension_product(b, b);
+        k /= 2;
+    }
+    r
+}
+#[test]
+fn cm19_transport_cycles() {
+    let (j, unit) = transport_unit();
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let step = graph_ratio(unit, &parts);
+    let wrap = graph_ratio(period_map(), &parts);
+    let mut shift = [[0, 0]; 11];
+    shift[1] = [1, 0];
+    let rho = graph_ratio(shift, &parts);
+    let r = extension_product(orbit_power(step, 5), orbit_power(wrap, j as i64));
+    assert_eq!(extension_norm(r), 1);
+    let mut rem = graph_parameters(4745);
+    let mut counts = std::collections::BTreeMap::new();
+    while let Some(&w) = rem.first() {
+        let mut v = w;
+        let mut n = 0;
+        loop {
+            assert!(rem.remove(&v));
+            n += 1;
+            v = extension_product(v, r);
+            if v == w {
+                break;
+            }
+        }
+        *counts.entry(n).or_insert(0) += 1;
+    }
+    let order = (1..=19184).find(|&k| orbit_power(r, k) == [1, 0]).unwrap();
+    assert_eq!(counts.len(), 1);
+    assert_eq!(counts[&order] * order, 19184);
+    let (classes, offset) = (1..=order)
+        .find_map(|k| {
+            (0..11)
+                .find(|&i| orbit_power(r, k) == orbit_power(rho, i))
+                .map(|i| (k, i))
+        })
+        .unwrap();
+
+    let m = TRACE_SIZE;
+    let val = |x| cyclo_evaluate(x).rem_euclid(m);
+    let b = trace_power(val(unit), 5, m) * trace_power(val(period_map()), j as i64, m) % m;
+    let exact = trace_power(b, order, m);
+    let corrected = trace_power(b, classes, m) * trace_power(val(shift), 11 - offset, m) % m;
+    assert_eq!(trace_power(corrected, order / classes, m), exact);
+    assert_eq!(order % classes, 0);
+    assert_eq!(1744 % classes, 0);
+    let (p, _) = dual_period(b);
+    let (q, _) = dual_period(exact);
+    let (h, _) = dual_period(corrected);
+    println!(
+        "{}",
+        serde_json::json!({"return_ratio":r,"cycles":counts,"graph_steps":5*order,"class_steps":5*classes,"shift":offset,"five_action":b,"five_period":p,"exact_action":exact,"exact_period":q,"corrected":corrected,"corrected_period":h,"joint_steps":5*order*q,"joint_corrected":5*classes*h})
+    );
+}
