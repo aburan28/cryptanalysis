@@ -34,6 +34,8 @@ SCREEN_SET = ROOT.parent / "cheon_screen_set_20261215" / "results.json"
 
 HELD_OUT = [59, 83, 101, 103, 107, 109]
 DEV = [31, 43]
+# Arm-name case map: verdict letters are uppercase, JSON keys lowercase.
+lower = {"A": "a", "F": "f", "G": "g", "H": "h"}
 # Primes where the screen-set study measured tail(E) < tail(D) (the
 # dominance bet of P3b is strict there) and where it measured equality.
 P3B_STRICT = [101, 103, 107]
@@ -245,9 +247,9 @@ validation = {
             "p": row["p"],
             "phase": row["phase"],
             "relations": row["arm_a"]["relations"],
-            "tail": {k: row[f"arm_{k}"]["tail_rational_ops"] for k in "AFGH"},
-            "rejections": {k: row[f"arm_{k}"]["screen_rejections"] for k in "AFGH"},
-            "passed": {k: row[f"arm_{k}"]["screen_passed"] for k in "AFGH"},
+            "tail": {k: row[f"arm_{lower[k]}"]["tail_rational_ops"] for k in "AFGH"},
+            "rejections": {k: row[f"arm_{lower[k]}"]["screen_rejections"] for k in "AFGH"},
+            "passed": {k: row[f"arm_{lower[k]}"]["screen_passed"] for k in "AFGH"},
             "cert_f": row["arm_f"]["cert"],
             "cert_g": row["arm_g"]["cert"],
             "cert_h": row["arm_h"]["cert"],
