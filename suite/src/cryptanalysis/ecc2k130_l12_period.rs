@@ -180,6 +180,91 @@ pub fn reduce_period_2d(p: &mut Period2D) -> Result<usize, String> {
     Err("period reduction did not converge".into())
 }
 
+
+/// General-rank complex period with a Poisson transform in the first
+/// coordinate (equation (7.5) extended to rank `n` via the Schur complement).
+#[derive(Clone, Debug)]
+pub struct PeriodND {
+    pub n: usize,
+    pub tau: Vec<Vec<C64>>,
+    pub c: Vec<C64>,
+    pub w: Vec<C64>,
+    pub phi: C64,
+    pub c0: C64,
+}
+
+impl PeriodND {
+    pub fn new(tau: Vec<Vec<C64>>, c: Vec<C64>, w: Vec<C64>, phi: C64) -> Result<Self, String> {
+        let n = tau.len();
+        if tau.iter().any(|r| r.len() != n) || c.len() != n || w.len() != n {
+            return Err("inconsistent period dimensions".into());
+        }
+        Ok(Self { n, tau, c, w, phi, c0: C64::new(1.0, 0.0) })
+    }
+
+    pub fn g00(&self) -> f64 { self.tau[0][0].im }
+
+    /// `det` of imaginary Gram matrix for small rank (Gaussian elimination).
+    pub fn g_det(&self) -> f64 {
+        let n = self.n;
+        let mut a: Vec<Vec<f64>> = self.tau.iter().map(|r| r.iter().map(|z| z.im).collect()).collect();
+        let mut det = 1.0f64;
+        for i in 0..n {
+            let mut piv = i;
+            while piv < n && a[piv][i].abs() < 1e-14 { piv += 1; }
+            if piv == n { return 0.0; }
+            if piv != i { a.swap(piv, i); det = -det; }
+            det *= a[i][i];
+            let p = a[i][i];
+            for r in (i + 1)..n {
+                let fac = a[r][i] / p;
+                for c in i..n { a[r][c] -= fac * a[i][c]; }
+            }
+        }
+        det
+    }
+
+    /// Poisson transform in coordinate 1: Schur complement
+    /// `tau' = [[-1/zeta, t^T/zeta], [t/zeta, W - t t^T/zeta]]`.
+    pub fn poisson_first(&mut self) -> Result<(), String> {
+        if self.n == 0 {
+            return Err("empty period".into());
+        }
+        let zeta = self.tau[0][0];
+        if zeta.re.abs() < 1e-15 && zeta.im.abs() < 1e-15 {
+            return Err("zero diagonal period".into());
+        }
+        let inv_z = cdiv(C64::new(1.0, 0.0), zeta);
+        let n = self.n;
+        let t: Vec<C64> = (1..n).map(|j| self.tau[0][j]).collect();
+        let wblock: Vec<Vec<C64>> = (1..n).map(|i| (1..n).map(|j| self.tau[i][j]).collect()).collect();
+        let mut nt = vec![vec![C64::zero(); n]; n];
+        nt[0][0] = cneg(inv_z);
+        for j in 1..n {
+            let v = cmul(t[j - 1], inv_z);
+            nt[0][j] = v;
+            nt[j][0] = v;
+        }
+        for i in 0..(n - 1) {
+            for j in 0..(n - 1) {
+                let sub = cdiv(cmul(t[i], t[j]), zeta);
+                nt[i + 1][j + 1] = csub(wblock[i][j], sub);
+            }
+        }
+        self.tau = nt;
+        let c1 = self.c[0];
+        let w1 = self.w[0];
+        self.c[0] = w1;
+        self.w[0] = cneg(c1);
+        self.phi = csub(self.phi, cmul(c1, w1));
+        let minus_i_zeta = C64::new(zeta.im, -zeta.re);
+        let mut root = csqrt(minus_i_zeta);
+        if root.re < 0.0 { root = cneg(root); }
+        self.c0 = cdiv(self.c0, root);
+        Ok(())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -228,6 +313,27 @@ mod tests {
         assert!(p.g_det() > 0.0);
         assert!(p.g()[0][0] > 0.0 && p.g()[1][1] > 0.0);
         let _ = steps;
+    }
+
+    #[test]
+    fn general_rank_poisson_preserves_positive_definite_imaginary_part() {
+        let tau = vec![
+            vec![C64::new(0.1, 2.0), C64::new(0.2, 0.3), C64::new(-0.1, 0.1)],
+            vec![C64::new(0.2, 0.3), C64::new(0.3, 1.7), C64::new(0.1, -0.2)],
+            vec![C64::new(-0.1, 0.1), C64::new(0.1, -0.2), C64::new(0.4, 1.5)],
+        ];
+        let mut p = PeriodND::new(
+            tau,
+            vec![C64::new(0.1, 0.0); 3],
+            vec![C64::new(0.2, 0.0); 3],
+            C64::new(0.5, 0.0),
+        )
+        .unwrap();
+        let det_before = p.g_det();
+        assert!(det_before > 0.0);
+        p.poisson_first().unwrap();
+        assert!(p.g_det() > 0.0, "det after {}", p.g_det());
+        assert!(p.tau[0][0].im > 0.0);
     }
 
 }
