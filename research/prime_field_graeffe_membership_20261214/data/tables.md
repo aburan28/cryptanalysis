@@ -129,21 +129,21 @@ Median = `v[n/2]` of the sorted per-sample counts in the cell (the crate's conve
 | presentation | m | total degree at level k = 0, 1, ... | monomials at level k = 0, 1, ... | degree = 2^k | degree = max(0, 2^k - (m-1)) | last doubling ratio | censored |
 |:--|--:|:--|:--|:--:|:--:|--:|:--|
 | graeffe_kummer | 2 | 1, 2, 4, 8, 16, 32, 64 | 3, 4, 5, 7, 11, 19, 35 | holds | n/a | 2.000 | no |
-| qring_kummer | 2 | 0, 1, 3, 7, 15, 31, 63 | 1, 2, 4, 8, 16, 32, 64 | n/a | fails | 2.032 | no |
+| qring_kummer | 2 | 0, 1, 3, 7, 15, 31, 63 | 1, 2, 4, 8, 16, 32, 64 | n/a | holds | 2.032 | no |
 | graeffe_dickson | 2 | 1, 2, 4, 8, 16, 32, 64 | 3, 8, 16, 41, 127, 443, 1651 | holds | n/a | 2.000 | no |
-| qring_dickson | 2 | 0, 1, 3, 7, 15, 31, 63 | 1, 3, 7, 21, 73, 273, 1057 | n/a | fails | 2.032 | no |
+| qring_dickson | 2 | 0, 1, 3, 7, 15, 31, 63 | 1, 3, 7, 21, 73, 273, 1057 | n/a | holds | 2.032 | no |
 | graeffe_kummer | 3 | 1, 2, 4, 8, 16, 32, 64 | 4, 6, 10, 22, 62, 206, 750 | holds | n/a | 2.000 | no |
-| qring_kummer | 3 | 0, 0, 2, 6, 14, 30, 62 | 1, 1, 5, 19, 71, 271, 1055 | n/a | fails | 2.067 | no |
+| qring_kummer | 3 | 0, 0, 2, 6, 14, 30, 62 | 1, 1, 5, 19, 71, 271, 1055 | n/a | holds | 2.067 | no |
 | graeffe_dickson | 3 | 1, 2, 4, 8, 16, 32, 64 | 4, 15, 43, 181, 1009, 6665, 48307 | holds | n/a | 2.000 | no |
-| qring_dickson | 3 | 0, 0, 2, 6, 14, 30, 62 | 1, 2, 7, 37, 233, 1617, 11937 | n/a | fails | 2.067 | no |
+| qring_dickson | 3 | 0, 0, 2, 6, 14, 30, 62 | 1, 2, 7, 37, 233, 1617, 11937 | n/a | holds | 2.067 | no |
 | graeffe_kummer | 4 | 1, 2, 4, 8, 16, 32, 64 | 5, 9, 20, 65, 307, 1847, 12735 | holds | n/a | 2.000 | no |
-| qring_kummer | 4 | 0, 0, 1, 5, 13, 29, 61 | 1, 1, 4, 26, 165, 1120, 8129 | n/a | fails | 2.103 | no |
-| graeffe_dickson | 4 | 1, 2, 4, 8, 16, 32 | 5, 27, 105, 670, 6266, 74738 | holds | n/a | 2.000 | level time limit: 120718 ms > 120000 ms, abandoned inside the level (level 6) |
-| qring_dickson | 4 | 0, 0, 1, 5, 13, 29, 61 | 1, 2, 6, 44, 447, 5322, 71371 | n/a | fails | 2.103 | no |
+| qring_kummer | 4 | 0, 0, 1, 5, 13, 29, 61 | 1, 1, 4, 26, 165, 1120, 8129 | n/a | holds | 2.103 | no |
+| graeffe_dickson | 4 | 1, 2, 4, 8, 16, 32 | 5, 27, 105, 670, 6266, 74738 | holds | n/a | 2.000 | level time limit: 120019 ms > 120000 ms, abandoned inside the level (level 6) |
+| qring_dickson | 4 | 0, 0, 1, 5, 13, 29, 61 | 1, 2, 6, 44, 447, 5322, 71371 | n/a | holds | 2.103 | no |
 | graeffe_kummer | 5 | 1, 2, 4, 8, 16, 32, 64 | 6, 12, 34, 164, 1276, 13628, 175604 | holds | n/a | 2.000 | no |
-| qring_kummer | 5 | 0, 0, 0, 4, 12, 28, 60 | 1, 1, 1, 25, 259, 2932, 37701 | n/a | fails | 2.143 | no |
-| graeffe_dickson | 5 | 1, 2, 4, 8, 16 | 6, 42, 213, 2035, 31226 | holds | n/a | 2.000 | level time limit: 120031 ms > 120000 ms, abandoned inside the level (level 5) |
-| qring_dickson | 5 | 0, 0, 0, 4, 12, 28, 60 | 1, 2, 3, 37, 612, 11863, 275072 | n/a | fails | 2.143 | no |
+| qring_kummer | 5 | 0, 0, 0, 4, 12, 28, 60 | 1, 1, 1, 25, 259, 2932, 37701 | n/a | holds | 2.143 | no |
+| graeffe_dickson | 5 | 1, 2, 4, 8, 16, 32 | 6, 42, 213, 2035, 31226, 660834 | holds | n/a | 2.000 | level time limit: 120142 ms > 120000 ms, abandoned inside the level (level 6) |
+| qring_dickson | 5 | 0, 0, 0, 4, 12, 28, 60 | 1, 2, 3, 37, 612, 11863, 275072 | n/a | holds | 2.143 | no |
 
 ### Secondary msolve stage (`msolve 0.9.4`, `-g 2 -v 2 -t 1`, 60 s timeout, 4 GiB address-space cap, one CPU)
 
@@ -151,40 +151,40 @@ Binary `/usr/bin/msolve`, package `msolve 0.9.4-2`, pin `taskset -c 21`; every c
 
 | presentation | tower | m | t | registered | equations | variables | max input degree | status | F4 max degree | max matrix (rows x cols) | basis length | zero-dimensional | wall ms (exploratory) |
 |:--|:--|--:|--:|:--:|--:|--:|--:|:--|--:|:--|--:|:--:|--:|
-| graeffe | kummer | 2 | 1 | true | 2 | 2 | 2 | solved | none (no F4 round needed) | 2 x 4 | 2 | true | 90 |
-| qring | kummer | 2 | 1 | true | 2 | 2 | 1 | solved | none (no F4 round needed) | 2 x 3 | 2 | true | 33 |
-| graeffe | dickson | 2 | 1 | true | 2 | 2 | 2 | solved | none (no F4 round needed) | 2 x 4 | 2 | true | 32 |
-| qring | dickson | 2 | 1 | true | 2 | 2 | 1 | solved | none (no F4 round needed) | 2 x 3 | 2 | true | 36 |
-| graeffe | kummer | 3 | 2 | true | 3 | 3 | 4 | solved | none (no F4 round needed) | 3 x 10 | 3 | true | 32 |
-| qring | kummer | 3 | 2 | true | 3 | 3 | 2 | solved | 3 | 16 x 15 | 6 | true | 29 |
-| graeffe | dickson | 3 | 2 | true | 3 | 3 | 4 | solved | none (no F4 round needed) | 3 x 19 | 3 | true | 39 |
-| qring | dickson | 3 | 2 | true | 3 | 3 | 2 | solved | 3 | 16 x 15 | 6 | true | 43 |
-| graeffe | kummer | 2 | 2 | false | 2 | 2 | 4 | solved | none (no F4 round needed) | 2 x 5 | 2 | true | 34 |
-| qring | kummer | 2 | 2 | false | 2 | 2 | 3 | solved | 4 | 4 x 10 | 4 | true | 78 |
-| graeffe | dickson | 2 | 2 | false | 2 | 2 | 4 | solved | none (no F4 round needed) | 2 x 9 | 2 | true | 136 |
-| qring | dickson | 2 | 2 | false | 2 | 2 | 3 | solved | 4 | 4 x 10 | 4 | true | 152 |
-| graeffe | kummer | 2 | 3 | false | 2 | 2 | 8 | solved | none (no F4 round needed) | 2 x 7 | 2 | true | 142 |
-| qring | kummer | 2 | 3 | false | 2 | 2 | 7 | solved | 8 | 8 x 36 | 8 | true | 173 |
-| graeffe | dickson | 2 | 3 | false | 2 | 2 | 8 | solved | none (no F4 round needed) | 2 x 25 | 2 | true | 126 |
-| qring | dickson | 2 | 3 | false | 2 | 2 | 7 | solved | 8 | 8 x 36 | 8 | true | 93 |
-| graeffe | kummer | 3 | 3 | false | 3 | 3 | 8 | solved | none (no F4 round needed) | 3 x 22 | 3 | true | 73 |
-| qring | kummer | 3 | 3 | false | 3 | 3 | 6 | solved | 7 | 54 x 97 | 28 | true | 36 |
-| graeffe | dickson | 3 | 3 | false | 3 | 3 | 8 | solved | none (no F4 round needed) | 3 x 85 | 3 | true | 32 |
-| qring | dickson | 3 | 3 | false | 3 | 3 | 6 | solved | 7 | 54 x 97 | 28 | true | 32 |
-| graeffe | kummer | 2 | 4 | false | 2 | 2 | 16 | solved | none (no F4 round needed) | 2 x 11 | 2 | true | 32 |
-| qring | kummer | 2 | 4 | false | 2 | 2 | 15 | solved | 16 | 16 x 136 | 16 | true | 34 |
-| graeffe | dickson | 2 | 4 | false | 2 | 2 | 16 | solved | none (no F4 round needed) | 2 x 81 | 2 | true | 71 |
-| qring | dickson | 2 | 4 | false | 2 | 2 | 15 | solved | 16 | 16 x 136 | 16 | true | 35 |
+| graeffe | kummer | 2 | 1 | true | 2 | 2 | 2 | solved | none (no F4 round needed) | 2 x 4 | 2 | true | 34 |
+| qring | kummer | 2 | 1 | true | 2 | 2 | 1 | solved | none (no F4 round needed) | 2 x 3 | 2 | true | 12 |
+| graeffe | dickson | 2 | 1 | true | 2 | 2 | 2 | solved | none (no F4 round needed) | 2 x 4 | 2 | true | 10 |
+| qring | dickson | 2 | 1 | true | 2 | 2 | 1 | solved | none (no F4 round needed) | 2 x 3 | 2 | true | 19 |
+| graeffe | kummer | 3 | 2 | true | 3 | 3 | 4 | solved | none (no F4 round needed) | 3 x 10 | 3 | true | 28 |
+| qring | kummer | 3 | 2 | true | 3 | 3 | 2 | solved | 3 | 16 x 15 | 6 | true | 13 |
+| graeffe | dickson | 3 | 2 | true | 3 | 3 | 4 | solved | none (no F4 round needed) | 3 x 19 | 3 | true | 11 |
+| qring | dickson | 3 | 2 | true | 3 | 3 | 2 | solved | 3 | 16 x 15 | 6 | true | 12 |
+| graeffe | kummer | 2 | 2 | false | 2 | 2 | 4 | solved | none (no F4 round needed) | 2 x 5 | 2 | true | 12 |
+| qring | kummer | 2 | 2 | false | 2 | 2 | 3 | solved | 4 | 4 x 10 | 4 | true | 12 |
+| graeffe | dickson | 2 | 2 | false | 2 | 2 | 4 | solved | none (no F4 round needed) | 2 x 9 | 2 | true | 13 |
+| qring | dickson | 2 | 2 | false | 2 | 2 | 3 | solved | 4 | 4 x 10 | 4 | true | 14 |
+| graeffe | kummer | 2 | 3 | false | 2 | 2 | 8 | solved | none (no F4 round needed) | 2 x 7 | 2 | true | 8 |
+| qring | kummer | 2 | 3 | false | 2 | 2 | 7 | solved | 8 | 8 x 36 | 8 | true | 9 |
+| graeffe | dickson | 2 | 3 | false | 2 | 2 | 8 | solved | none (no F4 round needed) | 2 x 25 | 2 | true | 8 |
+| qring | dickson | 2 | 3 | false | 2 | 2 | 7 | solved | 8 | 8 x 36 | 8 | true | 8 |
+| graeffe | kummer | 3 | 3 | false | 3 | 3 | 8 | solved | none (no F4 round needed) | 3 x 22 | 3 | true | 8 |
+| qring | kummer | 3 | 3 | false | 3 | 3 | 6 | solved | 7 | 54 x 97 | 28 | true | 8 |
+| graeffe | dickson | 3 | 3 | false | 3 | 3 | 8 | solved | none (no F4 round needed) | 3 x 85 | 3 | true | 8 |
+| qring | dickson | 3 | 3 | false | 3 | 3 | 6 | solved | 7 | 54 x 97 | 28 | true | 8 |
+| graeffe | kummer | 2 | 4 | false | 2 | 2 | 16 | solved | none (no F4 round needed) | 2 x 11 | 2 | true | 8 |
+| qring | kummer | 2 | 4 | false | 2 | 2 | 15 | solved | 16 | 16 x 136 | 16 | true | 8 |
+| graeffe | dickson | 2 | 4 | false | 2 | 2 | 16 | solved | none (no F4 round needed) | 2 x 81 | 2 | true | 8 |
+| qring | dickson | 2 | 4 | false | 2 | 2 | 15 | solved | 16 | 16 x 136 | 16 | true | 8 |
 
 ### Registered predictions (`PROTOCOL.md` section 5), resolved by measurement
 
 - **P1 (agreement on squarefree inputs): holds.** `graeffe` vs `rootfind` disagreements: 0 of 7056; `graeffe` vs `qring` disagreements outside `sat_repeated`: 0; `graeffe` vs `graeffe_sym`: 0. Falsifier F1 (any `graeffe` vs `rootfind` disagreement on a squarefree input) did not fire.
 - **P2 (the quotient-ring test is strictly stronger): holds.** `sat_repeated` samples with A accept, C accept, B reject: 1008 of 1008. Falsifier F4 did not fire.
-- **P3 (cost law): fails.** (a) `mul_graeffe(m, t)` is affine in `t` with the closed form `t (m+1)^2 + m(m+1)/2` (Kummer; `+ t m(m+1)/2` for Dickson), and `mul_qring = t (3m^2 - m)/2`: all of 84 cells match both closed forms exactly. (b) Fitted log-log exponent of the per-step slope in `m` over `m in {2,3,4,5,6,8}`: Kummer 1.585 (slopes m=2:9, m=3:16, m=4:25, m=5:36, m=6:49, m=8:81), Dickson 1.643 (slopes m=2:12, m=3:22, m=4:35, m=5:51, m=6:70, m=8:117); both must lie in `[1.8, 2.2]`: fails. Falsifier F2 did FIRE fire. (c) `mul_graeffe < mul_qring` in every registered cell: 6 of 84 cells (fails). (d) median of the per-cell `mul_qring / mul_graeffe` = 0.706, required in `[1.5, 4.0]`: fails. Supplementary arm A' `graeffe_sym` is cheaper than `qring` in 65 of 84 cells (not a registered prediction).
+- **P3 (cost law): fails.** (a) `mul_graeffe(m, t)` is affine in `t` with the closed form `t (m+1)^2 + m(m+1)/2` (Kummer; `+ t m(m+1)/2` for Dickson), and `mul_qring = t (3m^2 - m)/2`: all of 84 cells match both closed forms exactly. (b) Fitted log-log exponent of the per-step slope in `m` over `m in {2,3,4,5,6,8}`: Kummer 1.585 (slopes m=2:9, m=3:16, m=4:25, m=5:36, m=6:49, m=8:81), Dickson 1.643 (slopes m=2:12, m=3:22, m=4:35, m=5:51, m=6:70, m=8:117); both must lie in `[1.8, 2.2]`: fails. Falsifier F2 fired. (c) `mul_graeffe < mul_qring` in every registered cell: 6 of 84 cells (fails). (d) median of the per-cell `mul_qring / mul_graeffe` = 0.706, required in `[1.5, 4.0]`: fails. Supplementary arm A' `graeffe_sym` is cheaper than `qring` in 65 of 84 cells (not a registered prediction).
 - **P4 (root-finding is dearer): fails.** Median `mul_rootfind / mul_graeffe > 5` in 75 of 84 cells; smallest ratio 2.76.
-- **P5 (shared symbolic degree growth): fails.** Graeffe tower total degree `= 2^k` at every completed level of every `m in {2,3,4,5}` and both towers: holds; quotient-ring tower degree `= max(0, 2^k - (m-1))` at every completed level (for `m = 2` that is `2^k - 1`, as registered): fails. Both double per level once reduction has started, so the symbolic system shares the quotient-ring tower's degree growth (H2 holds; falsifier F3 did not fire). Censored levels are named in the table; the degree law is read off the completed levels only.
+- **P5 (shared symbolic degree growth): holds.** Graeffe tower total degree `= 2^k` at every completed level of every `m in {2,3,4,5}` and both towers: holds; quotient-ring tower degree `= max(0, 2^k - (m-1))` at every completed level (for `m = 2` that is `2^k - 1`, as registered): holds. Both double per level once reduction has started, so the symbolic system shares the quotient-ring tower's degree growth (H2 holds; falsifier F3 did not fire). Censored levels are named in the table; the degree law is read off the completed levels only.
 - Supplementary: fitted exponent of arm A' `graeffe_sym`: Kummer 1.329, Dickson 1.567.
 
 ### Decision (`PROTOCOL.md` section 7)
 
-Every registered cell was run: **holds** (7056 samples in 84 cells; A/A replay and ordering null above). Registered per-class verdict pattern: holds. Predictions: P1 holds, P2 holds, P3 fails, P4 fails, P5 fails. Decision: **negative-for-this-protocol**.
+Every registered cell was run: **yes** (7056 samples in 84 cells; A/A replay and ordering null above). Registered per-class verdict pattern: holds. Predictions: P1 holds, P2 holds, P3 fails, P4 fails, P5 holds. Decision: **negative-for-this-protocol**.

@@ -1,6 +1,6 @@
 # Graeffe membership identity for tower factor bases — exact numeric test cost and symbolic degree growth (cost question of LEAD-ICP-shared-coefficient-membership)
 
-Status: protocol and seeds frozen; measurement in progress. The draft PR
+Status: **measured; decision `negative-for-this-protocol`** ([REPORT.md](REPORT.md), every number `[pcc:unverified]`). The draft PR
 ([#2884](https://github.com/isogeny-labs/cryptanalysis/pull/2884)) was opened as the task's first step
 (owner rule, 2026-11-16). Conductor task `T-788`.
 
@@ -26,7 +26,8 @@ seed before any outcome.
   the symbolic towers, the report and figure emitters).
 - `lean/` — core Lean 4 (`leanprover/lean4:v4.35.0`, no Mathlib) proof of the Graeffe step identity,
   the root-squaring property, the Dickson shift and the repeated-root discriminator.
-- `data/`, `results-summary.json`, `REPORT.md`, `report.svg`, `report.pdf` — produced by the run.
+- `REPORT.md`, `report.svg`, `report.pdf`, `data/tables.md` — the report, the figure and the tables the binary renders.
+- `results-summary.json`, `data/rows.jsonl` — in the artifacts store (`isogeny-labs/artifacts`, study `20261216-prime-field-graeffe-membership`), tracked here as `.artifacts.json` pointers; hydrate with `ARTIFACTS_REMOTE=file://<store clone>/store python3 tools/artifacts/artifacts.py pull research/prime_field_graeffe_membership_20261214`.
 
 ## Standing
 Public synthetic toy instances only. Every number in this directory is an unverified assertion tagged

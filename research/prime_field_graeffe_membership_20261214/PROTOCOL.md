@@ -209,4 +209,43 @@ only `C_witness` (the membership witness check) is measured here. The remaining 
 
 ## Amendments
 
-(none)
+Dated, never silent. A1-A6 were fixed in the binary **before** any panel cell was run (commit
+`cfe253079` precedes the first run, 2026-12-15T03:55Z); A7 is a record.
+
+- **A1 (2026-12-14, before any run) — dense counting.** Section 2 says "the full coefficient
+  convolution". The binary charges every coefficient product of the written algorithm whatever the
+  values of the coefficients: no arm skips work because a coefficient is zero. With value-dependent
+  skips the count would depend on the planted structure of the input (for `t = 1` every root lies
+  in a two-element `V`, so half the coefficients of `C` vanish) and the A-versus-B comparison would
+  measure that structure, not the algorithms. Degree-dependent control flow (the Euclidean loop of
+  `gcd`, making a polynomial monic) is kept. Closed forms, pinned by unit tests: `mul_graeffe(m,t) =
+  t(m+1)^2 + m(m+1)/2` for Kummer plus `t m(m+1)/2` Taylor-shift work for Dickson;
+  `mul_qring(m,t) = t(3m^2 - m)/2` in both towers.
+- **A2 (2026-12-14, before any run) — supplementary arm A' `graeffe_sym`.** Reported alongside arm
+  A: the same decision from the symmetric recurrence (about half the work of the full convolution).
+  It is **not** a registered arm: every prediction in section 5 is evaluated on A, B, C only; A'
+  is supplementary and its verdict must equal A's on every sample (a check on both).
+- **A3 (2026-12-15, before any run) — symbolic guard.** A level is abandoned from inside the
+  expansion at the 120 s wall limit, and at 3 GiB resident set size rather than the 4 GiB of
+  section 4 (stricter, to respect the shared-host rule); the value applied is recorded in
+  `results-summary.json` under `symbolic_growth.limits`.
+- **A4 (2026-12-15, before any run) — CPU pin of the msolve stage.** Section 4 pins msolve to CPU 22;
+  this session was allocated CPU 21 and pinned every process, msolve included, to CPU 21
+  (`GRAEFE_PIN_CPU=21`). One thread, 4 GiB address-space cap and the 60 s timeout are unchanged.
+- **A5 (2026-12-15, fixed in `src/tables.rs` before any run) — P3's fitted exponent.** Per-step
+  slope `= (mul_graeffe(m, t_max) - mul_graeffe(m, t_min)) / (t_max - t_min)` over the registered
+  depths of one instance per tower (the two Kummer instances have identical counts), then
+  least squares of `log slope` against `log m` over `m in {2, 3, 4, 5, 6, 8}`.
+- **A6 (2026-12-15, before any run) — median convention.** Every median in `results-summary.json`
+  and in the tables is `v[n/2]` of the sorted per-sample counts (the upper median for even `n`).
+- **A7 (2026-12-16) — run record.** Four full runs of the frozen pipeline were made, all from the
+  frozen seeds: run 1 (`cfe253079`, 2026-12-15T03:55Z; the guard overshot one level to 521 s
+  because it was consulted only between coefficient products), run 2 (`7632272ae`, 04:20Z, guard
+  inside the product: 120.7 s / 120.0 s), run 3 (`390b24438`) and the published run 4
+  (`36d72d72e`, 2026-12-16T02:57Z, which also carries the replay check). Verdicts, counters and
+  msolve results are identical in all four (compared with the timing fields removed); degrees and
+  monomial counts are identical on every completed level. Wall times differ, and so does one
+  boundary level: Graeffe-Dickson `m = 5` level 5 takes almost exactly 120 s and was the abandoned
+  level in runs 1-3 but completed in run 4 (which abandoned level 6 instead); Graeffe-Dickson
+  `m = 4` level 6 was abandoned in every run. No cell was added, no seed rerolled, no abandoned
+  level rerun for a better number: the published run is the last one made, not a selected one.

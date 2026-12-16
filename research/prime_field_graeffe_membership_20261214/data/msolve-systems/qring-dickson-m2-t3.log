@@ -46,11 +46,11 @@ reduce final basis        8 x 36         24.31%        8 new       0 zero       
 ---------------- TIMINGS ----------------
 overall(elapsed)        0.00 sec
 overall(cpu)            0.00 sec
-select                  0.00 sec  29.6%
-symbolic prep.          0.00 sec   1.0%
-update                  0.00 sec  22.7%
-convert                 0.00 sec  10.1%
-linear algebra          0.00 sec   3.2%
+select                  0.00 sec  16.9%
+symbolic prep.          0.00 sec   2.5%
+update                  0.00 sec  20.7%
+convert                 0.00 sec  16.9%
+linear algebra          0.00 sec   4.4%
 reduce gb               0.00 sec   0.0%
 -----------------------------------------
 

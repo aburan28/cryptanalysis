@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Prime-field IC lead `prime_field_graeffe_membership_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-14, branch `research/prime-graeffe-membership-20261214`, PR #2884)
+- [x] Prime-field IC lead `prime_field_graeffe_membership_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report — decision `negative-for-this-protocol`: the Graeffe membership identity is exact (0 disagreements in 7056 samples) and shares the quotient-ring tower's degree growth, but costs more `F_p` multiplications than the quotient-ring tower in 78 of 84 cells (Claude Code and pi, started 2026-12-14, completed 2026-12-16, branch `research/prime-graeffe-membership-20261214`, PR #2884)
 - [x] Stage-9 generic pair-table index calculus end to end (`ic:prime-split-graph-secant-lane1`): fully charged generic arity-4 table DLP on six fresh prime-order curves, `r = 10^3` to `10^6`, recovers every scalar at `7.3x`-`11.1x` matched rho; fitted exponent `0.573` against rho `0.525` (predicted `0.65`-`0.90`, missed), gap grew `1.5x`, dense elimination `4%`-`9%` (predicted `>= 25%`, missed); window too small to confirm `r^(2/3)`-`r^(3/4)` (Antigravity, completed 2026-12-15, branch research/prime-table-ic-e2e-20261214, PR #2922) [pcc:unverified]
 - [x] Common sites at both endpoints at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-endpoint-sites-20261214, PR #2924)
 - [x] One remaining large miss at 37 degree-ten entries (Codex, started 2026-12-14, branch research/multiset-one-miss-20261214, PR #2923)

@@ -40,10 +40,10 @@ reduce final basis        2 x 4          62.50%        2 new       0 zero       
 overall(elapsed)        0.00 sec
 overall(cpu)            0.00 sec
 select                  0.00 sec   0.0%
-symbolic prep.          0.00 sec   1.0%
-update                  0.00 sec  15.6%
-convert                 0.00 sec   2.0%
-linear algebra          0.00 sec   3.5%
+symbolic prep.          0.00 sec   1.6%
+update                  0.00 sec  19.0%
+convert                 0.00 sec   3.2%
+linear algebra          0.00 sec   4.8%
 reduce gb               0.00 sec   0.0%
 -----------------------------------------
 
