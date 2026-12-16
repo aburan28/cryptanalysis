@@ -7496,3 +7496,63 @@ fn cm19_explicit_plane() {
         serde_json::json!({"coefficients":[c,d],"target":target,"count":count,"first":first})
     );
 }
+
+fn extension_product([a, b]: Order, [c, d]: Order) -> Order {
+    [
+        residue_l(a * c - 7 * b * d),
+        residue_l(a * d + b * c + 10230 * b * d),
+    ]
+}
+fn extension_norm([a, b]: Order) -> i64 {
+    residue_l(a * a + 10230 * a * b + 7 * b * b)
+}
+fn graph_parameters(target: i64) -> std::collections::BTreeSet<Order> {
+    let mut squares = vec![Vec::new(); EXCEPTIONAL as usize];
+    for i in 0..EXCEPTIONAL {
+        squares[residue_l(i * i) as usize].push(i);
+    }
+    let mut out = std::collections::BTreeSet::new();
+    for b in 0..EXCEPTIONAL {
+        let disc = residue_l(4 * target + (10230i64.pow(2) - 28) * b * b);
+        for &r in &squares[disc as usize] {
+            let w = [residue_l((r - 10230 * b) * inverse_l(2)), b];
+            assert_eq!(extension_norm(w), target);
+            assert!(out.insert(w));
+        }
+    }
+    out
+}
+#[test]
+fn cm19_rational_classes() {
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let [a, b] = parts[0].0;
+    let factor = extension_product([residue_l(a + 10230 * b), residue_l(-b)], parts[1].0);
+    assert_eq!(extension_norm(factor), 1);
+    let mut remaining = graph_parameters(13946);
+    let mut reps = Vec::new();
+    while let Some(&w) = remaining.first() {
+        reps.push(w);
+        let mut t = w;
+        for _ in 0..11 {
+            assert!(remaining.remove(&t));
+            t = extension_product(factor, t);
+        }
+        assert_eq!(t, w);
+    }
+    assert_eq!(reps.len() * 11, 19184);
+    let orders: Vec<_> = (1..=209i64)
+        .filter(|d| 209 % d == 0)
+        .map(|n| {
+            (
+                n,
+                (1..=n)
+                    .filter(|k| gcd(Z::from(n), Z::from(*k)) == Z::from(1))
+                    .count(),
+            )
+        })
+        .collect();
+    println!(
+        "{}",
+        serde_json::json!({"ratio":factor,"orbit_count":reps.len(),"first":reps[0],"odd_orders_totients":orders})
+    );
+}
