@@ -6839,3 +6839,128 @@ fn cm19_shift_index() {
         serde_json::json!({"volume":volume.to_string(),"index":index.to_string(),"coefficients":[a,b],"primes":primes})
     );
 }
+
+const EXCEPTIONAL: i64 = 19_183;
+type TorsionVector = [i64; 20];
+type TorsionMatrix = [TorsionVector; 20];
+fn residue_l(v: i64) -> i64 {
+    v.rem_euclid(EXCEPTIONAL)
+}
+fn inverse_l(x: i64) -> i64 {
+    let mut y = 1;
+    let mut z = residue_l(x);
+    let mut n = EXCEPTIONAL - 2;
+    while n > 0 {
+        if n % 2 == 1 {
+            y = residue_l(y * z);
+        }
+        z = residue_l(z * z);
+        n /= 2;
+    }
+    assert_eq!(residue_l(x * y), 1);
+    y
+}
+fn apply_l(m: &TorsionMatrix, v: TorsionVector) -> TorsionVector {
+    m.map(|row| residue_l(row.into_iter().zip(v).map(|(x, y)| x * y).sum()))
+}
+fn frobenius_shift() -> (TorsionMatrix, TorsionMatrix) {
+    let cycle = augment(rotate_eleven());
+    let tensor = |t: [[i64; 2]; 2]| {
+        std::array::from_fn(|i| {
+            std::array::from_fn(|j| residue_l(cycle[i / 2][j / 2] * t[i % 2][j % 2]))
+        })
+    };
+    (tensor([[0, -7], [1, -3]]), tensor([[1, 0], [0, 1]]))
+}
+fn null_l(mut m: TorsionMatrix) -> Vec<TorsionVector> {
+    let mut pivots = Vec::new();
+    for j in 0..20 {
+        let n = pivots.len();
+        if let Some(i) = (n..20).find(|&i| m[i][j] != 0) {
+            m.swap(n, i);
+            let inv = inverse_l(m[n][j]);
+            let row = m[n].map(|v| residue_l(v * inv));
+            m[n] = row;
+            for (k, r) in m.iter_mut().enumerate() {
+                if k != n {
+                    let a = r[j];
+                    for (x, y) in r.iter_mut().zip(row) {
+                        *x = residue_l(*x - a * y);
+                    }
+                }
+            }
+            pivots.push(j);
+        }
+    }
+    (0..20)
+        .filter(|i| !pivots.contains(i))
+        .map(|j| {
+            let mut v = [0; 20];
+            v[j] = 1;
+            for (i, &k) in pivots.iter().enumerate() {
+                v[k] = residue_l(-m[i][j]);
+            }
+            v
+        })
+        .collect()
+}
+fn exceptional_roots() -> std::collections::BTreeMap<Order, usize> {
+    let pi = [0, 1];
+    assert!((0..EXCEPTIONAL).all(|x| residue_l(x * x + 3 * x + 7) != 0));
+    let z = mul(pi, pi).map(|v| residue_l(v * inverse_l(7)));
+    assert_ne!(z, [1, 0]);
+    let mut power = [1, 0];
+    let mut roots = std::collections::BTreeMap::new();
+    for _ in 1..=10 {
+        power = mul(power, z).map(residue_l);
+        assert_ne!(power, [1, 0]);
+        for e in [pi, conj(pi)] {
+            *roots.entry(mul(power, e).map(residue_l)).or_default() += 1;
+        }
+    }
+    assert_eq!(mul(power, z).map(residue_l), [1, 0]);
+    roots
+}
+#[test]
+fn cm19_exceptional_lines() {
+    let (f, s) = frobenius_shift();
+    let c = trace_kernel_polynomial();
+    let linear: Vec<_> = (0..EXCEPTIONAL)
+        .filter(|&x| c.iter().fold(0, |a, &b| residue_l(a * x + b as i64)) == 0)
+        .collect();
+    let roots = exceptional_roots();
+    let predicted: Vec<_> = roots
+        .keys()
+        .filter_map(|&[x, y]| (y == 0).then_some(x))
+        .collect();
+    assert_eq!(predicted, linear);
+    let mut lines = 0;
+    let mut stable = 0;
+    for &x in &linear {
+        let mut m = f;
+        for (i, row) in m.iter_mut().enumerate() {
+            row[i] = residue_l(row[i] - x);
+        }
+        let v = null_l(m);
+        assert_eq!(v.len(), roots[&[x, 0]]);
+        assert_eq!(v.len(), 2);
+        for t in 0..=EXCEPTIONAL {
+            let p = if t == EXCEPTIONAL {
+                v[1]
+            } else {
+                std::array::from_fn(|i| residue_l(v[0][i] + t * v[1][i]))
+            };
+            assert_eq!(apply_l(&f, p), p.map(|a| residue_l(a * x)));
+            let q = apply_l(&s, p);
+            let j = p.iter().position(|&a| a != 0).unwrap();
+            let factor = residue_l(q[j] * inverse_l(p[j]));
+            stable += usize::from(q == p.map(|a| residue_l(a * factor)));
+            lines += 1;
+        }
+    }
+    assert_eq!(gcd(Z::from(EXCEPTIONAL), Z::from(11 * K_ORDER)), Z::from(1));
+    println!(
+        "{}",
+        serde_json::json!({"roots":roots.into_iter().collect::<Vec<_>>(),"linear":linear,"lines":lines,"stable":stable})
+    );
+}
