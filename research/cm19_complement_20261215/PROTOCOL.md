@@ -901,3 +901,11 @@ Use the first ten slots of a trace-zero tuple as geometric coordinates. Put b=�
 ## HF. Compatible coordinates along the horizontal chain
 
 Lift the shift eigenvalue at the chosen prime through 55 levels. Use compatible expansions of its inverse powers in the elliptic order modulo bʲ to implement each horizontal step by a triangular matrix. Verify the transported integral shifts and induced Frobenius, the exact kernel at each step, and the resulting action on a rational coordinate. Include degree and cost bounds. Check that the correction unit still transports the graph directions. Same limits as AC. [pcc:unverified]
+
+## HG. Replay all triangular transitions
+
+Run the 55 corrected transitions on the rational anchor of HD. Test the evolving ten coordinates against a reference reconstructed from the initial input using the accumulated coefficients modulo the rational order. Check a separate scalar recurrence on the first coordinate. Count all output slots and compare with the work of tracking a rational coordinate alone, stating differences in output and excluding offline coefficient generation explicitly. Same limits as AC. [pcc:unverified]
+
+## HH. Determine the normalized return, including its sign and shift conventions
+
+Recover an explicit generator of P⁵⁵ with relative norm δ⁵⁵ for the prime selected in HB. Use the HA square relation, choosing a split auxiliary prime for reconstruction if useful. Validate by exact ideal membership and multiplication. Record the normalization choice, the graph ratio including the correction, orbit orders before and after shifts and the rational action after closing the source. Check the relation to GX and HA independently. Same limits as AC. [pcc:unverified]
