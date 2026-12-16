@@ -7795,3 +7795,54 @@ fn cm19_dual_descent() {
         serde_json::json!({"entry":entry,"action":b,"period":period,"inverse":inv,"factors":factors})
     );
 }
+
+fn small_representative(s: i64) -> Order {
+    let t = frobenius_value([1; 11]);
+    let start = [
+        if s > TRACE_SIZE / 2 {
+            s - TRACE_SIZE
+        } else {
+            s
+        },
+        0,
+    ];
+    let q = mul(start, conj(t)).map(|x| -x / norm(t));
+    let reduced = add(start, mul(q, t));
+    nearest_entry(reduced, t)
+}
+fn source_scalar(x: Order) -> i64 {
+    full_action(ONE.map(|v| mul(v, x)))[0] % TRACE_SIZE
+}
+#[test]
+fn cm19_source_minima() {
+    let (literal, b) = dual_reduction();
+    let inv = dual_period(b).1;
+    let trace = frobenius_value([1; 11]);
+    let [forward,back]=[b,inv].map(|s|{
+        let x=small_representative(s);
+        assert_eq!(source_scalar(x),s);
+        let h=norm(x);
+        let mut hits=Vec::new();
+        let width=(4*h/19).isqrt();
+        for y in -width..=width{
+            let span=(4*h-19*y*y).isqrt();
+            let residue=(s-FULL_FROBENIUS*y).rem_euclid(TRACE_SIZE);
+            assert!(span+3*width<TRACE_SIZE);
+            for a in [residue,residue-TRACE_SIZE]{
+                if (2*a-3*y).abs()<=span{hits.push([a,y]);}
+            }
+        }
+        assert!(hits.contains(&x));
+        assert!(hits.iter().all(|&v|norm(v)==h));
+        let integer=if s>TRACE_SIZE/2{s-TRACE_SIZE}else{s};
+        println!("{}",serde_json::json!({"scalar":s,"center":integer,"norm":h,"hits":hits,"full":full_action(ONE.map(|v|mul(v,x)))[0]}));
+        x
+    });
+    let product = mul(forward, back);
+    assert_eq!(source_scalar(product), 1);
+    let division = exact_order_division(add(product, [-1, 0]), trace).unwrap();
+    println!(
+        "{}",
+        serde_json::json!({"product":product,"quotient":division,"literal_full":full_action(ONE.map(|x|mul(x,literal)))[0],"product_full":full_action(ONE.map(|x|mul(x,product)))[0]})
+    );
+}
