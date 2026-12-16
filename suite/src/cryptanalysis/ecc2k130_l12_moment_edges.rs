@@ -214,7 +214,7 @@ pub fn build_transfer_edges(
         for row in &mut two_a {
             for cell in row { *cell = cell.scale(&BigRational::from_integer(BigInt::from(2u8))); }
         }
-        let z_sol = solve_linear_system_gq(two_a, b.clone());
+        let z_sol = solve_overdetermined_gq(two_a, b.clone());
         let (z_opt, e): (Option<Vec<GaussianQ>>, GaussianQ) = match z_sol {
             Ok(z) => {
                 let mut zb = GaussianQ::zero();
@@ -383,6 +383,40 @@ mod tests {
         let path = path_total(n, &tr, &verts, root, &zero_states, n_order + 1).unwrap();
         let integ = integrate_taylor_reference(n, &q, &u, &c, n_order).unwrap();
         assert_eq!(path, gq_to_mod(k_mod, &integ));
+    }
+
+    #[test]
+    fn moment_path_total_recovers_integral_via_centered_readout() {
+        use crate::cryptanalysis::ecc2k130_l12_gaussian_int::{
+            centered, recover_centered_from_path_total,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_gaussian_int::GaussianInt;
+        use crate::cryptanalysis::ecc2k130_l12_integral::taylor_denominator;
+        // q=0,u=0,c=2, N=1, n=1: integralTaylor = 1 + 2 = 3.
+        let n = 1usize;
+        let q = vec![vec![GaussianQ::zero()]];
+        let u = vec![GaussianQ::zero()];
+        let c = GaussianQ::from_i64(2);
+        let n_order = 1usize;
+        let s = n as u64;
+        let d = 1u64;
+        // denominator(1,1,1) = 1! * 3! = 6.
+        let denom_big = taylor_denominator(s, d, n_order as u64);
+        let denom_u64: u64 = denom_big.to_string().parse().unwrap();
+        let k = crate::cryptanalysis::ecc2k130_l12_gaussian_int::recovery_bits(s, 0, denom_u64);
+        let (tr, verts, states) = build_transfer_edges(n, &q, &u, &c, n_order, k).unwrap();
+        let root = state_index(&states, &vec![None]);
+        let zero_states: Vec<usize> = states
+            .iter()
+            .enumerate()
+            .filter(|(_, st)| st.iter().all(|x| x.is_some()))
+            .map(|(i, _)| i)
+            .collect();
+        let path = path_total(n, &tr, &verts, root, &zero_states, n_order + 1).unwrap();
+        let z = recover_centered_from_path_total(k, &BigInt::from(denom_u64), &path.z).unwrap();
+        let expected = GaussianInt::new(BigInt::from(denom_u64 * 3), BigInt::zero());
+        assert_eq!(z, expected);
+        assert!(centered(k, &z));
     }
 
 }
