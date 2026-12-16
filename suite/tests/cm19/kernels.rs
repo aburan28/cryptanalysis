@@ -5964,3 +5964,70 @@ fn cm19_least_exact_return() {
         }
     }
 }
+
+const JOINT_LIMIT: i64 = 21 * 49_338_331_035;
+fn exact_order_division(x: Order, y: Order) -> Option<Order> {
+    let n = norm(y);
+    let v = mul(x, conj(y));
+    (v[0] % n == 0 && v[1] % n == 0).then(|| v.map(|a| a / n))
+}
+fn square_divisors(mut n: i64) -> Vec<i64> {
+    let mut out = vec![1];
+    let mut p = 2;
+    while p * p <= n {
+        let length = out.len();
+        let mut f = 1;
+        while n % (p * p) == 0 {
+            f *= p;
+            n /= p * p;
+            for i in 0..length {
+                out.push(out[i] * f);
+            }
+        }
+        if n % p == 0 {
+            n /= p;
+        }
+        p += if p == 2 { 1 } else { 2 };
+    }
+    out
+}
+fn joint_candidates() -> Vec<(i64, Order, i64, Order)> {
+    let alpha = group_annihilator();
+    assert!(36 * JOINT_LIMIT < CYCLIC_SIZE.pow(2));
+    let mut rows = Vec::new();
+    let cutoff = (JOINT_LIMIT.isqrt() + 2).pow(2) / CYCLIC_SIZE;
+    for &z in norm_buckets(cutoff).iter().flatten() {
+        let lambda = add([1, 0], mul(alpha, z));
+        let total = norm(lambda);
+        if total > JOINT_LIMIT {
+            continue;
+        }
+        assert_eq!(full_action(ONE.map(|x| mul(x, lambda))), full_action(ONE));
+        for h in square_divisors(total) {
+            assert_eq!(total % (h * h), 0);
+            for d in determinant_shell(h) {
+                if exact_order_division(lambda, d).is_some() {
+                    rows.push((total, lambda, h, d));
+                }
+            }
+        }
+    }
+    rows.sort();
+    rows
+}
+#[test]
+fn cm19_joint_candidates() {
+    let rows = joint_candidates();
+    let mut counts = std::collections::BTreeMap::new();
+    for &(total, lambda, h, d) in &rows {
+        *counts.entry(h).or_insert(0usize) += 1;
+        assert_eq!(norm(d), h * h);
+        assert_eq!(mul(exact_order_division(lambda, d).unwrap(), d), lambda);
+        assert_eq!(norm(lambda), total);
+    }
+    assert!(rows.iter().any(|&(t, _, h, _)| t == JOINT_LIMIT && h == 21));
+    println!(
+        "{}",
+        serde_json::json!({"counts":counts,"rows":rows.len(),"limit":JOINT_LIMIT})
+    );
+}
