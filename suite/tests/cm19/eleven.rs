@@ -4804,3 +4804,53 @@ fn cm19_primary_lifts() {
         println!("{}", json!({"level":j,"degree":degree}));
     }
 }
+
+fn tower_recover(q: &TowerTuple, word: &[(usize, i64)]) -> TowerTuple {
+    let mut v = *q;
+    let mut out = [None; 11];
+    let mut k = 0;
+    for &(j, sign) in word {
+        assert!(k <= j);
+        while k < j {
+            v = tower_frob(&v);
+            k += 1;
+        }
+        for (r, p) in out.iter_mut().zip(v) {
+            *r = tower_sum(*r, p.map(|(x, y)| (x, y.scale(sign))));
+        }
+    }
+    out
+}
+#[test]
+fn cm19_tower_recovery() {
+    let _ = take_cost();
+    let (p, lifts) = tower_fixture();
+    let setup = take_cost();
+    println!("{}", json!({"setup":setup}));
+    let words: &[&[(usize, i64)]] = &[
+        &[(0, 1), (110, 1), (121, 1), (176, -1), (242, -1)],
+        &[(0, -1), (3542, 1), (3861, 1)],
+        &[(0, 1), (0, 1), (33, -1)],
+    ];
+    for (arm, word) in words.iter().enumerate() {
+        for (j, q) in lifts.iter().enumerate() {
+            let _ = take_cost();
+            let result = tower_recover(q, word);
+            let cost = take_cost();
+            assert_eq!(result, p);
+            println!("{}", json!({"arm":arm,"level":j,"counts":cost}));
+        }
+    }
+    let invalid = lifts[2];
+    let r = tower_recover(&invalid, words[0]);
+    assert_eq!(tower_frob(&r), r);
+    let diff = tower_diff(&invalid, &r);
+    let mut shifted = diff;
+    shifted.rotate_right(1);
+    assert_ne!(diff, shifted);
+    assert_ne!((2i64 - 5554i64.pow(3)).rem_euclid(19183), 0);
+    println!(
+        "{}",
+        json!({"rejected_for_level":1,"actual_level":2,"primary_exceptional_residue":(2i64-5554i64.pow(3)).rem_euclid(19183)})
+    );
+}

@@ -1663,3 +1663,11 @@ Every nonzero exceptional graph component requires extension degree 35,167 since
 [GH](gh/tests.stdout) at 1937579f6 repeats the GF matching at larger extents. The minimum degree at weight five in F is exactly 242. The sole matching positive tuple within that extent gives the GE formula, checked by synthetic division and matrix evaluation. At weights seven, nine, eleven and thirteen there are no solutions through degrees 100, 64, 42 and 32 respectively. Because adding a cancelling pair preserves a polynomial, each negative also excludes all smaller odd weights in the same degree range. These tests do not exclude improvements between the reported bounds. [pcc:unverified]
 
 Build the Rational lifts report from reports with two passes of pdflatex on run-20261216T0219Z/lift.tex. The [integrated target](combined-gh/tests.stdout) and [isolated lint](lint-gh/command) share a source revision.
+
+## GI. Mixed affine representatives
+
+[GI](gi/tests.stdout) at 6e60a407e extends the degree-eleven field defined by X¹¹=X+1 by an eleventh root of unity t. Its cyclotomic polynomial stays irreducible since seven has order ten modulo eleven and the base degree is coprime to ten. Inversion uses the product of the nine other conjugates above the degree-eleven field. The code checks inverse products and affine curve equations. [pcc:unverified]
+
+For x=t+t⁻¹+2 the quadratic twist construction takes the square root of the right side divided by (t−t⁻¹)² in the degree-five field and multiplies back by t−t⁻¹. The resulting point is negated by the fifth Frobenius power. The twist order from the trace recurrence is 16,775. Multiplication by 1,525 gives a nonzero point e killed by eleven, with πe=7e verified in coordinates. [pcc:unverified]
+
+Take the tuple of successive conjugates of the FQ point 11S+g. Add tuples with coefficients binomial(i,j−1) on e for j from one through four and i from zero through ten, built by prefix summation. The cyclic backward difference lowers the degree by one and gives a nonzero constant at the last nonzero step. The trace vanishes by the binomial sum identity. GI checks the trace, the exact number of differences to zero and the first return under F by actual point arithmetic. The control and four perturbed tuples have degrees 1, 10, 110, 110 and 110. They do not include a nonzero exceptional component. [pcc:unverified]
