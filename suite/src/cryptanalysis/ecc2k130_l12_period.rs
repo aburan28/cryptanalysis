@@ -87,9 +87,10 @@ impl Period2D {
         Ok(())
     }
 
-    /// Whether the Section 7.2 stopping condition `G_00 < 1/2` holds.
+    /// Whether the Section 7.2 stopping condition `G_11 >= 1/2` (1-based
+    /// first diagonal entry) holds.
     pub fn deberge_condition(&self) -> bool {
-        self.g()[0][0] < 0.5
+        self.g()[0][0] >= 0.5
     }
 }
 

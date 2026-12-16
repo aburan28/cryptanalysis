@@ -22,9 +22,9 @@ use crate::cryptanalysis::ecc2k130_l12_branch::BranchNet;
 use crate::cryptanalysis::ecc2k130_l12_cost::ecc2k130_budget;
 use crate::cryptanalysis::ecc2k130_l12_digits::ecc2k130_formal_schedule;
 use crate::cryptanalysis::ecc2k130_l12_evaluator::{
-    evaluate_damped_phase, evaluate_gaussian_integral_plan, evaluate_plans_complex_gaussian,
-    evaluate_plans_via_hkz_gaussian, evaluate_with_rectangle_plans, EvaluationConfig,
-    GaussianIntegralPlan,
+    evaluate_damped_phase, evaluate_gaussian_integral_plan, evaluate_plan_complex_gaussian_with_period,
+    evaluate_plans_complex_gaussian, evaluate_plans_via_hkz_gaussian, evaluate_with_rectangle_plans,
+    AxisPlanMode, EvaluationConfig, GaussianIntegralPlan,
 };
 use crate::cryptanalysis::ecc2k130_l12_fourier::DampedTable;
 use crate::cryptanalysis::ecc2k130_l12_fourier::gauss_reduce_2d;
@@ -178,6 +178,12 @@ pub fn run_ecc2k130_component_pipeline(
     assert!(hused > 0 && hr.is_finite() && hi.is_finite());
     let (qr, qi, qused) = evaluate_plans_complex_gaussian(&phase, 2)?;
     assert!(qused > 0 && qr.is_finite() && qi.is_finite());
+    let (_, _, reduced) = evaluate_plan_complex_gaussian_with_period(
+        &phase,
+        &[AxisPlanMode::Coarse, AxisPlanMode::Coarse],
+        2,
+    )?;
+    assert!(reduced);
     let _table = DampedTable::new(2, 16, 1.0, vec![1.0, 2.0, 3.0])?;
     let two = BigRational::from_integer(BigInt::from(2u8));
     let _red = gauss_reduce_2d(

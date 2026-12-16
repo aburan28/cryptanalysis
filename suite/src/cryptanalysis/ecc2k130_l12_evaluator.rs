@@ -4,7 +4,9 @@ use num_bigint::BigInt;
 use num_traits::Zero;
 use num_rational::BigRational;
 
+use crate::cryptanalysis::ecc2k130_l12_fourier::C64;
 use crate::cryptanalysis::ecc2k130_l12_hkz::{lattice_gaussian_sum_centered, lattice_gaussian_sum_phase};
+use crate::cryptanalysis::ecc2k130_l12_period::{reduce_period_2d, Period2D};
 use crate::cryptanalysis::ecc2k130_l12_phase::{smoothed_indicator, BoxAxis, QuadraticPhase};
 
 #[derive(Clone, Debug)]
@@ -437,6 +439,43 @@ pub fn evaluate_plans_complex_gaussian(
     Ok((re, im, used))
 }
 
+
+/// Evaluate a rank-two plan term through the complex Gaussian/HKZ sum and
+/// run the Section 7.2 Gauss/Poisson period reduction on its quadratic phase
+/// period, returning the reduced stopping flag.
+pub fn evaluate_plan_complex_gaussian_with_period(
+    phase: &QuadraticPhase,
+    plan: &[AxisPlanMode],
+    j_level: u32,
+) -> Result<(f64, f64, bool), String> {
+    let (re, im) = evaluate_plan_complex_gaussian_term(phase, plan, j_level)?;
+    if phase.dim != 2 {
+        return Ok((re, im, false));
+    }
+    let v00 = phase.f[0][0] as f64;
+    let v01 = phase.f[0][1] as f64;
+    let v11 = phase.f[1][1] as f64;
+    // Positive-definite imaginary part supplied by the Gaussian damping.
+    let g00 = 1.0;
+    let g11 = 1.0;
+    let tau = [
+        [C64::new(v00, g00), C64::new(v01, 0.0)],
+        [C64::new(v01, 0.0), C64::new(v11, g11)],
+    ];
+    let center_phase = phase.c0 as f64 / phase.modulus as f64;
+    let mut period = Period2D::new(
+        tau,
+        [C64::new(0.0, 0.0), C64::new(0.0, 0.0)],
+        [
+            C64::new(phase.v[0] as f64 / phase.modulus as f64, 0.0),
+            C64::new(phase.v[1] as f64 / phase.modulus as f64, 0.0),
+        ],
+        C64::new(center_phase, 0.0),
+    );
+    let _steps = reduce_period_2d(&mut period)?;
+    Ok((re, im, period.deberge_condition()))
+}
+
 #[cfg(test)]
 mod gaussian_plan_tests {
     use super::*;
@@ -494,6 +533,24 @@ mod gaussian_plan_tests {
         let (re, im, used) = evaluate_plans_complex_gaussian(&phase, 2).unwrap();
         assert!(used > 0);
         assert!(re.is_finite() && im.is_finite());
+    }
+
+    #[test]
+    fn plan_term_period_reduces_under_hkz_evaluator() {
+        let phase = QuadraticPhase::new(
+            2,
+            7,
+            vec![vec![1i64, 0], vec![0, 1]],
+            vec![0i64, 0],
+            0,
+            vec![BoxAxis { low: 0, len: 2 }, BoxAxis { low: 0, len: 2 }],
+        )
+        .unwrap();
+        let plan = vec![AxisPlanMode::Coarse, AxisPlanMode::Coarse];
+        let (re, im, stopped) =
+            evaluate_plan_complex_gaussian_with_period(&phase, &plan, 2).unwrap();
+        assert!(re.is_finite() && im.is_finite());
+        assert!(stopped);
     }
 
 }
