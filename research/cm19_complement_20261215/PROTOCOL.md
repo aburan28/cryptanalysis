@@ -681,3 +681,11 @@ At ℓ=19183 reconstruct F=πσ and σ on the twenty-dimensional geometric ℓ-t
 ## FE. Polarized quotients at the exceptional prime
 
 Start with the EZ principal quotient retaining all rational points. Test whether a rational maximal isotropic subgroup in its ℓ-torsion can lose σ-stability. Use the augmentation Gram form tensored with the alternating elliptic pairing, check Frobenius stability, dimension, isotropy and failure of shift stability on any explicit example. If impossible, give a dimension obstruction. Separate principal polarizability from the Jacobian condition. Same limits as AC. [pcc:unverified]
+
+## FF. Search nonscalar polarization multipliers
+
+In the real subfield of Q(π,ζ₁₁), search for a totally positive integral β of norm ℓ² vanishing at the two embeddings belonging to a single FE block of dimension four. Use the fixed basis ζⁱ+ζ⁻ⁱ and πζⁱ+conj(π)ζ⁻ⁱ for i=1 through 5. Generate proposals from the lattice of two simultaneous congruences using floating point only for basis reduction and a bounded short-vector search. Sweep the four blocks in FE order with squared trace lengths at most 40000 and at most 500000 proposals per block. Verify positivity, norm and exact support using integer arithmetic. A miss is inconclusive. Same limits as AC. [pcc:unverified]
+
+## FG. Principal quotient losing the shift
+
+For any FF success independently verify the multiplier by its geometric augmentation matrix on ten elliptic factors and a second positivity check. Check integrality on the EZ principal quotient. Test existence of a rational maximal isotropic subgroup of its kernel that is not σ-stable. Use the actual polarization pairing or prove a pairing-independent count. Verify rational point retention and state exactly which Jacobian obstructions survive. If no FF success, preserve the bounded miss and investigate a different multiplier. Same limits as AC. [pcc:unverified]
