@@ -9132,3 +9132,98 @@ fn cm19_graph_orthogonality() {
         serde_json::json!({"checked":checked,"value_degree":mu,"point_degree":mu*11,"false_if_drop_one":ell.pow(3)-ell.pow(2)})
     );
 }
+
+fn sign_product(x: Cyclo, y: Cyclo) -> Cyclo {
+    let mut t = [[0i128; 2]; 11];
+    for (i, [a, b]) in x.map(|p| p.map(i128::from)).into_iter().enumerate() {
+        for (j, [c, d]) in y.map(|p| p.map(i128::from)).into_iter().enumerate() {
+            let u = &mut t[(i + j) % 11];
+            u[0] += a * c - 7 * b * d;
+            u[1] += a * d + b * c - 3 * b * d;
+        }
+    }
+    t.map(|[a, b]| [a - t[10][0], b - t[10][1]].map(|z| i64::try_from(z).unwrap()))
+}
+#[test]
+fn cm19_unit_signatures() {
+    let one = short_unit(1, 1);
+    let roots: Vec<_> = (1..19i64)
+        .filter(|&r| (1..19).any(|x| x * x % 19 == r))
+        .collect();
+    let parity = |i: i64, j: i64| -> i64 {
+        // Sign of the imaginary coefficient of the centered product.
+        1 + roots.iter().sum::<i64>() / 19
+            + i * j
+            + roots
+                .iter()
+                .map(|r| (11 * r + 19 * i * j) / 209)
+                .sum::<i64>()
+    };
+    let (a, _) = correcting_units();
+    let u = cyclo_product(a, short_unit(9, 5));
+    let v: [Cyclo; 6] = std::array::from_fn(|i| if i == 0 { u } else { mixed_unit(i as i64).0 });
+    let signatures: [u16; 10] = std::array::from_fn(|k| {
+        let mut bits = 0;
+        for j in 1..11i64 {
+            let bit = match k {
+                0 => 1,
+                1..=4 => (2 * k as i64 + 1) * j / 11,
+                _ => {
+                    let i = k as i64 - 5;
+                    let first = if i == 0 {
+                        i64::from(!(1..11).any(|s| s * s % 11 == j))
+                    } else {
+                        parity(i, j)
+                    };
+                    first + parity(i + 1, j)
+                }
+            };
+            bits |= ((bit % 2) as u16) << (j - 1);
+        }
+        bits
+    });
+    let mut images = std::collections::BTreeSet::new();
+    let mut positive = Vec::new();
+    let mut height = 0;
+    for mask in 0..1024usize {
+        let mut x = one;
+        let mut bits = 0;
+        let mut odd = [false; 6];
+        for (k, &s) in signatures.iter().enumerate() {
+            if mask & (1 << k) == 0 {
+                continue;
+            }
+            bits ^= s;
+            match k {
+                0 => x = x.map(|a| a.map(|b| -b)),
+                1..=4 => x = sign_product(x, short_unit(2 * k as i64 + 1, 1)),
+                _ => {
+                    odd[k - 5] ^= true;
+                    odd[k - 4] ^= true;
+                }
+            }
+        }
+        let mut bar = false;
+        for (hit, y) in odd.into_iter().zip(v) {
+            if hit {
+                x = sign_product(x, if bar { cyclo_bar(y) } else { y });
+                bar = !bar;
+            }
+        }
+        assert!(!bar);
+        let real = real_coordinates(x);
+        height = height.max(real.into_iter().map(i64::abs).max().unwrap());
+        assert!(height < 1_000_000_000_000_000);
+        let pass = positive_test(real_form(real)).is_some();
+        if pass {
+            positive.push(mask);
+        }
+        assert_eq!(pass, bits == 0, "mask {mask}");
+        images.insert(bits);
+    }
+    assert_eq!(images.len() * positive.len(), 1024);
+    println!(
+        "{}",
+        serde_json::json!({"signatures":signatures,"image":images.len(),"positive":positive,"height":height})
+    );
+}
