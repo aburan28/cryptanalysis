@@ -869,3 +869,11 @@ Using the GW transition, transport a fixed admissible graph and determine the wr
 ### GX construction check
 
 Compute a return generator, if needed, by successive ideal lattice updates at 23, using the ten local conditions selected in GW. Normalize the trace metric after each step. Floating basis reduction may guide the search but admission requires exact ideal membership, norm and residue checks. Retain incomplete searches as such. Use the rational and graph actions only after these checks. Same limits as AC. [pcc:unverified]
+
+## GY. One cycle combining the two maps
+
+Combine one GW transition with n corrected FW steps. Test least n≥0 yielding one cycle on the 95,920 polarized classes. Check the first source return by two independent graph computations, enumerate the parameter permutation and report the exact graph and rational action periods with the chosen return generator. Same limits as AC. [pcc:unverified]
+
+## GZ. A single prime above 23
+
+Search for a totally positive generator of the real prime below Q=(9,2) with norm 23 by a bounded real lattice search and correcting unit signatures as necessary. Certify any positive and its conjugates by exact trace forms. Determine the resulting source class order and whether unit corrections can transport the exceptional slopes across one such transition. Record any nonsquare obstruction. Same limits as AC. [pcc:unverified]
