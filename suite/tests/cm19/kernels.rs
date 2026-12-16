@@ -6485,3 +6485,59 @@ fn cm19_rigid_relations() {
         );
     }
 }
+
+fn least_relation_lifts(m: Block, u: i64) -> Vec<Block> {
+    let contents = normalized_contents(m, u, 540);
+    let h = contents.first().unwrap().0;
+    let mut shell = Vec::new();
+    for n in 1..=h {
+        for a in trace_winners(n) {
+            if residual_kernel(a) == 1 && relation_class(a, m) {
+                assert_eq!(n, h);
+                shell.push(a);
+            }
+        }
+    }
+    assert_eq!(
+        shell,
+        contents
+            .iter()
+            .filter_map(|&(k, a)| (k == h).then_some(a))
+            .collect::<Vec<_>>()
+    );
+    shell
+}
+#[test]
+fn cm19_least_relation_loops() {
+    for (m, u) in [(TRACE_MINIMA[0], 21), (PRIMITIVE_SIXTY, 60)] {
+        let lifts = least_relation_lifts(m, u);
+        assert!(!lifts.is_empty());
+        for &a in &lifts {
+            let h = inner(true, [a[0], a[2]], [a[0], a[2]])[0] / 3;
+            for &r in &lifts {
+                let b = signed_return(r);
+                verify_mixed(b, h);
+                assert_eq!(signed_return(b), r);
+                assert_eq!(trace_digit(b), rational_power(9));
+                let product = compose_order(b, a);
+                assert_eq!(compose_order(a, b), product);
+                assert!(relation_class(product, ONE));
+                assert_eq!(product, ONE.map(|v| mul(v, product[0])));
+                let scalar = full_action(product)[0];
+                assert_eq!(scalar % 11, 1);
+                let mut t = 1;
+                let mut signed = None;
+                for i in 0..11 {
+                    if scalar == t || scalar == CYCLIC_SIZE - t {
+                        signed = Some((i, scalar == t));
+                    }
+                    t = t * FULL_FROBENIUS % CYCLIC_SIZE;
+                }
+                println!(
+                    "{}",
+                    serde_json::json!({"primitive":u,"h":h,"total":h*h,"scalar":scalar,"signed":signed,"identity":scalar==1,"entry":product[0],"forward":a,"back":b})
+                );
+            }
+        }
+    }
+}
