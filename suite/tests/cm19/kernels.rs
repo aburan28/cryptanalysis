@@ -5861,3 +5861,52 @@ fn cm19_exact_returns() {
         }
     }
 }
+
+fn group_annihilator() -> Order {
+    let alpha = add((0..11).fold([1, 0], |a, _| mul(a, [0, 1])), [-1, 0]);
+    assert_eq!(norm(alpha), CYCLIC_SIZE);
+    assert_eq!(ideal_index(&[alpha, conj(alpha)]), Z::from(1));
+    alpha
+}
+#[test]
+fn cm19_scalar_rigidity() {
+    let alpha = group_annihilator();
+    let limit = 2_000_000_000i64;
+    assert!(3 * (limit.isqrt() + 2).pow(2) < 4 * CYCLIC_SIZE);
+    let norms = norm_buckets(9);
+    let columns = |k| {
+        (0..=k)
+            .flat_map(|v| completed_shell(&norms, true, v))
+            .collect::<Vec<_>>()
+    };
+    let left = columns(3);
+    let right = columns(2);
+    let mut hits = Vec::new();
+    for &[a, c] in &left {
+        for &[b, d] in &right {
+            let p = std::array::from_fn(|i| add(ONE[i], mul(alpha, [a, b, c, d][i])));
+            let [x, y, z, w] = p;
+            let [hh, zero] = inner(true, [x, z], [x, z]);
+            assert_eq!(zero, 0);
+            if hh % 3 != 0 || hh <= 3 || hh > 3 * limit {
+                continue;
+            }
+            let h = hh / 3;
+            if inner(true, [y, w], [y, w]) != [2 * h, 0]
+                || inner(true, [x, z], [y, w]) != [2 * h, h]
+            {
+                continue;
+            }
+            verify_mixed(p, h);
+            assert_eq!(full_action(p), full_action(ONE));
+            assert_eq!(p, ONE.map(|v| mul(v, x)));
+            hits.push((h, x, x[0] % 7 != 0));
+        }
+    }
+    hits.sort();
+    assert!(hits.iter().any(|x| x.2));
+    println!(
+        "{}",
+        serde_json::json!({"alpha":alpha,"columns":[left.len(),right.len()],"hits":hits})
+    );
+}
