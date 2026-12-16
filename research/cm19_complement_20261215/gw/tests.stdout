@@ -1,0 +1,7 @@
+
+running 1 test
+test kernels::cm19_source_cycle ... {"classes":55,"polarized":95920,"primary_histogram":[[127,127,93,72,93],[127,93,72,93,127]],"residue":5,"retained_singles":[2,3,4,6,8,9,12,13,16],"step_degree":41426511213649}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.03s
+

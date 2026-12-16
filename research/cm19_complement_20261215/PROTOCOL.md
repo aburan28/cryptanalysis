@@ -865,3 +865,7 @@ Determine the five-component of C by relative norms to the elliptic field. If C 
 ## GX. Connect the exceptional families across the 23-cycle
 
 Using the GW transition, transport a fixed admissible graph and determine the wraparound ratio modulo unit ratios without assuming an explicit generator of the principal 55th power. Test whether the resulting graph cycles can be joined by the FW degree-eleven maps. Give a constructive transitivity bound or preserve the obstruction. Distinguish polarized class returns from rational actions. Same limits as AC. [pcc:unverified]
+
+### GX construction check
+
+Compute a return generator, if needed, by successive ideal lattice updates at 23, using the ten local conditions selected in GW. Normalize the trace metric after each step. Floating basis reduction may guide the search but admission requires exact ideal membership, norm and residue checks. Retain incomplete searches as such. Use the rational and graph actions only after these checks. Same limits as AC. [pcc:unverified]
