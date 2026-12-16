@@ -49,6 +49,18 @@ private def request (args : List String) : Except String CurveInput :=
   | _ => primeInput args
 
 def main (args : List String) : IO UInt32 := do
+  if let ["--pool", raw] := args then
+    match raw.toNat? with
+    | some q =>
+      if q < 2 then
+        IO.eprintln "expected a field size of at least two"
+        return 2
+      let table := ECSolve.Bounds.tableSize q
+      IO.println s!"field-order bits {q.size}, pool-bound bits {table.size}, fast branch {decide (table ≤ q)}"
+      return 0
+    | none =>
+      IO.eprintln "expected a decimal field size"
+      return 2
   let (useShortcut, args) :=
     match args with
     | "--no-shortcut" :: tail => (false, tail)

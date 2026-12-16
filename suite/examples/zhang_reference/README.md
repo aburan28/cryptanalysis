@@ -66,7 +66,9 @@ exp compute -- env LEAN_PATH="$ZHANG_LEAN_PATH" lean +leanprover/lean4:v4.30.0-r
 ```
 
 The upstream ordinary algorithm uses its finite scan when
-`Bounds.tableSize q > q`. The 131-bit binary parameters meet that fallback
-condition under its published default policy. The adapter is a reference
+`Bounds.tableSize q > q`. All three Certicom fields meet that fallback condition under the published
+default policy. The required pool bound has 1,439 bits for each field.
+Pass `--pool Q` to the adapter to replay the policy check for a field
+of order `Q`. The adapter is a reference
 for executable behavior and does not replace the December 15 sphere-sum
 pipeline. [pcc:unverified]
