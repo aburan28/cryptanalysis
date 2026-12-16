@@ -153,6 +153,7 @@ pub mod ecc2k130_l12_prefix;
 pub mod ecc2k130_l12_digits;
 pub mod ecc2k130_l12_series;
 pub mod ecc2k130_l12_marks;
+pub mod ecc2k130_l12_anchor;
 pub(crate) mod ecc2k130_matrix;
 pub mod ecc2k130_pairs;
 pub mod ecc2k130_search;
