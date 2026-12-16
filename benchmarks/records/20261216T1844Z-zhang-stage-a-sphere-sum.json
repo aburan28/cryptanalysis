@@ -1,0 +1,35 @@
+{
+  "branch": "feat/upbeat-dirac-429syq",
+  "closed_utc": null,
+  "commands": [],
+  "commit": "7625d8a09b25be360bdd11f8a25857db3e323de1",
+  "commit_dirty": true,
+  "created_utc": "2026-12-16T18:44:08+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261216-zhang-stage-a"
+  ],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39"
+  },
+  "id": "20261216T1844Z-zhang-stage-a-sphere-sum",
+  "metrics": [],
+  "problem": "zhang-l-half-sphere-sum-search-layer",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "zhang-stage-a-sphere-sum",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}
