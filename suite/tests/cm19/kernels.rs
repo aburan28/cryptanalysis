@@ -7846,3 +7846,19 @@ fn cm19_source_minima() {
         serde_json::json!({"product":product,"quotient":division,"literal_full":full_action(ONE.map(|x|mul(x,literal)))[0],"product_full":full_action(ONE.map(|x|mul(x,product)))[0]})
     );
 }
+
+#[test]
+fn cm19_dual_source_cost() {
+    let (entry, b) = dual_reduction();
+    let inv = dual_period(b).1;
+    let options = [
+        [[b, 0], [inv - TRACE_SIZE, 0]],
+        [entry, small_representative(inv)],
+        [small_representative(b), small_representative(inv)],
+    ];
+    for [x, y] in options {
+        assert_eq!(source_scalar(x), b);
+        assert_eq!(source_scalar(y), inv);
+    }
+    super::eleven::quotient_source_cost(&options);
+}

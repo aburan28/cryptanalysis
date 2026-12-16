@@ -4520,3 +4520,80 @@ pub(super) fn correction_cost(options: [[i64; 2]; 3]) {
         mid.map(|p| trace_multiple(f, p, 1))
     });
 }
+
+pub(super) fn quotient_source_cost(options: &[[[i64; 2]; 2]]) {
+    let mut reference = std::collections::BTreeMap::new();
+    for stride in [1, 13] {
+        let mut common = None;
+        for (arm, &[forward, back]) in options.iter().enumerate() {
+            let mut fixture = None;
+            let mut bwd = [0u64; 2];
+            let total = arithmetic_cost(2, true, || {
+                let f = Field { a: 1, b: 1 };
+                assert!(f.irreducible());
+                let (table, t) = primary_table(f);
+                let g = f.times(stride, t);
+                let small = f.times(710491, g);
+                let large = f.times(23, g);
+                assert!(small.is_some() && large.is_some());
+                let mut panel = Vec::new();
+                for i in 0..11 {
+                    for j in 0..11 {
+                        panel.push(f.add(table[11 * i], f.times(j, g)));
+                    }
+                }
+                panel.extend([small, large, table[1]]);
+                let mut cost = take_cost();
+                let stats = (cost, APPLIED.get(), INVERSES.get());
+                assert_eq!(*common.get_or_insert(stats), stats);
+                fixture = Some(stats);
+                let eval = |p, [a, b]: [i64; 2]| {
+                    if b == 0 {
+                        let q = leading(f, a.abs(), p);
+                        if a < 0 {
+                            negate_point(q)
+                        } else {
+                            q
+                        }
+                    } else {
+                        apply_quotient(f, p, f.pi(p), a, b, false)
+                    }
+                };
+                let mut outputs = std::collections::BTreeSet::new();
+                for (i, p) in panel.into_iter().enumerate() {
+                    if trace_multiple(f, p, 1).is_some() {
+                        assert_eq!(i, 123);
+                        continue;
+                    }
+                    assert!(i < 123);
+                    let q = eval(p, forward);
+                    assert!(outputs.insert(q));
+                    assert_eq!(*reference.entry((stride, i)).or_insert(q), q);
+                    let before = take_cost();
+                    let calls = APPLIED.get();
+                    let inversions = INVERSES.get();
+                    assert_eq!(eval(q, back), p);
+                    let after = take_cost();
+                    let mut counts = base_counts(after, APPLIED.get() - calls);
+                    counts[0] += 3 * (INVERSES.get() - inversions);
+                    for j in 0..2 {
+                        bwd[j] += counts[j];
+                    }
+                    for j in 0..4 {
+                        cost[j] += before[j] + after[j];
+                    }
+                }
+                assert_eq!(outputs.len(), 123);
+                let rejection = take_cost();
+                for j in 0..4 {
+                    cost[j] += rejection[j];
+                }
+                cost
+            });
+            println!(
+                "{}",
+                json!({"stride":stride,"arm":arm,"fixture":fixture,"total":total,"inverse":bwd,"through_forward":total.1[0]-bwd[0]})
+            );
+        }
+    }
+}
