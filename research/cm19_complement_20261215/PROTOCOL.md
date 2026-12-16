@@ -821,3 +821,11 @@ Recover the first slot by the direct GG formula and require degree-eleven coordi
 ## GN. Inversion-free membership in the small eigenline
 
 Replace affine tuple subtractions in GM by exact projective numerator and denominator checks against the small table. Preserve exceptional inputs, identity and doubling cases. Cross-check both acceptance and actual recovered outputs on GL fixtures, then add zero, pure torsion, wrong trace and collision cases. Include table setup and all costs or preserve a regression. Same limits as AC. [pcc:unverified]
+
+## GO. Collinearity across disjoint subfields
+
+For finite nonzero P in the degree-eleven field and nonzero K on the degree-ten eigenline, test Q=P+K by collinearity of P,K,−Q. Address repeated intersections and infinity explicitly. Use subfield operations and check the result against the GN comparison for successful and unsuccessful cases. Repeat the GL panel with setup and compare base products and additions after expanding the degree-eleven counters. Same limits as AC. [pcc:unverified]
+
+## GP. Reuse a single coefficient projection
+
+Accelerate GO by first checking a single degree-eleven basis coefficient in the cyclotomic convolution and verifying all surviving candidates. Compare all outputs and include the extra filter work. Use a second panel of valid tuples with all levels, both signs and at least two rational anchors, and retain adverse cases. State whether the product and addition rankings change. Same limits as AC. [pcc:unverified]
