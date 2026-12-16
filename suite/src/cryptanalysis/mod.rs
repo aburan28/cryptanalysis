@@ -160,6 +160,7 @@ pub mod ecc2k130_l12_quotient;
 pub mod ecc2k130_l12_assembly;
 pub mod ecc2k130_l12_scalar;
 pub mod ecc2k130_l12_phase;
+pub mod ecc2k130_l12_fourier;
 pub(crate) mod ecc2k130_matrix;
 pub mod ecc2k130_pairs;
 pub mod ecc2k130_search;
