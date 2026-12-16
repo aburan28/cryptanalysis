@@ -689,3 +689,11 @@ In the real subfield of Q(π,ζ₁₁), search for a totally positive integral �
 ## FG. Principal quotient losing the shift
 
 For any FF success independently verify the multiplier by its geometric augmentation matrix on ten elliptic factors and a second positivity check. Check integrality on the EZ principal quotient. Test existence of a rational maximal isotropic subgroup of its kernel that is not σ-stable. Use the actual polarization pairing or prove a pairing-independent count. Verify rational point retention and state exactly which Jacobian obstructions survive. If no FF success, preserve the bounded miss and investigate a different multiplier. Same limits as AC. [pcc:unverified]
+
+## FH. Parity and the least possible exceptional degree
+
+Analyze the CM extension Q(π,ζ₁₁) over its maximal real subfield, including finite inertia, the exceptional prime and the primes over seven. For a prime-field isogeny from X to a principally polarized target test whether the exponent of ℓ in its degree must be even. Use global reciprocity on a totally positive pullback and justify local parity away from ℓ, including primes where the polarization changes. Independently check the degree-ℓ exclusion by the rational norm modulo 19. Separate the proven bound from any assumptions. Same limits as AC. [pcc:unverified]
+
+## FI. Construct an explicit rational kernel
+
+Compute the alternating form for λ₀β on the kernel by lifting points modulo ℓ², applying the integral matrix and dividing by ℓ. Prove the formula and check independence of representatives. Exhibit an explicit isotropic plane in the augmentation coordinates. Check its full rank, Frobenius stability and shift instability. Verify the graph count independently via the actual norm target. Same limits as AC. [pcc:unverified]
