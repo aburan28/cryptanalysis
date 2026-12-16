@@ -1355,3 +1355,15 @@ Any representative of x on H has form x+αz. For its norm to improve or tie N(x)
 The workspace interrupted the initial ES compilation before any result. The [partial capture](es-interrupted/guards) records the inputs. The same script passed after a fresh hash check.
 
 Build the Joint optimization report from reports with two passes of pdflatex on run-20261216T0025Z/joint.tex. The [integrated target](combined-es/tests.stdout) and [isolated lint](lint-es/command) share a source revision.
+
+## ET. Full linear relations distinguish three classes
+
+Two bijections A,B on H² give identical annihilating rows on every output pair precisely when AB⁻¹ is scalar by a unit modulo N. Sufficiency follows from cancellation. For necessity use surjectivity of B. Testing the two coordinate axes with a generator forces the off-diagonals to vanish, and testing the diagonal with row (1,−1) forces equal diagonal entries. Invertibility forces a unit. This concerns equality of the entire relation set for every input. A particular pair can have additional coincidences. [pcc:unverified]
+
+[ET](et/tests.stdout) at 0a90bbf8e compares all entry minors with the scalar test using A adj(B). For an invertible B its entries generate the unit ideal modulo N by the determinant formula. Thus zero minors imply proportionality by taking a linear combination of B entries equal to one. The eight unrestricted winners reduce up to sign to M of multiplier 21. The two separable winners reduce up to sign to P with rows (7+4π,2+2π),(−5−2π,2+2π) of multiplier 60. These are distinct classes and the integer C is a third. All ten original winners and the control induce C on rational pairs. [pcc:unverified]
+
+## EU. The scalar left after recovering all relations
+
+M has the required residue. P reduces to 4C, so 3P is an integral normalization since 12=1 modulo eleven. The signed adjugate returns −21I for M and 540I for 3P. These scalars are units on H and one modulo eleven. Thus every relation and both traces are recovered even without recovering the input points. Multiplying by a unit preserves every relation in both directions. This does not require knowing any point coefficient. [pcc:unverified]
+
+To evaluate M on (x,y), let z=x+π(y−x). Its other output is z+3(3x+πx). Since tr M=1 the signed adjugate is M−I. [EU](eu/tests.stdout) at 7d8e95067 compares literal with fused formulas, verifying every intermediate point. All arms include the common independent −21 oracle, trace extraction and subtraction. On panel one the integer reference takes 13,570,420 products, literal relation recovery 20,492,346 and fused recovery 20,425,433. Multiplication of both outputs by the inverse 1,883,139,479 adds 38,148,396 to either route. The translated panel adds 71,808. The inverse uses an unsigned binary implementation, with no optimality claim. [pcc:unverified]

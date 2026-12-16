@@ -641,3 +641,15 @@ Compare the eight EO and two ER forward actions on H² up to common unit scaling
 ## EU. Return of relations versus return of points
 
 For each distinct ET class select a primitive mixed representative with residue C if it exists, or state the normalization needed. Test the signed adjugate as a return preserving the linear relations of the original pair and both rational traces, accounting explicitly for any remaining scalar on H. Compare the direct and fused evaluations of the multiplier-21 representative and its signed adjugate using the two EP panels, including trace verification and charging scalar correction separately for exact recovery. Use an integer C comparison and distinguish mismatched full relation classes. Same limits as AC. [pcc:unverified]
+
+## EV. Rigidity for equality of all relations
+
+Extend EK to a product acting by any unit scalar modulo α. Apply it to A adj(M) and A adj(P) to bound the multiplier below which equality of full relation sets requires actual order proportionality. Use primitivity to remove denominators. Find the least multiplier preserving the specified relation class and exact rational residue C in each case. Independently enumerate mixed similitudes through 540, checking separability and class membership. Give an explicit lower bound for any separable lift of the M class. Same limits as AC. [pcc:unverified]
+
+## EW. Joint minimum for returning relations
+
+Allow a mixed forward and return pair preserving the selected ET classes in the forward direction, with residues C and its inverse, and ending in a unit scalar on H². Prove minimum product, enumerate all ties via primitive contents, and independently confirm the minima from full matrix shells. Distinguish scalar identity, signed Frobenius and ordinary relation recovery. Same limits as AC. [pcc:unverified]
+
+## EX. Cheap exact correction on the same points
+
+On the EU panels compare the unsigned scalar correction for −21 with centered signed and least order norm lifts and a correction moved before the return. Use the same independent oracle and verify all intermediate actions before correction. Charge setup and verification, keep an integer reference and report only comparisons between stated implementations. Same limits as AC. [pcc:unverified]
