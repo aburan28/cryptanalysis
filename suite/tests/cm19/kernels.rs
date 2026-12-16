@@ -9336,3 +9336,96 @@ fn cm19_relative_class() {
         serde_json::json!({"relative":relative.to_string(),"cyclo_norm":a.to_string(),"mixed_norm":b.to_string(),"index":(relative/5).to_string()})
     );
 }
+
+fn difference_norm(x: Order, y: Order) -> i64 {
+    norm([x[0] - y[0], x[1] - y[1]])
+}
+fn lift_weil23(
+    choices: &[Vec<Order>; 11],
+    x: &mut Cyclo,
+    k: usize,
+    cost: i64,
+    stats: &mut [u64; 4],
+) {
+    stats[0] += 1;
+    if k == 11 {
+        stats[1] += 1;
+        if cost != 5290 {
+            return;
+        }
+        stats[2] += 1;
+        if cyclo_product(*x, cyclo_bar(*x)) == short_unit(1, 1).map(|u| mul(u, [529, 0])) {
+            stats[3] += 1;
+            println!("{}", serde_json::json!({"solution":x}));
+        }
+        return;
+    }
+    for &v in &choices[k] {
+        let next = cost + x[..k].iter().map(|&u| difference_norm(u, v)).sum::<i64>();
+        if 11 * next > 5290 * (k as i64 + 1) {
+            continue;
+        }
+        x[k] = v;
+        lift_weil23(choices, x, k + 1, next, stats);
+    }
+}
+fn primes23() -> Vec<Order> {
+    let mut primes = Vec::new();
+    for p in elliptic_roots(23) {
+        for s in 2..23 {
+            if trace_power(s, 11, 23) == 1 {
+                primes.push([p, s]);
+            }
+        }
+    }
+    assert_eq!(primes.len(), 20);
+    primes
+}
+#[test]
+fn cm19_norm_one_class() {
+    let primes = primes23();
+    let fixed = primes
+        .iter()
+        .filter(|[p, s]| p * s % 23 == 1)
+        .copied()
+        .collect::<Vec<_>>();
+    assert_eq!(fixed, [[9, 18]]);
+    for v in [[9, 2], [9, 4], [11, 12], [11, 6]] {
+        assert!(primes.contains(&v));
+        assert!(!fixed.contains(&v));
+    }
+    let mut disk = vec![Vec::new(); 529];
+    direct_disk(2 * 5290 / 11, |x| {
+        let [a, b] = x.map(|v| v.rem_euclid(23));
+        disk[(a * 23 + b) as usize].push(x);
+    });
+    let mut stats = [0; 4];
+    for a in 1..23 {
+        for b in 1..23 {
+            let residues: Cyclo = std::array::from_fn(|i| {
+                let at9 = b * (trace_power(4, (11 - i) as i64, 23) - 1);
+                let at11 = a * (trace_power(12, (11 - i) as i64, 23) - 1);
+                let y = ((at11 - at9) * 12).rem_euclid(23);
+                [(at9 - 9 * y).rem_euclid(23), y]
+            });
+            for &[p, s] in &primes {
+                let value = residues
+                    .iter()
+                    .rev()
+                    .fold(0, |t, [u, v]| (t * s + u + v * p) % 23);
+                let expected = match [p, s] {
+                    [9, 4] => 11 * b % 23,
+                    [11, 12] => 11 * a % 23,
+                    _ => 0,
+                };
+                assert_eq!(value, expected);
+            }
+            let choices = residues.map(|[r, t]| disk[(23 * r + t) as usize].clone());
+            lift_weil23(&choices, &mut [[0, 0]; 11], 1, 0, &mut stats);
+        }
+    }
+    println!(
+        "{}",
+        serde_json::json!({"fixed":fixed,"amplitudes":484,"stats":stats})
+    );
+}
