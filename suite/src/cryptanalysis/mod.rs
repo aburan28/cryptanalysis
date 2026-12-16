@@ -173,6 +173,7 @@ pub mod ecc2k130_l12_columns;
 pub mod ecc2k130_l12_real_columns;
 pub mod ecc2k130_l12_vectors;
 pub mod ecc2k130_l12_edges;
+pub mod ecc2k130_l12_digitboxes;
 pub(crate) mod ecc2k130_matrix;
 pub mod ecc2k130_pairs;
 pub mod ecc2k130_search;
