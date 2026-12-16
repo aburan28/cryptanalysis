@@ -66,6 +66,72 @@ pub fn amplitude_bound_holds(s: u64, h: u64, d: u64) -> bool {
     lhs < rhs
 }
 
+
+fn mod_pow2(x: &BigInt, k: u64) -> BigInt {
+    let m = BigInt::one() << k;
+    let mut r = x % &m;
+    if r.is_negative() { r += &m; }
+    r
+}
+
+/// Signed centered lift from `Z[i]/(2^k)`, if the residue lies strictly
+/// within the centered box `2|Re|,2|Im| < 2^k`.
+pub fn centered_lift(k: u64, residue: &GaussianInt) -> Option<GaussianInt> {
+    let m = BigInt::one() << k;
+    let half = &m >> 1u32;
+    let lift = |x: &BigInt| -> Option<BigInt> {
+        let r = mod_pow2(x, k);
+        if r < half {
+            Some(r)
+        } else {
+            let neg = &m - &r;
+            if neg < half { Some(-neg) } else { None } // boundary not strictly centered
+        }
+    };
+    Some(GaussianInt {
+        re: lift(&residue.re)?,
+        im: lift(&residue.im)?,
+    })
+}
+
+/// Inverse of an odd integer modulo `2^k`.
+pub fn invert_odd_mod_2k(d: &BigInt, k: u64) -> Result<BigInt, String> {
+    if (d % 2i32).is_zero() {
+        return Err("denominator is not odd".into());
+    }
+    let m = BigInt::one() << k;
+    let (mut old_r, mut r) = (mod_pow2(d, k), m.clone());
+    let (mut old_s, mut s) = (BigInt::one(), BigInt::zero());
+    while !r.is_zero() {
+        let q = &old_r / &r;
+        let nr = &old_r - &q * &r;
+        old_r = r;
+        r = nr;
+        let ns = &old_s - &q * &s;
+        old_s = s;
+        s = ns;
+    }
+    if old_r != BigInt::one() {
+        return Err("denominator is not invertible modulo 2^k".into());
+    }
+    Ok(mod_pow2(&old_s, k))
+}
+
+/// Port of the readout step in Lean `Moment.recover_of_total`: given the
+/// path-total residue `P = pathTotal L W mod 2^k`, return the unique centered
+/// Gaussian integer `z` satisfying `reduce_k z = D * P`.
+pub fn recover_centered_from_path_total(
+    k: u64,
+    denominator: &BigInt,
+    path_total_residue: &GaussianInt,
+) -> Result<GaussianInt, String> {
+    let scaled = GaussianInt {
+        re: mod_pow2(&(denominator * &path_total_residue.re), k),
+        im: mod_pow2(&(denominator * &path_total_residue.im), k),
+    };
+    centered_lift(k, &scaled).ok_or_else(|| "residue has no strict centered lift".into())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -91,4 +157,22 @@ mod tests {
         assert_eq!(r.re, BigInt::from(7u8));
         assert_eq!(r.im, BigInt::from(5u8));
     }
+    #[test]
+    fn centered_recovery_inverts_denominator_on_gaussian_residues() {
+        let k = 12u64;
+        let d = BigInt::from(7u8);
+        let z = GaussianInt::new(BigInt::from(-17i64), BigInt::from(23i64));
+        assert!(centered(k, &z));
+        let inv_d = invert_odd_mod_2k(&d, k).unwrap();
+        let path = GaussianInt {
+            re: mod_pow2(&(&z.re * &inv_d), k),
+            im: mod_pow2(&(&z.im * &inv_d), k),
+        };
+        let recovered = recover_centered_from_path_total(k, &d, &path).unwrap();
+        assert_eq!(recovered, z);
+        // Boundary half-residue has no strict centered lift.
+        let boundary = GaussianInt::new(BigInt::one() << (k - 1), BigInt::zero());
+        assert!(centered_lift(k, &boundary).is_none());
+    }
+
 }
