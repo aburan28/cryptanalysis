@@ -6677,3 +6677,54 @@ fn cm19_principal_lines() {
         serde_json::json!({"stable":stable,"covered":covered.len(),"generators":10})
     );
 }
+
+fn augmentation_power(m: Augment, n: usize) -> Augment {
+    (0..n).fold(augment(std::array::from_fn(|i| i)), |p, _| {
+        augmentation_product(m, p)
+    })
+}
+#[test]
+fn cm19_tame_branch() {
+    let s = rotate_eleven();
+    let t = std::array::from_fn(|i| 3 * i % 11);
+    gram_permutation(s);
+    gram_permutation(t);
+    let (a, b) = (augment(s), augment(t));
+    let id = augmentation_power(a, 0);
+    for (m, n) in [(a, 11), (b, 5)] {
+        assert_ne!(m, id);
+        assert_eq!(augmentation_power(m, n), id);
+    }
+    assert_eq!(
+        augmentation_product(b, a),
+        augmentation_product(augmentation_power(a, 3), b)
+    );
+    let mut group = std::collections::BTreeSet::new();
+    for i in 0..11 {
+        for j in 0..5 {
+            group.insert(augmentation_product(
+                augmentation_power(a, i),
+                augmentation_power(b, j),
+            ));
+        }
+    }
+    assert_eq!(group.len(), 55);
+    let mut possibilities = Vec::new();
+    for g in 0..=10i64 {
+        for fixed in 0..=40 {
+            if 2 * 10 - 2 == 11 * (2 * g - 2) + 10 * fixed {
+                possibilities.push((g, fixed));
+            }
+        }
+    }
+    assert_eq!(possibilities, [(0, 4)]);
+    let orbits: Vec<_> = (0..=2)
+        .flat_map(|i| (0..=4).map(move |j| (i, j)))
+        .filter(|(i, j)| i + 5 * j == 4)
+        .collect();
+    assert!(orbits.is_empty());
+    println!(
+        "{}",
+        serde_json::json!({"group":group.len(),"quotient_fixed":possibilities,"fixed_orbit_options":orbits})
+    );
+}
