@@ -8139,3 +8139,70 @@ fn cm19_prime_class_order() {
         );
     }
 }
+
+fn period_map() -> Cyclo {
+    let one = short_unit(1, 1);
+    let (a, _) = correcting_units();
+    let u = cyclo_product(a, short_unit(9, 5));
+    let mut gauss = std::array::from_fn(|i| {
+        [
+            if i == 0 {
+                0
+            } else if (1..11).any(|j| j * j % 11 == i) {
+                1
+            } else {
+                -1
+            },
+            0,
+        ]
+    });
+    let t = [5, 2];
+    let mut theta = gauss.map(|v| mul(t, v));
+    theta[0] = mul([-4, -1], conj(t));
+    gauss = cyclo_product(one, gauss);
+    assert_eq!(
+        cyclo_product(theta, cyclo_bar(theta)),
+        cyclo_product(u, gauss).map(|v| v.map(|x| -x))
+    );
+    let e = [3, 5, 7, 9]
+        .into_iter()
+        .fold(u, |x, k| cyclo_product(x, short_unit(k, 1)));
+    let z = cyclo_product(theta, cyclo_product(e, e));
+    let (delta, _) = principal_trial(23);
+    let fifth = (0..5).fold(one, |x, _| cyclo_product(x, expand_real(delta)));
+    assert_eq!(cyclo_product(z, cyclo_bar(z)), fifth);
+    z
+}
+#[test]
+fn cm19_principal_period() {
+    let z = period_map();
+    let scalar = cyclo_evaluate(z).rem_euclid(TRACE_SIZE);
+    assert_eq!(gcd(Z::from(scalar), Z::from(TRACE_SIZE)), Z::from(1));
+    assert_eq!(cyclo_evaluate(cyclo_bar(z)).rem_euclid(11), 0);
+    let (delta, q) = principal_trial(23);
+    let op = geometric_operator(delta);
+    let mut raw = geometric_operator(real_mul(q, REAL_WITNESS));
+    let modulus = EXCEPTIONAL.pow(2);
+    for j in 0..=5 {
+        println!(
+            "{}",
+            serde_json::json!({"step":j,"degree":11_i64.pow(j),"closure":scalar})
+        );
+        assert_eq!(null_l(raw.map(|r| r.map(residue_l))).len(), 4);
+        verify_plane_graphs(raw);
+        raw = std::array::from_fn(|i| {
+            std::array::from_fn(|k| {
+                (0..20)
+                    .map(|h| raw[i][h] * op[h][k])
+                    .sum::<i64>()
+                    .rem_euclid(modulus)
+            })
+        });
+        if j == 0 {
+            assert_eq!(
+                raw,
+                geometric_operator(REAL_WITNESS).map(|r| r.map(|v| (11 * v).rem_euclid(modulus)))
+            );
+        }
+    }
+}
