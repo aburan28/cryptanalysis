@@ -10198,3 +10198,155 @@ pub(super) fn horizontal_reference() -> Vec<[i64; 10]> {
         })
         .collect()
 }
+
+fn cm_product(x: &[Z], y: &[Z]) -> Vec<Z> {
+    let mut v = vec![Z::from(0); 22];
+    for (i, a) in x.as_chunks::<2>().0.iter().enumerate() {
+        for (j, b) in y.as_chunks::<2>().0.iter().enumerate() {
+            let k = 2 * ((i + j) % 11);
+            v[k] += &a[0] * &b[0] - &a[1] * &b[1] * 7;
+            v[k + 1] += &a[0] * &b[1] + &a[1] * &b[0] - &a[1] * &b[1] * 3;
+        }
+    }
+    (0..20).map(|i| &v[i] - &v[20 + i % 2]).collect()
+}
+fn cm_reflect(x: &[Z], k: usize) -> Vec<Z> {
+    let mut v = vec![Z::from(0); 22];
+    for (i, a) in x.as_chunks::<2>().0.iter().enumerate() {
+        let j = 2 * ((11 - i) * k % 11);
+        v[j] = &a[0] - &a[1] * 3;
+        v[j + 1] = -&a[1];
+    }
+    (0..20).map(|i| &v[i] - &v[20 + i % 2]).collect()
+}
+fn cm_power(x: Cyclo, k: usize) -> Vec<Z> {
+    let a = cyclo_product(x, short_unit(1, 1))
+        .into_iter()
+        .take(10)
+        .flatten()
+        .map(Z::from)
+        .collect::<Vec<_>>();
+    let mut one = vec![Z::from(0); 20];
+    one[0] = Z::from(1);
+    (0..k).fold(one, |w, _| cm_product(&w, &a))
+}
+fn lift_root(mut x: Z, p: i64, fun: impl Fn(&Z) -> (Z, Z)) -> Z {
+    let mut m = Z::from(p);
+    for _ in 0..7 {
+        let (v, d) = fun(&x);
+        assert_eq!(&v % &m, Z::from(0));
+        m = &m * &m;
+        x = (&x - v * d.modinv(&m).unwrap()) % &m;
+    }
+    assert_eq!(fun(&x).0 % &m, Z::from(0));
+    x
+}
+fn interpolate_root(square: &[Z], den: &[Z], norm: &[Z]) -> Vec<Z> {
+    let p = (67..5000i64)
+        .step_by(44)
+        .find(|&a| (2..=a.isqrt()).all(|i| a % i != 0) && elliptic_roots(a).len() == 2)
+        .unwrap();
+    let m = Z::from(p).pow(128);
+    let root = (2..p).find(|&i| trace_power(i, 11, p) == 1).unwrap();
+    let s = lift_root(Z::from(root), p, |x| (x.pow(11) - 1, x.pow(10) * 11));
+    let pi = lift_root(Z::from(elliptic_roots(p)[0]), p, |x| {
+        (x * x + 3 * x + 7, 2 * x + 3)
+    });
+    let bar = -&pi - 3i64;
+    let mut eval = Vec::new();
+    let mut sign = 1i64;
+    for j in 1..=10 {
+        let point = (pi.clone(), s.pow(j) % &m);
+        let a = at_prime(square, &point, &m) * at_prime(den, &point, &m).modinv(&m).unwrap() % &m;
+        let residue = i64::try_from(&a % p).unwrap().rem_euclid(p);
+        if j == 1 && trace_power(residue, (p - 1) / 2, p) != 1 {
+            sign = -1;
+        }
+        let seed = trace_power(sign * residue, (p + 1) / 4, p);
+        let z = lift_root(Z::from(seed), p, |x| (x * x - &a * sign, 2 * x));
+        let y = at_prime(norm, &point, &m) * z.modinv(&m).unwrap() % &m;
+        eval.push((z, y));
+    }
+    let factor = ((&pi - &bar) * 11i64).modinv(&m).unwrap();
+    let mut rows = vec![vec![Z::from(0); 20]; 10];
+    for (j, (x, y)) in eval.iter().enumerate() {
+        for i in 0..10 {
+            let weight = |r: usize| s.pow(((11 - i) * r % 11) as u32) - s.pow((r % 11) as u32);
+            let a = weight(j + 1) * x;
+            let b = weight(10 - j) * y;
+            rows[j][2 * i] = (&pi * &b - &bar * &a) * &factor % &m;
+            rows[j][2 * i + 1] = (&a - &b) * &factor % &m;
+        }
+    }
+    for mask in 0..512usize {
+        let mut x = Vec::new();
+        for i in 0..20 {
+            let a = rows
+                .iter()
+                .enumerate()
+                .map(|(k, r)| {
+                    if mask & (1 << k) == 0 {
+                        r[i].clone()
+                    } else {
+                        -&r[i]
+                    }
+                })
+                .sum::<Z>();
+            let v = ((a % &m + &m + (&m >> 1usize)) % &m) - (&m >> 1usize);
+            if v.bits() > 500 {
+                break;
+            }
+            x.push(v);
+        }
+        if x.len() == 20 && cm_product(&x, &cm_reflect(&x, 1)) == norm {
+            assert_eq!(
+                cm_product(&cm_product(&x, &x), den),
+                square.iter().map(|z| z * sign).collect::<Vec<_>>()
+            );
+            println!(
+                "{}",
+                serde_json::json!({"p":p,"mask":mask,"sign":sign,"generator":x.iter().map(|z|z.to_string()).collect::<Vec<_>>()})
+            );
+            return x;
+        }
+    }
+    panic!("no exact norm witness");
+}
+fn horizontal_return() -> Vec<Z> {
+    let d = expand_real([-14, -5, -12, -37, -31, 2, 10, 6, 5, 5]);
+    let norm = cm_power(d, 55);
+    let mut t = short_unit(1, 1);
+    t[0] = [5, 2];
+    let den = cm_power(t, 55);
+    let square = cm_product(&norm, &cm_reflect(&return55(), 2));
+    let z = interpolate_root(&square, &den, &norm);
+    let r = roots55()
+        .into_iter()
+        .find(|(p, s)| p % 23 == Z::from(11) && s % 23 == Z::from(9))
+        .unwrap();
+    assert_eq!(at_prime(&z, &r, &Z::from(23).pow(55)), Z::from(0));
+    z
+}
+#[test]
+fn cm19_normalized_return() {
+    let z = horizontal_return();
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let v = graph_ratio(reduce55(&z, EXCEPTIONAL), &parts);
+    let r = extension_product(v, orbit_power([4175, 0], 55));
+    assert_eq!(extension_norm(r), 1);
+    assert_eq!(orbit_power(r, 2), [10691, 18369]);
+    let k = (1..=19184).find(|&i| orbit_power(r, i) == [1, 0]).unwrap();
+    let j = (1..=1744)
+        .find(|&i| orbit_power(r, 11 * i) == [1, 0])
+        .unwrap();
+    assert_eq!(j, 1744);
+    let m = TRACE_SIZE;
+    let action = cyclo_evaluate(reduce55(&z, m)).rem_euclid(m);
+    let corrected = action * trace_power(hb_reduced_unit().0, 55, m) % m;
+    assert_eq!(gcd(Z::from(corrected), Z::from(m)), Z::from(1));
+    let exact = trace_power(corrected, k, m);
+    println!(
+        "{}",
+        serde_json::json!({"return":v,"corrected_ratio":r,"graph_steps":55*k,"class_steps":55*j,"generator_action":action,"corrected_action":corrected,"corrected_order":dual_period(corrected).0,"exact_action":exact,"exact_period":dual_period(exact).0})
+    );
+}
