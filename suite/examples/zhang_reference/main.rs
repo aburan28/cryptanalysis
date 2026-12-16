@@ -8,6 +8,7 @@ use std::collections::BTreeMap;
 mod binary;
 mod interpolate;
 mod prime;
+mod shells;
 mod tate;
 mod toy;
 
@@ -303,8 +304,8 @@ fn demo() -> Result<(), &'static str> {
     if !binary::check_public_fields() || !prime::check_public_field() {
         return Err("Certicom field point relation check failed");
     }
-    if !tate::check_fixture() || !interpolate::check_fixture() {
-        return Err("Tate branch or interpolation coefficient check failed");
+    if !tate::check_fixture() || !interpolate::check_fixture() || !shells::check_fixture() {
+        return Err("Tate, interpolation or shell coefficient check failed");
     }
     Ok(())
 }
