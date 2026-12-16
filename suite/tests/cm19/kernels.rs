@@ -7725,3 +7725,73 @@ fn cm19_automorphism_dimensions() {
         serde_json::json!({"character_orbit_sizes":degrees,"two_ranks":possible,"nonzero_orbits":orbits.len(),"endomorphism_bound":dimension*dimension})
     );
 }
+
+const TRACE_SIZE: i64 = 11 * K_ORDER;
+fn trace_power(mut x: i64, mut n: i64, m: i64) -> i64 {
+    let mut y = 1;
+    x = x.rem_euclid(m);
+    while n > 0 {
+        if n % 2 == 1 {
+            y = y * x % m;
+        }
+        x = x * x % m;
+        n /= 2;
+    }
+    y
+}
+fn dual_reduction() -> (Order, i64) {
+    let mut value = [0, 0];
+    for (i, v) in expand_real(REAL_WITNESS).into_iter().enumerate() {
+        let p = (0..(11 - i) % 11).fold([1, 0], |z, _| mul(z, [0, 1]));
+        value = add(value, mul(p, v));
+    }
+    let b = full_action(ONE.map(|x| mul(value, x)))[0] % TRACE_SIZE;
+    let matrix = geometric_operator(REAL_WITNESS);
+    let l = FULL_FROBENIUS % TRACE_SIZE;
+    assert_eq!(trace_power(l, 11, TRACE_SIZE), 1);
+    let tuple: [i64; 11] = std::array::from_fn(|i| trace_power(l, i as i64, TRACE_SIZE));
+    assert_eq!(tuple.iter().sum::<i64>() % TRACE_SIZE, 0);
+    for i in 0..10 {
+        let row = &matrix[2 * i];
+        let low = &matrix[2 * i + 1];
+        let sum: i64 = (0..10)
+            .map(|j| {
+                let coeff = (row[2 * j] + low[2 * j] * l).rem_euclid(TRACE_SIZE);
+                coeff * tuple[j] % TRACE_SIZE
+            })
+            .sum();
+        assert_eq!(sum % TRACE_SIZE, b * tuple[i] % TRACE_SIZE);
+    }
+    (value, b)
+}
+fn dual_period(b: i64) -> (i64, i64) {
+    let mut period = 1;
+    for p in [11, 23, 710491] {
+        let mut y = b % p;
+        let mut k = 1;
+        while y != 1 && k < p {
+            y = y * b % p;
+            k += 1;
+        }
+        assert_eq!(y, 1);
+        period = period * k / i64::try_from(gcd(Z::from(period), Z::from(k))).unwrap();
+    }
+    assert_eq!(trace_power(b, period, TRACE_SIZE), 1);
+    for v in (2..=period.isqrt()).filter(|v| period % v == 0) {
+        assert_ne!(trace_power(b, period / v, TRACE_SIZE), 1);
+        assert_ne!(trace_power(b, v, TRACE_SIZE), 1);
+    }
+    let inv = trace_power(b, period - 1, TRACE_SIZE);
+    assert_eq!(b * inv % TRACE_SIZE, 1);
+    (period, inv)
+}
+#[test]
+fn cm19_dual_descent() {
+    let (entry, b) = dual_reduction();
+    let (period, inv) = dual_period(b);
+    let factors = [11, 23, 710491].map(|p| (p, b % p, inv % p));
+    println!(
+        "{}",
+        serde_json::json!({"entry":entry,"action":b,"period":period,"inverse":inv,"factors":factors})
+    );
+}
