@@ -37,6 +37,60 @@ impl GaussianQ {
     fn is_zero_gq(&self) -> bool { self.re.is_zero() && self.im.is_zero() }
 }
 
+
+fn solve_overdetermined_gq(
+    mut a: Vec<Vec<GaussianQ>>,
+    mut b: Vec<GaussianQ>,
+) -> Result<Vec<GaussianQ>, String> {
+    let m = a.len();
+    let n = if m == 0 { 0 } else { a[0].len() };
+    let mut pivot_rows: Vec<(usize, usize)> = Vec::new();
+    let mut r = 0usize;
+    for c in 0..n {
+        if r >= m { break; }
+        let mut piv = r;
+        while piv < m && a[piv][c].is_zero_gq() { piv += 1; }
+        if piv == m { continue; }
+        a.swap(r, piv); b.swap(r, piv);
+        let inv = a[r][c].inv().ok_or("zero pivot")?;
+        for j in c..n { a[r][j] = a[r][j].mul(&inv); }
+        b[r] = b[r].mul(&inv);
+        for i in 0..m {
+            if i == r || a[i][c].is_zero_gq() { continue; }
+            let f = a[i][c].clone();
+            for j in c..n {
+                let t = f.mul(&a[r][j]);
+                a[i][j] = a[i][j].sub(&t);
+            }
+            let t = f.mul(&b[r]);
+            b[i] = b[i].sub(&t);
+        }
+        pivot_rows.push((r, c));
+        r += 1;
+    }
+    // Check consistency of zero rows.
+    for i in 0..m {
+        if i < r { continue; }
+        if !b[i].is_zero_gq() {
+            // row may still have entries if n==0 or rank columns exhausted
+            if a[i].iter().all(|x| x.is_zero_gq()) {
+                return Err("inconsistent overdetermined Gaussian rational system".into());
+            }
+        }
+    }
+    let mut x = vec![GaussianQ::zero(); n];
+    for &(row, col) in pivot_rows.iter().rev() {
+        let mut sum = b[row].clone();
+        for j in (col + 1)..n {
+            if !x[j].is_zero_gq() {
+                sum = sum.sub(&a[row][j].mul(&x[j]));
+            }
+        }
+        x[col] = sum;
+    }
+    Ok(x)
+}
+
 /// Lean `forwardEntry d e j k` for a `d`-variable symmetric quadratic matrix.
 pub fn forward_entry(d: usize, e: &GaussianQ, j: usize, k: usize) -> GaussianQ {
     if j < k { return GaussianQ::zero(); }
@@ -190,25 +244,17 @@ pub fn build_transfer_edges(
                         }
                     }
                 } else {
-                    // Normalized kernel v: A v=0, v·b=1. For small cases,
-                    // solve augmented system by trying a kernel basis.
-                    // Use direct Gaussian elimination nullspace with one
-                    // normalization equation appended.
+                    // Normalized kernel v: A v=0, v·b=1 (Lean
+                    // normalized_kernel), solved as an augmented system.
                     let mut mat = a.clone();
                     let mut rhs = vec![GaussianQ::zero(); d_free];
-                    // not used if unsolvable in tests; fallback to 1D null solve
-                    if d_free == 1 {
-                        // A v=0 => v=0; cannot satisfy v·b=1 unless b infinite;
-                        // Lean guarantees one case succeeds (if 2A z=b fails).
-                        mat[0][0] = b[0].clone();
-                        rhs[0] = GaussianQ::one();
-                        if let Ok(v) = solve_linear_system_gq(mat, rhs) {
-                            let mult = if upper { v[0].clone() } else { GaussianQ::zero().sub(&v[0]) };
-                            for j in 0..=order_f.min(slots - 1) {
-                                if j + 1 < slots {
-                                    block[j][j + 1] = mult.clone();
-                                }
-                            }
+                    mat.push(b.clone());
+                    rhs.push(GaussianQ::one());
+                    let v = solve_overdetermined_gq(mat, rhs)?;
+                    let mult = if upper { v[local_i].clone() } else { GaussianQ::zero().sub(&v[local_i]) };
+                    for j in 0..=order_f.min(slots - 1) {
+                        if j + 1 < slots {
+                            block[j][j + 1] = mult.clone();
                         }
                     }
                 }
@@ -316,4 +362,27 @@ mod tests {
         let expected = gq_to_mod(k_mod, &integ);
         assert_eq!(path, expected);
     }
+    #[test]
+    fn edges_path_total_equals_integrate_taylor_1d_kernel_branch() {
+        // 1D kernel branch: A=0, b=1 => 2Az=b unsolvable; normalized kernel
+        // v solves A v=0, v·b=1 so v=1. N=0 => integrateTaylor=1.
+        let n = 1usize;
+        let q = vec![vec![GaussianQ::zero()]];
+        let u = vec![GaussianQ::from_i64(1)];
+        let c = GaussianQ::zero();
+        let n_order = 0usize;
+        let k_mod = 16u64;
+        let (tr, verts, states) = build_transfer_edges(n, &q, &u, &c, n_order, k_mod).unwrap();
+        let root = state_index(&states, &vec![None]);
+        let zero_states: Vec<usize> = states
+            .iter()
+            .enumerate()
+            .filter(|(_, s)| s.iter().all(|x| x.is_some()))
+            .map(|(i, _)| i)
+            .collect();
+        let path = path_total(n, &tr, &verts, root, &zero_states, n_order + 1).unwrap();
+        let integ = integrate_taylor_reference(n, &q, &u, &c, n_order).unwrap();
+        assert_eq!(path, gq_to_mod(k_mod, &integ));
+    }
+
 }
