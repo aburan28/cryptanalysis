@@ -125,6 +125,36 @@ where
     Ok(acc)
 }
 
+
+/// Lean `PiSeries.term`: `(-1)^n / (q^{2n+1}(2n+1))`.
+pub fn pi_term(q: u64, n: u64) -> BigRational {
+    let sign = if n % 2 == 0 { BigInt::one() } else { -BigInt::one() };
+    let mut qpow = BigInt::one();
+    for _ in 0..(2 * n + 1) {
+        qpow *= BigInt::from(q);
+    }
+    let den = qpow * BigInt::from(2 * n + 1);
+    BigRational::new(sign, den)
+}
+
+pub fn pi_partial_sum(q: u64, n_terms: u64) -> BigRational {
+    let mut acc = BigRational::zero();
+    for n in 0..n_terms {
+        acc += pi_term(q, n);
+    }
+    acc
+}
+
+pub fn pi_length(p: u64) -> u64 {
+    25 * p + 3
+}
+
+/// Lean `PiSeries.approx P = 4*(partialSum 2 (25P+3) + partialSum 3 (25P+3))`.
+pub fn pi_approx(p: u64) -> BigRational {
+    let n = pi_length(p);
+    (pi_partial_sum(2, n) + pi_partial_sum(3, n)) * rat(4)
+}
+
 /// Lean `eval`: order `N = 2^22 * P` with `piApprox P`; for Rust tests we
 /// expose `eval_with_order` since the full 2^22*P grid is huge.
 pub fn eval_with_order<F>(dim: usize, r: &BigRational, p_order: usize, f: F) -> Result<Pair, String>
@@ -168,4 +198,19 @@ mod tests {
             assert_eq!(got.1, BigRational::zero());
         }
     }
+    #[test]
+    fn rational_pi_approx_matches_lean_series() {
+        let approx = pi_approx(2);
+        assert!(approx > BigRational::zero());
+        assert!(approx < rat(4));
+        let f = approx.numer().to_string().parse::<f64>().unwrap()
+            / approx.denom().to_string().parse::<f64>().unwrap();
+        assert!((f - std::f64::consts::PI).abs() < 1e-14, "pi approx {f}");
+        // Partial sums converge from below/above with shrinking error.
+        let a1 = pi_approx(1);
+        let a1f = a1.numer().to_string().parse::<f64>().unwrap()
+            / a1.denom().to_string().parse::<f64>().unwrap();
+        assert!((a1f - std::f64::consts::PI).abs() > (f - std::f64::consts::PI).abs());
+    }
+
 }
