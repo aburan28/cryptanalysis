@@ -789,3 +789,11 @@ For a geometric point of A representing a rational point on any exceptional quot
 ## GF. Sparse recovery without restricting to eleventh powers
 
 Search all signed sums in F itself through degree 32, with the same normalization. Model F on 𝔭⁴ by the truncated ring modulo eleven and on the exceptional graph by the quadratic field. Use exact matching through weight nine or first success, and test the winning GE word as a control at its actual degree. Compare weight and Frobenius extent and preserve any negative. Same limits as AC. [pcc:unverified]
+
+## GG. Minimum degree at weight three
+
+For Fᵃ+Fᵇ−Fᶜ show that the repeated root condition modulo eleven forces the exponents congruent modulo eleven. Normalize by the smallest exponent and search the scalar residues of T through a complete period for the least degree. Verify any witness in the full GF model and check minimality in a second enumeration. Determine the field degrees required by nonzero kernel components and distinguish group additions from Frobenius operations. Same limits as AC. [pcc:unverified]
+
+## GH. Recoveries of intermediate extent
+
+Bound the smallest ordinary Frobenius degree at each odd weight from five through thirteen. Search degrees through 242, 100, 64, 42 and 32 respectively. Reuse exact GF residue matching with repeats. Independently check every positive by polynomial division and kernel matrices. Include the cost of sequential Frobenius and direct signed accumulation, with no field implementation claim. Same limits as AC. [pcc:unverified]
