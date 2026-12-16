@@ -165,6 +165,7 @@ pub mod ecc2k130_l12_period;
 pub mod ecc2k130_l12_hkz;
 pub mod ecc2k130_l12_integral;
 pub mod ecc2k130_l12_gaussian_int;
+pub mod ecc2k130_l12_transfer;
 pub mod ecc2k130_l12_cost;
 pub mod ecc2k130_l12_evaluator;
 pub mod ecc2k130_l12_pipeline;
