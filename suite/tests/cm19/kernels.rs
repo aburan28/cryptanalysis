@@ -5991,15 +5991,15 @@ fn square_divisors(mut n: i64) -> Vec<i64> {
     }
     out
 }
-fn joint_candidates() -> Vec<(i64, Order, i64, Order)> {
+fn joint_candidates(limit: i64, separable: bool) -> Vec<(i64, Order, i64, Order)> {
     let alpha = group_annihilator();
-    assert!(36 * JOINT_LIMIT < CYCLIC_SIZE.pow(2));
+    assert!(36 * limit < CYCLIC_SIZE.pow(2));
     let mut rows = Vec::new();
-    let cutoff = (JOINT_LIMIT.isqrt() + 2).pow(2) / CYCLIC_SIZE;
+    let cutoff = (limit.isqrt() + 2).pow(2) / CYCLIC_SIZE;
     for &z in norm_buckets(cutoff).iter().flatten() {
         let lambda = add([1, 0], mul(alpha, z));
         let total = norm(lambda);
-        if total > JOINT_LIMIT {
+        if total > limit || (separable && lambda[0] % 7 == 0) {
             continue;
         }
         assert_eq!(full_action(ONE.map(|x| mul(x, lambda))), full_action(ONE));
@@ -6017,7 +6017,7 @@ fn joint_candidates() -> Vec<(i64, Order, i64, Order)> {
 }
 #[test]
 fn cm19_joint_candidates() {
-    let rows = joint_candidates();
+    let rows = joint_candidates(JOINT_LIMIT, false);
     let mut counts = std::collections::BTreeMap::new();
     for &(total, lambda, h, d) in &rows {
         *counts.entry(h).or_insert(0usize) += 1;
@@ -6071,12 +6071,15 @@ fn differential_unit(m: Block) -> bool {
 }
 #[test]
 fn cm19_joint_exact() {
+    optimize_joint(JOINT_LIMIT, false);
+}
+fn optimize_joint(limit: i64, separable: bool) {
     use std::collections::{BTreeMap, BTreeSet};
     let mut cache = BTreeMap::new();
-    let mut best = JOINT_LIMIT;
+    let mut best = limit;
     let mut solutions = BTreeSet::new();
     let mut tested = 0;
-    for (total, lambda, u, d) in joint_candidates() {
+    for (total, lambda, u, d) in joint_candidates(limit, separable) {
         if total > best {
             break;
         }
@@ -6107,6 +6110,11 @@ fn cm19_joint_exact() {
                 assert_eq!(residual_kernel(a), 1);
                 assert_eq!(residual_kernel(b), 1);
                 assert_eq!(trace_digit(b), rational_power(9));
+                assert_eq!(
+                    differential_unit(a) && differential_unit(b),
+                    lambda[0] % 7 != 0
+                );
+                assert!(!separable || lambda[0] % 7 != 0);
                 best = total;
                 solutions.insert((
                     h.max(k),
@@ -6276,4 +6284,9 @@ fn cm19_exact_round_cost() {
         .map(|(_, _, a, b)| [[a, b], [scalar(a), scalar(b)]])
         .collect();
     super::eleven::exact_return_cost(&cases);
+}
+
+#[test]
+fn cm19_separable_joint() {
+    optimize_joint(67 * 124_982_786_709, true);
 }
