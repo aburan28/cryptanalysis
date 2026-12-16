@@ -1,0 +1,311 @@
+//! Section 5.2 coefficientwise formal solve for the anchor series
+//! `(U_o(T), g(T), t(T))` over a binary field.
+//!
+//! Equations (with `C_j = j(j-1)/2`, `p_j = j^2-1`):
+//!
+//! ```text
+//!   g^{p_j} U_o^{C_j} Theta_t(U_o^j) = E_j(T) Theta_t(U_o)^{j^2},  j=2,3,4.
+//! ```
+//!
+//! At each order we form the residual with the new coefficient set to zero
+//! and solve against the constant Jacobian at `(zeta, 1, 0)`.  In
+//! characteristic two the signs disappear and the constant Jacobian is the
+//! derivative of the three equations at the anchor.
+
+use crate::binary_ecc::f2m::F2mElement;
+use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
+use crate::cryptanalysis::ecc2k130_l12_anchor::{initial_anchor_row, AnchorRow};
+use crate::cryptanalysis::ecc2k130_l12_marks::Mark;
+use crate::cryptanalysis::ecc2k130_l12_series::{theta_t, F2Series};
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct AnchorTarget {
+    pub a: F2mElement,
+    pub r0: F2mElement,
+    pub s: F2mElement,
+}
+
+#[derive(Clone, Debug)]
+pub struct AnchorSeries<'a> {
+    pub u: F2Series<'a>,
+    pub g: F2Series<'a>,
+    pub t: F2Series<'a>,
+    pub e: [F2Series<'a>; 3],
+}
+
+fn scalar_linear_series<'a>(
+    ctx: F2Ctx<'a>,
+    start: &F2mElement,
+    target: &F2mElement,
+    len: usize,
+) -> F2Series<'a> {
+    let mut s = F2Series::zero(ctx, len);
+    if len > 0 {
+        s.coeff[0] = start.clone();
+    }
+    if len > 1 {
+        // char 2: target - start = target + start.
+        s.coeff[1] = ctx.add(target, start);
+    }
+    s
+}
+
+fn pow_u64(ctx: F2Ctx<'_>, base: &F2mElement, exp: u64) -> F2mElement {
+    let mut acc = ctx.one();
+    let mut b = base.clone();
+    let mut e = exp;
+    while e > 0 {
+        if e & 1 == 1 {
+            acc = ctx.mul(&acc, &b);
+        }
+        b = ctx.square(&b);
+        e >>= 1;
+    }
+    acc
+}
+
+fn build_e_series<'a>(
+    ctx: F2Ctx<'a>,
+    initial: &AnchorRow,
+    target: &AnchorTarget,
+    len: usize,
+) -> [F2Series<'a>; 3] {
+    let a = scalar_linear_series(ctx, &initial.a0, &target.a, len);
+    let r0 = scalar_linear_series(ctx, &initial.r0, &target.r0, len);
+    let s = scalar_linear_series(ctx, &initial.s0, &target.s, len);
+    let _one = F2Series::one(ctx, len);
+
+    let e2 = a.clone();
+    let a2 = a.mul(&a);
+    let e3 = s.mul(&a2);
+    let a4 = a2.mul(&a2);
+    let rs = r0.mul(&s);
+    // r0*s - a = r0*s + a in characteristic two.
+    let inside = rs.add(&a);
+    let e4 = a4.mul(&inside);
+    [e2, e3, e4]
+}
+
+fn equation_j<'a>(
+    _ctx: F2Ctx<'a>,
+    u: &F2Series<'a>,
+    g: &F2Series<'a>,
+    t: &F2Series<'a>,
+    ej: &F2Series<'a>,
+    j: u64,
+) -> F2Series<'a> {
+    let _len = u.len();
+    let c_j = j * (j - 1) / 2;
+    let p_j = j * j - 1;
+    let uj = u.pow_u64(j);
+    let theta_uj = theta_t(t, &uj);
+    let theta_u = theta_t(t, u);
+    let pref = g.pow_u64(p_j).mul(&u.pow_u64(c_j));
+    let lhs = pref.mul(&theta_uj);
+    let rhs = ej.mul(&theta_u.pow_u64(j * j));
+    lhs.add(&rhs)
+}
+
+fn constant_jacobian(ctx: F2Ctx<'_>, zeta: &F2mElement, e0: &AnchorRow) -> [[F2mElement; 3]; 3] {
+    let one = ctx.one();
+    let z_inv = ctx.inv(zeta);
+    // Theta_0(Z) = 1 + Z, dTheta/dZ = 1,
+    // dTheta/dt at t=0 = Z^{-1} + Z^2.
+    let dtheta_dt_u = ctx.add(&z_inv, &ctx.square(zeta));
+
+    let mut mat: Vec<Vec<F2mElement>> = vec![vec![ctx.zero(); 3]; 3];
+    let e_const = [&e0.e2, &e0.e3, &e0.e4];
+    for row in 0..3 {
+        let j = (row as u64) + 2;
+        let ej0 = e_const[row].clone();
+        let c_j = j * (j - 1) / 2;
+        let p_j = j * j - 1;
+        let theta_j = ctx.add(&one, &pow_u64(ctx, zeta, j));
+        let theta_1 = ctx.add(&one, zeta);
+
+        // dF/dU, F = L + R.
+        let term_power = if c_j % 2 == 1 {
+            ctx.mul(
+                &pow_u64(ctx, zeta, c_j.saturating_sub(1)),
+                &theta_j,
+            )
+        } else {
+            ctx.zero()
+        };
+        // dTheta_t(U^j)/dU at t=0: j * U^{j-1} * 1 (mod 2).
+        let d_uj_theta = if j % 2 == 1 {
+            pow_u64(ctx, zeta, j.saturating_sub(1))
+        } else {
+            ctx.zero()
+        };
+        let term_inner = ctx.mul(&pow_u64(ctx, zeta, c_j), &d_uj_theta);
+        let lhs_du = ctx.add(&term_power, &term_inner);
+        let rhs_du = if j % 2 == 1 {
+            ctx.mul(&ej0, &pow_u64(ctx, &theta_1, j * j - 1))
+        } else {
+            ctx.zero()
+        };
+        mat[row][0] = ctx.add(&lhs_du, &rhs_du);
+
+        // dF/dg: only L has g^{p_j}; p_j parity.
+        mat[row][1] = if p_j % 2 == 1 {
+            ctx.mul(
+                &pow_u64(ctx, zeta, c_j),
+                &theta_j,
+            )
+        } else {
+            ctx.zero()
+        };
+
+        // dF/dt = L factor * dTheta_t(U^j)/dt + E_j * Theta(U)^{j^2-1} * dTheta_t(U)/dt.
+        let dtheta_j_dt = {
+            let zj = pow_u64(ctx, zeta, j);
+            let zj_inv = ctx.inv(&zj);
+            ctx.add(&zj_inv, &ctx.square(&zj))
+        };
+        let lhs_dt = ctx.mul(
+            &ctx.mul(&pow_u64(ctx, zeta, c_j), &dtheta_j_dt),
+            &one,
+        );
+        let rhs_dt = if j % 2 == 1 {
+            ctx.mul(
+                &ctx.mul(&ej0, &pow_u64(ctx, &theta_1, j * j - 1)),
+                &dtheta_dt_u,
+            )
+        } else {
+            ctx.zero()
+        };
+        mat[row][2] = ctx.add(&lhs_dt, &rhs_dt);
+    }
+
+    let mut out: [[F2mElement; 3]; 3] =
+        std::array::from_fn(|_| std::array::from_fn(|_| ctx.zero()));
+    for r in 0..3 {
+        for c in 0..3 {
+            out[r][c] = mat[r][c].clone();
+        }
+    }
+    out
+}
+
+fn solve_3x3(
+    ctx: F2Ctx<'_>,
+    mut a: [[F2mElement; 3]; 3],
+    mut b: [F2mElement; 3],
+) -> Result<[F2mElement; 3], String> {
+    for col in 0..3 {
+        let mut pivot = col;
+        while pivot < 3 && a[pivot][col].is_zero() {
+            pivot += 1;
+        }
+        if pivot == 3 {
+            return Err("singular anchor-series Jacobian".into());
+        }
+        if pivot != col {
+            a.swap(pivot, col);
+            b.swap(pivot, col);
+        }
+        let inv = ctx.inv(&a[col][col]);
+        for j in col..3 {
+            a[col][j] = ctx.mul(&a[col][j], &inv);
+        }
+        b[col] = ctx.mul(&b[col], &inv);
+        for r in 0..3 {
+            if r == col || a[r][col].is_zero() {
+                continue;
+            }
+            let factor = a[r][col].clone();
+            for j in col..3 {
+                let term = ctx.mul(&factor, &a[col][j]);
+                a[r][j] = ctx.add(&a[r][j], &term);
+            }
+            let term = ctx.mul(&factor, &b[col]);
+            b[r] = ctx.add(&b[r], &term);
+        }
+    }
+    Ok(b)
+}
+
+/// Solve the three Section 5.2 anchor equations coefficientwise through
+/// `T^(len-1)` for a given target anchor triple.
+pub fn solve_anchor_series<'a>(
+    ctx: F2Ctx<'a>,
+    mark: &Mark,
+    target: &AnchorTarget,
+    len: usize,
+) -> Result<AnchorSeries<'a>, String> {
+    if len == 0 {
+        return Err("series length must be positive".into());
+    }
+    let initial = initial_anchor_row(ctx, &mark.zeta)?;
+    let e = build_e_series(ctx, &initial, target, len);
+    let jac = constant_jacobian(ctx, &mark.zeta, &initial);
+
+    let mut u = F2Series::constant(ctx, len, &mark.zeta);
+    let mut g = F2Series::one(ctx, len);
+    let mut t = F2Series::zero(ctx, len);
+
+    for order in 1..len {
+        let f2 = equation_j(ctx, &u, &g, &t, &e[0], 2);
+        let f3 = equation_j(ctx, &u, &g, &t, &e[1], 3);
+        let f4 = equation_j(ctx, &u, &g, &t, &e[2], 4);
+        if f2.coeff[order].is_zero() && f3.coeff[order].is_zero() && f4.coeff[order].is_zero()
+        {
+            continue;
+        }
+        let residual = [
+            f2.coeff[order].clone(),
+            f3.coeff[order].clone(),
+            f4.coeff[order].clone(),
+        ];
+        let delta = solve_3x3(ctx, jac.clone(), residual)?;
+        u.coeff[order] = delta[0].clone();
+        g.coeff[order] = delta[1].clone();
+        t.coeff[order] = delta[2].clone();
+    }
+
+    Ok(AnchorSeries {
+        u,
+        g,
+        t,
+        e,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::binary_ecc::f2m::IrreduciblePoly;
+    use crate::cryptanalysis::ecc2k130_l12_marks::choose_marks;
+
+    #[test]
+    fn solves_anchor_series_coefficientwise_over_f256() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx {
+            irr: &irr,
+            m: 8,
+        };
+        let marks = choose_marks(ctx, 2).unwrap();
+        let zeta = marks[0].zeta.clone();
+        let target = AnchorTarget {
+            a: ctx.add(&zeta, &ctx.one()),
+            r0: ctx.square(&zeta),
+            s: ctx.add(&ctx.square(&zeta), &ctx.one()),
+        };
+        let len = 4;
+        let sol = solve_anchor_series(ctx, &marks[0], &target, len).unwrap();
+        assert_eq!(sol.u.coeff[0], zeta);
+        assert_eq!(sol.g.coeff[0], ctx.one());
+        assert!(sol.t.coeff[0].is_zero());
+
+        // Check all three equations through the requested order.
+        for order in 0..len {
+            let f2 = equation_j(ctx, &sol.u, &sol.g, &sol.t, &sol.e[0], 2);
+            let f3 = equation_j(ctx, &sol.u, &sol.g, &sol.t, &sol.e[1], 3);
+            let f4 = equation_j(ctx, &sol.u, &sol.g, &sol.t, &sol.e[2], 4);
+            assert!(f2.coeff[order].is_zero(), "F2 order {order}");
+            assert!(f3.coeff[order].is_zero(), "F3 order {order}");
+            assert!(f4.coeff[order].is_zero(), "F4 order {order}");
+        }
+    }
+}
