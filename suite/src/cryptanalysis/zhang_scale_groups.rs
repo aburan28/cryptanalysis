@@ -417,6 +417,204 @@ impl GroupSums {
     }
 }
 
+/// ZS-2b (amendment A3): `d` interval restrictions on linear forms over `s`
+/// variables, the regime of Theorem 9.1 where `d > s` and the conditions are
+/// correlated. The term tables are no longer separable in the summation
+/// variables, so the groups are accumulated directly.
+#[derive(Clone, Debug)]
+pub struct FormInstance {
+    /// Interval restrictions.
+    pub d: usize,
+    /// Ambient rank.
+    pub s: usize,
+    /// Box half-width per ambient coordinate.
+    pub n: i64,
+    /// Gaussian radius.
+    pub r: f64,
+    /// `d` rows of `s` integer coefficients: `p_i(z) = sum_k a_ik z_k`.
+    pub forms: Vec<Vec<i64>>,
+    /// The `d` interval restrictions, on the values of those forms.
+    pub intervals: Vec<Interval>,
+    /// Upper-triangular quadratic phase over the ambient variables.
+    pub quad: Vec<Vec<f64>>,
+    /// Linear phase over the ambient variables.
+    pub lin: Vec<f64>,
+}
+
+impl FormInstance {
+    /// Draws an instance from the frozen streams, including `form_coefficients`.
+    #[must_use]
+    pub fn sampled(
+        d: usize,
+        s: usize,
+        n: i64,
+        r: f64,
+        len: f64,
+        seeds: (u64, u64, u64, u64),
+        index: u64,
+    ) -> Self {
+        let (s_quad, s_lin, s_iv, s_form) = seeds;
+        let mut rq = SplitMix64::new(s_quad, index);
+        let mut rl = SplitMix64::new(s_lin, index);
+        let mut ri = SplitMix64::new(s_iv, index);
+        let mut rf = SplitMix64::new(s_form, index);
+        let quad = (0..s)
+            .map(|i| (0..s).map(|k| if k >= i { rq.next_f64() } else { 0.0 }).collect())
+            .collect();
+        let lin = (0..s).map(|_| rl.next_f64()).collect();
+        let mut forms: Vec<Vec<i64>> = Vec::with_capacity(d);
+        while forms.len() < d {
+            let row: Vec<i64> =
+                (0..s).map(|_| (rf.next_u64() % 5) as i64 - 2).collect();
+            if row.iter().any(|&a| a != 0) {
+                forms.push(row);
+            }
+        }
+        let span = (2.0 * r - len).max(1.0);
+        let intervals = (0..d)
+            .map(|_| Interval { a: ((ri.next_f64() - 0.5) * span).round(), len })
+            .collect();
+        Self { d, s, n, r, forms, intervals, quad, lin }
+    }
+
+    /// Lattice points per ambient coordinate.
+    #[must_use]
+    pub fn m(&self) -> usize {
+        (2 * self.n + 1) as usize
+    }
+
+    /// The largest `|p_i(z)|` on the box, so the term tables cover every value.
+    #[must_use]
+    pub fn form_range(&self, i: usize) -> i64 {
+        self.forms[i].iter().map(|a| a.abs()).sum::<i64>() * self.n
+    }
+
+    /// `p_i(z)`.
+    #[must_use]
+    pub fn form_value(&self, i: usize, z: &[i64]) -> i64 {
+        self.forms[i].iter().zip(z).map(|(a, zi)| a * zi).sum()
+    }
+
+    /// `exp(-pi |z|^2 / R^2) e(Q(z))`.
+    #[must_use]
+    pub fn weight_phase(&self, z: &[i64]) -> C64 {
+        let mut norm2 = 0.0;
+        let mut q = 0.0;
+        for (i, &zi) in z.iter().enumerate() {
+            let zi = zi as f64;
+            norm2 += zi * zi;
+            q += self.lin[i] * zi;
+            for (k, &qik) in self.quad[i].iter().enumerate().skip(i) {
+                q += qik * zi * (z[k] as f64);
+            }
+        }
+        C64::cis_turns(q).scale((-PI * norm2 / (self.r * self.r)).exp())
+    }
+
+    /// Walks the box, calling `f` with each lattice point in order.
+    fn for_each_point(&self, reverse: bool, mut f: impl FnMut(&[i64])) {
+        let m = self.m();
+        let total = m.pow(self.s as u32);
+        let mut z = vec![0i64; self.s];
+        for step in 0..total {
+            let idx = if reverse { total - 1 - step } else { step };
+            let mut r = idx;
+            for zi in z.iter_mut() {
+                *zi = (r % m) as i64 - self.n;
+                r /= m;
+            }
+            f(&z);
+        }
+    }
+
+    /// The sharply restricted sum.
+    #[must_use]
+    pub fn sharp_sum_ordered(&self, reverse: bool) -> C64 {
+        let mut acc = C64::ZERO;
+        self.for_each_point(reverse, |z| {
+            for i in 0..self.d {
+                if self.intervals[i].indicator(self.form_value(i, z) as f64) == 0.0 {
+                    return;
+                }
+            }
+            acc = acc.add(self.weight_phase(z));
+        });
+        acc
+    }
+
+    /// The round-off noise of these sums, measured by reversing the order.
+    #[must_use]
+    pub fn summation_noise(&self) -> f64 {
+        self.sharp_sum_ordered(false).sub(self.sharp_sum_ordered(true)).abs()
+    }
+
+    /// Total absolute mass.
+    #[must_use]
+    pub fn absolute_mass(&self) -> f64 {
+        let mut acc = 0.0;
+        self.for_each_point(false, |z| acc += self.weight_phase(z).abs());
+        acc
+    }
+
+    /// The fully smoothed sum, the cross-check on the group contributions.
+    #[must_use]
+    pub fn smoothed_sum(&self, a0: f64) -> C64 {
+        let mut acc = C64::ZERO;
+        self.for_each_point(false, |z| {
+            let mut f = 1.0;
+            for i in 0..self.d {
+                let iv = &self.intervals[i];
+                let j = iv.j_scales(a0);
+                f *= iv.e_sigma(
+                    self.form_value(i, z) as f64,
+                    iv.len / f64::from(1u32 << j as u32),
+                );
+            }
+            if f != 0.0 {
+                acc = acc.add(self.weight_phase(z).scale(f));
+            }
+        });
+        acc
+    }
+}
+
+/// Every group's contribution for a correlated instance: `k^d` accumulations
+/// per lattice point, built up one coordinate at a time inside the point.
+#[must_use]
+pub fn group_sums_forms(inst: &FormInstance, tables: &[TermTable]) -> GroupSums {
+    let k = tables[0].len();
+    let d = inst.d;
+    let mut values = vec![C64::ZERO; k.pow(d as u32)];
+    // Running products of term values; `prod[level]` has k^level entries.
+    let mut prod: Vec<f64> = vec![1.0];
+    let mut next: Vec<f64> = Vec::new();
+    inst.for_each_point(false, |z| {
+        let w = inst.weight_phase(z);
+        if w.abs() < 1e-300 {
+            return;
+        }
+        prod.clear();
+        prod.push(1.0);
+        for (i, table) in tables.iter().enumerate().take(d) {
+            let slot = (inst.form_value(i, z) + inst.form_range(i)) as usize;
+            next.clear();
+            next.reserve(prod.len() * k);
+            for &p in prod.iter() {
+                for t in 0..k {
+                    next.push(p * table.values[t][slot]);
+                }
+            }
+            std::mem::swap(&mut prod, &mut next);
+        }
+        for (g, &p) in prod.iter().enumerate() {
+            if p != 0.0 {
+                values[g] = values[g].add(w.scale(p));
+            }
+        }
+    });
+    GroupSums { j: tables[0].j, k, d, values }
+}
+
 /// Contracts the lattice sum against every group, folding one coordinate at a
 /// time so the cost is `O(m^d (d^2 + k))` instead of `O(m^d k^d)`.
 #[must_use]
@@ -782,6 +980,36 @@ mod tests {
             ctrl.needed_oracle
         );
         assert!(tele.kappa > ctrl.kappa, "kappa: telescope {} control {}", tele.kappa, ctrl.kappa);
+    }
+
+    #[test]
+    fn correlated_forms_groups_sum_to_the_smoothed_sum_and_p1_holds() {
+        let inst = FormInstance::sampled(3, 2, 20, 5.0, 4.0, (1, 2, 3, 4), 0);
+        assert_eq!(inst.forms.len(), 3);
+        assert!(inst.forms.iter().all(|row| row.iter().any(|&a| a != 0)));
+        let tables: Vec<TermTable> = inst
+            .intervals
+            .iter()
+            .enumerate()
+            .map(|(i, iv)| {
+                TermTable::build(iv, A0_TEST, inst.form_range(i), Decomposition::Telescope)
+            })
+            .collect();
+        let gs = group_sums_forms(&inst, &tables);
+        let direct = inst.smoothed_sum(A0_TEST);
+        assert!(
+            gs.total().sub(direct).abs() <= 1e-9 * direct.abs().max(1e-12),
+            "forms: group total {:?} vs direct {:?}",
+            gs.total(),
+            direct
+        );
+        let sharp = inst.sharp_sum_ordered(false);
+        let tol = p1_tolerance(inst.d, A0_TEST, inst.absolute_mass(), inst.summation_noise());
+        assert!(
+            direct.sub(sharp).abs() <= tol,
+            "forms P1: |smooth - sharp| = {} exceeds {tol}",
+            direct.sub(sharp).abs()
+        );
     }
 
     #[test]

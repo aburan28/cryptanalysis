@@ -11,13 +11,14 @@
 //! ```
 
 use cryptanalysis_suite::cryptanalysis::zhang_scale_groups::{
-    analyse, group_sums, least_squares, p1_tolerance, smoothed_sum, smoothing_error_bound,
-    Concentration, Decomposition, Instance, TermTable,
+    analyse, group_sums, group_sums_forms, least_squares, p1_tolerance, smoothed_sum,
+    smoothing_error_bound, Concentration, Decomposition, FormInstance, Instance, TermTable,
 };
 
 const SEED_QUAD: u64 = 7_719_216_443_002_511_171;
 const SEED_LIN: u64 = 2_863_311_530_482_048_843;
 const SEED_IV: u64 = 1_181_783_497_276_652_981;
+const SEED_FORM: u64 = 4_611_686_018_427_387_847;
 /// Protocol amendment A2: the preprint's bound at A_0 = 4 is below the f64
 /// floor; A_0 = 3 puts it above, and gives the same J on this grid.
 const A0: f64 = 3.0;
@@ -102,7 +103,69 @@ fn main() {
         }
     }
 
+    // ZS-2b (amendment A3): d interval restrictions on linear forms over s = 2
+    // variables, the correlated regime of Theorem 9.1.
+    let mut cells_b: Vec<Cell> = Vec::new();
+    let mut p1_b: Vec<(usize, f64, u64, f64, f64, f64, f64)> = Vec::new();
+    for &d in &[3usize, 4, 5] {
+        let lens: &[f64] = if d == 5 { &LENGTHS[..2] } else { &LENGTHS };
+        for &len in lens {
+            for instance in 0..INSTANCES {
+                let inst = FormInstance::sampled(
+                    d,
+                    2,
+                    96,
+                    24.0,
+                    len,
+                    (SEED_QUAD, SEED_LIN, SEED_IV, SEED_FORM),
+                    instance,
+                );
+                let smooth = inst.smoothed_sum(A0);
+                let sharp = inst.sharp_sum_ordered(false);
+                let mass = inst.absolute_mass();
+                let bound = smoothing_error_bound(d, A0, mass);
+                let noise = inst.summation_noise();
+                let tol = p1_tolerance(d, A0, mass, noise);
+                p1_b.push((d, len, instance, smooth.sub(sharp).abs(), bound, tol, noise));
+                for control in [false, true] {
+                    let how =
+                        if control { Decomposition::EqualMass } else { Decomposition::Telescope };
+                    let tables: Vec<TermTable> = inst
+                        .intervals
+                        .iter()
+                        .enumerate()
+                        .map(|(i, iv)| TermTable::build(iv, A0, inst.form_range(i), how))
+                        .collect();
+                    let gs = group_sums_forms(&inst, &tables);
+                    let j = gs.j;
+                    for &e in &EPS {
+                        let conc = analyse(&gs, 2f64.powi(e));
+                        cells_b.push(Cell { d, len, instance, control, eps_exp: e, j, conc });
+                    }
+                }
+            }
+        }
+    }
+
     if jsonl {
+        for (d, len, instance, err, bound, tol, noise) in &p1_b {
+            println!(
+                "{{\"record\":\"p1b\",\"d\":{d},\"s\":2,\"L\":{len},\"instance\":{instance},\
+\"smooth_minus_sharp\":{err:.6e},\"paper_bound\":{bound:.6e},\"tolerance\":{tol:.6e},\
+\"summation_noise\":{noise:.6e},\"pass\":{}}}",
+                err <= tol
+            );
+        }
+        for c in &cells_b {
+            println!(
+                "{{\"record\":\"cellb\",\"d\":{},\"s\":2,\"L\":{},\"instance\":{},\"control\":{},\
+\"eps\":\"2^{}\",\"J\":{},\"groups\":{},\"needed_oracle\":{},\"simplex_a\":{},\
+\"simplex_groups\":{},\"kappa\":{:.6},\"kappa_r2\":{:.6},\"total_abs\":{:.6e}}}",
+                c.d, c.len, c.instance, c.control, c.eps_exp, c.j,
+                c.conc.total_groups, c.conc.needed_oracle, c.conc.simplex_a,
+                c.conc.simplex_groups, c.conc.kappa, c.conc.kappa_r2, c.conc.total_abs
+            );
+        }
         for (d, len, instance, err, bound, tol, noise) in &p1 {
             println!(
                 "{{\"record\":\"p1\",\"d\":{d},\"L\":{len},\"instance\":{instance},\
@@ -228,6 +291,64 @@ fn main() {
                     "{d:>3} {:>7} {:>20} {slope:>8.3} {r2:>6.3}",
                     format!("2^{e}"),
                     if control { "equal-mass control" } else { "telescope (9.2)" }
+                );
+            }
+        }
+    }
+
+    println!("\n# ZS-2b (A3) - P1 on correlated forms, s = 2");
+    println!(
+        "{:>3} {:>5} {:>4} {:>14} {:>13} {:>13} {:>5}",
+        "d", "L", "inst", "|smooth-sharp|", "paper bound", "tolerance", "pass"
+    );
+    for (d, len, instance, err, bound, tol, _) in &p1_b {
+        println!(
+            "{d:>3} {len:>5.0} {instance:>4} {err:>14.3e} {bound:>13.3e} {tol:>13.3e} {:>5}",
+            if err <= tol { "yes" } else { "NO" }
+        );
+    }
+
+    for &control in &[false, true] {
+        let label = if control { "equal-mass control" } else { "telescope (9.2)" };
+        println!("\n# ZS-2b cells, s = 2 - {label}");
+        println!(
+            "{:>3} {:>5} {:>4} {:>3} {:>8} {:>7} {:>9} {:>6} {:>8} {:>7} {:>6}",
+            "d", "L", "inst", "J", "groups", "eps", "needed", "frac", "simplexA", "simplexN",
+            "kappa"
+        );
+        for c in cells_b.iter().filter(|c| c.control == control) {
+            println!(
+                "{:>3} {:>5.0} {:>4} {:>3} {:>8} {:>7} {:>9} {:>6.3} {:>8} {:>7} {:>6.2}",
+                c.d, c.len, c.instance, c.j, c.conc.total_groups,
+                format!("2^{}", c.eps_exp), c.conc.needed_oracle,
+                c.conc.needed_oracle as f64 / c.conc.total_groups as f64,
+                c.conc.simplex_a, c.conc.simplex_groups, c.conc.kappa
+            );
+        }
+    }
+
+    println!("\n# ZS-2b - gamma in k(J) ~ J^gamma, correlated forms (s = 2)");
+    println!(
+        "{:>3} {:>7} {:>20} {:>8} {:>6} {:>10}",
+        "d", "eps", "decomposition", "gamma", "R^2", "H0: d"
+    );
+    for &d in &[3usize, 4, 5] {
+        for &e in &EPS {
+            for &control in &[false, true] {
+                let pts: Vec<(f64, f64)> = cells_b
+                    .iter()
+                    .filter(|c| c.d == d && c.eps_exp == e && c.control == control)
+                    .map(|c| ((c.j as f64).log2(), (c.conc.needed_oracle as f64).log2()))
+                    .collect();
+                if pts.len() < 3 {
+                    continue;
+                }
+                let (gamma, r2) = least_squares(&pts);
+                println!(
+                    "{d:>3} {:>7} {:>20} {gamma:>8.3} {r2:>6.3} {:>10}",
+                    format!("2^{e}"),
+                    if control { "equal-mass control" } else { "telescope (9.2)" },
+                    d
                 );
             }
         }

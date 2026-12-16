@@ -164,3 +164,27 @@ Changes, both to the instrument:
 P2, P3, P4, the control and the instance family are untouched, and no result
 had been produced when this was written. The failed first P1 and its cause are
 reported in `REPORT.md`.
+
+### A3, 2026-12-16, after the `s = d` grid, before the correlated grid: ZS-2b
+
+The grid of §3 gives each interval its own variable (`p_i(z) = z_i`, so the
+ambient rank `s` equals the number of intervals `d`). That is the case where the
+`d` restrictions are independent, and it is the one most favourable to the
+paper's bound: a product of independent conditions really is a product.
+
+The preprint's own setting is not that one. Theorem 9.1 restricts `d` intervals
+on linear forms over `s + m + 2 m l` variables, and in the schedule both `d` and
+`s` are of order `sqrt n`, so `d > s` is the interesting regime: the `d`
+conditions are then correlated, many fine-scale groups pin `z` into an empty or
+nearly empty corner, and sharing - if it happens anywhere - happens there.
+
+**ZS-2b.** The same measurement with `p_i(z) = sum_k a_{ik} z_k`, integer
+coefficients `a_{ik}` drawn uniformly from `{-2,-1,0,1,2}` (a row of zeros is
+redrawn) on a new seeded stream `form_coefficients`, ambient rank `s = 2`, and
+`d in {3,4}` over the full `L` sweep plus `d = 5` at `L in {1,2}`. The
+contraction is a direct `k^d` accumulation per lattice point, since the term
+tables are no longer separable in the summation variables.
+
+P1-P4, the control, the instance count and the error budgets are unchanged, and
+`gamma` is still read against `d`. Written before the ZS-2b run; the `s = d`
+results already obtained are reported either way.

@@ -11,17 +11,44 @@
     "phase_quadratic": 7719216443002511171,
     "phase_linear": 2863311530482048843,
     "interval_offsets": 1181783497276652981,
-    "control_partition": 5667072534355537765
+    "control_partition": 5667072534355537765,
+    "form_coefficients": 4611686018427387847
   },
   "instances_per_cell": 3,
-  "instance_indices": [0, 1, 2],
+  "instance_indices": [
+    0,
+    1,
+    2
+  ],
   "grid": {
-    "d": [1, 2, 3],
-    "interval_length_L": [1, 2, 4, 8, 16],
+    "d": [
+      1,
+      2,
+      3
+    ],
+    "interval_length_L": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
     "A0": 4,
     "gauss_radius_R": 24.0,
     "box_half_width_N": 96,
-    "eps": ["2^-10", "2^-20"]
+    "eps": [
+      "2^-10",
+      "2^-20"
+    ],
+    "zs2b": {
+      "s": 2,
+      "d": [
+        3,
+        4,
+        5
+      ],
+      "note": "d=5 only at L in {1,2}; see amendment A3"
+    }
   },
   "derived": {
     "J": "ceil(log2(2 * A0 * L))",
