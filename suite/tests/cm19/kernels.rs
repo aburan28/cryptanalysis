@@ -6541,3 +6541,18 @@ fn cm19_least_relation_loops() {
         }
     }
 }
+
+#[test]
+fn cm19_correction_cost() {
+    let unsigned = 1_883_139_479;
+    let centered = [unsigned - CYCLIC_SIZE, 0];
+    let nearest = nearest_entry(centered, group_annihilator());
+    let options = [[unsigned, 0], centered, nearest];
+    for x in options {
+        let m = ONE.map(|v| mul(v, x));
+        assert_eq!(full_action(m), [unsigned, 0, 0, unsigned]);
+        assert_eq!(full_action(m.map(|v| mul(v, [-21, 0]))), full_action(ONE));
+    }
+    println!("{}", serde_json::json!({"options":options}));
+    super::eleven::correction_cost(options);
+}

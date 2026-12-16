@@ -4494,3 +4494,29 @@ pub(super) fn relation_return_cost(a: RingMatrix, b: RingMatrix, correction: i64
     });
     assert!(reference.into_inner().is_empty());
 }
+
+pub(super) fn correction_cost(options: [[i64; 2]; 3]) {
+    run_trace_panel(7, |f, input, arm| {
+        let expected = input.map(|p| negate_point(leading(f, 21, p)));
+        let [x, y] = input;
+        let (mid, end) = if arm == 0 {
+            let sum = f.add(x, y);
+            ([y, sum], [f.add(sum, negate_point(y)), y])
+        } else {
+            let c = options[(arm - 1) % 3];
+            let correct = |p| ring_action(f, p, [c, [0, 0], [0, 0], c]);
+            let mid = fused_twenty_one(f, input, false);
+            let end = if arm <= 3 {
+                let raw = fused_twenty_one(f, mid, true);
+                assert_eq!(raw, expected);
+                correct(raw)
+            } else {
+                let scaled = correct(mid);
+                fused_twenty_one(f, scaled, true)
+            };
+            (mid, end)
+        };
+        assert_eq!(end, input);
+        mid.map(|p| trace_multiple(f, p, 1))
+    });
+}
