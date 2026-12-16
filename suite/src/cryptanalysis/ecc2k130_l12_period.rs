@@ -316,6 +316,93 @@ pub fn reduce_period_nd_loop(p: &mut PeriodND) -> Result<usize, String> {
     Err("general-rank Poisson reduction did not converge".into())
 }
 
+
+impl PeriodND {
+    /// Apply an integer unimodular basis change `U`:
+    /// `tau <- U^T tau U`, `w <- U^T w`, `c <- U^{-1} c`.
+    /// Uses an f64 inverse with an exact unimodularity check on the integer
+    /// matrix; intended for small integer basis changes.
+    pub fn apply_integer_basis(&mut self, u: &[Vec<i64>]) -> Result<(), String> {
+        let n = self.n;
+        if u.len() != n || u.iter().any(|r| r.len() != n) {
+            return Err("basis change dimension mismatch".into());
+        }
+        // Determine det and inverse by f64 Gauss-Jordan; verify integer det = +/-1.
+        let mut aug: Vec<Vec<f64>> = Vec::with_capacity(n);
+        for i in 0..n {
+            let mut row = vec![0.0f64; 2 * n];
+            for j in 0..n { row[j] = u[i][j] as f64; }
+            row[n + i] = 1.0;
+            aug.push(row);
+        }
+        let mut det = 1.0f64;
+        for col in 0..n {
+            let mut piv = col;
+            while piv < n && aug[piv][col].abs() < 1e-14 { piv += 1; }
+            if piv == n { return Err("singular integer basis change".into()); }
+            if piv != col { aug.swap(piv, col); det = -det; }
+            let p = aug[col][col];
+            det *= p;
+            for j in 0..2 * n { aug[col][j] /= p; }
+            for r in 0..n {
+                if r == col { continue; }
+                let f = aug[r][col];
+                if f.abs() < 1e-300 { continue; }
+                for j in 0..2 * n { aug[r][j] -= f * aug[col][j]; }
+            }
+        }
+        if (det.round() as i64).abs() != 1 {
+            return Err("basis change determinant is not +/-1".into());
+        }
+        let mut inv = vec![vec![0.0f64; n]; n];
+        for i in 0..n {
+            for j in 0..n { inv[i][j] = aug[i][n + j]; }
+        }
+        // tau' = U^T tau U.
+        let mut nt = vec![vec![C64::zero(); n]; n];
+        for i in 0..n {
+            for j in 0..n {
+                let mut val = C64::zero();
+                for r in 0..n {
+                    for s in 0..n {
+                        let coef = (u[r][i] as f64) * (u[s][j] as f64);
+                        val = cadd(val, C64::new(self.tau[r][s].re * coef, self.tau[r][s].im * coef));
+                    }
+                }
+                nt[i][j] = val;
+            }
+        }
+        let mut nc = vec![C64::zero(); n];
+        let mut nw = vec![C64::zero(); n];
+        for i in 0..n {
+            let mut cv = C64::zero();
+            let mut wv = C64::zero();
+            for r in 0..n {
+                let cc = inv[i][r];
+                cv = cadd(cv, C64::new(self.c[r].re * cc, self.c[r].im * cc));
+                let cw = u[r][i] as f64;
+                wv = cadd(wv, C64::new(self.w[r].re * cw, self.w[r].im * cw));
+            }
+            nc[i] = cv;
+            nw[i] = wv;
+        }
+        self.tau = nt;
+        self.c = nc;
+        self.w = nw;
+        Ok(())
+    }
+}
+
+/// Apply a unimodular basis change and then the repeated Poisson reduction
+/// loop for a general-rank period.
+pub fn reduce_period_nd_with_basis(
+    p: &mut PeriodND,
+    u: &[Vec<i64>],
+) -> Result<usize, String> {
+    p.apply_integer_basis(u)?;
+    reduce_period_nd_loop(p)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -408,6 +495,26 @@ mod tests {
             p.poisson_coordinate(k).unwrap();
             assert!(p.g_det() > 0.0, "det after coord {k}: {}", p.g_det());
         }
+    }
+
+    #[test]
+    fn general_rank_integer_basis_change_preserves_period_pd() {
+        let tau = vec![
+            vec![C64::new(0.1, 2.0), C64::new(0.2, 0.3)],
+            vec![C64::new(0.2, 0.3), C64::new(0.3, 1.7)],
+        ];
+        let mut p = PeriodND::new(
+            tau,
+            vec![C64::new(0.4, 0.1), C64::new(-0.2, 0.3)],
+            vec![C64::new(0.5, 0.0), C64::new(0.1, 0.2)],
+            C64::new(0.2, 0.0),
+        )
+        .unwrap();
+        let det_before = p.g_det();
+        p.apply_integer_basis(&vec![vec![1, 1], vec![0, 1]]).unwrap();
+        assert!(p.g_det() > 0.0);
+        assert!((p.g_det() - det_before).abs() < 1e-10);
+        // Shear is unimodular so determinant of imaginary Gram is invariant.
     }
 
 }
