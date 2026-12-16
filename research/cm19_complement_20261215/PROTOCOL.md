@@ -749,3 +749,11 @@ Let 𝔭 be the prime over eleven in D₀ at which π reduces to seven. Bound th
 ## FV. Longer principal chains with full rational retention
 
 For exponents up to the FU class period construct successive quotients by powers of the chosen prime, using the FS positive generator to define the principal polarizations. Verify rational point retention, the induced polarization on exceptional torsion and stability of the rational graph planes for each source. Count distinct polarized classes with a proof of any disjointness. Distinguish the ideal class period from the polarized period and test for residual unit ambiguity. Same limits as AC. [pcc:unverified]
+
+## FW. Degree-eleven maps between the exceptional quotients
+
+Transport the graphs themselves through the five steps of FV. Compare their two induced norm coefficients in a single fixed basis. Test plain transport and transport after multiplication by a global CM unit. The latter acts on the ratio of the two component lines by an element of the prime field times an eleventh root of unity, by FJ applied to the unit divided by its conjugate. Test whether centered cyclotomic units and u attain the required ratio. Determine the shortest positive step count for a corrected transport, and certify any obstruction for shorter chains. Include the transition across the polarized return. Same limits as AC. [pcc:unverified]
+
+## FX. Orbits of corrected transports
+
+Given a successful FW transport, follow a fixed choice of correction around all five sources. Determine its first return on graph planes, on polarized classes and on rational points using exact residue arithmetic. Check the graph cycles independently by permutation enumeration. Distinguish the maps on exceptional targets from computing composites on the source. Same limits as AC. [pcc:unverified]
