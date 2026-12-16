@@ -4597,3 +4597,210 @@ pub(super) fn quotient_source_cost(options: &[[[i64; 2]; 2]]) {
         }
     }
 }
+
+const BASE11: Field = Field { a: 1, b: 1 };
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Tower([Element; 10]);
+type TowerPoint = Option<(Tower, Tower)>;
+type TowerTuple = [TowerPoint; 11];
+impl Tower {
+    fn base(x: Element) -> Self {
+        let mut v = [[0; 11]; 10];
+        v[0] = x;
+        Self(v)
+    }
+    fn small(a: i64) -> Self {
+        Self::base(digits(a))
+    }
+    fn normalize(v: [Element; 11]) -> Self {
+        let z = scale(-1, v[10]);
+        Self(std::array::from_fn(|i| plus(v[i], z)))
+    }
+    fn plus(self, y: Self) -> Self {
+        Self(std::array::from_fn(|i| plus(self.0[i], y.0[i])))
+    }
+    fn scale(self, n: i64) -> Self {
+        Self(self.0.map(|v| scale(n, v)))
+    }
+    fn minus(self, y: Self) -> Self {
+        self.plus(y.scale(-1))
+    }
+    fn times(self, y: Self) -> Self {
+        let mut v = [[0; 11]; 11];
+        for (i, x) in self.0.into_iter().enumerate() {
+            for (j, z) in y.0.into_iter().enumerate() {
+                let k = (i + j) % 11;
+                v[k] = plus(v[k], BASE11.mul(x, z));
+            }
+        }
+        Self::normalize(v)
+    }
+    fn power(self, mut k: i64) -> Self {
+        let mut a = self;
+        let mut b = Self::small(1);
+        while k > 0 {
+            if k % 2 == 1 {
+                b = b.times(a);
+            }
+            a = a.times(a);
+            k /= 2;
+        }
+        b
+    }
+    fn rotate(self, k: usize) -> Self {
+        let mut t = [[0; 11]; 11];
+        for (i, v) in self.0.into_iter().enumerate() {
+            t[i * k % 11] = v;
+        }
+        Self::normalize(t)
+    }
+    fn seventh(self) -> Self {
+        Self(self.0.map(|v| BASE11.seventh(v))).rotate(7)
+    }
+    fn inverse(self) -> Self {
+        let mut other = self.rotate(2);
+        for k in 3..=10 {
+            other = other.times(self.rotate(k));
+        }
+        let n = self.times(other);
+        assert_eq!(n, Self::base(n.0[0]));
+        let r = other.times(Self::base(BASE11.pow(n.0[0], SIZE - 2)));
+        assert_eq!(self.times(r), Self::small(1));
+        r
+    }
+    fn rhs(self) -> Self {
+        self.times(self)
+            .plus(Self::small(2))
+            .times(self)
+            .plus(Self::small(6))
+    }
+}
+fn tower_pi(p: TowerPoint) -> TowerPoint {
+    p.map(|(x, y)| (x.seventh(), y.seventh()))
+}
+fn tower_sum(p: TowerPoint, q: TowerPoint) -> TowerPoint {
+    charge(3);
+    let (Some((x, y)), Some((a, b))) = (p, q) else {
+        return p.or(q);
+    };
+    if x == a && y.plus(b) == Tower::small(0) {
+        return None;
+    }
+    let slope = if x == a {
+        assert_eq!(y, b);
+        x.times(x)
+            .scale(3)
+            .plus(Tower::small(2))
+            .times(y.scale(2).inverse())
+    } else {
+        b.minus(y).times(a.minus(x).inverse())
+    };
+    let u = slope.times(slope).minus(x).minus(a);
+    let v = slope.times(x.minus(u)).minus(y);
+    assert_eq!(v.times(v), u.rhs());
+    Some((u, v))
+}
+fn tower_multiple(mut k: i64, mut p: TowerPoint) -> TowerPoint {
+    let mut q = None;
+    while k > 0 {
+        if k % 2 == 1 {
+            q = tower_sum(q, p);
+        }
+        p = tower_sum(p, p);
+        k /= 2;
+    }
+    q
+}
+fn eigen_seven() -> TowerPoint {
+    assert!(BASE11.irreducible());
+    let mut t = Tower::small(0);
+    t.0[1] = digits(1);
+    assert_eq!(t.power(11), Tower::small(1));
+    assert_eq!(t.seventh(), t.power(7));
+    let inv = t.rotate(10);
+    let d = t.minus(inv);
+    let back = d.times(d).inverse();
+    let mut tr = (2, -3);
+    for _ in 2..=5 {
+        tr = (tr.1, -3 * tr.1 - 7 * tr.0);
+    }
+    let q = 7i64.pow(5);
+    let order = q + 1 + tr.1;
+    assert_eq!(order, 16775);
+    for k in 1..=6 {
+        for a in 0..7 {
+            let x = t.plus(inv).scale(k).plus(Tower::small(a));
+            let h = x.rhs().times(back);
+            assert_eq!(h.power(q), h);
+            let y = d.times(h.power((q + 1) / 4));
+            if y.times(y) != x.rhs() {
+                continue;
+            }
+            assert_eq!(y.power(q), y.scale(-1));
+            let p = tower_multiple(order / 11, Some((x, y)));
+            if p.is_some() {
+                assert_eq!(tower_multiple(11, p), None);
+                assert_eq!(tower_pi(p), tower_multiple(7, p));
+                println!("{}", json!({"twist":order,"cofactor":order/11,"k":k,"a":a}));
+                return p;
+            }
+        }
+    }
+    panic!("no primary fixture");
+}
+fn tower_frob(v: &TowerTuple) -> TowerTuple {
+    std::array::from_fn(|i| tower_pi(v[(i + 10) % 11]))
+}
+fn tower_diff(v: &TowerTuple, w: &TowerTuple) -> TowerTuple {
+    std::array::from_fn(|i| tower_sum(v[i], w[i].map(|(x, y)| (x, y.scale(-1)))))
+}
+fn tower_fixture() -> (TowerTuple, Vec<TowerTuple>) {
+    let e = eigen_seven();
+    let (tab, g) = primary_table(BASE11);
+    let p = BASE11.add(tab[11], g);
+    let mut z = p;
+    let rational = std::array::from_fn(|_| {
+        let r = z.map(|(x, y)| (Tower::base(x), Tower::base(y)));
+        z = BASE11.pi(z);
+        r
+    });
+    assert_eq!(tower_frob(&rational), rational);
+    let mut lifts = vec![rational];
+    let mut row = [1; 11];
+    for _ in 1..=4 {
+        lifts.push(std::array::from_fn(|i| {
+            tower_sum(rational[i], tower_multiple(row[i], e))
+        }));
+        let mut sum = 0;
+        row = row.map(|v| {
+            let old = sum;
+            sum = (sum + v) % 11;
+            old
+        });
+    }
+    (rational, lifts)
+}
+#[test]
+fn cm19_primary_lifts() {
+    let (p, rows) = tower_fixture();
+    for (j, q) in rows.into_iter().enumerate() {
+        assert_eq!(q.into_iter().fold(None, tower_sum), None);
+        let mut u = tower_diff(&q, &p);
+        for _ in 0..j {
+            assert_ne!(u, [None; 11]);
+            let mut w = u;
+            w.rotate_right(1);
+            u = tower_diff(&w, &u);
+        }
+        assert_eq!(u, [None; 11]);
+        let mut v = q;
+        let degree = (1..=110)
+            .find(|_| {
+                v = tower_frob(&v);
+                v == q
+            })
+            .unwrap();
+        assert_eq!(degree, [1, 10, 110, 110, 110][j]);
+        println!("{}", json!({"level":j,"degree":degree}));
+    }
+}
