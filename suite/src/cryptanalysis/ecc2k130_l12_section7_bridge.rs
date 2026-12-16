@@ -15,6 +15,7 @@ use crate::cryptanalysis::ecc2k130_l12_gaussian_int::GaussianQ;
 use crate::cryptanalysis::ecc2k130_l12_integral::{pi_approx, taylor_denominator_big};
 use crate::cryptanalysis::ecc2k130_l12_moment_edges::recover_rational_integral;
 use crate::cryptanalysis::ecc2k130_l12_evaluator::AxisPlanMode;
+use crate::cryptanalysis::ecc2k130_l12_phase::QuadraticPhase;
 
 pub type QRat = BigRational;
 
@@ -366,7 +367,7 @@ impl RationalTransport {
         }
         let u = int_mat_to_rat(u_int);
         let ut = mat_transpose(&u);
-        // tau' = U^T tau U
+        // tau' = U^T tau U: sum_{r,s} U^T[i][r] tau[r][s] U[s][j].
         let mut ut_tau = vec![vec![GaussianQ::zero(); n]; n];
         for i in 0..n {
             for j in 0..n {
@@ -376,14 +377,15 @@ impl RationalTransport {
                     if coef.is_zero() { continue; }
                     let coef_g = gq_real(coef.clone());
                     for s in 0..n {
-                        let coef2 = gq_real(u[r][s].clone());
-                        acc = acc.add(&cq_mul(&cq_mul(&coef_g, &self.tau[r][s]), &coef2));
+                        let coef2 = &u[s][j];
+                        if coef2.is_zero() { continue; }
+                        let coef2_g = gq_real(coef2.clone());
+                        acc = acc.add(&cq_mul(&cq_mul(&coef_g, &self.tau[r][s]), &coef2_g));
                     }
                 }
                 ut_tau[i][j] = acc;
             }
         }
-        let _ = ut;
         self.tau = ut_tau;
         self.ops.push(StateOp::Basis(u_int.to_vec()));
         Ok(())
@@ -421,12 +423,150 @@ impl RationalTransport {
         }
         Err("rank-one reduction did not converge".into())
     }
+
+    /// General-rank cyclic Section 7.2 reduction: repeatedly choose the
+    /// smallest imaginary diagonal, permute it to coordinate zero with a
+    /// unimodular basis change, shift-center its real part with an integral
+    /// symmetric shift, and apply the Poisson pivot until every diagonal
+    /// satisfies `Im tau_ii >= 1/2`.
+    pub fn reduce_general(&mut self, max_steps: usize) -> Result<usize, String> {
+        let n = self.dim;
+        if n == 0 { return Err("empty period".into()); }
+        let mut poisson_steps = 0usize;
+        let mut ops_done = 0usize;
+        for _ in 0..max_steps {
+            if self.all_diag_at_least_half() {
+                return Ok(poisson_steps);
+            }
+            // Verify positive definiteness of the current imaginary Gram.
+            let g: Vec<Vec<QRat>> = (0..n)
+                .map(|i| (0..n).map(|j| self.tau[i][j].im.clone()).collect())
+                .collect();
+            let _ = ldl_rat(&g)?;
+            let mut k = 0usize;
+            let mut minv = self.tau[0][0].im.clone();
+            for i in 1..n {
+                if self.tau[i][i].im < minv {
+                    minv = self.tau[i][i].im.clone();
+                    k = i;
+                }
+            }
+            if minv <= qrat(0, 1) { return Err("nonpositive imaginary diagonal".into()); }
+            if k != 0 {
+                let mut u = vec![vec![0i64; n]; n];
+                for i in 0..n { u[i][i] = 1; }
+                u.swap(0, k);
+                self.apply_basis(&u)?;
+            }
+            let z = self.tau[0][0].clone();
+            if z.re > qrat(1, 2) || z.re < qrat(-1, 2) {
+                let k_big = floor_rat(&(&z.re + qrat(1, 2)));
+                if k_big != BigInt::zero() {
+                    let ki = k_big.to_i64().ok_or("shift pivot overflow")?;
+                    let mut h = vec![vec![0i64; n]; n];
+                    h[0][0] = ki;
+                    self.apply_shift(&h)?;
+                    ops_done += 1;
+                    continue;
+                }
+            }
+            let z2 = self.tau[0][0].clone();
+            if z2.im < qrat(1, 2) {
+                self.apply_poisson_first()?;
+                poisson_steps += 1;
+                ops_done += 1;
+            } else if self.all_diag_at_least_half() {
+                return Ok(poisson_steps);
+            } else {
+                // Another coordinate is below the threshold; loop will pick it.
+                ops_done += 1;
+                if ops_done > max_steps { break; }
+            }
+        }
+        Err("general-rank Poisson reduction did not converge".into())
+    }
+
+    pub fn all_diag_at_least_half(&self) -> bool {
+        self.tau.iter().enumerate().all(|(i, row)| {
+            row.get(i).map_or(false, |z| z.im >= qrat(1, 2))
+        })
+    }
 }
 
 fn floor_rat(x: &BigRational) -> BigInt {
     let q = x.numer() / x.denom();
     let r = x.numer() % x.denom();
     if x.numer().is_negative() && !r.is_zero() { q - BigInt::one() } else { q }
+}
+
+/// Section 7 box data corresponding to an integer quadratic phase
+/// `(z^T F z + v^T z + c0) / modulus`.
+#[derive(Clone, Debug)]
+pub struct ThetaBoxData {
+    /// Symmetric integer numerator matrix for `x^T A x / (2m)`.
+    pub a_int: Vec<Vec<i64>>,
+    pub modulus: u64,
+    /// Linear coefficient vector `l` in the theta phase.
+    pub l: Vec<QRat>,
+    /// Constant additive phase `d`.
+    pub d: QRat,
+}
+
+/// Convert a `QuadraticPhase` into the symmetric theta-box form
+/// `E(x^T A x/(2m) + l^T x + d)` with exact equality of phases.
+pub fn quadratic_phase_to_theta_data(phase: &QuadraticPhase) -> Result<ThetaBoxData, String> {
+    let n = phase.dim;
+    let m = phase.modulus;
+    if m == 0 { return Err("zero phase modulus".into()); }
+    let mrat = BigRational::from_integer(BigInt::from(m));
+    let mut a = vec![vec![0i64; n]; n];
+    for i in 0..n {
+        for j in 0..n {
+            let v = phase.f[i][j] as i128 + phase.f[j][i] as i128;
+            a[i][j] = v.try_into().map_err(|_| "theta numerator overflow".to_string())?;
+        }
+    }
+    let l: Vec<QRat> = phase.v.iter()
+        .map(|&x| BigRational::from_integer(BigInt::from(x)) / &mrat)
+        .collect();
+    let d = BigRational::from_integer(BigInt::from(phase.c0)) / &mrat;
+    Ok(ThetaBoxData { a_int: a, modulus: m, l, d })
+}
+
+/// Evaluate one Section 7 plan rectangle for a `QuadraticPhase` box.
+/// The Lean box start is `axis.low - 1`, since its sharp interval contains
+/// integers `m+1, ..., m+b` for `box m b`.
+pub fn evaluate_phase_cell_moment(
+    phase: &QuadraticPhase,
+    plan: &[TagMode],
+    v: &RectIndex,
+    P: u64,
+    taylor_order: usize,
+    retention_bound: &QRat,
+    pi_ratio: Option<&QRat>,
+) -> Result<(C64, usize), String> {
+    if phase.dim != plan.len() || phase.dim != v.vals.len() || phase.box_axes.len() != phase.dim {
+        return Err("phase/plan dimension mismatch".into());
+    }
+    let data = quadratic_phase_to_theta_data(phase)?;
+    let a_box: Vec<i64> = phase.box_axes.iter()
+        .map(|ax| ax.low.checked_sub(1).ok_or("box start overflow".to_string()))
+        .collect::<Result<Vec<_>, _>>()?;
+    let b: Vec<u64> = phase.box_axes.iter().map(|ax| ax.len).collect();
+    evaluate_cell_moment(
+        &data.a_int,
+        data.modulus,
+        &a_box,
+        &b,
+        &data.l,
+        &data.d,
+        plan,
+        v,
+        P,
+        taylor_order,
+        retention_bound,
+        pi_ratio,
+    )
 }
 
 /// Lean `ThetaPoisson.ell`.
@@ -715,7 +855,11 @@ fn transport_for_plan(
 ) -> Result<RationalTransport, String> {
     let codes: Vec<u64> = plan.iter().map(|t| t.width_code()).collect();
     let mut tr = RationalTransport::initial(a_int, m, b, &codes)?;
-    if tr.dim == 1 { tr.reduce_rank1(64)?; }
+    if tr.dim == 1 {
+        tr.reduce_rank1(64)?;
+    } else {
+        tr.reduce_general(256)?;
+    }
     Ok(tr)
 }
 
@@ -1198,6 +1342,83 @@ mod tests {
         let p0 = tr.state_at(&l, &c0).unwrap();
         let sites = retained_sites(&tr.tau, &p0, &bound).unwrap();
         assert_eq!(sites, vec![vec![0i64], vec![1i64]]);
+    }
+
+    #[test]
+    fn general_rank_reduction_two_dimensional_period() {
+        // Initial tau = A/m + i diag((u_j/b_j)^2) with two axes.
+        let a = vec![
+            vec![2i64, 1],
+            vec![1, 3],
+        ];
+        let mut tr = RationalTransport::initial(&a, 5, &[2, 3], &[1, 1]).unwrap();
+        let steps = tr.reduce_general(128).unwrap();
+        assert!(steps > 0, "expected at least one Poisson step");
+        assert!(tr.all_diag_at_least_half());
+        for i in 0..2 {
+            for j in 0..2 {
+                assert_eq!(tr.tau[i][j].re, tr.tau[j][i].re);
+                assert_eq!(tr.tau[i][j].im, tr.tau[j][i].im);
+            }
+        }
+        let g: Vec<Vec<QRat>> = (0..2)
+            .map(|i| (0..2).map(|j| tr.tau[i][j].im.clone()).collect())
+            .collect();
+        ldl_rat(&g).expect("reduced imaginary Gram positive definite");
+    }
+
+    #[test]
+    fn quadratic_phase_maps_to_theta_box_identically() {
+        let phase = QuadraticPhase::new(
+            2,
+            101,
+            vec![vec![3i64, 5], vec![7, 11]],
+            vec![13i64, -17],
+            19,
+            vec![
+                crate::cryptanalysis::ecc2k130_l12_phase::BoxAxis { low: -2, len: 3 },
+                crate::cryptanalysis::ecc2k130_l12_phase::BoxAxis { low: 1, len: 4 },
+            ],
+        ).unwrap();
+        let data = quadratic_phase_to_theta_data(&phase).unwrap();
+        assert_eq!(data.a_int, vec![vec![6, 12], vec![12, 22]]);
+        let m = BigRational::from_integer(BigInt::from(phase.modulus));
+        for y in [vec![0i64, 0], vec![1, 3], vec![-2, 5]] {
+            let phase_rat = BigRational::from_integer(BigInt::from(phase.phase_numerator(&y))) / &m;
+            // 1/2 y^T (A/m) y + l^T y + d
+            let mut theta = data.d.clone();
+            for i in 0..2 {
+                theta += &data.l[i] * BigRational::from_integer(BigInt::from(y[i]));
+                for j in 0..2 {
+                    theta += BigRational::new(
+                        BigInt::from(data.a_int[i][j] as i128 * y[i] as i128 * y[j] as i128),
+                        BigInt::from(2u64 * phase.modulus),
+                    );
+                }
+            }
+            assert_eq!(phase_rat, theta, "phase mismatch at {y:?}");
+        }
+    }
+
+    #[test]
+    fn phase_cell_wrapper_evaluates_constant_phase_box() {
+        let phase = QuadraticPhase::new(
+            1,
+            7,
+            vec![vec![0i64]],
+            vec![0i64],
+            0,
+            vec![crate::cryptanalysis::ecc2k130_l12_phase::BoxAxis { low: 0, len: 1 }],
+        ).unwrap();
+        let plan = vec![TagMode::Coarse];
+        let v = RectIndex::zero(1);
+        let bound = qrat(1, 1);
+        let (val, sites) = evaluate_phase_cell_moment(
+            &phase, &plan, &v, 1, 0, &bound, Some(&qrat(314159, 100000)),
+        ).unwrap();
+        // Box start -1 => reference center -1/2; retained sites -1 and 0.
+        assert_eq!(sites, 2);
+        assert!((val.re - 2.0).abs() < 1e-12 && val.im.abs() < 1e-12);
     }
 
 }
