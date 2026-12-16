@@ -581,6 +581,128 @@ pub fn lattice_gaussian_sum(
     Ok(sum)
 }
 
+
+/// Centered, linear-phase lattice Gaussian sum
+/// `sum_{z in Z^s} exp(-pi (z-c)^T G (z-c)) exp(2 pi i f^T z)`
+/// over the reduced integer basis, using rational LDL^T/GSO enumeration.
+pub fn lattice_gaussian_sum_centered(
+    basis: &mut Vec<Vec<BigInt>>,
+    radius_sq: &BigRational,
+    center: &[BigRational],
+    freq: &[BigRational],
+) -> Result<(f64, f64), String> {
+    if radius_sq < &BigRational::zero() {
+        return Err("negative Gaussian radius".into());
+    }
+    hkz_reduce(basis)?;
+    let n = basis.len();
+    if center.len() != n || freq.len() != n {
+        return Err("center/frequency dimension mismatch".into());
+    }
+    let dim = basis.first().map_or(0, Vec::len);
+    let mut gram = vec![vec![BigRational::zero(); n]; n];
+    for i in 0..n {
+        for j in 0..n {
+            let mut acc = BigInt::zero();
+            for t in 0..dim {
+                acc += &basis[i][t] * &basis[j][t];
+            }
+            gram[i][j] = BigRational::from_integer(acc);
+        }
+    }
+    let (l, d) = ldl_gram(&gram)?;
+    let mut coeffs = vec![BigInt::zero(); n];
+    let mut sum_re = 0.0f64;
+    let mut sum_im = 0.0f64;
+    fn rec(
+        k: isize,
+        n: usize,
+        l: &[Vec<BigRational>],
+        d: &[BigRational],
+        radius: &BigRational,
+        center: &[BigRational],
+        freq: &[BigRational],
+        coeffs: &mut [BigInt],
+        sum_re: &mut f64,
+        sum_im: &mut f64,
+    ) {
+        if k < 0 {
+            let mut norm = BigRational::zero();
+            for i in 0..n {
+                let mut y = BigRational::from_integer(coeffs[i].clone()) - &center[i];
+                for j in (i + 1)..n {
+                    y += (BigRational::from_integer(coeffs[j].clone()) - &center[j]) * &l[j][i];
+                }
+                norm += &d[i] * &y * &y;
+            }
+            let mut phase = 0.0f64;
+            for i in 0..n {
+                phase += to_f64(&freq[i]) * to_f64(&BigRational::from_integer(coeffs[i].clone()));
+            }
+            let angle = 2.0 * std::f64::consts::PI * phase;
+            let mag = (-std::f64::consts::PI * to_f64(&norm)).exp();
+            *sum_re += mag * angle.cos();
+            *sum_im += mag * angle.sin();
+            return;
+        }
+        let ki = k as usize;
+        let mut center_eff = center[ki].clone();
+        for j in (ki + 1)..n {
+            center_eff -= (BigRational::from_integer(coeffs[j].clone()) - &center[j]) * &l[j][ki];
+        }
+        let mut partial = BigRational::zero();
+        for i in (ki + 1)..n {
+            let mut y = BigRational::from_integer(coeffs[i].clone()) - &center[i];
+            for j in (i + 1)..n {
+                y += (BigRational::from_integer(coeffs[j].clone()) - &center[j]) * &l[j][i];
+            }
+            partial += &d[i] * &y * &y;
+        }
+        let rem = radius.clone() - &partial;
+        if rem < BigRational::zero() {
+            return;
+        }
+        let ratio = rem / &d[ki];
+        let bound = to_f64(&ratio).sqrt();
+        let cf = to_f64(&center_eff);
+        let lo = (cf - bound).floor() as i64 - 2;
+        let hi = (cf + bound).ceil() as i64 + 2;
+        for zi in lo..=hi {
+            coeffs[ki] = BigInt::from(zi);
+            let y = BigRational::from_integer(coeffs[ki].clone()) - &center_eff;
+            let add = &d[ki] * &y * &y;
+            if &partial + &add > *radius {
+                continue;
+            }
+            rec(
+                k - 1,
+                n,
+                l,
+                d,
+                radius,
+                center,
+                freq,
+                coeffs,
+                sum_re,
+                sum_im,
+            );
+        }
+    }
+    rec(
+        n as isize - 1,
+        n,
+        &l,
+        &d,
+        radius_sq,
+        center,
+        freq,
+        &mut coeffs,
+        &mut sum_re,
+        &mut sum_im,
+    );
+    Ok((sum_re, sum_im))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -706,6 +828,51 @@ mod tests {
         ];
         let _ = &mut direct_basis;
         assert!((got - expected).abs() < 0.25, "got {got} expected {expected}");
+    }
+
+    #[test]
+    fn centered_linear_phase_gaussian_sum_matches_direct() {
+        let mut basis = vec![
+            vec![BigInt::from(2u8), BigInt::from(1u8)],
+            vec![BigInt::from(1u8), BigInt::from(2u8)],
+        ];
+        let radius = BigRational::from_integer(BigInt::from(30u8));
+        let center = vec![
+            BigRational::new(BigInt::from(1u8), BigInt::from(2u8)),
+            BigRational::zero(),
+        ];
+        let freq = vec![
+            BigRational::new(BigInt::from(1u8), BigInt::from(4u8)),
+            BigRational::zero(),
+        ];
+        let (re, im) = lattice_gaussian_sum_centered(
+            &mut basis,
+            &radius,
+            &center,
+            &freq,
+        )
+        .unwrap();
+        let mut er = 0.0f64;
+        let mut ei = 0.0f64;
+        for z0 in -10..=10i64 {
+            for z1 in -10..=10i64 {
+                let x = 2 * z0 + z1;
+                let y = z0 + 2 * z1;
+                // coefficient-space center (1/2,0) -> ambient center (1, 1/2)
+                let cx = 1.0f64;
+                let cy = 0.5f64;
+                let norm = (x as f64 - cx).powi(2) + (y as f64 - cy).powi(2);
+                if norm > 30.0 {
+                    continue;
+                }
+                let mag = (-std::f64::consts::PI * norm).exp();
+                let ang = 2.0 * std::f64::consts::PI * (z0 as f64) / 4.0;
+                er += mag * ang.cos();
+                ei += mag * ang.sin();
+            }
+        }
+        assert!((re - er).abs() < 0.2, "re {re} vs {er}");
+        assert!((im - ei).abs() < 0.2, "im {im} vs {ei}");
     }
 
 }
