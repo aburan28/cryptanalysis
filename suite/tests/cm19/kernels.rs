@@ -9487,3 +9487,249 @@ fn cm19_source_cycle() {
         serde_json::json!({"classes":states.len(),"residue":norm_c,"primary_histogram":histogram,"retained_singles":retained_singles,"polarized":total,"step_degree":23i64.pow(10)})
     );
 }
+
+type BigBasis = Vec<Vec<Z>>;
+fn roots55() -> Vec<(Z, Z)> {
+    let lift = |r: i64, pi: bool| {
+        let mut x = Z::from(r);
+        let mut m = Z::from(23);
+        for _ in 1..55 {
+            let val = if pi {
+                &x * &x + &x * 3 + 7
+            } else {
+                x.pow(11) - 1
+            };
+            assert_eq!(&val % &m, Z::from(0));
+            let d = if pi {
+                2 * r + 3
+            } else {
+                11 * trace_power(r, 10, 23)
+            };
+            let k = (-i64::try_from((val / &m) % Z::from(23)).unwrap() * trace_power(d, 21, 23))
+                .rem_euclid(23);
+            x += &m * k;
+            m *= 23;
+        }
+        let val = if pi {
+            &x * &x + &x * 3 + 7
+        } else {
+            x.pow(11) - 1
+        };
+        assert_eq!(val % m, Z::from(0));
+        x
+    };
+    primes23()
+        .into_iter()
+        .filter(|&[p, s]| [p, s] == [9, 2] || (p == 11 && s != 12))
+        .map(|[p, s]| (lift(p, true), lift(s, false)))
+        .collect()
+}
+fn at_prime(x: &[Z], (p, s): &(Z, Z), m: &Z) -> Z {
+    x.as_chunks::<2>()
+        .0
+        .iter()
+        .rev()
+        .fold(Z::from(0), |v, t| (v * s + &t[0] + p * &t[1]) % m)
+}
+fn advance_ideal(b: &BigBasis, roots: &[(Z, Z)], m: &Z) -> BigBasis {
+    let next = m * 23;
+    let mut pivot = Vec::new();
+    let mut a = roots
+        .iter()
+        .map(|r| {
+            b.iter()
+                .map(|x| {
+                    let v = at_prime(x, r, &next);
+                    assert_eq!(&v % m, Z::from(0));
+                    i64::try_from(v / m).unwrap().rem_euclid(23)
+                })
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    for j in 0..20 {
+        let k = pivot.len();
+        let Some(i) = (k..10).find(|&h| a[h][j] != 0) else {
+            continue;
+        };
+        pivot.push(j);
+        a.swap(k, i);
+        let z = trace_power(a[k][j], 21, 23);
+        for u in &mut a[k] {
+            *u = *u * z % 23;
+        }
+        let row = a[k].clone();
+        for (i, r) in a.iter_mut().enumerate() {
+            if i == k {
+                continue;
+            }
+            let z = r[j];
+            for (u, &v) in r.iter_mut().zip(&row) {
+                *u = (*u - z * v).rem_euclid(23);
+            }
+        }
+    }
+    assert_eq!(pivot.len(), 10);
+    let mut out = b.clone();
+    for (j, v) in out.iter_mut().enumerate() {
+        if pivot.contains(&j) {
+            for t in v {
+                *t *= 23;
+            }
+        } else {
+            for (r, &k) in a.iter().zip(&pivot) {
+                let z = if r[j] > 11 { r[j] - 23 } else { r[j] };
+                for (u, t) in v.iter_mut().zip(&b[k]) {
+                    *u -= t * z;
+                }
+            }
+        }
+    }
+    out
+}
+fn trace_metric(b: &BigBasis, m: &Z) -> TorsionMatrix {
+    let inner = |x: &[Z], y: &[Z]| -> Z {
+        &x[0] * &y[0] * 2 + &x[1] * &y[1] * 14 - (&x[0] * &y[1] + &x[1] * &y[0]) * 3
+    };
+    let sum = |x: &[Z]| [0, 1].map(|k| x.iter().skip(k).step_by(2).sum::<Z>());
+    std::array::from_fn(|i| {
+        std::array::from_fn(|j| {
+            let z = b[i]
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .zip(b[j].as_chunks::<2>().0.iter())
+                .map(|(x, y)| inner(x, y))
+                .sum::<Z>()
+                * 11
+                - inner(&sum(&b[i]), &sum(&b[j]));
+            assert_eq!(&z % m, Z::from(0));
+            i64::try_from(z / m).unwrap()
+        })
+    })
+}
+fn reduce_ideal(b: &mut BigBasis, m: &Z) -> i64 {
+    let mut g = trace_metric(b, m);
+    let mut k = 1;
+    let mut loops = 0;
+    while k < 20 {
+        loops += 1;
+        assert!(loops < 50000);
+        let mut mu = [[0f64; 20]; 20];
+        let mut sq = [0f64; 20];
+        for i in 0..=k {
+            for j in 0..=i {
+                let v = g[i][j] as f64 - (0..j).map(|h| mu[i][h] * mu[j][h] * sq[h]).sum::<f64>();
+                if j == i {
+                    sq[i] = v;
+                    assert!(v > 0.0);
+                } else {
+                    mu[i][j] = v / sq[j];
+                }
+            }
+        }
+        for j in (0..k).rev() {
+            let r = mu[k][j].round() as i64;
+            if r == 0 {
+                continue;
+            }
+            let row = b[j].clone();
+            for (u, v) in b[k].iter_mut().zip(row) {
+                *u -= v * r;
+            }
+            let d = g[k][k] - 2 * r * g[k][j] + r * r * g[j][j];
+            let old = g[j];
+            for (t, z) in g[k].iter_mut().zip(old) {
+                *t -= r * z;
+            }
+            let col = g[k];
+            for (row, z) in g.iter_mut().zip(col) {
+                row[k] = z;
+            }
+            g[k][k] = d;
+            let old = mu[j];
+            for (t, z) in mu[k][..j].iter_mut().zip(old) {
+                *t -= r as f64 * z;
+            }
+            mu[k][j] -= r as f64;
+        }
+        if sq[k] < (0.99 - mu[k][k - 1].powi(2)) * sq[k - 1] {
+            b.swap(k, k - 1);
+            g.swap(k, k - 1);
+            for row in &mut g {
+                row.swap(k, k - 1);
+            }
+            k = k.saturating_sub(1).max(1);
+        } else {
+            k += 1;
+        }
+    }
+    assert_eq!(trace_metric(b, m), g);
+    let i = (0..20).min_by_key(|&i| g[i][i]).unwrap();
+    b.swap(0, i);
+    g[i][i]
+}
+fn norm55(x: &[Z], m: &Z) {
+    let mut v = vec![vec![Z::from(0); 2]; 11];
+    for (i, a) in x.as_chunks::<2>().0.iter().enumerate() {
+        for (j, b) in x.as_chunks::<2>().0.iter().enumerate() {
+            let t = &mut v[(11 + i - j) % 11];
+            t[0] += &a[0] * (&b[0] - &b[1] * 3) + &a[1] * &b[1] * 7;
+            t[1] += &a[1] * &b[0] - &a[0] * &b[1];
+        }
+    }
+    v[0][0] -= m;
+    assert!(v.iter().all(|r| *r == v[0]));
+}
+fn return55() -> Vec<Z> {
+    let roots = roots55();
+    assert_eq!(roots.len(), 10);
+    let mut b: BigBasis = (0..20)
+        .map(|i| (0..20).map(|j| Z::from(i64::from(i == j))).collect())
+        .collect();
+    let mut m = Z::from(1);
+    let mut lengths = Vec::new();
+    for _ in 0..55 {
+        b = advance_ideal(&b, &roots, &m);
+        m *= 23;
+        lengths.push(reduce_ideal(&mut b, &m));
+    }
+    let x = b.remove(0);
+    println!(
+        "{}",
+        serde_json::json!({"lengths":lengths,"generator":x.iter().map(|v|v.to_string()).collect::<Vec<_>>()})
+    );
+    for r in &roots {
+        assert_eq!(at_prime(&x, r, &m), Z::from(0));
+    }
+    norm55(&x, &m);
+    x
+}
+fn reduce55(x: &[Z], m: i64) -> Cyclo {
+    let mut a = [[0, 0]; 11];
+    for (i, t) in x.as_chunks::<2>().0.iter().enumerate() {
+        for j in 0..2 {
+            a[i][j] = i64::try_from(&t[j] % m).unwrap();
+        }
+    }
+    a
+}
+#[test]
+fn cm19_wrap_fifty_five() {
+    let x = return55();
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let r = graph_ratio(reduce55(&x, EXCEPTIONAL), &parts);
+    assert_eq!(extension_norm(r), 1);
+    let order = (1..=19184).find(|&k| orbit_power(r, k) == [1, 0]).unwrap();
+    let classes = (1..=1744)
+        .find(|&k| orbit_power(r, 11 * k) == [1, 0])
+        .unwrap();
+    let z = reduce55(&x, TRACE_SIZE);
+    let a = cyclo_evaluate(z).rem_euclid(TRACE_SIZE);
+    let b = cyclo_evaluate(cyclo_bar(z)).rem_euclid(TRACE_SIZE);
+    assert_eq!(a * b % TRACE_SIZE, trace_power(23, 55, TRACE_SIZE));
+    assert_eq!(gcd(Z::from(a), Z::from(TRACE_SIZE)), Z::from(1));
+    println!(
+        "{}",
+        serde_json::json!({"ratio":r,"order":order,"class_order":classes,"cycles":1744/classes,"action":a,"period":dual_period(a).0})
+    );
+}
