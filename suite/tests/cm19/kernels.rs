@@ -9042,3 +9042,50 @@ fn cm19_recovery_frontier() {
         }
     }
 }
+
+fn graph_form(target: i64, x: [Order; 2], y: [Order; 2]) -> i64 {
+    let det = |[a, b]: Order, [c, d]: Order| residue_l(a * d - b * c);
+    residue_l(det(x[1], y[1]) - target * det(x[0], y[0]))
+}
+fn graph_frob(x: [Order; 2]) -> [Order; 2] {
+    x.map(|v| extension_product([0, 1], v))
+}
+#[test]
+fn cm19_graph_union() {
+    let ell = EXCEPTIONAL;
+    let mut histogram = vec![0i64; ell as usize];
+    for b in 0..ell {
+        for a in 0..ell {
+            let v = [[1, 0], [a, b]];
+            let value = graph_form(0, v, graph_frob(v));
+            assert_eq!(value, extension_norm([a, b]));
+            histogram[value as usize] += 1;
+        }
+    }
+    assert_eq!(histogram[0], 1);
+    assert!(histogram[1..].iter().all(|&k| k == ell + 1));
+    for &target in &FAMILY_NORMS[..5] {
+        let pass = |x| graph_form(target, x, graph_frob(x)) == 0;
+        assert!(pass([[0, 0]; 2]));
+        assert!(!pass([[1, 0], [0, 0]]));
+        assert!(!pass([[0, 0], [1, 0]]));
+        let words = graph_parameters(target);
+        assert_eq!(words.len() as i64, histogram[target as usize]);
+        for w in words {
+            let v = [[1, 0], w];
+            assert!(pass(v));
+            assert_eq!(extension_norm(w), target);
+            let transformed = [[3, 5], extension_product([3, 5], w)];
+            assert!(pass(transformed));
+        }
+    }
+    assert_eq!(ell % 11, 10);
+    let inv = trace_power(11, ell - 2, ell);
+    assert_eq!(11 * inv % ell, 1);
+    let c = (1 - 11 * inv) / ell;
+    assert_eq!(11 * inv + ell * c, 1);
+    println!(
+        "{}",
+        serde_json::json!({"projective":ell*ell+1,"accepted":ell+1,"sources":5,"zero":true,"axes":false,"bezout":[inv,c]})
+    );
+}
