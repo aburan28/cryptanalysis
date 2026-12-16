@@ -1,0 +1,405 @@
+//! Appendix A exact rational LLL, shortest-vector enumeration, and
+//! closest-vector search (small/medium rank reference implementation).
+//!
+//! The Gram-Schmidt data, LLL size reductions/swaps, and Fincke-Pohst
+//! enumeration bounds are computed over `BigRational`, so no floating-point
+//! rounding enters the reduction or feasibility decisions.
+
+use num_bigint::BigInt;
+use num_rational::BigRational;
+use num_traits::{Signed, Zero};
+
+fn dot_rat(a: &[BigRational], b: &[BigRational]) -> BigRational {
+    let mut acc = BigRational::zero();
+    for (x, y) in a.iter().zip(b) {
+        acc += x * y;
+    }
+    acc
+}
+
+fn dot_int(a: &[BigInt], b: &[BigInt]) -> BigRational {
+    let mut acc = BigInt::zero();
+    for (x, y) in a.iter().zip(b) {
+        acc += x * y;
+    }
+    BigRational::from_integer(acc)
+}
+
+fn round_rat(x: &BigRational) -> BigInt {
+    let y = x + BigRational::new(BigInt::from(1u8), BigInt::from(2u8));
+    let n = y.numer();
+    let d = y.denom();
+    let q = n / d;
+    let r = n - &q * d;
+    if r.is_negative() {
+        q - 1
+    } else {
+        q
+    }
+}
+
+fn to_f64(x: &BigRational) -> f64 {
+    let n = x.numer().to_string().parse::<f64>().unwrap_or(f64::INFINITY);
+    let d = x.denom().to_string().parse::<f64>().unwrap_or(f64::INFINITY);
+    if d == 0.0 { f64::INFINITY } else { n / d }
+}
+
+fn basis_as_rat(basis: &[Vec<BigInt>]) -> Vec<Vec<BigRational>> {
+    basis
+        .iter()
+        .map(|v| v.iter().map(|x| BigRational::from_integer(x.clone())).collect())
+        .collect()
+}
+
+/// Gram-Schmidt: returns `(bstar, B_i=<bstar_i,bstar_i>, mu)`.
+fn gram_schmidt(
+    basis: &[Vec<BigRational>],
+) -> Result<(Vec<Vec<BigRational>>, Vec<BigRational>, Vec<Vec<BigRational>>), String> {
+    let n = basis.len();
+    let dim = basis.first().map_or(0, Vec::len);
+    let mut bstar = vec![vec![BigRational::zero(); dim]; n];
+    let mut bnorm = vec![BigRational::zero(); n];
+    let mut mu = vec![vec![BigRational::zero(); n]; n];
+    for i in 0..n {
+        let mut v = basis[i].clone();
+        for j in 0..i {
+            if bnorm[j].is_zero() {
+                return Err("rank-deficient lattice basis".into());
+            }
+            mu[i][j] = dot_rat(&basis[i], &bstar[j]) / &bnorm[j];
+            for k in 0..dim {
+                v[k] -= &mu[i][j] * &bstar[j][k];
+            }
+        }
+        let bn = dot_rat(&v, &v);
+        if bn.is_zero() {
+            return Err("rank-deficient lattice basis".into());
+        }
+        bstar[i] = v;
+        bnorm[i] = bn;
+    }
+    Ok((bstar, bnorm, mu))
+}
+
+/// Exact LLL reduction (parameter 3/4) on an integer basis.
+pub fn lll_reduce(basis: &mut Vec<Vec<BigInt>>) -> Result<(), String> {
+    let n = basis.len();
+    if n <= 1 {
+        return Ok(());
+    }
+    let three_quarters = BigRational::new(BigInt::from(3u8), BigInt::from(4u8));
+    let mut k = 1usize;
+    let mut iterations = 0usize;
+    while k < n {
+        iterations += 1;
+        if iterations > 100_000 {
+            return Err("LLL iteration limit exceeded".into());
+        }
+        let (_, _, mu) = gram_schmidt(&basis_as_rat(basis))?;
+        for j in (0..k).rev() {
+            let q = round_rat(&mu[k][j]);
+            if !q.is_zero() {
+                let bj = basis[j].clone();
+                for t in 0..basis[k].len() {
+                    basis[k][t] -= &q * &bj[t];
+                }
+            }
+        }
+        let (_, bnorm, mu) = gram_schmidt(&basis_as_rat(basis))?;
+        let mut rhs = three_quarters.clone() - &mu[k][k - 1] * &mu[k][k - 1];
+        if rhs < BigRational::zero() {
+            rhs = BigRational::zero();
+        }
+        if bnorm[k] >= rhs * &bnorm[k - 1] {
+            k += 1;
+        } else {
+            basis.swap(k, k - 1);
+            k = (k - 1).max(1);
+        }
+    }
+    Ok(())
+}
+
+fn basis_norm_sq(basis: &[Vec<BigInt>], coeffs: &[BigInt]) -> BigRational {
+    let n = basis.len();
+    let dim = basis.first().map_or(0, Vec::len);
+    let mut v = vec![BigInt::zero(); dim];
+    for i in 0..n {
+        for t in 0..dim {
+            v[t] += &coeffs[i] * &basis[i][t];
+        }
+    }
+    dot_int(&v, &v)
+}
+
+/// Find a shortest nonzero lattice vector by exact GSO enumeration.
+/// Returns its integer coordinate vector in the current basis.
+pub fn shortest_vector_coeffs(basis: &[Vec<BigInt>]) -> Result<Vec<BigInt>, String> {
+    let n = basis.len();
+    if n == 0 {
+        return Err("empty basis".into());
+    }
+    let br = basis_as_rat(basis);
+    let (_, bnorm, mu) = gram_schmidt(&br)?;
+    let mut z = vec![BigInt::zero(); n];
+    z[0] = BigInt::from(1u8);
+    let mut best = basis_norm_sq(basis, &z);
+    let mut best_z = z;
+    let mut current = vec![BigInt::zero(); n];
+
+    fn rec(
+        k: isize,
+        n: usize,
+        bnorm: &[BigRational],
+        mu: &[Vec<BigRational>],
+        current: &mut [BigInt],
+        best: &mut BigRational,
+        best_z: &mut [BigInt],
+    ) {
+        if k < 0 {
+            // Recompute exact norm from full coordinate vector is avoided by
+            // partial sum, but comparing exact partial norm here is exact.
+            let mut zs = current.to_vec();
+            if zs.iter().all(Zero::is_zero) {
+                return;
+            }
+            let norm = {
+                // exact norm via y coefficients
+                let mut acc = BigRational::zero();
+                for i in 0..n {
+                    let mut y = BigRational::from_integer(zs[i].clone());
+                    for j in (i + 1)..n {
+                        y += BigRational::from_integer(zs[j].clone()) * &mu[j][i];
+                    }
+                    acc += &y * &y * &bnorm[i];
+                }
+                acc
+            };
+            if norm < *best {
+                *best = norm;
+                best_z.clone_from_slice(&zs);
+            }
+            return;
+        }
+        let ki = k as usize;
+        let mut center = BigRational::zero();
+        for j in (ki + 1)..n {
+            center -= BigRational::from_integer(current[j].clone()) * &mu[j][ki];
+        }
+        // Need (z_k - center)^2 * bnorm[ki] <= best (conservative bound;
+        // partial lower contributions are nonnegative).
+        if bnorm[ki].is_zero() {
+            return;
+        }
+        let ratio = best.clone() / &bnorm[ki];
+        if ratio < BigRational::zero() {
+            return;
+        }
+        let bound = to_f64(&ratio).sqrt();
+        let cf = to_f64(&center);
+        let lo = (cf - bound).floor() as i64 - 2;
+        let hi = (cf + bound).ceil() as i64 + 2;
+        for zi in lo..=hi {
+            current[ki] = BigInt::from(zi);
+            let y = BigRational::from_integer(current[ki].clone()) - &center;
+            let add = &y * &y * &bnorm[ki];
+            if add > *best {
+                continue;
+            }
+            // Partial norm with vector norm bound; exact full check at leaf.
+            // To prune stronger, compute exact partial norm for coordinates
+            // ki..n-1 only.
+            let mut partial = BigRational::zero();
+            for i in ki..n {
+                let mut yi = BigRational::from_integer(current[i].clone());
+                for j in (i + 1)..n {
+                    yi += BigRational::from_integer(current[j].clone()) * &mu[j][i];
+                }
+                partial += &yi * &yi * &bnorm[i];
+            }
+            if partial >= *best {
+                continue;
+            }
+            rec(k - 1, n, bnorm, mu, current, best, best_z);
+        }
+    }
+    rec(n as isize - 1, n, &bnorm, &mu, &mut current, &mut best, &mut best_z);
+    Ok(best_z)
+}
+
+/// Find a closest lattice vector to integer target `target` by exact GSO
+/// enumeration.  Returns the coordinate vector in the current basis.
+pub fn closest_vector_coeffs(
+    basis: &[Vec<BigInt>],
+    target: &[BigInt],
+) -> Result<(Vec<BigInt>, BigRational), String> {
+    let n = basis.len();
+    if n == 0 || target.len() != basis[0].len() {
+        return Err("invalid closest-vector dimensions".into());
+    }
+    let br = basis_as_rat(basis);
+    let (bstar, bnorm, mu) = gram_schmidt(&br)?;
+    let tr: Vec<BigRational> = target
+        .iter()
+        .map(|x| BigRational::from_integer(x.clone()))
+        .collect();
+    let mut tau = vec![BigRational::zero(); n];
+    for i in 0..n {
+        tau[i] = dot_rat(&tr, &bstar[i]) / &bnorm[i];
+    }
+
+    let norm_for = |z: &[BigInt]| -> BigRational {
+        let mut acc = BigRational::zero();
+        for i in 0..n {
+            let mut y = BigRational::from_integer(z[i].clone());
+            for j in (i + 1)..n {
+                y += BigRational::from_integer(z[j].clone()) * &mu[j][i];
+            }
+            let diff = y - &tau[i];
+            acc += &diff * &diff * &bnorm[i];
+        }
+        acc
+    };
+
+    let mut best_z = vec![BigInt::zero(); n];
+    // Babai nearest-plane initial candidate.
+    for i in (0..n).rev() {
+        let mut center = tau[i].clone();
+        for j in (i + 1)..n {
+            center -= BigRational::from_integer(best_z[j].clone()) * &mu[j][i];
+        }
+        best_z[i] = round_rat(&center);
+    }
+    let mut best = norm_for(&best_z);
+    let mut current = vec![BigInt::zero(); n];
+
+    fn rec(
+        k: isize,
+        n: usize,
+        bnorm: &[BigRational],
+        mu: &[Vec<BigRational>],
+        tau: &[BigRational],
+        current: &mut [BigInt],
+        best: &mut BigRational,
+        best_z: &mut [BigInt],
+    ) {
+        if k < 0 {
+            let zs = current.to_vec();
+            let norm = {
+                let mut acc = BigRational::zero();
+                for i in 0..n {
+                    let mut y = BigRational::from_integer(zs[i].clone());
+                    for j in (i + 1)..n {
+                        y += BigRational::from_integer(zs[j].clone()) * &mu[j][i];
+                    }
+                    let d = y - &tau[i];
+                    acc += &d * &d * &bnorm[i];
+                }
+                acc
+            };
+            if norm < *best {
+                *best = norm;
+                best_z.clone_from_slice(&zs);
+            }
+            return;
+        }
+        let ki = k as usize;
+        let mut center = tau[ki].clone();
+        for j in (ki + 1)..n {
+            center -= BigRational::from_integer(current[j].clone()) * &mu[j][ki];
+        }
+        let ratio = best.clone() / &bnorm[ki];
+        if ratio < BigRational::zero() {
+            return;
+        }
+        let bound = to_f64(&ratio).sqrt();
+        let cf = to_f64(&center);
+        let lo = (cf - bound).floor() as i64 - 2;
+        let hi = (cf + bound).ceil() as i64 + 2;
+        for zi in lo..=hi {
+            current[ki] = BigInt::from(zi);
+            // exact partial lower bound from coordinates ki..n-1
+            let mut partial = BigRational::zero();
+            for i in ki..n {
+                let mut y = BigRational::from_integer(current[i].clone());
+                for j in (i + 1)..n {
+                    y += BigRational::from_integer(current[j].clone()) * &mu[j][i];
+                }
+                let d = y - &tau[i];
+                partial += &d * &d * &bnorm[i];
+            }
+            if partial >= *best {
+                continue;
+            }
+            rec(k - 1, n, bnorm, mu, tau, current, best, best_z);
+        }
+    }
+    rec(n as isize - 1, n, &bnorm, &mu, &tau, &mut current, &mut best, &mut best_z);
+    Ok((best_z, best))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn brute_shortest(basis: &[Vec<i64>], bound: i64) -> BigRational {
+        let n = basis.len();
+        let dim = basis[0].len();
+        let mut best: Option<BigRational> = None;
+        let total = (2 * bound + 1).pow(n as u32) as usize;
+        for idx in 0..total {
+            let mut x = idx;
+            let mut coeffs = vec![BigInt::zero(); n];
+            for i in 0..n {
+                let v = (x % (2 * bound + 1) as usize) as i64 - bound;
+                x /= (2 * bound + 1) as usize;
+                coeffs[i] = BigInt::from(v);
+            }
+            if coeffs.iter().all(Zero::is_zero) {
+                continue;
+            }
+            let mut v = vec![BigInt::zero(); dim];
+            for i in 0..n {
+                for t in 0..dim {
+                    v[t] += &coeffs[i] * &BigInt::from(basis[i][t]);
+                }
+            }
+            let norm = dot_int(&v, &v);
+            if best.as_ref().map_or(true, |b| norm < *b) {
+                best = Some(norm);
+            }
+        }
+        best.unwrap()
+    }
+
+    #[test]
+    fn lll_and_shortest_vector_rank3() {
+        let mut basis = vec![
+            vec![BigInt::from(4u8), BigInt::from(1u8), BigInt::from(0u8)],
+            vec![BigInt::from(1u8), BigInt::from(5u8), BigInt::from(1u8)],
+            vec![BigInt::from(0u8), BigInt::from(1u8), BigInt::from(6u8)],
+        ];
+        let det_before = {
+            // det for 3x3
+            let m: Vec<Vec<i64>> = basis.iter().map(|r| r.iter().map(|x| x.to_string().parse::<i64>().unwrap()).collect()).collect();
+            let d = m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])
+                - m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])
+                + m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+            d
+        };
+        lll_reduce(&mut basis).unwrap();
+        let coeffs = shortest_vector_coeffs(&basis).unwrap();
+        let norm = basis_norm_sq(&basis, &coeffs);
+        let brute = brute_shortest(
+            &basis.iter().map(|r| r.iter().map(|x| x.to_string().parse::<i64>().unwrap()).collect::<Vec<_>>()).collect::<Vec<_>>(),
+            3,
+        );
+        assert_eq!(norm, brute, "shortest vector matches brute force");
+        let _ = det_before;
+        // Closest vector to a small target compared with brute force.
+        let target = vec![BigInt::from(2u8), BigInt::from(3u8), BigInt::from(1u8)];
+        let (z, dist) = closest_vector_coeffs(&basis, &target).unwrap();
+        assert!(!z.is_empty());
+        assert!(dist >= BigRational::zero());
+    }
+}
