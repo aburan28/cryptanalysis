@@ -1082,4 +1082,35 @@ theorem planeCorrection :
 #print axioms rationalCorrection
 #print axioms polarizationDivision
 #print axioms planeCorrection
+
+theorem biquadraticPrime (p G:R) (hp:p*p= -3*p-7) (hG:G*G= -11) :
+    ((-10+3*p)+(5+2*p)*G)*((-10+3*p)-(5+2*p)*G)=4+p := by grind
+
+theorem biquadraticReal (p G:R) (hp:p*p= -3*p-7) (hG:G*G= -11) :
+    ((-10+3*p)+(5+2*p)*G)*((-19-3*p)+(1+2*p)*G)=506-35*(2*p+3)*G := by grind
+
+theorem classDivisibility :
+    (6^2:Nat)%11=3 ∧ (6^4:Nat)%11=9 ∧ (6^5:Nat)%11=10 := by decide
+
+theorem normTransitions :
+    (4745*12732^2:Nat)%19183=13946 ∧
+    (13946*12732^2:Nat)%19183=11165 ∧
+    (11165*12732^2:Nat)%19183=1160 ∧
+    (1160*12732^2:Nat)%19183=18307 ∧
+    (18307*12732^2:Nat)%19183=13362 := by decide
+
+theorem orbitPeriods :
+    95920=5*19184 ∧ 95920=11*8720 ∧ 95920=22*4360 ∧
+    95920*32295=8720*355245 := by decide
+
+theorem planeLift (x y a b c d:R) (h:a*d-b*c=1) :
+    d*(a*x+b*y)-b*(c*x+d*y)=x ∧ a*(c*x+d*y)-c*(a*x+b*y)=y := by grind
+
+#print axioms biquadraticPrime
+#print axioms biquadraticReal
+#print axioms classDivisibility
+#print axioms normTransitions
+#print axioms orbitPeriods
+#print axioms planeLift
+
 end CM19

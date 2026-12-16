@@ -765,3 +765,11 @@ Classify isomorphisms after forgetting the principal polarization, first over F7
 ## FZ. Control the rational action independently
 
 Evaluate the simultaneous image of S₃,S₅,S₇,S₉,u and the sign on the graph ratio and the three rational factors. Use prime-power components to avoid enumerating the entire product. Test whether one can transport with the FW ratio and identity action on D in the first four transitions and after including the fifth-step z. Check any exponent witness by direct modular powers. Any failure bounds this unit subgroup only. Same limits as AC. [pcc:unverified]
+
+## GA. Enlarge the unit basis for compact corrections
+
+Use the nine quadratic residues modulo nineteen to form the norm of 1−ζ₁₉ σⁱ to D₀. Center the shift exponent to make an imaginary unit. Check four such units for i from one to four by exact multiplication with explicit inverses, independently compute their residue actions and verify the prime-field ratio condition. Retain the FZ units. Do not assume independence or generation of the full integral unit group. Same limits as AC. [pcc:unverified]
+
+## GB. Bounded simultaneous corrections
+
+Meet in the middle on signed exponents of the nine non-sign generators in GA and FZ. Allow the free global sign. Search the symmetric box of radius 15 for each of the two FZ targets, certifying least maximum absolute exponent inside the box and breaking ties by exponent one-norm. Preserve a miss. Recheck successful words by component powers and separately via the cyclotomic ring modulo the relevant primes. Distinguish exponent length from coordinate cost. Same limits as AC. [pcc:unverified]
