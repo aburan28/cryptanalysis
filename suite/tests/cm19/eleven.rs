@@ -5515,3 +5515,111 @@ fn cm19_horizontal_step() {
         json!({"admitted":costs,"negative_setup":extra,"rejected":take_cost()})
     );
 }
+
+type Product22 = [Point22; 10];
+fn signed22(p: Point22, k: i64) -> Point22 {
+    times22(if k < 0 { minus22(p) } else { p }, k.abs())
+}
+fn elliptic22(p: Point22, a: i64, b: i64) -> Point22 {
+    add22(signed22(p, a), signed22(pi22(p), b))
+}
+fn prime_digits() -> [i64; 10] {
+    let mut a = 1;
+    std::array::from_fn(|_| {
+        let b = a;
+        a = a * 18 % 23;
+        if b > 11 {
+            b - 23
+        } else {
+            b
+        }
+    })
+}
+fn horizontal_coordinates(x: &Tuple22) -> Product22 {
+    let c = prime_digits();
+    std::array::from_fn(|i| {
+        if i == 0 {
+            elliptic22(x[0], -1, -2)
+        } else {
+            add22(x[i], signed22(x[0], -c[i]))
+        }
+    })
+}
+fn horizontal_shift(y: &Product22) -> Product22 {
+    let c = prime_digits();
+    let s = c.iter().sum::<i64>();
+    let t = y[1..].iter().copied().fold(None, add22);
+    std::array::from_fn(|i| {
+        if i == 0 {
+            return add22(signed22(y[0], -s), elliptic22(t, 1, 2));
+        }
+        let w = c[i - 1] + c[i] * s;
+        assert_eq!(w % 23, 0);
+        let r = elliptic22(y[0], 5 * (w / 23), 2 * (w / 23));
+        let prev = if i == 1 { None } else { y[i - 1] };
+        add22(prev, add22(r, signed22(t, c[i])))
+    })
+}
+fn invert_horizontal(v: Point22) -> Point {
+    let (x, y) = v?;
+    assert_eq!(x.1, digits(0));
+    assert_eq!(y.1, digits(0));
+    let p = BASE11.checked(x.0, y.0);
+    let order = SIZE + 1 - 30291;
+    let (mut a, mut b, mut u, mut w) = (23, order, 1, 0);
+    while b != 0 {
+        let k = a / b;
+        (a, b) = (b, a - k * b);
+        (u, w) = (w, u - k * w);
+    }
+    assert_eq!(a, 1);
+    let t = BASE11.add(BASE11.times(5, p), BASE11.times(2, BASE11.pi(p)));
+    BASE11.times(u.rem_euclid(order), t)
+}
+#[test]
+fn cm19_horizontal_coordinates() {
+    let _ = take_cost();
+    let k = kernel23();
+    let (table, g) = primary_table(BASE11);
+    let p = BASE11.add(table[11], g);
+    let v = expand22(p);
+    let setup = take_cost();
+    let y = horizontal_coordinates(&v);
+    let forward = take_cost();
+    assert_eq!(invert_horizontal(y[0]), p);
+    let back = take_cost();
+    assert_eq!(horizontal_shift(&y.map(pi22)), y);
+    let mut w = [None; 11];
+    for _ in 0..23 {
+        let q = std::array::from_fn(|i| add22(v[i], w[i]));
+        assert_eq!(horizontal_coordinates(&q), y);
+        assert_eq!(horizontal_coordinates(&w), [None; 10]);
+        w = std::array::from_fn(|i| add22(w[i], k[i]));
+    }
+    assert_eq!(w, [None; 11]);
+    let mut q = k;
+    q.swap(1, 2);
+    let off = horizontal_coordinates(&q);
+    assert_ne!(off, [None; 10]);
+    assert_eq!(
+        horizontal_shift(&off.map(pi22)),
+        horizontal_coordinates(&frob22(&q))
+    );
+    assert_ne!(horizontal_shift(&off.map(pi22)), off);
+    for x in [
+        None,
+        g,
+        table[11],
+        BASE11.times(13, p),
+        BASE11.times(23, p),
+        BASE11.times(710491, p),
+    ] {
+        let z = horizontal_coordinates(&expand22(x));
+        assert_eq!(invert_horizontal(z[0]), x);
+        assert_eq!(horizontal_shift(&z.map(pi22)), z);
+    }
+    println!(
+        "{}",
+        json!({"digits":prime_digits(),"setup":setup,"forward":forward,"inverse":back,"checks":take_cost()})
+    );
+}
