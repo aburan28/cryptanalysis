@@ -209,6 +209,29 @@ mod tests {
     }
 
     #[test]
+    fn axes_continue_after_a_torsion_zero() {
+        let curve = CurveParams {
+            name: "toy order-five point",
+            p: 97u8.into(),
+            a: 2u8.into(),
+            b: 3u8.into(),
+            gx: 3u8.into(),
+            gy: 6u8.into(),
+            n: 5u8.into(),
+            h: 20,
+        };
+        let q = Point::Affine {
+            x: curve.fe(80u8.into()),
+            y: curve.fe(10u8.into()),
+        };
+        let net = evaluate(&curve, &curve.generator(), &q, 9, 9).unwrap();
+        for (a, b) in [(5, 0), (0, 5)] {
+            assert_eq!(net.get(a, b), Some(&0u8.into()));
+        }
+        assert_eq!(net.get(0, 6), Some(&8u8.into()));
+    }
+
+    #[test]
     fn distinguishes_zero_from_unresolved_entry() {
         let (curve, _) = prime_challenge("ECCp-130").unwrap();
         let p = curve.generator();
