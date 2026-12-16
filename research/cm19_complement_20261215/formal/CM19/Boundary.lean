@@ -1046,4 +1046,40 @@ theorem planeNumerics :
 #print axioms graphArea
 #print axioms normFiber
 #print axioms planeNumerics
+
+theorem orbitSets (n m r:Nat) (h:n=2+11*m) (k:n=11*r) : False := by omega
+
+theorem cosetSigns (n:Nat) (v:n%11=1)
+    (t:n=2 ∨ n=4 ∨ n=8 ∨ n=16 ∨ n=32 ∨ n=64) : False := by omega
+
+theorem eigenlineRatio {S:Type} [Ring S] (u x y:S)
+    (h:(u*x=x*u ∧ u*y=y*u) ∨ (u*x= -(x*u) ∧ u*y= -(y*u))) :
+    u*(x*y)=x*y*u := by
+  rcases h with ⟨ha,hb⟩|⟨ha,hb⟩
+  · rw [← Semiring.mul_assoc, ha, Semiring.mul_assoc, hb, ← Semiring.mul_assoc]
+  · rw [← Semiring.mul_assoc, ha, Ring.neg_mul, Semiring.mul_assoc, hb, Ring.mul_neg, AddCommGroup.neg_neg, ← Semiring.mul_assoc]
+
+theorem dualUnit (u v a b:R) (h:u*v=1) (k:a*b=1) :
+    (u*a)*(b*v)=1 := by grind
+
+theorem imaginaryInverse (x y:R) (hx:x*x= -19) (hy:y*y= -11) :
+    (35*x+46*y)*(35*x-46*y)=1 := by grind
+
+theorem rationalCorrection :
+    (7*10*25:Nat)%11=1 ∧ (67722959*176311374:Nat)%179754223=1 := by decide
+
+theorem polarizationDivision (d q x y:R) (h:d*q=11) (k:x=y*d) :
+    x*q=11*y := by grind
+
+theorem planeCorrection :
+    (10541:Nat)^2%19183=4745 ∧ (17523+11118*4745:Nat)%19183=0 := by decide
+
+#print axioms orbitSets
+#print axioms cosetSigns
+#print axioms eigenlineRatio
+#print axioms dualUnit
+#print axioms imaginaryInverse
+#print axioms rationalCorrection
+#print axioms polarizationDivision
+#print axioms planeCorrection
 end CM19

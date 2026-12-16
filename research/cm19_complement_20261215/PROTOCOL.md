@@ -741,3 +741,11 @@ Try multiplying σ−σ⁻¹ by the FR imaginary unit and by signed products of 
 ## FT. Sharpness from A itself
 
 If FS succeeds, repeat the FG quotient construction from the resulting principal A directly. Recompute the induced form using the new polarization and test every corresponding rational graph. Verify shift loss, kernel size and the rational action on the original D. Determine the exact degree bound from A and compare its principal targets with FI by rational polarized isomorphisms. Otherwise preserve the outstanding degree-eleven factor. Same limits as AC. [pcc:unverified]
+
+## FU. Period of the degree-eleven chain
+
+Let 𝔭 be the prime over eleven in D₀ at which π reduces to seven. Bound the order of its ideal class by norms to Q(π) and total ramification. Decide the remaining case through the biquadratic subfield Q(π,√−11), where the intermediate prime squares to a principal ideal. Test the relative norm equation by an exact disk enumeration, justifying coverage by the FR unit. Check both prime choices and exclude all smaller periods independently. Same limits as AC. [pcc:unverified]
+
+## FV. Longer principal chains with full rational retention
+
+For exponents up to the FU class period construct successive quotients by powers of the chosen prime, using the FS positive generator to define the principal polarizations. Verify rational point retention, the induced polarization on exceptional torsion and stability of the rational graph planes for each source. Count distinct polarized classes with a proof of any disjointness. Distinguish the ideal class period from the polarized period and test for residual unit ambiguity. Same limits as AC. [pcc:unverified]
