@@ -633,3 +633,11 @@ Repeat EO with the differential filter and coordinate disk sized to the EQ winne
 ## ES. Least norm representatives of the same finite actions
 
 For each entry of the eight EO and two ER loops minimize its order norm modulo α by exhaustive nearest lattice search with a proved radius. Check every action on H² algebraically and on both EP panels. Compare literal loops with these reduced representatives using the same EP oracle, control, arithmetic counter and setup. Count exact agreement at the intermediate points. Separate the restored finite action from its geometric polarization, and preserve any increase in cost. Same limits as AC. [pcc:unverified]
+
+## ET. Full relation classes of the exact loops
+
+Compare the eight EO and two ER forward actions on H² up to common unit scaling. Compute the primitive factor of each by ideal content. Independently test finite proportionality via pairwise minors and inverse products modulo N, also testing the integer C control. Determine whether the prime-field shadow distinguishes these actions. Prove precisely what happens to linear relation rows, including the converse for invertible matrices. Same limits as AC. [pcc:unverified]
+
+## EU. Return of relations versus return of points
+
+For each distinct ET class select a primitive mixed representative with residue C if it exists, or state the normalization needed. Test the signed adjugate as a return preserving the linear relations of the original pair and both rational traces, accounting explicitly for any remaining scalar on H. Compare the direct and fused evaluations of the multiplier-21 representative and its signed adjugate using the two EP panels, including trace verification and charging scalar correction separately for exact recovery. Use an integer C comparison and distinguish mismatched full relation classes. Same limits as AC. [pcc:unverified]

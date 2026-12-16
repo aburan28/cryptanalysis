@@ -1,0 +1,30 @@
+import Init
+open Lean.Grind
+namespace CM19
+variable {R : Type} [CommRing R]
+
+theorem primitiveDivision (a b c d u v w x l r p q s t:R)
+    (h:u*a+v*b+w*c+x*d=1)
+    (ha:l*a=r*p) (hb:l*b=r*q) (hc:l*c=r*s) (hd:l*d=r*t) :
+    l=r*(u*p+v*q+w*s+x*t) := by grind
+
+theorem contentReturn (a b c d g e:R) :
+    (e*d)*(g*a)+(-e*b)*(g*c)=g*e*(a*d-b*c) ∧
+    (e*d)*(g*b)+(-e*b)*(g*d)=0 := by grind
+
+theorem reverseColumn (a b c d f g u v t:R)
+    (h:f*b+g*d=u) (k:f*a+g*c=v) (hd:a*d-b*c=t) :
+    u*a=v*b+g*t ∧ u*c=v*d-f*t := by grind
+
+theorem nearestRadius (x y u v:Int)
+    (h:u*u+v*v ≤ x*x+y*y) :
+    (x-u)^2+(y-v)^2 ≤ 4*(x*x+y*y) := by
+  have hp:0≤(x+u)^2 := by grind
+  have hq:0≤(y+v)^2 := by grind
+  grind
+
+#print axioms primitiveDivision
+#print axioms contentReturn
+#print axioms reverseColumn
+#print axioms nearestRadius
+end CM19

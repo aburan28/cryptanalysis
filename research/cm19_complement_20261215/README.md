@@ -1341,3 +1341,15 @@ On panel one, forward multipliers 1,995 and 519,350,853 tie for least polarized 
 ## EQ. Requiring separability changes the winner
 
 A scalar λI has invertible differential exactly when the constant coefficient of λ is nonzero modulo seven. Since the differential of a composition is a product of square matrices, this condition is equivalent to both maps having invertible differential. [EQ](eq/tests.stdout) at d7a704e3b uses the larger EL upper bound for the separable forward lift and excludes only scalars that fail this test. It gives two pairs at L=2,525,004,763,200. A balanced winner has multipliers 11,280 and 223,847,940 with primitive multiplier 60. Both differentials were also checked on the witnesses. [pcc:unverified]
+
+## ER. Separability verified in reverse
+
+[ER](er/tests.stdout) at 19cad137c retained 5,734 signed determinant candidates through the EQ optimum after the differential test. The reversed reconstruction recovered both pairs. They exchange multiplier order. Both preserve the chosen input group, have the required rational action and return exactly. [pcc:unverified]
+
+## ES. Entry norms and exact intermediate points
+
+Any representative of x on H has form x+αz. For its norm to improve or tie N(x), the triangle inequality forces N(z)≤4N(x)/N. Enumerate this disk and break ties lexicographically. The transformed matrices need only represent the finite actions. Their integral polarization is not assumed. [pcc:unverified]
+
+[ES](es/tests.stdout) at c9c7857da reproduces EP with the eight EO pairs then the two ER pairs. Odd arms are literal and even arms use least norms. Exact intermediate points and returns matched on each panel. The last EO pair improves from 86,386,768 to 73,680,195 on panel one. For forward multiplier 1,995 or 519,350,853, reducing one entry worsens the count from 84,740,079 to 85,477,453. Neither separable pair changes. The integer control still takes only 8,691,942. The second panel adds 71,808 throughout. These are finite action comparisons only. [pcc:unverified]
+
+The workspace interrupted the initial ES compilation before any result. The [partial capture](es-interrupted/guards) records the inputs. The same script passed after a fresh hash check.
