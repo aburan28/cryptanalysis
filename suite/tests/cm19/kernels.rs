@@ -9429,3 +9429,61 @@ fn cm19_norm_one_class() {
         serde_json::json!({"fixed":fixed,"amplitudes":484,"stats":stats})
     );
 }
+
+#[test]
+fn cm19_source_cycle() {
+    let primes = primes23();
+    let roots: Vec<_> = primes
+        .iter()
+        .filter_map(|&[p, s]| (p == 9).then_some(s))
+        .collect();
+    assert_eq!(roots.len(), 10);
+    let mut histogram = [[0usize; 5]; 2];
+    let mut retained_singles = Vec::new();
+    for mask in 0..1024usize {
+        let mut chosen = std::collections::BTreeSet::new();
+        for (k, &s) in roots.iter().enumerate() {
+            let x = [9, s];
+            let y = [11, trace_power(s, 21, 23)];
+            assert!(primes.contains(&y));
+            assert!(chosen.insert(if mask & (1 << k) == 0 { y } else { x }));
+        }
+        assert!(chosen
+            .iter()
+            .all(|&[a, b]| !chosen.contains(&[20 - a, trace_power(b, 21, 23)])));
+        let retained = chosen.iter().all(|[p, s]| p * s % 23 != 1);
+        let count = mask.count_ones() as usize;
+        histogram[usize::from(retained)][count % 5] += 1;
+        if count == 1 && retained {
+            retained_singles.push(roots[mask.trailing_zeros() as usize]);
+        }
+    }
+    assert!(retained_singles.contains(&2));
+    assert_eq!(retained_singles.len(), 9);
+    assert_eq!(histogram[1].iter().sum::<usize>(), 512);
+    let norm_c = 7 * trace_power(8, 9, 11) % 11;
+    assert_eq!(norm_c, 5);
+    let mut states = std::collections::BTreeSet::new();
+    for k in 0..55 {
+        let residue = trace_power(norm_c, k, 11);
+        let j = (0..5)
+            .find(|&i| {
+                let v = trace_power(6, i, 11);
+                v == residue || v == 11 - residue
+            })
+            .unwrap();
+        assert_eq!(j, k % 5);
+        assert!(states.insert((j, k % 11)));
+    }
+    let mut total = 0;
+    for &m in &FAMILY_NORMS[..5] {
+        let words = graph_parameters(m);
+        assert_eq!(words.len(), 19184);
+        total += words.len() / 11 * 11;
+    }
+    assert_eq!(total, 55 * 1744);
+    println!(
+        "{}",
+        serde_json::json!({"classes":states.len(),"residue":norm_c,"primary_histogram":histogram,"retained_singles":retained_singles,"polarized":total,"step_degree":23i64.pow(10)})
+    );
+}
