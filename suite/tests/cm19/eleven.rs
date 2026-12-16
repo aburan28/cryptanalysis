@@ -4978,3 +4978,88 @@ fn cm19_lift_admission() {
         );
     }
 }
+
+fn eigen_table() -> TowerTuple {
+    let e = eigen_seven();
+    let mut row = [None; 11];
+    for j in 1..11 {
+        row[j] = tower_sum(row[j - 1], e);
+    }
+    assert_eq!(tower_sum(row[10], e), None);
+    row
+}
+fn affine_slot(q: TowerPoint, p: TowerPoint, table: &TowerTuple) -> Option<usize> {
+    let diff = tower_sum(q, p.map(|(x, y)| (x, y.scale(-1))));
+    table.iter().position(|&w| w == diff)
+}
+type SlotTest = fn(TowerPoint, TowerPoint, &TowerTuple) -> Option<usize>;
+fn slot_admit(
+    q: &TowerTuple,
+    level: usize,
+    table: &TowerTuple,
+    test: SlotTest,
+) -> Option<TowerTuple> {
+    let mut v = None;
+    for (k, sign) in [(1, -1), (5, 1), (7, 1)] {
+        v = tower_sum(v, q[0].map(|(x, y)| (x.rotate(k), y.rotate(k).scale(sign))));
+    }
+    let mut b = None;
+    if let Some((x, y)) = v {
+        if x != Tower::base(x.0[0]) || y != Tower::base(y.0[0]) {
+            return None;
+        }
+        b = BASE11.checked(x.0[0], y.0[0]);
+    }
+    let mut tr = None;
+    let p = std::array::from_fn(|_| {
+        tr = BASE11.add(tr, b);
+        let r = b.map(|(x, y)| (Tower::base(x), Tower::base(y)));
+        b = BASE11.pi(b);
+        r
+    });
+    if tr.is_some() {
+        return None;
+    }
+    let mut a = [0usize; 11];
+    for (j, z) in a.iter_mut().enumerate() {
+        *z = test(q[j], p[j], table)?;
+    }
+    for _ in 0..level {
+        a = std::array::from_fn(|i| (a[(i + 10) % 11] + 11 - a[i]) % 11);
+    }
+    (a == [0; 11]).then_some(p)
+}
+fn slot_panel(test: SlotTest) {
+    let _ = take_cost();
+    let (p, lifts) = admission_fixtures();
+    let fixture = take_cost();
+    let table = eigen_table();
+    let setup = take_cost();
+    let mut totals = [[0; 4]; 2];
+    for claimed in 0..=4 {
+        for (level, q) in lifts.iter().enumerate() {
+            let got = slot_admit(q, claimed, &table, test);
+            let counts = take_cost();
+            assert_eq!(got, (level <= claimed).then_some(p));
+            let old = tower_admit(q, claimed, true);
+            let control = take_cost();
+            assert_eq!(old, got);
+            let ok = usize::from(got.is_some());
+            for (v, w) in totals[ok].iter_mut().zip(counts) {
+                *v += w;
+            }
+            println!(
+                "{}",
+                json!({"claimed":claimed,"level":level,"accepted":ok,"counts":counts,"control":control})
+            );
+        }
+    }
+    println!(
+        "{}",
+        json!({"setup":setup,"fixture":fixture,"positive":totals[1],"negative":totals[0],"all_products":fixture[0]+setup[0]+totals[0][0]+totals[1][0]})
+    );
+}
+#[test]
+fn cm19_slot_admission() {
+    slot_panel(affine_slot);
+}
