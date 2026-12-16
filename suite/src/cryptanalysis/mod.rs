@@ -169,6 +169,7 @@ pub mod ecc2k130_l12_pipeline;
 pub mod ecc2k130_l12_driver_bridge;
 pub mod ecc2k130_l12_scaled_e2e;
 pub mod ecc2k130_l12_normalize;
+pub mod ecc2k130_l12_columns;
 pub(crate) mod ecc2k130_matrix;
 pub mod ecc2k130_pairs;
 pub mod ecc2k130_search;
