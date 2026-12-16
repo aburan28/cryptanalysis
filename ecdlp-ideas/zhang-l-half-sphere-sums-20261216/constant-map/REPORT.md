@@ -400,11 +400,13 @@ checkouts.
 |---|---|
 | `REPORT.md` | this report |
 | `TABLES.md` | verbatim output of `cargo run --release --example zhang_constant_table` |
-| `tables.tsv` | the same run's machine-readable rows, the only input to the figures |
+| `tables.raw` | the same output as a plain file |
+| `tables.tsv` | the same run's machine-readable rows, the only input to the figures. Over the artifact-store size policy (`docs/artifacts.md`), so it is **not committed**: regenerate it with `cargo run --release --example zhang_constant_table -- --tsv > tables.tsv` |
 | `figures/make_figures.py` | layout only; computes nothing |
 | `figures/constant-vs-size.svg` | cost against field size by constant, and `c` over the two exponents that move it |
 | `figures/schedule-structure.svg` | which stage sets which exponent, and which branch is slack |
-| `REPORT.pdf` | the report with both figures |
+| `REPORT.pdf` | the report with both figures, built by `build_pdf.sh`. Over the store policy too, but the research-visuals rule wants it in the PR, so it is committed under the `large-file-ok` label |
+| `build.log` | the commands above and a SHA-256 of every artifact, committed and not |
 
 Instrument: `suite/src/cryptanalysis/zhang_constant.rs`,
 `suite/examples/zhang_constant_table.rs`.

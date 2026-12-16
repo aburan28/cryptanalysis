@@ -11,7 +11,10 @@ cargo run --release --example zhang_constant_table -- --tsv  # tables.tsv, for t
 Nothing below is computed by hand, by Python or by this file; `tables.raw` is
 the captured stdout of the first command and this page quotes it unchanged.
 The machine-readable form of the same run is `tables.tsv` (blocks `size`,
-`lever`, `grid`, `required`), which is what `figures/make_figures.py` plots.
+`lever`, `grid`, `required`), which is what `figures/make_figures.py` plots; it
+is over the artifact-store size policy and therefore not committed - regenerate
+it with the second command above, and check it against the SHA-256 in
+`build.log`.
 Claims drawn from these tables are derivations from the preprint's own cost
 model, not measurements: `[pcc:unverified]`.
 
