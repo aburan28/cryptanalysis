@@ -278,6 +278,111 @@ mod tests {
     }
 
     #[test]
+    fn ecc2k130_profile_branch_prefix_driver_with_analytic_evaluator() {
+        use crate::cryptanalysis::ecc2k130_l12_assembly::EdgeTerm;
+        use crate::cryptanalysis::ecc2k130_l12_branch::BranchNet;
+        use crate::cryptanalysis::ecc2k130_l12_driver_bridge::BranchPrefixDriverOracle;
+        use crate::cryptanalysis::ecc2k130_l12_marks::{branch_parameter, choose_marks};
+        use crate::cryptanalysis::ecc2k130_l12_phase::{BoxAxis, QuadraticPhase};
+        use crate::cryptanalysis::ecc2k130_l12_solve::{
+            solve_anchor_series, solve_branch_u_series, AnchorTarget,
+        };
+        use num_traits::One;
+
+        let irr = IrreduciblePoly {
+            degree: 131,
+            low_terms: vec![0, 1, 2, 13],
+        };
+        let ctx = ecc2k130_field_ctx(&irr);
+        let marks = choose_marks(ctx, 2).unwrap();
+        let zeta = marks[0].zeta.clone();
+        let target = AnchorTarget {
+            a: ctx.add(&zeta, &ctx.one()),
+            r0: ctx.square(&zeta),
+            s: ctx.add(&ctx.square(&zeta), &ctx.one()),
+        };
+        let len = 3;
+        let anchor = solve_anchor_series(ctx, &marks[0], &target, len).unwrap();
+        let x1 = ctx.add(&ctx.square(&zeta), &ctx.one());
+        let u1 = solve_branch_u_series(
+            ctx, &marks[1], false, &zeta, &anchor.u, &anchor.g, &anchor.t, &x1, len,
+        )
+        .unwrap();
+        let net = BranchNet::new(
+            ctx,
+            anchor.t.clone(),
+            anchor.g.clone(),
+            vec![anchor.u, u1],
+        )
+        .unwrap();
+        let nodes = vec![
+            ctx.one(),
+            branch_parameter(ctx, &marks[0], true),
+            branch_parameter(ctx, &marks[1], false),
+        ];
+        let order = BigUint::parse_bytes(
+            b"680564733841876926932320129493409985129",
+            10,
+        )
+        .unwrap();
+        let log = BigUint::from(3u8);
+        let ord_closure = order.clone();
+        let log_closure = log.clone();
+        let mut oracle = BranchPrefixDriverOracle {
+            ctx,
+            net,
+            nodes,
+            jet_len: len,
+            terms_for: move |shift, n: &BigUint| {
+                let one = ctx.one();
+                let parity = match shift {
+                    PrefixShift::Zero => {
+                        let mut count = if *n > BigUint::zero() { 1u64 } else { 0u64 };
+                        if *n > BigUint::from(1u8) {
+                            let upper = n - BigUint::from(1u8);
+                            let q = &upper / &ord_closure;
+                            count += q.to_u64().unwrap_or(0) % 2;
+                        }
+                        count % 2 == 1
+                    }
+                    PrefixShift::MinusE2 => n > &log_closure,
+                };
+                // Exercise the analytic smoothed plan evaluator on the
+                // actual profile field for each prefix request.
+                if parity {
+                    let phase = QuadraticPhase::new(
+                        1,
+                        7,
+                        vec![vec![1i64]],
+                        vec![0i64],
+                        0,
+                        vec![BoxAxis { low: 0, len: 1 }],
+                    )?;
+                    let ev = evaluate_damped_phase(
+                        &phase,
+                        &EvaluationConfig { precision_bits: 4, smoothing_level: Some(3) },
+                    );
+                    if !ev.re.is_finite() {
+                        return Err("non-finite analytic evaluator result".into());
+                    }
+                }
+                let coeff = if parity { one } else { ctx.zero() };
+                Ok(vec![EdgeTerm {
+                    ordinary_indices: vec![],
+                    quotients: vec![],
+                    coefficient: coeff,
+                }])
+            },
+        };
+        let out = search_order_from_prefix(&mut oracle, &order).expect("branch-prefix order driver");
+        assert_eq!(out.value, order);
+        match search_log_from_prefix_distinguished(&mut oracle, &out.value) {
+            LogPrefixOutcome::Found(l) => assert_eq!(l.value, log),
+            LogPrefixOutcome::Absent { .. } => panic!("branch-prefix profile log absent"),
+        }
+    }
+
+    #[test]
     fn ecc2k130_actual_field_component_pipeline_end_to_end() {
         let report = run_ecc2k130_component_pipeline(3, 5).unwrap();
         assert_eq!(report.schedule_b, 17_179_869_185);
