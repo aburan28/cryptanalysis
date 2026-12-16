@@ -837,3 +837,11 @@ For a general geometric representative derive a kernel test from its Frobenius d
 ## GR. Recognition of one specified graph
 
 Given an explicit nonzero generator for a graph as a line over the quadratic Frobenius field, test membership by orthogonality to the generator and its Frobenius translate. Determine the number of independent prime-field linear conditions needed, the effect of an omitted condition and the fields of definition of the inputs and pairing values. Compare with GQ and verify the pairwise tests on the finite torsion model without enumerating the entire four-dimensional space. Same limits as AC. [pcc:unverified]
+
+## GS. Signatures of real units
+
+Test the signature rank in the maximal real subfield using −1, the four centered sums and real products of the imaginary units from FR and GA. Extend the mixed products to the fifth index by the same integral construction. Compute signs with exact parity of sine factors and independently check the rank by positivity of trace forms on a suitable subset. Use Dirichlet's unit theorem and the non-square positive norm of u to determine whether every totally positive real unit is a CM unit norm. Preserve a deficiency if the ranks do not suffice. Same limits as AC. [pcc:unverified]
+
+## GT. Principal polarizability of arbitrary non-axis graphs
+
+For every rational Frobenius graph, without the isotropy constraint, compute the rational endomorphism order by gluing the two exceptional residues. Determine the isomorphism count and whether the family supports a rational principal polarization. Check whether the FZ unit image and GS signatures force the original polarized classes to exhaust the possibilities. Restrict the claim to this quotient construction, and keep any remaining norm ambiguity explicit. Same limits as AC. [pcc:unverified]
