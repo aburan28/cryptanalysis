@@ -8847,7 +8847,13 @@ fn lift_terms(
     }
 }
 fn lift_search(powers: &[LiftResidues]) -> Option<(Vec<usize>, Vec<usize>)> {
-    for n in 0..=4 {
+    lift_range(powers, 0..=4)
+}
+fn lift_range(
+    powers: &[LiftResidues],
+    range: std::ops::RangeInclusive<usize>,
+) -> Option<(Vec<usize>, Vec<usize>)> {
+    for n in range {
         let mut neg = std::collections::HashMap::new();
         lift_terms(powers, 0, &mut vec![0; n], [0; 6], &mut |sum, w| {
             let key = (*w.last().unwrap_or(&0), w.to_vec());
@@ -9018,5 +9024,21 @@ fn cm19_three_term_return() {
         let (x, y) = lift_search(&table).unwrap();
         assert_eq!(*x.iter().chain(&y).max().unwrap(), d as usize);
         assert_eq!(x.len() + y.len(), 3);
+    }
+}
+
+#[test]
+fn cm19_recovery_frontier() {
+    let powers: Vec<_> = (0..=242).map(lift_power).collect();
+    for (n, bound) in [(2, 242), (3, 100), (4, 64), (5, 42), (6, 32)] {
+        if let Some((x, y)) = lift_range(&powers[..=bound], n..=n) {
+            verify_recovery(&x, &y);
+            let degree = *x.iter().chain(&y).max().unwrap();
+            let cancellation = x.iter().any(|i| y.contains(i));
+            println!(
+                "{}",
+                serde_json::json!({"adds":2*n,"frobenius":degree,"overlap":cancellation})
+            );
+        }
     }
 }
