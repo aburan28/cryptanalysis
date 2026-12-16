@@ -899,6 +899,7 @@ fn blunt_ns(line: &str) -> String {
 pub fn replay_check(outdir: &std::path::Path) -> std::io::Result<J> {
     let replay_dir = outdir.join("replay");
     let (_summary, cells) = run_panel(&replay_dir)?;
+    run_rho(&replay_dir)?;
     let mut diffs = 0usize;
     let mut rows = 0usize;
     let primary = std::fs::read_to_string(outdir.join("rows.jsonl"))?;
@@ -913,7 +914,7 @@ pub fn replay_check(outdir: &std::path::Path) -> std::io::Result<J> {
     let rho_b = std::fs::read_to_string(replay_dir.join("rho.jsonl")).ok();
     let rho_diffs = match (&rho_a, &rho_b) {
         (Some(x), Some(y)) => x.lines().zip(y.lines()).filter(|(a, b)| blunt_ns(a) != blunt_ns(b)).count(),
-        _ => usize::MAX,
+        _ => usize::MAX / 2,
     };
     let same_len = primary.lines().count() == replay.lines().count();
     Ok(J::obj(vec![
@@ -923,7 +924,7 @@ pub fn replay_check(outdir: &std::path::Path) -> std::io::Result<J> {
         ("compared_rows", J::U(rows as u64)),
         ("rows_differing_in_verdict_or_counters", J::U(diffs as u64)),
         ("cells", J::U(cells.len() as u64)),
-        ("rho_rows_differing", J::U(rho_diffs.min(u64::MAX as usize / 2) as u64)),
+        ("rho_rows_differing", J::U(rho_diffs as u64)),
         ("identical", J::Bool(diffs == 0 && same_len && rho_a.is_some() && rho_diffs == 0)),
     ]))
 }
