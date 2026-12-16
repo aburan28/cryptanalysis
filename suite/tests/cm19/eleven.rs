@@ -5129,3 +5129,86 @@ fn cm19_numerator_admission() {
         json!({"extra_setup":extra_setup,"pairs":points.len().pow(2),"pair_costs":costs,"panel":panel,"cases":rows.len()*5})
     );
 }
+
+fn small_convolution(x: Tower, h: Tower) -> Tower {
+    let mut w = [[0; 11]; 11];
+    for (i, s) in h.0.into_iter().enumerate() {
+        assert_eq!(s, digits(s[0]));
+        for (j, u) in x.0.into_iter().enumerate() {
+            let k = (i + j) % 11;
+            w[k] = plus(w[k], scale(s[0], u));
+        }
+    }
+    Tower::normalize(w)
+}
+fn line_slot(q: TowerPoint, p: TowerPoint, table: &TowerTuple) -> Option<usize> {
+    if q == p {
+        return Some(0);
+    }
+    let Some((a, b)) = p else {
+        return table.iter().position(|&w| w == q);
+    };
+    let (x, y) = q?;
+    assert_eq!(a, Tower::base(a.0[0]));
+    assert_eq!(b, Tower::base(b.0[0]));
+    let neg = (x, y.scale(-1));
+    if (a, b) == neg {
+        return None;
+    }
+    let lhs = Tower(std::array::from_fn(|i| {
+        plus(BASE11.mul(a.0[0], y.0[i]), BASE11.mul(b.0[0], x.0[i]))
+    }));
+    let u = y.plus(b);
+    let v = x.minus(a);
+    table.iter().position(|t| {
+        t.is_some_and(|(h, r)| {
+            (h, r) != neg && small_convolution(u, h).plus(small_convolution(v, r)) == lhs
+        })
+    })
+}
+fn subfield_comparison(tests: &[SlotTest]) {
+    let _ = take_cost();
+    let (p, rows) = admission_fixtures();
+    let fixture = take_cost();
+    let table = eigen_table();
+    let setup = take_cost();
+    let mut totals = vec![[0; 4]; tests.len()];
+    for j in 0..5 {
+        for (level, q) in rows.iter().enumerate() {
+            for (&method, total) in tests.iter().zip(&mut totals) {
+                assert_eq!(slot_admit(q, j, &table, method), (level <= j).then_some(p));
+                for (x, y) in total.iter_mut().zip(take_cost()) {
+                    *x += y;
+                }
+            }
+        }
+    }
+    for (i, counts) in totals.into_iter().enumerate() {
+        let all = std::array::from_fn(|j| counts[j] + setup[j] + fixture[j]);
+        println!(
+            "{}",
+            json!({"arm":i,"setup":setup,"fixture":fixture,"counts":counts,"base":base_counts(counts,0),"all":base_counts(all,0)})
+        );
+    }
+    let mut pairs = 0;
+    for a in [None, p[0], p[1], Some((Tower::small(1), Tower::small(3)))] {
+        let mut candidates = vec![None, a, a.map(|(x, y)| (x, y.scale(-1)))];
+        candidates.extend(table);
+        for t in table {
+            let q = tower_sum(a, t);
+            candidates.extend([q, q.map(|(x, y)| (x, y.scale(-1)))]);
+        }
+        for q in candidates {
+            let expected = affine_slot(q, a, &table);
+            for method in tests {
+                assert_eq!(method(q, a, &table), expected);
+            }
+            pairs += 1;
+        }
+    }
+    println!("{}", json!({"extra_pairs":pairs}));
+}
+#[test]
+fn cm19_subfield_line() {
+    subfield_comparison(&[numerator_slot, line_slot]);
+}
