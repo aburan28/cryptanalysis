@@ -15,8 +15,8 @@
 use crate::binary_ecc::f2m::F2mElement;
 use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
 use crate::cryptanalysis::ecc2k130_l12_anchor::{initial_anchor_row, AnchorRow};
-use crate::cryptanalysis::ecc2k130_l12_marks::Mark;
-use crate::cryptanalysis::ecc2k130_l12_series::{theta_t, F2Series};
+use crate::cryptanalysis::ecc2k130_l12_marks::{branch_parameter, chi_mark, Mark};
+use crate::cryptanalysis::ecc2k130_l12_series::{chi_t, lambda_t, theta_t, F2Series};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct AnchorTarget {
@@ -279,6 +279,53 @@ mod tests {
     use crate::cryptanalysis::ecc2k130_l12_marks::choose_marks;
 
     #[test]
+    fn solves_branch_u_series_over_f256() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let marks = choose_marks(ctx, 3).unwrap();
+        let zeta = marks[0].zeta.clone();
+        let target = AnchorTarget {
+            a: ctx.add(&zeta, &ctx.one()),
+            r0: ctx.square(&zeta),
+            s: ctx.add(&ctx.square(&zeta), &ctx.one()),
+        };
+        let len = 4;
+        let anchor = solve_anchor_series(ctx, &marks[0], &target, len).unwrap();
+        let x_target = ctx.add(&ctx.square(&zeta), &ctx.one());
+        let uj = solve_branch_u_series(
+            ctx,
+            &marks[1],
+            false,
+            &zeta,
+            &anchor.u,
+            &anchor.g,
+            &anchor.t,
+            &x_target,
+            len,
+        )
+        .unwrap();
+
+        let w = branch_parameter(ctx, &marks[1], false);
+        assert_eq!(uj.coeff[0], w);
+        // Verify chi_t(U_j) + chi_t(U_o) + gamma^{-2} xi_j = 0.
+        let chi_uj = chi_t(&anchor.t, &uj);
+        let chi_uo = chi_t(&anchor.t, &anchor.u);
+        let lam = lambda_t(&anchor.t);
+        let gamma_inv = lam.mul(&anchor.g.inv_unit());
+        let gamma_inv_sq = gamma_inv.mul(&gamma_inv);
+        let chi_w = chi_mark(ctx, &w).unwrap();
+        let chi_z = chi_mark(ctx, &zeta).unwrap();
+        let xi0 = ctx.add(&chi_w, &chi_z);
+        let mut xi = F2Series::zero(ctx, len);
+        xi.coeff[0] = xi0.clone();
+        xi.coeff[1] = ctx.add(&x_target, &xi0);
+        let check = chi_uj.add(&chi_uo).add(&gamma_inv_sq.mul(&xi));
+        for order in 0..len {
+            assert!(check.coeff[order].is_zero(), "branch U_j order {order}");
+        }
+    }
+
+    #[test]
     fn solves_anchor_series_coefficientwise_over_f256() {
         let irr = IrreduciblePoly::deg_8();
         let ctx = F2Ctx {
@@ -308,4 +355,71 @@ mod tests {
             assert!(f4.coeff[order].is_zero(), "F4 order {order}");
         }
     }
+}
+
+
+/// Solve one branch's vertical coordinate series `U_j(T)` from the Section
+/// 5.2 equation
+///
+/// ```text
+///   chi_t(U_j) = chi_t(U_o) + gamma^{-2} xi_j(T),   U_j(0) = w_j,
+/// ```
+///
+/// where `gamma = g / lambda_t`, and `xi_j(T)` runs linearly from
+/// `chi(w_j) - chi(zeta)` to the target abscissa `x_j`.
+pub fn solve_branch_u_series<'a>(
+    ctx: F2Ctx<'a>,
+    mark: &Mark,
+    branch_bit: bool,
+    anchor_zeta: &F2mElement,
+    anchor_u: &F2Series<'a>,
+    g: &F2Series<'a>,
+    t: &F2Series<'a>,
+    target_x: &F2mElement,
+    len: usize,
+) -> Result<F2Series<'a>, String> {
+    if len == 0 {
+        return Err("series length must be positive".into());
+    }
+    let w = branch_parameter(ctx, mark, branch_bit);
+    let chi_w = chi_mark(ctx, &w).ok_or_else(|| "chi(w_j) undefined".to_string())?;
+
+    // xi_j(T) line: constant chi(w_j)-chi(zeta), target at T=1.
+    let raw_anchor_chi = chi_mark(ctx, anchor_zeta)
+        .ok_or_else(|| "chi(anchor zeta) undefined".to_string())?;
+    let xi0 = ctx.add(&chi_w, &raw_anchor_chi);
+    let mut xi = F2Series::zero(ctx, len);
+    xi.coeff[0] = xi0.clone();
+    if len > 1 {
+        xi.coeff[1] = ctx.add(target_x, &xi0);
+    }
+
+    let lam = lambda_t(t);
+    let inv_g = g.inv_unit();
+    let gamma_inv = lam.mul(&inv_g);
+    let gamma_inv_sq = gamma_inv.mul(&gamma_inv);
+    let anchor_chi_t = chi_t(t, anchor_u);
+    let rhs_extra = gamma_inv_sq.mul(&xi);
+
+    let mut uj = F2Series::constant(ctx, len, &w);
+    // Derivative of chi_0(U)=U/(1+U)^2 is (1+U)^{-2}; its inverse is
+    // (1+w)^2.
+    let one = ctx.one();
+    let one_plus_w = ctx.add(&one, &w);
+    let inverse_derivative = ctx.square(&one_plus_w);
+
+    for order in 1..len {
+        let chi_uj = chi_t(t, &uj);
+        let residual = chi_uj
+            .add(&anchor_chi_t)
+            .add(&rhs_extra)
+            .coeff[order]
+            .clone();
+        if residual.is_zero() {
+            continue;
+        }
+        uj.coeff[order] = ctx.mul(&residual, &inverse_derivative);
+    }
+
+    Ok(uj)
 }
