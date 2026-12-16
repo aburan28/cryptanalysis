@@ -32,7 +32,8 @@ a=1 m=17 (r=65587), a=0 m=17 (137*239, enumerated blocks), a=0 m=19
 single-weight spot checks at 131 bits.
 
 ## State
-Done: assessment merged (#2962); module written, 9 unit tests pass
+RUN DONE 2026-12-16 (commit e334483ae protocol; results in stage-a/results.jsonl, REPORT.md: outcome confirmed, 21/21, 0 P1 violations, 16/16 controls failed as required, ECC2K-130 16/16). Remaining: commit + push + PR #2964 ready + auto-merge + track CI.
+Done earlier: assessment merged (#2962); module written, 9 unit tests pass
 (`cargo test --release --lib zhang_sphere_sum`), incl. Example 3.3 fixture,
 F2m vs suite F2mElement cross-check, Lucas order vs published ECC2K-130 r,
 Koblitz-13 zero set and (3.4), end-to-end sphere solves on Koblitz-13 and
