@@ -93,6 +93,92 @@ impl Period2D {
     }
 }
 
+
+/// Complete the rank-two Section 7.2 reduction: HKZ/Gauss-reduce the
+/// imaginary Gram matrix (unimodular basis change on `tau`), then apply the
+/// Poisson first-coordinate transform until `G_00 < 1/2`.
+pub fn reduce_period_2d(p: &mut Period2D) -> Result<usize, String> {
+    let mut steps = 0usize;
+    for _ in 0..10_000 {
+        // Gauss reduce the real positive-definite Gram matrix Im(tau).
+        let g = p.g();
+        let mut a = g[0][0];
+        let mut b = g[0][1];
+        let mut c = g[1][1];
+        let mut u0 = [1i64, 0i64];
+        let mut u1 = [0i64, 1i64];
+        for _ in 0..1000 {
+            if c < a {
+                std::mem::swap(&mut a, &mut c);
+                std::mem::swap(&mut u0, &mut u1);
+                b = -b;
+            }
+            let q = (b / a).round() as i64;
+            if q == 0 {
+                break;
+            }
+            // u1 <- u1 - q u0
+            u1[0] -= q * u0[0];
+            u1[1] -= q * u0[1];
+            let bn = b - (q as f64) * a;
+            let cn = c - 2.0 * (q as f64) * b + (q as f64) * (q as f64) * a;
+            b = bn;
+            c = cn;
+        }
+        let det = (u0[0] * u1[1] - u0[1] * u1[0]) as i64;
+        if det.abs() != 1 {
+            return Err("Gauss basis transform is not unimodular".into());
+        }
+        if u0 != [1, 0] || u1 != [0, 1] {
+            // tau <- U^T tau U, c <- U^{-1} c, w <- U^T w.
+            let u = [[u0[0] as f64, u1[0] as f64], [u0[1] as f64, u1[1] as f64]];
+            let mut nt = [[C64::zero(); 2]; 2];
+            for i in 0..2 {
+                for j in 0..2 {
+                    let mut val = C64::zero();
+                    for r in 0..2 {
+                        for s in 0..2 {
+                            let coef = u[r][i] * u[s][j];
+                            val = cadd(val, C64::new(p.tau[r][s].re * coef, p.tau[r][s].im * coef));
+                        }
+                    }
+                    nt[i][j] = val;
+                }
+            }
+            let inv = [
+                [u[1][1], -u[1][0]],
+                [-u[0][1], u[0][0]],
+            ];
+            let mut nc = [C64::zero(); 2];
+            let mut nw = [C64::zero(); 2];
+            for i in 0..2 {
+                let mut cv = C64::zero();
+                let mut wv = C64::zero();
+                for r in 0..2 {
+                    let cir = if inv[i][r] >= 0.0 { inv[i][r] } else { inv[i][r] / det.abs() as f64 };
+                    // det = +/-1; inv above assumes det=+1; adjust sign.
+                    let coef_c = inv[i][r] * (if det == 1 { 1.0 } else { -1.0 }) / (det.abs() as f64);
+                    let _ = cir;
+                    cv = cadd(cv, C64::new(p.c[r].re * coef_c, p.c[r].im * coef_c));
+                    let coef_w = u[r][i];
+                    wv = cadd(wv, C64::new(p.w[r].re * coef_w, p.w[r].im * coef_w));
+                }
+                nc[i] = cv;
+                nw[i] = wv;
+            }
+            p.tau = nt;
+            p.c = nc;
+            p.w = nw;
+        }
+        if p.deberge_condition() {
+            return Ok(steps);
+        }
+        p.poisson_first()?;
+        steps += 1;
+    }
+    Err("period reduction did not converge".into())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -124,4 +210,23 @@ mod tests {
         assert!((p.phi.re - expected_phi.re).abs() < 1e-12);
         let _ = det_before;
     }
+    #[test]
+    fn period_reduction_reaches_stopping_condition() {
+        let tau = [
+            [C64::new(0.15, 3.0), C64::new(0.2, 0.4)],
+            [C64::new(0.2, 0.4), C64::new(0.4, 2.0)],
+        ];
+        let mut p = Period2D::new(
+            tau,
+            [C64::new(0.25, 0.1), C64::new(-0.15, 0.3)],
+            [C64::new(0.4, -0.2), C64::new(0.2, 0.1)],
+            C64::new(0.3, 0.0),
+        );
+        let steps = reduce_period_2d(&mut p).unwrap();
+        assert!(p.deberge_condition());
+        assert!(p.g_det() > 0.0);
+        assert!(p.g()[0][0] > 0.0 && p.g()[1][1] > 0.0);
+        let _ = steps;
+    }
+
 }
