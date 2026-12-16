@@ -625,3 +625,11 @@ On both DV panels evaluate every EO pair on explicit points and verify exact rec
 ## EQ. Separable optimum
 
 Extend the joint search to the EL separable bound 67 times 124,982,786,709. Restrict λ to scalars with nonzero differential, equivalently both factors separable. Verify both products, the minimum and the best balance at that total. Check all lower scalar products within the registered AC limits or record the untested region. [pcc:unverified]
+
+## ER. Separable check by reverse reconstruction
+
+Repeat EO with the differential filter and coordinate disk sized to the EQ winner. Recover both pairs, test products, primitivity after content removal and both differential determinants. Retain the lists and compare with the EQ balance and total. Same limits as AC. [pcc:unverified]
+
+## ES. Least norm representatives of the same finite actions
+
+For each entry of the eight EO and two ER loops minimize its order norm modulo α by exhaustive nearest lattice search with a proved radius. Check every action on H² algebraically and on both EP panels. Compare literal loops with these reduced representatives using the same EP oracle, control, arithmetic counter and setup. Count exact agreement at the intermediate points. Separate the restored finite action from its geometric polarization, and preserve any increase in cost. Same limits as AC. [pcc:unverified]
