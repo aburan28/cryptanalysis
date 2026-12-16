@@ -7893,7 +7893,7 @@ fn cyclo_evaluate(a: Cyclo) -> i64 {
 fn short_unit(n: i64, step: i64) -> Cyclo {
     let mut z = [[0, 0]; 11];
     for j in -(n / 2)..=n / 2 {
-        z[(j * step).rem_euclid(11) as usize] = [1, 0];
+        z[(j * step).rem_euclid(11) as usize][0] += 1;
     }
     z
 }
