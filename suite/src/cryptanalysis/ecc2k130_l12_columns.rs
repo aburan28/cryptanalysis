@@ -13,13 +13,16 @@
 //! 6d+2`) so its representative point is affine and its abscissa differs
 //! from all previous representative points and their negatives.
 
+use num_bigint::BigInt;
+use num_traits::Zero;
+
 use crate::binary_ecc::f2m::F2mElement;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Column {
-    pub original: (i128, i128),
+    pub original: (BigInt, BigInt),
     pub shift: i64,
-    pub shifted: (i128, i128),
+    pub shifted: (BigInt, BigInt),
     pub x: F2mElement,
 }
 
@@ -31,10 +34,10 @@ pub struct ShiftedColumns {
     pub columns: Vec<Column>,
 }
 
-fn pow_i128(base: u64, exp: u32) -> i128 {
-    let mut v: i128 = 1;
+fn pow_big(base: u64, exp: u32) -> BigInt {
+    let mut v = BigInt::from(1u8);
     for _ in 0..exp {
-        v = v.checked_mul(base as i128).expect("B-power overflows i128");
+        v *= BigInt::from(base);
     }
     v
 }
@@ -49,7 +52,7 @@ pub fn build_shifted_columns<F>(
     mut image_x: F,
 ) -> Result<ShiftedColumns, String>
 where
-    F: FnMut(i128, i128) -> Option<F2mElement>,
+    F: FnMut(&BigInt, &BigInt) -> Option<F2mElement>,
 {
     if d == 0 || b <= 1 || b % 2 == 0 {
         return Err("d must be positive and B odd > 1".into());
@@ -61,17 +64,17 @@ where
 
     for j in 0..s0 {
         let original = if (j as u64) < 2 * d - 1 {
-            (pow_i128(b, j as u32), 0i128)
+            (pow_big(b, j as u32), BigInt::zero())
         } else {
             let k = (j as u64) - (2 * d - 1);
-            (0i128, pow_i128(b, k as u32))
+            (BigInt::zero(), pow_big(b, k as u32))
         };
         let h_start = if j == 0 { 0 } else { 0 };
         let h_end = if j == 0 { 0 } else { max_shift as i64 };
         let mut chosen = None;
         for h in h_start..=h_end {
-            let shifted = (original.0 + h as i128, original.1);
-            if let Some(x) = image_x(shifted.0, shifted.1) {
+            let shifted = (original.0.clone() + BigInt::from(h), original.1.clone());
+            if let Some(x) = image_x(&shifted.0, &shifted.1) {
                 // The negative point has the same x-coordinate on binary
                 // curves (negation flips y only), so distinct x handles both.
                 if !seen_x.iter().any(|prev| prev == &x) {
@@ -114,9 +117,9 @@ mod tests {
         // x is a non-cubic encoding of (a,b) via two field elements, except
         // collisions are impossible because hash is monotone below 2^5.
         let mut ctr = 1u64;
-        let image = |a: i128, b: i128| -> Option<F2mElement> {
+        let image = |a: &BigInt, b: &BigInt| -> Option<F2mElement> {
             // Return None for O at (0,0).
-            if a == 0 && b == 0 { return None; }
+            if a.is_zero() && b.is_zero() { return None; }
             let x = F2mElement::from_biguint(&num_bigint::BigUint::from(ctr), 8);
             ctr = ctr.wrapping_add(1).min(255);
             Some(x)
@@ -126,9 +129,9 @@ mod tests {
         assert_eq!(res.columns.len(), 8);
         assert_eq!(res.columns[0].shift, 0);
         // First 2d-1 columns are e1 powers; last d are e2 powers.
-        assert_eq!(res.columns[0].original, (1, 0));
-        assert_eq!(res.columns[1].original, (5, 0));
-        assert_eq!(res.columns[5].original, (0, 1));
+        assert_eq!(res.columns[0].original, (BigInt::from(1u8), BigInt::zero()));
+        assert_eq!(res.columns[1].original, (BigInt::from(5u8), BigInt::zero()));
+        assert_eq!(res.columns[5].original, (BigInt::zero(), BigInt::from(1u8)));
         // Check all image abscissae distinct.
         for i in 0..res.columns.len() {
             for j in 0..i {
