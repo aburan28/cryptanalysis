@@ -10086,3 +10086,89 @@ pub(super) fn hb_reduced_unit() -> (i64, Order) {
     assert_eq!(gcd(Z::from(scalar), Z::from(TRACE_SIZE)), Z::from(1));
     (scalar, v)
 }
+
+pub(super) fn horizontal_digits() -> Vec<[i64; 10]> {
+    let (p, s) = roots55()
+        .into_iter()
+        .find(|(a, b)| a % 23 == Z::from(11) && b % 23 == Z::from(9))
+        .unwrap();
+    let b = -Z::from(1) - &p * 2i64;
+    assert_eq!(&b % 23, Z::from(0));
+    assert_ne!(&b % 529, Z::from(0));
+    let modulus = Z::from(23).pow(55);
+    let mut power = Z::from(1);
+    let mut m = Z::from(1);
+    let mut slots: [Z; 10] = std::array::from_fn(|i| Z::from(i64::from(i == 0)));
+    let mut rows = Vec::new();
+    for _ in 0..55 {
+        let next = &m * 23;
+        let z = trace_power(i64::try_from((&power / &m) % Z::from(23)).unwrap(), 21, 23);
+        let mut r = Z::from(1);
+        let digits = std::array::from_fn(|i| {
+            let delta = &r - &slots[i];
+            assert_eq!(&delta % &m, Z::from(0));
+            let v = (i64::try_from((delta / &m) % Z::from(23)).unwrap() * z).rem_euclid(23);
+            let d = if v > 11 { v - 23 } else { v };
+            slots[i] += &power * d;
+            assert_eq!((&slots[i] - &r) % &next, Z::from(0));
+            r = (&r * s.pow(10)) % &next;
+            d
+        });
+        let sum = slots.iter().sum::<Z>();
+        assert_eq!((&sum + &s) % &next, Z::from(0));
+        for pair in slots.windows(2) {
+            assert_eq!((&pair[0] + &sum * &pair[1]) % &next, Z::from(0));
+        }
+        rows.push(digits);
+        m = next;
+        power = (&power * &b) % &modulus;
+    }
+    rows
+}
+#[test]
+fn cm19_compatible_horizontal() {
+    let rows = horizontal_digits();
+    let beta = source_scalar([-1, -2]);
+    let (c, _) = hb_reduced_unit();
+    let action = c * beta % TRACE_SIZE;
+    assert_eq!(gcd(Z::from(beta), Z::from(CYCLIC_SIZE)), Z::from(1));
+    let mut total = 0;
+    let mut peak = 0;
+    for (i, row) in rows.iter().enumerate() {
+        assert_eq!(row[0], 0);
+        let calls = 5 + row[1..]
+            .iter()
+            .map(|k| {
+                if *k == 0 {
+                    1
+                } else {
+                    1 + k.unsigned_abs().ilog2() + k.unsigned_abs().count_ones()
+                }
+            })
+            .sum::<u32>();
+        peak = peak.max(calls);
+        total += calls;
+        println!(
+            "{}",
+            serde_json::json!({"step":i+1,"digits":row,"direct_add_bound":calls})
+        );
+    }
+    let parts = exceptional_components(&positive_geometric(REAL_WITNESS));
+    let mut u = short_unit(1, 1);
+    for _ in 0..5 {
+        for n in [3, 5] {
+            u = multiply_l(u, short_unit(n, 1));
+        }
+    }
+    assert_eq!(graph_ratio(u, &parts), [4175, 0]);
+    let mut target = 4745;
+    for _ in 0..55 {
+        let new = residue_l(target * inverse_l(1327));
+        assert_eq!(new, residue_l(target * 4175 * 4175));
+        target = new;
+    }
+    println!(
+        "{}",
+        serde_json::json!({"beta":beta,"corrected":action,"period":dual_period(action).0,"last_coordinate":trace_power(action,55,TRACE_SIZE),"call_bound":total,"peak":peak,"last_target":target})
+    );
+}
