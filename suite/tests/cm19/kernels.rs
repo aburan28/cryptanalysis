@@ -7636,3 +7636,60 @@ fn cm19_branch_cycles() {
         serde_json::json!({"binary":format!("{p:b}"),"order":33,"partitions":counts.0,"matches":counts.1})
     );
 }
+
+fn ternary_signatures(n: i64, limit: i64, left: i64, hits: &mut usize) {
+    if left == 0 {
+        *hits += 1;
+        return;
+    }
+    if left < 2 * n / 3 {
+        return;
+    }
+    let mut e = 3;
+    while e <= limit {
+        ternary_signatures(n, e, left - (n - n / e), hits);
+        e *= 3;
+    }
+}
+#[test]
+fn cm19_curve_symmetries() {
+    let mut primes = Vec::new();
+    let mut powers = Vec::new();
+    for p in 2..=756i64 {
+        if (2..=p.isqrt()).any(|d| p % d == 0) || p == 11 {
+            continue;
+        }
+        if p == 7 {
+            assert_eq!(fh_order(7), 10);
+            continue;
+        }
+        let mut possible = false;
+        for g in 0..=10 {
+            let rem = 18 - p * (2 * g - 2);
+            if rem >= 0 && rem % (p - 1) == 0 {
+                possible = true;
+            }
+        }
+        if !possible {
+            continue;
+        }
+        primes.push(p);
+        let mut n = p;
+        while n <= 756 {
+            if n % 11 == 1 {
+                powers.push(n);
+            }
+            n *= p;
+        }
+    }
+    assert_eq!(powers, [243]);
+    let mut hits = 0;
+    for g in 0..=10 {
+        ternary_signatures(243, 243, 18 - 243 * (2 * g - 2), &mut hits);
+    }
+    assert_eq!(hits, 0);
+    println!(
+        "{}",
+        serde_json::json!({"tame_primes":primes,"sylow":powers,"signatures":hits,"wild_max":9*7/5})
+    );
+}
