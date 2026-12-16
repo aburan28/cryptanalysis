@@ -893,3 +893,11 @@ Construct the prime (π=11,σ=9) on the augmentation variety over the quadratic 
 ## HD. One horizontal step in representatives
 
 For the first degree-23 step in HB, compute the corrected horizontal map on rational source representatives. Add all 23 possible kernel translates and recover the unique rational representative by a low-degree Frobenius expression, verifying the output against an independent elliptic control. Include representative admission and negative controls. Compare literal and reduced evaluation of the unit, charging setup. State what remains implicit in the exceptional target coordinates. Same limits as AC. [pcc:unverified]
+
+## HE. Explicit geometric quotient by the horizontal kernel
+
+Use the first ten slots of a trace-zero tuple as geometric coordinates. Put b=−1−2π. Form a map with first coordinate b times the first slot, and remaining coordinates xᵢ−cᵢx₀ with cᵢ congruent to 18ⁱ modulo (b). Prove that it represents the degree-23 quotient and specify the transported Frobenius. Check invariance on all kernel translates, distinguish rational outputs by a single coordinate and recover without picking a geometric preimage. Record the difference between this full-order source quotient and the exceptional graph quotient. Same limits as AC. [pcc:unverified]
+
+## HF. Compatible coordinates along the horizontal chain
+
+Lift the shift eigenvalue at the chosen prime through 55 levels. Use compatible expansions of its inverse powers in the elliptic order modulo bʲ to implement each horizontal step by a triangular matrix. Verify the transported integral shifts and induced Frobenius, the exact kernel at each step, and the resulting action on a rational coordinate. Include degree and cost bounds. Check that the correction unit still transports the graph directions. Same limits as AC. [pcc:unverified]
