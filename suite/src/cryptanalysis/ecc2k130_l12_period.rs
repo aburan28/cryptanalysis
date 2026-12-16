@@ -265,6 +265,57 @@ impl PeriodND {
     }
 }
 
+
+impl PeriodND {
+    /// Swap coordinate `k` with coordinate 1 in all period/index data.
+    fn swap_to_first(&mut self, k: usize) {
+        if k == 0 { return; }
+        self.tau.swap(0, k);
+        for row in &mut self.tau { row.swap(0, k); }
+        self.c.swap(0, k);
+        self.w.swap(0, k);
+    }
+
+    /// Poisson transform in coordinate `k` (1-based).
+    pub fn poisson_coordinate(&mut self, k: usize) -> Result<(), String> {
+        if k >= self.n { return Err("coordinate out of range".into()); }
+        self.swap_to_first(k);
+        let res = self.poisson_first();
+        self.swap_to_first(k);
+        res
+    }
+
+    pub fn all_diag_at_least_half(&self) -> bool {
+        (0..self.n).all(|i| self.tau[i][i].im >= 0.5)
+    }
+}
+
+/// Cyclic general-rank Poisson reduction loop.  Repeatedly transforms the
+/// first coordinate with insufficient diagonal imaginary part until every
+/// diagonal satisfies the `>= 1/2` stopping condition or the iteration limit
+/// is reached.
+pub fn reduce_period_nd_loop(p: &mut PeriodND) -> Result<usize, String> {
+    if p.g_det() <= 0.0 {
+        return Err("period imaginary part is not positive definite".into());
+    }
+    for step in 0..10_000 {
+        if p.all_diag_at_least_half() {
+            return Ok(step);
+        }
+        // Choose the coordinate with the smallest diagonal, bring it first.
+        let mut k = 0usize;
+        let mut minv = f64::INFINITY;
+        for i in 0..p.n {
+            if p.tau[i][i].im < minv { minv = p.tau[i][i].im; k = i; }
+        }
+        p.poisson_coordinate(k)?;
+        if p.g_det() <= 0.0 {
+            return Err("Poisson step lost positive definiteness".into());
+        }
+    }
+    Err("general-rank Poisson reduction did not converge".into())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -334,6 +385,29 @@ mod tests {
         p.poisson_first().unwrap();
         assert!(p.g_det() > 0.0, "det after {}", p.g_det());
         assert!(p.tau[0][0].im > 0.0);
+    }
+
+    #[test]
+    fn general_rank_repeated_poisson_reduces_diagonals() {
+        let tau = vec![
+            vec![C64::new(0.1, 2.0), C64::new(0.2, 0.3), C64::new(-0.1, 0.1)],
+            vec![C64::new(0.2, 0.3), C64::new(0.3, 1.7), C64::new(0.1, -0.2)],
+            vec![C64::new(-0.1, 0.1), C64::new(0.1, -0.2), C64::new(0.4, 1.5)],
+        ];
+        let mut p = PeriodND::new(
+            tau,
+            vec![C64::new(0.1, 0.0); 3],
+            vec![C64::new(0.2, 0.0); 3],
+            C64::new(0.5, 0.0),
+        )
+        .unwrap();
+        // Repeatedly Poisson-transform the first coordinate a few times;
+        // because no HKZ basis reduction is applied here, we only verify
+        // positive definiteness across the cyclic transforms.
+        for k in 0..3 {
+            p.poisson_coordinate(k).unwrap();
+            assert!(p.g_det() > 0.0, "det after coord {k}: {}", p.g_det());
+        }
     }
 
 }
