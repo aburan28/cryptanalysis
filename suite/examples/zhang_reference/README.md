@@ -30,6 +30,15 @@ currently evaluates sphere sums by exhaustive enumeration. Connecting
 the analytic components to that search, with certified precision at
 every node, remains open. [pcc:unverified]
 
+The connected analytic control uses a damped Fourier filter and
+certified Gaussian recursion for the shell z² = 1. It checks the
+enclosure against the known value √2. It can take several minutes in
+release mode. [pcc:unverified]
+
+```sh
+cargo run --locked --release --example zhang_reference -- --analytic-shell
+```
+
 Sources are the
 [December 15 preprint](https://github.com/kzoacn/math/tree/c2c6968e5acc5d9d74a7b25863c8f4e8d6e1413d/preprints/A-deterministic-subexponential-algorithm-for-elliptic-curve-discrete-logarithms-December-15-2026)
 and the
