@@ -1113,4 +1113,37 @@ theorem planeLift (x y a b c d:R) (h:a*d-b*c=1) :
 #print axioms orbitPeriods
 #print axioms planeLift
 
+
+theorem mixedCyclotomicInverse (a b c s:R) (h:a*b=s) (k:s*c=1) : a*(b*c)=1 := by grind
+
+theorem correctionCount : (31:Nat)^4=923521 ∧ (31:Nat)^5=28629151 := by decide
+
+theorem returnDegree :
+    (11:Nat)^5*19183^4=21808687676139631262171 ∧
+    (144232842*24748583:Nat)%179754223=1 := by decide
+
+theorem matchedSavings :
+    (33923066:Nat)-25884105=8038961 ∧ (33939809:Nat)-25900848=8038961 := by decide
+
+theorem liftDifference (p q hq hp hd:R) (h:hq-hp=hd) (i:hp=p) (j:hd=0) :
+    hq=p ∧ q-hq=q-p := by grind
+
+theorem fiveTerms :
+    (1+7^10+7^11:Nat)%11=(7^16+7^22:Nat)%11 ∧
+    (1+5554^10+5554^11:Nat)%19183=(5554^16+5554^22:Nat)%19183 := by decide
+
+theorem momentIdentity (a b x y:R) :
+    (a*a*x+b*b*y)*(x+y)-(a*x+b*y)^2=x*y*(a-b)^2 := by grind
+
+theorem scalarExtent : (11:Nat)*351=3861 ∧ 11*22=242 ∧ 11*3197=35167 := by decide
+
+#print axioms mixedCyclotomicInverse
+#print axioms correctionCount
+#print axioms returnDegree
+#print axioms matchedSavings
+#print axioms liftDifference
+#print axioms fiveTerms
+#print axioms momentIdentity
+#print axioms scalarExtent
+
 end CM19

@@ -797,3 +797,11 @@ For Fᵃ+Fᵇ−Fᶜ show that the repeated root condition modulo eleven forces 
 ## GH. Recoveries of intermediate extent
 
 Bound the smallest ordinary Frobenius degree at each odd weight from five through thirteen. Search degrees through 242, 100, 64, 42 and 32 respectively. Reuse exact GF residue matching with repeats. Independently check every positive by polynomial division and kernel matrices. Include the cost of sequential Frobenius and direct signed accumulation, with no field implementation claim. Same limits as AC. [pcc:unverified]
+
+## GI. Nonrational primary lifts in affine coordinates
+
+Build the degree-110 compositum as the degree-eleven field of FQ extended by an eleventh root of unity of degree ten. Verify a nonzero point in the elliptic 7-eigenline on eleven-torsion via the quadratic twist over the degree-five subfield. Construct a trace-zero rational tuple and add primary tuples of exact levels one through four using cyclic finite differences. Check trace, exact level and minimal Frobenius extension on the mixed tuples, including a rational control. Use the fixed curve over seven. Same limits as AC. [pcc:unverified]
+
+## GJ. Recover mixed tuples with operation counts
+
+Run GE and GG on the GI tuples by sequential Frobenius and affine addition. Compare a primary-only retraction and include a malformed representative designed to expose insufficient validation. Charge setup separately. Test field-level computation against known rational lifts. Do not extrapolate to a geometric representative carrying a nonzero exceptional component. Same limits as AC. [pcc:unverified]
