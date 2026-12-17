@@ -162,6 +162,7 @@ pub mod eds_mov;
 pub mod eds_net;
 pub mod eds_residue;
 pub mod zhang_constant;
+pub mod zhang_scale_groups;
 pub mod zhang_sphere_sum;
 pub mod zhang_weight_tables;
 pub mod eds_tate;
