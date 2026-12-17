@@ -293,8 +293,13 @@ credentials this environment carries are rejected by the bucket -
 `InvalidAccessKeyId: The AWS Access Key Id you provided does not exist in our
 records`, and `head-object` answers 403. **Blocker, not a choice**: the two
 files' SHA-256 sums are recorded in [`build.log`](build.log) instead, and
-`./build.sh` regenerates both byte-for-byte from the pinned seeds. Run time:
-1m47s single-threaded.
+`./build.sh` regenerates both from the pinned seeds. Run time: 1m47s
+single-threaded.
+
+`./build.sh` was re-run end to end after the records were written:
+`tables.raw`, `results.jsonl`, `gammas.tsv` and the figure PNG come back
+**byte-identical**; the SVG does not, because matplotlib stamps a generation
+date and random element ids into it, and its drawing is unchanged.
 
 ## 11. Sources checked
 

@@ -16,7 +16,7 @@ cd "$here"
   awk '
     /^# P2 - gamma/        { fam = "s=d"; next }
     /^# ZS-2b - gamma/     { fam = "s=2"; next }
-    /^#/                   { if ($0 !~ /gamma/) fam = "" ; next }
+    /^#/                   { fam = "" ; next }
     fam != "" && $2 == "2^-20" && ($3 == "telescope" || $3 == "equal-mass") {
       printf "%s\t%s\t%s\t%s\t%s\n", fam, $1, ($3 == "equal-mass" ? "control" : "telescope"), $5, $6
     }
