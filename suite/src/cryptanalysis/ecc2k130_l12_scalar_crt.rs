@@ -304,6 +304,106 @@ pub fn lifted_coefficient_mod_ell(
     Ok(if sum == 0 { 0 } else { ell - sum })
 }
 
+/// Coefficient extraction with a caller-supplied node evaluator.
+/// `node(digits, shifted_rows, ell, x, shift)` must return
+/// `primeNode_shifted(digits) mod ell`, where `shift` is the nonnegative
+/// exponent shift applied to all forms.
+pub fn lifted_coefficient_mod_ell_with_node<F>(
+    m: usize,
+    bases: &[F2mElement],
+    shifted_rows: &[Vec<i64>],
+    ell: u64,
+    coeff_index: usize,
+    degree_bound: usize,
+    shift: i64,
+    node: &mut F,
+) -> Result<u64, String>
+where
+    F: FnMut(&[u64], &[Vec<i64>], u64, u64, i64) -> Result<u64, String>,
+{
+    if ell < 3 || ell % 2 == 0 {
+        return Err("ell must be an odd prime".into());
+    }
+    if degree_bound >= (ell - 1) as usize {
+        return Err("degree bound must be < ell - 1".into());
+    }
+    if coeff_index > degree_bound { return Ok(0); }
+    let exp = (ell - 1) as usize - coeff_index;
+    let mut sum = 0u64;
+    for j in 0..(ell - 1) {
+        let x = j + 1;
+        let digits: Vec<u64> = bases.iter().map(|b| digit_eval_mod(b, m, x, ell)).collect();
+        let node_val = node(&digits, shifted_rows, ell, x, shift)?;
+        let xp = mod_pow_u64(x % ell, exp as u64, ell);
+        sum = (sum + ((xp as u128 * node_val as u128) % ell as u128) as u64) % ell;
+    }
+    Ok(if sum == 0 { 0 } else { ell - sum })
+}
+
+/// Signed box-sum CRT reconstruction with a pluggable prime-node evaluator.
+pub fn box_power_sum_f2m_crt_signed_with_node<F>(
+    ctx: F2Ctx<'_>,
+    bases: &[F2mElement],
+    forms: &[RationalQuadratic],
+    axes: &[PackedAxis],
+    primes: &[u64],
+    mut node: F,
+) -> Result<F2mElement, String>
+where
+    F: FnMut(&[u64], &[Vec<i64>], u64, u64, i64) -> Result<u64, String>,
+{
+    if primes.is_empty() { return Err("no auxiliary primes supplied".into()); }
+    for b in bases {
+        if b.is_zero() { return Err("signed power sum requires nonzero bases".into()); }
+    }
+    let raw_rows = eval_signed_form_rows(forms, axes)?;
+    let mut min_e = 0i64;
+    for row in &raw_rows { for &e in row { min_e = min_e.min(e); } }
+    let shift = if min_e < 0 { -min_e } else { 0 };
+    let shifted_forms: Vec<RationalQuadratic> = forms.iter().map(|f| add_constant_form(f, shift)).collect();
+    let shifted_rows = eval_signed_form_rows(&shifted_forms, axes)?;
+    let h_bound: usize = shifted_rows
+        .iter()
+        .map(|r| r.iter().map(|&e| e.max(0) as usize).sum::<usize>())
+        .max()
+        .unwrap_or(0);
+    let degree_bound = h_bound * ctx.m as usize;
+    for &ell in primes {
+        if ell < 3 || ell % 2 == 0 {
+            return Err("auxiliary modulus must be odd".into());
+        }
+        if degree_bound >= (ell - 1) as usize {
+            return Err(format!("degree bound {degree_bound} is not below ell-1 for ell={ell}"));
+        }
+    }
+    let mut coeff_bits = Vec::with_capacity(degree_bound + 1);
+    for i in 0..=degree_bound {
+        let mut residues = Vec::with_capacity(primes.len());
+        for &ell in primes {
+            residues.push(lifted_coefficient_mod_ell_with_node(
+                ctx.m as usize, bases, &shifted_rows, ell, i, degree_bound, shift, &mut node,
+            )?);
+        }
+        let value = crt_centered(primes, &residues)?;
+        let bit = if value % BigInt::from(2u8) == BigInt::zero() { 0 } else { 1 };
+        coeff_bits.push(bit);
+    }
+    let alpha = F2mElement::from_bit_positions(&[1], ctx.m);
+    let mut acc = ctx.zero();
+    for &bit in coeff_bits.iter().rev() {
+        acc = ctx.mul(&acc, &alpha);
+        if bit == 1 { acc = ctx.add(&acc, &ctx.one()); }
+    }
+    if shift > 0 {
+        for b in bases {
+            let inv = ctx.inv(b);
+            let inv_j = ctx.pow(&inv, &BigUint::from(shift as u64));
+            acc = ctx.mul(&acc, &inv_j);
+        }
+    }
+    Ok(acc)
+}
+
 /// Full Section 6 auxiliary-prime CRT reconstruction of the lifted box sum,
 /// returned as an `F_{2^m}` element via the binary power encoding.
 pub fn box_power_sum_f2m_crt(

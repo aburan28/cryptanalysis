@@ -12,6 +12,9 @@ use crate::cryptanalysis::ecc2k130_l12_evaluator::{evaluate_damped_phase, Evalua
 use crate::cryptanalysis::ecc2k130_l12_scalar::crt_centered;
 use crate::cryptanalysis::ecc2k130_l12_phase::QuadraticPhase;
 use crate::cryptanalysis::ecc2k130_l12_section7_bridge::{evaluate_phase_box_section7, Section7BoxConfig};
+use crate::binary_ecc::f2m::F2mElement;
+use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
+use crate::cryptanalysis::ecc2k130_l12_scalar_crt::{box_power_sum_f2m_crt_signed_with_node, box_power_sum_mod_ell_from_exponents, packed_unit_forms};
 
 fn discrete_log_table(ell: u64, gen: u64) -> Vec<u64> {
     let mut out = vec![0u64; ell as usize];
@@ -233,6 +236,75 @@ pub fn scalar_box_sum_crt(
     crt_centered(&primes, &residues)
 }
 
+/// Compute a packed-term auxiliary-prime CRT field element where each
+/// `ScalarSelector` prime node is obtained through Section 6.4 scalar-box
+/// Fourier reconstruction with the supplied phase-sum evaluator.
+pub fn packed_box_power_sum_f2m_crt_fourier<F>(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    primes: &[u64],
+    generators: &[u64],
+    max_volume: u128,
+    mut phase_eval: F,
+) -> Result<F2mElement, String>
+where
+    F: FnMut(&QuadraticPhase) -> Result<(f64, f64), String>,
+{
+    if primes.len() != generators.len() {
+        return Err("prime/generator count mismatch".into());
+    }
+    let forms_owned: Vec<_> = packed_unit_forms(term).into_iter().cloned().collect();
+    box_power_sum_f2m_crt_signed_with_node(
+        ctx,
+        bases_in_field,
+        &forms_owned,
+        &term.axes,
+        primes,
+        |digits, shifted_rows, ell, _x, shift| {
+            // If a digit base is zero, Fourier multiplicative inversion is
+            // unavailable; evaluate the already-shifted node directly.
+            if digits.iter().any(|&d| d % ell == 0) {
+                return box_power_sum_mod_ell_from_exponents(digits, shifted_rows, ell);
+            }
+            let idx = primes.iter().position(|&p| p == ell)
+                .ok_or_else(|| "prime not in generator table".to_string())?;
+            let generator = generators[idx];
+            let orig = scalar_box_sum_mod_ell_with(term, ell, generator, digits, max_volume, |p| {
+                phase_eval(p)
+            })?;
+            let mut val = orig;
+            if shift > 0 {
+                for &d in digits {
+                    val = ((val as u128 * mod_pow(d % ell, shift as i64, ell) as u128)
+                        % ell as u128) as u64;
+                }
+            }
+            let _ = shifted_rows;
+            Ok(val)
+        },
+    )
+}
+
+/// Section 7-wired packed-term auxiliary-prime CRT reconstruction.
+pub fn packed_box_power_sum_f2m_crt_section7(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    primes: &[u64],
+    generators: &[u64],
+    max_volume: u128,
+    cfg: &Section7BoxConfig,
+) -> Result<F2mElement, String> {
+    packed_box_power_sum_f2m_crt_fourier(
+        ctx, term, bases_in_field, primes, generators, max_volume,
+        |phase| {
+            let (v, _) = evaluate_phase_box_section7(phase, cfg)?;
+            Ok((v.re, v.im))
+        },
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -322,6 +394,60 @@ mod tests {
         let expected = direct_box_sum_mod_ell(&packed, &bases, ell).unwrap();
         assert_eq!(got, expected);
         let _ = std::marker::PhantomData::<fn(&Section7BoxConfig)>;
+    }
+
+    #[test]
+    fn fourier_prime_nodes_feed_aux_prime_crt_f2m_lift() {
+        use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
+        use crate::cryptanalysis::ecc2k130_l12_pack::{PackedAxis, PackedTerm};
+        use crate::cryptanalysis::ecc2k130_l12_scalar_crt::box_power_sum_f2m_direct_signed;
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use num_rational::BigRational;
+        use num_traits::One;
+
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        // One digit variable z in {0,1}; nontrivial linear exponent form z.
+        let mut f = RationalQuadratic::constant(1, BigRational::zero());
+        f.linear[0] = BigRational::one();
+        let zero_form = RationalQuadratic::zero(1);
+        let term = PackedTerm {
+            axes: vec![PackedAxis { low: 0, len: 2 }],
+            t_exp: f,
+            g_exp: zero_form.clone(),
+            u_exp: vec![],
+            theta_exp: vec![],
+            theta_pair_exp: vec![],
+            lambda_exp: zero_form,
+        };
+        let forms: Vec<RationalQuadratic> = super::packed_unit_forms(&term).into_iter().cloned().collect();
+        let bases = vec![
+            F2mElement::from_bit_positions(&[1, 2], 8),
+            F2mElement::from_bit_positions(&[0, 3], 8),
+            F2mElement::from_bit_positions(&[2, 5], 8),
+        ];
+        let primes = vec![11u64, 13, 17, 19, 23, 29];
+        let mut generators = Vec::new();
+        for &ell in &primes {
+            let mut g = 2u64;
+            loop {
+                let mut cur = 1u64;
+                let mut order = 0u64;
+                loop {
+                    cur = ((cur as u128 * g as u128) % ell as u128) as u64;
+                    order += 1;
+                    if cur == 1 { break; }
+                }
+                if order == ell - 1 { generators.push(g); break; }
+                g += 1;
+            }
+        }
+        let direct = box_power_sum_f2m_direct_signed(ctx, &bases, &forms, &term.axes).unwrap();
+        let recovered = packed_box_power_sum_f2m_crt_fourier(
+            ctx, &term, &bases, &primes, &generators, 100,
+            |phase| Ok(phase.naive_sum()),
+        ).unwrap();
+        assert_eq!(recovered, direct);
     }
 
 }
