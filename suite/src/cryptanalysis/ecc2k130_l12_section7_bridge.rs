@@ -1226,6 +1226,18 @@ pub fn evaluate_phase_plans_moment(
     plans: &[Vec<TagMode>],
     cfg: &Section7BoxConfig,
 ) -> Result<(C64, usize), String> {
+    evaluate_phase_plans_moment_with_limit(phase, plans, cfg, None)
+}
+
+/// Same as `evaluate_phase_plans_moment`, with an optional override of the
+/// `upperSq` rectangle cutoff for scaled validation tests. `None` uses the
+/// production `1024 P` cutoff.
+pub fn evaluate_phase_plans_moment_with_limit(
+    phase: &QuadraticPhase,
+    plans: &[Vec<TagMode>],
+    cfg: &Section7BoxConfig,
+    upper_sq_limit_override: Option<u128>,
+) -> Result<(C64, usize), String> {
     let data = quadratic_phase_to_theta_data(phase)?;
     let a_box: Vec<i64> = phase.box_axes.iter()
         .map(|ax| ax.low.checked_sub(1).ok_or("box start overflow".to_string()))
@@ -1240,7 +1252,10 @@ pub fn evaluate_phase_plans_moment(
     for plan in plans {
         if plan.len() != phase.dim { return Err("plan dimension mismatch".into()); }
         let tr = transport_for_plan(&data.a_int, data.modulus, &b, plan)?;
-        let rects = rectangles(cfg.precision, plan)?;
+        let rects = match upper_sq_limit_override {
+            Some(lim) => rectangles_with_limit(cfg.precision, plan, lim)?,
+            None => rectangles(cfg.precision, plan)?,
+        };
         for v in &rects {
             let (val, _) = evaluate_cell_moment_with_transport(
                 &tr, &a_box, &b, &data.l, &data.d, plan, v,
@@ -1571,6 +1586,35 @@ mod tests {
         ).unwrap();
         assert_eq!(sites, 2);
         assert!((sum.re - single.re).abs() < 1e-12 && (sum.im - single.im).abs() < 1e-12);
+    }
+
+    #[test]
+    fn all_smoothing_plans_scaled_nonzero_order_validation() {
+        // Full 1-D smoothing plan family (coarse + 8 fine tags) at P=1 with
+        // rectangle cutoff reduced to keep the test small, but taylor_order=1
+        // and a nontrivial phase so Moment and outer factors are exercised.
+        let phase = QuadraticPhase::new(
+            1,
+            17,
+            vec![vec![1i64]],
+            vec![1i64],
+            1,
+            vec![crate::cryptanalysis::ecc2k130_l12_phase::BoxAxis { low: 0, len: 1 }],
+        ).unwrap();
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(qrat(314159, 100000)),
+            retention_bound_override: Some(qrat(1, 1)),
+        };
+        let plans = smoothing_plans(1, &[1]).unwrap();
+        assert_eq!(plans.len(), 9);
+        let (val, cells) = evaluate_phase_plans_moment_with_limit(
+            &phase, &plans, &cfg, Some(2),
+        ).unwrap();
+        assert_eq!(cells, 9, "one retained rectangle per smoothing plan");
+        assert!(val.re.is_finite() && val.im.is_finite(), "val {:?}", val);
+        assert!(val.re.abs() + val.im.abs() > 0.0, "expected nonzero cell sum");
     }
 
 }
