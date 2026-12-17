@@ -1,3 +1,8 @@
+'Ambiguity.tenBranch' does not depend on any axioms
+'Ambiguity.liftPeriods' depends on axioms: [propext]
+'Ambiguity.genusThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ambiguity.trigonalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ambiguity.cubeComponent' depends on axioms: [propext]
 'Ambiguity.hessian' does not depend on any axioms
 'Ambiguity.multiplier' does not depend on any axioms
 'Ambiguity.exactDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]

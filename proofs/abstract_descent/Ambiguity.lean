@@ -110,6 +110,41 @@ theorem incomparable :
   rintro ⟨n,h,u,v⟩
   exact noLeast ⟨n, Or.symm ((exactDegrees n).mp h),u,v⟩
 
+-- Degree-ten branch form with coefficients 1, -4, 3 over F31.
+theorem tenBranch :
+    (90*20*27) % 31 = 23 ∧
+    (90*90*3 + 20*20*16 - 25*25*16) % 31 = 23 ∧
+    (12*8^2 - 23^2) % 31 = 22 ∧
+    3^6 % 31 = 16 ∧ 16^5 % 31 = 1 ∧ 16 ≠ (1 : Nat) ∧
+    3^10 % 31 = 25 ∧ 25^3 % 31 = 1 ∧ 25 ≠ (1 : Nat) := by decide +kernel
+
+-- The true branch models the cubic condition and false the quintic one.
+theorem liftPeriods (n : Nat) (flip : Bool) :
+    ((5 ∣ (if flip then 0 else n)) ∧ (3 ∣ (if flip then n else 0))) ↔
+      (if flip then 3 ∣ n else 5 ∣ n) := by
+  cases flip <;> simp
+
+-- The cyclic order-five genus-three obstruction: different exponents
+-- sum to four times d. A lone tame branch is separately excluded.
+theorem genusThree (h d : Nat) (rh : 14 = 10*h + 4*d) :
+    h = 1 ∧ d = 1 := by omega
+
+theorem trigonalBound (g r : Nat) (rh : g + 2 = r) (small : g < 8)
+    (orbits fixedPts : Nat) (branch : r = 5*orbits + fixedPts)
+    (two : fixedPts ≤ 2) (positive : 3 ≤ r) :
+    orbits = 1 ∧ g ≤ 5 := by omega
+
+-- On a constant C3 component, trivial fifth power forces triviality.
+theorem cubeComponent (s : Fin 3) :
+    (5 : Fin 3) * s = 0 → s = 0 := by
+  revert s
+  decide
+
+#print axioms tenBranch
+#print axioms liftPeriods
+#print axioms genusThree
+#print axioms trigonalBound
+#print axioms cubeComponent
 #print axioms hessian
 #print axioms multiplier
 #print axioms exactDegrees

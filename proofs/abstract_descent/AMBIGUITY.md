@@ -3,7 +3,7 @@
 [pcc:unverified] [Draft #3010](https://github.com/isogeny-labs/cryptanalysis/pull/3010)
 continues [the sign and fields audit](FIELDS.md). Section 2 treats trace
 ambiguity over F₃. Section 6 realizes the two orbit lengths of section 4
-on a pair of smooth curves over F₁₅₁.
+on a pair of smooth curves over F₁₅₁. Section 7 lowers the genus to eight.
 
 ## 1. When a trace identifies the central sign
 
@@ -258,11 +258,167 @@ criterion to polarized Jacobians because the curve isomorphism
 underlying a rational polarized identification is unique up to
 the separately determined sign and therefore Galois fixed.
 
+## 7. Lowering the genus from 28 to 8
+
+[pcc:unverified] For the exact degree pattern of §6 the general
+nonhyperelliptic minimum lies between **4 and 8** by the arguments below.
+It is **8** in the following family. Work in characteristic greater than
+five with geometrically cyclic trigonal curves of genus at least three
+having a unique geometric degree-three pencil, whose reduced automorphism
+group on the pencil preserves some unordered pair of distinct geometric
+points. Neither rationality of that pair nor a specified group order is
+required. This family includes cyclic and dihedral reduced actions of
+arbitrary tame rotation order. We impose no minimum number of branch orbits.
+
+### Evidence and comparison
+
+[Goldstein, Guralnick, Howe and Zieve](https://arxiv.org/abs/0801.4614)
+ask for two minimal isomorphism extensions (Question 1.2). We require the
+whole set of degrees. Their Theorem 1.3 gives existence, and Construction
+4.1 with r = 3, s = 5 in characteristic prime to 30 gives hyperelliptic
+genus 14. Their proof excluding other degrees uses the two shapes of
+base map. Construction 4.3 uses characteristic two. Neither construction
+gives a nonhyperelliptic minimum here. Theorems 1.5, 1.7 and 1.10 exclude
+genera zero through two even without our nonhyperelliptic restriction.
+Theorem 8.1 forces 15 to divide the geometric automorphism order for
+genus above one, with order 15 itself excluded.
+
+[Elkies, Howe and Ritzenthaler](https://arxiv.org/abs/1006.0822)
+use their Lemma 2.1 on twists when all automorphisms are rational.
+That simplification would be unsafe for an arbitrary base field here.
+Their genus bound concerns prescribed Frobenius eigenvalues. The
+present problem does not prescribe such a set. Citation retrieval
+was partial (OpenAlex rate limit and Semantic Scholar throttling).
+These are bounds derived here, with no priority or exhaustive literature claim.
+
+**Audit of §6.** [pcc:unverified] The two Hessian coefficients there reduce to 141 and
+56 and the discriminant to 18. The poles of order 15 are unramified
+and the 30 simple zeros give genus 28. The two transformations give
+45 lifts each, with periods 5 and 3. The pencil argument and the
+order-15 multiplier check are consistent. To improve the bound, move
+the factor of three from the base rotations to the deck transformations.
+An inversion must then exchange the two branch colors, so retaining
+the same color on both orbits would lose the required inversion action
+on the deck group.
+
+### A pair over F₃₁
+
+For c,d nonzero define X(c,d) by the smooth projective model of
+
+    y³ = d R(c x⁵),     R(t) = (t−1)/(t−3).
+
+Take X(1,1) and X(3,1). The five simple zeros and five simple poles
+give a geometrically integral separable cover with ten totally ramified
+points and no other ramification. The normalization is smooth over
+this perfect field. Riemann–Hurwitz gives 2g−2 = −6+20 = 14.
+As in §6, genus above four guarantees uniqueness of the trigonal
+pencil and excludes hyperellipticity.
+
+After geometric scaling, the reduced branch form is
+X¹⁰ − 4X⁵Z⁵ + 3Z¹⁰. Its Hessian determinant modulo 31 is
+
+    X³Z³ (23 X¹⁰ + 23 X⁵Z⁵ + 7 Z¹⁰).
+
+Indeed the outside coefficients are −4·90·20 and three times that,
+and the middle one is 3·90² + 16(20²−25²). The quadratic discriminant
+is 9 modulo 31. The unique multiple roots are the axes. By covariance
+every possible base map has the form λx or λ/x. For t = x⁵, the
+target argument must preserve {1,3}. A scaling of t can only be the
+identity (the sum is nonzero), and a reciprocal map must be 3/t
+(a map fixing both individually would require 1 = 9).
+
+| Base map | Condition | Lift | Degree condition |
+| --- | --- | --- | --- |
+| x′ = λx | λ⁵ = 1/3 | y′ = μy, μ³ = 1 | 5 divides n |
+| x′ = λ/x | λ⁵ = 1 | y′ = μ/y, μ³ = 1/3 | 3 divides n |
+
+Indeed R(3/t) = 1/(3R(t)). Each listed substitution has an inverse
+on function fields and extends to smooth projective models. Any other
+lift over the same base transformation differs by a constant cube
+root of unity. Thus there are 15 geometric identifications in each
+row and no others. In particular the full geometric automorphism group
+has order 30 by composition with any one identification. Its reduced
+group preserves the two axes. Frobenius multiplies a fifth root of 1/3
+by 3⁻⁶ and a cube root by 3⁻¹⁰. Since 3⁶ = 16 and 3¹⁰ = 25 modulo 31,
+these factors have orders five and three. Both root-of-unity groups
+are rational. Uniqueness of the base map and the distinct lift constants
+make these the exact periods. Taking the union gives the required
+criterion for all n. Strong Torelli transfers it to polarized Jacobians.
+The initial trial X(3,3) fails because the factor 3 cancels the inversion
+constant, giving the rational map (1/x,1/y).
+
+### Why this family cannot do better
+
+Suppose a smaller example exists in the stated family. Over the
+algebraic closure the deck group N has order three. The unique pencil
+makes N normal and the reduced group H acts faithfully on its base.
+Section 8 of the cited paper forces 5 to divide |H|. Choose coordinates
+on the preserved pair. The scalings form a cyclic group of order m,
+of index one or two, so 5 divides m. Every branch point off the axes
+has scaling orbit size m. Tame cyclic cubic ramification gives
+r = g+2 branch points. Thus 5 ≤ r ≤ 9, m = 5, and there is exactly
+one off-axis orbit of five points. The remaining zero, one or two
+points lie on the axes. A cyclic H would give total order 15, excluded
+by Theorem 8.1. Hence H is dihedral of order ten.
+
+Each reflection permutes the single odd orbit, fixing a branch point.
+Any lift fixes the unique point above it. The full group has order
+30 prime to the characteristic, so its point stabilizer is cyclic
+(the tangent action is faithful since the first nonlinear coefficient
+of a nonidentity tangent-trivial series would add under iteration).
+Thus the lift centralizes N. Reflections generate H, so N is central.
+
+In fact G is the direct product N × H. Choose a lift of the rotation
+of order five and of a reflection of order two, taking suitable powers
+of initial lifts to kill their central parts. More explicitly, raise
+them to powers six and three respectively. Conjugation by the latter
+inverts the former, since there is a unique order-five lift of the
+inverse rotation in its central coset. The resulting complement of
+order ten is unique because every homomorphism H → N is trivial.
+Both factors are characteristic (N is the unique Sylow 3-subgroup).
+
+Apply the cocycle comparison of Theorem 6.1 to each factor separately,
+allowing arbitrary Frobenius action. If the curves differ over k,
+some factor has distinct classes over k which coincide over both
+prime degrees. The theorem would force 15 to divide that factor's
+order, impossible for 3 or 10. This completes the family lower bound.
+
+### General lower bound including wild characteristic
+
+Genus three would require a geometric automorphism of order five
+by Theorem 8.1 and Cauchy's theorem. Quotient by that subgroup and
+write h for the quotient genus. By Riemann–Hurwitz,
+
+    14 = 10h + 4d.
+
+Here d counts fixed points in tame characteristic. In characteristic
+five the local different exponent is a multiple of four at least
+eight. Indeed a generator acts on a uniformizer z with first nontrivial
+term in degree j ≥ 2, since its linear coefficient is a fifth root of
+unity. All four nonidentity powers have the same first nonlinear
+degree by iteration. The local different exponent is the sum of the
+four orders of σ(z)−z, by differentiating the minimal polynomial
+of the uniformizer at z in the totally ramified complete local
+extension. Thus each wild contribution to d is at least two.
+The only numerical solution is h = d = 1. This excludes wild
+ramification. In tame characteristic a cyclic degree-five cover
+over the algebraic closure is Kummer. One branch point would mean
+exactly one valuation of its defining function nonzero modulo five,
+contradicting degree zero of a principal divisor.
+
+Therefore **4 ≤ g ≤ 8** even if hyperelliptic curves are admitted.
+Genera 4 through 7 remain undecided here outside the family. The
+highest priority is genus four, where a cyclic order-five quotient
+can have four tame branch points. The proof for the family cannot
+be extrapolated to curves with multiple pencils or reduced groups
+moving the axes. In particular the general lower bound assumes no
+tame bound on the full group in characteristics three or five.
+
 ## Replay and scope
 
 Run `bash proofs/abstract_descent/check-ambiguity.sh` using the
 Lean 4.35.0 pin inherited from #2984. The script imports only Init through
-[Ambiguity.lean](Ambiguity.lean), compares thirteen axiom reports and runs
+[Ambiguity.lean](Ambiguity.lean), compares eighteen axiom reports and runs
 fresh kernel replay. The initial unused positivity hypothesis and deprecated
 rewrite were removed before the strict build.
 
@@ -275,11 +431,17 @@ rewrite were removed before the strict build.
 * hessian and multiplier check the modular arithmetic in section 6.
   exactDegrees and incomparable check the divisibility criterion and
   the failure of a least admissible degree under divisibility.
+* tenBranch checks the new Hessian coefficients and orders (the negative
+  discriminant is 22). liftPeriods simplifies the two period conditions.
+  genusThree and trigonalBound check the numerical ramifications of the
+  genus formulas. cubeComponent checks a constant factor special case
+  only. The arbitrary-action argument uses the published theorem.
 
 The geometric identifications, the quotient argument, the group laws,
 Newton identities and the abelian and nilpotent proofs remain outside Lean.
 The original records and workspace pins are unchanged. Review is pending.
 
-The example leaves open how small the genus can be for these exact
-periods and which nonnilpotent groups have the divisibility property
-for every affine map.
+The lower-bound arguments and the geometric classification in §7
+are written proofs. The minimum outside the specified family and
+the classification of nonnilpotent groups with the divisibility
+property remain open in this review.
