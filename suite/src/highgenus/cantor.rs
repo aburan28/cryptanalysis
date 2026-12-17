@@ -56,6 +56,23 @@ pub struct HyperellipticCurve {
     /// see [`HyperellipticCurve::fast_degree_one_places`]). Same places, same
     /// random draws; off by default.
     fast_places: Cell<bool>,
+    /// Test whether a reduced divisor's Mumford `u(x)` is `1`-smooth with the
+    /// discriminant-accelerated [`Poly::is_1_smooth_fast`] instead of the
+    /// generic squarefree + distinct-degree Frobenius (`--fast-smooth`). The
+    /// same accept/reject decision and no random draws, so the relations, the
+    /// logarithm and the counted group operations are identical; only the
+    /// field operations and time of the per-trial smoothness test change.
+    /// Off by default.
+    fast_smooth: Cell<bool>,
+    /// Use the explicit genus-3 addition and doubling formulas
+    /// ([`super::explicit_add`]) for the generic weight-3 case of
+    /// `y² = f(x)`, `deg f = 7`, `h = 0`, instead of generic Cantor
+    /// composition and reduction (`--explicit-add`). Same divisors, same
+    /// `group_ops`; off by default.
+    explicit_add: Cell<bool>,
+    /// Number of times the explicit path declined (non-generic configuration)
+    /// and fell back to Cantor, while [`Self::explicit_add`] was on.
+    explicit_fallbacks: Cell<u64>,
 }
 
 /// A reduced Mumford divisor `(u, v)`.
@@ -137,6 +154,9 @@ impl HyperellipticCurve {
             genus: g as u32,
             ops: Cell::new(0),
             fast_places: Cell::new(false),
+            fast_smooth: Cell::new(false),
+            explicit_add: Cell::new(false),
+            explicit_fallbacks: Cell::new(0),
         })
     }
 
@@ -204,6 +224,24 @@ impl HyperellipticCurve {
         self.fast_places.set(on);
     }
 
+    /// Switch the group law to the explicit genus-3 formulas
+    /// ([`super::explicit_add`]) for the generic weight-3 case.
+    pub fn set_explicit_add(&self, on: bool) {
+        self.explicit_add.set(on);
+    }
+
+    /// Whether the explicit genus-3 group law is enabled.
+    pub fn explicit_add_enabled(&self) -> bool {
+        self.explicit_add.get()
+    }
+
+    /// Count of additions/doublings that fell back from the explicit path to
+    /// Cantor because the configuration was not generic (weight below 3,
+    /// non-coprime `u`'s, or a non-weight-3 result). Zero when the flag is off.
+    pub fn explicit_fallbacks(&self) -> u64 {
+        self.explicit_fallbacks.get()
+    }
+
     /// Whether the fast degree-1 enumeration is on and applies to this curve
     /// (`y² = f(x)` over a field `F_q` of odd characteristic whose size `q`
     /// fits a machine word — a prime field `F_p` or an odd extension field
@@ -224,6 +262,25 @@ impl HyperellipticCurve {
             && self.h.is_zero()
             && k.is_odd()
             && k.q_u64().is_some()
+    }
+
+    /// Switch the per-trial `1`-smoothness test of the decomposition relation
+    /// path to [`Poly::is_1_smooth_fast`] (see [`Self::fast_smooth_applies`]).
+    pub fn set_fast_smooth(&self, on: bool) {
+        self.fast_smooth.set(on);
+    }
+
+    /// Whether the fast `1`-smoothness test is on and applies to this curve:
+    /// `y² = f(x)` over a prime field `F_p` of odd characteristic with
+    /// `p >= 5` (the discriminant classification of degree-2 and degree-3
+    /// polynomials used by [`Poly::is_1_smooth_fast`]). A no-op otherwise.
+    pub fn fast_smooth_applies(&self) -> bool {
+        let k = &self.field;
+        self.fast_smooth.get()
+            && self.h.is_zero()
+            && k.is_prime_field()
+            && k.is_odd()
+            && k.q_u64().is_some_and(|p| p >= 5)
     }
 
     /// The places of degree 1, in the order and with the random draws of the
@@ -328,6 +385,17 @@ impl HyperellipticCurve {
         }
         if b.is_identity() {
             return a.clone();
+        }
+        if self.explicit_add.get() {
+            let res = if a == b {
+                super::explicit_add::explicit_double(self, a, k)
+            } else {
+                super::explicit_add::explicit_add(self, a, b)
+            };
+            match res {
+                Some(d) => return d,
+                None => self.explicit_fallbacks.set(self.explicit_fallbacks.get() + 1),
+            }
         }
         let (d1, e1, e2) = a.u.xgcd(&b.u, k);
         let (u, v) = if d1.is_one() {
@@ -600,6 +668,193 @@ mod tests {
             assert!(c.group_ops() > 0);
             assert!(!BigUint::zero().is_one());
         }
+    }
+
+    #[test]
+    fn explicit_add_matches_cantor_over_1e5_pairs_and_special_cases() {
+        use crate::highgenus::fp::field_ops;
+        let mut rng = StdRng::seed_from_u64(0x3c0ffee_u64);
+        // Large primes: generic configurations dominate. Small primes:
+        // non-coprime / low-weight configurations (fallback to Cantor) are
+        // common, so both paths are exercised.
+        let primes = [1_000_003u64, 1_048_583, 15_485_863, 11, 13, 101, 1009];
+        let mut total_pairs = 0u64;
+        let mut fallbacks_seen = 0u64;
+        let mut generic_add_checked = false;
+        let mut generic_dbl_checked = false;
+        for &p in &primes {
+            let k = Fp::new(p).unwrap();
+            let c = HyperellipticCurve::random(k, 3, &mut rng).unwrap();
+            // pool of reduced divisors of mixed weight
+            let mut pool: Vec<Divisor> = Vec::new();
+            for _ in 0..160 {
+                pool.push(c.random_element(3, &mut rng));
+            }
+            // a few deliberately low-weight divisors (weight 1 and 2)
+            for _ in 0..40 {
+                let d = c.random_element(1, &mut rng);
+                pool.push(d);
+            }
+            let iters = if p > 100_000 { 40_000 } else { 4_000 };
+            for _ in 0..iters {
+                let a = &pool[(rng.next_u64() as usize) % pool.len()];
+                let b = &pool[(rng.next_u64() as usize) % pool.len()];
+                // reference (Cantor)
+                c.set_explicit_add(false);
+                let g0 = c.group_ops();
+                let fb0 = c.explicit_fallbacks();
+                let f0 = field_ops();
+                let want = c.add_divisors(a, b);
+                let g1 = c.group_ops();
+                let ref_ops = field_ops().since(f0);
+                // explicit
+                c.set_explicit_add(true);
+                let f1 = field_ops();
+                let got = c.add_divisors(a, b);
+                let g2 = c.group_ops();
+                let exp_ops = field_ops().since(f1);
+                let fb1 = c.explicit_fallbacks();
+                assert_eq!(want, got, "p={p}: explicit != cantor for {a:?} + {b:?}");
+                // identity gate: exactly one group op charged on each path
+                assert_eq!(g1 - g0, 1);
+                assert_eq!(g2 - g1, 1);
+                c.validate(&got).unwrap();
+                if fb1 > fb0 {
+                    fallbacks_seen += 1;
+                } else {
+                    // genuine explicit path was taken
+                    assert!(
+                        exp_ops.inv <= ref_ops.inv,
+                        "p={p}: explicit used more inversions ({}) than cantor ({})",
+                        exp_ops.inv,
+                        ref_ops.inv
+                    );
+                    if a.degree() == 3 && b.degree() == 3 && a != b && got.degree() == 3 {
+                        // generic addition: exactly three field inversions
+                        assert_eq!(exp_ops.inv, 3, "p={p}: generic explicit add inv count");
+                        assert!(ref_ops.inv >= 5, "p={p}: cantor add inv count {}", ref_ops.inv);
+                        generic_add_checked = true;
+                    }
+                }
+                total_pairs += 1;
+            }
+            // doubling: every pool element, both paths
+            for a in &pool {
+                c.set_explicit_add(false);
+                let want = c.double_divisor(a);
+                c.set_explicit_add(true);
+                let f1 = field_ops();
+                let fb0 = c.explicit_fallbacks();
+                let got = c.double_divisor(a);
+                let exp_ops = field_ops().since(f1);
+                let fb1 = c.explicit_fallbacks();
+                assert_eq!(want, got, "p={p}: explicit double != cantor for {a:?}");
+                if fb1 == fb0 && a.degree() == 3 && got.degree() == 3 {
+                    assert_eq!(exp_ops.inv, 3, "p={p}: generic explicit double inv count");
+                    generic_dbl_checked = true;
+                }
+            }
+            // explicit special cases, both paths, must agree
+            c.set_explicit_add(true);
+            let id = Divisor::identity();
+            let a = &pool[0];
+            assert_eq!(c.add_divisors(&id, a), a.clone());
+            assert_eq!(c.add_divisors(a, &id), a.clone());
+            let nega = c.neg_divisor(a);
+            // a + (-a) = identity (non-coprime u's: explicit declines -> Cantor)
+            c.set_explicit_add(false);
+            let want = c.add_divisors(a, &nega);
+            c.set_explicit_add(true);
+            assert_eq!(c.add_divisors(a, &nega), want);
+            assert!(want.is_identity());
+        }
+        assert!(total_pairs >= 100_000, "checked {total_pairs} pairs");
+        assert!(fallbacks_seen > 0, "no fallback configuration exercised");
+        assert!(generic_add_checked, "no generic addition exercised");
+        assert!(generic_dbl_checked, "no generic doubling exercised");
+    }
+
+    #[test]
+    fn explicit_op_counts_calibration() {
+        // Exact field-operation counts for the generic weight-3 case at a
+        // word-size prime (constant for both paths because the explicit path is
+        // branch-free and the Cantor path's degrees are fixed here). A
+        // regression anchor and the feasibility number cited in the study.
+        use crate::highgenus::fp::field_ops;
+        let mut rng = StdRng::seed_from_u64(0xCA11B_u64);
+        let k = Fp::new(1_000_003).unwrap();
+        let c = HyperellipticCurve::random(k, 3, &mut rng).unwrap();
+        // two coprime weight-3 divisors
+        let (mut a, mut b);
+        loop {
+            a = c.random_element(3, &mut rng);
+            b = c.random_element(3, &mut rng);
+            if a.degree() == 3 && b.degree() == 3 && a.u.gcd(&b.u, &k).is_constant() && a != b {
+                let s = c.add_divisors(&a, &b);
+                if s.degree() == 3 {
+                    break;
+                }
+            }
+        }
+        let measure = |explicit: bool, f: &dyn Fn()| {
+            c.set_explicit_add(explicit);
+            let before = field_ops();
+            f();
+            field_ops().since(before)
+        };
+        let cantor_add = measure(false, &|| {
+            c.add_divisors(&a, &b);
+        });
+        let explicit_add = measure(true, &|| {
+            c.add_divisors(&a, &b);
+        });
+        let cantor_dbl = measure(false, &|| {
+            c.double_divisor(&a);
+        });
+        let explicit_dbl = measure(true, &|| {
+            c.double_divisor(&a);
+        });
+        // Pinned exact counts (mul, inv):
+        assert_eq!(
+            (cantor_add.mul, cantor_add.inv, explicit_add.mul, explicit_add.inv),
+            (CANTOR_ADD_MUL, CANTOR_ADD_INV, EXPLICIT_ADD_MUL, 3),
+            "add: cantor={cantor_add:?} explicit={explicit_add:?}"
+        );
+        assert_eq!(
+            (cantor_dbl.mul, cantor_dbl.inv, explicit_dbl.mul, explicit_dbl.inv),
+            (CANTOR_DBL_MUL, CANTOR_DBL_INV, EXPLICIT_DBL_MUL, 3),
+            "double: cantor={cantor_dbl:?} explicit={explicit_dbl:?}"
+        );
+    }
+    // Calibration sentinels (replaced after the first run):
+    const CANTOR_ADD_MUL: u64 = 234;
+    const CANTOR_ADD_INV: u64 = 11;
+    const EXPLICIT_ADD_MUL: u64 = 199;
+    const CANTOR_DBL_MUL: u64 = 292;
+    const CANTOR_DBL_INV: u64 = 14;
+    const EXPLICIT_DBL_MUL: u64 = 242;
+
+    #[test]
+    fn explicit_add_leaves_random_stream_and_logarithm_unchanged() {
+        // The explicit path is deterministic and touches no RNG, so a scalar
+        // multiplication and a sequence of operations give the same result and
+        // the same group-op count with the flag on or off.
+        use num_bigint::BigUint;
+        let mut rng = StdRng::seed_from_u64(77);
+        let k = Fp::new(1_000_003).unwrap();
+        let c = HyperellipticCurve::random(k, 3, &mut rng).unwrap();
+        let a = c.random_element(3, &mut rng);
+        let scalar = BigUint::from(0x9e3779b97f4a7c15u64);
+        c.set_explicit_add(false);
+        let g0 = c.group_ops();
+        let r_cantor = c.scalar_mul(&scalar, &a);
+        let ops_cantor = c.group_ops() - g0;
+        c.set_explicit_add(true);
+        let g1 = c.group_ops();
+        let r_explicit = c.scalar_mul(&scalar, &a);
+        let ops_explicit = c.group_ops() - g1;
+        assert_eq!(r_cantor, r_explicit);
+        assert_eq!(ops_cantor, ops_explicit);
     }
 
     #[test]

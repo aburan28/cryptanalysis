@@ -1463,7 +1463,21 @@ ca_status ca_linsolve_mod_prime_mt(const ca_spmat *A, const uint64_t *b, uint64_
                 tv[n] = A->val[k];
                 n++;
             }
-            if (n == 0) continue;
+            if (n == 0) {
+                /* An all-zero row carries the constraint 0 == b[i].  Dropping
+                 * it together with its right-hand side would discard an
+                 * inconsistency: the reduced system then solves and both solve
+                 * paths verify A x == b only against the reduced matrix, so an
+                 * unsatisfiable system returned CA_OK with a non-solution and
+                 * every unknown marked known.  A zero right-hand side is a
+                 * vacuous row and is still dropped.  indexcalc.c emits exactly
+                 * this row shape and relies on the solver reporting it. */
+                if (b[i] % q != 0) {
+                    rc = CA_ERR_SINGULAR;
+                    goto out2;
+                }
+                continue;
+            }
             if (ca_spmat_add_row(&Ared, tc, tv, n) != CA_OK) { rc = CA_ERR_NOMEM; goto out2; }
             bred[ri++] = b[i] % q;
         }
