@@ -1,0 +1,96 @@
+import Init
+
+namespace Ambiguity
+
+def separate (S : Int → Prop) := ∀ a b, S a → S b → a ≠ -b
+
+theorem smallVariation (S : Int → Prop) (t : Int)
+    (bound : ∀ a, S a → -t < a - t ∧ a - t < t) : separate S := by
+  intro a b ha hb
+  have := bound a ha
+  have := bound b hb
+  omega
+
+theorem twoBlocks (a b : Int) :
+    separate (fun t => t = a+b ∨ t = a-b) ↔
+    a ≠ 0 ∧ a ≠ b ∧ a ≠ -b := by
+  constructor
+  · intro h
+    have u := h (a+b) (a+b) (.inl rfl) (.inl rfl)
+    have v := h (a-b) (a-b) (.inr rfl) (.inr rfl)
+    have w := h (a+b) (a-b) (.inl rfl) (.inr rfl)
+    omega
+  · intro h u v hu hv
+    omega
+
+def pts : List (Fin 3 × Fin 3) := [(1,0),(0,1),(1,1),(2,1)]
+def count (s : Fin 3) : Nat :=
+  (pts.flatMap fun (y,z) => ([0,1,2] : List (Fin 3)).filter fun x =>
+    (s*x*x + z*z)^2 + z^4 == y^4).length
+
+def base : Nat :=
+  (pts.flatMap fun (y,z) => ([0,1,2] : List (Fin 3)).filter fun u =>
+    u*u + z^4 == y^4).length
+
+theorem counts : count 1 = 2 ∧ count 2 = 6 ∧ base = 4 := by decide
+
+-- Equality of the two characteristic polynomials at every integer.
+theorem evenFactor (x q : Int) (p : Int → Int) :
+    (x*x + q) * p (-x) = ((-x)*(-x) + q) * p (-x) := by
+  rw [Int.neg_mul_neg]
+
+theorem higherTrace (t : Int → Int) (n : Nat) (odd : n % 2 = 1)
+    (nz : t n ≠ 0) : t n ≠ (if n % 2 = 0 then t n else -t n) := by
+  rw [ite_eq_right (by omega)]
+  omega
+
+abbrev Label := Bool × Fin 3 × Fin 5
+
+def move (x : Label) : Label :=
+  if x.1 then (true, x.2.1+2, x.2.2) else (false, x.2.1, x.2.2+2)
+
+def mul (x y : Label) : Label :=
+  (x.1 ^^ y.1, x.2.1 + (if x.1 then -y.2.1 else y.2.1),
+    x.2.2 + (if x.1 then -y.2.2 else y.2.2))
+
+theorem affine : ∀ b : Bool, ∀ i : Fin 3, ∀ j : Fin 5,
+    move (b,i,j) = mul (mul (false,1,1) (b,i,j)) (false,2,1) := by
+  decide +kernel
+
+def run : Nat → Label → Label
+  | 0, x => x
+  | n+1, x => move (run n x)
+
+theorem formula (n : Nat) (b : Bool) (i : Fin 3) (j : Fin 5) :
+    run n (b,i,j) =
+    if b then (true, i + (⟨(2*n)%3, by omega⟩ : Fin 3), j)
+    else (false, i, j + (⟨(2*n)%5, by omega⟩ : Fin 5)) := by
+  induction n with
+  | zero => cases b <;> simp [run]
+  | succ n ih =>
+    rw [run, ih]
+    cases b <;> simp [move, Fin.ext_iff, Fin.val_add] <;> omega
+
+theorem orbit (n : Nat) (b : Bool) (i : Fin 3) (j : Fin 5) :
+    run n (b,i,j) = (b,i,j) ↔ if b then 3 ∣ n else 5 ∣ n := by
+  rw [formula]
+  cases b <;> simp [Fin.ext_iff, Fin.val_add] <;> omega
+
+theorem noLeast : ¬ ∃ d : Nat, (3 ∣ d ∨ 5 ∣ d) ∧ d ∣ 3 ∧ d ∣ 5 := by
+  rintro ⟨d,h,a,b⟩
+  rcases h with u|u
+  · have := Nat.dvd_trans u b
+    omega
+  · have := Nat.dvd_trans u a
+    omega
+
+#print axioms smallVariation
+#print axioms twoBlocks
+#print axioms counts
+#print axioms evenFactor
+#print axioms higherTrace
+#print axioms affine
+#print axioms formula
+#print axioms orbit
+#print axioms noLeast
+end Ambiguity
