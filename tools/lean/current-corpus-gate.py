@@ -1025,6 +1025,14 @@ CORE_LEAN_PROJECTS = {
         "toolchain": "leanprover/lean4:v4.34.1",
         "library": "XedniRankClassification",
     },
+    "research/gluing_conservation_pure_ic_20261210/lean": {
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "library": "GluingConservationPureIC",
+    },
+    "research/gluing_conservation_pure_ic_20261210/lean_phase2": {
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "library": "GluingPhase2SelfGluingAndSymplectic",
+    },
 }
 CORE_FORBIDDEN = re.compile(
     r"\b(?:sorry|admit|sorryAx|native_decide|axiom|unsafe|implemented_by|extern)\b")
@@ -1132,6 +1140,22 @@ def check_core_lean_projects(paths: set[str]) -> dict[str, str]:
 # research/xedni_lift_optimizer_20261101 landed with #1376 (2026-11-02) under
 # its own workflow and left this gate red on main until it was admitted here.
 RECEIPT_BOUND_SOURCES = {
+    "research/multipair_cover_20261215/Capacity.lean": {
+        "sha256": "f6766d0cd63897d00999c822e1b5702f1ac7265cdd0718c6af4b720b68638501",
+        "checker": "research/multipair_cover_20261215/verify_capacity.py",
+        "checker_sha256": "b77d846ab7360eb439a14c835e30efc79aa6926879f384f43a48a889760b4c01",
+        "namespace": "Capacity",
+        "theorems": frozenset({"budget", "batch", "construction", "nineteen", "twentySeven",
+                               "splitLists", "saturated", "missing", "noNine", "thirteen"}),
+    },
+    "research/multipair_cover_20261215/MultiPair.lean": {
+        "sha256": "d9c78f8a4c19a2db3fdb0629a2c2db49de067805740870fc179cc93454815713",
+        "checker": "research/multipair_cover_20261215/verify_lean.py",
+        "checker_sha256": "4a4f6ab72fa03755bbdc285bfd9cee83c0615e1dc09d97568a6b5dcca297bef9",
+        "namespace": "MultiPair",
+        "theorems": frozenset({"mem_grid", "distinct", "packed", "sumRows", "count",
+                               "unique", "lower", "valid", "dispersed", "upper", "expanded", "attained"}),
+    },
     # Pinned Mathlib project: check every identity, and compile its exact Lake
     # configuration through the same native checker. No frozen corpus pin changes.
     "experiments/prime-field-auxiliary-ic/rust-validation/field-fibers-20261115/formal/FieldFibers.lean": {
