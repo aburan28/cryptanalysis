@@ -55,13 +55,13 @@ impl C64 {
 
     /// Adds another value.
     #[must_use]
-    pub fn add(self, o: Self) -> Self {
+    pub fn plus(self, o: Self) -> Self {
         Self { re: self.re + o.re, im: self.im + o.im }
     }
 
     /// Subtracts another value.
     #[must_use]
-    pub fn sub(self, o: Self) -> Self {
+    pub fn minus(self, o: Self) -> Self {
         Self { re: self.re - o.re, im: self.im - o.im }
     }
 
@@ -338,7 +338,7 @@ impl Instance {
     /// floor P1 is tested against where it is above the preprint's own bound.
     #[must_use]
     pub fn summation_noise(&self) -> f64 {
-        self.sharp_sum_ordered(false).sub(self.sharp_sum_ordered(true)).abs()
+        self.sharp_sum_ordered(false).minus(self.sharp_sum_ordered(true)).abs()
     }
 
     /// The sharp sum accumulated forwards or backwards over the box.
@@ -361,7 +361,7 @@ impl Instance {
                 }
             }
             if keep {
-                acc = acc.add(self.weight_phase(&z));
+                acc = acc.plus(self.weight_phase(&z));
             }
         }
         acc
@@ -402,7 +402,7 @@ impl GroupSums {
     /// `sum_g C_g`, which equals the fully smoothed sum.
     #[must_use]
     pub fn total(&self) -> C64 {
-        self.values.iter().fold(C64::ZERO, |a, &c| a.add(c))
+        self.values.iter().fold(C64::ZERO, |a, &c| a.plus(c))
     }
 
     /// The scale multi-index sum `sum_i j(t_i)` of a group.
@@ -470,9 +470,17 @@ impl FormInstance {
                 forms.push(row);
             }
         }
-        let span = (2.0 * r - len).max(1.0);
+        // Amendment A4: plant a witness so the restricted set is never empty.
+        // With d > s and independent offsets the d conditions on s variables are
+        // usually jointly unsatisfiable, and an empty sum measures nothing.
+        let witness: Vec<i64> =
+            (0..s).map(|_| ((ri.next_f64() - 0.5) * r).round() as i64).collect();
         let intervals = (0..d)
-            .map(|_| Interval { a: ((ri.next_f64() - 0.5) * span).round(), len })
+            .map(|i| {
+                let v: i64 = forms[i].iter().zip(&witness).map(|(a, z)| a * z).sum();
+                let off = (ri.next_f64() * len).floor();
+                Interval { a: v as f64 - off, len }
+            })
             .collect();
         Self { d, s, n, r, forms, intervals, quad, lin }
     }
@@ -537,7 +545,7 @@ impl FormInstance {
                     return;
                 }
             }
-            acc = acc.add(self.weight_phase(z));
+            acc = acc.plus(self.weight_phase(z));
         });
         acc
     }
@@ -545,7 +553,7 @@ impl FormInstance {
     /// The round-off noise of these sums, measured by reversing the order.
     #[must_use]
     pub fn summation_noise(&self) -> f64 {
-        self.sharp_sum_ordered(false).sub(self.sharp_sum_ordered(true)).abs()
+        self.sharp_sum_ordered(false).minus(self.sharp_sum_ordered(true)).abs()
     }
 
     /// Total absolute mass.
@@ -571,7 +579,7 @@ impl FormInstance {
                 );
             }
             if f != 0.0 {
-                acc = acc.add(self.weight_phase(z).scale(f));
+                acc = acc.plus(self.weight_phase(z).scale(f));
             }
         });
         acc
@@ -608,7 +616,7 @@ pub fn group_sums_forms(inst: &FormInstance, tables: &[TermTable]) -> GroupSums 
         }
         for (g, &p) in prod.iter().enumerate() {
             if p != 0.0 {
-                values[g] = values[g].add(w.scale(p));
+                values[g] = values[g].plus(w.scale(p));
             }
         }
     });
@@ -644,7 +652,7 @@ pub fn group_sums(inst: &Instance, tables: &[TermTable]) -> GroupSums {
                 let c = tables[0].values[t][slot];
                 if c != 0.0 {
                     let i = t * rest + r_idx;
-                    cur[i] = cur[i].add(w.scale(c));
+                    cur[i] = cur[i].plus(w.scale(c));
                 }
             }
         }
@@ -666,7 +674,7 @@ pub fn group_sums(inst: &Instance, tables: &[TermTable]) -> GroupSums {
                         let c = tables[coord].values[t][slot];
                         if c != 0.0 {
                             let i = (g * k + t) * next_rest + r2;
-                            next[i] = next[i].add(v.scale(c));
+                            next[i] = next[i].plus(v.scale(c));
                         }
                     }
                 }
@@ -699,7 +707,7 @@ pub fn smoothed_sum(inst: &Instance, a0: f64) -> C64 {
             f *= iv.e_sigma(z[i] as f64, iv.len / f64::from(1u32 << j as u32));
         }
         if f != 0.0 {
-            acc = acc.add(inst.weight_phase(&z).scale(f));
+            acc = acc.plus(inst.weight_phase(&z).scale(f));
         }
     }
     acc
@@ -736,8 +744,8 @@ pub fn analyse(gs: &GroupSums, eps: f64) -> Concentration {
     let mut acc = C64::ZERO;
     let mut needed_oracle = gs.values.len();
     for (rank, &g) in order.iter().enumerate() {
-        acc = acc.add(gs.values[g]);
-        if acc.sub(total).abs() <= eps * total_abs {
+        acc = acc.plus(gs.values[g]);
+        if acc.minus(total).abs() <= eps * total_abs {
             needed_oracle = rank + 1;
             break;
         }
@@ -751,7 +759,7 @@ pub fn analyse(gs: &GroupSums, eps: f64) -> Concentration {
     for (g, &c) in gs.values.iter().enumerate() {
         let s = gs.shell_of(g);
         shell_max[s] = shell_max[s].max(c.abs());
-        shell_sum[s] = shell_sum[s].add(c);
+        shell_sum[s] = shell_sum[s].plus(c);
         shell_count[s] += 1;
     }
     let mut simplex_a = max_shell;
@@ -759,9 +767,9 @@ pub fn analyse(gs: &GroupSums, eps: f64) -> Concentration {
     let mut acc = C64::ZERO;
     let mut count = 0usize;
     for a in 0..=max_shell {
-        acc = acc.add(shell_sum[a]);
+        acc = acc.plus(shell_sum[a]);
         count += shell_count[a];
-        if acc.sub(total).abs() <= eps * total_abs {
+        if acc.minus(total).abs() <= eps * total_abs {
             simplex_a = a;
             simplex_groups = count;
             break;
@@ -951,7 +959,7 @@ mod tests {
         let gs = group_sums(&inst, &tables);
         let direct = smoothed_sum(&inst, A0_TEST);
         assert!(
-            gs.total().sub(direct).abs() <= 1e-10 * direct.abs().max(1e-12),
+            gs.total().minus(direct).abs() <= 1e-10 * direct.abs().max(1e-12),
             "group total {:?} vs direct {:?}",
             gs.total(),
             direct
@@ -959,9 +967,9 @@ mod tests {
         let sharp = inst.sharp_sum();
         let tol = p1_tolerance(inst.d, A0_TEST, inst.absolute_mass(), inst.summation_noise());
         assert!(
-            direct.sub(sharp).abs() <= tol,
+            direct.minus(sharp).abs() <= tol,
             "P1: |smooth - sharp| = {} exceeds {tol}",
-            direct.sub(sharp).abs()
+            direct.minus(sharp).abs()
         );
     }
 
@@ -998,7 +1006,7 @@ mod tests {
         let gs = group_sums_forms(&inst, &tables);
         let direct = inst.smoothed_sum(A0_TEST);
         assert!(
-            gs.total().sub(direct).abs() <= 1e-9 * direct.abs().max(1e-12),
+            gs.total().minus(direct).abs() <= 1e-9 * direct.abs().max(1e-12),
             "forms: group total {:?} vs direct {:?}",
             gs.total(),
             direct
@@ -1006,9 +1014,9 @@ mod tests {
         let sharp = inst.sharp_sum_ordered(false);
         let tol = p1_tolerance(inst.d, A0_TEST, inst.absolute_mass(), inst.summation_noise());
         assert!(
-            direct.sub(sharp).abs() <= tol,
+            direct.minus(sharp).abs() <= tol,
             "forms P1: |smooth - sharp| = {} exceeds {tol}",
-            direct.sub(sharp).abs()
+            direct.minus(sharp).abs()
         );
     }
 

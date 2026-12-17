@@ -20,6 +20,36 @@ fn main() {
         return;
     }
 
+    // ZS-2 reads back into the constant. The local factor of (10.2) is the
+    // scale-group product of (9.3): `N_G = prod_i (1 + 2 J_i) ~ X_n^d = n^{d/2}`.
+    // If an error budget needs only `needed ~ J^gamma` of those groups, the
+    // factor is `n^{gamma/2}` and the schedule's `nu` is `2 d / gamma`.
+    // Usage: `--gamma <label>:<d>:<gamma> ...`
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().is_some_and(|a| a == "--gamma") {
+        println!("# ZS-2 read-back - a measured gamma as a schedule nu = 2d/gamma");
+        println!(
+            "{:>22} {:>4} {:>8} {:>8} {:>8} {:>9} {:>11}",
+            "family", "d", "gamma", "nu", "c", "alpha*", "crossover"
+        );
+        for spec in args.iter().skip(1) {
+            let mut it = spec.split(':');
+            let family = it.next().unwrap_or("");
+            let d: f64 = it.next().and_then(|v| v.parse().ok()).unwrap_or(f64::NAN);
+            let gamma: f64 = it.next().and_then(|v| v.parse().ok()).unwrap_or(f64::NAN);
+            let sched = Schedule { nu: 2.0 * d / gamma, ..Schedule::PAPER };
+            let cross = crossover_bits(&sched, Form::Asymptotic, 16..8192);
+            println!(
+                "{family:>22} {d:>4.0} {gamma:>8.3} {:>8.3} {:>8.4} {:>9.4} {:>11}",
+                sched.nu,
+                sched.constant(),
+                sched.optimal_alpha(),
+                cross.map_or_else(|| "none".to_owned(), |b| b.to_string()),
+            );
+        }
+        return;
+    }
+
     println!("# Table 1 - the paper's own schedule at the integer rule (4.1), D* = 1");
     println!(
         "{:>5} {:>5} {:>4} {:>4} {:>3} {:>7} {:>7} {:>10} {:>10} {:>9}",

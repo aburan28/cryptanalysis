@@ -34,6 +34,16 @@ struct Cell {
     eps_exp: i32,
     j: usize,
     conc: Concentration,
+    /// `sum_z |W(z)|`, for the protocol's `2^-30` precision floor.
+    mass: f64,
+}
+
+impl Cell {
+    /// Protocol §4: a cell whose smoothed sum is below `2^-30` times the mass
+    /// is reported and excluded from the fits.
+    fn above_floor(&self) -> bool {
+        self.conc.total_abs >= self.mass * 2f64.powi(-30)
+    }
 }
 
 fn box_for(d: usize) -> (i64, f64) {
@@ -64,7 +74,7 @@ fn main() {
                 let bound = smoothing_error_bound(d, A0, mass);
                 let noise = inst.summation_noise();
                 let tol = p1_tolerance(d, A0, mass, noise);
-                p1.push((d, len, instance, smooth.sub(sharp).abs(), bound, tol, noise));
+                p1.push((d, len, instance, smooth.minus(sharp).abs(), bound, tol, noise));
 
                 for control in [false, true] {
                     let how =
@@ -78,7 +88,7 @@ fn main() {
                     let j = gs.j;
                     for &e in &EPS {
                         let conc = analyse(&gs, 2f64.powi(e));
-                        cells.push(Cell { d, len, instance, control, eps_exp: e, j, conc });
+                        cells.push(Cell { d, len, instance, control, eps_exp: e, j, conc, mass });
                     }
                     // P3 profile for one representative cell.
                     if d == 3 && (len - 16.0).abs() < 0.5 && instance == 0 {
@@ -126,7 +136,7 @@ fn main() {
                 let bound = smoothing_error_bound(d, A0, mass);
                 let noise = inst.summation_noise();
                 let tol = p1_tolerance(d, A0, mass, noise);
-                p1_b.push((d, len, instance, smooth.sub(sharp).abs(), bound, tol, noise));
+                p1_b.push((d, len, instance, smooth.minus(sharp).abs(), bound, tol, noise));
                 for control in [false, true] {
                     let how =
                         if control { Decomposition::EqualMass } else { Decomposition::Telescope };
@@ -140,7 +150,16 @@ fn main() {
                     let j = gs.j;
                     for &e in &EPS {
                         let conc = analyse(&gs, 2f64.powi(e));
-                        cells_b.push(Cell { d, len, instance, control, eps_exp: e, j, conc });
+                        cells_b.push(Cell {
+                            d,
+                            len,
+                            instance,
+                            control,
+                            eps_exp: e,
+                            j,
+                            conc,
+                            mass,
+                        });
                     }
                 }
             }
@@ -160,10 +179,12 @@ fn main() {
             println!(
                 "{{\"record\":\"cellb\",\"d\":{},\"s\":2,\"L\":{},\"instance\":{},\"control\":{},\
 \"eps\":\"2^{}\",\"J\":{},\"groups\":{},\"needed_oracle\":{},\"simplex_a\":{},\
-\"simplex_groups\":{},\"kappa\":{:.6},\"kappa_r2\":{:.6},\"total_abs\":{:.6e}}}",
+\"simplex_groups\":{},\"kappa\":{:.6},\"kappa_r2\":{:.6},\"total_abs\":{:.6e},\
+\"mass\":{:.6e},\"above_floor\":{}}}",
                 c.d, c.len, c.instance, c.control, c.eps_exp, c.j,
                 c.conc.total_groups, c.conc.needed_oracle, c.conc.simplex_a,
-                c.conc.simplex_groups, c.conc.kappa, c.conc.kappa_r2, c.conc.total_abs
+                c.conc.simplex_groups, c.conc.kappa, c.conc.kappa_r2, c.conc.total_abs,
+                c.mass, c.above_floor()
             );
         }
         for (d, len, instance, err, bound, tol, noise) in &p1 {
@@ -178,7 +199,8 @@ fn main() {
             println!(
                 "{{\"record\":\"cell\",\"d\":{},\"L\":{},\"instance\":{},\"control\":{},\
 \"eps\":\"2^{}\",\"J\":{},\"groups\":{},\"needed_oracle\":{},\"simplex_a\":{},\
-\"simplex_groups\":{},\"kappa\":{:.6},\"kappa_r2\":{:.6},\"total_abs\":{:.6e}}}",
+\"simplex_groups\":{},\"kappa\":{:.6},\"kappa_r2\":{:.6},\"total_abs\":{:.6e},\
+\"mass\":{:.6e},\"above_floor\":{}}}",
                 c.d,
                 c.len,
                 c.instance,
@@ -191,7 +213,9 @@ fn main() {
                 c.conc.simplex_groups,
                 c.conc.kappa,
                 c.conc.kappa_r2,
-                c.conc.total_abs
+                c.conc.total_abs,
+                c.mass,
+                c.above_floor()
             );
         }
         for (control, shell, max_abs, count) in &shell_demo {
@@ -257,6 +281,7 @@ fn main() {
                 let pts: Vec<(f64, f64)> = cells
                     .iter()
                     .filter(|c| c.d == d && c.eps_exp == e && c.control == control)
+                    .filter(|c| c.above_floor())
                     .map(|c| ((c.j as f64).log2(), (c.conc.needed_oracle as f64).log2()))
                     .collect();
                 if pts.len() < 3 {
@@ -281,6 +306,7 @@ fn main() {
                 let pts: Vec<(f64, f64)> = cells
                     .iter()
                     .filter(|c| c.d == d && c.eps_exp == e && c.control == control)
+                    .filter(|c| c.above_floor())
                     .map(|c| (c.j as f64, c.conc.simplex_a as f64))
                     .collect();
                 if pts.len() < 3 {
@@ -318,11 +344,12 @@ fn main() {
         );
         for c in cells_b.iter().filter(|c| c.control == control) {
             println!(
-                "{:>3} {:>5.0} {:>4} {:>3} {:>8} {:>7} {:>9} {:>6.3} {:>8} {:>7} {:>6.2}",
+                "{:>3} {:>5.0} {:>4} {:>3} {:>8} {:>7} {:>9} {:>6.3} {:>8} {:>7} {:>6.2} {:>7}",
                 c.d, c.len, c.instance, c.j, c.conc.total_groups,
                 format!("2^{}", c.eps_exp), c.conc.needed_oracle,
                 c.conc.needed_oracle as f64 / c.conc.total_groups as f64,
-                c.conc.simplex_a, c.conc.simplex_groups, c.conc.kappa
+                c.conc.simplex_a, c.conc.simplex_groups, c.conc.kappa,
+                if c.above_floor() { "" } else { "<floor" }
             );
         }
     }
@@ -335,20 +362,37 @@ fn main() {
     for &d in &[3usize, 4, 5] {
         for &e in &EPS {
             for &control in &[false, true] {
+                let all = cells_b
+                    .iter()
+                    .filter(|c| c.d == d && c.eps_exp == e && c.control == control)
+                    .count();
                 let pts: Vec<(f64, f64)> = cells_b
                     .iter()
                     .filter(|c| c.d == d && c.eps_exp == e && c.control == control)
+                    .filter(|c| c.above_floor())
                     .map(|c| ((c.j as f64).log2(), (c.conc.needed_oracle as f64).log2()))
                     .collect();
                 if pts.len() < 3 {
+                    println!(
+                        "{d:>3} {:>7} {:>20} {:>8} {:>6} {:>10}   ({} of {} cells above the floor)",
+                        format!("2^{e}"),
+                        if control { "equal-mass control" } else { "telescope (9.2)" },
+                        "-",
+                        "-",
+                        d,
+                        pts.len(),
+                        all
+                    );
                     continue;
                 }
                 let (gamma, r2) = least_squares(&pts);
                 println!(
-                    "{d:>3} {:>7} {:>20} {gamma:>8.3} {r2:>6.3} {:>10}",
+                    "{d:>3} {:>7} {:>20} {gamma:>8.3} {r2:>6.3} {:>10}   ({} of {} cells above the floor)",
                     format!("2^{e}"),
                     if control { "equal-mass control" } else { "telescope (9.2)" },
-                    d
+                    d,
+                    pts.len(),
+                    all
                 );
             }
         }

@@ -188,3 +188,31 @@ tables are no longer separable in the summation variables.
 P1-P4, the control, the instance count and the error budgets are unchanged, and
 `gamma` is still read against `d`. Written before the ZS-2b run; the `s = d`
 results already obtained are reported either way.
+
+### A4, 2026-12-17, after ZS-2b's first run, before its re-run: a planted witness, and the floor applied to the fits
+
+ZS-2b's first run is void by §4's own precision floor, and the cause is the
+instance family, not the hypothesis: with `d > s` and interval offsets drawn
+independently, the `d` conditions on `s = 2` variables are usually **jointly
+unsatisfiable**. 23 of 36 telescope cells had `|S_smooth|` below `2^-30` times
+the absolute mass - most of them exactly zero - and a "needed group count"
+measured against an empty sum is meaningless. It is what produced the absurd
+`gamma = 10.8` and `25.5` of that run, well above the `0.9 d` that selecting
+*every* group would give.
+
+Two changes, neither touching P1-P4, the hypotheses or the error budgets:
+
+1. **A planted witness.** Each ZS-2b instance draws a lattice point `z*`
+   uniformly from the Gaussian core (`|z*_k| <= R/2`) on the existing
+   `interval_offsets` stream and sets `a_i = p_i(z*) - (u_i mod L)`, so every
+   restriction holds at `z*` and the restricted set is non-empty by
+   construction. The real algorithm's intervals come from a sphere condition
+   that a solution satisfies, so a non-empty restricted set is the case of
+   interest; an empty one measures nothing.
+2. **The floor is applied, as §4 already required.** Any cell with
+   `|S_smooth| < 2^-30 sum_z |W(z)|` is reported and excluded from the fits.
+   The first run did not apply it; that was an omission in the runner, now
+   fixed. On the `s = d` grid no cell is below the floor, so no `s = d` number
+   moves.
+
+The void first run and its 23 degenerate cells are reported in `REPORT.md`.
