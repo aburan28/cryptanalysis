@@ -10,7 +10,7 @@ pair of residues modulo four only once. With only a size limit of 16 pairs,
 **11 guards** suffice and are necessary. Both models need at least **169
 entries** if all pairs are listed explicitly. The [Lean proof](MultiPair.lean)
 covers the residue and entry bounds for all $B\ge3$ and $h\ge1$. The
-size-only comparison below is a separate finite check.
+[size-only proof](Capacity.lean) covers the three cases below.
 
 ![Packing and construction on the largest fresh case](cover.pdf)
 
@@ -130,8 +130,8 @@ The finite replay used a peak of 39,656 KiB across child processes in one run.
 
 This post hoc check in [replay.py](replay.py) drops the residue restriction.
 Each guard still chooses one projection and lists at most $h^2$ pairs.
-We reused the three published sizes. The new comparisons have no holdout
-status and are outside the Lean declarations.
+We reused the three published sizes. [Capacity](Capacity.lean) proves these
+finite comparisons. They have no holdout status.
 
 | $B$ | Pairs per guard | Left / right entries | Size limit only | With residue rule |
 |--:|--:|--:|--:|--:|
@@ -147,14 +147,17 @@ entry bound divided by capacity, rounded up.
 
 At $B=13$, nine guards would have exactly 36 places for the 36 progressions.
 Each entry must therefore hit one progression. For any triple, keep only
-projected pairs that occur in a progression at those same slots. Exhaustive
-inspection forces 15 distinct left pairs with $y<5$ and 15 right pairs
-with $y>5$. Each side needs at least four guards. For $y=5$ there are six
-choices each of $x$ and $z$. With four guards per side, one spare entry
-per side removes at most one row and one column. The remaining 25 cells
-exceed the four places in a ninth outside guard. Allocating five guards
-to either side instead leaves at least five cells and no outside guard.
-Thus nine cannot suffice. This argument counts entries and coverage only.
+projected pairs that occur in a progression at those same slots. When $y<5$,
+choose $z$ from 9 and 10 with parity opposite to $x$. Then $z>2y$ rules
+out the right pair and parity rules out the endpoints. This forces all 15
+left pairs. For $y>5$, choosing $x$ from 0 and 1 opposite in parity to $z$
+forces all 15 right pairs by symmetry. Each side needs at least four guards.
+
+At $y=5$ there are six rows and six columns. Four guards per side leave
+space for just one row and one column. Choose an uncovered even row and
+an uncovered odd column. No endpoint pair can cover that cell. Giving
+five guards to one side instead still leaves at least one row and one
+column uncovered, with no endpoint guard. Thus nine cannot suffice.
 
 ## Proof and scope
 
@@ -162,8 +165,8 @@ Run **make check** here, then **make proof** with Lean 4.34.1.
 [MultiPair](MultiPair.lean) proves the guard bounds in **lower** and
 **upper**, arbitrary residue lifts in **dispersed**, and the unrestricted
 list result in **expanded** and **attained**. See the
-[final kernel replay](lean-final/stdout.bin). The original ten-declaration
-[replay](lean-replay/stdout.bin) predates the post hoc explicit-list result.
+[original kernel replay](lean-final/stdout.bin). The [follow-up replay](capacity-proof/stdout.bin)
+checks **thirteen**, **nineteen** and **twentySeven** with the same cover definition.
 
 This extends [the exact pair argument](https://github.com/isogeny-labs/cryptanalysis/pull/2749)
 and is separate from [the sparse-jet study](https://github.com/isogeny-labs/crypto/pull/7752).
