@@ -1,0 +1,5 @@
+Command: exp compute -- ./suite/target/release/cheon-bound16-cert-replay --input research/prime_field_relation_next_20261211/cheon_bound16_cert_20261216/input.json --output /var/tmp/opencode/bound16-run2.json
+Date (UTC): 2026-12-16 (sequential after run1; completed ~16:38 -0800)
+Wall: ~32 min
+Exit: 0 (all hard controls passed)
+Output SHA-256: 58d9b018249c54b4b3a217f5b2e3519e4b91b573467b74e9a40b6ce208cd01da (byte-identical to run1)

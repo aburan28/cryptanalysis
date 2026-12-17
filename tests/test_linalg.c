@@ -310,5 +310,34 @@ int main(void)
             }
         }
     }
+    /* An all-zero row with a non-zero right-hand side is the constraint
+     * 0 == b, which no assignment satisfies.  The reduction used to drop such
+     * a row together with its right-hand side, so the reduced system solved
+     * and both solve paths verified A x == b against the reduced matrix only:
+     * the call returned CA_OK with a non-solution and every unknown marked
+     * known.  A zero right-hand side is vacuous and must still be dropped. */
+    {
+        const uint64_t q = 1000003;
+        ca_spmat A;
+        uint64_t x[3], b[4] = {5, 7, 11, 999};
+        uint8_t known[3];
+        const uint32_t c0[2] = {0, 1}, c1[2] = {1, 2}, c2[2] = {0, 2};
+        const int32_t v0[2] = {1, 1}, v1[2] = {1, -1}, v2[2] = {2, 3};
+        /* x0+x1=5, x1-x2=7, 2x0+3x2=11, then the empty row 0 == 999 */
+        CHECK(ca_spmat_init(&A, 3, 4, 8) == CA_OK);
+        CHECK(ca_spmat_add_row(&A, c0, v0, 2) == CA_OK);
+        CHECK(ca_spmat_add_row(&A, c1, v1, 2) == CA_OK);
+        CHECK(ca_spmat_add_row(&A, c2, v2, 2) == CA_OK);
+        CHECK(ca_spmat_add_row(&A, c0, v0, 0) == CA_OK);
+        CHECK(ca_linsolve_mod_prime(&A, b, q, x, known, 1, NULL) == CA_ERR_SINGULAR);
+        /* the same system with a consistent 0 == 0 row solves */
+        b[3] = 0;
+        CHECK(ca_linsolve_mod_prime(&A, b, q, x, known, 1, NULL) == CA_OK);
+        for (unsigned i = 0; i < 3; i++) CHECK(known[i]);
+        CHECK_EQ_U64((x[0] + x[1]) % q, 5);
+        CHECK_EQ_U64((x[1] % q + q - x[2] % q) % q, 7);
+        CHECK_EQ_U64((2 * (x[0] % q) + 3 * (x[2] % q)) % q, 11);
+        ca_spmat_free(&A);
+    }
     TEST_MAIN_END();
 }

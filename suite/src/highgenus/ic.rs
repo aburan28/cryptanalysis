@@ -72,6 +72,20 @@ pub trait IndexCalculusCurve: JacobianGroup {
     /// (`--fast-places`): the same places and the same random draws. A no-op
     /// for a curve without one.
     fn set_fast_places(&self, _on: bool) {}
+    /// Use the fast per-trial `1`-smoothness test where the curve supports one
+    /// (`--fast-smooth`): the same accept/reject decision and the same random
+    /// draws. A no-op for a curve without one.
+    fn set_fast_smooth(&self, _on: bool) {}
+    /// Use the explicit genus-3 addition and doubling formulas for the group
+    /// law where the curve has them (`--explicit-add`): the same divisors and
+    /// the same group-operation count. A no-op for a curve without them.
+    fn set_explicit_add(&self, _on: bool) {}
+    /// Number of group operations that fell back from the explicit genus-3
+    /// formulas to the generic Cantor path (non-generic configuration). Zero
+    /// when `--explicit-add` is off or the curve has no explicit path.
+    fn explicit_fallbacks(&self) -> u64 {
+        0
+    }
     /// All places of degree `≤ bound`, as canonical group elements.
     fn enumerate_places(
         &self,
@@ -117,6 +131,18 @@ impl IndexCalculusCurve for HyperellipticCurve {
 
     fn set_fast_places(&self, on: bool) {
         HyperellipticCurve::set_fast_places(self, on);
+    }
+
+    fn set_fast_smooth(&self, on: bool) {
+        HyperellipticCurve::set_fast_smooth(self, on);
+    }
+
+    fn set_explicit_add(&self, on: bool) {
+        HyperellipticCurve::set_explicit_add(self, on);
+    }
+
+    fn explicit_fallbacks(&self) -> u64 {
+        HyperellipticCurve::explicit_fallbacks(self)
     }
 
     fn enumerate_places(
@@ -169,7 +195,19 @@ impl IndexCalculusCurve for HyperellipticCurve {
         if e.is_identity() {
             return Some(Vec::new());
         }
-        if !e.u.is_smooth(bound, k) {
+        // The fast test (`--fast-smooth`) returns the same boolean as
+        // `is_smooth(bound, k)` for degree-1 smoothness, without the generic
+        // Frobenius where a discriminant settles the factorization type, and
+        // draws no randomness. `factor` below is unchanged, so the random
+        // stream and every relation are identical. Falls back when the fast
+        // path declines (`None`): a non-squarefree u, degree > 3, or a field
+        // it does not cover.
+        let smooth = if bound == 1 && self.fast_smooth_applies() {
+            e.u.is_1_smooth_fast(k).unwrap_or_else(|| e.u.is_smooth(bound, k))
+        } else {
+            e.u.is_smooth(bound, k)
+        };
+        if !smooth {
             return None;
         }
         let mut out = Vec::new();
