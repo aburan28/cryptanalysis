@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Assess the 2026 state of the art and coordinate Mythos 5.1 max-thinking differential, broad cryptanalysis, and SMT/SAT leads for SHA-2, SHA-1, MD5, SHA-3, ML-KEM, ML-DSA, HQC, XMSS, RLWE, and related schemes; deliver separate research PRs (OpenCode, started 2026-12-17, branch opencode/cross-scheme-mythos-leads-20261217, Conductor T-14012).
 - [x] Prove the split group structure and conjugation laws for normalized six-vector transformations (Codex, started 2026-12-12, branch codex/chebyshev-effective-group, PR #2650, follows #2649).
 - [x] Normalize six-vector transformations and count distinct fixing maps in Lean (Codex, started 2026-12-12, branch codex/chebyshev-effective-tuples, PR #2649, follows #2648).
 - [x] Classify equal orbit sizes across weights for Klein and matching actions in Lean (Codex, started 2026-12-12, branch codex/chebyshev-size-coincidences, PR #2648, follows #2647).
