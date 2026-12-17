@@ -164,7 +164,7 @@ pub fn bareiss_solve(matrix: &[Vec<BigInt>], rhs: &[BigInt]) -> Option<(Vec<BigI
 /// The exact integer rows of the table system for `(a, h, hmax)`: the
 /// ZS-1a orbit-multiset rows at a prime far above any count, so the residues
 /// are the exact integers.
-fn integer_rows(a: u64, h: usize, hmax: usize) -> Vec<Vec<BigInt>> {
+pub fn integer_rows(a: u64, h: usize, hmax: usize) -> Vec<Vec<BigInt>> {
     let rows = rows_mod(a, h, hmax, PRIMES[0]);
     rows.iter()
         .map(|r| r.iter().map(|&x| BigInt::from(x)).collect())
