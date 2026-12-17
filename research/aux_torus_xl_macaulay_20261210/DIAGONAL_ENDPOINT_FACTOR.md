@@ -24,7 +24,8 @@ If `B(u) ≠ 0`, the diagonal point is still a unit; only the growth in `x` is
 lost. If `B(u)=0` as well, the point lies on the Semaev zero set and is already
 excluded by the unit/unsuccessful-target hypothesis.
 
-The rational `F_p`-roots for the tested `N=8` modulus are exactly `u ∈ {0,±1}`:
+The rational `F_p`-roots for the earlier `N=8` modulus `F_1000003` are exactly
+`u ∈ {0,±1}`:
 
 ```text
 u= 1:  a+b+1 = 0,
@@ -32,33 +33,33 @@ u=-1:  a-b+1 = 0,
 u= 0:  b = 0.
 ```
 
-Dense `N=8` rational-reconstruction sampling over `F_1000003` matched this
-family. Generic off-line controls had `x`-degree 55. Every sampled nonsingular
-point on `b=a+1` or `b=-a-1` dropped to degree 51:
+Dense reconstruction there matched the family: off-line controls had degree 55;
+all sampled nonsingular points on `b=a+1` or `b=-a-1` dropped to 51; `b=0`
+dropped to 52, with `(1,0)` at 50.
+
+A split-modulus check used `p=191`, where `8 | p+1` and the rational roots are
 
 ```text
-b=a+1:   a=0,1,2,3,10,100      -> degree 51
-b=-a-1:  a=0,1,2,3,10,100      -> degree 51
-controls: (2,4),(10,12),(3,3),(7,9),(123,456),(0,100) -> degree 55
+u ∈ {0, 1, 67, 124, 190} = {0, ±1, ±r, ±r^-1}.
 ```
 
-The `u=0` line `b=0` also drops, with a different lower-order pattern:
+The predicted interior-root lines also drop:
 
 ```text
-(a,b)=(1,0) -> degree 50
-(a,b)=(2,0),(5,0),(10,0),(100,0) -> degree 52
+u=0 (b=0):        degrees 50,52,52,52,52 for a=1..5
+u=±1 lines:       mostly degree 51, with some lower special points
+u=67 and u=124:   degree 52 for the tested nonsingular points on L_u
 ```
 
-Thus the endpoint lines `(a-b+1)(a+b+1)=0` explain the uniform four-degree
-drop `55 -> 51`, while `b=0` is the independent `u=0` member of the same
-diagonal family. Over a modulus where `T_N-1` has more `F_p`-roots, the same
-formula predicts additional exceptional lines `b+u(u^2+a)=0` parameterized by
-those roots; over a modulus where the other roots are not rational, they should
-appear only after passing to the splitting field or as higher-degree rational
-factors.
+Off-line controls `(1,3),(5,7),(10,20),(50,60),(80,90)` stayed at degree 55.
+Two additional controls `(2,5)` and `(120,130)` were not on any rational root
+line but reconstructed at degree 54, indicating a further one-degree
+lower-order cancellation layer beyond the leading diagonal mechanism. Controls
+accidentally lying on root lines, such as `(0,1)` on `L_{-1}` and `(150,40)` on
+`L_1`, dropped as predicted.
 
 For P-256, `a=-3` and `b ≠ 0`. The `u=±1` lines intersect at `b=±2`, both
 singular (`4a^3+27b^2=0`), and `b=0` is false. So the explicit rational
-`N=8` diagonal factors do not certify a nonsingular P-256 exceptional curve by
+diagonal factors do not certify a nonsingular P-256 exceptional curve by
 themselves; a deployed curve still needs only a one-point nonzero evaluation to
 certify fixed-curve nondegeneracy.
