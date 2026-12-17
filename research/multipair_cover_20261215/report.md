@@ -5,12 +5,12 @@ subtitle: "An exact cover bound for ordered triples"
 
 # Two costs, two tight bounds
 
-With 27 indices, grouping up to 16 pairs per certificate reduces the
-minimum from **169 individual pair exclusions to 16 grouped exclusions**.
-Writing out the pair lists still takes **at least 169 entries**, even if
-we allow arbitrary grouping. A compact symbolic check may avoid that cost.
-The [Lean proof](MultiPair.lean) establishes these bounds for all base sizes
-$B\ge3$ and all integer widths $h\ge1$ under the definitions below.
+With 27 indices, the minimum is **16 guards** if each guard can use each
+pair of residues modulo four only once. With only a size limit of 16 pairs,
+**11 guards** suffice and are necessary. Both models need at least **169
+entries** if all pairs are listed explicitly. The [Lean proof](MultiPair.lean)
+covers the residue and entry bounds for all $B\ge3$ and $h\ge1$. The
+size-only comparison below is a separate finite check.
 
 ![Packing and construction on the largest fresh case](cover.pdf)
 
@@ -125,6 +125,36 @@ to the number of triples. Each guard reads two indices. Exact indices use
 4, 5 and 5 bits, respectively. These are structural counts. They exclude
 interpreter overhead, auxiliary audits and semantic verification work.
 The finite replay used a peak of 39,656 KiB across child processes in one run.
+
+## Why a size limit alone gives a different answer
+
+This post hoc check in [replay.py](replay.py) drops the residue restriction.
+Each guard still chooses one projection and lists at most $h^2$ pairs.
+We reused the three published sizes. The new comparisons have no holdout
+status and are outside the Lean declarations.
+
+| $B$ | Pairs per guard | Left / right entries | Size limit only | With residue rule |
+|--:|--:|--:|--:|--:|
+| 13 | 4 | 15 / 21 | 10 | 12 |
+| 19 | 9 | 36 / 45 | 9 | 12 |
+| 27 | 16 | 78 / 91 | 11 | 16 |
+
+Split the $B-2$ normalized values into two consecutive halves, smaller
+half first. List all ordered $x\le y$ in the first half and all $y\le z$
+in the second. Batch each list separately. The middle value decides which
+list covers a triple. At $B=19,27$ this construction reaches the explicit
+entry bound divided by capacity, rounded up.
+
+At $B=13$, nine guards would have exactly 36 places for the 36 progressions.
+Each entry must therefore hit one progression. For any triple, keep only
+projected pairs that occur in a progression at those same slots. Exhaustive
+inspection forces 15 distinct left pairs with $y<5$ and 15 right pairs
+with $y>5$. Each side needs at least four guards. For $y=5$ there are six
+choices each of $x$ and $z$. With four guards per side, one spare entry
+per side removes at most one row and one column. The remaining 25 cells
+exceed the four places in a ninth outside guard. Allocating five guards
+to either side instead leaves at least five cells and no outside guard.
+Thus nine cannot suffice. This argument counts entries and coverage only.
 
 ## Proof and scope
 

@@ -4,7 +4,9 @@
 
 ![Cover construction](cover.svg)
 
-**Outcome.** The [preregistered](PROTOCOL.md) guard count is exact. The follow-up explicit-entry theorem also has matching lower and upper bounds. At fixed residue width the guard count is quadratic. Unrestricted grouping reduces the number of guards to one, while explicitly listing pairs still requires quadratic space in entries. Implicit verification remains open. [pcc:unverified]
+**Outcome.** The [preregistered](PROTOCOL.md) guard count is exact when every guard uses distinct pairs of residues. At B27 this requires 16 guards. The same capacity of 16 pairs per guard allows 11 guards if residues may repeat. Any explicit cover still lists at least 169 pair entries, counting multiplicity. The entry bound concerns total list length. Peak memory and implicit verification remain open. [pcc:unverified]
+
+The [size-only check](report.md#why-a-size-limit-alone-gives-a-different-answer) was added after the frozen panels. It reuses the published triples at B13, B19 and B27. The original audit log predates this follow-up. The replay now checks all three capacity-only minima as well. The Lean source and frozen outcomes are unchanged.
 
 ## Replay
 

@@ -12,9 +12,9 @@
 <!-- t -->
 <g id="node1" class="node">
 <title>t</title>
-<path fill="#dbeafe" stroke="#334155" d="M258.5,-203C258.5,-203 125.5,-203 125.5,-203 119.5,-203 113.5,-197 113.5,-191 113.5,-191 113.5,-177 113.5,-177 113.5,-171 119.5,-165 125.5,-165 125.5,-165 258.5,-165 258.5,-165 264.5,-165 270.5,-171 270.5,-177 270.5,-177 270.5,-191 270.5,-191 270.5,-197 264.5,-203 258.5,-203"/>
-<text text-anchor="middle" x="192" y="-187.4" font-family="DejaVu Sans" font-size="12.00">B = 27 &#160;• &#160;h = 4</text>
-<text text-anchor="middle" x="192" y="-174.4" font-family="DejaVu Sans" font-size="12.00">2,925 increasing triples</text>
+<path fill="#dbeafe" stroke="#334155" d="M312.5,-203C312.5,-203 71.5,-203 71.5,-203 65.5,-203 59.5,-197 59.5,-191 59.5,-191 59.5,-177 59.5,-177 59.5,-171 65.5,-165 71.5,-165 71.5,-165 312.5,-165 312.5,-165 318.5,-165 324.5,-171 324.5,-177 324.5,-177 324.5,-191 324.5,-191 324.5,-197 318.5,-203 312.5,-203"/>
+<text text-anchor="middle" x="192" y="-187.4" font-family="DejaVu Sans" font-size="12.00">B = 27 &#160;• &#160;2,925 increasing triples</text>
+<text text-anchor="middle" x="192" y="-174.4" font-family="DejaVu Sans" font-size="12.00">Distinct residue pairs modulo 4 per guard</text>
 </g>
 <!-- p -->
 <g id="node2" class="node">
