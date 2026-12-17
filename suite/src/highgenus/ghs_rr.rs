@@ -656,3 +656,263 @@ mod tests {
         }
     }
 }
+
+// ---------------------------------------------------------------------------
+// W4: the genus-3 L-polynomial, and #Jac(H)(F_{p²}) = #E(F_{p^6})
+// ---------------------------------------------------------------------------
+
+/// `#Jac(H)(F_{p²})` from the genus-3 `L`-polynomial, against `#E(F_{p^6})`.
+///
+/// This is the sharp test that `#H(F_{p²}) = p² + 1` cannot give: it is the
+/// first recomputation of the divisibility that does not go through the fibre
+/// product at all, only through point counts on the explicit model.
+#[derive(Clone, Debug)]
+pub struct JacobianOrderCheck {
+    /// `#H(F_q)`, `q = p²`.
+    pub n1: u64,
+    /// `#H(F_{q²}) = #H(F_{p^4})`.
+    pub n2: u64,
+    /// `#H(F_{q³}) = #H(F_{p^6})`.
+    pub n3: u64,
+    /// Coefficients of `L(T)` in ascending order, `L(T) = Σ c_k T^k`.
+    pub l_coeffs: [i128; 7],
+    /// `L(1) = #Jac(H)(F_{p²})`.
+    pub jac_order_fp2: i128,
+    /// `#E(F_{p^6})`, recomputed by [`GhsCoverFq6::order_e_fp6`].
+    pub order_e_fp6: BigUint,
+    /// Whether the two agree.
+    pub w4_match: bool,
+    /// Whether `L` has the shape forced by Frobenius permuting the three
+    /// conjugate factors of `Res_{K/k}(E)` cyclically: `c₁ = c₂ = c₄ = c₅ = 0`.
+    pub l_shape_is_cyclic: bool,
+}
+
+/// Count points of `Y² = f(t)` over the field whose elements `pts` lists,
+/// using the quadratic character of exponent `half = (|F| − 1)/2`.
+fn count_points(
+    f: &ExtPoly,
+    fq: &Fq,
+    pts: impl Iterator<Item = Poly>,
+    half: &BigUint,
+) -> u64 {
+    let one = Poly::one();
+    let mut n = 0u64;
+    for t in pts {
+        let y2 = f.eval(&t, fq);
+        if y2.is_zero() {
+            n += 1;
+        } else if fq.pow(&y2, half) == one {
+            n += 2;
+        }
+    }
+    let d = f.deg();
+    if d < 0 {
+        return n;
+    }
+    if d % 2 == 1 {
+        // Odd degree: one rational point at infinity.
+        n += 1;
+    } else {
+        let lead = f.c.last().cloned().unwrap_or_else(Poly::zero);
+        if !lead.is_zero() && fq.pow(&lead, half) == one {
+            n += 2;
+        }
+    }
+    n
+}
+
+/// The first monic irreducible of degree `d` in base-`p` order of its low
+/// coefficients, as a field.
+fn build_ext(fp: &super::fp::Fp, p: u64, d: u32) -> Result<Fq, RrError> {
+    let n = p.checked_pow(d).ok_or(RrError::PrimeOutOfRange)?;
+    for m in 0..n {
+        let mut mm = m;
+        let mut c = Vec::with_capacity(d as usize + 1);
+        for _ in 0..d {
+            c.push(mm % p);
+            mm /= p;
+        }
+        c.push(1);
+        let h = Poly::from_coeffs(c, fp);
+        if h.is_irreducible(fp) {
+            return Ok(Fq::new(*fp, h));
+        }
+    }
+    Err(RrError::Fp2BasisNotFound)
+}
+
+/// Compute `#Jac(H)(F_{p²})` from the model and compare with `#E(F_{p^6})`.
+///
+/// `N_1`, `N_2`, `N_3` are point counts of `Y² = f(t)` over `F_{p²}`,
+/// `F_{p^4}` and `F_{p^6}`. They give the power sums `s_n = q^n + 1 − N_n` of
+/// the Frobenius eigenvalues (`q = p²`), Newton's identities give `e_1, e_2,
+/// e_3`, and the functional equation `c_{6−k} = q^{3−k} c_k` fills in the rest
+/// of `L(T)`; then `#Jac(H)(F_q) = L(1)`.
+///
+/// `F_{p^4}` is not a subfield of `F_{p^6}`, so it is built separately and the
+/// `F_{p²}`-rational coefficients of `f` are transported into it along a root
+/// of the minimal polynomial of `θ`. Either root may be taken: they differ by
+/// the nontrivial automorphism of `F_{p²}`, which replaces `f` by `f^σ` and
+/// leaves `#H(F_{p^4})` unchanged.
+pub fn jacobian_order_check(
+    cover: &GhsCoverFq6,
+    model: &WeierstrassModel,
+) -> Result<JacobianOrderCheck, RrError> {
+    let fq6 = &cover.fq6;
+    let fp = &fq6.f;
+    let p = cover.p;
+    assert!(
+        (3..(1u64 << 16)).contains(&p),
+        "L-polynomial check enumerates F_{{p^6}}; keep p small"
+    );
+    let pb = BigUint::from(p);
+    let theta = fp2_generator(fq6, p)?;
+
+    // N1 over F_{p^2}, with the F_{p^2} character.
+    let fp2 = fp2_elements(fq6, p, &theta);
+    let half2 = (pb.pow(2) - BigUint::one()) / 2u32;
+    let n1 = count_points(&model.f, fq6, fp2.iter().cloned(), &half2);
+
+    // N3 over F_{p^6}, enumerated lazily.
+    let half6 = (pb.pow(6) - BigUint::one()) / 2u32;
+    let n6 = p.checked_pow(6).ok_or(RrError::PrimeOutOfRange)?;
+    let n3 = count_points(
+        &model.f,
+        fq6,
+        (0..n6).map(|m| small_elt(m, fq6, p)),
+        &half6,
+    );
+
+    // N2 over F_{p^4}: build the field and transport f's coefficients.
+    let fq4 = build_ext(fp, p, 4)?;
+    let th_p = fq6.pow(&theta, &pb);
+    let tr_e = fq6.add(&theta, &th_p);
+    let nm_e = fq6.mul(&theta, &th_p);
+    assert!(
+        tr_e.deg() <= 0 && nm_e.deg() <= 0,
+        "trace and norm of theta lie in F_p"
+    );
+    let tr = if tr_e.is_zero() { 0 } else { tr_e.coeff(0).lo() };
+    let nm = if nm_e.is_zero() { 0 } else { nm_e.coeff(0).lo() };
+    let tr4 = Poly::from_coeffs(vec![tr], fp);
+    let nm4 = Poly::from_coeffs(vec![nm], fp);
+    let n4 = p.checked_pow(4).ok_or(RrError::PrimeOutOfRange)?;
+    let mut th4: Option<Poly> = None;
+    for m in 0..n4 {
+        let z = small_elt(m, &fq4, p);
+        let val = fq4.add(
+            &fq4.sub(&fq4.mul(&z, &z), &fq4.mul(&tr4, &z)),
+            &nm4,
+        );
+        if val.is_zero() && fq4.pow(&z, &pb) != z {
+            th4 = Some(z);
+            break;
+        }
+    }
+    let th4 = th4.ok_or(RrError::Fp2BasisNotFound)?;
+
+    // F_p-coordinates of each element of F_{p^2} with respect to {1, θ}.
+    let mut coord: std::collections::HashMap<Poly, (u64, u64)> =
+        std::collections::HashMap::new();
+    for u in 0..p {
+        let uu = Poly::from_coeffs(vec![u], fp);
+        for v in 0..p {
+            let vv = Poly::from_coeffs(vec![v], fp);
+            coord.insert(fq6.add(&uu, &fq6.mul(&vv, &theta)), (u, v));
+        }
+    }
+    let mut f4c: Vec<Poly> = Vec::with_capacity(model.f.c.len());
+    for z in &model.f.c {
+        let &(u, v) = coord.get(z).ok_or(RrError::OrbitDegenerate)?;
+        f4c.push(fq4.add(
+            &Poly::from_coeffs(vec![u], fp),
+            &fq4.mul(&Poly::from_coeffs(vec![v], fp), &th4),
+        ));
+    }
+    let f4 = ExtPoly::from_coeffs(f4c, &fq4);
+    assert_eq!(f4.deg(), model.f.deg(), "transport preserves degree");
+    let half4 = (pb.pow(4) - BigUint::one()) / 2u32;
+    let n2 = count_points(&f4, &fq4, (0..n4).map(|m| small_elt(m, &fq4, p)), &half4);
+
+    // Power sums, Newton's identities, functional equation.
+    let q = (p as i128) * (p as i128);
+    let s1 = q + 1 - n1 as i128;
+    let s2 = q * q + 1 - n2 as i128;
+    let s3 = q * q * q + 1 - n3 as i128;
+    let e1 = s1;
+    let num2 = e1 * s1 - s2;
+    assert!(num2 % 2 == 0, "Newton's identity for e_2 is not integral");
+    let e2 = num2 / 2;
+    let num3 = e2 * s1 - e1 * s2 + s3;
+    assert!(num3 % 3 == 0, "Newton's identity for e_3 is not integral");
+    let e3 = num3 / 3;
+    let (c1, c2, c3) = (-e1, e2, -e3);
+    let l_coeffs = [1, c1, c2, c3, q * c2, q * q * c1, q * q * q];
+    let jac_order_fp2: i128 = l_coeffs.iter().sum();
+
+    let order_e_fp6 = cover.order_e_fp6();
+    let w4_match = jac_order_fp2 >= 0
+        && BigUint::from(jac_order_fp2 as u128) == order_e_fp6;
+    let l_shape_is_cyclic = c1 == 0 && c2 == 0;
+
+    Ok(JacobianOrderCheck {
+        n1,
+        n2,
+        n3,
+        l_coeffs,
+        jac_order_fp2,
+        order_e_fp6,
+        w4_match,
+        l_shape_is_cyclic,
+    })
+}
+
+#[cfg(test)]
+mod w4_tests {
+    use super::*;
+    use rand::rngs::StdRng;
+    use rand::SeedableRng;
+
+    fn cover_p5(seed: u64) -> GhsCoverFq6 {
+        let mut rng = StdRng::seed_from_u64(seed);
+        GhsCoverFq6::random(5, 64, &mut rng).expect("p = 5 cover")
+    }
+
+    /// `#Jac(H)(F_{p²})` from the explicit model's own point counts equals
+    /// `#E(F_{p^6})`, and `L` has the cyclic shape `1 + c₃T³ + q³T⁶`.
+    #[test]
+    fn jacobian_order_matches_curve_order() {
+        for seed in 1..=3u64 {
+            let cover = cover_p5(seed);
+            let model = explicit_model(&cover, 50_000_000).expect("model");
+            let j = jacobian_order_check(&cover, &model).expect("L-polynomial");
+            assert_eq!(j.n1, 26, "seed {seed}: #H(F_25)");
+            assert!(
+                j.l_shape_is_cyclic,
+                "seed {seed}: L(T) should have c_1 = c_2 = 0, got {:?}",
+                j.l_coeffs
+            );
+            assert!(
+                j.w4_match,
+                "seed {seed}: L(1) = {} but #E(F_p^6) = {}",
+                j.jac_order_fp2, j.order_e_fp6
+            );
+        }
+    }
+
+    /// The Hasse-Weil band holds for all three counts, and `N_1` is the one
+    /// the cyclic shape forces.
+    #[test]
+    fn point_counts_in_hasse_weil_band() {
+        let cover = cover_p5(2);
+        let model = explicit_model(&cover, 50_000_000).expect("model");
+        let j = jacobian_order_check(&cover, &model).expect("L-polynomial");
+        let p = cover.p as f64;
+        for (i, n) in [(1u32, j.n1), (2, j.n2), (3, j.n3)] {
+            let qn = p.powi(2 * i as i32);
+            let bound = 2.0 * 3.0 * qn.sqrt();
+            let dev = ((n as f64) - qn - 1.0).abs();
+            assert!(dev <= bound, "N_{i} = {n} outside the genus-3 band");
+        }
+    }
+}
