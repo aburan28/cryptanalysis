@@ -4,6 +4,7 @@ export SOURCE_DATE_EPOCH := 1797292800
 
 audit:
 	python3 replay.py
+	node capacity.mjs
 
 proof:
 	timeout 600 python3 verify_lean.py
