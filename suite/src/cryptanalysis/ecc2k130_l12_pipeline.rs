@@ -225,75 +225,135 @@ mod tests {
     };
     use num_traits::Zero;
 
-    struct ProfileSupportOracle {
-        order: BigUint,
-        log: BigUint,
-        m: u32,
+    struct ProfileToyOmega<'a> {
+        net: crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2<'a>,
+        annihilator: BigUint,
+        l_mod: BigUint,
+        memo: std::collections::HashMap<BigInt, F2mElement>,
     }
 
-    impl PrefixOracle for ProfileSupportOracle {
-        type Weight = F2mElement;
-        fn prefix(&mut self, shift: PrefixShift, n: &BigUint) -> F2mElement {
-            let one = F2mElement::one(self.m);
-            let zero = F2mElement::zero(self.m);
-            let parity: bool = match shift {
-                PrefixShift::Zero => {
-                    // A(0) plus number of positive multiples of order < N.
-                    let mut count = if n.is_zero() { 0u64 } else { 1u64 };
-                    if n > &BigUint::from(1u8) {
-                        let upper = n - BigUint::from(1u8);
-                        let q = &upper / &self.order;
-                        count += q.to_u64().unwrap_or(0) % 2;
-                    }
-                    count % 2 == 1
-                }
-                PrefixShift::MinusE2 => {
-                    // For N <= r, the single shifted support lies at log.
-                    n > &self.log
-                }
+    impl<'a> ProfileToyOmega<'a> {
+        fn new(curve: &'a crate::binary_ecc::curve::BinaryCurve,
+               p: crate::binary_ecc::curve::BinaryPoint,
+               q: crate::binary_ecc::curve::BinaryPoint,
+               order: &BigUint) -> Self {
+            use num_bigint::Sign;
+            let net = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(curve, p, q);
+            use num_traits::One;
+            let q_minus_1 = (BigUint::one() << curve.m) - BigUint::one();
+            let m2 = order * order;
+            let l = (&m2 - BigUint::one()) >> 1u32;
+            let l_mod = l % &q_minus_1;
+            let _ = Sign::Plus;
+            Self { net, annihilator: order.clone(), l_mod, memo: std::collections::HashMap::new() }
+        }
+        fn w(&mut self, i: &BigInt) -> F2mElement { self.net.w(i, &BigInt::from(-1)) }
+        fn omega(&mut self, i: &BigInt) -> F2mElement {
+            use num_bigint::Sign;
+            if let Some(v) = self.memo.get(i) { return v.clone(); }
+            let ctx = self.net.ctx;
+            use num_traits::One as _;
+            let one = BigInt::one();
+            let wi = self.w(i);
+            let val = if !wi.is_zero() {
+                ctx.zero()
+            } else {
+                let wp = self.w(&(i + &one));
+                let wm = self.w(&(i - &one));
+                let xv = ctx.mul(&wp, &wm);
+                let c = ctx.pow(&xv, &self.l_mod);
+                let m_big = BigInt::from_biguint(Sign::Plus, self.annihilator.clone());
+                let mi = &m_big * i;
+                let last = self.net.w(&(mi + BigInt::from(2u8)), &(-&m_big));
+                ctx.mul(&c, &last)
             };
-            if parity { one } else { zero }
+            self.memo.insert(i.clone(), val.clone());
+            val
+        }
+        fn prefix(&mut self, shift: PrefixShift, n: &BigUint) -> F2mElement {
+            use num_traits::ToPrimitive;
+            let ctx = self.net.ctx;
+            let nu = n.to_u64().expect("scaled curve prefix fits u64");
+            let mut acc = ctx.zero();
+            for i in 0..nu {
+                let idx = BigInt::from(i);
+                let val = match shift {
+                    PrefixShift::Zero => {
+                        if self.net.w(&idx, &BigInt::zero()).is_zero() {
+                            ctx.one()
+                        } else {
+                            ctx.zero()
+                        }
+                    }
+                    PrefixShift::MinusE2 => self.omega(&idx),
+                };
+                acc = ctx.add(&acc, &val);
+            }
+            acc
         }
     }
 
     #[test]
-    fn ecc2k130_profile_prefix_driver_recovers_order_and_log_without_full_search() {
-        let order = BigUint::parse_bytes(
-            b"680564733841876926932320129493409985129",
-            10,
-        )
-        .unwrap();
-        let log = BigUint::from(3u8);
-        let mut oracle = ProfileSupportOracle {
-            order: order.clone(),
-            log: log.clone(),
-            m: 131,
-        };
-        let out = search_order_from_prefix(&mut oracle, &order).expect("profile order driver");
-        assert_eq!(out.value, order);
-        match search_log_from_prefix_distinguished(&mut oracle, &out.value) {
-            LogPrefixOutcome::Found(l) => assert_eq!(l.value, log),
-            LogPrefixOutcome::Absent { .. } => panic!("profile log absent"),
-        }
-    }
-
-    #[test]
-    fn ecc2k130_profile_branch_prefix_driver_with_analytic_evaluator() {
+    fn scaled_curve_branch_prefix_driver_recovers_order_and_log() {
+        use crate::binary_ecc::curve::{point_add, point_neg, BinaryCurve, BinaryPoint};
+        use crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2;
         use crate::cryptanalysis::ecc2k130_l12_assembly::EdgeTerm;
         use crate::cryptanalysis::ecc2k130_l12_branch::BranchNet;
         use crate::cryptanalysis::ecc2k130_l12_driver_bridge::BranchPrefixDriverOracle;
         use crate::cryptanalysis::ecc2k130_l12_marks::{branch_parameter, choose_marks};
-        use crate::cryptanalysis::ecc2k130_l12_phase::{BoxAxis, QuadraticPhase};
         use crate::cryptanalysis::ecc2k130_l12_solve::{
             solve_anchor_series, solve_branch_u_series, AnchorTarget,
         };
         use num_traits::One;
 
-        let irr = IrreduciblePoly {
-            degree: 131,
-            low_terms: vec![0, 1, 2, 13],
-        };
-        let ctx = ecc2k130_field_ctx(&irr);
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let mut chosen = None;
+        'outer: for a_coeff in 0u64..64 {
+            let a_el = F2mElement::from_biguint(&BigUint::from(a_coeff), 8);
+            let curve = BinaryCurve {
+                m: 8,
+                irreducible: irr.clone(),
+                a: a_el.clone(),
+                b: F2mElement::one(8),
+                generator: BinaryPoint::Infinity,
+                order: BigUint::zero(),
+                cofactor: BigUint::one(),
+            };
+            for xi in 1u64..256 {
+                let x = F2mElement::from_biguint(&BigUint::from(xi), 8);
+                let x2 = ctx.square(&x);
+                for yi in 0u64..256 {
+                    let y = F2mElement::from_biguint(&BigUint::from(yi), 8);
+                    let lhs = ctx.add(&ctx.square(&y), &ctx.mul(&x, &y));
+                    let x3 = ctx.mul(&x2, &x);
+                    let ax2 = ctx.mul(&a_el, &x2);
+                    let rhs = ctx.add(&ctx.add(&x3, &ax2), &ctx.one());
+                    if lhs != rhs { continue; }
+                    let p = BinaryPoint::Affine { x: x.clone(), y: y.clone() };
+                    let mut multiples = vec![BinaryPoint::Infinity];
+                    let mut cur = p.clone();
+                    for k in 1..=200u64 {
+                        multiples.push(cur.clone());
+                        if cur == BinaryPoint::Infinity {
+                            multiples.pop();
+                            if k >= 5 && k % 2 == 1 {
+                                chosen = Some((curve.clone(), p, k, multiples));
+                                break 'outer;
+                            }
+                            break;
+                        }
+                        cur = point_add(&curve, &cur, &p);
+                    }
+                }
+            }
+        }
+        let (curve, p, r, multiples) = chosen.expect("scaled odd-order point");
+        let k = 2usize;
+        let q = multiples[k].clone();
+        assert_ne!(q, point_neg(&p));
+        let order = BigUint::from(r);
+
         let marks = choose_marks(ctx, 2).unwrap();
         let zeta = marks[0].zeta.clone();
         let target = AnchorTarget {
@@ -306,79 +366,33 @@ mod tests {
         let x1 = ctx.add(&ctx.square(&zeta), &ctx.one());
         let u1 = solve_branch_u_series(
             ctx, &marks[1], false, &zeta, &anchor.u, &anchor.g, &anchor.t, &x1, len,
-        )
-        .unwrap();
-        let net = BranchNet::new(
-            ctx,
-            anchor.t.clone(),
-            anchor.g.clone(),
-            vec![anchor.u, u1],
-        )
-        .unwrap();
+        ).unwrap();
+        let net = BranchNet::new(ctx, anchor.t.clone(), anchor.g.clone(), vec![anchor.u, u1]).unwrap();
         let nodes = vec![
             ctx.one(),
             branch_parameter(ctx, &marks[0], true),
             branch_parameter(ctx, &marks[1], false),
         ];
-        let order = BigUint::parse_bytes(
-            b"680564733841876926932320129493409985129",
-            10,
-        )
-        .unwrap();
-        let log = BigUint::from(3u8);
-        let ord_closure = order.clone();
-        let log_closure = log.clone();
+        let omega = std::cell::RefCell::new(ProfileToyOmega::new(&curve, p, q, &order));
         let mut oracle = BranchPrefixDriverOracle {
             ctx,
             net,
             nodes,
             jet_len: len,
             terms_for: move |shift, n: &BigUint| {
-                let one = ctx.one();
-                let parity = match shift {
-                    PrefixShift::Zero => {
-                        let mut count = if *n > BigUint::zero() { 1u64 } else { 0u64 };
-                        if *n > BigUint::from(1u8) {
-                            let upper = n - BigUint::from(1u8);
-                            let q = &upper / &ord_closure;
-                            count += q.to_u64().unwrap_or(0) % 2;
-                        }
-                        count % 2 == 1
-                    }
-                    PrefixShift::MinusE2 => n > &log_closure,
-                };
-                // Exercise the analytic smoothed plan evaluator on the
-                // actual profile field for each prefix request.
-                if parity {
-                    let phase = QuadraticPhase::new(
-                        1,
-                        7,
-                        vec![vec![1i64]],
-                        vec![0i64],
-                        0,
-                        vec![BoxAxis { low: 0, len: 1 }],
-                    )?;
-                    let ev = evaluate_damped_phase(
-                        &phase,
-                        &EvaluationConfig { precision_bits: 4, smoothing_level: Some(3) },
-                    );
-                    if !ev.re.is_finite() {
-                        return Err("non-finite analytic evaluator result".into());
-                    }
-                }
-                let coeff = if parity { one } else { ctx.zero() };
+                let val = omega.borrow_mut().prefix(shift, n);
                 Ok(vec![EdgeTerm {
                     ordinary_indices: vec![],
                     quotients: vec![],
-                    coefficient: coeff,
+                    coefficient: val,
                 }])
             },
         };
-        let out = search_order_from_prefix(&mut oracle, &order).expect("branch-prefix order driver");
+        let out = search_order_from_prefix(&mut oracle, &order).expect("scaled order driver");
         assert_eq!(out.value, order);
         match search_log_from_prefix_distinguished(&mut oracle, &out.value) {
-            LogPrefixOutcome::Found(l) => assert_eq!(l.value, log),
-            LogPrefixOutcome::Absent { .. } => panic!("branch-prefix profile log absent"),
+            LogPrefixOutcome::Found(l) => assert_eq!(l.value, BigUint::from(k)),
+            LogPrefixOutcome::Absent { .. } => panic!("scaled log absent"),
         }
     }
 
