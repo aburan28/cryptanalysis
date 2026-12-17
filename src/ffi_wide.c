@@ -93,7 +93,13 @@ int caw_is_identity(const caw_ctx *ctx, const uint64_t a[9])
 {
     ca_clear_error();
     ca_welem e;
-    DEC(ctx, e, a);
+    /* A predicate, not a status: DEC would return CA_ERR_INVALID, which is 1
+     * and so indistinguishable from "true", making an off-curve point report
+     * itself as the identity.  Answer 0, as ca_ctx_is_identity does. */
+    if (!ca_wgroup_encode(&ctx->g, &e, a)) {
+        ca_set_error("element is not in the group");
+        return 0;
+    }
     return ca_wgroup_is_identity(&ctx->g, &e);
 }
 
@@ -133,8 +139,12 @@ int caw_equal(const caw_ctx *ctx, const uint64_t a[9], const uint64_t b[9])
 {
     ca_clear_error();
     ca_welem ea, eb;
-    DEC(ctx, ea, a);
-    DEC(ctx, eb, b);
+    /* As caw_is_identity: CA_ERR_INVALID is 1, so an unencodable operand
+     * used to compare equal to everything.  Answer 0, as ca_ctx_equal does. */
+    if (!ca_wgroup_encode(&ctx->g, &ea, a) || !ca_wgroup_encode(&ctx->g, &eb, b)) {
+        ca_set_error("element is not in the group");
+        return 0;
+    }
     return ca_wgroup_equal(&ctx->g, &ea, &eb);
 }
 

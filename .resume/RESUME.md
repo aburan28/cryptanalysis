@@ -1,96 +1,143 @@
-# Resume: cryptanalysis @ feat/supersingular-vectorization-20261211
+# Resume: cryptanalysis @ research/prime-graeffe-membership-20261214
 
 ## Goal
-Implement the HyperSolver paper's (Panny–Rueger–Sferlazza–Udovenko, Dec 2026)
-§4 "vectorization" phase in Rust: the second Delfs–Galbraith phase that finds
-the horizontal F_p-isogeny path between two oriented supersingular curves via
-the paper's optimized meet-in-the-middle over action boxes (Definition 4.1 /
-Algorithm 3). The (2,3)-ladder search phase is already merged (PR #2587,
-#2597); this completes the attack's path-recovery stage at the j-invariant
-level. Tracking: PR #2599, branch
-`feat/supersingular-vectorization-20261211`, Conductor task T-185.
+Answer the cost question of `LEAD-ICP-shared-coefficient-membership`: is membership of
+*all* roots of a monic polynomial `C` of degree `m` in a Kummer or Dickson tower factor
+base `V = {x in F_p : M_t(x) = c_top}` testable by `t` Graeffe steps in `O(t m^2)` field
+operations, with exact agreement against root-finding and the quotient-ring tower test,
+and does the symbolic (unknown-coefficient) system share the quotient-ring tower's
+degree growth? Prime-field index-calculus workstream, wave 3. Worktree
+`/home/adamburan/work/wt-prime-graeffe-membership-20261214`, branch
+`research/prime-graeffe-membership-20261214`, draft PR
+https://github.com/isogeny-labs/cryptanalysis/pull/2884, Conductor task `T-788`.
 
 ## Lead / hypothesis
-The action box of reachable j-invariants, built by repeatedly applying the
-F_p-rational ℓ-isogeny neighbourhood (roots of Φ_ℓ(X, j) in F_p — the j-level
-superset of the paper's oriented ideal actions), meets in the middle when two
-boxes are grown from the two endpoints to half the connecting degree.
-Hypothesis (confirmed): on toy instances the meet-in-the-middle finds a
-genuine isogeny path every time, verified step-by-step by
-Φ_ℓ(path_i, path_{i+1}) = 0.
+Lead source: the orchestrator brief for wave 3 of the prime-field IC workstream
+(`briefs/LEAD_X_GRAEFFE.md`), and the README frozen in
+`research/prime_field_graeffe_membership_20261214/README.md` (commit `ec4cdba21`). The
+adjacent, already-measured lead `research/prime_field_qrs_tower_split_20261213/`
+(PROTOCOL.md section 2, M1) states the native membership test this lead is the cost
+question for: "All roots of `C` lie in `V` iff `C | M_t - c_top` iff the tower `R^(0) = x`,
+`R^(k+1) = (R^(k))^2 (-2) mod C` ends at the constant `c_top`." Hypothesis: the Graeffe
+transform `G(C)(x^2) = (-1)^m C(x) C(-x)` (Kummer step), composed with a Taylor shift
+`x -> x + 2` (Dickson step), decides the same membership in `t` steps and fewer field
+multiplications, and the two symbolic towers share a per-level doubling of total degree in
+the unknown coefficients.
+Confirms the lead: exact agreement on squarefree inputs plus a lower multiplication count.
+Kills the lead: any disagreement with root-finding on a squarefree input (falsifier F1),
+or a per-step cost whose fitted exponent in `m` falls outside `[1.8, 2.2]` (F2).
+Expected genuine gap: the quotient-ring test is *strictly stronger* -- it also enforces
+squarefreeness (`M_t - c_top` is squarefree), which the Graeffe test does not.
+Preregistered as prediction P2 / falsifier F4.
+Closed-form expectation to be checked by measurement (dense counting, cold target):
+`mul_graeffe(m,t) = t (m+1)^2 + m(m+1)/2` for Kummer, plus `t m(m+1)/2` Taylor-shift work
+for Dickson; `mul_qring(m,t) = t (3m^2 - m)/2` in both towers. On the registered panel
+(`m <= 8`, `t <= 8`) that makes the full-convolution Graeffe arm dearer than the
+quotient-ring tower in most cells, so the cost half of the hypothesis may fail even if the
+identity half holds; this is recorded as an expectation only, no number is measured yet.
 
 ## Spec
-`research/hypersolver-vectorization-20261211/REPORT.md` (exploratory:
-protocol and results published together). Scope: general Φ_ℓ via q-series
-linear solve in `suite/src/cryptanalysis/modular_polynomial.rs`, action boxes
-+ MITM + path verification in
-`suite/src/cryptanalysis/supersingular_ladder/vectorization.rs`, demo in
-` suite/examples/hypersolver_vectorization_demo.rs`. Out of scope (recorded
-in REPORT.md): class-group/ideal bookkeeping (oriented ideal actions proper),
-ladder→vectorization end-to-end wiring, CUDA (§5), quaternion
-post-processing (§6), levels > 17 (need CRT/p-adic lifting), incremental
-alternating box growth.
+Protocol: `research/prime_field_graeffe_membership_20261214/PROTOCOL.md` (frozen before any
+measurement). Seeds: `research/prime_field_graeffe_membership_20261214/SEEDS.json`,
+schema `experiment-seeds/v1`, PRNG splitmix64 v1, root
+`5be2ffb044aff8e0beedaefa15c5121a2690038b5ca281cdd1425aa0d2600327`, child streams derived as
+`SHA256("<stream-name>" || root)`.
+Instances (public synthetic toy fixtures, reused from the adjacent lead so the two are
+comparable): K1 Kummer `p = 12289`, `y^2 = x^3 + 3x + 9`, `n = 12143`; D1 Dickson
+`p = 8191`, `y^2 = x^3 + 3x + 2`, `n = 8219`; K3 hold-out Kummer `p = 40961`, `a = 3`,
+`b` and `n` derived by the binary after the freeze commit.
+Arms: `graeffe` (candidate, full convolution), `graeffe_sym` (supplementary symmetric form,
+not registered), `qring` (strongest existing native baseline, the adjacent lead's test),
+`rootfind` (Cantor-Zassenhaus + per-root tower), and matched same-target negation-map
+Pollard rho in the same binary and process (context anchor only).
+Cost boundary: exact `F_p` mul / inv / add counters inside the membership call, cold per
+call; factor-base construction reported separately and never netted out.
 
 ## State
-- DONE and committed on this branch (see git log): Φ_ℓ machinery
-  (`phi_prime`, exact Z verification; Φ_2/Φ_3 reproduce the shipped tables,
-  Φ_5/Φ_7 compute and verify), `phi_table` generalised to any prime level
-  (cached), `vectorization.rs` (fp_l_neighbours, action-box BFS with
-  per-prime budgets, `mitm_path`, `verify_path`, seeded `random_fp_walk`
-  fixture), demo example, research note, 17 new tests (7 vectorization +
-  10 modular_polynomial) all passing.
-- Key bug found and fixed en route: `solve_moduli` computed `2 << 521 =
-  2^522` (composite!) instead of `2^521 − 1`; over a composite modulus the
-  Fermat inverses are invalid, so kernel/rank were garbage while the
-  no-inverse sanity check was correct. Now `(1 << 521) − 1` and
-  `(1 << 607) − 1` (Mersenne primes).
-- Demo prime: p = 999983 (≡ 11 mod 12; j = 1728 supersingular, rich
-  F_p-rational (2,3)-graph). The ladder demo's p = 1000003 cannot host an
-  F_p-rational walk from 1728 (no F_p 3-neighbour there) — scan evidence in
-  REPORT.md.
-- Gates: my files clippy-clean under `-D warnings` (the tree's 34 remaining
-  findings are pre-existing in untouched files under rustc 1.100); my files
-  fmt-clean (tree has pre-existing fmt findings in untouched files); demo
-  runs and verifies.
-- Full lib suite: 4091+ passing; the only failures are the KNOWN pre-existing
-  regression `highgenus::plane_trigonal::…genus_four_plane…` (bisected to
-  66aae4523, see `problems/highgenus-plane-trigonal-seed-regression.md`) and
-  a load-flaky `koblitz_symmetrised::gate_tests::gate_bench_…` (passes
-  standalone).
-- Remaining: push the branch (one ACTIVE.md commit was held for T-183's
-  ACTIVE.md claim — it has released), update the PR body (pcc lint-prose),
-  mark PR #2599 ready, `gh pr merge 2599 --auto --merge`, track to merge,
-  `coord_finish_work` for T-185.
+Protocol and seeds frozen and committed (`ec4cdba21`, `782ccbc0b`); WIP handoff commit
+`f3e653bb7` carried the crate and the Lean file. Conductor `T-788` claimed, scope
+`dir:research/prime_field_graeffe_membership_20261214` write_exclusive, PR #2884 linked.
+`git config core.hooksPath .githooks` enabled.
+Resumption session (pi, 2026-12-14 19:20 local = 2026-12-15 03:20 UTC onward):
+- Crate `native/graeffe-membership/` builds; 55 unit tests pass; `cargo clippy
+  --all-targets -- -D warnings` is clean. Built with rustc 1.100.1 called directly from
+  `~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin` because the `rustup` proxy
+  binary is missing from `~/.cargo/bin` on this host since about 2026-12-14 16:06 local
+  (every entry there is a dangling symlink); the shared home directory was not modified.
+- Defects found and fixed in the WIP code before any panel cell was run: (1) `poly.rs`
+  skipped zero coefficients, which made every arm's count depend on the planted structure
+  of the input (fixed: dense counting, closed-form costs pinned by unit tests);
+  (2) the Pollard rho arm kept one step table per target, so a restart fell back into the
+  same fruitless negation-map cycle and one unit-test target never solved (fixed: a fresh
+  step table from the `rho` stream at every restart); (3) the symbolic stage only noticed
+  the 120 s / 4 GiB censor after a level finished (fixed: the level is abandoned at the
+  limit, RSS guard at 3 GiB); (4) the msolve parser did not read msolve 0.9.4's real
+  output (fixed, with a unit test on the real format); (5) the msolve stage pinned CPU 22
+  (fixed: `GRAEFE_PIN_CPU`, this session uses CPU 21).
+- `origin/main` (307 commits ahead) merged into the branch; append-only docs kept on both
+  sides; `pcc/ledger.jsonl` re-chained with `tools/pcc/ledger_rebase.py --onto origin/main`
+  (main's 3824 entries as a byte-identical prefix plus this branch's 7 `bypass` records).
+- Lean `lean/GraeffeMembership.lean`: the WIP file does NOT build (five theorems carry
+  `sorryAx` after `grind` gave up, one `unfold` error); it only covers fixed degrees
+  `m = 2, 3, 4`. The brief's general theorem is being written: a minimal polynomial ring in
+  core Lean 4, `G^t(C) = prod (X - rho_i^{2^t})` by induction on `t`, and the membership
+  equivalence over a field.
+- No panel cell had been run by this session before 2026-12-15T03:55Z; **first full run**
+  (commit `cfe253079`, 03:55-04:06 UTC, 11 min): every registered cell ran, 7056 samples, 0
+  disagreements, P1/P2/P5 hold, P3 fails (Graeffe dearer than the quotient-ring tower in
+  78/84 cells, fitted exponent 1.585/1.643), P4 fails in 9 cells; its outputs are kept in
+  `data-run1/` (never committed: over the size threshold; store only).
+- Code then gained the report tables (`src/tables.rs`), the in-product guard and label offsets
+  (commit `7632272ae`); the **second and published run** uses exactly those sources and writes
+  `data/`, `results-summary.json`, `report.svg`, `report.pdf`, `data/tables.md`.
+Raw output lands in
+`research/prime_field_graeffe_membership_20261214/data/` (per-sample JSONL) and
+`results-summary.json`, `report.svg`, `report.pdf`; files over 64 KiB go to the private
+store `isogeny-labs/artifacts` with tracked `.artifacts.json` pointers (S3 is not to be
+relied on, owner direction 2026-12-14).
+
+Resumption (pi finisher, 2026-12-17 17:20 UTC onward): the four commits `4e3ccc186`, `390b24438`,
+`36d72d72e`, `889d9e439` (Lean general theorem, replay-check stage, published run, REPORT.md) were still
+unpushed and an `origin/main` merge was left in progress by the previous session; both were completed and
+pushed. The published run's 4 raw objects had never been committed to the artifacts store (they sat
+untracked in the local clone); they are now in `isogeny-labs/artifacts` study
+`20261216-prime-field-graeffe-membership` (PR #8, merged). `tests/independent_replay.rs` was added
+(no `src/` file changed, so the `source_sha256` pins in `results-summary.json` stay exact). The
+`docs/ACTIVE.md` line is unticked: `conductor check --scope path:docs/ACTIVE.md` exits 3 (T-706 holds
+the path write_exclusive). Decision unchanged: `negative-for-this-protocol`.
 
 ## Next steps
-1. `scripts/checkpoint.sh push` (this file included).
-2. Commit the working tree (vectorization.rs, modular_polynomial.rs,
-   supersingular_ladder/{mod,modular}.rs, demo, research note) and push.
-3. PR #2599: body update with evidence (tests, demo output, deviations),
-   mark ready, auto-merge, track to merge.
-4. Conductor: renew checkpoint while working, `coord_finish_work` with the
-   merge commit.
-
-Commands (from `suite/`):
-- `cargo test --release --lib supersingular_ladder::vectorization`
-- `cargo test --release --lib modular_polynomial`
-- `cargo run --release --example hypersolver_vectorization_demo`
-- `cargo clippy --release --lib --examples -- -D warnings` (tree-level
-  findings are pre-existing; check only my files)
-- `cargo fmt --check` (same caveat)
+1. (done 2026-12-17) Concluded the interrupted `origin/main` merge and merged the newer `origin/main`
+   (`fea3250bd`); pushed `5e482235f..fe206c81f`.
+2. (done 2026-12-17) Re-verified without re-running the panel: 59 unit tests + the new
+   `tests/independent_replay.rs` pass, clippy clean, fresh `lake build` 0 errors / 0 `sorryAx` /
+   19 theorems on the standard axioms; every headline number recomputed from the published rows.
+3. (done 2026-12-17) Published the 4 raw objects to `isogeny-labs/artifacts`, study
+   `20261216-prime-field-graeffe-membership` (PR `isogeny-labs/artifacts#8`, merged).
+4. Closing step: lint the PR body (`python3 tools/pcc/pcc.py lint-prose --stdin`), `gh pr edit 2884`,
+   `gh pr ready 2884`, `gh pr merge 2884 --auto --merge`, track to merge (poll about every 10 minutes,
+   up to 90 minutes), then `conductor task done` if the task exists (`T-788` is not found: 404).
 
 ## Runs in flight
-None. (All runs were short local cargo runs on this host; results are in the
-PR body and REPORT.md.)
+None. The published run (run 4) and its replay check are complete; no process of this study is running.
 
 ## Stop and success conditions
-Success criteria (a)–(c) all met: (a) phi_prime reproduces the shipped
-Φ_2/Φ_3 coefficient-for-coefficient and passes exact q-series verification
-for ℓ = 5, 7; (b) on seeded toy fixtures the MITM returns a path whose every
-step satisfies Φ_ℓ = 0 with the fixture endpoints; (c) my files clippy/fmt
-clean, PR ready and merging. Stop condition not triggered.
+Budget: single thread on CPU 21 only (never CPUs 0-3 / 32-35), under 4 GiB RSS, msolve
+timeout 60 s per call, symbolic level abandoned at 120 s wall or 3 GiB RSS; censored cells
+are kept and reported, never dropped or rerun for a better number.
+Success: every registered cell run or censored, with the preregistered predictions P1-P5
+each resolved by measurement and the decision recorded as positive /
+negative-for-this-protocol / obstructed / inconclusive.
+Failure (lead dies): falsifier F1 -- any `graeffe` vs `rootfind` disagreement on a
+squarefree input. Other falsifiers F2-F4 close individual predictions, not the lead.
+Stop rule: no cell is added to the panel after outcomes are seen; no seed is rerolled.
 
 ## Open questions
-None blocking. Follow-ups recorded in REPORT.md: oriented ideal actions
-(class-group arithmetic), live ladder→MITM endpoint wiring, CUDA layer,
-levels > 17.
+Whether the quotient-ring test's extra strength (it rejects repeated abscissae for free)
+is worth more to the index-calculus pipeline than any multiplication-count difference,
+since the adjacent lead relies on exactly that squarefreeness to kill the `m!` root-ordering
+multiplicity. The membership test is one inner step of relation collection: no end-to-end
+or sub-rho claim follows from any ratio measured here, and no `PCC-*` id is minted (no
+coordinate-input evaluator is built). Prediction P3's fitted `m`-exponent is expected to
+fall below 1.8 on the toy range because the per-step slope is exactly `(m+1)^2`; that
+outcome, if measured, is reported as written, not re-fitted.

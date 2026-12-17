@@ -1,0 +1,14 @@
+Finite cubic multiset grid — deterministic profile comparison
+
+Question. Can an order-preserving rectangular rank calculation reproduce the reduced grevlex basis from PR 2725 and the subsequent local quadratic algorithm within a strictly subquadratic field-operation bound? Scope is a polynomial ideal over a finite grid.
+
+The baseline and all ten fixtures come from the local study at commit 11dd2deee09a893836ea0d11f36e1ba8598dd878. sources.sha256 and baseline/basis.sha256 pin all inputs and recorded outputs. The baseline is retrospective. Use the same ordered fixture rows, target, polynomial conversion, field and arithmetic throughout. There are no seeds, random changes, private inputs, or timing comparisons. Results on the existing panel are exploratory. Prefixes are correlated.
+
+Run three arms in Rust with Rust standard library only.
+1. Frozen evaluation and sequential elimination from baseline/evaluation.rs.
+2. Split the same ordered columns recursively, keeping pivot rows and the ordered column profile. Use rectangular seven-product multiplication above a fixed shortest-dimension cutoff of 32. Recover only minimal heads by triangular solves.
+3. Same as 2 with exponent triples pruned when (i+1)(j+1)(k+1) exceeds s+1. Here s is the number of retained grid nodes computed independently in that arm.
+
+Require exact equality with all pinned basis coefficients, unit ideals included, and exact stage count replay of the baseline. Verify every evaluation vector against its relation, all prefix rank decisions against independent scalar elimination on small singular matrices, and odd matrix products against naive multiplication. Check empty shapes, dependent columns, zero rows and repeated coordinates. Record every actual regression. Field additions include subtractions. Inversions are marked separately and exponentiation products are charged to multiplications. Charge target, enumeration, column choice, matrix, factorization, coefficient recovery and final emission. Comparisons, indexing, memory and verification are excluded in every arm.
+
+Derive a worst-case proof independent of observed counts, including rectangular recurrences, coefficient solves and reductions. No inference about platform performance or asymptotic growth from ratios. If a later refinement is tested, preserve these arms and label the refinement exploratory.
