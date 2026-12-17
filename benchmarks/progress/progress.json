@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261215T0157Z-prime-table-ic-e2e-r1",
+  "latest_record": "20261216T2047Z-zhang-zs1a-weight-tables",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 95,
+    "measured": 100,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -2017,6 +2017,154 @@
     },
     {
       "better": "lower",
+      "first": 0.914,
+      "latest": 0.914,
+      "latest_derived": {},
+      "metric": "endtoend_wall_ratio_f14_nb52",
+      "points": [
+        {
+          "commit": "4e50ed7d8137",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0039Z-hec-explicitadd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.904,
+            0.921
+          ],
+          "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+          "value": 0.914
+        }
+      ],
+      "problem": "hec-g3-explicit-add-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0004,
+      "latest": 0.0004,
+      "latest_derived": {},
+      "metric": "fallback_rate_nb52",
+      "points": [
+        {
+          "commit": "4e50ed7d8137",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0039Z-hec-explicitadd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+          "value": 0.0004
+        }
+      ],
+      "problem": "hec-g3-explicit-add-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.662,
+      "latest": 0.662,
+      "latest_derived": {},
+      "metric": "ic_inv_ratio_f14_nb52",
+      "points": [
+        {
+          "commit": "4e50ed7d8137",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0039Z-hec-explicitadd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+          "value": 0.662
+        }
+      ],
+      "problem": "hec-g3-explicit-add-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.949,
+      "latest": 0.949,
+      "latest_derived": {},
+      "metric": "relation_mul_ratio_f14_nb52",
+      "points": [
+        {
+          "commit": "4e50ed7d8137",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0039Z-hec-explicitadd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+          "value": 0.949
+        }
+      ],
+      "problem": "hec-g3-explicit-add-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.955,
+      "latest": 0.955,
+      "latest_derived": {},
+      "metric": "total_fieldmul_ratio_f14_nb52",
+      "points": [
+        {
+          "commit": "4e50ed7d8137",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0039Z-hec-explicitadd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.954,
+            0.956
+          ],
+          "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+          "value": 0.955
+        }
+      ],
+      "problem": "hec-g3-explicit-add-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.031,
+      "latest": 0.031,
+      "latest_derived": {
+        "value_over_reference": 0.031
+      },
+      "metric": "total_vs_matched_rho_f14_nb52",
+      "points": [
+        {
+          "commit": "4e50ed7d8137",
+          "date": "2026-12-09",
+          "derived": {
+            "value_over_reference": 0.031
+          },
+          "n": 3,
+          "record": "20261209T0039Z-hec-explicitadd",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+          "value": 0.031
+        }
+      ],
+      "problem": "hec-g3-explicit-add-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
       "first": 0.500377404,
       "latest": 0.500377404,
       "latest_derived": {
@@ -2534,6 +2682,190 @@
         }
       ],
       "problem": "hec-g3-fp2-fastplaces-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.346,
+      "latest": 0.346,
+      "latest_derived": {},
+      "metric": "d2_relations_seconds_m1_over_m0_p197",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 0.346
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.363,
+      "latest": 0.363,
+      "latest_derived": {},
+      "metric": "d2_seconds_m1_over_m0_p101",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 0.363
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.38,
+      "latest": 0.38,
+      "latest_derived": {},
+      "metric": "d2_seconds_m1_over_m0_p163",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 0.38
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.398,
+      "latest": 0.398,
+      "latest_derived": {},
+      "metric": "d2_seconds_m1_over_m0_p197",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 0.398
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 108.17,
+      "latest": 108.17,
+      "latest_derived": {},
+      "metric": "d2_seconds_total_m0_p197",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 108.17
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 43.336,
+      "latest": 43.336,
+      "latest_derived": {},
+      "metric": "d2_seconds_total_m1_p197",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 43.336
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.18,
+      "latest": 0.18,
+      "latest_derived": {},
+      "metric": "fq2_mul_product_ratio_on_over_off_p101",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 0.18
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.935,
+      "latest": 0.935,
+      "latest_derived": {},
+      "metric": "walk_seconds_m1_over_m0_p163",
+      "points": [
+        {
+          "commit": "8cd8b688350e",
+          "date": "2026-12-15",
+          "derived": {},
+          "n": 3,
+          "record": "20261215T1721Z-hec-fq2mul",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+          "value": 0.935
+        }
+      ],
+      "problem": "hec-g3-fp2-mul-ab",
       "unit": "ratio"
     },
     {
@@ -4193,6 +4525,128 @@
       ],
       "problem": "hec-g3-relation-restart-comb-ab",
       "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.7999,
+      "latest": 0.7999,
+      "latest_derived": {},
+      "metric": "f14_nb52_relmul_on_over_off",
+      "points": [
+        {
+          "commit": "472bbd8a29a1",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0008Z-hec-fastsmooth-fastsmooth",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "fast-smooth per-trial 1-smoothness test (discriminant + Stickelberger parity) in genus-3 index-calculus decomposition. E0 output-identical in every pair; f14 total 0.83 / wall 0.82 at nb52 (robust measured improvement), f2 improves, walk arm null (P7 failed). Within-engine, toy sizes, one container.",
+          "value": 0.7999
+        }
+      ],
+      "problem": "hec-g3-smoothness-test-fast-smooth-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.8267,
+      "latest": 0.8267,
+      "latest_derived": {},
+      "metric": "f14_nb52_total_on_over_off",
+      "points": [
+        {
+          "commit": "472bbd8a29a1",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0008Z-hec-fastsmooth-fastsmooth",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.823,
+            0.828
+          ],
+          "summary": "fast-smooth per-trial 1-smoothness test (discriminant + Stickelberger parity) in genus-3 index-calculus decomposition. E0 output-identical in every pair; f14 total 0.83 / wall 0.82 at nb52 (robust measured improvement), f2 improves, walk arm null (P7 failed). Within-engine, toy sizes, one container.",
+          "value": 0.8267
+        }
+      ],
+      "problem": "hec-g3-smoothness-test-fast-smooth-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0252,
+      "latest": 0.0252,
+      "latest_derived": {
+        "value_over_reference": 0.0252
+      },
+      "metric": "f14_nb52_total_over_matched_rho",
+      "points": [
+        {
+          "commit": "472bbd8a29a1",
+          "date": "2026-12-09",
+          "derived": {
+            "value_over_reference": 0.0252
+          },
+          "n": 3,
+          "record": "20261209T0008Z-hec-fastsmooth-fastsmooth",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "fast-smooth per-trial 1-smoothness test (discriminant + Stickelberger parity) in genus-3 index-calculus decomposition. E0 output-identical in every pair; f14 total 0.83 / wall 0.82 at nb52 (robust measured improvement), f2 improves, walk arm null (P7 failed). Within-engine, toy sizes, one container.",
+          "value": 0.0252
+        }
+      ],
+      "problem": "hec-g3-smoothness-test-fast-smooth-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.8207,
+      "latest": 0.8207,
+      "latest_derived": {},
+      "metric": "f14_nb52_wall_on_over_off",
+      "points": [
+        {
+          "commit": "472bbd8a29a1",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0008Z-hec-fastsmooth-fastsmooth",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "fast-smooth per-trial 1-smoothness test (discriminant + Stickelberger parity) in genus-3 index-calculus decomposition. E0 output-identical in every pair; f14 total 0.83 / wall 0.82 at nb52 (robust measured improvement), f2 improves, walk arm null (P7 failed). Within-engine, toy sizes, one container.",
+          "value": 0.8207
+        }
+      ],
+      "problem": "hec-g3-smoothness-test-fast-smooth-ab",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.9947,
+      "latest": 0.9947,
+      "latest_derived": {},
+      "metric": "walk_nb40_total_on_over_off",
+      "points": [
+        {
+          "commit": "472bbd8a29a1",
+          "date": "2026-12-09",
+          "derived": {},
+          "n": 3,
+          "record": "20261209T0008Z-hec-fastsmooth-fastsmooth",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "fast-smooth per-trial 1-smoothness test (discriminant + Stickelberger parity) in genus-3 index-calculus decomposition. E0 output-identical in every pair; f14 total 0.83 / wall 0.82 at nb52 (robust measured improvement), f2 improves, walk arm null (P7 failed). Within-engine, toy sizes, one container.",
+          "value": 0.9947
+        }
+      ],
+      "problem": "hec-g3-smoothness-test-fast-smooth-ab",
+      "unit": "ratio"
     },
     {
       "better": "lower",
@@ -10646,6 +11100,239 @@
       ],
       "problem": "xedni:lift-success-toy-primes",
       "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 16.0,
+      "latest": 16.0,
+      "latest_derived": {},
+      "metric": "ecc2k130_weights_with_predicted_support",
+      "points": [
+        {
+          "commit": "7625d8a09b25",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": 16,
+          "record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Stage A: Zhang sphere-sum search layer confirmed exactly on the ECC2K-130 family at toy sizes (21/21 instances, 0 of 1,666,688 support violations, 16/16 controls failed as required) and on 16/16 planted ECC2K-130 weights at 131 bits; brute-force instrument, no cost claim",
+          "value": 16.0
+        }
+      ],
+      "problem": "zhang-l-half-sphere-sum-search-layer",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1978493.0,
+      "latest": 1978493.0,
+      "latest_derived": {},
+      "metric": "omega_evaluations_search",
+      "points": [
+        {
+          "commit": "7625d8a09b25",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": null,
+          "record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Stage A: Zhang sphere-sum search layer confirmed exactly on the ECC2K-130 family at toy sizes (21/21 instances, 0 of 1,666,688 support violations, 16/16 controls failed as required) and on 16/16 planted ECC2K-130 weights at 131 bits; brute-force instrument, no cost claim",
+          "value": 1978493.0
+        }
+      ],
+      "problem": "zhang-l-half-sphere-sum-search-layer",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "p1_support_violations",
+      "points": [
+        {
+          "commit": "7625d8a09b25",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": 17,
+          "record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Stage A: Zhang sphere-sum search layer confirmed exactly on the ECC2K-130 family at toy sizes (21/21 instances, 0 of 1,666,688 support violations, 16/16 controls failed as required) and on 16/16 planted ECC2K-130 weights at 131 bits; brute-force instrument, no cost claim",
+          "value": 0.0
+        }
+      ],
+      "problem": "zhang-l-half-sphere-sum-search-layer",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 21.0,
+      "latest": 21.0,
+      "latest_derived": {},
+      "metric": "p2_instances_recovered",
+      "points": [
+        {
+          "commit": "7625d8a09b25",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": 21,
+          "record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Stage A: Zhang sphere-sum search layer confirmed exactly on the ECC2K-130 family at toy sizes (21/21 instances, 0 of 1,666,688 support violations, 16/16 controls failed as required) and on 16/16 planted ECC2K-130 weights at 131 bits; brute-force instrument, no cost claim",
+          "value": 21.0
+        }
+      ],
+      "problem": "zhang-l-half-sphere-sum-search-layer",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 2643.7,
+      "latest": 2643.7,
+      "latest_derived": {},
+      "metric": "run_wall",
+      "points": [
+        {
+          "commit": "7625d8a09b25",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": null,
+          "record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Stage A: Zhang sphere-sum search layer confirmed exactly on the ECC2K-130 family at toy sizes (21/21 instances, 0 of 1,666,688 support violations, 16/16 controls failed as required) and on 16/16 planted ECC2K-130 weights at 131 bits; brute-force instrument, no cost claim",
+          "value": 2643.7
+        }
+      ],
+      "problem": "zhang-l-half-sphere-sum-search-layer",
+      "unit": "wall_s"
+    },
+    {
+      "better": "neutral",
+      "first": 70425621.0,
+      "latest": 70425621.0,
+      "latest_derived": {},
+      "metric": "sphere_queries",
+      "points": [
+        {
+          "commit": "7625d8a09b25",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": null,
+          "record": "20261216T1844Z-zhang-stage-a-sphere-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Stage A: Zhang sphere-sum search layer confirmed exactly on the ECC2K-130 family at toy sizes (21/21 instances, 0 of 1,666,688 support violations, 16/16 controls failed as required) and on 16/16 planted ECC2K-130 weights at 131 bits; brute-force instrument, no cost claim",
+          "value": 70425621.0
+        }
+      ],
+      "problem": "zhang-l-half-sphere-sum-search-layer",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 27.0,
+      "latest": 27.0,
+      "latest_derived": {},
+      "metric": "cells",
+      "points": [
+        {
+          "commit": "c71fcb5601f3",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": null,
+          "record": "20261216T2047Z-zhang-zs1a-weight-tables",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-1a: minimal common-weight table length H_min(B,h) tracks the orbit-row count B^h/(4^h h!) up to the paper's Theta(h B^2) ceiling; h=2 exponent 1.84 (1.97 on B>=65) kills the short-table lever at the exponent level; constant-level gain ~120x per level over the paper's bound; exact computation, no cost claim",
+          "value": 27.0
+        }
+      ],
+      "problem": "zhang-sphere-sum-common-weight-table-length",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1.837,
+      "latest": 1.837,
+      "latest_derived": {},
+      "metric": "hmin_exponent_h2",
+      "points": [
+        {
+          "commit": "c71fcb5601f3",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": 7,
+          "record": "20261216T2047Z-zhang-zs1a-weight-tables",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.777,
+            1.897
+          ],
+          "summary": "ZS-1a: minimal common-weight table length H_min(B,h) tracks the orbit-row count B^h/(4^h h!) up to the paper's Theta(h B^2) ceiling; h=2 exponent 1.84 (1.97 on B>=65) kills the short-table lever at the exponent level; constant-level gain ~120x per level over the paper's bound; exact computation, no cost claim",
+          "value": 1.837
+        }
+      ],
+      "problem": "zhang-sphere-sum-common-weight-table-length",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0223,
+      "latest": 0.0223,
+      "latest_derived": {},
+      "metric": "hmin_over_b2_h2_b257",
+      "points": [
+        {
+          "commit": "c71fcb5601f3",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": null,
+          "record": "20261216T2047Z-zhang-zs1a-weight-tables",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-1a: minimal common-weight table length H_min(B,h) tracks the orbit-row count B^h/(4^h h!) up to the paper's Theta(h B^2) ceiling; h=2 exponent 1.84 (1.97 on B>=65) kills the short-table lever at the exponent level; constant-level gain ~120x per level over the paper's bound; exact computation, no cost claim",
+          "value": 0.0223
+        }
+      ],
+      "problem": "zhang-sphere-sum-common-weight-table-length",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 119.7,
+      "latest": 119.7,
+      "latest_derived": {},
+      "metric": "hpaper_over_hmin_h2_b257",
+      "points": [
+        {
+          "commit": "c71fcb5601f3",
+          "date": "2026-12-16",
+          "derived": {},
+          "n": null,
+          "record": "20261216T2047Z-zhang-zs1a-weight-tables",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-1a: minimal common-weight table length H_min(B,h) tracks the orbit-row count B^h/(4^h h!) up to the paper's Theta(h B^2) ceiling; h=2 exponent 1.84 (1.97 on B>=65) kills the short-table lever at the exponent level; constant-level gain ~120x per level over the paper's bound; exact computation, no cost claim",
+          "value": 119.7
+        }
+      ],
+      "problem": "zhang-sphere-sum-common-weight-table-length",
+      "unit": "ratio"
     }
   ],
   "units": {

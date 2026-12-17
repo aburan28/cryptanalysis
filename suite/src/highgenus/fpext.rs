@@ -17,10 +17,33 @@
 //! Itoh–Tsujii in `F_{2^k}` and the extended Euclidean algorithm over `F_p`
 //! in `F_{p^k}`.
 
+use std::sync::atomic::{AtomicBool, Ordering};
+
 use super::fp::Fe;
 
 /// Largest extension degree of an odd field (`p = 3`, two bits a slot).
 pub const MAX_K: usize = 128;
+
+/// `--fast-fq-mul`: take the specialised small-`k` product path in
+/// [`OddExt::mul`]. Off by default; the generic path is unchanged. The fast
+/// path returns the **same field element** as the generic one (it is the same
+/// schoolbook product and the same reduction rule, only without scratch sized
+/// for [`MAX_K`] and without re-deriving the modulus taps per product), so the
+/// flag changes time and nothing else. Process-global because an `OddExt` is
+/// rebuilt from [`super::fp::Fp`] on every operation; runs are single
+/// threaded and the flag is set once before a run starts.
+static FAST_SMALL_K: AtomicBool = AtomicBool::new(false);
+
+/// Turn the specialised small-`k` product path on or off (default off).
+pub fn set_fast_small_k(on: bool) {
+    FAST_SMALL_K.store(on, Ordering::Relaxed);
+}
+
+/// Whether the specialised small-`k` product path is on.
+#[inline(always)]
+pub fn fast_small_k() -> bool {
+    FAST_SMALL_K.load(Ordering::Relaxed)
+}
 
 // ── slots ───────────────────────────────────────────────────────────────
 
@@ -540,10 +563,42 @@ impl OddExt {
         out[..k].copy_from_slice(&c[..k]);
     }
 
+    /// Specialised `k = 2` product (`--fast-fq-mul`, [`fast_small_k`]): the
+    /// same field element as the generic path, computed without the
+    /// [`MAX_K`]-sized scratch arrays and without re-deriving the modulus taps
+    /// on every product.
+    ///
+    /// With `a = a0 + a1 t`, `b = b0 + b1 t` and the reduction rule
+    /// `t² = r0 + r1 t`, the product is
+    /// `(a0 b0 + r0 a1 b1) + (a0 b1 + a1 b0 + r1 a1 b1) t`. The coefficient
+    /// sums are accumulated raw and reduced once each, exactly as the generic
+    /// lazy path does. Only called under the guard in [`OddExt::mul`]
+    /// (`k = 2`, odd `p < 2^31`), which keeps every accumulator at most
+    /// `3 (p − 1)² < 2^64` and keeps `red` on its Barrett path.
+    #[inline]
+    fn mul_k2(&self, a: Fe, b: Fe) -> Fe {
+        let w = self.w;
+        let (a0, a1) = (get_slot(&a, 0, w), get_slot(&a, w, w));
+        let (b0, b1) = (get_slot(&b, 0, w), get_slot(&b, w, w));
+        let (r0, r1) = (get_slot(&self.r, 0, w), get_slot(&self.r, w, w));
+        let c0 = a0 * b0;
+        let c1 = a0 * b1 + a1 * b0;
+        let top = self.sp.red((a1 * b1) as u128);
+        let lo = self.sp.red((c0 + top * r0) as u128);
+        let hi = self.sp.red((c1 + top * r1) as u128);
+        let mut out = Fe::ZERO;
+        put_slot(&mut out, 0, w, lo);
+        put_slot(&mut out, w, w, hi);
+        out
+    }
+
     pub fn mul(&self, a: Fe, b: Fe) -> Fe {
         if self.sp.p == 3 {
             let (taps, nt) = self.taps();
             return f3_mul(a, b, self.k as usize, &taps[..nt]);
+        }
+        if fast_small_k() && self.k == 2 && self.sp.p < (1u64 << 31) {
+            return self.mul_k2(a, b);
         }
         let mut x = [0u64; MAX_K];
         let mut y = [0u64; MAX_K];

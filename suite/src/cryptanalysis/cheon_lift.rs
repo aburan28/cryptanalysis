@@ -240,7 +240,7 @@ impl RationalCurve {
         Ok(result)
     }
 
-    fn is_nontorsion(
+    pub(crate) fn is_nontorsion(
         &self,
         point: &RationalPoint,
         work: &mut RationalWork,
@@ -561,6 +561,7 @@ pub(crate) fn find_dependencies(
     lift: LiftDescription,
     bound: i64,
     totals: &mut SearchTotals,
+    pre_certified: bool,
 ) -> Result<Vec<Dependency>, String> {
     let curve = lift.curve();
     let (p, q) = lift.points();
@@ -576,13 +577,18 @@ pub(crate) fn find_dependencies(
         return Ok(Vec::new());
     }
     totals.nonsingular_candidates += 1;
-    if !curve.is_nontorsion(&p, &mut work)? || !curve.is_nontorsion(&q, &mut work)? {
+    if !pre_certified
+        && (!curve.is_nontorsion(&p, &mut work)? || !curve.is_nontorsion(&q, &mut work)?)
+    {
         totals.torsion_rejections += 1;
         totals.rational_on_curve_checks += work.on_curve_checks;
         totals.rational_scalar_mul_calls += work.scalar_mul_calls;
         totals.rational_add_calls += work.add_calls;
         return Ok(Vec::new());
     }
+    // pre_certified: the mod-prime Mazur screen proved both points
+    // non-torsion (reduction homomorphism + Mazur's finite list); the
+    // rational certification is skipped, the dependency search is not.
     totals.two_nontorsion_candidates += 1;
     let torsion_points = curve.two_torsion();
     let mut dependencies = Vec::new();
@@ -722,7 +728,12 @@ pub(crate) fn search_arm(
                     if first_nonsingular.is_none() {
                         *first_nonsingular = Some(lift.clone());
                     }
-                    dependencies.extend(find_dependencies(lift, config.relation_bound, totals)?);
+                    dependencies.extend(find_dependencies(
+                        lift,
+                        config.relation_bound,
+                        totals,
+                        false,
+                    )?);
                 }
             }
         }
@@ -1055,6 +1066,7 @@ impl RelationRecorder {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub(crate) fn record(
         &mut self,
         dependency: &Dependency,
@@ -1066,6 +1078,7 @@ impl RelationRecorder {
         line_system: &RelationSystem,
         conic_system: &RelationSystem,
         higher_system: &RelationSystem,
+        certification_path: Option<&str>,
     ) {
         self.all_mutations &= dependency.mutation_rejected;
         let mut expanded = vec![0i64; short_base.len()];
@@ -1100,6 +1113,9 @@ impl RelationRecorder {
         record["source_line_alias"] = json!(line_alias);
         record["source_line_or_conic_alias"] = json!(conic_alias);
         record["source_degree_through_three_alias"] = json!(higher_alias);
+        if let Some(path) = certification_path {
+            record["certification_path"] = json!(path);
+        }
         self.rows.push(record);
     }
 }
@@ -1186,6 +1202,7 @@ pub(crate) fn evaluate_cell(input: &CheonStudyInput, phase: &str, p: u64) -> Res
                     &line_system,
                     &conic_system,
                     &higher_system,
+                    None,
                 );
             }
         }
