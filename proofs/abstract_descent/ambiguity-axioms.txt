@@ -1,3 +1,7 @@
+'Ambiguity.hessian' does not depend on any axioms
+'Ambiguity.multiplier' does not depend on any axioms
+'Ambiguity.exactDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ambiguity.incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ambiguity.smallVariation' depends on axioms: [propext, Quot.sound]
 'Ambiguity.twoBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ambiguity.counts' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Extend #3010 with a genus-28 geometric realization of periods 3 and 5 (Codex, 2026-12-17, branch codex/trace-orbit-examples, independent review pending)
 - [x] Check trace ambiguity on a small plane quartic and affine orbit obstructions (Codex, 2026-12-17, branch codex/trace-orbit-examples, draft #3010, independent review pending)
 - [x] Study the Torelli sign with automorphisms and compare descent fields in Lean (Codex, 2026-12-17, branch codex/torelli-sign-fields, draft #2984, abstract examples)
 - [x] Audit polarization and Serre descent with abstract Lean proofs (Codex, 2026-12-17, branch codex/abstract-descent-audit, draft #2981, conditional proof review)

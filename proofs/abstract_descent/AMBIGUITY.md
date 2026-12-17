@@ -1,9 +1,9 @@
 # How much can the Frobenius sign tell us?
 
 [pcc:unverified] [Draft #3010](https://github.com/isogeny-labs/cryptanalysis/pull/3010)
-continues [the sign and fields audit](FIELDS.md). The example over the
-field of three elements is geometric. The last two sections concern
-finite groups, with no assertion that a curve realizes the group action.
+continues [the sign and fields audit](FIELDS.md). Section 2 treats trace
+ambiguity over F₃. Section 6 realizes the two orbit lengths of section 4
+on a pair of smooth curves over F₁₅₁.
 
 ## 1. When a trace identifies the central sign
 
@@ -163,11 +163,106 @@ least-period points gives the least common multiple of their periods,
 which divides every product period. This extends the abelian conclusion
 without requiring the affine permutation itself to have prime-power order.
 
+## 6. Two incomparable fields for a pair of actual curves
+
+[pcc:unverified] Let k = F₁₅₁. For c in k× take the smooth projective
+model C(c) of
+
+    y³ = c x¹⁵ + 1 + 1/(c x¹⁵).
+
+Take a = 6 and b = 6⁴ = 88 in k. For every positive n the curves
+C(a) and C(b) are isomorphic over the degree-n extension **exactly when
+3 divides n or 5 divides n**. The same holds for their canonically
+polarized Jacobians. This concerns isomorphism between two objects
+already defined over k. Both curves have models over k.
+
+For prior work on this phenomenon see Goldstein, Guralnick, Howe and
+Zieve, [Nonisomorphic curves that become isomorphic over extensions of
+coprime degrees](https://doi.org/10.1016/j.jalgebra.2008.06.003).
+The argument below is self-contained apart from standard curve theory.
+No novelty claim is intended.
+
+### Why all isomorphisms act on the same pencil
+
+Over the algebraic closure, put t = c x¹⁵. The two roots of
+t²+t+1 are distinct and nonzero, so the right side has 30 simple
+zeros. It cannot be a cube, giving a geometrically integral cubic
+cover. The only poles are at zero and infinity, of order 15, hence
+unramified. Locally units have cube roots over the geometric completed
+local rings since the characteristic is prime to three. At each zero
+the ramification index is three. Tame [Riemann–Hurwitz](https://stacks.math.columbia.edu/tag/0C1B)
+gives 2g−2 = −6 + 30·2 = 54, hence g = 28.
+
+Two degree-three pencils give a map to the product of two projective
+lines. Its degree onto the image divides three. Degree three makes
+the two pencils equivalent because both projections of the image
+then have degree one. Degree one would bound g by the arithmetic
+genus (3−1)(3−1) = 4 of a divisor of bidegree (3,3), by adjunction.
+Likewise a degree-two pencil would give a birational image of arithmetic
+genus two, impossible. Thus these curves are nonhyperelliptic and
+every isomorphism induces a Möbius transformation on the x-lines.
+That transformation is unique by surjectivity, so is defined over
+the field of the isomorphism.
+
+### Recovering the two poles intrinsically on the line
+
+Scaling x geometrically by a fifteenth root of c puts the branch
+form in the common coordinates
+
+    B = X³⁰ + X¹⁵ Z¹⁵ + Z³⁰.
+
+This scaling fixes zero and infinity individually. A projectivity
+preserving the reduced branch set takes B to a scalar multiple.
+By the chain rule its binary Hessian determinant is also preserved
+up to scalar (the change of variables contributes a squared determinant).
+The second partials are 870 X²⁸ + 210 X¹³ Z¹⁵, its X,Z reversal,
+and 225 X¹⁴ Z¹⁴. Their determinant modulo 151 is
+
+    X¹³ Z¹³ [141 (X³⁰ + Z³⁰) + 56 X¹⁵ Z¹⁵].
+
+The bracket has 30 simple roots away from the axes, since the
+quadratic discriminant is 18 modulo 151 and 15 is invertible.
+Zero and infinity are therefore the only multiplicity-13 roots.
+This rules out additional base transformations, even geometrically.
+
+### All base transformations and lifts
+
+Write x′ for the coordinate on C(b). The only possibilities are
+x′ = λx and x′ = λ/x. The unordered root pair of t²+t+1 is
+invariant under inversion. A scaling preserving it must be one
+because the sum of the roots is nonzero. Comparing b(x′)¹⁵ to t
+or its inverse now gives the following exhaustive alternatives.
+
+| Transformation | Required equation | Degree condition |
+| --- | --- | --- |
+| x′ = λx | λ¹⁵ = a/b = 6⁻³ | 5 divides n |
+| x′ = λ/x | λ¹⁵ = 1/(ab) = 6⁻⁵ | 3 divides n |
+
+In each row the normalized right side is identical after substitution.
+Thus y′ = y gives a lift and the function-field isomorphism extends
+to the smooth projective models. All other lifts differ by a cube
+root of unity, since the ratio of their y-images has cube one.
+These roots already lie in k. In particular each curve has exactly
+30 geometric base symmetries with three lifts each. The full group
+acts on 90 identifications. This realizes the periods in section 4
+with three copies of its 30-label permutation.
+
+For the degree column choose α¹⁵ = 6. Frobenius sends α to
+6¹⁰ α = 38 α. The multiplier has order 15 since its fifteenth
+power is one and its third and fifth powers are 59 and 32.
+All fifteenth roots of unity belong to k. Hence the root sets
+α⁻³ μ₁₅ and α⁻⁵ μ₁₅ have uniform periods five and three respectively.
+The intersection of the two minimal fields is k, where no
+identification exists. Strong Torelli (section 1) transfers the
+criterion to polarized Jacobians because the curve isomorphism
+underlying a rational polarized identification is unique up to
+the separately determined sign and therefore Galois fixed.
+
 ## Replay and scope
 
 Run `bash proofs/abstract_descent/check-ambiguity.sh` using the
 Lean 4.35.0 pin inherited from #2984. The script imports only Init through
-[Ambiguity.lean](Ambiguity.lean), compares nine axiom reports and runs
+[Ambiguity.lean](Ambiguity.lean), compares thirteen axiom reports and runs
 fresh kernel replay. The initial unused positivity hypothesis and deprecated
 rewrite were removed before the strict build.
 
@@ -177,11 +272,14 @@ rewrite were removed before the strict build.
   checks odd-power sign separation.
 * affine, formula, orbit and noLeast check the group coordinate formula,
   iteration for every natural n and the divisibility obstruction.
+* hessian and multiplier check the modular arithmetic in section 6.
+  exactDegrees and incomparable check the divisibility criterion and
+  the failure of a least admissible degree under divisibility.
 
 The geometric identifications, the quotient argument, the group laws,
 Newton identities and the abelian and nilpotent proofs remain outside Lean.
 The original records and workspace pins are unchanged. Review is pending.
 
-Remaining questions in order are whether a smooth curve realizes the
-two incomparable affine periods and which nonnilpotent groups still
-have the divisibility property for every affine map.
+The example leaves open how small the genus can be for these exact
+periods and which nonnilpotent groups have the divisibility property
+for every affine map.

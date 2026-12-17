@@ -84,6 +84,36 @@ theorem noLeast : ¬ ∃ d : Nat, (3 ∣ d ∨ 5 ∣ d) ∧ d ∣ 3 ∧ d ∣ 5 
   · have := Nat.dvd_trans u a
     omega
 
+-- Branch Hessian and Frobenius multipliers for the trigonal pair.
+theorem hessian :
+    (30*29)*(15*14) % 151 = 141 ∧
+    ((30*29)^2 + (15*14)^2 - (15*15)^2) % 151 = 56 ∧
+    (56^2 - 4*10^2) % 151 = 18 := by decide +kernel
+
+theorem multiplier :
+    6^4 % 151 = 88 ∧ 6^10 % 151 = 38 ∧
+    38^15 % 151 = 1 ∧ 38^3 % 151 = 59 ∧ 38^5 % 151 = 32 ∧
+    59^5 % 151 = 1 ∧ 32^3 % 151 = 1 ∧
+    59 % 151 ≠ 1 ∧ 32 % 151 ≠ 1 := by decide +kernel
+
+def admissible (n : Nat) := 15 ∣ 3*n ∨ 15 ∣ 5*n
+
+theorem exactDegrees (n : Nat) :
+    admissible n ↔ 5 ∣ n ∨ 3 ∣ n := by
+  unfold admissible
+  omega
+
+theorem incomparable :
+    admissible 3 ∧ admissible 5 ∧
+    ¬ ∃ n, admissible n ∧ n ∣ 3 ∧ n ∣ 5 := by
+  refine ⟨by unfold admissible; decide, by unfold admissible; decide, ?_⟩
+  rintro ⟨n,h,u,v⟩
+  exact noLeast ⟨n, Or.symm ((exactDegrees n).mp h),u,v⟩
+
+#print axioms hessian
+#print axioms multiplier
+#print axioms exactDegrees
+#print axioms incomparable
 #print axioms smallVariation
 #print axioms twoBlocks
 #print axioms counts
