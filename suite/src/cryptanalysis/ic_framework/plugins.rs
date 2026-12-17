@@ -37,12 +37,13 @@ use super::stages::{
     BooleanSystem, DecompositionOracle, FactorBaseBuilder, InstanceCtx, OracleDelta, Params,
     SolverCost, SolverTotals, SolverVerdict, SystemShape, SystemSolver,
 };
+use crate::cryptanalysis::ic_boundary::binary_affine_subspace_factor_base;
 use crate::cryptanalysis::ic_boundary::{
     binary_subspace_factor_base, decompose_mitm, decompose_mitm_frobenius, koblitz_factor_base,
     prime_factor_base, BinaryGroup, BinaryInstance, ColumnFold, CountedGroup, FactorBase,
-    FrobeniusPairTable, DEFAULT_MAX_TABLE_BYTES, GroupOps, OracleCounters, PairTable, PrimeCurve, PrimeInstance, PrimePoint,
+    FrobeniusPairTable, GroupOps, OracleCounters, PairTable, PrimeCurve, PrimeInstance, PrimePoint,
+    DEFAULT_MAX_TABLE_BYTES,
 };
-use crate::cryptanalysis::ic_boundary::binary_affine_subspace_factor_base;
 use crate::cryptanalysis::koblitz_fast::FastPoint;
 use crate::cryptanalysis::koblitz_index_calculus::{
     build_frobenius_factor_base_from_divisor, build_subgroup_orbit_factor_base_with_cost,
@@ -329,7 +330,10 @@ impl<'a> FactorBaseBuilder<BinaryGroup<'a>> for KoblitzOrbitBase<'_> {
                 self.instance,
                 &frob,
                 fold,
-                format!("{points} subgroup points, seed {seed}, {} signed points", frob.points.len()),
+                format!(
+                    "{points} subgroup points, seed {seed}, {} signed points",
+                    frob.points.len()
+                ),
             )
             .ok_or("the sampled orbits produced no usable factor base")?;
             // Selection is a phase like any other: one quadratic solve per
@@ -340,9 +344,14 @@ impl<'a> FactorBaseBuilder<BinaryGroup<'a>> for KoblitzOrbitBase<'_> {
             let h = self.instance.cofactor.max(1);
             let bits = 63 - h.leading_zeros() as u64;
             ops.doubles += sel.cofactor_multiplications * bits;
-            ops.adds += sel.cofactor_multiplications * (u64::from(h.count_ones()).saturating_sub(1));
-            fb.cost.native.insert("abscissae_scanned".into(), sel.abscissae_drawn);
-            fb.cost.native.insert("as_solves".into(), sel.abscissae_drawn);
+            ops.adds +=
+                sel.cofactor_multiplications * (u64::from(h.count_ones()).saturating_sub(1));
+            fb.cost
+                .native
+                .insert("abscissae_scanned".into(), sel.abscissae_drawn);
+            fb.cost
+                .native
+                .insert("as_solves".into(), sel.abscissae_drawn);
             fb.cost.native.insert(
                 "frobenius_maps".into(),
                 sel.frobenius_squarings + frob.points.len() as u64,
@@ -515,7 +524,9 @@ pub fn coset_classes<G: CountedGroup>(
                     out[j] = Some((nk, k));
                 }
             }
-            out.into_iter().map(|c| c.expect("every point labelled")).collect()
+            out.into_iter()
+                .map(|c| c.expect("every point labelled"))
+                .collect()
         }
     };
     let identity_key = if report.mode == "trace" {
@@ -605,7 +616,10 @@ impl<G: CountedGroup> DecompositionOracle<G> for MitmOracle {
         }
         let started = Instant::now();
         let mut label_ops = GroupOps::default();
-        self.coset = CosetFilter { mode: "off", ..Default::default() };
+        self.coset = CosetFilter {
+            mode: "off",
+            ..Default::default()
+        };
         let classes = if read_coset_flag(params)? && self.m == 2 {
             coset_classes(ctx, fb, &mut label_ops, &mut self.coset)
         } else {
@@ -639,7 +653,10 @@ impl<G: CountedGroup> DecompositionOracle<G> for MitmOracle {
     fn setup_native(&self) -> std::collections::BTreeMap<String, u64> {
         let mut out = std::collections::BTreeMap::new();
         if self.coset.mode != "off" && !self.coset.mode.is_empty() {
-            out.insert("mitm_coset_filter_in_subgroup".into(), self.coset.in_subgroup);
+            out.insert(
+                "mitm_coset_filter_in_subgroup".into(),
+                self.coset.in_subgroup,
+            );
             out.insert("mitm_coset_filter_classes".into(), self.coset.classes);
             out.insert(
                 "mitm_coset_filter_scalar_labels".into(),
@@ -734,7 +751,10 @@ impl<'a> DecompositionOracle<BinaryGroup<'a>> for FrobeniusMitmOracle<'_> {
             return Default::default();
         }
         std::collections::BTreeMap::from([
-            ("mitm_coset_filter_in_subgroup".into(), self.coset.in_subgroup),
+            (
+                "mitm_coset_filter_in_subgroup".into(),
+                self.coset.in_subgroup,
+            ),
             ("mitm_coset_filter_classes".into(), self.coset.classes),
             (
                 "mitm_coset_filter_scalar_labels".into(),
@@ -751,7 +771,10 @@ impl<'a> DecompositionOracle<BinaryGroup<'a>> for FrobeniusMitmOracle<'_> {
         ops: &mut GroupOps,
     ) -> Result<(), String> {
         let mut label_ops = GroupOps::default();
-        self.coset = CosetFilter { mode: "off", ..Default::default() };
+        self.coset = CosetFilter {
+            mode: "off",
+            ..Default::default()
+        };
         let classes = if read_coset_flag(params)? && self.m == 2 {
             coset_classes(ctx, fb, &mut label_ops, &mut self.coset)
         } else {
@@ -1512,7 +1535,10 @@ mod coset_filter_tests {
     use rand::rngs::StdRng;
     use rand::{Rng, SeedableRng};
 
-    fn ctx_for<'a>(inst: &'a BinaryInstance, g: &'a BinaryGroup<'a>) -> InstanceCtx<'a, BinaryGroup<'a>> {
+    fn ctx_for<'a>(
+        inst: &'a BinaryInstance,
+        g: &'a BinaryGroup<'a>,
+    ) -> InstanceCtx<'a, BinaryGroup<'a>> {
         InstanceCtx {
             group: g,
             generator: inst.generator,
@@ -1532,7 +1558,9 @@ mod coset_filter_tests {
             for seed in 1..40u64 {
                 if let Some(inst) = random_binary_instance(n, seed, max_h) {
                     if inst.cofactor > 1
-                        && !out.iter().any(|o: &BinaryInstance| o.cofactor == inst.cofactor && o.n == n)
+                        && !out
+                            .iter()
+                            .any(|o: &BinaryInstance| o.cofactor == inst.cofactor && o.n == n)
                     {
                         out.push(inst);
                         break;
@@ -1548,7 +1576,10 @@ mod coset_filter_tests {
     /// `P ∈ 2E ⇔ Tr(x) = Tr(a)`, and `2E` is the index-2 subgroup.
     #[test]
     fn trace_parity_is_the_subgroup_test_at_cofactor_two() {
-        let inst = instances().into_iter().find(|i| i.cofactor == 2).expect("a cofactor-2 instance");
+        let inst = instances()
+            .into_iter()
+            .find(|i| i.cofactor == 2)
+            .expect("a cofactor-2 instance");
         let g = BinaryGroup(&inst.fast);
         let fb = binary_subspace_factor_base(&inst, &[1, 2, 4, 8, 16]);
         let mut ops = GroupOps::default();
@@ -1557,9 +1588,16 @@ mod coset_filter_tests {
             let in_subgroup = g.is_identity(&g.mul(&mut ops, p, inst.r));
             let parity = g.coset_parity(&p).expect("binary groups read the parity");
             assert_eq!(parity == 0, in_subgroup, "x = {:#x}", p.x);
-            if parity == 0 { zero += 1 } else { one += 1 }
+            if parity == 0 {
+                zero += 1
+            } else {
+                one += 1
+            }
         }
-        assert!(zero > 0 && one > 0, "the base must straddle both cosets ({zero}/{one})");
+        assert!(
+            zero > 0 && one > 0,
+            "the base must straddle both cosets ({zero}/{one})"
+        );
     }
 
     /// **A coset-filtered table decomposes every subgroup target exactly
@@ -1575,8 +1613,18 @@ mod coset_filter_tests {
             let mut report = CosetFilter::default();
             let classes = coset_classes(&ctx, &fb, &mut label_ops, &mut report)
                 .expect("cofactor > 1 yields classes");
-            assert_eq!(report.mode, if inst.cofactor == 2 { "trace" } else { "scalar" });
-            assert!(report.classes >= 2 && report.classes <= inst.cofactor, "{report:?}");
+            assert_eq!(
+                report.mode,
+                if inst.cofactor == 2 {
+                    "trace"
+                } else {
+                    "scalar"
+                }
+            );
+            assert!(
+                report.classes >= 2 && report.classes <= inst.cofactor,
+                "{report:?}"
+            );
             let keep = |i: usize, j: usize| classes[i].0 == classes[j].1;
             for folded in [false, true] {
                 let (full, filtered) = if folded {
@@ -1585,7 +1633,10 @@ mod coset_filter_tests {
                         PairTable::build_negation_folded_filtered(&g, &fb, Some(&keep)),
                     )
                 } else {
-                    (PairTable::build(&g, &fb), PairTable::build_filtered(&g, &fb, Some(&keep)))
+                    (
+                        PairTable::build(&g, &fb),
+                        PairTable::build_filtered(&g, &fb, Some(&keep)),
+                    )
                 };
                 assert!(
                     filtered.build_ops.adds * 3 <= full.build_ops.adds * 2,
@@ -1623,10 +1674,17 @@ mod coset_filter_tests {
         }
         let g = BinaryGroup(&inst.fast);
         let ctx = ctx_for(&inst, &g);
-        let Some(frob) = build_frobenius_factor_base_from_divisor(inst.koblitz.as_ref().unwrap(), &[0]) else {
+        let Some(frob) =
+            build_frobenius_factor_base_from_divisor(inst.koblitz.as_ref().unwrap(), &[0])
+        else {
             return;
         };
-        let Some(fb) = koblitz_factor_base(&inst, &frob, ColumnFold::SignedFrobeniusOrbit, String::new()) else {
+        let Some(fb) = koblitz_factor_base(
+            &inst,
+            &frob,
+            ColumnFold::SignedFrobeniusOrbit,
+            String::new(),
+        ) else {
             return;
         };
         let mut report = CosetFilter::default();
@@ -1659,13 +1717,18 @@ mod coset_filter_tests {
         let mut params = Params::default();
         params.set("coset_filter", "1");
         let mut three = MitmOracle::new(3);
-        three.prepare(&ctx, &fb, &params, &mut GroupOps::default()).unwrap();
+        three
+            .prepare(&ctx, &fb, &params, &mut GroupOps::default())
+            .unwrap();
         assert_eq!(three.coset.mode, "off");
         let mut two = MitmOracle::new(2);
-        two.prepare(&ctx, &fb, &params, &mut GroupOps::default()).unwrap();
+        two.prepare(&ctx, &fb, &params, &mut GroupOps::default())
+            .unwrap();
         assert_ne!(two.coset.mode, "off");
         params.set("coset_filter", "2");
-        assert!(MitmOracle::new(2).prepare(&ctx, &fb, &params, &mut GroupOps::default()).is_err());
+        assert!(MitmOracle::new(2)
+            .prepare(&ctx, &fb, &params, &mut GroupOps::default())
+            .is_err());
     }
 
     /// The byte estimate reproduces, to the byte, the two allocations the
@@ -1685,7 +1748,12 @@ mod coset_filter_tests {
     fn koblitz_orbit_base(inst: &BinaryInstance, params: &[(&str, &str)]) -> FactorBase<FastPoint> {
         let g = BinaryGroup(&inst.fast);
         let ctx = ctx_for(inst, &g);
-        let p = Params(params.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect());
+        let p = Params(
+            params
+                .iter()
+                .map(|(k, v)| (k.to_string(), v.to_string()))
+                .collect(),
+        );
         KoblitzOrbitBase { instance: inst }
             .build(&ctx, &p, &mut GroupOps::default())
             .expect("base builds")
@@ -1713,7 +1781,10 @@ mod coset_filter_tests {
         let kept = FrobeniusPairTable::build_filtered(&inst, &fb, Some(&keep)).unwrap();
         assert_eq!(full_plan.pairs, full.build_ops.adds);
         assert_eq!(kept_plan.pairs, kept.build_ops.adds);
-        assert!(kept_plan.pairs < full_plan.pairs, "{kept_plan:?} vs {full_plan:?}");
+        assert!(
+            kept_plan.pairs < full_plan.pairs,
+            "{kept_plan:?} vs {full_plan:?}"
+        );
         assert!(full.entries <= full_plan.pairs && kept.entries <= kept_plan.pairs);
         assert!(kept_plan.table_bytes <= full_plan.table_bytes);
     }
@@ -1730,7 +1801,10 @@ mod coset_filter_tests {
             Ok(_) => panic!("a build one byte over the limit must be refused"),
             Err(e) => e,
         };
-        assert!(err.contains("needs about") && err.contains("limit"), "{err}");
+        assert!(
+            err.contains("needs about") && err.contains("limit"),
+            "{err}"
+        );
         assert!(FrobeniusPairTable::build_filtered(&inst, &fb, None).is_some());
         assert!(FrobeniusPairTable::try_build_filtered(&inst, &fb, None, plan.bytes()).is_ok());
         assert!(plan.bytes() < DEFAULT_MAX_TABLE_BYTES);
@@ -1806,14 +1880,17 @@ mod coset_filter_tests {
         let a = koblitz_orbit_base(&inst, &[("points", "300"), ("seed", "3")]);
         let b = koblitz_orbit_base(&inst, &[("points", "300"), ("seed", "3")]);
         let c = koblitz_orbit_base(&inst, &[("points", "300"), ("seed", "4")]);
-        let key = |fb: &FactorBase<FastPoint>| fb.points.iter().map(|p| p.pack()).collect::<Vec<_>>();
+        let key =
+            |fb: &FactorBase<FastPoint>| fb.points.iter().map(|p| p.pack()).collect::<Vec<_>>();
         assert_eq!(key(&a), key(&b));
         assert_ne!(key(&a), key(&c));
         assert!(a.points.len() >= 300 && a.columns > 1);
         let mut ops = GroupOps::default();
         for &p in &a.points {
             assert!(g.is_identity(&g.mul(&mut ops, p, inst.r)), "x = {:#x}", p.x);
-            assert!(a.point_index.contains_key(&inst.fast.frobenius_k(p, 1).pack()));
+            assert!(a
+                .point_index
+                .contains_key(&inst.fast.frobenius_k(p, 1).pack()));
             assert!(a.point_index.contains_key(&inst.fast.neg(p).pack()));
         }
         assert!(FrobeniusPairTable::build(&inst, &a).is_some());
@@ -1829,11 +1906,235 @@ mod coset_filter_tests {
         assert_eq!(nf.points.len(), a.points.len());
         assert!(nf.columns > a.columns);
         // Selection is charged: one quadratic solve per draw, doublings on `ops`.
-        let p = Params([("points", "300")].iter().map(|(k, v)| (k.to_string(), v.to_string())).collect());
+        let p = Params(
+            [("points", "300")]
+                .iter()
+                .map(|(k, v)| (k.to_string(), v.to_string()))
+                .collect(),
+        );
         let mut sel_ops = GroupOps::default();
         let ctx = ctx_for(&inst, &g);
-        let fb = KoblitzOrbitBase { instance: &inst }.build(&ctx, &p, &mut sel_ops).unwrap();
+        let fb = KoblitzOrbitBase { instance: &inst }
+            .build(&ctx, &p, &mut sel_ops)
+            .unwrap();
         assert!(fb.cost.get("as_solves") >= fb.columns as u64);
         assert!(sel_ops.doubles > 0);
     }
+}
+
+// ── Isogeny pullback base (prime regime) ───────────────────────────
+
+/// The `prime-abscissa` base of a **horizontal `ℓ`-isogenous curve**,
+/// pulled back to the instance curve along the isogeny.
+///
+/// `E' = φ(E)` is reached by `steps` horizontal `ℓ`-isogenies (the same
+/// Frobenius eigenline at every step, so the walk never backtracks); the
+/// `size` smallest abscissae of `E'` that carry a point are taken, and
+/// every point is pulled back to `E` by `φ⁻¹ = [ℓ⁻¹]∘ι∘φ̂` (the dual
+/// isogeny, the isomorphism back to the model of `E`, and the inverse of
+/// `ℓ` modulo the group order), each pullback checked by `φ(φ⁻¹(P')) = P'`.
+/// Columns are the abscissae **of `E'`**, so the base has exactly the
+/// column structure `prime-abscissa:size=…` has on `E'`.
+///
+/// Why this is the right instrument: for a target `R` on `E`,
+/// `R = Σ ±P_i` with `P_i ∈ φ⁻¹(F')` iff `φ(R) = Σ ±P'_i` with
+/// `P'_i ∈ F'`, so the relation yield of this base on `E` *is* the yield
+/// of `prime-abscissa` on `E'`, measured on the same instance, the same
+/// targets and the same oracle as the baseline.  A difference between
+/// this base and `prime-abscissa:size=…` on `E` itself is therefore the
+/// whole effect of moving the factor-base definition to the isogenous
+/// curve, and the null hypothesis (transport invariance, workspace note
+/// `isogeny-factor-base-yield-20261212`) is that it is the spread of two
+/// random same-size bases.
+///
+/// Cost: the pullback is charged as counted group operations (the
+/// `[ℓ⁻¹]` multiplication), `fp_muls` (polynomial evaluations of the
+/// dual isogeny's rational map) and `inversions`, on top of the inner
+/// `prime-abscissa` scan on `E'`; `isogeny_walk_ns` records the wall time
+/// of finding the kernel polynomials (a one-off per curve, not per
+/// relation).
+pub struct IsogenyPullbackBase<'i> {
+    pub instance: &'i PrimeInstance,
+}
+
+impl FactorBaseBuilder<PrimeCurve> for IsogenyPullbackBase<'_> {
+    fn name(&self) -> &str {
+        "isogeny-pullback"
+    }
+
+    fn describe(&self, params: &Params) -> String {
+        format!(
+            "the {} smallest abscissae of the horizontal ℓ={} neighbour (eigenline {}, {} step(s)) pulled back to E, one column each",
+            params.get("size").unwrap_or("?"),
+            params.get("ell").unwrap_or("first split"),
+            params.get("eigen").unwrap_or("0"),
+            params.get("steps").unwrap_or("1"),
+        )
+    }
+
+    fn parameters(&self) -> &[(&str, &str)] {
+        &[
+            ("size", "abscissae in the base on the isogenous curve; match the prime-abscissa arm"),
+            ("ell", "odd prime isogeny degree; default the smallest split prime of the Frobenius discriminant"),
+            ("eigen", "0 or 1: which of the two Frobenius eigenlines (the two horizontal neighbours) to walk"),
+            ("steps", "number of ℓ-steps along the same eigenline (default 1; never backtracks)"),
+        ]
+    }
+
+    fn build(
+        &self,
+        _ctx: &InstanceCtx<PrimeCurve>,
+        params: &Params,
+        ops: &mut GroupOps,
+    ) -> Result<FactorBase<PrimePoint>, String> {
+        use crate::cryptanalysis::isogeny_class_ic as ici;
+        let start = Instant::now();
+        let size = params.u64("size")? as usize;
+        if size == 0 {
+            return Err("factor base size must be positive".into());
+        }
+        let inst = self.instance;
+        if inst.cofactor != 1 {
+            return Err("isogeny-pullback needs a prime-order curve (cofactor 1)".into());
+        }
+        let steps = params.u64_or("steps", 1)?;
+        if steps == 0 {
+            return Err("steps must be at least 1".into());
+        }
+        let eigen = params.u64_or("eigen", 0)? as usize;
+        if eigen > 1 {
+            return Err("eigen must be 0 or 1".into());
+        }
+        let p = inst.curve.p;
+        let e0 = ici::Curve::new(p, inst.curve.a, inst.curve.b)?;
+        let order = inst.group_order as u128;
+        let census = ici::class_census(&e0, Some(order), 400)?;
+        let ell = match params.get("ell") {
+            Some(s) => s.parse::<u64>().map_err(|e| format!("ell: {e}"))?,
+            None => {
+                census
+                    .horizontal_primes()
+                    .next()
+                    .ok_or("no split odd prime below 400: pass ell explicitly")?
+                    .ell
+            }
+        };
+        let pc = census
+            .primes
+            .iter()
+            .find(|c| c.ell == ell)
+            .ok_or_else(|| format!("ℓ = {ell} is not an odd prime below the census bound"))?;
+        if pc.horizontal_degree != 2 || pc.divides_order {
+            return Err(format!(
+                "ℓ = {ell} is not split (Kronecker {}, ℓ²|D {}): no pair of horizontal neighbours",
+                pc.kronecker, pc.ell_squared_divides_disc
+            ));
+        }
+        let lambda = pc.eigenvalues[eigen];
+        // Walk `steps` along the λ-eigenline; keep every isogeny and its pullback.
+        let mut cur = e0;
+        let mut gen = ici::Pt::new(inst.generator.0, inst.generator.1);
+        let mut chain: Vec<(ici::Isogeny, ici::Pullback)> = Vec::new();
+        for _ in 0..steps {
+            let iso = ici::Isogeny::horizontal(cur, ell, lambda)?;
+            iso.verify(order, 0x1505_0ABC ^ ell, 4)?;
+            let pb = iso.pullback(order)?;
+            gen = iso.apply(gen)?;
+            cur = iso.codomain;
+            chain.push((iso, pb));
+        }
+        let walk_ns = start.elapsed().as_nanos() as u64;
+        // The inner prime-abscissa base on E'.
+        let far_curve = PrimeCurve::new(p, cur.a, cur.b)?;
+        let far = PrimeInstance {
+            name: format!("{}+iso{ell}^{steps}e{eigen}", inst.name),
+            curve: far_curve,
+            group_order: inst.group_order,
+            r: inst.r,
+            cofactor: inst.cofactor,
+            generator: (gen.x, gen.y),
+        };
+        let inner = prime_factor_base(&far, size);
+        // Pull every point back, keeping the column structure of the far base.
+        let mut fb = FactorBase::empty(format!(
+            "pullback of the {size} smallest abscissae of the ℓ={ell} horizontal neighbour (λ={lambda}, {steps} step(s))"
+        ));
+        let mut fp_muls = 0u64;
+        let mut inversions = 0u64;
+        let eval_cost = |pb: &ici::Pullback| -> u64 {
+            // Horner on num, dnum and kernel of the dual, one inversion.
+            (pb.dual.num.len() + pb.dual.dnum.len() + pb.dual.kernel.len() + 4) as u64
+        };
+        let curve = &inst.curve;
+        for (i, far_pt) in inner.points.iter().enumerate() {
+            let mut q = ici::Pt::new(far_pt.x, far_pt.y);
+            // ι∘φ̂ for each step, innermost last; [ℓ⁻¹] through the counted group.
+            for (iso, pb) in chain.iter().rev() {
+                let f = iso.domain.f;
+                let d = pb.dual.apply(q)?;
+                let iota = ici::Pt::new(f.mul(d.x, pb.u2_inv), f.mul(d.y, pb.u3_inv));
+                fp_muls += eval_cost(pb);
+                inversions += 1;
+                let back = curve_mul_u128(
+                    curve,
+                    ops,
+                    PrimePoint::affine(iota.x, iota.y),
+                    pb.ell_inv,
+                    inst.r,
+                );
+                let back = if pb.negate { curve.neg(back) } else { back };
+                let back_pt = ici::Pt::new(back.x, back.y);
+                if iso.apply(back_pt)? != q {
+                    return Err("isogeny-pullback: φ(φ⁻¹(P')) ≠ P'".into());
+                }
+                q = back_pt;
+            }
+            let pt = PrimePoint::affine(q.x, q.y);
+            if !curve.is_on_curve(pt) {
+                return Err("isogeny-pullback: pulled-back point is not on E".into());
+            }
+            fb.points.push(pt);
+            fb.col_of.push(inner.col_of[i]);
+            fb.coef_of.push(inner.coef_of[i]);
+        }
+        // Negation pairs: the far base lists P then −P; the pullback is a
+        // homomorphism, so the same indices pair up.
+        fb.neg_index = inner.neg_index.clone();
+        for (i, pt) in fb.points.iter().enumerate() {
+            let j = fb.neg_index[i];
+            if fb.points[j] != curve.neg(*pt) {
+                return Err("isogeny-pullback: negation pairing broken by the pullback".into());
+            }
+            fb.x_index.entry(pt.x).or_default().push(i);
+        }
+        fb.abscissae = inner.abscissae;
+        fb.columns = inner.columns;
+        for (i, pt) in fb.points.iter().enumerate() {
+            fb.point_index.insert(curve.key(pt), i);
+        }
+        fb.abscissa_list = fb.x_index.keys().copied().collect();
+        fb.abscissa_list.sort_unstable();
+        fb.cost = inner.cost.clone();
+        fb.cost.wall_ns = start.elapsed().as_nanos() as u64;
+        fb.cost.count("fp_muls", fp_muls);
+        fb.cost.count("inversions", inversions);
+        fb.cost.count("isogeny_walk_ns", walk_ns);
+        fb.cost.count("pullback_points", fb.points.len() as u64);
+        fb.cost.count("isogeny_degree", ell);
+        fb.cost.count("isogeny_steps", steps);
+        Ok(fb)
+    }
+}
+
+/// `[k]P` through the counted group for `k < 2^128`, reduced modulo the
+/// subgroup order first (the pullback's `ℓ⁻¹ mod r` is below `r < 2^63`).
+fn curve_mul_u128(
+    curve: &PrimeCurve,
+    ops: &mut GroupOps,
+    pt: PrimePoint,
+    k: u128,
+    r: u64,
+) -> PrimePoint {
+    let k = (k % r as u128) as u64;
+    curve.mul(ops, pt, k)
 }
