@@ -34,29 +34,39 @@ series, `E_sigma`, the telescope with both endpoint pieces per scale so
 `eps in {2^-10, 2^-20}`, telescope and equal-mass control.
 
 ## State
-Instrument built and green: `cargo test --release --lib
-cryptanalysis::zhang_scale_groups` = 9 passed, 0 failed (23:10 UTC), and
-`cargo build --release --example zhang_scale_groups_run` succeeded. The first
-self-test failed P1 at `A_0 = 4` because the preprint's own bound (1e-22 times
-the mass) is below double precision; amendment A2 fixed the criterion, not the
-hypothesis, and the grid's `J` values are unchanged. No grid result has been
-produced yet. Commits on the branch: ACTIVE line, protocol + seeds,
-instrument + A1, A2.
+**ZS-2 is run and reported.** `cargo test --release --lib
+cryptanalysis::zhang_scale_groups` = 10 passed, 0 failed; clippy clean on the
+module and both examples; the frozen grid ran in 1m47s and its output is
+`zs2-scale-groups/tables.raw` (quoted verbatim in `TABLES.md`). Verdict: H0
+confirmed, H1 and H2 refuted on the `s = d` family - P1 45/45, the equal-mass
+control reads `needed/N_G = 1.000` and `gamma = 0.900/1.799/2.699`, and the
+telescope needs `gamma = 1.127/2.221/3.298` at `d = 1,2,3`. Read back through
+PR #2970's map that is `nu = 1.78..1.82`, `c = 3.63..3.68`, against the
+preprint's `sqrt12`; `c = sqrt6` needs `nu = 4`. ZS-2b (correlated forms,
+A3/A4) is void by the protocol's own control rule: A1's equal-mass control
+does not transfer to `d > s`. Records written: `REPORT.md`, `TABLES.md`,
+`figures/`, `REPORT.pdf`, `build.log`, `build.sh`. ACTIVE line ticked, session
+log `docs/session-logs/2026-12-17.md` written.
 
 ## Next steps
-1. `cd suite && ./target/release/examples/zhang_scale_groups_run > ../ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs2-scale-groups/tables.raw`
-   and `-- --jsonl > .../results.jsonl` (about 1-3 minutes; the d = 3 cells
-   dominate).
-2. Read P1 first, then the control: if the equal-mass control does not report
-   `gamma ~ d`, the run is void by the protocol.
-3. Then P2/P3/P4 decide H0 against H1/H2. Write `REPORT.md`, `TABLES.md`,
-   figures, `REPORT.pdf`; tick the ACTIVE line; mark PR #2973 ready; merge.
+1. Commit and push the branch; update PR #2973's body with the run report,
+   mark it ready for review, add the `large-file-ok` label for `REPORT.pdf`,
+   and track it to merge.
+2. ZS-3: fix the positive control for `d > s` (renormalise over the restricted
+   set, not the ambient lattice) and re-run the correlated family past
+   `d = 5`; `nu` rose with `d` there (2.19, 2.48, 2.53) on the void run.
+3. Price the three-axis routes below `sqrt6` from PR #2970 that avoid
+   `smooth-cutoffs` (cheapest `c = 2.121`, crossover 131 bits), now that the
+   two-axis ones are closed on uncorrelated instances. `e_node = 6` is
+   untouched.
 
 ## Blockers
 - Shared `research-kb` MCP server and CLI unavailable this session, so no
   novelty claim is made anywhere in ZS-1a, the constant map or ZS-2.
-- No `aws` binary in this runtime: the artifact store cannot be pushed to, so
-  data files over 64 KiB stay out of Git (regenerated, SHA-256 in `build.log`)
-  and the `large-file-ok` label carries the PDF.
+- The S3 artifact store is unreachable: `aws` was missing (installed with
+  `pip install awscli`) and this environment's credentials are rejected by the
+  bucket (`InvalidAccessKeyId` on PutObject, 403 on HeadObject). Data files
+  over 64 KiB stay out of Git (regenerable, SHA-256 in `build.log`) and the
+  `large-file-ok` label carries the PDF.
 - Numerics are double precision; the preprint's own error bounds at its `A_0`
   are far below that floor, which is why A2 exists.
