@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Generate several distinct index-calculus research leads for each curve genus 2–9, with prior-art checks, falsifiable tests, and a reviewable report (Codex, started 2026-12-17, branch `codex/index-calculus-leads-g2-g9-20261217`, PR #3011; 24 proposal cards, diagram, and PDF in `docs/ic/index-calculus-leads-genus-2-9-20261217/`)
 - [x] Generate and assess novel database data structures and general LSM-tree, red-black-tree, and B-tree optimizations with Mythos 5.1 max thinking, reproducible workload baselines, and separate research PRs (OpenCode, started 2026-12-17, branch opencode/tree-storage-optimization-leads-20261217, umbrella PR #2997, lane PRs #3006–#3009, Conductor T-14013).
 - [x] Assess the 2026 state of the art and coordinate Mythos 5.1 max-thinking differential, broad cryptanalysis, and SMT/SAT leads for SHA-2, SHA-1, MD5, SHA-3, ML-KEM, ML-DSA, HQC, XMSS, RLWE, and related schemes; deliver separate research PRs (OpenCode, started 2026-12-17, branch opencode/cross-scheme-mythos-leads-20261217, umbrella PR #2992, lane PRs #2998–#3005, Conductor T-14012).
 - [x] Review published index-calculus results for curve genera 2–9, with references and defensive recommendations for each genus (Codex, started 2026-12-17, branch `codex/index-calculus-literature-g2-g9-20261217`, PR #2986; report, figure, and PDF in `docs/ic/literature-genus-2-9-20261217/`)
