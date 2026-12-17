@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Prime-field IC experiment `prime_field_open_leads_registry_20261217`: exhaustive pre-registered experiment registry for the open leads and a new SAT/SMT lane (39 experiments; planning record (pi, started 2026-12-17, branch `research/prime-ic-experiment-registry-20261217`, PR #pending)
+- [ ] Prime-field IC experiment `prime_field_open_leads_registry_20261217`: exhaustive pre-registered experiment registry for the open leads and a new SAT/SMT lane (39 experiments; planning record (pi, started 2026-12-17, branch `research/prime-ic-experiment-registry-20261217`, PR #2987)
 - [x] Date the historical transfer catalog receipts and distinguish their producer revisions from mirror parity (Codex, completed 2026-12-17, branch `codex/catalog-provenance-docs-20261217`, PR #2985)
 - [ ] Prime-field IC lead `prime_field_graeffe_membership_20261214`: frozen protocol, Rust implementation, measurement, Lean proof and report — decision `negative-for-this-protocol`: the Graeffe membership identity is exact (0 disagreements in 7056 samples `[pcc:unverified]`) and shares the quotient-ring tower's degree growth, but costs more `F_p` multiplications than the quotient-ring tower in 78 of 84 cells `[pcc:unverified]` (Claude Code and pi, started 2026-12-14, work finished 2026-12-17 and PR #2884 sent to review; tick withheld because `conductor check --scope path:docs/ACTIVE.md` exits 3, the path being held write_exclusive by T-706; branch `research/prime-graeffe-membership-20261214`, PR #2884)
 - [x] Formalize the size-only minima for the three ordered-triple covers (Codex, started 2026-12-17, branch codex/cover-capacity-proofs, PR #2980)
