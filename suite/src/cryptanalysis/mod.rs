@@ -164,6 +164,7 @@ pub mod eds_residue;
 pub mod zhang_constant;
 pub mod zhang_scale_groups;
 pub mod zhang_sphere_sum;
+pub mod zhang_table_denominators;
 pub mod zhang_weight_tables;
 pub mod eds_tate;
 pub mod f4_batch;
