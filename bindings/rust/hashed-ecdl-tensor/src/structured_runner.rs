@@ -131,7 +131,8 @@ fn coordinates(point: &Point) -> Result<[String; 2]> {
     }
 }
 fn digest(bytes: &[u8]) -> String {
-    // sha2 0.11's output array does not implement LowerHex.
+    // Encode each byte explicitly to keep the receipt format independent of
+    // digest formatting traits.
     const HEX: &[u8; 16] = b"0123456789abcdef";
     let bytes = Sha256::digest(bytes);
     let mut text = String::with_capacity(2 * bytes.len());

@@ -43,6 +43,7 @@ use crate::cryptanalysis::cheon_lift::{
     to_short, AliasMode, CheonStudyInput, PairSearchOutcome, RationalWork, RelationRecorder,
     SearchConfig, SearchTotals, SourcePoint,
 };
+use crate::cryptanalysis::cheon_tail_screen::{screen_cell, ScreenRuntime};
 use crate::cryptanalysis::residual_walk::RelationSystem;
 use crate::cryptanalysis::weak_curves::arith::AffinePoint;
 use crate::cryptanalysis::xedni_lift::recover_shifted_source_discrete_log;
@@ -63,14 +64,14 @@ impl SelectorStats {
     /// Production charged operations added by the selector itself.
     /// Verification cells (dev-phase brute-force cross-check) are reported
     /// separately and excluded from production totals.
-    fn charged_ops(&self) -> u64 {
+    pub(crate) fn charged_ops(&self) -> u64 {
         self.selector_probes + self.u0v0_exact_divisions
     }
 }
 
-struct SelectorCellSet {
-    accepted: Vec<(i64, i64)>,
-    zero_denominator: bool,
+pub(crate) struct SelectorCellSet {
+    pub(crate) accepted: Vec<(i64, i64)>,
+    pub(crate) zero_denominator: bool,
 }
 
 /// Modular inverse for any modulus (extended Euclid).  The suite's
@@ -102,7 +103,7 @@ fn mod_inverse_u64(a: u64, m: u64) -> Option<u64> {
 /// Exact accepted-cell set of the ordinate box for one same-sign
 /// representative pair.  Returns `(j,k)` in box order (j outer ascending,
 /// k inner ascending), so downstream dependency order matches the box.
-fn selector_cell_set(
+pub(crate) fn selector_cell_set(
     p: u64,
     sigma: i64,
     tau: i64,
@@ -249,6 +250,7 @@ fn brute_force_accepted(
 /// box fallback on mixed-sign arms.  Returns the same `PairSearchOutcome`
 /// shape as `cheon_lift::search_pair`, except that same-sign arm rows carry
 /// `"mode": "selector"` and selector accounting fields.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn search_pair_selector(
     p: u64,
     source_p: SourcePoint,
@@ -256,6 +258,7 @@ pub(crate) fn search_pair_selector(
     config: SearchConfig,
     stats: &mut SelectorStats,
     verify: bool,
+    mut screen: Option<&mut ScreenRuntime>,
 ) -> Result<PairSearchOutcome, String> {
     let mut totals = SearchTotals::default();
     let mut arms = Vec::new();
@@ -341,10 +344,35 @@ pub(crate) fn search_pair_selector(
                     if first_nonsingular.is_none() {
                         first_nonsingular = Some(lift.clone());
                     }
+                    // Tail screen: lossless mod-good-prime necessary
+                    // condition over the exact relation box.  Rejected
+                    // cells skip the rational tail; the box-fallback
+                    // (mixed-sign) arms are unscreened by design.
+                    if let Some(rt) = screen.as_deref_mut() {
+                        let curve = lift.curve();
+                        let px = sigma * (t as i64) * (t as i64);
+                        let py = (t as i64) * w;
+                        let qx = tau * (u as i64) * (u as i64);
+                        let qy = (u as i64) * z;
+                        let screen_passed = screen_cell(
+                            &curve.a,
+                            &curve.b,
+                            px,
+                            py,
+                            qx,
+                            qy,
+                            config.relation_bound,
+                            rt,
+                        )?;
+                        if !screen_passed {
+                            continue;
+                        }
+                    }
                     dependencies.extend(find_dependencies(
                         lift,
                         config.relation_bound,
                         &mut totals,
+                        false,
                     )?);
                 }
             }
@@ -381,6 +409,7 @@ pub(crate) fn evaluate_cell_selector(
     phase: &str,
     p: u64,
     verify: bool,
+    mut screen: Option<&mut ScreenRuntime>,
 ) -> Result<(Value, SelectorStats), String> {
     let setup = select_cell(p, input.base_size)?;
     let config = SearchConfig::from(input);
@@ -442,8 +471,15 @@ pub(crate) fn evaluate_cell_selector(
     for i in 0..setup.base.len() {
         for j in (i + 1)..setup.base.len() {
             let before_selector_ops = stats.selector_probes + stats.u0v0_exact_divisions;
-            let outcome =
-                search_pair_selector(p, setup.base[i], setup.base[j], config, &mut stats, verify)?;
+            let outcome = search_pair_selector(
+                p,
+                setup.base[i],
+                setup.base[j],
+                config,
+                &mut stats,
+                verify,
+                screen.as_deref_mut(),
+            )?;
             totals.add(&outcome.totals);
             if first_nonsingular.is_none() {
                 first_nonsingular = outcome.first_nonsingular.clone();
@@ -468,6 +504,7 @@ pub(crate) fn evaluate_cell_selector(
                     &line_system,
                     &conic_system,
                     &higher_system,
+                    None,
                 );
             }
         }
@@ -560,7 +597,7 @@ pub(crate) fn evaluate_cell_selector(
 /// coordinates of `G` and `Q`; a candidate is returned only after
 /// `[x]G=Q`.  Same-sign arms run through the selector, mixed-sign arms
 /// through the unchanged box fallback.
-pub fn solve_coordinate_only_selector(
+pub(crate) fn solve_coordinate_only_selector(
     p: u64,
     generator_xy: [u64; 2],
     target_xy: [u64; 2],
@@ -569,6 +606,7 @@ pub fn solve_coordinate_only_selector(
     representatives_per_point: usize,
     ordinate_shift: i64,
     relation_bound: i64,
+    mut screen: Option<&mut ScreenRuntime>,
 ) -> Result<Value, String> {
     let generator = SourcePoint {
         x: generator_xy[0],
@@ -593,7 +631,15 @@ pub fn solve_coordinate_only_selector(
     let mut relations_seen = 0usize;
     let mut target_source_ops = 0u64;
     for (index, base_point) in setup.base.iter().enumerate() {
-        let outcome = search_pair_selector(p, target, *base_point, config, &mut stats, false)?;
+        let outcome = search_pair_selector(
+            p,
+            target,
+            *base_point,
+            config,
+            &mut stats,
+            false,
+            screen.as_deref_mut(),
+        )?;
         totals.add(&outcome.totals);
         for dependency in outcome.dependencies {
             relations_seen += 1;
@@ -653,6 +699,7 @@ pub(crate) fn evaluate_targets_selector(
     input: &CheonStudyInput,
     phase: &str,
     p: u64,
+    mut screen: Option<&mut ScreenRuntime>,
 ) -> Result<Value, String> {
     let setup = select_cell(p, input.base_size)?;
     let mut rows = Vec::new();
@@ -670,6 +717,7 @@ pub(crate) fn evaluate_targets_selector(
             input.t_representatives_per_point,
             input.ordinate_shift,
             input.relation_coefficient_bound,
+            screen.as_deref_mut(),
         )?;
         let recovered = answer["recovered"].as_bool() == Some(true);
         let candidate = answer["candidate"].as_u64();
@@ -772,7 +820,7 @@ fn compare_cells(box_cell: &Value, sel_cell: &Value) -> CellComparison {
 }
 
 /// Recovery-set comparison of two target controls on identical inputs.
-fn compare_targets(box_targets: &Value, sel_targets: &Value) -> bool {
+pub(crate) fn compare_targets(box_targets: &Value, sel_targets: &Value) -> bool {
     let rows_box = box_targets["rows"].as_array().cloned().unwrap_or_default();
     let rows_sel = sel_targets["rows"].as_array().cloned().unwrap_or_default();
     if rows_box.len() != rows_sel.len() {
@@ -814,10 +862,10 @@ pub fn run_selector_study(input_path: &str, output_path: &str) -> Result<(), Box
     // against the box in one process on identical inputs.
     for &p in &input.development_primes {
         let box_cell = evaluate_cell(&input, "equivalence", p)?;
-        let (sel_cell, sel_stats) = evaluate_cell_selector(&input, "equivalence", p, true)?;
+        let (sel_cell, sel_stats) = evaluate_cell_selector(&input, "equivalence", p, true, None)?;
         let comparison = compare_cells(&box_cell, &sel_cell);
         let box_targets = evaluate_targets(&input, "equivalence", p)?;
-        let sel_targets = evaluate_targets_selector(&input, "equivalence", p)?;
+        let sel_targets = evaluate_targets_selector(&input, "equivalence", p, None)?;
         let target_equivalence = compare_targets(&box_targets, &sel_targets);
         let vacuous = vacuous_cell(&box_cell);
         let box_ops = box_cell["cost"]["lift_charged_ops"].as_u64().unwrap_or(0);
@@ -861,10 +909,10 @@ pub fn run_selector_study(input_path: &str, output_path: &str) -> Result<(), Box
     // box runs as the paired cost/recovery reference; the direct line/conic
     // control and the alias classification are the unchanged ones.
     for &p in &input.held_out_primes {
-        let (sel_cell, sel_stats) = evaluate_cell_selector(&input, "held_out", p, false)?;
+        let (sel_cell, sel_stats) = evaluate_cell_selector(&input, "held_out", p, false, None)?;
         let box_cell = evaluate_cell(&input, "held_out", p)?;
         let comparison = compare_cells(&box_cell, &sel_cell);
-        let sel_targets = evaluate_targets_selector(&input, "held_out", p)?;
+        let sel_targets = evaluate_targets_selector(&input, "held_out", p, None)?;
         let box_targets = evaluate_targets(&input, "held_out", p)?;
         let target_equivalence = compare_targets(&box_targets, &sel_targets);
         let vacuous = vacuous_cell(&box_cell);
@@ -1200,9 +1248,18 @@ mod tests {
         for d in 1..setup.r {
             let target_short = setup.ec.mul(&setup.short_generator, &BigUint::from(d));
             let target = from_short(43, &target_short).expect("from_short failed");
-            let answer =
-                solve_coordinate_only_selector(43, generator, [target.x, target.y], 6, 64, 4, 8, 8)
-                    .expect("coordinate-only selector failed");
+            let answer = solve_coordinate_only_selector(
+                43,
+                generator,
+                [target.x, target.y],
+                6,
+                64,
+                4,
+                8,
+                8,
+                None,
+            )
+            .expect("coordinate-only selector failed");
             assert_eq!(
                 answer["recovered"].as_bool(),
                 Some(true),
@@ -1240,6 +1297,7 @@ mod tests {
                     config,
                     &mut stats,
                     false,
+                    None,
                 )
                 .expect("selector pair search failed");
                 let mut box_totals = SearchTotals::default();
