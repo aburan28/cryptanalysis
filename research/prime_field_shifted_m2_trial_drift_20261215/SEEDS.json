@@ -1,0 +1,4 @@
+{"experiment-seeds/v1": {"created": "2026-12-15T03:40:00Z", "prng": {"name": "splitmix64", "version": "1"}, "root": "20261215",
+ "streams": {"fixture_seed": "20261215*1000 + p*31 + fixture_index*7919 + d", "target_scalar": "k = 1 + ((fixture_index*1000003 + target_index*997 + 137) mod (r-1))", "walk_w4": "splitmix64(trial ^ fixture_seed) mod 4", "walk_t8": "splitmix64(fixture_seed ^ (trial*0x9e3779b97f4a7c15) ^ x(current)) mod 8", "bootstrap": "lcg64 seed 20261215, 20000 resamples of 16"},
+ "instances": [{"p": 131, "a": 1, "d": 3, "curve": "smallest a in {1,2,3,5,7}, b in 1..200 with prime order != p (find_curve)", "fixture": "public-synthetic"}, {"p": 1009, "d": 5}, {"p": 4099, "d": 5}],
+ "frozen": "24 fixtures x 24 targets x 10 configurations per cell; every recovered logarithm asserted equal to the planted scalar"}}
