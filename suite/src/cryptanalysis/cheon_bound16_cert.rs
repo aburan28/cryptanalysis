@@ -454,7 +454,11 @@ mod tests {
         fs::write(&input_path, serde_json::to_vec_pretty(&input).unwrap()).unwrap();
         let result =
             run_bound16_cert_study(input_path.to_str().unwrap(), output_path.to_str().unwrap());
-        assert!(result.is_ok(), "bound-16 small run failed: {result:?}");
+        // Static message: the error value can carry file-content snippets
+        // (serde parse errors), which CodeQL flags as cleartext logging of
+        // sensitive information; the driver's own errors are descriptive
+        // when the replay binary propagates them.
+        assert!(result.is_ok(), "bound-16 small run failed");
         let out: Value = serde_json::from_slice(&fs::read(&output_path).unwrap()).unwrap();
         assert_eq!(out["summary"]["P1_arms_identical_holds"], json!(true));
         assert_eq!(out["summary"]["P2_subset_monotonicity_holds"], json!(true));
