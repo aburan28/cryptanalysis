@@ -280,5 +280,29 @@ int main(void)
     w[0] = 2; /* order 1000002/... 2 generates the whole group, not the subgroup */
     CHECK(ca_group_encode(&g, &h, w));
     if (ca_group_elem_order(&g, &h) == 0) CHECK(ca_dlog(&g, &gen, &h, &got, NULL) != CA_OK);
+    /* Native Z_p brute force against a target held as a lazy residue.
+     * ca_mont_mul returns a residue in [0, 2p) for p < 2^62, so a target built
+     * with ca_group_op can carry the representation r + p of the element r.
+     * The native loop used to compare raw words, and missed every such target:
+     * on this group, 9 of k = 2..199 are lazy and all 9 returned NOT_FOUND. */
+    CHECK(ca_group_zp_init(&g, 2305843009213897723ULL, 1009) == CA_OK);
+    CHECK(ca_group_find_generator(&g, &gen, 1) == CA_OK);
+    {
+        ca_dlog_params pr;
+        ca_dlog_params_default(&pr);
+        pr.solver = CA_SOLVER_BRUTE;
+        unsigned lazy_seen = 0;
+        for (uint64_t k = 2; k < 200; k++) {
+            ca_elem acc, tgt;
+            ca_group_mul(&g, &acc, &gen, k - 1, NULL);
+            ca_group_op(&g, &tgt, &acc, &gen);
+            if (tgt.w[0] >= 2305843009213897723ULL) lazy_seen++;
+            got = 0;
+            CHECK(ca_dlog_prime_order(&g, &gen, &tgt, 0, 1008, &pr, &got, NULL) == CA_OK);
+            CHECK_EQ_U64(got, k);
+        }
+        /* the case the regression is about must actually occur */
+        CHECK(lazy_seen > 0);
+    }
     TEST_MAIN_END();
 }
