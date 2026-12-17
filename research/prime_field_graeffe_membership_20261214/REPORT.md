@@ -95,6 +95,30 @@ streams after the published run, timings removed): 7056 of 7056 panel rows ident
 669 / 542 / 1591 group operations per solved DLP on K1 / D1 / K3 (119814 / 84472 / 415872 `F_p` multiplications),
 all 96 targets solved; no ratio with it is a speedup claim `[pcc:unverified]`.
 
+## Finisher re-verification (2026-12-17)
+
+Before the PR left draft, the finishing session re-checked the published evidence without re-running the
+frozen panel, so amendment A7's run record is unchanged:
+
+- `cargo test --release`: 60 tests pass (59 unit tests plus the independent replay below) and `cargo clippy
+  --all-targets -- -D warnings` is clean (rustc 1.100.1, one thread pinned to CPU 25) `[pcc:unverified]`.
+- Independent replay (`tests/independent_replay.rs`, zero dependencies, no shared code with the crate's
+  polynomial arithmetic): the Graeffe test re-implemented from its definition (even part of `(-1)^m C(x) C(-x)`,
+  binomial Taylor shift, comparison with `(x - c_top)^m`) reproduces arm A's, arm A''s and arm C's verdict on
+  7056 of 7056 published rows and arm B's on every row outside `sat_repeated`; for 5040 rows with a root list
+  the verdict through `M_t(r) = c_top` is the same; the recorded multiplication counts of A, A' and B equal
+  the closed forms on all 7056 rows `[pcc:unverified]`. The test reads `data/rows.jsonl` (hydrated from the
+  store) and skips when that file is absent unless `GRAEFE_REQUIRE_DATA=1`.
+- `lake build` from scratch (`leanprover/lean4:v4.35.0`, core only): 0 errors, 0 `sorryAx`, the same 19
+  theorems on `[propext, Classical.choice, Quot.sound]` as `lean/axiom-audit.txt`; 21 linter warnings
+  (deprecated `if_pos` / `if_neg`, unused `simp` arguments); peak resident set 2.8 GiB `[pcc:unverified]`.
+- Every headline number of this report was recomputed from `data/rows.jsonl` and `results-summary.json` alone
+  (cells, samples, class pattern, the 6 / 65 / 75 cell counts, the upper-median ratio 0.706, the fitted
+  exponents, the rho medians, both degree laws, the 24 msolve systems) `[pcc:unverified]`.
+- Raw bytes are in `isogeny-labs/artifacts`, study `20261216-prime-field-graeffe-membership` (PR
+  `isogeny-labs/artifacts#8`); `tools/artifacts/artifacts.py verify --remote` reports 4 entries, 0 problems
+  `[pcc:unverified]`.
+
 ## Lean (core Lean 4, `leanprover/lean4:v4.35.0`, no Mathlib)
 
 `lean/GraeffeMembership.lean` builds with `lake build`; `lean/axiom-audit.txt` is the `#print axioms` receipt: 19
@@ -144,15 +168,20 @@ measured and every other term is `null` (unknown), never zero, in `results-summa
 ```
 cd research/prime_field_graeffe_membership_20261214/native/graeffe-membership && cargo test --release && cargo clippy --all-targets -- -D warnings
 cd ../.. && GRAEFE_PIN_CPU=21 taskset -c 21 ./native/graeffe-membership/target/release/graeffe-membership all --out data --max-level 6
+# independent replay of the published rows (needs data/rows.jsonl hydrated from the store):
+GRAEFE_REQUIRE_DATA=1 cargo test --release --test independent_replay
 GRAEFE_PIN_CPU=21 taskset -c 21 ./native/graeffe-membership/target/release/graeffe-membership replay-check --out data
 cd lean && lake build
 ```
 
 Environment of the published run `[pcc:unverified]`: host `wrx90`, one thread pinned to CPU 21, 4 GiB address-space
 cap, rustc 1.100.1 (called from the toolchain directory because the `rustup` proxy was missing from `~/.cargo/bin`
-during the first session), msolve 0.9.4-2 at `/usr/bin/msolve`, Lean 4.35.0. Source hashes of every crate file are in
-`results-summary.json` under `study.source_sha256`. Run record: amendment A7 (four full runs, identical verdicts,
-counters, degrees and monomial counts).
+during the first session), msolve 0.9.4-2 at `/usr/bin/msolve`, Lean 4.35.0. Source hashes of every `src/` file of the published run are in
+`results-summary.json` under `study.source_sha256` (the `src/` files are byte-identical to the published run;
+`tests/independent_replay.rs` was added afterwards and changes no count). Run record: amendment A7 (four full runs, identical verdicts,
+counters, degrees and monomial counts). Raw bytes: `isogeny-labs/artifacts` study
+`20261216-prime-field-graeffe-membership` (PR `isogeny-labs/artifacts#8`), hydrate with
+`ARTIFACTS_REMOTE=file://<store clone>/store python3 tools/artifacts/artifacts.py pull research/prime_field_graeffe_membership_20261214`.
 
 ## Tables
 

@@ -23,11 +23,12 @@ seed before any outcome.
   predictions P1–P5, falsifiers F1–F4, success/stop conditions, cost-accounting boundary.
 - [SEEDS.json](SEEDS.json) — `experiment-seeds/v1`, splitmix64 v1, root and child-stream derivation.
 - `native/graeffe-membership/` — the standalone zero-dependency Rust crate (all arms, all counters,
-  the symbolic towers, the report and figure emitters).
+  the symbolic towers, the report and figure emitters; `tests/independent_replay.rs` replays every
+  published row with a re-implementation that shares no code with the crate's arithmetic).
 - `lean/` — core Lean 4 (`leanprover/lean4:v4.35.0`, no Mathlib) proof of the Graeffe step identity,
   the root-squaring property, the Dickson shift and the repeated-root discriminator.
 - `REPORT.md`, `report.svg`, `report.pdf`, `data/tables.md` — the report, the figure and the tables the binary renders.
-- `results-summary.json`, `data/rows.jsonl` — in the artifacts store (`isogeny-labs/artifacts`, study `20261216-prime-field-graeffe-membership`), tracked here as `.artifacts.json` pointers; hydrate with `ARTIFACTS_REMOTE=file://<store clone>/store python3 tools/artifacts/artifacts.py pull research/prime_field_graeffe_membership_20261214`.
+- `results-summary.json`, `data/rows.jsonl`, `data/replay/rows.jsonl`, `data/replay/rho.jsonl` — in the artifacts store (`isogeny-labs/artifacts`, study `20261216-prime-field-graeffe-membership`, PR `isogeny-labs/artifacts#8`), tracked here as `.artifacts.json` pointers; hydrate with `ARTIFACTS_REMOTE=file://<store clone>/store python3 tools/artifacts/artifacts.py pull research/prime_field_graeffe_membership_20261214`.
 
 ## Standing
 Public synthetic toy instances only. Every number in this directory is an unverified assertion tagged

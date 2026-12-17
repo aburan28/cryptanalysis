@@ -96,27 +96,30 @@ Raw output lands in
 store `isogeny-labs/artifacts` with tracked `.artifacts.json` pointers (S3 is not to be
 relied on, owner direction 2026-12-14).
 
+Resumption (pi finisher, 2026-12-17 17:20 UTC onward): the four commits `4e3ccc186`, `390b24438`,
+`36d72d72e`, `889d9e439` (Lean general theorem, replay-check stage, published run, REPORT.md) were still
+unpushed and an `origin/main` merge was left in progress by the previous session; both were completed and
+pushed. The published run's 4 raw objects had never been committed to the artifacts store (they sat
+untracked in the local clone); they are now in `isogeny-labs/artifacts` study
+`20261216-prime-field-graeffe-membership` (PR #8, merged). `tests/independent_replay.rs` was added
+(no `src/` file changed, so the `source_sha256` pins in `results-summary.json` stay exact). The
+`docs/ACTIVE.md` line is unticked: `conductor check --scope path:docs/ACTIVE.md` exits 3 (T-706 holds
+the path write_exclusive). Decision unchanged: `negative-for-this-protocol`.
+
 ## Next steps
-1. Build and test (no measurement):
-   `cd /home/adamburan/work/wt-prime-graeffe-membership-20261214/research/prime_field_graeffe_membership_20261214/native/graeffe-membership && PATH=$HOME/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:$PATH taskset -c 21 cargo test --release && PATH=$HOME/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:$PATH taskset -c 21 cargo clippy --all-targets -- -D warnings`
-2. Run the frozen panel, A/A replay, ordering null, rho reference, symbolic and msolve
-   stages once (single thread, pinned, 4 GiB cap), then emit the summary and figure:
-   `cd /home/adamburan/work/wt-prime-graeffe-membership-20261214/research/prime_field_graeffe_membership_20261214 && GRAEFE_PIN_CPU=21 taskset -c 21 ./native/graeffe-membership/target/release/graeffe-membership all --out data --max-level 6 2> data/run.stderr.log`
-3. Lean: `cd research/prime_field_graeffe_membership_20261214/lean && taskset -c 21 lake build`
-   (toolchain `leanprover/lean4:v4.35.0` through elan), then the `#print axioms` receipt, 0 sorry.
-4. REPORT.md with the decision word, dated PROTOCOL amendments (dense counting, the
-   supplementary `graeffe_sym` arm), README status line, session-log entry, artifacts push.
-5. `conductor check --scope path:docs/ACTIVE.md`, tick the ACTIVE line, lint the PR body
-   with `python3 tools/pcc/pcc.py lint-prose --stdin`, `gh pr ready 2884`,
-   `gh pr merge 2884 --auto --merge`, track to merge, `conductor task done T-788`.
+1. (done 2026-12-17) Concluded the interrupted `origin/main` merge and merged the newer `origin/main`
+   (`fea3250bd`); pushed `5e482235f..fe206c81f`.
+2. (done 2026-12-17) Re-verified without re-running the panel: 59 unit tests + the new
+   `tests/independent_replay.rs` pass, clippy clean, fresh `lake build` 0 errors / 0 `sorryAx` /
+   19 theorems on the standard axioms; every headline number recomputed from the published rows.
+3. (done 2026-12-17) Published the 4 raw objects to `isogeny-labs/artifacts`, study
+   `20261216-prime-field-graeffe-membership` (PR `isogeny-labs/artifacts#8`, merged).
+4. Closing step: lint the PR body (`python3 tools/pcc/pcc.py lint-prose --stdin`), `gh pr edit 2884`,
+   `gh pr ready 2884`, `gh pr merge 2884 --auto --merge`, track to merge (poll about every 10 minutes,
+   up to 90 minutes), then `conductor task done` if the task exists (`T-788` is not found: 404).
 
 ## Runs in flight
-- Second (published) full run, launched 2026-12-15 about 04:25 UTC from commit `7632272ae`:
-  `cd /home/adamburan/work/wt-prime-graeffe-membership-20261214/research/prime_field_graeffe_membership_20261214 && GRAEFE_PIN_CPU=21 setsid nohup taskset -c 21 bash -c 'ulimit -v 4194304; exec ./native/graeffe-membership/target/release/graeffe-membership all --out data --max-level 6' > data-run2.stdout.log 2> data-run2.stderr.log`
-  host `wrx90`, CPU 21, pid in `data/run.pid`, logs `data/run.stderr.log` (stage progress),
-  outputs `data/rows.jsonl`, `data/rho.jsonl`, `data/msolve-systems/`, `data/tables.md`,
-  `results-summary.json`, `report.svg`, `report.pdf`; expected about 8 minutes. If it died,
-  re-run the same command once (deterministic: identical verdicts and counters).
+None. The published run (run 4) and its replay check are complete; no process of this study is running.
 
 ## Stop and success conditions
 Budget: single thread on CPU 21 only (never CPUs 0-3 / 32-35), under 4 GiB RSS, msolve

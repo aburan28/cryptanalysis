@@ -20,3 +20,4 @@ info: GraeffeMembership.lean:1341:0: 'GraeffeMembership.dickson2_shift_identity'
 info: GraeffeMembership.lean:1342:0: 'GraeffeMembership.graeffe_accepts_repeated_root':: [propext, Classical.choice, Quot.sound]
 info: GraeffeMembership.lean:1343:0: 'GraeffeMembership.qring_repeated_residue':: [propext, Classical.choice, Quot.sound]
 info: GraeffeMembership.lean:1344:0: 'GraeffeMembership.qring_rejects_repeated_root':: [propext, Classical.choice, Quot.sound]
+# Re-verified 2026-12-17T17:24Z by the finisher session: fresh `lake build` (CPU 25, Lean 4.35.0) printed the same 19 lines, 0 errors, 0 sorryAx, 21 linter warnings (deprecated if_pos/if_neg, unused simp arguments), peak RSS 2.8 GiB; and `tests/independent_replay.rs` (a re-implementation sharing no code with the crate) replays 7056 of 7056 published rows [pcc:unverified]
