@@ -18,9 +18,9 @@ A plane presentation can give a lower upper bound. For every non-hyperelliptic g
 
 Pollard rho takes order `√r` group operations for a subgroup of order `r` [P78]. The rho exponents below assume only the illustrative case `r` on the order of `q^g`. Defenders must replace this with the **actual subgroup order**. The exponents compare growth in `q`, not real-world running time. Unknown constants, memory, relation collection, linear algebra, preprocessing, and the chosen subgroup all affect a concrete estimate.
 
-![Diagram of the theorem scopes and plot of derived exponents for genera 2–9. The plane-model marks require the stated model hypotheses.](scope-and-exponents.png)
+![Diagram of the theorem scopes and plot of derived exponents for genera 2–9. The plane-model marks require the stated model hypotheses.](scope-and-exponents.svg)
 
-The [editable figure source](scope-and-exponents.py) generates the [vector figure](scope-and-exponents.svg). Every plotted exponent is derived by substituting the shown genus or degree into the published formulas [D11, D12] or into `√r` with `r ≈ q^g` [P78]. The points are not measured costs. The left panel shows which hypothesis selects each published theorem.
+The [editable figure source](scope-and-exponents.py) generates the [vector figure](scope-and-exponents.svg) and its [print version](scope-and-exponents.pdf). Every plotted exponent is derived by substituting the shown genus or degree into the published formulas [D11, D12] or into `√r` with `r ≈ q^g` [P78]. The points are not measured costs. The left panel shows which hypothesis selects each published theorem.
 
 | Genus `g` | General `q` exponent [D11] | Rho `q` exponent if `r ≈ q^g` [P78] | Plane-model `q` exponent [D12] |
 | ---: | ---: | ---: | :--- |
@@ -81,7 +81,7 @@ No numerical security level follows from the exponent table. The review does not
 
 The full text of [D12] was checked at its published PDF, including Theorems 1–4 and its discussion of [D06] and [DT08] on pp. 640–645. The publisher abstracts for [D11], [GTTD07], and [E02] were checked through their DOI metadata, including their stated complexity and scope. The bibliographic metadata and titles of [G00], [T03], [N07], [D06], [DT08], [ADH94], and [P78] were checked through Crossref, and [D12]'s reference list was used to corroborate the earlier works. Full text for those latter works was unavailable from this workspace, so no detailed theorem claim here rests on those titles alone. The repository's `research-kb` executable and catalog were unavailable in this workspace. That absence was not treated as evidence that prior work is absent.
 
-The editable figure and PDF can be rebuilt from this directory with `python3 scope-and-exponents.py` and `pandoc REPORT.md --from=gfm --pdf-engine=xelatex -V geometry:margin=0.7in -V fontsize=10pt -V mainfont='DejaVu Sans' -V monofont='DejaVu Sans Mono' -o REPORT.pdf`. The checked build used Python 3, Matplotlib 3.10.8, Pandoc 3.1.11.1, and XeLaTeX.
+The editable figure and PDF can be rebuilt from this directory with `python3 scope-and-exponents.py` and `pandoc REPORT.md --from=gfm --lua-filter=pdf-figure.lua --pdf-engine=xelatex -V geometry:margin=0.7in -V fontsize=10pt -V mainfont='DejaVu Sans' -V monofont='DejaVu Sans Mono' -o REPORT.pdf`. The checked build used Python 3, Matplotlib 3.10.8, Pandoc 3.1.11.1, and XeLaTeX.
 
 - **P78**. J. M. Pollard, “Monte Carlo methods for index computation (mod p),” *Mathematics of Computation* 32 (1978), 918–924. [DOI](https://doi.org/10.1090/S0025-5718-1978-0491431-9).
 - **ADH94**. L. M. Adleman, J. DeMarrais, and M.-D. Huang, “A subexponential algorithm for discrete logarithms over the rational subgroup of the Jacobians of large genus hyperelliptic curves over finite fields,” *EUROCRYPT 1994*, 28–40. [DOI](https://doi.org/10.1007/3-540-58691-1_39).

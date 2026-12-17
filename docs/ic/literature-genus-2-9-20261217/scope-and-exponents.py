@@ -11,7 +11,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-plt.rcParams.update({"font.size": 15, "svg.fonttype": "none"})
+plt.rcParams.update({"font.size": 15, "svg.fonttype": "none", "pdf.fonttype": 42})
 
 HERE = Path(__file__).resolve().parent
 GENERA = list(range(2, 10))
@@ -77,7 +77,7 @@ right.set_title("Published upper bounds, fixed genus", fontsize=17, weight="bold
 right.legend(loc="upper left", fontsize=11.5, frameon=True)
 
 fig.savefig(HERE / "scope-and-exponents.svg", bbox_inches="tight")
-fig.savefig(HERE / "scope-and-exponents.png", dpi=180, bbox_inches="tight")
+fig.savefig(HERE / "scope-and-exponents.pdf", bbox_inches="tight")
 plt.close(fig)
 
 # Matplotlib writes spaces at the ends of multi-line path data. Keep the
