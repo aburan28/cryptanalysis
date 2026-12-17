@@ -143,4 +143,94 @@ mod tests {
             LogPrefixOutcome::Absent { .. } => panic!("expected log from branch prefix oracle"),
         }
     }
+    #[test]
+    fn crt_recovered_scalar_value_flows_through_branch_prefix_interpolation() {
+        use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
+        use crate::cryptanalysis::ecc2k130_l12_pack::{PackedAxis, PackedTerm};
+        use crate::cryptanalysis::ecc2k130_l12_scalarbox::packed_box_power_sum_f2m_crt_fourier;
+        use crate::binary_ecc::f2m::F2mElement;
+        use num_rational::BigRational;
+        use num_traits::One;
+
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let marks = choose_marks(ctx, 2).unwrap();
+        let zeta = marks[0].zeta.clone();
+        let target = AnchorTarget {
+            a: ctx.add(&zeta, &ctx.one()),
+            r0: ctx.square(&zeta),
+            s: ctx.add(&ctx.square(&zeta), &ctx.one()),
+        };
+        let len = 3;
+        let anchor = solve_anchor_series(ctx, &marks[0], &target, len).unwrap();
+        let x1 = ctx.add(&ctx.square(&zeta), &ctx.one());
+        let u1 = solve_branch_u_series(
+            ctx, &marks[1], false, &zeta, &anchor.u, &anchor.g, &anchor.t, &x1, len,
+        ).unwrap();
+        let net = BranchNet::new(ctx, anchor.t.clone(), anchor.g.clone(), vec![anchor.u, u1]).unwrap();
+
+        // A one-variable packed term with a nontrivial linear exponent.
+        let mut f = RationalQuadratic::constant(1, BigRational::zero());
+        f.linear[0] = BigRational::one();
+        let zero_form = RationalQuadratic::zero(1);
+        let term = PackedTerm {
+            axes: vec![PackedAxis { low: 0, len: 2 }],
+            t_exp: f,
+            g_exp: zero_form.clone(),
+            u_exp: vec![],
+            theta_exp: vec![],
+            theta_pair_exp: vec![],
+            lambda_exp: zero_form,
+        };
+        let bases = vec![
+            F2mElement::from_bit_positions(&[1, 2], 8),
+            F2mElement::from_bit_positions(&[0, 3], 8),
+            F2mElement::from_bit_positions(&[2, 5], 8),
+        ];
+        let primes = vec![11u64, 13, 17, 19, 23, 29];
+        let mut generators = Vec::new();
+        for &ell in &primes {
+            let mut g = 2u64;
+            loop {
+                let mut cur = 1u64;
+                let mut order = 0u64;
+                loop {
+                    cur = ((cur as u128 * g as u128) % ell as u128) as u64;
+                    order += 1;
+                    if cur == 1 { break; }
+                }
+                if order == ell - 1 { generators.push(g); break; }
+                g += 1;
+            }
+        }
+        let coefficient = packed_box_power_sum_f2m_crt_fourier(
+            ctx, &term, &bases, &primes, &generators, 100,
+            |phase| Ok(phase.naive_sum()),
+        ).unwrap();
+        assert!(!coefficient.is_zero());
+
+        let coefficient_cell = coefficient.clone();
+        let mut oracle = BranchPrefixDriverOracle {
+            ctx,
+            net,
+            nodes: vec![
+                ctx.one(),
+                branch_parameter(ctx, &marks[0], true),
+                branch_parameter(ctx, &marks[1], false),
+            ],
+            jet_len: len,
+            terms_for: move |_shift, _n: &BigUint| {
+                Ok(vec![EdgeTerm {
+                    ordinary_indices: vec![],
+                    quotients: vec![],
+                    coefficient: coefficient_cell.clone(),
+                }])
+            },
+        };
+        // The CRT-recovered field value is the assembled branch-prefix
+        // coefficient and is recovered by destination interpolation.
+        let got = oracle.prefix(PrefixShift::Zero, &BigUint::from(7u8));
+        assert_eq!(got, coefficient);
+    }
+
 }
