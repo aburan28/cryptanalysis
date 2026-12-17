@@ -145,3 +145,64 @@ fn scaled_koblitz_recovers_order_and_log() {
         }
     }
 }
+
+#[test]
+fn scaled_koblitz_recovers_nontrivial_order_and_log() {
+    let irr = IrreduciblePoly::deg_8();
+    let ctx = F2Ctx { irr: &irr, m: 8 };
+    // Find a curve coefficient a and odd-order point with r >= 5, using
+    // Q = 2P so the Section 4.6 log search is exercised in the general case.
+    let mut chosen = None;
+    'outer: for a_coeff in 0u64..64 {
+        let a_el = F2mElement::from_biguint(&BigUint::from(a_coeff), 8);
+        let curve = BinaryCurve {
+            m: 8,
+            irreducible: irr.clone(),
+            a: a_el.clone(),
+            b: F2mElement::one(8),
+            generator: BinaryPoint::Infinity,
+            order: BigUint::zero(),
+            cofactor: BigUint::one(),
+        };
+        for xi in 1u64..256 {
+            let x = F2mElement::from_biguint(&BigUint::from(xi), 8);
+            let x2 = ctx.square(&x);
+            for yi in 0u64..256 {
+                let y = F2mElement::from_biguint(&BigUint::from(yi), 8);
+                let lhs = ctx.add(&ctx.square(&y), &ctx.mul(&x, &y));
+                let x3 = ctx.mul(&x2, &x);
+                let ax2 = ctx.mul(&a_el, &x2);
+                let rhs = ctx.add(&ctx.add(&x3, &ax2), &ctx.one());
+                if lhs != rhs { continue; }
+                let p = BinaryPoint::Affine { x: x.clone(), y: y.clone() };
+                let mut multiples = vec![BinaryPoint::Infinity];
+                let mut cur = p.clone();
+                for k in 1..=200u64 {
+                    multiples.push(cur.clone());
+                    if cur == BinaryPoint::Infinity {
+                        multiples.pop();
+                        if k >= 5 && k % 2 == 1 {
+                            chosen = Some((curve.clone(), p, k, multiples));
+                            break 'outer;
+                        }
+                        break;
+                    }
+                    cur = point_add(&curve, &cur, &p);
+                }
+            }
+        }
+    }
+    let (curve, p, r, multiples) = chosen.expect("odd-order point of order >=5");
+    let k = 2usize;
+    let q = multiples[k].clone();
+    assert_ne!(q, point_neg(&p), "Q must not be -P for nontrivial log");
+    let order = BigUint::from(r);
+    let mut oracle = DirectOmegaPrefix { omega: ToyOmega::new(&curve, p.clone(), q.clone(), &order) };
+    let ord = search_order_from_prefix(&mut oracle, &order).expect("order search");
+    assert_eq!(ord.value, order);
+    match search_log_from_prefix_distinguished(&mut oracle, &ord.value) {
+        LogPrefixOutcome::Found(out) => assert_eq!(out.value, BigUint::from(k)),
+        LogPrefixOutcome::Absent { .. } => panic!("expected log 2"),
+    }
+    let _ = ctx;
+}
