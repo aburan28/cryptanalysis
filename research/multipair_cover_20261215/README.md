@@ -10,6 +10,14 @@ The [size-only check](report.md#why-a-size-limit-alone-gives-a-different-answer)
 
 ## Replay
 
+The [second capacity check](capacity.mjs) runs with `node capacity.mjs` alone.
+It reconstructs all 4,180 strict triples without reading the frozen rows or
+the Python implementation. For B13 it checks all 4,096 choices of rows and
+columns on the middle layer. Each case also rejects a missing group, a
+duplicated group and a reduced capacity. Requiring exactly one hit checks
+the displayed partitions only. The lower bounds allow overlapping covers.
+This is a separate implementation in the same project, with no new samples.
+
 Run from this directory with GNU Make, Python 3, Node, Graphviz, pandoc, XeLaTeX, pdfinfo and Lean 4.34.1 on PATH. The proof uses only Init. The root lean-toolchain selects the release.
 
 ```sh
