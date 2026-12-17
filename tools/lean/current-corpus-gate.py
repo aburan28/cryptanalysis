@@ -1140,6 +1140,14 @@ def check_core_lean_projects(paths: set[str]) -> dict[str, str]:
 # research/xedni_lift_optimizer_20261101 landed with #1376 (2026-11-02) under
 # its own workflow and left this gate red on main until it was admitted here.
 RECEIPT_BOUND_SOURCES = {
+    "research/multipair_cover_20261215/Capacity.lean": {
+        "sha256": "f6766d0cd63897d00999c822e1b5702f1ac7265cdd0718c6af4b720b68638501",
+        "checker": "research/multipair_cover_20261215/verify_capacity.py",
+        "checker_sha256": "b77d846ab7360eb439a14c835e30efc79aa6926879f384f43a48a889760b4c01",
+        "namespace": "Capacity",
+        "theorems": frozenset({"budget", "batch", "construction", "nineteen", "twentySeven",
+                               "splitLists", "saturated", "missing", "noNine", "thirteen"}),
+    },
     "research/multipair_cover_20261215/MultiPair.lean": {
         "sha256": "d9c78f8a4c19a2db3fdb0629a2c2db49de067805740870fc179cc93454815713",
         "checker": "research/multipair_cover_20261215/verify_lean.py",
