@@ -1,0 +1,14 @@
+{
+ "study": "elliptic-net-performance-20261216",
+ "policy": "isogeny-labs/experiment-seeds/v1",
+ "frozen_utc": "2026-12-16",
+ "master_seed_hex": "d60b4d1420fb1a69bb3f23dc8cab1343a02c66051b545cf5c8aefa65699a1754",
+ "aa_seed_hex": "d76c2fc72d3fbeeac750faa09cb8363cce7d80c97444e6dbae959d30d1e22a2d",
+ "derivation": "blake3::derive_key(\"isogeny-labs/zhang-stage-a/v1\", master || label) as the Stage A runner does; the runner is used unchanged.",
+ "streams": {
+  "arm_A_primary": "master_seed_hex, Koblitz a=0 m=11,13,17,19 and prime-field 10,12,14 bits",
+  "arm_A_aa": "aa_seed_hex, the cheap cells only (Koblitz m=11,13; prime 10,12 bits): noise floor",
+  "arm_R_rho": "master_seed_hex (first 16 hex digits as the u64 --seed of `ca-ic rho`), matched ladder",
+  "arm_B_eds": "fixed prime ladder, no randomness beyond the curve search the module already does"
+ }
+}
