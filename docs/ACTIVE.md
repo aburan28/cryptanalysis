@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Generate and assess novel database data structures and general LSM-tree, red-black-tree, and B-tree optimizations with Mythos 5.1 max thinking, reproducible workload baselines, and separate research PRs (OpenCode, started 2026-12-17, branch opencode/tree-storage-optimization-leads-20261217, PR #2997, Conductor T-14013).
+- [x] Generate and assess novel database data structures and general LSM-tree, red-black-tree, and B-tree optimizations with Mythos 5.1 max thinking, reproducible workload baselines, and separate research PRs (OpenCode, started 2026-12-17, branch opencode/tree-storage-optimization-leads-20261217, umbrella PR #2997, lane PRs #3006–#3009, Conductor T-14013).
 - [x] Prove the split group structure and conjugation laws for normalized six-vector transformations (Codex, started 2026-12-12, branch codex/chebyshev-effective-group, PR #2650, follows #2649).
 - [x] Normalize six-vector transformations and count distinct fixing maps in Lean (Codex, started 2026-12-12, branch codex/chebyshev-effective-tuples, PR #2649, follows #2648).
 - [x] Classify equal orbit sizes across weights for Klein and matching actions in Lean (Codex, started 2026-12-12, branch codex/chebyshev-size-coincidences, PR #2648, follows #2647).
