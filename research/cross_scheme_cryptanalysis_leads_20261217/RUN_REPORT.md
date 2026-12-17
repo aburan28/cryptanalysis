@@ -16,7 +16,8 @@
 6. Independent read-only retrieval workers supplied current hash, post-quantum, solver, and repository evidence maps. Their literature packs and the coordinator’s direct primary checks are committed under `source_packs/`.
 7. The WIF smoke request succeeded with `claude-mythos-5-1` at `2026-12-17T18:48:10Z`. All eight revision-1 research responses then finished with `stop_reason=max_tokens`: HQC, ML-DSA, SHA-3 and XMSS emitted no visible text; legacy, RLWE/ML-KEM, SHA-2 and SMT/SAT emitted incomplete text. Raw truncated records are retained in Delphi’s result store and the coordinator’s external raw-output directory, not promoted as reports.
 8. Revision 2 was queued for every lane with IDs `cross-scheme-20261217-<lane>-r2`, `max_tokens=128000`, and a frozen output-budget amendment requiring a complete visible report before internal analysis exhausts the cap. This is a diagnosed token-limit retry, not a repeated infrastructure failure.
-9. `python3 tools/benchrec.py gate` returned `benchrec: OK, 113 record(s), progress report current` before pushes. The Git pre-push research hook returned `STATUS: OK` with zero touched PCC claims.
+9. All revision-2 responses completed with `status=succeeded` and `stop_reason=end_turn`. Visible report sizes are 48,465–67,800 characters per lane. Independent review workers are reconciling them against the committed source packs before any lane PR is opened; the unreviewed originals are not yet promoted by the tracking PR.
+10. `python3 tools/benchrec.py gate` returned `benchrec: OK, 113 record(s), progress report current` before pushes. The Git pre-push research hook returned `STATUS: OK` with zero touched PCC claims.
 
 ## Scope and evidence limits
 
