@@ -14,7 +14,9 @@
 4. Queued request IDs `cross-scheme-20261217-{legacy,sha2,sha3,rlwe-mlkem,mldsa,hqc,xmss,smt-sat}` with `/Users/adamburan/bin/delphi ask -profile mythos51 -effort max -max-tokens 64000`. The frozen prompts are committed under `prompts/`.
 5. Anthropic batch `msgbatch_01SHjpb4LUbHVRREdDfJsWeS` contains the smoke request and all eight research requests. Collection is pending at this report revision.
 6. Independent read-only retrieval workers supplied current hash, post-quantum, solver, and repository evidence maps. Their literature packs and the coordinator’s direct primary checks are committed under `source_packs/`.
-7. `python3 tools/benchrec.py gate` returned `benchrec: OK, 113 record(s), progress report current` before pushes. The Git pre-push research hook returned `STATUS: OK` with zero touched PCC claims.
+7. The WIF smoke request succeeded with `claude-mythos-5-1` at `2026-12-17T18:48:10Z`. All eight revision-1 research responses then finished with `stop_reason=max_tokens`: HQC, ML-DSA, SHA-3 and XMSS emitted no visible text; legacy, RLWE/ML-KEM, SHA-2 and SMT/SAT emitted incomplete text. Raw truncated records are retained in Delphi’s result store and the coordinator’s external raw-output directory, not promoted as reports.
+8. Revision 2 was queued for every lane with IDs `cross-scheme-20261217-<lane>-r2`, `max_tokens=128000`, and a frozen output-budget amendment requiring a complete visible report before internal analysis exhausts the cap. This is a diagnosed token-limit retry, not a repeated infrastructure failure.
+9. `python3 tools/benchrec.py gate` returned `benchrec: OK, 113 record(s), progress report current` before pushes. The Git pre-push research hook returned `STATUS: OK` with zero touched PCC claims.
 
 ## Scope and evidence limits
 
