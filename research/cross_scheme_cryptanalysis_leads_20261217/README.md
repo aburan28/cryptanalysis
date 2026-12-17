@@ -14,7 +14,18 @@ This batch assesses the state of the art as of 2026-12-17 and develops falsifiab
 
 ## PR layout
 
-Tracking PR: **isogeny-labs/cryptanalysis#2992**. Each completed lane receives a separate focused PR containing the Mythos report, a source-verification addendum, prioritized lead cards, and links back to this index. No attack experiment is executed by this coordination batch.
+Tracking PR: **isogeny-labs/cryptanalysis#2992**. Every completed lane has a separate focused PR containing the complete Mythos report, source-verification addendum, prioritized lead cards, frozen prompts, source packs, and run provenance. No attack experiment was executed by this coordination batch.
+
+| Lane | Reviewed research PR |
+|---|---|
+| RLWE/MLWE/LWE and ML-KEM | [#2998](https://github.com/isogeny-labs/cryptanalysis/pull/2998) |
+| ML-DSA | [#2999](https://github.com/isogeny-labs/cryptanalysis/pull/2999) |
+| MD5 and SHA-1 | [#3000](https://github.com/isogeny-labs/cryptanalysis/pull/3000) |
+| SHA-2 | [#3001](https://github.com/isogeny-labs/cryptanalysis/pull/3001) |
+| SHA-3 and Keccak | [#3002](https://github.com/isogeny-labs/cryptanalysis/pull/3002) |
+| XMSS/WOTS+/LMS/SLH-DSA | [#3003](https://github.com/isogeny-labs/cryptanalysis/pull/3003) |
+| HQC and code-based schemes | [#3004](https://github.com/isogeny-labs/cryptanalysis/pull/3004) |
+| Cross-scheme SMT/SAT/CP/MaxSAT | [#3005](https://github.com/isogeny-labs/cryptanalysis/pull/3005) |
 
 ## Required lead-card fields
 
