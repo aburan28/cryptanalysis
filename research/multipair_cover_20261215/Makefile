@@ -8,6 +8,7 @@ audit:
 
 proof:
 	timeout 600 python3 verify_lean.py
+	timeout 600 python3 verify_capacity.py
 
 report.pdf: report.md cover.pdf
 	pandoc report.md --from gfm --pdf-engine=xelatex -V geometry:margin=18mm -V colorlinks=true -V fontsize=10pt -o $@

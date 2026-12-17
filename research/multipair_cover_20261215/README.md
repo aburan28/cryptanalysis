@@ -6,7 +6,30 @@
 
 **Outcome.** The [preregistered](PROTOCOL.md) guard count is exact when every guard uses distinct pairs of residues. At B27 this requires 16 guards. The same capacity of 16 pairs per guard allows 11 guards if residues may repeat. Any explicit cover still lists at least 169 pair entries, counting multiplicity. The entry bound concerns total list length. Peak memory and implicit verification remain open. [pcc:unverified]
 
-The [size-only check](report.md#why-a-size-limit-alone-gives-a-different-answer) was added after the frozen panels. It reuses the published triples at B13, B19 and B27. The original audit log predates this follow-up. The replay now checks all three capacity-only minima as well. The Lean source and frozen outcomes are unchanged.
+The [size-only check](report.md#why-a-size-limit-alone-gives-a-different-answer) was added after the frozen panels. It reuses B13, B19 and B27. [Capacity.lean](Capacity.lean) imports the original definitions without changing them. These are three finite results. The general size-only optimum remains open here. [pcc:unverified]
+
+## Proof map
+
+Each batch chooses one projection and lists at most the indicated number of
+pairs. The definition `Capacity.minimum` requires a construction and a lower
+bound over every list satisfying `MultiPair.paid`, allowing repetitions and
+overlaps. It imposes no residue condition.
+
+| Indices | Capacity | Minimum | Lean declaration | Lower bound |
+|---:|---:|---:|---|---|
+| 13 | 4 | 10 | `Capacity.thirteen` | `saturated` and `noNine` |
+| 19 | 9 | 9 | `Capacity.nineteen` | `MultiPair.expanded` and `budget` |
+| 27 | 16 | 11 | `Capacity.twentySeven` | `MultiPair.expanded` and `budget` |
+
+All three upper bounds use `construction`. The [proof log](capacity-proof/stdout.bin)
+and [command record](capacity-proof/record.json) cover only this follow-up.
+The [checker](verify_capacity.py) pins both Lean sources, builds in an empty
+directory, audits all 22 declarations, then checks each module with
+`leanchecker --fresh`. It prints the ten new audit lines for the repository
+gate. Only `propext`, `Classical.choice` and `Quot.sound` are allowed.
+The checker initially assumed declaration order matched print order. It now
+requires each name exactly once. An early draft also failed to compile
+because a helper appeared after its use.
 
 ## Replay
 
