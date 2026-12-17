@@ -13,7 +13,8 @@
 3. Queued request IDs `database-structures-20261217-{lsm,rbtree,btree,novel}` with `/Users/adamburan/bin/delphi ask -profile mythos51 -effort max -max-tokens 64000`. Frozen prompts are committed under `prompts/`.
 4. The requests are queued behind the Anthropic cryptanalysis batch; no database result is represented as complete at this report revision.
 5. An independent read-only retrieval worker supplied a primary-source map covering LSM/filter/KV-separation, balanced-tree, B-tree, concurrency, hardware, and benchmark-methodology claims through 2026-12-17.
-6. `python3 tools/benchrec.py gate` returned `benchrec: OK, 113 record(s), progress report current` before pushes. The Git pre-push research hook returned `STATUS: OK` with zero touched PCC claims.
+6. All four revision-1 database responses finished with `stop_reason=max_tokens` and zero visible characters. Raw records remain in Delphi’s result store and were not promoted as reports. Revision 2 was queued with IDs `database-structures-20261217-<lane>-r2`, `max_tokens=128000`, and the same explicit output-budget amendment used for the successful cryptanalysis revision 2.
+7. `python3 tools/benchrec.py gate` returned `benchrec: OK, 113 record(s), progress report current` before pushes. The Git pre-push research hook returned `STATUS: OK` with zero touched PCC claims.
 
 ## Scope and evidence limits
 
