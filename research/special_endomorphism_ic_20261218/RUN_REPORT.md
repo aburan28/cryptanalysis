@@ -23,6 +23,10 @@ Missing: general `Fp^n`, extension-field Semaev systems, relation solver, comple
 
 `suite/examples/special_endomorphism_ic_experiment.rs` implements frozen RNG streams, secret-withheld planting, A/B pair tables, NF/OC/OI/T/Rnd arms, counters including square roots, dense rank certificates with reversed-pivot replay, arbitrary-target verification, and JSONL replay roots. All 7 driver tests pass after corrections to the B eigenvalue, nonzero planting, pair normalization, identical-base checks, and cofactor-scaled relation verification. C/Fp3, rho/GLV, R0, frozen 32-bit instances, null/generic panels, combined W, statistical gates, and the complete six-target endpoint remain `BLOCKED`.
 
+## Protocol freeze
+
+`PROTOCOL_REVIEW_V1_1.md` independently accepts SEF-IC/v1.2 after verifying the B `N²/2` and C `(N_orb²+2f_C)/3` formulas, exact RndC sizing, reason-specific censoring, the GLV band, and all integration clarifications. `PROTOCOL.md` is frozen with SHA-256 `e343379df2e3eede82b33b93425295cf2f5003a79abb3658d3929fa155c0c528`; `SEEDS.json` is `frozen_v1.2`. The full confirmatory panel remains blocked by missing components; only explicitly labelled A/B diagnostics may run.
+
 ## Evidence limits
 
 No experiment, benchmark, proof, or PCC claim has run. The protocol and seeds will be frozen before execution, and a durable GCS plus `/Volumes/data` checkpoint will precede measurements.

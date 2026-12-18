@@ -22,7 +22,7 @@ use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 
 const PUBLIC_MASTER_HEX: &str = "7a3e9c1d5b2f8e0a4c6d2b9f1e3a7c5d0b8f6e2a9c4d1b7e3f5a0c8d2e6b4f9a";
-const SEED_CONTEXT: &str = "experiment-seeds/v1";
+const SEED_CONTEXT: &str = "experiment-seeds/v1.2";
 const WALK_BRANCHES: usize = 32;
 const RESTART_STEPS: usize = 1 << 16;
 

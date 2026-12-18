@@ -1,11 +1,13 @@
 {
-  "experiment-seeds/v1.1": {
+  "experiment-seeds/v1.2": {
     "study": "special_endomorphism_ic_20261218",
     "created": "2026-12-18T19:47:01Z",
     "frozen_before_outcomes": true,
-    "status": "candidate_pending_v1.1_review",
+    "status": "frozen_v1.2",
+    "protocol": "research/special_endomorphism_ic_20261218/PROTOCOL.md",
+    "protocol_sha256": "e343379df2e3eede82b33b93425295cf2f5003a79abb3658d3929fa155c0c528",
     "master": "7a3e9c1d5b2f8e0a4c6d2b9f1e3a7c5d0b8f6e2a9c4d1b7e3f5a0c8d2e6b4f9a",
-    "derivation": "child_key = BLAKE3::derive_key('experiment-seeds/v1.1 <mech>/<arm>/<instance_idx>/<phase>/<replicate>', master_bytes); stream = ChaCha20 RFC8439 nonce 0 counter 0",
+    "derivation": "child_key = BLAKE3::derive_key('experiment-seeds/v1.2 <mech>/<arm>/<instance_idx>/<phase>/<replicate>', master_bytes); stream = ChaCha20 RFC8439 nonce 0 counter 0",
     "phases": ["inst", "base", "walk", "holdout", "rho", "glv"],
     "mechanisms": ["A", "A-generic", "A-unavail", "B", "B-null", "C", "C-nosub"],
     "sampling": {
