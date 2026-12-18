@@ -147,7 +147,7 @@ mod tests {
     fn crt_recovered_scalar_value_flows_through_branch_prefix_interpolation() {
         use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
         use crate::cryptanalysis::ecc2k130_l12_pack::{PackedAxis, PackedTerm};
-        use crate::cryptanalysis::ecc2k130_l12_scalarbox::packed_box_power_sum_f2m_crt_section7_fast_with_limit;
+        use crate::cryptanalysis::ecc2k130_l12_scalarbox::packed_box_power_sum_f2m_crt_section7_certified_with_limit;
         use crate::cryptanalysis::ecc2k130_l12_section7_bridge::Section7BoxConfig;
         use crate::binary_ecc::f2m::F2mElement;
         use num_rational::BigRational;
@@ -199,8 +199,8 @@ mod tests {
             )),
             retention_bound_override: Some(BigRational::one()),
         };
-        let coefficient = packed_box_power_sum_f2m_crt_section7_fast_with_limit(
-            ctx, &term, &bases, &primes, &generators, 100, &cfg, Some(2),
+        let coefficient = packed_box_power_sum_f2m_crt_section7_certified_with_limit(
+            ctx, &term, &bases, &primes, &generators, 100, &cfg, Some(2), 1e-4,
         ).unwrap();
         assert!(!coefficient.is_zero());
 

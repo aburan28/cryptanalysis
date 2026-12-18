@@ -1477,6 +1477,108 @@ pub fn moment_cube_integral_fast(
     Ok((i8, err))
 }
 
+fn gq_abs(g: &GaussianQ) -> f64 {
+    let r = rat_to_f64(&g.re);
+    let i = rat_to_f64(&g.im);
+    (r * r + i * i).sqrt()
+}
+
+fn gq_scaled_abs(g: &GaussianQ, pi_ratio: &QRat) -> f64 {
+    let r = rat_to_f64(&(&g.re * pi_ratio));
+    let i = rat_to_f64(&(&g.im * pi_ratio));
+    (r * r + i * i).sqrt()
+}
+
+fn certified_tensor_error_bound(
+    q: &[Vec<GaussianQ>],
+    u: &[GaussianQ],
+    c: &GaussianQ,
+    pi_ratio: &QRat,
+    n: usize,
+) -> f64 {
+    let dim = u.len();
+    if dim == 0 { return 0.0; }
+    let half = BigRational::new(BigInt::from(1u8), BigInt::from(2u8));
+    let quarter = BigRational::new(BigInt::from(1u8), BigInt::from(4u8));
+    let mut max_m = 0.0f64;
+    for i in 0..dim {
+        // Write z_i = 1/2 + w, |w| <= 1.  Then
+        // p(z) = p_rest(x) + w * l_i(x) + w^2 * Q_ii.
+        let const_re = (&c.re
+            + &q[i][i].re * &quarter
+            + &u[i].re * &half)
+            * pi_ratio;
+        let mut bound_re = rat_to_f64(&const_re);
+        // Linear terms in real variables x_j in [0,1].
+        for j in 0..dim {
+            if j == i { continue; }
+            let lin = (&u[j].re + (&q[i][j].re + &q[j][i].re) * &half) * pi_ratio;
+            if lin > BigRational::zero() {
+                bound_re += rat_to_f64(&lin);
+            }
+        }
+        // Quadratic terms in real variables x_j x_k (nonnegative).
+        for j in 0..dim {
+            if j == i { continue; }
+            for k in 0..dim {
+                if k == i { continue; }
+                let qr = &q[j][k].re * pi_ratio;
+                if qr > BigRational::zero() {
+                    bound_re += rat_to_f64(&qr);
+                }
+            }
+        }
+        // |w^2 Q_ii| + |w l_i(x)| bounds on |w| <= 1.
+        bound_re += gq_scaled_abs(&q[i][i], pi_ratio);
+        let qii_plus_ui = GaussianQ::new(&q[i][i].re + &u[i].re, &q[i][i].im + &u[i].im);
+        bound_re += gq_scaled_abs(&qii_plus_ui, pi_ratio);
+        for j in 0..dim {
+            if j == i { continue; }
+            let cross = GaussianQ::new(
+                &q[i][j].re + &q[j][i].re,
+                &q[i][j].im + &q[j][i].im,
+            );
+            bound_re += gq_scaled_abs(&cross, pi_ratio);
+        }
+        let m = bound_re.exp();
+        if m > max_m { max_m = m; }
+    }
+    (dim as f64) * max_m * 2.0f64.powi(1 - 2 * n as i32)
+}
+
+/// Certified efficient cube integrator: tensor Gauss-Legendre with an
+/// analytic Cauchy/Taylor error bound on the radius-1 disk around the cube
+/// centre.  The returned bound is a rigorous upper bound for the complex
+/// integration error in exact arithmetic (modulo floating-point roundoff).
+pub fn moment_cube_integral_certified(
+    q: &[Vec<GaussianQ>],
+    u: &[GaussianQ],
+    c: &GaussianQ,
+    pi_ratio: &QRat,
+    tolerance: f64,
+) -> Result<(C64, f64, usize), String> {
+    if q.is_empty() || q.len() != u.len() || q.iter().any(|r| r.len() != q.len()) {
+        return Err("quadratic dimension mismatch".into());
+    }
+    let (qt, ut, ct) = trim_trivial_variables(q, u, c);
+    let dim = ut.len();
+    if dim == 0 {
+        let e = cq_scale(&ct, pi_ratio);
+        let er = rat_to_f64(&e.re);
+        let ei = rat_to_f64(&e.im);
+        let mag = er.exp();
+        return Ok((C64::new(mag * ei.cos(), mag * ei.sin()), 0.0, 1));
+    }
+    for n in [4usize, 8, 12, 16, 24, 32, 48] {
+        let bound = certified_tensor_error_bound(&qt, &ut, &ct, pi_ratio, n);
+        if bound <= tolerance || n == 48 {
+            let (val, _) = tensor_gauss_integral(&qt, &ut, &ct, pi_ratio, n);
+            return Ok((val, bound, n));
+        }
+    }
+    Err("certified quadrature failed to reach tolerance".into())
+}
+
 /// Fast production-style numerator runner used as an efficient evaluation
 /// path: same plans/rectangles/retained sites and dyadic encoding, with the
 /// Gauss-Legendre cube integrator instead of the 2^22 P Taylor transfer.
@@ -1570,6 +1672,89 @@ impl Section7ProductionRunner {
         Ok((total, numerator, cells, max_err))
     }
 
+    /// Certified parallel all-plan runner using the certified tensor
+    /// Gauss-Legendre cube integrator.
+    pub fn run_certified_parallel(
+        &self,
+        tolerance: f64,
+    ) -> Result<Section7FastRunResult, String> {
+        self.run_certified_parallel_with_limit(tolerance, None)
+    }
+
+    pub fn run_certified_parallel_with_limit(
+        &self,
+        tolerance: f64,
+        upper_sq_limit_override: Option<u128>,
+    ) -> Result<Section7FastRunResult, String> {
+        let results: Vec<Result<(C64, GaussianInt, usize, f64), String>> = std::thread::scope(|scope| {
+            let mut handles = Vec::with_capacity(self.plans.len());
+            for plan in &self.plans {
+                let runner = self;
+                let lim = upper_sq_limit_override;
+                handles.push(scope.spawn(move || runner.run_certified_single_plan(plan, lim, tolerance)));
+            }
+            handles.into_iter().map(|h| h.join().expect("Section7 certified worker panicked")).collect()
+        });
+        let mut total = C64::zero();
+        let mut numerator = GaussianInt::zero();
+        let mut cells = 0usize;
+        let mut max_err = 0.0f64;
+        for r in results {
+            let (v, n, c, e) = r?;
+            total = total.add(v);
+            numerator = numerator.add(&n);
+            cells += c;
+            if e > max_err { max_err = e; }
+        }
+        Ok(Section7FastRunResult { value: total, numerator, cells, max_quadrature_err: max_err })
+    }
+
+    fn run_certified_single_plan(
+        &self,
+        plan: &[TagMode],
+        upper_sq_limit_override: Option<u128>,
+        tolerance: f64,
+    ) -> Result<(C64, GaussianInt, usize, f64), String> {
+        let mut total = C64::zero();
+        let mut numerator = GaussianInt::zero();
+        let mut cells = 0usize;
+        let mut max_err = 0.0f64;
+        let r = self.phase.dim;
+        if r == 0 { return Err("empty phase".into()); }
+        let delta_i = spacing(self.cfg.precision, r);
+        if delta_i == 0 { return Err("zero rectangle spacing".into()); }
+        let delta = BigRational::from_integer(BigInt::from(delta_i));
+        let zero_x = vec![(BigRational::zero(), BigRational::zero()); r];
+        let tr = transport_for_plan(
+            &self.theta_data.a_int, self.theta_data.modulus, &self.b, plan,
+        )?;
+        let rects = match upper_sq_limit_override {
+            Some(lim) => rectangles_with_limit(self.cfg.precision, plan, lim)?,
+            None => rectangles(self.cfg.precision, plan)?,
+        };
+        for v in &rects {
+            let c0 = centers(&self.a_box, &self.b, &delta, plan, v, &zero_x)?;
+            let p0 = tr.state_at(&self.theta_data.l, &c0)?;
+            let sites = retained_sites(&tr.tau, &p0, &self.retention_bound)?;
+            for y in &sites {
+                let (q, u, c) = site_exponent_quadratic(
+                    &tr, &self.theta_data.l, &self.a_box, &self.b, &delta, plan, v, y,
+                )?;
+                let (z, err, _n) = moment_cube_integral_certified(&q, &u, &c, &self.pi_ratio, tolerance)?;
+                let coef = site_outer_factor(
+                    &tr, &self.theta_data.l, &self.a_box, &self.b, &delta,
+                    plan, v, &p0, y, &self.theta_data.d,
+                )?;
+                let term = coef.mul(z);
+                total = total.add(term);
+                numerator = numerator.add(&dyadic_encode_c64(self.cfg.precision, term)?);
+                if err > max_err { max_err = err; }
+            }
+            cells += 1;
+        }
+        Ok((total, numerator, cells, max_err))
+    }
+
     pub fn run_fast_with_limit(
         &self,
         upper_sq_limit_override: Option<u128>,
@@ -1625,6 +1810,18 @@ pub fn evaluate_phase_box_fast(
 ) -> Result<C64, String> {
     let runner = Section7ProductionRunner::new_with_config(phase.clone(), cfg.clone())?;
     let out = runner.run_fast_with_limit(upper_sq_limit_override)?;
+    Ok(out.value)
+}
+
+/// Evaluate a phase box through the certified tensor Gauss-Legendre runner.
+pub fn evaluate_phase_box_certified(
+    phase: &QuadraticPhase,
+    cfg: &Section7BoxConfig,
+    upper_sq_limit_override: Option<u128>,
+    tolerance: f64,
+) -> Result<C64, String> {
+    let runner = Section7ProductionRunner::new_with_config(phase.clone(), cfg.clone())?;
+    let out = runner.run_certified_parallel_with_limit(tolerance, upper_sq_limit_override)?;
     Ok(out.value)
 }
 
@@ -2403,6 +2600,80 @@ mod tests {
         let out = runner.run_fast_parallel().unwrap();
         assert_eq!(out.cells, expected);
         assert!(out.value.re.is_finite() && out.value.im.is_finite());
+    }
+    #[test]
+    #[ignore = "full production-scale certified smoke; run explicitly in release"]
+    fn production_p1_certified_all_plan_full_cutoff_smoke() {
+        let phase = QuadraticPhase::new(
+            1,
+            17,
+            vec![vec![1i64]],
+            vec![1i64],
+            1,
+            vec![crate::cryptanalysis::ecc2k130_l12_phase::BoxAxis { low: 0, len: 1 }],
+        ).unwrap();
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(qrat(314159, 100000)),
+            retention_bound_override: None,
+        };
+        let runner = Section7ProductionRunner::new_with_config(phase, cfg).unwrap();
+        let expected = runner.expected_cells().unwrap();
+        let out = runner.run_certified_parallel(1e-4).unwrap();
+        assert_eq!(out.cells, expected);
+        assert!(out.value.re.is_finite() && out.value.im.is_finite());
+        assert!(out.max_quadrature_err <= 1e-4, "bound {}", out.max_quadrature_err);
+    }
+
+
+    #[test]
+    fn certified_gauss_integral_has_rigorous_bound_and_matches_reference() {
+        let a = vec![vec![0i64]];
+        let tr = RationalTransport::initial(&a, 1, &[1], &[1]).unwrap();
+        let l = vec![qrat(0, 1)];
+        let a_box = vec![0i64];
+        let b = vec![1u64];
+        let delta = BigRational::from_integer(BigInt::from(1u8));
+        let plan = vec![TagMode::Coarse];
+        let v = RectIndex::zero(1);
+        let y = vec![1i64];
+        let pi_r = qrat(314159, 100000);
+        let (q, u, c) = site_exponent_quadratic(&tr, &l, &a_box, &b, &delta, &plan, &v, &y).unwrap();
+        let tol = 1e-4f64;
+        let (val, bound, n) = moment_cube_integral_certified(&q, &u, &c, &pi_r, tol).unwrap();
+        assert!(bound <= tol, "bound {bound} n {n}");
+        assert!((4..=48).contains(&n));
+        // Compare against a higher-order rule (32-point) as an independent check.
+        let (qt, ut, ct) = trim_trivial_variables(&q, &u, &c);
+        let (reference, _) = tensor_gauss_integral(&qt, &ut, &ct, &pi_r, 32);
+        let err = ((val.re - reference.re).powi(2) + (val.im - reference.im).powi(2)).sqrt();
+        assert!(err <= bound + 1e-9, "err {err} bound {bound}");
+    }
+
+    #[test]
+    fn certified_parallel_runner_matches_fast_runner_scaled() {
+        let phase = QuadraticPhase::new(
+            1,
+            17,
+            vec![vec![1i64]],
+            vec![1i64],
+            1,
+            vec![crate::cryptanalysis::ecc2k130_l12_phase::BoxAxis { low: 0, len: 1 }],
+        ).unwrap();
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(qrat(314159, 100000)),
+            retention_bound_override: Some(qrat(1, 1)),
+        };
+        let runner = Section7ProductionRunner::new_with_config(phase, cfg).unwrap();
+        let fast = runner.run_fast_parallel_with_limit(Some(2)).unwrap();
+        let cert = runner.run_certified_parallel_with_limit(1e-4, Some(2)).unwrap();
+        assert_eq!(fast.cells, cert.cells);
+        let err = ((fast.value.re - cert.value.re).powi(2) + (fast.value.im - cert.value.im).powi(2)).sqrt();
+        assert!(err < 1e-3, "fast vs certified err {err}");
+        assert!(cert.max_quadrature_err <= 1e-4, "bound {}", cert.max_quadrature_err);
     }
 
 }

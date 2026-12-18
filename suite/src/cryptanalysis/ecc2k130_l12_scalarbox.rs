@@ -11,7 +11,7 @@ use crate::cryptanalysis::ecc2k130_l12_packphase::packed_term_to_phase;
 use crate::cryptanalysis::ecc2k130_l12_evaluator::{evaluate_damped_phase, EvaluationConfig};
 use crate::cryptanalysis::ecc2k130_l12_scalar::crt_centered;
 use crate::cryptanalysis::ecc2k130_l12_phase::QuadraticPhase;
-use crate::cryptanalysis::ecc2k130_l12_section7_bridge::{evaluate_phase_box_fast, evaluate_phase_box_section7, Section7BoxConfig};
+use crate::cryptanalysis::ecc2k130_l12_section7_bridge::{evaluate_phase_box_certified, evaluate_phase_box_fast, evaluate_phase_box_section7, Section7BoxConfig};
 use crate::binary_ecc::f2m::F2mElement;
 use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
 use crate::cryptanalysis::ecc2k130_l12_scalar_crt::{box_power_sum_f2m_crt_signed_with_node, box_power_sum_mod_ell_from_exponents, packed_unit_forms};
@@ -302,6 +302,29 @@ pub fn packed_box_power_sum_f2m_crt_section7_fast_with_limit(
         ctx, term, bases_in_field, primes, generators, max_volume,
         |phase| {
             let v = evaluate_phase_box_fast(phase, cfg, upper_sq_limit_override)?;
+            Ok((v.re, v.im))
+        },
+    )
+}
+
+/// Certified Gauss-Legendre Section 7 wiring into Fourier scalar-box prime
+/// nodes and auxiliary-prime CRT, with optional rectangle cutoff and
+/// certified quadrature tolerance.
+pub fn packed_box_power_sum_f2m_crt_section7_certified_with_limit(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    primes: &[u64],
+    generators: &[u64],
+    max_volume: u128,
+    cfg: &Section7BoxConfig,
+    upper_sq_limit_override: Option<u128>,
+    tolerance: f64,
+) -> Result<F2mElement, String> {
+    packed_box_power_sum_f2m_crt_fourier(
+        ctx, term, bases_in_field, primes, generators, max_volume,
+        |phase| {
+            let v = evaluate_phase_box_certified(phase, cfg, upper_sq_limit_override, tolerance)?;
             Ok((v.re, v.im))
         },
     )
