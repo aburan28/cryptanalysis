@@ -55,7 +55,7 @@ jobs:
   # ----------------------------------------------------- sanitized soak ----
   sanitized-soak:
     name: ${{ matrix.sanitize }} over the benchmarks
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -89,7 +89,7 @@ jobs:
   # --------------------------------------------------------- benchmarks ----
   benchmarks:
     name: Benchmarks
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
