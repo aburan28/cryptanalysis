@@ -67,8 +67,10 @@ static void select_safe_gpu_device(int device, bool allow_6000, cudaDeviceProp *
 // ============================================================================
 
 template <int BATCH>
-__global__ __launch_bounds__(128, 2) void rr131_build_digit_block_kernel(
-    RRPoint P_base, uint32_t count, uint32_t steps_per_lane, P131 *out_rx, P131 *out_ry)
+__global__ __launch_bounds__(128, 2) void rr131_build_digit_block_kernel(RRPoint P_base,
+                                                                         uint32_t count,
+                                                                         uint32_t steps_per_lane,
+                                                                         P131 *out_rx, P131 *out_ry)
 {
     const uint32_t tid = blockIdx.x * blockDim.x + threadIdx.x;
     const uint32_t lane0 = tid * uint32_t(BATCH);
@@ -177,9 +179,11 @@ static void rr131_build_table_gpu(const RRUncoloredTableDesc &desc, P131 *d_rx, 
 // ============================================================================
 
 template <int BATCH, int BLOCK_THREADS>
-__global__ __launch_bounds__(BLOCK_THREADS, 2) void rr131_build_matrix_kernel(
-    RRRowSpec spec, const P131 *__restrict__ d_rx, const P131 *__restrict__ d_ry,
-    P131 *__restrict__ d_A, uint32_t N)
+__global__ __launch_bounds__(BLOCK_THREADS,
+                             2) void rr131_build_matrix_kernel(RRRowSpec spec,
+                                                               const P131 *__restrict__ d_rx,
+                                                               const P131 *__restrict__ d_ry,
+                                                               P131 *__restrict__ d_A, uint32_t N)
 {
     const uint32_t tile_base = blockIdx.x * uint32_t(BLOCK_THREADS * BATCH);
     if (tile_base >= N) return;
@@ -269,9 +273,7 @@ __global__ void rr131_subset_minors_verify_kernel(const P131 *__restrict__ d_A, 
     P131 M[RR_MAX_D * RR_MAX_D];
     for (int r = 0; r < d; ++r) {
         const size_t row_off = size_t(r) * size_t(N);
-        for (int c = 0; c < d; ++c) {
-            M[r * d + c] = d_A[row_off + size_t(sub[c])];
-        }
+        for (int c = 0; c < d; ++c) { M[r * d + c] = d_A[row_off + size_t(sub[c])]; }
     }
 
     if (out_det_fast) out_det_fast[idx] = det_dxd_p131(M, d);
@@ -408,38 +410,417 @@ __global__ void rr131_exhaustive_moment_kernel(const P131 *__restrict__ d_A,
 // GPU Kernel 6: Specialized d=8 Cooperative Frobenius-Twisted Cauchy-Binet
 // Gram Reduction G_k(w) = A_T * diag(w) * (A_T^{(2^k)})^T in GF(2^131)^{8x8}
 //
-// Microarchitecture (Blackwell sm_120):
-//   - 64 threads/block (2 warps):
-//     * Phase A: thread tid in [0, 64) loads coalesced column col = tile + tid,
-//       computes wa[0..7] = w * a[0..7] (4 paired Karatsuba clmul128s) and
-//       ak[0..7] = (a[0..7])^(2^k), storing into bank-conflict-free [8][65]
-//       __shared__ arrays (stride 65*5 = 325 words, gcd(325, 32) = 1!).
-//     * Phase B: thread tid owns ONE Gram cell (r = tid >> 3, s = tid & 7) and
-//       accumulates unreduced 261-bit products into a 9-word register array
-//       uint32_t acc[9] (ZERO reducePolynomial131 calls inside the N-column loop!).
-//     * Phase C: ONE reducePolynomial131(acc) per thread per block + atomicXor!
+// Optimized Microarchitecture (Blackwell sm_120):
+//   - Deferred-fold Karatsuba + native clmad.lo/hi.u64 direct XOR-accumulation
+//     (LazyKaratAcc131): eliminates foldKarat128 & 65-ALU topCross from the
+//     inner loop (10 clmad + ~14 ALU vs 6 clmad + 86 ALU).
+//   - Bank-conflict-free 16-byte aligned uint4 s_wa[64][9] / s_ak[64][9] plus
+//     8x4-bit packed uint32_t s_wa4[64] / s_ak4[64] (18,944 B smem -> 5 blocks/SM,
+//     4 LDS instructions/product instead of 10 LDS.32).
+//   - Paired Phase-A streaming (<= 20 live regs instead of 85).
+//   - K_MODE == 0 exploits exact symmetry G_0 = G_0^T: only 36 upper-triangle
+//     cells computed across 64 threads = 36 products/thread instead of 64 (-43.75%)!
 // ============================================================================
 
+struct LazyKaratAcc131 {
+    uint64_t lo_l, lo_h;
+    uint64_t hi_l, hi_h;
+    uint64_t mid_l, mid_h;
+    uint32_t top[5];
+};
+
+ECC_DEV LazyKaratAcc131 lazy_karat_zero()
+{
+    return LazyKaratAcc131{0ull, 0ull, 0ull, 0ull, 0ull, 0ull, {0u, 0u, 0u, 0u, 0u}};
+}
+
+ECC_DEV void lazy_karat_acc_add(LazyKaratAcc131 &acc, const uint4 a, uint32_t a4, const uint4 b,
+                                uint32_t b4)
+{
+    const uint64_t a0 = uint64_t(a.x) | (uint64_t(a.y) << 32);
+    const uint64_t a1 = uint64_t(a.z) | (uint64_t(a.w) << 32);
+    const uint64_t b0 = uint64_t(b.x) | (uint64_t(b.y) << 32);
+    const uint64_t b1 = uint64_t(b.z) | (uint64_t(b.w) << 32);
+    const uint64_t as = a0 ^ a1;
+    const uint64_t bs = b0 ^ b1;
+
+    // 6 native clmad instructions (zero extra clmads for 3-bit top-cross!)
+    asm("clmad.lo.u64 %0, %1, %2, %0;" : "+l"(acc.lo_l) : "l"(a0), "l"(b0));
+    asm("clmad.lo.u64 %0, %1, %2, %0;" : "+l"(acc.hi_l) : "l"(a1), "l"(b1));
+    asm("clmad.lo.u64 %0, %1, %2, %0;" : "+l"(acc.mid_l) : "l"(as), "l"(bs));
+    asm("clmad.hi.u64 %0, %1, %2, %0;" : "+l"(acc.lo_h) : "l"(a0), "l"(b0));
+    asm("clmad.hi.u64 %0, %1, %2, %0;" : "+l"(acc.hi_h) : "l"(a1), "l"(b1));
+    asm("clmad.hi.u64 %0, %1, %2, %0;" : "+l"(acc.mid_h) : "l"(as), "l"(bs));
+
+    // Pure ALU 3-bit top-cross directly XOR-accumulated into acc.top[0..4]
+    // (dual-issues on ALU pipe while clmad pipe is busy).
+    const uint32_t ma0 = 0u - (a4 & 1u);
+    const uint32_t ma1 = 0u - ((a4 >> 1) & 1u);
+    const uint32_t ma2 = 0u - ((a4 >> 2) & 1u);
+    const uint32_t mb0 = 0u - (b4 & 1u);
+    const uint32_t mb1 = 0u - ((b4 >> 1) & 1u);
+    const uint32_t mb2 = 0u - ((b4 >> 2) & 1u);
+
+    const uint32_t av[4] = {a.x, a.y, a.z, a.w};
+    const uint32_t bv[4] = {b.x, b.y, b.z, b.w};
+#pragma unroll
+    for (int i = 0; i < 4; ++i) {
+        const uint32_t t0 = (av[i] & mb0) ^ (bv[i] & ma0);
+        const uint32_t t1 = (av[i] & mb1) ^ (bv[i] & ma1);
+        const uint32_t t2 = (av[i] & mb2) ^ (bv[i] & ma2);
+        acc.top[i] ^= t0 ^ (t1 << 1) ^ (t2 << 2);
+        acc.top[i + 1] ^= (t1 >> 31) ^ (t2 >> 30);
+    }
+    acc.top[4] ^= (b4 & ma0) ^ ((b4 << 1) & ma1) ^ ((b4 << 2) & ma2);
+}
+
+ECC_DEV void lazy_karat_acc_add_pair(LazyKaratAcc131 &acc0, LazyKaratAcc131 &acc1, const uint4 a,
+                                     uint32_t a4, const uint4 b, uint32_t b4, const uint4 c,
+                                     uint32_t c4)
+{
+    const uint64_t a0 = uint64_t(a.x) | (uint64_t(a.y) << 32);
+    const uint64_t a1 = uint64_t(a.z) | (uint64_t(a.w) << 32);
+    const uint64_t b0 = uint64_t(b.x) | (uint64_t(b.y) << 32);
+    const uint64_t b1 = uint64_t(b.z) | (uint64_t(b.w) << 32);
+    const uint64_t c0 = uint64_t(c.x) | (uint64_t(c.y) << 32);
+    const uint64_t c1 = uint64_t(c.z) | (uint64_t(c.w) << 32);
+    const uint64_t as = a0 ^ a1;
+    const uint64_t bs = b0 ^ b1;
+    const uint64_t cs = c0 ^ c1;
+
+    // 12 independent clmads (6 .lo then 6 .hi) across two independent accumulators
+    asm("clmad.lo.u64 %0, %1, %2, %0;" : "+l"(acc0.lo_l) : "l"(a0), "l"(b0));
+    asm("clmad.lo.u64 %0, %1, %2, %0;" : "+l"(acc1.lo_l) : "l"(a0), "l"(c0));
+    asm("clmad.lo.u64 %0, %1, %2, %0;" : "+l"(acc0.hi_l) : "l"(a1), "l"(b1));
+    asm("clmad.lo.u64 %0, %1, %2, %0;" : "+l"(acc1.hi_l) : "l"(a1), "l"(c1));
+    asm("clmad.lo.u64 %0, %1, %2, %0;" : "+l"(acc0.mid_l) : "l"(as), "l"(bs));
+    asm("clmad.lo.u64 %0, %1, %2, %0;" : "+l"(acc1.mid_l) : "l"(as), "l"(cs));
+    asm("clmad.hi.u64 %0, %1, %2, %0;" : "+l"(acc0.lo_h) : "l"(a0), "l"(b0));
+    asm("clmad.hi.u64 %0, %1, %2, %0;" : "+l"(acc1.lo_h) : "l"(a0), "l"(c0));
+    asm("clmad.hi.u64 %0, %1, %2, %0;" : "+l"(acc0.hi_h) : "l"(a1), "l"(b1));
+    asm("clmad.hi.u64 %0, %1, %2, %0;" : "+l"(acc1.hi_h) : "l"(a1), "l"(c1));
+    asm("clmad.hi.u64 %0, %1, %2, %0;" : "+l"(acc0.mid_h) : "l"(as), "l"(bs));
+    asm("clmad.hi.u64 %0, %1, %2, %0;" : "+l"(acc1.mid_h) : "l"(as), "l"(cs));
+
+    const uint32_t ma0 = 0u - (a4 & 1u);
+    const uint32_t ma1 = 0u - ((a4 >> 1) & 1u);
+    const uint32_t ma2 = 0u - ((a4 >> 2) & 1u);
+    const uint32_t mb0 = 0u - (b4 & 1u);
+    const uint32_t mb1 = 0u - ((b4 >> 1) & 1u);
+    const uint32_t mb2 = 0u - ((b4 >> 2) & 1u);
+    const uint32_t mc0 = 0u - (c4 & 1u);
+    const uint32_t mc1 = 0u - ((c4 >> 1) & 1u);
+    const uint32_t mc2 = 0u - ((c4 >> 2) & 1u);
+
+    const uint32_t av[4] = {a.x, a.y, a.z, a.w};
+    const uint32_t bv[4] = {b.x, b.y, b.z, b.w};
+    const uint32_t cv[4] = {c.x, c.y, c.z, c.w};
+#pragma unroll
+    for (int i = 0; i < 4; ++i) {
+        const uint32_t tb0 = (av[i] & mb0) ^ (bv[i] & ma0);
+        const uint32_t tb1 = (av[i] & mb1) ^ (bv[i] & ma1);
+        const uint32_t tb2 = (av[i] & mb2) ^ (bv[i] & ma2);
+        acc0.top[i] ^= tb0 ^ (tb1 << 1) ^ (tb2 << 2);
+        acc0.top[i + 1] ^= (tb1 >> 31) ^ (tb2 >> 30);
+
+        const uint32_t tc0 = (av[i] & mc0) ^ (cv[i] & ma0);
+        const uint32_t tc1 = (av[i] & mc1) ^ (cv[i] & ma1);
+        const uint32_t tc2 = (av[i] & mc2) ^ (cv[i] & ma2);
+        acc1.top[i] ^= tc0 ^ (tc1 << 1) ^ (tc2 << 2);
+        acc1.top[i + 1] ^= (tc1 >> 31) ^ (tc2 >> 30);
+    }
+    acc0.top[4] ^= (b4 & ma0) ^ ((b4 << 1) & ma1) ^ ((b4 << 2) & ma2);
+    acc1.top[4] ^= (c4 & ma0) ^ ((c4 << 1) & ma1) ^ ((c4 << 2) & ma2);
+}
+
+ECC_DEV P131 lazy_karat_acc_reduce(const LazyKaratAcc131 &acc)
+{
+    uint32_t h[9];
+    eccPacked131::foldKarat128(h, acc.lo_l, acc.lo_h, acc.hi_l, acc.hi_h, acc.mid_l, acc.mid_h);
+    h[4] ^= acc.top[0];
+    h[5] ^= acc.top[1];
+    h[6] ^= acc.top[2];
+    h[7] ^= acc.top[3];
+    h[8] = acc.top[4];
+    return eccPacked131::reducePolynomial131(h);
+}
+
+ECC_DEV uint4 p131_lo_u4(const P131 &a) { return make_uint4(a.v[0], a.v[1], a.v[2], a.v[3]); }
+
+ECC_DEV void rr131_atomic_xor_p131(P131 *dst, const P131 &val)
+{
+#pragma unroll
+    for (int w = 0; w < 5; ++w) {
+        if (val.v[w]) atomicXor(&dst->v[w], val.v[w]);
+    }
+}
+
+// 16 adjacent pairs (r, s0, s0+1) + 4 odd diagonals (1,1),(3,3),(5,5),(7,7) = all 36 upper-tri
+// cells
+__device__ __constant__ uint8_t kSym16_R[16] = {0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6};
+__device__ __constant__ uint8_t kSym16_S0[16] = {0, 2, 4, 6, 2, 4, 6, 2, 4, 6, 4, 6, 4, 6, 6, 6};
+
+// Paired 1x2 accumulation for K_MODE > 0: 32 threads/warp own (r, s0) & (r, s0+1),
+// Warp 0 processes t = 0..31, Warp 1 processes t = 32..63.
+ECC_DEV void rr131_accum_tile_pair64(const uint4 s_wa[64][9], const uint4 s_ak[64][9],
+                                     const uint32_t s_wa4[64], const uint32_t s_ak4[64],
+                                     uint32_t tile_len, uint32_t tid, uint32_t r_cell,
+                                     uint32_t s0_cell, LazyKaratAcc131 &acc0, LazyKaratAcc131 &acc1)
+{
+    const uint32_t r_sh = r_cell << 2;
+    const uint32_t s0_sh = s0_cell << 2;
+    const uint32_t t_base = tid & 32u;
+    if (tile_len == 64u) {
+#pragma unroll 4
+        for (uint32_t dt = 0u; dt < 32u; ++dt) {
+            const uint32_t t = t_base + dt;
+            const uint4 va = s_wa[t][r_cell];
+            const uint4 vb0 = s_ak[t][s0_cell];
+            const uint4 vb1 = s_ak[t][s0_cell + 1u];
+            const uint32_t a4 = (s_wa4[t] >> r_sh) & 7u;
+            const uint32_t ak4_p = s_ak4[t] >> s0_sh;
+            lazy_karat_acc_add_pair(acc0, acc1, va, a4, vb0, ak4_p & 7u, vb1, (ak4_p >> 4) & 7u);
+        }
+    } else {
+        for (uint32_t dt = 0u; dt < 32u; ++dt) {
+            const uint32_t t = t_base + dt;
+            if (t < tile_len) {
+                const uint4 va = s_wa[t][r_cell];
+                const uint4 vb0 = s_ak[t][s0_cell];
+                const uint4 vb1 = s_ak[t][s0_cell + 1u];
+                const uint32_t a4 = (s_wa4[t] >> r_sh) & 7u;
+                const uint32_t ak4_p = s_ak4[t] >> s0_sh;
+                lazy_karat_acc_add_pair(acc0, acc1, va, a4, vb0, ak4_p & 7u, vb1,
+                                        (ak4_p >> 4) & 7u);
+            }
+        }
+    }
+}
+
+// Paired 1x2 symmetric accumulation for K_MODE == 0:
+//   - 16 pairs (4 threads/pair, 16 paired steps = 32 products/thread)
+//   - 4 odd diagonals (16 threads/diag, 4 single steps = 4 products/thread)
+//   Total = 36 products/thread (-43.75% work) with 2x clmad ILP and 25% fewer LDS!
+ECC_DEV void rr131_accum_tile_sym36_pair(const uint4 s_wa[64][9], const uint4 s_ak[64][9],
+                                         const uint32_t s_wa4[64], const uint32_t s_ak4[64],
+                                         uint32_t tile_len, uint32_t tid, uint32_t r0, uint32_t s0,
+                                         uint32_t r_diag, LazyKaratAcc131 &acc0,
+                                         LazyKaratAcc131 &acc1, LazyKaratAcc131 &acc2)
+{
+    const uint32_t r0_sh = r0 << 2;
+    const uint32_t s0_sh = s0 << 2;
+    const uint32_t rd_sh = r_diag << 2;
+    const uint32_t t0_base = (tid >> 4) << 4; // 0, 16, 32, 48
+    const uint32_t t1_base = (tid & 15u) << 2;
+
+    if (tile_len == 64u) {
+#pragma unroll 4
+        for (uint32_t dt = 0u; dt < 16u; ++dt) {
+            const uint32_t t = t0_base + dt;
+            const uint4 va = s_wa[t][r0];
+            const uint4 vb0 = s_ak[t][s0];
+            const uint4 vb1 = s_ak[t][s0 + 1u];
+            const uint32_t a4 = (s_wa4[t] >> r0_sh) & 7u;
+            const uint32_t ak4_p = s_ak4[t] >> s0_sh;
+            lazy_karat_acc_add_pair(acc0, acc1, va, a4, vb0, ak4_p & 7u, vb1, (ak4_p >> 4) & 7u);
+        }
+#pragma unroll
+        for (uint32_t dt = 0u; dt < 4u; ++dt) {
+            const uint32_t t = t1_base + dt;
+            const uint4 va = s_wa[t][r_diag];
+            const uint4 vb = s_ak[t][r_diag];
+            const uint32_t a4 = (s_wa4[t] >> rd_sh) & 7u;
+            const uint32_t b4 = (s_ak4[t] >> rd_sh) & 7u;
+            lazy_karat_acc_add(acc2, va, a4, vb, b4);
+        }
+    } else {
+        for (uint32_t dt = 0u; dt < 16u; ++dt) {
+            const uint32_t t = t0_base + dt;
+            if (t < tile_len) {
+                const uint4 va = s_wa[t][r0];
+                const uint4 vb0 = s_ak[t][s0];
+                const uint4 vb1 = s_ak[t][s0 + 1u];
+                const uint32_t a4 = (s_wa4[t] >> r0_sh) & 7u;
+                const uint32_t ak4_p = s_ak4[t] >> s0_sh;
+                lazy_karat_acc_add_pair(acc0, acc1, va, a4, vb0, ak4_p & 7u, vb1,
+                                        (ak4_p >> 4) & 7u);
+            }
+        }
+        for (uint32_t dt = 0u; dt < 4u; ++dt) {
+            const uint32_t t = t1_base + dt;
+            if (t < tile_len) {
+                const uint4 va = s_wa[t][r_diag];
+                const uint4 vb = s_ak[t][r_diag];
+                const uint32_t a4 = (s_wa4[t] >> rd_sh) & 7u;
+                const uint32_t b4 = (s_ak4[t] >> rd_sh) & 7u;
+                lazy_karat_acc_add(acc2, va, a4, vb, b4);
+            }
+        }
+    }
+}
+
+ECC_DEV void rr131_store_sym36_pair(uint32_t tid, uint32_t r0, uint32_t s0, uint32_t r_diag,
+                                    const LazyKaratAcc131 &acc0, const LazyKaratAcc131 &acc1,
+                                    const LazyKaratAcc131 &acc2, P131 *d_gram)
+{
+    const P131 v0 = lazy_karat_acc_reduce(acc0);
+    rr131_atomic_xor_p131(&d_gram[r0 * 8u + s0], v0);
+    if (r0 != s0) rr131_atomic_xor_p131(&d_gram[s0 * 8u + r0], v0);
+
+    const uint32_t s1 = s0 + 1u;
+    const P131 v1 = lazy_karat_acc_reduce(acc1);
+    rr131_atomic_xor_p131(&d_gram[r0 * 8u + s1], v1);
+    if (r0 != s1) rr131_atomic_xor_p131(&d_gram[s1 * 8u + r0], v1);
+
+    P131 v2 = lazy_karat_acc_reduce(acc2);
+#pragma unroll
+    for (int offset = 8; offset >= 1; offset >>= 1) {
+#pragma unroll
+        for (int w = 0; w < 5; ++w) { v2.v[w] ^= __shfl_xor_sync(0xffffffffu, v2.v[w], offset); }
+    }
+    if ((tid & 15u) == 0u) { rr131_atomic_xor_p131(&d_gram[r_diag * 8u + r_diag], v2); }
+}
+
+// 36 upper-triangle (r, s) pairs for 2-accumulator sym36 in fused<0> (0 register spills at 168
+// regs)
+__device__ __constant__ uint8_t kUpperTri36_R[36] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2,
+    2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 6, 6, 7,
+};
+__device__ __constant__ uint8_t kUpperTri36_S[36] = {
+    0, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 2, 3, 4,
+    5, 6, 7, 3, 4, 5, 6, 7, 4, 5, 6, 7, 5, 6, 7, 6, 7, 7,
+};
+
+ECC_DEV void rr131_accum_tile_sym36(const uint4 s_wa[64][9], const uint4 s_ak[64][9],
+                                    const uint32_t s_wa4[64], const uint32_t s_ak4[64],
+                                    uint32_t tile_len, uint32_t tid, uint32_t r0, uint32_t s0,
+                                    uint32_t r1, uint32_t s1, LazyKaratAcc131 &acc0,
+                                    LazyKaratAcc131 &acc1)
+{
+    const uint32_t r0_sh = r0 << 2;
+    const uint32_t s0_sh = s0 << 2;
+    const uint32_t r1_sh = r1 << 2;
+    const uint32_t s1_sh = s1 << 2;
+    const uint32_t t0_base = tid & 32u;
+    const uint32_t t1_base = (tid & 15u) << 2;
+
+    if (tile_len == 64u) {
+#pragma unroll 4
+        for (uint32_t dt = 0u; dt < 32u; ++dt) {
+            const uint32_t t = t0_base + dt;
+            const uint4 va = s_wa[t][r0];
+            const uint4 vb = s_ak[t][s0];
+            const uint32_t a4 = (s_wa4[t] >> r0_sh) & 7u;
+            const uint32_t b4 = (s_ak4[t] >> s0_sh) & 7u;
+            lazy_karat_acc_add(acc0, va, a4, vb, b4);
+        }
+#pragma unroll
+        for (uint32_t dt = 0u; dt < 4u; ++dt) {
+            const uint32_t t = t1_base + dt;
+            const uint4 va = s_wa[t][r1];
+            const uint4 vb = s_ak[t][s1];
+            const uint32_t a4 = (s_wa4[t] >> r1_sh) & 7u;
+            const uint32_t b4 = (s_ak4[t] >> s1_sh) & 7u;
+            lazy_karat_acc_add(acc1, va, a4, vb, b4);
+        }
+    } else {
+        for (uint32_t dt = 0u; dt < 32u; ++dt) {
+            const uint32_t t = t0_base + dt;
+            if (t < tile_len) {
+                const uint4 va = s_wa[t][r0];
+                const uint4 vb = s_ak[t][s0];
+                const uint32_t a4 = (s_wa4[t] >> r0_sh) & 7u;
+                const uint32_t b4 = (s_ak4[t] >> s0_sh) & 7u;
+                lazy_karat_acc_add(acc0, va, a4, vb, b4);
+            }
+        }
+        for (uint32_t dt = 0u; dt < 4u; ++dt) {
+            const uint32_t t = t1_base + dt;
+            if (t < tile_len) {
+                const uint4 va = s_wa[t][r1];
+                const uint4 vb = s_ak[t][s1];
+                const uint32_t a4 = (s_wa4[t] >> r1_sh) & 7u;
+                const uint32_t b4 = (s_ak4[t] >> s1_sh) & 7u;
+                lazy_karat_acc_add(acc1, va, a4, vb, b4);
+            }
+        }
+    }
+}
+
+ECC_DEV void rr131_store_sym36(uint32_t tid, uint32_t r0, uint32_t s0, uint32_t r1, uint32_t s1,
+                               const LazyKaratAcc131 &acc0, const LazyKaratAcc131 &acc1,
+                               P131 *d_gram)
+{
+    const P131 v0 = lazy_karat_acc_reduce(acc0);
+    rr131_atomic_xor_p131(&d_gram[r0 * 8u + s0], v0);
+    if (r0 != s0) rr131_atomic_xor_p131(&d_gram[s0 * 8u + r0], v0);
+
+    P131 v1 = lazy_karat_acc_reduce(acc1);
+#pragma unroll
+    for (int offset = 8; offset >= 1; offset >>= 1) {
+#pragma unroll
+        for (int w = 0; w < 5; ++w) { v1.v[w] ^= __shfl_xor_sync(0xffffffffu, v1.v[w], offset); }
+    }
+    if ((tid & 15u) == 0u) {
+        rr131_atomic_xor_p131(&d_gram[r1 * 8u + s1], v1);
+        if (r1 != s1) rr131_atomic_xor_p131(&d_gram[s1 * 8u + r1], v1);
+    }
+}
+
+ECC_DEV P131 frob_lut_apply_u4(const uint4 lut_lo[33][16], const uint8_t lut_hi[33][16],
+                               const P131 &a)
+{
+    const uint32_t top_nib = a.v[4] & 7u;
+    uint4 acc_lo = lut_lo[32][top_nib];
+    uint32_t acc_hi = uint32_t(lut_hi[32][top_nib]);
+#pragma unroll 1
+    for (int w = 0; w < 4; ++w) {
+        const uint32_t word = (w == 0) ? a.v[0] : (w == 1) ? a.v[1] : (w == 2) ? a.v[2] : a.v[3];
+        const int base = w << 3;
+#pragma unroll
+        for (int n = 0; n < 8; ++n) {
+            const uint32_t nib = (word >> (n * 4)) & 0xFu;
+            const uint4 tlo = lut_lo[base + n][nib];
+            acc_lo.x ^= tlo.x;
+            acc_lo.y ^= tlo.y;
+            acc_lo.z ^= tlo.z;
+            acc_lo.w ^= tlo.w;
+            acc_hi ^= uint32_t(lut_hi[base + n][nib]);
+        }
+    }
+    return P131{{acc_lo.x, acc_lo.y, acc_lo.z, acc_lo.w, acc_hi}};
+}
+
 template <int K_MODE>
-__global__ __launch_bounds__(64, 4) void rr131_gram_d8_kernel(
+__global__ __launch_bounds__(64, K_MODE < 3 ? 5 : 3) void rr131_gram_d8_kernel(
     const P131 *__restrict__ d_A, const P131 *__restrict__ d_w, uint32_t N,
     const FrobeniusLut131 *__restrict__ d_lut, P131 *__restrict__ d_gram)
 {
-    __shared__ P131 s_wa[8][65];
-    __shared__ P131 s_ak[8][65];
-    __shared__ P131 s_lut[33][16];
+    __shared__ uint4 s_wa[64][9];
+    __shared__ uint4 s_ak[64][9];
+    __shared__ uint32_t s_wa4[64];
+    __shared__ uint32_t s_ak4[64];
+    __shared__ uint4 s_lut_lo[33][16];
+    __shared__ uint8_t s_lut_hi[33][16];
 
     const uint32_t tid = threadIdx.x; // 0..63
     if (K_MODE >= 3) {
         for (uint32_t idx = tid; idx < 33u * 16u; idx += 64u) {
-            s_lut[idx >> 4][idx & 15u] = d_lut->table[idx >> 4][idx & 15u];
+            const P131 e = d_lut->table[idx >> 4][idx & 15u];
+            s_lut_lo[idx >> 4][idx & 15u] = p131_lo_u4(e);
+            s_lut_hi[idx >> 4][idx & 15u] = uint8_t(e.v[4] & 7u);
         }
         __syncthreads();
     }
 
-    uint32_t acc[9] = {0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u};
-    const uint32_t r_cell = tid >> 3;
-    const uint32_t s_cell = tid & 7u;
+    LazyKaratAcc131 acc0 = lazy_karat_zero();
+    LazyKaratAcc131 acc1 = lazy_karat_zero();
+    LazyKaratAcc131 acc2 = lazy_karat_zero();
+    const uint32_t lane = tid & 31u;
+    const uint32_t r_cell = (K_MODE == 0) ? uint32_t(kSym16_R[tid & 15u]) : (lane >> 2);
+    const uint32_t s0_cell = (K_MODE == 0) ? uint32_t(kSym16_S0[tid & 15u]) : ((lane & 3u) << 1);
+    const uint32_t r_diag = (K_MODE == 0) ? (1u + ((tid >> 4) << 1)) : 0u;
 
     const uint32_t num_tiles = (N + 63u) >> 6;
     for (uint32_t tile = blockIdx.x; tile < num_tiles; tile += gridDim.x) {
@@ -449,56 +830,59 @@ __global__ __launch_bounds__(64, 4) void rr131_gram_d8_kernel(
 
         if (tid < tile_len) {
             const P131 w = d_w[col];
-            P131 a[8];
-#pragma unroll
-            for (int r = 0; r < 8; ++r) a[r] = d_A[size_t(r) * size_t(N) + size_t(col)];
+            uint32_t wa4_pack = 0u;
+            uint32_t ak4_pack = 0u;
 
-            const PolynomialPair p01 = p131_mul_pair(w, a[0], a[1]);
-            const PolynomialPair p23 = p131_mul_pair(w, a[2], a[3]);
-            const PolynomialPair p45 = p131_mul_pair(w, a[4], a[5]);
-            const PolynomialPair p67 = p131_mul_pair(w, a[6], a[7]);
+#pragma unroll 1
+            for (int r = 0; r < 8; r += 2) {
+                const P131 ar0 = d_A[size_t(r) * size_t(N) + size_t(col)];
+                const P131 ar1 = d_A[size_t(r + 1) * size_t(N) + size_t(col)];
+                const PolynomialPair pr = p131_mul_pair(w, ar0, ar1);
+                s_wa[tid][r] = p131_lo_u4(pr.first);
+                s_wa[tid][r + 1] = p131_lo_u4(pr.second);
+                wa4_pack |=
+                    ((pr.first.v[4] & 7u) << (r * 4)) | ((pr.second.v[4] & 7u) << ((r + 1) * 4));
 
-            s_wa[0][tid] = p01.first;
-            s_wa[1][tid] = p01.second;
-            s_wa[2][tid] = p23.first;
-            s_wa[3][tid] = p23.second;
-            s_wa[4][tid] = p45.first;
-            s_wa[5][tid] = p45.second;
-            s_wa[6][tid] = p67.first;
-            s_wa[7][tid] = p67.second;
-
-#pragma unroll
-            for (int r = 0; r < 8; ++r) {
+                P131 k0, k1;
                 if (K_MODE == 0) {
-                    s_ak[r][tid] = a[r];
+                    k0 = ar0;
+                    k1 = ar1;
                 } else if (K_MODE == 1) {
-                    s_ak[r][tid] = p131_sqr(a[r]);
+                    k0 = p131_sqr(ar0);
+                    k1 = p131_sqr(ar1);
                 } else if (K_MODE == 2) {
-                    s_ak[r][tid] = p131_sqr(p131_sqr(a[r]));
+                    k0 = p131_sqr(p131_sqr(ar0));
+                    k1 = p131_sqr(p131_sqr(ar1));
                 } else {
-                    s_ak[r][tid] = frob_lut_apply(s_lut, a[r]);
+                    k0 = frob_lut_apply_u4(s_lut_lo, s_lut_hi, ar0);
+                    k1 = frob_lut_apply_u4(s_lut_lo, s_lut_hi, ar1);
                 }
+                s_ak[tid][r] = p131_lo_u4(k0);
+                s_ak[tid][r + 1] = p131_lo_u4(k1);
+                ak4_pack |= ((k0.v[4] & 7u) << (r * 4)) | ((k1.v[4] & 7u) << ((r + 1) * 4));
             }
+            s_wa4[tid] = wa4_pack;
+            s_ak4[tid] = ak4_pack;
         }
         __syncthreads();
 
-        if (tile_len == 64u) {
-#pragma unroll 8
-            for (uint32_t t = 0u; t < 64u; ++t) {
-                p131_product_xor_acc(s_wa[r_cell][t], s_ak[s_cell][t], acc);
-            }
+        if (K_MODE == 0) {
+            rr131_accum_tile_sym36_pair(s_wa, s_ak, s_wa4, s_ak4, tile_len, tid, r_cell, s0_cell,
+                                        r_diag, acc0, acc1, acc2);
         } else {
-            for (uint32_t t = 0u; t < tile_len; ++t) {
-                p131_product_xor_acc(s_wa[r_cell][t], s_ak[s_cell][t], acc);
-            }
+            rr131_accum_tile_pair64(s_wa, s_ak, s_wa4, s_ak4, tile_len, tid, r_cell, s0_cell, acc0,
+                                    acc1);
         }
         __syncthreads();
     }
 
-    const P131 reduced = p131_reduce_acc(acc);
-#pragma unroll
-    for (int w = 0; w < 5; ++w) {
-        if (reduced.v[w]) atomicXor(&d_gram[tid].v[w], reduced.v[w]);
+    if (K_MODE == 0) {
+        rr131_store_sym36_pair(tid, r_cell, s0_cell, r_diag, acc0, acc1, acc2, d_gram);
+    } else {
+        const P131 v0 = lazy_karat_acc_reduce(acc0);
+        const P131 v1 = lazy_karat_acc_reduce(acc1);
+        rr131_atomic_xor_p131(&d_gram[r_cell * 8u + s0_cell], v0);
+        rr131_atomic_xor_p131(&d_gram[r_cell * 8u + s0_cell + 1u], v1);
     }
 }
 
@@ -574,25 +958,20 @@ __global__ __launch_bounds__(160, 2) void rr131_gram_general_kernel(
 //     lazy unreduced 9-word polynomial accumulator!
 // ============================================================================
 
-// Helper: accumulate one 64-column shared-memory tile into thread's 9-word lazy register acc[9].
-// Marked __noinline__ so unrolling MBATCH=8 tiles in the fused kernel keeps ptxas compile time <15s
-// with 0 bytes local stack frame and <0.2% call overhead over 64 x clmul128!
-__device__ __noinline__ void rr131_accum_shared_tile_d8(const P131 s_wa[8][65],
-                                                        const P131 s_ak[8][65], uint32_t tile_len,
-                                                        uint32_t r_cell, uint32_t s_cell,
-                                                        uint32_t acc[9])
+ECC_DEV P131 select_pref8(int idx, const P131 p[8])
 {
-    if (tile_len == 64u) {
-#pragma unroll 8
-        for (uint32_t t = 0u; t < 64u; ++t) {
-            p131_product_xor_acc(s_wa[r_cell][t], s_ak[s_cell][t], acc);
-        }
-    } else {
-        for (uint32_t t = 0u; t < tile_len; ++t) {
-            p131_product_xor_acc(s_wa[r_cell][t], s_ak[s_cell][t], acc);
-        }
+    switch (idx) {
+    case 0: return p[0];
+    case 1: return p[1];
+    case 2: return p[2];
+    case 3: return p[3];
+    case 4: return p[4];
+    case 5: return p[5];
+    case 6: return p[6];
+    default: return p[7];
     }
 }
+
 ECC_DEV void rr_fill_column_d8_regs(const RRRowSpec &spec, const P131 &rx, const P131 &ry,
                                     const P131 &num, const P131 &inv_den, uint32_t is_T, P131 a[8])
 {
@@ -625,26 +1004,35 @@ ECC_DEV void rr_fill_column_d8_regs(const RRRowSpec &spec, const P131 &rx, const
 }
 
 template <int K_MODE, int MBATCH = 8>
-__global__ __launch_bounds__(64, 3) void rr131_fused_matrix_gram_d8_kernel(
+__global__ __launch_bounds__(64, K_MODE < 3 ? 5 : 3) void rr131_fused_matrix_gram_d8_kernel(
     RRRowSpec spec, const P131 *__restrict__ d_rx, const P131 *__restrict__ d_ry,
     const P131 *__restrict__ d_w, uint32_t N, const FrobeniusLut131 *__restrict__ d_lut,
     P131 *__restrict__ d_gram)
 {
-    __shared__ P131 s_wa[8][65];
-    __shared__ P131 s_ak[8][65];
-    __shared__ P131 s_lut[33][16];
+    __shared__ uint4 s_wa[64][9];
+    __shared__ uint4 s_ak[64][9];
+    __shared__ uint32_t s_wa4[64];
+    __shared__ uint32_t s_ak4[64];
+    __shared__ uint4 s_lut_lo[33][16];
+    __shared__ uint8_t s_lut_hi[33][16];
 
     const uint32_t tid = threadIdx.x; // 0..63
     if (K_MODE >= 3) {
         for (uint32_t idx = tid; idx < 33u * 16u; idx += 64u) {
-            s_lut[idx >> 4][idx & 15u] = d_lut->table[idx >> 4][idx & 15u];
+            const P131 e = d_lut->table[idx >> 4][idx & 15u];
+            s_lut_lo[idx >> 4][idx & 15u] = p131_lo_u4(e);
+            s_lut_hi[idx >> 4][idx & 15u] = uint8_t(e.v[4] & 7u);
         }
         __syncthreads();
     }
 
-    uint32_t acc[9] = {0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u};
-    const uint32_t r_cell = tid >> 3;
-    const uint32_t s_cell = tid & 7u;
+    LazyKaratAcc131 acc0 = lazy_karat_zero();
+    LazyKaratAcc131 acc1 = lazy_karat_zero();
+    const uint32_t lane = tid & 31u;
+    const uint32_t r_cell = (K_MODE == 0) ? uint32_t(kUpperTri36_R[lane]) : (lane >> 2);
+    const uint32_t s0_cell = (K_MODE == 0) ? uint32_t(kUpperTri36_S[lane]) : ((lane & 3u) << 1);
+    const uint32_t r1_cell = (K_MODE == 0) ? uint32_t(kUpperTri36_R[32u + (tid >> 4)]) : 0u;
+    const uint32_t s1_cell = (K_MODE == 0) ? uint32_t(kUpperTri36_S[32u + (tid >> 4)]) : 0u;
 
     const uint32_t chunk_cols = 64u * uint32_t(MBATCH);
     const uint32_t num_chunks = (N + chunk_cols - 1u) / chunk_cols;
@@ -652,7 +1040,7 @@ __global__ __launch_bounds__(64, 3) void rr131_fused_matrix_gram_d8_kernel(
     for (uint32_t chunk = blockIdx.x; chunk < num_chunks; chunk += gridDim.x) {
         const uint32_t chunk_base = chunk * chunk_cols;
 
-        P131 rx[MBATCH], ry[MBATCH], pref[MBATCH];
+        P131 pref[MBATCH];
         uint32_t is_T_mask = 0u;
 
 #pragma unroll
@@ -660,15 +1048,13 @@ __global__ __launch_bounds__(64, 3) void rr131_fused_matrix_gram_d8_kernel(
             const uint32_t col = chunk_base + uint32_t(b) * 64u + tid;
             P131 den_b;
             if (col < N) {
-                rx[b] = d_rx[col];
-                ry[b] = d_ry[col];
+                const P131 rxb = d_rx[col];
+                const P131 ryb = d_ry[col];
                 P131 num_unused;
                 uint32_t is_t = 0u;
-                rr_prepare_col_num_den(spec, rx[b], ry[b], &num_unused, &den_b, &is_t);
+                rr_prepare_col_num_den(spec, rxb, ryb, &num_unused, &den_b, &is_t);
                 if (is_t) is_T_mask |= (1u << b);
             } else {
-                rx[b] = p131_zero();
-                ry[b] = p131_zero();
                 den_b = p131_one();
             }
             pref[b] = (b == 0) ? den_b : p131_mul(pref[b - 1], den_b);
@@ -676,28 +1062,32 @@ __global__ __launch_bounds__(64, 3) void rr131_fused_matrix_gram_d8_kernel(
 
         P131 inv_acc = spec.t_inf ? p131_one() : p131_inv(pref[MBATCH - 1]);
 
-        // Unroll backwards b = MBATCH-1 .. 0 so pref[b-1] is consumed immediately and freed!
-#pragma unroll
+        // Un-unrolled backward loop: pref[0..7] stays in registers via select_pref8,
+        // Gram accumulation is inlined with 0 bytes stack frame and 0 register spills!
+#pragma unroll 1
         for (int b = MBATCH - 1; b >= 0; --b) {
             const uint32_t tile_base = chunk_base + uint32_t(b) * 64u;
             const uint32_t tile_len =
                 (tile_base < N) ? (((N - tile_base) < 64u) ? (N - tile_base) : 64u) : 0u;
             const uint32_t col = tile_base + tid;
 
-            P131 num_b, den_b;
+            P131 rxb = p131_zero();
+            P131 ryb = p131_zero();
+            P131 num_b = p131_zero();
+            P131 den_b = p131_one();
             if (col < N) {
+                rxb = d_rx[col];
+                ryb = d_ry[col];
                 uint32_t dummy_t = 0u;
-                rr_prepare_col_num_den(spec, rx[b], ry[b], &num_b, &den_b, &dummy_t);
-            } else {
-                num_b = p131_zero();
-                den_b = p131_one();
+                rr_prepare_col_num_den(spec, rxb, ryb, &num_b, &den_b, &dummy_t);
             }
 
             P131 inv_den_b;
             if (spec.t_inf) {
                 inv_den_b = p131_one();
             } else if (b > 0) {
-                const PolynomialPair ip = p131_mul_pair(inv_acc, pref[b - 1], den_b);
+                const P131 prev_pref = select_pref8(b - 1, pref);
+                const PolynomialPair ip = p131_mul_pair(inv_acc, prev_pref, den_b);
                 inv_den_b = ip.first;
                 inv_acc = ip.second;
             } else {
@@ -707,49 +1097,65 @@ __global__ __launch_bounds__(64, 3) void rr131_fused_matrix_gram_d8_kernel(
             if (tile_len > 0u) {
                 if (tid < tile_len) {
                     P131 a_reg[8];
-                    rr_fill_column_d8_regs(spec, rx[b], ry[b], num_b, inv_den_b,
-                                           (is_T_mask >> b) & 1u, a_reg);
+                    rr_fill_column_d8_regs(spec, rxb, ryb, num_b, inv_den_b, (is_T_mask >> b) & 1u,
+                                           a_reg);
 
                     const P131 w = d_w[col];
-                    const PolynomialPair p01 = p131_mul_pair(w, a_reg[0], a_reg[1]);
-                    const PolynomialPair p23 = p131_mul_pair(w, a_reg[2], a_reg[3]);
-                    const PolynomialPair p45 = p131_mul_pair(w, a_reg[4], a_reg[5]);
-                    const PolynomialPair p67 = p131_mul_pair(w, a_reg[6], a_reg[7]);
-
-                    s_wa[0][tid] = p01.first;
-                    s_wa[1][tid] = p01.second;
-                    s_wa[2][tid] = p23.first;
-                    s_wa[3][tid] = p23.second;
-                    s_wa[4][tid] = p45.first;
-                    s_wa[5][tid] = p45.second;
-                    s_wa[6][tid] = p67.first;
-                    s_wa[7][tid] = p67.second;
+                    uint32_t wa4_pack = 0u;
+                    uint32_t ak4_pack = 0u;
 
 #pragma unroll
-                    for (int r = 0; r < 8; ++r) {
+                    for (int r = 0; r < 8; r += 2) {
+                        const P131 ar0 = a_reg[r];
+                        const P131 ar1 = a_reg[r + 1];
+                        const PolynomialPair pr = p131_mul_pair(w, ar0, ar1);
+                        s_wa[tid][r] = p131_lo_u4(pr.first);
+                        s_wa[tid][r + 1] = p131_lo_u4(pr.second);
+                        wa4_pack |= ((pr.first.v[4] & 7u) << (r * 4)) |
+                                    ((pr.second.v[4] & 7u) << ((r + 1) * 4));
+
+                        P131 k0, k1;
                         if (K_MODE == 0) {
-                            s_ak[r][tid] = a_reg[r];
+                            k0 = ar0;
+                            k1 = ar1;
                         } else if (K_MODE == 1) {
-                            s_ak[r][tid] = p131_sqr(a_reg[r]);
+                            k0 = p131_sqr(ar0);
+                            k1 = p131_sqr(ar1);
                         } else if (K_MODE == 2) {
-                            s_ak[r][tid] = p131_sqr(p131_sqr(a_reg[r]));
+                            k0 = p131_sqr(p131_sqr(ar0));
+                            k1 = p131_sqr(p131_sqr(ar1));
                         } else {
-                            s_ak[r][tid] = frob_lut_apply(s_lut, a_reg[r]);
+                            k0 = frob_lut_apply_u4(s_lut_lo, s_lut_hi, ar0);
+                            k1 = frob_lut_apply_u4(s_lut_lo, s_lut_hi, ar1);
                         }
+                        s_ak[tid][r] = p131_lo_u4(k0);
+                        s_ak[tid][r + 1] = p131_lo_u4(k1);
+                        ak4_pack |= ((k0.v[4] & 7u) << (r * 4)) | ((k1.v[4] & 7u) << ((r + 1) * 4));
                     }
+                    s_wa4[tid] = wa4_pack;
+                    s_ak4[tid] = ak4_pack;
                 }
                 __syncthreads();
 
-                rr131_accum_shared_tile_d8(s_wa, s_ak, tile_len, r_cell, s_cell, acc);
+                if (K_MODE == 0) {
+                    rr131_accum_tile_sym36(s_wa, s_ak, s_wa4, s_ak4, tile_len, tid, r_cell, s0_cell,
+                                           r1_cell, s1_cell, acc0, acc1);
+                } else {
+                    rr131_accum_tile_pair64(s_wa, s_ak, s_wa4, s_ak4, tile_len, tid, r_cell,
+                                            s0_cell, acc0, acc1);
+                }
                 __syncthreads();
             }
         }
     }
 
-    const P131 reduced = p131_reduce_acc(acc);
-#pragma unroll
-    for (int w = 0; w < 5; ++w) {
-        if (reduced.v[w]) atomicXor(&d_gram[tid].v[w], reduced.v[w]);
+    if (K_MODE == 0) {
+        rr131_store_sym36(tid, r_cell, s0_cell, r1_cell, s1_cell, acc0, acc1, d_gram);
+    } else {
+        const P131 v0 = lazy_karat_acc_reduce(acc0);
+        const P131 v1 = lazy_karat_acc_reduce(acc1);
+        rr131_atomic_xor_p131(&d_gram[r_cell * 8u + s0_cell], v0);
+        rr131_atomic_xor_p131(&d_gram[r_cell * 8u + s0_cell + 1u], v1);
     }
 }
 
@@ -764,7 +1170,8 @@ static P131 rr131_cauchy_binet_moment_gpu(const P131 *d_A, const P131 *d_w, uint
 
     const uint32_t num_tiles = (N + 63u) >> 6;
     if (d == 8) {
-        const uint32_t blocks = std::min<uint32_t>(num_tiles, uint32_t(sm_count) * 4u);
+        const uint32_t blocks_per_sm = (frob_k < 3) ? 5u : 3u;
+        const uint32_t blocks = std::min<uint32_t>(num_tiles, uint32_t(sm_count) * blocks_per_sm);
         if (frob_k == 0) {
             rr131_gram_d8_kernel<0><<<blocks, 64>>>(d_A, d_w, N, nullptr, d_gram);
         } else if (frob_k == 1) {
@@ -797,7 +1204,8 @@ static P131 rr131_fused_cauchy_binet_d8_gpu(const RRRowSpec &spec, const P131 *d
     CUDA_CHECK(cudaMemset(d_gram, 0, sizeof(P131) * 64u));
 
     const uint32_t num_chunks = (N + 511u) >> 9;
-    const uint32_t blocks = std::min<uint32_t>(num_chunks, uint32_t(sm_count) * 3u);
+    const uint32_t blocks_per_sm = (frob_k < 3) ? 5u : 3u;
+    const uint32_t blocks = std::min<uint32_t>(num_chunks, uint32_t(sm_count) * blocks_per_sm);
     if (frob_k == 0) {
         rr131_fused_matrix_gram_d8_kernel<0, 8>
             <<<blocks, 64>>>(spec, d_rx, d_ry, d_w, N, nullptr, d_gram);
@@ -1172,9 +1580,7 @@ static bool rr131_solve_d4_coord_only(const RRPoint &G, const RRPoint &Q_target_
                         std::vector<uint8_t> rem(N, 0u);
                         for (uint32_t c : *half) rem[c] = 1u;
                         // Removing half kills the unique solution iff ask(half) == 0 (false).
-                        if (!ask_eq6_gpu(rem, nullptr)) {
-                            next_parts.push_back(*half);
-                        }
+                        if (!ask_eq6_gpu(rem, nullptr)) { next_parts.push_back(*half); }
                     }
                 }
                 if (next_parts.size() > 4u) {
@@ -1272,8 +1678,8 @@ static int run_verify(int device, bool allow_6000)
         RRPoint assoc2 = rr_pt_add(Pa, rr_pt_add(Pb, Q_chal));
         grp_ok = grp_ok && rr_pt_on_curve(Pa) && rr_pt_on_curve(Pb) && rr_pt_eq(Pab1, Pab2) &&
                  rr_pt_eq(assoc1, assoc2);
-        check(grp_ok,
-              "Curve negation -(x,y)=(x,x+y), doubling, 2-torsion (0,1), associativity & [a+b]G==[a]G+[b]G");
+        check(grp_ok, "Curve negation -(x,y)=(x,x+y), doubling, 2-torsion (0,1), associativity & "
+                      "[a+b]G==[a]G+[b]G");
     }
 
     {
@@ -1306,12 +1712,13 @@ static int run_verify(int device, bool allow_6000)
         }
         // Check x^(2^131) == x.
         frob_ok = frob_ok && p131_eq(p131_sqr_n(G.x, 131), G.x);
-        check(frob_ok,
-              "F_2-linear 4-bit nibble FrobeniusLut131 == p131_sqr_n == Certicom ref for ALL k in [0, 130]");
+        check(frob_ok, "F_2-linear 4-bit nibble FrobeniusLut131 == p131_sqr_n == Certicom ref for "
+                       "ALL k in [0, 130]");
     }
 
     // ---- [2] GPU Table A & GPU d x N Riemann-Roch Matrix A_T Builder -------
-    printf("\n[2/5] GPU Uncolored Table A & Batched-Montgomery Riemann-Roch Matrix A_T (d in [3, 12])\n");
+    printf("\n[2/5] GPU Uncolored Table A & Batched-Montgomery Riemann-Roch Matrix A_T (d in [3, "
+           "12])\n");
     {
         bool mat_all_ok = true;
         for (int d : {3, 4, 6, 8, 12}) {
@@ -1345,7 +1752,8 @@ static int run_verify(int device, bool allow_6000)
                 }
             }
 
-            // Test 5 targets T: shifted challenge Q, T = O, T = R_5 (in table!), T = -R_7, T = (0,1) 2-torsion!
+            // Test 5 targets T: shifted challenge Q, T = O, T = R_5 (in table!), T = -R_7, T =
+            // (0,1) 2-torsion!
             RRPoint targets[5] = {
                 rr_shifted_target(Q_chal, G, rr_shift_S_l(desc, 1), 1ull, desc.A),
                 rr_pt_inf(),
@@ -1400,12 +1808,13 @@ static int run_verify(int device, bool allow_6000)
             cudaFree(d_ry);
             cudaFree(d_A);
         }
-        check(mat_all_ok,
-              "GPU table builder & batched-Montgomery A_T match host & Certicom ref across d={3,4,6,8,12} (incl. T=O, T in A, -T in A, 2-torsion)");
+        check(mat_all_ok, "GPU table builder & batched-Montgomery A_T match host & Certicom ref "
+                          "across d={3,4,6,8,12} (incl. T=O, T in A, -T in A, 2-torsion)");
     }
 
     // ---- [3] uncolored.md section 5 Theorem: det(A_{T,I}) = 0 <=> sum_{R in I} R = T ----
-    printf("\n[3/5] uncolored.md Section 5 Theorem: det(A_{T,I}) = 0 <=> sum_{R in I} R = T (rank = d-1)\n");
+    printf("\n[3/5] uncolored.md Section 5 Theorem: det(A_{T,I}) = 0 <=> sum_{R in I} R = T (rank "
+           "= d-1)\n");
     for (int d : {4, 6, 8}) {
         // Build an uncolored ECC2K-130 table of N >= 512 points.
         uint32_t bases[RR_MAX_D];
@@ -1526,8 +1935,9 @@ static int run_verify(int device, bool allow_6000)
             for (int j = 0; j < d; ++j) {
                 T_hit = rr_pt_add(T_hit, RRPoint{h_rx[sub[j]], h_ry[sub[j]], 0});
             }
-            // Note: on the last 16 trials, also test T_hit in I by picking R_{d-1} so R_0..R_{d-2} sum to O?
-            // All table scalars are positive < A < ell/2, so T_hit is a real curve point != O.
+            // Note: on the last 16 trials, also test T_hit in I by picking R_{d-1} so R_0..R_{d-2}
+            // sum to O? All table scalars are positive < A < ell/2, so T_hit is a real curve point
+            // != O.
             RRRowSpec sp = rr_make_row_spec(d, T_hit);
             for (int c = 0; c < d; ++c) {
                 P131 col_v[RR_MAX_D];
@@ -1577,17 +1987,20 @@ static int run_verify(int device, bool allow_6000)
 
         char msg[180];
         snprintf(msg, sizeof(msg),
-                 "d=%d (N=%u): 1024 non-hitting (det!=0, rank=%d) & 1024 planted hitting (det==0, rank=%d) on GPU",
+                 "d=%d (N=%u): 1024 non-hitting (det!=0, rank=%d) & 1024 planted hitting (det==0, "
+                 "rank=%d) on GPU",
                  d, N, d, d - 1);
         check(nonhit_ok && hit_ok, msg);
     }
 
     // ---- [4] uncolored.md Lemma 1 Shift Isolation + Coordinate-Only DLP Readout ----
-    printf("\n[4/5] uncolored.md Lemma 1 Shift Isolation & End-to-End Coordinate-Only Subset Readout\n");
+    printf("\n[4/5] uncolored.md Lemma 1 Shift Isolation & End-to-End Coordinate-Only Subset "
+           "Readout\n");
     {
-        // (4a) General wrap-around Lemma 1 digit-exclusion verification for d = 4, H = 69, B_i = 420:
+        // (4a) General wrap-around Lemma 1 digit-exclusion verification for d = 4, H = 69, B_i =
+        // 420:
         const int d = 4;
-        const int64_t H = d * (2 * d + 9) + 1; // 69
+        const int64_t H = d * (2 * d + 9) + 1;   // 69
         const int64_t B_std = (d + 2) * (H + 1); // 420
         int64_t D_std[4] = {1, B_std, B_std * B_std, B_std * B_std * B_std};
         const int64_t A_std = D_std[3] * B_std; // 420^4 = 31,116,960,000
@@ -1638,19 +2051,21 @@ static int run_verify(int device, bool allow_6000)
         }
         char lmsg[160];
         snprintf(lmsg, sizeof(lmsg),
-                 "Lemma 1 wrap-around schedule (d=4, H=69, B_i=420, k in [-4,12]): 18 instances, %lld good shifts verified",
+                 "Lemma 1 wrap-around schedule (d=4, H=69, B_i=420, k in [-4,12]): 18 instances, "
+                 "%lld good shifts verified",
                  (long long)total_good);
         check(lemma1_ok, lmsg);
 
-        // (4b) End-to-end coordinate-only DLP recovery on ECC2K-130 at d=4, B_i=20 (A=160,000, L=640,000, N=76):
-        //      Uses GPU 4 x N' Riemann-Roch eq. (6) C(N', 4) minor-parity oracle with ZERO access to x!
+        // (4b) End-to-end coordinate-only DLP recovery on ECC2K-130 at d=4, B_i=20 (A=160,000,
+        // L=640,000, N=76):
+        //      Uses GPU 4 x N' Riemann-Roch eq. (6) C(N', 4) minor-parity oracle with ZERO access
+        //      to x!
         const uint32_t bases20[4] = {20u, 20u, 20u, 20u};
         UncoloredD4Workspace ws;
         ws.init(76u);
 
         const std::vector<uint64_t> test_xs = {
-            0ull,      1ull,      19ull,     20ull,     4242ull,
-            80000ull,  159999ull, 160000ull, 345678ull, 640000ull,
+            0ull, 1ull, 19ull, 20ull, 4242ull, 80000ull, 159999ull, 160000ull, 345678ull, 640000ull,
         };
 
         UncoloredSolveStats stats = {0, 0, 0, 0};
@@ -1660,8 +2075,8 @@ static int run_verify(int device, bool allow_6000)
             // Fixture construction outside solver: pass ONLY curve point coordinates Q_pt!
             const RRPoint Q_pt = rr_pt_mul_u64(G, secret_x);
             uint64_t recovered_x = ~0ull;
-            const bool solved = rr131_solve_d4_coord_only(G, Q_pt, bases20, prop.multiProcessorCount,
-                                                          ws, &recovered_x, &stats);
+            const bool solved = rr131_solve_d4_coord_only(
+                G, Q_pt, bases20, prop.multiProcessorCount, ws, &recovered_x, &stats);
             if (!solved || recovered_x != secret_x) {
                 fprintf(stderr, "  E2E recovery mismatch: secret_x=%llu solved=%d recovered=%llu\n",
                         (unsigned long long)secret_x, int(solved), (unsigned long long)recovered_x);
@@ -1674,8 +2089,10 @@ static int run_verify(int device, bool allow_6000)
 
         char emsg[220];
         snprintf(emsg, sizeof(emsg),
-                 "End-to-end coordinate-only GPU Riemann-Roch eq.(6) recovery (d=4, B_i=20, A=160000, N=76): "
-                 "%zu/%zu targets recovered in %.3f s (queries=%llu, multi_hit=%llu, char2_even_canceled=%llu)",
+                 "End-to-end coordinate-only GPU Riemann-Roch eq.(6) recovery (d=4, B_i=20, "
+                 "A=160000, N=76): "
+                 "%zu/%zu targets recovered in %.3f s (queries=%llu, multi_hit=%llu, "
+                 "char2_even_canceled=%llu)",
                  test_xs.size(), test_xs.size(), e2e_sec, (unsigned long long)stats.oracle_queries,
                  (unsigned long long)stats.multi_hit_full_queries,
                  (unsigned long long)stats.char2_canceled_multi_hits);
@@ -1683,9 +2100,11 @@ static int run_verify(int device, bool allow_6000)
     }
 
     // ---- [5] Char-2 Cauchy-Binet (m=2) & Frobenius-Twisted (m=1+2^k, k=0..130) ----
-    printf("\n[5/5] Characteristic-2 Cauchy-Binet (m=2) & Frobenius-Twisted (m=1+2^k, k=0..130) Identities\n");
+    printf("\n[5/5] Characteristic-2 Cauchy-Binet (m=2) & Frobenius-Twisted (m=1+2^k, k=0..130) "
+           "Identities\n");
 
-    // (5a) Exhaustive verification of m = 2 (k = 0): det(A_T W A_T^T) == sum_{|I|=d} det(A_{T,I})^2 w_I
+    // (5a) Exhaustive verification of m = 2 (k = 0): det(A_T W A_T^T) == sum_{|I|=d} det(A_{T,I})^2
+    // w_I
     //      across d in {3, 4, 6, 8} on real ECC2K-130 tables, PLUS char-2 square linearity check!
     {
         struct M2Case {
@@ -1710,7 +2129,8 @@ static int run_verify(int device, bool allow_6000)
                 h_sqrt_w[i] = p131_sqr_n(h_w[i], 130); // w_i^(2^130), so (sqrt_w)^2 == w_i
             }
 
-            P131 *d_rx = nullptr, *d_ry = nullptr, *d_A = nullptr, *d_w = nullptr, *d_gram = nullptr;
+            P131 *d_rx = nullptr, *d_ry = nullptr, *d_A = nullptr, *d_w = nullptr,
+                 *d_gram = nullptr;
             CUDA_CHECK(cudaMalloc(&d_rx, sizeof(P131) * N));
             CUDA_CHECK(cudaMalloc(&d_ry, sizeof(P131) * N));
             CUDA_CHECK(cudaMalloc(&d_A, sizeof(P131) * size_t(cs.d) * N));
@@ -1747,11 +2167,10 @@ static int run_verify(int device, bool allow_6000)
             P131 exh_det;
             CUDA_CHECK(cudaMemcpy(&exh_det, d_exh, sizeof(P131), cudaMemcpyDeviceToHost));
 
-            if (p131_is_zero(cb_det) || !p131_eq(cb_det, exh_det)) {
-                m2_all_ok = false;
-            }
+            if (p131_is_zero(cb_det) || !p131_eq(cb_det, exh_det)) { m2_all_ok = false; }
 
-            // For d == 4, also verify on host that (sum_{|I|=4} det(A_{T,I}) * prod sqrt(w_i))^2 == cb_det!
+            // For d == 4, also verify on host that (sum_{|I|=4} det(A_{T,I}) * prod sqrt(w_i))^2 ==
+            // cb_det!
             if (cs.d == 4 && m2_all_ok) {
                 std::vector<P131> h_A(size_t(cs.d) * N);
                 CUDA_CHECK(cudaMemcpy(h_A.data(), d_A, sizeof(P131) * size_t(cs.d) * N,
@@ -1771,9 +2190,8 @@ static int run_verify(int device, bool allow_6000)
             }
             // For d == 8, also verify single-pass FUSED kernel matches bit-for-bit!
             if (cs.d == 8 && m2_all_ok) {
-                P131 fused_det = rr131_fused_cauchy_binet_d8_gpu(spec, d_rx, d_ry, d_w, N, 0,
-                                                                 nullptr, d_gram,
-                                                                 prop.multiProcessorCount);
+                P131 fused_det = rr131_fused_cauchy_binet_d8_gpu(
+                    spec, d_rx, d_ry, d_w, N, 0, nullptr, d_gram, prop.multiProcessorCount);
                 if (!p131_eq(fused_det, cb_det)) m2_all_ok = false;
             }
 
@@ -1788,7 +2206,8 @@ static int run_verify(int device, bool allow_6000)
 
         char m2msg[180];
         snprintf(m2msg, sizeof(m2msg),
-                 "m=2 Cauchy-Binet det(A_T W A_T^T) == sum_{|I|=d} det(A_{T,I})^2 w_I bit-for-bit across d={3,4,6,8} (%llu minors)",
+                 "m=2 Cauchy-Binet det(A_T W A_T^T) == sum_{|I|=d} det(A_{T,I})^2 w_I bit-for-bit "
+                 "across d={3,4,6,8} (%llu minors)",
                  (unsigned long long)total_minors_checked);
         check(m2_all_ok, m2msg);
     }
@@ -1796,7 +2215,8 @@ static int run_verify(int device, bool allow_6000)
     // (5b) Frobenius-Twisted Cauchy-Binet m = 1 + 2^k for ALL 131 twists k = 0, 1, 2, ..., 130!
     //      det(A_T W (A_T^{(2^k)})^T) == sum_{|I|=d} det(A_{T,I})^{1 + 2^k} w_I bit-for-bit!
     {
-        // Sweep ALL k = 0..130 on d = 4, N = 18 (C(18, 4) = 3,060 minors x 131 twists = 400,860 minor powers!).
+        // Sweep ALL k = 0..130 on d = 4, N = 18 (C(18, 4) = 3,060 minors x 131 twists = 400,860
+        // minor powers!).
         const int d = 4;
         const uint32_t bases[4] = {6u, 5u, 6u, 5u}; // N = 5+4+5+4 = 18
         RRUncoloredTableDesc desc;
@@ -1823,8 +2243,9 @@ static int run_verify(int device, bool allow_6000)
         rr131_build_matrix_gpu(spec, d_rx, d_ry, d_A, N);
         CUDA_CHECK(cudaDeviceSynchronize());
 
-        // Precompute all C(18, 4) = 3,060 minor determinants & subset weights ONCE on host for ultra-clean
-        // independent cross-check AND also run GPU exhaustive kernel across all k = 0..130!
+        // Precompute all C(18, 4) = 3,060 minor determinants & subset weights ONCE on host for
+        // ultra-clean independent cross-check AND also run GPU exhaustive kernel across all k =
+        // 0..130!
         std::vector<uint32_t> subs;
         enumerate_combinations(N, d, &subs);
         const uint32_t num_subs = uint32_t(subs.size() / size_t(d)); // 3060
@@ -1866,8 +2287,8 @@ static int run_verify(int device, bool allow_6000)
                                                       d_gram, prop.multiProcessorCount);
 
             CUDA_CHECK(cudaMemset(d_exh, 0, sizeof(P131)));
-            rr131_exhaustive_moment_kernel<<<64, 128>>>(
-                d_A, d_w, N, d, d_subs, num_subs, k, (k >= 3) ? d_lut : nullptr, d_exh);
+            rr131_exhaustive_moment_kernel<<<64, 128>>>(d_A, d_w, N, d, d_subs, num_subs, k,
+                                                        (k >= 3) ? d_lut : nullptr, d_exh);
             CUDA_CHECK(cudaDeviceSynchronize());
             P131 gpu_exh_k;
             CUDA_CHECK(cudaMemcpy(&gpu_exh_k, d_exh, sizeof(P131), cudaMemcpyDeviceToHost));
@@ -1897,24 +2318,24 @@ static int run_verify(int device, bool allow_6000)
                 frob_lut_init_host(&h_lut, k);
                 CUDA_CHECK(
                     cudaMemcpy(d_lut, &h_lut, sizeof(FrobeniusLut131), cudaMemcpyHostToDevice));
-                P131 cb_k = rr131_cauchy_binet_moment_gpu(
-                    d_A, d_w, N, d, k, (k >= 3) ? d_lut : nullptr, d_gram, prop.multiProcessorCount);
+                P131 cb_k =
+                    rr131_cauchy_binet_moment_gpu(d_A, d_w, N, d, k, (k >= 3) ? d_lut : nullptr,
+                                                  d_gram, prop.multiProcessorCount);
 
                 std::vector<certicom_ref::F2> gram_c(size_t(d * d), certicom_ref::f2_zero());
                 for (uint32_t i = 0; i < N; ++i) {
                     certicom_ref::F2 wi = certicom_ref::f2_from_p131(bridge.poly_to_cert(h_w[i]));
                     certicom_ref::F2 ai[4], aik[4];
                     for (int r = 0; r < d; ++r) {
-                        ai[r] = certicom_ref::f2_from_p131(
-                            bridge.poly_to_cert(h_A[size_t(r) * N + i]));
+                        ai[r] =
+                            certicom_ref::f2_from_p131(bridge.poly_to_cert(h_A[size_t(r) * N + i]));
                         aik[r] = certicom_ref::f2_sqr_n(ai[r], k);
                     }
                     for (int r = 0; r < d; ++r) {
                         certicom_ref::F2 w_ar = certicom_ref::f2_mul(wi, ai[r]);
                         for (int s = 0; s < d; ++s) {
-                            gram_c[r * d + s] =
-                                certicom_ref::f2_add(gram_c[r * d + s],
-                                                     certicom_ref::f2_mul(w_ar, aik[s]));
+                            gram_c[r * d + s] = certicom_ref::f2_add(
+                                gram_c[r * d + s], certicom_ref::f2_mul(w_ar, aik[s]));
                         }
                     }
                 }
@@ -1935,13 +2356,15 @@ static int run_verify(int device, bool allow_6000)
 
         char fk_msg[200];
         snprintf(fk_msg, sizeof(fk_msg),
-                 "Frobenius-twisted Cauchy-Binet det(A_T W (A_T^(2^k))^T) == sum det^(1+2^k) w_I for ALL k=0..130 "
+                 "Frobenius-twisted Cauchy-Binet det(A_T W (A_T^(2^k))^T) == sum det^(1+2^k) w_I "
+                 "for ALL k=0..130 "
                  "(d=4, N=18, 3060 minors x 131 twists, %d distinct nonzero field moments)",
                  distinct_values_seen);
         check(all_131_k_ok && distinct_values_seen == 131, fk_msg);
     }
 
-    // (5c) Also verify d = 8 (specialized d8 + fused d8 kernels!) against exhaustive C(15, 8) = 6,435
+    // (5c) Also verify d = 8 (specialized d8 + fused d8 kernels!) against exhaustive C(15, 8) =
+    // 6,435
     //      minors across twists k in {0, 1, 2, 3, 7, 16, 65, 130}!
     {
         const int d = 8;
@@ -2022,8 +2445,8 @@ static int run_verify(int device, bool allow_6000)
         cudaFree(d_w);
         cudaFree(d_gram);
 
-        check(d8_ok,
-              "d=8 specialized & single-pass FUSED kernels == exhaustive C(15,8)=6435 minors for k in {0,1,2,3,7,16,65,130}");
+        check(d8_ok, "d=8 specialized & single-pass FUSED kernels == exhaustive C(15,8)=6435 "
+                     "minors for k in {0,1,2,3,7,16,65,130}");
     }
 
     // (5d) Check r = 3 Frobenius twists (m = 7 = 1 + 2 + 4 on d = 3, N = 8, C(8,3) = 56 minors):
@@ -2070,7 +2493,8 @@ static int run_verify(int device, bool allow_6000)
             exh_m7 = p131_add(exh_m7, p131_mul(dt7, wp));
         }
 
-        // 3-way contracted order-3 tensor T_{a,b,c} = sum_{i=0}^{N-1} w_i A_{a,i} A_{b,i}^2 A_{c,i}^4:
+        // 3-way contracted order-3 tensor T_{a,b,c} = sum_{i=0}^{N-1} w_i A_{a,i} A_{b,i}^2
+        // A_{c,i}^4:
         P131 T3[3][3][3];
         for (int a = 0; a < 3; ++a)
             for (int b = 0; b < 3; ++b)
@@ -2098,7 +2522,8 @@ static int run_verify(int device, bool allow_6000)
             }
         }
         check(!p131_is_zero(exh_m7) && p131_eq(h3_val, exh_m7),
-              "r=3 Frobenius twists (m=7=1+2+4, d=3, N=8): order-3 tensor hyperdeterminant H_3(T) == sum det^7 w_I (requires d^r tensor, not d x d matrix)");
+              "r=3 Frobenius twists (m=7=1+2+4, d=3, N=8): order-3 tensor hyperdeterminant H_3(T) "
+              "== sum det^7 w_I (requires d^r tensor, not d x d matrix)");
     }
 
     printf("\nVerification summary: %s (%d failures)\n", failures == 0 ? "ALL PASSED" : "FAILED",
@@ -2133,9 +2558,10 @@ static int run_bench(int device, bool allow_6000, int repeats)
     printf("Workload: ECC2K-130 Uncolored Riemann-Roch & Cauchy-Binet Engine\n");
     printf("  d = %d, B_i = %u (0 <= i < 8), N = %u (2^20 columns), A = 131073^8 (~2^136)\n", d,
            b_each, N);
-    printf("  packed131 knobs: CLMAD=%d DIRECT_REDUCE=%d INLINE_POLY=%d PAIR_CLMUL=%d ALU_SQUARE=%d\n\n",
-           ECC_PACKED_CLMAD, ECC_PACKED_DIRECT_REDUCE, ECC_PACKED_INLINE_POLY, ECC_PACKED_PAIR_CLMUL,
-           ECC_PACKED_ALU_SQUARE);
+    printf("  packed131 knobs: CLMAD=%d DIRECT_REDUCE=%d INLINE_POLY=%d PAIR_CLMUL=%d "
+           "ALU_SQUARE=%d\n\n",
+           ECC_PACKED_CLMAD, ECC_PACKED_DIRECT_REDUCE, ECC_PACKED_INLINE_POLY,
+           ECC_PACKED_PAIR_CLMUL, ECC_PACKED_ALU_SQUARE);
 
     P131 *d_rx = nullptr, *d_ry = nullptr, *d_A = nullptr, *d_w = nullptr, *d_gram = nullptr;
     FrobeniusLut131 *d_lut = nullptr;
@@ -2187,10 +2613,12 @@ static int run_bench(int device, bool allow_6000, int repeats)
         sum_mat_s += dt;
     }
     const double avg_mat_s = sum_mat_s / double(repeats);
-    const double mat_bytes = double(N) * double(2 + d) * double(sizeof(P131)); // read rx,ry + write 8*N
+    const double mat_bytes =
+        double(N) * double(2 + d) * double(sizeof(P131)); // read rx,ry + write 8*N
     printf("[Stage 1: GPU 8 x %u Riemann-Roch Matrix A_T Build (8-way Batched Montgomery Inv)]\n",
            N);
-    printf("  avg = %.3f ms (best = %.3f ms, %d runs) -> %.2f Mcols/s | %.2f M entries/s | %.2f GB/s\n\n",
+    printf("  avg = %.3f ms (best = %.3f ms, %d runs) -> %.2f Mcols/s | %.2f M entries/s | %.2f "
+           "GB/s\n\n",
            avg_mat_s * 1e3, best_mat_s * 1e3, repeats, (double(N) / avg_mat_s) * 1e-6,
            (double(uint64_t(d) * N) / avg_mat_s) * 1e-6, (mat_bytes / avg_mat_s) * 1e-9);
 
@@ -2206,8 +2634,9 @@ static int run_bench(int device, bool allow_6000, int repeats)
         {65, "k=65 (m = 1+2^65  : A_T W (A_T^(2^65))^T, shared-mem LUT)"},
     };
 
-    printf("[Stage 2: GPU Frobenius-Twisted Cauchy-Binet Gram Reduction G_k(w) + 8x8 Det (N = %u)]\n",
-           N);
+    printf(
+        "[Stage 2: GPU Frobenius-Twisted Cauchy-Binet Gram Reduction G_k(w) + 8x8 Det (N = %u)]\n",
+        N);
     bool cross_check_ok = true;
     for (const auto &tw : twists) {
         FrobeniusLut131 h_lut;
@@ -2268,10 +2697,12 @@ static int run_bench(int device, bool allow_6000, int repeats)
         printf("  * %s:\n", tw.label);
         printf("      Gram-only   : avg = %.3f ms (best = %.3f ms) -> %.2f Mcols/s | %.2f Gmul/s\n",
                avg_gram_s * 1e3, best_gram_s * 1e3, (double(N) / avg_gram_s) * 1e-6, gram_gmul_s);
-        printf("      Two-Stage   : avg = %.3f ms (Matrix %.3f ms + Gram %.3f ms) -> %.2f Mcols/s\n",
-               two_stage_ms, avg_mat_s * 1e3, avg_gram_s * 1e3,
-               (double(N) / (avg_mat_s + avg_gram_s)) * 1e-6);
-        printf("      Fused 1-Pass: avg = %.3f ms (best = %.3f ms) -> %.2f Mcols/s [%.2fx vs 2-stage]\n",
+        printf(
+            "      Two-Stage   : avg = %.3f ms (Matrix %.3f ms + Gram %.3f ms) -> %.2f Mcols/s\n",
+            two_stage_ms, avg_mat_s * 1e3, avg_gram_s * 1e3,
+            (double(N) / (avg_mat_s + avg_gram_s)) * 1e-6);
+        printf("      Fused 1-Pass: avg = %.3f ms (best = %.3f ms) -> %.2f Mcols/s [%.2fx vs "
+               "2-stage]\n",
                avg_fused_s * 1e3, best_fused_s * 1e3, (double(N) / avg_fused_s) * 1e-6,
                (avg_mat_s + avg_gram_s) / avg_fused_s);
         printf("      det(G_k(w)) = 0x%s (2-stage == fused bit-for-bit: %s)\n", det_hex,
@@ -2323,9 +2754,7 @@ int main(int argc, char **argv)
         }
     }
 
-    if (!do_verify && !do_bench) {
-        do_verify = true;
-    }
+    if (!do_verify && !do_bench) { do_verify = true; }
 
     int rc = 0;
     if (do_verify) {
