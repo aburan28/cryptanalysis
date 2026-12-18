@@ -364,6 +364,60 @@ def check_instance(inst, deep):
     return out
 
 
+
+def check_readme_tables(data, readme_path):
+    """Cross-check every number in README.md's tables against the fixture.
+
+    The README's tables were twice left stale after a change shifted the RNG
+    stream, both times caught by a reviewer rather than here. This makes that a
+    checked property instead of a habit.
+    """
+    import os
+    if not os.path.exists(readme_path):
+        return ["README.md not found at " + readme_path]
+    raw = open(readme_path).read()
+    # Normalise table-cell padding so the comparison is on values, not layout.
+    text = "\n".join(
+        "|".join(c.strip() for c in l.split("|")) if l.startswith("|") else l
+        for l in raw.splitlines()
+    )
+    ins = data["instances"]
+    problems = []
+
+    # Every L(1) must appear in the results table, and no stale one may.
+    want = {str(i["w4"]["jac_order_fp2"]) for i in ins}
+    rows = [l for l in text.splitlines()
+            if l.startswith("|") and "|7|3|" in l.replace(" ", "")]
+    got = set()
+    for line in rows:
+        for cell in line.split("|")[-2].split(","):
+            cell = cell.strip()
+            if cell.isdigit():
+                got.add(cell)
+    if got != want:
+        problems.append("results table L(1) %s != fixture %s"
+                        % (sorted(got), sorted(want)))
+
+    # Transfer table: image orders and recovered scalars.
+    for i in ins:
+        w = i["w5_transfer"]
+        needle = "|%d|%s|" % (w["image_order"], w["recovered"])
+        if needle not in text:
+            problems.append("transfer row missing: " + needle.strip())
+
+    # Jacobian-internal table: ord(D) with its group order.
+    for i in ins:
+        t = i["dlp_round_trip"]
+        if "|%d|" % t["divisor_order"] not in text:
+            problems.append("dlp ord(D) %d not in README" % t["divisor_order"])
+
+    # p = 11 L-polynomial sentence must match the fixture coefficients.
+    last = ins[-1]
+    c3 = last["w4"]["l_coeffs"][3]
+    if ("%d T^3" % abs(c3)) not in text:
+        problems.append("p=11 L-polynomial coefficient %d not in README" % c3)
+    return problems
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
@@ -401,8 +455,17 @@ def main():
     print()
     print(f"deep (W4 recomputed): {deep_done} of {len(data['instances'])}"
           f"; shallow (W0-W3 only): {len(data['instances']) - deep_done}")
-    if failures:
-        print(f"FAILURES: {failures}")
+    readme = os.path.join(here, "README.md")
+    doc_problems = check_readme_tables(data, readme)
+    if doc_problems:
+        print("README TABLE MISMATCHES (the fixture is authoritative):")
+        for d in doc_problems:
+            print("  - " + d)
+    else:
+        print("README tables agree with the fixture")
+    if failures or doc_problems:
+        if failures:
+            print(f"FAILURES: {failures}")
         return 1
     print("all recomputed gates agree with the fixture")
     print("NOTE: this is a re-derivation path, not pcc 'verified' standing.")

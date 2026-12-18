@@ -150,9 +150,9 @@ Seven instances, `model-fixtures.json`, deterministic master seed
 
 | `p` | instances | `deg f` | genus | `#H(F_{p^2})` | `p^2+1` | `L(1) = #E(F_{p^6})` |
 |----|----|----|----|----|----|----|
-| 5  | 4 | 7 | 3 | 26  | 26  | 15712, 15700, 15540, 15440 |
-| 7  | 2 | 7 | 3 | 50  | 50  | 117508, 117568 |
-| 11 | 1 | 7 | 3 | 122 | 122 | 1771824 |
+| 5  | 4 | 7 | 3 | 26  | 26  | 15712, 15700, 15540, 15744 |
+| 7  | 2 | 7 | 3 | 50  | 50  | 117312, 117632 |
+| 11 | 1 | 7 | 3 | 122 | 122 | 1770516 |
 
 Gates:
 
@@ -202,10 +202,10 @@ What is checked, per instance:
 
 | `p` | conorm `u \| v²−f` | norm is `σ`-fixed | `image(dP) = d·image(P)` | `ord(image)` | recovered |
 |----|----|----|----|----|----|
-| 5  | yes | yes | yes | 491    | 252 = 1234 mod 491 |
+| 5  | yes | yes | yes | 491    | 252 |
 | 5  | yes | yes | yes | 7850   | 1234 |
-| 5  | yes | yes | yes | 35     | 9 = 1234 mod 35 |
-| 5  | yes | yes | yes | 328    | 250 = 1234 mod 328 |
+| 5  | yes | yes | yes | 35     | 9 |
+| 5  | yes | yes | yes | 328    | 250 |
 | 7  | yes | yes | yes | 3666   | 1234 |
 | 7  | yes | yes | yes | 14704  | 1234 |
 | 11 | yes | yes | yes | 295086 | 1234 |
@@ -246,10 +246,10 @@ reproduce `d.D`, so a wrong answer cannot pass by hitting the table.
 | 5  | 15712   | 1964   | 1234 | yes |
 | 5  | 15700   | 7850   | 1234 | yes |
 | 5  | 15540   | 7770   | 1234 | yes |
-| 5  | 15440   | 965    | 269  | yes |
-| 7  | 117508  | 58754  | 1234 | yes |
-| 7  | 117568  | 14696  | 1234 | yes |
-| 11 | 1771824 | 885912 | 1234 | yes |
+| 5  | 15744   | 984    | 250  | yes |
+| 7  | 117312  | 29328  | 1234 | yes |
+| 7  | 117632  | 14704  | 1234 | yes |
+| 11 | 1770516 | 295086 | 1234 | yes |
 
 **All seven instances complete; none is skipped.** An earlier revision stepped
 linearly and had to skip `p = 11`, whose order is about `1.77e6`; the tier-1
@@ -269,7 +269,7 @@ from `E`. Nothing in this study maps a point of `E(F_{p^6})` into
 `L(T)` has the cyclic shape `1 + c_3 T^3 + q^3 T^6` on every instance —
 `c_1 = c_2 = c_4 = c_5 = 0` — which is what Frobenius permuting the three
 conjugate factors of `Res_{K/k}(E)` forces. At `p = 11`,
-`L(T) = 1 + 262 T^3 + 1771561 T^6` with `q^3 = 11^6`, giving `L(1) = 1771824`. The same shape forces
+`L(T) = 1 - 1046 T^3 + 1771561 T^6` with `q^3 = 11^6`, giving `L(1) = 1770516`. The same shape forces
 `N_1 = q + 1` and `N_2 = q^2 + 1`, which the counts bear out (26/626, 50/2402).
 
 ## Two caveats that must travel with these numbers
@@ -369,7 +369,7 @@ move an ECDLP instance from `E(F_{p^6})` onto this curve. What is ready:
 
 ```sh
 cd suite && cargo run --release --example ghs_rr_fixture   # rewrites the fixture
-cargo test --release --lib highgenus::ghs_rr               # 11 unit tests
+cargo test --release --lib highgenus::ghs_rr               # 14 unit tests
 cd suite/docs/highgenus/evidence/ghs-weierstrass-rr-20261215
 python3 -I verify_fixture.py                               # standalone recheck
 ```
