@@ -182,23 +182,10 @@ pub fn box_power_sum_f2m_crt_signed(
     axes: &[PackedAxis],
     primes: &[u64],
 ) -> Result<F2mElement, String> {
-    for b in bases {
-        if b.is_zero() { return Err("signed power sum requires nonzero bases".into()); }
-    }
-    let rows = eval_signed_form_rows(forms, axes)?;
-    let mut min_e = 0i64;
-    for row in &rows { for &e in row { min_e = min_e.min(e); } }
-    let j = if min_e < 0 { -min_e } else { 0 };
-    let shifted: Vec<RationalQuadratic> = forms.iter().map(|f| add_constant_form(f, j)).collect();
-    let mut val = box_power_sum_f2m_crt(ctx, bases, &shifted, axes, primes)?;
-    if j > 0 {
-        for b in bases {
-            let inv = ctx.inv(b);
-            let inv_j = ctx.pow(&inv, &BigUint::from(j as u64));
-            val = ctx.mul(&val, &inv_j);
-        }
-    }
-    Ok(val)
+    box_power_sum_f2m_crt_signed_with_node(
+        ctx, bases, forms, axes, primes,
+        |digits, rows, ell, _x, _shift| box_power_sum_mod_ell_from_exponents(digits, rows, ell),
+    )
 }
 
 /// Direct sum over the box of `prod_rho base_rho^{form_rho(z)}` modulo `ell`.
@@ -376,13 +363,31 @@ where
             return Err(format!("degree bound {degree_bound} is not below ell-1 for ell={ell}"));
         }
     }
+    // Precompute all nonzero-node values once per auxiliary prime.
+    let mut node_tables: Vec<(u64, Vec<u64>)> = Vec::with_capacity(primes.len());
+    for &ell in primes {
+        let mut vals = Vec::with_capacity((ell - 1) as usize);
+        for j in 0..(ell - 1) {
+            let x = j + 1;
+            let digits: Vec<u64> = bases.iter().map(|b| digit_eval_mod(b, ctx.m as usize, x, ell)).collect();
+            vals.push(node(&digits, &shifted_rows, ell, x, shift)?);
+        }
+        node_tables.push((ell, vals));
+    }
     let mut coeff_bits = Vec::with_capacity(degree_bound + 1);
     for i in 0..=degree_bound {
         let mut residues = Vec::with_capacity(primes.len());
-        for &ell in primes {
-            residues.push(lifted_coefficient_mod_ell_with_node(
-                ctx.m as usize, bases, &shifted_rows, ell, i, degree_bound, shift, &mut node,
-            )?);
+        for (ell, vals) in &node_tables {
+            let ell = *ell;
+            if i > degree_bound { residues.push(0); continue; }
+            let exp = (ell - 1) as usize - i;
+            let mut sum = 0u64;
+            for j in 0..(ell - 1) as usize {
+                let x = (j + 1) as u64;
+                let xp = mod_pow_u64(x % ell, exp as u64, ell);
+                sum = (sum + ((xp as u128 * vals[j] as u128) % ell as u128) as u64) % ell;
+            }
+            residues.push(if sum == 0 { 0 } else { ell - sum });
         }
         let value = crt_centered(primes, &residues)?;
         let bit = if value % BigInt::from(2u8) == BigInt::zero() { 0 } else { 1 };
@@ -413,49 +418,7 @@ pub fn box_power_sum_f2m_crt(
     axes: &[PackedAxis],
     primes: &[u64],
 ) -> Result<F2mElement, String> {
-    if primes.is_empty() {
-        return Err("no auxiliary primes supplied".into());
-    }
-    let rows = enumerate_box_exponents(forms, axes)?;
-    let h_bound: usize = rows
-        .iter()
-        .map(|r| r.iter().map(|&e| e.max(0) as usize).sum::<usize>())
-        .max()
-        .unwrap_or(0);
-    let degree_bound = h_bound * ctx.m as usize;
-    for &ell in primes {
-        if ell < 3 || ell % 2 == 0 {
-            return Err("auxiliary modulus must be odd".into());
-        }
-        if degree_bound >= (ell - 1) as usize {
-            return Err(format!(
-                "degree bound {degree_bound} is not below ell-1 for ell={ell}"
-            ));
-        }
-    }
-    let mut coeff_bits: Vec<u8> = Vec::with_capacity(degree_bound + 1);
-    for i in 0..=degree_bound {
-        let mut residues = Vec::with_capacity(primes.len());
-        for &ell in primes {
-            residues.push(lifted_coefficient_mod_ell(
-                ctx, bases, forms, axes, ell, i, degree_bound,
-            )?);
-        }
-        let value = crt_centered(primes, &residues)?;
-        // Cast the reconstructed integer coefficient to F_2^{m}: parity bit.
-        let bit = if value % BigInt::from(2u8) == BigInt::zero() { 0 } else { 1 };
-        coeff_bits.push(bit);
-    }
-    // Evaluate at alpha = X (the field root) in F_{2^m}.
-    let alpha = F2mElement::from_bit_positions(&[1], ctx.m);
-    let mut acc = ctx.zero();
-    for &bit in coeff_bits.iter().rev() {
-        acc = ctx.mul(&acc, &alpha);
-        if bit == 1 {
-            acc = ctx.add(&acc, &ctx.one());
-        }
-    }
-    Ok(acc)
+    box_power_sum_f2m_crt_signed(ctx, bases, forms, axes, primes)
 }
 
 /// Unit exponent forms of a packed Section 6.2 term, in the same order as

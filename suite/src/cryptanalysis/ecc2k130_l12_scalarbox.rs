@@ -450,4 +450,57 @@ mod tests {
         assert_eq!(recovered, direct);
     }
 
+    #[test]
+    fn ecc2k130_field_fourier_prime_nodes_feed_crt_lift() {
+        use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
+        use crate::cryptanalysis::ecc2k130_l12_pack::{PackedAxis, PackedTerm};
+        use crate::cryptanalysis::ecc2k130_l12_scalar_crt::box_power_sum_f2m_direct_signed;
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use num_rational::BigRational;
+        use num_traits::One;
+
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let mut f = RationalQuadratic::constant(1, BigRational::zero());
+        f.linear[0] = BigRational::one();
+        let zero_form = RationalQuadratic::zero(1);
+        let term = PackedTerm {
+            axes: vec![PackedAxis { low: 0, len: 2 }],
+            t_exp: f,
+            g_exp: zero_form.clone(),
+            u_exp: vec![],
+            theta_exp: vec![],
+            theta_pair_exp: vec![],
+            lambda_exp: zero_form,
+        };
+        let forms: Vec<RationalQuadratic> = super::packed_unit_forms(&term).into_iter().cloned().collect();
+        let bases = vec![
+            F2mElement::from_bit_positions(&[0, 7, 64, 130], 131),
+            F2mElement::from_bit_positions(&[1, 33, 99], 131),
+            F2mElement::from_bit_positions(&[5, 67, 128], 131),
+        ];
+        // Degree bound = 1*131 = 131, so ell-1=138 suffices.  The recovered
+        // coefficients are 0/1, hence one prime reconstructs them exactly.
+        let primes = vec![139u64];
+        let mut g = 2u64;
+        let generator;
+        loop {
+            let mut cur = 1u64;
+            let mut order = 0u64;
+            loop {
+                cur = ((cur as u128 * g as u128) % 139u128) as u64;
+                order += 1;
+                if cur == 1 { break; }
+            }
+            if order == 138 { generator = g; break; }
+            g += 1;
+        }
+        let direct = box_power_sum_f2m_direct_signed(ctx, &bases, &forms, &term.axes).unwrap();
+        let recovered = packed_box_power_sum_f2m_crt_fourier(
+            ctx, &term, &bases, &primes, &[generator], 100,
+            |phase| Ok(phase.naive_sum()),
+        ).unwrap();
+        assert_eq!(recovered, direct);
+    }
+
 }
