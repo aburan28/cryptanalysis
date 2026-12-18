@@ -406,7 +406,9 @@ fn toy_instance_with_stream(
             let order = exhaustive_order(&mut curve);
             let (n, h) = match mechanism {
                 Mechanism::A if is_prime_u64(order) && order > 3 => (order, 1),
-                Mechanism::B if order > 6 && order % 2 == 0 && is_prime_u64(order / 2) => {
+                Mechanism::B if order >= 22 && order % 2 == 0 && is_prime_u64(order / 2) => {
+                    // At least four non-exceptional x-classes are needed for
+                    // the N=4 v1.2 regression (n>=11).
                     (order / 2, 2)
                 }
                 _ => continue,
@@ -437,6 +439,23 @@ impl FactorBase {
         size: usize,
         stream: &mut FrozenStream,
     ) -> Result<(Self, Value), String> {
+        Self::deterministic_impl(instance, size, stream, false)
+    }
+
+    fn deterministic_closed(
+        instance: &mut PublicInstance,
+        size: usize,
+        stream: &mut FrozenStream,
+    ) -> Result<(Self, Value), String> {
+        Self::deterministic_impl(instance, size, stream, true)
+    }
+
+    fn deterministic_impl(
+        instance: &mut PublicInstance,
+        size: usize,
+        stream: &mut FrozenStream,
+        orbit_closed: bool,
+    ) -> Result<(Self, Value), String> {
         let p = instance.curve.field.p;
         let mut points = Vec::with_capacity(size);
         let mut seen = BTreeSet::new();
@@ -444,22 +463,57 @@ impl FactorBase {
         let attempts_cap = size.saturating_mul(1000).saturating_add(1000);
         for _ in 0..attempts_cap {
             let x = stream.below(p).ok_or("zero field modulus")?;
-            if x == 0 || !seen.insert(x) {
+            if x == 0 || seen.contains(&x) {
                 rejected += 1;
                 continue;
             }
-            let Some(point) = instance.curve.lift_x(x) else {
-                rejected += 1;
-                continue;
+            let candidate_xs = if orbit_closed {
+                instance
+                    .curve
+                    .x_orbit(&instance.endomorphism, x)
+                    .map_err(|error| error.to_string())?
+                    .members
+            } else {
+                vec![x]
             };
-            let c = point.coordinates().ok_or("infinity has no x")?;
-            if c.y == 0 {
+            if points.len() + candidate_xs.len() > size
+                || candidate_xs
+                    .iter()
+                    .any(|&member| member == 0 || seen.contains(&member))
+            {
                 rejected += 1;
                 continue;
             }
-            let neg_y = instance.curve.field.neg(c.y);
-            let canonical = AffinePoint::affine(c.x, c.y.min(neg_y));
-            points.push(canonical);
+            let mut accepted = Vec::with_capacity(candidate_xs.len());
+            let mut valid = true;
+            for member in candidate_xs {
+                let Some(point) = instance.curve.lift_x(member) else {
+                    valid = false;
+                    break;
+                };
+                // Accepted v1.2 prime-field bases are subgroup-native.  Besides
+                // defining e_i=log_P(P_i), this excludes 2/3-torsion sum outputs
+                // from the diagonal entry action (notably B's fixed x=0 entries).
+                if instance.curve.scalar_mul(point, instance.n) != AffinePoint::Infinity {
+                    valid = false;
+                    break;
+                }
+                let c = point.coordinates().ok_or("infinity has no x")?;
+                if c.y == 0 {
+                    valid = false;
+                    break;
+                }
+                let neg_y = instance.curve.field.neg(c.y);
+                accepted.push(AffinePoint::affine(c.x, c.y.min(neg_y)));
+            }
+            if !valid {
+                rejected += 1;
+                continue;
+            }
+            for canonical in accepted {
+                seen.insert(canonical.coordinates().expect("affine").x);
+                points.push(canonical);
+            }
             if points.len() == size {
                 points.sort_by_key(|point| point.coordinates().expect("affine").x);
                 return Ok((Self { points }, json!({"rejected_candidates": rejected})));
@@ -487,6 +541,9 @@ struct PairTable {
     unknowns: usize,
     expected_entries: usize,
     duplicates_removed: usize,
+    fixed_entry_count: usize,
+    antipodal_orbit_count: usize,
+    antipodal_one_unknown_rows: usize,
 }
 
 fn nf_entries(curve: &mut ShortWeierstrass, base: &FactorBase) -> Vec<PairEntry> {
@@ -587,7 +644,10 @@ fn expected_pair_count(mechanism: Mechanism, n: usize, folded: bool) -> usize {
             assert_eq!(n % 3, 0);
             n * n / 3
         }
-        Mechanism::B => (n * n + n) / 2,
+        Mechanism::B => {
+            assert_eq!(n % 2, 0);
+            n * n / 2
+        }
     }
 }
 
@@ -712,25 +772,21 @@ fn canonical_pair_label(
         }
         unsigned.sort_unstable();
         signed.sort_by_key(|term| term.0);
-        if mechanism == Mechanism::A && signed.first().is_some_and(|term| term.1 < 0) {
+        if signed.first().is_some_and(|term| term.1 < 0) {
             for term in &mut signed {
                 term.1 = -term.1;
             }
         }
-        // A's free order-three action uses overall sign normalization.  B
-        // retains both signed variants on free labels and collapses only its
-        // stabilised antipodal labels; table_hit handles target negation.
+        // Entries are x-values, so overall sign is normalized for A and B.
+        // Iota swaps the two antipodal signed sums instead of fixing either;
+        // their free orbit retains one canonical one-unknown row.
         unsigned_orbit.insert(unsigned);
         signed_orbit.insert(signed);
     }
     let unsigned = unsigned_orbit.first().cloned().expect("nonempty orbit");
-    let stabilised = unsigned_orbit.len() != q;
-    let signed = if stabilised {
-        Vec::new()
-    } else {
-        signed_orbit.first().cloned().expect("nonempty orbit")
-    };
-    (unsigned, signed, stabilised)
+    let antipodal_class_pair = mechanism == Mechanism::B && unsigned_orbit.len() != q;
+    let signed = signed_orbit.first().cloned().expect("nonempty orbit");
+    (unsigned, signed, antipodal_class_pair)
 }
 
 fn build_pair_table(
@@ -754,11 +810,26 @@ fn build_pair_table(
         folded,
     )?;
     let raw = nf_entries(&mut instance.curve, base);
+    let fixed_entry_count = raw
+        .iter()
+        .filter(|entry| {
+            entry
+                .output
+                .coordinates()
+                .is_some_and(|coordinates| coordinates.x == 0)
+        })
+        .count();
+    if folded && instance.mechanism == Mechanism::B && fixed_entry_count != 0 {
+        return Err("B diagonal action has a fixed x=0 entry".into());
+    }
     let mut unique = BTreeMap::new();
     let mut duplicates_removed = 0;
+    let mut antipodal_orbits = BTreeSet::new();
+    let mut antipodal_one_unknown_rows = 0_usize;
     for (raw_index, entry) in raw.into_iter().enumerate() {
+        let mut antipodal_class_pair = false;
         let key = if folded {
-            let (unsigned, signed, _) = canonical_pair_label(
+            let (unsigned, signed, antipodal) = canonical_pair_label(
                 &mut instance.curve,
                 instance.mechanism,
                 instance.endomorphism,
@@ -766,6 +837,7 @@ fn build_pair_table(
                 base,
                 &entry,
             );
+            antipodal_class_pair = antipodal;
             (unsigned, signed, 0_usize)
         } else {
             (Vec::new(), Vec::new(), raw_index)
@@ -793,9 +865,16 @@ fn build_pair_table(
             };
             row[column] = add_mod(row[column], signed, instance.n);
         }
+        let row_support = row.iter().filter(|&&coefficient| coefficient != 0).count();
         let entry = PairEntry { row, ..entry };
-        if unique.insert(key, entry).is_some() {
+        if unique.insert(key.clone(), entry).is_some() {
             duplicates_removed += 1;
+        } else if antipodal_class_pair {
+            if row_support != 1 {
+                return Err("antipodal B entry is not a one-unknown row".into());
+            }
+            antipodal_orbits.insert(key.0);
+            antipodal_one_unknown_rows += 1;
         }
     }
     let entries: Vec<_> = unique.into_values().collect();
@@ -804,6 +883,15 @@ fn build_pair_table(
             "pair count mismatch: got {}, expected {expected_entries}",
             entries.len()
         ));
+    }
+    if folded && instance.mechanism == Mechanism::B {
+        if antipodal_orbits.len() != n / 2 || antipodal_one_unknown_rows != n / 2 {
+            return Err(format!(
+                "B antipodal certificate mismatch: {} orbits and {} one-unknown rows",
+                antipodal_orbits.len(),
+                antipodal_one_unknown_rows
+            ));
+        }
     }
     let mut by_x = BTreeMap::<u64, Vec<usize>>::new();
     for (index, entry) in entries.iter().enumerate() {
@@ -817,6 +905,9 @@ fn build_pair_table(
         unknowns,
         expected_entries,
         duplicates_removed,
+        fixed_entry_count,
+        antipodal_orbit_count: antipodal_orbits.len(),
+        antipodal_one_unknown_rows,
     })
 }
 
@@ -1035,8 +1126,6 @@ fn table_hit(
                         .iter()
                         .map(|&value| mul_mod(value, scale, instance.n))
                         .collect();
-                    let cofactor = i64::try_from(instance.h)
-                        .map_err(|_| "cofactor does not fit a relation coefficient")?;
                     // B's x-orbit has size two, but iota has full-point order
                     // four: iota^-1 = -iota.  The folded scalar law already
                     // uses mu^-1 = -mu; geometric recovery needs the same sign.
@@ -1058,15 +1147,14 @@ fn table_hit(
                                 .ok_or("infinite pair term cannot verify")?,
                             coefficient: coefficient
                                 .checked_mul(relation_sign)
-                                .and_then(|value| value.checked_mul(cofactor))
                                 .ok_or("relation coefficient overflow")?,
                         });
                     }
                     let geometric = LinearRelation {
                         generator: instance.generator,
                         target: target.coordinates().unwrap_or(instance.generator),
-                        alpha: mul_mod(alpha, instance.h, instance.n),
-                        beta: mul_mod(beta, instance.h, instance.n),
+                        alpha,
+                        beta,
                         terms,
                     };
                     return Ok(Some(RelationHit {
@@ -1281,6 +1369,9 @@ fn run_arm(
         "entries": table.entries.len(),
         "expected_entries": table.expected_entries,
         "duplicates_removed": table.duplicates_removed,
+        "fixed_entry_count_f_B": table.fixed_entry_count,
+        "antipodal_orbits": table.antipodal_orbit_count,
+        "antipodal_one_unknown_rows": table.antipodal_one_unknown_rows,
         "memory_bytes": pair_table_memory_bytes(&table),
         "memory_accounting": "allocated table payload/index; peak RSS not measured",
         "exact_count_ok": table.entries.len() == table.expected_entries,
@@ -1324,12 +1415,6 @@ fn run_arm(
         }
         let mut row = hit.matrix_row;
         row.push(hit.geometric.alpha);
-        // The geometric relation has h*alpha on its LHS; normalize to logs of
-        // [h]P_i so all arms share the same modular equation.
-        let h_inverse = mod_pow(instance.h, instance.n - 2, instance.n);
-        for value in &mut row {
-            *value = mul_mod(*value, h_inverse, instance.n);
-        }
         let transport = match (arm, instance.mechanism) {
             (Arm::T, Mechanism::A) => Some(sub_mod(1, instance.eigenvalue.lambda, instance.n)),
             (Arm::T, Mechanism::B) => Some(add_mod(1, instance.eigenvalue.lambda, instance.n)),
@@ -1447,7 +1532,7 @@ fn verify_base_logs(
         let left = instance
             .curve
             .scalar_mul(AffinePoint::Affine(instance.generator), scalar);
-        let right = instance.curve.scalar_mul(point, instance.h);
+        let right = point;
         verified &= left == right;
     }
     let verification = counter_json(delta_since(instance, start));
@@ -1527,14 +1612,10 @@ fn descend_holdouts(
         if !relation_verified {
             return Err("descent relation failed independent point verification".into());
         }
-        let h_inverse = mod_pow(instance.h, instance.n - 2, instance.n);
-        let alpha = mul_mod(hit.geometric.alpha, h_inverse, instance.n);
         let rhs = hit.matrix_row.iter().zip(logs).fold(0, |sum, (&a, &b)| {
             add_mod(sum, mul_mod(a, b, instance.n), instance.n)
         });
-        // matrix_row was normalized by h during relation collection only;
-        // descend rows still need the same normalization here.
-        let scalar = sub_mod(mul_mod(rhs, h_inverse, instance.n), alpha, instance.n);
+        let scalar = sub_mod(rhs, hit.geometric.alpha, instance.n);
         let verified = instance.curve.scalar_mul(target, 1)
             == instance
                 .curve
@@ -1636,6 +1717,17 @@ fn verify_replay_jsonl(text: &str) -> Result<Value, String> {
                 {
                     return Err("pair-count replay mismatch".into());
                 }
+                if mechanism == Mechanism::B {
+                    if value["fixed_entry_count_f_B"].as_u64() != Some(0) {
+                        return Err("B replay has a fixed diagonal entry".into());
+                    }
+                    if folded
+                        && (value["antipodal_orbits"].as_u64() != Some((n / 2) as u64)
+                            || value["antipodal_one_unknown_rows"].as_u64() != Some((n / 2) as u64))
+                    {
+                        return Err("B replay lost antipodal one-unknown rows".into());
+                    }
+                }
                 pair_count += 1;
             }
             Some("rank_certificate") => {
@@ -1705,7 +1797,8 @@ fn run_toy_panel(mechanism: Mechanism, size: usize, max_steps: usize) -> Result<
 
     let mut base_stream = public_stream(format!("{}/shared/0/base/0", mechanism.name()));
     let base_start = snapshot(&instance);
-    let (base, base_receipt) = FactorBase::deterministic(&mut instance, size, &mut base_stream)?;
+    let (base, base_receipt) =
+        FactorBase::deterministic_closed(&mut instance, size, &mut base_stream)?;
     let base_counters = counter_json(delta_since(&instance, base_start));
     log.emit(json!({
         "record": "base_certificate",
@@ -1936,7 +2029,7 @@ mod tests {
 
     fn test_base(instance: &mut PublicInstance, size: usize) -> FactorBase {
         let mut stream = public_stream(format!("{}/test/0/base/0", instance.mechanism.name()));
-        FactorBase::deterministic(instance, size, &mut stream)
+        FactorBase::deterministic_closed(instance, size, &mut stream)
             .expect("test base")
             .0
     }
@@ -1975,18 +2068,19 @@ mod tests {
     }
 
     #[test]
-    fn exact_b_pair_counts_include_stabilised_pairs() {
+    fn exact_b_pair_counts_keep_antipodal_one_unknown_rows() {
         let mut instance = toy_instance(Mechanism::B).unwrap();
         let base = test_base(&mut instance, 4);
         let nf = build_pair_table(&mut instance, &base, Arm::Nf).unwrap();
         let oi = build_pair_table(&mut instance, &base, Arm::Oi).unwrap();
         assert_eq!(nf.entries.len(), 16);
-        assert_eq!(oi.entries.len(), (16 + 4) / 2);
+        assert_eq!(oi.entries.len(), 16 / 2);
+        assert_ne!(oi.entries.len(), (16 + 4) / 2, "obsolete v1 count");
+        assert_eq!(nf.entries.len(), 2 * oi.entries.len());
         assert_eq!(oi.unknowns, 2);
-        assert_eq!(
-            nf.entries.len() as f64 / oi.entries.len() as f64,
-            2.0 * 4.0 / 5.0
-        );
+        assert_eq!(oi.fixed_entry_count, 0);
+        assert_eq!(oi.antipodal_orbit_count, 2);
+        assert_eq!(oi.antipodal_one_unknown_rows, 2);
     }
 
     #[test]
