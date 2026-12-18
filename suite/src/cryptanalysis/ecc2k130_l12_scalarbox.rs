@@ -11,7 +11,10 @@ use crate::cryptanalysis::ecc2k130_l12_packphase::packed_term_to_phase;
 use crate::cryptanalysis::ecc2k130_l12_evaluator::{evaluate_damped_phase, EvaluationConfig};
 use crate::cryptanalysis::ecc2k130_l12_scalar::crt_centered;
 use crate::cryptanalysis::ecc2k130_l12_phase::QuadraticPhase;
-use crate::cryptanalysis::ecc2k130_l12_section7_bridge::{evaluate_phase_box_certified, evaluate_phase_box_fast, evaluate_phase_box_section7, Section7BoxConfig};
+use crate::cryptanalysis::ecc2k130_l12_section7_bridge::{evaluate_phase_box_certified, evaluate_phase_box_certified_with_bound, evaluate_phase_box_fast, evaluate_phase_box_section7, Section7BoxConfig};
+use crate::cryptanalysis::ecc2k130_l12_digitprefix::digit_box_prefix_sum;
+use crate::cryptanalysis::ecc2k130_l12_prefix::{PrefixOracle, PrefixShift};
+use crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox;
 use crate::binary_ecc::f2m::F2mElement;
 use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
 use crate::cryptanalysis::ecc2k130_l12_scalar_crt::{box_power_sum_f2m_crt_signed_with_node, box_power_sum_mod_ell_from_exponents, packed_unit_forms};
@@ -414,6 +417,58 @@ pub fn packed_box_power_sum_f2m_crt_section7_certified_with_limit(
     )
 }
 
+/// Certified Gauss-Legendre Section 7 wiring with certified Fourier
+/// scalar-box rounding: every prime node is reconstructed with an explicit
+/// error bound and rejected if the modular rounding is ambiguous.
+pub fn packed_box_power_sum_f2m_crt_section7_checked_with_limit(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    primes: &[u64],
+    generators: &[u64],
+    max_volume: u128,
+    cfg: &Section7BoxConfig,
+    upper_sq_limit_override: Option<u128>,
+    tolerance: f64,
+) -> Result<F2mElement, String> {
+    let forms_owned: Vec<_> = packed_unit_forms(term).into_iter().cloned().collect();
+    if primes.len() != generators.len() {
+        return Err("prime/generator count mismatch".into());
+    }
+    box_power_sum_f2m_crt_signed_with_node(
+        ctx,
+        bases_in_field,
+        &forms_owned,
+        &term.axes,
+        primes,
+        |digits, shifted_rows, ell, _x, shift| {
+            if digits.iter().any(|&d| d % ell == 0) {
+                return box_power_sum_mod_ell_from_exponents(digits, shifted_rows, ell);
+            }
+            let idx = primes.iter().position(|&p| p == ell)
+                .ok_or_else(|| "prime not in generator table".to_string())?;
+            let generator = generators[idx];
+            let (orig, _bound) = scalar_box_sum_mod_ell_certified(
+                term, ell, generator, digits, max_volume,
+                |phase| {
+                    let (v, b) = evaluate_phase_box_certified_with_bound(
+                        phase, cfg, upper_sq_limit_override, tolerance,
+                    )?;
+                    Ok((v.re, v.im, b))
+                },
+            )?;
+            let mut val = orig;
+            if shift > 0 {
+                for &d in digits {
+                    val = ((val as u128 * mod_pow(d % ell, shift as i64, ell) as u128)
+                        % ell as u128) as u64;
+                }
+            }
+            Ok(val)
+        },
+    )
+}
+
 /// Production fast Section 7 -> Fourier scalar-box -> auxiliary-prime CRT.
 pub fn packed_box_power_sum_f2m_crt_section7_fast(
     ctx: F2Ctx<'_>,
@@ -446,6 +501,49 @@ pub fn packed_box_power_sum_f2m_crt_section7(
             Ok((v.re, v.im))
         },
     )
+}
+
+/// Live Section 4.6 oracle over a digit-box partition where each box is
+/// mapped to a packed term, reconstructed through certified Section 7 phase
+/// sums, certified Fourier scalar-box rounding, and auxiliary-prime CRT.
+pub struct PackedDigitBoxPrefixOracle<'a, F> {
+    pub ctx: F2Ctx<'a>,
+    pub radix: u64,
+    pub digits: usize,
+    pub primes: Vec<u64>,
+    pub generators: Vec<u64>,
+    pub max_volume: u128,
+    pub cfg: Section7BoxConfig,
+    pub upper_sq_limit_override: Option<u128>,
+    pub tolerance: f64,
+    pub term_for_box: F,
+}
+
+impl<'a, F> PrefixOracle for PackedDigitBoxPrefixOracle<'a, F>
+where
+    F: for<'b> FnMut(PrefixShift, &'b DigitBox) -> Result<(PackedTerm, Vec<F2mElement>), String>,
+{
+    type Weight = F2mElement;
+
+    fn prefix(&mut self, shift: PrefixShift, n: &num_bigint::BigUint) -> F2mElement {
+        let ctx = self.ctx;
+        let radix = self.radix;
+        let digits = self.digits;
+        let primes = &self.primes;
+        let generators = &self.generators;
+        let max_volume = self.max_volume;
+        let cfg = &self.cfg;
+        let limit = self.upper_sq_limit_override;
+        let tolerance = self.tolerance;
+        let term_for_box = &mut self.term_for_box;
+        digit_box_prefix_sum(ctx, n, radix, digits, |bx| {
+            let (term, bases) = term_for_box(shift, bx)?;
+            packed_box_power_sum_f2m_crt_section7_checked_with_limit(
+                ctx, &term, &bases, primes, generators,
+                max_volume, cfg, limit, tolerance,
+            )
+        }).expect("packed digit-box prefix evaluator failed")
+    }
 }
 
 #[cfg(test)]
@@ -743,6 +841,81 @@ mod tests {
             },
         );
         assert!(ambiguous.is_err());
+    }
+
+    #[test]
+    fn packed_digit_box_prefix_oracle_wires_certified_section7_box_terms() {
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
+        use crate::cryptanalysis::ecc2k130_l12_pack::PackedAxis;
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use num_bigint::{BigInt, BigUint};
+        use num_rational::BigRational;
+
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(BigRational::new(
+                BigInt::from(314159u64), BigInt::from(100000u64),
+            )),
+            retention_bound_override: Some(BigRational::from_integer(BigInt::from(1u8))),
+        };
+        let primes = vec![11u64];
+        let generators = vec![2u64];
+        let bases = vec![
+            F2mElement::from_bit_positions(&[1, 2], 8),
+            F2mElement::from_bit_positions(&[0, 3], 8),
+            F2mElement::from_bit_positions(&[2, 5], 8),
+        ];
+        let bases_for_cb = bases.clone();
+        let mut oracle = PackedDigitBoxPrefixOracle {
+            ctx,
+            radix: 3,
+            digits: 1,
+            primes: primes.clone(),
+            generators: generators.clone(),
+            max_volume: 100,
+            cfg: cfg.clone(),
+            upper_sq_limit_override: Some(2),
+            tolerance: 1e-4,
+            term_for_box: move |_shift, bx: &DigitBox| {
+                let mut f = RationalQuadratic::constant(bx.axes.len(), BigRational::zero());
+                f.linear[0] = BigRational::from_integer(BigInt::from(1u8));
+                let zero = RationalQuadratic::zero(bx.axes.len());
+                let term = PackedTerm {
+                    axes: bx.axes.iter().map(|&len| PackedAxis { low: 0, len }).collect(),
+                    t_exp: f,
+                    g_exp: zero.clone(),
+                    u_exp: vec![],
+                    theta_exp: vec![],
+                    theta_pair_exp: vec![],
+                    lambda_exp: zero,
+                };
+                Ok((term, bases_for_cb.clone()))
+            },
+        };
+        let got = oracle.prefix(PrefixShift::Zero, &BigUint::from(1u8));
+        // Independent recomputation for the single digit box of N=1.
+        let boxes = partition_digit_boxes(&BigUint::from(1u8), 3, 1).unwrap();
+        assert_eq!(boxes.len(), 1);
+        let mut f = RationalQuadratic::constant(boxes[0].axes.len(), BigRational::zero());
+        f.linear[0] = BigRational::from_integer(BigInt::from(1u8));
+        let zero = RationalQuadratic::zero(boxes[0].axes.len());
+        let term = PackedTerm {
+            axes: boxes[0].axes.iter().map(|&len| PackedAxis { low: 0, len }).collect(),
+            t_exp: f,
+            g_exp: zero.clone(),
+            u_exp: vec![],
+            theta_exp: vec![],
+            theta_pair_exp: vec![],
+            lambda_exp: zero,
+        };
+        let expected = super::packed_box_power_sum_f2m_crt_section7_checked_with_limit(
+            ctx, &term, &bases, &primes, &generators, 100, &cfg, Some(2), 1e-4,
+        ).unwrap();
+        assert_eq!(got, expected);
     }
 
 }

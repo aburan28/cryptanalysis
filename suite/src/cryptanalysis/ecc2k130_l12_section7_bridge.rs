@@ -1824,6 +1824,19 @@ pub fn evaluate_phase_box_fast(
     Ok(out.value)
 }
 
+/// Evaluate a phase box through the certified tensor Gauss-Legendre runner,
+/// returning both the value and the certified quadrature error bound.
+pub fn evaluate_phase_box_certified_with_bound(
+    phase: &QuadraticPhase,
+    cfg: &Section7BoxConfig,
+    upper_sq_limit_override: Option<u128>,
+    tolerance: f64,
+) -> Result<(C64, f64), String> {
+    let runner = Section7ProductionRunner::new_with_config(phase.clone(), cfg.clone())?;
+    let out = runner.run_certified_parallel_with_limit(tolerance, upper_sq_limit_override)?;
+    Ok((out.value, out.max_quadrature_err))
+}
+
 /// Evaluate a phase box through the certified tensor Gauss-Legendre runner.
 pub fn evaluate_phase_box_certified(
     phase: &QuadraticPhase,
@@ -1831,9 +1844,9 @@ pub fn evaluate_phase_box_certified(
     upper_sq_limit_override: Option<u128>,
     tolerance: f64,
 ) -> Result<C64, String> {
-    let runner = Section7ProductionRunner::new_with_config(phase.clone(), cfg.clone())?;
-    let out = runner.run_certified_parallel_with_limit(tolerance, upper_sq_limit_override)?;
-    Ok(out.value)
+    Ok(evaluate_phase_box_certified_with_bound(
+        phase, cfg, upper_sq_limit_override, tolerance,
+    )?.0)
 }
 
 /// Evaluate one Section 7 plan-rectangle cell value by summing its retained
