@@ -22,7 +22,11 @@
 
 The frozen driver compiles and passes 9/9 driver tests, including exhaustive micro-instance projective S3/S4/S5 semantic equivalence and C1.0 singularity checks. A1, B2–B5, C0, C2–C4, the optimized m=4 pipeline, and Lean integration remain explicitly `BLOCKED`; m=4 naive S5 rows are diagnostic only.
 
-Durable manual checkpoints are refreshed in GCS and `/Volumes/data`. The driver-inclusive checkpoint is `20261218T180820Z-checkpoint.tar.gz`, SHA-256 `0be9b3496eafbb24ae8020262819cda4cc0bb9d68d35bd41830230099b9440bf`. The frozen m=3 run was started after that checkpoint. Unimplemented stages are not scientific outcomes, and all predictions remain `[pcc:unverified]` until raw results are collected and independently reviewed.
+Durable manual checkpoints are refreshed in GCS and `/Volumes/data`. The driver-inclusive checkpoint is `20261218T180820Z-checkpoint.tar.gz`, SHA-256 `0be9b3496eafbb24ae8020262819cda4cc0bb9d68d35bd41830230099b9440bf`. The first frozen m=3 attempt halted in A2 at `[0,8,31,114]`. The projective zero was valid, but the semantic oracle omitted the target from its total and searched only `-R`. The corrected oracle includes the target and both target signs modulo global negation; an exact regression now passes and the driver has 10/10 tests. This was an implementation failure, not a mathematical counterexample or experiment outcome. A fresh full run was started after the correction. Unimplemented stages are not scientific outcomes, and all predictions remain `[pcc:unverified]` until raw results are collected and independently reviewed.
+
+## Frozen m=3 outcome
+
+The corrected run completed all implemented stages. A0, A2, B1, C1.0, C1, and A3 passed on all four instances; the overall run remains `BLOCKED` for missing stages. `RESULTS_M3.md` records: H_A3 killed by exact E-only set equality, H_A3′ killed by equal joint yield at 2.1812×–3.8235× summed-baseline cost, 256/256 planted recoveries, and 13,232/13,232 C-2′/gradient agreements. No B4/B5, end-to-end, or H_C conclusion is drawn. Mythos outcome request `jets-torsion-outcome-review-mythos51-20261218` is pending. The raw 27 MiB run is archived by `run-m3.artifacts.json` in GCS and `/Volumes/data`.
 
 ## Promotion requirements
 

@@ -1217,7 +1217,7 @@ fn lift_fiber(fiber: &Fiber) -> Fp2Point {
 
 #[derive(Clone, Debug)]
 struct SignWitness {
-    /// Factor signs followed by the fixed target sign `-1` when present.
+    /// Factor signs followed by the target sign when present.
     signs: Vec<i8>,
     points: Vec<Fp2Point>,
     rational_sum: Fp2Point,
@@ -1243,7 +1243,10 @@ fn semantic_oracle(
             ));
         }
     }
-    let sign_count = 1usize << xs.len().saturating_sub(1);
+    // The first factor sign is fixed to quotient global negation. A target
+    // needs its own sign: Semaev zeros include both +R and -R decompositions.
+    let sign_count = 1usize << (xs.len() + usize::from(target.is_some())).saturating_sub(1);
+    let target_sign_bit = 1usize << xs.len().saturating_sub(1);
     let mut witnesses = Vec::new();
     for mask in 0..sign_count {
         let mut signs = vec![1i8; xs.len()];
@@ -1252,14 +1255,19 @@ fn semantic_oracle(
                 *sign = -1;
             }
         }
+        let target_sign = if target.is_some() && mask & target_sign_bit != 0 { 1 } else { -1 };
         let mut points = Vec::with_capacity(xs.len() + usize::from(target.is_some()));
-        let mut total = Fp2Point::Infinity;
         let mut rational_sum = target
-            .map(|target| fp2_neg(fp, Fp2Point::real(Point::Affine(target))))
+            .map(|target| {
+                let point = Fp2Point::real(Point::Affine(target));
+                if target_sign == 1 { point } else { fp2_neg(fp, point) }
+            })
             .unwrap_or(Fp2Point::Infinity);
+        let mut total = rational_sum;
         let mut twist_sum = Fp2Point::Infinity;
         if let Some(target) = target {
-            points.push(fp2_neg(fp, Fp2Point::real(Point::Affine(target))));
+            let point = Fp2Point::real(Point::Affine(target));
+            points.push(if target_sign == 1 { point } else { fp2_neg(fp, point) });
         }
         for (&point, &sign) in base.iter().zip(&signs) {
             let point = if sign == 1 { point } else { fp2_neg(fp, point) };
@@ -1273,7 +1281,7 @@ fn semantic_oracle(
         }
         if total == Fp2Point::Infinity {
             if target.is_some() {
-                signs.push(-1); // The target is always subtracted.
+                signs.push(target_sign);
             }
             // Different sign masks can be the same K-point when they differ
             // only on 2-torsion coordinates.  C-2' counts geometric points,
@@ -1443,7 +1451,7 @@ fn enumerate_table(
             )?;
             if witnesses.is_empty() {
                 return Err(tcheck(format!(
-                    "projective S{polynomial_weight} raw zero has no semantic witness at {xs:?}"
+                    "projective S{polynomial_weight} raw zero has no semantic witness at {polynomial_xs:?}"
                 )));
             }
             let qr = xs.iter().filter(|&&x| fibers[x as usize].chi == 1).count();
@@ -2548,6 +2556,20 @@ mod tests {
             // Exact for S3 along a coordinate line, but not used for S4/S5.
             assert_eq!(gradient[coordinate], central);
         }
+    }
+
+    #[test]
+    fn target_oracle_includes_target_and_both_target_signs() {
+        let curve = ShortWeierstrass::new(263, 44, 225).unwrap();
+        let fibers = build_fibers(&curve).unwrap();
+        let target = AffinePoint { x: 114, y: 154 };
+        let witnesses = semantic_oracle(&curve, &fibers, &[0, 8, 31], Some(target)).unwrap();
+        assert!(!witnesses.is_empty());
+        assert!(witnesses.iter().any(|witness| {
+            witness.signs == vec![1, 1, 1, 1]
+                && witness.rational_sum == Fp2Point::Infinity
+                && witness.twist_sum == Fp2Point::Infinity
+        }));
     }
 
     #[test]
