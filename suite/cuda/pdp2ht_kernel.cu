@@ -1,0 +1,898 @@
+/*
+ * pdp2ht_kernel.cu - Blackwell (sm_120) CUDA implementation of PDP2ht
+ * (Linearized Half-Trace Binary 2-Decomposition) for Koblitz binary curves
+ * E: y^2 + x y = x^3 + a2 x^2 + b over GF(2^n), odd n <= 63.
+ *
+ * Implements two GPU execution modes:
+ *   1. Batch-of-targets mode (`pdp2ht_batch_kernel`):
+ *      1 warp (32 threads) per target S. Performs the F_2 projection and
+ *      reduced-echelon solve for both eps in {0, 1} in shared memory, then
+ *      sweeps each residual subspace (2^d states) in Gray-code order across
+ *      the 32 lanes with 8-element register-blocked + 32-lane warp-batched
+ *      Montgomery inversion (effective batch size B = 256 per gf_inv).
+ *
+ *   2. Single-target large-residual mode (`pdp2ht_single_enum_kernel`):
+ *      Partitions a single large 2^d residual subspace (e.g. d = 12..24)
+ *      across the entire GPU grid (2^P threads, each sweeping a 2^(d-P)
+ *      Gray-code sub-cube with the same B = 8 register-blocked + 32-lane
+ *      warp-batched Montgomery inversion).
+ *
+ * Uses native PTX 9.3+ `clmad.lo.u64` / `clmad.hi.u64` on sm_80+ / CUDA 13.3+
+ * (including Blackwell sm_120), with a software fallback for older targets.
+ * Shared-memory byte LUTs hold HT(z) and V-syndrome(X) for zero-L2 lookups.
+ */
+
+#include <stdint.h>
+#include <cuda_runtime.h>
+
+#ifndef PDP2HT_MAX_D
+#    define PDP2HT_MAX_D 40
+#endif
+
+#ifndef PDP2HT_WARPS_PER_BLOCK
+#    define PDP2HT_WARPS_PER_BLOCK 4
+#endif
+
+struct Pdp2htHit {
+    uint32_t target_idx;
+    uint32_t eps;
+    uint64_t u;
+    uint64_t x1;
+    uint64_t x2;
+};
+
+namespace pdp2ht
+{
+
+/* --------------------------------------------------------------------------
+ * Carry-less 64-bit multiplication (native clmad on sm_80+ / CUDA 13.3+)
+ * -------------------------------------------------------------------------- */
+__device__ __forceinline__ uint64_t clmul64_lo(uint64_t a, uint64_t b)
+{
+#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 800 &&                                              \
+    (__CUDACC_VER_MAJOR__ > 13 || (__CUDACC_VER_MAJOR__ == 13 && __CUDACC_VER_MINOR__ >= 3))
+    uint64_t lo;
+    asm("clmad.lo.u64 %0, %1, %2, 0;" : "=l"(lo) : "l"(a), "l"(b));
+    return lo;
+#else
+    uint64_t r = 0;
+    while (b) {
+        if (b & 1ULL) r ^= a;
+        a <<= 1;
+        b >>= 1;
+    }
+    return r;
+#endif
+}
+
+__device__ __forceinline__ void clmul64_full(uint64_t a, uint64_t b, uint64_t &lo, uint64_t &hi)
+{
+#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 800 &&                                              \
+    (__CUDACC_VER_MAJOR__ > 13 || (__CUDACC_VER_MAJOR__ == 13 && __CUDACC_VER_MINOR__ >= 3))
+    asm("clmad.lo.u64 %0, %1, %2, 0;" : "=l"(lo) : "l"(a), "l"(b));
+    asm("clmad.hi.u64 %0, %1, %2, 0;" : "=l"(hi) : "l"(a), "l"(b));
+#else
+    lo = 0;
+    hi = 0;
+    for (int i = 0; i < 64; i++) {
+        if ((b >> i) & 1ULL) {
+            lo ^= (a << i);
+            if (i) hi ^= (a >> (64 - i));
+        }
+    }
+#endif
+}
+
+/* --------------------------------------------------------------------------
+ * Exact GF(2^n) arithmetic for n <= 63 (mod = irreducible poly without x^n)
+ * -------------------------------------------------------------------------- */
+template <bool SMALL_N>
+__device__ __forceinline__ uint64_t gf_mul(uint64_t a, uint64_t b, int n, uint64_t mod,
+                                           uint64_t mask)
+{
+    if constexpr (SMALL_N) {
+        /* n <= 32: product fits in 64 bits, single clmad.lo.u64 per step */
+        uint64_t x = clmul64_lo(a, b);
+        uint64_t t = x >> n;
+        while (t) {
+            x = (x & mask) ^ clmul64_lo(t, mod);
+            t = x >> n;
+        }
+        return x;
+    } else {
+        /* 33 <= n <= 63: full 128-bit product and exact folding */
+        uint64_t lo, hi;
+        clmul64_full(a, b, lo, hi);
+        uint64_t t = (hi << (64 - n)) | (lo >> n);
+        lo &= mask;
+        /* Fast path when deg(t) + deg(mod) < 64 (true for all low-degree trinomials/pentanomials)
+         */
+        if (mod && (n - 2 + (63 - __clzll((long long)mod)) < 64)) {
+            while (t) {
+                uint64_t rlo = clmul64_lo(t, mod);
+                lo ^= (rlo & mask);
+                t = rlo >> n;
+            }
+        } else {
+            while (t) {
+                uint64_t rlo, rhi;
+                clmul64_full(t, mod, rlo, rhi);
+                lo ^= (rlo & mask);
+                t = (rhi << (64 - n)) | (rlo >> n);
+            }
+        }
+        return lo;
+    }
+}
+
+template <bool SMALL_N>
+__device__ __forceinline__ uint64_t gf_sqr(uint64_t a, int n, uint64_t mod, uint64_t mask)
+{
+    return gf_mul<SMALL_N>(a, a, n, mod, mask);
+}
+
+/* Itoh-Tsujii inversion: a^(2^n - 2) in (n-1) squarings + <= 2*log2(n-1) muls */
+template <bool SMALL_N>
+__device__ __forceinline__ uint64_t gf_inv(uint64_t a, int n, uint64_t mod, uint64_t mask)
+{
+    if (!a) return 0ULL;
+    int e = n - 1;
+    int top = 31 - __clz(e);
+    uint64_t r = a;
+    int k = 1;
+    for (int bit = top - 1; bit >= 0; bit--) {
+        uint64_t t = r;
+        for (int i = 0; i < k; i++) { t = gf_sqr<SMALL_N>(t, n, mod, mask); }
+        r = gf_mul<SMALL_N>(t, r, n, mod, mask);
+        k <<= 1;
+        if ((e >> bit) & 1) {
+            r = gf_mul<SMALL_N>(gf_sqr<SMALL_N>(r, n, mod, mask), a, n, mod, mask);
+            k += 1;
+        }
+    }
+    return gf_sqr<SMALL_N>(r, n, mod, mask);
+}
+
+/* sqrt(p) = p^(2^(n-1)) in GF(2^n), used only for the rare u == 0 doubling case */
+template <bool SMALL_N>
+__device__ __forceinline__ uint64_t gf_sqrt(uint64_t p, int n, uint64_t mod, uint64_t mask)
+{
+    uint64_t x = p;
+    for (int q = 1; q < n; q++) { x = gf_sqr<SMALL_N>(x, n, mod, mask); }
+    return x;
+}
+
+/* Divergence-free byte-table linear map (HT or V-syndrome) from shared memory */
+__device__ __forceinline__ uint64_t apply_tab(const uint64_t *__restrict__ tab, uint64_t z, int nb)
+{
+    uint64_t r = 0ULL;
+#pragma unroll 8
+    for (int j = 0; j < 8; j++) {
+        if (j < nb) { r ^= tab[j * 256 + ((z >> (8 * j)) & 255ULL)]; }
+    }
+    return r;
+}
+
+/* --------------------------------------------------------------------------
+ * 32-lane warp-batched Montgomery inversion (zero shared/local memory)
+ * Every lane supplies a non-zero `val` (callers replace 0 with 1).
+ * -------------------------------------------------------------------------- */
+template <bool SMALL_N>
+__device__ __forceinline__ uint64_t warp_batch_inv(uint64_t val, int lane, int n, uint64_t mod,
+                                                   uint64_t mask)
+{
+    uint64_t pre = val;
+#pragma unroll
+    for (int offset = 1; offset < 32; offset <<= 1) {
+        uint64_t up = __shfl_up_sync(0xffffffffu, pre, offset);
+        if (lane >= offset) { pre = gf_mul<SMALL_N>(pre, up, n, mod, mask); }
+    }
+    uint64_t pre_excl = __shfl_up_sync(0xffffffffu, pre, 1);
+    if (lane == 0) pre_excl = 1ULL;
+
+    uint64_t suf = val;
+#pragma unroll
+    for (int offset = 1; offset < 32; offset <<= 1) {
+        uint64_t dn = __shfl_down_sync(0xffffffffu, suf, offset);
+        if (lane + offset < 32) { suf = gf_mul<SMALL_N>(suf, dn, n, mod, mask); }
+    }
+    uint64_t suf_excl = __shfl_down_sync(0xffffffffu, suf, 1);
+    if (lane == 31) suf_excl = 1ULL;
+
+    uint64_t inv_all = 0ULL;
+    if (lane == 31) { inv_all = gf_inv<SMALL_N>(pre, n, mod, mask); }
+    inv_all = __shfl_sync(0xffffffffu, inv_all, 31);
+
+    uint64_t prod_other = gf_mul<SMALL_N>(pre_excl, suf_excl, n, mod, mask);
+    return gf_mul<SMALL_N>(inv_all, prod_other, n, mod, mask);
+}
+
+/* Record a hit if output buffer is provided */
+__device__ __forceinline__ void record_hit(uint32_t target_idx, uint32_t eps, uint64_t u,
+                                           uint64_t x1, uint64_t x2, uint32_t *d_nhits,
+                                           Pdp2htHit *d_hits, uint32_t max_hits)
+{
+    if (d_nhits) {
+        uint32_t slot = atomicAdd(d_nhits, 1u);
+        if (d_hits && slot < max_hits) {
+            d_hits[slot].target_idx = target_idx;
+            d_hits[slot].eps = eps;
+            d_hits[slot].u = u;
+            d_hits[slot].x1 = x1;
+            d_hits[slot].x2 = x2;
+        }
+    }
+}
+
+/* Check one non-zero candidate (u, p, inv_u2); returns 1 on hit, 0 otherwise */
+template <bool SMALL_N>
+__device__ __forceinline__ uint32_t test_nonzero_candidate(
+    uint64_t u, uint64_t p, uint64_t inv_u2, int n, uint64_t mod, uint64_t mask, int nb,
+    const uint64_t *__restrict__ s_ht, const uint64_t *__restrict__ s_syn, uint64_t trmask,
+    uint32_t target_idx, uint32_t eps, uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits)
+{
+    uint64_t z = gf_mul<SMALL_N>(p, inv_u2, n, mod, mask);
+    if (__popcll(z & trmask) & 1) return 0u;
+    uint64_t X = gf_mul<SMALL_N>(u, apply_tab(s_ht, z, nb), n, mod, mask);
+    if (apply_tab(s_syn, X, nb)) return 0u;
+    uint64_t Y = X ^ u;
+    uint64_t x1 = (X <= Y) ? X : Y;
+    uint64_t x2 = (X <= Y) ? Y : X;
+    record_hit(target_idx, eps, u, x1, x2, d_nhits, d_hits, max_hits);
+    return 1u;
+}
+
+/* Check doubling case u == 0; returns 1 on hit, 0 otherwise */
+template <bool SMALL_N>
+__device__ __forceinline__ uint32_t test_zero_candidate(
+    uint64_t p, int n, uint64_t mod, uint64_t mask, int nb, const uint64_t *__restrict__ s_syn,
+    uint32_t target_idx, uint32_t eps, uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits)
+{
+    uint64_t X = gf_sqrt<SMALL_N>(p, n, mod, mask);
+    if (X && !apply_tab(s_syn, X, nb)) {
+        record_hit(target_idx, eps, 0ULL, X, X, d_nhits, d_hits, max_hits);
+        return 1u;
+    }
+    return 0u;
+}
+
+/* --------------------------------------------------------------------------
+ * Core per-lane Gray-code sweep of 2^sub_d states with warp-batched inversion.
+ * Every lane in the warp MUST enter this function with the same `sub_d`.
+ * If `sub_d >= 3`: 8-element register-blocked Gray-code sweep + warp_batch_inv
+ * (effective B = 256 per gf_inv, zero local memory).
+ * Returns the number of hits found by THIS lane.
+ * -------------------------------------------------------------------------- */
+template <bool SMALL_N>
+__device__ __forceinline__ uint32_t sweep_subcube_warp(
+    int sub_d, bool active, uint64_t u, uint64_t p, uint64_t s, const uint64_t *__restrict__ s_f,
+    const uint64_t *__restrict__ s_pk, const uint64_t *__restrict__ s_sk,
+    const uint64_t *__restrict__ s_ht, const uint64_t *__restrict__ s_syn, int n, uint64_t mod,
+    uint64_t mask, int nb, uint64_t trmask, int lane, uint32_t target_idx, uint32_t eps,
+    uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits)
+{
+    uint32_t local_hits = 0u;
+
+    if (sub_d < 3) {
+        int steps = 1 << sub_d;
+        for (int i = 0; i < steps; i++) {
+            if (active && i > 0) {
+                int k = __ffs(i) - 1;
+                u ^= s_f[k];
+                p ^= s_pk[k];
+                s ^= s_sk[k];
+            }
+            bool do_inv = active && (u != 0ULL);
+            if (active && u == 0ULL) {
+                local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx,
+                                                           eps, d_nhits, d_hits, max_hits);
+            }
+            uint64_t inv_s = warp_batch_inv<SMALL_N>(do_inv ? s : 1ULL, lane, n, mod, mask);
+            if (do_inv) {
+                local_hits += test_nonzero_candidate<SMALL_N>(u, p, inv_s, n, mod, mask, nb, s_ht,
+                                                              s_syn, trmask, target_idx, eps,
+                                                              d_nhits, d_hits, max_hits);
+            }
+        }
+        return local_hits;
+    }
+
+    /* sub_d >= 3: cache lowest 3 basis vectors in registers */
+    const uint64_t f0 = s_f[0], f1 = s_f[1], f2 = s_f[2];
+    const uint64_t pk0 = s_pk[0], pk1 = s_pk[1], pk2 = s_pk[2];
+    const uint64_t sk0 = s_sk[0], sk1 = s_sk[1], sk2 = s_sk[2];
+
+    const uint64_t n_per_lane = 1ULL << sub_d;
+
+    for (uint64_t base = 0; base < n_per_lane; base += 8ULL) {
+        /* Forward pass: j = 0..7 in Gray-code order (flips: -, 0, 1, 0, 2, 0, 1, 0) */
+        uint64_t pre0, pre1, pre2, pre3, pre4, pre5, pre6, pre7;
+
+        /* j = 0 */
+        if (active && u == 0ULL) {
+            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+                                                       d_nhits, d_hits, max_hits);
+        }
+        pre0 = (active && u) ? s : 1ULL;
+
+        /* j = 1: flip 0 */
+        u ^= f0;
+        p ^= pk0;
+        s ^= sk0;
+        if (active && u == 0ULL) {
+            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+                                                       d_nhits, d_hits, max_hits);
+        }
+        pre1 = (active && u) ? gf_mul<SMALL_N>(pre0, s, n, mod, mask) : pre0;
+
+        /* j = 2: flip 1 */
+        u ^= f1;
+        p ^= pk1;
+        s ^= sk1;
+        if (active && u == 0ULL) {
+            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+                                                       d_nhits, d_hits, max_hits);
+        }
+        pre2 = (active && u) ? gf_mul<SMALL_N>(pre1, s, n, mod, mask) : pre1;
+
+        /* j = 3: flip 0 */
+        u ^= f0;
+        p ^= pk0;
+        s ^= sk0;
+        if (active && u == 0ULL) {
+            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+                                                       d_nhits, d_hits, max_hits);
+        }
+        pre3 = (active && u) ? gf_mul<SMALL_N>(pre2, s, n, mod, mask) : pre2;
+
+        /* j = 4: flip 2 */
+        u ^= f2;
+        p ^= pk2;
+        s ^= sk2;
+        if (active && u == 0ULL) {
+            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+                                                       d_nhits, d_hits, max_hits);
+        }
+        pre4 = (active && u) ? gf_mul<SMALL_N>(pre3, s, n, mod, mask) : pre3;
+
+        /* j = 5: flip 0 */
+        u ^= f0;
+        p ^= pk0;
+        s ^= sk0;
+        if (active && u == 0ULL) {
+            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+                                                       d_nhits, d_hits, max_hits);
+        }
+        pre5 = (active && u) ? gf_mul<SMALL_N>(pre4, s, n, mod, mask) : pre4;
+
+        /* j = 6: flip 1 */
+        u ^= f1;
+        p ^= pk1;
+        s ^= sk1;
+        if (active && u == 0ULL) {
+            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+                                                       d_nhits, d_hits, max_hits);
+        }
+        pre6 = (active && u) ? gf_mul<SMALL_N>(pre5, s, n, mod, mask) : pre5;
+
+        /* j = 7: flip 0 */
+        u ^= f0;
+        p ^= pk0;
+        s ^= sk0;
+        if (active && u == 0ULL) {
+            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+                                                       d_nhits, d_hits, max_hits);
+        }
+        pre7 = (active && u) ? gf_mul<SMALL_N>(pre6, s, n, mod, mask) : pre6;
+
+        /* Warp-batched inversion of pre7 across all 32 lanes (B_eff = 256) */
+        uint64_t inv = warp_batch_inv<SMALL_N>(pre7, lane, n, mod, mask);
+
+        /* Backward pass: j = 7..0, unwinding inv and stepping Gray code backward */
+        /* j = 7 */
+        if (active && u) {
+            uint64_t invj = gf_mul<SMALL_N>(inv, pre6, n, mod, mask);
+            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            local_hits +=
+                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                                                target_idx, eps, d_nhits, d_hits, max_hits);
+        }
+
+        /* j = 6: undo flip 0 */
+        u ^= f0;
+        p ^= pk0;
+        s ^= sk0;
+        if (active && u) {
+            uint64_t invj = gf_mul<SMALL_N>(inv, pre5, n, mod, mask);
+            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            local_hits +=
+                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                                                target_idx, eps, d_nhits, d_hits, max_hits);
+        }
+
+        /* j = 5: undo flip 1 */
+        u ^= f1;
+        p ^= pk1;
+        s ^= sk1;
+        if (active && u) {
+            uint64_t invj = gf_mul<SMALL_N>(inv, pre4, n, mod, mask);
+            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            local_hits +=
+                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                                                target_idx, eps, d_nhits, d_hits, max_hits);
+        }
+
+        /* j = 4: undo flip 0 */
+        u ^= f0;
+        p ^= pk0;
+        s ^= sk0;
+        if (active && u) {
+            uint64_t invj = gf_mul<SMALL_N>(inv, pre3, n, mod, mask);
+            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            local_hits +=
+                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                                                target_idx, eps, d_nhits, d_hits, max_hits);
+        }
+
+        /* j = 3: undo flip 2 */
+        u ^= f2;
+        p ^= pk2;
+        s ^= sk2;
+        if (active && u) {
+            uint64_t invj = gf_mul<SMALL_N>(inv, pre2, n, mod, mask);
+            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            local_hits +=
+                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                                                target_idx, eps, d_nhits, d_hits, max_hits);
+        }
+
+        /* j = 2: undo flip 0 */
+        u ^= f0;
+        p ^= pk0;
+        s ^= sk0;
+        if (active && u) {
+            uint64_t invj = gf_mul<SMALL_N>(inv, pre1, n, mod, mask);
+            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            local_hits +=
+                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                                                target_idx, eps, d_nhits, d_hits, max_hits);
+        }
+
+        /* j = 1: undo flip 1 */
+        u ^= f1;
+        p ^= pk1;
+        s ^= sk1;
+        if (active && u) {
+            uint64_t invj = gf_mul<SMALL_N>(inv, pre0, n, mod, mask);
+            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            local_hits +=
+                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                                                target_idx, eps, d_nhits, d_hits, max_hits);
+        }
+
+        /* j = 0: undo flip 0 -> back at gray(base) */
+        u ^= f0;
+        p ^= pk0;
+        s ^= sk0;
+        if (active && u) {
+            local_hits +=
+                test_nonzero_candidate<SMALL_N>(u, p, inv, n, mod, mask, nb, s_ht, s_syn, trmask,
+                                                target_idx, eps, d_nhits, d_hits, max_hits);
+        }
+
+        /* Advance from gray(base) to gray(base + 8): flip bit 2 and bit ctz(base + 8) */
+        uint64_t next_base = base + 8ULL;
+        if (next_base < n_per_lane) {
+            int k_next = __ffsll((long long)next_base) - 1;
+            u ^= f2 ^ s_f[k_next];
+            p ^= pk2 ^ s_pk[k_next];
+            s ^= sk2 ^ s_sk[k_next];
+        }
+    }
+
+    return local_hits;
+}
+
+/* Per-warp shared workspace for Mode A (batch-of-targets) */
+struct WarpWorkspace {
+    uint64_t rowm[64];
+    union {
+        uint64_t cols[64];
+        uint64_t pm[64];
+        struct {
+            uint64_t f[PDP2HT_MAX_D];
+            uint64_t pk[PDP2HT_MAX_D];
+            uint64_t sk[PDP2HT_MAX_D];
+        } sub;
+    } u;
+};
+
+/* ==========================================================================
+ * Mode A: Batch-of-targets kernel (1 warp per target S)
+ * Dynamic shared memory: 2 * nb * 256 * sizeof(uint64_t) bytes for HT & syn.
+ * ========================================================================== */
+template <bool SMALL_N>
+__global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 2)
+    pdp2ht_batch_kernel_impl(int n, uint64_t mod, int l, const uint64_t *__restrict__ d_basis,
+                             const uint64_t *__restrict__ d_ht_sq,
+                             const uint64_t *__restrict__ d_checks, int nchk, uint64_t trrow,
+                             uint64_t sqrt_b, const uint64_t *__restrict__ d_ht_tab,
+                             const uint64_t *__restrict__ d_syn_tab, uint64_t trmask,
+                             const uint64_t *__restrict__ d_Ss, int count,
+                             uint32_t *__restrict__ d_hits_count,
+                             uint64_t *__restrict__ d_cand_count, uint32_t *__restrict__ d_nhits,
+                             Pdp2htHit *__restrict__ d_hits, uint32_t max_hits)
+{
+    const int nb = (n + 7) >> 3;
+    const uint64_t mask = (n == 64) ? ~0ULL : ((1ULL << n) - 1ULL);
+    const int tid = threadIdx.x;
+    const int warp_in_block = tid >> 5;
+    const int lane = tid & 31;
+    const int tab_entries = nb * 256;
+
+    extern __shared__ uint64_t s_dyn[];
+    uint64_t *s_ht = s_dyn;
+    uint64_t *s_syn = s_dyn + tab_entries;
+
+    __shared__ WarpWorkspace s_ws[PDP2HT_WARPS_PER_BLOCK];
+    __shared__ uint64_t s_basis[64];
+    __shared__ uint64_t s_ht_sq[64];
+    __shared__ uint64_t s_checks[64];
+
+    /* Cooperatively load LUTs and factor-base metadata into shared memory */
+    for (int i = tid; i < tab_entries; i += blockDim.x) {
+        s_ht[i] = d_ht_tab[i];
+        s_syn[i] = d_syn_tab[i];
+    }
+    if (tid < l) {
+        s_basis[tid] = d_basis[tid];
+        s_ht_sq[tid] = d_ht_sq[tid];
+    }
+    if (tid < nchk) { s_checks[tid] = d_checks[tid]; }
+    __syncthreads();
+
+    WarpWorkspace &ws = s_ws[warp_in_block];
+    const int global_warp = blockIdx.x * PDP2HT_WARPS_PER_BLOCK + warp_in_block;
+    const int total_warps = gridDim.x * PDP2HT_WARPS_PER_BLOCK;
+
+    for (int it = global_warp; it < count; it += total_warps) {
+        uint64_t S = d_Ss[it];
+
+        /* Step 1: c0 = sqrt_b / S, cst = S * HT(c0^2), tr_rhs = Tr(c0) */
+        uint64_t c0 = 0ULL, cst = 0ULL;
+        int tr_rhs = 0;
+        if (lane == 0) {
+            uint64_t inv_S = gf_inv<SMALL_N>(S, n, mod, mask);
+            c0 = gf_mul<SMALL_N>(sqrt_b, inv_S, n, mod, mask);
+            uint64_t c0_sq = gf_sqr<SMALL_N>(c0, n, mod, mask);
+            cst = gf_mul<SMALL_N>(S, apply_tab(s_ht, c0_sq, nb), n, mod, mask);
+            tr_rhs = __popcll(c0 & trmask) & 1;
+        }
+        c0 = __shfl_sync(0xffffffffu, c0, 0);
+        cst = __shfl_sync(0xffffffffu, cst, 0);
+        tr_rhs = __shfl_sync(0xffffffffu, tr_rhs, 0);
+
+        /* Step 2: cols[j] = S * ht_sq[j] in parallel across warp */
+        for (int j = lane; j < l; j += 32) {
+            ws.u.cols[j] = gf_mul<SMALL_N>(S, s_ht_sq[j], n, mod, mask);
+        }
+        __syncwarp();
+
+        /* Step 3: build parity-check rows rowm[c], rhs0_mask, rhsS_mask in parallel */
+        uint64_t my_rhs0 = 0ULL, my_rhsS = 0ULL;
+        for (int c = lane; c < nchk; c += 32) {
+            uint64_t chk = s_checks[c];
+            uint64_t m = 0ULL;
+            for (int j = 0; j < l; j++) { m |= (uint64_t)(__popcll(chk & ws.u.cols[j]) & 1) << j; }
+            ws.rowm[c] = m;
+            if (__popcll(chk & cst) & 1) my_rhs0 |= (1ULL << c);
+            if (__popcll(chk & S) & 1) my_rhsS |= (1ULL << c);
+        }
+/* Reduce rhs0 and rhsS bitmasks across warp */
+#pragma unroll
+        for (int offset = 16; offset > 0; offset >>= 1) {
+            my_rhs0 |= __shfl_xor_sync(0xffffffffu, my_rhs0, offset);
+            my_rhsS |= __shfl_xor_sync(0xffffffffu, my_rhsS, offset);
+        }
+        __syncwarp();
+
+        uint32_t target_hits = 0u;
+        uint64_t target_cands = 0ULL;
+
+        /* Step 4: for eps in {0, 1}, solve RREF and sweep residual space */
+        for (int eps = 0; eps < 2; eps++) {
+            int bad = 0;
+            int d = 0;
+            uint64_t u0 = 0ULL, p0 = 0ULL, s0 = 0ULL;
+
+            /* Reduced echelon form on lane 0 (nchk <= 63, l <= 63, bitmask ops) */
+            uint64_t has_mask = 0ULL;
+            uint64_t pr_mask = 0ULL;
+            if (lane == 0) {
+                for (int c = 0; c <= nchk; c++) {
+                    uint64_t m = (c < nchk) ? ws.rowm[c] : trrow;
+                    int r = (c < nchk) ? (int)(((my_rhs0 >> c) & 1ULL) ^
+                                               (eps ? ((my_rhsS >> c) & 1ULL) : 0ULL))
+                                       : tr_rhs;
+                    uint64_t ov = m & has_mask;
+                    while (ov) {
+                        int col = __ffsll((long long)ov) - 1;
+                        ov &= ov - 1ULL;
+                        m ^= ws.u.pm[col];
+                        r ^= (int)((pr_mask >> col) & 1ULL);
+                    }
+                    if (!m) {
+                        if (r) {
+                            bad = 1;
+                            break;
+                        }
+                        continue;
+                    }
+                    int h = 63 - __clzll((long long)m);
+                    uint64_t act = has_mask;
+                    while (act) {
+                        int col = __ffsll((long long)act) - 1;
+                        act &= act - 1ULL;
+                        uint64_t pmc = ws.u.pm[col];
+                        if ((pmc >> h) & 1ULL) {
+                            ws.u.pm[col] = pmc ^ m;
+                            if (r) pr_mask ^= (1ULL << col);
+                        }
+                    }
+                    ws.u.pm[h] = m;
+                    if (r)
+                        pr_mask |= (1ULL << h);
+                    else
+                        pr_mask &= ~(1ULL << h);
+                    has_mask |= (1ULL << h);
+                }
+            }
+            bad = __shfl_sync(0xffffffffu, bad, 0);
+            if (bad) continue;
+
+            has_mask = __shfl_sync(0xffffffffu, has_mask, 0);
+            pr_mask = __shfl_sync(0xffffffffu, pr_mask, 0);
+
+            /* Extract u0 and free-variable basis vectors fe[0..d-1] */
+            uint64_t l_mask = (l == 64) ? ~0ULL : ((1ULL << l) - 1ULL);
+            uint64_t free_mask = l_mask & ~has_mask;
+            d = __popcll(free_mask);
+
+            /* Lane 0 computes u0, p0, s0; wait: compute f[k] before overwriting ws.u.pm! */
+            /* Each lane k < d extracts its free variable vector while ws.u.pm is still intact */
+            uint64_t my_fe0 = 0ULL, my_fe1 = 0ULL;
+            if (lane < d) {
+                /* Find lane-th set bit of free_mask */
+                uint64_t fm = free_mask;
+                for (int skip = 0; skip < lane; skip++) fm &= fm - 1ULL;
+                int fv = __ffsll((long long)fm) - 1;
+                uint64_t vec = 1ULL << fv;
+                uint64_t act = has_mask;
+                while (act) {
+                    int col = __ffsll((long long)act) - 1;
+                    act &= act - 1ULL;
+                    if ((ws.u.pm[col] >> fv) & 1ULL) vec |= (1ULL << col);
+                }
+                while (vec) {
+                    int j = __ffsll((long long)vec) - 1;
+                    vec &= vec - 1ULL;
+                    my_fe0 ^= s_basis[j];
+                }
+            }
+            if (lane + 32 < d && lane + 32 < PDP2HT_MAX_D) {
+                uint64_t fm = free_mask;
+                for (int skip = 0; skip < lane + 32; skip++) fm &= fm - 1ULL;
+                int fv = __ffsll((long long)fm) - 1;
+                uint64_t vec = 1ULL << fv;
+                uint64_t act = has_mask;
+                while (act) {
+                    int col = __ffsll((long long)act) - 1;
+                    act &= act - 1ULL;
+                    if ((ws.u.pm[col] >> fv) & 1ULL) vec |= (1ULL << col);
+                }
+                while (vec) {
+                    int j = __ffsll((long long)vec) - 1;
+                    vec &= vec - 1ULL;
+                    my_fe1 ^= s_basis[j];
+                }
+            }
+            __syncwarp();
+
+            /* Now ws.u.pm is dead; populate ws.u.sub.{f, sk, pk} in parallel */
+            if (lane < d && lane < PDP2HT_MAX_D) {
+                uint64_t skv = gf_sqr<SMALL_N>(my_fe0, n, mod, mask);
+                uint64_t pkv = gf_mul<SMALL_N>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
+                ws.u.sub.f[lane] = my_fe0;
+                ws.u.sub.sk[lane] = skv;
+                ws.u.sub.pk[lane] = pkv;
+            }
+            if (lane + 32 < d && lane + 32 < PDP2HT_MAX_D) {
+                uint64_t skv = gf_sqr<SMALL_N>(my_fe1, n, mod, mask);
+                uint64_t pkv = gf_mul<SMALL_N>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
+                ws.u.sub.f[lane + 32] = my_fe1;
+                ws.u.sub.sk[lane + 32] = skv;
+                ws.u.sub.pk[lane + 32] = pkv;
+            }
+            if (lane == 0) {
+                uint64_t x = pr_mask & has_mask;
+                while (x) {
+                    int j = __ffsll((long long)x) - 1;
+                    x &= x - 1ULL;
+                    u0 ^= s_basis[j];
+                }
+                uint64_t w = u0 ^ c0;
+                uint64_t w2 = gf_sqr<SMALL_N>(w, n, mod, mask);
+                p0 = gf_mul<SMALL_N>(S, apply_tab(s_ht, w2, nb) ^ (uint64_t)eps, n, mod, mask);
+                s0 = gf_sqr<SMALL_N>(u0, n, mod, mask);
+            }
+            u0 = __shfl_sync(0xffffffffu, u0, 0);
+            p0 = __shfl_sync(0xffffffffu, p0, 0);
+            s0 = __shfl_sync(0xffffffffu, s0, 0);
+            __syncwarp();
+
+            /* Partition 2^d states across the 32 lanes of this warp */
+            int sub_d = (d >= 5) ? (d - 5) : 0;
+            bool active = (d >= 5) ? true : (lane < (1 << d));
+            uint64_t u = u0, p = p0, s = s0;
+            if (active) {
+                int top_bits = (d >= 5) ? 5 : d;
+                for (int b = 0; b < top_bits; b++) {
+                    if ((lane >> b) & 1) {
+                        u ^= ws.u.sub.f[sub_d + b];
+                        p ^= ws.u.sub.pk[sub_d + b];
+                        s ^= ws.u.sub.sk[sub_d + b];
+                    }
+                }
+            }
+
+            uint32_t lane_hits = sweep_subcube_warp<SMALL_N>(
+                sub_d, active, u, p, s, ws.u.sub.f, ws.u.sub.pk, ws.u.sub.sk, s_ht, s_syn, n, mod,
+                mask, nb, trmask, lane, (uint32_t)it, (uint32_t)eps, d_nhits, d_hits, max_hits);
+
+/* Warp-reduce lane_hits */
+#pragma unroll
+            for (int offset = 16; offset > 0; offset >>= 1) {
+                lane_hits += __shfl_xor_sync(0xffffffffu, lane_hits, offset);
+            }
+            if (lane == 0) {
+                target_hits += lane_hits;
+                target_cands += (1ULL << d);
+            }
+            __syncwarp();
+        }
+
+        if (lane == 0) {
+            if (d_hits_count) d_hits_count[it] = target_hits;
+            if (d_cand_count) d_cand_count[it] = target_cands;
+        }
+    }
+}
+
+/* ==========================================================================
+ * Mode B: Single-target large-residual enumeration kernel
+ * Launches 2^P threads (P <= d, P >= 5 when d >= 5); each thread sweeps a
+ * 2^(d-P) Gray-code sub-cube using B=8 register-blocked + warp_batch_inv.
+ * Dynamic shared memory: 2 * nb * 256 * sizeof(uint64_t) bytes for HT & syn.
+ * ========================================================================== */
+template <bool SMALL_N>
+__global__ void __launch_bounds__(256, 2) pdp2ht_single_enum_kernel_impl(
+    int n, uint64_t mod, int d, int P, uint64_t u0, uint64_t p0, uint64_t s0,
+    const uint64_t *__restrict__ d_f, const uint64_t *__restrict__ d_pk,
+    const uint64_t *__restrict__ d_sk, const uint64_t *__restrict__ d_ht_tab,
+    const uint64_t *__restrict__ d_syn_tab, uint64_t trmask, uint32_t target_idx, uint32_t eps,
+    uint32_t *__restrict__ d_nhits, Pdp2htHit *__restrict__ d_hits, uint32_t max_hits)
+{
+    const int nb = (n + 7) >> 3;
+    const uint64_t mask = (n == 64) ? ~0ULL : ((1ULL << n) - 1ULL);
+    const int tid = threadIdx.x;
+    const int lane = tid & 31;
+    const int tab_entries = nb * 256;
+
+    extern __shared__ uint64_t s_dyn[];
+    uint64_t *s_ht = s_dyn;
+    uint64_t *s_syn = s_dyn + tab_entries;
+
+    __shared__ uint64_t s_f[PDP2HT_MAX_D];
+    __shared__ uint64_t s_pk[PDP2HT_MAX_D];
+    __shared__ uint64_t s_sk[PDP2HT_MAX_D];
+
+    for (int i = tid; i < tab_entries; i += blockDim.x) {
+        s_ht[i] = d_ht_tab[i];
+        s_syn[i] = d_syn_tab[i];
+    }
+    if (tid < d && tid < PDP2HT_MAX_D) {
+        s_f[tid] = d_f[tid];
+        s_pk[tid] = d_pk[tid];
+        s_sk[tid] = d_sk[tid];
+    }
+    __syncthreads();
+
+    const uint64_t gid = (uint64_t)blockIdx.x * (uint64_t)blockDim.x + (uint64_t)tid;
+    const uint64_t n_active = 1ULL << P;
+    const int sub_d = d - P;
+    const bool active = (gid < n_active);
+
+    uint64_t u = u0, p = p0, s = s0;
+    if (active) {
+        for (int b = 0; b < P; b++) {
+            if ((gid >> b) & 1ULL) {
+                u ^= s_f[sub_d + b];
+                p ^= s_pk[sub_d + b];
+                s ^= s_sk[sub_d + b];
+            }
+        }
+    }
+
+    sweep_subcube_warp<SMALL_N>(sub_d, active, u, p, s, s_f, s_pk, s_sk, s_ht, s_syn, n, mod, mask,
+                                nb, trmask, lane, target_idx, eps, d_nhits, d_hits, max_hits);
+}
+
+} // namespace pdp2ht
+
+/* --------------------------------------------------------------------------
+ * C-linkage host launchers
+ * -------------------------------------------------------------------------- */
+extern "C" cudaError_t pdp2ht_launch_batch(int n, uint64_t mod, int l, const uint64_t *d_basis,
+                                           const uint64_t *d_ht_sq, const uint64_t *d_checks,
+                                           int nchk, uint64_t trrow, uint64_t sqrt_b,
+                                           const uint64_t *d_ht_tab, const uint64_t *d_syn_tab,
+                                           uint64_t trmask, const uint64_t *d_Ss, int count,
+                                           uint32_t *d_hits_count, uint64_t *d_cand_count,
+                                           uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits,
+                                           int grid_blocks, cudaStream_t stream)
+{
+    int nb = (n + 7) >> 3;
+    size_t smem = (size_t)(2 * nb * 256) * sizeof(uint64_t);
+    int threads = PDP2HT_WARPS_PER_BLOCK * 32;
+    int blocks = (grid_blocks > 0)
+                     ? grid_blocks
+                     : ((count + PDP2HT_WARPS_PER_BLOCK - 1) / PDP2HT_WARPS_PER_BLOCK);
+    if (blocks < 1) blocks = 1;
+
+    uint64_t mask = (n == 64) ? ~0ULL : ((1ULL << n) - 1ULL);
+    uint64_t mod_low = mod & mask;
+
+    if (n <= 32) {
+        pdp2ht::pdp2ht_batch_kernel_impl<true><<<blocks, threads, smem, stream>>>(
+            n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b, d_ht_tab, d_syn_tab,
+            trmask, d_Ss, count, d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
+    } else {
+        pdp2ht::pdp2ht_batch_kernel_impl<false><<<blocks, threads, smem, stream>>>(
+            n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b, d_ht_tab, d_syn_tab,
+            trmask, d_Ss, count, d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
+    }
+    return cudaGetLastError();
+}
+
+extern "C" cudaError_t
+pdp2ht_launch_single_enum(int n, uint64_t mod, int d, uint64_t u0, uint64_t p0, uint64_t s0,
+                          const uint64_t *d_f, const uint64_t *d_pk, const uint64_t *d_sk,
+                          const uint64_t *d_ht_tab, const uint64_t *d_syn_tab, uint64_t trmask,
+                          uint32_t target_idx, uint32_t eps, uint32_t *d_nhits, Pdp2htHit *d_hits,
+                          uint32_t max_hits, int max_P, cudaStream_t stream)
+{
+    int nb = (n + 7) >> 3;
+    size_t smem = (size_t)(2 * nb * 256) * sizeof(uint64_t);
+    int P = d;
+    if (max_P <= 0) max_P = 16; /* default up to 65536 threads (256 blocks x 256 threads) */
+    if (P > max_P) P = max_P;
+    /* Keep sub_d >= 3 whenever d >= 8 so the B=8 register-blocked path runs */
+    if (d >= 8 && (d - P) < 3) { P = d - 3; }
+
+    int threads = (P >= 8) ? 256 : ((P >= 5) ? (1 << P) : 32);
+    int blocks = (P >= 8) ? (1 << (P - 8)) : 1;
+
+    uint64_t mask = (n == 64) ? ~0ULL : ((1ULL << n) - 1ULL);
+    uint64_t mod_low = mod & mask;
+
+    if (n <= 32) {
+        pdp2ht::pdp2ht_single_enum_kernel_impl<true><<<blocks, threads, smem, stream>>>(
+            n, mod_low, d, P, u0, p0, s0, d_f, d_pk, d_sk, d_ht_tab, d_syn_tab, trmask, target_idx,
+            eps, d_nhits, d_hits, max_hits);
+    } else {
+        pdp2ht::pdp2ht_single_enum_kernel_impl<false><<<blocks, threads, smem, stream>>>(
+            n, mod_low, d, P, u0, p0, s0, d_f, d_pk, d_sk, d_ht_tab, d_syn_tab, trmask, target_idx,
+            eps, d_nhits, d_hits, max_hits);
+    }
+    return cudaGetLastError();
+}
