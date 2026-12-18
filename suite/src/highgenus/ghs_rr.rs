@@ -1461,6 +1461,37 @@ pub struct TransferRoundTrip {
     pub ok: bool,
 }
 
+/// Rescale a polynomial in `t` into the monic model's `u = c₇·t`, with weight = j·base` in a group of known `order`.
+/// Returns `j` in `[0, order)`. The table holds `ceil(sqrt(order))` entries.
+fn bsgs(
+    curve: &super::cantor::HyperellipticCurve,
+    base: &super::cantor::Divisor,
+    target: &super::cantor::Divisor,
+    order: u64,
+) -> Option<u64> {
+    use super::cantor::Divisor;
+    if order == 0 {
+        return None;
+    }
+    let m = isqrt_ceil(order);
+    let mut table: std::collections::HashMap<Divisor, u64> =
+        std::collections::HashMap::with_capacity(m as usize);
+    let mut baby = Divisor::identity();
+    for i in 0..m {
+        table.entry(baby.clone()).or_insert(i);
+        baby = curve.add_divisors(&baby, base);
+    }
+    let neg_md = curve.neg_divisor(&scalar_mul(curve, base, m));
+    let mut gma = target.clone();
+    for i in 0..=(order / m + 1) {
+        if let Some(&j) = table.get(&gma) {
+            return Some((i.saturating_mul(m).saturating_add(j)) % order);
+        }
+        gma = curve.add_divisors(&gma, &neg_md);
+    }
+    None
+}
+
 /// Rescale a polynomial in `t` into the monic model's `u = c₇·t`, with weight
 /// `n`: `Σ a_j c₇^{n−j} u^j`. The monic normalisation is `t ↦ u/c₇`,
 /// `Y ↦ w/c₇³`, so `u(t)` of degree 4 takes weight 4 and `v(t)` weight 3.
@@ -1825,24 +1856,7 @@ pub fn transfer_round_trip(
             ok: false,
         });
     }
-    let m = isqrt_ceil(order);
-    let mut table: std::collections::HashMap<Divisor, u64> =
-        std::collections::HashMap::with_capacity(m as usize);
-    let mut baby = Divisor::identity();
-    for i in 0..m {
-        table.entry(baby.clone()).or_insert(i);
-        baby = ctx.curve.add_divisors(&baby, &img_p);
-    }
-    let neg_md = ctx.curve.neg_divisor(&scalar_mul(&ctx.curve, &img_p, m));
-    let mut gma = img_q.clone();
-    let mut recovered = None;
-    for i in 0..=(order / m + 1) {
-        if let Some(&j) = table.get(&gma) {
-            recovered = Some((i.saturating_mul(m).saturating_add(j)) % order);
-            break;
-        }
-        gma = ctx.curve.add_divisors(&gma, &neg_md);
-    }
+    let recovered = bsgs(&ctx.curve, &img_p, &img_q, order);
     let agrees_mod_order = match recovered {
         Some(j) => j % order == planted % order,
         None => false,
@@ -2011,4 +2025,93 @@ mod transfer_tests {
     }
 
 
+
+    /// Recovery must DEPEND on the planted scalar, not return a constant.
+    ///
+    /// Raised by a sibling session reviewing the recovery table: four instances
+    /// report 1234, which is what a constant-returning recovery path would also
+    /// produce. (There the planted `d` is the constant 1234 and the first column
+    /// is the image order, so those four are simply the instances whose order
+    /// exceeds 1234 — but the objection is the right one to chase, and it is the
+    /// same shape as the `ec_add` bug whose test passed vacuously.)
+    ///
+    /// So this plants SEVERAL scalars against the SAME `P` on one instance and
+    /// checks each recovers to `d mod ord(image(P))`, including values above the
+    /// order so the reduction is exercised, and that distinct residues give
+    /// distinct answers.
+    #[test]
+    fn recovery_depends_on_the_planted_scalar() {
+        let mut rng = StdRng::seed_from_u64(1);
+        let cover = GhsCoverFq6::random(5, 64, &mut rng).expect("cover");
+        let model = explicit_model(&cover, 50_000_000).expect("model");
+        let ctx = build_transfer_ctx(&cover, &model).expect("ctx");
+
+        // One point whose image is non-trivial, reused for every scalar.
+        let mut chosen = None;
+        for _ in 0..4000 {
+            let x = ctx.fp6.random(&mut rng);
+            let rhs = ctx.rhs(x);
+            if rhs.is_zero() {
+                continue;
+            }
+            let y = match ctx.fp6.sqrt(rhs) {
+                Some(y) => y,
+                None => continue,
+            };
+            let pt = Some((x, y));
+            if let Some(d) = ctx.transfer(pt) {
+                if !d.is_identity() {
+                    chosen = Some((pt, d));
+                    break;
+                }
+            }
+        }
+        let (pt, img_p) = chosen.expect("a point with non-trivial image");
+
+        let n_group: u64 = cover.order_e_fp6().to_string().parse().unwrap();
+        let mut order = n_group;
+        for (q, _) in factor_u64(n_group) {
+            while order.is_multiple_of(q)
+                && scalar_mul(&ctx.curve, &img_p, order / q).is_identity()
+            {
+                order /= q;
+            }
+        }
+        assert!(order > 3, "need a non-trivial image order, got {order}");
+
+        let scalars = [1u64, 2, 3, 7, 1234, order + 5, 2 * order + 7];
+        let mut seen: std::collections::HashMap<u64, u64> =
+            std::collections::HashMap::new();
+        for d in scalars {
+            let img_q = ctx
+                .transfer(ctx.ec_mul(pt, d))
+                .expect("transfer of d·P");
+            let rec = bsgs(&ctx.curve, &img_p, &img_q, order)
+                .expect("recovery must succeed");
+            assert_eq!(
+                rec,
+                d % order,
+                "planted {d} recovered as {rec}, expected {} mod {order}",
+                d % order
+            );
+            // Distinct residues must give distinct recovered values.
+            if let Some(prev) = seen.insert(d % order, rec) {
+                assert_eq!(prev, rec, "same residue, different answer");
+            }
+        }
+        // And the answers are genuinely not all equal.
+        let distinct: std::collections::HashSet<u64> =
+            scalars.iter().map(|d| d % order).collect();
+        assert!(
+            distinct.len() >= 4,
+            "test is vacuous unless several residues differ"
+        );
+        let recovered: std::collections::HashSet<u64> =
+            seen.values().copied().collect();
+        assert_eq!(
+            recovered.len(),
+            distinct.len(),
+            "recovery collapsed distinct scalars onto the same value"
+        );
+    }
 }

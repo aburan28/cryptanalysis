@@ -210,6 +210,18 @@ What is checked, per instance:
 | 7  | yes | yes | yes | 14704  | 1234 |
 | 11 | yes | yes | yes | 295086 | 1234 |
 
+**Reading the table.** The planted scalar is the *constant* `d = 1234` in every
+instance; `recovered` is `d mod ord(image)`. So the four rows reporting `1234`
+are simply the four whose image order exceeds 1234, and the other three reduce
+(`1234 mod 491 = 252`, `1234 mod 35 = 9`, `1234 mod 328 = 250`). A reviewer
+reasonably read an earlier `ord -> recovered` shorthand as `planted -> recovered`
+and asked whether a constant-returning recovery path could produce the same
+table — it could, which is why
+`recovery_depends_on_the_planted_scalar` plants several scalars against the
+*same* `P` on one instance and checks each recovers to `d mod ord(image(P))`,
+including values above the order so the reduction is exercised, and that
+distinct residues give distinct answers. The test also asserts it is not vacuous.
+
 The `σ`-fixed check matters: it is what shows the normed divisor really lands in
 `Jac(H)(F_{p²})` rather than merely in `Jac(H)(F_{p^6})`. `image(dP) = d·image(P)`
 is the homomorphism property, and the recovered scalar agrees with the planted
@@ -369,7 +381,7 @@ move an ECDLP instance from `E(F_{p^6})` onto this curve. What is ready:
 
 ```sh
 cd suite && cargo run --release --example ghs_rr_fixture   # rewrites the fixture
-cargo test --release --lib highgenus::ghs_rr               # 14 unit tests
+cargo test --release --lib highgenus::ghs_rr               # 15 unit tests
 cd suite/docs/highgenus/evidence/ghs-weierstrass-rr-20261215
 python3 -I verify_fixture.py                               # standalone recheck
 ```
