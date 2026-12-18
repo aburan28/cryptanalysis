@@ -1,0 +1,22 @@
+{
+  "experiment-seeds/v1.1": {
+    "study": "special_endomorphism_ic_20261218",
+    "created": "2026-12-18T19:47:01Z",
+    "frozen_before_outcomes": true,
+    "status": "candidate_pending_v1.1_review",
+    "master": "7a3e9c1d5b2f8e0a4c6d2b9f1e3a7c5d0b8f6e2a9c4d1b7e3f5a0c8d2e6b4f9a",
+    "derivation": "child_key = BLAKE3::derive_key('experiment-seeds/v1.1 <mech>/<arm>/<instance_idx>/<phase>/<replicate>', master_bytes); stream = ChaCha20 RFC8439 nonce 0 counter 0",
+    "phases": ["inst", "base", "walk", "holdout", "rho", "glv"],
+    "mechanisms": ["A", "A-generic", "A-unavail", "B", "B-null", "C", "C-nosub"],
+    "sampling": {
+      "below": "Draw u64 r; accept iff r < 2^64 - (2^64 mod m), then return r mod m. Record every draw and byte, including rejections.",
+      "points": "Sample x with rejection until the requested curve/subgroup predicate holds; canonical y and deterministic order.",
+      "ordering": "Bases by canonical x (extension elements by x2,x1,x0); representatives=min orbit; pairs i<j; rows by hash."
+    },
+    "public_master_rule": "The public master determines instances, bases, walks, holdouts, rho and GLV only. It never determines planted scalars or blinds.",
+    "planted_rule": "K_plant is a 256-bit OS-CSPRNG key withheld from solver processes. sefic-plant derives nonzero scalars and 256-bit blinds using BLAKE3 contexts planted/<instance_idx>/<j>; only commitments and target points are public. sefic-reveal runs only after all solver outputs are frozen and their BLAKE3 root is published.",
+    "splitmix_rule": "SplitMix64 is forbidden in official experiment paths.",
+    "accounting": "Log actual ChaCha20 u64 draws and bytes after every stage. No seed, instance, base, target, or gate may be replaced after outcomes. Repeats are replay checks, not independent samples.",
+    "execution_gate": "Candidate only until PROTOCOL.md is independently accepted. Full pilot additionally requires the frozen 32-bit instances, R0, rho/GLV, combined W, and six-target endpoint; otherwise run only explicitly supported diagnostic stages and label the full panel BLOCKED."
+  }
+}
