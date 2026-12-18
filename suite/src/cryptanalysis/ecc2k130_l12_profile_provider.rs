@@ -8,6 +8,7 @@
 //! matching `packed_unit_forms`.
 
 use num_bigint::{BigInt, BigUint};
+use num_traits::Zero;
 
 use crate::binary_ecc::f2m::F2mElement;
 use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
@@ -165,6 +166,74 @@ pub fn branch_bases_at_node(
     out
 }
 
+/// Explicit resource accounting for one real-profile digit box before any
+/// expensive scalar-box / Section 7 evaluation is attempted.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ProfileBoxResource {
+    pub edge_terms: usize,
+    pub packed_terms: usize,
+    pub max_variables: usize,
+    pub min_box_volume: BigUint,
+    pub max_box_volume: BigUint,
+    pub max_axis_len: u64,
+}
+
+/// Compute exact combinatorial resource bounds for a digit box without
+/// materializing the packed terms.  Each ordinary factor adds one theta-index
+/// axis of length `2K0+2`; each quotient factor picks one of four modes.
+pub fn profile_box_resource(
+    provider: &Ecc2k130BoxPackedProvider,
+    shift: PrefixShift,
+    bx: &DigitBox,
+) -> Result<ProfileBoxResource, String> {
+    let terms = provider.specialized_terms_for_box(shift, bx)?;
+    let k0 = provider.k0;
+    if k0 < 0 { return Err("K0 must be nonnegative".into()); }
+    let digit_vars = bx.axes.len();
+    let ordinary_len = (2 * k0 + 2) as u64;
+    let digit_vol = bx.axes.iter().fold(BigUint::from(1u8), |a, &l| a * BigUint::from(l));
+    let mut packed_terms = 0usize;
+    let mut max_variables = 0usize;
+    let mut min_vol: Option<BigUint> = None;
+    let mut max_vol: Option<BigUint> = None;
+    let mut max_axis = 0u64;
+    for term in &terms {
+        let q = term.quotients.len();
+        let modes = 4usize.checked_pow(q as u32)
+            .ok_or_else(|| "quotient mode count overflow".to_string())?;
+        packed_terms += modes;
+        let vars = digit_vars + term.ordinary.len() + 3 * q;
+        max_variables = max_variables.max(vars);
+        // Base volume from digit axes and ordinary theta axes.
+        let mut base = digit_vol.clone();
+        for _ in 0..term.ordinary.len() {
+            base *= BigUint::from(ordinary_len);
+        }
+        if ordinary_len > max_axis { max_axis = ordinary_len; }
+        // One representative mode volume: for the product over q quotient
+        // factors, Gb has the huge b axis while Lt has only K0-dependent axes.
+        let gb_extra = BigUint::from((k0 + 1) as u64)
+            * BigUint::from((k0 + 1) as u64)
+            * BigUint::from(provider.columns.b);
+        let lt_vol = BigUint::from(ordinary_len)
+            * BigUint::from(k0.max(1) as u64)
+            * BigUint::from((k0 + 1) as u64);
+        let term_min = &base * lt_vol.pow(q as u32);
+        let term_max = &base * gb_extra.pow(q as u32);
+        min_vol = Some(match min_vol { Some(v) => v.min(term_min), None => term_min });
+        max_vol = Some(match max_vol { Some(v) => v.max(term_max), None => term_max });
+        if provider.columns.b > max_axis { max_axis = provider.columns.b; }
+    }
+    Ok(ProfileBoxResource {
+        edge_terms: terms.len(),
+        packed_terms,
+        max_variables,
+        min_box_volume: min_vol.unwrap_or_else(BigUint::zero),
+        max_box_volume: max_vol.unwrap_or_else(BigUint::zero),
+        max_axis_len: max_axis,
+    })
+}
+
 /// Parse the published ECC2K-130 subgroup order as a signed `BigInt`.
 pub fn ecc2k130_profile_order() -> Result<BigInt, String> {
     let s = "680564733841876926932320129493409985129";
@@ -220,4 +289,24 @@ mod tests {
         let nforms = packed_unit_forms(&packed_small[0]).len();
         assert_eq!(bases.len(), nforms);
     }
+    #[test]
+    fn real_profile_digit_box_resource_accounting_documents_barrier() {
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
+        let rep = profile_box_resource(&provider, PrefixShift::Zero, &boxes[0]).unwrap();
+        let prod = boxes[0].volume();
+        assert_eq!(rep.edge_terms, provider.terms_zero.len());
+        assert!(rep.packed_terms > rep.edge_terms, "expected quotient mode multiplication");
+        assert!(rep.max_axis_len == cols.b, "Gb modes include radix axis B");
+        assert!(rep.max_box_volume > rep.min_box_volume);
+        assert!(rep.min_box_volume > prod);
+        eprintln!(
+            "real profile resource(N=1,Zero): edge_terms={} packed_terms={} max_vars={} min_box_volume={} max_box_volume={} max_axis={}",
+            rep.edge_terms, rep.packed_terms, rep.max_variables,
+            rep.min_box_volume, rep.max_box_volume, rep.max_axis_len
+        );
+    }
+
 }
