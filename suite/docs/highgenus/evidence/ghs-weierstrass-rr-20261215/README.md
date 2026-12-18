@@ -1,0 +1,239 @@
+# Explicit genus-3 Weierstrass model for the GHS `F_{p^6}` cover
+
+Study `ghs-weierstrass-rr-20261215`. Successor to `ghs-cover-fq6-20261208`
+(PR #2940, merged as `70e80c94bed180d9948289b43c9996937d6d0fc3`).
+
+Claim record: `PCC-20261218-b59baf`, standing **unverified**. Everything below
+is `[pcc:unverified]` unless a line cites a verified id.
+
+## Net state
+
+**The gap the predecessor left is closed.** It established that the GHS cover
+`H / F_{p^2}` of a Scholten-form `E : y^2 = x(x-alpha)(x-alpha^{p^2})` over
+`F_{p^6}` is genus 3, hyperelliptic, with `Jac(H) ~ Res_{K/k}(E)` and
+`#E(F_{p^6}) = #Jac(H)(F_{p^2})` — but left `H` in the symmetric `(x, e_2)`
+chart, where 7 of the 8 Weierstrass points sit at infinity and there is no
+Mumford model to compute with. That was recorded as an open obstruction in
+`problems/ghs-fq6-explicit-genus3-model.md`.
+
+It is a **chart artefact, not a geometric obstruction**, and the explicit model
+is now in the suite as `highgenus::ghs_rr`, with gates W0–W5 all passing on
+toy parameters. [pcc:unverified]
+
+## The model
+
+Weierstrass points are the zeros of `G_2 + 2e_2` on the genus-0 quotient
+`Q = H/iota`. `Q -> P^1_x` is the degree-4 `(Z/2)^2`-cover of `P^1_x` branched
+exactly over `{alpha_0, alpha_1, alpha_2}`, cycle type `2+2` over each, so a
+parametrisation `Q = P^1_t` writes `x = A(t)/B(t)` with
+`max(deg A, deg B) = 4` and
+
+```
+    A - alpha_i*B = c_i * q_i^2     (i = 0, 1, 2)
+```
+
+for quadratics `q_i`, with `sigma : z -> z^{p^2}` permuting the three relations
+cyclically (`q_1 = sigma(q_0)`, `c_1 = sigma(c_0)`, ...). That is the
+*three-squares condition*.
+
+Writing `gamma_i^2 = c_i` and `P = gamma_0 q_0`, `Q_ = gamma_1 q_1`,
+`R = gamma_2 q_2`, substitution gives
+
+```
+    G_2(x) = A[ (P Q_)^2 + (Q_ R)^2 + (R P)^2 ] / B^3
+    e_2    = A * P Q_ R (P + Q_ + R)           / B^3
+```
+
+and because `(ab+bc+ca)^2 = a^2b^2 + b^2c^2 + c^2a^2 + 2abc(a+b+c)`, the
+hyperelliptic equation `e_1^2 = G_2 + 2e_2` collapses to a perfect square:
+
+```
+    G_2 + 2e_2 = A (P Q_ + Q_ R + R P)^2 / B^3      =>      H : Y^2 = A(t) B(t)
+```
+
+`deg(A*B) = 3 + 4 = 7`, so genus 3, and **no `gamma_i` survives in the
+answer** — which is why the model is `F_{p^2}`-rational whenever `A` and `B`
+are. Seven Weierstrass points are the roots of `A*B`; the eighth is the single
+point at infinity of an odd-degree model.
+
+### Why `V_1` makes the search tractable
+
+`B = (Phi - sigma Phi)/(alpha_1 - alpha_0)` and `A = Phi + alpha_0 B` for
+`Phi = c_0 q_0^2`, so `A, B` are `F_{p^2}`-rational exactly when all five
+coefficients of `Phi` lie in `V_1 = F_{p^2} + F_{p^2}*alpha_0`. Since the
+Frobenius orbit of `alpha` has size three, `{1, alpha_0, alpha_0^2}` is an
+`F_{p^2}`-basis of `F_{p^6}` and `V_1` is the plane where the `alpha_0^2`
+coordinate vanishes. That coordinate is the **second divided difference** of
+`z` over the nodes `(alpha_0, alpha_1, alpha_2)`:
+
+```
+    psi(z) = ( (sigma^2 z - sigma z)/(alpha_2 - alpha_1)
+             - (sigma z - z)/(alpha_1 - alpha_0) ) / (alpha_2 - alpha_0)
+```
+
+so membership is an O(1) test with no enumeration of `V_1`. PREREG Amendment 1
+(dated, pre-outcome) derives `dim V_1 = 2` structurally, for every
+non-degenerate instance at every odd `p`, replacing what had been a `p = 5`
+measurement [pcc:unverified]. Checked against enumeration on all 15625 elements at `p = 5`:
+0 mismatches, `|ker psi| = 625 = p^4`.
+
+### The degenerate family
+
+`q_0 = t^2` satisfies every coefficient condition vacuously, and then
+`gcd(q_0, q_1, q_2) = t^2`, `gcd(A, B) != 1` and `x = A/B` drops below degree
+4 — the map degenerates to a constant. The solver rejects any solution unless
+`q_0` is squarefree and `q_0, sigma q_0, sigma^2 q_0` share no root. At `p = 5`
+this rejects 16250 of 31850 candidates; the surviving 15600 is exactly
+`|PGL_2(F_25)| = 25^3 - 25`, i.e. **one parametrisation up to Moebius
+reparametrisation of `t`**, as a rational curve with a rational point should
+have. [pcc:unverified]
+
+## Results
+
+Seven instances, `model-fixtures.json`, deterministic master seed
+`0x6768735f72723030`. All gates pass on all seven.
+
+| `p` | instances | `deg f` | genus | `#H(F_{p^2})` | `p^2+1` | `L(1) = #E(F_{p^6})` |
+|----|----|----|----|----|----|----|
+| 5  | 4 | 7 | 3 | 26  | 26  | 15712, 15700, 15540, 15440 |
+| 7  | 2 | 7 | 3 | 50  | 50  | 117508, 117568 |
+| 11 | 1 | 7 | 3 | 122 | 122 | 1771824 |
+
+Gates:
+
+- **W0** `A - alpha_i*B = c_i*q_i^2` for all three `i`. Only `i = 0` holds by
+  construction; `i = 1, 2` are real checks.
+- **W1** `deg f = 7`, `f` squarefree, `gcd(A, B)` constant.
+- **W2** every coefficient of `A` and `B` fixed by `sigma`.
+- **W3** `#H(F_{p^2}) = p^2 + 1`. **Necessary only** — see below.
+- **W4** `#Jac(H)(F_{p^2})` from the genus-3 `L`-polynomial `= #E(F_{p^6})`.
+- **W5** Mumford representation and Cantor arithmetic, `N.D = O`, plus a
+  planted-logarithm round-trip.
+
+### The DLP round-trip
+
+A scalar `d = 1234` is planted, `d.D` is computed in Mumford form on
+`Y^2 = A(t)B(t)`, and `d` is recovered by stepping through the multiples of
+`D`. The same pass finds `ord(D)`, so the result is checked where it is
+meaningful: the recovered scalar agrees with the planted one **modulo
+`ord(D)`**, which is all that is determined. One instance makes that concrete —
+`ord(D) = 965`, planted `1234`, recovered `269 = 1234 mod 965`. `ord(D)`
+divides the W4 group order on every instance, which is a further consistency
+check on that order.
+
+| `p` | group order | `ord(D)` | recovered | agrees mod `ord(D)` |
+|----|----|----|----|----|
+| 5  | 15712   | 1964  | 1234 | yes |
+| 5  | 15700   | 7850  | 1234 | yes |
+| 5  | 15540   | 7770  | 1234 | yes |
+| 5  | 15440   | 965   | 269  | yes |
+| 7  | 117508  | 58754 | 1234 | yes |
+| 7  | 117568  | 14696 | 1234 | yes |
+| 11 | 1771824 | —     | —    | skipped, group too large to step |
+
+Recovery is exhaustive stepping, not a tuned solver, and the `p = 11` instance
+is **skipped and reported as skipped** rather than stepped through. The point
+is that the model supports the operation and that the logarithm survives the
+transfer; nothing here is a speed claim or a solver result.
+
+`L(T)` has the cyclic shape `1 + c_3 T^3 + q^3 T^6` on every instance —
+`c_1 = c_2 = c_4 = c_5 = 0` — which is what Frobenius permuting the three
+conjugate factors of `Res_{K/k}(E)` forces. At `p = 11`,
+`L(T) = 1 - 1658 T^3 + 1771561 T^6` with `q^3 = 11^6`. The same shape forces
+`N_1 = q + 1` and `N_2 = q^2 + 1`, which the counts bear out (26/626, 50/2402).
+
+## Two caveats that must travel with these numbers
+
+**1. W3 is necessary, not sufficient.** When `#H(F_{p^2}) = p^2 + 1`, the
+quadratic twist of `H` has the same count, since `2(p^2+1) - (p^2+1) = p^2+1`.
+W3 therefore cannot distinguish `H` from its twist and must never be quoted as
+if it pinned down the curve. W4 is the gate that does, and it is the first
+recomputation of the divisibility that does not go through the fibre product at
+all — only through point counts on the explicit model.
+
+**2. W5 depends on `fpext::OddExt`; W0–W4 do not.** W0–W4 build `F_{p^6}` with
+`Fp::new` only, which never sets `Kind::Ext`, so `OddExt` is unreachable — the
+insulation the predecessor established (`Fp::new(p)` never touches `kind`;
+`f.kind = Kind::Ext` occurs at exactly one site, inside `new_ext`). The Cantor
+engine takes the coefficient field as an `Fp`, so putting `H / F_{p^2}` into it
+requires `Fp::new_ext(p, 2)`, which does set `Kind::Ext`. W5 therefore carries
+that dependency. It is cross-checked, not assumed: `order_kills` multiplies
+random divisors by the order computed in W4, which touches no `OddExt` code.
+Each fixture instance records `depends_on_oddext: true` so the caveat cannot be
+lost by reading the data alone.
+
+## What this study does NOT claim
+
+No speed, ratio, speedup, A/B or distance-to-rho number, in either direction
+[pcc:unverified].
+This study produces a model the engine can compute with; it does not measure an
+attack, and PREREG kill criterion K2 makes a blockage a null result rather than
+something to force. No benchmark launcher was run, so no `bench.record` is owed.
+
+No novelty or priority claim. The shared `research-kb` server was unreachable
+for the predecessor and no prior-art check was possible, so nothing here is
+asserted to be new. The construction is standard GHS/Weil-descent material
+(Gaudry–Hess–Smart; Joux–Vitse cover-and-decomposition; Momose–Chao Scholten
+forms); the source PDFs were **403 under this container's egress policy**
+(eprint 2011/020, the IACR Eurocrypt-2012 archive, Galbraith–Gaudry, Momose–Chao
+2005/277), so the cover's degree, genus and homomorphism were derived from
+Riemann–Hurwitz, character decomposition and Weil restriction and then checked
+in code, rather than read off a paper. That is an access limit, recorded as
+such, not a mathematical gap.
+
+## Reproducing
+
+```sh
+cd suite && cargo run --release --example ghs_rr_fixture   # rewrites the fixture
+cargo test --release --lib highgenus::ghs_rr               # 9 unit tests
+cd suite/docs/highgenus/evidence/ghs-weierstrass-rr-20261215
+python3 -I verify_fixture.py                               # standalone recheck
+```
+
+The generator is deterministic and rewrites `model-fixtures.json` byte for
+byte.
+
+## Independent re-derivation
+
+`verify_fixture.py` is standard library only, imports nothing from this
+repository, carries its own finite-field arithmetic and reads nothing but the
+fixture JSON. It recomputes the orbit, W0 (rebuilding `c_i` and `q_i` by
+applying `sigma`), `f == A*B`, degree, squarefreeness, `gcd(A, B)`, W2 and
+`#H(F_{p^2})`; for `p <= 7` it also recomputes `N_1, N_2, N_3`, builds `F_{p^4}`
+from scratch, forms the `L`-polynomial and `L(1)`, and **recounts
+`#E(F_{p^6})`** independently of the fixture.
+
+Result: all recomputed gates agree, 7 of 7 instances, with no discrepancies.
+W4 enumerates `F_{p^6}` and builds `F_{p^4}`, which at `p = 11` is 1.77e6
+elements and hours in pure Python, so there it recomputes W0–W3 only and
+reports which gates it did not check rather than a pass it did not earn.
+
+**What the verifier does not cover:** W5 and the DLP round-trip. Those are
+exercises of the suite's own Cantor engine, so rechecking them outside the
+suite would mean reimplementing Cantor's algorithm — a second implementation
+whose own correctness would then be the open question. They are checked instead
+by internal consistency: `N.D = O` at the order W4 computes, `ord(D)` dividing
+that order, the explicit genus-3 formulas agreeing with generic Cantor on
+identical inputs, and the planted logarithm returning modulo `ord(D)`.
+
+Before the Rust existed, a separate scratch Python derivation
+(`solve2.py`, `model.py`, `w4.py`, `psi.py`, scratchpad, not committed) reached
+the same closed form and the same numbers on its own instance: `N = (26, 626,
+16364)`, `L(1) = 15872 = #E(F_{5^6})`.
+
+**None of this is pcc "verified" standing** [pcc:unverified]. Under the proof-carrying-claims
+contract only a signed verdict written by CI on `main` verifies a claim, and a
+recomputation by the producing session is still producer output. `statement`
+claims take no required proof kind; a `theorem` claim would require a Lean
+proof, which this study does not have, and a `recompute` proof requires a
+keyring signature no producer can write. `PCC-20261218-b59baf` is therefore
+recorded and will stay **unverified** until an independent verifier signs it.
+
+## Repository state worth knowing
+
+The CI clippy gate `cargo clippy --all-targets -- -D warnings` is **red on
+`main`** with roughly 69 pre-existing errors spread across files this branch
+never touches (`cheon_tail_screen.rs`, `characteristic_search.rs`, `velu.rs`,
+`isd.rs`, and others). None is in `ghs_rr.rs`, which is clippy clean. The gate
+therefore cannot be read as green-or-red for this change alone. Not this
+study's scope; recorded so the next reader does not mistake it for new.

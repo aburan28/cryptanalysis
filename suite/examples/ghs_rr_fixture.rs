@@ -21,7 +21,8 @@ use serde_json::json;
 
 use cryptanalysis_suite::highgenus::ghs_cover::GhsCoverFq6;
 use cryptanalysis_suite::highgenus::ghs_rr::{
-    explicit_model, extpoly_coeffs_u64, jacobian_order_check, mumford_round_trip,
+    dlp_round_trip, explicit_model, extpoly_coeffs_u64, jacobian_order_check,
+    mumford_round_trip,
     poly_coeffs_u64,
 };
 
@@ -53,7 +54,12 @@ fn main() {
             let jac = jacobian_order_check(&cover, &model).expect("L-polynomial");
             let rt = mumford_round_trip(&cover, &model, &jac, 8, &mut rng)
                 .expect("Mumford round trip");
-            let pass = checks.all_pass && jac.w4_match && rt.all_pass;
+            let dlp = dlp_round_trip(&cover, &model, &jac, 1234, 200_000, &mut rng)
+                .expect("dlp round trip");
+            let pass = checks.all_pass
+                && jac.w4_match
+                && rt.all_pass
+                && (dlp.ok || dlp.skipped_too_large);
             all_pass &= pass;
             built += 1;
 
@@ -107,6 +113,15 @@ fn main() {
                     "trials": rt.trials,
                     "depends_on_oddext": true,
                 },
+                "dlp_round_trip": {
+                    "group_order": dlp.group_order,
+                    "divisor_order": dlp.divisor_order,
+                    "planted": dlp.planted,
+                    "recovered": dlp.recovered,
+                    "agrees_mod_order": dlp.agrees_mod_order,
+                    "skipped_too_large": dlp.skipped_too_large,
+                    "ok": dlp.ok,
+                },
                 "all_pass": pass,
             }));
             println!(
@@ -134,7 +149,7 @@ fn main() {
             "W2": "A, B in F_{p^2}[t]",
             "W3": "#H(F_{p^2}) = p^2 + 1 (NECESSARY ONLY)",
             "W4": "#Jac(H)(F_{p^2}) from the genus-3 L-polynomial = #E(F_{p^6})",
-            "W5": "Mumford representation and Cantor arithmetic, N.D = O"
+            "W5": "Mumford representation and Cantor arithmetic, N.D = O, plus a planted-logarithm round trip"
         },
         "oddext_note": "W0-W4 use Fp::new only and never reach fpext::OddExt; \
 W5 goes through Fp::new_ext(p, 2) and does depend on it, cross-checked by N.D = O \

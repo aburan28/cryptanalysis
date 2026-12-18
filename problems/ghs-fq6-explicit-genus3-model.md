@@ -1,14 +1,19 @@
 # Explicit descended Weierstrass model of the GHS genus-3 cover over `F_{p^2}`
 
-- **Status:** `investigating` (explicit F_{p^2}-rational model + finite point
-  count DONE 2026-12-09; Y^2=f(t) reduction + Mumford round-trip remain)
+- **Status:** `resolved` 2026-12-18 by study `ghs-weierstrass-rr-20261215`
+  (`suite/src/highgenus/ghs_rr.rs`,
+  `suite/docs/highgenus/evidence/ghs-weierstrass-rr-20261215/`, claim
+  `PCC-20261218-b59baf`, standing unverified). The model is
+  `H : Y^2 = A(t)*B(t)` with `A, B in F_{p^2}[t]` of degrees 3 and 4, so
+  `deg f = 7` and genus 3; the Mumford round-trip and a planted-logarithm
+  round-trip both run on it [pcc:unverified]
 - **Kind:** implementation gap + access/tool limit
 - **Affected work:** lever 6 study `ghs-cover-fq6-20261208`
   (`suite/docs/highgenus/evidence/ghs-cover-fq6-20261208/`,
   `suite/src/highgenus/ghs_cover.rs`); consumed by lever 7 (genus-3 point
   decomposition over `F_{p^2}`)
 - **Next action owner:** unassigned
-- **Last updated:** 2026-12-09
+- **Last updated:** 2026-12-18
 
 ## Problem
 
@@ -152,3 +157,30 @@ genus-0 parametrisation of `Q` (or the blocked closed form) is required. No
   finite `#H(F_{p²})=p²` check implemented and passing on 12 fixtures.
 - 2026-12-09: block 2 — `Q`-parametrisation + ∞ corrections attempted; left
   OPEN with the Weierstrass-at-infinity obstruction above.
+
+
+## Resolution (2026-12-18)
+
+The obstruction below is a **chart artefact**, not a geometric one. The
+Weierstrass points are the zeros of `G_2 + 2e_2` on the genus-0 quotient
+`Q = H/iota`; they only appear to be at infinity because the symmetric
+`(x, e_2)` chart puts them there. `Q -> P^1_x` is the degree-4 `(Z/2)^2`-cover
+of `P^1_x` branched exactly over `{alpha_0, alpha_1, alpha_2}` with cycle type
+`2+2` over each, so parametrising `Q = P^1_t` gives `x = A(t)/B(t)` with
+`A - alpha_i*B = c_i*q_i^2` (the three-squares condition), and then
+
+```
+    G_2 + 2e_2 = A (P Q_ + Q_ R + R P)^2 / B^3,   P = gamma_0 q_0,  gamma_i^2 = c_i
+```
+
+by the identity `(ab+bc+ca)^2 = a^2b^2 + b^2c^2 + c^2a^2 + 2abc(a+b+c)`, so
+`e_1^2 = G_2 + 2e_2` becomes `Y^2 = A(t)B(t)` of degree 7 with the square roots
+cancelled. Seven Weierstrass points are the roots of `A*B`; the eighth is the
+single point at infinity of an odd-degree model.
+
+The access limit recorded below (Momose–Chao / Thériault closed form behind a
+403) was **not** on the critical path: the construction was derived instead and
+checked in code. Gates W0–W5 pass on 7 toy instances at `p = 5, 7, 11`,
+including `#Jac(H)(F_{p^2}) = #E(F_{p^6})` from the genus-3 `L`-polynomial —
+the first recomputation of that divisibility that does not go through the
+fibre product [pcc:unverified].

@@ -1,0 +1,15 @@
+{
+ "claim_type": "data",
+ "created_at": "2026-12-18T00:40:07Z",
+ "id": "PCC-20261218-b59baf",
+ "kind": "statement",
+ "producer": {
+  "commit": "3fb30e37b582e014ad3fa5a20e913b32e32bd7d2",
+  "model": "",
+  "session": ""
+ },
+ "proofs": [],
+ "schema": "pcc.claim/v1",
+ "scope": "study ghs-weierstrass-rr-20261215; toy odd primes p in {5,7,11}; 7 instances in suite/docs/highgenus/evidence/ghs-weierstrass-rr-20261215/model-fixtures.json",
+ "statement": "For the GHS cover H/F_{p^2} of a Scholten-form E/F_{p^6}, the genus-3 hyperelliptic model is Y^2 = A(t)*B(t) with A,B in F_{p^2}[t] of degrees 3 and 4, obtained from the three-squares condition A - alpha_i*B = c_i*q_i^2; on 7 toy instances (p = 5,7,11) deg(A*B) = 7, A*B is squarefree, gcd(A,B) is constant, #H(F_{p^2}) = p^2+1, the genus-3 L-polynomial has the cyclic shape 1 + c_3*T^3 + q^3*T^6 and L(1) = #Jac(H)(F_{p^2}) equals #E(F_{p^6}) exactly, and Cantor arithmetic on the monic model annihilates random divisors at that order"
+}

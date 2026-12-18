@@ -973,42 +973,16 @@ pub struct MumfordRoundTrip {
     pub all_pass: bool,
 }
 
-/// `n·D` by double-and-add.
-fn scalar_mul(
-    curve: &super::cantor::HyperellipticCurve,
-    d: &super::cantor::Divisor,
-    mut n: u64,
-) -> super::cantor::Divisor {
-    let mut acc = super::cantor::Divisor::identity();
-    let mut base = d.clone();
-    while n > 0 {
-        if n & 1 == 1 {
-            acc = curve.add_divisors(&acc, &base);
-        }
-        base = curve.double_divisor(&base);
-        n >>= 1;
-    }
-    acc
-}
-
-/// Put `Y² = A·B` into the suite's Mumford/Cantor engine and exercise the
-/// group law on it.
+/// Build the suite's Cantor curve for the explicit model, monic-normalised and
+/// with coefficients moved into the engine's own `F_{p²}`.
 ///
-/// `f = A·B` is not monic, so the model is first normalised by `t ↦ u/c₇`,
-/// `Y ↦ w/c₇³`, which turns `Y² = Σ c_i t^i` into `w² = Σ c_i c₇^{6−i} u^i`
-/// with leading coefficient `1`. That is an isomorphism over `F_{p²}` since
-/// `c₇ ∈ F_{p²}*`, so it changes nothing that is being checked.
-///
-/// The coefficients then move from the `F_{p^6}` representation into the
-/// Cantor engine's own `F_{p²}` along a root of the minimal polynomial of `θ`.
-pub fn mumford_round_trip(
+/// This is the one place in the module that calls `Fp::new_ext`, i.e. the one
+/// place that can reach [`super::fpext::OddExt`]; see [`MumfordRoundTrip`].
+fn build_cantor_curve(
     cover: &GhsCoverFq6,
     model: &WeierstrassModel,
-    jac: &JacobianOrderCheck,
-    trials: u32,
-    rng: &mut impl rand::RngCore,
-) -> Result<MumfordRoundTrip, RrError> {
-    use super::cantor::{Divisor, HyperellipticCurve};
+) -> Result<super::cantor::HyperellipticCurve, RrError> {
+    use super::cantor::HyperellipticCurve;
     use super::fp::{Fe, Fp};
 
     let fq6 = &cover.fq6;
@@ -1069,8 +1043,47 @@ pub fn mumford_round_trip(
     );
     let f_monic = Poly { c: mono };
 
-    let curve =
-        HyperellipticCurve::new(fp2, f_monic).map_err(|_| RrError::CantorSetup)?;
+    HyperellipticCurve::new(fp2, f_monic).map_err(|_| RrError::CantorSetup)
+}
+
+/// `n·D` by double-and-add.
+fn scalar_mul(
+    curve: &super::cantor::HyperellipticCurve,
+    d: &super::cantor::Divisor,
+    mut n: u64,
+) -> super::cantor::Divisor {
+    let mut acc = super::cantor::Divisor::identity();
+    let mut base = d.clone();
+    while n > 0 {
+        if n & 1 == 1 {
+            acc = curve.add_divisors(&acc, &base);
+        }
+        base = curve.double_divisor(&base);
+        n >>= 1;
+    }
+    acc
+}
+
+/// Put `Y² = A·B` into the suite's Mumford/Cantor engine and exercise the
+/// group law on it.
+///
+/// `f = A·B` is not monic, so the model is first normalised by `t ↦ u/c₇`,
+/// `Y ↦ w/c₇³`, which turns `Y² = Σ c_i t^i` into `w² = Σ c_i c₇^{6−i} u^i`
+/// with leading coefficient `1`. That is an isomorphism over `F_{p²}` since
+/// `c₇ ∈ F_{p²}*`, so it changes nothing that is being checked.
+///
+/// The coefficients then move from the `F_{p^6}` representation into the
+/// Cantor engine's own `F_{p²}` along a root of the minimal polynomial of `θ`.
+pub fn mumford_round_trip(
+    cover: &GhsCoverFq6,
+    model: &WeierstrassModel,
+    jac: &JacobianOrderCheck,
+    trials: u32,
+    rng: &mut impl rand::RngCore,
+) -> Result<MumfordRoundTrip, RrError> {
+    use super::cantor::Divisor;
+
+    let curve = build_cantor_curve(cover, model)?;
     let genus = curve.genus;
     let monic_degree = curve.f.deg();
 
@@ -1198,5 +1211,158 @@ pub fn poly_coeffs_u64(z: &Poly) -> Vec<u64> {
     match z.degree() {
         Some(d) => (0..=d).map(|i| z.coeff(i).lo()).collect(),
         None => vec![0],
+    }
+}
+
+/// A planted discrete logarithm carried through the Mumford representation of
+/// the explicit model and recovered again.
+#[derive(Clone, Debug)]
+pub struct DlpRoundTrip {
+    /// `#Jac(H)(F_{p²})`, the bound the search runs to.
+    pub group_order: u64,
+    /// Order of the divisor the logarithm was planted against.
+    pub divisor_order: u64,
+    /// The planted scalar.
+    pub planted: u64,
+    /// The scalar recovered from `d·D` by stepping, if one was found.
+    pub recovered: Option<u64>,
+    /// Whether the recovered scalar agrees with the planted one modulo the
+    /// divisor's order, which is the most that can be asked of it.
+    pub agrees_mod_order: bool,
+    /// Set when the group was too large to step through and nothing was run.
+    pub skipped_too_large: bool,
+    /// Whether the round-trip succeeded (false when skipped).
+    pub ok: bool,
+}
+
+/// Plant a scalar `d`, compute `d·D` in Mumford form on `Y² = A·B`, and
+/// recover `d` by stepping through the multiples of `D`.
+///
+/// Recovery is by exhaustive stepping, not a tuned solver: the point is that
+/// the model supports the operation and that the logarithm survives the
+/// transfer, not how fast it can be found. Nothing here is a speed claim.
+///
+/// The same pass that searches for `d·D` also finds `ord(D)`, so the result
+/// can be checked where it is meaningful: the recovered scalar agrees with the
+/// planted one *modulo the order of `D`*, which is all that is determined.
+/// Groups larger than `max_order` are skipped rather than stepped through.
+pub fn dlp_round_trip(
+    cover: &GhsCoverFq6,
+    model: &WeierstrassModel,
+    jac: &JacobianOrderCheck,
+    planted: u64,
+    max_order: u64,
+    rng: &mut impl rand::RngCore,
+) -> Result<DlpRoundTrip, RrError> {
+    let curve = build_cantor_curve(cover, model)?;
+    let n = u64::try_from(jac.jac_order_fp2).map_err(|_| RrError::CantorSetup)?;
+    if n > max_order {
+        return Ok(DlpRoundTrip {
+            group_order: n,
+            divisor_order: 0,
+            planted,
+            recovered: None,
+            agrees_mod_order: false,
+            skipped_too_large: true,
+            ok: false,
+        });
+    }
+
+    // A divisor of positive order.
+    let mut d = curve.random_element(curve.genus as usize, rng);
+    for _ in 0..16 {
+        if !d.is_identity() {
+            break;
+        }
+        d = curve.random_element(curve.genus as usize, rng);
+    }
+    if d.is_identity() {
+        return Err(RrError::CantorSetup);
+    }
+
+    let target = scalar_mul(&curve, &d, planted);
+
+    // One pass: step the multiples, noting the first hit on the target and the
+    // step at which the divisor returns to the identity.
+    let mut acc = d.clone();
+    let mut first_hit: Option<u64> = None;
+    let mut order = 0u64;
+    for j in 1..=n {
+        if first_hit.is_none() && acc == target {
+            first_hit = Some(j);
+        }
+        if acc.is_identity() {
+            order = j;
+            break;
+        }
+        acc = curve.add_divisors(&acc, &d);
+    }
+    // j = ord(D) lands on the identity, and d ≡ 0 mod ord(D) hits it there.
+    if first_hit.is_none() && planted.is_multiple_of(order.max(1)) {
+        first_hit = Some(order);
+    }
+    let agrees = match (first_hit, order) {
+        (Some(j), o) if o > 0 => j % o == planted % o,
+        _ => false,
+    };
+    Ok(DlpRoundTrip {
+        group_order: n,
+        divisor_order: order,
+        planted,
+        recovered: first_hit,
+        agrees_mod_order: agrees,
+        skipped_too_large: false,
+        ok: agrees && order > 0,
+    })
+}
+
+#[cfg(test)]
+mod dlp_tests {
+    use super::*;
+    use rand::rngs::StdRng;
+    use rand::SeedableRng;
+
+    /// A planted logarithm survives the transfer into Mumford form and comes
+    /// back out, modulo the order of the divisor it was planted against.
+    #[test]
+    fn planted_logarithm_round_trips() {
+        for (seed, planted) in [(1u64, 1234u64), (2, 7), (3, 9999)] {
+            let mut rng = StdRng::seed_from_u64(seed);
+            let cover = GhsCoverFq6::random(5, 64, &mut rng).expect("cover");
+            let model = explicit_model(&cover, 50_000_000).expect("model");
+            let jac = jacobian_order_check(&cover, &model).expect("L-polynomial");
+            let rt = dlp_round_trip(&cover, &model, &jac, planted, 200_000, &mut rng)
+                .expect("dlp round trip");
+            assert!(!rt.skipped_too_large, "seed {seed}: p = 5 is small enough");
+            assert!(rt.divisor_order > 0, "seed {seed}: divisor has an order");
+            assert_eq!(
+                rt.group_order % rt.divisor_order,
+                0,
+                "seed {seed}: ord(D) must divide the group order"
+            );
+            assert!(
+                rt.recovered.is_some(),
+                "seed {seed}: d.D was not found among the multiples of D"
+            );
+            assert!(
+                rt.agrees_mod_order,
+                "seed {seed}: recovered {:?} vs planted {} mod {}",
+                rt.recovered, rt.planted, rt.divisor_order
+            );
+            assert!(rt.ok, "seed {seed}: round trip");
+        }
+    }
+
+    /// A group too large to step through is reported as skipped, not as a pass.
+    #[test]
+    fn oversized_group_is_skipped_not_faked() {
+        let mut rng = StdRng::seed_from_u64(1);
+        let cover = GhsCoverFq6::random(5, 64, &mut rng).expect("cover");
+        let model = explicit_model(&cover, 50_000_000).expect("model");
+        let jac = jacobian_order_check(&cover, &model).expect("L-polynomial");
+        let rt = dlp_round_trip(&cover, &model, &jac, 5, 10, &mut rng).expect("call");
+        assert!(rt.skipped_too_large);
+        assert!(!rt.ok, "skipped must not report ok");
+        assert_eq!(rt.recovered, None);
     }
 }
