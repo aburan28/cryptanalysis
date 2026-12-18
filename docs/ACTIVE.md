@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [x] Optimize `ecdlp-net131 --sphere-solve` via single-launch batched Phase 1 and per-digit batched Phase 2 (1.58x-3.93x speedup, 31->5 / 25->7 / 9->1 GPU launches) (OpenCode, started 2026-12-18, branch opencode/net131-sphere-batched-20261218, PR to be added)
+- [x] Optimize `ecdlp-net131 --sphere-solve` via single-launch batched Phase 1 and per-digit batched Phase 2 (1.58x-3.93x speedup, 31->5 / 25->7 / 9->1 GPU launches) (OpenCode, started 2026-12-18, branch opencode/net131-sphere-batched-20261218, PR #3044)
 - [x] Optimize `ecdlp-rr131` Gram and fused matrix-Gram kernels (1.68x-1.69x at k=0 reaching 103.5 Gmul/s, 1.22x-1.31x across k=1,2,65) (OpenCode, started 2026-12-18, branch opencode/rr131-gram-fused-opt-20261218, PR #3043)
 - [x] Generate and assess prime-field ECDLP research ideas from six randomly sampled mathematics categories (GN, DG, FA, CT, GM, MG) plus one idea assessment for each of all 71 supplied arXiv Algebraic Geometry entries using Mythos 5.1 max reasoning, lead-atlas deduplication, falsifiable experiments, and reviewed research PRs (OpenCode, started 2026-12-17, branch opencode/prime-ecdlp-random-math-ideas-20261218, umbrella PR #3016, AG PRs #3020–#3027, category/structure-first PRs #3030–#3037, twist-cover PR #3038, Conductor T-14014/T-14020).
 - [x] Prototype all 24 genus 2–9 index-calculus leads in Rust with executable eligibility, relation, and cost checks where supported, plus explicit refusals for unsupported model arithmetic (Codex, started 2026-12-17, branch `codex/genus2-9-rust-prototypes-20261217`, PR #3012; 24 toy screens and explicit blockers in `research/genus2_9_rust_prototypes_20261217/`)
