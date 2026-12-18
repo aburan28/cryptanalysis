@@ -198,6 +198,90 @@ where
     Ok(((z_mod as u128 * inv_prod as u128) % ell as u128) as u64)
 }
 
+/// Scalar box reconstruction with a certified per-frequency complex error
+/// bound.  Each Fourier phase evaluator returns `(re, im, err)` with
+/// `|exact - (re+im i)| <= err`.  The routine propagates these bounds and a
+/// conservative floating-point Fourier-table bound into the final modular
+/// rounding; it fails if the reconstructed integer is ambiguous.
+pub fn scalar_box_sum_mod_ell_certified<F>(
+    term: &PackedTerm,
+    ell: u64,
+    generator: u64,
+    bases: &[u64],
+    max_volume: u128,
+    mut phase_eval: F,
+) -> Result<(u64, f64), String>
+where
+    F: FnMut(&QuadraticPhase) -> Result<(f64, f64, f64), String>,
+{
+    if ell < 3 || ell % 2 == 0 { return Err("ell must be odd prime".into()); }
+    let forms = unit_forms(term);
+    if forms.len() != bases.len() { return Err("base count mismatch".into()); }
+    let mprime = ell - 1;
+    let volume: u128 = term.axes.iter().map(|a| a.len as u128).product();
+    if volume > max_volume { return Err(format!("box volume {volume} exceeds reference limit {max_volume}")); }
+    let dlog = discrete_log_table(ell, generator);
+    for &b in bases {
+        if b == 0 || (dlog[b as usize] == 0 && b != 1 % ell) {
+            if b == 0 { return Err("zero base".into()); }
+        }
+    }
+    let mut w = Vec::with_capacity(mprime as usize);
+    let mut cur = 1u64;
+    for _ in 0..mprime {
+        w.push(cur);
+        cur = ((cur as u128 * generator as u128) % ell as u128) as u64;
+    }
+    let pi = std::f64::consts::PI;
+    let eps = f64::EPSILON;
+    // Conservative bound for one f64 Fourier coefficient W_u computed by
+    // summing mprime terms of magnitude <= ell.
+    let e_w = 8.0 * (mprime as f64) * (mprime as f64) * eps * (ell as f64) + 1e-12;
+    let mut acc_re = 0.0f64;
+    let mut acc_im = 0.0f64;
+    let mut err_sum = 0.0f64;
+    let mut non_round_abs = 0.0f64;
+    for u in 0..mprime {
+        let mut wu_re = 0.0f64;
+        let mut wu_im = 0.0f64;
+        for (j, &wj) in w.iter().enumerate() {
+            let ang = -2.0 * pi * (u as f64) * (j as f64) / (mprime as f64);
+            wu_re += wj as f64 * ang.cos();
+            wu_im += wj as f64 * ang.sin();
+        }
+        let wnorm = (wu_re * wu_re + wu_im * wu_im).sqrt();
+        let phase = packed_term_to_phase(term, ell, generator, bases, u)?;
+        let (su_re, su_im, e_u) = phase_eval(&phase)?;
+        if !(su_re.is_finite() && su_im.is_finite() && e_u.is_finite() && e_u >= 0.0) {
+            return Err("invalid certified phase evaluator result".into());
+        }
+        let s_bound = volume as f64;
+        err_sum += wnorm * e_u + s_bound * e_w + e_w * e_u;
+        // Floating-point product and accumulation roundoff bound.
+        let prod_mag = (wu_re * su_re - wu_im * su_im).abs()
+            + (wu_re * su_im + wu_im * su_re).abs();
+        non_round_abs += prod_mag;
+        acc_re += wu_re * su_re - wu_im * su_im;
+        acc_im += wu_re * su_im + wu_im * su_re;
+    }
+    let round_err = 16.0 * (mprime as f64) * eps * (non_round_abs + 1.0);
+    let total_err = err_sum / (mprime as f64) + round_err / (mprime as f64);
+    let avg_re = acc_re / (mprime as f64);
+    let _ = acc_im;
+    let rounded = avg_re.round();
+    if !rounded.is_finite() { return Err("non-finite Fourier reconstruction".into()); }
+    if total_err >= 0.5 {
+        return Err(format!("ambiguous certified scalar-box rounding: err {total_err}"));
+    }
+    let z_mod = (rounded as i128).rem_euclid(ell as i128) as u64;
+    let mut prod_bases = 1u64;
+    for &b in bases {
+        prod_bases = ((prod_bases as u128 * b as u128) % ell as u128) as u64;
+    }
+    let inv_prod = mod_pow(prod_bases, -1, ell);
+    Ok((((z_mod as u128 * inv_prod as u128) % ell as u128) as u64, total_err))
+}
+
 /// Scalar box reconstruction wired to the Section 7 all-plan evaluator.
 pub fn scalar_box_sum_mod_ell_section7(
     term: &PackedTerm,
@@ -619,6 +703,46 @@ mod tests {
             },
         ).unwrap();
         assert_eq!(got, expected);
+    }
+
+    #[test]
+    fn certified_scalar_box_rounding_bound_matches_direct() {
+        let map = AffineVectorMap::new(
+            vec![BigInt::from(0u8), BigInt::from(0u8)],
+            vec![
+                vec![BigInt::from(1u8), BigInt::from(0u8)],
+                vec![BigInt::from(0u8), BigInt::from(1u8)],
+            ],
+        ).unwrap();
+        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![] };
+        let packed = pack_edge_term(2, &[2, 2], 1, 3, &edge, &[]).unwrap();
+        let ell = 17u64;
+        let gen = 3u64;
+        let nforms = unit_forms(&packed).len();
+        let bases: Vec<u64> = (0..nforms).map(|i| {
+            let mut v = 1u64;
+            let mut e = (i as u64 * 3 + 1) % (ell - 1);
+            while e > 0 { v = ((v as u128 * gen as u128) % ell as u128) as u64; e -= 1; }
+            v
+        }).collect();
+        let (got, bound) = scalar_box_sum_mod_ell_certified(
+            &packed, ell, gen, &bases, 100_000,
+            |phase| {
+                let (r, i) = phase.naive_sum();
+                Ok((r, i, 1e-9))
+            },
+        ).unwrap();
+        let expected = direct_box_sum_mod_ell(&packed, &bases, ell).unwrap();
+        assert_eq!(got, expected);
+        assert!(bound >= 0.0 && bound < 0.5, "bound {bound}");
+        let ambiguous = scalar_box_sum_mod_ell_certified(
+            &packed, ell, gen, &bases, 100_000,
+            |phase| {
+                let (r, i) = phase.naive_sum();
+                Ok((r, i, 1.0))
+            },
+        );
+        assert!(ambiguous.is_err());
     }
 
 }
