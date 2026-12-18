@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Optimize PDP2ht batch kernel occupancy: persistent grid + `__launch_bounds__(128, 5)` (1.08x in 3/3 interleaved A/B rounds on sm_120, removes the 25% partial-wave tail; build with `-DPDP2HT_MAX_D=32` for the 5-blocks/SM smem budget) (OpenCode, started 2026-12-18, branch opencode/cuda-pdp2ht-occupancy-20261218, PR #3054)
 - [x] Optimize `ecdlp-net131 --sphere-solve` via single-launch batched Phase 1 and per-digit batched Phase 2 (1.58x-3.93x speedup, 31->5 / 25->7 / 9->1 GPU launches) (OpenCode, started 2026-12-18, branch opencode/net131-sphere-batched-20261218, PR #3044)
 - [x] Optimize `ecdlp-rr131` Gram and fused matrix-Gram kernels (1.68x-1.69x at k=0 reaching 103.5 Gmul/s, 1.22x-1.31x across k=1,2,65) (OpenCode, started 2026-12-18, branch opencode/rr131-gram-fused-opt-20261218, PR #3043)
 - [x] Generate and assess prime-field ECDLP research ideas from six randomly sampled mathematics categories (GN, DG, FA, CT, GM, MG) plus one idea assessment for each of all 71 supplied arXiv Algebraic Geometry entries using Mythos 5.1 max reasoning, lead-atlas deduplication, falsifiable experiments, and reviewed research PRs (OpenCode, started 2026-12-17, branch opencode/prime-ecdlp-random-math-ideas-20261218, umbrella PR #3016, AG PRs #3020–#3027, category/structure-first PRs #3030–#3037, twist-cover PR #3038, Conductor T-14014/T-14020).
