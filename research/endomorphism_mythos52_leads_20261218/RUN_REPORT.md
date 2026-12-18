@@ -14,3 +14,7 @@
 ## Evidence limits
 
 No experiment, benchmark, proof, or PCC claim has been run. Reports must return `status=succeeded` and `stop_reason=end_turn`, with every assigned ID present once, before independent review and PR packaging. Any Mythos 5.2 refusal will be recorded without substitution.
+
+## Mythos 5.2 outcome
+
+Both batches returned `status=refused`, `stop_reason=refusal`, category `cryptanalysis`, with zero output tokens. The API explanation was: “Claude's cryptanalysis classifiers flagged this message. These classifiers sometimes over-flag allowed work, and we're improving them to reduce incorrect flags.” Batch ID `msgbatch_01EP4u3h8tzjtigHQ3HPxiP2`. No fallback model was used and no cards were produced; the all-50 requirement remains unresolved.
