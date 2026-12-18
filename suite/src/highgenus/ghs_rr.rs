@@ -946,9 +946,9 @@ mod w4_tests {
 ///
 /// That dependency is cross-checked rather than assumed: [`Self::order_kills`]
 /// multiplies random divisors by `#Jac(H)(F_{p²})` as computed independently in
-/// [`jacobian_order_check`], which touches no `OddExt` code. A broken extension
-/// arithmetic would have to be wrong in a way that still annihilates every
-/// random divisor at exactly that order.
+/// [`jacobian_order_check`], which touches no `OddExt` code. Extension
+/// arithmetic that was itself wrong would have to be wrong in a way that still
+/// annihilates every random divisor at exactly that order.
 #[derive(Clone, Debug)]
 pub struct MumfordRoundTrip {
     /// Genus the Cantor engine infers from the monic model.
