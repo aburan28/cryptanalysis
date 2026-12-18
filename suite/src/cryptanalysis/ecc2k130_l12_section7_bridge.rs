@@ -1257,6 +1257,96 @@ pub fn evaluate_phase_box_numerator_production(
     evaluate_phase_box_numerator(phase, &cfg)
 }
 
+/// Streaming production runner for the all-plan Section 7 dyadic numerator.
+/// Precomputes the theta-box data and full smoothing-plan list once, then
+/// walks each plan's retained rectangles while reusing the plan transport.
+pub struct Section7ProductionRunner {
+    pub phase: QuadraticPhase,
+    pub cfg: Section7BoxConfig,
+    pub plans: Vec<Vec<TagMode>>,
+    pub theta_data: ThetaBoxData,
+    pub a_box: Vec<i64>,
+    pub b: Vec<u64>,
+    pub pi_ratio: QRat,
+    pub retention_bound: QRat,
+}
+
+impl Section7ProductionRunner {
+    /// Build a runner with explicit config (used by scaled validations).
+    pub fn new_with_config(phase: QuadraticPhase, cfg: Section7BoxConfig) -> Result<Self, String> {
+        let theta_data = quadratic_phase_to_theta_data(&phase)?;
+        let a_box: Vec<i64> = phase.box_axes.iter()
+            .map(|ax| ax.low.checked_sub(1).ok_or("box start overflow".to_string()))
+            .collect::<Result<Vec<_>, _>>()?;
+        let b: Vec<u64> = phase.box_axes.iter().map(|ax| ax.len).collect();
+        let plans = smoothing_plans(cfg.precision, &b)?;
+        let pi_ratio = cfg.resolved_pi_ratio();
+        let retention_bound = cfg.resolved_retention_bound();
+        Ok(Self { phase, cfg, plans, theta_data, a_box, b, pi_ratio, retention_bound })
+    }
+
+    /// Build a runner using the exact Lean `ThetaBox.certified_box` settings.
+    pub fn new_lean_production(phase: QuadraticPhase, precision: u64) -> Result<Self, String> {
+        let cfg = Section7BoxConfig::lean_production(precision)?;
+        Self::new_with_config(phase, cfg)
+    }
+
+    /// Exact expected rectangle count for the full production cutoff.
+    pub fn expected_cells(&self) -> Result<usize, String> {
+        self.expected_cells_with_limit(None)
+    }
+
+    pub fn expected_cells_with_limit(&self, upper_sq_limit_override: Option<u128>) -> Result<usize, String> {
+        let mut n = 0usize;
+        for plan in &self.plans {
+            let rects = match upper_sq_limit_override {
+                Some(lim) => rectangles_with_limit(self.cfg.precision, plan, lim)?,
+                None => rectangles(self.cfg.precision, plan)?,
+            };
+            n += rects.len();
+        }
+        Ok(n)
+    }
+
+    /// Execute the full runner with Lean production settings.
+    pub fn run(&self) -> Result<(GaussianInt, usize), String> {
+        self.run_with_limit(None, None)
+    }
+
+    /// Execute with an optional rectangle-cutoff override and an optional
+    /// progress callback `(plan_index, cell_count)` for long jobs.
+    pub fn run_with_limit(
+        &self,
+        upper_sq_limit_override: Option<u128>,
+        mut progress: Option<&mut dyn FnMut(usize, usize)>,
+    ) -> Result<(GaussianInt, usize), String> {
+        let mut numerator = GaussianInt::zero();
+        let mut cells = 0usize;
+        for (pi, plan) in self.plans.iter().enumerate() {
+            let tr = transport_for_plan(
+                &self.theta_data.a_int, self.theta_data.modulus, &self.b, plan,
+            )?;
+            let rects = match upper_sq_limit_override {
+                Some(lim) => rectangles_with_limit(self.cfg.precision, plan, lim)?,
+                None => rectangles(self.cfg.precision, plan)?,
+            };
+            for v in &rects {
+                let (num, _) = evaluate_cell_numerator_with_transport(
+                    &tr, &self.a_box, &self.b, &self.theta_data.l, &self.theta_data.d,
+                    plan, v, self.cfg.precision, self.cfg.taylor_order,
+                    &self.retention_bound, &self.pi_ratio,
+                )?;
+                numerator = numerator.add(&num);
+                cells += 1;
+                if let Some(cb) = progress.as_deref_mut() {
+                    cb(pi, cells);
+                }
+            }
+        }
+        Ok((numerator, cells))
+    }
+}
+
 /// Evaluate one Section 7 plan-rectangle cell value by summing its retained
 /// sites through the Moment centered readout.
 pub fn evaluate_cell_moment_with_transport(
@@ -1901,6 +1991,44 @@ mod tests {
         assert!(pi > BigRational::from_integer(BigInt::from(3u8)));
         assert!(pi < BigRational::from_integer(BigInt::from(4u8)));
         assert!(Section7BoxConfig::lean_production(0).is_err());
+    }
+
+    #[test]
+    fn production_runner_plan_counts_and_scaled_execution_match() {
+        let phase = QuadraticPhase::new(
+            1,
+            17,
+            vec![vec![1i64]],
+            vec![1i64],
+            1,
+            vec![crate::cryptanalysis::ecc2k130_l12_phase::BoxAxis { low: 0, len: 1 }],
+        ).unwrap();
+        // Production P=1 enumeration count without executing huge Taylor order.
+        let prod = Section7ProductionRunner::new_lean_production(phase.clone(), 1).unwrap();
+        assert_eq!(prod.plans.len(), 9);
+        assert_eq!(prod.expected_cells().unwrap(), 1 + 8 * {
+            let mut n = 0usize;
+            for j1 in 1..=32u64 { for j2 in 1..=32u64 { if j1*j1 + j2*j2 <= 1024 { n += 1; } } }
+            n
+        });
+        // Scaled config execution through the streaming runner.
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(qrat(314159, 100000)),
+            retention_bound_override: Some(qrat(1, 1)),
+        };
+        let runner = Section7ProductionRunner::new_with_config(phase.clone(), cfg.clone()).unwrap();
+        let mut steps = 0usize;
+        let mut cb = |_pi: usize, _cells: usize| { steps += 1; };
+        let (num, cells) = runner.run_with_limit(Some(2), Some(&mut cb)).unwrap();
+        assert_eq!(cells, 9);
+        assert_eq!(steps, 9);
+        let (direct_num, direct_cells) = evaluate_phase_plans_numerator_with_limit(
+            &phase, &runner.plans, &cfg, Some(2),
+        ).unwrap();
+        assert_eq!(cells, direct_cells);
+        assert_eq!(num, direct_num);
     }
 
 }
