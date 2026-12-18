@@ -2088,6 +2088,7 @@ mod transfer_tests {
                 .expect("transfer of d·P");
             let rec = bsgs(&ctx.curve, &img_p, &img_q, order)
                 .expect("recovery must succeed");
+            eprintln!("  planted d = {d:<8} ord(image) = {order:<8} recovered = {rec}");
             assert_eq!(
                 rec,
                 d % order,
