@@ -197,7 +197,35 @@ fn scaled_koblitz_recovers_nontrivial_order_and_log() {
     let q = multiples[k].clone();
     assert_ne!(q, point_neg(&p), "Q must not be -P for nontrivial log");
     let order = BigUint::from(r);
-    let mut oracle = DirectOmegaPrefix { omega: ToyOmega::new(&curve, p.clone(), q.clone(), &order) };
+    // Section 5 digit-box prefix decomposition (radix 17, d=2) drives the
+    // live Section 4.6 oracle for arbitrary queried N.
+    let omega = std::cell::RefCell::new(ToyOmega::new(&curve, p.clone(), q.clone(), &order));
+    let radix = 17u64;
+    let ndigits = 2usize;
+    let mut oracle = crate::cryptanalysis::ecc2k130_l12_digitprefix::DigitBoxPrefixOracle {
+        ctx: F2Ctx { irr: &irr, m: 8 },
+        radix,
+        digits: ndigits,
+        box_eval: move |shift: PrefixShift, bx: &crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox| {
+            let mut om = omega.borrow_mut();
+            let mut acc = om.net.ctx.zero();
+            for i_u in crate::cryptanalysis::ecc2k130_l12_digitprefix::digit_box_indices(bx, radix, ndigits)? {
+                let i_big = BigInt::from_biguint(Sign::Plus, i_u);
+                let w = match shift {
+                    PrefixShift::Zero => {
+                        if om.net.w(&i_big, &BigInt::zero()).is_zero() {
+                            om.net.ctx.one()
+                        } else {
+                            om.net.ctx.zero()
+                        }
+                    }
+                    PrefixShift::MinusE2 => om.omega_search(&i_big),
+                };
+                acc = om.net.ctx.add(&acc, &w);
+            }
+            Ok(acc)
+        },
+    };
     let ord = search_order_from_prefix(&mut oracle, &order).expect("order search");
     assert_eq!(ord.value, order);
     match search_log_from_prefix_distinguished(&mut oracle, &ord.value) {

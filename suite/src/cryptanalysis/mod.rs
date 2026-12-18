@@ -180,6 +180,7 @@ pub mod ecc2k130_l12_real_columns;
 pub mod ecc2k130_l12_vectors;
 pub mod ecc2k130_l12_edges;
 pub mod ecc2k130_l12_digitboxes;
+pub mod ecc2k130_l12_digitprefix;
 pub mod ecc2k130_l12_boxsum;
 pub mod ecc2k130_l12_exponents;
 pub mod ecc2k130_l12_thetaexp;
