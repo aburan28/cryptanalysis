@@ -19,6 +19,10 @@ Missing: general `Fp^n`, extension-field Semaev systems, relation solver, comple
 
 `PROTOCOL_REVIEW.md` rejects the initial draft for execution. It confirms the central j=0, j=1728, transport, and Fp3 formulas but requires corrected implementation costs, same-base compatibility classes, genuine planted secrecy, one-sided statistical gates, Frobenius fixed-point handling, null-arm subgroup definitions, and censoring/multiplicity rules. Mythos revision request `special-endomorphism-ic-revision-mythos51-20261218` is pending. Driver infrastructure is being implemented with unfinished stages explicitly `BLOCKED`.
 
+## Driver validation
+
+`suite/examples/special_endomorphism_ic_experiment.rs` implements frozen RNG streams, secret-withheld planting, A/B pair tables, NF/OC/OI/T/Rnd arms, counters including square roots, dense rank certificates with reversed-pivot replay, arbitrary-target verification, and JSONL replay roots. All 7 driver tests pass after corrections to the B eigenvalue, nonzero planting, pair normalization, identical-base checks, and cofactor-scaled relation verification. C/Fp3, rho/GLV, R0, frozen 32-bit instances, null/generic panels, combined W, statistical gates, and the complete six-target endpoint remain `BLOCKED`.
+
 ## Evidence limits
 
 No experiment, benchmark, proof, or PCC claim has run. The protocol and seeds will be frozen before execution, and a durable GCS plus `/Volumes/data` checkpoint will precede measurements.
