@@ -1248,6 +1248,15 @@ pub fn evaluate_phase_box_numerator(
     evaluate_phase_plans_numerator_with_limit(phase, &plans, cfg, None)
 }
 
+/// Lean production configuration numerator entry point for a phase box.
+pub fn evaluate_phase_box_numerator_production(
+    phase: &QuadraticPhase,
+    precision: u64,
+) -> Result<(GaussianInt, usize), String> {
+    let cfg = Section7BoxConfig::lean_production(precision)?;
+    evaluate_phase_box_numerator(phase, &cfg)
+}
+
 /// Evaluate one Section 7 plan-rectangle cell value by summing its retained
 /// sites through the Moment centered readout.
 pub fn evaluate_cell_moment_with_transport(
@@ -1355,6 +1364,36 @@ pub struct Section7BoxConfig {
     pub pi_ratio_override: Option<QRat>,
     /// Override of the retained-site ell bound (defaults to `70^2 P`).
     pub retention_bound_override: Option<QRat>,
+}
+
+impl Section7BoxConfig {
+    /// Lean `ThetaBox.certified_box` production settings:
+    /// precision `P`, Taylor order `2^22 * P`, `piApprox P`, and retained
+    /// ell bound `70^2 * P`.
+    pub fn lean_production(P: u64) -> Result<Self, String> {
+        let order = (1usize << 22)
+            .checked_mul(P as usize)
+            .ok_or_else(|| "Taylor order exceeds usize".to_string())?;
+        if P == 0 { return Err("precision P must be positive".into()); }
+        Ok(Self {
+            precision: P,
+            taylor_order: order,
+            pi_ratio_override: None,
+            retention_bound_override: None,
+        })
+    }
+
+    /// Resolved `piApprox P` rational (or explicit override).
+    pub fn resolved_pi_ratio(&self) -> QRat {
+        self.pi_ratio_override.clone().unwrap_or_else(|| pi_approx(self.precision))
+    }
+
+    /// Resolved `70^2 P` retention bound (or explicit override).
+    pub fn resolved_retention_bound(&self) -> QRat {
+        self.retention_bound_override.clone().unwrap_or_else(|| {
+            BigRational::from_integer(BigInt::from(70u64 * 70u64 * self.precision))
+        })
+    }
 }
 
 /// Sum the Moment cell values over an explicit list of smoothing plans and
@@ -1849,6 +1888,19 @@ mod tests {
         let allowance = 2.0f64.powf(cfg.precision as f64 / 20.0)
             * 2.0 * 2.0f64.powi(-(cfg.precision as i32));
         assert!(err <= cells as f64 * allowance + 1e-12, "err {err} bound {}", cells as f64 * allowance);
+    }
+
+    #[test]
+    fn lean_production_config_resolves_theta_box_budget_formulas() {
+        let cfg = Section7BoxConfig::lean_production(2).unwrap();
+        assert_eq!(cfg.precision, 2);
+        assert_eq!(cfg.taylor_order, (1usize << 22) * 2);
+        assert_eq!(cfg.resolved_retention_bound(), BigRational::from_integer(BigInt::from(2 * 70 * 70)));
+        // piApprox(2) is a rational strictly between 3 and 4.
+        let pi = cfg.resolved_pi_ratio();
+        assert!(pi > BigRational::from_integer(BigInt::from(3u8)));
+        assert!(pi < BigRational::from_integer(BigInt::from(4u8)));
+        assert!(Section7BoxConfig::lean_production(0).is_err());
     }
 
 }
