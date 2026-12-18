@@ -10,6 +10,10 @@ use num_traits::{One, Zero};
 
 use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
 use crate::cryptanalysis::ecc2k130_l12_pack::{PackedAxis, PackedTerm};
+use crate::binary_ecc::f2m::F2mElement;
+use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
+use num_bigint::BigUint;
+use num_traits::One as _One;
 
 fn unit_forms(term: &PackedTerm) -> Vec<&RationalQuadratic> {
     let mut v: Vec<&RationalQuadratic> = Vec::new();
@@ -227,6 +231,181 @@ pub fn factorized_packed_box_sum_mod_ell(
     Ok(total)
 }
 
+fn geom_sum_f2m(ctx: F2Ctx<'_>, ratio: &F2mElement, len: u64) -> Result<F2mElement, String> {
+    if len == 0 { return Ok(ctx.zero()); }
+    let one = ctx.one();
+    if ratio == &one {
+        return Ok(if len % 2 == 1 { one } else { ctx.zero() });
+    }
+    let rn = ctx.pow(ratio, &BigUint::from(len));
+    let num = ctx.add(&one, &rn);
+    let den = ctx.add(&one, ratio);
+    if den.is_zero() { return Err("zero F2m geometric denominator".into()); }
+    Ok(ctx.mul(&num, &ctx.inv(&den)))
+}
+
+fn pow_f2m_signed(ctx: F2Ctx<'_>, base: &F2mElement, exp: &BigInt) -> Result<F2mElement, String> {
+    if base.is_zero() {
+        if exp.is_zero() { return Ok(ctx.one()); }
+        if *exp > BigInt::zero() { return Ok(ctx.zero()); }
+        return Err("zero F2m base with negative exponent".into());
+    }
+    let group = (BigInt::one() << (ctx.m as usize)) - BigInt::one();
+    let mut r = exp % &group;
+    if r < BigInt::zero() { r += &group; }
+    let e: BigUint = r.to_string().parse().map_err(|_| "bad exponent".to_string())?;
+    Ok(ctx.pow(base, &e))
+}
+
+/// Direct `F_{2^m}` sparse connected-component evaluation of a packed-term
+/// box sum.  This is the field-level analogue of the modular factorization
+/// and avoids auxiliary-prime CRT for bounded digit boxes.
+pub fn factorized_packed_box_sum_f2m(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases: &[F2mElement],
+) -> Result<F2mElement, String> {
+    let forms = unit_forms(term);
+    if forms.len() != bases.len() { return Err("base/form count mismatch".into()); }
+    if bases.iter().any(|b| b.is_zero()) {
+        return Err("factorized F2m sum requires nonzero bases".into());
+    }
+    let n = term.axes.len();
+    let mut is_fixed = vec![false; n];
+    let mut fixed_val = vec![0i64; n];
+    for i in 0..n {
+        if term.axes[i].len == 1 {
+            is_fixed[i] = true;
+            fixed_val[i] = term.axes[i].low;
+        }
+    }
+    let mut baseline = vec![0i64; n];
+    for i in 0..n { if is_fixed[i] { baseline[i] = fixed_val[i]; } }
+    let mut base_factor = ctx.one();
+    for (rho, f) in forms.iter().enumerate() {
+        let e = eval_int(f, &baseline)?;
+        base_factor = ctx.mul(&base_factor, &pow_f2m_signed(ctx, &bases[rho], &BigInt::from(e))?);
+    }
+    let free: Vec<usize> = (0..n).filter(|&i| !is_fixed[i]).collect();
+    let mut adj = vec![vec![false; n]; n];
+    for &i in &free {
+        for &j in &free {
+            if i == j { continue; }
+            if forms.iter().any(|f| !f.q[i][j].is_zero() || !f.q[j][i].is_zero()) {
+                adj[i][j] = true;
+            }
+        }
+    }
+    let mut seen = vec![false; n];
+    let mut total = base_factor;
+    for &start in &free {
+        if seen[start] { continue; }
+        let mut comp = Vec::new();
+        let mut stack = vec![start];
+        seen[start] = true;
+        while let Some(u) = stack.pop() {
+            comp.push(u);
+            for &v in &free {
+                if !seen[v] && adj[u][v] { seen[v] = true; stack.push(v); }
+            }
+        }
+        let linear_only = comp.len() == 1
+            && forms.iter().all(|f| f.q[comp[0]][comp[0]].is_zero());
+        let comp_sum = if linear_only {
+            let i = comp[0];
+            let len = term.axes[i].len;
+            let low = term.axes[i].low;
+            let mut x0 = baseline.clone();
+            let mut x1 = baseline.clone();
+            x0[i] = 0;
+            x1[i] = 1;
+            let v0: Vec<i64> = forms.iter().map(|f| eval_int(f, &x0)).collect::<Result<_, _>>()?;
+            let v1: Vec<i64> = forms.iter().map(|f| eval_int(f, &x1)).collect::<Result<_, _>>()?;
+            let mut const_contrib = ctx.one();
+            let mut ratio = ctx.one();
+            for (rho, _f) in forms.iter().enumerate() {
+                let slope = (v1[rho] as i128 - v0[rho] as i128) as i64;
+                let e_low = (slope as i128) * (low as i128);
+                const_contrib = ctx.mul(
+                    &const_contrib,
+                    &pow_f2m_signed(ctx, &bases[rho], &BigInt::from(e_low))?,
+                );
+                ratio = ctx.mul(
+                    &ratio,
+                    &pow_f2m_signed(ctx, &bases[rho], &BigInt::from(slope))?,
+                );
+            }
+            let g = geom_sum_f2m(ctx, &ratio, len)?;
+            ctx.mul(&const_contrib, &g)
+        } else {
+            let mut vol: u128 = 1;
+            for &i in &comp {
+                vol = vol.checked_mul(term.axes[i].len as u128)
+                    .ok_or_else(|| "component volume overflow".to_string())?;
+            }
+            if vol > 2_000_000 {
+                return Err(format!("factorized F2m component too large: volume {vol}"));
+            }
+            let mut x = baseline.clone();
+            let mut comp_sum = ctx.zero();
+            fn rec(
+                k: usize,
+                comp: &[usize],
+                term: &PackedTerm,
+                forms: &[&RationalQuadratic],
+                baseline: &[i64],
+                ctx: F2Ctx<'_>,
+                bases: &[F2mElement],
+                x: &mut [i64],
+                sum: &mut F2mElement,
+            ) -> Result<(), String> {
+                if k == comp.len() {
+                    let mut prod = ctx.one();
+                    for (rho, f) in forms.iter().enumerate() {
+                        let e = eval_int(f, x)? - eval_int(f, baseline)?;
+                        prod = ctx.mul(&prod, &pow_f2m_signed(ctx, &bases[rho], &BigInt::from(e))?);
+                    }
+                    *sum = ctx.add(sum, &prod);
+                    return Ok(());
+                }
+                let axis = comp[k];
+                let ax = &term.axes[axis];
+                for j in 0..ax.len {
+                    x[axis] = ax.low + j as i64;
+                    rec(k + 1, comp, term, forms, baseline, ctx, bases, x, sum)?;
+                }
+                x[axis] = 0;
+                Ok(())
+            }
+            rec(0, &comp, term, &forms, &baseline, ctx, bases, &mut x, &mut comp_sum)?;
+            comp_sum
+        };
+        total = ctx.mul(&total, &comp_sum);
+    }
+    Ok(total)
+}
+
+/// Evaluate one real-profile digit box through the real packed-term provider
+/// and branch-node bases.  Length-one digit boxes (e.g. `N=1`) factor into
+/// small independent components after fixing the digit axis.
+pub fn evaluate_profile_box_f2m_factorized(
+    ctx: F2Ctx<'_>,
+    provider: &crate::cryptanalysis::ecc2k130_l12_profile_provider::Ecc2k130BoxPackedProvider,
+    shift: crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift,
+    bx: &crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox,
+    bases: &[F2mElement],
+) -> Result<(F2mElement, usize), String> {
+    if bx.axes.iter().any(|&l| l != 1) {
+        return Err("direct F2m factorization currently supports length-one digit boxes".into());
+    }
+    let terms = provider.packed_terms_for_box(shift, bx)?;
+    let mut acc = ctx.zero();
+    for term in &terms {
+        acc = ctx.add(&acc, &factorized_packed_box_sum_f2m(ctx, term, bases)?);
+    }
+    Ok((acc, terms.len()))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -282,4 +461,156 @@ mod tests {
         assert!(all_ok > 0);
         let _ = box_power_sum_mod_ell_from_exponents;
     }
+    #[test]
+    fn factorized_f2m_sum_matches_direct_on_small_term_and_real_profile_term() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            branch_bases_at_node, Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use crate::cryptanalysis::ecc2k130_l12_branch::BranchNet;
+        use crate::cryptanalysis::ecc2k130_l12_marks::choose_marks;
+        use crate::cryptanalysis::ecc2k130_l12_solve::{solve_anchor_series, AnchorTarget};
+        use num_bigint::BigUint;
+
+        // Small F2^8 direct-vs-factorized check.
+        let irr8 = IrreduciblePoly::deg_8();
+        let ctx8 = F2Ctx { irr: &irr8, m: 8 };
+        let map = AffineVectorMap::new(vec![BigInt::from(0u8)], vec![vec![BigInt::from(1u8)]]).unwrap();
+        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![] };
+        let term8 = pack_edge_term(1, &[2], 0, 1, &edge, &[]).unwrap();
+        let forms8 = unit_forms(&term8);
+        let bases8: Vec<F2mElement> = (0..forms8.len())
+            .map(|i| F2mElement::from_bit_positions(&[0, (i as u32 % 5) + 1], 8))
+            .collect();
+        // Direct enumeration in F2^8 over all axes.
+        let mut direct = ctx8.zero();
+        let mut x8 = vec![0i64; term8.axes.len()];
+        fn rec8(
+            axis: usize,
+            term: &PackedTerm,
+            forms: &[&RationalQuadratic],
+            bases: &[F2mElement],
+            ctx: F2Ctx<'_>,
+            x: &mut [i64],
+            acc: &mut F2mElement,
+        ) {
+            if axis == term.axes.len() {
+                let mut prod = ctx.one();
+                for (rho, f) in forms.iter().enumerate() {
+                    let e = eval_int(f, x).unwrap();
+                    let group = BigInt::from(255u16);
+                    let mut ei = BigInt::from(e) % &group;
+                    if ei < BigInt::zero() { ei += &group; }
+                    let ebu: BigUint = ei.to_string().parse().unwrap();
+                    prod = ctx.mul(&prod, &ctx.pow(&bases[rho], &ebu));
+                }
+                *acc = ctx.add(acc, &prod);
+                return;
+            }
+            let ax = &term.axes[axis];
+            for j in 0..ax.len {
+                x[axis] = ax.low + j as i64;
+                rec8(axis + 1, term, forms, bases, ctx, x, acc);
+            }
+        }
+        rec8(0, &term8, &forms8, &bases8, ctx8, &mut x8, &mut direct);
+        let fact8 = factorized_packed_box_sum_f2m(ctx8, &term8, &bases8).unwrap();
+        assert_eq!(fact8, direct);
+
+        // Real ECC2K-130 first edge term in F2^131 with actual branch bases.
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
+        let terms = provider.specialized_terms_for_box(PrefixShift::Zero, &boxes[0]).unwrap();
+        let packed = provider.pack_specialized_term(&boxes[0], &terms[0]).unwrap();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let marks = choose_marks(ctx, 1).unwrap();
+        let zeta = marks[0].zeta.clone();
+        let target = AnchorTarget {
+            a: ctx.add(&zeta, &ctx.one()),
+            r0: ctx.square(&zeta),
+            s: ctx.add(&ctx.square(&zeta), &ctx.one()),
+        };
+        let anchor = solve_anchor_series(ctx, &marks[0], &target, 2).unwrap();
+        let net = BranchNet::new(ctx, anchor.t.clone(), anchor.g.clone(), vec![anchor.u.clone(); cols.s0]).unwrap();
+        let mut node = ctx.one();
+        let mut bases = branch_bases_at_node(ctx, &net, &node);
+        // Find a node with all branch bases nonzero.
+        let mut tries = 0;
+        while bases.iter().any(|b| b.is_zero()) && tries < 32 {
+            tries += 1;
+            node = ctx.add(&node, &ctx.one());
+            bases = branch_bases_at_node(ctx, &net, &node);
+        }
+        assert!(!bases.iter().any(|b| b.is_zero()), "no all-nonzero node found");
+        let mut n_ok = 0usize;
+        for t in &packed {
+            if forms_for_eq(t) != bases.len() { continue; }
+            let v = factorized_packed_box_sum_f2m(ctx, t, &bases).unwrap();
+            assert_eq!(v.m_value(), 131);
+            n_ok += 1;
+        }
+        assert!(n_ok > 0);
+        fn forms_for_eq(term: &PackedTerm) -> usize { unit_forms(term).len() }
+    }
+
+    #[test]
+    #[ignore = "expensive full 344 packed-term real-profile evaluation; run explicitly"]
+    fn real_profile_n1_prefix_value_in_f2m_via_factorized_provider() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            branch_bases_at_node, Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use crate::cryptanalysis::ecc2k130_l12_branch::BranchNet;
+        use crate::cryptanalysis::ecc2k130_l12_marks::choose_marks;
+        use crate::cryptanalysis::ecc2k130_l12_solve::{solve_anchor_series, AnchorTarget};
+        use num_bigint::BigUint;
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let marks = choose_marks(ctx, 1).unwrap();
+        let zeta = marks[0].zeta.clone();
+        let target = AnchorTarget {
+            a: ctx.add(&zeta, &ctx.one()),
+            r0: ctx.square(&zeta),
+            s: ctx.add(&ctx.square(&zeta), &ctx.one()),
+        };
+        let anchor = solve_anchor_series(ctx, &marks[0], &target, 2).unwrap();
+        let net = BranchNet::new(ctx, anchor.t.clone(), anchor.g.clone(), vec![anchor.u.clone(); cols.s0]).unwrap();
+        let mut node = ctx.one();
+        let mut bases = branch_bases_at_node(ctx, &net, &node);
+        let mut tries = 0;
+        while bases.iter().any(|b| b.is_zero()) && tries < 32 {
+            tries += 1;
+            node = ctx.add(&node, &ctx.one());
+            bases = branch_bases_at_node(ctx, &net, &node);
+        }
+        assert!(!bases.iter().any(|b| b.is_zero()));
+        let (val_zero, nterms_zero) = evaluate_profile_box_f2m_factorized(
+            ctx, &provider, PrefixShift::Zero, &boxes[0], &bases,
+        ).unwrap();
+        assert_eq!(nterms_zero, 344);
+        let (val_minus, nterms_minus) = evaluate_profile_box_f2m_factorized(
+            ctx, &provider, PrefixShift::MinusE2, &boxes[0], &bases,
+        ).unwrap();
+        assert_eq!(nterms_minus, 344);
+        eprintln!(
+            "real profile N=1 F2^131 factorized prefix values: S0_zero_nonzero={} Sminus_nonzero={} terms={}/{}",
+            !val_zero.is_zero(), !val_minus.is_zero(), nterms_zero, nterms_minus
+        );
+        assert!(val_zero.m_value() == 131 && val_minus.m_value() == 131);
+    }
+
 }
