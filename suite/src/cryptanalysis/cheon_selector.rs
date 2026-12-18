@@ -64,14 +64,14 @@ impl SelectorStats {
     /// Production charged operations added by the selector itself.
     /// Verification cells (dev-phase brute-force cross-check) are reported
     /// separately and excluded from production totals.
-    fn charged_ops(&self) -> u64 {
+    pub(crate) fn charged_ops(&self) -> u64 {
         self.selector_probes + self.u0v0_exact_divisions
     }
 }
 
-struct SelectorCellSet {
-    accepted: Vec<(i64, i64)>,
-    zero_denominator: bool,
+pub(crate) struct SelectorCellSet {
+    pub(crate) accepted: Vec<(i64, i64)>,
+    pub(crate) zero_denominator: bool,
 }
 
 /// Modular inverse for any modulus (extended Euclid).  The suite's
@@ -103,7 +103,7 @@ fn mod_inverse_u64(a: u64, m: u64) -> Option<u64> {
 /// Exact accepted-cell set of the ordinate box for one same-sign
 /// representative pair.  Returns `(j,k)` in box order (j outer ascending,
 /// k inner ascending), so downstream dependency order matches the box.
-fn selector_cell_set(
+pub(crate) fn selector_cell_set(
     p: u64,
     sigma: i64,
     tau: i64,
@@ -372,6 +372,7 @@ pub(crate) fn search_pair_selector(
                         lift,
                         config.relation_bound,
                         &mut totals,
+                        false,
                     )?);
                 }
             }
@@ -503,6 +504,7 @@ pub(crate) fn evaluate_cell_selector(
                     &line_system,
                     &conic_system,
                     &higher_system,
+                    None,
                 );
             }
         }

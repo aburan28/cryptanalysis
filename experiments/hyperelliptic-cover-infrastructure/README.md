@@ -88,13 +88,39 @@ construction and not a full quartic Jacobian solver. [pcc:unverified]
 
 ## Crypto-owned corpus and oracle evidence
 
+### Catalog snapshots and source records
+
+The [November 19 package receipt](package-replay-receipt-2026-11-19.json)
+and the November 28 odd catalog producer below describe different builds.
+The [source manifest](source-parity.json) records a separate comparison of
+library files. Its hashes cannot establish which catalog a package contained.
+
+For comparison, [crypto at `aee83dcb67c`](https://github.com/isogeny-labs/crypto/tree/aee83dcb67c7676a1df20f464176e76f2108e0b9/docs/curves)
+on December 17, 2026 contained the following files. The counts come from
+the saved summaries. The [provenance audit](https://github.com/isogeny-labs/crypto/pull/8544)
+checks file identity only.
+
+| Catalog | Recorded producer | Bytes | Maps | Named records marked supported |
+| --- | --- | ---: | ---: | ---: |
+| Binary | `5829623030e4b1a71b870b4cff25f99e846e2a37` | 501,724 | 178 | 149 of 149 |
+| Odd | `13a26504db9a45f1e8763ceddbdbd619d70e0d01` | 26,139,014 | 33,767 | 850 of 1,126 |
+
+The binary receipt matches the 21 files at its recorded producer. The two
+Cargo files differ in the December snapshot. The odd catalog's 33-file
+manifest records a different `src/cryptanalysis/mod.rs` from its named
+producer. The catalog also differs from the workflow's SHA-256 pin. Treat
+the odd producer ID as a recorded claim pending reconciliation.
+
+### Historical package and catalog records
+
 The normalized-cover library components are the typed projective Edwards
 adapter and its composed quadratic-cover runtime from clean crypto producer
 `0ef48efe0ae9593e2420f3b3795e6b5530684606`. The same files retain the
 Montgomery adapter and composition, while their direct cover dependency stays
 pinned to `5c6e43a6f0cffe0afc4c962ff54056716cf6437e` and balanced arithmetic stays
-pinned to `153ac585d3b1ece0ebb0d49312b13267f651c94b`. The current binary catalog
-successor was cleanly regenerated from producer
+pinned to `153ac585d3b1ece0ebb0d49312b13267f651c94b`.
+
+The November 19, 2026 binary catalog was generated from producer
 `e0ae0fe5d09c0492a8b50600e88d0b9da68afef1` and is carried by final package
 head `22f195741f2f68f37e56ffe134fe2b48fe172245`. The exact
 `docs/curves/binary-subgroup-transfer-certificates.json` bytes are 500,924
@@ -115,8 +141,9 @@ other 48 remain explicitly unknown rather than being promoted from
 probable-prime metadata. This repository cites those crypto-owned bytes and
 does not copy them. [pcc:unverified]
 
-Clean crypto producer `0ef48efe0ae9593e2420f3b3795e6b5530684606`
-generated the current 25,939,897-byte odd-characteristic corpus at SHA-256
+The [canonical replay receipt](https://github.com/isogeny-labs/crypto/blob/aee83dcb67c7676a1df20f464176e76f2108e0b9/research/curve_transfer_infrastructure_20261118/odd-transfer-catalog-canonical-replay-0ef48efe.json)
+names the November 28, 2026 producer `0ef48efe0ae9593e2420f3b3795e6b5530684606`
+for the 25,939,897-byte odd-characteristic corpus with SHA-256
 `fc6c144a1dffde21c0a25186d6cfcd607c2028660ada7afbaba33bb4fb928728`.
 Its framed source digest is
 `ce15e6cdcf45735cb0368ddd75d6538a0b22a69b6393d6f08b0ad8c5c2a89752`.
@@ -195,11 +222,11 @@ shapes. The retention-bound artifact expires on 2027-02-17. This is
 same-implementation package-integrity evidence, not signed standing,
 independent mathematics, a stable public release, a packaged run of the full
 fixed-`GF(8)` integration-test oracle, a Jacobian solver, or speed evidence.
-It predates both the `8c948314...` successor and the current `0ef48efe...`
-odd corpus and does not replay either from an installed current-head package.
+The November 19 receipt predates both the `8c948314...` and `0ef48efe...`
+odd catalogs. Neither later catalog was replayed from that package.
 [pcc:unverified]
 
-The current inventory contains 32,262 direct-prime maps and retains exactly
+The `0ef48efe...` inventory contains 32,262 direct-prime maps and retains exactly
 two live 73-bit pilot rows over `p=5902977611310272157103` under the strict
 Sorenson--Webster `psi_13` bound. Its named-record partition leaves 258
 proof-range gaps, 9 extension-backend gaps, and one invalid generator. The
@@ -359,7 +386,15 @@ full-Jacobian index calculus, scaling, or a speed result. See the mirrored
 
 ## Source parity
 
-The latest mirrored implementation source is merged crypto producer
+The November 30 v3 [manifest](source-parity.json) records 13 mirror files.
+At [`3f3c426fb`](https://github.com/isogeny-labs/cryptanalysis/tree/3f3c426fb4a77223c28356f7b569b2954214ca5f),
+12 of 13 files match their recorded mirror SHA-256. The exception is
+`suite/src/binary_ecc/mod.rs`. [Commit `7e2c5e335`](https://github.com/isogeny-labs/cryptanalysis/commit/7e2c5e3359cd9ba4b0e023fe721df4b25e8cea1a)
+changed its hash from the recorded `6132f6c2…` in the parent to
+`b266cf9a…`. The table below records the historical pins.
+The proposed source refresh is tracked separately in [#2752](https://github.com/isogeny-labs/cryptanalysis/pull/2752).
+
+The v3 manifest identifies crypto producer
 `4b1134d7066c9efcb68ad549bc1ceb52953b6a4c` for the byte-exact genus-three
 rational cover and adapted prime-module routing. The projective Edwards and
 Montgomery model adapters and their composed quadratic covers retain their
@@ -394,9 +429,9 @@ checkout and compare the recorded source bytes.
 
 Cryptanalysis commit `948a52864659314d8aaeb60747bac1323dff68b7`
 subsequently widened the binary HCDLP rho start-scalar and step-budget handling.
-That current-tree custody record is an unrelated binary successor, not Edwards
-evidence and not byte-exact crypto parity; the manifest pins both complete
-file hashes and predecessor/successor fragments. The binary module adapter
+That historical comparison covers a binary successor. The manifest records
+the source and mirror file hashes and predecessor/successor fragments.
+The v3 binary module adapter
 preserves two existing unlinked rustdoc references, omits crypto-only `efd`,
 operation-tally, and trace-zero modules, retains the cover/Jacobian exports,
 and adds only the reviewed wide-order HCDLP exports. Its remaining bytes match
