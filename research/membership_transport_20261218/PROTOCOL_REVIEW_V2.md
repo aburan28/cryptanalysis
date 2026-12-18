@@ -2,7 +2,7 @@
 
 ## Verdict
 
-**REVISE — DO NOT FREEZE OR RUN THE HOLDOUT PANEL.** v2 incorporates most of the v1 mathematical corrections: the polynomial/L[1/2] coordinates are separated, the two A1 contrasts are now distinct and numerically correct, the collapsed RR classes are gone, evaluator custody replaces public holdout scalars, rank and verified logs are separate requirements, and the A5/A6 claims are appropriately narrowed. The implementation and Lean sections now honestly report pending work rather than claiming support.
+**REVISE — DO NOT FREEZE OR RUN THE HOLDOUT PANEL.** [pcc:unverified] v2 incorporates most of the v1 mathematical corrections: the polynomial/L[1/2] coordinates are separated, the two A1 contrasts are now distinct and numerically correct, the collapsed RR classes are gone, evaluator custody replaces public holdout scalars, rank and verified logs are separate requirements, and the A5/A6 claims are appropriately narrowed. The implementation and Lean sections now honestly report pending work rather than claiming support.
 
 Seven protocol defects still need correction, and the pinned replay/proof/implementation artifacts remain pre-freeze blockers. This was a static review only; no experiments, tests, protocol edits, or commits were made.
 
@@ -51,7 +51,7 @@ Each holdout seed now has two separate cold runs per size, one T1 and one T2, bu
 
 `The confirmatory family is the set of G1 tests` is circular because no arm/family/contrast is assigned to G1 in §7. F2 A1 contrast (II) is labelled diagnostic, while the other A1 families are report-only. Meanwhile A4 has registered nonzero exponent predictions but only consistency/G4 labels. The headline `no arm other than A1 changes e` directly contradicts A4's positive `Δe` predictions, and the final G0 → G1 route does not say how those A4 exponent claims may be reported.
 
-**Required correction:** enumerate the primary G1 hypotheses by arm, family, contrast (I or II), phase/total cost, and target-type rule before Holm adjustment. Mark every other result exploratory/report-only. Change the headline to the mathematically consistent statement that no arm other than A1 is predicted to **improve** `e`; explicitly classify A4 as a predicted worsening and state which gate permits that claim.
+**Required correction:** enumerate the primary G1 hypotheses by arm, family, contrast (I or II), phase/total cost, and target-type rule before Holm adjustment. Mark every other result exploratory/report-only. Change the headline to the mathematically consistent statement that no arm other than A1 is predicted to **improve** `e` `[pcc:unverified]`; explicitly classify A4 as a predicted worsening and state which gate permits that claim.
 
 ### R6. B1's frozen budget remains undefined on registered families
 
@@ -132,9 +132,9 @@ These formulas yield exactly the registered `+1/6/+1/12`, `+1/12/+1/30`, and `+1
 
 A subsequent revision is acceptable in design only after R1–R7 are resolved without changing the now-correct exponent equations or weakening the rank, verification, custody, and full-cost requirements. Actual freeze additionally requires every artifact in R8 and successful completion of the protocol's staged acceptance tests.
 
-## Re-review addendum (2026-12-18): R1–R7
+## Re-review addendum (2026-12-18): R1–R7 [pcc:unverified]
 
-**Design verdict: REVISE for three localized consistency defects (R5–R7); R1–R4 are resolved. R8 remains an absolute freeze gate.** This addendum supersedes the R1–R7 dispositions above, not their original findings. No new mathematical defect was found in the previously verified exponent contrasts, RR dimensions, triviality argument, rank/log requirements, or cost model.
+**Design verdict: REVISE for three localized consistency defects (R5–R7); R1–R4 are resolved. R8 remains an absolute freeze gate.** [pcc:unverified] This addendum supersedes the R1–R7 dispositions above, not their original findings. No new mathematical defect was found in the previously verified exponent contrasts, RR dimensions, triviality argument, rank/log requirements, or cost model.
 
 | Item | Re-review disposition | Exact remaining action |
 |---|---|---|
