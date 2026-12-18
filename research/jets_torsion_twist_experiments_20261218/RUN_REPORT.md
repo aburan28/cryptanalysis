@@ -1,0 +1,28 @@
+# Run report
+
+- **Task:** Conductor `T-14028`; umbrella PR `#3047`.
+- **Coordinator:** OpenCode `openrouter/moonshotai/kimi-k3.1-pro`.
+- **Designer/reviewer:** Anthropic `claude-mythos-5-1`, `effort=max`, 128,000 maximum output tokens, through Delphi WIF.
+
+## Collection
+
+- Protocol request `jets-torsion-experiment-protocol-mythos51-20261218`: `succeeded`, `end_turn`, finished 2026-12-18, request hash `feedc62d159ee622`, 63,375 output tokens.
+- `PROTOCOL_DRAFT.md` contains complete panels A/B/C, exact formulas and controls, instance-search rules, T-checks versus H-checks, resource caps, Lean obligations, and replay requirements.
+- Harness review request `jets-torsion-harness-review-mythos51-20261218` is pending.
+- `SEEDS.json` is a candidate manifest frozen before outcomes but not yet promoted to executable status.
+
+## Implementation
+
+`suite/src/cryptanalysis/jets_torsion_twist.rs` provides counted prime-field arithmetic, validated affine points and twists, S3 and dense polynomial helpers, genuine value-plus-derivative jets, deterministic streams, and relation verification. Its standalone test build passed 18/18 tests with warnings denied. Full Cargo tests were not run because dependency resolution was unavailable; this is an implementation-validation limit, not a scientific outcome.
+
+## Execution status
+
+No panel or benchmark has run. `scripts/checkpoint.sh gate` fails because the Git remote is unreachable. S3 also failed with `InvalidAccessKeyId` and `AllAccessDisabled`. Manual GCS and `/Volumes/data` checkpoints exist, but this collection instruction specifically requires the repository checkpoint gate before execution. Therefore all predictions remain `[pcc:unverified]` and no measurements are reported.
+
+## Promotion requirements
+
+1. Complete independent protocol and Mythos harness reviews.
+2. Correct all mathematical or implementation defects and freeze the final protocol and seed manifest.
+3. Finish the executable driver and replay checks.
+4. Pass prose lint and repository checks.
+5. Execute only if the required checkpoint gate passes; otherwise deliver protocol and tested implementation without measurements.

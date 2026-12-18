@@ -8,7 +8,7 @@ Mythos 5.1 at maximum reasoning effort is designing three controlled Rust-first 
 2. Torsion and presentation variation in summation systems.
 3. Genuine first-order ribbon/pullback membership, or the smallest valid scoped no-go.
 
-Every panel requires arbitrary-target coordinate evaluation, planted and random-matched controls, a frozen seed manifest, complete operation and memory accounting, independent replay, support and kill criteria, and comparison with the strongest applicable direct decomposition and same-target generic baseline. A score, relation count, or planted recovery alone is not an ECDLP improvement.
+Every panel requires arbitrary-target coordinate evaluation, planted and random-matched controls, a frozen seed manifest, complete operation and memory accounting, independent replay, support and kill criteria, and comparison with the strongest applicable direct decomposition and same-target generic baseline. A score, relation count, or planted recovery alone is not an ECDLP improvement `[pcc:unverified]`.
 
 ## Execution gate
 

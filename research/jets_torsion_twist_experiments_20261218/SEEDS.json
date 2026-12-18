@@ -1,0 +1,35 @@
+{
+  "experiment-seeds/v1": {
+    "study": "jets_torsion_twist_experiments_20261218",
+    "created": "2026-12-18T17:28:02Z",
+    "frozen_before_outcomes": true,
+    "status": "candidate_pending_protocol_review",
+    "root": "7a1d0e4c9b2f6e8853a0c1d2e3f40596b7c8d9eaf0012345678a9bcd0ef1a2b3",
+    "prng": {
+      "name": "ChaCha20Rng",
+      "library": "rand_chacha",
+      "version": "Cargo.lock pinned before execution",
+      "encoding": "32-byte child key used directly as the ChaCha20Rng seed"
+    },
+    "derivation": "child_key = blake3::derive_key(context, root_bytes), with root_bytes being the 32 bytes encoded by root and context exactly as listed below",
+    "contexts": [
+      "ecdlp-panel-v1/common/instance-search/<I>",
+      "ecdlp-panel-v1/common/targets/<I>/planted",
+      "ecdlp-panel-v1/common/targets/<I>/random",
+      "ecdlp-panel-v1/A/dsum/<I>/sample",
+      "ecdlp-panel-v1/C/ribbon/<I>/alphabeta",
+      "ecdlp-panel-v1/C/tangent/<I>/v",
+      "ecdlp-panel-v1/C/lift/<I>/delta"
+    ],
+    "instances": [
+      {"id": "I1s", "p_range": [257, 1021], "rule": "increasing p congruent 3 mod 4; deterministic (a,b) search; #E and quadratic-twist order both prime"},
+      {"id": "I1m", "p_range": [65536, 131071], "rule": "same as I1s"},
+      {"id": "I2s", "p_range": [257, 1021], "rule": "increasing p congruent 3 mod 4; exactly one rational 2-torsion root; #E=2q and twist order=2q' with q,q' prime"},
+      {"id": "I2m", "p_range": [65536, 131071], "rule": "same as I2s"}
+    ],
+    "instance_search": "At each increasing eligible prime, draw (a,b) from the instance-search stream, at most 4096 draws per prime; reject singular curves and failed predicates. Exact accepted tuples are derived by the reviewed binary and recorded before target generation.",
+    "shared_design": "All arms consume identical accepted instances, factor boxes, targets, and relation tables. No arm label occurs in a shared input context.",
+    "accounting": "Every stream records bytes consumed. Repeated seeds are replay checks, not independent samples. No seed or instance may be replaced after any outcome is observed.",
+    "execution_gate": "No benchmark while status is candidate or scripts/checkpoint.sh gate fails."
+  }
+}
