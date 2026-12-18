@@ -26,7 +26,7 @@ Durable manual checkpoints are refreshed in GCS and `/Volumes/data`. The driver-
 
 ## Frozen m=3 outcome
 
-The corrected run completed all implemented stages. A0, A2, B1, C1.0, C1, and A3 passed on all four instances; the overall run remains `BLOCKED` for missing stages. `RESULTS_M3.md` records: H_A3 killed by exact E-only set equality, H_A3′ killed by equal joint yield at 2.1812×–3.8235× summed-baseline cost, 256/256 planted recoveries, and 13,232/13,232 C-2′/gradient agreements. No B4/B5, end-to-end, or H_C conclusion is drawn. Mythos outcome request `jets-torsion-outcome-review-mythos51-20261218` is pending. The raw 27 MiB run is archived by `run-m3.artifacts.json` in GCS and `/Volumes/data`.
+The corrected run completed all implemented stages. A0, A2, B1, C1.0, C1, and A3 passed on all four instances; the overall run remains `BLOCKED` for missing stages. `RESULTS_M3.md` records the homogeneous H_A3/H_A3′ gates, 256/256 planted witness recoveries, and 13,232/13,232 C-2′/gradient agreements. Mythos outcome request `jets-torsion-outcome-review-small-mythos51-20261218`: `succeeded`, `end_turn`; it accepts the arithmetic and limited C1 claim but requires scoped wording and control caveats. Those corrections are applied, including M+S ratios 2.8620×/2.4480×/3.6427×/3.8235×, the exact mixed-tuple excess identity, zero non-degenerate pure-E singular cases, and reconciliation of planted witness recovery with non-degenerate decomposability. No B4/B5, end-to-end, or H_C conclusion is drawn. The raw 27 MiB run is archived by `run-m3.artifacts.json` in GCS and `/Volumes/data`.
 
 ## Promotion requirements
 

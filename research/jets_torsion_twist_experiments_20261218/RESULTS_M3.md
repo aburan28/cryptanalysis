@@ -15,16 +15,16 @@ The first attempt halted on an oracle implementation bug at `[0,8,31,114]`. The 
 
 ## A3 shared-x accounting
 
-`target_pure_e_set_equal=true` on every instance. Thus **H_A3 is KILLED for this frozen panel**: shared-x enumeration supplied no additional E-only relation.
+**H_A3 (homogeneous form) meets its preregistered 4/4 set-equality gate.** I2m contributes ∅=∅ and I1m a singleton; substantively there are ten pure-E relations in I1s/I2s. The pure-E tuple set of shared-V is identical to the V_E tuple set by construction, so equality is implied by the enumerator design and is consistent with the quadratic-twist Frobenius constraint. No target-inclusive shared-x enumeration was run. Tuple-level identity, rather than counts alone, remains a replay obligation.
 
-| Instance | Shared rows | Separate rows | Shared combined cost | Summed separate cost | Cost ratio |
+| Instance | Shared rows | Separate rows | Shared M+S | Summed separate M+S | M+S ratio |
 |---|---:|---:|---:|---:|---:|
-| I1s | 14 | 14 | 78,454 | 30,769 | 2.5498× |
-| I2s | 21 | 21 | 82,874 | 37,994 | 2.1812× |
-| I1m | 2 | 2 | 504,920 | 139,016 | 3.6321× |
+| I1s | 14 | 14 | 73,294 | 25,609 | 2.8620× |
+| I2s | 21 | 21 | 75,874 | 30,994 | 2.4480× |
+| I1m | 2 | 2 | 504,360 | 138,456 | 3.6427× |
 | I2m | 0 | 0 | 503,360 | 131,648 | 3.8235× |
 
-Combined cost is `M+S+20I`; M/S already include inversion exponentiation work. Since joint non-degenerate homogeneous yield equals summed separate yield and the shared cost is greater on at least three of four instances, **H_A3′ is KILLED for this panel**. This is a bounded enumeration-accounting result, not a theorem about every algebraic solver.
+M/S already include inversion exponentiation work, so the earlier `M+S+20I` presentation double-counted inversions and is withdrawn. **H_A3′ meets its homogeneous gate:** joint non-degenerate homogeneous yield equals summed separate yield and shared cost is greater on 4/4 instances. Cost per relation is defined on 3/4; I2m yields 0/0. The excess is exactly `11·[C(n_E+n_t−2,3)−C(n_E,3)−C(n_t,3)]` = 47,685 / 44,880 / 365,904 / 371,712, because mixed tuples yield no non-degenerate relation and zero-handling work is identical in the arms. This is a deterministic enumeration-accounting identity, not a theorem about every algebraic solver.
 
 ## B1 controls
 
@@ -35,7 +35,9 @@ All **256/256 planted targets** had their planted decomposition recovered. Mediu
 | I1m | 59/64 | 27/64 | 325/1024 | 324/1024 |
 | I2m | 62/64 | 27/64 | 481/1024 | 495/1024 |
 
-The small-instance classes were all decomposable (64/64 each). Planted recovery is a correctness control, not natural-yield evidence. B4's preregistered TOST and arbitrary-target rate conclusion were not run.
+Here `decomposable` means at least one **non-degenerate semantic zero**. Planted recovery instead checks for the exact planted witness row, including degenerate rows; thus 256/256 recovery coexists with 59/64 and 62/64 non-degenerate planted targets. The small-instance classes were all decomposable (64/64 each). The identical 27/64 random-matched counts on I1m/I2m are recorded as observed coincidences, not pooled estimates.
+
+Planted recovery is a correctness control, not natural-yield evidence. Degenerate/mixed zero counts are identical for planted and random-matched targets on all instances and much higher per target than for random/arbitrary-x. These targets share degeneracy strata by construction, but the enumeration domains and per-target zero lists must be verified `[pcc:unverified]` before any cross-class rate comparison. B4's preregistered TOST and arbitrary-target rate conclusion were not run.
 
 ## C1 singularity classification
 
@@ -47,8 +49,8 @@ The small-instance classes were all decomposable (64/64 each). Planted recovery 
 | I2m | 2,088 | 512 | 100% |
 | **Total** | **13,232** | **3,954** | **13,232/13,232** |
 
-C1.0 also passed on every instance. This supports the implemented C-2′ classifier on the frozen zero tables. It does not show a faster classifier `[pcc:unverified]`, new membership information, or an ECDLP advantage. C0 and C2–C4 are blocked, so H_C is unresolved.
+C1.0 also passed on every instance. There were zero initial jet/criterion disagreements; exact interpolated derivatives were used to recheck any mismatch, and none persisted. Here `r` is the number of K-points over the coordinate tuple modulo global negation and `J` is the set of coordinates that are 2-torsion points, not the set of vanishing partials. No singular case occurs in the non-degenerate pure-E target stratum (0/7,503), so classifier sensitivity on that ECDLP-relevant stratum is untested. This supports only the implemented C-2′ classifier's self-consistency on the frozen zero tables. It does not show a faster classifier `[pcc:unverified]`, new membership information, or an ECDLP advantage. C0 and C2–C4 are blocked, so H_C is unresolved.
 
 ## Evidence boundary
 
-A0, A2, B1, C1.0, C1, and A3 passed on all four instances. Missing implementations, censored work, and zero-row cells are not promoted to general impossibility claims. B5 and matched same-target generic baselines were not run, so no end-to-end cost comparison exists.
+A0, the main A2 enumeration (distinct from the unimplemented A2.0 exhaustive two-curve sweep), B1, C1.0, C1, and A3 passed on all four instances. Missing implementations, censored work, and zero-row cells are not promoted to general impossibility claims. B5 and matched same-target generic baselines were not run, so no end-to-end cost comparison exists.
