@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Rust FFI and end-to-end Koblitz PDP2ht index-calculus harness (`suite/tests/pdp2ht_koblitz_e2e.rs`, n=19/23/29 cold solve 28-48 ms at n=23 vs 22-25 s F4) (OpenCode, started 2026-12-17, branch opencode/pdp2ht-koblitz-e2e-20261217, PR to be added)
 - [x] CUDA PDP2ht linearized half-trace 2-decomposition kernel for Koblitz binary curves (`suite/cuda/pdp2ht_kernel.cu`, 148x-274x vs 1T CPU `htenum.c`, 0 spills) (OpenCode, started 2026-12-17, branch opencode/cuda-pdp2ht-koblitz-20261217, PR #3029)
 - [x] Index-calculus F4 GPU host side: pinned async staging buffer, 5 blocks/SM, persistent pack scratch (1.43x-1.62x on decide, 1.25x-1.67x end to end on K_1/2^23) (OpenCode, started 2026-12-17, branch opencode/f4-gpu-host-pinned-20261217, PR #3028)
 - [x] CUDA engines for Zhang L[1/2] on ECC2K-130 in ecc2k130: Section 6.4 phase sum, CM gate, elliptic net + sphere-solve, Riemann-Roch moments, middle-band lattice-Gaussian (OpenCode, started 2026-12-17, branch opencode/ecdlp-cuda-engines-20261217, PR 3018)
