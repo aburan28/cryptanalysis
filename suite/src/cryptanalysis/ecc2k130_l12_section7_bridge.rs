@@ -1144,6 +1144,40 @@ pub fn dyadic_rounded_c64(P: u64, z: C64) -> Result<C64, String> {
     Ok(dyadic_decode_c64(P, &dyadic_encode_c64(P, z)?))
 }
 
+/// Port of `ThetaBox.Cell.numerator` for a prebuilt plan transport.
+pub fn evaluate_cell_numerator_with_transport(
+    tr: &RationalTransport,
+    a_box: &[i64],
+    b: &[u64],
+    l: &[QRat],
+    d_phase: &QRat,
+    plan: &[TagMode],
+    v: &RectIndex,
+    P: u64,
+    taylor_order: usize,
+    retention_bound: &QRat,
+    pi_ratio: &QRat,
+) -> Result<(GaussianInt, usize), String> {
+    let r = plan.len();
+    if r == 0 { return Err("empty plan".into()); }
+    let delta_i = spacing(P, r);
+    if delta_i == 0 { return Err("zero rectangle spacing".into()); }
+    let delta = BigRational::from_integer(BigInt::from(delta_i));
+    let zero_x = vec![(BigRational::zero(), BigRational::zero()); r];
+    let c0 = centers(a_box, b, &delta, plan, v, &zero_x)?;
+    let p0 = tr.state_at(l, &c0)?;
+    let sites = retained_sites(&tr.tau, &p0, retention_bound)?;
+    let mut numerator = GaussianInt::zero();
+    for y in &sites {
+        let (q, u, c) = site_exponent_quadratic(tr, l, a_box, b, &delta, plan, v, y)?;
+        let z = moment_cube_integral(&q, &u, &c, pi_ratio, taylor_order)?;
+        let coef = site_outer_factor(tr, l, a_box, b, &delta, plan, v, &p0, y, d_phase)?;
+        let enc = dyadic_encode_c64(P, coef.mul(z))?;
+        numerator = numerator.add(&enc);
+    }
+    Ok((numerator, sites.len()))
+}
+
 /// Port of `ThetaBox.Cell.numerator`: sum `encode P (coefficient_y · z_y)`
 /// over the retained sites of one cell.
 pub fn evaluate_cell_numerator(
@@ -1160,25 +1194,58 @@ pub fn evaluate_cell_numerator(
     retention_bound: &QRat,
     pi_ratio: &QRat,
 ) -> Result<(GaussianInt, usize), String> {
-    let r = plan.len();
-    if r == 0 { return Err("empty plan".into()); }
     let tr = transport_for_plan(a_int, m, b, plan)?;
-    let delta_i = spacing(P, r);
-    if delta_i == 0 { return Err("zero rectangle spacing".into()); }
-    let delta = BigRational::from_integer(BigInt::from(delta_i));
-    let zero_x = vec![(BigRational::zero(), BigRational::zero()); r];
-    let c0 = centers(a_box, b, &delta, plan, v, &zero_x)?;
-    let p0 = tr.state_at(l, &c0)?;
-    let sites = retained_sites(&tr.tau, &p0, retention_bound)?;
+    evaluate_cell_numerator_with_transport(
+        &tr, a_box, b, l, d_phase, plan, v, P, taylor_order, retention_bound, pi_ratio,
+    )
+}
+
+/// Port of `ThetaBox.Data.numerator`: sum the dyadic cell numerators over
+/// an explicit plan list and all their retained rectangles.
+pub fn evaluate_phase_plans_numerator_with_limit(
+    phase: &QuadraticPhase,
+    plans: &[Vec<TagMode>],
+    cfg: &Section7BoxConfig,
+    upper_sq_limit_override: Option<u128>,
+) -> Result<(GaussianInt, usize), String> {
+    let data = quadratic_phase_to_theta_data(phase)?;
+    let a_box: Vec<i64> = phase.box_axes.iter()
+        .map(|ax| ax.low.checked_sub(1).ok_or("box start overflow".to_string()))
+        .collect::<Result<Vec<_>, _>>()?;
+    let b: Vec<u64> = phase.box_axes.iter().map(|ax| ax.len).collect();
+    let local_pi = cfg.pi_ratio_override.clone().unwrap_or_else(|| pi_approx(cfg.precision));
+    let bound = cfg.retention_bound_override.clone().unwrap_or_else(|| {
+        BigRational::from_integer(BigInt::from(70u64 * 70u64 * cfg.precision))
+    });
     let mut numerator = GaussianInt::zero();
-    for y in &sites {
-        let (q, u, c) = site_exponent_quadratic(&tr, l, a_box, b, &delta, plan, v, y)?;
-        let z = moment_cube_integral(&q, &u, &c, pi_ratio, taylor_order)?;
-        let coef = site_outer_factor(&tr, l, a_box, b, &delta, plan, v, &p0, y, d_phase)?;
-        let enc = dyadic_encode_c64(P, coef.mul(z))?;
-        numerator = numerator.add(&enc);
+    let mut cells = 0usize;
+    for plan in plans {
+        if plan.len() != phase.dim { return Err("plan dimension mismatch".into()); }
+        let tr = transport_for_plan(&data.a_int, data.modulus, &b, plan)?;
+        let rects = match upper_sq_limit_override {
+            Some(lim) => rectangles_with_limit(cfg.precision, plan, lim)?,
+            None => rectangles(cfg.precision, plan)?,
+        };
+        for v in &rects {
+            let (num, _) = evaluate_cell_numerator_with_transport(
+                &tr, &a_box, &b, &data.l, &data.d, plan, v,
+                cfg.precision, cfg.taylor_order, &bound, &local_pi,
+            )?;
+            numerator = numerator.add(&num);
+            cells += 1;
+        }
     }
-    Ok((numerator, sites.len()))
+    Ok((numerator, cells))
+}
+
+/// Full Section 7 all-plan dyadic numerator for one quadratic-phase box.
+pub fn evaluate_phase_box_numerator(
+    phase: &QuadraticPhase,
+    cfg: &Section7BoxConfig,
+) -> Result<(GaussianInt, usize), String> {
+    let b: Vec<u64> = phase.box_axes.iter().map(|ax| ax.len).collect();
+    let plans = smoothing_plans(cfg.precision, &b)?;
+    evaluate_phase_plans_numerator_with_limit(phase, &plans, cfg, None)
 }
 
 /// Evaluate one Section 7 plan-rectangle cell value by summing its retained
@@ -1751,6 +1818,37 @@ mod tests {
         let rounded = dyadic_rounded_c64(P, z).unwrap();
         let e = ((z.re - rounded.re).powi(2) + (z.im - rounded.im).powi(2)).sqrt();
         assert!(e <= 2.0f64.powi(-(P as i32)), "encode err {e}");
+    }
+
+    #[test]
+    fn all_plan_dyadic_numerator_decodes_to_cell_value_sum() {
+        let phase = QuadraticPhase::new(
+            1,
+            17,
+            vec![vec![1i64]],
+            vec![1i64],
+            1,
+            vec![crate::cryptanalysis::ecc2k130_l12_phase::BoxAxis { low: 0, len: 1 }],
+        ).unwrap();
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(qrat(314159, 100000)),
+            retention_bound_override: Some(qrat(1, 1)),
+        };
+        let plans = smoothing_plans(1, &[1]).unwrap();
+        let (val, cells) = evaluate_phase_plans_moment_with_limit(
+            &phase, &plans, &cfg, Some(2),
+        ).unwrap();
+        let (num, ncells) = evaluate_phase_plans_numerator_with_limit(
+            &phase, &plans, &cfg, Some(2),
+        ).unwrap();
+        assert_eq!(cells, ncells);
+        let dec = dyadic_decode_c64(cfg.precision, &num);
+        let err = ((val.re - dec.re).powi(2) + (val.im - dec.im).powi(2)).sqrt();
+        let allowance = 2.0f64.powf(cfg.precision as f64 / 20.0)
+            * 2.0 * 2.0f64.powi(-(cfg.precision as i32));
+        assert!(err <= cells as f64 * allowance + 1e-12, "err {err} bound {}", cells as f64 * allowance);
     }
 
 }
