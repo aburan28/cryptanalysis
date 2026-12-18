@@ -1,14 +1,16 @@
 {
-  "experiment-seeds/v1.2": {
+  "experiment-seeds/v1.3": {
     "study": "special_endomorphism_ic_20261218",
     "created": "2026-12-18T19:47:01Z",
     "frozen_before_outcomes": true,
-    "status": "frozen_v1.2",
+    "status": "frozen_v1.3",
     "protocol": "research/special_endomorphism_ic_20261218/PROTOCOL.md",
     "protocol_sha256": "e343379df2e3eede82b33b93425295cf2f5003a79abb3658d3929fa155c0c528",
+    "amendments": "research/special_endomorphism_ic_20261218/PROTOCOL_V1_3_AMENDMENTS.md",
+    "amendments_sha256": "dd1900b221669225960ad68a342270cf9f8344fb7c9ed9788f5e045077f0ffbc",
     "master": "7a3e9c1d5b2f8e0a4c6d2b9f1e3a7c5d0b8f6e2a9c4d1b7e3f5a0c8d2e6b4f9a",
-    "derivation": "child_key = BLAKE3::derive_key('experiment-seeds/v1.2 <mech>/<arm>/<instance_idx>/<phase>/<replicate>', master_bytes); stream = ChaCha20 RFC8439 nonce 0 counter 0",
-    "phases": ["inst", "base", "walk", "holdout", "rho", "glv"],
+    "derivation": "child_key = BLAKE3::derive_key('experiment-seeds/v1.3 <mech>/<arm>/<instance_idx>/<phase>/<replicate>', master_bytes); stream = ChaCha20 RFC8439 nonce 0 counter 0",
+    "phases": ["inst", "base", "walk", "holdout", "descent", "rho", "glv"],
     "mechanisms": ["A", "A-generic", "A-unavail", "B", "B-null", "C", "C-nosub"],
     "sampling": {
       "below": "Draw u64 r; accept iff r < 2^64 - (2^64 mod m), then return r mod m. Record every draw and byte, including rejections.",

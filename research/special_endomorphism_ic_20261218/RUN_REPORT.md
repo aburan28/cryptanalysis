@@ -35,6 +35,10 @@ The frozen driver checkpoint `20261218T194920Z` is stored in GCS and `/Volumes/d
 
 The initial B diagnostic exposed the obsolete 10-entry table convention and was preserved as `run-b-invalid-old-table.jsonl`, not used as evidence. The corrected driver emits B OI/T tables with 8 entries at N=4, f_B=0, and two antipodal one-unknown rows. Both corrected replay roots verify. A has the exact 36-to-12 table reduction but main arms remain rank-capped; B has full native ranks 4-to-2 and zero transport-rank increment. Both have only three distinct verified `[pcc:unverified]` natural targets and lack the required six-target endpoint, so no speedup or scaling claim is made. `RESULTS_DIAGNOSTIC.md` records the evidence boundary. Mythos request `special-endomorphism-outcome-mythos51-20261218`: `succeeded`, `end_turn`; it confirms B's narrow certificates but identifies A's key-saturation artifact and requires multimap, holdout, hash, fold, and W-ledger corrections. Those corrections are applied to the report, and `special-endomorphism-v13-mythos51-20261218` is preparing the required protocol amendment before any pilot.
 
+## v1.3 freeze
+
+`PROTOCOL_REVIEW_V1_3.md` accepts all six integration corrections. `PROTOCOL_V1_3_AMENDMENTS.md` is frozen with SHA-256 `dd1900b221669225960ad68a342270cf9f8344fb7c9ed9788f5e045077f0ffbc`, supplementing accepted v1.2. `SEEDS.json` is `frozen_v1.3` with the `descent` phase and unchanged master. Any pilot remains blocked until the corrected driver passes the multimap, fold, hash, stream, and nontrivial-holdout tests.
+
 ## Evidence limits
 
 No experiment, benchmark, proof, or PCC claim has run. The protocol and seeds will be frozen before execution, and a durable GCS plus `/Volumes/data` checkpoint will precede measurements.
