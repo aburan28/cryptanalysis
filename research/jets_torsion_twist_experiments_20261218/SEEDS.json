@@ -3,48 +3,48 @@
     "study": "jets_torsion_twist_experiments_20261218",
     "created": "2026-12-18T17:28:02Z",
     "frozen_before_outcomes": true,
-    "status": "candidate_pending_protocol_review",
+    "status": "frozen_v1.1",
+    "protocol": "research/jets_torsion_twist_experiments_20261218/PROTOCOL.md",
+    "protocol_sha256": "413c3afc5151ab2fa83884d2622a801ac950b815e6118c225831e09de5e7f484",
     "root": "7a1d0e4c9b2f6e8853a0c1d2e3f40596b7c8d9eaf0012345678a9bcd0ef1a2b3",
     "prng": {
       "name": "ChaCha20Rng",
-      "library": "rand_chacha",
-      "version": "Cargo.lock pinned before execution",
-      "encoding": "32-byte child key used directly as the ChaCha20Rng seed"
+      "library": "rand_chacha 0.3",
+      "encoding": "32-byte child key used directly as the ChaCha20Rng seed",
+      "integer_draws": "next_u64 consumes 8 bytes and next_u32 consumes 4; uniform [0,n) uses threshold 2^64 mod n and rejection, returning x mod n; rejected draws remain consumed"
     },
-    "derivation": "child_key = blake3::derive_key(context, root_bytes), with root_bytes being the 32 bytes encoded by root and context exactly as listed below",
-    "contexts": [
-      "ecdlp-panel-v1/common/instance-search/<I>",
-      "ecdlp-panel-v1/common/targets/<I>/planted",
-      "ecdlp-panel-v1/common/targets/<I>/random",
-      "ecdlp-panel-v1/common/targets/<I>/random-matched",
-      "ecdlp-panel-v1/common/targets/<I>/arbitrary",
-      "ecdlp-panel-v1/A/dsum/<I>/sample",
-      "ecdlp-panel-v1/B/isogeny/<I>/pairs",
-      "ecdlp-panel-v1/B/randomized/<I>/q-plus-kg",
-      "ecdlp-panel-v1/B/full-cost/<I>/coefficients",
-      "ecdlp-panel-v1/C/arithmetic/<I>/dual",
-      "ecdlp-panel-v1/C/arithmetic/<I>/zp2",
-      "ecdlp-panel-v1/C/ribbon/<I>/alphabeta",
-      "ecdlp-panel-v1/C/tangent/<I>/v",
-      "ecdlp-panel-v1/C/lift/<I>/delta",
-      "ecdlp-panel-v1/C/lift/<I>/eight-cases"
+    "derivation": "child_key = blake3::derive_key(context, root_bytes), with root_bytes being the 32 bytes encoded by root and context exactly 'ecdlp-panel-v1.1/<suffix>'",
+    "context_suffixes": [
+      "common/instance-search/<I>",
+      "common/targets/<I>/planted",
+      "common/targets/<I>/random",
+      "common/targets/<I>/arbitrary-x",
+      "common/controls/<I>",
+      "A/fp2sample/<I>",
+      "B/esample/<I>",
+      "B/isohom/<I>/pairs",
+      "B/randomize/<I>/k",
+      "B/ic/<I>/ab",
+      "C/ribbon/<I>/alphabeta",
+      "C/tangent/<I>/v",
+      "C/lift/<I>/delta",
+      "C/dual/<I>/samples",
+      "C/zp2/<I>/samples"
     ],
     "instances": [
-      {"id": "I1s", "p_range": [257, 1021], "rule": "increasing p congruent 3 mod 4; deterministic (a,b) search; #E and quadratic-twist order both prime"},
+      {"id": "I1s", "p_range": [257, 1021], "rule": "increasing p congruent 3 mod 4; deterministic (a,b) search; #E and twist order both prime"},
       {"id": "I1m", "p_range": [65536, 131071], "rule": "same as I1s"},
       {"id": "I2s", "p_range": [257, 1021], "rule": "increasing p congruent 3 mod 4; exactly one rational 2-torsion root; #E=2q and twist order=2q' with q,q' prime"},
       {"id": "I2m", "p_range": [65536, 131071], "rule": "same as I2s"}
     ],
-    "instance_search": "At each increasing eligible prime, draw (a,b) from the instance-search stream, at most 4096 draws per prime; reject singular curves and failed predicates. Exact accepted tuples are derived by the reviewed binary and recorded before target generation.",
+    "instance_search": "At each increasing eligible prime, draw nonzero (a,b) from the instance-search stream, at most 4096 draws per prime; reject singular curves and failed predicates. Exact accepted tuples are derived by the reviewed binary and recorded before target generation.",
     "sampling": {
-      "integers": "ChaCha20 bytes are consumed little-endian in 64-bit words. Uniform [0,n) uses rejection with threshold 2^64 mod n; rejected draws remain consumed. Uniform nonzero scalars use [1,n) via 1+uniform(n-1).",
-      "points": "Draw x uniformly from F_p and an independent sign bit for every attempt. Accept only on-curve x; select the ascending square root for sign zero and its negative for sign one. Resample y=0 with sign one. This is uniform on non-infinity affine points.",
-      "planted": "Draw ordered factor-base points and signs from the planted stream; sort only the x tuple for enumeration, retain the ordered witness, and resample infinity sums with all rejected draws consumed.",
-      "ordering": "Instances, sorted tuples, points within an x-fiber, witnesses, serialized rows, maps, and sets use explicit ascending canonical order; hash-map iteration is forbidden in outputs.",
-      "rng_mismatch": "SplitMix64 is restricted to isolated low-level unit tests. Official protocol samples use only this BLAKE3/ChaCha20 manifest."
+      "points": "Draw x and an independent sign bit every attempt. Accept only the requested on-curve predicate; select the ascending root for sign zero and its negative for sign one. Rejected attempts remain consumed.",
+      "planted": "Draw ordered factor-base indices; retain the ordered witness and sorted x tuple. Resample the entire witness if its sum is infinity or 2-torsion. Random and arbitrary-x targets also exclude 2-torsion; I2 is coset-stratified without scalar-parity matching.",
+      "ordering": "Canonical serialized ordering is defined in PROTOCOL.md Appendix A. Hash-map iteration is forbidden in outputs."
     },
     "shared_design": "All arms consume identical accepted instances, factor boxes, targets, and relation tables. No arm label occurs in a shared input context.",
-    "accounting": "Every stream records bytes consumed. Repeated seeds are replay checks, not independent samples. No seed or instance may be replaced after any outcome is observed.",
-    "execution_gate": "No benchmark while status is candidate or scripts/checkpoint.sh gate fails."
+    "accounting": "Record RNG byte position after every stage, including rejected draws. Repeated seeds are replay checks, not independent samples. No seed, instance, target, or gate may be replaced after any outcome is observed.",
+    "execution_gate": "Frozen protocol and this manifest are required. Official samples must not use SplitMix64 or modulo-reduced 128-bit field draws."
   }
 }
