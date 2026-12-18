@@ -1586,6 +1586,7 @@ pub struct Section7FastRunResult {
     pub value: C64,
     pub numerator: GaussianInt,
     pub cells: usize,
+    pub sites: usize,
     pub max_quadrature_err: f64,
 }
 
@@ -1604,7 +1605,7 @@ impl Section7ProductionRunner {
         &self,
         upper_sq_limit_override: Option<u128>,
     ) -> Result<Section7FastRunResult, String> {
-        let results: Vec<Result<(C64, GaussianInt, usize, f64), String>> = std::thread::scope(|scope| {
+        let results: Vec<Result<(C64, GaussianInt, usize, usize, f64), String>> = std::thread::scope(|scope| {
             let mut handles = Vec::with_capacity(self.plans.len());
             for plan in &self.plans {
                 let runner = self;
@@ -1616,25 +1617,28 @@ impl Section7ProductionRunner {
         let mut total = C64::zero();
         let mut numerator = GaussianInt::zero();
         let mut cells = 0usize;
+        let mut sites = 0usize;
         let mut max_err = 0.0f64;
         for r in results {
-            let (v, n, c, e) = r?;
+            let (v, n, c, s, e) = r?;
             total = total.add(v);
             numerator = numerator.add(&n);
             cells += c;
+            sites += s;
             if e > max_err { max_err = e; }
         }
-        Ok(Section7FastRunResult { value: total, numerator, cells, max_quadrature_err: max_err })
+        Ok(Section7FastRunResult { value: total, numerator, cells, sites, max_quadrature_err: max_err })
     }
 
     fn run_fast_single_plan(
         &self,
         plan: &[TagMode],
         upper_sq_limit_override: Option<u128>,
-    ) -> Result<(C64, GaussianInt, usize, f64), String> {
+    ) -> Result<(C64, GaussianInt, usize, usize, f64), String> {
         let mut total = C64::zero();
         let mut numerator = GaussianInt::zero();
         let mut cells = 0usize;
+        let mut sites = 0usize;
         let mut max_err = 0.0f64;
         let r = self.phase.dim;
         if r == 0 { return Err("empty phase".into()); }
@@ -1652,8 +1656,9 @@ impl Section7ProductionRunner {
         for v in &rects {
             let c0 = centers(&self.a_box, &self.b, &delta, plan, v, &zero_x)?;
             let p0 = tr.state_at(&self.theta_data.l, &c0)?;
-            let sites = retained_sites(&tr.tau, &p0, &self.retention_bound)?;
-            for y in &sites {
+            let site_list = retained_sites(&tr.tau, &p0, &self.retention_bound)?;
+            sites += site_list.len();
+            for y in &site_list {
                 let (q, u, c) = site_exponent_quadratic(
                     &tr, &self.theta_data.l, &self.a_box, &self.b, &delta, plan, v, y,
                 )?;
@@ -1669,7 +1674,7 @@ impl Section7ProductionRunner {
             }
             cells += 1;
         }
-        Ok((total, numerator, cells, max_err))
+        Ok((total, numerator, cells, sites, max_err))
     }
 
     /// Certified parallel all-plan runner using the certified tensor
@@ -1686,7 +1691,7 @@ impl Section7ProductionRunner {
         tolerance: f64,
         upper_sq_limit_override: Option<u128>,
     ) -> Result<Section7FastRunResult, String> {
-        let results: Vec<Result<(C64, GaussianInt, usize, f64), String>> = std::thread::scope(|scope| {
+        let results: Vec<Result<(C64, GaussianInt, usize, usize, f64), String>> = std::thread::scope(|scope| {
             let mut handles = Vec::with_capacity(self.plans.len());
             for plan in &self.plans {
                 let runner = self;
@@ -1698,15 +1703,17 @@ impl Section7ProductionRunner {
         let mut total = C64::zero();
         let mut numerator = GaussianInt::zero();
         let mut cells = 0usize;
+        let mut sites = 0usize;
         let mut max_err = 0.0f64;
         for r in results {
-            let (v, n, c, e) = r?;
+            let (v, n, c, s, e) = r?;
             total = total.add(v);
             numerator = numerator.add(&n);
             cells += c;
+            sites += s;
             if e > max_err { max_err = e; }
         }
-        Ok(Section7FastRunResult { value: total, numerator, cells, max_quadrature_err: max_err })
+        Ok(Section7FastRunResult { value: total, numerator, cells, sites, max_quadrature_err: max_err })
     }
 
     fn run_certified_single_plan(
@@ -1714,10 +1721,11 @@ impl Section7ProductionRunner {
         plan: &[TagMode],
         upper_sq_limit_override: Option<u128>,
         tolerance: f64,
-    ) -> Result<(C64, GaussianInt, usize, f64), String> {
+    ) -> Result<(C64, GaussianInt, usize, usize, f64), String> {
         let mut total = C64::zero();
         let mut numerator = GaussianInt::zero();
         let mut cells = 0usize;
+        let mut sites_count = 0usize;
         let mut max_err = 0.0f64;
         let r = self.phase.dim;
         if r == 0 { return Err("empty phase".into()); }
@@ -1735,8 +1743,9 @@ impl Section7ProductionRunner {
         for v in &rects {
             let c0 = centers(&self.a_box, &self.b, &delta, plan, v, &zero_x)?;
             let p0 = tr.state_at(&self.theta_data.l, &c0)?;
-            let sites = retained_sites(&tr.tau, &p0, &self.retention_bound)?;
-            for y in &sites {
+            let site_list = retained_sites(&tr.tau, &p0, &self.retention_bound)?;
+            sites_count += site_list.len();
+            for y in &site_list {
                 let (q, u, c) = site_exponent_quadratic(
                     &tr, &self.theta_data.l, &self.a_box, &self.b, &delta, plan, v, y,
                 )?;
@@ -1752,7 +1761,7 @@ impl Section7ProductionRunner {
             }
             cells += 1;
         }
-        Ok((total, numerator, cells, max_err))
+        Ok((total, numerator, cells, sites_count, max_err))
     }
 
     pub fn run_fast_with_limit(
@@ -1762,6 +1771,7 @@ impl Section7ProductionRunner {
         let mut total = C64::zero();
         let mut numerator = GaussianInt::zero();
         let mut cells = 0usize;
+        let mut sites_count = 0usize;
         let mut max_err = 0.0f64;
         let r = self.phase.dim;
         if r == 0 { return Err("empty phase".into()); }
@@ -1780,8 +1790,9 @@ impl Section7ProductionRunner {
             for v in &rects {
                 let c0 = centers(&self.a_box, &self.b, &delta, plan, v, &zero_x)?;
                 let p0 = tr.state_at(&self.theta_data.l, &c0)?;
-                let sites = retained_sites(&tr.tau, &p0, &self.retention_bound)?;
-                for y in &sites {
+                let site_list = retained_sites(&tr.tau, &p0, &self.retention_bound)?;
+                sites_count += site_list.len();
+                for y in &site_list {
                     let (q, u, c) = site_exponent_quadratic(
                         &tr, &self.theta_data.l, &self.a_box, &self.b, &delta, plan, v, y,
                     )?;
@@ -1798,7 +1809,7 @@ impl Section7ProductionRunner {
                 cells += 1;
             }
         }
-        Ok(Section7FastRunResult { value: total, numerator, cells, max_quadrature_err: max_err })
+        Ok(Section7FastRunResult { value: total, numerator, cells, sites: sites_count, max_quadrature_err: max_err })
     }
 }
 
@@ -2622,8 +2633,10 @@ mod tests {
         let expected = runner.expected_cells().unwrap();
         let out = runner.run_certified_parallel(1e-4).unwrap();
         assert_eq!(out.cells, expected);
+        assert!(out.sites > 0);
         assert!(out.value.re.is_finite() && out.value.im.is_finite());
         assert!(out.max_quadrature_err <= 1e-4, "bound {}", out.max_quadrature_err);
+        eprintln!("production certified: cells={} sites={} max_bound={}", out.cells, out.sites, out.max_quadrature_err);
     }
 
 
