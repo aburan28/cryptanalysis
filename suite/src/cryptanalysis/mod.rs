@@ -177,6 +177,7 @@ pub mod ecc2k130_l12_scaled_e2e;
 pub mod ecc2k130_l12_normalize;
 pub mod ecc2k130_l12_columns;
 pub mod ecc2k130_l12_real_columns;
+pub mod ecc2k130_l12_profile_provider;
 pub mod ecc2k130_l12_vectors;
 pub mod ecc2k130_l12_edges;
 pub mod ecc2k130_l12_digitboxes;
