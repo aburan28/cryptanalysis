@@ -15,7 +15,7 @@
 | G | ε₁e_i+ε₂e_j+ε₃e_k, i<j<k | 8·C(n,3) | 1 |
 | D | 2εe_i+δe_k, i≠k | 4n(n−1) | 1 |
 | H | 3εe_i | 2n | 1 |
-| T | εe_k | 2n | 2n+2 (direct; 2(n−1) cancellations; 3 mixed all-equal) |
+| T | εe_k | 2n | 2n+1 (2(n−1) cancellations; 3 mixed all-equal) |
 
 Duplicate representations carry no linear-algebra information. The Rust reference oracle is modified to canonicalize identically (B9), so every arm's output is a byte-comparable sorted set; byte-exact agreement is a hard gate.
 - Out of scope: extension fields, m ≥ 4, composite N, GPUs.
@@ -44,7 +44,7 @@ Duplicate representations carry no linear-algebra information. The Rust referenc
 
 **Projective common root.** D:=a₁b₂−a₂b₁. If R_f=0 and D≠0 the unique common root is X=(a₂b₀−a₀b₂)/D ∈ F_p, available as (U:D) without inversion. If R_f=0, D=0, a₂b₂≠0, then a∝b, so the root multisets {x(P₁±P₂)}, {x(P₃±R)} coincide; adding/subtracting the resulting point equations and dividing by 2 (N odd) gives **{x₃,x_R} = {x₁,x₂}** (L9; it implies the review's disjunction). This is impossible in the G-stream (x₃∉{x₁,x₂}), so every in-stream zero has D≠0.
 
-**Quartic in t (A1).** Per target: b₂(t)=(t−x_R)² (monic), b₁(t)=−2x_Rt²−2(x_R²+A)t−2(Ax_R+2B), b₀(t)=x_R²t²−(2Ax_R+4B)t+(A²−4Bx_R): 1M+1S+≈6A. Per (pair,target): P=a₂b₀−a₀b₂ (5M), Q=a₂b₁−a₁b₂ (5M), W=a₁b₀−a₀b₁ (6M) as quadratics in t, 16M exploiting the monic b₂ (18M otherwise); S₄(t)=P²−QW: P² 3M+3S, QW 9M (6M Karatsuba). Setup **28M+3S** (25M+3S Karatsuba); 30M+3S / 27M+3S if the monic saving is not taken. Horner **4M+4A+1E per t**. By L3 the same polynomial is correct at t=x_R (value a₂·R_lin(b,a), zero iff x(2R)∈{x(P_i±P_j)}), so coincident k needs no special path in the G-stream.
+**Quartic in t (A1).** Per target: b₂(t)=(t−x_R)² (monic), b₁(t)=−2x_Rt²−2(x_R²+A)t−2(Ax_R+2B), b₀(t)=x_R²t²−(2Ax_R+4B)t+(A²−4Bx_R): 2M+1S+12A. Per (pair,target): P=a₂b₀−a₀b₂ (5M), Q=a₂b₁−a₁b₂ (5M), W=a₁b₀−a₀b₁ (6M) as quadratics in t, 16M exploiting the monic b₂ (18M otherwise); S₄(t)=P²−QW: P² 3M+3S, QW 9M (6M Karatsuba). Setup **28M+3S** (25M+3S Karatsuba); 30M+3S / 27M+3S if the monic saving is not taken. Horner **4M+4A+1E per t**. By L3 the same polynomial is correct at t=x_R (value a₂·R_lin(b,a), zero iff x(2R)∈{x(P_i±P_j)}), so coincident k needs no special path in the G-stream.
 **Quotient for D pairs** (a₂=0): S₄(t)=(t−x_R)²·R_lin(a,b(t)); divide out the known factor and evaluate the quadratic R_lin(a,b(t))=b₂(t)a₀²−b₁(t)a₁a₀+b₀(t)a₁²: setup **9M+2S+6A** (a₀², a₁², a₁a₀; 2+3+3 coefficient products; 10M+2S without the monic saving), **2M+2A+1E per t**, valid at t=x_R too (then R_lin=a₁(a₁b₀−a₀b₁)).
 
 **Table 1 — ledger (raw units)**
@@ -54,15 +54,15 @@ Duplicate representations carry no linear-algebra information. The Rust referenc
 | S₃ triple | 3 | 2 | 8 | |
 | R_f from a,b | 7 | 1 | 4 | |
 | A0 raw per triple | 13 | 5 | 20 | 1E |
-| A1 quartic setup per (pair,target) | 28 (25) | 3 | ≈20 | |
+| A1 quartic setup per (pair,target) | 28 (25) | 3 | 22 | |
 | A1 per t | 4 | 0 | 4 | 1E |
 | A1 D-pair quadratic setup | 9 | 2 | 6 | |
 | A1 D-pair per t | 2 | 0 | 2 | 1E |
-| Pair table, generic pair | 5 | 2 | 7 | +I/256 |
-| Pair table, diagonal | 4 | 2 | 5 | +I/256 |
-| Target table, generic k | 5 | 2 | 7 | +I/256 |
-| Target table, coincident k | 0 | 0 | 0 | x(2R) once: 4M+2S |
-| A2-proj pair | 3 | 1 | 10 | |
+| Pair table, generic pair | 5 | 2 | 8 | +I/256 |
+| Pair table, diagonal | 4 | 2 | 6 | +I/256 |
+| Target table, generic k | 5 | 2 | 8 | +I/256 |
+| Target table, coincident k | 1 | 2 | 6 | 1I; alternatively 4M+2S+6A with an explicitly scheduled batched inversion |
+| A2-proj pair | 4 | 2 | 14 | |
 | A2-proj per triple | 2 | 0 | 0 | 4E |
 | A2-aff per triple | 0 | 0 | 0 | 4E (SIMD) |
 | A3 per pair | 0 | 0 | 0 | 2 probes (bitset + multimap) |
@@ -152,7 +152,7 @@ Check: σt(P_i+sP_j)−tP_k = σt·σ(P_k+tR)−tP_k = R. An **independent verif
 
 ## 7. Controls and gates
 
-**Natural controls (B8).** Per rung and class, the total count over T i.i.d. uniform targets is tested against the exact Binomial(T, m_c/(N−1)) under the multiplicity-≤1 hypothesis, m_c the class count from §0 (Poisson(T·m_c/(N−1)) reported as the approximation); two-sided, α=0.01 after Holm, only where the expectation is ≥5. Relation sets of A0, A1, A2-aff, A2-proj, A3 must be byte-identical per target. D-class yield must be >0 where its expectation is ≥5 and identical across arms.
+**Natural controls (B8).** T is fixed independently of observed relations and is never the adaptive rank-stopping time; a separate prefixed target sample is used for this control. For each instance and class, first compute an injectivity/multiplicity certificate. If every class-c coefficient vector has a distinct image and at most one relation per target, then q_c=m_c/(N−1) and the incidence count over the fixed T i.i.d. uniform nonzero targets is exactly Binomial(T,q_c), tested two-sided at α=0.01 after Holm where the expectation is ≥5. Otherwise compute q_c=|{Σ_i c_iP_i:c in class c}|/(N−1) for target incidence, or report only the i.i.d. multiplicities/per-target mean and the Poisson approximation without calling a binomial test exact. Relation sets of A0, A1, A2-aff, A2-proj, A3 must be byte-identical per target. D-class yield must be >0 where its expectation is ≥5 and identical across arms.
 
 **Planted controls (B1, B2).** 64 planted targets per instance: 24 G (R=ε₁P_a+ε₂P_b+ε₃P_c), 16 D (R=2εP_a+δP_c), 8 H (R=±3P_a), 16 T (R=±P_k; these also exercise coincident target entries, the 2R=±P_i±P_j G-vectors, and case (iv) on every diagonal pair). Recall must be 100% for every arm; planted targets are excluded from timing. **Unit tests (B2–B4, B9):** diagonal projective entry, ⊥ skipping on both sides, multimap key collision with multiple hits, cancellation/all-equal canonicalization, root-label sign against the group law.
 
