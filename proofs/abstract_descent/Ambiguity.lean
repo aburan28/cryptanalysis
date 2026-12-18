@@ -176,6 +176,30 @@ theorem cubeDivides {A : Type} (x y : Nat → A) (m : Nat)
           exact (distinct (subtract 3 2 cube h)).elim
   exact reduce m atM
 
+-- Orbit sizes after excluding a factor five from the normalizer.
+theorem sevenOrbit (n : Nat) (five : 5 ∣ n) (sylow : n % 7 = 1) :
+    n = 15 ∨ 50 ≤ n := by omega
+
+-- For a jump of three every positive deficit is too large.
+theorem sevenHighJump (e m : Nat) (_tame : 2 ≤ e)
+    (orders : m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 6 ∨ m = 9 ∨ m = 18)
+    (pos : 7*m < 17*e) : 10*e < 15*(17*e-7*m) := by omega
+
+-- For jump one, n >= 50 is impossible in either genus.
+theorem sevenLowJump (e m : Nat) (_tame : 2 ≤ e)
+    (orders : m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 6)
+    (pos : 7*m < 5*e) : 12*e < 50*(5*e-7*m) := by omega
+
+theorem sevenFinal (e m : Nat) (_tame : 2 ≤ e)
+    (orders : m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 6)
+    (budget : 75*e = 105*m + 12*e ∨ 150*e = 210*m + 10*e) :
+    (m = 3 ∧ e = 5) ∨ (m = 6 ∧ e = 10) ∨
+    (m = 2 ∧ e = 3) ∨ (m = 6 ∧ e = 9) := by omega
+
+#print axioms sevenOrbit
+#print axioms sevenHighJump
+#print axioms sevenLowJump
+#print axioms sevenFinal
 #print axioms cubeDivides
 #print axioms tameBudget
 #print axioms wildBudget

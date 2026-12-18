@@ -125,3 +125,4 @@ Projective element orders divide 10 or 12 or equal 11 by the split,
 nonsplit and unipotent cases. Thus Aut(G) lacks order 15.
 
 Consequently only **3, 5 and 7** remain as possible wild characteristics.
+[The characteristic-seven follow-up](SEVEN-WILD.md) reduces this list to 3 and 5.

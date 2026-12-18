@@ -419,7 +419,7 @@ tame bound on the full group in characteristics three or five.
 
 Run `bash proofs/abstract_descent/check-ambiguity.sh` using the
 Lean 4.35.0 pin inherited from #2984. The script imports only Init through
-[Ambiguity.lean](Ambiguity.lean), compares twenty-two axiom reports and runs
+[Ambiguity.lean](Ambiguity.lean), compares twenty-six axiom reports and runs
 fresh kernel replay. The initial unused positivity hypothesis and deprecated
 rewrite were removed before the strict build.
 

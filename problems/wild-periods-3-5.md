@@ -15,7 +15,7 @@ exactly in extension degrees divisible by 3 or 5 is still between 4 and 8.
 
 The linked tame enumeration relies on the Hurwitz bound and cyclic
 inertia. Wild actions evade those hypotheses. The order-p quotient
-calculation leaves characteristics 3, 5 and 7. No existence follows
+calculation and [characteristic-seven exclusion](../proofs/abstract_descent/SEVEN-WILD.md) leave characteristics 3 and 5. No existence follows
 from an admissible numerical signature.
 
 ## What would unblock it
@@ -26,15 +26,17 @@ A pair above genus four still requires excluding smaller genera.
 
 ## Next discriminating step
 
-Start with characteristic seven and the two rows in the linked table.
-For each quotient check the jump data against the normalizer of the
-order-seven subgroup. Use the tame genus-eight pair as a control for
-the period condition only. Stop this step after the two rows. An
-exclusion removes that row, a surviving action needs a descent check,
-and incomplete normalizer information leaves it open. Recheck when a
-classification of the relevant wild actions becomes available.
+In characteristic five enumerate the order-five quotient genera and
+jump partitions in genera 4 through 7. Include free actions as a control.
+For each row test whether a larger five-subgroup can normalize it.
+A bound on the Sylow order would constrain wild inertia. Any surviving
+row still needs a full-group and descent argument. Recheck after the
+local normalizer calculation.
 
 ## Resolution and history
 
 2026-12-18. Unresolved. The tame calculation and order-p bounds are
 recorded in draft #3010.
+
+2026-12-18. Both characteristic-seven rows excluded in the linked
+follow-up pending review. Characteristics three and five remain open.
