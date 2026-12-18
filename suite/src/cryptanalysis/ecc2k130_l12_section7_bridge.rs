@@ -1617,4 +1617,35 @@ mod tests {
         assert!(val.re.abs() + val.im.abs() > 0.0, "expected nonzero cell sum");
     }
 
+    #[test]
+    fn production_p1_all_plan_rectangle_counts_match_exact_lattice_count() {
+        // Full production rectangle cutoff upperSq <= 1024 P for P=1, b=1.
+        // Coarse contributes one rectangle; each of the 8 fine tags contributes
+        // the number of ordered pairs (j1,j2) >= 1 with j1^2 + j2^2 <= 1024.
+        let plans = smoothing_plans(1, &[1]).unwrap();
+        assert_eq!(plans.len(), 9);
+        let mut expected_fine = 0usize;
+        for j1 in 1..=32u64 {
+            for j2 in 1..=32u64 {
+                if j1 * j1 + j2 * j2 <= 1024 { expected_fine += 1; }
+            }
+        }
+        let mut total = 0usize;
+        let mut coarse_rects = None;
+        let mut fine_rect_counts = Vec::new();
+        for plan in &plans {
+            let rects = rectangles(1, plan).unwrap();
+            total += rects.len();
+            if plan[0] == TagMode::Coarse {
+                coarse_rects = Some(rects.len());
+            } else {
+                fine_rect_counts.push(rects.len());
+            }
+        }
+        assert_eq!(coarse_rects, Some(1));
+        assert_eq!(fine_rect_counts.len(), 8);
+        assert!(fine_rect_counts.iter().all(|&n| n == expected_fine));
+        assert_eq!(total, 1 + 8 * expected_fine);
+    }
+
 }
