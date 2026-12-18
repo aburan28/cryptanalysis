@@ -1,0 +1,1559 @@
+{
+  "H_code_sha256": "5f33d238e2c4bf1b7190b095735e25d6dd15ba40f56ee459567f75ddb288c8d2",
+  "H_pre_sha256": "88f0879f09125d090e15a4079d9cabf17a3c9c13643e5e64d7e3de46b49700a8",
+  "blocked": [
+    "real canonical heights and elliptic logarithms: only supplied approximate QREL fixture data are consumed",
+    "XFER: no lift-and-reduce experiment is implemented",
+    "full recovery, same-target rho, scaling/bootstrap, binomial and end-to-end statistical gates"
+  ],
+  "dec": {
+    "m2": {
+      "comparison_verdict": "BASELINE_ONLY; no DEC advantage or recovery claim",
+      "cost_vector": {
+        "algorithmic_table_bytes": 392,
+        "descent_group_ops_per_verified_target": 1,
+        "failed_candidates": 12,
+        "linear_algebra_lower_bound_w_f_squared": 75,
+        "linear_algebra_measured": null,
+        "linear_algebra_status": "BLOCKED: no sparse LA benchmark requested",
+        "per_call_group_ops_accounting_upper_bound": 5,
+        "process_measurements": {
+          "currency": "exact deterministic operation counts only",
+          "peak_rss_bytes": null,
+          "peak_rss_status": "BLOCKED: no benchmark/process measurement was performed",
+          "wall_clock_seconds": null,
+          "wall_clock_status": "BLOCKED: benchmarks were not requested"
+        },
+        "setup_group_ops_including_factor_base_and_target_generation": 133
+      },
+      "curve": "y^2=x^3+2x+2/F17; exact enumeration gives prime #E=19",
+      "direct_pdp": {
+        "all_planted_decompose": true,
+        "analytic_distinct_summand_heuristic": 0.5263157894736842,
+        "empirical_unique_decomposition_fraction": 0.3684210526315789,
+        "events": [
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": null,
+            "index": 0,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 16
+            },
+            "target": [
+              10,
+              11
+            ],
+            "target_generation_group_ops": 5,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": null,
+            "index": 1,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 0
+            },
+            "target": null,
+            "target_generation_group_ops": 0,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "index": 2,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 6
+            },
+            "target": [
+              16,
+              13
+            ],
+            "target_generation_group_ops": 4,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            "index": 3,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 4
+            },
+            "target": [
+              3,
+              1
+            ],
+            "target_generation_group_ops": 3,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "index": 4,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 5
+            },
+            "target": [
+              9,
+              16
+            ],
+            "target_generation_group_ops": 4,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": null,
+            "index": 5,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 10
+            },
+            "target": [
+              7,
+              11
+            ],
+            "target_generation_group_ops": 5,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": null,
+            "index": 6,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 14
+            },
+            "target": [
+              9,
+              1
+            ],
+            "target_generation_group_ops": 6,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": null,
+            "index": 7,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 12
+            },
+            "target": [
+              0,
+              11
+            ],
+            "target_generation_group_ops": 5,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "index": 8,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 3
+            },
+            "target": [
+              10,
+              6
+            ],
+            "target_generation_group_ops": 3,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": null,
+            "index": 9,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 2
+            },
+            "target": [
+              6,
+              3
+            ],
+            "target_generation_group_ops": 2,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": null,
+            "index": 10,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 18
+            },
+            "target": [
+              5,
+              16
+            ],
+            "target_generation_group_ops": 6,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "index": 11,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 8
+            },
+            "target": [
+              13,
+              7
+            ],
+            "target_generation_group_ops": 4,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": null,
+            "index": 12,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 17
+            },
+            "target": [
+              6,
+              14
+            ],
+            "target_generation_group_ops": 6,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": null,
+            "index": 13,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 15
+            },
+            "target": [
+              3,
+              16
+            ],
+            "target_generation_group_ops": 7,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": null,
+            "index": 14,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 1
+            },
+            "target": [
+              5,
+              1
+            ],
+            "target_generation_group_ops": 1,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            "index": 15,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 9
+            },
+            "target": [
+              7,
+              6
+            ],
+            "target_generation_group_ops": 5,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            "index": 16,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 7
+            },
+            "target": [
+              0,
+              6
+            ],
+            "target_generation_group_ops": 5,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": null,
+            "index": 17,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 11
+            },
+            "target": [
+              13,
+              10
+            ],
+            "target_generation_group_ops": 6,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": null,
+            "index": 18,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 13
+            },
+            "target": [
+              16,
+              4
+            ],
+            "target_generation_group_ops": 6,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "index": 0,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            "target": [
+              10,
+              6
+            ],
+            "target_generation_group_ops": 2,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            "index": 1,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                0,
+                2
+              ]
+            },
+            "target": [
+              3,
+              1
+            ],
+            "target_generation_group_ops": 2,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "index": 2,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                0,
+                3
+              ]
+            },
+            "target": [
+              9,
+              16
+            ],
+            "target_generation_group_ops": 2,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "index": 3,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                0,
+                4
+              ]
+            },
+            "target": [
+              16,
+              13
+            ],
+            "target_generation_group_ops": 2,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "index": 4,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            "target": [
+              9,
+              16
+            ],
+            "target_generation_group_ops": 2,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "index": 5,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            "target": [
+              16,
+              13
+            ],
+            "target_generation_group_ops": 2,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            "index": 6,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                1,
+                4
+              ]
+            },
+            "target": [
+              0,
+              6
+            ],
+            "target_generation_group_ops": 2,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            "index": 7,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            "target": [
+              0,
+              6
+            ],
+            "target_generation_group_ops": 2,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "index": 8,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                2,
+                4
+              ]
+            },
+            "target": [
+              13,
+              7
+            ],
+            "target_generation_group_ops": 2,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "decomposition": [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            "index": 9,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            "target": [
+              7,
+              6
+            ],
+            "target_generation_group_ops": 2,
+            "verified": true
+          }
+        ],
+        "planted_targets": 10,
+        "planted_verified": 10,
+        "planted_wilson_95": [
+          0.7224672001371107,
+          1.0
+        ],
+        "table_entries": 7,
+        "uniform_rate": 0.3684210526315789,
+        "uniform_targets": 19,
+        "uniform_verified": 7,
+        "uniform_wilson_95": [
+          0.19149512745135075,
+          0.5896046683519692
+        ]
+      },
+      "factor_base_size": 5,
+      "novel_dec_oracle_supplied": false,
+      "summands": 2
+    },
+    "m3": {
+      "comparison_verdict": "BASELINE_ONLY; no DEC advantage or recovery claim",
+      "cost_vector": {
+        "algorithmic_table_bytes": 392,
+        "descent_group_ops_per_verified_target": 2,
+        "failed_candidates": 12,
+        "linear_algebra_lower_bound_w_f_squared": 100,
+        "linear_algebra_measured": null,
+        "linear_algebra_status": "BLOCKED: no sparse LA benchmark requested",
+        "per_call_group_ops_accounting_upper_bound": 25,
+        "process_measurements": {
+          "currency": "exact deterministic operation counts only",
+          "peak_rss_bytes": null,
+          "peak_rss_status": "BLOCKED: no benchmark/process measurement was performed",
+          "wall_clock_seconds": null,
+          "wall_clock_status": "BLOCKED: benchmarks were not requested"
+        },
+        "setup_group_ops_including_factor_base_and_target_generation": 153
+      },
+      "curve": "y^2=x^3+2x+2/F17; exact enumeration gives prime #E=19",
+      "direct_pdp": {
+        "all_planted_decompose": true,
+        "analytic_distinct_summand_heuristic": 0.5263157894736842,
+        "empirical_unique_decomposition_fraction": 0.3684210526315789,
+        "events": [
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": null,
+            "index": 0,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 16
+            },
+            "target": [
+              10,
+              11
+            ],
+            "target_generation_group_ops": 5,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": null,
+            "index": 1,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 0
+            },
+            "target": null,
+            "target_generation_group_ops": 0,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "index": 2,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 6
+            },
+            "target": [
+              16,
+              13
+            ],
+            "target_generation_group_ops": 4,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": null,
+            "index": 3,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 4
+            },
+            "target": [
+              3,
+              1
+            ],
+            "target_generation_group_ops": 3,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": null,
+            "index": 4,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 5
+            },
+            "target": [
+              9,
+              16
+            ],
+            "target_generation_group_ops": 4,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            "index": 5,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 10
+            },
+            "target": [
+              7,
+              11
+            ],
+            "target_generation_group_ops": 5,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": null,
+            "index": 6,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 14
+            },
+            "target": [
+              9,
+              1
+            ],
+            "target_generation_group_ops": 6,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            "index": 7,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 12
+            },
+            "target": [
+              0,
+              11
+            ],
+            "target_generation_group_ops": 5,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": null,
+            "index": 8,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 3
+            },
+            "target": [
+              10,
+              6
+            ],
+            "target_generation_group_ops": 3,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": null,
+            "index": 9,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 2
+            },
+            "target": [
+              6,
+              3
+            ],
+            "target_generation_group_ops": 2,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": null,
+            "index": 10,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 18
+            },
+            "target": [
+              5,
+              16
+            ],
+            "target_generation_group_ops": 6,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            "index": 11,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 8
+            },
+            "target": [
+              13,
+              7
+            ],
+            "target_generation_group_ops": 4,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": null,
+            "index": 12,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 17
+            },
+            "target": [
+              6,
+              14
+            ],
+            "target_generation_group_ops": 6,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": null,
+            "index": 13,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 15
+            },
+            "target": [
+              3,
+              16
+            ],
+            "target_generation_group_ops": 7,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": null,
+            "index": 14,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 1
+            },
+            "target": [
+              5,
+              1
+            ],
+            "target_generation_group_ops": 1,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            "index": 15,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 9
+            },
+            "target": [
+              7,
+              6
+            ],
+            "target_generation_group_ops": 5,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            "index": 16,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 7
+            },
+            "target": [
+              0,
+              6
+            ],
+            "target_generation_group_ops": 5,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "index": 17,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 11
+            },
+            "target": [
+              13,
+              10
+            ],
+            "target_generation_group_ops": 6,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": null,
+            "index": 18,
+            "revealed_after_verdict": {
+              "class": "uniform",
+              "scalar": 13
+            },
+            "target": [
+              16,
+              4
+            ],
+            "target_generation_group_ops": 6,
+            "verified": false
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "index": 0,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                0,
+                1,
+                2
+              ]
+            },
+            "target": [
+              16,
+              13
+            ],
+            "target_generation_group_ops": 3,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            "index": 1,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                0,
+                1,
+                3
+              ]
+            },
+            "target": [
+              0,
+              6
+            ],
+            "target_generation_group_ops": 3,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            "index": 2,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                0,
+                1,
+                4
+              ]
+            },
+            "target": [
+              13,
+              7
+            ],
+            "target_generation_group_ops": 3,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            "index": 3,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                0,
+                2,
+                3
+              ]
+            },
+            "target": [
+              13,
+              7
+            ],
+            "target_generation_group_ops": 3,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            "index": 4,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                0,
+                2,
+                4
+              ]
+            },
+            "target": [
+              7,
+              6
+            ],
+            "target_generation_group_ops": 3,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            "index": 5,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                0,
+                3,
+                4
+              ]
+            },
+            "target": [
+              7,
+              11
+            ],
+            "target_generation_group_ops": 3,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            "index": 6,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                1,
+                2,
+                3
+              ]
+            },
+            "target": [
+              7,
+              6
+            ],
+            "target_generation_group_ops": 3,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            "index": 7,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                1,
+                2,
+                4
+              ]
+            },
+            "target": [
+              7,
+              11
+            ],
+            "target_generation_group_ops": 3,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "index": 8,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                1,
+                3,
+                4
+              ]
+            },
+            "target": [
+              13,
+              10
+            ],
+            "target_generation_group_ops": 3,
+            "verified": true
+          },
+          {
+            "candidate_group_ops_including_failure": 25,
+            "decomposition": [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            "index": 9,
+            "revealed_after_verdict": {
+              "class": "planted",
+              "indices": [
+                2,
+                3,
+                4
+              ]
+            },
+            "target": [
+              0,
+              11
+            ],
+            "target_generation_group_ops": 3,
+            "verified": true
+          }
+        ],
+        "planted_targets": 10,
+        "planted_verified": 10,
+        "planted_wilson_95": [
+          0.7224672001371107,
+          1.0
+        ],
+        "table_entries": 7,
+        "uniform_rate": 0.3684210526315789,
+        "uniform_targets": 19,
+        "uniform_verified": 7,
+        "uniform_wilson_95": [
+          0.19149512745135075,
+          0.5896046683519692
+        ]
+      },
+      "factor_base_size": 5,
+      "novel_dec_oracle_supplied": false,
+      "summands": 3
+    }
+  },
+  "full_gates": {
+    "recovery_ran": false,
+    "rho_ran": false,
+    "sparse_LA_ran": false,
+    "statistical_gates_ran": false,
+    "status": "BLOCKED"
+  },
+  "mlsel": {
+    "C0": null,
+    "C1": null,
+    "base_rate": 0.0,
+    "label_shuffle_null": {
+      "performed_retrains": 0,
+      "permutation_p_value": null,
+      "required_retrains": 100,
+      "status": "N/A with zero verified base rate; no AUC/ROC/proxy substitute"
+    },
+    "ml_metrics_are_evidence": false,
+    "required_lift": null,
+    "required_precision": null,
+    "status": "N/A: nothing to select (p_0 is zero or unmeasurable)"
+  },
+  "q_instances": [
+    {
+      "basis_points_exactly_on_curve": true,
+      "label": "37a1",
+      "rank": 1,
+      "rank_and_basis_provenance": "external-table fact; not recomputed here"
+    },
+    {
+      "basis_points_exactly_on_curve": true,
+      "label": "389a1",
+      "rank": 2,
+      "rank_and_basis_provenance": "external-table fact; not recomputed here"
+    },
+    {
+      "basis_points_exactly_on_curve": true,
+      "label": "5077a1",
+      "rank": 3,
+      "rank_and_basis_provenance": "external-table fact; not recomputed here"
+    }
+  ],
+  "qrel": {
+    "panel_status": "PASS_FIXTURE_ONLY",
+    "planted": {
+      "a_max": 1048576,
+      "approximate_data_status": "supplied rational fixture; not computed canonical heights or elliptic logs",
+      "certified_hnf": [
+        [
+          7,
+          -11,
+          -1
+        ]
+      ],
+      "certified_relations": [
+        [
+          7,
+          -11,
+          -1
+        ]
+      ],
+      "cost": {
+        "algorithmic_table_bytes": null,
+        "all_candidates": 8,
+        "cost_per_certified_relation_lll_swaps": 46.0,
+        "descent": "not applicable",
+        "failed_candidates": 3,
+        "linear_algebra": "not applicable to relation certification",
+        "lll_swaps": 46,
+        "process_measurements": {
+          "currency": "exact deterministic operation counts only",
+          "peak_rss_bytes": null,
+          "peak_rss_status": "BLOCKED: no benchmark/process measurement was performed",
+          "wall_clock_seconds": null,
+          "wall_clock_status": "BLOCKED: benchmarks were not requested"
+        },
+        "setup_lll_swaps": 0
+      },
+      "hnf_matches": true,
+      "lll_arithmetic": "BigInt basis and BigRational Gram-Schmidt; delta=99/100",
+      "name": "389a1-planted-K[[7,-11]]",
+      "planted_hnf": [
+        [
+          7,
+          -11,
+          -1
+        ]
+      ],
+      "random_control_zero_certified": true,
+      "rungs": [
+        {
+          "candidates": 2,
+          "certified_stabling_events": 0,
+          "certified_unique_so_far": 0,
+          "failed_candidates": 2,
+          "ladder_stable": 0,
+          "lll_swaps": 4,
+          "precision_bits": 64,
+          "rung": 0,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        },
+        {
+          "candidates": 1,
+          "certified_stabling_events": 0,
+          "certified_unique_so_far": 0,
+          "failed_candidates": 1,
+          "ladder_stable": 0,
+          "lll_swaps": 7,
+          "precision_bits": 128,
+          "rung": 1,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        },
+        {
+          "candidates": 1,
+          "certified_stabling_events": 1,
+          "certified_unique_so_far": 1,
+          "failed_candidates": 0,
+          "ladder_stable": 1,
+          "lll_swaps": 7,
+          "precision_bits": 192,
+          "rung": 2,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        },
+        {
+          "candidates": 1,
+          "certified_stabling_events": 1,
+          "certified_unique_so_far": 1,
+          "failed_candidates": 0,
+          "ladder_stable": 1,
+          "lll_swaps": 7,
+          "precision_bits": 256,
+          "rung": 3,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        },
+        {
+          "candidates": 1,
+          "certified_stabling_events": 1,
+          "certified_unique_so_far": 1,
+          "failed_candidates": 0,
+          "ladder_stable": 1,
+          "lll_swaps": 7,
+          "precision_bits": 512,
+          "rung": 4,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        },
+        {
+          "candidates": 1,
+          "certified_stabling_events": 1,
+          "certified_unique_so_far": 1,
+          "failed_candidates": 0,
+          "ladder_stable": 1,
+          "lll_swaps": 7,
+          "precision_bits": 1024,
+          "rung": 5,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        },
+        {
+          "candidates": 1,
+          "certified_stabling_events": 1,
+          "certified_unique_so_far": 1,
+          "failed_candidates": 0,
+          "ladder_stable": 1,
+          "lll_swaps": 7,
+          "precision_bits": 4096,
+          "rung": 6,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        }
+      ],
+      "security_claim": false,
+      "status": "PASS_FIXTURE_ONLY"
+    },
+    "random_matched": {
+      "a_max": 1048576,
+      "approximate_data_status": "supplied rational fixture; not computed canonical heights or elliptic logs",
+      "certified_hnf": [],
+      "certified_relations": [],
+      "cost": {
+        "algorithmic_table_bytes": null,
+        "all_candidates": 14,
+        "cost_per_certified_relation_lll_swaps": null,
+        "descent": "not applicable",
+        "failed_candidates": 14,
+        "linear_algebra": "not applicable to relation certification",
+        "lll_swaps": 35,
+        "process_measurements": {
+          "currency": "exact deterministic operation counts only",
+          "peak_rss_bytes": null,
+          "peak_rss_status": "BLOCKED: no benchmark/process measurement was performed",
+          "wall_clock_seconds": null,
+          "wall_clock_status": "BLOCKED: benchmarks were not requested"
+        },
+        "setup_lll_swaps": 0
+      },
+      "hnf_matches": true,
+      "lll_arithmetic": "BigInt basis and BigRational Gram-Schmidt; delta=99/100",
+      "name": "389a1-random-matched-independent-fixture",
+      "planted_hnf": null,
+      "random_control_zero_certified": true,
+      "rungs": [
+        {
+          "candidates": 2,
+          "certified_stabling_events": 0,
+          "certified_unique_so_far": 0,
+          "failed_candidates": 2,
+          "ladder_stable": 0,
+          "lll_swaps": 5,
+          "precision_bits": 64,
+          "rung": 0,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        },
+        {
+          "candidates": 2,
+          "certified_stabling_events": 0,
+          "certified_unique_so_far": 0,
+          "failed_candidates": 2,
+          "ladder_stable": 0,
+          "lll_swaps": 5,
+          "precision_bits": 128,
+          "rung": 1,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        },
+        {
+          "candidates": 2,
+          "certified_stabling_events": 0,
+          "certified_unique_so_far": 0,
+          "failed_candidates": 2,
+          "ladder_stable": 0,
+          "lll_swaps": 5,
+          "precision_bits": 192,
+          "rung": 2,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        },
+        {
+          "candidates": 2,
+          "certified_stabling_events": 0,
+          "certified_unique_so_far": 0,
+          "failed_candidates": 2,
+          "ladder_stable": 0,
+          "lll_swaps": 5,
+          "precision_bits": 256,
+          "rung": 3,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        },
+        {
+          "candidates": 2,
+          "certified_stabling_events": 0,
+          "certified_unique_so_far": 0,
+          "failed_candidates": 2,
+          "ladder_stable": 0,
+          "lll_swaps": 5,
+          "precision_bits": 512,
+          "rung": 4,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        },
+        {
+          "candidates": 2,
+          "certified_stabling_events": 0,
+          "certified_unique_so_far": 0,
+          "failed_candidates": 2,
+          "ladder_stable": 0,
+          "lll_swaps": 5,
+          "precision_bits": 1024,
+          "rung": 5,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        },
+        {
+          "candidates": 2,
+          "certified_stabling_events": 0,
+          "certified_unique_so_far": 0,
+          "failed_candidates": 2,
+          "ladder_stable": 0,
+          "lll_swaps": 5,
+          "precision_bits": 4096,
+          "rung": 6,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": []
+        }
+      ],
+      "security_claim": false,
+      "status": "PASS_FIXTURE_ONLY"
+    },
+    "real_height_cross_check": "BLOCKED: canonical heights are not computed",
+    "security_claim": false
+  },
+  "replay": {
+    "bit_exact": true,
+    "candidate_hashes_verdicts_and_cost_counters_replayed": true,
+    "canonical_core_blake3": "31072ed8d9ec598bd0fc1b68c28493e9c39a19528fd348866b81f0b9e8eee7f0",
+    "independent_signature": false
+  },
+  "schema": "high-risk-relation-oracles-fixture/v1",
+  "secrecy": {
+    "combined_seed_revealed_after_verdict": "ab0b7dd301225577711af4824696f523e019a5ac38f76951549c61eb4272cb9f",
+    "decoy_and_planted_blind_statistical_comparison": "BLOCKED with full statistical gates",
+    "decoy_independent_seed_revealed_after_verdict": "a9f2add09866cefbd3be536c3dfbdd1903e78443793ae211562d1cf26755b3ec",
+    "oracle_accepts_target_class_or_seed": false,
+    "proposer_commitment_sha256": "070d94ee8bbd9a7ddc26678cf2a184bf7d77e0f6505aa6829d7c2f7253317fb0",
+    "public_instance_contains_secret": false,
+    "rng": "ChaCha20Rng from SHA256(verifier_seed || proposer_seed)",
+    "verifier_commitment_sha256": "ff3860912689a5a24ce7b2e06a366d1ee4c68cac12cacc4c67341f13ad6ab7cc"
+  },
+  "standing": "pcc:unverified; producer self-check, not an independent execution verdict",
+  "status": "BLOCKED",
+  "xfer": {
+    "recoveries": 0,
+    "status": "BLOCKED"
+  }
+}
