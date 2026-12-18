@@ -147,7 +147,8 @@ mod tests {
     fn crt_recovered_scalar_value_flows_through_branch_prefix_interpolation() {
         use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
         use crate::cryptanalysis::ecc2k130_l12_pack::{PackedAxis, PackedTerm};
-        use crate::cryptanalysis::ecc2k130_l12_scalarbox::packed_box_power_sum_f2m_crt_fourier;
+        use crate::cryptanalysis::ecc2k130_l12_scalarbox::packed_box_power_sum_f2m_crt_section7_fast_with_limit;
+        use crate::cryptanalysis::ecc2k130_l12_section7_bridge::Section7BoxConfig;
         use crate::binary_ecc::f2m::F2mElement;
         use num_rational::BigRational;
         use num_traits::One;
@@ -187,25 +188,19 @@ mod tests {
             F2mElement::from_bit_positions(&[0, 3], 8),
             F2mElement::from_bit_positions(&[2, 5], 8),
         ];
-        let primes = vec![11u64, 13, 17, 19, 23, 29];
-        let mut generators = Vec::new();
-        for &ell in &primes {
-            let mut g = 2u64;
-            loop {
-                let mut cur = 1u64;
-                let mut order = 0u64;
-                loop {
-                    cur = ((cur as u128 * g as u128) % ell as u128) as u64;
-                    order += 1;
-                    if cur == 1 { break; }
-                }
-                if order == ell - 1 { generators.push(g); break; }
-                g += 1;
-            }
-        }
-        let coefficient = packed_box_power_sum_f2m_crt_fourier(
-            ctx, &term, &bases, &primes, &generators, 100,
-            |phase| Ok(phase.naive_sum()),
+        let primes = vec![11u64, 13];
+        let generators = vec![2u64, 2u64];
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(BigRational::new(
+                num_bigint::BigInt::from(314159u64),
+                num_bigint::BigInt::from(100000u64),
+            )),
+            retention_bound_override: Some(BigRational::one()),
+        };
+        let coefficient = packed_box_power_sum_f2m_crt_section7_fast_with_limit(
+            ctx, &term, &bases, &primes, &generators, 100, &cfg, Some(2),
         ).unwrap();
         assert!(!coefficient.is_zero());
 

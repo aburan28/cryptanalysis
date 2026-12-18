@@ -11,7 +11,7 @@ use crate::cryptanalysis::ecc2k130_l12_packphase::packed_term_to_phase;
 use crate::cryptanalysis::ecc2k130_l12_evaluator::{evaluate_damped_phase, EvaluationConfig};
 use crate::cryptanalysis::ecc2k130_l12_scalar::crt_centered;
 use crate::cryptanalysis::ecc2k130_l12_phase::QuadraticPhase;
-use crate::cryptanalysis::ecc2k130_l12_section7_bridge::{evaluate_phase_box_section7, Section7BoxConfig};
+use crate::cryptanalysis::ecc2k130_l12_section7_bridge::{evaluate_phase_box_fast, evaluate_phase_box_section7, Section7BoxConfig};
 use crate::binary_ecc::f2m::F2mElement;
 use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
 use crate::cryptanalysis::ecc2k130_l12_scalar_crt::{box_power_sum_f2m_crt_signed_with_node, box_power_sum_mod_ell_from_exponents, packed_unit_forms};
@@ -286,6 +286,42 @@ where
     )
 }
 
+/// Fast Gauss-Legendre Section 7 wiring into Fourier scalar-box prime nodes
+/// and auxiliary-prime CRT, with an optional scaled rectangle cutoff.
+pub fn packed_box_power_sum_f2m_crt_section7_fast_with_limit(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    primes: &[u64],
+    generators: &[u64],
+    max_volume: u128,
+    cfg: &Section7BoxConfig,
+    upper_sq_limit_override: Option<u128>,
+) -> Result<F2mElement, String> {
+    packed_box_power_sum_f2m_crt_fourier(
+        ctx, term, bases_in_field, primes, generators, max_volume,
+        |phase| {
+            let v = evaluate_phase_box_fast(phase, cfg, upper_sq_limit_override)?;
+            Ok((v.re, v.im))
+        },
+    )
+}
+
+/// Production fast Section 7 -> Fourier scalar-box -> auxiliary-prime CRT.
+pub fn packed_box_power_sum_f2m_crt_section7_fast(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    primes: &[u64],
+    generators: &[u64],
+    max_volume: u128,
+    cfg: &Section7BoxConfig,
+) -> Result<F2mElement, String> {
+    packed_box_power_sum_f2m_crt_section7_fast_with_limit(
+        ctx, term, bases_in_field, primes, generators, max_volume, cfg, None,
+    )
+}
+
 /// Section 7-wired packed-term auxiliary-prime CRT reconstruction.
 pub fn packed_box_power_sum_f2m_crt_section7(
     ctx: F2Ctx<'_>,
@@ -501,6 +537,65 @@ mod tests {
             |phase| Ok(phase.naive_sum()),
         ).unwrap();
         assert_eq!(recovered, direct);
+    }
+
+    #[test]
+    fn fast_section7_wrapper_connects_to_fourier_crt_path() {
+        use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
+        use crate::cryptanalysis::ecc2k130_l12_pack::{PackedAxis, PackedTerm};
+        use crate::cryptanalysis::ecc2k130_l12_section7_bridge::Section7BoxConfig;
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use num_rational::BigRational;
+        use num_bigint::BigInt;
+
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let mut f = RationalQuadratic::constant(1, BigRational::zero());
+        f.linear[0] = BigRational::from_integer(BigInt::from(1u8));
+        let zero_form = RationalQuadratic::zero(1);
+        let term = PackedTerm {
+            axes: vec![PackedAxis { low: 0, len: 2 }],
+            t_exp: f,
+            g_exp: zero_form.clone(),
+            u_exp: vec![],
+            theta_exp: vec![],
+            theta_pair_exp: vec![],
+            lambda_exp: zero_form,
+        };
+        let bases = vec![
+            F2mElement::from_bit_positions(&[1, 2], 8),
+            F2mElement::from_bit_positions(&[0, 3], 8),
+            F2mElement::from_bit_positions(&[2, 5], 8),
+        ];
+        let primes = vec![11u64, 13];
+        let generators = {
+            vec![2u64, 2u64]
+        };
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(BigRational::new(
+                num_bigint::BigInt::from(314159u64),
+                num_bigint::BigInt::from(100000u64),
+            )),
+            retention_bound_override: Some(BigRational::new(
+                num_bigint::BigInt::from(1u8),
+                num_bigint::BigInt::from(1u8),
+            )),
+        };
+        let got = super::packed_box_power_sum_f2m_crt_section7_fast_with_limit(
+            ctx, &term, &bases, &primes, &generators, 100, &cfg, Some(2),
+        ).unwrap();
+        let expected = super::packed_box_power_sum_f2m_crt_fourier(
+            ctx, &term, &bases, &primes, &generators, 100,
+            |phase| {
+                let v = crate::cryptanalysis::ecc2k130_l12_section7_bridge::evaluate_phase_box_fast(
+                    phase, &cfg, Some(2),
+                )?;
+                Ok((v.re, v.im))
+            },
+        ).unwrap();
+        assert_eq!(got, expected);
     }
 
 }

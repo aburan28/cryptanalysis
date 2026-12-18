@@ -1539,6 +1539,17 @@ impl Section7ProductionRunner {
     }
 }
 
+/// Evaluate a phase box through the fast Gauss-Legendre production runner.
+pub fn evaluate_phase_box_fast(
+    phase: &QuadraticPhase,
+    cfg: &Section7BoxConfig,
+    upper_sq_limit_override: Option<u128>,
+) -> Result<C64, String> {
+    let runner = Section7ProductionRunner::new_with_config(phase.clone(), cfg.clone())?;
+    let out = runner.run_fast_with_limit(upper_sq_limit_override)?;
+    Ok(out.value)
+}
+
 /// Evaluate one Section 7 plan-rectangle cell value by summing its retained
 /// sites through the Moment centered readout.
 pub fn evaluate_cell_moment_with_transport(
