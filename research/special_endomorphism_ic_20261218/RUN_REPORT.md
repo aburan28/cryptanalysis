@@ -3,7 +3,7 @@
 - **Task:** Conductor `T-14029`; umbrella PR `#3048`.
 - **Coordinator:** OpenCode `openrouter/moonshotai/kimi-k3.1-pro`.
 - **Research worker:** Anthropic `claude-mythos-5-1`, `effort=max`, 128,000 maximum output tokens, through Delphi WIF.
-- **Protocol request:** `special-endomorphism-ic-protocol-mythos51-20261218`, submitted 2026-12-18 and pending.
+- **Protocol request:** `special-endomorphism-ic-protocol-mythos51-20261218`: `succeeded`, `end_turn`, request hash `41b90f0c71fea7b8`. The draft corrects the initial j=1728 misconception: x(-P)=x(P), while x(iP)=-x(P), giving a nontrivial twofold x-only orbit. The unavailable-map p=3 mod4 arm is the negative control. Independent review and harness correction are in progress.
 
 ## Required evidence
 

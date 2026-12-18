@@ -5,7 +5,7 @@
 The panel tests exact mechanisms rather than orbit-count heuristics:
 
 - \(j=0\): threefold x-only \(\zeta_3\) orbits and sixfold full-point orbits.
-- \(j=1728\): fourfold full-point orbits, with the mandatory x-only collapse to negation.
+- \(j=1728\): fourfold full-point orbits and twofold x-only \(\{x,-x\}\) orbits when \(i\in\mathbb F_p\); the \(p\equiv3\pmod4\) unavailable-map arm is the negative control.
 - Frobenius-orbit closure versus fixed-subspace restriction over small extensions.
 - Separate special-coefficient arithmetic, scalar/endomorphism evaluation, orbit recovery, IC, and same-target rho accounting.
 

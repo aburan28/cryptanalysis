@@ -12,10 +12,13 @@
 //! * `j = 0`: `zeta(x, y) = (zeta_3 x, y)`, with `zeta_3^2 + zeta_3 + 1 = 0`;
 //! * `j = 1728`: `i(x, y) = (-x, i_4 y)`, with `i_4^2 = -1`.
 //!
-//! On an x-only factor base the second map is *exactly* negation.  In
-//! particular, the generic full-point orbit has four elements while the
-//! generic x-only orbit has only two.  [`J1728XOnlyProof`] records the checked
-//! hypotheses of this algebraic fact; it does not infer it from sampled points.
+//! For `j = 1728`, ordinary point negation fixes the x-coordinate, so its
+//! x-only class is `{x}`.  The induced `i`-action instead sends `x` to `-x`,
+//! giving the distinct, i-active x-only orbit `{x, -x}`.  Generic full-point
+//! orbits have four elements and generic i-active x-only orbits have two;
+//! neither statement identifies the i-active orbit with negation folding.
+//! [`J1728XOnlyProof`] records the checked hypotheses of this algebraic fact;
+//! it does not infer it from sampled points.
 //!
 //! Orbit bases in this module are closed, not restricted to representatives
 //! lying in the original enumeration interval.  Stabilised orbits are retained
@@ -809,7 +812,9 @@ impl ShortWeierstrass {
         Ok(OrbitRecord::from_members(members, generic_size))
     }
 
-    /// Exhaustive x-only orbit.  For j=1728 this is just `{x, -x}`.
+    /// Exhaustive x-only orbit under the induced special-map action.
+    /// For j=1728 this is the i-active orbit `{x, -x}`, whereas ordinary
+    /// point-negation folding has the singleton x-class `{x}`.
     pub fn x_orbit(
         &mut self,
         endomorphism: &SpecialEndomorphism,
@@ -1071,13 +1076,15 @@ impl SpecialEndomorphism {
         }
     }
 
-    /// Algebraic x-only collapse proof for j=1728.
+    /// Algebraic proof of the two distinct x-actions for j=1728.
     ///
-    /// The defining map gives `x(i(P)) = -x(P) = x(-P)` for every affine P,
-    /// while infinity is fixed.  Consequently the subgroup generated on x-only
-    /// coordinates by `i` and `-1` is just `{1, -1}`.  Checking `i^2 = -1`
-    /// validates the map hypotheses; no point sampling is part of this proof.
-    pub fn prove_j1728_x_only_collapse(self) -> Result<J1728XOnlyProof, HarnessError> {
+    /// For every affine P, `x(-P) = x(P)` but `x(i(P)) = -x(P)`.  Although
+    /// `i^2 = -1` on full points, negation and `i` therefore do **not** induce
+    /// the same x-only action: ordinary negation folding gives `{x}`, while
+    /// i-active closure gives `{x, -x}`.  Infinity is fixed.  Checking
+    /// `i_4^2 = -1` validates the map hypotheses; no point sampling is part of
+    /// this proof.
+    pub fn prove_j1728_x_only_action(self) -> Result<J1728XOnlyProof, HarnessError> {
         let Self::J1728 { p, i } = self else {
             return Err(HarnessError::WrongSpecialCurve);
         };
@@ -1471,20 +1478,26 @@ mod tests {
     }
 
     #[test]
-    fn j1728_full_orbit_four_x_orbit_only_negation() {
+    fn j1728_full_orbit_four_i_active_x_orbit_negates_x() {
         let mut curve = ShortWeierstrass::new(13, 3, 0).unwrap();
         let endo = SpecialEndomorphism::for_curve(&curve).unwrap();
         let SpecialEndomorphism::J1728 { i, .. } = endo else {
             panic!()
         };
         assert_eq!(i, 8);
-        endo.prove_j1728_x_only_collapse().unwrap();
+        endo.prove_j1728_x_only_action().unwrap();
         let input = point(&mut curve, 8);
         let image = curve
             .apply_endomorphism(&endo, AffinePoint::Affine(input))
             .unwrap();
         assert_eq!(image.coordinates().unwrap().x, 5);
         assert_eq!(image.coordinates().unwrap().y, mul_raw(i, input.y, 13));
+        let negated = curve.neg(AffinePoint::Affine(input));
+        assert_eq!(negated.coordinates().unwrap().x, input.x);
+        assert_ne!(
+            image.coordinates().unwrap().x,
+            negated.coordinates().unwrap().x
+        );
         let full = curve
             .full_point_orbit(&endo, AffinePoint::Affine(input))
             .unwrap();
@@ -1572,15 +1585,56 @@ mod tests {
     }
 
     #[test]
-    fn j1728_closed_base_is_negation_base() {
+    fn j1728_i_active_closed_base_differs_from_negation_folding_exhaustively() {
         let mut curve = ShortWeierstrass::new(13, 3, 0).unwrap();
         let endo = SpecialEndomorphism::for_curve(&curve).unwrap();
         let base = curve.build_orbit_closed_base(&endo, 13).unwrap();
-        for orbit in base.orbits {
-            assert!(orbit.size <= 2);
+        let mut negation_classes = BTreeSet::new();
+        let mut i_active_classes = BTreeSet::new();
+
+        // Exhaust every field x, including non-curve x and the stabilized x=0.
+        for x in 0..13 {
+            let i_orbit = curve.x_orbit(&endo, x).unwrap();
+            let negated_x = if x == 0 { 0 } else { 13 - x };
+            assert_eq!(
+                i_orbit.members,
+                BTreeSet::from([x, negated_x])
+                    .into_iter()
+                    .collect::<Vec<_>>()
+            );
+            if x == 0 {
+                assert_eq!(i_orbit.size, 1);
+                assert_eq!(i_orbit.stabilizer_size, 2);
+            } else {
+                assert_eq!(i_orbit.size, 2, "generic i-active x-orbit at x={x}");
+                assert_eq!(i_orbit.stabilizer_size, 1);
+                assert_ne!(
+                    i_orbit.members,
+                    vec![x],
+                    "i-active closure is not negation folding"
+                );
+            }
+
+            if curve.lift_x(x).is_some() {
+                // Point negation identifies (x,y) with (x,-y), hence fixes x.
+                negation_classes.insert(vec![x]);
+                i_active_classes.insert(i_orbit.members);
+            }
+        }
+
+        assert_eq!(base.len(), i_active_classes.len());
+        assert!(base.len() < negation_classes.len());
+        assert_ne!(i_active_classes, negation_classes);
+        for orbit in &base.orbits {
+            if orbit.representative == 0 {
+                assert_eq!(orbit.size, 1);
+            } else {
+                assert_eq!(orbit.size, 2);
+            }
+            assert!(i_active_classes.contains(&orbit.members));
             for &x in &orbit.members {
-                let negated = if x == 0 { 0 } else { 13 - x };
-                assert!(orbit.members.contains(&negated));
+                let negated_x = if x == 0 { 0 } else { 13 - x };
+                assert!(orbit.members.contains(&negated_x));
             }
         }
     }
@@ -1819,6 +1873,7 @@ mod tests {
             SpecialEndomorphism::for_curve(&curve),
             Err(HarnessError::MissingCubeRoot)
         );
+        // True negative control: 19 = 3 (mod 4), so no base-field i exists.
         let curve = ShortWeierstrass::new(19, 2, 0).unwrap();
         assert_eq!(
             SpecialEndomorphism::for_curve(&curve),

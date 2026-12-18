@@ -2,7 +2,7 @@ You are Claude Mythos 5.1 at maximum reasoning effort. Design the smallest rigor
 
 REQUIRED MECHANISMS
 A. j=0: E:y^2=x^3+b, zeta_3:(x,y)->(zeta_3*x,y). Full-point generic orbit 6 including negation; x-only generic orbit 3. Test whether orbit-closed x-only factor bases and invariant summation systems reduce cold cost to a common certified rank after orbit recovery, LA, and descent.
-B. j=1728: E:y^2=x^3+a*x, i:(x,y)->(-x,i*y). Full-point generic orbit 4, but x([i]P)=-x(P)=x(-P), so x-only Semaev folding must collapse to negation. Use this as a mandatory negative/control arm, plus separate full-point arithmetic/rho measurements.
+B. j=1728: E:y^2=x^3+a*x, i:(x,y)->(-x,i*y). Full-point generic orbit 4; x-only generic orbit {x,-x} has size 2 and does not collapse to negation because x(-P)=x(P). Use p=3 mod4, where i is unavailable, as the mandatory negative/control arm, plus separate active and full-point arithmetic/rho measurements.
 C. Frobenius over small extension fields: compare raw, pi-orbit-closed, and pi^d-fixed-subspace bases. Prime-field Frobenius is trivial and must not be presented as a gain. Distinguish orbit closure from restriction to a fixed subspace, target laws, and known eigenvalue/log relations.
 D. Arithmetic: exact S3/S4 operation counts for special coefficients, group operations, scalar multiplication/endomorphism evaluation, orbit recovery, and same-target automorphism-aware rho. Separate arithmetic-stage gains from IC gains.
 
