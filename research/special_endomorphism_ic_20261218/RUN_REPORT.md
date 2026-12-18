@@ -15,6 +15,10 @@ The frozen protocol must distinguish full-point and x-only orbit sizes, prime-fi
 
 Missing: general `Fp^n`, extension-field Semaev systems, relation solver, complete IC/rho pipeline, and isogeny transport. These remain implementation gates, not negative results.
 
+## Protocol review
+
+`PROTOCOL_REVIEW.md` rejects the initial draft for execution. It confirms the central j=0, j=1728, transport, and Fp3 formulas but requires corrected implementation costs, same-base compatibility classes, genuine planted secrecy, one-sided statistical gates, Frobenius fixed-point handling, null-arm subgroup definitions, and censoring/multiplicity rules. Mythos revision request `special-endomorphism-ic-revision-mythos51-20261218` is pending. Driver infrastructure is being implemented with unfinished stages explicitly `BLOCKED`.
+
 ## Evidence limits
 
 No experiment, benchmark, proof, or PCC claim has run. The protocol and seeds will be frozen before execution, and a durable GCS plus `/Volumes/data` checkpoint will precede measurements.
