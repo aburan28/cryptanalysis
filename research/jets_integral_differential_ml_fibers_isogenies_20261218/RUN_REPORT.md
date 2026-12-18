@@ -16,7 +16,7 @@
 - `MYTHOS_REPORT.md` is 5,354 words and covers jets, integral, differential, ML, fibers, isogenies, torsion variation, eight classified leads, and three proposed experiments.
 - The initial prose-lint pass found seven untagged mechanism/cost statements; they are now explicitly `[pcc:unverified]`.
 - `INDEPENDENT_REVIEW.md` gives an overall **REVISE BEFORE PROMOTION** verdict: no lead is acceptable verbatim; L1/L3 are rejected as proposed and the other six require substantive revision. `DECISIONS.md` records the binding dispositions and cross-cutting corrections.
-- Mythos revision request `jets-isogenies-report-revision-mythos51-20261218` was submitted with the complete report and independent review. No lead is promoted merely by appearing in the original Mythos report.
+- Mythos revision request `jets-isogenies-report-revision-mythos51-20261218`: `succeeded`, `end_turn`, request hash `363e0e4cd6b81eb3`. `MYTHOS_REPORT_REV2.md` is 7,656 words, adds L9–L12 and the December 14 large-prime baseline, and rebuilds E1–E3. It passes prose lint. Independent `REV2_REVIEW.md` validation is pending before promotion.
 
 ## Evidence limits
 
