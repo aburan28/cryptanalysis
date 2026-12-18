@@ -17,8 +17,8 @@
 7. All revision-2 database responses completed with `status=succeeded` and `stop_reason=end_turn`, with 54,612–58,474 visible characters per lane. Independent novelty/source reviewers are assessing them before lane PR creation.
 8. Mechanical prose-lint remediation tagged 33 lint-flagged lines as `[pcc:unverified]`; the original Mythos reports then passed `pcc lint-prose` with zero findings.
 9. Independent novelty/source reviews completed for all four lanes. Reviewers rejected invalid or renamed candidates and downgraded others to repair-first or simulator-only actions; no candidate was cleared for novelty, superiority, or a performance claim without further work. Final `pcc lint-prose` over all reports and reviews returned zero findings.
-10. Standalone reviewed PRs were opened and marked ready with auto-merge requested: RB-tree/ordered in-memory #3006, LSM #3007, B-tree #3008, and blue-sky structures #3009. CI and merge status are tracked separately from research completion.
-11. `python3 tools/benchrec.py gate` returned `benchrec: OK, 113 record(s), progress report current` before pushes. The Git pre-push research hook returned `STATUS: OK` with zero touched PCC claims.
+10. Standalone reviewed PRs were opened and marked ready with auto-merge requested: RB-tree/ordered in-memory #3006, LSM #3007, B-tree #3008, and blue-sky structures #3009. All four subsequently merged with fully successful check suites. Merge commits are respectively `fad3aa3aaf10`, `a7db30b93480`, `bd892afd98c6`, and `c949d809aee9`.
+11. `python3 tools/benchrec.py gate` returned `benchrec: OK` before pushes. The Git pre-push research hook returned `STATUS: OK` with zero touched PCC claims.
 
 ## Scope and evidence limits
 
