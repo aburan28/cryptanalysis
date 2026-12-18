@@ -1347,6 +1347,198 @@ impl Section7ProductionRunner {
     }
 }
 
+fn gauss_legendre_unit(n: usize) -> Vec<(f64, f64)> {
+    // Nodes/weights for [0,1] from Newton iteration on Legendre P_n.
+    let mut out = Vec::with_capacity(n);
+    for i in 0..n {
+        let mut x = (std::f64::consts::PI * (i as f64 + 0.75) / (n as f64 + 0.5)).cos();
+        for _ in 0..32 {
+            let mut p0 = 1.0f64;
+            let mut p1 = x;
+            for k in 2..=n {
+                let p2 = ((2 * k - 1) as f64 * x * p1 - (k - 1) as f64 * p0) / k as f64;
+                p0 = p1;
+                p1 = p2;
+            }
+            let pn = p1;
+            let dp = n as f64 * (x * pn - p0) / (x * x - 1.0);
+            let dx = pn / dp;
+            x -= dx;
+            if dx.abs() < 1e-15 { break; }
+        }
+        let mut p0 = 1.0f64;
+        let mut p1 = x;
+        for k in 2..=n {
+            let p2 = ((2 * k - 1) as f64 * x * p1 - (k - 1) as f64 * p0) / k as f64;
+            p0 = p1;
+            p1 = p2;
+        }
+        let dp = n as f64 * (x * p1 - p0) / (x * x - 1.0);
+        let w_unit = 1.0 / ((1.0 - x * x) * dp * dp); // weight on [-1,1] 2/.. divided by 2
+        out.push(((x + 1.0) * 0.5, w_unit));
+    }
+    out
+}
+
+fn eval_complex_poly_f64(
+    q: &[Vec<GaussianQ>],
+    u: &[GaussianQ],
+    c: &GaussianQ,
+    x: &[f64],
+) -> C64 {
+    let mut re = rat_to_f64(&c.re);
+    let mut im = rat_to_f64(&c.im);
+    for i in 0..x.len() {
+        re += rat_to_f64(&u[i].re) * x[i];
+        im += rat_to_f64(&u[i].im) * x[i];
+        for j in 0..x.len() {
+            let w = x[i] * x[j];
+            re += rat_to_f64(&q[i][j].re) * w;
+            im += rat_to_f64(&q[i][j].im) * w;
+        }
+    }
+    C64::new(re, im)
+}
+
+fn tensor_gauss_integral(
+    q: &[Vec<GaussianQ>],
+    u: &[GaussianQ],
+    c: &GaussianQ,
+    pi_ratio: &QRat,
+    order: usize,
+) -> (C64, f64) {
+    let nodes = gauss_legendre_unit(order);
+    let dim = u.len();
+    let pi_r = rat_to_f64(pi_ratio);
+    let mut x = vec![0.0f64; dim];
+    let mut acc = C64::zero();
+    let mut max_mag = 0.0f64;
+    fn rec(
+        axis: usize,
+        dim: usize,
+        nodes: &[(f64, f64)],
+        q: &[Vec<GaussianQ>],
+        u: &[GaussianQ],
+        c: &GaussianQ,
+        pi_r: f64,
+        x: &mut [f64],
+        weight: f64,
+        acc: &mut C64,
+        max_mag: &mut f64,
+    ) {
+        if axis == dim {
+            let p = eval_complex_poly_f64(q, u, c, x);
+            let zr = pi_r * p.re;
+            let zi = pi_r * p.im;
+            let mag = zr.exp();
+            let val = C64::new(mag * zi.cos(), mag * zi.sin());
+            *acc = acc.add(val.scale(weight));
+            if mag > *max_mag { *max_mag = mag; }
+            return;
+        }
+        for &(xi, wi) in nodes {
+            x[axis] = xi;
+            rec(axis + 1, dim, nodes, q, u, c, pi_r, x, weight * wi, acc, max_mag);
+        }
+    }
+    rec(0, dim, &nodes, q, u, c, pi_r, &mut x, 1.0, &mut acc, &mut max_mag);
+    (acc, max_mag)
+}
+
+/// Fast numerical evaluation of one Gaussian quadratic cube integral using
+/// nested Gauss-Legendre quadrature of orders 4 and 8; the difference of the
+/// two rules gives a practical error estimate.  This bypasses the huge
+/// `2^22 P` Taylor transfer for production-scale smoke runs while preserving
+/// the exact polynomial coefficient extraction from `site_exponent_quadratic`.
+pub fn moment_cube_integral_fast(
+    q: &[Vec<GaussianQ>],
+    u: &[GaussianQ],
+    c: &GaussianQ,
+    pi_ratio: &QRat,
+) -> Result<(C64, f64), String> {
+    if q.is_empty() || q.len() != u.len() || q.iter().any(|r| r.len() != q.len()) {
+        return Err("quadratic dimension mismatch".into());
+    }
+    let (qt, ut, ct) = trim_trivial_variables(q, u, c);
+    let dim = ut.len();
+    if dim == 0 {
+        let e = cq_scale(&ct, pi_ratio);
+        let er = rat_to_f64(&e.re);
+        let ei = rat_to_f64(&e.im);
+        let mag = er.exp();
+        return Ok((C64::new(mag * ei.cos(), mag * ei.sin()), 0.0));
+    }
+    let (i4, m4) = tensor_gauss_integral(&qt, &ut, &ct, pi_ratio, 4);
+    let (i8, m8) = tensor_gauss_integral(&qt, &ut, &ct, pi_ratio, 8);
+    let dr = i8.re - i4.re;
+    let di = i8.im - i4.im;
+    let err = (dr * dr + di * di).sqrt();
+    let _ = (m4, m8);
+    Ok((i8, err))
+}
+
+/// Fast production-style numerator runner used as an efficient evaluation
+/// path: same plans/rectangles/retained sites and dyadic encoding, with the
+/// Gauss-Legendre cube integrator instead of the 2^22 P Taylor transfer.
+pub struct Section7FastRunResult {
+    pub value: C64,
+    pub numerator: GaussianInt,
+    pub cells: usize,
+    pub max_quadrature_err: f64,
+}
+
+impl Section7ProductionRunner {
+    pub fn run_fast(&self) -> Result<Section7FastRunResult, String> {
+        self.run_fast_with_limit(None)
+    }
+
+    pub fn run_fast_with_limit(
+        &self,
+        upper_sq_limit_override: Option<u128>,
+    ) -> Result<Section7FastRunResult, String> {
+        let mut total = C64::zero();
+        let mut numerator = GaussianInt::zero();
+        let mut cells = 0usize;
+        let mut max_err = 0.0f64;
+        let r = self.phase.dim;
+        if r == 0 { return Err("empty phase".into()); }
+        let delta_i = spacing(self.cfg.precision, r);
+        if delta_i == 0 { return Err("zero rectangle spacing".into()); }
+        let delta = BigRational::from_integer(BigInt::from(delta_i));
+        let zero_x = vec![(BigRational::zero(), BigRational::zero()); r];
+        for plan in &self.plans {
+            let tr = transport_for_plan(
+                &self.theta_data.a_int, self.theta_data.modulus, &self.b, plan,
+            )?;
+            let rects = match upper_sq_limit_override {
+                Some(lim) => rectangles_with_limit(self.cfg.precision, plan, lim)?,
+                None => rectangles(self.cfg.precision, plan)?,
+            };
+            for v in &rects {
+                let c0 = centers(&self.a_box, &self.b, &delta, plan, v, &zero_x)?;
+                let p0 = tr.state_at(&self.theta_data.l, &c0)?;
+                let sites = retained_sites(&tr.tau, &p0, &self.retention_bound)?;
+                for y in &sites {
+                    let (q, u, c) = site_exponent_quadratic(
+                        &tr, &self.theta_data.l, &self.a_box, &self.b, &delta, plan, v, y,
+                    )?;
+                    let (z, err) = moment_cube_integral_fast(&q, &u, &c, &self.pi_ratio)?;
+                    let coef = site_outer_factor(
+                        &tr, &self.theta_data.l, &self.a_box, &self.b, &delta,
+                        plan, v, &p0, y, &self.theta_data.d,
+                    )?;
+                    let term = coef.mul(z);
+                    total = total.add(term);
+                    numerator = numerator.add(&dyadic_encode_c64(self.cfg.precision, term)?);
+                    if err > max_err { max_err = err; }
+                }
+                cells += 1;
+            }
+        }
+        Ok(Section7FastRunResult { value: total, numerator, cells, max_quadrature_err: max_err })
+    }
+}
+
 /// Evaluate one Section 7 plan-rectangle cell value by summing its retained
 /// sites through the Moment centered readout.
 pub fn evaluate_cell_moment_with_transport(
@@ -2029,6 +2221,50 @@ mod tests {
         ).unwrap();
         assert_eq!(cells, direct_cells);
         assert_eq!(num, direct_num);
+    }
+
+    #[test]
+    fn fast_gauss_cube_integral_matches_moment_taylor_reference() {
+        // Same y=1 single-site cube from the earlier true-exponential test.
+        let a = vec![vec![0i64]];
+        let tr = RationalTransport::initial(&a, 1, &[1], &[1]).unwrap();
+        let l = vec![qrat(0, 1)];
+        let a_box = vec![0i64];
+        let b = vec![1u64];
+        let delta = BigRational::from_integer(BigInt::from(1u8));
+        let plan = vec![TagMode::Coarse];
+        let v = RectIndex::zero(1);
+        let y = vec![1i64];
+        let pi_r = qrat(314159, 100000);
+        let (q, u, c) = site_exponent_quadratic(&tr, &l, &a_box, &b, &delta, &plan, &v, &y).unwrap();
+        let exact = moment_cube_integral(&q, &u, &c, &pi_r, 5).unwrap();
+        let (fast, err) = moment_cube_integral_fast(&q, &u, &c, &pi_r).unwrap();
+        assert!((fast.re - exact.re).abs() < 1e-3, "fast {:?} exact {:?}", fast, exact);
+        assert!(fast.im.abs() < 1e-3);
+        assert!(err < 1e-4, "quadrature error estimate {err}");
+    }
+
+    #[test]
+    fn fast_runner_executes_all_scaled_plans() {
+        let phase = QuadraticPhase::new(
+            1,
+            17,
+            vec![vec![1i64]],
+            vec![1i64],
+            1,
+            vec![crate::cryptanalysis::ecc2k130_l12_phase::BoxAxis { low: 0, len: 1 }],
+        ).unwrap();
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(qrat(314159, 100000)),
+            retention_bound_override: Some(qrat(1, 1)),
+        };
+        let runner = Section7ProductionRunner::new_with_config(phase, cfg).unwrap();
+        let out = runner.run_fast_with_limit(Some(2)).unwrap();
+        assert_eq!(out.cells, 9);
+        assert!(out.value.re.is_finite() && out.value.im.is_finite());
+        assert!(out.max_quadrature_err < 1e-4, "err {}", out.max_quadrature_err);
     }
 
 }
