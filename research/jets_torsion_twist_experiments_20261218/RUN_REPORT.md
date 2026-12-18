@@ -15,7 +15,7 @@
 
 ## Implementation
 
-`suite/src/cryptanalysis/jets_torsion_twist.rs` provides counted prime-field arithmetic, validated affine points and twists, S3 and dense polynomial helpers, genuine value-plus-derivative jets, deterministic streams, and relation verification. Its standalone test build passed 18/18 tests with warnings denied. Full Cargo tests were not run because dependency resolution was unavailable; this is an implementation-validation limit, not a scientific outcome.
+`suite/src/cryptanalysis/jets_torsion_twist.rs` provides counted prime-field arithmetic, validated affine points and twists, S3 and dense polynomial helpers, genuine value-plus-derivative jets, deterministic streams, and relation verification. After the Mythos corrections, its standalone test build passed 32/32 tests with warnings denied. Full Cargo validation also passed 32/32 selected tests with 4,585 unrelated tests filtered out, using an isolated Cargo home; the five warnings are pre-existing in unrelated suite files. These validate the arithmetic harness only, not the complete experimental driver or any scientific outcome.
 
 ## Execution status
 

@@ -5,6 +5,17 @@
 //! Every field operation performed by [`Fp`] is counted, including the operations used
 //! to implement inversion and square roots.  No protocol, curve instance, target, or
 //! random seed is fixed by this module.
+//!
+//! # Counter boundary
+//!
+//! Counts are implementation diagnostics, not a normalized cryptanalytic cost model.
+//! Curve construction, point validation, sampling, square roots, and jet derivative
+//! arithmetic all charge the owning curve's counter.  A twist has a separate counter.
+//! Small-constant products count as multiplications.  An inversion increments both
+//! `inversions` (a tally) and the multiplications/squarings used by Fermat exponentiation,
+//! so summing all fields double-counts work.  Call [`Fp::reset_counts`] to delimit a
+//! measured region, and use a separate field if derivative or setup costs must be
+//! separated.  No inversion/multiplication ratio or performance claim is implied.
 
 use std::cell::Cell;
 use std::error::Error;
@@ -208,7 +219,9 @@ impl fmt::Display for HarnessError {
 
 impl Error for HarnessError {}
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+/// Coordinates may be constructed directly for adversarial validation tests.
+/// Group operations reduce them first; derived equality itself is representation-sensitive.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct AffinePoint {
     pub x: u64,
     pub y: u64,
@@ -232,8 +245,8 @@ impl Point {
 #[derive(Debug)]
 pub struct ShortWeierstrass {
     fp: Fp,
-    pub a: u64,
-    pub b: u64,
+    a: u64,
+    b: u64,
 }
 
 impl ShortWeierstrass {
@@ -251,6 +264,14 @@ impl ShortWeierstrass {
 
     pub fn field(&self) -> &Fp {
         &self.fp
+    }
+
+    pub fn a(&self) -> u64 {
+        self.a
+    }
+
+    pub fn b(&self) -> u64 {
+        self.b
     }
 
     /// Construct a point using coordinates alone; no discrete-log witness is accepted.
@@ -280,8 +301,29 @@ impl ShortWeierstrass {
         }
     }
 
-    pub fn negate(&self, point: Point) -> Point {
+    fn canonical_affine(&self, point: AffinePoint) -> AffinePoint {
+        AffinePoint {
+            x: self.fp.element(point.x),
+            y: self.fp.element(point.y),
+        }
+    }
+
+    fn canonical_point(&self, point: Point) -> Point {
         match point {
+            Point::Infinity => Point::Infinity,
+            Point::Affine(p) => Point::Affine(self.canonical_affine(p)),
+        }
+    }
+
+    fn is_canonical(&self, point: Point) -> bool {
+        match point {
+            Point::Infinity => true,
+            Point::Affine(p) => p.x < self.fp.modulus && p.y < self.fp.modulus,
+        }
+    }
+
+    pub fn negate(&self, point: Point) -> Point {
+        match self.canonical_point(point) {
             Point::Infinity => Point::Infinity,
             Point::Affine(p) => Point::Affine(AffinePoint {
                 x: p.x,
@@ -290,8 +332,10 @@ impl ShortWeierstrass {
         }
     }
 
+    /// Add curve points, first reducing coordinates to canonical representatives.
+    /// As with most affine APIs, supplying off-curve points has no defined meaning.
     pub fn add(&self, lhs: Point, rhs: Point) -> Point {
-        let (p, q) = match (lhs, rhs) {
+        let (p, q) = match (self.canonical_point(lhs), self.canonical_point(rhs)) {
             (Point::Infinity, other) | (other, Point::Infinity) => return other,
             (Point::Affine(p), Point::Affine(q)) => (p, q),
         };
@@ -329,14 +373,15 @@ impl ShortWeierstrass {
     }
 
     pub fn double_point(&self, point: Point) -> Point {
-        match point {
+        match self.canonical_point(point) {
             Point::Infinity => Point::Infinity,
             Point::Affine(p) => self.double(p),
         }
     }
 
-    /// Exact unsigned double-and-add.  No subgroup order or scalar witness is assumed.
-    pub fn scalar_mul(&self, mut scalar: u64, point: Point) -> Point {
+    /// Exact unsigned double-and-add.  `u128` covers every Hasse-sized group order
+    /// and scalar for a `u64` prime field.  No subgroup order or scalar witness is assumed.
+    pub fn scalar_mul(&self, mut scalar: u128, point: Point) -> Point {
         let mut result = Point::Infinity;
         let mut addend = point;
         while scalar != 0 {
@@ -359,13 +404,10 @@ impl ShortWeierstrass {
         if y == 0 {
             vec![AffinePoint { x, y }]
         } else {
-            vec![
-                AffinePoint { x, y },
-                AffinePoint {
-                    x,
-                    y: self.fp.neg(y),
-                },
-            ]
+            let other = self.fp.neg(y);
+            // Canonical fiber order makes streams independent of Tonelli--Shanks internals.
+            let (low, high) = if y < other { (y, other) } else { (other, y) };
+            vec![AffinePoint { x, y: low }, AffinePoint { x, y: high }]
         }
     }
 
@@ -379,7 +421,7 @@ impl ShortWeierstrass {
     }
 
     /// Return the order by repeated addition, or `None` once `limit` is exceeded.
-    pub fn point_order(&self, point: AffinePoint, limit: u64) -> Option<u64> {
+    pub fn point_order(&self, point: AffinePoint, limit: u128) -> Option<u128> {
         let mut current = Point::Infinity;
         for order in 1..=limit {
             current = self.add(current, Point::Affine(point));
@@ -405,7 +447,26 @@ impl ShortWeierstrass {
         )
     }
 
+    fn canonical_jet(&self, jet: Jet) -> Jet {
+        Jet {
+            value: self.fp.element(jet.value),
+            derivative: self.fp.element(jet.derivative),
+        }
+    }
+
+    fn is_tangent_jet(&self, point: JetPoint) -> bool {
+        if !self.contains(&Point::Affine(AffinePoint {
+            x: point.x.value,
+            y: point.y.value,
+        })) {
+            return false;
+        }
+        self.equation_jet(point.x, point.y).derivative == 0
+    }
+
     pub fn equation_jet(&self, x: Jet, y: Jet) -> Jet {
+        let x = self.canonical_jet(x);
+        let y = self.canonical_jet(y);
         y.square(&self.fp).sub(
             &self.fp,
             x.cube(&self.fp)
@@ -418,14 +479,25 @@ impl ShortWeierstrass {
     ///
     /// `None` means that the input pair leaves that chart (vertical sum or doubling
     /// a two-torsion point).  Otherwise derivatives include the quotient rule for the
-    /// slope; this is not a value-only tangent approximation.
+    /// slope.  At the diagonal the chord formula has a removable singularity only on
+    /// the tangent bundle, so both inputs must be on-curve tangent jets; non-tangent
+    /// diagonal inputs return `None`.  There the secant derivative is half the summed
+    /// tangent-direction derivative, as required by the differential of addition.
     pub fn add_jets(&self, lhs: JetPoint, rhs: JetPoint) -> Option<JetPoint> {
+        let lhs = JetPoint {
+            x: self.canonical_jet(lhs.x),
+            y: self.canonical_jet(lhs.y),
+        };
+        let rhs = JetPoint {
+            x: self.canonical_jet(rhs.x),
+            y: self.canonical_jet(rhs.y),
+        };
         let same_x = lhs.x.value == rhs.x.value;
         if same_x && self.fp.add(lhs.y.value, rhs.y.value) == 0 {
             return None;
         }
         let (numerator, denominator) = if same_x {
-            if lhs.y.value == 0 {
+            if lhs.y.value == 0 || !self.is_tangent_jet(lhs) || !self.is_tangent_jet(rhs) {
                 return None;
             }
             // At the diagonal, the group law is doubling and its differential adds
@@ -451,7 +523,11 @@ impl ShortWeierstrass {
         } else {
             (rhs.y.sub(&self.fp, lhs.y), rhs.x.sub(&self.fp, lhs.x))
         };
-        let slope = numerator.div(&self.fp, denominator)?;
+        let mut slope = numerator.div(&self.fp, denominator)?;
+        if same_x {
+            let half = (self.fp.modulus >> 1) + 1;
+            slope.derivative = self.fp.mul(slope.derivative, half);
+        }
         let x = slope
             .square(&self.fp)
             .sub(&self.fp, lhs.x)
@@ -463,6 +539,9 @@ impl ShortWeierstrass {
     }
 
     /// The third summation polynomial as a univariate polynomial in `x3`.
+    /// Vanishing is necessary but not sufficient for an `F_p`-rational relation:
+    /// abscissae with non-square curve RHS can instead describe twist points.
+    /// Lift candidate coordinates and validate a [`RelationWitness`] separately.
     pub fn semaev_s3(&self, x1: u64, x2: u64) -> Polynomial {
         let sum = self.fp.add(x1, x2);
         let product = self.fp.mul(x1, x2);
@@ -487,11 +566,25 @@ impl ShortWeierstrass {
     }
 
     /// Unordered with-replacement two-summand relations for an arbitrary target.
+    /// Inputs must be canonical on-curve points; an invalid target yields no witnesses
+    /// and invalid factor-base entries are skipped.
     pub fn enumerate_two_summand_witnesses(
         &self,
         factor_base: &[AffinePoint],
         target: AffinePoint,
     ) -> Vec<RelationWitness> {
+        let target_point = Point::Affine(target);
+        if !self.is_canonical(target_point) || !self.contains(&target_point) {
+            return Vec::new();
+        }
+        let factor_base: Vec<_> = factor_base
+            .iter()
+            .copied()
+            .filter(|&point| {
+                let point = Point::Affine(point);
+                self.is_canonical(point) && self.contains(&point)
+            })
+            .collect();
         let mut witnesses = Vec::new();
         for (i, &first) in factor_base.iter().enumerate() {
             for &second in &factor_base[i..] {
@@ -593,7 +686,19 @@ pub struct RelationWitness {
 }
 
 impl RelationWitness {
+    /// Verify a nonempty relation whose every coordinate is canonical and on-curve.
+    /// Empty relations and algebraically consistent off-curve forgeries are rejected.
     pub fn verify(&self, curve: &ShortWeierstrass) -> bool {
+        if self.summands.is_empty()
+            || !curve.is_canonical(self.sum)
+            || !curve.contains(&self.sum)
+            || self.summands.iter().any(|&point| {
+                let point = Point::Affine(point);
+                !curve.is_canonical(point) || !curve.contains(&point)
+            })
+        {
+            return false;
+        }
         let computed = self.summands.iter().fold(Point::Infinity, |sum, &point| {
             curve.add(sum, Point::Affine(point))
         });
@@ -608,7 +713,13 @@ pub struct Polynomial {
 }
 
 impl Polynomial {
-    pub fn new(mut coefficients: Vec<u64>) -> Self {
+    /// Construct from arbitrary coefficients, reducing before degree normalization.
+    pub fn new_mod(fp: &Fp, coefficients: Vec<u64>) -> Self {
+        Self::new(coefficients.into_iter().map(|c| fp.element(c)).collect())
+    }
+
+    /// Internal constructor for coefficients already canonical in the same field.
+    fn new(mut coefficients: Vec<u64>) -> Self {
         while coefficients.last() == Some(&0) {
             coefficients.pop();
         }
@@ -734,12 +845,15 @@ impl SplitMix64 {
         z ^ (z >> 31)
     }
 
-    /// An independent deterministic child stream; the parent state is unchanged.
+    /// A distinct, deterministic child position; the parent state is unchanged.
+    /// This is stream splitting, not a claim of statistical independence: all positions
+    /// still belong to SplitMix64's single full-period sequence.
     pub fn child(&self, stream: u64) -> Self {
         let mut mixer = Self::new(self.state ^ stream.wrapping_mul(0x9e37_79b9_7f4a_7c15));
         Self::new(mixer.next_u64())
     }
 
+    /// Uniform in `0..upper_exclusive`; rejection makes the draw count variable.
     pub fn below(&mut self, upper_exclusive: u64) -> Option<u64> {
         if upper_exclusive == 0 {
             return None;
@@ -755,16 +869,28 @@ impl SplitMix64 {
     }
 
     pub fn field_element(&mut self, fp: &Fp) -> u64 {
-        let p = u128::from(fp.modulus);
-        let sample = (u128::from(self.next_u64()) << 64) | u128::from(self.next_u64());
-        (sample % p) as u64
+        self.below(fp.modulus).expect("an odd prime is nonzero")
     }
 
+    /// Uniform over affine points: choose `x` uniformly, then choose either root.
+    /// A two-torsion fiber retries on one sign so every affine point has probability
+    /// `1/(2p)` per accepted draw.
     pub fn point(&mut self, curve: &ShortWeierstrass) -> AffinePoint {
+        let fp = curve.field();
         loop {
-            let x = self.field_element(curve.field());
-            if let Some(points) = curve.points_with_x(x).first().copied() {
-                return points;
+            let x = self.field_element(fp);
+            let sign = self.next_u64() & 1;
+            if let Some(y) = fp.sqrt(curve.rhs(x)) {
+                if y == 0 {
+                    if sign == 1 {
+                        continue;
+                    }
+                    return AffinePoint { x, y };
+                }
+                return AffinePoint {
+                    x,
+                    y: if sign == 1 { fp.neg(y) } else { y },
+                };
             }
         }
     }
@@ -1058,19 +1184,17 @@ mod tests {
     #[test]
     fn doubling_jets_include_slope_derivative_and_reject_vertical_cases() {
         let curve = curve();
+        let fp = curve.field();
         let p = curve.point(3, 6).unwrap();
-        let jet = curve
-            .add_jets(
-                JetPoint {
-                    x: Jet::variable(p.x, 2),
-                    y: Jet::variable(p.y, 3),
-                },
-                JetPoint {
-                    x: Jet::variable(p.x, 2),
-                    y: Jet::variable(p.y, 3),
-                },
-            )
-            .unwrap();
+        let tangent = fp.mul(
+            fp.add(fp.mul(3, fp.square(p.x)), curve.a),
+            fp.inverse(fp.mul(2, p.y)).unwrap(),
+        );
+        let input = JetPoint {
+            x: Jet::variable(p.x, 2),
+            y: Jet::variable(p.y, fp.mul(2, tangent)),
+        };
+        let jet = curve.add_jets(input, input).unwrap();
         assert_eq!(
             Point::Affine(AffinePoint {
                 x: jet.x.value,
@@ -1078,19 +1202,30 @@ mod tests {
             }),
             curve.double_point(Point::Affine(p))
         );
-        let two_torsion = (0..97).find_map(|x| {
-            curve
-                .points_with_x(x)
-                .into_iter()
-                .find(|point| point.y == 0)
-        });
-        if let Some(point) = two_torsion {
-            let jet = JetPoint {
-                x: Jet::variable(point.x, 1),
-                y: Jet::constant(0),
-            };
-            assert_eq!(curve.add_jets(jet, jet), None);
-        }
+        assert_ne!(jet.x.derivative, 0);
+        let two_torsion = (0..97)
+            .find_map(|x| {
+                curve
+                    .points_with_x(x)
+                    .into_iter()
+                    .find(|point| point.y == 0)
+            })
+            .expect("the 100-point curve has a two-torsion point");
+        let jet = JetPoint {
+            x: Jet::variable(two_torsion.x, 0),
+            y: Jet::constant(0),
+        };
+        assert_eq!(curve.add_jets(jet, jet), None);
+        assert_eq!(
+            curve.add_jets(
+                input,
+                JetPoint {
+                    x: input.x,
+                    y: Jet::variable(p.y, 0)
+                }
+            ),
+            None
+        );
     }
 
     #[test]
@@ -1122,7 +1257,6 @@ mod tests {
             .enumerate_points()
             .into_iter()
             .filter_map(Point::affine)
-            .take(15)
             .collect();
         let witnesses = curve.enumerate_two_summand_witnesses(&factor_base, target);
         assert!(!witnesses.is_empty());
@@ -1133,7 +1267,7 @@ mod tests {
     }
 
     #[test]
-    fn splitmix_is_repeatable_children_are_independent_and_ranges_are_valid() {
+    fn splitmix_is_repeatable_children_are_deterministic_and_ranges_are_valid() {
         let mut a = SplitMix64::new(0x1234);
         let mut b = SplitMix64::new(0x1234);
         assert_eq!(a.next_u64(), b.next_u64());
@@ -1155,5 +1289,521 @@ mod tests {
             let point = rng.point(&curve);
             assert!(curve.contains(&Point::Affine(point)));
         }
+    }
+
+    fn tangent_jet(curve: &ShortWeierstrass, point: AffinePoint, direction: u64) -> JetPoint {
+        let fp = curve.field();
+        let slope = fp.mul(
+            fp.add(fp.mul(3, fp.square(point.x)), curve.a),
+            fp.inverse(fp.mul(2, point.y)).expect("not two-torsion"),
+        );
+        JetPoint {
+            x: Jet::variable(point.x, direction),
+            y: Jet::variable(point.y, fp.mul(slope, direction)),
+        }
+    }
+
+    /// Independent dual-number doubling oracle, not a call to `add_jets`.
+    fn doubling_jet_oracle(curve: &ShortWeierstrass, input: JetPoint) -> JetPoint {
+        let fp = curve.field();
+        let slope_value = fp.mul(
+            fp.add(fp.mul(3, fp.square(input.x.value)), curve.a),
+            fp.inverse(fp.mul(2, input.y.value)).unwrap(),
+        );
+        let slope_derivative = fp.mul(
+            fp.sub(
+                fp.mul(fp.mul(6, input.x.value), input.x.derivative),
+                fp.mul(slope_value, fp.mul(2, input.y.derivative)),
+            ),
+            fp.inverse(fp.mul(2, input.y.value)).unwrap(),
+        );
+        let doubled = curve
+            .double_point(Point::Affine(AffinePoint {
+                x: input.x.value,
+                y: input.y.value,
+            }))
+            .affine()
+            .unwrap();
+        let x_derivative = fp.sub(
+            fp.mul(fp.mul(2, slope_value), slope_derivative),
+            fp.mul(2, input.x.derivative),
+        );
+        let y_derivative = fp.sub(
+            fp.add(
+                fp.mul(slope_derivative, fp.sub(input.x.value, doubled.x)),
+                fp.mul(slope_value, fp.sub(input.x.derivative, x_derivative)),
+            ),
+            input.y.derivative,
+        );
+        JetPoint {
+            x: Jet::variable(doubled.x, x_derivative),
+            y: Jet::variable(doubled.y, y_derivative),
+        }
+    }
+
+    #[test]
+    fn diagonal_jet_known_answers_and_independent_doubling_oracle() {
+        let curve = curve();
+        let p = curve.point(3, 6).unwrap();
+        let u = tangent_jet(&curve, p, 1);
+        let zero = tangent_jet(&curve, p, 0);
+        assert_eq!(
+            curve.add_jets(u, zero).unwrap(),
+            JetPoint {
+                x: Jet::variable(80, 34),
+                y: Jet::variable(10, 32)
+            }
+        );
+        assert_eq!(
+            curve.add_jets(u, u).unwrap(),
+            JetPoint {
+                x: Jet::variable(80, 68),
+                y: Jet::variable(10, 64)
+            }
+        );
+        for point in curve
+            .enumerate_points()
+            .into_iter()
+            .filter_map(Point::affine)
+        {
+            if point.y == 0 {
+                continue;
+            }
+            for direction in [0, 1, 2, 19, 96] {
+                let input = tangent_jet(&curve, point, direction);
+                assert_eq!(
+                    curve.add_jets(input, input).unwrap(),
+                    doubling_jet_oracle(&curve, input)
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn every_returned_tangent_sum_obeys_curve_and_differential_identities() {
+        let curve = curve();
+        let fp = curve.field();
+        let points: Vec<_> = curve
+            .enumerate_points()
+            .into_iter()
+            .filter_map(Point::affine)
+            .collect();
+        for &p in &points {
+            for &q in &points {
+                if p.y == 0 || q.y == 0 {
+                    continue;
+                }
+                let Some(sum) =
+                    curve.add_jets(tangent_jet(&curve, p, 1), tangent_jet(&curve, q, 1))
+                else {
+                    continue;
+                };
+                assert_eq!(curve.equation_jet(sum.x, sum.y).derivative, 0);
+                assert_eq!(
+                    fp.mul(sum.x.derivative, fp.mul(p.y, q.y)),
+                    fp.mul(sum.y.value, fp.add(q.y, p.y)),
+                    "invariant differential for {p:?} + {q:?}"
+                );
+                assert_eq!(
+                    curve.add_jets(tangent_jet(&curve, p, 1), tangent_jet(&curve, q, 1)),
+                    curve.add_jets(tangent_jet(&curve, q, 1), tangent_jet(&curve, p, 1))
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn seeded_jet_associativity_and_repeated_addition_chain_rule() {
+        let curve = curve();
+        let points: Vec<_> = curve
+            .enumerate_points()
+            .into_iter()
+            .filter_map(Point::affine)
+            .collect();
+        let mut rng = SplitMix64::new(0x51e7);
+        for _ in 0..40 {
+            let p = points[rng.below(points.len() as u64).unwrap() as usize];
+            let q = points[rng.below(points.len() as u64).unwrap() as usize];
+            let r = points[rng.below(points.len() as u64).unwrap() as usize];
+            if p.y == 0 || q.y == 0 || r.y == 0 {
+                continue;
+            }
+            let pj = tangent_jet(&curve, p, 1);
+            let qj = tangent_jet(&curve, q, 1);
+            let rj = tangent_jet(&curve, r, 1);
+            let left = curve.add_jets(pj, qj).and_then(|pq| curve.add_jets(pq, rj));
+            let right = curve.add_jets(qj, rj).and_then(|qr| curve.add_jets(pj, qr));
+            // `None` also represents an intermediate infinity, which this affine-only
+            // jet API cannot compose. Compare whenever both associations stay affine.
+            if let (Some(left), Some(right)) = (left, right) {
+                assert_eq!(left, right);
+            }
+
+            let pp = curve.add_jets(pj, pj).unwrap();
+            let via_left = curve.add_jets(pp, pj);
+            let via_right = curve.add_jets(pj, pp);
+            assert_eq!(via_left, via_right);
+        }
+    }
+
+    #[test]
+    fn relation_verification_rejects_forged_empty_offcurve_and_noncanonical_witnesses() {
+        let curve = curve();
+        let p = curve.point(3, 6).unwrap();
+        let forged = RelationWitness {
+            summands: vec![AffinePoint { x: 1, y: 1 }],
+            sum: Point::Affine(AffinePoint { x: 1, y: 1 }),
+        };
+        assert!(!forged.verify(&curve));
+        assert!(!RelationWitness {
+            summands: vec![],
+            sum: Point::Infinity
+        }
+        .verify(&curve));
+        assert!(!RelationWitness {
+            summands: vec![p],
+            sum: Point::Affine(AffinePoint { x: 100, y: 6 }),
+        }
+        .verify(&curve));
+        assert!(!RelationWitness {
+            summands: vec![AffinePoint { x: 100, y: 6 }],
+            sum: Point::Affine(p),
+        }
+        .verify(&curve));
+        assert!(RelationWitness {
+            summands: vec![p],
+            sum: Point::Affine(p)
+        }
+        .verify(&curve));
+        assert!(curve
+            .enumerate_two_summand_witnesses(&[AffinePoint { x: 1, y: 1 }], p)
+            .is_empty());
+        assert!(curve
+            .enumerate_two_summand_witnesses(&[p], AffinePoint { x: 100, y: 6 })
+            .is_empty());
+    }
+
+    #[test]
+    fn public_arithmetic_boundaries_canonicalize_coordinates_and_polynomial_coefficients() {
+        let curve = curve();
+        let p = curve.point(100, 6).unwrap();
+        assert_eq!(p, curve.point(3, 6).unwrap());
+        let noncanonical = Point::Affine(AffinePoint { x: 100, y: 6 });
+        assert_eq!(
+            curve.double_point(noncanonical),
+            curve.add(noncanonical, Point::Affine(p))
+        );
+        let input = tangent_jet(&curve, p, 1);
+        let shifted = JetPoint {
+            x: Jet::variable(input.x.value + 97, input.x.derivative + 97),
+            y: Jet::variable(input.y.value + 194, input.y.derivative + 194),
+        };
+        assert_eq!(
+            curve.add_jets(shifted, shifted),
+            curve.add_jets(input, input)
+        );
+
+        let fp = curve.field();
+        let polynomial = Polynomial::new_mod(fp, vec![1, 97, 194]);
+        assert_eq!(polynomial.coefficients(), &[1]);
+        assert_eq!(polynomial.degree(), Some(0));
+        let dividend = Polynomial::new_mod(fp, vec![5, 6, 7]);
+        let (quotient, remainder) = dividend.div_rem(fp, &polynomial).unwrap();
+        assert_eq!(quotient.coefficients(), &[5, 6, 7]);
+        assert_eq!(remainder.degree(), None);
+    }
+
+    #[test]
+    fn exact_counter_known_answers_make_accounting_boundary_explicit() {
+        let fp = Fp::new(97).unwrap();
+        assert_eq!(fp.counts(), FpOpCounts::default());
+        let curve = curve();
+        assert_eq!(
+            curve.field().counts(),
+            FpOpCounts {
+                additions: 1,
+                subtractions: 0,
+                multiplications: 3,
+                squarings: 2,
+                negations: 0,
+                inversions: 0,
+            }
+        );
+        let p = curve.point(3, 6).unwrap();
+        let q = curve.scalar_mul(7, Point::Affine(p)).affine().unwrap();
+        curve.field().reset_counts();
+        curve.add(Point::Affine(p), Point::Affine(q));
+        assert_eq!(
+            curve.field().counts(),
+            FpOpCounts {
+                additions: 0,
+                subtractions: 6,
+                multiplications: 8,
+                squarings: 7,
+                negations: 0,
+                inversions: 1,
+            }
+        );
+        curve.field().reset_counts();
+        curve.double_point(Point::Affine(p));
+        assert_eq!(
+            curve.field().counts(),
+            FpOpCounts {
+                additions: 1,
+                subtractions: 4,
+                multiplications: 10,
+                squarings: 8,
+                negations: 0,
+                inversions: 1,
+            }
+        );
+        let fp = Fp::new(103).unwrap();
+        let root = fp.sqrt(4).unwrap();
+        assert_eq!(fp.square(root), 4);
+        let counts = fp.counts();
+        assert_eq!(counts.multiplications, 7);
+        assert_eq!(counts.squarings, 10);
+        assert_eq!(
+            fp.counts(),
+            FpOpCounts {
+                additions: 0,
+                subtractions: 0,
+                multiplications: 7,
+                squarings: 10,
+                negations: 0,
+                inversions: 0,
+            }
+        );
+    }
+
+    #[test]
+    fn tonelli_roundtrips_at_large_two_adic_valuations() {
+        for p in [257, 7_681, 12_289, 40_961, 65_537] {
+            let fp = Fp::new(p).unwrap();
+            for x in 0..p {
+                let square = fp.square(x);
+                let root = fp.sqrt(square).unwrap();
+                assert_eq!(fp.square(root), square);
+            }
+            let nonresidue = (2..p).find(|&x| fp.legendre(x) == -1).unwrap();
+            assert_eq!(fp.sqrt(nonresidue), None);
+        }
+    }
+
+    #[test]
+    fn point_count_twist_sum_and_twist_fiber_known_answers() {
+        for p in [7, 11, 19, 31] {
+            if p % 4 == 3 {
+                assert_eq!(
+                    ShortWeierstrass::new(p, 1, 0)
+                        .unwrap()
+                        .enumerate_points()
+                        .len() as u64,
+                    p + 1
+                );
+            }
+            if p % 3 == 2 {
+                assert_eq!(
+                    ShortWeierstrass::new(p, 0, 1)
+                        .unwrap()
+                        .enumerate_points()
+                        .len() as u64,
+                    p + 1
+                );
+            }
+        }
+        for (p, a, b) in [(17, 2, 2), (19, 1, 2), (31, 2, 3), (97, 2, 3)] {
+            let curve = ShortWeierstrass::new(p, a, b).unwrap();
+            let d = (2..p).find(|&x| curve.field().legendre(x) == -1).unwrap();
+            let twist = curve.quadratic_twist(d).unwrap();
+            assert_eq!(
+                curve.enumerate_points().len() + twist.enumerate_points().len(),
+                (2 * p + 2) as usize
+            );
+            for x in 0..p {
+                let original = curve.rhs(x);
+                let twisted = twist.rhs(curve.field().mul(d, x));
+                assert_eq!(
+                    twisted,
+                    curve.field().mul(curve.field().pow(d, 3), original)
+                );
+                if original != 0 {
+                    assert_eq!(
+                        curve.field().legendre(twisted),
+                        -curve.field().legendre(original)
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn s3_roots_are_exactly_the_plus_and_minus_abscissae() {
+        let curve = curve();
+        let points: Vec<_> = curve
+            .enumerate_points()
+            .into_iter()
+            .filter_map(Point::affine)
+            .collect();
+        let mut rng = SplitMix64::new(0x533);
+        for _ in 0..50 {
+            let p = points[rng.below(points.len() as u64).unwrap() as usize];
+            let q = points[rng.below(points.len() as u64).unwrap() as usize];
+            let sum = curve.add(Point::Affine(p), Point::Affine(q));
+            let difference = curve.add(Point::Affine(p), curve.negate(Point::Affine(q)));
+            let polynomial = curve.semaev_s3(p.x, q.x);
+            for x in 0..97 {
+                let expected = sum.affine().is_some_and(|r| r.x == x)
+                    || difference.affine().is_some_and(|r| r.x == x);
+                assert_eq!(polynomial.evaluate(curve.field(), x) == 0, expected);
+            }
+            for root in [sum, difference].into_iter().filter_map(Point::affine) {
+                let factor = Polynomial::new_mod(curve.field(), vec![curve.field().neg(root.x), 1]);
+                assert_eq!(
+                    polynomial
+                        .div_rem(curve.field(), &factor)
+                        .unwrap()
+                        .1
+                        .degree(),
+                    None
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn seeded_group_axioms_and_scalar_composition() {
+        let curve = curve();
+        let points: Vec<_> = curve
+            .enumerate_points()
+            .into_iter()
+            .filter_map(Point::affine)
+            .collect();
+        let mut rng = SplitMix64::new(0x6a09);
+        for _ in 0..60 {
+            let p = points[rng.below(points.len() as u64).unwrap() as usize];
+            let q = points[rng.below(points.len() as u64).unwrap() as usize];
+            let r = points[rng.below(points.len() as u64).unwrap() as usize];
+            assert_eq!(
+                curve.add(
+                    curve.add(Point::Affine(p), Point::Affine(q)),
+                    Point::Affine(r)
+                ),
+                curve.add(
+                    Point::Affine(p),
+                    curve.add(Point::Affine(q), Point::Affine(r))
+                )
+            );
+            assert_eq!(
+                curve.add(Point::Affine(p), Point::Affine(q)),
+                curve.add(Point::Affine(q), Point::Affine(p))
+            );
+            let m = rng.below(20).unwrap() as u128;
+            let n = rng.below(20).unwrap() as u128;
+            assert_eq!(
+                curve.scalar_mul(m + n, Point::Affine(p)),
+                curve.add(
+                    curve.scalar_mul(m, Point::Affine(p)),
+                    curve.scalar_mul(n, Point::Affine(p))
+                )
+            );
+            assert_eq!(
+                curve.scalar_mul(m * n, Point::Affine(p)),
+                curve.scalar_mul(m, curve.scalar_mul(n, Point::Affine(p)))
+            );
+            assert_eq!(curve.scalar_mul(100, Point::Affine(p)), Point::Infinity);
+        }
+        let order_five = curve.point(3, 6).unwrap();
+        assert_eq!(
+            curve.scalar_mul(u128::MAX, Point::Affine(order_five)),
+            curve.scalar_mul(u128::MAX % 5, Point::Affine(order_five))
+        );
+    }
+
+    #[test]
+    fn seeded_polynomial_division_and_leibniz_properties() {
+        let fp = Fp::new(97).unwrap();
+        let mut rng = SplitMix64::new(0x901);
+        for _ in 0..100 {
+            let f = Polynomial::new_mod(&fp, (0..8).map(|_| rng.field_element(&fp)).collect());
+            let mut divisor =
+                Polynomial::new_mod(&fp, (0..4).map(|_| rng.field_element(&fp)).collect());
+            if divisor.degree().is_none() {
+                divisor = Polynomial::new_mod(&fp, vec![1]);
+            }
+            let (q, r) = f.div_rem(&fp, &divisor).unwrap();
+            assert_eq!(q.mul(&fp, &divisor).add(&fp, &r), f);
+            assert!(r
+                .degree()
+                .is_none_or(|degree| degree < divisor.degree().unwrap()));
+            assert_eq!(
+                f.mul(&fp, &divisor).derivative_mod(&fp),
+                f.derivative_mod(&fp)
+                    .mul(&fp, &divisor)
+                    .add(&fp, &f.mul(&fp, &divisor.derivative_mod(&fp)))
+            );
+        }
+    }
+
+    #[test]
+    fn sampler_covers_every_affine_point_and_both_fiber_signs() {
+        use std::collections::BTreeMap;
+        let curve = curve();
+        let expected: Vec<_> = curve
+            .enumerate_points()
+            .into_iter()
+            .filter_map(Point::affine)
+            .collect();
+        let mut counts = BTreeMap::new();
+        let mut rng = SplitMix64::new(0x5eed);
+        for _ in 0..20_000 {
+            *counts.entry(rng.point(&curve)).or_insert(0u32) += 1;
+        }
+        assert_eq!(counts.len(), expected.len());
+        for point in expected {
+            let count = counts.get(&point).copied().unwrap_or(0);
+            assert!(
+                (120..=300).contains(&count),
+                "count for {point:?} was {count}"
+            );
+            assert!(counts.contains_key(&AffinePoint {
+                x: point.x,
+                y: curve.field().neg(point.y)
+            }));
+        }
+    }
+
+    #[test]
+    fn splitmix_and_sampled_point_snapshots() {
+        let mut rng = SplitMix64::new(0);
+        assert_eq!(rng.next_u64(), 0xe220_a839_7b1d_cdaf);
+        let curve = curve();
+        let mut rng = SplitMix64::new(777);
+        let sampled: Vec<_> = (0..8).map(|_| rng.point(&curve)).collect();
+        assert_eq!(
+            sampled,
+            vec![
+                AffinePoint { x: 28, y: 34 },
+                AffinePoint { x: 91, y: 58 },
+                AffinePoint { x: 74, y: 20 },
+                AffinePoint { x: 70, y: 32 },
+                AffinePoint { x: 3, y: 6 },
+                AffinePoint { x: 17, y: 87 },
+                AffinePoint { x: 32, y: 90 },
+                AffinePoint { x: 29, y: 54 },
+            ]
+        );
+    }
+
+    #[test]
+    fn seeded_outputs_and_operation_counts_are_deterministic() {
+        let run = || {
+            let curve = curve();
+            curve.field().reset_counts();
+            let mut rng = SplitMix64::new(0x1234_5678);
+            let points: Vec<_> = (0..12).map(|_| rng.point(&curve)).collect();
+            (points, curve.field().counts())
+        };
+        assert_eq!(run(), run());
     }
 }
