@@ -26,6 +26,9 @@ use crate::cryptanalysis::ecc2k130_l12_pack::{
 };
 use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
 use crate::cryptanalysis::ecc2k130_l12_qexpansion::LtSign;
+use crate::cryptanalysis::ecc2k130_l12_section7_bridge::Section7BoxConfig;
+use crate::cryptanalysis::ecc2k130_l12_scalarbox::packed_box_power_sum_f2m_crt_section7_checked_with_limit;
+use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
 use crate::cryptanalysis::ecc2k130_l12_series::{lambda_t, F2Series};
 
 /// Deterministic expansion of all four regular-quotient mode choices at
@@ -241,6 +244,82 @@ pub fn ecc2k130_profile_order() -> Result<BigInt, String> {
     Ok(BigInt::from_biguint(num_bigint::Sign::Plus, u))
 }
 
+/// Resource ceiling and evaluator settings for one real-profile prefix query.
+#[derive(Clone, Debug)]
+pub struct RealProfileEvaluatorConfig {
+    pub precision: u64,
+    pub primes: Vec<u64>,
+    pub generators: Vec<u64>,
+    pub max_volume: u128,
+    pub cfg: Section7BoxConfig,
+    pub upper_sq_limit_override: Option<u128>,
+    pub tolerance: f64,
+    pub max_packed_terms: usize,
+    pub max_variables: usize,
+    pub max_axis_len: u64,
+    pub max_box_volume: BigUint,
+}
+
+/// Resource-guarded real-profile prefix evaluator.  It wires the real
+/// `Ecc2k130BoxPackedProvider` and evaluated branch-node bases into the
+/// certified multi-term digit-box path, rejecting any box that exceeds the
+/// explicit resource ceiling before attempting huge-box Fourier enumeration.
+pub struct RealProfilePrefixEvaluator<'a> {
+    pub ctx: F2Ctx<'a>,
+    pub provider: Ecc2k130BoxPackedProvider,
+    pub bases: Vec<F2mElement>,
+    pub config: RealProfileEvaluatorConfig,
+}
+
+impl<'a> RealProfilePrefixEvaluator<'a> {
+    pub fn try_prefix(
+        &self,
+        shift: PrefixShift,
+        n: &BigUint,
+    ) -> Result<F2mElement, String> {
+        let boxes = partition_digit_boxes(n, self.provider.columns.b, self.provider.columns.d as usize)?;
+        let mut total = self.ctx.zero();
+        for bx in &boxes {
+            let res = profile_box_resource(&self.provider, shift, bx)?;
+            if res.packed_terms > self.config.max_packed_terms
+                || res.max_variables > self.config.max_variables
+                || res.max_axis_len > self.config.max_axis_len
+                || res.max_box_volume > self.config.max_box_volume
+            {
+                return Err(format!(
+                    "real-profile resource limit exceeded: edge_terms={} packed_terms={} max_vars={} min_box_volume={} max_box_volume={} max_axis={}",
+                    res.edge_terms, res.packed_terms, res.max_variables,
+                    res.min_box_volume, res.max_box_volume, res.max_axis_len
+                ));
+            }
+            let terms = self.provider.packed_terms_for_box(shift, bx)?;
+            if terms.len() != res.packed_terms {
+                return Err(format!(
+                    "packed term count mismatch: built {} expected {}",
+                    terms.len(), res.packed_terms
+                ));
+            }
+            let mut box_acc = self.ctx.zero();
+            for term in &terms {
+                let v = packed_box_power_sum_f2m_crt_section7_checked_with_limit(
+                    self.ctx,
+                    term,
+                    &self.bases,
+                    &self.config.primes,
+                    &self.config.generators,
+                    self.config.max_volume,
+                    &self.config.cfg,
+                    self.config.upper_sq_limit_override,
+                    self.config.tolerance,
+                )?;
+                box_acc = self.ctx.add(&box_acc, &v);
+            }
+            total = self.ctx.add(&total, &box_acc);
+        }
+        Ok(total)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -307,6 +386,60 @@ mod tests {
             rep.edge_terms, rep.packed_terms, rep.max_variables,
             rep.min_box_volume, rep.max_box_volume, rep.max_axis_len
         );
+    }
+
+    #[test]
+    fn real_profile_evaluator_refuses_huge_box_with_explicit_resource_bound() {
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let marks = choose_marks(ctx, 1).unwrap();
+        let zeta = marks[0].zeta.clone();
+        let target = AnchorTarget {
+            a: ctx.add(&zeta, &ctx.one()),
+            r0: ctx.square(&zeta),
+            s: ctx.add(&ctx.square(&zeta), &ctx.one()),
+        };
+        let anchor = solve_anchor_series(ctx, &marks[0], &target, 2).unwrap();
+        let net = BranchNet::new(
+            ctx, anchor.t.clone(), anchor.g.clone(),
+            vec![anchor.u.clone(); cols.s0],
+        ).unwrap();
+        let bases = branch_bases_at_node(ctx, &net, &ctx.one());
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: None,
+            retention_bound_override: None,
+        };
+        let ev = RealProfilePrefixEvaluator {
+            ctx,
+            provider,
+            bases,
+            config: RealProfileEvaluatorConfig {
+                precision: 1,
+                primes: vec![1009u64],
+                generators: vec![11u64],
+                max_volume: 1_000_000,
+                cfg,
+                upper_sq_limit_override: Some(2),
+                tolerance: 1e-4,
+                max_packed_terms: 64,
+                max_variables: 16,
+                max_axis_len: 1024,
+                max_box_volume: BigUint::from(1u64 << 20),
+            },
+        };
+        // N=0 has no digit boxes and must return zero without touching limits.
+        assert!(ev.try_prefix(PrefixShift::Zero, &BigUint::from(0u8)).unwrap().is_zero());
+        let err = ev.try_prefix(PrefixShift::Zero, &BigUint::from(1u8)).unwrap_err();
+        assert!(err.contains("real-profile resource limit exceeded"), "err {err}");
+        assert!(err.contains("packed_terms=344"), "err {err}");
+        assert!(err.contains("max_axis=17179869185"), "err {err}");
+        eprintln!("real-profile guard: {err}");
+        let _ = cols;
     }
 
 }
