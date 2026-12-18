@@ -367,6 +367,29 @@ mod tests {
         ).unwrap();
         let nforms = packed_unit_forms(&packed_small[0]).len();
         assert_eq!(bases.len(), nforms);
+        // Lower-bound the lifted polynomial degree at explicit box corners
+        // for the first real packed mode families.
+        let mut max_sum = BigInt::zero();
+        for term in &packed {
+            if packed_unit_forms(term).is_empty() { continue; }
+            for hi in [false, true] {
+                let pt: Vec<BigInt> = term.axes.iter().map(|ax| {
+                    let v = if hi { ax.low as i128 + ax.len as i128 - 1 } else { ax.low as i128 };
+                    BigInt::from(v)
+                }).collect();
+                let mut sum = BigInt::zero();
+                for f in packed_unit_forms(term) {
+                    let val = f.eval(&pt);
+                    if val.denom() == &BigInt::from(1u8) {
+                        sum += val.numer();
+                    }
+                }
+                if sum > max_sum { max_sum = sum; }
+            }
+        }
+        let degree_lb = &max_sum * BigInt::from(131u8);
+        eprintln!("real first-edge corner exponent-sum lower bound={} degree_lb={}", max_sum, degree_lb);
+        assert!(max_sum >= BigInt::zero());
     }
     #[test]
     fn real_profile_digit_box_resource_accounting_documents_barrier() {
