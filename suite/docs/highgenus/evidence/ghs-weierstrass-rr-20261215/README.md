@@ -17,33 +17,30 @@ Mumford model to compute with. That was recorded as an open obstruction in
 `problems/ghs-fq6-explicit-genus3-model.md`.
 
 It is a **chart artefact, not a geometric obstruction**, and the explicit model
-is now in the suite as `highgenus::ghs_rr`. Gates **W0–W4 pass** on toy
-parameters [pcc:unverified].
+is now in the suite as `highgenus::ghs_rr`. Gates **W0–W5 pass** on toy
+parameters [pcc:unverified] — W5 only after a correction, recorded below.
 
-> ### W5 is NOT met as pre-registered
+> ### W5: not met at first, now met
 >
 > Frozen PREREG W5 reads: *"A planted `(P, Q = dP)` on `E(F_{p^6})` **transfers**
 > to `Jac(H_f)(F_{p²})` and `d` is recovered by Mumford/Cantor arithmetic on the
 > explicit model, verified against the planted `d`."*
 >
-> **No such transfer is implemented.** No conorm–norm map
-> `E(F_{p^6}) → Jac(H)(F_{p²})` appears anywhere in this study: not in the
-> model, not in the gate code, not in the fixture, not in the verifier. What is
-> recorded here is strictly weaker — Mumford/Cantor arithmetic on `Y² = A·B`,
-> and a logarithm planted on a **random divisor already in `Jac(H)`** and
-> recovered there. That exercises the group law on the model; it does **not**
-> show that an ECDLP instance on `E` survives transfer.
+> **The first revision of this study did not implement that**, and claimed it
+> had. What it shipped was a logarithm planted on a random divisor *already in*
+> `Jac(H)` and recovered there — which exercises the group law, not the cover
+> homomorphism — while this file asserted "the logarithm survives the transfer".
+> That was false, and calling it W5 substituted an easier task for the
+> pre-registered one. The tier-2 reviews on #2952 caught it; the producing
+> session did not.
 >
-> An earlier revision of this file asserted "the logarithm survives the
-> transfer". **That was false**, and labelling the Jacobian-internal round-trip
-> "W5" was a substitution of an easier task for the pre-registered one. It was
-> caught by the tier-2 reviews on #2952, not by me. The transfer map is
-> **OPEN**, and `problems/ghs-fq6-explicit-genus3-model.md` is reopened to say
-> so.
+> **The transfer is now implemented and W5 passes on all 7 instances.** The map
+> is conorm-then-norm: `π*` along `x = A(t)/B(t)`, then
+> `N_{F_{p^6}/F_{p²}}`. No PREREG amendment was made at any point — the gate was
+> reported as failed while it was failing, and is reported as met now that the
+> code meets it as written.
 >
-> No post-hoc PREREG amendment is made: amendments are pre-outcome by rule, and
-> redefining a gate after seeing the result is exactly what that rule exists to
-> prevent. W5 stands as not met.
+> See "The transfer" below for the construction and what is checked.
 
 ## The model
 
@@ -165,11 +162,70 @@ Gates:
 - **W2** every coefficient of `A` and `B` fixed by `sigma`.
 - **W3** `#H(F_{p^2}) = p^2 + 1`. **Necessary only** — see below.
 - **W4** `#Jac(H)(F_{p^2})` from the genus-3 `L`-polynomial `= #E(F_{p^6})`.
-- **W5** **NOT MET as pre-registered** (see the box at the top). What is
-  recorded instead, and is strictly weaker: Mumford representation and Cantor
-  arithmetic on the model, `N.D = O`, and a planted logarithm recovered
-  **within `Jac(H)`**. The conorm–norm transfer from `E(F_{p^6})` that W5
-  actually requires is **not implemented**.
+- **W5** A planted `(P, Q = dP)` on `E(F_{p^6})` transferred into
+  `Jac(H)(F_{p²})` by conorm-then-norm, with `d` recovered there. Separately,
+  and weaker, the Jacobian-internal checks are also recorded: Mumford
+  representation and Cantor arithmetic on the model, `N.D = O`, and a logarithm
+  planted and recovered **within `Jac(H)`**. Only the first is the gate.
+
+### The transfer (W5)
+
+`π : H → E` has degree 4, so a point `P = (x_0, y_0)` of `E(F_{p^6})` pulls back
+to four points of `H` lying over the roots of `A(t) − x_0·B(t)`. The branch is
+pinned without any choice of ordering: from
+`y_0^2 = A·c_0 c_1 (q_0 q_1)^2 / B^3` one gets
+
+```
+    y_0 = gamma * Y * q_0(t) * q_1(t) / B(t)^2,     gamma^2 = c_0 * c_1
+```
+
+so `Y` is determined by `y_0`, and the Mumford pair follows as a single
+congruence — no root finding:
+
+```
+    u(t) = monic(A - x_0*B)                      (degree 4)
+    v(t) = y_0 * B^2 * (gamma*q_0*q_1)^{-1}      (mod u)
+```
+
+`π*(O_E)` is the four points over `x = ∞`, i.e. the roots of `B`, all
+Weierstrass, so it is the pair `(monic(B), 0)`. The conorm of `(P) − (O_E)` is
+the difference of those two classes, reduced by Cantor. Both are then rescaled
+into the monic model by `t ↦ u/c_7`, `Y ↦ w/c_7^3` (weights 4 and 3).
+
+The norm to `F_{p²}` is `D + σD + σ²D`, applying `σ` to the Mumford
+coefficients. `γ = sqrt(c_0 c_1)` has to exist in `F_{p^6}` for the branch to be
+`K`-rational at all, and it does on every instance — which is also a check on
+the twist question discussed above, since a non-square would have meant the
+relation, and so the sign, was wrong.
+
+What is checked, per instance:
+
+| `p` | conorm `u \| v²−f` | norm is `σ`-fixed | `image(dP) = d·image(P)` | `ord(image)` | recovered |
+|----|----|----|----|----|----|
+| 5  | yes | yes | yes | 491    | 252 = 1234 mod 491 |
+| 5  | yes | yes | yes | 7850   | 1234 |
+| 5  | yes | yes | yes | 35     | 9 = 1234 mod 35 |
+| 5  | yes | yes | yes | 328    | 250 = 1234 mod 328 |
+| 7  | yes | yes | yes | 3666   | 1234 |
+| 7  | yes | yes | yes | 14704  | 1234 |
+| 11 | yes | yes | yes | 295086 | 1234 |
+
+The `σ`-fixed check matters: it is what shows the normed divisor really lands in
+`Jac(H)(F_{p²})` rather than merely in `Jac(H)(F_{p^6})`. `image(dP) = d·image(P)`
+is the homomorphism property, and the recovered scalar agrees with the planted
+one modulo the image's order, which is all that is determined.
+
+**Two bugs found while building this, both mine.** The conorm was additive from
+the start (15/15 additions, 6/6 doublings, 6/6 negations), which is what
+localised the first: `ec_add` began `let (x1, y1) = p1?`, returning the identity
+for `O + P`, so `ec_mul` started at `acc = None` and **every scalar multiple was
+the identity**. Worse, the test meant to catch it asserted
+`ec_mul(pt, #E).is_none()` — a property the broken implementation satisfies
+trivially — so it passed vacuously and verified nothing. The test now checks
+`1·P = P` and `3·P` against repeated addition *before* checking `#E·P = O`. The
+second was the order finder: it stepped linearly under a 200,000 cap, which the
+`p = 11` image order (295086) exceeds; it now reduces `#E(F_{p^6})` at each
+prime factor instead.
 
 ### The Jacobian-internal logarithm round-trip (NOT the pre-registered W5)
 

@@ -1424,3 +1424,591 @@ mod dlp_tests {
         assert_eq!(rt.recovered, None);
     }
 }
+
+// ---------------------------------------------------------------------------
+// W5 as pre-registered: the conorm-norm transfer E(F_{p^6}) -> Jac(H)(F_{p^2})
+// ---------------------------------------------------------------------------
+
+/// The pre-registered W5: a planted `(P, Q = dP)` on `E(F_{p^6})` carried into
+/// `Jac(H)(F_{p²})` and `d` recovered there.
+///
+/// This is the gate the first revision of this module did **not** implement.
+/// The earlier `dlp_round_trip` plants a logarithm on a divisor already in
+/// `Jac(H)` and never touches `E`, so it exercises the group law and not the
+/// cover homomorphism; it is kept, renamed in the documentation for what it is.
+#[derive(Clone, Debug)]
+pub struct TransferRoundTrip {
+    /// The conorm divisor satisfies the Mumford condition `u | v² − f`.
+    pub conorm_valid: bool,
+    /// The normed divisor's Mumford coefficients are fixed by `σ`, so it really
+    /// lies in `Jac(H)(F_{p²})`.
+    pub norm_is_fp2_rational: bool,
+    /// The image of `P` is not the identity, so the test is not vacuous.
+    pub image_nontrivial: bool,
+    /// `image(d·P) = d·image(P)`: the transfer respects the group law.
+    pub homomorphism_holds: bool,
+    /// Order of `image(P)` in `Jac(H)(F_{p²})`.
+    pub image_order: u64,
+    /// The planted scalar.
+    pub planted: u64,
+    /// `d` recovered from `image(d·P)` against `image(P)`.
+    pub recovered: Option<u64>,
+    /// Recovered agrees with planted modulo the image's order.
+    pub agrees_mod_order: bool,
+    /// Set when the group was too large to run and nothing was attempted.
+    pub skipped_too_large: bool,
+    /// Every check above passed.
+    pub ok: bool,
+}
+
+/// Rescale a polynomial in `t` into the monic model's `u = c₇·t`, with weight
+/// `n`: `Σ a_j c₇^{n−j} u^j`. The monic normalisation is `t ↦ u/c₇`,
+/// `Y ↦ w/c₇³`, so `u(t)` of degree 4 takes weight 4 and `v(t)` weight 3.
+fn rescale_poly(
+    fp6: &super::fp::Fp,
+    c7: super::fp::Fe,
+    poly: &Poly,
+    n: u32,
+) -> Poly {
+    let d = poly.degree().unwrap_or(0);
+    let inv = fp6.inv(c7).expect("c7 is nonzero");
+    let mut out = Vec::with_capacity(d + 1);
+    for j in 0..=d {
+        let e = n as i64 - j as i64;
+        let s = if e >= 0 {
+            fp6.pow(c7, e as u64)
+        } else {
+            fp6.pow(inv, (-e) as u64)
+        };
+        out.push(fp6.mul(poly.coeff(j), s));
+    }
+    Poly { c: out }
+}
+
+/// An affine point of `E : y² = x(x−α₀)(x−α₁)` over the engine's `F_{p^6}`.
+type EcPt = Option<(super::fp::Fe, super::fp::Fe)>;
+
+/// Everything needed to push points of `E` into `Jac(H)`.
+struct TransferCtx {
+    fp6: super::fp::Fp,
+    curve: super::cantor::HyperellipticCurve,
+    /// `A`, `B`, `q₀`, `q₁` over the engine's `F_{p^6}`, in `t`.
+    a: Poly,
+    b: Poly,
+    q0q1: Poly,
+    /// `γ = sqrt(c₀·c₁)`.
+    gamma: super::fp::Fe,
+    /// Leading coefficient of `f = A·B`, the monic-normalisation constant.
+    c7: super::fp::Fe,
+    /// `−(α₀ + α₁)`, the `x²` coefficient of `E`'s cubic.
+    a2: super::fp::Fe,
+    alpha0: super::fp::Fe,
+    alpha1: super::fp::Fe,
+    p: u64,
+    /// `monic(B)` rescaled into the monic model: the divisor `π*(O_E)`.
+    pole_divisor: super::cantor::Divisor,
+}
+
+impl TransferCtx {
+    /// `σ(z) = z^{p²}` on the engine's field.
+    fn frob(&self, z: super::fp::Fe) -> super::fp::Fe {
+        self.fp6.pow(z, self.p * self.p)
+    }
+
+    /// Rescale a polynomial in `t` into the monic model's `u = c₇·t`.
+    fn rescale(&self, poly: &Poly, n: u32) -> Poly {
+        rescale_poly(&self.fp6, self.c7, poly, n)
+    }
+
+    /// `y² = x(x−α₀)(x−α₁)` evaluated at `x`.
+    fn rhs(&self, x: super::fp::Fe) -> super::fp::Fe {
+        let t1 = self.fp6.sub(x, self.alpha0);
+        let t2 = self.fp6.sub(x, self.alpha1);
+        self.fp6.mul(x, self.fp6.mul(t1, t2))
+    }
+
+    /// Chord-and-tangent addition on `y² = cubic(x)`.
+    fn ec_add(&self, p1: EcPt, p2: EcPt) -> EcPt {
+        let f = &self.fp6;
+        // The identity is the neutral element on BOTH sides. Writing `p1?`
+        // here returns the identity for O + P, which silently makes every
+        // scalar multiple the identity.
+        let (x1, y1) = match p1 {
+            Some(q) => q,
+            None => return p2,
+        };
+        let (x2, y2) = match p2 {
+            Some(q) => q,
+            None => return Some((x1, y1)),
+        };
+        let lam = if x1 == x2 {
+            if y1 != y2 || y1.is_zero() {
+                return None; // P + (−P)
+            }
+            // f'(x) = 3x² + 2·a2·x + α₀α₁
+            let three = f.add(f.add(x1, x1), x1);
+            let num = f.add(
+                f.add(f.mul(three, x1), f.mul(f.add(self.a2, self.a2), x1)),
+                f.mul(self.alpha0, self.alpha1),
+            );
+            let den = f.add(y1, y1);
+            f.mul(num, f.inv(den)?)
+        } else {
+            f.mul(f.sub(y2, y1), f.inv(f.sub(x2, x1))?)
+        };
+        let x3 = f.sub(f.sub(f.sub(f.mul(lam, lam), self.a2), x1), x2);
+        let y3 = f.sub(f.mul(lam, f.sub(x1, x3)), y1);
+        Some((x3, y3))
+    }
+
+    fn ec_mul(&self, p: EcPt, mut n: u64) -> EcPt {
+        let mut acc: EcPt = None;
+        let mut base = p;
+        while n > 0 {
+            if n & 1 == 1 {
+                acc = self.ec_add(acc, base);
+            }
+            base = self.ec_add(base, base);
+            n >>= 1;
+        }
+        acc
+    }
+
+    /// Conorm: the class of `π*(P) − π*(O_E)` in `Jac(H)(F_{p^6})`.
+    ///
+    /// `π^{-1}(P)` sits over the roots of `A − x₀B`, and the branch is fixed by
+    /// `y₀ = γ·Y·q₀q₁/B²`, so `v ≡ y₀·B²·(γ·q₀·q₁)^{-1} (mod u)` — no root
+    /// finding and no choice of ordering.
+    fn conorm(&self, pt: EcPt) -> Option<super::cantor::Divisor> {
+        let (x0, y0) = pt?;
+        let f = &self.fp6;
+        let u = self
+            .a
+            .sub(&self.b.mul(&Poly::constant(x0), f), f)
+            .monic(f);
+        if u.degree().unwrap_or(0) != 4 {
+            return None;
+        }
+        let num = Poly::constant(y0)
+            .mul(&self.b.mul(&self.b, f), f)
+            .rem(&u, f);
+        let den = Poly::constant(self.gamma).mul(&self.q0q1, f).rem(&u, f);
+        let dinv = den.inv_mod(&u, f)?;
+        let v = num.mul(&dinv, f).rem(&u, f);
+        // Mumford condition in the t-chart before rescaling.
+        let chk = v.mul(&v, f).sub(&self.a.mul(&self.b, f), f).rem(&u, f);
+        if !chk.is_zero() {
+            return None;
+        }
+        let ru = self.rescale(&u, 4);
+        let rv = self.rescale(&v, 3);
+        let d1 = self.curve.reduce(ru, rv);
+        Some(
+            self.curve
+                .add_divisors(&d1, &self.curve.neg_divisor(&self.pole_divisor)),
+        )
+    }
+
+    /// Apply `σ` to a divisor's Mumford coefficients.
+    fn frob_divisor(&self, d: &super::cantor::Divisor) -> super::cantor::Divisor {
+        super::cantor::Divisor {
+            u: Poly {
+                c: d.u.c.iter().map(|z| self.frob(*z)).collect(),
+            },
+            v: Poly {
+                c: d.v.c.iter().map(|z| self.frob(*z)).collect(),
+            },
+        }
+    }
+
+    /// Norm down to `Jac(H)(F_{p²})`: `D + σD + σ²D`.
+    fn norm(&self, d: &super::cantor::Divisor) -> super::cantor::Divisor {
+        let d1 = self.frob_divisor(d);
+        let d2 = self.frob_divisor(&d1);
+        self.curve
+            .add_divisors(&self.curve.add_divisors(d, &d1), &d2)
+    }
+
+    /// The full transfer `E(F_{p^6}) → Jac(H)(F_{p²})`.
+    fn transfer(&self, pt: EcPt) -> Option<super::cantor::Divisor> {
+        Some(self.norm(&self.conorm(pt)?))
+    }
+}
+
+/// Run the pre-registered W5: plant `(P, Q = dP)` on `E(F_{p^6})`, transfer
+/// both into `Jac(H)(F_{p²})` by conorm-then-norm, and recover `d` there.
+fn build_transfer_ctx(
+    cover: &GhsCoverFq6,
+    model: &WeierstrassModel,
+) -> Result<TransferCtx, RrError> {
+    use super::cantor::HyperellipticCurve;
+    use super::fp::{Fe, Fp};
+
+    let p = cover.p;
+    let fp6 = Fp::new_ext(&BigUint::from(p), 6).map_err(|_| RrError::CantorSetup)?;
+
+    // A root of π₆ in the engine's F_{p^6} gives the isomorphism from this
+    // module's F_p[x]/(π₆) into it.
+    let pi6 = Poly::from_coeffs(poly_coeffs_u64(&cover.fq6.pi), &fp6);
+    let r = *pi6
+        .roots(&fp6)
+        .first()
+        .ok_or(RrError::CantorSetup)?;
+    let embed = |z: &Poly| -> Fe {
+        let mut acc = Fe::from_u64(0);
+        for c in poly_coeffs_u64(z).iter().rev() {
+            acc = fp6.add(fp6.mul(acc, r), Fe::from_u64(*c));
+        }
+        acc
+    };
+    let lift = |q: &ExtPoly| -> Poly { Poly { c: q.c.iter().map(&embed).collect() } };
+
+    let a = lift(&model.a);
+    let b = lift(&model.b);
+    let q0 = lift(&model.q0);
+    let q1 = Poly {
+        c: model
+            .q0
+            .c
+            .iter()
+            .map(|z| embed(&cover.fq6.pow(z, &(BigUint::from(p) * BigUint::from(p)))))
+            .collect(),
+    };
+    let c0 = embed(&model.three_squares.c0);
+    let c1 = embed(
+        &cover
+            .fq6
+            .pow(&model.three_squares.c0, &(BigUint::from(p) * BigUint::from(p))),
+    );
+    let gamma = fp6.sqrt(fp6.mul(c0, c1)).ok_or(RrError::CantorSetup)?;
+
+    let f = a.mul(&b, &fp6);
+    if f.degree().unwrap_or(0) != 7 {
+        return Err(RrError::CantorSetup);
+    }
+    let c7 = f.coeff(7);
+    let f_monic = rescale_poly(&fp6, c7, &f, 6);
+    let curve = HyperellipticCurve::new(fp6, f_monic).map_err(|_| RrError::CantorSetup)?;
+
+    // π*(O_E): the four points over x = ∞, i.e. the roots of B, all Weierstrass.
+    let pole_divisor = curve.reduce(
+        rescale_poly(&fp6, c7, &b.monic(&fp6), 4),
+        Poly::zero(),
+    );
+
+    let alpha0 = embed(&cover.orbit[0]);
+    let alpha1 = embed(&cover.orbit[1]);
+    Ok(TransferCtx {
+        fp6,
+        curve,
+        a,
+        b,
+        q0q1: q0.mul(&q1, &fp6),
+        gamma,
+        c7,
+        a2: fp6.sub(Fe::from_u64(0), fp6.add(alpha0, alpha1)),
+        alpha0,
+        alpha1,
+        p,
+        pole_divisor,
+    })
+}
+
+/// Run the pre-registered W5.
+pub fn transfer_round_trip(
+    cover: &GhsCoverFq6,
+    model: &WeierstrassModel,
+    planted: u64,
+    max_table: u64,
+    rng: &mut impl rand::RngCore,
+) -> Result<TransferRoundTrip, RrError> {
+    use super::cantor::Divisor;
+    let ctx = build_transfer_ctx(cover, model)?;
+
+    // A point of E(F_{p^6}) whose transfer is non-trivial.
+    let mut pt: EcPt = None;
+    let mut image: Option<Divisor> = None;
+    for _ in 0..256 {
+        let x = ctx.fp6.random(rng);
+        let rhs = ctx.rhs(x);
+        if rhs.is_zero() {
+            continue;
+        }
+        let y = match ctx.fp6.sqrt(rhs) {
+            Some(y) => y,
+            None => continue,
+        };
+        let cand = Some((x, y));
+        if let Some(d) = ctx.transfer(cand) {
+            if !d.is_identity() {
+                pt = cand;
+                image = Some(d);
+                break;
+            }
+        }
+    }
+    let (pt, img_p) = match (pt, image) {
+        (Some(a), Some(b)) => (Some(a), b),
+        _ => {
+            return Ok(TransferRoundTrip {
+                conorm_valid: false,
+                norm_is_fp2_rational: false,
+                image_nontrivial: false,
+                homomorphism_holds: false,
+                image_order: 0,
+                planted,
+                recovered: None,
+                agrees_mod_order: false,
+                skipped_too_large: false,
+                ok: false,
+            })
+        }
+    };
+
+    let conorm_valid = ctx.conorm(pt).is_some();
+    let sigma_fixed = |d: &Divisor| -> bool {
+        d.u.c.iter().all(|z| ctx.frob(*z) == *z) && d.v.c.iter().all(|z| ctx.frob(*z) == *z)
+    };
+    let norm_is_fp2_rational = sigma_fixed(&img_p);
+
+    // image(d·P) must equal d·image(P).
+    let q_pt = ctx.ec_mul(pt, planted);
+    let img_q = match ctx.transfer(q_pt) {
+        Some(d) => d,
+        None => {
+            return Ok(TransferRoundTrip {
+                conorm_valid,
+                norm_is_fp2_rational,
+                image_nontrivial: true,
+                homomorphism_holds: false,
+                image_order: 0,
+                planted,
+                recovered: None,
+                agrees_mod_order: false,
+                skipped_too_large: false,
+                ok: false,
+            })
+        }
+    };
+    let homomorphism_holds = scalar_mul(&ctx.curve, &img_p, planted) == img_q;
+
+    // Order of image(P): it divides #Jac(H)(F_{p²}) = #E(F_{p^6}), so reduce
+    // that at each prime factor rather than stepping linearly, which at p = 11
+    // would need ~1.8e6 steps.
+    let n_group: u64 = cover
+        .order_e_fp6()
+        .to_string()
+        .parse()
+        .map_err(|_| RrError::PrimeOutOfRange)?;
+    let mut order = n_group;
+    for (q, _) in factor_u64(n_group) {
+        while order.is_multiple_of(q)
+            && scalar_mul(&ctx.curve, &img_p, order / q).is_identity()
+        {
+            order /= q;
+        }
+    }
+    if !scalar_mul(&ctx.curve, &img_p, order).is_identity() {
+        order = 0;
+    }
+    if order == 0 || isqrt_ceil(order) > max_table {
+        return Ok(TransferRoundTrip {
+            conorm_valid,
+            norm_is_fp2_rational,
+            image_nontrivial: true,
+            homomorphism_holds,
+            image_order: order,
+            planted,
+            recovered: None,
+            agrees_mod_order: false,
+            skipped_too_large: true,
+            ok: false,
+        });
+    }
+    let m = isqrt_ceil(order);
+    let mut table: std::collections::HashMap<Divisor, u64> =
+        std::collections::HashMap::with_capacity(m as usize);
+    let mut baby = Divisor::identity();
+    for i in 0..m {
+        table.entry(baby.clone()).or_insert(i);
+        baby = ctx.curve.add_divisors(&baby, &img_p);
+    }
+    let neg_md = ctx.curve.neg_divisor(&scalar_mul(&ctx.curve, &img_p, m));
+    let mut gma = img_q.clone();
+    let mut recovered = None;
+    for i in 0..=(order / m + 1) {
+        if let Some(&j) = table.get(&gma) {
+            recovered = Some((i.saturating_mul(m).saturating_add(j)) % order);
+            break;
+        }
+        gma = ctx.curve.add_divisors(&gma, &neg_md);
+    }
+    let agrees_mod_order = match recovered {
+        Some(j) => j % order == planted % order,
+        None => false,
+    };
+    let ok = conorm_valid
+        && norm_is_fp2_rational
+        && homomorphism_holds
+        && agrees_mod_order
+        && order > 1;
+    Ok(TransferRoundTrip {
+        conorm_valid,
+        norm_is_fp2_rational,
+        image_nontrivial: true,
+        homomorphism_holds,
+        image_order: order,
+        planted,
+        recovered,
+        agrees_mod_order,
+        skipped_too_large: false,
+        ok,
+    })
+}
+
+#[cfg(test)]
+mod transfer_tests {
+    use super::*;
+    use rand::rngs::StdRng;
+    use rand::SeedableRng;
+
+    /// The pre-registered W5: a planted `(P, Q = dP)` on `E(F_{p^6})`
+    /// transfers into `Jac(H)(F_{p²})` and `d` comes back.
+    #[test]
+    fn prereg_w5_transfer_round_trip() {
+        for seed in 1..=3u64 {
+            let mut rng = StdRng::seed_from_u64(seed);
+            let cover = GhsCoverFq6::random(5, 64, &mut rng).expect("cover");
+            let model = explicit_model(&cover, 50_000_000).expect("model");
+            let rt = transfer_round_trip(&cover, &model, 1234, 200_000, &mut rng)
+                .expect("transfer");
+            eprintln!("seed {seed}: {rt:?}");
+            assert!(rt.conorm_valid, "seed {seed}: conorm Mumford condition");
+            assert!(
+                rt.norm_is_fp2_rational,
+                "seed {seed}: normed divisor must be sigma-fixed"
+            );
+            assert!(rt.image_nontrivial, "seed {seed}: image is trivial");
+            assert!(
+                rt.homomorphism_holds,
+                "seed {seed}: image(dP) != d*image(P)"
+            );
+            assert!(rt.agrees_mod_order, "seed {seed}: d not recovered");
+            assert!(rt.ok, "seed {seed}: W5");
+        }
+    }
+
+    /// Diagnostic: the affine EC arithmetic used by the transfer is correct,
+    /// i.e. #E(F_{p^6})·P = O for a random P.
+    #[test]
+    fn ec_arithmetic_is_consistent() {
+        use super::super::fp::{Fe, Fp};
+        for seed in 1..=3u64 {
+            let mut rng = StdRng::seed_from_u64(seed);
+            let cover = GhsCoverFq6::random(5, 64, &mut rng).expect("cover");
+            let model = explicit_model(&cover, 50_000_000).expect("model");
+            let ctx = build_transfer_ctx(&cover, &model).expect("ctx");
+            let n = cover.order_e_fp6();
+            let n_u64: u64 = n.to_string().parse().expect("toy order");
+            let mut found = 0;
+            for _ in 0..512 {
+                let x = ctx.fp6.random(&mut rng);
+                let rhs = ctx.rhs(x);
+                if rhs.is_zero() {
+                    continue;
+                }
+                let y = match ctx.fp6.sqrt(rhs) {
+                    Some(y) => y,
+                    None => continue,
+                };
+                // y must actually be a square root
+                assert_eq!(ctx.fp6.mul(y, y), rhs, "sqrt wrong");
+                let pt = Some((x, y));
+                // NON-VACUOUS first: a broken ec_mul that always returns the
+                // identity would satisfy the #E·P = O check trivially, which is
+                // exactly how an earlier revision of this test passed while
+                // ec_add was wrong.
+                assert!(ctx.ec_mul(pt, 1).is_some(), "1·P must not be identity");
+                assert_eq!(ctx.ec_mul(pt, 1), pt, "1·P must equal P");
+                assert!(
+                    ctx.ec_mul(pt, 2).is_some() || ctx.fp6.add(y, y).is_zero(),
+                    "2·P identity only for 2-torsion"
+                );
+                assert_eq!(
+                    ctx.ec_mul(pt, 3),
+                    ctx.ec_add(ctx.ec_add(pt, pt), pt),
+                    "3·P by ladder must match repeated addition"
+                );
+                assert!(
+                    ctx.ec_mul(pt, n_u64).is_none(),
+                    "seed {seed}: #E(F_p^6)·P != O, so EC arithmetic is wrong"
+                );
+                found += 1;
+                if found == 4 {
+                    break;
+                }
+            }
+            assert!(found > 0, "seed {seed}: no affine point found");
+            let _ = Fe::from_u64(0);
+            let _: Option<Fp> = None;
+        }
+    }
+
+    /// The CONORM alone is additive, which isolates conorm correctness from
+    /// the norm. Kept as a regression test: it is what localised the ec_add
+    /// identity bug to the driver rather than to the conorm.
+    #[test]
+    fn conorm_additivity_diagnostic() {
+        let mut rng = StdRng::seed_from_u64(1);
+        let cover = GhsCoverFq6::random(5, 64, &mut rng).expect("cover");
+        let model = explicit_model(&cover, 50_000_000).expect("model");
+        let ctx = build_transfer_ctx(&cover, &model).expect("ctx");
+        let mut pts = Vec::new();
+        for _ in 0..4000 {
+            let x = ctx.fp6.random(&mut rng);
+            let rhs = ctx.rhs(x);
+            if rhs.is_zero() { continue; }
+            if let Some(y) = ctx.fp6.sqrt(rhs) {
+                pts.push(Some((x, y)));
+                if pts.len() == 6 { break; }
+            }
+        }
+        assert!(pts.len() >= 2, "need points");
+        let mut add_ok = 0;
+        let mut add_bad = 0;
+        let mut dbl_ok = 0;
+        let mut dbl_bad = 0;
+        for i in 0..pts.len() {
+            // doubling
+            if let (Some(c1), Some(c2)) =
+                (ctx.conorm(pts[i]), ctx.conorm(ctx.ec_add(pts[i], pts[i])))
+            {
+                let lhs = ctx.curve.add_divisors(&c1, &c1);
+                if lhs == c2 { dbl_ok += 1 } else { dbl_bad += 1 }
+            }
+            for j in (i + 1)..pts.len() {
+                let sum = ctx.ec_add(pts[i], pts[j]);
+                if let (Some(a), Some(b), Some(c)) =
+                    (ctx.conorm(pts[i]), ctx.conorm(pts[j]), ctx.conorm(sum))
+                {
+                    if ctx.curve.add_divisors(&a, &b) == c { add_ok += 1 } else { add_bad += 1 }
+                }
+            }
+        }
+        eprintln!("conorm additivity: add ok={add_ok} bad={add_bad}, double ok={dbl_ok} bad={dbl_bad}");
+        // also: conorm(-P) == -conorm(P)
+        let mut neg_ok = 0;
+        let mut neg_bad = 0;
+        for pt in &pts {
+            let (x, y) = pt.unwrap();
+            let negp = Some((x, ctx.fp6.sub(super::super::fp::Fe::from_u64(0), y)));
+            if let (Some(a), Some(b)) = (ctx.conorm(*pt), ctx.conorm(negp)) {
+                if ctx.curve.neg_divisor(&a) == b { neg_ok += 1 } else { neg_bad += 1 }
+            }
+        }
+        eprintln!("conorm negation: ok={neg_ok} bad={neg_bad}");
+        assert_eq!(add_bad, 0, "conorm is not additive");
+    }
+
+
+}

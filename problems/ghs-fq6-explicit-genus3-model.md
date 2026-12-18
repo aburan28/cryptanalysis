@@ -1,18 +1,15 @@
 # Explicit descended Weierstrass model of the GHS genus-3 cover over `F_{p^2}`
 
-- **Status:** `partially resolved` 2026-12-18 by study
-  `ghs-weierstrass-rr-20261215`. **REOPENED the same day**: the model half is
-  done, the **Mumford DLP round-trip half is NOT** — this record was briefly
-  marked `resolved` against a requirement worded "a directly-loadable
-  `F_{p^2}[t]` hyperelliptic model **+ Mumford DLP round-trip**", and only the
-  first conjunct was delivered. The transfer map
-  `E(F_{p^6}) -> Jac(H)(F_{p^2})` (conorm then norm) is still open; see
-  "What remains" below
+- **Status:** `resolved` 2026-12-18 by study `ghs-weierstrass-rr-20261215`
   (`suite/src/highgenus/ghs_rr.rs`,
   `suite/docs/highgenus/evidence/ghs-weierstrass-rr-20261215/`; no `PCC-*`
-  claim, per the coordinate-input gate). The model is
-  `H : Y^2 = A(t)*B(t)` with `A, B in F_{p^2}[t]` of degrees 3 and 4, so
-  `deg f = 7` and genus 3, and Mumford/Cantor arithmetic runs on it
+  claim, per the coordinate-input gate). BOTH conjuncts of the requirement are
+  now delivered: the directly-loadable `F_{p^2}[t]` model
+  `H : Y^2 = A(t)*B(t)` of degree 7 and genus 3, AND the Mumford DLP
+  round-trip, via the conorm-norm transfer `E(F_{p^6}) -> Jac(H)(F_{p^2})`.
+  **This record was briefly marked resolved on the model alone, then reopened
+  the same day when the tier-2 reviews on #2952 found the transfer was never
+  implemented, and is now closed on the transfer actually working**
   [pcc:unverified]
 - **Kind:** implementation gap + access/tool limit
 - **Affected work:** lever 6 study `ghs-cover-fq6-20261208`
@@ -193,12 +190,25 @@ the first recomputation of that divisibility that does not go through the
 fibre product [pcc:unverified].
 
 
-## What remains (2026-12-18)
+## Resolution of the transfer (2026-12-18, after the reopening)
 
-Two things, both found by the tier-2 reviews on #2952 rather than by the
-producing session.
+The transfer is implemented and W5 passes on all 7 toy instances: the conorm
+Mumford condition holds, the normed divisor is `sigma`-fixed (so it really lies
+in `Jac(H)(F_{p^2})`), `image(dP) = d*image(P)`, and `d` comes back modulo the
+image's order. Construction exactly as sketched below. `gamma = sqrt(c_0 c_1)`
+exists in `F_{p^6}` on every instance, which the branch needs.
 
-**1. The transfer map is not implemented — this is the reopening.** Frozen
+Two bugs were found while building it, both in the new driver rather than in the
+mathematics: `ec_add` returned the identity for `O + P` (so every scalar
+multiple was the identity, and the test meant to catch it asserted
+`ec_mul(pt, #E).is_none()`, which a broken implementation satisfies trivially
+and so passed vacuously); and the order finder stepped linearly under a cap the
+`p = 11` image order exceeds. Both fixed, with the order now reduced at each
+prime factor of `#E(F_{p^6})`.
+
+## What remained, as recorded at the reopening
+
+**1. The transfer map was not implemented — this was the reopening. NOW DONE.** Frozen
 PREREG W5 requires a planted `(P, Q = dP)` on `E(F_{p^6})` to TRANSFER to
 `Jac(H_f)(F_{p^2})` with `d` recovered there. No conorm-norm map
 `E(F_{p^6}) -> Jac(H)(F_{p^2})` exists anywhere in that study. What it shipped

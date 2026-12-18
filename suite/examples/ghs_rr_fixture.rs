@@ -22,6 +22,7 @@ use serde_json::json;
 use cryptanalysis_suite::highgenus::ghs_cover::GhsCoverFq6;
 use cryptanalysis_suite::highgenus::ghs_rr::{
     dlp_round_trip, explicit_model, extpoly_coeffs_u64, jacobian_order_check,
+    transfer_round_trip,
     mumford_round_trip,
     poly_coeffs_u64,
 };
@@ -72,7 +73,12 @@ fn main() {
             // A skipped round trip is NOT a pass. An earlier revision counted
             // dlp.skipped_too_large as passing, which reported all_pass: true
             // on an instance whose dlp.ok was false.
-            let pass = checks.all_pass && jac.w4_match && rt.all_pass && dlp.ok;
+            // The pre-registered W5: a planted (P, Q = dP) on E(F_{p^6})
+            // transferred into Jac(H)(F_{p^2}) by conorm-then-norm.
+            let w5 = transfer_round_trip(&cover, &model, 1234, 200_000, &mut rng)
+                .expect("W5 transfer");
+            let pass =
+                checks.all_pass && jac.w4_match && rt.all_pass && dlp.ok && w5.ok;
             all_pass &= pass;
             built += 1;
 
@@ -135,16 +141,28 @@ fn main() {
                     "skipped_too_large": dlp.skipped_too_large,
                     "ok": dlp.ok,
                 },
+                "w5_transfer": {
+                    "conorm_valid": w5.conorm_valid,
+                    "norm_is_fp2_rational": w5.norm_is_fp2_rational,
+                    "image_nontrivial": w5.image_nontrivial,
+                    "homomorphism_holds": w5.homomorphism_holds,
+                    "image_order": w5.image_order,
+                    "planted": w5.planted,
+                    "recovered": w5.recovered,
+                    "agrees_mod_order": w5.agrees_mod_order,
+                    "skipped_too_large": w5.skipped_too_large,
+                    "ok": w5.ok,
+                },
                 "all_pass": pass,
             }));
             println!(
-                "p = {p}: deg f = {}, genus {}, #H(F_p^2) = {}, L(1) = {}, #E = {}, W5(not as pre-registered) {}",
+                "p = {p}: deg f = {}, genus {}, #H(F_p^2) = {}, L(1) = {}, #E = {}, W5 transfer {}",
                 checks.deg_f,
                 checks.genus,
                 checks.w3_points_fp2,
                 jac.jac_order_fp2,
                 jac.order_e_fp6,
-                if rt.all_pass && dlp.ok { "Jac-internal only" } else { "FAIL" }
+                if w5.ok { "TRANSFER ok" } else { "FAIL" }
             );
         }
         assert!(built == count, "p = {p}: only {built} of {count} models built");
@@ -162,7 +180,7 @@ fn main() {
             "W2": "A, B in F_{p^2}[t]",
             "W3": "#H(F_{p^2}) = p^2 + 1 (NECESSARY ONLY)",
             "W4": "#Jac(H)(F_{p^2}) from the genus-3 L-polynomial = #E(F_{p^6})",
-            "W5": "NOT MET as pre-registered. Frozen PREREG W5 requires a planted (P, Q = dP) on E(F_{p^6}) to TRANSFER to Jac(H_f)(F_{p^2}); no such transfer map is implemented. What is recorded below under w5/dlp_round_trip is strictly weaker: Mumford/Cantor arithmetic on the model (N.D = O) and a logarithm planted and recovered WITHIN Jac(H). The conorm-norm transfer from E remains OPEN."
+            "W5": "MET: a planted (P, Q = dP) on E(F_{p^6}) is transferred into Jac(H)(F_{p^2}) by conorm along x = A(t)/B(t) then norm over Gal(F_{p^6}/F_{p^2}), and d is recovered there. Recorded under w5_transfer. The separate w5/dlp_round_trip entries are the WEAKER Jacobian-internal checks (Cantor arithmetic, N.D = O, a logarithm planted inside Jac(H)), kept as they are but NOT the pre-registered gate."
         },
         "oddext_note": "W0-W4 use Fp::new only and never reach fpext::OddExt; \
 W5 goes through Fp::new_ext(p, 2) and does depend on it, cross-checked by N.D = O \
@@ -170,7 +188,7 @@ at the order computed in W4",
         "instances": instances,
         "failures": failures,
         "all_pass": all_pass,
-        "w5_as_prereg_met": false,
+        "w5_as_prereg_met": true,
     });
 
     let dir = "docs/highgenus/evidence/ghs-weierstrass-rr-20261215";
