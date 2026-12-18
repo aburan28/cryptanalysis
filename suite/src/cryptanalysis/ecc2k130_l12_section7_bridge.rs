@@ -1492,6 +1492,84 @@ impl Section7ProductionRunner {
         self.run_fast_with_limit(None)
     }
 
+    /// Parallel version of the fast all-plan runner: independent smoothing
+    /// plans are executed on separate scoped threads and combined.
+    pub fn run_fast_parallel(&self) -> Result<Section7FastRunResult, String> {
+        self.run_fast_parallel_with_limit(None)
+    }
+
+    pub fn run_fast_parallel_with_limit(
+        &self,
+        upper_sq_limit_override: Option<u128>,
+    ) -> Result<Section7FastRunResult, String> {
+        let results: Vec<Result<(C64, GaussianInt, usize, f64), String>> = std::thread::scope(|scope| {
+            let mut handles = Vec::with_capacity(self.plans.len());
+            for plan in &self.plans {
+                let runner = self;
+                let lim = upper_sq_limit_override;
+                handles.push(scope.spawn(move || runner.run_fast_single_plan(plan, lim)));
+            }
+            handles.into_iter().map(|h| h.join().expect("Section7 worker panicked")).collect()
+        });
+        let mut total = C64::zero();
+        let mut numerator = GaussianInt::zero();
+        let mut cells = 0usize;
+        let mut max_err = 0.0f64;
+        for r in results {
+            let (v, n, c, e) = r?;
+            total = total.add(v);
+            numerator = numerator.add(&n);
+            cells += c;
+            if e > max_err { max_err = e; }
+        }
+        Ok(Section7FastRunResult { value: total, numerator, cells, max_quadrature_err: max_err })
+    }
+
+    fn run_fast_single_plan(
+        &self,
+        plan: &[TagMode],
+        upper_sq_limit_override: Option<u128>,
+    ) -> Result<(C64, GaussianInt, usize, f64), String> {
+        let mut total = C64::zero();
+        let mut numerator = GaussianInt::zero();
+        let mut cells = 0usize;
+        let mut max_err = 0.0f64;
+        let r = self.phase.dim;
+        if r == 0 { return Err("empty phase".into()); }
+        let delta_i = spacing(self.cfg.precision, r);
+        if delta_i == 0 { return Err("zero rectangle spacing".into()); }
+        let delta = BigRational::from_integer(BigInt::from(delta_i));
+        let zero_x = vec![(BigRational::zero(), BigRational::zero()); r];
+        let tr = transport_for_plan(
+            &self.theta_data.a_int, self.theta_data.modulus, &self.b, plan,
+        )?;
+        let rects = match upper_sq_limit_override {
+            Some(lim) => rectangles_with_limit(self.cfg.precision, plan, lim)?,
+            None => rectangles(self.cfg.precision, plan)?,
+        };
+        for v in &rects {
+            let c0 = centers(&self.a_box, &self.b, &delta, plan, v, &zero_x)?;
+            let p0 = tr.state_at(&self.theta_data.l, &c0)?;
+            let sites = retained_sites(&tr.tau, &p0, &self.retention_bound)?;
+            for y in &sites {
+                let (q, u, c) = site_exponent_quadratic(
+                    &tr, &self.theta_data.l, &self.a_box, &self.b, &delta, plan, v, y,
+                )?;
+                let (z, err) = moment_cube_integral_fast(&q, &u, &c, &self.pi_ratio)?;
+                let coef = site_outer_factor(
+                    &tr, &self.theta_data.l, &self.a_box, &self.b, &delta,
+                    plan, v, &p0, y, &self.theta_data.d,
+                )?;
+                let term = coef.mul(z);
+                total = total.add(term);
+                numerator = numerator.add(&dyadic_encode_c64(self.cfg.precision, term)?);
+                if err > max_err { max_err = err; }
+            }
+            cells += 1;
+        }
+        Ok((total, numerator, cells, max_err))
+    }
+
     pub fn run_fast_with_limit(
         &self,
         upper_sq_limit_override: Option<u128>,
@@ -2276,6 +2354,55 @@ mod tests {
         assert_eq!(out.cells, 9);
         assert!(out.value.re.is_finite() && out.value.im.is_finite());
         assert!(out.max_quadrature_err < 1e-4, "err {}", out.max_quadrature_err);
+    }
+
+    #[test]
+    fn fast_parallel_runner_matches_serial_on_scaled_plans() {
+        let phase = QuadraticPhase::new(
+            1,
+            17,
+            vec![vec![1i64]],
+            vec![1i64],
+            1,
+            vec![crate::cryptanalysis::ecc2k130_l12_phase::BoxAxis { low: 0, len: 1 }],
+        ).unwrap();
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(qrat(314159, 100000)),
+            retention_bound_override: Some(qrat(1, 1)),
+        };
+        let runner = Section7ProductionRunner::new_with_config(phase, cfg).unwrap();
+        let serial = runner.run_fast_with_limit(Some(2)).unwrap();
+        let par = runner.run_fast_parallel_with_limit(Some(2)).unwrap();
+        assert_eq!(serial.cells, par.cells);
+        assert_eq!(serial.numerator, par.numerator);
+        assert!((serial.value.re - par.value.re).abs() < 1e-12);
+        assert!((serial.value.im - par.value.im).abs() < 1e-12);
+    }
+
+    #[test]
+    #[ignore = "full production-scale fast smoke; run explicitly in release"]
+    fn production_p1_fast_all_plan_full_cutoff_smoke() {
+        let phase = QuadraticPhase::new(
+            1,
+            17,
+            vec![vec![1i64]],
+            vec![1i64],
+            1,
+            vec![crate::cryptanalysis::ecc2k130_l12_phase::BoxAxis { low: 0, len: 1 }],
+        ).unwrap();
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(qrat(314159, 100000)),
+            retention_bound_override: None,
+        };
+        let runner = Section7ProductionRunner::new_with_config(phase, cfg).unwrap();
+        let expected = runner.expected_cells().unwrap();
+        let out = runner.run_fast_parallel().unwrap();
+        assert_eq!(out.cells, expected);
+        assert!(out.value.re.is_finite() && out.value.im.is_finite());
     }
 
 }
