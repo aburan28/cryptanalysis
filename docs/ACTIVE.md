@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Mythos-designed large-prime, PKM, torsion-presentation, and cost-distinct isogeny experiments (OpenCode, branch opencode/membership-transport-20261218, Conductor T-14031).
 - [x] Prototype all 24 genus 2–9 index-calculus leads in Rust with executable eligibility, relation, and cost checks where supported, plus explicit refusals for unsupported model arithmetic (Codex, started 2026-12-17, branch `codex/genus2-9-rust-prototypes-20261217`, PR #3012; 24 toy screens and explicit blockers in `research/genus2_9_rust_prototypes_20261217/`)
 - [x] Generate several distinct index-calculus research leads for each curve genus 2–9, with prior-art checks, falsifiable tests, and a reviewable report (Codex, started 2026-12-17, branch `codex/index-calculus-leads-g2-g9-20261217`, PR #3011; 24 proposal cards, diagram, and PDF in `docs/ic/index-calculus-leads-genus-2-9-20261217/`)
 - [x] Generate and assess novel database data structures and general LSM-tree, red-black-tree, and B-tree optimizations with Mythos 5.1 max thinking, reproducible workload baselines, and separate research PRs (OpenCode, started 2026-12-17, branch opencode/tree-storage-optimization-leads-20261217, umbrella PR #2997, lane PRs #3006–#3009, Conductor T-14013).
