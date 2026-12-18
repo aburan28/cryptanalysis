@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Optimize `ecdlp-rr131` Gram and fused matrix-Gram kernels (1.68x-1.69x at k=0 reaching 103.5 Gmul/s, 1.22x-1.31x across k=1,2,65) (OpenCode, started 2026-12-18, branch opencode/rr131-gram-fused-opt-20261218, PR #3043)
 - [x] Generate and assess prime-field ECDLP research ideas from six randomly sampled mathematics categories (GN, DG, FA, CT, GM, MG) plus one idea assessment for each of all 71 supplied arXiv Algebraic Geometry entries using Mythos 5.1 max reasoning, lead-atlas deduplication, falsifiable experiments, and reviewed research PRs (OpenCode, started 2026-12-17, branch opencode/prime-ecdlp-random-math-ideas-20261218, umbrella PR #3016, AG PRs #3020–#3027, category/structure-first PRs #3030–#3037, twist-cover PR #3038, Conductor T-14014/T-14020).
 - [x] Prototype all 24 genus 2–9 index-calculus leads in Rust with executable eligibility, relation, and cost checks where supported, plus explicit refusals for unsupported model arithmetic (Codex, started 2026-12-17, branch `codex/genus2-9-rust-prototypes-20261217`, PR #3012; 24 toy screens and explicit blockers in `research/genus2_9_rust_prototypes_20261217/`)
 - [x] Generate several distinct index-calculus research leads for each curve genus 2–9, with prior-art checks, falsifiable tests, and a reviewable report (Codex, started 2026-12-17, branch `codex/index-calculus-leads-g2-g9-20261217`, PR #3011; 24 proposal cards, diagram, and PDF in `docs/ic/index-calculus-leads-genus-2-9-20261217/`)
