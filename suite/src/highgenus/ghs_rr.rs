@@ -1192,3 +1192,11 @@ pub fn extpoly_coeffs_u64(a: &ExtPoly) -> Vec<Vec<u64>> {
         })
         .collect()
 }
+
+/// Ascending `F_p` coefficients of a single `F_{p^6}` element.
+pub fn poly_coeffs_u64(z: &Poly) -> Vec<u64> {
+    match z.degree() {
+        Some(d) => (0..=d).map(|i| z.coeff(i).lo()).collect(),
+        None => vec![0],
+    }
+}

@@ -22,6 +22,7 @@ use serde_json::json;
 use cryptanalysis_suite::highgenus::ghs_cover::GhsCoverFq6;
 use cryptanalysis_suite::highgenus::ghs_rr::{
     explicit_model, extpoly_coeffs_u64, jacobian_order_check, mumford_round_trip,
+    poly_coeffs_u64,
 };
 
 fn main() {
@@ -62,7 +63,9 @@ fn main() {
                 "alpha_coeffs": cover.alpha_coeffs(),
                 "orbit_coeffs": cover.orbit_coeffs(),
                 "three_squares": {
-                    "c0": extpoly_coeffs_u64(&model.q0)[0].clone(),
+                    "c0": poly_coeffs_u64(&model.three_squares.c0),
+                    "b": poly_coeffs_u64(&model.three_squares.b),
+                    "c": poly_coeffs_u64(&model.three_squares.c),
                     "q0_coeffs": extpoly_coeffs_u64(&model.q0),
                     "inner_tests": model.three_squares.inner_tests,
                 },
