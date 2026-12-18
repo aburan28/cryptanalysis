@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [x] CUDA engines for Zhang L[1/2] on ECC2K-130 in ecc2k130: Section 6.4 phase sum, CM gate, elliptic net + sphere-solve, Riemann-Roch moments, middle-band lattice-Gaussian (OpenCode, started 2026-12-17, branch opencode/ecdlp-cuda-engines-20261217, PR to be added)
+- [x] CUDA engines for Zhang L[1/2] on ECC2K-130 in ecc2k130: Section 6.4 phase sum, CM gate, elliptic net + sphere-solve, Riemann-Roch moments, middle-band lattice-Gaussian (OpenCode, started 2026-12-17, branch opencode/ecdlp-cuda-engines-20261217, PR 3018)
 - [ ] Prime-field IC experiment `prime_field_open_leads_registry_20261217`: exhaustive pre-registered experiment registry for the open leads and a new SAT/SMT lane (39 experiments; planning record (pi, started 2026-12-17, branch `research/prime-ic-experiment-registry-20261217`, PR #2987)
 - [x] Prototype all 24 genus 2–9 index-calculus leads in Rust with executable eligibility, relation, and cost checks where supported, plus explicit refusals for unsupported model arithmetic (Codex, started 2026-12-17, branch `codex/genus2-9-rust-prototypes-20261217`, PR #3012; 24 toy screens and explicit blockers in `research/genus2_9_rust_prototypes_20261217/`)
 - [x] Generate several distinct index-calculus research leads for each curve genus 2–9, with prior-art checks, falsifiable tests, and a reviewable report (Codex, started 2026-12-17, branch `codex/index-calculus-leads-g2-g9-20261217`, PR #3011; 24 proposal cards, diagram, and PDF in `docs/ic/index-calculus-leads-genus-2-9-20261217/`)
