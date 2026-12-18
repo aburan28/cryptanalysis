@@ -4,6 +4,7 @@
 continues [the sign and fields audit](FIELDS.md). Section 2 treats trace
 ambiguity over F₃. Section 6 realizes the two orbit lengths of section 4
 on a pair of smooth curves over F₁₅₁. Section 7 lowers the genus to eight.
+[Seven follow-up questions](SEVEN.md) extends the bounds and explains the three additional Lean checks.
 
 ## 1. When a trace identifies the central sign
 
@@ -418,7 +419,7 @@ tame bound on the full group in characteristics three or five.
 
 Run `bash proofs/abstract_descent/check-ambiguity.sh` using the
 Lean 4.35.0 pin inherited from #2984. The script imports only Init through
-[Ambiguity.lean](Ambiguity.lean), compares eighteen axiom reports and runs
+[Ambiguity.lean](Ambiguity.lean), compares twenty-one axiom reports and runs
 fresh kernel replay. The initial unused positivity hypothesis and deprecated
 rewrite were removed before the strict build.
 

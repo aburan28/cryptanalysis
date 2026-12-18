@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Investigate seven questions on abstract curve forms and minimum genus (Codex, 2026-12-18, branch codex/trace-orbit-examples, draft #3010, review pending)
 - [x] Bound the genus for periods 3 and 5 and give a sharp trigonal family example (Codex, 2026-12-17, branch codex/trace-orbit-examples, draft #3010, review pending)
 - [x] Extend #3010 with a genus-28 geometric realization of periods 3 and 5 (Codex, 2026-12-17, branch codex/trace-orbit-examples, independent review pending)
 - [x] Check trace ambiguity on a small plane quartic and affine orbit obstructions (Codex, 2026-12-17, branch codex/trace-orbit-examples, draft #3010, independent review pending)

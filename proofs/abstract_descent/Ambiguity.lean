@@ -140,6 +140,24 @@ theorem cubeComponent (s : Fin 3) :
   revert s
   decide
 
+-- Half of the tame ramification budget in genus at most seven.
+theorem tameBudget (a b c : Nat)
+    (budget : 18 ≤ 5*a+6*b+7*c ∧ 5*a+6*b+7*c ≤ 21)
+    (paired : (a+b+c)%2=0) (three : 2 ≤ a+c) (five : 2 ≤ b+c) :
+    False := by omega
+
+theorem wildBudget (t w u : Nat)
+    (costs : (10 ≤ t ∧ 24 ≤ w) ∨ (12 ≤ t ∧ 20 ≤ w))
+    (mixed : 24 ≤ u) : 42 < min (2*t+w) (2*u) := by omega
+
+-- Split and inert divisors of degree two after removing repeated points.
+theorem balance (q r split inert : Nat)
+    (points : 2*split+r=q+1) (pencil : split+inert+r=q+1) :
+    split = inert := by omega
+
+#print axioms tameBudget
+#print axioms wildBudget
+#print axioms balance
 #print axioms tenBranch
 #print axioms liftPeriods
 #print axioms genusThree
