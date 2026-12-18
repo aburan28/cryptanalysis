@@ -1,9 +1,8 @@
-//! Corrected SEF-IC/v1 driver infrastructure and small, deterministic A/B panels.
+//! SEF-IC/v1.3 driver infrastructure and deterministic toy A/B build checks.
 //!
-//! This is an experiment driver, not a benchmark.  It deliberately emits raw
-//! operation ledgers instead of a combined W: the review correctly observes
-//! that the square-root coefficient (and several other corrected costs) were
-//! not frozen.  C/Fp3, rho/GLV, R0, unavailable/null panels, and the complete
+//! This is an experiment driver, not a benchmark.  It emits raw operation
+//! ledgers and integer W40/W60/W100 values with probes; roots are charged in
+//! place.  C/Fp3, rho/GLV, R0, unavailable/null panels, and the complete
 //! six-target endpoint are reported BLOCKED rather than silently approximated.
 //!
 //! Run `toy-a`, `toy-b`, or `verify <jsonl>`.  Toy instances are exhaustive,
@@ -22,7 +21,8 @@ use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 
 const PUBLIC_MASTER_HEX: &str = "7a3e9c1d5b2f8e0a4c6d2b9f1e3a7c5d0b8f6e2a9c4d1b7e3f5a0c8d2e6b4f9a";
-const SEED_CONTEXT: &str = "experiment-seeds/v1.2";
+const SEED_CONTEXT: &str = "experiment-seeds/v1.3";
+const PROTOCOL_LABEL: &str = "SEF-IC/v1.3";
 const WALK_BRANCHES: usize = 32;
 const RESTART_STEPS: usize = 1 << 16;
 
@@ -33,10 +33,10 @@ enum Mechanism {
 }
 
 impl Mechanism {
-    fn name(self) -> &'static str {
+    fn context_name(self) -> &'static str {
         match self {
-            Self::A => "A-j0",
-            Self::B => "B-j1728",
+            Self::A => "A",
+            Self::B => "B",
         }
     }
 
@@ -78,6 +78,9 @@ struct FrozenStream {
     rng: ChaCha20Rng,
     context: String,
     bytes_consumed: u64,
+    draws: u64,
+    candidates: u64,
+    mod_rejections: u64,
 }
 
 impl FrozenStream {
@@ -87,42 +90,52 @@ impl FrozenStream {
             rng: ChaCha20Rng::from_seed(key),
             context,
             bytes_consumed: 0,
+            draws: 0,
+            candidates: 0,
+            mod_rejections: 0,
         }
     }
 
     fn next_u64(&mut self) -> u64 {
         self.bytes_consumed += 8;
+        self.draws += 1;
         self.rng.next_u64()
     }
 
     fn fill_bytes(&mut self, output: &mut [u8]) {
-        self.bytes_consumed += output.len() as u64;
-        self.rng.fill_bytes(output);
+        for chunk in output.chunks_mut(8) {
+            let bytes = self.next_u64().to_le_bytes();
+            chunk.copy_from_slice(&bytes[..chunk.len()]);
+            self.candidates += 1;
+        }
     }
 
     fn below(&mut self, bound: u64) -> Option<u64> {
         if bound == 0 {
             return None;
         }
+        self.candidates += 1;
         let threshold = bound.wrapping_neg() % bound;
         loop {
             let value = self.next_u64();
             if value >= threshold {
                 return Some(value % bound);
             }
+            self.mod_rejections += 1;
         }
-    }
-
-    /// Uniform in `1..bound`, used where zero would produce the point at infinity.
-    fn nonzero_below(&mut self, bound: u64) -> Option<u64> {
-        if bound <= 1 {
-            return None;
-        }
-        self.below(bound - 1).map(|value| value + 1)
     }
 
     fn receipt(&self) -> Value {
-        json!({"context": self.context, "stream_bytes": self.bytes_consumed})
+        json!({
+            "context": self.context,
+            "draws": self.draws,
+            "bytes": self.bytes_consumed,
+            "stream_bytes": self.bytes_consumed,
+            "candidates": self.candidates,
+            "mod_rejections": self.mod_rejections,
+            "invariant": "draws = candidates + mod_rejections",
+            "invariant_ok": self.draws == self.candidates + self.mod_rejections,
+        })
     }
 }
 
@@ -147,6 +160,115 @@ fn holdout_json(holdout: &Holdout) -> Value {
         "target": coordinate_json(holdout.target),
         "commitment": holdout.commitment,
     })
+}
+
+fn encode_string(output: &mut Vec<u8>, value: &str) {
+    output.extend_from_slice(&(value.len() as u32).to_le_bytes());
+    output.extend_from_slice(value.as_bytes());
+}
+
+fn encode_fp(output: &mut Vec<u8>, value: u64) {
+    output.extend_from_slice(&(value as u32).to_le_bytes());
+}
+
+fn encode_point(output: &mut Vec<u8>, point: AffinePoint) {
+    match point {
+        AffinePoint::Infinity => output.push(0),
+        AffinePoint::Affine(coordinates) => {
+            output.push(1);
+            encode_fp(output, coordinates.x);
+            encode_fp(output, coordinates.y);
+        }
+    }
+}
+
+fn instance_digest(instance: &PublicInstance) -> [u8; 32] {
+    let mut bytes = b"sefic-inst/v1.3".to_vec();
+    for value in [instance.curve.field.p, instance.curve.a, instance.curve.b] {
+        encode_fp(&mut bytes, value);
+    }
+    bytes.extend_from_slice(&instance.n.to_le_bytes());
+    bytes.extend_from_slice(&instance.h.to_le_bytes());
+    encode_point(&mut bytes, AffinePoint::Affine(instance.generator));
+    match instance.endomorphism {
+        SpecialEndomorphism::J0 { zeta3, .. } => encode_fp(&mut bytes, zeta3),
+        SpecialEndomorphism::J1728 { i, .. } => encode_fp(&mut bytes, i),
+    }
+    bytes.extend_from_slice(&instance.eigenvalue.lambda.to_le_bytes());
+    *blake3::hash(&bytes).as_bytes()
+}
+
+fn base_digest(instance: &PublicInstance, arm: Arm, base: &FactorBase) -> [u8; 32] {
+    let mut bytes = b"sefic-base/v1.3".to_vec();
+    bytes.extend_from_slice(&instance_digest(instance));
+    encode_string(&mut bytes, arm.name());
+    for &point in &base.points {
+        encode_point(&mut bytes, point);
+    }
+    *blake3::hash(&bytes).as_bytes()
+}
+
+fn normalize_row(row: &[u64], modulus: u64) -> Result<Option<Vec<u64>>, String> {
+    let columns = row.len().saturating_sub(1);
+    let Some((_, &pivot)) = row[..columns]
+        .iter()
+        .enumerate()
+        .find(|(_, &value)| value != 0)
+    else {
+        if row[columns] == 0 {
+            return Ok(None);
+        }
+        return Err("inconsistent zero-coefficient row".into());
+    };
+    let inverse = mod_pow(pivot, modulus - 2, modulus);
+    Ok(Some(
+        row.iter()
+            .map(|&value| mul_mod(value, inverse, modulus))
+            .collect(),
+    ))
+}
+
+fn row_id_v13(
+    instance: &PublicInstance,
+    arm: Arm,
+    base: &FactorBase,
+    normalized: &[u64],
+) -> [u8; 32] {
+    let columns = normalized.len() - 1;
+    let mut bytes = b"sefic-row/v1.3".to_vec();
+    encode_string(&mut bytes, instance.mechanism.context_name());
+    bytes.extend_from_slice(&instance_digest(instance));
+    encode_string(&mut bytes, arm.name());
+    bytes.extend_from_slice(&base_digest(instance, arm, base));
+    bytes.extend_from_slice(&(columns as u32).to_le_bytes());
+    bytes.extend_from_slice(&instance.n.to_le_bytes());
+    let nonzero: Vec<_> = normalized[..columns]
+        .iter()
+        .enumerate()
+        .filter(|(_, &value)| value != 0)
+        .collect();
+    bytes.extend_from_slice(&(nonzero.len() as u32).to_le_bytes());
+    for (index, &value) in nonzero {
+        bytes.extend_from_slice(&(index as u32).to_le_bytes());
+        bytes.extend_from_slice(&value.to_le_bytes());
+    }
+    bytes.extend_from_slice(&normalized[columns].to_le_bytes());
+    *blake3::hash(&bytes).as_bytes()
+}
+
+fn witness_hash_v13(row_id: &[u8; 32], hit: &RelationHit, walk: u64, step: u64) -> [u8; 32] {
+    let mut bytes = b"sefic-witness/v1.3".to_vec();
+    bytes.extend_from_slice(row_id);
+    bytes.extend_from_slice(&walk.to_le_bytes());
+    bytes.extend_from_slice(&step.to_le_bytes());
+    encode_point(&mut bytes, hit.current);
+    bytes.extend_from_slice(&(hit.entry_index as u32).to_le_bytes());
+    bytes.extend_from_slice(&0_u32.to_le_bytes());
+    bytes.push(1); // signed-sum epsilon is resolved into the geometric witness
+    bytes.extend_from_slice(&(hit.probe as u64).to_le_bytes());
+    bytes.extend_from_slice(&(hit.power as u64).to_le_bytes());
+    bytes.push(if hit.sign == 1 { 1 } else { 0 });
+    *blake3::hash(&bytes).as_bytes()
 }
 
 fn public_master() -> [u8; 32] {
@@ -180,6 +302,34 @@ struct SecretPlantedGenerator {
     reveal_stream: FrozenStream,
 }
 
+fn sample_planted(
+    stream: &mut FrozenStream,
+    instance: &mut PublicInstance,
+    base_excluded: &BTreeSet<u64>,
+    accepted: &mut BTreeSet<u64>,
+) -> Result<(u64, CoordinateTarget), String> {
+    loop {
+        let scalar = stream.below(instance.n).ok_or("zero subgroup order")?;
+        let point = instance
+            .curve
+            .scalar_mul(AffinePoint::Affine(instance.generator), scalar);
+        let rejected = scalar == 0
+            || point.coordinates().is_some_and(|target| {
+                target.x == instance.generator.x
+                    || accepted.contains(&target.x)
+                    || base_excluded.contains(&target.x)
+            });
+        if rejected {
+            continue;
+        }
+        let target = point
+            .coordinates()
+            .ok_or("nonzero planted scalar produced infinity")?;
+        accepted.insert(target.x);
+        return Ok((scalar, target));
+    }
+}
+
 impl SecretPlantedGenerator {
     fn new(secret: [u8; 32], context: String) -> Result<Self, String> {
         if secret == public_master() {
@@ -196,20 +346,16 @@ impl SecretPlantedGenerator {
         &mut self,
         instance: &mut PublicInstance,
         index: usize,
+        base_excluded: &BTreeSet<u64>,
+        accepted: &mut BTreeSet<u64>,
     ) -> Result<PlantedCommitment, String> {
-        let scalar = self
-            .plant_stream
-            .nonzero_below(instance.n)
-            .ok_or("subgroup order has no nonzero scalar")?;
-        let target = instance
-            .curve
-            .scalar_mul(AffinePoint::Affine(instance.generator), scalar)
-            .coordinates()
-            .ok_or("planted target is infinity; regenerate with another secret")?;
+        let (scalar, target) =
+            sample_planted(&mut self.plant_stream, instance, base_excluded, accepted)?;
         let mut blinding = [0_u8; 32];
         self.plant_stream.fill_bytes(&mut blinding);
-        let mut committed = Vec::with_capacity(40);
+        let mut committed = Vec::with_capacity(64);
         committed.extend_from_slice(&scalar.to_le_bytes());
+        committed.extend_from_slice(&[0_u8; 24]);
         committed.extend_from_slice(&blinding);
         let commitment = blake3::hash(&committed).to_hex().to_string();
         let _ = index; // Sequential positions in one withheld stream are distinct.
@@ -220,18 +366,27 @@ impl SecretPlantedGenerator {
         &mut self,
         instance: &PublicInstance,
         commitment: &PlantedCommitment,
+        base_excluded: &BTreeSet<u64>,
+        accepted: &mut BTreeSet<u64>,
     ) -> Result<PlantedReveal, String> {
         // This driver reveals by regenerating the secret stream only after the
         // output freeze.  A production runner should persist the sealed secret
         // envelope; no secret value is ever placed in the solver input.
-        let scalar = self
-            .reveal_stream
-            .nonzero_below(instance.n)
-            .ok_or("subgroup order has no nonzero scalar")?;
+        let mut replay_instance = instance.clone();
+        let (scalar, target) = sample_planted(
+            &mut self.reveal_stream,
+            &mut replay_instance,
+            base_excluded,
+            accepted,
+        )?;
+        if target != commitment.target {
+            return Err("planted replay target mismatch".into());
+        }
         let mut blinding = [0_u8; 32];
         self.reveal_stream.fill_bytes(&mut blinding);
-        let mut committed = Vec::with_capacity(40);
+        let mut committed = Vec::with_capacity(64);
         committed.extend_from_slice(&scalar.to_le_bytes());
+        committed.extend_from_slice(&[0_u8; 24]);
         committed.extend_from_slice(&blinding);
         let actual = blake3::hash(&committed).to_hex().to_string();
         if actual != commitment.commitment {
@@ -292,8 +447,19 @@ impl PublicInstance {
     }
 
     fn receipt(&self) -> Value {
+        let mut curve = self.curve.clone();
+        let eigen_image = curve
+            .apply_endomorphism(&self.endomorphism, AffinePoint::Affine(self.generator))
+            .ok()
+            .and_then(AffinePoint::coordinates)
+            .expect("certified eigenvalue image");
+        let special = match self.endomorphism {
+            SpecialEndomorphism::J0 { zeta3, .. } => json!({"zeta": zeta3}),
+            SpecialEndomorphism::J1728 { i, .. } => json!({"i": i}),
+        };
+        let hasse_unique = (self.n as u128) * (self.n as u128) > 16 * self.curve.field.p as u128;
         json!({
-            "mechanism": self.mechanism.name(),
+            "mechanism": self.mechanism.context_name(),
             "p": self.curve.field.p,
             "a": self.curve.a,
             "b": self.curve.b,
@@ -301,7 +467,15 @@ impl PublicInstance {
             "cofactor": self.h,
             "generator": coordinate_json(self.generator),
             "lambda": self.eigenvalue.lambda,
+            "eigen_image": coordinate_json(eigen_image),
+            "special": special,
             "generator_order_certified": true,
+            "toy": true,
+            "hasse_unique": hasse_unique,
+            "count_method": "exhaustive_legendre",
+            "full_count": self.n * self.h,
+            "order_uniqueness": if hasse_unique { "Hasse unique multiple" } else { "uniqueness not used" },
+            "inst_digest": hex::encode(instance_digest(self)),
         })
     }
 }
@@ -378,7 +552,7 @@ fn first_generator(curve: &mut ShortWeierstrass, n: u64, h: u64) -> Option<Coord
 /// the frozen 32-bit instance search.
 #[cfg(test)]
 fn toy_instance(mechanism: Mechanism) -> Result<PublicInstance, String> {
-    let mut stream = public_stream(format!("{}/shared/0/inst/0", mechanism.name()));
+    let mut stream = public_stream(format!("{}/shared/0/inst/0", mechanism.context_name()));
     toy_instance_with_stream(mechanism, &mut stream)
 }
 
@@ -413,10 +587,19 @@ fn toy_instance_with_stream(
                 }
                 _ => continue,
             };
+            if mechanism == Mechanism::B && p == 17 && coefficient != 3 {
+                continue;
+            }
             if mechanism == Mechanism::B {
                 let mut field = curve.field.clone();
                 let minus_a = field.sub(0, a);
                 if field.sqrt(minus_a).is_some() {
+                    continue;
+                }
+            }
+            if mechanism == Mechanism::A {
+                let usable = (1..p).filter(|&x| curve.lift_x(x).is_some()).count();
+                if usable < 6 {
                     continue;
                 }
             }
@@ -460,6 +643,7 @@ impl FactorBase {
         let mut points = Vec::with_capacity(size);
         let mut seen = BTreeSet::new();
         let mut rejected = 0_u64;
+        let mut accepted_seeds = 0_u64;
         let attempts_cap = size.saturating_mul(1000).saturating_add(1000);
         for _ in 0..attempts_cap {
             let x = stream.below(p).ok_or("zero field modulus")?;
@@ -510,13 +694,36 @@ impl FactorBase {
                 rejected += 1;
                 continue;
             }
+            accepted_seeds += 1;
             for canonical in accepted {
                 seen.insert(canonical.coordinates().expect("affine").x);
                 points.push(canonical);
             }
             if points.len() == size {
                 points.sort_by_key(|point| point.coordinates().expect("affine").x);
-                return Ok((Self { points }, json!({"rejected_candidates": rejected})));
+                let accepted = if orbit_closed {
+                    accepted_seeds
+                } else {
+                    points.len() as u64
+                };
+                let closure_added = points.len() as u64 - accepted;
+                if stream.candidates != accepted + rejected {
+                    return Err("base candidate identity violated".into());
+                }
+                let accepted_points = points.len();
+                return Ok((
+                    Self { points },
+                    json!({
+                        "construction": if orbit_closed { "orbit_closure" } else { "stream_rejection" },
+                        "accepted": accepted,
+                        "accepted_points": accepted_points,
+                        "closure_added": closure_added,
+                        "rejected_candidates": rejected,
+                        "rejected_by_reason": {"construction": rejected},
+                        "x_classes": accepted_points,
+                        "G_membership_checks": accepted_points,
+                    }),
+                ));
             }
         }
         Err(format!("could not construct base of size {size}"))
@@ -532,6 +739,7 @@ struct PairEntry {
     output: AffinePoint,
     raw_terms: Vec<(AffinePoint, i64)>,
     row: Vec<u64>,
+    x_key: Option<u64>,
 }
 
 #[derive(Clone, Debug)]
@@ -542,8 +750,8 @@ struct PairTable {
     expected_entries: usize,
     duplicates_removed: usize,
     fixed_entry_count: usize,
-    antipodal_orbit_count: usize,
-    antipodal_one_unknown_rows: usize,
+    one_unknown_pair: usize,
+    one_unknown_doubling: usize,
 }
 
 fn nf_entries(curve: &mut ShortWeierstrass, base: &FactorBase) -> Vec<PairEntry> {
@@ -554,6 +762,7 @@ fn nf_entries(curve: &mut ShortWeierstrass, base: &FactorBase) -> Vec<PairEntry>
             output: doubled,
             raw_terms: vec![(left, 2)],
             row: Vec::new(),
+            x_key: None,
         });
         for &right in &base.points[i + 1..] {
             let sum = curve.add(left, right);
@@ -561,6 +770,7 @@ fn nf_entries(curve: &mut ShortWeierstrass, base: &FactorBase) -> Vec<PairEntry>
                 output: sum,
                 raw_terms: vec![(left, 1), (right, 1)],
                 row: Vec::new(),
+                x_key: None,
             });
             let negative_right = curve.neg(right);
             let difference = curve.add(left, negative_right);
@@ -568,6 +778,7 @@ fn nf_entries(curve: &mut ShortWeierstrass, base: &FactorBase) -> Vec<PairEntry>
                 output: difference,
                 raw_terms: vec![(left, 1), (right, -1)],
                 row: Vec::new(),
+                x_key: None,
             });
         }
     }
@@ -626,6 +837,25 @@ fn canonical_pair_entry(
     }
     entry.raw_terms.sort_by_key(|term| point_key(term.0));
     entry
+}
+
+fn table_x_key(
+    curve: &mut ShortWeierstrass,
+    endomorphism: SpecialEndomorphism,
+    point: AffinePoint,
+    q: usize,
+    folded: bool,
+) -> Option<u64> {
+    let mut x = point.coordinates()?.x;
+    if !folded {
+        return Some(x);
+    }
+    let mut key = x;
+    for _ in 1..q {
+        x = curve.apply_x_endomorphism(&endomorphism, x).ok()?;
+        key = key.min(x);
+    }
+    Some(key)
 }
 
 fn point_key(point: AffinePoint) -> (u8, u64, u64) {
@@ -694,11 +924,12 @@ fn point_log_maps(
                 column
             }
         };
-        let rep_point = orbit
+        let rep_point = base
+            .points
             .iter()
-            .find(|p| p.coordinates().expect("affine").x == rep_x)
+            .find(|point| point.coordinates().expect("affine").x == rep_x)
             .copied()
-            .expect("representative");
+            .expect("listed canonical representative");
         for power in 0..q {
             let image = apply_power(curve, endomorphism, rep_point, power);
             let negative = curve.neg(image);
@@ -716,6 +947,34 @@ fn point_log_maps(
         }
     }
     Ok((map, representatives.len()))
+}
+
+fn unknown_representatives(
+    instance: &mut PublicInstance,
+    base: &FactorBase,
+) -> Result<Vec<CoordinateTarget>, String> {
+    let (map, _) = point_log_maps(
+        &mut instance.curve,
+        instance.mechanism,
+        instance.endomorphism,
+        instance.eigenvalue,
+        instance.n,
+        base,
+        true,
+    )?;
+    let mut representatives = Vec::new();
+    for &point in &base.points {
+        let &(column, multiplier) = map.get(&point).ok_or("base point not folded")?;
+        if multiplier == 1 {
+            representatives.push((column, point.coordinates().expect("affine")));
+        }
+    }
+    representatives.sort_by_key(|representative| representative.0);
+    let points = representatives
+        .into_iter()
+        .map(|representative| representative.1)
+        .collect();
+    Ok(points)
 }
 
 fn pair_table_memory_bytes(table: &PairTable) -> usize {
@@ -826,6 +1085,8 @@ fn build_pair_table(
     let mut duplicates_removed = 0;
     let mut antipodal_orbits = BTreeSet::new();
     let mut antipodal_one_unknown_rows = 0_usize;
+    let mut one_unknown_pair = 0_usize;
+    let mut one_unknown_doubling = 0_usize;
     for (raw_index, entry) in raw.into_iter().enumerate() {
         let mut antipodal_class_pair = false;
         let key = if folded {
@@ -842,7 +1103,7 @@ fn build_pair_table(
         } else {
             (Vec::new(), Vec::new(), raw_index)
         };
-        let entry = if folded {
+        let mut entry = if folded {
             canonical_pair_entry(
                 &mut instance.curve,
                 instance.endomorphism,
@@ -852,6 +1113,13 @@ fn build_pair_table(
         } else {
             entry
         };
+        entry.x_key = table_x_key(
+            &mut instance.curve,
+            instance.endomorphism,
+            entry.output,
+            instance.mechanism.orbit_size(),
+            folded,
+        );
         let mut row = vec![0_u64; unknowns];
         for &(point, coefficient) in &entry.raw_terms {
             let &(column, multiplier) = point_map
@@ -867,14 +1135,24 @@ fn build_pair_table(
         }
         let row_support = row.iter().filter(|&&coefficient| coefficient != 0).count();
         let entry = PairEntry { row, ..entry };
+        let is_doubling = entry.raw_terms.len() == 1;
         if unique.insert(key.clone(), entry).is_some() {
             duplicates_removed += 1;
-        } else if antipodal_class_pair {
-            if row_support != 1 {
-                return Err("antipodal B entry is not a one-unknown row".into());
+        } else {
+            if row_support == 1 {
+                if is_doubling {
+                    one_unknown_doubling += 1;
+                } else {
+                    one_unknown_pair += 1;
+                }
             }
-            antipodal_orbits.insert(key.0);
-            antipodal_one_unknown_rows += 1;
+            if antipodal_class_pair {
+                if row_support != 1 {
+                    return Err("antipodal B entry is not a one-unknown row".into());
+                }
+                antipodal_orbits.insert(key.0);
+                antipodal_one_unknown_rows += 1;
+            }
         }
     }
     let entries: Vec<_> = unique.into_values().collect();
@@ -883,6 +1161,14 @@ fn build_pair_table(
             "pair count mismatch: got {}, expected {expected_entries}",
             entries.len()
         ));
+    }
+    let (expected_pair_rows, expected_doubling_rows) = match (instance.mechanism, folded) {
+        (_, false) => (0, n),
+        (Mechanism::A, true) => (2 * n / 3, n / 3),
+        (Mechanism::B, true) => (n / 2, n / 2),
+    };
+    if (one_unknown_pair, one_unknown_doubling) != (expected_pair_rows, expected_doubling_rows) {
+        return Err("one-unknown entry certificate mismatch".into());
     }
     if folded && instance.mechanism == Mechanism::B {
         if antipodal_orbits.len() != n / 2 || antipodal_one_unknown_rows != n / 2 {
@@ -895,8 +1181,8 @@ fn build_pair_table(
     }
     let mut by_x = BTreeMap::<u64, Vec<usize>>::new();
     for (index, entry) in entries.iter().enumerate() {
-        if let Some(c) = entry.output.coordinates() {
-            by_x.entry(c.x).or_default().push(index);
+        if let Some(key) = entry.x_key {
+            by_x.entry(key).or_default().push(index);
         }
     }
     Ok(PairTable {
@@ -906,9 +1192,39 @@ fn build_pair_table(
         expected_entries,
         duplicates_removed,
         fixed_entry_count,
-        antipodal_orbit_count: antipodal_orbits.len(),
-        antipodal_one_unknown_rows,
+        one_unknown_pair,
+        one_unknown_doubling,
     })
+}
+
+impl PairTable {
+    fn collision_pairs(&self) -> usize {
+        self.by_x
+            .values()
+            .map(|bucket| bucket.len() * bucket.len().saturating_sub(1) / 2)
+            .sum()
+    }
+
+    fn bucket_histogram(&self) -> BTreeMap<usize, usize> {
+        let mut histogram = BTreeMap::new();
+        for bucket in self.by_x.values() {
+            *histogram.entry(bucket.len()).or_insert(0) += 1;
+        }
+        histogram
+    }
+
+    fn rank_table(&self, modulus: u64) -> Result<usize, String> {
+        let rows: Vec<_> = self
+            .entries
+            .iter()
+            .map(|entry| {
+                let mut row = entry.row.clone();
+                row.push(0);
+                row
+            })
+            .collect();
+        Ok(dense_rank_certificate(&rows, self.unknowns, modulus)?.rank)
+    }
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -1075,10 +1391,28 @@ fn matrix_digest(matrix: &[Vec<u64>]) -> String {
 struct RelationHit {
     matrix_row: Vec<u64>,
     geometric: LinearRelation,
-    probes: usize,
+    semaev_zero: bool,
+    entry_index: usize,
+    probe: usize,
+    power: usize,
+    sign: i64,
+    current: AffinePoint,
 }
 
-fn table_hit(
+#[derive(Clone, Debug)]
+struct TableHits {
+    rows: Vec<RelationHit>,
+    hit_comparisons: u64,
+}
+
+fn reached_entries(buckets: &[Vec<usize>]) -> BTreeSet<usize> {
+    buckets
+        .iter()
+        .flat_map(|bucket| bucket.iter().copied())
+        .collect()
+}
+
+fn table_hits(
     instance: &mut PublicInstance,
     table: &PairTable,
     arm: Arm,
@@ -1086,31 +1420,39 @@ fn table_hit(
     target: AffinePoint,
     alpha: u64,
     beta: u64,
-) -> Result<Option<RelationHit>, String> {
+) -> Result<TableHits, String> {
     let q = if arm.folded() {
         instance.mechanism.orbit_size()
     } else {
         1
     };
     let lambda_inverse = mod_pow(instance.eigenvalue.lambda, instance.n - 2, instance.n);
-    for probe in 0..q {
-        let probed = apply_power(&mut instance.curve, instance.endomorphism, current, probe);
-        let Some(c) = probed.coordinates() else {
-            continue;
-        };
-        let Some(candidates) = table.by_x.get(&c.x) else {
-            continue;
-        };
-        for &entry_index in candidates {
-            let entry = &table.entries[entry_index];
+    let probed_points: Vec<_> = (0..q)
+        .map(|probe| apply_power(&mut instance.curve, instance.endomorphism, current, probe))
+        .collect();
+    let buckets: Vec<Vec<usize>> = probed_points
+        .iter()
+        .filter_map(|point| point.coordinates())
+        .filter_map(|coordinates| table.by_x.get(&coordinates.x).cloned())
+        .collect();
+    // All q probes are counted by the caller.  Reached entries are deduplicated
+    // per walk state, including a fixed C entry reached by all three probes.
+    let reached = reached_entries(&buckets);
+    let mut rows = Vec::with_capacity(reached.len());
+    let mut hit_comparisons = 0_u64;
+    for entry_index in reached {
+        let entry = &table.entries[entry_index];
+        let mut matched = false;
+        'entry: for (probe, probed) in probed_points.iter().enumerate() {
             for power in 0..q {
-                let image = apply_power(&mut instance.curve, instance.endomorphism, probed, power);
+                let image = apply_power(&mut instance.curve, instance.endomorphism, *probed, power);
                 for sign in [1_i64, -1_i64] {
                     let signed = if sign == 1 {
                         image
                     } else {
                         instance.curve.neg(image)
                     };
+                    hit_comparisons += 1;
                     if signed != entry.output {
                         continue;
                     }
@@ -1126,9 +1468,6 @@ fn table_hit(
                         .iter()
                         .map(|&value| mul_mod(value, scale, instance.n))
                         .collect();
-                    // B's x-orbit has size two, but iota has full-point order
-                    // four: iota^-1 = -iota.  The folded scalar law already
-                    // uses mu^-1 = -mu; geometric recovery needs the same sign.
                     let inverse_negates =
                         matches!(instance.endomorphism, SpecialEndomorphism::J1728 { .. })
                             && total == 1;
@@ -1157,16 +1496,73 @@ fn table_hit(
                         beta,
                         terms,
                     };
-                    return Ok(Some(RelationHit {
+                    let output_x = entry
+                        .output
+                        .coordinates()
+                        .ok_or("cannot evaluate Semaev at infinity")?
+                        .x;
+                    let first_x = entry.raw_terms[0]
+                        .0
+                        .coordinates()
+                        .ok_or("infinite pair term")?
+                        .x;
+                    let second_x = if entry.raw_terms.len() == 1 {
+                        first_x
+                    } else {
+                        entry.raw_terms[1]
+                            .0
+                            .coordinates()
+                            .ok_or("infinite pair term")?
+                            .x
+                    };
+                    let semaev_zero = instance
+                        .curve
+                        .semaev_s3([first_x, second_x, output_x])
+                        .value
+                        == 0;
+                    rows.push(RelationHit {
                         matrix_row,
                         geometric,
-                        probes: q,
-                    }));
+                        semaev_zero,
+                        entry_index,
+                        probe,
+                        power,
+                        sign,
+                        current,
+                    });
+                    matched = true;
+                    break 'entry;
                 }
             }
         }
+        if !matched {
+            return Err("reached entry failed point-level sign resolution".into());
+        }
     }
-    Ok(None)
+    Ok(TableHits {
+        rows,
+        hit_comparisons,
+    })
+}
+
+#[derive(Clone)]
+struct WalkTransitions {
+    scalars: [u64; WALK_BRANCHES],
+    points: [AffinePoint; WALK_BRANCHES],
+}
+
+fn build_walk_transitions(
+    instance: &mut PublicInstance,
+    stream: &mut FrozenStream,
+) -> Result<WalkTransitions, String> {
+    let generator = AffinePoint::Affine(instance.generator);
+    let mut scalars = [0_u64; WALK_BRANCHES];
+    let mut points = [AffinePoint::Infinity; WALK_BRANCHES];
+    for (scalar, point) in scalars.iter_mut().zip(points.iter_mut()) {
+        *scalar = stream.below(instance.n).ok_or("zero subgroup order")?;
+        *point = instance.curve.scalar_mul(generator, *scalar);
+    }
+    Ok(WalkTransitions { scalars, points })
 }
 
 fn walk_to_table(
@@ -1175,19 +1571,18 @@ fn walk_to_table(
     arm: Arm,
     target: AffinePoint,
     beta: u64,
+    transitions: &WalkTransitions,
     stream: &mut FrozenStream,
     max_steps: usize,
-) -> Result<(Option<RelationHit>, Value), String> {
+) -> Result<(Vec<RelationHit>, Value), String> {
     let g = AffinePoint::Affine(instance.generator);
-    let mut transition_scalars = [0_u64; WALK_BRANCHES];
-    let mut transitions = [AffinePoint::Infinity; WALK_BRANCHES];
-    for (scalar, point) in transition_scalars.iter_mut().zip(transitions.iter_mut()) {
-        *scalar = stream.below(instance.n).ok_or("zero subgroup order")?;
-        *point = instance.curve.scalar_mul(g, *scalar);
-    }
     let mut steps = 0_usize;
     let mut restarts = 0_u64;
     let mut probes = 0_u64;
+    let mut cycle_steps = 0_u64;
+    let mut cycle_detected = 0_u64;
+    let mut cycle_checks = 0_u64;
+    let mut hit_comparisons = 0_u64;
     while steps < max_steps {
         let mut alpha = stream.below(instance.n).ok_or("zero subgroup order")?;
         let alpha_g = instance.curve.scalar_mul(g, alpha);
@@ -1197,37 +1592,107 @@ fn walk_to_table(
             instance.curve.scalar_mul(target, beta)
         };
         let mut current = instance.curve.add(alpha_g, beta_target);
+        let mut saved = current;
+        let mut saved_step = 0_usize;
+        let mut walk_steps = 0_usize;
+        let mut next_save = 1_usize;
         for _ in 0..RESTART_STEPS {
             if steps == max_steps {
                 break;
             }
             steps += 1;
-            if let Some(mut hit) = table_hit(instance, table, arm, current, target, alpha, beta)? {
-                probes += hit.probes as u64;
-                hit.geometric.target = target.coordinates().unwrap_or(instance.generator);
-                return Ok((
-                    Some(hit),
-                    json!({"steps": steps, "restarts": restarts, "probes": probes}),
-                ));
-            }
+            walk_steps += 1;
             probes += if arm.folded() {
                 instance.mechanism.orbit_size() as u64
             } else {
                 1
             };
+            let mut hits = table_hits(instance, table, arm, current, target, alpha, beta)?;
+            hit_comparisons += hits.hit_comparisons;
+            if !hits.rows.is_empty() {
+                for hit in &mut hits.rows {
+                    hit.geometric.target = target.coordinates().unwrap_or(instance.generator);
+                }
+                let rows_emitted = hits.rows.len();
+                return Ok((
+                    hits.rows,
+                    json!({
+                        "walks": 1,
+                        "steps": steps,
+                        "steps_to_hit": steps - 1,
+                        "restarts": restarts,
+                        "probes": probes,
+                        "cycle_steps": cycle_steps,
+                        "cycle_detected": cycle_detected,
+                        "cycle_checks": cycle_checks,
+                        "hit_comparisons": hit_comparisons,
+                        "hits": 1,
+                        "rows_emitted": rows_emitted,
+                        "cap_steps_per_walk": RESTART_STEPS,
+                    }),
+                ));
+            }
             let Some(c) = current.coordinates() else {
                 break;
             };
             let index = c.x as usize % WALK_BRANCHES;
-            current = instance.curve.add(current, transitions[index]);
-            alpha = add_mod(alpha, transition_scalars[index], instance.n);
+            current = instance.curve.add(current, transitions.points[index]);
+            alpha = add_mod(alpha, transitions.scalars[index], instance.n);
+            cycle_checks += 1;
+            if current == saved {
+                let length = walk_steps - saved_step;
+                cycle_steps += length as u64;
+                cycle_detected += 1;
+                break;
+            }
+            if walk_steps == next_save {
+                saved = current;
+                saved_step = walk_steps;
+                next_save = next_save.saturating_mul(2);
+            }
         }
         restarts += 1;
     }
     Ok((
-        None,
-        json!({"steps": steps, "restarts": restarts, "probes": probes}),
+        Vec::new(),
+        json!({
+            "walks": 1,
+            "steps": steps,
+            "restarts": restarts,
+            "probes": probes,
+            "cycle_steps": cycle_steps,
+            "cycle_detected": cycle_detected,
+            "cycle_checks": cycle_checks,
+            "hit_comparisons": hit_comparisons,
+            "hits": 0,
+            "rows_emitted": 0,
+            "cap_steps_per_walk": RESTART_STEPS,
+        }),
     ))
+}
+
+fn aggregate_walk_receipts(receipts: &[Value]) -> Value {
+    let keys = [
+        "walks",
+        "restarts",
+        "steps",
+        "cycle_steps",
+        "cycle_detected",
+        "cycle_checks",
+        "probes",
+        "hit_comparisons",
+        "hits",
+        "rows_emitted",
+    ];
+    let mut totals = serde_json::Map::new();
+    for key in keys {
+        let total = receipts
+            .iter()
+            .map(|receipt| receipt[key].as_u64().unwrap_or(0))
+            .sum::<u64>();
+        totals.insert(key.into(), total.into());
+    }
+    Value::Object(totals)
 }
 
 #[derive(Clone, Debug)]
@@ -1240,10 +1705,30 @@ struct Holdout {
 fn natural_holdouts(
     instance: &mut PublicInstance,
     count: usize,
+    base_excluded: &BTreeSet<u64>,
     stream: &mut FrozenStream,
-) -> Result<(Vec<Holdout>, u64), String> {
+) -> Result<(Vec<Holdout>, Vec<Value>, bool), String> {
+    let mut available = BTreeSet::new();
+    for x in 1..instance.curve.field.p {
+        if let Some(point) = instance.curve.lift_x(x) {
+            if instance.curve.scalar_mul(point, instance.n) == AffinePoint::Infinity {
+                let target = instance.curve.scalar_mul(point, instance.h);
+                if let Some(coordinates) = target.coordinates() {
+                    if !base_excluded.contains(&coordinates.x)
+                        && coordinates.x != instance.generator.x
+                    {
+                        available.insert(coordinates.x);
+                    }
+                }
+            }
+        }
+    }
+    if available.len() < 64 {
+        return Ok((Vec::new(), Vec::new(), false));
+    }
     let mut out = Vec::new();
-    let mut rejections = 0;
+    let mut accepted_x = BTreeSet::new();
+    let mut rejections = Vec::new();
     let mut attempts = 0_usize;
     while out.len() < count {
         attempts += 1;
@@ -1254,21 +1739,35 @@ fn natural_holdouts(
             .below(instance.curve.field.p)
             .ok_or("zero field modulus")?;
         let Some(point) = instance.curve.lift_x(x) else {
-            rejections += 1;
+            rejections.push(json!({"x": x, "reason": "nonsquare"}));
             continue;
         };
         let target = instance.curve.scalar_mul(point, instance.h);
         let Some(target) = target.coordinates() else {
-            rejections += 1;
+            rejections.push(json!({"x": x, "reason": "cofactor_O"}));
             continue;
         };
+        let reason = if target.x == instance.generator.x {
+            Some("is_generator")
+        } else if accepted_x.contains(&target.x) {
+            Some("duplicate")
+        } else if base_excluded.contains(&target.x) {
+            Some("in_base")
+        } else {
+            None
+        };
+        if let Some(reason) = reason {
+            rejections.push(json!({"x": x, "target_x": target.x, "reason": reason}));
+            continue;
+        }
+        accepted_x.insert(target.x);
         out.push(Holdout {
             kind: "natural".into(),
             target,
             commitment: None,
         });
     }
-    Ok((out, rejections))
+    Ok((out, rejections, true))
 }
 
 #[derive(Clone, Debug, Default)]
@@ -1318,7 +1817,8 @@ fn delta_since(instance: &PublicInstance, start: (FieldOpCounts, GroupOpCounts))
     }
 }
 
-fn counter_json(delta: CounterDelta) -> Value {
+fn counter_json(delta: CounterDelta, probes: u64) -> Value {
+    let base = 10 * delta.field.multiplications + 8 * delta.field.squarings + delta.field.linear();
     json!({
         "M": delta.field.multiplications,
         "S": delta.field.squarings,
@@ -1335,8 +1835,11 @@ fn counter_json(delta: CounterDelta) -> Value {
             "scalar_multiplications": delta.group.scalar_multiplications,
             "endomorphism_evaluations": delta.group.endomorphism_evaluations,
         },
-        "combined_W": Value::Null,
-        "W_status": "BLOCKED: corrected square-root coefficient not frozen"
+        "probes": probes,
+        "W40_x10": base + 400 * delta.field.inversions + 20 * probes,
+        "W60_x10": base + 600 * delta.field.inversions + 20 * probes,
+        "W100_x10": base + 1000 * delta.field.inversions + 20 * probes,
+        "sqrt_weight": "none; roots charged in place"
     })
 }
 
@@ -1353,6 +1856,7 @@ fn run_arm(
     instance: &mut PublicInstance,
     base: FactorBase,
     arm: Arm,
+    base_audit: Value,
     holdouts: &[Holdout],
     replicate: usize,
     max_steps: usize,
@@ -1360,100 +1864,175 @@ fn run_arm(
 ) -> Result<ArmResult, String> {
     let setup_start = snapshot(instance);
     let table = build_pair_table(instance, &base, arm)?;
+    let representatives = if arm.folded() {
+        unknown_representatives(instance, &base)?
+    } else {
+        Vec::new()
+    };
+    let representative_json: Vec<_> = representatives
+        .iter()
+        .enumerate()
+        .map(|(orbit, &rep)| json!({"orbit": orbit, "x": rep.x, "y": rep.y}))
+        .collect();
+    let inst_digest = hex::encode(instance_digest(instance));
+    let base_digest = hex::encode(base_digest(instance, arm, &base));
+    log.emit(json!({
+        "record": "base_certificate",
+        "arm": arm.name(),
+        "construction": base_audit,
+        "accepted": base.len(),
+        "x_classes": base.len(),
+        "G_membership_checks": base.len(),
+        "base_digest": base_digest,
+        "base": base.points.iter().map(|&point| point_json(point)).collect::<Vec<_>>(),
+    }));
     log.emit(json!({
         "record": "pair_table_certificate",
         "mechanism": instance.mechanism,
         "arm": arm.name(),
+        "inst_digest": inst_digest,
+        "base_digest": base_digest,
+        "unknown_representatives": representative_json,
         "base_x_classes": base.len(),
         "unknowns": table.unknowns,
         "entries": table.entries.len(),
         "expected_entries": table.expected_entries,
         "duplicates_removed": table.duplicates_removed,
-        "fixed_entry_count_f_B": table.fixed_entry_count,
-        "antipodal_orbits": table.antipodal_orbit_count,
-        "antipodal_one_unknown_rows": table.antipodal_one_unknown_rows,
+        "fixed_entry_count": table.fixed_entry_count,
+        "one_unknown_entries": {"pair": table.one_unknown_pair, "doubling": table.one_unknown_doubling},
+        "orbit_size": if arm.folded() { instance.mechanism.orbit_size() } else { 1 },
+        "distinct_keys": table.by_x.len(),
+        "bucket_histogram": table.bucket_histogram(),
+        "collision_pairs": table.collision_pairs(),
+        "collision_occupancy": instance.n,
+        "collisions_dropped": 0,
+        "rank_table": table.rank_table(instance.n)?,
         "memory_bytes": pair_table_memory_bytes(&table),
         "memory_accounting": "allocated table payload/index; peak RSS not measured",
         "exact_count_ok": table.entries.len() == table.expected_entries,
-        "S0": counter_json(delta_since(instance, setup_start)),
+        "S0": counter_json(delta_since(instance, setup_start), 0),
     }));
 
     let relation_start = snapshot(instance);
     let mut stream = public_stream(format!(
         "{}/{}/0/walk/{replicate}",
-        instance.mechanism.name(),
+        instance.mechanism.context_name(),
         arm.name()
     ));
+    let transition_start = snapshot(instance);
+    let transitions = build_walk_transitions(instance, &mut stream)?;
+    let transition_counters = counter_json(delta_since(instance, transition_start), 0);
     let mut matrix = Vec::<Vec<u64>>::new();
     let mut row_hashes = BTreeSet::new();
-    let mut transported_hashes = BTreeSet::new();
     let mut duplicates = 0_u64;
     let mut relation_receipts = Vec::new();
     let mut verification_receipts = Vec::new();
+    let mut row_ids = BTreeSet::new();
+    let mut witness_hashes = BTreeSet::new();
+    let mut normalized_coefficients = BTreeMap::<Vec<u64>, u64>::new();
+    let mut trivial_rows = 0_u64;
+    let inconsistent_rows = 0_u64;
+    let mut rows_emitted = 0_u64;
+    let mut distinct_keys_hit = BTreeSet::new();
+    let mut transport_new_rows = 0_u64;
     let relation_cap = table.unknowns.saturating_mul(4).saturating_add(16);
-    for _ in 0..relation_cap {
-        let (hit, receipt) = walk_to_table(
+    for walk_index in 0..relation_cap {
+        let (hits, receipt) = walk_to_table(
             instance,
             &table,
             arm,
             AffinePoint::Affine(instance.generator),
             0,
+            &transitions,
             &mut stream,
             max_steps,
         )?;
+        rows_emitted += hits.len() as u64;
+        for hit in &hits {
+            if let Some(key) = table.entries[hit.entry_index].x_key {
+                distinct_keys_hit.insert(key);
+            }
+        }
         relation_receipts.push(receipt);
-        let Some(hit) = hit else {
-            continue;
-        };
-        let verification_start = snapshot(instance);
-        let verified = instance.curve.verify_linear_relation(&hit.geometric);
-        verification_receipts.push(counter_json(delta_since(instance, verification_start)));
-        instance.curve.field.counts = verification_start.0;
-        instance.curve.group_counts = verification_start.1;
-        if !verified {
-            return Err("independent point verification rejected a relation".into());
-        }
-        let mut row = hit.matrix_row;
-        row.push(hit.geometric.alpha);
-        let transport = match (arm, instance.mechanism) {
-            (Arm::T, Mechanism::A) => Some(sub_mod(1, instance.eigenvalue.lambda, instance.n)),
-            (Arm::T, Mechanism::B) => Some(add_mod(1, instance.eigenvalue.lambda, instance.n)),
-            _ => None,
-        };
-        let mut new_rows = vec![row.clone()];
-        if let Some(multiplier) = transport {
-            new_rows.push(
-                row.iter()
+        for hit in hits {
+            let verification_start = snapshot(instance);
+            let verified = instance.curve.verify_linear_relation(&hit.geometric);
+            verification_receipts.push(json!({
+                "sum_check": verified,
+                "semaev_zero": hit.semaev_zero,
+                "counters": counter_json(delta_since(instance, verification_start), 0),
+            }));
+            instance.curve.field.counts = verification_start.0;
+            instance.curve.group_counts = verification_start.1;
+            if !verified || !hit.semaev_zero {
+                return Err("independent point/Semaev verification rejected a relation".into());
+            }
+            let mut row = hit.matrix_row.clone();
+            row.push(hit.geometric.alpha);
+            let transport = match (arm, instance.mechanism) {
+                (Arm::T, Mechanism::A) => Some(sub_mod(1, instance.eigenvalue.lambda, instance.n)),
+                (Arm::T, Mechanism::B) => Some(add_mod(1, instance.eigenvalue.lambda, instance.n)),
+                _ => None,
+            };
+            let mut candidate_rows = vec![(row, false)];
+            if let Some(multiplier) = transport {
+                let transported = candidate_rows[0]
+                    .0
+                    .iter()
                     .map(|&value| mul_mod(value, multiplier, instance.n))
-                    .collect(),
-            );
-        }
-        for (row_index, transported_row) in new_rows.into_iter().enumerate() {
-            let hash = matrix_digest(&[transported_row.clone()]);
-            if !row_hashes.insert(hash.clone()) {
-                duplicates += 1;
-                continue;
+                    .collect();
+                candidate_rows.push((transported, true));
             }
-            if row_index == 1 {
-                transported_hashes.insert(hash);
+            for (candidate, is_transport) in candidate_rows {
+                let normalized = match normalize_row(&candidate, instance.n) {
+                    Ok(Some(row)) => row,
+                    Ok(None) => {
+                        trivial_rows += 1;
+                        continue;
+                    }
+                    Err(_) => {
+                        return Err("inconsistent emitted row".into());
+                    }
+                };
+                let columns = normalized.len() - 1;
+                if let Some(&previous_rhs) = normalized_coefficients.get(&normalized[..columns]) {
+                    if previous_rhs != normalized[columns] {
+                        return Err("equal normalized coefficients with inconsistent RHS".into());
+                    }
+                } else {
+                    normalized_coefficients
+                        .insert(normalized[..columns].to_vec(), normalized[columns]);
+                }
+                let row_id = row_id_v13(instance, arm, &base, &normalized);
+                witness_hashes.insert(hex::encode(witness_hash_v13(
+                    &row_id,
+                    &hit,
+                    walk_index as u64,
+                    relation_receipts
+                        .last()
+                        .and_then(|receipt| receipt["steps"].as_u64())
+                        .unwrap_or(0),
+                )));
+                if !row_ids.insert(row_id) {
+                    duplicates += 1;
+                    continue;
+                }
+                if is_transport {
+                    transport_new_rows += 1;
+                }
+                row_hashes.insert(hex::encode(row_id));
+                matrix.push(normalized);
             }
-            matrix.push(transported_row);
         }
         if matrix.len() >= table.unknowns {
             let certificate = dense_rank_certificate(&matrix, table.unknowns, instance.n)?;
             if certificate.rank == table.unknowns {
                 let logs = certificate.solution.clone().expect("full-rank solution");
                 let transport_rank_increment = if arm == Arm::T {
-                    let untransported: Vec<_> = matrix
-                        .iter()
-                        .filter(|row| {
-                            !transported_hashes.contains(&matrix_digest(&[(*row).clone()]))
-                        })
-                        .cloned()
-                        .collect();
-                    let before =
-                        dense_rank_certificate(&untransported, table.unknowns, instance.n)?.rank;
-                    Some(certificate.rank - before)
+                    if transport_new_rows != 0 {
+                        return Err("transport produced a non-unit new row".into());
+                    }
+                    Some(0)
                 } else {
                     None
                 };
@@ -1462,6 +2041,12 @@ fn run_arm(
                     return Err("independent base-log verification failed".into());
                 }
                 let common_logs = quotient_logs(instance, &base, arm, &logs)?;
+                let walk_totals = aggregate_walk_receipts(&relation_receipts);
+                let probes = walk_totals["probes"].as_u64().unwrap_or(0);
+                let rank_table = table.rank_table(instance.n)?;
+                if rank_table != table.unknowns || certificate.rank != rank_table {
+                    return Err("rank/rank_reachable/rank_table invariant failed".into());
+                }
                 log.emit(json!({
                     "record": "rank_certificate",
                     "mechanism": instance.mechanism,
@@ -1477,16 +2062,53 @@ fn run_arm(
                     },
                     "base_log_verification": log_verification,
                     "transport_rank_increment": transport_rank_increment,
+                    "transport_new_rows": transport_new_rows,
                     "duplicate_rows": duplicates,
+                    "inconsistent_rows": inconsistent_rows,
+                    "trivial_rows": trivial_rows,
+                    "distinct_rows": matrix.len(),
+                    "rows_emitted": rows_emitted,
                     "relation_hashes": row_hashes,
-                    "S1": counter_json(delta_since(instance, relation_start)),
-                    "walks": relation_receipts,
+                    "row_ids": row_ids.iter().map(|id| hex::encode(id)).collect::<Vec<_>>(),
+                    "witness_hashes": witness_hashes,
+                    "rank": certificate.rank,
+                    "rank_reachable": certificate.rank,
+                    "rank_table": rank_table,
+                    "rank_collision_rows": rank_table - certificate.rank,
+                    "distinct_keys": table.by_x.len(),
+                    "distinct_keys_hit": distinct_keys_hit.len(),
+                    "bucket_histogram": table.bucket_histogram(),
+                    "collision_pairs": table.collision_pairs(),
+                    "collisions_dropped": 0,
+                    "cap": relation_cap,
+                    "stop_reason": "rank_complete",
+                    "S1": counter_json(delta_since(instance, relation_start), probes),
+                    "S1.setup": transition_counters,
+                    "walks": walk_totals["walks"],
+                    "restarts": walk_totals["restarts"],
+                    "steps": walk_totals["steps"],
+                    "cycle_steps": walk_totals["cycle_steps"],
+                    "probes": probes,
+                    "hits": walk_totals["hits"],
+                    "walk_records": relation_receipts,
                     "relation_verification": verification_receipts,
                     "stream": stream.receipt(),
                 }));
-                let holdout_scalars = descend_holdouts(
-                    instance, &table, arm, &logs, holdouts, replicate, max_steps, log,
-                )?;
+                let holdout_scalars = if holdouts.is_empty() {
+                    BTreeMap::new()
+                } else {
+                    descend_holdouts(
+                        instance,
+                        &table,
+                        arm,
+                        &logs,
+                        holdouts,
+                        &transitions,
+                        replicate,
+                        max_steps,
+                        log,
+                    )?
+                };
                 return Ok(ArmResult {
                     arm,
                     base,
@@ -1497,16 +2119,44 @@ fn run_arm(
             }
         }
     }
+    let reachable = dense_rank_certificate(&matrix, table.unknowns, instance.n)?.rank;
+    let saturated_without_rank =
+        distinct_keys_hit.len() == table.by_x.len() && reachable != table.unknowns;
+    let walk_totals = aggregate_walk_receipts(&relation_receipts);
+    let probes = walk_totals["probes"].as_u64().unwrap_or(0);
+    let stop_reason = if saturated_without_rank {
+        "solver_failure"
+    } else {
+        "cap_reached"
+    };
     log.emit(json!({
         "record": "blocked",
         "arm": arm.name(),
-        "reason": "rank-deficient at deterministic relation cap",
-        "rows": matrix.len(),
+        "reason": stop_reason,
+        "stop_reason": stop_reason,
+        "rows_emitted": rows_emitted,
+        "distinct_rows": matrix.len(),
+        "duplicate_rows": duplicates,
+        "inconsistent_rows": inconsistent_rows,
+        "trivial_rows": trivial_rows,
         "unknowns": table.unknowns,
-        "S1": counter_json(delta_since(instance, relation_start)),
+        "rank": reachable,
+        "rank_reachable": reachable,
+        "rank_table": table.rank_table(instance.n)?,
+        "distinct_keys": table.by_x.len(),
+        "distinct_keys_hit": distinct_keys_hit.len(),
+        "cap": relation_cap,
+        "walks": walk_totals["walks"],
+        "restarts": walk_totals["restarts"],
+        "steps": walk_totals["steps"],
+        "cycle_steps": walk_totals["cycle_steps"],
+        "probes": probes,
+        "hits": walk_totals["hits"],
+        "S1": counter_json(delta_since(instance, relation_start), probes),
+        "S1.setup": transition_counters,
         "stream": stream.receipt(),
     }));
-    Err(format!("{} did not reach full native rank", arm.name()))
+    Err(format!("{} stopped with {stop_reason}", arm.name()))
 }
 
 fn verify_base_logs(
@@ -1535,7 +2185,7 @@ fn verify_base_logs(
         let right = point;
         verified &= left == right;
     }
-    let verification = counter_json(delta_since(instance, start));
+    let verification = counter_json(delta_since(instance, start), 0);
     instance.curve.field.counts = start.0;
     instance.curve.group_counts = start.1;
     Ok(json!({"all_logs_verified": verified, "verification": verification}))
@@ -1583,59 +2233,93 @@ fn descend_holdouts(
     arm: Arm,
     logs: &[u64],
     holdouts: &[Holdout],
+    transitions: &WalkTransitions,
     replicate: usize,
     max_steps: usize,
     log: &mut ReplayLog,
 ) -> Result<BTreeMap<CoordinateTarget, u64>, String> {
     let start = snapshot(instance);
     let mut stream = public_stream(format!(
-        "{}/{}/0/holdout/{replicate}",
-        instance.mechanism.name(),
+        "{}/{}/0/descent/{replicate}",
+        instance.mechanism.context_name(),
         arm.name()
     ));
     let mut solved = BTreeMap::new();
     let mut checks = Vec::new();
     let mut verification_receipts = Vec::new();
+    let mut walk_receipts = Vec::new();
     for holdout in holdouts {
         let target = AffinePoint::Affine(holdout.target);
-        let (hit, receipt) =
-            walk_to_table(instance, table, arm, target, 1, &mut stream, max_steps)?;
-        let Some(hit) = hit else {
-            checks.push(json!({"target": coordinate_json(holdout.target), "verified": false, "walk": receipt}));
+        let (hits, receipt) = walk_to_table(
+            instance,
+            table,
+            arm,
+            target,
+            1,
+            transitions,
+            &mut stream,
+            max_steps,
+        )?;
+        let target_in_table = receipt["steps_to_hit"].as_u64() == Some(0);
+        walk_receipts.push(receipt.clone());
+        if hits.is_empty() {
+            checks.push(json!({
+                "target": coordinate_json(holdout.target),
+                "verified": false,
+                "target_in_base": false,
+                "target_is_generator": false,
+                "target_in_table": false,
+                "walk": receipt,
+            }));
             continue;
-        };
-        let verification_start = snapshot(instance);
-        let relation_verified = instance.curve.verify_linear_relation(&hit.geometric);
-        verification_receipts.push(counter_json(delta_since(instance, verification_start)));
-        instance.curve.field.counts = verification_start.0;
-        instance.curve.group_counts = verification_start.1;
-        if !relation_verified {
-            return Err("descent relation failed independent point verification".into());
         }
-        let rhs = hit.matrix_row.iter().zip(logs).fold(0, |sum, (&a, &b)| {
-            add_mod(sum, mul_mod(a, b, instance.n), instance.n)
-        });
-        let scalar = sub_mod(rhs, hit.geometric.alpha, instance.n);
-        let verified = instance.curve.scalar_mul(target, 1)
-            == instance
-                .curve
-                .scalar_mul(AffinePoint::Affine(instance.generator), scalar);
-        if verified {
-            solved.insert(holdout.target, scalar);
+        for hit in hits {
+            let verification_start = snapshot(instance);
+            let relation_verified = instance.curve.verify_linear_relation(&hit.geometric);
+            verification_receipts.push(json!({
+                "sum_check": relation_verified,
+                "semaev_zero": hit.semaev_zero,
+                "counters": counter_json(delta_since(instance, verification_start), 0),
+            }));
+            instance.curve.field.counts = verification_start.0;
+            instance.curve.group_counts = verification_start.1;
+            if !relation_verified || !hit.semaev_zero {
+                return Err("descent relation failed independent point/Semaev verification".into());
+            }
+            let rhs = hit.matrix_row.iter().zip(logs).fold(0, |sum, (&a, &b)| {
+                add_mod(sum, mul_mod(a, b, instance.n), instance.n)
+            });
+            let scalar = sub_mod(rhs, hit.geometric.alpha, instance.n);
+            let verified = instance.curve.scalar_mul(target, 1)
+                == instance
+                    .curve
+                    .scalar_mul(AffinePoint::Affine(instance.generator), scalar);
+            if verified {
+                solved.insert(holdout.target, scalar);
+            }
+            checks.push(json!({
+                "target": coordinate_json(holdout.target),
+                "verified": verified,
+                "target_in_base": false,
+                "target_is_generator": false,
+                "target_in_table": target_in_table,
+                "steps_to_hit": receipt["steps_to_hit"],
+                "descent_scalar_c": hit.geometric.alpha,
+                "scalar_check": verified,
+                "walk": receipt,
+                "target_scalar_not_used_by_solver": true,
+            }));
         }
-        checks.push(json!({
-            "target": coordinate_json(holdout.target),
-            "verified": verified,
-            "walk": receipt,
-            "target_scalar_not_used_by_solver": true,
-        }));
     }
+    let walk_totals = aggregate_walk_receipts(&walk_receipts);
+    let probes = walk_totals["probes"].as_u64().unwrap_or(0);
     log.emit(json!({
         "record": "descent_certificate",
         "arm": arm.name(),
         "checks": checks,
         "relation_verification": verification_receipts,
-        "S3": counter_json(delta_since(instance, start)),
+        "probes": probes,
+        "S3": counter_json(delta_since(instance, start), probes),
         "stream": stream.receipt(),
     }));
     Ok(solved)
@@ -1650,19 +2334,18 @@ impl ReplayLog {
         Self { lines: Vec::new() }
     }
 
-    fn emit(&mut self, value: Value) {
-        let line = serde_json::to_string(&value).expect("JSON serialization");
+    fn emit(&mut self, mut value: Value) {
+        value
+            .as_object_mut()
+            .expect("record object")
+            .insert("protocol".into(), PROTOCOL_LABEL.into());
+        let line = serde_json::to_string(&value).expect("canonical JSON serialization");
         println!("{line}");
         self.lines.push(line);
     }
 
     fn root(&self) -> String {
-        let mut bytes = Vec::new();
-        for line in &self.lines {
-            bytes.extend_from_slice(line.as_bytes());
-            bytes.push(b'\n');
-        }
-        blake3::hash(&bytes).to_hex().to_string()
+        replay_chain_root(&self.lines)
     }
 
     fn finish(mut self) {
@@ -1670,11 +2353,23 @@ impl ReplayLog {
         let event_count = self.lines.len();
         self.emit(json!({
             "record": "replay_certificate",
-            "format": "sefic-jsonl-v1",
+            "format": "sefic-jsonl-v1.3",
             "blake3_root": root,
             "event_count": event_count,
         }));
     }
+}
+
+fn replay_chain_root(lines: &[String]) -> String {
+    let mut state = blake3::hash(b"sefic-jsonl-v1.3");
+    for line in lines {
+        let mut input = Vec::with_capacity(32 + 8 + line.len());
+        input.extend_from_slice(state.as_bytes());
+        input.extend_from_slice(&(line.len() as u64).to_le_bytes());
+        input.extend_from_slice(line.as_bytes());
+        state = blake3::hash(&input);
+    }
+    state.to_hex().to_string()
 }
 
 fn verify_replay_jsonl(text: &str) -> Result<Value, String> {
@@ -1689,13 +2384,37 @@ fn verify_replay_jsonl(text: &str) -> Result<Value, String> {
     if certificate["event_count"].as_u64() != Some((lines.len() - 1) as u64) {
         return Err("replay event count mismatch".into());
     }
-    let mut bytes = Vec::new();
+    let mut completed_lines = Vec::new();
     let mut pair_count = 0_usize;
     let mut rank_count = 0_usize;
     for line in &lines[..lines.len() - 1] {
-        bytes.extend_from_slice(line.as_bytes());
-        bytes.push(b'\n');
+        completed_lines.push((*line).to_string());
         let value: Value = serde_json::from_str(line).map_err(|e| e.to_string())?;
+        if value["protocol"] != PROTOCOL_LABEL {
+            return Err("missing or incorrect v1.3 protocol label".into());
+        }
+        if serde_json::to_string(&value).map_err(|e| e.to_string())? != *line {
+            return Err("non-canonical JSON record".into());
+        }
+        if value["stream"].is_object() {
+            let stream = &value["stream"];
+            let draws = stream["draws"].as_u64().ok_or("missing stream draws")?;
+            let bytes = stream["bytes"].as_u64().ok_or("missing stream bytes")?;
+            let candidates = stream["candidates"].as_u64().ok_or("missing candidates")?;
+            let mod_rejections = stream["mod_rejections"]
+                .as_u64()
+                .ok_or("missing modular rejections")?;
+            if bytes != 8 * draws || draws != candidates + mod_rejections {
+                return Err("stream accounting identity failed".into());
+            }
+            if value["record"] == "descent_certificate"
+                && stream["context"]
+                    .as_str()
+                    .is_some_and(|context| context.contains("/holdout/"))
+            {
+                return Err("descent used holdout stream".into());
+            }
+        }
         match value["record"].as_str() {
             Some("pair_table_certificate") => {
                 let mechanism: Mechanism = serde_json::from_value(value["mechanism"].clone())
@@ -1717,16 +2436,20 @@ fn verify_replay_jsonl(text: &str) -> Result<Value, String> {
                 {
                     return Err("pair-count replay mismatch".into());
                 }
-                if mechanism == Mechanism::B {
-                    if value["fixed_entry_count_f_B"].as_u64() != Some(0) {
-                        return Err("B replay has a fixed diagonal entry".into());
-                    }
-                    if folded
-                        && (value["antipodal_orbits"].as_u64() != Some((n / 2) as u64)
-                            || value["antipodal_one_unknown_rows"].as_u64() != Some((n / 2) as u64))
-                    {
-                        return Err("B replay lost antipodal one-unknown rows".into());
-                    }
+                let (pair_rows, doubling_rows) = match (mechanism, folded) {
+                    (_, false) => (0, n),
+                    (Mechanism::A, true) => (2 * n / 3, n / 3),
+                    (Mechanism::B, true) => (n / 2, n / 2),
+                };
+                if value["fixed_entry_count"].as_u64() != Some(0)
+                    || value["one_unknown_entries"]["pair"].as_u64() != Some(pair_rows as u64)
+                    || value["one_unknown_entries"]["doubling"].as_u64()
+                        != Some(doubling_rows as u64)
+                    || value["distinct_keys"].as_u64() > Some(expected as u64)
+                    || value["collisions_dropped"].as_u64() != Some(0)
+                    || value["rank_table"].as_u64() != Some(expected_unknowns as u64)
+                {
+                    return Err("mechanism-neutral table replay mismatch".into());
                 }
                 pair_count += 1;
             }
@@ -1739,7 +2462,7 @@ fn verify_replay_jsonl(text: &str) -> Result<Value, String> {
             _ => {}
         }
     }
-    let actual = blake3::hash(&bytes).to_hex().to_string();
+    let actual = replay_chain_root(&completed_lines);
     if Some(actual.as_str()) != certificate["blake3_root"].as_str() {
         return Err("BLAKE3 replay root mismatch".into());
     }
@@ -1754,7 +2477,8 @@ fn verify_replay_jsonl(text: &str) -> Result<Value, String> {
 fn blocked_gaps(log: &mut ReplayLog, mechanism: Option<Mechanism>) {
     let common = [
         "complete E*: four natural plus two planted targets must all verify; missing planted secrets are never substituted with public-master scalars",
-        "combined W: corrected square-root weight and full static op-count schedule are not frozen",
+        "canonical representative SLP: BLOCKED; point-level canonicalisation has not been replaced by the frozen branch-free A/B SLPs",
+        "full static op-count schedule and S2.incremental accounting: BLOCKED",
         "peak memory and wall time: BLOCKED; only deterministic table payload bytes are certified by this non-benchmark driver",
         "R0: draft's 2N full-point unknowns and 2N^2 raw entries need an exact enumeration convention",
         "rho/GLV: BLOCKED; no implementation in this driver",
@@ -1780,13 +2504,15 @@ fn run_toy_panel(mechanism: Mechanism, size: usize, max_steps: usize) -> Result<
     let mut log = ReplayLog::new();
     log.emit(json!({
         "record": "manifest",
-        "protocol": "SEF-IC/v1 corrected-driver; binding prompts/PROTOCOL.md requirements",
+        "protocol": PROTOCOL_LABEL,
+        "status": "pre-v1.3 smoke test, superseded; toy build/replay checks only",
         "seed_manifest": SEED_CONTEXT,
         "public_master": PUBLIC_MASTER_HEX,
         "cipher": "BLAKE3 derive_key + ChaCha20 nonce=0 counter=0 via rand_chacha",
         "toy_not_frozen_32_bit_instance": true,
     }));
-    let mut instance_stream = public_stream(format!("{}/shared/0/inst/0", mechanism.name()));
+    let mut instance_stream =
+        public_stream(format!("{}/shared/0/inst/0", mechanism.context_name()));
     let mut instance = toy_instance_with_stream(mechanism, &mut instance_stream)?;
     log.emit(json!({
         "record":"public_instance",
@@ -1795,11 +2521,22 @@ fn run_toy_panel(mechanism: Mechanism, size: usize, max_steps: usize) -> Result<
         "order_certification": "exhaustive toy point count plus prime-order generator check",
     }));
 
-    let mut base_stream = public_stream(format!("{}/shared/0/base/0", mechanism.name()));
+    let class_token = match mechanism {
+        Mechanism::A => "CA",
+        Mechanism::B => "CB",
+    };
+    let mut base_stream = public_stream(format!(
+        "{}/{class_token}/0/base/0",
+        mechanism.context_name()
+    ));
     let base_start = snapshot(&instance);
     let (base, base_receipt) =
         FactorBase::deterministic_closed(&mut instance, size, &mut base_stream)?;
-    let base_counters = counter_json(delta_since(&instance, base_start));
+    let base_counters = counter_json(delta_since(&instance, base_start), 0);
+    let shared_base_audit = json!({
+        "construction": base_receipt,
+        "stream": base_stream.receipt(),
+    });
     log.emit(json!({
         "record": "base_certificate",
         "base": base.points.iter().map(|&point| point_json(point)).collect::<Vec<_>>(),
@@ -1807,20 +2544,61 @@ fn run_toy_panel(mechanism: Mechanism, size: usize, max_steps: usize) -> Result<
         "shared_setup": base_counters,
         "stream": base_stream.receipt(),
     }));
-    let mut holdout_stream = public_stream(format!("{}/shared/0/holdout/0", mechanism.name()));
-    let (mut holdouts, rejections) = natural_holdouts(&mut instance, 4, &mut holdout_stream)?;
+    let random_size = size / mechanism.orbit_size();
+    let mut random_stream = public_stream(format!("{}/Rnd/0/base/0", mechanism.context_name()));
+    let (random_base, random_receipt) =
+        FactorBase::deterministic(&mut instance, random_size, &mut random_stream)?;
+    let random_base_audit = json!({
+        "construction": random_receipt,
+        "stream": random_stream.receipt(),
+    });
+    log.emit(json!({
+        "record": "base_certificate",
+        "arm": "Rnd",
+        "base": random_base.points.iter().map(|&point| point_json(point)).collect::<Vec<_>>(),
+        "construction": random_receipt,
+        "stream": random_stream.receipt(),
+        "base_digest": hex::encode(base_digest(&instance, Arm::Rnd, &random_base)),
+    }));
+    let base_excluded: BTreeSet<u64> = base
+        .points
+        .iter()
+        .chain(random_base.points.iter())
+        .map(|point| point.coordinates().expect("affine").x)
+        .chain(std::iter::once(instance.generator.x))
+        .collect();
+    let mut holdout_stream =
+        public_stream(format!("{}/shared/0/holdout/0", mechanism.context_name()));
+    let (mut holdouts, rejections, holdouts_feasible) =
+        natural_holdouts(&mut instance, 4, &base_excluded, &mut holdout_stream)?;
+    if !holdouts_feasible {
+        log.emit(json!({
+            "record": "blocked",
+            "reason": "holdout_infeasible: fewer than 64 out-of-base G x-classes",
+            "S3": "not run",
+            "E*": "0/6",
+        }));
+    }
 
-    let mut planted = match std::env::var("SEFIC_PLANTED_SECRET") {
-        Ok(secret) => Some(SecretPlantedGenerator::new(
-            decode_32(&secret)?,
-            format!("{}/shared/0/planted/0", mechanism.name()),
-        )?),
-        Err(_) => None,
+    let mut planted = if holdouts_feasible {
+        match std::env::var("SEFIC_PLANTED_SECRET") {
+            Ok(secret) => Some(SecretPlantedGenerator::new(
+                decode_32(&secret)?,
+                format!("{}/shared/0/planted/0", mechanism.context_name()),
+            )?),
+            Err(_) => None,
+        }
+    } else {
+        None
     };
     let mut commitments = Vec::new();
+    let mut accepted_targets: BTreeSet<u64> =
+        holdouts.iter().map(|holdout| holdout.target.x).collect();
+    let mut reveal_accepted = accepted_targets.clone();
     if let Some(generator) = &mut planted {
         for index in 0..2 {
-            let commitment = generator.plant(&mut instance, index)?;
+            let commitment =
+                generator.plant(&mut instance, index, &base_excluded, &mut accepted_targets)?;
             holdouts.push(Holdout {
                 kind: "planted".into(),
                 target: commitment.target,
@@ -1833,17 +2611,24 @@ fn run_toy_panel(mechanism: Mechanism, size: usize, max_steps: usize) -> Result<
         "record": "holdout_manifest",
         "holdouts": holdouts.iter().map(holdout_json).collect::<Vec<_>>(),
         "natural_rejections": rejections,
+        "distinct_natural": holdouts.iter().filter(|holdout| holdout.kind == "natural").count(),
+        "duplicate_natural_rejected": rejections.iter().filter(|rejection| rejection["reason"] == "duplicate").count(),
+        "planted_count": commitments.len(),
+        "holdouts_feasible": holdouts_feasible,
         "stream": holdout_stream.receipt(),
-        "planted_secret_withheld": planted.is_some(),
+        "planting": {
+            "count": commitments.len(),
+            "key_id": if planted.is_some() { "SEFIC_PLANTED_SECRET" } else { "none" },
+            "sealed": planted.is_some(),
+            "revealed": false,
+        },
         "planted_stream": planted.as_ref().map(|generator| generator.plant_stream.receipt()),
     }));
 
     let mut results = Vec::new();
-    let random_size = size / mechanism.orbit_size();
     for arm in [Arm::Nf, Arm::Oc, Arm::Oi, Arm::T, Arm::Rnd] {
         let arm_base = if arm == Arm::Rnd {
-            let mut stream = public_stream(format!("{}/Rnd/0/base/0", mechanism.name()));
-            FactorBase::deterministic(&mut instance, random_size, &mut stream)?.0
+            random_base.clone()
         } else {
             base.clone()
         };
@@ -1851,6 +2636,11 @@ fn run_toy_panel(mechanism: Mechanism, size: usize, max_steps: usize) -> Result<
             &mut instance,
             arm_base,
             arm,
+            if arm == Arm::Rnd {
+                random_base_audit.clone()
+            } else {
+                shared_base_audit.clone()
+            },
             &holdouts,
             0,
             max_steps,
@@ -1884,7 +2674,7 @@ fn run_toy_panel(mechanism: Mechanism, size: usize, max_steps: usize) -> Result<
     // excluded from common-rank equality after the protocol review.
     let compatible: Vec<_> = results
         .iter()
-        .filter(|result| result.arm != Arm::Rnd)
+        .filter(|result| matches!(result.arm, Arm::Oc | Arm::Oi | Arm::T))
         .collect();
     if let Some(first) = compatible.first() {
         for other in &compatible[1..] {
@@ -1903,6 +2693,33 @@ fn run_toy_panel(mechanism: Mechanism, size: usize, max_steps: usize) -> Result<
                 log.finish();
                 return Err("quarantined same-base compatibility failure".into());
             }
+        }
+        if let Some(folded) = compatible.iter().find(|result| result.arm.folded()) {
+            let representatives = unknown_representatives(&mut instance, &folded.base)?;
+            let per_unknown: Vec<_> = representatives
+                .iter()
+                .map(|rep| {
+                    let values: Vec<_> = compatible
+                        .iter()
+                        .map(|result| {
+                            json!({
+                                "arm": result.arm.name(),
+                                "value": result.common_logs.get(&rep.x),
+                            })
+                        })
+                        .collect();
+                    json!({"rep": coordinate_json(*rep), "values_by_arm": values})
+                })
+                .collect();
+            log.emit(json!({
+                "record": "fold_agreement",
+                "class": class_token,
+                "members": compatible.iter().map(|result| result.arm.name()).collect::<Vec<_>>(),
+                "U_fold": representatives.len(),
+                "common_rank": folded.certificate.rank,
+                "per_unknown": per_unknown,
+                "status": "agree",
+            }));
         }
     }
     if let (Some(oi), Some(t)) = (
@@ -1923,7 +2740,8 @@ fn run_toy_panel(mechanism: Mechanism, size: usize, max_steps: usize) -> Result<
     log.emit(json!({"record":"solver_outputs_frozen", "blake3_root": output_root}));
     if let Some(generator) = &mut planted {
         for commitment in &commitments {
-            let reveal = generator.reveal(&instance, commitment)?;
+            let reveal =
+                generator.reveal(&instance, commitment, &base_excluded, &mut reveal_accepted)?;
             let solver_scalar = results
                 .iter()
                 .find_map(|result| result.holdout_scalars.get(&commitment.target).copied());
@@ -2028,7 +2846,14 @@ mod tests {
     use super::*;
 
     fn test_base(instance: &mut PublicInstance, size: usize) -> FactorBase {
-        let mut stream = public_stream(format!("{}/test/0/base/0", instance.mechanism.name()));
+        let class = match instance.mechanism {
+            Mechanism::A => "CA",
+            Mechanism::B => "CB",
+        };
+        let mut stream = public_stream(format!(
+            "{}/{class}/0/base/0",
+            instance.mechanism.context_name()
+        ));
         FactorBase::deterministic_closed(instance, size, &mut stream)
             .expect("test base")
             .0
@@ -2079,8 +2904,95 @@ mod tests {
         assert_eq!(nf.entries.len(), 2 * oi.entries.len());
         assert_eq!(oi.unknowns, 2);
         assert_eq!(oi.fixed_entry_count, 0);
-        assert_eq!(oi.antipodal_orbit_count, 2);
-        assert_eq!(oi.antipodal_one_unknown_rows, 2);
+        assert_eq!(oi.one_unknown_pair, 2);
+        assert_eq!(oi.one_unknown_doubling, 2);
+    }
+
+    #[test]
+    fn f7_multimap_key_one_reaches_oi_rank_two() {
+        let mut instance = toy_instance(Mechanism::A).unwrap();
+        let base = test_base(&mut instance, 6);
+        let oi = build_pair_table(&mut instance, &base, Arm::Oi).unwrap();
+        let bucket = oi.by_x.get(&1).expect("F7 OI key 1 bucket");
+        assert!(bucket.len() > 1, "regression requires a multimap bucket");
+        let rows: Vec<_> = bucket
+            .iter()
+            .map(|&index| {
+                let mut row = oi.entries[index].row.clone();
+                row.push(0);
+                row
+            })
+            .collect();
+        let certificate = dense_rank_certificate(&rows, 2, instance.n).unwrap();
+        assert_eq!(certificate.rank, 2);
+        assert_eq!(oi.rank_table(instance.n).unwrap(), 2);
+        assert_eq!(oi.entries.len(), 12);
+        assert_eq!(oi.by_x.len(), 2);
+        assert_eq!(oi.one_unknown_pair, 4);
+    }
+
+    #[test]
+    fn fixed_c_entry_three_probes_emits_once() {
+        let probes = 3_u64;
+        let reached = reached_entries(&[vec![7], vec![7], vec![7]]);
+        assert_eq!(probes, 3);
+        assert_eq!(
+            reached.len(),
+            1,
+            "fixed C entry must not be emitted three times"
+        );
+        assert_eq!(reached_entries(&[vec![7, 9], vec![7], vec![9]]).len(), 2);
+    }
+
+    #[test]
+    fn f17_canonical_representatives_fold_to_five_two() {
+        let mut instance = toy_instance(Mechanism::B).unwrap();
+        assert_eq!(instance.curve.field.p, 17);
+        assert!(
+            !((instance.n as u128) * (instance.n as u128) > 16 * instance.curve.field.p as u128)
+        );
+        let base = FactorBase {
+            points: vec![
+                AffinePoint::affine(4, 5),
+                AffinePoint::affine(8, 3),
+                AffinePoint::affine(9, 12),
+                AffinePoint::affine(13, 3),
+            ],
+        };
+        for &point in &base.points {
+            assert_eq!(
+                instance.curve.scalar_mul(point, instance.n),
+                AffinePoint::Infinity
+            );
+        }
+        let mut log = ReplayLog::new();
+        let mut results = Vec::new();
+        for arm in [Arm::Oc, Arm::Oi, Arm::T] {
+            results.push(
+                run_arm(
+                    &mut instance,
+                    base.clone(),
+                    arm,
+                    json!({"construction": "exhaustive_toy", "toy": true}),
+                    &[],
+                    0,
+                    256,
+                    &mut log,
+                )
+                .unwrap(),
+            );
+        }
+        let oi = results.iter().find(|result| result.arm == Arm::Oi).unwrap();
+        let representatives = unknown_representatives(&mut instance, &oi.base).unwrap();
+        assert_eq!(
+            representatives,
+            vec![CoordinateTarget::new(4, 5), CoordinateTarget::new(8, 3)]
+        );
+        for result in &results {
+            assert_eq!(result.common_logs.get(&4), Some(&5));
+            assert_eq!(result.common_logs.get(&8), Some(&2));
+            assert_ne!(result.common_logs.get(&8), Some(&11));
+        }
     }
 
     #[test]
@@ -2125,8 +3037,15 @@ mod tests {
         assert!(SecretPlantedGenerator::new(public_master(), "bad".into()).is_err());
         let secret = [0x42; 32];
         let mut generator = SecretPlantedGenerator::new(secret, "test/planted".into()).unwrap();
-        let commitment = generator.plant(&mut instance, 0).unwrap();
-        let reveal = generator.reveal(&instance, &commitment).unwrap();
+        let excluded = BTreeSet::new();
+        let mut accepted = BTreeSet::new();
+        let commitment = generator
+            .plant(&mut instance, 0, &excluded, &mut accepted)
+            .unwrap();
+        let mut reveal_accepted = BTreeSet::new();
+        let reveal = generator
+            .reveal(&instance, &commitment, &excluded, &mut reveal_accepted)
+            .unwrap();
         assert_eq!(reveal.commitment, commitment.commitment);
         assert_eq!(
             instance
@@ -2142,15 +3061,14 @@ mod tests {
         let certificate = dense_rank_certificate(&[vec![1, 0, 2], vec![0, 1, 3]], 2, 7).unwrap();
         let line = serde_json::to_string(&json!({
             "record": "rank_certificate",
+            "protocol": PROTOCOL_LABEL,
             "certificate": certificate,
         }))
         .unwrap();
-        let root = blake3::hash(format!("{line}\n").as_bytes())
-            .to_hex()
-            .to_string();
+        let root = replay_chain_root(&[line.clone()]);
         let last = serde_json::to_string(&json!({
             "record": "replay_certificate",
-            "format": "sefic-jsonl-v1",
+            "format": "sefic-jsonl-v1.3",
             "blake3_root": root,
             "event_count": 1,
         }))

@@ -39,6 +39,10 @@ The initial B diagnostic exposed the obsolete 10-entry table convention and was 
 
 `PROTOCOL_REVIEW_V1_3.md` accepts all six integration corrections. `PROTOCOL_V1_3_AMENDMENTS.md` is frozen with SHA-256 `dd1900b221669225960ad68a342270cf9f8344fb7c9ed9788f5e045077f0ffbc`, supplementing accepted v1.2. `SEEDS.json` is `frozen_v1.3` with the `descent` phase and unchanged master. Any pilot remains blocked until the corrected driver passes the multimap, fold, hash, stream, and nontrivial-holdout tests.
 
+## v1.3 driver
+
+The corrected driver implements full x-key multimap emission, per-state deduplication, saturation invariants, one-time r-adding setup, Brent cycles, W40/W60/W100, domain-separated hashes, canonical fold certificates, exact stream identities, sequential out-of-base targets, and v1.3 replay roots. It passes 10/10 tests, including fixed-C three-probe/one-row and F17 fold `(5,2)`. Toy replay verifies `[pcc:unverified]` with five pair and five rank certificates. Pilots/gates, C arithmetic, rho/GLV, canonicalization SLP certification, S2.incremental accounting, and full geometric replay remain `BLOCKED`.
+
 ## Evidence limits
 
 No experiment, benchmark, proof, or PCC claim has run. The protocol and seeds will be frozen before execution, and a durable GCS plus `/Volumes/data` checkpoint will precede measurements.
