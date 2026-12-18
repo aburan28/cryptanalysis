@@ -11,7 +11,7 @@ use num_rational::BigRational;
 use num_traits::{One, Signed, ToPrimitive, Zero};
 
 use crate::cryptanalysis::ecc2k130_l12_fourier::C64;
-use crate::cryptanalysis::ecc2k130_l12_gaussian_int::GaussianQ;
+use crate::cryptanalysis::ecc2k130_l12_gaussian_int::{GaussianInt, GaussianQ};
 use crate::cryptanalysis::ecc2k130_l12_integral::{pi_approx, taylor_denominator_big};
 use crate::cryptanalysis::ecc2k130_l12_moment_edges::recover_rational_integral;
 use crate::cryptanalysis::ecc2k130_l12_evaluator::AxisPlanMode;
@@ -1109,6 +1109,78 @@ pub fn site_outer_factor(
     Ok(out)
 }
 
+fn floor_f64_to_big(x: f64) -> Result<BigInt, String> {
+    if !x.is_finite() {
+        return Err("non-finite dyadic encoding input".into());
+    }
+    let s = format!("{:.0}", x.floor());
+    s.parse::<BigInt>().map_err(|_| "dyadic integer parse failed".into())
+}
+
+fn big_to_f64(x: &BigInt) -> f64 {
+    if let Some(v) = x.to_f64() {
+        if v.is_finite() { return v; }
+    }
+    x.to_string().parse::<f64>().unwrap_or(0.0)
+}
+
+/// Lean `ThetaBox.encode P z = floor(2^(P+1) z)` coordinatewise.
+pub fn dyadic_encode_c64(P: u64, z: C64) -> Result<GaussianInt, String> {
+    let scale = 2.0f64.powi((P + 1) as i32);
+    Ok(GaussianInt::new(
+        floor_f64_to_big(z.re * scale)?,
+        floor_f64_to_big(z.im * scale)?,
+    ))
+}
+
+/// Lean `ThetaBox.decode P z = z / 2^(P+1)`.
+pub fn dyadic_decode_c64(P: u64, z: &GaussianInt) -> C64 {
+    let scale = 2.0f64.powi((P + 1) as i32);
+    C64::new(big_to_f64(&z.re) / scale, big_to_f64(&z.im) / scale)
+}
+
+/// Lean `ThetaBox.rounded P z = decode P (encode P z)`.
+pub fn dyadic_rounded_c64(P: u64, z: C64) -> Result<C64, String> {
+    Ok(dyadic_decode_c64(P, &dyadic_encode_c64(P, z)?))
+}
+
+/// Port of `ThetaBox.Cell.numerator`: sum `encode P (coefficient_y · z_y)`
+/// over the retained sites of one cell.
+pub fn evaluate_cell_numerator(
+    a_int: &[Vec<i64>],
+    m: u64,
+    a_box: &[i64],
+    b: &[u64],
+    l: &[QRat],
+    d_phase: &QRat,
+    plan: &[TagMode],
+    v: &RectIndex,
+    P: u64,
+    taylor_order: usize,
+    retention_bound: &QRat,
+    pi_ratio: &QRat,
+) -> Result<(GaussianInt, usize), String> {
+    let r = plan.len();
+    if r == 0 { return Err("empty plan".into()); }
+    let tr = transport_for_plan(a_int, m, b, plan)?;
+    let delta_i = spacing(P, r);
+    if delta_i == 0 { return Err("zero rectangle spacing".into()); }
+    let delta = BigRational::from_integer(BigInt::from(delta_i));
+    let zero_x = vec![(BigRational::zero(), BigRational::zero()); r];
+    let c0 = centers(a_box, b, &delta, plan, v, &zero_x)?;
+    let p0 = tr.state_at(l, &c0)?;
+    let sites = retained_sites(&tr.tau, &p0, retention_bound)?;
+    let mut numerator = GaussianInt::zero();
+    for y in &sites {
+        let (q, u, c) = site_exponent_quadratic(&tr, l, a_box, b, &delta, plan, v, y)?;
+        let z = moment_cube_integral(&q, &u, &c, pi_ratio, taylor_order)?;
+        let coef = site_outer_factor(&tr, l, a_box, b, &delta, plan, v, &p0, y, d_phase)?;
+        let enc = dyadic_encode_c64(P, coef.mul(z))?;
+        numerator = numerator.add(&enc);
+    }
+    Ok((numerator, sites.len()))
+}
+
 /// Evaluate one Section 7 plan-rectangle cell value by summing its retained
 /// sites through the Moment centered readout.
 pub fn evaluate_cell_moment_with_transport(
@@ -1646,6 +1718,39 @@ mod tests {
         assert_eq!(fine_rect_counts.len(), 8);
         assert!(fine_rect_counts.iter().all(|&n| n == expected_fine));
         assert_eq!(total, 1 + 8 * expected_fine);
+    }
+
+    #[test]
+    fn dyadic_cell_numerator_decodes_to_cell_value_and_satisfies_error_bound() {
+        // Constant box, order-0 cell: cell value is exactly 2.
+        let a_int = vec![vec![0i64]];
+        let m = 1u64;
+        let a_box = vec![0i64];
+        let b = vec![1u64];
+        let l = vec![qrat(0, 1)];
+        let d_phase = qrat(0, 1);
+        let plan = vec![TagMode::Coarse];
+        let v = RectIndex::zero(1);
+        let P = 2u64;
+        let pi_r = qrat(314159, 100000);
+        let bound = qrat(1, 1);
+        let (cell_val, sites) = evaluate_cell_moment(
+            &a_int, m, &a_box, &b, &l, &d_phase, &plan, &v,
+            P, 0, &bound, Some(&pi_r),
+        ).unwrap();
+        let (num, nsites) = evaluate_cell_numerator(
+            &a_int, m, &a_box, &b, &l, &d_phase, &plan, &v,
+            P, 0, &bound, &pi_r,
+        ).unwrap();
+        assert_eq!(sites, nsites);
+        let decoded = dyadic_decode_c64(P, &num);
+        let err = ((cell_val.re - decoded.re).powi(2) + (cell_val.im - decoded.im).powi(2)).sqrt();
+        assert!(err <= 2.0f64.powi(-(P as i32)), "decode err {err}");
+        // Direct encode_error check on a sample complex number.
+        let z = C64::new(-1.234567, 2.718281);
+        let rounded = dyadic_rounded_c64(P, z).unwrap();
+        let e = ((z.re - rounded.re).powi(2) + (z.im - rounded.im).powi(2)).sqrt();
+        assert!(e <= 2.0f64.powi(-(P as i32)), "encode err {e}");
     }
 
 }
