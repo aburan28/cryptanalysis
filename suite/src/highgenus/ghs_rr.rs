@@ -104,6 +104,8 @@ pub enum RrError {
     /// No element of `F_{p²} \ F_p` was found, so `F_{p²}` could not be
     /// enumerated.
     Fp2BasisNotFound,
+    /// The Mumford/Cantor engine could not be set up on the explicit model.
+    CantorSetup,
     /// The staged three-squares search hit its iteration cap without finding a
     /// non-degenerate solution.
     SolveExhausted {
@@ -272,6 +274,25 @@ fn fp2_elements(fq: &Fq, p: u64, theta: &Poly) -> Vec<Poly> {
         }
     }
     out
+}
+
+/// `F_p`-coordinates `(u, v)` of each element of `F_{p²}` with respect to the
+/// basis `{1, θ}`, keyed by the element's `F_{p^6}` representation.
+fn fp2_coords(
+    fq6: &Fq,
+    p: u64,
+    theta: &Poly,
+) -> std::collections::HashMap<Poly, (u64, u64)> {
+    let fp = &fq6.f;
+    let mut coord = std::collections::HashMap::with_capacity((p * p) as usize);
+    for u in 0..p {
+        let uu = Poly::from_coeffs(vec![u], fp);
+        for v in 0..p {
+            let vv = Poly::from_coeffs(vec![v], fp);
+            coord.insert(fq6.add(&uu, &fq6.mul(&vv, theta)), (u, v));
+        }
+    }
+    coord
 }
 
 /// Apply `σ` coefficientwise to a polynomial in `t`.
@@ -811,16 +832,7 @@ pub fn jacobian_order_check(
     }
     let th4 = th4.ok_or(RrError::Fp2BasisNotFound)?;
 
-    // F_p-coordinates of each element of F_{p^2} with respect to {1, θ}.
-    let mut coord: std::collections::HashMap<Poly, (u64, u64)> =
-        std::collections::HashMap::new();
-    for u in 0..p {
-        let uu = Poly::from_coeffs(vec![u], fp);
-        for v in 0..p {
-            let vv = Poly::from_coeffs(vec![v], fp);
-            coord.insert(fq6.add(&uu, &fq6.mul(&vv, &theta)), (u, v));
-        }
-    }
+    let coord = fp2_coords(fq6, p, &theta);
     let mut f4c: Vec<Poly> = Vec::with_capacity(model.f.c.len());
     for z in &model.f.c {
         let &(u, v) = coord.get(z).ok_or(RrError::OrbitDegenerate)?;
@@ -913,6 +925,259 @@ mod w4_tests {
             let bound = 2.0 * 3.0 * qn.sqrt();
             let dev = ((n as f64) - qn - 1.0).abs();
             assert!(dev <= bound, "N_{i} = {n} outside the genus-3 band");
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// W5: Mumford representation and Cantor arithmetic on the explicit model
+// ---------------------------------------------------------------------------
+
+/// Result of putting the explicit model into the suite's Mumford/Cantor engine.
+///
+/// # Dependency disclosure
+///
+/// Everything above this point builds `F_{p^6}` with [`super::fp::Fp::new`]
+/// only, which never sets `Kind::Ext` and so never reaches
+/// [`super::fpext::OddExt`]. The Cantor engine takes an [`super::fp::Fp`] that
+/// *is* the coefficient field, so putting `H / F_{p²}` into it goes through
+/// `Fp::new_ext(p, 2)`, which does set `Kind::Ext`. W5 therefore depends on
+/// `OddExt`, unlike W0–W4.
+///
+/// That dependency is cross-checked rather than assumed: [`Self::order_kills`]
+/// multiplies random divisors by `#Jac(H)(F_{p²})` as computed independently in
+/// [`jacobian_order_check`], which touches no `OddExt` code. A broken extension
+/// arithmetic would have to be wrong in a way that still annihilates every
+/// random divisor at exactly that order.
+#[derive(Clone, Debug)]
+pub struct MumfordRoundTrip {
+    /// Genus the Cantor engine infers from the monic model.
+    pub genus: u32,
+    /// Degree of the monic model (should be `2g + 1 = 7`).
+    pub monic_degree: isize,
+    /// Every random divisor satisfies `u | v² − f`, `deg v < deg u ≤ g`.
+    pub validated: bool,
+    /// `D + O = D` and `D + (−D) = O`.
+    pub identity_laws: bool,
+    /// `(D₁ + D₂) + D₃ = D₁ + (D₂ + D₃)`.
+    pub associative: bool,
+    /// `2·D` by doubling equals `D + D` by composition.
+    pub doubling_matches_add: bool,
+    /// `N·D = O` for `N = #Jac(H)(F_{p²})` from [`jacobian_order_check`].
+    pub order_kills: bool,
+    /// The explicit genus-3 formulas agree with generic Cantor.
+    pub explicit_matches_cantor: bool,
+    /// How many random divisors were drawn.
+    pub trials: u32,
+    /// Every check above passed.
+    pub all_pass: bool,
+}
+
+/// `n·D` by double-and-add.
+fn scalar_mul(
+    curve: &super::cantor::HyperellipticCurve,
+    d: &super::cantor::Divisor,
+    mut n: u64,
+) -> super::cantor::Divisor {
+    let mut acc = super::cantor::Divisor::identity();
+    let mut base = d.clone();
+    while n > 0 {
+        if n & 1 == 1 {
+            acc = curve.add_divisors(&acc, &base);
+        }
+        base = curve.double_divisor(&base);
+        n >>= 1;
+    }
+    acc
+}
+
+/// Put `Y² = A·B` into the suite's Mumford/Cantor engine and exercise the
+/// group law on it.
+///
+/// `f = A·B` is not monic, so the model is first normalised by `t ↦ u/c₇`,
+/// `Y ↦ w/c₇³`, which turns `Y² = Σ c_i t^i` into `w² = Σ c_i c₇^{6−i} u^i`
+/// with leading coefficient `1`. That is an isomorphism over `F_{p²}` since
+/// `c₇ ∈ F_{p²}*`, so it changes nothing that is being checked.
+///
+/// The coefficients then move from the `F_{p^6}` representation into the
+/// Cantor engine's own `F_{p²}` along a root of the minimal polynomial of `θ`.
+pub fn mumford_round_trip(
+    cover: &GhsCoverFq6,
+    model: &WeierstrassModel,
+    jac: &JacobianOrderCheck,
+    trials: u32,
+    rng: &mut impl rand::RngCore,
+) -> Result<MumfordRoundTrip, RrError> {
+    use super::cantor::{Divisor, HyperellipticCurve};
+    use super::fp::{Fe, Fp};
+
+    let fq6 = &cover.fq6;
+    let p = cover.p;
+    let theta = fp2_generator(fq6, p)?;
+    let coord = fp2_coords(fq6, p, &theta);
+
+    // The engine's own F_{p²}. This is the one place that sets Kind::Ext.
+    let fp2 = Fp::new_ext(&BigUint::from(p), 2).map_err(|_| RrError::CantorSetup)?;
+    assert_eq!(
+        fp2.mul(Fe::from_u64(1), Fe::from_u64(1)),
+        Fe::from_u64(1),
+        "F_p embeds as the low digit"
+    );
+
+    // θ's minimal polynomial X² − tr·X + nm, and a root of it in the engine's
+    // F_{p²}. Either root serves; they are Galois conjugate.
+    let th_p = fq6.pow(&theta, &BigUint::from(p));
+    let tr_e = fq6.add(&theta, &th_p);
+    let nm_e = fq6.mul(&theta, &th_p);
+    let tr = if tr_e.is_zero() { 0 } else { tr_e.coeff(0).lo() };
+    let nm = if nm_e.is_zero() { 0 } else { nm_e.coeff(0).lo() };
+    let mp = Poly::from_coeffs(vec![nm, (p - tr % p) % p, 1], &fp2);
+    let roots = mp.roots(&fp2);
+    let theta2 = roots
+        .into_iter()
+        .find(|r| fp2.pow(*r, p) != *r)
+        .ok_or(RrError::CantorSetup)?;
+
+    // Transport f into the engine's F_{p²}.
+    let mut fc: Vec<Fe> = Vec::with_capacity(model.f.c.len());
+    for z in &model.f.c {
+        let &(u, v) = coord.get(z).ok_or(RrError::CantorSetup)?;
+        fc.push(fp2.add(Fe::from_u64(u), fp2.mul(Fe::from_u64(v), theta2)));
+    }
+    let deg = model.f.deg();
+    if deg != 7 {
+        return Err(RrError::CantorSetup);
+    }
+    let c7 = *fc.last().ok_or(RrError::CantorSetup)?;
+    let inv_c7 = fp2.inv(c7).ok_or(RrError::CantorSetup)?;
+
+    // Monic normalisation: a_i = c_i · c₇^{6−i}.
+    let mut mono: Vec<Fe> = Vec::with_capacity(8);
+    for (i, ci) in fc.iter().enumerate() {
+        let e = 6i32 - i as i32;
+        let scale = if e >= 0 {
+            fp2.pow(c7, e as u64)
+        } else {
+            fp2.pow(inv_c7, (-e) as u64)
+        };
+        mono.push(fp2.mul(*ci, scale));
+    }
+    assert_eq!(
+        mono[7],
+        Fe::from_u64(1),
+        "normalised model must be monic of degree 7"
+    );
+    let f_monic = Poly { c: mono };
+
+    let curve =
+        HyperellipticCurve::new(fp2, f_monic).map_err(|_| RrError::CantorSetup)?;
+    let genus = curve.genus;
+    let monic_degree = curve.f.deg();
+
+    let n = u64::try_from(jac.jac_order_fp2).map_err(|_| RrError::CantorSetup)?;
+    let mut validated = true;
+    let mut identity_laws = true;
+    let mut associative = true;
+    let mut doubling_matches_add = true;
+    let mut order_kills = true;
+    let mut explicit_matches_cantor = true;
+
+    for _ in 0..trials {
+        let d1 = curve.random_element(genus as usize, rng);
+        let d2 = curve.random_element(genus as usize, rng);
+        let d3 = curve.random_element(genus as usize, rng);
+        for d in [&d1, &d2, &d3] {
+            if curve.validate(d).is_err() {
+                validated = false;
+            }
+        }
+        if curve.add_divisors(&d1, &Divisor::identity()) != d1 {
+            identity_laws = false;
+        }
+        if !curve
+            .add_divisors(&d1, &curve.neg_divisor(&d1))
+            .is_identity()
+        {
+            identity_laws = false;
+        }
+        let left = curve.add_divisors(&curve.add_divisors(&d1, &d2), &d3);
+        let right = curve.add_divisors(&d1, &curve.add_divisors(&d2, &d3));
+        if left != right {
+            associative = false;
+        }
+        if curve.double_divisor(&d1) != curve.add_divisors(&d1, &d1) {
+            doubling_matches_add = false;
+        }
+        if !scalar_mul(&curve, &d1, n).is_identity() {
+            order_kills = false;
+        }
+        // Explicit genus-3 formulas against generic Cantor, same inputs.
+        curve.set_explicit_add(true);
+        let ex_sum = curve.add_divisors(&d1, &d2);
+        let ex_dbl = curve.double_divisor(&d1);
+        curve.set_explicit_add(false);
+        if ex_sum != curve.add_divisors(&d1, &d2) || ex_dbl != curve.double_divisor(&d1)
+        {
+            explicit_matches_cantor = false;
+        }
+    }
+
+    let all_pass = genus == 3
+        && monic_degree == 7
+        && validated
+        && identity_laws
+        && associative
+        && doubling_matches_add
+        && order_kills
+        && explicit_matches_cantor;
+    Ok(MumfordRoundTrip {
+        genus,
+        monic_degree,
+        validated,
+        identity_laws,
+        associative,
+        doubling_matches_add,
+        order_kills,
+        explicit_matches_cantor,
+        trials,
+        all_pass,
+    })
+}
+
+#[cfg(test)]
+mod w5_tests {
+    use super::*;
+    use rand::rngs::StdRng;
+    use rand::SeedableRng;
+
+    /// The explicit model goes into the suite's Mumford/Cantor engine and the
+    /// group law behaves, including annihilation at the order computed
+    /// independently in `jacobian_order_check`.
+    #[test]
+    fn mumford_arithmetic_round_trips() {
+        for seed in 1..=3u64 {
+            let mut rng = StdRng::seed_from_u64(seed);
+            let cover = GhsCoverFq6::random(5, 64, &mut rng).expect("cover");
+            let model = explicit_model(&cover, 50_000_000).expect("model");
+            let jac = jacobian_order_check(&cover, &model).expect("L-polynomial");
+            let rt = mumford_round_trip(&cover, &model, &jac, 8, &mut rng)
+                .expect("Mumford round trip");
+            assert_eq!(rt.genus, 3, "seed {seed}: genus");
+            assert_eq!(rt.monic_degree, 7, "seed {seed}: monic degree");
+            assert!(rt.validated, "seed {seed}: divisors validate");
+            assert!(rt.identity_laws, "seed {seed}: identity and negation");
+            assert!(rt.associative, "seed {seed}: associativity");
+            assert!(rt.doubling_matches_add, "seed {seed}: doubling");
+            assert!(
+                rt.order_kills,
+                "seed {seed}: N.D = O for N = {}",
+                jac.jac_order_fp2
+            );
+            assert!(
+                rt.explicit_matches_cantor,
+                "seed {seed}: explicit genus-3 formulas vs Cantor"
+            );
+            assert!(rt.all_pass, "seed {seed}: all W5 checks");
         }
     }
 }
