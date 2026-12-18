@@ -17,8 +17,33 @@ Mumford model to compute with. That was recorded as an open obstruction in
 `problems/ghs-fq6-explicit-genus3-model.md`.
 
 It is a **chart artefact, not a geometric obstruction**, and the explicit model
-is now in the suite as `highgenus::ghs_rr`, with gates W0–W5 all passing on
-toy parameters. [pcc:unverified]
+is now in the suite as `highgenus::ghs_rr`. Gates **W0–W4 pass** on toy
+parameters [pcc:unverified].
+
+> ### W5 is NOT met as pre-registered
+>
+> Frozen PREREG W5 reads: *"A planted `(P, Q = dP)` on `E(F_{p^6})` **transfers**
+> to `Jac(H_f)(F_{p²})` and `d` is recovered by Mumford/Cantor arithmetic on the
+> explicit model, verified against the planted `d`."*
+>
+> **No such transfer is implemented.** No conorm–norm map
+> `E(F_{p^6}) → Jac(H)(F_{p²})` appears anywhere in this study: not in the
+> model, not in the gate code, not in the fixture, not in the verifier. What is
+> recorded here is strictly weaker — Mumford/Cantor arithmetic on `Y² = A·B`,
+> and a logarithm planted on a **random divisor already in `Jac(H)`** and
+> recovered there. That exercises the group law on the model; it does **not**
+> show that an ECDLP instance on `E` survives transfer.
+>
+> An earlier revision of this file asserted "the logarithm survives the
+> transfer". **That was false**, and labelling the Jacobian-internal round-trip
+> "W5" was a substitution of an easier task for the pre-registered one. It was
+> caught by the tier-2 reviews on #2952, not by me. The transfer map is
+> **OPEN**, and `problems/ghs-fq6-explicit-genus3-model.md` is reopened to say
+> so.
+>
+> No post-hoc PREREG amendment is made: amendments are pre-outcome by rule, and
+> redefining a gate after seeing the result is exactly what that rule exists to
+> prevent. W5 stands as not met.
 
 ## The model
 
@@ -51,12 +76,45 @@ hyperelliptic equation `e_1^2 = G_2 + 2e_2` collapses to a perfect square:
     G_2 + 2e_2 = A (P Q_ + Q_ R + R P)^2 / B^3      =>      H : Y^2 = A(t) B(t)
 ```
 
-`deg(A*B) = 3 + 4 = 7`, so genus 3, and **no `gamma_i` survives in the
-answer** — which is why the model is `F_{p^2}`-rational whenever `A` and `B`
-are. Seven Weierstrass points are the roots of `A*B`; the eighth is the single
-point at infinity of an odd-degree model.
+`deg(A*B) = 3 + 4 = 7`, so genus 3. Seven Weierstrass points are the roots of
+`A*B`; the eighth is the single point at infinity of an odd-degree model.
 
-### Why `V_1` makes the search tractable
+**A gap in this derivation, flagged by the tier-2 review and not by me.** An
+earlier revision of this file said "no `gamma_i` survives in the answer — which
+is why the model is `F_{p^2}`-rational whenever `A` and `B` are". That is wrong
+as stated. The `gamma_i` do survive, in the **isomorphism** rather than in the
+equation: the substitution is `Y = e_1 / s` with
+`s = (P Q_ + Q_ R + R P) / B^2`, and since `sigma(gamma_0) = ± gamma_1`, one
+gets `sigma(s) = ± s`. Where that sign is `-1`, `s` is not in `F_{p^2}(t)` and
+`Y^2 = A*B` is the **quadratic twist** of `H`, not `H` itself. So what the
+derivation establishes is an isomorphism over `F_{p^2}(s)`; nothing in the
+construction above pins the sign.
+
+The sign comes out `+` on all 7 instances, which looks structural rather than
+lucky, but **this study does not derive it**. Until it is derived, the identity
+of the untwisted model rests on W4 passing 7 of 7 — which is evidence, not the
+proof the earlier wording implied. Treat this step as **empirical**
+[pcc:unverified]. It is the natural companion to caveat 1 below, and deriving
+the sign is a named follow-up.
+
+### What `V_1` does and does not buy
+
+**Correction, from the tier-2 review.** This section was headed "Why `V_1` makes
+the search tractable", and PREREG Amendment 1 says the structural `dim V_1 = 2`
+"removes the only step whose cost grew with the field". The study's own fixture
+contradicts the stronger reading: `three_squares.inner_tests` is 16156 / 15852 /
+16037 / 15800 at `p = 5`, 119110 / 118001 at `p = 7` and 1776409 at `p = 11` —
+that is `1.003` to `1.034` times `p^6` (15625 / 117649 / 1771561) on **every**
+instance. So the enclosing search is still `~p^6`.
+
+What `V_1` actually buys is narrower and worth stating precisely: the `O(1)`
+membership test replaces what would otherwise be a `V_1` enumeration *inside*
+the loop, and the staging means only two of the three coefficients are swept
+freely rather than all of `F_{p^6}^5`. Both are real, and neither makes the
+search sub-exponential in `log p`. For the toy `p` here that is immaterial —
+the whole fixture builds in about 70 seconds — but "tractable" overstated it,
+and nothing in this study establishes a cost claim at cryptographic sizes
+[pcc:unverified].
 
 `B = (Phi - sigma Phi)/(alpha_1 - alpha_0)` and `A = Phi + alpha_0 B` for
 `Phi = c_0 q_0^2`, so `A, B` are `F_{p^2}`-rational exactly when all five
@@ -107,10 +165,13 @@ Gates:
 - **W2** every coefficient of `A` and `B` fixed by `sigma`.
 - **W3** `#H(F_{p^2}) = p^2 + 1`. **Necessary only** — see below.
 - **W4** `#Jac(H)(F_{p^2})` from the genus-3 `L`-polynomial `= #E(F_{p^6})`.
-- **W5** Mumford representation and Cantor arithmetic, `N.D = O`, plus a
-  planted-logarithm round-trip.
+- **W5** **NOT MET as pre-registered** (see the box at the top). What is
+  recorded instead, and is strictly weaker: Mumford representation and Cantor
+  arithmetic on the model, `N.D = O`, and a planted logarithm recovered
+  **within `Jac(H)`**. The conorm–norm transfer from `E(F_{p^6})` that W5
+  actually requires is **not implemented**.
 
-### The DLP round-trip
+### The Jacobian-internal logarithm round-trip (NOT the pre-registered W5)
 
 A scalar `d = 1234` is planted, `d.D` is computed in Mumford form on
 `Y^2 = A(t)B(t)`, and `d` is recovered by baby-step giant-step in `⟨D⟩`.
@@ -142,14 +203,17 @@ of each at `p = 11`. A `max_table` cap still skips, and reports as skipped,
 any group whose square root would not fit in memory, and a unit test pins that a
 skipped round-trip never reports `ok`.
 
-This is still not a tuned solver and nothing here is a speed claim: the point is
-that the model supports the operation and that the logarithm survives the
-transfer.
+This is still not a tuned solver and nothing here is a speed claim. And to be
+exact about what it shows: the logarithm is planted on a divisor that is
+**already in `Jac(H)`** and recovered there, so this demonstrates that the
+model supports Jacobian arithmetic — **not** that a logarithm survives transfer
+from `E`. Nothing in this study maps a point of `E(F_{p^6})` into
+`Jac(H)(F_{p^2})`.
 
 `L(T)` has the cyclic shape `1 + c_3 T^3 + q^3 T^6` on every instance —
 `c_1 = c_2 = c_4 = c_5 = 0` — which is what Frobenius permuting the three
 conjugate factors of `Res_{K/k}(E)` forces. At `p = 11`,
-`L(T) = 1 - 1658 T^3 + 1771561 T^6` with `q^3 = 11^6`. The same shape forces
+`L(T) = 1 + 262 T^3 + 1771561 T^6` with `q^3 = 11^6`, giving `L(1) = 1771824`. The same shape forces
 `N_1 = q + 1` and `N_2 = q^2 + 1`, which the counts bear out (26/626, 50/2402).
 
 ## Two caveats that must travel with these numbers
@@ -228,7 +292,10 @@ Addressed to the record, not to a session. The original consumer was lever 7
 (genus-3 point decomposition over `F_{p²}`), but that lever finished on
 2026-12-15 — its PRs #2941 and #2949 merged at 19:07 and 19:22 UTC that day —
 so there is no live consumer waiting on this. Whoever picks up genus-3
-decomposition over `F_{p²}` next needs nothing re-derived:
+decomposition over `F_{p²}` next gets the model for free but **must still build
+the transfer map** (see the box at the top and "What remains" in
+`problems/ghs-fq6-explicit-genus3-model.md`) — without it there is no way to
+move an ECDLP instance from `E(F_{p^6})` onto this curve. What is ready:
 
 - `model-fixtures.json` — `A`, `B` and `f` coefficients plus every gate result,
   7 instances.
@@ -240,7 +307,7 @@ decomposition over `F_{p²}` next needs nothing re-derived:
 
 ```sh
 cd suite && cargo run --release --example ghs_rr_fixture   # rewrites the fixture
-cargo test --release --lib highgenus::ghs_rr               # 9 unit tests
+cargo test --release --lib highgenus::ghs_rr               # 11 unit tests
 cd suite/docs/highgenus/evidence/ghs-weierstrass-rr-20261215
 python3 -I verify_fixture.py                               # standalone recheck
 ```

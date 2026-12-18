@@ -184,6 +184,24 @@ def pderiv(P, F):
 
 # ----------------------------------------------------------------------- the checks
 
+def inf_points(fpoly, F, squares):
+    """Points at infinity of Y^2 = f(t).
+
+    Odd degree: exactly one. Even degree: two when the leading coefficient is a
+    square in the field, none otherwise. Hardcoding zero for even degree would
+    silently undercount any degree-8 fixture, and W1 admits deg f in {7, 8}.
+    """
+    d = pdeg(fpoly, F)
+    if d < 0:
+        return 0
+    if d % 2 == 1:
+        return 1
+    lead = ptrim(fpoly, F)[-1]
+    if lead == F["zero"]:
+        return 0
+    return 2 if tuple(lead) in squares else 0
+
+
 def check_instance(inst, deep):
     p = inst["p"]
     F = make_field(p, inst["pi6_coeffs"])
@@ -240,7 +258,7 @@ def check_instance(inst, deep):
             n1 += 1
         elif tuple(y2) in sq2:
             n1 += 2
-    n1 += 1 if out["deg_f"] % 2 == 1 else 0
+    n1 += inf_points(f, F, sq2)
     out["N1"] = n1
     out["W3"] = (n1 == p * p + 1)
     out["W3_recorded"] = inst["w3"]["points_fp2"]
@@ -271,7 +289,7 @@ def check_instance(inst, deep):
             n3 += 1
         elif tuple(y2) in sq6:
             n3 += 2
-    n3 += 1 if out["deg_f"] % 2 == 1 else 0
+    n3 += inf_points(f, F, sq6)
     out["N3"] = n3
 
     # N2 over F_{p^4}: build the field, transport A,B along a root of theta's
@@ -323,7 +341,7 @@ def check_instance(inst, deep):
             n2 += 1
         elif tuple(y2) in sq4:
             n2 += 2
-    n2 += 1 if out["deg_f"] % 2 == 1 else 0
+    n2 += inf_points(f4, G, sq4)
     out["N2"] = n2
 
     # L-polynomial and L(1)

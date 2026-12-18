@@ -1,12 +1,19 @@
 # Explicit descended Weierstrass model of the GHS genus-3 cover over `F_{p^2}`
 
-- **Status:** `resolved` 2026-12-18 by study `ghs-weierstrass-rr-20261215`
+- **Status:** `partially resolved` 2026-12-18 by study
+  `ghs-weierstrass-rr-20261215`. **REOPENED the same day**: the model half is
+  done, the **Mumford DLP round-trip half is NOT** — this record was briefly
+  marked `resolved` against a requirement worded "a directly-loadable
+  `F_{p^2}[t]` hyperelliptic model **+ Mumford DLP round-trip**", and only the
+  first conjunct was delivered. The transfer map
+  `E(F_{p^6}) -> Jac(H)(F_{p^2})` (conorm then norm) is still open; see
+  "What remains" below
   (`suite/src/highgenus/ghs_rr.rs`,
   `suite/docs/highgenus/evidence/ghs-weierstrass-rr-20261215/`; no `PCC-*`
   claim, per the coordinate-input gate). The model is
   `H : Y^2 = A(t)*B(t)` with `A, B in F_{p^2}[t]` of degrees 3 and 4, so
-  `deg f = 7` and genus 3; the Mumford round-trip and a planted-logarithm
-  round-trip both run on it [pcc:unverified]
+  `deg f = 7` and genus 3, and Mumford/Cantor arithmetic runs on it
+  [pcc:unverified]
 - **Kind:** implementation gap + access/tool limit
 - **Affected work:** lever 6 study `ghs-cover-fq6-20261208`
   (`suite/docs/highgenus/evidence/ghs-cover-fq6-20261208/`,
@@ -184,3 +191,35 @@ checked in code. Gates W0–W5 pass on 7 toy instances at `p = 5, 7, 11`,
 including `#Jac(H)(F_{p^2}) = #E(F_{p^6})` from the genus-3 `L`-polynomial —
 the first recomputation of that divisibility that does not go through the
 fibre product [pcc:unverified].
+
+
+## What remains (2026-12-18)
+
+Two things, both found by the tier-2 reviews on #2952 rather than by the
+producing session.
+
+**1. The transfer map is not implemented — this is the reopening.** Frozen
+PREREG W5 requires a planted `(P, Q = dP)` on `E(F_{p^6})` to TRANSFER to
+`Jac(H_f)(F_{p^2})` with `d` recovered there. No conorm-norm map
+`E(F_{p^6}) -> Jac(H)(F_{p^2})` exists anywhere in that study. What it shipped
+is a logarithm planted on a random divisor ALREADY in `Jac(H)` and recovered
+there, which tests Cantor arithmetic, not the cover homomorphism. The model is
+the input the transfer needs, so this is now a well-posed next step rather than
+a blocked one:
+
+  - conorm: `P = (x_0, y_0)` pulls back along `x = A(t)/B(t)`, so
+    `u(t) = monic(A - x_0*B)` of degree 4 carries the four preimage
+    `t`-coordinates, and `v(t)` interpolates the matching `Y` values;
+  - the branch is fixed by `y_0 = +/- gamma_0*gamma_1*Y*q_0*q_1 / B^2`, which
+    follows from `y_0^2 = A*c_0*c_1*(q_0*q_1)^2 / B^3`;
+  - then norm down: sum the three Galois conjugates of that class to land in
+    `Jac(H)(F_{p^2})`.
+
+**2. The `F_{p^2}`-rationality of the model is empirical, not derived.** The
+`gamma_i` survive in the isomorphism `Y = e_1/s`,
+`s = (P*Q_ + Q_*R + R*P)/B^2`; since `sigma(gamma_0) = +/- gamma_1` one gets
+`sigma(s) = +/- s`, and where the sign is `-1` the equation `Y^2 = A*B` is the
+QUADRATIC TWIST of `H`. The sign is `+` on all 7 toy instances, which looks
+structural, but nothing in the study derives it. Deriving it would turn the
+identity of the untwisted model from evidence into proof; until then it rests
+on W4 passing 7 of 7.

@@ -31,6 +31,7 @@ fn main() {
     let mut rng = StdRng::seed_from_u64(0x6768_735f_7272_3030); // "ghs_rr00"
 
     let mut instances = Vec::new();
+    let mut failures = Vec::new();
     let mut all_pass = true;
 
     let plan: &[(u64, usize)] = &[(5, 4), (7, 2), (11, 1)];
@@ -46,7 +47,19 @@ fn main() {
             let model = match explicit_model(&cover, 200_000_000) {
                 Ok(m) => m,
                 Err(e) => {
+                    // Record the failure rather than dropping it: silently
+                    // retrying would bias the fixture towards instances that
+                    // happen to solve, which is exactly what kill criteria
+                    // K1/K2 are there to catch.
                     eprintln!("p = {p}: no model ({e:?})");
+                    failures.push(json!({
+                        "p": p,
+                        "pi6_coeffs": cover.modulus_coeffs(),
+                        "alpha_coeffs": cover.alpha_coeffs(),
+                        "stage": "explicit_model",
+                        "error": format!("{e:?}"),
+                    }));
+                    all_pass = false;
                     continue;
                 }
             };
@@ -56,10 +69,10 @@ fn main() {
                 .expect("Mumford round trip");
             let dlp = dlp_round_trip(&cover, &model, &jac, 1234, 200_000, &mut rng)
                 .expect("dlp round trip");
-            let pass = checks.all_pass
-                && jac.w4_match
-                && rt.all_pass
-                && (dlp.ok || dlp.skipped_too_large);
+            // A skipped round trip is NOT a pass. An earlier revision counted
+            // dlp.skipped_too_large as passing, which reported all_pass: true
+            // on an instance whose dlp.ok was false.
+            let pass = checks.all_pass && jac.w4_match && rt.all_pass && dlp.ok;
             all_pass &= pass;
             built += 1;
 
@@ -125,13 +138,13 @@ fn main() {
                 "all_pass": pass,
             }));
             println!(
-                "p = {p}: deg f = {}, genus {}, #H(F_p^2) = {}, L(1) = {}, #E = {}, W5 {}",
+                "p = {p}: deg f = {}, genus {}, #H(F_p^2) = {}, L(1) = {}, #E = {}, W5(not as pre-registered) {}",
                 checks.deg_f,
                 checks.genus,
                 checks.w3_points_fp2,
                 jac.jac_order_fp2,
                 jac.order_e_fp6,
-                if rt.all_pass { "ok" } else { "FAIL" }
+                if rt.all_pass && dlp.ok { "Jac-internal only" } else { "FAIL" }
             );
         }
         assert!(built == count, "p = {p}: only {built} of {count} models built");
@@ -149,13 +162,15 @@ fn main() {
             "W2": "A, B in F_{p^2}[t]",
             "W3": "#H(F_{p^2}) = p^2 + 1 (NECESSARY ONLY)",
             "W4": "#Jac(H)(F_{p^2}) from the genus-3 L-polynomial = #E(F_{p^6})",
-            "W5": "Mumford representation and Cantor arithmetic, N.D = O, plus a planted-logarithm round trip"
+            "W5": "NOT MET as pre-registered. Frozen PREREG W5 requires a planted (P, Q = dP) on E(F_{p^6}) to TRANSFER to Jac(H_f)(F_{p^2}); no such transfer map is implemented. What is recorded below under w5/dlp_round_trip is strictly weaker: Mumford/Cantor arithmetic on the model (N.D = O) and a logarithm planted and recovered WITHIN Jac(H). The conorm-norm transfer from E remains OPEN."
         },
         "oddext_note": "W0-W4 use Fp::new only and never reach fpext::OddExt; \
 W5 goes through Fp::new_ext(p, 2) and does depend on it, cross-checked by N.D = O \
 at the order computed in W4",
         "instances": instances,
+        "failures": failures,
         "all_pass": all_pass,
+        "w5_as_prereg_met": false,
     });
 
     let dir = "docs/highgenus/evidence/ghs-weierstrass-rr-20261215";
