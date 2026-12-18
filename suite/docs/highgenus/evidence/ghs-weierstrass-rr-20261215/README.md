@@ -162,6 +162,37 @@ random divisors by the order computed in W4, which touches no `OddExt` code.
 Each fixture instance records `depends_on_oddext: true` so the caveat cannot be
 lost by reading the data alone.
 
+**That dependency is on an engine with a known failing invariant test**, which
+makes the caveat sharper than it first looks.
+`highgenus::fpext::tests::odd_extension_fields_are_fields` **fails in debug**:
+
+```
+thread '...odd_extension_fields_are_fields' panicked at src/highgenus/fpext.rs:513:12:
+attempt to multiply with overflow
+```
+
+It passes in release only because release does not check arithmetic overflow.
+This is one of the debug-only assertion violations tracked in
+`problems/suite-tests-non-termination-and-profile-blindness.md`, and it was
+confirmed here by running that test directly, not taken on report.
+
+**This study's W5 path is not affected, and that is checked rather than
+argued.** The overflow is in the lazy-path guard
+`((p−1) as u128).pow(2) * (2k as u128) < 2^63`, which can only overflow `u128`
+when `p−1` approaches `2^64`; at `p = 5` the left side is `16·4 = 64`. Rather
+than rest on that reasoning, **the whole module's tests, W5 and the DLP
+round-trip included, pass in the debug profile**, where overflow checks are
+live and this very panic fires for `fpext`'s own test:
+
+```
+cargo test --lib highgenus::ghs_rr     # 11 passed, debug profile
+```
+
+So nothing in this study reaches the defect. What remains true, and is the
+reason the caveat stays: W5 runs on an engine whose own field-axiom test does
+not pass under debug, so W5's standing is bounded by that engine in a way
+W0–W4's is not [pcc:unverified].
+
 ## What this study does NOT claim
 
 No speed, ratio, speedup, A/B or distance-to-rho number, in either direction
@@ -180,6 +211,20 @@ forms); the source PDFs were **403 under this container's egress policy**
 Riemann–Hurwitz, character decomposition and Weil restriction and then checked
 in code, rather than read off a paper. That is an access limit, recorded as
 such, not a mathematical gap.
+
+## Who consumes this
+
+Addressed to the record, not to a session. The original consumer was lever 7
+(genus-3 point decomposition over `F_{p²}`), but that lever finished on
+2026-12-15 — its PRs #2941 and #2949 merged at 19:07 and 19:22 UTC that day —
+so there is no live consumer waiting on this. Whoever picks up genus-3
+decomposition over `F_{p²}` next needs nothing re-derived:
+
+- `model-fixtures.json` — `A`, `B` and `f` coefficients plus every gate result,
+  7 instances.
+- `highgenus::ghs_rr::{explicit_model, jacobian_order_check, mumford_round_trip,
+  dlp_round_trip}` — construct, check the order, exercise Mumford arithmetic,
+  carry a logarithm through.
 
 ## Reproducing
 
