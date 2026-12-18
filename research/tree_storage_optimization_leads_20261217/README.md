@@ -13,7 +13,14 @@ This batch seeks genuinely novel database data structures, with LSM-tree, red-bl
 
 ## PR layout
 
-Tracking PR: **isogeny-labs/cryptanalysis#2997**. Separate focused PRs cover LSM-derived structures, RB-tree-derived and ordered in-memory structures, B-tree-derived structures, and blue-sky cross-workload database structures. No implementation benchmark is executed by this lead-generation batch.
+Tracking PR: **isogeny-labs/cryptanalysis#2997**. Separate reviewed PRs cover LSM-derived structures, RB-tree-derived and ordered in-memory structures, B-tree-derived structures, and blue-sky cross-workload database structures. No implementation benchmark was executed by this lead-generation batch.
+
+| Lane | Reviewed research PR |
+|---|---|
+| Ordered in-memory and RB-tree-derived structures | [#3006](https://github.com/isogeny-labs/cryptanalysis/pull/3006) |
+| LSM-derived structures | [#3007](https://github.com/isogeny-labs/cryptanalysis/pull/3007) |
+| B-tree-derived structures | [#3008](https://github.com/isogeny-labs/cryptanalysis/pull/3008) |
+| Blue-sky novel database structures | [#3009](https://github.com/isogeny-labs/cryptanalysis/pull/3009) |
 
 ## Evaluation rule
 
