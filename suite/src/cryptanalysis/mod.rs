@@ -207,6 +207,7 @@ pub mod isogeny_class_ic;
 pub mod isogeny_class_search;
 pub mod isogeny_degree_search;
 pub mod j0_twists;
+pub mod jets_torsion_twist;
 pub mod koblitz_bench;
 pub mod koblitz_factor_base_search;
 pub(crate) mod fast_mu4;
