@@ -3,8 +3,8 @@
 Study `ghs-weierstrass-rr-20261215`. Successor to `ghs-cover-fq6-20261208`
 (PR #2940, merged as `70e80c94bed180d9948289b43c9996937d6d0fc3`).
 
-Claim record: `PCC-20261218-b59baf`, standing **unverified**. Everything below
-is `[pcc:unverified]` unless a line cites a verified id.
+**No `PCC-*` claim is minted for this study**, and that is deliberate — see
+"Why there is no claim" below. Everything here is `[pcc:unverified]`.
 
 ## Net state
 
@@ -223,11 +223,33 @@ the same closed form and the same numbers on its own instance: `N = (26, 626,
 
 **None of this is pcc "verified" standing** [pcc:unverified]. Under the proof-carrying-claims
 contract only a signed verdict written by CI on `main` verifies a claim, and a
-recomputation by the producing session is still producer output. `statement`
-claims take no required proof kind; a `theorem` claim would require a Lean
-proof, which this study does not have, and a `recompute` proof requires a
-keyring signature no producer can write. `PCC-20261218-b59baf` is therefore
-recorded and will stay **unverified** until an independent verifier signs it.
+recomputation by the producing session is still producer output.
+
+## Why there is no claim
+
+A `PCC-*` claim **was** minted for this study and then **withdrawn**, which is
+recorded here rather than quietly undone.
+
+AGENTS.md section 2, the Coordinate-Input Gate, forbids minting a `PCC-*` ID
+unless the commit includes an executable evaluator `f(E, G, x(Q), y(Q))` that
+takes the target solely through its coordinates, with no access to the scalar;
+"number-field constructions without a coordinate selector receive **zero**
+`PCC-*` claims". This study is a construction, not a solver: it has no
+coordinate selector and makes no solve claim, so it is entitled to no claim.
+`research-gate` caught the attempt — `STATUS: BLOCKED (evidence:
+PCC-20261218-b59baf has no committed eval_point(E, G, Q) test script)` — and
+the claim and its ledger entry were removed, leaving `pcc/ledger.jsonl`
+byte-identical to `main`.
+
+The `domain: non-ecdlp` escape hatch was **not** used. It exists for symmetric
+ciphers and hashes, and although this study's wording happens to contain none
+of the barred words (`curve`, `point`, `scalar`, `ECDLP`, `Pollard`, `rho`),
+labelling a Weil-descent cover study "non-ECDLP" to pass a gate would be
+relabelling, which the repository's own rules count against a run.
+
+So the results here stand as tagged assertions, which is exactly what the prose
+rule provides for: cite `[pcc:ID]` for a verified claim, or tag the assertion
+`[pcc:unverified]`. Every line above does the latter.
 
 ## Repository state worth knowing
 

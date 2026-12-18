@@ -2,8 +2,8 @@
 
 - **Status:** `resolved` 2026-12-18 by study `ghs-weierstrass-rr-20261215`
   (`suite/src/highgenus/ghs_rr.rs`,
-  `suite/docs/highgenus/evidence/ghs-weierstrass-rr-20261215/`, claim
-  `PCC-20261218-b59baf`, standing unverified). The model is
+  `suite/docs/highgenus/evidence/ghs-weierstrass-rr-20261215/`; no `PCC-*`
+  claim, per the coordinate-input gate). The model is
   `H : Y^2 = A(t)*B(t)` with `A, B in F_{p^2}[t]` of degrees 3 and 4, so
   `deg f = 7` and genus 3; the Mumford round-trip and a planted-logarithm
   round-trip both run on it [pcc:unverified]
