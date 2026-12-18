@@ -176,7 +176,10 @@ def peval(P, t, F):
 
 def pderiv(P, F):
     p = F["p"]
-    return ptrim([F["mul"]([i % p], P[i]) for i in range(1, len(P))], F)
+    d = [F["mul"]([i % p], P[i]) for i in range(1, len(P))]
+    # A constant has an empty coefficient list here; return an explicit zero
+    # polynomial rather than [] so callers never rely on empty-slice handling.
+    return ptrim(d if d else [F["zero"]], F)
 
 
 # ----------------------------------------------------------------------- the checks

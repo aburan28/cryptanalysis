@@ -1654,13 +1654,13 @@
         10
       ],
       "dlp_round_trip": {
-        "agrees_mod_order": false,
-        "divisor_order": 0,
+        "agrees_mod_order": true,
+        "divisor_order": 885912,
         "group_order": 1771824,
-        "ok": false,
+        "ok": true,
         "planted": 1234,
-        "recovered": null,
-        "skipped_too_large": true
+        "recovered": 1234,
+        "skipped_too_large": false
       },
       "gcd_ab_trivial": true,
       "model": {

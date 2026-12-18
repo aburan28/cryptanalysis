@@ -113,28 +113,38 @@ Gates:
 ### The DLP round-trip
 
 A scalar `d = 1234` is planted, `d.D` is computed in Mumford form on
-`Y^2 = A(t)B(t)`, and `d` is recovered by stepping through the multiples of
-`D`. The same pass finds `ord(D)`, so the result is checked where it is
-meaningful: the recovered scalar agrees with the planted one **modulo
-`ord(D)`**, which is all that is determined. One instance makes that concrete —
-`ord(D) = 965`, planted `1234`, recovered `269 = 1234 mod 965`. `ord(D)`
-divides the W4 group order on every instance, which is a further consistency
-check on that order.
+`Y^2 = A(t)B(t)`, and `d` is recovered by baby-step giant-step in `⟨D⟩`.
+
+`ord(D)` is computed first, by reducing the group order `N` at each of its
+prime factors, which both bounds the search and gives the modulus the answer is
+determined to: the recovered scalar agrees with the planted one **modulo
+`ord(D)`**, and no more than that is pinned down. One instance makes that
+concrete — `ord(D) = 965`, planted `1234`, recovered `269 = 1234 mod 965`.
+`ord(D)` divides the W4 group order on every instance, a further consistency
+check on that order; the recovered scalar is also re-multiplied and checked to
+reproduce `d.D`, so a wrong answer cannot pass by hitting the table.
 
 | `p` | group order | `ord(D)` | recovered | agrees mod `ord(D)` |
 |----|----|----|----|----|
-| 5  | 15712   | 1964  | 1234 | yes |
-| 5  | 15700   | 7850  | 1234 | yes |
-| 5  | 15540   | 7770  | 1234 | yes |
-| 5  | 15440   | 965   | 269  | yes |
-| 7  | 117508  | 58754 | 1234 | yes |
-| 7  | 117568  | 14696 | 1234 | yes |
-| 11 | 1771824 | —     | —    | skipped, group too large to step |
+| 5  | 15712   | 1964   | 1234 | yes |
+| 5  | 15700   | 7850   | 1234 | yes |
+| 5  | 15540   | 7770   | 1234 | yes |
+| 5  | 15440   | 965    | 269  | yes |
+| 7  | 117508  | 58754  | 1234 | yes |
+| 7  | 117568  | 14696  | 1234 | yes |
+| 11 | 1771824 | 885912 | 1234 | yes |
 
-Recovery is exhaustive stepping, not a tuned solver, and the `p = 11` instance
-is **skipped and reported as skipped** rather than stepped through. The point
-is that the model supports the operation and that the logarithm survives the
-transfer; nothing here is a speed claim or a solver result.
+**All seven instances complete; none is skipped.** An earlier revision stepped
+linearly and had to skip `p = 11`, whose order is about `1.77e6`; the tier-1
+review on #2952 suggested baby-step giant-step, which brings the work down to
+`O(sqrt(ord(D)))` group operations and a table of the same size — about 1331
+of each at `p = 11`. A `max_table` cap still skips, and reports as skipped,
+any group whose square root would not fit in memory, and a unit test pins that a
+skipped round-trip never reports `ok`.
+
+This is still not a tuned solver and nothing here is a speed claim: the point is
+that the model supports the operation and that the logarithm survives the
+transfer.
 
 `L(T)` has the cyclic shape `1 + c_3 T^3 + q^3 T^6` on every instance —
 `c_1 = c_2 = c_4 = c_5 = 0` — which is what Frobenius permuting the three

@@ -1214,6 +1214,43 @@ pub fn poly_coeffs_u64(z: &Poly) -> Vec<u64> {
     }
 }
 
+/// Ceiling of the integer square root, at least 1.
+fn isqrt_ceil(n: u64) -> u64 {
+    if n <= 1 {
+        return 1;
+    }
+    let mut r = (n as f64).sqrt() as u64;
+    while r.saturating_mul(r) < n {
+        r += 1;
+    }
+    while r > 1 && (r - 1).saturating_mul(r - 1) >= n {
+        r -= 1;
+    }
+    r.max(1)
+}
+
+/// Trial-division factorisation of `n`, as `(prime, exponent)` pairs. `n` here
+/// is a toy Jacobian order, so trial division to `sqrt(n)` is ample.
+fn factor_u64(mut n: u64) -> Vec<(u64, u32)> {
+    let mut out = Vec::new();
+    let mut q = 2u64;
+    while q.saturating_mul(q) <= n {
+        if n.is_multiple_of(q) {
+            let mut e = 0u32;
+            while n.is_multiple_of(q) {
+                n /= q;
+                e += 1;
+            }
+            out.push((q, e));
+        }
+        q += if q == 2 { 1 } else { 2 };
+    }
+    if n > 1 {
+        out.push((n, 1));
+    }
+    out
+}
+
 /// A planted discrete logarithm carried through the Mumford representation of
 /// the explicit model and recovered again.
 #[derive(Clone, Debug)]
@@ -1229,34 +1266,40 @@ pub struct DlpRoundTrip {
     /// Whether the recovered scalar agrees with the planted one modulo the
     /// divisor's order, which is the most that can be asked of it.
     pub agrees_mod_order: bool,
-    /// Set when the group was too large to step through and nothing was run.
+    /// Set when the baby-step table would not fit under the cap and nothing
+    /// was run.
     pub skipped_too_large: bool,
     /// Whether the round-trip succeeded (false when skipped).
     pub ok: bool,
 }
 
 /// Plant a scalar `d`, compute `d·D` in Mumford form on `Y² = A·B`, and
-/// recover `d` by stepping through the multiples of `D`.
+/// recover `d` by baby-step giant-step in `⟨D⟩`.
 ///
-/// Recovery is by exhaustive stepping, not a tuned solver: the point is that
-/// the model supports the operation and that the logarithm survives the
-/// transfer, not how fast it can be found. Nothing here is a speed claim.
+/// `ord(D)` is computed first, by reducing the group order `N` at each of its
+/// prime factors, which both bounds the search and gives the modulus the answer
+/// is determined to: the recovered scalar agrees with the planted one *modulo
+/// `ord(D)`*, and no more than that is pinned down.
 ///
-/// The same pass that searches for `d·D` also finds `ord(D)`, so the result
-/// can be checked where it is meaningful: the recovered scalar agrees with the
-/// planted one *modulo the order of `D`*, which is all that is determined.
-/// Groups larger than `max_order` are skipped rather than stepped through.
+/// Recovery is baby-step giant-step rather than linear stepping, so the work is
+/// `O(sqrt(ord(D)))` group operations and a table of the same size. That is
+/// what lets every toy instance finish, `p = 11` included. It is still not a
+/// tuned solver and nothing here is a speed claim: the point is that the model
+/// supports the operation and that the logarithm survives the transfer.
+///
+/// `max_table` caps the baby-step table, so a group whose square root would not
+/// fit in memory is skipped and reported as skipped rather than attempted.
 pub fn dlp_round_trip(
     cover: &GhsCoverFq6,
     model: &WeierstrassModel,
     jac: &JacobianOrderCheck,
     planted: u64,
-    max_order: u64,
+    max_table: u64,
     rng: &mut impl rand::RngCore,
 ) -> Result<DlpRoundTrip, RrError> {
     let curve = build_cantor_curve(cover, model)?;
     let n = u64::try_from(jac.jac_order_fp2).map_err(|_| RrError::CantorSetup)?;
-    if n > max_order {
+    if n == 0 || isqrt_ceil(n) > max_table {
         return Ok(DlpRoundTrip {
             group_order: n,
             divisor_order: 0,
@@ -1282,28 +1325,43 @@ pub fn dlp_round_trip(
 
     let target = scalar_mul(&curve, &d, planted);
 
-    // One pass: step the multiples, noting the first hit on the target and the
-    // step at which the divisor returns to the identity.
-    let mut acc = d.clone();
-    let mut first_hit: Option<u64> = None;
-    let mut order = 0u64;
-    for j in 1..=n {
-        if first_hit.is_none() && acc == target {
-            first_hit = Some(j);
+    // ord(D): start from N and divide out each prime factor while the smaller
+    // exponent still annihilates D. ord(D) | N holds by construction.
+    let mut order = n;
+    for (q, _) in factor_u64(n) {
+        while order.is_multiple_of(q) && scalar_mul(&curve, &d, order / q).is_identity() {
+            order /= q;
         }
-        if acc.is_identity() {
-            order = j;
+    }
+    if order == 0 || !scalar_mul(&curve, &d, order).is_identity() {
+        return Err(RrError::CantorSetup);
+    }
+
+    // Baby-step giant-step in ⟨D⟩: j = i·m + r with 0 ≤ r < m.
+    let m = isqrt_ceil(order);
+    let mut table: std::collections::HashMap<super::cantor::Divisor, u64> =
+        std::collections::HashMap::with_capacity(m as usize);
+    let mut baby = super::cantor::Divisor::identity();
+    for r in 0..m {
+        table.entry(baby.clone()).or_insert(r);
+        baby = curve.add_divisors(&baby, &d);
+    }
+    let neg_md = curve.neg_divisor(&scalar_mul(&curve, &d, m));
+    let mut gamma = target.clone();
+    let mut first_hit: Option<u64> = None;
+    for i in 0..=(order / m + 1) {
+        if let Some(&r) = table.get(&gamma) {
+            first_hit = Some((i.saturating_mul(m).saturating_add(r)) % order);
             break;
         }
-        acc = curve.add_divisors(&acc, &d);
+        gamma = curve.add_divisors(&gamma, &neg_md);
     }
-    // j = ord(D) lands on the identity, and d ≡ 0 mod ord(D) hits it there.
-    if first_hit.is_none() && planted.is_multiple_of(order.max(1)) {
-        first_hit = Some(order);
-    }
-    let agrees = match (first_hit, order) {
-        (Some(j), o) if o > 0 => j % o == planted % o,
-        _ => false,
+    // The answer is only determined modulo ord(D), and it must actually be one.
+    let agrees = match first_hit {
+        Some(j) => {
+            j % order == planted % order && scalar_mul(&curve, &d, j) == target
+        }
+        None => false,
     };
     Ok(DlpRoundTrip {
         group_order: n,
