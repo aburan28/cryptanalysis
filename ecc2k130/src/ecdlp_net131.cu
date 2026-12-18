@@ -74,9 +74,7 @@ __global__ void ecdlp_net_eval_list_kernel(Net131Context ctx, const U131 *indice
         if (compute_omega_on_hit) om = net131_omega_from_triple(ctx, idx, um1, u0, up1);
         if (hit_count && hits) {
             uint32_t slot = atomicAdd(hit_count, 1u);
-            if (slot < max_hits) {
-                hits[slot] = NetHit{idx, um1, u0, up1, om};
-            }
+            if (slot < max_hits) { hits[slot] = NetHit{idx, um1, u0, up1, om}; }
         }
     }
     if (out_omega) out_omega[tid] = om;
@@ -107,7 +105,7 @@ __global__ void ecdlp_field_inv_check_kernel(const P131 *in, P131 *out, uint32_t
 // copies instead of the __noinline__ originals.  They must be bit-identical.
 
 __global__ void ecdlp_net_hot_ops_check_kernel(const P131 *__restrict__ in, uint32_t count,
-                                                uint32_t *bad)
+                                               uint32_t *bad)
 {
     const uint32_t tid = blockIdx.x * blockDim.x + threadIdx.x;
     if (tid >= count) return;
@@ -220,8 +218,8 @@ __device__ __noinline__ LaneSeed seed_lane_cold(const Net131Context *ctx_ptr, U1
 // registers across the hot loop; they are the same field elements the stepper
 // holds at that index.
 __device__ __noinline__ void record_range_hit_cold(const Net131Context *ctx_ptr, U131 range_start,
-                                                    uint64_t rel, uint32_t *hit_count,
-                                                    NetHit *hits, uint32_t max_hits)
+                                                   uint64_t rel, uint32_t *hit_count, NetHit *hits,
+                                                   uint32_t max_hits)
 {
     const U131 idx = u131_add_u64(range_start, rel);
     P131 um1, u0, up1;
@@ -252,20 +250,20 @@ ECC_DEV P131 warp_batch_invert(P131 total)
     const uint32_t lane = threadIdx.x & 31u;
     // inc_t = total_0 .. total_t.
     P131 inc = total;
-#pragma unroll
+#    pragma unroll
     for (int d = 1; d < 32; d <<= 1) {
         P131 other = inc;
-#pragma unroll
+#    pragma unroll
         for (int w = 0; w < 5; ++w) other.v[w] = __shfl_up_sync(0xffffffffu, other.v[w], d);
         inc = p131_select(lane >= uint32_t(d), inc, p131_mul_hot(inc, other));
     }
     // P_t = inc_{t-1} (lane 0: the empty product) and T = inc_31.
     P131 p_prev = inc;
-#pragma unroll
+#    pragma unroll
     for (int w = 0; w < 5; ++w) p_prev.v[w] = __shfl_up_sync(0xffffffffu, p_prev.v[w], 1);
     if (lane == 0u) p_prev = p131_one();
     P131 inv_total = inc;
-#pragma unroll
+#    pragma unroll
     for (int w = 0; w < 5; ++w) inv_total.v[w] = __shfl_sync(0xffffffffu, inv_total.v[w], 31);
     inv_total = p131_inv_hot(inv_total);
     // Inclusive reverse scan: a lane holding total_t .. total_u takes the product of
@@ -273,16 +271,16 @@ ECC_DEV P131 warp_batch_invert(P131 total)
     // product for all lanes; the select keeps it where it is meaningful).  Lane t is
     // then left with S_t = total_t .. total_31.
     P131 suf = total;
-#pragma unroll
+#    pragma unroll
     for (int d = 1; d < 32; d <<= 1) {
         P131 other = suf;
-#pragma unroll
+#    pragma unroll
         for (int w = 0; w < 5; ++w) other.v[w] = __shfl_down_sync(0xffffffffu, other.v[w], d);
         suf = p131_select((lane + uint32_t(d)) < 32u, suf, p131_mul_hot(suf, other));
     }
     // S_{t+1} (lane 31: the empty product, 1).
     P131 suf_next;
-#pragma unroll
+#    pragma unroll
     for (int w = 0; w < 5; ++w) suf_next.v[w] = __shfl_down_sync(0xffffffffu, suf.v[w], 1);
     if (lane == 31u) suf_next = p131_one();
     return p131_mul_hot(inv_total, p131_mul_hot(p_prev, suf_next));
@@ -351,12 +349,17 @@ __global__ __launch_bounds__(NET_RANGE_TPB, NET_RANGE_MINB) void ecdlp_net_range
                 const P131 padj = p131_mul_hot(st_d[s], st_b[s]);
                 const P131 usq = p131_sqr(st_c[s]);
                 const P131 usq2 = p131_sqr(st_d[s]);
-                const PolynomialPair t1 = p131_mul_pair_hot(w2_sq, padj, st_c[s]); // (alpha padj, alpha f_m)
-                const PolynomialPair t2 = p131_mul_pair_hot(w3, usq, usq2);        // (beta f_m^2, beta f_{m+1}^2)
+                const PolynomialPair t1 =
+                    p131_mul_pair_hot(w2_sq, padj, st_c[s]); // (alpha padj, alpha f_m)
+                const PolynomialPair t2 =
+                    p131_mul_pair_hot(w3, usq, usq2); // (beta f_m^2, beta f_{m+1}^2)
                 const P131 n2 = p131_add(t1.first, t2.first);
-                const PolynomialPair mk = p131_mul_pair_hot(n2, st_b[s], t1.second);  // (N f_{m-1}, alpha f_m N)
-                const P131 n3 = p131_add(mk.second, p131_mul_hot(t2.second, st_a[s])); // + beta f_{m+1}^2 f_{m-2}
-                const PolynomialPair ef = p131_mul_pair_hot(dinv[s], mk.first, n3);     // (f_{m+2}, f_{m+3})
+                const PolynomialPair mk =
+                    p131_mul_pair_hot(n2, st_b[s], t1.second); // (N f_{m-1}, alpha f_m N)
+                const P131 n3 = p131_add(
+                    mk.second, p131_mul_hot(t2.second, st_a[s])); // + beta f_{m+1}^2 f_{m-2}
+                const PolynomialPair ef =
+                    p131_mul_pair_hot(dinv[s], mk.first, n3); // (f_{m+2}, f_{m+3})
                 const P131 e = ef.first, f = ef.second;
                 // Commit: (a, b, c, d) <- (c, d, f_{m+2}, f_{m+3}).
                 st_a[s] = st_c[s];
@@ -422,7 +425,8 @@ __global__ __launch_bounds__(NET_RANGE_TPB, NET_RANGE_MINB) void ecdlp_net_range
             if ((hits_here >> s) & 1u)
                 record_range_hit_cold(d_ctx, range_start, rb + step, hit_count, hits, max_hits);
             if ((hits_here >> (B + s)) & 1u)
-                record_range_hit_cold(d_ctx, range_start, rb + step + 1u, hit_count, hits, max_hits);
+                record_range_hit_cold(d_ctx, range_start, rb + step + 1u, hit_count, hits,
+                                      max_hits);
         }
         // The event's block recorded both of its steps above, so resume two steps
         // later whatever the event was: a hit at the block's first step leaves
@@ -452,7 +456,8 @@ __global__ __launch_bounds__(128, NET_RAY_LB) void ecdlp_net_bench_ray_kernel(
     uint64_t idx2 = (base_seed.w[2] + ((idx1 < base_seed.w[1]) ? 1ull : 0ull)) | 2ull;
 
     // Only keep the 3 per-bit constants in registers across the loop; reload V/U seed
-    // from L1/constant cache once per outer iter to free 30 registers (zero spills at 3 blocks/SM!).
+    // from L1/constant cache once per outer iter to free 30 registers (zero spills at 3
+    // blocks/SM!).
     const P131 w2_inv = d_ctx->w2_inv;
     const P131 u1_inv = d_ctx->u1_inv;
     const P131 w21_inv = d_ctx->w21_inv;
@@ -522,7 +527,10 @@ static inline F2 f2_from_p131(const P131 &p)
     return F2{{w[0], w[1], w[2] & 7ull}};
 }
 
-static inline P131 f2_to_p131(const F2 &a) { return p131_from_u64x3(a.w[0], a.w[1], a.w[2] & 7ull); }
+static inline P131 f2_to_p131(const F2 &a)
+{
+    return p131_from_u64x3(a.w[0], a.w[1], a.w[2] & 7ull);
+}
 
 static inline void f2_xor_bit(uint64_t acc[5], int bit) { acc[bit >> 6] ^= (1ull << (bit & 63)); }
 static inline int f2_get_bit(const uint64_t acc[5], int bit)
@@ -658,7 +666,8 @@ struct RefNet2 {
     RefNet2(F2 x1_, F2 y1_, F2 x2_, F2 y2_, U131 ell_)
         : x1(x1_), y1(y1_), z1_inv(f2_inv(x1_)), x2(x2_), y2(y2_), ell(ell_),
           l_mod(compute_l_mod_131(ell_))
-    {}
+    {
+    }
 
     F2 det_small(F2 mat[9][9], int n) const
     {
@@ -838,10 +847,14 @@ static bool parse_u131(const char *s, U131 *out)
         for (const char *p = s + 2; *p; ++p) {
             if (*p == '_') continue;
             uint64_t nib = 0;
-            if (*p >= '0' && *p <= '9') nib = uint64_t(*p - '0');
-            else if (*p >= 'a' && *p <= 'f') nib = uint64_t(*p - 'a' + 10);
-            else if (*p >= 'A' && *p <= 'F') nib = uint64_t(*p - 'A' + 10);
-            else return false;
+            if (*p >= '0' && *p <= '9')
+                nib = uint64_t(*p - '0');
+            else if (*p >= 'a' && *p <= 'f')
+                nib = uint64_t(*p - 'a' + 10);
+            else if (*p >= 'A' && *p <= 'F')
+                nib = uint64_t(*p - 'A' + 10);
+            else
+                return false;
             r.w[2] = (r.w[2] << 4) | (r.w[1] >> 60);
             r.w[1] = (r.w[1] << 4) | (r.w[0] >> 60);
             r.w[0] = (r.w[0] << 4) | nib;
@@ -916,8 +929,8 @@ static void gpu_eval_list(const Net131Context &ctx, const std::vector<U131> &ind
         uint32_t copy_n = std::min(hc, max_hits);
         out_hits->resize(copy_n);
         if (copy_n)
-            CUDA_CHECK(
-                cudaMemcpy(out_hits->data(), d_hits, sizeof(NetHit) * copy_n, cudaMemcpyDeviceToHost));
+            CUDA_CHECK(cudaMemcpy(out_hits->data(), d_hits, sizeof(NetHit) * copy_n,
+                                  cudaMemcpyDeviceToHost));
     }
 
     cudaFree(d_idx);
@@ -968,8 +981,7 @@ static double gpu_probe_range(const Net131Context &ctx, U131 range_start, uint64
     const uint32_t target_blocks = uint32_t(sm_count) * 4u;
     const uint64_t max_lanes = uint64_t(target_blocks) * tpb * NET_RANGE_BATCH;
 
-    uint64_t steps_per_lane =
-        force_steps ? force_steps : (rem + max_lanes - 1ull) / max_lanes;
+    uint64_t steps_per_lane = force_steps ? force_steps : (rem + max_lanes - 1ull) / max_lanes;
     if (steps_per_lane < 1ull) steps_per_lane = 1ull;
     // Choose minimum grid covering `rem` at `steps_per_lane`.
     uint64_t lanes_needed = (rem + steps_per_lane - 1ull) / steps_per_lane;
@@ -992,8 +1004,8 @@ static double gpu_probe_range(const Net131Context &ctx, U131 range_start, uint64
     CUDA_CHECK(cudaMemset(d_xor, 0, sizeof(uint32_t)));
     if (out_w_optional) CUDA_CHECK(cudaMalloc(&d_w, sizeof(P131) * size_t(rem)));
 
-    ecdlp_net_range_kernel<NET_RANGE_BATCH><<<blocks, tpb>>>(
-        d_ctx, lin_start, steps_per_lane, rem, d_hc, d_hits, max_hits, d_w, d_xor);
+    ecdlp_net_range_kernel<NET_RANGE_BATCH><<<blocks, tpb>>>(d_ctx, lin_start, steps_per_lane, rem,
+                                                             d_hc, d_hits, max_hits, d_w, d_xor);
     CUDA_CHECK(cudaGetLastError());
     CUDA_CHECK(cudaDeviceSynchronize());
 
@@ -1061,7 +1073,8 @@ static int run_verify(int device)
     check(p131_eq(bridge.cert_to_poly(qx_cert), Q_chal.x) &&
               p131_eq(bridge.cert_to_poly(qy_cert), Q_chal.y),
           "Certicom public poly-basis Q == toPolynomial131(ONB Q)");
-    check(p131_eq(bridge.poly_to_cert(G.x), gx_cert) && p131_eq(bridge.poly_to_cert(Q_chal.y), qy_cert),
+    check(p131_eq(bridge.poly_to_cert(G.x), gx_cert) &&
+              p131_eq(bridge.poly_to_cert(Q_chal.y), qy_cert),
           "poly_to_cert(cert_to_poly(x)) == x round-trip");
 
     // 2. Curve & subgroup order checks in packed_poly.
@@ -1132,7 +1145,8 @@ static int run_verify(int device)
         CUDA_CHECK(cudaMemcpy(&bad, d_bad, sizeof(uint32_t), cudaMemcpyDeviceToHost));
         cudaFree(d_in);
         cudaFree(d_bad);
-        check(bad == 0u, "Stepper's call-free p131_*_hot ops == __noinline__ originals bit-for-bit (1024 elements)");
+        check(bad == 0u, "Stepper's call-free p131_*_hot ops == __noinline__ originals bit-for-bit "
+                         "(1024 elements)");
     }
 
     // 4. Known multiples Q = [k]G (small, medium, and full 130-bit scalars):
@@ -1171,14 +1185,10 @@ static int run_verify(int device)
 
         // Test indices: k-1, k, k+1, plus non-solutions 0, 1, 4, 19, and a random 130-bit index.
         std::vector<U131> test_i = {
-            u131_sub_u64(ts.k, 1ull),
-            ts.k,
-            u131_add_u64(ts.k, 1ull),
-            u131_from_u64(0ull),
-            u131_from_u64(1ull),
-            u131_from_u64(4ull),
-            u131_from_u64(19ull),
-            u131_add_u64(k_130_a, 777ull),
+            u131_sub_u64(ts.k, 1ull), ts.k,
+            u131_add_u64(ts.k, 1ull), u131_from_u64(0ull),
+            u131_from_u64(1ull),      u131_from_u64(4ull),
+            u131_from_u64(19ull),     u131_add_u64(k_130_a, 777ull),
         };
 
         std::vector<P131> gpu_w, gpu_om;
@@ -1231,10 +1241,9 @@ static int run_verify(int device)
         check(net131_context_init(&ctx, G, Q_chal, ell),
               "Net131Context init for real Certicom challenge (G, Q)");
 
-        certicom_ref::RefNet2 ref(certicom_ref::f2_from_p131(gx_cert),
-                                  certicom_ref::f2_from_p131(gy_cert),
-                                  certicom_ref::f2_from_p131(qx_cert),
-                                  certicom_ref::f2_from_p131(qy_cert), ell);
+        certicom_ref::RefNet2 ref(
+            certicom_ref::f2_from_p131(gx_cert), certicom_ref::f2_from_p131(gy_cert),
+            certicom_ref::f2_from_p131(qx_cert), certicom_ref::f2_from_p131(qy_cert), ell);
 
         std::vector<U131> chal_idx = {
             u131_from_u64(0ull),
@@ -1298,8 +1307,8 @@ static int run_verify(int device)
                 chal_ok = false;
             }
         }
-        check(chal_ok,
-              "Real Certicom challenge (G,Q): GPU ray == GPU 2D == Certicom-basis ref (incl. 260-bit)");
+        check(chal_ok, "Real Certicom challenge (G,Q): GPU ray == GPU 2D == Certicom-basis ref "
+                       "(incl. 260-bit)");
     }
 
     // 6. Batched linear range kernel vs DoubleAndAdd list kernel:
@@ -1353,8 +1362,8 @@ static int run_verify(int device)
         bool hit_ok = (hits.size() == 1 && u131_cmp(hits[0].index, k_planted) == 0 &&
                        p131_is_zero(hits[0].u_0) && !p131_is_zero(hits[0].omega) &&
                        pt_eq(pt_mul(G, hits[0].index), Q_planted));
-        check(eq && hit_ok,
-              "Range stepper 130-bit window (4096 pts) == DoubleAndAdd & recovers planted 130-bit k + Omega");
+        check(eq && hit_ok, "Range stepper 130-bit window (4096 pts) == DoubleAndAdd & recovers "
+                            "planted 130-bit k + Omega");
     }
 
     // 7. Stepper stress: many Somos-4 steps per lane, a planted 130-bit hit in the
@@ -1406,8 +1415,8 @@ static int run_verify(int device)
                 eq = eq && hits.empty();
             }
             char msg[200];
-            snprintf(msg, sizeof(msg), "Stepper stress: %s == DoubleAndAdd bit-for-bit (hits=%zu)", tc.label,
-                     hits.size());
+            snprintf(msg, sizeof(msg), "Stepper stress: %s == DoubleAndAdd bit-for-bit (hits=%zu)",
+                     tc.label, hits.size());
             check(eq, msg);
         }
     }
@@ -1453,8 +1462,7 @@ static int run_dump_vectors(int device)
     U131 kbig = {{0x123456789abcdef1ull, 0x0ull, 0x2ull}};
     dump_case("Q=[kbig]G", pt_mul(G, kbig),
               {u131_sub_u64(kbig, 1ull), kbig, u131_add_u64(kbig, 1ull)});
-    dump_case("Q=challenge", Q_chal,
-              {u131_from_u64(3ull), u131_from_u64(100ull), kbig});
+    dump_case("Q=challenge", Q_chal, {u131_from_u64(3ull), u131_from_u64(100ull), kbig});
     return 0;
 }
 
@@ -1562,8 +1570,8 @@ static int run_bench(int device, double target_secs)
         U131 start = {{0x100000000ull, 0x0ull, 0x1ull}};
 
         // Warmup.
-        ecdlp_net_range_kernel<NET_RANGE_BATCH>
-            <<<blocks, tpb>>>(d_ctx, start, 64ull, lanes * 64ull, d_hc, d_hits, 64u, nullptr, d_xor);
+        ecdlp_net_range_kernel<NET_RANGE_BATCH><<<blocks, tpb>>>(d_ctx, start, 64ull, lanes * 64ull,
+                                                                 d_hc, d_hits, 64u, nullptr, d_xor);
         CUDA_CHECK(cudaDeviceSynchronize());
 
         uint64_t total_evals = 0;
@@ -1617,39 +1625,37 @@ static int run_bench(int device, double target_secs)
 // Zhang Section 4 GPU Sphere Sum & Section 4.4 Witness Extraction (--sphere-solve)
 // ============================================================================
 
-__global__ void ecdlp_net_sphere_sum_kernel(const Net131Context *__restrict__ d_ctx,
-                                            const U131 *__restrict__ d_indices, uint32_t n,
-                                            unsigned long long *__restrict__ d_xor_sum3)
+// Batched Zhang Section 4 sphere-sum kernel: evaluates all points across
+// `num_buckets` independent sphere queries in ONE launch, XOR-accumulating
+// Omega((idx, -1)) into `d_bucket_sums[bucket * 3 + 0..2]`.
+__global__ void ecdlp_net_sphere_batched_kernel(const Net131Context *__restrict__ d_ctx,
+                                                const U131 *__restrict__ d_indices,
+                                                const uint16_t *__restrict__ d_buckets, uint32_t n,
+                                                unsigned long long *__restrict__ d_bucket_sums)
 {
     const uint32_t tid = blockIdx.x * blockDim.x + threadIdx.x;
-    P131 om = p131_zero();
-    if (tid < n) {
-        const U131 idx = d_indices[tid];
-        P131 wm1, w0, wp1;
-        net131_eval_ray(*d_ctx, idx, &wm1, &w0, &wp1);
-        if (__builtin_expect(p131_is_zero(w0), 0)) {
-            om = net131_omega_from_triple(*d_ctx, idx, wm1, w0, wp1);
-        }
-    }
-
-    unsigned long long v0 = om.v[0], v1 = om.v[1], v2 = om.v[2];
-    for (int offset = 16; offset > 0; offset >>= 1) {
-        v0 ^= __shfl_down_sync(0xffffffffu, v0, offset);
-        v1 ^= __shfl_down_sync(0xffffffffu, v1, offset);
-        v2 ^= __shfl_down_sync(0xffffffffu, v2, offset);
-    }
-    if ((threadIdx.x & 31u) == 0u) {
-        if (v0) atomicXor(&d_xor_sum3[0], v0);
-        if (v1) atomicXor(&d_xor_sum3[1], v1);
-        if (v2) atomicXor(&d_xor_sum3[2], v2);
+    if (tid >= n) return;
+    const U131 idx = d_indices[tid];
+    P131 wm1, w0, wp1;
+    net131_eval_ray(*d_ctx, idx, &wm1, &w0, &wp1);
+    if (__builtin_expect(p131_is_zero(w0), 0)) {
+        const P131 om = net131_omega_from_triple(*d_ctx, idx, wm1, w0, wp1);
+        const uint32_t b = uint32_t(d_buckets[tid]);
+        if (om.v[0]) atomicXor(&d_bucket_sums[b * 3u + 0u], (unsigned long long)om.v[0]);
+        if (om.v[1]) atomicXor(&d_bucket_sums[b * 3u + 1u], (unsigned long long)om.v[1]);
+        if (om.v[2]) atomicXor(&d_bucket_sums[b * 3u + 2u], (unsigned long long)om.v[2]);
     }
 }
 
 static void enum_sphere_recursive(int dim, int rem_j, const std::vector<U131> &b_pows,
-                                  U131 cur_center, const U131 &ell, std::vector<U131> *out)
+                                  U131 cur_center, const U131 &ell, uint16_t bucket_id,
+                                  std::vector<U131> *out_pts, std::vector<uint16_t> *out_buckets)
 {
     if (dim == 0) {
-        if (rem_j == 0) out->push_back(cur_center);
+        if (rem_j == 0) {
+            out_pts->push_back(cur_center);
+            out_buckets->push_back(bucket_id);
+        }
         return;
     }
     int max_x = 0;
@@ -1659,7 +1665,8 @@ static void enum_sphere_recursive(int dim, int rem_j, const std::vector<U131> &b
         uint64_t ax = (x < 0) ? uint64_t(-x) : uint64_t(x);
         U131 term = u131_mul_u64(bp, ax);
         U131 next_c = u131_add_signed_mod_ell(cur_center, term, x < 0, ell);
-        enum_sphere_recursive(dim - 1, rem_j - x * x, b_pows, next_c, ell, out);
+        enum_sphere_recursive(dim - 1, rem_j - x * x, b_pows, next_c, ell, bucket_id, out_pts,
+                              out_buckets);
     }
 }
 
@@ -1675,6 +1682,9 @@ struct SphereSolveStats {
 
 // Coordinate-only Zhang Section 4 sphere solver on GPU: receives ONLY (G, Q)
 // curve coordinates, center C, radix B, dimension k0, and norm ceiling j_max.
+// Batches all J in [0, j_max] in Phase 1 into ONE GPU launch, and all
+// candidate digits x in [-max_x, max_x] per coordinate in Phase 2 into ONE
+// GPU launch per digit.
 static SphereSolveStats gpu_sphere_solve_coord_only(const PolyPoint &G, const PolyPoint &Q,
                                                     const U131 &center, uint64_t radix_b, int k0,
                                                     int j_max)
@@ -1714,50 +1724,74 @@ static SphereSolveStats gpu_sphere_solve_coord_only(const PolyPoint &G, const Po
     }
 
     Net131Context *d_ctx = nullptr;
-    unsigned long long *d_sum3 = nullptr;
+    unsigned long long *d_sums = nullptr;
     U131 *d_idx = nullptr;
+    uint16_t *d_bkt = nullptr;
     size_t d_cap = 0;
+    size_t d_sum_buckets = 0;
 
     CUDA_CHECK(cudaMalloc(&d_ctx, sizeof(Net131Context)));
     CUDA_CHECK(cudaMemcpy(d_ctx, &h_ctx, sizeof(Net131Context), cudaMemcpyHostToDevice));
-    CUDA_CHECK(cudaMalloc(&d_sum3, sizeof(unsigned long long) * 3));
 
     std::vector<U131> pts;
-    auto eval_sphere_gpu = [&](int dim, int j_norm, U131 c_cur) -> P131 {
-        pts.clear();
-        enum_sphere_recursive(dim, j_norm, b_pows, c_cur, ell, &pts);
-        if (pts.empty()) return p131_zero();
+    std::vector<uint16_t> bkts;
+    std::vector<unsigned long long> h_sums;
+
+    auto run_batched_buckets = [&](uint32_t num_buckets) -> std::vector<P131> {
+        std::vector<P131> res(num_buckets, p131_zero());
+        if (pts.empty() || num_buckets == 0) return res;
         st.sphere_queries += 1;
         st.total_points_evaluated += pts.size();
         if (pts.size() > d_cap) {
             if (d_idx) cudaFree(d_idx);
+            if (d_bkt) cudaFree(d_bkt);
             d_cap = std::max(pts.size(), size_t(4096));
             CUDA_CHECK(cudaMalloc(&d_idx, sizeof(U131) * d_cap));
+            CUDA_CHECK(cudaMalloc(&d_bkt, sizeof(uint16_t) * d_cap));
         }
-        CUDA_CHECK(cudaMemcpy(d_idx, pts.data(), sizeof(U131) * pts.size(), cudaMemcpyHostToDevice));
-        CUDA_CHECK(cudaMemset(d_sum3, 0, sizeof(unsigned long long) * 3));
+        if (num_buckets > d_sum_buckets) {
+            if (d_sums) cudaFree(d_sums);
+            d_sum_buckets = std::max<size_t>(num_buckets, 64);
+            CUDA_CHECK(cudaMalloc(&d_sums, sizeof(unsigned long long) * 3 * d_sum_buckets));
+        }
+        CUDA_CHECK(
+            cudaMemcpy(d_idx, pts.data(), sizeof(U131) * pts.size(), cudaMemcpyHostToDevice));
+        CUDA_CHECK(
+            cudaMemcpy(d_bkt, bkts.data(), sizeof(uint16_t) * bkts.size(), cudaMemcpyHostToDevice));
+        CUDA_CHECK(cudaMemset(d_sums, 0, sizeof(unsigned long long) * 3 * num_buckets));
         const uint32_t n = uint32_t(pts.size());
         const uint32_t tpb = 128u;
         const uint32_t blocks = (n + tpb - 1u) / tpb;
-        ecdlp_net_sphere_sum_kernel<<<blocks, tpb>>>(d_ctx, d_idx, n, d_sum3);
+        ecdlp_net_sphere_batched_kernel<<<blocks, tpb>>>(d_ctx, d_idx, d_bkt, n, d_sums);
         CUDA_CHECK(cudaGetLastError());
-        unsigned long long h_sum[3] = {0, 0, 0};
-        CUDA_CHECK(cudaMemcpy(h_sum, d_sum3, sizeof(unsigned long long) * 3, cudaMemcpyDeviceToHost));
-        return P131{{uint64_t(h_sum[0]), uint64_t(h_sum[1]), uint64_t(h_sum[2])}};
+        h_sums.resize(size_t(num_buckets) * 3);
+        CUDA_CHECK(cudaMemcpy(h_sums.data(), d_sums, sizeof(unsigned long long) * 3 * num_buckets,
+                              cudaMemcpyDeviceToHost));
+        for (uint32_t b = 0; b < num_buckets; ++b) {
+            res[b] = P131{{uint64_t(h_sums[b * 3u + 0u]), uint64_t(h_sums[b * 3u + 1u]),
+                           uint64_t(h_sums[b * 3u + 2u])}};
+        }
+        return res;
     };
 
-    // Phase 1 (Section 4.3): sweep J = 0 .. j_max until sphere sum S(C, J, k0) != 0.
+    // Phase 1 (Section 4.3): batch all J = 0 .. j_max in ONE GPU launch.
+    pts.clear();
+    bkts.clear();
+    for (int j = 0; j <= j_max; ++j) {
+        enum_sphere_recursive(k0, j, b_pows, center, ell, uint16_t(j), &pts, &bkts);
+    }
+    std::vector<P131> p1_sums = run_batched_buckets(uint32_t(j_max + 1));
     int hit_j = -1;
     for (int j = 0; j <= j_max; ++j) {
-        P131 s_val = eval_sphere_gpu(k0, j, center);
-        if (!p131_is_zero(s_val)) {
+        if (!p131_is_zero(p1_sums[size_t(j)])) {
             hit_j = j;
             break;
         }
     }
 
     if (hit_j >= 0) {
-        // Phase 2 (Section 4.4): digit-by-digit witness extraction from d = k0-1 down to 0.
+        // Phase 2 (Section 4.4): batch all candidate digits x in [-max_x, max_x]
+        // into ONE GPU launch per coordinate d = k0-1 down to 0.
         st.digits.assign(size_t(k0), 0);
         U131 cur_c = center;
         int rem_j = hit_j;
@@ -1765,17 +1799,27 @@ static SphereSolveStats gpu_sphere_solve_coord_only(const PolyPoint &G, const Po
         for (int d = k0 - 1; d >= 0; --d) {
             int max_x = 0;
             while ((max_x + 1) * (max_x + 1) <= rem_j) ++max_x;
-            bool digit_locked = false;
+            pts.clear();
+            bkts.clear();
+            std::vector<int> cand_x;
+            std::vector<U131> cand_centers;
             for (int x = -max_x; x <= max_x; ++x) {
                 if (d == 0 && x * x != rem_j) continue;
                 uint64_t ax = (x < 0) ? uint64_t(-x) : uint64_t(x);
                 U131 term = u131_mul_u64(b_pows[size_t(d)], ax);
                 U131 cand_c = u131_add_signed_mod_ell(cur_c, term, x < 0, ell);
-                P131 sub_s = eval_sphere_gpu(d, rem_j - x * x, cand_c);
-                if (!p131_is_zero(sub_s)) {
-                    st.digits[size_t(d)] = x;
-                    cur_c = cand_c;
-                    rem_j -= x * x;
+                uint16_t bid = uint16_t(cand_x.size());
+                cand_x.push_back(x);
+                cand_centers.push_back(cand_c);
+                enum_sphere_recursive(d, rem_j - x * x, b_pows, cand_c, ell, bid, &pts, &bkts);
+            }
+            std::vector<P131> sub_sums = run_batched_buckets(uint32_t(cand_x.size()));
+            bool digit_locked = false;
+            for (size_t bi = 0; bi < cand_x.size(); ++bi) {
+                if (!p131_is_zero(sub_sums[bi])) {
+                    st.digits[size_t(d)] = cand_x[bi];
+                    cur_c = cand_centers[bi];
+                    rem_j -= cand_x[bi] * cand_x[bi];
                     digit_locked = true;
                     break;
                 }
@@ -1793,7 +1837,8 @@ static SphereSolveStats gpu_sphere_solve_coord_only(const PolyPoint &G, const Po
     }
 
     if (d_idx) cudaFree(d_idx);
-    cudaFree(d_sum3);
+    if (d_bkt) cudaFree(d_bkt);
+    if (d_sums) cudaFree(d_sums);
     cudaFree(d_ctx);
     st.elapsed_sec = now_seconds() - t0;
     return st;
@@ -1868,7 +1913,8 @@ static int run_sphere_solve(int device)
         if (!match) ++fails;
     }
 
-    // Case 3: Absent / out-of-ball negative control (real Certicom challenge Q at center=1000, J<=8).
+    // Case 3: Absent / out-of-ball negative control (real Certicom challenge Q at center=1000,
+    // J<=8).
     {
         PolyPoint Q_chal = ecc2k130_challenge_Q_poly();
         SphereSolveStats st =
@@ -1876,9 +1922,8 @@ static int run_sphere_solve(int device)
         bool ok_absent = !st.found;
         printf("  [%s] Case 3 (Absent negative control on challenge Q, k0=4, J<=8): found=%d "
                "queries=%llu pts=%llu time=%.4f s\n",
-               ok_absent ? "PASS" : "FAIL", st.found ? 1 : 0,
-               (unsigned long long)st.sphere_queries, (unsigned long long)st.total_points_evaluated,
-               st.elapsed_sec);
+               ok_absent ? "PASS" : "FAIL", st.found ? 1 : 0, (unsigned long long)st.sphere_queries,
+               (unsigned long long)st.total_points_evaluated, st.elapsed_sec);
         if (!ok_absent) ++fails;
     }
 
@@ -1964,7 +2009,8 @@ static void print_usage(const char *prog)
            "  --bench [--seconds S]        Benchmark DoubleAndAdd and batched range probing\n"
            "  --sphere-solve               Run coordinate-only Zhang Sec. 4 GPU sphere-sum solver\n"
            "  --probe-range START:COUNT    Scan [START, START+COUNT) for W_{(i,-1)} == 0\n"
-           "    [--target-k K]             Optional known-scalar target Q=[K]G (default: challenge Q)\n"
+           "    [--target-k K]             Optional known-scalar target Q=[K]G (default: challenge "
+           "Q)\n"
            "  --dump-vectors               Print Certicom-basis hex outputs for Rust cross-check\n"
            "  --device N                   CUDA device index (default: 0)\n",
            prog);
@@ -1982,14 +2028,22 @@ int main(int argc, char **argv)
     const char *target_k = nullptr;
 
     for (int i = 1; i < argc; ++i) {
-        if (strcmp(argv[i], "--verify") == 0) do_verify = true;
-        else if (strcmp(argv[i], "--bench") == 0) do_bench = true;
-        else if (strcmp(argv[i], "--sphere-solve") == 0) do_sphere = true;
-        else if (strcmp(argv[i], "--dump-vectors") == 0) do_dump = true;
-        else if (strcmp(argv[i], "--device") == 0 && i + 1 < argc) device = atoi(argv[++i]);
-        else if (strcmp(argv[i], "--seconds") == 0 && i + 1 < argc) bench_secs = atof(argv[++i]);
-        else if (strcmp(argv[i], "--probe-range") == 0 && i + 1 < argc) probe_spec = argv[++i];
-        else if (strcmp(argv[i], "--target-k") == 0 && i + 1 < argc) target_k = argv[++i];
+        if (strcmp(argv[i], "--verify") == 0)
+            do_verify = true;
+        else if (strcmp(argv[i], "--bench") == 0)
+            do_bench = true;
+        else if (strcmp(argv[i], "--sphere-solve") == 0)
+            do_sphere = true;
+        else if (strcmp(argv[i], "--dump-vectors") == 0)
+            do_dump = true;
+        else if (strcmp(argv[i], "--device") == 0 && i + 1 < argc)
+            device = atoi(argv[++i]);
+        else if (strcmp(argv[i], "--seconds") == 0 && i + 1 < argc)
+            bench_secs = atof(argv[++i]);
+        else if (strcmp(argv[i], "--probe-range") == 0 && i + 1 < argc)
+            probe_spec = argv[++i];
+        else if (strcmp(argv[i], "--target-k") == 0 && i + 1 < argc)
+            target_k = argv[++i];
         else if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
             print_usage(argv[0]);
             return 0;
