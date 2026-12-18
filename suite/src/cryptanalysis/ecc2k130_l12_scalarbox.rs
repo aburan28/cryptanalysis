@@ -11,6 +11,7 @@ use crate::cryptanalysis::ecc2k130_l12_packphase::packed_term_to_phase;
 use crate::cryptanalysis::ecc2k130_l12_evaluator::{evaluate_damped_phase, EvaluationConfig};
 use crate::cryptanalysis::ecc2k130_l12_scalar::crt_centered;
 use crate::cryptanalysis::ecc2k130_l12_phase::QuadraticPhase;
+use crate::cryptanalysis::ecc2k130_l12_fourier::C64;
 use crate::cryptanalysis::ecc2k130_l12_section7_bridge::{evaluate_phase_box_certified, evaluate_phase_box_certified_with_bound, evaluate_phase_box_fast, evaluate_phase_box_section7, Section7BoxConfig};
 use crate::cryptanalysis::ecc2k130_l12_digitprefix::digit_box_prefix_sum;
 use crate::cryptanalysis::ecc2k130_l12_prefix::{PrefixOracle, PrefixShift};
@@ -184,7 +185,10 @@ where
             wu_im += wj as f64 * ang.sin();
         }
         let phase = packed_term_to_phase(term, ell, generator, bases, u)?;
-        let (su_re, su_im) = phase_eval(&phase)?;
+        let (su_re, su_im, _) = evaluate_phase_sum_contracted(&phase, |p| {
+            let (r, i) = phase_eval(p)?;
+            Ok((r, i, 0.0))
+        })?;
         acc_re += wu_re * su_re - wu_im * su_im;
         acc_im += wu_re * su_im + wu_im * su_re;
     }
@@ -199,6 +203,123 @@ where
     }
     let inv_prod = mod_pow(prod_bases, -1, ell);
     Ok(((z_mod as u128 * inv_prod as u128) % ell as u128) as u64)
+}
+
+/// If an axis appears only linearly in the quadratic phase (zero row/column
+/// in the quadratic matrix), contract that axis analytically.  Returns the
+/// reduced phase, the removed `(length, linear_numerator)` list, and whether
+/// contraction happened.
+pub fn contract_linear_phase_axes(
+    phase: &QuadraticPhase,
+) -> Result<(QuadraticPhase, Vec<(u64, i64)>), String> {
+    let dim = phase.dim;
+    let mut linear_axes = Vec::new();
+    let mut kept = Vec::new();
+    for k in 0..dim {
+        let linear = (0..dim).all(|j| phase.f[k][j] == 0 && phase.f[j][k] == 0);
+        if linear {
+            linear_axes.push(k);
+        } else {
+            kept.push(k);
+        }
+    }
+    if linear_axes.is_empty() {
+        return Ok((phase.clone(), Vec::new()));
+    }
+    let mut removed = Vec::with_capacity(linear_axes.len());
+    let mut new_c0 = phase.c0 as i128;
+    for &k in &linear_axes {
+        removed.push((phase.box_axes[k].len, phase.v[k]));
+        new_c0 += (phase.v[k] as i128) * (phase.box_axes[k].low as i128);
+    }
+    let new_dim = kept.len();
+    let mut nf = vec![vec![0i64; new_dim]; new_dim];
+    let mut nv = vec![0i64; new_dim];
+    let mut naxes = Vec::with_capacity(new_dim);
+    for (a, &ia) in kept.iter().enumerate() {
+        nv[a] = phase.v[ia];
+        naxes.push(phase.box_axes[ia].clone());
+        for (b, &ib) in kept.iter().enumerate() {
+            nf[a][b] = phase.f[ia][ib];
+        }
+    }
+    let reduced = QuadraticPhase::new(
+        new_dim,
+        phase.modulus,
+        nf,
+        nv,
+        new_c0 as i64,
+        naxes,
+    )?;
+    Ok((reduced, removed))
+}
+
+fn c64_exp_i(theta: f64) -> C64 {
+    C64::new(theta.cos(), theta.sin())
+}
+
+fn geometric_phase_factor(len: u64, slope_num: i64, modulus: u64) -> (C64, f64) {
+    if len == 0 {
+        return (C64::zero(), 0.0);
+    }
+    let m = modulus as f64;
+    let mut sn = slope_num as i128 % modulus as i128;
+    if sn < 0 { sn += modulus as i128; }
+    let theta = 2.0 * std::f64::consts::PI * (sn as f64) / m;
+    let half = 0.5 * theta;
+    let s_half = half.sin();
+    let (val, err) = if s_half.abs() < 1e-14 || len == 1 {
+        (C64::new(len as f64, 0.0), 64.0 * f64::EPSILON * (len as f64))
+    } else {
+        let r = c64_exp_i(theta);
+        let rn = c64_exp_i(theta * (len as f64));
+        let one = C64::new(1.0, 0.0);
+        let num = one.add(C64::new(-rn.re, -rn.im));
+        let den = one.add(C64::new(-r.re, -r.im));
+        let den_abs = (den.re * den.re + den.im * den.im).sqrt();
+        let mut v = num.mul(C64::new(den.re / den_abs.powi(2), -den.im / den_abs.powi(2)));
+        let vabs = (v.re * v.re + v.im * v.im).sqrt();
+        // Conservative f64/trigonometric error allowance for the closed form.
+        let e = 128.0 * f64::EPSILON * (len as f64) * (vabs + 1.0) / den_abs.max(1.0);
+        (v, e)
+    };
+    val.abs();
+    (val, err)
+}
+
+/// Evaluate a phase sum after analytically contracting all linear-only axes.
+/// Returns `(re, im, certified_error_bound)`.
+pub fn evaluate_phase_sum_contracted<F>(
+    phase: &QuadraticPhase,
+    mut phase_eval: F,
+) -> Result<(f64, f64, f64), String>
+where
+    F: FnMut(&QuadraticPhase) -> Result<(f64, f64, f64), String>,
+{
+    let (reduced, removed) = contract_linear_phase_axes(phase)?;
+    let (sr, si, se) = if reduced.dim == 0 {
+        let m = reduced.modulus as i128;
+        let mut c = reduced.c0 as i128 % m;
+        if c < 0 { c += m; }
+        let ang = 2.0 * std::f64::consts::PI * (c as f64) / (reduced.modulus as f64);
+        (ang.cos(), ang.sin(), 0.0)
+    } else {
+        phase_eval(&reduced)?
+    };
+    let s_mag = (sr * sr + si * si).sqrt() + se;
+    let mut fac = C64::new(1.0, 0.0);
+    let mut efac = 0.0f64;
+    for (len, slope) in removed {
+        let (g, eg) = geometric_phase_factor(len, slope, phase.modulus);
+        let f_abs = (fac.re * fac.re + fac.im * fac.im).sqrt();
+        let g_abs = (g.re * g.re + g.im * g.im).sqrt();
+        efac = f_abs * eg + g_abs * efac + eg * efac;
+        fac = fac.mul(g);
+    }
+    let val = fac.mul(C64::new(sr, si));
+    let fac_abs = (fac.re * fac.re + fac.im * fac.im).sqrt();
+    let err = fac_abs * se + s_mag * efac + se * efac;
+    Ok((val.re, val.im, err))
 }
 
 /// Scalar box reconstruction with a certified per-frequency complex error
@@ -254,7 +375,7 @@ where
         }
         let wnorm = (wu_re * wu_re + wu_im * wu_im).sqrt();
         let phase = packed_term_to_phase(term, ell, generator, bases, u)?;
-        let (su_re, su_im, e_u) = phase_eval(&phase)?;
+        let (su_re, su_im, e_u) = evaluate_phase_sum_contracted(&phase, &mut phase_eval)?;
         if !(su_re.is_finite() && su_im.is_finite() && e_u.is_finite() && e_u >= 0.0) {
             return Err("invalid certified phase evaluator result".into());
         }
@@ -1118,6 +1239,43 @@ mod tests {
         );
         assert!(box_count.get() > 0 && term_count.get() > 0);
         let _ = BigUint::from_str("0");
+    }
+
+    #[test]
+    fn linear_phase_axis_contraction_matches_direct_and_handles_huge_axis() {
+        use crate::cryptanalysis::ecc2k130_l12_phase::{BoxAxis, QuadraticPhase};
+        let phase = QuadraticPhase::new(
+            2,
+            101,
+            vec![vec![0i64, 0], vec![0, 3]],
+            vec![7i64, 5],
+            9,
+            vec![BoxAxis { low: 0, len: 200 }, BoxAxis { low: 0, len: 3 }],
+        ).unwrap();
+        let (red, removed) = super::contract_linear_phase_axes(&phase).unwrap();
+        assert_eq!(red.dim, 1);
+        assert_eq!(removed, vec![(200u64, 7i64)]);
+        let (rr, ri, _) = super::evaluate_phase_sum_contracted(&phase, |p| {
+            let (r, i) = p.naive_sum();
+            Ok((r, i, 1e-9))
+        }).unwrap();
+        let (dr, di) = phase.naive_sum();
+        assert!((rr - dr).abs() < 1e-8, "re {rr} vs {dr}");
+        assert!((ri - di).abs() < 1e-8, "im {ri} vs {di}");
+        // A huge linear axis is contracted to a one-dimensional small box.
+        let huge = QuadraticPhase::new(
+            2,
+            101,
+            vec![vec![0i64, 0], vec![0, 3]],
+            vec![7i64, 5],
+            9,
+            vec![BoxAxis { low: 0, len: 1_000_000_000 }, BoxAxis { low: 0, len: 3 }],
+        ).unwrap();
+        let (hr, hi, he) = super::evaluate_phase_sum_contracted(&huge, |p| {
+            let (r, i) = p.naive_sum();
+            Ok((r, i, 1e-9))
+        }).unwrap();
+        assert!(hr.is_finite() && hi.is_finite() && he.is_finite());
     }
 
 }
