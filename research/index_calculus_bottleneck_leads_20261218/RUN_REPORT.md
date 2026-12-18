@@ -13,3 +13,7 @@
 ## Evidence limits
 
 No new experiment, benchmark, proof, or PCC claim has been run. Mythos must evaluate actual outcomes rather than treat every proposed route as unexplored. A report is promoted only after complete output, independent review, and prose-lint checks.
+
+## Mythos 5.2 outcome
+
+The evidence-review request returned `status=refused`, `stop_reason=refusal`, category `cryptanalysis`, with zero output tokens. Batch ID `msgbatch_01NkJ59uMsAGWLENFfqNcLK6`. The API explanation was: “Claude's cryptanalysis classifiers flagged this message. These classifiers sometimes over-flag allowed work, and we're improving them to reduce incorrect flags.” No fallback model was used. The bottleneck lead-checking requirement remains unresolved.
