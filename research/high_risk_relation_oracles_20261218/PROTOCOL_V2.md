@@ -71,11 +71,11 @@ Input: m points in short-model coordinates, A_max (default 2²⁰), budget. Nume
 
 **Ladder.** B_k = 64·2^k, k = 0,…,6; guard g = 16. At rung k: ω₁ (real period) by AGM; elliptic logs ψ_i ∈ [0,ω₁) with certified absolute error < 2^{−B_k−g}. Disconnected E(R) (all fixtures): default uses ψ(2P_i), on the identity component; a stable candidate a is then certified on Σa_iP_i itself (2-torsion is torsion). The component-bit/ω₂ variant is optional and preregistered.
 
-**Lattice.** Rows r_i = [e_i | 0 | ⌊2^{B_k}ψ_i⌉], i = 1..m, and r_ω = [0 | 1 | ⌊2^{B_k}ω₁⌉], big-integer entries; LLL with δ = 99/100 (BKZ optional, block size preregistered). Extract (a,k,ε) with ‖a‖_∞ ≤ A_max; sign-normalize (first nonzero a_i > 0); deduplicate. Residual ρ_j(a,k) := |Σa_iψ_i − kω₁| at rung j (distance to the period lattice); error bound E_j := (‖a‖₁+|k|)·2^{−B_j−g}.
+**Lattice.** Rows r_i = [e_i | 0 | ⌊2^{B_k}ψ_i⌉], i = 1..m, and r_ω = [0 | 1 | ⌊2^{B_k}ω₁⌉], big-integer entries; LLL with δ = 99/100 (BKZ optional, block size preregistered). Require a != 0 before any sign normalization, stability test, certification, HNF construction, or count; explicitly reject the all-zero relation and add a unit control proving the period row cannot become certified. Then extract (a,k,ε) with ‖a‖_∞ ≤ A_max; sign-normalize (first nonzero a_i > 0); deduplicate. Residual ρ_j(a,k) := |Σa_iψ_i − kω₁| at rung j (distance to the period lattice); error bound E_j := (‖a‖₁+|k|)·2^{−B_j−g}.
 
 **Ladder-stable** iff the identical sign-normalized (a,k) is extracted at three consecutive rungs j−2, j−1, j, with ρ_j ≤ 2⁸·E_j and ρ_j ≤ 2^{−(B_j−B_{j−1})+8}·ρ_{j−1} at each step. Only ladder-stable candidates go to `certify_relation_mod_torsion`; all others are billed failures. Stability is a filter, never a certificate.
 
-**Height-lattice alternative (optional).** Gram matrix Ĥ of canonical-height pairings with entrywise error η_j; Cholesky Ĥ = LLᵀ in arbitrary precision, required to succeed with every pivot > m·η_j (else the rung is skipped); rows [e_i | ⌊2^{B_j}L_i⌉]; residual aᵀĤa with bound ‖a‖₁²·η_j; same stability rule.
+**Height-lattice alternative.** Excluded from this panel: entrywise Gram error and computed Cholesky pivots do not provide a rigorous positive-definiteness certificate after quotient/update rounding. No Cholesky route is used.
 
 **Per rung:** candidates, ladder-stable, certified, stable-but-uncertified (approximate dependencies — not recovery), uncertifiable-within-budget, cost per certified relation.
 
@@ -87,7 +87,7 @@ The oracle receives `PublicInstance` (plus `lift_hint` in the best-case family),
 
 **Empirical null = matched direct baseline.** On the identical points S = F ∪ {P,Q} (m points) and identical box ‖a‖_∞ ≤ A: meet-in-the-middle over two coordinate halves (x-coordinate keys, negation folded), costing (2A+1)^{⌈m/2⌉} group ops and (2A+1)^{⌊m/2⌋} table entries. Preregistered feasibility: (2A+1)^{⌈m/2⌉} ≤ 2³⁴ and table ≤ 2²⁸ entries within M_cap. If the claimed (m,A) is infeasible, the empirical null is *not computable* and XFER is INCONCLUSIVE. The analytic expectation ((2A+1)^m − 1)/n [pcc:unverified heuristic; valid only under uniform-sum assumptions, false e.g. for m = 1, 2A < n] is a logged diagnostic, never a pass.
 
-**Statistics (preregistered).** (i) Relation rate at equal candidate budget (each currency): U_o, U_n = distinct verified useful relations found by oracle and null; under H₀, U_o | (U_o+U_n = T) ~ Bin(T,½); one-sided p = P[Bin(T,½) ≥ U_o]; require p < 0.01/#sizes at every size. (ii) Recoveries per uniform target at equal end-to-end budget, paired on the committed targets: one-sided exact McNemar at the same level. Setup, memory and failed candidates are billed identically in both arms. Failing (i) or (ii) is Cost-KILL (§9). [pcc:unverified]
+**Statistics (preregistered).** (i) Relation rate at equal candidate budget (each currency): both arms evaluate the same preregistered candidate opportunities. Use an exclusive-success McNemar/sign test on paired outcomes, stratified by target/class to handle dependence across opportunities; pooled distinct-relation counts are not treated as independent Bernoulli trials. Require the stratified one-sided randomization p < 0.01/#sizes at every size. (ii) Recoveries per uniform target at equal end-to-end budget, paired on the committed targets: one-sided exact McNemar at the same level. Setup, memory and failed candidates are billed identically in both arms. Failing (i) or (ii) is Cost-KILL (§9). [pcc:unverified]
 
 ## 7. DEC (B7)
 
@@ -97,7 +97,7 @@ The oracle receives `PublicInstance` (plus `lift_hint` in the best-case family),
 
 **Measured.** Verified rate p_dec on N uniform targets (Wilson 95%); per-call cost with failures billed; implied IC totals (≈ f+1 relations, measured block-Wiedemann LA over Z/nZ, descent). Planted targets must decompose at ≥ the claimed rate; planted-only success is handled by §2. [pcc:unverified]
 
-**Matched baseline (same convention, parameters, M_cap).** DEC-S: m = 2 hash set of F; m = 3 hashed pair sums (O(f²) table); m = 4 MITM on pair sums; table construction billed as S and M. DEC-B: coordinate-half MITM under the §6 feasibility rule. Comparison: end-to-end cost per verified recovery on the same committed targets, C_rec = (S + Σ_targets cost + LA + D)/#recoveries, amortized and unamortized, each currency; C_rec feeds ρ_cost in §9. [pcc:unverified]
+**Matched baseline (same convention, parameters, M_cap).** DEC-S: m = 2 hash set of F; m = 3 hashed pair sums (O(f²) table); m = 4 MITM on pair sums; table construction billed as S and M. DEC-B: coordinate-half MITM under the §6 feasibility rule. Comparison: end-to-end cost per verified recovery on the same committed targets, C_rec = (S + Σ_targets cost + LA + D)/#recoveries, amortized and unamortized, each currency; C_rec feeds ρ_cost in §9. When #recoveries=0, C_rec=+infinity and the corresponding downstream ratio/gate convention is failure; cost evaluation is bypassed only when an earlier Integrity-KILL or Cost-KILL already determines the verdict. Include zero-recovery controls in both currencies. [pcc:unverified]
 
 ## 8. MLSEL (B9, B10)
 
@@ -112,6 +112,8 @@ The oracle receives `PublicInstance` (plus `lift_hint` in the best-case family),
 **Operating rule.** Threshold fixed on a calibration split disjoint from test as a top-q fraction (q preregistered); ≥ 30 selected holdout candidates required, else MLSEL INCONCLUSIVE; ECE with 10 equal-mass bins reported.
 
 **Costs.** K = all candidates scored on the committed panel (rejected included); R = useful relations needed over the committed panel (one direct relation per target, or f+1 IC relations per (E,P) plus one per target); c_gen per generated candidate; c_try mean full cost per tested candidate; c_inf per scored candidate:
+
+K₀ is derived from the preregistered unguided stopping rule, consistently with the conservative R/p₀_UB attempt count, and is not a free report parameter. S₀/S₁ are residual setup only and exclude every separately billed training, labeling, data-generation, and candidate-generation component; the same disjoint partition applies to classical-guided cost. An accounting test must show every scored, rejected, tested, and training candidate charged exactly once.
 
 C₀ = S₀ + K₀·c_gen + R·c_try/p₀_UB + LA₀ + D₀;  C₁ = S₁ + C_train + K·(c_gen + c_inf) + R·c_try/π_LB + LA₁ + D₁,
 
@@ -134,8 +136,8 @@ with π_LB the Wilson lower bound of verified precision at the operating thresho
 **Verdict function (total; evaluated per currency; precedence top-down):**
 1. Integrity-KILL: `Certified`/`Recovery` item failing verification; verifier disagreement; a certified relation on a random-matched QREL set; demonstrated privileged branch (§2); replay divergence; unlogged candidate.
 2. Cost-KILL: ρ_cost ≤ ¼ at the largest size; or S ≤ q₉₅ at any size; or §6 test (i) or (ii) fails.
-3. SUPPORT: S ≥ S_min at every size and either SUPPORT-exponent (exponent condition) or SUPPORT-constant (ρ_cost ≥ 4 at all sizes; the boundary 4 belongs here).
-4. EQUIV: ¼ < ρ_cost < 4 at all sizes and exponent overlap.
+3. SUPPORT: every required empirical null is computable and evaluated, S ≥ S_min at every size, and either SUPPORT-exponent (exponent condition) or SUPPORT-constant (ρ_cost ≥ 4 at all sizes; the boundary 4 belongs here). A non-computable null returns INCONCLUSIVE before this step may fire.
+4. EQUIV: every required empirical null is computable and evaluated, ¼ < ρ_cost < 4 at all sizes, and exponent overlap; otherwise INCONCLUSIVE.
 5. INCONCLUSIVE otherwise (including a non-computable empirical null).
 
 Lattice: Integrity-KILL ≺ Cost-KILL ≺ INCONCLUSIVE ≺ EQUIV ≺ SUPPORT; the final verdict is the meet over the two currencies, so disagreement never passes. The full report is published regardless.
