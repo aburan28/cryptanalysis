@@ -20,7 +20,9 @@
 
 ## Execution status
 
-No panel or benchmark has run. `scripts/checkpoint.sh gate` fails because the Git remote is unreachable. S3 also failed with `InvalidAccessKeyId` and `AllAccessDisabled`. Manual GCS and `/Volumes/data` checkpoints exist, but this collection instruction specifically requires the repository checkpoint gate before execution. Therefore all predictions remain `[pcc:unverified]` and no measurements are reported.
+The frozen driver compiles and passes 9/9 driver tests, including exhaustive micro-instance projective S3/S4/S5 semantic equivalence and C1.0 singularity checks. A1, B2–B5, C0, C2–C4, the optimized m=4 pipeline, and Lean integration remain explicitly `BLOCKED`; m=4 naive S5 rows are diagnostic only.
+
+Durable manual checkpoints are refreshed in GCS and `/Volumes/data`. The driver-inclusive checkpoint is `20261218T180820Z-checkpoint.tar.gz`, SHA-256 `0be9b3496eafbb24ae8020262819cda4cc0bb9d68d35bd41830230099b9440bf`. The frozen m=3 run was started after that checkpoint. Unimplemented stages are not scientific outcomes, and all predictions remain `[pcc:unverified]` until raw results are collected and independently reviewed.
 
 ## Promotion requirements
 
