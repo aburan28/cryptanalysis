@@ -10,6 +10,13 @@
 2. A read-only inventory covers jet, integral, differential, ML, fiber, isogeny, and summation-polynomial/torsion evidence, including distinctions between equivalent hardness and different representation cost.
 3. The evidence will be frozen before submitting the Mythos request.
 
+## Collection and review
+
+- Request `jets-integral-differential-ml-fibers-isogenies-mythos51-20261218` finished on 2026-12-18 with `status=succeeded`, `stop_reason=end_turn`, request hash `9e78eb4b2ba61f7d`, and 73,785 output tokens.
+- `MYTHOS_REPORT.md` is 5,354 words and covers jets, integral, differential, ML, fibers, isogenies, torsion variation, eight classified leads, and three proposed experiments.
+- The initial prose-lint pass found seven untagged mechanism/cost statements; they are now explicitly `[pcc:unverified]`.
+- Independent mathematical review is required before accepting any construction, asymptotic model, or rejection. No lead is promoted merely by appearing in the Mythos report.
+
 ## Evidence limits
 
 No new experiment, benchmark, proof, or PCC claim has been run. The report is promoted only after complete output, independent review, and prose-lint checks.
