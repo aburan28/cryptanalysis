@@ -546,6 +546,57 @@ where
     }
 }
 
+/// Multi-term generalization of the packed digit-box prefix oracle: each
+/// digit box maps to a vector of `(PackedTerm, branch-node bases)` pairs and
+/// all resulting certified CRT values are summed in `F_{2^m}`.
+pub struct PackedTermsDigitBoxPrefixOracle<'a, F> {
+    pub ctx: F2Ctx<'a>,
+    pub radix: u64,
+    pub digits: usize,
+    pub primes: Vec<u64>,
+    pub generators: Vec<u64>,
+    pub max_volume: u128,
+    pub cfg: Section7BoxConfig,
+    pub upper_sq_limit_override: Option<u128>,
+    pub tolerance: f64,
+    pub terms_for_box: F,
+}
+
+impl<'a, F> PrefixOracle for PackedTermsDigitBoxPrefixOracle<'a, F>
+where
+    F: for<'b> FnMut(
+        PrefixShift,
+        &'b DigitBox,
+    ) -> Result<Vec<(PackedTerm, Vec<F2mElement>)>, String>,
+{
+    type Weight = F2mElement;
+
+    fn prefix(&mut self, shift: PrefixShift, n: &num_bigint::BigUint) -> F2mElement {
+        let ctx = self.ctx;
+        let radix = self.radix;
+        let digits = self.digits;
+        let primes = &self.primes;
+        let generators = &self.generators;
+        let max_volume = self.max_volume;
+        let cfg = &self.cfg;
+        let limit = self.upper_sq_limit_override;
+        let tolerance = self.tolerance;
+        let terms_for_box = &mut self.terms_for_box;
+        digit_box_prefix_sum(ctx, n, radix, digits, |bx| {
+            let entries = terms_for_box(shift, bx)?;
+            let mut acc = ctx.zero();
+            for (term, bases) in entries {
+                let v = packed_box_power_sum_f2m_crt_section7_checked_with_limit(
+                    ctx, &term, &bases, primes, generators,
+                    max_volume, cfg, limit, tolerance,
+                )?;
+                acc = ctx.add(&acc, &v);
+            }
+            Ok(acc)
+        }).expect("multi-term packed digit-box prefix evaluator failed")
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -916,6 +967,157 @@ mod tests {
             ctx, &term, &bases, &primes, &generators, 100, &cfg, Some(2), 1e-4,
         ).unwrap();
         assert_eq!(got, expected);
+    }
+
+    #[test]
+    fn multi_term_packed_digit_box_oracle_sums_box_terms() {
+        use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
+        use crate::cryptanalysis::ecc2k130_l12_pack::PackedAxis;
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use num_bigint::{BigInt, BigUint};
+        use num_rational::BigRational;
+
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(BigRational::new(
+                BigInt::from(314159u64), BigInt::from(100000u64),
+            )),
+            retention_bound_override: Some(BigRational::from_integer(BigInt::from(1u8))),
+        };
+        let primes = vec![11u64];
+        let generators = vec![2u64];
+        let bases = vec![
+            F2mElement::from_bit_positions(&[1, 2], 8),
+            F2mElement::from_bit_positions(&[0, 3], 8),
+            F2mElement::from_bit_positions(&[2, 5], 8),
+        ];
+        let make_term = |axes_len: usize| {
+            let mut f = RationalQuadratic::constant(axes_len, BigRational::zero());
+            f.linear[0] = BigRational::from_integer(BigInt::from(1u8));
+            let zero = RationalQuadratic::zero(axes_len);
+            PackedTerm {
+                axes: vec![PackedAxis { low: 0, len: 1 }],
+                t_exp: f,
+                g_exp: zero.clone(),
+                u_exp: vec![],
+                theta_exp: vec![],
+                theta_pair_exp: vec![],
+                lambda_exp: zero,
+            }
+        };
+        let bases_c = bases.clone();
+        let mut multi = PackedTermsDigitBoxPrefixOracle {
+            ctx,
+            radix: 3,
+            digits: 1,
+            primes: primes.clone(),
+            generators: generators.clone(),
+            max_volume: 100,
+            cfg: cfg.clone(),
+            upper_sq_limit_override: Some(2),
+            tolerance: 1e-4,
+            terms_for_box: move |_shift: PrefixShift, _bx: &DigitBox| {
+                let t1 = make_term(1);
+                let t2 = make_term(1);
+                Ok(vec![(t1, bases_c.clone()), (t2, bases_c.clone())])
+            },
+        };
+        let got = multi.prefix(PrefixShift::Zero, &BigUint::from(1u8));
+        // In characteristic two, two identical box contributions cancel.
+        assert!(got.is_zero(), "multi-term sum {:?}", got);
+    }
+
+    #[test]
+    fn bounded_multi_term_digit_box_oracle_recovers_order_and_log() {
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox;
+        use crate::cryptanalysis::ecc2k130_l12_digitprefix::digit_box_indices;
+        use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
+        use crate::cryptanalysis::ecc2k130_l12_pack::PackedAxis;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::{
+            search_log_from_prefix_distinguished, search_order_from_prefix, LogPrefixOutcome,
+        };
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use num_bigint::{BigInt, BigUint};
+        use num_rational::BigRational;
+        use std::cell::Cell;
+        use std::rc::Rc;
+        use std::str::FromStr;
+
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(BigRational::new(
+                BigInt::from(314159u64), BigInt::from(100000u64),
+            )),
+            retention_bound_override: Some(BigRational::from_integer(BigInt::from(1u8))),
+        };
+        let bases = vec![ctx.one(), ctx.one(), ctx.one()];
+        let term_count = Rc::new(Cell::new(0usize));
+        let box_count = Rc::new(Cell::new(0usize));
+        let tc = term_count.clone();
+        let bc = box_count.clone();
+        let bases_c = bases.clone();
+        let radix = 3u64;
+        let digits = 2usize;
+        // Bounded profile: support of Zero is {0, 3}, support of MinusE2 is {2}.
+        // Each selected box contributes one constant packed term.
+        let mut oracle = PackedTermsDigitBoxPrefixOracle {
+            ctx,
+            radix,
+            digits,
+            primes: vec![3u64],
+            generators: vec![2u64],
+            max_volume: 100,
+            cfg,
+            upper_sq_limit_override: Some(2),
+            tolerance: 1e-4,
+            terms_for_box: move |shift, bx: &DigitBox| {
+                bc.set(bc.get() + 1);
+                let idxs = digit_box_indices(bx, radix, digits)?;
+                let mut parity = 0usize;
+                for i_u in idxs {
+                    let i_u64 = i_u.to_string().parse::<u64>().unwrap_or(u64::MAX);
+                    let hit = match shift {
+                        PrefixShift::Zero => i_u64 == 0 || i_u64 == 3,
+                        PrefixShift::MinusE2 => i_u64 == 2,
+                    };
+                    if hit { parity ^= 1; }
+                }
+                if parity == 0 {
+                    return Ok(Vec::new());
+                }
+                tc.set(tc.get() + 1);
+                let zero = RationalQuadratic::zero(1);
+                let term = PackedTerm {
+                    axes: vec![PackedAxis { low: 0, len: 1 }],
+                    t_exp: zero.clone(),
+                    g_exp: zero.clone(),
+                    u_exp: vec![],
+                    theta_exp: vec![],
+                    theta_pair_exp: vec![],
+                    lambda_exp: zero,
+                };
+                Ok(vec![(term, bases_c.clone())])
+            },
+        };
+        let order = BigUint::from(3u8);
+        let ord = search_order_from_prefix(&mut oracle, &order).expect("bounded order driver");
+        assert_eq!(ord.value, order);
+        match search_log_from_prefix_distinguished(&mut oracle, &ord.value) {
+            LogPrefixOutcome::Found(out) => assert_eq!(out.value, BigUint::from(2u8)),
+            LogPrefixOutcome::Absent { .. } => panic!("bounded log absent"),
+        }
+        eprintln!(
+            "bounded packed-oracle accounting: prefix_queries={} boxes={} terms={}",
+            ord.prefix_queries, box_count.get(), term_count.get()
+        );
+        assert!(box_count.get() > 0 && term_count.get() > 0);
+        let _ = BigUint::from_str("0");
     }
 
 }
