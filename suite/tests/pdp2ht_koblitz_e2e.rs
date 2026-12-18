@@ -1,0 +1,1725 @@
+//! End-to-end Koblitz binary-curve `GF(2^n)` (`n = 19, 23, 29`) index-calculus solver
+//! backed by the Blackwell `sm_120` CUDA `PDP2ht` kernel (`suite/cuda/pdp2ht_kernel.cu`).
+//!
+//! # Standalone GPU build & run (zero cargo lock contention)
+//! ```bash
+//! rustc --test --edition 2021 -O --cfg pdp2ht_cuda \
+//!     suite/tests/pdp2ht_koblitz_e2e.rs \
+//!     -C link-arg=/tmp/opencode/pdp2ht_cuda/pdp2ht_kernel.o \
+//!     -L native=/usr/local/cuda/lib64 -l cudart -l stdc++ \
+//!     -o /tmp/opencode/pdp2ht_koblitz_e2e
+//! /tmp/opencode/pdp2ht_koblitz_e2e --nocapture --test-threads=1
+//! ```
+//!
+//! Without `--cfg pdp2ht_cuda`, the crate compiles and passes all CPU reference tests
+//! (field/curve arithmetic, half-trace tables, CPU `PDP2ht` solver, sparse Gaussian
+//! elimination mod `r`, and end-to-end `n = 19` discrete-log recovery) with zero
+//! external dependencies.
+
+#![allow(unexpected_cfgs)]
+
+use std::time::Instant;
+
+// ============================================================================
+// 1. Exact GF(2^n) field arithmetic (odd n <= 63)
+// ============================================================================
+
+#[derive(Clone, Copy, Debug)]
+struct Gf2n {
+    n: u32,
+    mod_full: u64,
+    mod_low: u64,
+    mask: u64,
+}
+
+impl Gf2n {
+    fn new(n: u32, mod_full: u64) -> Self {
+        assert!(
+            (3..=63).contains(&n) && n % 2 == 1,
+            "n must be odd in 3..=63"
+        );
+        let mask = (1u64 << n) - 1;
+        let mod_low = mod_full & mask;
+        assert_eq!(mod_full >> n, 1, "mod_full must have degree n");
+        Self {
+            n,
+            mod_full,
+            mod_low,
+            mask,
+        }
+    }
+
+    #[inline]
+    fn mul(&self, mut a: u64, mut b: u64) -> u64 {
+        let mut r = 0u64;
+        let hi_bit = 1u64 << (self.n - 1);
+        while b != 0 {
+            if (b & 1) != 0 {
+                r ^= a;
+            }
+            let hi = (a & hi_bit) != 0;
+            a = (a << 1) & self.mask;
+            if hi {
+                a ^= self.mod_low;
+            }
+            b >>= 1;
+        }
+        r
+    }
+
+    #[inline]
+    fn sqr(&self, a: u64) -> u64 {
+        self.mul(a, a)
+    }
+
+    fn inv(&self, a: u64) -> u64 {
+        if a == 0 {
+            return 0;
+        }
+        // Itoh-Tsujii / square-and-multiply: a^(2^n - 2)
+        let mut r = 1u64;
+        let mut b = a;
+        for _ in 1..self.n {
+            b = self.sqr(b);
+            r = self.mul(r, b);
+        }
+        r
+    }
+
+    /// Montgomery batch inversion in place; zeros are left as zero.
+    fn batch_inv(&self, vals: &mut [u64], prefix: &mut Vec<u64>) {
+        let m = vals.len();
+        if m == 0 {
+            return;
+        }
+        prefix.clear();
+        prefix.reserve(m);
+        let mut acc = 1u64;
+        for &v in vals.iter() {
+            if v != 0 {
+                acc = self.mul(acc, v);
+            }
+            prefix.push(acc);
+        }
+        let mut inv = self.inv(acc);
+        for i in (0..m).rev() {
+            let v = vals[i];
+            if v == 0 {
+                continue;
+            }
+            let prev = if i > 0 { prefix[i - 1] } else { 1 };
+            vals[i] = self.mul(inv, prev);
+            inv = self.mul(inv, v);
+        }
+    }
+
+    fn sqrt(&self, a: u64) -> u64 {
+        let mut r = a;
+        for _ in 1..self.n {
+            r = self.sqr(r);
+        }
+        r
+    }
+
+    fn trace(&self, a: u64) -> u32 {
+        let mut r = 0u64;
+        let mut t = a;
+        for _ in 0..self.n {
+            r ^= t;
+            t = self.sqr(t);
+        }
+        (r & 1) as u32
+    }
+
+    fn half_trace(&self, a: u64) -> u64 {
+        let mut r = 0u64;
+        let mut t = a;
+        for _ in 0..=self.n / 2 {
+            r ^= t;
+            t = self.sqr(self.sqr(t));
+        }
+        r
+    }
+}
+
+// ============================================================================
+// 2. Koblitz curve E_a(GF(2^n)): y^2 + x y = x^3 + a x^2 + 1
+// ============================================================================
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Point {
+    Inf,
+    Affine { x: u64, y: u64 },
+}
+
+#[derive(Clone, Debug)]
+struct KoblitzCurve {
+    field: Gf2n,
+    a2: u64,
+    group_order: u64,
+    /// Odd part of `#E` (for `a2 = 1`, `#E = 2 * odd_order`, cyclic when squarefree).
+    odd_order: u64,
+    /// Largest prime factor of `#E`.
+    r: u64,
+    /// Cofactor `group_order / r`.
+    cofactor: u64,
+    /// Odd cofactor `odd_order / r` (`1` for `n = 19, 23`; `6323` for `n = 29`).
+    h_odd: u64,
+    /// Generator of the cyclic index-2 subgroup of order `odd_order`.
+    g_odd: Point,
+    /// Generator `G = [h_odd]G_odd` of the prime-order subgroup `<G>` of order `r`.
+    g: Point,
+}
+
+impl KoblitzCurve {
+    fn new(n: u32, mod_full: u64, a2: u64) -> Self {
+        assert!(a2 <= 1, "Koblitz parameter a2 must be 0 or 1");
+        let field = Gf2n::new(n, mod_full);
+        let group_order = koblitz_group_order(n, a2);
+        let two_part = 1u64 << group_order.trailing_zeros();
+        let odd_order = group_order / two_part;
+        let odd_primes = distinct_prime_factors(odd_order);
+        let r = *odd_primes
+            .last()
+            .expect("odd_order must have a prime factor");
+        let cofactor = group_order / r;
+        let h_odd = odd_order / r;
+        assert_eq!(gcd_u64(cofactor, r), 1, "cofactor must be coprime to r");
+
+        let mut curve = Self {
+            field,
+            a2,
+            group_order,
+            odd_order,
+            r,
+            cofactor,
+            h_odd,
+            g_odd: Point::Inf,
+            g: Point::Inf,
+        };
+
+        // Deterministically locate a generator `g_odd` of the cyclic subgroup of order `odd_order`,
+        // then set `g = [h_odd]g_odd` as the generator of the prime-order subgroup `<G>` of order `r`.
+        for x in 1u64..=field.mask {
+            if let Some(y) = curve.lift_canonical(x) {
+                let p = Point::Affine { x, y };
+                let cand = curve.scalar_mul(p, two_part);
+                if cand == Point::Inf || curve.scalar_mul(cand, odd_order) != Point::Inf {
+                    continue;
+                }
+                let is_full_gen = odd_primes
+                    .iter()
+                    .all(|&q| curve.scalar_mul(cand, odd_order / q) != Point::Inf);
+                if is_full_gen {
+                    curve.g_odd = cand;
+                    curve.g = curve.scalar_mul(cand, h_odd);
+                    break;
+                }
+            }
+        }
+        assert_ne!(
+            curve.g_odd,
+            Point::Inf,
+            "failed to find odd-subgroup generator"
+        );
+        assert_ne!(
+            curve.g,
+            Point::Inf,
+            "failed to find prime-subgroup generator"
+        );
+        assert_eq!(curve.scalar_mul(curve.g, r), Point::Inf);
+        curve
+    }
+
+    fn is_on_curve(&self, p: Point) -> bool {
+        match p {
+            Point::Inf => true,
+            Point::Affine { x, y } => {
+                let lhs = self.field.sqr(y) ^ self.field.mul(x, y);
+                let x2 = self.field.sqr(x);
+                let rhs = self.field.mul(x2, x ^ self.a2) ^ 1;
+                lhs == rhs
+            }
+        }
+    }
+
+    /// Canonical lift of x != 0 to y on y^2 + x y = x^3 + a2 x^2 + 1.
+    /// Returns the smaller of the two roots {y, y ^ x}.
+    fn lift_canonical(&self, x: u64) -> Option<u64> {
+        if x == 0 {
+            return Some(1);
+        }
+        let x2 = self.field.sqr(x);
+        let rhs = self.field.mul(x2, x ^ self.a2) ^ 1;
+        let z = self.field.mul(rhs, self.field.inv(x2));
+        if self.field.trace(z) != 0 {
+            return None;
+        }
+        let y0 = self.field.mul(x, self.field.half_trace(z));
+        let y1 = y0 ^ x;
+        Some(y0.min(y1))
+    }
+
+    #[inline]
+    fn neg(&self, p: Point) -> Point {
+        match p {
+            Point::Inf => Point::Inf,
+            Point::Affine { x, y } => Point::Affine { x, y: y ^ x },
+        }
+    }
+
+    fn double(&self, p: Point) -> Point {
+        match p {
+            Point::Inf => Point::Inf,
+            Point::Affine { x, y } => {
+                if x == 0 {
+                    return Point::Inf;
+                }
+                let lam = x ^ self.field.mul(y, self.field.inv(x));
+                let x3 = self.field.sqr(lam) ^ lam ^ self.a2;
+                let y3 = self.field.sqr(x) ^ self.field.mul(lam ^ 1, x3);
+                Point::Affine { x: x3, y: y3 }
+            }
+        }
+    }
+
+    fn add(&self, p: Point, q: Point) -> Point {
+        match (p, q) {
+            (Point::Inf, q) => q,
+            (p, Point::Inf) => p,
+            (Point::Affine { x: x1, y: y1 }, Point::Affine { x: x2, y: y2 }) => {
+                if x1 == x2 {
+                    if y1 == y2 {
+                        return self.double(p);
+                    }
+                    return Point::Inf;
+                }
+                let lam = self.field.mul(y1 ^ y2, self.field.inv(x1 ^ x2));
+                let x3 = self.field.sqr(lam) ^ lam ^ x1 ^ x2 ^ self.a2;
+                let y3 = self.field.mul(lam, x1 ^ x3) ^ x3 ^ y1;
+                Point::Affine { x: x3, y: y3 }
+            }
+        }
+    }
+
+    fn scalar_mul(&self, mut base: Point, mut k: u64) -> Point {
+        let mut acc = Point::Inf;
+        while k != 0 {
+            if (k & 1) != 0 {
+                acc = self.add(acc, base);
+            }
+            base = self.double(base);
+            k >>= 1;
+        }
+        acc
+    }
+
+    /// Generate `count` affine target points `base_point + [a_i]G_odd` using parallel walkers
+    /// and Montgomery batch inversion so each point costs ~3 field multiplications.
+    fn generate_target_batch(
+        &self,
+        base_point: Point,
+        start_scalar: u64,
+        count: usize,
+    ) -> (Vec<u64>, Vec<u64>, Vec<u64>) {
+        let w = count.clamp(1, 512);
+        let step_pt = self.g_odd;
+        let (sx, sy) = match step_pt {
+            Point::Affine { x, y } => (x, y),
+            Point::Inf => unreachable!(),
+        };
+
+        let mut wx = Vec::with_capacity(w);
+        let mut wy = Vec::with_capacity(w);
+        let mut wa = Vec::with_capacity(w);
+        let mut w_inf = Vec::with_capacity(w);
+
+        let stride = (count.div_ceil(w) as u64).max(1);
+        for lane in 0..w {
+            let a = (start_scalar + (lane as u64) * stride) % self.odd_order;
+            let pt = self.add(base_point, self.scalar_mul(self.g_odd, a));
+            wa.push(a);
+            match pt {
+                Point::Inf => {
+                    wx.push(0);
+                    wy.push(0);
+                    w_inf.push(true);
+                }
+                Point::Affine { x, y } => {
+                    wx.push(x);
+                    wy.push(y);
+                    w_inf.push(false);
+                }
+            }
+        }
+
+        let mut out_a = Vec::with_capacity(count);
+        let mut out_x = Vec::with_capacity(count);
+        let mut out_y = Vec::with_capacity(count);
+
+        let mut den = vec![0u64; w];
+        let mut prefix = Vec::with_capacity(w);
+
+        while out_x.len() < count {
+            for lane in 0..w {
+                if out_x.len() >= count {
+                    break;
+                }
+                if !w_inf[lane] && wx[lane] != 0 {
+                    out_a.push(wa[lane]);
+                    out_x.push(wx[lane]);
+                    out_y.push(wy[lane]);
+                }
+            }
+            if out_x.len() >= count {
+                break;
+            }
+
+            // Advance all walkers by +G_odd with one Montgomery batch inversion.
+            for lane in 0..w {
+                den[lane] = if !w_inf[lane] && wx[lane] != sx {
+                    wx[lane] ^ sx
+                } else {
+                    0
+                };
+            }
+            self.field.batch_inv(&mut den, &mut prefix);
+
+            for lane in 0..w {
+                wa[lane] = (wa[lane] + 1) % self.odd_order;
+                if den[lane] != 0 {
+                    let lam = self.field.mul(wy[lane] ^ sy, den[lane]);
+                    let x3 = self.field.sqr(lam) ^ lam ^ wx[lane] ^ sx ^ self.a2;
+                    let y3 = self.field.mul(lam, wx[lane] ^ x3) ^ x3 ^ wy[lane];
+                    wx[lane] = x3;
+                    wy[lane] = y3;
+                } else {
+                    let cur = if w_inf[lane] {
+                        Point::Inf
+                    } else {
+                        Point::Affine {
+                            x: wx[lane],
+                            y: wy[lane],
+                        }
+                    };
+                    match self.add(cur, step_pt) {
+                        Point::Inf => {
+                            w_inf[lane] = true;
+                            wx[lane] = 0;
+                            wy[lane] = 0;
+                        }
+                        Point::Affine { x, y } => {
+                            w_inf[lane] = false;
+                            wx[lane] = x;
+                            wy[lane] = y;
+                        }
+                    }
+                }
+            }
+        }
+
+        (out_a, out_x, out_y)
+    }
+}
+
+fn koblitz_group_order(n: u32, a2: u64) -> u64 {
+    let t: i128 = if a2 == 1 { 1 } else { -1 };
+    let mut t_prev: i128 = 2;
+    let mut t_curr: i128 = t;
+    for _ in 2..=n {
+        let next = t * t_curr - 2 * t_prev;
+        t_prev = t_curr;
+        t_curr = next;
+    }
+    let order = (1i128 << n) + 1 - t_curr;
+    assert!(order > 0, "group order must be positive");
+    order as u64
+}
+
+fn distinct_prime_factors(mut n: u64) -> Vec<u64> {
+    let mut primes = Vec::new();
+    if n.is_multiple_of(2) {
+        primes.push(2);
+        while n.is_multiple_of(2) {
+            n /= 2;
+        }
+    }
+    let mut d = 3u64;
+    while d * d <= n {
+        if n.is_multiple_of(d) {
+            primes.push(d);
+            while n.is_multiple_of(d) {
+                n /= d;
+            }
+        }
+        d += 2;
+    }
+    if n > 1 {
+        primes.push(n);
+    }
+    primes
+}
+
+fn gcd_u64(mut a: u64, mut b: u64) -> u64 {
+    while b != 0 {
+        let r = a % b;
+        a = b;
+        b = r;
+    }
+    a
+}
+
+// ============================================================================
+// 3. Geometric subspace factor base V and PDP2ht lookup tables
+// ============================================================================
+
+/// Compute parity-check vectors h such that <h, v> = 0 (mod 2) for all v in span(vecs).
+fn parity_checks_of_span(vecs: &[u64], n: u32) -> Vec<u64> {
+    let mut piv = [0u64; 64];
+    let mut has = [false; 64];
+    for &orig in vecs {
+        let mut v = orig;
+        for c in (0..n as usize).rev() {
+            if ((v >> c) & 1) != 0 && has[c] {
+                v ^= piv[c];
+            }
+        }
+        if v == 0 {
+            continue;
+        }
+        let h = (63 - v.leading_zeros()) as usize;
+        for c in 0..n as usize {
+            if has[c] && ((piv[c] >> h) & 1) != 0 {
+                piv[c] ^= v;
+            }
+        }
+        piv[h] = v;
+        has[h] = true;
+    }
+
+    let mut checks = Vec::new();
+    for f in 0..n as usize {
+        if has[f] {
+            continue;
+        }
+        let mut h = 1u64 << f;
+        for c in 0..n as usize {
+            if has[c] && ((piv[c] >> f) & 1) != 0 {
+                h |= 1u64 << c;
+            }
+        }
+        checks.push(h);
+    }
+    checks
+}
+
+#[derive(Clone, Debug)]
+struct Pdp2htInstance {
+    curve: KoblitzCurve,
+    l: usize,
+    basis: Vec<u64>,
+    ht_sq: Vec<u64>,
+    checks: Vec<u64>,
+    trrow: u64,
+    sqrt_b: u64,
+    trmask: u64,
+    ht_tab: Vec<u64>,
+    syn_tab: Vec<u64>,
+    /// Canonical factor-base points (x, y) with x in V \ {0}.
+    fb_points: Vec<(u64, u64)>,
+    /// Fast O(1) lookup from x (for prefix geometric basis V = span{1, x, ..., x^(l-1)})
+    /// to index in `fb_points`, or `u32::MAX` if x does not lift to E.
+    x_to_fb: Vec<u32>,
+}
+
+impl Pdp2htInstance {
+    /// Build a geometric subspace V = span{1, alpha, alpha^2, ..., alpha^(l-1)} with alpha = x (2u64).
+    fn build_geometric(curve: KoblitzCurve, l: usize) -> Self {
+        let f = curve.field;
+        let n = f.n as usize;
+        assert!(l >= 2 && l < n && l <= 20, "l must be in 2..min(n, 21)");
+        let nb = n.div_ceil(8);
+
+        let mut basis = Vec::with_capacity(l);
+        let mut cur = 1u64;
+        for _ in 0..l {
+            basis.push(cur);
+            cur = f.mul(cur, 2);
+        }
+
+        let mut ht_sq = Vec::with_capacity(l);
+        let mut trrow = 0u64;
+        for (j, &b) in basis.iter().enumerate() {
+            ht_sq.push(f.half_trace(f.sqr(b)));
+            if f.trace(b) != 0 {
+                trrow |= 1u64 << j;
+            }
+        }
+
+        // V^(2) = span{v_i * v_j}
+        let mut prods = Vec::with_capacity(l * (l + 1) / 2);
+        for i in 0..l {
+            for j in i..l {
+                prods.push(f.mul(basis[i], basis[j]));
+            }
+        }
+        let checks = parity_checks_of_span(&prods, f.n);
+
+        // Byte tables for HT(z) and V-syndrome(z)
+        let v_checks = parity_checks_of_span(&basis, f.n);
+        let mut ht_tab = vec![0u64; nb * 256];
+        let mut syn_tab = vec![0u64; nb * 256];
+        for j in 0..nb {
+            for b in 0..256usize {
+                let z = ((b as u64) << (8 * j)) & f.mask;
+                ht_tab[j * 256 + b] = if z != 0 { f.half_trace(z) } else { 0 };
+                let mut syn = 0u64;
+                for (r, &vc) in v_checks.iter().enumerate() {
+                    if (vc & z).count_ones() % 2 == 1 {
+                        syn |= 1u64 << r;
+                    }
+                }
+                syn_tab[j * 256 + b] = syn;
+            }
+        }
+
+        let mut trmask = 0u64;
+        for j in 0..n {
+            if f.trace(1u64 << j) != 0 {
+                trmask |= 1u64 << j;
+            }
+        }
+
+        // Materialize canonical factor-base points for all x in V \ {0}.
+        let v_size = 1usize << l;
+        let mut x_to_fb = vec![u32::MAX; v_size];
+        let mut fb_points = Vec::with_capacity(v_size / 2 + 16);
+        for (x, slot) in x_to_fb.iter_mut().enumerate().skip(1) {
+            let x_u64 = x as u64;
+            if let Some(y) = curve.lift_canonical(x_u64) {
+                let idx = fb_points.len() as u32;
+                fb_points.push((x_u64, y));
+                *slot = idx;
+            }
+        }
+
+        Self {
+            curve,
+            l,
+            basis,
+            ht_sq,
+            checks,
+            trrow,
+            sqrt_b: 1,
+            trmask,
+            ht_tab,
+            syn_tab,
+            fb_points,
+            x_to_fb,
+        }
+    }
+
+    #[inline]
+    fn fb_index(&self, x: u64) -> Option<usize> {
+        let xi = x as usize;
+        if xi < self.x_to_fb.len() {
+            let idx = self.x_to_fb[xi];
+            if idx != u32::MAX {
+                return Some(idx as usize);
+            }
+        }
+        None
+    }
+}
+
+// ============================================================================
+// 4. Shared hit record & CPU reference PDP2ht solver
+// ============================================================================
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+struct Pdp2htHit {
+    target_idx: u32,
+    eps: u32,
+    u: u64,
+    x1: u64,
+    x2: u64,
+}
+
+#[inline]
+fn apply_tab_cpu(tab: &[u64], mut z: u64) -> u64 {
+    let mut r = 0u64;
+    let mut j = 0usize;
+    while z != 0 {
+        r ^= tab[j * 256 + (z & 0xff) as usize];
+        z >>= 8;
+        j += 1;
+    }
+    r
+}
+
+struct ResidualSystem {
+    d: usize,
+    u0: u64,
+    p0: u64,
+    s0: u64,
+    f: Vec<u64>,
+    pk: Vec<u64>,
+    sk: Vec<u64>,
+}
+
+/// Host-side F_2 projection + RREF for a single target `s_val` and branch `eps` in {0, 1}.
+fn host_project(inst: &Pdp2htInstance, s_val: u64, eps: u32) -> Option<ResidualSystem> {
+    let fld = inst.curve.field;
+    let l = inst.l;
+    let nchk = inst.checks.len();
+
+    let inv_s = fld.inv(s_val);
+    let c0 = fld.mul(inst.sqrt_b, inv_s);
+    let cols: Vec<u64> = inst
+        .ht_sq
+        .iter()
+        .take(l)
+        .map(|&v| fld.mul(s_val, v))
+        .collect();
+    let cst = fld.mul(s_val, apply_tab_cpu(&inst.ht_tab, fld.sqr(c0)));
+    let tr_rhs = ((c0 & inst.trmask).count_ones() & 1) as u8;
+
+    let mut pm = [0u64; 64];
+    let mut pr = [0u8; 64];
+    let mut has = [false; 64];
+
+    for c in 0..=nchk {
+        let (mut m, mut r) = if c < nchk {
+            let chk = inst.checks[c];
+            let mut row = 0u64;
+            for (j, &col) in cols.iter().enumerate() {
+                if ((chk & col).count_ones() & 1) != 0 {
+                    row |= 1u64 << j;
+                }
+            }
+            let rhs0 = ((chk & cst).count_ones() & 1) as u8;
+            let rhss = ((chk & s_val).count_ones() & 1) as u8;
+            (row, rhs0 ^ if eps != 0 { rhss } else { 0 })
+        } else {
+            (inst.trrow, tr_rhs)
+        };
+
+        for col in 0..l {
+            if has[col] && ((m >> col) & 1) != 0 {
+                m ^= pm[col];
+                r ^= pr[col];
+            }
+        }
+        if m == 0 {
+            if r != 0 {
+                return None;
+            }
+            continue;
+        }
+        let h = (63 - m.leading_zeros()) as usize;
+        for col in 0..l {
+            if has[col] && ((pm[col] >> h) & 1) != 0 {
+                pm[col] ^= m;
+                pr[col] ^= r;
+            }
+        }
+        pm[h] = m;
+        pr[h] = r;
+        has[h] = true;
+    }
+
+    let mut x_mask = 0u64;
+    for col in 0..l {
+        if has[col] && pr[col] != 0 {
+            x_mask |= 1u64 << col;
+        }
+    }
+    let mut u0 = 0u64;
+    for (j, &b) in inst.basis.iter().enumerate().take(l) {
+        if ((x_mask >> j) & 1) != 0 {
+            u0 ^= b;
+        }
+    }
+
+    let mut f_vec = Vec::new();
+    let mut pk_vec = Vec::new();
+    let mut sk_vec = Vec::new();
+    for fv in 0..l {
+        if has[fv] {
+            continue;
+        }
+        let mut vec_mask = 1u64 << fv;
+        for col in 0..l {
+            if has[col] && ((pm[col] >> fv) & 1) != 0 {
+                vec_mask |= 1u64 << col;
+            }
+        }
+        let mut fe = 0u64;
+        for (j, &b) in inst.basis.iter().enumerate().take(l) {
+            if ((vec_mask >> j) & 1) != 0 {
+                fe ^= b;
+            }
+        }
+        let sk = fld.sqr(fe);
+        let pk = fld.mul(s_val, apply_tab_cpu(&inst.ht_tab, sk));
+        f_vec.push(fe);
+        sk_vec.push(sk);
+        pk_vec.push(pk);
+    }
+
+    let w = u0 ^ c0;
+    let p0 = fld.mul(
+        s_val,
+        apply_tab_cpu(&inst.ht_tab, fld.sqr(w)) ^ u64::from(eps),
+    );
+    let s0 = fld.sqr(u0);
+
+    Some(ResidualSystem {
+        d: f_vec.len(),
+        u0,
+        p0,
+        s0,
+        f: f_vec,
+        pk: pk_vec,
+        sk: sk_vec,
+    })
+}
+
+/// Exact CPU reference implementation of `PDP2ht` batch search (mirrors `htenum.c`).
+fn pdp2ht_cpu_batch(inst: &Pdp2htInstance, ss: &[u64]) -> Vec<Pdp2htHit> {
+    let fld = inst.curve.field;
+    let mut hits = Vec::new();
+    let mut us = Vec::with_capacity(256);
+    let mut ps = Vec::with_capacity(256);
+    let mut invs = Vec::with_capacity(256);
+    let mut prefix = Vec::with_capacity(256);
+
+    for (ti, &s_val) in ss.iter().enumerate() {
+        for eps in 0..2u32 {
+            let Some(sys) = host_project(inst, s_val, eps) else {
+                continue;
+            };
+            let total = 1usize << sys.d;
+            let mut u = sys.u0;
+            let mut p = sys.p0;
+            let mut s = sys.s0;
+            let mut i = 0usize;
+
+            while i < total {
+                us.clear();
+                ps.clear();
+                invs.clear();
+                while us.len() < 256 && i < total {
+                    if i > 0 {
+                        let k = i.trailing_zeros() as usize;
+                        u ^= sys.f[k];
+                        p ^= sys.pk[k];
+                        s ^= sys.sk[k];
+                    }
+                    if u == 0 {
+                        let x = fld.sqrt(p);
+                        if x != 0 && apply_tab_cpu(&inst.syn_tab, x) == 0 {
+                            hits.push(Pdp2htHit {
+                                target_idx: ti as u32,
+                                eps,
+                                u: 0,
+                                x1: x,
+                                x2: x,
+                            });
+                        }
+                    } else {
+                        us.push(u);
+                        ps.push(p);
+                        invs.push(s);
+                    }
+                    i += 1;
+                }
+                if us.is_empty() {
+                    continue;
+                }
+                fld.batch_inv(&mut invs, &mut prefix);
+                for j in 0..us.len() {
+                    let z = fld.mul(ps[j], invs[j]);
+                    if ((z & inst.trmask).count_ones() & 1) != 0 {
+                        continue;
+                    }
+                    let x = fld.mul(us[j], apply_tab_cpu(&inst.ht_tab, z));
+                    if apply_tab_cpu(&inst.syn_tab, x) != 0 {
+                        continue;
+                    }
+                    let y = x ^ us[j];
+                    let (x1, x2) = if x <= y { (x, y) } else { (y, x) };
+                    hits.push(Pdp2htHit {
+                        target_idx: ti as u32,
+                        eps,
+                        u: us[j],
+                        x1,
+                        x2,
+                    });
+                }
+            }
+        }
+    }
+    hits
+}
+
+// ============================================================================
+// 5. CUDA FFI + Safe RAII Wrapper (`suite/cuda/pdp2ht_kernel.cu`)
+// ============================================================================
+
+#[cfg(pdp2ht_cuda)]
+mod cuda_ffi {
+    use super::{Pdp2htHit, Pdp2htInstance, ResidualSystem};
+    use std::ffi::{c_int, c_void, CStr};
+    use std::ptr;
+
+    const CUDA_SUCCESS: c_int = 0;
+    const CUDA_MEMCPY_HOST_TO_DEVICE: c_int = 1;
+    const CUDA_MEMCPY_DEVICE_TO_HOST: c_int = 2;
+
+    extern "C" {
+        fn cudaMalloc(dev_ptr: *mut *mut c_void, size: usize) -> c_int;
+        fn cudaFree(dev_ptr: *mut c_void) -> c_int;
+        fn cudaMemcpy(dst: *mut c_void, src: *const c_void, count: usize, kind: c_int) -> c_int;
+        fn cudaMemset(dev_ptr: *mut c_void, value: c_int, count: usize) -> c_int;
+        fn cudaDeviceSynchronize() -> c_int;
+        fn cudaGetErrorString(error: c_int) -> *const std::ffi::c_char;
+
+        fn pdp2ht_launch_batch(
+            n: c_int,
+            mod_full: u64,
+            l: c_int,
+            d_basis: *const u64,
+            d_ht_sq: *const u64,
+            d_checks: *const u64,
+            nchk: c_int,
+            trrow: u64,
+            sqrt_b: u64,
+            d_ht_tab: *const u64,
+            d_syn_tab: *const u64,
+            trmask: u64,
+            d_ss: *const u64,
+            count: c_int,
+            d_hits_count: *mut u32,
+            d_cand_count: *mut u64,
+            d_nhits: *mut u32,
+            d_hits: *mut Pdp2htHit,
+            max_hits: u32,
+            grid_blocks: c_int,
+            stream: *mut c_void,
+        ) -> c_int;
+
+        fn pdp2ht_launch_single_enum(
+            n: c_int,
+            mod_full: u64,
+            d: c_int,
+            u0: u64,
+            p0: u64,
+            s0: u64,
+            d_f: *const u64,
+            d_pk: *const u64,
+            d_sk: *const u64,
+            d_ht_tab: *const u64,
+            d_syn_tab: *const u64,
+            trmask: u64,
+            target_idx: u32,
+            eps: u32,
+            d_nhits: *mut u32,
+            d_hits: *mut Pdp2htHit,
+            max_hits: u32,
+            max_p: c_int,
+            stream: *mut c_void,
+        ) -> c_int;
+    }
+
+    fn cuda_check(code: c_int, ctx: &str) -> Result<(), String> {
+        if code == CUDA_SUCCESS {
+            return Ok(());
+        }
+        // SAFETY: cudaGetErrorString always returns a valid static NUL-terminated string.
+        let msg = unsafe { CStr::from_ptr(cudaGetErrorString(code)) }
+            .to_string_lossy()
+            .into_owned();
+        Err(format!("CUDA error in {ctx}: {msg} (code {code})"))
+    }
+
+    struct DeviceBuf<T> {
+        ptr: *mut T,
+        len: usize,
+    }
+
+    impl<T> DeviceBuf<T> {
+        fn alloc(len: usize) -> Result<Self, String> {
+            let alloc_len = len.max(1);
+            let bytes = alloc_len * std::mem::size_of::<T>();
+            let mut raw: *mut c_void = ptr::null_mut();
+            // SAFETY: raw is a valid out-pointer for cudaMalloc.
+            let err = unsafe { cudaMalloc(&mut raw, bytes) };
+            cuda_check(err, "cudaMalloc")?;
+            Ok(Self {
+                ptr: raw.cast::<T>(),
+                len: alloc_len,
+            })
+        }
+
+        fn from_slice(src: &[T]) -> Result<Self, String> {
+            let mut buf = Self::alloc(src.len())?;
+            if !src.is_empty() {
+                buf.copy_from_host(src)?;
+            }
+            Ok(buf)
+        }
+
+        fn copy_from_host(&mut self, src: &[T]) -> Result<(), String> {
+            assert!(src.len() <= self.len, "DeviceBuf::copy_from_host overflow");
+            if src.is_empty() {
+                return Ok(());
+            }
+            let bytes = std::mem::size_of_val(src);
+            // SAFETY: self.ptr has capacity >= src.len() elements.
+            let err = unsafe {
+                cudaMemcpy(
+                    self.ptr.cast::<c_void>(),
+                    src.as_ptr().cast::<c_void>(),
+                    bytes,
+                    CUDA_MEMCPY_HOST_TO_DEVICE,
+                )
+            };
+            cuda_check(err, "cudaMemcpy H2D")
+        }
+
+        fn copy_to_host(&self, dst: &mut [T]) -> Result<(), String> {
+            assert!(dst.len() <= self.len, "DeviceBuf::copy_to_host overflow");
+            if dst.is_empty() {
+                return Ok(());
+            }
+            let bytes = std::mem::size_of_val(dst);
+            // SAFETY: dst has valid writable memory of `bytes` bytes.
+            let err = unsafe {
+                cudaMemcpy(
+                    dst.as_mut_ptr().cast::<c_void>(),
+                    self.ptr.cast::<c_void>(),
+                    bytes,
+                    CUDA_MEMCPY_DEVICE_TO_HOST,
+                )
+            };
+            cuda_check(err, "cudaMemcpy D2H")
+        }
+
+        fn zero(&mut self) -> Result<(), String> {
+            let bytes = self.len * std::mem::size_of::<T>();
+            // SAFETY: self.ptr is a valid device allocation of `bytes` bytes.
+            let err = unsafe { cudaMemset(self.ptr.cast::<c_void>(), 0, bytes) };
+            cuda_check(err, "cudaMemset")
+        }
+    }
+
+    impl<T> Drop for DeviceBuf<T> {
+        fn drop(&mut self) {
+            if !self.ptr.is_null() {
+                // SAFETY: self.ptr was allocated by cudaMalloc and is freed once.
+                unsafe {
+                    let _ = cudaFree(self.ptr.cast::<c_void>());
+                }
+                self.ptr = ptr::null_mut();
+            }
+        }
+    }
+
+    pub struct Pdp2htGpuContext {
+        n: i32,
+        mod_full: u64,
+        l: i32,
+        nchk: i32,
+        trrow: u64,
+        sqrt_b: u64,
+        trmask: u64,
+        d_basis: DeviceBuf<u64>,
+        d_ht_sq: DeviceBuf<u64>,
+        d_checks: DeviceBuf<u64>,
+        d_ht_tab: DeviceBuf<u64>,
+        d_syn_tab: DeviceBuf<u64>,
+        d_ss: DeviceBuf<u64>,
+        d_nhits: DeviceBuf<u32>,
+        d_hits: DeviceBuf<Pdp2htHit>,
+        max_hits: u32,
+    }
+
+    impl Pdp2htGpuContext {
+        pub fn new(inst: &Pdp2htInstance, max_batch: usize, max_hits: u32) -> Result<Self, String> {
+            Ok(Self {
+                n: inst.curve.field.n as i32,
+                mod_full: inst.curve.field.mod_full,
+                l: inst.l as i32,
+                nchk: inst.checks.len() as i32,
+                trrow: inst.trrow,
+                sqrt_b: inst.sqrt_b,
+                trmask: inst.trmask,
+                d_basis: DeviceBuf::from_slice(&inst.basis)?,
+                d_ht_sq: DeviceBuf::from_slice(&inst.ht_sq)?,
+                d_checks: DeviceBuf::from_slice(&inst.checks)?,
+                d_ht_tab: DeviceBuf::from_slice(&inst.ht_tab)?,
+                d_syn_tab: DeviceBuf::from_slice(&inst.syn_tab)?,
+                d_ss: DeviceBuf::alloc(max_batch)?,
+                d_nhits: DeviceBuf::alloc(1)?,
+                d_hits: DeviceBuf::alloc(max_hits as usize)?,
+                max_hits,
+            })
+        }
+
+        pub fn search_batch(&mut self, ss: &[u64]) -> Result<Vec<Pdp2htHit>, String> {
+            if ss.is_empty() {
+                return Ok(Vec::new());
+            }
+            if ss.len() > self.d_ss.len {
+                self.d_ss = DeviceBuf::alloc(ss.len())?;
+            }
+            self.d_ss.copy_from_host(ss)?;
+            self.d_nhits.zero()?;
+
+            // SAFETY: all device buffers are valid allocations matching the kernel signature.
+            let err = unsafe {
+                pdp2ht_launch_batch(
+                    self.n,
+                    self.mod_full,
+                    self.l,
+                    self.d_basis.ptr,
+                    self.d_ht_sq.ptr,
+                    self.d_checks.ptr,
+                    self.nchk,
+                    self.trrow,
+                    self.sqrt_b,
+                    self.d_ht_tab.ptr,
+                    self.d_syn_tab.ptr,
+                    self.trmask,
+                    self.d_ss.ptr,
+                    ss.len() as c_int,
+                    ptr::null_mut(),
+                    ptr::null_mut(),
+                    self.d_nhits.ptr,
+                    self.d_hits.ptr,
+                    self.max_hits,
+                    0,
+                    ptr::null_mut(),
+                )
+            };
+            cuda_check(err, "pdp2ht_launch_batch")?;
+            // SAFETY: synchronize default stream after kernel launch.
+            cuda_check(unsafe { cudaDeviceSynchronize() }, "cudaDeviceSynchronize")?;
+
+            let mut nhits_host = [0u32; 1];
+            self.d_nhits.copy_to_host(&mut nhits_host)?;
+            let count = (nhits_host[0].min(self.max_hits)) as usize;
+            let mut hits = vec![Pdp2htHit::default(); count];
+            self.d_hits.copy_to_host(&mut hits)?;
+            Ok(hits)
+        }
+
+        pub fn search_single_enum(
+            &mut self,
+            sys: &ResidualSystem,
+            target_idx: u32,
+            eps: u32,
+        ) -> Result<Vec<Pdp2htHit>, String> {
+            let d_f = DeviceBuf::from_slice(&sys.f)?;
+            let d_pk = DeviceBuf::from_slice(&sys.pk)?;
+            let d_sk = DeviceBuf::from_slice(&sys.sk)?;
+            self.d_nhits.zero()?;
+
+            // SAFETY: all device buffers are valid allocations matching the kernel signature.
+            let err = unsafe {
+                pdp2ht_launch_single_enum(
+                    self.n,
+                    self.mod_full,
+                    sys.d as c_int,
+                    sys.u0,
+                    sys.p0,
+                    sys.s0,
+                    d_f.ptr,
+                    d_pk.ptr,
+                    d_sk.ptr,
+                    self.d_ht_tab.ptr,
+                    self.d_syn_tab.ptr,
+                    self.trmask,
+                    target_idx,
+                    eps,
+                    self.d_nhits.ptr,
+                    self.d_hits.ptr,
+                    self.max_hits,
+                    0,
+                    ptr::null_mut(),
+                )
+            };
+            cuda_check(err, "pdp2ht_launch_single_enum")?;
+            // SAFETY: synchronize default stream after kernel launch.
+            cuda_check(unsafe { cudaDeviceSynchronize() }, "cudaDeviceSynchronize")?;
+
+            let mut nhits_host = [0u32; 1];
+            self.d_nhits.copy_to_host(&mut nhits_host)?;
+            let count = (nhits_host[0].min(self.max_hits)) as usize;
+            let mut hits = vec![Pdp2htHit::default(); count];
+            self.d_hits.copy_to_host(&mut hits)?;
+            Ok(hits)
+        }
+    }
+}
+
+// ============================================================================
+// 6. Sparse Gaussian elimination mod prime r (exact for 2-sparse relation matrices)
+// ============================================================================
+
+#[inline]
+fn add_mod(a: u64, b: u64, m: u64) -> u64 {
+    let s = u128::from(a) + u128::from(b);
+    (s % u128::from(m)) as u64
+}
+
+#[inline]
+fn sub_mod(a: u64, b: u64, m: u64) -> u64 {
+    if a >= b {
+        a - b
+    } else {
+        m - (b - a)
+    }
+}
+
+#[inline]
+fn mul_mod(a: u64, b: u64, m: u64) -> u64 {
+    ((u128::from(a) * u128::from(b)) % u128::from(m)) as u64
+}
+
+fn inv_mod(a: u64, m: u64) -> u64 {
+    assert!(a > 0 && a < m, "inv_mod requires 0 < a < m");
+    let mut t: i128 = 0;
+    let mut new_t: i128 = 1;
+    let mut r: i128 = i128::from(m);
+    let mut new_r: i128 = i128::from(a);
+    while new_r != 0 {
+        let q = r / new_r;
+        let tmp_t = t - q * new_t;
+        t = new_t;
+        new_t = tmp_t;
+        let tmp_r = r - q * new_r;
+        r = new_r;
+        new_r = tmp_r;
+    }
+    assert_eq!(r, 1, "element not invertible mod m");
+    if t < 0 {
+        t += i128::from(m);
+    }
+    t as u64
+}
+
+type PivotRow = (Vec<(usize, u64)>, u64);
+
+/// Incremental sparse Gaussian elimination mod prime `r`.
+/// For 2-sparse relation matrices, every reduced pivot row remains weight <= 2 (zero fill-in).
+struct SparseModSolver {
+    r: u64,
+    num_vars: usize,
+    /// `pivots[lead_col] = Some((other_terms, rhs))` representing
+    /// `1 * u[lead_col] + sum_{c, k} k * u[c] == rhs (mod r)` with all `c > lead_col`.
+    pivots: Vec<Option<PivotRow>>,
+    rank: usize,
+    relations_accepted: usize,
+}
+
+impl SparseModSolver {
+    fn new(num_vars: usize, r: u64) -> Self {
+        Self {
+            r,
+            num_vars,
+            pivots: vec![None; num_vars],
+            rank: 0,
+            relations_accepted: 0,
+        }
+    }
+
+    fn insert_relation(&mut self, mut terms: Vec<(usize, u64)>, mut rhs: u64) -> bool {
+        let r = self.r;
+        rhs %= r;
+        canonicalize_terms(&mut terms, r);
+
+        while !terms.is_empty() {
+            let (lead_col, lead_coeff) = terms[0];
+            if let Some((piv_tail, piv_rhs)) = &self.pivots[lead_col] {
+                // Subtract lead_coeff * pivot_row from current row.
+                let piv_tail_clone = piv_tail.clone();
+                let piv_rhs_val = *piv_rhs;
+                terms.remove(0);
+                for (c, k) in piv_tail_clone {
+                    let sub = mul_mod(lead_coeff, k, r);
+                    let neg_sub = if sub == 0 { 0 } else { r - sub };
+                    terms.push((c, neg_sub));
+                }
+                rhs = sub_mod(rhs, mul_mod(lead_coeff, piv_rhs_val, r), r);
+                canonicalize_terms(&mut terms, r);
+            } else {
+                let inv = inv_mod(lead_coeff, r);
+                let mut tail = Vec::with_capacity(terms.len() - 1);
+                for &(c, k) in &terms[1..] {
+                    tail.push((c, mul_mod(k, inv, r)));
+                }
+                let norm_rhs = mul_mod(rhs, inv, r);
+                self.pivots[lead_col] = Some((tail, norm_rhs));
+                self.rank += 1;
+                self.relations_accepted += 1;
+                return true;
+            }
+        }
+
+        // Dependent row: verify consistency (rhs must be 0 mod r).
+        assert_eq!(rhs, 0, "inconsistent relation detected mod r={r}");
+        self.relations_accepted += 1;
+        false
+    }
+
+    /// Back-substitute from highest index down to 0, returning `Option<u64>` for each variable.
+    fn solve(&self) -> Vec<Option<u64>> {
+        let r = self.r;
+        let mut sol: Vec<Option<u64>> = vec![None; self.num_vars];
+        for col in (0..self.num_vars).rev() {
+            let Some((tail, rhs)) = &self.pivots[col] else {
+                continue;
+            };
+            let mut val = *rhs;
+            let mut ok = true;
+            for &(other_col, coeff) in tail {
+                if let Some(other_val) = sol[other_col] {
+                    val = sub_mod(val, mul_mod(coeff, other_val, r), r);
+                } else {
+                    ok = false;
+                    break;
+                }
+            }
+            if ok {
+                sol[col] = Some(val);
+            }
+        }
+        sol
+    }
+}
+
+fn canonicalize_terms(terms: &mut Vec<(usize, u64)>, r: u64) {
+    terms.sort_unstable_by_key(|&(c, _)| c);
+    let mut write = 0usize;
+    let mut i = 0usize;
+    while i < terms.len() {
+        let col = terms[i].0;
+        let mut coeff = terms[i].1 % r;
+        i += 1;
+        while i < terms.len() && terms[i].0 == col {
+            coeff = add_mod(coeff, terms[i].1 % r, r);
+            i += 1;
+        }
+        if coeff != 0 {
+            terms[write] = (col, coeff);
+            write += 1;
+        }
+    }
+    terms.truncate(write);
+}
+
+// ============================================================================
+// 7. Sign resolution and end-to-end index calculus + coordinate-only descent
+// ============================================================================
+
+/// Given a `Pdp2htHit` for target point `target = (tx, ty)`, resolve `(i1, s1, i2, s2)`
+/// such that `s1 * P[i1] + s2 * P[i2] == target` on `E_a`.
+/// Returns `None` if `x1` or `x2` lies on the quadratic twist (not in the factor base).
+fn resolve_hit_relation(
+    inst: &Pdp2htInstance,
+    hit: Pdp2htHit,
+    tx: u64,
+    ty: u64,
+) -> Option<(usize, i8, usize, i8)> {
+    let i1 = inst.fb_index(hit.x1)?;
+    let i2 = inst.fb_index(hit.x2)?;
+    let (x1, y1) = inst.fb_points[i1];
+    let (x2, y2) = inst.fb_points[i2];
+    let p1 = Point::Affine { x: x1, y: y1 };
+    let p2 = Point::Affine { x: x2, y: y2 };
+    let target = Point::Affine { x: tx, y: ty };
+
+    if i1 == i2 {
+        let d = inst.curve.double(p1);
+        if d == target {
+            return Some((i1, 1, i2, 1));
+        }
+        if inst.curve.neg(d) == target {
+            return Some((i1, -1, i2, -1));
+        }
+        return None;
+    }
+
+    let neg_p1 = inst.curve.neg(p1);
+    let neg_p2 = inst.curve.neg(p2);
+    for (a_pt, s1) in [(p1, 1i8), (neg_p1, -1i8)] {
+        for (b_pt, s2) in [(p2, 1i8), (neg_p2, -1i8)] {
+            if inst.curve.add(a_pt, b_pt) == target {
+                return Some((i1, s1, i2, s2));
+            }
+        }
+    }
+    None
+}
+
+fn sign_to_mod(s: i8, r: u64) -> u64 {
+    if s > 0 {
+        1
+    } else {
+        r - 1
+    }
+}
+
+struct ColdPhaseStats {
+    fb_size: usize,
+    targets_tested: usize,
+    raw_hits: usize,
+    relations_total: usize,
+    rank: usize,
+    solved_vars: usize,
+    target_gen_ms: f64,
+    pdp_ms: f64,
+    linalg_ms: f64,
+    total_ms: f64,
+}
+
+struct OnlinePhaseStats {
+    attempts: usize,
+    recovered_k: u64,
+    total_ms: f64,
+}
+
+/// Run offline relation collection + sparse Gaussian elimination using an arbitrary
+/// `PDP2ht` batch oracle (either Blackwell CUDA `pdp2ht_launch_batch` or CPU reference).
+fn run_cold_phase<F>(
+    inst: &Pdp2htInstance,
+    batch_size: usize,
+    min_solved_pct: usize,
+    mut batch_oracle: F,
+) -> (Vec<Option<u64>>, ColdPhaseStats)
+where
+    F: FnMut(&[u64]) -> Vec<Pdp2htHit>,
+{
+    let t_all = Instant::now();
+    let fb_size = inst.fb_points.len();
+    let r = inst.curve.r;
+    let odd_order = inst.curve.odd_order;
+    let mut solver = SparseModSolver::new(fb_size, r);
+
+    let mut targets_tested = 0usize;
+    let mut raw_hits = 0usize;
+    let mut target_gen_ms = 0.0f64;
+    let mut pdp_ms = 0.0f64;
+    let mut linalg_ms = 0.0f64;
+    let mut next_scalar = 1u64;
+
+    let min_solved = (fb_size * min_solved_pct).div_ceil(100);
+    let mut solution = vec![None; fb_size];
+    let mut solved_vars = 0usize;
+
+    for _round in 0..64 {
+        let t_gen = Instant::now();
+        let (scalars, xs, ys) =
+            inst.curve
+                .generate_target_batch(Point::Inf, next_scalar, batch_size);
+        next_scalar = (next_scalar + (batch_size as u64) * 3 + 17) % odd_order;
+        if next_scalar == 0 {
+            next_scalar = 1;
+        }
+        target_gen_ms += t_gen.elapsed().as_secs_f64() * 1e3;
+        targets_tested += xs.len();
+
+        let t_pdp = Instant::now();
+        let hits = batch_oracle(&xs);
+        pdp_ms += t_pdp.elapsed().as_secs_f64() * 1e3;
+        raw_hits += hits.len();
+
+        let t_la = Instant::now();
+        for hit in hits {
+            let ti = hit.target_idx as usize;
+            if let Some((i1, s1, i2, s2)) = resolve_hit_relation(inst, hit, xs[ti], ys[ti]) {
+                let terms = vec![(i1, sign_to_mod(s1, r)), (i2, sign_to_mod(s2, r))];
+                solver.insert_relation(terms, scalars[ti]);
+            }
+        }
+        solution = solver.solve();
+        solved_vars = solution.iter().filter(|v| v.is_some()).count();
+        linalg_ms += t_la.elapsed().as_secs_f64() * 1e3;
+
+        if solved_vars >= min_solved {
+            break;
+        }
+    }
+
+    let stats = ColdPhaseStats {
+        fb_size,
+        targets_tested,
+        raw_hits,
+        relations_total: solver.relations_accepted,
+        rank: solver.rank,
+        solved_vars,
+        target_gen_ms,
+        pdp_ms,
+        linalg_ms,
+        total_ms: t_all.elapsed().as_secs_f64() * 1e3,
+    };
+    (solution, stats)
+}
+
+/// Coordinate-only online target descent: takes ONLY `q: Point` (zero access to the secret
+/// scalar `k`), searches `Q + [a]G` via the `PDP2ht` batch oracle, recovers `k mod r`,
+/// and independently verifies `[k]G == Q`.
+fn solve_target_dlog<F>(
+    inst: &Pdp2htInstance,
+    fb_dlogs: &[Option<u64>],
+    q: Point,
+    batch_size: usize,
+    mut batch_oracle: F,
+) -> Result<OnlinePhaseStats, String>
+where
+    F: FnMut(&[u64]) -> Vec<Pdp2htHit>,
+{
+    let t_start = Instant::now();
+    let r = inst.curve.r;
+    let odd_order = inst.curve.odd_order;
+    let inv_h_odd = inv_mod(inst.curve.h_odd % r, r);
+    let mut attempts = 0usize;
+    let mut start_scalar = 1337u64 % odd_order;
+
+    for _round in 0..64 {
+        let (scalars, xs, ys) = inst
+            .curve
+            .generate_target_batch(q, start_scalar, batch_size);
+        start_scalar = (start_scalar + (batch_size as u64) * 5 + 31) % odd_order;
+        attempts += xs.len();
+
+        let hits = batch_oracle(&xs);
+        for hit in hits {
+            let ti = hit.target_idx as usize;
+            let Some((i1, s1, i2, s2)) = resolve_hit_relation(inst, hit, xs[ti], ys[ti]) else {
+                continue;
+            };
+            let (Some(u1), Some(u2)) = (fb_dlogs[i1], fb_dlogs[i2]) else {
+                continue;
+            };
+            // Q + [a]G_odd == s1 * P1 + s2 * P2, where Q = [k]G = [k * h_odd]G_odd
+            // => k * h_odd + a == s1 * u1 + s2 * u2 (mod r)
+            // => k == h_odd^(-1) * (s1 * u1 + s2 * u2 - a) (mod r)
+            let term1 = mul_mod(sign_to_mod(s1, r), u1, r);
+            let term2 = mul_mod(sign_to_mod(s2, r), u2, r);
+            let rhs = sub_mod(add_mod(term1, term2, r), scalars[ti] % r, r);
+            let k = mul_mod(rhs, inv_h_odd, r);
+
+            // Independent curve verification: [k]G == Q.
+            if inst.curve.scalar_mul(inst.curve.g, k) == q {
+                return Ok(OnlinePhaseStats {
+                    attempts,
+                    recovered_k: k,
+                    total_ms: t_start.elapsed().as_secs_f64() * 1e3,
+                });
+            }
+        }
+    }
+
+    Err(format!(
+        "online descent failed to recover discrete log after {attempts} attempts"
+    ))
+}
+
+// ============================================================================
+// 8. Standard Koblitz benchmark curves (n = 19, 23, 29; a2 = 1)
+// ============================================================================
+
+/// x^19 + x^5 + x^2 + x + 1
+const MOD_N19: u64 = (1u64 << 19) | (1 << 5) | (1 << 2) | (1 << 1) | 1;
+/// x^23 + x^5 + 1
+const MOD_N23: u64 = (1u64 << 23) | (1 << 5) | 1;
+/// x^29 + x^2 + 1
+const MOD_N29: u64 = (1u64 << 29) | (1 << 2) | 1;
+
+// ============================================================================
+// 9. Unit tests (CPU reference + Blackwell CUDA end-to-end benchmarks)
+// ============================================================================
+
+#[test]
+fn cpu_koblitz_curve_and_pdp2ht_n19_e2e() {
+    // Verify Koblitz curve construction (group order, prime subgroup r, cofactor, generator)
+    // across all three benchmark degrees n = 19, 23, 29.
+    for &(n, mod_full) in &[(19u32, MOD_N19), (23u32, MOD_N23), (29u32, MOD_N29)] {
+        let c = KoblitzCurve::new(n, mod_full, 1);
+        assert_eq!(c.field.mod_full, mod_full);
+        assert_eq!(c.group_order, c.r * c.cofactor);
+        assert!(c.is_on_curve(c.g));
+        assert_eq!(c.scalar_mul(c.g, c.r), Point::Inf);
+    }
+
+    let curve = KoblitzCurve::new(19, MOD_N19, 1);
+    let inst = Pdp2htInstance::build_geometric(curve, 8);
+    let (fb_dlogs, cold) = run_cold_phase(&inst, 2048, 98, |ss| pdp2ht_cpu_batch(&inst, ss));
+    assert!(
+        cold.solved_vars >= (cold.fb_size * 98) / 100,
+        "expected >= 98% solved factor base, got {}/{}",
+        cold.solved_vars,
+        cold.fb_size
+    );
+
+    // Coordinate-only target descent for 3 independent secret scalars.
+    let mut online_ms = 0.0f64;
+    let mut online_attempts = 0usize;
+    for &secret_k in &[12_345u64, 98_765u64, inst.curve.r - 42] {
+        let secret_k = secret_k % inst.curve.r;
+        let q = inst.curve.scalar_mul(inst.curve.g, secret_k);
+        let online = solve_target_dlog(&inst, &fb_dlogs, q, 256, |ss| pdp2ht_cpu_batch(&inst, ss))
+            .expect("CPU online descent must succeed");
+        assert_eq!(online.recovered_k, secret_k);
+        assert_eq!(inst.curve.scalar_mul(inst.curve.g, online.recovered_k), q);
+        online_ms += online.total_ms;
+        online_attempts += online.attempts;
+    }
+
+    println!(
+        "[CPU n=19 l=8] #E={} r={} h={} |FB|={} targets={} raw_hits={} rels={} rank={} solved={}/{} cold={:.2}ms (gen={:.2}ms pdp={:.2}ms la={:.2}ms) online_avg={:.2}ms ({} attempts)",
+        inst.curve.group_order,
+        inst.curve.r,
+        inst.curve.cofactor,
+        cold.fb_size,
+        cold.targets_tested,
+        cold.raw_hits,
+        cold.relations_total,
+        cold.rank,
+        cold.solved_vars,
+        cold.fb_size,
+        cold.total_ms,
+        cold.target_gen_ms,
+        cold.pdp_ms,
+        cold.linalg_ms,
+        online_ms / 3.0,
+        online_attempts
+    );
+}
+
+#[cfg(pdp2ht_cuda)]
+#[test]
+fn gpu_pdp2ht_matches_cpu_bit_for_bit() {
+    let curve = KoblitzCurve::new(19, MOD_N19, 1);
+    let inst = Pdp2htInstance::build_geometric(curve, 8);
+    let (_scalars, xs, _ys) = inst.curve.generate_target_batch(Point::Inf, 1, 2048);
+
+    let mut cpu_hits = pdp2ht_cpu_batch(&inst, &xs);
+    let mut gpu = cuda_ffi::Pdp2htGpuContext::new(&inst, xs.len(), 65_536)
+        .expect("GPU context creation failed");
+    let mut gpu_hits = gpu.search_batch(&xs).expect("GPU batch search failed");
+
+    let key = |h: &Pdp2htHit| (h.target_idx, h.eps, h.u, h.x1, h.x2);
+    cpu_hits.sort_unstable_by_key(key);
+    gpu_hits.sort_unstable_by_key(key);
+    assert_eq!(
+        cpu_hits, gpu_hits,
+        "GPU pdp2ht_launch_batch hits must match CPU reference bit-for-bit"
+    );
+
+    // Also verify pdp2ht_launch_single_enum on a hit-bearing target.
+    assert!(!cpu_hits.is_empty(), "expected at least one hit in batch");
+    let sample = cpu_hits[0];
+    let s_val = xs[sample.target_idx as usize];
+    let sys = host_project(&inst, s_val, sample.eps).expect("host_project must succeed");
+    let single_hits = gpu
+        .search_single_enum(&sys, sample.target_idx, sample.eps)
+        .expect("GPU single_enum failed");
+    assert!(
+        single_hits.contains(&sample),
+        "pdp2ht_launch_single_enum must reproduce the same hit"
+    );
+
+    println!(
+        "[GPU==CPU Parity n=19 l=8] {} targets -> {} exact matching hits (batch + single_enum)",
+        xs.len(),
+        gpu_hits.len()
+    );
+}
+
+#[cfg(pdp2ht_cuda)]
+fn run_gpu_e2e_benchmark(n: u32, mod_full: u64, l: usize, cold_batch: usize, online_batch: usize) {
+    let curve = KoblitzCurve::new(n, mod_full, 1);
+    let inst = Pdp2htInstance::build_geometric(curve, l);
+    let mut gpu = cuda_ffi::Pdp2htGpuContext::new(&inst, cold_batch.max(online_batch), 262_144)
+        .expect("GPU context init failed");
+
+    // Warmup GPU kernel context once (not counted in curve solve or included cleanly).
+    let (fb_dlogs, cold) = run_cold_phase(&inst, cold_batch, 98, |ss| {
+        gpu.search_batch(ss).expect("GPU cold batch failed")
+    });
+
+    if cold.solved_vars < (cold.fb_size * 98) / 100 {
+        panic!(
+            "n={n} l={l}: expected >= 98% solved FB, got {}/{} (targets={}, raw_hits={}, rels={}, rank={}, cold={:.2}ms)",
+            cold.solved_vars,
+            cold.fb_size,
+            cold.targets_tested,
+            cold.raw_hits,
+            cold.relations_total,
+            cold.rank,
+            cold.total_ms
+        );
+    }
+
+    // Verify 3 independent coordinate-only targets Q = [k]G (solver never sees k).
+    let test_scalars = [
+        (inst.curve.r / 3) ^ 0x5a5a,
+        (inst.curve.r / 7) + 12_345,
+        inst.curve.r - 1337,
+    ];
+    let mut online_times = Vec::new();
+    let mut verified_logs = Vec::new();
+    for &raw_k in &test_scalars {
+        let secret_k = (raw_k % (inst.curve.r - 1)) + 1;
+        let q = inst.curve.scalar_mul(inst.curve.g, secret_k);
+        let online = solve_target_dlog(&inst, &fb_dlogs, q, online_batch, |ss| {
+            gpu.search_batch(ss).expect("GPU online batch failed")
+        })
+        .expect("GPU online target descent must succeed");
+        assert_eq!(
+            online.recovered_k, secret_k,
+            "n={n}: recovered discrete log mismatch"
+        );
+        assert_eq!(
+            inst.curve.scalar_mul(inst.curve.g, online.recovered_k),
+            q,
+            "n={n}: [k]G == Q verification failed"
+        );
+        online_times.push(online.total_ms);
+        verified_logs.push(online.recovered_k);
+    }
+
+    let mean_online_ms = online_times.iter().sum::<f64>() / (online_times.len() as f64);
+    println!(
+        "[GPU E2E Koblitz n={n} l={l}] #E={} r={} h={} |FB|={} | targets={} raw_hits={} rels={} rank={} solved={}/{} | cold={:.2}ms (gen={:.2}ms pdp_gpu={:.2}ms la={:.2}ms) | online_mean={:.2}ms | verified_k={:?}",
+        inst.curve.group_order,
+        inst.curve.r,
+        inst.curve.cofactor,
+        cold.fb_size,
+        cold.targets_tested,
+        cold.raw_hits,
+        cold.relations_total,
+        cold.rank,
+        cold.solved_vars,
+        cold.fb_size,
+        cold.total_ms,
+        cold.target_gen_ms,
+        cold.pdp_ms,
+        cold.linalg_ms,
+        mean_online_ms,
+        verified_logs
+    );
+}
+
+#[cfg(pdp2ht_cuda)]
+#[test]
+fn gpu_koblitz_n19_n23_n29_end_to_end() {
+    run_gpu_e2e_benchmark(19, MOD_N19, 8, 4_096, 256);
+    run_gpu_e2e_benchmark(23, MOD_N23, 9, 32_768, 512);
+    run_gpu_e2e_benchmark(29, MOD_N29, 12, 262_144, 1_024);
+}
