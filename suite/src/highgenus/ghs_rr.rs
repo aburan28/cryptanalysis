@@ -1181,3 +1181,14 @@ mod w5_tests {
         }
     }
 }
+
+/// Ascending `F_p` coefficient vectors of each `F_{p^6}` coefficient of `a`,
+/// for serialising a model into a fixture.
+pub fn extpoly_coeffs_u64(a: &ExtPoly) -> Vec<Vec<u64>> {
+    a.c.iter()
+        .map(|z| match z.degree() {
+            Some(d) => (0..=d).map(|i| z.coeff(i).lo()).collect(),
+            None => vec![0],
+        })
+        .collect()
+}
