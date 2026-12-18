@@ -1,27 +1,16 @@
-// ecdlp_gauss131.cu - CUDA batched partial-Poisson middle-band lattice-Gaussian
-// evaluator (`middle-lattice.md` eq. (6)) with a self-checking --verify and a --bench.
+// ecdlp_gauss131_opt.cu - Optimized CUDA batched partial-Poisson middle-band
+// lattice-Gaussian evaluator (`middle-lattice.md` eq. (6)).
 //
-// Maps 1 warp (32 lanes) per (shift c_b, phase xi_b) query:
-//   1. Cooperative 1-pass O(D) projection of c_b, xi_b into Q^T via __shfl_sync.
-//   2. Iterative stackless ellipsoid odometer on dual prefix L_0 = R_00^{-T}
-//      (h_i < 1/(2R)) and sparse suffix R_22 (h_i > 2R) — typically 1 node each.
-//   3. Warp-striped traversal of the collapsed m-dimensional middle sublattice
-//      Lambda_1 (m = l - k << D) using sincospi + 5-step __shfl_down_sync
-//      double-precision complex reduction.
-//
-// Numerical contract
-// ------------------
-//  * Indices are 32-bit. A query whose shift needs |n| >= 2^31 - 2 in any enumerated
-//    coordinate is REFUSED: the kernel writes NaN for that query and the host reference
-//    returns NaN with EvalStats::index_overflow set. No lattice point is ever silently
-//    dropped.
-//  * Host and device are not bitwise equal: nvcc contracts a*b + c into an FMA on the
-//    device and the warp stripes the accumulation. On well-conditioned inputs the
-//    difference is rounding-level (measured <= 1.3e-14 of the summed term mass).
-//  * Conditioning: every enumerated coordinate is y = c_q + R n, a sum of O(|c_q|) terms
-//    whose absolute rounding error is ~|c_q| 2^-53, and that error enters the phase
-//    multiplied by xi_q. Large shifts combined with large phases destroy the phase in
-//    double precision (see the [INFO] "legacy" block of --verify for a measured example).
+// Optimizations over baseline `ecdlp_gauss131.cu`:
+//   1. Cooperative block-wide caching of `MiddleLatticePlan` in `__shared__` memory.
+//   2. Elimination of the 2,784-byte per-thread local-memory stack frame:
+//      - Compact warp-shared `__shared__` outer state (4 warps/block) for `c_q`, `xi_q`,
+//        `c1_shift`, `c0_base`, `alpha_n1`, `suf_it`, and `dual_it` (stepped by lane 0).
+//      - Zero-stack-frame warp-register `top_mid` iterator storing coordinates `0..m-2`
+//        across warp lanes with 3-step shuffle reductions for `m <= 8` (5-step for `m > 8`).
+//   3. Incremental Gaussian (`mag *= ratio; ratio *= step_decay`) + complex-phasor rotation
+//      (`re' = (re*c - im*s)*ratio, im' = (re*s + im*c)*ratio`) in the innermost warp-striped
+//      `n0` loop, with periodic exact refresh every 32 steps.
 
 #include <cuda_runtime.h>
 
@@ -35,16 +24,17 @@
 
 #include "ecdlp_gauss131.cuh"
 
-namespace ecdlp_gauss131 {
+namespace ecdlp_gauss131
+{
 
-#define G131_CUDA_CHECK(call)                                                                     \
-    do {                                                                                          \
-        cudaError_t err__ = (call);                                                               \
-        if (err__ != cudaSuccess) {                                                               \
-            std::fprintf(stderr, "CUDA error at %s:%d: %s\n", __FILE__, __LINE__,                 \
-                         cudaGetErrorString(err__));                                              \
-            std::exit(1);                                                                         \
-        }                                                                                         \
+#define G131_CUDA_CHECK(call)                                                                      \
+    do {                                                                                           \
+        cudaError_t err__ = (call);                                                                \
+        if (err__ != cudaSuccess) {                                                                \
+            std::fprintf(stderr, "CUDA error at %s:%d: %s\n", __FILE__, __LINE__,                  \
+                         cudaGetErrorString(err__));                                               \
+            std::exit(1);                                                                          \
+        }                                                                                          \
     } while (0)
 
 static double now_sec()
@@ -53,8 +43,6 @@ static double now_sec()
     return std::chrono::duration<double>(clock::now().time_since_epoch()).count();
 }
 
-// Largest index magnitude the 32-bit iterators accept: a candidate range [lo, hi] must lie
-// strictly inside (-G131_IDX_LIM, G131_IDX_LIM) or the enumeration is refused.
 constexpr double G131_IDX_LIM = 2147483646.0; // 2^31 - 2
 
 G131_HD bool g131_idx_range_fits(double lo, double hi)
@@ -62,19 +50,11 @@ G131_HD bool g131_idx_range_fits(double lo, double hi)
     return (lo > -G131_IDX_LIM) && (hi < G131_IDX_LIM);
 }
 
-G131_HD Complex64 c64_nan()
-{
-    return Complex64{nan(""), nan("")};
-}
+G131_HD Complex64 c64_nan() { return Complex64{nan(""), nan("")}; }
 
-G131_HD double c64_dist(Complex64 a, Complex64 b)
-{
-    return hypot(a.re - b.re, a.im - b.im);
-}
+G131_HD double c64_dist(Complex64 a, Complex64 b) { return hypot(a.re - b.re, a.im - b.im); }
 
 // ---- Stackless iterative upper-triangular ellipsoid stepper (host & device) -
-// Enumerates n[0..len-1] (from len-1 down to 0) such that ||shift + U * n||^2 <= r_sq,
-// where U is submatrix r_gs[(off + i) * MAX_DIM + (off + j)].
 struct UpperEllipsoidIter {
     int len;
     int off;
@@ -83,9 +63,9 @@ struct UpperEllipsoidIter {
     int hi[MAX_DIM];
     double y[MAX_DIM];
     double rem[MAX_DIM + 1];
-    int depth;  // 0 .. len (depth == len means full valid point ready)
+    int depth;
     bool done;
-    bool ovf;   // some coordinate range does not fit in 32-bit indices (enumeration aborted)
+    bool ovf;
 
     G131_HD void init(int len_in, int off_in, const double *r_gs, const double *shift,
                       double r_sq_in)
@@ -115,9 +95,7 @@ struct UpperEllipsoidIter {
             const int i = len - 1 - d;
             double partial = shift[i];
             const double *row_ptr = r_gs + (off + i) * MAX_DIM + off;
-            for (int j = i + 1; j < len; ++j) {
-                partial += row_ptr[j] * double(n[j]);
-            }
+            for (int j = i + 1; j < len; ++j) { partial += row_ptr[j] * double(n[j]); }
             const double diag = row_ptr[i];
             const double rad = sqrt(rem[d] > 0.0 ? rem[d] : 0.0) / diag;
             const double center = -partial / diag;
@@ -145,7 +123,6 @@ struct UpperEllipsoidIter {
                 n[i] = hi_i;
                 hi[i] = hi_i;
             }
-            // Advance at level d or backtrack.
             if (!advance_or_backtrack(&d, r_gs, shift)) {
                 done = true;
                 return;
@@ -158,18 +135,21 @@ struct UpperEllipsoidIter {
         int d = *d_io;
         while (d >= 0) {
             const int i = len - 1 - d;
-            while (n[i] < hi[i]) {
-                n[i] += 1;
+            if (n[i] < hi[i]) {
                 double partial = shift[i];
                 const double *row_ptr = r_gs + (off + i) * MAX_DIM + off;
                 for (int j = i + 1; j < len; ++j) partial += row_ptr[j] * double(n[j]);
-                const double yi = partial + row_ptr[i] * double(n[i]);
-                const double next_rem = rem[d] - yi * yi;
-                if (next_rem >= -1e-11) {
-                    y[i] = yi;
-                    rem[d + 1] = next_rem > 0.0 ? next_rem : 0.0;
-                    *d_io = d + 1;
-                    return true;
+                const double diag = row_ptr[i];
+                while (n[i] < hi[i]) {
+                    n[i] += 1;
+                    const double yi = partial + diag * double(n[i]);
+                    const double next_rem = rem[d] - yi * yi;
+                    if (next_rem >= -1e-11) {
+                        y[i] = yi;
+                        rem[d + 1] = next_rem > 0.0 ? next_rem : 0.0;
+                        *d_io = d + 1;
+                        return true;
+                    }
                 }
             }
             --d;
@@ -261,19 +241,22 @@ struct LowerDualIter {
     {
         int i = *i_io;
         while (i >= 0) {
-            while (u[i] < hi[i]) {
-                u[i] += 1;
+            if (u[i] < hi[i]) {
                 double partial = 0.0;
                 const double *row_ptr = l0_dual + i * MAX_DIM;
                 for (int j = 0; j < i; ++j) partial += row_ptr[j] * double(u[j]);
-                const double wi = partial + row_ptr[i] * double(u[i]);
-                const double diff = wi - xi0[i];
-                const double next_rem = rem[i] - diff * diff;
-                if (next_rem >= -1e-11) {
-                    w[i] = wi;
-                    rem[i + 1] = next_rem > 0.0 ? next_rem : 0.0;
-                    *i_io = i + 1;
-                    return true;
+                const double diag = row_ptr[i];
+                while (u[i] < hi[i]) {
+                    u[i] += 1;
+                    const double wi = partial + diag * double(u[i]);
+                    const double diff = wi - xi0[i];
+                    const double next_rem = rem[i] - diff * diff;
+                    if (next_rem >= -1e-11) {
+                        w[i] = wi;
+                        rem[i + 1] = next_rem > 0.0 ? next_rem : 0.0;
+                        *i_io = i + 1;
+                        return true;
+                    }
                 }
             }
             --i;
@@ -296,21 +279,15 @@ struct LowerDualIter {
     }
 };
 
-// `st` (optional) collects verification statistics. `term_mass` is the sum of the magnitudes
-// of all summed terms (in units of Z): the well-conditioned scale for error metrics, since
-// |Z| can be orders of magnitude smaller than its terms when they cancel.
 struct EvalStats {
-    uint64_t nodes = 0;          // middle-lattice points summed (before the 1/vol(Lambda_0) scale)
-    double term_mass = 0.0;      // sum of |term| over everything summed, in units of Z
-    bool index_overflow = false; // refused: an enumerated coordinate needs |n| >= 2^31 - 2
+    uint64_t nodes = 0;
+    double term_mass = 0.0;
+    bool index_overflow = false;
 };
 
-G131_HD bool c64_finite(Complex64 a)
-{
-    return isfinite(a.re) && isfinite(a.im);
-}
+G131_HD bool c64_finite(Complex64 a) { return isfinite(a.re) && isfinite(a.im); }
 
-// Shared host reference evaluator using the exact same stackless iterators as the kernel.
+// Shared host reference evaluator using the exact same stackless iterators.
 static Complex64 eval_middle_host(const MiddleLatticePlan &plan, const double *c, const double *xi,
                                   EvalStats *st = nullptr)
 {
@@ -412,11 +389,7 @@ static Complex64 eval_middle_host(const MiddleLatticePlan &plan, const double *c
     return c64_scale(total, plan.inv_vol0);
 }
 
-// ---- Independent references (share the plan with the evaluator under test, nothing else) ----
-
-// Unsplit reference: textbook recursive ellipsoid enumeration in the Q-frame with 64-bit
-// indices. Shares no iterator code, so it cross-checks both stackless iterators (host and
-// device) and the partial-Poisson factorisation itself.
+// ---- Independent references ----
 static void direct_enum_rec(const MiddleLatticePlan &p, int i, double rem, const double *c_q,
                             const double *xi_q, long long *n, Complex64 *acc, EvalStats *st)
 {
@@ -472,11 +445,6 @@ static Complex64 eval_direct_recursive_host(const MiddleLatticePlan &plan, const
     return acc;
 }
 
-// ---- Independent reference #2: the same partial-Poisson factorisation written as three ----
-// ---- nested recursive enumerators with 64-bit indices. Shares the plan (LLL + QR) with ----
-// ---- the evaluator under test but none of its iterator, accumulation or summation-order ----
-// ---- code, so it cross-checks both stackless iterators at every evaluation (the unsplit ----
-// ---- reference above is exhaustive but exponential in D and is run on a subset). ----
 struct MidRef {
     const MiddleLatticePlan *p;
     const double *c_q;
@@ -485,10 +453,8 @@ struct MidRef {
     EvalStats *st;
     int d, k, l, m, s2;
     double r_sq;
-    // Current suffix point:
     double v2_sq, phase_v2, mid_rsq;
     double c1_shift[MAX_DIM], c0_base[MAX_DIM];
-    // Current dual point:
     double w[MAX_DIM], w_diff_sq, base_phase_w, alpha[MAX_DIM];
     long long n2[MAX_DIM], u0[MAX_DIM], n1[MAX_DIM];
 };
@@ -591,7 +557,8 @@ static void mid_ref_suffix(MidRef &R, int i, double rem)
         }
         for (int t = 0; t < R.k; ++t) {
             double s = R.c_q[t];
-            for (int j = 0; j < R.s2; ++j) s += R.p->r_gs[t * MAX_DIM + (R.l + j)] * double(R.n2[j]);
+            for (int j = 0; j < R.s2; ++j)
+                s += R.p->r_gs[t * MAX_DIM + (R.l + j)] * double(R.n2[j]);
             R.c0_base[t] = s;
         }
         R.mid_rsq = (R.r_sq - R.v2_sq > 4.0) ? (R.r_sq - R.v2_sq) : 4.0;
@@ -649,10 +616,6 @@ static Complex64 eval_middle_recursive_host(const MiddleLatticePlan &plan, const
     return c64_scale(R.acc, plan.inv_vol0);
 }
 
-// Plan self-check (host LLL + Gram-Schmidt + plan builder). LLL only swaps columns and
-// subtracts integer multiples, so the reduced basis must be B * U for a unimodular integer U
-// (otherwise it would span a different lattice); furthermore B_red = Q * R_gs with orthonormal
-// Q. Returns the largest normalised residual in `out_residual`.
 static bool plan_integrity_ok(const std::vector<std::vector<double>> &b_in,
                               const MiddleLatticePlan &p, double *out_residual)
 {
@@ -676,7 +639,6 @@ static bool plan_integrity_ok(const std::vector<std::vector<double>> &b_in,
         }
     }
     for (int j = 0; j < d; ++j) {
-        // B = Qb * Rb  =>  U = Rb^{-1} * Qb^T * B_red (back substitution).
         for (int i = d - 1; i >= 0; --i) {
             double t = 0.0;
             for (int row = 0; row < d; ++row) t += qb[i][row] * bred[j][row];
@@ -685,7 +647,7 @@ static bool plan_integrity_ok(const std::vector<std::vector<double>> &b_in,
             unimod = std::max(unimod, std::abs(u[i][j] - std::nearbyint(u[i][j])));
         }
     }
-    double det = 1.0; // |det U| via LU on the rounded integer matrix.
+    double det = 1.0;
     std::vector<std::vector<double>> a(d, std::vector<double>(d, 0.0));
     for (int i = 0; i < d; ++i) {
         for (int j = 0; j < d; ++j) a[i][j] = std::nearbyint(u[i][j]);
@@ -714,163 +676,549 @@ static bool plan_integrity_ok(const std::vector<std::vector<double>> &b_in,
            std::abs(std::abs(det) - 1.0) < 1e-9;
 }
 
-// ---- Warp-cooperative CUDA batched middle-band kernel (1 warp = 1 query) ----
-// When m >= 1, the innermost coordinate j = 0 of Lambda_1 (`[lo_0, hi_0]`) is
-// striped across the 32 lanes of the warp (`n_0 = lo_0 + lane, +32, ...`) while
-// outer coordinates j = 1..m-1 are walked identically by all 32 lanes!
-// Zero divergence on the outer tree, zero stack spills, 5-step warp-shuffle sum!
+// ---- Optimized warp-cooperative CUDA batched middle-band kernel ----
+constexpr uint32_t G131_WARPS_PER_BLOCK = 4u;
+
+struct WarpOuterState {
+    double c_q[MAX_DIM];
+    double xi_q[MAX_DIM];
+    double c1_shift[MAX_DIM];
+    double c0_base[MAX_DIM];
+    double alpha_n1[MAX_DIM];
+    UpperEllipsoidIter suf_it;
+    LowerDualIter dual_it;
+    double step1_c;
+    double step1_s;
+    double r00_diag;
+    double inv_r00;
+    double step1_decay;
+    double v2_sq;
+    double phase_v2;
+    double mid_rsq;
+};
+
+__device__ __forceinline__ double warp_reduce_broadcast(double v, bool small_m)
+{
+    if (!small_m) {
+        v += __shfl_down_sync(0xffffffffu, v, 16);
+        v += __shfl_down_sync(0xffffffffu, v, 8);
+    }
+    v += __shfl_down_sync(0xffffffffu, v, 4);
+    v += __shfl_down_sync(0xffffffffu, v, 2);
+    v += __shfl_down_sync(0xffffffffu, v, 1);
+    return __shfl_sync(0xffffffffu, v, 0);
+}
+
+// Warp-striped innermost `n0` loop (used when m == 1) with stride-32 incremental recurrence.
+__device__ __forceinline__ void
+eval_n0_line_striped(int lane, int lo0, int hi0, double partial0, double r00_diag, double dy32,
+                     double step32_decay, double step32_c, double step32_s, bool can_recur,
+                     double rem0_tol, double base_dec, double base_trn, double xi_k0, double alpha0,
+                     double *acc_re, double *acc_im)
+{
+    int n0 = lo0 + lane;
+    if (n0 > hi0) return;
+
+    double y0 = partial0 + r00_diag * double(n0);
+    bool have_state = false;
+    double re = 0.0, im = 0.0, ratio = 0.0;
+    int steps = 0;
+
+    for (; n0 <= hi0; n0 += 32, y0 += dy32) {
+        const double y0_sq = y0 * y0;
+        if (y0_sq <= rem0_tol) {
+            if (!have_state || steps >= 32) {
+                y0 = partial0 + r00_diag * double(n0);
+                const double dec = base_dec + y0 * y0;
+                const double trn = base_trn + xi_k0 * y0 + alpha0 * double(n0);
+                const Complex64 z = c64_polar_exp(dec, trn);
+                re = z.re;
+                im = z.im;
+                if (can_recur && (n0 + 32 <= hi0)) {
+                    ratio = exp(-G131_PI * (2.0 * y0 * dy32 + dy32 * dy32));
+                    have_state = true;
+                    steps = 0;
+                } else {
+                    have_state = false;
+                }
+            } else {
+                const double nre = (re * step32_c - im * step32_s) * ratio;
+                const double nim = (re * step32_s + im * step32_c) * ratio;
+                re = nre;
+                im = nim;
+                ratio *= step32_decay;
+                ++steps;
+            }
+            *acc_re += re;
+            *acc_im += im;
+        } else {
+            have_state = false;
+        }
+    }
+}
+
+// Per-lane stride-1 innermost `n0` line evaluator with incremental Gaussian + complex-phasor
+// recurrence (32 independent `top_mid` lines evaluated in parallel across the 32 warp lanes).
+// Uses fused `(rc, rs) = ratio * (step1_c, step1_s)` so each step is 6 FP64 ops + 2 adds,
+// with a single exact `c64_polar_exp` site refreshed every 32 steps.
+__device__ __forceinline__ bool eval_n0_batch_stride1(bool active, double partial0, double rem0,
+                                                      double base_dec, double base_trn,
+                                                      double r00_diag, double inv_r00,
+                                                      double step1_decay, double step1_c,
+                                                      double step1_s, bool can_recur, double xi_k0,
+                                                      double alpha0, double *acc_re, double *acc_im)
+{
+    bool my_ovf = false;
+    if (active) {
+        const double rad0 = sqrt(rem0 > 0.0 ? rem0 : 0.0) * inv_r00;
+        const double ctr0 = -partial0 * inv_r00;
+        const double lo0_d = ctr0 - rad0 - 1e-9;
+        const double hi0_d = ctr0 + rad0 + 1e-9;
+        if (!g131_idx_range_fits(lo0_d, hi0_d)) {
+            my_ovf = true;
+        } else {
+            int lo0 = int(ceil(lo0_d));
+            int hi0 = int(floor(hi0_d));
+            const double rem0_tol = rem0 + 1e-11;
+            while (lo0 <= hi0) {
+                const double y = partial0 + r00_diag * double(lo0);
+                if (y * y <= rem0_tol) break;
+                ++lo0;
+            }
+            while (hi0 >= lo0) {
+                const double y = partial0 + r00_diag * double(hi0);
+                if (y * y <= rem0_tol) break;
+                --hi0;
+            }
+            if (lo0 <= hi0) {
+                double re = 0.0, im = 0.0, rc = 0.0, rs = 0.0;
+                double sum_re = 0.0, sum_im = 0.0;
+                int steps = 0;
+
+                for (int n0 = lo0; n0 <= hi0; ++n0) {
+                    if (steps == 0 || !can_recur) {
+                        const double y0 = partial0 + r00_diag * double(n0);
+                        const Complex64 z = c64_polar_exp(
+                            base_dec + y0 * y0, base_trn + xi_k0 * y0 + alpha0 * double(n0));
+                        re = z.re;
+                        im = z.im;
+                        if (can_recur && (n0 < hi0)) {
+                            const double ratio =
+                                exp(-G131_PI * (2.0 * y0 * r00_diag + r00_diag * r00_diag));
+                            rc = ratio * step1_c;
+                            rs = ratio * step1_s;
+                            steps = 31;
+                        }
+                    } else {
+                        const double nre = re * rc - im * rs;
+                        const double nim = re * rs + im * rc;
+                        re = nre;
+                        im = nim;
+                        rc *= step1_decay;
+                        rs *= step1_decay;
+                        --steps;
+                    }
+                    sum_re += re;
+                    sum_im += im;
+                }
+                *acc_re += sum_re;
+                *acc_im += sum_im;
+            }
+        }
+    }
+    return __any_sync(0xffffffffu, my_ovf);
+}
+
 __global__ __launch_bounds__(128, 3) void ecdlp_gauss131_warp_batch_kernel(
     const MiddleLatticePlan *__restrict__ d_plan, const double *__restrict__ c_batch,
     const double *__restrict__ xi_batch, uint32_t num_queries, Complex64 *__restrict__ out_batch)
 {
+    __shared__ MiddleLatticePlan s_plan;
+    __shared__ WarpOuterState s_warps[G131_WARPS_PER_BLOCK];
+
+    // 1. Cooperative block-wide load of MiddleLatticePlan into __shared__.
+    {
+        const uint64_t *src = reinterpret_cast<const uint64_t *>(d_plan);
+        uint64_t *dst = reinterpret_cast<uint64_t *>(&s_plan);
+        constexpr uint32_t n_u64 = sizeof(MiddleLatticePlan) / sizeof(uint64_t);
+        for (uint32_t idx = threadIdx.x; idx < n_u64; idx += blockDim.x) { dst[idx] = src[idx]; }
+    }
+    __syncthreads();
+
+    const uint32_t warp_local = threadIdx.x >> 5;
     const uint32_t warp_global = (blockIdx.x * blockDim.x + threadIdx.x) >> 5;
     const int lane = int(threadIdx.x & 31u);
     if (warp_global >= num_queries) return;
 
-    const int d = d_plan->d_total;
-    const int k = d_plan->k_prefix;
-    const int l = d_plan->l_end;
-    const int m = d_plan->m_middle;
+    WarpOuterState &w = s_warps[warp_local];
+
+    const int d = s_plan.d_total;
+    const int k = s_plan.k_prefix;
+    const int l = s_plan.l_end;
+    const int m = s_plan.m_middle;
     const int s2 = d - l;
-    const double r_sq = d_plan->radius_r * d_plan->radius_r;
+    const double r_sq = s_plan.radius_r * s_plan.radius_r;
 
     const double *c_in = c_batch + size_t(warp_global) * d;
     const double *xi_in = xi_batch + size_t(warp_global) * d;
 
-    // 1. Cooperative O(D) projection into orthonormal frame Q: lane `i < d` computes
-    //    c_q[i] and xi_q[i], then broadcasts across the warp via __shfl_sync!
-    double my_cq = 0.0, my_xiq = 0.0;
+    // 2. Cooperative O(D) projection into orthonormal frame Q -> __shared__ w.c_q, w.xi_q.
     if (lane < d) {
-        const double *qc = d_plan->q_cols + lane * MAX_DIM;
+        double my_cq = 0.0, my_xiq = 0.0;
+        const double *qc = s_plan.q_cols + lane * MAX_DIM;
         for (int row = 0; row < d; ++row) {
             my_cq += qc[row] * c_in[row];
             my_xiq += qc[row] * xi_in[row];
         }
+        w.c_q[lane] = my_cq;
+        w.xi_q[lane] = my_xiq;
     }
-    double c_q[MAX_DIM], xi_q[MAX_DIM];
-    for (int i = 0; i < d; ++i) {
-        c_q[i] = __shfl_sync(0xffffffffu, my_cq, i);
-        xi_q[i] = __shfl_sync(0xffffffffu, my_xiq, i);
-    }
+    __syncwarp();
 
     double acc_re = 0.0, acc_im = 0.0;
-    // Warp-uniform: set when some coordinate range does not fit in 32-bit indices.
     bool ovf = false;
 
-    UpperEllipsoidIter suf_it;
-    for (suf_it.init(s2, l, d_plan->r_gs, c_q + l, r_sq); !suf_it.done;
-         suf_it.next(d_plan->r_gs, c_q + l)) {
-        double v2_sq = 0.0, phase_v2 = 0.0;
-        for (int i = 0; i < s2; ++i) {
-            v2_sq += suf_it.y[i] * suf_it.y[i];
-            phase_v2 += xi_q[l + i] * suf_it.y[i];
+    if (lane == 0) {
+        const double r00 = (m >= 1) ? s_plan.r_gs[k * MAX_DIM + k] : 1.0;
+        w.r00_diag = r00;
+        w.inv_r00 = 1.0 / r00;
+        w.step1_decay = (m >= 2) ? exp(-G131_PI * 2.0 * r00 * r00) : 0.0;
+    }
+    __syncwarp();
+    const bool can_recur1 = (w.step1_decay > 1e-300);
+
+    // 3. Outer suffix ellipsoid walk (lane 0 mutates __shared__ w.suf_it).
+    if (lane == 0) { w.suf_it.init(s2, l, s_plan.r_gs, w.c_q + l, r_sq); }
+    __syncwarp();
+
+    while (!w.suf_it.done) {
+        double my_v2 = 0.0, my_pv2 = 0.0;
+        if (lane < s2) {
+            const double yi = w.suf_it.y[lane];
+            my_v2 = yi * yi;
+            my_pv2 = w.xi_q[l + lane] * yi;
+        }
+        const double v2_sq_val = warp_reduce_broadcast(my_v2, s2 <= 8);
+        const double phase_v2_val = warp_reduce_broadcast(my_pv2, s2 <= 8);
+        if (lane == 0) {
+            w.v2_sq = v2_sq_val;
+            w.phase_v2 = phase_v2_val;
+            w.mid_rsq = (r_sq - v2_sq_val > 4.0) ? (r_sq - v2_sq_val) : 4.0;
         }
 
-        double c1_shift[MAX_DIM];
-        for (int i = 0; i < m; ++i) {
-            double s = c_q[k + i];
-            const double *r_row = d_plan->r_gs + (k + i) * MAX_DIM + l;
-            for (int j = 0; j < s2; ++j) s += r_row[j] * double(suf_it.n[j]);
-            c1_shift[i] = s;
+        if (lane < m) {
+            double s = w.c_q[k + lane];
+            const double *r_row = s_plan.r_gs + (k + lane) * MAX_DIM + l;
+            for (int j = 0; j < s2; ++j) s += r_row[j] * double(w.suf_it.n[j]);
+            w.c1_shift[lane] = s;
         }
-        double c0_base[MAX_DIM];
-        for (int i = 0; i < k; ++i) {
-            double s = c_q[i];
-            const double *r_row = d_plan->r_gs + i * MAX_DIM + l;
-            for (int j = 0; j < s2; ++j) s += r_row[j] * double(suf_it.n[j]);
-            c0_base[i] = s;
+        if (lane < k) {
+            double s = w.c_q[lane];
+            const double *r_row = s_plan.r_gs + lane * MAX_DIM + l;
+            for (int j = 0; j < s2; ++j) s += r_row[j] * double(w.suf_it.n[j]);
+            w.c0_base[lane] = s;
         }
+        __syncwarp();
 
-        const double mid_rsq = (r_sq - v2_sq > 4.0) ? (r_sq - v2_sq) : 4.0;
+        // 4. Dual prefix ellipsoid walk (lane 0 mutates __shared__ w.dual_it).
+        if (lane == 0) { w.dual_it.init(k, s_plan.l0_dual, w.xi_q, r_sq); }
+        __syncwarp();
 
-        LowerDualIter dual_it;
-        for (dual_it.init(k, d_plan->l0_dual, xi_q, r_sq); !dual_it.done;
-             dual_it.next(d_plan->l0_dual, xi_q)) {
-            double w_diff_sq = 0.0, base_phase_w = 0.0;
-            for (int i = 0; i < k; ++i) {
-                const double df = dual_it.w[i] - xi_q[i];
-                w_diff_sq += df * df;
-                base_phase_w += dual_it.w[i] * c0_base[i];
+        while (!w.dual_it.done) {
+            double my_wdsq = 0.0, my_bpw = 0.0;
+            if (lane < k) {
+                const double wi = w.dual_it.w[lane];
+                const double df = wi - w.xi_q[lane];
+                my_wdsq = df * df;
+                my_bpw = wi * w.c0_base[lane];
             }
-            double alpha_n1[MAX_DIM];
-            for (int j = 0; j < m; ++j) {
+            const double w_diff_sq = warp_reduce_broadcast(my_wdsq, k <= 8);
+            const double base_phase_w = warp_reduce_broadcast(my_bpw, k <= 8);
+
+            if (lane < m) {
                 double s = 0.0;
                 for (int i = 0; i < k; ++i) {
-                    s += dual_it.w[i] * d_plan->r_gs[i * MAX_DIM + (k + j)];
+                    s += w.dual_it.w[i] * s_plan.r_gs[i * MAX_DIM + (k + lane)];
                 }
-                alpha_n1[j] = s;
+                w.alpha_n1[lane] = s;
             }
+            __syncwarp();
 
-            const double outer_decay = w_diff_sq + v2_sq;
-            const double outer_turns = base_phase_w + phase_v2;
+            const double outer_decay = w_diff_sq + w.v2_sq;
+            const double outer_turns = base_phase_w + w.phase_v2;
 
             if (m == 0) {
                 if (lane == 0) {
-                    Complex64 z = c64_polar_exp(outer_decay, outer_turns);
+                    const Complex64 z = c64_polar_exp(outer_decay, outer_turns);
                     acc_re += z.re;
                     acc_im += z.im;
                 }
-            } else {
-                // Walk top (m - 1) middle coordinates uniformly across the warp (`k+1 .. k+m-1`),
-                // and stripe the innermost coordinate `j = 0` (`k`) across the 32 warp lanes!
-                UpperEllipsoidIter top_mid;
-                const double r00_diag = d_plan->r_gs[k * MAX_DIM + k];
-                const double *r0_row = d_plan->r_gs + k * MAX_DIM + k;
-                const double xi_k0 = xi_q[k];
-                const double alpha0 = alpha_n1[0];
+            } else if (m == 1) {
+                const double r00_diag = w.r00_diag;
+                const double inv_r00 = w.inv_r00;
+                const double xi_k0 = w.xi_q[k];
+                const double alpha0 = w.alpha_n1[0];
+                const double dy32 = 32.0 * r00_diag;
+                const double step32_decay = exp(-G131_PI * 2.0 * dy32 * dy32);
+                const bool can_recur32 = (step32_decay > 1e-300);
+                const double d_trn32 = (xi_k0 * r00_diag + alpha0) * 32.0;
+                const double d_trn32_red = d_trn32 - nearbyint(d_trn32);
+                double step32_s = 0.0, step32_c = 1.0;
+                sincospi(2.0 * d_trn32_red, &step32_s, &step32_c);
 
-                for (top_mid.init(m - 1, k + 1, d_plan->r_gs, c1_shift + 1, mid_rsq);
-                     !top_mid.done; top_mid.next(d_plan->r_gs, c1_shift + 1)) {
-                    double top_sq = 0.0, top_turns = 0.0, partial0 = c1_shift[0];
-                    for (int j = 1; j < m; ++j) {
-                        const double yj = top_mid.y[j - 1];
-                        const int nj = top_mid.n[j - 1];
-                        top_sq += yj * yj;
-                        top_turns += xi_q[k + j] * yj + alpha_n1[j] * double(nj);
-                        partial0 += r0_row[j] * double(nj);
-                    }
-                    const double rem0 = mid_rsq - top_sq;
-                    if (rem0 < -1e-11) continue;
-                    const double rad0 = sqrt(rem0 > 0.0 ? rem0 : 0.0) / r00_diag;
-                    const double ctr0 = -partial0 / r00_diag;
-                    const double lo0_d = ctr0 - rad0 - 1e-9;
-                    const double hi0_d = ctr0 + rad0 + 1e-9;
-                    if (!g131_idx_range_fits(lo0_d, hi0_d)) {
-                        // Warp-uniform: every lane leaves the loop together.
-                        ovf = true;
-                        break;
-                    }
+                const double partial0 = w.c1_shift[0];
+                const double rem0 = w.mid_rsq;
+                const double rad0 = sqrt(rem0 > 0.0 ? rem0 : 0.0) * inv_r00;
+                const double ctr0 = -partial0 * inv_r00;
+                const double lo0_d = ctr0 - rad0 - 1e-9;
+                const double hi0_d = ctr0 + rad0 + 1e-9;
+                if (!g131_idx_range_fits(lo0_d, hi0_d)) {
+                    ovf = true;
+                } else {
                     const int lo0 = int(ceil(lo0_d));
                     const int hi0 = int(floor(hi0_d));
+                    eval_n0_line_striped(lane, lo0, hi0, partial0, r00_diag, dy32, step32_decay,
+                                         step32_c, step32_s, can_recur32, rem0 + 1e-11, outer_decay,
+                                         outer_turns, xi_k0, alpha0, &acc_re, &acc_im);
+                }
+            } else {
+                // m >= 2: Walk `top2_len = m - 2` outer middle coordinates (`k+2 .. k+m-1`)
+                // in warp-lane registers, expand the `n_1` (`k+1`) line directly, and batch
+                // 32 `(n_1, ..., n_{m-1})` nodes across the 32 warp lanes so every lane runs
+                // an entire `n_0` line with stride-1 incremental Gaussian + phasor recurrence!
+                if (lane == 0) {
+                    const double d_trn1 = w.xi_q[k] * w.r00_diag + w.alpha_n1[0];
+                    const double d_trn1_red = d_trn1 - nearbyint(d_trn1);
+                    double s1 = 0.0, c1 = 1.0;
+                    sincospi(2.0 * d_trn1_red, &s1, &c1);
+                    w.step1_c = c1;
+                    w.step1_s = s1;
+                }
+                __syncwarp();
 
-                    for (int n0 = lo0 + lane; n0 <= hi0; n0 += 32) {
-                        const double y0 = partial0 + r00_diag * double(n0);
-                        if (y0 * y0 <= rem0 + 1e-11) {
-                            const double dec = outer_decay + top_sq + y0 * y0;
-                            const double trn =
-                                outer_turns + top_turns + xi_k0 * y0 + alpha0 * double(n0);
-                            Complex64 z = c64_polar_exp(dec, trn);
-                            acc_re += z.re;
-                            acc_im += z.im;
+                // 32-slot warp-register batch buffer (1 slot per lane, 0 shared memory!).
+                double b_partial0 = 0.0, b_rem0 = 0.0, b_dec = 0.0, b_trn = 0.0;
+                int b_cnt = 0;
+
+                const int top2_len = m - 2;
+                const int top2_off = k + 2;
+                const bool small_m = (top2_len <= 8);
+
+                int tm_n = 0;
+                int tm_hi = 0;
+                double tm_y = 0.0;
+                double tm_rem = (lane == 0) ? w.mid_rsq : 0.0;
+
+                bool tm_done = false;
+                bool tm_ovf = false;
+
+                auto advance_or_backtrack = [&](int &d_io) -> bool {
+                    int d_cur = d_io;
+                    while (d_cur >= 0) {
+                        const int i = top2_len - 1 - d_cur;
+                        int cur_n = __shfl_sync(0xffffffffu, tm_n, i);
+                        const int cur_hi = __shfl_sync(0xffffffffu, tm_hi, i);
+                        if (cur_n < cur_hi) {
+                            const double *row_ptr =
+                                s_plan.r_gs + (top2_off + i) * MAX_DIM + top2_off;
+                            const double term = (lane > i && lane < top2_len)
+                                                    ? (row_ptr[lane] * double(tm_n))
+                                                    : 0.0;
+                            const double partial =
+                                w.c1_shift[i + 2] + warp_reduce_broadcast(term, small_m);
+                            const double diag = row_ptr[i];
+                            const double cur_rem = __shfl_sync(0xffffffffu, tm_rem, d_cur);
+                            while (cur_n < cur_hi) {
+                                cur_n += 1;
+                                const double yi = partial + diag * double(cur_n);
+                                const double next_rem = cur_rem - yi * yi;
+                                if (next_rem >= -1e-11) {
+                                    if (lane == i) {
+                                        tm_n = cur_n;
+                                        tm_y = yi;
+                                    }
+                                    if (lane == d_cur + 1) {
+                                        tm_rem = (next_rem > 0.0) ? next_rem : 0.0;
+                                    }
+                                    d_io = d_cur + 1;
+                                    return true;
+                                }
+                            }
+                            if (lane == i) tm_n = cur_n;
+                        }
+                        --d_cur;
+                    }
+                    return false;
+                };
+
+                auto descend_from = [&](int start_d) {
+                    int d_cur = start_d;
+                    while (true) {
+                        if (d_cur == top2_len) return;
+                        const int i = top2_len - 1 - d_cur;
+                        const double *row_ptr = s_plan.r_gs + (top2_off + i) * MAX_DIM + top2_off;
+                        const double term =
+                            (lane > i && lane < top2_len) ? (row_ptr[lane] * double(tm_n)) : 0.0;
+                        const double partial =
+                            w.c1_shift[i + 2] + warp_reduce_broadcast(term, small_m);
+                        const double diag = row_ptr[i];
+                        const double cur_rem = __shfl_sync(0xffffffffu, tm_rem, d_cur);
+                        const double rad = sqrt(cur_rem > 0.0 ? cur_rem : 0.0) / diag;
+                        const double center = -partial / diag;
+                        const double lo_d = center - rad - 1e-9;
+                        const double hi_d = center + rad + 1e-9;
+                        if (!g131_idx_range_fits(lo_d, hi_d)) {
+                            tm_ovf = true;
+                            tm_done = true;
+                            return;
+                        }
+                        const int lo_i = int(ceil(lo_d));
+                        const int hi_i = int(floor(hi_d));
+                        if (lo_i <= hi_i) {
+                            const double yi = partial + diag * double(lo_i);
+                            if (lane == i) {
+                                tm_n = lo_i;
+                                tm_hi = hi_i;
+                                tm_y = yi;
+                            }
+                            const double next_rem = cur_rem - yi * yi;
+                            if (next_rem >= -1e-11) {
+                                if (lane == d_cur + 1) {
+                                    tm_rem = (next_rem > 0.0) ? next_rem : 0.0;
+                                }
+                                ++d_cur;
+                                continue;
+                            }
+                        } else {
+                            if (lane == i) {
+                                tm_n = hi_i;
+                                tm_hi = hi_i;
+                            }
+                        }
+                        if (!advance_or_backtrack(d_cur)) {
+                            tm_done = true;
+                            return;
+                        }
+                    }
+                };
+
+                if (top2_len > 0) descend_from(0);
+                while (!tm_done) {
+                    double outer2_sq = 0.0, outer2_turns = 0.0;
+                    double partial0_base = w.c1_shift[0];
+                    double partial1 = w.c1_shift[1];
+                    if (top2_len > 0) {
+                        const double my_sq = (lane < top2_len) ? (tm_y * tm_y) : 0.0;
+                        const double my_trn = (lane < top2_len)
+                                                  ? (w.xi_q[top2_off + lane] * tm_y +
+                                                     w.alpha_n1[lane + 2] * double(tm_n))
+                                                  : 0.0;
+                        const double my_p0 =
+                            (lane < top2_len)
+                                ? (s_plan.r_gs[k * MAX_DIM + (top2_off + lane)] * double(tm_n))
+                                : 0.0;
+                        const double my_p1 =
+                            (lane < top2_len)
+                                ? (s_plan.r_gs[(k + 1) * MAX_DIM + (top2_off + lane)] *
+                                   double(tm_n))
+                                : 0.0;
+
+                        outer2_sq = warp_reduce_broadcast(my_sq, small_m);
+                        outer2_turns = warp_reduce_broadcast(my_trn, small_m);
+                        partial0_base += warp_reduce_broadcast(my_p0, small_m);
+                        partial1 += warp_reduce_broadcast(my_p1, small_m);
+                    }
+
+                    const double rem1 = w.mid_rsq - outer2_sq;
+                    if (rem1 >= -1e-11) {
+                        const double r11_diag = s_plan.r_gs[(k + 1) * MAX_DIM + (k + 1)];
+                        const double inv_r11 = 1.0 / r11_diag;
+                        const double r01 = s_plan.r_gs[k * MAX_DIM + (k + 1)];
+                        const double xi_k1 = w.xi_q[k + 1];
+                        const double alpha1 = w.alpha_n1[1];
+                        const double rad1 = sqrt(rem1 > 0.0 ? rem1 : 0.0) * inv_r11;
+                        const double ctr1 = -partial1 * inv_r11;
+                        const double lo1_d = ctr1 - rad1 - 1e-9;
+                        const double hi1_d = ctr1 + rad1 + 1e-9;
+                        if (!g131_idx_range_fits(lo1_d, hi1_d)) {
+                            ovf = true;
+                            b_cnt = 0;
+                            break;
+                        }
+                        const int lo1 = int(ceil(lo1_d));
+                        const int hi1 = int(floor(hi1_d));
+                        for (int n1 = lo1; n1 <= hi1; ++n1) {
+                            const double y1 = partial1 + r11_diag * double(n1);
+                            const double rem0 = rem1 - y1 * y1;
+                            if (rem0 >= -1e-11) {
+                                if (lane == b_cnt) {
+                                    b_partial0 = partial0_base + r01 * double(n1);
+                                    b_rem0 = rem0;
+                                    b_dec = outer_decay + outer2_sq + y1 * y1;
+                                    b_trn = outer_turns + outer2_turns + xi_k1 * y1 +
+                                            alpha1 * double(n1);
+                                }
+                                ++b_cnt;
+                                if (b_cnt == 32) {
+                                    if (eval_n0_batch_stride1(true, b_partial0, b_rem0, b_dec,
+                                                              b_trn, w.r00_diag, w.inv_r00,
+                                                              w.step1_decay, w.step1_c, w.step1_s,
+                                                              can_recur1, w.xi_q[k], w.alpha_n1[0],
+                                                              &acc_re, &acc_im)) {
+                                        ovf = true;
+                                        b_cnt = 0;
+                                        break;
+                                    }
+                                    b_cnt = 0;
+                                }
+                            }
+                        }
+                        if (ovf) break;
+                    }
+
+                    if (top2_len == 0) {
+                        tm_done = true;
+                    } else {
+                        int d_next = top2_len - 1;
+                        if (!advance_or_backtrack(d_next)) {
+                            tm_done = true;
+                        } else {
+                            descend_from(d_next);
                         }
                     }
                 }
-                ovf = ovf || top_mid.ovf;
+                ovf = ovf || tm_ovf;
+
+                // Flush any remaining partial batch (< 32 items).
+                if (b_cnt > 0 && !ovf) {
+                    if (eval_n0_batch_stride1(lane < b_cnt, b_partial0, b_rem0, b_dec, b_trn,
+                                              w.r00_diag, w.inv_r00, w.step1_decay, w.step1_c,
+                                              w.step1_s, can_recur1, w.xi_q[k], w.alpha_n1[0],
+                                              &acc_re, &acc_im)) {
+                        ovf = true;
+                    }
+                }
             }
+
+            __syncwarp();
+            if (lane == 0) { w.dual_it.next(s_plan.l0_dual, w.xi_q); }
+            __syncwarp();
         }
-        ovf = ovf || dual_it.ovf;
+        ovf = ovf || w.dual_it.ovf;
+
+        __syncwarp();
+        if (lane == 0) { w.suf_it.next(s_plan.r_gs, w.c_q + l); }
+        __syncwarp();
     }
-    ovf = ovf || suf_it.ovf;
+    ovf = ovf || w.suf_it.ovf;
 
     for (int offset = 16; offset > 0; offset >>= 1) {
         acc_re += __shfl_down_sync(0xffffffffu, acc_re, offset);
         acc_im += __shfl_down_sync(0xffffffffu, acc_im, offset);
     }
     if (lane == 0) {
-        const double inv_v = d_plan->inv_vol0;
-        // A refused query is reported as NaN, never as a silently truncated number.
-        out_batch[warp_global] =
-            ovf ? c64_nan() : Complex64{acc_re * inv_v, acc_im * inv_v};
+        const double inv_v = s_plan.inv_vol0;
+        out_batch[warp_global] = ovf ? c64_nan() : Complex64{acc_re * inv_v, acc_im * inv_v};
     }
 }
 
@@ -881,6 +1229,14 @@ static void eval_middle_gpu_batch(const MiddleLatticePlan &plan, const std::vect
     out->resize(num_queries);
     if (num_queries == 0) return;
     const size_t vec_bytes = sizeof(double) * size_t(num_queries) * size_t(plan.d_total);
+
+    static bool carveout_set = false;
+    if (!carveout_set) {
+        cudaFuncSetAttribute(ecdlp_gauss131_warp_batch_kernel,
+                             cudaFuncAttributePreferredSharedMemoryCarveout,
+                             cudaSharedmemCarveoutMaxShared);
+        carveout_set = true;
+    }
 
     MiddleLatticePlan *d_plan = nullptr;
     double *d_c = nullptr, *d_xi = nullptr;
@@ -894,7 +1250,7 @@ static void eval_middle_gpu_batch(const MiddleLatticePlan &plan, const std::vect
     G131_CUDA_CHECK(cudaMemcpy(d_xi, xi_flat.data(), vec_bytes, cudaMemcpyHostToDevice));
     G131_CUDA_CHECK(cudaMalloc(&d_out, sizeof(Complex64) * num_queries));
 
-    const uint32_t warps_per_block = 4u;
+    const uint32_t warps_per_block = G131_WARPS_PER_BLOCK;
     const uint32_t tpb = warps_per_block * 32u;
     const uint32_t blocks = (num_queries + warps_per_block - 1u) / warps_per_block;
 
@@ -916,19 +1272,6 @@ static void eval_middle_gpu_batch(const MiddleLatticePlan &plan, const std::vect
 }
 
 // ---- Verification data ----
-//
-// Intended shifts/phases (signed arithmetic, the generator of the Rust reference
-// `suite/tests/ecdlp_global_middle_probe.rs`):
-//     c_i  = (((q*7 + i*3 + cid) % 11) - 5) * 0.11     in [-0.55, 0.55]
-//     xi_i = (((q*5 + i*9 + cid) % 13) - 6) * 0.13     in [-0.78, 0.78]
-// and, for the ECC2K-130 block regime (Check 2 / --bench),
-//     c_i  = (((q*11 + i*7) % 17) - 8) * 0.07,  xi_i = (((q*13 + i*5) % 19) - 9) * 0.09.
-//
-// The original harness looped `uint32_t q`, so `(... % 11) - 5` was evaluated modulo 2^32 and
-// every residue below 5 wrapped to ~4.29e9: it fed shifts of |c| ~ 4.7e8 and phases of
-// |xi| ~ 5.6e8 to both evaluators (Check 2 / --bench likewise, |c| ~ 3.4e8). That data is
-// kept byte-for-byte in gen_query_legacy() and reported in the [INFO] blocks of --verify.
-
 static void gen_query_signed(int cid, int q, int d, bool ecc_regime, double *c, double *xi)
 {
     for (int i = 0; i < d; ++i) {
@@ -942,7 +1285,6 @@ static void gen_query_signed(int cid, int q, int d, bool ecc_regime, double *c, 
     }
 }
 
-// Byte-exact replica of the original generator with its uint32_t wraparound (see above).
 static void gen_query_legacy(int cid, int q, int d, bool ecc_regime, double *c, double *xi)
 {
     const uint32_t uq = uint32_t(q);
@@ -957,7 +1299,6 @@ static void gen_query_legacy(int cid, int q, int d, bool ecc_regime, double *c, 
     }
 }
 
-// Anisotropic Gram-doubled quadratic-phase lattice `cid` of Check 1 (D = 4, 6, 8).
 static std::vector<std::vector<double>> build_check1_basis(int cid)
 {
     const int s = (cid < 8) ? 2 : (cid < 16) ? 3 : 4;
@@ -974,7 +1315,6 @@ static std::vector<std::vector<double>> build_check1_basis(int cid)
     return build_gram_doubled_basis(u_w, v_w, a_mat);
 }
 
-// ECC2K-130 block-regime lattice (D = 2 d_blk) of Check 2 / --bench.
 static std::vector<std::vector<double>> build_ecc_basis(int d_blk)
 {
     std::vector<double> u_w(d_blk), v_w(d_blk);
@@ -990,29 +1330,20 @@ static std::vector<std::vector<double>> build_ecc_basis(int d_blk)
     return build_gram_doubled_basis(u_w, v_w, a_mat);
 }
 
-// Pass/fail tolerance, as |GPU - reference| / (sum of |term|). Measured errors on these inputs
-// are at most ~1e-14 (rounding of 1e3..1e6-term sums, device FMA, warp-striped order), so
-// this leaves two orders of magnitude; it is NOT relative to |Z|, which cancels to 2e-3
-// (Check 1) and 4e-11 (Check 1C) of the term mass.
 constexpr double G131_TOL_MASS = 1e-12;
 
-// Aggregated error / term-mass statistics of one batch of checked queries.
 struct BatchErr {
-    double gh = 0.0;          // GPU vs host odometers (max)
-    double gr = 0.0;          // GPU vs recursive middle-band reference (max)
-    double hr = 0.0;          // host odometers vs recursive middle-band reference (max)
-    double dir_host = 0.0;    // host odometers vs unsplit reference (max)
-    double dir_gpu = 0.0;     // GPU vs unsplit reference (max)
-    double min_gh = 1e300;    // GPU vs host (min; shows the error is not identically zero)
+    double gh = 0.0;
+    double gr = 0.0;
+    double hr = 0.0;
+    double dir_host = 0.0;
+    double dir_gpu = 0.0;
+    double min_gh = 1e300;
     double min_mass = 1e300, max_abs_z = 0.0, min_ratio = 1e300;
     uint64_t nodes = 0;
     uint32_t evals = 0, direct_evals = 0, refused = 0;
 };
 
-// One batch of queries on one lattice: GPU vs host odometers vs the recursive middle-band
-// reference on the first `n_check` queries, plus the exhaustive unsplit reference on the first
-// `n_direct <= n_check` of them (it is exponential in D, hence the subset). Every failure is
-// printed (at most G131_MAX_FAIL_LINES of them) and counted in *fails.
 constexpr int G131_MAX_FAIL_LINES = 12;
 
 static void check_batch(const char *tag, int cid, const MiddleLatticePlan &plan,
@@ -1034,8 +1365,7 @@ static void check_batch(const char *tag, int cid, const MiddleLatticePlan &plan,
         if (do_dir) hd = eval_direct_recursive_host(plan, cp, xp, &sd);
         const Complex64 hg = gpu_out[size_t(q)];
         const double mass = std::max(sh.term_mass, std::max(sr.term_mass, sd.term_mass));
-        const bool finite =
-            c64_finite(hg) && c64_finite(hm) && c64_finite(hr) && c64_finite(hd);
+        const bool finite = c64_finite(hg) && c64_finite(hm) && c64_finite(hr) && c64_finite(hd);
         if (!finite) ++e->refused;
         const bool informative =
             finite && sh.nodes > 0 && sr.nodes > 0 && mass > 0.0 && (!do_dir || sd.nodes > 0);
@@ -1059,8 +1389,8 @@ static void check_batch(const char *tag, int cid, const MiddleLatticePlan &plan,
                             "err/mass gpu-host=%.3e gpu-ref=%.3e host-ref=%.3e host-direct=%.3e "
                             "gpu-direct=%.3e\n",
                             tag, cid, q, d, plan.k_prefix, plan.m_middle, plan.l_end, hg.re, hg.im,
-                            hm.re, hm.im, hr.re, hr.im, hd.re, hd.im, do_dir ? "" : "(n/a)",
-                            mass, e_gh, e_gr, e_hr, e_dh, e_dg);
+                            hm.re, hm.im, hr.re, hr.im, hd.re, hd.im, do_dir ? "" : "(n/a)", mass,
+                            e_gh, e_gr, e_hr, e_dh, e_dg);
             }
         }
         e->gh = std::max(e->gh, e_gh);
@@ -1098,8 +1428,6 @@ static int run_verify(int device, bool allow_6000, bool verbose, bool full)
     int fails = 0;
     const double t0 = now_sec();
 
-    // ---- Check 0: the plan itself (shared by every evaluator below, so it is never ----
-    // ---- cross-checked by host/GPU/direct agreement and must be validated directly). ----
     {
         double max_res = 0.0;
         int bad = 0, n_lat = 0;
@@ -1126,10 +1454,6 @@ static int run_verify(int device, bool allow_6000, bool verbose, bool full)
                     ok ? "PASS" : "FAIL", n_lat, max_res, bad);
     }
 
-    // ---- Check 1: intended data. 24 anisotropic Gram-doubled lattices (D = 4, 6, 8) x 32 ----
-    // ---- queries = 768 evaluations: GPU vs host odometers vs recursive reference on all, ----
-    // ---- plus the exhaustive unsplit enumeration (all queries for D <= 6; at D = 8 only ----
-    // ---- the first query unless --full, it is exponential in D). Metric: error / term mass. ----
     BatchErr e1{};
     int n_direct_d8 = 0;
     for (int cid = 0; cid < 24; ++cid) {
@@ -1183,16 +1507,11 @@ static int run_verify(int device, bool allow_6000, bool verbose, bool full)
                     double(e1.nodes) / double(e1.evals), e1.refused);
     }
 
-    // ---- Check 1C: cancellation. Same lattices and shifts, phases chosen so that the ----
-    // ---- middle-band terms alternate in sign along every middle coordinate (theta_4- ----
-    // ---- like): |Z| is a small fraction of the term mass, so an error relative to |Z| ----
-    // ---- would be meaningless while error / term mass stays sound. ----
     BatchErr e1c{};
     for (int cid = 0; cid < 24; ++cid) {
         const int d = (cid < 8) ? 4 : (cid < 16) ? 6 : 8;
         MiddleLatticePlan plan = prepare_middle_lattice_plan(build_check1_basis(cid), 4.5);
         const int k = plan.k_prefix, m = plan.m_middle;
-        // R_11^T x = 1 (forward substitution) => <xi_q, R_11 e_j> = 1/2 for every middle j.
         double x[MAX_DIM];
         for (int i = 0; i < m; ++i) {
             double s = 1.0;
@@ -1248,10 +1567,6 @@ static int run_verify(int device, bool allow_6000, bool verbose, bool full)
                     e1c.direct_evals, e1c.dir_host, e1c.dir_gpu, e1c.min_ratio);
     }
 
-    // ---- Check 2: ECC2K-130 block regime d=10 (D=20 -> m_mid=6) and d=12 (D=24 -> m_mid=8) ----
-    // ---- on intended data. The GPU-vs-host error is non-zero by construction: the warp ----
-    // ---- stripes the accumulation over 32 lanes + a shuffle tree, the host sums ----
-    // ---- sequentially, and the device contracts products into FMAs. ----
     for (int d_blk : {10, 12}) {
         const int full_d = 2 * d_blk;
         MiddleLatticePlan plan = prepare_middle_lattice_plan(build_ecc_basis(d_blk), 4.0);
@@ -1265,8 +1580,10 @@ static int run_verify(int device, bool allow_6000, bool verbose, bool full)
         eval_middle_gpu_batch(plan, c_flat, xi_flat, uint32_t(nq), &gpu_out);
         uint32_t zero = 0, nonfinite = 0;
         for (int q = 0; q < nq; ++q) {
-            if (!c64_finite(gpu_out[size_t(q)])) ++nonfinite;
-            else if (gpu_out[size_t(q)].re == 0.0 && gpu_out[size_t(q)].im == 0.0) ++zero;
+            if (!c64_finite(gpu_out[size_t(q)]))
+                ++nonfinite;
+            else if (gpu_out[size_t(q)].re == 0.0 && gpu_out[size_t(q)].im == 0.0)
+                ++zero;
         }
         const int fails_before = fails;
         BatchErr e2{};
@@ -1282,23 +1599,14 @@ static int run_verify(int device, bool allow_6000, bool verbose, bool full)
                     "min=%.2e (nonzero: warp-striped summation order + device FMA), "
                     "GPU-vs-ref=%.2e, host-vs-ref=%.2e; max|Z|=%.4g, mid-nodes/eval=%.0f; "
                     "zero=%u non-finite=%u of %d\n",
-                    ok ? "PASS" : "FAIL", d_blk, full_d, plan.k_prefix, plan.m_middle,
-                    plan.l_end, mid_bits, hkz_bits, hkz_bits - mid_bits, e2.evals, e2.gh,
-                    e2.min_gh, e2.gr, e2.hr, e2.max_abs_z,
-                    double(e2.nodes) / double(e2.evals), zero, nonfinite, nq);
+                    ok ? "PASS" : "FAIL", d_blk, full_d, plan.k_prefix, plan.m_middle, plan.l_end,
+                    mid_bits, hkz_bits, hkz_bits - mid_bits, e2.evals, e2.gh, e2.min_gh, e2.gr,
+                    e2.hr, e2.max_abs_z, double(e2.nodes) / double(e2.evals), zero, nonfinite, nq);
     }
 
-    // ---- [INFO] Legacy data: what the original harness actually fed both evaluators ----
-    // ---- (its `uint32_t q` generator, see above). NOT a pass/fail criterion. ----
-    // With |c_q| ~ 4e8 every y = c_q + R n is a cancelling sum whose absolute rounding
-    // error is ~|c_q| 2^-53 ~ 5e-8, and the phase xi_q * y multiplies that by |xi_q| ~ 4e8:
-    // ~20 turns of noise per term. Host and GPU disagree because the device contracts into
-    // FMAs and orders the phase sums differently; both are equally far from the exact value.
-    // The programme measures this instead of asserting it: the host's own change under a
-    // 1-ulp perturbation of every shift component is of the same size as the GPU-host gap.
     {
         double max_gap = 0.0, max_self = 0.0, sum_gap = 0.0, sum_self = 0.0;
-        const int nq_l = 4; // three host evaluations per query; 4 legacy queries per lattice suffice
+        const int nq_l = 4;
         uint32_t n_inf = 0, refused_h = 0, refused_g = 0;
         for (int cid = 0; cid < 24; ++cid) {
             const int d = (cid < 8) ? 4 : (cid < 16) ? 6 : 8;
@@ -1328,10 +1636,9 @@ static int run_verify(int device, bool allow_6000, bool verbose, bool full)
                 }
                 const Complex64 hu = eval_middle_host(plan, cp_up.data(), xp);
                 const Complex64 hd = eval_middle_host(plan, cp_dn.data(), xp);
-                if (!c64_finite(hu) || !c64_finite(hd)) continue; // perturbation hit the index limit
+                if (!c64_finite(hu) || !c64_finite(hd)) continue;
                 const double gap = c64_dist(gpu_out[size_t(q)], hm) / sh.term_mass;
-                const double self =
-                    std::max(c64_dist(hu, hm), c64_dist(hd, hm)) / sh.term_mass;
+                const double self = std::max(c64_dist(hu, hm), c64_dist(hd, hm)) / sh.term_mass;
                 max_gap = std::max(max_gap, gap);
                 max_self = std::max(max_self, self);
                 sum_gap += gap;
@@ -1366,16 +1673,18 @@ static int run_verify(int device, bool allow_6000, bool verbose, bool full)
         const int nq_unsplit = 4;
         for (int q = 0; q < nq; ++q) {
             EvalStats sh;
-            const Complex64 hm =
-                eval_middle_host(plan, c_flat.data() + size_t(q) * full_d,
-                                 xi_flat.data() + size_t(q) * full_d, &sh);
-            if (sh.index_overflow) ++h_ref;
-            else if (hm.re == 0.0 && hm.im == 0.0) ++hz;
-            if (!c64_finite(gpu_out[size_t(q)])) ++g_ref;
-            else if (gpu_out[size_t(q)].re == 0.0 && gpu_out[size_t(q)].im == 0.0) ++gz;
+            const Complex64 hm = eval_middle_host(plan, c_flat.data() + size_t(q) * full_d,
+                                                  xi_flat.data() + size_t(q) * full_d, &sh);
+            if (sh.index_overflow)
+                ++h_ref;
+            else if (hm.re == 0.0 && hm.im == 0.0)
+                ++hz;
+            if (!c64_finite(gpu_out[size_t(q)]))
+                ++g_ref;
+            else if (gpu_out[size_t(q)].re == 0.0 && gpu_out[size_t(q)].im == 0.0)
+                ++gz;
             nodes += sh.nodes;
             if (q < nq_unsplit) {
-                // Independent confirmation with 64-bit indices (fast: nothing survives pruning).
                 EvalStats sd;
                 eval_direct_recursive_host(plan, c_flat.data() + size_t(q) * full_d,
                                            xi_flat.data() + size_t(q) * full_d, &sd);
@@ -1386,8 +1695,8 @@ static int run_verify(int device, bool allow_6000, bool verbose, bool full)
                     "queries, GPU exactly (0,0) on %u/%u; middle nodes total=%llu; unsplit 64-bit "
                     "reference on the first %d queries: %u lattice points in the ball; refused "
                     "host=%u GPU=%u.\n",
-                    full_d, hz, nq, gz, nq, (unsigned long long)nodes, nq_unsplit, d_ref_pts,
-                    h_ref, g_ref);
+                    full_d, hz, nq, gz, nq, (unsigned long long)nodes, nq_unsplit, d_ref_pts, h_ref,
+                    g_ref);
     }
     std::printf("         A legacy coset shift of ~3e8 in directions of spacing 6..48 leaves no "
                 "lattice point inside the truncation ball, so both evaluators return exactly 0: "
@@ -1421,7 +1730,6 @@ static int run_bench(int device, bool allow_6000)
                              xi_flat.data() + size_t(q) * full_d);
         }
 
-        // Measure average nodes/query on host across 32 queries + host throughput:
         uint64_t host_nodes = 0;
         const uint32_t host_q = 32;
         const double th0 = now_sec();
@@ -1438,7 +1746,6 @@ static int run_bench(int device, bool allow_6000)
         const double avg_nodes = double(host_nodes) / double(host_q);
         const double host_qps = double(host_q) / host_sec;
 
-        // Warmup + timed GPU kernel launch:
         std::vector<Complex64> gpu_out;
         eval_middle_gpu_batch(plan, c_flat, xi_flat, nq, &gpu_out);
         double ksec = 0.0;
@@ -1472,11 +1779,16 @@ int main(int argc, char **argv)
     bool full = false;
 
     for (int i = 1; i < argc; ++i) {
-        if (std::strcmp(argv[i], "--verify") == 0) do_verify = true;
-        else if (std::strcmp(argv[i], "--bench") == 0) do_bench = true;
-        else if (std::strcmp(argv[i], "--verbose") == 0) verbose = true;
-        else if (std::strcmp(argv[i], "--full") == 0) full = true;
-        else if (std::strcmp(argv[i], "--allow-6000") == 0) allow_6000 = true;
+        if (std::strcmp(argv[i], "--verify") == 0)
+            do_verify = true;
+        else if (std::strcmp(argv[i], "--bench") == 0)
+            do_bench = true;
+        else if (std::strcmp(argv[i], "--verbose") == 0)
+            verbose = true;
+        else if (std::strcmp(argv[i], "--full") == 0)
+            full = true;
+        else if (std::strcmp(argv[i], "--allow-6000") == 0)
+            allow_6000 = true;
         else if (std::strcmp(argv[i], "--device") == 0 && i + 1 < argc) {
             device = std::atoi(argv[++i]);
         } else {
