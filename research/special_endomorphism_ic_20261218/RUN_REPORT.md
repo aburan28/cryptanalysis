@@ -27,6 +27,10 @@ Missing: general `Fp^n`, extension-field Semaev systems, relation solver, comple
 
 `PROTOCOL_REVIEW_V1_1.md` independently accepts SEF-IC/v1.2 after verifying the B `N²/2` and C `(N_orb²+2f_C)/3` formulas, exact RndC sizing, reason-specific censoring, the GLV band, and all integration clarifications. `PROTOCOL.md` is frozen with SHA-256 `e343379df2e3eede82b33b93425295cf2f5003a79abb3658d3929fa155c0c528`; `SEEDS.json` is `frozen_v1.2`. The full confirmatory panel remains blocked by missing components; only explicitly labelled A/B diagnostics may run.
 
+## Diagnostic execution
+
+The frozen driver checkpoint `20261218T194920Z` is stored in GCS and `/Volumes/data`, SHA-256 `bc30b508e39eb60232f3783b3ffabdea5874f575b0dd49c2de21e4aba25132c4`. A/B diagnostic runs were started after both copies were verified `[pcc:unverified]`. These are small implementation diagnostics, not the confirmatory 32-bit, Frobenius, rho/GLV, or six-target panel. Full-panel status remains `BLOCKED`.
+
 ## Evidence limits
 
 No experiment, benchmark, proof, or PCC claim has run. The protocol and seeds will be frozen before execution, and a durable GCS plus `/Volumes/data` checkpoint will precede measurements.
