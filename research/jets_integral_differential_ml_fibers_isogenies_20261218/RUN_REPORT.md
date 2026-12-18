@@ -15,7 +15,8 @@
 - Request `jets-integral-differential-ml-fibers-isogenies-mythos51-20261218` finished on 2026-12-18 with `status=succeeded`, `stop_reason=end_turn`, request hash `9e78eb4b2ba61f7d`, and 73,785 output tokens.
 - `MYTHOS_REPORT.md` is 5,354 words and covers jets, integral, differential, ML, fibers, isogenies, torsion variation, eight classified leads, and three proposed experiments.
 - The initial prose-lint pass found seven untagged mechanism/cost statements; they are now explicitly `[pcc:unverified]`.
-- Independent mathematical review is required before accepting any construction, asymptotic model, or rejection. No lead is promoted merely by appearing in the Mythos report.
+- `INDEPENDENT_REVIEW.md` gives an overall **REVISE BEFORE PROMOTION** verdict: no lead is acceptable verbatim; L1/L3 are rejected as proposed and the other six require substantive revision. `DECISIONS.md` records the binding dispositions and cross-cutting corrections.
+- Mythos revision request `jets-isogenies-report-revision-mythos51-20261218` was submitted with the complete report and independent review. No lead is promoted merely by appearing in the original Mythos report.
 
 ## Evidence limits
 
