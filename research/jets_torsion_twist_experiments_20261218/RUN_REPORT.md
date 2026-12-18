@@ -8,7 +8,7 @@
 
 - Protocol request `jets-torsion-experiment-protocol-mythos51-20261218`: `succeeded`, `end_turn`, finished 2026-12-18, request hash `feedc62d159ee622`, 63,375 output tokens.
 - `PROTOCOL_DRAFT.md` contains complete panels A/B/C, exact formulas and controls, instance-search rules, T-checks versus H-checks, resource caps, Lean obligations, and replay requirements.
-- Harness review request `jets-torsion-harness-review-mythos51-20261218` is pending.
+- Harness review request `jets-torsion-harness-review-mythos51-20261218`: `succeeded`, `end_turn`, request hash `768e2bda83d771bf`. `HARNESS_REVIEW.md` requires diagonal-jet, sampler, witness-validation, canonicalization, and cost-boundary corrections before frozen experiments. Corrections and expanded KAT/property tests are in progress.
 - Independent `PROTOCOL_REVIEW.md` rejects the draft as written. It identifies six fatal issues: resultant artifacts treated as semantic relations, a false single-2-torsion singularity claim, non-relation-preserving K-lifts, an inexact finite-difference assertion, an overbroad Artinian-fibre statement, and incomplete vertical/infinity jet handling. It also requires corrected target, rank, cost, workload, twist-conversion, and replay rules.
 - Mythos revision request `jets-torsion-experiment-protocol-revision-mythos51-20261218` was submitted with the complete review. The draft remains unfrozen.
 - `SEEDS.json` is a candidate manifest frozen before outcomes but not yet promoted to executable status.
