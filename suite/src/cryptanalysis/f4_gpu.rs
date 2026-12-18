@@ -106,6 +106,168 @@ pub struct PackedBatch {
     pub scratch_words: u64,
 }
 
+/// The arrays of a packed batch as uninitialised storage for
+/// [`PackPlan::fill`]: the spare capacity of a [`PackedBatch`]'s vectors,
+/// or page-locked memory.
+struct PackTarget<'a> {
+    terms: &'a mut [std::mem::MaybeUninit<u64>],
+    poly_start: &'a mut [std::mem::MaybeUninit<u32>],
+    sys_poly_start: &'a mut [std::mem::MaybeUninit<u32>],
+    sys_meta: &'a mut [std::mem::MaybeUninit<u32>],
+    skip_bits: &'a mut [std::mem::MaybeUninit<u32>],
+    skip_start: &'a mut [std::mem::MaybeUninit<u32>],
+}
+
+/// Where [`PackedBatch::pack_with`] puts every system of a batch: its
+/// first term, equation and mask word, its F5 row mask, and the totals.
+struct PackPlan {
+    terms: Vec<u32>,
+    polys: Vec<u32>,
+    masks: Vec<u32>,
+    /// Each system's F5 row mask, empty where it has none.
+    mask: Vec<Vec<u32>>,
+    scratch_max: u64,
+    terms_len: usize,
+    polys_len: usize,
+    mask_len: usize,
+}
+
+impl PackPlan {
+    /// Size every system of `requests` and place them in order: the first
+    /// pass of [`PackedBatch::pack_with`], on every core.
+    fn new(requests: &[DecisionRequest<'_>], f5: bool) -> Self {
+        let parts: Vec<(u32, u32, Vec<u32>, u64)> = requests
+            .par_iter()
+            .map(|r| {
+                let mut terms = 0u32;
+                let mut polys = 0u32;
+                for p in r.polys.iter().filter(|p| !p.is_zero()) {
+                    terms += p.terms.len() as u32;
+                    polys += 1;
+                }
+                let mask = if f5 {
+                    f4_gf2::f5_row_mask(r.polys, r.n_vars, r.degree).unwrap_or_default()
+                } else {
+                    Vec::new()
+                };
+                (terms, polys, mask, scratch_bound(r))
+            })
+            .collect();
+        let n = requests.len();
+        let mut plan = PackPlan {
+            terms: Vec::with_capacity(n),
+            polys: Vec::with_capacity(n),
+            masks: Vec::with_capacity(n),
+            mask: Vec::with_capacity(n),
+            scratch_max: 0,
+            terms_len: 0,
+            polys_len: 0,
+            mask_len: 0,
+        };
+        for (terms, polys, mask, scratch) in parts {
+            plan.terms.push(plan.terms_len as u32);
+            plan.polys.push(plan.polys_len as u32);
+            plan.masks.push(plan.mask_len as u32);
+            plan.terms_len += terms as usize;
+            plan.polys_len += polys as usize;
+            plan.mask_len += mask.len();
+            plan.scratch_max = plan.scratch_max.max(scratch);
+            plan.mask.push(mask);
+        }
+        plan
+    }
+
+    /// Systems per piece of the second pass.
+    const PIECE: usize = 32;
+
+    /// Write the batch of `requests` into `out` at the offsets of
+    /// [`Self::new`]: the second pass of [`PackedBatch::pack_with`], on
+    /// every core.  The calling thread cuts every array into spans of
+    /// [`Self::PIECE`] systems and each piece writes its own, so every
+    /// element up to the totals is written exactly once; the caller
+    /// publishes those prefixes.
+    fn fill(&self, requests: &[DecisionRequest<'_>], out: &mut PackTarget<'_>) {
+        let n = requests.len();
+        let (mut terms, mut poly_start) = (&mut *out.terms, &mut *out.poly_start);
+        let (mut sys_poly_start, mut sys_meta) = (&mut *out.sys_poly_start, &mut *out.sys_meta);
+        let (mut skip_bits, mut skip_start) = (&mut *out.skip_bits, &mut *out.skip_start);
+        // Entry 0 of `poly_start` is the zero start of the first equation,
+        // which no piece writes.
+        poly_start = &mut poly_start[1..];
+        let (mut systems, mut masks) = (requests, self.mask.as_slice());
+        let mut pieces = Vec::with_capacity(n.div_ceil(Self::PIECE));
+        // Offset of each cut so far, in the arrays' own entries.
+        let (mut placed_terms, mut placed_polys, mut placed_masks) = (0, 1, 0);
+        let mut done = 0usize;
+        while !systems.is_empty() {
+            let take = systems.len().min(Self::PIECE);
+            let (head, rest) = systems.split_at(take);
+            let (head_masks, rest_masks) = masks.split_at(take);
+            systems = rest;
+            masks = rest_masks;
+            let after = (done + take < n).then_some(done + take);
+            let terms_to = after.map_or(self.terms_len, |e| self.terms[e] as usize);
+            let polys_to = after.map_or(self.polys_len, |e| self.polys[e] as usize);
+            let masks_to = after.map_or(self.mask_len, |e| self.masks[e] as usize);
+            let (t, rest) = terms.split_at_mut(terms_to - placed_terms);
+            let (p, rest_poly) = poly_start.split_at_mut(polys_to + 1 - placed_polys);
+            let (s, rest_sys) = sys_poly_start.split_at_mut(take);
+            let (m, rest_meta) = sys_meta.split_at_mut(take);
+            let (k, rest_bits) = skip_bits.split_at_mut(masks_to - placed_masks);
+            let (q, rest_start) = skip_start.split_at_mut(take);
+            terms = rest;
+            poly_start = rest_poly;
+            sys_poly_start = rest_sys;
+            sys_meta = rest_meta;
+            skip_bits = rest_bits;
+            skip_start = rest_start;
+            pieces.push((head, head_masks, t, p, s, m, k, q, done));
+            done += take;
+            placed_terms = terms_to;
+            placed_polys = polys_to + 1;
+            placed_masks = masks_to;
+        }
+        pieces
+            .into_par_iter()
+            .for_each(|(systems, masks, t, p, s, m, k, q, first)| {
+                // Offsets in this piece's spans are the global ones less the first system's.
+                let (term0, poly0, mask0) = (
+                    self.terms[first] as usize,
+                    self.polys[first] as usize,
+                    self.masks[first] as usize,
+                );
+                for (j, (r, mask)) in systems.iter().zip(masks).enumerate() {
+                    let i = first + j;
+                    let mut end = self.terms[i] as usize - term0;
+                    let first_eq = self.polys[i] as usize - poly0;
+                    for (k, poly) in r.polys.iter().filter(|poly| !poly.is_zero()).enumerate() {
+                        for mono in &poly.terms {
+                            t[end].write(mono.mask);
+                            end += 1;
+                        }
+                        p[first_eq + k].write((end + term0) as u32);
+                    }
+                    s[j].write(self.polys[i]);
+                    m[j].write((r.n_vars.min(255) as u32) | (r.degree.min(255) << 8));
+                    q[j].write(self.masks[i]);
+                    for (slot, word) in k[self.masks[i] as usize - mask0..].iter_mut().zip(mask) {
+                        slot.write(*word);
+                    }
+                }
+            });
+        out.poly_start[0].write(0);
+        out.poly_start[self.polys_len].write(self.terms_len as u32);
+        out.sys_poly_start[n].write(self.polys_len as u32);
+        out.skip_start[n].write(self.mask_len as u32);
+    }
+}
+
+/// The layout of the batch [`PackedBatch::pack_with`] gives `requests`,
+/// with F5 masks when [`f4_gf2::default_options`] has F5 on.
+fn pack_plan(requests: &[DecisionRequest<'_>]) -> PackPlan {
+    PackPlan::new(requests, f4_gf2::default_options().f5)
+}
+
 impl PackedBatch {
     /// Pack `requests`, with F5 masks when [`f4_gf2::default_options`] has
     /// F5 on.  Zero equations are dropped (they build no rows).
@@ -115,52 +277,41 @@ impl PackedBatch {
 
     /// Pack `requests`, computing each system's F5 row mask on the host
     /// when `f5` is set — the symbolic preprocessing half of F5, the
-    /// kernel doing the elimination half.  Systems are prepared on every
-    /// core and concatenated in order; one host thread packs more slowly
-    /// than a GPU decides.
+    /// kernel doing the elimination half.  Two passes over the requests,
+    /// both on every core: the first sizes each system, the second writes
+    /// every array of the batch in place at its offsets, so nothing is
+    /// concatenated on the calling thread, which copies a batch of
+    /// millions of terms more slowly than the device decides it.
     pub fn pack_with(requests: &[DecisionRequest<'_>], f5: bool) -> Self {
-        let parts: Vec<(Vec<u64>, Vec<u32>, Vec<u32>, u64)> = requests
-            .par_iter()
-            .map(|r| {
-                let mut terms = Vec::new();
-                let mut lens = Vec::new();
-                for p in r.polys.iter().filter(|p| !p.is_zero()) {
-                    terms.extend(p.terms.iter().map(|t| t.mask));
-                    lens.push(p.terms.len() as u32);
-                }
-                let mask = if f5 {
-                    f4_gf2::f5_row_mask(r.polys, r.n_vars, r.degree).unwrap_or_default()
-                } else {
-                    Vec::new()
-                };
-                (terms, lens, mask, scratch_bound(r))
-            })
-            .collect();
+        let plan = PackPlan::new(requests, f5);
         let mut b = PackedBatch {
-            terms: Vec::with_capacity(parts.iter().map(|p| p.0.len()).sum()),
-            poly_start: Vec::with_capacity(1 + parts.iter().map(|p| p.1.len()).sum::<usize>()),
+            terms: Vec::with_capacity(plan.terms_len),
+            poly_start: Vec::with_capacity(1 + plan.polys_len),
             sys_poly_start: Vec::with_capacity(requests.len() + 1),
             sys_meta: Vec::with_capacity(requests.len()),
-            skip_bits: Vec::with_capacity(parts.iter().map(|p| p.2.len()).sum()),
+            skip_bits: Vec::with_capacity(plan.mask_len),
             skip_start: Vec::with_capacity(requests.len() + 1),
-            scratch_words: 0,
+            scratch_words: plan.scratch_max,
         };
-        b.sys_poly_start.push(0);
-        b.poly_start.push(0);
-        b.skip_start.push(0);
-        for (r, (terms, lens, mask, scratch)) in requests.iter().zip(parts) {
-            let mut end = b.terms.len() as u32;
-            for len in lens {
-                end += len;
-                b.poly_start.push(end);
-            }
-            b.terms.extend_from_slice(&terms);
-            b.sys_poly_start.push((b.poly_start.len() - 1) as u32);
-            b.sys_meta
-                .push((r.n_vars.min(255) as u32) | (r.degree.min(255) << 8));
-            b.scratch_words = b.scratch_words.max(scratch);
-            b.skip_bits.extend_from_slice(&mask);
-            b.skip_start.push(b.skip_bits.len() as u32);
+        plan.fill(
+            requests,
+            &mut PackTarget {
+                terms: b.terms.spare_capacity_mut(),
+                poly_start: b.poly_start.spare_capacity_mut(),
+                sys_poly_start: b.sys_poly_start.spare_capacity_mut(),
+                sys_meta: b.sys_meta.spare_capacity_mut(),
+                skip_bits: b.skip_bits.spare_capacity_mut(),
+                skip_start: b.skip_start.spare_capacity_mut(),
+            },
+        );
+        // SAFETY: `fill` wrote every element up to each length.
+        unsafe {
+            b.terms.set_len(plan.terms_len);
+            b.poly_start.set_len(1 + plan.polys_len);
+            b.sys_poly_start.set_len(requests.len() + 1);
+            b.sys_meta.set_len(requests.len());
+            b.skip_bits.set_len(plan.mask_len);
+            b.skip_start.set_len(requests.len() + 1);
         }
         b
     }
@@ -496,11 +647,12 @@ pub use cuda::{compile_kernel_ptx, compile_kernel_sass, CudaDecider};
 mod cuda {
     //! The CUDA driver API and NVRTC, opened with `dlopen` on first use.
     use super::{
-        active_rows, cap32, charge_time, kernel_source, unpack, BatchDecider, Decision,
-        DecisionRequest, Echelon, F4Result, KernelCounters, MacaulayCaps, PackedBatch,
+        active_rows, cap32, charge_time, kernel_source, pack_plan, unpack, BatchDecider, Decision,
+        DecisionRequest, Echelon, F4Result, KernelCounters, MacaulayCaps, PackTarget, PackedBatch,
     };
     use rayon::prelude::*;
     use std::ffi::{c_char, c_int, c_uint, c_void, CStr, CString};
+    use std::mem::MaybeUninit;
 
     type CuResult = c_int;
     type Handle = *mut c_void;
@@ -559,7 +711,12 @@ mod cuda {
         module_get_function: unsafe extern "C" fn(*mut Handle, Handle, *const c_char) -> CuResult,
         mem_alloc: unsafe extern "C" fn(*mut u64, usize) -> CuResult,
         mem_free: unsafe extern "C" fn(u64) -> CuResult,
+        mem_alloc_host: unsafe extern "C" fn(*mut *mut c_void, usize) -> CuResult,
+        mem_free_host: unsafe extern "C" fn(*mut c_void) -> CuResult,
         memcpy_htod: unsafe extern "C" fn(u64, *const c_void, usize) -> CuResult,
+        memcpy_htod_async: unsafe extern "C" fn(u64, *const c_void, usize, Handle) -> CuResult,
+        stream_create: unsafe extern "C" fn(*mut Handle, c_uint) -> CuResult,
+        stream_destroy: unsafe extern "C" fn(Handle) -> CuResult,
         memcpy_dtoh: unsafe extern "C" fn(*mut c_void, u64, usize) -> CuResult,
         #[allow(clippy::type_complexity)]
         launch_kernel: unsafe extern "C" fn(
@@ -611,7 +768,12 @@ mod cuda {
                     module_get_function: lib.symbol("cuModuleGetFunction")?,
                     mem_alloc: lib.symbol("cuMemAlloc_v2")?,
                     mem_free: lib.symbol("cuMemFree_v2")?,
+                    mem_alloc_host: lib.symbol("cuMemAllocHost_v2")?,
+                    mem_free_host: lib.symbol("cuMemFreeHost")?,
                     memcpy_htod: lib.symbol("cuMemcpyHtoD_v2")?,
+                    memcpy_htod_async: lib.symbol("cuMemcpyHtoDAsync_v2")?,
+                    stream_create: lib.symbol("cuStreamCreate")?,
+                    stream_destroy: lib.symbol("cuStreamDestroy_v2")?,
                     memcpy_dtoh: lib.symbol("cuMemcpyDtoH_v2")?,
                     launch_kernel: lib.symbol("cuLaunchKernel")?,
                     ctx_synchronize: lib.symbol("cuCtxSynchronize")?,
@@ -811,6 +973,77 @@ mod cuda {
         bytes: usize,
     }
 
+    /// Page-locked host memory the device reads by DMA without the driver
+    /// staging it first.  Grown geometrically, never shrunk, and freed by
+    /// [`CudaDecider::drop`] before the driver library is closed.
+    struct Pinned {
+        ptr: *mut u8,
+        bytes: usize,
+        /// The smallest size the driver refused to pin, once one is.
+        refused: Option<usize>,
+    }
+
+    impl Default for Pinned {
+        fn default() -> Self {
+            Pinned {
+                ptr: std::ptr::null_mut(),
+                bytes: 0,
+                refused: None,
+            }
+        }
+    }
+
+    impl Pinned {
+        /// At least `bytes` of page-locked memory as `(base, bytes
+        /// available)`, or `None` when the driver refused to pin that much,
+        /// in which case nothing is retried from that size up.
+        fn ensure(
+            &mut self,
+            alloc: unsafe extern "C" fn(*mut *mut c_void, usize) -> CuResult,
+            free: unsafe extern "C" fn(*mut c_void) -> CuResult,
+            bytes: usize,
+        ) -> Option<(*mut u8, usize)> {
+            let bytes = bytes.max(1);
+            if self.bytes < bytes {
+                if self.refused.is_some_and(|r| bytes >= r) {
+                    return None;
+                }
+                let want = bytes.max(self.bytes.saturating_mul(2));
+                let mut fresh: *mut c_void = std::ptr::null_mut();
+                // SAFETY: a valid out-pointer and a size asked of the driver.
+                if unsafe { (alloc)(&mut fresh, want) } != 0 {
+                    self.refused = Some(bytes);
+                    return None;
+                }
+                if !self.ptr.is_null() {
+                    // SAFETY: our own earlier allocation from this driver,
+                    // no longer read by any copy.
+                    unsafe { (free)(self.ptr as *mut c_void) };
+                }
+                self.ptr = fresh as *mut u8;
+                self.bytes = want;
+            }
+            Some((self.ptr, self.bytes))
+        }
+
+        /// The buffer as uninitialised `T`.  Every bit pattern is a valid
+        /// `u32` or `u64`, and the writer states which elements it wrote.
+        ///
+        /// # Safety
+        ///
+        /// No element may be read before it is written.
+        unsafe fn uninit<T>(&mut self) -> &mut [MaybeUninit<T>] {
+            // SAFETY: `self.bytes >= 1` bytes are allocated and live, and
+            // `T` is `u32` or `u64`, which the page start aligns.
+            unsafe {
+                std::slice::from_raw_parts_mut(
+                    self.ptr as *mut MaybeUninit<T>,
+                    self.bytes / std::mem::size_of::<T>(),
+                )
+            }
+        }
+    }
+
     /// The kernel on an NVIDIA device.
     pub struct CudaDecider {
         driver: Driver,
@@ -823,13 +1056,20 @@ mod cuda {
         code: String,
         compute: (i32, i32),
         sm_count: u32,
-        /// Threads per block.
+        /// Threads per block, 32..=256: the kernel's `__launch_bounds__(256, 5)`
+        /// admits no larger block.
         pub threads: u32,
         /// Resident blocks per multiprocessor to launch for.
         pub blocks_per_sm: u32,
         /// Device scratch budget over all blocks, in bytes.
         pub scratch_budget: usize,
         buffers: [Buffer; 20],
+        /// One page-locked buffer per device buffer slot: with the
+        /// batch's copies in flight together, each needs memory of its own.
+        /// A batch is packed straight into the buffers of its slots.
+        stage: [Pinned; 20],
+        /// The stream the batch's copies and kernel are queued on.
+        stream: Handle,
         /// `ECHELON_KERNELS`, when the module has them.
         echelon_fns: Option<[Handle; 5]>,
         /// With `F4_F2_ECHELON_PROFILE` set: launches and nanoseconds per
@@ -944,6 +1184,8 @@ mod cuda {
                     Ok(function)
                 };
                 let function = lookup("f4_gf2_decide_batch")?;
+                let mut stream: Handle = std::ptr::null_mut();
+                driver.check((driver.stream_create)(&mut stream, 0), "cuStreamCreate")?;
                 // A PTX file built before the large-matrix kernels lacks them.
                 let echelon_fns = ECHELON_KERNELS
                     .iter()
@@ -951,11 +1193,15 @@ mod cuda {
                     .collect::<Result<Vec<_>, _>>()
                     .ok()
                     .map(|v| [v[0], v[1], v[2], v[3], v[4]]);
+                // `f4_gf2_decide_batch` is compiled with
+                // `__launch_bounds__(256, 5)`, which the driver upholds by
+                // refusing a larger block: a `CA_F4_THREADS` above 256 is
+                // clamped here rather than passed on to the launch.
                 let threads = std::env::var("CA_F4_THREADS")
                     .ok()
                     .and_then(|v| v.parse().ok())
                     .unwrap_or(256u32)
-                    .clamp(32, 1024);
+                    .clamp(32, 256);
                 let scratch_budget = std::env::var("CA_F4_SCRATCH_MB")
                     .ok()
                     .and_then(|v| v.parse::<usize>().ok())
@@ -972,9 +1218,13 @@ mod cuda {
                     compute,
                     sm_count,
                     threads,
-                    blocks_per_sm: 4,
+                    // The kernel's `__launch_bounds__(256, 5)`: five
+                    // resident blocks per multiprocessor.
+                    blocks_per_sm: 5,
                     scratch_budget,
+                    stream,
                     buffers: Default::default(),
+                    stage: std::array::from_fn(|_| Pinned::default()),
                     echelon_fns,
                     profile: std::env::var_os("F4_F2_ECHELON_PROFILE")
                         .map(|_| std::sync::Mutex::new(Default::default())),
@@ -1004,6 +1254,57 @@ mod cuda {
                 }
             }
             Ok(self.buffers[slot].ptr)
+        }
+
+        /// From this size up, the copy into the staging buffer is split
+        /// over the threads.  A batch is written by every worker thread,
+        /// so one thread reading it is bound by the latency of the other
+        /// cores' cache lines (about 6 GB/s on the hosts measured), which
+        /// is as slow as the driver's staging of pageable memory; the
+        /// device's DMA itself takes a quarter of that.
+        const STAGE_SPLIT_BYTES: usize = 1 << 18;
+
+        /// Slot `slot`'s device buffer for `data`, and the host memory to
+        /// copy it from: its page-locked staging buffer holding a copy of
+        /// `data` when the driver grants one, `data` itself otherwise.  The
+        /// device reads page-locked memory directly; a pageable source it
+        /// stages through buffers of its own.
+        fn staged<T: Copy>(
+            &mut self,
+            slot: usize,
+            data: &[T],
+        ) -> Result<(u64, *const c_void), String> {
+            let bytes = std::mem::size_of_val(data);
+            let ptr = self.ensure(slot, bytes)?;
+            let source: *const c_void = match self.stage[slot].ensure(
+                self.driver.mem_alloc_host,
+                self.driver.mem_free_host,
+                bytes,
+            ) {
+                Some((base, available)) => {
+                    // SAFETY: `available >= bytes` bytes are allocated and live.
+                    let stage = unsafe { std::slice::from_raw_parts_mut(base, available) }[..bytes]
+                        .as_mut();
+                    if bytes > 0 {
+                        // SAFETY: `data` is `bytes` of host memory.
+                        let source = unsafe {
+                            std::slice::from_raw_parts(data.as_ptr() as *const u8, bytes)
+                        };
+                        if bytes >= Self::STAGE_SPLIT_BYTES {
+                            const CHUNK: usize = 1 << 16;
+                            source
+                                .par_chunks(CHUNK)
+                                .zip(stage.par_chunks_mut(CHUNK))
+                                .for_each(|(from, to)| to.copy_from_slice(from));
+                        } else {
+                            stage.copy_from_slice(source);
+                        }
+                    }
+                    base as *const c_void
+                }
+                None => data.as_ptr() as *const c_void,
+            };
+            Ok((ptr, source))
         }
 
         fn upload<T: Copy>(&mut self, slot: usize, data: &[T]) -> Result<u64, String> {
@@ -1238,13 +1539,135 @@ mod cuda {
             })
         }
 
+        /// Pack and run: into page-locked memory when the driver grants
+        /// it, else into a [`PackedBatch`] staged through it.
+        fn decide_packed(
+            &mut self,
+            requests: &[DecisionRequest<'_>],
+            caps: MacaulayCaps,
+        ) -> Result<Vec<F4Result>, String> {
+            match self.pack_pinned(requests)? {
+                Some((copies, bound)) => self.launch_batch(&copies, requests.len(), bound, caps),
+                None => self.run(&PackedBatch::pack(requests), caps),
+            }
+        }
+
+        /// The device buffer slots of a batch's arrays, in the order the
+        /// kernel takes them.
+        const BATCH_SLOTS: [usize; 6] = [0, 1, 2, 3, 6, 7];
+
         /// Run the kernel on a packed batch.
         pub fn run(
             &mut self,
             batch: &PackedBatch,
             caps: MacaulayCaps,
         ) -> Result<Vec<F4Result>, String> {
-            let n = batch.len();
+            let (terms, terms_src) = self.staged(0, &batch.terms)?;
+            let (poly_start, poly_start_src) = self.staged(1, &batch.poly_start)?;
+            let (sys_poly_start, sys_poly_start_src) = self.staged(2, &batch.sys_poly_start)?;
+            let (sys_meta, sys_meta_src) = self.staged(3, &batch.sys_meta)?;
+            let (skip_bits, skip_bits_src) = self.staged(6, &batch.skip_bits)?;
+            let (skip_start, skip_start_src) = self.staged(7, &batch.skip_start)?;
+            self.launch_batch(
+                &[
+                    (
+                        terms,
+                        terms_src,
+                        std::mem::size_of_val(batch.terms.as_slice()),
+                    ),
+                    (
+                        poly_start,
+                        poly_start_src,
+                        std::mem::size_of_val(batch.poly_start.as_slice()),
+                    ),
+                    (
+                        sys_poly_start,
+                        sys_poly_start_src,
+                        std::mem::size_of_val(batch.sys_poly_start.as_slice()),
+                    ),
+                    (
+                        sys_meta,
+                        sys_meta_src,
+                        std::mem::size_of_val(batch.sys_meta.as_slice()),
+                    ),
+                    (
+                        skip_bits,
+                        skip_bits_src,
+                        std::mem::size_of_val(batch.skip_bits.as_slice()),
+                    ),
+                    (
+                        skip_start,
+                        skip_start_src,
+                        std::mem::size_of_val(batch.skip_start.as_slice()),
+                    ),
+                ],
+                batch.len(),
+                batch.scratch_words,
+                caps,
+            )
+        }
+
+        /// Pack `requests` straight into page-locked memory: both passes
+        /// of [`PackedBatch::pack_with`] write the six arrays where the
+        /// device reads them, so nothing is copied on the calling thread
+        /// and nothing is staged.  Returns each array's `(device address,
+        /// host source, bytes)` and the batch's scratch bound, or `None`
+        /// when the driver grants no page-locked memory (then `run` packs
+        /// into a [`PackedBatch`] and stages it).
+        fn pack_pinned(
+            &mut self,
+            requests: &[DecisionRequest<'_>],
+        ) -> Result<Option<([(u64, *const c_void, usize); 6], u64)>, String> {
+            let plan = pack_plan(requests);
+            let n = requests.len();
+            let lens = [
+                plan.terms_len * std::mem::size_of::<u64>(),
+                (1 + plan.polys_len) * std::mem::size_of::<u32>(),
+                (n + 1) * std::mem::size_of::<u32>(),
+                n * std::mem::size_of::<u32>(),
+                plan.mask_len * std::mem::size_of::<u32>(),
+                (n + 1) * std::mem::size_of::<u32>(),
+            ];
+            let mut copies = [(0u64, std::ptr::null::<c_void>(), 0usize); 6];
+            for k in 0..6 {
+                copies[k].0 = self.ensure(Self::BATCH_SLOTS[k], lens[k])?;
+            }
+            let (alloc, free) = (self.driver.mem_alloc_host, self.driver.mem_free_host);
+            let [s0, s1, s2, s3, _, _, s6, s7, ..] = &mut self.stage;
+            let mut buffers = [s0, s1, s2, s3, s6, s7];
+            for (k, buffer) in buffers.iter_mut().enumerate() {
+                match buffer.ensure(alloc, free, lens[k]) {
+                    Some((base, _)) => copies[k] = (copies[k].0, base as *const c_void, lens[k]),
+                    None => return Ok(None),
+                }
+            }
+            let [b0, b1, b2, b3, b4, b5] = buffers;
+            // SAFETY: `fill` writes every element the copies read, and
+            // the round's wait ends before the next round writes again.
+            let mut target = PackTarget {
+                terms: unsafe { b0.uninit() },
+                poly_start: unsafe { b1.uninit() },
+                sys_poly_start: unsafe { b2.uninit() },
+                sys_meta: unsafe { b3.uninit() },
+                skip_bits: unsafe { b4.uninit() },
+                skip_start: unsafe { b5.uninit() },
+            };
+            plan.fill(requests, &mut target);
+            Ok(Some((copies, plan.scratch_max)))
+        }
+
+        /// Queue the six arrays of a batch, each as `(device address,
+        /// host source, bytes)`, run `f4_gf2_decide_batch` on its `n`
+        /// systems with `bound` as the batch's scratch bound, and read the
+        /// results back.  The copies and the kernel share one stream, so
+        /// the kernel reads what the copies wrote and one wait covers all.
+        fn launch_batch(
+            &mut self,
+            copies: &[(u64, *const c_void, usize); 6],
+            n: usize,
+            bound: u64,
+            caps: MacaulayCaps,
+        ) -> Result<Vec<F4Result>, String> {
             let mut results = vec![F4Result::default(); n];
             if n == 0 {
                 return Ok(results);
@@ -1258,13 +1681,15 @@ mod cuda {
             }
             let grid = (self.sm_count * self.blocks_per_sm).max(1).min(n as u32);
             let per_block = (self.scratch_budget / 8 / grid as usize) as u64;
-            let scratch_words = batch.scratch_words.clamp(1, per_block.max(1));
-            let mut terms = self.upload(0, &batch.terms)?;
-            let mut poly_start = self.upload(1, &batch.poly_start)?;
-            let mut sys_poly_start = self.upload(2, &batch.sys_poly_start)?;
-            let mut sys_meta = self.upload(3, &batch.sys_meta)?;
-            let mut skip_bits = self.upload(6, &batch.skip_bits)?;
-            let mut skip_start = self.upload(7, &batch.skip_start)?;
+            let scratch_words = bound.clamp(1, per_block.max(1));
+            let [mut terms, mut poly_start, mut sys_poly_start, mut sys_meta, mut skip_bits, mut skip_start] = [
+                copies[0].0,
+                copies[1].0,
+                copies[2].0,
+                copies[3].0,
+                copies[4].0,
+                copies[5].0,
+            ];
             let mut scratch = self.ensure(4, (scratch_words as usize) * 8 * grid as usize)?;
             let mut out = self.ensure(5, n * std::mem::size_of::<F4Result>())?;
             let mut n_systems = n as u32;
@@ -1285,9 +1710,19 @@ mod cuda {
                 &mut words as *mut u64 as *mut c_void,
                 &mut out as *mut u64 as *mut c_void,
             ];
-            // SAFETY: `params` points at one value per kernel argument, in
+            // SAFETY: each `src` is `bytes` of live host memory (the batch
+            // or its page-locked buffer) and its device address spans as
+            // much; `params` points at one value per kernel argument, in
             // the order and with the types of `f4_gf2_decide_batch`.
             unsafe {
+                for &(dev, src, bytes) in copies {
+                    if bytes > 0 {
+                        self.driver.check(
+                            (self.driver.memcpy_htod_async)(dev, src, bytes, self.stream),
+                            "cuMemcpyHtoDAsync",
+                        )?;
+                    }
+                }
                 self.driver.check(
                     (self.driver.launch_kernel)(
                         self.function,
@@ -1298,7 +1733,7 @@ mod cuda {
                         1,
                         1,
                         0,
-                        std::ptr::null_mut(),
+                        self.stream,
                         params.as_mut_ptr(),
                         std::ptr::null_mut(),
                     ),
@@ -1329,6 +1764,12 @@ mod cuda {
                         (self.driver.mem_free)(b.ptr);
                     }
                 }
+                (self.driver.stream_destroy)(self.stream);
+                for stage in &self.stage {
+                    if !stage.ptr.is_null() {
+                        (self.driver.mem_free_host)(stage.ptr as *mut c_void);
+                    }
+                }
                 (self.driver.module_unload)(self.module);
                 (self.driver.primary_ctx_release)(self.device);
             }
@@ -1349,9 +1790,8 @@ mod cuda {
             caps: MacaulayCaps,
         ) -> Vec<(Option<Decision>, KernelCounters)> {
             let t0 = std::time::Instant::now();
-            let batch = PackedBatch::pack(requests);
             let results = self
-                .run(&batch, caps)
+                .decide_packed(requests, caps)
                 .unwrap_or_else(|e| panic!("CUDA F4 batch failed: {e}"));
             let mut answers: Vec<_> = requests
                 .par_iter()
@@ -1742,6 +2182,87 @@ mod tests {
             assert_eq!(b.sys_meta[i] & 0xff, r.n_vars as u32);
             assert_eq!(b.sys_meta[i] >> 8, r.degree);
         }
+    }
+
+    /// A one-thread packing of `requests`, written the direct way: the
+    /// layout [`PackedBatch::pack_with`] must produce on every core.
+    fn pack_one_thread(requests: &[DecisionRequest<'_>], f5: bool) -> PackedBatch {
+        let mut b = PackedBatch::default();
+        b.sys_poly_start.push(0);
+        b.poly_start.push(0);
+        b.skip_start.push(0);
+        for r in requests {
+            let mut end = b.terms.len() as u32;
+            for p in r.polys.iter().filter(|p| !p.is_zero()) {
+                b.terms.extend(p.terms.iter().map(|t| t.mask));
+                end += p.terms.len() as u32;
+                b.poly_start.push(end);
+            }
+            b.sys_poly_start.push((b.poly_start.len() - 1) as u32);
+            b.sys_meta
+                .push((r.n_vars.min(255) as u32) | (r.degree.min(255) << 8));
+            b.scratch_words = b.scratch_words.max(scratch_bound(r));
+            let mask = if f5 {
+                f4_gf2::f5_row_mask(r.polys, r.n_vars, r.degree).unwrap_or_default()
+            } else {
+                Vec::new()
+            };
+            b.skip_bits.extend_from_slice(&mask);
+            b.skip_start.push(b.skip_bits.len() as u32);
+        }
+        b
+    }
+
+    #[test]
+    fn packing_on_every_core_matches_a_one_thread_pack() {
+        use crate::binary_ecc::F2mElement;
+        // Systems with F5 row masks (as
+        // `the_emulated_kernel_skips_the_f5_rows_the_host_kernel_skips`
+        // builds them), a zero equation among nonzero ones, and the corpus.
+        let kc = KoblitzCurve::new(0, 9).unwrap();
+        let fb = build_frobenius_factor_base(&kc, 0).unwrap();
+        let st = FieldStructure::new(kc.n, &kc.curve.irreducible);
+        let mut owned = Vec::new();
+        for raw in [5u64, 77] {
+            let x_r = F2mElement::from_biguint(&num_bigint::BigUint::from(raw), 9);
+            let sys =
+                build_decomposition_system(&fb.subspace_basis, &x_r, &kc.curve.b, 2, &st).unwrap();
+            for degree in 3..=5 {
+                owned.push((sys.equations.clone(), sys.n_vars, degree));
+            }
+        }
+        owned.push((
+            vec![
+                F2BoolPoly::zero(4),
+                F2BoolPoly::from_monos(vec![F2BoolMono::var(2), F2BoolMono::one()], 4),
+            ],
+            4,
+            3,
+        ));
+        owned.extend(corpus());
+        let requests: Vec<DecisionRequest<'_>> = owned
+            .iter()
+            .map(|(p, n, d)| DecisionRequest {
+                polys: p,
+                n_vars: *n,
+                degree: *d,
+            })
+            .collect();
+        for f5 in [false, true] {
+            assert_eq!(PackedBatch::pack_with(&[], f5), pack_one_thread(&[], f5));
+            for len in [1, 7, requests.len()] {
+                let some = &requests[..len];
+                assert_eq!(
+                    PackedBatch::pack_with(some, f5),
+                    pack_one_thread(some, f5),
+                    "{len} requests, f5 = {f5}"
+                );
+            }
+        }
+        assert!(
+            !PackedBatch::pack_with(&requests, true).skip_bits.is_empty(),
+            "the masks are part of what is compared"
+        );
     }
 
     #[test]
