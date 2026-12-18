@@ -31,6 +31,10 @@ Missing: general `Fp^n`, extension-field Semaev systems, relation solver, comple
 
 The frozen driver checkpoint `20261218T194920Z` is stored in GCS and `/Volumes/data`, SHA-256 `bc30b508e39eb60232f3783b3ffabdea5874f575b0dd49c2de21e4aba25132c4`. A/B diagnostic runs were started after both copies were verified `[pcc:unverified]`. These are small implementation diagnostics, not the confirmatory 32-bit, Frobenius, rho/GLV, or six-target panel. Full-panel status remains `BLOCKED`.
 
+## Diagnostic outcomes
+
+The initial B diagnostic exposed the obsolete 10-entry table convention and was preserved as `run-b-invalid-old-table.jsonl`, not used as evidence. The corrected driver emits B OI/T tables with 8 entries at N=4, f_B=0, and two antipodal one-unknown rows. Both corrected replay roots verify. A has the exact 36-to-12 table reduction but main arms remain rank-capped; B has full native ranks 4-to-2 and zero transport-rank increment. Both have only three distinct verified `[pcc:unverified]` natural targets and lack the required six-target endpoint, so no speedup or scaling claim is made. `RESULTS_DIAGNOSTIC.md` records the evidence boundary; Mythos request `special-endomorphism-outcome-mythos51-20261218` is pending.
+
 ## Evidence limits
 
 No experiment, benchmark, proof, or PCC claim has run. The protocol and seeds will be frozen before execution, and a durable GCS plus `/Volumes/data` checkpoint will precede measurements.
