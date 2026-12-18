@@ -253,7 +253,13 @@ confirmed here by running that test directly, not taken on report.
 **This study's W5 path is not affected, and that is checked rather than
 argued.** The overflow is in the lazy-path guard
 `((p−1) as u128).pow(2) * (2k as u128) < 2^63`, which can only overflow `u128`
-when `p−1` approaches `2^64`; at `p = 5` the left side is `16·4 = 64`. Rather
+when `p−1 ≥ 2^64/sqrt(2k)` — that is `2^63` at `k = 2`, falling to `2^60` by
+`k = 128`, and never approaching `2^64`, since `sqrt(2k) ≥ 2` for every
+`k ≥ 2` and `k = 1` short-circuits. (An earlier revision of this file said
+"approaches `2^64`", which moved the bar in the unsafe direction and made the
+defect look less reachable than it is: a 60-bit prime in a degree-128 extension
+is a parameter someone could choose.) At `p = 5` the left side is `16·4 = 64`.
+Rather
 than rest on that reasoning, **the whole module's tests, W5 and the DLP
 round-trip included, pass in the debug profile**, where overflow checks are
 live and this very panic fires for `fpext`'s own test:
