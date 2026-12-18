@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   test-and-control-run:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
     defaults:
       run:
         working-directory: experiments/p256-isogeny-search-20261005
