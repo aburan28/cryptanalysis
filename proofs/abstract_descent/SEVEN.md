@@ -10,6 +10,7 @@ are coprime. Groups of automorphisms below are geometric.
 
 **Yes for automorphism groups of order 30. The unrestricted interval is
 still 4–8.** The example in §7 of the preceding note attains eight.
+[The tame follow-up](TAME.md) gives eight for all tame actions and narrows the wild cases.
 By [Goldstein, Guralnick, Howe and Zieve (GGHZ), Theorems 6.1 and 8.1](https://arxiv.org/abs/0801.4614)
 the order is a multiple of 15 greater than 15. For reference the order-five
 quotient equation is 2g+8 = 10h+4d. The candidate pairs (quotient genus h,

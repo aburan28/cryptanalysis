@@ -155,6 +155,28 @@ theorem balance (q r split inert : Nat)
     (points : 2*split+r=q+1) (pencil : split+inert+r=q+1) :
     split = inert := by omega
 
+-- Equal powers are closed under subtraction. Use after aligning the cubes.
+theorem cubeDivides {A : Type} (x y : Nat → A) (m : Nat)
+    (cube : x 3 = y 3) (atM : x m = y m)
+    (subtract : ∀ a b, x a = y a → x b = y b → x (a-b) = y (a-b))
+    (distinct : x 1 ≠ y 1) : 3 ∣ m := by
+  have reduce : ∀ n, x n = y n → 3 ∣ n := by
+    intro n
+    induction n using Nat.strongRecOn with
+    | ind n ih =>
+      intro h
+      by_cases le : 3 ≤ n
+      · have := ih (n-3) (by omega) (subtract n 3 h cube)
+        omega
+      · have hn : n = 0 ∨ n = 1 ∨ n = 2 := by omega
+        rcases hn with h0 | h1 | h2
+        · omega
+        · exact (distinct (h1 ▸ h)).elim
+        · subst n
+          exact (distinct (subtract 3 2 cube h)).elim
+  exact reduce m atM
+
+#print axioms cubeDivides
 #print axioms tameBudget
 #print axioms wildBudget
 #print axioms balance

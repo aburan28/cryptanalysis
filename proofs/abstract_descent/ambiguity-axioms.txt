@@ -1,3 +1,4 @@
+'Ambiguity.cubeDivides' depends on axioms: [propext, Quot.sound]
 'Ambiguity.tameBudget' depends on axioms: [propext, Quot.sound]
 'Ambiguity.wildBudget' depends on axioms: [propext, Quot.sound]
 'Ambiguity.balance' depends on axioms: [propext, Quot.sound]
