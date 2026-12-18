@@ -58,6 +58,29 @@ lower-order cancellation layer beyond the leading diagonal mechanism. Controls
 accidentally lying on root lines, such as `(0,1)` on `L_{-1}` and `(150,40)` on
 `L_1`, dropped as predicted.
 
+Subleading diagonal expansion (2026-12-18): put `w=u1+u2` and `v=u1-u2`. Then
+
+```text
+(u1-u2)^2 = v^2,
+(u1+u2)(u1u2+a)+2b = w^3/4 + a*w + 2*b - (w/4)*v^2,
+(u1u2-a)^2-4b(u1+u2) = B(u) + (a-u^2)*v^2/2 + v^4/16,   u=w/2.
+```
+
+There is no `O(v)` term. At a diagonal point `u`,
+
+```text
+S3 = C0(x) + C2(x)*v^2 + O(v^4),
+C0(x) = -4*(u^3+a*u+b)*x + B(u),
+C2(x) = x^2 + u*x + (a-u^2)/2.
+```
+
+The leading root lines are exactly `u^3+a*u+b=0`, where `C0` loses its linear
+`x`-term. The next cancellation layer should come from `C2`/resultant
+interactions rather than from `C0`. A first simple candidate, the quadratic
+discriminant condition `2*a-3*u^2=0` for `C2`, was checked for the degree-54
+off-line curves `(2,5)` and `(120,130)` and for degree-55 controls; it does not
+separate them.
+
 For P-256, `a=-3` and `b ≠ 0`. The `u=±1` lines intersect at `b=±2`, both
 singular (`4a^3+27b^2=0`), and `b=0` is false. So the explicit rational
 diagonal factors do not certify a nonsingular P-256 exceptional curve by
