@@ -2105,6 +2105,51 @@ fn chain_init_targets_match_scalar_mul_contract() {
     }
 }
 
+/// Montgomery batch inversion must be bit-identical to per-element inversion
+/// for every size and must leave zeros as zeros.
+#[test]
+fn batch_inv_matches_per_element_reference() {
+    for &n in &[19u32, 23, 29] {
+        let mod_full = match n {
+            19 => MOD_N19,
+            23 => MOD_N23,
+            _ => MOD_N29,
+        };
+        let fld = Gf2n::new(n, mod_full);
+        let mask = (1u64 << n) - 1;
+        // Deterministic xorshift LCG over field elements.
+        let mut state = 0x243F6A8885A308D3u64 ^ (n as u64);
+        let mut next = move || {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            state & mask
+        };
+        for m in 1..=400usize {
+            let mut vals: Vec<u64> = (0..m).map(|_| next()).collect();
+            // Sprinkle zeros at varied densities and positions so every
+            // group-boundary / all-zero-group case is exercised.
+            for (i, v) in vals.iter_mut().enumerate() {
+                if v.count_ones() % 7 == 0 || (m >= 8 && i % 8 == 0 && v.count_ones() % 3 == 0) {
+                    *v = 0;
+                }
+            }
+            let reference: Vec<u64> = vals.iter().map(|&v| fld.inv(v)).collect();
+            let mut prefix = Vec::new();
+            fld.batch_inv(&mut vals, &mut prefix);
+            assert_eq!(vals, reference, "batch_inv mismatch at m={m} n={n}");
+        }
+        // All-zero vector must stay zero.
+        let mut vals = vec![0u64; 512];
+        let mut prefix = Vec::new();
+        fld.batch_inv(&mut vals, &mut prefix);
+        assert!(
+            vals.iter().all(|&v| v == 0),
+            "all-zero batch_inv must stay zero (n={n})"
+        );
+    }
+}
+
 #[cfg(pdp2ht_cuda)]
 #[test]
 fn gpu_pdp2ht_matches_cpu_bit_for_bit() {
