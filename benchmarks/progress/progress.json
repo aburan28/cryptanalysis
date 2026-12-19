@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261217T0816Z-zhang-stage-b-crt",
+  "latest_record": "20261219T2218Z-prime-orbit-filter-panel",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 103,
+    "measured": 105,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11076,6 +11076,159 @@
         }
       ],
       "problem": "pkm-tower-presentation-max-cols",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.126358923,
+      "latest": 0.126358923,
+      "latest_derived": {},
+      "metric": "aa_median_relation_wall",
+      "points": [
+        {
+          "commit": "ddf193af4502",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 36,
+          "record": "20261219T2216Z-prime-orbit-filter-aa",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.060052098,
+            0.329083282
+          ],
+          "summary": "A/A identical-binary control: 36/36 successful, zero semantic mismatches; ratio 1.01989 [0.92592,1.12340], shared-host exploratory. S3 unavailable; raw retained with artifact fallback.",
+          "value": 0.126358923
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.0198904965979039,
+      "latest": 1.0198904965979039,
+      "latest_derived": {},
+      "metric": "aa_relation_ratio",
+      "points": [
+        {
+          "commit": "ddf193af4502",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 3,
+          "record": "20261219T2216Z-prime-orbit-filter-aa",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.9259170308031935,
+            1.1234015472729886
+          ],
+          "summary": "A/A identical-binary control: 36/36 successful, zero semantic mismatches; ratio 1.01989 [0.92592,1.12340], shared-host exploratory. S3 unavailable; raw retained with artifact fallback.",
+          "value": 1.0198904965979039
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0148700985,
+      "latest": 0.0148700985,
+      "latest_derived": {},
+      "metric": "baseline_median_relation_wall",
+      "points": [
+        {
+          "commit": "ddf193af4502",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 216,
+          "record": "20261219T2218Z-prime-orbit-filter-panel",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.001277518,
+            0.362822897
+          ],
+          "summary": "Negative filter: 432/432 exact semantic/target parity; pooled candidate/baseline 1.028745 [1.002958,1.055196]. Rejected. S3 unavailable; raw retained with artifact fallback.",
+          "value": 0.0148700985
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.01599361,
+      "latest": 0.01599361,
+      "latest_derived": {},
+      "metric": "candidate_median_relation_wall",
+      "points": [
+        {
+          "commit": "ddf193af4502",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 216,
+          "record": "20261219T2218Z-prime-orbit-filter-panel",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.001317929,
+            0.376084667
+          ],
+          "summary": "Negative filter: 432/432 exact semantic/target parity; pooled candidate/baseline 1.028745 [1.002958,1.055196]. Rejected. S3 unavailable; raw retained with artifact fallback.",
+          "value": 0.01599361
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.0287453679545155,
+      "latest": 1.0287453679545155,
+      "latest_derived": {},
+      "metric": "candidate_over_baseline_relation_ratio",
+      "points": [
+        {
+          "commit": "ddf193af4502",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 36,
+          "record": "20261219T2218Z-prime-orbit-filter-panel",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.0029576015706247,
+            1.0551961822020732
+          ],
+          "summary": "Negative filter: 432/432 exact semantic/target parity; pooled candidate/baseline 1.028745 [1.002958,1.055196]. Rejected. S3 unavailable; raw retained with artifact fallback.",
+          "value": 1.0287453679545155
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "semantic_mismatches",
+      "points": [
+        {
+          "commit": "ddf193af4502",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 432,
+          "record": "20261219T2218Z-prime-orbit-filter-panel",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Negative filter: 432/432 exact semantic/target parity; pooled candidate/baseline 1.028745 [1.002958,1.055196]. Rejected. S3 unavailable; raw retained with artifact fallback.",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
     },
     {
