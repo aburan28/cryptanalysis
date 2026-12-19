@@ -93,6 +93,29 @@ __device__ __forceinline__ uint64_t gf_mul(uint64_t a, uint64_t b, int n, uint64
     if constexpr (SMALL_N) {
         /* n <= 32: product fits in 64 bits, single clmad.lo.u64 per step */
         uint64_t x = clmul64_lo(a, b);
+        /* Branchless specialization chosen by a warp-uniform predicate on
+         * (n, mod), mirroring the CPU-side Gf2n specializations in
+         * pdp2ht_koblitz_e2e.rs. For the Koblitz benchmark moduli exactly
+         * two folds are provably exact (deg(a*b) <= 2n-2):
+         *   binomial mod = x^k + 1 with 2k <= n: each fold (t << k) ^ t is
+         *     a shift-XOR; fold 1 leaves deg <= n+k-2, fold 2 leaves
+         *     deg <= max(n-1, 2k-2) = n-1.
+         *   deg(mod) = d <= n/2: two CLMUL folds; fold 1 leaves
+         *     deg <= n-1+d, fold 2 leaves deg <= max(n-1, 2d-1) = n-1.
+         * Everything else keeps the generic loop. n and mod are uniform
+         * across the warp, so the dispatch adds no divergence. */
+        int deg_mod = mod ? 63 - __clzll((long long)mod) : 0;
+        if (__popcll(mod) == 2 && (mod & 1) != 0 && 2 * deg_mod <= n) {
+            int k = deg_mod;
+            uint64_t t1 = x >> n;
+            uint64_t r1 = (x & mask) ^ (t1 << k) ^ t1;
+            uint64_t t2 = r1 >> n;
+            return (r1 & mask) ^ (t2 << k) ^ t2;
+        }
+        if (mod && deg_mod <= n / 2) {
+            uint64_t r1 = (x & mask) ^ clmul64_lo(x >> n, mod);
+            return (r1 & mask) ^ clmul64_lo(r1 >> n, mod);
+        }
         uint64_t t = x >> n;
         while (t) {
             x = (x & mask) ^ clmul64_lo(t, mod);
