@@ -37,7 +37,7 @@ struct Curve {
     order: u64,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Serialize, Deserialize)]
 struct Affine {
     x: Fp,
     y: Fp,
@@ -128,6 +128,17 @@ impl Origin {
 struct Target {
     point: Affine,
     origin: Origin,
+    planted_witness: Option<Relation>,
+}
+
+#[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+struct MultimapStats {
+    multi_entry_keys: usize,
+    max_chain: usize,
+    low_bit_hits: u64,
+    low_bit_false_hits: u64,
+    full_key_hits: u64,
+    entries_processed: u64,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -135,6 +146,7 @@ struct ArmOutput {
     relations: Vec<Relation>,
     relation_digest: String,
     counters: Counters,
+    multimap: Option<MultimapStats>,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -143,6 +155,11 @@ struct Metadata {
     scope: String,
     seed: String,
     prng: String,
+    backend: String,
+    oracle_code_path: String,
+    oracle_code_blake3: String,
+    instance_digest: String,
+    protocol_status: String,
     curve: Curve,
     factor_base: Vec<Affine>,
     setup_counters: BTreeMap<Arm, Counters>,
@@ -153,7 +170,12 @@ struct TargetRecord {
     target_index: usize,
     target: Affine,
     origin: Origin,
+    planted_witness: Option<Relation>,
+    planted_recalled: Option<bool>,
+    planting_collision: bool,
     oracle_digest: String,
+    oracle_raw_combinations: usize,
+    oracle_canonical_relations: usize,
     byte_exact: bool,
     all_verified: bool,
     arms: BTreeMap<Arm, ArmOutput>,
@@ -171,6 +193,7 @@ struct Summary {
     all_oracle_exact: bool,
     all_verified: bool,
     all_planted_recalled: bool,
+    planting_collisions: usize,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -296,6 +319,43 @@ fn group_add(curve: &Curve, p: Point, q: Point) -> Point {
             let x = (lambda * lambda + 2 * curve.p - p.x.0 - q.x.0) % curve.p;
             let y = (lambda * (p.x.0 + curve.p - x) + curve.p - p.y.0) % curve.p;
             Some(Affine { x: Fp(x), y: Fp(y) })
+        }
+    }
+}
+
+/// Counted affine law used only for setup.  Its inversions are explicit raw
+/// units; the uncounted reference law remains independent of the ledgers.
+fn counted_group_add(curve: &Curve, p: Point, q: Point, c: &mut Counters) -> Point {
+    match (p, q) {
+        (None, r) => r,
+        (r, None) => r,
+        (Some(p), Some(q)) => {
+            if p.x == q.x && curve.add(p.y, q.y, c).0 == 0 {
+                return None;
+            }
+            let lambda = if p == q {
+                let x2 = curve.square(p.x, c);
+                let numerator = curve.add(curve.add(curve.double(x2, c), x2, c), Fp(curve.a), c);
+                let denominator = curve.double(p.y, c);
+                c.i += 1;
+                curve.mul(
+                    numerator,
+                    Fp(mod_inverse(denominator.0, curve.p).unwrap()),
+                    c,
+                )
+            } else {
+                let numerator = curve.sub(q.y, p.y, c);
+                let denominator = curve.sub(q.x, p.x, c);
+                c.i += 1;
+                curve.mul(
+                    numerator,
+                    Fp(mod_inverse(denominator.0, curve.p).unwrap()),
+                    c,
+                )
+            };
+            let x = curve.sub(curve.sub(curve.square(lambda, c), p.x, c), q.x, c);
+            let y = curve.sub(curve.mul(lambda, curve.sub(p.x, x, c), c), p.y, c);
+            Some(Affine { x, y })
         }
     }
 }
@@ -453,6 +513,27 @@ fn toy_curve() -> Curve {
     }
 }
 
+#[cfg(test)]
+fn nonzero_a_non_cm_curves() -> [Curve; 2] {
+    // Both have prime order, N != p, embedding degree >20, A != 0, and j
+    // outside the thirteen rational CM j-invariants reduced modulo 67.
+    // B=24 is a square and B=41 is a nonsquare modulo 67.
+    [
+        Curve {
+            p: 67,
+            a: 1,
+            b: 24,
+            order: 71,
+        },
+        Curve {
+            p: 67,
+            a: 1,
+            b: 41,
+            order: 59,
+        },
+    ]
+}
+
 fn factor_base(curve: &Curve, n: usize) -> Vec<Affine> {
     let mut out = Vec::new();
     for x in 0..curve.p {
@@ -497,44 +578,57 @@ fn deterministic_targets(
             targets.push(Target {
                 point,
                 origin: Origin::Natural,
+                planted_witness: None,
             });
         }
     }
     let mut rng = toy_rng("planted/toy/0");
     for _ in 0..planted {
-        let mut indices = BTreeSet::new();
-        while indices.len() < 3 {
-            indices.insert(rng.gen_range(0..base.len()));
-        }
-        let indices: Vec<_> = indices.into_iter().collect();
-        let mut point = None;
-        for index in indices {
-            let p = Some(base[index]);
-            let signed = if rng.gen_bool(0.5) {
-                p
-            } else {
-                group_neg(curve, p)
-            };
-            point = group_add(curve, point, signed);
-        }
-        if let Some(point) = point {
-            targets.push(Target {
-                point,
-                origin: Origin::PlantedG,
-            });
-        }
+        let (point, indices, signs) = loop {
+            let mut indices = BTreeSet::new();
+            while indices.len() < 3 {
+                indices.insert(rng.gen_range(0..base.len()));
+            }
+            let indices: Vec<_> = indices.into_iter().collect();
+            let signs: Vec<i8> = (0..3)
+                .map(|_| if rng.gen_bool(0.5) { 1 } else { -1 })
+                .collect();
+            let mut point = None;
+            for (&index, &sign) in indices.iter().zip(&signs) {
+                let p = Some(base[index]);
+                point = group_add(
+                    curve,
+                    point,
+                    if sign == 1 { p } else { group_neg(curve, p) },
+                );
+            }
+            if let Some(point) = point {
+                break (point, indices, signs);
+            }
+        };
+        targets.push(Target {
+            point,
+            origin: Origin::PlantedG,
+            planted_witness: Some(Relation {
+                indices,
+                signs,
+                class: Class::G,
+            }),
+        });
 
         let i = rng.gen_range(0..base.len());
         let mut k = rng.gen_range(0..base.len());
         while k == i {
             k = rng.gen_range(0..base.len());
         }
-        let first = if rng.gen_bool(0.5) {
+        let first_sign = if rng.gen_bool(0.5) { 1 } else { -1 };
+        let third_sign = if rng.gen_bool(0.5) { 1 } else { -1 };
+        let first = if first_sign == 1 {
             Some(base[i])
         } else {
             group_neg(curve, Some(base[i]))
         };
-        let third = if rng.gen_bool(0.5) {
+        let third = if third_sign == 1 {
             Some(base[k])
         } else {
             group_neg(curve, Some(base[k]))
@@ -543,20 +637,35 @@ fn deterministic_targets(
         targets.push(Target {
             point,
             origin: Origin::PlantedD,
+            planted_witness: Some(
+                canonical_relations(vec![Relation {
+                    indices: vec![i, i, k],
+                    signs: vec![first_sign, first_sign, third_sign],
+                    class: Class::D,
+                }])
+                .remove(0),
+            ),
         });
 
         let k = rng.gen_range(0..base.len());
+        let sign = if rng.gen_bool(0.5) { 1 } else { -1 };
         let mut point = group_mul(curve, 3, Some(base[k])).unwrap();
-        if rng.gen_bool(0.5) {
+        if sign == -1 {
             point = neg_point(curve, point);
         }
         targets.push(Target {
             point,
             origin: Origin::PlantedH,
+            planted_witness: Some(Relation {
+                indices: vec![k, k, k],
+                signs: vec![sign; 3],
+                class: Class::H,
+            }),
         });
 
         let k = rng.gen_range(0..base.len());
-        let point = if rng.gen_bool(0.5) {
+        let sign = if rng.gen_bool(0.5) { 1 } else { -1 };
+        let point = if sign == 1 {
             base[k]
         } else {
             neg_point(curve, base[k])
@@ -564,6 +673,11 @@ fn deterministic_targets(
         targets.push(Target {
             point,
             origin: Origin::PlantedT,
+            planted_witness: Some(Relation {
+                indices: vec![k],
+                signs: vec![sign],
+                class: Class::T,
+            }),
         });
     }
     targets
@@ -637,90 +751,78 @@ fn common_root(curve: &Curve, a: Coefficients, b: Coefficients, c: &mut Counters
 
 type Polynomial = [Fp; 5];
 
-fn poly_scale(
+fn b_polynomials(
     curve: &Curve,
-    p: Polynomial,
-    scale: Fp,
-    negate: bool,
+    target: Affine,
     c: &mut Counters,
-) -> Polynomial {
-    let mut out = [Fp(0); 5];
-    for i in 0..5 {
-        out[i] = curve.mul(p[i], scale, c);
-        if negate {
-            out[i] = curve.neg(out[i], c);
-        }
-    }
-    out
-}
-
-fn poly_add_assign(curve: &Curve, into: &mut Polynomial, other: Polynomial, c: &mut Counters) {
-    for i in 0..5 {
-        into[i] = curve.add(into[i], other[i], c);
-    }
-}
-
-fn poly_mul(curve: &Curve, a: Polynomial, b: Polynomial, c: &mut Counters) -> Polynomial {
-    let mut out = [Fp(0); 5];
-    for i in 0..5 {
-        for j in 0..5 - i {
-            let product = curve.mul(a[i], b[j], c);
-            out[i + j] = curve.add(out[i + j], product, c);
-        }
-    }
-    out
-}
-
-fn b_polynomials(curve: &Curve, target: Affine) -> (Polynomial, Polynomial, Polynomial) {
+) -> (Polynomial, Polynomial, Polynomial) {
+    // Table 1 target schedule: 2M+1S+12A.  A^2 and the curve constants are
+    // instance setup values; canonicalizing A is part of this per-target code.
     let zero = Fp(0);
     let one = Fp(1);
     let x = target.x;
-    let x2 = Fp(x.0 * x.0 % curve.p);
-    let a = Fp(curve.a);
-    let b = Fp(curve.b);
-    let b2 = [
-        x2,
-        curve
-            .p
-            .checked_sub(2 * x.0 % curve.p)
-            .map(Fp)
-            .unwrap_or(zero),
-        one,
-        zero,
-        zero,
-    ];
-    let b1 = [
-        Fp((curve.p - (2 * (curve.a * x.0 % curve.p) + 4 * b.0) % curve.p) % curve.p),
-        Fp((curve.p - (2 * x2.0 + 2 * a.0) % curve.p) % curve.p),
-        Fp((curve.p - 2 * x.0 % curve.p) % curve.p),
-        zero,
-        zero,
-    ];
-    let b0 = [
-        Fp((a.0 * a.0 + curve.p - 4 * b.0 % curve.p * x.0 % curve.p) % curve.p),
-        Fp((curve.p - (2 * a.0 * x.0 + 4 * b.0) % curve.p) % curve.p),
-        x2,
-        zero,
-        zero,
-    ];
+    let a = curve.add(Fp(curve.a), zero, c);
+    let x2 = curve.square(x, c);
+    let negative_two_x = curve.neg(curve.double(x, c), c);
+    let two_b = curve.double(Fp(curve.b), c);
+    let four_b = curve.double(two_b, c);
+    let ax = curve.mul(a, x, c);
+    let negative_two_ax_four_b = curve.neg(curve.add(curve.double(ax, c), four_b, c), c);
+    let b1_one = curve.neg(curve.double(curve.add(x2, a, c), c), c);
+    let a_squared = Fp(curve.a * curve.a % curve.p);
+    let b0_zero = curve.sub(a_squared, curve.mul(four_b, x, c), c);
+    let b2 = [x2, negative_two_x, one, zero, zero];
+    let b1 = [negative_two_ax_four_b, b1_one, negative_two_x, zero, zero];
+    let b0 = [b0_zero, negative_two_ax_four_b, x2, zero, zero];
     (b2, b1, b0)
 }
 
 fn horner_polynomial(
     curve: &Curve,
     a: Coefficients,
-    target: Affine,
+    b2: Polynomial,
+    b1: Polynomial,
+    b0: Polynomial,
     c: &mut Counters,
 ) -> Polynomial {
-    let (b2, b1, b0) = b_polynomials(curve, target);
-    let mut p = poly_scale(curve, b0, a.a2, false, c);
-    poly_add_assign(curve, &mut p, poly_scale(curve, b2, a.a0, true, c), c);
-    let mut q = poly_scale(curve, b1, a.a2, false, c);
-    poly_add_assign(curve, &mut q, poly_scale(curve, b2, a.a1, true, c), c);
-    let mut w = poly_scale(curve, b0, a.a1, false, c);
-    poly_add_assign(curve, &mut w, poly_scale(curve, b1, a.a0, true, c), c);
-    let pp = poly_mul(curve, p, p, c);
-    let qw = poly_mul(curve, q, w, c);
+    // P=a2*b0-a0*b2, Q=a2*b1-a1*b2, W=a1*b0-a0*b1.
+    // Exploit b2's monic leading coefficient: 16M+9A for P/Q/W.
+    let mut p = [Fp(0); 3];
+    let mut q = [Fp(0); 3];
+    let mut w = [Fp(0); 3];
+    for i in 0..2 {
+        p[i] = curve.sub(curve.mul(a.a2, b0[i], c), curve.mul(a.a0, b2[i], c), c);
+        q[i] = curve.sub(curve.mul(a.a2, b1[i], c), curve.mul(a.a1, b2[i], c), c);
+    }
+    p[2] = curve.sub(curve.mul(a.a2, b0[2], c), a.a0, c);
+    q[2] = curve.sub(curve.mul(a.a2, b1[2], c), a.a1, c);
+    for i in 0..3 {
+        w[i] = curve.sub(curve.mul(a.a1, b0[i], c), curve.mul(a.a0, b1[i], c), c);
+    }
+
+    // P^2 uses 3M+3S+4A; QW uses 9M+4A; the final subtraction is 5A.
+    let pp = [
+        curve.square(p[0], c),
+        curve.double(curve.mul(p[0], p[1], c), c),
+        curve.add(
+            curve.double(curve.mul(p[0], p[2], c), c),
+            curve.square(p[1], c),
+            c,
+        ),
+        curve.double(curve.mul(p[1], p[2], c), c),
+        curve.square(p[2], c),
+    ];
+    let qw = [
+        curve.mul(q[0], w[0], c),
+        curve.add(curve.mul(q[0], w[1], c), curve.mul(q[1], w[0], c), c),
+        curve.add(
+            curve.add(curve.mul(q[0], w[2], c), curve.mul(q[1], w[1], c), c),
+            curve.mul(q[2], w[0], c),
+            c,
+        ),
+        curve.add(curve.mul(q[1], w[2], c), curve.mul(q[2], w[1], c), c),
+        curve.mul(q[2], w[2], c),
+    ];
     let mut out = [Fp(0); 5];
     for i in 0..5 {
         out[i] = curve.sub(pp[i], qw[i], c);
@@ -731,21 +833,30 @@ fn horner_polynomial(
 fn linear_horner_polynomial(
     curve: &Curve,
     a: Coefficients,
-    target: Affine,
+    b2: Polynomial,
+    b1: Polynomial,
+    b0: Polynomial,
     c: &mut Counters,
 ) -> Polynomial {
-    let (b2, b1, b0) = b_polynomials(curve, target);
-    let mut out = poly_scale(curve, b2, curve.square(a.a0, c), false, c);
-    poly_add_assign(
-        curve,
-        &mut out,
-        poly_scale(curve, b1, curve.mul(a.a1, a.a0, c), true, c),
-        c,
-    );
-    poly_add_assign(
-        curve,
-        &mut out,
-        poly_scale(curve, b0, curve.square(a.a1, c), false, c),
+    // R_lin=b2*a0^2-b1*(a1*a0)+b0*a1^2: exactly 9M+2S+6A.
+    let a0_squared = curve.square(a.a0, c);
+    let a1_squared = curve.square(a.a1, c);
+    let a1a0 = curve.mul(a.a1, a.a0, c);
+    let mut out = [Fp(0); 5];
+    for i in 0..2 {
+        out[i] = curve.add(
+            curve.sub(
+                curve.mul(b2[i], a0_squared, c),
+                curve.mul(b1[i], a1a0, c),
+                c,
+            ),
+            curve.mul(b0[i], a1_squared, c),
+            c,
+        );
+    }
+    out[2] = curve.add(
+        curve.sub(a0_squared, curve.mul(b1[2], a1a0, c), c),
+        curve.mul(b0[2], a1_squared, c),
         c,
     );
     out
@@ -773,7 +884,12 @@ struct PairRoots {
     v: Fp,
 }
 
-fn build_pair_table(curve: &Curve, base: &[Affine], c: &mut Counters) -> Vec<Vec<PairRoots>> {
+fn build_pair_table(
+    curve: &Curve,
+    base: &[Affine],
+    projective: bool,
+    c: &mut Counters,
+) -> Vec<Vec<PairRoots>> {
     let n = base.len();
     let mut table = vec![
         vec![
@@ -789,29 +905,32 @@ fn build_pair_table(curve: &Curve, base: &[Affine], c: &mut Counters) -> Vec<Vec
     for i in 0..n {
         for j in i..n {
             let a = s3(curve, base[i], base[j], c);
-            let plus = group_add(curve, Some(base[i]), Some(base[j])).map(|p| p.x);
-            let minus =
-                group_add(curve, Some(base[i]), group_neg(curve, Some(base[j]))).map(|p| p.x);
             let (u, v) = if i == j {
                 // Diagonal doubling is (a0 : -a1); rho_- is infinity.
                 ([a.a0, Fp(0)], curve.neg(a.a1, c))
             } else {
-                let yy = curve.mul(Fp(4), curve.mul(base[i].y, base[j].y, c), c);
+                let yy = curve.double(curve.double(curve.mul(base[i].y, base[j].y, c), c), c);
                 let numerator = curve.neg(a.a1, c);
                 (
                     [curve.sub(numerator, yy, c), curve.add(numerator, yy, c)],
                     curve.double(a.a2, c),
                 )
             };
-            // Charge the two reference root formulas as 5M+2S plus one batched I.
-            c.m += if i == j { 4 } else { 5 };
-            c.s += 2;
-            c.i += 1;
-            table[i][j] = PairRoots {
-                affine: [plus, minus],
-                u,
-                v,
+            let affine = if projective {
+                [None; 2]
+            } else {
+                c.i += 1;
+                let inverse = Fp(mod_inverse(v.0, curve.p).expect("nonzero pair denominator"));
+                [
+                    Some(curve.mul(u[0], inverse, c)),
+                    if i == j {
+                        None
+                    } else {
+                        Some(curve.mul(u[1], inverse, c))
+                    },
+                ]
             };
+            table[i][j] = PairRoots { affine, u, v };
         }
     }
     table
@@ -823,29 +942,32 @@ fn target_table(
     target: Affine,
     c: &mut Counters,
 ) -> Vec<[Option<Fp>; 2]> {
-    let mut doubled_target = None;
     base.iter()
         .map(|&p| {
-            if p.x == target.x {
-                let double_x = *doubled_target.get_or_insert_with(|| {
-                    // x(2R) is shared by every coincident entry (one in this factor base).
-                    c.m += 4;
-                    c.s += 2;
-                    group_add(curve, Some(target), Some(target)).map(|q| q.x)
-                });
-                return if p.y == target.y {
-                    [double_x, None]
-                } else {
-                    [None, double_x]
-                };
-            }
-            c.m += 5;
-            c.s += 2;
+            let a = s3(curve, p, target, c);
+            let (u, v, infinite) = if p.x == target.x {
+                let matching_t = usize::from(p.y != target.y);
+                let mut u = [Fp(0); 2];
+                u[matching_t] = a.a0;
+                (u, curve.neg(a.a1, c), 1 - matching_t)
+            } else {
+                let yy = curve.double(curve.double(curve.mul(p.y, target.y, c), c), c);
+                let numerator = curve.neg(a.a1, c);
+                (
+                    [curve.sub(numerator, yy, c), curve.add(numerator, yy, c)],
+                    curve.double(a.a2, c),
+                    usize::MAX,
+                )
+            };
             c.i += 1;
-            [
-                group_add(curve, Some(p), Some(target)).map(|q| q.x),
-                group_add(curve, Some(p), group_neg(curve, Some(target))).map(|q| q.x),
-            ]
+            let inverse = Fp(mod_inverse(v.0, curve.p).expect("nonzero target denominator"));
+            let mut roots = [None; 2];
+            for t in 0..2 {
+                if t != infinite {
+                    roots[t] = Some(curve.mul(u[t], inverse, c));
+                }
+            }
+            roots
         })
         .collect()
 }
@@ -944,10 +1066,12 @@ fn trivial_relations(curve: &Curve, base: &[Affine], target: Affine) -> Vec<Rela
 
 type TripleTable = BTreeMap<Fp, Vec<(usize, Affine)>>;
 
-fn build_triple_table(curve: &Curve, base: &[Affine]) -> TripleTable {
+fn build_triple_table(curve: &Curve, base: &[Affine], c: &mut Counters) -> TripleTable {
     let mut table = TripleTable::new();
     for (i, &point) in base.iter().enumerate() {
-        let triple = group_mul(curve, 3, Some(point)).expect("prime-order toy group");
+        let double = counted_group_add(curve, Some(point), Some(point), c);
+        let triple =
+            counted_group_add(curve, double, Some(point), c).expect("prime-order toy group");
         table.entry(triple.x).or_default().push((i, triple));
     }
     table
@@ -989,12 +1113,25 @@ impl TargetJoin {
         self.entries.entry(key).or_default().push((k, t));
     }
 
-    fn get(&self, key: Fp) -> Option<&[(usize, usize)]> {
+    fn might_contain(&self, key: Fp) -> bool {
         let bit = (key.0 & 0xffff) as usize;
-        if self.low_bits[bit / 64] & (1u64 << (bit % 64)) == 0 {
-            return None;
-        }
+        self.low_bits[bit / 64] & (1u64 << (bit % 64)) != 0
+    }
+
+    fn get(&self, key: Fp) -> Option<&[(usize, usize)]> {
         self.entries.get(&key).map(Vec::as_slice)
+    }
+
+    fn stats(&self) -> MultimapStats {
+        MultimapStats {
+            multi_entry_keys: self
+                .entries
+                .values()
+                .filter(|entries| entries.len() >= 2)
+                .count(),
+            max_chain: self.entries.values().map(Vec::len).max().unwrap_or(0),
+            ..MultimapStats::default()
+        }
     }
 }
 
@@ -1002,6 +1139,7 @@ struct Evaluator<'a> {
     arm: Arm,
     curve: &'a Curve,
     base: &'a [Affine],
+    pair_coefficients: Option<Vec<Vec<Coefficients>>>,
     pair_table: Option<Vec<Vec<PairRoots>>>,
     triple_table: TripleTable,
     counters: Counters,
@@ -1010,17 +1148,37 @@ struct Evaluator<'a> {
 impl<'a> Evaluator<'a> {
     fn new(arm: Arm, curve: &'a Curve, base: &'a [Affine]) -> Self {
         let mut counters = Counters::default();
-        let pair_table = match arm {
-            Arm::A2Aff | Arm::A2Proj | Arm::A3 => {
-                Some(build_pair_table(curve, base, &mut counters))
+        let pair_coefficients = (arm == Arm::A1).then(|| {
+            let n = base.len();
+            let mut table = vec![
+                vec![
+                    Coefficients {
+                        a2: Fp(0),
+                        a1: Fp(0),
+                        a0: Fp(0)
+                    };
+                    n
+                ];
+                n
+            ];
+            for i in 0..n {
+                for j in i..n {
+                    table[i][j] = s3(curve, base[i], base[j], &mut counters);
+                }
             }
+            table
+        });
+        let pair_table = match arm {
+            Arm::A2Aff | Arm::A3 => Some(build_pair_table(curve, base, false, &mut counters)),
+            Arm::A2Proj => Some(build_pair_table(curve, base, true, &mut counters)),
             _ => None,
         };
-        let triple_table = build_triple_table(curve, base);
+        let triple_table = build_triple_table(curve, base, &mut counters);
         Self {
             arm,
             curve,
             base,
+            pair_coefficients,
             pair_table,
             triple_table,
             counters,
@@ -1029,12 +1187,15 @@ impl<'a> Evaluator<'a> {
 
     fn evaluate(&mut self, target: Affine) -> ArmOutput {
         let before = self.counters;
-        let mut relations = match self.arm {
-            Arm::A0 => self.evaluate_a0(target),
-            Arm::A1 => self.evaluate_a1(target),
-            Arm::A2Aff => self.evaluate_a2(target, false),
-            Arm::A2Proj => self.evaluate_a2(target, true),
-            Arm::A3 => self.evaluate_a3(target),
+        let (mut relations, multimap) = match self.arm {
+            Arm::A0 => (self.evaluate_a0(target), None),
+            Arm::A1 => (self.evaluate_a1(target), None),
+            Arm::A2Aff => (self.evaluate_a2(target, false), None),
+            Arm::A2Proj => (self.evaluate_a2(target, true), None),
+            Arm::A3 => {
+                let (relations, stats) = self.evaluate_a3(target);
+                (relations, Some(stats))
+            }
         };
         relations.extend(triple_relations(
             &self.triple_table,
@@ -1049,6 +1210,7 @@ impl<'a> Evaluator<'a> {
             relations,
             relation_digest,
             counters: self.counters.delta(before),
+            multimap,
         }
     }
 
@@ -1080,38 +1242,33 @@ impl<'a> Evaluator<'a> {
 
     fn evaluate_a1(&mut self, target: Affine) -> Vec<Relation> {
         let mut out = Vec::new();
+        let (b2, b1, b0) = b_polynomials(self.curve, target, &mut self.counters);
         for i in 0..self.base.len() {
             for j in i..self.base.len() {
-                let a = s3(self.curve, self.base[i], self.base[j], &mut self.counters);
+                let a = self.pair_coefficients.as_ref().unwrap()[i][j];
                 if i == j {
                     let polynomial =
-                        linear_horner_polynomial(self.curve, a, target, &mut self.counters);
+                        linear_horner_polynomial(self.curve, a, b2, b1, b0, &mut self.counters);
                     for k in 0..self.base.len() {
                         if k == i {
                             continue;
                         }
-                        let b = s3(self.curve, self.base[k], target, &mut self.counters);
-                        let matched = if b.a2.0 == 0 {
-                            // Both S3 polynomials are linear: use the exact 2M proportionality test.
-                            let left = self.curve.mul(a.a1, b.a0, &mut self.counters);
-                            let right = self.curve.mul(a.a0, b.a1, &mut self.counters);
-                            self.curve.equal(left, right, &mut self.counters)
-                        } else {
-                            let value = eval_quadratic_or_quartic(
-                                self.curve,
-                                polynomial,
-                                self.base[k].x,
-                                2,
-                                &mut self.counters,
-                            );
-                            self.curve.equal(value, Fp(0), &mut self.counters)
-                        };
-                        if matched {
+                        // The quotient remains valid at t=x_R: use 2M+2A+1E
+                        // uniformly rather than changing to case (iv).
+                        let value = eval_quadratic_or_quartic(
+                            self.curve,
+                            polynomial,
+                            self.base[k].x,
+                            2,
+                            &mut self.counters,
+                        );
+                        if self.curve.equal(value, Fp(0), &mut self.counters) {
                             out.extend(recover_matches(self.curve, self.base, target, i, j, k));
                         }
                     }
                 } else {
-                    let polynomial = horner_polynomial(self.curve, a, target, &mut self.counters);
+                    let polynomial =
+                        horner_polynomial(self.curve, a, b2, b1, b0, &mut self.counters);
                     for k in j + 1..self.base.len() {
                         let value = eval_quadratic_or_quartic(
                             self.curve,
@@ -1165,7 +1322,7 @@ impl<'a> Evaluator<'a> {
         out
     }
 
-    fn evaluate_a3(&mut self, target: Affine) -> Vec<Relation> {
+    fn evaluate_a3(&mut self, target: Affine) -> (Vec<Relation>, MultimapStats) {
         let tau = target_table(self.curve, self.base, target, &mut self.counters);
         let mut join = TargetJoin::new();
         for (k, entries) in tau.iter().enumerate() {
@@ -1175,6 +1332,7 @@ impl<'a> Evaluator<'a> {
                 }
             }
         }
+        let mut stats = join.stats();
         let mut out = Vec::new();
         for i in 0..self.base.len() {
             for j in i..self.base.len() {
@@ -1186,9 +1344,17 @@ impl<'a> Evaluator<'a> {
                     }
                     self.counters.probes += 1;
                     let Some(rho) = roots.affine[s] else { continue };
+                    if join.might_contain(rho) {
+                        stats.low_bit_hits += 1;
+                    }
                     let Some(candidates) = join.get(rho) else {
+                        if join.might_contain(rho) {
+                            stats.low_bit_false_hits += 1;
+                        }
                         continue;
                     };
+                    stats.full_key_hits += 1;
+                    stats.entries_processed += candidates.len() as u64;
                     for &(k, t) in candidates {
                         self.counters.loads += 1;
                         let in_stream = if i == j { k != i } else { k > j };
@@ -1201,18 +1367,26 @@ impl<'a> Evaluator<'a> {
                 }
             }
         }
-        out
+        (out, stats)
     }
+}
+
+#[derive(Clone, Debug)]
+struct OracleOutput {
+    relations: Vec<Relation>,
+    raw_combinations: usize,
 }
 
 /// Exhaustive raw sign/index oracle: 8*C(n,3) + 8*n*(n-1) + 8*n
 /// combinations, canonicalized to G/D/H/T coefficient vectors.
-fn exhaustive_oracle(curve: &Curve, base: &[Affine], target: Affine) -> Vec<Relation> {
+fn exhaustive_oracle(curve: &Curve, base: &[Affine], target: Affine) -> OracleOutput {
     let mut out = trivial_relations(curve, base, target);
+    let mut raw_combinations = 0;
     for i in 0..base.len() {
         for j in i + 1..base.len() {
             for k in j + 1..base.len() {
                 for mask in 0..8 {
+                    raw_combinations += 1;
                     let signs = [
                         if mask & 1 == 0 { 1 } else { -1 },
                         if mask & 2 == 0 { 1 } else { -1 },
@@ -1241,6 +1415,7 @@ fn exhaustive_oracle(curve: &Curve, base: &[Affine], target: Affine) -> Vec<Rela
                 continue;
             }
             for mask in 0..8 {
+                raw_combinations += 1;
                 let signs = [
                     if mask & 1 == 0 { 1 } else { -1 },
                     if mask & 2 == 0 { 1 } else { -1 },
@@ -1273,6 +1448,7 @@ fn exhaustive_oracle(curve: &Curve, base: &[Affine], target: Affine) -> Vec<Rela
     }
     for i in 0..base.len() {
         for mask in 0..8 {
+            raw_combinations += 1;
             let signs = [
                 if mask & 1 == 0 { 1 } else { -1 },
                 if mask & 2 == 0 { 1 } else { -1 },
@@ -1296,7 +1472,21 @@ fn exhaustive_oracle(curve: &Curve, base: &[Affine], target: Affine) -> Vec<Rela
             }
         }
     }
-    canonical_relations(out)
+    OracleOutput {
+        relations: canonical_relations(out),
+        raw_combinations,
+    }
+}
+
+fn source_blake3() -> String {
+    blake3::hash(include_bytes!("optimized_pdp_evaluator_experiment.rs"))
+        .to_hex()
+        .to_string()
+}
+
+fn instance_digest(curve: &Curve, base: &[Affine]) -> String {
+    let encoded = serde_json::to_vec(&(curve, base)).expect("instance serialization");
+    blake3::hash(&encoded).to_hex().to_string()
 }
 
 fn run(
@@ -1313,10 +1503,16 @@ fn run(
         .map(|(&arm, evaluator)| (arm, evaluator.counters))
         .collect();
     let metadata = Metadata {
-        format: "optimized-pdp-evaluator-replay-v1".into(),
+        format: "optimized-pdp-evaluator-smoke-v1".into(),
         scope: "deterministic toy correctness only; no performance or frozen-instance claim".into(),
         seed: hex::encode(SEED),
         prng: "chacha20; blake3 derive_key experiment-seeds/v2/{targets,planted}/toy/0".into(),
+        backend: "oracle_u64; canonical u64 residues; u128 products modulo p".into(),
+        oracle_code_path: "suite/examples/optimized_pdp_evaluator_experiment.rs::exhaustive_oracle"
+            .into(),
+        oracle_code_blake3: source_blake3(),
+        instance_digest: instance_digest(curve, base),
+        protocol_status: "smoke-v1; all PROTOCOL_V2 section 11 pre-freeze gates BLOCKED".into(),
         curve: curve.clone(),
         factor_base: base.to_vec(),
         setup_counters,
@@ -1327,6 +1523,7 @@ fn run(
     summary.all_oracle_exact = true;
     summary.all_verified = true;
     summary.all_planted_recalled = true;
+    let mut seen_targets = BTreeSet::new();
 
     for (target_index, target) in targets.iter().enumerate() {
         require(
@@ -1334,31 +1531,44 @@ fn run(
             format!("target {target_index} is not on the curve"),
         )?;
         let oracle = exhaustive_oracle(curve, base, target.point);
-        let oracle_digest = digest(&oracle);
+        let oracle_digest = digest(&oracle.relations);
         let mut outputs = BTreeMap::new();
         let mut byte_exact = true;
         let mut all_verified = true;
         for arm in ARMS {
             let output = evaluators.get_mut(&arm).unwrap().evaluate(target.point);
-            if output.relations != oracle {
+            if output.relations != oracle.relations {
                 return Err(ExperimentError(format!(
-                    "arm {arm:?} target {target_index} differs from oracle: expected {oracle:?}, got {:?}",
+                    "arm {arm:?} target {target_index} differs from oracle: expected {:?}, got {:?}",
+                    oracle.relations,
                     output.relations
                 )));
             }
-            byte_exact &= output.relations == oracle;
+            byte_exact &= output.relations == oracle.relations;
             all_verified &= output
                 .relations
                 .iter()
                 .all(|r| independent_verify(curve, base, target.point, r));
             outputs.insert(arm, output);
         }
-        if let Some(class) = target.origin.planted_class() {
+        let planted_recalled = if target.origin.planted_class().is_some() {
+            let witness = target.planted_witness.as_ref().ok_or_else(|| {
+                ExperimentError(format!("planted target {target_index} has no witness"))
+            })?;
             let recalled = outputs
                 .values()
-                .all(|output| output.relations.iter().any(|r| r.class == class));
+                .all(|output| output.relations.contains(witness));
             summary.all_planted_recalled &= recalled;
-        }
+            Some(recalled)
+        } else {
+            require(
+                target.planted_witness.is_none(),
+                "natural target unexpectedly has a planted witness",
+            )?;
+            None
+        };
+        let planting_collision = !seen_targets.insert(target.point);
+        summary.planting_collisions += usize::from(planting_collision);
         summary.targets += 1;
         match target.origin {
             Origin::Natural => summary.natural += 1,
@@ -1376,7 +1586,12 @@ fn run(
             target_index,
             target: target.point,
             origin: target.origin,
+            planted_witness: target.planted_witness.clone(),
+            planted_recalled,
+            planting_collision,
             oracle_digest,
+            oracle_raw_combinations: oracle.raw_combinations,
+            oracle_canonical_relations: oracle.relations.len(),
             byte_exact,
             all_verified,
             arms: outputs,
@@ -1426,8 +1641,8 @@ fn replay(path: &Path) -> Result<String, Box<dyn Error>> {
         return Err(ExperimentError("missing leading metadata record".into()).into());
     };
     require(
-        metadata.format == "optimized-pdp-evaluator-replay-v1",
-        "unsupported replay format",
+        metadata.format == "optimized-pdp-evaluator-smoke-v1",
+        "unsupported replay format; section 11 certificates are not smoke-v1",
     )?;
     require(
         metadata.seed == hex::encode(SEED),
@@ -1436,6 +1651,22 @@ fn replay(path: &Path) -> Result<String, Box<dyn Error>> {
     require(
         metadata.prng.starts_with("chacha20;"),
         "unsupported replay PRNG",
+    )?;
+    require(
+        metadata.backend == "oracle_u64; canonical u64 residues; u128 products modulo p",
+        "unsupported or unstated replay backend",
+    )?;
+    require(
+        metadata.oracle_code_blake3 == source_blake3(),
+        "replay oracle source differs from this executable",
+    )?;
+    require(
+        metadata.instance_digest == instance_digest(&metadata.curve, &metadata.factor_base),
+        "replay instance digest mismatch",
+    )?;
+    require(
+        metadata.protocol_status.contains("BLOCKED"),
+        "smoke replay must keep section 11 gates blocked",
     )?;
     require(
         matches!(records.last(), Some(ReplayRecord::Summary(_))),
@@ -1457,6 +1688,7 @@ fn replay(path: &Path) -> Result<String, Box<dyn Error>> {
             Ok(Target {
                 point: target.target,
                 origin: target.origin,
+                planted_witness: target.planted_witness.clone(),
             })
         })
         .collect::<Result<Vec<_>, ExperimentError>>()?;
@@ -1569,6 +1801,7 @@ mod tests {
                 &[Target {
                     point: target,
                     origin: Origin::Natural,
+                    planted_witness: None,
                 }],
             )
             .unwrap();
@@ -1606,20 +1839,20 @@ mod tests {
         let (curve, base, _) = fixture();
         let target = base[0];
         let mut c = Counters::default();
+        let (b2, b1, b0) = b_polynomials(&curve, target, &mut c);
         for i in 0..5 {
             for j in i..5 {
                 let a = s3(&curve, base[i], base[j], &mut c);
                 let polynomial = if i == j {
-                    linear_horner_polynomial(&curve, a, target, &mut c)
+                    linear_horner_polynomial(&curve, a, b2, b1, b0, &mut c)
                 } else {
-                    horner_polynomial(&curve, a, target, &mut c)
+                    horner_polynomial(&curve, a, b2, b1, b0, &mut c)
                 };
                 for k in 0..5 {
                     if (i == j && k == i) || (i < j && k <= j) {
                         continue;
                     }
                     let b = s3(&curve, base[k], target, &mut c);
-                    let (b2, b1, b0) = b_polynomials(&curve, target);
                     assert_eq!(
                         eval_quadratic_or_quartic(&curve, b2, base[k].x, 2, &mut c),
                         b.a2
@@ -1718,7 +1951,10 @@ mod tests {
     fn root_labels_and_diagonal_projective_entries_match_group_law() {
         let (curve, base, _) = fixture();
         let mut counters = Counters::default();
-        let table = build_pair_table(&curve, &base, &mut counters);
+        let table = build_pair_table(&curve, &base, false, &mut counters);
+        let mut projective_counters = Counters::default();
+        let projective = build_pair_table(&curve, &base, true, &mut projective_counters);
+        assert_eq!(projective_counters.i, 0);
         for i in 0..base.len() {
             for j in i..base.len() {
                 let roots = table[i][j];
@@ -1737,6 +1973,8 @@ mod tests {
                     if let Some(x) = expected {
                         assert_ne!(roots.v, Fp(0));
                         assert_eq!(roots.u[s], curve.mul(x, roots.v, &mut counters));
+                        assert_eq!(projective[i][j].u[s], roots.u[s]);
+                        assert_eq!(projective[i][j].v, roots.v);
                     }
                 }
             }
@@ -1762,6 +2000,11 @@ mod tests {
                 &[Target {
                     point: target,
                     origin: Origin::PlantedT,
+                    planted_witness: Some(Relation {
+                        indices: vec![0],
+                        signs: vec![eta],
+                        class: Class::T,
+                    }),
                 }],
             )
             .unwrap();
@@ -1794,6 +2037,203 @@ mod tests {
         let _ = resultant(&curve, a, b, &mut counters);
         let delta = counters.delta(before);
         assert_eq!((delta.m, delta.s, delta.a, delta.resultants), (7, 1, 4, 1));
+    }
+
+    #[test]
+    fn a1_non_horner_counts_reconcile_table_one() {
+        let (curve, base, _) = fixture();
+        let records = run(
+            &curve,
+            &base,
+            &[Target {
+                point: base[0],
+                origin: Origin::Natural,
+                planted_witness: None,
+            }],
+        )
+        .unwrap();
+        let ReplayRecord::Metadata(metadata) = &records[0] else {
+            panic!()
+        };
+        assert_eq!(
+            metadata.setup_counters[&Arm::A1],
+            Counters {
+                m: 282,
+                s: 192,
+                i: 24,
+                a: 804,
+                ..Counters::default()
+            }
+        );
+        let ReplayRecord::Target(record) = &records[1] else {
+            panic!()
+        };
+        let counters = record.arms[&Arm::A1].counters;
+        assert_eq!(counters.horner_steps, 1144);
+        assert_eq!(counters.e, 352);
+        assert_eq!(counters.m - counters.horner_steps, 1958);
+        assert_eq!(counters.s, 223);
+        assert_eq!(counters.a - counters.horner_steps, 1536);
+        assert_eq!((counters.m, counters.a), (3102, 2680));
+
+        let mut c = Counters::default();
+        let before = c;
+        let (b2, b1, b0) = b_polynomials(&curve, base[0], &mut c);
+        let delta = c.delta(before);
+        assert_eq!((delta.m, delta.s, delta.a), (2, 1, 12));
+        let a = s3(&curve, base[0], base[1], &mut c);
+        let before = c;
+        let _ = horner_polynomial(&curve, a, b2, b1, b0, &mut c);
+        let delta = c.delta(before);
+        assert_eq!((delta.m, delta.s, delta.a), (28, 3, 22));
+        let diagonal = s3(&curve, base[0], base[0], &mut c);
+        let before = c;
+        let _ = linear_horner_polynomial(&curve, diagonal, b2, b1, b0, &mut c);
+        let delta = c.delta(before);
+        assert_eq!((delta.m, delta.s, delta.a), (9, 2, 6));
+    }
+
+    #[test]
+    fn projective_pair_setup_has_no_inversions_and_target_tables_count_additions() {
+        let (curve, base, _) = fixture();
+        let mut projective = Counters::default();
+        let table = build_pair_table(&curve, &base, true, &mut projective);
+        assert_eq!(projective.i, 0);
+        assert!(projective.a > 0);
+        assert_eq!(table.len(), base.len());
+
+        let mut target_counters = Counters::default();
+        let target = group_mul(&curve, 7, Some(base[0])).unwrap();
+        let tau = target_table(&curve, &base, target, &mut target_counters);
+        assert_eq!(target_counters.i, base.len() as u64);
+        assert!(target_counters.a >= 8 * base.len() as u64);
+        for (k, entries) in tau.iter().enumerate() {
+            for (t, sign) in [1, -1].into_iter().enumerate() {
+                let expected = group_add(
+                    &curve,
+                    Some(base[k]),
+                    if sign == 1 {
+                        Some(target)
+                    } else {
+                        group_neg(&curve, Some(target))
+                    },
+                )
+                .map(|point| point.x);
+                assert_eq!(entries[t], expected);
+            }
+        }
+
+        let records = run(&curve, &base, &[]).unwrap();
+        let ReplayRecord::Metadata(metadata) = &records[0] else {
+            panic!()
+        };
+        let h_setup = metadata.setup_counters[&Arm::A0];
+        assert_eq!(
+            (h_setup.m, h_setup.s, h_setup.i, h_setup.a),
+            (48, 36, 24, 180)
+        );
+        assert_eq!(metadata.setup_counters[&Arm::A2Proj].i, h_setup.i);
+        for arm in ARMS {
+            assert!(metadata.setup_counters[&arm].a >= h_setup.a);
+        }
+    }
+
+    #[test]
+    fn multimap_and_oracle_statistics_are_recorded() {
+        let mut join = TargetJoin::new();
+        join.insert(Fp(7), 2, 0);
+        join.insert(Fp(7), 5, 1);
+        join.insert(Fp(7 + (1 << 16)), 9, 0);
+        let stats = join.stats();
+        assert_eq!((stats.multi_entry_keys, stats.max_chain), (1, 2));
+        assert!(join.might_contain(Fp(7 + 2 * (1 << 16))));
+        assert_eq!(join.get(Fp(7 + 2 * (1 << 16))), None);
+
+        let (curve, base, _) = fixture();
+        let targets = deterministic_targets(&curve, &base, NATURAL_TARGETS, PLANTED_PER_CLASS);
+        let records = run(&curve, &base, &targets).unwrap();
+        let mut saw_multi_entry_key = false;
+        let mut saw_collision = false;
+        for record in records {
+            if let ReplayRecord::Target(record) = record {
+                assert_eq!(record.oracle_raw_combinations, 2912);
+                assert_eq!(
+                    record.oracle_canonical_relations,
+                    record.arms[&Arm::A0].relations.len()
+                );
+                let stats = record.arms[&Arm::A3].multimap.as_ref().unwrap();
+                saw_multi_entry_key |= stats.multi_entry_keys > 0;
+                assert!(stats.entries_processed >= stats.full_key_hits);
+                assert_eq!(stats.max_chain >= 2, stats.multi_entry_keys > 0);
+                saw_collision |= record.planting_collision;
+                if let Some(witness) = &record.planted_witness {
+                    let mut sorted_indices = witness.indices.clone();
+                    sorted_indices.sort();
+                    assert_eq!(witness.indices, sorted_indices);
+                    assert_eq!(record.planted_recalled, Some(true));
+                    assert!(record
+                        .arms
+                        .values()
+                        .all(|output| output.relations.contains(witness)));
+                }
+            }
+        }
+        assert!(saw_multi_entry_key);
+        assert!(saw_collision);
+    }
+
+    #[test]
+    fn nonzero_a_non_cm_instances_match_oracle_and_recall_exact_witnesses() {
+        for (instance, curve) in nonzero_a_non_cm_curves().into_iter().enumerate() {
+            assert_ne!(curve.a, 0);
+            let b_residue = mod_pow(curve.b, (curve.p - 1) / 2, curve.p) == 1;
+            assert_eq!(b_residue, instance == 0);
+            let discriminant = (4 * curve.a.pow(3) + 27 * curve.b.pow(2)) % curve.p;
+            let j = 1728 * 4 * curve.a.pow(3) % curve.p
+                * mod_inverse(discriminant, curve.p).unwrap()
+                % curve.p;
+            const CM_J: [i128; 13] = [
+                0,
+                54000,
+                1728,
+                287496,
+                8000,
+                16581375,
+                -3375,
+                -884736,
+                -32768,
+                -884736000,
+                -12288000,
+                147197952000,
+                -262537412640768000,
+            ];
+            assert!(CM_J
+                .iter()
+                .all(|cm| cm.rem_euclid(curve.p as i128) != j as i128));
+            let base = factor_base(&curve, FACTOR_BASE_LEN);
+            let targets = deterministic_targets(&curve, &base, 4, 1);
+            let records = run(&curve, &base, &targets).unwrap();
+            let ReplayRecord::Summary(summary) = records.last().unwrap() else {
+                panic!()
+            };
+            assert!(summary.all_byte_exact && summary.all_oracle_exact && summary.all_verified);
+            assert!(summary.all_planted_recalled);
+            assert_eq!(summary.targets, 8);
+        }
+    }
+
+    #[test]
+    fn smoke_metadata_binds_backend_instance_and_blocked_gate_status() {
+        let (curve, base, targets) = fixture();
+        let records = run(&curve, &base, &targets).unwrap();
+        let ReplayRecord::Metadata(metadata) = &records[0] else {
+            panic!()
+        };
+        assert_eq!(metadata.format, "optimized-pdp-evaluator-smoke-v1");
+        assert!(metadata.backend.starts_with("oracle_u64"));
+        assert_eq!(metadata.oracle_code_blake3, source_blake3());
+        assert_eq!(metadata.instance_digest, instance_digest(&curve, &base));
+        assert!(metadata.protocol_status.contains("BLOCKED"));
     }
 
     #[test]
