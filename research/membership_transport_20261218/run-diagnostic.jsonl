@@ -1,9 +1,12 @@
 {
   "arms": [
     {
+      "acceptance_law": "For z = g^a h^b, search exhaustive one/two-B products; LP-off stops there, 1LP adds B*L and B^2*L, 2LP adds B*L^2. Accept iff an explicit exponent relation is found.",
       "accepted": 38,
+      "accepted_distinct": 25,
       "arm": "A1",
-      "certified_base_rank": 4,
+      "base_logs_exact_match": true,
+      "composed_distinct": 0,
       "composed_verified": 0,
       "cost": {
         "buckets": {
@@ -11,26 +14,26 @@
             "add": 2,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 93,
-            "gop": 6,
+            "cost_scaled_10": 33,
+            "gop": 0,
             "inv": 0,
             "lmul": 3,
-            "mul": 2,
-            "mul_equivalents": 6,
-            "sqr": 4,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 1
           },
           "la": {
-            "add": 127,
+            "add": 40,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 1645,
-            "gop": 10,
+            "cost_scaled_10": 588,
+            "gop": 0,
             "inv": 0,
-            "lmul": 141,
-            "mul": 6,
-            "mul_equivalents": 10,
-            "sqr": 4,
+            "lmul": 54,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 8
           },
           "match": {
@@ -48,7 +51,7 @@
           },
           "mem.peak": {
             "add": 0,
-            "bytes": 2280,
+            "bytes": 1240,
             "core_seconds": 0,
             "cost_scaled_10": 0,
             "gop": 0,
@@ -115,49 +118,61 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 0,
-            "gop": 0,
+            "cost_scaled_10": 160,
+            "gop": 16,
             "inv": 0,
             "lmul": 0,
-            "mul": 0,
-            "mul_equivalents": 0,
-            "sqr": 0,
+            "mul": 8,
+            "mul_equivalents": 16,
+            "sqr": 8,
             "wop": 0
           }
         },
         "total": {
-          "add": 140,
-          "bytes": 2280,
+          "add": 53,
+          "bytes": 1240,
           "core_seconds": 0,
-          "cost_scaled_10": 70112,
+          "cost_scaled_10": 69155,
           "gop": 6527,
           "inv": 0,
-          "lmul": 144,
+          "lmul": 57,
           "mul": 4179,
           "mul_equivalents": 6527,
           "sqr": 2348,
           "wop": 3262
         }
       },
-      "exact_rank": 4,
+      "duplicates_dropped": 13,
+      "exact_rank_dense": 4,
+      "gate_outcome": "none; F1T is not a registered A1 family",
+      "la_cost_note": "la lmul counts pivot normalization and every augmented-column elimination over retained dense h=0 rows; it need not scale with matrix_rows alone",
+      "large_prime_scope": "L is eight fixed exponent-labelled synthetic elements, not U\\B",
       "lp_components": 0,
       "lp_cycle_rank": 0,
       "matrix_columns": 4,
-      "matrix_rows": 19,
+      "matrix_rows": 6,
       "mode": "LP-off",
       "partial_record_bytes": 0,
       "partials": 0,
-      "rank_algorithm": "exact dense Gauss-Jordan over F_ell; small diagnostic only",
+      "rank_algorithm": "exact dense Gauss-Jordan over F_ell; arithmetic smoke only, not a randomized sparse rank certificate",
       "recovered_target_log": 24,
       "rejected": 218,
-      "relation_set_sha256": "0d248402821c7df54b698fdcaceedde4ededd61a21237a94644ada8911f0584b",
-      "status": "COMPLETE",
-      "target_verified_in_source_group": true
+      "rejected_cost_note": "the complete failed decomposition search, including all enabled LP searches, is charged to probe.rejected",
+      "relation_rows_after_dedup": 25,
+      "relation_rows_before_dedup": 38,
+      "relation_set_sha256": "2c69af0ff9d7cdb9764e164cff51877d249308bd9247016de68842637637e956",
+      "status": "ARITHMETIC-SMOKE",
+      "target_index": 0,
+      "target_rows_excluded_from_rank_matrix": 19,
+      "target_verified": true
     },
     {
+      "acceptance_law": "For z = g^a h^b, search exhaustive one/two-B products; LP-off stops there, 1LP adds B*L and B^2*L, 2LP adds B*L^2. Accept iff an explicit exponent relation is found.",
       "accepted": 38,
+      "accepted_distinct": 25,
       "arm": "A1",
-      "certified_base_rank": 4,
+      "base_logs_exact_match": true,
+      "composed_distinct": 72,
       "composed_verified": 106,
       "cost": {
         "buckets": {
@@ -165,26 +180,26 @@
             "add": 2,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 93,
-            "gop": 6,
+            "cost_scaled_10": 33,
+            "gop": 0,
             "inv": 0,
             "lmul": 3,
-            "mul": 2,
-            "mul_equivalents": 6,
-            "sqr": 4,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 1
           },
           "la": {
-            "add": 185,
+            "add": 84,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 2283,
-            "gop": 10,
+            "cost_scaled_10": 1072,
+            "gop": 0,
             "inv": 0,
-            "lmul": 199,
-            "mul": 6,
-            "mul_equivalents": 10,
-            "sqr": 4,
+            "lmul": 98,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 8
           },
           "match": {
@@ -202,7 +217,7 @@
           },
           "mem.peak": {
             "add": 0,
-            "bytes": 9936,
+            "bytes": 7216,
             "core_seconds": 0,
             "cost_scaled_10": 0,
             "gop": 0,
@@ -269,49 +284,61 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 0,
-            "gop": 0,
+            "cost_scaled_10": 160,
+            "gop": 16,
             "inv": 0,
             "lmul": 0,
-            "mul": 0,
-            "mul_equivalents": 0,
-            "sqr": 0,
+            "mul": 8,
+            "mul_equivalents": 16,
+            "sqr": 8,
             "wop": 0
           }
         },
         "total": {
-          "add": 702,
-          "bytes": 12672,
+          "add": 601,
+          "bytes": 9952,
           "core_seconds": 0,
-          "cost_scaled_10": 373318,
+          "cost_scaled_10": 372207,
           "gop": 34633,
           "inv": 0,
-          "lmul": 739,
+          "lmul": 638,
           "mul": 30994,
           "mul_equivalents": 34633,
           "sqr": 3639,
           "wop": 18896
         }
       },
-      "exact_rank": 4,
+      "duplicates_dropped": 47,
+      "exact_rank_dense": 4,
+      "gate_outcome": "none; F1T is not a registered A1 family",
+      "la_cost_note": "la lmul counts pivot normalization and every augmented-column elimination over retained dense h=0 rows; it need not scale with matrix_rows alone",
+      "large_prime_scope": "L is eight fixed exponent-labelled synthetic elements, not U\\B",
       "lp_components": 1,
       "lp_cycle_rank": 106,
       "matrix_columns": 4,
-      "matrix_rows": 36,
+      "matrix_rows": 15,
       "mode": "1LP",
       "partial_record_bytes": 2736,
       "partials": 114,
-      "rank_algorithm": "exact dense Gauss-Jordan over F_ell; small diagnostic only",
+      "rank_algorithm": "exact dense Gauss-Jordan over F_ell; arithmetic smoke only, not a randomized sparse rank certificate",
       "recovered_target_log": 24,
       "rejected": 104,
-      "relation_set_sha256": "bd4779d16a326102cdb3d63f0309e13f9fdc9e8a1c48e0d79c170655dba2807f",
-      "status": "COMPLETE",
-      "target_verified_in_source_group": true
+      "rejected_cost_note": "the complete failed decomposition search, including all enabled LP searches, is charged to probe.rejected",
+      "relation_rows_after_dedup": 97,
+      "relation_rows_before_dedup": 144,
+      "relation_set_sha256": "9462b35b1aeeb660176f6bc5da801151e6f6c4bf55c82b6a62df28d92ca5eb73",
+      "status": "ARITHMETIC-SMOKE",
+      "target_index": 0,
+      "target_rows_excluded_from_rank_matrix": 82,
+      "target_verified": true
     },
     {
+      "acceptance_law": "For z = g^a h^b, search exhaustive one/two-B products; LP-off stops there, 1LP adds B*L and B^2*L, 2LP adds B*L^2. Accept iff an explicit exponent relation is found.",
       "accepted": 38,
+      "accepted_distinct": 25,
       "arm": "A1",
-      "certified_base_rank": 4,
+      "base_logs_exact_match": true,
+      "composed_distinct": 132,
       "composed_verified": 183,
       "cost": {
         "buckets": {
@@ -319,26 +346,26 @@
             "add": 3,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 104,
-            "gop": 6,
+            "cost_scaled_10": 44,
+            "gop": 0,
             "inv": 0,
             "lmul": 4,
-            "mul": 2,
-            "mul_equivalents": 6,
-            "sqr": 4,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 1
           },
           "la": {
-            "add": 240,
+            "add": 84,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 2888,
-            "gop": 10,
+            "cost_scaled_10": 1072,
+            "gop": 0,
             "inv": 0,
-            "lmul": 254,
-            "mul": 6,
-            "mul_equivalents": 10,
-            "sqr": 4,
+            "lmul": 98,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 8
           },
           "match": {
@@ -356,7 +383,7 @@
           },
           "mem.peak": {
             "add": 0,
-            "bytes": 14744,
+            "bytes": 11344,
             "core_seconds": 0,
             "cost_scaled_10": 0,
             "gop": 0,
@@ -423,52 +450,63 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 0,
-            "gop": 0,
+            "cost_scaled_10": 160,
+            "gop": 16,
             "inv": 0,
             "lmul": 0,
-            "mul": 0,
-            "mul_equivalents": 0,
-            "sqr": 0,
+            "mul": 8,
+            "mul_equivalents": 16,
+            "sqr": 8,
             "wop": 0
           }
         },
         "total": {
-          "add": 1514,
-          "bytes": 19328,
+          "add": 1358,
+          "bytes": 15928,
           "core_seconds": 0,
-          "cost_scaled_10": 581762,
+          "cost_scaled_10": 580046,
           "gop": 53736,
           "inv": 0,
-          "lmul": 1527,
+          "lmul": 1371,
           "mul": 48694,
           "mul_equivalents": 53736,
           "sqr": 5042,
           "wop": 27618
         }
       },
-      "exact_rank": 4,
+      "duplicates_dropped": 64,
+      "exact_rank_dense": 4,
+      "gate_outcome": "none; F1T is not a registered A1 family",
+      "la_cost_note": "la lmul counts pivot normalization and every augmented-column elimination over retained dense h=0 rows; it need not scale with matrix_rows alone",
+      "large_prime_scope": "L is eight fixed exponent-labelled synthetic elements, not U\\B",
       "lp_components": 1,
       "lp_cycle_rank": 183,
       "matrix_columns": 4,
-      "matrix_rows": 33,
+      "matrix_rows": 12,
       "mode": "2LP",
       "partial_record_bytes": 4584,
       "partials": 191,
-      "rank_algorithm": "exact dense Gauss-Jordan over F_ell; small diagnostic only",
+      "rank_algorithm": "exact dense Gauss-Jordan over F_ell; arithmetic smoke only, not a randomized sparse rank certificate",
       "recovered_target_log": 24,
       "rejected": 27,
-      "relation_set_sha256": "4358014425d9c787eae3fec4410cb148d94efce9f62ccce43ad3338766d3261e",
-      "status": "COMPLETE",
-      "target_verified_in_source_group": true
+      "rejected_cost_note": "the complete failed decomposition search, including all enabled LP searches, is charged to probe.rejected",
+      "relation_rows_after_dedup": 157,
+      "relation_rows_before_dedup": 221,
+      "relation_set_sha256": "d937bca7df5fe70cc168b62453dfbb4c1dbbc5348e18b051b41968bf248b94ea",
+      "status": "ARITHMETIC-SMOKE",
+      "target_index": 0,
+      "target_rows_excluded_from_rank_matrix": 145,
+      "target_verified": true
     },
     {
       "accepted": 32,
       "arm": "A2",
-      "exact_cost_ratio": {
+      "filter_cost_accounting": "generation and filter costs are charged to each probe's accepted/rejected outcome",
+      "filter_only_probe_cost_ratio": {
         "denominator": 5120,
         "numerator": 42560
       },
+      "gate_outcome": "none",
       "hard_subgroup_unchanged": 73,
       "levels": [
         2,
@@ -477,8 +515,10 @@
         7,
         11
       ],
+      "nonidentity_probes": 32,
+      "ratio_scope": "filter-only probe accounting; excludes setup, LA, and descent",
       "rejected": 0,
-      "status": "DIAGNOSTIC-ONLY",
+      "status": "ARITHMETIC-SMOKE",
       "tower_off": {
         "buckets": {
           "descent": {
@@ -671,13 +711,13 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 5120,
-            "gop": 512,
+            "cost_scaled_10": 42560,
+            "gop": 4256,
             "inv": 0,
             "lmul": 0,
-            "mul": 233,
-            "mul_equivalents": 512,
-            "sqr": 279,
+            "mul": 1641,
+            "mul_equivalents": 4256,
+            "sqr": 2615,
             "wop": 0
           },
           "probe.partial": {
@@ -697,13 +737,13 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 37440,
-            "gop": 3744,
+            "cost_scaled_10": 0,
+            "gop": 0,
             "inv": 0,
             "lmul": 0,
-            "mul": 1408,
-            "mul_equivalents": 3744,
-            "sqr": 2336,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 0
           },
           "setup": {
@@ -750,13 +790,28 @@
     },
     {
       "arm": "A5",
-      "certified_full_base_rank": 6,
+      "full_base": [
+        12700,
+        142460,
+        78764,
+        110750,
+        152339,
+        160009
+      ],
+      "full_base_logs_exact_match": true,
       "full_base_width": 6,
+      "gate_outcome": "none",
+      "la_cost_ratio_quotient_over_unquotiented": {
+        "denominator": 2317,
+        "numerator": 2331
+      },
       "lambda": 72,
       "lambda_order_verified": true,
       "lifted_logs_match": true,
       "matrix_sha256": "ab44d8072c840e6ee9ed76a8ab3011ae5e9c3b84e90806b3c522db880a88e889",
-      "orbit": "G2",
+      "orbit": "scalar-orbit fixture m = 2 (L2 instance); not registered for F1T",
+      "predicted_constants_tested": false,
+      "prediction_scope": "Predicted constants are not tested: probe cost is identical by construction (same base in both arms), width reduction is tautological, and tiny dense LA ratios are dominated by lifting/verification.",
       "quotient_base_width": 3,
       "quotient_cost": {
         "buckets": {
@@ -764,26 +819,26 @@
             "add": 1,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 82,
-            "gop": 6,
+            "cost_scaled_10": 22,
+            "gop": 0,
             "inv": 0,
             "lmul": 2,
-            "mul": 2,
-            "mul_equivalents": 6,
-            "sqr": 4,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 1
           },
           "la": {
             "add": 125,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 2661,
-            "gop": 33,
+            "cost_scaled_10": 2331,
+            "gop": 0,
             "inv": 0,
             "lmul": 220,
-            "mul": 13,
-            "mul_equivalents": 33,
-            "sqr": 20,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 6
           },
           "match": {
@@ -868,13 +923,13 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 0,
-            "gop": 0,
+            "cost_scaled_10": 390,
+            "gop": 39,
             "inv": 0,
             "lmul": 0,
-            "mul": 0,
-            "mul_equivalents": 0,
-            "sqr": 0,
+            "mul": 15,
+            "mul_equivalents": 39,
+            "sqr": 24,
             "wop": 0
           }
         },
@@ -892,36 +947,44 @@
           "wop": 6235
         }
       },
-      "quotient_exact_rank": 3,
+      "quotient_exact_rank_dense": 3,
+      "rank_algorithm": "exact dense Gauss-Jordan over F_ell; arithmetic smoke only, not a randomized sparse rank certificate",
+      "recovered_target_log": 24,
       "relation_set_sha256": "bcb79dfed2e91bbf88ed717291798b6164d0ef3e55d67637ce79b5b50e151492",
-      "status": "COMPLETE",
-      "target_verified_in_source_group": true,
+      "scalar_action": "exponent multiplication by lambda inside the order-73 cyclic subgroup; not a geometric G2/G4/G6 automorphism",
+      "status": "ARITHMETIC-SMOKE",
+      "target_index": 0,
+      "target_verified": true,
+      "tautological_width_ratio": {
+        "denominator": 2,
+        "numerator": 1
+      },
       "unquotiented_cost": {
         "buckets": {
           "descent": {
             "add": 1,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 82,
-            "gop": 6,
+            "cost_scaled_10": 22,
+            "gop": 0,
             "inv": 0,
             "lmul": 2,
-            "mul": 2,
-            "mul_equivalents": 6,
-            "sqr": 4,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 1
           },
           "la": {
             "add": 185,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 2647,
-            "gop": 33,
+            "cost_scaled_10": 2317,
+            "gop": 0,
             "inv": 0,
             "lmul": 212,
-            "mul": 13,
-            "mul_equivalents": 33,
-            "sqr": 20,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 12
           },
           "match": {
@@ -1006,13 +1069,13 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 0,
-            "gop": 0,
+            "cost_scaled_10": 390,
+            "gop": 39,
             "inv": 0,
             "lmul": 0,
-            "mul": 0,
-            "mul_equivalents": 0,
-            "sqr": 0,
+            "mul": 15,
+            "mul_equivalents": 39,
+            "sqr": 24,
             "wop": 0
           }
         },
@@ -1030,21 +1093,34 @@
           "wop": 6241
         }
       },
-      "unquotiented_exact_rank": 6,
-      "width_ratio": {
-        "denominator": 2,
-        "numerator": 1
-      }
+      "unquotiented_exact_rank_dense": 6
     },
     {
       "arm": "A5",
-      "certified_full_base_rank": 8,
+      "full_base": [
+        12700,
+        135609,
+        142460,
+        143583,
+        78764,
+        84438,
+        110750,
+        94984
+      ],
+      "full_base_logs_exact_match": true,
       "full_base_width": 8,
+      "gate_outcome": "none",
+      "la_cost_ratio_quotient_over_unquotiented": {
+        "denominator": 6682,
+        "numerator": 4523
+      },
       "lambda": 27,
       "lambda_order_verified": true,
       "lifted_logs_match": true,
       "matrix_sha256": "9054d46a9cd5b1db9cc55b63e818360059d381e4dee581ad693ad33339b202b7",
-      "orbit": "G4",
+      "orbit": "scalar-orbit fixture m = 4 (L2 instance); not registered for F1T",
+      "predicted_constants_tested": false,
+      "prediction_scope": "Predicted constants are not tested: probe cost is identical by construction (same base in both arms), width reduction is tautological, and tiny dense LA ratios are dominated by lifting/verification.",
       "quotient_base_width": 2,
       "quotient_cost": {
         "buckets": {
@@ -1052,26 +1128,26 @@
             "add": 1,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 82,
-            "gop": 6,
+            "cost_scaled_10": 22,
+            "gop": 0,
             "inv": 0,
             "lmul": 2,
-            "mul": 2,
-            "mul_equivalents": 6,
-            "sqr": 4,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 1
           },
           "la": {
             "add": 239,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 5063,
-            "gop": 54,
+            "cost_scaled_10": 4523,
+            "gop": 0,
             "inv": 0,
             "lmul": 428,
-            "mul": 23,
-            "mul_equivalents": 54,
-            "sqr": 31,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 4
           },
           "match": {
@@ -1156,13 +1232,13 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 0,
-            "gop": 0,
+            "cost_scaled_10": 600,
+            "gop": 60,
             "inv": 0,
             "lmul": 0,
-            "mul": 0,
-            "mul_equivalents": 0,
-            "sqr": 0,
+            "mul": 25,
+            "mul_equivalents": 60,
+            "sqr": 35,
             "wop": 0
           }
         },
@@ -1180,36 +1256,44 @@
           "wop": 8450
         }
       },
-      "quotient_exact_rank": 2,
+      "quotient_exact_rank_dense": 2,
+      "rank_algorithm": "exact dense Gauss-Jordan over F_ell; arithmetic smoke only, not a randomized sparse rank certificate",
+      "recovered_target_log": 24,
       "relation_set_sha256": "1200e85569b06d38807fde9114b82e14a1384084ba1e14f31db78ce89c3ff4e7",
-      "status": "COMPLETE",
-      "target_verified_in_source_group": true,
+      "scalar_action": "exponent multiplication by lambda inside the order-73 cyclic subgroup; not a geometric G2/G4/G6 automorphism",
+      "status": "ARITHMETIC-SMOKE",
+      "target_index": 0,
+      "target_verified": true,
+      "tautological_width_ratio": {
+        "denominator": 4,
+        "numerator": 1
+      },
       "unquotiented_cost": {
         "buckets": {
           "descent": {
             "add": 1,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 82,
-            "gop": 6,
+            "cost_scaled_10": 22,
+            "gop": 0,
             "inv": 0,
             "lmul": 2,
-            "mul": 2,
-            "mul_equivalents": 6,
-            "sqr": 4,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 1
           },
           "la": {
             "add": 566,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 7222,
-            "gop": 54,
+            "cost_scaled_10": 6682,
+            "gop": 0,
             "inv": 0,
             "lmul": 610,
-            "mul": 23,
-            "mul_equivalents": 54,
-            "sqr": 31,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 16
           },
           "match": {
@@ -1294,13 +1378,13 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 0,
-            "gop": 0,
+            "cost_scaled_10": 600,
+            "gop": 60,
             "inv": 0,
             "lmul": 0,
-            "mul": 0,
-            "mul_equivalents": 0,
-            "sqr": 0,
+            "mul": 25,
+            "mul_equivalents": 60,
+            "sqr": 35,
             "wop": 0
           }
         },
@@ -1318,21 +1402,38 @@
           "wop": 8462
         }
       },
-      "unquotiented_exact_rank": 8,
-      "width_ratio": {
-        "denominator": 4,
-        "numerator": 1
-      }
+      "unquotiented_exact_rank_dense": 8
     },
     {
       "arm": "A5",
-      "certified_full_base_rank": 12,
+      "full_base": [
+        12700,
+        132174,
+        1949,
+        142460,
+        47314,
+        55547,
+        78764,
+        131938,
+        88719,
+        110750,
+        38071,
+        27802
+      ],
+      "full_base_logs_exact_match": true,
       "full_base_width": 12,
+      "gate_outcome": "none",
+      "la_cost_ratio_quotient_over_unquotiented": {
+        "denominator": 15136,
+        "numerator": 6850
+      },
       "lambda": 9,
       "lambda_order_verified": true,
       "lifted_logs_match": true,
       "matrix_sha256": "bf92f3d8d20996c16e63a4734fe99141ec03f6026cc3a115033505c493dc2393",
-      "orbit": "G6",
+      "orbit": "scalar-orbit fixture m = 6 (L2 instance); not registered for F1T",
+      "predicted_constants_tested": false,
+      "prediction_scope": "Predicted constants are not tested: probe cost is identical by construction (same base in both arms), width reduction is tautological, and tiny dense LA ratios are dominated by lifting/verification.",
       "quotient_base_width": 2,
       "quotient_cost": {
         "buckets": {
@@ -1340,26 +1441,26 @@
             "add": 1,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 82,
-            "gop": 6,
+            "cost_scaled_10": 22,
+            "gop": 0,
             "inv": 0,
             "lmul": 2,
-            "mul": 2,
-            "mul_equivalents": 6,
-            "sqr": 4,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 1
           },
           "la": {
             "add": 356,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 7600,
-            "gop": 75,
+            "cost_scaled_10": 6850,
+            "gop": 0,
             "inv": 0,
             "lmul": 649,
-            "mul": 26,
-            "mul_equivalents": 75,
-            "sqr": 49,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 4
           },
           "match": {
@@ -1444,13 +1545,13 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 0,
-            "gop": 0,
+            "cost_scaled_10": 810,
+            "gop": 81,
             "inv": 0,
             "lmul": 0,
-            "mul": 0,
-            "mul_equivalents": 0,
-            "sqr": 0,
+            "mul": 28,
+            "mul_equivalents": 81,
+            "sqr": 53,
             "wop": 0
           }
         },
@@ -1468,36 +1569,44 @@
           "wop": 14179
         }
       },
-      "quotient_exact_rank": 2,
+      "quotient_exact_rank_dense": 2,
+      "rank_algorithm": "exact dense Gauss-Jordan over F_ell; arithmetic smoke only, not a randomized sparse rank certificate",
+      "recovered_target_log": 24,
       "relation_set_sha256": "6cb19921ccd84f9dd2d203418164830c870b2160668badfeb24d1bab514e3261",
-      "status": "COMPLETE",
-      "target_verified_in_source_group": true,
+      "scalar_action": "exponent multiplication by lambda inside the order-73 cyclic subgroup; not a geometric G2/G4/G6 automorphism",
+      "status": "ARITHMETIC-SMOKE",
+      "target_index": 0,
+      "target_verified": true,
+      "tautological_width_ratio": {
+        "denominator": 6,
+        "numerator": 1
+      },
       "unquotiented_cost": {
         "buckets": {
           "descent": {
             "add": 2,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 93,
-            "gop": 6,
+            "cost_scaled_10": 33,
+            "gop": 0,
             "inv": 0,
             "lmul": 3,
-            "mul": 2,
-            "mul_equivalents": 6,
-            "sqr": 4,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 1
           },
           "la": {
             "add": 1292,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 15886,
-            "gop": 75,
+            "cost_scaled_10": 15136,
+            "gop": 0,
             "inv": 0,
             "lmul": 1382,
-            "mul": 26,
-            "mul_equivalents": 75,
-            "sqr": 49,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 24
           },
           "match": {
@@ -1582,13 +1691,13 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 0,
-            "gop": 0,
+            "cost_scaled_10": 810,
+            "gop": 81,
             "inv": 0,
             "lmul": 0,
-            "mul": 0,
-            "mul_equivalents": 0,
-            "sqr": 0,
+            "mul": 28,
+            "mul_equivalents": 81,
+            "sqr": 53,
             "wop": 0
           }
         },
@@ -1606,27 +1715,23 @@
           "wop": 14199
         }
       },
-      "unquotiented_exact_rank": 12,
-      "width_ratio": {
-        "denominator": 6,
-        "numerator": 1
-      }
+      "unquotiented_exact_rank_dense": 12
     },
     {
-      "arm": "A6(i) same-labelled transport",
+      "arm": "A6(i) scalar-homomorphism known-answer smoke",
       "cost": {
         "buckets": {
           "descent": {
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 120,
-            "gop": 12,
+            "cost_scaled_10": 0,
+            "gop": 0,
             "inv": 0,
             "lmul": 0,
-            "mul": 4,
-            "mul_equivalents": 12,
-            "sqr": 8,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 0
           },
           "la": {
@@ -1646,13 +1751,13 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 18280,
-            "gop": 1828,
+            "cost_scaled_10": 0,
+            "gop": 0,
             "inv": 0,
             "lmul": 0,
-            "mul": 892,
-            "mul_equivalents": 1828,
-            "sqr": 936,
+            "mul": 0,
+            "mul_equivalents": 0,
+            "sqr": 0,
             "wop": 0
           },
           "mem.peak": {
@@ -1711,26 +1816,26 @@
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 330,
-            "gop": 33,
+            "cost_scaled_10": 18610,
+            "gop": 1861,
             "inv": 0,
             "lmul": 0,
-            "mul": 15,
-            "mul_equivalents": 33,
-            "sqr": 18,
+            "mul": 907,
+            "mul_equivalents": 1861,
+            "sqr": 954,
             "wop": 0
           },
           "verify": {
             "add": 0,
             "bytes": 0,
             "core_seconds": 0,
-            "cost_scaled_10": 0,
-            "gop": 0,
+            "cost_scaled_10": 120,
+            "gop": 12,
             "inv": 0,
             "lmul": 0,
-            "mul": 0,
-            "mul_equivalents": 0,
-            "sqr": 0,
+            "mul": 4,
+            "mul_equivalents": 12,
+            "sqr": 8,
             "wop": 0
           }
         },
@@ -1750,15 +1855,19 @@
       },
       "degree": 5,
       "destination_base_width": 4,
+      "gate_outcome": "none",
       "generator_order_verified": true,
       "homomorphism_pairs_verified": 64,
       "known_answer_fixture": true,
-      "model": "cyclic-group homomorphism known-answer fixture; not a native isogeny",
+      "model": "scalar homomorphism [5], Phi_hat = id",
       "native_isogeny": false,
-      "pairing_check": "SKIPPED: no rational ell-torsion pairing fixture",
+      "pairing_check": "SKIPPED: no rational ell-torsion pairing fixture; vacuous for this scalar fixture",
+      "public_planted_log": 24,
       "same_labels_preserved": true,
+      "scope": "no destination-side solve; L4 instance only; registered 2/3-isogeny certificate not exercised",
       "source_base_width": 4,
-      "status": "COMPLETE",
+      "status": "KNOWN-ANSWER FIXTURE",
+      "target_index": 0,
       "target_verified_in_source_group": true,
       "transported_target_verified": true
     }
@@ -1767,6 +1876,11 @@
     {
       "reason": "outside this deterministic small-diagnostic implementation",
       "scope": "full F1-F5 ladders",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "C0",
       "status": "BLOCKED"
     },
     {
@@ -1781,6 +1895,11 @@
     },
     {
       "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "A1 registered-family mechanism",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
       "scope": "A3",
       "status": "BLOCKED"
     },
@@ -1791,15 +1910,81 @@
     },
     {
       "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "A5 registered-family mechanism",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "A6(i) implementation-matrix row",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "all gated implementation-matrix rows",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "B1",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "B2",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "B3",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "kappa-hat",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "Stage-0 protocol replay round trip",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "L0-L10 as protocol gate certificates",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
       "scope": "full native isogeny walks",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "registered rational 2/3-isogeny certificates",
       "status": "BLOCKED"
     },
     {
       "reason": "outside this deterministic small-diagnostic implementation",
       "scope": "rho",
       "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "G0/G1-G5 exponent claims",
+      "status": "BLOCKED"
+    },
+    {
+      "reason": "outside this deterministic small-diagnostic implementation",
+      "scope": "G0/G1-G5 constant claims",
+      "status": "BLOCKED"
     }
   ],
+  "evidence_scope": "Stage-0 arithmetic/bookkeeping smoke tests only; no arm, gate, exponent, slope, constant, or speed evidence",
+  "gate_outcomes": "none; exponent/constant claims: none",
+  "implementation_matrix": {
+    "A6(i)": "NOT IMPLEMENTED; scalar known-answer smoke is not an isogeny implementation",
+    "all_gated_rows": "NOT IMPLEMENTED"
+  },
   "protocol": "research/membership_transport_20261218/PROTOCOL_V2.md",
   "registry": {
     "base": [
@@ -1808,26 +1993,33 @@
       152339,
       58822
     ],
-    "cofactor": 2310,
-    "config_freeze_hash": "6f513374d89a90b75253915a985ac3bc3e1a3b854159b870c7764fcafa48c759",
-    "custody": "public synthetic streams only; not panel holdout evidence",
-    "ell": 73,
-    "family": "F1T toy fixture; arithmetic diagnostics only",
-    "g": 12700,
-    "holdout_seeds": [
-      {
-        "label": "holdout/F1T/small/0",
-        "seed": "d028a4c14f4258c09b73e52dcd9c35d5de43690e79d033048b7552cc877e670f"
-      },
-      {
-        "label": "holdout/F1T/small/1",
-        "seed": "44490f51613ccefd8ca743ed66c6dc8de8fc6417a3342a5bbe058449c96f8a6a"
-      },
-      {
-        "label": "holdout/F1T/small/2",
-        "seed": "174ca40b96246fd7273b7fc936cd0bc10a6af3426fd695f6ee166752b6b1386e"
-      }
+    "base_exponents": [
+      1,
+      2,
+      3,
+      5
     ],
+    "base_law": "B = {g, g^2, g^3, g^5}",
+    "cofactor": 2310,
+    "config_freeze_status": "not frozen; diagnostic_config_hash is not protocol H_cfg",
+    "custody": "public synthetic streams only; not panel holdout evidence",
+    "diagnostic_config_hash": "4a7226025b5c7814fa59a83b729c2f0c964a31425daa4cb80f83246e53ba3b83",
+    "ell": 73,
+    "family": "F1T toy fixture; Stage-0 arithmetic/bookkeeping smoke only",
+    "g": 12700,
+    "g_order_check": "g^73 = 1",
+    "g_order_exact": true,
+    "large_prime_exponents": [
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31
+    ],
+    "large_prime_law": "L = {g^q : q prime, 7 <= q <= 31}; fixed synthetic labels, L != U\\B",
     "large_primes": [
       87914,
       118151,
@@ -1840,26 +2032,99 @@
     ],
     "master_seed": "9a4950ee8802582fc308f56080a8db846e283c927f8ad96b18412c24709b1685",
     "p": 168631,
+    "pocklington_p": {
+      "factored_part": 168630,
+      "factored_part_exceeds_sqrt_p": true,
+      "gate_certificate": false,
+      "method": "Pocklington; complete factorization of p - 1",
+      "note": "arithmetic fixture certificate only; protocol L0 remains blocked",
+      "p_minus_1_factorization": "2 * 3 * 5 * 7 * 11 * 73",
+      "witnesses": [
+        {
+          "base": 3,
+          "base_pow_p_minus_1_mod_p": 1,
+          "gcd_base_pow_p_minus_1_over_q_minus_1_p": 1,
+          "prime_factor": 2
+        },
+        {
+          "base": 3,
+          "base_pow_p_minus_1_mod_p": 1,
+          "gcd_base_pow_p_minus_1_over_q_minus_1_p": 1,
+          "prime_factor": 3
+        },
+        {
+          "base": 2,
+          "base_pow_p_minus_1_mod_p": 1,
+          "gcd_base_pow_p_minus_1_over_q_minus_1_p": 1,
+          "prime_factor": 5
+        },
+        {
+          "base": 2,
+          "base_pow_p_minus_1_mod_p": 1,
+          "gcd_base_pow_p_minus_1_over_q_minus_1_p": 1,
+          "prime_factor": 7
+        },
+        {
+          "base": 2,
+          "base_pow_p_minus_1_mod_p": 1,
+          "gcd_base_pow_p_minus_1_over_q_minus_1_p": 1,
+          "prime_factor": 11
+        },
+        {
+          "base": 2,
+          "base_pow_p_minus_1_mod_p": 1,
+          "gcd_base_pow_p_minus_1_over_q_minus_1_p": 1,
+          "prime_factor": 73
+        }
+      ]
+    },
     "prng": "rand_chacha::ChaCha20Rng (ChaCha20)",
-    "schema": "membership-transport-small-registry/v2",
-    "seed_derivation": "SHA256('mt-panel-v2|public|' || domain || '|' || label)",
-    "targets": [
+    "public_synthetic_seeds": [
       {
-        "commitment_sha256": "57c313945c389fb6bc306212b6ab0ed8ae7546aea3ba61a0ad55a30617269e0e",
-        "h": 66556,
-        "law": "T1 sealed in this local fixture; planted log is evaluator-only"
+        "label": "public-synthetic/F1T/small/0",
+        "seed": "eda995835f73a7623426f7a3cfdcd07551b9c323ff35089bcf0c976cc04fcd6d"
       },
       {
-        "commitment_sha256": "bab69507c4a2b4c0068b3a00ac76d4fd816af0fbe885d17818745382f69c473b",
-        "h": 118151,
-        "law": "T1 sealed in this local fixture; planted log is evaluator-only"
+        "label": "public-synthetic/F1T/small/1",
+        "seed": "af30d371197030546f4ab45c9a2664d8091598a4a622690ca2ce92344a24a22a"
       },
       {
-        "commitment_sha256": "2604275dbf24888ed9318d56ac6d9b289c6ca3428372bb204a10206d21c15393",
-        "h": 79257,
-        "law": "T1 sealed in this local fixture; planted log is evaluator-only"
+        "label": "public-synthetic/F1T/small/2",
+        "seed": "337998f5e04843a508387c79fc8f98f01114a992da53737e426f46556b19f4a8"
       }
     ],
+    "registered_panel_size": false,
+    "schema": "membership-transport-stage0-arithmetic-smoke-registry/v3",
+    "seed_derivation": "SHA256('mt-panel-v2|public|' || domain || '|' || label)",
+    "size_note": "7-bit toy group; registered F1T k in {40,...,64} is not exercised",
+    "target_commitment_salt": "a9670672869b76ca2ca31338d0ba335fd015819b01f7ddae10f8adab05a7ba1d",
+    "targets": [
+      {
+        "commitment_law": "SHA256(x_le_u64 || target_commitment_salt)",
+        "commitment_sha256": "57c313945c389fb6bc306212b6ab0ed8ae7546aea3ba61a0ad55a30617269e0e",
+        "h": 66556,
+        "law": "public-stream fixture; x trivially recoverable",
+        "public_planted_log": 24,
+        "target_index": 0
+      },
+      {
+        "commitment_law": "SHA256(x_le_u64 || target_commitment_salt)",
+        "commitment_sha256": "bab69507c4a2b4c0068b3a00ac76d4fd816af0fbe885d17818745382f69c473b",
+        "h": 118151,
+        "law": "public-stream fixture; x trivially recoverable",
+        "public_planted_log": 11,
+        "target_index": 1
+      },
+      {
+        "commitment_law": "SHA256(x_le_u64 || target_commitment_salt)",
+        "commitment_sha256": "2604275dbf24888ed9318d56ac6d9b289c6ca3428372bb204a10206d21c15393",
+        "h": 79257,
+        "law": "public-stream fixture; x trivially recoverable",
+        "public_planted_log": 20,
+        "target_index": 2
+      }
+    ],
+    "title": "Stage-0 arithmetic smoke test, F1T toy fixture ell = 73; no gate evidence",
     "tune_seeds": [
       {
         "label": "tune/F1T/small/0",
@@ -1875,5 +2140,8 @@
       }
     ]
   },
-  "schema": "membership-transport-small-diagnostics/v2"
+  "replay_command": "cargo run --example membership_transport_experiment -- replay",
+  "schema": "membership-transport-stage0-arithmetic-smoke/v3",
+  "timing": "not instrumented",
+  "title": "Stage-0 arithmetic smoke test, F1T toy fixture ell = 73; no gate evidence"
 }
