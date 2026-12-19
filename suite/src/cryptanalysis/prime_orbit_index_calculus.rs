@@ -1082,48 +1082,6 @@ fn sqrt_mont(f: &FastField, v: u64) -> Option<u64> {
 
 // ── Factor base of automorphism orbits ─────────────────────────────────
 
-/// Word-blocked negative filter: each key selects one 64-bit word and five bits in it.
-/// Exact hash lookup remains mandatory after a pass.
-#[derive(Clone, Debug)]
-struct WordBloom {
-    words: Vec<u64>,
-    mask: usize,
-}
-
-impl WordBloom {
-    fn new(keys: usize) -> Self {
-        let words = (keys / 4).next_power_of_two().max(64);
-        Self {
-            words: vec![0; words],
-            mask: words - 1,
-        }
-    }
-
-    #[inline(always)]
-    fn slot(&self, key: u64) -> (usize, u64) {
-        let h = key.wrapping_mul(0x9E37_79B9_7F4A_7C15);
-        let h2 = (h ^ (h >> 29)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
-        let mut bits = 0u64;
-        let mut g = h2;
-        for _ in 0..5 {
-            bits |= 1u64 << (g & 63);
-            g >>= 6;
-        }
-        ((h >> 34) as usize & self.mask, bits)
-    }
-
-    fn insert(&mut self, key: u64) {
-        let (w, bits) = self.slot(key);
-        self.words[w] |= bits;
-    }
-
-    #[inline(always)]
-    fn maybe(&self, key: u64) -> bool {
-        let (w, bits) = self.slot(key);
-        self.words[w] & bits == bits
-    }
-}
-
 /// A factor base that is a union of full `Aut`-orbits of points in `⟨G⟩`,
 /// one representative per orbit.  Its `w·m` points carry `m` unknowns.
 #[derive(Clone, Debug)]
@@ -1131,35 +1089,12 @@ pub struct OrbitFactorBase {
     pub reps: Vec<FastPoint>,
     /// Every abscissa of every orbit → the orbit's index.
     index: FxMap<u64, u32>,
-    /// Negative filter over `index`, checked before the exact map.
-    x_filter: WordBloom,
     /// Abscissae drawn to fill the base (each costs a lift and a cofactor
     /// multiplication).
     pub draws: u64,
 }
 
 impl OrbitFactorBase {
-    fn from_parts(reps: Vec<FastPoint>, index: FxMap<u64, u32>, draws: u64) -> Self {
-        let mut x_filter = WordBloom::new(index.len().max(1));
-        for &x in index.keys() {
-            x_filter.insert(x);
-        }
-        Self {
-            reps,
-            index,
-            x_filter,
-            draws,
-        }
-    }
-
-    #[inline(always)]
-    fn orbit_of(&self, x: u64) -> Option<u32> {
-        if !self.x_filter.maybe(x) {
-            return None;
-        }
-        self.index.get(&x).copied()
-    }
-
     /// Draw `orbits` orbits: a pseudo-random abscissa is lifted to a point,
     /// multiplied by the cofactor into `⟨G⟩`, and its orbit is kept unless
     /// it is already present.  Points with `x = 0` are skipped (on a
@@ -1204,7 +1139,7 @@ impl OrbitFactorBase {
             }
             reps.push(rep);
         }
-        Self::from_parts(reps, index, draws)
+        Self { reps, index, draws }
     }
 
     /// Orbits (unknowns).
@@ -1226,7 +1161,11 @@ impl OrbitFactorBase {
                 index.insert(f.mul(cx, rep.x), o as u32);
             }
         }
-        Self::from_parts(reps, index, self.draws)
+        Self {
+            reps,
+            index,
+            draws: self.draws,
+        }
     }
 }
 
@@ -1240,6 +1179,12 @@ pub type Terms = Vec<(u32, u64)>;
 struct Sweep {
     den: Vec<u64>,
     scratch: Vec<u64>,
+}
+
+#[inline(always)]
+fn cyclic_index(j: usize, m: usize) -> usize {
+    debug_assert!(m > 0 && j < 2 * m);
+    if j >= m { j - m } else { j }
 }
 
 /// Decompose `target` as `α(P_o)` or `α(P_o) + β(P_o')` over the orbit
@@ -1282,14 +1227,14 @@ fn decompose(
         let al = &c.aut[ai];
         let ra = c.apply(&c.aut[c.aut_inv[ai]], target);
         // One summand: α⁻¹(R) is itself a representative.
-        if let Some(o) = fb.orbit_of(ra.x) {
+        if let Some(&o) = fb.index.get(&ra.x) {
             if fb.reps[o as usize] == ra {
                 return Some(vec![(o, al.eig)]);
             }
         }
         for start in (0..m).step_by(SWEEP_BLOCK) {
             let len = SWEEP_BLOCK.min(m - start);
-            let rep_at = |i: usize| (rep_off + start + i) % m;
+            let rep_at = |i: usize| cyclic_index(rep_off + start + i, m);
             sweep.den.clear();
             sweep.den.extend((0..len).map(|i| {
                 let d = f.sub(ra.x, fb.reps[rep_at(i)].x);
@@ -1312,7 +1257,7 @@ fn decompose(
                 // D = R_α − P_o = R_α + (−P_o): λ = (y_R + y_o)/(x_R − x_o).
                 let lam = f.mul(f.add(ra.y, q.y), sweep.den[i]);
                 let xd = f.sub(f.sub(f.sqr(lam), ra.x), q.x);
-                let Some(o2) = fb.orbit_of(xd) else {
+                let Some(&o2) = fb.index.get(&xd) else {
                     continue;
                 };
                 let yd = f.sub(f.mul(lam, f.sub(ra.x, xd)), ra.y);
@@ -1989,7 +1934,7 @@ fn collect_large_prime_probe(
                 y: f.sub(f.mul(lam, f.sub(pt.x, xd)), pt.y),
                 infinity: false,
             };
-            if let Some(o2) = fb.orbit_of(xd) {
+            if let Some(&o2) = fb.index.get(&xd) {
                 // D = β(P_o2) is a base point: a ≡ x_o + e(β)·x_o2.
                 if let Some(e) = c.image_eig(fb.reps[o2 as usize], d) {
                     rows.push(Relation {
@@ -2938,7 +2883,7 @@ impl LogDatabase {
     /// `(log d, whether d is a large prime)` when `d` lies on a certified
     /// base orbit or a known large-prime orbit.
     fn log_of(&self, c: &OrbitCurve, d: FastPoint) -> Option<(u64, bool)> {
-        if let Some(o) = self.base.orbit_of(d.x) {
+        if let Some(&o) = self.base.index.get(&d.x) {
             let o = o as usize;
             return c
                 .image_eig(self.base.reps[o], d)
@@ -4012,31 +3957,17 @@ mod tests {
     }
 
     #[test]
-    fn factor_base_filter_matches_exact_lookup() {
-        for kind in [CurveKind::Generic, CurveKind::J0, CurveKind::J1728] {
-            let inst = instance(kind, 18, 12);
-            let c = &inst.curve;
-            let fb = OrbitFactorBase::select(c, 96, 13);
-            for (&x, &o) in &fb.index {
-                assert!(fb.x_filter.maybe(x), "{kind:?}: rejected stored key");
-                assert_eq!(fb.orbit_of(x), Some(o), "{kind:?}: wrong stored key");
-            }
-            let mut x = 0xD1B5_4A32_D192_ED03u64;
-            for _ in 0..10_000 {
-                x = x
-                    .wrapping_mul(0x9E37_79B9_7F4A_7C15)
-                    .wrapping_add(0xA24B_AED4_963E_E407);
-                assert_eq!(
-                    fb.orbit_of(x),
-                    fb.index.get(&x).copied(),
-                    "{kind:?}: filtered lookup mismatch at {x}"
-                );
-            }
-            let keep: Vec<usize> = (0..fb.len()).step_by(3).collect();
-            let restricted = fb.restrict(c, &keep);
-            for (&x, &o) in &restricted.index {
-                assert!(restricted.x_filter.maybe(x));
-                assert_eq!(restricted.orbit_of(x), Some(o));
+    fn cyclic_index_matches_modulo_at_block_boundaries() {
+        for m in 1..=300usize {
+            for rep_off in [0, 1, m / 2, m - 1] {
+                for start in [0, 1, m / 2, m - 1] {
+                    let len = 256.min(m - start);
+                    for i in [0, 1, len / 2, len - 1].into_iter().filter(|&i| i < len) {
+                        let j = rep_off + start + i;
+                        assert!(j < 2 * m);
+                        assert_eq!(cyclic_index(j, m), j % m, "m={m} j={j}");
+                    }
+                }
             }
         }
     }

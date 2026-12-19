@@ -46,11 +46,14 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--cpu", required=True)
     p.add_argument("--aa", action="store_true")
+    p.add_argument("--seeds", default=str(ROOT / "SEEDS.json"))
+    p.add_argument("--amendment")
     p.add_argument("--cycles", type=int, default=3)
     args = p.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    seeds = json.loads((ROOT / "SEEDS.json").read_text())["experiment-seeds/v1"]
+    seed_path = Path(args.seeds)
+    seeds = json.loads(seed_path.read_text())["experiment-seeds/v1"]
     binaries = {"A": Path(args.baseline), "B": Path(args.candidate)}
     revisions = {"A": args.baseline_rev, "B": args.candidate_rev}
     manifest = {
@@ -63,7 +66,8 @@ def main():
         "timeout_s": 120,
         "address_space_gib": 4,
         "protocol_sha256": sha256(ROOT / "PROTOCOL.md"),
-        "seeds_sha256": sha256(ROOT / "SEEDS.json"),
+        "seeds_path": str(seed_path),
+        "seeds_sha256": sha256(seed_path),
         "runner_sha256": sha256(Path(__file__)),
         "analyzer_sha256": sha256(ROOT / "analyze.py"),
         "arms": {
@@ -82,6 +86,10 @@ def main():
         },
         "cells": cells(seeds, args.aa),
     }
+    if args.amendment:
+        amendment = Path(args.amendment)
+        manifest["amendment_path"] = str(amendment)
+        manifest["amendment_sha256"] = sha256(amendment)
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     failed = 0
     with open(out / "rows.jsonl", "w") as rows:
