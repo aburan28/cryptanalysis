@@ -112,17 +112,21 @@ __device__ __forceinline__ uint64_t gf_mul(uint64_t a, uint64_t b, int n, uint64
              * (the n < 32 guard also keeps the second shift r1 >> n legal).
              * On sm_120 the 64-bit datapath (reported by ncu as the FP64
              * pipe) is the saturated pipe while the 32-bit ALU has headroom,
-             * so narrow the fold shifts and the XOR/AND to 32-bit and keep
-             * only the product CLMAD and the single x >> n extraction at
-             * 64-bit. That roughly halves the 64-bit-pipe work per gf_mul.
-             * n, k and mask are warp-uniform, so the gate adds no
-             * divergence. Binomials outside this gate (n = 32, or n + k > 33)
-             * fall through to the sparse path below, which is exact for them
-             * because 2*deg(mod) <= n implies deg(mod) <= n/2. */
+             * so everything except the product CLMAD runs at 32-bit: the
+             * x >> n extraction is split into two 32-bit half-shifts
+             * ((xl >> n) | (xh << (32-n)), exact because xl >> n <
+             * 2^(32-n) leaves no overlap), and the fold shifts and XOR/AND
+             * are uint32. That leaves one CLMAD per gf_mul on the 64-bit
+             * pipe instead of CLMAD + a 64-bit shift. n, k and mask are
+             * warp-uniform, so the gate adds no divergence. Binomials
+             * outside this gate (n = 32, or n + k > 33) fall through to the
+             * sparse path below, which is exact for them because
+             * 2*deg(mod) <= n implies deg(mod) <= n/2. */
             if (n < 32 && n + k <= 33) {
                 uint32_t xl = (uint32_t)x;
+                uint32_t xh = (uint32_t)(x >> 32);
                 uint32_t m32 = (uint32_t)mask;
-                uint32_t t1 = (uint32_t)(x >> n);
+                uint32_t t1 = (xl >> n) | (xh << (32 - n));
                 uint32_t r1 = (xl & m32) ^ (t1 << k) ^ t1;
                 uint32_t t2 = r1 >> n;
                 return (uint64_t)((r1 & m32) ^ (t2 << k) ^ t2);
