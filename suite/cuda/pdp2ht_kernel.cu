@@ -616,125 +616,138 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
         uint32_t target_hits = 0u;
         uint64_t target_cands = 0ULL;
 
-        /* Step 4: for eps in {0, 1}, solve RREF and sweep residual space */
+        /* Step 4: one reduced echelon form serves both eps values. The pivot
+         * structure (m, cols, has_mask) is eps-independent -- rowm[], trrow and
+         * the pivot choices never see eps -- so a single lane-0 pass carries
+         * both RHS reductions r0/r1 in lockstep and yields pr_mask0/pr_mask1
+         * and the inconsistency flags bad0/bad1. This halves the serial
+         * setup work; the two residual spaces are then solved and swept
+         * separately below. */
+        int bad0 = 0, bad1 = 0;
+        int d = 0;
+        uint64_t has_mask = 0ULL;
+        uint64_t pr_mask0 = 0ULL, pr_mask1 = 0ULL;
+        if (lane == 0) {
+            for (int c = 0; c <= nchk; c++) {
+                uint64_t m = (c < nchk) ? rowm[c] : trrow;
+                int r0 = (c < nchk) ? (int)((my_rhs0 >> c) & 1ULL) : tr_rhs;
+                int r1 =
+                    (c < nchk) ? (int)(((my_rhs0 >> c) & 1ULL) ^ ((my_rhsS >> c) & 1ULL)) : tr_rhs;
+                uint64_t ov = m & has_mask;
+                while (ov) {
+                    int col = __ffsll((long long)ov) - 1;
+                    ov &= ov - 1ULL;
+                    m ^= cols[col];
+                    r0 ^= (int)((pr_mask0 >> col) & 1ULL);
+                    r1 ^= (int)((pr_mask1 >> col) & 1ULL);
+                }
+                if (!m) {
+                    if (r0) bad0 = 1;
+                    if (r1) bad1 = 1;
+                    if (bad0 && bad1) break;
+                    continue;
+                }
+                int h = 63 - __clzll((long long)m);
+                uint64_t act = has_mask;
+                while (act) {
+                    int col = __ffsll((long long)act) - 1;
+                    act &= act - 1ULL;
+                    uint64_t pmc = cols[col];
+                    if ((pmc >> h) & 1ULL) {
+                        cols[col] = pmc ^ m;
+                        if (r0) pr_mask0 ^= (1ULL << col);
+                        if (r1) pr_mask1 ^= (1ULL << col);
+                    }
+                }
+                cols[h] = m;
+                if (r0)
+                    pr_mask0 |= (1ULL << h);
+                else
+                    pr_mask0 &= ~(1ULL << h);
+                if (r1)
+                    pr_mask1 |= (1ULL << h);
+                else
+                    pr_mask1 &= ~(1ULL << h);
+                has_mask |= (1ULL << h);
+            }
+        }
+        bad0 = __shfl_sync(0xffffffffu, bad0, 0);
+        bad1 = __shfl_sync(0xffffffffu, bad1, 0);
+        if (bad0 && bad1) continue;
+
+        has_mask = __shfl_sync(0xffffffffu, has_mask, 0);
+        pr_mask0 = __shfl_sync(0xffffffffu, pr_mask0, 0);
+        pr_mask1 = __shfl_sync(0xffffffffu, pr_mask1, 0);
+
+        /* Extract u0 and free-variable basis vectors fe[0..d-1] */
+        uint64_t l_mask = (l == 64) ? ~0ULL : ((1ULL << l) - 1ULL);
+        uint64_t free_mask = l_mask & ~has_mask;
+        d = __popcll(free_mask);
+
+        /* Lane 0 computes u0, p0, s0; wait: compute f[k] before overwriting cols! */
+        /* Each lane k < d extracts its free variable vector while cols is still intact */
+        uint64_t my_fe0 = 0ULL, my_fe1 = 0ULL;
+        if (lane < d) {
+            /* Find lane-th set bit of free_mask */
+            uint64_t fm = free_mask;
+            for (int skip = 0; skip < lane; skip++) fm &= fm - 1ULL;
+            int fv = __ffsll((long long)fm) - 1;
+            uint64_t vec = 1ULL << fv;
+            uint64_t act = has_mask;
+            while (act) {
+                int col = __ffsll((long long)act) - 1;
+                act &= act - 1ULL;
+                if ((cols[col] >> fv) & 1ULL) vec |= (1ULL << col);
+            }
+            while (vec) {
+                int j = __ffsll((long long)vec) - 1;
+                vec &= vec - 1ULL;
+                my_fe0 ^= s_basis[j];
+            }
+        }
+        if (lane + 32 < d) {
+            uint64_t fm = free_mask;
+            for (int skip = 0; skip < lane + 32; skip++) fm &= fm - 1ULL;
+            int fv = __ffsll((long long)fm) - 1;
+            uint64_t vec = 1ULL << fv;
+            uint64_t act = has_mask;
+            while (act) {
+                int col = __ffsll((long long)act) - 1;
+                act &= act - 1ULL;
+                if ((cols[col] >> fv) & 1ULL) vec |= (1ULL << col);
+            }
+            while (vec) {
+                int j = __ffsll((long long)vec) - 1;
+                vec &= vec - 1ULL;
+                my_fe1 ^= s_basis[j];
+            }
+        }
+        __syncwarp();
+
+        /* Now cols is dead; populate sub.{f, sk, pk} in parallel. The
+         * per-warp sub arrays are l entries wide and d <= l, so no
+         * PDP2HT_MAX_D cap is needed (the cap was an artifact of the
+         * old static 40-entry arrays). */
+        if (lane < d) {
+            uint64_t skv = gf_sqr<SMALL_N>(my_fe0, n, mod, mask);
+            uint64_t pkv = gf_mul<SMALL_N>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
+            sub_f[lane] = my_fe0;
+            sub_sk[lane] = skv;
+            sub_pk[lane] = pkv;
+        }
+        if (lane + 32 < d) {
+            uint64_t skv = gf_sqr<SMALL_N>(my_fe1, n, mod, mask);
+            uint64_t pkv = gf_mul<SMALL_N>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
+            sub_f[lane + 32] = my_fe1;
+            sub_sk[lane + 32] = skv;
+            sub_pk[lane + 32] = pkv;
+        }
+        /* Solve each residual space (RREF and extraction already done) */
         for (int eps = 0; eps < 2; eps++) {
-            int bad = 0;
-            int d = 0;
+            if (eps ? bad1 : bad0) continue;
             uint64_t u0 = 0ULL, p0 = 0ULL, s0 = 0ULL;
-
-            /* Reduced echelon form on lane 0 (nchk <= 63, l <= 63, bitmask ops) */
-            uint64_t has_mask = 0ULL;
-            uint64_t pr_mask = 0ULL;
             if (lane == 0) {
-                for (int c = 0; c <= nchk; c++) {
-                    uint64_t m = (c < nchk) ? rowm[c] : trrow;
-                    int r = (c < nchk) ? (int)(((my_rhs0 >> c) & 1ULL) ^
-                                               (eps ? ((my_rhsS >> c) & 1ULL) : 0ULL))
-                                       : tr_rhs;
-                    uint64_t ov = m & has_mask;
-                    while (ov) {
-                        int col = __ffsll((long long)ov) - 1;
-                        ov &= ov - 1ULL;
-                        m ^= cols[col];
-                        r ^= (int)((pr_mask >> col) & 1ULL);
-                    }
-                    if (!m) {
-                        if (r) {
-                            bad = 1;
-                            break;
-                        }
-                        continue;
-                    }
-                    int h = 63 - __clzll((long long)m);
-                    uint64_t act = has_mask;
-                    while (act) {
-                        int col = __ffsll((long long)act) - 1;
-                        act &= act - 1ULL;
-                        uint64_t pmc = cols[col];
-                        if ((pmc >> h) & 1ULL) {
-                            cols[col] = pmc ^ m;
-                            if (r) pr_mask ^= (1ULL << col);
-                        }
-                    }
-                    cols[h] = m;
-                    if (r)
-                        pr_mask |= (1ULL << h);
-                    else
-                        pr_mask &= ~(1ULL << h);
-                    has_mask |= (1ULL << h);
-                }
-            }
-            bad = __shfl_sync(0xffffffffu, bad, 0);
-            if (bad) continue;
-
-            has_mask = __shfl_sync(0xffffffffu, has_mask, 0);
-            pr_mask = __shfl_sync(0xffffffffu, pr_mask, 0);
-
-            /* Extract u0 and free-variable basis vectors fe[0..d-1] */
-            uint64_t l_mask = (l == 64) ? ~0ULL : ((1ULL << l) - 1ULL);
-            uint64_t free_mask = l_mask & ~has_mask;
-            d = __popcll(free_mask);
-
-            /* Lane 0 computes u0, p0, s0; wait: compute f[k] before overwriting cols! */
-            /* Each lane k < d extracts its free variable vector while cols is still intact */
-            uint64_t my_fe0 = 0ULL, my_fe1 = 0ULL;
-            if (lane < d) {
-                /* Find lane-th set bit of free_mask */
-                uint64_t fm = free_mask;
-                for (int skip = 0; skip < lane; skip++) fm &= fm - 1ULL;
-                int fv = __ffsll((long long)fm) - 1;
-                uint64_t vec = 1ULL << fv;
-                uint64_t act = has_mask;
-                while (act) {
-                    int col = __ffsll((long long)act) - 1;
-                    act &= act - 1ULL;
-                    if ((cols[col] >> fv) & 1ULL) vec |= (1ULL << col);
-                }
-                while (vec) {
-                    int j = __ffsll((long long)vec) - 1;
-                    vec &= vec - 1ULL;
-                    my_fe0 ^= s_basis[j];
-                }
-            }
-            if (lane + 32 < d) {
-                uint64_t fm = free_mask;
-                for (int skip = 0; skip < lane + 32; skip++) fm &= fm - 1ULL;
-                int fv = __ffsll((long long)fm) - 1;
-                uint64_t vec = 1ULL << fv;
-                uint64_t act = has_mask;
-                while (act) {
-                    int col = __ffsll((long long)act) - 1;
-                    act &= act - 1ULL;
-                    if ((cols[col] >> fv) & 1ULL) vec |= (1ULL << col);
-                }
-                while (vec) {
-                    int j = __ffsll((long long)vec) - 1;
-                    vec &= vec - 1ULL;
-                    my_fe1 ^= s_basis[j];
-                }
-            }
-            __syncwarp();
-
-            /* Now cols is dead; populate sub.{f, sk, pk} in parallel. The
-             * per-warp sub arrays are l entries wide and d <= l, so no
-             * PDP2HT_MAX_D cap is needed (the cap was an artifact of the
-             * old static 40-entry arrays). */
-            if (lane < d) {
-                uint64_t skv = gf_sqr<SMALL_N>(my_fe0, n, mod, mask);
-                uint64_t pkv = gf_mul<SMALL_N>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
-                sub_f[lane] = my_fe0;
-                sub_sk[lane] = skv;
-                sub_pk[lane] = pkv;
-            }
-            if (lane + 32 < d) {
-                uint64_t skv = gf_sqr<SMALL_N>(my_fe1, n, mod, mask);
-                uint64_t pkv = gf_mul<SMALL_N>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
-                sub_f[lane + 32] = my_fe1;
-                sub_sk[lane + 32] = skv;
-                sub_pk[lane + 32] = pkv;
-            }
-            if (lane == 0) {
-                uint64_t x = pr_mask & has_mask;
+                uint64_t x = (eps ? pr_mask1 : pr_mask0) & has_mask;
                 while (x) {
                     int j = __ffsll((long long)x) - 1;
                     x &= x - 1ULL;
