@@ -102,6 +102,39 @@ pub fn interpolate_at_zero(
     Ok(acc)
 }
 
+/// Interpolate the value at `x = 1`.  This is the destination
+/// reconstruction functional used by Lean `Expand` / `Project` after the
+/// finite-polynomial interpolation in the path parameter `T`.
+pub fn interpolate_at_one(
+    ctx: F2Ctx<'_>,
+    xs: &[F2mElement],
+    ys: &[F2mElement],
+) -> Result<F2mElement, String> {
+    if xs.len() != ys.len() || xs.is_empty() {
+        return Err("invalid node/value lists".into());
+    }
+    for i in 0..xs.len() {
+        for j in (i + 1)..xs.len() {
+            if xs[i] == xs[j] {
+                return Err("interpolation nodes are not distinct".into());
+            }
+        }
+    }
+    let mut acc = ctx.zero();
+    for i in 0..xs.len() {
+        let mut num = ctx.one();
+        let mut den = ctx.one();
+        for j in 0..xs.len() {
+            if i == j { continue; }
+            num = ctx.mul(&num, &ctx.add(&ctx.one(), &xs[j]));
+            den = ctx.mul(&den, &ctx.add(&xs[i], &xs[j]));
+        }
+        let weight = ctx.mul(&num, &ctx.inv(&den));
+        acc = ctx.add(&acc, &ctx.mul(&ys[i], &weight));
+    }
+    Ok(acc)
+}
+
 /// Evaluate an integer polynomial modulo an odd prime `ell` (ascending).
 pub fn eval_poly_mod(coeffs: &[i64], x: u64, ell: u64) -> u64 {
     let mut acc = 0i128;
@@ -293,6 +326,31 @@ mod tests {
         search_log_from_prefix_distinguished, search_order_from_prefix, LogPrefixOutcome,
     };
     use num_bigint::BigUint;
+
+    #[test]
+    fn interpolate_at_one_matches_lagrange_polynomial() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let xs = vec![
+            F2mElement::from_biguint(&num_bigint::BigUint::from(2u8), 8),
+            F2mElement::from_biguint(&num_bigint::BigUint::from(3u8), 8),
+            F2mElement::from_biguint(&num_bigint::BigUint::from(5u8), 8),
+            F2mElement::from_biguint(&num_bigint::BigUint::from(7u8), 8),
+        ];
+        let ys: Vec<F2mElement> = xs
+            .iter()
+            .map(|x| {
+                let x2 = ctx.square(x);
+                let x3 = ctx.mul(&x2, x);
+                ctx.add(&ctx.add(&ctx.mul(&x3, &x2), &x2), &ctx.one())
+            })
+            .collect();
+        let got = interpolate_at_one(ctx, &xs, &ys).unwrap();
+        let coeffs = lagrange_interpolate(ctx, &xs, &ys).unwrap();
+        let expected = eval_poly(ctx, &coeffs, &ctx.one());
+        assert_eq!(got, expected);
+    }
 
     #[test]
     fn lagrange_and_aux_prime_recovery() {
