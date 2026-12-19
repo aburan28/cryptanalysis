@@ -686,6 +686,24 @@ pub fn project_recover_series<'a>(
     Ok(acc)
 }
 
+/// Build a branch net from prepared family data and evaluate its complete
+/// guarded scalar unit bases (branch units plus constant external Pullback
+/// column units) at one interpolation node.
+pub fn family_profile_bases_at_node(
+    ctx: F2Ctx<'_>,
+    data: &FamilyChartData,
+    anchor: &AnchorSeries<'_>,
+    branch_bits: &[bool],
+    enet: &mut crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2<'_>,
+    columns: &ShiftedColumns,
+    node: &F2mElement,
+    precision_k: usize,
+    len: usize,
+) -> Result<Vec<F2mElement>, String> {
+    let net = build_family_branch_net_from_data(ctx, data, anchor, len, branch_bits)?;
+    profile_bases_at_node_guarded(ctx, &net, enet, columns, node, precision_k)
+}
+
 /// Assemble the complete scalar unit bases used by `packed_unit_forms`:
 /// branch theta/scale units at `node` first, then the constant external
 /// `Pullback.Bases.value` units for the shifted columns (singles followed by
@@ -945,7 +963,14 @@ mod tests {
         let ctx = F2Ctx { irr: &irr, m: 131 };
         let cols = build_ecc2k130_real_columns().unwrap();
         let bits = vec![false; cols.s0 - 1];
-        let net = build_family_branch_net(ctx, &curve, &p, &q, &cols, 2, &bits).unwrap();
+        let data = build_family_chart_data(ctx, &curve, &p, &q, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let net = build_family_branch_net_from_data(ctx, &data, &anchor, 2, &bits).unwrap();
         assert_eq!(net.dimension(), cols.s0);
         assert_eq!(net.series_length(), 2);
         assert_eq!(net.u.len(), cols.s0);
@@ -956,6 +981,11 @@ mod tests {
         constant_units.sort_by(|a, b| a.to_biguint().cmp(&b.to_biguint()));
         constant_units.dedup();
         assert_eq!(constant_units.len(), cols.s0);
+        let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, p.clone(), q.clone());
+        let bases = family_profile_bases_at_node(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &ctx.one(), 1, 2,
+        ).unwrap();
+        assert_eq!(bases.len(), 146);
         let _ = ctx;
     }
 
