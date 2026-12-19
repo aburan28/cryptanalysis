@@ -773,6 +773,26 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp_pair(
     return local_hits;
 }
 
+/* K32: parallel pre-pass for the batch kernel's step-1 inversion. The batch
+ * kernel inverts each target's S with Itoh-Tsujii on lane 0 only, leaving the
+ * other 31 lanes idle for the whole ~7k-cycle chain (19.9% of the n=29
+ * per-target budget, measured at K31 HEAD). This kernel spreads one inversion
+ * per thread across the whole machine, so the batch kernel just reads the
+ * result from d_inv_S. Same template dispatch (and therefore the same
+ * gf_inv) as the batch kernel, so inv_S - and every downstream value - is
+ * bit-identical to the in-kernel computation. */
+template <bool SMALL_N, bool SPARSE4 = false, bool K12 = false>
+__global__ void pdp2ht_inv_precompute_kernel(uint64_t *__restrict__ d_inv,
+                                             const uint64_t *__restrict__ d_S, int count, int n,
+                                             uint64_t mod, uint64_t mask)
+{
+    int it = blockIdx.x * blockDim.x + threadIdx.x;
+    const int stride = gridDim.x * blockDim.x;
+    for (; it < count; it += stride) {
+        d_inv[it] = gf_inv<SMALL_N, SPARSE4, K12>(d_S[it], n, mod, mask);
+    }
+}
+
 /* ==========================================================================
  * Mode A: Batch-of-targets kernel (1 warp per target S)
  * Dynamic shared memory: 2 * nb * 256 entries of the HT & syn LUTs — uint32
@@ -798,6 +818,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
                              uint64_t sqrt_b, const tab_t<SMALL_N> *__restrict__ d_ht_tab,
                              const tab_t<SMALL_N> *__restrict__ d_syn_tab, uint64_t trmask,
                              const uint64_t *__restrict__ d_Ss, int count,
+                             const uint64_t *__restrict__ d_inv_S,
                              uint32_t *__restrict__ d_hits_count,
                              uint64_t *__restrict__ d_cand_count, uint32_t *__restrict__ d_nhits,
                              Pdp2htHit *__restrict__ d_hits, uint32_t max_hits)
@@ -857,7 +878,11 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
         uint64_t c0 = 0ULL, cst = 0ULL;
         int tr_rhs = 0;
         if (lane == 0) {
-            uint64_t inv_S = gf_inv<SMALL_N, SPARSE4, K12>(S, n, mod, mask);
+            /* K32: inv_S comes from the parallel pre-pass (d_inv_S) when the
+             * launcher provided one; otherwise fall back to the in-kernel
+             * Itoh-Tsujii chain. Both paths are the same gf_inv, so the
+             * result is bit-identical. */
+            uint64_t inv_S = d_inv_S ? d_inv_S[it] : gf_inv<SMALL_N, SPARSE4, K12>(S, n, mod, mask);
             c0 = gf_mul<SMALL_N, SPARSE4, K12>(sqrt_b, inv_S, n, mod, mask);
             uint64_t c0_sq = gf_sqr<SMALL_N, SPARSE4, K12>(c0, n, mod, mask);
             cst = gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab(s_ht, c0_sq, nb), n, mod, mask);
@@ -1213,14 +1238,13 @@ __global__ void __launch_bounds__(256, 2) pdp2ht_single_enum_kernel_impl(
 /* --------------------------------------------------------------------------
  * C-linkage host launchers
  * -------------------------------------------------------------------------- */
-extern "C" cudaError_t pdp2ht_launch_batch(int n, uint64_t mod, int l, const uint64_t *d_basis,
-                                           const uint64_t *d_ht_sq, const uint64_t *d_checks,
-                                           int nchk, uint64_t trrow, uint64_t sqrt_b,
-                                           const void *d_ht_tab, const void *d_syn_tab,
-                                           uint64_t trmask, const uint64_t *d_Ss, int count,
-                                           uint32_t *d_hits_count, uint64_t *d_cand_count,
-                                           uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits,
-                                           int grid_blocks, cudaStream_t stream)
+extern "C" cudaError_t
+pdp2ht_launch_batch(int n, uint64_t mod, int l, const uint64_t *d_basis, const uint64_t *d_ht_sq,
+                    const uint64_t *d_checks, int nchk, uint64_t trrow, uint64_t sqrt_b,
+                    const void *d_ht_tab, const void *d_syn_tab, uint64_t trmask,
+                    const uint64_t *d_Ss, int count, uint64_t *d_inv_S, uint32_t *d_hits_count,
+                    uint64_t *d_cand_count, uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits,
+                    int grid_blocks, cudaStream_t stream)
 {
     int nb = (n + 7) >> 3;
     /* LUTs + per-warp workspace tail: 4 * nchk rowm + 4 * l cols/pm +
@@ -1289,25 +1313,62 @@ extern "C" cudaError_t pdp2ht_launch_batch(int n, uint64_t mod, int l, const uin
     int blocks = grid_blocks;
     if (blocks < 1) blocks = 1;
 
+    /* K32: parallel inv_S pre-pass. For large batches the step-1 Itoh-Tsujii
+     * inversion runs on lane 0 only (31/32 lanes idle for the ~7k-cycle
+     * chain, 19.9% of the n=29 per-target budget at K31 HEAD). Spread one
+     * inversion per thread over the machine instead and let the batch kernel
+     * read the result. Small batches (online descent) keep the in-kernel
+     * chain, where a second launch would cost more than it saves; the
+     * threshold sits below the cold batch sizes and above the online ones. */
+    const int k32_prepass_min = 1024;
+    uint64_t *inv_buf = NULL;
+    if (count >= k32_prepass_min && d_inv_S != NULL) {
+        int p_threads = 128;
+        int p_blocks = (count + p_threads - 1) / p_threads;
+        static int p_sm = 0;
+        if (p_sm == 0) {
+            cudaDeviceProp prop;
+            cudaGetDeviceProperties(&prop, 0);
+            p_sm = prop.multiProcessorCount;
+        }
+        int p_cap = p_sm * 24;
+        if (p_blocks > p_cap) p_blocks = p_cap;
+        if (p_blocks < 1) p_blocks = 1;
+        if (sparse4) {
+            pdp2ht::pdp2ht_inv_precompute_kernel<true, true>
+                <<<p_blocks, p_threads, 0, stream>>>(d_inv_S, d_Ss, count, n, mod_low, mask);
+        } else if (k12) {
+            pdp2ht::pdp2ht_inv_precompute_kernel<true, false, true>
+                <<<p_blocks, p_threads, 0, stream>>>(d_inv_S, d_Ss, count, n, mod_low, mask);
+        } else if (n <= 32) {
+            pdp2ht::pdp2ht_inv_precompute_kernel<true>
+                <<<p_blocks, p_threads, 0, stream>>>(d_inv_S, d_Ss, count, n, mod_low, mask);
+        } else {
+            pdp2ht::pdp2ht_inv_precompute_kernel<false>
+                <<<p_blocks, p_threads, 0, stream>>>(d_inv_S, d_Ss, count, n, mod_low, mask);
+        }
+        inv_buf = d_inv_S;
+    }
+
     if (sparse4) {
         pdp2ht::pdp2ht_batch_kernel_impl<true, true><<<blocks, threads, smem, stream>>>(
             n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b,
-            (const uint32_t *)d_ht_tab, (const uint32_t *)d_syn_tab, trmask, d_Ss, count,
+            (const uint32_t *)d_ht_tab, (const uint32_t *)d_syn_tab, trmask, d_Ss, count, inv_buf,
             d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
     } else if (k12) {
         pdp2ht::pdp2ht_batch_kernel_impl<true, false, true><<<blocks, threads, smem, stream>>>(
             n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b,
-            (const uint32_t *)d_ht_tab, (const uint32_t *)d_syn_tab, trmask, d_Ss, count,
+            (const uint32_t *)d_ht_tab, (const uint32_t *)d_syn_tab, trmask, d_Ss, count, inv_buf,
             d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
     } else if (n <= 32) {
         pdp2ht::pdp2ht_batch_kernel_impl<true><<<blocks, threads, smem, stream>>>(
             n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b,
-            (const uint32_t *)d_ht_tab, (const uint32_t *)d_syn_tab, trmask, d_Ss, count,
+            (const uint32_t *)d_ht_tab, (const uint32_t *)d_syn_tab, trmask, d_Ss, count, inv_buf,
             d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
     } else {
         pdp2ht::pdp2ht_batch_kernel_impl<false><<<blocks, threads, smem, stream>>>(
             n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b,
-            (const uint64_t *)d_ht_tab, (const uint64_t *)d_syn_tab, trmask, d_Ss, count,
+            (const uint64_t *)d_ht_tab, (const uint64_t *)d_syn_tab, trmask, d_Ss, count, inv_buf,
             d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
     }
     return cudaGetLastError();
