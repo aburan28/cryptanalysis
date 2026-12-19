@@ -18,6 +18,9 @@
 
 #![allow(unexpected_cfgs)]
 
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::mpsc;
 use std::time::Instant;
 
 // ============================================================================
@@ -1849,43 +1852,143 @@ where
     let mut target_gen_ms = 0.0f64;
     let mut pdp_ms = 0.0f64;
     let mut linalg_ms = 0.0f64;
-    let mut next_scalar = 1u64;
 
     let min_solved = (fb_size * min_solved_pct).div_ceil(100);
     let mut solution = vec![None; fb_size];
     let mut solved_vars = 0usize;
 
-    for _round in 0..64 {
-        let t_gen = Instant::now();
-        let (scalars, xs, ys) =
-            inst.curve
-                .generate_target_batch(Point::Inf, next_scalar, batch_size);
-        next_scalar = (next_scalar + (batch_size as u64) * 3 + 17) % odd_order;
-        if next_scalar == 0 {
-            next_scalar = 1;
-        }
-        target_gen_ms += t_gen.elapsed().as_secs_f64() * 1e3;
-        targets_tested += xs.len();
+    // K21: pipeline target generation ahead of the GPU and linear-algebra
+    // phases. Cold rounds are independent: `next_scalar` is a deterministic
+    // function of the round index and only the consumer touches the solver,
+    // so a producer thread can generate round r+1 while the consumer runs
+    // pdp(r) + la(r). Serial cold wall time becomes
+    // gen(0) + sum_r max(gen, pdp+la) instead of the serial sum; when the
+    // producer cannot keep up the consumer simply blocks on the channel, so
+    // the pipelined loop is never slower than the serial one (up to channel
+    // overhead). A batch generated after the break is discarded and its time
+    // is not counted.
+    //
+    // Pacing: the producer starts round r+1 only when the consumer is about
+    // to launch round r's GPU phase, so generation overlaps the GPU-bound
+    // pdp window and spills only briefly into the CPU-bound la phase. A
+    // continuously-running producer instead contends with la for cores and
+    // measured 0.88x net under co-tenant load (load ~90); a nice'd producer
+    // starved (gen 8ms -> 33ms/round) and was dropped. Round 0 is generated
+    // unconditionally before the consumer starts.
+    //
+    // The pipeline only pays where cold runs multiple rounds of the
+    // lane-parallel walk (`batch_size >= 131_072` = 256 full walker rounds):
+    // smaller batches take the serial walk path (~1-5ms gen), their cold
+    // phase is a single round with nothing to overlap, and the producer's
+    // in-flight round at the break would add tail latency the serial loop
+    // does not pay (measured: n23-cold 0.85x with the pipeline vs 1.0x
+    // serial). Those sizes keep the original serial loop.
+    if batch_size >= 131_072 {
+        let stop = Arc::new(AtomicBool::new(false));
+        let (tx, rx) = mpsc::channel::<(Vec<u64>, Vec<u64>, Vec<u64>, f64)>();
+        let (tx_start, rx_start) = mpsc::channel::<()>();
+        std::thread::scope(|s| {
+            let stop_p = stop.clone();
+            let tx_p = tx.clone();
+            s.spawn(move || {
+                let mut next_scalar = 1u64;
+                for round in 0..64 {
+                    if round > 0 && rx_start.recv().is_err() {
+                        break;
+                    }
+                    if stop_p.load(Ordering::Relaxed) {
+                        break;
+                    }
+                    let t = Instant::now();
+                    let (scalars, xs, ys) =
+                        inst.curve
+                            .generate_target_batch(Point::Inf, next_scalar, batch_size);
+                    let ms = t.elapsed().as_secs_f64() * 1e3;
+                    next_scalar = (next_scalar + (batch_size as u64) * 3 + 17) % odd_order;
+                    if next_scalar == 0 {
+                        next_scalar = 1;
+                    }
+                    if tx_p.send((scalars, xs, ys, ms)).is_err() {
+                        break;
+                    }
+                }
+            });
+            // The consumer side only receives batches; dropping its sender
+            // lets a still-running producer exit at its next send.
+            drop(tx);
 
-        let t_pdp = Instant::now();
-        let hits = batch_oracle(&xs);
-        pdp_ms += t_pdp.elapsed().as_secs_f64() * 1e3;
-        raw_hits += hits.len();
+            for _round in 0..64 {
+                let (scalars, xs, ys, gen_ms) =
+                    rx.recv().expect("target-generation producer failed");
+                target_gen_ms += gen_ms;
+                targets_tested += xs.len();
 
-        let t_la = Instant::now();
-        for hit in hits {
-            let ti = hit.target_idx as usize;
-            if let Some((i1, s1, i2, s2)) = resolve_hit_relation(inst, hit, xs[ti], ys[ti]) {
-                let terms = vec![(i1, sign_to_mod(s1, r)), (i2, sign_to_mod(s2, r))];
-                solver.insert_relation(terms, scalars[ti]);
+                // Release the producer for the next round so its generation
+                // overlaps this round's GPU phase.
+                let _ = tx_start.send(());
+
+                let t_pdp = Instant::now();
+                let hits = batch_oracle(&xs);
+                pdp_ms += t_pdp.elapsed().as_secs_f64() * 1e3;
+                raw_hits += hits.len();
+
+                let t_la = Instant::now();
+                for hit in hits {
+                    let ti = hit.target_idx as usize;
+                    if let Some((i1, s1, i2, s2)) =
+                        resolve_hit_relation(inst, hit, xs[ti], ys[ti])
+                    {
+                        let terms = vec![(i1, sign_to_mod(s1, r)), (i2, sign_to_mod(s2, r))];
+                        solver.insert_relation(terms, scalars[ti]);
+                    }
+                }
+                solution = solver.solve();
+                solved_vars = solution.iter().filter(|v| v.is_some()).count();
+                linalg_ms += t_la.elapsed().as_secs_f64() * 1e3;
+
+                if solved_vars >= min_solved {
+                    break;
+                }
             }
-        }
-        solution = solver.solve();
-        solved_vars = solution.iter().filter(|v| v.is_some()).count();
-        linalg_ms += t_la.elapsed().as_secs_f64() * 1e3;
+            // Drop the start signal first so a producer parked on it exits
+            // instead of blocking the scope join.
+            drop(tx_start);
+            stop.store(true, Ordering::Relaxed);
+        });
+    } else {
+        let mut next_scalar = 1u64;
+        for _round in 0..64 {
+            let t_gen = Instant::now();
+            let (scalars, xs, ys) =
+                inst.curve
+                    .generate_target_batch(Point::Inf, next_scalar, batch_size);
+            next_scalar = (next_scalar + (batch_size as u64) * 3 + 17) % odd_order;
+            if next_scalar == 0 {
+                next_scalar = 1;
+            }
+            target_gen_ms += t_gen.elapsed().as_secs_f64() * 1e3;
+            targets_tested += xs.len();
 
-        if solved_vars >= min_solved {
-            break;
+            let t_pdp = Instant::now();
+            let hits = batch_oracle(&xs);
+            pdp_ms += t_pdp.elapsed().as_secs_f64() * 1e3;
+            raw_hits += hits.len();
+
+            let t_la = Instant::now();
+            for hit in hits {
+                let ti = hit.target_idx as usize;
+                if let Some((i1, s1, i2, s2)) = resolve_hit_relation(inst, hit, xs[ti], ys[ti]) {
+                    let terms = vec![(i1, sign_to_mod(s1, r)), (i2, sign_to_mod(s2, r))];
+                    solver.insert_relation(terms, scalars[ti]);
+                }
+            }
+            solution = solver.solve();
+            solved_vars = solution.iter().filter(|v| v.is_some()).count();
+            linalg_ms += t_la.elapsed().as_secs_f64() * 1e3;
+
+            if solved_vars >= min_solved {
+                break;
+            }
         }
     }
 
