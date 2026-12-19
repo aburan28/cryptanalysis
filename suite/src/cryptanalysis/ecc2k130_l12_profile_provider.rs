@@ -30,13 +30,13 @@ use crate::cryptanalysis::ecc2k130_l12_qexpansion::LtSign;
 use crate::cryptanalysis::ecc2k130_l12_section7_bridge::Section7BoxConfig;
 use crate::cryptanalysis::ecc2k130_l12_scalarbox::packed_box_power_sum_f2m_crt_section7_checked_with_limit;
 use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
-use crate::cryptanalysis::ecc2k130_l12_marks::choose_marks;
+use crate::cryptanalysis::ecc2k130_l12_marks::{choose_marks, Mark};
 use crate::cryptanalysis::ecc2k130_l12_real_columns::{
-    chart_input_from_points, shifted_columns_chart_xy,
+    chart_input_from_points, shifted_columns_chart_xy, ChartInput,
 };
 use crate::cryptanalysis::ecc2k130_l12_series::{lambda_t, F2Series};
 use crate::cryptanalysis::ecc2k130_l12_solve::{
-    solve_anchor_series, solve_branch_u_series, AnchorTarget,
+    solve_anchor_series, solve_branch_u_series, solve_branch_y_series, AnchorSeries, AnchorTarget,
 };
 
 /// Deterministic expansion of all four regular-quotient mode choices at
@@ -324,6 +324,64 @@ pub fn external_column_bases(
     Ok(out)
 }
 
+/// Chart and seed data matching the Lean `Family.Data` fields used to
+/// construct a marked family path.
+#[derive(Clone, Debug)]
+pub struct FamilyChartData {
+    pub chart: ChartInput,
+    pub columns_xy: Vec<(F2mElement, F2mElement)>,
+    pub marks: Vec<Mark>,
+    pub seeds: Vec<F2mElement>,
+}
+
+/// Build the destination chart data and a valid distinct seed array for the
+/// shifted column family.
+pub fn build_family_chart_data(
+    ctx: F2Ctx<'_>,
+    curve: &BinaryCurve,
+    p: &BinaryPoint,
+    q: &BinaryPoint,
+    columns: &ShiftedColumns,
+) -> Result<FamilyChartData, String> {
+    let chart = chart_input_from_points(ctx, curve, p, q)?;
+    let marks = choose_marks(ctx, columns.s0)?;
+    let columns_xy = shifted_columns_chart_xy(ctx, curve, p, q, &chart, columns)?;
+    let seeds = marks.iter().map(|m| m.zeta.clone()).collect();
+    Ok(FamilyChartData { chart, columns_xy, marks, seeds })
+}
+
+/// Solve both formal ordinate branches `Y_i(false), Y_i(true)` for every
+/// marked column, including the Lean anchor convention `Y_0(false)=0`,
+/// `Y_0(true)=1`.
+pub fn build_family_branch_ordinates<'a>(
+    ctx: F2Ctx<'a>,
+    data: &FamilyChartData,
+    anchor: &AnchorSeries<'a>,
+    anchor_zeta: &F2mElement,
+    len: usize,
+) -> Result<Vec<[F2Series<'a>; 2]>, String> {
+    let s0 = data.marks.len();
+    if data.columns_xy.len() != s0 {
+        return Err("family chart column count mismatch".into());
+    }
+    let mut out = Vec::with_capacity(s0);
+    out.push([
+        F2Series::zero(ctx, len),
+        F2Series::one(ctx, len),
+    ]);
+    for i in 1..s0 {
+        let target_x = &data.columns_xy[i].0;
+        let y_false = solve_branch_y_series(
+            ctx, &data.marks[i], false, anchor_zeta, anchor, target_x, len,
+        )?;
+        let y_true = solve_branch_y_series(
+            ctx, &data.marks[i], true, anchor_zeta, anchor, target_x, len,
+        )?;
+        out.push([y_false, y_true]);
+    }
+    Ok(out)
+}
+
 /// Build one genuine Lean `Family`-style branch path for the shifted real
 /// column family.
 ///
@@ -351,24 +409,22 @@ pub fn build_family_branch_net<'a>(
             branch_bits.len(), expected_bits
         ));
     }
-    let chart = chart_input_from_points(ctx, curve, p, q)?;
-    let marks = choose_marks(ctx, columns.s0)?;
+    let data = build_family_chart_data(ctx, curve, p, q, columns)?;
     let target = AnchorTarget {
-        a: chart.a.clone(),
-        r0: chart.r.clone(),
-        s: chart.s.clone(),
+        a: data.chart.a.clone(),
+        r0: data.chart.r.clone(),
+        s: data.chart.s.clone(),
     };
-    let anchor = solve_anchor_series(ctx, &marks[0], &target, len)?;
-    let chart_xy = shifted_columns_chart_xy(ctx, curve, p, q, &chart, columns)?;
+    let anchor = solve_anchor_series(ctx, &data.marks[0], &target, len)?;
     let mut u = Vec::with_capacity(columns.s0);
     u.push(anchor.u.clone());
     for i in 1..columns.s0 {
-        let x_i = &chart_xy[i].0;
+        let x_i = &data.columns_xy[i].0;
         let ui = solve_branch_u_series(
             ctx,
-            &marks[i],
+            &data.marks[i],
             branch_bits[i - 1],
-            &marks[0].zeta,
+            &data.marks[0].zeta,
             &anchor.u,
             &anchor.g,
             &anchor.t,
@@ -378,6 +434,86 @@ pub fn build_family_branch_net<'a>(
         u.push(ui);
     }
     BranchNet::new(ctx, anchor.t, anchor.g, u)
+}
+
+/// Lean `Project.basis`: the formal power-series Lagrange weight for one
+/// ordinate branch `b` at column `i`.
+pub fn project_basis_series<'a>(
+    ctx: F2Ctx<'a>,
+    y0: &F2mElement,
+    y_true: &F2Series<'a>,
+    y_false: &F2Series<'a>,
+    branch: bool,
+    len: usize,
+) -> Result<F2Series<'a>, String> {
+    if y_true.len() != len || y_false.len() != len {
+        return Err("project basis series length mismatch".into());
+    }
+    let y0_series = F2Series::constant(ctx, len, y0);
+    let numerator = if branch {
+        y0_series.sub(y_false)
+    } else {
+        y_true.sub(&y0_series)
+    };
+    let denominator = y_true.sub(y_false);
+    if denominator.coeff.first().is_none_or(|c| c.is_zero()) {
+        return Err("project basis denominator has zero constant term".into());
+    }
+    Ok(numerator.mul(&denominator.inv_unit()))
+}
+
+/// Lean `Project.weight`: product of the per-column basis weights for one
+/// full sign vector.
+pub fn project_weight_series<'a>(
+    ctx: F2Ctx<'a>,
+    y0: &[F2mElement],
+    ys: &[[F2Series<'a>; 2]],
+    branch: &[bool],
+    len: usize,
+) -> Result<F2Series<'a>, String> {
+    if y0.len() != ys.len() || branch.len() != ys.len() {
+        return Err("project weight shape mismatch".into());
+    }
+    let mut acc = F2Series::one(ctx, len);
+    for i in 0..y0.len() {
+        let b = project_basis_series(ctx, &y0[i], &ys[i][1], &ys[i][0], branch[i], len)?;
+        acc = acc.mul(&b);
+    }
+    Ok(acc)
+}
+
+/// Sum the formal `Project.weight * branchValue` products over all sign
+/// vectors for a small number of columns.  This is the direct series form
+/// of Lean `Project.recover` before the coefficientwise readout.
+pub fn project_recover_series<'a>(
+    ctx: F2Ctx<'a>,
+    y0: &[F2mElement],
+    ys: &[[F2Series<'a>; 2]],
+    branches: &[F2Series<'a>],
+    len: usize,
+) -> Result<F2Series<'a>, String> {
+    let s0 = ys.len();
+    if y0.len() != s0 {
+        return Err("project recover y0 dimension mismatch".into());
+    }
+    if s0 > 12 {
+        return Err("project recover branch enumeration too large".into());
+    }
+    let mut acc = F2Series::zero(ctx, len);
+    let total = 1usize << s0;
+    for mask in 0..total {
+        let mut bits = vec![false; s0];
+        for (i, b) in bits.iter_mut().enumerate() {
+            *b = ((mask >> i) & 1) == 1;
+        }
+        let weight = project_weight_series(ctx, y0, ys, &bits, len)?;
+        let value = &branches[mask];
+        if value.len() != len {
+            return Err("project branch value length mismatch".into());
+        }
+        acc = acc.add(&weight.mul(value));
+    }
+    Ok(acc)
 }
 
 /// Assemble the complete scalar unit bases used by `packed_unit_forms`:
@@ -506,8 +642,118 @@ mod tests {
     use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
     use crate::cryptanalysis::ecc2k130_l12_scalar_crt::packed_unit_forms;
     use crate::binary_ecc::f2m::IrreduciblePoly;
-    use crate::cryptanalysis::ecc2k130_l12_marks::choose_marks;
+    use crate::cryptanalysis::ecc2k130_l12_marks::{choose_marks, Mark};
     use crate::cryptanalysis::ecc2k130_l12_solve::{solve_anchor_series, AnchorTarget};
+
+    #[test]
+    fn builds_both_family_ordinate_branches_from_scaled_chart() {
+        use crate::binary_ecc::curve::{point_add, BinaryCurve, BinaryPoint};
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use crate::cryptanalysis::ecc2k130_l12_columns::build_shifted_columns;
+        use num_traits::One;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let curve = BinaryCurve {
+            m: 8,
+            irreducible: irr.clone(),
+            a: F2mElement::zero(8),
+            b: F2mElement::one(8),
+            generator: BinaryPoint::Infinity,
+            order: BigUint::zero(),
+            cofactor: BigUint::from(1u8),
+        };
+        let one = ctx.one();
+        let mut found = None;
+        'outer: for xi in 1u64..256 {
+            let x = F2mElement::from_biguint(&BigUint::from(xi), 8);
+            for yi in 0u64..256 {
+                let y = F2mElement::from_biguint(&BigUint::from(yi), 8);
+                let lhs = ctx.add(&ctx.square(&y), &ctx.mul(&x, &y));
+                let rhs = ctx.add(&ctx.mul(&ctx.square(&x), &x), &one);
+                if lhs != rhs { continue; }
+                let p = BinaryPoint::Affine { x: x.clone(), y: y.clone() };
+                let q = point_add(&curve, &p, &p);
+                if q == BinaryPoint::Infinity { continue; }
+                if let BinaryPoint::Affine { x: qx, .. } = &q {
+                    if qx.is_zero() || qx == &x { continue; }
+                }
+                found = Some((p, q));
+                break 'outer;
+            }
+        }
+        let (p, q) = found.expect("scaled curve points");
+        let image = |a: &num_bigint::BigInt, b: &num_bigint::BigInt| -> Option<F2mElement> {
+            let mut ap = BinaryPoint::Infinity;
+            let mut cur = p.clone();
+            let mut k = a.magnitude().clone();
+            while k > BigUint::zero() {
+                if (&k & BigUint::one()) == BigUint::one() { ap = point_add(&curve, &ap, &cur); }
+                cur = point_add(&curve, &cur, &cur);
+                k >>= 1u32;
+            }
+            if a.sign() == num_bigint::Sign::Minus { ap = crate::binary_ecc::curve::point_neg(&ap); }
+            let mut bq = BinaryPoint::Infinity;
+            let mut curq = q.clone();
+            let mut l = b.magnitude().clone();
+            while l > BigUint::zero() {
+                if (&l & BigUint::one()) == BigUint::one() { bq = point_add(&curve, &bq, &curq); }
+                curq = point_add(&curve, &curq, &curq);
+                l >>= 1u32;
+            }
+            if b.sign() == num_bigint::Sign::Minus { bq = crate::binary_ecc::curve::point_neg(&bq); }
+            match point_add(&curve, &ap, &bq) {
+                BinaryPoint::Infinity => None,
+                BinaryPoint::Affine { x, .. } => Some(x),
+            }
+        };
+        let cols = build_shifted_columns(1, 3, image).unwrap();
+        let data = build_family_chart_data(ctx, &curve, &p, &q, &cols).unwrap();
+        assert_eq!(data.marks.len(), cols.s0);
+        assert_eq!(data.seeds.len(), cols.s0);
+        assert_eq!(data.columns_xy[0].0, ctx.zero());
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 3).unwrap();
+        let ys = build_family_branch_ordinates(
+            ctx, &data, &anchor, &data.marks[0].zeta, 3,
+        ).unwrap();
+        assert_eq!(ys.len(), cols.s0);
+        assert!(ys[0][0].is_zero());
+        assert_eq!(ys[0][1].coeff[0], ctx.one());
+        assert_ne!(ys[1][0].coeff[0], ys[1][1].coeff[0]);
+    }
+
+    #[test]
+    fn project_weights_sum_to_one_and_recover_constant_polynomial() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let len = 4usize;
+        // Two columns; synthetic nonzero root pairs with distinct constants.
+        let y_false0 = F2Series::zero(ctx, len);
+        let y_true0 = F2Series::one(ctx, len);
+        let y0 = ctx.one();
+        let y1f = F2Series::constant(ctx, len, &y0);
+        let y1t = F2Series::constant(ctx, len, &ctx.add(&y0, &ctx.one()));
+        let ys = [[y_false0, y_true0], [y1f, y1t]];
+        let ys0 = [ctx.zero(), ctx.one()];
+        let mut all = F2Series::zero(ctx, len);
+        for m in 0..4usize {
+            let bits = [m & 1 == 1, m & 2 == 2];
+            let w = project_weight_series(ctx, &ys0, &ys, &bits, len).unwrap();
+            all = all.add(&w);
+        }
+        assert_eq!(all.coeff[0], ctx.one());
+        for i in 1..len { assert!(all.coeff[i].is_zero()); }
+        // Constant branch function 1 everywhere should recover 1.
+        let branches_one = vec![F2Series::one(ctx, len); 4];
+        let rec = project_recover_series(ctx, &ys0, &ys, &branches_one, len).unwrap();
+        assert_eq!(rec.coeff[0], ctx.one());
+        for i in 1..len { assert!(rec.coeff[i].is_zero()); }
+    }
 
     #[test]
     fn builds_real_family_branch_net_for_real_ecc2k130_columns() {
