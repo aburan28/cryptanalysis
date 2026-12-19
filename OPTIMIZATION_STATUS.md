@@ -149,6 +149,72 @@ semaev_decomp tests pass; compiles clean.
 answers unchanged). Ratchet: the in-memory IC pipeline is ~62% fewer
 instructions per run than increment 2 at the profiled size.
 
+## Increment 5 (2026-12-19): default binary oracle → online subtract scan (PR pending, stacked on increment 4 / PR #3097)
+
+**Question:** the increment-4 profile put `PairTable::build_filtered` + its
+`FastCurve::add` callees at ~57% of the run, and an ablation split the build
+(1030 ms at the profiled size) into ~86 ms of field arithmetic and ~900 ms of
+**hashmap insertion** — random probes into a ~70 MB map, i.e. DRAM latency per
+pair, not instructions. The pair table keys every sum by its abscissa and is
+probed once per target; the question was whether the table is worth building
+at all for this workload.
+
+**Finding:** it is not. The repo already carries two online 2-summand oracles
+that skip the table entirely — `SubtractOracle` ("subtract") and the
+native-field `BinarySubtractOracle` ("subtract-binary-batch", block=32,
+lazy=true: abscissa-only sweep over the base's tiny L2-resident point index,
+ordinate confirmed only on a hit). Both are tested against independent general
+pair enumeration, an OpenSSL C++ control, and full-pipeline recovery
+(`binary_subtract_tests.rs`). For the degree-23 analogue (994 targets, 4106
+base points) the online scan does ~2325 abscissa steps per target against the
+table's one-time 8.4M pair additions + inserts.
+
+**Change:** the default binary decomposition oracle in `ic_run.rs::build_spec`
+switches from `mitm` (m=2 pair table) to `subtract-binary-batch`. `mitm`
+stays selectable explicitly (`--oracle mitm` still sets m=2); increments 3–4
+(log/antilog inversion, abscissa-only pair build) still serve explicit mitm
+runs and the scan's per-step inversions.
+
+**Measured (perf stat instruction counts, 3 alternating pairs, non-overlapping;
+baseline = increment 4 default mitm[m=2]):**
+
+| arm | instructions | wall | group ops (S) |
+|---|---|---|---|
+| mitm[m=2] (increment 4 default) | ~2.874B (2,872M – 2,876M) | 0.86 – 1.16 s | 4.117e3 |
+| subtract (scalar) | ~1.351B | 0.49 – 0.54 s | 1.077e3 |
+| **subtract-binary-batch (new default)** | **~1.161B (1,159M – 1,166M)** | **0.30 – 0.33 s** | **1.082e3** |
+| **reduction vs mitm** | **~59.6%** | **~3×** | **~3.8× fewer** |
+
+Cumulative over increments 3–5 from increment 2: ~7.68B → ~1.16B ≈ **85%**.
+The group-operation drop is honest accounting, not relabelling: the scan never
+pays the table build's 8.4M additions, so the counted work fell with the wall.
+
+**Metric trade-off (recorded for the owner):** the IC bench contract's primary
+*single-target online-excluding-precompute* metric still favours mitm (a table
+probe is ~1 µs; the scan is ~100 µs per target) — but only because the 1030 ms
+build is charged as reusable precompute. Cold-total and batch wall — what this
+loop targets ("reduction in wall time for relation collection and
+decomposition") — favour the scan by ~3× (cold-total by ~10× for one target:
+100 µs scan vs 1030 ms build + probe). The scan also parallelises per target
+with no shared table.
+
+**Correctness:** the default run recovers the same log — `S = 1.082e3`,
+`verified=true` (scalar replay), same 622 relations from 994 targets; 8 ic_run +
+binary_subtract, 39 cli::tools::ic, 13 ic_framework plugins/stages and 46
+ic_boundary tests pass (106 total); clippy-neutral (42 pre-existing warnings
+with `-D warnings` on the base, 0 added, none in `ic_run.rs`).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_run.rs` — binary default oracle
+  `mitm` → `subtract-binary-batch` (with rationale comment); `mitm` still sets
+  m=2 when selected explicitly.
+
+**Class:** engineering + candidate ratchet (instructions fell ~59.6%, wall ~3×,
+counted group ops ~3.8× fewer; the named binary baseline candidate moves from
+`mitm[m=2]` to `subtract-binary-batch`, both verified on the same instance).
+Ratchet: the in-memory IC pipeline is ~85% fewer instructions per run than
+increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of

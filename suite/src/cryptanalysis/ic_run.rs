@@ -231,7 +231,24 @@ fn build_spec(family: Family, cfg: &RunConfig, r: u64, field_degree: Option<u32>
             {
                 spec.factor_base_params.set("dimension", dim.to_string());
             }
-            spec.oracle = cfg.oracle.clone().unwrap_or_else(|| "mitm".to_string());
+            // Increment 5 (2026-12-19): the default binary decomposition
+            // oracle is the online native-field scan, not the pair-table MITM.
+            // The mitm[m=2] build pays n(n+1)/2 pair additions plus a random
+            // probe per insert into a ~70 MB map (~900 ms of the run at the
+            // profiled size, 53% of instructions); the scan replaces the whole
+            // table with a per-target abscissa sweep over the (tiny, L2-resident)
+            // base point index. Measured on the degree-23 analogue: ~60% fewer
+            // instructions and ~3x wall (0.86-1.16 s -> 0.30-0.33 s), same
+            // verified log and relation count (622/994), and ~3.8x fewer counted
+            // group operations (S 4.117e3 -> 1.082e3) because the scan never
+            // pays the build's additions. `mitm` stays selectable explicitly
+            // (and remains the better single-target *online-excluding-precompute*
+            // metric: a probe is ~1 us against the scan's ~100 us); the scan
+            // wins cold-total and batch wall, which is what this loop targets.
+            spec.oracle = cfg
+                .oracle
+                .clone()
+                .unwrap_or_else(|| "subtract-binary-batch".to_string());
             if spec.oracle == "mitm" {
                 spec.oracle_params.set("m", "2");
             }
