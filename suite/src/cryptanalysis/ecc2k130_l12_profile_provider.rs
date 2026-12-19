@@ -541,6 +541,20 @@ pub fn system_evaluate(
     Ok(out)
 }
 
+/// Lean `Project.recover`: evaluate the truncated polynomial
+/// `sum_eps weight_eps * branchValue_eps` at the destination `T = 1` by
+/// summing its coefficients.
+pub fn project_recover_at_one(
+    ctx: F2Ctx<'_>,
+    y0: &[F2mElement],
+    ys: &[[F2Series<'_>; 2]],
+    branches: &[F2Series<'_>],
+    len: usize,
+) -> Result<F2mElement, String> {
+    let series = project_recover_series(ctx, y0, ys, branches, len)?;
+    Ok(series.coeff.iter().fold(ctx.zero(), |a, c| ctx.add(&a, c)))
+}
+
 /// Build a branch net from already-prepared chart/seed data and anchor
 /// series.  This avoids recomputing the chart, marks and anchor when several
 /// sign branches of the same family are needed.
@@ -950,6 +964,8 @@ mod tests {
         let rec_y = project_recover_series(ctx, &ys0, &ys, &branches_y, len).unwrap();
         assert_eq!(rec_y.coeff[0], ys0[1]);
         for i in 1..len { assert!(rec_y.coeff[i].is_zero()); }
+        let rec_y_one = project_recover_at_one(ctx, &ys0, &ys, &branches_y, len).unwrap();
+        assert_eq!(rec_y_one, ys0[1]);
     }
 
     #[test]
