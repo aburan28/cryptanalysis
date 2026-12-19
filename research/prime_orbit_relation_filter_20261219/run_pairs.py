@@ -64,6 +64,8 @@ def main():
         "address_space_gib": 4,
         "protocol_sha256": sha256(ROOT / "PROTOCOL.md"),
         "seeds_sha256": sha256(ROOT / "SEEDS.json"),
+        "runner_sha256": sha256(Path(__file__)),
+        "analyzer_sha256": sha256(ROOT / "analyze.py"),
         "arms": {
             arm: {
                 "path": str(binaries[arm]),
