@@ -1,5 +1,5 @@
 {
-  "H_code_sha256": "5f33d238e2c4bf1b7190b095735e25d6dd15ba40f56ee459567f75ddb288c8d2",
+  "H_code_sha256": "f13a8670a5359fed6c311f95d97b7fc56dea23272d0f9ec14947c99d28d816f7",
   "H_pre_sha256": "88f0879f09125d090e15a4079d9cabf17a3c9c13643e5e64d7e3de46b49700a8",
   "blocked": [
     "real canonical heights and elliptic logarithms: only supplied approximate QREL fixture data are consumed",
@@ -10,9 +10,14 @@
     "m2": {
       "comparison_verdict": "BASELINE_ONLY; no DEC advantage or recovery claim",
       "cost_vector": {
-        "algorithmic_table_bytes": 392,
-        "descent_group_ops_per_verified_target": 1,
-        "failed_candidates": 12,
+        "algorithmic_table_bytes": 240,
+        "algorithmic_table_bytes_scope": "point keys, Vec headers and stored complement indices; allocator/BTreeMap overhead excluded",
+        "decomposition_sum_check_group_ops_per_checked_target": 1,
+        "decomposition_sum_check_status": "re-verification of the subset sum, not IC descent; hypothetical downstream cost only",
+        "failed_candidate_check_accounting": "every failed target bills all f anchor subtractions/lookups",
+        "failed_candidate_checks": 55,
+        "failed_targets": 11,
+        "linear_algebra_lower_bound_status": "hypothetical only; factor-base logarithms are known by construction",
         "linear_algebra_lower_bound_w_f_squared": 75,
         "linear_algebra_measured": null,
         "linear_algebra_status": "BLOCKED: no sparse LA benchmark requested",
@@ -24,340 +29,118 @@
           "wall_clock_seconds": null,
           "wall_clock_status": "BLOCKED: benchmarks were not requested"
         },
-        "setup_group_ops_including_factor_base_and_target_generation": 133
+        "setup_group_ops_itemized": {
+          "direct_table_construction": 0,
+          "factor_base_generation": 13,
+          "in_spec_census_target_generation": 83,
+          "out_of_spec_zero_control_generation": 0,
+          "planted_target_generation": 20,
+          "public_instance_validation": 7
+        },
+        "setup_group_ops_total": 123
       },
       "curve": "y^2=x^3+2x+2/F17; exact enumeration gives prime #E=19",
       "direct_pdp": {
         "all_planted_decompose": true,
         "analytic_distinct_summand_heuristic": 0.5263157894736842,
-        "empirical_unique_decomposition_fraction": 0.3684210526315789,
-        "events": [
+        "baseline_algorithm": "DEC-S m=2: hash set of F; subtract each F_i and look up the complement",
+        "census_interval_status": "not a sampling CI: exhaustive population census of scalars 1..18",
+        "census_rate": 0.3888888888888889,
+        "census_targets": 18,
+        "census_verified": 7,
+        "census_wilson_95_descriptive": [
+          0.2030524657216362,
+          0.613809583977621
+        ],
+        "collisions": [
           {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": null,
-            "index": 0,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 16
-            },
+            "subset_indices": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ],
             "target": [
-              10,
-              11
+              9,
+              16
             ],
-            "target_generation_group_ops": 5,
-            "verified": false
+            "target_scalar": 5
           },
           {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": null,
-            "index": 1,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 0
-            },
-            "target": null,
-            "target_generation_group_ops": 0,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": [
-              1,
-              0,
-              0,
-              0,
-              1
+            "subset_indices": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ]
             ],
-            "index": 2,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 6
-            },
             "target": [
               16,
               13
             ],
-            "target_generation_group_ops": 4,
-            "verified": true
+            "target_scalar": 6
           },
           {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": [
-              1,
-              0,
-              1,
-              0,
-              0
+            "subset_indices": [
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                3
+              ]
             ],
-            "index": 3,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 4
-            },
-            "target": [
-              3,
-              1
-            ],
-            "target_generation_group_ops": 3,
-            "verified": true
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": [
-              1,
-              0,
-              0,
-              1,
-              0
-            ],
-            "index": 4,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 5
-            },
-            "target": [
-              9,
-              16
-            ],
-            "target_generation_group_ops": 4,
-            "verified": true
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": null,
-            "index": 5,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 10
-            },
-            "target": [
-              7,
-              11
-            ],
-            "target_generation_group_ops": 5,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": null,
-            "index": 6,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 14
-            },
-            "target": [
-              9,
-              1
-            ],
-            "target_generation_group_ops": 6,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": null,
-            "index": 7,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 12
-            },
             "target": [
               0,
-              11
-            ],
-            "target_generation_group_ops": 5,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": [
-              1,
-              1,
-              0,
-              0,
-              0
-            ],
-            "index": 8,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 3
-            },
-            "target": [
-              10,
               6
             ],
-            "target_generation_group_ops": 3,
-            "verified": true
-          },
+            "target_scalar": 7
+          }
+        ],
+        "decomposition_check_semantics": "the single-implementation verifier checks the point sum, not equality with planted indices",
+        "events": [
           {
             "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
             "decomposition": null,
-            "index": 9,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 2
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 0
             },
-            "target": [
-              6,
-              3
-            ],
-            "target_generation_group_ops": 2,
-            "verified": false
+            "index": 0,
+            "population_role": "out-of-spec Q=O control; excluded from rates",
+            "target": null,
+            "target_generation_group_ops": 0,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
             "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
             "decomposition": null,
-            "index": 10,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 18
-            },
-            "target": [
-              5,
-              16
-            ],
-            "target_generation_group_ops": 6,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": [
-              0,
-              0,
-              1,
-              0,
-              1
-            ],
-            "index": 11,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 8
-            },
-            "target": [
-              13,
-              7
-            ],
-            "target_generation_group_ops": 4,
-            "verified": true
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": null,
-            "index": 12,
-            "revealed_after_verdict": {
-              "class": "uniform",
+            "disclosed_after_evaluation": {
+              "class": "census",
               "scalar": 17
             },
+            "index": 1,
+            "population_role": "in-spec exhaustive census",
             "target": [
               6,
               14
             ],
             "target_generation_group_ops": 6,
-            "verified": false
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
             "candidate_group_ops_including_failure": 5,
-            "decomposition": null,
-            "index": 13,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 15
-            },
-            "target": [
-              3,
-              16
-            ],
-            "target_generation_group_ops": 7,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": null,
-            "index": 14,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 1
-            },
-            "target": [
-              5,
-              1
-            ],
-            "target_generation_group_ops": 1,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": [
-              0,
-              0,
-              0,
-              1,
-              1
-            ],
-            "index": 15,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 9
-            },
-            "target": [
-              7,
-              6
-            ],
-            "target_generation_group_ops": 5,
-            "verified": true
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": [
-              0,
-              1,
-              0,
-              0,
-              1
-            ],
-            "index": 16,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 7
-            },
-            "target": [
-              0,
-              6
-            ],
-            "target_generation_group_ops": 5,
-            "verified": true
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": null,
-            "index": 17,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 11
-            },
-            "target": [
-              13,
-              10
-            ],
-            "target_generation_group_ops": 6,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
-            "decomposition": null,
-            "index": 18,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 13
-            },
-            "target": [
-              16,
-              4
-            ],
-            "target_generation_group_ops": 6,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               1,
@@ -365,23 +148,356 @@
               0,
               0
             ],
-            "index": 0,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 3
+            },
+            "index": 2,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              10,
+              6
+            ],
+            "target_generation_group_ops": 3,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 15
+            },
+            "index": 3,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              3,
+              16
+            ],
+            "target_generation_group_ops": 7,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 10
+            },
+            "index": 4,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              7,
+              11
+            ],
+            "target_generation_group_ops": 5,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
+            "decomposition": [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 8
+            },
+            "index": 5,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              13,
+              7
+            ],
+            "target_generation_group_ops": 4,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
+            "decomposition": [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 9
+            },
+            "index": 6,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              7,
+              6
+            ],
+            "target_generation_group_ops": 5,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
+            "decomposition": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 6
+            },
+            "index": 7,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              16,
+              13
+            ],
+            "target_generation_group_ops": 4,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 12
+            },
+            "index": 8,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              0,
+              11
+            ],
+            "target_generation_group_ops": 5,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
+            "decomposition": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 5
+            },
+            "index": 9,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              9,
+              16
+            ],
+            "target_generation_group_ops": 4,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
+            "decomposition": [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 4
+            },
+            "index": 10,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              3,
+              1
+            ],
+            "target_generation_group_ops": 3,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 1
+            },
+            "index": 11,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              5,
+              1
+            ],
+            "target_generation_group_ops": 1,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
+            "decomposition": [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 7
+            },
+            "index": 12,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              0,
+              6
+            ],
+            "target_generation_group_ops": 5,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 11
+            },
+            "index": 13,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              13,
+              10
+            ],
+            "target_generation_group_ops": 6,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 16
+            },
+            "index": 14,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              10,
+              11
+            ],
+            "target_generation_group_ops": 5,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 18
+            },
+            "index": 15,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              5,
+              16
+            ],
+            "target_generation_group_ops": 6,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 14
+            },
+            "index": 16,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              9,
+              1
+            ],
+            "target_generation_group_ops": 6,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 2
+            },
+            "index": 17,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              6,
+              3
+            ],
+            "target_generation_group_ops": 2,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 13
+            },
+            "index": 18,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              16,
+              4
+            ],
+            "target_generation_group_ops": 6,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
+            "decomposition": [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 0,
                 1
               ]
             },
+            "index": 19,
+            "population_role": "exhaustive_planted_census",
             "target": [
               10,
               6
             ],
             "target_generation_group_ops": 2,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
             "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               0,
@@ -389,23 +505,25 @@
               0,
               0
             ],
-            "index": 1,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 0,
                 2
               ]
             },
+            "index": 20,
+            "population_role": "exhaustive_planted_census",
             "target": [
               3,
               1
             ],
             "target_generation_group_ops": 2,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
             "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               0,
@@ -413,23 +531,25 @@
               1,
               0
             ],
-            "index": 2,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 0,
                 3
               ]
             },
+            "index": 21,
+            "population_role": "exhaustive_planted_census",
             "target": [
               9,
               16
             ],
             "target_generation_group_ops": 2,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
             "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               0,
@@ -437,23 +557,25 @@
               0,
               1
             ],
-            "index": 3,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 0,
                 4
               ]
             },
+            "index": 22,
+            "population_role": "exhaustive_planted_census",
             "target": [
               16,
               13
             ],
             "target_generation_group_ops": 2,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
             "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               0,
@@ -461,23 +583,25 @@
               1,
               0
             ],
-            "index": 4,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 1,
                 2
               ]
             },
+            "index": 23,
+            "population_role": "exhaustive_planted_census",
             "target": [
               9,
               16
             ],
             "target_generation_group_ops": 2,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
             "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               0,
@@ -485,23 +609,25 @@
               0,
               1
             ],
-            "index": 5,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 1,
                 3
               ]
             },
+            "index": 24,
+            "population_role": "exhaustive_planted_census",
             "target": [
               16,
               13
             ],
             "target_generation_group_ops": 2,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
             "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               0,
               1,
@@ -509,23 +635,25 @@
               0,
               1
             ],
-            "index": 6,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 1,
                 4
               ]
             },
+            "index": 25,
+            "population_role": "exhaustive_planted_census",
             "target": [
               0,
               6
             ],
             "target_generation_group_ops": 2,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
             "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               0,
               1,
@@ -533,23 +661,25 @@
               0,
               1
             ],
-            "index": 7,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 2,
                 3
               ]
             },
+            "index": 26,
+            "population_role": "exhaustive_planted_census",
             "target": [
               0,
               6
             ],
             "target_generation_group_ops": 2,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
             "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               0,
               0,
@@ -557,23 +687,25 @@
               0,
               1
             ],
-            "index": 8,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 2,
                 4
               ]
             },
+            "index": 27,
+            "population_role": "exhaustive_planted_census",
             "target": [
               13,
               7
             ],
             "target_generation_group_ops": 2,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
             "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               0,
               0,
@@ -581,51 +713,121 @@
               1,
               1
             ],
-            "index": 9,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 3,
                 4
               ]
             },
+            "index": 28,
+            "population_role": "exhaustive_planted_census",
             "target": [
               7,
               6
             ],
             "target_generation_group_ops": 2,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           }
         ],
+        "out_of_spec_zero_control_excluded_from_rates": true,
+        "planted_population_status": "all C(5,m) subsets; exhaustive, not secret and not a sampling CI",
         "planted_targets": 10,
         "planted_verified": 10,
-        "planted_wilson_95": [
+        "planted_wilson_95_descriptive": [
           0.7224672001371107,
           1.0
         ],
-        "table_entries": 7,
-        "uniform_rate": 0.3684210526315789,
-        "uniform_targets": 19,
-        "uniform_verified": 7,
-        "uniform_wilson_95": [
-          0.19149512745135075,
-          0.5896046683519692
-        ]
+        "reachable_target_fraction_of_full_group": 0.3684210526315789,
+        "reachable_targets": 7,
+        "returned_decomposition_differs_from_planted": [
+          {
+            "planted_indices": [
+              1,
+              2
+            ],
+            "returned_indices": [
+              0,
+              3
+            ]
+          },
+          {
+            "planted_indices": [
+              1,
+              3
+            ],
+            "returned_indices": [
+              0,
+              4
+            ]
+          },
+          {
+            "planted_indices": [
+              2,
+              3
+            ],
+            "returned_indices": [
+              1,
+              4
+            ]
+          }
+        ],
+        "returned_decomposition_differs_from_planted_count": 3,
+        "table_entries": 5,
+        "target_metadata_disclosure_status": "nominal post-evaluation disclosure only; no §9 verdict was issued",
+        "unique_decomposition_target_fraction_of_full_group": 0.21052631578947367,
+        "unique_decomposition_targets": 4
       },
+      "factor_base_discrete_logs": "ell_i=i+1 known by construction; no LA recovery was performed",
+      "factor_base_points": [
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          9,
+          16
+        ]
+      ],
+      "factor_base_selection_rule": "F_i=[i+1]P for i=0..4; fixed multiples, not x<f and not a seeded subset (off-spec toy fixture)",
       "factor_base_size": 5,
+      "instance_size_status": "toy, out-of-range: p=17 is outside §3 p in [2^20,2^48]",
       "novel_dec_oracle_supplied": false,
+      "order_certificate": {
+        "2n_gt_p_plus_1_plus_2sqrtp": true,
+        "enumerated_order": 19,
+        "hasse_integer_square_check": "(p+1-n)^2=1 <= 4p=68",
+        "order_prime": true
+      },
       "summands": 2
     },
     "m3": {
       "comparison_verdict": "BASELINE_ONLY; no DEC advantage or recovery claim",
       "cost_vector": {
         "algorithmic_table_bytes": 392,
-        "descent_group_ops_per_verified_target": 2,
-        "failed_candidates": 12,
+        "algorithmic_table_bytes_scope": "point keys, Vec headers and stored complement indices; allocator/BTreeMap overhead excluded",
+        "decomposition_sum_check_group_ops_per_checked_target": 2,
+        "decomposition_sum_check_status": "re-verification of the subset sum, not IC descent; hypothetical downstream cost only",
+        "failed_candidate_check_accounting": "every failed target bills all f anchor subtractions/lookups",
+        "failed_candidate_checks": 55,
+        "failed_targets": 11,
+        "linear_algebra_lower_bound_status": "hypothetical only; factor-base logarithms are known by construction",
         "linear_algebra_lower_bound_w_f_squared": 100,
         "linear_algebra_measured": null,
         "linear_algebra_status": "BLOCKED: no sparse LA benchmark requested",
-        "per_call_group_ops_accounting_upper_bound": 25,
+        "per_call_group_ops_accounting_upper_bound": 5,
         "process_measurements": {
           "currency": "exact deterministic operation counts only",
           "peak_rss_bytes": null,
@@ -633,262 +835,204 @@
           "wall_clock_seconds": null,
           "wall_clock_status": "BLOCKED: benchmarks were not requested"
         },
-        "setup_group_ops_including_factor_base_and_target_generation": 153
+        "setup_group_ops_itemized": {
+          "direct_table_construction": 10,
+          "factor_base_generation": 13,
+          "in_spec_census_target_generation": 83,
+          "out_of_spec_zero_control_generation": 0,
+          "planted_target_generation": 30,
+          "public_instance_validation": 7
+        },
+        "setup_group_ops_total": 143
       },
       "curve": "y^2=x^3+2x+2/F17; exact enumeration gives prime #E=19",
       "direct_pdp": {
         "all_planted_decompose": true,
         "analytic_distinct_summand_heuristic": 0.5263157894736842,
-        "empirical_unique_decomposition_fraction": 0.3684210526315789,
-        "events": [
+        "baseline_algorithm": "DEC-S m=3: hashed pair sums; subtract each F_k and look up a disjoint pair",
+        "census_interval_status": "not a sampling CI: exhaustive population census of scalars 1..18",
+        "census_rate": 0.3888888888888889,
+        "census_targets": 18,
+        "census_verified": 7,
+        "census_wilson_95_descriptive": [
+          0.2030524657216362,
+          0.613809583977621
+        ],
+        "collisions": [
           {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": null,
-            "index": 0,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 16
-            },
-            "target": [
-              10,
-              11
+            "subset_indices": [
+              [
+                0,
+                1,
+                4
+              ],
+              [
+                0,
+                2,
+                3
+              ]
             ],
-            "target_generation_group_ops": 5,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": null,
-            "index": 1,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 0
-            },
-            "target": null,
-            "target_generation_group_ops": 0,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": [
-              1,
-              1,
-              1,
-              0,
-              0
-            ],
-            "index": 2,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 6
-            },
-            "target": [
-              16,
-              13
-            ],
-            "target_generation_group_ops": 4,
-            "verified": true
-          },
-          {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": null,
-            "index": 3,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 4
-            },
-            "target": [
-              3,
-              1
-            ],
-            "target_generation_group_ops": 3,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": null,
-            "index": 4,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 5
-            },
-            "target": [
-              9,
-              16
-            ],
-            "target_generation_group_ops": 4,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": [
-              1,
-              0,
-              0,
-              1,
-              1
-            ],
-            "index": 5,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 10
-            },
-            "target": [
-              7,
-              11
-            ],
-            "target_generation_group_ops": 5,
-            "verified": true
-          },
-          {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": null,
-            "index": 6,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 14
-            },
-            "target": [
-              9,
-              1
-            ],
-            "target_generation_group_ops": 6,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": [
-              0,
-              0,
-              1,
-              1,
-              1
-            ],
-            "index": 7,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 12
-            },
-            "target": [
-              0,
-              11
-            ],
-            "target_generation_group_ops": 5,
-            "verified": true
-          },
-          {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": null,
-            "index": 8,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 3
-            },
-            "target": [
-              10,
-              6
-            ],
-            "target_generation_group_ops": 3,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": null,
-            "index": 9,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 2
-            },
-            "target": [
-              6,
-              3
-            ],
-            "target_generation_group_ops": 2,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": null,
-            "index": 10,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 18
-            },
-            "target": [
-              5,
-              16
-            ],
-            "target_generation_group_ops": 6,
-            "verified": false
-          },
-          {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": [
-              1,
-              1,
-              0,
-              0,
-              1
-            ],
-            "index": 11,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 8
-            },
             "target": [
               13,
               7
             ],
-            "target_generation_group_ops": 4,
-            "verified": true
+            "target_scalar": 8
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "subset_indices": [
+              [
+                0,
+                2,
+                4
+              ],
+              [
+                1,
+                2,
+                3
+              ]
+            ],
+            "target": [
+              7,
+              6
+            ],
+            "target_scalar": 9
+          },
+          {
+            "subset_indices": [
+              [
+                0,
+                3,
+                4
+              ],
+              [
+                1,
+                2,
+                4
+              ]
+            ],
+            "target": [
+              7,
+              11
+            ],
+            "target_scalar": 10
+          }
+        ],
+        "decomposition_check_semantics": "the single-implementation verifier checks the point sum, not equality with planted indices",
+        "events": [
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
             "decomposition": null,
-            "index": 12,
-            "revealed_after_verdict": {
-              "class": "uniform",
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 0
+            },
+            "index": 0,
+            "population_role": "out-of-spec Q=O control; excluded from rates",
+            "target": null,
+            "target_generation_group_ops": 0,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
               "scalar": 17
             },
+            "index": 1,
+            "population_role": "in-spec exhaustive census",
             "target": [
               6,
               14
             ],
             "target_generation_group_ops": 6,
-            "verified": false
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
             "decomposition": null,
-            "index": 13,
-            "revealed_after_verdict": {
-              "class": "uniform",
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 3
+            },
+            "index": 2,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              10,
+              6
+            ],
+            "target_generation_group_ops": 3,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
               "scalar": 15
             },
+            "index": 3,
+            "population_role": "in-spec exhaustive census",
             "target": [
               3,
               16
             ],
             "target_generation_group_ops": 7,
-            "verified": false
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
-            "decomposition": null,
-            "index": 14,
-            "revealed_after_verdict": {
-              "class": "uniform",
-              "scalar": 1
-            },
-            "target": [
-              5,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
+            "decomposition": [
+              1,
+              0,
+              0,
+              1,
               1
             ],
-            "target_generation_group_ops": 1,
-            "verified": false
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 10
+            },
+            "index": 4,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              7,
+              11
+            ],
+            "target_generation_group_ops": 5,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
+            "decomposition": [
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 8
+            },
+            "index": 5,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              13,
+              7
+            ],
+            "target_generation_group_ops": 4,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               0,
@@ -896,20 +1040,119 @@
               0,
               1
             ],
-            "index": 15,
-            "revealed_after_verdict": {
-              "class": "uniform",
+            "disclosed_after_evaluation": {
+              "class": "census",
               "scalar": 9
             },
+            "index": 6,
+            "population_role": "in-spec exhaustive census",
             "target": [
               7,
               6
             ],
             "target_generation_group_ops": 5,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
+            "decomposition": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 6
+            },
+            "index": 7,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              16,
+              13
+            ],
+            "target_generation_group_ops": 4,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
+            "decomposition": [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 12
+            },
+            "index": 8,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              0,
+              11
+            ],
+            "target_generation_group_ops": 5,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 5
+            },
+            "index": 9,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              9,
+              16
+            ],
+            "target_generation_group_ops": 4,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 4
+            },
+            "index": 10,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              3,
+              1
+            ],
+            "target_generation_group_ops": 3,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 1
+            },
+            "index": 11,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              5,
+              1
+            ],
+            "target_generation_group_ops": 1,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               1,
@@ -917,20 +1160,22 @@
               1,
               0
             ],
-            "index": 16,
-            "revealed_after_verdict": {
-              "class": "uniform",
+            "disclosed_after_evaluation": {
+              "class": "census",
               "scalar": 7
             },
+            "index": 12,
+            "population_role": "in-spec exhaustive census",
             "target": [
               0,
               6
             ],
             "target_generation_group_ops": 5,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               0,
               1,
@@ -938,35 +1183,107 @@
               1,
               1
             ],
-            "index": 17,
-            "revealed_after_verdict": {
-              "class": "uniform",
+            "disclosed_after_evaluation": {
+              "class": "census",
               "scalar": 11
             },
+            "index": 13,
+            "population_role": "in-spec exhaustive census",
             "target": [
               13,
               10
             ],
             "target_generation_group_ops": 6,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
             "decomposition": null,
-            "index": 18,
-            "revealed_after_verdict": {
-              "class": "uniform",
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 16
+            },
+            "index": 14,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              10,
+              11
+            ],
+            "target_generation_group_ops": 5,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 18
+            },
+            "index": 15,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              5,
+              16
+            ],
+            "target_generation_group_ops": 6,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 14
+            },
+            "index": 16,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              9,
+              1
+            ],
+            "target_generation_group_ops": 6,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
+              "scalar": 2
+            },
+            "index": 17,
+            "population_role": "in-spec exhaustive census",
+            "target": [
+              6,
+              3
+            ],
+            "target_generation_group_ops": 2,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
+          },
+          {
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": false,
+            "decomposition": null,
+            "disclosed_after_evaluation": {
+              "class": "census",
               "scalar": 13
             },
+            "index": 18,
+            "population_role": "in-spec exhaustive census",
             "target": [
               16,
               4
             ],
             "target_generation_group_ops": 6,
-            "verified": false
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               1,
@@ -974,8 +1291,7 @@
               0,
               0
             ],
-            "index": 0,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 0,
@@ -983,15 +1299,18 @@
                 2
               ]
             },
+            "index": 19,
+            "population_role": "exhaustive_planted_census",
             "target": [
               16,
               13
             ],
             "target_generation_group_ops": 3,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               1,
@@ -999,8 +1318,7 @@
               1,
               0
             ],
-            "index": 1,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 0,
@@ -1008,15 +1326,18 @@
                 3
               ]
             },
+            "index": 20,
+            "population_role": "exhaustive_planted_census",
             "target": [
               0,
               6
             ],
             "target_generation_group_ops": 3,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               1,
@@ -1024,8 +1345,7 @@
               0,
               1
             ],
-            "index": 2,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 0,
@@ -1033,15 +1353,18 @@
                 4
               ]
             },
+            "index": 21,
+            "population_role": "exhaustive_planted_census",
             "target": [
               13,
               7
             ],
             "target_generation_group_ops": 3,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               1,
@@ -1049,8 +1372,7 @@
               0,
               1
             ],
-            "index": 3,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 0,
@@ -1058,15 +1380,18 @@
                 3
               ]
             },
+            "index": 22,
+            "population_role": "exhaustive_planted_census",
             "target": [
               13,
               7
             ],
             "target_generation_group_ops": 3,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               0,
@@ -1074,8 +1399,7 @@
               0,
               1
             ],
-            "index": 4,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 0,
@@ -1083,15 +1407,18 @@
                 4
               ]
             },
+            "index": 23,
+            "population_role": "exhaustive_planted_census",
             "target": [
               7,
               6
             ],
             "target_generation_group_ops": 3,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               0,
@@ -1099,8 +1426,7 @@
               1,
               1
             ],
-            "index": 5,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 0,
@@ -1108,15 +1434,18 @@
                 4
               ]
             },
+            "index": 24,
+            "population_role": "exhaustive_planted_census",
             "target": [
               7,
               11
             ],
             "target_generation_group_ops": 3,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               0,
@@ -1124,8 +1453,7 @@
               0,
               1
             ],
-            "index": 6,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 1,
@@ -1133,15 +1461,18 @@
                 3
               ]
             },
+            "index": 25,
+            "population_role": "exhaustive_planted_census",
             "target": [
               7,
               6
             ],
             "target_generation_group_ops": 3,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               1,
               0,
@@ -1149,8 +1480,7 @@
               1,
               1
             ],
-            "index": 7,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 1,
@@ -1158,15 +1488,18 @@
                 4
               ]
             },
+            "index": 26,
+            "population_role": "exhaustive_planted_census",
             "target": [
               7,
               11
             ],
             "target_generation_group_ops": 3,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               0,
               1,
@@ -1174,8 +1507,7 @@
               1,
               1
             ],
-            "index": 8,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 1,
@@ -1183,15 +1515,18 @@
                 4
               ]
             },
+            "index": 27,
+            "population_role": "exhaustive_planted_census",
             "target": [
               13,
               10
             ],
             "target_generation_group_ops": 3,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           },
           {
-            "candidate_group_ops_including_failure": 25,
+            "candidate_group_ops_including_failure": 5,
+            "checked_single_implementation": true,
             "decomposition": [
               0,
               0,
@@ -1199,8 +1534,7 @@
               1,
               1
             ],
-            "index": 9,
-            "revealed_after_verdict": {
+            "disclosed_after_evaluation": {
               "class": "planted",
               "indices": [
                 2,
@@ -1208,33 +1542,110 @@
                 4
               ]
             },
+            "index": 28,
+            "population_role": "exhaustive_planted_census",
             "target": [
               0,
               11
             ],
             "target_generation_group_ops": 3,
-            "verified": true
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement"
           }
         ],
+        "out_of_spec_zero_control_excluded_from_rates": true,
+        "planted_population_status": "all C(5,m) subsets; exhaustive, not secret and not a sampling CI",
         "planted_targets": 10,
         "planted_verified": 10,
-        "planted_wilson_95": [
+        "planted_wilson_95_descriptive": [
           0.7224672001371107,
           1.0
         ],
+        "reachable_target_fraction_of_full_group": 0.3684210526315789,
+        "reachable_targets": 7,
+        "returned_decomposition_differs_from_planted": [
+          {
+            "planted_indices": [
+              0,
+              2,
+              3
+            ],
+            "returned_indices": [
+              0,
+              1,
+              4
+            ]
+          },
+          {
+            "planted_indices": [
+              1,
+              2,
+              3
+            ],
+            "returned_indices": [
+              0,
+              2,
+              4
+            ]
+          },
+          {
+            "planted_indices": [
+              1,
+              2,
+              4
+            ],
+            "returned_indices": [
+              0,
+              3,
+              4
+            ]
+          }
+        ],
+        "returned_decomposition_differs_from_planted_count": 3,
         "table_entries": 7,
-        "uniform_rate": 0.3684210526315789,
-        "uniform_targets": 19,
-        "uniform_verified": 7,
-        "uniform_wilson_95": [
-          0.19149512745135075,
-          0.5896046683519692
-        ]
+        "target_metadata_disclosure_status": "nominal post-evaluation disclosure only; no §9 verdict was issued",
+        "unique_decomposition_target_fraction_of_full_group": 0.21052631578947367,
+        "unique_decomposition_targets": 4
       },
+      "factor_base_discrete_logs": "ell_i=i+1 known by construction; no LA recovery was performed",
+      "factor_base_points": [
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          9,
+          16
+        ]
+      ],
+      "factor_base_selection_rule": "F_i=[i+1]P for i=0..4; fixed multiples, not x<f and not a seeded subset (off-spec toy fixture)",
       "factor_base_size": 5,
+      "instance_size_status": "toy, out-of-range: p=17 is outside §3 p in [2^20,2^48]",
       "novel_dec_oracle_supplied": false,
+      "order_certificate": {
+        "2n_gt_p_plus_1_plus_2sqrtp": true,
+        "enumerated_order": 19,
+        "hasse_integer_square_check": "(p+1-n)^2=1 <= 4p=68",
+        "order_prime": true
+      },
       "summands": 3
     }
+  },
+  "fixture_hashes": {
+    "q_instances_sha256": "85c109ab410deb7c3116e3abb7bed3f4e1f28b6596fe573dc138a6baadb449b6",
+    "qrel_planted_supplied_psi_sha256": "fac7686223f1ba9856af485880b88dcf7d0923447276012b07cd6cd734c42733",
+    "qrel_random_supplied_psi_sha256": "667752ca2a96efcd21906dd87ce0e13443d2a53813f102a17b651bd3c13c36d0"
   },
   "full_gates": {
     "recovery_ran": false,
@@ -1246,7 +1657,7 @@
   "mlsel": {
     "C0": null,
     "C1": null,
-    "base_rate": 0.0,
+    "base_rate": null,
     "label_shuffle_null": {
       "performed_retrains": 0,
       "permutation_p_value": null,
@@ -1256,31 +1667,284 @@
     "ml_metrics_are_evidence": false,
     "required_lift": null,
     "required_precision": null,
-    "status": "N/A: nothing to select (p_0 is zero or unmeasurable)"
+    "status": "N/A: not claimed (§1: MLSEL iff claimed); no measured p_0"
   },
+  "panel_implementation_status": "panel not implemented",
   "q_instances": [
     {
+      "H_cert_coordinate_bit_cap": 16777216,
+      "a_invariants": [
+        0,
+        0,
+        1,
+        -1,
+        0
+      ],
       "basis_points_exactly_on_curve": true,
+      "basis_provenance": {
+        "U": [
+          [
+            1
+          ]
+        ],
+        "U_determinant": 1,
+        "U_in_GL_r_Z_checked": true,
+        "displayed_basis_points": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "drafted_basis_equals_U_times_displayed": true,
+        "kind": "displayed"
+      },
+      "drafted_basis_points": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "exact_nontorsion_check": {
+        "all_pass": true,
+        "arithmetic": "exact BigInt short-model Jacobian coordinates",
+        "basis_multiplier_nonidentity": [
+          true
+        ],
+        "multiplier": 2520
+      },
       "label": "37a1",
       "rank": 1,
-      "rank_and_basis_provenance": "external-table fact; not recomputed here"
+      "rank_torsion_and_generator_status": "external-table facts; not recomputed here",
+      "retrieval_date": "2026-12-18",
+      "retrieval_provenance": "date and external-table facts recorded in PROTOCOL.md; not retrieved by this program",
+      "short_model": {
+        "A": -16,
+        "B": 16,
+        "basis_images": [
+          [
+            "0",
+            "4"
+          ]
+        ],
+        "displayed_basis_images": [
+          [
+            "0",
+            "4"
+          ]
+        ],
+        "images_exactly_on_curve": true,
+        "transform": "X=4x; Y=4(2y+1)"
+      },
+      "source_label": "LMFDB ec_q 37.a1",
+      "torsion_order": 1
     },
     {
+      "H_cert_coordinate_bit_cap": 16777216,
+      "a_invariants": [
+        0,
+        1,
+        1,
+        -2,
+        0
+      ],
       "basis_points_exactly_on_curve": true,
+      "basis_provenance": {
+        "U": [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "U_determinant": -1,
+        "U_in_GL_r_Z_checked": true,
+        "displayed_basis_points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "drafted_basis_equals_U_times_displayed": true,
+        "kind": "alternative"
+      },
+      "drafted_basis_points": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "exact_nontorsion_check": {
+        "all_pass": true,
+        "arithmetic": "exact BigInt short-model Jacobian coordinates",
+        "basis_multiplier_nonidentity": [
+          true,
+          true
+        ],
+        "multiplier": 2520
+      },
       "label": "389a1",
       "rank": 2,
-      "rank_and_basis_provenance": "external-table fact; not recomputed here"
+      "rank_torsion_and_generator_status": "external-table facts; not recomputed here",
+      "retrieval_date": "2026-12-18",
+      "retrieval_provenance": "date and external-table facts recorded in PROTOCOL.md; not retrieved by this program",
+      "short_model": {
+        "A": -3024,
+        "B": 46224,
+        "basis_images": [
+          [
+            "-24",
+            "324"
+          ],
+          [
+            "12",
+            "108"
+          ]
+        ],
+        "displayed_basis_images": [
+          [
+            "12",
+            "108"
+          ],
+          [
+            "48",
+            "108"
+          ]
+        ],
+        "images_exactly_on_curve": true,
+        "transform": "X=36x+12; Y=108(2y+1)"
+      },
+      "source_label": "LMFDB ec_q 389.a1",
+      "torsion_order": 1
     },
     {
+      "H_cert_coordinate_bit_cap": 16777216,
+      "a_invariants": [
+        0,
+        0,
+        1,
+        -7,
+        6
+      ],
       "basis_points_exactly_on_curve": true,
+      "basis_provenance": {
+        "U": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "U_determinant": 1,
+        "U_in_GL_r_Z_checked": true,
+        "displayed_basis_points": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ],
+          [
+            "0",
+            "2"
+          ]
+        ],
+        "drafted_basis_equals_U_times_displayed": true,
+        "kind": "alternative"
+      },
+      "drafted_basis_points": [
+        [
+          "-2",
+          "3"
+        ],
+        [
+          "-1",
+          "3"
+        ],
+        [
+          "0",
+          "2"
+        ]
+      ],
+      "exact_nontorsion_check": {
+        "all_pass": true,
+        "arithmetic": "exact BigInt short-model Jacobian coordinates",
+        "basis_multiplier_nonidentity": [
+          true,
+          true,
+          true
+        ],
+        "multiplier": 2520
+      },
       "label": "5077a1",
       "rank": 3,
-      "rank_and_basis_provenance": "external-table fact; not recomputed here"
+      "rank_torsion_and_generator_status": "external-table facts; not recomputed here",
+      "retrieval_date": "2026-12-18",
+      "retrieval_provenance": "date and external-table facts recorded in PROTOCOL.md; not retrieved by this program",
+      "short_model": {
+        "A": -112,
+        "B": 400,
+        "basis_images": [
+          [
+            "-8",
+            "28"
+          ],
+          [
+            "-4",
+            "28"
+          ],
+          [
+            "0",
+            "20"
+          ]
+        ],
+        "displayed_basis_images": [
+          [
+            "4",
+            "4"
+          ],
+          [
+            "8",
+            "4"
+          ],
+          [
+            "0",
+            "20"
+          ]
+        ],
+        "images_exactly_on_curve": true,
+        "transform": "X=4x; Y=4(2y+1)"
+      },
+      "source_label": "LMFDB ec_q 5077.a1",
+      "torsion_order": 1
     }
   ],
   "qrel": {
-    "panel_status": "PASS_FIXTURE_ONLY",
+    "panel_status": "PASS_FIXTURE_ONLY (389a1, k=4; Stage-1 acceptance NOT MET)",
     "planted": {
+      "H_cert_coordinate_bit_cap": 16777216,
       "a_max": 1048576,
       "approximate_data_status": "supplied rational fixture; not computed canonical heights or elliptic logs",
       "certified_hnf": [
@@ -1297,6 +1961,7 @@
           -1
         ]
       ],
+      "claim_scope": "exact BigInt/BigRational LLL+HNF on supplied lattice input; synthesized-psi stability is plumbing evidence only",
       "cost": {
         "algorithmic_table_bytes": null,
         "all_candidates": 8,
@@ -1314,9 +1979,29 @@
         },
         "setup_lll_swaps": 0
       },
+      "guard_bits": 16,
       "hnf_matches": true,
       "lll_arithmetic": "BigInt basis and BigRational Gram-Schmidt; delta=99/100",
       "name": "389a1-planted-K[[7,-11]]",
+      "planted_basis_and_K": {
+        "K": [
+          [
+            7,
+            -11
+          ]
+        ],
+        "basis_points": [
+          [
+            "-1",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "convention": "P2=7*B0-11*B1; planted lattice row [-K|e]=[-7,11,1]"
+      },
       "planted_hnf": [
         [
           7,
@@ -1324,101 +2009,237 @@
           -1
         ]
       ],
-      "random_control_zero_certified": true,
+      "psi_2Pi_convention_applies": false,
+      "psi_2Pi_convention_status": "not applied: supplied values are not elliptic logarithms and no real period was computed",
+      "psi_effective_bits": 4096,
+      "psi_source": "supplied dyadic rational fixture values; no AGM, elliptic-log, or canonical-height pipeline ran",
+      "rung_bits": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "rung_widths_rejected_above_psi_effective_bits": true,
       "rungs": [
         {
           "candidates": 2,
           "certified_stabling_events": 0,
           "certified_unique_so_far": 0,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                7,
+                -11,
+                -1
+              ],
+              "error_bound_E": "19/1208925819614629174706176",
+              "k": 0,
+              "ladder_stable": false,
+              "residual_rho": "0",
+              "residual_within_256E": true
+            },
+            {
+              "a": [
+                8,
+                -1,
+                0
+              ],
+              "error_bound_E": "153/1208925819614629174706176",
+              "k": 144,
+              "ladder_stable": false,
+              "residual_rho": "9/1152921504606846976",
+              "residual_within_256E": false
+            }
+          ],
           "failed_candidates": 2,
           "ladder_stable": 0,
           "lll_swaps": 4,
           "precision_bits": 64,
           "rung": 0,
           "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
         },
         {
           "candidates": 1,
           "certified_stabling_events": 0,
           "certified_unique_so_far": 0,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                7,
+                -11,
+                -1
+              ],
+              "error_bound_E": "19/22300745198530623141535718272648361505980416",
+              "k": 0,
+              "ladder_stable": false,
+              "residual_rho": "0",
+              "residual_within_256E": true
+            }
+          ],
           "failed_candidates": 1,
           "ladder_stable": 0,
           "lll_swaps": 7,
           "precision_bits": 128,
           "rung": 1,
           "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
         },
         {
           "candidates": 1,
           "certified_stabling_events": 1,
           "certified_unique_so_far": 1,
-          "failed_candidates": 0,
-          "ladder_stable": 1,
-          "lll_swaps": 7,
-          "precision_bits": 192,
-          "rung": 2,
-          "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
-        },
-        {
-          "candidates": 1,
-          "certified_stabling_events": 1,
-          "certified_unique_so_far": 1,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                7,
+                -11,
+                -1
+              ],
+              "error_bound_E": "19/7588550360256754183279148073529370729071901715047420004889892225542594864082845696",
+              "k": 0,
+              "ladder_stable": true,
+              "residual_rho": "0",
+              "residual_within_256E": true
+            }
+          ],
           "failed_candidates": 0,
           "ladder_stable": 1,
           "lll_swaps": 7,
           "precision_bits": 256,
-          "rung": 3,
+          "rung": 2,
           "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
         },
         {
           "candidates": 1,
           "certified_stabling_events": 1,
           "certified_unique_so_far": 1,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                7,
+                -11,
+                -1
+              ],
+              "error_bound_E": "19/878694100496718043517683302282418331810487718418343092402491322775749527474899974671687634004666183037093927858109549828751614463963730408009475621262727315456",
+              "k": 0,
+              "ladder_stable": true,
+              "residual_rho": "0",
+              "residual_within_256E": true
+            }
+          ],
           "failed_candidates": 0,
           "ladder_stable": 1,
           "lll_swaps": 7,
           "precision_bits": 512,
-          "rung": 4,
+          "rung": 3,
           "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
         },
         {
           "candidates": 1,
           "certified_stabling_events": 1,
           "certified_unique_so_far": 1,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                7,
+                -11,
+                -1
+              ],
+              "error_bound_E": "19/11781361728633673532894774498354952494238773929196300355071513798753168641589311119865182769801300280680127783231251635087526446289021607771691249214388576215221396663491984443067742263787264024212477244347842938066577043117995647400274369612403653814737339068225047641453182709824206687753689912418253153056587776",
+              "k": 0,
+              "ladder_stable": true,
+              "residual_rho": "0",
+              "residual_within_256E": true
+            }
+          ],
           "failed_candidates": 0,
           "ladder_stable": 1,
           "lll_swaps": 7,
           "precision_bits": 1024,
-          "rung": 5,
+          "rung": 4,
           "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
         },
         {
           "candidates": 1,
           "certified_stabling_events": 1,
           "certified_unique_so_far": 1,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                7,
+                -11,
+                -1
+              ],
+              "error_bound_E": "19/2117927309889438174459650158668673971679664712562473961529694317938255799180846097576571791705565656756303820286977508605566619428486573004887697154798274682593665179143438079868940959769536240470986433389138252154587854840962728339822221350566374307960038742559051287290680173628035288832904554028985901745564177753025304488882010507612295626414894352651145842398187071689918132565341655148151347141946711521751440013293116283787565541117240665991000726780856711985700908873208313264547895818776171214908852966565917355871174476978782118754092657304498165222185509547752135370035591813854143984012876422254401698572271616",
+              "k": 0,
+              "ladder_stable": true,
+              "residual_rho": "0",
+              "residual_within_256E": true
+            }
+          ],
+          "failed_candidates": 0,
+          "ladder_stable": 1,
+          "lll_swaps": 7,
+          "precision_bits": 2048,
+          "rung": 5,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
+        },
+        {
+          "candidates": 1,
+          "certified_stabling_events": 1,
+          "certified_unique_so_far": 1,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                7,
+                -11,
+                -1
+              ],
+              "error_bound_E": "19/68445069732292362678550705649524695536760537025569343431261125560497203312823989492044713946971999983428574033637491529350353612844944169845603440253427074855466236414768578451233937171046971363454357996296991291891798431458768502500382125873206828564270803104943551550015671418232413166925773392025880428982235232788924844339816407380148941003134039060173518884243157578092316263446767197730518829740447207252642462847352039960379177965178838885302040992165989013848615620553938938647927229712496858776833279261646282385780442085051388778065958786410528848040328747179581476059611024615823427820755070123520466421272183171530464351075161563469421518658131346731676349386795844742545845465611310197744364379851022344177845200955581101505432159086156942658389351257285203760530907744160419338635375694547158110386472161207576558809448587130529099794538754765004210661814807751545523442263154829218042438001036224293511949628757957439699710633572558555150140274981198251114696533593030399806634013607501812053996330513574084619686973962526355171937537724790986936925970320384649646540083524862111968566765871048188564498804231669218139002567239146086471165739093354968985745927255915987673520729016351983759267610217985365796661113017860096",
+              "k": 0,
+              "ladder_stable": true,
+              "residual_rho": "0",
+              "residual_within_256E": true
+            }
+          ],
           "failed_candidates": 0,
           "ladder_stable": 1,
           "lll_swaps": 7,
           "precision_bits": 4096,
           "rung": 6,
           "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
         }
       ],
       "security_claim": false,
-      "status": "PASS_FIXTURE_ONLY"
+      "status": "PASS_FIXTURE_ONLY",
+      "unit_controls": {
+        "all_zero_relation_rejected": true,
+        "period_row_cannot_certify": true
+      }
     },
     "random_matched": {
+      "H_cert_coordinate_bit_cap": 16777216,
       "a_max": 1048576,
       "approximate_data_status": "supplied rational fixture; not computed canonical heights or elliptic logs",
       "certified_hnf": [],
       "certified_relations": [],
+      "claim_scope": "exact BigInt/BigRational LLL+HNF on supplied lattice input; synthesized-psi stability is plumbing evidence only",
       "cost": {
         "algorithmic_table_bytes": null,
         "all_candidates": 14,
@@ -1436,124 +2257,354 @@
         },
         "setup_lll_swaps": 0
       },
-      "hnf_matches": true,
+      "guard_bits": 16,
+      "hnf_matches": null,
       "lll_arithmetic": "BigInt basis and BigRational Gram-Schmidt; delta=99/100",
       "name": "389a1-random-matched-independent-fixture",
       "planted_hnf": null,
+      "psi_2Pi_convention_applies": false,
+      "psi_2Pi_convention_status": "not applied: supplied values are not elliptic logarithms and no real period was computed",
+      "psi_effective_bits": 4096,
+      "psi_source": "supplied dyadic rational fixture values; no AGM, elliptic-log, or canonical-height pipeline ran",
       "random_control_zero_certified": true,
+      "rung_bits": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "rung_widths_rejected_above_psi_effective_bits": true,
       "rungs": [
         {
           "candidates": 2,
           "certified_stabling_events": 0,
           "certified_unique_so_far": 0,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                0,
+                13
+              ],
+              "error_bound_E": "1/75557863725914323419136",
+              "k": 3,
+              "ladder_stable": false,
+              "residual_rho": "3/18446744073709551616",
+              "residual_within_256E": false
+            },
+            {
+              "a": [
+                7,
+                0
+              ],
+              "error_bound_E": "9/1208925819614629174706176",
+              "k": 2,
+              "ladder_stable": false,
+              "residual_rho": "1/9223372036854775808",
+              "residual_within_256E": false
+            }
+          ],
           "failed_candidates": 2,
           "ladder_stable": 0,
           "lll_swaps": 5,
           "precision_bits": 64,
           "rung": 0,
           "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
         },
         {
           "candidates": 2,
           "certified_stabling_events": 0,
           "certified_unique_so_far": 0,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                7,
+                -13
+              ],
+              "error_bound_E": "25/22300745198530623141535718272648361505980416",
+              "k": -5,
+              "ladder_stable": false,
+              "residual_rho": "5/340282366920938463463374607431768211456",
+              "residual_within_256E": false
+            },
+            {
+              "a": [
+                7,
+                0
+              ],
+              "error_bound_E": "11/22300745198530623141535718272648361505980416",
+              "k": 4,
+              "ladder_stable": false,
+              "residual_rho": "1/85070591730234615865843651857942052864",
+              "residual_within_256E": false
+            }
+          ],
           "failed_candidates": 2,
           "ladder_stable": 0,
           "lll_swaps": 5,
           "precision_bits": 128,
           "rung": 1,
           "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
         },
         {
           "candidates": 2,
           "certified_stabling_events": 0,
           "certified_unique_so_far": 0,
-          "failed_candidates": 2,
-          "ladder_stable": 0,
-          "lll_swaps": 5,
-          "precision_bits": 192,
-          "rung": 2,
-          "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
-        },
-        {
-          "candidates": 2,
-          "certified_stabling_events": 0,
-          "certified_unique_so_far": 0,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                0,
+                13
+              ],
+              "error_bound_E": "1/474284397516047136454946754595585670566993857190463750305618264096412179005177856",
+              "k": 3,
+              "ladder_stable": false,
+              "residual_rho": "3/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+              "residual_within_256E": false
+            },
+            {
+              "a": [
+                7,
+                0
+              ],
+              "error_bound_E": "9/7588550360256754183279148073529370729071901715047420004889892225542594864082845696",
+              "k": 2,
+              "ladder_stable": false,
+              "residual_rho": "1/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+              "residual_within_256E": false
+            }
+          ],
           "failed_candidates": 2,
           "ladder_stable": 0,
           "lll_swaps": 5,
           "precision_bits": 256,
-          "rung": 3,
+          "rung": 2,
           "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
         },
         {
           "candidates": 2,
           "certified_stabling_events": 0,
           "certified_unique_so_far": 0,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                7,
+                -13
+              ],
+              "error_bound_E": "25/878694100496718043517683302282418331810487718418343092402491322775749527474899974671687634004666183037093927858109549828751614463963730408009475621262727315456",
+              "k": -5,
+              "ladder_stable": false,
+              "residual_rho": "5/13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096",
+              "residual_within_256E": false
+            },
+            {
+              "a": [
+                7,
+                0
+              ],
+              "error_bound_E": "11/878694100496718043517683302282418331810487718418343092402491322775749527474899974671687634004666183037093927858109549828751614463963730408009475621262727315456",
+              "k": 4,
+              "ladder_stable": false,
+              "residual_rho": "1/3351951982485649274893506249551461531869841455148098344430890360930441007518386744200468574541725856922507964546621512713438470702986642486608412251521024",
+              "residual_within_256E": false
+            }
+          ],
           "failed_candidates": 2,
           "ladder_stable": 0,
           "lll_swaps": 5,
           "precision_bits": 512,
-          "rung": 4,
+          "rung": 3,
           "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
         },
         {
           "candidates": 2,
           "certified_stabling_events": 0,
           "certified_unique_so_far": 0,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                0,
+                13
+              ],
+              "error_bound_E": "1/736335108039604595805923406147184530889923370574768772191969612422073040099331944991573923112581267542507986451953227192970402893063850485730703075899286013451337291468249027691733891486704001513279827771740183629161065194874727962517148100775228363421083691764065477590823919364012917984605619526140822066036736",
+              "k": 3,
+              "ladder_stable": false,
+              "residual_rho": "3/179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+              "residual_within_256E": false
+            },
+            {
+              "a": [
+                7,
+                0
+              ],
+              "error_bound_E": "9/11781361728633673532894774498354952494238773929196300355071513798753168641589311119865182769801300280680127783231251635087526446289021607771691249214388576215221396663491984443067742263787264024212477244347842938066577043117995647400274369612403653814737339068225047641453182709824206687753689912418253153056587776",
+              "k": 2,
+              "ladder_stable": false,
+              "residual_rho": "1/89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608",
+              "residual_within_256E": false
+            }
+          ],
           "failed_candidates": 2,
           "ladder_stable": 0,
           "lll_swaps": 5,
           "precision_bits": 1024,
-          "rung": 5,
+          "rung": 4,
           "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
         },
         {
           "candidates": 2,
           "certified_stabling_events": 0,
           "certified_unique_so_far": 0,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                7,
+                -13
+              ],
+              "error_bound_E": "25/2117927309889438174459650158668673971679664712562473961529694317938255799180846097576571791705565656756303820286977508605566619428486573004887697154798274682593665179143438079868940959769536240470986433389138252154587854840962728339822221350566374307960038742559051287290680173628035288832904554028985901745564177753025304488882010507612295626414894352651145842398187071689918132565341655148151347141946711521751440013293116283787565541117240665991000726780856711985700908873208313264547895818776171214908852966565917355871174476978782118754092657304498165222185509547752135370035591813854143984012876422254401698572271616",
+              "k": -5,
+              "ladder_stable": false,
+              "residual_rho": "5/32317006071311007300714876688669951960444102669715484032130345427524655138867890893197201411522913463688717960921898019494119559150490921095088152386448283120630877367300996091750197750389652106796057638384067568276792218642619756161838094338476170470581645852036305042887575891541065808607552399123930385521914333389668342420684974786564569494856176035326322058077805659331026192708460314150258592864177116725943603718461857357598351152301645904403697613233287231227125684710820209725157101726931323469678542580656697935045997268352998638215525166389437335543602135433229604645318478604952148193555853611059596230656",
+              "residual_within_256E": false
+            },
+            {
+              "a": [
+                7,
+                0
+              ],
+              "error_bound_E": "11/2117927309889438174459650158668673971679664712562473961529694317938255799180846097576571791705565656756303820286977508605566619428486573004887697154798274682593665179143438079868940959769536240470986433389138252154587854840962728339822221350566374307960038742559051287290680173628035288832904554028985901745564177753025304488882010507612295626414894352651145842398187071689918132565341655148151347141946711521751440013293116283787565541117240665991000726780856711985700908873208313264547895818776171214908852966565917355871174476978782118754092657304498165222185509547752135370035591813854143984012876422254401698572271616",
+              "k": 4,
+              "ladder_stable": false,
+              "residual_rho": "1/8079251517827751825178719172167487990111025667428871008032586356881163784716972723299300352880728365922179490230474504873529889787622730273772038096612070780157719341825249022937549437597413026699014409596016892069198054660654939040459523584619042617645411463009076260721893972885266452151888099780982596380478583347417085605171243696641142373714044008831580514519451414832756548177115078537564648216044279181485900929615464339399587788075411476100924403308321807806781421177705052431289275431732830867419635645164174483761499317088249659553881291597359333885900533858307401161329619651238037048388963402764899057664",
+              "residual_within_256E": false
+            }
+          ],
+          "failed_candidates": 2,
+          "ladder_stable": 0,
+          "lll_swaps": 5,
+          "precision_bits": 2048,
+          "rung": 5,
+          "stable_but_uncertified": 0,
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
+        },
+        {
+          "candidates": 2,
+          "certified_stabling_events": 0,
+          "certified_unique_so_far": 0,
+          "extracted_a_k_residuals_and_bounds": [
+            {
+              "a": [
+                0,
+                13
+              ],
+              "error_bound_E": "1/4277816858268272667409419103095293471047533564098083964453820347531075207051499343252794621685749998964285877102343220584397100802809010615350215015839192178466639775923036153202121073190435710215897374768561955743237401966173031406273882867075426785266925194058971971875979463639525822932860837001617526811389702049307802771238525461259308812695877441260844930265197348630769766465422949858157426858777950453290153927959502497523698622823677430331377562010374313365538476284621183665495451857031053673552079953852892649111277630315711798629122424150658053002520546698723842253725689038488964238797191882720029151329511448220654021942197597716838844916133209170729771836674740296409115341600706887359022773740688896511115325059723818844089509942884808916149334453580325235033181734010026208664710980909197381899154510075473534925590536695658068737158672172812763166363425484471595215141447176826127652375064764018344496851797372339981231914598284909696883767186324890694668533349564399987914625850468863253374770657098380288730435872657897198246096107799436683557873145024040602908755220303881998035422866940511785281175264479326133687660452446630404447858693334685561609120453494749229595045563521998984954225638624085362291319563616256",
+              "k": 3,
+              "ladder_stable": false,
+              "residual_rho": "3/1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190336",
+              "residual_within_256E": false
+            },
+            {
+              "a": [
+                7,
+                0
+              ],
+              "error_bound_E": "9/68445069732292362678550705649524695536760537025569343431261125560497203312823989492044713946971999983428574033637491529350353612844944169845603440253427074855466236414768578451233937171046971363454357996296991291891798431458768502500382125873206828564270803104943551550015671418232413166925773392025880428982235232788924844339816407380148941003134039060173518884243157578092316263446767197730518829740447207252642462847352039960379177965178838885302040992165989013848615620553938938647927229712496858776833279261646282385780442085051388778065958786410528848040328747179581476059611024615823427820755070123520466421272183171530464351075161563469421518658131346731676349386795844742545845465611310197744364379851022344177845200955581101505432159086156942658389351257285203760530907744160419338635375694547158110386472161207576558809448587130529099794538754765004210661814807751545523442263154829218042438001036224293511949628757957439699710633572558555150140274981198251114696533593030399806634013607501812053996330513574084619686973962526355171937537724790986936925970320384649646540083524862111968566765871048188564498804231669218139002567239146086471165739093354968985745927255915987673520729016351983759267610217985365796661113017860096",
+              "k": 2,
+              "ladder_stable": false,
+              "residual_rho": "1/522194440706576253345876355358312191289982124523691890192116741641976953985778728424413405967498779170445053357219631418993786719092896803631618043925682638972978488271854999170180795067191859157214035005927973113188159419698856372836167342172293308748403954352901852035642024370059304557233988891799014503343469488440893892973452815095130470299789726716411734651513348221529512507986199933857107770846917779942645743159118957217248367043905936319748237550094520674504208530837546834166925275516486044134775384991808184705966507606898412918594045916828375610659246423184062775112999150206172392431297837246097308511903252956622805412865917690043804311051417135098849101156584508839003337597742539960818209685142687562392007453579567729991395256699805775897135553415567045292136442139895777424891477161767258532611634530697452993846501061481697843891439474220308003706472837459911525285821188577408160690315522951458068463354171428220365223949985950890732881736611925133626529949897998045399734600887312408859224933727829625089164535236559716582775403784110923285873186648442456409760158728501220463308455437074192539205964902261490928669488824051563042951500651206733594863336608245755565801460390869016718045121902354170201577095168",
+              "residual_within_256E": false
+            }
+          ],
           "failed_candidates": 2,
           "ladder_stable": 0,
           "lll_swaps": 5,
           "precision_bits": 4096,
           "rung": 6,
           "stable_but_uncertified": 0,
-          "stable_but_uncertified_vectors": []
+          "stable_but_uncertified_vectors": [],
+          "uncertifiable_within_budget": 0
         }
       ],
       "security_claim": false,
-      "status": "PASS_FIXTURE_ONLY"
+      "status": "PASS_FIXTURE_ONLY",
+      "unit_controls": {
+        "all_zero_relation_rejected": true,
+        "period_row_cannot_certify": true
+      }
     },
     "real_height_cross_check": "BLOCKED: canonical heights are not computed",
-    "security_claim": false
+    "security_claim": false,
+    "stage_1_acceptance_gap": "only 389a1 at k=4 ran; all three fixtures for every k=4..10 and dual-verifier differential tests are required",
+    "stage_1_acceptance_met": false
   },
   "replay": {
     "bit_exact": true,
     "candidate_hashes_verdicts_and_cost_counters_replayed": true,
-    "canonical_core_blake3": "31072ed8d9ec598bd0fc1b68c28493e9c39a19528fd348866b81f0b9e8eee7f0",
-    "independent_signature": false
+    "canonical_core_blake3": "9f374bf83259c503969e6529d9370707e117836a1799f9353e4db548d86d121b",
+    "independent_signature": false,
+    "regenerated_from": {
+      "H_code_sha256": "f13a8670a5359fed6c311f95d97b7fc56dea23272d0f9ec14947c99d28d816f7",
+      "H_pre_sha256": "88f0879f09125d090e15a4079d9cabf17a3c9c13643e5e64d7e3de46b49700a8",
+      "committed_targets": "none",
+      "fixture_hashes": {
+        "q_instances_sha256": "85c109ab410deb7c3116e3abb7bed3f4e1f28b6596fe573dc138a6baadb449b6",
+        "qrel_planted_supplied_psi_sha256": "fac7686223f1ba9856af485880b88dcf7d0923447276012b07cd6cd734c42733",
+        "qrel_random_supplied_psi_sha256": "667752ca2a96efcd21906dd87ce0e13443d2a53813f102a17b651bd3c13c36d0"
+      }
+    },
+    "status": "REPLAY_OK_FIXTURE_ONLY (self-replay; unsigned)",
+    "unsigned": true
   },
   "schema": "high-risk-relation-oracles-fixture/v1",
   "secrecy": {
-    "combined_seed_revealed_after_verdict": "ab0b7dd301225577711af4824696f523e019a5ac38f76951549c61eb4272cb9f",
+    "combined_seed_revealed_after_evaluation": "ab0b7dd301225577711af4824696f523e019a5ac38f76951549c61eb4272cb9f",
+    "decoy_1_stream_key_revealed_after_evaluation": "378ac73191694810e99917381fd840a01c96699f8860084923b573d7c8548172",
+    "decoy_2_stream_key_revealed_after_evaluation": "5591bb653f2997df73052eb59d6034b8cf8356127d239e961384648938e76a0f",
     "decoy_and_planted_blind_statistical_comparison": "BLOCKED with full statistical gates",
-    "decoy_independent_seed_revealed_after_verdict": "a9f2add09866cefbd3be536c3dfbdd1903e78443793ae211562d1cf26755b3ec",
+    "disclosure_status": "post-evaluation fixture disclosure; no §9 verdict was issued",
     "oracle_accepts_target_class_or_seed": false,
     "proposer_commitment_sha256": "070d94ee8bbd9a7ddc26678cf2a184bf7d77e0f6505aa6829d7c2f7253317fb0",
+    "proposer_seed_revealed_after_evaluation_hex": "686967682d7269736b2d72656c6174696f6e2d6f7261636c65732f70726f706f7365722f7631",
     "public_instance_contains_secret": false,
-    "rng": "ChaCha20Rng from SHA256(verifier_seed || proposer_seed)",
-    "verifier_commitment_sha256": "ff3860912689a5a24ce7b2e06a366d1ee4c68cac12cacc4c67341f13ad6ab7cc"
+    "rng": "rand_chacha::ChaCha20Rng djb layout (64-bit counter/64-bit stream), keyed per label; not §2 IETF 96-bit-nonce/32-bit-counter layout",
+    "seed_construction": "seed=SHA256(verifier_seed || proposer_seed); stream_key=SHA256(seed || label)",
+    "stream_labels": [
+      "instance",
+      "target-x",
+      "oracle",
+      "split",
+      "shuffle",
+      "decoy-1",
+      "decoy-2"
+    ],
+    "verifier_commitment_sha256": "ff3860912689a5a24ce7b2e06a366d1ee4c68cac12cacc4c67341f13ad6ab7cc",
+    "verifier_seed_revealed_after_evaluation_hex": "686967682d7269736b2d72656c6174696f6e2d6f7261636c65732f76657269666965722f7631"
   },
   "standing": "pcc:unverified; producer self-check, not an independent execution verdict",
   "status": "BLOCKED",
+  "verdict_status": "no §9 verdict issued (no committed-target run; INCONCLUSIVE not applicable)",
+  "verifier": {
+    "dual_implementation_agreement": false,
+    "finite_field": "single affine implementation; no §4 dual-implementation agreement",
+    "implementation_sha256": "f13a8670a5359fed6c311f95d97b7fc56dea23272d0f9ec14947c99d28d816f7",
+    "independent_verifier_hashes": null,
+    "rational": "single exact BigInt/BigRational implementation"
+  },
   "xfer": {
-    "recoveries": 0,
-    "status": "BLOCKED"
+    "recoveries": null,
+    "status": "BLOCKED: cell not run; DEC was the selected cell"
   }
 }
