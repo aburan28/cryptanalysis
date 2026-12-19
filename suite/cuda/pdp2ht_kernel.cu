@@ -510,9 +510,21 @@ struct WarpWorkspace {
 /* ==========================================================================
  * Mode A: Batch-of-targets kernel (1 warp per target S)
  * Dynamic shared memory: 2 * nb * 256 * sizeof(uint64_t) bytes for HT & syn.
+ * Occupancy tuning: pdp2ht_launch_batch caps the grid at a persistent size
+ * (sm_count * cudaOccupancyMaxActiveBlocksPerMultiprocessor) and
+ * __launch_bounds__(128, 5) keeps the kernel to 84 registers (<= 102 =
+ * 65,536 / (5 * 128)), eliminating the partial-wave tail (25% of cycles in
+ * the baseline profile). 5 blocks/SM fit the 100 KB carveout only with a
+ * build that defines PDP2HT_MAX_D=32: the batch kernel's static smem is
+ * 6,656 B then (vs 7,424 B at the default 40, via WarpWorkspace::sub), and
+ * with the driver's 1 KB/block reservation plus the 12,288 B dynamic LUTs
+ * at n=23 that is 19,968 B/block => 5 blocks (99,840 B <= 102,400); at
+ * MAX_D=40 it is 20,736 B/block => only 4 blocks. Measured 1.08x in 3/3
+ * interleaved A/B rounds on RTX PRO 4500 (sm_120), n=23, l=12, d=11,
+ * 4096 targets, all verifications passing.
  * ========================================================================== */
 template <bool SMALL_N>
-__global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 2)
+__global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
     pdp2ht_batch_kernel_impl(int n, uint64_t mod, int l, const uint64_t *__restrict__ d_basis,
                              const uint64_t *__restrict__ d_ht_sq,
                              const uint64_t *__restrict__ d_checks, int nchk, uint64_t trrow,
@@ -844,9 +856,30 @@ extern "C" cudaError_t pdp2ht_launch_batch(int n, uint64_t mod, int l, const uin
     int nb = (n + 7) >> 3;
     size_t smem = (size_t)(2 * nb * 256) * sizeof(uint64_t);
     int threads = PDP2HT_WARPS_PER_BLOCK * 32;
-    int blocks = (grid_blocks > 0)
-                     ? grid_blocks
-                     : ((count + PDP2HT_WARPS_PER_BLOCK - 1) / PDP2HT_WARPS_PER_BLOCK);
+    if (grid_blocks <= 0) {
+        /* Persistent grid: fill the machine exactly once (no partial wave).
+         * The kernel is grid-stride over targets, so extra targets per warp
+         * are handled by the outer loop. */
+        static int sm_count = 0;
+        if (sm_count == 0) {
+            cudaDeviceProp prop;
+            cudaGetDeviceProperties(&prop, 0);
+            sm_count = prop.multiProcessorCount;
+        }
+        int occ = 0;
+        if (n <= 32) {
+            cudaOccupancyMaxActiveBlocksPerMultiprocessor(
+                &occ, (void *)pdp2ht::pdp2ht_batch_kernel_impl<true>, threads, smem);
+        } else {
+            cudaOccupancyMaxActiveBlocksPerMultiprocessor(
+                &occ, (void *)pdp2ht::pdp2ht_batch_kernel_impl<false>, threads, smem);
+        }
+        if (occ < 1) occ = 1;
+        int persist = sm_count * occ;
+        int full = (count + PDP2HT_WARPS_PER_BLOCK - 1) / PDP2HT_WARPS_PER_BLOCK;
+        grid_blocks = full < persist ? full : persist;
+    }
+    int blocks = grid_blocks;
     if (blocks < 1) blocks = 1;
 
     uint64_t mask = (n == 64) ? ~0ULL : ((1ULL << n) - 1ULL);
