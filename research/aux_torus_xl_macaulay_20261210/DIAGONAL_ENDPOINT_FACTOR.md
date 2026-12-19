@@ -81,6 +81,20 @@ discriminant condition `2*a-3*u^2=0` for `C2`, was checked for the degree-54
 off-line curves `(2,5)` and `(120,130)` and for degree-55 controls; it does not
 separate them.
 
+Resultant check (2026-12-19): for `Q=u^3+a*u+b ≠ 0`,
+
+```text
+Res_x(C0,C2) = 16*Q^2 * C2( B(u)/(4Q) ).
+```
+
+Evaluating this resultant at all rational diagonal roots for `p=191` did not
+separate the degree-54 pair `(2,5),(120,130)` from degree-55 controls: it is
+nonzero at every root for both. It can also vanish without a degree drop — for
+`(a,b)=(0,100)` the `u=0` data have `B=0` and `C2(0)=a/2=0`, yet the
+reconstruction remained degree 55. So `Res_x(C0,C2)` is not the degree-54
+separator. The degree-54 phenomenon should be treated as modulus-specific or
+lower-order until reproduced over a second split modulus.
+
 For P-256, `a=-3` and `b ≠ 0`. The `u=±1` lines intersect at `b=±2`, both
 singular (`4a^3+27b^2=0`), and `b=0` is false. So the explicit rational
 diagonal factors do not certify a nonsingular P-256 exceptional curve by
