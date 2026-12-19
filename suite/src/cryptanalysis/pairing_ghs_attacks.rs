@@ -105,16 +105,16 @@ impl MovLedger {
 /// In a nondegenerate symmetric image, `z = e(G,G)^a` has the explicit
 /// unconstrained preimage `( [a]G, G )`.  This is a bilinearity witness, not a
 /// discrete logarithm recovery and not a fixed-point inversion algorithm.
-pub fn unconstrained_pairing_preimage_exponent(z: u64, base_pairing: u64, r: u64) -> Option<u64> {
-    if z % r == 0 || base_pairing % r == 0 {
+pub fn unconstrained_pairing_preimage_exponent(z: u64, base_pairing: u64, p: u64) -> Option<u64> {
+    if z % p == 0 || base_pairing % p == 0 {
         return None;
     }
     let mut z_power = 1;
-    for a in 0..r {
-        if z_power == z % r {
+    for a in 0..p {
+        if z_power == z % p {
             return Some(a);
         }
-        z_power = ((z_power as u128 * (base_pairing % r) as u128) % r as u128) as u64;
+        z_power = ((z_power as u128 * (base_pairing % p) as u128) % p as u128) as u64;
     }
     None
 }
