@@ -251,6 +251,7 @@ pub mod p256_isogeny_cover;
 pub mod p256_structural;
 pub mod pc_degree_avg;
 pub mod pc_degree_harness;
+pub mod pencils_jets_ribbons_sat_covers;
 pub mod petit_quisquater;
 pub mod plane_quartic_pic;
 pub mod plane_quartic_transfer;
