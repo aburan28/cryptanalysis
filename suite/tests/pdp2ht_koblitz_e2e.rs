@@ -1779,6 +1779,28 @@ fn resolve_hit_relation(
         return None;
     }
     let inv = field.inv(den);
+    resolve_relation_with_inv(field, a2, i1, i2, x1, y1, x2, y2, tx, ty, inv)
+}
+
+/// Relation resolution after the slope denominator's inverse is known:
+/// the four sign combinations in reference iteration order. Shared by
+/// `resolve_hit_relation` (per-hit inverse) and
+/// `resolve_hit_relations_batched` (batched inverse) so the check logic
+/// and order are literally one copy. `inv` is the inverse of `x1 ^ x2`.
+#[inline]
+fn resolve_relation_with_inv(
+    field: &Gf2n,
+    a2: u64,
+    i1: usize,
+    i2: usize,
+    x1: u64,
+    y1: u64,
+    x2: u64,
+    y2: u64,
+    tx: u64,
+    ty: u64,
+    inv: u64,
+) -> Option<(usize, i8, usize, i8)> {
     // s = add(p1, p2), inlined from the affine branch of `add`.
     let lam_s = field.mul(y1 ^ y2, inv);
     let xs = field.sqr(lam_s) ^ lam_s ^ x1 ^ x2 ^ a2;
@@ -1801,6 +1823,79 @@ fn resolve_hit_relation(
         return Some((i1, -1, i2, -1));
     }
     None
+}
+
+/// K22: resolve a batch of hits with one Montgomery batch inversion of the
+/// slope denominators instead of one full field inversion per hit (the
+/// per-hit `field.inv` measured 45% of the resolve cost at n29). Each
+/// hit's resolution is a pure function of its own data, so resolving the
+/// batched subset and consuming the results in hit order produces the
+/// identical relation sequence as the per-hit path; `batch_inv` is
+/// bit-identical to per-element `field.inv` (the field inverse is unique in
+/// GF(2^n); guarded by `batch_inv_matches_per_element_reference`). Hits that
+/// are not clean case-2 hits — missing FB entries, i1 == i2 (doubling
+/// check), or a zero slope denominator — fall back to `resolve_hit_relation`
+/// so every hit takes the same code path it would have taken serially.
+fn resolve_hit_relations_batched(
+    inst: &Pdp2htInstance,
+    hits: &[Pdp2htHit],
+    xs: &[u64],
+    ys: &[u64],
+) -> Vec<Option<(usize, i8, usize, i8)>> {
+    let field = &inst.curve.field;
+    let mut results: Vec<Option<(usize, i8, usize, i8)>> = vec![None; hits.len()];
+
+    // Classify: only hits with two distinct, present FB indices and a
+    // nonzero slope denominator join the inversion batch; everything else
+    // resolves through the per-hit path immediately.
+    let mut batch: Vec<(usize, usize, usize)> = Vec::with_capacity(hits.len()); // (slot, i1, i2)
+    let mut dens: Vec<u64> = Vec::with_capacity(hits.len());
+    for (k, hit) in hits.iter().enumerate() {
+        let ti = hit.target_idx as usize;
+        let (i1, i2) = (inst.fb_index(hit.x1), inst.fb_index(hit.x2));
+        match (i1, i2) {
+            (Some(i1), Some(i2)) if i1 != i2 => {
+                let (x1, _) = inst.fb_points[i1];
+                let (x2, _) = inst.fb_points[i2];
+                let den = x1 ^ x2;
+                if den != 0 {
+                    batch.push((k, i1, i2));
+                    dens.push(den);
+                } else {
+                    results[k] = resolve_hit_relation(inst, *hit, xs[ti], ys[ti]);
+                }
+            }
+            // fb_index miss (resolve_hit_relation's `?` yields None) or the
+            // i1 == i2 doubling check: keep the per-hit path.
+            _ => results[k] = resolve_hit_relation(inst, *hit, xs[ti], ys[ti]),
+        }
+    }
+
+    if !dens.is_empty() {
+        let mut prefix = Vec::new();
+        field.batch_inv(&mut dens, &mut prefix);
+    }
+    for (entry, &inv) in batch.iter().zip(dens.iter()) {
+        let (k, i1, i2) = *entry;
+        let hit = hits[k];
+        let (x1, y1) = inst.fb_points[i1];
+        let (x2, y2) = inst.fb_points[i2];
+        let ti = hit.target_idx as usize;
+        results[k] = resolve_relation_with_inv(
+            field,
+            inst.curve.a2,
+            i1,
+            i2,
+            x1,
+            y1,
+            x2,
+            y2,
+            xs[ti],
+            ys[ti],
+            inv,
+        );
+    }
+    results
 }
 
 fn sign_to_mod(s: i8, r: u64) -> u64 {
@@ -1933,13 +2028,11 @@ where
                 raw_hits += hits.len();
 
                 let t_la = Instant::now();
-                for hit in hits {
-                    let ti = hit.target_idx as usize;
-                    if let Some((i1, s1, i2, s2)) =
-                        resolve_hit_relation(inst, hit, xs[ti], ys[ti])
-                    {
+                let resolved = resolve_hit_relations_batched(inst, &hits, &xs, &ys);
+                for (hit, res) in hits.into_iter().zip(resolved) {
+                    if let Some((i1, s1, i2, s2)) = res {
                         let terms = vec![(i1, sign_to_mod(s1, r)), (i2, sign_to_mod(s2, r))];
-                        solver.insert_relation(terms, scalars[ti]);
+                        solver.insert_relation(terms, scalars[hit.target_idx as usize]);
                     }
                 }
                 solution = solver.solve();
@@ -1975,11 +2068,11 @@ where
             raw_hits += hits.len();
 
             let t_la = Instant::now();
-            for hit in hits {
-                let ti = hit.target_idx as usize;
-                if let Some((i1, s1, i2, s2)) = resolve_hit_relation(inst, hit, xs[ti], ys[ti]) {
+            let resolved = resolve_hit_relations_batched(inst, &hits, &xs, &ys);
+            for (hit, res) in hits.into_iter().zip(resolved) {
+                if let Some((i1, s1, i2, s2)) = res {
                     let terms = vec![(i1, sign_to_mod(s1, r)), (i2, sign_to_mod(s2, r))];
-                    solver.insert_relation(terms, scalars[ti]);
+                    solver.insert_relation(terms, scalars[hit.target_idx as usize]);
                 }
             }
             solution = solver.solve();
@@ -2329,4 +2422,98 @@ fn gpu_koblitz_n19_n23_n29_end_to_end() {
     run_gpu_e2e_benchmark(19, MOD_N19, 8, 4_096, 256);
     run_gpu_e2e_benchmark(23, MOD_N23, 9, 32_768, 512);
     run_gpu_e2e_benchmark(29, MOD_N29, 12, 262_144, 1_024);
+}
+
+/// K22 bit-identity: the batched resolver must return exactly the per-hit
+/// resolver's results — same Some/None, same indices, same signs — over
+/// synthetic hits exercising all four sign combinations, the i1 == i2
+/// doubling check, FB misses, and non-matching targets, on all three fields.
+#[test]
+fn k22_batched_resolver_matches_per_hit() {
+    for (n, mod_full) in [(19u32, MOD_N19), (23, MOD_N23), (29, MOD_N29)] {
+        let curve = KoblitzCurve::new(n, mod_full, 1);
+        let inst = Pdp2htInstance::build_geometric(curve, 12);
+        let m = inst.fb_points.len();
+
+        // An x-coordinate guaranteed to miss the FB table: an actual
+        // non-FB entry, or — if every slot is filled — an out-of-range one.
+        let miss_x = (1..inst.x_to_fb.len())
+            .find(|&x| inst.x_to_fb[x] == u32::MAX)
+            .map_or(u64::MAX, |x| x as u64);
+
+        let mut state = 0x9e37_79b9_7f4a_7c15u64 ^ (n as u64);
+        let mut rnd = || {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            state
+        };
+
+        const N_HITS: usize = 6_000;
+        let mut hits = Vec::with_capacity(N_HITS);
+        let mut xs = Vec::with_capacity(N_HITS);
+        let mut ys = Vec::with_capacity(N_HITS);
+        for j in 0..N_HITS {
+            let i1 = (rnd() % m as u64) as usize;
+            // Every 7th hit reuses the same FB point (i1 == i2, doubling
+            // check); every 11th hit uses an x that is not in the FB table.
+            let i2 = if j % 7 == 0 { i1 } else { (rnd() % m as u64) as usize };
+            let (x1, y1) = inst.fb_points[i1];
+            let (x2, y2) = inst.fb_points[i2];
+            let x1 = if j % 11 == 0 { miss_x } else { x1 };
+            let p1 = Point::Affine { x: x1, y: y1 };
+            let p2 = Point::Affine { x: x2, y: y2 };
+            let neg_p2 = Point::Affine { x: x2, y: x2 ^ y2 };
+            // Targets cover s, d, -d, -s, ±2P, a random non-matching point,
+            // and a miss coordinate; Inf maps to an unmatchable affine pair.
+            let target = match rnd() % 8 {
+                0 => inst.curve.add(p1, p2),
+                1 => inst.curve.add(p1, neg_p2),
+                2 => inst.curve.neg(inst.curve.add(p1, p2)),
+                3 => inst.curve.neg(inst.curve.add(p1, neg_p2)),
+                4 => inst.curve.double(p1),
+                5 => inst.curve.neg(inst.curve.double(p1)),
+                6 => Point::Affine {
+                    x: rnd() % (1u64 << n),
+                    y: rnd() % (1u64 << n),
+                },
+                _ => Point::Affine { x: miss_x, y: 0 },
+            };
+            let (tx, ty) = match target {
+                Point::Affine { x, y } => (x, y),
+                Point::Inf => (u64::MAX, u64::MAX),
+            };
+            hits.push(Pdp2htHit {
+                target_idx: j as u32,
+                eps: 0,
+                u: 0,
+                x1,
+                x2,
+            });
+            xs.push(tx);
+            ys.push(ty);
+        }
+
+        let per_hit: Vec<Option<(usize, i8, usize, i8)>> = hits
+            .iter()
+            .map(|h| {
+                resolve_hit_relation(
+                    &inst,
+                    *h,
+                    xs[h.target_idx as usize],
+                    ys[h.target_idx as usize],
+                )
+            })
+            .collect();
+        let batched = resolve_hit_relations_batched(&inst, &hits, &xs, &ys);
+        assert_eq!(per_hit, batched, "n={n}: batched resolver diverged from per-hit");
+
+        // The comparison must not be vacuous: matching targets across all
+        // sign combinations resolve on both paths.
+        let n_some = per_hit.iter().filter(|r| r.is_some()).count();
+        assert!(
+            n_some >= N_HITS / 4,
+            "n={n}: only {n_some}/{N_HITS} hits resolved"
+        );
+    }
 }
