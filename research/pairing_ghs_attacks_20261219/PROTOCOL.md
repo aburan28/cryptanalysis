@@ -15,13 +15,13 @@ A bilinearity preimage is not scalar recovery. A pairing implementation alone le
 
 ## P1 — pairing semantic controls
 
-For a small cyclic toy pairing image, exhaust all exponents and verify nondegeneracy, bilinearity, the unconstrained-preimage construction, and the obstruction to fixed-point inversion when the target logarithm is unknown. Include the point at infinity, zero target, wrong subgroup, and degenerate pairing. Record group operations and extension-field operations separately.
+For a small cyclic toy pairing image, exhaust all exponents and verify nondegeneracy, bilinearity, and the known-exponent preimage identity. Treat that identity as a planted control: for arbitrary `z`, recovering `a` with `z=e(G,G)^a` is the target-group DLP, including when both pairing inputs may vary. Include the point at infinity, zero target, wrong subgroup, non-image target, and degenerate pairing. Record group operations and extension-field operations separately. Independent pairing verification and the full controls remain implementation requirements; the current arithmetic-only fixture does not satisfy them.
 
-Prediction: unconstrained inversion has an explicit witness in the symmetric nondegenerate image; fixed-point inversion remains a DLP. Falsifier: an alleged fixed-point witness that does not pair to the target under independent evaluation.
+Prediction: arbitrary unconstrained and fixed-point inversion both retain a target-group DLP obstruction. Falsifier: an alleged arbitrary-target witness that does not pair to the target under independent evaluation, or a claimed construction that secretly assumes the target logarithm.
 
 ## P2 — MOV/target-field ledger
 
-For each public toy curve, freeze `(E/F_q,G,Q,r,k)` and accept `Q` only by coordinates. Compute `k` exactly, clear cofactors, verify subgroup membership and `e(G,Q)=e(G,G)^d` only after recovery. Compare against same-target rho in the source group and the best applicable target-field DLP baseline. Charge pairing setup, Miller loop, final exponentiation, cofactor clearing, target-field arithmetic, memory, linear algebra/descent, and verification.
+For each public toy curve, freeze `(E/F_q,G,Q,r,k)` and accept `Q` only by coordinates. Compute `k` exactly, verify subgroup membership, and track every cofactor-clearing multiplier explicitly: replacing `Q` by `[h]Q` changes the recovery relation and must be accounted for rather than silently returning the original logarithm. Verify `e(G,Q)=e(G,G)^d` only after recovery. Compare against same-target rho in the source group and the best applicable target-field DLP baseline. Charge pairing setup, Miller loop, final exponentiation, cofactor clearing, target-field arithmetic, memory, linear algebra/descent, and verification.
 
 Prediction: the reduction changes the algorithm family, not the subgroup order. Falsifier: reporting `k log q` as the subgroup size or omitting final-exponentiation/target descent work.
 

@@ -4,9 +4,9 @@ Status: research proposals and scoped negatives only. No end-to-end attack, grow
 
 ## 1. Pairing-inversion semantics and degeneracy screen — highest information / lowest cost
 
-**Construction.** For nondegenerate `e:G×G→μ_r` and `z=e(G,G)^a`, unconstrained inversion has `([a]G,G)` as a witness. Fixed-`P` inversion instead asks for `x` with `e(P,G)^x=z`, a target-group DLP. Degenerate inputs, wrong subgroups, and `z∉〈e(G,G)〉` must be rejected rather than assigned a witness.
+**Construction.** For nondegenerate `e:G×G→μ_r`, a known representation `z=e(G,G)^a` tautologically gives `([a]G,G)`. For an arbitrary coordinate/group-encoding target `z`, recovering `a` is itself the target-group DLP. Allowing both inputs to vary does not remove that obstruction: fixing the second input to `G` is already a valid unrestricted inversion strategy. Degenerate inputs, wrong subgroups, and non-image targets must be rejected rather than assigned a witness.
 
-**Cost/baseline.** One exponentiation/scalar multiplication plus pairing verification for the unconstrained witness; fixed-point inversion retains the best target-group DLP and pairing costs. This is a correctness control, not a new attack.
+**Cost/baseline.** Known-exponent witnesses cost only scalar multiplication and verification, but are planted controls. Arbitrary-target unconstrained and fixed-point inversion retain the best applicable target-group DLP plus pairing costs. No easy general inversion or new attack is asserted.
 
 **Experiment/falsifier.** Exhaust a toy cyclic group, including zero, infinity, wrong-subgroup and non-image targets. Any claimed fixed-point witness is independently re-paired. This screen falsifies attempts to relabel bilinearity as recovery.
 
@@ -30,9 +30,9 @@ Status: research proposals and scoped negatives only. No end-to-end attack, grow
 
 ## 4. Norm/trace projected target relations with CRT recovery
 
-**Construction.** Project target-group equations through norms to subfields, solve compatible components, and reconstruct by CRT only when subgroup orders and kernels are explicit.
+**Construction.** First test the standard MOV obstruction: when `r | Φ_k(q)`, the norm to a proper subfield `F_{q^d}` can annihilate every element of `μ_r`, since `N(ζ)=ζ^((q^k-1)/(q^d-1))=1`. Only a non-annihilating projection with explicit subgroup orders and kernels may proceed to component solving and CRT reconstruction.
 
-**Cost/baseline.** Charge all norm maps, failed lifts, kernel searches, component solvers, and reconstruction. A smaller projected group is not automatically useful because information can be destroyed.
+**Cost/baseline.** Charge the annihilation screen, all norm maps, failed lifts, kernel searches, component solvers, and reconstruction. A smaller projected group is not automatically useful and can carry zero target information.
 
 **Experiment/falsifier.** Exhaust small extension fields and arbitrary target exponents. Reject whenever the target is not determined or total component cost exceeds direct solving.
 
