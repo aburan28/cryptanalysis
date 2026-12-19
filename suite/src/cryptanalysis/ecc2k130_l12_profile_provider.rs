@@ -1031,6 +1031,34 @@ mod tests {
     }
 
     #[test]
+    fn builds_real_family_branch_ordinates_for_real_ecc2k130_columns() {
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::{
+            build_ecc2k130_real_columns, public_curve_and_target,
+        };
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        let (curve, p, q) = public_curve_and_target();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let data = build_family_chart_data(ctx, &curve, &p, &q, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let ys = build_family_branch_ordinates(
+            ctx, &data, &anchor, &data.marks[0].zeta, 2,
+        ).unwrap();
+        assert_eq!(ys.len(), cols.s0);
+        assert!(ys[0][0].is_zero());
+        assert_eq!(ys[0][1].coeff[0], ctx.one());
+        for i in 1..cols.s0 {
+            assert_ne!(ys[i][0].coeff[0], ys[i][1].coeff[0], "branch {i}");
+        }
+    }
+
+    #[test]
     fn builds_real_family_branch_net_for_real_ecc2k130_columns() {
         use crate::cryptanalysis::ecc2k130_l12_real_columns::{
             build_ecc2k130_real_columns, public_curve_and_target,
