@@ -382,6 +382,165 @@ pub fn build_family_branch_ordinates<'a>(
     Ok(out)
 }
 
+fn pad_series_truncated<'a>(
+    ctx: F2Ctx<'a>,
+    f: &F2Series<'a>,
+    len: usize,
+) -> F2Series<'a> {
+    let mut out = F2Series::zero(ctx, len);
+    for i in 0..len.min(f.len()) {
+        out.coeff[i] = f.coeff[i].clone();
+    }
+    out
+}
+
+fn series_mul_x_pow<'a>(
+    ctx: F2Ctx<'a>,
+    f: &F2Series<'a>,
+    power: usize,
+    len: usize,
+) -> F2Series<'a> {
+    let mut out = F2Series::zero(ctx, len);
+    for i in 0..f.len() {
+        if i + power >= len { break; }
+        out.coeff[i + power] = f.coeff[i].clone();
+    }
+    out
+}
+
+/// Direct Lean `Degree.System.evaluate` recovery for small `s0`, `k`.
+///
+/// This is a faithful matrix-free-to-matrix implementation of
+/// `ECSolve.Degree.System.evaluate`: it builds the monomial basis of
+/// squarefree ordinate terms of weight at most `k`, forms the normalization
+/// plus branch-jet rows, solves the (possibly underdetermined) linear system
+/// over `F_{2^m}` and reads the numerator evaluation at `y0`.
+pub fn system_evaluate(
+    ctx: F2Ctx<'_>,
+    y0: &[F2mElement],
+    ys: &[[F2Series<'_>; 2]],
+    branch_values: &[F2Series<'_>],
+    k: usize,
+) -> Result<F2mElement, String> {
+    let s0 = y0.len();
+    if ys.len() != s0 {
+        return Err("system_evaluate: ys dimension mismatch".into());
+    }
+    let masks = 1usize << s0;
+    if branch_values.len() != masks {
+        return Err("system_evaluate: branch value count mismatch".into());
+    }
+    if s0 > 10 {
+        return Err("system_evaluate: s0 too large for explicit matrix".into());
+    }
+    let jet_rows = 2 * k + 1;
+    let series_len = jet_rows;
+    // Enumerate the fits terms (n, subset) with n + 2*|subset| <= k.
+    let mut terms: Vec<(usize, usize, F2mElement, Vec<F2Series<'_>>)> = Vec::new();
+    for deg in 0..=k {
+        for subset in 0..masks {
+            if deg + 2 * subset.count_ones() as usize > k {
+                continue;
+            }
+            let mut at_y0 = ctx.one();
+            for i in 0..s0 {
+                if ((subset >> i) & 1) == 1 {
+                    at_y0 = ctx.mul(&at_y0, &y0[i]);
+                }
+            }
+            let mut term_by_branch = Vec::with_capacity(masks);
+            for mask in 0..masks {
+                let mut f = F2Series::one(ctx, series_len);
+                for i in 0..s0 {
+                    if ((subset >> i) & 1) == 1 {
+                        let bit = if (mask >> i) & 1 == 1 { 1 } else { 0 };
+                        let fb = pad_series_truncated(ctx, &ys[i][bit], series_len);
+                        f = f.mul(&fb);
+                    }
+                }
+                f = series_mul_x_pow(ctx, &f, deg, series_len);
+                term_by_branch.push(f);
+            }
+            terms.push((deg, subset, at_y0, term_by_branch));
+        }
+    }
+    let n_terms = terms.len();
+    let cols = 2 * n_terms;
+    let rows = 1 + masks * jet_rows;
+    if cols == 0 {
+        return Err("system_evaluate: empty monomial basis".into());
+    }
+    let mut aug: Vec<Vec<F2mElement>> = (0..rows)
+        .map(|_| vec![ctx.zero(); cols + 1])
+        .collect();
+    // Row 0: denominator normalization at the destination.
+    for (ti, (_, _, at_y0, _)) in terms.iter().enumerate() {
+        // Column layout: false numerator columns then true denominator columns.
+        aug[0][ti] = ctx.zero();
+        aug[0][n_terms + ti] = at_y0.clone();
+    }
+    aug[0][cols] = ctx.one();
+    // Branch jet rows.
+    for mask in 0..masks {
+        let u = pad_series_truncated(ctx, &branch_values[mask], series_len);
+        for n in 0..jet_rows {
+            let r = 1 + mask * jet_rows + n;
+            for (ti, (_, _, _, term_by_branch)) in terms.iter().enumerate() {
+                let tf = &term_by_branch[mask];
+                // false numerator column: coefficient of term * 1
+                aug[r][ti] = tf.coeff[n].clone();
+                // true denominator column: coefficient of term * u
+                let prod = tf.mul(&u);
+                aug[r][n_terms + ti] = prod.coeff[n].clone();
+            }
+            aug[r][cols] = ctx.zero();
+        }
+    }
+    // RREF over F_{2^m}; choose free variables = 0.
+    let mut pivot_row = 0usize;
+    let mut is_pivot = vec![false; cols];
+    for col in 0..cols {
+        if pivot_row >= rows { break; }
+        let mut sel = pivot_row;
+        while sel < rows && aug[sel][col].is_zero() { sel += 1; }
+        if sel == rows { continue; }
+        aug.swap(pivot_row, sel);
+        let inv = ctx.inv(&aug[pivot_row][col]);
+        for j in col..=cols {
+            aug[pivot_row][j] = ctx.mul(&aug[pivot_row][j], &inv);
+        }
+        for r in 0..rows {
+            if r == pivot_row || aug[r][col].is_zero() { continue; }
+            let factor = aug[r][col].clone();
+            for j in col..=cols {
+                let term = ctx.mul(&factor, &aug[pivot_row][j]);
+                aug[r][j] = ctx.add(&aug[r][j], &term);
+            }
+        }
+        is_pivot[col] = true;
+        pivot_row += 1;
+    }
+    for r in pivot_row..rows {
+        if !aug[r][cols].is_zero() {
+            return Err("system_evaluate: inconsistent linear system".into());
+        }
+    }
+    let mut x = vec![ctx.zero(); cols];
+    let mut r = 0usize;
+    for col in 0..cols {
+        if is_pivot[col] {
+            x[col] = aug[r][cols].clone();
+            r += 1;
+        }
+    }
+    // Read numerator at the destination.
+    let mut out = ctx.zero();
+    for (ti, (_, _, at_y0, _)) in terms.iter().enumerate() {
+        out = ctx.add(&out, &ctx.mul(at_y0, &x[ti]));
+    }
+    Ok(out)
+}
+
 /// Build one genuine Lean `Family`-style branch path for the shifted real
 /// column family.
 ///
@@ -787,6 +946,37 @@ mod tests {
         constant_units.dedup();
         assert_eq!(constant_units.len(), cols.s0);
         let _ = ctx;
+    }
+
+    #[test]
+    fn system_evaluate_recovers_constant_and_ordinate_functions() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let s0 = 2usize;
+        let y0 = vec![ctx.zero(), ctx.one()];
+        let ys = [
+            [
+                F2Series::zero(ctx, 5),
+                F2Series::one(ctx, 5),
+            ],
+            [
+                F2Series::constant(ctx, 5, &ctx.one()),
+                F2Series::constant(ctx, 5, &F2mElement::from_biguint(&BigUint::from(3u8), 8)),
+            ],
+        ];
+        let masks = 1usize << s0;
+        let branch_one: Vec<F2Series> = (0..masks).map(|_| F2Series::one(ctx, 5)).collect();
+        let got = system_evaluate(ctx, &y0, &ys, &branch_one, 0).unwrap();
+        assert_eq!(got, ctx.one());
+        // f = y_1 has height 2; system recovers y0_1.
+        let mut branch_y = Vec::with_capacity(masks);
+        for mask in 0..masks {
+            let b1 = (mask >> 1) & 1;
+            branch_y.push(ys[1][b1].clone());
+        }
+        let got_y = system_evaluate(ctx, &y0, &ys, &branch_y, 2).unwrap();
+        assert_eq!(got_y, y0[1]);
     }
 
     #[test]
