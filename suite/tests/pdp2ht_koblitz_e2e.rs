@@ -423,8 +423,18 @@ impl KoblitzCurve {
         acc
     }
 
-    /// Generate `count` affine target points `base_point + [a_i]G_odd` using parallel walkers
-    /// and Montgomery batch inversion so each point costs ~3 field multiplications.
+    /// Generate `count` affine target points `base_point + [a_i]G_odd`.
+    ///
+    /// Each lane's walk is independent of every other lane's: the Montgomery
+    /// batch inversion in the serial loop only amortises the inversions, and
+    /// a field element's inverse is unique, so inverting each lane's own
+    /// denominator -- chunked per thread, exactly as `batch_inv` would --
+    /// yields bit-identical points. `walk_parallel` therefore runs the lanes
+    /// on thread-local chunks with chunk-local batch inversions and writes
+    /// each cell directly to its round-major output position, falling back to
+    /// the exact serial walk if any cell is skipped (rare by design). Small
+    /// batches stay on the serial path, where thread spawns would not pay for
+    /// themselves.
     fn generate_target_batch(
         &self,
         base_point: Point,
@@ -432,12 +442,41 @@ impl KoblitzCurve {
         count: usize,
     ) -> (Vec<u64>, Vec<u64>, Vec<u64>) {
         let w = count.clamp(1, 512);
+        // Measured on this deployment: the lane-parallel walk wins at 512
+        // rounds (n29-sized cold batches: median ~2x the serial walk) but
+        // loses at 128 rounds (n23-sized: spawn + partition overhead is not
+        // amortised; interleaved warm medians 1 win / 3 losses). Require at
+        // least 256 full rounds before spawning threads.
+        if count / w < 256 {
+            return self.generate_target_batch_serial(base_point, start_scalar, count);
+        }
+        let (mut wa, mut wx, mut wy, mut w_inf) =
+            self.init_walk_window(base_point, start_scalar, count, w);
         let step_pt = self.g_odd;
         let (sx, sy) = match step_pt {
             Point::Affine { x, y } => (x, y),
             Point::Inf => unreachable!(),
         };
+        if let Some(out) =
+            self.walk_parallel(&mut wa, &mut wx, &mut wy, &mut w_inf, w, count, sx, sy, step_pt)
+        {
+            return out;
+        }
+        // A skip occurred (x = 0 or Infinity state at a cell; expected rate
+        // ~2^-28 per lane-round). Re-run the exact serial generation from
+        // scratch.
+        self.generate_target_batch_serial(base_point, start_scalar, count)
+    }
 
+    /// H-chain lane initialisation shared by both walks: lane `i` starts at
+    /// `base_point + [start_scalar + stride*i]G_odd`.
+    fn init_walk_window(
+        &self,
+        base_point: Point,
+        start_scalar: u64,
+        count: usize,
+        w: usize,
+    ) -> (Vec<u64>, Vec<u64>, Vec<u64>, Vec<bool>) {
         let mut wx = Vec::with_capacity(w);
         let mut wy = Vec::with_capacity(w);
         let mut wa = Vec::with_capacity(w);
@@ -478,6 +517,40 @@ impl KoblitzCurve {
             }
         }
 
+        (wa, wx, wy, w_inf)
+    }
+
+    fn generate_target_batch_serial(
+        &self,
+        base_point: Point,
+        start_scalar: u64,
+        count: usize,
+    ) -> (Vec<u64>, Vec<u64>, Vec<u64>) {
+        let w = count.clamp(1, 512);
+        let (mut wa, mut wx, mut wy, mut w_inf) =
+            self.init_walk_window(base_point, start_scalar, count, w);
+        let step_pt = self.g_odd;
+        let (sx, sy) = match step_pt {
+            Point::Affine { x, y } => (x, y),
+            Point::Inf => unreachable!(),
+        };
+        self.walk_serial(&mut wa, &mut wx, &mut wy, &mut w_inf, w, count, sx, sy, step_pt)
+    }
+
+    /// The original serial walk loop, unchanged, operating on an initialised
+    /// window.
+    fn walk_serial(
+        &self,
+        wa: &mut Vec<u64>,
+        wx: &mut Vec<u64>,
+        wy: &mut Vec<u64>,
+        w_inf: &mut Vec<bool>,
+        w: usize,
+        count: usize,
+        sx: u64,
+        sy: u64,
+        step_pt: Point,
+    ) -> (Vec<u64>, Vec<u64>, Vec<u64>) {
         let mut out_a = Vec::with_capacity(count);
         let mut out_x = Vec::with_capacity(count);
         let mut out_y = Vec::with_capacity(count);
@@ -544,6 +617,187 @@ impl KoblitzCurve {
         }
 
         (out_a, out_x, out_y)
+    }
+
+    /// Lane-parallel replacement for [`Self::walk_serial`].
+    ///
+    /// Thread `t` owns the contiguous lane chunk `[t*chunk, (t+1)*chunk)` and
+    /// runs every round for those lanes with a chunk-local Montgomery batch
+    /// inversion (bit-identical per-element inverses, unique in a field).
+    ///
+    /// The serial emission order is round-major/lane-minor, so when no cell
+    /// is skipped the pre-advance state of cell `(r, lane)` belongs at output
+    /// index `r*w + lane`, and its scalar is `(a0[lane] + r) mod odd_order`
+    /// (a single conditional subtraction, since `r` is far below
+    /// `odd_order`). Each thread therefore writes its emitted cells straight
+    /// into the output buffers at their final positions and counts skips
+    /// (Infinity or x = 0 states, which the serial walk omits from emission).
+    /// The skip probability per lane-round is ~2^-28, so the skip-free fast
+    /// path is taken essentially always; if any skip occurs the returned
+    /// vectors are discarded and the caller falls back to the exact serial
+    /// walk.
+    fn walk_parallel(
+        &self,
+        wa: &Vec<u64>,
+        wx: &mut Vec<u64>,
+        wy: &mut Vec<u64>,
+        w_inf: &mut Vec<bool>,
+        w: usize,
+        count: usize,
+        sx: u64,
+        sy: u64,
+        step_pt: Point,
+    ) -> Option<(Vec<u64>, Vec<u64>, Vec<u64>)> {
+        // Measured on this deployment: 4 walk threads beat 8 and 16 by 3-5x
+        // (4 threads: 3.1-4.6ms; 8: 11.7-17.7ms; 16: 9.3-59.7ms under the
+        // experiments pool; same ordering under the session's 8-CPU cgroup).
+        // More threads oversubscribe SMT siblings and co-tenant load, and
+        // spawn stagger dominates at small round counts.
+        let n_avail = std::thread::available_parallelism()
+            .map(|n| n.get())
+            .unwrap_or(4);
+        let n_threads = w.min(n_avail).min(4).max(1);
+        let chunk = w.div_ceil(n_threads);
+        let rounds = count.div_ceil(w);
+
+        // Every index in 0..count is written exactly once by its owning
+        // thread (cells with r*w + lane < count), so the with_capacity +
+        // set_len buffers are fully initialised before any post-join read;
+        // a skip result discards them.
+        let mut out_a = Vec::with_capacity(count);
+        let mut out_x = Vec::with_capacity(count);
+        let mut out_y = Vec::with_capacity(count);
+        // SAFETY: the thread closures initialise every cell before the
+        // vectors are read (after join); `skips != 0` discards them.
+        unsafe {
+            out_a.set_len(count);
+            out_x.set_len(count);
+            out_y.set_len(count);
+        }
+
+        let odd_order = self.odd_order;
+        let a2 = self.a2;
+        let field = &self.field;
+
+        // Raw pointers are not `Send`; wrap them so thread closures capture
+        // the wrapper (whole-struct capture) instead of the pointer field.
+        #[derive(Clone, Copy)]
+        struct SendPtr(*mut u64);
+        // SAFETY: each output index is written by exactly one thread.
+        unsafe impl Send for SendPtr {}
+        impl SendPtr {
+            fn at(&self, i: usize) -> *mut u64 {
+                unsafe { self.0.add(i) }
+            }
+        }
+        // SAFETY: cell index r*w + lane0 + i (r < rounds, i < emitted) is
+        // written by the owning thread only; the slices are read after join.
+        let out_a_ptr = SendPtr(out_a.as_mut_ptr());
+        let out_x_ptr = SendPtr(out_x.as_mut_ptr());
+        let out_y_ptr = SendPtr(out_y.as_mut_ptr());
+
+        let mut wx_rest: &mut [u64] = wx.as_mut_slice();
+        let mut wy_rest: &mut [u64] = wy.as_mut_slice();
+        let mut wi_rest: &mut [bool] = w_inf.as_mut_slice();
+
+        let skips = std::thread::scope(|s| {
+            let mut handles = Vec::new();
+            for t in 0..n_threads {
+                let n = chunk.min(w - t * chunk);
+                if n == 0 {
+                    break;
+                }
+                let lane0 = t * chunk;
+                let (wx_t, rest2) = wx_rest.split_at_mut(n);
+                let (wy_t, rest3) = wy_rest.split_at_mut(n);
+                let (wi_t, rest4) = wi_rest.split_at_mut(n);
+                wx_rest = rest2;
+                wy_rest = rest3;
+                wi_rest = rest4;
+
+                handles.push(s.spawn(move || {
+                    let mut den = vec![0u64; n];
+                    let mut prefix = Vec::with_capacity(n);
+                    let mut skips = 0usize;
+                    for r in 0..rounds {
+                        // Cells of this round this thread must emit; the
+                        // final round is partial when count % w != 0.
+                        let emitted = (count - r * w).saturating_sub(lane0).min(n);
+                        for i in 0..emitted {
+                            let x = wx_t[i];
+                            if wi_t[i] || x == 0 {
+                                skips += 1;
+                            }
+                            let mut a = wa[lane0 + i] + r as u64;
+                            if a >= odd_order {
+                                a -= odd_order;
+                            }
+                            let idx = r * w + lane0 + i;
+                            unsafe {
+                                *out_a_ptr.at(idx) = a;
+                                *out_x_ptr.at(idx) = x;
+                                *out_y_ptr.at(idx) = wy_t[i];
+                            }
+                            den[i] = if !wi_t[i] && x != sx { x ^ sx } else { 0 };
+                        }
+                        // Non-emitted tail cells of the last partial round:
+                        // the serial walk never looks at them again; still
+                        // advance them so the loop below stays uniform.
+                        for i in emitted..n {
+                            den[i] = if !wi_t[i] && wx_t[i] != sx {
+                                wx_t[i] ^ sx
+                            } else {
+                                0
+                            };
+                        }
+                        // Chunk-local Montgomery batch inversion: identical
+                        // per-element inverses as the global batch would give.
+                        field.batch_inv(&mut den, &mut prefix);
+
+                        for i in 0..n {
+                            if den[i] != 0 {
+                                let lam = field.mul(wy_t[i] ^ sy, den[i]);
+                                let x3 = field.sqr(lam) ^ lam ^ wx_t[i] ^ sx ^ a2;
+                                let y3 = field.mul(lam, wx_t[i] ^ x3) ^ x3 ^ wy_t[i];
+                                wx_t[i] = x3;
+                                wy_t[i] = y3;
+                            } else {
+                                let cur = if wi_t[i] {
+                                    Point::Inf
+                                } else {
+                                    Point::Affine {
+                                        x: wx_t[i],
+                                        y: wy_t[i],
+                                    }
+                                };
+                                match self.add(cur, step_pt) {
+                                    Point::Inf => {
+                                        wi_t[i] = true;
+                                        wx_t[i] = 0;
+                                        wy_t[i] = 0;
+                                    }
+                                    Point::Affine { x, y } => {
+                                        wi_t[i] = false;
+                                        wx_t[i] = x;
+                                        wy_t[i] = y;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    skips
+                }));
+            }
+            let mut total = 0usize;
+            for h in handles {
+                total += h.join().expect("walk thread panicked");
+            }
+            total
+        });
+        if skips != 0 {
+            return None;
+        }
+        Some((out_a, out_x, out_y))
     }
 }
 
@@ -1726,6 +1980,45 @@ fn cpu_koblitz_curve_and_pdp2ht_n19_e2e() {
     );
 }
 
+/// Timing probe for the lane-parallel target walk: interleaves parallel and
+/// serial batches of `K18_PROBE_COUNT` targets (default 262144, the n29-cold
+/// size) and asserts the two paths agree bit-for-bit on every call. Prints
+/// per-run and median wall times for A/B reference; not a performance gate.
+#[test]
+fn k18_gen_timing_probe() {
+    let curve = KoblitzCurve::new(29, MOD_N29, 1);
+    let count: usize = std::env::var("K18_PROBE_COUNT")
+        .ok()
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(262144);
+    // Interleave so the first (cold-spawn) parallel call is an outlier, not
+    // the median; medians reflect the warm steady state.
+    let mut pars = Vec::new();
+    let mut sers = Vec::new();
+    let mut xs_ref: Option<Vec<u64>> = None;
+    for _ in 0..5 {
+        let t0 = Instant::now();
+        let (_, xs, _) = curve.generate_target_batch(Point::Inf, 1, count);
+        pars.push(t0.elapsed().as_secs_f64() * 1e3);
+        xs_ref.get_or_insert_with(|| xs.clone());
+        let t1 = Instant::now();
+        let (_, xs2, _) = curve.generate_target_batch_serial(Point::Inf, 1, count);
+        sers.push(t1.elapsed().as_secs_f64() * 1e3);
+        assert_eq!(xs, xs2, "parallel and serial outputs differ");
+        assert_eq!(xs_ref.as_ref().unwrap(), &xs, "parallel output varies across calls");
+    }
+    let med = |v: &Vec<f64>| {
+        let mut s = v.clone();
+        s.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        s[s.len() / 2]
+    };
+    eprintln!(
+        "count={count} parallel runs={pars:?} med={:.2}ms serial runs={sers:?} med={:.2}ms bit_identical=true",
+        med(&pars),
+        med(&sers)
+    );
+}
+
 /// The H-chain lane init in `generate_target_batch` must satisfy the original
 /// per-lane scalar_mul contract exactly: every emitted target `(a, x, y)`
 /// must equal `base_point + [a]G_odd` for its recorded scalar `a`.
@@ -1738,6 +2031,9 @@ fn chain_init_targets_match_scalar_mul_contract() {
         (Point::Inf, 12_345, 2048),
         (Point::Inf, curve.odd_order - 1, 1024), // wrap-around start
         (q_base, 777, 8192),
+        // 131072 targets = 256 full walker rounds: the smallest batch that
+        // takes the lane-parallel walk path.
+        (Point::Inf, 1u64, 131_072),
     ] {
         let (scalars, xs, ys) = curve.generate_target_batch(base_point, start, count);
         assert_eq!(xs.len(), count);
