@@ -1124,6 +1124,30 @@ mod tests {
         }
         let got_y = system_evaluate(ctx, &y0, &ys, &branch_y, 2).unwrap();
         assert_eq!(got_y, y0[1]);
+        // Product of both ordinates has height 4; recover y0_0 * y0_1.
+        let y0b = vec![
+            F2mElement::from_biguint(&BigUint::from(2u8), 8),
+            F2mElement::from_biguint(&BigUint::from(3u8), 8),
+        ];
+        let ysp = [
+            [
+                F2Series::constant(ctx, 5, &F2mElement::from_biguint(&BigUint::from(5u8), 8)),
+                F2Series::constant(ctx, 5, &F2mElement::from_biguint(&BigUint::from(7u8), 8)),
+            ],
+            [
+                F2Series::constant(ctx, 5, &F2mElement::from_biguint(&BigUint::from(11u8), 8)),
+                F2Series::constant(ctx, 5, &F2mElement::from_biguint(&BigUint::from(13u8), 8)),
+            ],
+        ];
+        let mut branch_prod = Vec::with_capacity(masks);
+        for mask in 0..masks {
+            let b0 = (mask & 1) == 1;
+            let b1 = ((mask >> 1) & 1) == 1;
+            let p = ctx.mul(&ysp[0][usize::from(b0)].coeff[0], &ysp[1][usize::from(b1)].coeff[0]);
+            branch_prod.push(F2Series::constant(ctx, 5, &p));
+        }
+        let got_prod = system_evaluate(ctx, &y0b, &ysp, &branch_prod, 4).unwrap();
+        assert_eq!(got_prod, ctx.mul(&y0b[0], &y0b[1]));
     }
 
     #[test]
