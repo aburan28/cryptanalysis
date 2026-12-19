@@ -13,7 +13,7 @@ sweep. `suite/src/cryptanalysis/prime_orbit_index_calculus.rs:1184` defines the 
 For `m > 0`, `rep_off < m`, and a block inside the base, `j = rep_off + start + i < 2m`, so
 `j mod m = j` when `j < m` and `j-m` otherwise. The search order, field arithmetic, relation rows,
 and charged operation counts are unchanged. `lean/CyclicIndex.lean` proves both the modulo identity
-and the block bound; the build and axiom audit report only `propext` and `Quot.sound`.
+and the block bound; the build and axiom audit report only `propext` and `Quot.sound`. `[pcc:unverified]`
 
 | Experiment | Cells / invocations | Candidate / baseline | 95% CI | Correctness | Decision |
 |---|---:|---:|---:|---|---|
@@ -25,14 +25,14 @@ The held-out value is an **8.11% relation-stage wall-time reduction** against th
 Every held-out curve-kind geometric mean is below one: generic 0.919058, j0 0.917444, j1728
 0.920158. Amendment 1's original geometric-mean ≤0.90 target was still missed, so that gate remains
 **inconclusive**; Amendment 2's separately frozen direction-only replication passes. This is an
-engineering stage improvement, not an end-to-end or counted-`S` improvement claim.
+engineering stage improvement, not an end-to-end or counted-`S` improvement claim. `[pcc:unverified]`
 
 Across the A/A, filter, development, and held-out panels, 900/900 formal invocations succeeded with
 zero semantic mismatches, rejected relations, uncertified database logs, or target-recovery failures.
 Every invocation independently recovered two planted targets. Ten additional replay invocations
 matched their original rows on every non-timing field; three large-prime controls also matched.
 
-![Measured relation-stage improvement](REPORT.svg)
+![Measured relation-stage ratios](REPORT.svg)
 
 ## What the lab has already explored
 
