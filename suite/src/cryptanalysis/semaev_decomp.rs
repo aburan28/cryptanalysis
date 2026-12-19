@@ -1169,65 +1169,109 @@ pub fn decompose(xr: u64, l: u32, gf: &Gf2) -> Option<[u64; 3]> {
 /// (the common case in relation collection).
 pub fn decompose_parallel(xr: u64, l: u32, gf: &Gf2) -> Option<[u64; 3]> {
     use rayon::prelude::*;
-    
+    use std::cell::RefCell;
+
     let span: Vec<u64> = (0..(1u64 << l)).collect();
     let count = span.len();
     let tp = TargetPowers::new(xr, gf);
     let lv = subspace_poly(l, gf);
     let horner = LvHorner::new(&lv, gf);
-    
+
+    // Reusable per-worker scratch (DecompScratch): the per-x1-task allocation
+    // of three Vecs (qs/leads/scratch, up to 2^l elements each) was allocation
+    // churn and memory bandwidth across the 2^l tasks; a thread-local buffer,
+    // cleared and reserved to the maximum once per worker, removes it. Same
+    // quartics, same batch inversion, same roots -- wall time only.
+    thread_local! {
+        static SCRATCH_BUF: RefCell<DecompScratch> = const {
+            RefCell::new(DecompScratch {
+                qs: Vec::new(),
+                leads: Vec::new(),
+                inv: Vec::new(),
+            })
+        };
+    }
+
     // Parallelize the outer loop over x1 values
     (0..count).into_par_iter().find_map_any(|i1| {
-        let x1 = span[i1];
-        
-        // Per-thread scratch space
-        let mut qs: Vec<Poly> = Vec::with_capacity(count - i1);
-        let mut leads: Vec<u64> = Vec::with_capacity(count - i1);
-        let mut scratch: Vec<u64> = Vec::with_capacity(count - i1);
-        
-        // Build quartics for all x2 >= x1
-        for &x2 in &span[i1..] {
-            let q = quartic_with(x1, x2, &tp, gf);
-            match q.deg() {
-                None => {
-                    let x3 = span.iter().copied().find(|&v| v != 0).unwrap_or(0);
-                    return Some([x1, x2, x3]);
-                }
-                Some(d) => leads.push(q.c[d]),
+        SCRATCH_BUF.with(|cell| {
+            let mut buf = cell.borrow_mut();
+            decompose_x1_task(i1, count, &span, &tp, gf, &lv, &horner, &mut buf)
+        })
+    })
+}
+
+/// Reusable per-worker scratch for [`decompose_parallel`] (see there).
+struct DecompScratch {
+    qs: Vec<Poly>,
+    leads: Vec<u64>,
+    inv: Vec<u64>,
+}
+
+/// One x1 task of [`decompose_parallel`], operating on reusable buffers.
+/// Same quartics, same batch inversion, same roots as the per-task version.
+#[allow(clippy::too_many_arguments)]
+fn decompose_x1_task(
+    i1: usize,
+    count: usize,
+    span: &[u64],
+    tp: &TargetPowers,
+    gf: &Gf2,
+    lv: &[u64],
+    horner: &LvHorner,
+    buf: &mut DecompScratch,
+) -> Option<[u64; 3]> {
+    let x1 = span[i1];
+    buf.qs.clear();
+    buf.leads.clear();
+    buf.inv.clear();
+    buf.qs.reserve(count);
+    buf.leads.reserve(count);
+    buf.inv.reserve(count);
+
+    // Build quartics for all x2 >= x1
+    for &x2 in &span[i1..] {
+        let q = quartic_with(x1, x2, tp, gf);
+        match q.deg() {
+            None => {
+                // Every `t` is a root, so any factor-base element works.
+                let x3 = span.iter().copied().find(|&v| v != 0).unwrap_or(0);
+                return Some([x1, x2, x3]);
             }
-            qs.push(q);
+            Some(d) => buf.leads.push(q.c[d]),
         }
-        
-        // Batch inversion on leading coefficients
-        gf.batch_inv(&mut leads, &mut scratch);
-        
-        // Check each quartic for subspace roots
-        for (i, q) in qs.iter().enumerate() {
-            let d = q.deg().expect("zero quartics returned above");
-            let g = subspace_roots_of(q, d, leads[i], &lv, &horner, gf);
-            let x2 = span[i1 + i];
-            
-            match g.deg() {
-                None | Some(0) => continue,
-                Some(1) => {
-                    return Some([x1, x2, gf.mul(g.c[0], gf.inv(g.c[1]))]);
-                }
-                Some(_) => {
-                    for &t in &span {
-                        let mut v = 0u64;
-                        for j in (0..=MAX_DEG).rev() {
-                            v = gf.mul(v, t) ^ g.c[j];
-                        }
-                        if v == 0 {
-                            return Some([x1, x2, t]);
-                        }
+        buf.qs.push(q);
+    }
+
+    // Batch inversion on leading coefficients
+    gf.batch_inv(&mut buf.leads, &mut buf.inv);
+
+    // Check each quartic for subspace roots
+    for (i, q) in buf.qs.iter().enumerate() {
+        let d = q.deg().expect("zero quartics returned above");
+        let g = subspace_roots_of(q, d, buf.leads[i], lv, horner, gf);
+        let x2 = span[i1 + i];
+
+        match g.deg() {
+            None | Some(0) => continue,
+            Some(1) => {
+                return Some([x1, x2, gf.mul(g.c[0], gf.inv(g.c[1]))]);
+            }
+            Some(_) => {
+                for &t in span {
+                    let mut v = 0u64;
+                    for j in (0..=MAX_DEG).rev() {
+                        v = gf.mul(v, t) ^ g.c[j];
+                    }
+                    if v == 0 {
+                        return Some([x1, x2, t]);
                     }
                 }
             }
         }
-        
-        None
-    })
+    }
+
+    None
 }
 
 #[cfg(target_arch = "x86_64")]
