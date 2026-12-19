@@ -493,35 +493,27 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp(
     return local_hits;
 }
 
-/* Per-warp shared workspace for Mode A (batch-of-targets) */
-struct WarpWorkspace {
-    uint64_t rowm[64];
-    union {
-        uint64_t cols[64];
-        uint64_t pm[64];
-        struct {
-            uint64_t f[PDP2HT_MAX_D];
-            uint64_t pk[PDP2HT_MAX_D];
-            uint64_t sk[PDP2HT_MAX_D];
-        } sub;
-    } u;
-};
-
 /* ==========================================================================
  * Mode A: Batch-of-targets kernel (1 warp per target S)
- * Dynamic shared memory: 2 * nb * 256 * sizeof(uint64_t) bytes for HT & syn.
+ * Dynamic shared memory: 2 * nb * 256 * sizeof(uint64_t) bytes for HT & syn,
+ * plus a per-warp workspace tail (rowm, cols/pm, sub f/pk/sk) and the
+ * factor-base metadata (basis, ht_sq, checks), all sized by l and nchk
+ * instead of 64 / PDP2HT_MAX_D. The batch kernel therefore carries zero
+ * static shared memory, and the tail shrinks with l: at l=12, nchk=6 it is
+ * (18*12 + 5*6) * 8 = 1,968 B.
  * Occupancy tuning: pdp2ht_launch_batch caps the grid at a persistent size
  * (sm_count * cudaOccupancyMaxActiveBlocksPerMultiprocessor) and
- * __launch_bounds__(128, 5) keeps the kernel to 84 registers (<= 102 =
+ * __launch_bounds__(128, 5) keeps the kernel to 86 registers (<= 102 =
  * 65,536 / (5 * 128)), eliminating the partial-wave tail (25% of cycles in
- * the baseline profile). 5 blocks/SM fit the 100 KB carveout only with a
- * build that defines PDP2HT_MAX_D=32: the batch kernel's static smem is
- * 6,656 B then (vs 7,424 B at the default 40, via WarpWorkspace::sub), and
- * with the driver's 1 KB/block reservation plus the 12,288 B dynamic LUTs
- * at n=23 that is 19,968 B/block => 5 blocks (99,840 B <= 102,400); at
- * MAX_D=40 it is 20,736 B/block => only 4 blocks. Measured 1.08x in 3/3
- * interleaved A/B rounds on RTX PRO 4500 (sm_120), n=23, l=12, d=11,
- * 4096 targets, all verifications passing.
+ * the baseline profile). With the dynamic tail and the driver's 1 KB/block
+ * reservation: 16,384 + 1,968 + 1,024 = 19,376 B/block => 5 blocks/SM at
+ * n=29 (96,880 B <= 102,400); at n=23 the smem budget (15,280 B/block)
+ * would allow 6, but the 86-register kernel caps at 5 blocks/SM
+ * (65,536 / (128 * 86) = 5.95). Both shapes therefore reach 5 blocks/SM
+ * (20 warps) vs 4 before, at the default PDP2HT_MAX_D=40. The old static
+ * layout needed a PDP2HT_MAX_D=32 build to reach 5 blocks/SM at n=23
+ * (measured 1.08x, 3/3 interleaved A/B rounds on RTX PRO 4500 sm_120).
+ * Isolated ncu on n=29 l=12: 182.66 -> 165.12 us (1.106x), grid 328 -> 410.
  * ========================================================================== */
 template <bool SMALL_N>
 __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
@@ -546,10 +538,19 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
     uint64_t *s_ht = s_dyn;
     uint64_t *s_syn = s_dyn + tab_entries;
 
-    __shared__ WarpWorkspace s_ws[PDP2HT_WARPS_PER_BLOCK];
-    __shared__ uint64_t s_basis[64];
-    __shared__ uint64_t s_ht_sq[64];
-    __shared__ uint64_t s_checks[64];
+    /* Per-warp workspace tail + metadata, sized by l/nchk. Every offset is a
+     * whole uint64_t element, so 8-byte alignment holds throughout. cols and
+     * pm share one l-entry region per warp exactly as the old union did:
+     * cols[j] is live only in Step 3, pm only in Step 4's RREF, and sub is
+     * written after pm is dead. */
+    uint64_t *s_rowm = s_syn + tab_entries;                    /* [WARPS * nchk] */
+    uint64_t *s_cols = s_rowm + PDP2HT_WARPS_PER_BLOCK * nchk; /* [WARPS * l] */
+    uint64_t *s_subf = s_cols + PDP2HT_WARPS_PER_BLOCK * l;
+    uint64_t *s_subpk = s_subf + PDP2HT_WARPS_PER_BLOCK * l;
+    uint64_t *s_subsk = s_subpk + PDP2HT_WARPS_PER_BLOCK * l;
+    uint64_t *s_basis = s_subsk + PDP2HT_WARPS_PER_BLOCK * l; /* [l] */
+    uint64_t *s_ht_sq = s_basis + l;                          /* [l] */
+    uint64_t *s_checks = s_ht_sq + l;                         /* [nchk] */
 
     /* Cooperatively load LUTs and factor-base metadata into shared memory */
     for (int i = tid; i < tab_entries; i += blockDim.x) {
@@ -563,7 +564,11 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
     if (tid < nchk) { s_checks[tid] = d_checks[tid]; }
     __syncthreads();
 
-    WarpWorkspace &ws = s_ws[warp_in_block];
+    uint64_t *rowm = s_rowm + warp_in_block * nchk;
+    uint64_t *cols = s_cols + warp_in_block * l; /* doubles as pm in Step 4 */
+    uint64_t *sub_f = s_subf + warp_in_block * l;
+    uint64_t *sub_pk = s_subpk + warp_in_block * l;
+    uint64_t *sub_sk = s_subsk + warp_in_block * l;
     const int global_warp = blockIdx.x * PDP2HT_WARPS_PER_BLOCK + warp_in_block;
     const int total_warps = gridDim.x * PDP2HT_WARPS_PER_BLOCK;
 
@@ -586,7 +591,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
 
         /* Step 2: cols[j] = S * ht_sq[j] in parallel across warp */
         for (int j = lane; j < l; j += 32) {
-            ws.u.cols[j] = gf_mul<SMALL_N>(S, s_ht_sq[j], n, mod, mask);
+            cols[j] = gf_mul<SMALL_N>(S, s_ht_sq[j], n, mod, mask);
         }
         __syncwarp();
 
@@ -595,8 +600,8 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
         for (int c = lane; c < nchk; c += 32) {
             uint64_t chk = s_checks[c];
             uint64_t m = 0ULL;
-            for (int j = 0; j < l; j++) { m |= (uint64_t)(__popcll(chk & ws.u.cols[j]) & 1) << j; }
-            ws.rowm[c] = m;
+            for (int j = 0; j < l; j++) { m |= (uint64_t)(__popcll(chk & cols[j]) & 1) << j; }
+            rowm[c] = m;
             if (__popcll(chk & cst) & 1) my_rhs0 |= (1ULL << c);
             if (__popcll(chk & S) & 1) my_rhsS |= (1ULL << c);
         }
@@ -622,7 +627,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
             uint64_t pr_mask = 0ULL;
             if (lane == 0) {
                 for (int c = 0; c <= nchk; c++) {
-                    uint64_t m = (c < nchk) ? ws.rowm[c] : trrow;
+                    uint64_t m = (c < nchk) ? rowm[c] : trrow;
                     int r = (c < nchk) ? (int)(((my_rhs0 >> c) & 1ULL) ^
                                                (eps ? ((my_rhsS >> c) & 1ULL) : 0ULL))
                                        : tr_rhs;
@@ -630,7 +635,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
                     while (ov) {
                         int col = __ffsll((long long)ov) - 1;
                         ov &= ov - 1ULL;
-                        m ^= ws.u.pm[col];
+                        m ^= cols[col];
                         r ^= (int)((pr_mask >> col) & 1ULL);
                     }
                     if (!m) {
@@ -645,13 +650,13 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
                     while (act) {
                         int col = __ffsll((long long)act) - 1;
                         act &= act - 1ULL;
-                        uint64_t pmc = ws.u.pm[col];
+                        uint64_t pmc = cols[col];
                         if ((pmc >> h) & 1ULL) {
-                            ws.u.pm[col] = pmc ^ m;
+                            cols[col] = pmc ^ m;
                             if (r) pr_mask ^= (1ULL << col);
                         }
                     }
-                    ws.u.pm[h] = m;
+                    cols[h] = m;
                     if (r)
                         pr_mask |= (1ULL << h);
                     else
@@ -670,8 +675,8 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
             uint64_t free_mask = l_mask & ~has_mask;
             d = __popcll(free_mask);
 
-            /* Lane 0 computes u0, p0, s0; wait: compute f[k] before overwriting ws.u.pm! */
-            /* Each lane k < d extracts its free variable vector while ws.u.pm is still intact */
+            /* Lane 0 computes u0, p0, s0; wait: compute f[k] before overwriting cols! */
+            /* Each lane k < d extracts its free variable vector while cols is still intact */
             uint64_t my_fe0 = 0ULL, my_fe1 = 0ULL;
             if (lane < d) {
                 /* Find lane-th set bit of free_mask */
@@ -683,7 +688,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
                 while (act) {
                     int col = __ffsll((long long)act) - 1;
                     act &= act - 1ULL;
-                    if ((ws.u.pm[col] >> fv) & 1ULL) vec |= (1ULL << col);
+                    if ((cols[col] >> fv) & 1ULL) vec |= (1ULL << col);
                 }
                 while (vec) {
                     int j = __ffsll((long long)vec) - 1;
@@ -691,7 +696,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
                     my_fe0 ^= s_basis[j];
                 }
             }
-            if (lane + 32 < d && lane + 32 < PDP2HT_MAX_D) {
+            if (lane + 32 < d) {
                 uint64_t fm = free_mask;
                 for (int skip = 0; skip < lane + 32; skip++) fm &= fm - 1ULL;
                 int fv = __ffsll((long long)fm) - 1;
@@ -700,7 +705,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
                 while (act) {
                     int col = __ffsll((long long)act) - 1;
                     act &= act - 1ULL;
-                    if ((ws.u.pm[col] >> fv) & 1ULL) vec |= (1ULL << col);
+                    if ((cols[col] >> fv) & 1ULL) vec |= (1ULL << col);
                 }
                 while (vec) {
                     int j = __ffsll((long long)vec) - 1;
@@ -710,20 +715,23 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
             }
             __syncwarp();
 
-            /* Now ws.u.pm is dead; populate ws.u.sub.{f, sk, pk} in parallel */
-            if (lane < d && lane < PDP2HT_MAX_D) {
+            /* Now cols is dead; populate sub.{f, sk, pk} in parallel. The
+             * per-warp sub arrays are l entries wide and d <= l, so no
+             * PDP2HT_MAX_D cap is needed (the cap was an artifact of the
+             * old static 40-entry arrays). */
+            if (lane < d) {
                 uint64_t skv = gf_sqr<SMALL_N>(my_fe0, n, mod, mask);
                 uint64_t pkv = gf_mul<SMALL_N>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
-                ws.u.sub.f[lane] = my_fe0;
-                ws.u.sub.sk[lane] = skv;
-                ws.u.sub.pk[lane] = pkv;
+                sub_f[lane] = my_fe0;
+                sub_sk[lane] = skv;
+                sub_pk[lane] = pkv;
             }
-            if (lane + 32 < d && lane + 32 < PDP2HT_MAX_D) {
+            if (lane + 32 < d) {
                 uint64_t skv = gf_sqr<SMALL_N>(my_fe1, n, mod, mask);
                 uint64_t pkv = gf_mul<SMALL_N>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
-                ws.u.sub.f[lane + 32] = my_fe1;
-                ws.u.sub.sk[lane + 32] = skv;
-                ws.u.sub.pk[lane + 32] = pkv;
+                sub_f[lane + 32] = my_fe1;
+                sub_sk[lane + 32] = skv;
+                sub_pk[lane + 32] = pkv;
             }
             if (lane == 0) {
                 uint64_t x = pr_mask & has_mask;
@@ -750,16 +758,16 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
                 int top_bits = (d >= 5) ? 5 : d;
                 for (int b = 0; b < top_bits; b++) {
                     if ((lane >> b) & 1) {
-                        u ^= ws.u.sub.f[sub_d + b];
-                        p ^= ws.u.sub.pk[sub_d + b];
-                        s ^= ws.u.sub.sk[sub_d + b];
+                        u ^= sub_f[sub_d + b];
+                        p ^= sub_pk[sub_d + b];
+                        s ^= sub_sk[sub_d + b];
                     }
                 }
             }
 
             uint32_t lane_hits = sweep_subcube_warp<SMALL_N>(
-                sub_d, active, u, p, s, ws.u.sub.f, ws.u.sub.pk, ws.u.sub.sk, s_ht, s_syn, n, mod,
-                mask, nb, trmask, lane, (uint32_t)it, (uint32_t)eps, d_nhits, d_hits, max_hits);
+                sub_d, active, u, p, s, sub_f, sub_pk, sub_sk, s_ht, s_syn, n, mod, mask, nb,
+                trmask, lane, (uint32_t)it, (uint32_t)eps, d_nhits, d_hits, max_hits);
 
 /* Warp-reduce lane_hits */
 #pragma unroll
@@ -854,7 +862,9 @@ extern "C" cudaError_t pdp2ht_launch_batch(int n, uint64_t mod, int l, const uin
                                            int grid_blocks, cudaStream_t stream)
 {
     int nb = (n + 7) >> 3;
-    size_t smem = (size_t)(2 * nb * 256) * sizeof(uint64_t);
+    /* LUTs + per-warp workspace tail: 4 * nchk rowm + 4 * l cols/pm +
+     * 12 * l sub {f, pk, sk} + 2 * l basis/ht_sq + nchk checks elements. */
+    size_t smem = (size_t)(2 * nb * 256 + 18 * l + 5 * nchk) * sizeof(uint64_t);
     int threads = PDP2HT_WARPS_PER_BLOCK * 32;
     if (grid_blocks <= 0) {
         /* Persistent grid: fill the machine exactly once (no partial wave).
