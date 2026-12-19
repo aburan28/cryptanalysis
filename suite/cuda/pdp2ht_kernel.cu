@@ -381,6 +381,45 @@ __device__ __forceinline__ uint64_t apply_tab(const uint32_t *__restrict__ tab, 
     return r;
 }
 
+/* K43: compile-time-NB byte-table application. The runtime-nb loop above
+ * unrolls to 8 predicated iterations; for nb = 4 (n29) iterations 4-7 and for
+ * nb = 3 (n19/n23) iterations 3-7 issue with the predicate off and are pure
+ * waste on an issue-bound kernel (the table region is the largest stall and
+ * instruction bucket at the K42 HEAD). Templating NB makes the loop exact
+ * straight-line code: NB byte-extractions + NB LDS + NB XORs, no per-iteration
+ * predicate. Callers dispatch on the warp-uniform nb once per call. */
+template <int NB>
+__device__ __forceinline__ uint64_t apply_tab_static(const uint32_t *__restrict__ tab, uint64_t z)
+{
+    uint64_t r = 0ULL;
+#pragma unroll
+    for (int j = 0; j < NB; j++) {
+        r ^= tab[j * 256 + ((z >> (8 * j)) & 255ULL)];
+    }
+    return r;
+}
+
+/* SMALL_N-templated dispatch: the SMALL_N path uses the uint32 tables and can
+ * take the straight-line static versions (nb = ceil(n/8) <= 4 for n <= 32);
+ * wider fields keep the conventional uint64 dynamic loop. nb is warp-uniform
+ * so the switch adds no divergence. */
+template <bool SMALL_N>
+__device__ __forceinline__ uint64_t apply_tab_f(const tab_t<SMALL_N> *__restrict__ tab,
+                                                uint64_t z, int nb)
+{
+    if constexpr (SMALL_N) {
+        switch (nb) {
+            case 1: return apply_tab_static<1>(tab, z);
+            case 2: return apply_tab_static<2>(tab, z);
+            case 3: return apply_tab_static<3>(tab, z);
+            case 4: return apply_tab_static<4>(tab, z);
+            default: return apply_tab(tab, z, nb);
+        }
+    } else {
+        return apply_tab(tab, z, nb);
+    }
+}
+
 /* --------------------------------------------------------------------------
  * K40: Frobenius-run tables for table-driven Itoh-Tsujii inversion.
  *
@@ -416,6 +455,33 @@ __device__ __forceinline__ uint64_t apply_fr_tab(const uint32_t *__restrict__ ta
     return r;
 }
 
+/* K43: compile-time-NB Frobenius-run table application (same lever as
+ * apply_tab_static above; the inversion chain calls this 6x per n29
+ * inversion). nb is warp-uniform. */
+template <int NB>
+__device__ __forceinline__ uint64_t apply_fr_tab_static(const uint32_t *__restrict__ tab,
+                                                        uint64_t z)
+{
+    uint64_t r = 0ULL;
+#pragma unroll
+    for (int j = 0; j < NB; j++) {
+        r ^= (uint64_t)__ldg(tab + j * 256 + ((z >> (8 * j)) & 255ULL));
+    }
+    return r;
+}
+
+__device__ __forceinline__ uint64_t apply_fr_tab_f(const uint32_t *__restrict__ tab, uint64_t z,
+                                                   int nb)
+{
+    switch (nb) {
+        case 1: return apply_fr_tab_static<1>(tab, z);
+        case 2: return apply_fr_tab_static<2>(tab, z);
+        case 3: return apply_fr_tab_static<3>(tab, z);
+        case 4: return apply_fr_tab_static<4>(tab, z);
+        default: return apply_fr_tab(tab, z, nb);
+    }
+}
+
 /* Table-driven Itoh-Tsujii inversion; same exponentiation graph (and hence
  * bit-identical result) as gf_inv, with each squaring run replaced by one
  * apply_fr_tab. fr_tab points at the compact table buffer built by
@@ -433,14 +499,14 @@ __device__ __forceinline__ uint64_t gf_inv_frob(uint64_t a, int n, uint64_t mod,
     const uint32_t *t1 = fr_tab; /* run length 1 -> table 0 */
     uint64_t r = a;
     for (int bit = top - 1; bit >= 0; bit--) {
-        uint64_t t = apply_fr_tab(fr_tab + (top - 1 - bit) * (nb * 256), r, nb);
+        uint64_t t = apply_fr_tab_f(fr_tab + (top - 1 - bit) * (nb * 256), r, nb);
         r = gf_mul<SMALL_N, SPARSE4, K12>(t, r, n, mod, mask);
         if ((e >> bit) & 1) {
             /* conditional squaring: run length 1 -> the T_1 table */
-            r = gf_mul<SMALL_N, SPARSE4, K12>(apply_fr_tab(t1, r, nb), a, n, mod, mask);
+            r = gf_mul<SMALL_N, SPARSE4, K12>(apply_fr_tab_f(t1, r, nb), a, n, mod, mask);
         }
     }
-    return apply_fr_tab(t1, r, nb);
+    return apply_fr_tab_f(t1, r, nb);
 }
 
 /* --------------------------------------------------------------------------
@@ -504,8 +570,8 @@ __device__ __forceinline__ uint32_t test_nonzero_candidate(
 {
     uint64_t z = gf_mul<SMALL_N, SPARSE4, K12>(p, inv_u2, n, mod, mask);
     if (__popcll(z & trmask) & 1) return 0u;
-    uint64_t X = gf_mul<SMALL_N, SPARSE4, K12>(u, apply_tab(s_ht, z, nb), n, mod, mask);
-    if (apply_tab(s_syn, X, nb)) return 0u;
+    uint64_t X = gf_mul<SMALL_N, SPARSE4, K12>(u, apply_tab_f<SMALL_N>(s_ht, z, nb), n, mod, mask);
+    if (apply_tab_f<SMALL_N>(s_syn, X, nb)) return 0u;
     uint64_t Y = X ^ u;
     uint64_t x1 = (X <= Y) ? X : Y;
     uint64_t x2 = (X <= Y) ? Y : X;
@@ -523,7 +589,7 @@ __device__ __forceinline__ uint32_t test_zero_candidate(uint64_t p, int n, uint6
                                                         uint32_t max_hits)
 {
     uint64_t X = gf_sqrt<SMALL_N, SPARSE4, K12>(p, n, mod, mask);
-    if (X && !apply_tab(s_syn, X, nb)) {
+    if (X && !apply_tab_f<SMALL_N>(s_syn, X, nb)) {
         record_hit(target_idx, eps, 0ULL, X, X, d_nhits, d_hits, max_hits);
         return 1u;
     }
@@ -966,7 +1032,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
             uint64_t inv_S = d_inv_S ? d_inv_S[it] : gf_inv<SMALL_N, SPARSE4, K12>(S, n, mod, mask);
             c0 = gf_mul<SMALL_N, SPARSE4, K12>(sqrt_b, inv_S, n, mod, mask);
             uint64_t c0_sq = gf_sqr<SMALL_N, SPARSE4, K12>(c0, n, mod, mask);
-            cst = gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab(s_ht, c0_sq, nb), n, mod, mask);
+            cst = gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab_f<SMALL_N>(s_ht, c0_sq, nb), n, mod, mask);
             tr_rhs = __popcll(c0 & trmask) & 1;
         }
         c0 = __shfl_sync(0xffffffffu, c0, 0);
@@ -1190,14 +1256,14 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
          * old static 40-entry arrays). */
         if (lane < d) {
             uint64_t skv = gf_sqr<SMALL_N, SPARSE4, K12>(my_fe0, n, mod, mask);
-            uint64_t pkv = gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
+            uint64_t pkv = gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab_f<SMALL_N>(s_ht, skv, nb), n, mod, mask);
             sub_f[lane] = my_fe0;
             sub_sk[lane] = skv;
             sub_pk[lane] = pkv;
         }
         if (lane + 32 < d) {
             uint64_t skv = gf_sqr<SMALL_N, SPARSE4, K12>(my_fe1, n, mod, mask);
-            uint64_t pkv = gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
+            uint64_t pkv = gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab_f<SMALL_N>(s_ht, skv, nb), n, mod, mask);
             sub_f[lane + 32] = my_fe1;
             sub_sk[lane + 32] = skv;
             sub_pk[lane + 32] = pkv;
@@ -1267,7 +1333,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
             uint64_t eps_w = eps_u ^ c0;
             uint64_t eps_w2 = gf_sqr<SMALL_N, SPARSE4, K12>(eps_w, n, mod, mask);
             uint64_t eps_p =
-                gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab(s_ht, eps_w2, nb) ^ eps_x, n, mod, mask);
+                gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab_f<SMALL_N>(s_ht, eps_w2, nb) ^ eps_x, n, mod, mask);
             uint64_t eps_s = gf_sqr<SMALL_N, SPARSE4, K12>(eps_u, n, mod, mask);
             if (lane == 0) { p0A = eps_p; s0A = eps_s; }
             else if (lane == 1) { p0B = eps_p; s0B = eps_s; }
@@ -1321,7 +1387,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
                     }
                     uint64_t w = u0 ^ c0;
                     uint64_t w2 = gf_sqr<SMALL_N, SPARSE4, K12>(w, n, mod, mask);
-                    p0 = gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab(s_ht, w2, nb) ^ (uint64_t)eps,
+                    p0 = gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab_f<SMALL_N>(s_ht, w2, nb) ^ (uint64_t)eps,
                                                        n, mod, mask);
                     s0 = gf_sqr<SMALL_N, SPARSE4, K12>(u0, n, mod, mask);
                 }
