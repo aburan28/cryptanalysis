@@ -1260,12 +1260,21 @@ mod cuda_ffi {
     const CUDA_MEMCPY_HOST_TO_DEVICE: c_int = 1;
     const CUDA_MEMCPY_DEVICE_TO_HOST: c_int = 2;
 
+    /// `cudaDeviceScheduleSpin` (0x01): `cudaDeviceSynchronize` polls the
+    /// completion queue instead of yielding the thread, so the wake-up latency
+    /// is not at the mercy of the OS scheduler (the co-tenant replay load made
+    /// the yield-based floor ~2ms per round). Must be called before the
+    /// primary context exists; later calls return `cudaErrorSetOnActiveProcess`
+    /// and are ignored.
+    const CUDA_DEVICE_SCHEDULE_SPIN: c_int = 0x01;
+
     extern "C" {
         fn cudaMalloc(dev_ptr: *mut *mut c_void, size: usize) -> c_int;
         fn cudaFree(dev_ptr: *mut c_void) -> c_int;
         fn cudaMemcpy(dst: *mut c_void, src: *const c_void, count: usize, kind: c_int) -> c_int;
         fn cudaMemset(dev_ptr: *mut c_void, value: c_int, count: usize) -> c_int;
         fn cudaDeviceSynchronize() -> c_int;
+        fn cudaSetDeviceFlags(flags: c_int) -> c_int;
         fn cudaGetErrorString(error: c_int) -> *const std::ffi::c_char;
 
         fn pdp2ht_launch_batch(
@@ -1324,6 +1333,14 @@ mod cuda_ffi {
             .to_string_lossy()
             .into_owned();
         Err(format!("CUDA error in {ctx}: {msg} (code {code})"))
+    }
+
+    /// Ask the driver to spin-wait device synchronization. Best-effort: if the
+    /// primary context already exists the flag call fails with
+    /// `cudaErrorSetOnActiveProcess` (0x1f) and the default scheduling stays.
+    pub fn set_spin_device_sync() {
+        // SAFETY: cudaSetDeviceFlags takes only a bit-flag argument.
+        let _ = unsafe { cudaSetDeviceFlags(CUDA_DEVICE_SCHEDULE_SPIN) };
     }
 
     struct DeviceBuf<T> {
@@ -1430,6 +1447,9 @@ mod cuda_ffi {
 
     impl Pdp2htGpuContext {
         pub fn new(inst: &Pdp2htInstance, max_batch: usize, max_hits: u32) -> Result<Self, String> {
+            // Request spin-based device synchronization before the first
+            // allocation creates the primary context (see set_spin_device_sync).
+            set_spin_device_sync();
             Ok(Self {
                 n: inst.curve.field.n as i32,
                 mod_full: inst.curve.field.mod_full,
@@ -1454,10 +1474,13 @@ mod cuda_ffi {
             if ss.is_empty() {
                 return Ok(Vec::new());
             }
+            let trace = std::env::var_os("PDP2HT_TRACE").is_some();
+            let t0 = std::time::Instant::now();
             if ss.len() > self.d_ss.len {
                 self.d_ss = DeviceBuf::alloc(ss.len())?;
             }
             self.d_ss.copy_from_host(ss)?;
+            let t1 = std::time::Instant::now();
             self.d_nhits.zero()?;
 
             // SAFETY: all device buffers are valid allocations matching the kernel signature.
@@ -1487,14 +1510,29 @@ mod cuda_ffi {
                 )
             };
             cuda_check(err, "pdp2ht_launch_batch")?;
+            let t2 = std::time::Instant::now();
             // SAFETY: synchronize default stream after kernel launch.
             cuda_check(unsafe { cudaDeviceSynchronize() }, "cudaDeviceSynchronize")?;
+            let t3 = std::time::Instant::now();
 
             let mut nhits_host = [0u32; 1];
             self.d_nhits.copy_to_host(&mut nhits_host)?;
             let count = (nhits_host[0].min(self.max_hits)) as usize;
             let mut hits = vec![Pdp2htHit::default(); count];
             self.d_hits.copy_to_host(&mut hits)?;
+            if trace {
+                let t4 = std::time::Instant::now();
+                eprintln!(
+                    "[pdp2ht-trace] n={} ss={} memcpy_in={:.3} launch={:.3} sync={:.3} hits={} hits_copy={:.3}",
+                    self.n,
+                    ss.len(),
+                    (t1 - t0).as_secs_f64() * 1e3,
+                    (t2 - t1).as_secs_f64() * 1e3,
+                    (t3 - t2).as_secs_f64() * 1e3,
+                    hits.len(),
+                    (t4 - t3).as_secs_f64() * 1e3,
+                );
+            }
             Ok(hits)
         }
 
@@ -2100,64 +2138,146 @@ where
     (solution, stats)
 }
 
+/// K24 batched coordinate-only online target descent: advances every query
+/// in lockstep. Each round generates one target batch per still-pending
+/// descent, concatenates them into a SINGLE PDP2ht oracle call (one kernel
+/// launch and one device synchronization for all descents instead of one per
+/// descent — the per-launch device-sync floor dominated the sequential
+/// version), and routes the returned hits back to their owning descent by
+/// target range.
+///
+/// Bit-identity: the descents are fully independent (`fb_dlogs` is read-only,
+/// every descent has its own `xs`/`scalars`/`ys`, and recovery is gated by an
+/// independent `[k]G == Q` check, so any two hits passing it of the same
+/// query yield the same `k mod r`). Per-descent inputs are identical to the
+/// sequential walk (same `q`, same `start_scalar = 1337 % odd_order`, same
+/// `batch_size`, same per-descent round budget), and hit order within a
+/// launch is unchanged (one warp per target), so lockstep scheduling cannot
+/// change any descent's outcome — only the number of device synchronizations.
+fn solve_online_dlogs_batched<F>(
+    inst: &Pdp2htInstance,
+    fb_dlogs: &[Option<u64>],
+    queries: &[Point],
+    batch_size: usize,
+    mut batch_oracle: F,
+) -> Vec<Result<OnlinePhaseStats, String>>
+where
+    F: FnMut(&[u64]) -> Vec<Pdp2htHit>,
+{
+    let r = inst.curve.r;
+    let odd_order = inst.curve.odd_order;
+    let inv_h_odd = inv_mod(inst.curve.h_odd % r, r);
+    let n_q = queries.len();
+    let mut start_scalars = vec![1337u64 % odd_order; n_q];
+    let mut attempts = vec![0usize; n_q];
+    let mut results: Vec<Option<OnlinePhaseStats>> = (0..n_q).map(|_| None).collect();
+    let t_start = Instant::now();
+
+    for _round in 0..64 {
+        // One target batch per still-pending descent, concatenated into the
+        // oracle's target list. `offsets[i]`/`lens[i]` locate descent i's
+        // targets in the combined list.
+        let mut ss_all: Vec<u64> = Vec::new();
+        let mut offsets = vec![0usize; n_q];
+        let mut lens = vec![0usize; n_q];
+        let mut gens: Vec<Option<(Vec<u64>, Vec<u64>, Vec<u64>)>> = vec![None; n_q];
+        for i in 0..n_q {
+            if results[i].is_some() {
+                continue;
+            }
+            let (scalars, xs, ys) =
+                inst.curve
+                    .generate_target_batch(queries[i], start_scalars[i], batch_size);
+            start_scalars[i] = (start_scalars[i] + (batch_size as u64) * 5 + 31) % odd_order;
+            attempts[i] += xs.len();
+            offsets[i] = ss_all.len();
+            lens[i] = xs.len();
+            ss_all.extend_from_slice(&xs);
+            gens[i] = Some((scalars, xs, ys));
+        }
+        if ss_all.is_empty() {
+            break; // every descent finished
+        }
+
+        // Single oracle call for all active descents.
+        let hits = batch_oracle(&ss_all);
+
+        // Route hits back by target range and resolve per descent, preserving
+        // the sequential walk's first-passing-hit-wins semantics.
+        for i in 0..n_q {
+            let Some((scalars, xs, ys)) = gens[i].as_ref() else {
+                continue; // descent was already finished this round
+            };
+            let lo = offsets[i];
+            let hi = lo + lens[i];
+            for hit in &hits {
+                let ti = hit.target_idx as usize;
+                if ti < lo || ti >= hi {
+                    continue; // belongs to another descent
+                }
+                let local = ti - lo;
+                let Some((i1, s1, i2, s2)) =
+                    resolve_hit_relation(inst, *hit, xs[local], ys[local])
+                else {
+                    continue;
+                };
+                let (Some(u1), Some(u2)) = (fb_dlogs[i1], fb_dlogs[i2]) else {
+                    continue;
+                };
+                // Q + [a]G_odd == s1 * P1 + s2 * P2, where Q = [k]G = [k * h_odd]G_odd
+                // => k * h_odd + a == s1 * u1 + s2 * u2 (mod r)
+                // => k == h_odd^(-1) * (s1 * u1 + s2 * u2 - a) (mod r)
+                let term1 = mul_mod(sign_to_mod(s1, r), u1, r);
+                let term2 = mul_mod(sign_to_mod(s2, r), u2, r);
+                let rhs = sub_mod(add_mod(term1, term2, r), scalars[local] % r, r);
+                let k = mul_mod(rhs, inv_h_odd, r);
+
+                // Independent curve verification: [k]G == Q.
+                if inst.curve.scalar_mul(inst.curve.g, k) == queries[i] {
+                    results[i] = Some(OnlinePhaseStats {
+                        attempts: attempts[i],
+                        recovered_k: k,
+                        total_ms: t_start.elapsed().as_secs_f64() * 1e3,
+                    });
+                    break;
+                }
+            }
+        }
+    }
+
+    results
+        .into_iter()
+        .enumerate()
+        .map(|(i, o)| {
+            o.ok_or_else(|| {
+                format!(
+                    "online descent failed to recover discrete log after {} attempts",
+                    attempts[i]
+                )
+            })
+        })
+        .collect()
+}
+
 /// Coordinate-only online target descent: takes ONLY `q: Point` (zero access to the secret
 /// scalar `k`), searches `Q + [a]G` via the `PDP2ht` batch oracle, recovers `k mod r`,
-/// and independently verifies `[k]G == Q`.
+/// and independently verifies `[k]G == Q`. Single-query wrapper over the K24 batched
+/// descent machine (one descent per oracle round, identical semantics).
 fn solve_target_dlog<F>(
     inst: &Pdp2htInstance,
     fb_dlogs: &[Option<u64>],
     q: Point,
     batch_size: usize,
-    mut batch_oracle: F,
+    batch_oracle: F,
 ) -> Result<OnlinePhaseStats, String>
 where
     F: FnMut(&[u64]) -> Vec<Pdp2htHit>,
 {
-    let t_start = Instant::now();
-    let r = inst.curve.r;
-    let odd_order = inst.curve.odd_order;
-    let inv_h_odd = inv_mod(inst.curve.h_odd % r, r);
-    let mut attempts = 0usize;
-    let mut start_scalar = 1337u64 % odd_order;
-
-    for _round in 0..64 {
-        let (scalars, xs, ys) = inst
-            .curve
-            .generate_target_batch(q, start_scalar, batch_size);
-        start_scalar = (start_scalar + (batch_size as u64) * 5 + 31) % odd_order;
-        attempts += xs.len();
-
-        let hits = batch_oracle(&xs);
-        for hit in hits {
-            let ti = hit.target_idx as usize;
-            let Some((i1, s1, i2, s2)) = resolve_hit_relation(inst, hit, xs[ti], ys[ti]) else {
-                continue;
-            };
-            let (Some(u1), Some(u2)) = (fb_dlogs[i1], fb_dlogs[i2]) else {
-                continue;
-            };
-            // Q + [a]G_odd == s1 * P1 + s2 * P2, where Q = [k]G = [k * h_odd]G_odd
-            // => k * h_odd + a == s1 * u1 + s2 * u2 (mod r)
-            // => k == h_odd^(-1) * (s1 * u1 + s2 * u2 - a) (mod r)
-            let term1 = mul_mod(sign_to_mod(s1, r), u1, r);
-            let term2 = mul_mod(sign_to_mod(s2, r), u2, r);
-            let rhs = sub_mod(add_mod(term1, term2, r), scalars[ti] % r, r);
-            let k = mul_mod(rhs, inv_h_odd, r);
-
-            // Independent curve verification: [k]G == Q.
-            if inst.curve.scalar_mul(inst.curve.g, k) == q {
-                return Ok(OnlinePhaseStats {
-                    attempts,
-                    recovered_k: k,
-                    total_ms: t_start.elapsed().as_secs_f64() * 1e3,
-                });
-            }
-        }
-    }
-
-    Err(format!(
-        "online descent failed to recover discrete log after {attempts} attempts"
-    ))
+    let mut results =
+        solve_online_dlogs_batched(inst, fb_dlogs, std::slice::from_ref(&q), batch_size, batch_oracle);
+    results
+        .pop()
+        .expect("single-query descent returns exactly one result")
 }
 
 // ============================================================================
@@ -2411,28 +2531,44 @@ fn run_gpu_e2e_benchmark(n: u32, mod_full: u64, l: usize, cold_batch: usize, onl
         );
     }
 
-    // Verify 3 independent coordinate-only targets Q = [k]G (solver never sees k).
+    // Verify 3 independent coordinate-only targets Q = [k]G (solver never
+    // sees k). K24: descend all three in lockstep through ONE oracle launch
+    // per round instead of three sequential descents (three device
+    // synchronizations) — the descents are independent, so the results are
+    // identical.
     let test_scalars = [
         (inst.curve.r / 3) ^ 0x5a5a,
         (inst.curve.r / 7) + 12_345,
         inst.curve.r - 1337,
     ];
+    let secret_ks: Vec<u64> = test_scalars
+        .iter()
+        .map(|&raw_k| (raw_k % (inst.curve.r - 1)) + 1)
+        .collect();
+    let queries: Vec<Point> = secret_ks
+        .iter()
+        .map(|&k| inst.curve.scalar_mul(inst.curve.g, k))
+        .collect();
+    let online_t0 = Instant::now();
+    let online_results = solve_online_dlogs_batched(
+        &inst,
+        &fb_dlogs,
+        &queries,
+        online_batch,
+        |ss| gpu.search_batch(ss).expect("GPU online batch failed"),
+    );
+    let online_wall_ms = online_t0.elapsed().as_secs_f64() * 1e3;
     let mut online_times = Vec::new();
     let mut verified_logs = Vec::new();
-    for &raw_k in &test_scalars {
-        let secret_k = (raw_k % (inst.curve.r - 1)) + 1;
-        let q = inst.curve.scalar_mul(inst.curve.g, secret_k);
-        let online = solve_target_dlog(&inst, &fb_dlogs, q, online_batch, |ss| {
-            gpu.search_batch(ss).expect("GPU online batch failed")
-        })
-        .expect("GPU online target descent must succeed");
+    for (i, online) in online_results.into_iter().enumerate() {
+        let online = online.expect("GPU online target descent must succeed");
         assert_eq!(
-            online.recovered_k, secret_k,
+            online.recovered_k, secret_ks[i],
             "n={n}: recovered discrete log mismatch"
         );
         assert_eq!(
             inst.curve.scalar_mul(inst.curve.g, online.recovered_k),
-            q,
+            queries[i],
             "n={n}: [k]G == Q verification failed"
         );
         online_times.push(online.total_ms);
@@ -2441,7 +2577,7 @@ fn run_gpu_e2e_benchmark(n: u32, mod_full: u64, l: usize, cold_batch: usize, onl
 
     let mean_online_ms = online_times.iter().sum::<f64>() / (online_times.len() as f64);
     println!(
-        "[GPU E2E Koblitz n={n} l={l}] #E={} r={} h={} |FB|={} | targets={} raw_hits={} rels={} rank={} solved={}/{} | cold={:.2}ms (gen={:.2}ms pdp_gpu={:.2}ms la={:.2}ms) | online_mean={:.2}ms | verified_k={:?}",
+        "[GPU E2E Koblitz n={n} l={l}] #E={} r={} h={} |FB|={} | targets={} raw_hits={} rels={} rank={} solved={}/{} | cold={:.2}ms (gen={:.2}ms pdp_gpu={:.2}ms la={:.2}ms) | online_mean={:.2}ms online_wall={:.2}ms | verified_k={:?}",
         inst.curve.group_order,
         inst.curve.r,
         inst.curve.cofactor,
@@ -2457,6 +2593,7 @@ fn run_gpu_e2e_benchmark(n: u32, mod_full: u64, l: usize, cold_batch: usize, onl
         cold.pdp_ms,
         cold.linalg_ms,
         mean_online_ms,
+        online_wall_ms,
         verified_logs
     );
 }
