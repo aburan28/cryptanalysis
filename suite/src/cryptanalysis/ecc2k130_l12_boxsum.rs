@@ -2,7 +2,9 @@
 //! a digit box, used as the small-scale reference for the analytic plan
 //! evaluator.
 
-use num_bigint::BigInt;
+use num_bigint::{BigInt, BigUint};
+use num_rational::BigRational;
+use num_traits::{One, Zero};
 
 use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
 use crate::cryptanalysis::ecc2k130_l12_branch::BranchNet;
@@ -11,6 +13,7 @@ use crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm;
 use crate::cryptanalysis::ecc2k130_l12_quotient::regular_quotient;
 use crate::cryptanalysis::ecc2k130_l12_series::F2Series;
 use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+use crate::binary_ecc::f2m::F2mElement;
 
 fn eval_map_i64(map: &AffineVectorMap, z: &[BigInt]) -> Result<Vec<i64>, String> {
     let out = map.eval(z)?;
@@ -79,7 +82,122 @@ pub fn sum_edge_term_over_box<'a>(
     Ok(acc)
 }
 
-/// Convenience specialization wrapper for a term and a box.
+/// Evaluate `Pullback.evaluate D.c (Pullback.total w v z j)` for a single
+/// specialized affine edge term at digit point `z`, using the same label
+/// order as `external_column_bases`: singles then unordered pairs `(i,j)`
+/// with `i > j`.
+pub fn eval_external_total_at_point(
+    ctx: F2Ctx<'_>,
+    term: &AffineEdgeTerm,
+    z: &[BigInt],
+    external_bases: &[F2mElement],
+) -> Result<F2mElement, String> {
+    let s0 = term
+        .ordinary
+        .first()
+        .map(|m| m.dim())
+        .or_else(|| term.external.first().map(|(m, _)| m.dim()))
+        .or_else(|| term.quotients.first().map(|(_, m)| m.dim()))
+        .ok_or_else(|| "external total: cannot infer column count".to_string())?;
+    if external_bases.len() != s0 + s0.saturating_sub(1) * s0 / 2 {
+        return Err("external total: base count mismatch".into());
+    }
+    let mut singles = vec![BigRational::zero(); s0];
+    let mut pairs: Vec<Vec<BigRational>> = (0..s0)
+        .map(|i| vec![BigRational::zero(); i])
+        .collect();
+    for (map, weight) in &term.external {
+        if map.dim() != s0 {
+            return Err("external total: map dimension mismatch".into());
+        }
+        let v = map.eval(z)?;
+        let sum: BigInt = v.iter().fold(BigInt::zero(), |a, b| a + b);
+        for j in 0..s0 {
+            let a = BigInt::from(2u8) * &v[j] * &v[j] - &v[j] * &sum;
+            singles[j] += weight * BigRational::from_integer(a);
+        }
+        for i in 0..s0 {
+            for j in 0..i {
+                let p = &v[i] * &v[j];
+                pairs[i][j] += weight * BigRational::from_integer(p);
+            }
+        }
+    }
+    let group = (BigInt::one() << ctx.m as usize) - BigInt::one();
+    let pow_signed = |base: &F2mElement, e: &BigRational| -> Result<F2mElement, String> {
+        if e.denom() != &BigInt::one() {
+            return Err("external total: non-integral exponent".into());
+        }
+        let mut r = e.numer() % &group;
+        if r < BigInt::zero() { r += &group; }
+        let eu: BigUint = r.to_string().parse().map_err(|_| "bad exponent".to_string())?;
+        Ok(ctx.pow(base, &eu))
+    };
+    let mut acc = ctx.one();
+    for j in 0..s0 {
+        acc = ctx.mul(&acc, &pow_signed(&external_bases[j], &singles[j])?);
+    }
+    let mut idx = s0;
+    for i in 0..s0 {
+        for j in 0..i {
+            acc = ctx.mul(&acc, &pow_signed(&external_bases[idx], &pairs[i][j])?);
+            idx += 1;
+        }
+    }
+    Ok(acc)
+}
+
+/// Evaluate one affine edge term including the Pullback external factor.
+pub fn eval_edge_term_at_point_with_external<'a>(
+    net: &BranchNet<'a>,
+    term: &AffineEdgeTerm,
+    z: &[BigInt],
+    len: usize,
+    external_bases: &[F2mElement],
+) -> Result<F2Series<'a>, String> {
+    let base = eval_edge_term_at_point(net, term, z, len)?;
+    let ext = eval_external_total_at_point(net.ctx, term, z, external_bases)?;
+    Ok(base.scale(&ext))
+}
+
+/// Sum one specialized affine edge term (with external Pullback units) over
+/// a small digit box, returning a truncated formal series.
+pub fn sum_edge_term_over_box_with_external<'a>(
+    net: &BranchNet<'a>,
+    term: &AffineEdgeTerm,
+    box_spec: &DigitBox,
+    len: usize,
+    external_bases: &[F2mElement],
+) -> Result<F2Series<'a>, String> {
+    let ctx = net.ctx;
+    let mut acc = F2Series::zero(ctx, len);
+    let mut z = vec![BigInt::from(0u8); box_spec.axes.len()];
+    fn rec<'a>(
+        net: &BranchNet<'a>,
+        term: &AffineEdgeTerm,
+        axes: &[u64],
+        axis: usize,
+        z: &mut [BigInt],
+        len: usize,
+        external_bases: &[F2mElement],
+        acc: &mut F2Series<'a>,
+    ) -> Result<(), String> {
+        if axis == axes.len() {
+            let val = eval_edge_term_at_point_with_external(net, term, z, len, external_bases)?;
+            *acc = acc.add(&val);
+            return Ok(());
+        }
+        for v in 0..axes[axis] {
+            z[axis] = BigInt::from(v);
+            rec(net, term, axes, axis + 1, z, len, external_bases, acc)?;
+        }
+        Ok(())
+    }
+    rec(net, term, &box_spec.axes, 0, &mut z, len, external_bases, &mut acc)?;
+    Ok(acc)
+}
+
+/// Convenience specialization wrapper for a term and a box./// Convenience specialization wrapper for a term and a box.
 pub fn specialized_term_for_box(term: &AffineEdgeTerm, bx: &DigitBox) -> Result<AffineEdgeTerm, String> {
     let ordinary = term
         .ordinary
