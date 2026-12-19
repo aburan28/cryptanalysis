@@ -23,6 +23,7 @@
  */
 
 #include <stdint.h>
+#include <type_traits>
 #include <cuda_runtime.h>
 
 #ifndef PDP2HT_MAX_D
@@ -356,6 +357,23 @@ __device__ __forceinline__ uint64_t apply_tab(const uint64_t *__restrict__ tab, 
     return r;
 }
 
+/* K31: LUT element type. For n <= 32 every field element fits in 32 bits, so
+ * the HT/syndrome tables are stored as uint32 in global and shared memory:
+ * half the smem footprint (lets the batch kernel reach 6 blocks/SM at
+ * __launch_bounds__(128, 6)) and half the LUT read bandwidth. Wider fields
+ * keep uint64. Every table entry is a reduced field element, hence < 2^n. */
+template <bool SMALL_N> using tab_t = std::conditional_t<SMALL_N, uint32_t, uint64_t>;
+
+__device__ __forceinline__ uint64_t apply_tab(const uint32_t *__restrict__ tab, uint64_t z, int nb)
+{
+    uint64_t r = 0ULL;
+#pragma unroll 8
+    for (int j = 0; j < 8; j++) {
+        if (j < nb) { r ^= tab[j * 256 + ((z >> (8 * j)) & 255ULL)]; }
+    }
+    return r;
+}
+
 /* --------------------------------------------------------------------------
  * 32-lane warp-batched Montgomery inversion (zero shared/local memory)
  * Every lane supplies a non-zero `val` (callers replace 0 with 1).
@@ -411,8 +429,9 @@ __device__ __forceinline__ void record_hit(uint32_t target_idx, uint32_t eps, ui
 template <bool SMALL_N, bool SPARSE4 = false, bool K12 = false>
 __device__ __forceinline__ uint32_t test_nonzero_candidate(
     uint64_t u, uint64_t p, uint64_t inv_u2, int n, uint64_t mod, uint64_t mask, int nb,
-    const uint64_t *__restrict__ s_ht, const uint64_t *__restrict__ s_syn, uint64_t trmask,
-    uint32_t target_idx, uint32_t eps, uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits)
+    const tab_t<SMALL_N> *__restrict__ s_ht, const tab_t<SMALL_N> *__restrict__ s_syn,
+    uint64_t trmask, uint32_t target_idx, uint32_t eps, uint32_t *d_nhits, Pdp2htHit *d_hits,
+    uint32_t max_hits)
 {
     uint64_t z = gf_mul<SMALL_N, SPARSE4, K12>(p, inv_u2, n, mod, mask);
     if (__popcll(z & trmask) & 1) return 0u;
@@ -427,9 +446,12 @@ __device__ __forceinline__ uint32_t test_nonzero_candidate(
 
 /* Check doubling case u == 0; returns 1 on hit, 0 otherwise */
 template <bool SMALL_N, bool SPARSE4 = false, bool K12 = false>
-__device__ __forceinline__ uint32_t test_zero_candidate(
-    uint64_t p, int n, uint64_t mod, uint64_t mask, int nb, const uint64_t *__restrict__ s_syn,
-    uint32_t target_idx, uint32_t eps, uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits)
+__device__ __forceinline__ uint32_t test_zero_candidate(uint64_t p, int n, uint64_t mod,
+                                                        uint64_t mask, int nb,
+                                                        const tab_t<SMALL_N> *__restrict__ s_syn,
+                                                        uint32_t target_idx, uint32_t eps,
+                                                        uint32_t *d_nhits, Pdp2htHit *d_hits,
+                                                        uint32_t max_hits)
 {
     uint64_t X = gf_sqrt<SMALL_N, SPARSE4, K12>(p, n, mod, mask);
     if (X && !apply_tab(s_syn, X, nb)) {
@@ -450,9 +472,9 @@ template <bool SMALL_N, bool SPARSE4 = false, bool K12 = false>
 __device__ __forceinline__ uint32_t sweep_subcube_warp(
     int sub_d, bool active, uint64_t u, uint64_t p, uint64_t s, const uint64_t *__restrict__ s_f,
     const uint64_t *__restrict__ s_pk, const uint64_t *__restrict__ s_sk,
-    const uint64_t *__restrict__ s_ht, const uint64_t *__restrict__ s_syn, int n, uint64_t mod,
-    uint64_t mask, int nb, uint64_t trmask, int lane, uint32_t target_idx, uint32_t eps,
-    uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits)
+    const tab_t<SMALL_N> *__restrict__ s_ht, const tab_t<SMALL_N> *__restrict__ s_syn, int n,
+    uint64_t mod, uint64_t mask, int nb, uint64_t trmask, int lane, uint32_t target_idx,
+    uint32_t eps, uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits)
 {
     uint32_t local_hits = 0u;
 
@@ -702,9 +724,9 @@ template <bool SMALL_N, bool SPARSE4 = false, bool K12 = false>
 __device__ __forceinline__ uint32_t sweep_subcube_warp_pair(
     int sub_d, bool active, uint64_t uA, uint64_t pA, uint64_t sA, uint64_t uB, uint64_t pB,
     uint64_t sB, const uint64_t *__restrict__ s_f, const uint64_t *__restrict__ s_pk,
-    const uint64_t *__restrict__ s_sk, const uint64_t *__restrict__ s_ht,
-    const uint64_t *__restrict__ s_syn, int n, uint64_t mod, uint64_t mask, int nb, uint64_t trmask,
-    uint32_t target_idx, uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits)
+    const uint64_t *__restrict__ s_sk, const tab_t<SMALL_N> *__restrict__ s_ht,
+    const tab_t<SMALL_N> *__restrict__ s_syn, int n, uint64_t mod, uint64_t mask, int nb,
+    uint64_t trmask, uint32_t target_idx, uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits)
 {
     if (!active) return 0u;
     uint32_t local_hits = 0u;
@@ -753,33 +775,28 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp_pair(
 
 /* ==========================================================================
  * Mode A: Batch-of-targets kernel (1 warp per target S)
- * Dynamic shared memory: 2 * nb * 256 * sizeof(uint64_t) bytes for HT & syn,
- * plus a per-warp workspace tail (rowm, cols/pm, sub f/pk/sk) and the
- * factor-base metadata (basis, ht_sq, checks), all sized by l and nchk
- * instead of 64 / PDP2HT_MAX_D. The batch kernel therefore carries zero
- * static shared memory, and the tail shrinks with l: at l=12, nchk=6 it is
- * (18*12 + 5*6) * 8 = 1,968 B.
- * Occupancy tuning: pdp2ht_launch_batch caps the grid at a persistent size
- * (sm_count * cudaOccupancyMaxActiveBlocksPerMultiprocessor) and
- * __launch_bounds__(128, 5) keeps the kernel to 86 registers (<= 102 =
- * 65,536 / (5 * 128)), eliminating the partial-wave tail (25% of cycles in
- * the baseline profile). With the dynamic tail and the driver's 1 KB/block
- * reservation: 16,384 + 1,968 + 1,024 = 19,376 B/block => 5 blocks/SM at
- * n=29 (96,880 B <= 102,400); at n=23 the smem budget (15,280 B/block)
- * would allow 6, but the 86-register kernel caps at 5 blocks/SM
- * (65,536 / (128 * 86) = 5.95). Both shapes therefore reach 5 blocks/SM
- * (20 warps) vs 4 before, at the default PDP2HT_MAX_D=40. The old static
- * layout needed a PDP2HT_MAX_D=32 build to reach 5 blocks/SM at n=23
- * (measured 1.08x, 3/3 interleaved A/B rounds on RTX PRO 4500 sm_120).
- * Isolated ncu on n=29 l=12: 182.66 -> 165.12 us (1.106x), grid 328 -> 410.
+ * Dynamic shared memory: 2 * nb * 256 entries of the HT & syn LUTs — uint32
+ * for n <= 32 (K31), uint64 otherwise — plus a per-warp workspace tail
+ * (rowm, cols/pm, sub f/pk/sk) and the factor-base metadata (basis, ht_sq, checks), all sized by l
+ * and nchk instead of 64 / PDP2HT_MAX_D. The batch kernel therefore carries zero static shared
+ * memory, and the tail shrinks with l: at l=12, nchk=6 it is (18*12 + 5*6) * 8 = 1,968 B. Occupancy
+ * tuning: pdp2ht_launch_batch caps the grid at a persistent size (sm_count *
+ * cudaOccupancyMaxActiveBlocksPerMultiprocessor). K31 halves the LUT footprint: at n=29 the block
+ * is now 8,192 + 1,968 + 1,024 = 11,184 B, and __launch_bounds__(128, 6) with the 80-register gated
+ * (K12/SPARSE4) codegen reaches 6 blocks/SM (24 warps, 6 warps/scheduler) vs 5 before: 65,536 /
+ * (128 * 80) = 6.4 and 6 * 11,184 = 67,104 <= 102,400 B/SM. The ungated generic instantiation
+ * spills ~40 B under the tighter register bound; it is off the suite's hot path (n19/23/29 all take
+ * gated paths) and stays bit-exact. History: the 5-block layout was 16,384 + 1,968 + 1,024 = 19,376
+ * B/block (1.08x over 4 blocks/SM; isolated ncu on n=29 l=12: 182.66 -> 165.12 us, grid 328 ->
+ * 410).
  * ========================================================================== */
 template <bool SMALL_N, bool SPARSE4 = false, bool K12 = false>
-__global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
+__global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
     pdp2ht_batch_kernel_impl(int n, uint64_t mod, int l, const uint64_t *__restrict__ d_basis,
                              const uint64_t *__restrict__ d_ht_sq,
                              const uint64_t *__restrict__ d_checks, int nchk, uint64_t trrow,
-                             uint64_t sqrt_b, const uint64_t *__restrict__ d_ht_tab,
-                             const uint64_t *__restrict__ d_syn_tab, uint64_t trmask,
+                             uint64_t sqrt_b, const tab_t<SMALL_N> *__restrict__ d_ht_tab,
+                             const tab_t<SMALL_N> *__restrict__ d_syn_tab, uint64_t trmask,
                              const uint64_t *__restrict__ d_Ss, int count,
                              uint32_t *__restrict__ d_hits_count,
                              uint64_t *__restrict__ d_cand_count, uint32_t *__restrict__ d_nhits,
@@ -793,15 +810,18 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
     const int tab_entries = nb * 256;
 
     extern __shared__ uint64_t s_dyn[];
-    uint64_t *s_ht = s_dyn;
-    uint64_t *s_syn = s_dyn + tab_entries;
+    /* K31: the LUTs are tab_t<SMALL_N> (uint32 for n <= 32). The tail starts
+     * immediately after the two LUTs: 2*nb*256 uint32 = nb*1024 bytes, so the
+     * uint64 tail keeps its 8-byte alignment for every nb. */
+    tab_t<SMALL_N> *s_ht = reinterpret_cast<tab_t<SMALL_N> *>(s_dyn);
+    tab_t<SMALL_N> *s_syn = s_ht + tab_entries;
 
-    /* Per-warp workspace tail + metadata, sized by l/nchk. Every offset is a
-     * whole uint64_t element, so 8-byte alignment holds throughout. cols and
-     * pm share one l-entry region per warp exactly as the old union did:
-     * cols[j] is live only in Step 3, pm only in Step 4's RREF, and sub is
-     * written after pm is dead. */
-    uint64_t *s_rowm = s_syn + tab_entries;                    /* [WARPS * nchk] */
+    /* Per-warp workspace tail + metadata, sized by l/nchk. Every offset
+     * within the tail is a whole uint64_t element, so 8-byte alignment holds
+     * throughout. cols and pm share one l-entry region per warp exactly as
+     * the old union did: cols[j] is live only in Step 3, pm only in Step 4's
+     * RREF, and sub is written after pm is dead. */
+    uint64_t *s_rowm = reinterpret_cast<uint64_t *>(s_syn + tab_entries); /* [WARPS * nchk] */
     uint64_t *s_cols = s_rowm + PDP2HT_WARPS_PER_BLOCK * nchk; /* [WARPS * l] */
     uint64_t *s_subf = s_cols + PDP2HT_WARPS_PER_BLOCK * l;
     uint64_t *s_subpk = s_subf + PDP2HT_WARPS_PER_BLOCK * l;
@@ -1139,9 +1159,9 @@ template <bool SMALL_N>
 __global__ void __launch_bounds__(256, 2) pdp2ht_single_enum_kernel_impl(
     int n, uint64_t mod, int d, int P, uint64_t u0, uint64_t p0, uint64_t s0,
     const uint64_t *__restrict__ d_f, const uint64_t *__restrict__ d_pk,
-    const uint64_t *__restrict__ d_sk, const uint64_t *__restrict__ d_ht_tab,
-    const uint64_t *__restrict__ d_syn_tab, uint64_t trmask, uint32_t target_idx, uint32_t eps,
-    uint32_t *__restrict__ d_nhits, Pdp2htHit *__restrict__ d_hits, uint32_t max_hits)
+    const uint64_t *__restrict__ d_sk, const tab_t<SMALL_N> *__restrict__ d_ht_tab,
+    const tab_t<SMALL_N> *__restrict__ d_syn_tab, uint64_t trmask, uint32_t target_idx,
+    uint32_t eps, uint32_t *__restrict__ d_nhits, Pdp2htHit *__restrict__ d_hits, uint32_t max_hits)
 {
     const int nb = (n + 7) >> 3;
     const uint64_t mask = (n == 64) ? ~0ULL : ((1ULL << n) - 1ULL);
@@ -1150,8 +1170,8 @@ __global__ void __launch_bounds__(256, 2) pdp2ht_single_enum_kernel_impl(
     const int tab_entries = nb * 256;
 
     extern __shared__ uint64_t s_dyn[];
-    uint64_t *s_ht = s_dyn;
-    uint64_t *s_syn = s_dyn + tab_entries;
+    tab_t<SMALL_N> *s_ht = reinterpret_cast<tab_t<SMALL_N> *>(s_dyn);
+    tab_t<SMALL_N> *s_syn = s_ht + tab_entries;
 
     __shared__ uint64_t s_f[PDP2HT_MAX_D];
     __shared__ uint64_t s_pk[PDP2HT_MAX_D];
@@ -1196,7 +1216,7 @@ __global__ void __launch_bounds__(256, 2) pdp2ht_single_enum_kernel_impl(
 extern "C" cudaError_t pdp2ht_launch_batch(int n, uint64_t mod, int l, const uint64_t *d_basis,
                                            const uint64_t *d_ht_sq, const uint64_t *d_checks,
                                            int nchk, uint64_t trrow, uint64_t sqrt_b,
-                                           const uint64_t *d_ht_tab, const uint64_t *d_syn_tab,
+                                           const void *d_ht_tab, const void *d_syn_tab,
                                            uint64_t trmask, const uint64_t *d_Ss, int count,
                                            uint32_t *d_hits_count, uint64_t *d_cand_count,
                                            uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits,
@@ -1204,8 +1224,12 @@ extern "C" cudaError_t pdp2ht_launch_batch(int n, uint64_t mod, int l, const uin
 {
     int nb = (n + 7) >> 3;
     /* LUTs + per-warp workspace tail: 4 * nchk rowm + 4 * l cols/pm +
-     * 12 * l sub {f, pk, sk} + 2 * l basis/ht_sq + nchk checks elements. */
-    size_t smem = (size_t)(2 * nb * 256 + 18 * l + 5 * nchk) * sizeof(uint64_t);
+     * 12 * l sub {f, pk, sk} + 2 * l basis/ht_sq + nchk checks elements.
+     * K31: the LUTs are uint32 for n <= 32 (every field element fits in 32
+     * bits), so their footprint is halved; the uint64 tail is unchanged. */
+    size_t smem = (n <= 32) ? ((size_t)(2 * nb * 256) * sizeof(uint32_t) +
+                               (size_t)(18 * l + 5 * nchk) * sizeof(uint64_t))
+                            : ((size_t)(2 * nb * 256 + 18 * l + 5 * nchk) * sizeof(uint64_t));
     int threads = PDP2HT_WARPS_PER_BLOCK * 32;
 
     uint64_t mask = (n == 64) ? ~0ULL : ((1ULL << n) - 1ULL);
@@ -1267,33 +1291,40 @@ extern "C" cudaError_t pdp2ht_launch_batch(int n, uint64_t mod, int l, const uin
 
     if (sparse4) {
         pdp2ht::pdp2ht_batch_kernel_impl<true, true><<<blocks, threads, smem, stream>>>(
-            n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b, d_ht_tab, d_syn_tab,
-            trmask, d_Ss, count, d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
+            n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b,
+            (const uint32_t *)d_ht_tab, (const uint32_t *)d_syn_tab, trmask, d_Ss, count,
+            d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
     } else if (k12) {
         pdp2ht::pdp2ht_batch_kernel_impl<true, false, true><<<blocks, threads, smem, stream>>>(
-            n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b, d_ht_tab, d_syn_tab,
-            trmask, d_Ss, count, d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
+            n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b,
+            (const uint32_t *)d_ht_tab, (const uint32_t *)d_syn_tab, trmask, d_Ss, count,
+            d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
     } else if (n <= 32) {
         pdp2ht::pdp2ht_batch_kernel_impl<true><<<blocks, threads, smem, stream>>>(
-            n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b, d_ht_tab, d_syn_tab,
-            trmask, d_Ss, count, d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
+            n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b,
+            (const uint32_t *)d_ht_tab, (const uint32_t *)d_syn_tab, trmask, d_Ss, count,
+            d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
     } else {
         pdp2ht::pdp2ht_batch_kernel_impl<false><<<blocks, threads, smem, stream>>>(
-            n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b, d_ht_tab, d_syn_tab,
-            trmask, d_Ss, count, d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
+            n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b,
+            (const uint64_t *)d_ht_tab, (const uint64_t *)d_syn_tab, trmask, d_Ss, count,
+            d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
     }
     return cudaGetLastError();
 }
 
-extern "C" cudaError_t
-pdp2ht_launch_single_enum(int n, uint64_t mod, int d, uint64_t u0, uint64_t p0, uint64_t s0,
-                          const uint64_t *d_f, const uint64_t *d_pk, const uint64_t *d_sk,
-                          const uint64_t *d_ht_tab, const uint64_t *d_syn_tab, uint64_t trmask,
-                          uint32_t target_idx, uint32_t eps, uint32_t *d_nhits, Pdp2htHit *d_hits,
-                          uint32_t max_hits, int max_P, cudaStream_t stream)
+extern "C" cudaError_t pdp2ht_launch_single_enum(int n, uint64_t mod, int d, uint64_t u0,
+                                                 uint64_t p0, uint64_t s0, const uint64_t *d_f,
+                                                 const uint64_t *d_pk, const uint64_t *d_sk,
+                                                 const void *d_ht_tab, const void *d_syn_tab,
+                                                 uint64_t trmask, uint32_t target_idx, uint32_t eps,
+                                                 uint32_t *d_nhits, Pdp2htHit *d_hits,
+                                                 uint32_t max_hits, int max_P, cudaStream_t stream)
 {
     int nb = (n + 7) >> 3;
-    size_t smem = (size_t)(2 * nb * 256) * sizeof(uint64_t);
+    /* K31: uint32 LUTs for n <= 32 (same contract as the batch launcher). */
+    size_t smem = (n <= 32) ? ((size_t)(2 * nb * 256) * sizeof(uint32_t))
+                            : ((size_t)(2 * nb * 256) * sizeof(uint64_t));
     int P = d;
     if (max_P <= 0) max_P = 16; /* default up to 65536 threads (256 blocks x 256 threads) */
     if (P > max_P) P = max_P;
@@ -1308,12 +1339,12 @@ pdp2ht_launch_single_enum(int n, uint64_t mod, int d, uint64_t u0, uint64_t p0, 
 
     if (n <= 32) {
         pdp2ht::pdp2ht_single_enum_kernel_impl<true><<<blocks, threads, smem, stream>>>(
-            n, mod_low, d, P, u0, p0, s0, d_f, d_pk, d_sk, d_ht_tab, d_syn_tab, trmask, target_idx,
-            eps, d_nhits, d_hits, max_hits);
+            n, mod_low, d, P, u0, p0, s0, d_f, d_pk, d_sk, (const uint32_t *)d_ht_tab,
+            (const uint32_t *)d_syn_tab, trmask, target_idx, eps, d_nhits, d_hits, max_hits);
     } else {
         pdp2ht::pdp2ht_single_enum_kernel_impl<false><<<blocks, threads, smem, stream>>>(
-            n, mod_low, d, P, u0, p0, s0, d_f, d_pk, d_sk, d_ht_tab, d_syn_tab, trmask, target_idx,
-            eps, d_nhits, d_hits, max_hits);
+            n, mod_low, d, P, u0, p0, s0, d_f, d_pk, d_sk, (const uint64_t *)d_ht_tab,
+            (const uint64_t *)d_syn_tab, trmask, target_idx, eps, d_nhits, d_hits, max_hits);
     }
     return cudaGetLastError();
 }

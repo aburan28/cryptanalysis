@@ -1287,8 +1287,8 @@ mod cuda_ffi {
             nchk: c_int,
             trrow: u64,
             sqrt_b: u64,
-            d_ht_tab: *const u64,
-            d_syn_tab: *const u64,
+            d_ht_tab: *const c_void,
+            d_syn_tab: *const c_void,
             trmask: u64,
             d_ss: *const u64,
             count: c_int,
@@ -1311,8 +1311,8 @@ mod cuda_ffi {
             d_f: *const u64,
             d_pk: *const u64,
             d_sk: *const u64,
-            d_ht_tab: *const u64,
-            d_syn_tab: *const u64,
+            d_ht_tab: *const c_void,
+            d_syn_tab: *const c_void,
             trmask: u64,
             target_idx: u32,
             eps: u32,
@@ -1437,8 +1437,8 @@ mod cuda_ffi {
         d_basis: DeviceBuf<u64>,
         d_ht_sq: DeviceBuf<u64>,
         d_checks: DeviceBuf<u64>,
-        d_ht_tab: DeviceBuf<u64>,
-        d_syn_tab: DeviceBuf<u64>,
+        d_ht_tab: DeviceBuf<u8>,
+        d_syn_tab: DeviceBuf<u8>,
         d_ss: DeviceBuf<u64>,
         d_nhits: DeviceBuf<u32>,
         d_hits: DeviceBuf<Pdp2htHit>,
@@ -1450,6 +1450,23 @@ mod cuda_ffi {
             // Request spin-based device synchronization before the first
             // allocation creates the primary context (see set_spin_device_sync).
             set_spin_device_sync();
+            // K31: for n <= 32 every LUT entry is a reduced field element
+            // < 2^n <= 2^32, so the device tables are uploaded as uint32
+            // (the kernel's SMALL_N path reads them as uint32); wider fields
+            // keep uint64. The CPU oracle keeps u64 tables regardless.
+            let tab_u32 = inst.curve.field.n <= 32;
+            let tab_bytes = |tab: &[u64]| -> Result<Vec<u8>, String> {
+                let mut v = Vec::with_capacity(tab.len() * if tab_u32 { 4 } else { 8 });
+                for &x in tab {
+                    if tab_u32 {
+                        assert!(x >> 32 == 0, "K31: table entry does not fit in 32 bits");
+                        v.extend_from_slice(&(x as u32).to_le_bytes());
+                    } else {
+                        v.extend_from_slice(&x.to_le_bytes());
+                    }
+                }
+                Ok(v)
+            };
             Ok(Self {
                 n: inst.curve.field.n as i32,
                 mod_full: inst.curve.field.mod_full,
@@ -1461,8 +1478,8 @@ mod cuda_ffi {
                 d_basis: DeviceBuf::from_slice(&inst.basis)?,
                 d_ht_sq: DeviceBuf::from_slice(&inst.ht_sq)?,
                 d_checks: DeviceBuf::from_slice(&inst.checks)?,
-                d_ht_tab: DeviceBuf::from_slice(&inst.ht_tab)?,
-                d_syn_tab: DeviceBuf::from_slice(&inst.syn_tab)?,
+                d_ht_tab: DeviceBuf::from_slice(&tab_bytes(&inst.ht_tab)?)?,
+                d_syn_tab: DeviceBuf::from_slice(&tab_bytes(&inst.syn_tab)?)?,
                 d_ss: DeviceBuf::alloc(max_batch)?,
                 d_nhits: DeviceBuf::alloc(1)?,
                 d_hits: DeviceBuf::alloc(max_hits as usize)?,
@@ -1495,8 +1512,8 @@ mod cuda_ffi {
                     self.nchk,
                     self.trrow,
                     self.sqrt_b,
-                    self.d_ht_tab.ptr,
-                    self.d_syn_tab.ptr,
+                    self.d_ht_tab.ptr.cast::<c_void>(),
+                    self.d_syn_tab.ptr.cast::<c_void>(),
                     self.trmask,
                     self.d_ss.ptr,
                     ss.len() as c_int,
@@ -1559,8 +1576,8 @@ mod cuda_ffi {
                     d_f.ptr,
                     d_pk.ptr,
                     d_sk.ptr,
-                    self.d_ht_tab.ptr,
-                    self.d_syn_tab.ptr,
+                    self.d_ht_tab.ptr.cast::<c_void>(),
+                    self.d_syn_tab.ptr.cast::<c_void>(),
                     self.trmask,
                     target_idx,
                     eps,
