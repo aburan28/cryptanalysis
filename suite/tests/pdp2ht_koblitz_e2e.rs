@@ -1292,6 +1292,7 @@ mod cuda_ffi {
             trmask: u64,
             d_ss: *const u64,
             count: c_int,
+            d_inv_S: *mut u64,
             d_hits_count: *mut u32,
             d_cand_count: *mut u64,
             d_nhits: *mut u32,
@@ -1440,6 +1441,7 @@ mod cuda_ffi {
         d_ht_tab: DeviceBuf<u8>,
         d_syn_tab: DeviceBuf<u8>,
         d_ss: DeviceBuf<u64>,
+        d_inv_S: DeviceBuf<u64>,
         d_nhits: DeviceBuf<u32>,
         d_hits: DeviceBuf<Pdp2htHit>,
         max_hits: u32,
@@ -1481,6 +1483,7 @@ mod cuda_ffi {
                 d_ht_tab: DeviceBuf::from_slice(&tab_bytes(&inst.ht_tab)?)?,
                 d_syn_tab: DeviceBuf::from_slice(&tab_bytes(&inst.syn_tab)?)?,
                 d_ss: DeviceBuf::alloc(max_batch)?,
+                d_inv_S: DeviceBuf::alloc(max_batch)?,
                 d_nhits: DeviceBuf::alloc(1)?,
                 d_hits: DeviceBuf::alloc(max_hits as usize)?,
                 max_hits,
@@ -1495,6 +1498,10 @@ mod cuda_ffi {
             let t0 = std::time::Instant::now();
             if ss.len() > self.d_ss.len {
                 self.d_ss = DeviceBuf::alloc(ss.len())?;
+            }
+            /* K32: the inv_S pre-pass buffer tracks d_ss's capacity. */
+            if ss.len() > self.d_inv_S.len {
+                self.d_inv_S = DeviceBuf::alloc(ss.len())?;
             }
             self.d_ss.copy_from_host(ss)?;
             let t1 = std::time::Instant::now();
@@ -1517,6 +1524,7 @@ mod cuda_ffi {
                     self.trmask,
                     self.d_ss.ptr,
                     ss.len() as c_int,
+                    self.d_inv_S.ptr,
                     ptr::null_mut(),
                     ptr::null_mut(),
                     self.d_nhits.ptr,
