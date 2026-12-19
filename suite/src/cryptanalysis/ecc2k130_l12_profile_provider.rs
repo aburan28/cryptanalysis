@@ -700,6 +700,45 @@ pub fn project_recover_series<'a>(
     Ok(acc)
 }
 
+fn family_branch_box_values<'a>(
+    ctx: F2Ctx<'a>,
+    data: &FamilyChartData,
+    anchor: &AnchorSeries<'a>,
+    edge_terms: &[AffineEdgeTerm],
+    box_spec: &DigitBox,
+    len: usize,
+    external_bases: &[F2mElement],
+) -> Result<Vec<F2Series<'a>>, String> {
+    let s0 = data.columns_xy.len();
+    if s0 == 0 {
+        return Err("family branch enumeration needs a column".into());
+    }
+    let unique_count = 1usize << (s0 - 1);
+    let mut unique = Vec::with_capacity(unique_count);
+    for idx in 0..unique_count {
+        let bits_rest: Vec<bool> = (0..s0 - 1)
+            .map(|i| ((idx >> i) & 1) == 1)
+            .collect();
+        let net = build_family_branch_net_from_data(ctx, data, anchor, len, &bits_rest)?;
+        let mut acc = F2Series::zero(ctx, len);
+        for term in edge_terms {
+            let v = crate::cryptanalysis::ecc2k130_l12_boxsum::sum_edge_term_over_box_with_external(
+                &net, term, box_spec, len, external_bases,
+            )?;
+            acc = acc.add(&v);
+        }
+        unique.push(acc);
+    }
+    // The anchor branch bit has zero Project weight and does not change the
+    // branch net; expand to the full sign-mask indexing expected by
+    // `project_recover_series`.
+    let mut out = Vec::with_capacity(1usize << s0);
+    for m in 0..(1usize << s0) {
+        out.push(unique[m >> 1].clone());
+    }
+    Ok(out)
+}
+
 /// Enumerate all sign branches of a small marked family, evaluate one
 /// specialized edge-box series on every branch, and apply Lean
 /// `Project.recover` at the destination parameter `T = 1`.
@@ -723,22 +762,9 @@ pub fn projected_family_box_prefix_value<'a>(
         ctx, data, anchor, &data.marks[0].zeta, len,
     )?;
     let y0: Vec<F2mElement> = data.columns_xy.iter().map(|(_, y)| y.clone()).collect();
-    let masks = 1usize << s0;
-    let mut branch_values: Vec<F2Series<'a>> = Vec::with_capacity(masks);
-    for mask in 0..masks {
-        let bits_rest: Vec<bool> = (1..s0)
-            .map(|i| ((mask >> i) & 1) == 1)
-            .collect();
-        let net = build_family_branch_net_from_data(ctx, data, anchor, len, &bits_rest)?;
-        let mut acc = F2Series::zero(ctx, len);
-        for term in edge_terms {
-            let v = crate::cryptanalysis::ecc2k130_l12_boxsum::sum_edge_term_over_box_with_external(
-                &net, term, box_spec, len, external_bases,
-            )?;
-            acc = acc.add(&v);
-        }
-        branch_values.push(acc);
-    }
+    let branch_values = family_branch_box_values(
+        ctx, data, anchor, edge_terms, box_spec, len, external_bases,
+    )?;
     project_recover_at_one(ctx, &y0, &ys, &branch_values, len)
 }
 
@@ -764,22 +790,9 @@ pub fn projected_family_box_prefix_system<'a>(
         ctx, data, anchor, &data.marks[0].zeta, len,
     )?;
     let y0: Vec<F2mElement> = data.columns_xy.iter().map(|(_, y)| y.clone()).collect();
-    let masks = 1usize << s0;
-    let mut branch_values: Vec<F2Series<'a>> = Vec::with_capacity(masks);
-    for mask in 0..masks {
-        let bits_rest: Vec<bool> = (1..s0)
-            .map(|i| ((mask >> i) & 1) == 1)
-            .collect();
-        let net = build_family_branch_net_from_data(ctx, data, anchor, len, &bits_rest)?;
-        let mut acc = F2Series::zero(ctx, len);
-        for term in edge_terms {
-            let v = crate::cryptanalysis::ecc2k130_l12_boxsum::sum_edge_term_over_box_with_external(
-                &net, term, box_spec, len, external_bases,
-            )?;
-            acc = acc.add(&v);
-        }
-        branch_values.push(acc);
-    }
+    let branch_values = family_branch_box_values(
+        ctx, data, anchor, edge_terms, box_spec, len, external_bases,
+    )?;
     system_evaluate(ctx, &y0, &ys, &branch_values, k)
 }
 
