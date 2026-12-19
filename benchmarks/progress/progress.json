@@ -30,7 +30,7 @@
   "latest_record": "20261217T0816Z-zhang-stage-b-crt",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
-    "censored": 14,
+    "censored": 15,
     "invalid": 49,
     "measured": 103,
     "open": 0
