@@ -1146,15 +1146,19 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
                     if (r1) pr_mask1 ^= contrib;
                 }
                 if (lane == h) cols[h] = m;
-                if (r0)
-                    pr_mask0 |= (1ULL << h);
-                else
-                    pr_mask0 &= ~(1ULL << h);
-                if (r1)
-                    pr_mask1 |= (1ULL << h);
-                else
-                    pr_mask1 &= ~(1ULL << h);
-                has_mask |= (1ULL << h);
+                /* K45: branchless pivot RHS update. The base issues an
+                 * if/else per mask (each a BSSY.RECONVERGENT/BSYNC + branch
+                 * pair) and recomputes 1<<h in every taken path plus a third
+                 * time for has_mask. r0/r1 are warp-uniform (my_rhs0 is
+                 * shuffle-reduced before this loop), so compute hbit once and
+                 * set bit h of each RHS mask to its bit with a select.
+                 * Bit-exact: the base sets bit h of pr_mask0 to r0 (clears it
+                 * when r0 == 0), the same for pr_mask1/r1, and sets has_mask
+                 * bit h; this is the identical write, branch-free. */
+                uint64_t hbit = 1ULL << h;
+                pr_mask0 = (pr_mask0 & ~hbit) | (r0 ? hbit : 0ULL);
+                pr_mask1 = (pr_mask1 & ~hbit) | (r1 ? hbit : 0ULL);
+                has_mask |= hbit;
             }
         } else {
             /* Serial fallback for l > 32 (lane j cannot own column j). */
