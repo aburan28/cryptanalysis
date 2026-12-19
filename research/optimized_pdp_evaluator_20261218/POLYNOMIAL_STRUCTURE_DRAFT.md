@@ -10,7 +10,7 @@ S_{m+1} = Res_X(S_m(x₁,…,x_{m−1},X), S₃(x_m,x_{m+1},X)), deg_{x_i} S_{m+
 
 **Membership systems.** M-A algebraic: F = {P : f(x_P)=0}, f monic of degree d; variants f_split = ∏(x−r_i) (random rational r_i) and f_bin = x^d − c with d | p−1 (x_P in a coset of the order-d subgroup). M-B bit-decomposition: x_i = Σ_{j<L} 2^j b_{ij}, b_{ij}² = b_{ij}. M-C interval x_P < d (non-algebraic; enumeration only). Symmetry modifiers: negation (implicit in x-only polynomials), S_m permutation, CM (j=0: x↦ζ₃x; j=1728: x↦−x), rational 2-torsion translation τ_T(x) = t + (3t²+a)/(x−t) for T = (t,0).
 
-**Stance.** This is a design. Nothing was run; no sources were consulted while writing. Every quantitative expectation is tagged [pcc:unverified]. H_E: some structure lowers the effective exponent e in Cost_IC ≈ p^e at fixed m. H₀: all effects are constant-factor presentation effects. Heuristic reference exponents: direct enumeration e = 1 (|F| ≈ p^{1/m}); rho e = 1/2.
+**Stance.** This is a design. Nothing was run; no sources were consulted while writing. Every quantitative expectation is tagged [pcc:unverified]. H_E: some structure lowers the effective exponent e in Cost_IC ≈ p^e at fixed m. H₀: all effects are constant-factor presentation effects. Heuristic reference exponents: direct B1 enumeration e_B1 = (m−1)/m for |F| ≈ p^{1/m}; rho e = 1/2. The generic rho/B1 cost ratio has exponent 1/2 − 1/m, which is zero at m=2 and 1/6 at m=3.
 
 ## 1. Instances, seeds, ledger
 
@@ -20,7 +20,7 @@ S_{m+1} = Res_X(S_m(x₁,…,x_{m−1},X), S₃(x_m,x_{m+1},X)), deg_{x_i} S_{m+
 
 **Public evaluation-only instances** (no solving): secp256k1 (j=0), NIST P-256, Curve25519 mapped to short Weierstrass. Used for coordinate evaluation of S₃/S₄/S₅ at arbitrary points, support/degree/symmetry measurement, 256-bit cost calibration.
 
-**Factor bases.** d := ⌈λp^{1/m}⌉, λ ∈ {1,2}. M-A: f_split roots from the stream; f_bin uses the divisor of p−1 nearest d, random c. M-B: L := ⌈log₂(λp^{1/m})⌉. Symmetry-invariant variants: F closed under a group H ≤ ⟨±1⟩ × Aut(E) × ⟨τ_T⟩; columns indexed by H-orbits.
+**Factor bases.** d := ⌈λp^{1/m}⌉, λ ∈ {1,2}. M-A: f_split roots from the stream; f_bin uses the divisor of p−1 nearest d and samples r ∈ F_p^*, then sets c = r^d so x^d−c splits as the root coset r·μ_d. The actual number of curve points, not merely the polynomial degree, is the recorded factor-base size. M-B: L := ⌈log₂(λp^{1/m})⌉. Symmetry-invariant variants: F closed under a group H ≤ ⟨±1⟩ × Aut(E) × ⟨τ_T⟩; columns indexed by H-orbits.
 
 **Targets.** N (natural): R = [α]G + [β]Q. P (planted): R = ΣP_i, P_i ∈ F. S (special): R ∈ F; R = ±2P₁; R = P₁ + T; x_R a root of f.
 
@@ -42,7 +42,7 @@ Crates: `pdp-field` (Montgomery u64/u128; 256-bit via `crypto-bigint`, evaluatio
 
 **B3 same-target rho:** on the identical (E,G,Q), with negation map, plus CM/torsion maps whenever the IC variant uses them (symmetry-parity rule).
 
-**Common certified rank:** r* := number of orbit columns |C|. IC variants are compared at fully charged cost to reach certified rank r* (two independent LA implementations agree; pivot certificate exported). Rho is compared on the certified solution of the same instance. **Effective exponent:** least-squares fit of log₂Cost against k, bootstrap 99% CI, per method × membership × m.
+**Certified rank per variant:** define the column space explicitly per variant, including any torsion bookkeeping columns and whether known torsion logs are eliminated. Certified success is full rank of that stated space plus a spanning/nullspace upper-bound certificate, not merely a pivot lower bound. Different variants need not share one numerical rank; comparisons use each variant's own full-rank certificate and target verification. **Effective exponent:** least-squares fit of log₂Cost against k, bootstrap 99% CI, per method × membership × m.
 
 ## 4. Candidate structures
 
@@ -52,7 +52,7 @@ Format: construction · mechanism · arbitrary-target evaluation · independent 
 
 *Construction.* Replace S_{m+1}(x, x_R) by the partial-sum system Σ_split = {S₃(x₁,x₂,X₁), S₃(X₁,x₃,X₂), …, S₃(X_{m−2},x_m,x_R)} ∪ membership, optionally adding all other bracketings (S₃(x₁,x₃,Y₁), …), which cut out the same variety. Measure: first-fall degree D_ff := min D such that span{u·g : deg(ug) ≤ D} contains a polynomial of degree < D not in the degree-(D−1) span; degree of regularity D_reg := first D at which XL returns a Gröbner basis or the constant 1; rank deficiency ρ_D := 1 − rank(M_D)/rank_semireg(M_D) against the Fröberg/semi-regular prediction; syzygy ranks at each D versus Koszul (trivial) syzygies; dim F_p[x]/I (zero-dimensional since I contains f(x_i) or the b²−b relations; equals decompositions with multiplicity).
 
-*Mechanism.* XL cost ≈ (#columns at D_reg)^ω. If D_reg stays bounded while variables grow (M-B: mL ≈ log₂p variables), solving is poly(log p) and e drops. Redundant bracketings add rows at fixed degree; if associativity induces non-Koszul syzygies, D_reg falls.
+*Mechanism.* Dense XL cost uses the actual row and column dimensions and elimination cost, not (#columns)^ω alone. `rank_semireg(M_D)` means the explicit Hilbert-series/reference-rank construction stated in the run manifest, including whether field equations are included, truncation degree, and handling of excess rows. `D_reg` is accepted only with a Gröbner termination certificate, never a stopping heuristic. Redundant bracketings add rows at fixed degree; if associativity induces non-Koszul syzygies, D_reg may fall.
 
 *Arbitrary target.* x_R enters only the last S₃; coefficients are Horner-evaluated in x_R.
 
@@ -62,7 +62,7 @@ Format: construction · mechanism · arbitrary-target evaluation · independent 
 
 ### C2. Elimination ideals, quotient/resultant chains, Frobenius statistics (tier E → P)
 
-*Construction.* For M-A, I = (S_{m+1}(x,x_R), f(x₁),…,f(x_m)). I ∩ F_p[x₁] = (E₁) with E₁ | f: the eliminant is the factor of f whose roots are the participating x₁-values; deg E₁ = number of decompositions. The chain R₁(x₁) := Res_{x₂}(…Res_{x_m}(S_{m+1}, f(x_m))…, f(x₂)) is univariate of degree 2^{m−1}d^{m−1}; gcd(R₁, f) recovers x₁. For f_bin, Res(·, x^d − c) is a norm in F_p[x]/(x^d − c), computable by twisted DFT when d | p−1. Frobenius: gcd with x^p − x extracts rational roots; distinct-degree-factorization patterns of R₁ on N targets versus the generic cycle-type law; Ritt decomposability (tame case) of R₁; small-factor excess.
+*Construction.* For M-A, I = (S_{m+1}(x,x_R), f(x₁),…,f(x_m)). I ∩ F_p[x₁] = (E₁) with E₁ | f: the eliminant is the factor of f whose roots are the participating x₁-values; deg E₁ = #{x₁ : ∃ x₂,…,x_m solving the system}, the number of distinct participating x₁-coordinates, not the number of decompositions. The chain R₁(x₁) := Res_{x₂}(…Res_{x_m}(S_{m+1}, f(x_m))…, f(x₂)) is univariate of degree 2^{m−1}d^{m−1}; gcd(R₁, f) recovers x₁. For f_bin, Res(·, x^d − c) is a norm in F_p[x]/(x^d − c), computable by twisted DFT when d | p−1. Frobenius: gcd with x^p − x extracts rational roots; distinct-degree-factorization patterns of R₁ on N targets versus the generic cycle-type law; Ritt decomposability (tame case) of R₁; small-factor excess.
 
 *Mechanism (claimed).* Fast norms and multipoint evaluation make the chain Õ(d^{m−1}) and expose exploitable structure in R₁.
 
@@ -76,11 +76,11 @@ Format: construction · mechanism · arbitrary-target evaluation · independent 
 
 *Construction.* Exact support of S_{m+1} and of its specialization at x_R; Newton polytope in R^m; total degree versus m·2^{m−1}; weighted homogeneity in (x,a,b) with weights (1,2,3) — for S₃ this gives weight 4 and 13/9/10 monomials for ab≠0 / a=0 / b=0 (identities, not predictions); mixed volume MV(Newt(S|_{x_R}), Newt(membership)) versus Bézout, exact for m ≤ 3, estimated for m = 4 by solution counts of random-coefficient same-support systems (G2).
 
-*Mechanism.* Sparse resultant and Macaulay matrices are sized by MV, not Bézout.
+*Mechanism.* Sparse-resultant degree is governed by mixed volume for isolated torus solutions with generic coefficients. It does not count coordinate-hyperplane solutions or determine matrix dimensions by itself. Report separately: (a) torus solution counts with multiplicity/degenerate support over an algebraic closure or sufficiently large field; (b) affine coordinate-hyperplane solutions if used; and (c) explicit Macaulay/resultant matrix dimensions from the chosen construction.
 
 *Arbitrary target.* Specialization preserves the polytope off a measure-zero set of x_R.
 
-*Verification.* G2 solution counts versus MV.
+*Verification.* G2 distinguishes torus and affine counts, uses generic coefficients over an algebraic closure or sufficiently large field, and checks the separately stated matrix dimension formulas.
 
 *Competing explanation.* Membership polytopes dominate MV; the S-polytope saving is a constant depending on m only.
 
@@ -118,7 +118,7 @@ Format: construction · mechanism · arbitrary-target evaluation · independent 
 
 *Verification.* Degenerate solutions confirmed as P_i = ±P_j or 2-torsion events by the group law.
 
-*Competing explanation.* Natural targets meet these loci with probability O(1/p); gains appear only on S targets.
+*Competing explanation.* Singular/2-torsion loci have their own target-dependent probabilities; repeated-summand decompositions instead occur at the separate |F|^{m−1}/n scale and can occur on natural or planted targets.
 
 ### C7. Planted vs natural vs special (cross-cutting control)
 
@@ -132,15 +132,15 @@ Every metric above is measured on N, P and S classes; a metric differing between
 
 **Holdouts.** Hyperparameters frozen on A; all reported statistics from B with fresh factor bases and targets.
 
-**Support gates.** S1 effect replicates on B, 99% CI excluding 0. S2 natural yield within [½, 2]× N_F^m/(m!·n) (N_F = points in F) and every relation passes independent group-law verification. S3 two independent LA implementations certify rank r*. S4 fully charged cost below B1 at ≥ 3 consecutive rungs.
+**Support gates.** S1 effect replicates on B, 99% CI excluding 0. S2 natural yield within [½, 2]× N_F^m/(m!·n) (N_F = points in F) under the stated unordered point-decomposition convention and, after sign lifting, generic x-only solutions. Collisions, stabilizers, 2-torsion and repeated variables require lower-order corrections; the planted sampler uses the identical convention. Every relation passes independent group-law verification. S3 two independent LA implementations certify rank r*. S4 fully charged cost below B1 at ≥ 3 consecutive rungs.
 
-**Exponent gate.** e_struct ≤ e_B1 − 0.05 with 99% CI excluding 0 over ≥ 5 rungs and no residual trend; otherwise "constant-factor".
+**Exponent gate.** Define δ = e_B1 − e_struct; require the 99% CI for δ to lie at or above 0.05 over ≥ 5 rungs with no residual trend. Resampling is by curve instance (with its complete rung/target panel), preserving the fit's clustering across curve families and rungs. Extrapolated EXT totals are excluded from confirmatory fits and allowed only in a separately labeled model-dependent analysis.
 
 **Kill gates.** K1 natural yield < ½ prediction or any unverifiable relation. K2 metric reproduced by G1/G2 (generic algebra, not PDP structure) or absent on B. K3 fully charged cost ≥ B1 at every rung ≥ 24 bits. K4 effect only on P or S targets. K5 a proven equivalence (Q1–Q3) shows the method re-indexes B1 or a symmetry quotient equally available to rho.
 
 **Equivalence gates** (written argument obligations A1–A3): Q1 resultant/norm chains ≡ enumeration; Q2 invariant solving ≡ orbit-quotient enumeration; Q3 symmetry gains IC versus rho.
 
-**Censored-search rules.** Probes C1–C7 × variants pre-registered with ids; every probe, including failures, is a ledger record; seed-counter accounting detects omission; Holm correction over all registered probes; unregistered exploratory probes count only if replicated on B with fresh seeds; "fewer monomials", "narrower Macaulay matrices", or lower D_ff are presentation metrics and never sufficient without S1–S4.
+**Censored-search rules.** Probes C1–C7 × variants pre-registered with ids; every probe, including failures, is a ledger record; seed-counter accounting detects omission; Holm correction over all registered probes; unregistered exploratory probes require an untouched final holdout C or inclusion of the full adaptive search in multiplicity accounting; fresh seeds on B do not remove adaptive selection; "fewer monomials", "narrower Macaulay matrices", or lower D_ff are presentation metrics and never sufficient without S1–S4.
 
 ## 6. Lean 4 obligations (pinned Mathlib)
 
@@ -156,9 +156,9 @@ L6 Rank certificate: "echelon form with r pivots obtained by invertible row oper
 | Item | Prediction |
 |---|---|
 | C1 | D_ff ≤ 4 on every rung; D_reg grows ≈ linearly in mL for M-B; ρ_D within control noise except associativity-induced rows; redundant bracketings lower D_reg by ≤ 1; e(M-B + XL) ≥ 1; planted targets show D_reg lower by ≥ 1 than natural (K4 triggers for any "gain" measured on P). |
-| C2 | deg E₁ equals decompositions; chain cost ≥ B1 at every rung; Q1 proven; DDF statistics generic; f_bin shows no sparsity beyond f. |
+| C2 | deg E₁ equals the number of distinct participating x₁-coordinates, not decompositions; chain cost ≥ B1 at every rung; Q1 proven; DDF statistics generic; f_bin shows no sparsity beyond f. |
 | C3 | Specialized S_{m+1} total degree < m·2^{m−1}, but MV/Bézout with membership ≥ 0.5; constant. |
 | C4 | Degree reduction factor in [m!/2, m!]; charged gain ≤ m! after lifting costs; no exponent change. |
-| C5 | Relations needed reduced by \|H\| ∈ {2,4,6,12}, LA by \|H\|²; rho gains √\|H\|; net ≤ √\|H\|; constant. |
-| C6 | Natural targets degenerate with frequency ≤ 10/p; repeated roots only on S targets; constant. |
-| Overall | Rho beats every IC variant at every rung by a factor growing ≈ p^{1/2}; H_E is killed by K2/K3/K5; surviving gains are presentation effects bounded by 2·m!·\|H\|. |
+| C5 | Relations needed are reduced by the actual generated group/orbit size, including possible order-8 CM-plus-torsion actions on j=1728, not a fixed {2,4,6,12} list; LA scales by the square of that size and rho by its square root; net ≤ √|H| and is constant-factor. |
+| C6 | Repeated-summand decompositions have target-class-dependent incidence scale roughly |F|^{m−1}/n, hence order p^{−1/m} at the chosen base size, not O(1/p). For m=2, R=±2P with P∈F has probability Θ(|F|/n)=Θ(p^{−1/2}). Planted targets are not automatically nondegenerate. Report separate 2-torsion/singular-locus and repeated-summand rates by N/P/S class; this is constant-factor evidence only. |
+| Overall | Rho beats every IC variant at every rung by a factor with generic scale p^{1/2−1/m} (zero-exponent at m=2, p^{1/6} at m=3); H_E is killed by K2/K3/K5; surviving gains are presentation effects bounded by 2·m!·\|H\|. |
