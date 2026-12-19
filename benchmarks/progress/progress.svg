@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="7906" viewBox="0 0 900 7906" font-family="Helvetica, Arial, sans-serif" font-size="12">
 <rect width="900" height="7906" fill="white"/>
 <text x="60" y="30" font-size="18" font-weight="bold">Benchmark progress: cryptanalysis</text>
-<text x="60" y="50" fill="#555">Values from bench.record/v1 records; percentages and ratios derived, same unit within a series. Records: open 0, measured 106, invalid 49, censored 14.</text>
+<text x="60" y="50" fill="#555">Values from bench.record/v1 records; percentages and ratios derived, same unit within a series. Records: open 0, measured 107, invalid 49, censored 14.</text>
 <text x="60" y="67" fill="#a03030">5 historical measured records excluded from comparisons; see PROGRESS.md.</text>
 <text x="60" y="84" font-weight="bold">Cumulative gain vs first record, unit S (derived, %)</text>
 <rect x="60" y="94" width="560" height="220" fill="none" stroke="#999"/>
@@ -762,44 +762,44 @@
 <line x1="60" y1="4174.0" x2="620" y2="4174.0" stroke="#eee"/>
 <text x="54" y="4178.0" text-anchor="end" fill="#555">562</text>
 <text x="60.0" y="4410" text-anchor="middle" fill="#555">2026-11-04</text>
-<text x="246.7" y="4410" text-anchor="middle" fill="#555">2026-11-16</text>
-<text x="433.3" y="4410" text-anchor="middle" fill="#555">2026-11-28</text>
-<text x="620.0" y="4410" text-anchor="middle" fill="#555">2026-12-10</text>
+<text x="246.7" y="4410" text-anchor="middle" fill="#555">2026-11-19</text>
+<text x="433.3" y="4410" text-anchor="middle" fill="#555">2026-12-04</text>
+<text x="620.0" y="4410" text-anchor="middle" fill="#555">2026-12-19</text>
 <line x1="60" y1="4358.0" x2="620" y2="4358.0" stroke="#bbb" stroke-dasharray="4 3"/>
 <text transform="translate(16,4284.0) rotate(-90)" text-anchor="middle" fill="#555">% better than first</text>
-<polyline fill="none" stroke="#167f73" stroke-width="2" points="60.0,4358.0 122.2,4364.1 122.2,4338.8 122.2,4363.5"/>
+<polyline fill="none" stroke="#167f73" stroke-width="2" points="60.0,4358.0 109.8,4364.1 109.8,4338.8 109.8,4363.5"/>
 <circle cx="60.0" cy="4358.0" r="4" fill="#167f73"><title>20261104T1757Z-n83-fieldops: 1.261 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="4364.1" r="4" fill="#167f73"><title>20261108T0023Z-n83-fieldops2: 1.0256 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="4338.8" r="4" fill="#167f73"><title>20261108T0044Z-n83-k4c400: 2.0014 ratio (n=60)</title></circle>
-<circle cx="122.2" cy="4363.5" r="4" fill="#167f73"><title>20261108T0611Z-n83-fo2d4: 1.0504 ratio (n=36)</title></circle>
+<circle cx="109.8" cy="4364.1" r="4" fill="#167f73"><title>20261108T0023Z-n83-fieldops2: 1.0256 ratio (n=36)</title></circle>
+<circle cx="109.8" cy="4338.8" r="4" fill="#167f73"><title>20261108T0044Z-n83-k4c400: 2.0014 ratio (n=60)</title></circle>
+<circle cx="109.8" cy="4363.5" r="4" fill="#167f73"><title>20261108T0611Z-n83-fo2d4: 1.0504 ratio (n=36)</title></circle>
 <rect x="636" y="4179" width="10" height="10" fill="#167f73"/>
 <text x="650" y="4188">ecdlp:EC1N83Ce1h35c7ced6b497 · e2e</text>
-<polyline fill="none" stroke="#637bad" stroke-width="2" points="60.0,4358.0 122.2,4364.5 122.2,4330.8 122.2,4363.9"/>
+<polyline fill="none" stroke="#637bad" stroke-width="2" points="60.0,4358.0 109.8,4364.5 109.8,4330.8 109.8,4363.9"/>
 <circle cx="60.0" cy="4358.0" r="4" fill="#637bad"><title>20261104T1757Z-n83-fieldops: 1.3069 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="4364.5" r="4" fill="#637bad"><title>20261108T0023Z-n83-fieldops2: 1.05 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="4330.8" r="4" fill="#637bad"><title>20261108T0044Z-n83-k4c400: 2.3928 ratio (n=60)</title></circle>
-<circle cx="122.2" cy="4363.9" r="4" fill="#637bad"><title>20261108T0611Z-n83-fo2d4: 1.0745 ratio (n=36)</title></circle>
+<circle cx="109.8" cy="4364.5" r="4" fill="#637bad"><title>20261108T0023Z-n83-fieldops2: 1.05 ratio (n=36)</title></circle>
+<circle cx="109.8" cy="4330.8" r="4" fill="#637bad"><title>20261108T0044Z-n83-k4c400: 2.3928 ratio (n=60)</title></circle>
+<circle cx="109.8" cy="4363.9" r="4" fill="#637bad"><title>20261108T0611Z-n83-fo2d4: 1.0745 ratio (n=36)</title></circle>
 <rect x="636" y="4195" width="10" height="10" fill="#637bad"/>
 <text x="650" y="4204">ecdlp:EC1N83Ce1h35c7ced6b497 · sta</text>
-<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="60.0,4358.0 122.2,4367.5 122.2,4375.7 122.2,4366.9"/>
+<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="60.0,4358.0 109.8,4367.5 109.8,4375.7 109.8,4366.9"/>
 <circle cx="60.0" cy="4358.0" r="4" fill="#aa8b5b"><title>20261104T1757Z-n83-fieldops: 1.4053 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="4367.5" r="4" fill="#aa8b5b"><title>20261108T0023Z-n83-fieldops2: 0.9974 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="4375.7" r="4" fill="#aa8b5b"><title>20261108T0044Z-n83-k4c400: 0.6487 ratio (n=60)</title></circle>
-<circle cx="122.2" cy="4366.9" r="4" fill="#aa8b5b"><title>20261108T0611Z-n83-fo2d4: 1.0232 ratio (n=36)</title></circle>
+<circle cx="109.8" cy="4367.5" r="4" fill="#aa8b5b"><title>20261108T0023Z-n83-fieldops2: 0.9974 ratio (n=36)</title></circle>
+<circle cx="109.8" cy="4375.7" r="4" fill="#aa8b5b"><title>20261108T0044Z-n83-k4c400: 0.6487 ratio (n=60)</title></circle>
+<circle cx="109.8" cy="4366.9" r="4" fill="#aa8b5b"><title>20261108T0611Z-n83-fo2d4: 1.0232 ratio (n=36)</title></circle>
 <rect x="636" y="4211" width="10" height="10" fill="#aa8b5b"/>
 <text x="650" y="4220">ecdlp:EC1N83Ce1h35c7ced6b497 · sta</text>
-<polyline fill="none" stroke="#93a1a4" stroke-width="2" points="60.0,4358.0 122.2,4363.3 122.2,4343.0 122.2,4362.1"/>
+<polyline fill="none" stroke="#93a1a4" stroke-width="2" points="60.0,4358.0 109.8,4363.3 109.8,4343.0 109.8,4362.1"/>
 <circle cx="60.0" cy="4358.0" r="4" fill="#93a1a4"><title>20261104T1757Z-n83-fieldops: 1.1996 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="4363.3" r="4" fill="#93a1a4"><title>20261108T0023Z-n83-fieldops2: 1.0061 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="4343.0" r="4" fill="#93a1a4"><title>20261108T0044Z-n83-k4c400: 1.7485 ratio (n=60)</title></circle>
-<circle cx="122.2" cy="4362.1" r="4" fill="#93a1a4"><title>20261108T0611Z-n83-fo2d4: 1.0505 ratio (n=36)</title></circle>
+<circle cx="109.8" cy="4363.3" r="4" fill="#93a1a4"><title>20261108T0023Z-n83-fieldops2: 1.0061 ratio (n=36)</title></circle>
+<circle cx="109.8" cy="4343.0" r="4" fill="#93a1a4"><title>20261108T0044Z-n83-k4c400: 1.7485 ratio (n=60)</title></circle>
+<circle cx="109.8" cy="4362.1" r="4" fill="#93a1a4"><title>20261108T0611Z-n83-fo2d4: 1.0505 ratio (n=36)</title></circle>
 <rect x="636" y="4227" width="10" height="10" fill="#93a1a4"/>
 <text x="650" y="4236">ecdlp:EC1N83Ce1h35c7ced6b497 · sta</text>
-<polyline fill="none" stroke="#69879e" stroke-width="2" points="60.0,4358.0 122.2,4366.0 122.2,4267.2 122.2,4365.8"/>
+<polyline fill="none" stroke="#69879e" stroke-width="2" points="60.0,4358.0 109.8,4366.0 109.8,4267.2 109.8,4365.8"/>
 <circle cx="60.0" cy="4358.0" r="4" fill="#69879e"><title>20261104T1757Z-n83-fieldops: 1.3165 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="4366.0" r="4" fill="#69879e"><title>20261108T0023Z-n83-fieldops2: 0.9976 ratio (n=36)</title></circle>
-<circle cx="122.2" cy="4267.2" r="4" fill="#69879e"><title>20261108T0044Z-n83-k4c400: 4.9689 ratio (n=60)</title></circle>
-<circle cx="122.2" cy="4365.8" r="4" fill="#69879e"><title>20261108T0611Z-n83-fo2d4: 1.0027 ratio (n=36)</title></circle>
+<circle cx="109.8" cy="4366.0" r="4" fill="#69879e"><title>20261108T0023Z-n83-fieldops2: 0.9976 ratio (n=36)</title></circle>
+<circle cx="109.8" cy="4267.2" r="4" fill="#69879e"><title>20261108T0044Z-n83-k4c400: 4.9689 ratio (n=60)</title></circle>
+<circle cx="109.8" cy="4365.8" r="4" fill="#69879e"><title>20261108T0611Z-n83-fo2d4: 1.0027 ratio (n=36)</title></circle>
 <rect x="636" y="4243" width="10" height="10" fill="#69879e"/>
 <text x="650" y="4252">ecdlp:EC1N83Ce1h35c7ced6b497 · sta</text>
 <rect x="636" y="4259" width="10" height="10" fill="#b05c5c"/>
@@ -898,24 +898,24 @@
 <text x="650" y="5004">ic:N53 · wall_ratio.koblitz_descen</text>
 <rect x="636" y="5011" width="10" height="10" fill="#69879e"/>
 <text x="650" y="5020">ic:N53 · wall_ratio.koblitz_rung_k</text>
-<polyline fill="none" stroke="#b05c5c" stroke-width="2" points="620.0,4358.0 620.0,4339.2"/>
-<circle cx="620.0" cy="4358.0" r="4" fill="#b05c5c"><title>20261210T0727Z-picard-fold-scaling: 2.1022 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="4339.2" r="4" fill="#b05c5c"><title>20261210T0748Z-picard-fold-relations: 3.3135 ratio (n=3)</title></circle>
+<polyline fill="none" stroke="#b05c5c" stroke-width="2" points="508.0,4358.0 508.0,4339.2"/>
+<circle cx="508.0" cy="4358.0" r="4" fill="#b05c5c"><title>20261210T0727Z-picard-fold-scaling: 2.1022 ratio (n=3)</title></circle>
+<circle cx="508.0" cy="4339.2" r="4" fill="#b05c5c"><title>20261210T0748Z-picard-fold-relations: 3.3135 ratio (n=3)</title></circle>
 <rect x="636" y="5027" width="10" height="10" fill="#b05c5c"/>
 <text x="650" y="5036">ic:genus3-fold-picard · la_mulmod_</text>
-<polyline fill="none" stroke="#5c8a3a" stroke-width="2" points="620.0,4358.0 620.0,4338.8"/>
-<circle cx="620.0" cy="4358.0" r="4" fill="#5c8a3a"><title>20261210T0727Z-picard-fold-scaling: 2.5114 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="4338.8" r="4" fill="#5c8a3a"><title>20261210T0748Z-picard-fold-relations: 3.9862 ratio (n=3)</title></circle>
+<polyline fill="none" stroke="#5c8a3a" stroke-width="2" points="508.0,4358.0 508.0,4338.8"/>
+<circle cx="508.0" cy="4358.0" r="4" fill="#5c8a3a"><title>20261210T0727Z-picard-fold-scaling: 2.5114 ratio (n=3)</title></circle>
+<circle cx="508.0" cy="4338.8" r="4" fill="#5c8a3a"><title>20261210T0748Z-picard-fold-relations: 3.9862 ratio (n=3)</title></circle>
 <rect x="636" y="5043" width="10" height="10" fill="#5c8a3a"/>
 <text x="650" y="5052">ic:genus3-fold-picard · la_mulmod_</text>
-<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="620.0,4358.0 620.0,4355.1"/>
-<circle cx="620.0" cy="4358.0" r="4" fill="#8a5ca8"><title>20261210T0727Z-picard-fold-scaling: 4.2526 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="4355.1" r="4" fill="#8a5ca8"><title>20261210T0748Z-picard-fold-relations: 4.6344 ratio (n=3)</title></circle>
+<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="508.0,4358.0 508.0,4355.1"/>
+<circle cx="508.0" cy="4358.0" r="4" fill="#8a5ca8"><title>20261210T0727Z-picard-fold-scaling: 4.2526 ratio (n=3)</title></circle>
+<circle cx="508.0" cy="4355.1" r="4" fill="#8a5ca8"><title>20261210T0748Z-picard-fold-relations: 4.6344 ratio (n=3)</title></circle>
 <rect x="636" y="5059" width="10" height="10" fill="#8a5ca8"/>
 <text x="650" y="5068">ic:genus3-fold-picard · la_mulmod_</text>
-<polyline fill="none" stroke="#167f73" stroke-width="2" points="620.0,4358.0 620.0,4335.1"/>
-<circle cx="620.0" cy="4358.0" r="4" fill="#167f73"><title>20261210T0727Z-picard-fold-scaling: 2.3436 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="4335.1" r="4" fill="#167f73"><title>20261210T0748Z-picard-fold-relations: 3.9849 ratio (n=3)</title></circle>
+<polyline fill="none" stroke="#167f73" stroke-width="2" points="508.0,4358.0 508.0,4335.1"/>
+<circle cx="508.0" cy="4358.0" r="4" fill="#167f73"><title>20261210T0727Z-picard-fold-scaling: 2.3436 ratio (n=3)</title></circle>
+<circle cx="508.0" cy="4335.1" r="4" fill="#167f73"><title>20261210T0748Z-picard-fold-relations: 3.9849 ratio (n=3)</title></circle>
 <rect x="636" y="5075" width="10" height="10" fill="#167f73"/>
 <text x="650" y="5084">ic:genus3-fold-picard · la_mulmod_</text>
 <rect x="636" y="5091" width="10" height="10" fill="#637bad"/>
@@ -926,24 +926,24 @@
 <text x="650" y="5132">ic:genus3-fold-picard · relation_r</text>
 <rect x="636" y="5139" width="10" height="10" fill="#69879e"/>
 <text x="650" y="5148">ic:genus3-fold-picard · relation_r</text>
-<polyline fill="none" stroke="#b05c5c" stroke-width="2" points="620.0,4358.0 620.0,4357.0"/>
-<circle cx="620.0" cy="4358.0" r="4" fill="#b05c5c"><title>20261210T0727Z-picard-fold-scaling: 0.97 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="4357.0" r="4" fill="#b05c5c"><title>20261210T0748Z-picard-fold-relations: 1.0009 ratio (n=3)</title></circle>
+<polyline fill="none" stroke="#b05c5c" stroke-width="2" points="508.0,4358.0 508.0,4357.0"/>
+<circle cx="508.0" cy="4358.0" r="4" fill="#b05c5c"><title>20261210T0727Z-picard-fold-scaling: 0.97 ratio (n=3)</title></circle>
+<circle cx="508.0" cy="4357.0" r="4" fill="#b05c5c"><title>20261210T0748Z-picard-fold-relations: 1.0009 ratio (n=3)</title></circle>
 <rect x="636" y="5155" width="10" height="10" fill="#b05c5c"/>
 <text x="650" y="5164">ic:genus3-fold-picard · wall_speed</text>
-<polyline fill="none" stroke="#5c8a3a" stroke-width="2" points="620.0,4358.0 620.0,4359.1"/>
-<circle cx="620.0" cy="4358.0" r="4" fill="#5c8a3a"><title>20261210T0727Z-picard-fold-scaling: 1.0435 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="4359.1" r="4" fill="#5c8a3a"><title>20261210T0748Z-picard-fold-relations: 1.0084 ratio (n=3)</title></circle>
+<polyline fill="none" stroke="#5c8a3a" stroke-width="2" points="508.0,4358.0 508.0,4359.1"/>
+<circle cx="508.0" cy="4358.0" r="4" fill="#5c8a3a"><title>20261210T0727Z-picard-fold-scaling: 1.0435 ratio (n=3)</title></circle>
+<circle cx="508.0" cy="4359.1" r="4" fill="#5c8a3a"><title>20261210T0748Z-picard-fold-relations: 1.0084 ratio (n=3)</title></circle>
 <rect x="636" y="5171" width="10" height="10" fill="#5c8a3a"/>
 <text x="650" y="5180">ic:genus3-fold-picard · wall_speed</text>
-<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="620.0,4358.0 620.0,4304.6"/>
-<circle cx="620.0" cy="4358.0" r="4" fill="#8a5ca8"><title>20261210T0727Z-picard-fold-scaling: 0.689 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="4304.6" r="4" fill="#8a5ca8"><title>20261210T0748Z-picard-fold-relations: 1.8126 ratio (n=3)</title></circle>
+<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="508.0,4358.0 508.0,4304.6"/>
+<circle cx="508.0" cy="4358.0" r="4" fill="#8a5ca8"><title>20261210T0727Z-picard-fold-scaling: 0.689 ratio (n=3)</title></circle>
+<circle cx="508.0" cy="4304.6" r="4" fill="#8a5ca8"><title>20261210T0748Z-picard-fold-relations: 1.8126 ratio (n=3)</title></circle>
 <rect x="636" y="5187" width="10" height="10" fill="#8a5ca8"/>
 <text x="650" y="5196">ic:genus3-fold-picard · wall_speed</text>
-<polyline fill="none" stroke="#167f73" stroke-width="2" points="620.0,4358.0 620.0,4192.3"/>
-<circle cx="620.0" cy="4358.0" r="4" fill="#167f73"><title>20261210T0727Z-picard-fold-scaling: 0.5749 ratio (n=3)</title></circle>
-<circle cx="620.0" cy="4192.3" r="4" fill="#167f73"><title>20261210T0748Z-picard-fold-relations: 3.4835 ratio (n=3)</title></circle>
+<polyline fill="none" stroke="#167f73" stroke-width="2" points="508.0,4358.0 508.0,4192.3"/>
+<circle cx="508.0" cy="4358.0" r="4" fill="#167f73"><title>20261210T0727Z-picard-fold-scaling: 0.5749 ratio (n=3)</title></circle>
+<circle cx="508.0" cy="4192.3" r="4" fill="#167f73"><title>20261210T0748Z-picard-fold-relations: 3.4835 ratio (n=3)</title></circle>
 <rect x="636" y="5203" width="10" height="10" fill="#167f73"/>
 <text x="650" y="5212">ic:genus3-fold-picard · wall_speed</text>
 <rect x="636" y="5219" width="10" height="10" fill="#637bad"/>
@@ -1042,14 +1042,14 @@
 <text x="650" y="5964">ic:prime-split-graph-secant-lane1 </text>
 <rect x="636" y="5971" width="10" height="10" fill="#167f73"/>
 <text x="650" y="5980">ic:relation-phase-threads · speedu</text>
-<polyline fill="none" stroke="#637bad" stroke-width="2" points="308.9,4358.0 308.9,4354.2"/>
-<circle cx="308.9" cy="4358.0" r="4" fill="#637bad"><title>20261120T1852Z-ic-threads-scaling: 0.821 ratio (n=5)</title></circle>
-<circle cx="308.9" cy="4354.2" r="4" fill="#637bad"><title>20261120T1913Z-ic-threads-gate: 0.917 ratio (n=5)</title></circle>
+<polyline fill="none" stroke="#637bad" stroke-width="2" points="259.1,4358.0 259.1,4354.2"/>
+<circle cx="259.1" cy="4358.0" r="4" fill="#637bad"><title>20261120T1852Z-ic-threads-scaling: 0.821 ratio (n=5)</title></circle>
+<circle cx="259.1" cy="4354.2" r="4" fill="#637bad"><title>20261120T1913Z-ic-threads-gate: 0.917 ratio (n=5)</title></circle>
 <rect x="636" y="5987" width="10" height="10" fill="#637bad"/>
 <text x="650" y="5996">ic:relation-phase-threads · speedu</text>
-<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="308.9,4358.0 308.9,4358.8"/>
-<circle cx="308.9" cy="4358.0" r="4" fill="#aa8b5b"><title>20261120T1852Z-ic-threads-scaling: 0.874 ratio (n=5)</title></circle>
-<circle cx="308.9" cy="4358.8" r="4" fill="#aa8b5b"><title>20261120T1913Z-ic-threads-gate: 0.854 ratio (n=5)</title></circle>
+<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="259.1,4358.0 259.1,4358.8"/>
+<circle cx="259.1" cy="4358.0" r="4" fill="#aa8b5b"><title>20261120T1852Z-ic-threads-scaling: 0.874 ratio (n=5)</title></circle>
+<circle cx="259.1" cy="4358.8" r="4" fill="#aa8b5b"><title>20261120T1913Z-ic-threads-gate: 0.854 ratio (n=5)</title></circle>
 <rect x="636" y="6003" width="10" height="10" fill="#aa8b5b"/>
 <text x="650" y="6012">ic:relation-phase-threads · speedu</text>
 <rect x="636" y="6019" width="10" height="10" fill="#93a1a4"/>
@@ -1124,6 +1124,9 @@
 <text x="650" y="6572">prime-field-ecdlp-index-calculus-r</text>
 <rect x="636" y="6579" width="10" height="10" fill="#5c8a3a"/>
 <text x="650" y="6588">prime-field-ecdlp-index-calculus-r</text>
+<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="620.0,4358.0 620.0,4357.8"/>
+<circle cx="620.0" cy="4358.0" r="4" fill="#8a5ca8"><title>20261219T2232Z-prime-orbit-cyclic-index-dev: 0.9264 ratio (n=18)</title></circle>
+<circle cx="620.0" cy="4357.8" r="4" fill="#8a5ca8"><title>20261219T2239Z-prime-orbit-cyclic-index-heldout: 0.9189 ratio (n=18)</title></circle>
 <rect x="636" y="6595" width="10" height="10" fill="#8a5ca8"/>
 <text x="650" y="6604">prime-field-ecdlp-index-calculus-r</text>
 <rect x="636" y="6611" width="10" height="10" fill="#167f73"/>

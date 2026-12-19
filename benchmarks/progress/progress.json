@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2232Z-prime-orbit-cyclic-index-dev",
+  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 106,
+    "measured": 107,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11211,14 +11211,19 @@
     {
       "better": "lower",
       "first": 0.9264266481425876,
-      "latest": 0.9264266481425876,
-      "latest_derived": {},
+      "latest": 0.9188862461469576,
+      "latest_derived": {
+        "improvement_vs_first_percent": 0.8139,
+        "improvement_vs_previous_percent": 0.8139
+      },
       "metric": "cyclic_over_baseline_relation_ratio",
       "points": [
         {
           "commit": "a02698b5e83a",
           "date": "2026-12-19",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
           "n": 18,
           "record": "20261219T2232Z-prime-orbit-cyclic-index-dev",
           "reference": null,
@@ -11229,6 +11234,24 @@
           ],
           "summary": "Development: exact parity, 216/216 successful; candidate/baseline 0.926427 [0.913239,0.939804], 17/18 cells improve. Direction separated, 10 percent gate missed; fresh direction-only replication frozen separately.",
           "value": 0.9264266481425876
+        },
+        {
+          "commit": "876adb89a36f",
+          "date": "2026-12-19",
+          "derived": {
+            "improvement_vs_first_percent": 0.8139,
+            "improvement_vs_previous_percent": 0.8139
+          },
+          "n": 18,
+          "record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.9096419286863037,
+            0.9282245098106374
+          ],
+          "summary": "Fresh-seed direction replication: exact parity, 216/216 successful; candidate/baseline 0.918886 [0.909642,0.928225], all 18 cells and all kinds improve. 8.11 percent exploratory relation-stage reduction; original 10 percent gate remains missed.",
+          "value": 0.9188862461469576
         }
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
@@ -11263,6 +11286,18 @@
           "reference_kind": null,
           "spread": null,
           "summary": "Development: exact parity, 216/216 successful; candidate/baseline 0.926427 [0.913239,0.939804], 17/18 cells improve. Direction separated, 10 percent gate missed; fresh direction-only replication frozen separately.",
+          "value": 0.0
+        },
+        {
+          "commit": "876adb89a36f",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 216,
+          "record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Fresh-seed direction replication: exact parity, 216/216 successful; candidate/baseline 0.918886 [0.909642,0.928225], all 18 cells and all kinds improve. 8.11 percent exploratory relation-stage reduction; original 10 percent gate remains missed.",
           "value": 0.0
         }
       ],
