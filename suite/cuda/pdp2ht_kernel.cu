@@ -106,7 +106,7 @@ __device__ __forceinline__ uint64_t gf_mul_sparse4(uint64_t x, int n, uint64_t m
     uint32_t xl = (uint32_t)x;
     uint32_t xh = (uint32_t)(x >> 32);
     uint32_t m32 = (uint32_t)mask;
-    uint32_t h = (xl >> n) | (xh << (32 - n));
+    uint32_t h = __funnelshift_l(xl, xh, 32 - n);
     uint32_t r1 = (xl & m32)
         ^ ((h << e1) ^ (h << e2) ^ (h << e3) ^ (h << e4));
     uint32_t h2 = r1 >> n;
@@ -136,7 +136,13 @@ __device__ __forceinline__ uint64_t gf_mul(uint64_t a, uint64_t b, int n, uint64
             uint32_t xl = (uint32_t)x;
             uint32_t xh = (uint32_t)(x >> 32);
             uint32_t m32 = (uint32_t)mask;
-            uint32_t t1 = (xl >> n) | (xh << (32 - n));
+            /* K42: funnel-fused half-shift extraction — one SHF.L.W.U32.HI
+             * instead of SHF.L.U32 + SHF.R.U32.HI + IADD/OR (-2 insts per
+             * gf_mul on the largest stall bucket). __funnelshift_l(A, B, s)
+             * = (B << s) | (A >> (32 - s)); with A = xl, B = xh, s = 32 - n
+             * this is bit-identical to (xl >> n) | (xh << (32 - n)): xl >> n
+             * < 2^(32-n) leaves no overlap, and n < 32 keeps s in [1, 31]. */
+            uint32_t t1 = __funnelshift_l(xl, xh, 32 - n);
             uint32_t r1 = (xl & m32) ^ (t1 << k) ^ t1;
             /* K15b shift identity: (xl & m32) < 2^n and t1 < 2^n, so
              * r1 >> n == (t1 << k) >> n == t1 >> (n - k). */
@@ -180,8 +186,9 @@ __device__ __forceinline__ uint64_t gf_mul(uint64_t a, uint64_t b, int n, uint64
              * On sm_120 the 64-bit datapath (reported by ncu as the FP64
              * pipe) is the saturated pipe while the 32-bit ALU has headroom,
              * so everything except the product CLMAD runs at 32-bit: the
-             * x >> n extraction is split into two 32-bit half-shifts
-             * ((xl >> n) | (xh << (32-n)), exact because xl >> n <
+             * x >> n extraction is the K42 single-instruction funnel
+             * __funnelshift_l(xl, xh, 32-n) == (xl >> n) | (xh << (32-n)),
+             * exact because xl >> n <
              * 2^(32-n) leaves no overlap), and the fold shifts and XOR/AND
              * are uint32. That leaves one CLMAD per gf_mul on the 64-bit
              * pipe instead of CLMAD + a 64-bit shift. n, k and mask are
@@ -193,7 +200,7 @@ __device__ __forceinline__ uint64_t gf_mul(uint64_t a, uint64_t b, int n, uint64
                 uint32_t xl = (uint32_t)x;
                 uint32_t xh = (uint32_t)(x >> 32);
                 uint32_t m32 = (uint32_t)mask;
-                uint32_t t1 = (xl >> n) | (xh << (32 - n));
+                uint32_t t1 = __funnelshift_l(xl, xh, 32 - n);
                 uint32_t r1 = (xl & m32) ^ (t1 << k) ^ t1;
                 /* K15b: (xl & m32) < 2^n and t1 < 2^n, so r1 >> n ==
                  * (t1 << k) >> n == t1 >> (n - k): the second-round
