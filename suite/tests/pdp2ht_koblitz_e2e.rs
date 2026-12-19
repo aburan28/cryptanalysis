@@ -1707,6 +1707,19 @@ fn canonicalize_terms(terms: &mut Vec<(usize, u64)>, r: u64) {
 /// Given a `Pdp2htHit` for target point `target = (tx, ty)`, resolve `(i1, s1, i2, s2)`
 /// such that `s1 * P[i1] + s2 * P[i2] == target` on `E_a`.
 /// Returns `None` if `x1` or `x2` lies on the quadratic twist (not in the factor base).
+///
+/// Fast path: the four sign combinations of the reference iteration order are
+///   s  = P1 + P2        -> (i1, +1, i2, +1)
+///   d  = P1 - P2        -> (i1, +1, i2, -1)
+///   -d = -P1 + P2       -> (i1, -1, i2, +1)
+///   -s = -P1 - P2       -> (i1, -1, i2, -1)
+/// (neg is a homomorphism: neg(P1) + P2 = -(P1 - P2), etc.) Both s and d use
+/// the denominator x1 ^ x2, because neg(P2) = (x2, x2 ^ y2) keeps the same
+/// x-coordinate: one field inversion serves both. d is computed only if s
+/// fails (lazy), so a case-1 hit costs one inversion + one add instead of
+/// the reference's up to four. All arithmetic is exact in GF(2^n), so the
+/// results are bit-identical to the reference path; the checks are applied
+/// in the same order, so ties (e.g. x2 = 0, where s = d) resolve identically.
 fn resolve_hit_relation(
     inst: &Pdp2htInstance,
     hit: Pdp2htHit,
@@ -1717,11 +1730,10 @@ fn resolve_hit_relation(
     let i2 = inst.fb_index(hit.x2)?;
     let (x1, y1) = inst.fb_points[i1];
     let (x2, y2) = inst.fb_points[i2];
-    let p1 = Point::Affine { x: x1, y: y1 };
-    let p2 = Point::Affine { x: x2, y: y2 };
-    let target = Point::Affine { x: tx, y: ty };
 
     if i1 == i2 {
+        let p1 = Point::Affine { x: x1, y: y1 };
+        let target = Point::Affine { x: tx, y: ty };
         let d = inst.curve.double(p1);
         if d == target {
             return Some((i1, 1, i2, 1));
@@ -1732,14 +1744,58 @@ fn resolve_hit_relation(
         return None;
     }
 
-    let neg_p1 = inst.curve.neg(p1);
-    let neg_p2 = inst.curve.neg(p2);
-    for (a_pt, s1) in [(p1, 1i8), (neg_p1, -1i8)] {
-        for (b_pt, s2) in [(p2, 1i8), (neg_p2, -1i8)] {
-            if inst.curve.add(a_pt, b_pt) == target {
-                return Some((i1, s1, i2, s2));
+    // The four sign combinations, in the reference iteration order, are
+    //   s  = P1 + P2        -> (i1, +1, i2, +1)
+    //   d  = P1 - P2        -> (i1, +1, i2, -1)
+    //   -d = -P1 + P2       -> (i1, -1, i2, +1)
+    //   -s = -P1 - P2       -> (i1, -1, i2, -1)
+    // (neg is a homomorphism: neg(P1) + P2 = -(P1 - P2), etc.) Both s and d
+    // use the denominator x1 ^ x2, because neg(P2) = (x2, x2 ^ y2) keeps the
+    // same x-coordinate: one field inversion serves both. d is computed only
+    // if s fails (lazy), so a case-1 hit still costs one inversion + one add.
+    // All arithmetic is exact in GF(2^n), so the results are bit-identical to
+    // the reference path.
+    let field = &inst.curve.field;
+    let a2 = inst.curve.a2;
+    let den = x1 ^ x2;
+    if den == 0 {
+        // Cannot happen for distinct FB indices (x_to_fb is injective on x),
+        // but fall back to the general point-op path for safety.
+        let p1 = Point::Affine { x: x1, y: y1 };
+        let p2 = Point::Affine { x: x2, y: y2 };
+        let target = Point::Affine { x: tx, y: ty };
+        let neg_p1 = inst.curve.neg(p1);
+        let neg_p2 = inst.curve.neg(p2);
+        for (a_pt, s1) in [(p1, 1i8), (neg_p1, -1i8)] {
+            for (b_pt, s2) in [(p2, 1i8), (neg_p2, -1i8)] {
+                if inst.curve.add(a_pt, b_pt) == target {
+                    return Some((i1, s1, i2, s2));
+                }
             }
         }
+        return None;
+    }
+    let inv = field.inv(den);
+    // s = add(p1, p2), inlined from the affine branch of `add`.
+    let lam_s = field.mul(y1 ^ y2, inv);
+    let xs = field.sqr(lam_s) ^ lam_s ^ x1 ^ x2 ^ a2;
+    let ys = field.mul(lam_s, x1 ^ xs) ^ xs ^ y1;
+    if xs == tx && ys == ty {
+        return Some((i1, 1, i2, 1));
+    }
+    // d = add(p1, neg_p2); the slope numerator is y1 ^ (x2 ^ y2).
+    let lam_d = field.mul(y1 ^ x2 ^ y2, inv);
+    let xd = field.sqr(lam_d) ^ lam_d ^ x1 ^ x2 ^ a2;
+    let yd = field.mul(lam_d, x1 ^ xd) ^ xd ^ y1;
+    if xd == tx && yd == ty {
+        return Some((i1, 1, i2, -1));
+    }
+    // -d = (xd, xd ^ yd); -s = (xs, xs ^ ys).
+    if xd == tx && (xd ^ yd) == ty {
+        return Some((i1, -1, i2, 1));
+    }
+    if xs == tx && (xs ^ ys) == ty {
+        return Some((i1, -1, i2, -1));
     }
     None
 }
