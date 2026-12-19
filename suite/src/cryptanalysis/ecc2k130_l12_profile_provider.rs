@@ -541,43 +541,30 @@ pub fn system_evaluate(
     Ok(out)
 }
 
-/// Build one genuine Lean `Family`-style branch path for the shifted real
-/// column family.
-///
-/// This constructs the chart input from `(curve, P, Q)`, chooses a valid
-/// distinct seed array, solves the anchor series at the chart destination
-/// coefficients, and solves one `U_i` series for every non-anchor column at
-/// its chart abscissa.  The returned `BranchNet` has the dimension
-/// `columns.s0 == 3d-1` used by the packed-term provider.
-pub fn build_family_branch_net<'a>(
+/// Build a branch net from already-prepared chart/seed data and anchor
+/// series.  This avoids recomputing the chart, marks and anchor when several
+/// sign branches of the same family are needed.
+pub fn build_family_branch_net_from_data<'a>(
     ctx: F2Ctx<'a>,
-    curve: &BinaryCurve,
-    p: &BinaryPoint,
-    q: &BinaryPoint,
-    columns: &ShiftedColumns,
+    data: &FamilyChartData,
+    anchor: &AnchorSeries<'a>,
     len: usize,
     branch_bits: &[bool],
 ) -> Result<BranchNet<'a>, String> {
     if len == 0 {
         return Err("family branch series length must be positive".into());
     }
-    let expected_bits = columns.s0.saturating_sub(1);
-    if branch_bits.len() != expected_bits {
+    let s0 = data.columns_xy.len();
+    if branch_bits.len() != s0.saturating_sub(1) {
         return Err(format!(
             "family branch bits length {} != expected {}",
-            branch_bits.len(), expected_bits
+            branch_bits.len(),
+            s0.saturating_sub(1)
         ));
     }
-    let data = build_family_chart_data(ctx, curve, p, q, columns)?;
-    let target = AnchorTarget {
-        a: data.chart.a.clone(),
-        r0: data.chart.r.clone(),
-        s: data.chart.s.clone(),
-    };
-    let anchor = solve_anchor_series(ctx, &data.marks[0], &target, len)?;
-    let mut u = Vec::with_capacity(columns.s0);
+    let mut u = Vec::with_capacity(s0);
     u.push(anchor.u.clone());
-    for i in 1..columns.s0 {
+    for i in 1..s0 {
         let x_i = &data.columns_xy[i].0;
         let ui = solve_branch_u_series(
             ctx,
@@ -592,7 +579,31 @@ pub fn build_family_branch_net<'a>(
         )?;
         u.push(ui);
     }
-    BranchNet::new(ctx, anchor.t, anchor.g, u)
+    BranchNet::new(ctx, anchor.t.clone(), anchor.g.clone(), u)
+}
+
+/// Build one genuine Lean `Family`-style branch path for the shifted real
+/// column family.
+pub fn build_family_branch_net<'a>(
+    ctx: F2Ctx<'a>,
+    curve: &BinaryCurve,
+    p: &BinaryPoint,
+    q: &BinaryPoint,
+    columns: &ShiftedColumns,
+    len: usize,
+    branch_bits: &[bool],
+) -> Result<BranchNet<'a>, String> {
+    if len == 0 {
+        return Err("family branch series length must be positive".into());
+    }
+    let data = build_family_chart_data(ctx, curve, p, q, columns)?;
+    let target = AnchorTarget {
+        a: data.chart.a.clone(),
+        r0: data.chart.r.clone(),
+        s: data.chart.s.clone(),
+    };
+    let anchor = solve_anchor_series(ctx, &data.marks[0], &target, len)?;
+    build_family_branch_net_from_data(ctx, &data, &anchor, len, branch_bits)
 }
 
 /// Lean `Project.basis`: the formal power-series Lagrange weight for one
