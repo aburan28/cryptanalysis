@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Auxiliary-curve (2-isogeny / T2) tower factor base: measure whether the isogeny presentation's F4 solving degree carries a penalty against its conjugate Dickson presentation and the null control across the m, t ladder on the sparse tower engine, and whether any penalty grows with depth (Claude Code, started 2026-12-19, branch aburan28/gifted-volta-f8oqcl)
 - [x] Speed up PDP2ht Koblitz E2E target generation: CLMUL GF(2^n) multiplication for n<=32 + H-chain lane init (gen 4.1x-15x, cold total 1.7x-3.2x, 7 interleaved A/B rounds on sm_120; pdp_gpu unchanged - wall shift is co-tenant phase, verified with a sleep probe) (OpenCode, started 2026-12-18, branch opencode/pdp2ht-gen-opt-20261218, PR #3055)
 - [x] Optimize PDP2ht batch kernel occupancy: persistent grid + `__launch_bounds__(128, 5)` (1.08x in 3/3 interleaved A/B rounds on sm_120, removes the 25% partial-wave tail; build with `-DPDP2HT_MAX_D=32` for the 5-blocks/SM smem budget) (OpenCode, started 2026-12-18, branch opencode/cuda-pdp2ht-occupancy-20261218, PR #3054)
 - [x] Optimize `ecdlp-net131 --sphere-solve` via single-launch batched Phase 1 and per-digit batched Phase 2 (1.58x-3.93x speedup, 31->5 / 25->7 / 9->1 GPU launches) (OpenCode, started 2026-12-18, branch opencode/net131-sphere-batched-20261218, PR #3044)
