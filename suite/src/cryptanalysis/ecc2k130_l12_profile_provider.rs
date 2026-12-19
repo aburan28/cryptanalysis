@@ -700,6 +700,48 @@ pub fn project_recover_series<'a>(
     Ok(acc)
 }
 
+/// Enumerate all sign branches of a small marked family, evaluate one
+/// specialized edge-box series on every branch, and apply Lean
+/// `Project.recover` at the destination parameter `T = 1`.
+///
+/// This is a reference/wiring function: the caller supplies a branch-count
+/// cap and the branch box series are assembled directly over the digit box.
+pub fn projected_family_box_prefix_value<'a>(
+    ctx: F2Ctx<'a>,
+    data: &FamilyChartData,
+    anchor: &AnchorSeries<'a>,
+    edge_terms: &[AffineEdgeTerm],
+    box_spec: &DigitBox,
+    len: usize,
+    external_bases: &[F2mElement],
+) -> Result<F2mElement, String> {
+    let s0 = data.columns_xy.len();
+    if s0 > 12 {
+        return Err("projected family branch enumeration too large".into());
+    }
+    let ys = build_family_branch_ordinates(
+        ctx, data, anchor, &data.marks[0].zeta, len,
+    )?;
+    let y0: Vec<F2mElement> = data.columns_xy.iter().map(|(_, y)| y.clone()).collect();
+    let masks = 1usize << s0;
+    let mut branch_values: Vec<F2Series<'a>> = Vec::with_capacity(masks);
+    for mask in 0..masks {
+        let bits_rest: Vec<bool> = (1..s0)
+            .map(|i| ((mask >> i) & 1) == 1)
+            .collect();
+        let net = build_family_branch_net_from_data(ctx, data, anchor, len, &bits_rest)?;
+        let mut acc = F2Series::zero(ctx, len);
+        for term in edge_terms {
+            let v = crate::cryptanalysis::ecc2k130_l12_boxsum::sum_edge_term_over_box_with_external(
+                &net, term, box_spec, len, external_bases,
+            )?;
+            acc = acc.add(&v);
+        }
+        branch_values.push(acc);
+    }
+    project_recover_at_one(ctx, &y0, &ys, &branch_values, len)
+}
+
 /// Build a branch net from prepared family data and evaluate its complete
 /// guarded scalar unit bases (branch units plus constant external Pullback
 /// column units) at one interpolation node.
@@ -926,6 +968,26 @@ mod tests {
         assert!(ys[0][0].is_zero());
         assert_eq!(ys[0][1].coeff[0], ctx.one());
         assert_ne!(ys[1][0].coeff[0], ys[1][1].coeff[0]);
+        // Wiring check: one edge factor at anchor axis is 1 on every branch,
+        // so Project recovery must return the constant 1 series value.
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox;
+        use crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+        let map = AffineVectorMap::new(
+            vec![BigInt::from(1u8), BigInt::from(0u8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let term = AffineEdgeTerm {
+            ordinary: vec![map],
+            quotients: vec![],
+            external: vec![],
+        };
+        let bx = DigitBox { ell: 0, len_ell: 1, fixed_high: vec![], axes: vec![1] };
+        let ext = vec![ctx.one(); 3];
+        let got = projected_family_box_prefix_value(
+            ctx, &data, &anchor, &[term], &bx, 3, &ext,
+        ).unwrap();
+        assert_eq!(got, ctx.one());
     }
 
     #[test]
