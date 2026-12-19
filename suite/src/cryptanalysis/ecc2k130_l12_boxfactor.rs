@@ -78,6 +78,15 @@ fn eval_int(form: &RationalQuadratic, x: &[i64]) -> Result<i64, String> {
     val.numer().to_string().parse::<i64>().map_err(|_| "packed exponent exceeds i64".into())
 }
 
+fn eval_big(form: &RationalQuadratic, x: &[i64]) -> Result<BigInt, String> {
+    let bx: Vec<BigInt> = x.iter().map(|&v| BigInt::from(v)).collect();
+    let val = form.eval(&bx);
+    if val.denom() != &BigInt::one() {
+        return Err("packed exponent did not evaluate integrally".into());
+    }
+    Ok(val.numer().clone())
+}
+
 fn geom_sum_mod(ratio: u64, len: u64, ell: u64) -> Result<u64, String> {
     let r = ratio % ell;
     if len == 0 { return Ok(0); }
@@ -265,6 +274,15 @@ pub fn factorized_packed_box_sum_f2m(
     term: &PackedTerm,
     bases: &[F2mElement],
 ) -> Result<F2mElement, String> {
+    factorized_packed_box_sum_f2m_with_fixed(ctx, term, bases, &[])
+}
+
+pub fn factorized_packed_box_sum_f2m_with_fixed(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases: &[F2mElement],
+    fixed_override: &[(usize, i64)],
+) -> Result<F2mElement, String> {
     let forms = unit_forms(term);
     if forms.len() != bases.len() { return Err("base/form count mismatch".into()); }
     if bases.iter().any(|b| b.is_zero()) {
@@ -279,12 +297,23 @@ pub fn factorized_packed_box_sum_f2m(
             fixed_val[i] = term.axes[i].low;
         }
     }
+    for &(axis, val) in fixed_override {
+        if axis >= n { return Err("fixed axis out of range".into()); }
+        let ax = &term.axes[axis];
+        if val < ax.low || val >= ax.low + ax.len as i64 {
+            return Err("fixed value outside box axis".into());
+        }
+        is_fixed[axis] = true;
+        fixed_val[axis] = val;
+    }
     let mut baseline = vec![0i64; n];
     for i in 0..n { if is_fixed[i] { baseline[i] = fixed_val[i]; } }
+    let mut baseline_vals = Vec::with_capacity(forms.len());
     let mut base_factor = ctx.one();
     for (rho, f) in forms.iter().enumerate() {
-        let e = eval_int(f, &baseline)?;
-        base_factor = ctx.mul(&base_factor, &pow_f2m_signed(ctx, &bases[rho], &BigInt::from(e))?);
+        let e = eval_big(f, &baseline)?;
+        base_factor = ctx.mul(&base_factor, &pow_f2m_signed(ctx, &bases[rho], &e)?);
+        baseline_vals.push(e);
     }
     let free: Vec<usize> = (0..n).filter(|&i| !is_fixed[i]).collect();
     let mut adj = vec![vec![false; n]; n];
@@ -319,20 +348,20 @@ pub fn factorized_packed_box_sum_f2m(
             let mut x1 = baseline.clone();
             x0[i] = 0;
             x1[i] = 1;
-            let v0: Vec<i64> = forms.iter().map(|f| eval_int(f, &x0)).collect::<Result<_, _>>()?;
-            let v1: Vec<i64> = forms.iter().map(|f| eval_int(f, &x1)).collect::<Result<_, _>>()?;
+            let v0: Vec<BigInt> = forms.iter().map(|f| eval_big(f, &x0)).collect::<Result<_, _>>()?;
+            let v1: Vec<BigInt> = forms.iter().map(|f| eval_big(f, &x1)).collect::<Result<_, _>>()?;
             let mut const_contrib = ctx.one();
             let mut ratio = ctx.one();
             for (rho, _f) in forms.iter().enumerate() {
-                let slope = (v1[rho] as i128 - v0[rho] as i128) as i64;
-                let e_low = (slope as i128) * (low as i128);
+                let slope = &v1[rho] - &v0[rho];
+                let e_low = &slope * BigInt::from(low);
                 const_contrib = ctx.mul(
                     &const_contrib,
-                    &pow_f2m_signed(ctx, &bases[rho], &BigInt::from(e_low))?,
+                    &pow_f2m_signed(ctx, &bases[rho], &e_low)?,
                 );
                 ratio = ctx.mul(
                     &ratio,
-                    &pow_f2m_signed(ctx, &bases[rho], &BigInt::from(slope))?,
+                    &pow_f2m_signed(ctx, &bases[rho], &slope)?,
                 );
             }
             let g = geom_sum_f2m(ctx, &ratio, len)?;
@@ -353,7 +382,7 @@ pub fn factorized_packed_box_sum_f2m(
                 comp: &[usize],
                 term: &PackedTerm,
                 forms: &[&RationalQuadratic],
-                baseline: &[i64],
+                baseline_vals: &[BigInt],
                 ctx: F2Ctx<'_>,
                 bases: &[F2mElement],
                 x: &mut [i64],
@@ -362,8 +391,8 @@ pub fn factorized_packed_box_sum_f2m(
                 if k == comp.len() {
                     let mut prod = ctx.one();
                     for (rho, f) in forms.iter().enumerate() {
-                        let e = eval_int(f, x)? - eval_int(f, baseline)?;
-                        prod = ctx.mul(&prod, &pow_f2m_signed(ctx, &bases[rho], &BigInt::from(e))?);
+                        let e = &eval_big(f, x)? - &baseline_vals[rho];
+                        prod = ctx.mul(&prod, &pow_f2m_signed(ctx, &bases[rho], &e)?);
                     }
                     *sum = ctx.add(sum, &prod);
                     return Ok(());
@@ -372,12 +401,12 @@ pub fn factorized_packed_box_sum_f2m(
                 let ax = &term.axes[axis];
                 for j in 0..ax.len {
                     x[axis] = ax.low + j as i64;
-                    rec(k + 1, comp, term, forms, baseline, ctx, bases, x, sum)?;
+                    rec(k + 1, comp, term, forms, baseline_vals, ctx, bases, x, sum)?;
                 }
                 x[axis] = 0;
                 Ok(())
             }
-            rec(0, &comp, term, &forms, &baseline, ctx, bases, &mut x, &mut comp_sum)?;
+            rec(0, &comp, term, &forms, &baseline_vals, ctx, bases, &mut x, &mut comp_sum)?;
             comp_sum
         };
         total = ctx.mul(&total, &comp_sum);
@@ -444,6 +473,96 @@ pub fn evaluate_profile_box_f2m_factorized_parallel(
     let mut acc = ctx.zero();
     for r in results {
         let v = r.ok_or_else(|| "missing parallel packed-term result".to_string())??;
+        acc = ctx.add(&acc, &v);
+    }
+    Ok((acc, total))
+}
+
+/// Condition on all non-length-one digit axes when their product is small,
+/// and evaluate the remaining free axes by sparse F2m factorization.
+pub fn evaluate_profile_box_f2m_conditioned_parallel(
+    ctx: F2Ctx<'_>,
+    provider: &crate::cryptanalysis::ecc2k130_l12_profile_provider::Ecc2k130BoxPackedProvider,
+    shift: crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift,
+    bx: &crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox,
+    bases: &[F2mElement],
+    max_threads: usize,
+    max_conditioned_combinations: u128,
+) -> Result<(F2mElement, usize), String> {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::mpsc;
+    let mut variable_axes: Vec<usize> = bx.axes.iter().enumerate()
+        .filter(|(_, &l)| l != 1).map(|(i, _)| i).collect();
+    let mut combo_count: u128 = 1;
+    for &i in &variable_axes {
+        combo_count = combo_count.checked_mul(bx.axes[i] as u128)
+            .ok_or_else(|| "conditioned digit volume overflow".to_string())?;
+    }
+    if combo_count > max_conditioned_combinations {
+        return Err(format!(
+            "conditioned digit box too large: {combo_count} > {max_conditioned_combinations}"
+        ));
+    }
+    let mut combos: Vec<Vec<(usize, i64)>> = vec![Vec::new()];
+    while let Some(axis) = variable_axes.pop() {
+        let mut next = Vec::with_capacity(combos.len() * bx.axes[axis] as usize);
+        let low = bx.axes.iter().map(|_| 0).sum::<u64>() as i64; // placeholder overwritten below
+        let _ = low;
+        // DigitBox axes use low 0 in packed terms; callers pass digit box with
+        // zero-based axes, matching partition_digit_boxes.
+        for prefix in &combos {
+            for v in 0..bx.axes[axis] {
+                let mut p = prefix.clone();
+                p.push((axis, v as i64));
+                next.push(p);
+            }
+        }
+        combos = next;
+    }
+    let terms = provider.specialized_terms_for_box(shift, bx)?;
+    let mut specs: Vec<(crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm, Vec<crate::cryptanalysis::ecc2k130_l12_pack::QuotientMode>)> = Vec::new();
+    for term in &terms {
+        for mode in crate::cryptanalysis::ecc2k130_l12_profile_provider::quotient_mode_combinations(term.quotients.len())? {
+            specs.push((term.clone(), mode));
+        }
+    }
+    let total = specs.len();
+    let next = AtomicUsize::new(0);
+    let threads = max_threads.max(1).min(total.max(1));
+    let (tx, rx) = mpsc::channel::<(usize, Result<F2mElement, String>)>();
+    let combos_ref = &combos;
+    std::thread::scope(|scope| {
+        for _ in 0..threads {
+            let tx = tx.clone();
+            let next = &next;
+            let specs = &specs;
+            let provider = provider;
+            let bases = bases;
+            scope.spawn(move || loop {
+                let i = next.fetch_add(1, Ordering::Relaxed);
+                if i >= total { break; }
+                let (term, mode) = &specs[i];
+                let packed = crate::cryptanalysis::ecc2k130_l12_pack::pack_edge_term(
+                    provider.columns.s0, &bx.axes, provider.k0,
+                    provider.columns.b, term, mode,
+                );
+                let res = packed.and_then(|t| {
+                    let mut acc = ctx.zero();
+                    for fixed in combos_ref {
+                        acc = ctx.add(&acc, &factorized_packed_box_sum_f2m_with_fixed(ctx, &t, bases, fixed)?);
+                    }
+                    Ok(acc)
+                });
+                if tx.send((i, res)).is_err() { break; }
+            });
+        }
+        drop(tx);
+    });
+    let mut results: Vec<Option<Result<F2mElement, String>>> = (0..total).map(|_| None).collect();
+    for (i, res) in rx { results[i] = Some(res); }
+    let mut acc = ctx.zero();
+    for r in results {
+        let v = r.ok_or_else(|| "missing parallel conditioned result".to_string())??;
         acc = ctx.add(&acc, &v);
     }
     Ok((acc, total))
@@ -666,11 +785,47 @@ mod tests {
             ctx, &provider, PrefixShift::Zero, &boxes[0], &bases, 16,
         ).unwrap();
         assert_eq!(nterms_zero, 344);
+        let boxes2 = partition_digit_boxes(&BigUint::from(2u8), cols.b, cols.d as usize).unwrap();
+        let (val_zero2, nterms_zero2) = evaluate_profile_box_f2m_conditioned_parallel(
+            ctx, &provider, PrefixShift::Zero, &boxes2[0], &bases, 16, 8,
+        ).unwrap();
         eprintln!(
-            "real profile N=1 F2^131 factorized S0 value: nonzero={} terms={}",
-            !val_zero.is_zero(), nterms_zero
+            "real profile N=1/2 F2^131 factorized S0 values: nonzero1={} nonzero2={} terms={}/{}",
+            !val_zero.is_zero(), !val_zero2.is_zero(), nterms_zero, nterms_zero2
         );
-        assert!(val_zero.m_value() == 131);
+        assert!(val_zero.m_value() == 131 && val_zero2.m_value() == 131);
+    }
+
+    #[test]
+    fn conditioned_factorization_matches_direct_on_two_point_axis() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use crate::cryptanalysis::ecc2k130_l12_pack::pack_edge_term;
+        use crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let map = AffineVectorMap::new(vec![BigInt::from(0u8)], vec![vec![BigInt::from(1u8)]]).unwrap();
+        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![] };
+        let term = pack_edge_term(1, &[2], 0, 1, &edge, &[]).unwrap();
+        let forms = unit_forms(&term);
+        let bases: Vec<F2mElement> = (0..forms.len())
+            .map(|i| F2mElement::from_bit_positions(&[0, (i as u32 % 5) + 1], 8))
+            .collect();
+        // Sum over axis 0 fixed to each of its two values.
+        let mut total = ctx.zero();
+        for v in 0..term.axes[0].len {
+            let _ = v;
+        }
+        // Direct full sum via existing factorized function on fixed override
+        // for the first axis if it is variable; here axes may have len1
+        // theta axes and len2 digit axis at index0.
+        for v in 0..term.axes[0].len {
+            let fixed = vec![(0usize, term.axes[0].low + v as i64)];
+            total = ctx.add(&total, &factorized_packed_box_sum_f2m_with_fixed(ctx, &term, &bases, &fixed).unwrap());
+        }
+        let direct = factorized_packed_box_sum_f2m(ctx, &term, &bases).unwrap();
+        assert_eq!(total, direct);
     }
 
 }
