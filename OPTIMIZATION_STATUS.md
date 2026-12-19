@@ -149,7 +149,7 @@ semaev_decomp tests pass; compiles clean.
 answers unchanged). Ratchet: the in-memory IC pipeline is ~62% fewer
 instructions per run than increment 2 at the profiled size.
 
-## Increment 5 (2026-12-19): default binary oracle → online subtract scan (PR pending, stacked on increment 4 / PR #3097)
+## Increment 5 (2026-12-19): default binary oracle → online subtract scan (PR #3098, stacked on increment 4 / PR #3097)
 
 **Question:** the increment-4 profile put `PairTable::build_filtered` + its
 `FastCurve::add` callees at ~57% of the run, and an ablation split the build
