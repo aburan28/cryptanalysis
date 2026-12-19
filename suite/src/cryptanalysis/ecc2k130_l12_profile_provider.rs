@@ -753,6 +753,15 @@ mod tests {
         let rec = project_recover_series(ctx, &ys0, &ys, &branches_one, len).unwrap();
         assert_eq!(rec.coeff[0], ctx.one());
         for i in 1..len { assert!(rec.coeff[i].is_zero()); }
+        // Multilinear interpolation: f(eps) = Y_1(eps_1) should recover y0_1.
+        let mut branches_y = Vec::new();
+        for m in 0..4usize {
+            let b1 = (m >> 1) & 1 == 1;
+            branches_y.push(ys[1][usize::from(b1)].clone());
+        }
+        let rec_y = project_recover_series(ctx, &ys0, &ys, &branches_y, len).unwrap();
+        assert_eq!(rec_y.coeff[0], ys0[1]);
+        for i in 1..len { assert!(rec_y.coeff[i].is_zero()); }
     }
 
     #[test]
