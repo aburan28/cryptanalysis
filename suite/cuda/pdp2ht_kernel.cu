@@ -375,6 +375,68 @@ __device__ __forceinline__ uint64_t apply_tab(const uint32_t *__restrict__ tab, 
 }
 
 /* --------------------------------------------------------------------------
+ * K40: Frobenius-run tables for table-driven Itoh-Tsujii inversion.
+ *
+ * Every value in the inversion chain is a GF(2)-power of the running
+ * accumulator, and each squaring run r -> r^(2^k) is the fixed GF(2)-linear
+ * Frobenius map, so one byte-table application replaces k serial squarings.
+ * The exponent e = n - 1 is data-independent, hence the run lengths are the
+ * same for every inversion. The chain visits run lengths 1, k_1, k_2, ...
+ * with k_{i+1} = 2*k_i + bit_i, strictly ascending, so the i-th loop
+ * iteration always needs the i-th smallest table: the host builder
+ * (pdp2ht_fr_tabs) packs one table per distinct run length in ascending
+ * order and the kernel indexes it by loop iteration - no lookup map, no
+ * dynamic indexing, nothing extra in registers. For n = 29 the runs are
+ * {1, 3, 7, 14}: the chain becomes 6 table applications + 6 muls instead of
+ * 28 serial squarings + 6 muls. Tables live in global memory and are read
+ * through L1 (16 KB resident for n = 29), so shared memory and the 6
+ * blocks/SM occupancy of K31 are untouched. SMALL_N only: wider fields keep
+ * the conventional chain.
+ * -------------------------------------------------------------------------- */
+
+/* Divergence-free byte-table linear map from the (L1-cached) global Frobenius
+ * tables. Same layout as the HT/syndrome tables: entry [j * 256 + byte] of
+ * table k holds the XOR of the contributions of the bits b set in byte j of
+ * the input, i.e. the map z -> z^(2^k). */
+__device__ __forceinline__ uint64_t apply_fr_tab(const uint32_t *__restrict__ tab, uint64_t z,
+                                                 int nb)
+{
+    uint64_t r = 0ULL;
+#pragma unroll 8
+    for (int j = 0; j < 8; j++) {
+        if (j < nb) { r ^= (uint64_t)__ldg(tab + j * 256 + ((z >> (8 * j)) & 255ULL)); }
+    }
+    return r;
+}
+
+/* Table-driven Itoh-Tsujii inversion; same exponentiation graph (and hence
+ * bit-identical result) as gf_inv, with each squaring run replaced by one
+ * apply_fr_tab. fr_tab points at the compact table buffer built by
+ * pdp2ht_fr_tabs: table i implements z -> z^(2^(runs[i])) with runs[] the
+ * distinct run lengths in ascending order. Run length 1 (the conditional and
+ * final squarings) is always table 0; the run visited in loop iteration i
+ * is always runs[i]. */
+template <bool SMALL_N, bool SPARSE4 = false, bool K12 = false>
+__device__ __forceinline__ uint64_t gf_inv_frob(uint64_t a, int n, uint64_t mod, uint64_t mask,
+                                                int nb, const uint32_t *__restrict__ fr_tab)
+{
+    if (!a) return 0ULL;
+    int e = n - 1;
+    int top = 31 - __clz(e);
+    const uint32_t *t1 = fr_tab; /* run length 1 -> table 0 */
+    uint64_t r = a;
+    for (int bit = top - 1; bit >= 0; bit--) {
+        uint64_t t = apply_fr_tab(fr_tab + (top - 1 - bit) * (nb * 256), r, nb);
+        r = gf_mul<SMALL_N, SPARSE4, K12>(t, r, n, mod, mask);
+        if ((e >> bit) & 1) {
+            /* conditional squaring: run length 1 -> the T_1 table */
+            r = gf_mul<SMALL_N, SPARSE4, K12>(apply_fr_tab(t1, r, nb), a, n, mod, mask);
+        }
+    }
+    return apply_fr_tab(t1, r, nb);
+}
+
+/* --------------------------------------------------------------------------
  * 32-lane warp-batched Montgomery inversion (zero shared/local memory)
  * Every lane supplies a non-zero `val` (callers replace 0 with 1).
  * -------------------------------------------------------------------------- */
@@ -726,7 +788,8 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp_pair(
     uint64_t sB, const uint64_t *__restrict__ s_f, const uint64_t *__restrict__ s_pk,
     const uint64_t *__restrict__ s_sk, const tab_t<SMALL_N> *__restrict__ s_ht,
     const tab_t<SMALL_N> *__restrict__ s_syn, int n, uint64_t mod, uint64_t mask, int nb,
-    uint64_t trmask, uint32_t target_idx, uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits)
+    uint64_t trmask, uint32_t target_idx, uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits,
+    const uint32_t *__restrict__ d_fr)
 {
     if (!active) return 0u;
     uint32_t local_hits = 0u;
@@ -746,9 +809,19 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp_pair(
         uint64_t inv_sA, inv_sB;
         if (nzA && nzB) {
             uint64_t t = gf_mul<SMALL_N, SPARSE4, K12>(sA, sB, n, mod, mask);
-            uint64_t inv_t = gf_inv<SMALL_N, SPARSE4, K12>(t, n, mod, mask);
-            inv_sA = gf_mul<SMALL_N, SPARSE4, K12>(inv_t, sB, n, mod, mask);
-            inv_sB = gf_mul<SMALL_N, SPARSE4, K12>(inv_t, sA, n, mod, mask);
+            /* K40: table-driven inversion on the SMALL_N hot path */
+            if constexpr (SMALL_N) {
+                uint64_t inv_t = gf_inv_frob<SMALL_N, SPARSE4, K12>(t, n, mod, mask, nb, d_fr);
+                inv_sA = gf_mul<SMALL_N, SPARSE4, K12>(inv_t, sB, n, mod, mask);
+                inv_sB = gf_mul<SMALL_N, SPARSE4, K12>(inv_t, sA, n, mod, mask);
+            } else {
+                uint64_t inv_t = gf_inv<SMALL_N, SPARSE4, K12>(t, n, mod, mask);
+                inv_sA = gf_mul<SMALL_N, SPARSE4, K12>(inv_t, sB, n, mod, mask);
+                inv_sB = gf_mul<SMALL_N, SPARSE4, K12>(inv_t, sA, n, mod, mask);
+            }
+        } else if constexpr (SMALL_N) {
+            inv_sA = nzA ? gf_inv_frob<SMALL_N, SPARSE4, K12>(sA, n, mod, mask, nb, d_fr) : 1ULL;
+            inv_sB = nzB ? gf_inv_frob<SMALL_N, SPARSE4, K12>(sB, n, mod, mask, nb, d_fr) : 1ULL;
         } else {
             inv_sA = nzA ? gf_inv<SMALL_N, SPARSE4, K12>(sA, n, mod, mask) : 1ULL;
             inv_sB = nzB ? gf_inv<SMALL_N, SPARSE4, K12>(sB, n, mod, mask) : 1ULL;
@@ -821,7 +894,8 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
                              const uint64_t *__restrict__ d_inv_S,
                              uint32_t *__restrict__ d_hits_count,
                              uint64_t *__restrict__ d_cand_count, uint32_t *__restrict__ d_nhits,
-                             Pdp2htHit *__restrict__ d_hits, uint32_t max_hits)
+                             Pdp2htHit *__restrict__ d_hits, uint32_t max_hits,
+                             const uint32_t *__restrict__ d_fr)
 {
     const int nb = (n + 7) >> 3;
     const uint64_t mask = (n == 64) ? ~0ULL : ((1ULL << n) - 1ULL);
@@ -1215,7 +1289,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
 
             uint32_t lane_hits = sweep_subcube_warp_pair<SMALL_N, SPARSE4, K12>(
                 sub_d, active, uA, pA, sA, uB, pB, sB, sub_f, sub_pk, sub_sk, s_ht, s_syn, n, mod,
-                mask, nb, trmask, (uint32_t)it, d_nhits, d_hits, max_hits);
+                mask, nb, trmask, (uint32_t)it, d_nhits, d_hits, max_hits, d_fr);
 
 /* Warp-reduce lane_hits */
 #pragma unroll
@@ -1344,6 +1418,120 @@ __global__ void __launch_bounds__(256, 2) pdp2ht_single_enum_kernel_impl(
                                 nb, trmask, lane, target_idx, eps, d_nhits, d_hits, max_hits);
 }
 
+/* --------------------------------------------------------------------------
+ * K40: host builder for the Frobenius-run tables (SMALL_N only).
+ *
+ * The Itoh-Tsujii exponent graph for e = n - 1 is data-independent, so the
+ * squaring run lengths are the same for every inversion. Each run r ->
+ * r^(2^k) is the fixed GF(2)-linear Frobenius map and gets one byte table
+ * (same layout as the HT/syndrome tables): entry [j * 256 + byte] holds the
+ * XOR of the contributions x^((8j+b) * 2^k) of the bits b set in byte j of
+ * the input. The tables are uploaded once per (n, mod) and read from the
+ * batch kernel through L1; nothing lands in shared memory, so K31's
+ * 6-blocks/SM occupancy is preserved. Single-entry cache: the e2e suite
+ * walks n19 -> n23 -> n29, and a rebuild costs ~50 host muls + a 16 KB
+ * upload.
+ * -------------------------------------------------------------------------- */
+
+/* Schoolbook GF(2^n) multiply for the host builder. mod is the low half of
+ * x^n + mod (x^n implicit), the same convention the device folds use;
+ * build-time only, no CLMAD. a, b < 2^n with n <= 32 keep every shift and
+ * product inside 64 bits. */
+static uint64_t pdp2ht_host_gf_mul(uint64_t a, uint64_t b, int n, uint64_t mod)
+{
+    uint64_t p = 0;
+    int i = 0;
+    while (b) {
+        if (b & 1ULL) { p ^= (a << i); }
+        b >>= 1;
+        i++;
+    }
+    while (p >> n) {
+        int d = 63 - __builtin_clzll((long long)p);
+        p ^= (1ULL << d) | (mod << (d - n)); /* x^d + mod * x^(d-n) */
+    }
+    return p;
+}
+
+/* Simulate the Itoh-Tsujii exponent graph for n and collect the distinct
+ * squaring-run lengths in ascending order. For n <= 32 the loop runs at
+ * most top <= 4 iterations plus the single-run case, so <= 6 runs. */
+static int pdp2ht_fr_run_lengths(int n, int *runs)
+{
+    int e = n - 1;
+    int top = 31 - __builtin_clz(e);
+    int k = 1;
+    int cnt = 0;
+    runs[cnt++] = 1; /* the conditional and the final squaring are single runs */
+    for (int bit = top - 1; bit >= 0; bit--) {
+        runs[cnt++] = k;
+        k <<= 1;
+        if ((e >> bit) & 1) { k += 1; }
+    }
+    for (int i = 1; i < cnt; i++) { /* insertion sort */
+        int v = runs[i];
+        int j = i - 1;
+        while (j >= 0 && runs[j] > v) { runs[j + 1] = runs[j]; j--; }
+        runs[j + 1] = v;
+    }
+    int w = 1;
+    for (int i = 1; i < cnt; i++) { if (runs[i] != runs[w - 1]) { runs[w++] = runs[i]; } }
+    return w;
+}
+
+struct Pdp2htFrTabs {
+    uint32_t *dev; /* num * nb * 256 uint32; table i = z -> z^(2^runs[i]), runs ascending */
+};
+
+static Pdp2htFrTabs pdp2ht_fr_tabs(int n, uint64_t mod_low)
+{
+    static Pdp2htFrTabs cache;
+    static int cache_n = -1;
+    static uint64_t cache_mod = 0;
+    if (cache.dev != nullptr && cache_n == n && cache_mod == mod_low) { return cache; }
+    if (cache.dev != nullptr) { cudaFree(cache.dev); cache.dev = nullptr; }
+
+    int nb = (n + 7) >> 3;
+    int runs[8];
+    int num = pdp2ht_fr_run_lengths(n, runs);
+
+    size_t bytes = (size_t)num * nb * 256 * sizeof(uint32_t);
+    uint32_t *host_buf = (uint32_t *)malloc(bytes);
+    if (host_buf == nullptr) {
+        Pdp2htFrTabs empty;
+        empty.dev = nullptr;
+        return empty;
+    }
+    /* For table k the bit-p contribution to z^(2^k) is (x^p)^(2^k) =
+     * x^(p * 2^k). Build it incrementally per table: G = x^(2^k) via k
+     * squarings of x, then C[p] = x^(p * 2^k) via C[p+1] = C[p] * G. */
+    uint64_t C[32]; /* C[p] = x^(p * 2^k) for the current k; 8*nb <= 32 */
+    for (int i = 0; i < num; i++) {
+        int k = runs[i];
+        uint64_t g = 2ULL;
+        for (int s = 0; s < k; s++) { g = pdp2ht_host_gf_mul(g, g, n, mod_low); }
+        C[0] = 1ULL;
+        for (int p = 0; p < 8 * nb - 1; p++) { C[p + 1] = pdp2ht_host_gf_mul(C[p], g, n, mod_low); }
+        uint32_t *tab = host_buf + (size_t)i * nb * 256;
+        for (int j = 0; j < nb; j++) {
+            uint32_t *T = tab + j * 256;
+            T[0] = 0U;
+            for (int B = 1; B < 256; B++) {
+                int b = __builtin_ctz(B);
+                T[B] = T[B & (B - 1)] ^ (uint32_t)C[8 * j + b];
+            }
+        }
+    }
+
+    cudaMalloc((void **)&cache.dev, bytes);
+    cudaMemcpy(cache.dev, host_buf, bytes, cudaMemcpyHostToDevice);
+    free(host_buf);
+
+    cache_n = n;
+    cache_mod = mod_low;
+    return cache;
+}
+
 } // namespace pdp2ht
 
 /* --------------------------------------------------------------------------
@@ -1398,6 +1586,13 @@ pdp2ht_launch_batch(int n, uint64_t mod, int l, const uint64_t *d_basis, const u
         k12 = __builtin_popcountll((long long)mod_low) == 2 && (mod_low & 1) != 0 &&
               2 * deg_mod <= n && n + deg_mod <= 33;
     }
+
+    /* K40: Frobenius-run tables for the pair sweep's batched inversion.
+     * SMALL_N only; wider fields keep the conventional Itoh-Tsujii chain.
+     * Built once per (n, mod) and cached host-side; the kernel reads the
+     * tables through L1, so shared memory and occupancy are untouched. */
+    const uint32_t *d_fr = NULL;
+    if (n <= 32) { d_fr = pdp2ht::pdp2ht_fr_tabs(n, mod_low).dev; }
 
     if (grid_blocks <= 0) {
         /* Persistent grid: fill the machine exactly once (no partial wave).
@@ -1465,22 +1660,22 @@ pdp2ht_launch_batch(int n, uint64_t mod, int l, const uint64_t *d_basis, const u
         pdp2ht::pdp2ht_batch_kernel_impl<true, true><<<blocks, threads, smem, stream>>>(
             n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b,
             (const uint32_t *)d_ht_tab, (const uint32_t *)d_syn_tab, trmask, d_Ss, count, inv_buf,
-            d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
+            d_hits_count, d_cand_count, d_nhits, d_hits, max_hits, d_fr);
     } else if (k12) {
         pdp2ht::pdp2ht_batch_kernel_impl<true, false, true><<<blocks, threads, smem, stream>>>(
             n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b,
             (const uint32_t *)d_ht_tab, (const uint32_t *)d_syn_tab, trmask, d_Ss, count, inv_buf,
-            d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
+            d_hits_count, d_cand_count, d_nhits, d_hits, max_hits, d_fr);
     } else if (n <= 32) {
         pdp2ht::pdp2ht_batch_kernel_impl<true><<<blocks, threads, smem, stream>>>(
             n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b,
             (const uint32_t *)d_ht_tab, (const uint32_t *)d_syn_tab, trmask, d_Ss, count, inv_buf,
-            d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
+            d_hits_count, d_cand_count, d_nhits, d_hits, max_hits, d_fr);
     } else {
         pdp2ht::pdp2ht_batch_kernel_impl<false><<<blocks, threads, smem, stream>>>(
             n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b,
             (const uint64_t *)d_ht_tab, (const uint64_t *)d_syn_tab, trmask, d_Ss, count, inv_buf,
-            d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
+            d_hits_count, d_cand_count, d_nhits, d_hits, max_hits, d_fr);
     }
     return cudaGetLastError();
 }
