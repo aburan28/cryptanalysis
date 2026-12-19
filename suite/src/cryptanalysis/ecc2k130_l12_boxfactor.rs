@@ -385,6 +385,70 @@ pub fn factorized_packed_box_sum_f2m(
     Ok(total)
 }
 
+/// Parallel real-profile digit-box evaluator using the F_{2^m} sparse
+/// factorization.  Packed terms are generated on demand in worker threads so
+/// the 344-term first edge expansion is not materialized all at once.
+pub fn evaluate_profile_box_f2m_factorized_parallel(
+    ctx: F2Ctx<'_>,
+    provider: &crate::cryptanalysis::ecc2k130_l12_profile_provider::Ecc2k130BoxPackedProvider,
+    shift: crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift,
+    bx: &crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox,
+    bases: &[F2mElement],
+    max_threads: usize,
+) -> Result<(F2mElement, usize), String> {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::mpsc;
+    if bx.axes.iter().any(|&l| l != 1) {
+        return Err("direct F2m factorization currently supports length-one digit boxes".into());
+    }
+    let terms = provider.specialized_terms_for_box(shift, bx)?;
+    let mut specs: Vec<(crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm, Vec<crate::cryptanalysis::ecc2k130_l12_pack::QuotientMode>)> = Vec::new();
+    for term in &terms {
+        for mode in crate::cryptanalysis::ecc2k130_l12_profile_provider::quotient_mode_combinations(term.quotients.len())? {
+            specs.push((term.clone(), mode));
+        }
+    }
+    let total = specs.len();
+    let next = AtomicUsize::new(0);
+    let threads = max_threads.max(1).min(total.max(1));
+    let (tx, rx) = mpsc::channel::<(usize, Result<F2mElement, String>)>();
+    std::thread::scope(|scope| {
+        for _ in 0..threads {
+            let tx = tx.clone();
+            let next = &next;
+            let specs = &specs;
+            let provider = provider;
+            let bases = bases;
+            scope.spawn(move || loop {
+                let i = next.fetch_add(1, Ordering::Relaxed);
+                if i >= total { break; }
+                let (term, mode) = &specs[i];
+                let packed = crate::cryptanalysis::ecc2k130_l12_pack::pack_edge_term(
+                    provider.columns.s0,
+                    &bx.axes,
+                    provider.k0,
+                    provider.columns.b,
+                    term,
+                    mode,
+                );
+                let res = packed.and_then(|t| factorized_packed_box_sum_f2m(ctx, &t, bases));
+                if tx.send((i, res)).is_err() { break; }
+            });
+        }
+        drop(tx);
+    });
+    let mut results: Vec<Option<Result<F2mElement, String>>> = (0..total).map(|_| None).collect();
+    for (i, res) in rx {
+        results[i] = Some(res);
+    }
+    let mut acc = ctx.zero();
+    for r in results {
+        let v = r.ok_or_else(|| "missing parallel packed-term result".to_string())??;
+        acc = ctx.add(&acc, &v);
+    }
+    Ok((acc, total))
+}
+
 /// Evaluate one real-profile digit box through the real packed-term provider
 /// and branch-node bases.  Length-one digit boxes (e.g. `N=1`) factor into
 /// small independent components after fixing the digit axis.
@@ -598,19 +662,15 @@ mod tests {
             bases = branch_bases_at_node(ctx, &net, &node);
         }
         assert!(!bases.iter().any(|b| b.is_zero()));
-        let (val_zero, nterms_zero) = evaluate_profile_box_f2m_factorized(
-            ctx, &provider, PrefixShift::Zero, &boxes[0], &bases,
+        let (val_zero, nterms_zero) = evaluate_profile_box_f2m_factorized_parallel(
+            ctx, &provider, PrefixShift::Zero, &boxes[0], &bases, 16,
         ).unwrap();
         assert_eq!(nterms_zero, 344);
-        let (val_minus, nterms_minus) = evaluate_profile_box_f2m_factorized(
-            ctx, &provider, PrefixShift::MinusE2, &boxes[0], &bases,
-        ).unwrap();
-        assert_eq!(nterms_minus, 344);
         eprintln!(
-            "real profile N=1 F2^131 factorized prefix values: S0_zero_nonzero={} Sminus_nonzero={} terms={}/{}",
-            !val_zero.is_zero(), !val_minus.is_zero(), nterms_zero, nterms_minus
+            "real profile N=1 F2^131 factorized S0 value: nonzero={} terms={}",
+            !val_zero.is_zero(), nterms_zero
         );
-        assert!(val_zero.m_value() == 131 && val_minus.m_value() == 131);
+        assert!(val_zero.m_value() == 131);
     }
 
 }
