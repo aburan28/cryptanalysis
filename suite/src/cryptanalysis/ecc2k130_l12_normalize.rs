@@ -6,7 +6,7 @@
 //! ```text
 //!   x' = x + u0,
 //!   y' = y + v0 + ell*(x + u0),
-//!   y'^2 + r0 x' y' = x'^3 + s x'^2,
+//!   y'^2 + r0 x' y' + u0 y' = x'^3 + s x'^2,
 //!   r0 = a1 + 2 ell = 1,   s = a2 + u0 + ell*(1 + ell),
 //!   ell = (u0^2 + v0) / u0    (characteristic two).
 //! ```
@@ -58,9 +58,12 @@ impl NormalizedKoblitz {
     }
 
     /// Equation check in normalized coordinates:
-    /// `y'^2 + r0*x'*y' = x'^3 + s*x'^2`.
+    /// `y'^2 + r0*x'*y' + u0*y' = x'^3 + s*x'^2`.
     pub fn satisfies_normalized(&self, ctx: F2Ctx<'_>, xp: &F2mElement, yp: &F2mElement) -> bool {
-        let lhs = ctx.add(&ctx.square(yp), &ctx.mul(&self.r0, &ctx.mul(xp, yp)));
+        let lhs = ctx.add(
+            &ctx.add(&ctx.square(yp), &ctx.mul(&self.r0, &ctx.mul(xp, yp))),
+            &ctx.mul(&self.u0, yp),
+        );
         let xp2 = ctx.square(xp);
         let rhs = ctx.add(&ctx.mul(&xp2, xp), &ctx.mul(&self.s, &xp2));
         lhs == rhs
@@ -107,9 +110,12 @@ mod tests {
             let rhs = ctx.add(&ctx.mul(&ctx.square(&xq), &xq), &b);
             if lhs == rhs { qy = Some(y); break; }
         }
-        if let Some(yq) = qy {
-            let (xqp, yqp) = norm.map_point(ctx, &xq, &yq);
-            assert!(norm.satisfies_normalized(ctx, &xqp, &yqp));
-        }
+        let yq = qy.expect("point with x = u0 + 1 exists");
+        let (xqp, yqp) = norm.map_point(ctx, &xq, &yq);
+        assert!(norm.satisfies_normalized(ctx, &xqp, &yqp));
+        assert!(!xqp.is_zero());
+        // Also check the anchor maps to (0,0).
+        let (xpp, ypp) = norm.map_point(ctx, &u0, &v0);
+        assert!(xpp.is_zero() && ypp.is_zero());
     }
 }
