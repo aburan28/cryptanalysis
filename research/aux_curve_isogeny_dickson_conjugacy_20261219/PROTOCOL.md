@@ -14,8 +14,12 @@ presentations of the same x-line Kummer tower:
 - **torus / Dickson** — the trace presentation `D_2(x) = x^2 - 2` of the same
   norm-one `T2` group. Square rule `y_j^2 = y_{j+1} + 2` (`a=0`).
 
-They are conjugate on the x-line; the only structural difference entering the
-solver is the mixed `y_j*y_{j+1}` cross term. H: the isogeny (rational) side
+They are conjugate on the x-line. On the tower engine both are degree-2 square
+rules `y_j^2 = a*y_j*y_{j+1} + b*y_{j+1} + c*y_j + d`: Vélu `(1,-xi,xi,-tau)`,
+Dickson `(0,1,0,2)` — all four coefficients differ, so they are not a
+one-coefficient edit. The Vélu rule's distinctive feature is the only new
+monomial type, the product `y_j*y_{j+1}` (`a=1`), plus a same-variable linear
+term (`c=xi`). H: the isogeny (rational) side
 pays a fixed `+1` solving-degree penalty from small `t` that the thesaurus
 reports "rejoining at the largest cells" — test whether the gap is constant,
 grows, or closes with depth `t`.
@@ -41,3 +45,17 @@ grows, or closes with depth `t`.
   gap is a tower-engine artifact and the result is void.
 - Outcome (either way) is the gap(t) curve. No `S`, no rho comparison, no
   improvement claim; everything `[pcc:unverified]`.
+
+## Amendment 2026-12-19 (pre-outcome, after a tier-2 review of the first draft)
+
+1. Corrected the structural claim: the two square rules differ in all four
+   coefficients, not only the cross term (see above). The `y_j*y_{j+1}` product
+   is the only new monomial type and the natural suspect for a degree change,
+   but the arms are not otherwise identical.
+2. Added an instance-robustness read: re-measure `D_max` over 8 seeds (m=2) /
+   6 seeds (m=3), each {planted, random}, each a fresh target curve and point,
+   so a ±1 effect sampled once per cell cannot be an instance artifact. Kill the
+   presentation claim if `D_max` varies across seeds within a cell.
+3. Clarified that the reported metric is `solving_degree_max` only (the
+   framework solving degree); `last_productive_degree` and `degree_reached` are
+   trailing/overshoot statistics and are not solving-degree proxies here.
