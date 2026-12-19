@@ -1129,36 +1129,71 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
              * eps-independent, so each lane holds one state per eps and the
              * two per-lane gf_inv chains collapse to one batched inversion
              * (36 vs 68 field ops, bit-exact; see sweep_subcube_warp_pair). */
+            /* K39: parallel u0 init. The two pivot-bit XOR-folds (u0A from
+             * pr_mask0 & has_mask, u0B from pr_mask1 & has_mask) were serial
+             * lane-0 loops of popcount(mask) iterations, each iteration an
+             * __ffsll + LDS s_basis[j] on the critical path (~140 cycles per
+             * fold at l=12). Each fold is now one warp butterfly: lane i
+             * contributes ((mask >> i) & 1) ? s_basis[i] : 0 and five
+             * xor-butterfly steps fold the whole warp (~45 cycles); bit-exact
+             * because XOR is associative and commutative and the reduction
+             * order does not change the result. Requires l <= 32 so every set
+             * bit of the masks is covered by one lane; wider subcubes keep the
+             * serial lane-0 form below. */
             uint64_t u0A = 0ULL, p0A = 0ULL, s0A = 0ULL, u0B = 0ULL, p0B = 0ULL, s0B = 0ULL;
-            if (lane == 0) {
-                uint64_t x = pr_mask0 & has_mask;
-                while (x) {
-                    int j = __ffsll((long long)x) - 1;
-                    x &= x - 1ULL;
-                    u0A ^= s_basis[j];
+            if (l <= 32) {
+                uint64_t x0 = pr_mask0 & has_mask;
+                uint64_t x1 = pr_mask1 & has_mask;
+                uint64_t contribA = 0ULL, contribB = 0ULL;
+                if ((x0 >> lane) & 1ULL) contribA = s_basis[lane];
+                if ((x1 >> lane) & 1ULL) contribB = s_basis[lane];
+#pragma unroll
+                for (int offset = 16; offset > 0; offset >>= 1) {
+                    contribA ^= __shfl_xor_sync(0xffffffffu, contribA, offset);
+                    contribB ^= __shfl_xor_sync(0xffffffffu, contribB, offset);
                 }
-                uint64_t w = u0A ^ c0;
-                uint64_t w2 = gf_sqr<SMALL_N, SPARSE4, K12>(w, n, mod, mask);
-                p0A = gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab(s_ht, w2, nb), n, mod, mask);
-                s0A = gf_sqr<SMALL_N, SPARSE4, K12>(u0A, n, mod, mask);
-                x = pr_mask1 & has_mask;
-                while (x) {
-                    int j = __ffsll((long long)x) - 1;
-                    x &= x - 1ULL;
-                    u0B ^= s_basis[j];
+                u0A = contribA;
+                u0B = contribB;
+            } else {
+                if (lane == 0) {
+                    uint64_t x = pr_mask0 & has_mask;
+                    while (x) {
+                        int j = __ffsll((long long)x) - 1;
+                        x &= x - 1ULL;
+                        u0A ^= s_basis[j];
+                    }
+                    x = pr_mask1 & has_mask;
+                    while (x) {
+                        int j = __ffsll((long long)x) - 1;
+                        x &= x - 1ULL;
+                        u0B ^= s_basis[j];
+                    }
                 }
-                w = u0B ^ c0;
-                w2 = gf_sqr<SMALL_N, SPARSE4, K12>(w, n, mod, mask);
-                p0B =
-                    gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab(s_ht, w2, nb) ^ 1ULL, n, mod, mask);
-                s0B = gf_sqr<SMALL_N, SPARSE4, K12>(u0B, n, mod, mask);
+                u0A = __shfl_sync(0xffffffffu, u0A, 0);
+                u0B = __shfl_sync(0xffffffffu, u0B, 0);
             }
-            u0A = __shfl_sync(0xffffffffu, u0A, 0);
+            /* K39: data-parallel eps residual solve. gf_mul/gf_sqr/apply_tab
+             * are pure per-lane integer ops (no warp primitives) and c0, S,
+             * s_ht, nb are warp-uniform, so both eps solves run as ONE uniform
+             * instruction stream: lane 0 carries u0A, lane 1 carries u0B, and
+             * the only A/B difference is a per-lane constant xor (0 for A, 1
+             * for B). The warp executes the field-op chain once with both
+             * solves in flight, instead of two masked serial passes (SIMT
+             * serializes an if(lane==0)/if(lane==1) split, so that split buys
+             * nothing); lanes >= 2 compute harmless garbage that nobody reads. */
+            uint64_t eps_u = (lane == 0) ? u0A : (lane == 1) ? u0B : 0ULL;
+            uint64_t eps_x = (lane == 1) ? 1ULL : 0ULL;
+            uint64_t eps_w = eps_u ^ c0;
+            uint64_t eps_w2 = gf_sqr<SMALL_N, SPARSE4, K12>(eps_w, n, mod, mask);
+            uint64_t eps_p =
+                gf_mul<SMALL_N, SPARSE4, K12>(S, apply_tab(s_ht, eps_w2, nb) ^ eps_x, n, mod, mask);
+            uint64_t eps_s = gf_sqr<SMALL_N, SPARSE4, K12>(eps_u, n, mod, mask);
+            if (lane == 0) { p0A = eps_p; s0A = eps_s; }
+            else if (lane == 1) { p0B = eps_p; s0B = eps_s; }
             p0A = __shfl_sync(0xffffffffu, p0A, 0);
             s0A = __shfl_sync(0xffffffffu, s0A, 0);
-            u0B = __shfl_sync(0xffffffffu, u0B, 0);
-            p0B = __shfl_sync(0xffffffffu, p0B, 0);
-            s0B = __shfl_sync(0xffffffffu, s0B, 0);
+            p0B = __shfl_sync(0xffffffffu, p0B, 1);
+            s0B = __shfl_sync(0xffffffffu, s0B, 1);
             __syncwarp();
 
             /* Partition 2^d states across the 32 lanes of this warp; the
