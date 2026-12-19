@@ -301,6 +301,13 @@ mod tests {
         let term0 = specialized_term_for_box(&terms[0], &boxes[0]).unwrap();
         let sum = sum_edge_term_over_box(&net, &term0, &boxes[0], len).unwrap();
         assert_eq!(sum.len(), len);
+        let ext_ones = vec![F2mElement::one(8); cols.s0 + cols.s0 * (cols.s0 - 1) / 2];
+        let sum_ext = sum_edge_term_over_box_with_external(
+            &net, &term0, &boxes[0], len, &ext_ones,
+        ).unwrap();
+        for i in 0..len {
+            assert_eq!(sum.coeff[i], sum_ext.coeff[i], "external-ones coeff {i}");
+        }
         // Box 0 for N=5 base3 has axis len 2 (digits 0,1 at place 0).
         assert_eq!(boxes[0].axes, vec![2u64]);
     }
