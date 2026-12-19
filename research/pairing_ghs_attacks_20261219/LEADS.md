@@ -4,7 +4,7 @@ Status: research proposals and scoped negatives only. No end-to-end attack, grow
 
 ## 1. Pairing-inversion semantics and degeneracy screen — highest information / lowest cost
 
-**Construction.** For nondegenerate `e:G×G→μ_r` and `z=e(G,G)^a`, unconstrained inversion has `([a]G,G)` as a witness. Fixed-`P` inversion instead asks for `x` with `e(P,G)^x=z`, a target-group DLP. Degenerate inputs, wrong subgroups, and `z∉〈e(G,G)〉` must be rejected rather than solved.
+**Construction.** For nondegenerate `e:G×G→μ_r` and `z=e(G,G)^a`, unconstrained inversion has `([a]G,G)` as a witness. Fixed-`P` inversion instead asks for `x` with `e(P,G)^x=z`, a target-group DLP. Degenerate inputs, wrong subgroups, and `z∉〈e(G,G)〉` must be rejected rather than assigned a witness.
 
 **Cost/baseline.** One exponentiation/scalar multiplication plus pairing verification for the unconstrained witness; fixed-point inversion retains the best target-group DLP and pairing costs. This is a correctness control, not a new attack.
 
@@ -42,7 +42,7 @@ Status: research proposals and scoped negatives only. No end-to-end attack, grow
 
 **Cost/baseline.** Full polynomial setup, arithmetic, root finding, wrong-chart failures, memory, and verification; baseline is fixed-point inversion through the pairing DLP.
 
-**Experiment/falsifier.** Tiny public curves only, arbitrary target coordinates. Blocked unless a complete solver and growing-size evidence exist. A small matrix is not a complexity improvement.
+**Experiment/falsifier.** Tiny public curves only, arbitrary target coordinates. Blocked unless a complete solver and growing-size evidence exist. A small matrix alone does not establish a complexity gain.
 
 ## 6. Weil restriction of the target-field algebraic torus
 
