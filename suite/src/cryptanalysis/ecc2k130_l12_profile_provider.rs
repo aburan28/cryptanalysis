@@ -1067,6 +1067,22 @@ mod tests {
             ctx, &data, &anchor, &[term3], &bx, 3, &ext,
         ).unwrap();
         assert_eq!(got3, expected);
+        // A branch-dependent term W(e_1+2e_2) must produce different values on
+        // the two non-anchor sign branches.
+        let map_branch = AffineVectorMap::new(
+            vec![BigInt::from(1u8), BigInt::from(2u8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let term_branch = AffineEdgeTerm {
+            ordinary: vec![map_branch],
+            quotients: vec![],
+            external: vec![],
+        };
+        let values = family_branch_box_values(
+            ctx, &data, &anchor, &[term_branch], &bx, 3, &ext,
+        ).unwrap();
+        assert_eq!(values.len(), 4);
+        assert_ne!(values[0].coeff, values[2].coeff);
     }
 
     #[test]
