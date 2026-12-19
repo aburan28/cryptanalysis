@@ -92,8 +92,8 @@ but the solving degree is the same.)
 
 This is an obstruction result: on the T2 auxiliary-curve factor base, the
 rational-isogeny presentation is dominated by its Dickson conjugate, and neither
-beats the summation-only solving degree. It gives no route below matched rho and
-makes no such claim.
+beats the summation-only solving degree `[pcc:unverified]`. It gives no route
+below matched rho and makes no such claim.
 
 ## Honest scope / limits
 
