@@ -107,7 +107,7 @@ to the chain (the degenerate `n = 1` group is left to it).
 unchanged). Ratchet: the in-memory IC pipeline is ~58% fewer instructions per
 run at the profiled size.
 
-## Increment 4 (2026-12-19): abscissa-only pair-table build (PR #3095, stacked on increment 3)
+## Increment 4 (2026-12-19): abscissa-only pair-table build (PR #3097, stacked on increment 3 / PR #3095)
 
 **Question:** the increment-3 profile put `PairTable::build_filtered` + its
 `FastCurve::add` callees at ~66% of the run. `build_filtered` keys every pair
