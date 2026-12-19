@@ -200,6 +200,65 @@ baseline. Every such improvement is a success and is reported as one.**
 - **Keep going.** After each result, name the next improvement to try, and
   move on to it.
 
+## Rigorous empirical cryptanalysis rules
+
+Owner instruction, 2026-12-19. Apply these rules to every new ECDLP lead,
+Mythos protocol, implementation, experiment, and review. They supplement,
+never weaken, the existing gates above.
+
+1. **Pin relation semantics first.** Distinguish x-only from full-point
+   relations, ordered tuples from multisets and canonical coefficient vectors,
+   duplicate/unit-scaled/cancellation rows, orbit and torsion bookkeeping
+   columns, matrix rank from verified logarithms `[pcc:unverified]`, and common certified rank
+   from per-arm native rank. Compare common rank only inside an explicitly
+   compatible column space.
+2. **Use one complete cost boundary.** Charge symbolic setup, factor-base
+   construction and rejected candidates, M/S/A/I, square roots and Legendre
+   tests, projective/root work, orbit and sign recovery, matching and memory,
+   linear algebra, target descent, and verification. Never double-count
+   inversion exponentiation or omit root-finding work.
+3. **Use the strongest applicable baselines.** Every candidate faces the best
+   direct resultant/quotient-Horner evaluator, the best existing IC
+   implementation, and same-target automorphism-aware rho. Do not compare
+   against a deliberately weak or naive reference.
+4. **Natural arbitrary targets are mandatory for performance claims.** Planted
+   witnesses are correctness controls only. Use coordinate-only arbitrary
+   targets, fresh curve families and factor bases, distinct out-of-base
+   targets, identical target laws across arms, and untouched family-disjoint
+   final holdouts.
+5. **Pre-register valid statistics.** Freeze sample sizes, power, primary
+   endpoint, effect margin, equivalence margin, resampling clusters
+   (rung → curve instance → target), multiplicity correction, censoring, and
+   zero-rank handling. A CI containing 1 is inconclusive, not equivalence;
+   censoring is not mathematical failure.
+6. **Test every exceptional branch.** Include repeated abscissae, all-equal
+   triples, leading-degree drops, projective infinity, double/proportional
+   matches, coincident targets, 2-torsion, fixed orbits, multimap collisions,
+   wrong signs, and wrong maps. Natural-target performance may not be inferred
+   from exceptional branches alone.
+7. **Require real algebraic-solver evidence.** Gröbner claims need sparse
+   polynomial arithmetic, correct resultants, exact Macaulay rank, full-system
+   leading ideals including auxiliary variables, measured first-fall and
+   regularity, termination certificates, and independently verified solutions.
+8. **Report cold and amortized costs separately.** State the exact multi-target
+   workload for pair tables, invariants, isogeny chains, and trained models.
+   Peak memory is a hard constraint, not an optional footnote.
+9. **Keep planting secret until output freeze.** Public masters never determine
+   planted scalars or blinds. Use a withheld planting key, pre-solve
+   commitments, output-root freeze before reveal, domain-separated hashes, and
+   independent tamper-evident replay.
+10. **Use the evidence taxonomy exactly.** Separate identities, planted
+    checks, natural mechanisms, component gains, end-to-end gains, dominated
+    mechanisms, scoped negatives, and inconclusive/blocked work. An algebraic
+    identity or smaller matrix is not itself an attack.
+11. **Do not extrapolate.** State whether every result is toy-only,
+    constant-factor, heuristic exponent change, or proof-only. Security claims
+    require growing-size evidence, not a 7-bit or 17-bit example.
+12. **Close correctness gaps before expanding the idea set.** Fix projective
+    and singular tables, exact ledgers, rank certificates, nontrivial
+    holdouts, independent replay, and Lean obligations before adding new
+    candidates or claiming an improvement.
+
 ## Name the obstruction
 
 When substantial research, cryptanalysis, or audit work cannot meet a proof,
