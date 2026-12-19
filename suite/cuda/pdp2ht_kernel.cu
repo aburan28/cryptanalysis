@@ -1224,21 +1224,50 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
         /* Each lane k < d extracts its free variable vector while cols is still intact */
         uint64_t my_fe0 = 0ULL, my_fe1 = 0ULL;
         if (lane < d) {
-            /* Find lane-th set bit of free_mask */
-            uint64_t fm = free_mask;
-            for (int skip = 0; skip < lane; skip++) fm &= fm - 1ULL;
-            int fv = __ffsll((long long)fm) - 1;
-            uint64_t vec = 1ULL << fv;
-            uint64_t act = has_mask;
-            while (act) {
-                int col = __ffsll((long long)act) - 1;
-                act &= act - 1ULL;
-                if ((cols[col] >> fv) & 1ULL) vec |= (1ULL << col);
-            }
-            while (vec) {
-                int j = __ffsll((long long)vec) - 1;
-                vec &= vec - 1ULL;
-                my_fe0 ^= s_basis[j];
+            /* K47: when l <= 32 every mask here (free_mask, has_mask, and the
+             * fm/vec derived from them) has bits only below 32 -- pivot
+             * columns h are < l and fv/col/j index bits < l -- so 32-bit
+             * __ffs replaces the ~9-inst 64-bit __ffsll half-check sequence
+             * (MOV/IADD.64/LOP3/ISETP/@!P0-LOP3/FLO/IADD/select) with a
+             * single FLO.U32, bit-for-bit: __ffs and __ffsll agree on every
+             * x < 2^32, including x == 0 (both return 0) and bit 31 (both
+             * return 32). The branch is warp-uniform (l is kernel-uniform);
+             * the l > 32 serial-RREF path, whose pivot columns can reach 63,
+             * keeps the 64-bit code below. Copy 2 (lane+32 < d) is dead when
+             * l <= 32 because d <= l <= 32, so it needs no fast path. */
+            if (l <= 32) {
+                uint32_t fm = (uint32_t)free_mask;
+                for (int skip = 0; skip < lane; skip++) fm &= fm - 1u;
+                int fv = __ffs((int)fm) - 1;
+                uint32_t vec = 1u << fv;
+                uint32_t act = (uint32_t)has_mask;
+                while (act) {
+                    int col = __ffs((int)act) - 1;
+                    act &= act - 1u;
+                    if ((cols[col] >> fv) & 1ULL) vec |= (1u << col);
+                }
+                while (vec) {
+                    int j = __ffs((int)vec) - 1;
+                    vec &= vec - 1u;
+                    my_fe0 ^= s_basis[j];
+                }
+            } else {
+                /* Find lane-th set bit of free_mask */
+                uint64_t fm = free_mask;
+                for (int skip = 0; skip < lane; skip++) fm &= fm - 1ULL;
+                int fv = __ffsll((long long)fm) - 1;
+                uint64_t vec = 1ULL << fv;
+                uint64_t act = has_mask;
+                while (act) {
+                    int col = __ffsll((long long)act) - 1;
+                    act &= act - 1ULL;
+                    if ((cols[col] >> fv) & 1ULL) vec |= (1ULL << col);
+                }
+                while (vec) {
+                    int j = __ffsll((long long)vec) - 1;
+                    vec &= vec - 1ULL;
+                    my_fe0 ^= s_basis[j];
+                }
             }
         }
         if (lane + 32 < d) {
