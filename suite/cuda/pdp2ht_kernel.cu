@@ -1104,24 +1104,30 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
                     (c < nchk) ? (int)(((my_rhs0 >> c) & 1ULL) ^ ((my_rhsS >> c) & 1ULL)) : tr_rhs;
                 uint64_t ov = m & has_mask;
                 uint32_t ovj = (uint32_t)((ov >> lane) & 1ULL);
-                uint64_t cj = ovj ? cols[lane] : 0ULL;
+                /* K44: pack the two RHS bits into the unused high half of the
+                 * 64-bit fold. SMALL_N guarantees cols[lane] < 2^n <= 2^32 (the
+                 * gf_mul SMALL_N return is masked to n bits and every cols[]
+                 * entry is a reduced row/pivot < 2^n), so its high 32 bits are
+                 * zero and can carry the r0/r1 fold in place of a THIRD
+                 * redux.sync per iteration. The hi redux now folds the packed
+                 * RHS bits; m takes only the low half. Bit-exact: the old hi
+                 * redux folded cols[lane]>>32 == 0, so the old m ^= (fhi<<32)|flo
+                 * reduced to m ^= flo, and the old pr redux folded exactly the
+                 * chi bits packed here. */
+                uint32_t clo = ovj ? (uint32_t)cols[lane] : 0u;
+                uint32_t chi = ovj ? (((uint32_t)(pr_mask0 >> lane) & 1u) |
+                                      (((uint32_t)(pr_mask1 >> lane) & 1u) << 1))
+                                   : 0u;
                 uint32_t flo, fhi;
                 asm volatile("redux.sync.xor.b32 %0, %1, 0xffffffff;"
                              : "=r"(flo)
-                             : "r"((uint32_t)cj));
+                             : "r"(clo));
                 asm volatile("redux.sync.xor.b32 %0, %1, 0xffffffff;"
                              : "=r"(fhi)
-                             : "r"((uint32_t)(cj >> 32)));
-                m ^= ((uint64_t)fhi << 32) | (uint64_t)flo;
-                uint32_t pr = 0u;
-                if (ovj) {
-                    pr = (uint32_t)((pr_mask0 >> lane) & 1ULL) |
-                         ((uint32_t)((pr_mask1 >> lane) & 1ULL) << 1);
-                }
-                uint32_t fr;
-                asm volatile("redux.sync.xor.b32 %0, %1, 0xffffffff;" : "=r"(fr) : "r"(pr));
-                r0 ^= (int)(fr & 1u);
-                r1 ^= (int)((fr >> 1) & 1u);
+                             : "r"(chi));
+                m ^= (uint64_t)flo;
+                r0 ^= (int)(fhi & 1u);
+                r1 ^= (int)((fhi >> 1) & 1u);
                 if (!m) {
                     if (r0) bad0 = 1;
                     if (r1) bad1 = 1;
