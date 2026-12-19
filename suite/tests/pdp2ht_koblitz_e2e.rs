@@ -1619,7 +1619,14 @@ mod cuda_ffi {
 #[inline]
 fn add_mod(a: u64, b: u64, m: u64) -> u64 {
     let s = u128::from(a) + u128::from(b);
-    (s % u128::from(m)) as u64
+    // K35: u128 addition is two instructions; the u128 modulo was the cost.
+    // When the sum fits in u64 (the common case for reduced inputs), take
+    // the hardware u64 division instead.
+    if s >> 64 == 0 {
+        (s as u64) % m
+    } else {
+        (s % u128::from(m)) as u64
+    }
 }
 
 #[inline]
@@ -1633,11 +1640,43 @@ fn sub_mod(a: u64, b: u64, m: u64) -> u64 {
 
 #[inline]
 fn mul_mod(a: u64, b: u64, m: u64) -> u64 {
-    ((u128::from(a) * u128::from(b)) % u128::from(m)) as u64
+    let p = u128::from(a) * u128::from(b);
+    // K35: u128 multiply is two instructions (mulx); the u128 modulo was a
+    // software division. When the product fits in u64 -- guaranteed for
+    // reduced inputs with m < 2^32 -- take the hardware u64 division.
+    if p >> 64 == 0 {
+        (p as u64) % m
+    } else {
+        (p % u128::from(m)) as u64
+    }
 }
 
 fn inv_mod(a: u64, m: u64) -> u64 {
     assert!(a > 0 && a < m, "inv_mod requires 0 < a < m");
+    // K35: for m < 2^31 the Bezout coefficients are bounded by m/2 and the
+    // quotient products by 2^62, so the extended-Euclid recurrence runs in
+    // i64 with hardware division instead of i128 software division. Same
+    // recurrence, bit-identical result.
+    if m < (1i64 << 31) as u64 {
+        let mut t: i64 = 0;
+        let mut new_t: i64 = 1;
+        let mut r: i64 = m as i64;
+        let mut new_r: i64 = a as i64;
+        while new_r != 0 {
+            let q = r / new_r;
+            let tmp_t = t - q * new_t;
+            t = new_t;
+            new_t = tmp_t;
+            let tmp_r = r - q * new_r;
+            r = new_r;
+            new_r = tmp_r;
+        }
+        assert_eq!(r, 1, "element not invertible mod m");
+        if t < 0 {
+            t += m as i64;
+        }
+        return t as u64;
+    }
     let mut t: i128 = 0;
     let mut new_t: i128 = 1;
     let mut r: i128 = i128::from(m);
@@ -1670,6 +1709,10 @@ struct SparseModSolver {
     pivots: Vec<Option<PivotRow>>,
     rank: usize,
     relations_accepted: usize,
+    /// K35: reusable merge buffer for the reduce branch of
+    /// `insert_relation`. The merged row is swapped with the live row, so
+    /// steady-state inserts allocate nothing.
+    scratch: Vec<(usize, u64)>,
 }
 
 impl SparseModSolver {
@@ -1680,6 +1723,7 @@ impl SparseModSolver {
             pivots: vec![None; num_vars],
             rank: 0,
             relations_accepted: 0,
+            scratch: Vec::new(),
         }
     }
 
@@ -1691,17 +1735,51 @@ impl SparseModSolver {
         while !terms.is_empty() {
             let (lead_col, lead_coeff) = terms[0];
             if let Some((piv_tail, piv_rhs)) = &self.pivots[lead_col] {
-                // Subtract lead_coeff * pivot_row from current row.
-                let piv_tail_clone = piv_tail.clone();
+                // Subtract lead_coeff * pivot_row from current row. The
+                // remaining original terms stay sorted with distinct
+                // columns and the negated pivot tail is sorted too, so one
+                // linear merge replaces the full re-canonicalization (K35).
+                // Pivot rows stay weight <= 2 (zero fill-in), so the merge
+                // is tiny. The merged row lands in `self.scratch` (taken
+                // out first; disjoint field borrows) and is swapped with
+                // `terms`, so steady-state inserts allocate nothing -- the
+                // per-step pivot-tail clone and the full re-sort are gone.
                 let piv_rhs_val = *piv_rhs;
                 terms.remove(0);
-                for (c, k) in piv_tail_clone {
-                    let sub = mul_mod(lead_coeff, k, r);
-                    let neg_sub = if sub == 0 { 0 } else { r - sub };
-                    terms.push((c, neg_sub));
+                let mut scratch = std::mem::take(&mut self.scratch);
+                scratch.clear();
+                let mut i = 0usize;
+                let mut j = 0usize;
+                let n = terms.len();
+                let m = piv_tail.len();
+                while i < n || j < m {
+                    let (c, coeff) = if j >= m || (i < n && terms[i].0 <= piv_tail[j].0) {
+                        let v = terms[i];
+                        i += 1;
+                        v
+                    } else {
+                        let sub = mul_mod(lead_coeff, piv_tail[j].1, r);
+                        j += 1;
+                        (piv_tail[j - 1].0, if sub == 0 { 0 } else { r - sub })
+                    };
+                    // Fold equal columns from both runs.
+                    let mut coeff = coeff;
+                    while i < n && terms[i].0 == c {
+                        coeff = add_mod(coeff, terms[i].1, r);
+                        i += 1;
+                    }
+                    while j < m && piv_tail[j].0 == c {
+                        let sub = mul_mod(lead_coeff, piv_tail[j].1, r);
+                        j += 1;
+                        coeff = add_mod(coeff, if sub == 0 { 0 } else { r - sub }, r);
+                    }
+                    if coeff != 0 {
+                        scratch.push((c, coeff));
+                    }
                 }
                 rhs = sub_mod(rhs, mul_mod(lead_coeff, piv_rhs_val, r), r);
-                canonicalize_terms(&mut terms, r);
+                std::mem::swap(&mut terms, &mut scratch);
+                self.scratch = scratch;
             } else {
                 let inv = inv_mod(lead_coeff, r);
                 let mut tail = Vec::with_capacity(terms.len() - 1);
@@ -1749,7 +1827,20 @@ impl SparseModSolver {
 }
 
 fn canonicalize_terms(terms: &mut Vec<(usize, u64)>, r: u64) {
-    terms.sort_unstable_by_key(|&(c, _)| c);
+    // K35: relation rows are weight-2 on entry and shrink/grow by the pivot
+    // tail width, so the common case is a handful of terms -- insertion
+    // sort beats the generic sort's call overhead there.
+    if terms.len() > 1 && terms.len() <= 8 {
+        for i in 1..terms.len() {
+            let mut j = i;
+            while j > 0 && terms[j - 1].0 > terms[j].0 {
+                terms.swap(j - 1, j);
+                j -= 1;
+            }
+        }
+    } else {
+        terms.sort_unstable_by_key(|&(c, _)| c);
+    }
     let mut write = 0usize;
     let mut i = 0usize;
     while i < terms.len() {
@@ -2078,7 +2169,7 @@ fn consume_cold_rounds<F>(
     F: FnMut(&[u64]) -> Vec<Pdp2htHit>,
 {
     let r = inst.curve.r;
-    for _round in 0..64 {
+    for round_idx in 0..64 {
         let (scalars, xs, ys, gen_ms) =
             rx.recv().expect("target-generation producer failed");
         acc.target_gen_ms += gen_ms;
@@ -2090,20 +2181,40 @@ fn consume_cold_rounds<F>(
 
         let t_pdp = Instant::now();
         let hits = batch_oracle(&xs);
-        acc.pdp_ms += t_pdp.elapsed().as_secs_f64() * 1e3;
+        let pdp_ms_round = t_pdp.elapsed().as_secs_f64() * 1e3;
+        acc.pdp_ms += pdp_ms_round;
         acc.raw_hits += hits.len();
 
         let t_la = Instant::now();
+        let t_resolve = Instant::now();
         let resolved = resolve_hit_relations_batched(inst, &hits, &xs, &ys);
+        let la_resolve_ms = t_resolve.elapsed().as_secs_f64() * 1e3;
+        let t_insert = Instant::now();
         for (hit, res) in hits.into_iter().zip(resolved) {
             if let Some((i1, s1, i2, s2)) = res {
                 let terms = vec![(i1, sign_to_mod(s1, r)), (i2, sign_to_mod(s2, r))];
                 acc.solver.insert_relation(terms, scalars[hit.target_idx as usize]);
             }
         }
+        let la_insert_ms = t_insert.elapsed().as_secs_f64() * 1e3;
+        let t_solve = Instant::now();
         acc.solution = acc.solver.solve();
+        let la_solve_ms = t_solve.elapsed().as_secs_f64() * 1e3;
         acc.solved_vars = acc.solution.iter().filter(|v| v.is_some()).count();
-        acc.linalg_ms += t_la.elapsed().as_secs_f64() * 1e3;
+        let la_total_ms = t_la.elapsed().as_secs_f64() * 1e3;
+        acc.linalg_ms += la_total_ms;
+        if std::env::var_os("PDP2HT_LA_TRACE").is_some() {
+            eprintln!(
+                "[pdp2ht-la-trace] round={} gen={:.3}ms pdp={:.3}ms | resolve={:.3}ms insert={:.3}ms solve={:.3}ms la_total={:.3}ms",
+                round_idx,
+                gen_ms,
+                pdp_ms_round,
+                la_resolve_ms,
+                la_insert_ms,
+                la_solve_ms,
+                la_total_ms
+            );
+        }
 
         if acc.solved_vars >= min_solved {
             break;
