@@ -86,7 +86,34 @@ __device__ __forceinline__ void clmul64_full(uint64_t a, uint64_t b, uint64_t &l
 /* --------------------------------------------------------------------------
  * Exact GF(2^n) arithmetic for n <= 63 (mod = irreducible poly without x^n)
  * -------------------------------------------------------------------------- */
-template <bool SMALL_N>
+
+/* K13: two-fold reduction for four-term sparse moduli (mod excludes x^n),
+ * entirely on the ALU pipe. Gates are checked by the caller:
+ * n < 32, n + deg_mod <= 33, deg_mod <= n/2, popcount(mod) == 4.
+ * deg(h) <= n-2, so fold 1 stays <= (n-2)+d <= 31 and fold 2's input
+ * r1 >> n has degree <= d-2, keeping everything exact in uint32.
+ * Inlined only into the SPARSE4 instantiation; the SPARSE4 = false
+ * instantiations never see this body (dead-code eliminated). */
+__device__ __forceinline__ uint64_t gf_mul_sparse4(uint64_t x, int n, uint64_t mod,
+                                                   uint64_t mask)
+{
+    uint32_t lw = (uint32_t)mod;
+    int e1 = __ffs(lw) - 1; lw &= (uint32_t)(lw - 1);
+    int e2 = __ffs(lw) - 1; lw &= (uint32_t)(lw - 1);
+    int e3 = __ffs(lw) - 1; lw &= (uint32_t)(lw - 1);
+    int e4 = __ffs(lw) - 1;
+    uint32_t xl = (uint32_t)x;
+    uint32_t xh = (uint32_t)(x >> 32);
+    uint32_t m32 = (uint32_t)mask;
+    uint32_t h = (xl >> n) | (xh << (32 - n));
+    uint32_t r1 = (xl & m32)
+        ^ ((h << e1) ^ (h << e2) ^ (h << e3) ^ (h << e4));
+    uint32_t h2 = r1 >> n;
+    return (uint64_t)((r1 & m32)
+        ^ ((h2 << e1) ^ (h2 << e2) ^ (h2 << e3) ^ (h2 << e4)));
+}
+
+template <bool SMALL_N, bool SPARSE4 = false>
 __device__ __forceinline__ uint64_t gf_mul(uint64_t a, uint64_t b, int n, uint64_t mod,
                                            uint64_t mask)
 {
@@ -133,6 +160,35 @@ __device__ __forceinline__ uint64_t gf_mul(uint64_t a, uint64_t b, int n, uint64
             }
         }
         if (mod && deg_mod <= n / 2) {
+            /* K13: shift-XOR folds for four-term sparse moduli. A forced-PTX
+             * microbenchmark on sm_120 shows the FP64 pipe carries only
+             * CLMAD (SHF.*, IADD.64 and LOP3 all land on the ALU pipe), and
+             * the n=19 cold launch is ~77% FP64 / ~12% ALU because the
+             * CLMUL fold path runs three CLMADs per gf_mul (product + two
+             * folds). mod here excludes the x^n bit, so popcount(mod) == 4
+             * means exactly four lower terms x^e1..x^e4 with e1 < .. < e4 =
+             * deg_mod, and h*mod = (h<<e1)^(h<<e2)^(h<<e3)^(h<<e4): both
+             * folds become ALU-pipe shift networks, leaving only the product
+             * CLMAD on the 64-bit pipe.
+             *
+             * Gates: n < 32 keeps the halves in uint32; n + deg_mod <= 33
+             * bounds fold-1 degree deg(h) + d <= (n-2) + d <= 31, and with
+             * d <= n/2 (outer gate) fold 2 stays <= max(n-1, 2d-2) <= n-1,
+             * so the whole reduction is exact in uint32 (x >> n via the K12
+             * funnel form). The path is selected by the compile-time
+             * SPARSE4 template parameter (host launcher sets it from the
+             * same gate) rather than a runtime branch: inlining the network
+             * at every gf_mul site for all moduli grew the kernel +23% in
+             * instructions and regressed the latency-bound small-grid
+             * online launches (n=23 0.79x, n=29 0.90x) even though those
+             * moduli never take the path, while the fp64-bound n=19 cold
+             * launch won 2.06x. With SPARSE4 = false the compiler removes
+             * the network entirely, so non-sparse launches keep the exact
+             * K12 codegen; only the sparse4 instantiation carries it.
+             * Out-of-gate sparse moduli fall through to the CLMUL folds. */
+            if (SPARSE4 && n < 32 && n + deg_mod <= 33 && __popcll(mod) == 4) {
+                return gf_mul_sparse4(x, n, mod, mask);
+            }
             uint64_t r1 = (x & mask) ^ clmul64_lo(x >> n, mod);
             return (r1 & mask) ^ clmul64_lo(r1 >> n, mod);
         }
@@ -168,14 +224,14 @@ __device__ __forceinline__ uint64_t gf_mul(uint64_t a, uint64_t b, int n, uint64
     }
 }
 
-template <bool SMALL_N>
+template <bool SMALL_N, bool SPARSE4 = false>
 __device__ __forceinline__ uint64_t gf_sqr(uint64_t a, int n, uint64_t mod, uint64_t mask)
 {
-    return gf_mul<SMALL_N>(a, a, n, mod, mask);
+    return gf_mul<SMALL_N, SPARSE4>(a, a, n, mod, mask);
 }
 
 /* Itoh-Tsujii inversion: a^(2^n - 2) in (n-1) squarings + <= 2*log2(n-1) muls */
-template <bool SMALL_N>
+template <bool SMALL_N, bool SPARSE4 = false>
 __device__ __forceinline__ uint64_t gf_inv(uint64_t a, int n, uint64_t mod, uint64_t mask)
 {
     if (!a) return 0ULL;
@@ -185,23 +241,23 @@ __device__ __forceinline__ uint64_t gf_inv(uint64_t a, int n, uint64_t mod, uint
     int k = 1;
     for (int bit = top - 1; bit >= 0; bit--) {
         uint64_t t = r;
-        for (int i = 0; i < k; i++) { t = gf_sqr<SMALL_N>(t, n, mod, mask); }
-        r = gf_mul<SMALL_N>(t, r, n, mod, mask);
+        for (int i = 0; i < k; i++) { t = gf_sqr<SMALL_N, SPARSE4>(t, n, mod, mask); }
+        r = gf_mul<SMALL_N, SPARSE4>(t, r, n, mod, mask);
         k <<= 1;
         if ((e >> bit) & 1) {
-            r = gf_mul<SMALL_N>(gf_sqr<SMALL_N>(r, n, mod, mask), a, n, mod, mask);
+            r = gf_mul<SMALL_N, SPARSE4>(gf_sqr<SMALL_N, SPARSE4>(r, n, mod, mask), a, n, mod, mask);
             k += 1;
         }
     }
-    return gf_sqr<SMALL_N>(r, n, mod, mask);
+    return gf_sqr<SMALL_N, SPARSE4>(r, n, mod, mask);
 }
 
 /* sqrt(p) = p^(2^(n-1)) in GF(2^n), used only for the rare u == 0 doubling case */
-template <bool SMALL_N>
+template <bool SMALL_N, bool SPARSE4 = false>
 __device__ __forceinline__ uint64_t gf_sqrt(uint64_t p, int n, uint64_t mod, uint64_t mask)
 {
     uint64_t x = p;
-    for (int q = 1; q < n; q++) { x = gf_sqr<SMALL_N>(x, n, mod, mask); }
+    for (int q = 1; q < n; q++) { x = gf_sqr<SMALL_N, SPARSE4>(x, n, mod, mask); }
     return x;
 }
 
@@ -220,7 +276,7 @@ __device__ __forceinline__ uint64_t apply_tab(const uint64_t *__restrict__ tab, 
  * 32-lane warp-batched Montgomery inversion (zero shared/local memory)
  * Every lane supplies a non-zero `val` (callers replace 0 with 1).
  * -------------------------------------------------------------------------- */
-template <bool SMALL_N>
+template <bool SMALL_N, bool SPARSE4 = false>
 __device__ __forceinline__ uint64_t warp_batch_inv(uint64_t val, int lane, int n, uint64_t mod,
                                                    uint64_t mask)
 {
@@ -228,7 +284,7 @@ __device__ __forceinline__ uint64_t warp_batch_inv(uint64_t val, int lane, int n
 #pragma unroll
     for (int offset = 1; offset < 32; offset <<= 1) {
         uint64_t up = __shfl_up_sync(0xffffffffu, pre, offset);
-        if (lane >= offset) { pre = gf_mul<SMALL_N>(pre, up, n, mod, mask); }
+        if (lane >= offset) { pre = gf_mul<SMALL_N, SPARSE4>(pre, up, n, mod, mask); }
     }
     uint64_t pre_excl = __shfl_up_sync(0xffffffffu, pre, 1);
     if (lane == 0) pre_excl = 1ULL;
@@ -237,17 +293,17 @@ __device__ __forceinline__ uint64_t warp_batch_inv(uint64_t val, int lane, int n
 #pragma unroll
     for (int offset = 1; offset < 32; offset <<= 1) {
         uint64_t dn = __shfl_down_sync(0xffffffffu, suf, offset);
-        if (lane + offset < 32) { suf = gf_mul<SMALL_N>(suf, dn, n, mod, mask); }
+        if (lane + offset < 32) { suf = gf_mul<SMALL_N, SPARSE4>(suf, dn, n, mod, mask); }
     }
     uint64_t suf_excl = __shfl_down_sync(0xffffffffu, suf, 1);
     if (lane == 31) suf_excl = 1ULL;
 
     uint64_t inv_all = 0ULL;
-    if (lane == 31) { inv_all = gf_inv<SMALL_N>(pre, n, mod, mask); }
+    if (lane == 31) { inv_all = gf_inv<SMALL_N, SPARSE4>(pre, n, mod, mask); }
     inv_all = __shfl_sync(0xffffffffu, inv_all, 31);
 
-    uint64_t prod_other = gf_mul<SMALL_N>(pre_excl, suf_excl, n, mod, mask);
-    return gf_mul<SMALL_N>(inv_all, prod_other, n, mod, mask);
+    uint64_t prod_other = gf_mul<SMALL_N, SPARSE4>(pre_excl, suf_excl, n, mod, mask);
+    return gf_mul<SMALL_N, SPARSE4>(inv_all, prod_other, n, mod, mask);
 }
 
 /* Record a hit if output buffer is provided */
@@ -268,15 +324,15 @@ __device__ __forceinline__ void record_hit(uint32_t target_idx, uint32_t eps, ui
 }
 
 /* Check one non-zero candidate (u, p, inv_u2); returns 1 on hit, 0 otherwise */
-template <bool SMALL_N>
+template <bool SMALL_N, bool SPARSE4 = false>
 __device__ __forceinline__ uint32_t test_nonzero_candidate(
     uint64_t u, uint64_t p, uint64_t inv_u2, int n, uint64_t mod, uint64_t mask, int nb,
     const uint64_t *__restrict__ s_ht, const uint64_t *__restrict__ s_syn, uint64_t trmask,
     uint32_t target_idx, uint32_t eps, uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits)
 {
-    uint64_t z = gf_mul<SMALL_N>(p, inv_u2, n, mod, mask);
+    uint64_t z = gf_mul<SMALL_N, SPARSE4>(p, inv_u2, n, mod, mask);
     if (__popcll(z & trmask) & 1) return 0u;
-    uint64_t X = gf_mul<SMALL_N>(u, apply_tab(s_ht, z, nb), n, mod, mask);
+    uint64_t X = gf_mul<SMALL_N, SPARSE4>(u, apply_tab(s_ht, z, nb), n, mod, mask);
     if (apply_tab(s_syn, X, nb)) return 0u;
     uint64_t Y = X ^ u;
     uint64_t x1 = (X <= Y) ? X : Y;
@@ -286,12 +342,12 @@ __device__ __forceinline__ uint32_t test_nonzero_candidate(
 }
 
 /* Check doubling case u == 0; returns 1 on hit, 0 otherwise */
-template <bool SMALL_N>
+template <bool SMALL_N, bool SPARSE4 = false>
 __device__ __forceinline__ uint32_t test_zero_candidate(
     uint64_t p, int n, uint64_t mod, uint64_t mask, int nb, const uint64_t *__restrict__ s_syn,
     uint32_t target_idx, uint32_t eps, uint32_t *d_nhits, Pdp2htHit *d_hits, uint32_t max_hits)
 {
-    uint64_t X = gf_sqrt<SMALL_N>(p, n, mod, mask);
+    uint64_t X = gf_sqrt<SMALL_N, SPARSE4>(p, n, mod, mask);
     if (X && !apply_tab(s_syn, X, nb)) {
         record_hit(target_idx, eps, 0ULL, X, X, d_nhits, d_hits, max_hits);
         return 1u;
@@ -306,7 +362,7 @@ __device__ __forceinline__ uint32_t test_zero_candidate(
  * (effective B = 256 per gf_inv, zero local memory).
  * Returns the number of hits found by THIS lane.
  * -------------------------------------------------------------------------- */
-template <bool SMALL_N>
+template <bool SMALL_N, bool SPARSE4 = false>
 __device__ __forceinline__ uint32_t sweep_subcube_warp(
     int sub_d, bool active, uint64_t u, uint64_t p, uint64_t s, const uint64_t *__restrict__ s_f,
     const uint64_t *__restrict__ s_pk, const uint64_t *__restrict__ s_sk,
@@ -327,12 +383,12 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp(
             }
             bool do_inv = active && (u != 0ULL);
             if (active && u == 0ULL) {
-                local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx,
+                local_hits += test_zero_candidate<SMALL_N, SPARSE4>(p, n, mod, mask, nb, s_syn, target_idx,
                                                            eps, d_nhits, d_hits, max_hits);
             }
-            uint64_t inv_s = warp_batch_inv<SMALL_N>(do_inv ? s : 1ULL, lane, n, mod, mask);
+            uint64_t inv_s = warp_batch_inv<SMALL_N, SPARSE4>(do_inv ? s : 1ULL, lane, n, mod, mask);
             if (do_inv) {
-                local_hits += test_nonzero_candidate<SMALL_N>(u, p, inv_s, n, mod, mask, nb, s_ht,
+                local_hits += test_nonzero_candidate<SMALL_N, SPARSE4>(u, p, inv_s, n, mod, mask, nb, s_ht,
                                                               s_syn, trmask, target_idx, eps,
                                                               d_nhits, d_hits, max_hits);
             }
@@ -353,7 +409,7 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp(
 
         /* j = 0 */
         if (active && u == 0ULL) {
-            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+            local_hits += test_zero_candidate<SMALL_N, SPARSE4>(p, n, mod, mask, nb, s_syn, target_idx, eps,
                                                        d_nhits, d_hits, max_hits);
         }
         pre0 = (active && u) ? s : 1ULL;
@@ -363,81 +419,81 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp(
         p ^= pk0;
         s ^= sk0;
         if (active && u == 0ULL) {
-            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+            local_hits += test_zero_candidate<SMALL_N, SPARSE4>(p, n, mod, mask, nb, s_syn, target_idx, eps,
                                                        d_nhits, d_hits, max_hits);
         }
-        pre1 = (active && u) ? gf_mul<SMALL_N>(pre0, s, n, mod, mask) : pre0;
+        pre1 = (active && u) ? gf_mul<SMALL_N, SPARSE4>(pre0, s, n, mod, mask) : pre0;
 
         /* j = 2: flip 1 */
         u ^= f1;
         p ^= pk1;
         s ^= sk1;
         if (active && u == 0ULL) {
-            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+            local_hits += test_zero_candidate<SMALL_N, SPARSE4>(p, n, mod, mask, nb, s_syn, target_idx, eps,
                                                        d_nhits, d_hits, max_hits);
         }
-        pre2 = (active && u) ? gf_mul<SMALL_N>(pre1, s, n, mod, mask) : pre1;
+        pre2 = (active && u) ? gf_mul<SMALL_N, SPARSE4>(pre1, s, n, mod, mask) : pre1;
 
         /* j = 3: flip 0 */
         u ^= f0;
         p ^= pk0;
         s ^= sk0;
         if (active && u == 0ULL) {
-            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+            local_hits += test_zero_candidate<SMALL_N, SPARSE4>(p, n, mod, mask, nb, s_syn, target_idx, eps,
                                                        d_nhits, d_hits, max_hits);
         }
-        pre3 = (active && u) ? gf_mul<SMALL_N>(pre2, s, n, mod, mask) : pre2;
+        pre3 = (active && u) ? gf_mul<SMALL_N, SPARSE4>(pre2, s, n, mod, mask) : pre2;
 
         /* j = 4: flip 2 */
         u ^= f2;
         p ^= pk2;
         s ^= sk2;
         if (active && u == 0ULL) {
-            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+            local_hits += test_zero_candidate<SMALL_N, SPARSE4>(p, n, mod, mask, nb, s_syn, target_idx, eps,
                                                        d_nhits, d_hits, max_hits);
         }
-        pre4 = (active && u) ? gf_mul<SMALL_N>(pre3, s, n, mod, mask) : pre3;
+        pre4 = (active && u) ? gf_mul<SMALL_N, SPARSE4>(pre3, s, n, mod, mask) : pre3;
 
         /* j = 5: flip 0 */
         u ^= f0;
         p ^= pk0;
         s ^= sk0;
         if (active && u == 0ULL) {
-            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+            local_hits += test_zero_candidate<SMALL_N, SPARSE4>(p, n, mod, mask, nb, s_syn, target_idx, eps,
                                                        d_nhits, d_hits, max_hits);
         }
-        pre5 = (active && u) ? gf_mul<SMALL_N>(pre4, s, n, mod, mask) : pre4;
+        pre5 = (active && u) ? gf_mul<SMALL_N, SPARSE4>(pre4, s, n, mod, mask) : pre4;
 
         /* j = 6: flip 1 */
         u ^= f1;
         p ^= pk1;
         s ^= sk1;
         if (active && u == 0ULL) {
-            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+            local_hits += test_zero_candidate<SMALL_N, SPARSE4>(p, n, mod, mask, nb, s_syn, target_idx, eps,
                                                        d_nhits, d_hits, max_hits);
         }
-        pre6 = (active && u) ? gf_mul<SMALL_N>(pre5, s, n, mod, mask) : pre5;
+        pre6 = (active && u) ? gf_mul<SMALL_N, SPARSE4>(pre5, s, n, mod, mask) : pre5;
 
         /* j = 7: flip 0 */
         u ^= f0;
         p ^= pk0;
         s ^= sk0;
         if (active && u == 0ULL) {
-            local_hits += test_zero_candidate<SMALL_N>(p, n, mod, mask, nb, s_syn, target_idx, eps,
+            local_hits += test_zero_candidate<SMALL_N, SPARSE4>(p, n, mod, mask, nb, s_syn, target_idx, eps,
                                                        d_nhits, d_hits, max_hits);
         }
-        pre7 = (active && u) ? gf_mul<SMALL_N>(pre6, s, n, mod, mask) : pre6;
+        pre7 = (active && u) ? gf_mul<SMALL_N, SPARSE4>(pre6, s, n, mod, mask) : pre6;
 
         /* Warp-batched inversion of pre7 across all 32 lanes (B_eff = 256) */
-        uint64_t inv = warp_batch_inv<SMALL_N>(pre7, lane, n, mod, mask);
+        uint64_t inv = warp_batch_inv<SMALL_N, SPARSE4>(pre7, lane, n, mod, mask);
 
         /* Backward pass: j = 7..0, unwinding inv and stepping Gray code backward */
         /* j = 7 */
         if (active && u) {
-            uint64_t invj = gf_mul<SMALL_N>(inv, pre6, n, mod, mask);
-            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            uint64_t invj = gf_mul<SMALL_N, SPARSE4>(inv, pre6, n, mod, mask);
+            inv = gf_mul<SMALL_N, SPARSE4>(inv, s, n, mod, mask);
             local_hits +=
-                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                test_nonzero_candidate<SMALL_N, SPARSE4>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
                                                 target_idx, eps, d_nhits, d_hits, max_hits);
         }
 
@@ -446,10 +502,10 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp(
         p ^= pk0;
         s ^= sk0;
         if (active && u) {
-            uint64_t invj = gf_mul<SMALL_N>(inv, pre5, n, mod, mask);
-            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            uint64_t invj = gf_mul<SMALL_N, SPARSE4>(inv, pre5, n, mod, mask);
+            inv = gf_mul<SMALL_N, SPARSE4>(inv, s, n, mod, mask);
             local_hits +=
-                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                test_nonzero_candidate<SMALL_N, SPARSE4>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
                                                 target_idx, eps, d_nhits, d_hits, max_hits);
         }
 
@@ -458,10 +514,10 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp(
         p ^= pk1;
         s ^= sk1;
         if (active && u) {
-            uint64_t invj = gf_mul<SMALL_N>(inv, pre4, n, mod, mask);
-            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            uint64_t invj = gf_mul<SMALL_N, SPARSE4>(inv, pre4, n, mod, mask);
+            inv = gf_mul<SMALL_N, SPARSE4>(inv, s, n, mod, mask);
             local_hits +=
-                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                test_nonzero_candidate<SMALL_N, SPARSE4>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
                                                 target_idx, eps, d_nhits, d_hits, max_hits);
         }
 
@@ -470,10 +526,10 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp(
         p ^= pk0;
         s ^= sk0;
         if (active && u) {
-            uint64_t invj = gf_mul<SMALL_N>(inv, pre3, n, mod, mask);
-            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            uint64_t invj = gf_mul<SMALL_N, SPARSE4>(inv, pre3, n, mod, mask);
+            inv = gf_mul<SMALL_N, SPARSE4>(inv, s, n, mod, mask);
             local_hits +=
-                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                test_nonzero_candidate<SMALL_N, SPARSE4>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
                                                 target_idx, eps, d_nhits, d_hits, max_hits);
         }
 
@@ -482,10 +538,10 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp(
         p ^= pk2;
         s ^= sk2;
         if (active && u) {
-            uint64_t invj = gf_mul<SMALL_N>(inv, pre2, n, mod, mask);
-            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            uint64_t invj = gf_mul<SMALL_N, SPARSE4>(inv, pre2, n, mod, mask);
+            inv = gf_mul<SMALL_N, SPARSE4>(inv, s, n, mod, mask);
             local_hits +=
-                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                test_nonzero_candidate<SMALL_N, SPARSE4>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
                                                 target_idx, eps, d_nhits, d_hits, max_hits);
         }
 
@@ -494,10 +550,10 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp(
         p ^= pk0;
         s ^= sk0;
         if (active && u) {
-            uint64_t invj = gf_mul<SMALL_N>(inv, pre1, n, mod, mask);
-            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            uint64_t invj = gf_mul<SMALL_N, SPARSE4>(inv, pre1, n, mod, mask);
+            inv = gf_mul<SMALL_N, SPARSE4>(inv, s, n, mod, mask);
             local_hits +=
-                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                test_nonzero_candidate<SMALL_N, SPARSE4>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
                                                 target_idx, eps, d_nhits, d_hits, max_hits);
         }
 
@@ -506,10 +562,10 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp(
         p ^= pk1;
         s ^= sk1;
         if (active && u) {
-            uint64_t invj = gf_mul<SMALL_N>(inv, pre0, n, mod, mask);
-            inv = gf_mul<SMALL_N>(inv, s, n, mod, mask);
+            uint64_t invj = gf_mul<SMALL_N, SPARSE4>(inv, pre0, n, mod, mask);
+            inv = gf_mul<SMALL_N, SPARSE4>(inv, s, n, mod, mask);
             local_hits +=
-                test_nonzero_candidate<SMALL_N>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
+                test_nonzero_candidate<SMALL_N, SPARSE4>(u, p, invj, n, mod, mask, nb, s_ht, s_syn, trmask,
                                                 target_idx, eps, d_nhits, d_hits, max_hits);
         }
 
@@ -519,7 +575,7 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp(
         s ^= sk0;
         if (active && u) {
             local_hits +=
-                test_nonzero_candidate<SMALL_N>(u, p, inv, n, mod, mask, nb, s_ht, s_syn, trmask,
+                test_nonzero_candidate<SMALL_N, SPARSE4>(u, p, inv, n, mod, mask, nb, s_ht, s_syn, trmask,
                                                 target_idx, eps, d_nhits, d_hits, max_hits);
         }
 
@@ -558,7 +614,7 @@ __device__ __forceinline__ uint32_t sweep_subcube_warp(
  * (measured 1.08x, 3/3 interleaved A/B rounds on RTX PRO 4500 sm_120).
  * Isolated ncu on n=29 l=12: 182.66 -> 165.12 us (1.106x), grid 328 -> 410.
  * ========================================================================== */
-template <bool SMALL_N>
+template <bool SMALL_N, bool SPARSE4 = false>
 __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
     pdp2ht_batch_kernel_impl(int n, uint64_t mod, int l, const uint64_t *__restrict__ d_basis,
                              const uint64_t *__restrict__ d_ht_sq,
@@ -622,10 +678,10 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
         uint64_t c0 = 0ULL, cst = 0ULL;
         int tr_rhs = 0;
         if (lane == 0) {
-            uint64_t inv_S = gf_inv<SMALL_N>(S, n, mod, mask);
-            c0 = gf_mul<SMALL_N>(sqrt_b, inv_S, n, mod, mask);
-            uint64_t c0_sq = gf_sqr<SMALL_N>(c0, n, mod, mask);
-            cst = gf_mul<SMALL_N>(S, apply_tab(s_ht, c0_sq, nb), n, mod, mask);
+            uint64_t inv_S = gf_inv<SMALL_N, SPARSE4>(S, n, mod, mask);
+            c0 = gf_mul<SMALL_N, SPARSE4>(sqrt_b, inv_S, n, mod, mask);
+            uint64_t c0_sq = gf_sqr<SMALL_N, SPARSE4>(c0, n, mod, mask);
+            cst = gf_mul<SMALL_N, SPARSE4>(S, apply_tab(s_ht, c0_sq, nb), n, mod, mask);
             tr_rhs = __popcll(c0 & trmask) & 1;
         }
         c0 = __shfl_sync(0xffffffffu, c0, 0);
@@ -634,7 +690,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
 
         /* Step 2: cols[j] = S * ht_sq[j] in parallel across warp */
         for (int j = lane; j < l; j += 32) {
-            cols[j] = gf_mul<SMALL_N>(S, s_ht_sq[j], n, mod, mask);
+            cols[j] = gf_mul<SMALL_N, SPARSE4>(S, s_ht_sq[j], n, mod, mask);
         }
         __syncwarp();
 
@@ -772,15 +828,15 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
          * PDP2HT_MAX_D cap is needed (the cap was an artifact of the
          * old static 40-entry arrays). */
         if (lane < d) {
-            uint64_t skv = gf_sqr<SMALL_N>(my_fe0, n, mod, mask);
-            uint64_t pkv = gf_mul<SMALL_N>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
+            uint64_t skv = gf_sqr<SMALL_N, SPARSE4>(my_fe0, n, mod, mask);
+            uint64_t pkv = gf_mul<SMALL_N, SPARSE4>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
             sub_f[lane] = my_fe0;
             sub_sk[lane] = skv;
             sub_pk[lane] = pkv;
         }
         if (lane + 32 < d) {
-            uint64_t skv = gf_sqr<SMALL_N>(my_fe1, n, mod, mask);
-            uint64_t pkv = gf_mul<SMALL_N>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
+            uint64_t skv = gf_sqr<SMALL_N, SPARSE4>(my_fe1, n, mod, mask);
+            uint64_t pkv = gf_mul<SMALL_N, SPARSE4>(S, apply_tab(s_ht, skv, nb), n, mod, mask);
             sub_f[lane + 32] = my_fe1;
             sub_sk[lane + 32] = skv;
             sub_pk[lane + 32] = pkv;
@@ -797,9 +853,9 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
                     u0 ^= s_basis[j];
                 }
                 uint64_t w = u0 ^ c0;
-                uint64_t w2 = gf_sqr<SMALL_N>(w, n, mod, mask);
-                p0 = gf_mul<SMALL_N>(S, apply_tab(s_ht, w2, nb) ^ (uint64_t)eps, n, mod, mask);
-                s0 = gf_sqr<SMALL_N>(u0, n, mod, mask);
+                uint64_t w2 = gf_sqr<SMALL_N, SPARSE4>(w, n, mod, mask);
+                p0 = gf_mul<SMALL_N, SPARSE4>(S, apply_tab(s_ht, w2, nb) ^ (uint64_t)eps, n, mod, mask);
+                s0 = gf_sqr<SMALL_N, SPARSE4>(u0, n, mod, mask);
             }
             u0 = __shfl_sync(0xffffffffu, u0, 0);
             p0 = __shfl_sync(0xffffffffu, p0, 0);
@@ -821,7 +877,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 5)
                 }
             }
 
-            uint32_t lane_hits = sweep_subcube_warp<SMALL_N>(
+            uint32_t lane_hits = sweep_subcube_warp<SMALL_N, SPARSE4>(
                 sub_d, active, u, p, s, sub_f, sub_pk, sub_sk, s_ht, s_syn, n, mod, mask, nb,
                 trmask, lane, (uint32_t)it, (uint32_t)eps, d_nhits, d_hits, max_hits);
 
@@ -922,6 +978,25 @@ extern "C" cudaError_t pdp2ht_launch_batch(int n, uint64_t mod, int l, const uin
      * 12 * l sub {f, pk, sk} + 2 * l basis/ht_sq + nchk checks elements. */
     size_t smem = (size_t)(2 * nb * 256 + 18 * l + 5 * nchk) * sizeof(uint64_t);
     int threads = PDP2HT_WARPS_PER_BLOCK * 32;
+
+    uint64_t mask = (n == 64) ? ~0ULL : ((1ULL << n) - 1ULL);
+    uint64_t mod_low = mod & mask;
+
+    /* K13: compile-time selection of the four-term sparse shift-XOR fold
+     * path. The host gate mirrors the in-kernel gate on mod_low exactly
+     * (mod != 0, deg_mod <= n/2, n < 32, n + deg_mod <= 33, popcount == 4);
+     * the kernel re-checks at runtime as a safety net, so a mismatch can
+     * only cost speed, never correctness. With SPARSE4 = false the network
+     * compiles away entirely, so every other modulus keeps the K12
+     * codegen byte-for-byte (inlining it unconditionally grew the kernel
+     * +23% in instructions and regressed the small-grid online launches). */
+    bool sparse4 = false;
+    if (mod_low != 0 && n < 32) {
+        int deg_mod = 63 - __builtin_clzll((long long)mod_low);
+        sparse4 = deg_mod <= n / 2 && n + deg_mod <= 33
+            && __builtin_popcountll((long long)mod_low) == 4;
+    }
+
     if (grid_blocks <= 0) {
         /* Persistent grid: fill the machine exactly once (no partial wave).
          * The kernel is grid-stride over targets, so extra targets per warp
@@ -933,13 +1008,11 @@ extern "C" cudaError_t pdp2ht_launch_batch(int n, uint64_t mod, int l, const uin
             sm_count = prop.multiProcessorCount;
         }
         int occ = 0;
-        if (n <= 32) {
-            cudaOccupancyMaxActiveBlocksPerMultiprocessor(
-                &occ, (void *)pdp2ht::pdp2ht_batch_kernel_impl<true>, threads, smem);
-        } else {
-            cudaOccupancyMaxActiveBlocksPerMultiprocessor(
-                &occ, (void *)pdp2ht::pdp2ht_batch_kernel_impl<false>, threads, smem);
-        }
+        /* Query occupancy of the instantiation that will actually launch. */
+        void *kfn = sparse4 ? (void *)pdp2ht::pdp2ht_batch_kernel_impl<true, true>
+                  : (n <= 32 ? (void *)pdp2ht::pdp2ht_batch_kernel_impl<true>
+                             : (void *)pdp2ht::pdp2ht_batch_kernel_impl<false>);
+        cudaOccupancyMaxActiveBlocksPerMultiprocessor(&occ, kfn, threads, smem);
         if (occ < 1) occ = 1;
         int persist = sm_count * occ;
         int full = (count + PDP2HT_WARPS_PER_BLOCK - 1) / PDP2HT_WARPS_PER_BLOCK;
@@ -948,10 +1021,11 @@ extern "C" cudaError_t pdp2ht_launch_batch(int n, uint64_t mod, int l, const uin
     int blocks = grid_blocks;
     if (blocks < 1) blocks = 1;
 
-    uint64_t mask = (n == 64) ? ~0ULL : ((1ULL << n) - 1ULL);
-    uint64_t mod_low = mod & mask;
-
-    if (n <= 32) {
+    if (sparse4) {
+        pdp2ht::pdp2ht_batch_kernel_impl<true, true><<<blocks, threads, smem, stream>>>(
+            n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b, d_ht_tab, d_syn_tab,
+            trmask, d_Ss, count, d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
+    } else if (n <= 32) {
         pdp2ht::pdp2ht_batch_kernel_impl<true><<<blocks, threads, smem, stream>>>(
             n, mod_low, l, d_basis, d_ht_sq, d_checks, nchk, trrow, sqrt_b, d_ht_tab, d_syn_tab,
             trmask, d_Ss, count, d_hits_count, d_cand_count, d_nhits, d_hits, max_hits);
