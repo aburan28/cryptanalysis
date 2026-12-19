@@ -233,6 +233,34 @@ mod tests {
     use num_traits::Zero;
 
     #[test]
+    fn external_total_factor_matches_pullback_exponents() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let map = AffineVectorMap::new(
+            vec![BigInt::from(1u8), BigInt::from(2u8)],
+            vec![vec![BigInt::from(3u8), BigInt::from(-1i8)]],
+        ).unwrap();
+        let term = AffineEdgeTerm {
+            ordinary: vec![map.clone()],
+            quotients: vec![],
+            external: vec![(map, BigRational::one())],
+        };
+        let z = vec![BigInt::from(2u8)];
+        let bases = vec![
+            F2mElement::from_bit_positions(&[1, 3], 8),
+            F2mElement::from_bit_positions(&[0, 2, 5], 8),
+            F2mElement::from_bit_positions(&[2, 4], 8),
+        ];
+        let got = eval_external_total_at_point(ctx, &term, &z, &bases).unwrap();
+        // v = (1+3z, 2-z) = (7,0) at z=2: sum=7, A0=2*49-7*7=49,
+        // A1=0, pair=0; bases[1],bases[2] contribute 1.
+        let e0 = ctx.pow(&bases[0], &BigUint::from(49u64));
+        assert_eq!(got, e0);
+    }
+
+    #[test]
     fn sums_real_affine_edge_term_over_small_digit_box() {
         let irr = IrreduciblePoly::deg_8();
         let ctx = F2Ctx { irr: &irr, m: 8 };
