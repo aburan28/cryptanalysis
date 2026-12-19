@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Check positive-genus quotients in characteristic three (Codex, 2026-12-19, branch codex/trace-orbit-examples, draft #3010, review pending)
 - [x] Exclude both wild characteristic-seven rows for periods 3 and 5 (Codex, 2026-12-18, branch codex/trace-orbit-examples, draft #3010, review pending)
 - [x] Enumerate tame groups for periods 3 and 5 and bound wild characteristics (Codex, 2026-12-18, branch codex/trace-orbit-examples, draft #3010, review pending)
 - [x] Investigate seven questions on abstract curve forms and minimum genus (Codex, 2026-12-18, branch codex/trace-orbit-examples, draft #3010, review pending)

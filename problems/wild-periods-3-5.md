@@ -1,37 +1,35 @@
 # Wild actions for periods 3 and 5
 
-- **Status** open [pcc:unverified]
+- **Status** investigating [pcc:unverified]
 - **Kind** proof gap
 - **Affected work** [minimum genus](../proofs/abstract_descent/TAME.md)
 - **Next action owner** unassigned
-- **Last updated** 2026-12-18
+- **Last updated** 2026-12-19
 
 ## Problem
 
-For odd finite fields the unrestricted minimum for two forms isomorphic
-exactly in extension degrees divisible by 3 or 5 is still between 4 and 8.
+The proposed sharp bound of eight for exact isomorphism periods 3
+and 5 over odd finite fields needs independent review.
 
 ## Evidence and uncertainty
 
-The linked tame enumeration relies on the Hurwitz bound and cyclic
-inertia. Wild actions evade those hypotheses. The order-p quotient
-calculation and [characteristic-seven exclusion](../proofs/abstract_descent/SEVEN-WILD.md) leave characteristics 3 and 5. No existence follows
-from an admissible numerical signature.
+The [last characteristic-three calculation](../proofs/abstract_descent/POSITIVE.md)
+links the earlier reductions. Its GAP search leaves two direct products
+excluded in the text. Lean covers arithmetic subclaims only.
 
 ## What would unblock it
 
-Exclude every remaining wild action in genera 4 through 7 or exhibit a
-smaller pair with the Frobenius periods checked on all identifications.
-A pair above genus four still requires excluding smaller genera.
+Independently validate the branch bounds, group reductions and
+genus-eight example or identify a specific failing implication.
 
 ## Next discriminating step
 
-In characteristic five enumerate the order-five quotient genera and
-jump partitions in genera 4 through 7. Include free actions as a control.
-For each row test whether a larger five-subgroup can normalize it.
-A bound on the Sylow order would constrain wild inertia. Any surviving
-row still needs a full-group and descent argument. Recheck after the
-local normalizer calculation.
+Reconstruct the point stabilizer and Sylow counts directly from the
+jump table, including the two-tame-orbit equality case. Check that
+the central quotient preserves the necessary order-15 condition.
+Compare the resulting orders with the GAP transcript. Any additional
+order requires reopening the group search. Agreement would support
+the coverage of the enumeration, leaving earlier notes to review.
 
 ## Resolution and history
 
@@ -40,3 +38,7 @@ recorded in draft #3010.
 
 2026-12-18. Both characteristic-seven rows excluded in the linked
 follow-up pending review. Characteristics three and five remain open.
+
+2026-12-19. The [small-characteristic note](../proofs/abstract_descent/SMALL-WILD.md)
+and positive-genus follow-up supply proposed exclusions for the remaining
+rows. Independent review is outstanding.

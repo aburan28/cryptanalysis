@@ -196,6 +196,22 @@ theorem sevenFinal (e m : Nat) (_tame : 2 ≤ e)
     (m = 3 ∧ e = 5) ∨ (m = 6 ∧ e = 10) ∨
     (m = 2 ∧ e = 3) ∨ (m = 6 ∧ e = 9) := by omega
 
+-- The different contributions of the four lines in a point stabilizer.
+theorem threeLines (a b : Nat) (count : a+b=4)
+    (budget : 10*a+4*b=28) : a=2 ∧ b=2 := by omega
+
+theorem threeSeven (a b : Nat) (count : a+b=4)
+    (budget : 12*a+6*b=30) : a=1 ∧ b=3 := by omega
+
+-- In genus four the cyclic tame complement has size dividing sixteen.
+theorem threeLarge (e m : Nat)
+    (orders : m=1 ∨ m=2 ∨ m=4 ∨ m=8 ∨ m=16)
+    (pos : 9*m < 15*e) (lower : 10*(15*e-9*m) ≤ 6*e) :
+    (m=8 ∧ e=5) ∨ (m=16 ∧ e=10) := by omega
+
+#print axioms threeLines
+#print axioms threeSeven
+#print axioms threeLarge
 #print axioms sevenOrbit
 #print axioms sevenHighJump
 #print axioms sevenLowJump

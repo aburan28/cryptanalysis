@@ -228,6 +228,8 @@ four coefficient then forces b=0. Hence |G| ≤ 30, excluded earlier.
 
 ### Remaining scope
 
+See [the positive-genus follow-up](POSITIVE.md) for the proposed exclusion of the remaining rows. The scope below describes this earlier note alone.
+
 The rows with positive quotient genus are necessary conditions only.
 A wild example must have a ramified order-three subgroup, but other
 subgroups can act freely. No full classification of those rows is
