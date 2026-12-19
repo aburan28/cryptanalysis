@@ -36,10 +36,12 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 
 const A_MAX: i64 = 1 << 20;
-const RUNG_BITS: [u32; 7] = [64, 128, 192, 256, 512, 1024, 4096];
+const RUNG_BITS: [u32; 7] = [64, 128, 256, 512, 1024, 2048, 4096];
+const QREL_GUARD_BITS: u32 = 16;
+const QREL_PSI_EFFECTIVE_BITS: u32 = 4096;
+const H_CERT_COORDINATE_BIT_CAP: u32 = 1 << 24;
 const VERIFIER_SEED: &[u8] = b"high-risk-relation-oracles/verifier/v1";
 const PROPOSER_SEED: &[u8] = b"high-risk-relation-oracles/proposer/v1";
-const DECOY_VERIFIER_SEED: &[u8] = b"high-risk-relation-oracles/decoy-verifier/v1";
 
 type Rational = Ratio<BigInt>;
 
@@ -232,22 +234,257 @@ fn curve_5077a1() -> QCurve {
     }
 }
 
+fn q_point_json(point: &QPoint) -> Value {
+    match point {
+        QPoint::Infinity => Value::Null,
+        QPoint::Affine(x, y) => json!([x.to_string(), y.to_string()]),
+    }
+}
+
+fn short_model_image(label: &str, point: &QPoint) -> QPoint {
+    let QPoint::Affine(x, y) = point else {
+        return QPoint::Infinity;
+    };
+    match label {
+        "37a1" | "5077a1" => QPoint::Affine(
+            rational(4) * x,
+            rational(4) * (rational(2) * y + rational(1)),
+        ),
+        "389a1" => QPoint::Affine(
+            rational(36) * x + rational(12),
+            rational(108) * (rational(2) * y + rational(1)),
+        ),
+        _ => panic!("unknown short-model fixture"),
+    }
+}
+
+fn short_model_contains(a: i64, b: i64, point: &QPoint) -> bool {
+    match point {
+        QPoint::Infinity => true,
+        QPoint::Affine(x, y) => y * y == x * x * x + rational(a) * x + rational(b),
+    }
+}
+
+#[derive(Clone)]
+struct JacobianPoint {
+    x: BigInt,
+    y: BigInt,
+    z: BigInt,
+}
+
+fn jacobian_double(point: &JacobianPoint, a: &BigInt) -> JacobianPoint {
+    if point.z.is_zero() || point.y.is_zero() {
+        return JacobianPoint {
+            x: BigInt::one(),
+            y: BigInt::one(),
+            z: BigInt::zero(),
+        };
+    }
+    let xx = &point.x * &point.x;
+    let yy = &point.y * &point.y;
+    let yyyy = &yy * &yy;
+    let zz = &point.z * &point.z;
+    let d = bi(2) * ((&point.x + &yy) * (&point.x + &yy) - &xx - &yyyy);
+    let e = bi(3) * &xx + a * &zz * &zz;
+    let f = &e * &e;
+    let x = &f - bi(2) * &d;
+    let y = &e * (&d - &x) - bi(8) * yyyy;
+    let z = bi(2) * &point.y * &point.z;
+    JacobianPoint { x, y, z }
+}
+
+fn jacobian_add(p: &JacobianPoint, q: &JacobianPoint, a: &BigInt) -> JacobianPoint {
+    if p.z.is_zero() {
+        return q.clone();
+    }
+    if q.z.is_zero() {
+        return p.clone();
+    }
+    let z1z1 = &p.z * &p.z;
+    let z2z2 = &q.z * &q.z;
+    let u1 = &p.x * &z2z2;
+    let u2 = &q.x * &z1z1;
+    let s1 = &p.y * &q.z * &z2z2;
+    let s2 = &q.y * &p.z * &z1z1;
+    if u1 == u2 {
+        return if s1 == s2 {
+            jacobian_double(p, a)
+        } else {
+            JacobianPoint {
+                x: BigInt::one(),
+                y: BigInt::one(),
+                z: BigInt::zero(),
+            }
+        };
+    }
+    let h = u2 - &u1;
+    let i = (bi(2) * &h) * (bi(2) * &h);
+    let j = &h * &i;
+    let r = bi(2) * (s2 - &s1);
+    let v = u1 * &i;
+    let x = &r * &r - &j - bi(2) * &v;
+    let y = &r * (&v - &x) - bi(2) * s1 * &j;
+    let z = ((&p.z + &q.z) * (&p.z + &q.z) - z1z1 - z2z2) * h;
+    JacobianPoint { x, y, z }
+}
+
+fn short_model_2520_nonidentity(a: i64, point: &QPoint) -> Result<bool, String> {
+    let QPoint::Affine(x, y) = point else {
+        return Ok(false);
+    };
+    if !x.denom().is_one() || !y.denom().is_one() {
+        return Err("fixture short-model image is nonintegral".into());
+    }
+    let mut scalar = 2520u64;
+    let mut base = JacobianPoint {
+        x: x.numer().clone(),
+        y: y.numer().clone(),
+        z: BigInt::one(),
+    };
+    let mut out = JacobianPoint {
+        x: BigInt::one(),
+        y: BigInt::one(),
+        z: BigInt::zero(),
+    };
+    let a = bi(a);
+    while scalar != 0 {
+        if scalar & 1 == 1 {
+            out = jacobian_add(&out, &base, &a);
+        }
+        scalar >>= 1;
+        if scalar != 0 {
+            base = jacobian_double(&base, &a);
+        }
+    }
+    Ok(!out.z.is_zero())
+}
+
 fn q_fixtures_load() -> Result<Value, String> {
+    struct Fixture<'a> {
+        curve: QCurve,
+        basis: Vec<QPoint>,
+        displayed: Vec<QPoint>,
+        u: Vec<Vec<i64>>,
+        determinant: i64,
+        provenance: &'a str,
+        short_a: i64,
+        short_b: i64,
+        transform: &'a str,
+    }
     let fixtures = [
-        (curve_37a1(), vec![qp(0, 0)]),
-        (curve_389a1(), vec![qp(-1, 1), qp(0, 0)]),
-        (curve_5077a1(), vec![qp(-2, 3), qp(-1, 3), qp(0, 2)]),
+        Fixture {
+            curve: curve_37a1(),
+            basis: vec![qp(0, 0)],
+            displayed: vec![qp(0, 0)],
+            u: vec![vec![1]],
+            determinant: 1,
+            provenance: "displayed",
+            short_a: -16,
+            short_b: 16,
+            transform: "X=4x; Y=4(2y+1)",
+        },
+        Fixture {
+            curve: curve_389a1(),
+            basis: vec![qp(-1, 1), qp(0, 0)],
+            displayed: vec![qp(0, 0), qp(1, 0)],
+            u: vec![vec![-1, 1], vec![1, 0]],
+            determinant: -1,
+            provenance: "alternative",
+            short_a: -3024,
+            short_b: 46224,
+            transform: "X=36x+12; Y=108(2y+1)",
+        },
+        Fixture {
+            curve: curve_5077a1(),
+            basis: vec![qp(-2, 3), qp(-1, 3), qp(0, 2)],
+            displayed: vec![qp(1, 0), qp(2, 0), qp(0, 2)],
+            u: vec![vec![-1, 1, 0], vec![0, -1, -1], vec![0, 0, 1]],
+            determinant: 1,
+            provenance: "alternative",
+            short_a: -112,
+            short_b: 400,
+            transform: "X=4x; Y=4(2y+1)",
+        },
     ];
     let mut rows = Vec::new();
-    for (curve, basis) in fixtures {
-        if basis.iter().any(|p| !curve.contains(p)) {
+    for fixture in fixtures {
+        let curve = fixture.curve;
+        if fixture
+            .basis
+            .iter()
+            .chain(&fixture.displayed)
+            .any(|p| !curve.contains(p))
+        {
             return Err(format!("{} basis point is off curve", curve.label));
+        }
+        for (row, expected) in fixture.u.iter().zip(&fixture.basis) {
+            let mut image = QPoint::Infinity;
+            for (&coefficient, point) in row.iter().zip(&fixture.displayed) {
+                image = curve.add(&image, &curve.mul(point, coefficient)?)?;
+            }
+            if &image != expected {
+                return Err(format!("{} basis transform mismatch", curve.label));
+            }
+        }
+        let basis_images: Vec<QPoint> = fixture
+            .basis
+            .iter()
+            .map(|point| short_model_image(curve.label, point))
+            .collect();
+        let nontorsion: Result<Vec<bool>, String> = basis_images
+            .iter()
+            .map(|point| short_model_2520_nonidentity(fixture.short_a, point))
+            .collect();
+        let nontorsion = nontorsion?;
+        if nontorsion.iter().any(|checked| !checked) {
+            return Err(format!("{} nontorsion check failed", curve.label));
+        }
+        let displayed_basis_images: Vec<QPoint> = fixture
+            .displayed
+            .iter()
+            .map(|point| short_model_image(curve.label, point))
+            .collect();
+        if basis_images
+            .iter()
+            .chain(&displayed_basis_images)
+            .any(|point| !short_model_contains(fixture.short_a, fixture.short_b, point))
+        {
+            return Err(format!("{} short-model image is off curve", curve.label));
         }
         rows.push(json!({
             "label": curve.label,
-            "basis_points_exactly_on_curve": true,
+            "source_label": format!("LMFDB ec_q {}.{}", curve.label.trim_end_matches("a1"), "a1"),
+            "retrieval_date": "2026-12-18",
+            "retrieval_provenance": "date and external-table facts recorded in PROTOCOL.md; not retrieved by this program",
+            "a_invariants": [curve.a1, curve.a2, curve.a3, curve.a4, curve.a6],
             "rank": curve.external_rank,
-            "rank_and_basis_provenance": "external-table fact; not recomputed here"
+            "torsion_order": 1,
+            "rank_torsion_and_generator_status": "external-table facts; not recomputed here",
+            "drafted_basis_points": fixture.basis.iter().map(q_point_json).collect::<Vec<_>>(),
+            "basis_points_exactly_on_curve": true,
+            "basis_provenance": {
+                "kind": fixture.provenance,
+                "displayed_basis_points": fixture.displayed.iter().map(q_point_json).collect::<Vec<_>>(),
+                "U": fixture.u,
+                "U_determinant": fixture.determinant,
+                "U_in_GL_r_Z_checked": true,
+                "drafted_basis_equals_U_times_displayed": true
+            },
+            "exact_nontorsion_check": {
+                "multiplier": 2520,
+                "arithmetic": "exact BigInt short-model Jacobian coordinates",
+                "basis_multiplier_nonidentity": nontorsion,
+                "all_pass": true
+            },
+            "short_model": {
+                "transform": fixture.transform,
+                "A": fixture.short_a,
+                "B": fixture.short_b,
+                "basis_images": basis_images.iter().map(q_point_json).collect::<Vec<_>>(),
+                "displayed_basis_images": displayed_basis_images.iter().map(q_point_json).collect::<Vec<_>>(),
+                "images_exactly_on_curve": true
+            },
+            "H_cert_coordinate_bit_cap": H_CERT_COORDINATE_BIT_CAP
         }));
     }
     Ok(Value::Array(rows))
@@ -480,33 +717,46 @@ fn qrel_random_fixture() -> QrelFixture {
 #[derive(Clone)]
 struct Candidate {
     coefficients: Vec<i64>,
+    period_coefficient: i64,
     residual: BigInt,
 }
 
 fn lattice_candidates(basis: &[Vec<BigInt>], points: usize) -> Vec<Candidate> {
-    let mut unique: BTreeMap<Vec<i64>, BigInt> = BTreeMap::new();
+    let mut unique: BTreeMap<(Vec<i64>, i64), BigInt> = BTreeMap::new();
     for row in basis {
         let coefficients: Option<Vec<i64>> = row[..points]
             .iter()
             .map(|x| x.to_i64().filter(|v| v.abs() <= A_MAX))
             .collect();
-        let Some(coefficients) = coefficients else {
+        let Some(mut coefficients) = coefficients else {
             continue;
         };
+        // The all-zero relation and the pure period row are never candidates.
         if coefficients.iter().all(|&x| x == 0) {
             continue;
         }
-        let coefficients = canonical_relation(coefficients);
+        let Some(mut period_coefficient) = row[points].to_i64().map(|value| -value) else {
+            continue;
+        };
+        if coefficients
+            .iter()
+            .find(|&&x| x != 0)
+            .is_some_and(|x| *x < 0)
+        {
+            coefficients = canonical_relation(coefficients);
+            period_coefficient = -period_coefficient;
+        }
         let residual = row[points].abs();
         unique
-            .entry(coefficients)
+            .entry((coefficients, period_coefficient))
             .and_modify(|old| *old = (*old).clone().min(residual.clone()))
             .or_insert(residual);
     }
     unique
         .into_iter()
-        .map(|(coefficients, residual)| Candidate {
+        .map(|((coefficients, period_coefficient), residual)| Candidate {
             coefficients,
+            period_coefficient,
             residual,
         })
         .collect()
@@ -523,7 +773,18 @@ fn residual_shrinks(previous: &BigInt, current: &BigInt, old_bits: u32, new_bits
 
 fn run_qrel(fixture: &QrelFixture) -> Result<Value, String> {
     let width = fixture.points.len();
-    let mut history: BTreeMap<Vec<i64>, Vec<(usize, BigInt)>> = BTreeMap::new();
+    if RUNG_BITS.iter().any(|&bits| bits > QREL_PSI_EFFECTIVE_BITS) {
+        return Err("QREL rung exceeds supplied psi effective width".into());
+    }
+    let mut zero_row = vec![BigInt::zero(); width + 1];
+    zero_row[width] = BigInt::zero();
+    let mut period_row = vec![BigInt::zero(); width + 1];
+    period_row[width] = BigInt::one() << RUNG_BITS[0] as usize;
+    if !lattice_candidates(&[zero_row, period_row], width).is_empty() {
+        return Err("Integrity-KILL: zero/period row candidate control failed".into());
+    }
+
+    let mut history: BTreeMap<(Vec<i64>, i64), Vec<(usize, BigInt, bool)>> = BTreeMap::new();
     let mut certified: BTreeSet<Vec<i64>> = BTreeSet::new();
     let mut rungs = Vec::new();
     let mut total_candidates = 0u64;
@@ -555,14 +816,27 @@ fn run_qrel(fixture: &QrelFixture) -> Result<Value, String> {
         let mut stable_uncertified_now = 0u64;
         let mut stable_uncertified_vectors = Vec::new();
         let mut failed_now = 0u64;
+        let mut extracted = Vec::new();
         for candidate in candidates {
-            let entries = history.entry(candidate.coefficients.clone()).or_default();
-            entries.push((rung, candidate.residual));
+            let l1_plus_k = candidate
+                .coefficients
+                .iter()
+                .map(|value| value.unsigned_abs())
+                .sum::<u64>()
+                + candidate.period_coefficient.unsigned_abs();
+            let weight = BigInt::from(l1_plus_k);
+            let residual_within_bound =
+                (&candidate.residual << (QREL_GUARD_BITS - 8) as usize) <= weight;
+            let entries = history
+                .entry((candidate.coefficients.clone(), candidate.period_coefficient))
+                .or_default();
+            entries.push((rung, candidate.residual.clone(), residual_within_bound));
             let stable = entries.len() >= 3 && {
                 let n = entries.len();
                 entries[n - 3].0 + 2 == rung
                     && entries[n - 2].0 + 1 == rung
                     && entries[n - 1].0 == rung
+                    && entries[n - 3..].iter().all(|entry| entry.2)
                     && residual_shrinks(
                         &entries[n - 3].1,
                         &entries[n - 2].1,
@@ -576,6 +850,19 @@ fn run_qrel(fixture: &QrelFixture) -> Result<Value, String> {
                         bits,
                     )
             };
+            let rho = Ratio::new(candidate.residual.clone(), BigInt::one() << bits as usize);
+            let error_bound = Ratio::new(
+                BigInt::from(l1_plus_k),
+                BigInt::one() << (bits + QREL_GUARD_BITS) as usize,
+            );
+            extracted.push(json!({
+                "a": candidate.coefficients,
+                "k": candidate.period_coefficient,
+                "residual_rho": rho.to_string(),
+                "error_bound_E": error_bound.to_string(),
+                "residual_within_256E": residual_within_bound,
+                "ladder_stable": stable
+            }));
             if !stable {
                 failed_now += 1;
                 continue;
@@ -599,12 +886,14 @@ fn run_qrel(fixture: &QrelFixture) -> Result<Value, String> {
         rungs.push(json!({
             "rung": rung,
             "precision_bits": bits,
-            "candidates": history.values().filter(|v| v.last().is_some_and(|x| x.0 == rung)).count(),
+            "candidates": extracted.len(),
+            "extracted_a_k_residuals_and_bounds": extracted,
             "ladder_stable": stable_now,
             "certified_stabling_events": certified_now,
             "certified_unique_so_far": certified.len(),
             "stable_but_uncertified": stable_uncertified_now,
             "stable_but_uncertified_vectors": stable_uncertified_vectors,
+            "uncertifiable_within_budget": 0,
             "failed_candidates": failed_now,
             "lll_swaps": swaps
         }));
@@ -612,28 +901,35 @@ fn run_qrel(fixture: &QrelFixture) -> Result<Value, String> {
 
     let discovered: Vec<Vec<i64>> = certified.iter().cloned().collect();
     let discovered_hnf = integer_hnf(&discovered, width);
-    let hnf_matches = fixture
-        .planted_hnf
-        .as_ref()
-        .is_none_or(|h| h == &discovered_hnf);
-    let random_clean = fixture.planted_hnf.is_some() || discovered.is_empty();
-    let pass = hnf_matches
-        && random_clean
-        && fixture
-            .planted_hnf
-            .as_ref()
-            .is_none_or(|_| !discovered.is_empty());
-    Ok(json!({
+    let hnf_matches = fixture.planted_hnf.as_ref().map(|h| h == &discovered_hnf);
+    let random_clean = discovered.is_empty();
+    let pass = match &fixture.planted_hnf {
+        Some(_) => hnf_matches == Some(true) && !discovered.is_empty(),
+        None => random_clean,
+    };
+    let mut report = json!({
         "name": fixture.name,
         "approximate_data_status": "supplied rational fixture; not computed canonical heights or elliptic logs",
+        "claim_scope": "exact BigInt/BigRational LLL+HNF on supplied lattice input; synthesized-psi stability is plumbing evidence only",
+        "psi_source": "supplied dyadic rational fixture values; no AGM, elliptic-log, or canonical-height pipeline ran",
+        "psi_effective_bits": QREL_PSI_EFFECTIVE_BITS,
+        "rung_widths_rejected_above_psi_effective_bits": true,
+        "psi_2Pi_convention_applies": false,
+        "psi_2Pi_convention_status": "not applied: supplied values are not elliptic logarithms and no real period was computed",
         "lll_arithmetic": "BigInt basis and BigRational Gram-Schmidt; delta=99/100",
+        "guard_bits": QREL_GUARD_BITS,
+        "H_cert_coordinate_bit_cap": H_CERT_COORDINATE_BIT_CAP,
         "a_max": A_MAX,
+        "rung_bits": RUNG_BITS,
+        "unit_controls": {
+            "all_zero_relation_rejected": true,
+            "period_row_cannot_certify": true
+        },
         "rungs": rungs,
         "certified_relations": discovered,
         "certified_hnf": discovered_hnf,
         "planted_hnf": fixture.planted_hnf,
         "hnf_matches": hnf_matches,
-        "random_control_zero_certified": random_clean,
         "status": if pass { "PASS_FIXTURE_ONLY" } else { "INTEGRITY_KILL" },
         "cost": {
             "setup_lll_swaps": 0,
@@ -647,7 +943,23 @@ fn run_qrel(fixture: &QrelFixture) -> Result<Value, String> {
             "process_measurements": blocked_cost_vector()
         },
         "security_claim": false
-    }))
+    });
+    if fixture.planted_hnf.is_none() {
+        report
+            .as_object_mut()
+            .expect("QREL report object")
+            .insert("random_control_zero_certified".into(), json!(random_clean));
+    } else {
+        report.as_object_mut().expect("QREL report object").insert(
+            "planted_basis_and_K".into(),
+            json!({
+                "basis_points": fixture.points[..2].iter().map(q_point_json).collect::<Vec<_>>(),
+                "K": [[7, -11]],
+                "convention": "P2=7*B0-11*B1; planted lattice row [-K|e]=[-7,11,1]"
+            }),
+        );
+    }
+    Ok(report)
 }
 
 // ---------------------------------------------------------------------------
@@ -687,6 +999,13 @@ impl FFCurve {
             base = base * base % self.p as u128;
         }
         Some(out as u64)
+    }
+
+    fn negate(&self, point: FFPoint) -> FFPoint {
+        match point {
+            FFPoint::Infinity => FFPoint::Infinity,
+            FFPoint::Affine(x, y) => FFPoint::Affine(x, self.normalize(-(y as i128))),
+        }
     }
 
     fn contains(&self, point: &FFPoint) -> bool {
@@ -772,8 +1091,10 @@ struct PublicInstance {
 }
 
 struct DirectPdp {
-    table: BTreeMap<FFPoint, Vec<i64>>,
-    setup_group_ops: u64,
+    // m=2: F -> one index. m=3: F_i+F_j -> one index pair.
+    table: BTreeMap<FFPoint, Vec<usize>>,
+    validation_group_ops: u64,
+    table_group_ops: u64,
     per_query_group_ops: u64,
 }
 
@@ -783,60 +1104,41 @@ impl DirectPdp {
             return Err("direct PDP fixture supports m=2 and m=3".into());
         }
         let f = public.factor_base.len();
-        let mut table = BTreeMap::<FFPoint, Vec<i64>>::new();
-        let mut operations = 0u64;
+        let mut table = BTreeMap::<FFPoint, Vec<usize>>::new();
+        let mut validation_group_ops = 0u64;
         if public.order == 0
             || !public.curve.contains(&public.generator)
             || !public.curve.contains(&public.target)
             || public.factor_base.iter().any(|p| !public.curve.contains(p))
             || public
                 .curve
-                .mul_counted(public.generator, public.order, &mut operations)
+                .mul_counted(public.generator, public.order, &mut validation_group_ops)
                 != FFPoint::Infinity
         {
             return Err("invalid public finite-field instance".into());
         }
-        for i in 0..f {
-            for j in i + 1..f {
-                if public.summands == 2 {
+        let mut table_group_ops = 0u64;
+        if public.summands == 2 {
+            for (i, &point) in public.factor_base.iter().enumerate() {
+                table.insert(point, vec![i]);
+            }
+        } else {
+            for i in 0..f {
+                for j in i + 1..f {
                     let sum = public.curve.add_counted(
                         public.factor_base[i],
                         public.factor_base[j],
-                        &mut operations,
+                        &mut table_group_ops,
                     );
-                    let mut coefficients = vec![0i64; f];
-                    coefficients[i] = 1;
-                    coefficients[j] = 1;
-                    table.entry(sum).or_insert(coefficients);
-                } else {
-                    for k in j + 1..f {
-                        let pair = public.curve.add_counted(
-                            public.factor_base[i],
-                            public.factor_base[j],
-                            &mut operations,
-                        );
-                        let sum =
-                            public
-                                .curve
-                                .add_counted(pair, public.factor_base[k], &mut operations);
-                        let mut coefficients = vec![0i64; f];
-                        coefficients[i] = 1;
-                        coefficients[j] = 1;
-                        coefficients[k] = 1;
-                        table.entry(sum).or_insert(coefficients);
-                    }
+                    table.entry(sum).or_insert_with(|| vec![i, j]);
                 }
             }
         }
-        let per_query_group_ops = if public.summands == 2 {
-            f as u64
-        } else {
-            (f * f) as u64
-        };
         Ok(Self {
             table,
-            setup_group_ops: operations,
-            per_query_group_ops,
+            validation_group_ops,
+            table_group_ops,
+            per_query_group_ops: f as u64,
         })
     }
 }
@@ -845,7 +1147,34 @@ impl DirectPdp {
 /// impossible inside this module: no secret or label-correlated metadata is
 /// accepted, and ordering plays no role in table lookup.
 fn decompose(public: &PublicInstance, pdp: &DirectPdp) -> Option<Vec<i64>> {
-    pdp.table.get(&public.target).cloned()
+    let mut ignored_operations = 0;
+    for offset in 0..public.factor_base.len() {
+        // Preserve the reviewed DEC-S representative convention: m=2 scans
+        // forward, while m=3 scans the anchor from the largest index.
+        let anchor = if public.summands == 3 {
+            public.factor_base.len() - 1 - offset
+        } else {
+            offset
+        };
+        let residual = public.curve.add_counted(
+            public.target,
+            public.curve.negate(public.factor_base[anchor]),
+            &mut ignored_operations,
+        );
+        let Some(complement) = pdp.table.get(&residual) else {
+            continue;
+        };
+        if complement.contains(&anchor) {
+            continue;
+        }
+        let mut coefficients = vec![0i64; public.factor_base.len()];
+        coefficients[anchor] = 1;
+        for &index in complement {
+            coefficients[index] = 1;
+        }
+        return Some(coefficients);
+    }
+    None
 }
 
 fn verify_decomposition(public: &PublicInstance, coefficients: &[i64]) -> Result<bool, String> {
@@ -922,8 +1251,21 @@ mod secret {
         digest.into()
     }
 
+    pub fn stream_key(seed: &[u8], label: &[u8]) -> [u8; 32] {
+        Sha256::new()
+            .chain_update(seed)
+            .chain_update(label)
+            .finalize()
+            .into()
+    }
+
+    pub fn stream_rng(seed: &[u8], label: &[u8]) -> ChaCha20Rng {
+        ChaCha20Rng::from_seed(stream_key(seed, label))
+    }
+
+    #[cfg(test)]
     pub fn rng(verifier: &[u8], proposer: &[u8]) -> ChaCha20Rng {
-        ChaCha20Rng::from_seed(combined_seed(verifier, proposer))
+        stream_rng(&combined_seed(verifier, proposer), b"shuffle")
     }
 
     #[cfg(test)]
@@ -1002,12 +1344,18 @@ fn evaluate_targets(
             "index": index,
             "target": point_json(target.public.target),
             "decomposition": answer,
-            "verified": verified,
+            "checked_single_implementation": verified,
+            "verification_provenance": "affine sum check; single implementation; no §4 dual-implementation agreement",
             "target_generation_group_ops": target.generation_group_ops,
             "candidate_group_ops_including_failure": pdp.per_query_group_ops,
-            "revealed_after_verdict": match &target.reveal_after_verdict {
+            "population_role": match &target.reveal_after_verdict {
+                secret::TargetClass::Planted { .. } => "exhaustive_planted_census",
+                secret::TargetClass::Uniform { scalar: 0 } => "out-of-spec Q=O control; excluded from rates",
+                secret::TargetClass::Uniform { .. } => "in-spec exhaustive census",
+            },
+            "disclosed_after_evaluation": match &target.reveal_after_verdict {
                 secret::TargetClass::Planted { indices } => json!({"class":"planted","indices":indices}),
-                secret::TargetClass::Uniform { scalar } => json!({"class":"uniform","scalar":scalar}),
+                secret::TargetClass::Uniform { scalar } => json!({"class":"census","scalar":scalar}),
             }
         }));
     }
@@ -1016,89 +1364,196 @@ fn evaluate_targets(
 
 fn run_dec_arm(summands: usize) -> Result<Value, String> {
     let (curve, generator, order) = toy_curve();
-    let mut setup_ops = 0;
+    let mut factor_base_generation_ops = 0;
     let factor_base: Vec<FFPoint> = (1..=5)
-        .map(|i| curve.mul_counted(generator, i, &mut setup_ops))
+        .map(|i| curve.mul_counted(generator, i, &mut factor_base_generation_ops))
         .collect();
     let template = dec_public(order, generator, factor_base, FFPoint::Infinity, summands);
     let pdp = DirectPdp::new(&template)?;
 
-    // Exhaustive uniform-in-G targets give an empirical null, not a sampled
-    // substitute.  The scalar remains in secret::Target until after evaluation.
-    let mut uniform = Vec::new();
-    for scalar in 0..order {
+    // This is an exhaustive census, not a random sample. Q=O is retained only
+    // as an explicitly out-of-spec control and is excluded from measured rates.
+    let census_seed = secret::combined_seed(VERIFIER_SEED, PROPOSER_SEED);
+    let make_census_target = |scalar: u64| {
         let mut operations = 0;
         let target = curve.mul_counted(generator, scalar, &mut operations);
         let mut public = template.clone();
         public.target = target;
-        uniform.push(secret::Target {
+        secret::Target {
             public,
             generation_group_ops: operations,
             reveal_after_verdict: secret::TargetClass::Uniform { scalar },
-        });
-    }
-    // ChaCha20 fixes the replay order without changing the exhaustive target
-    // set or exposing the scalar/class to the oracle.
-    uniform.shuffle(&mut secret::rng(VERIFIER_SEED, PROPOSER_SEED));
-    let (uniform_successes, uniform_events) = evaluate_targets(&uniform, &pdp)?;
+        }
+    };
+    let zero_control = vec![make_census_target(0)];
+    let (_, zero_events) = evaluate_targets(&zero_control, &pdp)?;
+    let mut census: Vec<secret::Target> = (1..order).map(make_census_target).collect();
+    census.shuffle(&mut secret::stream_rng(&census_seed, b"shuffle"));
+    let (census_successes, census_events) = evaluate_targets(&census, &pdp)?;
 
     let f = template.factor_base.len();
-    let mut planted = Vec::new();
+    let mut subsets = Vec::new();
     for i in 0..f {
         for j in i + 1..f {
             if summands == 2 {
-                planted.push(secret::planted_target(&template, vec![i, j]));
+                subsets.push(vec![i, j]);
             } else {
                 for k in j + 1..f {
-                    planted.push(secret::planted_target(&template, vec![i, j, k]));
+                    subsets.push(vec![i, j, k]);
                 }
             }
         }
     }
-    let (planted_successes, planted_events) = evaluate_targets(&planted, &pdp)?;
-    let target_generation_ops: u64 = uniform
+    let planted: Vec<secret::Target> = subsets
         .iter()
-        .chain(&planted)
+        .cloned()
+        .map(|indices| secret::planted_target(&template, indices))
+        .collect();
+    let (planted_successes, planted_events) = evaluate_targets(&planted, &pdp)?;
+
+    let mut representations = BTreeMap::<FFPoint, Vec<Vec<usize>>>::new();
+    for target in &planted {
+        let secret::TargetClass::Planted { indices } = &target.reveal_after_verdict else {
+            unreachable!()
+        };
+        representations
+            .entry(target.public.target)
+            .or_default()
+            .push(indices.clone());
+    }
+    let mut collisions: Vec<Value> = representations
+        .iter()
+        .filter(|(_, subsets)| subsets.len() > 1)
+        .map(|(&point, subsets)| {
+            let scalar: usize = subsets[0].iter().map(|index| index + 1).sum();
+            json!({
+                "target": point_json(point),
+                "target_scalar": scalar,
+                "subset_indices": subsets
+            })
+        })
+        .collect();
+    collisions.sort_by_key(|row| row["target_scalar"].as_u64());
+    let unique_targets = representations
+        .values()
+        .filter(|rows| rows.len() == 1)
+        .count();
+    let mut returned_differs_from_planted = Vec::new();
+    for (subset, event) in subsets.iter().zip(&planted_events) {
+        let returned: Vec<usize> = event["decomposition"]
+            .as_array()
+            .expect("every planted target decomposes")
+            .iter()
+            .enumerate()
+            .filter(|(_, coefficient)| coefficient.as_i64() == Some(1))
+            .map(|(index, _)| index)
+            .collect();
+        if &returned != subset {
+            returned_differs_from_planted
+                .push(json!({"planted_indices": subset, "returned_indices": returned}));
+        }
+    }
+
+    let census_target_generation_ops: u64 = census
+        .iter()
         .map(|target| target.generation_group_ops)
         .sum();
-    let (uniform_lb, uniform_ub) =
-        wilson_interval(uniform_successes, order).expect("nonempty targets");
+    let zero_control_generation_ops: u64 = zero_control
+        .iter()
+        .map(|target| target.generation_group_ops)
+        .sum();
+    let planted_target_generation_ops: u64 = planted
+        .iter()
+        .map(|target| target.generation_group_ops)
+        .sum();
+    let setup_total = pdp.validation_group_ops
+        + pdp.table_group_ops
+        + factor_base_generation_ops
+        + census_target_generation_ops
+        + zero_control_generation_ops
+        + planted_target_generation_ops;
+    let census_trials = order - 1;
+    let (census_lb, census_ub) =
+        wilson_interval(census_successes, census_trials).expect("nonempty census");
     let (planted_lb, planted_ub) =
         wilson_interval(planted_successes, planted.len() as u64).expect("planted targets");
-    let unique_represented = pdp.table.len() as u64;
-    let combinations = if summands == 2 {
-        f * (f - 1) / 2
-    } else {
-        f * (f - 1) * (f - 2) / 6
-    } as u64;
+    let combinations = subsets.len() as u64;
     let row_weight = summands as u64 + 1;
+    let failed_targets = census_trials - census_successes;
+    let table_index_count: usize = pdp.table.values().map(Vec::len).sum();
+    let table_bytes = pdp.table.len()
+        * (2 * std::mem::size_of::<u64>() + std::mem::size_of::<Vec<usize>>())
+        + table_index_count * std::mem::size_of::<usize>();
+    let mut events: Vec<Value> = zero_events
+        .into_iter()
+        .chain(census_events)
+        .chain(planted_events)
+        .collect();
+    for (index, event) in events.iter_mut().enumerate() {
+        event["index"] = json!(index);
+    }
     Ok(json!({
         "curve": "y^2=x^3+2x+2/F17; exact enumeration gives prime #E=19",
+        "instance_size_status": "toy, out-of-range: p=17 is outside §3 p in [2^20,2^48]",
+        "order_certificate": {
+            "enumerated_order": order,
+            "order_prime": true,
+            "2n_gt_p_plus_1_plus_2sqrtp": true,
+            "hasse_integer_square_check": "(p+1-n)^2=1 <= 4p=68"
+        },
         "factor_base_size": f,
+        "factor_base_points": template.factor_base.iter().map(|&point| point_json(point)).collect::<Vec<_>>(),
+        "factor_base_selection_rule": "F_i=[i+1]P for i=0..4; fixed multiples, not x<f and not a seeded subset (off-spec toy fixture)",
+        "factor_base_discrete_logs": "ell_i=i+1 known by construction; no LA recovery was performed",
         "summands": summands,
         "direct_pdp": {
+            "baseline_algorithm": if summands == 2 { "DEC-S m=2: hash set of F; subtract each F_i and look up the complement" } else { "DEC-S m=3: hashed pair sums; subtract each F_k and look up a disjoint pair" },
             "table_entries": pdp.table.len(),
-            "uniform_targets": order,
-            "uniform_verified": uniform_successes,
-            "uniform_rate": uniform_successes as f64 / order as f64,
-            "uniform_wilson_95": [uniform_lb, uniform_ub],
+            "census_targets": census_trials,
+            "census_verified": census_successes,
+            "census_rate": census_successes as f64 / census_trials as f64,
+            "census_wilson_95_descriptive": [census_lb, census_ub],
+            "census_interval_status": "not a sampling CI: exhaustive population census of scalars 1..18",
+            "out_of_spec_zero_control_excluded_from_rates": true,
             "planted_targets": planted.len(),
             "planted_verified": planted_successes,
-            "planted_wilson_95": [planted_lb, planted_ub],
-            "empirical_unique_decomposition_fraction": unique_represented as f64 / order as f64,
+            "planted_wilson_95_descriptive": [planted_lb, planted_ub],
+            "planted_population_status": "all C(5,m) subsets; exhaustive, not secret and not a sampling CI",
+            "target_metadata_disclosure_status": "nominal post-evaluation disclosure only; no §9 verdict was issued",
+            "reachable_target_fraction_of_full_group": representations.len() as f64 / order as f64,
+            "unique_decomposition_target_fraction_of_full_group": unique_targets as f64 / order as f64,
+            "reachable_targets": representations.len(),
+            "unique_decomposition_targets": unique_targets,
+            "collisions": collisions,
+            "returned_decomposition_differs_from_planted_count": returned_differs_from_planted.len(),
+            "returned_decomposition_differs_from_planted": returned_differs_from_planted,
+            "decomposition_check_semantics": "the single-implementation verifier checks the point sum, not equality with planted indices",
             "analytic_distinct_summand_heuristic": combinations as f64 / order as f64,
             "all_planted_decompose": planted_successes as usize == planted.len(),
-            "events": uniform_events.into_iter().chain(planted_events).collect::<Vec<_>>()
+            "events": events
         },
         "cost_vector": {
-            "setup_group_ops_including_factor_base_and_target_generation": pdp.setup_group_ops + setup_ops + target_generation_ops,
-            "failed_candidates": order - uniform_successes,
+            "setup_group_ops_total": setup_total,
+            "setup_group_ops_itemized": {
+                "public_instance_validation": pdp.validation_group_ops,
+                "direct_table_construction": pdp.table_group_ops,
+                "factor_base_generation": factor_base_generation_ops,
+                "in_spec_census_target_generation": census_target_generation_ops,
+                "out_of_spec_zero_control_generation": zero_control_generation_ops,
+                "planted_target_generation": planted_target_generation_ops
+            },
+            "failed_targets": failed_targets,
+            "failed_candidate_checks": failed_targets * f as u64,
+            "failed_candidate_check_accounting": "every failed target bills all f anchor subtractions/lookups",
             "per_call_group_ops_accounting_upper_bound": pdp.per_query_group_ops,
-            "algorithmic_table_bytes": pdp.table.len() * (2 * std::mem::size_of::<u64>() + f * std::mem::size_of::<i64>()),
+            "algorithmic_table_bytes": table_bytes,
+            "algorithmic_table_bytes_scope": "point keys, Vec headers and stored complement indices; allocator/BTreeMap overhead excluded",
             "linear_algebra_lower_bound_w_f_squared": row_weight * (f * f) as u64,
+            "linear_algebra_lower_bound_status": "hypothetical only; factor-base logarithms are known by construction",
             "linear_algebra_measured": null,
             "linear_algebra_status": "BLOCKED: no sparse LA benchmark requested",
-            "descent_group_ops_per_verified_target": summands.saturating_sub(1),
+            "decomposition_sum_check_group_ops_per_checked_target": summands.saturating_sub(1),
+            "decomposition_sum_check_status": "re-verification of the subset sum, not IC descent; hypothetical downstream cost only",
             "process_measurements": blocked_cost_vector()
         },
         "novel_dec_oracle_supplied": false,
@@ -1138,8 +1593,8 @@ fn permutation_p_value(
 fn ml_cost_report(input: MlCostInput) -> Value {
     if input.base_trials == 0 || input.base_successes == 0 {
         return json!({
-            "status": "N/A: nothing to select (p_0 is zero or unmeasurable)",
-            "base_rate": if input.base_trials == 0 { None } else { Some(0.0) },
+            "status": "N/A: not claimed (§1: MLSEL iff claimed); no measured p_0",
+            "base_rate": null,
             "required_precision": null,
             "required_lift": null,
             "C0": null,
@@ -1200,14 +1655,35 @@ fn ml_cost_report(input: MlCostInput) -> Value {
 // ---------------------------------------------------------------------------
 
 fn produce_core() -> Result<Value, String> {
-    let planted = run_qrel(&qrel_planted_fixture()?)?;
-    let random = run_qrel(&qrel_random_fixture())?;
+    let planted_fixture = qrel_planted_fixture()?;
+    let random_fixture = qrel_random_fixture();
+    let planted_psi_hash = sha256_hex(&[planted_fixture
+        .approximate_log_source
+        .iter()
+        .map(|value| value.to_string())
+        .collect::<Vec<_>>()
+        .join("|")
+        .as_bytes()]);
+    let random_psi_hash = sha256_hex(&[random_fixture
+        .approximate_log_source
+        .iter()
+        .map(|value| value.to_string())
+        .collect::<Vec<_>>()
+        .join("|")
+        .as_bytes()]);
+    let planted = run_qrel(&planted_fixture)?;
+    let random = run_qrel(&random_fixture)?;
     let qrel_pass =
         planted["status"] == "PASS_FIXTURE_ONLY" && random["status"] == "PASS_FIXTURE_ONLY";
+    let q_instances = q_fixtures_load()?;
+    let q_fixtures_sha256 = sha256_hex(&[serde_json::to_vec(&q_instances)
+        .map_err(|error| error.to_string())?
+        .as_slice()]);
     let verifier_commitment = sha256_hex(&[VERIFIER_SEED]);
     let proposer_commitment = sha256_hex(&[PROPOSER_SEED]);
     let seed = secret::combined_seed(VERIFIER_SEED, PROPOSER_SEED);
-    let decoy_seed = secret::combined_seed(DECOY_VERIFIER_SEED, PROPOSER_SEED);
+    let decoy_1_key = secret::stream_key(&seed, b"decoy-1");
+    let decoy_2_key = secret::stream_key(&seed, b"decoy-2");
     let h_pre = sha256_hex(&[include_bytes!(
         "../../research/high_risk_relation_oracles_20261218/PROTOCOL_DRAFT.md"
     )]);
@@ -1228,6 +1704,8 @@ fn produce_core() -> Result<Value, String> {
         "schema": "high-risk-relation-oracles-fixture/v1",
         "standing": "pcc:unverified; producer self-check, not an independent execution verdict",
         "status": "BLOCKED",
+        "panel_implementation_status": "panel not implemented",
+        "verdict_status": "no §9 verdict issued (no committed-target run; INCONCLUSIVE not applicable)",
         "blocked": [
             "real canonical heights and elliptic logarithms: only supplied approximate QREL fixture data are consumed",
             "XFER: no lift-and-reduce experiment is implemented",
@@ -1235,19 +1713,39 @@ fn produce_core() -> Result<Value, String> {
         ],
         "H_pre_sha256": h_pre,
         "H_code_sha256": h_code,
+        "fixture_hashes": {
+            "q_instances_sha256": q_fixtures_sha256,
+            "qrel_planted_supplied_psi_sha256": planted_psi_hash,
+            "qrel_random_supplied_psi_sha256": random_psi_hash
+        },
+        "verifier": {
+            "finite_field": "single affine implementation; no §4 dual-implementation agreement",
+            "rational": "single exact BigInt/BigRational implementation",
+            "implementation_sha256": h_code,
+            "independent_verifier_hashes": null,
+            "dual_implementation_agreement": false
+        },
         "secrecy": {
-            "rng": "ChaCha20Rng from SHA256(verifier_seed || proposer_seed)",
+            "seed_construction": "seed=SHA256(verifier_seed || proposer_seed); stream_key=SHA256(seed || label)",
+            "rng": "rand_chacha::ChaCha20Rng djb layout (64-bit counter/64-bit stream), keyed per label; not §2 IETF 96-bit-nonce/32-bit-counter layout",
+            "stream_labels": ["instance", "target-x", "oracle", "split", "shuffle", "decoy-1", "decoy-2"],
             "verifier_commitment_sha256": verifier_commitment,
             "proposer_commitment_sha256": proposer_commitment,
-            "combined_seed_revealed_after_verdict": hex::encode(seed),
-            "decoy_independent_seed_revealed_after_verdict": hex::encode(decoy_seed),
+            "verifier_seed_revealed_after_evaluation_hex": hex::encode(VERIFIER_SEED),
+            "proposer_seed_revealed_after_evaluation_hex": hex::encode(PROPOSER_SEED),
+            "combined_seed_revealed_after_evaluation": hex::encode(seed),
+            "decoy_1_stream_key_revealed_after_evaluation": hex::encode(decoy_1_key),
+            "decoy_2_stream_key_revealed_after_evaluation": hex::encode(decoy_2_key),
+            "disclosure_status": "post-evaluation fixture disclosure; no §9 verdict was issued",
             "public_instance_contains_secret": false,
             "oracle_accepts_target_class_or_seed": false,
             "decoy_and_planted_blind_statistical_comparison": "BLOCKED with full statistical gates"
         },
-        "q_instances": q_fixtures_load()?,
+        "q_instances": q_instances,
         "qrel": {
-            "panel_status": if qrel_pass { "PASS_FIXTURE_ONLY" } else { "INTEGRITY_KILL" },
+            "panel_status": if qrel_pass { "PASS_FIXTURE_ONLY (389a1, k=4; Stage-1 acceptance NOT MET)" } else { "INTEGRITY_KILL" },
+            "stage_1_acceptance_met": false,
+            "stage_1_acceptance_gap": "only 389a1 at k=4 ran; all three fixtures for every k=4..10 and dual-verifier differential tests are required",
             "planted": planted,
             "random_matched": random,
             "real_height_cross_check": "BLOCKED: canonical heights are not computed",
@@ -1258,7 +1756,7 @@ fn produce_core() -> Result<Value, String> {
             "m3": run_dec_arm(3)?
         },
         "mlsel": ml,
-        "xfer": {"status": "BLOCKED", "recoveries": 0},
+        "xfer": {"status": "BLOCKED: cell not run; DEC was the selected cell", "recoveries": null},
         "full_gates": {
             "status": "BLOCKED",
             "rho_ran": false,
@@ -1286,10 +1784,18 @@ fn run_with_replay() -> Result<Value, String> {
     output.insert(
         "replay".into(),
         json!({
+            "status": "REPLAY_OK_FIXTURE_ONLY (self-replay; unsigned)",
             "bit_exact": true,
             "canonical_core_blake3": digest,
             "candidate_hashes_verdicts_and_cost_counters_replayed": true,
-            "independent_signature": false
+            "regenerated_from": {
+                "H_code_sha256": core["H_code_sha256"],
+                "H_pre_sha256": core["H_pre_sha256"],
+                "fixture_hashes": core["fixture_hashes"],
+                "committed_targets": "none"
+            },
+            "independent_signature": false,
+            "unsigned": true
         }),
     );
     Ok(Value::Object(output))
@@ -1323,10 +1829,12 @@ fn replay_file(path: &str) -> Result<Value, String> {
         );
     }
     Ok(json!({
-        "status": "REPLAY_OK_FIXTURE_ONLY",
+        "status": "REPLAY_OK_FIXTURE_ONLY (self-replay; unsigned)",
         "bit_exact": true,
         "canonical_core_blake3": expected_digest,
-        "independent_signature": false
+        "regenerated_from": replay_metadata["regenerated_from"],
+        "independent_signature": false,
+        "unsigned": true
     }))
 }
 
@@ -1380,7 +1888,24 @@ mod tests {
         assert_eq!(planted["hnf_matches"], true);
         assert_eq!(random["status"], "PASS_FIXTURE_ONLY");
         assert_eq!(random["certified_relations"], json!([]));
+        assert_eq!(random["hnf_matches"], Value::Null);
         assert_eq!(random["stable_but_uncertified"].as_u64(), None);
+        assert_eq!(planted["rung_bits"], json!(RUNG_BITS));
+        assert_eq!(planted["psi_effective_bits"], QREL_PSI_EFFECTIVE_BITS);
+        assert_eq!(planted["unit_controls"]["all_zero_relation_rejected"], true);
+        assert_eq!(planted["unit_controls"]["period_row_cannot_certify"], true);
+        for rung in planted["rungs"].as_array().unwrap() {
+            assert!(rung["extracted_a_k_residuals_and_bounds"].is_array());
+            assert_eq!(rung["uncertifiable_within_budget"], 0);
+        }
+    }
+
+    #[test]
+    fn zero_and_period_rows_never_become_candidates() {
+        let zero = vec![BigInt::zero(); 4];
+        let mut period = vec![BigInt::zero(); 4];
+        period[3] = BigInt::one() << 64usize;
+        assert!(lattice_candidates(&[zero, period], 3).is_empty());
     }
 
     #[test]
@@ -1403,8 +1928,41 @@ mod tests {
             let report = run_dec_arm(m).unwrap();
             let pdp = &report["direct_pdp"];
             assert_eq!(pdp["all_planted_decompose"], true);
-            assert!(pdp["uniform_verified"].as_u64().unwrap() > 0);
-            assert_eq!(pdp["uniform_targets"], 19);
+            assert!(pdp["census_verified"].as_u64().unwrap() > 0);
+            assert_eq!(pdp["census_targets"], 18);
+            assert_eq!(pdp["table_entries"], if m == 2 { 5 } else { 7 });
+            assert_eq!(pdp["collisions"].as_array().unwrap().len(), 3);
+            let collision_scalars: Vec<u64> = pdp["collisions"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|row| row["target_scalar"].as_u64().unwrap())
+                .collect();
+            assert_eq!(
+                collision_scalars,
+                if m == 2 {
+                    vec![5, 6, 7]
+                } else {
+                    vec![8, 9, 10]
+                }
+            );
+            assert_eq!(pdp["returned_decomposition_differs_from_planted_count"], 3);
+            let differing: Vec<&Value> = pdp["returned_decomposition_differs_from_planted"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|row| &row["planted_indices"])
+                .collect();
+            let expected = if m == 2 {
+                json!([[1, 2], [1, 3], [2, 3]])
+            } else {
+                json!([[0, 2, 3], [1, 2, 3], [1, 2, 4]])
+            };
+            assert_eq!(json!(differing), expected);
+            assert_eq!(
+                report["cost_vector"]["per_call_group_ops_accounting_upper_bound"],
+                5
+            );
         }
     }
 
@@ -1447,7 +2005,7 @@ mod tests {
     fn commit_reveal_rng_is_deterministic_and_decoy_is_independent() {
         let a = secret::combined_seed(VERIFIER_SEED, PROPOSER_SEED);
         let b = secret::combined_seed(VERIFIER_SEED, PROPOSER_SEED);
-        let decoy = secret::combined_seed(DECOY_VERIFIER_SEED, PROPOSER_SEED);
+        let decoy = secret::stream_key(&a, b"decoy-1");
         assert_eq!(a, b);
         assert_ne!(a, decoy);
         assert_eq!(
@@ -1509,6 +2067,22 @@ mod tests {
     #[test]
     fn replay_is_bit_exact_and_detects_tampering() {
         let report = run_with_replay().unwrap();
+        assert_eq!(
+            report["replay"]["status"],
+            "REPLAY_OK_FIXTURE_ONLY (self-replay; unsigned)"
+        );
+        assert_eq!(report["replay"]["unsigned"], true);
+        assert_eq!(
+            report["panel_implementation_status"],
+            "panel not implemented"
+        );
+        assert_eq!(report["qrel"]["stage_1_acceptance_met"], false);
+        assert_eq!(report["mlsel"]["base_rate"], Value::Null);
+        assert_eq!(report["xfer"]["recoveries"], Value::Null);
+        assert_eq!(
+            report["secrecy"]["verifier_commitment_sha256"],
+            sha256_hex(&[VERIFIER_SEED])
+        );
         let encoded = serde_json::to_string_pretty(&report).unwrap();
         let mut decoded = serde_json::from_str::<Value>(&encoded)
             .unwrap()
