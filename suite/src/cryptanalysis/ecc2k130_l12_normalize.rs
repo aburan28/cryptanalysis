@@ -76,6 +76,38 @@ mod tests {
     use crate::binary_ecc::f2m::IrreduciblePoly;
 
     #[test]
+    fn normalizes_point_on_curve_with_nonzero_a2() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let a2 = F2mElement::from_biguint(&num_bigint::BigUint::from(1u8), 8);
+        let b = F2mElement::one(8);
+        let mut points = Vec::new();
+        for xi in 1u64..256 {
+            let x = F2mElement::from_biguint(&num_bigint::BigUint::from(xi), 8);
+            let x2 = ctx.square(&x);
+            for yi in 0u64..256 {
+                let y = F2mElement::from_biguint(&num_bigint::BigUint::from(yi), 8);
+                let lhs = ctx.add(&ctx.square(&y), &ctx.mul(&x, &y));
+                let rhs = ctx.add(&ctx.add(&ctx.mul(&x2, &x), &ctx.mul(&a2, &x2)), &b);
+                if lhs == rhs {
+                    points.push((x.clone(), y));
+                    break;
+                }
+            }
+            if points.len() >= 2 { break; }
+        }
+        let (u0, v0) = points[0].clone();
+        let (xq, yq) = points[1].clone();
+        assert_ne!(u0, xq);
+        let norm = NormalizedKoblitz::new(ctx, a2, b, u0.clone(), v0.clone()).unwrap();
+        let (xqp, yqp) = norm.map_point(ctx, &xq, &yq);
+        assert!(norm.satisfies_normalized(ctx, &xqp, &yqp));
+        let (xpp, ypp) = norm.map_point(ctx, &u0, &v0);
+        assert!(xpp.is_zero() && ypp.is_zero());
+    }
+
+    #[test]
     fn normalizes_point_on_koblitz_curve_over_f256() {
         let irr = IrreduciblePoly::deg_8();
         let ctx = F2Ctx { irr: &irr, m: 8 };
