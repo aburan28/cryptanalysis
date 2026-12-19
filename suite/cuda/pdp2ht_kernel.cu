@@ -172,7 +172,12 @@ __device__ __forceinline__ uint64_t gf_mul(uint64_t a, uint64_t b, int n, uint64
                 uint32_t m32 = (uint32_t)mask;
                 uint32_t t1 = (xl >> n) | (xh << (32 - n));
                 uint32_t r1 = (xl & m32) ^ (t1 << k) ^ t1;
-                uint32_t t2 = r1 >> n;
+                /* K15b: (xl & m32) < 2^n and t1 < 2^n, so r1 >> n ==
+                 * (t1 << k) >> n == t1 >> (n - k): the second-round
+                 * quotient comes straight from t1, one dependency level
+                 * earlier than r1. deg(t1) <= n-2 and k <= 33-n keep
+                 * t1 << k inside uint32, so the shift identity is exact. */
+                uint32_t t2 = t1 >> (n - k);
                 return (uint64_t)((r1 & m32) ^ (t2 << k) ^ t2);
             }
         }
