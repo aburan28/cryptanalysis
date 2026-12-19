@@ -930,20 +930,51 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
         int d = 0;
         uint64_t has_mask = 0ULL;
         uint64_t pr_mask0 = 0ULL, pr_mask1 = 0ULL;
-        if (lane == 0) {
+        /* K38: warp-cooperative RREF. The pivot structure is IDENTICAL to
+         * the serial lane-0 algorithm below (same row order, same
+         * highest-bit pivot, same reduction semantics, bit-exact), but the
+         * two inner reduction loops run across all 32 lanes instead of lane
+         * 0 alone -- the serial setup was 31.6% of the batch kernel's wall
+         * time (K38 ablation) at 1-11 active threads/warp. Lane j owns
+         * column j: the XOR-fold over the active pivots becomes two
+         * independent redux.sync.xor.b32 instructions (one per 32-bit half
+         * of the 64-bit fold), the r0/r1 rhs-bit folds are packed into one
+         * redux, and the pivot-bit clear over the active rows becomes a
+         * single ballot. Requires l <= 32 (one lane per column); wider
+         * subcubes fall back to the serial path. All loop-carried state
+         * (m, has_mask, pr_mask0/1, bad0/1) is warp-uniform by
+         * construction, so no shfl broadcasts are needed inside the loop;
+         * the post-loop broadcasts below remain as no-ops on this path.
+         * The SMALL_N gate is required: with n > 32 the fold rows are full
+         * 64-bit field elements, a pivot bit h >= 32 is possible, and a
+         * 32-lane fold cannot cover columns 32..63 -- those instantiations
+         * keep the serial path below. */
+        if (SMALL_N && l <= 32) {
             for (int c = 0; c <= nchk; c++) {
                 uint64_t m = (c < nchk) ? rowm[c] : trrow;
                 int r0 = (c < nchk) ? (int)((my_rhs0 >> c) & 1ULL) : tr_rhs;
                 int r1 =
                     (c < nchk) ? (int)(((my_rhs0 >> c) & 1ULL) ^ ((my_rhsS >> c) & 1ULL)) : tr_rhs;
                 uint64_t ov = m & has_mask;
-                while (ov) {
-                    int col = __ffsll((long long)ov) - 1;
-                    ov &= ov - 1ULL;
-                    m ^= cols[col];
-                    r0 ^= (int)((pr_mask0 >> col) & 1ULL);
-                    r1 ^= (int)((pr_mask1 >> col) & 1ULL);
+                uint32_t ovj = (uint32_t)((ov >> lane) & 1ULL);
+                uint64_t cj = ovj ? cols[lane] : 0ULL;
+                uint32_t flo, fhi;
+                asm volatile("redux.sync.xor.b32 %0, %1, 0xffffffff;"
+                             : "=r"(flo)
+                             : "r"((uint32_t)cj));
+                asm volatile("redux.sync.xor.b32 %0, %1, 0xffffffff;"
+                             : "=r"(fhi)
+                             : "r"((uint32_t)(cj >> 32)));
+                m ^= ((uint64_t)fhi << 32) | (uint64_t)flo;
+                uint32_t pr = 0u;
+                if (ovj) {
+                    pr = (uint32_t)((pr_mask0 >> lane) & 1ULL) |
+                         ((uint32_t)((pr_mask1 >> lane) & 1ULL) << 1);
                 }
+                uint32_t fr;
+                asm volatile("redux.sync.xor.b32 %0, %1, 0xffffffff;" : "=r"(fr) : "r"(pr));
+                r0 ^= (int)(fr & 1u);
+                r1 ^= (int)((fr >> 1) & 1u);
                 if (!m) {
                     if (r0) bad0 = 1;
                     if (r1) bad1 = 1;
@@ -951,18 +982,17 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
                     continue;
                 }
                 int h = 63 - __clzll((long long)m);
-                uint64_t act = has_mask;
-                while (act) {
-                    int col = __ffsll((long long)act) - 1;
-                    act &= act - 1ULL;
-                    uint64_t pmc = cols[col];
-                    if ((pmc >> h) & 1ULL) {
-                        cols[col] = pmc ^ m;
-                        if (r0) pr_mask0 ^= (1ULL << col);
-                        if (r1) pr_mask1 ^= (1ULL << col);
-                    }
+                uint32_t actj = (uint32_t)((has_mask >> lane) & 1ULL);
+                uint64_t pmc = actj ? cols[lane] : 0ULL;
+                uint32_t flip = (actj && ((pmc >> h) & 1ULL)) ? 1u : 0u;
+                uint32_t bmask = __ballot_sync(0xffffffffu, flip);
+                if (bmask) {
+                    if (flip) cols[lane] = pmc ^ m;
+                    uint64_t contrib = (uint64_t)bmask;
+                    if (r0) pr_mask0 ^= contrib;
+                    if (r1) pr_mask1 ^= contrib;
                 }
-                cols[h] = m;
+                if (lane == h) cols[h] = m;
                 if (r0)
                     pr_mask0 |= (1ULL << h);
                 else
@@ -972,6 +1002,52 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
                 else
                     pr_mask1 &= ~(1ULL << h);
                 has_mask |= (1ULL << h);
+            }
+        } else {
+            /* Serial fallback for l > 32 (lane j cannot own column j). */
+            if (lane == 0) {
+                for (int c = 0; c <= nchk; c++) {
+                    uint64_t m = (c < nchk) ? rowm[c] : trrow;
+                    int r0 = (c < nchk) ? (int)((my_rhs0 >> c) & 1ULL) : tr_rhs;
+                    int r1 =
+                        (c < nchk) ? (int)(((my_rhs0 >> c) & 1ULL) ^ ((my_rhsS >> c) & 1ULL)) : tr_rhs;
+                    uint64_t ov = m & has_mask;
+                    while (ov) {
+                        int col = __ffsll((long long)ov) - 1;
+                        ov &= ov - 1ULL;
+                        m ^= cols[col];
+                        r0 ^= (int)((pr_mask0 >> col) & 1ULL);
+                        r1 ^= (int)((pr_mask1 >> col) & 1ULL);
+                    }
+                    if (!m) {
+                        if (r0) bad0 = 1;
+                        if (r1) bad1 = 1;
+                        if (bad0 && bad1) break;
+                        continue;
+                    }
+                    int h = 63 - __clzll((long long)m);
+                    uint64_t act = has_mask;
+                    while (act) {
+                        int col = __ffsll((long long)act) - 1;
+                        act &= act - 1ULL;
+                        uint64_t pmc = cols[col];
+                        if ((pmc >> h) & 1ULL) {
+                            cols[col] = pmc ^ m;
+                            if (r0) pr_mask0 ^= (1ULL << col);
+                            if (r1) pr_mask1 ^= (1ULL << col);
+                        }
+                    }
+                    cols[h] = m;
+                    if (r0)
+                        pr_mask0 |= (1ULL << h);
+                    else
+                        pr_mask0 &= ~(1ULL << h);
+                    if (r1)
+                        pr_mask1 |= (1ULL << h);
+                    else
+                        pr_mask1 &= ~(1ULL << h);
+                    has_mask |= (1ULL << h);
+                }
             }
         }
         bad0 = __shfl_sync(0xffffffffu, bad0, 0);
