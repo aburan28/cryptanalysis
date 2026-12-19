@@ -724,14 +724,14 @@ mod tests {
         let net = BranchNet::new(ctx, anchor.t.clone(), anchor.g.clone(), vec![anchor.u.clone(); cols.s0]).unwrap();
         let (curve, pp, qq) = crate::cryptanalysis::ecc2k130_l12_real_columns::public_curve_and_target();
         let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, pp, qq);
-        let mut node = ctx.one();
+        let mut node = F2mElement::from_biguint(&BigUint::from(1u8), ctx.m);
         let mut bases = crate::cryptanalysis::ecc2k130_l12_profile_provider::profile_bases_at_node(
             ctx, &net, &mut enet, &cols, &node,
         ).unwrap();
-        let mut tries = 0;
+        let mut tries = 0u64;
         while bases.iter().any(|b| b.is_zero()) && tries < 32 {
             tries += 1;
-            node = ctx.add(&node, &ctx.one());
+            node = F2mElement::from_biguint(&BigUint::from(tries + 1), ctx.m);
             bases = crate::cryptanalysis::ecc2k130_l12_profile_provider::profile_bases_at_node(
                 ctx, &net, &mut enet, &cols, &node,
             ).unwrap();
@@ -780,14 +780,14 @@ mod tests {
         let net = BranchNet::new(ctx, anchor.t.clone(), anchor.g.clone(), vec![anchor.u.clone(); cols.s0]).unwrap();
         let (curve, pp, qq) = crate::cryptanalysis::ecc2k130_l12_real_columns::public_curve_and_target();
         let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, pp, qq);
-        let mut node = ctx.one();
+        let mut node = F2mElement::from_biguint(&BigUint::from(1u8), ctx.m);
         let mut bases = crate::cryptanalysis::ecc2k130_l12_profile_provider::profile_bases_at_node(
             ctx, &net, &mut enet, &cols, &node,
         ).unwrap();
-        let mut tries = 0;
+        let mut tries = 0u64;
         while bases.iter().any(|b| b.is_zero()) && tries < 32 {
             tries += 1;
-            node = ctx.add(&node, &ctx.one());
+            node = F2mElement::from_biguint(&BigUint::from(tries + 1), ctx.m);
             bases = crate::cryptanalysis::ecc2k130_l12_profile_provider::profile_bases_at_node(
                 ctx, &net, &mut enet, &cols, &node,
             ).unwrap();

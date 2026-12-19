@@ -1167,11 +1167,20 @@ mod tests {
         constant_units.dedup();
         assert_eq!(constant_units.len(), cols.s0);
         let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, p.clone(), q.clone());
-        let bases = family_profile_bases_at_node(
-            ctx, &data, &anchor, &bits, &mut enet, &cols, &ctx.one(), 1, 2,
+        let mut node = F2mElement::from_biguint(&BigUint::from(1u8), ctx.m);
+        let mut bases = family_profile_bases_at_node(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
         ).unwrap();
+        let mut tries = 0u64;
+        while bases.iter().any(|b| b.is_zero()) && tries < 32 {
+            tries += 1;
+            node = F2mElement::from_biguint(&BigUint::from(tries + 1), ctx.m);
+            bases = family_profile_bases_at_node(
+                ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+            ).unwrap();
+        }
         assert_eq!(bases.len(), 146);
-        let _ = ctx;
+        assert!(!bases.iter().any(|b| b.is_zero()), "no all-nonzero guarded node");
     }
 
     #[test]
@@ -1296,12 +1305,12 @@ mod tests {
         assert_eq!(net.series_length(), 3);
         assert_eq!(net.u.len(), 2);
         assert_ne!(net.u[0].coeff, net.u[1].coeff);
-        let mut node = ctx.one();
+        let mut node = F2mElement::from_biguint(&BigUint::from(1u8), ctx.m);
         let mut bases = branch_bases_at_node_guarded(ctx, &net, &node, 2);
-        let mut tries = 0;
+        let mut tries = 0u64;
         while bases.iter().any(|b| b.is_zero()) && tries < 16 {
             tries += 1;
-            node = ctx.add(&node, &ctx.one());
+            node = F2mElement::from_biguint(&BigUint::from(tries + 1), ctx.m);
             bases = branch_bases_at_node_guarded(ctx, &net, &node, 2);
         }
         assert_eq!(bases.len(), 8);
