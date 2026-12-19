@@ -654,8 +654,10 @@ impl KoblitzCurve {
         // Measured on this deployment: 4 walk threads beat 8 and 16 by 3-5x
         // (4 threads: 3.1-4.6ms; 8: 11.7-17.7ms; 16: 9.3-59.7ms under the
         // experiments pool; same ordering under the session's 8-CPU cgroup).
-        // More threads oversubscribe SMT siblings and co-tenant load, and
-        // spawn stagger dominates at small round counts.
+        // Re-measured at load ~100 (K34 sweep, interleaved 5 reps, bit-exact
+        // across caps): cap 4 med 10.1ms vs 8: 12.6, 16: 13.7, 32: 30.2 --
+        // the cap still holds. More threads oversubscribe SMT siblings and
+        // co-tenant load, and spawn stagger dominates at small round counts.
         let n_avail = std::thread::available_parallelism()
             .map(|n| n.get())
             .unwrap_or(4);
@@ -2680,7 +2682,23 @@ fn run_gpu_e2e_benchmark(n: u32, mod_full: u64, l: usize, cold_batch: usize, onl
     // sizes benefit (single-round sizes generate inline and would only
     // add a thread tail).
     let producer = if cold_batch >= 131_072 {
-        Some(spawn_cold_producer(&curve, cold_batch))
+        let p = spawn_cold_producer(&curve, cold_batch);
+        // K34: bounded pre-generation. Release two rounds up front so the
+        // producer free-runs through the setup window (build_geometric +
+        // context alloc + settle copy) and rounds 0-1 are ready when the
+        // cold phase starts, instead of the consumer blocking on it every
+        // round. Interleaved A/B at load ~100 (7 pairs): cold med 18.2ms vs
+        // 21.2ms paced (P=0); the la phase stops competing with the producer
+        // for CPU (6.6-14.0ms -> 5.9ms) and online_mean is unchanged. P=1
+        // and P=3 tied P=2 within noise; 2 matched the setup-window capacity
+        // probe (median 2 batches fit). Trailing unconsumed batches are
+        // bounded by the existing drop(tx_start) + stop tail.
+        for _ in 0..2 {
+            if p.tx_start.send(()).is_err() {
+                break;
+            }
+        }
+        Some(p)
     } else {
         None
     };
