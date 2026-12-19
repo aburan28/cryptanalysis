@@ -1043,9 +1043,30 @@ mod tests {
         ).unwrap();
         assert_eq!(got, ctx.one());
         let got_sys = projected_family_box_prefix_system(
-            ctx, &data, &anchor, &[term], &bx, 3, &ext, 0,
+            ctx, &data, &anchor, &[term.clone()], &bx, 3, &ext, 0,
         ).unwrap();
         assert_eq!(got_sys, ctx.one());
+        // A nonconstant branch-independent path value W(3e_0)(T): Project
+        // is constant 1 in weights, so recovery must output the sum of its
+        // truncated coefficient polynomial.
+        let map3 = AffineVectorMap::new(
+            vec![BigInt::from(3u8), BigInt::from(0u8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let term3 = AffineEdgeTerm {
+            ordinary: vec![map3],
+            quotients: vec![],
+            external: vec![],
+        };
+        let net_ref = build_family_branch_net_from_data(
+            ctx, &data, &anchor, 3, &[false],
+        ).unwrap();
+        let w3 = net_ref.w(&[3, 0]).unwrap();
+        let expected = w3.coeff.iter().fold(ctx.zero(), |a, c| ctx.add(&a, c));
+        let got3 = projected_family_box_prefix_value(
+            ctx, &data, &anchor, &[term3], &bx, 3, &ext,
+        ).unwrap();
+        assert_eq!(got3, expected);
     }
 
     #[test]
