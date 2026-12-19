@@ -1050,10 +1050,31 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
         for (int c = lane; c < nchk; c += 32) {
             uint64_t chk = s_checks[c];
             uint64_t m = 0ULL;
-            for (int j = 0; j < l; j++) { m |= (uint64_t)(__popcll(chk & cols[j]) & 1) << j; }
-            rowm[c] = m;
-            if (__popcll(chk & cst) & 1) my_rhs0 |= (1ULL << c);
-            if (__popcll(chk & S) & 1) my_rhsS |= (1ULL << c);
+            /* K48: under SMALL_N (n <= 32) cols[j], cst and S are field
+             * elements (< 2^n <= 2^32) and chk's high bits never survive the
+             * AND, so every parity here reduces to a 32-bit popcount:
+             * __popcll(x) & 1 == __popc((uint32_t)x) & 1 for all x < 2^32.
+             * The compiler expands 64-bit parity into a multi-instruction
+             * LOP3/SHF fold tree per column; native 32-bit POPC is one
+             * instruction. The l <= 32 test is warp-uniform (l is a kernel
+             * argument) and SMALL_N is a template constant, so the branch
+             * folds away for the n = 64 instantiation; the serial l > 32
+             * path keeps the verbatim 64-bit code below. */
+            if (SMALL_N && l <= 32) {
+                uint32_t chk32 = (uint32_t)chk;
+                uint32_t m32 = 0u;
+                for (int j = 0; j < l; j++) {
+                    m32 |= (__popc(chk32 & (uint32_t)cols[j]) & 1u) << j;
+                }
+                rowm[c] = m32;
+                if ((__popc(chk32 & (uint32_t)cst) & 1u) != 0) my_rhs0 |= (1ULL << c);
+                if ((__popc(chk32 & (uint32_t)S) & 1u) != 0) my_rhsS |= (1ULL << c);
+            } else {
+                for (int j = 0; j < l; j++) { m |= (uint64_t)(__popcll(chk & cols[j]) & 1) << j; }
+                rowm[c] = m;
+                if (__popcll(chk & cst) & 1) my_rhs0 |= (1ULL << c);
+                if (__popcll(chk & S) & 1) my_rhsS |= (1ULL << c);
+            }
         }
 /* Reduce rhs0 and rhsS bitmasks across warp */
 #pragma unroll
