@@ -4,1275 +4,1391 @@
 "t": 2,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 164,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 164
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 2,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 164,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 164
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 3,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 1184,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1184
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 3,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 6,
+"max_cols_to_solution": 1184,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1184
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 4,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 5018,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 5018
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 4,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 6,
+"max_cols_to_solution": 5018,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 5018
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 5,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 14813,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 14813
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 5,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 14813,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 14813
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 2,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 164,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 164
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 2,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 164,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 164
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 3,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 1184,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1184
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 3,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 6,
+"max_cols_to_solution": 1184,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1184
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 4,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 5066,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 5066
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 4,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 6,
+"max_cols_to_solution": 5066,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 5066
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 5,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 14846,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 14846
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 5,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 14846,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 14846
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 2,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 16,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 16
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 2,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 16,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 16
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 3,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 57,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 57
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 3,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 57,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 57
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 4,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 150,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 150
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 4,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 150,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 150
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 5,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 346,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 346
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 5,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 346,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 346
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 6,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 1182,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1182
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 6,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 1182,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1182
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 7,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 2629,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 2629
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 7,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 2629,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 2629
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 8,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 5034,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 5034
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 8,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 5034,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 5034
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 9,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 9220,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 9220
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 9,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 9220,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 9220
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 10,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 11861,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 11861
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 10,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 11861,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 11861
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 2,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 16,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 16
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 2,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 16,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 16
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 3,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 57,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 57
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 3,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 57,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 57
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 4,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 150,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 150
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 4,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 150,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 150
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 5,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 346,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 346
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 5,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 346,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 346
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 6,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 1182,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1182
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 6,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 1182,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1182
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 7,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 2628,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 2628
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 7,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 2628,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 2628
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 8,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 5034,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 5034
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 8,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 5034,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 5034
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 9,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 9184,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 9184
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 9,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 9184,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 9184
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 10,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 11824,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 11824
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 10,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 11824,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 11824
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 2,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 16,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 16
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 2,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 16,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 16
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 3,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 56,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 56
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 3,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 56,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 56
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 4,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 4,
+"degree_reached": 5,
+"max_cols_to_solution": 152,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 152
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 4,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 152,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 152
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 5,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 4,
+"degree_reached": 5,
+"max_cols_to_solution": 336,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 336
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 5,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 336,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 336
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 6,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 1223,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1223
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 6,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 1223,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1223
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 7,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 2303,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 2303
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 7,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 2303,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 2303
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 8,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 4786,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 4786
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 8,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 4786,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 4786
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 9,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 8639,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 8639
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 9,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 8639,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 8639
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 10,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 15744,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 15744
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 10,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 15744,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 15744
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 2,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 16,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 16
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 2,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 16,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 16
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 3,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 56,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 56
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 3,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 56,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 56
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 4,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 4,
+"degree_reached": 5,
+"max_cols_to_solution": 152,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 152
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 4,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 152,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 152
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 5,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 4,
+"degree_reached": 5,
+"max_cols_to_solution": 336,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 336
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 5,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 336,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 336
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 6,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 1223,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1223
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 6,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 1223,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1223
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 7,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 2303,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 2303
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 7,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 2303,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 2303
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 8,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 4786,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 4786
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 8,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 4786,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 4786
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 9,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 8639,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 8639
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 9,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 8639,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 8639
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 10,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 15744,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 15744
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 10,
 "kind": "torus",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 15744,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 15744
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 2,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 37,
 "timed_out": false,
-"engine": "f4",
-"max_cols_to_solution": 37
+"engine": "f4"
 },
 {
 "m": 2,
 "t": 2,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 37,
 "timed_out": false,
-"engine": "f4",
-"max_cols_to_solution": 37
+"engine": "f4"
 },
 {
 "m": 2,
 "t": 3,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 4,
+"degree_reached": 5,
+"max_cols_to_solution": 137,
 "timed_out": false,
-"engine": "f4",
-"max_cols_to_solution": 137
+"engine": "f4"
 },
 {
 "m": 2,
 "t": 3,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 137,
 "timed_out": false,
-"engine": "f4",
-"max_cols_to_solution": 137
+"engine": "f4"
 },
 {
 "m": 2,
 "t": 4,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 4,
+"degree_reached": 6,
+"max_cols_to_solution": 282,
 "timed_out": false,
-"engine": "f4",
-"max_cols_to_solution": 282
+"engine": "f4"
 },
 {
 "m": 2,
 "t": 4,
 "kind": "torus",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 4,
+"degree_reached": 4,
+"max_cols_to_solution": 282,
 "timed_out": false,
-"engine": "f4",
-"max_cols_to_solution": 282
+"engine": "f4"
 },
 {
 "m": 3,
 "t": 2,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 6,
+"max_cols_to_solution": 168,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 168
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 2,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 6,
+"max_cols_to_solution": 168,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 168
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 3,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 1196,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1196
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 3,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 6,
+"max_cols_to_solution": 1196,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1196
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 4,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 5088,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 5088
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 4,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 6,
+"max_cols_to_solution": 5088,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 5088
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 5,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 11296,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 11296
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 5,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 11296,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 11296
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 2,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 6,
+"max_cols_to_solution": 168,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 168
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 2,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 6,
+"max_cols_to_solution": 168,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 168
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 3,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 1200,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1200
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 3,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 6,
+"max_cols_to_solution": 1200,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 1200
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 4,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 5065,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 5065
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 4,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 6,
+"max_cols_to_solution": 5065,
 "timed_out": false,
-"engine": "tower",
-"max_cols_to_solution": 5065
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 5,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "planted",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 11318,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 11318
+"engine": "tower"
 },
 {
 "m": 3,
 "t": 5,
 "kind": "isogeny",
 "control": "null",
-"target": "",
+"target": "random",
 "Dmax": 6,
+"degree_reached": 7,
+"max_cols_to_solution": 11318,
 "timed_out": true,
-"engine": "tower",
-"max_cols_to_solution": 11318
+"engine": "tower"
 },
 {
 "m": 2,
 "t": 2,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 42,
 "timed_out": false,
-"engine": "f4",
-"max_cols_to_solution": 42
+"engine": "f4"
 },
 {
 "m": 2,
 "t": 2,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 42,
 "timed_out": false,
-"engine": "f4",
-"max_cols_to_solution": 42
+"engine": "f4"
 },
 {
 "m": 2,
 "t": 3,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 6,
+"max_cols_to_solution": 145,
 "timed_out": false,
-"engine": "f4",
-"max_cols_to_solution": 145
+"engine": "f4"
 },
 {
 "m": 2,
 "t": 3,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 145,
 "timed_out": false,
-"engine": "f4",
-"max_cols_to_solution": 145
+"engine": "f4"
 },
 {
 "m": 2,
 "t": 4,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "planted",
 "Dmax": 5,
+"degree_reached": 7,
+"max_cols_to_solution": 326,
 "timed_out": false,
-"engine": "f4",
-"max_cols_to_solution": 326
+"engine": "f4"
 },
 {
 "m": 2,
 "t": 4,
 "kind": "isogeny",
 "control": "tower",
-"target": "",
+"target": "random",
 "Dmax": 5,
+"degree_reached": 5,
+"max_cols_to_solution": 326,
 "timed_out": false,
-"engine": "f4",
-"max_cols_to_solution": 326
+"engine": "f4"
 }
 ]

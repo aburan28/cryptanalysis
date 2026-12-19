@@ -122,6 +122,8 @@ $B --p 2147483647 --kinds torus --m 2 \
    --ladder-t none --engine tower --budget 20
 ```
 
+**PDF / store note.** `REPORT.pdf` is generated from `REPORT.md` + the SVG figure but is **not committed**: it exceeds the in-Git data threshold (`tools/artifacts`), and the S3 artifact store is unreachable in this environment (no AWS CLI / credentials), so it cannot be pushed to the store either. The committed `figures/solving_degree_vs_depth.svg` (vector) and `.png` (39 KiB) carry the graph; regenerate the PDF with `pandoc REPORT.md` + headless Chrome. Recorded blocker, consistent with prior studies' `await S3 access`.
+
 Data: `data/*.jsonl`, consolidated in `data/consolidated.json`. Figure:
 `figures/solving_degree_vs_depth.svg` / `.png`. Protocol frozen in
 `PROTOCOL.md`.
