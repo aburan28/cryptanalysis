@@ -67,6 +67,33 @@ mod pclmul {
         }
         x
     }
+
+    /// Branchless reduction for a binomial low part, `mod_low == x^k + 1`
+    /// with `2k <= n` (the Koblitz benchmark moduli `x^29+x^2+1` and
+    /// `x^23+x^5+1` are both of this form). The product `a*b` for `n <= 32`
+    /// fits the 64-bit `clmul_lo`, and each fold `(t << k) ^ t` is then a
+    /// shift-XOR instead of a second CLMUL. After two folds the value is
+    /// provably below `2^n` (fold 1 leaves `< 2^(n+k)`, fold 2 `< 2^n` since
+    /// `2k <= n`); the third fold is a no-op kept as a safety margin.
+    /// Bit-identical to `mul_n32` for the same inputs.
+    #[target_feature(enable = "pclmulqdq")]
+    pub unsafe fn mul_n32_binom(a: u64, b: u64, n: u32, mask: u64, k: u32) -> u64 {
+        let x = clmul_lo(a, b);
+        let r1 = (x & mask) ^ ((x >> n) << k) ^ (x >> n);
+        let r2 = (r1 & mask) ^ ((r1 >> n) << k) ^ (r1 >> n);
+        (r2 & mask) ^ ((r2 >> n) << k) ^ (r2 >> n)
+    }
+
+    /// Branchless reduction for a sparse low part, `deg(mod_low) <= n/2`.
+    /// Fold 1 leaves `< 2^(n+d)`, fold 2 `< 2^n` since `2d <= n`; the third
+    /// fold is a no-op safety margin. Bit-identical to `mul_n32`.
+    #[target_feature(enable = "pclmulqdq")]
+    pub unsafe fn mul_n32_sparse(a: u64, b: u64, n: u32, mask: u64, mod_low: u64) -> u64 {
+        let x = clmul_lo(a, b);
+        let r1 = (x & mask) ^ clmul_lo(x >> n, mod_low);
+        let r2 = (r1 & mask) ^ clmul_lo(r1 >> n, mod_low);
+        (r2 & mask) ^ clmul_lo(r2 >> n, mod_low)
+    }
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -75,6 +102,10 @@ struct Gf2n {
     mod_full: u64,
     mod_low: u64,
     mask: u64,
+    /// 0 = generic CLMUL reduction loop; 1 = binomial fold (`spec_k` = k);
+    /// 2 = sparse CLMUL folds. See `pclmul::mul_n32_binom`/`mul_n32_sparse`.
+    spec: u8,
+    spec_k: u32,
 }
 
 impl Gf2n {
@@ -86,11 +117,31 @@ impl Gf2n {
         let mask = (1u64 << n) - 1;
         let mod_low = mod_full & mask;
         assert_eq!(mod_full >> n, 1, "mod_full must have degree n");
+        // Choose a branchless specialization when the reduction folds are
+        // provably exact in two steps (plus a no-op third fold):
+        //   binomial mod_low = x^k+1 with 2k <= n  -> shift-XOR folds;
+        //   deg(mod_low) <= n/2                    -> CLMUL folds.
+        // Everything else keeps the generic loop.
+        let deg_low = 64 - mod_low.leading_zeros();
+        let (spec, spec_k) = if mod_low.count_ones() == 2 && (mod_low & 1) != 0 {
+            let k = deg_low - 1;
+            if 2 * k <= n {
+                (1, k)
+            } else {
+                (0, 0)
+            }
+        } else if mod_low != 0 && deg_low - 1 <= n / 2 {
+            (2, 0)
+        } else {
+            (0, 0)
+        };
         Self {
             n,
             mod_full,
             mod_low,
             mask,
+            spec,
+            spec_k,
         }
     }
 
@@ -99,7 +150,13 @@ impl Gf2n {
         #[cfg(target_arch = "x86_64")]
         if self.n <= 32 && pclmul::available() {
             // SAFETY: the runtime feature check above guarantees pclmulqdq.
-            return unsafe { pclmul::mul_n32(a, b, self.n, self.mask, self.mod_low) };
+            return unsafe {
+                match self.spec {
+                    1 => pclmul::mul_n32_binom(a, b, self.n, self.mask, self.spec_k),
+                    2 => pclmul::mul_n32_sparse(a, b, self.n, self.mask, self.mod_low),
+                    _ => pclmul::mul_n32(a, b, self.n, self.mask, self.mod_low),
+                }
+            };
         }
         let mut r = 0u64;
         let hi_bit = 1u64 << (self.n - 1);
