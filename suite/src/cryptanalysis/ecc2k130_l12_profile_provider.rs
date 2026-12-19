@@ -10,6 +10,7 @@
 use num_bigint::{BigInt, BigUint};
 use num_traits::Zero;
 
+use crate::binary_ecc::curve::{BinaryCurve, BinaryPoint};
 use crate::binary_ecc::f2m::F2mElement;
 use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
 use crate::cryptanalysis::ecc2k130_l12_branch::BranchNet;
@@ -29,7 +30,14 @@ use crate::cryptanalysis::ecc2k130_l12_qexpansion::LtSign;
 use crate::cryptanalysis::ecc2k130_l12_section7_bridge::Section7BoxConfig;
 use crate::cryptanalysis::ecc2k130_l12_scalarbox::packed_box_power_sum_f2m_crt_section7_checked_with_limit;
 use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+use crate::cryptanalysis::ecc2k130_l12_marks::choose_marks;
+use crate::cryptanalysis::ecc2k130_l12_real_columns::{
+    chart_input_from_points, shifted_columns_chart_xy,
+};
 use crate::cryptanalysis::ecc2k130_l12_series::{lambda_t, F2Series};
+use crate::cryptanalysis::ecc2k130_l12_solve::{
+    solve_anchor_series, solve_branch_u_series, AnchorTarget,
+};
 
 /// Deterministic expansion of all four regular-quotient mode choices at
 /// each quotient factor: `Gb` with `eta=0`, `Gb` with `eta=1`, `Lt+`, `Lt-`.
@@ -140,6 +148,54 @@ fn eval_series_at<'a>(ctx: F2Ctx<'a>, f: &F2Series<'a>, x: &F2mElement) -> F2mEl
         acc = ctx.add(&acc, c);
     }
     acc
+}
+
+/// Evaluate `guard K f = trunc (K+1) f + X^(K+1)` at a nonzero scalar node.
+/// This mirrors `ECSolve.Expand.guard` / `slotPolys`; the added monomial
+/// keeps every guarded slot polynomial nonzero even when the underlying
+/// series vanishes.
+pub fn eval_series_guarded_at_node(
+    ctx: F2Ctx<'_>,
+    f: &F2Series<'_>,
+    node: &F2mElement,
+    precision_k: usize,
+) -> F2mElement {
+    let mut acc = eval_series_at(ctx, &f.truncate(precision_k + 1, ctx), node);
+    let xk1 = if precision_k == usize::MAX {
+        ctx.zero()
+    } else {
+        ctx.pow(node, &BigUint::from((precision_k + 1) as u64))
+    };
+    acc = ctx.add(&acc, &xk1);
+    acc
+}
+
+/// Guarded version of `branch_bases_at_node`: each slot series is
+/// truncated to degree `precision_k` and augmented by `X^(precision_k+1)`,
+/// matching Lean `Expand.slotPolys`.
+pub fn branch_bases_at_node_guarded(
+    ctx: F2Ctx<'_>,
+    net: &BranchNet<'_>,
+    node: &F2mElement,
+    precision_k: usize,
+) -> Vec<F2mElement> {
+    let mut out = Vec::new();
+    out.push(eval_series_guarded_at_node(ctx, &net.t, node, precision_k));
+    out.push(eval_series_guarded_at_node(ctx, &net.g, node, precision_k));
+    for u in &net.u {
+        out.push(eval_series_guarded_at_node(ctx, u, node, precision_k));
+    }
+    for th in &net.theta {
+        out.push(eval_series_guarded_at_node(ctx, th, node, precision_k));
+    }
+    for row in &net.theta_pairs {
+        for th in row {
+            out.push(eval_series_guarded_at_node(ctx, th, node, precision_k));
+        }
+    }
+    let lam = lambda_t(&net.t);
+    out.push(eval_series_guarded_at_node(ctx, &lam, node, precision_k));
+    out
 }
 
 /// Branch-net scalar bases at an interpolation node, in exactly the order
@@ -268,6 +324,62 @@ pub fn external_column_bases(
     Ok(out)
 }
 
+/// Build one genuine Lean `Family`-style branch path for the shifted real
+/// column family.
+///
+/// This constructs the chart input from `(curve, P, Q)`, chooses a valid
+/// distinct seed array, solves the anchor series at the chart destination
+/// coefficients, and solves one `U_i` series for every non-anchor column at
+/// its chart abscissa.  The returned `BranchNet` has the dimension
+/// `columns.s0 == 3d-1` used by the packed-term provider.
+pub fn build_family_branch_net<'a>(
+    ctx: F2Ctx<'a>,
+    curve: &BinaryCurve,
+    p: &BinaryPoint,
+    q: &BinaryPoint,
+    columns: &ShiftedColumns,
+    len: usize,
+    branch_bits: &[bool],
+) -> Result<BranchNet<'a>, String> {
+    if len == 0 {
+        return Err("family branch series length must be positive".into());
+    }
+    let expected_bits = columns.s0.saturating_sub(1);
+    if branch_bits.len() != expected_bits {
+        return Err(format!(
+            "family branch bits length {} != expected {}",
+            branch_bits.len(), expected_bits
+        ));
+    }
+    let chart = chart_input_from_points(ctx, curve, p, q)?;
+    let marks = choose_marks(ctx, columns.s0)?;
+    let target = AnchorTarget {
+        a: chart.a.clone(),
+        r0: chart.r.clone(),
+        s: chart.s.clone(),
+    };
+    let anchor = solve_anchor_series(ctx, &marks[0], &target, len)?;
+    let chart_xy = shifted_columns_chart_xy(ctx, curve, p, q, &chart, columns)?;
+    let mut u = Vec::with_capacity(columns.s0);
+    u.push(anchor.u.clone());
+    for i in 1..columns.s0 {
+        let x_i = &chart_xy[i].0;
+        let ui = solve_branch_u_series(
+            ctx,
+            &marks[i],
+            branch_bits[i - 1],
+            &marks[0].zeta,
+            &anchor.u,
+            &anchor.g,
+            &anchor.t,
+            x_i,
+            len,
+        )?;
+        u.push(ui);
+    }
+    BranchNet::new(ctx, anchor.t, anchor.g, u)
+}
+
 /// Assemble the complete scalar unit bases used by `packed_unit_forms`:
 /// branch theta/scale units at `node` first, then the constant external
 /// `Pullback.Bases.value` units for the shifted columns (singles followed by
@@ -282,6 +394,25 @@ pub fn profile_bases_at_node(
     let mut bases = branch_bases_at_node(ctx, net, node);
     let ext = external_column_bases(ctx, enet, columns)?;
     bases.extend(ext);
+    Ok(bases)
+}
+
+/// Guarded complete bases: branch slots from `branch_bases_at_node_guarded`
+/// and constant external units `c` guarded to `c + node^(precision_k+1)`.
+pub fn profile_bases_at_node_guarded(
+    ctx: F2Ctx<'_>,
+    net: &BranchNet<'_>,
+    enet: &mut crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2<'_>,
+    columns: &ShiftedColumns,
+    node: &F2mElement,
+    precision_k: usize,
+) -> Result<Vec<F2mElement>, String> {
+    let mut bases = branch_bases_at_node_guarded(ctx, net, node, precision_k);
+    let ext = external_column_bases(ctx, enet, columns)?;
+    let guard = ctx.pow(node, &BigUint::from((precision_k + 1) as u64));
+    for c in ext {
+        bases.push(ctx.add(&c, &guard));
+    }
     Ok(bases)
 }
 
@@ -377,6 +508,110 @@ mod tests {
     use crate::binary_ecc::f2m::IrreduciblePoly;
     use crate::cryptanalysis::ecc2k130_l12_marks::choose_marks;
     use crate::cryptanalysis::ecc2k130_l12_solve::{solve_anchor_series, AnchorTarget};
+
+    #[test]
+    fn builds_real_family_branch_net_for_real_ecc2k130_columns() {
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::{
+            build_ecc2k130_real_columns, public_curve_and_target,
+        };
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        let (curve, p, q) = public_curve_and_target();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let bits = vec![false; cols.s0 - 1];
+        let net = build_family_branch_net(ctx, &curve, &p, &q, &cols, 2, &bits).unwrap();
+        assert_eq!(net.dimension(), cols.s0);
+        assert_eq!(net.series_length(), 2);
+        assert_eq!(net.u.len(), cols.s0);
+        // The column units must be distinct (unlike the old repeated-anchor
+        // placeholder): the seeds are separated and the chart abscissae
+        // differ.
+        let mut constant_units: Vec<_> = net.u.iter().map(|s| s.coeff[0].clone()).collect();
+        constant_units.sort_by(|a, b| a.to_biguint().cmp(&b.to_biguint()));
+        constant_units.dedup();
+        assert_eq!(constant_units.len(), cols.s0);
+        let _ = ctx;
+    }
+
+    #[test]
+    fn builds_family_branch_net_from_scaled_curve_columns() {
+        use crate::binary_ecc::curve::{point_add, BinaryCurve, BinaryPoint};
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use crate::cryptanalysis::ecc2k130_l12_columns::build_shifted_columns;
+        use num_traits::One;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let curve = BinaryCurve {
+            m: 8,
+            irreducible: irr.clone(),
+            a: F2mElement::zero(8),
+            b: F2mElement::one(8),
+            generator: BinaryPoint::Infinity,
+            order: BigUint::zero(),
+            cofactor: num_bigint::BigUint::from(1u8),
+        };
+        let one = ctx.one();
+        let mut found = None;
+        'outer: for xi in 1u64..256 {
+            let x = F2mElement::from_biguint(&BigUint::from(xi), 8);
+            for yi in 0u64..256 {
+                let y = F2mElement::from_biguint(&BigUint::from(yi), 8);
+                let lhs = ctx.add(&ctx.square(&y), &ctx.mul(&x, &y));
+                let rhs = ctx.add(&ctx.mul(&ctx.square(&x), &x), &one);
+                if lhs != rhs { continue; }
+                let p = BinaryPoint::Affine { x: x.clone(), y: y.clone() };
+                let q = point_add(&curve, &p, &p);
+                if q == BinaryPoint::Infinity { continue; }
+                if let BinaryPoint::Affine { x: qx, .. } = &q {
+                    if qx.is_zero() || qx == &x { continue; }
+                }
+                found = Some((p, q));
+                break 'outer;
+            }
+        }
+        let (p, q) = found.expect("scaled curve points");
+        let image = |a: &num_bigint::BigInt, b: &num_bigint::BigInt| -> Option<F2mElement> {
+            let mut ap = BinaryPoint::Infinity;
+            let mut cur = p.clone();
+            let mut k = a.magnitude().clone();
+            while k > BigUint::zero() {
+                if (&k & BigUint::one()) == BigUint::one() { ap = point_add(&curve, &ap, &cur); }
+                cur = point_add(&curve, &cur, &cur);
+                k >>= 1u32;
+            }
+            if a.sign() == num_bigint::Sign::Minus { ap = crate::binary_ecc::curve::point_neg(&ap); }
+            let mut bq = BinaryPoint::Infinity;
+            let mut curq = q.clone();
+            let mut l = b.magnitude().clone();
+            while l > BigUint::zero() {
+                if (&l & BigUint::one()) == BigUint::one() { bq = point_add(&curve, &bq, &curq); }
+                curq = point_add(&curve, &curq, &curq);
+                l >>= 1u32;
+            }
+            if b.sign() == num_bigint::Sign::Minus { bq = crate::binary_ecc::curve::point_neg(&bq); }
+            match point_add(&curve, &ap, &bq) {
+                BinaryPoint::Infinity => None,
+                BinaryPoint::Affine { x, .. } => Some(x),
+            }
+        };
+        let cols = build_shifted_columns(1, 3, image).unwrap();
+        let net = build_family_branch_net(ctx, &curve, &p, &q, &cols, 3, &[false]).unwrap();
+        assert_eq!(net.dimension(), 2);
+        assert_eq!(net.series_length(), 3);
+        assert_eq!(net.u.len(), 2);
+        assert_ne!(net.u[0].coeff, net.u[1].coeff);
+        let mut node = ctx.one();
+        let mut bases = branch_bases_at_node_guarded(ctx, &net, &node, 2);
+        let mut tries = 0;
+        while bases.iter().any(|b| b.is_zero()) && tries < 16 {
+            tries += 1;
+            node = ctx.add(&node, &ctx.one());
+            bases = branch_bases_at_node_guarded(ctx, &net, &node, 2);
+        }
+        assert_eq!(bases.len(), 8);
+        assert!(!bases.iter().any(|b| b.is_zero()));
+    }
 
     #[test]
     fn profile_provider_builds_real_box_packed_terms_and_branch_bases() {

@@ -6,6 +6,7 @@ use num_traits::{One, Zero};
 
 use crate::binary_ecc::curve::{point_add, scalar_mul, BinaryCurve, BinaryPoint};
 use crate::binary_ecc::f2m::{F2mElement, IrreduciblePoly};
+use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
 use crate::cryptanalysis::ecc2k130_l12_columns::{build_shifted_columns, ShiftedColumns};
 use crate::cryptanalysis::ecc2k130_l12_digits::ecc2k130_formal_schedule;
 
@@ -52,6 +53,115 @@ fn signed_scalar_mul(curve: &BinaryCurve, pt: BinaryPoint, signed: &BigInt) -> B
     }
 }
 
+/// Lean `Normalize.input` chart data for the tangent-coordinate model at `P`.
+///
+/// The original binary curve is `y^2 + x y = x^3 + a2 x^2 + b` (so
+/// `a1 = 1`, `a3 = a4 = 0`, `a6 = b`).  This uses the exact Shift formulas
+/// from `certified/ECSolve/NormalizeShift.lean` / `Normalize.lean`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ChartInput {
+    pub a: F2mElement,
+    pub r: F2mElement,
+    pub s: F2mElement,
+    pub x: F2mElement,
+    pub y: F2mElement,
+    pub u0: F2mElement,
+    pub v0: F2mElement,
+    pub k: F2mElement,
+}
+
+/// Construct the Lean tangent-coordinate chart input from a point `P` and
+/// another affine point `Q` on `y^2 + x y = x^3 + a2 x^2 + b`.
+pub fn chart_input_from_points(
+    ctx: F2Ctx<'_>,
+    curve: &BinaryCurve,
+    p: &BinaryPoint,
+    q: &BinaryPoint,
+) -> Result<ChartInput, String> {
+    let (u0, v0) = match p {
+        BinaryPoint::Affine { x, y } => (x.clone(), y.clone()),
+        BinaryPoint::Infinity => return Err("chart anchor P is infinity".into()),
+    };
+    if u0.is_zero() {
+        return Err("chart anchor P has x=0 (2P=O)".into());
+    }
+    let (xq, yq) = match q {
+        BinaryPoint::Affine { x, y } => (x.clone(), y.clone()),
+        BinaryPoint::Infinity => return Err("chart point Q is infinity".into()),
+    };
+    // General Shift.target coefficients for a1=1, a3=0, a4=0 in char 2.
+    let one = ctx.one();
+    let k = ctx.mul(&ctx.add(&ctx.square(&u0), &v0), &ctx.inv(&u0));
+    let r = one;
+    let a = u0.clone();
+    let s = ctx.add(
+        &ctx.add(&curve.a, &k),
+        &ctx.add(&u0, &ctx.square(&k)),
+    );
+    let chart_x = ctx.add(&xq, &u0);
+    let chart_y = ctx.add(
+        &ctx.add(&yq, &v0),
+        &ctx.mul(&k, &chart_x),
+    );
+    // Verify chart equation y'^2 + (r x' + a)y' = x'^3 + s x'^2.
+    let lhs = ctx.add(
+        &ctx.square(&chart_y),
+        &ctx.mul(&ctx.add(&ctx.mul(&r, &chart_x), &a), &chart_y),
+    );
+    let x2 = ctx.square(&chart_x);
+    let rhs = ctx.add(&ctx.mul(&x2, &chart_x), &ctx.mul(&s, &x2));
+    if lhs != rhs {
+        return Err("chart_input_from_points: Q does not satisfy chart equation".into());
+    }
+    Ok(ChartInput { a, r, s, x: chart_x, y: chart_y, u0, v0, k })
+}
+
+/// Recover the affine point of a signed lattice pair from its original curve
+/// coordinates, and map it into the chart coordinates stored in `chart`.
+pub fn chart_xy_for_lattice(
+    ctx: F2Ctx<'_>,
+    curve: &BinaryCurve,
+    p: &BinaryPoint,
+    q: &BinaryPoint,
+    chart: &ChartInput,
+    a: &BigInt,
+    b: &BigInt,
+) -> Result<(F2mElement, F2mElement), String> {
+    let ap = signed_scalar_mul(curve, p.clone(), a);
+    let bq = signed_scalar_mul(curve, q.clone(), b);
+    let pt = point_add(curve, &ap, &bq);
+    let (x, y) = match pt {
+        BinaryPoint::Affine { x, y } => (x, y),
+        BinaryPoint::Infinity => return Err("chart lattice point is infinity".into()),
+    };
+    let xp = ctx.add(&x, &chart.u0);
+    let yp = ctx.add(
+        &ctx.add(&y, &chart.v0),
+        &ctx.mul(&chart.k, &xp),
+    );
+    Ok((xp, yp))
+}
+
+/// Build the `s0 = 3d-1` chart abscissae of the shifted columns, plus the
+/// corresponding chart ordinates (all points are checked finite).
+pub fn shifted_columns_chart_xy(
+    ctx: F2Ctx<'_>,
+    curve: &BinaryCurve,
+    p: &BinaryPoint,
+    q: &BinaryPoint,
+    chart: &ChartInput,
+    columns: &ShiftedColumns,
+) -> Result<Vec<(F2mElement, F2mElement)>, String> {
+    let mut out = Vec::with_capacity(columns.s0);
+    for col in &columns.columns {
+        let (xp, yp) = chart_xy_for_lattice(
+            ctx, curve, p, q, chart, &col.shifted.0, &col.shifted.1,
+        )?;
+        out.push((xp, yp));
+    }
+    Ok(out)
+}
+
 /// Build the actual Section 5.1 shifted column family `d=4`, `B=2^34+1`
 /// using the published generator P and target Q on the real ECC2K-130 curve.
 pub fn build_ecc2k130_real_columns() -> Result<ShiftedColumns, String> {
@@ -72,6 +182,18 @@ pub fn build_ecc2k130_real_columns() -> Result<ShiftedColumns, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn real_chart_input_satisfies_normalized_equation() {
+        let (curve, p, q) = public_curve_and_target();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let chart = chart_input_from_points(ctx, &curve, &p, &q).unwrap();
+        assert!(!chart.a.is_zero());
+        assert!(!chart.r.is_zero());
+        assert!(!chart.s.is_zero());
+        assert!(!chart.x.is_zero());
+    }
 
     #[test]
     fn net_matches_chart_grid_rule_on_scaled_curve() {
