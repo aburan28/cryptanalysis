@@ -62,6 +62,51 @@ cost the note did not name.
 **Class:** engineering (instructions fell, algorithm unchanged). Ratchet: the
 decomposition kernel is 1.47% fewer instructions per run.
 
+## Increment 3 (2026-12-19): log/antilog-table inversion in the in-memory IC pipeline (PR pending)
+
+**Question:** the in-memory `koblitz_index_calculus` pipeline (binary-subspace
+factor base + mitm oracle + walk collector), profiled on the `ecc2-131` scaled
+analogue at degree 23 (`ca-icx run ecc2-131 --degree 23`). The profile put
+**62% of cycles in `Gf2::inv`** (the GF(2^n) inversion inside the Itoh–Tsujii
+chain), called from `PairTable::build_filtered`'s ~|F|²/2 affine pair-adds and
+the decomposition.
+
+**Optimization:** lazy discrete-log tables in `semaev_decomp::Gf2`. For a
+generator `g`, `alog[i] = g^i` and `log[alog[i]] = i`, so
+`a^{-1} = alog[(2^n-1 - log[a]) mod (2^n-1)]` — one lookup pair instead of the
+chain. Built once per field (cached with the reduction tables) for
+`n ≤ LOG_TABLE_MAX_N = 25`; above that (where the `2^n`-entry build and memory
+would not pay off) `inv` falls back to the chain unchanged. Same field, same
+inverses — `inv` is the same function, only faster.
+
+**Measured (perf stat instruction counts — the deterministic measure; 3
+alternating pairs, non-overlapping groups):**
+
+| arm | instructions (n=23 analogue) |
+|---|---|
+| baseline (increment 2) | ~7.677B (7,675M – 7,680M) |
+| candidate (tables) | ~3.211B (3,205M – 3,218M) |
+| **reduction** | **~58%** |
+
+Post-fix profile: `Gf2::inv` self fell 62% → 5%; the cost moved to
+`FastCurve::add` field arithmetic (39% self) and `PairTable::build_filtered`
+(25% self) — the next targets. The one-time table build shows as ~10% of this
+short run and amortises on longer runs. Wall 0:02 → 0:01 under the current
+machine load (coarse; instruction counts are the reliable measure).
+
+**Correctness:** the IC run recovers the same log — `S = 4.117e3`,
+`verified=true` (scalar replay) — and 111 semaev tests pass including the
+quartic-route inversion check on tiny fields. `n ≤ 1` and `n > 25` fall back
+to the chain (the degenerate `n = 1` group is left to it).
+
+**Files changed:**
+- `suite/src/cryptanalysis/semaev_decomp.rs` — `Gf2Tables.log/alog` +
+  `build_log_alog` + the `inv` table path + `LOG_TABLE_MAX_N`.
+
+**Class:** engineering (instructions fell ~58%, algorithm and answers
+unchanged). Ratchet: the in-memory IC pipeline is ~58% fewer instructions per
+run at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
