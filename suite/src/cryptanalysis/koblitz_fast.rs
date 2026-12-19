@@ -218,6 +218,32 @@ impl FastCurve {
         FastPoint::affine(x3, y3)
     }
 
+    /// The pair-table key of `p + q` — `pack() >> 1`, the abscissa plus one
+    /// (zero reserved for O) — without computing the ordinate. The pair table
+    /// keys every sum by its abscissa alone and the probe looks it up the same
+    /// way, so the `y3` multiplication in [`Self::add_with_lambda`] is work
+    /// spent on nothing here. Same degenerate case analysis as [`Self::add`];
+    /// `None` is the point at infinity.
+    pub fn add_abscissa_key(&self, p: FastPoint, q: FastPoint) -> Option<u64> {
+        if p.infinity {
+            return if q.infinity { None } else { Some(q.x + 1) };
+        }
+        if q.infinity {
+            return Some(p.x + 1);
+        }
+        if p.x == q.x {
+            if p.y ^ q.y == p.x {
+                return None;
+            }
+            let d = self.double(p);
+            return if d.infinity { None } else { Some(d.x + 1) };
+        }
+        let f = &self.field;
+        let lambda = f.mul(p.y ^ q.y, f.inv(p.x ^ q.x));
+        let x3 = f.sqr(lambda) ^ lambda ^ p.x ^ q.x ^ self.a;
+        Some(x3 + 1)
+    }
+
     /// `P + Q`.
     pub fn add(&self, p: FastPoint, q: FastPoint) -> FastPoint {
         if p.infinity {
