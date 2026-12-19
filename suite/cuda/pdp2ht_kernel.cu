@@ -120,6 +120,23 @@ __device__ __forceinline__ uint64_t gf_mul(uint64_t a, uint64_t b, int n, uint64
     if constexpr (SMALL_N) {
         /* n <= 32: product fits in 64 bits, single clmad.lo.u64 per step */
         uint64_t x = clmul64_lo(a, b);
+        if constexpr (SPARSE4) {
+            /* K14: the launcher is the sole gatekeeper. <true,true> is only
+             * ever instantiated when mod_low passes the full four-term gate
+             * (mod != 0, popcount == 4, deg_mod <= n/2, n < 32,
+             * n + deg_mod <= 33) and receives mod_low as its mod argument,
+             * so the runtime gate chain below is unreachable in this
+             * instantiation and every gf_mul goes straight to the shift-XOR
+             * network. Dropping the per-call re-check removes the deg_mod
+             * computation, the binomial gate, the degree gates and their
+             * branches from every gf_mul site (executed-inst profile of the
+             * n=19 cold launch: BRA 12.3% + ISETP 7.2% + BSSY/BSYNC 3.4%,
+             * CLMAD only 1.7%). A host/kernel gate divergence would be a
+             * correctness bug now, so the gate-boundary diff harness
+             * (28 cases incl. n+d=33/34, n=32, popcount-3/5 fall-through)
+             * and the bit-exact E2E oracles are the regression net. */
+            return gf_mul_sparse4(x, n, mod, mask);
+        }
         /* Branchless specialization chosen by a warp-uniform predicate on
          * (n, mod), mirroring the CPU-side Gf2n specializations in
          * pdp2ht_koblitz_e2e.rs. For the Koblitz benchmark moduli exactly
@@ -155,7 +172,12 @@ __device__ __forceinline__ uint64_t gf_mul(uint64_t a, uint64_t b, int n, uint64
                 uint32_t m32 = (uint32_t)mask;
                 uint32_t t1 = (xl >> n) | (xh << (32 - n));
                 uint32_t r1 = (xl & m32) ^ (t1 << k) ^ t1;
-                uint32_t t2 = r1 >> n;
+                /* K15b: (xl & m32) < 2^n and t1 < 2^n, so r1 >> n ==
+                 * (t1 << k) >> n == t1 >> (n - k): the second-round
+                 * quotient comes straight from t1, one dependency level
+                 * earlier than r1. deg(t1) <= n-2 and k <= 33-n keep
+                 * t1 << k inside uint32, so the shift identity is exact. */
+                uint32_t t2 = t1 >> (n - k);
                 return (uint64_t)((r1 & m32) ^ (t2 << k) ^ t2);
             }
         }
