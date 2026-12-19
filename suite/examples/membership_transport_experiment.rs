@@ -1,12 +1,14 @@
-//! Deterministic, small membership/transport diagnostics for PROTOCOL_V2.md.
+//! Stage-0 arithmetic smoke test, F1T toy fixture ell = 73; no gate evidence.
 //!
-//! This is deliberately not the F1--F5 panel.  It uses a tiny prime-order
-//! multiplicative subgroup so relation composition, exact rank, every cost
-//! bucket, and source-group target verification can be checked exhaustively.
-//! A6 is a homomorphism transport fixture, not a native isogeny walk.
+//! This is deliberately not the F1--F5 panel. It uses a tiny prime-order
+//! multiplicative subgroup so relation composition, exact dense rank, every
+//! cost bucket, and known-answer arithmetic can be checked exhaustively.
+//! A5 uses scalar orbits, and A6 is a scalar homomorphism known-answer fixture;
+//! neither is a registered geometric mechanism or a native isogeny walk.
 //!
 //! Run `cargo run --example membership_transport_experiment` for JSON, or
-//! append `replay` to run the complete diagnostic twice and compare bytes.
+//! append `replay` to run the complete diagnostic twice and compare every hash
+//! and counter, the serialized bytes, and available RSS measurements.
 
 #![forbid(unsafe_code)]
 
@@ -16,6 +18,7 @@ use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::env;
+use std::process::Command;
 
 const P: u64 = 168_631;
 const ELL: u64 = 73;
@@ -34,14 +37,28 @@ const BUCKETS: [&str; 9] = [
     "verify",
     "mem.peak",
 ];
-const BLOCKED_SCOPES: [&str; 7] = [
+const BLOCKED_SCOPES: [&str; 21] = [
     "full F1-F5 ladders",
+    "C0",
     "G0",
     "G1-G5",
+    "A1 registered-family mechanism",
     "A3",
     "A4",
+    "A5 registered-family mechanism",
+    "A6(i) implementation-matrix row",
+    "all gated implementation-matrix rows",
+    "B1",
+    "B2",
+    "B3",
+    "kappa-hat",
+    "Stage-0 protocol replay round trip",
+    "L0-L10 as protocol gate certificates",
     "full native isogeny walks",
+    "registered rational 2/3-isogeny certificates",
     "rho",
+    "G0/G1-G5 exponent claims",
+    "G0/G1-G5 constant claims",
 ];
 
 fn sha256(parts: &[&[u8]]) -> [u8; 32] {
@@ -60,8 +77,8 @@ fn master_seed() -> [u8; 32] {
     sha256(&[b"mt-panel-v2|public|instance|small-master"])
 }
 
-fn freeze_hash() -> [u8; 32] {
-    sha256(&[b"membership-transport-small-diagnostics-v2|A1,A2,A5,A6"])
+fn diagnostic_config_hash() -> [u8; 32] {
+    sha256(&[b"membership-transport-stage0-arithmetic-smoke-v3|A1,A2,A5,A6"])
 }
 
 fn public_seed(domain: &str, label: &str) -> [u8; 32] {
@@ -73,13 +90,20 @@ fn public_seed(domain: &str, label: &str) -> [u8; 32] {
     ])
 }
 
-fn sub_seed(label: &str, holdout: bool) -> [u8; 32] {
+fn sub_seed(label: &str, public_synthetic: bool) -> [u8; 32] {
     // These are public synthetic replay streams, never evaluator-custody holdouts.
-    public_seed(if holdout { "instance" } else { "probe" }, label)
+    public_seed(
+        if public_synthetic {
+            "instance"
+        } else {
+            "probe"
+        },
+        label,
+    )
 }
 
 fn rng(label: &str) -> ChaCha20Rng {
-    ChaCha20Rng::from_seed(sub_seed(label, label.starts_with("holdout/")))
+    ChaCha20Rng::from_seed(sub_seed(label, label.starts_with("public-synthetic/")))
 }
 
 fn uniform_nonzero(rng: &mut ChaCha20Rng, modulus: u64) -> u64 {
@@ -256,6 +280,46 @@ fn inv_mod(a: u64, modulus: u64) -> u64 {
     old_s.rem_euclid(i128::from(modulus)) as u64
 }
 
+fn gcd(mut a: u64, mut b: u64) -> u64 {
+    while b != 0 {
+        (a, b) = (b, a % b);
+    }
+    a
+}
+
+fn pocklington_p_certificate() -> Value {
+    // p - 1 is completely factored, so the factored part F = p - 1 > sqrt(p).
+    // Each prime divisor has an explicit Pocklington base and gcd witness.
+    let prime_factors = [2u64, 3, 5, 7, 11, ELL];
+    assert_eq!(prime_factors.iter().product::<u64>(), P - 1);
+    let witnesses: Vec<Value> = prime_factors
+        .iter()
+        .map(|&q| {
+            let a = (2..P)
+                .find(|&a| pow_mod(a, P - 1, P) == 1 && gcd(pow_mod(a, (P - 1) / q, P) - 1, P) == 1)
+                .expect("Pocklington witness for fully factored p - 1");
+            json!({
+                "prime_factor": q,
+                "base": a,
+                "base_pow_p_minus_1_mod_p": pow_mod(a, P - 1, P),
+                "gcd_base_pow_p_minus_1_over_q_minus_1_p": gcd(
+                    pow_mod(a, (P - 1) / q, P) - 1,
+                    P,
+                ),
+            })
+        })
+        .collect();
+    json!({
+        "method": "Pocklington; complete factorization of p - 1",
+        "p_minus_1_factorization": "2 * 3 * 5 * 7 * 11 * 73",
+        "factored_part": P - 1,
+        "factored_part_exceeds_sqrt_p": true,
+        "witnesses": witnesses,
+        "gate_certificate": false,
+        "note": "arithmetic fixture certificate only; protocol L0 remains blocked",
+    })
+}
+
 #[derive(Clone, Debug)]
 struct Group {
     p: u64,
@@ -389,17 +453,29 @@ impl Registry {
     }
 
     fn json(&self) -> Value {
+        let target_salt = sub_seed("target/small/T1", false);
         json!({
-            "schema": "membership-transport-small-registry/v2",
-            "family": "F1T toy fixture; arithmetic diagnostics only",
+            "schema": "membership-transport-stage0-arithmetic-smoke-registry/v3",
+            "title": "Stage-0 arithmetic smoke test, F1T toy fixture ell = 73; no gate evidence",
+            "family": "F1T toy fixture; Stage-0 arithmetic/bookkeeping smoke only",
+            "registered_panel_size": false,
+            "size_note": "7-bit toy group; registered F1T k in {40,...,64} is not exercised",
             "p": self.group.p,
             "ell": self.group.ell,
             "cofactor": self.group.cofactor,
+            "pocklington_p": pocklington_p_certificate(),
             "g": self.group.g,
+            "g_order_check": "g^73 = 1",
+            "g_order_exact": has_exact_order(self.group.g, self.group.ell, self.group.p),
             "base": self.base,
+            "base_exponents": BASE_EXPONENTS,
+            "base_law": "B = {g, g^2, g^3, g^5}",
             "large_primes": self.large_primes,
+            "large_prime_exponents": LP_EXPONENTS,
+            "large_prime_law": "L = {g^q : q prime, 7 <= q <= 31}; fixed synthetic labels, L != U\\B",
             "master_seed": hex(&master_seed()),
-            "config_freeze_hash": hex(&freeze_hash()),
+            "diagnostic_config_hash": hex(&diagnostic_config_hash()),
+            "config_freeze_status": "not frozen; diagnostic_config_hash is not protocol H_cfg",
             "prng": "rand_chacha::ChaCha20Rng (ChaCha20)",
             "seed_derivation": "SHA256('mt-panel-v2|public|' || domain || '|' || label)",
             "custody": "public synthetic streams only; not panel holdout evidence",
@@ -407,14 +483,18 @@ impl Registry {
                 "label": format!("tune/F1T/small/{i}"),
                 "seed": hex(&sub_seed(&format!("tune/F1T/small/{i}"), false)),
             })).collect::<Vec<_>>(),
-            "holdout_seeds": (0..3).map(|j| json!({
-                "label": format!("holdout/F1T/small/{j}"),
-                "seed": hex(&sub_seed(&format!("holdout/F1T/small/{j}"), true)),
+            "public_synthetic_seeds": (0..3).map(|j| json!({
+                "label": format!("public-synthetic/F1T/small/{j}"),
+                "seed": hex(&sub_seed(&format!("public-synthetic/F1T/small/{j}"), true)),
             })).collect::<Vec<_>>(),
-            "targets": self.targets.iter().map(|t| json!({
-                "law": "T1 sealed in this local fixture; planted log is evaluator-only",
+            "target_commitment_salt": hex(&target_salt),
+            "targets": self.targets.iter().enumerate().map(|(index, t)| json!({
+                "target_index": index,
+                "law": "public-stream fixture; x trivially recoverable",
                 "h": t.value,
+                "public_planted_log": t.planted_log,
                 "commitment_sha256": t.commitment,
+                "commitment_law": "SHA256(x_le_u64 || target_commitment_salt)",
             })).collect::<Vec<_>>(),
         })
     }
@@ -796,6 +876,23 @@ fn relation_hash(rows: &[Relation]) -> String {
     hex(&h.finalize())
 }
 
+fn relation_identity(row: &Relation) -> (Vec<(usize, u64)>, u64, u64) {
+    // Duplicate accounting is by the verified LP-free equation, not by the
+    // probe sources that happened to produce it.
+    (
+        row.base.iter().map(|(&i, &c)| (i, c)).collect(),
+        row.h,
+        row.rhs,
+    )
+}
+
+fn distinct_relation_count(rows: &[Relation]) -> usize {
+    rows.iter()
+        .map(relation_identity)
+        .collect::<BTreeSet<_>>()
+        .len()
+}
+
 fn verify_base_logs(registry: &Registry, logs: &[u64], cost: &mut Cost) -> bool {
     registry
         .base
@@ -810,6 +907,7 @@ fn descend_target(
     base_logs: &[u64],
     target: u64,
     cost: &mut Cost,
+    verify_cost: &mut Cost,
 ) -> Option<(u64, bool)> {
     let row = rows.iter().find(|row| row.h != 0)?;
     let ell = registry.group.ell;
@@ -824,7 +922,7 @@ fn descend_target(
     cost.wop += 1;
     let x = mul_scalar_mod(numerator, inverse, ell);
     cost.lmul += 1;
-    Some((x, registry.group.g_pow(x, cost) == target))
+    Some((x, registry.group.g_pow(x, verify_cost) == target))
 }
 
 fn run_a1(registry: &Registry, mode: LpMode) -> Value {
@@ -888,6 +986,8 @@ fn run_a1(registry: &Registry, mode: LpMode) -> Value {
         );
     }
     costs.add("match", match_cost);
+    let accepted_distinct = distinct_relation_count(&accepted);
+    let composed_distinct = distinct_relation_count(&composed);
     let mut rows = accepted.clone();
     rows.extend(composed);
     rows.sort_by_key(|row| {
@@ -896,7 +996,12 @@ fn run_a1(registry: &Registry, mode: LpMode) -> Value {
             relation_hash(std::slice::from_ref(row)),
         )
     });
+    let relation_rows_before_dedup = rows.len();
+    let mut seen = BTreeSet::new();
+    rows.retain(|row| seen.insert(relation_identity(row)));
+    let duplicates_dropped = relation_rows_before_dedup - rows.len();
     let matrix_rows: Vec<Relation> = rows.iter().filter(|row| row.h == 0).cloned().collect();
+    let target_rows = rows.len() - matrix_rows.len();
     let mut la_cost = Cost::default();
     let solution = solve(
         &matrix_rows,
@@ -905,9 +1010,17 @@ fn run_a1(registry: &Registry, mode: LpMode) -> Value {
         &mut la_cost,
     );
     let mut descent_cost = Cost::default();
+    let mut verify_cost = Cost::default();
     let (verified_logs, recovery) = if let Some(values) = &solution.values {
-        let verified_logs = verify_base_logs(registry, values, &mut la_cost);
-        let recovery = descend_target(registry, &rows, values, target.value, &mut descent_cost);
+        let verified_logs = verify_base_logs(registry, values, &mut verify_cost);
+        let recovery = descend_target(
+            registry,
+            &rows,
+            values,
+            target.value,
+            &mut descent_cost,
+            &mut verify_cost,
+        );
         (verified_logs, recovery)
     } else {
         (false, None)
@@ -916,7 +1029,8 @@ fn run_a1(registry: &Registry, mode: LpMode) -> Value {
     let recovered = recovery.map(|(x, _)| x);
     costs.add("la", la_cost);
     costs.add("descent", descent_cost);
-    let complete = verified_logs && target_verified;
+    costs.add("verify", verify_cost);
+    let arithmetic_smoke_passed = verified_logs && target_verified;
     costs.add(
         "mem.peak",
         Cost {
@@ -929,21 +1043,33 @@ fn run_a1(registry: &Registry, mode: LpMode) -> Value {
     json!({
         "arm": "A1",
         "mode": mode.name(),
-        "status": if complete { "COMPLETE" } else { "RANK-DEFICIENT" },
+        "status": if arithmetic_smoke_passed { "ARITHMETIC-SMOKE" } else { "SMOKE-FAIL" },
+        "gate_outcome": "none; F1T is not a registered A1 family",
+        "acceptance_law": "For z = g^a h^b, search exhaustive one/two-B products; LP-off stops there, 1LP adds B*L and B^2*L, 2LP adds B*L^2. Accept iff an explicit exponent relation is found.",
+        "large_prime_scope": "L is eight fixed exponent-labelled synthetic elements, not U\\B",
         "accepted": accepted.len(),
+        "accepted_distinct": accepted_distinct,
         "partials": partials.len(),
         "rejected": rejected,
+        "rejected_cost_note": "the complete failed decomposition search, including all enabled LP searches, is charged to probe.rejected",
         "partial_record_bytes": partials.len() * 24,
         "lp_components": components,
         "lp_cycle_rank": cycle_rank,
-        "composed_verified": rows.len() - accepted.len(),
+        "composed_verified": cycle_rank,
+        "composed_distinct": composed_distinct,
+        "relation_rows_before_dedup": relation_rows_before_dedup,
+        "relation_rows_after_dedup": rows.len(),
+        "duplicates_dropped": duplicates_dropped,
+        "target_rows_excluded_from_rank_matrix": target_rows,
         "matrix_rows": matrix_rows.len(),
         "matrix_columns": registry.base.len(),
-        "exact_rank": solution.rank,
-        "rank_algorithm": "exact dense Gauss-Jordan over F_ell; small diagnostic only",
-        "certified_base_rank": if verified_logs { registry.base.len() } else { 0 },
+        "exact_rank_dense": solution.rank,
+        "rank_algorithm": "exact dense Gauss-Jordan over F_ell; arithmetic smoke only, not a randomized sparse rank certificate",
+        "la_cost_note": "la lmul counts pivot normalization and every augmented-column elimination over retained dense h=0 rows; it need not scale with matrix_rows alone",
+        "base_logs_exact_match": verified_logs,
+        "target_index": 0,
         "recovered_target_log": recovered,
-        "target_verified_in_source_group": target_verified,
+        "target_verified": target_verified,
         "relation_set_sha256": relation_hash(&rows),
         "cost": costs.json(),
     })
@@ -956,6 +1082,7 @@ fn run_a2(registry: &Registry) -> Value {
     let mut stream = rng("tune/F1T/small/A2/paired-probes");
     let mut accepted = 0;
     let mut rejected = 0;
+    let mut nonidentity_probes = 0;
     for _ in 0..32 {
         let a = uniform_nonzero(&mut stream, registry.group.ell);
         let b = uniform_nonzero(&mut stream, registry.group.ell);
@@ -963,6 +1090,7 @@ fn run_a2(registry: &Registry) -> Value {
         let ga = registry.group.g_pow(a, &mut generation);
         let hb = registry.group.pow(target.value, b, &mut generation);
         let z = registry.group.op(ga, hb, &mut generation);
+        nonidentity_probes += u64::from(z != 1);
         off.add("probe.accepted", generation);
         let mut filter = Cost::default();
         let passes = TOWER_LEVELS.iter().all(|&level| {
@@ -971,17 +1099,15 @@ fn run_a2(registry: &Registry) -> Value {
                 .pow(z, (registry.group.p - 1) / level, &mut filter)
                 == 1
         });
-        // The protocol assigns tower exponentiations to probe.rejected even
-        // when the subsequent decomposition accepts the probe.
-        on.add("probe.rejected", filter);
-        on.add(
-            if passes {
-                "probe.accepted"
-            } else {
-                "probe.rejected"
-            },
-            generation,
-        );
+        let outcome = if passes {
+            "probe.accepted"
+        } else {
+            "probe.rejected"
+        };
+        // Generation and all tower-filter exponentiations belong to the
+        // probe's actual outcome bucket, including accepted probes.
+        on.add(outcome, generation);
+        on.add(outcome, filter);
         if passes {
             accepted += 1;
         } else {
@@ -1002,13 +1128,17 @@ fn run_a2(registry: &Registry) -> Value {
     let on_total = on.total().cost_scaled_10();
     json!({
         "arm": "A2",
-        "status": "DIAGNOSTIC-ONLY",
+        "status": "ARITHMETIC-SMOKE",
+        "gate_outcome": "none",
         "levels": TOWER_LEVELS,
         "accepted": accepted,
         "rejected": rejected,
+        "nonidentity_probes": nonidentity_probes,
+        "filter_cost_accounting": "generation and filter costs are charged to each probe's accepted/rejected outcome",
         "tower_off": off.json(),
         "tower_on": on.json(),
-        "exact_cost_ratio": {"numerator": on_total, "denominator": off_total},
+        "filter_only_probe_cost_ratio": {"numerator": on_total, "denominator": off_total},
+        "ratio_scope": "filter-only probe accounting; excludes setup, LA, and descent",
         "hard_subgroup_unchanged": registry.group.ell,
     })
 }
@@ -1166,13 +1296,22 @@ fn run_a5(registry: &Registry, order: u64, representatives: usize) -> Value {
         .expect("full unquotiented toy rank");
     let mut lifted_registry = registry.clone();
     lifted_registry.base = base.clone();
-    let off_verified = verify_base_logs(&lifted_registry, &off_values, &mut off_la);
+    let mut off_verify = Cost::default();
+    let off_verified = verify_base_logs(&lifted_registry, &off_values, &mut off_verify);
     off_costs.add("la", off_la);
     let mut off_descent = Cost::default();
-    let off_target_verified =
-        descend_target(registry, &rows, &off_values, target.value, &mut off_descent)
-            .is_some_and(|(_, verified)| verified);
+    let off_recovery = descend_target(
+        registry,
+        &rows,
+        &off_values,
+        target.value,
+        &mut off_descent,
+        &mut off_verify,
+    )
+    .expect("target-bearing unquotiented smoke relation");
+    let off_target_verified = off_recovery.1;
     off_costs.add("descent", off_descent);
+    off_costs.add("verify", off_verify);
     off_costs.add(
         "mem.peak",
         Cost {
@@ -1196,13 +1335,22 @@ fn run_a5(registry: &Registry, order: u64, representatives: usize) -> Value {
         })
         .collect();
     on_la.add(lift_cost);
-    let lifted_verified = verify_base_logs(&lifted_registry, &lifted, &mut on_la);
+    let mut on_verify = Cost::default();
+    let lifted_verified = verify_base_logs(&lifted_registry, &lifted, &mut on_verify);
     on_costs.add("la", on_la);
     let mut on_descent = Cost::default();
-    let on_target_verified =
-        descend_target(registry, &folded, &on_values, target.value, &mut on_descent)
-            .is_some_and(|(_, verified)| verified);
+    let on_recovery = descend_target(
+        registry,
+        &folded,
+        &on_values,
+        target.value,
+        &mut on_descent,
+        &mut on_verify,
+    )
+    .expect("target-bearing folded smoke relation");
+    let on_target_verified = on_recovery.1;
     on_costs.add("descent", on_descent);
+    on_costs.add("verify", on_verify);
     on_costs.add(
         "mem.peak",
         Cost {
@@ -1213,21 +1361,35 @@ fn run_a5(registry: &Registry, order: u64, representatives: usize) -> Value {
     );
 
     assert_eq!(off_values, lifted, "L2 quotient lifting witness");
-    let source_target_verified = off_target_verified && on_target_verified;
+    assert_eq!(off_recovery.0, on_recovery.0, "scalar-orbit target replay");
+    let target_verified = off_target_verified && on_target_verified;
+    let la_ratio = json!({
+        "numerator": on_la.cost_scaled_10(),
+        "denominator": off_la.cost_scaled_10(),
+    });
     json!({
         "arm": "A5",
-        "orbit": format!("G{order}"),
+        "orbit": format!("scalar-orbit fixture m = {order} (L2 instance); not registered for F1T"),
+        "scalar_action": "exponent multiplication by lambda inside the order-73 cyclic subgroup; not a geometric G2/G4/G6 automorphism",
         "lambda": lambda,
         "lambda_order_verified": has_exact_order(lambda, order, registry.group.ell),
-        "status": if lifted_verified && off_verified && source_target_verified { "COMPLETE" } else { "FAIL" },
+        "status": if lifted_verified && off_verified && target_verified { "ARITHMETIC-SMOKE" } else { "SMOKE-FAIL" },
+        "gate_outcome": "none",
+        "full_base": base,
         "full_base_width": base.len(),
         "quotient_base_width": representatives,
-        "width_ratio": {"numerator": 1, "denominator": order},
-        "unquotiented_exact_rank": off_solution.rank,
-        "quotient_exact_rank": on_solution.rank,
-        "certified_full_base_rank": if lifted_verified { base.len() } else { 0 },
+        "tautological_width_ratio": {"numerator": 1, "denominator": order},
+        "unquotiented_exact_rank_dense": off_solution.rank,
+        "quotient_exact_rank_dense": on_solution.rank,
+        "rank_algorithm": "exact dense Gauss-Jordan over F_ell; arithmetic smoke only, not a randomized sparse rank certificate",
+        "full_base_logs_exact_match": lifted_verified && off_verified,
         "lifted_logs_match": off_values == lifted,
-        "target_verified_in_source_group": source_target_verified,
+        "target_index": 0,
+        "recovered_target_log": off_recovery.0,
+        "target_verified": target_verified,
+        "predicted_constants_tested": false,
+        "prediction_scope": "Predicted constants are not tested: probe cost is identical by construction (same base in both arms), width reduction is tautological, and tiny dense LA ratios are dominated by lifting/verification.",
+        "la_cost_ratio_quotient_over_unquotiented": la_ratio,
         "unquotiented_cost": off_costs.json(),
         "quotient_cost": on_costs.json(),
         "relation_set_sha256": relation_hash(&rows),
@@ -1268,28 +1430,28 @@ fn a6_diagnostic(registry: &Registry) -> Value {
     assert!(transported_base.iter().all(|&b| b != 1));
     let target = &registry.targets[0];
     let transported_h = map(target.value, &mut setup);
-    costs.add("setup", setup);
-    let mut match_cost = Cost::default();
     let mut stream = rng("tune/F1T/small/A6/homomorphism-pairs");
     for _ in 0..64 {
         let x = uniform_nonzero(&mut stream, registry.group.ell);
         let y = uniform_nonzero(&mut stream, registry.group.ell);
-        let p = registry.group.g_pow(x, &mut match_cost);
-        let q = registry.group.g_pow(y, &mut match_cost);
-        let pq = registry.group.op(p, q, &mut match_cost);
-        assert_eq!(map(pq, &mut match_cost), {
-            let tp = map(p, &mut match_cost);
-            let tq = map(q, &mut match_cost);
-            registry.group.op(tp, tq, &mut match_cost)
+        let p = registry.group.g_pow(x, &mut setup);
+        let q = registry.group.g_pow(y, &mut setup);
+        let pq = registry.group.op(p, q, &mut setup);
+        assert_eq!(map(pq, &mut setup), {
+            let tp = map(p, &mut setup);
+            let tq = map(q, &mut setup);
+            registry.group.op(tp, tq, &mut setup)
         });
     }
-    costs.add("match", match_cost);
-    let mut descent = Cost::default();
+    // The 64-pair homomorphism check is setup/certificate arithmetic, not LP
+    // matching. There is no relation collection or destination-side solve.
+    costs.add("setup", setup);
+    let mut verify = Cost::default();
     let x = target.planted_log;
-    let transported_verified = registry.group.pow(transported_g, x, &mut descent) == transported_h;
-    let source_verified = registry.group.g_pow(x, &mut descent) == target.value;
+    let transported_verified = registry.group.pow(transported_g, x, &mut verify) == transported_h;
+    let source_verified = registry.group.g_pow(x, &mut verify) == target.value;
     assert!(transported_verified && source_verified);
-    costs.add("descent", descent);
+    costs.add("verify", verify);
     costs.add(
         "mem.peak",
         Cost {
@@ -1298,18 +1460,22 @@ fn a6_diagnostic(registry: &Registry) -> Value {
         },
     );
     json!({
-        "arm": "A6(i) same-labelled transport",
-        "model": "cyclic-group homomorphism known-answer fixture; not a native isogeny",
+        "arm": "A6(i) scalar-homomorphism known-answer smoke",
+        "model": "scalar homomorphism [5], Phi_hat = id",
         "known_answer_fixture": true,
         "native_isogeny": false,
         "degree": degree,
-        "status": "COMPLETE",
+        "status": "KNOWN-ANSWER FIXTURE",
+        "gate_outcome": "none",
+        "scope": "no destination-side solve; L4 instance only; registered 2/3-isogeny certificate not exercised",
         "generator_order_verified": true,
         "homomorphism_pairs_verified": 64,
-        "pairing_check": "SKIPPED: no rational ell-torsion pairing fixture",
+        "pairing_check": "SKIPPED: no rational ell-torsion pairing fixture; vacuous for this scalar fixture",
         "source_base_width": registry.base.len(),
         "destination_base_width": transported_base.len(),
         "same_labels_preserved": true,
+        "target_index": 0,
+        "public_planted_log": x,
         "transported_target_verified": transported_verified,
         "target_verified_in_source_group": source_verified,
         "cost": costs.json(),
@@ -1332,8 +1498,10 @@ fn blocked_records() -> Value {
 fn diagnostics() -> Value {
     let registry = Registry::fixture();
     json!({
-        "schema": "membership-transport-small-diagnostics/v2",
+        "schema": "membership-transport-stage0-arithmetic-smoke/v3",
+        "title": "Stage-0 arithmetic smoke test, F1T toy fixture ell = 73; no gate evidence",
         "protocol": "research/membership_transport_20261218/PROTOCOL_V2.md",
+        "evidence_scope": "Stage-0 arithmetic/bookkeeping smoke tests only; no arm, gate, exponent, slope, constant, or speed evidence",
         "registry": registry.json(),
         "arms": [
             run_a1(&registry, LpMode::Off),
@@ -1345,8 +1513,91 @@ fn diagnostics() -> Value {
             run_a5(&registry, 6, 2),
             a6_diagnostic(&registry),
         ],
+        "implementation_matrix": {
+            "all_gated_rows": "NOT IMPLEMENTED",
+            "A6(i)": "NOT IMPLEMENTED; scalar known-answer smoke is not an isogeny implementation",
+        },
+        "replay_command": "cargo run --example membership_transport_experiment -- replay",
+        "timing": "not instrumented",
         "blocked": blocked_records(),
+        "gate_outcomes": "none; exponent/constant claims: none",
     })
+}
+
+fn collect_replay_comparisons(
+    first: &Value,
+    second: &Value,
+    path: &str,
+    hashes: &mut Vec<Value>,
+    counters: &mut Vec<Value>,
+) {
+    const COUNTERS: [&str; 11] = [
+        "mul",
+        "sqr",
+        "add",
+        "inv",
+        "lmul",
+        "wop",
+        "gop",
+        "bytes",
+        "core_seconds",
+        "mul_equivalents",
+        "cost_scaled_10",
+    ];
+    match (first, second) {
+        (Value::Object(a), Value::Object(b)) => {
+            for (key, a_value) in a {
+                let b_value = &b[key];
+                let child_path = format!("{path}/{key}");
+                if key.contains("sha256") || key == "diagnostic_config_hash" {
+                    hashes.push(json!({
+                        "path": child_path,
+                        "first": a_value,
+                        "second": b_value,
+                        "replay_match": a_value == b_value,
+                    }));
+                }
+                if COUNTERS.contains(&key.as_str()) {
+                    counters.push(json!({
+                        "path": child_path,
+                        "first": a_value,
+                        "second": b_value,
+                        "replay_match": a_value == b_value,
+                    }));
+                }
+                collect_replay_comparisons(a_value, b_value, &child_path, hashes, counters);
+            }
+        }
+        (Value::Array(a), Value::Array(b)) => {
+            assert_eq!(a.len(), b.len(), "replay array length at {path}");
+            for (index, (a_value, b_value)) in a.iter().zip(b).enumerate() {
+                collect_replay_comparisons(
+                    a_value,
+                    b_value,
+                    &format!("{path}/{index}"),
+                    hashes,
+                    counters,
+                );
+            }
+        }
+        _ => {}
+    }
+}
+
+fn rss_kib() -> Option<u64> {
+    let output = Command::new("ps")
+        .args(["-o", "rss=", "-p"])
+        .arg(std::process::id().to_string())
+        .output()
+        .ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    std::str::from_utf8(&output.stdout)
+        .ok()?
+        .trim()
+        .parse()
+        .ok()
 }
 
 fn main() {
@@ -1358,16 +1609,48 @@ fn main() {
             serde_json::to_string_pretty(&registry.json()).unwrap()
         ),
         Some("replay") => {
-            let first = serde_json::to_vec(&diagnostics()).unwrap();
-            let second = serde_json::to_vec(&diagnostics()).unwrap();
-            assert_eq!(first, second, "bitwise replay");
+            let first_value = diagnostics();
+            let first_rss_kib = rss_kib();
+            let second_value = diagnostics();
+            let second_rss_kib = rss_kib();
+            let first = serde_json::to_vec(&first_value).unwrap();
+            let second = serde_json::to_vec(&second_value).unwrap();
+            let first_sha256 = hex(&sha256(&[&first]));
+            let second_sha256 = hex(&sha256(&[&second]));
+            let mut hashes = Vec::new();
+            let mut counters = Vec::new();
+            collect_replay_comparisons(&first_value, &second_value, "", &mut hashes, &mut counters);
+            let hashes_match = hashes.iter().all(|entry| entry["replay_match"] == true);
+            let counters_match = counters.iter().all(|entry| entry["replay_match"] == true);
+            let replay_match = first == second && hashes_match && counters_match;
+            assert!(replay_match, "bitwise/hash/counter arithmetic-smoke replay");
             println!(
                 "{}",
-                json!({
-                    "status": "REPLAY-OK",
-                    "bytes": first.len(),
-                    "sha256": hex(&sha256(&[&first])),
-                })
+                serde_json::to_string_pretty(&json!({
+                    "status": "ARITHMETIC-SMOKE-REPLAY-OK",
+                    "evidence_scope": "Stage-0 deterministic replay only; no protocol gate evidence",
+                    "replay_match": replay_match,
+                    "serialized_bytes_match": first == second,
+                    "bytes_first": first.len(),
+                    "bytes_second": second.len(),
+                    "first_run_sha256": first_sha256,
+                    "second_run_sha256": second_sha256,
+                    "hash_comparisons": hashes,
+                    "counter_comparisons": counters,
+                    "timing": "not instrumented",
+                    "rss": if first_rss_kib.is_some() && second_rss_kib.is_some() {
+                        json!({
+                            "status": "MEASURED",
+                            "units": "KiB",
+                            "first_run_kib": first_rss_kib,
+                            "second_run_kib": second_rss_kib,
+                        })
+                    } else {
+                        json!({"status": "UNAVAILABLE", "units": "KiB"})
+                    },
+                    "gate_outcomes": "none; exponent/constant claims: none",
+                }))
+                .unwrap()
             );
         }
         Some(other) => panic!("unknown command {other:?}; use no argument, registry, or replay"),
@@ -1385,9 +1668,14 @@ mod tests {
         assert_eq!(a.json(), b.json());
         assert_eq!(master_seed(), public_seed("instance", "small-master"));
         assert_ne!(
-            sub_seed("holdout/F1T/small/0", true),
+            sub_seed("public-synthetic/F1T/small/0", true),
             sub_seed("tune/F1T/small/0", false)
         );
+        assert!(a.json()["public_synthetic_seeds"].is_array());
+        assert!(a.json()["pocklington_p"]["witnesses"]
+            .as_array()
+            .is_some_and(|witnesses| witnesses.len() == 6));
+        assert_eq!(a.json()["g_order_check"], "g^73 = 1");
         for target in &a.targets {
             let expected = hex(&sha256(&[
                 &target.planted_log.to_le_bytes(),
@@ -1408,15 +1696,31 @@ mod tests {
         ];
         for (mode, accepted, partials, rejected, cycle_rank) in expected {
             let report = run_a1(&registry, mode);
-            assert_eq!(report["status"], "COMPLETE", "{report}");
+            assert_eq!(report["status"], "ARITHMETIC-SMOKE", "{report}");
             assert_eq!(report["accepted"], accepted);
             assert_eq!(report["partials"], partials);
             assert_eq!(report["rejected"], rejected);
             assert_eq!(report["lp_cycle_rank"], cycle_rank);
             assert_eq!(report["matrix_columns"], 4);
-            assert_eq!(report["exact_rank"], 4, "{report}");
-            assert_eq!(report["certified_base_rank"], 4);
-            assert_eq!(report["target_verified_in_source_group"], true);
+            assert_eq!(report["exact_rank_dense"], 4, "{report}");
+            assert_eq!(report["base_logs_exact_match"], true);
+            assert_eq!(report["target_index"], 0);
+            assert_eq!(report["target_verified"], true);
+            assert!(report["accepted_distinct"].as_u64().unwrap() <= accepted);
+            assert!(report["composed_distinct"].as_u64().unwrap() <= cycle_rank);
+            assert_eq!(
+                report["relation_rows_after_dedup"].as_u64().unwrap(),
+                report["relation_rows_before_dedup"].as_u64().unwrap()
+                    - report["duplicates_dropped"].as_u64().unwrap()
+            );
+            assert_eq!(
+                report["relation_rows_after_dedup"].as_u64().unwrap(),
+                report["matrix_rows"].as_u64().unwrap()
+                    + report["target_rows_excluded_from_rank_matrix"]
+                        .as_u64()
+                        .unwrap()
+            );
+            assert!(report["cost"]["buckets"]["verify"]["gop"].as_u64().unwrap() > 0);
             assert_eq!(
                 report["recovered_target_log"],
                 registry.targets[0].planted_log
@@ -1496,12 +1800,21 @@ mod tests {
                     .as_u64()
                     .unwrap()
         );
-        assert!(
-            report["tower_on"]["buckets"]["probe.rejected"]["mul"]
+        assert_eq!(report["nonidentity_probes"], 32);
+        assert_eq!(report["tower_on"]["buckets"]["probe.rejected"]["mul"], 0);
+        assert_eq!(
+            report["tower_on"]["buckets"]["probe.accepted"]["mul"],
+            1408 + report["tower_off"]["buckets"]["probe.accepted"]["mul"]
                 .as_u64()
                 .unwrap()
-                > 0
         );
+        assert_eq!(
+            report["tower_on"]["buckets"]["probe.accepted"]["sqr"],
+            2336 + report["tower_off"]["buckets"]["probe.accepted"]["sqr"]
+                .as_u64()
+                .unwrap()
+        );
+        assert!(report["filter_only_probe_cost_ratio"].is_object());
     }
 
     #[test]
@@ -1509,25 +1822,39 @@ mod tests {
         let registry = Registry::fixture();
         for (order, representatives) in [(2, 3), (4, 2), (6, 2)] {
             let report = run_a5(&registry, order, representatives);
-            assert_eq!(report["status"], "COMPLETE", "{report}");
+            assert_eq!(report["status"], "ARITHMETIC-SMOKE", "{report}");
             assert_eq!(
                 report["full_base_width"].as_u64().unwrap(),
                 order * representatives as u64
+            );
+            assert_eq!(
+                report["full_base"].as_array().unwrap().len(),
+                (order * representatives as u64) as usize
             );
             assert_eq!(
                 report["quotient_base_width"].as_u64().unwrap(),
                 representatives as u64
             );
             assert_eq!(
-                report["unquotiented_exact_rank"].as_u64().unwrap(),
+                report["unquotiented_exact_rank_dense"].as_u64().unwrap(),
                 order * representatives as u64
             );
             assert_eq!(
-                report["quotient_exact_rank"].as_u64().unwrap(),
+                report["quotient_exact_rank_dense"].as_u64().unwrap(),
                 representatives as u64
             );
+            assert!(report["orbit"]
+                .as_str()
+                .unwrap()
+                .starts_with("scalar-orbit fixture"));
+            assert_eq!(report["predicted_constants_tested"], false);
+            assert_eq!(report["target_index"], 0);
+            assert_eq!(
+                report["recovered_target_log"],
+                registry.targets[0].planted_log
+            );
             assert_eq!(report["lifted_logs_match"], true);
-            assert_eq!(report["target_verified_in_source_group"], true);
+            assert_eq!(report["target_verified"], true);
         }
     }
 
@@ -1535,9 +1862,13 @@ mod tests {
     fn a6_checks_transport_but_verifies_in_the_source_group() {
         let registry = Registry::fixture();
         let report = a6_diagnostic(&registry);
+        assert_eq!(report["status"], "KNOWN-ANSWER FIXTURE");
+        assert_eq!(report["native_isogeny"], false);
         assert_eq!(report["homomorphism_pairs_verified"], 64);
         assert_eq!(report["transported_target_verified"], true);
         assert_eq!(report["target_verified_in_source_group"], true);
+        assert!(report["cost"]["buckets"]["setup"]["gop"].as_u64().unwrap() > 0);
+        assert_eq!(report["cost"]["buckets"]["match"]["gop"], 0);
         let x = registry.targets[0].planted_log;
         assert_ne!(
             registry.group.element((x + 1) % registry.group.ell),
@@ -1554,8 +1885,25 @@ mod tests {
             assert_eq!(entry["scope"], scope);
             assert_eq!(entry["status"], "BLOCKED");
         }
-        let first = serde_json::to_vec(&diagnostics()).unwrap();
-        let second = serde_json::to_vec(&diagnostics()).unwrap();
+        let first_value = diagnostics();
+        let second_value = diagnostics();
+        assert_eq!(
+            first_value["gate_outcomes"],
+            "none; exponent/constant claims: none"
+        );
+        assert_eq!(
+            first_value["implementation_matrix"]["all_gated_rows"],
+            "NOT IMPLEMENTED"
+        );
+        let first = serde_json::to_vec(&first_value).unwrap();
+        let second = serde_json::to_vec(&second_value).unwrap();
         assert_eq!(first, second);
+        let mut hashes = Vec::new();
+        let mut counters = Vec::new();
+        collect_replay_comparisons(&first_value, &second_value, "", &mut hashes, &mut counters);
+        assert!(!hashes.is_empty());
+        assert!(!counters.is_empty());
+        assert!(hashes.iter().all(|entry| entry["replay_match"] == true));
+        assert!(counters.iter().all(|entry| entry["replay_match"] == true));
     }
 }
