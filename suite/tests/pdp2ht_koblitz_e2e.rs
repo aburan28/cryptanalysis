@@ -24,6 +24,51 @@ use std::time::Instant;
 // 1. Exact GF(2^n) field arithmetic (odd n <= 63)
 // ============================================================================
 
+/// CLMUL-accelerated exact GF(2^n) multiplication for n <= 32: one `clmul.lo`
+/// for the (degree <= 62) product, then fold the top bits back through the
+/// modulus -- the same reduction as the SMALL_N branch of the CUDA kernel's
+/// `gf_mul`, bit-identical results. Runtime-detected with a cached flag;
+/// non-x86_64 or missing `pclmulqdq` falls back to the bit-loop below.
+#[cfg(target_arch = "x86_64")]
+mod pclmul {
+    use std::arch::x86_64::*;
+    use std::sync::atomic::{AtomicU8, Ordering};
+
+    static CACHE: AtomicU8 = AtomicU8::new(0); // 0 = unknown, 1 = yes, 2 = no
+
+    pub fn available() -> bool {
+        match CACHE.load(Ordering::Relaxed) {
+            1 => true,
+            2 => false,
+            _ => {
+                let ok = is_x86_feature_detected!("pclmulqdq");
+                CACHE.store(if ok { 1 } else { 2 }, Ordering::Relaxed);
+                ok
+            }
+        }
+    }
+
+    #[inline(always)]
+    unsafe fn clmul_lo(a: u64, b: u64) -> u64 {
+        let v: u128 = std::mem::transmute(_mm_clmulepi64_si128::<0x00>(
+            _mm_cvtsi64_si128(a as i64),
+            _mm_cvtsi64_si128(b as i64),
+        ));
+        v as u64
+    }
+
+    #[target_feature(enable = "pclmulqdq")]
+    pub unsafe fn mul_n32(a: u64, b: u64, n: u32, mask: u64, mod_low: u64) -> u64 {
+        let mut x = clmul_lo(a, b);
+        let mut t = x >> n;
+        while t != 0 {
+            x = (x & mask) ^ clmul_lo(t, mod_low);
+            t = x >> n;
+        }
+        x
+    }
+}
+
 #[derive(Clone, Copy, Debug)]
 struct Gf2n {
     n: u32,
@@ -50,9 +95,16 @@ impl Gf2n {
     }
 
     #[inline]
-    fn mul(&self, mut a: u64, mut b: u64) -> u64 {
+    fn mul(&self, a: u64, b: u64) -> u64 {
+        #[cfg(target_arch = "x86_64")]
+        if self.n <= 32 && pclmul::available() {
+            // SAFETY: the runtime feature check above guarantees pclmulqdq.
+            return unsafe { pclmul::mul_n32(a, b, self.n, self.mask, self.mod_low) };
+        }
         let mut r = 0u64;
         let hi_bit = 1u64 << (self.n - 1);
+        let mut b = b;
+        let mut a = a;
         while b != 0 {
             if (b & 1) != 0 {
                 r ^= a;
@@ -335,11 +387,24 @@ impl KoblitzCurve {
         let mut w_inf = Vec::with_capacity(w);
 
         let stride = (count.div_ceil(w) as u64).max(1);
+        assert!(
+            stride < self.odd_order,
+            "stride must stay below the odd order for the chain init"
+        );
+
+        // Lane i must sit at `base_point + [start_scalar + stride*i]G_odd`.
+        // Writing H = [stride]G_odd and P0 = base_point + [start_scalar]G_odd,
+        // lane i is exactly `P0 + [i]H`, so one serial chain with a per-step
+        // inversion replaces w independent scalar_muls (~37 field mults per
+        // step instead of ~1200). The emitted points -- and therefore the
+        // target window and every recorded scalar -- are bit-identical to the
+        // scalar_mul formulation.
+        let h = self.scalar_mul(self.g_odd, stride);
+        let mut cur = self.add(base_point, self.scalar_mul(self.g_odd, start_scalar));
         for lane in 0..w {
             let a = (start_scalar + (lane as u64) * stride) % self.odd_order;
-            let pt = self.add(base_point, self.scalar_mul(self.g_odd, a));
             wa.push(a);
-            match pt {
+            match cur {
                 Point::Inf => {
                     wx.push(0);
                     wy.push(0);
@@ -350,6 +415,9 @@ impl KoblitzCurve {
                     wy.push(y);
                     w_inf.push(false);
                 }
+            }
+            if lane + 1 < w {
+                cur = self.add(cur, h);
             }
         }
 
@@ -1599,6 +1667,33 @@ fn cpu_koblitz_curve_and_pdp2ht_n19_e2e() {
         online_ms / 3.0,
         online_attempts
     );
+}
+
+/// The H-chain lane init in `generate_target_batch` must satisfy the original
+/// per-lane scalar_mul contract exactly: every emitted target `(a, x, y)`
+/// must equal `base_point + [a]G_odd` for its recorded scalar `a`.
+#[test]
+fn chain_init_targets_match_scalar_mul_contract() {
+    let curve = KoblitzCurve::new(19, MOD_N19, 1);
+    let q_base = curve.scalar_mul(curve.g, 0xF1E2D3);
+    for &(base_point, start, count) in &[
+        (Point::Inf, 1u64, 512usize),
+        (Point::Inf, 12_345, 2048),
+        (Point::Inf, curve.odd_order - 1, 1024), // wrap-around start
+        (q_base, 777, 8192),
+    ] {
+        let (scalars, xs, ys) = curve.generate_target_batch(base_point, start, count);
+        assert_eq!(xs.len(), count);
+        assert_eq!(ys.len(), count);
+        for (i, ((&a, &x), &y)) in scalars.iter().zip(&xs).zip(&ys).enumerate() {
+            let expected = curve.add(base_point, curve.scalar_mul(curve.g_odd, a));
+            assert_eq!(
+                expected,
+                Point::Affine { x, y },
+                "target {i} of (start={start}, count={count}) broke the [a]G_odd contract"
+            );
+        }
+    }
 }
 
 #[cfg(pdp2ht_cuda)]
