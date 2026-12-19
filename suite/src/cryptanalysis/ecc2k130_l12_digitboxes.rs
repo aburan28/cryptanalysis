@@ -114,7 +114,12 @@ pub fn specialize_edge_terms_for_box(
             .iter()
             .map(|(b, m)| Ok((*b, specialize_for_box(m, bx)?)))
             .collect::<Result<Vec<_>, String>>()?;
-        out.push(AffineEdgeTerm { ordinary, quotients });
+        let external = term
+            .external
+            .iter()
+            .map(|(m, w)| Ok((specialize_for_box(m, bx)?, w.clone())))
+            .collect::<Result<Vec<_>, String>>()?;
+        out.push(AffineEdgeTerm { ordinary, quotients, external });
     }
     Ok(out)
 }

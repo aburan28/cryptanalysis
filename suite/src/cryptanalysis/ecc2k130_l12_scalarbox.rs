@@ -57,6 +57,7 @@ fn unit_forms(term: &PackedTerm) -> Vec<&crate::cryptanalysis::ecc2k130_l12_expo
     for f in &term.theta_exp { v.push(f); }
     for i in 0..term.theta_pair_exp.len() { for j in 0..i { v.push(&term.theta_pair_exp[i][j]); } }
     v.push(&term.lambda_exp);
+    for f in &term.external_exp { v.push(f); }
     v
 }
 
@@ -739,6 +740,7 @@ mod tests {
         let edge = AffineEdgeTerm {
             ordinary: vec![map.clone()],
             quotients: vec![], // keep box small for exact reference Fourier sum
+            external: vec![],
         };
         let packed = pack_edge_term(2, &[2, 2], 1, 3, &edge, &[]).unwrap();
         let ell = 17u64;
@@ -765,7 +767,7 @@ mod tests {
             ],
         )
         .unwrap();
-        let edge = AffineEdgeTerm { ordinary: vec![map.clone()], quotients: vec![] };
+        let edge = AffineEdgeTerm { ordinary: vec![map.clone()], quotients: vec![], external: vec![] };
         let packed = pack_edge_term(2, &[2, 2], 1, 3, &edge, &[]).unwrap();
         let ell = 17u64;
         let gen = 3u64;
@@ -790,7 +792,7 @@ mod tests {
                 vec![BigInt::from(0u8), BigInt::from(1u8)],
             ],
         ).unwrap();
-        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![] };
+        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![], external: vec![] };
         let packed = pack_edge_term(2, &[2, 2], 1, 3, &edge, &[]).unwrap();
         let ell = 17u64;
         let gen = 3u64;
@@ -832,6 +834,7 @@ mod tests {
             theta_exp: vec![],
             theta_pair_exp: vec![],
             lambda_exp: zero_form,
+            external_exp: vec![],
         };
         let forms: Vec<RationalQuadratic> = super::packed_unit_forms(&term).into_iter().cloned().collect();
         let bases = vec![
@@ -885,6 +888,7 @@ mod tests {
             theta_exp: vec![],
             theta_pair_exp: vec![],
             lambda_exp: zero_form,
+            external_exp: vec![],
         };
         let forms: Vec<RationalQuadratic> = super::packed_unit_forms(&term).into_iter().cloned().collect();
         let bases = vec![
@@ -938,6 +942,7 @@ mod tests {
             theta_exp: vec![],
             theta_pair_exp: vec![],
             lambda_exp: zero_form,
+            external_exp: vec![],
         };
         let bases = vec![
             F2mElement::from_bit_positions(&[1, 2], 8),
@@ -984,7 +989,7 @@ mod tests {
                 vec![BigInt::from(0u8), BigInt::from(1u8)],
             ],
         ).unwrap();
-        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![] };
+        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![], external: vec![] };
         let packed = pack_edge_term(2, &[2, 2], 1, 3, &edge, &[]).unwrap();
         let ell = 17u64;
         let gen = 3u64;
@@ -1064,6 +1069,7 @@ mod tests {
                     theta_exp: vec![],
                     theta_pair_exp: vec![],
                     lambda_exp: zero,
+                    external_exp: vec![],
                 };
                 Ok((term, bases_for_cb.clone()))
             },
@@ -1083,6 +1089,7 @@ mod tests {
             theta_exp: vec![],
             theta_pair_exp: vec![],
             lambda_exp: zero,
+            external_exp: vec![],
         };
         let expected = super::packed_box_power_sum_f2m_crt_section7_checked_with_limit(
             ctx, &term, &bases, &primes, &generators, 100, &cfg, Some(2), 1e-4,
@@ -1127,6 +1134,7 @@ mod tests {
                 theta_exp: vec![],
                 theta_pair_exp: vec![],
                 lambda_exp: zero,
+                external_exp: vec![],
             }
         };
         let bases_c = bases.clone();
@@ -1222,6 +1230,7 @@ mod tests {
                     theta_exp: vec![],
                     theta_pair_exp: vec![],
                     lambda_exp: zero,
+                    external_exp: vec![],
                 };
                 Ok(vec![(term, bases_c.clone())])
             },

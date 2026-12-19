@@ -45,6 +45,9 @@ pub struct PackedTerm {
     pub theta_exp: Vec<RationalQuadratic>,
     pub theta_pair_exp: Vec<Vec<RationalQuadratic>>,
     pub lambda_exp: RationalQuadratic,
+    /// External `Pullback.Bases.value` label exponents: singles `x_i` then
+    /// strictly upper-triangular pairs `y_{ij}` (`i < j`).
+    pub external_exp: Vec<RationalQuadratic>,
 }
 
 fn extend(form: &RationalQuadratic, old_vars: usize, new_vars: usize) -> RationalQuadratic {
@@ -81,6 +84,55 @@ fn variable_form(nvars: usize, var_idx: usize) -> RationalQuadratic {
     let mut r = RationalQuadratic::zero(nvars);
     r.linear[var_idx] = BigRational::one();
     r
+}
+
+fn external_exponent_forms(
+    external: &[(AffineVectorMap, BigRational)],
+    columns_count: usize,
+    vars: usize,
+) -> Result<Vec<RationalQuadratic>, String> {
+    if columns_count == 0 { return Err("zero column count".into()); }
+    let mut singles = vec![RationalQuadratic::zero(vars); columns_count];
+    let mut pairs: Vec<Vec<RationalQuadratic>> = (0..columns_count)
+        .map(|i| vec![RationalQuadratic::zero(vars); i])
+        .collect();
+    for (map, weight) in external {
+        if map.dim() != columns_count { return Err("external map column dimension mismatch".into()); }
+        if map.vars() != vars { return Err("external map variable count mismatch".into()); }
+        let mut v_c: Vec<BigInt> = Vec::with_capacity(columns_count);
+        let mut v_a: Vec<Vec<BigInt>> = Vec::with_capacity(columns_count);
+        for j in 0..columns_count {
+            v_c.push(map.constant[j].clone());
+            v_a.push((0..vars).map(|k| map.linear[k][j].clone()).collect());
+        }
+        let sum_c: BigInt = v_c.iter().fold(BigInt::zero(), |a, b| a + b);
+        let mut sum_a = vec![BigInt::zero(); vars];
+        for j in 0..columns_count {
+            for k in 0..vars { sum_a[k] += &v_a[j][k]; }
+        }
+        for j in 0..columns_count {
+            let vj2 = RationalQuadratic::mul_affine(&v_c[j], &v_a[j], &v_c[j], &v_a[j]);
+            let vj_sum = RationalQuadratic::mul_affine(&v_c[j], &v_a[j], &sum_c, &sum_a);
+            let a_form = vj2.scale(&BigRational::from_integer(BigInt::from(2u8)))
+                .sub(&vj_sum)
+                .scale(weight);
+            singles[j] = singles[j].add(&a_form);
+        }
+        for i in 0..columns_count {
+            for j in 0..i {
+                let prod = RationalQuadratic::mul_affine(
+                    &v_c[i], &v_a[i], &v_c[j], &v_a[j],
+                ).scale(weight);
+                pairs[i][j] = pairs[i][j].add(&prod);
+            }
+        }
+    }
+    let mut out = Vec::with_capacity(columns_count + columns_count * (columns_count - 1) / 2);
+    out.extend(singles);
+    for i in 0..columns_count {
+        for j in 0..i { out.push(pairs[i][j].clone()); }
+    }
+    Ok(out)
 }
 
 /// Build one packed Section 6.2 term for an edge under a concrete choice of
@@ -249,6 +301,11 @@ pub fn pack_edge_term(
         }
     }
 
+    let ext_digit = external_exponent_forms(&term.external, columns_count, d_vars)?;
+    let external_exp: Vec<RationalQuadratic> = ext_digit
+        .into_iter()
+        .map(|f| extend(&f, d_vars, vars))
+        .collect();
     Ok(PackedTerm {
         axes,
         t_exp,
@@ -257,6 +314,7 @@ pub fn pack_edge_term(
         theta_exp,
         theta_pair_exp,
         lambda_exp,
+        external_exp,
     })
 }
 
@@ -285,6 +343,74 @@ mod tests {
     use super::*;
 
     #[test]
+    fn external_exponent_forms_match_lean_pullback_formula() {
+        let vars = 2usize;
+        let cols = 3usize;
+        // Three weighted affine maps with integral weights, covering the
+        // ordinary/quotient weight pattern of Pullback.total.
+        let mut maps: Vec<(AffineVectorMap, BigRational)> = Vec::new();
+        let weights = [1i64, 2, 7];
+        for (idx, w) in weights.iter().enumerate() {
+            let c: Vec<BigInt> = (0..cols)
+                .map(|j| BigInt::from((idx * 5 + j * 3 + 1) as i64))
+                .collect();
+            let mut lin = vec![vec![BigInt::zero(); cols]; vars];
+            for k in 0..vars {
+                for j in 0..cols {
+                    lin[k][j] = BigInt::from((((k + 1) * (j + 2) + idx) % 5) as i64 - 2);
+                }
+            }
+            maps.push((
+                AffineVectorMap::new(c, lin).unwrap(),
+                BigRational::from_integer(BigInt::from(*w)),
+            ));
+        }
+        let forms = external_exponent_forms(&maps, cols, vars).unwrap();
+        assert_eq!(forms.len(), cols + cols * (cols - 1) / 2);
+        for zvals in [
+            vec![BigInt::from(0u8), BigInt::from(0u8)],
+            vec![BigInt::from(1u8), BigInt::from(-2i8)],
+            vec![BigInt::from(3u8), BigInt::from(4u8)],
+        ] {
+            // Direct Lean Pullback.exponent for v = sum_weight weighted.map(z):
+            // singles use weight * A(v,j), pairs use weight * v_i * v_j.
+            let mut direct_singles = vec![BigRational::zero(); cols];
+            let mut direct_pairs = vec![vec![BigRational::zero(); cols]; cols];
+            for (map, weight) in &maps {
+                let v = map.eval(&zvals).unwrap();
+                let sum: BigInt = v.iter().fold(BigInt::zero(), |a, b| a + b);
+                for j in 0..cols {
+                    let a = BigInt::from(2u8) * &v[j] * &v[j] - &v[j] * &sum;
+                    direct_singles[j] += weight * BigRational::from_integer(a);
+                }
+                for i in 0..cols {
+                    for j in 0..cols {
+                        if i < j {
+                            let b = &v[i] * &v[j];
+                            direct_pairs[i][j] += weight * BigRational::from_integer(b);
+                        }
+                    }
+                }
+            }
+            for j in 0..cols {
+                assert_eq!(forms[j].eval(&zvals), direct_singles[j], "single {j}");
+            }
+            // Forms output upper-triangular pair labels in lex column order
+            // equivalent to our stored lower-triangle (i>j) with v_i v_j.
+            let mut idx = cols;
+            for i in 0..cols {
+                for j in 0..i {
+                    let expected = if i < j { direct_pairs[i][j].clone() } else {
+                        direct_pairs[j][i].clone()
+                    };
+                    assert_eq!(forms[idx].eval(&zvals), expected, "pair {i},{j}");
+                    idx += 1;
+                }
+            }
+        }
+    }
+
+    #[test]
     fn packed_axes_have_section_6_2_ranges() {
         // Tiny synthetic edge term: one ordinary factor and one quotient.
         let d = 2usize;
@@ -299,6 +425,7 @@ mod tests {
         let edge = AffineEdgeTerm {
             ordinary: vec![map.clone()],
             quotients: vec![(3, map)],
+            external: vec![],
         };
         let packed = pack_edge_term(2, &[5, 2], 2, 5, &edge, &[QuotientMode::Lt { sign: LtSign::Plus }])
             .unwrap();

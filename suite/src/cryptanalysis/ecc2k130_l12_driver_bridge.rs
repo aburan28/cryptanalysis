@@ -182,6 +182,7 @@ mod tests {
             theta_exp: vec![],
             theta_pair_exp: vec![],
             lambda_exp: zero_form,
+            external_exp: vec![],
         };
         let bases = vec![
             F2mElement::from_bit_positions(&[1, 2], 8),

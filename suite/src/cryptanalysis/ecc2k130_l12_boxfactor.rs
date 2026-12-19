@@ -25,6 +25,7 @@ fn unit_forms(term: &PackedTerm) -> Vec<&RationalQuadratic> {
         for j in 0..i { v.push(&term.theta_pair_exp[i][j]); }
     }
     v.push(&term.lambda_exp);
+    for f in &term.external_exp { v.push(f); }
     v
 }
 
@@ -604,7 +605,7 @@ mod tests {
             vec![BigInt::from(0u8)],
             vec![vec![BigInt::from(1u8)]],
         ).unwrap();
-        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![] };
+        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![], external: vec![] };
         let term = pack_edge_term(1, &[2], 0, 1, &edge, &[]).unwrap();
         let ell = 101u64;
         let forms = unit_forms(&term);
@@ -662,7 +663,7 @@ mod tests {
         let irr8 = IrreduciblePoly::deg_8();
         let ctx8 = F2Ctx { irr: &irr8, m: 8 };
         let map = AffineVectorMap::new(vec![BigInt::from(0u8)], vec![vec![BigInt::from(1u8)]]).unwrap();
-        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![] };
+        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![], external: vec![] };
         let term8 = pack_edge_term(1, &[2], 0, 1, &edge, &[]).unwrap();
         let forms8 = unit_forms(&term8);
         let bases8: Vec<F2mElement> = (0..forms8.len())
@@ -721,14 +722,19 @@ mod tests {
         };
         let anchor = solve_anchor_series(ctx, &marks[0], &target, 2).unwrap();
         let net = BranchNet::new(ctx, anchor.t.clone(), anchor.g.clone(), vec![anchor.u.clone(); cols.s0]).unwrap();
+        let (curve, pp, qq) = crate::cryptanalysis::ecc2k130_l12_real_columns::public_curve_and_target();
+        let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, pp, qq);
         let mut node = ctx.one();
-        let mut bases = branch_bases_at_node(ctx, &net, &node);
-        // Find a node with all branch bases nonzero.
+        let mut bases = crate::cryptanalysis::ecc2k130_l12_profile_provider::profile_bases_at_node(
+            ctx, &net, &mut enet, &cols, &node,
+        ).unwrap();
         let mut tries = 0;
         while bases.iter().any(|b| b.is_zero()) && tries < 32 {
             tries += 1;
             node = ctx.add(&node, &ctx.one());
-            bases = branch_bases_at_node(ctx, &net, &node);
+            bases = crate::cryptanalysis::ecc2k130_l12_profile_provider::profile_bases_at_node(
+                ctx, &net, &mut enet, &cols, &node,
+            ).unwrap();
         }
         assert!(!bases.iter().any(|b| b.is_zero()), "no all-nonzero node found");
         let mut n_ok = 0usize;
@@ -772,13 +778,19 @@ mod tests {
         };
         let anchor = solve_anchor_series(ctx, &marks[0], &target, 2).unwrap();
         let net = BranchNet::new(ctx, anchor.t.clone(), anchor.g.clone(), vec![anchor.u.clone(); cols.s0]).unwrap();
+        let (curve, pp, qq) = crate::cryptanalysis::ecc2k130_l12_real_columns::public_curve_and_target();
+        let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, pp, qq);
         let mut node = ctx.one();
-        let mut bases = branch_bases_at_node(ctx, &net, &node);
+        let mut bases = crate::cryptanalysis::ecc2k130_l12_profile_provider::profile_bases_at_node(
+            ctx, &net, &mut enet, &cols, &node,
+        ).unwrap();
         let mut tries = 0;
         while bases.iter().any(|b| b.is_zero()) && tries < 32 {
             tries += 1;
             node = ctx.add(&node, &ctx.one());
-            bases = branch_bases_at_node(ctx, &net, &node);
+            bases = crate::cryptanalysis::ecc2k130_l12_profile_provider::profile_bases_at_node(
+                ctx, &net, &mut enet, &cols, &node,
+            ).unwrap();
         }
         assert!(!bases.iter().any(|b| b.is_zero()));
         let (val_zero, nterms_zero) = evaluate_profile_box_f2m_factorized_parallel(
@@ -790,10 +802,65 @@ mod tests {
             ctx, &provider, PrefixShift::Zero, &boxes2[0], &bases, 16, 8,
         ).unwrap();
         eprintln!(
-            "real profile N=1/2 F2^131 factorized S0 values: nonzero1={} nonzero2={} terms={}/{}",
-            !val_zero.is_zero(), !val_zero2.is_zero(), nterms_zero, nterms_zero2
+            "real profile N=1/2 F2^131 factorized S0 values: nonzero1={} nonzero2={} equal={} terms={}/{}",
+            !val_zero.is_zero(), !val_zero2.is_zero(), val_zero == val_zero2,
+            nterms_zero, nterms_zero2
         );
         assert!(val_zero.m_value() == 131 && val_zero2.m_value() == 131);
+        assert_eq!(val_zero, val_zero2);
+    }
+
+    #[test]
+    fn factorized_packed_sum_includes_ordered_external_pullback_units() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use crate::cryptanalysis::ecc2k130_l12_pack::pack_edge_term;
+        use crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        // v(z) = (1 + 2 z, -1 + 3 z), weighted by 5 in Pullback.total.
+        let map = AffineVectorMap::new(
+            vec![BigInt::from(1u8), BigInt::from(-1i8)],
+            vec![vec![BigInt::from(2u8), BigInt::from(3u8)]],
+        ).unwrap();
+        let edge = AffineEdgeTerm {
+            ordinary: vec![],
+            quotients: vec![],
+            external: vec![(map, BigRational::from_integer(BigInt::from(5u8)))],
+        };
+        let term = pack_edge_term(2, &[2], 0, 3, &edge, &[]).unwrap();
+        let forms = unit_forms(&term);
+        let ext_forms = 3usize; // two singles + one unordered pair
+        let branch_forms = forms.len() - ext_forms;
+        let ext_bases = vec![
+            F2mElement::from_bit_positions(&[1, 3], 8),
+            F2mElement::from_bit_positions(&[0, 2, 5], 8),
+            F2mElement::from_bit_positions(&[2, 4], 8),
+        ];
+        let mut bases: Vec<F2mElement> = vec![ctx.one(); branch_forms];
+        bases.extend(ext_bases.iter().cloned());
+        let packed = factorized_packed_box_sum_f2m(ctx, &term, &bases).unwrap();
+        // Independent Pullback.exponent evaluation at z=0 and z=1.
+        let mut direct = ctx.zero();
+        for z in 0i64..2 {
+            let v0 = BigInt::from(1 + 2 * z);
+            let v1 = BigInt::from(-1 + 3 * z);
+            let sum = &v0 + &v1;
+            let a0 = BigInt::from(2u8) * &v0 * &v0 - &v0 * &sum;
+            let a1 = BigInt::from(2u8) * &v1 * &v1 - &v1 * &sum;
+            let exps = [BigInt::from(5u8) * a0, BigInt::from(5u8) * a1, BigInt::from(5u8) * &v0 * &v1];
+            let mut prod = ctx.one();
+            for (base, e) in ext_bases.iter().zip(exps.iter()) {
+                let mut exp = e.clone();
+                let group = (BigInt::one() << 8) - BigInt::one();
+                exp = exp % &group;
+                if exp < BigInt::zero() { exp += &group; }
+                let exp_u: BigUint = exp.to_string().parse().unwrap();
+                prod = ctx.mul(&prod, &ctx.pow(base, &exp_u));
+            }
+            direct = ctx.add(&direct, &prod);
+        }
+        assert_eq!(packed, direct);
     }
 
     #[test]
@@ -806,7 +873,7 @@ mod tests {
         let irr = IrreduciblePoly::deg_8();
         let ctx = F2Ctx { irr: &irr, m: 8 };
         let map = AffineVectorMap::new(vec![BigInt::from(0u8)], vec![vec![BigInt::from(1u8)]]).unwrap();
-        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![] };
+        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![], external: vec![] };
         let term = pack_edge_term(1, &[2], 0, 1, &edge, &[]).unwrap();
         let forms = unit_forms(&term);
         let bases: Vec<F2mElement> = (0..forms.len())

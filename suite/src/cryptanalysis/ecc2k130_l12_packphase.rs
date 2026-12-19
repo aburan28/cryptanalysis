@@ -26,6 +26,7 @@ fn unit_forms(term: &PackedTerm) -> Vec<&RationalQuadratic> {
         }
     }
     v.push(&term.lambda_exp);
+    for f in &term.external_exp { v.push(f); }
     v
 }
 
@@ -174,6 +175,7 @@ mod tests {
         let edge = AffineEdgeTerm {
             ordinary: vec![map.clone()],
             quotients: vec![(3, map)],
+            external: vec![],
         };
         let packed = pack_edge_term(
             2,

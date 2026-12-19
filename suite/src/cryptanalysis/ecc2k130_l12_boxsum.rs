@@ -91,7 +91,12 @@ pub fn specialized_term_for_box(term: &AffineEdgeTerm, bx: &DigitBox) -> Result<
         .iter()
         .map(|(b, m)| Ok((*b, specialize_for_box(m, bx)?)))
         .collect::<Result<Vec<_>, String>>()?;
-    Ok(AffineEdgeTerm { ordinary, quotients })
+    let external = term
+        .external
+        .iter()
+        .map(|(m, w)| Ok((specialize_for_box(m, bx)?, w.clone())))
+        .collect::<Result<Vec<_>, String>>()?;
+    Ok(AffineEdgeTerm { ordinary, quotients, external })
 }
 
 #[cfg(test)]

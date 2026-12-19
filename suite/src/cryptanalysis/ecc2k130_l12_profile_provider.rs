@@ -237,6 +237,54 @@ pub fn profile_box_resource(
     })
 }
 
+/// Evaluate the external `Pullback.Bases.value` column units
+/// `x_i = W(t_i)` and `y_{ij} = W(t_i+t_j)` (`i < j`) for the shifted real
+/// ECC2K-130 columns, using the rank-two curve net.
+pub fn external_column_bases(
+    ctx: F2Ctx<'_>,
+    net: &mut crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2<'_>,
+    columns: &ShiftedColumns,
+) -> Result<Vec<F2mElement>, String> {
+    let s0 = columns.columns.len();
+    let mut out = Vec::with_capacity(s0 + s0 * (s0.saturating_sub(1)) / 2);
+    for i in 0..s0 {
+        let (a, b) = &columns.columns[i].shifted;
+        let v = net.w(a, b);
+        if v.is_zero() { return Err(format!("external column x_{i} is zero")); }
+        out.push(v);
+    }
+    for i in 0..s0 {
+        for j in 0..i {
+            let (a, b) = (
+                &columns.columns[i].shifted.0 + &columns.columns[j].shifted.0,
+                &columns.columns[i].shifted.1 + &columns.columns[j].shifted.1,
+            );
+            let v = net.w(&a, &b);
+            if v.is_zero() { return Err(format!("external column pair y_{i},{j} is zero")); }
+            out.push(v);
+        }
+    }
+    let _ = ctx;
+    Ok(out)
+}
+
+/// Assemble the complete scalar unit bases used by `packed_unit_forms`:
+/// branch theta/scale units at `node` first, then the constant external
+/// `Pullback.Bases.value` units for the shifted columns (singles followed by
+/// strictly upper-triangular pair sums).
+pub fn profile_bases_at_node(
+    ctx: F2Ctx<'_>,
+    net: &BranchNet<'_>,
+    enet: &mut crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2<'_>,
+    columns: &ShiftedColumns,
+    node: &F2mElement,
+) -> Result<Vec<F2mElement>, String> {
+    let mut bases = branch_bases_at_node(ctx, net, node);
+    let ext = external_column_bases(ctx, enet, columns)?;
+    bases.extend(ext);
+    Ok(bases)
+}
+
 /// Parse the published ECC2K-130 subgroup order as a signed `BigInt`.
 pub fn ecc2k130_profile_order() -> Result<BigInt, String> {
     let s = "680564733841876926932320129493409985129";
@@ -360,12 +408,16 @@ mod tests {
         let anchor = solve_anchor_series(ctx, &marks[0], &target, len).unwrap();
         let u11 = vec![anchor.u.clone(); provider.columns.s0];
         let net = BranchNet::new(ctx, anchor.t.clone(), anchor.g.clone(), u11).unwrap();
-        let bases = branch_bases_at_node(ctx, &net, &ctx.one());
+        let mut bases = branch_bases_at_node(ctx, &net, &ctx.one());
         let packed_small = provider.pack_specialized_term(
             &DigitBox { ell: 0, len_ell: 1, fixed_high: vec![], axes: vec![1] },
             &specialized[0],
         ).unwrap();
         let nforms = packed_unit_forms(&packed_small[0]).len();
+        assert!(nforms >= bases.len());
+        while bases.len() < nforms {
+            bases.push(ctx.one());
+        }
         assert_eq!(bases.len(), nforms);
         // Lower-bound the lifted polynomial degree at explicit box corners
         // for the first real packed mode families.

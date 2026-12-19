@@ -433,6 +433,7 @@ pub fn packed_unit_forms(term: &crate::cryptanalysis::ecc2k130_l12_pack::PackedT
         for j in 0..i { v.push(&term.theta_pair_exp[i][j]); }
     }
     v.push(&term.lambda_exp);
+    for f in &term.external_exp { v.push(f); }
     v
 }
 
@@ -497,7 +498,7 @@ mod tests {
             vec![BigInt::zero()],
             vec![vec![BigInt::one()]],
         ).unwrap();
-        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![] };
+        let edge = AffineEdgeTerm { ordinary: vec![map], quotients: vec![], external: vec![] };
         let packed = pack_edge_term(1, &[2], 0, 1, &edge, &[]).unwrap();
         let forms = packed_unit_forms(&packed);
         let bases: Vec<F2mElement> = (0..forms.len())

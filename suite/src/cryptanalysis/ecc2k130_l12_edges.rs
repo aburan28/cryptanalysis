@@ -7,6 +7,7 @@
 //! shift-compensated to the integral affine map `alpha(z)`.
 
 use num_bigint::BigInt;
+use num_rational::BigRational;
 use num_traits::{One, Signed, Zero};
 
 use crate::cryptanalysis::ecc2k130_l12_columns::ShiftedColumns;
@@ -19,6 +20,9 @@ use crate::cryptanalysis::ecc2k130_l12_vectors::{
 pub struct AffineEdgeTerm {
     pub ordinary: Vec<AffineVectorMap>,
     pub quotients: Vec<(u64, AffineVectorMap)>,
+    /// Weighted affine maps `v(m,u)` whose `Pullback.exponent` linear
+    /// combinations form the external column-unit exponents.
+    pub external: Vec<(AffineVectorMap, BigRational)>,
 }
 
 fn base_rep(columns: &ShiftedColumns) -> BigInt {
@@ -99,32 +103,45 @@ pub fn build_edge_terms(
     let one = BigInt::from(1u8);
     let b_big = BigInt::from(columns.b);
 
+    let b_sq_minus_1 = BigInt::from(columns.b) * BigInt::from(columns.b) - BigInt::from(1u8);
+    let weight_b2 = BigRational::from_integer(b_sq_minus_1);
     for nu in 0..l {
         let mut ordinary = Vec::new();
+        let mut external: Vec<(AffineVectorMap, BigRational)> = Vec::new();
         // W((a_{nu+1}+a_nu) v + 2e)
         let mu_sum = &endpoints[nu] + &endpoints[nu + 1];
         let raw0 = build_raw_index_map(columns, d, &mu_sum, &two, search_u_minus_e2)?;
-        ordinary.push(compensate_column_shifts(columns, &raw0)?);
+        let alpha0 = compensate_column_shifts(columns, &raw0)?;
+        ordinary.push(alpha0.clone());
+        external.push((alpha0, BigRational::from_integer(BigInt::from(1u8))));
         // W(a_h v + e)^2 for endpoints h not nu,nu+1.
         for h in 0..=l {
             if h == nu || h == nu + 1 { continue; }
             let raw = build_raw_index_map(columns, d, &endpoints[h], &one, search_u_minus_e2)?;
             let alpha = compensate_column_shifts(columns, &raw)?;
             ordinary.push(alpha.clone());
-            ordinary.push(alpha);
+            ordinary.push(alpha.clone());
+            external.push((alpha, BigRational::from_integer(BigInt::from(2u8))));
         }
         let mut quotients = Vec::new();
         // C_{b B^h}(v) = C_b(B^h v) prod_{j<h} C_B(B^j v).
         let step = &chain[nu];
+        // Coefficient of the x_i/y_ij labels from the quotient multiplier.
+        let odd_big = BigInt::from(step.odd_digit);
+        let odd_sq_minus_1 = &odd_big * &odd_big - BigInt::from(1u8);
         let mu_h = b_big.pow(step.place);
         let raw_h = build_raw_index_map(columns, d, &mu_h, &BigInt::zero(), search_u_minus_e2)?;
-        quotients.push((step.odd_digit, compensate_column_shifts(columns, &raw_h)?));
+        let alpha_h = compensate_column_shifts(columns, &raw_h)?;
+        quotients.push((step.odd_digit, alpha_h.clone()));
+        external.push((alpha_h, BigRational::from_integer(odd_sq_minus_1)));
         for j in 0..step.place {
             let mu_j = b_big.pow(j);
             let raw_j = build_raw_index_map(columns, d, &mu_j, &BigInt::zero(), search_u_minus_e2)?;
-            quotients.push((columns.b, compensate_column_shifts(columns, &raw_j)?));
+            let alpha_j = compensate_column_shifts(columns, &raw_j)?;
+            quotients.push((columns.b, alpha_j.clone()));
+            external.push((alpha_j, weight_b2.clone()));
         }
-        terms.push(AffineEdgeTerm { ordinary, quotients });
+        terms.push(AffineEdgeTerm { ordinary, quotients, external });
     }
     Ok(terms)
 }
