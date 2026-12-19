@@ -253,8 +253,10 @@ static _Noreturn void usage(void)
         "  coord-status [--coordinator URL] [--token-file F]\n"
         "  wide  gen|bsgs|kangaroo|rho|dlog --group zp|ec --p P [--a A --b B] [--order N]\n"
         "        [--cofactor C] --g G --h H [--lo LO --width W] [--q Q] [--x X] [--seed S]\n"
+        "        rho also takes [--dp-bits D] [--max-ops M] [--r R] [--walks W]\n"
         "        groups and discrete logs for primes, orders and scalars up to 2^256\n"
-        "        (P, N, scalars: decimal or 0x hex; EC points: \"x,y\" or O; width, q < 2^64)\n");
+        "        (P, N, scalars: decimal or 0x hex; EC points: \"x,y\" or O; width < 2^64;\n"
+        "        rho's prime subgroup order q < 2^256)\n");
     exit(2);
 }
 
@@ -2023,14 +2025,14 @@ static int cmd_wide(void)
         rc = ca_wpohlig_hellman(&g, &base, &target, NULL, NULL, NULL, &x, &st);
     } else if (!strcmp(op, "rho")) {
         ca_u256 q = opt_u256("--q");
-        uint64_t q64;
-        if (!ca_u256_to_u64(&q, &q64)) die("--q (prime subgroup order) must be below 2^64");
         ca_rho_params rp;
         ca_rho_params_default(&rp);
         rp.seed = opt_u64("--seed", 0);
-        uint64_t d;
-        rc = ca_wrho_solve(&g, &base, &target, q64, &rp, &d, &st);
-        if (rc == CA_OK) ca_u256_from_u64(&x, d);
+        if (opt("--dp-bits")) rp.dp_bits = (int32_t)opt_u64("--dp-bits", 0);
+        if (opt("--max-ops")) rp.max_ops = opt_u64("--max-ops", 0);
+        if (opt("--r")) rp.r = (uint32_t)opt_u64("--r", 0);
+        if (opt("--walks")) rp.walks_per_thread = (uint32_t)opt_u64("--walks", 0);
+        rc = ca_wrho_solve_u256(&g, &base, &target, &q, &rp, &x, &st);
     } else if (!strcmp(op, "bsgs") || !strcmp(op, "kangaroo")) {
         ca_u256 lo;
         if (opt("--lo")) {
