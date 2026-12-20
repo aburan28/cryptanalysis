@@ -444,6 +444,29 @@ mod tests {
         assert_eq!(packed.axes[3], PackedAxis { low: -2, len: 6 });
         assert_eq!(packed.axes[4], PackedAxis { low: 1, len: 2 });
         assert_eq!(packed.axes[5], PackedAxis { low: 0, len: 3 });
+        let qmap = AffineVectorMap::new(
+            vec![BigInt::from(1u8), BigInt::from(0u8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let qedge = AffineEdgeTerm {
+            ordinary: vec![], quotients: vec![(3, qmap)], external: vec![],
+        };
+        let pt = vec![
+            BigInt::from(0u8), BigInt::from(1u8),
+            BigInt::from(0u8), BigInt::from(0u8),
+        ];
+        let gb = pack_edge_term(
+            2, &[1], 1, 5, &qedge, &[QuotientMode::Gb { eta: 0 }],
+        ).unwrap();
+        assert_eq!(gb.u_exp[0].eval(&pt), BigRational::from_integer(BigInt::from(6u8)));
+        let lt_plus = pack_edge_term(
+            2, &[1], 1, 5, &qedge, &[QuotientMode::Lt { sign: LtSign::Plus }],
+        ).unwrap();
+        assert_eq!(lt_plus.u_exp[0].eval(&pt), BigRational::from_integer(BigInt::from(6u8)));
+        let lt_minus = pack_edge_term(
+            2, &[1], 1, 5, &qedge, &[QuotientMode::Lt { sign: LtSign::Minus }],
+        ).unwrap();
+        assert_eq!(lt_minus.u_exp[0].eval(&pt), BigRational::from_integer(BigInt::from(5u8)));
         assert_eq!(packed.u_exp.len(), 2);
         assert_eq!(packed.theta_exp.len(), 2);
         assert_eq!(packed.theta_pair_exp[1].len(), 1);
