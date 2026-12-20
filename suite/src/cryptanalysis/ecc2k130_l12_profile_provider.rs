@@ -1526,6 +1526,18 @@ mod tests {
         let branches_one3 = vec![F2Series::one(ctx, 3); 1usize << cols.s0];
         let got1 = system_evaluate(ctx, &y0, &ys3, &branches_one3, 1).unwrap();
         assert_eq!(got1, ctx.one());
+        // Nonconstant real s0=11 branch function: the second column ordinate.
+        let anchor5 = solve_anchor_series(ctx, &data.marks[0], &target, 5).unwrap();
+        let ys5 = build_family_branch_ordinates(
+            ctx, &data, &anchor5, &data.marks[0].zeta, 5,
+        ).unwrap();
+        let mut branch_y = Vec::with_capacity(1usize << cols.s0);
+        for m in 0..(1usize << cols.s0) {
+            let b = (m >> 1) & 1 == 1;
+            branch_y.push(ys5[1][usize::from(b)].clone());
+        }
+        let proj_y = project_recover_at_one(ctx, &y0, &ys5, &branch_y, 5).unwrap();
+        assert_eq!(proj_y, y0[1]);
     }
 
     #[test]
