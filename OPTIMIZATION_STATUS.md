@@ -422,7 +422,7 @@ algorithm, answer, S and verified replay unchanged). Ratchet: the in-memory IC
 pipeline is ~95% fewer instructions per run than increment 2 at the profiled
 size.
 
-## Increment 10 (2026-12-20): scan block 128 → 256, amortizing the per-block inversion further (PR pending, stacked on increment 9 / PR #3105)
+## Increment 10 (2026-12-20): scan block 128 → 256, amortizing the per-block inversion further (PR #3107, stacked on increment 9 / PR #3105)
 
 **Question:** the per-block batch inversion is one chain inversion per block
 regardless of block size (Montgomery over the 8 SIMD lane products), so a
