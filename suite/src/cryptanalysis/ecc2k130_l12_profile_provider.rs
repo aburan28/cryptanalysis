@@ -1449,6 +1449,8 @@ mod tests {
         let anchor_bad = solve_anchor_series(ctx, &data_bad.marks[0], &target_bad, 3).unwrap();
         assert!(build_family_branch_net_from_data(ctx, &data_bad, &anchor_bad, 3, &[]).is_err());
         let net = build_family_branch_net(ctx, &curve, &p, &q, &cols, 3, &[false]).unwrap();
+        let net_true = build_family_branch_net_from_data(ctx, &data_bad, &anchor_bad, 3, &[true]).unwrap();
+        assert_ne!(net.u[1].coeff, net_true.u[1].coeff);
         assert_eq!(net.dimension(), 2);
         assert_eq!(net.series_length(), 3);
         assert_eq!(net.u.len(), 2);
