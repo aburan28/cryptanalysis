@@ -1168,6 +1168,8 @@ mod tests {
         for i in 1..len { assert!(rec_y.coeff[i].is_zero()); }
         let rec_y_one = project_recover_at_one(ctx, &ys0, &ys, &branches_y, len).unwrap();
         assert_eq!(rec_y_one, ys0[1]);
+        let sys_y = system_evaluate(ctx, &ys0, &ys, &branches_y, 2).unwrap();
+        assert_eq!(sys_y, ys0[1]);
         let node = F2mElement::from_biguint(&BigUint::from(2u8), 8);
         let mut wsum = ctx.zero();
         for m in 0..4usize {
