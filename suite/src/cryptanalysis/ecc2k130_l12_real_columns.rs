@@ -207,6 +207,29 @@ mod tests {
         assert!(!chart.r.is_zero());
         assert!(!chart.s.is_zero());
         assert!(!chart.x.is_zero());
+        let (x0, y0) = chart_xy_for_lattice(
+            ctx, &curve, &p, &q, &chart,
+            &BigInt::one(), &BigInt::zero(),
+        ).unwrap();
+        assert!(x0.is_zero() && y0.is_zero());
+        let (xq, yq) = chart_xy_for_lattice(
+            ctx, &curve, &p, &q, &chart,
+            &BigInt::zero(), &BigInt::one(),
+        ).unwrap();
+        assert_eq!(xq, chart.x);
+        assert_eq!(yq, chart.y);
+        let (xp, yp) = chart_xy_for_lattice(
+            ctx, &curve, &p, &q, &chart,
+            &BigInt::from(1u8), &BigInt::from(1u8),
+        ).unwrap();
+        let lhs = ctx.add(
+            &ctx.square(&yp),
+            &ctx.mul(&ctx.add(&ctx.mul(&chart.r, &xp), &chart.a), &yp),
+        );
+        let x2 = ctx.square(&xp);
+        let rhs = ctx.add(&ctx.mul(&x2, &xp), &ctx.mul(&chart.s, &x2));
+        assert_eq!(lhs, rhs);
+        assert!(!xp.is_zero());
     }
 
     #[test]
