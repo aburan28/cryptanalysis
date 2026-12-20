@@ -1205,6 +1205,25 @@ mod tests {
     }
 
     #[test]
+    fn guarded_series_evaluation_adds_degree_k_plus_one_term() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let f = F2Series::from_coeffs(ctx, vec![
+            F2mElement::from_biguint(&BigUint::from(3u8), 8),
+            F2mElement::from_biguint(&BigUint::from(5u8), 8),
+            F2mElement::from_biguint(&BigUint::from(7u8), 8),
+        ]);
+        let node = F2mElement::from_biguint(&BigUint::from(2u8), 8);
+        let node2 = ctx.square(&node);
+        let expected = ctx.add(&f.coeff[0], &ctx.add(&ctx.mul(&f.coeff[1], &node), &node2));
+        assert_eq!(eval_series_guarded_at_node(ctx, &f, &node, 1), expected);
+        let node3 = ctx.mul(&node2, &node);
+        let expected3 = ctx.add(&f.eval_at(&node), &node3);
+        assert_eq!(eval_series_guarded_at_node(ctx, &f, &node, 2), expected3);
+    }
+
+    #[test]
     fn system_evaluate_recovers_constant_and_ordinate_functions() {
         use crate::binary_ecc::f2m::IrreduciblePoly;
         let irr = IrreduciblePoly::deg_8();
