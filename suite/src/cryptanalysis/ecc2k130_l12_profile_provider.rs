@@ -1517,6 +1517,8 @@ mod tests {
         let branches_one = vec![F2Series::one(ctx, 2); 1usize << cols.s0];
         let got = system_evaluate(ctx, &y0, &ys, &branches_one, 0).unwrap();
         assert_eq!(got, ctx.one());
+        let projected = project_recover_at_one(ctx, &y0, &ys, &branches_one, 2).unwrap();
+        assert_eq!(projected, ctx.one());
     }
 
     #[test]
