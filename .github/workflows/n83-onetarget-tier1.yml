@@ -35,6 +35,8 @@ jobs:
     runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
     timeout-minutes: 350
     steps:
+      # wrx90 has no preinstalled Rust (hosted images did); install it first.
+      - uses: dtolnay/rust-toolchain@stable
       - uses: actions/checkout@v7
       - name: Pull store data this workflow reads (tools/artifacts)
         shell: bash

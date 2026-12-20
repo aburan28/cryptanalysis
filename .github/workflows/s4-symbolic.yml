@@ -16,6 +16,8 @@ jobs:
         shell: bash
         working-directory: suite/research/s4_symbolic_20261213
     steps:
+      # wrx90 has no preinstalled Rust (hosted images did); install it first.
+      - uses: dtolnay/rust-toolchain@stable
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
