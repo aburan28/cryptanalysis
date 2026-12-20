@@ -47,7 +47,7 @@ REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 import ship  # noqa: E402
 
-REST = "https://rest.runpod.io/v1"
+REST = "https://api.runpod.io/v2"  # REST v1 retired 2026-11-15
 GRAPHQL = "https://api.runpod.io/graphql"
 KEY = Path.home() / ".ssh" / "id_ed25519"
 REMOTE = "/root/cryptanalysis"
@@ -60,16 +60,13 @@ DEFAULT_GPUS = [
     "NVIDIA H100 80GB HBM3",
 ]
 
-# PID 1: a lifetime cap that stops the pod; the fetch of the checkout's
-# GitHub commit (ship.py) and the script in POD_BOOT_B64 (how cairn_queue.py
-# makes a runner), if any, in the background; then the image's /start.sh,
-# which installs PUBLIC_KEY and starts sshd.
-STAGE0 = r"""( sleep "$POD_MAX_SECONDS"
-  curl -s https://api.runpod.io/graphql -H 'Content-Type: application/json' \
-    -H "Authorization: Bearer $RUNPOD_API_KEY" \
-    -d "{\"query\":\"mutation { podStop(input: {podId: \\\"$RUNPOD_POD_ID\\\"}) { id } }\"}"
-) >/tmp/pod-lifetime.log 2>&1 &
-if [ -n "${SHIP_PREFETCH:-}" ]; then
+# PID 1: the fetch of the checkout's GitHub commit (ship.py) and the script
+# in POD_BOOT_B64 (how cairn_queue.py makes a runner), if any, in the
+# background; then the image's /start.sh, which installs PUBLIC_KEY and
+# starts sshd.  The lifetime cap is the create-time `stopAt` field (the pod
+# is stopped by the platform at that instant), so no API key lives in the
+# pod and the old in-pod GraphQL podStop timer is gone.
+STAGE0 = r"""if [ -n "${SHIP_PREFETCH:-}" ]; then
   (
 """ + ship.FETCH + r"""
     read -r url commit <<<"$SHIP_PREFETCH"
@@ -112,11 +109,14 @@ def api(method, url, body=None, timeout=60):
 
 def pods():
     out = api("GET", f"{REST}/pods")
-    return out if isinstance(out, list) else out.get("pods", [])
+    # v2 wraps every list response in an object with the resource key.
+    if isinstance(out, dict):
+        out = out.get("pods", [])
+    return out if isinstance(out, list) else []
 
 
 def find(name):
-    live = [p for p in pods() if p.get("name") == name and p.get("desiredStatus") != "TERMINATED"]
+    live = [p for p in pods() if p.get("name") == name and p.get("status") != "TERMINATED"]
     return live[0] if live else None
 
 
@@ -154,37 +154,51 @@ def public_keys():
     return "\n".join(kept)
 
 
-def pod_body(args, keys, extra_env=None):
-    """The REST request that creates pod `args.name`; `extra_env` adds to its
-    environment (POD_BOOT_B64 starts a script at every container start)."""
+def gpu_candidates(args):
+    """v2 creates take ONE gpu type, and the catalog's availability field is
+    stale often enough that the only reliable stock check is the create call
+    itself: try the preference list in order and let create() fall through
+    capacity 400s to the next type."""
+    return list(args.gpu or DEFAULT_GPUS)
+
+
+def pod_body(args, keys, extra_env=None, gpu_id=None):
+    """The REST v2 request that creates pod `args.name`; `extra_env` adds to
+    its environment (POD_BOOT_B64 starts a script at every container start).
+    The lifetime cap is the create-time `stopAt`: the platform stops the pod
+    at that instant, so no API key lives inside the pod."""
+    import datetime
+    stop_at = (datetime.datetime.now(datetime.timezone.utc)
+               + datetime.timedelta(hours=args.max_hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
     body = {
-        "name": args.name, "cloudType": args.cloud, "containerDiskInGb": args.disk,
-        "volumeInGb": 0, "ports": ["22/tcp"], "dockerEntrypoint": ["bash", "-c"],
-        "dockerStartCmd": [STAGE0],
+        "name": args.name, "cloud": args.cloud, "disk": args.disk,
+        "ports": ["22/tcp"], "entrypoint": ["bash", "-c"], "cmd": [STAGE0],
+        "startSsh": True, "stopAt": stop_at,
         "env": {"PUBLIC_KEY": keys, "POD_MAX_SECONDS": str(int(args.max_hours * 3600)),
                 **(extra_env or {})},
+        "image": args.image or (CPU_IMAGE if args.cpu else GPU_IMAGE),
     }
     if args.cpu:
-        body.update(computeType="CPU", imageName=args.image or CPU_IMAGE,
-                    cpuFlavorIds=args.cpu_flavor or ["cpu5c", "cpu3c"],
-                    cpuFlavorPriority="custom", vcpuCount=args.cpu)
+        body["cpu"] = {"id": (args.cpu_flavor or ["cpu5c"])[0], "vcpuCount": args.cpu}
     else:
-        body.update(computeType="GPU", imageName=args.image or GPU_IMAGE,
-                    gpuTypeIds=args.gpu or DEFAULT_GPUS, gpuTypePriority="custom",
-                    gpuCount=args.gpu_count, minVCPUPerGPU=args.min_vcpu,
-                    minRAMPerGPU=args.min_ram, allowedCudaVersions=["13.0", "12.9", "12.8"])
+        body["gpu"] = {
+            "id": gpu_id or (args.gpu or DEFAULT_GPUS)[0], "count": args.gpu_count,
+            "minVcpuCountPerGpu": args.min_vcpu, "minRamPerGpu": args.min_ram,
+            "allowedCudaVersions": ["13.5", "13.2", "13.0", "12.9", "12.8"],
+        }
     return body
 
 
 def ssh_args(pod):
-    port = (pod.get("portMappings") or {}).get("22")
-    if not pod.get("publicIp") or not port:
-        sys.exit(f"{pod['name']}: no public ssh port yet")
+    direct = (pod.get("ssh") or {}).get("direct") or {}
+    host, port = direct.get("host"), direct.get("port")
+    if not host or not port:
+        sys.exit(f"{pod.get('name')}: no public ssh port yet")
     # Host keys are regenerated at every container start, so they cannot be pinned.
     return ["ssh", "-i", str(key_path()), "-p", str(port), "-o", "IdentitiesOnly=yes",
             "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no",
             "-o", "UserKnownHostsFile=/dev/null", "-o", "LogLevel=ERROR",
-            "-o", "ServerAliveInterval=30", f"root@{pod['publicIp']}"]
+            "-o", "ServerAliveInterval=30", f"root@{host}"]
 
 
 def create(args, extra_env=None):
@@ -192,17 +206,36 @@ def create(args, extra_env=None):
     if find(args.name):
         sys.exit(f"a pod named {args.name} exists; `down` it first")
     env = {**ship.prefetch_env(REPO), **(extra_env or {})}
-    pod = api("POST", f"{REST}/pods", pod_body(args, public_keys(), env))
-    print(f"created {pod['id']} ({pod.get('costPerHr')} $/hr); waiting for ssh", flush=True)
+    keys = public_keys()
+    pod = None
+    last = None
+    for gpu_id in gpu_candidates(args):
+        try:
+            pod = api("POST", f"{REST}/pods", pod_body(args, keys, env, gpu_id))
+            break
+        except SystemExit as err:  # api() exits on HTTPError; capture and continue
+            last = str(err)
+            if "no longer any instances" not in last and "no instances" not in last:
+                raise
+            print(f"{gpu_id}: out of capacity, trying the next preference", flush=True)
+    if pod is None:
+        sys.exit(f"no GPU in the preference list has capacity: {last}")
+    print(f"created {pod['id']} ({pod.get('cost')} $/hr, "
+          f"{(pod.get('gpu') or {}).get('id')}); waiting for ssh", flush=True)
     deadline = time.time() + args.wait
     while time.time() < deadline:
         pod = api("GET", f"{REST}/pods/{pod['id']}")
-        if pod.get("publicIp") and (pod.get("portMappings") or {}).get("22"):
+        if pod.get("status") == "ERROR":
+            sys.exit(f"{pod['id']}: pod entered ERROR; `down` it and retry")
+        direct = (pod.get("ssh") or {}).get("direct") or {}
+        if direct.get("host") and direct.get("port"):
             probe = subprocess.run([*ssh_args(pod), "-o", "ConnectTimeout=10", "true"],
                                    capture_output=True, check=False)
             if probe.returncode == 0:
-                print(json.dumps({k: pod.get(k) for k in ("id", "name", "publicIp", "portMappings",
-                                  "vcpuCount", "memoryInGb", "costPerHr", "imageName")}), flush=True)
+                gpu = pod.get("gpu") or {}
+                print(json.dumps({k: pod.get(k) for k in ("id", "name", "status", "cost", "image")}
+                                 | {"vcpuCount": gpu.get("vcpuCount"),
+                                    "memoryInGb": gpu.get("memory")}), flush=True)
                 return pod
         time.sleep(10)
     sys.exit(f"{pod['id']}: ssh not up after {args.wait} s; the pod is kept (`down` removes it)")
@@ -286,8 +319,9 @@ def cmd_down(args):
 
 def cmd_list(args):
     for pod in pods():
-        print(f"{pod['id']}  {pod.get('name')}  {pod.get('desiredStatus')}  "
-              f"{pod.get('vcpuCount')} vCPU  {pod.get('costPerHr')} $/hr  {pod.get('imageName')}")
+        gpu = pod.get("gpu") or {}
+        print(f"{pod['id']}  {pod.get('name')}  {pod.get('status')}  "
+              f"{gpu.get('vcpuCount', '?')} vCPU  {pod.get('cost')} $/hr  {pod.get('image')}")
     return 0
 
 
