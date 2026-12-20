@@ -110,6 +110,7 @@ use rand::{Rng, SeedableRng};
 use serde::Serialize;
 
 use crate::binary_ecc::{BinaryCurve, BinaryPoint, IrreduciblePoly};
+use crate::cryptanalysis::ic_framework::linalg::matrix_by_name;
 use crate::cryptanalysis::koblitz_fast::{FastCurve, FastPoint, FrobeniusCanon};
 use crate::cryptanalysis::koblitz_index_calculus::{
     all_factors_of_x_n_minus_1, available_subspace_dimensions,
@@ -6700,6 +6701,13 @@ fn assemble_variant(
 #[derive(Clone, Debug, Serialize)]
 pub struct BoundaryConfig {
     pub seed: u64,
+    /// The relation-matrix solver for every binary variant, by registry
+    /// name (`ic_framework::linalg::matrix_by_name`). Empty or
+    /// `incremental-gauss` keeps the ledger-canonical direct path; any
+    /// other registered name (e.g. `structured-gauss`, increment 15's
+    /// `run` default) routes the shared loop through the boxed solver.
+    /// Validated at the CLI before the ladder starts.
+    pub linalg: String,
     /// Repeats per instance (fresh target each; rho and every variant
     /// see the same target within a repeat).
     pub repeats: usize,
@@ -6750,6 +6758,7 @@ impl Default for BoundaryConfig {
     fn default() -> Self {
         Self {
             seed: 0x1C_B0_0B_DA_7A,
+            linalg: String::new(),
             repeats: 3,
             rho_repeats: 8,
             prime_bits: vec![10, 12, 14, 16, 18, 20, 22, 24],
@@ -7181,19 +7190,43 @@ fn run_binary_variant(
     let g = BinaryGroup(&inst.fast);
     let space = inst.group_order as f64;
     let budget = trial_budget(cfg, fb, oracle.summands(), space);
-    let outcome = collect_and_solve(
-        &g,
-        inst.generator,
-        target,
-        inst.r,
-        inst.cofactor,
-        fb,
-        seed,
-        budget,
-        targets,
-        cfg.restart_pool(),
-        |ops, ctr, point| decompose_binary(inst, fb, oracle, ops, ctr, point),
-    );
+    let outcome = if cfg.linalg.is_empty() || cfg.linalg == "incremental-gauss" {
+        collect_and_solve(
+            &g,
+            inst.generator,
+            target,
+            inst.r,
+            inst.cofactor,
+            fb,
+            seed,
+            budget,
+            targets,
+            cfg.restart_pool(),
+            |ops, ctr, point| decompose_binary(inst, fb, oracle, ops, ctr, point),
+        )
+    } else {
+        // Any other registered solver (validated at the CLI) runs the
+        // same shared loop through the boxed matrix; increment 15 made
+        // `structured-gauss` the `run` default, and the boundary ledger
+        // can price it the same way.
+        let mut matrix: Box<dyn RelationSolver> =
+            matrix_by_name(&cfg.linalg, fb.columns + 1, inst.r)
+                .unwrap_or_else(|e| panic!("boundary config: {e}"));
+        collect_and_solve_with(
+            &g,
+            inst.generator,
+            target,
+            inst.r,
+            inst.cofactor,
+            fb,
+            seed,
+            budget,
+            targets,
+            cfg.restart_pool(),
+            matrix.as_mut(),
+            |ops, ctr, point| decompose_binary(inst, fb, oracle, ops, ctr, point),
+        )
+    };
     let mut v = assemble_variant(
         name,
         oracle.name(),
