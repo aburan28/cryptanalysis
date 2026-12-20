@@ -1,0 +1,135 @@
+{
+  "branch": "research/negmap-sqrt2-curve-screen-20261219",
+  "closed_utc": "2026-12-20T01:14:13+00:00",
+  "commands": [
+    {
+      "argv": [
+        "./suite/target/release/examples/negmap_sqrt2",
+        "16",
+        "18",
+        "20",
+        "22"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-20T01:13:53+00:00",
+      "wall_s": 4.022
+    }
+  ],
+  "commit": "096b51fafb61ca674f8ec6a247ac691d891227dc",
+  "commit_dirty": true,
+  "created_utc": "2026-12-20T01:13:53+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261220-negmap-sqrt2"
+  ],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+  },
+  "id": "20261220T0113Z-negmap-sqrt2",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4096,
+      "name": "speedup_pooled",
+      "note": "paired per-instance base_ops/neg_ops, geomean, bootstrap 95% CI; 98.0% of sqrt2 [95.7,100.3]; reference = full sqrt2",
+      "reference": 1.4142,
+      "reference_kind": "baseline",
+      "spread": [
+        1.3528,
+        1.4188
+      ],
+      "unit": "ratio",
+      "value": 1.3854
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1024,
+      "name": "speedup_16",
+      "note": "16-bit geomean base/neg; S_base 1.5095 S_neg 1.0891; restarts 55",
+      "reference": 1.4142,
+      "reference_kind": "baseline",
+      "spread": [
+        1.31,
+        1.4247
+      ],
+      "unit": "ratio",
+      "value": 1.3653
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1024,
+      "name": "speedup_18",
+      "note": "18-bit geomean base/neg; S_base 1.3538 S_neg 1.0018; restarts 95",
+      "reference": 1.4142,
+      "reference_kind": "baseline",
+      "spread": [
+        1.2781,
+        1.399
+      ],
+      "unit": "ratio",
+      "value": 1.3385
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1024,
+      "name": "speedup_20",
+      "note": "20-bit geomean base/neg; S_base 1.3627 S_neg 0.9479; restarts 201",
+      "reference": 1.4142,
+      "reference_kind": "baseline",
+      "spread": [
+        1.3548,
+        1.494
+      ],
+      "unit": "ratio",
+      "value": 1.4218
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1024,
+      "name": "speedup_22",
+      "note": "22-bit geomean base/neg; S_base 1.3438 S_neg 0.9446; restarts 431",
+      "reference": 1.4142,
+      "reference_kind": "baseline",
+      "spread": [
+        1.346,
+        1.4933
+      ],
+      "unit": "ratio",
+      "value": 1.4177
+    }
+  ],
+  "problem": "kernel:negmap_sqrt2",
+  "raw": [
+    {
+      "bytes": 406324,
+      "path": "benchmarks/20261220-negmap-sqrt2/data/raw.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/59/59fed8cbe39f80440fe8988295446ce84cfcb3a0822b94aa58331091452747fc",
+      "sha256": "59fed8cbe39f80440fe8988295446ce84cfcb3a0822b94aa58331091452747fc",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "benchmarks/20261220-negmap-sqrt2/report.pdf",
+    "png": [],
+    "svg": [
+      "benchmarks/20261220-negmap-sqrt2/confirm.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "negmap-sqrt2",
+  "status": "measured",
+  "summary": "Negation-map rho realises ~98% of sqrt2 (pooled paired geomean 1.385, bootstrap 95% CI [1.353,1.419], CI includes full sqrt2), 4096 instances over 16-22 bits; S_base sits on sqrt(pi/2)=1.253 (single-walk theory), S_neg approaches sqrt(pi/4)=0.886. Per-size speedups do not resolve; restarts (55-431) do not track the speedup, so they are not the mechanism.",
+  "validation": null
+}

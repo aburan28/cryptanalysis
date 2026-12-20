@@ -27,7 +27,7 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261220T0101Z-negmap-sqrt2",
+  "latest_record": "20261220T0113Z-negmap-sqrt2",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
@@ -9710,135 +9710,30 @@
       "unit": "ratio"
     },
     {
-      "better": "lower",
-      "first": 1.1578,
-      "latest": 1.1578,
-      "latest_derived": {
-        "value_over_reference": 0.877919
-      },
-      "metric": "s_neg_16",
-      "points": [
-        {
-          "commit": "b87229d4ef08",
-          "date": "2026-12-20",
-          "derived": {
-            "value_over_reference": 0.877919
-          },
-          "n": 64,
-          "record": "20261220T0101Z-negmap-sqrt2",
-          "reference": 1.3188,
-          "reference_kind": "baseline",
-          "spread": null,
-          "summary": "Negation-map rho keeps ~93-96% of sqrt2 at 18-20 bits (mean speedup Sb/Sn 1.353/1.312 vs 1.414); shortfall = fruitless-cycle restarts on the negation arm only (0 on baseline). 64 generic instances/size, pure rho, full-table, r=32; every solve recovered d. Aggregated consistently in the S unit (mean of per-instance ops/sqrt(n)).",
-          "value": 1.1578
-        }
-      ],
-      "problem": "kernel:negmap_sqrt2",
-      "unit": "S"
-    },
-    {
-      "better": "lower",
-      "first": 0.9969,
-      "latest": 0.9969,
-      "latest_derived": {
-        "value_over_reference": 0.739101
-      },
-      "metric": "s_neg_18",
-      "points": [
-        {
-          "commit": "b87229d4ef08",
-          "date": "2026-12-20",
-          "derived": {
-            "value_over_reference": 0.739101
-          },
-          "n": 64,
-          "record": "20261220T0101Z-negmap-sqrt2",
-          "reference": 1.3488,
-          "reference_kind": "baseline",
-          "spread": null,
-          "summary": "Negation-map rho keeps ~93-96% of sqrt2 at 18-20 bits (mean speedup Sb/Sn 1.353/1.312 vs 1.414); shortfall = fruitless-cycle restarts on the negation arm only (0 on baseline). 64 generic instances/size, pure rho, full-table, r=32; every solve recovered d. Aggregated consistently in the S unit (mean of per-instance ops/sqrt(n)).",
-          "value": 0.9969
-        }
-      ],
-      "problem": "kernel:negmap_sqrt2",
-      "unit": "S"
-    },
-    {
-      "better": "lower",
-      "first": 0.946,
-      "latest": 0.946,
-      "latest_derived": {
-        "value_over_reference": 0.761981
-      },
-      "metric": "s_neg_20",
-      "points": [
-        {
-          "commit": "b87229d4ef08",
-          "date": "2026-12-20",
-          "derived": {
-            "value_over_reference": 0.761981
-          },
-          "n": 64,
-          "record": "20261220T0101Z-negmap-sqrt2",
-          "reference": 1.2415,
-          "reference_kind": "baseline",
-          "spread": null,
-          "summary": "Negation-map rho keeps ~93-96% of sqrt2 at 18-20 bits (mean speedup Sb/Sn 1.353/1.312 vs 1.414); shortfall = fruitless-cycle restarts on the negation arm only (0 on baseline). 64 generic instances/size, pure rho, full-table, r=32; every solve recovered d. Aggregated consistently in the S unit (mean of per-instance ops/sqrt(n)).",
-          "value": 0.946
-        }
-      ],
-      "problem": "kernel:negmap_sqrt2",
-      "unit": "S"
-    },
-    {
-      "better": "lower",
-      "first": 1.0408,
-      "latest": 1.0408,
-      "latest_derived": {
-        "value_over_reference": 0.853465
-      },
-      "metric": "s_neg_22",
-      "points": [
-        {
-          "commit": "b87229d4ef08",
-          "date": "2026-12-20",
-          "derived": {
-            "value_over_reference": 0.853465
-          },
-          "n": 64,
-          "record": "20261220T0101Z-negmap-sqrt2",
-          "reference": 1.2195,
-          "reference_kind": "baseline",
-          "spread": null,
-          "summary": "Negation-map rho keeps ~93-96% of sqrt2 at 18-20 bits (mean speedup Sb/Sn 1.353/1.312 vs 1.414); shortfall = fruitless-cycle restarts on the negation arm only (0 on baseline). 64 generic instances/size, pure rho, full-table, r=32; every solve recovered d. Aggregated consistently in the S unit (mean of per-instance ops/sqrt(n)).",
-          "value": 1.0408
-        }
-      ],
-      "problem": "kernel:negmap_sqrt2",
-      "unit": "S"
-    },
-    {
       "better": "higher",
-      "first": 1.3531,
-      "latest": 1.3531,
+      "first": 1.3653,
+      "latest": 1.3653,
       "latest_derived": {
-        "value_over_reference": 0.956795
+        "value_over_reference": 0.965422
       },
-      "metric": "speedup_18",
+      "metric": "speedup_16",
       "points": [
         {
-          "commit": "b87229d4ef08",
+          "commit": "096b51fafb61",
           "date": "2026-12-20",
           "derived": {
-            "value_over_reference": 0.956795
+            "value_over_reference": 0.965422
           },
-          "n": 64,
-          "record": "20261220T0101Z-negmap-sqrt2",
+          "n": 1024,
+          "record": "20261220T0113Z-negmap-sqrt2",
           "reference": 1.4142,
           "reference_kind": "baseline",
-          "spread": null,
-          "summary": "Negation-map rho keeps ~93-96% of sqrt2 at 18-20 bits (mean speedup Sb/Sn 1.353/1.312 vs 1.414); shortfall = fruitless-cycle restarts on the negation arm only (0 on baseline). 64 generic instances/size, pure rho, full-table, r=32; every solve recovered d. Aggregated consistently in the S unit (mean of per-instance ops/sqrt(n)).",
-          "value": 1.3531
+          "spread": [
+            1.31,
+            1.4247
+          ],
+          "summary": "Negation-map rho realises ~98% of sqrt2 (pooled paired geomean 1.385, bootstrap 95% CI [1.353,1.419], CI includes full sqrt2), 4096 instances over 16-22 bits; S_base sits on sqrt(pi/2)=1.253 (single-walk theory), S_neg approaches sqrt(pi/4)=0.886. Per-size speedups do not resolve; restarts (55-431) do not track the speedup, so they are not the mechanism.",
+          "value": 1.3653
         }
       ],
       "problem": "kernel:negmap_sqrt2",
@@ -9846,26 +9741,119 @@
     },
     {
       "better": "higher",
-      "first": 1.3124,
-      "latest": 1.3124,
+      "first": 1.3385,
+      "latest": 1.3385,
       "latest_derived": {
-        "value_over_reference": 0.928016
+        "value_over_reference": 0.946472
+      },
+      "metric": "speedup_18",
+      "points": [
+        {
+          "commit": "096b51fafb61",
+          "date": "2026-12-20",
+          "derived": {
+            "value_over_reference": 0.946472
+          },
+          "n": 1024,
+          "record": "20261220T0113Z-negmap-sqrt2",
+          "reference": 1.4142,
+          "reference_kind": "baseline",
+          "spread": [
+            1.2781,
+            1.399
+          ],
+          "summary": "Negation-map rho realises ~98% of sqrt2 (pooled paired geomean 1.385, bootstrap 95% CI [1.353,1.419], CI includes full sqrt2), 4096 instances over 16-22 bits; S_base sits on sqrt(pi/2)=1.253 (single-walk theory), S_neg approaches sqrt(pi/4)=0.886. Per-size speedups do not resolve; restarts (55-431) do not track the speedup, so they are not the mechanism.",
+          "value": 1.3385
+        }
+      ],
+      "problem": "kernel:negmap_sqrt2",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.4218,
+      "latest": 1.4218,
+      "latest_derived": {
+        "value_over_reference": 1.005374
       },
       "metric": "speedup_20",
       "points": [
         {
-          "commit": "b87229d4ef08",
+          "commit": "096b51fafb61",
           "date": "2026-12-20",
           "derived": {
-            "value_over_reference": 0.928016
+            "value_over_reference": 1.005374
           },
-          "n": 64,
-          "record": "20261220T0101Z-negmap-sqrt2",
+          "n": 1024,
+          "record": "20261220T0113Z-negmap-sqrt2",
           "reference": 1.4142,
           "reference_kind": "baseline",
-          "spread": null,
-          "summary": "Negation-map rho keeps ~93-96% of sqrt2 at 18-20 bits (mean speedup Sb/Sn 1.353/1.312 vs 1.414); shortfall = fruitless-cycle restarts on the negation arm only (0 on baseline). 64 generic instances/size, pure rho, full-table, r=32; every solve recovered d. Aggregated consistently in the S unit (mean of per-instance ops/sqrt(n)).",
-          "value": 1.3124
+          "spread": [
+            1.3548,
+            1.494
+          ],
+          "summary": "Negation-map rho realises ~98% of sqrt2 (pooled paired geomean 1.385, bootstrap 95% CI [1.353,1.419], CI includes full sqrt2), 4096 instances over 16-22 bits; S_base sits on sqrt(pi/2)=1.253 (single-walk theory), S_neg approaches sqrt(pi/4)=0.886. Per-size speedups do not resolve; restarts (55-431) do not track the speedup, so they are not the mechanism.",
+          "value": 1.4218
+        }
+      ],
+      "problem": "kernel:negmap_sqrt2",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.4177,
+      "latest": 1.4177,
+      "latest_derived": {
+        "value_over_reference": 1.002475
+      },
+      "metric": "speedup_22",
+      "points": [
+        {
+          "commit": "096b51fafb61",
+          "date": "2026-12-20",
+          "derived": {
+            "value_over_reference": 1.002475
+          },
+          "n": 1024,
+          "record": "20261220T0113Z-negmap-sqrt2",
+          "reference": 1.4142,
+          "reference_kind": "baseline",
+          "spread": [
+            1.346,
+            1.4933
+          ],
+          "summary": "Negation-map rho realises ~98% of sqrt2 (pooled paired geomean 1.385, bootstrap 95% CI [1.353,1.419], CI includes full sqrt2), 4096 instances over 16-22 bits; S_base sits on sqrt(pi/2)=1.253 (single-walk theory), S_neg approaches sqrt(pi/4)=0.886. Per-size speedups do not resolve; restarts (55-431) do not track the speedup, so they are not the mechanism.",
+          "value": 1.4177
+        }
+      ],
+      "problem": "kernel:negmap_sqrt2",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.3854,
+      "latest": 1.3854,
+      "latest_derived": {
+        "value_over_reference": 0.979635
+      },
+      "metric": "speedup_pooled",
+      "points": [
+        {
+          "commit": "096b51fafb61",
+          "date": "2026-12-20",
+          "derived": {
+            "value_over_reference": 0.979635
+          },
+          "n": 4096,
+          "record": "20261220T0113Z-negmap-sqrt2",
+          "reference": 1.4142,
+          "reference_kind": "baseline",
+          "spread": [
+            1.3528,
+            1.4188
+          ],
+          "summary": "Negation-map rho realises ~98% of sqrt2 (pooled paired geomean 1.385, bootstrap 95% CI [1.353,1.419], CI includes full sqrt2), 4096 instances over 16-22 bits; S_base sits on sqrt(pi/2)=1.253 (single-walk theory), S_neg approaches sqrt(pi/4)=0.886. Per-size speedups do not resolve; restarts (55-431) do not track the speedup, so they are not the mechanism.",
+          "value": 1.3854
         }
       ],
       "problem": "kernel:negmap_sqrt2",

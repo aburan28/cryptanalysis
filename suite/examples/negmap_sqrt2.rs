@@ -15,10 +15,14 @@
 //! adding walk — so the ratio is cited from the suite's controls, not a
 //! second Python implementation (AGENTS.md, "Rust first").
 //!
-//! The ideal negation arm sits at `S = √(π/4)/√2 ≈ 0.627`; the baseline at
-//! `√(π/4) ≈ 0.886`; a full `√2` would give a ratio of exactly `1/√2 =
-//! 0.707`. What the table prints is how close the realised ratio comes, and
-//! the gap is the shortfall the cost model should carry.
+//! This is a **single-walk** full-table rho, so the first repeated point
+//! appears after `√(πn/2) ≈ 1.2533·√N` steps: that is the baseline `S`
+//! target (not `√(π/4) = 0.886`, which is the parallel / distinguished-point
+//! setting). Folding to `{P,−P}` halves the space, so the ideal negation
+//! target is `√(πN/4) ≈ 0.8862·√N` and the ideal speedup is `√2`. Per-instance
+//! `S` is near-exponentially distributed, so a single run's per-size speedups
+//! carry wide bootstrap intervals — the report states them; do not read a
+//! per-size ranking from one run.
 //!
 //! ```text
 //! cargo run --release --example negmap_sqrt2 -- 16 18 20 22
@@ -33,8 +37,17 @@ use std::io::Write;
 use cryptanalysis_suite::cryptanalysis::residual_walk::{generate_instance, negation_rho_ops};
 
 const R: usize = 32;
-const SEEDS: u64 = 64;
 const MAX_OPS: u64 = 1 << 26;
+
+// Instances per size; override with NEGMAP_SEEDS. The per-instance rho cost S
+// is near-exponentially distributed, so a tight pooled estimate needs many
+// instances — the default is deliberately large.
+fn seeds() -> u64 {
+    std::env::var("NEGMAP_SEEDS")
+        .ok()
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(1024)
+}
 
 fn main() {
     let sizes: Vec<u32> = std::env::args()
@@ -54,30 +67,36 @@ fn main() {
         .ok()
         .map(|p| std::io::BufWriter::new(std::fs::File::create(p).expect("open NEGMAP_RAW")));
 
-    let ideal_base = (PI / 4.0).sqrt(); // ≈ 0.8862
-    let inv_sqrt2 = 1.0 / 2f64.sqrt(); // ≈ 0.7071
+    // Single-walk full-table rho (not parallel/DP): the expected number of
+    // steps to the first repeated point is √(πn/2) ≈ 1.2533·√N, so that —
+    // NOT √(π/4) — is the baseline S target. Folding to {P,−P} halves the
+    // space, so the ideal negation target is √(π·(N/2)/2) = √(πN/4) ≈
+    // 0.8862·√N, and the ideal speedup is their ratio, √2.
+    let ideal_base = (PI / 2.0).sqrt(); // ≈ 1.2533, single-walk full-table
+    let ideal_neg = (PI / 4.0).sqrt(); // ≈ 0.8862
 
+    let n_inst = seeds();
     println!(
-        "negation-map √2 measurement — {SEEDS} instances/size, r={R}, full-table rho, ops = group additions"
+        "negation-map √2 measurement — {n_inst} instances/size, r={R}, single-walk full-table rho, ops = group additions"
     );
     println!(
-        "ideal baseline S = √(π/4) = {ideal_base:.4} ; ideal negation S = {:.4} ; a full √2 gives ratio 1/√2 = {inv_sqrt2:.4}",
-        ideal_base * inv_sqrt2
+        "ideal S_base = √(π/2) = {ideal_base:.4} ; ideal S_neg = √(π/4) = {ideal_neg:.4} ; ideal speedup = √2 = {:.4}",
+        2f64.sqrt()
     );
+    println!("per-instance S is near-exponential; per-size speedups do not resolve — see the report for bootstrap CIs");
     println!();
     println!(
-        "{:>5} {:>12} {:>12} {:>9} {:>9} {:>10} {:>10}",
-        "bits", "S_base", "S_neg", "ratio", "speedup", "%of√2", "neg restarts"
+        "{:>5} {:>8} {:>10} {:>10} {:>22} {:>12}",
+        "bits", "n", "S_base", "S_neg", "geomean(base/neg)", "neg restarts"
     );
 
     for bits in sizes {
-        let mut base_ops = 0u64;
-        let mut neg_ops = 0u64;
-        let mut neg_restarts = 0u64;
         let mut base_s_sum = 0.0;
         let mut neg_s_sum = 0.0;
+        let mut log_ratio_sum = 0.0;
+        let mut neg_restarts = 0u64;
         let mut solved = 0u64;
-        for seed in 0..SEEDS {
+        for seed in 0..n_inst {
             let inst = generate_instance(bits, 1_000 + seed);
             let sqrt_n = (inst.curve.n as f64).sqrt();
             let (Some(base), Some(neg)) = (
@@ -98,11 +117,12 @@ fn main() {
                 )
                 .expect("write raw");
             }
-            base_ops += base.group_ops;
-            neg_ops += neg.group_ops;
-            neg_restarts += neg.restarts as u64;
             base_s_sum += base.group_ops as f64 / sqrt_n;
             neg_s_sum += neg.group_ops as f64 / sqrt_n;
+            // Paired per-instance speedup, averaged in log space (geometric
+            // mean) — the defensible paired statistic.
+            log_ratio_sum += (base.group_ops as f64 / neg.group_ops as f64).ln();
+            neg_restarts += neg.restarts as u64;
             solved += 1;
         }
         if solved == 0 {
@@ -111,11 +131,9 @@ fn main() {
         }
         let s_base = base_s_sum / solved as f64;
         let s_neg = neg_s_sum / solved as f64;
-        let ratio = neg_ops as f64 / base_ops as f64;
-        let speedup = base_ops as f64 / neg_ops as f64;
-        let pct_sqrt2 = 100.0 * speedup / 2f64.sqrt();
+        let geomean = (log_ratio_sum / solved as f64).exp();
         println!(
-            "{bits:>5} {s_base:>12.4} {s_neg:>12.4} {ratio:>9.4} {speedup:>9.4} {pct_sqrt2:>9.1} {neg_restarts:>10}"
+            "{bits:>5} {solved:>8} {s_base:>10.4} {s_neg:>10.4} {geomean:>22.4} {neg_restarts:>12}"
         );
     }
 }
