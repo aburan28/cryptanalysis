@@ -17,6 +17,33 @@ pub struct Budget {
     pub phase_cost_bound: BigUint,
 }
 
+/// Mirror the Lean `Degree.netBudget` and `Degree.order` degree bounds for
+/// the ECC2K-130 formal schedule.  Returns `(net_budget, order_bound)`.
+pub fn ecc2k130_degree_order_bound() -> (BigUint, BigUint) {
+    let s = ecc2k130_formal_schedule();
+    let b = BigUint::from(s.b);
+    let d = s.d;
+    let n = 3 * d - 1;
+    let radius = BigUint::from(100u64)
+        * BigUint::from(d + 1).pow(3)
+        * &b
+        * &b;
+    let cap = BigUint::from(16u8).pow((4 * n + 6 + 1) as u32);
+    let short_factor = BigUint::from(13u8) * BigUint::from(3u8).pow((n - 1) as u32);
+    let h = &radius + BigUint::one();
+    // The Lean budget uses the cap as its first, `d`-like parameter:
+    // `budget (cap (4n+6)) n H = 2*cap(4n+6)*(13*3^(n-1))*(8*H^2)`.
+    let net_budget = BigUint::from(2u8)
+        * &cap
+        * short_factor
+        * BigUint::from(8u8)
+        * &h
+        * &h;
+    let exponent = BigUint::from(4 * d) + BigUint::from(d) * &b * &b;
+    let order = (&net_budget + BigUint::one()) * exponent;
+    (net_budget, order)
+}
+
 /// Assemble the Section 8.2/8.3 finite parameters for ECC2K-130.
 pub fn ecc2k130_budget() -> Budget {
     let s: FormalSchedule = ecc2k130_formal_schedule();
@@ -83,5 +110,9 @@ mod tests {
         // Rate approaches 1 at large bit length.
         let r = normalized_log_ratio(131);
         assert!((r - 1.0).abs() < 0.1, "finite ratio {r}");
+        let (net_budget, order) = ecc2k130_degree_order_bound();
+        assert_eq!(net_budget.bits(), 391);
+        assert_eq!(order.bits(), 461);
+        assert!(order > net_budget);
     }
 }
