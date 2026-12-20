@@ -693,13 +693,14 @@ mod tests {
     fn factorized_f2m_sum_matches_direct_on_small_term_and_real_profile_term() {
         use crate::binary_ecc::f2m::IrreduciblePoly;
         use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
-            branch_bases_at_node, Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+            build_family_chart_data, ecc2k130_profile_order,
+            family_profile_bases_at_node_with_inverse, Ecc2k130BoxPackedProvider,
         };
-        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::{
+            build_ecc2k130_real_columns, public_curve_and_target,
+        };
         use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
         use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
-        use crate::cryptanalysis::ecc2k130_l12_branch::BranchNet;
-        use crate::cryptanalysis::ecc2k130_l12_marks::choose_marks;
         use crate::cryptanalysis::ecc2k130_l12_solve::{solve_anchor_series, AnchorTarget};
         use num_bigint::BigUint;
 
@@ -748,7 +749,8 @@ mod tests {
         let fact8 = factorized_packed_box_sum_f2m(ctx8, &term8, &bases8).unwrap();
         assert_eq!(fact8, direct);
 
-        // Real ECC2K-130 first edge term in F2^131 with actual branch bases.
+        // Real ECC2K-130 first edge term in F2^131 using genuine family
+        // branch data and the guarded positive+inverse slot convention.
         let cols = build_ecc2k130_real_columns().unwrap();
         let order = ecc2k130_profile_order().unwrap();
         let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
@@ -757,34 +759,38 @@ mod tests {
         let packed = provider.pack_specialized_term(&boxes[0], &terms[0]).unwrap();
         let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
         let ctx = F2Ctx { irr: &irr, m: 131 };
-        let marks = choose_marks(ctx, 1).unwrap();
-        let zeta = marks[0].zeta.clone();
+        let (curve, pp, qq) = public_curve_and_target();
+        let data = build_family_chart_data(ctx, &curve, &pp, &qq, &cols).unwrap();
         let target = AnchorTarget {
-            a: ctx.add(&zeta, &ctx.one()),
-            r0: ctx.square(&zeta),
-            s: ctx.add(&ctx.square(&zeta), &ctx.one()),
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
         };
-        let anchor = solve_anchor_series(ctx, &marks[0], &target, 2).unwrap();
-        let net = BranchNet::new(ctx, anchor.t.clone(), anchor.g.clone(), vec![anchor.u.clone(); cols.s0]).unwrap();
-        let (curve, pp, qq) = crate::cryptanalysis::ecc2k130_l12_real_columns::public_curve_and_target();
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let bits = vec![false; cols.s0 - 1];
         let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, pp, qq);
         let mut node = F2mElement::from_biguint(&BigUint::from(1u8), ctx.m);
-        let mut bases = crate::cryptanalysis::ecc2k130_l12_profile_provider::profile_bases_at_node(
-            ctx, &net, &mut enet, &cols, &node,
+        let mut pair = family_profile_bases_at_node_with_inverse(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
         ).unwrap();
         let mut tries = 0u64;
-        while bases.iter().any(|b| b.is_zero()) && tries < 32 {
+        while (pair.0.iter().any(|b| b.is_zero()) || pair.1.iter().any(|b| b.is_zero()))
+            && tries < 32
+        {
             tries += 1;
             node = F2mElement::from_biguint(&BigUint::from(tries + 1), ctx.m);
-            bases = crate::cryptanalysis::ecc2k130_l12_profile_provider::profile_bases_at_node(
-                ctx, &net, &mut enet, &cols, &node,
+            pair = family_profile_bases_at_node_with_inverse(
+                ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
             ).unwrap();
         }
-        assert!(!bases.iter().any(|b| b.is_zero()), "no all-nonzero node found");
+        assert!(!pair.0.iter().any(|b| b.is_zero()), "no all-nonzero node found");
+        assert!(!pair.1.iter().any(|b| b.is_zero()), "no all-nonzero inverse node found");
         let mut n_ok = 0usize;
         for t in &packed {
-            if forms_for_eq(t) != bases.len() { continue; }
-            let v = factorized_packed_box_sum_f2m(ctx, t, &bases).unwrap();
+            if forms_for_eq(t) != pair.0.len() { continue; }
+            let v = factorized_packed_box_sum_f2m_with_inverse_bases(
+                ctx, t, &pair.0, &pair.1,
+            ).unwrap();
             assert_eq!(v.m_value(), 131);
             n_ok += 1;
         }

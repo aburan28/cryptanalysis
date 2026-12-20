@@ -1371,12 +1371,15 @@ mod tests {
             )),
             retention_bound_override: Some(BigRational::from_integer(BigInt::from(1u8))),
         };
-        let bases = vec![ctx.one(), ctx.one(), ctx.one()];
+        let pos_base = F2mElement::from_biguint(&BigUint::from(2u8), 8);
+        let bases = vec![ctx.one(), ctx.one(), pos_base, ctx.one()];
+        let inverse_bases = vec![ctx.one(); bases.len()];
         let term_count = Rc::new(Cell::new(0usize));
         let box_count = Rc::new(Cell::new(0usize));
         let tc = term_count.clone();
         let bc = box_count.clone();
         let bases_c = bases.clone();
+        let inverse_bases_c = inverse_bases.clone();
         let radix = 3u64;
         let digits = 2usize;
         // Bounded profile: support of Zero is {0, 3}, support of MinusE2 is {2}.
@@ -1385,7 +1388,7 @@ mod tests {
             ctx,
             radix,
             digits,
-            primes: vec![3u64],
+            primes: vec![101u64],
             generators: vec![2u64],
             max_volume: 100,
             cfg,
@@ -1408,17 +1411,23 @@ mod tests {
                 }
                 tc.set(tc.get() + 1);
                 let zero = RationalQuadratic::zero(1);
+                let mut neg_one = RationalQuadratic::constant(
+                    1, BigRational::from_integer(BigInt::from(-1i8)),
+                );
+                neg_one.linear[0] = BigRational::zero();
                 let term = PackedTerm {
                     axes: vec![PackedAxis { low: 0, len: 1 }],
                     t_exp: zero.clone(),
                     g_exp: zero.clone(),
-                    u_exp: vec![],
+                    u_exp: vec![neg_one],
                     theta_exp: vec![],
                     theta_pair_exp: vec![],
                     lambda_exp: zero,
                     external_exp: vec![],
                 };
-                Ok(vec![(term, bases_c.clone(), bases_c.clone())])
+                // The term is u^{-1} with positive slot `2` and inverse
+                // slot `1`; it must evaluate to one at every box point.
+                Ok(vec![(term, bases_c.clone(), inverse_bases_c.clone())])
             },
         };
         let order = BigUint::from(3u8);
