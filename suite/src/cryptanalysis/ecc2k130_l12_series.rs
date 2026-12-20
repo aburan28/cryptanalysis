@@ -323,6 +323,7 @@ mod tests {
             &ctx.mul(&f.coeff[2], &x2),
         );
         assert_eq!(f.eval_at(&x), expected);
+        assert_eq!(f.eval_at(&ctx.zero()), f.coeff[0]);
     }
 
     #[test]
