@@ -1013,6 +1013,64 @@ pub fn packed_family_branch_box_values<'a>(
     Ok(out)
 }
 
+/// Packed-branch analogue of `projected_family_box_prefix_value`.  The
+/// branch series are obtained by guarded positive/inverse-slot interpolation
+/// of the packed Section 6 terms, then projected at `T=1`.
+pub fn projected_family_packed_box_prefix_value<'a>(
+    ctx: F2Ctx<'a>,
+    data: &FamilyChartData,
+    anchor: &AnchorSeries<'a>,
+    columns: &ShiftedColumns,
+    enet: &mut crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2<'_>,
+    edge_terms: &[AffineEdgeTerm],
+    box_spec: &DigitBox,
+    k0: i64,
+    precision_k: usize,
+    len: usize,
+) -> Result<F2mElement, String> {
+    let s0 = data.columns_xy.len();
+    if s0 > 12 {
+        return Err("packed projected family branch enumeration too large".into());
+    }
+    let ys = build_family_branch_ordinates(
+        ctx, data, anchor, &data.marks[0].zeta, len,
+    )?;
+    let y0: Vec<F2mElement> = data.columns_xy.iter().map(|(_, y)| y.clone()).collect();
+    let branch_values = packed_family_branch_box_values(
+        ctx, data, anchor, columns, enet, edge_terms, box_spec, k0, precision_k, len,
+    )?;
+    project_recover_at_one(ctx, &y0, &ys, &branch_values, len)
+}
+
+/// Packed-branch destination recovery through Lean
+/// `Degree.System.evaluate` at height `k`.
+pub fn projected_family_packed_box_prefix_system<'a>(
+    ctx: F2Ctx<'a>,
+    data: &FamilyChartData,
+    anchor: &AnchorSeries<'a>,
+    columns: &ShiftedColumns,
+    enet: &mut crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2<'_>,
+    edge_terms: &[AffineEdgeTerm],
+    box_spec: &DigitBox,
+    k0: i64,
+    precision_k: usize,
+    len: usize,
+    k: usize,
+) -> Result<F2mElement, String> {
+    let s0 = data.columns_xy.len();
+    if s0 > 12 {
+        return Err("packed projected family system enumeration too large".into());
+    }
+    let ys = build_family_branch_ordinates(
+        ctx, data, anchor, &data.marks[0].zeta, len,
+    )?;
+    let y0: Vec<F2mElement> = data.columns_xy.iter().map(|(_, y)| y.clone()).collect();
+    let branch_values = packed_family_branch_box_values(
+        ctx, data, anchor, columns, enet, edge_terms, box_spec, k0, precision_k, len,
+    )?;
+    system_evaluate(ctx, &y0, &ys, &branch_values, k)
+}
+
 /// Build a branch net from prepared family data and evaluate its complete
 /// guarded scalar unit bases (branch units plus constant external Pullback
 /// column units) at one interpolation node.
@@ -2025,7 +2083,7 @@ mod tests {
             ctx, &data, &anchor5, &[term2.clone()], &bx, len5, &external_ones,
         ).unwrap();
         let packed2 = packed_family_branch_box_values(
-            ctx, &data, &anchor5, &cols, &mut enet, &[term2], &bx, 4, 4, len5,
+            ctx, &data, &anchor5, &cols, &mut enet, &[term2.clone()], &bx, 4, 4, len5,
         ).unwrap();
         assert_eq!(packed2.len(), direct2.len());
         for m in 0..packed2.len() {
@@ -2034,6 +2092,28 @@ mod tests {
         let sys2 = system_evaluate(ctx, &y0, &ys5, &packed2, 2).unwrap();
         let proj2 = project_recover_at_one(ctx, &y0, &ys5, &packed2, len5).unwrap();
         assert_eq!(sys2, proj2);
+
+        // Compare the packaged packed-prefix entry points against the direct
+        // edge-term projection and System evaluations.
+        let direct_projected = projected_family_box_prefix_value(
+            ctx, &data, &anchor5, &[term2.clone()], &bx, len5, &external_ones,
+        ).unwrap();
+        let packed_projected = projected_family_packed_box_prefix_value(
+            ctx, &data, &anchor5, &cols, &mut enet,
+            &[term2.clone()], &bx, 4, 4, len5,
+        ).unwrap();
+        assert_eq!(packed_projected, direct_projected);
+        assert_eq!(packed_projected, proj2);
+
+        let direct_system = projected_family_box_prefix_system(
+            ctx, &data, &anchor5, &[term2.clone()], &bx, len5, &external_ones, 2,
+        ).unwrap();
+        let packed_system = projected_family_packed_box_prefix_system(
+            ctx, &data, &anchor5, &cols, &mut enet,
+            &[term2], &bx, 4, 4, len5, 2,
+        ).unwrap();
+        assert_eq!(packed_system, direct_system);
+        assert_eq!(packed_system, sys2);
     }
 
     #[test]
