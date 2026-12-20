@@ -1099,6 +1099,11 @@ mod tests {
         y1t.coeff[1] = ctx.one();
         let ys = [[y_false0, y_true0], [y1f, y1t]];
         let ys0 = [ctx.zero(), ctx.one()];
+        let bf = project_basis_series(ctx, &ys0[1], &ys[1][1], &ys[1][0], false, len).unwrap();
+        let bt = project_basis_series(ctx, &ys0[1], &ys[1][1], &ys[1][0], true, len).unwrap();
+        let basis_sum = bf.add(&bt);
+        assert_eq!(basis_sum.coeff[0], ctx.one());
+        for i in 1..len { assert!(basis_sum.coeff[i].is_zero()); }
         let mut all = F2Series::zero(ctx, len);
         for m in 0..4usize {
             let bits = [m & 1 == 1, m & 2 == 2];
