@@ -80,7 +80,7 @@ impl Default for RunConfig {
             factor_base: None,
             oracle: None,
             solver: None,
-            linalg: "incremental-gauss".to_string(),
+            linalg: "structured-gauss".to_string(),
             degree: None,
             bits: None,
             seed: 20_260_922,

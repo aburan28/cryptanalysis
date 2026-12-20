@@ -557,6 +557,39 @@ ic_run 3/3, parallel_relation_phase 1/1.
 **Class:** engineering (insertion-path instructions fell; algorithm, answer, S and
 the replayed answer unchanged).
 
+## Increment 15 (2026-12-20): default relation matrix → structured-gauss (PR pending, stacked on increment 14 / PR #3115)
+
+**Question:** after increment 14's sparse-insertion plumbing, does `structured-gauss`
+(sparse reduced row echelon, Markowitz pivots, incremental via `add_row_sparse`) beat
+the ledger-canonical `incremental-gauss` end to end on the `run` workload?
+
+**Change:** the `run` path default `--linalg` flips incremental-gauss →
+structured-gauss (`RunArgs` default_value in `src/cli/tools/icx.rs`, `RunConfig::default`
+in `src/cryptanalysis/ic_run.rs`); the spec-label logic treats structured-gauss as the
+canonical default (labels stable across the flip; explicit `--linalg incremental-gauss`
+gains the `+ incremental-gauss` suffix). The flag was already honored on this path
+(`run_pipeline_with` → `matrix_by_name(spec.linalg)`); the hardcoded `IncrementalGauss`
+is the boundary *suite* path (`run_binary_variant` → `collect_and_solve`), a follow-up.
+Bench-harness default untouched (ledger identity).
+
+**Measured (same inc14 binary, flag-only difference; 3 interleaved pairs,
+`perf stat -e instructions:u`):**
+
+| arm (degree 23) | instructions (median) | spread | S | verified |
+|---|---|---|---|---|
+| incremental-gauss | 241.509M | ≤0.0002% | 1.119e3 | true |
+| **structured-gauss (new default)** | **218.717M** | ≤0.0002% | 1.119e3 | true |
+| **reduction** | **−9.4%** | | unchanged | |
+
+Degree 13: 46.761M vs 46.780M (+0.04%, noise); S 1.476e2 both arms. Cumulative
+increments 14+15 vs increment 11: 249.279M → 218.717M = −12.3% [pcc:unverified].
+The earlier "structured ≈ dense" reading predated increment 14 — StructuredGauss's
+sparse advantage exists only through the `add_row_sparse` path increment 14 added.
+
+**Class:** engineering (default matrix solver swapped; algorithm, answer, S and the
+replayed answer unchanged). Follow-ups: boundary-suite linalg wiring, bench-harness
+default after row re-measurement.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of

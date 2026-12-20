@@ -221,8 +221,11 @@ struct RunArgs {
     /// crossbred-f2 | fes-f2 | fes-f2-wide | sat-cdcl | buchberger-f2 | exhaustive).
     #[arg(long)]
     solver: Option<String>,
-    /// Relation matrix (incremental-gauss | structured-gauss).
-    #[arg(long, default_value = "incremental-gauss")]
+    /// Relation matrix (incremental-gauss | structured-gauss). Default
+    /// `structured-gauss` since increment 15: −9.4% instructions at the
+    /// degree-23 analogue with identical S and verified log; the
+    /// incremental-gauss arm stays selectable.
+    #[arg(long, default_value = "structured-gauss")]
     linalg: String,
     /// Analogue field degree for binary/Koblitz families.
     #[arg(long)]
