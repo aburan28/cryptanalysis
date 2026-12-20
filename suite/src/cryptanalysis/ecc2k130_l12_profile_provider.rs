@@ -2805,6 +2805,12 @@ mod tests {
         assert!(err.contains("real-profile resource limit exceeded"), "err {err}");
         assert!(err.contains("packed_terms=344"), "err {err}");
         assert!(err.contains("max_axis=17179869185"), "err {err}");
+        let err_minus =
+            ev.try_prefix(PrefixShift::MinusE2, &BigUint::from(1u8)).unwrap_err();
+        assert!(
+            err_minus.contains("real-profile resource limit exceeded"),
+            "err {err_minus}",
+        );
         eprintln!("real-profile guard: {err}");
         let _ = cols;
     }
