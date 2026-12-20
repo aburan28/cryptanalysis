@@ -789,7 +789,7 @@ output construction with a zero-fill + per-point abscissa store — that
 *regressed* +5.2% (the struct fill is not a fast memset and the abscissa
 is then written twice); reverted before this increment.
 
-## Increment 17 (2026-12-20): the kernel writes abscissae and slopes directly into the caller's output buffers (PR pending, stacked on increment 16 / PR #3119)
+## Increment 17 (2026-12-20): the kernel writes abscissae and slopes directly into the caller's output buffers (PR #3120, stacked on increment 16 / PR #3119)
 
 **Question:** the inc16 profile still showed `__memmove_avx512` at 3.5% —
 the two output copies of increment 16's SoA path (`out_x.extend_from_slice`
