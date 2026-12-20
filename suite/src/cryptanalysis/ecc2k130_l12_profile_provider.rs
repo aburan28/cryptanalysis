@@ -884,6 +884,23 @@ pub fn family_profile_bases_at_node(
     profile_bases_at_node_guarded(ctx, &net, enet, columns, node, precision_k)
 }
 
+/// Family branch variant returning both positive guarded slots and Lean
+/// inverse slots `guard K (u^{-1})`.
+pub fn family_profile_bases_at_node_with_inverse(
+    ctx: F2Ctx<'_>,
+    data: &FamilyChartData,
+    anchor: &AnchorSeries<'_>,
+    branch_bits: &[bool],
+    enet: &mut crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2<'_>,
+    columns: &ShiftedColumns,
+    node: &F2mElement,
+    precision_k: usize,
+    len: usize,
+) -> Result<(Vec<F2mElement>, Vec<F2mElement>), String> {
+    let net = build_family_branch_net_from_data(ctx, data, anchor, len, branch_bits)?;
+    profile_bases_at_node_guarded_with_inverse(ctx, &net, enet, columns, node, precision_k)
+}
+
 /// Assemble the complete scalar unit bases used by `packed_unit_forms`:
 /// branch theta/scale units at `node` first, then the constant external
 /// `Pullback.Bases.value` units for the shifted columns (singles followed by
@@ -1795,19 +1812,35 @@ mod tests {
         let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
         let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
         let ctx = F2Ctx { irr: &irr, m: 131 };
-        let marks = choose_marks(ctx, 1).unwrap();
-        let zeta = marks[0].zeta.clone();
+        let (curve, p0, q0) =
+            crate::cryptanalysis::ecc2k130_l12_real_columns::public_curve_and_target();
+        let data = build_family_chart_data(ctx, &curve, &p0, &q0, &cols).unwrap();
         let target = AnchorTarget {
-            a: ctx.add(&zeta, &ctx.one()),
-            r0: ctx.square(&zeta),
-            s: ctx.add(&ctx.square(&zeta), &ctx.one()),
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
         };
-        let anchor = solve_anchor_series(ctx, &marks[0], &target, 2).unwrap();
-        let net = BranchNet::new(
-            ctx, anchor.t.clone(), anchor.g.clone(),
-            vec![anchor.u.clone(); cols.s0],
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let bits = vec![false; cols.s0 - 1];
+        let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, p0, q0);
+        let mut node = F2mElement::from_biguint(&BigUint::from(2u8), ctx.m);
+        let mut pair = family_profile_bases_at_node_with_inverse(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
         ).unwrap();
-        let bases = branch_bases_at_node(ctx, &net, &ctx.one());
+        let mut tries = 0u64;
+        while (pair.0.iter().any(|b| b.is_zero()) || pair.1.iter().any(|b| b.is_zero()))
+            && tries < 32
+        {
+            tries += 1;
+            node = F2mElement::from_biguint(&BigUint::from(tries + 2), ctx.m);
+            pair = family_profile_bases_at_node_with_inverse(
+                ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+            ).unwrap();
+        }
+        assert!(!pair.0.iter().any(|b| b.is_zero()));
+        assert!(!pair.1.iter().any(|b| b.is_zero()));
+        let bases = pair.0;
+        let inverse_bases = pair.1;
         let cfg = Section7BoxConfig {
             precision: 1,
             taylor_order: 1,
@@ -1818,7 +1851,7 @@ mod tests {
             ctx,
             provider,
             bases,
-            inverse_bases: None,
+            inverse_bases: Some(inverse_bases),
             config: RealProfileEvaluatorConfig {
                 precision: 1,
                 primes: vec![1009u64],

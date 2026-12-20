@@ -762,7 +762,10 @@ pub struct PackedDigitBoxPrefixOracle<'a, F> {
 
 impl<'a, F> PrefixOracle for PackedDigitBoxPrefixOracle<'a, F>
 where
-    F: for<'b> FnMut(PrefixShift, &'b DigitBox) -> Result<(PackedTerm, Vec<F2mElement>), String>,
+    F: for<'b> FnMut(
+        PrefixShift,
+        &'b DigitBox,
+    ) -> Result<(PackedTerm, Vec<F2mElement>, Vec<F2mElement>), String>,
 {
     type Weight = F2mElement;
 
@@ -778,9 +781,9 @@ where
         let tolerance = self.tolerance;
         let term_for_box = &mut self.term_for_box;
         digit_box_prefix_sum(ctx, n, radix, digits, |bx| {
-            let (term, bases) = term_for_box(shift, bx)?;
-            packed_box_power_sum_f2m_crt_section7_checked_with_limit(
-                ctx, &term, &bases, primes, generators,
+            let (term, bases, inverse_bases) = term_for_box(shift, bx)?;
+            packed_box_power_sum_f2m_crt_section7_checked_with_limit_with_inverse(
+                ctx, &term, &bases, &inverse_bases, primes, generators,
                 max_volume, cfg, limit, tolerance,
             )
         }).expect("packed digit-box prefix evaluator failed")
@@ -808,7 +811,7 @@ where
     F: for<'b> FnMut(
         PrefixShift,
         &'b DigitBox,
-    ) -> Result<Vec<(PackedTerm, Vec<F2mElement>)>, String>,
+    ) -> Result<Vec<(PackedTerm, Vec<F2mElement>, Vec<F2mElement>)>, String>,
 {
     type Weight = F2mElement;
 
@@ -826,9 +829,9 @@ where
         digit_box_prefix_sum(ctx, n, radix, digits, |bx| {
             let entries = terms_for_box(shift, bx)?;
             let mut acc = ctx.zero();
-            for (term, bases) in entries {
-                let v = packed_box_power_sum_f2m_crt_section7_checked_with_limit(
-                    ctx, &term, &bases, primes, generators,
+            for (term, bases, inverse_bases) in entries {
+                let v = packed_box_power_sum_f2m_crt_section7_checked_with_limit_with_inverse(
+                    ctx, &term, &bases, &inverse_bases, primes, generators,
                     max_volume, cfg, limit, tolerance,
                 )?;
                 acc = ctx.add(&acc, &v);
@@ -1254,7 +1257,7 @@ mod tests {
                     lambda_exp: zero,
                     external_exp: vec![],
                 };
-                Ok((term, bases_for_cb.clone()))
+                Ok((term, bases_for_cb.clone(), bases_for_cb.clone()))
             },
         };
         let got = oracle.prefix(PrefixShift::Zero, &BigUint::from(1u8));
@@ -1334,7 +1337,7 @@ mod tests {
             terms_for_box: move |_shift: PrefixShift, _bx: &DigitBox| {
                 let t1 = make_term(1);
                 let t2 = make_term(1);
-                Ok(vec![(t1, bases_c.clone()), (t2, bases_c.clone())])
+                Ok(vec![(t1, bases_c.clone(), bases_c.clone()), (t2, bases_c.clone(), bases_c.clone())])
             },
         };
         let got = multi.prefix(PrefixShift::Zero, &BigUint::from(1u8));
@@ -1415,7 +1418,7 @@ mod tests {
                     lambda_exp: zero,
                     external_exp: vec![],
                 };
-                Ok(vec![(term, bases_c.clone())])
+                Ok(vec![(term, bases_c.clone(), bases_c.clone())])
             },
         };
         let order = BigUint::from(3u8);
