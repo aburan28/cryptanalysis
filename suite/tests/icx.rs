@@ -201,6 +201,23 @@ fn xedni_lift_cli_supports_jksst_projective_frame_mode() {
 }
 
 #[test]
+fn prime_relation_hilbert_cli_has_membership_positive_controls() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/prime_relation_hilbert.json"
+    );
+    let v = run_json(&["prime-relation-hilbert", "--input", fixture]);
+    assert_eq!(v["operation"], "prime-relation-hilbert");
+    assert_eq!(v["result"]["cells"].as_array().unwrap().len(), 3);
+    assert_eq!(v["result"]["all_positive_controls_pass"], true);
+    assert!(v["result"]["cells"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|cell| cell["relation_rows"] == cell["control_rows"]));
+}
+
+#[test]
 fn xedni_coordinate_control_cli_visits_every_nonzero_target() {
     let fixture = concat!(
         env!("CARGO_MANIFEST_DIR"),
