@@ -329,7 +329,7 @@ algorithm, answers and verified replay unchanged). Ratchet: the in-memory IC
 pipeline is ~93% fewer instructions per run than increment 2 at the profiled
 size.
 
-## Increment 8 (2026-12-19): larger scan block amortizes the per-block inversion (PR pending, stacked on increment 7 / PR #3101)
+## Increment 8 (2026-12-19): larger scan block amortizes the per-block inversion (PR #3104, stacked on increment 7 / PR #3101)
 
 **Question:** after increment 7 the scan dominates: `Simd512::kernel` ~18%,
 `BinarySubtractOracle::decompose` ~18%, and the inversion pair
