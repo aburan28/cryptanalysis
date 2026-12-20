@@ -1555,6 +1555,18 @@ mod tests {
             .collect();
         let sys_sum = system_evaluate(ctx, &y0, &ys5, &branch_sum, 2).unwrap();
         assert_eq!(sys_sum, ctx.add(&y0[1], &y0[2]));
+        let mut branch_y3 = Vec::with_capacity(1usize << cols.s0);
+        for m in 0..(1usize << cols.s0) {
+            let b = (m >> 3) & 1 == 1;
+            branch_y3.push(ys5[3][usize::from(b)].clone());
+        }
+        let branch_sum3: Vec<F2Series<'_>> = branch_sum
+            .iter()
+            .zip(branch_y3.iter())
+            .map(|(a, b)| a.add(b))
+            .collect();
+        let sys_sum3 = system_evaluate(ctx, &y0, &ys5, &branch_sum3, 2).unwrap();
+        assert_eq!(sys_sum3, ctx.add(&ctx.add(&y0[1], &y0[2]), &y0[3]));
         let branch_prod: Vec<F2Series<'_>> = branch_y
             .iter()
             .zip(branch_y2.iter())
