@@ -278,14 +278,59 @@ pub fn factorized_packed_box_sum_f2m(
     factorized_packed_box_sum_f2m_with_fixed(ctx, term, bases, &[])
 }
 
+/// Inverse-slot variant matching Lean `Expand`'s shifted polynomial
+/// evaluation: every positive unit slot has a separate inverse slot
+/// `guard K (u^{-1})`, so a negative exponent is evaluated using the
+/// supplied inverse basis rather than the scalar reciprocal of `u`.
+pub fn factorized_packed_box_sum_f2m_with_inverse_bases(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases: &[F2mElement],
+    inverse_bases: &[F2mElement],
+) -> Result<F2mElement, String> {
+    factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+        ctx, term, bases, Some(inverse_bases), &[],
+    )
+}
+
+fn pow_f2m_signed_split(
+    ctx: F2Ctx<'_>,
+    base: &F2mElement,
+    inverse: Option<&F2mElement>,
+    exp: &BigInt,
+) -> Result<F2mElement, String> {
+    if exp.sign() == num_bigint::Sign::Minus {
+        if let Some(inv) = inverse {
+            let pos = -exp;
+            return pow_f2m_signed(ctx, inv, &pos);
+        }
+    }
+    pow_f2m_signed(ctx, base, exp)
+}
+
 pub fn factorized_packed_box_sum_f2m_with_fixed(
     ctx: F2Ctx<'_>,
     term: &PackedTerm,
     bases: &[F2mElement],
     fixed_override: &[(usize, i64)],
 ) -> Result<F2mElement, String> {
+    factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+        ctx, term, bases, None, fixed_override,
+    )
+}
+
+fn factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases: &[F2mElement],
+    inverse_bases: Option<&[F2mElement]>,
+    fixed_override: &[(usize, i64)],
+) -> Result<F2mElement, String> {
     let forms = unit_forms(term);
     if forms.len() != bases.len() { return Err("base/form count mismatch".into()); }
+    if let Some(inv) = inverse_bases {
+        if inv.len() != bases.len() { return Err("inverse base/form count mismatch".into()); }
+    }
     if bases.iter().any(|b| b.is_zero()) {
         return Err("factorized F2m sum requires nonzero bases".into());
     }
@@ -313,7 +358,7 @@ pub fn factorized_packed_box_sum_f2m_with_fixed(
     let mut base_factor = ctx.one();
     for (rho, f) in forms.iter().enumerate() {
         let e = eval_big(f, &baseline)?;
-        base_factor = ctx.mul(&base_factor, &pow_f2m_signed(ctx, &bases[rho], &e)?);
+        base_factor = ctx.mul(&base_factor, &pow_f2m_signed_split(ctx, &bases[rho], inverse_bases.map(|v| &v[rho]), &e)?);
         baseline_vals.push(e);
     }
     let free: Vec<usize> = (0..n).filter(|&i| !is_fixed[i]).collect();
@@ -358,11 +403,11 @@ pub fn factorized_packed_box_sum_f2m_with_fixed(
                 let e_low = &slope * BigInt::from(low);
                 const_contrib = ctx.mul(
                     &const_contrib,
-                    &pow_f2m_signed(ctx, &bases[rho], &e_low)?,
+                    &pow_f2m_signed_split(ctx, &bases[rho], inverse_bases.map(|v| &v[rho]), &e_low)?,
                 );
                 ratio = ctx.mul(
                     &ratio,
-                    &pow_f2m_signed(ctx, &bases[rho], &slope)?,
+                    &pow_f2m_signed_split(ctx, &bases[rho], inverse_bases.map(|v| &v[rho]), &slope)?,
                 );
             }
             let g = geom_sum_f2m(ctx, &ratio, len)?;
@@ -386,6 +431,7 @@ pub fn factorized_packed_box_sum_f2m_with_fixed(
                 baseline_vals: &[BigInt],
                 ctx: F2Ctx<'_>,
                 bases: &[F2mElement],
+                inverse_bases: Option<&[F2mElement]>,
                 x: &mut [i64],
                 sum: &mut F2mElement,
             ) -> Result<(), String> {
@@ -393,7 +439,7 @@ pub fn factorized_packed_box_sum_f2m_with_fixed(
                     let mut prod = ctx.one();
                     for (rho, f) in forms.iter().enumerate() {
                         let e = &eval_big(f, x)? - &baseline_vals[rho];
-                        prod = ctx.mul(&prod, &pow_f2m_signed(ctx, &bases[rho], &e)?);
+                        prod = ctx.mul(&prod, &pow_f2m_signed_split(ctx, &bases[rho], inverse_bases.map(|v| &v[rho]), &e)?);
                     }
                     *sum = ctx.add(sum, &prod);
                     return Ok(());
@@ -402,12 +448,12 @@ pub fn factorized_packed_box_sum_f2m_with_fixed(
                 let ax = &term.axes[axis];
                 for j in 0..ax.len {
                     x[axis] = ax.low + j as i64;
-                    rec(k + 1, comp, term, forms, baseline_vals, ctx, bases, x, sum)?;
+                    rec(k + 1, comp, term, forms, baseline_vals, ctx, bases, inverse_bases, x, sum)?;
                 }
                 x[axis] = 0;
                 Ok(())
             }
-            rec(0, &comp, term, &forms, &baseline_vals, ctx, bases, &mut x, &mut comp_sum)?;
+            rec(0, &comp, term, &forms, &baseline_vals, ctx, bases, inverse_bases, &mut x, &mut comp_sum)?;
             comp_sum
         };
         total = ctx.mul(&total, &comp_sum);

@@ -193,6 +193,46 @@ pub fn branch_bases_at_node_guarded(
     out
 }
 
+/// Guarded branch slots together with the guarded inverse slots appearing
+/// in Lean `Expand.Slot`.  A negative exponent must be evaluated with the
+/// inverse slot `guard K (u^{-1})`, not with the scalar reciprocal of the
+/// guarded positive slot.  The parameter `t` is not a unit and its exponent
+/// is always nonnegative; a placeholder inverse is harmless.
+pub fn branch_bases_at_node_guarded_with_inverse(
+    ctx: F2Ctx<'_>,
+    net: &BranchNet<'_>,
+    node: &F2mElement,
+    precision_k: usize,
+) -> (Vec<F2mElement>, Vec<F2mElement>) {
+    let mut pos = Vec::new();
+    let mut inv = Vec::new();
+    let guard_series = |f: &F2Series<'_>| {
+        eval_series_guarded_at_node(ctx, f, node, precision_k)
+    };
+    pos.push(guard_series(&net.t));
+    inv.push(ctx.one());
+    pos.push(guard_series(&net.g));
+    inv.push(guard_series(&net.g.inv_unit()));
+    for u in &net.u {
+        pos.push(guard_series(u));
+        inv.push(guard_series(&u.inv_unit()));
+    }
+    for th in &net.theta {
+        pos.push(guard_series(th));
+        inv.push(guard_series(&th.inv_unit()));
+    }
+    for row in &net.theta_pairs {
+        for th in row {
+            pos.push(guard_series(th));
+            inv.push(guard_series(&th.inv_unit()));
+        }
+    }
+    let lam = lambda_t(&net.t);
+    pos.push(guard_series(&lam));
+    inv.push(guard_series(&lam.inv_unit()));
+    (pos, inv)
+}
+
 /// Branch-net scalar bases at an interpolation node, in exactly the order
 /// used by `packed_unit_forms` / `ScalarLift`:
 /// `t, g, U_0.., theta_0.., theta_{ij}(i>j), lambda_t(t)`.
@@ -877,6 +917,28 @@ pub fn profile_bases_at_node_guarded(
     Ok(bases)
 }
 
+/// Complete guarded positive and inverse slots, including external units.
+pub fn profile_bases_at_node_guarded_with_inverse(
+    ctx: F2Ctx<'_>,
+    net: &BranchNet<'_>,
+    enet: &mut crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2<'_>,
+    columns: &ShiftedColumns,
+    node: &F2mElement,
+    precision_k: usize,
+) -> Result<(Vec<F2mElement>, Vec<F2mElement>), String> {
+    let (mut pos, mut inv) = branch_bases_at_node_guarded_with_inverse(
+        ctx, net, node, precision_k,
+    );
+    let ext = external_column_bases(ctx, enet, columns)?;
+    let guard = ctx.pow(node, &BigUint::from((precision_k + 1) as u64));
+    for c in ext {
+        let c_inv = ctx.inv(&c);
+        pos.push(ctx.add(&c, &guard));
+        inv.push(ctx.add(&c_inv, &guard));
+    }
+    Ok((pos, inv))
+}
+
 /// Parse the published ECC2K-130 subgroup order as a signed `BigInt`.
 pub fn ecc2k130_profile_order() -> Result<BigInt, String> {
     let s = "680564733841876926932320129493409985129";
@@ -1330,6 +1392,107 @@ mod tests {
             total = ctx.add(&total, &factorized_packed_box_sum_f2m(ctx, t, &bases).unwrap());
         }
         assert_eq!(total, ctx.one());
+    }
+
+    #[test]
+    fn real_family_guarded_packed_axis_term_interpolates_to_one() {
+        use crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+        use crate::cryptanalysis::ecc2k130_l12_boxfactor::factorized_packed_box_sum_f2m_with_inverse_bases;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::specialize_edge_terms_for_box;
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::public_curve_and_target;
+        use crate::cryptanalysis::ecc2k130_l12_scalar::lagrange_interpolate;
+        use crate::cryptanalysis::ecc2k130_l12_scalar_crt::packed_unit_forms;
+        let (curve, p0, q0) = public_curve_and_target();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        // Match Lean's Jet K=1: series length K+1=2, guard precision K=1,
+        // and theta/quotient truncation cutoff K0=K=1.
+        let (k0, prec, len) = (1i64, 1usize, 2usize);
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, k0).unwrap();
+        let data = build_family_chart_data(ctx, &curve, &p0, &q0, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, len).unwrap();
+        let bits = vec![false; cols.s0 - 1];
+        let net = build_family_branch_net_from_data(ctx, &data, &anchor, len, &bits).unwrap();
+        let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, p0, q0);
+        let mut const_v = vec![BigInt::zero(); cols.s0];
+        const_v[0] = BigInt::from(1u8);
+        let zero_linear = vec![vec![BigInt::zero(); cols.s0]; cols.d as usize];
+        let map = AffineVectorMap::new(const_v, zero_linear).unwrap();
+        let term = AffineEdgeTerm { ordinary: vec![map], quotients: vec![], external: vec![] };
+        let bx = DigitBox { ell: 0, len_ell: 1, fixed_high: vec![], axes: vec![1] };
+        let specialized = specialize_edge_terms_for_box(&[term], &bx).unwrap();
+        let packed = provider.pack_specialized_term(&bx, &specialized[0]).unwrap();
+        assert_eq!(packed.len(), 1);
+        let term = &packed[0];
+        let forms = packed_unit_forms(term);
+        // Degree bound: each guarded slot has degree <= K+1 = 2.  Over the
+        // small box enumerate coordinates and bound sum |exponent|.
+        let mut volume = 1u128;
+        for ax in &term.axes { volume *= ax.len as u128; }
+        assert!(volume <= 64);
+        let mut e_max = 0i128;
+        let mut coord = vec![0i64; term.axes.len()];
+        fn walk_axes(
+            axis: usize,
+            term: &crate::cryptanalysis::ecc2k130_l12_pack::PackedTerm,
+            forms: &[&crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic],
+            coord: &mut [i64],
+            e_max: &mut i128,
+        ) {
+            if axis == term.axes.len() {
+                let pt: Vec<BigInt> = coord.iter().map(|&x| BigInt::from(x)).collect();
+                let mut s = 0i128;
+                for f in forms {
+                    let v = f.eval(&pt);
+                    assert_eq!(v.denom(), &BigInt::from(1u8));
+                    let n: i128 = v.numer().to_string().parse().unwrap();
+                    s += n.abs();
+                }
+                if s > *e_max { *e_max = s; }
+                return;
+            }
+            let ax = term.axes[axis];
+            for j in 0..ax.len {
+                coord[axis] = ax.low + j as i64;
+                walk_axes(axis + 1, term, forms, coord, e_max);
+            }
+        }
+        walk_axes(0, term, &forms, &mut coord, &mut e_max);
+        let degree = ((prec + 1) as i128) * e_max;
+        let n_nodes = (degree as usize) + 1;
+        let mut xs = Vec::new();
+        let mut ys = Vec::new();
+        let mut tries = 1u64;
+        while xs.len() < n_nodes && tries < 4096 {
+            let node = F2mElement::from_biguint(&BigUint::from(tries + 1), ctx.m);
+            tries += 1;
+            let (pos, inv) = profile_bases_at_node_guarded_with_inverse(
+                ctx, &net, &mut enet, &cols, &node, prec,
+            ).unwrap();
+            if pos.iter().any(|b| b.is_zero()) || inv.iter().any(|b| b.is_zero()) {
+                continue;
+            }
+            let val = factorized_packed_box_sum_f2m_with_inverse_bases(
+                ctx, term, &pos, &inv,
+            ).unwrap();
+            xs.push(node);
+            ys.push(val);
+        }
+        assert_eq!(xs.len(), n_nodes, "need enough nonzero guarded nodes");
+        let coeffs = lagrange_interpolate(ctx, &xs, &ys).unwrap();
+        assert!(!coeffs.is_empty());
+        assert_eq!(coeffs[0], ctx.one(), "W(e0) constant coefficient");
+        if coeffs.len() > 1 {
+            assert!(coeffs[1].is_zero(), "W(e0) T coefficient");
+        }
     }
 
     #[test]
