@@ -1800,6 +1800,15 @@ mod tests {
             Ok(_) => panic!("expected branch-bit arity error"),
         };
         assert!(err.contains("branch bits length"), "err={err}");
+        let mut bad_data = data.clone();
+        bad_data.marks.pop();
+        let err = match build_family_branch_net_from_data(
+            ctx, &bad_data, &anchor, 2, &bits,
+        ) {
+            Err(e) => e,
+            Ok(_) => panic!("expected mark-dimension error"),
+        };
+        assert!(err.contains("mark/seed dimension"), "err={err}");
         let net = build_family_branch_net_from_data(ctx, &data, &anchor, 2, &bits).unwrap();
         assert_eq!(net.dimension(), cols.s0);
         assert_eq!(net.series_length(), 2);
