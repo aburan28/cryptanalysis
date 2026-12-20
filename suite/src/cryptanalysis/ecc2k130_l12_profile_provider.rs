@@ -1959,6 +1959,40 @@ mod tests {
         assert_eq!(projected, ctx.one());
         let dest_system = system_evaluate(ctx, &y0, &ys, &branch_values, 0).unwrap();
         assert_eq!(dest_system, ctx.one());
+
+        // Branch-dependent index v=(1,2): compare the packed interpolation
+        // against the direct edge-term branch series on the same scaled box.
+        let map_branch = AffineVectorMap::new(
+            vec![BigInt::from(1u8), BigInt::from(2u8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let term_branch = AffineEdgeTerm {
+            ordinary: vec![map_branch],
+            quotients: vec![],
+            external: vec![],
+        };
+        let packed_branch = packed_family_branch_box_values(
+            ctx, &data, &anchor, &cols, &mut enet, &[term_branch.clone()], &bx, 1, 1, 2,
+        ).unwrap();
+        let external_ones = vec![ctx.one(); 3];
+        let direct_branch = family_branch_box_values(
+            ctx, &data, &anchor, &[term_branch], &bx, 2, &external_ones,
+        ).unwrap();
+        assert_eq!(packed_branch.len(), direct_branch.len());
+        for m in 0..packed_branch.len() {
+            assert_eq!(
+                packed_branch[m].coeff, direct_branch[m].coeff,
+                "branch mask {m} mismatch",
+            );
+        }
+        assert_ne!(packed_branch[0].coeff, packed_branch[2].coeff);
+        let projected_branch = project_recover_at_one(
+            ctx, &y0, &ys, &packed_branch, 2,
+        ).unwrap();
+        let expected_projected_branch = project_recover_at_one(
+            ctx, &y0, &ys, &direct_branch, 2,
+        ).unwrap();
+        assert_eq!(projected_branch, expected_projected_branch);
     }
 
     #[test]
