@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Function-field Xedni prescribed-fibre lift exponents (`XEDNI-FF-DEG2-20261220`, `LEAD-TRF-function-field-xedni-lift`): exact exhaustive enumeration in Rust across linear, nonlinear degree-2 (`deg(b) <= 3`), two-section Xedni degree-1/degree-2, and two-parameter dimension-surplus elliptic-surface families over `F_p(t)`, plus core Lean 4 `SectionFibre.lean` (Antigravity, started 2026-12-20, branch research/prime-xedni-ff-deg2-20261220, PR TBD) [pcc:unverified]
 - [ ] Move GitHub-hosted Linux CI jobs to the self-hosted wrx90 runners, only while the repository is private, and keep fork pull requests off wrx90 (Claude Code, started 2026-12-18, branch feat/friendly-edison-r5uy8j, PR #3049)
 - [x] Precomputed-table rho for ECDLP (Bernstein–Lange / distinguished-point time-memory-data tradeoff): implement the offline precomputation (walk table of distinguished points with known logs) and the online walk from a target Q that looks the DP up in the table to recover log Q; generic module, exact toy-curve tests (planted known answers, recoveries, table hit accounting), and an `icx solve` method/CLI entry; docs/REPORT with the T/W/n tradeoff; no claim on ECCp-131 (opencode, started 2026-12-19, completed 2026-12-19, branch opencode/precomputed-rho-20261219, PR #3092)
 - [x] Find and implement an ultra-fast prime-field ECDLP index-calculus relation finder: audit the Isogeny Labs lead atlas and current QRS/PKM/split-graph/Xedni collectors, identify unexplored mechanisms, and verify the strongest candidate with paired public-toy benchmarks and end-to-end relation checks (Kimi Code, started and completed 2026-12-19, branch research/prime-fast-relations-20261219, PR #3094). RESULT: net cyclic-index change removes variable modulo from full orbit decomposition; fresh-seed held-out candidate/baseline 0.918886 [0.909642,0.928225] (8.11% exploratory relation-stage reduction), 18/18 cells and all curve types improve, 216/216 exact semantic/target parity. Development 0.926427 [0.913239,0.939804]. Bloom filter negative at 1.028745 and removed. Original 10% effect gate remains inconclusive; direction-only replication passes. 900/900 formal invocations and 28/28 focused tests; Lean modulo identity/bound checked. Full clippy remains red on unrelated existing warnings. Lead review, raw pointers and limits: `research/prime_orbit_relation_filter_20261219/REPORT.md`; raw `isogeny-labs/artifacts#11` [pcc:unverified]
@@ -643,7 +644,8 @@ Achieve a large, evidence-backed Xedni-calculus breakthrough across the
 prime-field lift pipeline, while continuing to track the binary/Koblitz source
 and construction gates. [pcc:unverified]
 
-## Active items (top = next)
+## Active items
+- [ ] Function-field Xedni prescribed-fibre lift exponents (`XEDNI-FF-DEG2-20261220`, `LEAD-TRF-function-field-xedni-lift`): exact exhaustive enumeration in Rust across linear, nonlinear degree-2 (`deg(b) <= 3`), two-section Xedni degree-1/degree-2, and two-parameter dimension-surplus elliptic-surface families over `F_p(t)`, plus core Lean 4 `SectionFibre.lean` (Antigravity, started 2026-12-20, branch research/prime-xedni-ff-deg2-20261220, PR TBD) [pcc:unverified] (top = next)
 Prime-field index-calculus ECDLP is the direction to push on (owner,
 2026-12-13). The items below are the prime-field IC work the 2026-12-12
 correctness audit turned up, ordered so the blocking ones come first; take the
