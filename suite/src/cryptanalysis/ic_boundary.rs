@@ -5265,18 +5265,6 @@ fn draw_pool_offset<G: CountedGroup>(
     drawn[0]
 }
 
-/// A key for the column part of a row: the same for two relations with
-/// the same summand columns and coefficients, whatever their target.
-fn column_part_key(row: &[u64]) -> u64 {
-    let mut acc = 0x9E37_79B9_7F4A_7C15u64;
-    for (c, &v) in row.iter().enumerate() {
-        if v != 0 {
-            acc = mix(acc ^ mix((c as u64) << 32 ^ v));
-        }
-    }
-    acc
-}
-
 /// Draw the targets (`[a]G + [b]Q` per trial, or a walk), ask the
 /// oracle, turn a decomposition into a row, and stop the moment the
 /// elimination pins the logarithm.
@@ -5577,22 +5565,41 @@ pub fn collect_and_solve_with<G: CountedGroup, L: RelationSolver + ?Sized>(
         found += 1;
         let la_start = Instant::now();
         let mut row = vec![0u64; cols];
+        // Increment 23: track the columns the row writes.  Factor-base
+        // summand columns are all below `d_col`, and the row starts
+        // zeroed, so the touched set with a non-zero value is exactly
+        // the row's support — the column-part key and the support come
+        // from the few written columns instead of rescanning the dense
+        // row twice (a pair relation writes two).
+        let mut touched: Vec<usize> = Vec::with_capacity(summands.len());
         for &i in &summands {
             let c = fb.col_of[i];
             row[c] = addmod(row[c], fb.coef_of[i], r);
+            if !touched.contains(&c) {
+                touched.push(c);
+            }
         }
         // How many columns the row touches: with orbit columns a sum of
         // two points of one signed orbit is a single-column row, and two
-        // of those on one column pin the logarithm by themselves.
-        let support = row[..d_col].iter().filter(|&&c| c != 0).count();
+        // of those on one column pin the logarithm by themselves.  The
+        // key mixes the non-zero columns in ascending order — the same
+        // sequence the dense scan produced, so the dedup is unchanged.
+        let mut acc = 0x9E37_79B9_7F4A_7C15u64;
+        let mut support = 0usize;
+        touched.sort_unstable();
+        for &c in &touched {
+            let v = row[c];
+            if v != 0 {
+                support += 1;
+                acc = mix(acc ^ mix((c as u64) << 32 ^ v));
+            }
+        }
         match support {
             1 => single_column_rows += 1,
             2 => two_column_rows += 1,
             _ => {}
         }
-        let repeated = column_parts
-            .insert(column_part_key(&row[..d_col]), ())
-            .is_some();
+        let repeated = column_parts.insert(acc, ()).is_some();
         if repeated {
             repeated_column_rows += 1;
         }
@@ -6129,24 +6136,36 @@ impl<'c, E: Copy + PartialEq, L: RelationSolver + ?Sized> Commit<'c, E, L> {
         self.found += 1;
         let la_start = Instant::now();
         let mut row = vec![0u64; self.cols];
+        // Increment 23: the touched-column key/support (as in
+        // `collect_and_solve_with`) — the dense row is not rescanned.
+        let mut touched: Vec<usize> = Vec::with_capacity(summands.len());
         for &i in &summands {
             let c = self.fb.col_of[i];
             row[c] = addmod(row[c], self.fb.coef_of[i], r);
+            if !touched.contains(&c) {
+                touched.push(c);
+            }
         }
         // How many columns the row touches: with orbit columns a sum of
         // two points of one signed orbit is a single-column row, and two
         // of those on one column pin the logarithm by themselves.
         let d_col = self.d_col;
-        let support = row[..d_col].iter().filter(|&&c| c != 0).count();
+        let mut acc = 0x9E37_79B9_7F4A_7C15u64;
+        let mut support = 0usize;
+        touched.sort_unstable();
+        for &c in &touched {
+            let v = row[c];
+            if v != 0 {
+                support += 1;
+                acc = mix(acc ^ mix((c as u64) << 32 ^ v));
+            }
+        }
         match support {
             1 => self.single_column_rows += 1,
             2 => self.two_column_rows += 1,
             _ => {}
         }
-        let repeated = self
-            .column_parts
-            .insert(column_part_key(&row[..d_col]), ())
-            .is_some();
+        let repeated = self.column_parts.insert(acc, ()).is_some();
         if repeated {
             self.repeated_column_rows += 1;
         }

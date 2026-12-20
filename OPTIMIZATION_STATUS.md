@@ -1056,6 +1056,51 @@ allocation is gone; algorithm, answer, S and verified replay unchanged).
 Ratchet: the in-memory IC pipeline is ~97.6% fewer instructions per run
 than increment 2 at the profiled size.
 
+## Increment 23 (2026-12-20): the relation commit computes its column-part key from the touched columns (PR pending, stacked on increment 22 / PR #3127)
+
+**Question:** the collect closure's 6% self-time was dominated (annotate:
+36% of the closure on one loop) by `column_part_key` — per relation, a
+dense scan of the whole row (2053 columns, mostly zero) mixing the
+non-zero ones, plus a second dense scan for the support count. Both run
+622 times per run: ~2.55M wasted iterations.
+
+**Change:** the row is built from the (two) summands, so its non-zero
+columns are exactly the touched columns that do not cancel. Both commit
+paths now track the touched columns while building the row and compute
+the support and the key from them (sorted ascending — the same mix
+sequence the dense scan produced, so the dedup is unchanged). The dense
+rescans and `column_part_key` are gone.
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 22 | 182.1M – 182.8M | 1.119e3 | true |
+| **increment 23** | **165.9M – 166.6M (4/5 runs)** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~8.6%** | unchanged | |
+
+One run drew a 173.8M hash-order outlier. Same 622 relations from 994
+targets. Cumulative from increment 2: ~7.68B → ~166.5M ≈ **97.8%**.
+
+**Correctness:** the touched-column key is exact: untouched columns are
+zero, a cancelled column drops out (its final value is zero), and the
+mix order is ascending — identical keys to the dense scan, so the
+column-part collision guard behaves identically. 242 tests pass; the
+`KIC_SCAN_SIMD=0` scalar control still recovers the log; clippy-neutral
+(42 pre-existing `-D warnings`, 0 added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — both commit paths
+  (`collect_and_solve_with`, the `Commit` impl) track the touched
+  columns and compute the support/key from them; `column_part_key`
+  removed.
+
+**Class:** engineering (instructions fell ~8.6% — the biggest win since
+increment 16; the relation commit's two dense rescans are gone;
+algorithm, answer, S and verified replay unchanged). Ratchet: the
+in-memory IC pipeline is ~97.8% fewer instructions per run than
+increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
