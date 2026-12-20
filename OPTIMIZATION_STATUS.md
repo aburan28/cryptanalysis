@@ -649,7 +649,7 @@ property. Cumulative increments 14–18 vs increment 11: 249.279M → 210.746M =
 **Class:** engineering (field-arithmetic swap inside the batched inversion; algorithm,
 answer, S and the replayed answer unchanged).
 
-## Increment 19 (2026-12-20): column-to-rows bitset for the pivot elimination scan (PR pending, stacked on increment 18 / PR #3124)
+## Increment 19 (2026-12-20): column-to-rows bitset for the pivot elimination scan (PR #3128, stacked on increment 18 / PR #3124)
 
 **Question:** the run report's LA stats put the `StructuredGauss::add_row_sparse_inner`
 cost precisely: rank 622 with only 4828 total row-ops (7.8 per insertion) — the matrix
