@@ -126,16 +126,22 @@ jobs:
   # ---------------------------------------------- portability spot check ----
   portability:
     name: ${{ matrix.os }} / ${{ matrix.cc }}
-    runs-on: ${{ matrix.os }}
+    # Owner decision, 2026-12-20: no job runs on a GitHub-hosted runner, with
+    # no exemptions. The macos-14, macos-15 and ubuntu-24.04-arm entries were
+    # GitHub-hosted and the self-hosted fleet is x86_64 Linux only, so they
+    # are removed rather than pointed at a runner that would compile x86_64
+    # under a macOS or arm64 job name.
+    #
+    # COVERAGE LOST: macOS/clang and ARM64/clang are no longer built or
+    # tested here. Restoring them needs self-hosted macOS and ARM64 runners;
+    # add the entries back with their labels once those exist.
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-14,        cc: clang }
-          - { os: macos-15,        cc: clang }
-          - { os: ubuntu-24.04-arm, cc: clang }
-          - { os: ubuntu-22.04,    cc: gcc }
+          - { os: linux-x86_64, cc: gcc }
     env:
       CC: ${{ matrix.cc }}
     steps:

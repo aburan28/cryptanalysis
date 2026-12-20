@@ -53,11 +53,18 @@ jobs:
       - run: python3 scripts/sage_release.py verify-stack --sage build/sage-source
 
   native-cpu:
+    # Owner decision, 2026-12-20: no job runs on a GitHub-hosted runner, with
+    # no exemptions. ubuntu-24.04-arm and macos-15 were GitHub-hosted and the
+    # self-hosted fleet is x86_64 Linux only, so they are removed rather than
+    # pointed at a runner that would test x86_64 under their names.
+    #
+    # COVERAGE LOST: the ARM64 and macOS native-CPU checks no longer run.
+    # Restoring them needs self-hosted runners of those platforms.
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-15]
-    runs-on: ${{ matrix.os }}
+        os: [linux-x86_64]
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
