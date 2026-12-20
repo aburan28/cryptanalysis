@@ -34,7 +34,23 @@ speedup stays ~√2 (and the earlier anti-monotone per-size pattern was noise at
 n=64). The restart counts are recorded per instance but do not drive the
 result.
 
-Raw: `data/raw.jsonl` — one line per (bits, seed) with n, base_ops, neg_ops,
-neg_restarts, recovered. `render.py` does the statistics and draws the report;
-it needs `reportlab` only for `report.pdf` (`confirm.svg` is written without
-it).
+## Scope
+
+This is a **16–22-bit walk-kernel** measurement: `ops` counts group additions
+in the walk only — the step table is built before `Curve::reset_ops()`, so
+table construction is **excluded**, and these are not wall time or all-stage
+counts. Curves are generic random prime-order curves from `generate_instance`,
+**not** the fixed M31 curve, and this is a warm walk, **not** cold rho. It is
+toy-tier and carries no implication for cryptographic `N` or any other kernel.
+
+## Provenance
+
+Each `data/raw.jsonl` row carries `fp`, a 64-bit fingerprint of the curve and
+target, so the corpus is auditable from the rows alone (the run has 4096
+distinct `fp`, i.e. 4096 genuinely distinct instances — seed counts are not
+assumed to prove this). `base_recovered` / `neg_recovered` are the **solvers'
+returned logs** (not the planted witness `inst.d`), so each row is an
+independent solve certificate. Censored (`MAX_OPS`) cases are written with
+`base_ops: null, censored: true` and counted, not silently dropped (this run:
+0 censored). `render.py` excludes censored rows from the statistics; it needs
+`reportlab` only for `report.pdf` (`confirm.svg` is written without it).

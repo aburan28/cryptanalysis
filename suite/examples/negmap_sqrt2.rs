@@ -34,7 +34,21 @@
 use std::f64::consts::PI;
 use std::io::Write;
 
-use cryptanalysis_suite::cryptanalysis::residual_walk::{generate_instance, negation_rho_ops};
+use cryptanalysis_suite::cryptanalysis::residual_walk::{
+    generate_instance, mix64, negation_rho_ops, Instance,
+};
+
+/// A 64-bit fingerprint of the curve and target, so a raw row pins exactly
+/// which instance it measured (corpus auditability). Deterministic; order of
+/// mixing fixed.
+fn fingerprint(inst: &Instance) -> u64 {
+    let c = &inst.curve;
+    let mut h = 0x0bad_c0de_u64;
+    for v in [c.p, c.a, c.b, c.n, c.g.x, c.g.y, inst.q.x, inst.q.y] {
+        h = mix64(h ^ v).wrapping_add(v);
+    }
+    mix64(h)
+}
 
 const R: usize = 32;
 const MAX_OPS: u64 = 1 << 26;
@@ -90,30 +104,51 @@ fn main() {
         "bits", "n", "S_base", "S_neg", "geomean(base/neg)", "neg restarts"
     );
 
+    let mut censored_total = 0u64;
     for bits in sizes {
         let mut base_s_sum = 0.0;
         let mut neg_s_sum = 0.0;
         let mut log_ratio_sum = 0.0;
         let mut neg_restarts = 0u64;
         let mut solved = 0u64;
+        let mut censored = 0u64;
         for seed in 0..n_inst {
             let inst = generate_instance(bits, 1_000 + seed);
             let sqrt_n = (inst.curve.n as f64).sqrt();
-            let (Some(base), Some(neg)) = (
+            let (base, neg) = (
                 negation_rho_ops(&inst, R, seed, false, MAX_OPS),
                 negation_rho_ops(&inst, R, seed, true, MAX_OPS),
-            ) else {
-                continue; // a walk that overran MAX_OPS is an infra stop, skip it
+            );
+            // Record censored (MAX_OPS) cases rather than silently dropping
+            // them: a row with ops=null documents the infra stop.
+            let (Some(base), Some(neg)) = (base, neg) else {
+                censored += 1;
+                censored_total += 1;
+                if let Some(w) = raw.as_mut() {
+                    writeln!(
+                        w,
+                        "{{\"bits\":{bits},\"seed\":{seed},\"n\":{},\"fp\":{},\"base_ops\":null,\"neg_ops\":null,\"censored\":true}}",
+                        inst.curve.n,
+                        fingerprint(&inst)
+                    )
+                    .expect("write raw");
+                }
+                continue;
             };
             if base.recovered != inst.d || neg.recovered != inst.d {
                 eprintln!("WRONG LOG at bits={bits} seed={seed} — aborting");
                 std::process::exit(1);
             }
             if let Some(w) = raw.as_mut() {
+                // `fp` pins the curve+target so the corpus is auditable; the
+                // two `*_recovered` fields are the SOLVERS' returned logs (not
+                // the planted witness), so each row is an independent solve
+                // certificate verifiable against `fp`.
                 writeln!(
                     w,
-                    "{{\"bits\":{bits},\"seed\":{seed},\"n\":{},\"base_ops\":{},\"neg_ops\":{},\"neg_restarts\":{},\"recovered\":{}}}",
-                    inst.curve.n, base.group_ops, neg.group_ops, neg.restarts, inst.d
+                    "{{\"bits\":{bits},\"seed\":{seed},\"n\":{},\"fp\":{},\"base_ops\":{},\"neg_ops\":{},\"neg_restarts\":{},\"base_recovered\":{},\"neg_recovered\":{}}}",
+                    inst.curve.n, fingerprint(&inst), base.group_ops, neg.group_ops,
+                    neg.restarts, base.recovered, neg.recovered
                 )
                 .expect("write raw");
             }
@@ -124,6 +159,9 @@ fn main() {
             log_ratio_sum += (base.group_ops as f64 / neg.group_ops as f64).ln();
             neg_restarts += neg.restarts as u64;
             solved += 1;
+        }
+        if censored > 0 {
+            eprintln!("bits={bits}: {censored} censored (MAX_OPS) of {n_inst}");
         }
         if solved == 0 {
             println!("{bits:>5}   (no instance converged under MAX_OPS)");
@@ -136,4 +174,5 @@ fn main() {
             "{bits:>5} {solved:>8} {s_base:>10.4} {s_neg:>10.4} {geomean:>22.4} {neg_restarts:>12}"
         );
     }
+    println!("censored (MAX_OPS) total: {censored_total}");
 }

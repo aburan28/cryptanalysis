@@ -35,7 +35,10 @@ random.seed(20261220)
 
 
 def load():
-    return [json.loads(line) for line in RAW.read_text().splitlines() if line.strip()]
+    rows = [json.loads(line) for line in RAW.read_text().splitlines() if line.strip()]
+    # Keep only solved rows; censored (MAX_OPS) rows carry base_ops=null and
+    # are documented in the raw file but excluded from the statistics.
+    return [r for r in rows if not r.get("censored") and r.get("base_ops") is not None]
 
 
 def geomean(xs):

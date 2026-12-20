@@ -472,19 +472,19 @@
 <circle cx="565.1" cy="553.9" r="4" fill="#69879e"><title>20261215T0157Z-prime-table-ic-e2e-r1: 738,186 count (n=8)</title></circle>
 <rect x="636" y="2145" width="10" height="10" fill="#69879e"/>
 <text x="650" y="2154">ic:prime-split-graph-secant-lane1 </text>
-<circle cx="620.0" cy="577.8" r="4" fill="#b05c5c"><title>20261220T0113Z-negmap-sqrt2: 1.3653 ratio (n=1024)</title></circle>
+<circle cx="620.0" cy="577.8" r="4" fill="#b05c5c"><title>20261220T0124Z-negmap-sqrt2: 1.3653 ratio (n=1024)</title></circle>
 <rect x="636" y="2161" width="10" height="10" fill="#b05c5c"/>
 <text x="650" y="2170">kernel:negmap_sqrt2 · speedup_16</text>
-<circle cx="620.0" cy="578.0" r="4" fill="#5c8a3a"><title>20261220T0113Z-negmap-sqrt2: 1.3385 ratio (n=1024)</title></circle>
+<circle cx="620.0" cy="578.0" r="4" fill="#5c8a3a"><title>20261220T0124Z-negmap-sqrt2: 1.3385 ratio (n=1024)</title></circle>
 <rect x="636" y="2177" width="10" height="10" fill="#5c8a3a"/>
 <text x="650" y="2186">kernel:negmap_sqrt2 · speedup_18</text>
-<circle cx="620.0" cy="577.4" r="4" fill="#8a5ca8"><title>20261220T0113Z-negmap-sqrt2: 1.4218 ratio (n=1024)</title></circle>
+<circle cx="620.0" cy="577.4" r="4" fill="#8a5ca8"><title>20261220T0124Z-negmap-sqrt2: 1.4218 ratio (n=1024)</title></circle>
 <rect x="636" y="2193" width="10" height="10" fill="#8a5ca8"/>
 <text x="650" y="2202">kernel:negmap_sqrt2 · speedup_20</text>
-<circle cx="620.0" cy="577.5" r="4" fill="#167f73"><title>20261220T0113Z-negmap-sqrt2: 1.4177 ratio (n=1024)</title></circle>
+<circle cx="620.0" cy="577.5" r="4" fill="#167f73"><title>20261220T0124Z-negmap-sqrt2: 1.4177 ratio (n=1024)</title></circle>
 <rect x="636" y="2209" width="10" height="10" fill="#167f73"/>
 <text x="650" y="2218">kernel:negmap_sqrt2 · speedup_22</text>
-<circle cx="620.0" cy="577.7" r="4" fill="#637bad"><title>20261220T0113Z-negmap-sqrt2: 1.3854 ratio (n=4096)</title></circle>
+<circle cx="620.0" cy="577.7" r="4" fill="#637bad"><title>20261220T0124Z-negmap-sqrt2: 1.3854 ratio (n=4096)</title></circle>
 <rect x="636" y="2225" width="10" height="10" fill="#637bad"/>
 <text x="650" y="2234">kernel:negmap_sqrt2 · speedup_pool</text>
 <text x="60" y="2272" font-weight="bold">Series in unit count: gain vs first record (derived, %)</text>
