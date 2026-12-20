@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261220T2341Z-prime-xedni-ff-deg2-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9563,6 +9563,98 @@
         }
       ],
       "problem": "ic:relation-phase-threads",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 3.0,
+      "latest": 3.0,
+      "latest_derived": {},
+      "metric": "deg2_bounded_b_prescribed_alpha",
+      "points": [
+        {
+          "commit": "a47a4eea5c32",
+          "date": "2026-12-20",
+          "derived": {},
+          "n": 4,
+          "record": "20261220T2341Z-prime-xedni-ff-deg2-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact exhaustive enumeration of five elliptic-surface section families (XEDNI-FF-DEG2-20261220) plus core Lean 4 SectionFibre.lean (0 sorry, standard axioms only). No family reaches alpha < 1/2 (falsifier did not fire; 0 identity violations; 4/4 brute-force cross-checks exact). Prescribed single-section alpha=3.0000 exact across Arms A/B/E; existential single-parameter 1.99/1.99; two-parameter existential 0.9661; two-section deg-1 1.1449; two-section deg-2 finite-size hit slope 0.6835 (missed P3/P5 0.80/0.85 band due to 1-exp(-3/p) saturation at p<=11, while exact solution density total_s2_solutions/p^3 <= 3.3/p proves asymptotic O(p^-1)) [pcc:unverified].",
+          "value": 3.0
+        }
+      ],
+      "problem": "ic:xedni-ff-deg2",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.9661,
+      "latest": 0.9661,
+      "latest_derived": {},
+      "metric": "two_param_existential_alpha",
+      "points": [
+        {
+          "commit": "a47a4eea5c32",
+          "date": "2026-12-20",
+          "derived": {},
+          "n": 4,
+          "record": "20261220T2341Z-prime-xedni-ff-deg2-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact exhaustive enumeration of five elliptic-surface section families (XEDNI-FF-DEG2-20261220) plus core Lean 4 SectionFibre.lean (0 sorry, standard axioms only). No family reaches alpha < 1/2 (falsifier did not fire; 0 identity violations; 4/4 brute-force cross-checks exact). Prescribed single-section alpha=3.0000 exact across Arms A/B/E; existential single-parameter 1.99/1.99; two-parameter existential 0.9661; two-section deg-1 1.1449; two-section deg-2 finite-size hit slope 0.6835 (missed P3/P5 0.80/0.85 band due to 1-exp(-3/p) saturation at p<=11, while exact solution density total_s2_solutions/p^3 <= 3.3/p proves asymptotic O(p^-1)) [pcc:unverified].",
+          "value": 0.9661
+        }
+      ],
+      "problem": "ic:xedni-ff-deg2",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 1.1449,
+      "latest": 1.1449,
+      "latest_derived": {},
+      "metric": "two_section_deg1_alpha",
+      "points": [
+        {
+          "commit": "a47a4eea5c32",
+          "date": "2026-12-20",
+          "derived": {},
+          "n": 8,
+          "record": "20261220T2341Z-prime-xedni-ff-deg2-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact exhaustive enumeration of five elliptic-surface section families (XEDNI-FF-DEG2-20261220) plus core Lean 4 SectionFibre.lean (0 sorry, standard axioms only). No family reaches alpha < 1/2 (falsifier did not fire; 0 identity violations; 4/4 brute-force cross-checks exact). Prescribed single-section alpha=3.0000 exact across Arms A/B/E; existential single-parameter 1.99/1.99; two-parameter existential 0.9661; two-section deg-1 1.1449; two-section deg-2 finite-size hit slope 0.6835 (missed P3/P5 0.80/0.85 band due to 1-exp(-3/p) saturation at p<=11, while exact solution density total_s2_solutions/p^3 <= 3.3/p proves asymptotic O(p^-1)) [pcc:unverified].",
+          "value": 1.1449
+        }
+      ],
+      "problem": "ic:xedni-ff-deg2",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.6835,
+      "latest": 0.6835,
+      "latest_derived": {},
+      "metric": "two_section_deg2_alpha",
+      "points": [
+        {
+          "commit": "a47a4eea5c32",
+          "date": "2026-12-20",
+          "derived": {},
+          "n": 7,
+          "record": "20261220T2341Z-prime-xedni-ff-deg2-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact exhaustive enumeration of five elliptic-surface section families (XEDNI-FF-DEG2-20261220) plus core Lean 4 SectionFibre.lean (0 sorry, standard axioms only). No family reaches alpha < 1/2 (falsifier did not fire; 0 identity violations; 4/4 brute-force cross-checks exact). Prescribed single-section alpha=3.0000 exact across Arms A/B/E; existential single-parameter 1.99/1.99; two-parameter existential 0.9661; two-section deg-1 1.1449; two-section deg-2 finite-size hit slope 0.6835 (missed P3/P5 0.80/0.85 band due to 1-exp(-3/p) saturation at p<=11, while exact solution density total_s2_solutions/p^3 <= 3.3/p proves asymptotic O(p^-1)) [pcc:unverified].",
+          "value": 0.6835
+        }
+      ],
+      "problem": "ic:xedni-ff-deg2",
       "unit": "ratio"
     },
     {
