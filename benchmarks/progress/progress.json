@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261220T0124Z-negmap-sqrt2",
+  "latest_record": "20261220T0226Z-negmap-cycle-avoid",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 104,
+    "measured": 105,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9708,6 +9708,136 @@
       ],
       "problem": "kernel:n83_fieldops2_local_diag",
       "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.3917,
+      "latest": 1.3917,
+      "latest_derived": {
+        "value_over_reference": 0.98409
+      },
+      "metric": "avoid_speedup_pooled",
+      "points": [
+        {
+          "commit": "d26a16a4e07e",
+          "date": "2026-12-20",
+          "derived": {
+            "value_over_reference": 0.98409
+          },
+          "n": 4096,
+          "record": "20261220T0226Z-negmap-cycle-avoid",
+          "reference": 1.4142,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "2/4-step cycle-avoidance cuts negation-rho restarts ~90% (431->24 at 22 bits) but gives NO significant op change: pooled avoid-vs-neg ratio 1.0046 [0.9983,1.0109], CI includes 1.0. Confirms restarts are not the cost mechanism. 4096 instances, walk-kernel toy tier.",
+          "value": 1.3917
+        }
+      ],
+      "problem": "kernel:negmap_cycle_avoid",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0046,
+      "latest": 1.0046,
+      "latest_derived": {
+        "value_over_reference": 1.0046
+      },
+      "metric": "avoid_vs_neg_pooled",
+      "points": [
+        {
+          "commit": "d26a16a4e07e",
+          "date": "2026-12-20",
+          "derived": {
+            "value_over_reference": 1.0046
+          },
+          "n": 4096,
+          "record": "20261220T0226Z-negmap-cycle-avoid",
+          "reference": 1.0,
+          "reference_kind": "baseline",
+          "spread": [
+            0.9983,
+            1.0109
+          ],
+          "summary": "2/4-step cycle-avoidance cuts negation-rho restarts ~90% (431->24 at 22 bits) but gives NO significant op change: pooled avoid-vs-neg ratio 1.0046 [0.9983,1.0109], CI includes 1.0. Confirms restarts are not the cost mechanism. 4096 instances, walk-kernel toy tier.",
+          "value": 1.0046
+        }
+      ],
+      "problem": "kernel:negmap_cycle_avoid",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.3854,
+      "latest": 1.3854,
+      "latest_derived": {
+        "value_over_reference": 0.979635
+      },
+      "metric": "neg_speedup_pooled",
+      "points": [
+        {
+          "commit": "d26a16a4e07e",
+          "date": "2026-12-20",
+          "derived": {
+            "value_over_reference": 0.979635
+          },
+          "n": 4096,
+          "record": "20261220T0226Z-negmap-cycle-avoid",
+          "reference": 1.4142,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "2/4-step cycle-avoidance cuts negation-rho restarts ~90% (431->24 at 22 bits) but gives NO significant op change: pooled avoid-vs-neg ratio 1.0046 [0.9983,1.0109], CI includes 1.0. Confirms restarts are not the cost mechanism. 4096 instances, walk-kernel toy tier.",
+          "value": 1.3854
+        }
+      ],
+      "problem": "kernel:negmap_cycle_avoid",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 24.0,
+      "latest": 24.0,
+      "latest_derived": {},
+      "metric": "restarts_avoid_22",
+      "points": [
+        {
+          "commit": "d26a16a4e07e",
+          "date": "2026-12-20",
+          "derived": {},
+          "n": 1024,
+          "record": "20261220T0226Z-negmap-cycle-avoid",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "2/4-step cycle-avoidance cuts negation-rho restarts ~90% (431->24 at 22 bits) but gives NO significant op change: pooled avoid-vs-neg ratio 1.0046 [0.9983,1.0109], CI includes 1.0. Confirms restarts are not the cost mechanism. 4096 instances, walk-kernel toy tier.",
+          "value": 24.0
+        }
+      ],
+      "problem": "kernel:negmap_cycle_avoid",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 431.0,
+      "latest": 431.0,
+      "latest_derived": {},
+      "metric": "restarts_neg_22",
+      "points": [
+        {
+          "commit": "d26a16a4e07e",
+          "date": "2026-12-20",
+          "derived": {},
+          "n": 1024,
+          "record": "20261220T0226Z-negmap-cycle-avoid",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "2/4-step cycle-avoidance cuts negation-rho restarts ~90% (431->24 at 22 bits) but gives NO significant op change: pooled avoid-vs-neg ratio 1.0046 [0.9983,1.0109], CI includes 1.0. Confirms restarts are not the cost mechanism. 4096 instances, walk-kernel toy tier.",
+          "value": 431.0
+        }
+      ],
+      "problem": "kernel:negmap_cycle_avoid",
+      "unit": "count"
     },
     {
       "better": "higher",
