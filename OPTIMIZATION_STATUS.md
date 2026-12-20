@@ -557,7 +557,7 @@ ic_run 3/3, parallel_relation_phase 1/1.
 **Class:** engineering (insertion-path instructions fell; algorithm, answer, S and
 the replayed answer unchanged).
 
-## Increment 15 (2026-12-20): default relation matrix → structured-gauss (PR pending, stacked on increment 14 / PR #3115)
+## Increment 15 (2026-12-20): default relation matrix → structured-gauss (PR #3116, stacked on increment 14 / PR #3115)
 
 **Question:** after increment 14's sparse-insertion plumbing, does `structured-gauss`
 (sparse reduced row echelon, Markowitz pivots, incremental via `add_row_sparse`) beat
