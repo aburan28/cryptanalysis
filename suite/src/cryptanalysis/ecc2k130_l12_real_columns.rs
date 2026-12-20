@@ -230,6 +230,17 @@ mod tests {
         assert!(!chart.a.is_zero());
         assert!(!chart.s.is_zero());
         assert!(!chart.x.is_zero());
+        let (x0, y0) = chart_xy_for_lattice(
+            ctx, &curve, &points[0], &points[1], &chart,
+            &BigInt::one(), &BigInt::zero(),
+        ).unwrap();
+        assert!(x0.is_zero() && y0.is_zero());
+        let (xq, yq) = chart_xy_for_lattice(
+            ctx, &curve, &points[0], &points[1], &chart,
+            &BigInt::zero(), &BigInt::one(),
+        ).unwrap();
+        assert_eq!(xq, chart.x);
+        assert_eq!(yq, chart.y);
     }
 
     #[test]
