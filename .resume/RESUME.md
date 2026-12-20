@@ -72,6 +72,22 @@ so it is inside the repo's authorized target scope.
 - Target Q (round 34945012, 2026-12-19): x = 0x1419a442bac286d44546ce4d1f9dde63, y = 0x0b6d4720701f57fb2195f9915db5d7e8 (also in challenges/ecc/curves/curve125.json). A fresh daily Q comes from https://ecdlp.live/api/curve/curve125 (round + randomness in the response).
 - Verify a recovered d: `ca wide rho`-style scalar replay — the solvers already verify [d]G == Q before returning; for the record, re-run the C library's verify or the suite's checker.
 
+## wrx90 runner farm (diagnosed + restored 2026-12-20 ~04:45Z)
+- 12 org-level runners on this box (~/actions-runner/*, systemd units
+  actions-runner-{crypto,wrx90-2..12}.service, 1 CPU / 8 GB slice cap on
+  actions-runner.slice).
+- wrx90-9..12 were stopped+disabled at 03:28Z by an interactive shell on
+  this machine; wrx90-8 stopped ~04:27Z (clean stop: NRestarts=0 with
+  Restart=always). The farm slice had hit its 8 GB cap (5.6 GB of it
+  reclaimable page cache; 22 OOM kills on record) — the downsizing was
+  capacity management.
+- All five restored (enable --now); 12 online at 04:44Z, immediately
+  picking up backlog jobs. Repo queue: 656 queued runs incl. wrx90-label
+  jobs back to 2026-10-10 — the curve125 CI job (run 50577626636) waits
+  behind that backlog; it is the demo layer, not the solve.
+- If OOM kills resume in the slice, downsize again or raise the slice cap
+  (owner decision; the resource rule is to shrink footprints first).
+
 ## Runs in flight
 - **wrx90 durable runs (launched 2026-12-19 19:50 PST, 2026-12-20 ~03:50Z)**:
   `exp list | grep curve125-wrx90` — two checkpointed wide-rho walks on the
@@ -85,9 +101,12 @@ so it is inside the repo's authorized target scope.
     log ~/curve125-runs/d1.log, PID 71156 at launch.
   Both survive reboot (enabled units, auto-resume); binary
   ~/curve125-runs/ca built from branch head 586b41e199 (CUDA 13.5, W=8).
-  ETA at combined ~1.6e9 steps/s: ~46-81 years for 2.3e18-4.1e18 ops —
-  wrx90 is free but slow; it is the baseline layer under any Runpod burst
-  and the kernel-restructuring target. If the owner re-targets to a later
+  Progress sidecars (written at launch boundaries): d0 confirmed walking
+  at 1.166e9 ops/s (2.75e12 ops at 20:30Z); d1 context active, first
+  write pending (slower GPU + ECC2K co-tenant). First checkpoints at the
+  1-hour mark. ETA at combined ~1.8e9 steps/s: ~40-71 years for
+  2.3e18-4.1e18 ops — wrx90 is the free baseline layer under any Runpod
+  burst and the kernel-restructuring target. If the owner re-targets to a later
   round's Q, stop both (`exp stop`), edit the --h args, restart (the
   checkpoint identity includes the target, so old checkpoints are simply
   rejected; only minutes of progress are lost).
