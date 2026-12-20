@@ -724,7 +724,7 @@ sample count halved under a measured stability gate; algorithm, answer, S
 and verified replay unchanged). Ratchet: the in-memory IC pipeline is
 ~96.8% fewer instructions per run than increment 2 at the profiled size.
 
-## Increment 16 (2026-12-20): the SoA scan returns abscissae directly; the probe scans them contiguously (PR pending, stacked on increment 15 / PR #3118)
+## Increment 16 (2026-12-20): the SoA scan returns abscissae directly; the probe scans them contiguously (PR #3119, stacked on increment 15 / PR #3118)
 
 **Question:** at the inc15 profile the scan's collection and probe still
 cost ~21% together: `add_many_lazy_soa` 6.1% self (the per-point
