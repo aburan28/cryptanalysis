@@ -1689,6 +1689,24 @@ mod tests {
             &ctx.add(&y23_dest, &y123_dest),
         );
         assert_eq!(proj_combo, combo_dest);
+        // Height-8 product Y_1*Y_2*Y_3*Y_4 with length-9 branch series.
+        let anchor9 = solve_anchor_series(ctx, &data.marks[0], &target, 9).unwrap();
+        let ys9 = build_family_branch_ordinates(
+            ctx, &data, &anchor9, &data.marks[0].zeta, 9,
+        ).unwrap();
+        let mut branch_prod4 = Vec::with_capacity(1usize << cols.s0);
+        for m in 0..(1usize << cols.s0) {
+            let b1 = (m >> 1) & 1 == 1;
+            let b2 = (m >> 2) & 1 == 1;
+            let b3 = (m >> 3) & 1 == 1;
+            let b4 = (m >> 4) & 1 == 1;
+            let p12 = ys9[1][usize::from(b1)].mul(&ys9[2][usize::from(b2)]);
+            let p34 = ys9[3][usize::from(b3)].mul(&ys9[4][usize::from(b4)]);
+            branch_prod4.push(p12.mul(&p34));
+        }
+        let proj_prod4 = project_recover_at_one(ctx, &y0, &ys9, &branch_prod4, 9).unwrap();
+        let y1234_dest = ctx.mul(&ctx.mul(&y0[1], &y0[2]), &ctx.mul(&y0[3], &y0[4]));
+        assert_eq!(proj_prod4, y1234_dest);
     }
 
     #[test]
