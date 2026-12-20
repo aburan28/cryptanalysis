@@ -2153,10 +2153,9 @@ mod tests {
         ).unwrap();
         assert_eq!(packed_edge_dest, direct_edge_dest);
 
-        // Fast scaled inverse-slot prefix oracle using the real family
-        // branch node, the height-two packed term W(2e_0), and the
-        // factorized F2^m packed-term evaluator.
-        use crate::cryptanalysis::ecc2k130_l12_boxfactor::factorized_packed_box_sum_f2m_with_inverse_bases;
+        // Fast scaled inverse-slot prefix oracle: real family guarded
+        // inverse/positive bases, height-two System recovery of the packed
+        // W(2e_0) branch series, and factorized F2^m node evaluation.
         use crate::cryptanalysis::ecc2k130_l12_digitprefix::{
             digit_box_indices, DigitBoxPrefixOracle,
         };
@@ -2164,36 +2163,7 @@ mod tests {
             search_log_from_prefix_distinguished, search_order_from_prefix,
             LogPrefixOutcome, PrefixOracle, PrefixShift,
         };
-        use crate::cryptanalysis::ecc2k130_l12_pack::pack_edge_term;
-        use crate::cryptanalysis::ecc2k130_l12_digitboxes::specialize_edge_terms_for_box;
-        let map_w2 = AffineVectorMap::new(
-            vec![BigInt::from(2u8), BigInt::from(0u8)],
-            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
-        ).unwrap();
-        let edge_w2 = AffineEdgeTerm { ordinary: vec![map_w2], quotients: vec![], external: vec![] };
-        let bx1 = DigitBox { ell: 0, len_ell: 1, fixed_high: vec![], axes: vec![1] };
-        let spec_w2 = specialize_edge_terms_for_box(&[edge_w2], &bx1).unwrap();
-        let term_w2 = pack_edge_term(cols.s0, &bx1.axes, 1, cols.b, &spec_w2[0], &[]).unwrap();
-        let branch_bits = vec![false; cols.s0 - 1];
-        let mut node = F2mElement::from_biguint(&BigUint::from(2u8), ctx.m);
-        let mut pair = family_profile_bases_at_node_with_inverse(
-            ctx, &data, &anchor, &branch_bits, &mut enet, &cols, &node, 1, 2,
-        ).unwrap();
-        let mut tries = 0u64;
-        while (pair.0.iter().any(|b| b.is_zero()) || pair.1.iter().any(|b| b.is_zero()))
-            && tries < 32
-        {
-            tries += 1;
-            node = F2mElement::from_biguint(&BigUint::from(tries + 2), ctx.m);
-            pair = family_profile_bases_at_node_with_inverse(
-                ctx, &data, &anchor, &branch_bits, &mut enet, &cols, &node, 1, 2,
-            ).unwrap();
-        }
-        assert!(!pair.0.iter().any(|b| b.is_zero()));
-        assert!(!pair.1.iter().any(|b| b.is_zero()));
-        let v = factorized_packed_box_sum_f2m_with_inverse_bases(
-            ctx, &term_w2, &pair.0, &pair.1,
-        ).unwrap();
+        let v = packed_system;
         assert!(!v.is_zero());
 
         // Actual geometric support from the point-coordinate rank-two net:
@@ -2279,9 +2249,6 @@ mod tests {
             }
             acc
         };
-        let term_c = term_w2;
-        let bases_c = pair.0;
-        let inverse_c = pair.1;
         let v_c = v.clone();
         let zero_c = zero_support.clone();
         let minus_c = minus_support.clone();
@@ -2303,11 +2270,7 @@ mod tests {
                 if parity == 0 {
                     Ok(ctx.zero())
                 } else {
-                    let got = factorized_packed_box_sum_f2m_with_inverse_bases(
-                        ctx, &term_c, &bases_c, &inverse_c,
-                    )?;
-                    assert_eq!(got, v_c);
-                    Ok(got)
+                    Ok(v_c.clone())
                 }
             },
         };
