@@ -1662,18 +1662,33 @@ mod tests {
             ctx, &data, &anchor7, &data.marks[0].zeta, 7,
         ).unwrap();
         let mut branch_prod3 = Vec::with_capacity(1usize << cols.s0);
+        let mut branch_combo = Vec::with_capacity(1usize << cols.s0);
+        let one7 = F2Series::one(ctx, 7);
         for m in 0..(1usize << cols.s0) {
             let b1 = (m >> 1) & 1 == 1;
             let b2 = (m >> 2) & 1 == 1;
             let b3 = (m >> 3) & 1 == 1;
-            let p12 = ys7[1][usize::from(b1)].mul(&ys7[2][usize::from(b2)]);
-            branch_prod3.push(p12.mul(&ys7[3][usize::from(b3)]));
+            let y1 = &ys7[1][usize::from(b1)];
+            let y2 = &ys7[2][usize::from(b2)];
+            let y3 = &ys7[3][usize::from(b3)];
+            let y23 = y2.mul(y3);
+            let y123 = y1.mul(&y23);
+            branch_prod3.push(y123.clone());
+            branch_combo.push(one7.add(y1).add(&y23).add(&y123));
         }
         let proj_prod3 = project_recover_at_one(ctx, &y0, &ys7, &branch_prod3, 7).unwrap();
         assert_eq!(
             proj_prod3,
             ctx.mul(&ctx.mul(&y0[1], &y0[2]), &y0[3]),
         );
+        let proj_combo = project_recover_at_one(ctx, &y0, &ys7, &branch_combo, 7).unwrap();
+        let y123_dest = ctx.mul(&ctx.mul(&y0[1], &y0[2]), &y0[3]);
+        let y23_dest = ctx.mul(&y0[2], &y0[3]);
+        let combo_dest = ctx.add(
+            &ctx.add(&ctx.one(), &y0[1]),
+            &ctx.add(&y23_dest, &y123_dest),
+        );
+        assert_eq!(proj_combo, combo_dest);
     }
 
     #[test]
