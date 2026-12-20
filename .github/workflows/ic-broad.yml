@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   benchmark:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 360
     steps:
       # wrx90 has no preinstalled Rust (hosted images did); install it first.

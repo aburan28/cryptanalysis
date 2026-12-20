@@ -17,7 +17,7 @@ jobs:
       matrix:
         include:
           - {os: ubuntu-latest, cxx: g++}
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || matrix.os }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 15
     env:
       CXX: ${{ matrix.cxx }}

@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   image:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 45
     permissions:
       contents: read

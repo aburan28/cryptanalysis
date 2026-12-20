@@ -238,19 +238,20 @@ jobs:
 
   python:
     name: Python ${{ matrix.python }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
         python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
         include:
           # 3.8 is what pyproject.toml advertises and the suite really does
-          # pass on it, but setup-python no longer ships a 3.8 build for the
-          # current ubuntu-latest image, so it runs on 22.04.
-          - os: ubuntu-22.04
-            python: "3.8"
+          # pass on it. It used to be pinned to the ubuntu-22.04 image,
+          # because setup-python ships no 3.8 build for current ubuntu-latest;
+          # on the self-hosted fleet there is no image to choose, so
+          # setup-python resolves 3.8 against the host instead. If that build
+          # is unavailable there, this is the entry that will say so.
+          - python: "3.8"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   triple:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     defaults:
       run:
@@ -60,7 +60,7 @@ jobs:
           python3 report.py
           diff -u <(git show HEAD:suite/research/s4_triple_20261213/report.svg) report.svg
   implications:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7

@@ -16,7 +16,7 @@ permissions:
   contents: read
 jobs:
   arithmetic-audit:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 45
     env:
       RUSTUP_TOOLCHAIN: 1.99.1

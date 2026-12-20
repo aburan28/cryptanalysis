@@ -24,7 +24,7 @@ defaults:
 jobs:
   isolated-bench-contract:
     name: Isolated benchmark contract
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
@@ -36,7 +36,7 @@ jobs:
   # ------------------------------------------------------------- build ----
   build:
     name: ${{ matrix.os }} / ${{ matrix.cc }} / ${{ matrix.build_type }}${{ matrix.flags && format(' / {0}', matrix.flags) || '' }}
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || matrix.os }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -95,7 +95,7 @@ jobs:
   # -------------------------------------------------------- sanitizers ----
   sanitizers:
     name: ${{ matrix.name }}
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -141,7 +141,7 @@ jobs:
   # ---------------------------------------------------------- valgrind ----
   valgrind:
     name: Valgrind memcheck
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -174,7 +174,7 @@ jobs:
   # ----------------------------------------------------------- install ----
   install:
     name: Install and consume
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -230,7 +230,7 @@ jobs:
   # ------------------------------------------------------- cuda kernel ----
   cuda-kernel:
     name: CUDA kernel (compile + register report)
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7

@@ -19,7 +19,7 @@ permissions:
   contents: read
 jobs:
   finite-certificate:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 2
     steps:
       - uses: actions/checkout@v4

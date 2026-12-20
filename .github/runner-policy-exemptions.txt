@@ -1,0 +1,12 @@
+# Paths the runner-label gate reports but does not fail on.
+# Each line is a workflow path, with the reason above it.
+#
+# These two jobs build and test across macOS, ARM64 and several Ubuntu
+# images from a `runs-on: ${{ matrix.os }}` matrix. The self-hosted fleet is
+# x86_64 Linux only, so collapsing them onto it would run one x86 Linux job
+# several times under platform-specific names and report green for platforms
+# nothing had tested -- the same trap as velu's constant-time-arm64 job.
+# Moving them needs self-hosted macOS and ARM64 runners, or a decision to
+# drop those platforms; neither is a runner-routing change.
+.github/workflows/nightly.yml
+.github/workflows/sage-compatibility.yml
