@@ -111,14 +111,19 @@ so it is inside the repo's authorized target scope.
   direct+proxy on a test pod (account key registration works).
 - Slim build tree verified: /var/tmp/slim (CMakeLists+cmake+src+include+
   cuda+tools) configures and builds `ca` standalone; git optional.
-- **Fleet state (~07:50Z)**: 20 pods solving — 5x RTX 5090 ($0.69/hr) +
-  15x RTX 4090 ($0.34/hr; the 5090 community went capacity-400 mid-
-  launch, so the fallthrough landed 4090s), ~$8.55/hr combined.
-  Manage: `fleet.py status --detail` / `fleet.py stop` (driver at
-  /var/tmp/opencode/eccp109-fleet/, state.json beside it). Two proxy-only
-  pods (fleet-01/13) rejected the piped-ssh ship (PTY error) and were
-  terminated; capacity for new pods is currently exhausted (both types
-  400), so 20 is the fleet.
+- **Fleet state (~08:20Z)**: 6 pods WALKING — 3x RTX 5090 at
+  **3.87e9 ops/s** and 3x RTX 4090 at **~2.9e9 ops/s** (steady state,
+  W=16; the 4090s are near-parity at half the price — best $/op so far),
+  ~$3.09/hr combined, ~2.0e10 ops/s total. 14 pods died with
+  `cudaGetDeviceCount` -> 999: their hosts ship a broken nvidia-uvm
+  (/dev/nvidia-uvm open returns EIO while nvidia-smi looks fine; kernel
+  module == userland version, so not a skew) — terminated. A background
+  `fleet.py replace` watcher (pid in replace.log) keeps trying up to 14
+  replacements; each new pod is cuInit health-probed BEFORE shipping, so
+  broken hosts are rejected in seconds.
+- ETA at 6 pods: mean ~10-12 days (work 1.8-2.0e16), median ~7 days,
+  cost ~$750-900; if the replacements land (~20 pods total) it drops to
+  ~1-2 days at similar cost.
 - Driver bugs found and fixed en route: urllib 403 (site blocks the
   default UA — send a User-Agent); 12 MB base64 ship argument exceeded
   the per-arg limit (pipe the tarball over ssh stdin); the adopted-pod
