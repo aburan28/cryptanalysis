@@ -1082,6 +1082,14 @@ mod tests {
             ctx, &data, &anchor, &[term_branch], &bx, 3, &ext,
         ).unwrap();
         assert!(!got_branch.is_zero());
+        let ys_all = build_family_branch_ordinates(
+            ctx, &data, &anchor, &data.marks[0].zeta, 3,
+        ).unwrap();
+        let y0_all: Vec<F2mElement> = data.columns_xy.iter().map(|(_, y)| y.clone()).collect();
+        let expected_branch = project_recover_at_one(
+            ctx, &y0_all, &ys_all, &values, 3,
+        ).unwrap();
+        assert_eq!(got_branch, expected_branch);
     }
 
     #[test]
