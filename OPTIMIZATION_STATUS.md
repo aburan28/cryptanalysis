@@ -893,7 +893,7 @@ warnings`, 0 added).
 and verified replay unchanged). Ratchet: the in-memory IC pipeline is
 ~97.4% fewer instructions per run than increment 2 at the profiled size.
 
-## Increment 19 (2026-12-20): row-op calibration samples 50 → 20 under an S-stability gate (PR pending, stacked on increment 18 / PR #3122)
+## Increment 19 (2026-12-20): row-op calibration samples 50 → 20 under an S-stability gate (PR #3123, stacked on increment 18 / PR #3122)
 
 **Question:** `calibrate_row_ops` runs 50 reps × 2048 columns of
 multiply-subtracts (~7.4M instructions ≈ 3.8% of the run) to measure
