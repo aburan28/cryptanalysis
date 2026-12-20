@@ -387,6 +387,17 @@ pub fn build_family_chart_data(
     let chart = chart_input_from_points(ctx, curve, p, q)?;
     let marks = choose_marks(ctx, columns.s0)?;
     let columns_xy = shifted_columns_chart_xy(ctx, curve, p, q, &chart, columns)?;
+    for (x, y) in &columns_xy {
+        let lhs = ctx.add(
+            &ctx.square(y),
+            &ctx.mul(&ctx.add(&ctx.mul(&chart.r, x), &chart.a), y),
+        );
+        let x2 = ctx.square(x);
+        let rhs = ctx.add(&ctx.mul(&x2, x), &ctx.mul(&chart.s, &x2));
+        if lhs != rhs {
+            return Err("family chart column does not satisfy normalized equation".into());
+        }
+    }
     let seeds = marks.iter().map(|m| m.zeta.clone()).collect();
     Ok(FamilyChartData { chart, columns_xy, marks, seeds })
 }
