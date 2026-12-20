@@ -2455,6 +2455,176 @@ pub fn solve_xedni_ecdlp(config: &XedniSolveConfig) -> Result<XedniSolveReport, 
     })
 }
 
+/// One coordinate-only target in an exhaustive finite-control evaluation.
+#[derive(Clone, Debug, Serialize)]
+pub struct XedniCoordinateControlRow {
+    /// Known only to the evaluator for fixture construction and post-solve comparison.
+    pub planted_scalar_for_evaluator_only: String,
+    pub target: [String; 2],
+    pub solve: Option<XedniSolveReport>,
+    pub error: Option<String>,
+    pub evaluator_replay_verified: bool,
+}
+
+/// Exhaustive coordinate-input evaluation over every nonzero scalar on a small prime subgroup.
+#[derive(Clone, Debug, Serialize)]
+pub struct XedniCoordinateControlReport {
+    pub modulus: String,
+    pub subgroup_order: String,
+    pub coordinate_input_only: bool,
+    pub planted_scalar_excluded_from_solver_input: bool,
+    pub targets_evaluated: usize,
+    pub verified_recoveries: usize,
+    pub error_calls: usize,
+    pub all_verified: bool,
+    pub work_complete: bool,
+    pub total_trials_attempted: usize,
+    pub total_lifts_constructed: usize,
+    pub total_certified_relations_found: usize,
+    pub total_non_collinear_relations_found: usize,
+    pub total_collinear_aliases_rejected: usize,
+    pub work: XedniWorkAccounting,
+    pub fixture_and_replay_group_ops: u64,
+    pub matched_rho_expected_ops: f64,
+    pub work_over_rho: Option<f64>,
+    pub rows: Vec<XedniCoordinateControlRow>,
+}
+
+impl XedniWorkAccounting {
+    fn absorb(&mut self, other: &Self) {
+        self.source_group_ops += other.source_group_ops;
+        self.field_sqrt_probes += other.field_sqrt_probes;
+        self.point_lll_calls += other.point_lll_calls;
+        self.cubic_lll_calls += other.cubic_lll_calls;
+        self.aux_curve_group_ops += other.aux_curve_group_ops;
+        self.relation_lll_calls += other.relation_lll_calls;
+        self.rational_cert_checks += other.rational_cert_checks;
+        self.finalize();
+    }
+}
+
+/// Run the existing solver on every nonzero target scalar while supplying only coordinates.
+pub fn evaluate_xedni_coordinate_control(
+    template: &XedniSolveConfig,
+) -> Result<XedniCoordinateControlReport, String> {
+    let p = parse_dec(&template.modulus, "modulus")?;
+    let a = parse_dec(&template.a, "a")?.mod_floor(&p);
+    let b = parse_dec(&template.b, "b")?.mod_floor(&p);
+    let gx = parse_dec(&template.generator[0], "generator.x")?.mod_floor(&p);
+    let gy = parse_dec(&template.generator[1], "generator.y")?.mod_floor(&p);
+    let n = parse_dec(&template.subgroup_order, "subgroup_order")?;
+    if p <= BigInt::from(3) || n <= BigInt::from(3) {
+        return Err("modulus and subgroup_order must exceed 3".into());
+    }
+    if !n.to_u64().is_some_and(is_prime_u64) {
+        return Err(
+            "coordinate control requires a prime subgroup_order representable as u64".into(),
+        );
+    }
+    let curve = PrimeWeierstrass { p: p.clone(), a, b };
+    let generator = EcPoint::Affine(gx, gy);
+    if generator == EcPoint::Infinity || !curve.on_curve(&generator) {
+        return Err("generator must be a nonidentity point on the source curve".into());
+    }
+    let mut fixture_and_replay_group_ops = 0u64;
+    if curve.scalar_mul(&n, &generator, &mut fixture_and_replay_group_ops)? != EcPoint::Infinity {
+        return Err("generator does not have the declared subgroup_order".into());
+    }
+    let target_count = n
+        .to_usize()
+        .ok_or("coordinate control subgroup_order does not fit this host")?
+        - 1;
+    let mut rows = Vec::with_capacity(target_count);
+    let mut work = XedniWorkAccounting::default();
+    let mut verified_recoveries = 0usize;
+    let mut error_calls = 0usize;
+    let mut total_trials_attempted = 0usize;
+    let mut total_lifts_constructed = 0usize;
+    let mut total_certified_relations_found = 0usize;
+    let mut total_non_collinear_relations_found = 0usize;
+    let mut total_collinear_aliases_rejected = 0usize;
+    let mut matched_rho_expected_ops = 0.0;
+
+    for scalar in 1..=target_count {
+        let planted = BigInt::from(scalar);
+        let target = curve.scalar_mul(&planted, &generator, &mut fixture_and_replay_group_ops)?;
+        let EcPoint::Affine(tx, ty) = &target else {
+            return Err("internal error: nonzero evaluator scalar reached infinity".into());
+        };
+        let mut config = template.clone();
+        config.target = [tx.to_string(), ty.to_string()];
+        match solve_xedni_ecdlp(&config) {
+            Ok(report) => {
+                total_trials_attempted += report.trials_attempted;
+                total_lifts_constructed += report.lifts_constructed;
+                total_certified_relations_found += report.certified_relations_found;
+                total_non_collinear_relations_found += report.non_collinear_relations_found;
+                total_collinear_aliases_rejected += report.collinear_aliases_rejected;
+                matched_rho_expected_ops += report.matched_rho_expected_ops;
+                work.absorb(&report.work);
+                let replay = match report.recovered_discrete_log.as_deref() {
+                    Some(value) if report.verified => {
+                        let candidate = parse_dec(value, "recovered_discrete_log")?.mod_floor(&n);
+                        candidate == planted
+                            && curve.scalar_mul(
+                                &candidate,
+                                &generator,
+                                &mut fixture_and_replay_group_ops,
+                            )? == target
+                    }
+                    _ => false,
+                };
+                verified_recoveries += usize::from(replay);
+                rows.push(XedniCoordinateControlRow {
+                    planted_scalar_for_evaluator_only: planted.to_string(),
+                    target: config.target,
+                    solve: Some(report),
+                    error: None,
+                    evaluator_replay_verified: replay,
+                });
+            }
+            Err(error) => {
+                error_calls += 1;
+                rows.push(XedniCoordinateControlRow {
+                    planted_scalar_for_evaluator_only: planted.to_string(),
+                    target: config.target,
+                    solve: None,
+                    error: Some(error),
+                    evaluator_replay_verified: false,
+                });
+            }
+        }
+    }
+    let work_over_rho = if error_calls == 0 && matched_rho_expected_ops > 0.0 {
+        Some(work.total_charged_ops as f64 / matched_rho_expected_ops)
+    } else {
+        None
+    };
+    Ok(XedniCoordinateControlReport {
+        modulus: p.to_string(),
+        subgroup_order: n.to_string(),
+        coordinate_input_only: true,
+        planted_scalar_excluded_from_solver_input: true,
+        targets_evaluated: rows.len(),
+        verified_recoveries,
+        error_calls,
+        all_verified: rows.len() == target_count
+            && verified_recoveries == target_count
+            && error_calls == 0,
+        work_complete: error_calls == 0,
+        total_trials_attempted,
+        total_lifts_constructed,
+        total_certified_relations_found,
+        total_non_collinear_relations_found,
+        total_collinear_aliases_rejected,
+        work,
+        fixture_and_replay_group_ops,
+        matched_rho_expected_ops,
+        work_over_rho,
+        rows,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2608,6 +2778,48 @@ mod tests {
         );
         assert_eq!(report.recovered_discrete_log.as_deref(), Some("29"));
         assert!(report.non_collinear_relations_found >= 1);
+    }
+
+    #[test]
+    fn coordinate_control_overwrites_placeholder_and_visits_every_nonzero_scalar() {
+        let cfg = XedniSolveConfig {
+            modulus: "67".into(),
+            a: "3".into(),
+            b: "5".into(),
+            generator: ["1".into(), "3".into()],
+            subgroup_order: "53".into(),
+            target: ["2".into(), "32".into()],
+            mode: XedniSolveMode::Direct,
+            rank_points: 7,
+            pool_size: 20,
+            num_aux_primes: 6,
+            max_trials: 0,
+            factor_base_size: 10,
+            seed: 20_261_118,
+            require_non_collinear: true,
+        };
+        let report = evaluate_xedni_coordinate_control(&cfg).unwrap();
+        assert_eq!(report.targets_evaluated, 52);
+        assert_eq!(report.verified_recoveries, 0);
+        assert!(!report.all_verified);
+        assert!(report.work_complete);
+        assert_eq!(report.rows[0].target, ["1", "3"]);
+        assert_eq!(report.rows[51].target, ["1", "64"]);
+        assert!(report.rows.iter().all(|row| {
+            row.planted_scalar_for_evaluator_only
+                .parse::<usize>()
+                .unwrap()
+                >= 1
+                && row
+                    .solve
+                    .as_ref()
+                    .is_some_and(|solve| solve.trials_attempted == 0)
+        }));
+        let replay = evaluate_xedni_coordinate_control(&cfg).unwrap();
+        assert_eq!(
+            serde_json::to_vec(&report).unwrap(),
+            serde_json::to_vec(&replay).unwrap()
+        );
     }
 
     fn relation_config() -> XedniRelationConfig {
