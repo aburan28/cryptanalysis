@@ -255,7 +255,7 @@ pub fn pack_edge_term(
             QuotientMode::Gb { eta } => {
                 axes.push(PackedAxis { low: 0, len: (k0 + 1) as u64 });
                 axes.push(PackedAxis { low: 0, len: (k0 + 1) as u64 });
-                axes.push(PackedAxis { low: 0, len: b });
+                axes.push(PackedAxis { low: 0, len: *bq });
                 // j = x + y + eta; v = x - y; Z exp = b*v + r.
                 let eta_c = RationalQuadratic::constant(vars, BigRational::from_integer(BigInt::from(eta)));
                 let j = x.add(&y).add(&eta_c);
@@ -264,7 +264,7 @@ pub fn pack_edge_term(
                     &BigRational::new(BigInt::from(1u8), BigInt::from(2u8)),
                 );
                 let v = x.sub(&y);
-                let zexp = v.scale(&BigRational::from_integer(BigInt::from(b))).add(&r);
+                let zexp = v.scale(&BigRational::from_integer(BigInt::from(*bq))).add(&r);
                 (tj, zexp)
             }
             QuotientMode::Lt { sign } => {
@@ -282,7 +282,7 @@ pub fn pack_edge_term(
                 );
                 let nu_w = rational_mul_affine_placeholder(&nu, &w)?;
                 let tmode = t1.add(&t2).add(&nu_w);
-                let bl = l.scale(&BigRational::from_integer(BigInt::from(b)));
+                let bl = l.scale(&BigRational::from_integer(BigInt::from(*bq)));
                 let zexp = match sign {
                     LtSign::Plus => bl.add(&w),
                     LtSign::Minus => bl.sub(&w).sub(&RationalQuadratic::constant(vars, BigRational::one())),
@@ -429,6 +429,13 @@ mod tests {
         };
         let packed = pack_edge_term(2, &[5, 2], 2, 5, &edge, &[QuotientMode::Lt { sign: LtSign::Plus }])
             .unwrap();
+        let packed_gb = pack_edge_term(2, &[5, 2], 2, 5, &edge, &[QuotientMode::Gb { eta: 0 }])
+            .unwrap();
+        // The quotient Gb mode uses the quotient multiplier bq=3, not the
+        // digit radix b=5.
+        assert_eq!(packed_gb.axes[3], PackedAxis { low: 0, len: 3 });
+        assert_eq!(packed_gb.axes[4], PackedAxis { low: 0, len: 3 });
+        assert_eq!(packed_gb.axes[5], PackedAxis { low: 0, len: 3 });
         // digit axes (2) + ordinary theta index (1) + quotient Lt (3) = 6
         assert_eq!(packed.axes.len(), 6);
         assert_eq!(packed.axes[0], PackedAxis { low: 0, len: 5 });

@@ -1038,11 +1038,37 @@ pub fn packed_term_box_degree_bound(
         if volume > 1_000_000 {
             return Err(format!("packed box too large for degree enumeration: {volume}"));
         }
-        // The factorized evaluator factors out the value at this baseline
-        // (length-one axes at their low value, free axes at 0) and evaluates
-        // the remaining signed difference separately.  With guarded inverse
-        // slots those two factors do not cancel, so the interpolation degree
-        // is bounded by |baseline| + |value - baseline| for every form.
+        // The factorized evaluator splits free axes into quadratic-coupling
+        // components and factors out the value at a baseline (fixed
+        // length-one axes at their low value, free axes at 0).  Guarded
+        // positive and inverse slots are not reciprocal, so the degree is
+        // bounded by |baseline| plus the sum over components of the largest
+        // absolute per-component difference.
+        let n = term.axes.len();
+        let free: Vec<usize> = (0..n).filter(|&i| term.axes[i].len != 1).collect();
+        let mut seen = vec![false; n];
+        let mut components: Vec<Vec<usize>> = Vec::new();
+        for &start in &free {
+            if seen[start] { continue; }
+            let mut comp = Vec::new();
+            let mut stack = vec![start];
+            seen[start] = true;
+            while let Some(u) = stack.pop() {
+                comp.push(u);
+                for &v in &free {
+                    if seen[v] || v == u { continue; }
+                    let coupled = forms.iter().any(|f| {
+                        !f.q[u][v].is_zero() || !f.q[v][u].is_zero()
+                    });
+                    if coupled {
+                        seen[v] = true;
+                        stack.push(v);
+                    }
+                }
+            }
+            comp.sort_unstable();
+            components.push(comp);
+        }
         let baseline: Vec<i64> = term.axes.iter()
             .map(|ax| if ax.len == 1 { ax.low } else { 0 })
             .collect();
@@ -1050,38 +1076,44 @@ pub fn packed_term_box_degree_bound(
         let baseline_vals: Vec<BigRational> = forms.iter()
             .map(|f| f.eval(&baseline_pt))
             .collect();
-        let mut coord = baseline.clone();
-        fn rec(
-            axis: usize,
-            axes: &[crate::cryptanalysis::ecc2k130_l12_pack::PackedAxis],
-            forms: &[&crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic],
-            baseline_vals: &[BigRational],
-            coord: &mut [i64],
-            max_e: &mut i128,
-        ) {
-            if axis == axes.len() {
-                let pt: Vec<BigInt> = coord.iter().map(|&x| BigInt::from(x)).collect();
-                let mut sum = 0i128;
-                for (rho, f) in forms.iter().enumerate() {
-                    let v = f.eval(&pt);
-                    let b = &baseline_vals[rho];
-                    let d = &v - b;
-                    let e = abs_ceil_i128(b).saturating_add(abs_ceil_i128(&d));
-                    sum = sum.saturating_add(e);
+        let mut term_bound = 0i128;
+        for (rho, f) in forms.iter().enumerate() {
+            let b = &baseline_vals[rho];
+            let mut bound = abs_ceil_i128(b);
+            for comp in &components {
+                let mut max_diff = 0i128;
+                let mut coord = baseline.clone();
+                fn rec(
+                    k: usize,
+                    comp: &[usize],
+                    axes: &[crate::cryptanalysis::ecc2k130_l12_pack::PackedAxis],
+                    f: &crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic,
+                    b: &BigRational,
+                    coord: &mut [i64],
+                    max_diff: &mut i128,
+                ) {
+                    if k == comp.len() {
+                        let pt: Vec<BigInt> = coord.iter().map(|&x| BigInt::from(x)).collect();
+                        let v = f.eval(&pt);
+                        let d = &v - b;
+                        let e = abs_ceil_i128(&d);
+                        if e > *max_diff { *max_diff = e; }
+                        return;
+                    }
+                    let axis = comp[k];
+                    let ax = axes[axis];
+                    for j in 0..ax.len {
+                        coord[axis] = ax.low + j as i64;
+                        rec(k + 1, comp, axes, f, b, coord, max_diff);
+                    }
+                    coord[axis] = if axes[axis].len == 1 { axes[axis].low } else { 0 };
                 }
-                if sum > *max_e { *max_e = sum; }
-                return;
+                rec(0, comp, &term.axes, f, b, &mut coord, &mut max_diff);
+                bound = bound.saturating_add(max_diff);
             }
-            let ax = axes[axis];
-            for j in 0..ax.len {
-                coord[axis] = ax.low + j as i64;
-                rec(axis + 1, axes, forms, baseline_vals, coord, max_e);
-            }
+            term_bound = term_bound.saturating_add(bound);
         }
-        rec(
-            0, &term.axes, &forms, &baseline_vals,
-            &mut coord, &mut max_e,
-        );
+        if term_bound > max_e { max_e = term_bound; }
         if max_e == i128::MAX {
             return Err("exponent magnitude overflow in degree bound".into());
         }
@@ -1092,6 +1124,7 @@ pub fn packed_term_box_degree_bound(
         .ok_or_else(|| "degree bound overflow".to_string())?;
     usize::try_from(degree).map_err(|_| "degree bound exceeds usize".to_string())
 }
+
 
 /// Evaluate packed Section 6 terms over a scaled family box and interpolate
 /// each sign branch to a truncated series.  Positive and inverse guarded
@@ -2583,6 +2616,22 @@ mod tests {
                     "ordinary map ({v0},{v1}) branch {m}",
                 );
             }
+        }
+        // MinusE2 edge terms must agree between direct family evaluation
+        // and packed interpolation after the quotient-multiplier fix.
+        let edges_minus = build_edge_terms(&cols, cols.d, &chain, true).unwrap();
+        let direct_edges_minus = family_branch_box_values(
+            ctx, &data, &anchor, &edges_minus, &bx, 2, &external,
+        ).unwrap();
+        let packed_edges_minus = packed_family_branch_box_values(
+            ctx, &data, &anchor, &cols, &mut enet, &edges_minus, &bx, 1, 1, 2,
+        ).unwrap();
+        assert_eq!(packed_edges_minus.len(), direct_edges_minus.len());
+        for m in 0..packed_edges_minus.len() {
+            assert_eq!(
+                packed_edges_minus[m].coeff, direct_edges_minus[m].coeff,
+                "minus edge prefix branch {m}",
+            );
         }
         // Actual Section 5.3 edge boxes have small verified heights on the
         // scaled curve: n=2 first matches at k=3 and n=3 at k=5.
