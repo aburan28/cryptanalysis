@@ -1101,7 +1101,7 @@ algorithm, answer, S and verified replay unchanged). Ratchet: the
 in-memory IC pipeline is ~97.8% fewer instructions per run than
 increment 2 at the profiled size.
 
-## Increment 24 (2026-12-20): the word-XOR calibration drops to 16 reps on the run paths (PR pending, stacked on increment 23 / PR #3130)
+## Increment 24 (2026-12-20): the word-XOR calibration drops to 16 reps on the run paths (PR #3132, stacked on increment 23 / PR #3130)
 
 **Question:** `calibrate_word_xor` ran 200 reps × 4096 words (~4.8M ≈
 2.9% of the run) measuring `ns_per_word_xor` — which no conversion
