@@ -2145,6 +2145,111 @@ mod tests {
             ctx, &y0, &ys2, &direct_edges, 2,
         ).unwrap();
         assert_eq!(packed_edge_dest, direct_edge_dest);
+
+        // Fast scaled inverse-slot prefix oracle using the real family
+        // branch node and the factorized F2^m packed-term evaluator.
+        use crate::cryptanalysis::ecc2k130_l12_boxfactor::factorized_packed_box_sum_f2m_with_inverse_bases;
+        use crate::cryptanalysis::ecc2k130_l12_digitprefix::{
+            digit_box_indices, DigitBoxPrefixOracle,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_prefix::{
+            search_log_from_prefix_distinguished, search_order_from_prefix,
+            LogPrefixOutcome, PrefixOracle, PrefixShift,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_pack::pack_edge_term;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::specialize_edge_terms_for_box;
+        let map_e0 = AffineVectorMap::new(
+            vec![BigInt::from(1u8), BigInt::from(0u8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let edge_e0 = AffineEdgeTerm { ordinary: vec![map_e0], quotients: vec![], external: vec![] };
+        let bx1 = DigitBox { ell: 0, len_ell: 1, fixed_high: vec![], axes: vec![1] };
+        let spec_e0 = specialize_edge_terms_for_box(&[edge_e0], &bx1).unwrap();
+        let term_e0 = pack_edge_term(cols.s0, &bx1.axes, 1, cols.b, &spec_e0[0], &[]).unwrap();
+        let branch_bits = vec![false; cols.s0 - 1];
+        let mut node = F2mElement::from_biguint(&BigUint::from(2u8), ctx.m);
+        let mut pair = family_profile_bases_at_node_with_inverse(
+            ctx, &data, &anchor, &branch_bits, &mut enet, &cols, &node, 1, 2,
+        ).unwrap();
+        let mut tries = 0u64;
+        while (pair.0.iter().any(|b| b.is_zero()) || pair.1.iter().any(|b| b.is_zero()))
+            && tries < 32
+        {
+            tries += 1;
+            node = F2mElement::from_biguint(&BigUint::from(tries + 2), ctx.m);
+            pair = family_profile_bases_at_node_with_inverse(
+                ctx, &data, &anchor, &branch_bits, &mut enet, &cols, &node, 1, 2,
+            ).unwrap();
+        }
+        assert!(!pair.0.iter().any(|b| b.is_zero()));
+        assert!(!pair.1.iter().any(|b| b.is_zero()));
+        let v = factorized_packed_box_sum_f2m_with_inverse_bases(
+            ctx, &term_e0, &pair.0, &pair.1,
+        ).unwrap();
+        assert!(!v.is_zero());
+        let direct_prefix = |shift: PrefixShift, n: u64| -> F2mElement {
+            let boxes = partition_digit_boxes(&BigUint::from(n), 5, 1).unwrap();
+            let mut acc = ctx.zero();
+            for bx in boxes {
+                let mut parity = 0usize;
+                for i_u in digit_box_indices(&bx, 5, 1).unwrap() {
+                    let i_u64 = i_u.to_string().parse::<u64>().unwrap_or(u64::MAX);
+                    let hit = match shift {
+                        PrefixShift::Zero => i_u64 == 0 || i_u64 == 3,
+                        PrefixShift::MinusE2 => i_u64 == 2,
+                    };
+                    if hit { parity ^= 1; }
+                }
+                if parity == 1 { acc = ctx.add(&acc, &v); }
+            }
+            acc
+        };
+        let term_c = term_e0;
+        let bases_c = pair.0;
+        let inverse_c = pair.1;
+        let v_c = v.clone();
+        let mut oracle = DigitBoxPrefixOracle {
+            ctx,
+            radix: 5,
+            digits: 1,
+            box_eval: move |shift, bx: &DigitBox| {
+                let idxs = digit_box_indices(bx, 5, 1)?;
+                let mut parity = 0usize;
+                for i_u in idxs {
+                    let i_u64 = i_u.to_string().parse::<u64>().unwrap_or(u64::MAX);
+                    let hit = match shift {
+                        PrefixShift::Zero => i_u64 == 0 || i_u64 == 3,
+                        PrefixShift::MinusE2 => i_u64 == 2,
+                    };
+                    if hit { parity ^= 1; }
+                }
+                if parity == 0 {
+                    Ok(ctx.zero())
+                } else {
+                    let got = factorized_packed_box_sum_f2m_with_inverse_bases(
+                        ctx, &term_c, &bases_c, &inverse_c,
+                    )?;
+                    assert_eq!(got, v_c);
+                    Ok(got)
+                }
+            },
+        };
+        for shift in [PrefixShift::Zero, PrefixShift::MinusE2] {
+            for n in 0..=4u64 {
+                assert_eq!(
+                    oracle.prefix(shift, &BigUint::from(n)),
+                    direct_prefix(shift, n),
+                    "scaled oracle prefix mismatch shift={shift:?} n={n}",
+                );
+            }
+        }
+        let ord = search_order_from_prefix(&mut oracle, &BigUint::from(3u8))
+            .expect("scaled packed oracle order search");
+        assert_eq!(ord.value, BigUint::from(3u8));
+        match search_log_from_prefix_distinguished(&mut oracle, &ord.value) {
+            LogPrefixOutcome::Found(out) => assert_eq!(out.value, BigUint::from(2u8)),
+            LogPrefixOutcome::Absent { .. } => panic!("scaled packed oracle log absent"),
+        }
     }
 
     #[test]
