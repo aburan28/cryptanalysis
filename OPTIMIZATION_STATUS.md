@@ -979,6 +979,48 @@ fill passes are gone; algorithm, answer, S and verified replay
 unchanged). Ratchet: the in-memory IC pipeline is ~97.6% fewer
 instructions per run than increment 2 at the profiled size.
 
+## Increment 21 (2026-12-20): vectorise the scan's bound check (PR pending, stacked on increment 20 / PR #3125)
+
+**Question:** the disassembly showed the decompose chunk-scan's bound
+count was NOT vectorised (a single `vpcmpeqq` in the whole function) —
+LLVM blocked the auto-vectorisation on the branchy chunk structure. The
+scalar count cost ~3.5 instructions/point over 2.38M points.
+
+**Change:** a new `count_below_bound` (koblitz_fast): eight-lane AVX-512
+unsigned compare + popcount (`_mm512_cmplt_epu64_mask`), with a portable
+fallback for non-AVX-512 builds. The SoA decompose path guarantees
+runtime AVX-512 (the SoA kernel only succeeds there), so the AVX-512 body
+is sound without a second detection. The MSRV lint is matched to 1.89,
+the simd modules' pattern.
+
+**Measured (degree 23, same toolchain):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 20 | 187.3M – 187.6M | 1.119e3 | true |
+| **increment 21** | **182.8M – 183.8M (median 183.0M)** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~2.3%** | unchanged | |
+
+Degree 13: 25.9M (unchanged). Cumulative from increment 2: ~7.68B →
+~183M ≈ **97.6%**.
+
+**Correctness:** 241/242 tests pass (the `elliptic_log` timing test
+flaked under parallel-session load — passes in isolation, untouched by
+this change); the `KIC_SCAN_SIMD=0` scalar control still recovers the
+log; clippy-neutral (42 pre-existing `-D warnings`, 0 added — the first
+version tripped the MSRV lint and an unneeded-`return`, both fixed).
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `count_below_bound` +
+  the AVX-512 body.
+- `suite/src/cryptanalysis/ic_framework/binary_subtract.rs` — the scan's
+  bound count calls the helper.
+
+**Class:** engineering (instructions fell ~2.3%; the scan's bound check
+vectorises eight lanes at a time; algorithm, answer, S and verified
+replay unchanged). Ratchet: the in-memory IC pipeline is ~97.6% fewer
+instructions per run than increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of

@@ -22,6 +22,45 @@ use num_bigint::BigUint;
 use crate::binary_ecc::{BinaryCurve, BinaryPoint, F2mElement};
 use crate::cryptanalysis::semaev_decomp::Gf2;
 
+/// Increment 21: count the abscissae of `xs` below `bound`, eight lanes
+/// at a time on AVX-512.  The decomposition scan's bound check — the
+/// scalar chunk loop the compiler would not vectorise — becomes a
+/// compare-plus-popcount; the count is exact.  Callers on the SoA
+/// decompose path have runtime AVX-512 already detected (the SoA path
+/// only succeeds there), so the AVX-512 body is sound without a second
+/// detection; other builds take the portable count.
+pub fn count_below_bound(xs: &[u64], bound: u64) -> usize {
+    #[cfg(all(target_arch = "x86_64", suite_avx512))]
+    {
+        // SAFETY: callers on the SoA path have avx512f detected; the
+        // portable fallback below covers every other build.
+        unsafe { count_below_bound_avx512(xs, bound) }
+    }
+    #[cfg(not(all(target_arch = "x86_64", suite_avx512)))]
+    {
+        xs.iter().filter(|&&x| x < bound).count()
+    }
+}
+
+#[cfg(all(target_arch = "x86_64", suite_avx512))]
+#[clippy::msrv = "1.89"]
+#[target_feature(enable = "avx512f")]
+unsafe fn count_below_bound_avx512(xs: &[u64], bound: u64) -> usize {
+    use std::arch::x86_64::*;
+    let b = _mm512_set1_epi64(bound as i64);
+    let mut count = 0u32;
+    let mut i = 0;
+    while i + 8 <= xs.len() {
+        let v = _mm512_loadu_si512(xs.as_ptr().add(i) as *const _);
+        count += _mm512_cmplt_epu64_mask(v, b).count_ones();
+        i += 8;
+    }
+    for &x in &xs[i..] {
+        count += u32::from(x < bound);
+    }
+    count as usize
+}
+
 /// A point with single-word coordinates, or `O`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct FastPoint {
