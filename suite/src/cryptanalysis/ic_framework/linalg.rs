@@ -118,6 +118,19 @@ pub struct StructuredGauss {
     row_of_pivot: Vec<Option<usize>>,
     /// Non-zeros per column across stored rows, for the pivot choice.
     weight: Vec<u32>,
+    /// Flat column→rows bitset, increment 19: with
+    /// `col_bits_stride > 0`, `col_rows[c * col_bits_stride + (i >> 6)]`
+    /// bit `i & 63` set ⟺ stored row `i` holds a non-zero in column `c`.
+    /// Maintained by diff (clear the old columns, set the new ones) on
+    /// every stored-row mutation, so the elimination of a new pivot only
+    /// touches the rows that actually hold the pivot column instead of
+    /// binary-searching every stored row. The run profile put this scan
+    /// at the bulk of `add_row_sparse_inner`: with rank 622 and only
+    /// 4828 total row-ops, the arithmetic is tiny and the per-insertion
+    /// O(rows) scan dominates. Zeroed (scan fallback) when `cols`
+    /// exceeds `BITSET_MAX_COLS`, where the flat layout would be large.
+    col_rows: Vec<u64>,
+    col_bits_stride: usize,
     pub row_ops: u64,
     pub dependent: u64,
     pub inconsistent: u64,
@@ -127,8 +140,20 @@ pub struct StructuredGauss {
     pub peak_nonzeros: u64,
 }
 
+/// Largest `cols` for which the flat column→rows bitset is built; the
+/// layout costs `cols * ceil(cols/64)` u64s (≤ 8 MiB at this bound).
+const BITSET_MAX_COLS: usize = 8192;
+
 impl StructuredGauss {
     pub fn new(cols: usize, modulus: u64) -> Self {
+        // Increment 19: the column→rows bitset stride is a bound on the
+        // words per column (a stored row's index is always < rows.len()
+        // ≤ cols, since every stored row claims a distinct pivot column).
+        let stride = if cols <= BITSET_MAX_COLS {
+            cols.div_ceil(64)
+        } else {
+            0
+        };
         Self {
             modulus,
             cols,
@@ -137,11 +162,43 @@ impl StructuredGauss {
             pivot_of_row: Vec::new(),
             row_of_pivot: vec![None; cols],
             weight: vec![0; cols],
+            col_rows: if stride > 0 {
+                vec![0u64; cols * stride]
+            } else {
+                Vec::new()
+            },
+            col_bits_stride: stride,
             row_ops: 0,
             dependent: 0,
             inconsistent: 0,
             nonzeros: 0,
             peak_nonzeros: 0,
+        }
+    }
+
+    /// Set the bits of every column `row` holds, for stored row `i`.
+    fn bitset_set(&mut self, i: usize, row: &Sparse) {
+        let s = self.col_bits_stride;
+        if s == 0 {
+            return;
+        }
+        let w = i >> 6;
+        let b = 1u64 << (i & 63);
+        for &(c, _) in row {
+            self.col_rows[c * s + w] |= b;
+        }
+    }
+
+    /// Clear the bits of every column `row` holds, for stored row `i`.
+    fn bitset_clear(&mut self, i: usize, row: &Sparse) {
+        let s = self.col_bits_stride;
+        if s == 0 {
+            return;
+        }
+        let w = i >> 6;
+        let b = !(1u64 << (i & 63));
+        for &(c, _) in row {
+            self.col_rows[c * s + w] &= b;
         }
     }
 
@@ -261,29 +318,71 @@ impl StructuredGauss {
         rhs = mulmod(rhs, inv, m);
         self.row_ops += 1;
         // Eliminate the new pivot column from every stored row that
-        // holds it; only those rows are touched.
-        for i in 0..self.rows.len() {
-            let f = match self.rows[i].binary_search_by_key(&pc, |&(c, _)| c) {
-                Ok(k) => self.rows[i][k].1,
-                Err(_) => continue,
-            };
-            // Move the old row out (O(1), no clone); the slot is overwritten
-            // with `after` at the end of this iteration, and nothing reads
-            // `self.rows[i]` in between.
-            let before = std::mem::take(&mut self.rows[i]);
-            let after = sparse_sub_scaled(&before, f, &row, m, &mut self.row_ops);
-            self.rhs[i] = submod(self.rhs[i], mulmod(f, rhs, m), m);
-            self.row_ops += 1;
-            self.nonzeros = self.nonzeros - before.len() as u64 + after.len() as u64;
-            self.note_weight(&before, -1);
-            self.note_weight(&after, 1);
-            self.rows[i] = after;
+        // holds it; only those rows are touched.  With the bitset, the
+        // holder list is read straight from it; without it (huge bases),
+        // the original per-row binary search remains the fallback.
+        if self.col_bits_stride > 0 {
+            let s = self.col_bits_stride;
+            // Copy the holder words out first: the loop mutates
+            // `self.rows` (and the bitset) while iterating.
+            let words: Vec<u64> = self.col_rows[pc * s..pc * s + s].to_vec();
+            for (wi, &wv0) in words.iter().enumerate() {
+                let mut wv = wv0;
+                while wv != 0 {
+                    let bit = wv.trailing_zeros() as usize;
+                    wv &= wv - 1;
+                    let i = wi * 64 + bit;
+                    if i >= self.rows.len() {
+                        continue;
+                    }
+                    let f = match self.rows[i].binary_search_by_key(&pc, |&(c, _)| c) {
+                        Ok(k) => self.rows[i][k].1,
+                        // The bitset says the row holds it; the search
+                        // staying exact is what keeps a missed maintenance
+                        // bit from ever subtracting the wrong row.
+                        Err(_) => continue,
+                    };
+                    // Move the old row out (O(1), no clone); the slot is
+                    // overwritten with `after` at the end of this
+                    // iteration, and nothing reads `self.rows[i]` in
+                    // between.
+                    let before = std::mem::take(&mut self.rows[i]);
+                    let after = sparse_sub_scaled(&before, f, &row, m, &mut self.row_ops);
+                    self.rhs[i] = submod(self.rhs[i], mulmod(f, rhs, m), m);
+                    self.row_ops += 1;
+                    self.nonzeros = self.nonzeros - before.len() as u64 + after.len() as u64;
+                    self.note_weight(&before, -1);
+                    self.note_weight(&after, 1);
+                    self.bitset_clear(i, &before);
+                    self.bitset_set(i, &after);
+                    self.rows[i] = after;
+                }
+            }
+        } else {
+            for i in 0..self.rows.len() {
+                let f = match self.rows[i].binary_search_by_key(&pc, |&(c, _)| c) {
+                    Ok(k) => self.rows[i][k].1,
+                    Err(_) => continue,
+                };
+                // Move the old row out (O(1), no clone); the slot is
+                // overwritten with `after` at the end of this iteration,
+                // and nothing reads `self.rows[i]` in between.
+                let before = std::mem::take(&mut self.rows[i]);
+                let after = sparse_sub_scaled(&before, f, &row, m, &mut self.row_ops);
+                self.rhs[i] = submod(self.rhs[i], mulmod(f, rhs, m), m);
+                self.row_ops += 1;
+                self.nonzeros = self.nonzeros - before.len() as u64 + after.len() as u64;
+                self.note_weight(&before, -1);
+                self.note_weight(&after, 1);
+                self.rows[i] = after;
+            }
         }
         self.row_of_pivot[pc] = Some(self.rows.len());
         self.pivot_of_row.push(pc);
         self.nonzeros += row.len() as u64;
         self.note_weight(&row, 1);
         self.peak_nonzeros = self.peak_nonzeros.max(self.nonzeros);
+        self.bitset_set(self.rows.len(), &row);
         self.rows.push(row);
         self.rhs.push(rhs);
         RowStatus::Independent
