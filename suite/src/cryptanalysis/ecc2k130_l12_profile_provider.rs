@@ -1352,6 +1352,14 @@ mod tests {
             }
         };
         let cols = build_shifted_columns(1, 3, image).unwrap();
+        let data_bad = build_family_chart_data(ctx, &curve, &p, &q, &cols).unwrap();
+        let target_bad = AnchorTarget {
+            a: data_bad.chart.a.clone(),
+            r0: data_bad.chart.r.clone(),
+            s: data_bad.chart.s.clone(),
+        };
+        let anchor_bad = solve_anchor_series(ctx, &data_bad.marks[0], &target_bad, 3).unwrap();
+        assert!(build_family_branch_net_from_data(ctx, &data_bad, &anchor_bad, 3, &[]).is_err());
         let net = build_family_branch_net(ctx, &curve, &p, &q, &cols, 3, &[false]).unwrap();
         assert_eq!(net.dimension(), 2);
         assert_eq!(net.series_length(), 3);
