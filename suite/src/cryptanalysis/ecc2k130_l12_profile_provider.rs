@@ -675,6 +675,46 @@ pub fn system_evaluate(
     Ok(out)
 }
 
+/// Scalar Lagrange basis pair at a guarded interpolation node for one
+/// column: `[basis_false, basis_true]`.
+pub fn project_basis_at_node(
+    ctx: F2Ctx<'_>,
+    y0: &F2mElement,
+    ys: &[F2Series<'_>; 2],
+    node: &F2mElement,
+    precision_k: usize,
+) -> Result<[F2mElement; 2], String> {
+    let y_false = eval_series_guarded_at_node(ctx, &ys[0], node, precision_k);
+    let y_true = eval_series_guarded_at_node(ctx, &ys[1], node, precision_k);
+    let denominator = ctx.add(&y_true, &y_false);
+    if denominator.is_zero() {
+        return Err("project_weight_at_node: zero branch denominator".into());
+    }
+    let inv = ctx.inv(&denominator);
+    Ok([
+        ctx.mul(&ctx.add(&y_true, y0), &inv),
+        ctx.mul(&ctx.add(y0, &y_false), &inv),
+    ])
+}
+
+/// Precompute the two node-basis values for every column once.
+pub fn project_basis_table_at_node(
+    ctx: F2Ctx<'_>,
+    y0: &[F2mElement],
+    ys: &[[F2Series<'_>; 2]],
+    node: &F2mElement,
+    precision_k: usize,
+) -> Result<Vec<[F2mElement; 2]>, String> {
+    if y0.len() != ys.len() {
+        return Err("project_weight_at_node shape mismatch".into());
+    }
+    let mut table = Vec::with_capacity(y0.len());
+    for i in 0..y0.len() {
+        table.push(project_basis_at_node(ctx, &y0[i], &ys[i], node, precision_k)?);
+    }
+    Ok(table)
+}
+
 /// Scalar Project weight at a guarded interpolation node.  This is the
 /// pointwise form of `project_weight_series` when each ordinate branch is
 /// evaluated by `guard K` at `node`.
@@ -691,18 +731,8 @@ pub fn project_weight_at_node(
     }
     let mut acc = ctx.one();
     for i in 0..y0.len() {
-        let y_false = eval_series_guarded_at_node(ctx, &ys[i][0], node, precision_k);
-        let y_true = eval_series_guarded_at_node(ctx, &ys[i][1], node, precision_k);
-        let numerator = if branch[i] {
-            ctx.add(&y0[i], &y_false)
-        } else {
-            ctx.add(&y_true, &y0[i])
-        };
-        let denominator = ctx.add(&y_true, &y_false);
-        if denominator.is_zero() {
-            return Err("project_weight_at_node: zero branch denominator".into());
-        }
-        acc = ctx.mul(&acc, &ctx.mul(&numerator, &ctx.inv(&denominator)));
+        let basis = project_basis_at_node(ctx, &y0[i], &ys[i], node, precision_k)?;
+        acc = ctx.mul(&acc, &basis[usize::from(branch[i])]);
     }
     Ok(acc)
 }
@@ -1672,12 +1702,14 @@ mod tests {
         let sys_sum_all = system_evaluate(ctx, &y0, &ys5, &branch_sum_all, 2).unwrap();
         assert_eq!(sys_sum_all, expected_sum_all);
         let node = ctx.add(&ctx.one(), &ctx.square(&ctx.one()));
+        let table = project_basis_table_at_node(ctx, &y0, &ys5, &node, 2).unwrap();
         let mut weight_sum = ctx.zero();
         for m in 0..(1usize << cols.s0) {
-            let bits: Vec<bool> = (0..cols.s0)
-                .map(|i| (m >> i) & 1 == 1)
-                .collect();
-            let w = project_weight_at_node(ctx, &y0, &ys5, &bits, &node, 2).unwrap();
+            let mut w = ctx.one();
+            for i in 0..cols.s0 {
+                let b = usize::from(((m >> i) & 1) == 1);
+                w = ctx.mul(&w, &table[i][b]);
+            }
             weight_sum = ctx.add(&weight_sum, &w);
         }
         assert_eq!(weight_sum, ctx.one());
