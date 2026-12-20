@@ -88,6 +88,30 @@ so it is inside the repo's authorized target scope.
 - If OOM kills resume in the slice, downsize again or raise the slice cap
   (owner decision; the resource rule is to shrink footprints first).
 
+## eccp-109 Runpod fleet (launched 2026-12-20 ~05:30Z)
+- Owner approved: solve eccp-109 (Certicom 1997 Level I, re-run daily by
+  ecdlp.live; p = 0x1bd579792b380b5b521e6d9fb599, 109-bit prime subgroup,
+  work ~2^54 ops) on Runpod while wrx90 keeps grinding curve125.
+- Driver: /var/tmp/opencode/eccp109-fleet/fleet.py (launch|status|stop,
+  state.json beside it). 30 pods, RTX 5090 preferred / 4090 fallback with
+  capacity retry; each pod gets a unique seed (0x9ECC109000000000+i), a
+  slim 9.3MB build tree shipped over ssh, and a detached script: CUDA
+  12.8 toolkit -> build ca at W=16 -> checkpointed solve
+  (/root/eccp109.ckpt, hourly) until collision -> /root/result.json.
+  Pod cap 192h (stopAt); budget guard $2000 (expected ~$1200).
+- Target: round 34973812's Q (x = 0x160edbefdc86983c2e7e59467494,
+  y = 0x12511a730529d62b0879ac923c36). Rounds rotate daily; the Dec-8
+  all-time record (Hatted_Magi, round 34628212) shows past-round solves
+  are recorded.
+- On solve: verify [d]G == Q with an independent Python point-multiplication
+  (not the solver binary), then submission message
+  `ecdlp.live|v1|eccp-109|<round>|<handle>` ECDSA-SHA256 P1363 low-s —
+  OWNER HANDLE STILL NEEDED (also for curve125).
+- Pilot pod eccp109-pilot deleted before the fleet launch; ssh verified
+  direct+proxy on a test pod (account key registration works).
+- Slim build tree verified: /var/tmp/slim (CMakeLists+cmake+src+include+
+  cuda+tools) configures and builds `ca` standalone; git optional.
+
 ## Runs in flight
 - **wrx90 durable runs (launched 2026-12-19 19:50 PST, 2026-12-20 ~03:50Z)**:
   `exp list | grep curve125-wrx90` — two checkpointed wide-rho walks on the
