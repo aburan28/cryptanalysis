@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261215T0157Z-prime-table-ic-e2e-r1",
+  "latest_record": "20261215T0451Z-prime-table-ic-wide-r2",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 50,
-    "measured": 95,
+    "measured": 96,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -7619,6 +7619,29 @@
     },
     {
       "better": "lower",
+      "first": 2.238,
+      "latest": 2.238,
+      "latest_derived": {},
+      "metric": "plain_rho_walk_steps_over_sqrt_r_k34",
+      "points": [
+        {
+          "commit": "b5f2e0b09451",
+          "date": "2026-12-20",
+          "derived": {},
+          "n": 8,
+          "record": "20261215T0451Z-prime-table-ic-wide-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Run r2 measured across all 13 fresh prime-order cells (k=10..34, r up to 1.72e10) with plain Teske-Brent rho after amendment A1. table_ic recovered 104/104 instances at best f (520/520 full grid), reproducing r1 to 0.0000% on k=10..32. Upper-window (k=22..34) log-log slope is 0.7129 (95% CI [0.6994, 0.7252]), confirming P3 and the r^(2/3)-r^(3/4) cost model; dense elimination reached 27.23% at k=34. Against plain rho (k=22..34 total-ops slope 0.5068, walk-step slope 0.5020), table_ic is strictly slower on k=12..34 with ratio widening from 1.36x to 5.30x (k=20) to 42.77x (k=34, 8.06x wider). P1-P3 confirmed; A1-A4 missed due to a k=10 small-group plain_rho outlier (11.55 steps/sqrt(r), 0.54x; negation rho was 6.18x faster than table_ic; no crossover claimed) and 27.23% elimination share [pcc:unverified].",
+          "value": 2.238
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
       "first": 15.639198789342366,
       "latest": 2.1298288694256913,
       "latest_derived": {
@@ -8252,6 +8275,66 @@
     },
     {
       "better": "neutral",
+      "first": 0.6484,
+      "latest": 0.6484,
+      "latest_derived": {
+        "value_over_reference": 1.639444
+      },
+      "metric": "table_ic_total_ops_loglog_slope_in_r_all13",
+      "points": [
+        {
+          "commit": "b5f2e0b09451",
+          "date": "2026-12-20",
+          "derived": {
+            "value_over_reference": 1.639444
+          },
+          "n": 13,
+          "record": "20261215T0451Z-prime-table-ic-wide-r2",
+          "reference": 0.3955,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.6185,
+            0.679
+          ],
+          "summary": "Run r2 measured across all 13 fresh prime-order cells (k=10..34, r up to 1.72e10) with plain Teske-Brent rho after amendment A1. table_ic recovered 104/104 instances at best f (520/520 full grid), reproducing r1 to 0.0000% on k=10..32. Upper-window (k=22..34) log-log slope is 0.7129 (95% CI [0.6994, 0.7252]), confirming P3 and the r^(2/3)-r^(3/4) cost model; dense elimination reached 27.23% at k=34. Against plain rho (k=22..34 total-ops slope 0.5068, walk-step slope 0.5020), table_ic is strictly slower on k=12..34 with ratio widening from 1.36x to 5.30x (k=20) to 42.77x (k=34, 8.06x wider). P1-P3 confirmed; A1-A4 missed due to a k=10 small-group plain_rho outlier (11.55 steps/sqrt(r), 0.54x; negation rho was 6.18x faster than table_ic; no crossover claimed) and 27.23% elimination share [pcc:unverified].",
+          "value": 0.6484
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.7129,
+      "latest": 0.7129,
+      "latest_derived": {
+        "value_over_reference": 1.406669
+      },
+      "metric": "table_ic_total_ops_loglog_slope_in_r_k22_to_34",
+      "points": [
+        {
+          "commit": "b5f2e0b09451",
+          "date": "2026-12-20",
+          "derived": {
+            "value_over_reference": 1.406669
+          },
+          "n": 7,
+          "record": "20261215T0451Z-prime-table-ic-wide-r2",
+          "reference": 0.5068,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.6994,
+            0.7252
+          ],
+          "summary": "Run r2 measured across all 13 fresh prime-order cells (k=10..34, r up to 1.72e10) with plain Teske-Brent rho after amendment A1. table_ic recovered 104/104 instances at best f (520/520 full grid), reproducing r1 to 0.0000% on k=10..32. Upper-window (k=22..34) log-log slope is 0.7129 (95% CI [0.6994, 0.7252]), confirming P3 and the r^(2/3)-r^(3/4) cost model; dense elimination reached 27.23% at k=34. Against plain rho (k=22..34 total-ops slope 0.5068, walk-step slope 0.5020), table_ic is strictly slower on k=12..34 with ratio widening from 1.36x to 5.30x (k=20) to 42.77x (k=34, 8.06x wider). P1-P3 confirmed; A1-A4 missed due to a k=10 small-group plain_rho outlier (11.55 steps/sqrt(r), 0.54x; negation rho was 6.18x faster than table_ic; no crossover claimed) and 27.23% elimination share [pcc:unverified].",
+          "value": 0.7129
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
       "first": 0.573,
       "latest": 0.573,
       "latest_derived": {
@@ -8329,6 +8412,33 @@
           "spread": null,
           "summary": "Generic arity-4 pair-table DLP recovers every scalar and costs 7.3x-11.1x matched rho in charged ops over r=1e3..1e6; fitted exponent 0.573 (rho 0.525), below the predicted 0.65-0.90; gap grew 1.5x, dense elimination only 4%-9% of ops; window too small to confirm r^(2/3)-r^(3/4) [pcc:unverified].",
           "value": 738186.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 619396007.625,
+      "latest": 619396007.625,
+      "latest_derived": {
+        "value_over_reference": 42.765493
+      },
+      "metric": "tic-p17179869209_table_ic_total_ops",
+      "points": [
+        {
+          "commit": "b5f2e0b09451",
+          "date": "2026-12-20",
+          "derived": {
+            "value_over_reference": 42.765493
+          },
+          "n": 8,
+          "record": "20261215T0451Z-prime-table-ic-wide-r2",
+          "reference": 14483546.5,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Run r2 measured across all 13 fresh prime-order cells (k=10..34, r up to 1.72e10) with plain Teske-Brent rho after amendment A1. table_ic recovered 104/104 instances at best f (520/520 full grid), reproducing r1 to 0.0000% on k=10..32. Upper-window (k=22..34) log-log slope is 0.7129 (95% CI [0.6994, 0.7252]), confirming P3 and the r^(2/3)-r^(3/4) cost model; dense elimination reached 27.23% at k=34. Against plain rho (k=22..34 total-ops slope 0.5068, walk-step slope 0.5020), table_ic is strictly slower on k=12..34 with ratio widening from 1.36x to 5.30x (k=20) to 42.77x (k=34, 8.06x wider). P1-P3 confirmed; A1-A4 missed due to a k=10 small-group plain_rho outlier (11.55 steps/sqrt(r), 0.54x; negation rho was 6.18x faster than table_ic; no crossover claimed) and 27.23% elimination share [pcc:unverified].",
+          "value": 619396007.625
         }
       ],
       "problem": "ic:prime-split-graph-secant-lane1",

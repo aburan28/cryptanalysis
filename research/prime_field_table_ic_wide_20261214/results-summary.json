@@ -336,10 +336,14 @@
             "successes": 8
           }
         ],
+        "matched_negation_rho_error": null,
         "matched_rho_mean_group_steps": 98.5,
         "matched_rho_mean_ops": 2290.0,
         "order": 1049,
-        "p": 1031
+        "p": 1031,
+        "plain_rho_mean_ops": 26106.375,
+        "plain_rho_mean_steps": 374.0,
+        "plain_rho_steps_over_sqrt_r": 11.547390644465999
       },
       {
         "cell": "tic-p4099",
@@ -675,10 +679,14 @@
             "successes": 8
           }
         ],
+        "matched_negation_rho_error": null,
         "matched_rho_mean_group_steps": 144.75,
         "matched_rho_mean_ops": 3511.625,
         "order": 4057,
-        "p": 4099
+        "p": 4099,
+        "plain_rho_mean_ops": 19872.0,
+        "plain_rho_mean_steps": 102.375,
+        "plain_rho_steps_over_sqrt_r": 1.6072795198769945
       },
       {
         "cell": "tic-p16411",
@@ -1014,10 +1022,14 @@
             "successes": 8
           }
         ],
+        "matched_negation_rho_error": null,
         "matched_rho_mean_group_steps": 172.5,
         "matched_rho_mean_ops": 4875.125,
         "order": 16573,
-        "p": 16411
+        "p": 16411,
+        "plain_rho_mean_ops": 30048.0,
+        "plain_rho_mean_steps": 226.625,
+        "plain_rho_steps_over_sqrt_r": 1.7603833485580371
       },
       {
         "cell": "tic-p65537",
@@ -1353,10 +1365,14 @@
             "successes": 8
           }
         ],
+        "matched_negation_rho_error": null,
         "matched_rho_mean_group_steps": 389.875,
         "matched_rho_mean_ops": 16009.375,
         "order": 65521,
-        "p": 65537
+        "p": 65537,
+        "plain_rho_mean_ops": 57174.625,
+        "plain_rho_mean_steps": 431.625,
+        "plain_rho_steps_over_sqrt_r": 1.6862281407896327
       },
       {
         "cell": "tic-p262147",
@@ -1692,10 +1708,14 @@
             "successes": 8
           }
         ],
+        "matched_negation_rho_error": null,
         "matched_rho_mean_group_steps": 872.875,
         "matched_rho_mean_ops": 26261.375,
         "order": 261787,
-        "p": 262147
+        "p": 262147,
+        "plain_rho_mean_ops": 77412.75,
+        "plain_rho_mean_steps": 1402.375,
+        "plain_rho_steps_over_sqrt_r": 2.740880637654441
       },
       {
         "cell": "tic-p1048583",
@@ -2031,10 +2051,14 @@
             "successes": 8
           }
         ],
+        "matched_negation_rho_error": null,
         "matched_rho_mean_group_steps": 1830.375,
         "matched_rho_mean_ops": 60490.25,
         "order": 1047763,
-        "p": 1048583
+        "p": 1048583,
+        "plain_rho_mean_ops": 123402.0,
+        "plain_rho_mean_steps": 2451.0,
+        "plain_rho_steps_over_sqrt_r": 2.394483133446671
       },
       {
         "cell": "tic-p4194319",
@@ -2370,10 +2394,14 @@
             "successes": 8
           }
         ],
+        "matched_negation_rho_error": null,
         "matched_rho_mean_group_steps": 4898.0,
         "matched_rho_mean_ops": 176420.375,
         "order": 4196581,
-        "p": 4194319
+        "p": 4194319,
+        "plain_rho_mean_ops": 211106.25,
+        "plain_rho_mean_steps": 4441.75,
+        "plain_rho_steps_over_sqrt_r": 2.1682347773657122
       },
       {
         "cell": "tic-p16777259",
@@ -2709,10 +2737,14 @@
             "successes": 8
           }
         ],
+        "matched_negation_rho_error": null,
         "matched_rho_mean_group_steps": 20037.25,
         "matched_rho_mean_ops": 761529.125,
         "order": 16782691,
-        "p": 16777259
+        "p": 16777259,
+        "plain_rho_mean_ops": 349668.125,
+        "plain_rho_mean_steps": 7750.875,
+        "plain_rho_steps_over_sqrt_r": 1.8919947795136176
       },
       {
         "cell": "tic-p67108879",
@@ -3048,10 +3080,14 @@
             "successes": 8
           }
         ],
+        "matched_negation_rho_error": null,
         "matched_rho_mean_group_steps": 210338.5,
         "matched_rho_mean_ops": 8413808.75,
         "order": 67111333,
-        "p": 67108879
+        "p": 67108879,
+        "plain_rho_mean_ops": 959141.625,
+        "plain_rho_mean_steps": 22350.875,
+        "plain_rho_steps_over_sqrt_r": 2.7283281074453876
       },
       {
         "cell": "tic-p268435459",
@@ -3387,10 +3423,14 @@
             "successes": 8
           }
         ],
+        "matched_negation_rho_error": null,
         "matched_rho_mean_group_steps": 379598.5,
         "matched_rho_mean_ops": 15184243.75,
         "order": 268442071,
-        "p": 268435459
+        "p": 268435459,
+        "plain_rho_mean_ops": 980877.875,
+        "plain_rho_mean_steps": 22724.625,
+        "plain_rho_steps_over_sqrt_r": 1.3869839481221629
       },
       {
         "cell": "tic-p1073741827",
@@ -3726,10 +3766,14 @@
             "successes": 8
           }
         ],
+        "matched_negation_rho_error": null,
         "matched_rho_mean_group_steps": 2081435.75,
         "matched_rho_mean_ops": 87421026.875,
         "order": 1073771669,
-        "p": 1073741827
+        "p": 1073741827,
+        "plain_rho_mean_ops": 2705734.5,
+        "plain_rho_mean_steps": 62522.0,
+        "plain_rho_steps_over_sqrt_r": 1.907993503068383
       },
       {
         "cell": "tic-p4294967311",
@@ -4065,18 +4109,360 @@
             "successes": 8
           }
         ],
+        "matched_negation_rho_error": null,
         "matched_rho_mean_group_steps": 6921592.25,
         "matched_rho_mean_ops": 318394445.75,
         "order": 4294972411,
-        "p": 4294967311
-      }
-    ],
-    "excluded_cells": [
+        "p": 4294967311,
+        "plain_rho_mean_ops": 6847604.25,
+        "plain_rho_mean_steps": 146819.25,
+        "plain_rho_steps_over_sqrt_r": 2.2402826320563616
+      },
       {
         "cell": "tic-p17179869209",
-        "error": "matched negation Pollard rho exhausted 64 restarts"
+        "curve": {
+          "a": 4823160134,
+          "b": 9610152359,
+          "generator": [
+            9466095088,
+            4097985884
+          ],
+          "group_order": 17179784771,
+          "p": 17179869209
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 358,
+                "targets_used": 525,
+                "total_ops": 1593484777
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 352,
+                "targets_used": 531,
+                "total_ops": 1611399240
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 354,
+                "targets_used": 574,
+                "total_ops": 1742034430
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 356,
+                "targets_used": 560,
+                "total_ops": 1699883098
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 356,
+                "targets_used": 602,
+                "total_ops": 1826393113
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 359,
+                "targets_used": 581,
+                "total_ops": 1763015621
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 357,
+                "targets_used": 553,
+                "total_ops": 1678324474
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 360,
+                "targets_used": 542,
+                "total_ops": 1644505175
+              }
+            ],
+            "mean_elimination_ops": 2652268.125,
+            "mean_lookups": 146780502.0,
+            "mean_query_ops": 1541217023.625,
+            "mean_setup_ops_base_and_table": 1474730.0,
+            "mean_target_generation_ops": 2752980.625,
+            "mean_targets_used": 558.5,
+            "mean_total_ops": 1694879991.0,
+            "mean_verify_ops": 2486.625,
+            "n": 363,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 536,
+                "targets_used": 147,
+                "total_ops": 1012344849
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 532,
+                "targets_used": 152,
+                "total_ops": 1045513433
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 532,
+                "targets_used": 156,
+                "total_ops": 1075192684
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 538,
+                "targets_used": 145,
+                "total_ops": 999161612
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 525,
+                "targets_used": 166,
+                "total_ops": 1140096818
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 522,
+                "targets_used": 155,
+                "total_ops": 1065320819
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 537,
+                "targets_used": 164,
+                "total_ops": 1127672484
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 532,
+                "targets_used": 165,
+                "total_ops": 1133612227
+              }
+            ],
+            "mean_elimination_ops": 9270394.0,
+            "mean_lookups": 92310000.0,
+            "mean_query_ops": 969262391.75,
+            "mean_setup_ops_base_and_table": 3244251.0,
+            "mean_target_generation_ops": 774842.375,
+            "mean_targets_used": 156.25,
+            "mean_total_ops": 1074864365.75,
+            "mean_verify_ops": 2486.625,
+            "n": 544,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 712,
+                "targets_used": 63,
+                "total_ops": 787373669
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 699,
+                "targets_used": 66,
+                "total_ops": 825800153
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 712,
+                "targets_used": 68,
+                "total_ops": 847825354
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 708,
+                "targets_used": 68,
+                "total_ops": 850484353
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 702,
+                "targets_used": 71,
+                "total_ops": 882037727
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 709,
+                "targets_used": 65,
+                "total_ops": 810516103
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 701,
+                "targets_used": 70,
+                "total_ops": 868561497
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 715,
+                "targets_used": 70,
+                "total_ops": 873834906
+              }
+            ],
+            "mean_elimination_ops": 20845371.125,
+            "mean_lookups": 70992725.0,
+            "mean_query_ops": 745428275.0,
+            "mean_setup_ops_base_and_table": 5701177.0,
+            "mean_target_generation_ops": 334185.5,
+            "mean_targets_used": 67.625,
+            "mean_total_ops": 843304220.25,
+            "mean_verify_ops": 2486.625,
+            "n": 725,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 1072,
+                "targets_used": 19,
+                "total_ops": 605920094
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 1065,
+                "targets_used": 20,
+                "total_ops": 622616046
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 1065,
+                "targets_used": 20,
+                "total_ops": 626252704
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 1063,
+                "targets_used": 19,
+                "total_ops": 603821899
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 1057,
+                "targets_used": 20,
+                "total_ops": 626339746
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 1066,
+                "targets_used": 20,
+                "total_ops": 630611398
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 1068,
+                "targets_used": 20,
+                "total_ops": 627307436
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 1065,
+                "targets_used": 21,
+                "total_ops": 651414254
+              }
+            ],
+            "mean_elimination_ops": 71872695.75,
+            "mean_lookups": 46924159.5,
+            "mean_query_ops": 492707660.125,
+            "mean_setup_ops_base_and_table": 12679823.0,
+            "mean_target_generation_ops": 98622.125,
+            "mean_targets_used": 19.875,
+            "mean_total_ops": 624285447.125,
+            "mean_verify_ops": 2486.625,
+            "n": 1087,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 1419,
+                "targets_used": 9,
+                "total_ops": 615260150
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 1413,
+                "targets_used": 9,
+                "total_ops": 617103063
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 1413,
+                "targets_used": 9,
+                "total_ops": 622039963
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 1413,
+                "targets_used": 9,
+                "total_ops": 635215152
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 1418,
+                "targets_used": 8,
+                "total_ops": 593479151
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 1416,
+                "targets_used": 9,
+                "total_ops": 618167749
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 1409,
+                "targets_used": 9,
+                "total_ops": 629703510
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 1412,
+                "targets_used": 9,
+                "total_ops": 624199323
+              }
+            ],
+            "mean_elimination_ops": 168647754.75,
+            "mean_lookups": 37242198.0,
+            "mean_query_ops": 391047996.875,
+            "mean_setup_ops_base_and_table": 22412008.0,
+            "mean_target_generation_ops": 43563.375,
+            "mean_targets_used": 8.875,
+            "mean_total_ops": 619396007.625,
+            "mean_verify_ops": 2486.625,
+            "n": 1449,
+            "successes": 8
+          }
+        ],
+        "matched_negation_rho_error": "matched negation Pollard rho exhausted 64 restarts",
+        "matched_rho_mean_group_steps": null,
+        "matched_rho_mean_ops": null,
+        "order": 17179784771,
+        "p": 17179869209,
+        "plain_rho_mean_ops": 14483546.5,
+        "plain_rho_mean_steps": 293386.875,
+        "plain_rho_steps_over_sqrt_r": 2.238369718768377
       }
-    ]
+    ],
+    "excluded_cells": []
   },
   "schema": "isogeny-labs/prime-table-ic-wide-results/v1",
   "seeds_sha256": "abffc6e25d629f2ca5cdccd1fa6858b82fa5ad4312422103f23a2e151c934be7",
