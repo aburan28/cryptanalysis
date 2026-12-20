@@ -521,23 +521,89 @@ pub fn system_evaluate(
         aug[0][n_terms + ti] = at_y0.clone();
     }
     aug[0][cols] = ctx.one();
-    // Branch jet rows.
+    // Branch jet rows.  Compute each term*u product once per branch and
+    // read all `2k+1` jet coefficients from it.
+    let mut products: Vec<F2Series<'_>> = Vec::with_capacity(n_terms);
     for mask in 0..masks {
         let u = pad_series_truncated(ctx, &branch_values[mask], series_len);
+        products.clear();
+        for (_, _, _, term_by_branch) in &terms {
+            products.push(term_by_branch[mask].mul(&u));
+        }
         for n in 0..jet_rows {
             let r = 1 + mask * jet_rows + n;
             for (ti, (_, _, _, term_by_branch)) in terms.iter().enumerate() {
                 let tf = &term_by_branch[mask];
-                // false numerator column: coefficient of term * 1
                 aug[r][ti] = tf.coeff[n].clone();
-                // true denominator column: coefficient of term * u
-                let prod = tf.mul(&u);
-                aug[r][n_terms + ti] = prod.coeff[n].clone();
+                aug[r][n_terms + ti] = products[ti].coeff[n].clone();
             }
             aug[r][cols] = ctx.zero();
         }
     }
-    // RREF over F_{2^m}; choose free variables = 0.
+    // Fast path for full-column-rank systems: find `cols` independent rows
+    // by streaming row reduction, solve the resulting square echelon system,
+    // then verify every original row.  Overdetermined systems with thousands
+    // of branch rows therefore avoid a dense rows x cols x cols RREF.
+    let mut basis: Vec<Vec<F2mElement>> = Vec::with_capacity(cols);
+    let mut pivots: Vec<usize> = Vec::with_capacity(cols);
+    for raw in &aug {
+        let mut row = raw.clone();
+        for (bi, &p) in pivots.iter().enumerate() {
+            let factor = row[p].clone();
+            if factor.is_zero() { continue; }
+            for j in p..=cols {
+                let term = ctx.mul(&factor, &basis[bi][j]);
+                row[j] = ctx.add(&row[j], &term);
+            }
+        }
+        let mut p = None;
+        for j in 0..cols {
+            if !row[j].is_zero() { p = Some(j); break; }
+        }
+        if let Some(p) = p {
+            let inv = ctx.inv(&row[p]);
+            for j in p..=cols {
+                row[j] = ctx.mul(&row[j], &inv);
+            }
+            let pos = pivots.partition_point(|&x| x < p);
+            pivots.insert(pos, p);
+            basis.insert(pos, row);
+            if pivots.len() == cols { break; }
+        }
+    }
+    if pivots.len() == cols {
+        let mut x = vec![ctx.zero(); cols];
+        for i in (0..cols).rev() {
+            let p = pivots[i];
+            let mut rhs = basis[i][cols].clone();
+            for j in (p + 1)..cols {
+                if !basis[i][j].is_zero() && !x[j].is_zero() {
+                    let term = ctx.mul(&basis[i][j], &x[j]);
+                    rhs = ctx.add(&rhs, &term);
+                }
+            }
+            x[p] = rhs;
+        }
+        for raw in &aug {
+            let mut lhs = ctx.zero();
+            for j in 0..cols {
+                if !raw[j].is_zero() && !x[j].is_zero() {
+                    let term = ctx.mul(&raw[j], &x[j]);
+                    lhs = ctx.add(&lhs, &term);
+                }
+            }
+            if lhs != raw[cols] {
+                return Err("system_evaluate: inconsistent linear system".into());
+            }
+        }
+        let mut out = ctx.zero();
+        for (ti, (_, _, at_y0, _)) in terms.iter().enumerate() {
+            out = ctx.add(&out, &ctx.mul(at_y0, &x[ti]));
+        }
+        return Ok(out);
+    }
+    // Fallback RREF for rank-deficient / underdetermined systems; choose
+    // free variables = 0 exactly as before.
     let mut pivot_row = 0usize;
     let mut is_pivot = vec![false; cols];
     for col in 0..cols {
