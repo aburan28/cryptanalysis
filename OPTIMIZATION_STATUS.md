@@ -939,6 +939,46 @@ answer, S and verified replay unchanged). Ratchet: the in-memory IC
 pipeline is ~97.5% fewer instructions per run than increment 2 at the
 profiled size.
 
+## Increment 20 (2026-12-20): drop the four redundant fill passes for whole-vector blocks (PR pending, stacked on increment 19 / PR #3123)
+
+**Question:** the inc19 profile showed `__memset_avx512` at 6.76% — the
+four resize fills in `add_many_lazy_soa_x` (qx, qy, lambdas, out_x;
+4 × 2KB per block, ~85MB per run).
+
+**Change:** for a whole number of vectors — the common case — every slot
+is written before anything reads it: the extraction writes the addend
+copies and the denominators, the kernel's forward pass overwrites the
+prefix-product buffer. The fills are redundant; the buffers are sized by
+`reserve` and the writers cover them (`set_len` after the extraction
+wrote every slot). A ragged block (the last of a target) keeps the fills
+— its padding lanes need the harmless values.
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 19 | 192.2M – 192.5M | 1.119e3 | true |
+| **increment 20** | **187.3M – 187.6M** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~2.6%** | unchanged | |
+
+Degree 13: 25.9M (unchanged). Cumulative from increment 2: ~7.68B →
+~187.4M ≈ **97.6%**.
+
+**Correctness:** 242 ic_framework/cli/ic_boundary tests pass (including
+the production controls); the `KIC_SCAN_SIMD=0` scalar control still
+recovers the log; clippy-neutral (42 pre-existing `-D warnings`, 0
+added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `add_many_lazy_soa_x`:
+  whole-vector blocks skip the four fills (reserve + writers + `set_len`);
+  ragged blocks keep them.
+
+**Class:** engineering (instructions fell ~2.6%; the scan's redundant
+fill passes are gone; algorithm, answer, S and verified replay
+unchanged). Ratchet: the in-memory IC pipeline is ~97.6% fewer
+instructions per run than increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
