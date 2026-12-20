@@ -1,9 +1,9 @@
 # Prime-field lifting E2E and non-generic ECDLP search
 
 Status: finite coordinate-only Xedni E2E controls complete and two bounded lifting-relation screens null.
+The active static two-chord SAT lead is solver-admission unresolved after CaDiCaL and Kissat timeouts.
 The hashed-tensor E2E artifacts are archived after the owner excluded that paper from the practical search.
-Active work uses concrete charged relation-solving measurements. Tracking branch
-`research/prime-lifting-e2e-20261220`.
+Tracking branch `research/prime-lifting-e2e-20261220`.
 `docs/ACTIVE.md` is reserved by Conductor T-764, so its task line is deferred. All empirical statements
 are `[pcc:unverified]`.
 

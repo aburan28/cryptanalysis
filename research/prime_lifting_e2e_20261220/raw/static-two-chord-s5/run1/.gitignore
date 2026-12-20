@@ -1,0 +1,20 @@
+# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
+!.artifacts.json
+/planted.full-theory.blocked.cnf
+/planted.full-theory.cnf
+/planted.full-theory.drat
+/planted.full-theory.emit.log
+/planted.full-theory.replay.json
+/planted.full-theory.replay.log
+/planted.full-theory.solution
+/planted.full-theory.solver.log
+/planted.full-theory.unique.drat
+/planted.full-theory.unique.drat-check.log
+/planted.full-theory.unique.solution
+/planted.full-theory.unique.solver.log
+/planted.two-chord.cnf
+/planted.two-chord.drat.gz
+/planted.two-chord.emit.log
+/planted.two-chord.solution
+/planted.two-chord.solver.log
+# <<< artifacts

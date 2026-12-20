@@ -1,16 +1,17 @@
 # Prime-field E2E and non-generic relation algorithms
 
 Status: the native Xedni lifting pipeline passes its finite coordinate-only control, and the N=8/N=12
-lifting-relation screens are bounded nulls. The hashed-tensor E2E artifacts are archived: the owner excluded
-ePrint 2026/3187 from the practical candidate search. Active work concerns practical prime-field relation
-solving with concrete charged measurements. Every empirical statement here is `[pcc:unverified]`.
+lifting-relation screens are bounded nulls. The active static two-chord SAT lead is solver-admission
+unresolved after two CaDiCaL timeouts and one independent Kissat timeout. The hashed-tensor E2E artifacts
+are archived by owner decision. Every empirical statement here is `[pcc:unverified]`.
 
 ## Question and implementation
 
 Can a characteristic-zero lift produce independent source relations that recover a target supplied only
 as curve coordinates, can constructed prime-field factor bases supply extra low-degree relations, and does
 the published hashed-factor-base Boolean tensor algorithm work end to end under exhaustive target custody?
-The implementation adds:
+The active practical question is whether a local two-chord bit circuit can solve prime-field relations under
+real SAT admission more cheaply than the full-theory closure. The implementation adds:
 
 - `suite/src/cryptanalysis/xedni_solver.rs`: `evaluate_xedni_coordinate_control`, exhaustive finite-target
   custody, scalar-free solver inputs, exact global/source relation processing, independent `[d]G=Q` replay,
@@ -25,6 +26,8 @@ The implementation adds:
   counters, target limits and complete-work flags.
 - `bindings/rust/hashed-ecdl-tensor/src/bin/hashed-ecdl.rs`: `coordinate-control` and separate
   `verify-coordinate` full-report replay, with strict JSON and exclusive evidence creation.
+- `crates/prime-field-m3-cdclt/src/bin/m3-cnf-replay.rs`: actual CaDiCaL witness parsing, complete DIMACS
+  clause satisfaction, compact selector decoding and independent signed group replay.
 
 The complete path is coordinates -> lift construction -> exact global relation certificate -> source
 reduction -> target recovery -> independent scalar multiplication replay. The evaluator gives the solver
@@ -131,6 +134,36 @@ A successor earns a frozen E2E cost experiment only after it provides:
 3. a derived full-cost law with amortized decomposition cost o(B), or cold one-target cost o(sqrt(r))
    including setup, followed by matched same-target Pollard rho on fresh sizes.
 
+## Practical static two-chord SAT lead
+
+The existing compact selector and Sinz equivalence were already implemented, so the new lead tested the
+unfinished inversion-free two-chord bit circuit against the model-equivalent static full-theory closure.
+`COMPACT-CNF-PROTOCOL.md` froze three public s=5 IRs, CaDiCaL 2.1.3 default settings, exact native replay,
+DRAT checking and solver-operation accounting. `m3-cnf-replay` and `run_static_two_chord.py` implement the
+witness and orchestration machinery without new Python arithmetic.
+
+`[pcc:unverified]` The full-theory planted baseline returned SAT with selector `0x2eddf`; native replay
+checked all 4,101 clauses and the exact signed group sum. Blocking all 18 selectors returned UNSAT with
+independent DRAT verification, proving the planted projected model unique. Both baseline invocations had
+403 decisions, 1,070 conflicts and 781 propagations.
+
+`[pcc:unverified]` The compact planted CNF returned UNKNOWN at 300 seconds in both CaDiCaL invocations.
+Run 1/2 recorded 8,215,419/8,160,310 decisions, 2,526,635/2,474,377 conflicts and
+1,254,444,688/1,227,726,963 propagations. The outcomes repeat but exact counters do not. Neither invocation
+reached the compact null cases, so the primary comparison is unresolved and no practical signal is claimed.
+The incomplete DRAT artifacts are compressed and NAS-backed with original SHA-256 values.
+
+`KISSAT-DIAGNOSTIC-PROTOCOL.md` then froze one unchanged-CNF independent-backend diagnostic.
+`[pcc:unverified]` Kissat 4.0.3-2 also returned UNKNOWN at 300 seconds, with 5,475,994 decisions,
+1,762,310 conflicts and 622,144,702 propagations. This does not prove unsatisfiability or nonexistence;
+the planted algebraic witness remains valid.
+
+The suspected implementation bottleneck is the circuit's existential quotient, remainder and carry words.
+The next discriminating mechanism is a native fully functional modular-reduction circuit with no free
+quotient/remainder words. That ablation must reproduce the planted witness before another solver comparison;
+the explanation remains a hypothesis until then. Evidence and the existing obstruction are updated in
+`crates/prime-field-m3-cdclt/COMPACT_CNF.md` and `problems/prime-field-m3-cdclt-implementation.md`.
+
 ## Final qualification
 
 The final semantics-preserving Clippy cleanup changed `a % p == 0` to `a.is_multiple_of(p)` in the new
@@ -150,6 +183,11 @@ SHA-256 is `cfab2b173a2f338ce3cdae26f70ea6b1012b4e2db78c38959c2369e62c985de2`. S
 four pre-existing broken links in `binary.rs`, `reduction.rs` and `structured.rs`, with no error in the new
 coordinate module. Logs are NAS-backed under `raw/tensor-qualification/`. `[pcc:unverified]`
 
+The static CNF crate passes 14/14 native tests and the existing emitter passes 4/4 Python tests. The full
+planted two-chord witness passes native replay and a corrupted auxiliary assignment is rejected. Rust 1.78
+all-target compilation passes; strict Clippy retains five pre-existing library findings and none in the new
+replay utility. `[pcc:unverified]`
+
 Prose lint reports zero findings. All eight Xedni raw report/log objects and the rendered PDF/PNG have
 verified NAS objects. Tensor qualification, F5 and F67 evidence has separate verified NAS manifests. The
 PDF is one page and was visually inspected through its rendered PNG. `[pcc:unverified]`
@@ -163,7 +201,8 @@ The benchmark-record gate is blocked by the integrity exclusion on
 
 Frozen protocols and inputs: `E2E-PROTOCOL.md`, `e2e_p67.json`, `SEEDS.json`,
 `NON-GENERIC-PROTOCOL.md`, `hilbert.json`, `SCALING-PROTOCOL.md`, `hilbert-n12.json`,
-`TENSOR-E2E-PROTOCOL.md`, `tensor_e2e_p5.json`, `TENSOR-SCALING-PROTOCOL.md` and `tensor_e2e_p67.json`.
+`TENSOR-E2E-PROTOCOL.md`, `tensor_e2e_p5.json`, `TENSOR-SCALING-PROTOCOL.md`, `tensor_e2e_p67.json`,
+`COMPACT-CNF-PROTOCOL.md`, `static_two_chord_s5.json` and `KISSAT-DIAGNOSTIC-PROTOCOL.md`.
 Source and binary bindings: `INSTRUMENT.json`, `HILBERT-INSTRUMENT.json`, `SCALING-INSTRUMENT.json`,
 `TENSOR-E2E-INSTRUMENT.json` and `TENSOR-SCALING-INSTRUMENT.json`. The rank-screen binary SHA-256 is
 `958012a6c85bf9ce752cfe7e2167097d380e56454a6019e00b289670056e59e6`; tensor bindings use source

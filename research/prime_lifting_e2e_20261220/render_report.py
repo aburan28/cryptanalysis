@@ -104,6 +104,18 @@ def chart(parts, x, y, w, h, result, label):
          16, "#216e4e", 700)
 
 
+def solver_counters(path):
+    result = {}
+    for line in Path(path).read_text(errors="replace").splitlines():
+        words = line.split()
+        if len(words) >= 3 and words[0] == "c" and words[1] in {
+            "decisions:", "conflicts:", "propagations:", "restarts:"
+        }:
+            result[words[1][:-1]] = int(words[2])
+    assert {"decisions", "conflicts", "propagations", "restarts"} <= result.keys()
+    return result
+
+
 def tensor_panel(parts, x, y, w, result, title, subtitle):
     panel(parts, x, y, w, 240, title, subtitle)
     text(parts, x + 30, y + 122,
@@ -143,12 +155,26 @@ def main():
         assert [row["expected_scalar"] for row in result["rows"]] == [str(i) for i in range(1, count + 1)]
         targets = {json.dumps(row["target"], sort_keys=True) for row in result["rows"]}
         assert len(targets) == count
+    static = ROOT / "raw/static-two-chord-s5"
+    baseline1 = solver_counters(static / "run1/planted.full-theory.solver.log")
+    baseline2 = solver_counters(static / "run2/planted.full-theory.solver.log")
+    assert baseline1 == baseline2 == {"decisions": 403, "conflicts": 1070, "propagations": 781, "restarts": 167}
+    replay = json.loads((static / "run1/planted.full-theory.replay.json").read_text())
+    assert replay["group_replay"] and replay["selector_assignment_hex"] == "2eddf"
+    assert "VERIFIED" in (static / "run1/planted.full-theory.unique.drat-check.log").read_text()
+    compact1 = solver_counters(static / "run1/planted.two-chord.solver.log")
+    compact2 = solver_counters(static / "run2/planted.two-chord.solver.log")
+    assert compact1["decisions"] == 8215419 and compact2["decisions"] == 8160310
+    kissat_solution = (ROOT / "raw/static-two-chord-kissat/planted.solution").read_text()
+    assert "s UNKNOWN" in kissat_solution
+    kissat = solver_counters(ROOT / "raw/static-two-chord-kissat/planted.solution")
+    assert kissat["decisions"] == 5475994
 
-    width, height = 1600, 2800
+    width, height = 1600, 3390
     s = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}">',
-        '<rect width="1600" height="2800" fill="#f5f7fb"/>',
+        '<rect width="1600" height="3390" fill="#f5f7fb"/>',
         '<rect width="1600" height="14" fill="#147d92"/>',
     ]
     text(s, 70, 85, "Prime-field lifting: E2E control and relation search", 42, "#132238", 700)
@@ -234,6 +260,29 @@ def main():
     text(s, 105, 2680, "Charged steps are diagnostics, not calibrated Xedni comparisons, wall times, or a rho speedup.", 18, "#637087")
     text(s, 70, 2735, "Tensor source: ePrint 2026/3187 | implementation: bindings/rust/hashed-ecdl-tensor | raw/tensor-e2e-{p5,p67}", 17, "#637087")
     text(s, 70, 2770, "Standing: [pcc:unverified]. These panels are archived E2E correctness artifacts, not an active algorithm candidate.", 17, "#637087")
+
+    line(s, 70, 2820, 1530, 2820, "#b8c3d2", 2)
+    text(s, 70, 2875, "Active practical lead: static two-chord CNF relation solving", 34, "#132238", 700)
+    text(s, 70, 2910, "Native SAT witness replay + independent DRAT checking; unresolved solver admission at s=5", 21, "#5c697d")
+
+    panel(s, 70, 2940, 710, 200, "Full-theory baseline: verified", "planted relation | both CaDiCaL invocations")
+    text(s, 105, 3060, "SAT + signed group replay; blocked model UNSAT + DRAT", 18, "#216e4e", 700)
+    for i, (name, value) in enumerate([("decisions", 403), ("conflicts", 1070), ("propagations", 781)]):
+        xx = 105 + i * 215
+        text(s, xx, 3100, f"{value:,}", 25, "#147d92", 700)
+        text(s, xx, 3125, name, 15, "#637087")
+
+    panel(s, 820, 2940, 710, 200, "Two-chord candidate: unresolved", "same planted CNF | 300-second admission cap")
+    text(s, 855, 3060, "UNKNOWN: CaDiCaL x2 and independent Kissat x1", 19, "#a44a3f", 700)
+    text(s, 855, 3100, "CaDiCaL run 1 / 2", 17, "#637087")
+    text(s, 855, 3128, f'{compact1["decisions"]:,} / {compact2["decisions"]:,} decisions', 21, "#8a4037", 700)
+    text(s, 1270, 3100, "Kissat", 17, "#637087")
+    text(s, 1270, 3128, f'{kissat["decisions"]:,} decisions', 21, "#8a4037", 700)
+
+    panel(s, 70, 3170, 1460, 160, "Next discriminating mechanism", "Hypothesis: existential quotient, remainder and carry words drive the SAT search")
+    text(s, 105, 3285, "Build a native fully functional modular-reduction circuit with no free quotient/remainder words.", 22, "#27344a")
+    text(s, 105, 3318, "Timeout is unresolved evidence, not UNSAT or nonexistence. No speedup or complete comparison is claimed.", 18, "#8a4037", 700)
+    text(s, 70, 3365, "Sources: COMPACT-CNF-PROTOCOL.md; KISSAT-DIAGNOSTIC-PROTOCOL.md; raw/static-two-chord-*; m3-cnf-replay.rs", 17, "#637087")
     s.append("</svg>")
     svg = ROOT / "REPORT.svg"
     svg.write_text("\n".join(s) + "\n")

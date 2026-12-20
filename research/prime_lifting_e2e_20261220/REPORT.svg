@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2800" viewBox="0 0 1600 2800">
-<rect width="1600" height="2800" fill="#f5f7fb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="3390" viewBox="0 0 1600 3390">
+<rect width="1600" height="3390" fill="#f5f7fb"/>
 <rect width="1600" height="14" fill="#147d92"/>
 <text x="70" y="85" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="700" fill="#132238" text-anchor="start">Prime-field lifting: E2E control and relation search</text>
 <text x="70" y="128" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172033" text-anchor="start">Exact certificates on a finite control; two bounded nulls for extra low-degree structure</text>
@@ -249,4 +249,31 @@
 <text x="105" y="2680" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">Charged steps are diagnostics, not calibrated Xedni comparisons, wall times, or a rho speedup.</text>
 <text x="70" y="2735" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Tensor source: ePrint 2026/3187 | implementation: bindings/rust/hashed-ecdl-tensor | raw/tensor-e2e-{p5,p67}</text>
 <text x="70" y="2770" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Standing: [pcc:unverified]. These panels are archived E2E correctness artifacts, not an active algorithm candidate.</text>
+<line x1="70" y1="2820" x2="1530" y2="2820" stroke="#b8c3d2" stroke-width="2"/>
+<text x="70" y="2875" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#132238" text-anchor="start">Active practical lead: static two-chord CNF relation solving</text>
+<text x="70" y="2910" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#5c697d" text-anchor="start">Native SAT witness replay + independent DRAT checking; unresolved solver admission at s=5</text>
+<rect x="70" y="2940" width="710" height="200" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="2988" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Full-theory baseline: verified</text>
+<text x="100" y="3018" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">planted relation | both CaDiCaL invocations</text>
+<text x="105" y="3060" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#216e4e" text-anchor="start">SAT + signed group replay; blocked model UNSAT + DRAT</text>
+<text x="105" y="3100" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#147d92" text-anchor="start">403</text>
+<text x="105" y="3125" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#637087" text-anchor="start">decisions</text>
+<text x="320" y="3100" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#147d92" text-anchor="start">1,070</text>
+<text x="320" y="3125" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#637087" text-anchor="start">conflicts</text>
+<text x="535" y="3100" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#147d92" text-anchor="start">781</text>
+<text x="535" y="3125" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#637087" text-anchor="start">propagations</text>
+<rect x="820" y="2940" width="710" height="200" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="850" y="2988" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Two-chord candidate: unresolved</text>
+<text x="850" y="3018" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">same planted CNF | 300-second admission cap</text>
+<text x="855" y="3060" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#a44a3f" text-anchor="start">UNKNOWN: CaDiCaL x2 and independent Kissat x1</text>
+<text x="855" y="3100" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">CaDiCaL run 1 / 2</text>
+<text x="855" y="3128" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#8a4037" text-anchor="start">8,215,419 / 8,160,310 decisions</text>
+<text x="1270" y="3100" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Kissat</text>
+<text x="1270" y="3128" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#8a4037" text-anchor="start">5,475,994 decisions</text>
+<rect x="70" y="3170" width="1460" height="160" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="3218" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Next discriminating mechanism</text>
+<text x="100" y="3248" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">Hypothesis: existential quotient, remainder and carry words drive the SAT search</text>
+<text x="105" y="3285" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#27344a" text-anchor="start">Build a native fully functional modular-reduction circuit with no free quotient/remainder words.</text>
+<text x="105" y="3318" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#8a4037" text-anchor="start">Timeout is unresolved evidence, not UNSAT or nonexistence. No speedup or complete comparison is claimed.</text>
+<text x="70" y="3365" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Sources: COMPACT-CNF-PROTOCOL.md; KISSAT-DIAGNOSTIC-PROTOCOL.md; raw/static-two-chord-*; m3-cnf-replay.rs</text>
 </svg>

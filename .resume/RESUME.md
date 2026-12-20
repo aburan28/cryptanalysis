@@ -85,6 +85,10 @@ controls, exact ranks and two byte-identical reports.
   counters decisions403, conflicts1070, propagations781. Compact planted hit the300-second limit with
   decisions8215419, conflicts2526635 and propagations1254444688, returning UNKNOWN; invocation1 is unresolved.
   `[pcc:unverified]`
+- Run2 also returned UNKNOWN with8160310 decisions,2474377 conflicts and1227726963 propagations. Independent
+  Kissat4.0.3-2 returned UNKNOWN at300 seconds with5475994 decisions,1762310 conflicts and622144702
+  propagations. All37 solver-run evidence objects are NAS-verified, including compressed incomplete DRAT
+  artifacts. The compact solver-admission lead is unresolved; no null cases were reached. `[pcc:unverified]`
 - Baseline binary SHA-256 `fc852a5e663e2aa897bd961d74b9c4e7f86cb9ddc10d8555570eb1cf8cdd5f08`;
   replay binary `a80878067c8416fb8613195a1fbb339c6ac479562a6d5ea65644b25c1d773eeb`; CaDiCaL2.1.3
   binary `4acf586001aa286dff6e1a390a273023c3160f0175aba2693e3e6a0065089e70`; drat-trim binary
@@ -97,16 +101,12 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Commit/push the static two-chord protocol/input and checkpoint before solver outcomes.
-2. Add a native Rust `m3-cnf-replay` utility that parses actual CaDiCaL witnesses, checks every DIMACS clause,
-   decodes the18 compact selector bits and replays signed group addition to the exact IR target. Qualify it
-   with valid/mutated witness controls and the crate test suite.
-3. Build/pin `m3-static-cnf`, `m3-cnf-replay`, the unchanged compact emitter, CaDiCaL2.1.3 and drat-trim.
-   Generate six primary CNFs, run eight solves per invocation twice, verify all SAT witnesses and UNSAT DRAT
-   proofs, and inspect decisions/conflicts/propagations under `COMPACT-CNF-PROTOCOL.md`.
-4. Preserve all raw CNF/proof/log/replay evidence on NAS, update the combined visual report and PR#3108.
-   A practical signal requires lower candidate decisions+conflicts on all three cases without increased
-   propagations; otherwise retain the bounded s=5 result. Any timing claim needs a separate protocol.
+1. Commit/push the static two-chord unresolved results, native replay/proof evidence, combined visual and
+   PR#3108 update. All70 study artifacts are NAS-verified; no solver process is active.
+2. Next discriminating mechanism: freeze and implement a native fully functional modular-reduction circuit
+   with no free quotient/remainder words. First reproduce the identical planted witness and mutation controls,
+   then compare actual solver admission under a fresh protocol. The free-witness explanation is a hypothesis
+   until this ablation runs. Do not continue repeated solver tuning.
 
 Completed F67 replay commands:
 
@@ -122,12 +122,8 @@ panels remain finite machinery controls, not evidence for the paper's asymptotic
 
 ## Runs in flight
 
-Static two-chord invocations are running locally with the pinned solver:
-- task `bash-p0558rfs`, PID3993180, output `raw/static-two-chord-s5/run1`;
-- task `bash-d5ubbzd4`, PID4054301, output `raw/static-two-chord-s5/run2`.
-Each has eight solves with the frozen per-solve limits. Baseline planted replay/uniqueness passed in run1;
-compact planted remains in flight. Inspect both `summary.json` files, native replay and DRAT logs, then compare
-result codes and operation counters. No paid job or external pod is active.
+None. Both CaDiCaL invocations and the independent Kissat diagnostic returned UNKNOWN at300 seconds. All
+raw evidence is archived; no paid job, solver process or external pod is active.
 
 ## Stop and success conditions
 
@@ -145,6 +141,6 @@ matched same-target rho under a separate protocol.
 
 ## Open questions
 
-Can the local two-chord bit circuit solve all SAT/UNSAT cases with independent proof/model replay, and does
-it reduce actual solver operations relative to the full-theory closure? If not, which circuit or propagation
-mechanism explains the cost? The tensor-paper lead is excluded and no asymptotic-only substitute is admitted.
+Does removing free quotient/remainder/carry witnesses make the two-chord circuit practically solvable while
+preserving exact signed model semantics? The current existential encoding timed out under CaDiCaL and Kissat.
+The functional-reduction ablation is the next test; no asymptotic-only substitute is admitted.

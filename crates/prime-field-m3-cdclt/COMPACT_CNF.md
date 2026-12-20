@@ -126,9 +126,22 @@ There has **not** been an independent SAT-level enumeration of every
 selector's auxiliary completions, so the parser test alone must not
 be described as such a check. The natural and exact-UNSAT cases stay
 null under the algebraic predicate; their emitted CNFs have not been
-separately solved to completion.
+separately solved to completion. `[pcc:unverified]`
 
 A later SP cohort needs matched SAT and UNSAT cases, identical
 encoding and solver settings, declared preprocessing, and setup
 versus solve cost. The checkpoint gate remains a prerequisite to
 that screen. No screen or SP run is performed here.
+
+## Solver admission update (2026-12-20)
+
+The frozen CaDiCaL 2.1.3 comparison did not complete. The full-theory planted baseline returned SAT; native
+`m3-cnf-replay` checked all 4,101 clauses and exact signed group addition for selector `0x2eddf`, and the
+blocked-selector continuation returned UNSAT with independent DRAT verification. Baseline decisions,
+conflicts and propagations were 403, 1,070 and 781. `[pcc:unverified]`
+
+Both compact two-chord planted invocations returned UNKNOWN at 300 seconds. Run 1/2 recorded 8,215,419 /
+8,160,310 decisions, 2,526,635 / 2,474,377 conflicts and 1,254,444,688 / 1,227,726,963 propagations. The
+outcomes repeat but exact counters do not, and neither invocation reaches the other SAT/UNSAT cases. These
+are unresolved solver-admission results, not nonexistence or complete practical-comparison evidence.
+Incomplete DRAT files are retained only as timeout artifacts. `[pcc:unverified]`
