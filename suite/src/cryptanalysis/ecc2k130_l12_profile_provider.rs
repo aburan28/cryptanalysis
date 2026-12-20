@@ -471,7 +471,7 @@ pub fn system_evaluate(
     if branch_values.len() != masks {
         return Err("system_evaluate: branch value count mismatch".into());
     }
-    if s0 > 10 {
+    if s0 > 12 {
         return Err("system_evaluate: s0 too large for explicit matrix".into());
     }
     let jet_rows = 2 * k + 1;
@@ -1511,6 +1511,12 @@ mod tests {
         for i in 1..cols.s0 {
             assert_ne!(ys[i][0].coeff[0], ys[i][1].coeff[0], "branch {i}");
         }
+        // All-branch System recovery at the real s0=11 profile with the
+        // constant branch function 1 (height 0).
+        let y0: Vec<F2mElement> = data.columns_xy.iter().map(|(_, y)| y.clone()).collect();
+        let branches_one = vec![F2Series::one(ctx, 2); 1usize << cols.s0];
+        let got = system_evaluate(ctx, &y0, &ys, &branches_one, 0).unwrap();
+        assert_eq!(got, ctx.one());
     }
 
     #[test]
