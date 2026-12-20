@@ -2015,6 +2015,25 @@ mod tests {
         assert_eq!(sys_y, y0[1]);
         let proj_y = project_recover_at_one(ctx, &y0, &ys5, &branch_y, len5).unwrap();
         assert_eq!(proj_y, y0[1]);
+
+        let map2 = AffineVectorMap::new(
+            vec![BigInt::from(2u8), BigInt::from(0u8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let term2 = AffineEdgeTerm { ordinary: vec![map2], quotients: vec![], external: vec![] };
+        let direct2 = family_branch_box_values(
+            ctx, &data, &anchor5, &[term2.clone()], &bx, len5, &external_ones,
+        ).unwrap();
+        let packed2 = packed_family_branch_box_values(
+            ctx, &data, &anchor5, &cols, &mut enet, &[term2], &bx, 4, 4, len5,
+        ).unwrap();
+        assert_eq!(packed2.len(), direct2.len());
+        for m in 0..packed2.len() {
+            assert_eq!(packed2[m].coeff, direct2[m].coeff, "W(2e0) branch {m}");
+        }
+        let sys2 = system_evaluate(ctx, &y0, &ys5, &packed2, 2).unwrap();
+        let proj2 = project_recover_at_one(ctx, &y0, &ys5, &packed2, len5).unwrap();
+        assert_eq!(sys2, proj2);
     }
 
     #[test]
