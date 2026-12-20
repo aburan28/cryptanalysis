@@ -1034,4 +1034,59 @@ mod tests {
         assert_eq!(total, direct);
     }
 
+    #[test]
+    fn factorized_inverse_slot_matches_direct_enumeration_on_negative_ordinary_map() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm;
+        use crate::cryptanalysis::ecc2k130_l12_pack::pack_edge_term;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let map = AffineVectorMap::new(
+            vec![BigInt::from(0u8), BigInt::from(-1i8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let edge = AffineEdgeTerm {
+            ordinary: vec![map], quotients: vec![], external: vec![],
+        };
+        let term = pack_edge_term(2, &[1], 1, 3, &edge, &[]).unwrap();
+        let forms = unit_forms(&term);
+        let bases: Vec<F2mElement> = (0..forms.len())
+            .map(|i| F2mElement::from_bit_positions(&[0, (i as u32 % 5) + 1], 8))
+            .collect();
+        let inv: Vec<F2mElement> = bases.iter().map(|b| ctx.inv(b)).collect();
+        let mut direct = ctx.zero();
+        let mut x = vec![0i64; term.axes.len()];
+        fn rec(
+            axis: usize,
+            term: &PackedTerm,
+            forms: &[&RationalQuadratic],
+            bases: &[F2mElement],
+            inv: &[F2mElement],
+            ctx: F2Ctx<'_>,
+            x: &mut [i64],
+            acc: &mut F2mElement,
+        ) {
+            if axis == term.axes.len() {
+                let mut prod = ctx.one();
+                for (rho, f) in forms.iter().enumerate() {
+                    let e = eval_big(f, x).unwrap();
+                    prod = ctx.mul(&prod, &pow_f2m_signed_split(ctx, &bases[rho], Some(&inv[rho]), &e).unwrap());
+                }
+                *acc = ctx.add(acc, &prod);
+                return;
+            }
+            let ax = &term.axes[axis];
+            for j in 0..ax.len {
+                x[axis] = ax.low + j as i64;
+                rec(axis + 1, term, forms, bases, inv, ctx, x, acc);
+            }
+        }
+        rec(0, &term, &forms, &bases, &inv, ctx, &mut x, &mut direct);
+        let fact = factorized_packed_box_sum_f2m_with_inverse_bases(
+            ctx, &term, &bases, &inv,
+        ).unwrap();
+        assert_eq!(fact, direct);
+    }
+
 }
