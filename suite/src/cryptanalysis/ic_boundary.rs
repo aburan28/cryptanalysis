@@ -6573,7 +6573,7 @@ pub fn calibrate_word_xor() -> f64 {
     let words = 4096usize;
     let mut a: Vec<u64> = (0..words as u64).map(mix).collect();
     let b: Vec<u64> = (0..words as u64).map(|i| mix(i + 77)).collect();
-    let reps = 200u64; // increment 7: few-ms measurement (see calibrate_group)
+    let reps = 50u64; // increment 23: 200 -> 50 under the S-stability gate (see calibrate_group; inc 7 set 200)
     let start = Instant::now();
     for k in 0..reps {
         let shift = (k % 7) as usize;
@@ -7293,7 +7293,7 @@ fn calibrate_binary(inst: &BinaryInstance, calib: &mut Calibration) {
         .collect();
     calibrate_group(&g, &pts, calib);
     calibrate_row_ops(inst.r, calib);
-    let samples = 20_000u64; // increment 7: few-ms measurement (see calibrate_group)
+    let samples = 10_000u64; // increment 23: 20k -> 10k under the S-stability gate (inc 7 set 20k)
     let cs: Vec<u64> = (0..1024).map(|_| rng.gen::<u64>() & inst.gf.mask).collect();
     let start = Instant::now();
     let mut acc = 0u64;
