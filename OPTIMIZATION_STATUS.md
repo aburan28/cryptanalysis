@@ -620,6 +620,35 @@ default unchanged, the flag enables per-run selection [pcc:unverified]. Verifica
 **Class:** engineering/plumbing (null-to-slightly-negative measurement; no default
 changes; existing paths byte-identical when the flag is absent).
 
+## Increment 18 (2026-12-20): Euclidean inverse replaces the chain inverse (PR pending, stacked on increment 17 / PR #3121)
+
+**Question:** the inc17-tip profile put the inversion stack at 26.1% of the degree-23
+workload — the kernel inverts 8 lane products per call via Montgomery's trick, and the
+one inversion per batch was the exponentiation-chain inverse (~45 field multiplications
+at n=23). The gated Euclidean inverse (`set_euclidean_inverse`, n ≤ 32) was dead
+config: no caller, no recorded negative measurement. Does it pay?
+
+**Change:** `Gf2` defaults `euclidean_inverse` on for n ≤ 32; `KIC_EUCLIDEAN_INV=0`
+restores the chain as the control (mirroring `KIC_SCAN_SIMD=0`). n > 32 keeps the
+chain (the setter's gate).
+
+**Measured (shipped binary, `perf stat -e instructions:u`, interleaved pairs, arm =
+control env):**
+
+| workload | chain control (median) | Euclidean (new default) | delta |
+|---|---|---|---|
+| degree 23 (3 pairs) | 218.660M | 210.746M | **−3.6%**, spread ≤0.0005%, `verified=true` all six runs, S unchanged |
+| degree 13 | 46.769M | 40.326M | **−13.8%**, S +0.07% (rounding-level) |
+
+Boundary ladder not comparable this session: its trial budget is load-dependent through
+calibration (the two arms ran under different host loads); a pre-existing measurement
+property. Cumulative increments 14–18 vs increment 11: 249.279M → 210.746M = −15.5%
+[pcc:unverified]. Tests: semaev_decomp 25/25, ic_framework 156/156, binary_subtract
+5/5, ic_run 3/3, boundary 67/67, parallel_relation_phase 1/1; clippy-neutral.
+
+**Class:** engineering (field-arithmetic swap inside the batched inversion; algorithm,
+answer, S and the replayed answer unchanged).
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of

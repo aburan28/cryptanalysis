@@ -302,7 +302,17 @@ impl Gf2 {
             positions,
             tri,
             has_clmul,
-            euclidean_inverse: false,
+            // Increment 18: the Euclidean inverse replaces the
+            // exponentiation-chain inverse for n <= 32 (measured -3.6%
+            // instructions at the degree-23 analogue, -13.8% at degree
+            // 13, S unchanged; the chain inverse costs ~45 field
+            // multiplications per batch inversion, the Euclidean walk
+            // ~23 clmul steps). KIC_EUCLIDEAN_INV=0 restores the chain
+            // as the control, mirroring KIC_SCAN_SIMD=0.
+            euclidean_inverse: n <= 32
+                && std::env::var_os("KIC_EUCLIDEAN_INV")
+                    .map(|v| v != "0")
+                    .unwrap_or(true),
         };
         if cached.is_none() {
             let (msq, msq_at) = gf.build_msq();
