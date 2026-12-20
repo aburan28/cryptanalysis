@@ -1220,6 +1220,13 @@ mod tests {
         let cols = build_ecc2k130_real_columns().unwrap();
         let bits = vec![false; cols.s0 - 1];
         let data = build_family_chart_data(ctx, &curve, &p, &q, &cols).unwrap();
+        assert_eq!(data.columns_xy.len(), cols.s0);
+        assert_eq!(data.marks.len(), cols.s0);
+        assert_eq!(data.seeds.len(), cols.s0);
+        for i in 1..data.marks.len() {
+            assert_ne!(data.marks[i].chi, data.marks[0].chi);
+            assert_ne!(data.seeds[i], data.seeds[0]);
+        }
         let target = AnchorTarget {
             a: data.chart.a.clone(),
             r0: data.chart.r.clone(),
