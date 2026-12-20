@@ -141,7 +141,7 @@ impl Ecc2k130BoxPackedProvider {
     }
 }
 
-fn eval_series_at<'a>(_ctx: F2Ctx<'a>, f: &F2Series<'a>, x: &F2mElement) -> F2mElement {
+fn eval_series_at<'a>(f: &F2Series<'a>, x: &F2mElement) -> F2mElement {
     f.eval_at(x)
 }
 
@@ -155,7 +155,7 @@ pub fn eval_series_guarded_at_node(
     node: &F2mElement,
     precision_k: usize,
 ) -> F2mElement {
-    let mut acc = eval_series_at(ctx, &f.truncate(precision_k + 1, ctx), node);
+    let mut acc = eval_series_at(&f.truncate(precision_k + 1, ctx), node);
     let xk1 = if precision_k == usize::MAX {
         ctx.zero()
     } else {
@@ -202,21 +202,21 @@ pub fn branch_bases_at_node(
     node: &F2mElement,
 ) -> Vec<F2mElement> {
     let mut out = Vec::new();
-    out.push(eval_series_at(ctx, &net.t, node));
-    out.push(eval_series_at(ctx, &net.g, node));
+    out.push(eval_series_at(&net.t, node));
+    out.push(eval_series_at(&net.g, node));
     for u in &net.u {
-        out.push(eval_series_at(ctx, u, node));
+        out.push(eval_series_at(u, node));
     }
     for th in &net.theta {
-        out.push(eval_series_at(ctx, th, node));
+        out.push(eval_series_at(th, node));
     }
     for row in &net.theta_pairs {
         for th in row {
-            out.push(eval_series_at(ctx, th, node));
+            out.push(eval_series_at(th, node));
         }
     }
     let lam = lambda_t(&net.t);
-    out.push(eval_series_at(ctx, &lam, node));
+    out.push(eval_series_at(&lam, node));
     out
 }
 
