@@ -1274,6 +1274,45 @@ mod tests {
     }
 
     #[test]
+    fn projected_family_rejects_oversized_branch_space() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::ChartInput;
+        use crate::cryptanalysis::ecc2k130_l12_marks::Mark;
+        use crate::cryptanalysis::ecc2k130_l12_solve::AnchorSeries;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let z = F2mElement::zero(8);
+        let chart = ChartInput {
+            a: z.clone(), r: z.clone(), s: z.clone(), x: z.clone(), y: z.clone(),
+            u0: z.clone(), v0: z.clone(), k: z.clone(),
+        };
+        let s0 = 13usize;
+        let marks: Vec<Mark> = (0..s0)
+            .map(|_| Mark { zeta: z.clone(), chi: z.clone() })
+            .collect();
+        let data = FamilyChartData {
+            chart,
+            columns_xy: vec![(z.clone(), z.clone()); s0],
+            marks,
+            seeds: vec![z.clone(); s0],
+        };
+        let fs = F2Series::zero(ctx, 1);
+        let anchor = AnchorSeries {
+            u: fs.clone(), g: fs.clone(), t: fs.clone(), a: fs.clone(),
+            r0: fs.clone(), s: fs.clone(),
+            e: [fs.clone(), fs.clone(), fs],
+        };
+        let err = projected_family_box_prefix_value(
+            ctx, &data, &anchor, &[],
+            &crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox {
+                ell: 0, len_ell: 1, fixed_high: vec![], axes: vec![1],
+            },
+            1, &[],
+        ).unwrap_err();
+        assert!(err.contains("too large"), "err={err}");
+    }
+
+    #[test]
     fn system_evaluate_recovers_constant_and_ordinate_functions() {
         use crate::binary_ecc::f2m::IrreduciblePoly;
         let irr = IrreduciblePoly::deg_8();
