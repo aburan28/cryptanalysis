@@ -619,14 +619,14 @@ done:
 
 /* r = (a + b) mod q with a, b < q < 2^256: one carry, one conditional
  * subtraction. */
-static void wrho_addmod_q(ca_u256 *r, const ca_u256 *a, const ca_u256 *b, const ca_u256 *q)
+void wrho_addmod_q(ca_u256 *r, const ca_u256 *a, const ca_u256 *b, const ca_u256 *q)
 {
     uint64_t carry = ca_u256_add(r, a, b);
     if (carry || ca_u256_cmp(r, q) >= 0) ca_u256_sub(r, r, q);
 }
 
 /* r = (a - b) mod q with a, b < q < 2^256. */
-static void wrho_submod_q(ca_u256 *r, const ca_u256 *a, const ca_u256 *b, const ca_u256 *q)
+void wrho_submod_q(ca_u256 *r, const ca_u256 *a, const ca_u256 *b, const ca_u256 *q)
 {
     if (ca_u256_sub(r, a, b)) ca_u256_add(r, r, q);
 }
@@ -634,7 +634,7 @@ static void wrho_submod_q(ca_u256 *r, const ca_u256 *a, const ca_u256 *b, const 
 /* Uniform element of [0, m) for m < 2^256, by rejection: draw 256 bits and
  * keep them while below floor(2^256 / m) * m, so every residue of [0, m)
  * occurs equally often.  The rejection probability is below m / 2^256. */
-static void wrho_rng_below_q(ca_rng *rng, ca_u256 *r, const ca_u256 *m)
+void wrho_rng_below_q(ca_rng *rng, ca_u256 *r, const ca_u256 *m)
 {
     ca_u256 all_ones, k, lim;
     all_ones.w[0] = all_ones.w[1] = all_ones.w[2] = all_ones.w[3] = UINT64_MAX;
@@ -646,18 +646,7 @@ static void wrho_rng_below_q(ca_rng *rng, ca_u256 *r, const ca_u256 *m)
     ca_u256_divmod(r, m, NULL, r);
 }
 
-/* Distinguished-point table with 256-bit payloads (ca_htab is 64-bit). */
-typedef struct wrho_ent {
-    uint64_t key; /* hash of the point; 0 marks an empty slot */
-    ca_u256 a, b;
-} wrho_ent;
-
-typedef struct wrho_tab {
-    wrho_ent *e;
-    size_t cap, count, max_count;
-} wrho_tab;
-
-static int wrho_tab_init(wrho_tab *t, size_t expected)
+int wrho_tab_init(wrho_tab *t, size_t expected)
 {
     if (expected > SIZE_MAX / 8) {
         t->e = NULL;
@@ -674,7 +663,7 @@ static int wrho_tab_init(wrho_tab *t, size_t expected)
     return 0;
 }
 
-static void wrho_tab_free(wrho_tab *t)
+void wrho_tab_free(wrho_tab *t)
 {
     free(t->e);
     t->e = NULL;
@@ -683,7 +672,7 @@ static void wrho_tab_free(wrho_tab *t)
 
 /* Returns 0 when the entry was inserted, 1 when a different entry with the
  * same key was found (its payloads are written to *oa, *ob), -1 on OOM. */
-static int wrho_tab_insert(wrho_tab *t, uint64_t key, const ca_u256 *a, const ca_u256 *b,
+int wrho_tab_insert(wrho_tab *t, uint64_t key, const ca_u256 *a, const ca_u256 *b,
                            ca_u256 *oa, ca_u256 *ob)
 {
     if (key == 0) key = 1;
@@ -726,9 +715,29 @@ static int wrho_tab_insert(wrho_tab *t, uint64_t key, const ca_u256 *a, const ca
     }
 }
 
-static size_t wrho_tab_bytes(const wrho_tab *t)
+size_t wrho_tab_bytes(const wrho_tab *t)
 {
     return t->cap * sizeof(wrho_ent);
+}
+
+/* Shared collision resolution for the wide rho (CPU solver and GPU driver):
+ * two walks stored at the same point satisfy [oa]G + [ob]T = [wa]G + [wb]T,
+ * hence x = (oa - wa) / (wb - ob) solves x*base == target when the division
+ * is possible and the candidate verifies.  Returns 1 and writes *x. */
+int cw_rho_resolve_collision(const ca_wgroup *g, const ca_welem *base, const ca_welem *target,
+                             const ca_u256 *q, const ca_u256 *oa, const ca_u256 *ob,
+                             const ca_u256 *wa, const ca_u256 *wb, ca_u256 *x)
+{
+    if (cw_eq(oa, wa) && cw_eq(ob, wb)) return 0;
+    ca_u256 num, den, inv, cand;
+    wrho_submod_q(&num, oa, wa, q);
+    wrho_submod_q(&den, wb, ob, q);
+    if (cw_is_zero(&den)) return 0;
+    if (ca_u256_invmod(&inv, &den, q) != CA_OK) return 0;
+    ca_u256_mulmod(&cand, &num, &inv, q);
+    if (!verify(g, base, target, &cand)) return 0;
+    *x = cand;
+    return 1;
 }
 
 static void wrho_start(const ca_wgroup *g, ca_welem *P, ca_u256 *a, ca_u256 *b,
@@ -854,19 +863,12 @@ ca_status ca_wrho_solve_u256(const ca_wgroup *g, const ca_welem *base, const ca_
                     rc = CA_ERR_NOMEM;
                     goto done;
                 }
-                if (found == 1 && !cw_eq(&oa, &wa[w]) && !cw_eq(&ob, &wb[w])) {
-                    /* oa + ob x = wa + wb x  =>  x = (oa - wa) / (wb - ob) */
-                    ca_u256 num, den, inv, cand;
-                    wrho_submod_q(&num, &oa, &wa[w], q);
-                    wrho_submod_q(&den, &wb[w], &ob, q);
-                    if (!cw_is_zero(&den) && ca_u256_invmod(&inv, &den, q) == CA_OK) {
-                        ca_u256_mulmod(&cand, &num, &inv, q);
-                        ops += 256;
-                        if (verify(g, base, target, &cand)) {
-                            *x = cand;
-                            rc = CA_OK;
-                            goto done;
-                        }
+                if (found == 1) {
+                    ops += 256;
+                    if (cw_rho_resolve_collision(g, base, target, q, &oa, &ob, &wa[w], &wb[w],
+                                                 x)) {
+                        rc = CA_OK;
+                        goto done;
                     }
                 }
                 restart = 1; /* a fresh walk after every distinguished point */
