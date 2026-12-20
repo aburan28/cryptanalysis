@@ -1213,7 +1213,11 @@ mod tests {
             ],
             [
                 F2Series::constant(ctx, 5, &ctx.one()),
-                F2Series::constant(ctx, 5, &F2mElement::from_biguint(&BigUint::from(3u8), 8)),
+                {
+                    let mut v = F2Series::constant(ctx, 5, &F2mElement::from_biguint(&BigUint::from(3u8), 8));
+                    v.coeff[1] = F2mElement::from_biguint(&BigUint::from(7u8), 8);
+                    v
+                },
             ],
         ];
         let masks = 1usize << s0;
