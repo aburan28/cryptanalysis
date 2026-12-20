@@ -160,11 +160,37 @@ struct Gf2Tables {
 }
 
 /// Every modulus's tables, so the many short-lived `Gf2`s a
-/// `KoblitzCurve::mul` builds (one per call) do not rebuild them.
-fn gf2_tables_cache() -> &'static std::sync::Mutex<HashMap<u64, std::sync::Arc<Gf2Tables>>> {
-    static CACHE: std::sync::OnceLock<std::sync::Mutex<HashMap<u64, std::sync::Arc<Gf2Tables>>>> =
-        std::sync::OnceLock::new();
+/// `KoblitzCurve::mul` builds (one per call) do not rebuild them. Keyed by
+/// `(field bits, log-table policy)`: a pipeline that disabled the log table
+/// caches its own entry, so a later pipeline re-enabling it for the same
+/// field is not served the stale empty-table arc.
+fn gf2_tables_cache(
+) -> &'static std::sync::Mutex<HashMap<(u64, bool), std::sync::Arc<Gf2Tables>>> {
+    static CACHE: std::sync::OnceLock<
+        std::sync::Mutex<HashMap<(u64, bool), std::sync::Arc<Gf2Tables>>>,
+    > = std::sync::OnceLock::new();
     CACHE.get_or_init(Default::default)
+}
+
+/// Whether [`Gf2::new`] should build the log/alog inversion table.  Default
+/// `true` (the increment-3 behaviour: a one-time `2^n`-entry build that makes
+/// every individual inversion O(1)).  The binary `run` pipeline sets it false
+/// when its decomposition oracle batches inversions instead — the default
+/// online scan, where the build would not pay for itself against the chain —
+/// and leaves it true for `mitm`, whose pair build does ~n²/2 individual
+/// inversions.  See `ic_run.rs::run_curve`.
+static GF2_LOG_TABLE_ENABLED: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(true);
+
+/// Set the log-table policy for subsequently constructed [`Gf2`]s.  The
+/// binary `run` entry point sets it from the oracle before building the
+/// instance and restores the default afterwards.
+pub fn set_gf2_log_table_enabled(enabled: bool) {
+    GF2_LOG_TABLE_ENABLED.store(enabled, std::sync::atomic::Ordering::Relaxed);
+}
+
+fn gf2_log_table_enabled() -> bool {
+    GF2_LOG_TABLE_ENABLED.load(std::sync::atomic::Ordering::Relaxed)
 }
 
 #[derive(Clone, Debug)]
@@ -252,10 +278,13 @@ impl Gf2 {
             _ => 0,
         };
 
+        // The log-table policy is read once and used for both the cache key
+        // and the build decision, so a single Gf2 construction is consistent.
+        let log_table_enabled = gf2_log_table_enabled();
         let cached = gf2_tables_cache()
             .lock()
             .unwrap_or_else(|e| e.into_inner())
-            .get(&bits)
+            .get(&(bits, log_table_enabled))
             .cloned();
         let mut gf = Self {
             n,
@@ -277,7 +306,7 @@ impl Gf2 {
         };
         if cached.is_none() {
             let (msq, msq_at) = gf.build_msq();
-            let (log, alog) = gf.build_log_alog();
+            let (log, alog) = gf.build_log_alog(log_table_enabled);
             gf.tab = std::sync::Arc::new(Gf2Tables {
                 red: gf.tab.red,
                 msq,
@@ -288,7 +317,7 @@ impl Gf2 {
             gf2_tables_cache()
                 .lock()
                 .unwrap_or_else(|e| e.into_inner())
-                .entry(bits)
+                .entry((bits, log_table_enabled))
                 .or_insert_with(|| gf.tab.clone());
         }
         gf
@@ -298,11 +327,13 @@ impl Gf2 {
     /// generator `g` of `GF(2^n)*`: `alog[i] = g^i`, `log[alog[i]] = i`,
     /// so `a^{-1} = alog[(2^n-1 - log[a]) mod (2^n-1)]` — one lookup pair
     /// instead of the Itoh–Tsujii chain. Built once per field (cached with
-    /// the reduction tables); empty when `n > LOG_TABLE_MAX_N`, where
+    /// the reduction tables); empty when `n > LOG_TABLE_MAX_N` or the caller
+    /// passes `enabled = false` (the batched-inversion pipelines, where the
+    /// one-time `2^n`-entry build would not pay for itself), in which case
     /// [`Self::inv`] falls back to the chain.
-    fn build_log_alog(&self) -> (Vec<u64>, Vec<u64>) {
+    fn build_log_alog(&self, enabled: bool) -> (Vec<u64>, Vec<u64>) {
         let n = self.n;
-        if n <= 1 || n > LOG_TABLE_MAX_N {
+        if !enabled || n <= 1 || n > LOG_TABLE_MAX_N {
             return (Vec::new(), Vec::new());
         }
         let m = (1u64 << n) - 1;
