@@ -228,7 +228,7 @@ fn listing() -> Value {
                      "parameters": [{"name": "m", "means": "2 through 4"}],
                      "needs": "variable-time binary μ4 reference arithmetic; conversion and validation costs are unpriced"},
                     {"name": "subtract-binary-batch", "summands": 2, "regimes": ["char2", "koblitz"],
-                     "parameters": [{"name": "block", "means": "batch size 1..4096, default 32"},
+                     "parameters": [{"name": "block", "means": "batch size 1..4096, default 128; larger amortizes the per-block batch inversion (faster) but coarsens early termination (higher S), 32 is the lowest-S arm"},
                                     {"name": "lazy", "means": "1 (default) to finish only candidate ordinates; 0 for full batch"}]},
                     {"name": "mitm", "summands": "2 or 3", "regimes": ["prime", "char2", "koblitz", "fp2"],
                      "parameters": [{"name": "native_setup_pricing", "means": "0 or1, default0; whole native setup with observed arithmetic diagnostics"},{"name": "negation_folded", "means": "1 to halve the table's additions"},

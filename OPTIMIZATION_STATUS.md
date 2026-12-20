@@ -329,6 +329,52 @@ algorithm, answers and verified replay unchanged). Ratchet: the in-memory IC
 pipeline is ~93% fewer instructions per run than increment 2 at the profiled
 size.
 
+## Increment 8 (2026-12-19): larger scan block amortizes the per-block inversion (PR pending, stacked on increment 7 / PR #3101)
+
+**Question:** after increment 7 the scan dominates: `Simd512::kernel` ~18%,
+`BinarySubtractOracle::decompose` ~18%, and the inversion pair
+`Gf2::batch_inv_clmul` + `Gf2::inv_clmul` ~30%. The inversion is one chain
+inversion per block (Montgomery over the 8 SIMD lane products), and `block` is
+a tunable oracle parameter (1..4096, default 32). A larger block amortizes that
+one inversion over more points.
+
+**Change:** the `subtract-binary-batch` default `block` 32 → 128 (and the bench
+catalog description updated to match). One chain inversion per block regardless
+of size, so 128 amortizes it over 4× the points.
+
+**Measured (degree 23, same toolchain, 3 alternating pairs, `--oracle
+subtract-binary-batch:block=N` to isolate the variable):**
+
+| block | instructions | S | verified |
+|---|---|---|---|
+| 32 (increment-7 default) | ~550M (547M – 557M) | 1.082–1.083e3 | true |
+| **128 (new default)** | **~425M (424M – 426M)** | 1.097e3 | true |
+| **reduction** | **~23%** | +1.4% | |
+
+Cumulative from increment 2: ~7.68B → ~425M ≈ **94%**.
+
+**Trade-off (recorded for the owner):** the coarser early termination processes
+more points in the hit block, and all computed lanes are charged, so `S` rises
+~1.4% (1.082e3 → 1.097e3) — the first increment to raise S. The recovered log,
+`verified`, and the answer are unchanged; this loop targets wall time, where
+−23% instructions is the win. `block=32` (or smaller) is the finer, lower-S arm
+and stays selectable; raise the block for speed, lower it for S stability.
+
+**Correctness:** the default run recovers the same log — `verified=true`
+(scalar replay); 8 binary_subtract/ic_run + 39 cli::tools::ic + 5
+binary_subtract production_controls tests pass; clippy-neutral (42 pre-existing
+`-D warnings` on base, 0 added, none in the changed files).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_framework/binary_subtract.rs` — default `block`
+  32 → 128 with rationale; parameter doc updated.
+- `suite/src/cli/tools/ic/bench.rs` — bench catalog block description updated.
+
+**Class:** engineering (instructions fell ~23%, wall falls with them; the S
+rises ~1.4% as the documented cost of coarser early termination; algorithm,
+answer and verified replay unchanged). Ratchet: the in-memory IC pipeline is
+~94% fewer instructions per run than increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
