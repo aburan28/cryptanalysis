@@ -14,7 +14,7 @@ Prior work read first: OPTIMIZATION_STATUS.md (Rust IC pipeline only) and benchm
 
 ## Change 1 (committed): Montgomery row updates in dense_solve_rowops for odd q >= 2^63
 The q >= 2^63 fallback (Shoup needs q < 2^63) did a `ca_mulmod` (a `__umodti3` call) per matrix entry. Now the per-row factor is converted once to Montgomery form and each entry is a Montgomery product with mask-based corrections (`mont_submul`); the pivot-row normalisation uses the same path. Same residues, exact arithmetic.
-- Identity: microbench solution-vector hash 12dd6f0517b66e2b (dense only) / 00bba4c5e9cffbfe-class combined hash unchanged (6a4b0668946aa3b6 in the run.py hash column before and after, all 9+9+9 runs). ctest 25/25 incl. `linalg`.
+- Identity: microbench solution-vector hash 12dd6f0517b66e2b (dense-only mode) before and after; the run.py hash column (6a4b0668946aa3b6) is identical in all 27 runs. ctest 25/25 incl. `linalg`.
 - Speed (interleaved A/B, 9 pairs, raw/ab_dense_c1.txt): whole dense microbench median 0.9357 s -> 0.2811 s (ratio 0.300; the q = 2^63+29 rows dominate: 0.181 s -> 0.048 s at n = 384, about 3.8x). The q < 2^63 rows are untouched (their Shoup/Crout path is unchanged and measures within noise).
 - This path is only taken when the modulus is >= 2^63; it is a niche (not on the default ECDLP/IC hot path), so the end-to-end harness is unaffected.
 
