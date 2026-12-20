@@ -73,12 +73,29 @@ so it is inside the repo's authorized target scope.
 - Verify a recovered d: `ca wide rho`-style scalar replay — the solvers already verify [d]G == Q before returning; for the record, re-run the C library's verify or the suite's checker.
 
 ## Runs in flight
-- None on Runpod (all curve125 pods deleted 2026-12-20 ~02:50Z; the user's
-  ecc2k130-contrib worker qvv79x4cb86xg9 on RTX 5090 keeps running — not
-  ours to manage). No long solve started yet: fleet size is an owner
-  decision (cost model below).
-- Local GPUs co-tenanted: ECC2K-130 walk pid 3030 on RTX PRO 4500, vLLM
-  pid 8409 on RTX PRO 6000.
+- **wrx90 durable runs (launched 2026-12-19 19:50 PST, 2026-12-20 ~03:50Z)**:
+  `exp list | grep curve125-wrx90` — two checkpointed wide-rho walks on the
+  local Blackwell GPUs, target = the round-34945012 fixture Q:
+  - `curve125-wrx90-d0`: device 0 (RTX PRO 6000 Max-Q, vLLM co-tenant,
+    ~9.7e8 steps/s measured), seed 34945012, checkpoint
+    ~/curve125-runs/d0.ckpt (hourly), log ~/curve125-runs/d0.log,
+    PID 70224 at launch. Manage: `exp status/logs/stop curve125-wrx90-d0`.
+  - `curve125-wrx90-d1`: device 1 (RTX PRO 4500, ECC2K-130 co-tenant,
+    ~6.1e8 steps/s), seed 34945013, checkpoint ~/curve125-runs/d1.ckpt,
+    log ~/curve125-runs/d1.log, PID 71156 at launch.
+  Both survive reboot (enabled units, auto-resume); binary
+  ~/curve125-runs/ca built from branch head 586b41e199 (CUDA 13.5, W=8).
+  ETA at combined ~1.6e9 steps/s: ~46-81 years for 2.3e18-4.1e18 ops —
+  wrx90 is free but slow; it is the baseline layer under any Runpod burst
+  and the kernel-restructuring target. If the owner re-targets to a later
+  round's Q, stop both (`exp stop`), edit the --h args, restart (the
+  checkpoint identity includes the target, so old checkpoints are simply
+  rejected; only minutes of progress are lost).
+- CI: workflow run 50577626636 (`curve125 wrx90 solve`, push-triggered
+  from test/curve125-wrx90) was queued at 03:50Z behind the busy wrx90
+  runner farm; workers cycle in minutes, so it should start soon.
+- No Runpod pods (all deleted 2026-12-20 ~02:50Z; the user's
+  ecc2k130-contrib worker qvv79x4cb86xg9 keeps running — not ours).
 
 ## Runpod v2 migration + pilot facts (2026-12-20)
 - REST v1 retired 2026-11-15. `cloud/runpod_pod.py` migrated to
