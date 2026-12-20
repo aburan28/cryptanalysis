@@ -88,7 +88,7 @@ so it is inside the repo's authorized target scope.
 - If OOM kills resume in the slice, downsize again or raise the slice cap
   (owner decision; the resource rule is to shrink footprints first).
 
-## eccp-109 Runpod fleet (launched 2026-12-20 ~05:30Z)
+## eccp-109 Runpod fleet (launched 2026-12-20 ~05:30Z; 20/20 solving ~07:50Z)
 - Owner approved: solve eccp-109 (Certicom 1997 Level I, re-run daily by
   ecdlp.live; p = 0x1bd579792b380b5b521e6d9fb599, 109-bit prime subgroup,
   work ~2^54 ops) on Runpod while wrx90 keeps grinding curve125.
@@ -111,6 +111,20 @@ so it is inside the repo's authorized target scope.
   direct+proxy on a test pod (account key registration works).
 - Slim build tree verified: /var/tmp/slim (CMakeLists+cmake+src+include+
   cuda+tools) configures and builds `ca` standalone; git optional.
+- **Fleet state (~07:50Z)**: 20 pods solving — 5x RTX 5090 ($0.69/hr) +
+  15x RTX 4090 ($0.34/hr; the 5090 community went capacity-400 mid-
+  launch, so the fallthrough landed 4090s), ~$8.55/hr combined.
+  Manage: `fleet.py status --detail` / `fleet.py stop` (driver at
+  /var/tmp/opencode/eccp109-fleet/, state.json beside it). Two proxy-only
+  pods (fleet-01/13) rejected the piped-ssh ship (PTY error) and were
+  terminated; capacity for new pods is currently exhausted (both types
+  400), so 20 is the fleet.
+- Driver bugs found and fixed en route: urllib 403 (site blocks the
+  default UA — send a User-Agent); 12 MB base64 ship argument exceeded
+  the per-arg limit (pipe the tarball over ssh stdin); the adopted-pod
+  probe `pgrep -f 'wide gpu-rho'` matched the probe's own shell (bracket
+  trick `ca[ ]wide` + HAVE_LOG file check now); launch records kept pod
+  ids through failures.
 
 ## Runs in flight
 - **wrx90 durable runs (launched 2026-12-19 19:50 PST, 2026-12-20 ~03:50Z)**:
