@@ -2707,6 +2707,16 @@ mod tests {
         let (_, order_bound) =
             crate::cryptanalysis::ecc2k130_l12_cost::ecc2k130_degree_order_bound();
         assert!(rep.max_box_volume < order_bound);
+        let boxes_b = partition_digit_boxes(
+            &BigUint::from(cols.b), cols.b, cols.d as usize,
+        ).unwrap();
+        assert_eq!(boxes_b.len(), 1);
+        assert_eq!(boxes_b[0].axes, vec![cols.b, 1]);
+        let rep_b =
+            profile_box_resource(&provider, PrefixShift::Zero, &boxes_b[0]).unwrap();
+        assert!(rep_b.max_variables > rep.max_variables);
+        assert_eq!(rep_b.max_axis_len, cols.b);
+        assert!(rep_b.max_box_volume >= rep.min_box_volume);
         eprintln!(
             "real profile resource(N=1,Zero): edge_terms={} packed_terms={} max_vars={} min_box_volume={} max_box_volume={} max_axis={}",
             rep.edge_terms, rep.packed_terms, rep.max_variables,
