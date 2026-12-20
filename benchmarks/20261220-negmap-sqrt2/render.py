@@ -33,12 +33,19 @@ def aggregate():
     rows = []
     for bits in sorted(by_bits):
         d = by_bits[bits]
-        speedup = d["base"] / d["neg"]
+        # Aggregate consistently in the S unit: S is defined per instance as
+        # ops/sqrt(n_i), so the pooled figure is the MEAN of per-instance S
+        # (each normalised by its own order), and the speedup is the ratio of
+        # those means. A sum-based ratio (Σops_base/Σops_neg) is a different,
+        # order-weighted quantity and would not match the S columns.
+        s_base = d["sb"] / d["n"]
+        s_neg = d["sn"] / d["n"]
+        speedup = s_base / s_neg
         rows.append({
             "bits": bits,
-            "s_base": d["sb"] / d["n"],
-            "s_neg": d["sn"] / d["n"],
-            "ratio": d["neg"] / d["base"],
+            "s_base": s_base,
+            "s_neg": s_neg,
+            "ratio": s_neg / s_base,
             "speedup": speedup,
             "pct_sqrt2": 100.0 * speedup / SQRT2,
             "restarts": d["rst"],
@@ -67,10 +74,16 @@ def svg(rows):
 
 
 def pdf(rows):
-    from reportlab.lib.pagesizes import letter
-    from reportlab.lib import colors
-    from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
-    from reportlab.lib.styles import getSampleStyleSheet
+    try:
+        from reportlab.lib.pagesizes import letter
+        from reportlab.lib import colors
+        from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
+        from reportlab.lib.styles import getSampleStyleSheet
+    except ImportError:
+        raise SystemExit(
+            "render.py needs reportlab for report.pdf: pip install reportlab "
+            "(confirm.svg is written without it)."
+        )
 
     styles = getSampleStyleSheet()
     doc = SimpleDocTemplate(str(HERE / "report.pdf"), pagesize=letter)

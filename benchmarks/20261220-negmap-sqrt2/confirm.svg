@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="264" font-family="sans-serif">
 <rect width="640" height="264" fill="#ffffff"/>
 <text x="20" y="30" font-size="16" font-weight="bold">Negation-map rho: % of the sqrt(2) ceiling kept</text>
-<text x="20" y="76" font-size="13">16-bit  speedup 1.147x</text>
+<text x="20" y="76" font-size="13">16-bit  speedup 1.139x</text>
 <rect x="220" y="60" width="360" height="22" fill="#e8e8ef"/>
-<rect x="220" y="60" width="291.9" height="22" fill="#4c6ef5"/>
+<rect x="220" y="60" width="290.0" height="22" fill="#4c6ef5"/>
 <line x1="580" y1="57" x2="580" y2="85" stroke="#c03030" stroke-width="2"/>
 <text x="586" y="76" font-size="12" fill="#c03030">full sqrt2</text>
-<text x="226" y="76" font-size="12" fill="#ffffff">81.1%</text>
-<text x="20" y="122" font-size="13">18-bit  speedup 1.356x</text>
+<text x="226" y="76" font-size="12" fill="#ffffff">80.5%</text>
+<text x="20" y="122" font-size="13">18-bit  speedup 1.353x</text>
 <rect x="220" y="106" width="360" height="22" fill="#e8e8ef"/>
-<rect x="220" y="106" width="345.2" height="22" fill="#4c6ef5"/>
+<rect x="220" y="106" width="344.4" height="22" fill="#4c6ef5"/>
 <line x1="580" y1="103" x2="580" y2="131" stroke="#c03030" stroke-width="2"/>
 <text x="586" y="122" font-size="12" fill="#c03030">full sqrt2</text>
-<text x="226" y="122" font-size="12" fill="#ffffff">95.9%</text>
-<text x="20" y="168" font-size="13">20-bit  speedup 1.303x</text>
+<text x="226" y="122" font-size="12" fill="#ffffff">95.7%</text>
+<text x="20" y="168" font-size="13">20-bit  speedup 1.312x</text>
 <rect x="220" y="152" width="360" height="22" fill="#e8e8ef"/>
-<rect x="220" y="152" width="331.8" height="22" fill="#4c6ef5"/>
+<rect x="220" y="152" width="334.1" height="22" fill="#4c6ef5"/>
 <line x1="580" y1="149" x2="580" y2="177" stroke="#c03030" stroke-width="2"/>
 <text x="586" y="168" font-size="12" fill="#c03030">full sqrt2</text>
-<text x="226" y="168" font-size="12" fill="#ffffff">92.2%</text>
-<text x="20" y="214" font-size="13">22-bit  speedup 1.197x</text>
+<text x="226" y="168" font-size="12" fill="#ffffff">92.8%</text>
+<text x="20" y="214" font-size="13">22-bit  speedup 1.172x</text>
 <rect x="220" y="198" width="360" height="22" fill="#e8e8ef"/>
-<rect x="220" y="198" width="304.8" height="22" fill="#4c6ef5"/>
+<rect x="220" y="198" width="298.3" height="22" fill="#4c6ef5"/>
 <line x1="580" y1="195" x2="580" y2="223" stroke="#c03030" stroke-width="2"/>
 <text x="586" y="214" font-size="12" fill="#c03030">full sqrt2</text>
-<text x="226" y="214" font-size="12" fill="#ffffff">84.7%</text>
+<text x="226" y="214" font-size="12" fill="#ffffff">82.9%</text>
 </svg>
