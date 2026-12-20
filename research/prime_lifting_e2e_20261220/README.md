@@ -1,8 +1,9 @@
 # Prime-field lifting E2E and non-generic ECDLP search
 
-Status: finite coordinate-only Xedni and hashed-tensor E2E controls complete; two bounded lifting-relation
-screens are null. The published hashed-tensor algorithm's asymptotic and practical performance claims remain
-separate validation obligations. Tracking branch `research/prime-lifting-e2e-20261220`.
+Status: finite coordinate-only Xedni E2E controls complete and two bounded lifting-relation screens null.
+The hashed-tensor E2E artifacts are archived after the owner excluded that paper from the practical search.
+Active work uses concrete charged relation-solving measurements. Tracking branch
+`research/prime-lifting-e2e-20261220`.
 `docs/ACTIVE.md` is reserved by Conductor T-764, so its task line is deferred. All empirical statements
 are `[pcc:unverified]`.
 

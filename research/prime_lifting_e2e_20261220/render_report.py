@@ -210,12 +210,12 @@ def main():
     s.append('<rect x="70" y="1750" width="1460" height="150" rx="22" fill="#fff6e8" stroke="#dfb779" stroke-width="2"/>')
     text(s, 105, 1802, "Xedni decision", 27, "#78511e", 700)
     text(s, 105, 1842, "Keep the lifting E2E machinery; close only the frozen N=8/N=12 construction scopes.", 23, "#423522")
-    text(s, 105, 1877, "No new lifting mechanism was found. The non-generic tensor evidence continues below.", 23, "#8a4037", 700)
+    text(s, 105, 1877, "No new lifting mechanism was found. Archived tensor correctness artifacts follow below.", 23, "#8a4037", 700)
     text(s, 70, 1942, "Xedni sources: raw/{e2e-p67,hilbert,hilbert-n12}; lifting obstruction record. Tensor sources appear below.", 17, "#637087")
 
     line(s, 70, 1990, 1530, 1990, "#b8c3d2", 2)
-    text(s, 70, 2050, "Non-generic hashed-factor-base Boolean tensor E2E", 36, "#132238", 700)
-    text(s, 70, 2085, "Published expected-subexponential algorithm (ePrint 2026/3187); finite implementation controls below", 21, "#5c697d")
+    text(s, 70, 2050, "Archived hashed-tensor E2E (excluded from practical search)", 34, "#132238", 700)
+    text(s, 70, 2085, "Finite correctness artifacts retained; owner excluded ePrint 2026/3187 from candidate selection", 21, "#5c697d")
     tensor_labels = ["target coordinates", "hashed factor bases", "BTN decomposition", "relations + linear algebra", "certificate replay"]
     for i, label in enumerate(tensor_labels):
         x = 70 + i * (box_w + gap)
@@ -228,12 +228,12 @@ def main():
     tensor_panel(s, 70, 2230, 710, tensor5, "F5: complete six-target control", "order 7 | seed 1 | two identical reports + separate replay")
     tensor_panel(s, 820, 2230, 710, tensor67, "F67: complete 52-target control", "order 53 | seed 20261222 | two identical reports + separate replay")
 
-    panel(s, 70, 2505, 1460, 190, "Recursive-backend boundary", "Both E2E panels used exact Functional finite-size fallback; neither exercised the Recursive backend")
+    panel(s, 70, 2505, 1460, 190, "Why this lead is excluded", "Only Functional finite-size fallback was exercised; practical Recursive admission remains inaccessible")
     text(s, 105, 2610, "Normal admission: root_u = lambda / (128*1024); u = 0 rejects recursion.", 22, "#27344a")
-    text(s, 105, 2648, "A necessary condition for u >= 1 is lambda >= 131,072. Practical performance remains unmeasured.", 22, "#8a4037", 700)
+    text(s, 105, 2648, "Owner decision: exclude this asymptotic-only source from practical candidate selection.", 22, "#8a4037", 700)
     text(s, 105, 2680, "Charged steps are diagnostics, not calibrated Xedni comparisons, wall times, or a rho speedup.", 18, "#637087")
     text(s, 70, 2735, "Tensor source: ePrint 2026/3187 | implementation: bindings/rust/hashed-ecdl-tensor | raw/tensor-e2e-{p5,p67}", 17, "#637087")
-    text(s, 70, 2770, "Standing: [pcc:unverified]. The paper's asymptotic claim is attributed to its authors; these panels establish finite E2E correctness.", 17, "#637087")
+    text(s, 70, 2770, "Standing: [pcc:unverified]. These panels are archived E2E correctness artifacts, not an active algorithm candidate.", 17, "#637087")
     s.append("</svg>")
     svg = ROOT / "REPORT.svg"
     svg.write_text("\n".join(s) + "\n")

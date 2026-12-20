@@ -1,10 +1,9 @@
 # Prime-field E2E and non-generic relation algorithms
 
-Status: the native Xedni lifting and hashed-tensor pipelines pass their finite coordinate-only controls.
-The N=8 development and fresh N=12 lifting-relation screens are bounded nulls. The hashed-tensor source
-paper claims an expected subexponential non-generic prime-field ECDLP algorithm; this study adds exhaustive
-E2E validation of its existing native implementation, not an independent asymptotic proof or speedup.
-Every empirical statement here is `[pcc:unverified]`.
+Status: the native Xedni lifting pipeline passes its finite coordinate-only control, and the N=8/N=12
+lifting-relation screens are bounded nulls. The hashed-tensor E2E artifacts are archived: the owner excluded
+ePrint 2026/3187 from the practical candidate search. Active work concerns practical prime-field relation
+solving with concrete charged measurements. Every empirical statement here is `[pcc:unverified]`.
 
 ## Question and implementation
 
@@ -58,7 +57,10 @@ The two N=8 raw reports have SHA-256
 `00bd50488dbd10df25239cf53e9f8635cb87e148727d108d3e2a1f2462130016`. NAS manifests under `raw/` bind
 these bytes, and remote verification passed for all six files.
 
-## Hashed-factor-base Boolean tensor algorithm
+## Archived hashed-tensor machinery (excluded from practical search)
+
+The owner excluded ePrint 2026/3187 from practical candidate selection on 2026-12-20. This section retains
+only the completed E2E implementation and finite evidence; it is not an active algorithm lead.
 
 [Akshima et al., ePrint 2026/3187](https://eprint.iacr.org/2026/3187) claims expected classical time
 `2^(O(b/(log b)^(1/4)))` for b-bit prime-field ECDLP, asymptotically below the generic square-root bound

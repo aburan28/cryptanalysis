@@ -196,11 +196,11 @@
 <rect x="70" y="1750" width="1460" height="150" rx="22" fill="#fff6e8" stroke="#dfb779" stroke-width="2"/>
 <text x="105" y="1802" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#78511e" text-anchor="start">Xedni decision</text>
 <text x="105" y="1842" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#423522" text-anchor="start">Keep the lifting E2E machinery; close only the frozen N=8/N=12 construction scopes.</text>
-<text x="105" y="1877" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#8a4037" text-anchor="start">No new lifting mechanism was found. The non-generic tensor evidence continues below.</text>
+<text x="105" y="1877" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#8a4037" text-anchor="start">No new lifting mechanism was found. Archived tensor correctness artifacts follow below.</text>
 <text x="70" y="1942" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Xedni sources: raw/{e2e-p67,hilbert,hilbert-n12}; lifting obstruction record. Tensor sources appear below.</text>
 <line x1="70" y1="1990" x2="1530" y2="1990" stroke="#b8c3d2" stroke-width="2"/>
-<text x="70" y="2050" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="700" fill="#132238" text-anchor="start">Non-generic hashed-factor-base Boolean tensor E2E</text>
-<text x="70" y="2085" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#5c697d" text-anchor="start">Published expected-subexponential algorithm (ePrint 2026/3187); finite implementation controls below</text>
+<text x="70" y="2050" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#132238" text-anchor="start">Archived hashed-tensor E2E (excluded from practical search)</text>
+<text x="70" y="2085" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#5c697d" text-anchor="start">Finite correctness artifacts retained; owner excluded ePrint 2026/3187 from candidate selection</text>
 <rect x="70" y="2120" width="260" height="82" rx="16" fill="#e9eef9" stroke="#7896c5" stroke-width="2"/>
 <text x="200.0" y="2169" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#294f7d" text-anchor="middle">target coordinates</text>
 <line x1="335" y1="2161" x2="357" y2="2161" stroke="#6f87a8" stroke-width="3"/>
@@ -242,11 +242,11 @@
 <text x="1283.3333333333333" y="2425" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#637087" text-anchor="start">replay steps</text>
 <text x="850" y="2456" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#6a5b43" text-anchor="start">Functional: 52 rows | recursive calls: 0 | errors: 0</text>
 <rect x="70" y="2505" width="1460" height="190" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
-<text x="100" y="2553" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Recursive-backend boundary</text>
-<text x="100" y="2583" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">Both E2E panels used exact Functional finite-size fallback; neither exercised the Recursive backend</text>
+<text x="100" y="2553" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Why this lead is excluded</text>
+<text x="100" y="2583" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">Only Functional finite-size fallback was exercised; practical Recursive admission remains inaccessible</text>
 <text x="105" y="2610" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#27344a" text-anchor="start">Normal admission: root_u = lambda / (128*1024); u = 0 rejects recursion.</text>
-<text x="105" y="2648" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#8a4037" text-anchor="start">A necessary condition for u &gt;= 1 is lambda &gt;= 131,072. Practical performance remains unmeasured.</text>
+<text x="105" y="2648" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#8a4037" text-anchor="start">Owner decision: exclude this asymptotic-only source from practical candidate selection.</text>
 <text x="105" y="2680" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">Charged steps are diagnostics, not calibrated Xedni comparisons, wall times, or a rho speedup.</text>
 <text x="70" y="2735" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Tensor source: ePrint 2026/3187 | implementation: bindings/rust/hashed-ecdl-tensor | raw/tensor-e2e-{p5,p67}</text>
-<text x="70" y="2770" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Standing: [pcc:unverified]. The paper's asymptotic claim is attributed to its authors; these panels establish finite E2E correctness.</text>
+<text x="70" y="2770" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Standing: [pcc:unverified]. These panels are archived E2E correctness artifacts, not an active algorithm candidate.</text>
 </svg>

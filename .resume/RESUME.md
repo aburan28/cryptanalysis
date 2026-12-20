@@ -9,12 +9,10 @@ Worktree: `/home/adamburan/work/wt-prime-lifting-e2e-20261220`.
 
 ## Lead / hypothesis
 
-The active non-generic lead is the hashed-factor-base Boolean tensor network algorithm in ePrint
-2026/3187, *A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm*. Its native implementation
-already exists under `bindings/rust/hashed-ecdl-tensor`, including compact encodings, original tensor
-relation search, algebraic certificates and replay. The current task adds exhaustive coordinate-only target
-custody and separate report replay. The source's subexponential bound and practical performance remain
-separate obligations; the finite control tests correctness only.
+The owner excluded ePrint2026/3187 and its Recursive backend from the practical candidate search on
+2026-12-20. The tensor E2E code and F5/F67 reports are archived correctness artifacts only. Active work
+returns to practical prime-field relation solving with concrete charged measurements on growing instances.
+No asymptotic-only proposal is admitted as a practical lead.
 
 ## Spec
 
@@ -84,13 +82,14 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Preserve F67 raw manifests and update `REPORT.md`, SVG/PDF/PNG and renderer with F5/F67 tensor results,
-   primary-source attribution and the zero-recursive-call limitation. Commit/push and checkpoint.
-2. Update draft PR#3108 with194 passing tensor tests,6/6 F5 and52/52 F67 coordinate controls, strict
-   Clippy/MSRV status and the four pre-existing Rustdoc failures. Keep performance claims open.
-3. Future work: independently audit general tensor correctness/complexity and admit a meaningful Recursive
-   backend control or document its source-guard inaccessibility. Any practical comparison needs fresh sizes,
-   complete setup/query accounting and matched same-target rho.
+1. Commit/push the owner's exclusion in the report, visual, session log and PR. Retain tensor source/tests/raw
+   artifacts as archived correctness machinery with no further tensor runs.
+2. Select practical prime-field relation-solving work using concrete charged measurements on growing
+   instances. Require complete E2E correctness and improvement over the current index-calculus baseline;
+   use matched same-target rho for any speedup claim. Do not admit asymptotic-only proposals.
+3. Candidate review includes the existing Xedni collector, prime-field algebraic decomposition engines and
+   native constraint/propagator machinery. Freeze a protocol only after naming a practical mechanism,
+   baseline, observable cost and falsifier.
 
 Completed F67 replay commands:
 
@@ -125,6 +124,6 @@ matched same-target rho under a separate protocol.
 
 ## Open questions
 
-Does the exhaustive tensor evaluator expose any missing certificate/replay link? Can a larger admitted
-control exercise the actual Recursive backend within honest resource bounds? Independent general correctness
-and complexity validation of ePrint2026/3187 remain open even if the tiny E2E panel passes.
+Which practical relation collector or decomposition engine can show a measured full-cost improvement on
+growing prime-field instances? The current baseline and exact E2E controls are available. No successor has
+been selected since the owner excluded the tensor-paper lead.

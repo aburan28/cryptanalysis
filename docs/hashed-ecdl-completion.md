@@ -1,5 +1,8 @@
 # Full tensor implementation workstream
 
+Owner decision (2026-12-20): ePrint 2026/3187 is excluded from the practical candidate search. This document
+and its E2E controls are archived implementation evidence, not an active research lead.
+
 The user's scope is the complete Bochum algorithm in both crypto and
 cryptanalysis, including the compact encoder and contraction backend, without
 ending at a toy generic reduction. The earlier reference is preserved.
