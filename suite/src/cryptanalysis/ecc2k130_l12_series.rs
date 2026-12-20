@@ -167,6 +167,22 @@ impl<'a> F2Series<'a> {
         self.coeff.get(i)
     }
 
+    /// Equality in the quotient `K[[X]]/(X^{n+1})`: the first `n+1`
+    /// coefficients agree, matching Lean `cut_quotient_eq_iff`.
+    pub fn equivalent_cut(&self, other: &Self, n: usize) -> bool {
+        for i in 0..=n {
+            let a = self.coeff.get(i);
+            let b = other.coeff.get(i);
+            match (a, b) {
+                (Some(x), Some(y)) if x != y => return false,
+                (Some(x), None) if !x.is_zero() => return false,
+                (None, Some(y)) if !y.is_zero() => return false,
+                _ => {}
+            }
+        }
+        true
+    }
+
     /// Evaluate the truncated polynomial at a scalar field element.
     pub fn eval_at(&self, x: &F2mElement) -> F2mElement {
         let mut acc = self.ctx.zero();
@@ -324,6 +340,27 @@ mod tests {
         );
         assert_eq!(f.eval_at(&x), expected);
         assert_eq!(f.eval_at(&ctx.zero()), f.coeff[0]);
+    }
+
+    #[test]
+    fn series_truncation_and_cut_equivalence_follow_lean_cut_quotient() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let c = |v: u8| F2mElement::from_biguint(&num_bigint::BigUint::from(v), 8);
+        let f = F2Series::from_coeffs(ctx, vec![c(1), c(2), c(3), c(4), c(5)]);
+        let g = F2Series::from_coeffs(ctx, vec![c(1), c(2), c(3), c(9)]);
+        let h = F2Series::from_coeffs(ctx, vec![c(1), c(2)]);
+        assert!(f.equivalent_cut(&g, 2));
+        assert!(!f.equivalent_cut(&g, 3));
+        assert!(f.equivalent_cut(&h, 1));
+        assert!(!f.equivalent_cut(&h, 2));
+        let padded = h.truncate(5, ctx);
+        assert!(padded.equivalent_cut(&f, 1));
+        assert!(padded.coeff[2..].iter().all(F2mElement::is_zero));
+        let truncated = f.truncate(3, ctx);
+        assert_eq!(truncated.coeff, vec![c(1), c(2), c(3)]);
+        assert!(f.equivalent_cut(&truncated, 2));
+        assert!(!f.equivalent_cut(&truncated, 3));
     }
 
     #[test]
