@@ -1538,6 +1538,8 @@ mod tests {
         }
         let proj_y = project_recover_at_one(ctx, &y0, &ys5, &branch_y, 5).unwrap();
         assert_eq!(proj_y, y0[1]);
+        let sys_y = system_evaluate(ctx, &y0, &ys5, &branch_y, 2).unwrap();
+        assert_eq!(sys_y, y0[1]);
         // Nonconstant product Y_1*Y_2 (ordinate monomial of height 4) on the
         // real s0=11 family: the branch-wise product series must recover
         // y0_1*y0_2 through the Project weights.
@@ -1546,6 +1548,13 @@ mod tests {
             let b = (m >> 2) & 1 == 1;
             branch_y2.push(ys5[2][usize::from(b)].clone());
         }
+        let branch_sum: Vec<F2Series<'_>> = branch_y
+            .iter()
+            .zip(branch_y2.iter())
+            .map(|(a, b)| a.add(b))
+            .collect();
+        let sys_sum = system_evaluate(ctx, &y0, &ys5, &branch_sum, 2).unwrap();
+        assert_eq!(sys_sum, ctx.add(&y0[1], &y0[2]));
         let branch_prod: Vec<F2Series<'_>> = branch_y
             .iter()
             .zip(branch_y2.iter())
