@@ -327,11 +327,6 @@ mod tests {
             if t == 0 {
                 // build 0 = tabulate c (R.update (R.update R.seed))
                 let mut out = vec![ctx.zero(); 55];
-                let get = |m: i64, kk: i64| -> F2mElement {
-                    let idx = (m - cm + 2) as usize % 5;
-                    let idxj = (kk - ck + 5) as usize % 11;
-                    out[idx * 11 + idxj].clone()
-                };
                 for i in 0..5 {
                     for j in 0..11 {
                         let m = cm + i as i64 - 2;

@@ -507,8 +507,6 @@ pub fn evaluate_profile_box_f2m_conditioned_parallel(
     let mut combos: Vec<Vec<(usize, i64)>> = vec![Vec::new()];
     while let Some(axis) = variable_axes.pop() {
         let mut next = Vec::with_capacity(combos.len() * bx.axes[axis] as usize);
-        let low = bx.axes.iter().map(|_| 0).sum::<u64>() as i64; // placeholder overwritten below
-        let _ = low;
         // DigitBox axes use low 0 in packed terms; callers pass digit box with
         // zero-based axes, matching partition_digit_boxes.
         for prefix in &combos {
