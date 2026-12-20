@@ -683,7 +683,7 @@ loop shrank; algorithm, answer, S and verified replay unchanged). Ratchet:
 the in-memory IC pipeline is ~96.7% fewer instructions per run than
 increment 2 at the profiled size.
 
-## Increment 15 (2026-12-20): add-calibration samples 20k → 10k, gated on measured S-stability (PR pending, stacked on increment 14 / PR #3117)
+## Increment 15 (2026-12-20): add-calibration samples 20k → 10k, gated on measured S-stability (PR #3118, stacked on increment 14 / PR #3117)
 
 **Question:** `calibrate_group`'s addition loop (20k sequential samples, one
 inversion each ≈ 15.6M instructions ≈ 6.2% of the run) measures
