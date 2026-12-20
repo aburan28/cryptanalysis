@@ -70,10 +70,12 @@ controls, exact ranks and two byte-identical reports.
   replay of both. Raw SHA-256 `fcae09192ddccdb71851f1d109ebd72532c6d2384ff044f110eeae1fa5f14270`.
   Aggregate solver/replay work872816/6437;78 relations; all rows used Functional backend with zero public
   contractions and zero recursive calls. This is finite machinery evidence only. `[pcc:unverified]`
-- F67 scaling protocol/input are frozen for52 targets, seed20261222 and the unchanged binary. No F67 report
-  has run. `TENSOR-SCALING-INSTRUMENT.json` binds protocol SHA-256
-  `6bdfeecc83dd5cbb712f6ed5b6fcc11560b236de5ba5349360adfb73087d1f00` and input SHA-256
-  `ded7cf1fff8dfa9dc65085f0507ebe1c5ca125c245f1b05d597669d05611a438`.
+- Frozen F67 tensor control completed52/52 with zero solver/replay errors, byte-identical reports and
+  separate replay of both. Raw SHA-256 `276f6ceaddc4158b87674e3bc1bc1f55dfbcb7f542e212f74ee9e3bc4713f634`.
+  Aggregate solver/replay work212169737/184214;2136 relations; all52 rows used Functional backend with zero
+  recursive calls. `[pcc:unverified]`
+- F67 protocol/input/instrument are complete and raw files are NAS-backed. Both tensor panels are finite
+  correctness controls; neither exercises the Recursive backend or validates a speedup.
 - `tools/benchrec.py gate` is blocked by the pre-existing integrity exclusion on
   `benchmarks/records/20261104T0352Z-descent-walks-k0n53.json`; HEAD and origin/main have the same blob
   and this branch changes no benchmark files. Do not repair that unrelated record in this branch.
@@ -82,9 +84,15 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Commit/push the F5 raw manifests, F67 frozen protocol/input/instrument and session log; run Git
-   checkpoint push/gate before F67 outcomes.
-2. Run two F67 reports into `raw/tensor-e2e-p67/run1.json` and `run2.json` and replay both:
+1. Preserve F67 raw manifests and update `REPORT.md`, SVG/PDF/PNG and renderer with F5/F67 tensor results,
+   primary-source attribution and the zero-recursive-call limitation. Commit/push and checkpoint.
+2. Update draft PR#3108 with194 passing tensor tests,6/6 F5 and52/52 F67 coordinate controls, strict
+   Clippy/MSRV status and the four pre-existing Rustdoc failures. Keep performance claims open.
+3. Future work: independently audit general tensor correctness/complexity and admit a meaningful Recursive
+   backend control or document its source-guard inaccessibility. Any practical comparison needs fresh sizes,
+   complete setup/query accounting and matched same-target rho.
+
+Completed F67 replay commands:
 
 ```sh
 bindings/rust/target/release/hashed-ecdl coordinate-control \
@@ -98,7 +106,8 @@ panels remain finite machinery controls, not evidence for the paper's asymptotic
 
 ## Runs in flight
 
-None. Both frozen N=12 runs and the disk-maintenance task completed. No paid job or external pod is active.
+None. Both frozen F67 reports completed52/52 and separate replay accepted both. No paid job or external pod
+is active.
 
 ## Stop and success conditions
 

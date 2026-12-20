@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1980" viewBox="0 0 1600 1980">
-<rect width="1600" height="1980" fill="#f5f7fb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2800" viewBox="0 0 1600 2800">
+<rect width="1600" height="2800" fill="#f5f7fb"/>
 <rect width="1600" height="14" fill="#147d92"/>
 <text x="70" y="85" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="700" fill="#132238" text-anchor="start">Prime-field lifting: E2E control and relation search</text>
 <text x="70" y="128" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172033" text-anchor="start">Exact certificates on a finite control; two bounded nulls for extra low-degree structure</text>
@@ -194,8 +194,59 @@
 <text x="855" y="1572" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#27344a" text-anchor="start">Derived full-cost law: o(B) per decomposition or o(sqrt(r)) cold</text>
 <text x="855" y="1621" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#27344a" text-anchor="start">Fresh sizes and same-target Pollard rho before a speed claim</text>
 <rect x="70" y="1750" width="1460" height="150" rx="22" fill="#fff6e8" stroke="#dfb779" stroke-width="2"/>
-<text x="105" y="1802" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#78511e" text-anchor="start">Decision</text>
-<text x="105" y="1842" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#423522" text-anchor="start">Keep the E2E machinery; close only the frozen N=8/N=12 construction scopes.</text>
-<text x="105" y="1877" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#8a4037" text-anchor="start">No scalable non-generic algorithm was found. The global-relation objective remains open.</text>
-<text x="70" y="1942" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Sources: REPORT.md; raw/{e2e-p67,hilbert,hilbert-n12}; INSTRUMENT*.json; problems/lifts-only-decode-existing-short-relations.md</text>
+<text x="105" y="1802" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#78511e" text-anchor="start">Xedni decision</text>
+<text x="105" y="1842" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#423522" text-anchor="start">Keep the lifting E2E machinery; close only the frozen N=8/N=12 construction scopes.</text>
+<text x="105" y="1877" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#8a4037" text-anchor="start">No new lifting mechanism was found. The non-generic tensor evidence continues below.</text>
+<text x="70" y="1942" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Xedni sources: raw/{e2e-p67,hilbert,hilbert-n12}; lifting obstruction record. Tensor sources appear below.</text>
+<line x1="70" y1="1990" x2="1530" y2="1990" stroke="#b8c3d2" stroke-width="2"/>
+<text x="70" y="2050" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="700" fill="#132238" text-anchor="start">Non-generic hashed-factor-base Boolean tensor E2E</text>
+<text x="70" y="2085" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#5c697d" text-anchor="start">Published expected-subexponential algorithm (ePrint 2026/3187); finite implementation controls below</text>
+<rect x="70" y="2120" width="260" height="82" rx="16" fill="#e9eef9" stroke="#7896c5" stroke-width="2"/>
+<text x="200.0" y="2169" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#294f7d" text-anchor="middle">target coordinates</text>
+<line x1="335" y1="2161" x2="357" y2="2161" stroke="#6f87a8" stroke-width="3"/>
+<path d="M 352 2154 L 362 2161 L 352 2168 Z" fill="#6f87a8"/>
+<rect x="364" y="2120" width="260" height="82" rx="16" fill="#e9eef9" stroke="#7896c5" stroke-width="2"/>
+<text x="494.0" y="2169" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#294f7d" text-anchor="middle">hashed factor bases</text>
+<line x1="629" y1="2161" x2="651" y2="2161" stroke="#6f87a8" stroke-width="3"/>
+<path d="M 646 2154 L 656 2161 L 646 2168 Z" fill="#6f87a8"/>
+<rect x="658" y="2120" width="260" height="82" rx="16" fill="#e9eef9" stroke="#7896c5" stroke-width="2"/>
+<text x="788.0" y="2169" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#294f7d" text-anchor="middle">BTN decomposition</text>
+<line x1="923" y1="2161" x2="945" y2="2161" stroke="#6f87a8" stroke-width="3"/>
+<path d="M 940 2154 L 950 2161 L 940 2168 Z" fill="#6f87a8"/>
+<rect x="952" y="2120" width="260" height="82" rx="16" fill="#e9eef9" stroke="#7896c5" stroke-width="2"/>
+<text x="1082.0" y="2169" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#294f7d" text-anchor="middle">relations + linear algebra</text>
+<line x1="1217" y1="2161" x2="1239" y2="2161" stroke="#6f87a8" stroke-width="3"/>
+<path d="M 1234 2154 L 1244 2161 L 1234 2168 Z" fill="#6f87a8"/>
+<rect x="1246" y="2120" width="260" height="82" rx="16" fill="#e9eef9" stroke="#7896c5" stroke-width="2"/>
+<text x="1376.0" y="2169" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#294f7d" text-anchor="middle">certificate replay</text>
+<rect x="70" y="2230" width="710" height="240" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="2278" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">F5: complete six-target control</text>
+<text x="100" y="2308" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">order 7 | seed 1 | two identical reports + separate replay</text>
+<text x="100" y="2352" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#216e4e" text-anchor="start">6 / 6 verified targets</text>
+<text x="100.0" y="2400" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#147d92" text-anchor="start">78</text>
+<text x="100.0" y="2425" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#637087" text-anchor="start">relations</text>
+<text x="316.66666666666663" y="2400" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#147d92" text-anchor="start">872,816</text>
+<text x="316.66666666666663" y="2425" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#637087" text-anchor="start">solver steps</text>
+<text x="533.3333333333333" y="2400" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#147d92" text-anchor="start">6,437</text>
+<text x="533.3333333333333" y="2425" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#637087" text-anchor="start">replay steps</text>
+<text x="100" y="2456" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#6a5b43" text-anchor="start">Functional: 6 rows | recursive calls: 0 | errors: 0</text>
+<rect x="820" y="2230" width="710" height="240" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="850" y="2278" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">F67: complete 52-target control</text>
+<text x="850" y="2308" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">order 53 | seed 20261222 | two identical reports + separate replay</text>
+<text x="850" y="2352" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#216e4e" text-anchor="start">52 / 52 verified targets</text>
+<text x="850.0" y="2400" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#147d92" text-anchor="start">2,136</text>
+<text x="850.0" y="2425" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#637087" text-anchor="start">relations</text>
+<text x="1066.6666666666667" y="2400" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#147d92" text-anchor="start">212,169,737</text>
+<text x="1066.6666666666667" y="2425" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#637087" text-anchor="start">solver steps</text>
+<text x="1283.3333333333333" y="2400" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#147d92" text-anchor="start">184,214</text>
+<text x="1283.3333333333333" y="2425" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#637087" text-anchor="start">replay steps</text>
+<text x="850" y="2456" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#6a5b43" text-anchor="start">Functional: 52 rows | recursive calls: 0 | errors: 0</text>
+<rect x="70" y="2505" width="1460" height="190" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="2553" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Recursive-backend boundary</text>
+<text x="100" y="2583" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">Both E2E panels used exact Functional finite-size fallback; neither exercised the Recursive backend</text>
+<text x="105" y="2610" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#27344a" text-anchor="start">Normal admission: root_u = lambda / (128*1024); u = 0 rejects recursion.</text>
+<text x="105" y="2648" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#8a4037" text-anchor="start">A necessary condition for u &gt;= 1 is lambda &gt;= 131,072. Practical performance remains unmeasured.</text>
+<text x="105" y="2680" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">Charged steps are diagnostics, not calibrated Xedni comparisons, wall times, or a rho speedup.</text>
+<text x="70" y="2735" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Tensor source: ePrint 2026/3187 | implementation: bindings/rust/hashed-ecdl-tensor | raw/tensor-e2e-{p5,p67}</text>
+<text x="70" y="2770" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Standing: [pcc:unverified]. The paper's asymptotic claim is attributed to its authors; these panels establish finite E2E correctness.</text>
 </svg>

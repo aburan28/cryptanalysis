@@ -1,13 +1,16 @@
-# Prime-field lifting E2E and relation-structure report
+# Prime-field E2E and non-generic relation algorithms
 
-Status: the native pipeline passes its finite coordinate-only control. The N=8 development and fresh N=12
-held-out relation screens are bounded nulls. A scalable non-generic prime-field ECDLP algorithm remains
-an open objective. Every empirical statement here is `[pcc:unverified]`.
+Status: the native Xedni lifting and hashed-tensor pipelines pass their finite coordinate-only controls.
+The N=8 development and fresh N=12 lifting-relation screens are bounded nulls. The hashed-tensor source
+paper claims an expected subexponential non-generic prime-field ECDLP algorithm; this study adds exhaustive
+E2E validation of its existing native implementation, not an independent asymptotic proof or speedup.
+Every empirical statement here is `[pcc:unverified]`.
 
 ## Question and implementation
 
 Can a characteristic-zero lift produce independent source relations that recover a target supplied only
-as curve coordinates, and can constructed prime-field factor bases supply extra low-degree relations?
+as curve coordinates, can constructed prime-field factor bases supply extra low-degree relations, and does
+the published hashed-factor-base Boolean tensor algorithm work end to end under exhaustive target custody?
 The implementation adds:
 
 - `suite/src/cryptanalysis/xedni_solver.rs`: `evaluate_xedni_coordinate_control`, exhaustive finite-target
@@ -18,10 +21,17 @@ The implementation adds:
   degree-N membership positive controls.
 - `suite/src/cli/tools/icx.rs`: `ca-icx xedni-coordinate-control` and `ca-icx prime-relation-hilbert`.
 - `suite/tests/icx.rs`: zero-trial all-target and membership-positive-control CLI fixtures.
+- `bindings/rust/hashed-ecdl-tensor/src/coordinate.rs`: exhaustive nonidentity target generation, original
+  `reduction::solve` tensor calls, complete certificate/error custody, fresh-meter replay, actual backend
+  counters, target limits and complete-work flags.
+- `bindings/rust/hashed-ecdl-tensor/src/bin/hashed-ecdl.rs`: `coordinate-control` and separate
+  `verify-coordinate` full-report replay, with strict JSON and exclusive evidence creation.
 
 The complete path is coordinates -> lift construction -> exact global relation certificate -> source
 reduction -> target recovery -> independent scalar multiplication replay. The evaluator gives the solver
-only target coordinates; scalar generation remains in evaluator custody.
+only target coordinates; scalar generation remains in evaluator custody. The tensor path independently uses
+coordinates -> random hashed factor bases -> Boolean tensor decomposition -> N+1 relation rows and modular
+elimination -> algebraic certificate -> separate full-report replay.
 
 ## Frozen results
 
@@ -30,6 +40,8 @@ only target coordinates; scalar generation remains in evaluator custody.
 | Coordinate E2E | E/F67: y^2=x^3+3x+5, order 53, G=(1,3), all 52 nonzero targets, seed 20261118 | 52/52 verified recoveries, 0 errors, byte-identical repeats | 94 trials/lifts, 55 certified relations, 52 non-collinear; work/rho 795.4537786774625 |
 | N=8 rank screen | p=67,127,251; interval/quadratic/random bases; seed 20261220 | 9/9 degree-8 positive controls; 0 below-8 signals; byte-identical repeats | 240 relation and 240 control rows per cell; 165 columns at degree 8 |
 | N=12 held-out screen | fresh p=509,1021,4093; same three base laws; seed 20261221 | 9/9 degree-12 positive controls; 0 below-12 signals; byte-identical repeats | 552 relation and 552 control rows per cell; 455 columns at degree 12 |
+| Tensor F5 E2E | E/F5: y^2=x^3+2x+1, order 7, all six nonzero targets, seed 1 | 6/6 verified recoveries, 0 errors, byte-identical repeats and separate replay | 78 relations; Functional backend; 0 recursive calls |
+| Tensor F67 E2E | E/F67: y^2=x^3+3x+5, order 53, all 52 nonzero targets, seed 20261222 | 52/52 verified recoveries, 0 errors, byte-identical repeats and separate replay | 2,136 relations; Functional backend; 0 recursive calls |
 
 `[pcc:unverified]` The 795.45 work/rho ratio makes the E2E result a correctness control, with no
 competitive-performance interpretation. The rank panels test polynomial dependencies in signed tuples
@@ -45,6 +57,40 @@ The two N=8 raw reports have SHA-256
 `2b92124eac00d4e9c7f3d71ae9c2b7c3929c4912febff2843aed74dad5768d1f`. The two E2E reports have SHA-256
 `00bd50488dbd10df25239cf53e9f8635cb87e148727d108d3e2a1f2462130016`. NAS manifests under `raw/` bind
 these bytes, and remote verification passed for all six files.
+
+## Hashed-factor-base Boolean tensor algorithm
+
+[Akshima et al., ePrint 2026/3187](https://eprint.iacr.org/2026/3187) claims expected classical time
+`2^(O(b/(log b)^(1/4)))` for b-bit prime-field ECDLP, asymptotically below the generic square-root bound
+when `log r = Theta(b)`. The mechanism encodes relation finding over randomly hashed factor bases as a
+Boolean tensor network, contracts it with the cited OpenAI recursion, recovers N+1 relation rows and uses
+modular linear algebra. Group-membership and addition circuits are the curve-specific ingredients. This is
+a published algorithm claim and primary lead, not a novelty claim for this branch.
+
+The native backend already contained the compact encodings, exact finite-size fallbacks, recursive kernel,
+algebraic certificates and replay. This study adds the exhaustive coordinate-only evaluator and separate
+report verifier. The original `reduction::solve` path was used; prepared-pair and optimized collectors were
+excluded from the frozen panels.
+
+`[pcc:unverified]` F5 generated six distinct coordinate targets and returned six independently replayed
+certificates with 78 relations. Solver/replay/fixture work totals are 872,816/6,437/17. The identical raw
+report SHA-256 is `fcae09192ddccdb71851f1d109ebd72532c6d2384ff044f110eeae1fa5f14270`.
+
+`[pcc:unverified]` F67 generated 52 distinct coordinate targets and returned 52 independently replayed
+certificates with 2,136 relations. Solver/replay/fixture work totals are 212,169,737/184,214/346;
+per-target solver work ranges 3,945,953..8,640,982. Fifty-one rows have 41 relations and one has 45. The
+identical raw report SHA-256 is `276f6ceaddc4158b87674e3bc1bc1f55dfbcb7f542e212f74ee9e3bc4713f634`.
+
+Every row in both panels used the Functional finite-size backend. Public contractions, recursive calls and
+direct edge assignments are zero. `[pcc:unverified]` In the normal admission code,
+`root_u = lambda / (128*1024)` and `u=0` rejects recursion, so reaching `u >= 1` requires
+`lambda >= 131,072`; see `bindings/rust/hashed-ecdl-tensor/src/contraction/recursive.rs:59`. Small forced
+kernel tests check exact recursion against direct contraction, but the frozen E2E panels do not exercise
+the Recursive backend. The source paper itself places its Pollard-rho crossover far beyond deployed curves.
+
+Remaining algorithm obligations are independent general correctness/complexity review, meaningful Recursive
+backend admission, and growing-size full-cost comparisons with setup and matched same-target rho. Diagnostic
+charged steps are not calibrated against Xedni counters or wall time.
 
 ## Obstruction to lifting-based ECDLP
 
@@ -64,7 +110,7 @@ sizes. They do not prove absence for other factor bases, number-field lifts, or 
 `[pcc:unverified]` The existing obstruction and its exit conditions are recorded in
 `problems/lifts-only-decode-existing-short-relations.md`.
 
-## Lead dispositions and next gate
+## Lifting lead dispositions and next gate
 
 - Merged cryptanalysis#1846 already implemented Cayley–Bacharach pencil lifting and explicitly filtered
   the forced hyperplane/source tautology. Its 960/960 forced relations and poor scaling mean this route
@@ -96,8 +142,15 @@ rank module has no remaining diagnostic. The exact output is NAS-backed at `raw/
 with the passing build/test transcript at `raw/qualification/tests.log`. These unrelated lint findings are
 reported rather than changed in this research branch. `[pcc:unverified]`
 
-Prose lint reports zero findings. All eight raw report/log objects and the rendered PDF/PNG have verified
-NAS objects. The PDF is one page and was visually inspected through its rendered PNG. `[pcc:unverified]`
+The complete hashed-tensor package passes 194/194 tests, including two new library controls and the file
+CLI/tamper-rejection control. Strict all-target Clippy, format and the declared Rust 1.85 build pass. Its
+SHA-256 is `cfab2b173a2f338ce3cdae26f70ea6b1012b4e2db78c38959c2369e62c985de2`. Strict Rustdoc retains
+four pre-existing broken links in `binary.rs`, `reduction.rs` and `structured.rs`, with no error in the new
+coordinate module. Logs are NAS-backed under `raw/tensor-qualification/`. `[pcc:unverified]`
+
+Prose lint reports zero findings. All eight Xedni raw report/log objects and the rendered PDF/PNG have
+verified NAS objects. Tensor qualification, F5 and F67 evidence has separate verified NAS manifests. The
+PDF is one page and was visually inspected through its rendered PNG. `[pcc:unverified]`
 
 The benchmark-record gate is blocked by the integrity exclusion on
 `benchmarks/records/20261104T0352Z-descent-walks-k0n53.json`. Its blob is identical at HEAD and
@@ -107,16 +160,21 @@ The benchmark-record gate is blocked by the integrity exclusion on
 ## Evidence and reproduction
 
 Frozen protocols and inputs: `E2E-PROTOCOL.md`, `e2e_p67.json`, `SEEDS.json`,
-`NON-GENERIC-PROTOCOL.md`, `hilbert.json`, `SCALING-PROTOCOL.md`, and `hilbert-n12.json`.
-Source and binary bindings: `INSTRUMENT.json`, `HILBERT-INSTRUMENT.json`, and
-`SCALING-INSTRUMENT.json`. The rank-screen binary SHA-256 is
-`958012a6c85bf9ce752cfe7e2167097d380e56454a6019e00b289670056e59e6`.
+`NON-GENERIC-PROTOCOL.md`, `hilbert.json`, `SCALING-PROTOCOL.md`, `hilbert-n12.json`,
+`TENSOR-E2E-PROTOCOL.md`, `tensor_e2e_p5.json`, `TENSOR-SCALING-PROTOCOL.md` and `tensor_e2e_p67.json`.
+Source and binary bindings: `INSTRUMENT.json`, `HILBERT-INSTRUMENT.json`, `SCALING-INSTRUMENT.json`,
+`TENSOR-E2E-INSTRUMENT.json` and `TENSOR-SCALING-INSTRUMENT.json`. The rank-screen binary SHA-256 is
+`958012a6c85bf9ce752cfe7e2167097d380e56454a6019e00b289670056e59e6`; tensor bindings use source
+`dbd2758439140232403ea1c4568c4fdbf13000d7`.
 
 ```sh
 suite/target/release/ca-icx xedni-coordinate-control \
   --input research/prime_lifting_e2e_20261220/e2e_p67.json --json
 suite/target/release/ca-icx prime-relation-hilbert \
   --input research/prime_lifting_e2e_20261220/hilbert-n12.json --json
+bindings/rust/target/release/hashed-ecdl coordinate-control \
+  research/prime_lifting_e2e_20261220/tensor_e2e_p67.json NEW_REPORT.json
+bindings/rust/target/release/hashed-ecdl verify-coordinate NEW_REPORT.json
 ARTIFACTS_REMOTE=file:///mnt/nas-data/artifacts/store \
   python3 tools/artifacts/artifacts.py verify research/prime_lifting_e2e_20261220/raw --remote
 ```
@@ -125,8 +183,9 @@ Generate the visual report with `python3 research/prime_lifting_e2e_20261220/ren
 only Python's standard library and `rsvg-convert` 2.61.3. The renderer checks both byte-identical pairs
 and their expected hashes before emitting `REPORT.svg`, `REPORT.png`, and `REPORT.pdf`.
 
-Sources checked include the native Xedni code, `research/xedni_scaling_20261118/README.md`, merged PR
-#1846, `research/prime_field_ic_workstream_synthesis_20261215/REPORT.md`, and the registered
+Sources checked include [ePrint 2026/3187](https://eprint.iacr.org/2026/3187), the native tensor backend
+and its pinned Bochum/OpenAI sources, the native Xedni code, `research/xedni_scaling_20261118/README.md`,
+merged PR #1846, `research/prime_field_ic_workstream_synthesis_20261215/REPORT.md`, and the registered
 XEDNI-FF-DEG2 proposal. The KB CLI is unavailable and remote atlas YAML/coverage is VLT1-encoded; these
 access gaps are not used as novelty evidence. The existing Xedni pipeline and prime-field lead-map figures
 were checked; no new curve, isogeny, or transport map was produced, so those canonical graphs stay current.

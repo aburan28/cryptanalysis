@@ -10,6 +10,8 @@ EXPECTED = {
     "e2e-p67": "00bd50488dbd10df25239cf53e9f8635cb87e148727d108d3e2a1f2462130016",
     "hilbert": "c6694c40e6fa4c690e3cbaa73540cb18d2862f97172c876bbb0ccfdc8eaf9cfe",
     "hilbert-n12": "2b92124eac00d4e9c7f3d71ae9c2b7c3929c4912febff2843aed74dad5768d1f",
+    "tensor-e2e-p5": "fcae09192ddccdb71851f1d109ebd72532c6d2384ff044f110eeae1fa5f14270",
+    "tensor-e2e-p67": "276f6ceaddc4158b87674e3bc1bc1f55dfbcb7f542e212f74ee9e3bc4713f634",
 }
 
 
@@ -18,6 +20,20 @@ def load_pair(name):
     assert raw[0] == raw[1], f"{name}: reports differ"
     assert hashlib.sha256(raw[0]).hexdigest() == EXPECTED[name], f"{name}: wrong hash"
     return json.loads(raw[0])["result"]
+
+
+def load_tensor_pair(name):
+    raw = [(ROOT / "raw" / name / f"run{i}.json").read_bytes() for i in (1, 2)]
+    assert raw[0] == raw[1], f"{name}: reports differ"
+    assert hashlib.sha256(raw[0]).hexdigest() == EXPECTED[name], f"{name}: wrong hash"
+    receipt = json.loads(raw[0])
+    assert receipt["schema"] == "hashed-ecdl-coordinate-receipt/v1"
+    assert receipt["problem"]["target"] is None
+    report = receipt["report"]
+    for i in (1, 2):
+        replay = (ROOT / "raw" / name / f"run{i}.verify.log").read_text()
+        assert f"verified: {report['expected_targets']} targets" in replay
+    return report
 
 
 def text(parts, x, y, value, size=24, color="#172033", weight=400, anchor="start"):
@@ -88,10 +104,29 @@ def chart(parts, x, y, w, h, result, label):
          16, "#216e4e", 700)
 
 
+def tensor_panel(parts, x, y, w, result, title, subtitle):
+    panel(parts, x, y, w, 240, title, subtitle)
+    text(parts, x + 30, y + 122,
+         f'{result["verified_recoveries"]} / {result["expected_targets"]} verified targets',
+         29, "#216e4e", 700)
+    metrics = [(result["total_relations"], "relations"),
+               (result["total_charged_steps"], "solver steps"),
+               (result["total_replay_steps"], "replay steps")]
+    for i, (value, label) in enumerate(metrics):
+        xx = x + 30 + i * (w - 60) / 3
+        text(parts, xx, y + 170, f"{value:,}", 24, "#147d92", 700)
+        text(parts, xx, y + 195, label, 16, "#637087")
+    text(parts, x + 30, y + 226,
+         f'Functional: {len(result["rows"])} rows | recursive calls: {result["total_recursive_calls"]} | errors: {result["error_calls"] + result["verification_failures"]}',
+         16, "#6a5b43")
+
+
 def main():
     e2e = load_pair("e2e-p67")
     n8 = load_pair("hilbert")
     n12 = load_pair("hilbert-n12")
+    tensor5 = load_tensor_pair("tensor-e2e-p5")
+    tensor67 = load_tensor_pair("tensor-e2e-p67")
     assert e2e["all_verified"] and e2e["work_complete"]
     assert e2e["targets_evaluated"] == e2e["verified_recoveries"] == 52
     for result, size, rows in ((n8, 8, 240), (n12, 12, 552)):
@@ -99,12 +134,21 @@ def main():
         assert result["all_positive_controls_pass"] and result["signal_count"] == 0
         assert len(result["cells"]) == 9
         assert all(cell["relation_rows"] == cell["control_rows"] == rows for cell in result["cells"])
+    for result, count in ((tensor5, 6), (tensor67, 52)):
+        assert result["expected_targets"] == result["targets_evaluated"] == count
+        assert result["verified_recoveries"] == count
+        assert result["error_calls"] == result["verification_failures"] == 0
+        assert result["all_verified"] and result["work_complete"]
+        assert result["backends"] == ["Functional"] and result["total_recursive_calls"] == 0
+        assert [row["expected_scalar"] for row in result["rows"]] == [str(i) for i in range(1, count + 1)]
+        targets = {json.dumps(row["target"], sort_keys=True) for row in result["rows"]}
+        assert len(targets) == count
 
-    width, height = 1600, 1980
+    width, height = 1600, 2800
     s = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}">',
-        '<rect width="1600" height="1980" fill="#f5f7fb"/>',
+        '<rect width="1600" height="2800" fill="#f5f7fb"/>',
         '<rect width="1600" height="14" fill="#147d92"/>',
     ]
     text(s, 70, 85, "Prime-field lifting: E2E control and relation search", 42, "#132238", 700)
@@ -164,10 +208,32 @@ def main():
         text(s, 855, 1425 + i * 49, value, 19, "#27344a")
 
     s.append('<rect x="70" y="1750" width="1460" height="150" rx="22" fill="#fff6e8" stroke="#dfb779" stroke-width="2"/>')
-    text(s, 105, 1802, "Decision", 27, "#78511e", 700)
-    text(s, 105, 1842, "Keep the E2E machinery; close only the frozen N=8/N=12 construction scopes.", 23, "#423522")
-    text(s, 105, 1877, "No scalable non-generic algorithm was found. The global-relation objective remains open.", 23, "#8a4037", 700)
-    text(s, 70, 1942, "Sources: REPORT.md; raw/{e2e-p67,hilbert,hilbert-n12}; INSTRUMENT*.json; problems/lifts-only-decode-existing-short-relations.md", 17, "#637087")
+    text(s, 105, 1802, "Xedni decision", 27, "#78511e", 700)
+    text(s, 105, 1842, "Keep the lifting E2E machinery; close only the frozen N=8/N=12 construction scopes.", 23, "#423522")
+    text(s, 105, 1877, "No new lifting mechanism was found. The non-generic tensor evidence continues below.", 23, "#8a4037", 700)
+    text(s, 70, 1942, "Xedni sources: raw/{e2e-p67,hilbert,hilbert-n12}; lifting obstruction record. Tensor sources appear below.", 17, "#637087")
+
+    line(s, 70, 1990, 1530, 1990, "#b8c3d2", 2)
+    text(s, 70, 2050, "Non-generic hashed-factor-base Boolean tensor E2E", 36, "#132238", 700)
+    text(s, 70, 2085, "Published expected-subexponential algorithm (ePrint 2026/3187); finite implementation controls below", 21, "#5c697d")
+    tensor_labels = ["target coordinates", "hashed factor bases", "BTN decomposition", "relations + linear algebra", "certificate replay"]
+    for i, label in enumerate(tensor_labels):
+        x = 70 + i * (box_w + gap)
+        s.append(f'<rect x="{x}" y="2120" width="{box_w}" height="82" rx="16" fill="#e9eef9" stroke="#7896c5" stroke-width="2"/>')
+        text(s, x + box_w / 2, 2169, label, 18, "#294f7d", 700, "middle")
+        if i < len(tensor_labels) - 1:
+            line(s, x + box_w + 5, 2161, x + box_w + gap - 7, 2161, "#6f87a8", 3)
+            s.append(f'<path d="M {x + box_w + gap - 12} 2154 L {x + box_w + gap - 2} 2161 L {x + box_w + gap - 12} 2168 Z" fill="#6f87a8"/>')
+
+    tensor_panel(s, 70, 2230, 710, tensor5, "F5: complete six-target control", "order 7 | seed 1 | two identical reports + separate replay")
+    tensor_panel(s, 820, 2230, 710, tensor67, "F67: complete 52-target control", "order 53 | seed 20261222 | two identical reports + separate replay")
+
+    panel(s, 70, 2505, 1460, 190, "Recursive-backend boundary", "Both E2E panels used exact Functional finite-size fallback; neither exercised the Recursive backend")
+    text(s, 105, 2610, "Normal admission: root_u = lambda / (128*1024); u = 0 rejects recursion.", 22, "#27344a")
+    text(s, 105, 2648, "A necessary condition for u >= 1 is lambda >= 131,072. Practical performance remains unmeasured.", 22, "#8a4037", 700)
+    text(s, 105, 2680, "Charged steps are diagnostics, not calibrated Xedni comparisons, wall times, or a rho speedup.", 18, "#637087")
+    text(s, 70, 2735, "Tensor source: ePrint 2026/3187 | implementation: bindings/rust/hashed-ecdl-tensor | raw/tensor-e2e-{p5,p67}", 17, "#637087")
+    text(s, 70, 2770, "Standing: [pcc:unverified]. The paper's asymptotic claim is attributed to its authors; these panels establish finite E2E correctness.", 17, "#637087")
     s.append("</svg>")
     svg = ROOT / "REPORT.svg"
     svg.write_text("\n".join(s) + "\n")
