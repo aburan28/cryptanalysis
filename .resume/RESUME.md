@@ -9,10 +9,12 @@ Worktree: `/home/adamburan/work/wt-prime-lifting-e2e-20261220`.
 
 ## Lead / hypothesis
 
-The owner excluded ePrint2026/3187 and its Recursive backend from the practical candidate search on
-2026-12-20. The tensor E2E code and F5/F67 reports are archived correctness artifacts only. Active work
-returns to practical prime-field relation solving with concrete charged measurements on growing instances.
-No asymptotic-only proposal is admitted as a practical lead.
+The owner excluded ePrint2026/3187 from the practical search. The active new lead is the existing
+inversion-free two-chord bit circuit for prime-field arity-three relation finding. Compare its static CNF
+against the model-equivalent full-theory closure on the three archived s=5 fixtures using identical CaDiCaL
+2.1.3 settings. Primary metrics are decisions, conflicts and propagations; SAT witnesses receive native Rust
+clause/group replay and every UNSAT result receives independent DRAT verification. The compact-selector and
+Sinz equivalence work already exists and is not duplicated.
 
 ## Spec
 
@@ -25,10 +27,10 @@ No asymptotic-only proposal is admitted as a practical lead.
 - N=12 scaling: `SCALING-PROTOCOL.md`, SHA-256
   `96bd6a961db57dc686482c44b62f5987aba8ff790b4828b7bff38460160e2269`; `hilbert-n12.json`, SHA-256
   `71bcd4cbffc8d98b14a2332cd62027c14c42ea23f3cf38849a64eac307512d02`; `SCALING-INSTRUMENT.json`.
-- Tensor E2E: `TENSOR-E2E-PROTOCOL.md` and `tensor_e2e_p5.json`, frozen before outcomes. Public curve
-  (p,a,b)=(5,2,1), order7, cofactor1, generator(0,1), all six nonzero scalars, original tensor solver,
-  two slots,16 trials, seed1 and target limit6. Two byte-identical reports and separate verify-coordinate
-  replay are required. Primary source ePrint2026/3187; no performance claim at this finite size.
+- Static two-chord lead: `COMPACT-CNF-PROTOCOL.md` and `static_two_chord_s5.json`, frozen before solver
+  outcomes. Three public s=5 IR fixtures over F_884981, baseline full-theory CNF versus candidate local
+  two-chord CNF, CaDiCaL2.1.3 seed0/default preprocessing, eight solves per invocation and two repeats.
+  Primary outcome and operation-counter screen only; no wall-time or scalar-recovery claim.
 
 N=8 uses public curves (67,3,5),(127,3,2),(251,3,12), seed20261220, nine cells, 240 rows per cell.
 N=12 uses fresh public curves (509,3,2),(1021,3,64),(4093,3,2), seed20261221, nine cells, 552 rows
@@ -82,14 +84,16 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Commit/push the owner's exclusion in the report, visual, session log and PR. Retain tensor source/tests/raw
-   artifacts as archived correctness machinery with no further tensor runs.
-2. Select practical prime-field relation-solving work using concrete charged measurements on growing
-   instances. Require complete E2E correctness and improvement over the current index-calculus baseline;
-   use matched same-target rho for any speedup claim. Do not admit asymptotic-only proposals.
-3. Candidate review includes the existing Xedni collector, prime-field algebraic decomposition engines and
-   native constraint/propagator machinery. Freeze a protocol only after naming a practical mechanism,
-   baseline, observable cost and falsifier.
+1. Commit/push the static two-chord protocol/input and checkpoint before solver outcomes.
+2. Add a native Rust `m3-cnf-replay` utility that parses actual CaDiCaL witnesses, checks every DIMACS clause,
+   decodes the18 compact selector bits and replays signed group addition to the exact IR target. Qualify it
+   with valid/mutated witness controls and the crate test suite.
+3. Build/pin `m3-static-cnf`, `m3-cnf-replay`, the unchanged compact emitter, CaDiCaL2.1.3 and drat-trim.
+   Generate six primary CNFs, run eight solves per invocation twice, verify all SAT witnesses and UNSAT DRAT
+   proofs, and inspect decisions/conflicts/propagations under `COMPACT-CNF-PROTOCOL.md`.
+4. Preserve all raw CNF/proof/log/replay evidence on NAS, update the combined visual report and PR#3108.
+   A practical signal requires lower candidate decisions+conflicts on all three cases without increased
+   propagations; otherwise retain the bounded s=5 result. Any timing claim needs a separate protocol.
 
 Completed F67 replay commands:
 
@@ -124,6 +128,6 @@ matched same-target rho under a separate protocol.
 
 ## Open questions
 
-Which practical relation collector or decomposition engine can show a measured full-cost improvement on
-growing prime-field instances? The current baseline and exact E2E controls are available. No successor has
-been selected since the owner excluded the tensor-paper lead.
+Can the local two-chord bit circuit solve all SAT/UNSAT cases with independent proof/model replay, and does
+it reduce actual solver operations relative to the full-theory closure? If not, which circuit or propagation
+mechanism explains the cost? The tensor-paper lead is excluded and no asymptotic-only substitute is admitted.
