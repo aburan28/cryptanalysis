@@ -65,8 +65,15 @@ controls, exact ranks and two byte-identical reports.
   binary.rs/reduction.rs/structured.rs. Qualification logs are NAS-backed. `[pcc:unverified]`
 - Tensor release binary SHA-256 `cfab2b173a2f338ce3cdae26f70ea6b1012b4e2db78c38959c2369e62c985de2`.
   Frozen protocol SHA-256 `5501bb5138a4cfc04b2bdd94b0f34e692c5ff246bb651426640ec1f100e613ed`;
-  input SHA-256 `0ed4d83a4d8c4e9ea5cae4f42311d7d67c8e88af14f7f06e8a8256a490317f57`. No frozen
-  six-target report has run.
+  input SHA-256 `0ed4d83a4d8c4e9ea5cae4f42311d7d67c8e88af14f7f06e8a8256a490317f57`.
+- Frozen F5 tensor control completed6/6 with zero solver/replay errors, byte-identical reports and separate
+  replay of both. Raw SHA-256 `fcae09192ddccdb71851f1d109ebd72532c6d2384ff044f110eeae1fa5f14270`.
+  Aggregate solver/replay work872816/6437;78 relations; all rows used Functional backend with zero public
+  contractions and zero recursive calls. This is finite machinery evidence only. `[pcc:unverified]`
+- F67 scaling protocol/input are frozen for52 targets, seed20261222 and the unchanged binary. No F67 report
+  has run. `TENSOR-SCALING-INSTRUMENT.json` binds protocol SHA-256
+  `6bdfeecc83dd5cbb712f6ed5b6fcc11560b236de5ba5349360adfb73087d1f00` and input SHA-256
+  `ded7cf1fff8dfa9dc65085f0507ebe1c5ca125c245f1b05d597669d05611a438`.
 - `tools/benchrec.py gate` is blocked by the pre-existing integrity exclusion on
   `benchmarks/records/20261104T0352Z-descent-walks-k0n53.json`; HEAD and origin/main have the same blob
   and this branch changes no benchmark files. Do not repair that unrelated record in this branch.
@@ -75,21 +82,19 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Commit/push the qualified tensor evaluator, CLI controls and NAS qualification logs. Create
-   `TENSOR-E2E-INSTRUMENT.json/.sha256` binding that source commit, binary
-   `cfab2b173a2f338ce3cdae26f70ea6b1012b4e2db78c38959c2369e62c985de2`, protocol and input.
-2. Run Git checkpoint push/gate before the frozen experiment.
-3. Run two reports into `raw/tensor-e2e-p5/run1.json` and `run2.json` and replay both:
+1. Commit/push the F5 raw manifests, F67 frozen protocol/input/instrument and session log; run Git
+   checkpoint push/gate before F67 outcomes.
+2. Run two F67 reports into `raw/tensor-e2e-p67/run1.json` and `run2.json` and replay both:
 
 ```sh
 bindings/rust/target/release/hashed-ecdl coordinate-control \
-  research/prime_lifting_e2e_20261220/tensor_e2e_p5.json RAW_PATH
+  research/prime_lifting_e2e_20261220/tensor_e2e_p67.json RAW_PATH
 bindings/rust/target/release/hashed-ecdl verify-coordinate RAW_PATH
 ```
 
-Require six distinct targets,6/6 verified recoveries, zero errors and byte-identical reports. Store raw
-outputs on NAS, update the combined visual report and PR#3108. Do not claim the paper's asymptotic runtime
-from the small functional-backend control.
+Require52 distinct targets,52/52 verified recoveries, zero errors and byte-identical F67 reports. Store raw
+outputs on NAS, update the combined visual report and PR#3108. The F5 panel is complete6/6; both tensor
+panels remain finite machinery controls, not evidence for the paper's asymptotic runtime.
 
 ## Runs in flight
 
