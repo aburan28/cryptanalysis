@@ -110,7 +110,16 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
         // S rises ~1.4% (1.082e3 -> 1.097e3). This loop targets wall time,
         // so the larger default is the faster choice; pass `block=32` (or a
         // smaller value) to trade back to the lower-S, finer-termination arm.
-        let block = params.u64_or("block", 128)?;
+        // Increment 10: block 128 -> 256, the same amortization direction,
+        // measured at the inc9 HEAD (guaranteed-miss skip in place): -5.0%
+        // instructions at degree 23 (359.4M -> 341.5M, 3 interleaved pairs,
+        // deterministic), S +2.0% (1.097e3 -> 1.119e3), `verified=true` in
+        // both arms. At degree 13 (the default degree) the instruction count
+        // is identical within noise and S is unchanged. 512 measured -6.4%
+        // but S +5.8%, and 1024 regressed to -4.5% at S +14.3% — 256 is
+        // where the marginal S cost steepens. Pass `block=128` (or smaller)
+        // for the lower-S, finer-termination arm.
+        let block = params.u64_or("block", 256)?;
         if !(1..=4096).contains(&block) {
             return Err("subtract-binary-batch block must be in 1..4096".into());
         }
