@@ -649,6 +649,36 @@ property. Cumulative increments 14–18 vs increment 11: 249.279M → 210.746M =
 **Class:** engineering (field-arithmetic swap inside the batched inversion; algorithm,
 answer, S and the replayed answer unchanged).
 
+## Increment 19 (2026-12-20): column-to-rows bitset for the pivot elimination scan (PR #3128, stacked on increment 18 / PR #3124)
+
+**Question:** the run report's LA stats put the `StructuredGauss::add_row_sparse_inner`
+cost precisely: rank 622 with only 4828 total row-ops (7.8 per insertion) — the matrix
+arithmetic is tiny; the bulk of the 5.56% self is the backward-elimination loop
+binary-searching EVERY stored row for the new pivot column (622²/2 ≈ 193K searches/run).
+
+**Change:** a flat column→rows bitset (`col_rows`, stride `ceil(cols/64)`) built when
+`cols ≤ 8192` (layout ≤ 8 MiB; larger bases keep the scan fallback). Elimination reads
+the holder list from it; maintenance is diff-based (clear the old row's columns, set the
+new row's) on every stored-row mutation, exact by construction; the per-row binary search
+stays as a defensive skip, so a missed maintenance bit can never subtract the wrong row.
+`row_ops` is untouched — the counted metric and the row-by-row agreement with
+IncrementalGauss are unchanged by design.
+
+**Measured (degree 23, 3 interleaved pairs, `perf stat -e instructions:u`):**
+
+| arm | instructions (median) | spread | S | verified |
+|---|---|---|---|---|
+| increment 18 (baseline) | 210.772M | ≤0.0006% | 1.119e3 | true |
+| **increment 19 (bitset)** | **202.787M** | ≤0.0016% | 1.119e3 | true |
+| **reduction** | **−3.8%** | | unchanged | |
+
+Degree 13: 40.331M vs 40.313M (neutral — the matrix is tiny there); both arms verified,
+S identical. Tests: linalg 6/6 (incl. `structured_and_dense_agree_row_by_row`),
+ic_framework 156/156; clippy-neutral. [pcc:unverified]
+
+**Class:** engineering (index lookup swap; algorithm, answer, S and the row-by-row
+agreement unchanged).
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
@@ -672,10 +702,13 @@ per-n specialized fold could be measured, but the table is already tuned.
 **Current:** increment 14 landed the sparse relation-insertion plumbing
 (`add_row_sparse` trait + sparse part-key lookup at both pipeline sites,
 −3.1% over increment 11 at degree 23); increment 15 flipped the `run`
-default to structured-gauss (−9.4% at degree 23); increment 17 wired the
-boundary-suite linalg choice (`ca-ic boundary --linalg`, default unchanged —
-measured null-to-slightly-negative on the boundary ladders). The dense
-path still clones matrix/RHS on every attempt.
+default to structured-gauss (−9.4% at degree 23, holds at −8.5% on the
+combined chain); increment 17 wired the boundary-suite linalg choice
+(`ca-ic boundary --linalg`, default unchanged — measured
+null-to-slightly-negative on the boundary ladders); increment 19 replaced
+the per-insertion backward-elimination scan with a column→rows bitset
+(−3.8% at degree 23). The dense path still clones matrix/RHS on every
+attempt.
 **Opportunity:** avoid the remaining per-attempt clones; flip the
 bench-harness default after row re-measurement.
 
