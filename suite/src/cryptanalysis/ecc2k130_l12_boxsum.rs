@@ -258,6 +258,23 @@ mod tests {
         // A1=0, pair=0; bases[1],bases[2] contribute 1.
         let e0 = ctx.pow(&bases[0], &BigUint::from(49u64));
         assert_eq!(got, e0);
+        // v = (1, 2) at z = 0: sum = 3, A0 = -1, A1 = 2, pair = 2.
+        let map_pair = AffineVectorMap::new(
+            vec![BigInt::from(1u8), BigInt::from(2u8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let term_pair = AffineEdgeTerm {
+            ordinary: vec![map_pair.clone()],
+            quotients: vec![],
+            external: vec![(map_pair, BigRational::one())],
+        };
+        let z0 = vec![BigInt::from(0u8)];
+        let got_pair = eval_external_total_at_point(ctx, &term_pair, &z0, &bases).unwrap();
+        let e_neg1 = ctx.pow(&bases[0], &BigUint::from(254u64));
+        let e2 = ctx.pow(&bases[1], &BigUint::from(2u64));
+        let e3 = ctx.pow(&bases[2], &BigUint::from(2u64));
+        let expected = ctx.mul(&e_neg1, &ctx.mul(&e2, &e3));
+        assert_eq!(got_pair, expected);
     }
 
     #[test]
