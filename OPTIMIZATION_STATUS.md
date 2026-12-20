@@ -590,7 +590,7 @@ sparse advantage exists only through the `add_row_sparse` path increment 14 adde
 replayed answer unchanged). Follow-ups: boundary-suite linalg wiring, bench-harness
 default after row re-measurement.
 
-## Increment 17 (2026-12-20): boundary-suite linalg wiring (PR pending, stacked on increment 15 / PR #3116)
+## Increment 17 (2026-12-20): boundary-suite linalg wiring (PR #3121, stacked on increment 15 / PR #3116)
 
 **Question:** can the boundary ledger select the relation-matrix solver per run, and
 does structured-gauss pay there?
