@@ -76,6 +76,14 @@ controls, exact ranks and two byte-identical reports.
   recursive calls. `[pcc:unverified]`
 - F67 protocol/input/instrument are complete and raw files are NAS-backed. Both tensor panels are finite
   correctness controls; neither exercises the Recursive backend or validates a speedup.
+- Static two-chord native replay is implemented and qualified:14 Rust crate tests and4 existing Python
+  emitter tests pass; full planted circuit witness replay passes and a corrupted auxiliary assignment is
+  rejected. Rust1.78 all-target check passes. Strict Clippy retains five pre-existing library findings and
+  none in the new replay binary. No SAT solver run has occurred. `[pcc:unverified]`
+- Baseline binary SHA-256 `fc852a5e663e2aa897bd961d74b9c4e7f86cb9ddc10d8555570eb1cf8cdd5f08`;
+  replay binary `a80878067c8416fb8613195a1fbb339c6ac479562a6d5ea65644b25c1d773eeb`; CaDiCaL2.1.3
+  binary `4acf586001aa286dff6e1a390a273023c3160f0175aba2693e3e6a0065089e70`; drat-trim binary
+  `e0be57a73addb80cd2e9321c7c42c17e2d52065fad7ca4c0799e63584101a1a6`.
 - `tools/benchrec.py gate` is blocked by the pre-existing integrity exclusion on
   `benchmarks/records/20261104T0352Z-descent-walks-k0n53.json`; HEAD and origin/main have the same blob
   and this branch changes no benchmark files. Do not repair that unrelated record in this branch.

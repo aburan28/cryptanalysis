@@ -1,0 +1,11 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "corrupted.replay.log": {"sha256": "7c4747a49c3baa4b29468b9b1f99f28d4be1c63e943b2a694105330bea23343c", "bytes": 214},
+  "corrupted.solution": {"sha256": "4ab65cddda71b9bdc089d813bc9a215c8debe6b3c34f0706abe1b91427ef4186", "bytes": 398467},
+  "planted.cnf": {"sha256": "ef323feecb049a41c71e13c8e515e31242cf8eb3a81e775ce5d21b55db8d49e5", "bytes": 3835785},
+  "planted.replay.json": {"sha256": "6e213a0e564a845e1cef94862d3a5ed83bdec778cea929f4f7ff92675f78edd1", "bytes": 601},
+  "planted.replay.log": {"sha256": "43bd7283cd8f971daf7f819d954baf147170464d3d5ce058b5bf678dd071137b", "bytes": 53},
+  "planted.solution": {"sha256": "a5dbe6fccd4a8c1f505d224c8d5f30146891e34cbe2cad684cf94f8469fe7e52", "bytes": 398468}
+ }
+}

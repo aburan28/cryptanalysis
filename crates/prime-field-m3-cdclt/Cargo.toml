@@ -20,5 +20,9 @@ path = "src/bin/m3-cdclt-screen.rs"
 name = "m3-static-cnf"
 path = "src/bin/m3-static-cnf.rs"
 
+[[bin]]
+name = "m3-cnf-replay"
+path = "src/bin/m3-cnf-replay.rs"
+
 [features]
 default = []
