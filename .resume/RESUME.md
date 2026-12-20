@@ -132,32 +132,32 @@ so it is inside the repo's authorized target scope.
   ids through failures.
 
 ## Runs in flight
-- **wrx90 durable runs (launched 2026-12-19 19:50 PST, 2026-12-20 ~03:50Z)**:
-  `exp list | grep curve125-wrx90` — two checkpointed wide-rho walks on the
-  local Blackwell GPUs, target = the round-34945012 fixture Q:
-  - `curve125-wrx90-d0`: device 0 (RTX PRO 6000 Max-Q, vLLM co-tenant,
-    ~9.7e8 steps/s measured), seed 34945012, checkpoint
-    ~/curve125-runs/d0.ckpt (hourly), log ~/curve125-runs/d0.log,
-    PID 70224 at launch. Manage: `exp status/logs/stop curve125-wrx90-d0`.
-  - `curve125-wrx90-d1`: device 1 (RTX PRO 4500, ECC2K-130 co-tenant,
-    ~6.1e8 steps/s), seed 34945013, checkpoint ~/curve125-runs/d1.ckpt,
-    log ~/curve125-runs/d1.log, PID 71156 at launch.
-  Both survive reboot (enabled units, auto-resume); binary
+- **wrx90 durable runs**: `curve125-wrx90-d0` ACTIVE on device 0 (RTX
+  PRO 6000 Max-Q, vLLM co-tenant, ~1.17e9 steps/s measured), seed
+  34945012, checkpoint ~/curve125-runs/d0.ckpt (hourly), log d0.log.
+  Manage: `exp status/logs/stop curve125-wrx90-d0`.
+- `curve125-wrx90-d1` STOPPED 2026-12-20 ~08:35Z on owner instruction
+  ("my local rtx 4500 should run ecc2k130"): the RTX PRO 4500 is reserved
+  for the ECC2K-130 walk (pid 2844917); d1 was co-tenanting there.
+  Boot-resume disabled for d1. Its 226 MB checkpoint (DP table + progress,
+  seed 34945013, round-34945012 target) is kept at
+  ~/curve125-runs/d1.ckpt — resumable later on any W=8 binary with the
+  same seed/target if the owner wants it back on a different device.
+  d0 survives reboot (enabled unit, auto-resume); binary
   ~/curve125-runs/ca built from branch head 586b41e199 (CUDA 13.5, W=8).
-  Progress sidecars (written at launch boundaries): d0 confirmed walking
-  at 1.166e9 ops/s (2.75e12 ops at 20:30Z); d1 context active, first
-  write pending (slower GPU + ECC2K co-tenant). First checkpoints at the
-  1-hour mark. ETA at combined ~1.8e9 steps/s: ~40-71 years for
-  2.3e18-4.1e18 ops — wrx90 is the free baseline layer under any Runpod
-  burst and the kernel-restructuring target. If the owner re-targets to a later
-  round's Q, stop both (`exp stop`), edit the --h args, restart (the
-  checkpoint identity includes the target, so old checkpoints are simply
-  rejected; only minutes of progress are lost).
+  d0 confirmed walking at 1.166e9 ops/s; ETA ~55-88 years for
+  2.3e18-4.1e18 ops on the one remaining local GPU — wrx90 is the free
+  baseline layer under the Runpod fleets and the kernel-restructuring
+  target. If the owner re-targets to a later round's Q, `exp stop` d0,
+  edit the --h args, restart (the checkpoint identity includes the
+  target, so old checkpoints are simply rejected; only minutes of
+  progress are lost).
 - CI: workflow run 50577626636 (`curve125 wrx90 solve`, push-triggered
   from test/curve125-wrx90) was queued at 03:50Z behind the busy wrx90
-  runner farm; workers cycle in minutes, so it should start soon.
-- No Runpod pods (all deleted 2026-12-20 ~02:50Z; the user's
-  ecc2k130-contrib worker qvv79x4cb86xg9 keeps running — not ours).
+  runner farm.
+- Runpod: 6 eccp-109 fleet pods walking (see the eccp-109 section);
+  the user's ecc2k130-contrib worker qvv79x4cb86xg9 keeps running —
+  not ours.
 
 ## Runpod v2 migration + pilot facts (2026-12-20)
 - REST v1 retired 2026-11-15. `cloud/runpod_pod.py` migrated to
