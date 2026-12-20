@@ -76,6 +76,16 @@ mod tests {
     use crate::binary_ecc::f2m::IrreduciblePoly;
 
     #[test]
+    fn rejects_two_torsion_anchor_for_normalization() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let z = F2mElement::zero(8);
+        let one = F2mElement::one(8);
+        assert!(NormalizedKoblitz::new(ctx, z.clone(), one.clone(), z, one).is_err());
+    }
+
+    #[test]
     fn normalizes_point_on_curve_with_nonzero_a2() {
         use crate::binary_ecc::f2m::IrreduciblePoly;
         let irr = IrreduciblePoly::deg_8();
