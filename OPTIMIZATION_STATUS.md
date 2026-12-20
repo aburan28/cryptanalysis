@@ -893,6 +893,52 @@ warnings`, 0 added).
 and verified replay unchanged). Ratchet: the in-memory IC pipeline is
 ~97.4% fewer instructions per run than increment 2 at the profiled size.
 
+## Increment 19 (2026-12-20): row-op calibration samples 50 → 20 under an S-stability gate (PR pending, stacked on increment 18 / PR #3122)
+
+**Question:** `calibrate_row_ops` runs 50 reps × 2048 columns of
+multiply-subtracts (~7.4M instructions ≈ 3.8% of the run) to measure
+`ns_per_row_ops` — which prices the row-ops counter, and therefore S,
+through the native conversion. Increment 7 cut the calibration counts
+10×; can the row-op reps shrink further?
+
+**Change:** the rep count 50 → 20, gated on measured S-stability exactly
+as increment 15 gated the add loop: **10 consecutive runs must keep S at
+the 50-rep value. Result: 10/10 runs at S = 1.119e3, `verified=true`** —
+bit-identical.
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 18 | 196.7M – 196.9M | 1.119e3 | true |
+| **increment 19** | **192.2M – 192.5M** | 1.119e3 (10/10) | true |
+| **reduction** | **~2.3%** | unchanged | |
+
+Degree 13: 25.9M (down from 29.8M — the calibration cuts land harder at
+the small degree, where they are a larger share). Cumulative from
+increment 2: ~7.68B → ~192.3M ≈ **97.5%**.
+
+**Protocol note:** recorded on the increment-7, -14 and -15 precedents;
+the gate result is the acceptance criterion, carried in the code
+comment. The doubling loop stays at 256 samples and the add loop at
+10,000 (increments 14/15).
+
+**Correctness:** 242 ic_framework/cli/ic_boundary tests pass; the
+`KIC_SCAN_SIMD=0` scalar control still recovers the log (verified=true,
+S=1.119e3); clippy-neutral (42 pre-existing `-D warnings`, 0 added). The
+`elliptic_log` timing test flaked twice under parallel-session load and
+passes in isolation — untouched by this change.
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_row_ops` reps
+  50 → 20, with the gate in the comment.
+
+**Class:** engineering (instructions fell ~2.3%; the S-relevant
+row-op calibration shrank under a measured stability gate; algorithm,
+answer, S and verified replay unchanged). Ratchet: the in-memory IC
+pipeline is ~97.5% fewer instructions per run than increment 2 at the
+profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
