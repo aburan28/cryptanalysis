@@ -1638,6 +1638,16 @@ mod tests {
         let proj_sum_all =
             project_recover_at_one(ctx, &y0, &ys5, &branch_sum_all, 5).unwrap();
         assert_eq!(proj_sum_all, expected_sum_all);
+        let node = ctx.add(&ctx.one(), &ctx.square(&ctx.one()));
+        let mut weight_sum = ctx.zero();
+        for m in 0..(1usize << cols.s0) {
+            let bits: Vec<bool> = (0..cols.s0)
+                .map(|i| (m >> i) & 1 == 1)
+                .collect();
+            let w = project_weight_at_node(ctx, &y0, &ys5, &bits, &node, 2).unwrap();
+            weight_sum = ctx.add(&weight_sum, &w);
+        }
+        assert_eq!(weight_sum, ctx.one());
         // Nonconstant product Y_1*Y_2 (ordinate monomial of height 4) on the
         // real s0=11 family: the branch-wise product series must recover
         // y0_1*y0_2 through the Project weights.
