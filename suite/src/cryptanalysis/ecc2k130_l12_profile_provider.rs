@@ -1095,7 +1095,8 @@ mod tests {
         let y_true0 = F2Series::one(ctx, len);
         let y0 = ctx.one();
         let y1f = F2Series::constant(ctx, len, &y0);
-        let y1t = F2Series::constant(ctx, len, &ctx.add(&y0, &ctx.one()));
+        let mut y1t = F2Series::constant(ctx, len, &ctx.add(&y0, &ctx.one()));
+        y1t.coeff[1] = ctx.one();
         let ys = [[y_false0, y_true0], [y1f, y1t]];
         let ys0 = [ctx.zero(), ctx.one()];
         let mut all = F2Series::zero(ctx, len);
