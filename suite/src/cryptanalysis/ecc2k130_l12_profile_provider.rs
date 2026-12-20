@@ -1638,6 +1638,8 @@ mod tests {
         let proj_sum_all =
             project_recover_at_one(ctx, &y0, &ys5, &branch_sum_all, 5).unwrap();
         assert_eq!(proj_sum_all, expected_sum_all);
+        let sys_sum_all = system_evaluate(ctx, &y0, &ys5, &branch_sum_all, 2).unwrap();
+        assert_eq!(sys_sum_all, expected_sum_all);
         let node = ctx.add(&ctx.one(), &ctx.square(&ctx.one()));
         let mut weight_sum = ctx.zero();
         for m in 0..(1usize << cols.s0) {
