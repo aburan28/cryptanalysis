@@ -979,7 +979,7 @@ fill passes are gone; algorithm, answer, S and verified replay
 unchanged). Ratchet: the in-memory IC pipeline is ~97.6% fewer
 instructions per run than increment 2 at the profiled size.
 
-## Increment 21 (2026-12-20): vectorise the scan's bound check (PR pending, stacked on increment 20 / PR #3125)
+## Increment 21 (2026-12-20): vectorise the scan's bound check (PR #3126, stacked on increment 20 / PR #3125)
 
 **Question:** the disassembly showed the decompose chunk-scan's bound
 count was NOT vectorised (a single `vpcmpeqq` in the whole function) —
