@@ -10,7 +10,7 @@ which this organization does not use.
 Expressions that merely name a hosted label in a fallback branch, such as
 `${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90')
 || 'ubuntu-24.04' }}`, resolve to a self-hosted label in a private
-repository. They are reported, and are errors under --strict.
+repository, and in a public repository guard the self-hosted fleets\nagainst pull requests from forks. They are reported, and are errors\nunder --strict.
 
 Stdlib only, so it runs in any repository without a pip install.
 """
@@ -98,8 +98,8 @@ def main(argv: list[str] | None = None) -> int:
     if fallback:
         head = "ERROR" if args.strict else "note"
         print(
-            "\n%s: %d job(s) name a hosted label in a fallback branch "
-            "(inert while the repository is private)." % (head, len(fallback))
+            "\n%s: %d job(s) name a hosted label only in a fallback branch, "
+            "reached when the guarding condition is false." % (head, len(fallback))
         )
         if args.strict:
             for item in fallback:
