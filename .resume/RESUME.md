@@ -9,12 +9,11 @@ Worktree: `/home/adamburan/work/wt-prime-lifting-e2e-20261220`.
 
 ## Lead / hypothesis
 
-The owner excluded ePrint2026/3187 from the practical search. The active new lead is the existing
-inversion-free two-chord bit circuit for prime-field arity-three relation finding. Compare its static CNF
-against the model-equivalent full-theory closure on the three archived s=5 fixtures using identical CaDiCaL
-2.1.3 settings. Primary metrics are decisions, conflicts and propagations; SAT witnesses receive native Rust
-clause/group replay and every UNSAT result receives independent DRAT verification. The compact-selector and
-Sinz equivalence work already exists and is not duplicated.
+The active practical lead is a fully functional modular-reduction successor to the unresolved existential
+static two-chord CNF. The new native circuit will make every arithmetic wire a deterministic function of the
+18 selector bits, using ripple arithmetic and MSB-to-LSB long-division reduction with no free quotient or
+remainder words. The free-witness bottleneck is a hypothesis until this ablation runs. The owner-excluded
+hashed-tensor paper remains archived.
 
 ## Spec
 
@@ -27,10 +26,9 @@ Sinz equivalence work already exists and is not duplicated.
 - N=12 scaling: `SCALING-PROTOCOL.md`, SHA-256
   `96bd6a961db57dc686482c44b62f5987aba8ff790b4828b7bff38460160e2269`; `hilbert-n12.json`, SHA-256
   `71bcd4cbffc8d98b14a2332cd62027c14c42ea23f3cf38849a64eac307512d02`; `SCALING-INSTRUMENT.json`.
-- Static two-chord lead: `COMPACT-CNF-PROTOCOL.md` and `static_two_chord_s5.json`, frozen before solver
-  outcomes. Three public s=5 IR fixtures over F_884981, baseline full-theory CNF versus candidate local
-  two-chord CNF, CaDiCaL2.1.3 seed0/default preprocessing, eight solves per invocation and two repeats.
-  Primary outcome and operation-counter screen only; no wall-time or scalar-recovery claim.
+- Functional reduction: `FUNCTIONAL-CNF-PROTOCOL.md` and `functional_cnf_s5.json`, frozen before candidate
+  outcomes. Same three s=5 IRs and CaDiCaL2.1.3 caps. Production inputs limited to18 selectors; deterministic
+  modular arithmetic, native full-witness replay, planted uniqueness and both null DRAT proofs required.
 
 N=8 uses public curves (67,3,5),(127,3,2),(251,3,12), seed20261220, nine cells, 240 rows per cell.
 N=12 uses fresh public curves (509,3,2),(1021,3,64),(4093,3,2), seed20261221, nine cells, 552 rows
@@ -101,12 +99,16 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Commit/push the static two-chord unresolved results, native replay/proof evidence, combined visual and
-   PR#3108 update. All70 study artifacts are NAS-verified; no solver process is active.
-2. Next discriminating mechanism: freeze and implement a native fully functional modular-reduction circuit
-   with no free quotient/remainder words. First reproduce the identical planted witness and mutation controls,
-   then compare actual solver admission under a fresh protocol. The free-witness explanation is a hypothesis
-   until this ablation runs. Do not continue repeated solver tuning.
+1. Commit/push `FUNCTIONAL-CNF-PROTOCOL.md` and `functional_cnf_s5.json`; checkpoint before implementation
+   outcomes.
+2. Implement native `m3-functional-cnf`: deterministic ripple add/subtract, 41-bit product and41-step MSB
+   modular reduction, mux-based point selection and two-chord equations. Every production auxiliary must be
+   a defined gate output; no free arithmetic witness words.
+3. Qualify gate truth tables, all25 F5 input pairs for add/sub/mul, full planted clause/group replay and
+   corrupted selector/auxiliary rejection. Preserve source/binary/test hashes before any solver call.
+4. Run planted SAT first, then blocked-selector UNSAT and both null UNSAT cases with DRAT verification;
+   repeat four solves if the first invocation completes. Publish unresolved or complete evidence on NAS and
+   update the combined report and PR#3108. No timing or speedup claim is admitted by this protocol.
 
 Completed F67 replay commands:
 
