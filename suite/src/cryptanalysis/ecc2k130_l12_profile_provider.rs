@@ -1976,7 +1976,7 @@ mod tests {
         ).unwrap();
         let external_ones = vec![ctx.one(); 3];
         let direct_branch = family_branch_box_values(
-            ctx, &data, &anchor, &[term_branch], &bx, 2, &external_ones,
+            ctx, &data, &anchor, &[term_branch.clone()], &bx, 2, &external_ones,
         ).unwrap();
         assert_eq!(packed_branch.len(), direct_branch.len());
         for m in 0..packed_branch.len() {
@@ -1993,6 +1993,28 @@ mod tests {
             ctx, &y0, &ys, &direct_branch, 2,
         ).unwrap();
         assert_eq!(projected_branch, expected_projected_branch);
+
+        // Nonconstant rational family branch value at height k=2: the
+        // actual second column ordinate Y_1 on the scaled family.
+        let len5 = 5usize;
+        let target5 = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let anchor5 = solve_anchor_series(ctx, &data.marks[0], &target5, len5).unwrap();
+        let ys5 = build_family_branch_ordinates(
+            ctx, &data, &anchor5, &data.marks[0].zeta, len5,
+        ).unwrap();
+        let mut branch_y = Vec::with_capacity(4);
+        for m in 0..4usize {
+            let b = (m >> 1) & 1 == 1;
+            branch_y.push(ys5[1][usize::from(b)].clone());
+        }
+        let sys_y = system_evaluate(ctx, &y0, &ys5, &branch_y, 2).unwrap();
+        assert_eq!(sys_y, y0[1]);
+        let proj_y = project_recover_at_one(ctx, &y0, &ys5, &branch_y, len5).unwrap();
+        assert_eq!(proj_y, y0[1]);
     }
 
     #[test]
