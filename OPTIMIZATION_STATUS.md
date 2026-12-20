@@ -620,7 +620,7 @@ default unchanged, the flag enables per-run selection [pcc:unverified]. Verifica
 **Class:** engineering/plumbing (null-to-slightly-negative measurement; no default
 changes; existing paths byte-identical when the flag is absent).
 
-## Increment 18 (2026-12-20): Euclidean inverse replaces the chain inverse (PR pending, stacked on increment 17 / PR #3121)
+## Increment 18 (2026-12-20): Euclidean inverse replaces the chain inverse (PR #3124, stacked on increment 17 / PR #3121)
 
 **Question:** the inc17-tip profile put the inversion stack at 26.1% of the degree-23
 workload — the kernel inverts 8 lane products per call via Montgomery's trick, and the
