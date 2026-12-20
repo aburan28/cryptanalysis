@@ -477,6 +477,12 @@ pub fn system_evaluate(
     let jet_rows = 2 * k + 1;
     let series_len = jet_rows;
     // Enumerate the fits terms (n, subset) with n + 2*|subset| <= k.
+    let ys_trunc: Vec<[F2Series<'_>; 2]> = (0..s0)
+        .map(|i| [
+            pad_series_truncated(ctx, &ys[i][0], series_len),
+            pad_series_truncated(ctx, &ys[i][1], series_len),
+        ])
+        .collect();
     let mut terms: Vec<(usize, usize, F2mElement, Vec<F2Series<'_>>)> = Vec::new();
     for deg in 0..=k {
         for subset in 0..masks {
@@ -489,18 +495,28 @@ pub fn system_evaluate(
                     at_y0 = ctx.mul(&at_y0, &y0[i]);
                 }
             }
+            let indices: Vec<usize> = (0..s0)
+                .filter(|&i| ((subset >> i) & 1) == 1)
+                .collect();
+            let r = indices.len();
+            let mut cached = Vec::with_capacity(1usize << r);
+            for pat in 0..(1usize << r) {
+                let mut f = F2Series::one(ctx, series_len);
+                for (t, &i) in indices.iter().enumerate() {
+                    let bit = if (pat >> t) & 1 == 1 { 1 } else { 0 };
+                    f = f.mul(&ys_trunc[i][bit]);
+                }
+                cached.push(series_mul_x_pow(ctx, &f, deg, series_len));
+            }
             let mut term_by_branch = Vec::with_capacity(masks);
             for mask in 0..masks {
-                let mut f = F2Series::one(ctx, series_len);
-                for i in 0..s0 {
-                    if ((subset >> i) & 1) == 1 {
-                        let bit = if (mask >> i) & 1 == 1 { 1 } else { 0 };
-                        let fb = pad_series_truncated(ctx, &ys[i][bit], series_len);
-                        f = f.mul(&fb);
+                let mut pat = 0usize;
+                for (t, &i) in indices.iter().enumerate() {
+                    if ((mask >> i) & 1) == 1 {
+                        pat |= 1usize << t;
                     }
                 }
-                f = series_mul_x_pow(ctx, &f, deg, series_len);
-                term_by_branch.push(f);
+                term_by_branch.push(cached[pat].clone());
             }
             terms.push((deg, subset, at_y0, term_by_branch));
         }
