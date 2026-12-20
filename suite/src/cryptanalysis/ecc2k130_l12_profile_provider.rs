@@ -2710,6 +2710,10 @@ mod tests {
             profile_box_resource(&provider, PrefixShift::MinusE2, &boxes[0]).unwrap();
         let prod = boxes[0].volume();
         assert_eq!(rep.edge_terms, provider.terms_zero.len());
+        assert_eq!(rep.edge_terms, 5);
+        assert_eq!(rep.packed_terms, 344);
+        assert_eq!(rep.max_variables, 22);
+        assert_eq!(rep.max_axis_len, 17_179_869_185);
         assert_eq!(rep_minus.edge_terms, provider.terms_minus_e2.len());
         assert!(rep_minus.packed_terms >= rep_minus.edge_terms);
         assert!(rep_minus.max_box_volume >= rep_minus.min_box_volume);
