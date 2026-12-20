@@ -32,14 +32,11 @@ concurrency:
 jobs:
   package:
     runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || matrix.runner }}
-    if: ${{ !(github.event.repository.private && (matrix.runner == "ubuntu-22.04-arm" || matrix.runner == "macos-15")) }}
     timeout-minutes: 45
     strategy:
       matrix:
         include:
           - { runner: ubuntu-22.04, platform: linux-x86_64 }
-          - { runner: ubuntu-22.04-arm, platform: linux-aarch64 }
-          - { runner: macos-15, platform: macos-arm64 }
     steps:
       - uses: actions/checkout@v7
       - name: Set up stable Rust

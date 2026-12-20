@@ -242,7 +242,7 @@ jobs:
     # Optional `fplll` feature: the system libfplll (LGPL-2.1+), linked
     # dynamically through suite/csrc/fplll_shim.cpp.  Off in every other job.
     name: Rust + fplll (feature)
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
     timeout-minutes: 45
     defaults:
       run:

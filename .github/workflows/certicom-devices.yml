@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   cpu-cross-check:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
@@ -67,7 +67,7 @@ jobs:
           CARGO_BUILD_JOBS: '2'
         run: cargo test --manifest-path '${{ steps.crate.outputs.manifest }}' --release --lib certicom_dlp -- --test-threads=2
   cuda-build:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     container: nvidia/cuda:12.9.1-devel-ubuntu24.04
     timeout-minutes: 15
     steps:
@@ -80,7 +80,6 @@ jobs:
           done
   metal-qualification:
     runs-on: macos-14
-    if: ${{ !github.event.repository.private }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -134,7 +133,7 @@ jobs:
   metal-build:
     needs: metal-qualification
     if: always()
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 1
     steps:
       - name: Require both Metal qualification phases

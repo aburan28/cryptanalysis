@@ -37,7 +37,6 @@ jobs:
   build:
     name: ${{ matrix.os }} / ${{ matrix.cc }} / ${{ matrix.build_type }}${{ matrix.flags && format(' / {0}', matrix.flags) || '' }}
     runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || matrix.os }}
-    if: ${{ !(github.event.repository.private && (matrix.os == "ubuntu-24.04-arm" || matrix.os == "macos-latest")) }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -46,8 +45,6 @@ jobs:
           - { os: ubuntu-latest,  cc: gcc,   build_type: Release }
           - { os: ubuntu-latest,  cc: gcc,   build_type: Debug }
           - { os: ubuntu-latest,  cc: clang, build_type: Release }
-          - { os: ubuntu-24.04-arm, cc: gcc, build_type: Release }
-          - { os: macos-latest,   cc: clang, build_type: Release }
           # The lab-image flags: a named ISA level (with -ffp-contract=off,
           # which CMakeLists.txt always applies) plus LTO, so that neither
           # can rot.  GitHub's x86 runners all implement x86-64-v3.

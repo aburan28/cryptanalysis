@@ -55,7 +55,7 @@ defaults:
 jobs:
   build:
     name: build (linux-${{ matrix.machine }})
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || matrix.runner }}
     timeout-minutes: 90
     strategy:
       fail-fast: true
@@ -64,8 +64,6 @@ jobs:
           # 22.04's glibc 2.35 is the oldest the binaries then need.
           - machine: x86_64
             runner: ubuntu-22.04
-          - machine: aarch64
-            runner: ubuntu-22.04-arm
     steps:
       - uses: actions/checkout@v7
       - name: Pull store data this workflow reads (tools/artifacts)
