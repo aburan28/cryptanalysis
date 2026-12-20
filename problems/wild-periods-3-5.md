@@ -17,6 +17,8 @@ The [last characteristic-three calculation](../proofs/abstract_descent/POSITIVE.
 links the earlier reductions. Its GAP search leaves two direct products
 excluded in the text. A [self-audit](../proofs/abstract_descent/POSITIVE-AUDIT.md)
 reproduced the numerical rows and checked the order 1440 reduction.
+An [audit of the earlier wild cases](../proofs/abstract_descent/SMALL-WILD-AUDIT.md)
+reproduced the characteristic-five and characteristic-seven rows.
 Lean covers arithmetic subclaims only.
 
 ## What would unblock it
