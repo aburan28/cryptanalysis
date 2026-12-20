@@ -1934,11 +1934,12 @@ mod tests {
         use num_traits::One;
         let irr = IrreduciblePoly::deg_8();
         let ctx = F2Ctx { irr: &irr, m: 8 };
+        let b_el = F2mElement::from_biguint(&BigUint::from(2u8), 8);
         let curve = BinaryCurve {
             m: 8,
             irreducible: irr.clone(),
             a: F2mElement::zero(8),
-            b: F2mElement::one(8),
+            b: b_el.clone(),
             generator: BinaryPoint::Infinity,
             order: BigUint::zero(),
             cofactor: BigUint::from(1u8),
@@ -1947,10 +1948,11 @@ mod tests {
         let mut found = None;
         'outer: for xi in 1u64..256 {
             let x = F2mElement::from_biguint(&BigUint::from(xi), 8);
+            let x2 = ctx.square(&x);
             for yi in 0u64..256 {
                 let y = F2mElement::from_biguint(&BigUint::from(yi), 8);
                 let lhs = ctx.add(&ctx.square(&y), &ctx.mul(&x, &y));
-                let rhs = ctx.add(&ctx.mul(&ctx.square(&x), &x), &one);
+                let rhs = ctx.add(&ctx.mul(&x2, &x), &b_el);
                 if lhs != rhs { continue; }
                 let p = BinaryPoint::Affine { x: x.clone(), y: y.clone() };
                 let q = point_add(&curve, &p, &p);
@@ -1958,8 +1960,13 @@ mod tests {
                 if let BinaryPoint::Affine { x: qx, .. } = &q {
                     if qx.is_zero() || qx == &x { continue; }
                 }
-                found = Some((p, q));
-                break 'outer;
+                let p3 = point_add(&curve, &q, &p);
+                let p4 = point_add(&curve, &p3, &p);
+                let p5 = point_add(&curve, &p4, &p);
+                if p5 == BinaryPoint::Infinity && p3 != BinaryPoint::Infinity && p4 != BinaryPoint::Infinity {
+                    found = Some((p, q));
+                    break 'outer;
+                }
             }
         }
         let (p, q) = found.expect("scaled curve points");
@@ -2187,16 +2194,84 @@ mod tests {
             ctx, &term_e0, &pair.0, &pair.1,
         ).unwrap();
         assert!(!v.is_zero());
+
+        // Actual geometric support from the point-coordinate rank-two net:
+        // find a point P of order 5 on the scaled curve and use Q = 2P.
+        let one_el = ctx.one();
+        let mut geom_points = None;
+        'outer_geom: for xi in 1u64..256 {
+            let x = F2mElement::from_biguint(&BigUint::from(xi), 8);
+            for yi in 0u64..256 {
+                let y = F2mElement::from_biguint(&BigUint::from(yi), 8);
+                let lhs = ctx.add(&ctx.square(&y), &ctx.mul(&x, &y));
+                let rhs = ctx.add(&ctx.mul(&ctx.square(&x), &x), &b_el);
+                if lhs != rhs { continue; }
+                let p0 = BinaryPoint::Affine { x: x.clone(), y: y.clone() };
+                if x.is_zero() { continue; }
+                let q0 = point_add(&curve, &p0, &p0);
+                if q0 == BinaryPoint::Infinity { continue; }
+                if let BinaryPoint::Affine { x: qx, .. } = &q0 {
+                    if qx.is_zero() || qx == &x { continue; }
+                }
+                let mut cur = p0.clone();
+                let mut order = 1u64;
+                while cur != BinaryPoint::Infinity && order <= 6 {
+                    cur = point_add(&curve, &cur, &p0);
+                    order += 1;
+                }
+                if cur == BinaryPoint::Infinity && order == 5 {
+                    geom_points = Some((p0, q0));
+                    break 'outer_geom;
+                }
+            }
+        }
+        let (geom_p, geom_q) = geom_points.expect("order-five point on scaled curve");
+        let mut geom_net =
+            crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(
+                &curve, geom_p, geom_q,
+            );
+        let order_value = 5u64;
+        let q_minus_1 = (BigUint::from(1u8) << ctx.m) - BigUint::from(1u8);
+        let l_mod = (BigUint::from(order_value * order_value - 1) >> 1u32) % &q_minus_1;
+        let m_big = BigInt::from(order_value);
+        let mut zero_support = Vec::new();
+        let mut minus_support = Vec::new();
+        for i in 0..=6u64 {
+            let ib = BigInt::from(i);
+            if geom_net.w(&ib, &BigInt::from(0u8)).is_zero() {
+                zero_support.push(i);
+            }
+            let wi = geom_net.w(&ib, &BigInt::from(-1i8));
+            let omega = if !wi.is_zero() {
+                ctx.zero()
+            } else {
+                let ip = geom_net.w(&(&ib + BigInt::from(1u8)), &BigInt::from(-1i8));
+                let im = geom_net.w(&(&ib - BigInt::from(1u8)), &BigInt::from(-1i8));
+                let xv = ctx.mul(&ip, &im);
+                let c = ctx.pow(&xv, &l_mod);
+                let last = geom_net.w(
+                    &(&m_big * &ib + BigInt::from(2u8)),
+                    &(-&m_big),
+                );
+                ctx.mul(&c, &last)
+            };
+            if !omega.is_zero() {
+                minus_support.push(i);
+            }
+        }
+        assert_eq!(zero_support, vec![0u64, 5]);
+        assert_eq!(minus_support, vec![2u64]);
+
         let direct_prefix = |shift: PrefixShift, n: u64| -> F2mElement {
-            let boxes = partition_digit_boxes(&BigUint::from(n), 5, 1).unwrap();
+            let boxes = partition_digit_boxes(&BigUint::from(n), 7, 1).unwrap();
             let mut acc = ctx.zero();
             for bx in boxes {
                 let mut parity = 0usize;
-                for i_u in digit_box_indices(&bx, 5, 1).unwrap() {
+                for i_u in digit_box_indices(&bx, 7, 1).unwrap() {
                     let i_u64 = i_u.to_string().parse::<u64>().unwrap_or(u64::MAX);
                     let hit = match shift {
-                        PrefixShift::Zero => i_u64 == 0 || i_u64 == 3,
-                        PrefixShift::MinusE2 => i_u64 == 2,
+                        PrefixShift::Zero => zero_support.contains(&i_u64),
+                        PrefixShift::MinusE2 => minus_support.contains(&i_u64),
                     };
                     if hit { parity ^= 1; }
                 }
@@ -2208,18 +2283,20 @@ mod tests {
         let bases_c = pair.0;
         let inverse_c = pair.1;
         let v_c = v.clone();
+        let zero_c = zero_support.clone();
+        let minus_c = minus_support.clone();
         let mut oracle = DigitBoxPrefixOracle {
             ctx,
-            radix: 5,
+            radix: 7,
             digits: 1,
             box_eval: move |shift, bx: &DigitBox| {
-                let idxs = digit_box_indices(bx, 5, 1)?;
+                let idxs = digit_box_indices(bx, 7, 1)?;
                 let mut parity = 0usize;
                 for i_u in idxs {
                     let i_u64 = i_u.to_string().parse::<u64>().unwrap_or(u64::MAX);
                     let hit = match shift {
-                        PrefixShift::Zero => i_u64 == 0 || i_u64 == 3,
-                        PrefixShift::MinusE2 => i_u64 == 2,
+                        PrefixShift::Zero => zero_c.contains(&i_u64),
+                        PrefixShift::MinusE2 => minus_c.contains(&i_u64),
                     };
                     if hit { parity ^= 1; }
                 }
@@ -2235,7 +2312,7 @@ mod tests {
             },
         };
         for shift in [PrefixShift::Zero, PrefixShift::MinusE2] {
-            for n in 0..=4u64 {
+            for n in 0..=6u64 {
                 assert_eq!(
                     oracle.prefix(shift, &BigUint::from(n)),
                     direct_prefix(shift, n),
@@ -2243,9 +2320,9 @@ mod tests {
                 );
             }
         }
-        let ord = search_order_from_prefix(&mut oracle, &BigUint::from(3u8))
+        let ord = search_order_from_prefix(&mut oracle, &BigUint::from(order_value))
             .expect("scaled packed oracle order search");
-        assert_eq!(ord.value, BigUint::from(3u8));
+        assert_eq!(ord.value, BigUint::from(order_value));
         match search_log_from_prefix_distinguished(&mut oracle, &ord.value) {
             LogPrefixOutcome::Found(out) => assert_eq!(out.value, BigUint::from(2u8)),
             LogPrefixOutcome::Absent { .. } => panic!("scaled packed oracle log absent"),
