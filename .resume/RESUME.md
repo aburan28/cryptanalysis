@@ -20,6 +20,24 @@ public (ecdlp.live API: curve params, daily drand-derived Q, proof rules),
 so it is inside the repo's authorized target scope.
 
 ## Current state (all committed and pushed on the branch)
+
+0. **PR #3093 status (2026-12-20)**: owner marked it ready-for-review at
+   00:58Z. The pushed branch did NOT compile (6440a2b6f's gpu_rho.c calls
+   wrho_tab_*/cw_rho_resolve_collision whose definitions/declarations the
+   previous session left uncommitted); fix commit c3f066891f exports the
+   shared helper layer — clean CUDA 13.5 rebuild + ctest 25/25 pass.
+   Merge of origin/main resolved (ACTIVE.md auto; 2026-12-19 session log
+   kept both sections). Merge is BLOCKED by a repo ruleset: "3 of 3
+   required status checks are failing" — every check on main and here fails
+   with "The job was not started because an Actions budget is preventing
+   further use" (org Actions budget exhausted since ~21:26Z Dec 19; last
+   green commit 85b616e3d2). Evidence comment on the PR
+   (#issuecomment-7879124188). Needs the owner to raise/reset the Actions
+   budget (or relax the ruleset), then `gh pr merge 3093 --merge
+   --match-head-commit <head>`. The 2026-12-20 session log
+   (docs/session-logs/2026-12-20.md) is written but UNTRACKED — the
+   non-draft freeze blocks adding .md files to the ready PR; it goes in a
+   follow-up PR after #3093 merges.
 1. `ca_wrho_solve_u256` (C wide layer): wide rho for prime subgroup orders
    q < 2^256 — commit ec138a30d. `ca wide rho --q <256-bit>` CLI + FFI
    `caw_rho_u256`. Tests: fp-j0-b80 known-log solve (0x13da recovered),
@@ -55,40 +73,65 @@ so it is inside the repo's authorized target scope.
 - Verify a recovered d: `ca wide rho`-style scalar replay — the solvers already verify [d]G == Q before returning; for the record, re-run the C library's verify or the suite's checker.
 
 ## Runs in flight
-- Runpod diagnostic pod `curve125-diag` (id 1qfico4pkobhi8, RTX 5090
-  community $0.69/hr, stopAt cap 2h from ~00:45Z 2026-12-20): CUDA 12.8
-  toolkit installed, building `ca` and running the known-log solve + a
-  capped 2^34-op curve125 bench. Control via the v2 exec API
-  (`POST /v2/pods/{id}/exec`, timeoutSeconds <= 25) — proxy SSH rejects
-  the local key; the v2 API key works. Logs: /tmp/work.log on the pod.
-- No long solve started yet (owner decision pending on fleet size); GPUs
-  are co-tenanted locally: ECC2K-130 walk pid 3030 on RTX PRO 4500, vLLM
+- None on Runpod (all curve125 pods deleted 2026-12-20 ~02:50Z; the user's
+  ecc2k130-contrib worker qvv79x4cb86xg9 on RTX 5090 keeps running — not
+  ours to manage). No long solve started yet: fleet size is an owner
+  decision (cost model below).
+- Local GPUs co-tenanted: ECC2K-130 walk pid 3030 on RTX PRO 4500, vLLM
   pid 8409 on RTX PRO 6000.
 
-## Runpod v2 migration (2026-12-20)
-- REST v1 retired 2026-11-15 (rest.runpod.io NXDOMAIN). `cloud/runpod_pod.py`
-  migrated to https://api.runpod.io/v2 (commits ca314c8b6, 781cb1207):
-  wrapped list, PodStatus field, nested create body (single gpu.id —
-  catalog availability is stale; create() falls through the preference
-  list on capacity 400s), ssh.direct with ssh.proxy fallback, platform
-  `stopAt` lifetime cap (no API key inside the pod).
-- v2 exec API (`POST /v2/pods/{id}/exec`, argv, 25s cap) is the reliable
-  control path for community pods without direct ssh.
-- `fleet.py` and `cairn_queue.py` still target v1 — open thread.
-- Live prices (community): 4090 $0.34 (capacity 400 at probe time),
-  5090 $0.69, PRO 4500 $0.34, PRO 6000 SE $1.69, H100 $2.69, A100-80GB $1.39.
+## Runpod v2 migration + pilot facts (2026-12-20)
+- REST v1 retired 2026-11-15. `cloud/runpod_pod.py` migrated to
+  https://api.runpod.io/v2 (commits ca314c8b6, 781cb1207): wrapped list,
+  PodStatus field, nested create body (single gpu.id — catalog
+  availability is stale, create() falls through the --gpu preference list
+  on capacity 400s), ssh.direct with ssh.proxy fallback, platform `stopAt`
+  lifetime cap (no API key inside the pod). `POST /v2/pods/{id}/exec`
+  (argv, timeoutSeconds <= 25) is the reliable control path.
+- **Proxy ssh now works**: our ed25519 key was appended to the account's
+  registered keys via `PUT /v2/account/ssh-keys` (existing keys preserved;
+  9 total). Proxy username = <podId>-<hash>@ssh.runpod.io.
+- **Measured, dedicated RTX 5090 community ($0.69/hr, driver 570/CUDA
+  12.8, W-sweep 2^34 ops)**: W=8 2.68e9 steps/s, W=16 **2.91e9** (+8%),
+  W=32 2.50e9 (revert). Known-log x=5082 end-to-end on the pod.
+  Checkpoint write/resume/identity-rejection all validated on the pod.
+- Cost model: expected work 2.3e18 (site estimate) to 4.1e18 (1.25*sqrt n)
+  ops; at 2.91e9/s and $0.69/hr a full solve is **$152k-$271k of GPU
+  time**, independent of fleet size/wall time (pods x hours invariant).
+  Rounds drop daily; totalCurveSolves = 0; past-round submittability is an
+  open owner question.
+- Pod health lessons: community hosts vary — some give direct ssh, some
+  are proxy-only; one host produced a pod that was RUNNING but 502 on exec
+  and "container not found" on the proxy even after restart (terminated).
+  Capacity is volatile on the minute scale (4090 in-stock then 400 within
+  minutes). The fleet launcher needs: create-retry loop, per-pod health
+  probe (exec `nvidia-smi`), replace-on-unhealthy, and a baked worker image
+  (the ecc2k130-contrib pattern) or a cheap checkout ship per pod.
+- `cloud/fleet.py` and `cloud/cairn_queue.py` still target REST v1 —
+  broken the same way; migration is mechanical (shapes recorded above).
 
 ## Next steps
-1. Owner decisions needed: (a) handle for submission; (b) compute route —
-   cloud burst (repo cloud/ tools: Modal/Runpod), kernel restructuring
-   (register-resident walk state; ECC2K-style packing reached 6.9e9/s on
-   GF(2^131) in this repo's ecc2k130/), or a long durable local run
-   (checkpointed; resumable anytime); (c) whether to pause co-tenant GPU
-   jobs for a clean measurement/run.
-2. When d is found: sign `ecdlp.live|v1|curve125|<round>|<handle>` ECDSA-
+1. Owner actions needed (blocking):
+   a. **GitHub Actions budget** — exhausted since ~21:26Z Dec 19; every
+      workflow fails with "Actions budget is preventing further use" on
+      main and on this branch. Raise/reset it (org Settings → Billing),
+      then merge PR #3093 (`gh pr merge 3093 --merge --match-head-commit
+      <head>`; ruleset requires 3 checks, all budget-blocked).
+   b. Submission handle for ecdlp.live (needed when d is found).
+   c. Whether past rounds' Q are submittable (rounds drop daily; the API
+      exposes no history route) — decides whether we grind one fixed round.
+   d. Budget / fleet size for the solve: $152k-$271k GPU time at the
+      current kernel speed (5090 W=16, 2.91e9 steps/s); a 2x kernel
+      improvement halves it. Kernel restructuring (register-resident walk
+      state) is the open lever; the unroll attempt was negative.
+2. After #3093 merges: follow-up PR with docs/session-logs/2026-12-20.md
+   (written, untracked in this worktree), the fleet launcher (create-retry
+   + health probe + baked worker image), and the v1→v2 migration of
+   fleet.py / cairn_queue.py.
+3. When d is found: sign `ecdlp.live|v1|curve125|<round>|<handle>` ECDSA-
    SHA256 P1363 low-s with the curve125 parameters; POST /api/submissions
    (>= 2^60 work → 202 pending_validation + offline bundle).
-3. Tick the ACTIVE.md line when the challenge is actually broken.
+4. Tick the ACTIVE.md line when the challenge is actually broken.
 
 ## Stop / success conditions
 - Success = recovered d with [d]G == Q verified by the library's scalar
