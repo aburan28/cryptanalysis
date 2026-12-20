@@ -1622,6 +1622,22 @@ mod tests {
         assert_eq!(proj_y, y0[1]);
         let sys_y = system_evaluate(ctx, &y0, &ys5, &branch_y, 2).unwrap();
         assert_eq!(sys_y, y0[1]);
+        let mut branch_sum_all = Vec::with_capacity(1usize << cols.s0);
+        let mut expected_sum_all = ctx.zero();
+        for i in 1..cols.s0 {
+            expected_sum_all = ctx.add(&expected_sum_all, &y0[i]);
+        }
+        for m in 0..(1usize << cols.s0) {
+            let mut acc = F2Series::zero(ctx, 5);
+            for i in 1..cols.s0 {
+                let b = (m >> i) & 1 == 1;
+                acc = acc.add(&ys5[i][usize::from(b)]);
+            }
+            branch_sum_all.push(acc);
+        }
+        let proj_sum_all =
+            project_recover_at_one(ctx, &y0, &ys5, &branch_sum_all, 5).unwrap();
+        assert_eq!(proj_sum_all, expected_sum_all);
         // Nonconstant product Y_1*Y_2 (ordinate monomial of height 4) on the
         // real s0=11 family: the branch-wise product series must recover
         // y0_1*y0_2 through the Project weights.
