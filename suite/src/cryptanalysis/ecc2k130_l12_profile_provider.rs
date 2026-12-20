@@ -1615,9 +1615,16 @@ mod tests {
         assert_eq!(sys_y, ys0[1]);
         let node = F2mElement::from_biguint(&BigUint::from(2u8), 8);
         let mut wsum = ctx.zero();
+        let table = project_basis_table_at_node(ctx, &ys0, &ys, &node, 2).unwrap();
         for m in 0..4usize {
             let bits = [m & 1 == 1, m & 2 == 2];
             let w = project_weight_at_node(ctx, &ys0, &ys, &bits, &node, 2).unwrap();
+            let mut from_table = ctx.one();
+            for i in 0..ys0.len() {
+                let b = usize::from(bits[i]);
+                from_table = ctx.mul(&from_table, &table[i][b]);
+            }
+            assert_eq!(from_table, w);
             wsum = ctx.add(&wsum, &w);
         }
         assert_eq!(wsum, ctx.one());
