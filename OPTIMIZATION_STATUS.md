@@ -846,7 +846,7 @@ algorithm, answer, S and verified replay unchanged). Ratchet: the
 in-memory IC pipeline is ~97.4% fewer instructions per run than increment
 2 at the profiled size.
 
-## Increment 18 (2026-12-20): batch the factor-base construction's inversions (PR pending, stacked on increment 17 / PR #3120)
+## Increment 18 (2026-12-20): batch the factor-base construction's inversions (PR #3122, stacked on increment 17 / PR #3120)
 
 **Question:** the inversion census (increment 13) attributed 4095 of the
 run's inversions to factor-base construction: `binary_affine_subspace_factor_base`
