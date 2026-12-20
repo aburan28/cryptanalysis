@@ -2179,6 +2179,23 @@ mod tests {
             ctx, &y0, &ys2, &direct_edges, 2,
         ).unwrap();
         assert_eq!(packed_edge_dest, direct_edge_dest);
+        // Actual Section 5.3 edge boxes have small verified heights on the
+        // scaled curve: n=2 first matches at k=3 and n=3 at k=5.
+        for (n, k_box) in [(2u64, 3usize), (3u64, 5usize)] {
+            let bx_n = DigitBox { ell: 0, len_ell: n, fixed_high: vec![], axes: vec![n] };
+            let len = 2 * k_box + 1;
+            let anchor_k = solve_anchor_series(ctx, &data.marks[0], &target, len).unwrap();
+            let ys_k = build_family_branch_ordinates(
+                ctx, &data, &anchor_k, &data.marks[0].zeta, len,
+            ).unwrap();
+            let direct_k = family_branch_box_values(
+                ctx, &data, &anchor_k, &edges, &bx_n, len, &external,
+            ).unwrap();
+            let sys = system_evaluate(ctx, &y0, &ys_k, &direct_k, k_box).unwrap();
+            let proj = project_recover_at_one(ctx, &y0, &ys_k, &direct_k, len).unwrap();
+            assert_eq!(sys, proj, "order1 edge box n={n} k={k_box}");
+            assert!(!sys.is_zero());
+        }
 
         // Fast scaled inverse-slot prefix oracle: real family guarded
         // inverse/positive bases, height-two System recovery of the packed
