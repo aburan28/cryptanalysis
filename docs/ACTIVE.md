@@ -1,8 +1,8 @@
 # Active research tasks
 
 ## Active items
-- [ ] Negation-map sqrt(2) ceiling: measure what fraction of the sqrt(2) the suite's negation-map rho actually keeps, against the existing negmap benchmark records (20261030-rho-plain-negmap and its retrospective), and name what the shortfall is made of (Claude Code, started 2026-12-19, branch research/negmap-sqrt2-curve-screen-20261219, PR #3099)
-- [ ] Reusable curve-screening path in Rust: anomalous (n = p), supersingular, embedding degree, j-invariant / automorphism group, cofactor, point-on-curve, as a ca-icx subcommand with unit controls (Claude Code, started 2026-12-19, branch research/negmap-sqrt2-curve-screen-20261219, PR #3099)
+- [ ] Negation-map sqrt(2) ceiling: added `residual_walk::negation_rho_ops` + `examples/negmap_sqrt2`; measured ~92–96% of √2 at 18–20 bits (ratio 0.737/0.767), shortfall = fruitless-cycle restarts on the negation arm only; found the existing rho-plain-negmap records do NOT isolate the √2 (both arms have negation on). Code + unit control done; formal bench.record/v1 pending (see Blocked) [pcc:unverified] (Claude Code, started 2026-12-19, branch research/negmap-sqrt2-curve-screen-20261219, PR #3099)
+- [x] Reusable curve-screening path in Rust: added j-invariant + rho automorphism-fold (√2/√4/√6) classification to `crax ecc-safety` (the one gap; anomalous/supersingular/embedding-degree/point-on-curve already existed), 11 unit controls, verified live on ECCp-131 (j generic, fold √2) [pcc:unverified] (Claude Code, completed 2026-12-20, branch research/negmap-sqrt2-curve-screen-20261219, PR #3099)
 - [x] Auxiliary-curve (2-isogeny / T2) tower factor base: measured the isogeny presentation's F4 solving degree against its conjugate Dickson (torus) presentation and the null control across the m, t ladder on the sparse tower engine (dense-f4 cross-check). D_max gap is <= +1, always against the auxiliary presentation, and CLOSES with depth (m=2 rejoin at t=6, m=3 at t=3); instance-robust (zero D_max variance over 16/12 instances per cell), dense-f4 cross-check agrees on gap and rejoin. Auxiliary curve never lowers D_max => weakly dominated in D_max by the x^2-2 Dickson tower (strictly worse at small depth, tied after rejoin); obstruction, no sub-rho route, [pcc:unverified] (Claude Code, completed 2026-12-19, branch aburan28/gifted-volta-f8oqcl, PR #3057; research/aux_curve_isogeny_dickson_conjugacy_20261219/)
 - [x] Speed up PDP2ht Koblitz E2E target generation: CLMUL GF(2^n) multiplication for n<=32 + H-chain lane init (gen 4.1x-15x, cold total 1.7x-3.2x, 7 interleaved A/B rounds on sm_120; pdp_gpu unchanged - wall shift is co-tenant phase, verified with a sleep probe) (OpenCode, started 2026-12-18, branch opencode/pdp2ht-gen-opt-20261218, PR #3055)
 - [x] Optimize PDP2ht batch kernel occupancy: persistent grid + `__launch_bounds__(128, 5)` (1.08x in 3/3 interleaved A/B rounds on sm_120, removes the 25% partial-wave tail; build with `-DPDP2HT_MAX_D=32` for the 5-blocks/SM smem budget) (OpenCode, started 2026-12-18, branch opencode/cuda-pdp2ht-occupancy-20261218, PR #3054)
@@ -592,6 +592,17 @@
 
 ## Blocked / questions
 
+- negmap √2 (PR #3099, 2026-12-20): the realised √2 is measured
+  (`examples/negmap_sqrt2`, 64 instances/size) but not yet wrapped in a
+  `bench.record/v1`. `aws` CLI is absent from this container (creds are in
+  env), and the dev measurement is a `cargo run --example`, not a frozen
+  registered launcher. Owner decision: should this √2 sweep become a formal
+  benchmark record (init/run/metric/add-raw/upload/close + a
+  `benchmarks/progress/` report), or does the example + unit control
+  suffice? The code and numbers stand either way. Separately, the suite-wide
+  `cargo clippy -- -D warnings` gate is pre-existing-red on ~40
+  toolchain-drift lints (rustc 1.97: `is_multiple_of`, `is_none_or`,
+  `manual_div_ceil`) in unrelated files; none in this PR's files.
 - **Resolved 2026-12-12** (PR #2721 research gate): the owner approved withdrawing the two branch-local, unmerged claims; replacement claim PCC-20261212-bfea54 pins the evaluator and the exhaustive control record; `research-gate` passes locally.
 - pqbias (PR #2600, 2026-12-11): the Bouncy Castle driver is not built; fetching its jar from Maven Central was refused in the session. Owner: approve that download if the driver is wanted.
 
