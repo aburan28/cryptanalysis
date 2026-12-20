@@ -1,9 +1,10 @@
 # Prime-field E2E and non-generic relation algorithms
 
 Status: the native Xedni lifting pipeline passes its finite coordinate-only control, and the N=8/N=12
-lifting-relation screens are bounded nulls. The active static two-chord SAT lead is solver-admission
-unresolved after two CaDiCaL timeouts and one independent Kissat timeout. The hashed-tensor E2E artifacts
-are archived by owner decision. Every empirical statement here is `[pcc:unverified]`.
+lifting-relation screens are bounded nulls. The static two-chord SAT lead remains solver-admission unresolved:
+the existential circuit timed out under CaDiCaL and Kissat, and the fully functional modular-reduction
+ablation also timed out under CaDiCaL. The hashed-tensor E2E artifacts are archived by owner decision.
+Every empirical statement here is `[pcc:unverified]`.
 
 ## Question and implementation
 
@@ -159,9 +160,20 @@ The incomplete DRAT artifacts are compressed and NAS-backed with original SHA-25
 the planted algebraic witness remains valid.
 
 The suspected implementation bottleneck is the circuit's existential quotient, remainder and carry words.
-The next discriminating mechanism is a native fully functional modular-reduction circuit with no free
-quotient/remainder words. That ablation must reproduce the planted witness before another solver comparison;
-the explanation remains a hypothesis until then. Evidence and the existing obstruction are updated in
+The next discriminating mechanism was implemented as native `m3-functional-cnf`: only 18 independent
+selectors, gate-defined arithmetic, and 41-step MSB modular reduction with no free quotient/remainder words.
+All 17 native tests and four existing emitter tests pass; the complete planted witness replays through
+358,310 clauses and exact group addition. `[pcc:unverified]`
+
+`[pcc:unverified]` Functional planted SAT nevertheless returned UNKNOWN at 300 seconds, with 5,145,163
+decisions, 1,771,407 conflicts and 1,909,254,003 propagations. Relative to existential CaDiCaL run 1, this
+reduces decisions and conflicts but increases propagations and does not establish solver admission. Per the
+frozen protocol, uniqueness and null-case solves were not run. The incomplete DRAT is compressed and archived.
+Functional arithmetic correctness is therefore established independently of the unresolved solver outcome.
+
+The next implementation gap is exploiting functional structure during search, potentially through
+selector-prioritized native propagation, rather than further quotient-word changes. This remains a proposal
+until a fresh protocol tests it. Evidence and the existing obstruction are updated in
 `crates/prime-field-m3-cdclt/COMPACT_CNF.md` and `problems/prime-field-m3-cdclt-implementation.md`.
 
 ## Final qualification
@@ -202,7 +214,9 @@ The benchmark-record gate is blocked by the integrity exclusion on
 Frozen protocols and inputs: `E2E-PROTOCOL.md`, `e2e_p67.json`, `SEEDS.json`,
 `NON-GENERIC-PROTOCOL.md`, `hilbert.json`, `SCALING-PROTOCOL.md`, `hilbert-n12.json`,
 `TENSOR-E2E-PROTOCOL.md`, `tensor_e2e_p5.json`, `TENSOR-SCALING-PROTOCOL.md`, `tensor_e2e_p67.json`,
-`COMPACT-CNF-PROTOCOL.md`, `static_two_chord_s5.json` and `KISSAT-DIAGNOSTIC-PROTOCOL.md`.
+`COMPACT-CNF-PROTOCOL.md`, `static_two_chord_s5.json`, `KISSAT-DIAGNOSTIC-PROTOCOL.md`,
+`FUNCTIONAL-CNF-PROTOCOL.md` and `functional_cnf_s5.json` cover the practical CNF screen and functional
+modular-reduction ablation.
 Source and binary bindings: `INSTRUMENT.json`, `HILBERT-INSTRUMENT.json`, `SCALING-INSTRUMENT.json`,
 `TENSOR-E2E-INSTRUMENT.json` and `TENSOR-SCALING-INSTRUMENT.json`. The rank-screen binary SHA-256 is
 `958012a6c85bf9ce752cfe7e2167097d380e56454a6019e00b289670056e59e6`; tensor bindings use source

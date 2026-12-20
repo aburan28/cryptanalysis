@@ -108,14 +108,12 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Commit/push the qualified functional emitter and19 qualification artifacts. Create
-   `FUNCTIONAL-CNF-INSTRUMENT.json/.sha256` binding source, emitter/replay binaries, protocol/input and final
-   planted CNF hash. Checkpoint before solver outcomes.
-2. Generate the three functional CNFs with the final binary. Solve planted first under CaDiCaL2.1.3; require
-   native full-clause/group replay. Then run blocked-selector UNSAT and both null UNSAT cases with DRAT
-   verification. Repeat four solves only if invocation1 completes.
-3. Preserve every timeout/UNKNOWN or proof outcome on NAS, update the combined report and PR#3108, and leave
-   the free-witness hypothesis open until the functional solver result is known.
+1. Commit/push the functional ablation result and updated combined report/PR. All98 study artifacts are
+   NAS-verified. Functional planted SAT returned UNKNOWN at300 seconds with5145163 decisions,1771407
+   conflicts and1909254003 propagations; uniqueness/null stages did not run. `[pcc:unverified]`
+2. Next proposed gap: exploit functional structure during search through selector-prioritized native
+   propagation. Freeze a fresh protocol before implementation. Do not repeat the same solver or arithmetic
+   ablation without a new search mechanism.
 
 Completed F67 replay commands:
 
@@ -131,8 +129,9 @@ panels remain finite machinery controls, not evidence for the paper's asymptotic
 
 ## Runs in flight
 
-None. Both CaDiCaL invocations and the independent Kissat diagnostic returned UNKNOWN at300 seconds. All
-raw evidence is archived; no paid job, solver process or external pod is active.
+None. Functional planted SAT returned UNKNOWN at300 seconds and later stages stopped under the frozen
+protocol. All functional qualification and solver artifacts are NAS-verified. No paid job, solver process or
+external pod is active.
 
 ## Stop and success conditions
 

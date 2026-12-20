@@ -271,9 +271,9 @@
 <text x="1270" y="3100" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Kissat</text>
 <text x="1270" y="3128" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#8a4037" text-anchor="start">5,475,994 decisions</text>
 <rect x="70" y="3170" width="1460" height="160" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
-<text x="100" y="3218" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Next discriminating mechanism</text>
-<text x="100" y="3248" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">Hypothesis: existential quotient, remainder and carry words drive the SAT search</text>
-<text x="105" y="3285" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#27344a" text-anchor="start">Build a native fully functional modular-reduction circuit with no free quotient/remainder words.</text>
-<text x="105" y="3318" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#8a4037" text-anchor="start">Timeout is unresolved evidence, not UNSAT or nonexistence. No speedup or complete comparison is claimed.</text>
-<text x="70" y="3365" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Sources: COMPACT-CNF-PROTOCOL.md; KISSAT-DIAGNOSTIC-PROTOCOL.md; raw/static-two-chord-*; m3-cnf-replay.rs</text>
+<text x="100" y="3218" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Functional modular-reduction ablation: unresolved</text>
+<text x="100" y="3248" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">101,381 vars / 358,310 clauses; no free quotient/remainder; native planted replay passed</text>
+<text x="105" y="3285" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#8a4037" text-anchor="start">UNKNOWN at 300s: 5,145,163 decisions; 1,771,407 conflicts; 1,909,254,003 propagations.</text>
+<text x="105" y="3318" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#27344a" text-anchor="start">Fewer decisions/conflicts, more propagations, no SAT. Next: selector-prioritized functional propagation.</text>
+<text x="70" y="3365" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Sources: COMPACT-CNF / FUNCTIONAL-CNF / KISSAT protocols; raw/static-two-chord-*; raw/functional-two-chord-*</text>
 </svg>

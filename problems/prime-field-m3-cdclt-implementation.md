@@ -139,3 +139,9 @@ the representation ceiling and remains distinct from a solver-exponent result.
   witnesses for modular arithmetic. A discriminating successor is a native fully functional modular-
   reduction circuit with no free quotient/remainder words, checked on the identical planted model before
   any new solver comparison. This explanation is a hypothesis until that ablation runs.
+- **2026-12-20 functional ablation:** native `m3-functional-cnf` removed all free quotient/remainder words
+  and passed exhaustive F5 arithmetic controls plus full planted clause/group replay. Planted SAT still
+  returned UNKNOWN at300 seconds:5145163 decisions,1771407 conflicts and1909254003 propagations. Decisions
+  and conflicts decreased relative to the existential encoding, but propagations increased and admission did
+  not complete. Uniqueness and null cases were not run. The next gap is search exploitation of functional
+  structure, not the verified arithmetic semantics. `[pcc:unverified]`

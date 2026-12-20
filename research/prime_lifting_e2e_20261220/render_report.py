@@ -169,6 +169,12 @@ def main():
     assert "s UNKNOWN" in kissat_solution
     kissat = solver_counters(ROOT / "raw/static-two-chord-kissat/planted.solution")
     assert kissat["decisions"] == 5475994
+    functional_solution = (ROOT / "raw/functional-two-chord-s5/run1/planted.solution").read_text()
+    assert "UNKNOWN" in functional_solution
+    functional = solver_counters(ROOT / "raw/functional-two-chord-s5/run1/planted.solver.log")
+    assert functional["decisions"] == 5145163
+    assert functional["conflicts"] == 1771407
+    assert functional["propagations"] == 1909254003
 
     width, height = 1600, 3390
     s = [
@@ -279,10 +285,10 @@ def main():
     text(s, 1270, 3100, "Kissat", 17, "#637087")
     text(s, 1270, 3128, f'{kissat["decisions"]:,} decisions', 21, "#8a4037", 700)
 
-    panel(s, 70, 3170, 1460, 160, "Next discriminating mechanism", "Hypothesis: existential quotient, remainder and carry words drive the SAT search")
-    text(s, 105, 3285, "Build a native fully functional modular-reduction circuit with no free quotient/remainder words.", 22, "#27344a")
-    text(s, 105, 3318, "Timeout is unresolved evidence, not UNSAT or nonexistence. No speedup or complete comparison is claimed.", 18, "#8a4037", 700)
-    text(s, 70, 3365, "Sources: COMPACT-CNF-PROTOCOL.md; KISSAT-DIAGNOSTIC-PROTOCOL.md; raw/static-two-chord-*; m3-cnf-replay.rs", 17, "#637087")
+    panel(s, 70, 3170, 1460, 160, "Functional modular-reduction ablation: unresolved", "101,381 vars / 358,310 clauses; no free quotient/remainder; native planted replay passed")
+    text(s, 105, 3285, f'UNKNOWN at 300s: {functional["decisions"]:,} decisions; {functional["conflicts"]:,} conflicts; {functional["propagations"]:,} propagations.', 21, "#8a4037", 700)
+    text(s, 105, 3318, "Fewer decisions/conflicts, more propagations, no SAT. Next: selector-prioritized functional propagation.", 18, "#27344a")
+    text(s, 70, 3365, "Sources: COMPACT-CNF / FUNCTIONAL-CNF / KISSAT protocols; raw/static-two-chord-*; raw/functional-two-chord-*", 17, "#637087")
     s.append("</svg>")
     svg = ROOT / "REPORT.svg"
     svg.write_text("\n".join(s) + "\n")
