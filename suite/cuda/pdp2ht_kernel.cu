@@ -1118,26 +1118,36 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
          * 32-lane fold cannot cover columns 32..63 -- those instantiations
          * keep the serial path below. */
         if (SMALL_N && l <= 32) {
+            /* K49: 32-bit data path. SMALL_N guarantees every field element
+             * and derived row is < 2^n <= 2^32, and this gate keeps l <= 32,
+             * so the whole loop-carried state fits in uint32: the pivot rows
+             * m/ov/pmc, the masks has_mask/pr_mask0/pr_mask1 (built only from
+             * bits h < l <= 32 and the 32-bit ballot), and hbit = 1<<h.
+             * cols[]/rowm[] stay uint64 in shared memory -- their high halves
+             * are provably zero (gf_mul SMALL_N masks to n bits; K48 stores
+             * rowm zero-extended) -- so a 32-bit load reads the low word and
+             * the zero-extending store is bit-identical. trrow is the pivot
+             * row for c == nchk; the pre-existing cols[h] write requires
+             * h < l, so trrow < 2^l <= 2^32 as well. The uint64 form made
+             * the compiler emit 64-bit LOP3/SHF/SEL pairs (SEL.64,
+             * SHF.L.U64.HI, LDCU.64, MOV.64) -- double ALU issue on this
+             * issue-bound kernel; the 32-bit form halves those. h =
+             * 63 - __clzll(m) == 31 - __clz(m) for 0 < m < 2^32. Bit-exact:
+             * identical pivot structure and writes; the uint64 broadcast
+             * variables are written once after the loop, high half zero.
+             * K44: the two RHS bits are packed into the hi redux fold (chi);
+             * cols[lane]'s zero high half is what made the old 64-bit form
+             * safe, and is subsumed by the 32-bit form here. */
+            uint32_t has32 = 0u, pm0 = 0u, pm1 = 0u;
             for (int c = 0; c <= nchk; c++) {
-                uint64_t m = (c < nchk) ? rowm[c] : trrow;
+                uint32_t m = (c < nchk) ? (uint32_t)rowm[c] : (uint32_t)trrow;
                 int r0 = (c < nchk) ? (int)((my_rhs0 >> c) & 1ULL) : tr_rhs;
                 int r1 =
                     (c < nchk) ? (int)(((my_rhs0 >> c) & 1ULL) ^ ((my_rhsS >> c) & 1ULL)) : tr_rhs;
-                uint64_t ov = m & has_mask;
-                uint32_t ovj = (uint32_t)((ov >> lane) & 1ULL);
-                /* K44: pack the two RHS bits into the unused high half of the
-                 * 64-bit fold. SMALL_N guarantees cols[lane] < 2^n <= 2^32 (the
-                 * gf_mul SMALL_N return is masked to n bits and every cols[]
-                 * entry is a reduced row/pivot < 2^n), so its high 32 bits are
-                 * zero and can carry the r0/r1 fold in place of a THIRD
-                 * redux.sync per iteration. The hi redux now folds the packed
-                 * RHS bits; m takes only the low half. Bit-exact: the old hi
-                 * redux folded cols[lane]>>32 == 0, so the old m ^= (fhi<<32)|flo
-                 * reduced to m ^= flo, and the old pr redux folded exactly the
-                 * chi bits packed here. */
+                uint32_t ov = m & has32;
+                uint32_t ovj = (ov >> lane) & 1u;
                 uint32_t clo = ovj ? (uint32_t)cols[lane] : 0u;
-                uint32_t chi = ovj ? (((uint32_t)(pr_mask0 >> lane) & 1u) |
-                                      (((uint32_t)(pr_mask1 >> lane) & 1u) << 1))
+                uint32_t chi = ovj ? (((pm0 >> lane) & 1u) | (((pm1 >> lane) & 1u) << 1))
                                    : 0u;
                 uint32_t flo, fhi;
                 asm volatile("redux.sync.xor.b32 %0, %1, 0xffffffff;"
@@ -1146,7 +1156,7 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
                 asm volatile("redux.sync.xor.b32 %0, %1, 0xffffffff;"
                              : "=r"(fhi)
                              : "r"(chi));
-                m ^= (uint64_t)flo;
+                m ^= flo;
                 r0 ^= (int)(fhi & 1u);
                 r1 ^= (int)((fhi >> 1) & 1u);
                 if (!m) {
@@ -1155,32 +1165,32 @@ __global__ void __launch_bounds__(PDP2HT_WARPS_PER_BLOCK * 32, 6)
                     if (bad0 && bad1) break;
                     continue;
                 }
-                int h = 63 - __clzll((long long)m);
-                uint32_t actj = (uint32_t)((has_mask >> lane) & 1ULL);
-                uint64_t pmc = actj ? cols[lane] : 0ULL;
-                uint32_t flip = (actj && ((pmc >> h) & 1ULL)) ? 1u : 0u;
+                int h = 31 - __clz(m);
+                uint32_t actj = (has32 >> lane) & 1u;
+                uint32_t pmc = actj ? (uint32_t)cols[lane] : 0u;
+                uint32_t flip = (actj && ((pmc >> h) & 1u)) ? 1u : 0u;
                 uint32_t bmask = __ballot_sync(0xffffffffu, flip);
                 if (bmask) {
                     if (flip) cols[lane] = pmc ^ m;
-                    uint64_t contrib = (uint64_t)bmask;
-                    if (r0) pr_mask0 ^= contrib;
-                    if (r1) pr_mask1 ^= contrib;
+                    if (r0) pm0 ^= bmask;
+                    if (r1) pm1 ^= bmask;
                 }
                 if (lane == h) cols[h] = m;
-                /* K45: branchless pivot RHS update. The base issues an
-                 * if/else per mask (each a BSSY.RECONVERGENT/BSYNC + branch
-                 * pair) and recomputes 1<<h in every taken path plus a third
-                 * time for has_mask. r0/r1 are warp-uniform (my_rhs0 is
-                 * shuffle-reduced before this loop), so compute hbit once and
-                 * set bit h of each RHS mask to its bit with a select.
-                 * Bit-exact: the base sets bit h of pr_mask0 to r0 (clears it
-                 * when r0 == 0), the same for pr_mask1/r1, and sets has_mask
-                 * bit h; this is the identical write, branch-free. */
-                uint64_t hbit = 1ULL << h;
-                pr_mask0 = (pr_mask0 & ~hbit) | (r0 ? hbit : 0ULL);
-                pr_mask1 = (pr_mask1 & ~hbit) | (r1 ? hbit : 0ULL);
-                has_mask |= hbit;
+                /* K45: branchless pivot RHS update (32-bit form). r0/r1 are
+                 * warp-uniform (my_rhs0 is shuffle-reduced before this loop),
+                 * so compute hbit once and set bit h of each RHS mask to its
+                 * bit with a select. Bit-exact: the base sets bit h of
+                 * pr_mask0 to r0 (clears it when r0 == 0), the same for
+                 * pr_mask1/r1, and sets has_mask bit h; this is the identical
+                 * write, branch-free. */
+                uint32_t hbit = 1u << h;
+                pm0 = (pm0 & ~hbit) | (r0 ? hbit : 0u);
+                pm1 = (pm1 & ~hbit) | (r1 ? hbit : 0u);
+                has32 |= hbit;
             }
+            has_mask = has32;
+            pr_mask0 = pm0;
+            pr_mask1 = pm1;
         } else {
             /* Serial fallback for l > 32 (lane j cannot own column j). */
             if (lane == 0) {
