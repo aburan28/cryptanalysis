@@ -1656,6 +1656,24 @@ mod tests {
             .collect();
         let proj_prod = project_recover_at_one(ctx, &y0, &ys5, &branch_prod, 5).unwrap();
         assert_eq!(proj_prod, ctx.mul(&y0[1], &y0[2]));
+        // Height-6 product Y_1*Y_2*Y_3 with length-7 branch series.
+        let anchor7 = solve_anchor_series(ctx, &data.marks[0], &target, 7).unwrap();
+        let ys7 = build_family_branch_ordinates(
+            ctx, &data, &anchor7, &data.marks[0].zeta, 7,
+        ).unwrap();
+        let mut branch_prod3 = Vec::with_capacity(1usize << cols.s0);
+        for m in 0..(1usize << cols.s0) {
+            let b1 = (m >> 1) & 1 == 1;
+            let b2 = (m >> 2) & 1 == 1;
+            let b3 = (m >> 3) & 1 == 1;
+            let p12 = ys7[1][usize::from(b1)].mul(&ys7[2][usize::from(b2)]);
+            branch_prod3.push(p12.mul(&ys7[3][usize::from(b3)]));
+        }
+        let proj_prod3 = project_recover_at_one(ctx, &y0, &ys7, &branch_prod3, 7).unwrap();
+        assert_eq!(
+            proj_prod3,
+            ctx.mul(&ctx.mul(&y0[1], &y0[2]), &y0[3]),
+        );
     }
 
     #[test]
