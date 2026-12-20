@@ -375,7 +375,7 @@ rises ~1.4% as the documented cost of coarser early termination; algorithm,
 answer and verified replay unchanged). Ratchet: the in-memory IC pipeline is
 ~94% fewer instructions per run than increment 2 at the profiled size.
 
-## Increment 9 (2026-12-19): skip guaranteed-miss abscissa probes in the scan (PR pending, stacked on increment 8 / PR #3104)
+## Increment 9 (2026-12-19): skip guaranteed-miss abscissa probes in the scan (PR #3105, stacked on increment 8 / PR #3104)
 
 **Question:** after increment 8 the top symbol is `BinarySubtractOracle::decompose`
 (~26%) — the per-point `fb.x_index.contains_key(&sum.x)` membership probe. The
