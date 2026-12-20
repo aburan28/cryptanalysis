@@ -552,7 +552,7 @@ pub fn project_recover_at_one(
     len: usize,
 ) -> Result<F2mElement, String> {
     let series = project_recover_series(ctx, y0, ys, branches, len)?;
-    Ok(series.coeff.iter().fold(ctx.zero(), |a, c| ctx.add(&a, c)))
+    Ok(series.eval_at_one())
 }
 
 /// Build a branch net from already-prepared chart/seed data and anchor

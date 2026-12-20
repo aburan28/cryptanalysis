@@ -166,6 +166,13 @@ impl<'a> F2Series<'a> {
     pub fn coefficient(&self, i: usize) -> Option<&F2mElement> {
         self.coeff.get(i)
     }
+
+    /// Evaluate the truncated polynomial coefficient vector at `X = 1` by
+    /// summing its coefficients.  This is the Lean `Polynomial.eval 1`
+    /// functional used after jet reconstruction.
+    pub fn eval_at_one(&self) -> F2mElement {
+        self.coeff.iter().fold(self.ctx.zero(), |acc, c| self.ctx.add(&acc, c))
+    }
 }
 
 fn t_power_terms<'a>(t: &F2Series<'a>, max_exponent: usize) -> Vec<F2Series<'a>> {
