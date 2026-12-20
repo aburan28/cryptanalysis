@@ -1947,6 +1947,10 @@ mod tests {
         let branch_one: Vec<F2Series> = (0..masks).map(|_| F2Series::one(ctx, 5)).collect();
         let got = system_evaluate(ctx, &y0, &ys, &branch_one, 0).unwrap();
         assert_eq!(got, ctx.one());
+        let mut branch_bad = branch_one.clone();
+        branch_bad[0] = F2Series::zero(ctx, 5);
+        let err = system_evaluate(ctx, &y0, &ys, &branch_bad, 0).unwrap_err();
+        assert!(err.contains("inconsistent"), "err={err}");
         // f = y_1 has height 2; system recovers y0_1.
         let mut branch_y = Vec::with_capacity(masks);
         for mask in 0..masks {
