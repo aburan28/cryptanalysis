@@ -24,6 +24,10 @@ pub struct BinarySubtractOracle {
     /// test only when this holds.
     soa: bool,
     sums: Vec<FastPoint>,
+    /// Increment 16: the SoA path's block abscissae as a contiguous
+    /// `u64` vector — the probe scans it directly instead of scanning
+    /// constructed `FastPoint`s.
+    sums_x: Vec<u64>,
     slopes: Vec<u64>,
     scratch: BatchScratch,
     block: usize,
@@ -54,6 +58,7 @@ impl BinarySubtractOracle {
             minus_y: Vec::new(),
             soa: false,
             sums: Vec::new(),
+            sums_x: Vec::new(),
             slopes: Vec::new(),
             scratch: BatchScratch::default(),
             block: 32,
@@ -155,10 +160,12 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
         self.soa = self.minus.iter().all(|p| !p.infinity);
         self.sums.clear();
         self.slopes.clear();
+        self.sums_x.clear();
         // Capacity, not contents, is reusable across targets. First-use kernel
         // scratch growth still occurs inside the charged decomposition phase.
         self.sums.reserve(self.block.min(fb.points.len()));
         self.slopes.reserve(self.block.min(fb.points.len()));
+        self.sums_x.reserve(self.block.min(fb.points.len()));
         self.blocks = 0;
         self.lanes = 0;
         self.x_tests = 0;
@@ -224,19 +231,24 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
             let to = (from + self.block).min(self.minus.len());
             self.sums.clear();
             self.slopes.clear();
+            self.sums_x.clear();
+            let mut soa_x = false;
             if self.lazy && self.soa {
-                // Increment 11: vectorised extraction from the prepared
-                // structure-of-arrays copies.  A degenerate block (a sum
-                // abscissa equal to the target's) falls back to the full
-                // path, which completes degenerate sums one by one.
-                if !curve.add_many_lazy_soa(
+                // Increment 11/16: vectorised extraction from the prepared
+                // structure-of-arrays copies; the sums' abscissae come back
+                // as a contiguous u64 vector the probe scans directly.  A
+                // degenerate block (a sum abscissa equal to the target's)
+                // falls back to the full path, which completes degenerate
+                // sums one by one.
+                soa_x = curve.add_many_lazy_soa_x(
                     target,
                     &self.minus_x[from..to],
                     &self.minus_y[from..to],
-                    &mut self.sums,
+                    &mut self.sums_x,
                     &mut self.slopes,
                     &mut self.scratch,
-                ) {
+                );
+                if !soa_x {
                     curve.add_many_lazy(
                         target,
                         &self.minus[from..to],
@@ -264,25 +276,68 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
             ops.adds += (to - from) as u64;
             self.blocks += 1;
             self.lanes += (to - from) as u64;
-            for (offset, &sum) in self.sums.iter().enumerate() {
-                let full = if self.lazy && !sum.infinity {
-                    self.x_tests += 1;
+            if soa_x {
+                // Increment 16: every sum is an abscissa in the contiguous
+                // vector.  The bound check is a pure per-chunk scan — the
+                // counters amortise over the chunk and the compare
+                // vectorises — and only below-bound sums take the scalar
+                // membership probe and relation check.  The counters match
+                // the loop below exactly: every point contributes one
+                // x_test and one lookup; a below-bound point whose abscissa
+                // is in x_index additionally contributes one point_test and
+                // one lookup.
+                let n = self.sums_x.len();
+                let mut i = 0;
+                while i < n {
+                    let end = (i + 64).min(n);
+                    self.x_tests += (end - i) as u64;
+                    counters.lookups += (end - i) as u64;
+                    let below = self.sums_x[i..end]
+                        .iter()
+                        .filter(|&&x| x < abscissa_bound)
+                        .count();
+                    if below > 0 {
+                        for (offset, &x) in self.sums_x[i..end].iter().enumerate() {
+                            if x >= abscissa_bound || !fb.x_index.contains_key(&x) {
+                                continue;
+                            }
+                            let offset = i + offset;
+                            let slope = self.slopes[offset];
+                            if slope != crate::cryptanalysis::koblitz_fast::FastCurve::LAZY_DONE {
+                                self.completed += 1;
+                            }
+                            let sum = crate::cryptanalysis::koblitz_fast::FastPoint::affine(x, 0);
+                            let full = curve.finish_lazy(target, sum, slope);
+                            self.point_tests += 1;
+                            counters.lookups += 1;
+                            if let Some(j) = fb.index_of_key(ctx.group.key(&full)) {
+                                return Some(vec![from + offset, j]);
+                            }
+                        }
+                    }
+                    i = end;
+                }
+            } else {
+                for (offset, &sum) in self.sums.iter().enumerate() {
+                    let full = if self.lazy && !sum.infinity {
+                        self.x_tests += 1;
+                        counters.lookups += 1;
+                        if sum.x >= abscissa_bound || !fb.x_index.contains_key(&sum.x) {
+                            continue;
+                        }
+                        let slope = self.slopes[offset];
+                        if slope != crate::cryptanalysis::koblitz_fast::FastCurve::LAZY_DONE {
+                            self.completed += 1;
+                        }
+                        curve.finish_lazy(target, sum, slope)
+                    } else {
+                        sum
+                    };
+                    self.point_tests += 1;
                     counters.lookups += 1;
-                    if sum.x >= abscissa_bound || !fb.x_index.contains_key(&sum.x) {
-                        continue;
+                    if let Some(j) = fb.index_of_key(ctx.group.key(&full)) {
+                        return Some(vec![from + offset, j]);
                     }
-                    let slope = self.slopes[offset];
-                    if slope != crate::cryptanalysis::koblitz_fast::FastCurve::LAZY_DONE {
-                        self.completed += 1;
-                    }
-                    curve.finish_lazy(target, sum, slope)
-                } else {
-                    sum
-                };
-                self.point_tests += 1;
-                counters.lookups += 1;
-                if let Some(j) = fb.index_of_key(ctx.group.key(&full)) {
-                    return Some(vec![from + offset, j]);
                 }
             }
         }

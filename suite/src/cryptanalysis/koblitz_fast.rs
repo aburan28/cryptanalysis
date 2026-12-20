@@ -363,6 +363,27 @@ impl FastCurve {
         false
     }
 
+    /// [`Self::add_many_lazy_soa`] returning the abscissae as a `u64`
+    /// vector (increment 16) — the decomposition probe scans them
+    /// directly and completes only the rare hits.  Same degenerate
+    /// contract: `false` means the caller takes the per-block path.
+    pub fn add_many_lazy_soa_x(
+        &self,
+        p: FastPoint,
+        mx: &[u64],
+        my: &[u64],
+        out_x: &mut Vec<u64>,
+        lambdas: &mut Vec<u64>,
+        scratch: &mut BatchScratch,
+    ) -> bool {
+        debug_assert_eq!(mx.len(), my.len());
+        #[cfg(all(target_arch = "x86_64", suite_avx512))]
+        if let Some(simd) = &self.simd {
+            return simd.add_many_lazy_soa_x(self, p, mx, my, out_x, lambdas, scratch);
+        }
+        false
+    }
+
     /// The portable body of [`Self::add_many_lazy`]; also what the SIMD
     /// kernel falls back to on a block with a degenerate sum.
     fn add_many_lazy_scalar(
@@ -2317,6 +2338,54 @@ mod simd512 {
             out.reserve(n);
             lambdas.reserve(n);
             out.extend(acc[..n].iter().map(|&x| FastPoint::affine(x, 0)));
+            lambdas.extend_from_slice(&dens[..n]);
+            true
+        }
+
+        /// Increment 16: the single-block SoA path returning the
+        /// abscissae as a `u64` vector instead of constructed
+        /// `FastPoint`s — the decomposition probe scans the abscissae
+        /// directly (contiguous and vectorisable) and completes only
+        /// the rare hits with [`FastCurve::finish_lazy`].  Same kernel,
+        /// same denominators, same slopes; `false` on a degenerate
+        /// block, as always.
+        pub(super) fn add_many_lazy_soa_x(
+            &self,
+            curve: &FastCurve,
+            p: FastPoint,
+            mx: &[u64],
+            my: &[u64],
+            out_x: &mut Vec<u64>,
+            lambdas: &mut Vec<u64>,
+            scratch: &mut BatchScratch,
+        ) -> bool {
+            if p.infinity || mx.is_empty() {
+                return false;
+            }
+            let n = mx.len();
+            let padded = n.div_ceil(8) * 8;
+            let BatchScratch { dens, acc, qx, qy } = scratch;
+            dens.clear();
+            qx.clear();
+            qy.clear();
+            // Size the scratch to whole vectors first: the extraction
+            // writes through raw pointers (no capacity growth), and the
+            // padding region must already hold its harmless values.
+            qx.resize(padded, 0);
+            qy.resize(padded, 0);
+            dens.resize(padded, 1);
+            acc.clear();
+            acc.resize(padded, 0);
+            if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, dens) } {
+                return false;
+            }
+            // SAFETY: a `Simd512` is only built after detecting avx512f
+            // and vpclmulqdq; every slice holds `padded` words.
+            unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
+            // `acc` now holds the abscissae and `dens` the slopes.
+            out_x.reserve(n);
+            lambdas.reserve(n);
+            out_x.extend_from_slice(&acc[..n]);
             lambdas.extend_from_slice(&dens[..n]);
             true
         }
