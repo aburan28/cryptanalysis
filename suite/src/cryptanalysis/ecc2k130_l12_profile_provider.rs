@@ -2687,6 +2687,9 @@ mod tests {
         assert!(rep.max_axis_len == cols.b, "Gb modes include radix axis B");
         assert!(rep.max_box_volume > rep.min_box_volume);
         assert!(rep.min_box_volume > prod);
+        let (_, order_bound) =
+            crate::cryptanalysis::ecc2k130_l12_cost::ecc2k130_degree_order_bound();
+        assert!(rep.max_box_volume < order_bound);
         eprintln!(
             "real profile resource(N=1,Zero): edge_terms={} packed_terms={} max_vars={} min_box_volume={} max_box_volume={} max_axis={}",
             rep.edge_terms, rep.packed_terms, rep.max_variables,
