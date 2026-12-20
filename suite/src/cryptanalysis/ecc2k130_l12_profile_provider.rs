@@ -32,6 +32,9 @@ use crate::cryptanalysis::ecc2k130_l12_scalarbox::{
     packed_box_power_sum_f2m_crt_section7_checked_with_limit,
     packed_box_power_sum_f2m_crt_section7_checked_with_limit_with_inverse,
 };
+use crate::cryptanalysis::ecc2k130_l12_scalar_crt::packed_unit_forms;
+use crate::cryptanalysis::ecc2k130_l12_scalar::lagrange_interpolate;
+use crate::cryptanalysis::ecc2k130_l12_boxfactor::factorized_packed_box_sum_f2m_with_inverse_bases;
 use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
 use crate::cryptanalysis::ecc2k130_l12_marks::{choose_marks, Mark};
 use crate::cryptanalysis::ecc2k130_l12_real_columns::{
@@ -864,6 +867,150 @@ pub fn projected_family_box_prefix_system<'a>(
         ctx, data, anchor, edge_terms, box_spec, len, external_bases,
     )?;
     system_evaluate(ctx, &y0, &ys, &branch_values, k)
+}
+
+/// Bound `(precision_k+1) * max_{box} sum |exponent|` for a small set of
+/// packed terms.  The box is explicitly enumerated, so this is intended for
+/// reference/small scaled systems where the caller is constructing the
+/// interpolation node count.
+pub fn packed_term_box_degree_bound(
+    ctx: F2Ctx<'_>,
+    terms: &[PackedTerm],
+    precision_k: usize,
+) -> Result<usize, String> {
+    let mut max_e = 0i128;
+    for term in terms {
+        let forms = packed_unit_forms(term);
+        let mut volume: u128 = 1;
+        for ax in &term.axes {
+            volume = volume.checked_mul(ax.len as u128)
+                .ok_or_else(|| "packed box volume overflow".to_string())?;
+        }
+        if volume > 1_000_000 {
+            return Err(format!("packed box too large for degree enumeration: {volume}"));
+        }
+        let mut coord = vec![0i64; term.axes.len()];
+        fn rec(
+            axis: usize,
+            axes: &[crate::cryptanalysis::ecc2k130_l12_pack::PackedAxis],
+            forms: &[&crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic],
+            coord: &mut [i64],
+            max_e: &mut i128,
+        ) {
+            if axis == axes.len() {
+                let pt: Vec<BigInt> = coord.iter().map(|&x| BigInt::from(x)).collect();
+                let mut sum = 0i128;
+                for f in forms {
+                    let v = f.eval(&pt);
+                    let n: i128 = v.numer().to_string().parse().unwrap_or(i128::MAX);
+                    sum = sum.saturating_add(n.abs());
+                }
+                if sum > *max_e { *max_e = sum; }
+                return;
+            }
+            let ax = axes[axis];
+            for j in 0..ax.len {
+                coord[axis] = ax.low + j as i64;
+                rec(axis + 1, axes, forms, coord, max_e);
+            }
+        }
+        rec(0, &term.axes, &forms, &mut coord, &mut max_e);
+        if max_e == i128::MAX {
+            return Err("exponent magnitude overflow in degree bound".into());
+        }
+    }
+    let _ = ctx;
+    let degree = (precision_k as i128 + 1)
+        .checked_mul(max_e)
+        .ok_or_else(|| "degree bound overflow".to_string())?;
+    usize::try_from(degree).map_err(|_| "degree bound exceeds usize".to_string())
+}
+
+/// Evaluate packed Section 6 terms over a scaled family box and interpolate
+/// each sign branch to a truncated series.  Positive and inverse guarded
+/// slots are supplied explicitly per node, matching Lean `Expand.Slot`.
+/// The returned vector uses the full `2^s0` mask order expected by Project
+/// and Degree.System recovery (the anchor bit does not alter the net).
+pub fn packed_family_branch_box_values<'a>(
+    ctx: F2Ctx<'a>,
+    data: &FamilyChartData,
+    anchor: &AnchorSeries<'a>,
+    columns: &ShiftedColumns,
+    enet: &mut crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2<'_>,
+    edge_terms: &[AffineEdgeTerm],
+    box_spec: &DigitBox,
+    k0: i64,
+    precision_k: usize,
+    len: usize,
+) -> Result<Vec<F2Series<'a>>, String> {
+    let s0 = data.columns_xy.len();
+    if s0 == 0 {
+        return Err("packed family interpolation needs a column".into());
+    }
+    if k0 < 0 {
+        return Err("packed family interpolation requires K0 >= 0".into());
+    }
+    let specialized = specialize_edge_terms_for_box(edge_terms, box_spec)?;
+    let mut packed_terms = Vec::new();
+    for term in &specialized {
+        for mode in quotient_mode_combinations(term.quotients.len())? {
+            packed_terms.push(pack_edge_term(columns.s0, &box_spec.axes, k0, columns.b, term, &mode)?);
+        }
+    }
+    if packed_terms.is_empty() {
+        return Err("packed family interpolation has no terms".into());
+    }
+    let degree = packed_term_box_degree_bound(ctx, &packed_terms, precision_k)?;
+    let node_count = degree + 1;
+    let unique_count = 1usize << (s0 - 1);
+    let mut unique = Vec::with_capacity(unique_count);
+    for idx in 0..unique_count {
+        let bits_rest: Vec<bool> = (0..s0 - 1)
+            .map(|i| ((idx >> i) & 1) == 1)
+            .collect();
+        let mut nodes = Vec::with_capacity(node_count);
+        let mut values = Vec::with_capacity(node_count);
+        let mut tries = 0u64;
+        while nodes.len() < node_count && tries < 4096 {
+            let candidate = F2mElement::from_biguint(&BigUint::from(tries + 2), ctx.m);
+            tries += 1;
+            let (pos, inv) = family_profile_bases_at_node_with_inverse(
+                ctx, data, anchor, &bits_rest, enet, columns, &candidate,
+                precision_k, len,
+            )?;
+            if pos.iter().any(|b| b.is_zero()) || inv.iter().any(|b| b.is_zero()) {
+                continue;
+            }
+            let mut value = ctx.zero();
+            for term in &packed_terms {
+                if packed_unit_forms(term).len() != pos.len() {
+                    return Err("packed family term/base count mismatch".into());
+                }
+                let v = factorized_packed_box_sum_f2m_with_inverse_bases(
+                    ctx, term, &pos, &inv,
+                )?;
+                value = ctx.add(&value, &v);
+            }
+            nodes.push(candidate);
+            values.push(value);
+        }
+        if nodes.len() != node_count {
+            return Err(format!(
+                "could not find {node_count} all-nonzero interpolation nodes"
+            ));
+        }
+        let coeffs = lagrange_interpolate(ctx, &nodes, &values)?;
+        let mut series = F2Series::zero(ctx, len);
+        for i in 0..len.min(coeffs.len()) {
+            series.coeff[i] = coeffs[i].clone();
+        }
+        unique.push(series);
+    }
+    let mut out = Vec::with_capacity(1usize << s0);
+    for m in 0..(1usize << s0) {
+        out.push(unique[m >> 1].clone());
+    }
+    Ok(out)
 }
 
 /// Build a branch net from prepared family data and evaluate its complete
@@ -1718,6 +1865,100 @@ mod tests {
         }
         assert_eq!(bases.len(), 8);
         assert!(!bases.iter().any(|b| b.is_zero()));
+    }
+
+    #[test]
+    fn scaled_packed_family_branch_interpolation_recovers_destination() {
+        use crate::binary_ecc::curve::{point_add, BinaryCurve, BinaryPoint};
+        use crate::cryptanalysis::ecc2k130_l12_columns::build_shifted_columns;
+        use crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+        use num_traits::One;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let curve = BinaryCurve {
+            m: 8,
+            irreducible: irr.clone(),
+            a: F2mElement::zero(8),
+            b: F2mElement::one(8),
+            generator: BinaryPoint::Infinity,
+            order: BigUint::zero(),
+            cofactor: BigUint::from(1u8),
+        };
+        let one = ctx.one();
+        let mut found = None;
+        'outer: for xi in 1u64..256 {
+            let x = F2mElement::from_biguint(&BigUint::from(xi), 8);
+            for yi in 0u64..256 {
+                let y = F2mElement::from_biguint(&BigUint::from(yi), 8);
+                let lhs = ctx.add(&ctx.square(&y), &ctx.mul(&x, &y));
+                let rhs = ctx.add(&ctx.mul(&ctx.square(&x), &x), &one);
+                if lhs != rhs { continue; }
+                let p = BinaryPoint::Affine { x: x.clone(), y: y.clone() };
+                let q = point_add(&curve, &p, &p);
+                if q == BinaryPoint::Infinity { continue; }
+                if let BinaryPoint::Affine { x: qx, .. } = &q {
+                    if qx.is_zero() || qx == &x { continue; }
+                }
+                found = Some((p, q));
+                break 'outer;
+            }
+        }
+        let (p, q) = found.expect("scaled curve points");
+        let image = |a: &BigInt, b: &BigInt| -> Option<F2mElement> {
+            let mut ap = BinaryPoint::Infinity;
+            let mut cur = p.clone();
+            let mut k = a.magnitude().clone();
+            while k > BigUint::zero() {
+                if (&k & BigUint::one()) == BigUint::one() { ap = point_add(&curve, &ap, &cur); }
+                cur = point_add(&curve, &cur, &cur);
+                k >>= 1u32;
+            }
+            if a.sign() == num_bigint::Sign::Minus { ap = crate::binary_ecc::curve::point_neg(&ap); }
+            let mut bq = BinaryPoint::Infinity;
+            let mut curq = q.clone();
+            let mut l = b.magnitude().clone();
+            while l > BigUint::zero() {
+                if (&l & BigUint::one()) == BigUint::one() { bq = point_add(&curve, &bq, &curq); }
+                curq = point_add(&curve, &curq, &curq);
+                l >>= 1u32;
+            }
+            if b.sign() == num_bigint::Sign::Minus { bq = crate::binary_ecc::curve::point_neg(&bq); }
+            match point_add(&curve, &ap, &bq) {
+                BinaryPoint::Infinity => None,
+                BinaryPoint::Affine { x, .. } => Some(x),
+            }
+        };
+        let cols = build_shifted_columns(1, 3, image).unwrap();
+        assert_eq!(cols.s0, 2);
+        let data = build_family_chart_data(ctx, &curve, &p, &q, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let ys = build_family_branch_ordinates(ctx, &data, &anchor, &data.marks[0].zeta, 2).unwrap();
+        let y0: Vec<F2mElement> = data.columns_xy.iter().map(|(_, y)| y.clone()).collect();
+        let map = AffineVectorMap::new(
+            vec![BigInt::from(1u8), BigInt::from(0u8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let term = AffineEdgeTerm { ordinary: vec![map], quotients: vec![], external: vec![] };
+        let bx = DigitBox { ell: 0, len_ell: 1, fixed_high: vec![], axes: vec![1] };
+        let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, p, q);
+        let branch_values = packed_family_branch_box_values(
+            ctx, &data, &anchor, &cols, &mut enet, &[term], &bx, 1, 1, 2,
+        ).unwrap();
+        assert_eq!(branch_values.len(), 4);
+        for (mask, v) in branch_values.iter().enumerate() {
+            assert_eq!(v.coeff[0], ctx.one(), "branch {mask} constant");
+            assert!(v.coeff[1].is_zero(), "branch {mask} linear");
+        }
+        let projected = project_recover_at_one(ctx, &y0, &ys, &branch_values, 2).unwrap();
+        assert_eq!(projected, ctx.one());
+        let dest_system = system_evaluate(ctx, &y0, &ys, &branch_values, 0).unwrap();
+        assert_eq!(dest_system, ctx.one());
     }
 
     #[test]
