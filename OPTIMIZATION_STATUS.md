@@ -523,6 +523,65 @@ work vectorises eight lanes at a time; algorithm, answer, S and verified
 replay unchanged). Ratchet: the in-memory IC pipeline is ~96.4% fewer
 instructions per run than increment 2 at the profiled size.
 
+## Increment 12 (2026-12-20): fuse the nnz scan into normalisation and reuse the scratch vector (PR pending, stacked on increment 11 / PR #3109)
+
+**Question:** the inc11 profile put `Vec<usize>::from_iter` (the per-row-insertion
+nnz column-list collect in `IncrementalGauss::add_row_inner`) at 2.92% — a
+fresh `Vec` allocation plus a full rescan of the row for non-zero columns on
+every insertion.
+
+**Change:** two steps in one:
+1. Reuse a scratch `Vec<usize>` on the matrix instead of allocating per call
+   (taken out via `mem::take` so the elimination loop can borrow
+   `self.rows`/`self.rhs` mutably; restored before returning).
+2. Collect the non-zero columns *inside* the normalisation loop, which
+   already tests every entry — the separate 622-column filter scan is
+   redundant. Normalisation does not change zero-ness (multiplication by
+   the pivot inverse), so the collected list is identical, in the same
+   order.
+
+**Measured (degree 23, same toolchain, 3 alternating pairs vs the saved
+increment-11 binary; instruction counts vary <0.4% within an arm from
+hash-iteration order):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 11 | 277.1M – 284.9M (median 277.1M) | 1.119e3 | true |
+| scratch reuse only | ~276.0M (−1.0%) | 1.119e3 | true |
+| **increment 12 (fused)** | **266.4M – 266.9M (median 266.5M)** | 1.119e3 | true |
+| **reduction vs increment 11** | **~3.8%** | unchanged | |
+
+The fused arm sits below every increment-11 run (min 266.9M vs min 277.1M —
+distributions do not overlap). Step 1 alone measured −1.0%; removing the
+second scan added ~2.8%.
+
+Cumulative from increment 2: ~7.68B → ~266.5M ≈ **96.5%**.
+
+**Correctness:** the nnz list is identical (same predicate, same order —
+ascending column index); the row insertion computes the same matrix, the
+same `row_ops`, the same rank. 46 ic_boundary + 47 binary_subtract/ic_run/
+cli tests pass; the default run recovers the log (`verified=true`, scalar
+replay, S unchanged). Clippy-neutral (42 pre-existing `-D warnings`, 0
+added, none in the changed file).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `nnz_scratch` field on
+  `IncrementalGauss`; `add_row_inner` collects the non-zero columns inside
+  the normalisation loop into the reused scratch instead of allocating and
+  rescanning.
+
+**Class:** engineering (instructions fell ~3.8%; the per-insertion
+allocation and redundant rescan are gone; algorithm, answer, S and verified
+replay unchanged). Ratchet: the in-memory IC pipeline is ~96.5% fewer
+instructions per run than increment 2 at the profiled size.
+
+**Coordination note:** a parallel session holds branch `optimize/ecc2k130-
+ic-inc12-20261220` (checked out in the shared worktree) with uncommitted LA
+sparse-path WIP (`PipelineOutcome`/`StructuredGauss` restructuring) and an
+independent verification of increment 11 (−18.7%, confirms this chain's
+measurement). This branch is named `…-inc12-nnz-…` to avoid the collision;
+whichever increment lands first, the other retargets onto it.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of

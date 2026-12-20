@@ -826,6 +826,9 @@ pub struct IncrementalGauss {
     rhs: Vec<u64>,
     pivot_of_row: Vec<usize>,
     row_of_pivot: Vec<Option<usize>>,
+    /// Reusable scratch for the new pivot's non-zero column list, so a
+    /// row insertion does not allocate a fresh `Vec` per call.
+    nnz_scratch: Vec<usize>,
     /// Multiply-subtracts performed on matrix entries.
     pub row_ops: u64,
     pub dependent: u64,
@@ -842,6 +845,7 @@ impl IncrementalGauss {
             rhs: Vec::new(),
             pivot_of_row: Vec::new(),
             row_of_pivot: vec![None; cols],
+            nnz_scratch: Vec::new(),
             row_ops: 0,
             dependent: 0,
             inconsistent: 0,
@@ -917,18 +921,25 @@ impl IncrementalGauss {
             self.inconsistent += 1;
             return RowStatus::Inconsistent;
         };
-        // Normalise.
+        // Normalise.  Increment 12: collect the new pivot's non-zero
+        // columns inside this scan — the separate filter pass over the
+        // row is redundant — into a scratch vector reused across calls
+        // (taken out so the elimination loop can borrow `self.rows`/
+        // `self.rhs` mutably without aliasing; restored before
+        // returning, so a row insertion neither allocates nor rescans).
         let inv = invmod(row[pc], m).expect("prime modulus");
-        for v in row.iter_mut() {
+        self.nnz_scratch.clear();
+        let mut nnz = std::mem::take(&mut self.nnz_scratch);
+        for (j, v) in row.iter_mut().enumerate() {
             if *v != 0 {
                 *v = multiply(*v, inv);
                 self.row_ops += 1;
+                nnz.push(j);
             }
         }
         rhs = multiply(rhs, inv);
         self.row_ops += 1;
         // Eliminate the new pivot column from every existing row.
-        let nnz: Vec<usize> = (0..self.cols).filter(|&j| row[j] != 0).collect();
         for i in 0..self.rows.len() {
             let f = self.rows[i][pc];
             if f == 0 {
@@ -942,6 +953,7 @@ impl IncrementalGauss {
             self.rhs[i] = submod(self.rhs[i], multiply(f, rhs), m);
             self.row_ops += 1;
         }
+        self.nnz_scratch = nnz;
         self.row_of_pivot[pc] = Some(self.rows.len());
         self.pivot_of_row.push(pc);
         self.rows.push(row);
