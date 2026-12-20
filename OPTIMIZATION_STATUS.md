@@ -269,7 +269,7 @@ answers unchanged; the table is now built iff the pipeline does individual
 inversions). Ratchet: the in-memory IC pipeline is ~87% fewer instructions per
 run than increment 2 at the profiled size.
 
-## Increment 7 (2026-12-19): cut the per-run calibration sample counts (PR pending, stacked on increment 6 / PR #3100)
+## Increment 7 (2026-12-19): cut the per-run calibration sample counts (PR #3101, stacked on increment 6 / PR #3100)
 
 **Question:** after increment 6 the profile's top symbol was `Gf2::inv_clmul`
 (the chain inversion, 30%), but a call counter on `inv_body` showed ~400–500K
