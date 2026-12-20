@@ -92,8 +92,15 @@ separate the degree-54 pair `(2,5),(120,130)` from degree-55 controls: it is
 nonzero at every root for both. It can also vanish without a degree drop — for
 `(a,b)=(0,100)` the `u=0` data have `B=0` and `C2(0)=a/2=0`, yet the
 reconstruction remained degree 55. So `Res_x(C0,C2)` is not the degree-54
-separator. The degree-54 phenomenon should be treated as modulus-specific or
-lower-order until reproduced over a second split modulus.
+separator.
+
+Reproducibility check (2026-12-20): over the second split modulus `p=239`
+(`8 | p+1`, roots `{0,1,70,169,238}`), the `p=191` degree-54 curve `(2,5)` had
+no root-line hit and returned to degree 55. The other `p=191` degree-54 curve
+`(120,130)` also had no root-line hit and reconstructed at degree 52, while
+`(10,20)` dropped to 51 despite no root-line hit. Thus the one-degree
+`p=191` phenomenon is not stable across moduli; it is small-modulus/lower-order
+noise rather than a separate diagonal family.
 
 For P-256, `a=-3` and `b ≠ 0`. The `u=±1` lines intersect at `b=±2`, both
 singular (`4a^3+27b^2=0`), and `b=0` is false. So the explicit rational
