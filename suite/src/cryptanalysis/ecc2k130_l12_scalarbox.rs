@@ -18,7 +18,7 @@ use crate::cryptanalysis::ecc2k130_l12_prefix::{PrefixOracle, PrefixShift};
 use crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox;
 use crate::binary_ecc::f2m::F2mElement;
 use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
-use crate::cryptanalysis::ecc2k130_l12_scalar_crt::{box_power_sum_f2m_crt_signed_with_node, box_power_sum_mod_ell_from_exponents, packed_unit_forms};
+use crate::cryptanalysis::ecc2k130_l12_scalar_crt::{box_power_sum_f2m_crt_signed_with_node_and_inverse, box_power_sum_mod_ell_from_exponents, packed_unit_forms};
 
 fn discrete_log_table(ell: u64, gen: u64) -> Vec<u64> {
     let mut out = vec![0u64; ell as usize];
@@ -455,6 +455,43 @@ pub fn packed_box_power_sum_f2m_crt_fourier<F>(
     primes: &[u64],
     generators: &[u64],
     max_volume: u128,
+    phase_eval: F,
+) -> Result<F2mElement, String>
+where
+    F: FnMut(&QuadraticPhase) -> Result<(f64, f64), String>,
+{
+    packed_box_power_sum_f2m_crt_fourier_inner(
+        ctx, term, bases_in_field, None, primes, generators, max_volume, phase_eval,
+    )
+}
+
+/// Inverse-slot form of `packed_box_power_sum_f2m_crt_fourier`.
+pub fn packed_box_power_sum_f2m_crt_fourier_with_inverse<F>(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    inverse_bases: &[F2mElement],
+    primes: &[u64],
+    generators: &[u64],
+    max_volume: u128,
+    phase_eval: F,
+) -> Result<F2mElement, String>
+where
+    F: FnMut(&QuadraticPhase) -> Result<(f64, f64), String>,
+{
+    packed_box_power_sum_f2m_crt_fourier_inner(
+        ctx, term, bases_in_field, Some(inverse_bases), primes, generators, max_volume, phase_eval,
+    )
+}
+
+fn packed_box_power_sum_f2m_crt_fourier_inner<F>(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    inverse_bases: Option<&[F2mElement]>,
+    primes: &[u64],
+    generators: &[u64],
+    max_volume: u128,
     mut phase_eval: F,
 ) -> Result<F2mElement, String>
 where
@@ -464,9 +501,10 @@ where
         return Err("prime/generator count mismatch".into());
     }
     let forms_owned: Vec<_> = packed_unit_forms(term).into_iter().cloned().collect();
-    box_power_sum_f2m_crt_signed_with_node(
+    box_power_sum_f2m_crt_signed_with_node_and_inverse(
         ctx,
         bases_in_field,
+        inverse_bases,
         &forms_owned,
         &term.axes,
         primes,
@@ -516,6 +554,27 @@ pub fn packed_box_power_sum_f2m_crt_section7_fast_with_limit(
     )
 }
 
+/// Inverse-slot form of `packed_box_power_sum_f2m_crt_section7_fast_with_limit`.
+pub fn packed_box_power_sum_f2m_crt_section7_fast_with_limit_with_inverse(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    inverse_bases: &[F2mElement],
+    primes: &[u64],
+    generators: &[u64],
+    max_volume: u128,
+    cfg: &Section7BoxConfig,
+    upper_sq_limit_override: Option<u128>,
+) -> Result<F2mElement, String> {
+    packed_box_power_sum_f2m_crt_fourier_with_inverse(
+        ctx, term, bases_in_field, inverse_bases, primes, generators, max_volume,
+        |phase| {
+            let v = evaluate_phase_box_fast(phase, cfg, upper_sq_limit_override)?;
+            Ok((v.re, v.im))
+        },
+    )
+}
+
 /// Certified Gauss-Legendre Section 7 wiring into Fourier scalar-box prime
 /// nodes and auxiliary-prime CRT, with optional rectangle cutoff and
 /// certified quadrature tolerance.
@@ -539,6 +598,28 @@ pub fn packed_box_power_sum_f2m_crt_section7_certified_with_limit(
     )
 }
 
+/// Inverse-slot form of `packed_box_power_sum_f2m_crt_section7_certified_with_limit`.
+pub fn packed_box_power_sum_f2m_crt_section7_certified_with_limit_with_inverse(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    inverse_bases: &[F2mElement],
+    primes: &[u64],
+    generators: &[u64],
+    max_volume: u128,
+    cfg: &Section7BoxConfig,
+    upper_sq_limit_override: Option<u128>,
+    tolerance: f64,
+) -> Result<F2mElement, String> {
+    packed_box_power_sum_f2m_crt_fourier_with_inverse(
+        ctx, term, bases_in_field, inverse_bases, primes, generators, max_volume,
+        |phase| {
+            let v = evaluate_phase_box_certified(phase, cfg, upper_sq_limit_override, tolerance)?;
+            Ok((v.re, v.im))
+        },
+    )
+}
+
 /// Certified Gauss-Legendre Section 7 wiring with certified Fourier
 /// scalar-box rounding: every prime node is reconstructed with an explicit
 /// error bound and rejected if the modular rounding is ambiguous.
@@ -553,13 +634,51 @@ pub fn packed_box_power_sum_f2m_crt_section7_checked_with_limit(
     upper_sq_limit_override: Option<u128>,
     tolerance: f64,
 ) -> Result<F2mElement, String> {
+    packed_box_power_sum_f2m_crt_section7_checked_with_limit_inner(
+        ctx, term, bases_in_field, None, primes, generators,
+        max_volume, cfg, upper_sq_limit_override, tolerance,
+    )
+}
+
+/// Inverse-slot form of `packed_box_power_sum_f2m_crt_section7_checked_with_limit`.
+pub fn packed_box_power_sum_f2m_crt_section7_checked_with_limit_with_inverse(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    inverse_bases: &[F2mElement],
+    primes: &[u64],
+    generators: &[u64],
+    max_volume: u128,
+    cfg: &Section7BoxConfig,
+    upper_sq_limit_override: Option<u128>,
+    tolerance: f64,
+) -> Result<F2mElement, String> {
+    packed_box_power_sum_f2m_crt_section7_checked_with_limit_inner(
+        ctx, term, bases_in_field, Some(inverse_bases), primes, generators,
+        max_volume, cfg, upper_sq_limit_override, tolerance,
+    )
+}
+
+fn packed_box_power_sum_f2m_crt_section7_checked_with_limit_inner(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    inverse_bases: Option<&[F2mElement]>,
+    primes: &[u64],
+    generators: &[u64],
+    max_volume: u128,
+    cfg: &Section7BoxConfig,
+    upper_sq_limit_override: Option<u128>,
+    tolerance: f64,
+) -> Result<F2mElement, String> {
     let forms_owned: Vec<_> = packed_unit_forms(term).into_iter().cloned().collect();
     if primes.len() != generators.len() {
         return Err("prime/generator count mismatch".into());
     }
-    box_power_sum_f2m_crt_signed_with_node(
+    box_power_sum_f2m_crt_signed_with_node_and_inverse(
         ctx,
         bases_in_field,
+        inverse_bases,
         &forms_owned,
         &term.axes,
         primes,
@@ -978,6 +1097,70 @@ mod tests {
             },
         ).unwrap();
         assert_eq!(got, expected);
+    }
+
+    #[test]
+    fn checked_section7_inverse_slots_match_crt_reference() {
+        use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
+        use crate::cryptanalysis::ecc2k130_l12_pack::{PackedAxis, PackedTerm};
+        use crate::cryptanalysis::ecc2k130_l12_scalar_crt::packed_box_power_sum_f2m_crt_with_inverse;
+        use crate::cryptanalysis::ecc2k130_l12_section7_bridge::Section7BoxConfig;
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use num_bigint::BigInt;
+        use num_rational::BigRational;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let zero = RationalQuadratic::constant(1, BigRational::zero());
+        let mut uexp = RationalQuadratic::constant(
+            1, BigRational::from_integer(BigInt::from(-1i8)),
+        );
+        uexp.linear[0] = BigRational::from_integer(BigInt::from(1u8));
+        let term = PackedTerm {
+            axes: vec![PackedAxis { low: 0, len: 2 }],
+            t_exp: zero.clone(),
+            g_exp: zero.clone(),
+            u_exp: vec![uexp],
+            theta_exp: vec![],
+            theta_pair_exp: vec![],
+            lambda_exp: zero,
+            external_exp: vec![],
+        };
+        let bases = vec![
+            F2mElement::from_bit_positions(&[0, 1], 8),
+            F2mElement::from_bit_positions(&[1, 3], 8),
+            F2mElement::from_bit_positions(&[2, 4], 8),
+            F2mElement::from_bit_positions(&[3, 5], 8),
+        ];
+        let inverse_bases = vec![
+            F2mElement::from_bit_positions(&[0, 2], 8),
+            F2mElement::from_bit_positions(&[1, 4], 8),
+            F2mElement::from_bit_positions(&[2, 5], 8),
+            F2mElement::from_bit_positions(&[0, 6], 8),
+        ];
+        let primes = vec![101u64, 103];
+        let generators = vec![2u64, 5];
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: Some(BigRational::new(
+                BigInt::from(314159u64),
+                BigInt::from(100000u64),
+            )),
+            retention_bound_override: Some(BigRational::from_integer(BigInt::from(1u8))),
+        };
+        let checked = super::packed_box_power_sum_f2m_crt_section7_checked_with_limit_with_inverse(
+            ctx, &term, &bases, &inverse_bases, &primes, &generators,
+            100, &cfg, Some(2), 1e-6,
+        ).unwrap();
+        let expected = packed_box_power_sum_f2m_crt_with_inverse(
+            ctx, &term, &bases, &inverse_bases, &primes,
+        ).unwrap();
+        assert_eq!(checked, expected);
+        let legacy = super::packed_box_power_sum_f2m_crt_section7_checked_with_limit(
+            ctx, &term, &bases, &primes, &generators,
+            100, &cfg, Some(2), 1e-6,
+        ).unwrap();
+        assert_ne!(checked, legacy);
     }
 
     #[test]

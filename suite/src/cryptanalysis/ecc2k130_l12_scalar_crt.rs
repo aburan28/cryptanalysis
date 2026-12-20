@@ -146,7 +146,33 @@ pub fn box_power_sum_f2m_direct_signed(
     forms: &[RationalQuadratic],
     axes: &[PackedAxis],
 ) -> Result<F2mElement, String> {
+    box_power_sum_f2m_direct_signed_inner(ctx, bases, None, forms, axes)
+}
+
+/// Inverse-slot direct sum: negative exponents are evaluated with the
+/// separate slots `inverse_bases`.  This matches Lean `Expand.Slot` when
+/// scalar evaluation uses guarded polynomials.
+pub fn box_power_sum_f2m_direct_signed_with_inverse(
+    ctx: F2Ctx<'_>,
+    bases: &[F2mElement],
+    inverse_bases: &[F2mElement],
+    forms: &[RationalQuadratic],
+    axes: &[PackedAxis],
+) -> Result<F2mElement, String> {
+    box_power_sum_f2m_direct_signed_inner(ctx, bases, Some(inverse_bases), forms, axes)
+}
+
+fn box_power_sum_f2m_direct_signed_inner(
+    ctx: F2Ctx<'_>,
+    bases: &[F2mElement],
+    inverse_bases: Option<&[F2mElement]>,
+    forms: &[RationalQuadratic],
+    axes: &[PackedAxis],
+) -> Result<F2mElement, String> {
     if bases.len() != forms.len() { return Err("base/form count mismatch".into()); }
+    if let Some(inv) = inverse_bases {
+        if inv.len() != bases.len() { return Err("inverse base/form count mismatch".into()); }
+    }
     let rows = eval_signed_form_rows(forms, axes)?;
     let mut min_e = 0i64;
     for row in &rows { for &e in row { min_e = min_e.min(e); } }
@@ -163,9 +189,11 @@ pub fn box_power_sum_f2m_direct_signed(
         acc = ctx.add(&acc, &prod);
     }
     if j > 0 {
-        // Divide by prod_i base_i^j.
-        for b in bases {
-            let inv = ctx.inv(b);
+        for (idx, b) in bases.iter().enumerate() {
+            let inv = match inverse_bases {
+                Some(v) => v[idx].clone(),
+                None => ctx.inv(b),
+            };
             let inv_j = ctx.pow(&inv, &BigUint::from(j as u64));
             acc = ctx.mul(&acc, &inv_j);
         }
@@ -334,12 +362,35 @@ pub fn box_power_sum_f2m_crt_signed_with_node<F>(
     forms: &[RationalQuadratic],
     axes: &[PackedAxis],
     primes: &[u64],
+    node: F,
+) -> Result<F2mElement, String>
+where
+    F: FnMut(&[u64], &[Vec<i64>], u64, u64, i64) -> Result<u64, String>,
+{
+    box_power_sum_f2m_crt_signed_with_node_and_inverse(
+        ctx, bases, None, forms, axes, primes, node,
+    )
+}
+
+/// Inverse-slot signed CRT reconstruction.  The shifted prime-node sum is
+/// multiplied by the supplied inverse slots to the shift power instead of
+/// by scalar reciprocals of the positive slots.
+pub fn box_power_sum_f2m_crt_signed_with_node_and_inverse<F>(
+    ctx: F2Ctx<'_>,
+    bases: &[F2mElement],
+    inverse_bases: Option<&[F2mElement]>,
+    forms: &[RationalQuadratic],
+    axes: &[PackedAxis],
+    primes: &[u64],
     mut node: F,
 ) -> Result<F2mElement, String>
 where
     F: FnMut(&[u64], &[Vec<i64>], u64, u64, i64) -> Result<u64, String>,
 {
     if primes.is_empty() { return Err("no auxiliary primes supplied".into()); }
+    if let Some(inv) = inverse_bases {
+        if inv.len() != bases.len() { return Err("inverse base/form count mismatch".into()); }
+    }
     for b in bases {
         if b.is_zero() { return Err("signed power sum requires nonzero bases".into()); }
     }
@@ -400,8 +451,11 @@ where
         if bit == 1 { acc = ctx.add(&acc, &ctx.one()); }
     }
     if shift > 0 {
-        for b in bases {
-            let inv = ctx.inv(b);
+        for (idx, b) in bases.iter().enumerate() {
+            let inv = match inverse_bases {
+                Some(v) => v[idx].clone(),
+                None => ctx.inv(b),
+            };
             let inv_j = ctx.pow(&inv, &BigUint::from(shift as u64));
             acc = ctx.mul(&acc, &inv_j);
         }
@@ -448,6 +502,28 @@ pub fn packed_box_power_sum_f2m_crt(
     box_power_sum_f2m_crt_signed(ctx, bases, &forms_owned, &term.axes, primes)
 }
 
+/// Inverse-slot variant of `packed_box_power_sum_f2m_crt`.
+pub fn packed_box_power_sum_f2m_crt_with_inverse(
+    ctx: F2Ctx<'_>,
+    term: &crate::cryptanalysis::ecc2k130_l12_pack::PackedTerm,
+    bases: &[F2mElement],
+    inverse_bases: &[F2mElement],
+    primes: &[u64],
+) -> Result<F2mElement, String> {
+    let forms_owned: Vec<RationalQuadratic> = packed_unit_forms(term).into_iter().cloned().collect();
+    box_power_sum_f2m_crt_signed_with_node_and_inverse(
+        ctx,
+        bases,
+        Some(inverse_bases),
+        &forms_owned,
+        &term.axes,
+        primes,
+        |digits, rows, ell, _x, _shift| {
+            box_power_sum_mod_ell_from_exponents(digits, rows, ell)
+        },
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -487,6 +563,46 @@ mod tests {
         let recovered = box_power_sum_f2m_crt(ctx, &bases, &forms, &axes, &primes).unwrap();
         assert_eq!(recovered, direct);
     }
+    #[test]
+    fn inverse_slot_crt_uses_supplied_inverse_bases() {
+        use crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm;
+        use crate::cryptanalysis::ecc2k130_l12_pack::pack_edge_term;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        // Constant index v=e_0 with k0=1 and a two-point digit axis;
+        // negative exponents occur at l=-1.
+        let map = AffineVectorMap::new(
+            vec![BigInt::from(1u8)],
+            vec![vec![BigInt::from(0u8)]],
+        ).unwrap();
+        let edge = AffineEdgeTerm {
+            ordinary: vec![map],
+            quotients: vec![],
+            external: vec![],
+        };
+        let term = pack_edge_term(1, &[1], 1, 1, &edge, &[]).unwrap();
+        let forms: Vec<RationalQuadratic> =
+            packed_unit_forms(&term).into_iter().cloned().collect();
+        let n = forms.len();
+        let bases: Vec<F2mElement> = (0..n)
+            .map(|i| F2mElement::from_biguint(&BigUint::from((i + 2) as u16), 8))
+            .collect();
+        let inverse_bases: Vec<F2mElement> = (0..n)
+            .map(|i| F2mElement::from_biguint(&BigUint::from((i + 23) as u16), 8))
+            .collect();
+        let primes = vec![101u64, 103, 107, 109, 113, 127, 131, 137];
+        let direct = box_power_sum_f2m_direct_signed_with_inverse(
+            ctx, &bases, &inverse_bases, &forms, &term.axes,
+        ).unwrap();
+        let got = packed_box_power_sum_f2m_crt_with_inverse(
+            ctx, &term, &bases, &inverse_bases, &primes,
+        ).unwrap();
+        assert_eq!(got, direct);
+        let legacy = packed_box_power_sum_f2m_crt(ctx, &term, &bases, &primes).unwrap();
+        assert_ne!(got, legacy, "inverse slots must not silently reduce to scalar inverses");
+    }
+
     #[test]
     fn packed_term_f2m_box_sum_matches_crt_lift() {
         use crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm;

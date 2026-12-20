@@ -28,7 +28,10 @@ use crate::cryptanalysis::ecc2k130_l12_pack::{
 use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
 use crate::cryptanalysis::ecc2k130_l12_qexpansion::LtSign;
 use crate::cryptanalysis::ecc2k130_l12_section7_bridge::Section7BoxConfig;
-use crate::cryptanalysis::ecc2k130_l12_scalarbox::packed_box_power_sum_f2m_crt_section7_checked_with_limit;
+use crate::cryptanalysis::ecc2k130_l12_scalarbox::{
+    packed_box_power_sum_f2m_crt_section7_checked_with_limit,
+    packed_box_power_sum_f2m_crt_section7_checked_with_limit_with_inverse,
+};
 use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
 use crate::cryptanalysis::ecc2k130_l12_marks::{choose_marks, Mark};
 use crate::cryptanalysis::ecc2k130_l12_real_columns::{
@@ -970,6 +973,10 @@ pub struct RealProfilePrefixEvaluator<'a> {
     pub ctx: F2Ctx<'a>,
     pub provider: Ecc2k130BoxPackedProvider,
     pub bases: Vec<F2mElement>,
+    /// Optional Lean inverse-slot bases `guard K (u^{-1})`.  When present,
+    /// negative exponents use these slots rather than scalar reciprocals of
+    /// the positive bases.
+    pub inverse_bases: Option<Vec<F2mElement>>,
     pub config: RealProfileEvaluatorConfig,
 }
 
@@ -1003,17 +1010,31 @@ impl<'a> RealProfilePrefixEvaluator<'a> {
             }
             let mut box_acc = self.ctx.zero();
             for term in &terms {
-                let v = packed_box_power_sum_f2m_crt_section7_checked_with_limit(
-                    self.ctx,
-                    term,
-                    &self.bases,
-                    &self.config.primes,
-                    &self.config.generators,
-                    self.config.max_volume,
-                    &self.config.cfg,
-                    self.config.upper_sq_limit_override,
-                    self.config.tolerance,
-                )?;
+                let v = match &self.inverse_bases {
+                    Some(inv) => packed_box_power_sum_f2m_crt_section7_checked_with_limit_with_inverse(
+                        self.ctx,
+                        term,
+                        &self.bases,
+                        inv,
+                        &self.config.primes,
+                        &self.config.generators,
+                        self.config.max_volume,
+                        &self.config.cfg,
+                        self.config.upper_sq_limit_override,
+                        self.config.tolerance,
+                    )?,
+                    None => packed_box_power_sum_f2m_crt_section7_checked_with_limit(
+                        self.ctx,
+                        term,
+                        &self.bases,
+                        &self.config.primes,
+                        &self.config.generators,
+                        self.config.max_volume,
+                        &self.config.cfg,
+                        self.config.upper_sq_limit_override,
+                        self.config.tolerance,
+                    )?,
+                };
                 box_acc = self.ctx.add(&box_acc, &v);
             }
             total = self.ctx.add(&total, &box_acc);
@@ -1797,6 +1818,7 @@ mod tests {
             ctx,
             provider,
             bases,
+            inverse_bases: None,
             config: RealProfileEvaluatorConfig {
                 precision: 1,
                 primes: vec![1009u64],
