@@ -31,7 +31,8 @@ concurrency:
 
 jobs:
   package:
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || matrix.runner }}
+    if: ${{ !(github.event.repository.private && (matrix.runner == "ubuntu-22.04-arm" || matrix.runner == "macos-15")) }}
     timeout-minutes: 45
     strategy:
       matrix:

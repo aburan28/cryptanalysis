@@ -107,7 +107,7 @@ jobs:
       - name: CLI source formatting
         run: rustfmt --edition 2021 --check suite/src/cli/tools/ic/auxiliary.rs suite/examples/m31_certificate_verify.rs
   implementation-checks:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

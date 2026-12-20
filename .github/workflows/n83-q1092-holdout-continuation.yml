@@ -145,7 +145,7 @@ jobs:
           - 125
           - 126
           - 127
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
     timeout-minutes: 360
     env:
       SHARD_INDEX: ${{ matrix.shard }}
