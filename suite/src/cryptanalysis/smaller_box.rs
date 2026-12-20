@@ -428,10 +428,10 @@ fn toy_dilation_row(
     let factor_base_size = factor_base.len();
     let sum_support = counts.len();
     let cauchy_lower_bound = cauchy_support_lower_bound(factor_base_size as u128, energy, m);
-    if let Some(bound) = cauchy_lower_bound
-        && bound.ceil() as usize > sum_support
-    {
-        return Err("internal Cauchy--Schwarz control failed".into());
+    if let Some(bound) = cauchy_lower_bound {
+        if bound.ceil() as usize > sum_support {
+            return Err("internal Cauchy--Schwarz control failed".into());
+        }
     }
     Ok(ToyDilationRow {
         dilation,
