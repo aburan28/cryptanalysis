@@ -2516,6 +2516,24 @@ mod tests {
             ctx, &y0, &ys2, &direct_edges, 2,
         ).unwrap();
         assert_eq!(packed_edge_dest, direct_edge_dest);
+        for (v0, v1) in [(2i64, 0i64), (2, 1)] {
+            let map = AffineVectorMap::new(
+                vec![BigInt::from(v0), BigInt::from(v1)],
+                vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+            ).unwrap();
+            let term = AffineEdgeTerm {
+                ordinary: vec![map], quotients: vec![], external: vec![],
+            };
+            let direct = family_branch_box_values(
+                ctx, &data, &anchor, &[term.clone()], &bx, 2, &external,
+            ).unwrap();
+            let packed = packed_family_branch_box_values(
+                ctx, &data, &anchor, &cols, &mut enet, &[term], &bx, 1, 1, 2,
+            ).unwrap();
+            for m in 0..packed.len() {
+                assert_eq!(packed[m].coeff, direct[m].coeff, "ordinary map ({v0},{v1}) branch {m}");
+            }
+        }
         // Actual Section 5.3 edge boxes have small verified heights on the
         // scaled curve: n=2 first matches at k=3 and n=3 at k=5.
         for (n, k_box) in [(2u64, 3usize), (3u64, 5usize), (4u64, 9usize)] {
