@@ -470,7 +470,7 @@ unchanged; S +2.0% is the documented cost of coarser early termination).
 Ratchet: the in-memory IC pipeline is ~95.6% fewer instructions per run than
 increment 2 at the profiled size.
 
-## Increment 11 (2026-12-20): vectorised structure-of-arrays extraction for the scan (PR pending, stacked on increment 10 / PR #3107)
+## Increment 11 (2026-12-20): vectorised structure-of-arrays extraction for the scan (PR #3109, stacked on increment 10 / PR #3107)
 
 **Question:** at the inc10 profile the scan's collection overhead is as large
 as the kernel itself: `Simd512::add_many_lazy` was 22.6% self — the per-point
