@@ -2749,6 +2749,116 @@ pub fn mitm_four_decomposition(
     }
 }
 
+// ── Negation-map √2 measurement (pure rho, generic curve) ────────────────
+
+/// Outcome of one pure-rho discrete-log solve on an [`Instance`].
+#[derive(Clone, Copy, Debug)]
+pub struct NegRhoRun {
+    /// Walk group additions (the measured cost). Table set-up is excluded.
+    pub group_ops: u64,
+    /// Restarts on a sterile collision (same `(a, b)` coefficients).
+    pub restarts: u32,
+    /// Recovered log; equals `inst.d` on success.
+    pub recovered: u64,
+}
+
+/// Pure Pollard rho with full-table collision detection on a generic
+/// prime-order curve, optionally folding each walk point to the
+/// canonical representative of its negation class `{P, −P}`.
+///
+/// This is the generic `√2` counterpart of the `√6` [`aut_folded_rho`]
+/// path and the operation-count analogue of the toy measurement in the
+/// `otto` `rho-negation` lab, implemented here on the suite's own curve
+/// arithmetic so the ratio can be cited from the suite's controls
+/// (AGENTS.md, "Rust first").
+///
+/// The walk is an `r`-adding walk `X ← X + R[h(X)]` with `R[j] =
+/// c_j·G + d_j·Q` precomputed once (its cost is excluded via
+/// [`Curve::reset_ops`]); every visited class is kept, so a collision is
+/// seen the step it happens. With `use_negation`, each point and its
+/// coefficients are reduced to the class representative — the only
+/// difference between the two arms, exactly as in the toy lab. The same
+/// never-reuse-an-index rule guards both arms against trivial 2-cycles.
+///
+/// `group_ops` counts walk additions only; `neg` is free (it performs no
+/// field inversion and does not touch the op counter), which is what
+/// makes the negation map a genuine saving rather than an accounting
+/// trick. Returns `None` only if the walk exceeds `max_ops` without a
+/// fruitful collision (an infrastructure stop, not a result).
+pub fn negation_rho_ops(
+    inst: &Instance,
+    r: usize,
+    seed: u64,
+    use_negation: bool,
+    max_ops: u64,
+) -> Option<NegRhoRun> {
+    let c = &inst.curve;
+    let n = c.n;
+    let mut rng =
+        StdRng::seed_from_u64(seed ^ if use_negation { 0x9E3B_7A11 } else { 0xB45E_0001 });
+
+    // Representative of {P, −P} and the sign applied, or identity.
+    let canon = |pt: &Pt, a: u64, b: u64| -> (Pt, u64, u64) {
+        if use_negation && !pt.inf && pt.y > c.p - pt.y {
+            (c.neg(pt), (n - a) % n, (n - b) % n)
+        } else {
+            (*pt, a, b)
+        }
+    };
+
+    // Step table R[j] = c_j·G + d_j·Q, with its additions excluded.
+    let mut table: Vec<(Pt, u64, u64)> = Vec::with_capacity(r);
+    for _ in 0..r {
+        let cj = rng.gen_range(1..n);
+        let dj = rng.gen_range(1..n);
+        table.push((c.combine(&inst.q, cj, dj), cj, dj));
+    }
+    c.reset_ops();
+
+    let fresh = |rng: &mut StdRng| -> (Pt, u64, u64) {
+        let a = rng.gen_range(1..n);
+        let b = rng.gen_range(1..n);
+        canon(&c.combine(&inst.q, a, b), a, b)
+    };
+
+    let mut seen: FxMap<Pt, (u64, u64)> = FxMap::default();
+    let mut restarts = 0u32;
+    let (mut pt, mut a, mut b) = fresh(&mut rng);
+    let mut last: i64 = -1;
+    while c.ops() < max_ops {
+        if let Some(&(a2, b2)) = seen.get(&pt) {
+            let db = (b + n - b2) % n;
+            if db != 0 {
+                let recovered = mul_mod((a2 + n - a) % n, inv_mod(db, n), n);
+                return Some(NegRhoRun {
+                    group_ops: c.ops(),
+                    restarts,
+                    recovered,
+                });
+            }
+            restarts += 1; // same coefficients: sterile cycle, restart elsewhere
+            let (p2, a3, b3) = fresh(&mut rng);
+            pt = p2;
+            a = a3;
+            b = b3;
+            last = -1;
+            continue;
+        }
+        seen.insert(pt, (a, b));
+        let mut j = if pt.inf { 0 } else { (pt.x as usize) % r };
+        if j as i64 == last {
+            j = (j + 1) % r;
+        }
+        last = j as i64;
+        let (step, cj, dj) = table[j];
+        let (p2, a2, b2) = canon(&c.add(&pt, &step), (a + cj) % n, (b + dj) % n);
+        pt = p2;
+        a = a2;
+        b = b2;
+    }
+    None
+}
+
 // ── Tests ──────────────────────────────────────────────────────────────
 
 #[cfg(test)]
@@ -3664,6 +3774,39 @@ mod tests {
         for pt in &fb.points {
             assert_eq!(fold(&inst, Fold::Automorphism, pt).0, *pt);
         }
+    }
+
+    #[test]
+    fn negation_rho_recovers_log_and_folds_cheaper() {
+        // Pooled over several generic instances so the √2 saving shows
+        // through per-instance variance; both arms must recover d.
+        let mut base_total = 0u64;
+        let mut neg_total = 0u64;
+        for seed in 0..12u64 {
+            let inst = generate_instance(18, 100 + seed);
+            let base = negation_rho_ops(&inst, 32, seed, false, 1 << 24)
+                .expect("baseline rho converges");
+            let neg = negation_rho_ops(&inst, 32, seed, true, 1 << 24)
+                .expect("negation rho converges");
+            assert_eq!(base.recovered, inst.d, "baseline wrong log");
+            assert_eq!(neg.recovered, inst.d, "negation wrong log");
+            base_total += base.group_ops;
+            neg_total += neg.group_ops;
+        }
+        // The negation arm must be cheaper in aggregate. The ideal is a
+        // 1/√2 ≈ 0.707 ratio; at 18 bits with full-table overhead the
+        // realised ratio is looser, so assert only the direction and a
+        // generous ceiling (no claim about the exact √2 here — that is
+        // the measurement the example reports, not a unit assertion).
+        assert!(
+            neg_total < base_total,
+            "negation not cheaper: neg={neg_total} base={base_total}"
+        );
+        let ratio = neg_total as f64 / base_total as f64;
+        assert!(
+            ratio < 0.95,
+            "negation saving too small to be real: ratio={ratio:.3}"
+        );
     }
 
     #[test]
