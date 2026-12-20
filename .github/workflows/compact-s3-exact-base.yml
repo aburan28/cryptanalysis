@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   evidence:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7

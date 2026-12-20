@@ -25,7 +25,7 @@ defaults:
 jobs:
   native:
     name: Linux x86-64 scalar correctness
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7

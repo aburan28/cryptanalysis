@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   evidence:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -59,7 +59,7 @@ jobs:
         run: python experiments/groebner-perf-20260924/round30/test_audit.py
 
   metal:
-    runs-on: macos-latest
+    runs-on: ${{ fromJSON(vars.MACOS_RUNS_ON || '["self-hosted","macOS","isogeny-mac"]') }}
     timeout-minutes: 15
     strategy:
       fail-fast: false

@@ -25,7 +25,7 @@ jobs:
   # ------------------------------------------------- slow tests, memcheck --
   valgrind-slow:
     name: Valgrind on the slow suites
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
@@ -55,7 +55,7 @@ jobs:
   # ----------------------------------------------------- sanitized soak ----
   sanitized-soak:
     name: ${{ matrix.sanitize }} over the benchmarks
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -89,7 +89,7 @@ jobs:
   # --------------------------------------------------------- benchmarks ----
   benchmarks:
     name: Benchmarks
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7

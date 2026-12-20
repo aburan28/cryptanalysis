@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   evidence:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -58,7 +58,7 @@ jobs:
           python experiments/groebner-perf-20260924/round7/audit.py > /dev/null
 
   host-build:
-    runs-on: macos-latest
+    runs-on: ${{ fromJSON(vars.MACOS_RUNS_ON || '["self-hosted","macOS","isogeny-mac"]') }}
     steps:
       - uses: actions/checkout@v7
         with:

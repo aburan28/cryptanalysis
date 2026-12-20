@@ -48,7 +48,7 @@ env:
 
 jobs:
   closure-indexlift-rep:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v7

@@ -36,7 +36,7 @@ env:
 
 jobs:
   s23-tuned-rho:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v7

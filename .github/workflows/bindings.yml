@@ -30,7 +30,7 @@ jobs:
 
   rust:
     name: Rust (stable)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     defaults:
       run:
@@ -63,7 +63,7 @@ jobs:
     # slice::as_chunks.  Both numbers
     # are declared in the manifests and re-checked here.
     name: Rust MSRV ${{ matrix.rust }} (${{ matrix.label }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -108,7 +108,7 @@ jobs:
 
   rust-cuda-ptx:
     name: Rust CUDA driver (PTX embedded)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -143,7 +143,7 @@ jobs:
 
   rust-supply-chain:
     name: Rust supply chain (cargo-deny)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -164,7 +164,7 @@ jobs:
 
   go:
     name: Go ${{ matrix.go }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -209,7 +209,7 @@ jobs:
 
   go-lint:
     name: Go lint (golangci-lint)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -267,7 +267,7 @@ jobs:
 
   python-package:
     name: Python packaging (pip install .)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -305,7 +305,7 @@ jobs:
 
   python-lint:
     name: Python lint (ruff + mypy)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 20
     env:
       RUFF_VERSION: "0.15.8"
