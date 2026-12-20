@@ -2067,6 +2067,18 @@ mod tests {
     }
 
     #[test]
+    fn system_evaluate_handles_rank_deficient_fallback() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let y0 = vec![ctx.zero()];
+        let ys = [[F2Series::zero(ctx, 5), F2Series::zero(ctx, 5)]];
+        let branch_one = vec![F2Series::one(ctx, 5), F2Series::one(ctx, 5)];
+        let got = system_evaluate(ctx, &y0, &ys, &branch_one, 1).unwrap();
+        assert_eq!(got, ctx.one());
+    }
+
+    #[test]
     fn builds_family_branch_net_from_scaled_curve_columns() {
         use crate::binary_ecc::curve::{point_add, BinaryCurve, BinaryPoint};
         use crate::binary_ecc::f2m::IrreduciblePoly;
