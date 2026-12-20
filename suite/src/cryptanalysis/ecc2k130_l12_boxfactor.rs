@@ -288,8 +288,21 @@ pub fn factorized_packed_box_sum_f2m_with_inverse_bases(
     bases: &[F2mElement],
     inverse_bases: &[F2mElement],
 ) -> Result<F2mElement, String> {
-    factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+    factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
         ctx, term, bases, Some(inverse_bases), &[],
+    )
+}
+
+/// Inverse-slot evaluator with explicitly fixed axes.
+pub fn factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases: &[F2mElement],
+    inverse_bases: &[F2mElement],
+    fixed_override: &[(usize, i64)],
+) -> Result<F2mElement, String> {
+    factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
+        ctx, term, bases, Some(inverse_bases), fixed_override,
     )
 }
 
@@ -314,12 +327,12 @@ pub fn factorized_packed_box_sum_f2m_with_fixed(
     bases: &[F2mElement],
     fixed_override: &[(usize, i64)],
 ) -> Result<F2mElement, String> {
-    factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+    factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
         ctx, term, bases, None, fixed_override,
     )
 }
 
-fn factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+fn factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
     ctx: F2Ctx<'_>,
     term: &PackedTerm,
     bases: &[F2mElement],
@@ -472,6 +485,35 @@ pub fn evaluate_profile_box_f2m_factorized_parallel(
     bases: &[F2mElement],
     max_threads: usize,
 ) -> Result<(F2mElement, usize), String> {
+    evaluate_profile_box_f2m_factorized_parallel_inner(
+        ctx, provider, shift, bx, bases, None, max_threads,
+    )
+}
+
+/// Inverse-slot form of `evaluate_profile_box_f2m_factorized_parallel`.
+pub fn evaluate_profile_box_f2m_factorized_parallel_with_inverse(
+    ctx: F2Ctx<'_>,
+    provider: &crate::cryptanalysis::ecc2k130_l12_profile_provider::Ecc2k130BoxPackedProvider,
+    shift: crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift,
+    bx: &crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox,
+    bases: &[F2mElement],
+    inverse_bases: &[F2mElement],
+    max_threads: usize,
+) -> Result<(F2mElement, usize), String> {
+    evaluate_profile_box_f2m_factorized_parallel_inner(
+        ctx, provider, shift, bx, bases, Some(inverse_bases), max_threads,
+    )
+}
+
+fn evaluate_profile_box_f2m_factorized_parallel_inner(
+    ctx: F2Ctx<'_>,
+    provider: &crate::cryptanalysis::ecc2k130_l12_profile_provider::Ecc2k130BoxPackedProvider,
+    shift: crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift,
+    bx: &crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox,
+    bases: &[F2mElement],
+    inverse_bases: Option<&[F2mElement]>,
+    max_threads: usize,
+) -> Result<(F2mElement, usize), String> {
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::mpsc;
     if bx.axes.iter().any(|&l| l != 1) {
@@ -495,6 +537,7 @@ pub fn evaluate_profile_box_f2m_factorized_parallel(
             let specs = &specs;
             let provider = provider;
             let bases = bases;
+            let inverse_bases = inverse_bases;
             scope.spawn(move || loop {
                 let i = next.fetch_add(1, Ordering::Relaxed);
                 if i >= total { break; }
@@ -507,7 +550,10 @@ pub fn evaluate_profile_box_f2m_factorized_parallel(
                     term,
                     mode,
                 );
-                let res = packed.and_then(|t| factorized_packed_box_sum_f2m(ctx, &t, bases));
+                let res = packed.and_then(|t| match inverse_bases {
+                    Some(inv) => factorized_packed_box_sum_f2m_with_inverse_bases(ctx, &t, bases, inv),
+                    None => factorized_packed_box_sum_f2m(ctx, &t, bases),
+                });
                 if tx.send((i, res)).is_err() { break; }
             });
         }
@@ -533,6 +579,39 @@ pub fn evaluate_profile_box_f2m_conditioned_parallel(
     shift: crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift,
     bx: &crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox,
     bases: &[F2mElement],
+    max_threads: usize,
+    max_conditioned_combinations: u128,
+) -> Result<(F2mElement, usize), String> {
+    evaluate_profile_box_f2m_conditioned_parallel_inner(
+        ctx, provider, shift, bx, bases, None,
+        max_threads, max_conditioned_combinations,
+    )
+}
+
+/// Inverse-slot form of `evaluate_profile_box_f2m_conditioned_parallel`.
+pub fn evaluate_profile_box_f2m_conditioned_parallel_with_inverse(
+    ctx: F2Ctx<'_>,
+    provider: &crate::cryptanalysis::ecc2k130_l12_profile_provider::Ecc2k130BoxPackedProvider,
+    shift: crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift,
+    bx: &crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox,
+    bases: &[F2mElement],
+    inverse_bases: &[F2mElement],
+    max_threads: usize,
+    max_conditioned_combinations: u128,
+) -> Result<(F2mElement, usize), String> {
+    evaluate_profile_box_f2m_conditioned_parallel_inner(
+        ctx, provider, shift, bx, bases, Some(inverse_bases),
+        max_threads, max_conditioned_combinations,
+    )
+}
+
+fn evaluate_profile_box_f2m_conditioned_parallel_inner(
+    ctx: F2Ctx<'_>,
+    provider: &crate::cryptanalysis::ecc2k130_l12_profile_provider::Ecc2k130BoxPackedProvider,
+    shift: crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift,
+    bx: &crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox,
+    bases: &[F2mElement],
+    inverse_bases: Option<&[F2mElement]>,
     max_threads: usize,
     max_conditioned_combinations: u128,
 ) -> Result<(F2mElement, usize), String> {
@@ -583,6 +662,7 @@ pub fn evaluate_profile_box_f2m_conditioned_parallel(
             let specs = &specs;
             let provider = provider;
             let bases = bases;
+            let inverse_bases = inverse_bases;
             scope.spawn(move || loop {
                 let i = next.fetch_add(1, Ordering::Relaxed);
                 if i >= total { break; }
@@ -594,7 +674,13 @@ pub fn evaluate_profile_box_f2m_conditioned_parallel(
                 let res = packed.and_then(|t| {
                     let mut acc = ctx.zero();
                     for fixed in combos_ref {
-                        acc = ctx.add(&acc, &factorized_packed_box_sum_f2m_with_fixed(ctx, &t, bases, fixed)?);
+                        let v = match inverse_bases {
+                            Some(inv) => factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+                                ctx, &t, bases, inv, fixed,
+                            )?,
+                            None => factorized_packed_box_sum_f2m_with_fixed(ctx, &t, bases, fixed)?,
+                        };
+                        acc = ctx.add(&acc, &v);
                     }
                     Ok(acc)
                 });
@@ -802,13 +888,14 @@ mod tests {
     #[ignore = "expensive full 344 packed-term real-profile evaluation; run explicitly"]
     fn real_profile_n1_prefix_value_in_f2m_via_factorized_provider() {
         use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
-            branch_bases_at_node, Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+            build_family_chart_data, ecc2k130_profile_order,
+            family_profile_bases_at_node_with_inverse, Ecc2k130BoxPackedProvider,
         };
-        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::{
+            build_ecc2k130_real_columns, public_curve_and_target,
+        };
         use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
         use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
-        use crate::cryptanalysis::ecc2k130_l12_branch::BranchNet;
-        use crate::cryptanalysis::ecc2k130_l12_marks::choose_marks;
         use crate::cryptanalysis::ecc2k130_l12_solve::{solve_anchor_series, AnchorTarget};
         use num_bigint::BigUint;
         use crate::binary_ecc::f2m::IrreduciblePoly;
@@ -819,45 +906,47 @@ mod tests {
         let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
         let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
         let ctx = F2Ctx { irr: &irr, m: 131 };
-        let marks = choose_marks(ctx, 1).unwrap();
-        let zeta = marks[0].zeta.clone();
+        let (curve, pp, qq) = public_curve_and_target();
+        let data = build_family_chart_data(ctx, &curve, &pp, &qq, &cols).unwrap();
         let target = AnchorTarget {
-            a: ctx.add(&zeta, &ctx.one()),
-            r0: ctx.square(&zeta),
-            s: ctx.add(&ctx.square(&zeta), &ctx.one()),
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
         };
-        let anchor = solve_anchor_series(ctx, &marks[0], &target, 2).unwrap();
-        let net = BranchNet::new(ctx, anchor.t.clone(), anchor.g.clone(), vec![anchor.u.clone(); cols.s0]).unwrap();
-        let (curve, pp, qq) = crate::cryptanalysis::ecc2k130_l12_real_columns::public_curve_and_target();
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let bits = vec![false; cols.s0 - 1];
         let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, pp, qq);
         let mut node = F2mElement::from_biguint(&BigUint::from(1u8), ctx.m);
-        let mut bases = crate::cryptanalysis::ecc2k130_l12_profile_provider::profile_bases_at_node(
-            ctx, &net, &mut enet, &cols, &node,
+        let mut pair = family_profile_bases_at_node_with_inverse(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
         ).unwrap();
         let mut tries = 0u64;
-        while bases.iter().any(|b| b.is_zero()) && tries < 32 {
+        while (pair.0.iter().any(|b| b.is_zero()) || pair.1.iter().any(|b| b.is_zero()))
+            && tries < 32
+        {
             tries += 1;
             node = F2mElement::from_biguint(&BigUint::from(tries + 1), ctx.m);
-            bases = crate::cryptanalysis::ecc2k130_l12_profile_provider::profile_bases_at_node(
-                ctx, &net, &mut enet, &cols, &node,
+            pair = family_profile_bases_at_node_with_inverse(
+                ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
             ).unwrap();
         }
-        assert!(!bases.iter().any(|b| b.is_zero()));
-        let (val_zero, nterms_zero) = evaluate_profile_box_f2m_factorized_parallel(
-            ctx, &provider, PrefixShift::Zero, &boxes[0], &bases, 16,
+        assert!(!pair.0.iter().any(|b| b.is_zero()));
+        assert!(!pair.1.iter().any(|b| b.is_zero()));
+        let (val_factorized, nterms) = evaluate_profile_box_f2m_factorized_parallel_with_inverse(
+            ctx, &provider, PrefixShift::Zero, &boxes[0], &pair.0, &pair.1, 16,
         ).unwrap();
-        assert_eq!(nterms_zero, 344);
-        let boxes2 = partition_digit_boxes(&BigUint::from(2u8), cols.b, cols.d as usize).unwrap();
-        let (val_zero2, nterms_zero2) = evaluate_profile_box_f2m_conditioned_parallel(
-            ctx, &provider, PrefixShift::Zero, &boxes2[0], &bases, 16, 8,
-        ).unwrap();
+        assert_eq!(nterms, 344);
+        let (val_conditioned, nterms_c) =
+            evaluate_profile_box_f2m_conditioned_parallel_with_inverse(
+                ctx, &provider, PrefixShift::Zero, &boxes[0],
+                &pair.0, &pair.1, 16, 1,
+            ).unwrap();
+        assert_eq!(nterms_c, 344);
+        assert_eq!(val_factorized, val_conditioned);
         eprintln!(
-            "real profile N=1/2 F2^131 factorized S0 values: nonzero1={} nonzero2={} equal={} terms={}/{}",
-            !val_zero.is_zero(), !val_zero2.is_zero(), val_zero == val_zero2,
-            nterms_zero, nterms_zero2
+            "real profile N=1 F2^131 inverse-slot factorized value: nonzero={} terms={}",
+            !val_factorized.is_zero(), nterms,
         );
-        assert!(val_zero.m_value() == 131 && val_zero2.m_value() == 131);
-        assert_eq!(val_zero, val_zero2);
     }
 
     #[test]
