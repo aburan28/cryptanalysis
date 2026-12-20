@@ -1591,6 +1591,11 @@ mod tests {
             wsum = ctx.add(&wsum, &w);
         }
         assert_eq!(wsum, ctx.one());
+        let zero_ys = [[F2Series::zero(ctx, len), F2Series::zero(ctx, len)]];
+        let err = project_weight_at_node(
+            ctx, &[ctx.zero()], &zero_ys, &[false], &node, 2,
+        ).unwrap_err();
+        assert!(err.contains("zero branch denominator"), "err={err}");
     }
 
     #[test]
