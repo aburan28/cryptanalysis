@@ -14,8 +14,24 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'tools/benchrec.py'
+      - 'tools/test_benchrec.py'
+      - 'scripts/perf/**'
+      - 'benchmarks/**'
+      - '.benchrec.json'
+      - 'docs/benchmark-records.md'
+      - '.github/workflows/bench-records.yml'
   push:
     branches: [main]
+    paths:
+      - 'tools/benchrec.py'
+      - 'tools/test_benchrec.py'
+      - 'scripts/perf/**'
+      - 'benchmarks/**'
+      - '.benchrec.json'
+      - 'docs/benchmark-records.md'
+      - '.github/workflows/bench-records.yml'
   workflow_dispatch:
 
 permissions:

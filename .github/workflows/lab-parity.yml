@@ -7,8 +7,38 @@ name: lab-parity
 on:
   pull_request:
     branches: [main]
+    paths:
+      - 'tools/**'
+      - 'scripts/**'
+      - 'validation/**'
+      - '.claude/**'
+      - 'docs/shared-code.lock.json'
+      - 'docs/lab-contract.md'
+      - 'docs/research-wip.md'
+      - 'docs/research-wip-policy.json'
+      - 'docs/curve-identities.md'
+      - 'docs/SABOTAGE_RESISTANCE.md'
+      - 'docs/benchmark-records.md'
+      - 'docs/adherence-audit.md'
+      - 'docs/adherence/**'
+      - '.github/workflows/lab-parity.yml'
   push:
     branches: [main]
+    paths:
+      - 'tools/**'
+      - 'scripts/**'
+      - 'validation/**'
+      - '.claude/**'
+      - 'docs/shared-code.lock.json'
+      - 'docs/lab-contract.md'
+      - 'docs/research-wip.md'
+      - 'docs/research-wip-policy.json'
+      - 'docs/curve-identities.md'
+      - 'docs/SABOTAGE_RESISTANCE.md'
+      - 'docs/benchmark-records.md'
+      - 'docs/adherence-audit.md'
+      - 'docs/adherence/**'
+      - '.github/workflows/lab-parity.yml'
   workflow_dispatch:
 
 permissions:

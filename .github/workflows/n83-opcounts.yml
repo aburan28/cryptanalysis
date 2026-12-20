@@ -14,8 +14,20 @@ name: N83 K1 block and cold panel with native work counted (section 5a band)
 on:
   pull_request:
     branches: [main]
+    paths:
+      - 'experiments/koblitz-n83-opcounts-20261023/**'
+      - 'experiments/koblitz-n83-stacked-20261016/**'
+      - 'tools/artifacts/**'
+      - 'scripts/isolated_bench.py'
+      - '.github/workflows/n83-opcounts.yml'
   push:
     branches: [main]
+    paths:
+      - 'experiments/koblitz-n83-opcounts-20261023/**'
+      - 'experiments/koblitz-n83-stacked-20261016/**'
+      - 'tools/artifacts/**'
+      - 'scripts/isolated_bench.py'
+      - '.github/workflows/n83-opcounts.yml'
   workflow_dispatch:
     inputs:
       runs_on:
