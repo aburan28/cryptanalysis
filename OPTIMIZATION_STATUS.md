@@ -470,6 +470,59 @@ unchanged; S +2.0% is the documented cost of coarser early termination).
 Ratchet: the in-memory IC pipeline is ~95.6% fewer instructions per run than
 increment 2 at the profiled size.
 
+## Increment 11 (2026-12-20): vectorised structure-of-arrays extraction for the scan (PR #3109, stacked on increment 10 / PR #3107)
+
+**Question:** at the inc10 profile the scan's collection overhead is as large
+as the kernel itself: `Simd512::add_many_lazy` was 22.6% self — the per-point
+extraction loop (three `Vec::push`es plus the infinity and `x == p.x` tests,
+~9 instructions/point over ~8.2M points) — distinct from the 19.3% kernel.
+
+**Change:** the oracle now keeps structure-of-arrays copies of the prepared
+negation block (`minus_x`/`minus_y`, built once in `prepare`, which also
+verifies once that every addend is affine — negations of affine points are
+affine — so the SIMD path can drop the per-point infinity test). A new
+`FastCurve::add_many_lazy_soa` + `Simd512::extract_soa` fill the kernel's
+scratch eight lanes at a time with AVX-512 loads/xors/stores (~1.3
+instructions/point) and flag any abscissa equal to the target's with a
+vector compare. A degenerate block falls back to the full AoS path, which
+completes degenerate sums one by one; non-AVX-512 hosts always fall back.
+
+**Measured (degree 23, same toolchain; baseline = increment 10 default):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 10 | ~341M | 1.119e3 | true |
+| **increment 11 (+ SoA extraction)** | **~279M (278.7M – 285.2M)** | 1.119e3 | true |
+| **reduction** | **~18%** | unchanged | |
+
+Degree 13 (the default degree): unchanged within noise (~49.5M both arms).
+Cumulative from increment 2: ~7.68B → ~279M ≈ **96.4%**.
+
+**Correctness:** the extraction is an exact reshuffle — same denominators,
+same padding, same kernel — and the degenerate/equality semantics are
+preserved by the vector compare before any kernel work. Two implementation
+bugs were caught before landing (raw-pointer writes into zero-capacity
+scratch segfaulted on the first block, and a `resize` after extraction
+clobbered it because `len` was still 0; fixed by sizing the scratch to whole
+vectors first). 8 binary_subtract/ic_run + 39 cli::tools::ic + 156
+ic_framework tests pass; the `KIC_SCAN_SIMD=0` scalar control still recovers
+the log (verified=true, S=1.119e3, 693M — the path is bypassed cleanly);
+clippy-neutral (42 pre-existing `-D warnings`, 0 added, none in the changed
+files).
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `FastCurve::add_many_lazy_soa`
+  dispatch + `Simd512::add_many_lazy_soa`/`extract_soa` (8-lane AVX-512
+  extraction with vector degenerate flagging).
+- `suite/src/cryptanalysis/ic_framework/binary_subtract.rs` — `minus_x`/
+  `minus_y`/`soa` fields built and verified in `prepare`; `decompose` routes
+  through the SoA path with the AoS fallback for degenerate blocks.
+
+**Class:** engineering (instructions fell ~18%; the collection loop's per-point
+work vectorises eight lanes at a time; algorithm, answer, S and verified
+replay unchanged). Ratchet: the in-memory IC pipeline is ~96.4% fewer
+instructions per run than increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of

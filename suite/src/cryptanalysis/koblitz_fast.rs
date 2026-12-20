@@ -338,6 +338,31 @@ impl FastCurve {
         self.add_many_lazy_scalar(p, qs, out, lambdas, scratch);
     }
 
+    /// [`Self::add_many_lazy`] with the addends given as prepared
+    /// structure-of-arrays x/y slices — the decomposition scan's negation
+    /// block, whose every point was verified affine at prepare time, so
+    /// the per-point infinity test drops out of the extraction loop.
+    /// Returns `false` when the block is degenerate (some abscissa equal
+    /// to the target's) or this host has no AVX-512 SIMD path; the caller
+    /// then takes [`Self::add_many_lazy`] on the point-array view, which
+    /// handles degenerate sums one by one.
+    pub fn add_many_lazy_soa(
+        &self,
+        p: FastPoint,
+        mx: &[u64],
+        my: &[u64],
+        out: &mut Vec<FastPoint>,
+        lambdas: &mut Vec<u64>,
+        scratch: &mut BatchScratch,
+    ) -> bool {
+        debug_assert_eq!(mx.len(), my.len());
+        #[cfg(all(target_arch = "x86_64", suite_avx512))]
+        if let Some(simd) = &self.simd {
+            return simd.add_many_lazy_soa(self, p, mx, my, out, lambdas, scratch);
+        }
+        false
+    }
+
     /// The portable body of [`Self::add_many_lazy`]; also what the SIMD
     /// kernel falls back to on a block with a degenerate sum.
     fn add_many_lazy_scalar(
@@ -2242,6 +2267,100 @@ mod simd512 {
             lambdas.reserve(qs.len());
             out.extend(acc[..qs.len()].iter().map(|&x| FastPoint::affine(x, 0)));
             lambdas.extend_from_slice(&dens[..qs.len()]);
+            true
+        }
+
+        /// [`FastCurve::add_many_lazy_soa`] eight lanes at a time.  The
+        /// addends arrive as structure-of-arrays copies verified affine at
+        /// prepare time, so only the abscissa-equality test remains, and
+        /// the whole extraction vectorises.  Returns `false`, having
+        /// written nothing to `out` or `lambdas`, when a sum abscissa
+        /// equals the target's — the caller then takes the scalar path.
+        pub(super) fn add_many_lazy_soa(
+            &self,
+            curve: &FastCurve,
+            p: FastPoint,
+            mx: &[u64],
+            my: &[u64],
+            out: &mut Vec<FastPoint>,
+            lambdas: &mut Vec<u64>,
+            scratch: &mut BatchScratch,
+        ) -> bool {
+            if p.infinity || mx.is_empty() {
+                return false;
+            }
+            let n = mx.len();
+            let padded = n.div_ceil(8) * 8;
+            let BatchScratch { dens, acc, qx, qy } = scratch;
+            dens.clear();
+            qx.clear();
+            qy.clear();
+            // Size the scratch to whole vectors first: the extraction below
+            // writes through raw pointers (no capacity growth), and the
+            // padding region must already hold its harmless values.
+            qx.resize(padded, 0);
+            qy.resize(padded, 0);
+            dens.resize(padded, 1);
+            acc.clear();
+            acc.resize(padded, 0);
+            // Increment 11: eight-lane copy + denominator formation
+            // replaces the per-point push loop.  Degenerate lanes are
+            // flagged before any kernel work, so the scratch writes of a
+            // rejected block are harmless (the caller clears them).
+            if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, dens) } {
+                return false;
+            }
+            // SAFETY: a `Simd512` is only built after detecting avx512f
+            // and vpclmulqdq; every slice holds `padded` words.
+            unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
+            // `acc` now holds the abscissae and `dens` the slopes.
+            out.reserve(n);
+            lambdas.reserve(n);
+            out.extend(acc[..n].iter().map(|&x| FastPoint::affine(x, 0)));
+            lambdas.extend_from_slice(&dens[..n]);
+            true
+        }
+
+        /// Eight lanes at a time: copy the addends into the kernel's
+        /// scratch and form the denominators `px ^ mx`, returning `false`
+        /// at the first abscissa equal to `px`.  All slices hold at least
+        /// `mx.len()` words; the caller pads.
+        #[target_feature(enable = "avx512f")]
+        unsafe fn extract_soa(
+            &self,
+            px: u64,
+            mx: &[u64],
+            my: &[u64],
+            qx: &mut Vec<u64>,
+            qy: &mut Vec<u64>,
+            dens: &mut Vec<u64>,
+        ) -> bool {
+            let pxv = _mm512_set1_epi64(px as i64);
+            let mut i = 0;
+            while i + 8 <= mx.len() {
+                let m = _mm512_loadu_si512(mx.as_ptr().add(i) as *const _);
+                if _mm512_cmpeq_epi64_mask(m, pxv) != 0 {
+                    return false;
+                }
+                _mm512_storeu_si512(qx.as_mut_ptr().add(i) as *mut _, m);
+                _mm512_storeu_si512(
+                    qy.as_mut_ptr().add(i) as *mut _,
+                    _mm512_loadu_si512(my.as_ptr().add(i) as *const _),
+                );
+                _mm512_storeu_si512(
+                    dens.as_mut_ptr().add(i) as *mut _,
+                    _mm512_xor_si512(m, pxv),
+                );
+                i += 8;
+            }
+            for j in i..mx.len() {
+                if mx[j] == px {
+                    return false;
+                }
+                qx[j] = mx[j];
+                qy[j] = my[j];
+                dens[j] = px ^ mx[j];
+            }
             true
         }
 
