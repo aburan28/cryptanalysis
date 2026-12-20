@@ -28,6 +28,7 @@
 //! `bench.record/v1` run and does not write to the artifact store.
 
 use std::f64::consts::PI;
+use std::io::Write;
 
 use cryptanalysis_suite::cryptanalysis::residual_walk::{generate_instance, negation_rho_ops};
 
@@ -46,6 +47,12 @@ fn main() {
     } else {
         sizes
     };
+
+    // Optional raw-data sink for a bench.record/v1 run: one JSON line per
+    // (bits, seed, arm). Set NEGMAP_RAW to the output path.
+    let mut raw = std::env::var("NEGMAP_RAW")
+        .ok()
+        .map(|p| std::io::BufWriter::new(std::fs::File::create(p).expect("open NEGMAP_RAW")));
 
     let ideal_base = (PI / 4.0).sqrt(); // ≈ 0.8862
     let inv_sqrt2 = 1.0 / 2f64.sqrt(); // ≈ 0.7071
@@ -82,6 +89,14 @@ fn main() {
             if base.recovered != inst.d || neg.recovered != inst.d {
                 eprintln!("WRONG LOG at bits={bits} seed={seed} — aborting");
                 std::process::exit(1);
+            }
+            if let Some(w) = raw.as_mut() {
+                writeln!(
+                    w,
+                    "{{\"bits\":{bits},\"seed\":{seed},\"n\":{},\"base_ops\":{},\"neg_ops\":{},\"neg_restarts\":{},\"recovered\":{}}}",
+                    inst.curve.n, base.group_ops, neg.group_ops, neg.restarts, inst.d
+                )
+                .expect("write raw");
             }
             base_ops += base.group_ops;
             neg_ops += neg.group_ops;
