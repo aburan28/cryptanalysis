@@ -1493,6 +1493,11 @@ pub struct BatchScratch {
     qx: Vec<u64>,
     #[cfg(any(all(target_arch = "x86_64", suite_avx512), target_arch = "aarch64"))]
     qy: Vec<u64>,
+    /// Reusable scratch for the SIMD kernel's batched inversion (the
+    /// prefix products of the eight lane products) — a per-call
+    /// allocation removed (increment 22).
+    #[cfg(all(target_arch = "x86_64", suite_avx512))]
+    tmp: Vec<u64>,
 }
 
 /// Four-lane cached pair arithmetic for AVX2/PCLMUL hosts; VPCLMUL where available.
@@ -2305,7 +2310,7 @@ mod simd512 {
                 return false;
             }
             let padded = qs.len().div_ceil(8) * 8;
-            let BatchScratch { dens, acc, qx, qy } = scratch;
+            let BatchScratch { dens, acc, qx, qy, tmp } = scratch;
             dens.clear();
             qx.clear();
             qy.clear();
@@ -2325,7 +2330,7 @@ mod simd512 {
             acc.resize(padded, 0);
             // SAFETY: a `Simd512` is only built after detecting avx512f
             // and vpclmulqdq; every slice holds `padded` words.
-            unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
+            unsafe { self.kernel(curve, p, dens, acc, qx, qy, tmp) };
             // `acc` now holds the abscissae and `dens` the slopes.
             out.reserve(qs.len());
             lambdas.reserve(qs.len());
@@ -2355,7 +2360,7 @@ mod simd512 {
             }
             let n = mx.len();
             let padded = n.div_ceil(8) * 8;
-            let BatchScratch { dens, acc, qx, qy } = scratch;
+            let BatchScratch { dens, acc, qx, qy, tmp } = scratch;
             dens.clear();
             qx.clear();
             qy.clear();
@@ -2376,7 +2381,7 @@ mod simd512 {
             }
             // SAFETY: a `Simd512` is only built after detecting avx512f
             // and vpclmulqdq; every slice holds `padded` words.
-            unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
+            unsafe { self.kernel(curve, p, dens, acc, qx, qy, tmp) };
             // `acc` now holds the abscissae and `dens` the slopes.
             out.reserve(n);
             lambdas.reserve(n);
@@ -2411,7 +2416,7 @@ mod simd512 {
             }
             let n = mx.len();
             let padded = n.div_ceil(8) * 8;
-            let BatchScratch { qx, qy, .. } = scratch;
+            let BatchScratch { qx, qy, tmp, .. } = scratch;
             // Increment 20: for a whole number of vectors — the common
             // case — every slot is written before anything reads it: the
             // extraction writes the addend copies and the denominators,
@@ -2462,7 +2467,7 @@ mod simd512 {
             }
             // SAFETY: a `Simd512` is only built after detecting avx512f
             // and vpclmulqdq; every slice holds `padded` words.
-            unsafe { self.kernel(curve, p, lambdas, out_x, qx, qy) };
+            unsafe { self.kernel(curve, p, lambdas, out_x, qx, qy, tmp) };
             true
         }
 
@@ -2521,6 +2526,7 @@ mod simd512 {
             pre: &mut [u64],
             qx: &[u64],
             qy: &[u64],
+            tmp: &mut Vec<u64>,
         ) {
             let groups = dens.len() / 8;
             let ld = |s: &[u64], g: usize| _mm512_loadu_si512(s.as_ptr().add(8 * g) as *const _);
@@ -2530,10 +2536,12 @@ mod simd512 {
                 acc = self.mul(acc, ld(dens, g));
             }
             // The eight lane products are non-zero; invert them together.
+            // Increment 22: `tmp` is the caller's reusable scratch — the
+            // per-call allocation is gone (batch_inv clears and resizes
+            // it itself).
             let mut lanes = [0u64; 8];
             _mm512_storeu_si512(lanes.as_mut_ptr() as *mut _, acc);
-            let mut tmp = Vec::with_capacity(8);
-            curve.field.batch_inv(&mut lanes, &mut tmp);
+            curve.field.batch_inv(&mut lanes, tmp);
             let mut inv_acc = _mm512_loadu_si512(lanes.as_ptr() as *const _);
             let py = _mm512_set1_epi64(p.y as i64);
             let px_a = _mm512_set1_epi64((p.x ^ curve.a) as i64);
@@ -2672,7 +2680,7 @@ mod simdaarch64 {
                 return false;
             }
             let padded = qs.len().div_ceil(8) * 8;
-            let BatchScratch { dens, acc, qx, qy } = scratch;
+            let BatchScratch { dens, acc, qx, qy, .. } = scratch;
             dens.clear();
             qx.clear();
             qy.clear();
