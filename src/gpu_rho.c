@@ -884,7 +884,15 @@ static ca_status gpu_wrho_solve(const ca_wgroup *g, const ca_welem *base,
 
     double t0 = ca_now();
     uint64_t n_lo = g->order.w[0], n_hi = g->order.w[1];
-    double qd = (double)n_hi * 4294967296.0 + (double)n_lo;
+    /* The order is a 256-bit value; approximate it in double precision from
+     * the top word down.  The previous low-64-bit reconstruction
+     * (w[1]*2^32 + w[0]) was only right for orders below 2^64: for wider
+     * orders it undershot sqrt_n, which shrank the auto-selected dp_bits
+     * (a too-easy distinguished-point test), inflated the DP table until
+     * the host OOM-killed the walk, and undersized the op-limit guard. */
+    double qd = 0.0;
+    for (int i = 3; i >= 0; i--)
+        qd = qd * 18446744073709551616.0 + (double)g->order.w[i];
     if (ca_wgroup_is_identity(g, target)) {
         cw_zero(x);
         return CA_OK;
