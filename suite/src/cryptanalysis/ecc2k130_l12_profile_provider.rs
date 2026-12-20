@@ -8,7 +8,8 @@
 //! matching `packed_unit_forms`.
 
 use num_bigint::{BigInt, BigUint};
-use num_traits::Zero;
+use num_rational::BigRational;
+use num_traits::{Signed, Zero};
 
 use crate::binary_ecc::curve::{BinaryCurve, BinaryPoint};
 use crate::binary_ecc::f2m::F2mElement;
@@ -1011,6 +1012,16 @@ pub fn projected_family_box_prefix_system<'a>(
 /// packed terms.  The box is explicitly enumerated, so this is intended for
 /// reference/small scaled systems where the caller is constructing the
 /// interpolation node count.
+fn abs_ceil_i128(v: &BigRational) -> i128 {
+    let n = v.numer().abs();
+    let d = v.denom();
+    let mut q = &n / d;
+    if &n % d != BigInt::from(0u8) {
+        q += BigInt::from(1u8);
+    }
+    q.to_string().parse().unwrap_or(i128::MAX)
+}
+
 pub fn packed_term_box_degree_bound(
     ctx: F2Ctx<'_>,
     terms: &[PackedTerm],
@@ -1027,21 +1038,36 @@ pub fn packed_term_box_degree_bound(
         if volume > 1_000_000 {
             return Err(format!("packed box too large for degree enumeration: {volume}"));
         }
-        let mut coord = vec![0i64; term.axes.len()];
+        // The factorized evaluator factors out the value at this baseline
+        // (length-one axes at their low value, free axes at 0) and evaluates
+        // the remaining signed difference separately.  With guarded inverse
+        // slots those two factors do not cancel, so the interpolation degree
+        // is bounded by |baseline| + |value - baseline| for every form.
+        let baseline: Vec<i64> = term.axes.iter()
+            .map(|ax| if ax.len == 1 { ax.low } else { 0 })
+            .collect();
+        let baseline_pt: Vec<BigInt> = baseline.iter().map(|&x| BigInt::from(x)).collect();
+        let baseline_vals: Vec<BigRational> = forms.iter()
+            .map(|f| f.eval(&baseline_pt))
+            .collect();
+        let mut coord = baseline.clone();
         fn rec(
             axis: usize,
             axes: &[crate::cryptanalysis::ecc2k130_l12_pack::PackedAxis],
             forms: &[&crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic],
+            baseline_vals: &[BigRational],
             coord: &mut [i64],
             max_e: &mut i128,
         ) {
             if axis == axes.len() {
                 let pt: Vec<BigInt> = coord.iter().map(|&x| BigInt::from(x)).collect();
                 let mut sum = 0i128;
-                for f in forms {
+                for (rho, f) in forms.iter().enumerate() {
                     let v = f.eval(&pt);
-                    let n: i128 = v.numer().to_string().parse().unwrap_or(i128::MAX);
-                    sum = sum.saturating_add(n.abs());
+                    let b = &baseline_vals[rho];
+                    let d = &v - b;
+                    let e = abs_ceil_i128(b).saturating_add(abs_ceil_i128(&d));
+                    sum = sum.saturating_add(e);
                 }
                 if sum > *max_e { *max_e = sum; }
                 return;
@@ -1049,10 +1075,13 @@ pub fn packed_term_box_degree_bound(
             let ax = axes[axis];
             for j in 0..ax.len {
                 coord[axis] = ax.low + j as i64;
-                rec(axis + 1, axes, forms, coord, max_e);
+                rec(axis + 1, axes, forms, baseline_vals, coord, max_e);
             }
         }
-        rec(0, &term.axes, &forms, &mut coord, &mut max_e);
+        rec(
+            0, &term.axes, &forms, &baseline_vals,
+            &mut coord, &mut max_e,
+        );
         if max_e == i128::MAX {
             return Err("exponent magnitude overflow in degree bound".into());
         }
@@ -2532,6 +2561,27 @@ mod tests {
             ).unwrap();
             for m in 0..packed.len() {
                 assert_eq!(packed[m].coeff, direct[m].coeff, "ordinary map ({v0},{v1}) branch {m}");
+            }
+        }
+        for (v0, v1) in [(0i64, -1i64), (1, -2), (2, -1), (3, -1), (2, 0), (0, 1), (2, 1)] {
+            let map = AffineVectorMap::new(
+                vec![BigInt::from(v0), BigInt::from(v1)],
+                vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+            ).unwrap();
+            let term = AffineEdgeTerm {
+                ordinary: vec![map], quotients: vec![], external: vec![],
+            };
+            let direct = family_branch_box_values(
+                ctx, &data, &anchor, &[term.clone()], &bx, 2, &external,
+            ).unwrap();
+            let packed = packed_family_branch_box_values(
+                ctx, &data, &anchor, &cols, &mut enet, &[term], &bx, 1, 1, 2,
+            ).unwrap();
+            for m in 0..packed.len() {
+                assert_eq!(
+                    packed[m].coeff, direct[m].coeff,
+                    "ordinary map ({v0},{v1}) branch {m}",
+                );
             }
         }
         // Actual Section 5.3 edge boxes have small verified heights on the
