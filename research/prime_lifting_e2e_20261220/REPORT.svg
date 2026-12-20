@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1980" viewBox="0 0 1600 1980">
+<rect width="1600" height="1980" fill="#f5f7fb"/>
+<rect width="1600" height="14" fill="#147d92"/>
+<text x="70" y="85" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="700" fill="#132238" text-anchor="start">Prime-field lifting: E2E control and relation search</text>
+<text x="70" y="128" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172033" text-anchor="start">Exact certificates on a finite control; two bounded nulls for extra low-degree structure</text>
+<text x="1530" y="45" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#59677c" text-anchor="end">2026-12-20  |  [pcc:unverified]</text>
+<rect x="70" y="170" width="260" height="82" rx="16" fill="#e5f3ef" stroke="#62a88e" stroke-width="2"/>
+<text x="200.0" y="219" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#185b45" text-anchor="middle">target coordinates</text>
+<line x1="335" y1="211" x2="357" y2="211" stroke="#5f8f7f" stroke-width="3"/>
+<path d="M 352 204 L 362 211 L 352 218 Z" fill="#5f8f7f"/>
+<rect x="364" y="170" width="260" height="82" rx="16" fill="#e5f3ef" stroke="#62a88e" stroke-width="2"/>
+<text x="494.0" y="219" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#185b45" text-anchor="middle">global lift</text>
+<line x1="629" y1="211" x2="651" y2="211" stroke="#5f8f7f" stroke-width="3"/>
+<path d="M 646 204 L 656 211 L 646 218 Z" fill="#5f8f7f"/>
+<rect x="658" y="170" width="260" height="82" rx="16" fill="#e5f3ef" stroke="#62a88e" stroke-width="2"/>
+<text x="788.0" y="219" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#185b45" text-anchor="middle">certified relation</text>
+<line x1="923" y1="211" x2="945" y2="211" stroke="#5f8f7f" stroke-width="3"/>
+<path d="M 940 204 L 950 211 L 940 218 Z" fill="#5f8f7f"/>
+<rect x="952" y="170" width="260" height="82" rx="16" fill="#e5f3ef" stroke="#62a88e" stroke-width="2"/>
+<text x="1082.0" y="219" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#185b45" text-anchor="middle">source reduction</text>
+<line x1="1217" y1="211" x2="1239" y2="211" stroke="#5f8f7f" stroke-width="3"/>
+<path d="M 1234 204 L 1244 211 L 1234 218 Z" fill="#5f8f7f"/>
+<rect x="1246" y="170" width="260" height="82" rx="16" fill="#e5f3ef" stroke="#62a88e" stroke-width="2"/>
+<text x="1376.0" y="219" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#185b45" text-anchor="middle">[d]G = Q replay</text>
+<rect x="70" y="290" width="1460" height="190" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="338" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Coordinate-only finite control</text>
+<text x="100" y="368" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">E/F67: y^2 = x^3 + 3x + 5, subgroup order 53, every nonzero target, two identical reports</text>
+<text x="110" y="408" font-family="DejaVu Sans, sans-serif" font-size="35" font-weight="700" fill="#147d92" text-anchor="start">52 / 52</text>
+<text x="110" y="441" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#5b687c" text-anchor="start">verified recoveries</text>
+<text x="396" y="408" font-family="DejaVu Sans, sans-serif" font-size="35" font-weight="700" fill="#147d92" text-anchor="start">0</text>
+<text x="396" y="441" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#5b687c" text-anchor="start">error calls</text>
+<text x="682" y="408" font-family="DejaVu Sans, sans-serif" font-size="35" font-weight="700" fill="#147d92" text-anchor="start">94</text>
+<text x="682" y="441" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#5b687c" text-anchor="start">trials and lifts</text>
+<text x="968" y="408" font-family="DejaVu Sans, sans-serif" font-size="35" font-weight="700" fill="#147d92" text-anchor="start">55 / 52</text>
+<text x="968" y="441" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#5b687c" text-anchor="start">certified / non-collinear</text>
+<text x="1254" y="408" font-family="DejaVu Sans, sans-serif" font-size="35" font-weight="700" fill="#a44a3f" text-anchor="start">795.45x</text>
+<text x="1254" y="441" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#5b687c" text-anchor="start">charged work / rho</text>
+<text x="100" y="470" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#8b493f" text-anchor="start">Machinery validation only: the measured work ratio excludes a performance interpretation.</text>
+<rect x="70" y="515" width="710" height="575" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="563" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">N=8 development screen</text>
+<text x="100" y="593" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">p = 67, 127, 251; 3 base laws; 240 relation/control rows per cell</text>
+<line x1="142" y1="975.0" x2="742" y2="975.0" stroke="#e7ebf2" stroke-width="1"/>
+<text x="128" y="981.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="end">0</text>
+<line x1="142" y1="912.0" x2="742" y2="912.0" stroke="#e7ebf2" stroke-width="1"/>
+<text x="128" y="918.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="end">33</text>
+<line x1="142" y1="849.0" x2="742" y2="849.0" stroke="#e7ebf2" stroke-width="1"/>
+<text x="128" y="855.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="end">66</text>
+<line x1="142" y1="786.0" x2="742" y2="786.0" stroke="#e7ebf2" stroke-width="1"/>
+<text x="128" y="792.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="end">99</text>
+<line x1="142" y1="723.0" x2="742" y2="723.0" stroke="#e7ebf2" stroke-width="1"/>
+<text x="128" y="729.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="end">132</text>
+<line x1="142" y1="660.0" x2="742" y2="660.0" stroke="#e7ebf2" stroke-width="1"/>
+<text x="128" y="666.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="end">165</text>
+<line x1="142" y1="660" x2="142" y2="975" stroke="#8996a9" stroke-width="2"/>
+<line x1="142" y1="975" x2="742" y2="975" stroke="#8996a9" stroke-width="2"/>
+<polyline points="142.00,967.36 227.71,955.91 313.43,936.82 399.14,908.18 484.86,868.09 570.57,814.64 656.29,745.91 742.00,660.00" fill="none" stroke="#a7b2c3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+<circle cx="142.00" cy="967.36" r="4" fill="#a7b2c3"/>
+<circle cx="227.71" cy="955.91" r="4" fill="#a7b2c3"/>
+<circle cx="313.43" cy="936.82" r="4" fill="#a7b2c3"/>
+<circle cx="399.14" cy="908.18" r="4" fill="#a7b2c3"/>
+<circle cx="484.86" cy="868.09" r="4" fill="#a7b2c3"/>
+<circle cx="570.57" cy="814.64" r="4" fill="#a7b2c3"/>
+<circle cx="656.29" cy="745.91" r="4" fill="#a7b2c3"/>
+<circle cx="742.00" cy="660.00" r="4" fill="#a7b2c3"/>
+<polyline points="142.00,967.36 227.71,955.91 313.43,936.82 399.14,910.09 484.86,875.73 570.57,833.73 656.29,784.09 742.00,726.82" fill="none" stroke="#e69f00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=""/>
+<circle cx="142.00" cy="967.36" r="4" fill="#e69f00"/>
+<circle cx="227.71" cy="955.91" r="4" fill="#e69f00"/>
+<circle cx="313.43" cy="936.82" r="4" fill="#e69f00"/>
+<circle cx="399.14" cy="910.09" r="4" fill="#e69f00"/>
+<circle cx="484.86" cy="875.73" r="4" fill="#e69f00"/>
+<circle cx="570.57" cy="833.73" r="4" fill="#e69f00"/>
+<circle cx="656.29" cy="784.09" r="4" fill="#e69f00"/>
+<circle cx="742.00" cy="726.82" r="4" fill="#e69f00"/>
+<polyline points="142.00,967.36 227.71,955.91 313.43,936.82 399.14,910.09 484.86,875.73 570.57,833.73 656.29,784.09 742.00,745.91" fill="none" stroke="#147d92" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=""/>
+<circle cx="142.00" cy="967.36" r="4" fill="#147d92"/>
+<circle cx="227.71" cy="955.91" r="4" fill="#147d92"/>
+<circle cx="313.43" cy="936.82" r="4" fill="#147d92"/>
+<circle cx="399.14" cy="910.09" r="4" fill="#147d92"/>
+<circle cx="484.86" cy="875.73" r="4" fill="#147d92"/>
+<circle cx="570.57" cy="833.73" r="4" fill="#147d92"/>
+<circle cx="656.29" cy="784.09" r="4" fill="#147d92"/>
+<circle cx="742.00" cy="745.91" r="4" fill="#147d92"/>
+<text x="142.0" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">1</text>
+<text x="227.71428571428572" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">2</text>
+<text x="313.42857142857144" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">3</text>
+<text x="399.14285714285717" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">4</text>
+<text x="484.85714285714283" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">5</text>
+<text x="570.5714285714286" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">6</text>
+<text x="656.2857142857143" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">7</text>
+<text x="742.0" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">8</text>
+<text x="442.0" y="1029" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#58657a" text-anchor="middle">total degree</text>
+<line x1="142.0" y1="1060" x2="170.0" y2="1060" stroke="#a7b2c3" stroke-width="4"/>
+<text x="180.0" y="1066" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4f5d73" text-anchor="start">monomial columns</text>
+<line x1="342.0" y1="1060" x2="370.0" y2="1060" stroke="#e69f00" stroke-width="4"/>
+<text x="380.0" y="1066" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4f5d73" text-anchor="start">matched control</text>
+<line x1="542.0" y1="1060" x2="570.0" y2="1060" stroke="#147d92" stroke-width="4"/>
+<text x="580.0" y="1066" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4f5d73" text-anchor="start">factor-base box</text>
+<text x="100" y="627" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#216e4e" text-anchor="start">N=8: 9/9 controls | 0 below-N signals | degree-N box/control 120/130</text>
+<rect x="820" y="515" width="710" height="575" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="850" y="563" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">N=12 fresh-curve screen</text>
+<text x="850" y="593" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">p = 509, 1021, 4093; 3 base laws; 552 relation/control rows per cell</text>
+<line x1="892" y1="975.0" x2="1492" y2="975.0" stroke="#e7ebf2" stroke-width="1"/>
+<text x="878" y="981.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="end">0</text>
+<line x1="892" y1="912.0" x2="1492" y2="912.0" stroke="#e7ebf2" stroke-width="1"/>
+<text x="878" y="918.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="end">91</text>
+<line x1="892" y1="849.0" x2="1492" y2="849.0" stroke="#e7ebf2" stroke-width="1"/>
+<text x="878" y="855.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="end">182</text>
+<line x1="892" y1="786.0" x2="1492" y2="786.0" stroke="#e7ebf2" stroke-width="1"/>
+<text x="878" y="792.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="end">273</text>
+<line x1="892" y1="723.0" x2="1492" y2="723.0" stroke="#e7ebf2" stroke-width="1"/>
+<text x="878" y="729.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="end">364</text>
+<line x1="892" y1="660.0" x2="1492" y2="660.0" stroke="#e7ebf2" stroke-width="1"/>
+<text x="878" y="666.0" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="end">455</text>
+<line x1="892" y1="660" x2="892" y2="975" stroke="#8996a9" stroke-width="2"/>
+<line x1="892" y1="975" x2="1492" y2="975" stroke="#8996a9" stroke-width="2"/>
+<polyline points="892.00,972.23 946.55,968.08 1001.09,961.15 1055.64,950.77 1110.18,936.23 1164.73,916.85 1219.27,891.92 1273.82,860.77 1328.36,822.69 1382.91,777.00 1437.45,723.00 1492.00,660.00" fill="none" stroke="#a7b2c3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+<circle cx="892.00" cy="972.23" r="4" fill="#a7b2c3"/>
+<circle cx="946.55" cy="968.08" r="4" fill="#a7b2c3"/>
+<circle cx="1001.09" cy="961.15" r="4" fill="#a7b2c3"/>
+<circle cx="1055.64" cy="950.77" r="4" fill="#a7b2c3"/>
+<circle cx="1110.18" cy="936.23" r="4" fill="#a7b2c3"/>
+<circle cx="1164.73" cy="916.85" r="4" fill="#a7b2c3"/>
+<circle cx="1219.27" cy="891.92" r="4" fill="#a7b2c3"/>
+<circle cx="1273.82" cy="860.77" r="4" fill="#a7b2c3"/>
+<circle cx="1328.36" cy="822.69" r="4" fill="#a7b2c3"/>
+<circle cx="1382.91" cy="777.00" r="4" fill="#a7b2c3"/>
+<circle cx="1437.45" cy="723.00" r="4" fill="#a7b2c3"/>
+<circle cx="1492.00" cy="660.00" r="4" fill="#a7b2c3"/>
+<polyline points="892.00,972.23 946.55,968.08 1001.09,961.15 1055.64,951.46 1110.18,939.00 1164.73,923.77 1219.27,905.77 1273.82,885.00 1328.36,861.46 1382.91,835.15 1437.45,806.08 1492.00,774.23" fill="none" stroke="#e69f00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=""/>
+<circle cx="892.00" cy="972.23" r="4" fill="#e69f00"/>
+<circle cx="946.55" cy="968.08" r="4" fill="#e69f00"/>
+<circle cx="1001.09" cy="961.15" r="4" fill="#e69f00"/>
+<circle cx="1055.64" cy="951.46" r="4" fill="#e69f00"/>
+<circle cx="1110.18" cy="939.00" r="4" fill="#e69f00"/>
+<circle cx="1164.73" cy="923.77" r="4" fill="#e69f00"/>
+<circle cx="1219.27" cy="905.77" r="4" fill="#e69f00"/>
+<circle cx="1273.82" cy="885.00" r="4" fill="#e69f00"/>
+<circle cx="1328.36" cy="861.46" r="4" fill="#e69f00"/>
+<circle cx="1382.91" cy="835.15" r="4" fill="#e69f00"/>
+<circle cx="1437.45" cy="806.08" r="4" fill="#e69f00"/>
+<circle cx="1492.00" cy="774.23" r="4" fill="#e69f00"/>
+<polyline points="892.00,972.23 946.55,968.08 1001.09,961.15 1055.64,951.46 1110.18,939.00 1164.73,923.77 1219.27,905.77 1273.82,885.00 1328.36,861.46 1382.91,835.15 1437.45,806.08 1492.00,783.92" fill="none" stroke="#147d92" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=""/>
+<circle cx="892.00" cy="972.23" r="4" fill="#147d92"/>
+<circle cx="946.55" cy="968.08" r="4" fill="#147d92"/>
+<circle cx="1001.09" cy="961.15" r="4" fill="#147d92"/>
+<circle cx="1055.64" cy="951.46" r="4" fill="#147d92"/>
+<circle cx="1110.18" cy="939.00" r="4" fill="#147d92"/>
+<circle cx="1164.73" cy="923.77" r="4" fill="#147d92"/>
+<circle cx="1219.27" cy="905.77" r="4" fill="#147d92"/>
+<circle cx="1273.82" cy="885.00" r="4" fill="#147d92"/>
+<circle cx="1328.36" cy="861.46" r="4" fill="#147d92"/>
+<circle cx="1382.91" cy="835.15" r="4" fill="#147d92"/>
+<circle cx="1437.45" cy="806.08" r="4" fill="#147d92"/>
+<circle cx="1492.00" cy="783.92" r="4" fill="#147d92"/>
+<text x="892.0" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">1</text>
+<text x="946.5454545454545" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">2</text>
+<text x="1001.0909090909091" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">3</text>
+<text x="1055.6363636363635" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">4</text>
+<text x="1110.1818181818182" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">5</text>
+<text x="1164.7272727272727" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">6</text>
+<text x="1219.2727272727273" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">7</text>
+<text x="1273.8181818181818" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">8</text>
+<text x="1328.3636363636365" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">9</text>
+<text x="1382.909090909091" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">10</text>
+<text x="1437.4545454545455" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">11</text>
+<text x="1492.0" y="1005" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#6c778a" text-anchor="middle">12</text>
+<text x="1192.0" y="1029" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#58657a" text-anchor="middle">total degree</text>
+<line x1="892.0" y1="1060" x2="920.0" y2="1060" stroke="#a7b2c3" stroke-width="4"/>
+<text x="930.0" y="1066" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4f5d73" text-anchor="start">monomial columns</text>
+<line x1="1092.0" y1="1060" x2="1120.0" y2="1060" stroke="#e69f00" stroke-width="4"/>
+<text x="1130.0" y="1066" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4f5d73" text-anchor="start">matched control</text>
+<line x1="1292.0" y1="1060" x2="1320.0" y2="1060" stroke="#147d92" stroke-width="4"/>
+<text x="1330.0" y="1066" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4f5d73" text-anchor="start">factor-base box</text>
+<text x="850" y="627" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#216e4e" text-anchor="start">N=12: 9/9 controls | 0 below-N signals | degree-N box/control 276/290</text>
+<rect x="70" y="1125" width="1460" height="165" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="1173" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">What the ranks show</text>
+<text x="100" y="1203" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">Every one of the 18 cells has the same profile; degree-N membership relations are mandatory positive controls</text>
+<text x="105" y="1233" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#536078" text-anchor="start">Below N</text>
+<text x="260" y="1233" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#172033" text-anchor="start">box rank = matched-control rank at every degree; zero mechanism signals</text>
+<text x="105" y="1268" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#536078" text-anchor="start">At N</text>
+<text x="260" y="1268" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#172033" text-anchor="start">N=8 box/control 120/130; N=12 box/control 276/290: expected membership dependencies</text>
+<rect x="70" y="1325" width="710" height="390" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="1373" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">The lifting obstacle</text>
+<text x="105" y="1425" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#27344a" text-anchor="start">1  Availability: compatible small-height global points are scarce.</text>
+<text x="105" y="1473" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#27344a" text-anchor="start">2  Dependence: independent lifted points have few global relations.</text>
+<text x="105" y="1521" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#27344a" text-anchor="start">3  Usefulness: a relation needs an invertible target coefficient.</text>
+<text x="105" y="1569" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#75483f" text-anchor="start">Collinear aliases and derived ninth points can carry zero new source</text>
+<text x="105" y="1617" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#75483f" text-anchor="start">information even when their global certificates are exact.</text>
+<rect x="820" y="1325" width="710" height="390" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="850" y="1373" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Admission gate for the next candidate</text>
+<text x="855" y="1425" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#27344a" text-anchor="start">Explicit relation in independently selected source points</text>
+<text x="855" y="1474" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#27344a" text-anchor="start">Exact global certificate; no line or forced-sum explanation</text>
+<text x="855" y="1523" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#27344a" text-anchor="start">Nonzero invertible target coefficient; coordinate-only replay</text>
+<text x="855" y="1572" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#27344a" text-anchor="start">Derived full-cost law: o(B) per decomposition or o(sqrt(r)) cold</text>
+<text x="855" y="1621" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#27344a" text-anchor="start">Fresh sizes and same-target Pollard rho before a speed claim</text>
+<rect x="70" y="1750" width="1460" height="150" rx="22" fill="#fff6e8" stroke="#dfb779" stroke-width="2"/>
+<text x="105" y="1802" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#78511e" text-anchor="start">Decision</text>
+<text x="105" y="1842" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#423522" text-anchor="start">Keep the E2E machinery; close only the frozen N=8/N=12 construction scopes.</text>
+<text x="105" y="1877" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#8a4037" text-anchor="start">No scalable non-generic algorithm was found. The global-relation objective remains open.</text>
+<text x="70" y="1942" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Sources: REPORT.md; raw/{e2e-p67,hilbert,hilbert-n12}; INSTRUMENT*.json; problems/lifts-only-decode-existing-short-relations.md</text>
+</svg>

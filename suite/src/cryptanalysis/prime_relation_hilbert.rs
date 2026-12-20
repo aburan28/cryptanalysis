@@ -161,7 +161,7 @@ fn mod_pow(mut a: u64, mut e: u64, p: u64) -> u64 {
 }
 
 fn mod_inv(a: u64, p: u64) -> Result<u64, String> {
-    if a % p == 0 {
+    if a.is_multiple_of(p) {
         return Err("zero field denominator".into());
     }
     Ok(mod_pow(a, p - 2, p))

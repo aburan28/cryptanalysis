@@ -1,8 +1,12 @@
 # Prime-field lifting E2E and non-generic ECDLP search
 
-Status: planning before code and outcomes. Tracking branch `research/prime-lifting-e2e-20261220`.
+Status: finite coordinate-only E2E control complete; two bounded non-generic relation screens are null;
+the requested novel algorithm remains open. Tracking branch `research/prime-lifting-e2e-20261220`.
 `docs/ACTIVE.md` is reserved by Conductor T-764, so its task line is deferred. All empirical statements
 are `[pcc:unverified]`.
+
+Results and reproduction: [REPORT.md](REPORT.md). The remaining mathematical obstruction is tracked in
+[the existing lifting problem record](../../problems/lifts-only-decode-existing-short-relations.md).
 
 ## Deliverables
 

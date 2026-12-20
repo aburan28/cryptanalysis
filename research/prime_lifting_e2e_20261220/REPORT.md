@@ -1,0 +1,135 @@
+# Prime-field lifting E2E and relation-structure report
+
+Status: the native pipeline passes its finite coordinate-only control. The N=8 development and fresh N=12
+held-out relation screens are bounded nulls. A scalable non-generic prime-field ECDLP algorithm remains
+an open objective. Every empirical statement here is `[pcc:unverified]`.
+
+## Question and implementation
+
+Can a characteristic-zero lift produce independent source relations that recover a target supplied only
+as curve coordinates, and can constructed prime-field factor bases supply extra low-degree relations?
+The implementation adds:
+
+- `suite/src/cryptanalysis/xedni_solver.rs`: `evaluate_xedni_coordinate_control`, exhaustive finite-target
+  custody, scalar-free solver inputs, exact global/source relation processing, independent `[d]G=Q` replay,
+  failure retention, and complete-work flags.
+- `suite/src/cryptanalysis/prime_relation_hilbert.rs`: actual interval/quadratic/random point bases, all
+  four signs per ordered pair, matched random-curve controls, exact prime-field rank, and mandatory
+  degree-N membership positive controls.
+- `suite/src/cli/tools/icx.rs`: `ca-icx xedni-coordinate-control` and `ca-icx prime-relation-hilbert`.
+- `suite/tests/icx.rs`: zero-trial all-target and membership-positive-control CLI fixtures.
+
+The complete path is coordinates -> lift construction -> exact global relation certificate -> source
+reduction -> target recovery -> independent scalar multiplication replay. The evaluator gives the solver
+only target coordinates; scalar generation remains in evaluator custody.
+
+## Frozen results
+
+| Experiment | Exact inputs | Result | Cost/scope |
+| --- | --- | --- | --- |
+| Coordinate E2E | E/F67: y^2=x^3+3x+5, order 53, G=(1,3), all 52 nonzero targets, seed 20261118 | 52/52 verified recoveries, 0 errors, byte-identical repeats | 94 trials/lifts, 55 certified relations, 52 non-collinear; work/rho 795.4537786774625 |
+| N=8 rank screen | p=67,127,251; interval/quadratic/random bases; seed 20261220 | 9/9 degree-8 positive controls; 0 below-8 signals; byte-identical repeats | 240 relation and 240 control rows per cell; 165 columns at degree 8 |
+| N=12 held-out screen | fresh p=509,1021,4093; same three base laws; seed 20261221 | 9/9 degree-12 positive controls; 0 below-12 signals; byte-identical repeats | 552 relation and 552 control rows per cell; 455 columns at degree 12 |
+
+`[pcc:unverified]` The 795.45 work/rho ratio makes the E2E result a correctness control, with no
+competitive-performance interpretation. The rank panels test polynomial dependencies in signed tuples
+`(x(P_i),x(P_j),x(+/-P_i+/-P_j))`; infinity sums are omitted as frozen. Both panels have one identical
+rank profile across all nine cells:
+
+- below degree N, relation-box rank equals matched-control rank at every degree;
+- at degree N, the expected factor-base membership relations appear: N=8 has box/control ranks 120/130,
+  while N=12 has 276/290. This is the positive control, not a new decomposition mechanism.
+
+The two N=8 raw reports have SHA-256
+`c6694c40e6fa4c690e3cbaa73540cb18d2862f97172c876bbb0ccfdc8eaf9cfe`; both N=12 reports have SHA-256
+`2b92124eac00d4e9c7f3d71ae9c2b7c3929c4912febff2843aed74dad5768d1f`. The two E2E reports have SHA-256
+`00bd50488dbd10df25239cf53e9f8635cb87e148727d108d3e2a1f2462130016`. NAS manifests under `raw/` bind
+these bytes, and remote verification passed for all six files.
+
+## Obstruction to lifting-based ECDLP
+
+A useful lift needs several compatible, small-height global points and an independent integer relation
+whose reduction contains a nonzero invertible target coefficient. Three failures are distinct:
+
+1. **Availability:** arbitrary source points need not have small-height lifts on one low-rank global curve.
+   Fitting more points consumes freedom and can increase coefficient height.
+2. **Dependence:** exact global relations are scarce when lifted points are independent. Collinear aliases
+   and derived Cayley–Bacharach points can certify correct identities while carrying source coefficients
+   that already sum to zero.
+3. **Target usefulness:** a certified global relation still needs an invertible target coefficient modulo
+   the subgroup order. Scalar recovery is followed by `[d]G=Q`; an exact lift relation alone is insufficient.
+
+The new rank nulls rule out extra low-degree polynomial relations only for the frozen bases, curves, and
+sizes. They do not prove absence for other factor bases, number-field lifts, or function-field sections.
+`[pcc:unverified]` The existing obstruction and its exit conditions are recorded in
+`problems/lifts-only-decode-existing-short-relations.md`.
+
+## Lead dispositions and next gate
+
+- Merged cryptanalysis#1846 already implemented Cayley–Bacharach pencil lifting and explicitly filtered
+  the forced hyperplane/source tautology. Its 960/960 forced relations and poor scaling mean this route
+  was reviewed, not rerun. `[pcc:unverified]`
+- Existing CM/Heegner/Hecke and elliptic-unit reviews retain their setup, square-root, or target-descent
+  barriers. No new mechanism justified reopening them in this study.
+- The registered XEDNI-FF-DEG2 proposal was not run. Its admission rule calls for a derived prescribed-
+  fibre exponent below 1/2 before measurement, while its registered prediction is at least 1. That premise
+  is still missing; this is not an empirical null.
+
+A successor earns a frozen E2E cost experiment only after it provides:
+
+1. an explicit relation in independently selected source points, certified over Q and not explained by a
+   line, known group sum, or forced hyperplane;
+2. a nonzero invertible target coefficient and coordinate-only `[d]G=Q` replay on the finite control;
+3. a derived full-cost law with amortized decomposition cost o(B), or cold one-target cost o(sqrt(r))
+   including setup, followed by matched same-target Pollard rho on fresh sizes.
+
+## Final qualification
+
+The final semantics-preserving Clippy cleanup changed `a % p == 0` to `a.is_multiple_of(p)` in the new
+rank module. The rebuilt ca-icx SHA-256 is
+`34dfbf021d49655414b82ae1063eed59f07e07923065a0646179f080c64eb680`; frozen raw runs retain their
+original source/binary bindings above. After the rebuild, Xedni library tests passed 13/13, rank library
+tests 2/2, Xedni CLI tests 9/9, and the rank CLI positive control 1/1. `[pcc:unverified]`
+
+The documented full Clippy command remains red with 41 findings in other, pre-existing modules; the new
+rank module has no remaining diagnostic. The exact output is NAS-backed at `raw/qualification/clippy.log`,
+with the passing build/test transcript at `raw/qualification/tests.log`. These unrelated lint findings are
+reported rather than changed in this research branch. `[pcc:unverified]`
+
+Prose lint reports zero findings. All eight raw report/log objects and the rendered PDF/PNG have verified
+NAS objects. The PDF is one page and was visually inspected through its rendered PNG. `[pcc:unverified]`
+
+The benchmark-record gate is blocked by the integrity exclusion on
+`benchmarks/records/20261104T0352Z-descent-walks-k0n53.json`. Its blob is identical at HEAD and
+`origin/main`, and this branch changes no benchmark files. That pre-existing record is retained unchanged.
+`[pcc:unverified]`
+
+## Evidence and reproduction
+
+Frozen protocols and inputs: `E2E-PROTOCOL.md`, `e2e_p67.json`, `SEEDS.json`,
+`NON-GENERIC-PROTOCOL.md`, `hilbert.json`, `SCALING-PROTOCOL.md`, and `hilbert-n12.json`.
+Source and binary bindings: `INSTRUMENT.json`, `HILBERT-INSTRUMENT.json`, and
+`SCALING-INSTRUMENT.json`. The rank-screen binary SHA-256 is
+`958012a6c85bf9ce752cfe7e2167097d380e56454a6019e00b289670056e59e6`.
+
+```sh
+suite/target/release/ca-icx xedni-coordinate-control \
+  --input research/prime_lifting_e2e_20261220/e2e_p67.json --json
+suite/target/release/ca-icx prime-relation-hilbert \
+  --input research/prime_lifting_e2e_20261220/hilbert-n12.json --json
+ARTIFACTS_REMOTE=file:///mnt/nas-data/artifacts/store \
+  python3 tools/artifacts/artifacts.py verify research/prime_lifting_e2e_20261220/raw --remote
+```
+
+Generate the visual report with `python3 research/prime_lifting_e2e_20261220/render_report.py`; it uses
+only Python's standard library and `rsvg-convert` 2.61.3. The renderer checks both byte-identical pairs
+and their expected hashes before emitting `REPORT.svg`, `REPORT.png`, and `REPORT.pdf`.
+
+Sources checked include the native Xedni code, `research/xedni_scaling_20261118/README.md`, merged PR
+#1846, `research/prime_field_ic_workstream_synthesis_20261215/REPORT.md`, and the registered
+XEDNI-FF-DEG2 proposal. The KB CLI is unavailable and remote atlas YAML/coverage is VLT1-encoded; these
+access gaps are not used as novelty evidence. The existing Xedni pipeline and prime-field lead-map figures
+were checked; no new curve, isogeny, or transport map was produced, so those canonical graphs stay current.
+This study's evidence diagram is [REPORT.svg](REPORT.svg).
+
+![E2E pipeline and exact relation-rank evidence](REPORT.svg)
