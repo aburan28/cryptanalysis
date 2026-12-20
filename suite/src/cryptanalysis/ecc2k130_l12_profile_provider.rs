@@ -735,6 +735,9 @@ pub fn build_family_branch_net_from_data<'a>(
         return Err("family branch series length must be positive".into());
     }
     let s0 = data.columns_xy.len();
+    if data.marks.len() != s0 || data.seeds.len() != s0 {
+        return Err("family chart data mark/seed dimension mismatch".into());
+    }
     if branch_bits.len() != s0.saturating_sub(1) {
         return Err(format!(
             "family branch bits length {} != expected {}",
@@ -1789,6 +1792,14 @@ mod tests {
             s: data.chart.s.clone(),
         };
         let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let bad_bits = vec![false; cols.s0];
+        let err = match build_family_branch_net_from_data(
+            ctx, &data, &anchor, 2, &bad_bits,
+        ) {
+            Err(e) => e,
+            Ok(_) => panic!("expected branch-bit arity error"),
+        };
+        assert!(err.contains("branch bits length"), "err={err}");
         let net = build_family_branch_net_from_data(ctx, &data, &anchor, 2, &bits).unwrap();
         assert_eq!(net.dimension(), cols.s0);
         assert_eq!(net.series_length(), 2);
