@@ -1021,7 +1021,7 @@ vectorises eight lanes at a time; algorithm, answer, S and verified
 replay unchanged). Ratchet: the in-memory IC pipeline is ~97.6% fewer
 instructions per run than increment 2 at the profiled size.
 
-## Increment 22 (2026-12-20): the SIMD kernel's batch-inversion scratch is reused, not allocated per call (PR pending, stacked on increment 21 / PR #3126)
+## Increment 22 (2026-12-20): the SIMD kernel's batch-inversion scratch is reused, not allocated per call (PR #3127, stacked on increment 21 / PR #3126)
 
 **Question:** `Simd512::kernel` allocated a fresh `Vec::with_capacity(8)`
 per call for the batched inversion's prefix products — ~10.6K allocations
