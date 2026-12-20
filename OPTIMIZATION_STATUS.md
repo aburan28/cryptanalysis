@@ -638,7 +638,7 @@ factor base, or the pair kernel's per-point overhead fixed).
 ratchet is unchanged at increment 12: ~96.5% fewer instructions per run
 than increment 2 at the profiled size).
 
-## Increment 14 (2026-12-20): cut the unconsumed doubling-calibration loop 20k → 256 samples (PR pending, stacked on increment 12 / PR #3114)
+## Increment 14 (2026-12-20): cut the unconsumed doubling-calibration loop 20k → 256 samples (PR #3117, stacked on increment 12 / PR #3114)
 
 **Question:** the increment-13 inversion census attributed ~40k of the run's
 55,740 field inversions to `calibrate_group` — a 20k-sample sequential
