@@ -14,7 +14,7 @@ on:
 
 jobs:
   pcc-gate:
-    runs-on: ubuntu-latest
+    runs-on: wrx90
     timeout-minutes: 30
     permissions:
       contents: read
