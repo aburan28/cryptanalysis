@@ -2,6 +2,8 @@
 
 ## Active items
 - [ ] negmap cycle-avoidance arm: add 2/4-step fruitless-cycle escape to the negation-map rho (negation_rho_ops cycle_avoid option) and measure whether it reduces restarts and recovers ops toward the full sqrt2, as a third arm vs base/neg over 16-22 bits; follow-up to PR #3099's reviewer suggestion (Claude Code fork, started 2026-12-20, branch research/negmap-cycle-avoid-20261220, PR #3102)
+- [x] Negation-map sqrt(2) ceiling: `residual_walk::negation_rho_ops` + `examples/negmap_sqrt2`; after two rounds of AI deep review, measured at 1024 instances/size with paired per-instance geomean + bootstrap CI: pooled speedup 1.385 [1.353,1.419] = 98.0% of sqrt2 [95.7,100.3] (CI includes full sqrt2); S_base sits on sqrt(pi/2) (single-walk theory), S_neg approaches sqrt(pi/4). Per-size speedups do not resolve; restarts are not the mechanism. bench.record 20261220T0113Z-negmap-sqrt2 (measured, CIs recorded), benchrec gate OK [pcc:unverified] (Claude Code, completed 2026-12-20, branch research/negmap-sqrt2-curve-screen-20261219, PR #3099)
+- [x] Reusable curve-screening path in Rust: added j-invariant + rho automorphism-fold (√2/√4/√6) classification to `crax ecc-safety` (the one gap; anomalous/supersingular/embedding-degree/point-on-curve already existed), 11 unit controls, verified live on ECCp-131 (j generic, fold √2) [pcc:unverified] (Claude Code, completed 2026-12-20, branch research/negmap-sqrt2-curve-screen-20261219, PR #3099)
 - [x] Auxiliary-curve (2-isogeny / T2) tower factor base: measured the isogeny presentation's F4 solving degree against its conjugate Dickson (torus) presentation and the null control across the m, t ladder on the sparse tower engine (dense-f4 cross-check). D_max gap is <= +1, always against the auxiliary presentation, and CLOSES with depth (m=2 rejoin at t=6, m=3 at t=3); instance-robust (zero D_max variance over 16/12 instances per cell), dense-f4 cross-check agrees on gap and rejoin. Auxiliary curve never lowers D_max => weakly dominated in D_max by the x^2-2 Dickson tower (strictly worse at small depth, tied after rejoin); obstruction, no sub-rho route, [pcc:unverified] (Claude Code, completed 2026-12-19, branch aburan28/gifted-volta-f8oqcl, PR #3057; research/aux_curve_isogeny_dickson_conjugacy_20261219/)
 - [x] Speed up PDP2ht Koblitz E2E target generation: CLMUL GF(2^n) multiplication for n<=32 + H-chain lane init (gen 4.1x-15x, cold total 1.7x-3.2x, 7 interleaved A/B rounds on sm_120; pdp_gpu unchanged - wall shift is co-tenant phase, verified with a sleep probe) (OpenCode, started 2026-12-18, branch opencode/pdp2ht-gen-opt-20261218, PR #3055)
 - [x] Optimize PDP2ht batch kernel occupancy: persistent grid + `__launch_bounds__(128, 5)` (1.08x in 3/3 interleaved A/B rounds on sm_120, removes the 25% partial-wave tail; build with `-DPDP2HT_MAX_D=32` for the 5-blocks/SM smem budget) (OpenCode, started 2026-12-18, branch opencode/cuda-pdp2ht-occupancy-20261218, PR #3054)
@@ -591,6 +593,13 @@
 
 ## Blocked / questions
 
+- negmap √2 (PR #3099): RESOLVED 2026-12-20 — owner asked for the formal
+  record; `bench.record/v1` 20261220T0047Z-negmap-sqrt2 is closed (measured,
+  8 metrics, raw.jsonl 25KB committed in Git so no S3 upload needed,
+  report.pdf+confirm.svg), progress report regenerated, `benchrec gate` OK.
+  Separately, the suite-wide `cargo clippy -- -D warnings` gate and the whole
+  CI matrix are pre-existing-red on `main` (main HEAD 5fbe7ee5: 25 fail / 3
+  skip / 0 pass), independent of this PR's Rust-only diff; not fixed here.
 - **Resolved 2026-12-12** (PR #2721 research gate): the owner approved withdrawing the two branch-local, unmerged claims; replacement claim PCC-20261212-bfea54 pins the evaluator and the exhaustive control record; `research-gate` passes locally.
 - pqbias (PR #2600, 2026-12-11): the Bouncy Castle driver is not built; fetching its jar from Maven Central was refused in the session. Owner: approve that download if the driver is wanted.
 
