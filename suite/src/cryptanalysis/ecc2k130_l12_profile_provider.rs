@@ -2692,8 +2692,14 @@ mod tests {
         let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
         let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
         let rep = profile_box_resource(&provider, PrefixShift::Zero, &boxes[0]).unwrap();
+        let rep_minus =
+            profile_box_resource(&provider, PrefixShift::MinusE2, &boxes[0]).unwrap();
         let prod = boxes[0].volume();
         assert_eq!(rep.edge_terms, provider.terms_zero.len());
+        assert_eq!(rep_minus.edge_terms, provider.terms_minus_e2.len());
+        assert!(rep_minus.packed_terms >= rep_minus.edge_terms);
+        assert!(rep_minus.max_box_volume >= rep_minus.min_box_volume);
+        assert!(rep_minus.max_variables > 0);
         assert!(rep.packed_terms > rep.edge_terms, "expected quotient mode multiplication");
         assert!(rep.max_axis_len == cols.b, "Gb modes include radix axis B");
         assert!(rep.max_box_volume > rep.min_box_volume);
