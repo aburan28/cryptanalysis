@@ -174,7 +174,7 @@
 <text x="850" y="627" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#216e4e" text-anchor="start">N=12: 9/9 controls | 0 below-N signals | degree-N box/control 276/290</text>
 <rect x="70" y="1125" width="1460" height="165" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
 <text x="100" y="1173" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">What the ranks show</text>
-<text x="100" y="1203" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">Every one of the 18 cells has the same profile; degree-N membership relations are mandatory positive controls</text>
+<text x="100" y="1203" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">Within each panel, all nine cells share one profile; degree-N membership relations are mandatory positive controls</text>
 <text x="105" y="1233" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#536078" text-anchor="start">Below N</text>
 <text x="260" y="1233" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#172033" text-anchor="start">box rank = matched-control rank at every degree; zero mechanism signals</text>
 <text x="105" y="1268" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#536078" text-anchor="start">At N</text>

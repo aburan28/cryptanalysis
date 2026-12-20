@@ -135,7 +135,7 @@ def main():
     panel(s, 820, 515, 710, 575, "N=12 fresh-curve screen", "p = 509, 1021, 4093; 3 base laws; 552 relation/control rows per cell")
     chart(s, 820, 515, 710, 575, n12, "N=12")
 
-    panel(s, 70, 1125, 1460, 165, "What the ranks show", "Every one of the 18 cells has the same profile; degree-N membership relations are mandatory positive controls")
+    panel(s, 70, 1125, 1460, 165, "What the ranks show", "Within each panel, all nine cells share one profile; degree-N membership relations are mandatory positive controls")
     text(s, 105, 1233, "Below N", 21, "#536078", 700)
     text(s, 260, 1233, "box rank = matched-control rank at every degree; zero mechanism signals", 22, "#172033")
     text(s, 105, 1268, "At N", 21, "#536078", 700)
