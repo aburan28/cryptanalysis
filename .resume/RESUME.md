@@ -91,6 +91,15 @@ controls, exact ranks and two byte-identical reports.
   replay binary `a80878067c8416fb8613195a1fbb339c6ac479562a6d5ea65644b25c1d773eeb`; CaDiCaL2.1.3
   binary `4acf586001aa286dff6e1a390a273023c3160f0175aba2693e3e6a0065089e70`; drat-trim binary
   `e0be57a73addb80cd2e9321c7c42c17e2d52065fad7ca4c0799e63584101a1a6`.
+- Functional modular-reduction emitter is implemented and qualified. All17 native crate tests and4 existing
+  emitter tests pass, including all25 F5 pairs per operation, production auxiliary definedness and complete
+  planted clause replay. Final CNF has101381 variables,358310 clauses and SHA-256
+  `20ba269b5dd0febc8a80ff00b00b61f2a3ce437867cebfb0eabaa22d85aafcf1`; full native group replay passes and
+  corrupted auxiliary input is rejected. `[pcc:unverified]`
+- Functional emitter binary SHA-256 `fc92d0d99a57f1d26567969e30db2066979b14a4e575d81f2fc6a4f681ce210a`;
+  replay binary `ab0a1754d97b300c53d3cd6aee34c4060fe661ad76566e409cdf2dbf9e5de10e`. Rust1.78 all-target
+  check passes; strict Clippy retains five pre-existing library findings and none in the new emitter. No
+  functional solver run has occurred. `[pcc:unverified]`
 - `tools/benchrec.py gate` is blocked by the pre-existing integrity exclusion on
   `benchmarks/records/20261104T0352Z-descent-walks-k0n53.json`; HEAD and origin/main have the same blob
   and this branch changes no benchmark files. Do not repair that unrelated record in this branch.
@@ -99,16 +108,14 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Commit/push `FUNCTIONAL-CNF-PROTOCOL.md` and `functional_cnf_s5.json`; checkpoint before implementation
-   outcomes.
-2. Implement native `m3-functional-cnf`: deterministic ripple add/subtract, 41-bit product and41-step MSB
-   modular reduction, mux-based point selection and two-chord equations. Every production auxiliary must be
-   a defined gate output; no free arithmetic witness words.
-3. Qualify gate truth tables, all25 F5 input pairs for add/sub/mul, full planted clause/group replay and
-   corrupted selector/auxiliary rejection. Preserve source/binary/test hashes before any solver call.
-4. Run planted SAT first, then blocked-selector UNSAT and both null UNSAT cases with DRAT verification;
-   repeat four solves if the first invocation completes. Publish unresolved or complete evidence on NAS and
-   update the combined report and PR#3108. No timing or speedup claim is admitted by this protocol.
+1. Commit/push the qualified functional emitter and19 qualification artifacts. Create
+   `FUNCTIONAL-CNF-INSTRUMENT.json/.sha256` binding source, emitter/replay binaries, protocol/input and final
+   planted CNF hash. Checkpoint before solver outcomes.
+2. Generate the three functional CNFs with the final binary. Solve planted first under CaDiCaL2.1.3; require
+   native full-clause/group replay. Then run blocked-selector UNSAT and both null UNSAT cases with DRAT
+   verification. Repeat four solves only if invocation1 completes.
+3. Preserve every timeout/UNKNOWN or proof outcome on NAS, update the combined report and PR#3108, and leave
+   the free-witness hypothesis open until the functional solver result is known.
 
 Completed F67 replay commands:
 

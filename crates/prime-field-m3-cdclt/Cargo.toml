@@ -24,5 +24,9 @@ path = "src/bin/m3-static-cnf.rs"
 name = "m3-cnf-replay"
 path = "src/bin/m3-cnf-replay.rs"
 
+[[bin]]
+name = "m3-functional-cnf"
+path = "src/bin/m3-functional-cnf.rs"
+
 [features]
 default = []
