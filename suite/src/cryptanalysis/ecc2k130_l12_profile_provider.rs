@@ -1281,6 +1281,58 @@ mod tests {
     }
 
     #[test]
+    fn real_family_guarded_packed_axis_term_is_one() {
+        use crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+        use crate::cryptanalysis::ecc2k130_l12_boxfactor::factorized_packed_box_sum_f2m;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::specialize_edge_terms_for_box;
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::public_curve_and_target;
+        let (curve, p0, q0) = public_curve_and_target();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 0).unwrap();
+        let data = build_family_chart_data(ctx, &curve, &p0, &q0, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 1).unwrap();
+        let bits = vec![false; cols.s0 - 1];
+        let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, p0, q0);
+        let mut node = F2mElement::from_biguint(&BigUint::from(2u8), ctx.m);
+        let mut bases = family_profile_bases_at_node(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 0, 1,
+        ).unwrap();
+        let mut tries = 0u64;
+        while bases.iter().any(|b| b.is_zero()) && tries < 32 {
+            tries += 1;
+            node = F2mElement::from_biguint(&BigUint::from(tries + 2), ctx.m);
+            bases = family_profile_bases_at_node(
+                ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 0, 1,
+            ).unwrap();
+        }
+        assert!(!bases.iter().any(|b| b.is_zero()));
+        // Constant index v = e_0 has W_v = 1 on every branch.  Packing that
+        // single ordinary factor and summing its theta index must recover 1.
+        let mut const_v = vec![BigInt::zero(); cols.s0];
+        const_v[0] = BigInt::from(1u8);
+        let zero_linear = vec![vec![BigInt::zero(); cols.s0]; cols.d as usize];
+        let map = AffineVectorMap::new(const_v, zero_linear).unwrap();
+        let term = AffineEdgeTerm { ordinary: vec![map], quotients: vec![], external: vec![] };
+        let bx = DigitBox { ell: 0, len_ell: 1, fixed_high: vec![], axes: vec![1] };
+        let specialized = specialize_edge_terms_for_box(&[term], &bx).unwrap();
+        let packed = provider.pack_specialized_term(&bx, &specialized[0]).unwrap();
+        let mut total = ctx.zero();
+        for t in &packed {
+            total = ctx.add(&total, &factorized_packed_box_sum_f2m(ctx, t, &bases).unwrap());
+        }
+        assert_eq!(total, ctx.one());
+    }
+
+    #[test]
     fn projected_family_rejects_oversized_branch_space() {
         use crate::binary_ecc::f2m::IrreduciblePoly;
         use crate::cryptanalysis::ecc2k130_l12_real_columns::ChartInput;
