@@ -1074,10 +1074,14 @@ mod tests {
             external: vec![],
         };
         let values = family_branch_box_values(
-            ctx, &data, &anchor, &[term_branch], &bx, 3, &ext,
+            ctx, &data, &anchor, &[term_branch.clone()], &bx, 3, &ext,
         ).unwrap();
         assert_eq!(values.len(), 4);
         assert_ne!(values[0].coeff, values[2].coeff);
+        let got_branch = projected_family_box_prefix_value(
+            ctx, &data, &anchor, &[term_branch], &bx, 3, &ext,
+        ).unwrap();
+        assert!(!got_branch.is_zero());
     }
 
     #[test]
