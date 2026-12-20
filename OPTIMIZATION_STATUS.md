@@ -939,7 +939,7 @@ answer, S and verified replay unchanged). Ratchet: the in-memory IC
 pipeline is ~97.5% fewer instructions per run than increment 2 at the
 profiled size.
 
-## Increment 20 (2026-12-20): drop the four redundant fill passes for whole-vector blocks (PR pending, stacked on increment 19 / PR #3123)
+## Increment 20 (2026-12-20): drop the four redundant fill passes for whole-vector blocks (PR #3125, stacked on increment 19 / PR #3123)
 
 **Question:** the inc19 profile showed `__memset_avx512` at 6.76% — the
 four resize fills in `add_many_lazy_soa_x` (qx, qy, lambdas, out_x;
