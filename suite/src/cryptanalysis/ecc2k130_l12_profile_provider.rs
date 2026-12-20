@@ -2067,6 +2067,39 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "real s0=11 height-4 System has 18433 rows and takes ~55s in debug"]
+    fn real_s0_11_height_four_product_system_recovery() {
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::{
+            build_ecc2k130_real_columns, public_curve_and_target,
+        };
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        let (curve, p, q) = public_curve_and_target();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let data = build_family_chart_data(ctx, &curve, &p, &q, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let y0: Vec<F2mElement> =
+            data.columns_xy.iter().map(|(_, y)| y.clone()).collect();
+        let anchor9 = solve_anchor_series(ctx, &data.marks[0], &target, 9).unwrap();
+        let ys9 = build_family_branch_ordinates(
+            ctx, &data, &anchor9, &data.marks[0].zeta, 9,
+        ).unwrap();
+        let mut branch_prod = Vec::with_capacity(1usize << cols.s0);
+        for m in 0..(1usize << cols.s0) {
+            let b1 = (m >> 1) & 1 == 1;
+            let b2 = (m >> 2) & 1 == 1;
+            branch_prod.push(ys9[1][usize::from(b1)].mul(&ys9[2][usize::from(b2)]));
+        }
+        let got = system_evaluate(ctx, &y0, &ys9, &branch_prod, 4).unwrap();
+        assert_eq!(got, ctx.mul(&y0[1], &y0[2]));
+    }
+
+    #[test]
     fn system_evaluate_handles_rank_deficient_fallback() {
         use crate::binary_ecc::f2m::IrreduciblePoly;
         let irr = IrreduciblePoly::deg_8();
