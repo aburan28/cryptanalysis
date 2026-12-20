@@ -2197,7 +2197,6 @@ mod tests {
 
         // Actual geometric support from the point-coordinate rank-two net:
         // find a point P of order 5 on the scaled curve and use Q = 2P.
-        let one_el = ctx.one();
         let mut geom_points = None;
         'outer_geom: for xi in 1u64..256 {
             let x = F2mElement::from_biguint(&BigUint::from(xi), 8);
