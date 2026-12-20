@@ -444,6 +444,26 @@ mod tests {
     }
 
     #[test]
+    fn real_shifted_columns_satisfy_chart_equation() {
+        let (curve, p, q) = public_curve_and_target();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let chart = chart_input_from_points(ctx, &curve, &p, &q).unwrap();
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let xy = shifted_columns_chart_xy(ctx, &curve, &p, &q, &chart, &cols).unwrap();
+        assert_eq!(xy.len(), cols.s0);
+        for (x, y) in xy {
+            let lhs = ctx.add(
+                &ctx.square(&y),
+                &ctx.mul(&ctx.add(&ctx.mul(&chart.r, &x), &chart.a), &y),
+            );
+            let x2 = ctx.square(&x);
+            let rhs = ctx.add(&ctx.mul(&x2, &x), &ctx.mul(&chart.s, &x2));
+            assert_eq!(lhs, rhs);
+        }
+    }
+
+    #[test]
     fn builds_real_ecc2k130_shifted_columns() {
         let cols = build_ecc2k130_real_columns().unwrap();
         assert_eq!(cols.s0, 11);
