@@ -1101,6 +1101,49 @@ algorithm, answer, S and verified replay unchanged). Ratchet: the
 in-memory IC pipeline is ~97.8% fewer instructions per run than
 increment 2 at the profiled size.
 
+## Increment 24 (2026-12-20): the word-XOR calibration drops to 16 reps on the run paths (PR pending, stacked on increment 23 / PR #3130)
+
+**Question:** `calibrate_word_xor` ran 200 reps × 4096 words (~4.8M ≈
+2.9% of the run) measuring `ns_per_word_xor` — which no conversion
+consumes on the binary/prime run paths (the same situation as
+`ns_per_double` in increment 14: `GroupOps::gae()` counts group ops
+directly; the pin table may rebind the value; the report does not carry
+it).
+
+**Change:** `calibrate_word_xor` is parameterised by rep count: the run
+paths (`ic_run`, `run_prime_instance`, `calibrate_binary`, the bench
+command) pass 16; `koblitz_symmetrised`, which reports the ratio as a
+diagnostic, keeps 200 (unchanged behaviour).
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 23 | 165.9M – 166.6M | 1.119e3 | true |
+| **increment 24** | **161.4M – 162.2M (median 161.4M)** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~3.1%** | unchanged | |
+
+Degree 13: 21.4M (down from 25.8M — the calibration cuts land harder at
+the small degree). Cumulative from increment 2: ~7.68B → ~161.4M ≈
+**97.9%**.
+
+**Correctness:** 242 tests pass; the `KIC_SCAN_SIMD=0` scalar control
+still recovers the log; clippy-neutral (42 pre-existing `-D warnings`,
+0 added). S is unaffected by construction: no conversion divides by
+`ns_per_word_xor` on the run paths.
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_word_xor(reps)`;
+  the run-path call sites pass 16.
+- `suite/src/cryptanalysis/ic_run.rs`, `suite/src/cli/tools/ic/bench.rs`
+  — 16 reps.
+- `suite/src/cryptanalysis/koblitz_symmetrised.rs` — 200 reps (unchanged).
+
+**Class:** engineering (instructions fell ~3.1%; an unconsumed
+measurement loop shrank on the run paths; algorithm, answer, S and
+verified replay unchanged). Ratchet: the in-memory IC pipeline is
+~97.9% fewer instructions per run than increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of

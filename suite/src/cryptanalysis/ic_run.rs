@@ -311,7 +311,7 @@ fn run_prime_analogue(
     let mut calib = Calibration::default();
     calibrate_group(&inst.curve, &points, &mut calib);
     calibrate_row_ops(inst.r, &mut calib);
-    calib.ns_per_word_xor = Some(calibrate_word_xor());
+    calib.ns_per_word_xor = Some(calibrate_word_xor(16));
     let _ = calib.pin("prime", &inst.name);
 
     let rho = rho_ref_for(&inst.curve, g0, inst.r, cfg.seed, cfg.repeats, cfg.rho_runs);

@@ -332,7 +332,7 @@ fn calibration_for<G: CountedGroup>(
         calibrate_group(g, points, &mut calib);
     }
     calibrate_row_ops(modulus, &mut calib);
-    calib.ns_per_word_xor = Some(calibrate_word_xor());
+    calib.ns_per_word_xor = Some(calibrate_word_xor(16));
     let pins = calib.pin(regime, instance);
     (calib, pins)
 }
