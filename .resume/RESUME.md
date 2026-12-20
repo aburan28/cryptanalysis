@@ -2,18 +2,19 @@
 
 ## Goal
 
-Build exact end-to-end prime-field lifting machinery and search for a non-generic prime-field ECDLP
-algorithm using coordinate-level structure. Tracking draft PR
+Build exact end-to-end prime-field lifting and hashed-tensor machinery and evaluate non-generic prime-field
+ECDLP algorithms through coordinate-only controls. Tracking draft PR
 https://github.com/isogeny-labs/cryptanalysis/pull/3108. ACTIVE.md is deferred to T-764.
 Worktree: `/home/adamburan/work/wt-prime-lifting-e2e-20261220`.
 
 ## Lead / hypothesis
 
-The lifting E2E baseline is complete at its finite control. The tested non-generic hypothesis was that a
-constructed factor base might induce unexpected polynomial dependencies in its signed relation set.
-Both N=8 and held-out N=12 screens are null within scope. A future candidate needs independent global
-relations or a usable global lift with a derived cost advantage, not another finite-field point-addition
-reformulation. The broader non-generic algorithm objective remains open.
+The active non-generic lead is the hashed-factor-base Boolean tensor network algorithm in ePrint
+2026/3187, *A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm*. Its native implementation
+already exists under `bindings/rust/hashed-ecdl-tensor`, including compact encodings, original tensor
+relation search, algebraic certificates and replay. The current task adds exhaustive coordinate-only target
+custody and separate report replay. The source's subexponential bound and practical performance remain
+separate obligations; the finite control tests correctness only.
 
 ## Spec
 
@@ -26,8 +27,10 @@ reformulation. The broader non-generic algorithm objective remains open.
 - N=12 scaling: `SCALING-PROTOCOL.md`, SHA-256
   `96bd6a961db57dc686482c44b62f5987aba8ff790b4828b7bff38460160e2269`; `hilbert-n12.json`, SHA-256
   `71bcd4cbffc8d98b14a2332cd62027c14c42ea23f3cf38849a64eac307512d02`; `SCALING-INSTRUMENT.json`.
-- Both screens use source `75447c288cbe343c1fee14b1242b0d1edd0f9240` and ca-icx SHA-256
-  `958012a6c85bf9ce752cfe7e2167097d380e56454a6019e00b289670056e59e6`.
+- Tensor E2E: `TENSOR-E2E-PROTOCOL.md` and `tensor_e2e_p5.json`, frozen before outcomes. Public curve
+  (p,a,b)=(5,2,1), order7, cofactor1, generator(0,1), all six nonzero scalars, original tensor solver,
+  two slots,16 trials, seed1 and target limit6. Two byte-identical reports and separate verify-coordinate
+  replay are required. Primary source ePrint2026/3187; no performance claim at this finite size.
 
 N=8 uses public curves (67,3,5),(127,3,2),(251,3,12), seed20261220, nine cells, 240 rows per cell.
 N=12 uses fresh public curves (509,3,2),(1021,3,64),(4093,3,2), seed20261221, nine cells, 552 rows
@@ -64,14 +67,23 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Commit/push the restored session log, final report/renderer, NAS manifests, source cleanup and updated
-   obstruction record. Run `python3 tools/benchrec.py gate`, prose/artifact checks and Git checkpoint.
-2. Update draft PR #3108 with the52/52 finite E2E control, N=8/N=12 bounded nulls,25 passing focused
-   tests,41 unrelated Clippy findings and the unresolved algorithm objective.
-3. Future work: derive an independent, non-tautological target-bearing relation with amortized per-query
-   cost o(B) or cold target cost o(sqrt(r)), including setup, then freeze a coordinate-only full-cost
-   experiment. For prescribed-fibre function-field lifts, derive exponent alpha<1/2 before running the
-   registered screen.
+1. Commit/push the frozen tensor protocol/input and checkpoint before implementation outcomes.
+2. Add `coordinate.rs` to `bindings/rust/hashed-ecdl-tensor`: exhaustive target generation, original
+   `reduction::solve`, complete per-target error/certificate custody, fresh-meter replay, deterministic
+   counters and complete-work flags. Add `coordinate-control` and `verify-coordinate` runner commands.
+3. Qualify with library and CLI tests, strict Clippy/format and the declared Rust1.85 floor. Build the
+   release `hashed-ecdl` binary and bind source/input/binary hashes before the frozen run.
+4. Run two reports into `raw/tensor-e2e-p5/run1.json` and `run2.json` and replay both:
+
+```sh
+bindings/rust/target/release/hashed-ecdl coordinate-control \
+  research/prime_lifting_e2e_20261220/tensor_e2e_p5.json RAW_PATH
+bindings/rust/target/release/hashed-ecdl verify-coordinate RAW_PATH
+```
+
+Require six distinct targets,6/6 verified recoveries, zero errors and byte-identical reports. Store raw
+outputs on NAS, update the combined visual report and PR#3108. Do not claim the paper's asymptotic runtime
+from the small functional-backend control.
 
 ## Runs in flight
 
@@ -85,8 +97,14 @@ global relation, followed by a coordinate-only target experiment with all costs 
 alone never establishes an algorithm or speedup. Do not claim the requested novel algorithm from these
 controls. If stopping, leave the draft PR and explicit mathematical obstruction; the algorithm goal is open.
 
+The tensor control is complete only with6/6 independently replayed recoveries, zero solver/replay errors,
+all six coordinate targets retained and byte-identical reports. Partial output stays partial. Actual backend
+and recursive-call counts must be reported; finite functional fallback is not evidence for the source's
+recursive asymptotic bound. Performance requires fresh growing inputs, charged setup/query intervals and
+matched same-target rho under a separate protocol.
+
 ## Open questions
 
-Find a non-tautological source relation or global section family with independently selected target
-information, small enough construction cost, and a falsifiable sub-rho growth law. No candidate reviewed
-in this session currently satisfies that acceptance criterion.
+Does the exhaustive tensor evaluator expose any missing certificate/replay link? Can a larger admitted
+control exercise the actual Recursive backend within honest resource bounds? Independent general correctness
+and complexity validation of ePrint2026/3187 remain open even if the tiny E2E panel passes.
