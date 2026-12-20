@@ -523,7 +523,7 @@ work vectorises eight lanes at a time; algorithm, answer, S and verified
 replay unchanged). Ratchet: the in-memory IC pipeline is ~96.4% fewer
 instructions per run than increment 2 at the profiled size.
 
-## Increment 12 (2026-12-20): fuse the nnz scan into normalisation and reuse the scratch vector (PR pending, stacked on increment 11 / PR #3109)
+## Increment 12 (2026-12-20): fuse the nnz scan into normalisation and reuse the scratch vector (PR #3114, stacked on increment 11 / PR #3109)
 
 **Question:** the inc11 profile put `Vec<usize>::from_iter` (the per-row-insertion
 nnz column-list collect in `IncrementalGauss::add_row_inner`) at 2.92% — a
