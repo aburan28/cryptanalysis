@@ -1144,6 +1144,29 @@ measurement loop shrank on the run paths; algorithm, answer, S and
 verified replay unchanged). Ratchet: the in-memory IC pipeline is
 ~97.9% fewer instructions per run than increment 2 at the profiled size.
 
+## Increment 25 (2026-12-20): kernel reads the prepared SoA arrays directly — NULL RESULT, reverted
+
+**Question:** `extract_soa` was 10.8% of the run — the per-point qx/qy
+scratch copies. Could the kernel read its qx/qy lanes straight from the
+prepared `minus_x`/`minus_y` arrays (padded to whole vectors in
+`prepare`), so the copies disappear?
+
+**Implemented (then reverted):** prepare pads the SoA copies by 8;
+`add_many_lazy_soa_x` takes the padded slices + an explicit `n`;
+`check_and_form_dens` replaces the copy + dens extraction; decompose
+passes the padded slices. 160 tests passed before the revert.
+
+**Result: null** — 161.3M vs increment 24's 161.4M (within hash-order
+noise). The profile explains it: `check_and_form_dens` shrank as planned
+(18.0M → 5.4M), but `kernel` grew (57.2M → 71.6M) — its qx/qy reads now
+hit the 66KB `minus_x`/`minus_y` working set instead of the L1-hot 2KB
+scratch slice. The copies were effectively free (L1-hot stores); removing
+them moved the cost into the kernel's loads.
+
+**Class:** null result (recorded per the success criterion; the ratchet
+is unchanged at increment 24: ~97.9% fewer instructions per run than
+increment 2 at the profiled size).
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
