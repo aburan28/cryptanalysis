@@ -59,6 +59,14 @@ controls, exact ranks and two byte-identical reports.
   `raw/qualification/`. `[pcc:unverified]`
 - Combined `REPORT.md`, inspected SVG/PDF/PNG and `render_report.py` are complete. Prose lint has0
   findings; all8 raw report/log objects and the rendered PDF/PNG verify on NAS. `[pcc:unverified]`
+- Hashed-tensor coordinate machinery is implemented in `coordinate.rs` with `coordinate-control` and
+  `verify-coordinate`. Complete tensor package tests pass194/194, strict Clippy and format pass, and the
+  declared Rust1.85 all-target build passes. Strict Rustdoc retains four pre-existing broken links in
+  binary.rs/reduction.rs/structured.rs. Qualification logs are NAS-backed. `[pcc:unverified]`
+- Tensor release binary SHA-256 `cfab2b173a2f338ce3cdae26f70ea6b1012b4e2db78c38959c2369e62c985de2`.
+  Frozen protocol SHA-256 `5501bb5138a4cfc04b2bdd94b0f34e692c5ff246bb651426640ec1f100e613ed`;
+  input SHA-256 `0ed4d83a4d8c4e9ea5cae4f42311d7d67c8e88af14f7f06e8a8256a490317f57`. No frozen
+  six-target report has run.
 - `tools/benchrec.py gate` is blocked by the pre-existing integrity exclusion on
   `benchmarks/records/20261104T0352Z-descent-walks-k0n53.json`; HEAD and origin/main have the same blob
   and this branch changes no benchmark files. Do not repair that unrelated record in this branch.
@@ -67,13 +75,11 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Commit/push the frozen tensor protocol/input and checkpoint before implementation outcomes.
-2. Add `coordinate.rs` to `bindings/rust/hashed-ecdl-tensor`: exhaustive target generation, original
-   `reduction::solve`, complete per-target error/certificate custody, fresh-meter replay, deterministic
-   counters and complete-work flags. Add `coordinate-control` and `verify-coordinate` runner commands.
-3. Qualify with library and CLI tests, strict Clippy/format and the declared Rust1.85 floor. Build the
-   release `hashed-ecdl` binary and bind source/input/binary hashes before the frozen run.
-4. Run two reports into `raw/tensor-e2e-p5/run1.json` and `run2.json` and replay both:
+1. Commit/push the qualified tensor evaluator, CLI controls and NAS qualification logs. Create
+   `TENSOR-E2E-INSTRUMENT.json/.sha256` binding that source commit, binary
+   `cfab2b173a2f338ce3cdae26f70ea6b1012b4e2db78c38959c2369e62c985de2`, protocol and input.
+2. Run Git checkpoint push/gate before the frozen experiment.
+3. Run two reports into `raw/tensor-e2e-p5/run1.json` and `run2.json` and replay both:
 
 ```sh
 bindings/rust/target/release/hashed-ecdl coordinate-control \

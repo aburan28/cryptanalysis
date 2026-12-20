@@ -6,7 +6,7 @@ algorithm; it is not a finite-size performance test or an independent proof of t
 
 ## Primary mechanism and existing machinery
 
-Primary source: Bacho, Huang, Kiltz, Nishaburi, Nooripoor, Tittelbach and Wiedijk, *A Subexponential Time
+Primary source: Akshima, Bacho, Huang, Kiltz, Nishaburi, Nooripoor, Tittelbach and Wiedijk, *A Subexponential Time
 Algorithm for Elliptic Curve Discrete Logarithm*, ePrint 2026/3187. The implementation uses the pinned
 Bochum v0.2 construction and OpenAI Appendix D contraction sources named in
 `bindings/rust/hashed-ecdl-tensor/README.md`. The paper's expected subexponential bound is a source claim;
