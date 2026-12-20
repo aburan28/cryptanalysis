@@ -2181,7 +2181,7 @@ mod tests {
         assert_eq!(packed_edge_dest, direct_edge_dest);
         // Actual Section 5.3 edge boxes have small verified heights on the
         // scaled curve: n=2 first matches at k=3 and n=3 at k=5.
-        for (n, k_box) in [(2u64, 3usize), (3u64, 5usize)] {
+        for (n, k_box) in [(2u64, 3usize), (3u64, 5usize), (4u64, 9usize)] {
             let bx_n = DigitBox { ell: 0, len_ell: n, fixed_high: vec![], axes: vec![n] };
             let len = 2 * k_box + 1;
             let anchor_k = solve_anchor_series(ctx, &data.marks[0], &target, len).unwrap();
