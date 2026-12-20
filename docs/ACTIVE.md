@@ -644,8 +644,7 @@ Achieve a large, evidence-backed Xedni-calculus breakthrough across the
 prime-field lift pipeline, while continuing to track the binary/Koblitz source
 and construction gates. [pcc:unverified]
 
-## Active items
-- [ ] Function-field Xedni prescribed-fibre lift exponents (`XEDNI-FF-DEG2-20261220`, `LEAD-TRF-function-field-xedni-lift`): exact exhaustive enumeration in Rust across linear, nonlinear degree-2 (`deg(b) <= 3`), two-section Xedni degree-1/degree-2, and two-parameter dimension-surplus elliptic-surface families over `F_p(t)`, plus core Lean 4 `SectionFibre.lean` (Antigravity, started 2026-12-20, branch research/prime-xedni-ff-deg2-20261220, PR TBD) [pcc:unverified] (top = next)
+## Active items (top = next)
 Prime-field index-calculus ECDLP is the direction to push on (owner,
 2026-12-13). The items below are the prime-field IC work the 2026-12-12
 correctness audit turned up, ordered so the blocking ones come first; take the
