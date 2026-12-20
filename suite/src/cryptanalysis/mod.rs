@@ -267,6 +267,7 @@ pub mod pq_sparse_la;
 pub mod pq_wiedemann;
 pub mod pq_xl;
 pub mod preprocessing_rho;
+pub mod preprocessing_rho_ec;
 pub mod prime_m3_pencil_ratchet;
 pub mod prime_m4_ratchet;
 pub mod prime_orbit_index_calculus;
