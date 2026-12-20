@@ -167,6 +167,16 @@ impl<'a> F2Series<'a> {
         self.coeff.get(i)
     }
 
+    /// Evaluate the truncated polynomial at a scalar field element.
+    pub fn eval_at(&self, x: &F2mElement) -> F2mElement {
+        let mut acc = self.ctx.zero();
+        for c in self.coeff.iter().rev() {
+            acc = self.ctx.mul(&acc, x);
+            acc = self.ctx.add(&acc, c);
+        }
+        acc
+    }
+
     /// Evaluate the truncated polynomial coefficient vector at `X = 1` by
     /// summing its coefficients.  This is the Lean `Polynomial.eval 1`
     /// functional used after jet reconstruction.

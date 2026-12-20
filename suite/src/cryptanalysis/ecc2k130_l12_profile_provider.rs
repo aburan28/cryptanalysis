@@ -141,13 +141,8 @@ impl Ecc2k130BoxPackedProvider {
     }
 }
 
-fn eval_series_at<'a>(ctx: F2Ctx<'a>, f: &F2Series<'a>, x: &F2mElement) -> F2mElement {
-    let mut acc = ctx.zero();
-    for c in f.coeff.iter().rev() {
-        acc = ctx.mul(&acc, x);
-        acc = ctx.add(&acc, c);
-    }
-    acc
+fn eval_series_at<'a>(_ctx: F2Ctx<'a>, f: &F2Series<'a>, x: &F2mElement) -> F2mElement {
+    f.eval_at(x)
 }
 
 /// Evaluate `guard K f = trunc (K+1) f + X^(K+1)` at a nonzero scalar node.
