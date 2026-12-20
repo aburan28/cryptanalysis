@@ -467,6 +467,17 @@ mod tests {
             2, &[1], 1, 5, &qedge, &[QuotientMode::Lt { sign: LtSign::Minus }],
         ).unwrap();
         assert_eq!(lt_minus.u_exp[0].eval(&pt), BigRational::from_integer(BigInt::from(5u8)));
+        let qmap1 = AffineVectorMap::new(
+            vec![BigInt::from(1u8), BigInt::from(0u8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let qedge1 = AffineEdgeTerm {
+            ordinary: vec![], quotients: vec![(1, qmap1)], external: vec![],
+        };
+        let gb1 = pack_edge_term(
+            2, &[1], 1, 5, &qedge1, &[QuotientMode::Gb { eta: 0 }],
+        ).unwrap();
+        assert_eq!(gb1.axes[3], PackedAxis { low: 0, len: 1 });
         assert_eq!(packed.u_exp.len(), 2);
         assert_eq!(packed.theta_exp.len(), 2);
         assert_eq!(packed.theta_pair_exp[1].len(), 1);
