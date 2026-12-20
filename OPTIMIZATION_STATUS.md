@@ -582,6 +582,62 @@ independent verification of increment 11 (−18.7%, confirms this chain's
 measurement). This branch is named `…-inc12-nnz-…` to avoid the collision;
 whichever increment lands first, the other retargets onto it.
 
+## Increment 13 (2026-12-20): paired two-block kernel — NEGATIVE RESULT, reverted
+
+**Question:** the scan's kernel does one chain field inversion per block
+(~686–780 instructions each). Pairing two blocks would share one inversion
+over sixteen lane products — and double the serial Montgomery chains in
+flight (the kernel is ~25% of the run, latency-bound on those chains).
+
+**Implemented (then reverted):** `Simd512::add_many_lazy_soa_pair` +
+`kernel_pair` — two interleaved forward chains, one `batch_inv` over the
+sixteen lane products, two interleaved reverse peels; `decompose` iterates
+pairs with per-block fallback for degenerate spans. A dedicated pair-vs-
+scalar equivalence test (whole and ragged second blocks, forced degenerate
+splits) passed, as did all production controls.
+
+**Measured (degree 23, same toolchain, 3 alternating pairs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 12 | 266.4M – 266.9M | 1.119e3 | true |
+| increment 13 (pair) | 269.3M – 269.9M (+1.2%) | **1.161e3 (+3.8%)** | true |
+
+Two reasons it lost:
+1. **The S cost is structural.** The factor base is 2053 columns → 4106
+   negation points → only ~16 blocks per target, so the lookahead block
+   wasted when the first block of a pair hits is relatively large (+3.8%
+   charged ops), while the inversions saved are only ~4% of the run.
+2. **`kernel_pair` runs ~30% more expensively per point than two single
+   kernels** (16.6K instructions per 512-point pair vs 12.6K for two
+   256-point blocks) — a codegen inefficiency not fully diagnosed before
+   the revert.
+
+**Diagnosis (temporary instrumentation counters, reverted):** a run makes
+**55,740 field inversions**, attributed by counter:
+- **~45K instance construction** (`random_binary_instance`: the `(a, b)`
+  attempt loop × `binary_point_count_fast`'s Hasse-interval baby-step/
+  giant-step — every step a sequential group add with one inversion; plus
+  the per-attempt generator search),
+- 4095 factor-base construction (`points_with_x`),
+- 5005 kernel `batch_inv` (the pairing halved this: 10.6K → 5.3K ≈ −4.1M
+  instructions ≈ −1.5% — real, but swamped),
+- 992 walk steps, ~657 verification/replay.
+
+So the dominant inversion cost is **instance construction (~35M
+instructions ≈ 13% of the run)** — S-neutral (its group-op counters are
+local to `hasse_annihilators`), but a whole-process wall/instruction
+target. That is the next lever.
+
+**Decision:** reverted — a negative result, not an improvement. The pair
+patch is saved at `/var/tmp/opencode/inc13-pair.patch` for a future
+codegen investigation (e.g. if the S cost can be amortised at a larger
+factor base, or the pair kernel's per-point overhead fixed).
+
+**Class:** negative result (recorded per the success criterion; the
+ratchet is unchanged at increment 12: ~96.5% fewer instructions per run
+than increment 2 at the profiled size).
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
