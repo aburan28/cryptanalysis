@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261220T2355Z-prime-graeffe-filter-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6768,6 +6768,127 @@
       ],
       "problem": "ic:m31-pair-root-index",
       "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 87.7164,
+      "latest": 87.7164,
+      "latest_derived": {},
+      "metric": "graeffe_sym_saving_1_200_min",
+      "points": [
+        {
+          "commit": "954fa17b40ac",
+          "date": "2026-12-20",
+          "derived": {},
+          "n": 18,
+          "record": "20261220T2355Z-prime-graeffe-filter-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            87.7164,
+            93.53
+          ],
+          "summary": "GRAEFFE-FILTER 18-cell panel: 0 mismatches across 87,480 squarefree candidates; graeffe_sym_cz cuts charged F_p muls/rel by 81.03%-86.78% (1:20) and 87.72%-93.53% (1:200) vs cz_unfiltered, beating qring_cz in 12/12 Kummer cells; Otto supported [pcc:unverified]",
+          "value": 87.7164
+        }
+      ],
+      "problem": "ic:prime-graeffe-filter",
+      "unit": "percent"
+    },
+    {
+      "better": "higher",
+      "first": 81.0307,
+      "latest": 81.0307,
+      "latest_derived": {},
+      "metric": "graeffe_sym_saving_1_20_min",
+      "points": [
+        {
+          "commit": "954fa17b40ac",
+          "date": "2026-12-20",
+          "derived": {},
+          "n": 18,
+          "record": "20261220T2355Z-prime-graeffe-filter-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            81.0307,
+            86.7835
+          ],
+          "summary": "GRAEFFE-FILTER 18-cell panel: 0 mismatches across 87,480 squarefree candidates; graeffe_sym_cz cuts charged F_p muls/rel by 81.03%-86.78% (1:20) and 87.72%-93.53% (1:200) vs cz_unfiltered, beating qring_cz in 12/12 Kummer cells; Otto supported [pcc:unverified]",
+          "value": 81.0307
+        }
+      ],
+      "problem": "ic:prime-graeffe-filter",
+      "unit": "percent"
+    },
+    {
+      "better": "higher",
+      "first": 12.0,
+      "latest": 12.0,
+      "latest_derived": {},
+      "metric": "kummer_graeffe_sym_beats_qring_1_200",
+      "points": [
+        {
+          "commit": "954fa17b40ac",
+          "date": "2026-12-20",
+          "derived": {},
+          "n": 12,
+          "record": "20261220T2355Z-prime-graeffe-filter-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "GRAEFFE-FILTER 18-cell panel: 0 mismatches across 87,480 squarefree candidates; graeffe_sym_cz cuts charged F_p muls/rel by 81.03%-86.78% (1:20) and 87.72%-93.53% (1:200) vs cz_unfiltered, beating qring_cz in 12/12 Kummer cells; Otto supported [pcc:unverified]",
+          "value": 12.0
+        }
+      ],
+      "problem": "ic:prime-graeffe-filter",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "total_mismatches",
+      "points": [
+        {
+          "commit": "954fa17b40ac",
+          "date": "2026-12-20",
+          "derived": {},
+          "n": null,
+          "record": "20261220T2355Z-prime-graeffe-filter-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "GRAEFFE-FILTER 18-cell panel: 0 mismatches across 87,480 squarefree candidates; graeffe_sym_cz cuts charged F_p muls/rel by 81.03%-86.78% (1:20) and 87.72%-93.53% (1:200) vs cz_unfiltered, beating qring_cz in 12/12 Kummer cells; Otto supported [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:prime-graeffe-filter",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 87480.0,
+      "latest": 87480.0,
+      "latest_derived": {},
+      "metric": "total_squarefree_candidates",
+      "points": [
+        {
+          "commit": "954fa17b40ac",
+          "date": "2026-12-20",
+          "derived": {},
+          "n": null,
+          "record": "20261220T2355Z-prime-graeffe-filter-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "GRAEFFE-FILTER 18-cell panel: 0 mismatches across 87,480 squarefree candidates; graeffe_sym_cz cuts charged F_p muls/rel by 81.03%-86.78% (1:20) and 87.72%-93.53% (1:200) vs cz_unfiltered, beating qring_cz in 12/12 Kummer cells; Otto supported [pcc:unverified]",
+          "value": 87480.0
+        }
+      ],
+      "problem": "ic:prime-graeffe-filter",
+      "unit": "count"
     },
     {
       "better": "higher",
