@@ -2154,7 +2154,8 @@ mod tests {
         assert_eq!(packed_edge_dest, direct_edge_dest);
 
         // Fast scaled inverse-slot prefix oracle using the real family
-        // branch node and the factorized F2^m packed-term evaluator.
+        // branch node, the height-two packed term W(2e_0), and the
+        // factorized F2^m packed-term evaluator.
         use crate::cryptanalysis::ecc2k130_l12_boxfactor::factorized_packed_box_sum_f2m_with_inverse_bases;
         use crate::cryptanalysis::ecc2k130_l12_digitprefix::{
             digit_box_indices, DigitBoxPrefixOracle,
@@ -2165,14 +2166,14 @@ mod tests {
         };
         use crate::cryptanalysis::ecc2k130_l12_pack::pack_edge_term;
         use crate::cryptanalysis::ecc2k130_l12_digitboxes::specialize_edge_terms_for_box;
-        let map_e0 = AffineVectorMap::new(
-            vec![BigInt::from(1u8), BigInt::from(0u8)],
+        let map_w2 = AffineVectorMap::new(
+            vec![BigInt::from(2u8), BigInt::from(0u8)],
             vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
         ).unwrap();
-        let edge_e0 = AffineEdgeTerm { ordinary: vec![map_e0], quotients: vec![], external: vec![] };
+        let edge_w2 = AffineEdgeTerm { ordinary: vec![map_w2], quotients: vec![], external: vec![] };
         let bx1 = DigitBox { ell: 0, len_ell: 1, fixed_high: vec![], axes: vec![1] };
-        let spec_e0 = specialize_edge_terms_for_box(&[edge_e0], &bx1).unwrap();
-        let term_e0 = pack_edge_term(cols.s0, &bx1.axes, 1, cols.b, &spec_e0[0], &[]).unwrap();
+        let spec_w2 = specialize_edge_terms_for_box(&[edge_w2], &bx1).unwrap();
+        let term_w2 = pack_edge_term(cols.s0, &bx1.axes, 1, cols.b, &spec_w2[0], &[]).unwrap();
         let branch_bits = vec![false; cols.s0 - 1];
         let mut node = F2mElement::from_biguint(&BigUint::from(2u8), ctx.m);
         let mut pair = family_profile_bases_at_node_with_inverse(
@@ -2191,7 +2192,7 @@ mod tests {
         assert!(!pair.0.iter().any(|b| b.is_zero()));
         assert!(!pair.1.iter().any(|b| b.is_zero()));
         let v = factorized_packed_box_sum_f2m_with_inverse_bases(
-            ctx, &term_e0, &pair.0, &pair.1,
+            ctx, &term_w2, &pair.0, &pair.1,
         ).unwrap();
         assert!(!v.is_zero());
 
@@ -2278,7 +2279,7 @@ mod tests {
             }
             acc
         };
-        let term_c = term_e0;
+        let term_c = term_w2;
         let bases_c = pair.0;
         let inverse_c = pair.1;
         let v_c = v.clone();
