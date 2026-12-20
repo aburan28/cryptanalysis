@@ -1519,6 +1519,13 @@ mod tests {
         assert_eq!(got, ctx.one());
         let projected = project_recover_at_one(ctx, &y0, &ys, &branches_one, 2).unwrap();
         assert_eq!(projected, ctx.one());
+        let anchor3 = solve_anchor_series(ctx, &data.marks[0], &target, 3).unwrap();
+        let ys3 = build_family_branch_ordinates(
+            ctx, &data, &anchor3, &data.marks[0].zeta, 3,
+        ).unwrap();
+        let branches_one3 = vec![F2Series::one(ctx, 3); 1usize << cols.s0];
+        let got1 = system_evaluate(ctx, &y0, &ys3, &branches_one3, 1).unwrap();
+        assert_eq!(got1, ctx.one());
     }
 
     #[test]
