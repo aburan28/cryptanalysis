@@ -1724,9 +1724,13 @@ mod tests {
         assert_eq!(data.columns_xy.len(), cols.s0);
         assert_eq!(data.marks.len(), cols.s0);
         assert_eq!(data.seeds.len(), cols.s0);
-        for i in 1..data.marks.len() {
-            assert_ne!(data.marks[i].chi, data.marks[0].chi);
-            assert_ne!(data.seeds[i], data.seeds[0]);
+        for i in 0..data.marks.len() {
+            for j in 0..i {
+                assert_ne!(data.marks[i].zeta, data.marks[j].zeta);
+                assert_ne!(data.marks[i].chi, data.marks[j].chi);
+                assert_ne!(data.seeds[i], data.seeds[j]);
+                assert_ne!(data.columns_xy[i], data.columns_xy[j]);
+            }
         }
         let target = AnchorTarget {
             a: data.chart.a.clone(),
