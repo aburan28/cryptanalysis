@@ -277,16 +277,18 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
             self.blocks += 1;
             self.lanes += (to - from) as u64;
             if soa_x {
-                // Increment 16: every sum is an abscissa in the contiguous
-                // vector.  The bound check is a pure per-chunk scan — the
-                // counters amortise over the chunk and the compare
+                // Increment 16/17: every sum is an abscissa in the
+                // contiguous vector — written directly by the kernel,
+                // which leaves `padded` entries (the first `n` are the
+                // block's).  The bound check is a pure per-chunk scan —
+                // the counters amortise over the chunk and the compare
                 // vectorises — and only below-bound sums take the scalar
-                // membership probe and relation check.  The counters match
-                // the loop below exactly: every point contributes one
-                // x_test and one lookup; a below-bound point whose abscissa
-                // is in x_index additionally contributes one point_test and
-                // one lookup.
-                let n = self.sums_x.len();
+                // membership probe and relation check.  The counters
+                // match the loop below exactly: every point contributes
+                // one x_test and one lookup; a below-bound point whose
+                // abscissa is in x_index additionally contributes one
+                // point_test and one lookup.
+                let n = to - from;
                 let mut i = 0;
                 while i < n {
                     let end = (i + 64).min(n);

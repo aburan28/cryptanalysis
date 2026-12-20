@@ -789,6 +789,63 @@ output construction with a zero-fill + per-point abscissa store — that
 *regressed* +5.2% (the struct fill is not a fast memset and the abscissa
 is then written twice); reverted before this increment.
 
+## Increment 17 (2026-12-20): the kernel writes abscissae and slopes directly into the caller's output buffers (PR pending, stacked on increment 16 / PR #3119)
+
+**Question:** the inc16 profile still showed `__memmove_avx512` at 3.5% —
+the two output copies of increment 16's SoA path (`out_x.extend_from_slice`
+and `lambdas.extend_from_slice`, ~38MB per run) — on top of the kernel's
+prefix-product round-trip through scratch.
+
+**Change:** `add_many_lazy_soa_x` now passes the caller's output buffers
+as the kernel's working arrays: `out_x` serves as the prefix-product array
+(the forward pass writes prefix products there, the peel overwrites them
+with the abscissae) and `lambdas` as the denominator array (the extraction
+writes denominators, the peel overwrites the real lanes with the slopes).
+The abscissae never round-trip through scratch; both output copies
+disappear. The vectors hold `padded` entries — the probe scans the first
+`n` (the block length, tracked explicitly). Same kernel, same values.
+
+**A failure contract the first version got wrong:** a degenerate block
+(the test suite's doubling target triggers one) left `padded` entries in
+`slopes` from the resize before the extraction failed, so the fallback
+path's appended slopes were misaligned and the block's relation was
+missed — caught by the early-hit production control. Fixed: on a
+rejected block the buffers go back empty, so a fallback that appends
+starts clean. (The production run had been silently skipping the rare
+degenerate block — the fix restores its relations too.)
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 16 | 199.8M – 199.9M | 1.119e3 | true |
+| **increment 17** | **197.5M – 197.8M** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~1.1%** | unchanged | |
+
+Degree 13: 29.8M (unchanged within noise). Cumulative from increment 2:
+~7.68B → ~197.6M ≈ **97.4%**.
+
+**Correctness:** 241 ic_framework/cli/ic_boundary tests pass (including
+the early-hit control that caught the failure-contract bug); the
+`KIC_SCAN_SIMD=0` scalar control still recovers the log (verified=true,
+S=1.119e3); clippy-neutral (42 pre-existing `-D warnings`, 0 added). One
+unrelated timing-based test (`elliptic_log` numerical-vs-exact
+certification) flaked under parallel-session load and passes in
+isolation — untouched by this change.
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `add_many_lazy_soa_x`
+  (Simd512 + FastCurve): output buffers as the kernel's working arrays;
+  empty-on-failure contract.
+- `suite/src/cryptanalysis/ic_framework/binary_subtract.rs` — the probe
+  scans the block length explicitly (the buffers hold `padded` entries).
+
+**Class:** engineering (instructions fell ~1.1%; the scan's output copies
+are gone and the rare degenerate block's relations are restored;
+algorithm, answer, S and verified replay unchanged). Ratchet: the
+in-memory IC pipeline is ~97.4% fewer instructions per run than increment
+2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
