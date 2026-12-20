@@ -18,10 +18,17 @@ Genus-3 hyperelliptic covers do not beat Pollard rho for prime-field elliptic-cu
 
 From the decomposition study (nb 52, order-14 fold, comb-on engine):
 
-- **Total cost:** `0.120 · N_J^{1/2}` group operations, where `N_J ~ 2^55` is the Jacobian order
-- **Wall time:** `0.079 · N_J^{1/2}` seconds
-- **Base field:** `q ~ 2.6e5 ≈ 2^18`
-- **Measured total:** `0.12 · 2^27.5 ≈ 2^24.4` operations
+- **Base field:** `q ~ 2.6e5 ≈ 2^18`, Jacobian order `N_J ~ 2^55`
+- **Measured total:** `1.267e9` field multiplications `≈ 2^30.24` (median of three seeds)
+- **Measured wall:** `18.40 s` (median)
+- **Matched `rhopa` rho model:** `1.055e10` field multiplications `≈ 2^33.30`, wall `234.25 s`
+- **Hence:** total `0.120×` and wall `0.077×` the matched rho model
+
+Note that `0.120` is a ratio to the rho model, not a coefficient on `N_J^{1/2}`
+(the model is `2^33.30`, while `N_J^{1/2} = 2^27.5`), and the ledger's unit is
+the field multiplication, not the group operation. An earlier revision wrote
+`0.12 · 2^27.5 ≈ 2^24.4` group operations, which understates the measured cost
+by a factor of about 56 and misnames the unit.
 
 This is a **measured improvement** over the Enge–Gaudry walk baseline (total cost 0.18× and 0.15× of walk, wall 0.53× and 0.55×) at nb 42 and nb 44. The order-14 fold is the strongest genus-3 result in this repository.
 
@@ -33,7 +40,11 @@ For a prime-field ECDLP on a curve of order `N_E`:
 - **Prime-field case:** `N_E ≈ q` (the subgroup order is close to the field size for random curves)
 - **Rho cost for prime field:** `q^{1/2} ≈ 2^9` for `q ~ 2^18`
 
-The genus-3 solver's cost is `2^24.4`, which is **`2^15.4` worse** than rho's `2^9` for the same base field.
+In group operations the genus-3 solver's cost is `2^30.24 / 276.1 ≈ 2^22.13`,
+which is **about `2^13` worse** than rho's `2^9` for the same base field. The
+ratio is indicative only: the two sides are costed on different objects (a
+`2^55` Jacobian DLP versus a `2^18` prime-field ECDLP). The obstruction rests on
+the exponent comparison `q^{4/3}` vs `q^{1/2}`, which is unit-independent.
 
 ### Why the transfer fails
 
