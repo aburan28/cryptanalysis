@@ -184,6 +184,20 @@ mod tests {
     use super::*;
 
     #[test]
+    fn real_public_generator_and_target_have_ecc2k130_profile_order() {
+        use crate::binary_ecc::curve::scalar_mul;
+        use num_traits::One;
+        let (curve, p, q) = public_curve_and_target();
+        let order = BigUint::parse_bytes(
+            b"680564733841876926932320129493409985129", 10,
+        ).unwrap();
+        assert!(scalar_mul(&curve, &p, &order) == BinaryPoint::Infinity);
+        assert!(scalar_mul(&curve, &q, &order) == BinaryPoint::Infinity);
+        assert!(scalar_mul(&curve, &p, &BigUint::one()) != BinaryPoint::Infinity);
+        assert!(scalar_mul(&curve, &q, &BigUint::one()) != BinaryPoint::Infinity);
+    }
+
+    #[test]
     fn real_chart_input_satisfies_normalized_equation() {
         let (curve, p, q) = public_curve_and_target();
         let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
