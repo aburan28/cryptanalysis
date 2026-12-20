@@ -638,6 +638,51 @@ factor base, or the pair kernel's per-point overhead fixed).
 ratchet is unchanged at increment 12: ~96.5% fewer instructions per run
 than increment 2 at the profiled size).
 
+## Increment 14 (2026-12-20): cut the unconsumed doubling-calibration loop 20k → 256 samples (PR pending, stacked on increment 12 / PR #3114)
+
+**Question:** the increment-13 inversion census attributed ~40k of the run's
+55,740 field inversions to `calibrate_group` — a 20k-sample sequential
+doubling chain (one inversion per sample, ~780 instructions each ≈ 15.6M
+instructions ≈ 5.9% of the run) measuring `ns_per_double`.
+
+**Change:** the doubling loop's sample count 20,000 → 256. Nothing consumes
+`ns_per_double`: `GroupOps::gae()` counts doubles one-for-one, no
+conversion divides by it, the JSON report does not carry it, and `pin()`
+only rebinds it if the table has a row (it never has). A 256-sample chain
+keeps the struct a real measurement at ~1/80th the cost. `ns_per_add` stays
+at the full 20k samples — every native conversion (lookups, row ops, …)
+divides by it, and therefore S does.
+
+**Measured (degree 23, same toolchain, 3 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 12/13 baseline | 266.4M – 266.9M | 1.119e3 | true |
+| **increment 14** | **250.9M – 251.5M** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~5.8%** | unchanged | |
+
+Cumulative from increment 2: ~7.68B → ~251M ≈ **96.7%**.
+
+**Protocol note:** calibration sample counts are part of the frozen
+pricing protocol; this change is recorded here and in the code comment, on
+the increment-7 precedent (which cut the counts 10×). S is provably
+unaffected: `ns_per_add` (the only calibration input to S, via the native
+conversions) is measured at the unchanged sample count, and the doubling
+loop feeds nothing.
+
+**Correctness:** 88 ic_boundary/ic_run/cli tests pass (including the
+pinning assertions — "pinning must not touch ns_per_add", the moved-units
+check); clippy-neutral (42 pre-existing `-D warnings`, 0 added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_group` doubling
+  loop 20,000 → 256 samples, with the consumption analysis in the comment.
+
+**Class:** engineering (instructions fell ~5.8%; an unconsumed measurement
+loop shrank; algorithm, answer, S and verified replay unchanged). Ratchet:
+the in-memory IC pipeline is ~96.7% fewer instructions per run than
+increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
