@@ -154,15 +154,76 @@ impl StructuredGauss {
 }
 
 impl RelationSolver for StructuredGauss {
-    fn add_row(&mut self, dense: Vec<u64>, mut rhs: u64) -> RowStatus {
+    fn add_row(&mut self, dense: Vec<u64>, rhs: u64) -> RowStatus {
         let m = self.modulus;
         debug_assert_eq!(dense.len(), self.cols);
-        let mut row: Sparse = dense
+        let row: Sparse = dense
             .iter()
             .enumerate()
             .filter(|(_, &v)| v != 0)
             .map(|(c, &v)| (c, v % m))
             .collect();
+        self.add_row_sparse_inner(row, rhs)
+    }
+
+    fn add_row_sparse(&mut self, entries: &[(usize, u64)], rhs: u64) -> RowStatus {
+        // The contract is distinct columns in increasing order with
+        // reduced values; sort defensively and merge duplicates so the
+        // binary searches below stay valid for any caller.
+        let mut row: Sparse = entries.to_vec();
+        row.sort_unstable_by_key(|&(c, _)| c);
+        let m = self.modulus;
+        let mut merged: Sparse = Vec::with_capacity(row.len());
+        for (c, v) in row {
+            match merged.last_mut() {
+                Some((ec, ev)) if *ec == c => {
+                    let s = (*ev + v) % m;
+                    if s != 0 {
+                        *ev = s;
+                    } else {
+                        // Cancelled: drop the entry, the row never held it.
+                        merged.pop();
+                    }
+                }
+                _ => {
+                    let s = v % m;
+                    if s != 0 {
+                        merged.push((c, s));
+                    }
+                }
+            }
+        }
+        self.add_row_sparse_inner(merged, rhs)
+    }
+
+    fn columns(&self) -> usize {
+        self.cols
+    }
+
+    fn pinned(&self, col: usize) -> Option<u64> {
+        let i = self.row_of_pivot[col]?;
+        let row = &self.rows[i];
+        (row.len() == 1 && row[0].0 == col).then_some(self.rhs[i])
+    }
+
+    fn rank(&self) -> usize {
+        self.rows.len()
+    }
+
+    fn dependent(&self) -> u64 {
+        self.dependent
+    }
+
+    fn work(&self) -> (u64, &'static str) {
+        (self.row_ops, "row_ops")
+    }
+}
+
+impl StructuredGauss {
+    /// The body both entry points share: reduce a sparse row against
+    /// the pivots it touches, then pivot, normalise and eliminate.
+    fn add_row_sparse_inner(&mut self, mut row: Sparse, mut rhs: u64) -> RowStatus {
+        let m = self.modulus;
         // Reduce against every pivot the new row touches.  A sparse row
         // touches few, and the reduction adds only the pivot row's
         // non-zeros, so this is the step the structure pays for.
@@ -226,24 +287,6 @@ impl RelationSolver for StructuredGauss {
         self.rows.push(row);
         self.rhs.push(rhs);
         RowStatus::Independent
-    }
-
-    fn pinned(&self, col: usize) -> Option<u64> {
-        let i = self.row_of_pivot[col]?;
-        let row = &self.rows[i];
-        (row.len() == 1 && row[0].0 == col).then_some(self.rhs[i])
-    }
-
-    fn rank(&self) -> usize {
-        self.rows.len()
-    }
-
-    fn dependent(&self) -> u64 {
-        self.dependent
-    }
-
-    fn work(&self) -> (u64, &'static str) {
-        (self.row_ops, "row_ops")
     }
 }
 

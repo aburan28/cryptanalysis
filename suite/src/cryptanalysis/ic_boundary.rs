@@ -5042,6 +5042,23 @@ pub struct PipelineOutcome {
 pub trait RelationSolver {
     /// Add a relation row over `Z/rZ` with right-hand side `rhs`.
     fn add_row(&mut self, row: Vec<u64>, rhs: u64) -> RowStatus;
+    /// Add a relation given as its non-zero `(column, value)` entries,
+    /// in increasing column order, with distinct columns and values
+    /// already reduced mod `r`.  The index-calculus relation phase
+    /// produces rows with a couple of non-zeros over thousands of
+    /// columns; a solver that stores sparsely takes the entries
+    /// directly and skips the dense conversion scan.  The default
+    /// materialises the dense row, so a dense solver loses nothing
+    /// but gains nothing either.
+    fn add_row_sparse(&mut self, entries: &[(usize, u64)], rhs: u64) -> RowStatus {
+        let mut row = vec![0u64; self.columns()];
+        for &(c, v) in entries {
+            row[c] = v;
+        }
+        self.add_row(row, rhs)
+    }
+    /// The width of the relation rows this solver accepts.
+    fn columns(&self) -> usize;
     /// The value of column `col`, once the matrix determines it.
     fn pinned(&self, col: usize) -> Option<u64>;
     fn rank(&self) -> usize;
@@ -5055,6 +5072,9 @@ pub trait RelationSolver {
 impl RelationSolver for IncrementalGauss {
     fn add_row(&mut self, row: Vec<u64>, rhs: u64) -> RowStatus {
         IncrementalGauss::add_row(self, row, rhs)
+    }
+    fn columns(&self) -> usize {
+        self.cols
     }
     fn pinned(&self, col: usize) -> Option<u64> {
         IncrementalGauss::pinned(self, col)
@@ -5215,12 +5235,13 @@ fn draw_pool_offset<G: CountedGroup>(
 
 /// A key for the column part of a row: the same for two relations with
 /// the same summand columns and coefficients, whatever their target.
-fn column_part_key(row: &[u64]) -> u64 {
+/// The non-zero `(column, value)` entries of a relation row, in
+/// increasing column order, hashed the way the dense column scan used
+/// to hash them: the same mix sequence, without materialising the row.
+fn column_part_key_sparse(entries: &[(usize, u64)]) -> u64 {
     let mut acc = 0x9E37_79B9_7F4A_7C15u64;
-    for (c, &v) in row.iter().enumerate() {
-        if v != 0 {
-            acc = mix(acc ^ mix((c as u64) << 32 ^ v));
-        }
+    for &(c, v) in entries {
+        acc = mix(acc ^ mix((c as u64) << 32 ^ v));
     }
     acc
 }
@@ -5524,30 +5545,39 @@ pub fn collect_and_solve_with<G: CountedGroup, L: RelationSolver + ?Sized>(
         };
         found += 1;
         let la_start = Instant::now();
-        let mut row = vec![0u64; cols];
+        // The relation's non-zero entries, merged per column. A sum of
+        // two points of one signed orbit is a single-column row, and two
+        // of those on one column pin the logarithm by themselves. The
+        // solver's sparse path takes the entries directly, skipping the
+        // dense conversion scan over the untouched columns.
+        let mut entries: Vec<(usize, u64)> = Vec::with_capacity(summands.len() + 1);
         for &i in &summands {
             let c = fb.col_of[i];
-            row[c] = addmod(row[c], fb.coef_of[i], r);
+            match entries.iter_mut().find(|e| e.0 == c) {
+                Some((_, ev)) => *ev = addmod(*ev, fb.coef_of[i], r),
+                None => entries.push((c, fb.coef_of[i])),
+            }
         }
-        // How many columns the row touches: with orbit columns a sum of
-        // two points of one signed orbit is a single-column row, and two
-        // of those on one column pin the logarithm by themselves.
-        let support = row[..d_col].iter().filter(|&&c| c != 0).count();
+        entries.sort_unstable_by_key(|&(c, _)| c);
+        // A column whose summands cancel is a zero entry: drop it, the
+        // dense form never held it.
+        entries.retain(|&(_, v)| v != 0);
+        let support = entries.len();
         match support {
             1 => single_column_rows += 1,
             2 => two_column_rows += 1,
             _ => {}
         }
         let repeated = column_parts
-            .insert(column_part_key(&row[..d_col]), ())
+            .insert(column_part_key_sparse(&entries), ())
             .is_some();
         if repeated {
             repeated_column_rows += 1;
         }
         // h·a + h·b·d = Σ coef·x  ⇒  Σ coef·x − h·b·d = h·a
-        row[d_col] = submod(0, mulmod(h_mod, b, r), r);
+        entries.push((d_col, submod(0, mulmod(h_mod, b, r), r)));
         let rhs = mulmod(h_mod, a, r);
-        match matrix.add_row(row, rhs) {
+        match matrix.add_row_sparse(&entries, rhs) {
             RowStatus::Inconsistent => {
                 la_ns += la_start.elapsed().as_nanos() as u64;
                 la.count("inconsistent", 1);
@@ -6076,16 +6106,23 @@ impl<'c, E: Copy + PartialEq, L: RelationSolver + ?Sized> Commit<'c, E, L> {
         };
         self.found += 1;
         let la_start = Instant::now();
-        let mut row = vec![0u64; self.cols];
+        // The relation's non-zero entries, merged per column — see the
+        // matching site in `collect_and_solve_with` for the rationale.
+        let mut entries: Vec<(usize, u64)> = Vec::with_capacity(summands.len() + 1);
         for &i in &summands {
             let c = self.fb.col_of[i];
-            row[c] = addmod(row[c], self.fb.coef_of[i], r);
+            match entries.iter_mut().find(|e| e.0 == c) {
+                Some((_, ev)) => *ev = addmod(*ev, self.fb.coef_of[i], r),
+                None => entries.push((c, self.fb.coef_of[i])),
+            }
         }
+        entries.sort_unstable_by_key(|&(c, _)| c);
+        entries.retain(|&(_, v)| v != 0);
         // How many columns the row touches: with orbit columns a sum of
         // two points of one signed orbit is a single-column row, and two
         // of those on one column pin the logarithm by themselves.
         let d_col = self.d_col;
-        let support = row[..d_col].iter().filter(|&&c| c != 0).count();
+        let support = entries.len();
         match support {
             1 => self.single_column_rows += 1,
             2 => self.two_column_rows += 1,
@@ -6093,15 +6130,15 @@ impl<'c, E: Copy + PartialEq, L: RelationSolver + ?Sized> Commit<'c, E, L> {
         }
         let repeated = self
             .column_parts
-            .insert(column_part_key(&row[..d_col]), ())
+            .insert(column_part_key_sparse(&entries), ())
             .is_some();
         if repeated {
             self.repeated_column_rows += 1;
         }
         // h·a + h·b·d = Σ coef·x  ⇒  Σ coef·x − h·b·d = h·a
-        row[d_col] = submod(0, mulmod(self.h_mod, t.b, r), r);
+        entries.push((d_col, submod(0, mulmod(self.h_mod, t.b, r), r)));
         let rhs = mulmod(self.h_mod, t.a, r);
-        match self.matrix.add_row(row, rhs) {
+        match self.matrix.add_row_sparse(&entries, rhs) {
             RowStatus::Inconsistent => {
                 self.la_ns += la_start.elapsed().as_nanos() as u64;
                 self.la.count("inconsistent", 1);
