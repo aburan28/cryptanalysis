@@ -840,15 +840,27 @@ pub fn project_recover_series<'a>(
     }
     let mut acc = F2Series::zero(ctx, len);
     let total = 1usize << s0;
+    // Precompute the two Lagrange-basis series per column once instead of
+    // recomputing the denominator inverse for every branch mask.
+    let mut basis: Vec<[F2Series<'a>; 2]> = Vec::with_capacity(s0);
+    for i in 0..s0 {
+        let b_false = project_basis_series(
+            ctx, &y0[i], &ys[i][1], &ys[i][0], false, len,
+        )?;
+        let b_true = project_basis_series(
+            ctx, &y0[i], &ys[i][1], &ys[i][0], true, len,
+        )?;
+        basis.push([b_false, b_true]);
+    }
     for mask in 0..total {
-        let mut bits = vec![false; s0];
-        for (i, b) in bits.iter_mut().enumerate() {
-            *b = ((mask >> i) & 1) == 1;
-        }
-        let weight = project_weight_series(ctx, y0, ys, &bits, len)?;
         let value = &branches[mask];
         if value.len() != len {
             return Err("project branch value length mismatch".into());
+        }
+        let mut weight = F2Series::one(ctx, len);
+        for i in 0..s0 {
+            let b = usize::from(((mask >> i) & 1) == 1);
+            weight = weight.mul(&basis[i][b]);
         }
         acc = acc.add(&weight.mul(value));
     }
