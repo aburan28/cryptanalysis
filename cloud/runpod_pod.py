@@ -190,9 +190,21 @@ def pod_body(args, keys, extra_env=None, gpu_id=None):
 
 
 def ssh_args(pod):
-    direct = (pod.get("ssh") or {}).get("direct") or {}
+    ssh = pod.get("ssh") or {}
+    direct = ssh.get("direct") or {}
     host, port = direct.get("host"), direct.get("port")
     if not host or not port:
+        # Community-cloud pods are often reachable only through the platform
+        # ssh proxy; its username embeds the pod id.
+        proxy = ssh.get("proxy") or {}
+        host, port = proxy.get("host"), proxy.get("port")
+        if host and port and proxy.get("username"):
+            return ["ssh", "-i", str(key_path()), "-p", str(port),
+                    "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
+                    "-o", "StrictHostKeyChecking=no",
+                    "-o", "UserKnownHostsFile=/dev/null", "-o", "LogLevel=ERROR",
+                    "-o", "ServerAliveInterval=30",
+                    f"{proxy['username']}@{host}"]
         sys.exit(f"{pod.get('name')}: no public ssh port yet")
     # Host keys are regenerated at every container start, so they cannot be pinned.
     return ["ssh", "-i", str(key_path()), "-p", str(port), "-o", "IdentitiesOnly=yes",
@@ -227,8 +239,10 @@ def create(args, extra_env=None):
         pod = api("GET", f"{REST}/pods/{pod['id']}")
         if pod.get("status") == "ERROR":
             sys.exit(f"{pod['id']}: pod entered ERROR; `down` it and retry")
-        direct = (pod.get("ssh") or {}).get("direct") or {}
-        if direct.get("host") and direct.get("port"):
+        ssh = pod.get("ssh") or {}
+        routable = ((ssh.get("direct") or {}).get("host")
+                    or ((ssh.get("proxy") or {}).get("username")))
+        if routable:
             probe = subprocess.run([*ssh_args(pod), "-o", "ConnectTimeout=10", "true"],
                                    capture_output=True, check=False)
             if probe.returncode == 0:
