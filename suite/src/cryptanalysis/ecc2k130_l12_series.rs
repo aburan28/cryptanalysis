@@ -305,6 +305,27 @@ mod tests {
     use crate::binary_ecc::f2m::IrreduciblePoly;
 
     #[test]
+    fn series_eval_at_one_and_scalar_agree_on_truncated_polynomial() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let coeffs = vec![
+            F2mElement::from_biguint(&num_bigint::BigUint::from(3u8), 8),
+            F2mElement::from_biguint(&num_bigint::BigUint::from(5u8), 8),
+            F2mElement::from_biguint(&num_bigint::BigUint::from(9u8), 8),
+        ];
+        let f = F2Series::from_coeffs(ctx, coeffs);
+        assert_eq!(f.eval_at(&ctx.one()), f.eval_at_one());
+        let x = F2mElement::from_biguint(&num_bigint::BigUint::from(7u8), 8);
+        let x2 = ctx.square(&x);
+        let expected = ctx.add(
+            &ctx.add(&f.coeff[0], &ctx.mul(&f.coeff[1], &x)),
+            &ctx.mul(&f.coeff[2], &x2),
+        );
+        assert_eq!(f.eval_at(&x), expected);
+    }
+
+    #[test]
     fn series_inverse_and_theta_specialize_at_t_zero() {
         let irr = IrreduciblePoly::deg_8();
         let ctx = F2Ctx {
