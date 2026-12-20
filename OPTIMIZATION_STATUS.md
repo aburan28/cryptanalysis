@@ -523,7 +523,7 @@ work vectorises eight lanes at a time; algorithm, answer, S and verified
 replay unchanged). Ratchet: the in-memory IC pipeline is ~96.4% fewer
 instructions per run than increment 2 at the profiled size.
 
-## Increment 14 (2026-12-20): sparse relation insertion in the LA path (PR pending, stacked on increment 11 / PR #3109)
+## Increment 14 (2026-12-20): sparse relation insertion in the LA path (PR #3115, stacked on increment 11 / PR #3109)
 
 **Question:** after increment 11, what does the relation-linear-algebra insertion
 path still pay? The boundary pipeline scanned every row densely per insertion
