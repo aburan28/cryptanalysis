@@ -1056,7 +1056,7 @@ allocation is gone; algorithm, answer, S and verified replay unchanged).
 Ratchet: the in-memory IC pipeline is ~97.6% fewer instructions per run
 than increment 2 at the profiled size.
 
-## Increment 23 (2026-12-20): the relation commit computes its column-part key from the touched columns (PR pending, stacked on increment 22 / PR #3127)
+## Increment 23 (2026-12-20): the relation commit computes its column-part key from the touched columns (PR #3130, stacked on increment 22 / PR #3127)
 
 **Question:** the collect closure's 6% self-time was dominated (annotate:
 36% of the closure on one loop) by `column_part_key` — per relation, a
