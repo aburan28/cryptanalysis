@@ -79,7 +79,12 @@ controls, exact ranks and two byte-identical reports.
 - Static two-chord native replay is implemented and qualified:14 Rust crate tests and4 existing Python
   emitter tests pass; full planted circuit witness replay passes and a corrupted auxiliary assignment is
   rejected. Rust1.78 all-target check passes. Strict Clippy retains five pre-existing library findings and
-  none in the new replay binary. No SAT solver run has occurred. `[pcc:unverified]`
+  none in the new replay binary. Qualification preceded any SAT solver run. `[pcc:unverified]`
+- First static invocation baseline planted returned SAT with selector0x2eddf, native4101-clause/group replay
+  passed, and the blocked-selector continuation was UNSAT with independent DRAT verification. Baseline
+  counters decisions403, conflicts1070, propagations781. Compact planted hit the300-second limit with
+  decisions8215419, conflicts2526635 and propagations1254444688, returning UNKNOWN; invocation1 is unresolved.
+  `[pcc:unverified]`
 - Baseline binary SHA-256 `fc852a5e663e2aa897bd961d74b9c4e7f86cb9ddc10d8555570eb1cf8cdd5f08`;
   replay binary `a80878067c8416fb8613195a1fbb339c6ac479562a6d5ea65644b25c1d773eeb`; CaDiCaL2.1.3
   binary `4acf586001aa286dff6e1a390a273023c3160f0175aba2693e3e6a0065089e70`; drat-trim binary
@@ -117,8 +122,12 @@ panels remain finite machinery controls, not evidence for the paper's asymptotic
 
 ## Runs in flight
 
-None. Both frozen F67 reports completed52/52 and separate replay accepted both. No paid job or external pod
-is active.
+Static two-chord invocations are running locally with the pinned solver:
+- task `bash-p0558rfs`, PID3993180, output `raw/static-two-chord-s5/run1`;
+- task `bash-d5ubbzd4`, PID4054301, output `raw/static-two-chord-s5/run2`.
+Each has eight solves with the frozen per-solve limits. Baseline planted replay/uniqueness passed in run1;
+compact planted remains in flight. Inspect both `summary.json` files, native replay and DRAT logs, then compare
+result codes and operation counters. No paid job or external pod is active.
 
 ## Stop and success conditions
 
