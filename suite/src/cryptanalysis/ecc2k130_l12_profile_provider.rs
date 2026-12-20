@@ -536,6 +536,38 @@ pub fn system_evaluate(
     Ok(out)
 }
 
+/// Scalar Project weight at a guarded interpolation node.  This is the
+/// pointwise form of `project_weight_series` when each ordinate branch is
+/// evaluated by `guard K` at `node`.
+pub fn project_weight_at_node(
+    ctx: F2Ctx<'_>,
+    y0: &[F2mElement],
+    ys: &[[F2Series<'_>; 2]],
+    branch: &[bool],
+    node: &F2mElement,
+    precision_k: usize,
+) -> Result<F2mElement, String> {
+    if y0.len() != ys.len() || branch.len() != ys.len() {
+        return Err("project_weight_at_node shape mismatch".into());
+    }
+    let mut acc = ctx.one();
+    for i in 0..y0.len() {
+        let y_false = eval_series_guarded_at_node(ctx, &ys[i][0], node, precision_k);
+        let y_true = eval_series_guarded_at_node(ctx, &ys[i][1], node, precision_k);
+        let numerator = if branch[i] {
+            ctx.add(&y0[i], &y_false)
+        } else {
+            ctx.add(&y_true, &y0[i])
+        };
+        let denominator = ctx.add(&y_true, &y_false);
+        if denominator.is_zero() {
+            return Err("project_weight_at_node: zero branch denominator".into());
+        }
+        acc = ctx.mul(&acc, &ctx.mul(&numerator, &ctx.inv(&denominator)));
+    }
+    Ok(acc)
+}
+
 /// Lean `Project.recover`: evaluate the truncated polynomial
 /// `sum_eps weight_eps * branchValue_eps` at the destination `T = 1` by
 /// summing its coefficients.
@@ -1136,6 +1168,14 @@ mod tests {
         for i in 1..len { assert!(rec_y.coeff[i].is_zero()); }
         let rec_y_one = project_recover_at_one(ctx, &ys0, &ys, &branches_y, len).unwrap();
         assert_eq!(rec_y_one, ys0[1]);
+        let node = F2mElement::from_biguint(&BigUint::from(2u8), 8);
+        let mut wsum = ctx.zero();
+        for m in 0..4usize {
+            let bits = [m & 1 == 1, m & 2 == 2];
+            let w = project_weight_at_node(ctx, &ys0, &ys, &bits, &node, 2).unwrap();
+            wsum = ctx.add(&wsum, &w);
+        }
+        assert_eq!(wsum, ctx.one());
     }
 
     #[test]
