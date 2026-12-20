@@ -2114,6 +2114,37 @@ mod tests {
         ).unwrap();
         assert_eq!(packed_system, direct_system);
         assert_eq!(packed_system, sys2);
+
+        // Scaled real prefix edge terms from the length-one odd digit chain
+        // (still an ordinary net factor plus a regular quotient factor).
+        use crate::cryptanalysis::ecc2k130_l12_digits::split_odd_digit_chain;
+        use crate::cryptanalysis::ecc2k130_l12_edges::build_edge_terms;
+        let chain = split_odd_digit_chain(&BigUint::from(1u8), cols.b);
+        let edges = build_edge_terms(&cols, cols.d, &chain, false).unwrap();
+        assert!(!edges.is_empty());
+        let external = crate::cryptanalysis::ecc2k130_l12_profile_provider::external_column_bases(
+            ctx, &mut enet, &cols,
+        ).unwrap();
+        let direct_edges = family_branch_box_values(
+            ctx, &data, &anchor, &edges, &bx, 2, &external,
+        ).unwrap();
+        let packed_edges = packed_family_branch_box_values(
+            ctx, &data, &anchor, &cols, &mut enet, &edges, &bx, 1, 1, 2,
+        ).unwrap();
+        assert_eq!(packed_edges.len(), direct_edges.len());
+        for m in 0..packed_edges.len() {
+            assert_eq!(packed_edges[m].coeff, direct_edges[m].coeff, "edge prefix branch {m}");
+        }
+        let ys2 = build_family_branch_ordinates(
+            ctx, &data, &anchor, &data.marks[0].zeta, 2,
+        ).unwrap();
+        let packed_edge_dest = project_recover_at_one(
+            ctx, &y0, &ys2, &packed_edges, 2,
+        ).unwrap();
+        let direct_edge_dest = project_recover_at_one(
+            ctx, &y0, &ys2, &direct_edges, 2,
+        ).unwrap();
+        assert_eq!(packed_edge_dest, direct_edge_dest);
     }
 
     #[test]
