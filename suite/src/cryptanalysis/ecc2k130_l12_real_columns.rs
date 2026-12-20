@@ -196,6 +196,43 @@ mod tests {
     }
 
     #[test]
+    fn chart_input_handles_nonzero_quadratic_coefficient() {
+        use crate::binary_ecc::curve::BinaryCurve;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let a2 = F2mElement::from_biguint(&num_bigint::BigUint::from(1u8), 8);
+        let b = F2mElement::one(8);
+        let curve = BinaryCurve {
+            m: 8,
+            irreducible: irr.clone(),
+            a: a2.clone(),
+            b: b.clone(),
+            generator: BinaryPoint::Infinity,
+            order: BigUint::zero(),
+            cofactor: BigUint::one(),
+        };
+        let mut points = Vec::new();
+        for xi in 1u64..256 {
+            let x = F2mElement::from_biguint(&BigUint::from(xi), 8);
+            let x2 = ctx.square(&x);
+            for yi in 0u64..256 {
+                let y = F2mElement::from_biguint(&BigUint::from(yi), 8);
+                let lhs = ctx.add(&ctx.square(&y), &ctx.mul(&x, &y));
+                let rhs = ctx.add(&ctx.add(&ctx.mul(&x2, &x), &ctx.mul(&a2, &x2)), &b);
+                if lhs == rhs {
+                    points.push(BinaryPoint::Affine { x: x.clone(), y });
+                    break;
+                }
+            }
+            if points.len() == 2 { break; }
+        }
+        let chart = chart_input_from_points(ctx, &curve, &points[0], &points[1]).unwrap();
+        assert!(!chart.a.is_zero());
+        assert!(!chart.s.is_zero());
+        assert!(!chart.x.is_zero());
+    }
+
+    #[test]
     fn net_matches_chart_grid_rule_on_scaled_curve() {
         use num_bigint::BigUint;
         use num_traits::One;
