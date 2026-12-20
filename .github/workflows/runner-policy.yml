@@ -3,6 +3,8 @@ name: Runner policy
 # self-hosted fleets, selectable with the RUNS_ON repository variable.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - '.github/workflows/**'
@@ -27,7 +29,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /.github/workflows/
+            /.github/workflows/**
             /.github/actionlint.yaml
             /.github/scripts/check_runner_labels.py
             /.github/scripts/test_check_runner_labels.py

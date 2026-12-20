@@ -142,7 +142,7 @@ jobs:
         run: test "$QUALIFICATION_RESULT" = success
   hardware:
     if: github.event_name == 'workflow_dispatch' && inputs.hardware_runner != ''
-    runs-on: ${{ inputs.hardware_runner || 'ubuntu-24.04' }}
+    runs-on: ${{ inputs.hardware_runner || (vars.RUNS_ON || 'wrx90') }}
     timeout-minutes: 45
     env:
       CERTICOM_TEST_BACKEND: ${{ inputs.hardware_backend }}
