@@ -15,7 +15,9 @@ and 5 over odd finite fields needs independent review.
 
 The [last characteristic-three calculation](../proofs/abstract_descent/POSITIVE.md)
 links the earlier reductions. Its GAP search leaves two direct products
-excluded in the text. Lean covers arithmetic subclaims only.
+excluded in the text. A [self-audit](../proofs/abstract_descent/POSITIVE-AUDIT.md)
+reproduced the numerical rows and checked the order 1440 reduction.
+Lean covers arithmetic subclaims only.
 
 ## What would unblock it
 

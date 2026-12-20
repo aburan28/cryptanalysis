@@ -145,6 +145,9 @@ bijectively to the original ones since each preimage has order 18
 and a unique Sylow-three subgroup. Its action is faithful. The
 kernel of Aut(G) → Aut(G/K) has exponent dividing two, since an
 element can only acquire a central sign and the sign itself is fixed.
+More explicitly, an automorphism in the kernel sends each g to
+g k(g), where k(g) lies in the central K=C₂. It fixes K pointwise,
+so its square fixes every g.
 Thus the order-15 condition persists. This reduction accounts for
 the missing order 1440 in the library loop.
 
