@@ -297,7 +297,7 @@ pub fn profile_box_resource(
     let mut max_variables = 0usize;
     let mut min_vol: Option<BigUint> = None;
     let mut max_vol: Option<BigUint> = None;
-    let mut max_axis = 0u64;
+    let mut max_axis = bx.axes.iter().copied().max().unwrap_or(0);
     for term in &terms {
         let q = term.quotients.len();
         let modes = 4usize.checked_pow(q as u32)
