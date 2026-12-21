@@ -28,7 +28,7 @@ Can a **non-generic** algebraic structure that exists on **every** strictly ordi
    - Non-anomalous ($r \neq p$) and non-supersingular ($t = p + 1 - r \not\equiv 0 \pmod p$);
    - MOV embedding degree $k_{\text{emb}} > 20$ (i.e. $p^k \not\equiv 1 \pmod r$ for $1 \le k \le 20$).
 2. **Relation Semantics:**
-   - Full-point signed 3-summand relations $[u_t]G = \varepsilon_a P_a + \varepsilon_b P_b + \varepsilon_c P_c$ ($\varepsilon_a, \varepsilon_b, \varepsilon_c \in \{\pm 1\}$), verified on-curve in $E(\mathbb{F}_p)$ before admission.
+   - Full-point signed 3-summand relations $[u_t]G = \varepsilon_a P_a + \varepsilon_b P_b + \varepsilon_c P_c$ ($\varepsilon_a, \varepsilon_b, \varepsilon_c \in \{\pm 1\}$), checked on-curve in $E(\mathbb{F}_p)$ before admission `[pcc:unverified]`.
    - Mapped canonically into the $U$-column unknown space over $\mathbb{F}_r$:
      - `CubicFiberIC` (Depth-1): $K$ disjoint fibers, $M = 3K$ points, $U = 2K$ unknowns; $P_{k,2} \mapsto -(P_{k,0} + P_{k,1})$.
      - `CubicSecantTreeIC` (Depth-2): $K$ disjoint 7-point trees (horizontal root fiber + two $\lambda = 1$ secant children), $M = 7K$ points, $U = 4K$ unknowns; each dependent point expands linearly into at most 3 unknowns.
@@ -79,5 +79,5 @@ Amortized $N$-target cost per target: `amortized(N) = offline_total / N + mean_o
 - **P4 (Cube-Root Online Exponent & Honest Cold Gap to Pollard $\rho$):**
   - Empirical online scaling exponent $\hat{\beta}_{\text{online}} \in [0.25, 0.42]$ (consistent with $1/3$).
   - Empirical cold scaling exponent $\hat{\beta}_{\text{cold}} \in [0.58, 0.78]$ (consistent with $2/3$, strictly above Pollard $\rho$'s $1/2$).
-  - Multi-target crossover $N^*(p)$ scales as $\Theta(p^{1/6})$ and is finite whenever online cost beats matched Pollard $\rho$.
+  - Multi-target crossover $N^*(p)$ scales as $\Theta(p^{1/6})$ and is finite whenever online cost is below matched Pollard $\rho$ `[pcc:unverified]`.
 - **Evidence Taxonomy:** Any gain of `CubicFiberIC` over `StandardCube3IC` is classified strictly as a **constant-factor non-generic IC improvement** (and **amortized multi-target cube-root online descent**); cold $N = 1$ does **not** beat Pollard $\rho$ asymptotically and makes **no** security claim against 256-bit curves.
