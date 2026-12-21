@@ -38,6 +38,12 @@ pub struct BinarySubtractOracle {
     /// `x_index` (the same map the per-point membership probe uses). A sum
     /// abscissa at or above this is a guaranteed miss, so the probe is skipped.
     abscissa_bound: u64,
+    /// Increment 33: out-of-bound mask of the current block — bit `i` set
+    /// ⟺ lane `i`'s sum abscissa is at or above `abscissa_bound` (a
+    /// guaranteed miss).  Filled by the vectorised kernel path; the probe
+    /// scan skips the out-of-bound lanes in bulk instead of comparing one
+    /// per lane.  Padding lanes' bits are forced set by the producer.
+    bound_mask: Vec<u64>,
 }
 
 impl Default for BinarySubtractOracle {
@@ -65,6 +71,7 @@ impl BinarySubtractOracle {
             completed: 0,
             point_tests: 0,
             abscissa_bound: u64::MAX,
+            bound_mask: Vec::new(),
         }
     }
 }
@@ -166,6 +173,7 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
         self.soa = self.minus.iter().all(|p| !p.infinity);
         self.sums.clear();
         self.slopes.clear();
+        self.bound_mask.clear();
         // Capacity, not contents, is reusable across targets. First-use kernel
         // scratch growth still occurs inside the charged decomposition phase.
         self.sums.reserve(self.block.min(fb.points.len()));
@@ -235,19 +243,29 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
             let to = (from + self.block).min(self.minus.len());
             self.sums.clear();
             self.slopes.clear();
+            // Increment 33: the vectorised path also fills the out-of-bound
+            // mask (bit `i` ⟺ the sum abscissa is at or above the bound, a
+            // guaranteed miss), so the probe scan skips those lanes in bulk
+            // instead of one compare per lane.  A degenerate block falls
+            // back to the full path and the per-lane loop.
+            let mut simd = false;
             if self.lazy && self.soa {
                 // Increment 11: vectorised extraction from the prepared
                 // structure-of-arrays copies.  A degenerate block (a sum
                 // abscissa equal to the target's) falls back to the full
                 // path, which completes degenerate sums one by one.
-                if !curve.add_many_lazy_soa(
+                if curve.add_many_lazy_soa(
                     target,
                     &self.minus_x[from..to],
                     &self.minus_y[from..to],
                     &mut self.sums,
                     &mut self.slopes,
                     &mut self.scratch,
+                    abscissa_bound,
+                    &mut self.bound_mask,
                 ) {
+                    simd = true;
+                } else {
                     curve.add_many_lazy(
                         target,
                         &self.minus[from..to],
@@ -275,25 +293,65 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
             ops.adds += (to - from) as u64;
             self.blocks += 1;
             self.lanes += (to - from) as u64;
-            for (offset, &sum) in self.sums.iter().enumerate() {
-                let full = if self.lazy && !sum.infinity {
-                    self.x_tests += 1;
+            if simd {
+                // Every lane of this block is affine (degenerate blocks fell
+                // back), so every lane is x-tested: the counters charge them
+                // in bulk, and only lanes whose mask bit is clear are probed.
+                // Bit order is lane order, so the first hit is the per-lane
+                // loop's first hit.
+                let n = to - from;
+                self.x_tests += n as u64;
+                counters.lookups += n as u64;
+                for (wi, &wv) in self.bound_mask.iter().enumerate() {
+                    let mut bits = !wv;
+                    while bits != 0 {
+                        let bit = bits.trailing_zeros() as usize;
+                        bits &= bits - 1;
+                        let offset = wi * 64 + bit;
+                        let sum = self.sums[offset];
+                        if !fb.x_index.contains_key(&sum.x) {
+                            continue;
+                        }
+                        let slope = self.slopes[offset];
+                        if slope != crate::cryptanalysis::koblitz_fast::FastCurve::LAZY_DONE {
+                            self.completed += 1;
+                        }
+                        let full = curve.finish_lazy(target, sum, slope);
+                        self.point_tests += 1;
+                        counters.lookups += 1;
+                        if let Some(j) = fb.index_of_key(ctx.group.key(&full)) {
+                            // The per-lane loop's accounting stops at the
+                            // hit: lanes past it in this block were computed
+                            // by the kernel but never tested, so the bulk
+                            // charge gives back exactly those.
+                            let past = (n - offset - 1) as u64;
+                            self.x_tests -= past;
+                            counters.lookups -= past;
+                            return Some(vec![from + offset, j]);
+                        }
+                    }
+                }
+            } else {
+                for (offset, &sum) in self.sums.iter().enumerate() {
+                    let full = if self.lazy && !sum.infinity {
+                        self.x_tests += 1;
+                        counters.lookups += 1;
+                        if sum.x >= abscissa_bound || !fb.x_index.contains_key(&sum.x) {
+                            continue;
+                        }
+                        let slope = self.slopes[offset];
+                        if slope != crate::cryptanalysis::koblitz_fast::FastCurve::LAZY_DONE {
+                            self.completed += 1;
+                        }
+                        curve.finish_lazy(target, sum, slope)
+                    } else {
+                        sum
+                    };
+                    self.point_tests += 1;
                     counters.lookups += 1;
-                    if sum.x >= abscissa_bound || !fb.x_index.contains_key(&sum.x) {
-                        continue;
+                    if let Some(j) = fb.index_of_key(ctx.group.key(&full)) {
+                        return Some(vec![from + offset, j]);
                     }
-                    let slope = self.slopes[offset];
-                    if slope != crate::cryptanalysis::koblitz_fast::FastCurve::LAZY_DONE {
-                        self.completed += 1;
-                    }
-                    curve.finish_lazy(target, sum, slope)
-                } else {
-                    sum
-                };
-                self.point_tests += 1;
-                counters.lookups += 1;
-                if let Some(j) = fb.index_of_key(ctx.group.key(&full)) {
-                    return Some(vec![from + offset, j]);
                 }
             }
         }
