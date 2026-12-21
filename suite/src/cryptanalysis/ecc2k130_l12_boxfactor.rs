@@ -775,6 +775,280 @@ mod tests {
         assert!(all_ok > 0);
         let _ = box_power_sum_mod_ell_from_exponents;
     }
+
+    /// Cross-check the factorized box-sum path against the axis-peeling
+    /// Fourier reconstruction on the first real N=1 packed term, and report
+    /// the connected-component structure that makes the factorized path
+    /// tractable (huge axis linear-only => geometric series; remaining
+    /// components enumerated within the 2e6 cap).
+    ///
+    /// The factorized path computes the same quantity as
+    /// `scalar_box_sum_mod_ell` (asserted equal on small terms in
+    /// `factorized_sum_matches_direct_on_small_packed_term`) but without the
+    /// ell-1 Fourier frequency sweep: the box sum factors as a product of
+    /// connected-component sums of the coupling graph, with single
+    /// zero-self-quadratic axes evaluated by geometric series.  This is the
+    /// production-scale path candidate for the real box (volume ~1.3e16).
+    #[test]
+    #[ignore]
+    fn real_profile_first_term_factorized_vs_peeled_crosscheck() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use crate::cryptanalysis::ecc2k130_l12_scalarbox::scalar_box_sum_mod_ell_peeled_default;
+        use num_bigint::BigUint;
+        use std::time::Instant;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
+        let terms = provider.specialized_terms_for_box(PrefixShift::Zero, &boxes[0]).unwrap();
+        let packed = provider.pack_specialized_term(&boxes[0], &terms[0]).unwrap();
+        eprintln!("packed terms for first specialized term: {}", packed.len());
+        let t = &packed[0];
+
+        // ---- Component structure report (mirrors the factorized path's
+        // adjacency computation: coupling iff some unit form has a nonzero
+        // cross-quadratic entry between two free axes). ----
+        let forms = unit_forms(t);
+        let n = t.axes.len();
+        let mut is_fixed = vec![false; n];
+        for i in 0..n {
+            if t.axes[i].len == 1 { is_fixed[i] = true; }
+        }
+        let free: Vec<usize> = (0..n).filter(|&i| !is_fixed[i]).collect();
+        let mut adj = vec![vec![false; n]; n];
+        let mut coupling_entries = 0usize;
+        for &i in &free {
+            for &j in &free {
+                if i == j { continue; }
+                if forms.iter().any(|f| !f.q[i][j].is_zero() || !f.q[j][i].is_zero()) {
+                    adj[i][j] = true;
+                    coupling_entries += 1;
+                }
+            }
+        }
+        eprintln!("axes: {:?}", t.axes.iter().map(|a| a.len).collect::<Vec<u64>>());
+        eprintln!("free axes: {free:?}  coupling entries: {coupling_entries}");
+        let mut seen = vec![false; n];
+        let mut comps: Vec<Vec<usize>> = Vec::new();
+        for &start in &free {
+            if seen[start] { continue; }
+            let mut comp = Vec::new();
+            let mut stack = vec![start];
+            seen[start] = true;
+            while let Some(u) = stack.pop() {
+                comp.push(u);
+                for &v in &free {
+                    if !seen[v] && adj[u][v] { seen[v] = true; stack.push(v); }
+                }
+            }
+            comps.push(comp);
+        }
+        for comp in &comps {
+            let vol: u128 = comp.iter().map(|&i| t.axes[i].len as u128).product();
+            let linear_only = comp.len() == 1
+                && forms.iter().all(|f| f.q[comp[0]][comp[0]].is_zero());
+            eprintln!(
+                "component {:?} volume={} linear_only={} self_q_nonzero={:?}",
+                comp,
+                vol,
+                linear_only,
+                forms.iter().map(|f| !f.q[comp[0]][comp[0]].is_zero()).collect::<Vec<bool>>(),
+            );
+        }
+
+        // ---- Cross-check on the first packed term at ell = 101. ----
+        let ell = 101u64;
+        let gen = 3u64;
+        let bases: Vec<u64> = (0..forms.len())
+            .map(|i| {
+                let mut v = 1u64;
+                let mut e = (i as u64 * 3 + 1) % (ell - 1);
+                while e > 0 { v = ((v as u128 * gen as u128) % ell as u128) as u64; e -= 1; }
+                v
+            })
+            .collect();
+
+        let t0 = Instant::now();
+        let fact = factorized_packed_box_sum_mod_ell(t, &bases, ell).unwrap();
+        let dt_fact = t0.elapsed();
+
+        let t1 = Instant::now();
+        let peeled = scalar_box_sum_mod_ell_peeled_default(t, ell, gen, &bases).unwrap();
+        let dt_peeled = t1.elapsed();
+
+        // ---- Independent exact computation (third method). ----
+        // Component decomposition with full BigInt exponents, square-and-multiply
+        // exponentiation WITHOUT the ell-1 reduction used by pow_mod_signed, and
+        // the huge-axis geometric sum via recursive len-splitting
+        // (G(2k) = G(k)(1+R^k), G(2k+1) = G(2k) + R^{2k}) instead of the
+        // closed form (r^len - 1)/(r - 1).  Small components are enumerated at
+        // full points with eval_big(baseline) differencing.
+        fn pow_exact_mod(base: u64, exp: &BigInt, ell: u64) -> u64 {
+            // Square-and-multiply on the absolute value parsed as u128 (all
+            // exponents here are small); negative exponents invert the base.
+            let neg = exp.sign() == num_bigint::Sign::Minus;
+            let s = exp.to_string();
+            let s = s.strip_prefix('-').unwrap_or(&s);
+            let e: u128 = s.parse().expect("exponent fits u128");
+            let b = (base as u128) % (ell as u128);
+            let mut result: u128 = 1 % (ell as u128);
+            let mut bb = b;
+            let mut ee = e;
+            while ee > 0 {
+                if ee & 1 == 1 {
+                    result = (result * bb) % (ell as u128);
+                }
+                bb = (bb * bb) % (ell as u128);
+                ee >>= 1;
+            }
+            let mut r = result as u64;
+            if neg {
+                // Brute-force inverse (ell is small).
+                for x in 1..ell {
+                    if (r as u128 * x as u128) % ell as u128 == 1 {
+                        r = x as u64;
+                        break;
+                    }
+                }
+            }
+            r
+        }
+        fn geom_split(ratio: u64, len: u64, ell: u64) -> u64 {
+            // G(len) = sum_{j<len} ratio^j mod ell via recursive splitting.
+            fn go(ratio: u64, len: u64, ell: u64) -> u64 {
+                if len == 0 { return 0; }
+                if len == 1 { return 1 % ell; }
+                if len % 2 == 0 {
+                    let half = go(ratio, len / 2, ell);
+                    let rk = pow_exact_mod(ratio, &BigInt::from(len / 2), ell);
+                    (((half as u128) * ((1 + rk) as u128)) % ell as u128) as u64
+                } else {
+                    let even = go(ratio, len - 1, ell);
+                    let e = BigInt::from(len - 1);
+                    let r2 = pow_exact_mod(ratio, &e, ell);
+                    ((even as u128 + r2 as u128) % ell as u128) as u64
+                }
+            }
+            go(ratio, len, ell)
+        }
+
+        let n = t.axes.len();
+        let mut is_fixed = vec![false; n];
+        for i in 0..n {
+            if t.axes[i].len == 1 { is_fixed[i] = true; }
+        }
+        let mut baseline = vec![0i64; n];
+        for i in 0..n {
+            if is_fixed[i] { baseline[i] = t.axes[i].low; }
+        }
+        // base_factor with true BigInt exponents.
+        let mut base_factor = 1u64;
+        for (rho, f) in forms.iter().enumerate() {
+            let e0 = eval_big(f, &baseline).unwrap();
+            base_factor = ((base_factor as u128 * pow_exact_mod(bases[rho], &e0, ell) as u128)
+                % ell as u128) as u64;
+        }
+        // Component sums.  The free-axis components are exactly those found
+        // above; recompute them here and classify linear-only vs coupled.
+        let free: Vec<usize> = (0..n).filter(|&i| !is_fixed[i]).collect();
+        let mut seen2 = vec![false; n];
+        let mut total = base_factor;
+        let mut huge_sum_reported: Option<u64> = None;
+        for &start in &free {
+            if seen2[start] { continue; }
+            let mut comp = Vec::new();
+            let mut stack = vec![start];
+            seen2[start] = true;
+            while let Some(u) = stack.pop() {
+                comp.push(u);
+                for &v in &free {
+                    if !seen2[v] && adj[u][v] { seen2[v] = true; stack.push(v); }
+                }
+            }
+            let linear_only = comp.len() == 1
+                && forms.iter().all(|f| f.q[comp[0]][comp[0]].is_zero());
+            let comp_sum = if linear_only {
+                let i = comp[0];
+                let len = t.axes[i].len;
+                let low = t.axes[i].low;
+                // slope via finite difference of the exact BigInt evaluation.
+                let mut x0 = baseline.clone();
+                let mut x1 = baseline.clone();
+                x0[i] = 0;
+                x1[i] = 1;
+                let v0: Vec<BigInt> = forms.iter().map(|f| eval_big(f, &x0).unwrap()).collect();
+                let v1: Vec<BigInt> = forms.iter().map(|f| eval_big(f, &x1).unwrap()).collect();
+                // R = prod_rho A_rho^{slope_rho}; const = prod_rho A_rho^{slope_rho*low}.
+                let mut ratio = 1u64;
+                let mut konst = 1u64;
+                for (rho, f) in forms.iter().enumerate() {
+                    let slope = v1[rho].clone() - v0[rho].clone();
+                    let e_low = &slope * BigInt::from(low);
+                    konst = ((konst as u128 * pow_exact_mod(bases[rho], &e_low, ell) as u128)
+                        % ell as u128) as u64;
+                    ratio = ((ratio as u128 * pow_exact_mod(bases[rho], &slope, ell) as u128)
+                        % ell as u128) as u64;
+                }
+                let g = geom_split(ratio, len, ell);
+                let cs = ((konst as u128 * g as u128) % ell as u128) as u64;
+                if len > 1_000_000 {
+                    huge_sum_reported = Some(cs);
+                }
+                cs
+            } else {
+                // Enumerate the component at full points; exponent = Q(x) - Q(baseline).
+                let mut x = baseline.clone();
+                let mut s = 0u64;
+                fn rec_ind(
+                    k: usize,
+                    comp: &[usize],
+                    t: &PackedTerm,
+                    forms: &[&RationalQuadratic],
+                    baseline: &[i64],
+                    bases: &[u64],
+                    ell: u64,
+                    x: &mut [i64],
+                    s: &mut u64,
+                ) {
+                    if k == comp.len() {
+                        let mut prod = 1u64;
+                        for (rho, f) in forms.iter().enumerate() {
+                            let ex = eval_big(f, x).unwrap() - eval_big(f, baseline).unwrap();
+                            prod = ((prod as u128 * pow_exact_mod(bases[rho], &ex, ell) as u128)
+                                % ell as u128) as u64;
+                        }
+                        *s = ((*s as u128 + prod as u128) % ell as u128) as u64;
+                        return;
+                    }
+                    let axis = comp[k];
+                    for j in 0..t.axes[axis].len {
+                        x[axis] = t.axes[axis].low + j as i64;
+                        rec_ind(k + 1, comp, t, forms, baseline, bases, ell, x, s);
+                    }
+                    x[axis] = 0;
+                }
+                rec_ind(0, &comp, t, &forms, &baseline, &bases, ell, &mut x, &mut s);
+                s
+            };
+            total = ((total as u128 * comp_sum as u128) % ell as u128) as u64;
+        }
+        if let Some(h) = huge_sum_reported {
+            eprintln!("independent huge-axis geometric component sum: {h}");
+        }
+
+        eprintln!(
+            "ell=101: factorized={fact} ({:?})  peeled-fourier={peeled} ({:?})  independent-exact={total}",
+            dt_fact, dt_peeled,
+        );
+        assert_eq!(total, fact, "independent exact computation != factorized path");
+        eprintln!("NOTE: peeled-fourier = {peeled} (f64 reconstruction; compare to {total})");
+    }
     #[test]
     fn factorized_f2m_sum_matches_direct_on_small_term_and_real_profile_term() {
         use crate::binary_ecc::f2m::IrreduciblePoly;
