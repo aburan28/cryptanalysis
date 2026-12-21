@@ -3355,18 +3355,38 @@ mod tests {
             }
             None
         };
+        // Least degree k with system(k) == V*, searching k in [k_lo, k_hi].
+        let min_degree_vs_ref_high = |edges: &[AffineEdgeTerm], n: u64, v_star: &F2mElement,
+                                      k_lo: usize, k_hi: usize| -> Option<usize> {
+            for k in k_lo..=k_hi {
+                if let Some(v) = system_at(edges, n, k) {
+                    if v == *v_star {
+                        return Some(k);
+                    }
+                }
+            }
+            None
+        };
 
-        // Part 1: order-5 n=2, extended downward from the reference bound 15.
+        // Part 1 (order-5 n=2 downward) and Part 1c (order-5 n=4) were
+        // completed/censored in the first run: n=2 true minimum degree is 11
+        // (V* converged at len 151), and n=4 V*(181) did NOT converge
+        // (project(151) != project(181), degree > ~90), so they are dropped
+        // here to save compute.  Part 1b now targets the decisive narrow
+        // window for n=3: Project converged at len 161 (checked at 131), so
+        // the degree is <= ~80; the [15,75] searches found no match, hence
+        // search (75,85] to decide between "degree in (75,80]" and "system
+        // systematically off for n=3".
         {
             let t0 = Instant::now();
-            let v_ref = project_at(&edges5, 2, 151);
-            let v_check = project_at(&edges5, 2, 121);
+            let v_ref = project_at(&edges5, 3, 161);
+            let v_check = project_at(&edges5, 3, 131);
             let converged = match (&v_ref, &v_check) { (Some(a), Some(b)) => a == b, _ => false };
-            println!("order5 n=2: V*(151) converged={converged} ({}ms)", t0.elapsed().as_millis());
+            println!("order5 n=3: V*(161) converged={converged} ({}ms)", t0.elapsed().as_millis());
             if let Some(v) = v_ref {
-                match min_degree_vs_ref(&edges5, 2, &v, 15) {
-                    Some(k) => println!("order5 n=2: MIN degree vs V* (k=1..15) = {k}"),
-                    None => println!("order5 n=2: no degree in [1,15] equals V*"),
+                match min_degree_vs_ref_high(&edges5, 3, &v, 76, 85) {
+                    Some(k) => println!("order5 n=3: MIN degree vs V* (k=76..85) = {k}"),
+                    None => println!("order5 n=3: no degree in [76,85] equals V* (system systematically off for n=3)"),
                 }
             }
         }
