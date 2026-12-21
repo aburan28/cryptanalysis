@@ -3289,6 +3289,24 @@ mod tests {
             phase.dim,
             phase.box_axes.iter().map(|a| a.len).collect::<Vec<u64>>()
         );
+        // Diagonal-ness of the quadratic form: the all-plan sum factorizes
+        // into per-axis sums only if f[k][j] == 0 for all k != j.
+        let mut off_diag = 0usize;
+        let mut diag_nz = 0usize;
+        for k in 0..phase.dim {
+            for j in 0..phase.dim {
+                if k == j {
+                    if phase.f[k][j] != 0 { diag_nz += 1; }
+                } else if phase.f[k][j] != 0 {
+                    off_diag += 1;
+                }
+            }
+        }
+        let diagonal = off_diag == 0;
+        eprintln!(
+            "quadratic form: dim={} diagonal_nonzero={} off_diagonal_nonzero={} (diagonal={})",
+            phase.dim, diag_nz, off_diag, diagonal
+        );
         let t0 = std::time::Instant::now();
         let (reduced, removed) = contract_linear_phase_axes(&phase).unwrap();
         let t_contract = t0.elapsed();
