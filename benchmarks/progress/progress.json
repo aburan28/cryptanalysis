@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1747Z-prime-l1m1-quenched-sidon-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6189,6 +6189,98 @@
         }
       ],
       "problem": "ic:isogeny-pullback-lead-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.027292,
+      "latest": 0.027292,
+      "latest_derived": {},
+      "metric": "max_coord_poisson_rel_dev",
+      "points": [
+        {
+          "commit": "f0b747d8be01",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 24,
+          "record": "20261221T1747Z-prime-l1m1-quenched-sidon-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact 48-cell all-target decomposition multiplicity census (L1-M1-QUENCHED-SIDON-20261221), Otto lab audit (H1 & H2 corroborated, 66/66 runs), and core Lean 4 SidonCeiling.lean (0 sorry, standard axioms only). P1/P2/P3 hold and no falsifier fired: 48/48 cells obey |S_m| <= min(r, C(|V|,m)) and Cauchy-Schwarz; 24/24 coordinate cells lie within +-2.73% of 1-exp(-lambda) while planted Sidon B_m achieves 0 collisions (12/12 cells); TV(N_3, Poisson(lambda)) <= 0.0330 (<= 0.0069 on coordinate bases); max held-out degree-1..3 coordinate tilt gain G_hat = 1.0099 < 1.10 [pcc:unverified].",
+          "value": 0.027292
+        }
+      ],
+      "problem": "ic:l1m1-quenched-sidon",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.009894,
+      "latest": 1.009894,
+      "latest_derived": {},
+      "metric": "max_heldout_coord_tilt_g_hat",
+      "points": [
+        {
+          "commit": "f0b747d8be01",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 48,
+          "record": "20261221T1747Z-prime-l1m1-quenched-sidon-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact 48-cell all-target decomposition multiplicity census (L1-M1-QUENCHED-SIDON-20261221), Otto lab audit (H1 & H2 corroborated, 66/66 runs), and core Lean 4 SidonCeiling.lean (0 sorry, standard axioms only). P1/P2/P3 hold and no falsifier fired: 48/48 cells obey |S_m| <= min(r, C(|V|,m)) and Cauchy-Schwarz; 24/24 coordinate cells lie within +-2.73% of 1-exp(-lambda) while planted Sidon B_m achieves 0 collisions (12/12 cells); TV(N_3, Poisson(lambda)) <= 0.0330 (<= 0.0069 on coordinate bases); max held-out degree-1..3 coordinate tilt gain G_hat = 1.0099 < 1.10 [pcc:unverified].",
+          "value": 1.009894
+        }
+      ],
+      "problem": "ic:l1m1-quenched-sidon",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.033028,
+      "latest": 0.033028,
+      "latest_derived": {},
+      "metric": "max_tv_m3_all",
+      "points": [
+        {
+          "commit": "f0b747d8be01",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 24,
+          "record": "20261221T1747Z-prime-l1m1-quenched-sidon-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact 48-cell all-target decomposition multiplicity census (L1-M1-QUENCHED-SIDON-20261221), Otto lab audit (H1 & H2 corroborated, 66/66 runs), and core Lean 4 SidonCeiling.lean (0 sorry, standard axioms only). P1/P2/P3 hold and no falsifier fired: 48/48 cells obey |S_m| <= min(r, C(|V|,m)) and Cauchy-Schwarz; 24/24 coordinate cells lie within +-2.73% of 1-exp(-lambda) while planted Sidon B_m achieves 0 collisions (12/12 cells); TV(N_3, Poisson(lambda)) <= 0.0330 (<= 0.0069 on coordinate bases); max held-out degree-1..3 coordinate tilt gain G_hat = 1.0099 < 1.10 [pcc:unverified].",
+          "value": 0.033028
+        }
+      ],
+      "problem": "ic:l1m1-quenched-sidon",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.125455,
+      "latest": 1.125455,
+      "latest_derived": {},
+      "metric": "sidon_m2_min_yield_over_poisson",
+      "points": [
+        {
+          "commit": "f0b747d8be01",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T1747Z-prime-l1m1-quenched-sidon-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact 48-cell all-target decomposition multiplicity census (L1-M1-QUENCHED-SIDON-20261221), Otto lab audit (H1 & H2 corroborated, 66/66 runs), and core Lean 4 SidonCeiling.lean (0 sorry, standard axioms only). P1/P2/P3 hold and no falsifier fired: 48/48 cells obey |S_m| <= min(r, C(|V|,m)) and Cauchy-Schwarz; 24/24 coordinate cells lie within +-2.73% of 1-exp(-lambda) while planted Sidon B_m achieves 0 collisions (12/12 cells); TV(N_3, Poisson(lambda)) <= 0.0330 (<= 0.0069 on coordinate bases); max held-out degree-1..3 coordinate tilt gain G_hat = 1.0099 < 1.10 [pcc:unverified].",
+          "value": 1.125455
+        }
+      ],
+      "problem": "ic:l1m1-quenched-sidon",
       "unit": "ratio"
     },
     {
