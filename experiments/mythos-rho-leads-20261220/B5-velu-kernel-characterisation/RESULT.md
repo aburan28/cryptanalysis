@@ -88,3 +88,8 @@ about; the characterisation was its prerequisite.
   (option 1 of the protocol) — the option-2 machinery (two_sylow_search) is the
   named next step and will supply that independent check.
 - No LFD numbers yet: the |V| = 64 comparison has not been run.
+- The full per-candidate verification output (407 KB `verify_results.jsonl`)
+  exceeds the repo's 64 KiB data-file limit and this box has no S3 credentials
+  (artifacts.py push: NoCredentials), so the committed receipt is the compact
+  form `verify_results_compact.jsonl` (61,904 B; x0/a/b/kernel_points/
+  kernel_x_count per candidate). The full file is retained locally, untracked.

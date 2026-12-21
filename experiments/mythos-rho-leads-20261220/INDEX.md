@@ -97,18 +97,33 @@ anyway so the whole non-dead corpus has a home.
 | IDEA-20261109-e512b8 | B2: tested, premise rejected at toy scale (LEAD-S4-RESULT.md, run-s4 proof_verified) |
 | IDEA-20261109-fec899 | B3: measured 2026-12-13, CDCL stays engineering baseline (crypto:research/b3_cdcl_scaling_20261213, PR crypto#8111) |
 
-## Status snapshot (as of conversion)
+## Status snapshot (updated 2026-12-21 as experiments ran)
 
 - **A2 executed 2026-12-20: NO HIT** — no CM representation `4p - t^2 = D f^2` with
   squarefree D <= 10^6 (or D = 1) at the ECCp-131 prime; A2 closes at every size and
   the "coin flip" estimate in LEAD-A2-COST.md is refuted. Receipt and correction
   history: `A2-cm-small-d-131bit/RESULT.md` (two implementations agree; the first run
   was invalid and is preserved as such).
+- **B5 executed 2026-12-21: blocker resolved** — 919 fully-split Vélu chain kernels
+  found at p=131713 (1376 candidates verified; power-of-two sanity gate 0 violations);
+  the matched |V|=64 comparison is unblocked, named next step in `B5-velu-kernel-
+  characterisation/RESULT.md`. First run invalid (composite prime 131137), preserved.
+- **C5 executed 2026-12-21: gate closed** — MOON-2 stays a design note; the F4
+  replication shows no sub-generic warm cost. `C5-moon2-macaulay-cdcl/RESULT.md`.
+- **G42 executed 2026-12-21: atlas unlocked without KEY** — 206 plaintext atlas leads
+  swept; 93 covered by the heatmap corpus (the "93-lead" figure of goals.json G4.2),
+  113 atlas-only (77 open_*), documented in `G42-atlas-key-sweep/ATLAS_SWEEP.md`.
+- **C4 scoped 2026-12-21: blocked on unpreserved relation matrices** — the 16-24-bit
+  relation sets exist only as cost summaries; regeneration path named in
+  `C4-subexp3-correlated-la/RESULT.md`.
+- **L2 executed 2026-12-21**: paired HornerQuad/QuotDiv report under identical
+  conditions; verdict/nsol/qdim agreement on all completed cells (see its RESULT.md).
 - G0 closed negative for the documented lead family (2026-12-13, `CLOSURE.md`); reopen
   paths are experiments A1 (|V|=2^18 cell), A3/A4 (memory-blocked cells),
-  G42 (atlas KEY). A2's CM route is now measured closed at 131 bits too.
-- Immediately runnable on this box: B5 step 1 (kernel search), C4/C5 recorded kill
-  screens, L2 (desk).
+  G42 (atlas KEY — now resolved). A2's CM route is now measured closed at 131 bits too.
+- Immediately runnable on this box: C4/C5 recorded kill screens (C5 closed; C4 scoped),
+  L2 (done). Desk experiments remaining: B1 (Lean gaps), B4 (t>=2 equidistribution),
+  C1 (lifting height gap), C2 (char0 smoothness cost model).
 - Blocked on hardware: A1 (2^18), A3 (130-380 GB), A4 (t~45), L1 admission path (EKS).
 
 ## Provenance
