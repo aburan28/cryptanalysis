@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0532Z-l5-box-transport-20261220",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,98 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.904762,
+      "latest": 0.904762,
+      "latest_derived": {},
+      "metric": "global_min_c1",
+      "points": [
+        {
+          "commit": "10255418dd9a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 660,
+          "record": "20261221T0532Z-l5-box-transport-20261220",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L5 box transport closed: global min c1=0.9048 across 660 translations (p=100003,131071,199999), medians match random-subset null within 2.44%, falsifier <=0.10 did not fire, Otto refuted, Lean 4 0 sorry [pcc:unverified]",
+          "value": 0.904762
+        }
+      ],
+      "problem": "prime-field-l5-box-transport",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.97619,
+      "latest": 0.97619,
+      "latest_derived": {},
+      "metric": "p100003_random_median_c1",
+      "points": [
+        {
+          "commit": "10255418dd9a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 200,
+          "record": "20261221T0532Z-l5-box-transport-20261220",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L5 box transport closed: global min c1=0.9048 across 660 translations (p=100003,131071,199999), medians match random-subset null within 2.44%, falsifier <=0.10 did not fire, Otto refuted, Lean 4 0 sorry [pcc:unverified]",
+          "value": 0.97619
+        }
+      ],
+      "problem": "prime-field-l5-box-transport",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "p131071_random_median_c1",
+      "points": [
+        {
+          "commit": "10255418dd9a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 200,
+          "record": "20261221T0532Z-l5-box-transport-20261220",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L5 box transport closed: global min c1=0.9048 across 660 translations (p=100003,131071,199999), medians match random-subset null within 2.44%, falsifier <=0.10 did not fire, Otto refuted, Lean 4 0 sorry [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-field-l5-box-transport",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.984375,
+      "latest": 0.984375,
+      "latest_derived": {},
+      "metric": "p199999_random_median_c1",
+      "points": [
+        {
+          "commit": "10255418dd9a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 200,
+          "record": "20261221T0532Z-l5-box-transport-20261220",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L5 box transport closed: global min c1=0.9048 across 660 translations (p=100003,131071,199999), medians match random-subset null within 2.44%, falsifier <=0.10 did not fire, Otto refuted, Lean 4 0 sorry [pcc:unverified]",
+          "value": 0.984375
+        }
+      ],
+      "problem": "prime-field-l5-box-transport",
+      "unit": "ratio"
     },
     {
       "better": "lower",
