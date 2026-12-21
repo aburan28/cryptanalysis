@@ -2200,6 +2200,12 @@ mod simd512 {
         mask: u64,
         terms: [u32; 8],
         nterms: usize,
+        /// Increment 35: the modulus is a trinomial `z^n + z^t + 1` with
+        /// `n ≤ 32`, so every 128-bit lane product's upper half is zero
+        /// and [`Self::mul`] folds the lower half by two shifts-and-xors
+        /// instead of running the generic term loop twice per call.
+        trin: bool,
+        trin_t: u32,
     }
 
     impl Simd512 {
@@ -2237,11 +2243,19 @@ mod simd512 {
                     nterms += 1;
                 }
             }
+            // Increment 35: two tail bits means the constant term plus one
+            // more — a trinomial `z^n + z^t + 1` (an irreducible always
+            // carries the constant).  With `n ≤ 32` the product of two
+            // field elements fits a word, so `mul` takes the fold below.
+            let trin = nterms == 2 && n <= 32;
+            let trin_t = if trin { terms[1] } else { 0 };
             Some(Self {
                 n,
                 mask: (1u64 << n) - 1,
                 terms,
                 nterms,
+                trin,
+                trin_t,
             })
         }
 
@@ -2467,14 +2481,42 @@ mod simd512 {
             let odd = _mm512_clmulepi64_epi128::<0x11>(a, b);
             let lo = _mm512_unpacklo_epi64(even, odd);
             let hi = _mm512_unpackhi_epi64(even, odd);
-            let n = _mm_cvtsi64_si128(i64::from(self.n));
-            let n_rev = _mm_cvtsi64_si128(i64::from(64 - self.n));
-            let mask = _mm512_set1_epi64(self.mask as i64);
-            let h = _mm512_or_si512(_mm512_srl_epi64(lo, n), _mm512_sll_epi64(hi, n_rev));
-            let f = self.times_tail(h);
-            let low = _mm512_xor_si512(_mm512_and_si512(lo, mask), _mm512_and_si512(f, mask));
-            let f2 = self.times_tail(_mm512_srl_epi64(f, n));
-            _mm512_xor_si512(low, f2)
+            if self.trin {
+                // Increment 35: trinomial `z^n + z^t + 1`, `n ≤ 32` — the
+                // upper half is zero, so `P = L + M·z^n` with `M = P >> n`,
+                // and `z^n ≡ z^t + 1` folds it as `L + M·(z^t+1)`; the
+                // first fold can still reach degree `n-2+t`, so a second
+                // `(g << t) ^ g` fold lands the result below `z^n` (the
+                // constructor's `2*t ≤ n+1` guard is exactly what makes
+                // the second fold's output fit).
+                let n_v = _mm_cvtsi64_si128(i64::from(self.n));
+                let t_v = _mm_cvtsi64_si128(i64::from(self.trin_t));
+                let mask = _mm512_set1_epi64(self.mask as i64);
+                let m = _mm512_srl_epi64(lo, n_v);
+                let f = _mm512_xor_si512(_mm512_sll_epi64(m, t_v), m);
+                let r = _mm512_xor_si512(
+                    _mm512_and_si512(lo, mask),
+                    _mm512_and_si512(f, mask),
+                );
+                let g = _mm512_srl_epi64(f, n_v);
+                _mm512_xor_si512(
+                    r,
+                    _mm512_xor_si512(_mm512_sll_epi64(g, t_v), g),
+                )
+            } else {
+                let n = _mm_cvtsi64_si128(i64::from(self.n));
+                let n_rev = _mm_cvtsi64_si128(i64::from(64 - self.n));
+                let mask = _mm512_set1_epi64(self.mask as i64);
+                let h =
+                    _mm512_or_si512(_mm512_srl_epi64(lo, n), _mm512_sll_epi64(hi, n_rev));
+                let f = self.times_tail(h);
+                let low = _mm512_xor_si512(
+                    _mm512_and_si512(lo, mask),
+                    _mm512_and_si512(f, mask),
+                );
+                let f2 = self.times_tail(_mm512_srl_epi64(f, n));
+                _mm512_xor_si512(low, f2)
+            }
         }
 
         /// `h · t` for the tail `t`, as one word per lane: the caller
@@ -2502,6 +2544,76 @@ mod simd512 {
                 _mm512_storeu_si512(out.as_mut_ptr() as *mut _, r);
             }
             out
+        }
+    }
+
+    /// Increment 35 control: the trinomial fast fold must be bit-identical
+    /// to the generic tail fold on every input, including the patterns
+    /// where the second fold's carry could go wrong.
+    #[cfg(all(test, target_arch = "x86_64"))]
+    mod trin_fold_tests {
+        use super::*;
+        use crate::binary_ecc::IrreduciblePoly;
+
+        #[test]
+        fn trinomial_fast_mul_matches_generic() {
+            // z^23 + z^5 + 1 — the degree-23 Koblitz shape.
+            let field = Gf2::new(&IrreduciblePoly {
+                degree: 23,
+                low_terms: vec![0, 5],
+            });
+            let simd = Simd512::for_field(&field).expect("trinomial shape");
+            assert!(simd.trin, "z^23+z^5+1 with n=23 must take the fast fold");
+            let mut generic = simd;
+            generic.trin = false;
+            let mut s = 0x9E37_79B9_7F4A_7C15u64;
+            let mut word = || {
+                s ^= s << 13;
+                s ^= s >> 7;
+                s ^= s << 17;
+                s & 0x7F_FFFF
+            };
+            for _ in 0..4096 {
+                let a = word();
+                let b = word();
+                let aa = [a; 8];
+                let bb = [b; 8];
+                assert_eq!(
+                    simd.mul8(&aa, &bb),
+                    generic.mul8(&aa, &bb),
+                    "a={a:x} b={b:x}"
+                );
+            }
+            for a in [0u64, 1, 0x7F_FFFF, 1 << 5, 1 << 22, (1 << 5) - 1, 1 << 18] {
+                for b in [0u64, 1, 0x7F_FFFF, 1 << 5, 1 << 22, (1 << 5) - 1, 1 << 18] {
+                    let aa = [a; 8];
+                    let bb = [b; 8];
+                    assert_eq!(
+                        simd.mul8(&aa, &bb),
+                        generic.mul8(&aa, &bb),
+                        "a={a:x} b={b:x}"
+                    );
+                }
+            }
+        }
+
+        #[test]
+        fn non_trinomial_shapes_keep_the_generic_fold() {
+            // Four tail bits — not a trinomial: generic path.
+            let field = Gf2::new(&IrreduciblePoly {
+                degree: 23,
+                low_terms: vec![0, 2, 5, 7],
+            });
+            let simd = Simd512::for_field(&field).expect("shape");
+            assert!(!simd.trin, "four tail bits must not take the fast fold");
+            // Trinomial but n = 41 > 32: the product needs both halves —
+            // generic path.
+            let field = Gf2::new(&IrreduciblePoly {
+                degree: 41,
+                low_terms: vec![0, 8],
+            });
+            let simd = Simd512::for_field(&field).expect("shape");
+            assert!(!simd.trin, "n > 32 must not take the fast fold");
         }
     }
 }
