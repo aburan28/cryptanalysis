@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1722Z-prime-m3-epsilon-parity-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -948,6 +948,121 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "higher",
+      "first": 0.10291,
+      "latest": 0.10291,
+      "latest_derived": {},
+      "metric": "max_abs_rho_all_228_cells",
+      "points": [
+        {
+          "commit": "af07b3ae8eb7",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 228,
+          "record": "20261221T1722Z-prime-m3-epsilon-parity-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mythos M3 (M3-EPSILON-PARITY-20261221): 21,000 exact denominator-cleared integral two-point Weierstrass lifts E_0/Z across 6 ordinary prime-order curves (p in {4099,16411,65537}), core Lean 4 EpsilonParity.lean (7 theorems, 0 sorry), and Otto lab (60 entries, H1 corroborated 24/24, H2 refuted, audit ok). Falsifier did not fire: 0/21,000 algebraic mismatches, max |rho(w(E_0), pred(k))| = 0.102910 across 228 cells (<= 0.12 Bonferroni), 0/19 predicates replicate |rho| > 0.05 on Stage-2 N=3,000 confirmation (max 0.047499), 57/57 converged p4099-c0 2-descents match (-1)^r_max == w(E_0) (rho=1.000), 200/200 lifts have height rank >= 2 and trivial torsion, and planted LSB positive control fires at mean |rho| = 0.704015 [pcc:unverified].",
+          "value": 0.10291
+        }
+      ],
+      "problem": "ecdlp:m3-epsilon-parity",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.704015,
+      "latest": 0.704015,
+      "latest_derived": {},
+      "metric": "mean_planted_lsb_control_rho",
+      "points": [
+        {
+          "commit": "af07b3ae8eb7",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 12,
+          "record": "20261221T1722Z-prime-m3-epsilon-parity-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mythos M3 (M3-EPSILON-PARITY-20261221): 21,000 exact denominator-cleared integral two-point Weierstrass lifts E_0/Z across 6 ordinary prime-order curves (p in {4099,16411,65537}), core Lean 4 EpsilonParity.lean (7 theorems, 0 sorry), and Otto lab (60 entries, H1 corroborated 24/24, H2 refuted, audit ok). Falsifier did not fire: 0/21,000 algebraic mismatches, max |rho(w(E_0), pred(k))| = 0.102910 across 228 cells (<= 0.12 Bonferroni), 0/19 predicates replicate |rho| > 0.05 on Stage-2 N=3,000 confirmation (max 0.047499), 57/57 converged p4099-c0 2-descents match (-1)^r_max == w(E_0) (rho=1.000), 200/200 lifts have height rank >= 2 and trivial torsion, and planted LSB positive control fires at mean |rho| = 0.704015 [pcc:unverified].",
+          "value": 0.704015
+        }
+      ],
+      "problem": "ecdlp:m3-epsilon-parity",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "selmer_2descent_vs_rootno_rho",
+      "points": [
+        {
+          "commit": "af07b3ae8eb7",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 57,
+          "record": "20261221T1722Z-prime-m3-epsilon-parity-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mythos M3 (M3-EPSILON-PARITY-20261221): 21,000 exact denominator-cleared integral two-point Weierstrass lifts E_0/Z across 6 ordinary prime-order curves (p in {4099,16411,65537}), core Lean 4 EpsilonParity.lean (7 theorems, 0 sorry), and Otto lab (60 entries, H1 corroborated 24/24, H2 refuted, audit ok). Falsifier did not fire: 0/21,000 algebraic mismatches, max |rho(w(E_0), pred(k))| = 0.102910 across 228 cells (<= 0.12 Bonferroni), 0/19 predicates replicate |rho| > 0.05 on Stage-2 N=3,000 confirmation (max 0.047499), 57/57 converged p4099-c0 2-descents match (-1)^r_max == w(E_0) (rho=1.000), 200/200 lifts have height rank >= 2 and trivial torsion, and planted LSB positive control fires at mean |rho| = 0.704015 [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:m3-epsilon-parity",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "stage2_replicated_gt_005_predicates",
+      "points": [
+        {
+          "commit": "af07b3ae8eb7",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 19,
+          "record": "20261221T1722Z-prime-m3-epsilon-parity-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mythos M3 (M3-EPSILON-PARITY-20261221): 21,000 exact denominator-cleared integral two-point Weierstrass lifts E_0/Z across 6 ordinary prime-order curves (p in {4099,16411,65537}), core Lean 4 EpsilonParity.lean (7 theorems, 0 sorry), and Otto lab (60 entries, H1 corroborated 24/24, H2 refuted, audit ok). Falsifier did not fire: 0/21,000 algebraic mismatches, max |rho(w(E_0), pred(k))| = 0.102910 across 228 cells (<= 0.12 Bonferroni), 0/19 predicates replicate |rho| > 0.05 on Stage-2 N=3,000 confirmation (max 0.047499), 57/57 converged p4099-c0 2-descents match (-1)^r_max == w(E_0) (rho=1.000), 200/200 lifts have height rank >= 2 and trivial torsion, and planted LSB positive control fires at mean |rho| = 0.704015 [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:m3-epsilon-parity",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "total_algebraic_mismatches",
+      "points": [
+        {
+          "commit": "af07b3ae8eb7",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 21000,
+          "record": "20261221T1722Z-prime-m3-epsilon-parity-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mythos M3 (M3-EPSILON-PARITY-20261221): 21,000 exact denominator-cleared integral two-point Weierstrass lifts E_0/Z across 6 ordinary prime-order curves (p in {4099,16411,65537}), core Lean 4 EpsilonParity.lean (7 theorems, 0 sorry), and Otto lab (60 entries, H1 corroborated 24/24, H2 refuted, audit ok). Falsifier did not fire: 0/21,000 algebraic mismatches, max |rho(w(E_0), pred(k))| = 0.102910 across 228 cells (<= 0.12 Bonferroni), 0/19 predicates replicate |rho| > 0.05 on Stage-2 N=3,000 confirmation (max 0.047499), 57/57 converged p4099-c0 2-descents match (-1)^r_max == w(E_0) (rho=1.000), 200/200 lifts have height rank >= 2 and trivial torsion, and planted LSB positive control fires at mean |rho| = 0.704015 [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:m3-epsilon-parity",
+      "unit": "count"
     },
     {
       "better": "lower",
