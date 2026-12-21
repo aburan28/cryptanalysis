@@ -1,0 +1,2062 @@
+[
+ {
+  "id": "LEAD-EXO-augmented-oracle-ggm",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Label-valued augmented oracles (endomorphism image, label halving, incidence ove",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-coordinate-revealing-oracles",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Coordinate-revealing oracles (x, y, full point, x-valued halving, field-valued j",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-coordinate-statistic-leakage",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Coordinate-statistic hunts: bias of x/y, slopes, bits, cross-ratios and trace fu",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-cryptoscale-candidate-screen",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "GOAL-CRYPTO-001 discovery screen for a reproducible non-generic crypto-size algo",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-curve-model-representation",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Alternative curve models and point representations (Edwards, Hessian, Montgomery",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-dl-character-sum-pseudorandom",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Additive-character bias of the discrete log on structured factor bases (H-PSEUDO",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-elliptic-code-list-decoding",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Guruswami-Sudan list decoding of elliptic codes as a point-decomposition oracle ",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-elliptic-net-eds",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Elliptic nets / elliptic divisibility sequences as a relation or annihilator sou",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-four-list-ktree-join",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Wagner k-tree / four-list joins with cheap sum-compatible filters",
+  "in_heatmap": true,
+  "heatmap_verdict": "blocked",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-EXO-gag-holant-semaev-chain",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Graphical Algebraic Geometry / holant recast of the Semaev decomposition chain (",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-global-lift-height",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Height-compressing global lifts (Q, number fields, function fields / elliptic su",
+  "in_heatmap": true,
+  "heatmap_verdict": "open",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-EXO-hashed-factor-base-tensor-ecdl",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Hashed-factor-base ECDL with a compact low-degree Boolean encoding and tensor co",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-hnp-advice-leakage",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Bit-security / hidden-number conversion of DL leakage, auxiliary inputs and advi",
+  "in_heatmap": true,
+  "heatmap_verdict": "out-of-scope",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-holant-decomposition-count-network",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "closed_dominated",
+  "title": "Holant / holographic view of the decomposition-count tensor network over F_p, an",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-ideas-corpus-algebraic-transforms",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "ECDLP-IDEA breakthrough corpus: algebraic-geometric transforms awaiting construc",
+  "in_heatmap": true,
+  "heatmap_verdict": "blocked",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-EXO-invertible-hint-subset",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "The invertible half: dense, cheaply recognizable AND cheaply invertible subsets ",
+  "in_heatmap": true,
+  "heatmap_verdict": "blocked",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-EXO-ksum-conjecture-s5-oracle",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Fine-grained obstruction: the prime-field S_5 / 4-SUM oracle on a pseudorandom i",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-lange-winterhof-interpolation",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Lange-Winterhof degree lower bounds for polynomials interpolating ECDL/ECDH as a",
+  "in_heatmap": true,
+  "heatmap_verdict": "blocked",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-EXO-lattes-xline-dynamics",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Lattes-map dynamics on the x-line (forward orbits, iterated preimage trees, post",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-lattice-query-lower-bound",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Lower bound in a lattice-query model: generic algorithms that may also submit co",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-lossy-object-propagation",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Lossy tracked objects propagated through scalar multiplication (doubling coordin",
+  "in_heatmap": true,
+  "heatmap_verdict": "blocked",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-EXO-low-degree-algebraic-query-bound",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Low-degree algebraic query lower bound: GGM plus degree-D coordinate tests (theo",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-low-degree-query-lower-bound",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "A query lower bound for solvers that also test low-degree polynomial conditions ",
+  "in_heatmap": true,
+  "heatmap_verdict": "open",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-EXO-methodology-instruments",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Program methodology: instrument calibration, nulls, findings promotion (not a co",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-miller-pairing-cocycle",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Miller functions, S-unit descent and pairing-free Miller cocycles on prime-order",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-minors-guess-and-determine",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Minors-based and guess-and-determine ECDLP attacks (Mahalanobis line) - charged ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-ml-learned-models",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Machine learning / neural and RL approaches to ECDLP and its subroutines",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-padic-jet-canonical-lift",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Prime-to-p jets, canonical/Teichmuller lifts and p-adic formal-group digits",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-quadratic-phase-small-x-leakage",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Quadratic-phase (Gowers U^3-type) correlation of the small-x predicate in discre",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-quantum-ecdlp-resources",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Quantum ECDLP: reversible secp256k1 point-addition circuits for Shor (resource r",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-split-jacobian-projection",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Split-Jacobian projected smoothness and the pair (P,Q) as a genus-2 divisor",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-EXO-torsor-deck-period",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Torsor, deck-orbit, cubical/biextension and scalar-orbit elliptic-period descent",
+  "in_heatmap": true,
+  "heatmap_verdict": "unexamined",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-EXO-weak-class-instrument-calibration",
+  "family": "exotic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Natural weak curve classes (anomalous, MNT small embedding degree, j = 0 with a ",
+  "in_heatmap": true,
+  "heatmap_verdict": "open",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-RHO-advice-table-variants",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Variants of the advice table: batch-reselected, batch-grown, basin-instrumented ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-automorphism-class-walks",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "Rho on automorphism/Frobenius orbits: sqrt(2m) on Koblitz, order-4/6 maps on j=1",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-batched-inversion-shared-pm",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "Batched affine steps: Montgomery simultaneous inversion and the free x(P-Q) besi",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-best-of-candidates-indegree",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Step to the better of k candidate images (best of P+R, P-R) to concentrate in-de",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-bsgs-family-memory",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "Baby-step giant-step family (textbook, interleaved, negation, paired, signed-Fro",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-cheaper-step-primitives",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_unexamined",
+  "title": "Cheaper step primitives never measured here: tag tracing on EC, point-halving st",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-cheon-aux-acquisition",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Run Cheon's auxiliary-input algorithm on ordinary ECDLP by generating [x^d]P you",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-cheon-deployed-applicability",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Where Cheon stops on deployed parameters: exact r+-1 divisor census times priced",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-cheon-toy-reproduction",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Toy reproduction of Cheon's algorithm with memory charged and supplied-input CRT",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-correlated-walks-shared-sums",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Correlated walks: one shared index sequence or shared precomputed sums across wa",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-dp-multitarget-precomputation",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "Distinguished points, multi-target batching and Bernstein-Lange precomputation (",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-ecc2k130-gpu-fpga-throughput",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "ECC2K-130 kernel throughput on GPU and FPGA (iterations per second per device an",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-ecc2k130-iteration-function",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "ECC2K-130 iteration function: sigma walk vs v3 table walk vs class-signed sigma ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-generic-sqrt-lower-bound",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Beat the square-root exponent with any generic collision algorithm",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-grumpy-store-all-schedules",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Exact average-case constant of store-all generic schedules (grumpy giants, compi",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-kangaroo-interval",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "closed_dominated",
+  "title": "Kangaroo / lambda (van Oorschot-Wiener, Gaudry-Schost) as a full-group ECDLP sol",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-lhw-modular-filter-price",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Residue-guess price of modular (mod-M) representation filters in prime-order gro",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-lhw-polymem-collision-walks",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Low-Hamming-weight DLP with polynomial memory: collision walks on the weight-w c",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-lhw-preprocessing-frontier",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_unexamined",
+  "title": "Low-weight DLP with preprocessing: the (P, S, T, epsilon, U) frontier",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-matched-rho-calibration",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "The matched rho reference itself: finite-size bias and the missing prime medium ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-native-step-cost",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Native cost of one rho step: canonicalisation, field arithmetic and admitted CPU",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-negation-map-fruitless-cycles",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "Negation-map rho on {+-P} classes with fruitless-cycle escape (prime curves)",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-non-automorphism-equivalence",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_unexamined",
+  "title": "Equivalence classes larger than Aut(E): quotients by subgroups H of (Z/N)^*",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-pool-class-quotient",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Distributed pool v2 walk has no class quotient: add negation (sqrt 2) and Froben",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-prime-gpu-rho",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "GPU rho on prime and generic binary curves with an admitted CPU/GPU comparison",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-RHO-r-adding-walk-mixing",
+  "family": "generic",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "Iteration-function choice: Teske r-adding walks, mixing, hashed partitions",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-cofactor-projected-ladder-base",
+  "family": "ic-binary",
+  "oracle_class": "generic",
+  "disposition": "open_next_step",
+  "title": "Cofactor-projected factor base ([h]P into the prime-order subgroup) on the rando",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-cofactor-torsion-quotients",
+  "family": "ic-binary",
+  "oracle_class": "generic",
+  "disposition": "open_next_step",
+  "title": "Spending the cofactor and 2-torsion of binary curves: quotient labels, k-tree fi",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-composite-degree-c2pnb",
+  "family": "ic-binary",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Composite-degree ANSI X9.62 binary curves (c2pnb176/208/272/304/368): Gaudry-Die",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-decomposition-encoding-and-sat",
+  "family": "ic-binary",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Decomposition-oracle encodings and SAT/enumeration solving of binary PDP: SAT/XO",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-ecc2k130-jacobian-carrier",
+  "family": "ic-binary",
+  "oracle_class": "transfer",
+  "disposition": "open_next_step",
+  "title": "ECC2K-130 via a Jacobian carrying the trace-zero abelian variety A (Torelli rari",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-factor-base-subspace-choice",
+  "family": "ic-binary",
+  "oracle_class": "algebraic",
+  "disposition": "exhausted_at_scale",
+  "title": "Choice of the factor-base subspace V at fixed dimension (geometric progression, ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-free-relations-self-collision",
+  "family": "ic-binary",
+  "oracle_class": "generic",
+  "disposition": "exhausted_at_scale",
+  "title": "Free relations from self-collisions in the pair-root table (no-probe relations)",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-frobenius-orbit-factor-base",
+  "family": "ic-binary",
+  "oracle_class": "structural",
+  "disposition": "closed_obstructed",
+  "title": "Frobenius/endomorphism-invariant factor bases and orbit columns on Koblitz and s",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-frobenius-search-symmetry",
+  "family": "ic-binary",
+  "oracle_class": "structural",
+  "disposition": "open_next_step",
+  "title": "Frobenius as a symmetry of the decomposition search: orbit CNF encodings, conjug",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-generic-table-oracle",
+  "family": "ic-binary",
+  "oracle_class": "generic",
+  "disposition": "closed_obstructed",
+  "title": "Generic decomposition oracles for Koblitz IC: pair tables, compact-orbit 4-sum, ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-kic-golden-base-exact-decomp",
+  "family": "ic-binary",
+  "oracle_class": "generic",
+  "disposition": "open_next_step",
+  "title": "Co-designed binary factor bases with exact decomposition: affine 2-flats, orbit-",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-koblitz-rho-reference",
+  "family": "ic-binary",
+  "oracle_class": "not_applicable",
+  "disposition": "open_next_step",
+  "title": "The matched Koblitz rho reference for binary IC rows: step pricing, signed-Frobe",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-koblitz-setup-phase-cost",
+  "family": "ic-binary",
+  "oracle_class": "engineering",
+  "disposition": "open_next_step",
+  "title": "Cutting the reusable set-up of the one-target Koblitz pipeline (Table A), where ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-large-prime-variants",
+  "family": "ic-binary",
+  "oracle_class": "generic",
+  "disposition": "open_next_step",
+  "title": "Single and double large-prime relation collection for binary and Koblitz IC (fre",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-learned-cost-model-factor-base-selection",
+  "family": "ic-binary",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Learned (gated, log-linear) cost model that selects the factor-base subspace at ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-multi-target-and-portfolio",
+  "family": "ic-binary",
+  "oracle_class": "not_applicable",
+  "disposition": "open_next_step",
+  "title": "Batch IC and IC/rho portfolios: amortising the set-up over many targets, restart",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-nonlinear-frob-stable-bases",
+  "family": "ic-binary",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Non-subspace Frobenius-stable factor bases at prime n: trace-spectrum, Hamming b",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-oakley-quintic-tower",
+  "family": "ic-binary",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Gaudry-Diem n = 5 point decomposition on the Oakley EC2N curves over F_{2^155} a",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-orbit-linear-algebra",
+  "family": "ic-binary",
+  "oracle_class": "engineering",
+  "disposition": "exhausted_at_scale",
+  "title": "Linear algebra of the orbit-folded relation matrix (equivariant blocks, sparse f",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-prime-degree-algebraic-decomposition",
+  "family": "ic-binary",
+  "oracle_class": "algebraic",
+  "disposition": "open_blocked",
+  "title": "Bounded-degree algebraic decomposition (Weil-descended S_{m+1} on subspace bases",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-quasi-subfield-polynomials",
+  "family": "ic-binary",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Quasi-subfield-polynomial factor bases (Huang-Kosters-Petit-Yeo-Yun; Euler-Petit",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-retained-setup-online",
+  "family": "ic-binary",
+  "oracle_class": "generic",
+  "disposition": "closed_dominated",
+  "title": "Retained-setup online IC on Koblitz curves (n = 61, 71, 73, 83): online ratio af",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICB-tau-horner-chain",
+  "family": "ic-binary",
+  "oracle_class": "generic",
+  "disposition": "open_next_step",
+  "title": "tau-Horner decomposition chain on Koblitz curves (R = tau^{m-1}P_1 + ... + P_m o",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-banded-relation-graph",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Banded and low-treewidth relation graphs and known-RHS suppliers versus prime-fi",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-boolean-f4-f5-f6-engines",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "closed_dominated",
+  "title": "Faster Boolean F4 / F5 / F6-IC / inherited-F4 / matrix-F5 engines for the descen",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-cavity-solving-degree-predictor",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Replica/cavity prediction of solving-degree growth for digit and tower presentat",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-chained-semaev-dreg-vs-semiregular",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Degree of regularity of the Boolean chained Semaev system (m = 3, t = 3) against",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-charged-toy-ic-exponent-vs-rho",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "One fully charged toy-scale index-calculus exponent vs matched rho (GOAL-ICEX-00",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-curve-presentation-invariance",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Does decomposition difficulty change across an isogeny class, curve model or spe",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-decomposition-probability-audit",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Decomposition probability P(decomp) vs factor-base size, charged p_solve, and le",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-descent-closure-degree-at-scale",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Does the MutantXL/F4 closure (refutation) degree of descended S_3/S_4 chains sta",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-first-fall-degree-assumptions",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "First-fall-degree / Assumption-1 arguments for subexponential binary ECDLP (Sema",
+  "in_heatmap": true,
+  "heatmap_verdict": "out-of-scope",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-gag-contraction-planner",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Presentation planning for Semaev decomposition systems (which internal wires to ",
+  "in_heatmap": true,
+  "heatmap_verdict": "engineering",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-ICE-generic-oracle-arity-cost-floor",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Generic (enumerative / MITM / free) decomposition oracles cannot reach rho at an",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-gpu-rootfind-oracle",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "CUDA root-finding 2-decomposition oracle (embarrassingly parallel target x facto",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-homotopy-semaev",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Singular-curve p-adic homotopy continuation for Semaev decomposition systems (G3",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-hybrid-guess-determine-l7",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "One-variable specialisation priced as hybrid guess-and-determine on the l = 7 de",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-linearization-excess-fb-prior",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_unexamined",
+  "title": "Linearization excess as a factor-base design prior inside descent cells",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-mixed-integer-carry-formulation",
+  "family": "ic-engine",
+  "oracle_class": "engineering",
+  "disposition": "exhausted_at_scale",
+  "title": "Mixed Z / F_p decomposition systems: the modular carry as a bounded integer unkn",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-power-sum-coordinates",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Odd power-sum coordinates for binary summation polynomials (slot-separable desce",
+  "in_heatmap": true,
+  "heatmap_verdict": "out-of-scope",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-prime-field-semaev-solving-degree",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "Groebner solving degree / eliminants of prime-field S_3 / S_4 decomposition syst",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-quadratised-chain-representation",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Quadratised chain representations of the binary point decomposition (line norm f",
+  "in_heatmap": true,
+  "heatmap_verdict": "out-of-scope",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-relation-graph-rank-large-prime",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Relation-stage rank accounting, large-prime / cycle-basis enrichment and rank-aw",
+  "in_heatmap": true,
+  "heatmap_verdict": "engineering",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-ICE-resultant-dixon-bezout",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Dixon resultants, Bezoutians and Chow forms for prime-field S4/S5 decomposition ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-rootfind-pairtable-oracle",
+  "family": "ic-engine",
+  "oracle_class": "generic",
+  "disposition": "open_blocked",
+  "title": "Root-finding / pair-table decomposition oracle in place of a Groebner solve",
+  "in_heatmap": true,
+  "heatmap_verdict": "engineering",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-ICE-sat-xor-pdp-oracle",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "SAT / native-XOR (CryptoMiniSat, WDSat) point-decomposition oracle with honest p",
+  "in_heatmap": true,
+  "heatmap_verdict": "out-of-scope",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-semaev-chain-cost-model",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Chain length t, merge-tree topology and memory charging in Semaev's charged cost",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-semaev-cover-monodromy",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Semaev summation-cover monodromy / Frobenius cycle types as a relation-rate gate",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-semaev-solver-degree-lower-bound",
+  "family": "ic-engine",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Lower bounds on solving prime-field Semaev decomposition systems: XL/Macaulay mo",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-semaev-sos-lasserre",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Sum-of-Squares / Lasserre SDP relaxations of bounded-box Semaev systems (G33-008",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-semaev-tensor-rank-waring",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Waring / CP low-rank splitting of Semaev S4/S5 tensors and fixed-target rank dro",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-semaev-yield-model-coset-typing",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Semaev yield model (eq. 11, the m! factor) and coset-typed / trace-parity factor",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-subspace-frobenius-chain-mod-n",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "\"All roots in V\" as a Frobenius chain modulo N(X) = prod (X - x_i): a degree-2 b",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-survey-propagation-semaev",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Survey Propagation / belief-propagation diagnostics on prime-field Semaev-SAT en",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-syzygy-cascade-signatures",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Exploiting the degree-born non-rewritable syzygy (F5 signature) cascade of Semae",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICE-two-core-colg-pivot-extraction",
+  "family": "ic-engine",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Matched 2-core homogeneous RREF / Wiedemann col_G-pivot extraction eliminating c",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-algebraic-membership-factor-base",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "exhausted_at_scale",
+  "title": "Factor bases with low-degree algebraic membership over F_p (subgroup, coset, Dic",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-auxiliary-curve-torsion-base",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "open_unexamined",
+  "title": "Auxiliary-curve torsion factor base via x-only ladder: B-torsion x-values on E_a",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-char0-lifting-xedni-smoothness",
+  "family": "ic-prime",
+  "oracle_class": "transfer",
+  "disposition": "open_next_step",
+  "title": "Lifting to characteristic zero - classical xedni, prescribed rational lifts (Che",
+  "in_heatmap": true,
+  "heatmap_verdict": "open",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-ICP-coincidence-harvest-structured-base",
+  "family": "ic-prime",
+  "oracle_class": "generic",
+  "disposition": "exhausted_at_scale",
+  "title": "Harvesting x-key / pair-sum coincidences of structured bases (label-GAP, window,",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-construction-normal-form",
+  "family": "ic-prime",
+  "oracle_class": "not_applicable",
+  "disposition": "open_unexamined",
+  "title": "Normal form and calibrated instruments for proposed prime-field attack systems (",
+  "in_heatmap": true,
+  "heatmap_verdict": "unexamined",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-ICP-coppersmith-smallroot-semaev",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "closed_obstructed",
+  "title": "Small-root (Coppersmith / Jochemsz-May) decomposition with lattice-describable (",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-determinant-method-oracle",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "exhausted_at_scale",
+  "title": "Determinant-method (Bombieri-Pila / Heath-Brown, p-adic) auxiliary curves as a d",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-deuring-isogeny-factor-base",
+  "family": "ic-prime",
+  "oracle_class": "structural",
+  "disposition": "open_unexamined",
+  "title": "Deuring / isogeny-graph smoothness factor bases (G32-002): compositions of small",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-digit-presentation-solving-degree",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "exhausted_at_scale",
+  "title": "Digit (base-B) presentation of prime-field Semaev systems as a Weil-descent anal",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-elliptic-code-list-decoding",
+  "family": "ic-prime",
+  "oracle_class": "generic",
+  "disposition": "closed_obstructed",
+  "title": "Elliptic (AG) code decoding as a relation finder: minimum-weight codewords of C_",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-extension-field-embedding",
+  "family": "ic-prime",
+  "oracle_class": "transfer",
+  "disposition": "closed_obstructed",
+  "title": "Embedding E(F_p) into E(F_{p^n}) to buy a subfield factor base",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-farey-rational-factor-base",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Farey / rational-reconstruction factor bases and multihomogeneous Jochemsz-May d",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-frobenius-mobius-self-gluing",
+  "family": "ic-prime",
+  "oracle_class": "transfer",
+  "disposition": "closed_obstructed",
+  "title": "Universal order-3 Frobenius PGL_2(F_p) (2,2)-self-gluing C_{EE}/F_p, 1-inversion",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-full-width-arity-grid",
+  "family": "ic-prime",
+  "oracle_class": "generic",
+  "disposition": "open_blocked",
+  "title": "Full-width complete-solve IC arity grid (m = 2..8) at 50-63-bit subgroups - prim",
+  "in_heatmap": true,
+  "heatmap_verdict": "blocked",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-ICP-function-field-mirror",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "exhausted_at_scale",
+  "title": "Function-field mirror: run the lattice decomposition program in F_q[t]/(pi), whe",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-gamma0-binary-form-decomposition",
+  "family": "ic-prime",
+  "oracle_class": "structural",
+  "disposition": "exhausted_at_scale",
+  "title": "Decomposition as a Gamma_0(p) representation problem for binary quadratic forms ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-generic-table-decomposition",
+  "family": "ic-prime",
+  "oracle_class": "generic",
+  "disposition": "closed_obstructed",
+  "title": "Enumeration, subtraction and meet-in-the-middle pair-table decomposition for pri",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-gfp5-oa-sdhp-jv",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Joux-Vitse oracle-assisted static DH and (n-1)-point decomposition on E(F_{p^5})",
+  "in_heatmap": true,
+  "heatmap_verdict": "out-of-scope",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-gfp5-odd-char-cover",
+  "family": "ic-prime",
+  "oracle_class": "transfer",
+  "disposition": "open_blocked",
+  "title": "Odd-characteristic GHS/Diem cover applicability for EcGFp5, EcMasFp5 and their i",
+  "in_heatmap": true,
+  "heatmap_verdict": "out-of-scope",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-gfp5-rho-reference-audit",
+  "family": "ic-prime",
+  "oracle_class": "not_applicable",
+  "disposition": "closed_known",
+  "title": "Rho ruler and SafeCurves-style parameter audit for EcGFp5/EcMasFp5 (affine F_{p^",
+  "in_heatmap": true,
+  "heatmap_verdict": "out-of-scope",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-gfp5-symmetrized-gaudry",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "closed_dominated",
+  "title": "Symmetrization-aware Gaudry/Diem decomposition on EcGFp5/EcMasFp5 (n = 5) using ",
+  "in_heatmap": true,
+  "heatmap_verdict": "out-of-scope",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-hecke-cm-class-point-rank-completion",
+  "family": "ic-prime",
+  "oracle_class": "structural",
+  "disposition": "closed_obstructed",
+  "title": "Hecke/CM class points on X_0(11) - rank-completion collection of anchored, subgr",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-heegner-norm-free-relations",
+  "family": "ic-prime",
+  "oracle_class": "structural",
+  "disposition": "exhausted_at_scale",
+  "title": "Heegner points and Kolyvagin norm relations, reduced mod p, as a free-relation s",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-icperf-binary-pdp-solver",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Solver choice for the Weil-descended binary PDP (WDSat/CDCL+XOR vs Groebner/F4/B",
+  "in_heatmap": true,
+  "heatmap_verdict": "out-of-scope",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-icperf-writability-boundary",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Writability of the descended system - arity forced to m >= 4 and the ANF too lar",
+  "in_heatmap": true,
+  "heatmap_verdict": "out-of-scope",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-isogeny-transported-relation-yield",
+  "family": "ic-prime",
+  "oracle_class": "structural",
+  "disposition": "exhausted_at_scale",
+  "title": "Isogeny-transported or volcano-level factor bases and the arity-3 relation oracl",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-kummer-ladder-height-closure",
+  "family": "ic-prime",
+  "oracle_class": "transfer",
+  "disposition": "exhausted_at_scale",
+  "title": "Height-closed Kummer ladders on small-coefficient curves as a relation source",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-lattice-ic-relation-construction",
+  "family": "ic-prime",
+  "oracle_class": "structural",
+  "disposition": "open_blocked",
+  "title": "Lattice index calculus - ideal/quaternion lattices, isogeny-adjoint witnesses an",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-lift-fixed-rank-fresh-mask-over-q",
+  "family": "ic-prime",
+  "oracle_class": "transfer",
+  "disposition": "closed_obstructed",
+  "title": "Lifting to E/Q with fixed rank r, fresh uniform masks and polynomial-size lifts ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-pkm-tower-algebraic-oracle",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "exhausted_at_scale",
+  "title": "PKM tower and APS partitioned factor bases solved algebraically over F_p (summat",
+  "in_heatmap": true,
+  "heatmap_verdict": "blocked",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-ICP-prime-ic-constant-engineering",
+  "family": "ic-prime",
+  "oracle_class": "engineering",
+  "disposition": "open_next_step",
+  "title": "Constant-factor engineering of the prime-field IC pipeline (native arithmetic, b",
+  "in_heatmap": true,
+  "heatmap_verdict": "engineering",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-ICP-prym-witness-relation-diversity",
+  "family": "ic-prime",
+  "oracle_class": "transfer",
+  "disposition": "open_blocked",
+  "title": "Prym-assisted relation witnesses on toy curves - accepted witnesses collapse to ",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-public-score-list-decoder",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Unknown-word public reliability scores and full list-decoder cost for elliptic A",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-representation-subset-sum",
+  "family": "ic-prime",
+  "oracle_class": "generic",
+  "disposition": "closed_obstructed",
+  "title": "Representation technique (Howgrave-Graham-Joux style) on the base-B digit subset",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-residual-partial-relations",
+  "family": "ic-prime",
+  "oracle_class": "generic",
+  "disposition": "closed_obstructed",
+  "title": "Crediting residuals as partial relations (single/double large prime) in prime-fi",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-retained-setup-online",
+  "family": "ic-prime",
+  "oracle_class": "generic",
+  "disposition": "closed_dominated",
+  "title": "Retained-setup online IC (compact orbit n61, dense K1798 root table n83, orbit-f",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-self-pairing-prime-order",
+  "family": "ic-prime",
+  "oracle_class": "transfer",
+  "disposition": "closed_obstructed",
+  "title": "Nondegenerate self-pairings or bilinear maps on a prime-order E(F_p) subgroup",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-shared-coefficient-membership",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "open_unexamined",
+  "title": "Shared divisor-coefficient circuits for high-degree implicit factor-base members",
+  "in_heatmap": true,
+  "heatmap_verdict": "unexamined",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-ICP-split-graph-secant-presentation",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "open_next_step",
+  "title": "Split-graph and Boolean-offset secant presentations for prime-field relation fin",
+  "in_heatmap": true,
+  "heatmap_verdict": "engineering",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-ICP-squarefree-mordell-weil-collisions",
+  "family": "ic-prime",
+  "oracle_class": "transfer",
+  "disposition": "exhausted_at_scale",
+  "title": "Global relations from small-x points sharing a quadratic field (squarefree-part ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-vieta-conic-square-sieve",
+  "family": "ic-prime",
+  "oracle_class": "algebraic",
+  "disposition": "exhausted_at_scale",
+  "title": "Vieta-conic sieve: 2-decompositions as points of the symmetric-quotient conic, s",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-ICP-xedni-function-field-sections",
+  "family": "ic-prime",
+  "oracle_class": "transfer",
+  "disposition": "exhausted_at_scale",
+  "title": "Function-field xedni - Mordell-Weil sections of elliptic surfaces over F_p(t) as",
+  "in_heatmap": true,
+  "heatmap_verdict": "open",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-ICP-xline-symmetry-special-j",
+  "family": "ic-prime",
+  "oracle_class": "structural",
+  "disposition": "exhausted_at_scale",
+  "title": "x-line symmetry groups, automorphism folding and summation-polynomial degenerati",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-automorphism-quotient-rho",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "Rho on E/Aut (negation, j=0 order-6, j=1728 order-4) and anything beyond sqrt(|A",
+  "in_heatmap": true,
+  "heatmap_verdict": "engineering",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-STR-class-group-ecdlp-bridge",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Reduction between Cl(O)-vectorization (or CM self-pairings) and ECDLP in the sam",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-class-representative-ic-selection",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Choose the isogenous curve or isomorphic model that minimises charged index-calc",
+  "in_heatmap": true,
+  "heatmap_verdict": "engineering",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-STR-curve-generation-provenance-seeds",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Manipulated generation of standard curves (NIST P-curve seeds, Brainpool, BN, ri",
+  "in_heatmap": true,
+  "heatmap_verdict": "blocked",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-STR-endo-scalar-action-generic",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Endomorphism-augmented generic and witness-lattice attacks on a prime-order subg",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-function-field-iwasawa-tower",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Function-field Iwasawa theory: Selmer growth of an elliptic surface along a non-",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-glv-gls-isogeny-loop-scalar-mult",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "GLV/GLS and isogeny-loop endomorphisms, neighbour-model routing (known-scalar mu",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-isogeny-class-generic-invariance",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Generic (rho, BSGS) ECDLP cost across an isogeny class and across volcano levels",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-isogeny-transport-preprocessing",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Multi-target and preprocessing tables shared across an isogeny class",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-isogeny-walk-weak-neighbour",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Walk or construct isogenies from a deployed curve to find a weak neighbour",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-jmv-random-self-reduction",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "Jao-Miller-Venkatesan isogeny-expander random self-reduction within a level",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-koblitz-volcano-descendants",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Curves below a binary Koblitz curve in its volcano (ECC2K-130, K-163, K-283, m=3",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-level-structure-torsor",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Level-structure and modular-curve reformulation of the ECDLP (pairs (E,P) as poi",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-p192-class-cm-relations",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "P-192 isogeny class, smooth principal CM relations and loops",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-safecurves-parameter-audit",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "SafeCurves-style parameter audits (twist security, completeness, ladder, cofacto",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-secp256k1-cm-class-audit",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "secp256k1 CM structure (D=-3, j=0, h=1) and its isogeny class",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-small-cm-disc-nonunit-endo",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Small |D_0| or a cheap non-unit endomorphism beyond the automorphism constant",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-STR-special-j-ic-semaev",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Special j (0, 1728, small height, Semaev degeneration locus) in Semaev and index",
+  "in_heatmap": true,
+  "heatmap_verdict": "engineering",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-STR-torsion-module-leak",
+  "family": "structure",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "l-torsion (l != N) as a Galois/End module leaking k or attack cost",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-anomalous-padic-lift",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "Smart / Satoh-Araki / Semaev p-adic lift for anomalous (trace one) curves",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-ciani-plane-quartic-cubic-descent",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Galois-twisted Ciani V_4 smooth plane-quartic genus-3 Weil descent (F_{q^3} -> F",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-cm-canonical-lift-heights",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Serre-Tate canonical lift with CM: does the CM order shrink the heights of lifte",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-cover-catalog-jacobian-transfer",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Catalogued cover maps (1,940 prime quadratic pullbacks, 160 binary cubic pullbac",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-crt-semaev-joint",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Multi-curve CRT / simultaneous shared-scalar Semaev and joint lattice attacks (G",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-curve-parameter-transfer-audits",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "Transfer-safety audits of deployed curves: embedding degree, anomaly, twist, sub",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-function-field-xedni-lift",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Function-field xedni: lift relations to sections of elliptic surfaces y^2 = x^3 ",
+  "in_heatmap": true,
+  "heatmap_verdict": "open",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-TRF-ghs-binary-composite",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "GHS / generalized GHS Weil descent (with Galbraith-Hess-Smart isogeny walks) for",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-global-lift-small-height",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Global lifts to E(Q) or E(K) with small canonical height (xedni, SNFS / cyclotom",
+  "in_heatmap": true,
+  "heatmap_verdict": "open",
+  "in_batch": true
+ },
+ {
+  "id": "LEAD-TRF-jv-nagao-genus2-cover-decomp",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "closed_dominated",
+  "title": "Nagao decomposition on a genus-2 cover of E(F_{p^6}) (examples/jv_cover.rs), wit",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-jv-sieve-fp6-weak-class",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Joux-Vitse cover-and-decomposition sieve on the weak class of E(F_{p^6}) (genus-",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-kernel-of-reduction-lemma",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Kernel-of-reduction lemma - a short kernel vector of a lift to characteristic ze",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-miller-cocycle-nonhom-transfer",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Non-homomorphic transfers into F_p^* when the pairing is trivial: Miller-cocycle",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-mov-small-embedding-degree",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "closed_known",
+  "title": "MOV / Frey-Rueck pairing transfer of the ECDLP to F_{p^k}^* for small embedding ",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-odd-char-descent-smith-quartic",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_blocked",
+  "title": "Odd-characteristic Weil descent onto genus 3, then Smith's isogeny to a plane qu",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-odd-prime-ghs-cover-floor",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Odd-characteristic GHS cover genus floors at prime extension degree and their is",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-one-point-self-pairing",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "A non-degenerate self-pairing or distortion map computable from one point of the",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-padic-canonical-section",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Canonical point sections E(F_p) -> E(Q_p) and their p-adic digits on non-anomalo",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-pairing-target-field-recost",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Recompute the post-MOV target-field DLP cost (exTNFS in GF(p^12)) for BLS12-381 ",
+  "in_heatmap": true,
+  "heatmap_verdict": "out-of-scope",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-prime-field-isogeny-to-weak",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Isogeny transfer of a prime-field ECDLP to a weaker curve (anomalous, low embedd",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-quartic-genus5-humbert-cover",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Quartic-extension genus-5 (twisted Humbert) cover of E/F_(q^4), odd q, with inde",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-same-field-genus-g-embedding",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Embed E/F_p as an isogeny factor of a genus-g Jacobian over the same field (cove",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-second-torsion-direction",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Reach a second N-torsion direction: nonequivariant trace-zero transfer, Kani/Rob",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-signature-calculus-euler-system",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "closed_obstructed",
+  "title": "Signature calculus (Huang-Raskind global duality) fed by Euler-system classes (K",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-small-genus-cover-general",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Find small-genus GHS/Kummer covers beyond the Joux-Vitse weak class (other confi",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-teske-secret-isogeny-trapdoor",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "exhausted_at_scale",
+  "title": "Teske-style trapdoor on ordinary prime-field curves: a secret isogeny to an endp",
+  "in_heatmap": true,
+  "heatmap_verdict": "refuted",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-teske-trapdoor-fp6-weak-class",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_unexamined",
+  "title": "Teske-style trapdoor over F_{p^6} built on the Joux-Vitse weak class",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-trace-level-gluing-and-kuhn-covers",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Odd-prime trace anti-isometry gluing (ell | t_E), degree-3 Chebyshev-Kuhn coset-",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ },
+ {
+  "id": "LEAD-TRF-weil-restriction-jacobian-class",
+  "family": "transfer",
+  "oracle_class": "?",
+  "disposition": "open_next_step",
+  "title": "Genus-n Jacobians in the isogeny class of a Weil-restricted elliptic curve",
+  "in_heatmap": false,
+  "heatmap_verdict": "",
+  "in_batch": false
+ }
+]
