@@ -145,3 +145,10 @@ the representation ceiling and remains distinct from a solver-exponent result.
   and conflicts decreased relative to the existential encoding, but propagations increased and admission did
   not complete. Uniqueness and null cases were not run. The next gap is search exploitation of functional
   structure, not the verified arithmetic semantics. `[pcc:unverified]`
+- **2026-12-20 selector-prioritized native propagation (stacked PR #3145):** frozen
+  `SELECTOR-PROPAGATION-PROTOCOL.md` tested search over only the 18 selectors with a chord-coefficient
+  `F_p` theory propagator. All pre-solver controls pass (exhaustive `2^18` chord-vs-group-law agreement,
+  model counts 1/0/0) and all eight frozen solves decide inside the 120-second cap, byte-identical across
+  two invocations: planted SAT `0x2eddf`, blocked-planted/natural/exact-UNSAT UNSAT. This closes the s=5
+  two-chord solver-admission gap only; the problem stays open for the production wiring, exporters and
+  exponent gates above. `[pcc:unverified]`

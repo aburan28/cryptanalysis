@@ -1,0 +1,162 @@
+warning: this `if` statement can be collapsed
+   --> src/cdclt.rs:576:17
+    |
+576 | /                 if self.assign[v].is_none() && self.priority_tier[v] == tier {
+577 | |                     if self.activity[v] > best_act {
+578 | |                         best_act = self.activity[v];
+579 | |                         best_var = Some(v);
+580 | |                     }
+581 | |                 }
+    | |_________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#collapsible_if
+    = note: `#[warn(clippy::collapsible_if)]` on by default
+help: collapse nested if block
+    |
+576 ~                 if self.assign[v].is_none() && self.priority_tier[v] == tier
+577 ~                     && self.activity[v] > best_act {
+578 |                         best_act = self.activity[v];
+579 |                         best_var = Some(v);
+580 ~                     }
+    |
+
+warning: very complex type used. Consider factoring parts into `type` definitions
+   --> src/curve.rs:953:39
+    |
+953 | ...                   pair_meta: &mut Vec<(usize, u64, u64, u64, usize, u64, u64, u64, u64, u64, u64, u64, u64)>,
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#type_complexity
+    = note: `#[warn(clippy::type_complexity)]` on by default
+
+warning: manually reimplementing `div_ceil`
+   --> src/field.rs:336:32
+    |
+336 |         let mut r = pow_mod(a, (q + 1) / 2, p, ops);
+    |                                ^^^^^^^^^^^ help: consider using `.div_ceil()`: `q.div_ceil(2)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#manual_div_ceil
+    = note: `#[warn(clippy::manual_div_ceil)]` on by default
+
+warning: `prime-field-m3-cdclt` (lib) generated 3 warnings (run `cargo clippy --fix --lib -p prime-field-m3-cdclt -- ` to apply 2 suggestions)
+warning: the loop variable `w` is used to index `points`
+   --> src/bin/m3-cnf-replay.rs:89:14
+    |
+ 89 |     for w in 0..3 {
+    |              ^^^^
+    |
+note: for this index operation
+   --> src/bin/m3-cnf-replay.rs:109:13
+    |
+109 |             points[w].push(curve.point_from_canonical_lift(x, y, 1));
+    |             ^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+    = note: `#[warn(clippy::needless_range_loop)]` on by default
+help: consider using an iterator and `.enumerate()`
+    |
+ 89 -     for w in 0..3 {
+ 89 +     for (w, <item>) in points.iter_mut().enumerate() {
+    |
+
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> src/bin/m3-cnf-replay.rs:172:12
+    |
+172 |         if clause.iter().any(|lit| *lit == 0) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `clause.contains(&0)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#manual_contains
+    = note: `#[warn(clippy::manual_contains)]` on by default
+
+warning: `prime-field-m3-cdclt` (bin "m3-cnf-replay") generated 2 warnings (run `cargo clippy --fix --bin "m3-cnf-replay" -p prime-field-m3-cdclt -- ` to apply 1 suggestion)
+warning: field `present_pairs` is never read
+   --> src/bin/m3-static-cnf.rs:123:5
+    |
+121 | struct StaticCnf {
+    |        --------- field in this struct
+122 |     clauses: Vec<Vec<Lit>>,
+123 |     present_pairs: usize,
+    |     ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: the loop variable `w` is used to index `points`
+  --> src/bin/m3-static-cnf.rs:74:14
+   |
+74 |     for w in 0..3 {
+   |              ^^^^
+   |
+note: for this index operation
+  --> src/bin/m3-static-cnf.rs:96:13
+   |
+96 |             points[w].push(curve.point_from_canonical_lift(x, y, 1));
+   |             ^^^^^^^^^
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+   = note: `#[warn(clippy::needless_range_loop)]` on by default
+help: consider using an iterator and `.enumerate()`
+   |
+74 -     for w in 0..3 {
+74 +     for (w, <item>) in points.iter_mut().enumerate() {
+   |
+
+warning: the loop variable `w` is used to index `points`
+  --> src/bin/m3-functional-cnf.rs:77:14
+   |
+77 |     for w in 0..3 {
+   |              ^^^^
+   |
+note: for this index operation
+  --> src/bin/m3-functional-cnf.rs:96:13
+   |
+96 |             points[w].push(curve.point_from_canonical_lift(x, y, 1));
+   |             ^^^^^^^^^
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+   = note: `#[warn(clippy::needless_range_loop)]` on by default
+help: consider using an iterator and `.enumerate()`
+   |
+77 -     for w in 0..3 {
+77 +     for (w, <item>) in points.iter_mut().enumerate() {
+   |
+
+warning: the loop variable `var` is used to index `circuit.values`
+   --> src/bin/m3-functional-cnf.rs:436:16
+    |
+436 |     for var in 1..circuit.values.len() {
+    |                ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: for this index operation
+   --> src/bin/m3-functional-cnf.rs:440:16
+    |
+440 |             if circuit.values[var] { "" } else { "-" },
+    |                ^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+436 -     for var in 1..circuit.values.len() {
+436 +     for (var, <item>) in circuit.values.iter().enumerate().take(circuit.values.len()).skip(1) {
+    |
+
+warning: this function has too many arguments (8/7)
+  --> src/bin/m3-cdclt-screen.rs:68:1
+   |
+68 | / fn solve_one(
+69 | |     s: u32,
+70 | |     class: TargetClass,
+71 | |     setup: &PreparedChainedS3Setup,
+...  |
+76 | |     export_ir_dir: Option<&Path>,
+77 | | ) -> Row {
+   | |________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#too_many_arguments
+   = note: `#[warn(clippy::too_many_arguments)]` on by default
+
+warning: `prime-field-m3-cdclt` (bin "m3-cnf-replay" test) generated 2 warnings (2 duplicates)
+warning: `prime-field-m3-cdclt` (bin "m3-static-cnf") generated 2 warnings
+warning: `prime-field-m3-cdclt` (bin "m3-functional-cnf") generated 2 warnings
+warning: `prime-field-m3-cdclt` (bin "m3-functional-cnf" test) generated 2 warnings (2 duplicates)
+warning: `prime-field-m3-cdclt` (bin "m3-static-cnf" test) generated 1 warning (1 duplicate)
+warning: `prime-field-m3-cdclt` (bin "m3-cdclt-screen") generated 1 warning
+warning: `prime-field-m3-cdclt` (bin "m3-cdclt-screen" test) generated 1 warning (1 duplicate)
+warning: `prime-field-m3-cdclt` (lib test) generated 3 warnings (3 duplicates)
+    Finished `release` profile [optimized] target(s) in 0.09s
+clippy_exit=0

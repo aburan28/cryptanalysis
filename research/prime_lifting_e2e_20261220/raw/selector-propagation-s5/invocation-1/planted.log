@@ -1,0 +1,2 @@
+outcome=SAT selector=0x2eddf
+decisions=2728 conflicts=2716 propagations=2719 restarts=5 learned_clauses=1355 theory_calls=5446 theory_propagations=0 theory_conflicts=2716 theory_clauses_emitted=2716

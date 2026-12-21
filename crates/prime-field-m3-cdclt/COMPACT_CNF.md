@@ -167,3 +167,27 @@ propagations. Relative to existential CaDiCaL run 1, decisions and conflicts fel
 no witness was found. The frozen protocol therefore stops before uniqueness and null cases. This is an
 unresolved ablation result, not a failure of the independently replayed planted arithmetic. `[pcc:unverified]`
 The compressed incomplete DRAT and all generated CNFs/logs are NAS-backed.
+
+## Selector-prioritized native propagation (2026-12-20)
+
+`SELECTOR-PROPAGATION-PROTOCOL.md` froze a native successor before implementation:
+`m3-two-chord-prop` searches only the 18 selector variables (chord-1 windows
+first) with a `TwoChordTheory` `F_p` propagator. Once one chord is determined,
+it enumerates completions of the other chord consistent with the current
+assignment (64 for chord 2, 4096 for chord 1) and emits a theory clause
+negating the assigned selectors when none satisfies the chord-coefficient
+condition `a*f2 == c*d2` and `b*f3 == e*d3`. SAT models are replayed by the
+independent group law `P0 + P1 + P2 == Q`.
+
+`[pcc:unverified]` Pre-solver controls pass: exhaustive `2^18` chord-vs-group-law
+agreement on the planted IR with unique model `0x2eddf`, planted/mutated
+selector controls, and exhaustive model counts 1/0/0 matching
+`expected_models` for planted/natural/exact-UNSAT. All eight frozen solves
+decide inside the 120-second cap and repeat byte-identically: planted SAT
+(2,728 decisions, 2,716 conflicts), blocked-planted UNSAT (4,107 decisions),
+natural and exact-UNSAT UNSAT (4,102 decisions each). `theory_propagations`
+is 0 in every run: pruning is conflict-time chord-completion exhaustion,
+not unit propagation. This is native solver admission at s=5 only; no
+comparison with the 101,381-variable CNF counters and no exponent claim
+follows. Binary SHA-256
+`8812aaf49e9a2259684d0d9a11f3af0dfafaff15729f84b04f4d8a536cb8c094`.

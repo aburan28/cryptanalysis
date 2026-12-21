@@ -28,5 +28,9 @@ path = "src/bin/m3-cnf-replay.rs"
 name = "m3-functional-cnf"
 path = "src/bin/m3-functional-cnf.rs"
 
+[[bin]]
+name = "m3-two-chord-prop"
+path = "src/bin/m3-two-chord-prop.rs"
+
 [features]
 default = []

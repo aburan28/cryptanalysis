@@ -171,10 +171,27 @@ reduces decisions and conflicts but increases propagations and does not establis
 frozen protocol, uniqueness and null-case solves were not run. The incomplete DRAT is compressed and archived.
 Functional arithmetic correctness is therefore established independently of the unresolved solver outcome.
 
-The next implementation gap is exploiting functional structure during search, potentially through
-selector-prioritized native propagation, rather than further quotient-word changes. This remains a proposal
-until a fresh protocol tests it. Evidence and the existing obstruction are updated in
-`crates/prime-field-m3-cdclt/COMPACT_CNF.md` and `problems/prime-field-m3-cdclt-implementation.md`.
+The next implementation gap was exploiting functional structure during search through
+selector-prioritized native propagation, rather than further quotient-word changes.
+`SELECTOR-PROPAGATION-PROTOCOL.md` froze that successor before implementation.
+`[pcc:unverified]` Native `m3-two-chord-prop` searches only the 18 selector variables
+with a chord-coefficient `F_p` theory propagator that, once one chord is determined,
+exhausts completions of the other chord. Pre-solver controls pass: exhaustive
+`2^18` chord-vs-group-law agreement on the planted IR (unique model `0x2eddf`),
+planted/mutated selector rejection, and independent exhaustive model counts
+1/0/0 matching `expected_models`. All eight frozen solves (planted, blocked-planted,
+natural, exact-UNSAT, in two invocations) decide well inside the 120-second cap and
+are byte-identical across invocations: planted SAT with selector `0x2eddf`
+(2,728 decisions, 2,716 conflicts), blocked-planted UNSAT (4,107 decisions),
+natural and exact-UNSAT UNSAT (4,102 decisions each). Theory propagation is
+conflict-only in these runs (`theory_propagations=0`); the pruning is the
+chord-completion exhaustion at conflict time, not unit propagation. This
+establishes native solver admission for the s=5 two-chord encoding only; it
+is not a speed comparison with CaDiCaL/Kissat, whose counters measure a
+101,381-variable circuit, and it makes no exponent or end-to-end claim.
+Evidence and the existing obstruction are updated in
+`crates/prime-field-m3-cdclt/COMPACT_CNF.md` and
+`problems/prime-field-m3-cdclt-implementation.md`.
 
 ## Final qualification
 
@@ -216,7 +233,12 @@ Frozen protocols and inputs: `E2E-PROTOCOL.md`, `e2e_p67.json`, `SEEDS.json`,
 `TENSOR-E2E-PROTOCOL.md`, `tensor_e2e_p5.json`, `TENSOR-SCALING-PROTOCOL.md`, `tensor_e2e_p67.json`,
 `COMPACT-CNF-PROTOCOL.md`, `static_two_chord_s5.json`, `KISSAT-DIAGNOSTIC-PROTOCOL.md`,
 `FUNCTIONAL-CNF-PROTOCOL.md` and `functional_cnf_s5.json` cover the practical CNF screen and functional
-modular-reduction ablation.
+modular-reduction ablation, and `SELECTOR-PROPAGATION-PROTOCOL.md` with
+`SELECTOR-PROPAGATION-INSTRUMENT.json` covers the selector-prioritized native
+propagation successor. Raw selector-propagation evidence is under
+`raw/selector-propagation-s5/` and `raw/selector-propagation-qualification/`;
+the `m3-two-chord-prop` binary SHA-256 is
+`8812aaf49e9a2259684d0d9a11f3af0dfafaff15729f84b04f4d8a536cb8c094`.
 Source and binary bindings: `INSTRUMENT.json`, `HILBERT-INSTRUMENT.json`, `SCALING-INSTRUMENT.json`,
 `TENSOR-E2E-INSTRUMENT.json` and `TENSOR-SCALING-INSTRUMENT.json`. The rank-screen binary SHA-256 is
 `958012a6c85bf9ce752cfe7e2167097d380e56454a6019e00b289670056e59e6`; tensor bindings use source
