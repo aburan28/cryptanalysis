@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1750Z-prime-m4-cubic-pencil-nogo-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6768,6 +6768,98 @@
       ],
       "problem": "ic:m31-pair-root-index",
       "unit": "wall_s"
+    },
+    {
+      "better": "neutral",
+      "first": 0.057241,
+      "latest": 0.057241,
+      "latest_derived": {},
+      "metric": "max_hit_rate_over_3powr_div_n",
+      "points": [
+        {
+          "commit": "9dce7e0abe14",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 12,
+          "record": "20261221T1750Z-prime-m4-cubic-pencil-nogo-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 8E Mythos M4 (M4-CUBIC-PENCIL-NOGO-20261221): tested Shioda-Tate plane-cubic pencil specialization theorem and Cayley-Bacharach geometric dictionary across q in {31,61,127,251} (N in {29,71,139,281}), r in {3,5,6}, 24,000 primary random tuples, 8,000 A/A tuples, and 1,600 planted controls, plus Otto preregistered lab (24/24 corroborated) and core Lean 4 PencilSpecialization.lean (0 sorry, standard axioms only). Falsifier did not fire (false): 1600/1600 planted controls recovered (0 false negatives), 0/32000 non-collinear/non-coconic dependencies on reduced 9-base-point pencils, 0 specialization violations, max hit rate / (3^r / N) = 0.057241, and O(1/N) scaling confirmed (r=3 slope 0.8359/0.8478, r=5 0.9922, r=6 0.9525) [pcc:unverified].",
+          "value": 0.057241
+        }
+      ],
+      "problem": "ic:m4-cubic-pencil-nogo",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "non_collinear_non_coconic_false_positives",
+      "points": [
+        {
+          "commit": "9dce7e0abe14",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 32000,
+          "record": "20261221T1750Z-prime-m4-cubic-pencil-nogo-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 8E Mythos M4 (M4-CUBIC-PENCIL-NOGO-20261221): tested Shioda-Tate plane-cubic pencil specialization theorem and Cayley-Bacharach geometric dictionary across q in {31,61,127,251} (N in {29,71,139,281}), r in {3,5,6}, 24,000 primary random tuples, 8,000 A/A tuples, and 1,600 planted controls, plus Otto preregistered lab (24/24 corroborated) and core Lean 4 PencilSpecialization.lean (0 sorry, standard axioms only). Falsifier did not fire (false): 1600/1600 planted controls recovered (0 false negatives), 0/32000 non-collinear/non-coconic dependencies on reduced 9-base-point pencils, 0 specialization violations, max hit rate / (3^r / N) = 0.057241, and O(1/N) scaling confirmed (r=3 slope 0.8359/0.8478, r=5 0.9922, r=6 0.9525) [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:m4-cubic-pencil-nogo",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "planted_positive_control_recovery",
+      "points": [
+        {
+          "commit": "9dce7e0abe14",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 1600,
+          "record": "20261221T1750Z-prime-m4-cubic-pencil-nogo-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 8E Mythos M4 (M4-CUBIC-PENCIL-NOGO-20261221): tested Shioda-Tate plane-cubic pencil specialization theorem and Cayley-Bacharach geometric dictionary across q in {31,61,127,251} (N in {29,71,139,281}), r in {3,5,6}, 24,000 primary random tuples, 8,000 A/A tuples, and 1,600 planted controls, plus Otto preregistered lab (24/24 corroborated) and core Lean 4 PencilSpecialization.lean (0 sorry, standard axioms only). Falsifier did not fire (false): 1600/1600 planted controls recovered (0 false negatives), 0/32000 non-collinear/non-coconic dependencies on reduced 9-base-point pencils, 0 specialization violations, max hit rate / (3^r / N) = 0.057241, and O(1/N) scaling confirmed (r=3 slope 0.8359/0.8478, r=5 0.9922, r=6 0.9525) [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "ic:m4-cubic-pencil-nogo",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.8419,
+      "latest": 0.8419,
+      "latest_derived": {},
+      "metric": "r3_neg_log_rate_vs_log_n_slope_mean",
+      "points": [
+        {
+          "commit": "9dce7e0abe14",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 4,
+          "record": "20261221T1750Z-prime-m4-cubic-pencil-nogo-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 8E Mythos M4 (M4-CUBIC-PENCIL-NOGO-20261221): tested Shioda-Tate plane-cubic pencil specialization theorem and Cayley-Bacharach geometric dictionary across q in {31,61,127,251} (N in {29,71,139,281}), r in {3,5,6}, 24,000 primary random tuples, 8,000 A/A tuples, and 1,600 planted controls, plus Otto preregistered lab (24/24 corroborated) and core Lean 4 PencilSpecialization.lean (0 sorry, standard axioms only). Falsifier did not fire (false): 1600/1600 planted controls recovered (0 false negatives), 0/32000 non-collinear/non-coconic dependencies on reduced 9-base-point pencils, 0 specialization violations, max hit rate / (3^r / N) = 0.057241, and O(1/N) scaling confirmed (r=3 slope 0.8359/0.8478, r=5 0.9922, r=6 0.9525) [pcc:unverified].",
+          "value": 0.8419
+        }
+      ],
+      "problem": "ic:m4-cubic-pencil-nogo",
+      "unit": "ratio"
     },
     {
       "better": "higher",
