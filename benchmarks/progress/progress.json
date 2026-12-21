@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0638Z-prime-cyclefree-orbit-rho-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,110 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 0.7334,
+      "latest": 0.7334,
+      "latest_derived": {},
+      "metric": "canon_orbit2_pooled_ratio_k26_28",
+      "points": [
+        {
+          "commit": "b6d86965b237",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 96,
+          "record": "20261221T0638Z-prime-cyclefree-orbit-rho-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CYCLEFREE-AUT-ORBIT-RHO-20261221: 1600/1600 exact coordinate-only [d]G==Q recoveries across k in {14,18,22,26,28} on ordinary, j=1728 (#E=2r), and j=0 GLV curves (0/80 replay mismatches; falsifier_fired=false, all beta_hat>=0.4525). Naive K=8 negation reproduces fruitless 2-cycle blowup (4186-4636 mean restarts and S_dp=17.61-19.39 at k=28, beta_hat=0.70-0.72). Canonical-representative K=32 + stateless 1-step stabilizer doubling escape achieves pooled k in {26,28} S_dp ratios 0.7334 (2m=2 vs 0.7071), 0.5240 (2m=4 vs 0.5000), and 0.3844 (2m=6 vs 0.4082; k=28 S_dp=0.4944, S_fops ratio 0.4200). Core Lean 4 OrbitCanonical.lean (0 sorry) and Otto lab audit (165 entries, corroborated) pass [pcc:unverified].",
+          "value": 0.7334
+        }
+      ],
+      "problem": "rho:cyclefree-aut-orbit",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.6706,
+      "latest": 0.6706,
+      "latest_derived": {
+        "value_over_reference": 0.570772
+      },
+      "metric": "canon_orbit4_s_dp_k28",
+      "points": [
+        {
+          "commit": "b6d86965b237",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 0.570772
+          },
+          "n": 16,
+          "record": "20261221T0638Z-prime-cyclefree-orbit-rho-r1",
+          "reference": 1.1749,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "CYCLEFREE-AUT-ORBIT-RHO-20261221: 1600/1600 exact coordinate-only [d]G==Q recoveries across k in {14,18,22,26,28} on ordinary, j=1728 (#E=2r), and j=0 GLV curves (0/80 replay mismatches; falsifier_fired=false, all beta_hat>=0.4525). Naive K=8 negation reproduces fruitless 2-cycle blowup (4186-4636 mean restarts and S_dp=17.61-19.39 at k=28, beta_hat=0.70-0.72). Canonical-representative K=32 + stateless 1-step stabilizer doubling escape achieves pooled k in {26,28} S_dp ratios 0.7334 (2m=2 vs 0.7071), 0.5240 (2m=4 vs 0.5000), and 0.3844 (2m=6 vs 0.4082; k=28 S_dp=0.4944, S_fops ratio 0.4200). Core Lean 4 OrbitCanonical.lean (0 sorry) and Otto lab audit (165 entries, corroborated) pass [pcc:unverified].",
+          "value": 0.6706
+        }
+      ],
+      "problem": "rho:cyclefree-aut-orbit",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 0.4944,
+      "latest": 0.4944,
+      "latest_derived": {
+        "value_over_reference": 0.352287
+      },
+      "metric": "canon_orbit6_s_dp_k28",
+      "points": [
+        {
+          "commit": "b6d86965b237",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 0.352287
+          },
+          "n": 16,
+          "record": "20261221T0638Z-prime-cyclefree-orbit-rho-r1",
+          "reference": 1.4034,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "CYCLEFREE-AUT-ORBIT-RHO-20261221: 1600/1600 exact coordinate-only [d]G==Q recoveries across k in {14,18,22,26,28} on ordinary, j=1728 (#E=2r), and j=0 GLV curves (0/80 replay mismatches; falsifier_fired=false, all beta_hat>=0.4525). Naive K=8 negation reproduces fruitless 2-cycle blowup (4186-4636 mean restarts and S_dp=17.61-19.39 at k=28, beta_hat=0.70-0.72). Canonical-representative K=32 + stateless 1-step stabilizer doubling escape achieves pooled k in {26,28} S_dp ratios 0.7334 (2m=2 vs 0.7071), 0.5240 (2m=4 vs 0.5000), and 0.3844 (2m=6 vs 0.4082; k=28 S_dp=0.4944, S_fops ratio 0.4200). Core Lean 4 OrbitCanonical.lean (0 sorry) and Otto lab audit (165 entries, corroborated) pass [pcc:unverified].",
+          "value": 0.4944
+        }
+      ],
+      "problem": "rho:cyclefree-aut-orbit",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 19.3897,
+      "latest": 19.3897,
+      "latest_derived": {
+        "value_over_reference": 13.816232
+      },
+      "metric": "naive_neg_k8_s_dp_k28_j0",
+      "points": [
+        {
+          "commit": "b6d86965b237",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 13.816232
+          },
+          "n": 16,
+          "record": "20261221T0638Z-prime-cyclefree-orbit-rho-r1",
+          "reference": 1.4034,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "CYCLEFREE-AUT-ORBIT-RHO-20261221: 1600/1600 exact coordinate-only [d]G==Q recoveries across k in {14,18,22,26,28} on ordinary, j=1728 (#E=2r), and j=0 GLV curves (0/80 replay mismatches; falsifier_fired=false, all beta_hat>=0.4525). Naive K=8 negation reproduces fruitless 2-cycle blowup (4186-4636 mean restarts and S_dp=17.61-19.39 at k=28, beta_hat=0.70-0.72). Canonical-representative K=32 + stateless 1-step stabilizer doubling escape achieves pooled k in {26,28} S_dp ratios 0.7334 (2m=2 vs 0.7071), 0.5240 (2m=4 vs 0.5000), and 0.3844 (2m=6 vs 0.4082; k=28 S_dp=0.4944, S_fops ratio 0.4200). Core Lean 4 OrbitCanonical.lean (0 sorry) and Otto lab audit (165 entries, corroborated) pass [pcc:unverified].",
+          "value": 19.3897
+        }
+      ],
+      "problem": "rho:cyclefree-aut-orbit",
+      "unit": "S"
     },
     {
       "better": "neutral",
