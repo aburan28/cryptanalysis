@@ -34,6 +34,9 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
       - name: Install stable Rust
         run: |
           cargo_bin="${CARGO_HOME:-$HOME/.cargo}/bin"
@@ -42,7 +45,6 @@ jobs:
           if ! command -v rustup >/dev/null; then
             curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
           fi
-          rustup toolchain install stable --profile minimal
           echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
       - id: crate
         shell: bash
@@ -106,6 +108,9 @@ jobs:
           else
             exit "$status"
           fi
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
       - name: Install stable Rust
         if: steps.probe.outputs.available == 'true'
         run: |
@@ -115,7 +120,6 @@ jobs:
           if ! command -v rustup >/dev/null; then
             curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
           fi
-          rustup toolchain install stable --profile minimal
           echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
       - name: Qualify Metal arithmetic and all three solvers (${{ matrix.phase }})
         if: steps.probe.outputs.available == 'true'
@@ -149,6 +153,9 @@ jobs:
       CARGO_BUILD_JOBS: '2'
     steps:
       - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
       - name: Install stable Rust
         run: |
           cargo_bin="${CARGO_HOME:-$HOME/.cargo}/bin"
@@ -157,7 +164,6 @@ jobs:
           if ! command -v rustup >/dev/null; then
             curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
           fi
-          rustup toolchain install stable --profile minimal
           echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
       - name: Qualify the requested device through the library and release CLI
         shell: bash

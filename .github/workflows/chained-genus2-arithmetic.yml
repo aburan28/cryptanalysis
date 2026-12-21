@@ -66,8 +66,10 @@ jobs:
             /research/chained_genus2_arithmetic_20261124/run_ci_B.sh
             /research/chained_genus2_arithmetic_20261124/run_first_A.sh
       - name: Install exact native Rust toolchain with official rustup
-        shell: bash
-        run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Verify frozen input bytes and complete bounded arithmetic regression
         shell: bash
         run: bash research/chained_genus2_arithmetic_20261124/run_ci_B.sh "$RUNNER_TEMP/chained-genus2-ci"

@@ -167,10 +167,13 @@ jobs:
           python3 ../artifact-tools/tools/artifacts/artifacts.py pull --jobs 4 docs/research-artifacts/chained-transfer/original-full-group-25
           python3 ../artifact-tools/tools/artifacts/artifacts.py pull --jobs 4 docs/research-artifacts/chained-transfer/original-IC-sampler-26
           python3 ../artifact-tools/tools/artifacts/artifacts.py pull --jobs 4 docs/research-artifacts/chained-transfer/original-relation-rank-character-27
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt
       - name: Install pinned native and original proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$ELAN_TOOLCHAIN"
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.1

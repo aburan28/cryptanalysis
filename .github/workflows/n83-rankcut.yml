@@ -126,11 +126,13 @@ jobs:
           python3 "$EXPERIMENT/make_online_source.py" --check
           sha256sum "$EXPERIMENT/protocol.json" "$EXPERIMENT/schedule.json" | tee "$N83_RECEIPT_DIR/frozen.sha256"
 
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "$RUSTUP_TOOLCHAIN"
       - name: Install the pinned toolchain, build and test the online crate
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           rustc --version | tee "$N83_RECEIPT_DIR/rustc.txt"
           (cd "$EXPERIMENT/lift2" && cargo test --release --locked 2>&1 | tee "$N83_RECEIPT_DIR/cargo-test-lift2.txt")
           (cd "$EXPERIMENT/online" && cargo test --release --locked --bins 2>&1 | tee "$N83_RECEIPT_DIR/cargo-test-online.txt")

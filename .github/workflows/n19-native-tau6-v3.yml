@@ -132,11 +132,13 @@ jobs:
             native_binding.py relation_digest.py run_schedule.py verify_receipt.py stats.py native/src/lib.rs \
             native/Cargo.toml native/Cargo.lock diagnosis/digest_repro.sage) | tee "$N19_RD/frozen.sha256"
 
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "$RUSTUP_TOOLCHAIN"
       - name: Install the pinned toolchain, test and build the native solve
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           rustc --version | tee "$N19_RD/rustc.txt"
           (cd "$EXPERIMENT/native" && cargo test --release --locked 2>&1 | tee "$N19_RD/cargo-test.txt")
           (cd "$EXPERIMENT/native" && cargo build --release --locked)

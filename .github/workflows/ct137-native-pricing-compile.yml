@@ -130,12 +130,13 @@ jobs:
             | tee ct137-evidence/reuse-self-test.txt
           sha256sum experiments/chained-transfer-public-target/fixed-jacobian-chain-{evaluator,reuse}-01/src/lib.rs \
             | tee ct137-evidence/source-sha256.txt
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
       - name: Pinned Rust toolchain and both native Cargo graph checks
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal
-          rustup default 1.99.1
           { rustc -Vv; cargo -V; } | tee ct137-evidence/rust-toolchain.txt
           timeout 360s cargo check --release --manifest-path \
             experiments/chained-transfer-public-target/primitive-pricing-01/Cargo.toml \

@@ -56,10 +56,13 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/workflows/chained-transfer-lp-development-01.yml
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install declared development toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           out="$RUNNER_TEMP/lp-development-custody"
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/v4.2.4/elan-init.sh -o "$out/actual-elan-init.sh"
           sh "$out/actual-elan-init.sh" -y --no-modify-path --default-toolchain "$ELAN_TOOLCHAIN"

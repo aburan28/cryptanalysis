@@ -185,12 +185,13 @@ jobs:
           PY
           rustfmt --edition 2021 --config skip_children=true --emit stdout "$b/fixed-jacobian-chain-priced-01/src/lib.rs" >/dev/null
           git hash-object "$b/fixed-jacobian-chain-priced-01/src/lib.rs" | tee ct245-evidence/generated-priced-rust-git-blob.txt
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
       - name: Rust 1.99.1 release semantic typecheck ONLY (no binary execution)
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal
-          rustup default 1.99.1
           { rustc -Vv; cargo -V; } | tee ct245-evidence/rust-toolchain.txt
           b=experiments/chained-transfer-public-target
           timeout 360s cargo check --release --manifest-path "$b/fixed-jacobian-chain-priced-01/Cargo.toml" \

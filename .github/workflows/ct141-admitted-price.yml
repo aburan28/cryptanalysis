@@ -184,6 +184,9 @@ jobs:
             --out experiments/chained-transfer-public-target/fixed-jacobian-chain-reuse-01 > ct141-evidence/derivative.json
           python3 -S experiments/chained-transfer-public-target/norm-point-reuse-01/compare_norm_reuse.py --self-test \
             > ct141-evidence/reuse-self-test.txt
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
       - name: Pinned toolchain and admitted bounded four-process native pricing
         shell: bash
         env:
@@ -191,8 +194,6 @@ jobs:
           CT126_BENCH_ADMITTED: 'yes'
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal
-          rustup default 1.99.1
           p="$GITHUB_WORKSPACE/experiments/chained-transfer-public-target/primitive-pricing-01/ct141_admitted_run.sh"
           bash -n "$p"
           bash "$p" "$GITHUB_WORKSPACE/ct141-evidence/native"

@@ -141,11 +141,13 @@ jobs:
           python3 "$EXPERIMENT/make_log_table.py" --check
           sha256sum "$EXPERIMENT/protocol.json" "$EXPERIMENT/schedule.json" | tee "$N83_RECEIPT_DIR/frozen.sha256"
 
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "$RUSTUP_TOOLCHAIN"
       - name: Install the pinned toolchain, build and test the field-ops crate, build the tuned rho
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           rustc --version | tee "$N83_RECEIPT_DIR/rustc.txt"
           (cd "$FIELDOPS/lift2" && cargo test --release --locked 2>&1 | tee "$N83_RECEIPT_DIR/cargo-test-lift2.txt")
           # The ONE producer binary of both sides: the field-ops crate, built unchanged, with the carry-less

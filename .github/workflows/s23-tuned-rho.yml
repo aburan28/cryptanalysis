@@ -114,11 +114,13 @@ jobs:
           python3 "$EXPERIMENT/restore_sources.py" --crypto-repo "$S23_CRYPTO_REPO" | tee "$S23_RECEIPT_DIR/restore.json"
           sha256sum "$EXPERIMENT/protocol.json" "$EXPERIMENT/inputs/targets.json" | tee "$S23_RECEIPT_DIR/frozen.sha256"
 
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "$RUSTUP_TOOLCHAIN"
       - name: Install the pinned toolchain and build both crates
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           rustc --version | tee "$S23_RECEIPT_DIR/rustc.txt"
           for crate in v3 r770; do
             (cd "$EXPERIMENT/crates/$crate" && cargo build --release --locked)

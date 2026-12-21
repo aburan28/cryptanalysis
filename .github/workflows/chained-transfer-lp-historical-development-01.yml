@@ -94,7 +94,10 @@ jobs:
             echo "$RUNNER_TEMP/checkpoint-awscli/bin" >> "$GITHUB_PATH"
           fi
       - name: Install declared native development toolchain
-        run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install original proof toolchains
         run: |
           set -euo pipefail
