@@ -1,0 +1,26 @@
+# Run 20261221T2036Z: coordinate x buckets and six summands
+
+**Measured and independently replayed.** On three ordinary prime-order toy curves, an `x mod q=0` filter on pair sums yielded nearly the same exact ideal uniform-blind dictionary hit probability as equal-length SHA-ranked random thinning. The complete optimistic cold `6B+1`-row field-operation proxy is above the square-root trend and has a proven `Omega(B²)` explicit pair-preparation term. This is a component mechanism screen, not a cold ECDLP solve [pcc:unverified].
+
+![Exact hit probability and optimistic cold cost](graph.svg)
+
+![Candidate dataflow](flow.svg)
+
+| p, r | B, q | arm | retained pair lengths | D unique four-sums | exact D/r | successful probes / all probes | verified six-point hits | M+S / final probe | optimistic cold B-row M+S |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2579, 2621 | 14, 16 | x bucket | 17,13,15 | 216 | 0.082411 | 2527 / 30720 | 2585 | 17.98 | 65,219 |
+| 2579, 2621 | 14, 16 | random | 17,13,15 | 213 | 0.081267 | 2433 / 30720 | 2505 | 17.98 | 65,792 |
+| 33647, 33547 | 33, 32 | x bucket | 33,34,36 | 1041 | 0.031031 | 2284 / 73728 | 2460 | 26.00 | 423,247 |
+| 33647, 33547 | 33, 32 | random | 33,34,36 | 1102 | 0.032849 | 2469 / 73728 | 2511 | 26.00 | 408,490 |
+| 63211, 63647 | 40, 32 | x bucket | 48,53,45 | 2431 | 0.038195 | 3493 / 92160 | 3651 | 29.00 | 545,394 |
+| 63211, 63647 | 40, 32 | random | 48,53,45 | 2497 | 0.039232 | 3640 / 92160 | 3714 | 29.00 | 538,085 |
+
+The measured raw fields have more digits than this display. Each cell has 32 coordinate-only out-of-base target points and 64 distinct public blinds per target. Targets and blinds are paired across arms. `D/r` is an exact ideal uniform-blind probability conditional on each fixed dictionary, not a confidence interval fitted to these deterministic probes. A single exploratory seed panel gives no independent uncertainty estimate. The observed success fractions are descriptive only. The source reconstructed every six-point hit from full points; the independent verifier reproduced all input hashes, dictionary keys, per-probe transcript hashes, and 17,426 verified candidate witnesses without importing the measured source [pcc:unverified].
+
+The cold proxy is `setup_M+S + ((6B+1)/(D/r)) * (probe_M+S/probes + blind_M+S/(2048 * third_list_length)) + (6B+1)*verification_M+S/observed_hits`. It is optimistic: `6B+1` hits are treated as useful despite no common rank certificate. Setup includes 6B point scans with rejected candidates, Legendre and square-root work, all `3B²` pair sums, one target scan, and exact four-sum dictionary construction. The query includes public-blind scalar multiplication, all unsuccessful lookups, inverse exponentiation, and signed point subtraction; accepted rows are re-summed. Source also records M/S/A/I, hash operations, exceptional branches, and separate diagnostic target scans. The pair/dictionary stored-point payload alone is at least 12,944, 70,224 and 117,504 bytes across the rungs; peak process RSS was 27,328,512 bytes. No 32-target amortization is credited to the one-target proxy. Field-operation endpoint slopes are 0.666 (x bucket) and 0.659 (random) over only three toy cells; these are descriptive, while the explicit `3B²` construction supplies the scoped asymptotic lower bound [pcc:unverified].
+
+**Control and exceptional coverage.** The finite unit fixture `E(F_127): y²=x³+2x+3`, group order 106, exercises infinity, doubling, an inverse pair with repeated abscissa, nonzero wrong-sign distinction, rational 2-torsion, and duplicate-row normalization. The natural panel also records infinity and inverse branches. All pair-list source points have distinct abscissae across the six disjoint lists. Projective charts and singular curves are outside the protocol. No planted witness, target scalar, or oracle is used [pcc:unverified].
+
+**Provenance.** Frozen protocol and seed manifest: `experiments/prime-m6-coordinate-prefix-20261221/{PROTOCOL.md,SEEDS.json}`; seed SHA-256 `e8595cd29bf0892b281f7bc1f5137307c09896f85ebd03024d5baf3f8df7d155`. Source commit `615b95bd06`, source SHA-256 `d78eff8ac0ec772c833f0868940c4e074cd4438216fa28b4fe6a000ecb948c04`. One measured run at 2026-12-21 20:36 UTC on `Adams-MacBook-Pro-4.local`, arm CPU, macOS, no isolation claim; benchrec wall time 3.673 s. Raw SHA-256 `2d2ce0a56510bfd1a3ec2fe0c98b6205543de2056a74539436405617d725f12d`; [benchmark record](../../../../benchmarks/records/20261221T2036Z-prime-m6-coordinate-prefix.json), [raw JSONL](../../../../experiments/prime-m6-coordinate-prefix-20261221/raw.jsonl), [independent verifier](../../../../experiments/prime-m6-coordinate-prefix-20261221/verify_replay.py). Replay: `python3 experiments/prime-m6-coordinate-prefix-20261221/verify_replay.py`. Plot source `plot.py` reads only the committed raw data; `flow.dot` is the editable mechanism diagram. FactorDB fids 2579, 2621, 33647, 33547, 63211, 63647 and 127 were `P`; fid 106 was `FF=2·53`, fetched before the run and again on 2026-12-21 20:43 UTC [pcc:unverified].
+
+No cold logarithms or matched Pollard rho were run. This excludes end-to-end performance and security claims. The next useful mechanism must avoid materializing `B²` pair sums and supply a nonenumerative relation-yield advantage on arbitrary targets before solver plumbing [pcc:unverified].
