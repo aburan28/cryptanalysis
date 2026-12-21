@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T2124Z-prime-m6-rational-pair",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6768,6 +6768,98 @@
       ],
       "problem": "ic:m31-pair-root-index",
       "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 23003136.0,
+      "latest": 23003136.0,
+      "latest_derived": {},
+      "metric": "peak_rss_bytes",
+      "points": [
+        {
+          "commit": "ba481d6e1717",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 1,
+          "record": "20261221T2124Z-prime-m6-rational-pair",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact rational-height pair filter: 396 toy direct relations, 8 rational survivors; explicit 3-pair hash cost floor r^(7/12).",
+          "value": 23003136.0
+        }
+      ],
+      "problem": "ic:prime-m6-rational-pair",
+      "unit": "bytes"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "r999377_natural_relation_count",
+      "points": [
+        {
+          "commit": "ba481d6e1717",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 64,
+          "record": "20261221T2124Z-prime-m6-rational-pair",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact rational-height pair filter: 396 toy direct relations, 8 rational survivors; explicit 3-pair hash cost floor r^(7/12).",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:prime-m6-rational-pair",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1536.0,
+      "latest": 1536.0,
+      "latest_derived": {},
+      "metric": "r999377_probe_fmul",
+      "points": [
+        {
+          "commit": "ba481d6e1717",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 64,
+          "record": "20261221T2124Z-prime-m6-rational-pair",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact rational-height pair filter: 396 toy direct relations, 8 rational survivors; explicit 3-pair hash cost floor r^(7/12).",
+          "value": 1536.0
+        }
+      ],
+      "problem": "ic:prime-m6-rational-pair",
+      "unit": "fmul"
+    },
+    {
+      "better": "neutral",
+      "first": 37.0,
+      "latest": 37.0,
+      "latest_derived": {},
+      "metric": "r999377_rational_pair_count",
+      "points": [
+        {
+          "commit": "ba481d6e1717",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 300,
+          "record": "20261221T2124Z-prime-m6-rational-pair",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact rational-height pair filter: 396 toy direct relations, 8 rational survivors; explicit 3-pair hash cost floor r^(7/12).",
+          "value": 37.0
+        }
+      ],
+      "problem": "ic:prime-m6-rational-pair",
+      "unit": "count"
     },
     {
       "better": "higher",
