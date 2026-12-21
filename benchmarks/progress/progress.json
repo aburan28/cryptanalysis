@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1708Z-zhang-zs6-halflevel-pairing-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -2095,6 +2095,98 @@
       ],
       "problem": "ecdlp:zhang-table-denominators",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.985054,
+      "latest": 0.985054,
+      "latest_derived": {},
+      "metric": "carry_coupled_box_eta",
+      "points": [
+        {
+          "commit": "7a4fd6b8681a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T1708Z-zhang-zs6-halflevel-pairing-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact two-branch radix-B carry-coupled SVD rank, 3^g carry-conditioning separation audit, Otto lab (28/28 runs, 3/3 controls pass, 3 candidates refuted, audit pass), and core Lean 4 HalfLevelPolarization.lean (0 sorry, standard axioms only) across A in {2,3,4} (B in {5,10,17}), g in {1,2} (Y in {5..289}). O(Y^{<=0.5}) falsifier did NOT fire (eta_mean=0.985054 on K_box, Otto median 1.0000; eta_mean=1.037171 on K_full and K_net). 3^g carry conditioning separates digit-additive K_digit across g=2 levels with rank 3 and error <=8.003e-16 (and g-axis 1D DFT rank-1 (u,v) error <=8.876e-15), whereas literal (c, J_u)-only rank-1 (u,v) separation fails (error 0.3941..0.8492) and cross-level 2 B d0 (d1 + B c1) jumps g=2 across-level rank from 3 to 2B-1 in {9,19,33} (and 21..286 on K_net), closing fewer-levels and leaving c=sqrt(12)=3.464102 with 0/72 sub-sqrt(6) routes surviving [pcc:unverified].",
+          "value": 0.985054
+        }
+      ],
+      "problem": "ecdlp:zhang-zs6-halflevel-pairing",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.037171,
+      "latest": 1.037171,
+      "latest_derived": {},
+      "metric": "carry_coupled_sphere_eta",
+      "points": [
+        {
+          "commit": "7a4fd6b8681a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T1708Z-zhang-zs6-halflevel-pairing-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact two-branch radix-B carry-coupled SVD rank, 3^g carry-conditioning separation audit, Otto lab (28/28 runs, 3/3 controls pass, 3 candidates refuted, audit pass), and core Lean 4 HalfLevelPolarization.lean (0 sorry, standard axioms only) across A in {2,3,4} (B in {5,10,17}), g in {1,2} (Y in {5..289}). O(Y^{<=0.5}) falsifier did NOT fire (eta_mean=0.985054 on K_box, Otto median 1.0000; eta_mean=1.037171 on K_full and K_net). 3^g carry conditioning separates digit-additive K_digit across g=2 levels with rank 3 and error <=8.003e-16 (and g-axis 1D DFT rank-1 (u,v) error <=8.876e-15), whereas literal (c, J_u)-only rank-1 (u,v) separation fails (error 0.3941..0.8492) and cross-level 2 B d0 (d1 + B c1) jumps g=2 across-level rank from 3 to 2B-1 in {9,19,33} (and 21..286 on K_net), closing fewer-levels and leaving c=sqrt(12)=3.464102 with 0/72 sub-sqrt(6) routes surviving [pcc:unverified].",
+          "value": 1.037171
+        }
+      ],
+      "problem": "ecdlp:zhang-zs6-halflevel-pairing",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 3.464102,
+      "latest": 3.464102,
+      "latest_derived": {},
+      "metric": "pr2970_readback_constant_c",
+      "points": [
+        {
+          "commit": "7a4fd6b8681a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T1708Z-zhang-zs6-halflevel-pairing-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact two-branch radix-B carry-coupled SVD rank, 3^g carry-conditioning separation audit, Otto lab (28/28 runs, 3/3 controls pass, 3 candidates refuted, audit pass), and core Lean 4 HalfLevelPolarization.lean (0 sorry, standard axioms only) across A in {2,3,4} (B in {5,10,17}), g in {1,2} (Y in {5..289}). O(Y^{<=0.5}) falsifier did NOT fire (eta_mean=0.985054 on K_box, Otto median 1.0000; eta_mean=1.037171 on K_full and K_net). 3^g carry conditioning separates digit-additive K_digit across g=2 levels with rank 3 and error <=8.003e-16 (and g-axis 1D DFT rank-1 (u,v) error <=8.876e-15), whereas literal (c, J_u)-only rank-1 (u,v) separation fails (error 0.3941..0.8492) and cross-level 2 B d0 (d1 + B c1) jumps g=2 across-level rank from 3 to 2B-1 in {9,19,33} (and 21..286 on K_net), closing fewer-levels and leaving c=sqrt(12)=3.464102 with 0/72 sub-sqrt(6) routes surviving [pcc:unverified].",
+          "value": 3.464102
+        }
+      ],
+      "problem": "ecdlp:zhang-zs6-halflevel-pairing",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.037171,
+      "latest": 1.037171,
+      "latest_derived": {},
+      "metric": "two_branch_net_eta",
+      "points": [
+        {
+          "commit": "7a4fd6b8681a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T1708Z-zhang-zs6-halflevel-pairing-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact two-branch radix-B carry-coupled SVD rank, 3^g carry-conditioning separation audit, Otto lab (28/28 runs, 3/3 controls pass, 3 candidates refuted, audit pass), and core Lean 4 HalfLevelPolarization.lean (0 sorry, standard axioms only) across A in {2,3,4} (B in {5,10,17}), g in {1,2} (Y in {5..289}). O(Y^{<=0.5}) falsifier did NOT fire (eta_mean=0.985054 on K_box, Otto median 1.0000; eta_mean=1.037171 on K_full and K_net). 3^g carry conditioning separates digit-additive K_digit across g=2 levels with rank 3 and error <=8.003e-16 (and g-axis 1D DFT rank-1 (u,v) error <=8.876e-15), whereas literal (c, J_u)-only rank-1 (u,v) separation fails (error 0.3941..0.8492) and cross-level 2 B d0 (d1 + B c1) jumps g=2 across-level rank from 3 to 2B-1 in {9,19,33} (and 21..286 on K_net), closing fewer-levels and leaving c=sqrt(12)=3.464102 with 0/72 sub-sqrt(6) routes surviving [pcc:unverified].",
+          "value": 1.037171
+        }
+      ],
+      "problem": "ecdlp:zhang-zs6-halflevel-pairing",
+      "unit": "ratio"
     },
     {
       "better": "higher",
