@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1831Z-prime-genjac-coboundary-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,110 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1211.0,
+      "latest": 1211.0,
+      "latest_derived": {
+        "value_over_reference": 0.067044
+      },
+      "metric": "anomalous_ga_fp_muls_mean",
+      "points": [
+        {
+          "commit": "a8a93acb85ee",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 0.067044
+          },
+          "n": 128,
+          "record": "20261221T1831Z-prime-genjac-coboundary-r1",
+          "reference": 18062.883,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Exact algebraic and empirical test (GEN-JAC-COBOUNDARY-AND-MOV) of cuspidal G_a (J_{2(O)}, Semaev differential), Z/p^2 Z Witt-carry G_a, split nodal G_m (F_p^*), and inert nodal G_m (T_1(F_p)) extensions on ordinary prime-order E(F_p) (p in {1009,10007,65537}) vs anomalous r=p (p=1009), k_emb=1 (r | p-1, p=10007..4194287) F_p^* index calculus, and k_emb=2 (r | p+1, p=1009..262147) MOV transfers, plus core Lean 4 GenJacCoboundary.lean (0 sorry, [propext, Quot.sound]) and Otto 28-run lab (judged refuted, audit 31 entries intact). Falsifier did not fire: 100% of ordinary prime-order curves satisfy gcd(r,p)=gcd(r,p-1)=gcd(r,p+1)=1, 768/768 Schur-Zassenhaus sections satisfy s(Q)==[k]s(G) with 0.000000 bits I(K; C | G, Q), while anomalous G_a (128/128, 0.0670x rho), k_emb=1 F_p^* IC (160/160, 0.0330x-0.0514x amort / 0.0721x-0.1128x cold rho), and k_emb=2 inert G_m (64/64) recover 100% of planted scalars [pcc:unverified].",
+          "value": 1211.0
+        }
+      ],
+      "problem": "prime-field:genjac-coboundary-and-mov",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 5366.594,
+      "latest": 5366.594,
+      "latest_derived": {
+        "value_over_reference": 0.049814
+      },
+      "metric": "kemb1_p4194287_amortized_fp_muls",
+      "points": [
+        {
+          "commit": "a8a93acb85ee",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 0.049814
+          },
+          "n": 32,
+          "record": "20261221T1831Z-prime-genjac-coboundary-r1",
+          "reference": 107733.438,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Exact algebraic and empirical test (GEN-JAC-COBOUNDARY-AND-MOV) of cuspidal G_a (J_{2(O)}, Semaev differential), Z/p^2 Z Witt-carry G_a, split nodal G_m (F_p^*), and inert nodal G_m (T_1(F_p)) extensions on ordinary prime-order E(F_p) (p in {1009,10007,65537}) vs anomalous r=p (p=1009), k_emb=1 (r | p-1, p=10007..4194287) F_p^* index calculus, and k_emb=2 (r | p+1, p=1009..262147) MOV transfers, plus core Lean 4 GenJacCoboundary.lean (0 sorry, [propext, Quot.sound]) and Otto 28-run lab (judged refuted, audit 31 entries intact). Falsifier did not fire: 100% of ordinary prime-order curves satisfy gcd(r,p)=gcd(r,p-1)=gcd(r,p+1)=1, 768/768 Schur-Zassenhaus sections satisfy s(Q)==[k]s(G) with 0.000000 bits I(K; C | G, Q), while anomalous G_a (128/128, 0.0670x rho), k_emb=1 F_p^* IC (160/160, 0.0330x-0.0514x amort / 0.0721x-0.1128x cold rho), and k_emb=2 inert G_m (64/64) recover 100% of planted scalars [pcc:unverified].",
+          "value": 5366.594
+        }
+      ],
+      "problem": "prime-field:genjac-coboundary-and-mov",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 12150.0,
+      "latest": 12150.0,
+      "latest_derived": {
+        "value_over_reference": 0.112778
+      },
+      "metric": "kemb1_p4194287_cold_fp_muls",
+      "points": [
+        {
+          "commit": "a8a93acb85ee",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 0.112778
+          },
+          "n": 1,
+          "record": "20261221T1831Z-prime-genjac-coboundary-r1",
+          "reference": 107733.438,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Exact algebraic and empirical test (GEN-JAC-COBOUNDARY-AND-MOV) of cuspidal G_a (J_{2(O)}, Semaev differential), Z/p^2 Z Witt-carry G_a, split nodal G_m (F_p^*), and inert nodal G_m (T_1(F_p)) extensions on ordinary prime-order E(F_p) (p in {1009,10007,65537}) vs anomalous r=p (p=1009), k_emb=1 (r | p-1, p=10007..4194287) F_p^* index calculus, and k_emb=2 (r | p+1, p=1009..262147) MOV transfers, plus core Lean 4 GenJacCoboundary.lean (0 sorry, [propext, Quot.sound]) and Otto 28-run lab (judged refuted, audit 31 entries intact). Falsifier did not fire: 100% of ordinary prime-order curves satisfy gcd(r,p)=gcd(r,p-1)=gcd(r,p+1)=1, 768/768 Schur-Zassenhaus sections satisfy s(Q)==[k]s(G) with 0.000000 bits I(K; C | G, Q), while anomalous G_a (128/128, 0.0670x rho), k_emb=1 F_p^* IC (160/160, 0.0330x-0.0514x amort / 0.0721x-0.1128x cold rho), and k_emb=2 inert G_m (64/64) recover 100% of planted scalars [pcc:unverified].",
+          "value": 12150.0
+        }
+      ],
+      "problem": "prime-field:genjac-coboundary-and-mov",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "ordinary_cond_mutual_info_bits",
+      "points": [
+        {
+          "commit": "a8a93acb85ee",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 768,
+          "record": "20261221T1831Z-prime-genjac-coboundary-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact algebraic and empirical test (GEN-JAC-COBOUNDARY-AND-MOV) of cuspidal G_a (J_{2(O)}, Semaev differential), Z/p^2 Z Witt-carry G_a, split nodal G_m (F_p^*), and inert nodal G_m (T_1(F_p)) extensions on ordinary prime-order E(F_p) (p in {1009,10007,65537}) vs anomalous r=p (p=1009), k_emb=1 (r | p-1, p=10007..4194287) F_p^* index calculus, and k_emb=2 (r | p+1, p=1009..262147) MOV transfers, plus core Lean 4 GenJacCoboundary.lean (0 sorry, [propext, Quot.sound]) and Otto 28-run lab (judged refuted, audit 31 entries intact). Falsifier did not fire: 100% of ordinary prime-order curves satisfy gcd(r,p)=gcd(r,p-1)=gcd(r,p+1)=1, 768/768 Schur-Zassenhaus sections satisfy s(Q)==[k]s(G) with 0.000000 bits I(K; C | G, Q), while anomalous G_a (128/128, 0.0670x rho), k_emb=1 F_p^* IC (160/160, 0.0330x-0.0514x amort / 0.0721x-0.1128x cold rho), and k_emb=2 inert G_m (64/64) recover 100% of planted scalars [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-field:genjac-coboundary-and-mov",
+      "unit": "ratio"
     },
     {
       "better": "lower",
