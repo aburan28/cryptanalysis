@@ -1,0 +1,30 @@
+{
+  "schema": "prime-lie-coleman-gauge-instrument/v1",
+  "source": {
+    "repository": "isogeny-labs/cryptanalysis",
+    "commit": "fa9d76b385b73cc50cb7bea905fa662433b0fe4c",
+    "branch": "research/prime-lifting-selector-prop-20261220",
+    "parent_pr": 3108,
+    "tracking_pr": 3145
+  },
+  "binary": {
+    "path": "suite/target/release/ca-icx",
+    "sha256": "dab8b967af53b7dccf3ba47461a895dd03b492786e4d950b003363a0ca991c0a"
+  },
+  "protocol_sha256": "6bb7a167721a5b25f94a44b75555b0a4ff21dd3afaca3b90c5bd971c0a100ed4",
+  "input_sha256": "3b99a19994a3df5edd9e7d3ecda9ab1b822aa33bc342905d60ed3f3ad9f3dcae",
+  "qualification": {
+    "library_control": "pass",
+    "cli_control": "pass",
+    "development_curve": "(7,0,3), order 13, generator (1,2)",
+    "development_targets": 12,
+    "formal_controls": "pass",
+    "wrong_candidate_gauge_fits": 132,
+    "clippy": "41 unrelated findings; none in Lie/Coleman module",
+    "frozen_f67_outcomes_observed": false,
+    "pre_run": true
+  },
+  "frozen_targets": 52,
+  "repeat_invocations": 2,
+  "wall_time_comparison": false
+}
