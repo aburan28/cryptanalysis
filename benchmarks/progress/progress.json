@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1746Z-prime-l5-cubic-inverse-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6189,6 +6189,101 @@
         }
       ],
       "problem": "ic:isogeny-pullback-lead-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "planted_quad_harmonic_recovery_rate",
+      "points": [
+        {
+          "commit": "bfdc5ee0cafb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 12,
+          "record": "20261221T1746Z-prime-l5-cubic-inverse-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 8B Cross-Math L5 (L5-CUBIC-INVERSE-20261221): exact O(r^2 + |A|^3) 128-bit integer Gowers U^3 norm and derivative-frequency quadratic-phase inverse extractor across 12 (p, beta) cells (p in {1009, 2017, 4099}, beta in {0.35, 0.45, 0.55, 0.65}), plus Otto lab (56 entries, audit --reverify green) and core Lean 4 GowersU3.lean (0 sorry, standard axioms only). Falsifier did not fire (0/12 cells). Real log_G(F_beta) has max |z_U3| = 2.0830 < 3.0 and max corr(Phi, 1_{S_3}) = 0.016071 < 0.05 (P2 confirmed 12/12). Planted quadratic-Bohr positive control A_quad has 0/12 U^2 peak matches vs 11/12 exact m=1 (c_2, c_1) + 1/12 exact m=2 2*(c_2, c_1) recovery (12/12 Bohr harmonic recovery; median z_U3 = 25.42, range 4.66..30.57, diagnostic max 53.60) [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "ic:l5-cubic-inverse",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 25.4213,
+      "latest": 25.4213,
+      "latest_derived": {},
+      "metric": "planted_quad_median_z_u3",
+      "points": [
+        {
+          "commit": "bfdc5ee0cafb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 12,
+          "record": "20261221T1746Z-prime-l5-cubic-inverse-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            4.6636,
+            30.5675
+          ],
+          "summary": "Wave 8B Cross-Math L5 (L5-CUBIC-INVERSE-20261221): exact O(r^2 + |A|^3) 128-bit integer Gowers U^3 norm and derivative-frequency quadratic-phase inverse extractor across 12 (p, beta) cells (p in {1009, 2017, 4099}, beta in {0.35, 0.45, 0.55, 0.65}), plus Otto lab (56 entries, audit --reverify green) and core Lean 4 GowersU3.lean (0 sorry, standard axioms only). Falsifier did not fire (0/12 cells). Real log_G(F_beta) has max |z_U3| = 2.0830 < 3.0 and max corr(Phi, 1_{S_3}) = 0.016071 < 0.05 (P2 confirmed 12/12). Planted quadratic-Bohr positive control A_quad has 0/12 U^2 peak matches vs 11/12 exact m=1 (c_2, c_1) + 1/12 exact m=2 2*(c_2, c_1) recovery (12/12 Bohr harmonic recovery; median z_U3 = 25.42, range 4.66..30.57, diagnostic max 53.60) [pcc:unverified].",
+          "value": 25.4213
+        }
+      ],
+      "problem": "ic:l5-cubic-inverse",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 2.083,
+      "latest": 2.083,
+      "latest_derived": {},
+      "metric": "real_fbeta_max_abs_z_u3",
+      "points": [
+        {
+          "commit": "bfdc5ee0cafb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 12,
+          "record": "20261221T1746Z-prime-l5-cubic-inverse-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 8B Cross-Math L5 (L5-CUBIC-INVERSE-20261221): exact O(r^2 + |A|^3) 128-bit integer Gowers U^3 norm and derivative-frequency quadratic-phase inverse extractor across 12 (p, beta) cells (p in {1009, 2017, 4099}, beta in {0.35, 0.45, 0.55, 0.65}), plus Otto lab (56 entries, audit --reverify green) and core Lean 4 GowersU3.lean (0 sorry, standard axioms only). Falsifier did not fire (0/12 cells). Real log_G(F_beta) has max |z_U3| = 2.0830 < 3.0 and max corr(Phi, 1_{S_3}) = 0.016071 < 0.05 (P2 confirmed 12/12). Planted quadratic-Bohr positive control A_quad has 0/12 U^2 peak matches vs 11/12 exact m=1 (c_2, c_1) + 1/12 exact m=2 2*(c_2, c_1) recovery (12/12 Bohr harmonic recovery; median z_U3 = 25.42, range 4.66..30.57, diagnostic max 53.60) [pcc:unverified].",
+          "value": 2.083
+        }
+      ],
+      "problem": "ic:l5-cubic-inverse",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.016071,
+      "latest": 0.016071,
+      "latest_derived": {},
+      "metric": "real_fbeta_max_corr_s3",
+      "points": [
+        {
+          "commit": "bfdc5ee0cafb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 12,
+          "record": "20261221T1746Z-prime-l5-cubic-inverse-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 8B Cross-Math L5 (L5-CUBIC-INVERSE-20261221): exact O(r^2 + |A|^3) 128-bit integer Gowers U^3 norm and derivative-frequency quadratic-phase inverse extractor across 12 (p, beta) cells (p in {1009, 2017, 4099}, beta in {0.35, 0.45, 0.55, 0.65}), plus Otto lab (56 entries, audit --reverify green) and core Lean 4 GowersU3.lean (0 sorry, standard axioms only). Falsifier did not fire (0/12 cells). Real log_G(F_beta) has max |z_U3| = 2.0830 < 3.0 and max corr(Phi, 1_{S_3}) = 0.016071 < 0.05 (P2 confirmed 12/12). Planted quadratic-Bohr positive control A_quad has 0/12 U^2 peak matches vs 11/12 exact m=1 (c_2, c_1) + 1/12 exact m=2 2*(c_2, c_1) recovery (12/12 Bohr harmonic recovery; median z_U3 = 25.42, range 4.66..30.57, diagnostic max 53.60) [pcc:unverified].",
+          "value": 0.016071
+        }
+      ],
+      "problem": "ic:l5-cubic-inverse",
       "unit": "ratio"
     },
     {
