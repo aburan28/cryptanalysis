@@ -1,0 +1,21 @@
+{
+  "schema": "cubic_fiber_cuberoot_seeds/v1",
+  "frozen_at_utc": "2026-12-21T06:46:00Z",
+  "prng": "SplitMix64 (deterministic, zero OS entropy)",
+  "master_seed": 2026122001,
+  "exhaustive_control": {
+    "bits": 11,
+    "curve_seed": 2026122011,
+    "exhaustive_all_nonzero_scalars": true
+  },
+  "scaling_ladder": {
+    "bit_rungs": [12, 14, 16, 18, 20, 22],
+    "curves_per_rung": 4,
+    "targets_per_curve": 16,
+    "factor_base_c_multiplier": 2.0,
+    "curve_stream_salt": 1000003,
+    "target_stream_salt": 2000003,
+    "probe_stream_salt": 3000007,
+    "rho_stream_salt": 4000037
+  }
+}
