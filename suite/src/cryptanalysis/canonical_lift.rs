@@ -45,12 +45,11 @@
 //! to constrain the lift correction and recover bits of `d`.
 //!
 //! The canonical lift `E^can/W(F_p)` exists uniquely for ordinary
-//! curves and has `End(E^can) = End(E)`.  Points on `E^can` do *not*
-//! generally have canonical lifts, but the combination of canonical
-//! curve lift + Hensel point lift gives more structure than arbitrary
-//! lifts.  Whether this structure yields a partial-recovery attack
-//! is **open research** — no published treatment exists per my
-//! literature survey.
+//! curves and has `End(E^can) = End(E)`. Points on `E^can` do not
+//! generally have canonical lifts. Prime-to-`p` torsion points do have
+//! unique compatible lifts, but the additive formal logarithm vanishes on
+//! that homomorphic section, so it does not generalize Smart's scalar ratio.
+//! A non-additive relation must supply its own charged selector.
 //!
 //! This module ships the **foundation**: `Z_p` arithmetic, formal
 //! group law, point-on-lift arithmetic, formal log, and Smart's attack

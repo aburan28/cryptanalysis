@@ -232,6 +232,37 @@ fn lie_coleman_gauge_cli_has_formal_controls_and_complete_gauge() {
 }
 
 #[test]
+fn torsion_miller_gauge_cli_certifies_sections_and_exact_identities() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/torsion_miller_p7.json"
+    );
+    let v = run_json(&["torsion-miller-gauge", "--input", fixture]);
+    assert_eq!(v["operation"], "torsion-miller-gauge");
+    assert_eq!(v["result"]["targets_evaluated"], 12);
+    assert_eq!(v["result"]["section_rows"], 24);
+    assert_eq!(v["result"]["all_section_controls_pass"], true);
+    assert_eq!(v["result"]["higher_precision_reduction_pass"], true);
+    assert_eq!(v["result"]["all_k1_pass"], true);
+    assert_eq!(v["result"]["additive_ratio_candidates"], 0);
+    assert_eq!(v["result"]["free_gauge_wrong_total"], 220);
+}
+
+#[test]
+fn periodic_eds_gauge_cli_checks_coordinate_identity() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/torsion_miller_p7.json"
+    );
+    let v = run_json(&["periodic-eds-gauge", "--input", fixture]);
+    assert_eq!(v["operation"], "periodic-eds-gauge");
+    assert_eq!(v["result"]["targets_evaluated"], 12);
+    assert_eq!(v["result"]["all_finite_identities_pass"], true);
+    assert_eq!(v["result"]["cold_control_match"], true);
+    assert_eq!(v["result"]["sub_rho_gate_pass"], false);
+}
+
+#[test]
 fn xedni_coordinate_control_cli_visits_every_nonzero_target() {
     let fixture = concat!(
         env!("CARGO_MANIFEST_DIR"),

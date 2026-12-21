@@ -216,6 +216,45 @@ lift alone is insufficient: compatible torsion points, a global dependent lift, 
 relation must constrain `s_e`. Constructing that relation in charged sub-rho cost remains the only admitted
 continuation of this track. No such construction or sub-rho algorithm was found here.
 
+## Compatible torsion / p-adic Miller gauge
+
+The successor's prior-art audit materially narrowed the new work. The atlas already records both CRT and
+Newton constructions of the unique prime-to-`p` torsion section, zero additive formal logarithms on that
+section, and the MOV/second-torsion-direction obstruction. The untested gap was the real Miller-cocycle
+primitive K1/K2 from `IDEA-20261017-e3a6f1`, especially its behavior on higher `p`-adic digits. Sources and
+the no-randomness design are frozen in `TORSION-MILLER-PROTOCOL.md` and `TORSION-MILLER-SEEDS.json`.
+Amendment 01 replaces an invalid order-7 negative-control point before the frozen panel.
+
+`suite/src/cryptanalysis/torsion_miller_gauge.rs` implements complete-projective CRT torsion sections,
+reduction/on-curve/order/alternative-lift certificates, an exactly cancelled symbolic Miller function, unique
+`r`-th roots in `(Z/p^nZ)^*`, K1 line-cocycle checks, and the K2 EDS-ratio identity. The symbolic evaluator
+avoids removable binary-Miller support poles at intermediate subgroup multiples. Its polynomial-in-`r`
+construction is charged and is not a sub-rho implementation.
+
+`[pcc:unverified]` The separate F7 development panel passed all 24 section certificates across precisions
+1 and 4, rejected malformed and non-torsion controls, passed K1, and validated every one of the 11 K2 rows at
+both precisions. Its 220 wrong-candidate free-EDS gauge fits show where an unconstrained candidate can still
+hide the scalar.
+
+For `Q=[d]P`, K2 rearranges to `D^d = U(Q)/(c*rho_d)`. The constants `c,D` come from the public indices 2
+and 3. A coordinate-only `rho_d` evaluator would therefore reduce ECDLP to a bounded multiplicative-group
+DLP. Supplying `rho_d` from the unknown index is an oracle; fast elliptic-net evaluation given `d` does not
+remove that input. Allowing it to vary freely makes every wrong candidate fit. The natural meet-in-the-middle
+step is also coupled: K1 gives `U(R+S)=U(R)U(S)/g_{R,S}(P)`, and the line factor depends on both points, so
+the second coordinates do not form an independently hashable homomorphism.
+
+The primary literature makes this boundary more precise. [Lauter–Stange, arXiv:0803.0728, Theorems 6–8]
+(https://arxiv.org/abs/0803.0728) construct a perfectly periodic EDS `phi` for which `phi([d]P)` is computable
+from the point without `d`, and `phi([d]P)=phi(P)^(d^2-1)W_d`. Consequently
+`phi(Q-P)/phi(Q)=phi(P)*rho_d*(phi(P)^(-2))^d`, which is the K2 shape directly. Their Problem 2 (EDS
+Association) asks for the unscaled `W_d` from `(P,Q)`; their Theorem 1 places non-perfectly periodic EDS
+Association in the subexponential equivalence with ECDLP. Thus the missing selector is a named hardness boundary, and a cheap K2 value alone
+does not cross it. A successor can nevertheless use Shipsey's logarithmic-index block recurrence to replace
+the symbolic Miller constructor and independently test the identity, including at higher `p`-adic precision.
+
+The frozen F67 panel uses all 52 coordinate targets at precisions 1 and 6; its outcomes are recorded below
+after the two byte-identical invocations.
+
 ## Final qualification
 
 The final semantics-preserving Clippy cleanup changed `a % p == 0` to `a.is_multiple_of(p)` in the new
