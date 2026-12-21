@@ -7030,10 +7030,14 @@ where
 pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Calibration) {
     let mut ops = GroupOps::default();
     let n = points.len();
-    // Increment 7: ~20k samples is a few-ms measurement, far below the
-    // run-to-run ratio drift the pinning exists to absorb; 200k made the
-    // calibration ~49% of a scaled run (200k g.add inversions dominate).
-    let samples = 20_000u64;
+    // Increment 7 cut this from 200k, which made the calibration ~49% of
+    // a scaled run (the g.add inversions dominated).  Increment 37 cuts
+    // it further: attribution pins the run's ~44k direct inversions to
+    // these two serial loops, and the rates they measure feed only the
+    // wall-time pricing and s_wall — never the operation-based S, the
+    // native counters, or the recovered log — so the pinning absorbs the
+    // added sampling noise at a still-sub-ms window.
+    let samples = 8_000u64;
     let mut acc = points[0];
     let start = Instant::now();
     for i in 0..samples {
