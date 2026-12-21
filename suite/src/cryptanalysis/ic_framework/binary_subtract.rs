@@ -130,7 +130,18 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
         // but S +5.8%, and 1024 regressed to -4.5% at S +14.3% — 256 is
         // where the marginal S cost steepens. Pass `block=128` (or smaller)
         // for the lower-S, finer-termination arm.
-        let block = params.u64_or("block", 256)?;
+        // Increment 32: block 256 -> 384, a re-measurement of the 512
+        // rejection at the current head (the increment-18 Euclidean inverse
+        // made each block's one inversion dearer, so the amortization is
+        // worth more): degree 23 -6.16M instructions (-3.15%, 3 interleaved
+        // pairs, spread <1K), degree 13 neutral (its base is one block),
+        // S +1.73% (1118.8 -> 1138.2), `verified=true` and the recovered log
+        // identical in both arms (the first-hit lane is unchanged — block
+        // size only moves the charged lanes past it). 512 measured -3.80%
+        // but S +3.79% — from 384 its marginal S cost (3.3 per instruction
+        // percent) steepens again, so 384 is the balance point: -3.17% for
+        // +1.73%, inside the band increments 8/10 accepted.
+        let block = params.u64_or("block", 384)?;
         if !(1..=4096).contains(&block) {
             return Err("subtract-binary-batch block must be in 1..4096".into());
         }
