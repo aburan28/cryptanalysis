@@ -10,6 +10,10 @@
 //! Run with `cargo run --example optimized_pdp_evaluator_experiment` and replay
 //! the emitted JSONL with `... -- replay replay.jsonl`.
 
+use cryptanalysis_suite::cryptanalysis::optimized_pdp_evaluator::{
+    pollard_rho_solve, solve_linear_mod_n, verify_linear_certificate, verify_rho_witness,
+    Curve as LibCurve, MontFp, Ops as LibOps, Point as LibPoint, RhoSymmetry,
+};
 use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha20Rng;
 use serde::{Deserialize, Serialize};
@@ -20,6 +24,7 @@ use std::fmt;
 use std::fs;
 use std::io::{self, Write};
 use std::path::Path;
+use std::time::Instant;
 
 const SEED: [u8; 32] = [0x3d; 32];
 const FACTOR_BASE_LEN: usize = 12;
@@ -1293,28 +1298,40 @@ impl<'a> Evaluator<'a> {
         for (i, j, k) in self.stream() {
             let roots = self.pair_table.as_ref().unwrap()[i][j];
             self.counters.loads += 1;
-            for s in 0..2 {
-                if i == j && s == 1 {
+            if projective {
+                // Table 1 A2-proj schedule: hoist tau_x * v outside the s loop so
+                // each G-triple costs 2M+4E and each D-cell costs 2M+2E.
+                if roots.v.0 == 0 {
                     continue;
-                } // P_i - P_i = O, represented by the sentinel.
+                }
                 for t in 0..2 {
                     let Some(tau_x) = tau[k][t] else { continue };
                     self.counters.loads += 1;
-                    let matched = if projective {
-                        if roots.v.0 == 0 {
-                            false
-                        } else {
-                            let rhs = self.curve.mul(tau_x, roots.v, &mut self.counters);
-                            self.curve.equal(roots.u[s], rhs, &mut self.counters)
+                    let rhs = self.curve.mul(tau_x, roots.v, &mut self.counters);
+                    for s in 0..2 {
+                        if i == j && s == 1 {
+                            continue;
                         }
-                    } else {
-                        match roots.affine[s] {
+                        if self.curve.equal(roots.u[s], rhs, &mut self.counters) {
+                            out.push(witness(self.curve, self.base, target, i, j, k, s, t));
+                        }
+                    }
+                }
+            } else {
+                for s in 0..2 {
+                    if i == j && s == 1 {
+                        continue;
+                    } // P_i - P_i = O, represented by the sentinel.
+                    for t in 0..2 {
+                        let Some(tau_x) = tau[k][t] else { continue };
+                        self.counters.loads += 1;
+                        let matched = match roots.affine[s] {
                             Some(rho) => self.curve.equal(rho, tau_x, &mut self.counters),
                             None => false,
+                        };
+                        if matched {
+                            out.push(witness(self.curve, self.base, target, i, j, k, s, t));
                         }
-                    };
-                    if matched {
-                        out.push(witness(self.curve, self.base, target, i, j, k, s, t));
                     }
                 }
             }
@@ -1700,6 +1717,821 @@ fn replay(path: &Path) -> Result<String, Box<dyn Error>> {
     Ok(blake3::hash(&bytes).to_hex().to_string())
 }
 
+// ---------------------------------------------------------------------------
+// Production pilot ladder: batched-inversion tables, cold/amortized boundary,
+// dense F_N LA + pivot certificate, arbitrary coordinate-only target descent,
+// and matched same-target automorphism-aware Pollard rho (A4).
+// ---------------------------------------------------------------------------
+
+fn is_prime_u64(n: u64) -> bool {
+    if n < 2 {
+        return false;
+    }
+    for &p in &[2u64, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] {
+        if n == p {
+            return true;
+        }
+        if n % p == 0 {
+            return false;
+        }
+    }
+    let mut d = n - 1;
+    let mut s = 0u32;
+    while d % 2 == 0 {
+        d /= 2;
+        s += 1;
+    }
+    for &a in &[2u64, 3, 5, 7, 11, 13, 17] {
+        if a >= n {
+            continue;
+        }
+        let mut x = mod_pow(a, d, n);
+        if x == 1 || x == n - 1 {
+            continue;
+        }
+        let mut composite = true;
+        for _ in 1..s {
+            x = ((x as u128 * x as u128) % n as u128) as u64;
+            if x == n - 1 {
+                composite = false;
+                break;
+            }
+        }
+        if composite {
+            return false;
+        }
+    }
+    true
+}
+
+fn embedding_degree_gt_20(p: u64, order: u64) -> bool {
+    if p == order {
+        return false;
+    }
+    let mut cur = p % order;
+    for _ in 1..=20 {
+        if cur == 1 {
+            return false;
+        }
+        cur = ((cur as u128 * (p % order) as u128) % order as u128) as u64;
+    }
+    true
+}
+
+fn count_curve_points_exact(p: u64, a: u64, b: u64) -> u64 {
+    // Exact Legendre sum: #E(F_p) = p + 1 + sum_{x=0}^{p-1} (f(x)/p).
+    // Fast for toy primes p <= 2^17.
+    let mut sum = 0i64;
+    let exp = (p - 1) / 2;
+    for x in 0..p {
+        let x2 = (x as u128 * x as u128) % p as u128;
+        let x3 = (x2 * x as u128) % p as u128;
+        let fx = ((x3 + a as u128 * x as u128 + b as u128) % p as u128) as u64;
+        if fx != 0 {
+            let leg = mod_pow(fx, exp, p);
+            sum += if leg == 1 { 1 } else { -1 };
+        }
+    }
+    (p as i64 + 1 + sum) as u64
+}
+
+fn find_pilot_curve(p: u64, a: u64, b_start: u64) -> Curve {
+    for b in b_start..p {
+        let disc = (4u128 * a as u128 * a as u128 * a as u128
+            + 27u128 * b as u128 * b as u128)
+            % p as u128;
+        if disc == 0 {
+            continue;
+        }
+        let order = count_curve_points_exact(p, a, b);
+        if is_prime_u64(order) && embedding_degree_gt_20(p, order) {
+            return Curve { p, a, b, order };
+        }
+    }
+    panic!("no prime-order curve found for p={p}, a={a}");
+}
+
+fn tonelli_shanks(a: u64, p: u64) -> Option<u64> {
+    if a == 0 {
+        return Some(0);
+    }
+    if mod_pow(a, (p - 1) / 2, p) != 1 {
+        return None;
+    }
+    if p % 4 == 3 {
+        return Some(mod_pow(a, (p + 1) / 4, p));
+    }
+    let mut odd = p - 1;
+    let mut twos = 0u32;
+    while odd % 2 == 0 {
+        odd /= 2;
+        twos += 1;
+    }
+    let mut nonresidue = 2u64;
+    while mod_pow(nonresidue, (p - 1) / 2, p) != p - 1 {
+        nonresidue += 1;
+    }
+    let mut m = twos;
+    let mut c = mod_pow(nonresidue, odd, p);
+    let mut t = mod_pow(a, odd, p);
+    let mut root = mod_pow(a, (odd + 1) / 2, p);
+    while t != 1 {
+        let mut i = 1u32;
+        let mut t2i = ((t as u128 * t as u128) % p as u128) as u64;
+        while t2i != 1 {
+            t2i = ((t2i as u128 * t2i as u128) % p as u128) as u64;
+            i += 1;
+        }
+        let b = mod_pow(c, 1u64 << (m - i - 1), p);
+        m = i;
+        c = ((b as u128 * b as u128) % p as u128) as u64;
+        t = ((t as u128 * c as u128) % p as u128) as u64;
+        root = ((root as u128 * b as u128) % p as u128) as u64;
+    }
+    Some(root)
+}
+
+/// Counted factor-base construction charging every rejected candidate, Legendre
+/// test, and square root to cold setup.
+fn build_factor_base_counted(curve: &Curve, n: usize) -> (Vec<Affine>, u64, u64, u64) {
+    let mut out = Vec::with_capacity(n);
+    let mut candidates_tested = 0u64;
+    let mut legendre_tests = 0u64;
+    let mut sqrts = 0u64;
+    for x in 0..curve.p {
+        candidates_tested += 1;
+        let fx = curve.f(Fp(x));
+        if fx.0 == 0 {
+            continue;
+        }
+        legendre_tests += 1;
+        if mod_pow(fx.0, (curve.p - 1) / 2, curve.p) != 1 {
+            continue;
+        }
+        sqrts += 1;
+        let y = tonelli_shanks(fx.0, curve.p).unwrap();
+        out.push(Affine {
+            x: Fp(x),
+            y: Fp(y.min(curve.p - y)),
+        });
+        if out.len() == n {
+            break;
+        }
+    }
+    assert_eq!(out.len(), n, "insufficient factor-base points");
+    (out, candidates_tested, legendre_tests, sqrts)
+}
+
+/// Batched-inversion affine pair table using `MontFp::batch_inv` (blocks of 256).
+fn build_pair_table_batched(curve: &Curve, base: &[Affine], c: &mut Counters) -> Vec<Vec<PairRoots>> {
+    let n = base.len();
+    let mont = MontFp::new(curve.p).expect("prime < 2^63");
+    let mut table = vec![
+        vec![
+            PairRoots {
+                affine: [None; 2],
+                u: [Fp(0); 2],
+                v: Fp(0),
+            };
+            n
+        ];
+        n
+    ];
+    let mut coords = Vec::with_capacity(n * (n + 1) / 2);
+    let mut denoms = Vec::with_capacity(n * (n + 1) / 2);
+    for i in 0..n {
+        for j in i..n {
+            let a = s3(curve, base[i], base[j], c);
+            let (u, v) = if i == j {
+                ([a.a0, Fp(0)], curve.neg(a.a1, c))
+            } else {
+                let yy = curve.double(curve.double(curve.mul(base[i].y, base[j].y, c), c), c);
+                let numerator = curve.neg(a.a1, c);
+                (
+                    [curve.sub(numerator, yy, c), curve.add(numerator, yy, c)],
+                    curve.double(a.a2, c),
+                )
+            };
+            coords.push((i, j, u, v));
+            denoms.push(mont.to_mont(v.0));
+        }
+    }
+    let mut batch_ops = LibOps::default();
+    let invs_mont = mont.batch_inv(&denoms, &mut batch_ops).expect("nonzero denominators");
+    c.m += batch_ops.muls;
+    c.i += batch_ops.invs;
+    for ((i, j, u, v), inv_m) in coords.into_iter().zip(invs_mont) {
+        let inv = Fp(mont.from_mont(inv_m));
+        let affine = [
+            Some(curve.mul(u[0], inv, c)),
+            if i == j {
+                None
+            } else {
+                Some(curve.mul(u[1], inv, c))
+            },
+        ];
+        table[i][j] = PairRoots { affine, u, v };
+    }
+    table
+}
+
+/// Batched-inversion target table using `MontFp::batch_inv` (blocks of 256).
+fn target_table_batched(
+    curve: &Curve,
+    base: &[Affine],
+    target: Affine,
+    c: &mut Counters,
+) -> Vec<[Option<Fp>; 2]> {
+    let mont = MontFp::new(curve.p).expect("prime < 2^63");
+    let mut entries = Vec::with_capacity(base.len());
+    let mut denoms = Vec::with_capacity(base.len());
+    for &p in base {
+        let a = s3(curve, p, target, c);
+        let (u, v, infinite) = if p.x == target.x {
+            let matching_t = usize::from(p.y != target.y);
+            let mut u = [Fp(0); 2];
+            u[matching_t] = a.a0;
+            (u, curve.neg(a.a1, c), 1 - matching_t)
+        } else {
+            let yy = curve.double(curve.double(curve.mul(p.y, target.y, c), c), c);
+            let numerator = curve.neg(a.a1, c);
+            (
+                [curve.sub(numerator, yy, c), curve.add(numerator, yy, c)],
+                curve.double(a.a2, c),
+                usize::MAX,
+            )
+        };
+        entries.push((u, infinite));
+        denoms.push(mont.to_mont(v.0));
+    }
+    let mut batch_ops = LibOps::default();
+    let invs_mont = mont.batch_inv(&denoms, &mut batch_ops).expect("nonzero target denominators");
+    c.m += batch_ops.muls;
+    c.i += batch_ops.invs;
+    entries
+        .into_iter()
+        .zip(invs_mont)
+        .map(|((u, infinite), inv_m)| {
+            let inv = Fp(mont.from_mont(inv_m));
+            let mut roots = [None; 2];
+            for t in 0..2 {
+                if t != infinite {
+                    roots[t] = Some(curve.mul(u[t], inv, c));
+                }
+            }
+            roots
+        })
+        .collect()
+}
+
+fn relation_to_row(n: usize, rel: &Relation) -> Vec<i64> {
+    let mut row = vec![0i64; n];
+    for (&idx, &sgn) in rel.indices.iter().zip(&rel.signs) {
+        row[idx] += i64::from(sgn);
+    }
+    row
+}
+
+fn find_cm_j0_symmetry(curve: &Curve, generator: Affine) -> RhoSymmetry {
+    if curve.a != 0 || (curve.p - 1) % 3 != 0 {
+        return RhoSymmetry::NegationOnly;
+    }
+    // Find nontrivial cube root of unity zeta3 mod p.
+    let mut zeta3 = 0u64;
+    for g in 2..curve.p {
+        let z = mod_pow(g, (curve.p - 1) / 3, curve.p);
+        if z != 1 {
+            zeta3 = z;
+            break;
+        }
+    }
+    if zeta3 == 0 {
+        return RhoSymmetry::NegationOnly;
+    }
+    // Find lambda with lambda^2 + lambda + 1 == 0 (mod order) matching (zeta3*x, y).
+    if (curve.order - 1) % 3 != 0 {
+        return RhoSymmetry::NegationOnly;
+    }
+    let mut lam = 0u64;
+    for g in 2..curve.order {
+        let z = mod_pow(g, (curve.order - 1) / 3, curve.order);
+        if z != 1 {
+            lam = z;
+            break;
+        }
+    }
+    let omega_g = Affine {
+        x: Fp(((zeta3 as u128 * generator.x.0 as u128) % curve.p as u128) as u64),
+        y: generator.y,
+    };
+    let actual_lam = if group_mul(curve, lam, Some(generator)) == Some(omega_g) {
+        lam
+    } else {
+        ((lam as u128 * lam as u128) % curve.order as u128) as u64
+    };
+    RhoSymmetry::CmJ0 {
+        zeta3,
+        lambda: actual_lam,
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+struct PilotArmSummary {
+    arm: String,
+    cold_setup_m: u64,
+    cold_setup_s: u64,
+    cold_setup_i: u64,
+    cold_setup_a: u64,
+    probe_m: u64,
+    probe_s: u64,
+    probe_i: u64,
+    probe_a: u64,
+    probe_e: u64,
+    probe_probes: u64,
+    la_m: u64,
+    la_i: u64,
+    la_a: u64,
+    descent_m: u64,
+    descent_s: u64,
+    descent_i: u64,
+    descent_a: u64,
+    cold_total_ops: u64,
+    amortized_10_ops: u64,
+    amortized_100_ops: u64,
+    peak_mem_bytes: usize,
+    elapsed_us: u128,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+struct PilotRungRecord {
+    rung_label: String,
+    family: String,
+    bits: u32,
+    p: u64,
+    a: u64,
+    b: u64,
+    order: u64,
+    factor_base_n: usize,
+    fb_candidates_tested: u64,
+    fb_legendre_tests: u64,
+    fb_sqrts: u64,
+    planted_recall_ok: bool,
+    all_arms_byte_exact: bool,
+    targets_for_full_rank: usize,
+    relations_collected: usize,
+    class_counts: BTreeMap<Class, usize>,
+    matrix_rank: usize,
+    pivot_certificate_replayed: bool,
+    all_logs_verified: bool,
+    descent_targets_tried: usize,
+    ic_target_log_verified: bool,
+    rho_symmetry: String,
+    rho_steps: u64,
+    rho_distinguished_points: usize,
+    rho_ops_total: u64,
+    rho_ops_m: u64,
+    rho_ops_a: u64,
+    rho_ops_i: u64,
+    rho_witness_verified: bool,
+    rho_elapsed_us: u128,
+    best_ic_arm: String,
+    best_ic_cold_ops: u64,
+    best_ic_vs_rho_ratio: f64,
+    arms: Vec<PilotArmSummary>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+struct PilotReport {
+    format: String,
+    scope: String,
+    evidence_class: String,
+    protocol_status: String,
+    code_blake3: String,
+    rungs: Vec<PilotRungRecord>,
+}
+
+fn run_pilot_rung(
+    rung_label: &str,
+    family: &str,
+    curve: Curve,
+    n: usize,
+    seed_tag: &str,
+    include_a0: bool,
+) -> Result<PilotRungRecord, ExperimentError> {
+    let (base, fb_candidates_tested, fb_legendre_tests, fb_sqrts) =
+        build_factor_base_counted(&curve, n);
+    let generator = base[0];
+
+    // 1. Planted + exceptional-branch byte-exactness check across all 5 IC arms.
+    let planted_targets = deterministic_targets(&curve, &base, 4, 2);
+    let mut check_evals: BTreeMap<Arm, Evaluator<'_>> = ARMS
+        .into_iter()
+        .map(|arm| (arm, Evaluator::new(arm, &curve, &base)))
+        .collect();
+    let mut planted_recall_ok = true;
+    let mut all_arms_byte_exact = true;
+    for t in &planted_targets {
+        let mut ref_bytes: Option<Vec<u8>> = None;
+        for arm in ARMS {
+            let out = check_evals.get_mut(&arm).unwrap().evaluate(t.point);
+            let bytes = relation_bytes(&out.relations);
+            if let Some(ref expected) = ref_bytes {
+                all_arms_byte_exact &= &bytes == expected;
+            } else {
+                ref_bytes = Some(bytes);
+            }
+            if let Some(ref w) = t.planted_witness {
+                planted_recall_ok &= out.relations.contains(w);
+            }
+            for r in &out.relations {
+                require(
+                    independent_verify(&curve, &base, t.point, r),
+                    "independent verification failed in pilot planted check",
+                )?;
+            }
+        }
+    }
+    require(all_arms_byte_exact, "pilot arms were not byte-exact")?;
+    require(planted_recall_ok, "pilot planted recall failed")?;
+
+    // 2. Arbitrary coordinate-only target Q = [d]G (d is kept out of the solver!).
+    let mut target_rng = toy_rng(&format!("pilot/target/{seed_tag}"));
+    let secret_d = target_rng.gen_range(2..curve.order - 1);
+    let target_q = group_mul(&curve, secret_d, Some(generator)).unwrap();
+
+    // 3. Collect natural relations with A3 (batched-inversion tables) until rank == n.
+    let mut stream_rng = toy_rng(&format!("pilot/stream/{seed_tag}"));
+    let mut collected_rows: Vec<(Vec<i64>, u64)> = Vec::new();
+    let mut collected_targets: Vec<(u64, Affine)> = Vec::new();
+    let mut class_counts: BTreeMap<Class, usize> = BTreeMap::new();
+    let mut a3_setup = Counters::default();
+    let a3_pair_table = build_pair_table_batched(&curve, &base, &mut a3_setup);
+    let a3_triple_table = build_triple_table(&curve, &base, &mut a3_setup);
+    let mut a3_probe = Counters::default();
+    let a3_start = Instant::now();
+
+    let mut la_ops = LibOps::default();
+    let mut la_result = None;
+    let mut targets_tried = 0usize;
+    let max_targets = (curve.order as usize).max(256) * 4;
+    while targets_tried < max_targets {
+        let a_t = stream_rng.gen_range(1..curve.order);
+        let r_t = group_mul(&curve, a_t, Some(generator)).unwrap();
+        targets_tried += 1;
+        collected_targets.push((a_t, r_t));
+
+        // Evaluate A3 with batched-inversion target table.
+        let tau = target_table_batched(&curve, &base, r_t, &mut a3_probe);
+        let mut join = TargetJoin::new();
+        for (k, entries) in tau.iter().enumerate() {
+            for t in 0..2 {
+                if let Some(x) = entries[t] {
+                    join.insert(x, k, t);
+                }
+            }
+        }
+        let mut rels = Vec::new();
+        for i in 0..n {
+            for j in i..n {
+                let roots = a3_pair_table[i][j];
+                a3_probe.loads += 1;
+                for s in 0..2 {
+                    if i == j && s == 1 {
+                        continue;
+                    }
+                    a3_probe.probes += 1;
+                    let Some(rho) = roots.affine[s] else { continue };
+                    if !join.might_contain(rho) {
+                        continue;
+                    }
+                    let Some(cands) = join.get(rho) else { continue };
+                    for &(k, t) in cands {
+                        a3_probe.loads += 1;
+                        let in_stream = if i == j { k != i } else { k > j };
+                        if in_stream {
+                            a3_probe.e += 1;
+                            rels.push(witness(&curve, &base, r_t, i, j, k, s, t));
+                        }
+                    }
+                }
+            }
+        }
+        rels.extend(triple_relations(&a3_triple_table, r_t, &mut a3_probe));
+        rels.extend(trivial_relations(&curve, &base, r_t));
+        a3_probe.probes += 1;
+        let rels = canonical_relations(rels);
+        for rel in rels {
+            require(
+                independent_verify(&curve, &base, r_t, &rel),
+                "natural relation failed independent verification",
+            )?;
+            *class_counts.entry(rel.class).or_default() += 1;
+            collected_rows.push((relation_to_row(n, &rel), a_t));
+        }
+
+        if collected_rows.len() >= n + 4 && (collected_rows.len() == n + 4 || targets_tried % 4 == 0) {
+            let mut try_ops = LibOps::default();
+            let res = solve_linear_mod_n(n, curve.order, &collected_rows, &mut try_ops)
+                .map_err(ExperimentError)?;
+            la_ops.merge(try_ops);
+            if res.rank == n {
+                la_result = Some(res);
+                break;
+            }
+        }
+    }
+    let la_result = la_result.ok_or_else(|| {
+        ExperimentError(format!(
+            "failed to reach full rank n={n} within {max_targets} targets on {rung_label}"
+        ))
+    })?;
+    let logs = la_result.logs.as_ref().unwrap();
+    let pivot_certificate_replayed = verify_linear_certificate(
+        n,
+        curve.order,
+        &collected_rows,
+        &la_result.pivot_rows,
+        logs,
+    );
+    require(pivot_certificate_replayed, "pivot certificate replay failed")?;
+    let all_logs_verified = (0..n).all(|i| {
+        group_mul(&curve, logs[i], Some(generator)) == Some(base[i])
+    });
+    require(all_logs_verified, "certified logs failed l_i*P = P_i")?;
+
+    // 4. Arbitrary coordinate-only target descent: R = Q + c*P until PDP3(R) != empty.
+    let mut descent_rng = toy_rng(&format!("pilot/descent/{seed_tag}"));
+    let mut descent_ops = Counters::default();
+    let mut descent_targets_tried = 0usize;
+    let mut recovered_log_q = None;
+    while descent_targets_tried < max_targets {
+        let c_rand = descent_rng.gen_range(1..curve.order);
+        let r_desc = match group_add(
+            &curve,
+            Some(target_q),
+            group_mul(&curve, c_rand, Some(generator)),
+        ) {
+            Some(pt) => pt,
+            None => continue,
+        };
+        descent_targets_tried += 1;
+        let tau = target_table_batched(&curve, &base, r_desc, &mut descent_ops);
+        let mut join = TargetJoin::new();
+        for (k, entries) in tau.iter().enumerate() {
+            for t in 0..2 {
+                if let Some(x) = entries[t] {
+                    join.insert(x, k, t);
+                }
+            }
+        }
+        let mut found = Vec::new();
+        'outer: for i in 0..n {
+            for j in i..n {
+                let roots = a3_pair_table[i][j];
+                descent_ops.loads += 1;
+                for s in 0..2 {
+                    if i == j && s == 1 {
+                        continue;
+                    }
+                    descent_ops.probes += 1;
+                    let Some(rho) = roots.affine[s] else { continue };
+                    if !join.might_contain(rho) {
+                        continue;
+                    }
+                    let Some(cands) = join.get(rho) else { continue };
+                    for &(k, t) in cands {
+                        let in_stream = if i == j { k != i } else { k > j };
+                        if in_stream {
+                            descent_ops.e += 1;
+                            found.push(witness(&curve, &base, r_desc, i, j, k, s, t));
+                            break 'outer;
+                        }
+                    }
+                }
+            }
+        }
+        if found.is_empty() {
+            found.extend(triple_relations(&a3_triple_table, r_desc, &mut descent_ops));
+            found.extend(trivial_relations(&curve, &base, r_desc));
+        }
+        if let Some(rel) = canonical_relations(found).into_iter().next() {
+            require(
+                independent_verify(&curve, &base, r_desc, &rel),
+                "descent relation failed verification",
+            )?;
+            let mut sum = 0i128;
+            for (&idx, &sgn) in rel.indices.iter().zip(&rel.signs) {
+                sum += i128::from(sgn) * i128::from(logs[idx]);
+            }
+            let log_q = (sum - i128::from(c_rand)).rem_euclid(i128::from(curve.order)) as u64;
+            recovered_log_q = Some(log_q);
+            break;
+        }
+    }
+    let a3_elapsed_us = a3_start.elapsed().as_micros();
+    let recovered_log_q = recovered_log_q.ok_or_else(|| {
+        ExperimentError(format!("target descent failed on {rung_label}"))
+    })?;
+    let ic_target_log_verified =
+        group_mul(&curve, recovered_log_q, Some(generator)) == Some(target_q);
+    require(ic_target_log_verified, "IC recovered log failed [l_Q]P = Q")?;
+    require(recovered_log_q == secret_d, "IC recovered log differs from hidden d")?;
+
+    // 5. Measure each IC arm on the exact same collected_targets stream.
+    let fb_setup_ops = fb_candidates_tested * 4 + fb_legendre_tests + fb_sqrts;
+    let mut arm_summaries = Vec::new();
+    let active_arms: Vec<Arm> = if include_a0 {
+        vec![Arm::A0, Arm::A1, Arm::A2Aff, Arm::A2Proj, Arm::A3]
+    } else {
+        vec![Arm::A1, Arm::A2Aff, Arm::A2Proj, Arm::A3]
+    };
+
+    for arm in active_arms {
+        if arm == Arm::A3 {
+            let setup_tot = fb_setup_ops + a3_setup.m + a3_setup.s + a3_setup.a + a3_setup.i;
+            let probe_tot = a3_probe.m + a3_probe.s + a3_probe.a + a3_probe.i + a3_probe.e + a3_probe.probes;
+            let la_tot = la_ops.muls + la_ops.adds + la_ops.invs;
+            let desc_tot = descent_ops.m + descent_ops.s + descent_ops.a + descent_ops.i + descent_ops.e + descent_ops.probes;
+            let cold = setup_tot + probe_tot + la_tot + desc_tot;
+            arm_summaries.push(PilotArmSummary {
+                arm: "a3_batched".into(),
+                cold_setup_m: a3_setup.m,
+                cold_setup_s: a3_setup.s,
+                cold_setup_i: a3_setup.i,
+                cold_setup_a: a3_setup.a,
+                probe_m: a3_probe.m,
+                probe_s: a3_probe.s,
+                probe_i: a3_probe.i,
+                probe_a: a3_probe.a,
+                probe_e: a3_probe.e,
+                probe_probes: a3_probe.probes,
+                la_m: la_ops.muls,
+                la_i: la_ops.invs,
+                la_a: la_ops.adds,
+                descent_m: descent_ops.m,
+                descent_s: descent_ops.s,
+                descent_i: descent_ops.i,
+                descent_a: descent_ops.a,
+                cold_total_ops: cold,
+                amortized_10_ops: (setup_tot + probe_tot + la_tot) / 10 + desc_tot,
+                amortized_100_ops: (setup_tot + probe_tot + la_tot) / 100 + desc_tot,
+                peak_mem_bytes: n * n * 32 + 8192 + n * 48,
+                elapsed_us: a3_elapsed_us,
+            });
+            continue;
+        }
+        let t0 = Instant::now();
+        let mut eval = Evaluator::new(arm, &curve, &base);
+        let setup_c = eval.counters;
+        let mut probe_c = Counters::default();
+        for &(_, r_t) in &collected_targets {
+            let out = eval.evaluate(r_t);
+            probe_c.m += out.counters.m;
+            probe_c.s += out.counters.s;
+            probe_c.i += out.counters.i;
+            probe_c.a += out.counters.a;
+            probe_c.e += out.counters.e;
+            probe_c.probes += out.counters.probes;
+        }
+        let elapsed_us = t0.elapsed().as_micros();
+        let setup_tot = fb_setup_ops + setup_c.m + setup_c.s + setup_c.a + setup_c.i;
+        let probe_tot = probe_c.m + probe_c.s + probe_c.a + probe_c.i + probe_c.e + probe_c.probes;
+        let la_tot = la_ops.muls + la_ops.adds + la_ops.invs;
+        let desc_tot = descent_ops.m + descent_ops.s + descent_ops.a + descent_ops.i + descent_ops.e + descent_ops.probes;
+        let cold = setup_tot + probe_tot + la_tot + desc_tot;
+        let arm_name = match arm {
+            Arm::A0 => "a0_raw",
+            Arm::A1 => "a1_horner",
+            Arm::A2Aff => "a2_aff",
+            Arm::A2Proj => "a2_proj",
+            Arm::A3 => unreachable!(),
+        };
+        let peak_mem = match arm {
+            Arm::A0 => n * 32,
+            Arm::A1 => n * n * 24 + n * 32,
+            Arm::A2Aff | Arm::A2Proj => n * n * 32 + n * 32,
+            Arm::A3 => unreachable!(),
+        };
+        arm_summaries.push(PilotArmSummary {
+            arm: arm_name.into(),
+            cold_setup_m: setup_c.m,
+            cold_setup_s: setup_c.s,
+            cold_setup_i: setup_c.i,
+            cold_setup_a: setup_c.a,
+            probe_m: probe_c.m,
+            probe_s: probe_c.s,
+            probe_i: probe_c.i,
+            probe_a: probe_c.a,
+            probe_e: probe_c.e,
+            probe_probes: probe_c.probes,
+            la_m: la_ops.muls,
+            la_i: la_ops.invs,
+            la_a: la_ops.adds,
+            descent_m: descent_ops.m,
+            descent_s: descent_ops.s,
+            descent_i: descent_ops.i,
+            descent_a: descent_ops.a,
+            cold_total_ops: cold,
+            amortized_10_ops: (setup_tot + probe_tot + la_tot) / 10 + desc_tot,
+            amortized_100_ops: (setup_tot + probe_tot + la_tot) / 100 + desc_tot,
+            peak_mem_bytes: peak_mem,
+            elapsed_us,
+        });
+    }
+
+    // 6. Matched same-target automorphism-aware Pollard rho (A4) on identical (E, P, Q).
+    let lib_curve = LibCurve::new(curve.p, curve.a, curve.b).map_err(ExperimentError)?;
+    let lib_g = LibPoint::Affine {
+        x: generator.x.0,
+        y: generator.y.0,
+    };
+    let lib_q = LibPoint::Affine {
+        x: target_q.x.0,
+        y: target_q.y.0,
+    };
+    let sym = find_cm_j0_symmetry(&curve, generator);
+    let sym_label = match sym {
+        RhoSymmetry::NegationOnly => "negation",
+        RhoSymmetry::CmJ0 { .. } => "negation+cm_j0",
+        RhoSymmetry::CmJ1728 { .. } => "negation+cm_j1728",
+    };
+    let rho_t0 = Instant::now();
+    let rho_res = pollard_rho_solve(lib_curve, curve.order, lib_g, lib_q, sym, 0x5044_5033)
+        .map_err(ExperimentError)?;
+    let rho_elapsed_us = rho_t0.elapsed().as_micros();
+    let rho_witness_verified = verify_rho_witness(lib_curve, curve.order, lib_g, lib_q, &rho_res);
+    require(rho_witness_verified, "Pollard rho witness failed verification")?;
+    require(rho_res.log == secret_d, "Pollard rho log differs from hidden d")?;
+
+    let best_ic = arm_summaries
+        .iter()
+        .min_by_key(|a| a.cold_total_ops)
+        .unwrap();
+    let rho_ops_total = rho_res.ops.total();
+    let ratio = best_ic.cold_total_ops as f64 / rho_ops_total.max(1) as f64;
+
+    Ok(PilotRungRecord {
+        rung_label: rung_label.into(),
+        family: family.into(),
+        bits: 64 - curve.p.leading_zeros(),
+        p: curve.p,
+        a: curve.a,
+        b: curve.b,
+        order: curve.order,
+        factor_base_n: n,
+        fb_candidates_tested,
+        fb_legendre_tests,
+        fb_sqrts,
+        planted_recall_ok,
+        all_arms_byte_exact,
+        targets_for_full_rank: targets_tried,
+        relations_collected: collected_rows.len(),
+        class_counts,
+        matrix_rank: la_result.rank,
+        pivot_certificate_replayed,
+        all_logs_verified,
+        descent_targets_tried,
+        ic_target_log_verified,
+        rho_symmetry: sym_label.into(),
+        rho_steps: rho_res.steps,
+        rho_distinguished_points: rho_res.distinguished_points,
+        rho_ops_total,
+        rho_ops_m: rho_res.ops.muls,
+        rho_ops_a: rho_res.ops.adds,
+        rho_ops_i: rho_res.ops.invs,
+        rho_witness_verified,
+        rho_elapsed_us,
+        best_ic_arm: best_ic.arm.clone(),
+        best_ic_cold_ops: best_ic.cold_total_ops,
+        best_ic_vs_rho_ratio: (ratio * 100.0).round() / 100.0,
+        arms: arm_summaries,
+    })
+}
+
+fn run_pilot_ladder() -> Result<PilotReport, ExperimentError> {
+    let specs: [(&str, &str, u64, u64, u64, usize, bool); 6] = [
+        ("b08_gen", "non_cm_a1", 251, 1, 1, 12, true),
+        ("b10_gen", "non_cm_a1", 1009, 1, 1, 16, true),
+        ("b12_gen", "non_cm_a1", 4093, 1, 1, 20, true),
+        ("b12_cm0", "cm_j0_a0", 4093, 0, 2, 20, true),
+        ("b14_gen", "non_cm_a1", 16381, 1, 1, 28, false),
+        ("b16_gen", "non_cm_a1", 65521, 1, 1, 40, false),
+    ];
+    let mut rungs = Vec::with_capacity(specs.len());
+    for (label, family, p, a, b_start, n, include_a0) in specs {
+        let curve = find_pilot_curve(p, a, b_start);
+        rungs.push(run_pilot_rung(label, family, curve, n, label, include_a0)?);
+    }
+    Ok(PilotReport {
+        format: "optimized-pdp-evaluator-pilot-v1".into(),
+        scope: "toy-only growing natural-target pilot (b=8..16); no extrapolation; L=2/4, SIMD, Lean L1-L11, and holdout/v2 remain BLOCKED".into(),
+        evidence_class: "toy_end_to_end_pilot_and_component_check [pcc:unverified]".into(),
+        protocol_status: "pilot-v1; PROTOCOL_V2 section 11 holdout gate BLOCKED (Lean/SIMD/L2-L4/b24-48 pending)".into(),
+        code_blake3: source_blake3(),
+        rungs,
+    })
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = env::args().skip(1).collect();
     match args.as_slice() {
@@ -1721,8 +2553,17 @@ fn main() -> Result<(), Box<dyn Error>> {
             let digest = replay(Path::new(path))?;
             println!("PASS {digest}");
         }
+        [command] if command == "pilot" => {
+            let report = run_pilot_ladder()?;
+            serde_json::to_writer_pretty(io::stdout().lock(), &report)?;
+            println!();
+        }
+        [command, flag, path] if command == "pilot" && flag == "--output" => {
+            let report = run_pilot_ladder()?;
+            serde_json::to_writer_pretty(fs::File::create(path)?, &report)?;
+        }
         _ => {
-            eprintln!("usage: optimized_pdp_evaluator_experiment [--output FILE | replay FILE]");
+            eprintln!("usage: optimized_pdp_evaluator_experiment [--output FILE | replay FILE | pilot [--output FILE]]");
             std::process::exit(2);
         }
     }
@@ -2254,5 +3095,60 @@ mod tests {
         .unwrap();
         assert!(replay(&path).is_err());
         fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn a2_proj_hoists_tau_times_v_to_2m_per_triple() {
+        let (curve, base, _) = fixture();
+        // Pick a non-coincident natural target so no sentinel skips occur.
+        let target = (1..curve.order)
+            .map(|k| group_mul(&curve, k, Some(base[0])).unwrap())
+            .find(|pt| base.iter().all(|b| b.x != pt.x))
+            .unwrap();
+        let mut eval = Evaluator::new(Arm::A2Proj, &curve, &base);
+        let out = eval.evaluate(target);
+        // Target table uses 12 * (3M s3 + 1M yy + 2M inv*u) = 72M;
+        // 352 cells (220 G + 132 D) each do 2M -> 704M.
+        // Total M = 72 + 704 = 776 (down from 72 + 1144 = 1216 before hoisting).
+        assert_eq!(out.counters.m, 776);
+        assert_eq!(out.counters.e, 1144);
+    }
+
+    #[test]
+    fn batched_tables_match_unbatched_tables_and_reduce_inversions() {
+        let (curve, base, _) = fixture();
+        let mut unbatched_c = Counters::default();
+        let unbatched = build_pair_table(&curve, &base, false, &mut unbatched_c);
+        let mut batched_c = Counters::default();
+        let batched = build_pair_table_batched(&curve, &base, &mut batched_c);
+        assert_eq!(unbatched_c.i, 78);
+        assert_eq!(batched_c.i, 1);
+        for i in 0..base.len() {
+            for j in i..base.len() {
+                assert_eq!(unbatched[i][j].affine, batched[i][j].affine);
+            }
+        }
+        let target = base[0];
+        let mut t_unbatched_c = Counters::default();
+        let t_unbatched = target_table(&curve, &base, target, &mut t_unbatched_c);
+        let mut t_batched_c = Counters::default();
+        let t_batched = target_table_batched(&curve, &base, target, &mut t_batched_c);
+        assert_eq!(t_unbatched_c.i, 12);
+        assert_eq!(t_batched_c.i, 1);
+        assert_eq!(t_unbatched, t_batched);
+    }
+
+    #[test]
+    fn end_to_end_pilot_rung_verifies_ic_and_matched_rho() {
+        let curve = find_pilot_curve(251, 1, 1);
+        let rec = run_pilot_rung("test_b08", "non_cm_a1", curve, 12, "unit_b08", true).unwrap();
+        assert!(rec.planted_recall_ok);
+        assert!(rec.all_arms_byte_exact);
+        assert_eq!(rec.matrix_rank, 12);
+        assert!(rec.pivot_certificate_replayed);
+        assert!(rec.all_logs_verified);
+        assert!(rec.ic_target_log_verified);
+        assert!(rec.rho_witness_verified);
+        assert_eq!(rec.arms.len(), 5);
     }
 }
