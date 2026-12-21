@@ -144,8 +144,7 @@ fn p_mod(p: &[u64; 3], m: u64) -> u64 {
     // p mod m for m <= 2^63, via Horner on the limbs
     let m2_64 = (1u128 << 64) % m as u128;
     let m2_128 = (m2_64 << 64) % m as u128;
-    let r = ((p[2] as u128 * m2_128 + (p[1] as u128 * m2_64 + p[0] as u128)) % m as u128) as u64;
-    r
+    ((p[2] as u128 * m2_128 + (p[1] as u128 * m2_64 + p[0] as u128)) % m as u128) as u64
 }
 
 fn mul_mod(a: u128, b: u128, m: u64) -> u128 {
@@ -170,13 +169,13 @@ fn is_prime_u64(n: u64) -> bool {
         return false;
     }
     for sp in [2u64, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] {
-        if n % sp == 0 {
+        if n.is_multiple_of(sp) {
             return n == sp;
         }
     }
     let mut d = n - 1;
     let mut s = 0u32;
-    while d % 2 == 0 {
+    while d.is_multiple_of(2) {
         d /= 2;
         s += 1;
     }
@@ -359,7 +358,7 @@ fn factorize_squarefree(d: u64, spf: &[u32]) -> (Vec<(u64, u32)>, bool) {
     while n > 1 {
         let p = spf[n as usize] as u64;
         let mut e = 0u32;
-        while n % p == 0 {
+        while n.is_multiple_of(p) {
             n /= p;
             e += 1;
         }
@@ -385,7 +384,7 @@ fn tonelli(a: u64, l: u64) -> Option<u64> {
     }
     let mut q = l - 1;
     let mut s = 0u32;
-    while q % 2 == 0 {
+    while q.is_multiple_of(2) {
         q /= 2;
         s += 1;
     }
@@ -396,7 +395,7 @@ fn tonelli(a: u64, l: u64) -> Option<u64> {
     let mut m = s;
     let mut c = pow_mod(z as u128, q as u128, l) as u64;
     let mut t = pow_mod(a as u128, q as u128, l) as u64;
-    let mut r = pow_mod(a as u128, ((q + 1) / 2) as u128, l) as u64;
+    let mut r = pow_mod(a as u128, q.div_ceil(2) as u128, l) as u64;
     while t != 1 {
         let mut i = 0u32;
         let mut x = t;
@@ -495,7 +494,7 @@ fn roots_two_power(e: u32, p: &[u64; 3]) -> Vec<u64> {
 /// {k mod q : B*k = c (mod q)}; general gcd case.
 fn solve_linear(b: u64, c: u64, q: u64) -> Vec<u64> {
     let g = gcd_u64(b, q);
-    if c % g != 0 {
+    if !c.is_multiple_of(g) {
         return Vec::new();
     }
     let bg = b / g;
