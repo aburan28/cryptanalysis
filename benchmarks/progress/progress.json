@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0551Z-l10-decoder-transport",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,75 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "max_group_op_ratio",
+      "points": [
+        {
+          "commit": "43cc5de6eef3",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 4,
+          "record": "20261221T0551Z-l10-decoder-transport",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L10 decoder transport closed: P1 (group-op ratio = 1.000000) and P2 (weighted_fops ratio in [1.009, 1.413] within [0.55, 1.50]) confirmed across SW/Mont/Ed and 3-curve Velu 2-isogeny chain; falsifier (<= 0.50) did not fire [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-field-l10-decoder-transport",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.413149,
+      "latest": 1.413149,
+      "latest_derived": {},
+      "metric": "max_weighted_fop_ratio",
+      "points": [
+        {
+          "commit": "43cc5de6eef3",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 4,
+          "record": "20261221T0551Z-l10-decoder-transport",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L10 decoder transport closed: P1 (group-op ratio = 1.000000) and P2 (weighted_fops ratio in [1.009, 1.413] within [0.55, 1.50]) confirmed across SW/Mont/Ed and 3-curve Velu 2-isogeny chain; falsifier (<= 0.50) did not fire [pcc:unverified]",
+          "value": 1.413149
+        }
+      ],
+      "problem": "prime-field-l10-decoder-transport",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.009156,
+      "latest": 1.009156,
+      "latest_derived": {},
+      "metric": "min_weighted_fop_ratio",
+      "points": [
+        {
+          "commit": "43cc5de6eef3",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 4,
+          "record": "20261221T0551Z-l10-decoder-transport",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L10 decoder transport closed: P1 (group-op ratio = 1.000000) and P2 (weighted_fops ratio in [1.009, 1.413] within [0.55, 1.50]) confirmed across SW/Mont/Ed and 3-curve Velu 2-isogeny chain; falsifier (<= 0.50) did not fire [pcc:unverified]",
+          "value": 1.009156
+        }
+      ],
+      "problem": "prime-field-l10-decoder-transport",
+      "unit": "ratio"
     },
     {
       "better": "lower",
