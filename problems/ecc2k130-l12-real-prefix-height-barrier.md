@@ -108,6 +108,36 @@ and verified on scaled and Koblitz controls (see the verified state list).
      per-phase cost; the bottleneck is the post-contraction plan/cell
      evaluation (plan enumeration is not rectangle-limited), not the
      enumeration itself.
+   - **Symbolic net evaluator (added 2026-12-21, commits `7b5a11e35f`,
+     `27bdedd4e0`, `1c842b1b95`):** the new module
+     `ecc2k130_l12_symbolic_net.rs` mirrors the concrete `Ecc2k130Net2`
+     recurrence (parity reduction + confluent determinant, formula 3.2) over
+     the rational-function field `F2(x1,y1,x2,y2)` with the Stange
+     normalization `Z(P)=x1`, `Z(Q)=x2` aliased. Cross-checks PASS on the
+     scaled Koblitz curve (`a=0`) and the `a=1` curve: symbolic `W(a,b)`
+     evaluated at concrete `F2m` points equals `Ecc2k130Net2::w` for all
+     indices with base determinant `|a|+|b| <= 5` plus parity indices
+     (pole-aware evaluation points — the unreduced determinant
+     representation carries removable singularities). The ignored release
+     probe extends agreement to `(3,3)` [199 ms] and `(4,3)` [36.7 s]. The
+     structural denominator bound `struct_den_bound` (read off formula 3.2 +
+     the parity recursion WITHOUT computing determinants) shows
+     `den(W(a,b)) | prod_e z_e^(m_e(m_e-1)) * prod_(same-sign) (x_i+x_j)^(m_i
+     m_j)`: hand-pinned `(4,4)->40`, `(3,3)->21`, `(2,2)->8`, `(4,3)->30`,
+     `(6,1)->64`; max over all 78 rank-2 shorts `< 1000` — chart-type,
+     versus the ~2^224 worst-case cap bound. The unreduced elimination
+     representation overestimates by ~50-65x (`W(4,3)`: `den_deg 1955` vs
+     structural bound 30). Scope: the Lean certificate `shorts o` is a
+     rank-`|iota|=11` lattice of the abstract `FullIdentity` frame net
+     (`Lifted.lean`: `P.net h = seriesNet ...`, a theta-series net whose
+     pair units carry constant term `1 - z_i z_j` and whose polar identity
+     `W(u+v)W(u-v) = gamma^2 (Y-X) W(u)^2 W(v)^2` carries the chart-type
+     `(Y-X)` factors explicitly); the rank-2 probe validates the building
+     block and the chart-type denominator mechanism, not the rank-11 `D0`
+     directly. The Lean mirror of `struct_den_bound` (formalizing the
+     confluent determinant formula 3.2 with the denominator divisibility) is
+     not yet in the repo — recorded as a follow-up; the Rust test pins the
+     computation.
   - Full audit logs: `/tmp/lean-check-hasse.log` (Lean, 2026-12-20) and the
     mini-harness sweeps (157 passed, 1 known harness-stub failure) in
     `/tmp/full-sweep2.log`.
@@ -250,14 +280,19 @@ scaled controls already verified.
    the Fourier/peel path remains the certified reference for small boxes. The
    primary blocker is now solely the height barrier (`D0` construction),
    tracked below.
-- **Action or proof obligation (parallel):** investigate the factorization
-  structure of the short-entry common denominator `D0`: on a scaled instance
-  (order-1 edge boxes, `(n,k) = (4,9)`, which System already matches
-  Project), compute `D0` explicitly and compare its true degree and factor
-  structure against the Lean bound `2 * d * 13 * 3^(r-1)`. A product of
-  low-degree chart-type factors would make the real construction tractable;
-  a generic irreducible degree-≈2^224 factor would confirm the barrier is
-  intrinsic to this certificate route.
+- **Action or proof obligation (parallel, updated 2026-12-21):** investigate
+  the factorization structure of the short-entry common denominator `D0`.
+  The rank-2 building block is now verified (see evidence above): Stange net
+  denominators are chart-type with degree bound `< 1000` over the rank-2
+  shorts, versus the ~2^224 worst-case cap. The remaining step for the
+  rank-11 certificate is either (a) a symbolic theta-net evaluator mirroring
+  `seriesNet` (theta-series coefficients `th n t z` over the chart variables,
+  unit-scaled by `thetaScale`), or (b) a Lean-side structural theorem that
+  the theta-net short denominators are chart-type, via `series_polar` +
+  Ward propagation tracking the explicit `(Y-X)`/`z_e` factors instead of
+  the worst-case cap. A product of low-degree chart-type factors would make
+  the real construction tractable; a generic irreducible degree-≈2^224
+  factor would confirm the barrier is intrinsic to this certificate route.
 - **Action or proof obligation (secondary):** measure the cost of a
   sparse/streamed System solve at the scaled order-5 height (`degree 35`,
   `length 71`, `n = 2`) and determine whether streamed row/column generation
@@ -368,4 +403,19 @@ scaled controls already verified.
   exponent height is only ~89-265 (degree bound ~13,886, auxiliary prime
   ~14K-35K). The first concrete gap on the Section 6/7 route is therefore
   the full box enumeration, now the primary next step; the D0 factorization
-  investigation runs in parallel.
+  investigation runs in parallel.- 2026-12-21 (update, latest): symbolic net evaluator landed and verified
+  (commits `7b5a11e35f`, `27bdedd4e0`, `1c842b1b95`, PR #2959). The concrete
+  `Ecc2k130Net2` recurrence is mirrored over the rational-function field
+  `F2(x1,y1,x2,y2)` and agrees with the F2m evaluator on scaled controls
+  (a=0 and a=1 Koblitz curves, all base determinants `|a|+|b| <= 5` plus
+  parity indices; probe agreement extended to `(3,3)`, `(4,3)`).
+  `struct_den_bound` pins (by tests) that the rank-2 short denominators are
+  chart-type — `den(W(a,b)) | prod z_e^(m_e(m_e-1)) * prod_(same-sign)
+  (x_i+x_j)^(m_i m_j)` — with degree `< 1000` over all 78 rank-2 shorts,
+  versus the ~2^224 worst-case cap; the unreduced representation
+  overestimates by ~50-65x. Scoping: the certificate frame net is the
+  theta-series net of `Lifted.lean` (`seriesNet`), whose polar identity
+  carries the chart-type `(Y-X)` factors; measuring the rank-11 `D0` needs
+  the symbolic theta-net evaluator or a Lean structural theorem (recorded as
+  the parallel action). Sweep: 200 passed, 1 known harness-stub failure,
+  14 ignored.
