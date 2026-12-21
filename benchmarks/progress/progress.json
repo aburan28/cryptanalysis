@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1837Z-prime-m6-character-repeat",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 109,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9983,6 +9983,135 @@
         }
       ],
       "problem": "kernel:prime_field_pqnd_next",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1672.0,
+      "latest": 1672.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": -0.0,
+        "improvement_vs_previous_percent": -0.0
+      },
+      "metric": "character_retained_r2621",
+      "points": [
+        {
+          "commit": "fcf983a54969",
+          "date": "2026-12-21",
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
+          "n": 800000,
+          "record": "20261221T1830Z-prime-m6-character-screen",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component screen: explicit tuple enumeration has Omega(r) modeled checks and fails the sub-sqrt relation-cost criterion",
+          "value": 1672.0
+        },
+        {
+          "commit": "fcf983a54969",
+          "date": "2026-12-21",
+          "derived": {
+            "improvement_vs_first_percent": -0.0,
+            "improvement_vs_previous_percent": -0.0
+          },
+          "n": 800000,
+          "record": "20261221T1837Z-prime-m6-character-repeat",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Byte-identical deterministic replay of both label arms; no independent replicate",
+          "value": 1672.0
+        }
+      ],
+      "problem": "kernel:prime_m6_character",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 64.0,
+      "latest": 64.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": -0.0,
+        "improvement_vs_previous_percent": -0.0
+      },
+      "metric": "character_retained_r33547",
+      "points": [
+        {
+          "commit": "fcf983a54969",
+          "date": "2026-12-21",
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
+          "n": 800000,
+          "record": "20261221T1830Z-prime-m6-character-screen",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component screen: explicit tuple enumeration has Omega(r) modeled checks and fails the sub-sqrt relation-cost criterion",
+          "value": 64.0
+        },
+        {
+          "commit": "fcf983a54969",
+          "date": "2026-12-21",
+          "derived": {
+            "improvement_vs_first_percent": -0.0,
+            "improvement_vs_previous_percent": -0.0
+          },
+          "n": 800000,
+          "record": "20261221T1837Z-prime-m6-character-repeat",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Byte-identical deterministic replay of both label arms; no independent replicate",
+          "value": 64.0
+        }
+      ],
+      "problem": "kernel:prime_m6_character",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 35.0,
+      "latest": 35.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": -0.0,
+        "improvement_vs_previous_percent": -0.0
+      },
+      "metric": "character_retained_r63647",
+      "points": [
+        {
+          "commit": "fcf983a54969",
+          "date": "2026-12-21",
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
+          "n": 800000,
+          "record": "20261221T1830Z-prime-m6-character-screen",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component screen: explicit tuple enumeration has Omega(r) modeled checks and fails the sub-sqrt relation-cost criterion",
+          "value": 35.0
+        },
+        {
+          "commit": "fcf983a54969",
+          "date": "2026-12-21",
+          "derived": {
+            "improvement_vs_first_percent": -0.0,
+            "improvement_vs_previous_percent": -0.0
+          },
+          "n": 800000,
+          "record": "20261221T1837Z-prime-m6-character-repeat",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Byte-identical deterministic replay of both label arms; no independent replicate",
+          "value": 35.0
+        }
+      ],
+      "problem": "kernel:prime_m6_character",
       "unit": "count"
     },
     {
