@@ -12,7 +12,7 @@
 
 Can pure algebraic index calculus on strictly ordinary non-special prime-field elliptic curves ($E/\mathbb{F}_p$, $j \not\equiv 0, 1728 \pmod p$) break the cold $O(p^{3/4})$ single-passive-root 2-LP floor or approach the $\tilde{O}(p^{1/3})$ cube-root threshold via:
 1. **H1 (8-Way vs 4-Way ILP Half-Montgomery 2-LP)**: Extending zero-extra-mul parallel-stream batch inversion from 4-way (`12(L-1)+9 = 3(4L-1)`) to 8-way (`24(L-1)+21 = 3(8L-1)`) with batched stream-advance inversions and peeled two-sign $S_3$ sweeps in native Rust (`#![forbid(unsafe_code)]`).
-2. **H2 (Multi-Target Shared-Reservoir Amortized 2-LP)**: Sharing one lazy implicit reservoir $L$ and solved algebraic factor base $B$ across $N \in \{1, 4, 16, 64\}$ natural arbitrary targets $Q_1, \dots, Q_N$.
+2. **H2 (Multi-Target Shared-Reservoir Amortized 2-LP)**: Sharing one lazy implicit reservoir $L$ and solved algebraic factor base $B$ across $N \in \{1, 4, 16, 64\}$ natural arbitrary targets $Q_1, \dots, Q_N$ `[pcc:unverified]`.
 3. **H3 (`L(4O)` Vieta-Pencil `s_1`-Inversion `r = 2` Passive Roots & Coppersmith `S_m` Barrier)**: Testing whether inverting the parabola pencil identity $x_1 + x_2 = (u - \mu_0)^2 - x(R + P_b)$ to produce 2 simultaneous passive roots in $L$ breaks the single-passive-root floor, and verifying the Coppersmith/Jochemsz–May small-root threshold on symmetrized $S_3(e_1, e_2; x_R) \equiv 0 \pmod p$.
 
 **Mandatory Rules Programmatically Enforced**:
@@ -37,7 +37,7 @@ Can pure algebraic index calculus on strictly ordinary non-special prime-field e
   - `0-LP S_3` (16..22b): $\hat{\alpha} = 1.1122$ ($R^2 = 0.9826$)
   - `4-Way ILP 2-LP` (16..31b): $\hat{\alpha} = 0.9729$ ($R^2 = 0.9942$)
   - `8-Way ILP 2-LP` (16..31b): $\hat{\alpha} = 0.9503$ ($R^2 = 0.9856$)
-- **Verdict on H1 (Constant-Factor & Throughput Win, No Exponent Break)**: 8-Way ILP Half-Montgomery (`24(L-1)+21 = 3(8L-1)`) achieves a verified **2.00x–3.74x** wall-time speedup and up to **652.3M F_p-muls/sec** single-threaded throughput over 4-Way ILP (and up to **95x** over 0-LP `S_3` at 22 bits), with only `7,093` active lazy reservoir slots on 31-bit Mersenne-31. However, this is a **constant-factor / microarchitectural improvement**, not an asymptotic exponent break: the distance remaining to matched Pollard $\rho$ grows from `40x` (16b) to `5,345x` (31b), and the gap to the $\tilde{O}(n^{1/3})$ cube-root threshold remains strictly exponential in $\log n$.
+- **Verdict on H1 (Constant-Factor & Throughput Win, No Exponent Break)**: 8-Way ILP Half-Montgomery (`24(L-1)+21 = 3(8L-1)`) achieves a verified **2.00x–3.74x** wall-time speedup and up to **652.3M F_p-muls/sec** single-threaded throughput over 4-Way ILP (and up to **95x** over 0-LP `S_3` at 22 bits), with only `7,093` active lazy reservoir slots on 31-bit Mersenne-31 `[pcc:unverified]`. However, this is a **constant-factor / microarchitectural improvement**, not an asymptotic exponent break: the distance remaining to matched Pollard $\rho$ grows from `40x` (16b) to `5,345x` (31b), and the gap to the $\tilde{O}(n^{1/3})$ cube-root threshold remains strictly exponential in $\log n$.
 
 ## 3. Experiment 2 — Multi-Target Shared-Reservoir Amortized 2-LP Scaling
 
@@ -52,7 +52,7 @@ Can pure algebraic index calculus on strictly ordinary non-special prime-field e
 | `nist_a3_L22` | 16 | 214 | `1.675e6` | `0.9398` | `4.42x` | `16/16` | `0.053` |
 | `nist_a3_L22` | 64 | 350 | `5.817e5` | `0.8705` | **`12.72x`** | `64/64` | `0.089` |
 
-- **Verdict on H2 (Verified Multi-Target Amortization)**: Sharing one solved algebraic factor base $B$ and lazy reservoir $L$ across $N = 64$ natural arbitrary targets reduces per-target pure-IC cost by **11.27x–12.72x** (170/170 verified `[x_rec]G == Q`), matching the theoretical $O(n^{3/4} / N^{1/2})$ multi-target law (approaching $O(n^{7/12})$ at $N = n^{1/3}$), while still remaining strictly above $\tilde{O}(n^{1/3})$.
+- **Verdict on H2 (Verified Multi-Target Amortization)**: Sharing one solved algebraic factor base $B$ and lazy reservoir $L$ across $N = 64$ natural arbitrary targets reduces per-target pure-IC cost by **11.27x–12.72x** (170/170 verified `[x_rec]G == Q`), matching the theoretical $O(n^{3/4} / N^{1/2})$ multi-target law (approaching $O(n^{7/12})$ at $N = n^{1/3}$), while still remaining strictly above $\tilde{O}(n^{1/3})$ `[pcc:unverified]`.
 
 ## 4. Experiment 3 — `L(4O)` Vieta-Pencil `s_1`-Inversion (`r=2` Passive Roots) & Coppersmith `S_m` Barrier
 
@@ -64,7 +64,7 @@ Can pure algebraic index calculus on strictly ordinary non-special prime-field e
 | `nist_a3_L22` | `33,580` | `16,778` | `1` | `1/1` (100%) | `5.537e6` |
 
 - **Verdict on H3 (Scoped Negative / Obstruction Confirmed)**:
-  1. The algebraic identity $x_1 + x_2 = (u - \mu_0)^2 - x(R + P_b)$ for the 1-parameter $L(4O)$ parabola pencil is **100% exact** (9/9 hits verified on-curve), but loses the $|B|$-fold birthday amortization of $S_3$ 2-LP: each 2-LP edge costs $\Theta(p / |L|)$ with heavy Legendre/sqrt overhead, so full percolation scales as $\Theta(p)$ rather than $p^{3/4}$ (dominated by $S_3$ 2-LP).
+  1. The algebraic identity $x_1 + x_2 = (u - \mu_0)^2 - x(R + P_b)$ for the 1-parameter $L(4O)$ parabola pencil is **100% exact** (9/9 hits verified on-curve), but loses the $|B|$-fold birthday amortization of $S_3$ 2-LP: each 2-LP edge costs $\Theta(p / |L|)$ with heavy Legendre/sqrt overhead, so full percolation scales as $\Theta(p)$ rather than $p^{3/4}$ (dominated by $S_3$ 2-LP) `[pcc:unverified]`.
   2. For interval-locus modular small-root reduction on symmetrized Semaev $S_3(e_1, e_2; x_R) \equiv 0 \pmod p$, the Jochemsz–May small-root threshold is $\beta_{\max} = 1/3 < \beta_{\text{exist}} = 1/2$ (`obstructed = true`); for general $m \ge 2$, $e_m = \prod_{i=1}^m x_i \sim p^{m\beta} = p$ at the existence threshold $m\beta = 1$.
 
 ## 5. Claim Limits & Open Blockers
