@@ -2765,6 +2765,819 @@ pub fn dense_graeffe_membership_check(
     (cur == target, muls)
 }
 
+/// Overflow-free modular multiplication `(a * b) % m` for any odd modulus `m < 2^127`.
+/// Fast-paths `m < 2^64` via native `u128` product; uses binary double-and-add for wider moduli.
+pub fn mul_mod_u128(a: u128, b: u128, modulus: u128) -> u128 {
+    let mut a = a % modulus;
+    let mut b = b % modulus;
+    if modulus <= u128::from(u64::MAX) {
+        return (a * b) % modulus;
+    }
+    let mut res = 0u128;
+    while b != 0 {
+        if b & 1 == 1 {
+            res = add_mod_u128(res, a, modulus);
+        }
+        a = add_mod_u128(a, a, modulus);
+        b >>= 1;
+    }
+    res
+}
+
+fn add_mod_u128(a: u128, b: u128, modulus: u128) -> u128 {
+    let a = a % modulus;
+    let b = b % modulus;
+    let rem = modulus - a;
+    if b >= rem {
+        b - rem
+    } else {
+        a + b
+    }
+}
+
+fn sub_mod_u128(a: u128, b: u128, modulus: u128) -> u128 {
+    let a = a % modulus;
+    let b = b % modulus;
+    if a >= b {
+        a - b
+    } else {
+        modulus - (b - a)
+    }
+}
+
+fn pow_mod_u128_uncounted(mut base: u128, mut exp: u128, modulus: u128) -> u128 {
+    let mut acc = 1 % modulus;
+    base %= modulus;
+    while exp != 0 {
+        if exp & 1 == 1 {
+            acc = mul_mod_u128(acc, base, modulus);
+        }
+        exp >>= 1;
+        if exp != 0 {
+            base = mul_mod_u128(base, base, modulus);
+        }
+    }
+    acc
+}
+
+/// Strong Miller--Rabin primality test for `u128` values `< 2^127`
+/// (deterministic for all `< 2^64`; 12-prime base set for wider values).
+pub fn is_prime_u128(value: u128) -> bool {
+    if value < 2 || value >= (1u128 << 127) {
+        return false;
+    }
+    if value <= u128::from(u64::MAX) {
+        return is_prime_u64(value as u64);
+    }
+    for small in [2u128, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] {
+        if value == small {
+            return true;
+        }
+        if value.is_multiple_of(small) {
+            return false;
+        }
+    }
+    let mut odd = value - 1;
+    let s = odd.trailing_zeros();
+    odd >>= s;
+    'witness: for base in [2u128, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] {
+        let base = base % value;
+        if base == 0 {
+            continue;
+        }
+        let mut x = pow_mod_u128_uncounted(base, odd, value);
+        if x == 1 || x == value - 1 {
+            continue;
+        }
+        for _ in 1..s {
+            x = mul_mod_u128(x, x, value);
+            if x == value - 1 {
+                continue 'witness;
+            }
+        }
+        return false;
+    }
+    true
+}
+
+/// Prime field over `u128` supporting odd primes `< 2^127` with exact operation counting.
+/// Satisfies PROTOCOL v2 §3 ("u128 for moduli < 2^127; F_ell scalars u128 throughout").
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct WideField {
+    modulus: u128,
+    ops: OperationCount,
+}
+
+impl WideField {
+    pub fn new(modulus: u128) -> Result<Self, TransportError> {
+        if modulus < 3
+            || modulus >= (1u128 << 127)
+            || modulus.is_multiple_of(2)
+            || !is_prime_u128(modulus)
+        {
+            return Err(invalid(format!(
+                "wide modulus {modulus} is not an odd prime < 2^127"
+            )));
+        }
+        Ok(Self {
+            modulus,
+            ops: OperationCount::default(),
+        })
+    }
+
+    pub fn modulus(&self) -> u128 {
+        self.modulus
+    }
+
+    pub fn ops(&self) -> OperationCount {
+        self.ops
+    }
+
+    pub fn take_ops(&mut self) -> OperationCount {
+        std::mem::take(&mut self.ops)
+    }
+
+    pub fn canonical(&self, value: u128) -> u128 {
+        value % self.modulus
+    }
+
+    pub fn add(&mut self, left: u128, right: u128) -> u128 {
+        tick(&mut self.ops.additions, "wide add overflow");
+        add_mod_u128(left, right, self.modulus)
+    }
+
+    pub fn sub(&mut self, left: u128, right: u128) -> u128 {
+        tick(&mut self.ops.subtractions, "wide sub overflow");
+        sub_mod_u128(left, right, self.modulus)
+    }
+
+    pub fn neg(&mut self, value: u128) -> u128 {
+        self.sub(0, value)
+    }
+
+    pub fn mul(&mut self, left: u128, right: u128) -> u128 {
+        tick(&mut self.ops.multiplications, "wide mul overflow");
+        mul_mod_u128(left, right, self.modulus)
+    }
+
+    pub fn square(&mut self, value: u128) -> u128 {
+        self.mul(value, value)
+    }
+
+    pub fn pow(&mut self, mut base: u128, mut exp: u128) -> u128 {
+        tick(&mut self.ops.exponentiations, "wide pow overflow");
+        let mut acc = 1u128;
+        base %= self.modulus;
+        while exp != 0 {
+            if exp & 1 == 1 {
+                acc = self.mul(acc, base);
+            }
+            exp >>= 1;
+            if exp != 0 {
+                base = self.square(base);
+            }
+        }
+        acc
+    }
+
+    pub fn inverse(&mut self, value: u128) -> Result<u128, TransportError> {
+        let value = value % self.modulus;
+        if value == 0 {
+            return Err(invalid("attempted to invert zero in WideField"));
+        }
+        tick(&mut self.ops.inversions, "wide inv overflow");
+        Ok(self.pow(value, self.modulus - 2))
+    }
+
+    pub fn sqrt(&mut self, value: u128) -> Option<u128> {
+        let p = self.modulus;
+        let value = value % p;
+        if value == 0 {
+            return Some(0);
+        }
+        if self.pow(value, (p - 1) / 2) != 1 {
+            return None;
+        }
+        if p % 4 == 3 {
+            let root = self.pow(value, (p + 1) / 4);
+            return Some(root.min(p - root));
+        }
+        let mut q = p - 1;
+        let mut s = q.trailing_zeros();
+        q >>= s;
+        let mut z = 2u128;
+        while self.pow(z, (p - 1) / 2) != p - 1 {
+            z += 1;
+        }
+        let mut c = self.pow(z, q);
+        let mut t = self.pow(value, q);
+        let mut root = self.pow(value, q.div_ceil(2));
+        while t != 1 {
+            let mut i = 0u32;
+            let mut t2 = t;
+            while t2 != 1 {
+                t2 = self.square(t2);
+                i += 1;
+                if i >= s {
+                    return None;
+                }
+            }
+            let b = self.pow(c, 1u128 << (s - i - 1));
+            s = i;
+            c = self.square(b);
+            t = self.mul(t, c);
+            root = self.mul(root, b);
+        }
+        Some(root.min(p - root))
+    }
+}
+
+/// Affine point or identity over `WideField`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WidePoint {
+    Infinity,
+    Affine { x: u128, y: u128 },
+}
+
+/// Short Weierstrass curve over `WideField` (odd prime `< 2^127`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct WideShortWeierstrass {
+    pub modulus: u128,
+    pub a: u128,
+    pub b: u128,
+}
+
+impl WideShortWeierstrass {
+    pub fn new(field: &mut WideField, a: u128, b: u128) -> Result<Self, TransportError> {
+        let modulus = field.modulus();
+        let curve = Self {
+            modulus,
+            a: a % modulus,
+            b: b % modulus,
+        };
+        let a2 = field.square(curve.a);
+        let a3 = field.mul(a2, curve.a);
+        let four_a3 = field.mul(4, a3);
+        let b2 = field.square(curve.b);
+        let twenty_seven_b2 = field.mul(27, b2);
+        if field.add(four_a3, twenty_seven_b2) == 0 {
+            return Err(invalid("singular WideShortWeierstrass curve"));
+        }
+        Ok(curve)
+    }
+
+    pub fn rhs(&self, field: &mut WideField, x: u128) -> Result<u128, TransportError> {
+        if self.modulus != field.modulus() {
+            return Err(invalid("wide curve/field modulus mismatch"));
+        }
+        let x2 = field.square(x);
+        let x3 = field.mul(x2, x);
+        let ax = field.mul(self.a, x);
+        let s = field.add(x3, ax);
+        Ok(field.add(s, self.b))
+    }
+
+    pub fn contains(&self, field: &mut WideField, pt: WidePoint) -> Result<bool, TransportError> {
+        match pt {
+            WidePoint::Infinity => Ok(true),
+            WidePoint::Affine { x, y } => {
+                if x >= self.modulus || y >= self.modulus {
+                    return Ok(false);
+                }
+                let y2 = field.square(y);
+                Ok(y2 == self.rhs(field, x)?)
+            }
+        }
+    }
+
+    pub fn add(
+        &self,
+        field: &mut WideField,
+        left: WidePoint,
+        right: WidePoint,
+    ) -> Result<WidePoint, TransportError> {
+        match (left, right) {
+            (WidePoint::Infinity, q) | (q, WidePoint::Infinity) => Ok(q),
+            (WidePoint::Affine { x: x1, y: y1 }, WidePoint::Affine { x: x2, y: y2 }) => {
+                if x1 == x2 && field.add(y1, y2) == 0 {
+                    return Ok(WidePoint::Infinity);
+                }
+                let (num, den) = if x1 == x2 {
+                    tick(&mut field.ops.group_doubles, "wide group double overflow");
+                    let x2_1 = field.square(x1);
+                    let three_x2 = field.mul(3, x2_1);
+                    (field.add(three_x2, self.a), field.mul(2, y1))
+                } else {
+                    (field.sub(y2, y1), field.sub(x2, x1))
+                };
+                tick(
+                    &mut field.ops.group_additions,
+                    "wide group addition overflow",
+                );
+                let inv_den = field.inverse(den)?;
+                let lam = field.mul(num, inv_den);
+                let lam2 = field.square(lam);
+                let x3_tmp = field.sub(lam2, x1);
+                let x3 = field.sub(x3_tmp, x2);
+                let dx = field.sub(x1, x3);
+                let ly = field.mul(lam, dx);
+                let y3 = field.sub(ly, y1);
+                Ok(WidePoint::Affine { x: x3, y: y3 })
+            }
+        }
+    }
+
+    pub fn scalar_mul(
+        &self,
+        field: &mut WideField,
+        mut k: u128,
+        pt: WidePoint,
+    ) -> Result<WidePoint, TransportError> {
+        let mut acc = WidePoint::Infinity;
+        let mut addend = pt;
+        while k != 0 {
+            if k & 1 == 1 {
+                acc = self.add(field, acc, addend)?;
+            }
+            k >>= 1;
+            if k != 0 {
+                addend = self.add(field, addend, addend)?;
+            }
+        }
+        Ok(acc)
+    }
+}
+
+/// Sparse matrix over prime field `F_ell` (`rows[r]` holds `(col, coeff)` pairs).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SparseMatrix {
+    pub modulus: u64,
+    pub nrows: usize,
+    pub ncols: usize,
+    pub rows: Vec<Vec<(usize, u64)>>,
+}
+
+impl SparseMatrix {
+    pub fn new(
+        modulus: u64,
+        nrows: usize,
+        ncols: usize,
+        rows: Vec<Vec<(usize, u64)>>,
+    ) -> Result<Self, TransportError> {
+        if !is_prime_u64(modulus) || modulus < 3 {
+            return Err(invalid("SparseMatrix modulus must be an odd prime"));
+        }
+        if rows.len() != nrows {
+            return Err(invalid("SparseMatrix row count mismatch"));
+        }
+        let mut normalized = Vec::with_capacity(nrows);
+        for row in rows {
+            let mut acc = BTreeMap::<usize, u64>::new();
+            for (c, v) in row {
+                if c >= ncols {
+                    return Err(invalid("SparseMatrix column index out of bounds"));
+                }
+                let prev = acc.get(&c).copied().unwrap_or(0);
+                let next = ((u128::from(prev) + u128::from(v % modulus)) % u128::from(modulus)) as u64;
+                if next == 0 {
+                    acc.remove(&c);
+                } else {
+                    acc.insert(c, next);
+                }
+            }
+            normalized.push(acc.into_iter().collect());
+        }
+        Ok(Self {
+            modulus,
+            nrows,
+            ncols,
+            rows: normalized,
+        })
+    }
+
+    /// Sparse matrix-vector product `y = M * x` over `CountedField`.
+    pub fn matvec(&self, field: &mut CountedField, x: &[u64]) -> Result<Vec<u64>, TransportError> {
+        if x.len() != self.ncols {
+            return Err(invalid("matvec input dimension mismatch"));
+        }
+        let mut out = vec![0u64; self.nrows];
+        for (r, row) in self.rows.iter().enumerate() {
+            let mut acc = 0u64;
+            for &(c, coeff) in row {
+                let prod = field.mul(coeff, x[c]);
+                acc = field.add(acc, prod);
+            }
+            out[r] = acc;
+        }
+        Ok(out)
+    }
+
+    /// Sparse transpose matrix-vector product `y = M^T * x` over `CountedField`.
+    pub fn matvec_transpose(
+        &self,
+        field: &mut CountedField,
+        x: &[u64],
+    ) -> Result<Vec<u64>, TransportError> {
+        if x.len() != self.nrows {
+            return Err(invalid("matvec_transpose input dimension mismatch"));
+        }
+        let mut out = vec![0u64; self.ncols];
+        for (r, row) in self.rows.iter().enumerate() {
+            let xr = x[r];
+            if xr == 0 {
+                continue;
+            }
+            for &(c, coeff) in row {
+                let prod = field.mul(coeff, xr);
+                out[c] = field.add(out[c], prod);
+            }
+        }
+        Ok(out)
+    }
+
+    /// Applies the Kaltofen--Saunders preconditioned square operator
+    /// `A(x) = D1 * M^T * D2 * M * D1 * x` (when `nrows >= ncols`) or
+    /// `A(x) = D1 * M * D2 * M^T * D1 * x` (when `nrows < ncols`).
+    fn ks_apply(
+        &self,
+        field: &mut CountedField,
+        d1: &[u64],
+        d2: &[u64],
+        x: &[u64],
+    ) -> Result<Vec<u64>, TransportError> {
+        let scaled: Vec<u64> = x
+            .iter()
+            .zip(d1)
+            .map(|(&xi, &di)| field.mul(xi, di))
+            .collect();
+        let mid = if self.nrows >= self.ncols {
+            self.matvec(field, &scaled)?
+        } else {
+            self.matvec_transpose(field, &scaled)?
+        };
+        let mid_scaled: Vec<u64> = mid
+            .iter()
+            .zip(d2)
+            .map(|(&mi, &di)| field.mul(mi, di))
+            .collect();
+        let back = if self.nrows >= self.ncols {
+            self.matvec_transpose(field, &mid_scaled)?
+        } else {
+            self.matvec(field, &mid_scaled)?
+        };
+        Ok(back
+            .iter()
+            .zip(d1)
+            .map(|(&bi, &di)| field.mul(bi, di))
+            .collect())
+    }
+}
+
+/// Deterministic splitmix64 PRNG for seeded Wiedemann projections (std-only).
+struct SplitMix64(u64);
+
+impl SplitMix64 {
+    fn next_u64(&mut self) -> u64 {
+        self.0 = self.0.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut z = self.0;
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        z ^ (z >> 31)
+    }
+
+    fn nonzero_mod(&mut self, modulus: u64) -> u64 {
+        1 + (self.next_u64() % (modulus - 1))
+    }
+}
+
+/// Berlekamp--Massey over `CountedField`: returns the minimal linear recurrence
+/// polynomial `P(lambda) = sum_{i=0}^L p[i] lambda^i` (monic of degree `L`,
+/// low-degree coefficient first) such that `sum_{i=0}^L p[i] s[k + i] = 0`.
+pub fn berlekamp_massey(field: &mut CountedField, seq: &[u64]) -> Result<Vec<u64>, TransportError> {
+    let mut c = vec![1u64];
+    let mut b = vec![1u64];
+    let mut l = 0usize;
+    let mut m = 1usize;
+    let mut b_val = 1u64;
+
+    for n in 0..seq.len() {
+        let mut d = seq[n];
+        for i in 1..=l {
+            let prod = field.mul(c[i], seq[n - i]);
+            d = field.add(d, prod);
+        }
+        if d == 0 {
+            m += 1;
+        } else {
+            let t = c.clone();
+            let b_inv = field.inverse(b_val)?;
+            let coef = field.mul(d, b_inv);
+            if c.len() < b.len() + m {
+                c.resize(b.len() + m, 0);
+            }
+            for (i, &bi) in b.iter().enumerate() {
+                let prod = field.mul(coef, bi);
+                c[i + m] = field.sub(c[i + m], prod);
+            }
+            if 2 * l <= n {
+                l = n + 1 - l;
+                b = t;
+                b_val = d;
+                m = 1;
+            } else {
+                m += 1;
+            }
+        }
+    }
+    // Reverse connection polynomial C(z) = 1 + c_1 z + ... + c_L z^L into monic
+    // minimal polynomial P(lambda) = lambda^L + c_1 lambda^{L-1} + ... + c_L.
+    let mut minpoly = vec![0u64; l + 1];
+    for i in 0..=l {
+        minpoly[l - i] = c.get(i).copied().unwrap_or(0);
+    }
+    Ok(minpoly)
+}
+
+/// Result of randomized Kaltofen--Saunders / Wiedemann sparse-rank certification.
+#[derive(Clone, Debug, PartialEq)]
+pub struct WiedemannRankCertificate {
+    pub certified_rank: usize,
+    pub nrows: usize,
+    pub ncols: usize,
+    pub rounds: usize,
+    pub full_column_rank: bool,
+    /// Upper bound on failure probability for rank underestimation:
+    /// `0.0` when `certified_rank == min(nrows, ncols)` (exact proof of full rank),
+    /// otherwise `(2 * min(nrows, ncols) / ell)^rounds` when `ell > 2 * min(nrows, ncols)`.
+    pub underestimation_error_bound: f64,
+    pub ops: OperationCount,
+}
+
+/// Computes a Kaltofen--Saunders / Block-Wiedemann randomized sparse-rank
+/// certificate over `F_ell` with `rounds` independent projections (chosen
+/// automatically to achieve `<= 2^{-40}` when `ell > 2 * min(nrows, ncols)`
+/// and `min_rounds` is exceeded).
+pub fn wiedemann_rank_certificate(
+    matrix: &SparseMatrix,
+    seed: u64,
+    min_rounds: usize,
+) -> Result<WiedemannRankCertificate, TransportError> {
+    let mut field = CountedField::new(matrix.modulus)?;
+    let dim = matrix.nrows.min(matrix.ncols);
+    let other_dim = matrix.nrows.max(matrix.ncols);
+    if dim == 0 {
+        return Ok(WiedemannRankCertificate {
+            certified_rank: 0,
+            nrows: matrix.nrows,
+            ncols: matrix.ncols,
+            rounds: 0,
+            full_column_rank: matrix.ncols == 0,
+            underestimation_error_bound: 0.0,
+            ops: field.ops(),
+        });
+    }
+    let per_round_err = (2.0 * dim as f64) / (matrix.modulus as f64);
+    let target_rounds = if per_round_err < 0.9 {
+        let needed = (-40.0f64 / per_round_err.log2()).ceil() as usize;
+        needed.clamp(min_rounds.max(1), 64)
+    } else {
+        min_rounds.max(4)
+    };
+
+    let mut rng = SplitMix64(seed ^ 0x517c_c1b7_2722_0a95);
+    let mut best_rank = 0usize;
+    let mut rounds_done = 0usize;
+
+    for _ in 0..target_rounds {
+        rounds_done += 1;
+        let d1: Vec<u64> = (0..dim).map(|_| rng.nonzero_mod(matrix.modulus)).collect();
+        let d2: Vec<u64> = (0..other_dim)
+            .map(|_| rng.nonzero_mod(matrix.modulus))
+            .collect();
+        let u: Vec<u64> = (0..dim).map(|_| rng.nonzero_mod(matrix.modulus)).collect();
+        let v: Vec<u64> = (0..dim).map(|_| rng.nonzero_mod(matrix.modulus)).collect();
+
+        // Sequence t_j = u^T A^{j+1} v for j = 0 .. 2*dim - 1
+        let mut cur = matrix.ks_apply(&mut field, &d1, &d2, &v)?;
+        let mut seq = Vec::with_capacity(2 * dim);
+        for j in 0..(2 * dim) {
+            let mut dot = 0u64;
+            for (&ui, &ci) in u.iter().zip(&cur) {
+                let prod = field.mul(ui, ci);
+                dot = field.add(dot, prod);
+            }
+            seq.push(dot);
+            if j + 1 < 2 * dim {
+                cur = matrix.ks_apply(&mut field, &d1, &d2, &cur)?;
+            }
+        }
+        let minpoly = berlekamp_massey(&mut field, &seq)?;
+        let deg = minpoly.len().saturating_sub(1);
+        let ord0 = minpoly.iter().take_while(|&&c| c == 0).count();
+        let lower_bound = deg.saturating_sub(ord0);
+        if lower_bound > best_rank {
+            best_rank = lower_bound;
+        }
+        // Full rank is an exact proof (lower bound equals theoretical maximum).
+        if best_rank == dim {
+            break;
+        }
+    }
+
+    let err_bound = if best_rank == dim {
+        0.0
+    } else if per_round_err < 1.0 {
+        per_round_err.powi(rounds_done as i32)
+    } else {
+        1.0
+    };
+
+    Ok(WiedemannRankCertificate {
+        certified_rank: best_rank,
+        nrows: matrix.nrows,
+        ncols: matrix.ncols,
+        rounds: rounds_done,
+        full_column_rank: best_rank == matrix.ncols,
+        underestimation_error_bound: err_bound,
+        ops: field.ops(),
+    })
+}
+
+/// Finds a verified nonzero kernel vector `v` (`M * v == 0`) via Wiedemann
+/// minimal polynomial evaluation when `M` is column-rank-deficient.
+pub fn wiedemann_kernel_vector(
+    matrix: &SparseMatrix,
+    seed: u64,
+) -> Result<(Option<Vec<u64>>, OperationCount), TransportError> {
+    let mut field = CountedField::new(matrix.modulus)?;
+    let n = matrix.ncols;
+    let m = matrix.nrows;
+    if n == 0 {
+        return Ok((None, field.ops()));
+    }
+    let mut rng = SplitMix64(seed ^ 0xa076_1d64_78bd_642f);
+    for _ in 0..8 {
+        let d1: Vec<u64> = (0..n).map(|_| rng.nonzero_mod(matrix.modulus)).collect();
+        let d2: Vec<u64> = (0..m).map(|_| rng.nonzero_mod(matrix.modulus)).collect();
+        let u: Vec<u64> = (0..n).map(|_| rng.nonzero_mod(matrix.modulus)).collect();
+        let v: Vec<u64> = (0..n).map(|_| rng.nonzero_mod(matrix.modulus)).collect();
+
+        // Operator B(x) = D1 * M^T * D2 * M * D1 * x on F_ell^n
+        let apply_b = |f: &mut CountedField, x: &[u64]| -> Result<Vec<u64>, TransportError> {
+            let s1: Vec<u64> = x.iter().zip(&d1).map(|(&xi, &di)| f.mul(xi, di)).collect();
+            let mx = matrix.matvec(f, &s1)?;
+            let s2: Vec<u64> = mx.iter().zip(&d2).map(|(&mi, &di)| f.mul(mi, di)).collect();
+            let mt = matrix.matvec_transpose(f, &s2)?;
+            Ok(mt.iter().zip(&d1).map(|(&bi, &di)| f.mul(bi, di)).collect())
+        };
+
+        let mut cur = v.clone();
+        let mut seq = Vec::with_capacity(2 * n);
+        for j in 0..(2 * n) {
+            let mut dot = 0u64;
+            for (&ui, &ci) in u.iter().zip(&cur) {
+                let prod = field.mul(ui, ci);
+                dot = field.add(dot, prod);
+            }
+            seq.push(dot);
+            if j + 1 < 2 * n {
+                cur = apply_b(&mut field, &cur)?;
+            }
+        }
+        let minpoly = berlekamp_massey(&mut field, &seq)?;
+        let ord0 = minpoly.iter().take_while(|&&c| c == 0).count();
+        if ord0 == 0 {
+            continue;
+        }
+        // Evaluate Q(B) v where P(lambda) = lambda^{ord0} * Q(lambda)
+        let q_coeffs = &minpoly[ord0..];
+        let mut w = vec![0u64; n];
+        let mut b_pow_v = v.clone();
+        for (i, &ci) in q_coeffs.iter().enumerate() {
+            if ci != 0 {
+                for k in 0..n {
+                    let prod = field.mul(ci, b_pow_v[k]);
+                    w[k] = field.add(w[k], prod);
+                }
+            }
+            if i + 1 < q_coeffs.len() {
+                b_pow_v = apply_b(&mut field, &b_pow_v)?;
+            }
+        }
+        // Step B^k w until M*(D1*w) == 0 while D1*w != 0
+        for _ in 0..=ord0 {
+            let cand: Vec<u64> = w
+                .iter()
+                .zip(&d1)
+                .map(|(&wi, &di)| field.mul(wi, di))
+                .collect();
+            if cand.iter().any(|&c| c != 0) {
+                let check = matrix.matvec(&mut field, &cand)?;
+                if check.iter().all(|&c| c == 0) {
+                    return Ok((Some(cand), field.ops()));
+                }
+            }
+            w = apply_b(&mut field, &w)?;
+        }
+    }
+    Ok((None, field.ops()))
+}
+
+/// Solves `M * x = rhs` via Wiedemann minimal polynomial evaluation when `M`
+/// has full column rank (`nrows >= ncols`), verifying `M * x == rhs` directly.
+pub fn wiedemann_solve_full_rank(
+    matrix: &SparseMatrix,
+    rhs: &[u64],
+    seed: u64,
+) -> Result<(Option<Vec<u64>>, OperationCount), TransportError> {
+    if rhs.len() != matrix.nrows {
+        return Err(invalid("wiedemann_solve_full_rank rhs dimension mismatch"));
+    }
+    let mut field = CountedField::new(matrix.modulus)?;
+    let n = matrix.ncols;
+    let m = matrix.nrows;
+    if n == 0 {
+        return Ok((Some(Vec::new()), field.ops()));
+    }
+    let mut rng = SplitMix64(seed ^ 0xe703_7ed1_a0b4_28db);
+    for _ in 0..8 {
+        let d1: Vec<u64> = (0..n).map(|_| rng.nonzero_mod(matrix.modulus)).collect();
+        let d2: Vec<u64> = (0..m).map(|_| rng.nonzero_mod(matrix.modulus)).collect();
+        let u: Vec<u64> = (0..n).map(|_| rng.nonzero_mod(matrix.modulus)).collect();
+
+        // b_prime = D1 * M^T * D2 * rhs
+        let d2_rhs: Vec<u64> = rhs
+            .iter()
+            .zip(&d2)
+            .map(|(&ri, &di)| field.mul(ri, di))
+            .collect();
+        let mt_rhs = matrix.matvec_transpose(&mut field, &d2_rhs)?;
+        let b_prime: Vec<u64> = mt_rhs
+            .iter()
+            .zip(&d1)
+            .map(|(&bi, &di)| field.mul(bi, di))
+            .collect();
+
+        let apply_b = |f: &mut CountedField, x: &[u64]| -> Result<Vec<u64>, TransportError> {
+            let s1: Vec<u64> = x.iter().zip(&d1).map(|(&xi, &di)| f.mul(xi, di)).collect();
+            let mx = matrix.matvec(f, &s1)?;
+            let s2: Vec<u64> = mx.iter().zip(&d2).map(|(&mi, &di)| f.mul(mi, di)).collect();
+            let mt = matrix.matvec_transpose(f, &s2)?;
+            Ok(mt.iter().zip(&d1).map(|(&bi, &di)| f.mul(bi, di)).collect())
+        };
+
+        let mut cur = b_prime.clone();
+        let mut seq = Vec::with_capacity(2 * n);
+        for j in 0..(2 * n) {
+            let mut dot = 0u64;
+            for (&ui, &ci) in u.iter().zip(&cur) {
+                let prod = field.mul(ui, ci);
+                dot = field.add(dot, prod);
+            }
+            seq.push(dot);
+            if j + 1 < 2 * n {
+                cur = apply_b(&mut field, &cur)?;
+            }
+        }
+        let minpoly = berlekamp_massey(&mut field, &seq)?;
+        let c0 = minpoly[0];
+        if c0 == 0 {
+            continue;
+        }
+        // B * ( -c0^{-1} * sum_{i=1}^d c_i B^{i-1} b_prime ) = b_prime
+        let inv_c0 = field.inverse(c0)?;
+        let neg_inv_c0 = field.neg(inv_c0);
+        let mut y = vec![0u64; n];
+        let mut b_pow = b_prime.clone();
+        for (idx, &ci) in minpoly.iter().enumerate().skip(1) {
+            let scale = field.mul(ci, neg_inv_c0);
+            if scale != 0 {
+                for k in 0..n {
+                    let prod = field.mul(scale, b_pow[k]);
+                    y[k] = field.add(y[k], prod);
+                }
+            }
+            if idx + 1 < minpoly.len() {
+                b_pow = apply_b(&mut field, &b_pow)?;
+            }
+        }
+        let x: Vec<u64> = y
+            .iter()
+            .zip(&d1)
+            .map(|(&yi, &di)| field.mul(yi, di))
+            .collect();
+        let check = matrix.matvec(&mut field, &x)?;
+        if check
+            .iter()
+            .zip(rhs)
+            .all(|(&a, &b)| a == b % matrix.modulus)
+        {
+            return Ok((Some(x), field.ops()));
+        }
+    }
+    Ok((None, field.ops()))
+}
+
 #[cfg(test)]
 mod tests {
     #![deny(warnings)]
@@ -3293,5 +4106,114 @@ mod tests {
         let (rejected, muls_bad) = dense_graeffe_membership_check(&mut f, &bad, 4, 1);
         assert!(!rejected);
         assert_eq!(muls_bad, muls);
+    }
+
+    #[test]
+    fn wide_field_u128_arithmetic_and_curve_work_up_to_100bit_primes() {
+        // 40-bit prime: 2^40 - 87 = 1_099_511_627_689
+        let p40: u128 = (1u128 << 40) - 87;
+        assert!(is_prime_u128(p40));
+        let mut f40 = WideField::new(p40).expect("p40 prime");
+        let inv40 = f40.inverse(987_654_321_012).expect("inv40");
+        assert_eq!(f40.mul(987_654_321_012, inv40), 1);
+
+        // 56-bit prime: 2^56 - 5 = 72_057_594_037_927_931
+        let p56: u128 = (1u128 << 56) - 5;
+        assert!(is_prime_u128(p56));
+        let mut f56 = WideField::new(p56).expect("p56 prime");
+        let curve = WideShortWeierstrass::new(&mut f56, 3, 7).expect("curve over p56");
+        // Find an affine point on y^2 = x^3 + 3x + 7 mod p56
+        let pt = (1..200u128)
+            .find_map(|x| {
+                let rhs = curve.rhs(&mut f56, x).ok()?;
+                let y = f56.sqrt(rhs)?;
+                Some(WidePoint::Affine { x, y })
+            })
+            .expect("point on p56 curve");
+        assert!(curve.contains(&mut f56, pt).expect("on curve"));
+        let p5 = curve.scalar_mul(&mut f56, 5, pt).expect("5P");
+        let p7 = curve.scalar_mul(&mut f56, 7, pt).expect("7P");
+        let p12 = curve.scalar_mul(&mut f56, 12, pt).expect("12P");
+        assert_eq!(curve.add(&mut f56, p5, p7).expect("5P+7P"), p12);
+
+        // 100-bit prime: 2^100 - 15 = 1_267_650_600_228_229_401_496_703_205_361
+        let p100: u128 = (1u128 << 100) - 15;
+        assert!(is_prime_u128(p100));
+        let mut f100 = WideField::new(p100).expect("p100 prime");
+        let a = p100 - 123_456_789_012_345_678_901u128;
+        let b = p100 - 987_654_321_098_765_432_109u128;
+        let ab = f100.mul(a, b);
+        let a_inv = f100.inverse(a).expect("inv100");
+        assert_eq!(f100.mul(ab, a_inv), b);
+        // Composite & >= 2^127 rejected
+        assert!(WideField::new(p100 - 2).is_err());
+        assert!(WideField::new((1u128 << 127) + 1).is_err());
+    }
+
+    #[test]
+    fn wiedemann_rank_kernel_and_full_rank_solve_match_exact() {
+        let ell = 10_007u64;
+        // 1. Full-rank 7x5 sparse matrix
+        let rows_full = vec![
+            vec![(0, 2), (1, 3)],
+            vec![(1, 5), (2, 7)],
+            vec![(2, 11), (3, 13)],
+            vec![(3, 17), (4, 19)],
+            vec![(0, 23), (4, 29)],
+            vec![(0, 1), (2, 4), (4, 9)],
+            vec![(1, 6), (3, 8)],
+        ];
+        let m_full = SparseMatrix::new(ell, 7, 5, rows_full.clone()).expect("m_full");
+        let cert_full = wiedemann_rank_certificate(&m_full, 42, 2).expect("rank full");
+        assert_eq!(cert_full.certified_rank, 5);
+        assert!(cert_full.full_column_rank);
+        assert_eq!(cert_full.underestimation_error_bound, 0.0);
+
+        // Verify exact agreement with RelationRank
+        let mut dense_rank = RelationRank::new(ell).expect("rank");
+        for row in &rows_full {
+            dense_rank
+                .insert(&PartialRelation {
+                    ordinary: row.clone(),
+                    large_primes: vec![],
+                })
+                .expect("insert");
+        }
+        assert_eq!(cert_full.certified_rank, dense_rank.rank());
+
+        // Solve M * x = b for known x = [101, 202, 303, 404, 505]
+        let x_true = vec![101u64, 202, 303, 404, 505];
+        let mut f = field(ell);
+        let rhs = m_full.matvec(&mut f, &x_true).expect("rhs");
+        let (x_sol, solve_ops) = wiedemann_solve_full_rank(&m_full, &rhs, 99).expect("solve");
+        assert_eq!(x_sol, Some(x_true));
+        assert!(solve_ops.multiplications > 0);
+
+        // 2. Rank-deficient 6x5 sparse matrix (rank = 3: cols 3,4 are linear combos of 0,1,2)
+        // Row r has [a, b, c, a+b, b+2c] -> kernel has dim 2
+        let rows_def = vec![
+            vec![(0, 1), (1, 2), (2, 3), (3, 3), (4, 8)],
+            vec![(0, 4), (1, 1), (2, 5), (3, 5), (4, 11)],
+            vec![(0, 2), (1, 7), (2, 1), (3, 9), (4, 9)],
+            vec![(0, 5), (1, 3), (2, 8), (3, 8), (4, 19)],
+            vec![(0, 6), (1, 9), (2, 4), (3, 15), (4, 17)],
+            vec![(0, 3), (1, 4), (2, 2), (3, 7), (4, 8)],
+        ];
+        let m_def = SparseMatrix::new(ell, 6, 5, rows_def).expect("m_def");
+        let cert_def = wiedemann_rank_certificate(&m_def, 77, 2).expect("rank def");
+        assert_eq!(cert_def.certified_rank, 3);
+        assert!(!cert_def.full_column_rank);
+        assert!(
+            cert_def.underestimation_error_bound <= 2.0f64.powi(-40),
+            "error bound {} must be <= 2^-40",
+            cert_def.underestimation_error_bound
+        );
+
+        let (kvec, k_ops) = wiedemann_kernel_vector(&m_def, 123).expect("kernel");
+        let v = kvec.expect("nonzero kernel vector");
+        assert!(v.iter().any(|&c| c != 0));
+        let mv = m_def.matvec(&mut f, &v).expect("Mv");
+        assert!(mv.iter().all(|&c| c == 0), "M * v must be 0");
+        assert!(k_ops.multiplications > 0);
     }
 }

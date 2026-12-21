@@ -14,9 +14,11 @@
 
 use cryptanalysis_suite::cryptanalysis::membership_transport::{
     dense_graeffe_membership_check, find_rational_three_torsion, find_rational_two_torsion,
-    C0PinSpec, CountedField, EllipticCurveFp3, Fp3Elem, Fp3Field, HyperellipticCurve,
-    IsogenyChain, IsogenyStep, MumfordDivisor, OperationCount, Point, PointFp3, PolyFp,
-    ShortWeierstrass, ThreeIsogenyCertificate, TwoIsogenyCertificate,
+    wiedemann_kernel_vector, wiedemann_rank_certificate, wiedemann_solve_full_rank, C0PinSpec,
+    CountedField, EllipticCurveFp3, Fp3Elem, Fp3Field, HyperellipticCurve, IsogenyChain,
+    IsogenyStep, MumfordDivisor, OperationCount, Point, PointFp3, PolyFp, ShortWeierstrass,
+    SparseMatrix, ThreeIsogenyCertificate, TwoIsogenyCertificate, WideField, WidePoint,
+    WideShortWeierstrass,
 };
 use rand::{RngCore, SeedableRng};
 use rand_chacha::ChaCha20Rng;
@@ -25,6 +27,7 @@ use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::process::Command;
+use std::time::Instant;
 
 const P: u64 = 168_631;
 const ELL: u64 = 73;
@@ -2732,6 +2735,575 @@ fn run_f1_f5_pilot_ladders() -> Value {
     })
 }
 
+fn round4(x: f64) -> f64 {
+    (x * 10_000.0).round() / 10_000.0
+}
+
+/// Wilson score 95% confidence interval for binomial proportion `k / n`.
+fn wilson_ci_95(successes: u64, trials: u64) -> (f64, f64) {
+    if trials == 0 {
+        return (0.0, 1.0);
+    }
+    let z = 1.959963984540054f64;
+    let n = trials as f64;
+    let p = (successes as f64) / n;
+    let z2 = z * z;
+    let denom = 1.0 + z2 / n;
+    let center = (p + z2 / (2.0 * n)) / denom;
+    let half = (z * (p * (1.0 - p) / n + z2 / (4.0 * n * n)).sqrt()) / denom;
+    (round4((center - half).max(0.0)), round4((center + half).min(1.0)))
+}
+
+/// Deterministic ChaCha20 percentile bootstrap 95% CI `(mean, lo_2_5, hi_97_5)`.
+fn bootstrap_ci_95(values: &[f64], seed_label: &str, resamples: usize) -> (f64, f64, f64) {
+    assert!(!values.is_empty());
+    let n = values.len();
+    let mean = values.iter().sum::<f64>() / (n as f64);
+    let mut stream = rng(seed_label);
+    let mut means = Vec::with_capacity(resamples);
+    for _ in 0..resamples {
+        let mut s = 0.0;
+        for _ in 0..n {
+            let idx = (stream.next_u64() as usize) % n;
+            s += values[idx];
+        }
+        means.push(s / (n as f64));
+    }
+    means.sort_by(|a, b| a.total_cmp(b));
+    let lo = means[(resamples * 25) / 1000];
+    let hi = means[((resamples * 975) / 1000).min(resamples - 1)];
+    (round4(mean), round4(lo), round4(hi))
+}
+
+/// Budget-capped deterministic r-adding Pollard rho (B1/B3): enforces
+/// `max_cost_scaled_10` and returns `COMPLETE` or `CENSORED` without dropping.
+fn rho_solve_budgeted<E, AddFn, NegFn, MulFn, KeyFn>(
+    ell: u64,
+    g: E,
+    h: E,
+    seed_label: &str,
+    use_neg_orbit: bool,
+    max_cost_scaled_10: u64,
+    mut add_fn: AddFn,
+    mut neg_fn: NegFn,
+    mut mul_fn: MulFn,
+    mut key_fn: KeyFn,
+) -> (Option<u64>, bool, u64, CostBook)
+where
+    E: Clone + PartialEq,
+    AddFn: FnMut(&E, &E, &mut Cost) -> E,
+    NegFn: FnMut(&E, &mut Cost) -> E,
+    MulFn: FnMut(u64, &E, &mut Cost) -> E,
+    KeyFn: FnMut(&E) -> u64,
+{
+    const R: usize = 32;
+    let mut costs = CostBook::new();
+    let mut setup = Cost::default();
+    let mut stream = rng(seed_label);
+    let mut step_a = Vec::with_capacity(R);
+    let mut step_b = Vec::with_capacity(R);
+    let mut step_pts = Vec::with_capacity(R);
+    for _ in 0..R {
+        let a = uniform_nonzero(&mut stream, ell);
+        let b = uniform_nonzero(&mut stream, ell);
+        let ga = mul_fn(a, &g, &mut setup);
+        let hb = mul_fn(b, &h, &mut setup);
+        let pt = add_fn(&ga, &hb, &mut setup);
+        step_a.push(a);
+        step_b.push(b);
+        step_pts.push(pt);
+    }
+    costs.add("setup", setup);
+    if costs.total().cost_scaled_10() >= max_cost_scaled_10 {
+        return (None, true, 0, costs);
+    }
+
+    let mut seen: BTreeMap<u64, (E, u64, u64)> = BTreeMap::new();
+    let mut probe_cost = Cost::default();
+    let mut la_cost = Cost::default();
+    let mut verify_cost = Cost::default();
+    let mut steps = 0u64;
+    let mut recovered = None;
+    let mut censored = false;
+
+    'outer: for _restart in 0..4u64 {
+        let mut a = uniform_nonzero(&mut stream, ell);
+        let mut b = uniform_nonzero(&mut stream, ell);
+        let ga = mul_fn(a, &g, &mut probe_cost);
+        let hb = mul_fn(b, &h, &mut probe_cost);
+        let mut cur = add_fn(&ga, &hb, &mut probe_cost);
+
+        let max_steps = (8.0 * (ell as f64).sqrt()).ceil() as u64 + 64;
+        for _ in 0..max_steps {
+            if setup.cost_scaled_10() + probe_cost.cost_scaled_10() >= max_cost_scaled_10 {
+                censored = true;
+                break 'outer;
+            }
+            let (canon_pt, sign) = if use_neg_orbit {
+                let neg_pt = neg_fn(&cur, &mut probe_cost);
+                let k1 = key_fn(&cur);
+                let k2 = key_fn(&neg_pt);
+                probe_cost.wop += 1;
+                if k2 < k1 {
+                    (neg_pt, true)
+                } else {
+                    (cur.clone(), false)
+                }
+            } else {
+                (cur.clone(), false)
+            };
+            let eff_a = if sign { sub_mod(0, a, ell) } else { a };
+            let eff_b = if sign { sub_mod(0, b, ell) } else { b };
+            let k = key_fn(&canon_pt);
+            probe_cost.wop += 1;
+            if let Some((prev_pt, pa, pb)) = seen.get(&k) {
+                if *prev_pt == canon_pt && eff_b != *pb {
+                    let da = sub_mod(*pa, eff_a, ell);
+                    let db = sub_mod(eff_b, *pb, ell);
+                    let inv_db = inv_mod(db, ell);
+                    let cand = mul_scalar_mod(da, inv_db, ell);
+                    la_cost.lmul += 2;
+                    la_cost.add += 2;
+                    la_cost.wop += 1;
+                    let check = mul_fn(cand, &g, &mut verify_cost);
+                    if check == h {
+                        recovered = Some(cand);
+                        break 'outer;
+                    }
+                }
+            } else {
+                seen.insert(k, (canon_pt.clone(), eff_a, eff_b));
+            }
+            let idx = (k as usize) % R;
+            cur = add_fn(&canon_pt, &step_pts[idx], &mut probe_cost);
+            a = add_mod(eff_a, step_a[idx], ell);
+            b = add_mod(eff_b, step_b[idx], ell);
+            probe_cost.add += 2;
+            steps += 1;
+        }
+    }
+
+    costs.add("probe.accepted", probe_cost);
+    costs.add("la", la_cost);
+    costs.add("verify", verify_cost);
+    costs.add(
+        "mem.peak",
+        Cost {
+            bytes: ((seen.len() * 3 + R * 3) * 8) as u64,
+            ..Cost::default()
+        },
+    );
+    (recovered, censored, steps, costs)
+}
+
+fn run_wiedemann_pilot() -> Value {
+    let ell = 10_007u64;
+    let rows_full = vec![
+        vec![(0, 2), (1, 3), (7, 5)],
+        vec![(1, 5), (2, 7)],
+        vec![(2, 11), (3, 13)],
+        vec![(3, 17), (4, 19)],
+        vec![(4, 23), (5, 29)],
+        vec![(5, 31), (6, 37)],
+        vec![(6, 41), (7, 43)],
+        vec![(0, 47), (7, 53)],
+        vec![(0, 1), (3, 4), (6, 9)],
+        vec![(1, 6), (4, 8), (7, 2)],
+        vec![(2, 3), (5, 7)],
+        vec![(0, 9), (2, 5), (4, 11)],
+    ];
+    let m_full = SparseMatrix::new(ell, 12, 8, rows_full).expect("m_full");
+    let cert_full = wiedemann_rank_certificate(&m_full, 20261221, 2).expect("cert full");
+    let mut f = CountedField::new(ell).expect("ell");
+    let x_true = vec![11u64, 22, 33, 44, 55, 66, 77, 88];
+    let rhs = m_full.matvec(&mut f, &x_true).expect("rhs");
+    let (x_sol, solve_ops) = wiedemann_solve_full_rank(&m_full, &rhs, 20261222).expect("solve");
+    assert_eq!(x_sol, Some(x_true));
+
+    // Rank-deficient 10x8 sparse matrix (true rank 6; cols 6,7 are linear combos of 0..5)
+    let mut rows_def = Vec::new();
+    let mut st = rng("pilot/wiedemann/rank-deficient-10x8");
+    for _ in 0..10 {
+        let c: Vec<u64> = (0..6).map(|_| uniform_nonzero(&mut st, ell)).collect();
+        let c6 = add_mod(c[0], c[1], ell);
+        let c7 = add_mod(c[2], mul_mod(2, c[3], ell), ell);
+        rows_def.push(vec![
+            (0, c[0]),
+            (1, c[1]),
+            (2, c[2]),
+            (3, c[3]),
+            (4, c[4]),
+            (5, c[5]),
+            (6, c6),
+            (7, c7),
+        ]);
+    }
+    let m_def = SparseMatrix::new(ell, 10, 8, rows_def).expect("m_def");
+    let cert_def = wiedemann_rank_certificate(&m_def, 20261223, 2).expect("cert def");
+    let (kvec, k_ops) = wiedemann_kernel_vector(&m_def, 20261224).expect("kernel");
+    let v = kvec.expect("nonzero kernel");
+    let mv = m_def.matvec(&mut f, &v).expect("Mv");
+    let kernel_verified = v.iter().any(|&c| c != 0) && mv.iter().all(|&c| c == 0);
+    assert!(kernel_verified);
+    assert!(cert_def.underestimation_error_bound <= 2.0f64.powi(-40));
+
+    let mut costs = CostBook::new();
+    costs.add("la", cost_from_field_ops(cert_full.ops));
+    costs.add("la", cost_from_field_ops(solve_ops));
+    costs.add("la", cost_from_field_ops(cert_def.ops));
+    costs.add("la", cost_from_field_ops(k_ops));
+
+    json!({
+        "status": "WIEDEMANN-CERT-OK",
+        "ell": ell,
+        "full_rank_12x8": {
+            "certified_rank": cert_full.certified_rank,
+            "full_column_rank": cert_full.full_column_rank,
+            "rounds": cert_full.rounds,
+            "error_bound": cert_full.underestimation_error_bound,
+            "solve_verified": true,
+        },
+        "rank_deficient_10x8": {
+            "certified_rank": cert_def.certified_rank,
+            "rounds": cert_def.rounds,
+            "error_bound_le_2_neg40": cert_def.underestimation_error_bound <= 2.0f64.powi(-40),
+            "kernel_verified_mv_eq_0": kernel_verified,
+        },
+        "total_la_cost_scaled_10": costs.total().cost_scaled_10(),
+    })
+}
+
+fn run_wide_u128_conformance() -> Value {
+    let p40: u128 = (1u128 << 40) - 87;
+    let p56: u128 = (1u128 << 56) - 5;
+    let p100: u128 = (1u128 << 100) - 15;
+    let mut f40 = WideField::new(p40).expect("p40");
+    let inv40 = f40.inverse(123_456_789_012).expect("inv40");
+    assert_eq!(f40.mul(123_456_789_012, inv40), 1);
+
+    let mut f56 = WideField::new(p56).expect("p56");
+    let c56 = WideShortWeierstrass::new(&mut f56, 3, 7).expect("c56");
+    let pt56 = (1..200u128)
+        .find_map(|x| {
+            let rhs = c56.rhs(&mut f56, x).ok()?;
+            let y = f56.sqrt(rhs)?;
+            Some(WidePoint::Affine { x, y })
+        })
+        .expect("pt56");
+    let p9 = c56.scalar_mul(&mut f56, 9, pt56).expect("9P");
+    let p4 = c56.scalar_mul(&mut f56, 4, pt56).expect("4P");
+    let p5 = c56.scalar_mul(&mut f56, 5, pt56).expect("5P");
+    assert_eq!(c56.add(&mut f56, p4, p5).expect("4P+5P"), p9);
+
+    let mut f100 = WideField::new(p100).expect("p100");
+    let a = p100 - 999_999_999_999u128;
+    let inv100 = f100.inverse(a).expect("inv100");
+    assert_eq!(f100.mul(a, inv100), 1);
+
+    json!({
+        "status": "U128-CONFORMANCE-OK",
+        "primes_bits": [40, 56, 100],
+        "p40_ops": f40.ops().multiplications,
+        "p56_curve_ops": f56.ops().multiplications,
+        "p100_ops": f100.ops().multiplications,
+    })
+}
+
+fn run_multi_replicate_ladders() -> Value {
+    const REPS: usize = 4;
+
+    // 1. F1 multi-replicate ladder (4 safe-prime rungs ~9..12 bits) + B1 frozen budget enforcement
+    let next_safe_ell = |start: u64| -> u64 {
+        let mut cand = start | 1;
+        while !(is_prime(cand) && is_prime(2 * cand + 1)) {
+            cand += 2;
+        }
+        cand
+    };
+    let f1_rungs = [
+        (next_safe_ell(500), 9_500u64),
+        (next_safe_ell(1000), 14_000),
+        (next_safe_ell(2000), 21_000),
+        (next_safe_ell(4000), 32_000),
+    ];
+    let mut f1_ladder = Vec::new();
+    for &(ell, b1_cap) in &f1_rungs {
+        let p = 2 * ell + 1;
+        let g = (2..p)
+            .map(|c| pow_mod(c, 2, p))
+            .find(|&v| v != 1 && pow_mod(v, ell, p) == 1)
+            .expect("F1 gen");
+        let mut b3_log_costs = Vec::new();
+        let mut b1_successes = 0u64;
+        let mut b1_censored = 0u64;
+        for rep in 0..REPS {
+            let mut st = rng(&format!("tune/F1/{ell}/rep/{rep}"));
+            let h_raw = uniform_nonzero(&mut st, p);
+            let h = pow_mod(h_raw, 2, p);
+            let (x3, ok3, _steps3, cost3) = rho_solve_generic(
+                ell,
+                g,
+                h,
+                &format!("tune/F1/{ell}/rep/{rep}/b3"),
+                false,
+                |a, b, c| {
+                    c.mul += 1;
+                    c.gop += 1;
+                    mul_mod(*a, *b, p)
+                },
+                |a, c| {
+                    c.wop += 1;
+                    inv_mod(*a, p)
+                },
+                |k, a, c| counted_pow(*a, k, p, c),
+                |a| *a,
+            );
+            assert!(ok3 && pow_mod(g, x3, p) == h);
+            b3_log_costs.push((cost3.total().cost_scaled_10() as f64).ln());
+
+            // B1 frozen-budget run on identical target h
+            let (x1, cens1, _s1, _c1) = rho_solve_budgeted(
+                ell,
+                g,
+                h,
+                &format!("tune/F1/{ell}/rep/{rep}/b1"),
+                false,
+                b1_cap,
+                |a, b, c| {
+                    c.mul += 1;
+                    c.gop += 1;
+                    mul_mod(*a, *b, p)
+                },
+                |a, c| {
+                    c.wop += 1;
+                    inv_mod(*a, p)
+                },
+                |k, a, c| counted_pow(*a, k, p, c),
+                |a| *a,
+            );
+            if let Some(x) = x1 {
+                assert_eq!(pow_mod(g, x, p), h);
+                b1_successes += 1;
+            }
+            if cens1 {
+                b1_censored += 1;
+            }
+        }
+        let (mean_ln, lo_ln, hi_ln) =
+            bootstrap_ci_95(&b3_log_costs, &format!("boot/F1/{ell}"), 2000);
+        let (w_lo, w_hi) = wilson_ci_95(b1_successes, REPS as u64);
+        f1_ladder.push(json!({
+            "ell": ell,
+            "p": p,
+            "replicates": REPS,
+            "b3_ln_cost_ci95": [mean_ln, lo_ln, hi_ln],
+            "b1_budget_cap": b1_cap,
+            "b1_successes": b1_successes,
+            "b1_censored": b1_censored,
+            "b1_wilson_ci95": [w_lo, w_hi],
+        }));
+    }
+
+    // 2. F2 multi-replicate ladder (q in {29, 43, 61}): paired plain vs G2 B3 rho
+    let mut f2_ladder = Vec::new();
+    for &q in &[29u64, 43, 61] {
+        let (curve, order, ell, g, places) = find_f2_pilot_instance(q);
+        let cof = order / ell;
+        let key_div = |d: &MumfordDivisor| {
+            let mut acc = 0u64;
+            for &c in &d.u {
+                acc = acc.wrapping_mul(131).wrapping_add(c);
+            }
+            for &c in &d.v {
+                acc = acc.wrapping_mul(257).wrapping_add(c);
+            }
+            acc
+        };
+        let mut paired_diffs = Vec::new();
+        for rep in 0..REPS {
+            let mut f = CountedField::new(q).unwrap();
+            let (px, py) = places[(places.len() - 1 - rep) % places.len()];
+            let h_pt = curve.from_point(&mut f, px, py).unwrap();
+            let h = curve.scalar_mul(&mut f, cof, &h_pt).unwrap();
+            let h = if h == curve.identity() {
+                curve.scalar_mul(&mut f, (rep as u64) + 2, &g).unwrap()
+            } else {
+                h
+            };
+            let (xp, okp, _sp, cp) = rho_solve_generic(
+                ell,
+                g.clone(),
+                h.clone(),
+                &format!("tune/F2/{q}/rep/{rep}/plain"),
+                false,
+                |a, b, cost| {
+                    let mut ff = CountedField::new(q).unwrap();
+                    let out = curve.add(&mut ff, a, b).unwrap();
+                    cost.add(cost_from_field_ops(ff.take_ops()));
+                    out
+                },
+                |a, cost| {
+                    let mut ff = CountedField::new(q).unwrap();
+                    let out = curve.neg(&mut ff, a).unwrap();
+                    cost.add(cost_from_field_ops(ff.take_ops()));
+                    out
+                },
+                |k, a, cost| {
+                    let mut ff = CountedField::new(q).unwrap();
+                    let out = curve.scalar_mul(&mut ff, k, a).unwrap();
+                    cost.add(cost_from_field_ops(ff.take_ops()));
+                    out
+                },
+                key_div,
+            );
+            let (xg, okg, _sg, cg) = rho_solve_generic(
+                ell,
+                g.clone(),
+                h.clone(),
+                &format!("tune/F2/{q}/rep/{rep}/g2"),
+                true,
+                |a, b, cost| {
+                    let mut ff = CountedField::new(q).unwrap();
+                    let out = curve.add(&mut ff, a, b).unwrap();
+                    cost.add(cost_from_field_ops(ff.take_ops()));
+                    out
+                },
+                |a, cost| {
+                    let mut ff = CountedField::new(q).unwrap();
+                    let out = curve.neg(&mut ff, a).unwrap();
+                    cost.add(cost_from_field_ops(ff.take_ops()));
+                    out
+                },
+                |k, a, cost| {
+                    let mut ff = CountedField::new(q).unwrap();
+                    let out = curve.scalar_mul(&mut ff, k, a).unwrap();
+                    cost.add(cost_from_field_ops(ff.take_ops()));
+                    out
+                },
+                key_div,
+            );
+            assert!(okp && okg && xp == xg);
+            let diff = (cg.total().cost_scaled_10() as f64).ln()
+                - (cp.total().cost_scaled_10() as f64).ln();
+            paired_diffs.push(diff);
+        }
+        let (mean_d, lo_d, hi_d) =
+            bootstrap_ci_95(&paired_diffs, &format!("boot/F2/{q}"), 2000);
+        f2_ladder.push(json!({
+            "q": q,
+            "order": order,
+            "ell": ell,
+            "replicates": REPS,
+            "paired_ln_g2_minus_plain_ci95": [mean_d, lo_d, hi_d],
+        }));
+    }
+
+    // 3. F4 cold (1 target) vs amortized (1 setup + 6 descents) for native A6(i) Velu chain
+    let p4 = 1009u64;
+    let mut f4 = CountedField::new(p4).unwrap();
+    let e0 = ShortWeierstrass::new(&mut f4, 0, 1).unwrap();
+    let ord4 = count_ec_fp_order(p4, 0, 1);
+    let ell4 = largest_prime_factor(ord4);
+    let g4 = find_ec_generator(&mut f4, e0, ord4, ell4);
+    let two_r = find_rational_two_torsion(&mut f4, e0).unwrap()[0];
+    let s1 = TwoIsogenyCertificate::new(&mut f4, e0, two_r).unwrap();
+    let t3 = find_rational_three_torsion(&mut f4, s1.destination).unwrap()[0];
+    let s2 = ThreeIsogenyCertificate::new(&mut f4, s1.destination, t3).unwrap();
+    let chain4 = IsogenyChain::new(&mut f4, vec![IsogenyStep::Deg2(s1), IsogenyStep::Deg3(s2)])
+        .unwrap();
+    let dual4 = chain4.dual(&mut f4).unwrap();
+    let g4_dest = chain4.map(&mut f4, g4).unwrap();
+    let _ = dual4.map(&mut f4, g4_dest).unwrap();
+    let chain_setup_cost = cost_from_field_ops(f4.take_ops()).cost_scaled_10();
+    let dest4 = chain4.destination();
+    let key_pt = |pt: &Point| match *pt {
+        Point::Infinity => u64::MAX,
+        Point::Affine { x, y } => (x << 32) ^ y,
+    };
+    let mut cold_src_total = 0u64;
+    let mut cold_dest_total = 0u64;
+    let mut st4 = rng("tune/F4/amortized6/targets");
+    for t_idx in 0..6usize {
+        let x_sec = uniform_nonzero(&mut st4, ell4);
+        let h4 = e0.scalar_mul(&mut f4, x_sec, g4).unwrap();
+        let _ = f4.take_ops();
+        let h4_dest = chain4.map(&mut f4, h4).unwrap();
+        let map_h_cost = cost_from_field_ops(f4.take_ops()).cost_scaled_10();
+        let (xs, oks, _ss, cs) = rho_solve_generic(
+            ell4,
+            g4,
+            h4,
+            &format!("tune/F4/amort6/{t_idx}/src"),
+            true,
+            |u, v, cost| {
+                let mut ff = CountedField::new(p4).unwrap();
+                let out = e0.add(&mut ff, *u, *v).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            |u, cost| {
+                let mut ff = CountedField::new(p4).unwrap();
+                let out = e0.neg(&mut ff, *u).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            |k, u, cost| {
+                let mut ff = CountedField::new(p4).unwrap();
+                let out = e0.scalar_mul(&mut ff, k, *u).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            key_pt,
+        );
+        let (xd, okd, _sd, cd) = rho_solve_generic(
+            ell4,
+            g4_dest,
+            h4_dest,
+            &format!("tune/F4/amort6/{t_idx}/dest"),
+            true,
+            |u, v, cost| {
+                let mut ff = CountedField::new(p4).unwrap();
+                let out = dest4.add(&mut ff, *u, *v).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            |u, cost| {
+                let mut ff = CountedField::new(p4).unwrap();
+                let out = dest4.neg(&mut ff, *u).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            |k, u, cost| {
+                let mut ff = CountedField::new(p4).unwrap();
+                let out = dest4.scalar_mul(&mut ff, k, *u).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            key_pt,
+        );
+        assert!(oks && okd && xs == x_sec && xd == x_sec);
+        cold_src_total += cs.total().cost_scaled_10();
+        cold_dest_total += cd.total().cost_scaled_10() + map_h_cost;
+    }
+
+    json!({
+        "status": "MULTI-REPLICATE-PILOT-OK",
+        "custody": "public-tuning-only; K_eval holdout remains BLOCKED",
+        "F1_ladder": f1_ladder,
+        "F2_ladder": f2_ladder,
+        "F4_amortized_6_target_velu": {
+            "p": p4,
+            "ell": ell4,
+            "chain_degree": chain4.degree,
+            "targets": 6,
+            "chain_setup_cost_scaled_10": chain_setup_cost,
+            "source_6_target_total": cold_src_total,
+            "transported_6_target_total_with_one_setup": chain_setup_cost + cold_dest_total,
+            "cold_single_target_amortized_ratio": round4(((chain_setup_cost + cold_dest_total) as f64) / (cold_src_total as f64)),
+        },
+    })
+}
+
 fn diagnostics() -> Value {
     let registry = Registry::fixture();
     json!({
@@ -2756,6 +3328,9 @@ fn diagnostics() -> Value {
             "A4": run_a4_f2_pilot(),
             "A6_native_velu": run_a6_native_velu_pilot(),
             "F1_F5_pilots": run_f1_f5_pilot_ladders(),
+            "wiedemann_sparse_rank": run_wiedemann_pilot(),
+            "wide_u128_conformance": run_wide_u128_conformance(),
+            "multi_replicate_ladders": run_multi_replicate_ladders(),
         },
         "implementation_matrix": {
             "all_gated_rows": "NOT IMPLEMENTED",
@@ -2854,9 +3429,13 @@ fn main() {
             serde_json::to_string_pretty(&registry.json()).unwrap()
         ),
         Some("replay") => {
+            let t0 = Instant::now();
             let first_value = diagnostics();
+            let first_elapsed_ms = t0.elapsed().as_millis() as u64;
             let first_rss_kib = rss_kib();
+            let t1 = Instant::now();
             let second_value = diagnostics();
+            let second_elapsed_ms = t1.elapsed().as_millis() as u64;
             let second_rss_kib = rss_kib();
             let first = serde_json::to_vec(&first_value).unwrap();
             let second = serde_json::to_vec(&second_value).unwrap();
@@ -2882,7 +3461,12 @@ fn main() {
                     "second_run_sha256": second_sha256,
                     "hash_comparisons": hashes,
                     "counter_comparisons": counters,
-                    "timing": "not instrumented",
+                    "timing": {
+                        "status": "MEASURED",
+                        "units": "ms",
+                        "first_run_ms": first_elapsed_ms,
+                        "second_run_ms": second_elapsed_ms,
+                    },
                     "rss": if first_rss_kib.is_some() && second_rss_kib.is_some() {
                         json!({
                             "status": "MEASURED",
@@ -3226,5 +3810,28 @@ mod tests {
             .iter()
             .all(|r| r["verified"] == true));
         assert_eq!(report["F5"]["verified"], true);
+    }
+
+    #[test]
+    fn wiedemann_pilot_certifies_rank_and_kernel_under_2_neg40() {
+        let report = run_wiedemann_pilot();
+        assert_eq!(report["status"], "WIEDEMANN-CERT-OK", "{report}");
+        assert_eq!(report["full_rank_12x8"]["certified_rank"], 8);
+        assert_eq!(report["full_rank_12x8"]["full_column_rank"], true);
+        assert_eq!(report["full_rank_12x8"]["solve_verified"], true);
+        assert_eq!(report["rank_deficient_10x8"]["certified_rank"], 6);
+        assert_eq!(report["rank_deficient_10x8"]["error_bound_le_2_neg40"], true);
+        assert_eq!(report["rank_deficient_10x8"]["kernel_verified_mv_eq_0"], true);
+    }
+
+    #[test]
+    fn wide_u128_and_multi_replicate_ladders_verify_budgets_and_cis() {
+        let wide = run_wide_u128_conformance();
+        assert_eq!(wide["status"], "U128-CONFORMANCE-OK", "{wide}");
+        let ladders = run_multi_replicate_ladders();
+        assert_eq!(ladders["status"], "MULTI-REPLICATE-PILOT-OK", "{ladders}");
+        assert_eq!(ladders["F1_ladder"].as_array().unwrap().len(), 4);
+        assert_eq!(ladders["F2_ladder"].as_array().unwrap().len(), 3);
+        assert_eq!(ladders["F4_amortized_6_target_velu"]["targets"], 6);
     }
 }
