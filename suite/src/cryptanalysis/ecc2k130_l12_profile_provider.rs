@@ -3254,4 +3254,74 @@ mod tests {
         assert!(phases > 0 || v.is_err(), "no phases attempted");
     }
 
+
+    /// Bottleneck diagnosis (ignored by default): time the three Section 7
+    /// stages on the first real N=1 term separately — phase construction,
+    /// linear-axis contraction, smoothing-plan enumeration, and one bounded
+    /// plan evaluation — to locate the per-phase cost measured by
+    /// `real_profile_first_term_phase_cost_measurement`.  Run with
+    /// `cargo test real_profile_first_term_phase_bottleneck -- --ignored --nocapture`.
+    #[ignore]
+    #[test]
+    fn real_profile_first_term_phase_bottleneck_diagnosis() {
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_packphase::packed_term_to_phase;
+        use crate::cryptanalysis::ecc2k130_l12_scalar_crt::packed_unit_forms;
+        use crate::cryptanalysis::ecc2k130_l12_scalarbox::contract_linear_phase_axes;
+        use crate::cryptanalysis::ecc2k130_l12_section7_bridge::{
+            evaluate_phase_plans_moment_with_limit, smoothing_plans, Section7BoxConfig,
+        };
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
+        let terms = provider.packed_terms_for_box(PrefixShift::Zero, &boxes[0]).unwrap();
+        assert_eq!(terms.len(), 344);
+        let term = &terms[0];
+        let nforms = packed_unit_forms(term).len();
+        let ell = 101u64;
+        let bases: Vec<u64> = (0..nforms).map(|i| ((i as u64 + 2) % (ell - 1)) + 1).collect();
+        let t0 = std::time::Instant::now();
+        let phase = packed_term_to_phase(term, ell, 2, &bases, 1).unwrap();
+        let t_phase = t0.elapsed();
+        eprintln!(
+            "phase build: {t_phase:?} dim={} axes={:?}",
+            phase.dim,
+            phase.box_axes.iter().map(|a| a.len).collect::<Vec<u64>>()
+        );
+        let t0 = std::time::Instant::now();
+        let (reduced, removed) = contract_linear_phase_axes(&phase).unwrap();
+        let t_contract = t0.elapsed();
+        eprintln!(
+            "contraction: {t_contract:?} removed={} reduced_dim={} reduced_axes={:?}",
+            removed.len(),
+            reduced.dim,
+            reduced.box_axes.iter().map(|a| a.len).collect::<Vec<u64>>()
+        );
+        if reduced.dim == 0 {
+            eprintln!("reduced dim 0: no plans/cells to evaluate");
+            return;
+        }
+        let b: Vec<u64> = reduced.box_axes.iter().map(|ax| ax.len).collect();
+        let t0 = std::time::Instant::now();
+        let plans = smoothing_plans(1, &b).unwrap();
+        let t_plans = t0.elapsed();
+        eprintln!("smoothing_plans: {t_plans:?} plans={}", plans.len());
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: None,
+            retention_bound_override: None,
+        };
+        let one_plan: Vec<_> = plans.iter().take(1).cloned().collect();
+        let t0 = std::time::Instant::now();
+        let (val, cells) =
+            evaluate_phase_plans_moment_with_limit(&reduced, &one_plan, &cfg, Some(2)).unwrap();
+        let t_cell = t0.elapsed();
+        eprintln!(
+            "one-plan bounded eval: {t_cell:?} cells={cells} val=({}, {})",
+            val.re, val.im
+        );
+    }
+
 }
