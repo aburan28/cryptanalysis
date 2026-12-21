@@ -282,6 +282,42 @@ Weierstrass EDS evaluation and compatible torsion-section definitions over `ZMod
 block equivalence; those bridges are not present in this branch. The higher-precision statement therefore
 remains a finite computational certificate on the frozen curves, with no general Lean theorem claimed.
 
+## Lie-group global transport and deformation decision
+
+A further composite combines local Lie torsion lifts, curve deformation, global algebraic torsion and complex
+elliptic logarithms. Suppose `P~,Q~` are global `r`-torsion points on one global curve lift, with compatible
+reductions to `P,Q=[d]P`. Reduction injectivity gives `Q~=[d]P~`. Embed their common field into `C`, write
+`E(C)=C/Lambda`, and choose elliptic logarithms `u,v` of `P~,Q~`. Then `v=d*u mod Lambda`. Since
+`r*u in Lambda`, writing `u=(a*omega_1+b*omega_2)/r` and `v=(c*omega_1+e*omega_2)/r` modulo the period
+lattice gives `c=d*a` and `e=d*b mod r`. One of `a,b` is invertible for prime `r`, so complex periods/logs
+and `[d]P=Q` replay recover the scalar. This conditional extraction is Silverman's global-torsion lifting
+scenario; the common global representation is the hard step.
+
+The explicit representation fails the sub-rho gate before implementation. Merel–Osterlé's prime-torsion
+bound for an elliptic curve over a degree-`d` number field is `r <= (3d/2+1)^2`. A common field `K` containing
+the lifted curve and `P~` therefore has `[K:Q] >= (2/3)(sqrt(r)-1)`, including the case where the curve was
+first defined over a smaller field. A dense basis or coefficient-vector representation has `Omega(sqrt(r))`
+storage. For integer lifts `E/Q`, [Lozano–Robledo, Theorem 2.1]
+(https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2014/01/lozano-robledo_torsion_bounds_v11.pdf)
+gives the stronger point-field bound `[Q(R):Q] >= (r-1)/2` for prime `r >= 11`, `r != 13`, apart from its
+explicit `r=37` exception. Thus coefficient deformation of an integer lift does not produce a sub-rho
+explicit global torsion field in the theorem's scope.
+
+Local coefficient deformation also leaves the periodic-EDS budget intact. For each deformation `lambda`,
+`A_lambda=c_lambda*rho_d(lambda)*D_lambda^d`; `L` deformations add both `L` equations and `L` new EDS values.
+First-order digits are linear in a scalar deformation parameter, so scalar multiples of the same deformation
+are redundant. A bounded-degree relation linking different deformation directions would be a new mechanism;
+none has been derived. Running more local identities without it would repeat the free-gauge experiment.
+
+Sources checked include [Silverman, *Four Faces of Lifting*]
+(https://www.math.brown.edu/~jhs/Presentations/ECC4FacesOfLifts.pdf), his
+[*Lifting and Elliptic Curve Discrete Logarithms*](https://doi.org/10.1007/978-3-642-04159-4_6), the
+Merel–Osterlé bound as summarized by Lozano–Robledo, and the lab's CT124/common-field records. The decision
+is `[pcc:unverified]` lab research interpretation of those cited theorems: dense explicit global transport
+and the proposed local deformation sieve do not meet `o(sqrt(r))`. Sparse, implicit or analytic common-field
+transport remains open. `problems/compressed-global-torsion-lie-transport.md` records the exact evaluator,
+CT124 chimera controls and cost needed to reopen it. No new general theorem is asserted here.
+
 ## Final qualification
 
 The combined torsion/Miller and periodic-EDS source is commit `0411fe3dcbed613c96441c3bf92e6553d7cfb489`;

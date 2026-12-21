@@ -204,11 +204,11 @@ def main():
     assert costs == [(33306, 39989), (35652, 217621)]
     assert all(not row["constant_match"] and row["drift_match"] for row in periodic["precision_reports"])
 
-    width, height = 1600, 4700
+    width, height = 1600, 5300
     s = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}">',
-        '<rect width="1600" height="4700" fill="#f5f7fb"/>',
+        '<rect width="1600" height="5300" fill="#f5f7fb"/>',
         '<rect width="1600" height="14" fill="#147d92"/>',
     ]
     text(s, 70, 85, "Prime-field lifting: relation gauges and EDS costs", 42, "#132238", 700)
@@ -358,6 +358,26 @@ def main():
     text(s, 105, 4550, "Cold three-Phi control: 2,301 ops; no comparable one-target Miller row, so no cold ratio.", 17, "#536078")
     text(s, 70, 4610, "Normalization: fixed factor explained by constants; drifts match. EDS Association and o(sqrt(r)) remain open.", 18, "#8a4037", 700)
     text(s, 70, 4650, "Periodic raw SHA-256 36e40848…1b06 | all four NAS artifacts verified | standing [pcc:unverified]", 17, "#637087")
+
+    line(s, 70, 4690, 1530, 4690, "#b8c3d2", 2)
+    text(s, 70, 4740, "Lie-group global transport: conditional logs, explicit-field barrier", 32, "#132238", 700)
+    text(s, 70, 4775, "Local torsion + global algebraic torsion + complex torus + curve deformation", 20, "#5c697d")
+    transport = [("Local Lie torsion", "cheap; additive log = 0"), ("Global common field", "Q~ = [d]P~"), ("Complex torus logs", "v = d*u mod Lambda"), ("Scalar replay", "[d]P = Q")]
+    tw, tg = 310, 50
+    for i, (title, subtitle) in enumerate(transport):
+        xx = 105 + i * (tw + tg)
+        s.append(f'<rect x="{xx}" y="4810" width="{tw}" height="90" rx="15" fill="#e9eef9" stroke="#7896c5" stroke-width="2"/>')
+        text(s, xx + tw / 2, 4848, title, 19, "#294f7d", 700, "middle")
+        text(s, xx + tw / 2, 4878, subtitle, 16, "#536078", 400, "middle")
+        if i < len(transport) - 1:
+            line(s, xx + tw + 6, 4855, xx + tw + tg - 8, 4855, "#6f87a8", 3)
+    panel(s, 70, 4950, 1460, 220, "Explicit common-field degree barrier", "The conditional complex-log extraction needs one oriented global representation")
+    text(s, 105, 5060, "Any common K:  [K:Q] >= (2/3)(sqrt(r) - 1)  by the Merel–Osterle torsion bound", 22, "#8a4037", 700)
+    text(s, 105, 5100, "Integer E/Q lifts: point-field degree >= (r - 1)/2 in Lozano–Robledo's stated prime scope", 21, "#8a4037")
+    text(s, 105, 5140, "Dense bases/coefficient vectors therefore need Omega(sqrt(r)) storage; coefficient deformation does not escape it.", 19, "#27344a")
+    text(s, 70, 5220, "Local deformations: L new K2 equations also carry L new rho_d(lambda) values; first-order scalar deformations are redundant.", 18, "#536078")
+    text(s, 70, 5260, "Open mechanism: compressed coordinate-only common-field/oriented-log transport with CT124 rejection and total o(sqrt(r)) work.", 18, "#8a4037", 700)
+    text(s, 70, 5290, "Sources: Silverman lifting surveys; Merel–Osterle; Lozano–Robledo Thm 2.1 | problem record + PR #3190", 16, "#637087")
     s.append("</svg>")
     svg = ROOT / "REPORT.svg"
     svg.write_text("\n".join(s) + "\n")

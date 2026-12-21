@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="4700" viewBox="0 0 1600 4700">
-<rect width="1600" height="4700" fill="#f5f7fb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="5300" viewBox="0 0 1600 5300">
+<rect width="1600" height="5300" fill="#f5f7fb"/>
 <rect width="1600" height="14" fill="#147d92"/>
 <text x="70" y="85" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="700" fill="#132238" text-anchor="start">Prime-field lifting: relation gauges and EDS costs</text>
 <text x="70" y="128" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172033" text-anchor="start">Exact certificates, bounded relation screens, and charged p-adic/EDS gate experiments</text>
@@ -327,4 +327,31 @@
 <text x="105" y="4550" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#536078" text-anchor="start">Cold three-Phi control: 2,301 ops; no comparable one-target Miller row, so no cold ratio.</text>
 <text x="70" y="4610" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#8a4037" text-anchor="start">Normalization: fixed factor explained by constants; drifts match. EDS Association and o(sqrt(r)) remain open.</text>
 <text x="70" y="4650" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Periodic raw SHA-256 36e40848…1b06 | all four NAS artifacts verified | standing [pcc:unverified]</text>
+<line x1="70" y1="4690" x2="1530" y2="4690" stroke="#b8c3d2" stroke-width="2"/>
+<text x="70" y="4740" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#132238" text-anchor="start">Lie-group global transport: conditional logs, explicit-field barrier</text>
+<text x="70" y="4775" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#5c697d" text-anchor="start">Local torsion + global algebraic torsion + complex torus + curve deformation</text>
+<rect x="105" y="4810" width="310" height="90" rx="15" fill="#e9eef9" stroke="#7896c5" stroke-width="2"/>
+<text x="260.0" y="4848" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#294f7d" text-anchor="middle">Local Lie torsion</text>
+<text x="260.0" y="4878" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#536078" text-anchor="middle">cheap; additive log = 0</text>
+<line x1="421" y1="4855" x2="457" y2="4855" stroke="#6f87a8" stroke-width="3"/>
+<rect x="465" y="4810" width="310" height="90" rx="15" fill="#e9eef9" stroke="#7896c5" stroke-width="2"/>
+<text x="620.0" y="4848" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#294f7d" text-anchor="middle">Global common field</text>
+<text x="620.0" y="4878" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#536078" text-anchor="middle">Q~ = [d]P~</text>
+<line x1="781" y1="4855" x2="817" y2="4855" stroke="#6f87a8" stroke-width="3"/>
+<rect x="825" y="4810" width="310" height="90" rx="15" fill="#e9eef9" stroke="#7896c5" stroke-width="2"/>
+<text x="980.0" y="4848" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#294f7d" text-anchor="middle">Complex torus logs</text>
+<text x="980.0" y="4878" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#536078" text-anchor="middle">v = d*u mod Lambda</text>
+<line x1="1141" y1="4855" x2="1177" y2="4855" stroke="#6f87a8" stroke-width="3"/>
+<rect x="1185" y="4810" width="310" height="90" rx="15" fill="#e9eef9" stroke="#7896c5" stroke-width="2"/>
+<text x="1340.0" y="4848" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#294f7d" text-anchor="middle">Scalar replay</text>
+<text x="1340.0" y="4878" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#536078" text-anchor="middle">[d]P = Q</text>
+<rect x="70" y="4950" width="1460" height="220" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="4998" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Explicit common-field degree barrier</text>
+<text x="100" y="5028" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">The conditional complex-log extraction needs one oriented global representation</text>
+<text x="105" y="5060" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#8a4037" text-anchor="start">Any common K:  [K:Q] &gt;= (2/3)(sqrt(r) - 1)  by the Merel–Osterle torsion bound</text>
+<text x="105" y="5100" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#8a4037" text-anchor="start">Integer E/Q lifts: point-field degree &gt;= (r - 1)/2 in Lozano–Robledo's stated prime scope</text>
+<text x="105" y="5140" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#27344a" text-anchor="start">Dense bases/coefficient vectors therefore need Omega(sqrt(r)) storage; coefficient deformation does not escape it.</text>
+<text x="70" y="5220" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#536078" text-anchor="start">Local deformations: L new K2 equations also carry L new rho_d(lambda) values; first-order scalar deformations are redundant.</text>
+<text x="70" y="5260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#8a4037" text-anchor="start">Open mechanism: compressed coordinate-only common-field/oriented-log transport with CT124 rejection and total o(sqrt(r)) work.</text>
+<text x="70" y="5290" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#637087" text-anchor="start">Sources: Silverman lifting surveys; Merel–Osterle; Lozano–Robledo Thm 2.1 | problem record + PR #3190</text>
 </svg>

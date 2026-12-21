@@ -1,7 +1,7 @@
 {
  "schema": "artifacts.manifest/v1",
  "files": {
-  "REPORT.pdf": {"sha256": "9b6f6b253268b296172b4ee2a72e857fe69aeb86e57af177926da7bd8fb487c2", "bytes": 39644},
-  "REPORT.png": {"sha256": "79f605588edbe4cfb8e5037101418745c64e01165e1b01dae5bb2649ada852e7", "bytes": 1632673}
+  "REPORT.pdf": {"sha256": "f3515eec5c6b9734399947300e15ce0465c148ea6126472747747026779d5cde", "bytes": 41722},
+  "REPORT.png": {"sha256": "91201efa1c11d888193690de3e838b421122515541d30a90858b856e91f8221a", "bytes": 1875887}
  }
 }
