@@ -382,6 +382,9 @@ jobs:
             research/prime_field_m4_ratchet_20261214/lean/PrimeM4Ratchet.lean
             research/prime_field_m4_ratchet_20261214/lean/lakefile.toml
             research/prime_field_m4_ratchet_20261214/lean/lean-toolchain
+            research/rr_pade_pure_ic_20261213/lean/RrPadePureIc.lean
+            research/rr_pade_pure_ic_20261213/lean/lakefile.toml
+            research/rr_pade_pure_ic_20261213/lean/lean-toolchain
             docs/known-label-next-leads-20261028/Algebra.lean
             docs/known-label-pair-index-20261029/PairIndex.lean
             reports/ci-xedni-proof-elaboration-repair-20261030

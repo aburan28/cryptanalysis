@@ -34,7 +34,12 @@ class RegisteredMathlibControls(unittest.TestCase):
 
     def test_original_sources_projects_and_queries_are_bound(self):
         rows = gate.registered_mathlib_sources()
-        self.assertEqual(len(rows), 117)
+        self.assertEqual(len(rows), 118)
+        rr_pade = rows['research/rr_pade_pure_ic_20261213/lean/RrPadePureIc.lean']
+        self.assertEqual(rr_pade['role'], 'mathlib-proof')
+        self.assertEqual(len(rr_pade['native_names']), 12)
+        self.assertEqual(rr_pade['native_names'][0], 'RrPadePureIc.elliptic_pade_norm_zero_parasitic')
+        self.assertEqual(rr_pade['native_names'][-1], 'RrPadePureIc.eq_sbm_etale_square_radical')
         self.assertEqual(rows["suite/research/multiset_endpoint_sites_20261214/EndpointSites.lean"]["native_names"], ["EndpointSites.exchange", "EndpointSites.forced", "EndpointSites.interior"])
         self.assertEqual(rows["suite/research/multiset_one_miss_20261214/OneMiss.lean"]["native_names"], ["OneMiss.splitMiss", "OneMiss.lowCount", "OneMiss.interval"])
         self.assertEqual(rows["suite/research/multiset_thirty_eight_20261214/ThirtyEight.lean"]["native_names"], ["ThirtyEight.upper", "ThirtyEight.misses", "ThirtyEight.cost"])

@@ -2235,6 +2235,42 @@
         "EndpointSites.forced",
         "EndpointSites.interior"
       ]
+    },
+    "research/rr_pade_pure_ic_20261213/lean/RrPadePureIc.lean": {
+      "sha256": "9c58f5d0d179297268222a5a07b980316bb8cb353b98caf5f0fad5ae565f4a7b",
+      "project_inputs": {
+        "research/rr_pade_pure_ic_20261213/lean/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+        "research/rr_pade_pure_ic_20261213/lean/lakefile.toml": "aeb1df5ab411ae1de0eaabf66812453059f9bcec1957076de0efeb8053d63313"
+      },
+      "requested": [
+        "elliptic_pade_norm_zero_parasitic",
+        "elliptic_pade_determinant_norm_annihilation",
+        "m2_shifted_secant_norm_factorization",
+        "m2_horner_step_mod_shifted_norm",
+        "m2_same_sign_branch_iff",
+        "m2_four_branch_mixed_sign_eliminant_identities",
+        "m2_tangent_double_discriminant_iff",
+        "m3_shifted_parabola_norm_factorization",
+        "m3_weighted_step_degree_invariance",
+        "m3_weighted_remainder_degree_bounds",
+        "eq_sbm_etale_nilpotent_zero",
+        "eq_sbm_etale_square_radical"
+      ],
+      "role": "mathlib-proof",
+      "native_names": [
+        "RrPadePureIc.elliptic_pade_norm_zero_parasitic",
+        "RrPadePureIc.elliptic_pade_determinant_norm_annihilation",
+        "RrPadePureIc.m2_shifted_secant_norm_factorization",
+        "RrPadePureIc.m2_horner_step_mod_shifted_norm",
+        "RrPadePureIc.m2_same_sign_branch_iff",
+        "RrPadePureIc.m2_four_branch_mixed_sign_eliminant_identities",
+        "RrPadePureIc.m2_tangent_double_discriminant_iff",
+        "RrPadePureIc.m3_shifted_parabola_norm_factorization",
+        "RrPadePureIc.m3_weighted_step_degree_invariance",
+        "RrPadePureIc.m3_weighted_remainder_degree_bounds",
+        "RrPadePureIc.eq_sbm_etale_nilpotent_zero",
+        "RrPadePureIc.eq_sbm_etale_square_radical"
+      ]
     }
   }
 }
