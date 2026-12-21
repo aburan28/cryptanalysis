@@ -197,11 +197,20 @@ scaled controls already verified.
    `3.66 s` once; 100 recombinations `585 us` total; hoisted phases equal the
    monolithic construction for `u in {0,1,7,50}`), so for `ell-1 ~ 35000`
    frequencies per `(term, ell)` phase construction drops from `~35 h` to
-   `~4 s`. The primary step is now (b) reduce the `O(ds^2)`-per-point
-   box-sum enumeration cost (incremental `C(z)` update along the odometer,
-   `O(ds)`) — the remaining per-phase bottleneck (`~3.2 s` debug) — and
-   (c) wire the peel evaluator into the CRT path as the `phase_eval`
-   callback, re-run the e2e controls, then re-measure the real `N = 1` term.
+   `~4 s`. Step (b) is **done** (commit `180e5130b7`): the peel evaluator now
+   maintains `C(z)` and `B(z)` modulo `m` incrementally (on an axis change by
+   `d`: `dC = d(L[s]+M[s]) + F[s][s]d²`, `M[t] += G[t][s]d`, `dB = W[s]d`,
+   with `G` the symmetrized coupling and `M` the running gradient; sequential
+   single-axis updates compose to the exact simultaneous delta so carries are
+   correct). The inner loop is `O(ds)` multiplications + 3 `i128` divisions per
+   point instead of `O(ds^2)` + ~27 divisions; exact integer arithmetic mod `m`
+   (no roundoff accumulates). The 5 gaussbox unit tests pass unchanged, the
+   real-phase `u=0` check still returns the volume, and the box-sum eval drops
+   `3.2 s -> 0.66 s` per phase on the real term (debug, 4.8x). The primary
+   step is now (c) wire the peel evaluator into the CRT path as the
+   `phase_eval` callback (production wrapper `scalar_box_sum_mod_ell`,
+   scalarbox.rs:135-145, currently `evaluate_damped_phase`/`naive_sum`),
+   re-run the e2e controls, then re-measure the real `N = 1` term end-to-end.
 - **Action or proof obligation (parallel):** investigate the factorization
   structure of the short-entry common denominator `D0`: on a scaled instance
   (order-1 edge boxes, `(n,k) = (4,9)`, which System already matches
@@ -242,7 +251,12 @@ scaled controls already verified.
   `D0` (degree bound ≈ 2^224 over 767,637 entries), pinned in Rust by
   `ecc2k130_degree_budget_structure` (commit `924491fe34`). Added the D0
   factorization investigation as the primary next step.
-- 2026-12-21 (update, latest): phase-construction hoisting
+- 2026-12-21 (update, latest): incremental peel enumeration
+  (commit `180e5130b7`). C(z)/B(z) maintained modulo m incrementally along
+  the odometer (O(ds) + 3 divisions per point, was O(ds^2) + ~27); exact mod-m
+  arithmetic. 5 gaussbox tests pass, u=0 = volume, box-sum eval 3.2 s ->
+  0.66 s per phase (debug, 4.8x). Next: wire into the CRT path.
+- 2026-12-21 (update): phase-construction hoisting
   (commit `db7d8ad440`). `packed_term_to_phase` split into
   `packed_term_phase_expansion` (u-independent, once per (term, ell,
   bases)) + `packed_term_phase_at_u` (O(dim^2) recombination per
