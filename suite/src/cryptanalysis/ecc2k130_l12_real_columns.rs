@@ -197,6 +197,46 @@ mod tests {
         assert!(scalar_mul(&curve, &q, &BigUint::one()) != BinaryPoint::Infinity);
     }
 
+    /// Real-scale check of the duplication-formula recursion: at indices
+    /// around the ~2^129 profile order, rank-2 net values must vanish
+    /// exactly on subgroup multiples, and the characteristic-two symmetry
+    /// `W(-v) = W(v)` must hold across mixed signs.
+    #[test]
+    fn real_scale_net_values_vanish_exactly_on_subgroup_multiples() {
+        use crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2;
+        let (curve, p, _) = public_curve_and_target();
+        let two_p = point_add(&curve, &p, &p);
+        assert_ne!(two_p, BinaryPoint::Infinity);
+        let mut net = Ecc2k130Net2::new(&curve, p.clone(), two_p);
+        let r = BigUint::parse_bytes(
+            b"680564733841876926932320129493409985129", 10,
+        ).unwrap();
+
+        // W(r*i, 0) = 0 for i = 1, 2, 3: [r*i]G = O.
+        for i in 1u32..=3u32 {
+            let mult = r.clone() * BigUint::from(i);
+            assert!(
+                scalar_mul(&curve, &p, &mult) == BinaryPoint::Infinity,
+                "control: [{i}r]G must be infinity"
+            );
+            let a = BigInt::from_biguint(Sign::Plus, mult);
+            assert!(
+                net.w(&a, &BigInt::zero()).is_zero(),
+                "W({i}r, 0) must vanish at the profile order"
+            );
+        }
+        // W(r*i + 1, 0) != 0: [r*i + 1]G != O.
+        let mult = r.clone() * BigUint::from(2u32) + BigUint::one();
+        assert!(scalar_mul(&curve, &p, &mult) != BinaryPoint::Infinity);
+        let a = BigInt::from_biguint(Sign::Plus, mult);
+        assert!(!net.w(&a, &BigInt::zero()).is_zero());
+
+        // Characteristic two: W(-v) = W(v) across mixed signs.
+        let w_pos = net.w(&BigInt::from(7u8), &BigInt::from(-3i8));
+        let w_neg = net.w(&BigInt::from(-7i8), &BigInt::from(3i8));
+        assert_eq!(w_pos, w_neg, "W(-(7,-3)) must equal W(7,-3)");
+    }
+
     #[test]
     fn real_chart_input_satisfies_normalized_equation() {
         let (curve, p, q) = public_curve_and_target();
