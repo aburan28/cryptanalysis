@@ -220,4 +220,48 @@ mod tests {
             assert_eq!(sum,direct);
         }}
     }
+    #[test]
+    fn curve_orders_and_cyclic_support_replay() {
+        let curves=[Curve{p:2579,a:983,b:1748,r:2621,d:4},Curve{p:33647,a:24268,b:14204,r:33547,d:5},Curve{p:63211,a:54713,b:13500,r:63647,d:6},Curve{p:1000003,a:484738,b:561450,r:999377,d:7}];
+        let expected_support=[1479,12797,44055,558261];
+        for (rung,c) in curves.into_iter().enumerate() {
+            let mut o=Ops::default();
+            let mut cardinality=1usize;
+            let mut g=Point::O;
+            for x in 0..c.p {
+                if let Some(p)=point_at_x(c,x,&mut o) {
+                    cardinality+=if matches!(p,Point::P(_,0)){1}else{2};
+                    if g==Point::O {g=p;}
+                }
+            }
+            assert_eq!(cardinality,c.r as usize);
+            assert_ne!(c.r,c.p as u64); // trace is nonzero, so the curve is ordinary.
+            let mut labels=HashMap::new();let mut point=Point::O;
+            for k in 0..c.r {assert!(labels.insert(point,k).is_none());point=add(c,point,g,&mut o);}
+            assert_eq!(point,Point::O);
+            let mut atoms=Vec::new();
+            for i in 0..c.d {
+                let key=child(rung,"atomic",i);let mut ctr=0;
+                loop {
+                    let x=draw(c.p as u64,&key,&mut ctr) as i64;
+                    let Some(p)=point_at_x(c,x,&mut o) else {continue};
+                    if p!=Point::O&&p!=g&&!atoms.contains(&p)&&!atoms.contains(&neg(p,c.p)) {atoms.push(p);break;}
+                }
+            }
+            let scalar_atoms:Vec<_>=atoms.iter().map(|p|labels[p]).collect();
+            let mut residues=vec![0u64];
+            for &u in &scalar_atoms {
+                let mut next=Vec::with_capacity(residues.len()*7);
+                for &base in &residues {for k in 0..=6 {next.push((base+k*u)%c.r);}}
+                residues=next;
+            }
+            let scalar_set:HashSet<_>=residues.into_iter().collect();
+            assert_eq!(scalar_set.len(),expected_support[rung]);
+            let left=list(c,&atoms[..c.d/2],&mut o);
+            let right=list(c,&atoms[c.d/2..],&mut o);
+            let mut direct=HashSet::new();
+            for (l,_) in &left {for (r,_) in &right {direct.insert(labels[&add(c,*l,*r,&mut o)]);}}
+            assert_eq!(scalar_set,direct);
+        }
+    }
 }

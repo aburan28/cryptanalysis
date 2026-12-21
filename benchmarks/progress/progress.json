@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T2237Z-prime-m6-hypercube-rss",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 109,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,305 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 55377920.0,
+      "latest": 55377920.0,
+      "latest_derived": {},
+      "metric": "peak_rss",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 1,
+          "record": "20261221T2237Z-prime-m6-hypercube-rss",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Deterministic memory repeat of the frozen toy component screen; byte-identical raw CSV and 55,377,920-byte process peak RSS",
+          "value": 55377920.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-memory",
+      "unit": "bytes"
+    },
+    {
+      "better": "neutral",
+      "first": 77.0,
+      "latest": 77.0,
+      "latest_derived": {},
+      "metric": "hits_r2621",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2234Z-prime-m6-hypercube",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+          "value": 77.0
+        }
+      ],
+      "problem": "prime-m6-six-summand",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 43.0,
+      "latest": 43.0,
+      "latest_derived": {},
+      "metric": "hits_r33547",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2234Z-prime-m6-hypercube",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+          "value": 43.0
+        }
+      ],
+      "problem": "prime-m6-six-summand",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 87.0,
+      "latest": 87.0,
+      "latest_derived": {},
+      "metric": "hits_r63647",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2234Z-prime-m6-hypercube",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+          "value": 87.0
+        }
+      ],
+      "problem": "prime-m6-six-summand",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 64.0,
+      "latest": 64.0,
+      "latest_derived": {},
+      "metric": "hits_r999377",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2234Z-prime-m6-hypercube",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+          "value": 64.0
+        }
+      ],
+      "problem": "prime-m6-six-summand",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.5642884395268981,
+      "latest": 0.5642884395268981,
+      "latest_derived": {},
+      "metric": "support_fraction_r2621",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2234Z-prime-m6-hypercube",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+          "value": 0.5642884395268981
+        }
+      ],
+      "problem": "prime-m6-six-summand",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.38146481056428294,
+      "latest": 0.38146481056428294,
+      "latest_derived": {},
+      "metric": "support_fraction_r33547",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2234Z-prime-m6-hypercube",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+          "value": 0.38146481056428294
+        }
+      ],
+      "problem": "prime-m6-six-summand",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.6921771646739046,
+      "latest": 0.6921771646739046,
+      "latest_derived": {},
+      "metric": "support_fraction_r63647",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2234Z-prime-m6-hypercube",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+          "value": 0.6921771646739046
+        }
+      ],
+      "problem": "prime-m6-six-summand",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.5586090134153577,
+      "latest": 0.5586090134153577,
+      "latest_derived": {},
+      "metric": "support_fraction_r999377",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2234Z-prime-m6-hypercube",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+          "value": 0.5586090134153577
+        }
+      ],
+      "problem": "prime-m6-six-summand",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 192360.0,
+      "latest": 192360.0,
+      "latest_derived": {},
+      "metric": "test_fp_total_r2621",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2234Z-prime-m6-hypercube",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+          "value": 192360.0
+        }
+      ],
+      "problem": "prime-m6-six-summand",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1297792.0,
+      "latest": 1297792.0,
+      "latest_derived": {},
+      "metric": "test_fp_total_r33547",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2234Z-prime-m6-hypercube",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+          "value": 1297792.0
+        }
+      ],
+      "problem": "prime-m6-six-summand",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1007300.0,
+      "latest": 1007300.0,
+      "latest_derived": {},
+      "metric": "test_fp_total_r63647",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2234Z-prime-m6-hypercube",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+          "value": 1007300.0
+        }
+      ],
+      "problem": "prime-m6-six-summand",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 8233996.0,
+      "latest": 8233996.0,
+      "latest_derived": {},
+      "metric": "test_fp_total_r999377",
+      "points": [
+        {
+          "commit": "ba20dad58698",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2234Z-prime-m6-hypercube",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy-only component screen: explicit coefficient two-list matching retains an Omega(sqrt(r)) cold term; no ECDLP performance claim",
+          "value": 8233996.0
+        }
+      ],
+      "problem": "prime-m6-six-summand",
+      "unit": "count"
     },
     {
       "better": "neutral",
