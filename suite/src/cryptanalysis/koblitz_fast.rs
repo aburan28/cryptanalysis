@@ -351,12 +351,17 @@ impl FastCurve {
     /// out-of-bound mask — bit `i` set ⟺ lane `i`'s sum abscissa is at or
     /// above `bound` (a guaranteed miss for the prefix-subspace base);
     /// padding lanes' bits are forced set.
+    ///
+    /// Increment 36: `out` receives the block's sum abscissae as a
+    /// contiguous word array — this path never produces an infinity sum
+    /// (degenerate blocks fall back), so the caller reads the x's directly
+    /// instead of a `FastPoint` per lane.
     pub fn add_many_lazy_soa(
         &self,
         p: FastPoint,
         mx: &[u64],
         my: &[u64],
-        out: &mut Vec<FastPoint>,
+        out: &mut Vec<u64>,
         lambdas: &mut Vec<u64>,
         scratch: &mut BatchScratch,
         bound: u64,
@@ -2325,7 +2330,7 @@ mod simd512 {
             p: FastPoint,
             mx: &[u64],
             my: &[u64],
-            out: &mut Vec<FastPoint>,
+            out: &mut Vec<u64>,
             lambdas: &mut Vec<u64>,
             scratch: &mut BatchScratch,
             bound: u64,
@@ -2382,7 +2387,13 @@ mod simd512 {
             }
             out.reserve(n);
             lambdas.reserve(n);
-            out.extend(acc[..n].iter().map(|&x| FastPoint::affine(x, 0)));
+            // Increment 36: the vectorised path's sums are abscissae — the
+            // caller's scan reads only the x of each lane (the degenerate
+            // sums that carry an infinity flag fell back to the point-array
+            // path).  Emitting the contiguous word array instead of
+            // wrapping every lane in a `FastPoint` cuts the per-block write
+            // from 24 bytes/lane to 8 and makes it a straight copy.
+            out.extend_from_slice(&acc[..n]);
             lambdas.extend_from_slice(&dens[..n]);
             true
         }
