@@ -95,7 +95,7 @@ fn enumerate_box_exponents(
     Ok(out)
 }
 
-fn eval_signed_form_rows(
+pub fn eval_signed_form_rows(
     forms: &[RationalQuadratic],
     axes: &[PackedAxis],
 ) -> Result<Vec<Vec<i64>>, String> {
@@ -131,6 +131,76 @@ fn eval_signed_form_rows(
     }
     rec(forms, axes, 0, &mut x, &mut out)?;
     Ok(out)
+}
+
+/// Analytic exponent bounds replacing the `eval_signed_form_rows` box
+/// enumeration for the Section 6/7 CRT path.  Real N=1 packed terms have
+/// axes up to `17179869185`, so the Cartesian enumeration needs volume
+/// `>= 1.3e16` while the exponent height is only ~265 (see the
+/// `real_profile_first_term_crt_layer_cost_analysis` diagnostic).
+///
+/// For each axis `j`, set `M_j = max(|low_j|, |low_j + len_j - 1|)`.  For
+/// each form `f`, the triangle inequality gives, for every box point `z`,
+///
+/// ```text
+/// |f(z)| <= |c0| + sum_j |lin_j| * M_j + sum_{i,j} |q[i][j]| * M_i * M_j
+///        =: UB_f
+/// ```
+///
+/// Returns `(shift_upper, height_upper)` with `shift_upper = max_f UB_f`
+/// and `height_upper = sum_f UB_f` (saturating at `u128::MAX / 4`).  For
+/// every enumerated exponent row `(e_1, ..., e_n)` produced by
+/// `eval_signed_form_rows`:
+///
+/// - `e_f + shift_upper >= 0` for all `f`, so `shift_upper` is a valid
+///   (conservative) replacement for the exact `-min_e` shift; and
+/// - the `h_bound` computed from shifted rows satisfies
+///   `h_bound <= height_upper + n * shift_upper`, hence a degree bound
+///   `degree_bound = (height_upper + n * shift_upper) * m` is valid and the
+///   Fourier path needs an auxiliary prime `ell > degree_bound + 1`.
+pub fn analytic_exponent_bounds(
+    forms: &[RationalQuadratic],
+    axes: &[PackedAxis],
+) -> Result<(u128, u128), String> {
+    let dim = axes.len();
+    let mut m_max: Vec<u128> = Vec::with_capacity(dim);
+    for ax in axes {
+        let lo = ax.low as i128;
+        let hi = lo + (ax.len as i128).saturating_sub(1);
+        m_max.push(lo.unsigned_abs().max(hi.unsigned_abs()));
+    }
+    let mut shift_upper: u128 = 0;
+    let mut height_upper: u128 = 0;
+    for f in forms {
+        if f.linear.len() != dim {
+            return Err("analytic_exponent_bounds: form dimension mismatch".into());
+        }
+        let mut ub: BigRational = f.c0.abs();
+        for j in 0..dim {
+            ub += f.linear[j].abs()
+                * BigRational::from_integer(BigInt::from(m_max[j] as i128));
+        }
+        for j in 0..dim {
+            if let Some(row) = f.q.get(j) {
+                for k in 0..dim {
+                    if let Some(qjk) = row.get(k) {
+                        let mm = BigRational::from_integer(BigInt::from(m_max[j] as i128))
+                            * BigRational::from_integer(BigInt::from(m_max[k] as i128));
+                        ub += qjk.abs() * mm;
+                    }
+                }
+            }
+        }
+        // Rational bound to a u128 ceiling (saturating).
+        let ub_abs = ub.numer().abs();
+        let ub_u128 = match ub_abs.to_string().parse::<u128>() {
+            Ok(u) if u < u128::MAX / 4 => u + 1,
+            _ => u128::MAX / 4,
+        };
+        shift_upper = shift_upper.max(ub_u128);
+        height_upper = height_upper.saturating_add(ub_u128);
+    }
+    Ok((shift_upper, height_upper))
 }
 
 fn add_constant_form(f: &RationalQuadratic, j: i64) -> RationalQuadratic {
@@ -625,6 +695,117 @@ mod tests {
         let primes = vec![101u64, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167];
         let recovered = packed_box_power_sum_f2m_crt(ctx, &packed, &bases, &primes).unwrap();
         assert_eq!(recovered, direct);
+    }
+
+    /// The analytic exponent bounds must dominate the explicit enumeration
+    /// on every scaled term where both are feasible: `shift_upper >= -min_e`
+    /// (valid nonnegativity shift) and the enumerated `h_bound` must satisfy
+    /// `h_bound <= height_upper + n * shift_upper`.
+    #[test]
+    fn analytic_exponent_bounds_dominate_enumeration_on_scaled_terms() {
+        use crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm;
+        use crate::cryptanalysis::ecc2k130_l12_pack::pack_edge_term;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+
+        let identity2 = AffineVectorMap::new(
+            vec![BigInt::from(1u8), BigInt::from(0u8)],
+            vec![
+                vec![BigInt::from(1u8), BigInt::from(0u8)],
+                vec![BigInt::from(0u8), BigInt::from(1u8)],
+            ],
+        )
+        .unwrap();
+        let zero_map = AffineVectorMap::new(
+            vec![BigInt::from(0u8)],
+            vec![vec![BigInt::from(0u8)]],
+        )
+        .unwrap();
+        let unit_map = AffineVectorMap::new(
+            vec![BigInt::from(1u8)],
+            vec![vec![BigInt::from(0u8)]],
+        )
+        .unwrap();
+
+        let edge_id = AffineEdgeTerm {
+            ordinary: vec![identity2.clone()],
+            quotients: vec![],
+            external: vec![],
+        };
+        let edge_zero = AffineEdgeTerm {
+            ordinary: vec![zero_map],
+            quotients: vec![],
+            external: vec![],
+        };
+        let edge_unit = AffineEdgeTerm {
+            ordinary: vec![unit_map],
+            quotients: vec![],
+            external: vec![],
+        };
+        // Quotient term: one ordinary and one quotient factor with bq=3.
+        let edge_q = AffineEdgeTerm {
+            ordinary: vec![identity2.clone()],
+            quotients: vec![(3u64, identity2.clone())],
+            external: vec![],
+        };
+
+        // Scaled terms with small boxes (enumeration feasible).
+        let term_id = pack_edge_term(2, &[2, 2], 1, 3, &edge_id, &[]).unwrap();
+        let term_zero = pack_edge_term(1, &[2], 0, 1, &edge_zero, &[]).unwrap();
+        let term_unit = pack_edge_term(1, &[2], 1, 1, &edge_unit, &[]).unwrap();
+        let term_q = pack_edge_term(
+            2,
+            &[5, 2],
+            2,
+            5,
+            &edge_q,
+            &[crate::cryptanalysis::ecc2k130_l12_pack::QuotientMode::Gb { eta: 0 }],
+        )
+        .unwrap();
+
+        for (name, term) in [
+            ("identity", &term_id),
+            ("zero-map", &term_zero),
+            ("unit-map", &term_unit),
+            ("quotient-gb", &term_q),
+        ] {
+            let forms: Vec<RationalQuadratic> =
+                packed_unit_forms(term).into_iter().cloned().collect();
+            let (shift_upper, height_upper) =
+                analytic_exponent_bounds(&forms, &term.axes).unwrap();
+            let rows = eval_signed_form_rows(&forms, &term.axes).unwrap();
+            assert!(!rows.is_empty(), "{name}: empty enumeration");
+            let min_e: i128 = rows
+                .iter()
+                .flatten()
+                .map(|&e| e as i128)
+                .min()
+                .unwrap_or(0);
+            assert!(
+                shift_upper as i128 >= -min_e,
+                "{name}: shift_upper {shift_upper} < -min_e {}",
+                -min_e
+            );
+            let h_bound: i128 = rows
+                .iter()
+                .map(|r| {
+                    r.iter()
+                        .map(|&e| ((e as i128) + (shift_upper as i128)).max(0))
+                        .sum()
+                })
+                .max()
+                .unwrap_or(0);
+            let h_bound_ceiling =
+                height_upper + forms.len() as u128 * shift_upper;
+            assert!(
+                h_bound_ceiling >= h_bound as u128,
+                "{name}: h_bound {h_bound} > ceiling {h_bound_ceiling}"
+            );
+            eprintln!(
+                "{name}: axes={:?} min_e={min_e} shift_upper={shift_upper} \
+                 height_upper={height_upper} h_bound={h_bound} ceiling={h_bound_ceiling}",
+                term.axes.iter().map(|a| a.len).collect::<Vec<u64>>()
+            );
+        }
     }
 
 }
