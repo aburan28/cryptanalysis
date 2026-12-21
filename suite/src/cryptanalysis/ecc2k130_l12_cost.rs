@@ -19,6 +19,9 @@ pub struct Budget {
 
 /// Mirror the Lean `Degree.netBudget` and `Degree.order` degree bounds for
 /// the ECC2K-130 formal schedule.  Returns `(net_budget, order_bound)`.
+///
+/// Structural decomposition (Lean `ECSolve.QuotientHalve.common`): see
+/// [`ecc2k130_degree_budget_structure`].
 pub fn ecc2k130_degree_order_bound() -> (BigUint, BigUint) {
     let s = ecc2k130_formal_schedule();
     let b = BigUint::from(s.b);
@@ -42,6 +45,34 @@ pub fn ecc2k130_degree_order_bound() -> (BigUint, BigUint) {
     let exponent = BigUint::from(4 * d) + BigUint::from(d) * &b * &b;
     let order = (&net_budget + BigUint::one()) * exponent;
     (net_budget, order)
+}
+
+/// Structural decomposition of the Lean `Degree.netBudget` certificate
+/// (`ECSolve.QuotientHalve.common` / `common_powers`): the recovered
+/// denominator is `D = D0^(8*H^2)` where `D0` is the common denominator of
+/// the `13 * 3^(r-1)` *short* net values (one axis in `[-6, 6]`, the other
+/// axes in `[-1, 1]`, `r = 3*d - 1`), whose degree bound
+/// `2 * cap(4*r + 6) * 13 * 3^(r-1)` is independent of the radius `H`.
+/// Returns `(short_count, d0_degree_bound, power, net_budget, order_bound)`
+/// and satisfies `net_budget == d0_degree_bound * power`.
+pub fn ecc2k130_degree_budget_structure() -> (BigUint, BigUint, BigUint, BigUint, BigUint) {
+    let s = ecc2k130_formal_schedule();
+    let b = BigUint::from(s.b);
+    let d = s.d;
+    let r = 3 * d - 1;
+    let radius = BigUint::from(100u64)
+        * BigUint::from(d + 1).pow(3)
+        * &b
+        * &b;
+    let cap = BigUint::from(16u8).pow((4 * r + 6 + 1) as u32);
+    let short_count = BigUint::from(13u8) * BigUint::from(3u8).pow((r - 1) as u32);
+    let h = &radius + BigUint::one();
+    let power = BigUint::from(8u8) * &h * &h;
+    let d0_degree_bound = BigUint::from(2u8) * &cap * &short_count;
+    let net_budget = &d0_degree_bound * &power;
+    let exponent = BigUint::from(4 * d) + BigUint::from(d) * &b * &b;
+    let order = (&net_budget + BigUint::one()) * exponent;
+    (short_count, d0_degree_bound, power, net_budget, order)
 }
 
 /// Assemble the Section 8.2/8.3 finite parameters for ECC2K-130.
@@ -114,5 +145,28 @@ mod tests {
         assert_eq!(net_budget.bits(), 391);
         assert_eq!(order.bits(), 461);
         assert!(order > net_budget);
+    }
+
+    #[test]
+    fn degree_budget_structure_decomposes_certificate() {
+        let (short_count, d0_bound, power, net_budget, order) =
+            ecc2k130_degree_budget_structure();
+        // Lean `QuotientHalve.budget d r H = 2*d*(13*3^(r-1))*(8*H^2)` with
+        // `d = cap(4*r+6)`: the certificate degree factors as
+        // D0-degree-bound * (8*H^2).
+        assert_eq!(net_budget, &d0_bound * &power);
+        // Consistency with the flat mirror of `Degree.netBudget`/`Degree.order`.
+        let (flat_net, flat_order) = ecc2k130_degree_order_bound();
+        assert_eq!(net_budget, flat_net);
+        assert_eq!(order, flat_order);
+        // short_count = 13 * 3^10 = 767637 for d = 4.
+        assert_eq!(short_count, BigUint::from(767637u64));
+        // power = 8 * (100*(d+1)^3*B^2 + 1)^2 with B = 2^34 + 1.
+        let b = BigUint::from(17_179_869_185u64);
+        let h = BigUint::from(100u64) * BigUint::from(5u64).pow(3) * &b * &b
+            + BigUint::one();
+        assert_eq!(power, BigUint::from(8u8) * &h * &h);
+        assert_eq!(net_budget.bits(), 391);
+        assert_eq!(order.bits(), 461);
     }
 }
