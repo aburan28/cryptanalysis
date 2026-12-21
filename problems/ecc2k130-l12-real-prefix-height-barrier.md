@@ -216,9 +216,33 @@ scaled controls already verified.
    box `[2,2,4]`: the default budget (direct fallback) and budget 4 (which
    forces the analytic Gauss-table peel path, volume 16 > 4 with the `[2,2]`
    remainder 4 <= 4) both reproduce the naive reconstruction's `z mod ell`.
-   The remaining step is to point the production recovery path (boxfactor.rs /
-   the CRT reconstruction) at the peel entry, re-run the e2e controls, and
-   re-measure the real `N = 1` term end-to-end.
+   **Superseded by a stronger result (2026-12-21, commits `6ecc1dbd5d`,
+   `6fae19f5c4`):** a three-way cross-check on the first real `N = 1` term
+   (axes `[1, 4x9, 2, 2, 12487490323]`) at `ell = 101` gives
+   **factorized = 68, independent-exact = 68, peel-Fourier = 69**. The
+   factorized path `factorized_packed_box_sum_mod_ell` (boxfactor.rs) is the
+   **correct and ~46x faster** production box-sum evaluator for real-scale
+   boxes: it decomposes the free axes into connected components of the
+   coupling graph, evaluates linear-only single axes by closed-form geometric
+   series (the huge `12487490323` axis is exactly such a component), and
+   enumerates only the small coupled components (here nine independent
+   volume-4 components plus one coupled volume-4 component; 2 coupling
+   entries total) — exact integer arithmetic mod `ell` throughout, no `f64`.
+   The peel Fourier reconstruction is off by one because it accumulates
+   `sum_u wu*S(u)` in `f64` and the `u = 0` frequency alone contributes
+   `wu(0)*S(0) = (sum_j g^j mod ell)*volume ~ 5050*1.3e16 ~ 6.6e19`, beyond
+   `f64`'s ~15-digit mantissa, so the low bits determining the residue mod
+   `ell` are lost. The independent-exact computation (full `BigInt` exponents,
+   square-and-multiply without the `ell-1` reduction, huge-axis geometric sum
+   via recursive len-splitting `G(2k)=G(k)(1+R^k)`) confirms 68. Landed
+   `scalar_box_sum_crt_factorized` (scalarbox.rs): centered CRT over
+   auxiliary primes using the factorized evaluator per prime, with
+   `scalar_box_sum_crt_factorized_matches_naive_on_small_term` verifying
+   against the Fourier reference across four primes. **The box-sum evaluator
+   obstacle for real-scale boxes is resolved** (factorized path correct +
+   fast); the Fourier/peel path remains the certified reference for small
+   boxes. The primary blocker is now solely the height barrier (`D0`
+   construction), tracked below.
 - **Action or proof obligation (parallel):** investigate the factorization
   structure of the short-entry common denominator `D0`: on a scaled instance
   (order-1 edge boxes, `(n,k) = (4,9)`, which System already matches
@@ -259,7 +283,18 @@ scaled controls already verified.
   `D0` (degree bound ≈ 2^224 over 767,637 entries), pinned in Rust by
   `ecc2k130_degree_budget_structure` (commit `924491fe34`). Added the D0
   factorization investigation as the primary next step.
-- 2026-12-21 (update, latest): CRT peel entry point
+- 2026-12-21 (update, latest): factorized box-sum path verified correct and
+  fast; peel-Fourier f64 precision limit found (commits `6ecc1dbd5d`,
+  `6fae19f5c4`). Three-way cross-check on the first real N=1 term at ell=101:
+  factorized=68, independent-exact=68, peel-Fourier=69. The factorized path
+  (connected-component decomposition; linear-only axes via geometric series)
+  is exact integer arithmetic and ~46x faster (1.5 s vs 69 s debug). The peel
+  Fourier reconstruction is off by one: the u=0 frequency contributes
+  wu(0)*S(0) ~ 5050*1.3e16 ~ 6.6e19, beyond f64's ~15-digit mantissa. Landed
+  scalar_box_sum_crt_factorized (centered CRT over the factorized evaluator).
+  The box-sum evaluator obstacle for real-scale boxes is resolved; the primary
+  blocker is now solely the height barrier (D0 construction).
+- 2026-12-21 (update): CRT peel entry point
   (commit `81c4b1a81f`). `scalar_box_sum_mod_ell_peeled` runs the Fourier
   reconstruction with the peel evaluator as the box sum (unbounded
   max_volume; peel budget governs). Wiring test on box [2,2,4] verifies both
@@ -296,7 +331,7 @@ scaled controls already verified.
   all-plan sum. Remaining redesign candidates: streaming/budgeted plan
   iterator, tensor-product decomposition of the near-diagonal form, or a
   direct Gauss-sum evaluation bypassing plans.
-- 2026-12-21 (update, latest): bottleneck diagnosis
+- 2026-12-21 (update): bottleneck diagnosis
   (`real_profile_first_term_phase_bottleneck_diagnosis`, commit
   `ee6c394c9f`) located the decisive Section 7 wall: linear-axis contraction
   removes 0 axes on the real 13-axis phase, and the smoothing-plan Cartesian
