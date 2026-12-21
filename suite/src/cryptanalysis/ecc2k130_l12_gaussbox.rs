@@ -52,6 +52,9 @@ use super::ecc2k130_l12_phase::{BoxAxis, QuadraticPhase};
 /// f64 machine epsilon.
 const F64_EPS: f64 = 2.220446049250313e-16;
 
+/// Overflow-insurance bound for the unreduced incremental gradient `m_vec`.
+const M_REDUCE_BOUND: u128 = (i128::MAX >> 1) as u128;
+
 /// Default cap on the enumerated (non-peeled) box volume.
 pub const GAUSSBOX_DEFAULT_MAX_SMALL_VOLUME: u64 = 4_000_000;
 
@@ -366,6 +369,59 @@ pub fn gauss_box_sum_via_peeling(
     let two_fkk_low = (2 * a_coeff * (low_k as i128)).rem_euclid(mi);
     let v_k = v_red[k];
 
+    // Incremental-update data (computed once per phase).  Over the small
+    // axes, C(z) = const_c + Σ_s L[s]·a_s + Σ_{s,t} F[s][t]·a_s·a_t and
+    // B(z) = B_const + Σ_s W[s]·a_s.  Both are maintained modulo m and, as
+    // the odometer advances, updated in O(ds) per changed axis instead of
+    // re-evaluating the full O(ds²) quadratic form at every point.  The
+    // update is exact integer arithmetic modulo m, so no roundoff accumulates
+    // in C or B across the enumeration.
+    let mut f_sm: Vec<Vec<i128>> = vec![vec![0i128; ds]; ds];
+    for s in 0..ds {
+        for t in 0..ds {
+            f_sm[s][t] = f_red[small_idx[s]][small_idx[t]].rem_euclid(mi);
+        }
+    }
+    // G[s][t] = (F[s][t] + F[t][s]) mod m: the symmetrized coupling driving
+    // the incremental M update.  Precomputed once per phase so the inner loop
+    // carries no division for it.
+    let mut g_coupling: Vec<Vec<i128>> = vec![vec![0i128; ds]; ds];
+    for s in 0..ds {
+        for t in 0..ds {
+            g_coupling[s][t] = (f_sm[s][t] + f_sm[t][s]).rem_euclid(mi);
+        }
+    }
+    // L[s] = v[small_idx[s]] + low_k·W[s]  (linear part of C in a_s).
+    let mut l_lin: Vec<i128> = vec![0i128; ds];
+    for s in 0..ds {
+        l_lin[s] = (v_red[small_idx[s]] + (low_k as i128) * w_cross[s]).rem_euclid(mi);
+    }
+    let b_const = (two_fkk_low + v_k).rem_euclid(mi);
+    // M[t] = Σ_s (F[t][s] + F[s][t])·a_s: the symmetrized gradient of the
+    // quadratic form, used by the incremental C update below.
+    let mut a: Vec<i128> = lows.iter().map(|&l| l as i128).collect();
+    let mut m_vec: Vec<i128> = vec![0i128; ds];
+    for t in 0..ds {
+        let mut acc = 0i128;
+        for s in 0..ds {
+            acc += g_coupling[t][s] * a[s];
+        }
+        m_vec[t] = acc.rem_euclid(mi);
+    }
+    let mut cq = const_c;
+    for s in 0..ds {
+        cq += l_lin[s] * a[s];
+        for t in 0..ds {
+            cq += f_sm[s][t] * a[s] * a[t];
+        }
+    }
+    cq = cq.rem_euclid(mi);
+    let mut b_val = b_const;
+    for s in 0..ds {
+        b_val += w_cross[s] * a[s];
+    }
+    b_val = b_val.rem_euclid(mi);
+
     // Odometer over the small axes.
     let mut idx = vec![0usize; ds];
     let mut re = 0.0f64;
@@ -373,31 +429,10 @@ pub fn gauss_box_sum_via_peeling(
     let mut err = 0.0f64;
     let mut abs_sum = 0.0f64;
     let mut n_points = 0u64;
-    let mut z: Vec<i128> = vec![0; dim];
     loop {
-        // Fill z with the current small-axis values (peel slot unused).
-        for s in 0..ds {
-            z[small_idx[s]] = (lows[s] + idx[s] as i64) as i128;
-        }
-        // S_k = Σ_{j != k} W[j]·a_j  and  C's small-axis quadratic + linear parts.
-        let mut s_k = 0i128;
-        for s in 0..ds {
-            s_k += w_cross[s] * z[small_idx[s]];
-        }
-        let mut cq = const_c + low_k_rem_mul(s_k, low_k, mi);
-        for s in 0..ds {
-            let js = small_idx[s];
-            cq += v_red[js] * z[js];
-            for t in 0..ds {
-                let jt = small_idx[t];
-                cq += f_red[js][jt] * z[js] * z[jt];
-            }
-        }
-        let b_val = (two_fkk_low + v_k + s_k).rem_euclid(mi);
-        let c_val = cq.rem_euclid(mi);
-        let b_idx = b_val as usize;
-        let inner = t_tab[b_idx].scale(q_f).add(psi_tab[b_idx]);
-        let angle = 2.0 * std::f64::consts::PI * (c_val as f64) / (m as f64);
+        // Process the current point from the running (cq, b_val).
+        let inner = t_tab[b_val as usize].scale(q_f).add(psi_tab[b_val as usize]);
+        let angle = 2.0 * std::f64::consts::PI * (cq as f64) / (m as f64);
         let term = Cx::exp(angle).mul(inner);
         let mag = term.abs();
         abs_sum += mag;
@@ -420,14 +455,42 @@ pub fn gauss_box_sum_via_peeling(
         if overflow {
             break;
         }
-    }
-    let _ = abs_sum;
-    Ok((re, im, err))
-}
 
-/// `low_k * s_k` reduced modulo `m` (helper keeping the constant term explicit).
-fn low_k_rem_mul(s_k: i128, low_k: i64, mi: i128) -> i128 {
-    (s_k * (low_k as i128)).rem_euclid(mi)
+        // Incremental update of (cq, b_val, m_vec) for each axis that changed.
+        // Sequential single-axis updates compose to the exact simultaneous
+        // delta (the cross terms between changed axes are picked up by the
+        // running M), so processing the changed axes in any order is correct.
+        for s in 0..ds {
+            let new_a = (lows[s] + idx[s] as i64) as i128;
+            if new_a == a[s] {
+                continue;
+            }
+            let d = new_a - a[s];
+            // ΔC = d·(L[s] + M[s]) + F[s][s]·d²  (M[s] before this update).
+            let lm = (l_lin[s] + m_vec[s]).rem_euclid(mi);
+            let delta = d * lm + f_sm[s][s] * d * d;
+            cq = (cq + delta).rem_euclid(mi);
+            // M[t] += G[t][s]·d for every t (G precomputed; no division).
+            // m_vec is left unreduced — the ΔC formula below only consumes it
+            // modulo m — and kept bounded by the threshold check below.
+            for t in 0..ds {
+                m_vec[t] += g_coupling[t][s] * d;
+            }
+            // B += W[s]·d.
+            b_val = (b_val + w_cross[s] * d).rem_euclid(mi);
+            a[s] = new_a;
+        }
+        // Keep m_vec bounded: the ΔC formula only needs it modulo m, so reduce
+        // the rare entry that has drifted far from [0, m).  For the volume
+        // budgets used this never triggers; it is pure overflow insurance.
+        for t in 0..ds {
+            if m_vec[t].unsigned_abs() > M_REDUCE_BOUND {
+                m_vec[t] = m_vec[t].rem_euclid(mi);
+            }
+        }
+    }
+    let _ = (abs_sum, n_points);
+    Ok((re, im, err))
 }
 
 #[cfg(test)]
