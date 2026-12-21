@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1809Z-prime-l4c4-diffusive-la",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,190 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 0.964772,
+      "latest": 0.964772,
+      "latest_derived": {},
+      "metric": "c4_ap_vs_er_ge_muls_ratio_n23_b512_m3",
+      "points": [
+        {
+          "commit": "26f4d91cef12",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 16,
+          "record": "20261221T1809Z-prime-l4c4-diffusive-la",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L4-C4 unified prime-field IC measurement: L4 Bellman zero-excess stopping is a <10% nominal constant-factor scheduler (0.9073x-0.9103x, slopes 1.0243/1.1798 >= 1.0), Semaev rank matches Erdos-Renyi hypergraphs (<=0.39% at t=B) while 1D Fokker-Planck errs 12.34%-12.93% at m=3, and C4 correlated-AP walks match Erdos-Renyi null within [0.80, 1.25]x across all 8 cells (640/640 blind DLPs verified; planted_banded up to 39.61x GE and 69.34x Krylov speedup).",
+          "value": 0.964772
+        }
+      ],
+      "problem": "prime_l4c4_diffusive_la",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.000122,
+      "latest": 1.000122,
+      "latest_derived": {},
+      "metric": "c4_ap_vs_er_krylov_deg_ratio_n23_b512_m3",
+      "points": [
+        {
+          "commit": "26f4d91cef12",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 16,
+          "record": "20261221T1809Z-prime-l4c4-diffusive-la",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L4-C4 unified prime-field IC measurement: L4 Bellman zero-excess stopping is a <10% nominal constant-factor scheduler (0.9073x-0.9103x, slopes 1.0243/1.1798 >= 1.0), Semaev rank matches Erdos-Renyi hypergraphs (<=0.39% at t=B) while 1D Fokker-Planck errs 12.34%-12.93% at m=3, and C4 correlated-AP walks match Erdos-Renyi null within [0.80, 1.25]x across all 8 cells (640/640 blind DLPs verified; planted_banded up to 39.61x GE and 69.34x Krylov speedup).",
+          "value": 1.000122
+        }
+      ],
+      "problem": "prime_l4c4_diffusive_la",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 640.0,
+      "latest": 640.0,
+      "latest_derived": {},
+      "metric": "c4_blind_dlp_verified_solves",
+      "points": [
+        {
+          "commit": "26f4d91cef12",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 640,
+          "record": "20261221T1809Z-prime-l4c4-diffusive-la",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L4-C4 unified prime-field IC measurement: L4 Bellman zero-excess stopping is a <10% nominal constant-factor scheduler (0.9073x-0.9103x, slopes 1.0243/1.1798 >= 1.0), Semaev rank matches Erdos-Renyi hypergraphs (<=0.39% at t=B) while 1D Fokker-Planck errs 12.34%-12.93% at m=3, and C4 correlated-AP walks match Erdos-Renyi null within [0.80, 1.25]x across all 8 cells (640/640 blind DLPs verified; planted_banded up to 39.61x GE and 69.34x Krylov speedup).",
+          "value": 640.0
+        }
+      ],
+      "problem": "prime_l4c4_diffusive_la",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 39.6058,
+      "latest": 39.6058,
+      "latest_derived": {},
+      "metric": "c4_planted_banded_ge_speedup_n23_b512_m3",
+      "points": [
+        {
+          "commit": "26f4d91cef12",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 16,
+          "record": "20261221T1809Z-prime-l4c4-diffusive-la",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L4-C4 unified prime-field IC measurement: L4 Bellman zero-excess stopping is a <10% nominal constant-factor scheduler (0.9073x-0.9103x, slopes 1.0243/1.1798 >= 1.0), Semaev rank matches Erdos-Renyi hypergraphs (<=0.39% at t=B) while 1D Fokker-Planck errs 12.34%-12.93% at m=3, and C4 correlated-AP walks match Erdos-Renyi null within [0.80, 1.25]x across all 8 cells (640/640 blind DLPs verified; planted_banded up to 39.61x GE and 69.34x Krylov speedup).",
+          "value": 39.6058
+        }
+      ],
+      "problem": "prime_l4c4_diffusive_la",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.908984,
+      "latest": 0.908984,
+      "latest_derived": {},
+      "metric": "l4_bellman_vs_fixed_nominal_query_ratio_n22_b1024_m3",
+      "points": [
+        {
+          "commit": "26f4d91cef12",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 200,
+          "record": "20261221T1809Z-prime-l4c4-diffusive-la",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L4-C4 unified prime-field IC measurement: L4 Bellman zero-excess stopping is a <10% nominal constant-factor scheduler (0.9073x-0.9103x, slopes 1.0243/1.1798 >= 1.0), Semaev rank matches Erdos-Renyi hypergraphs (<=0.39% at t=B) while 1D Fokker-Planck errs 12.34%-12.93% at m=3, and C4 correlated-AP walks match Erdos-Renyi null within [0.80, 1.25]x across all 8 cells (640/640 blind DLPs verified; planted_banded up to 39.61x GE and 69.34x Krylov speedup).",
+          "value": 0.908984
+        }
+      ],
+      "problem": "prime_l4c4_diffusive_la",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.2171,
+      "latest": 0.2171,
+      "latest_derived": {},
+      "metric": "l4_er_hypergraph_rel_err_pct_n22_b1024_m3",
+      "points": [
+        {
+          "commit": "26f4d91cef12",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 200,
+          "record": "20261221T1809Z-prime-l4c4-diffusive-la",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L4-C4 unified prime-field IC measurement: L4 Bellman zero-excess stopping is a <10% nominal constant-factor scheduler (0.9073x-0.9103x, slopes 1.0243/1.1798 >= 1.0), Semaev rank matches Erdos-Renyi hypergraphs (<=0.39% at t=B) while 1D Fokker-Planck errs 12.34%-12.93% at m=3, and C4 correlated-AP walks match Erdos-Renyi null within [0.80, 1.25]x across all 8 cells (640/640 blind DLPs verified; planted_banded up to 39.61x GE and 69.34x Krylov speedup).",
+          "value": 0.2171
+        }
+      ],
+      "problem": "prime_l4c4_diffusive_la",
+      "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 12.3358,
+      "latest": 12.3358,
+      "latest_derived": {},
+      "metric": "l4_fp1d_rel_err_pct_n22_b1024_m3",
+      "points": [
+        {
+          "commit": "26f4d91cef12",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 200,
+          "record": "20261221T1809Z-prime-l4c4-diffusive-la",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L4-C4 unified prime-field IC measurement: L4 Bellman zero-excess stopping is a <10% nominal constant-factor scheduler (0.9073x-0.9103x, slopes 1.0243/1.1798 >= 1.0), Semaev rank matches Erdos-Renyi hypergraphs (<=0.39% at t=B) while 1D Fokker-Planck errs 12.34%-12.93% at m=3, and C4 correlated-AP walks match Erdos-Renyi null within [0.80, 1.25]x across all 8 cells (640/640 blind DLPs verified; planted_banded up to 39.61x GE and 69.34x Krylov speedup).",
+          "value": 12.3358
+        }
+      ],
+      "problem": "prime_l4c4_diffusive_la",
+      "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 71.4754,
+      "latest": 71.4754,
+      "latest_derived": {},
+      "metric": "suite_wall_s",
+      "points": [
+        {
+          "commit": "26f4d91cef12",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 1,
+          "record": "20261221T1809Z-prime-l4c4-diffusive-la",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L4-C4 unified prime-field IC measurement: L4 Bellman zero-excess stopping is a <10% nominal constant-factor scheduler (0.9073x-0.9103x, slopes 1.0243/1.1798 >= 1.0), Semaev rank matches Erdos-Renyi hypergraphs (<=0.39% at t=B) while 1D Fokker-Planck errs 12.34%-12.93% at m=3, and C4 correlated-AP walks match Erdos-Renyi null within [0.80, 1.25]x across all 8 cells (640/640 blind DLPs verified; planted_banded up to 39.61x GE and 69.34x Krylov speedup).",
+          "value": 71.4754
+        }
+      ],
+      "problem": "prime_l4c4_diffusive_la",
+      "unit": "wall_s"
     },
     {
       "better": "neutral",
