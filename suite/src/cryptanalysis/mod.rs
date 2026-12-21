@@ -192,6 +192,7 @@ pub mod ecc2k130_l12_pack;
 pub mod ecc2k130_l12_packphase;
 pub mod ecc2k130_l12_scalarbox;
 pub mod ecc2k130_l12_gaussbox;
+pub mod ecc2k130_l12_symbolic_net;
 pub(crate) mod ecc2k130_matrix;
 pub mod ecc2k130_pairs;
 pub mod ecc2k130_search;
