@@ -774,13 +774,41 @@ mod tests {
         let (x2, y2) = pts[1].clone();
         assert_ne!(x1, x2, "cross-check points must have distinct x");
 
-        let p = BinaryPoint::Affine { x: x1.clone(), y: y1.clone() };
-        let q = BinaryPoint::Affine { x: x2.clone(), y: y2.clone() };
-        let mut concrete = Ecc2k130Net2::new(&curve, p, q);
-        let mut sym = SymbolicNet::new(a_const);
-        // z1 = x1, z2 = x2 (Stange normalization aliases).
-        let vals = [x1.clone(), y1.clone(), x1.clone(), x2.clone(), y2.clone(), x2.clone()];
+        // Candidate evaluation point sets.  The unreduced determinant
+        // representation carries removable singularities, so some indices'
+        // symbolic denominators vanish at the on-curve pair; fall back to a
+        // random independent F_{2^8} quadruple (deterministic seed).
+        struct Candidate<'a> {
+            label: String,
+            vals: [F2mElement; 6],
+            net: Ecc2k130Net2<'a>,
+        }
+        let mut candidates: Vec<Candidate> = Vec::new();
+        {
+            let p = BinaryPoint::Affine { x: x1.clone(), y: y1.clone() };
+            let q = BinaryPoint::Affine { x: x2.clone(), y: y2.clone() };
+            candidates.push(Candidate {
+                label: "on-curve".to_string(),
+                vals: [x1.clone(), y1.clone(), x1.clone(), x2.clone(), y2.clone(), x2.clone()],
+                net: Ecc2k130Net2::new(&curve, p, q),
+            });
+        }
+        {
+            let rx1 = F2mElement::from_biguint(&BigUint::from(1001u64), 8);
+            let ry1 = F2mElement::from_biguint(&BigUint::from(1002u64), 8);
+            let rx2 = F2mElement::from_biguint(&BigUint::from(1003u64), 8);
+            let ry2 = F2mElement::from_biguint(&BigUint::from(1004u64), 8);
+            let vals = [rx1.clone(), ry1.clone(), rx1.clone(), rx2.clone(), ry2.clone(), rx2.clone()];
+            let p = BinaryPoint::Affine { x: vals[0].clone(), y: vals[1].clone() };
+            let q = BinaryPoint::Affine { x: vals[3].clone(), y: vals[4].clone() };
+            candidates.push(Candidate {
+                label: "random F2^8".to_string(),
+                vals,
+                net: Ecc2k130Net2::new(&curve, p, q),
+            });
+        }
 
+        let mut sym = SymbolicNet::new(a_const);
         let indices: &[(i64, i64)] = &[
             // confluent-determinant base cases with |a|+|b| <= 5 (fast in
             // debug; larger determinants live in the ignored release probe)
@@ -792,9 +820,18 @@ mod tests {
         ];
         for &(ia, ib) in indices {
             let rat = sym.w(ia, ib);
-            let got = eval_ratfn_at(&rat, &vals, &irr);
-            let want = concrete.w(&BigInt::from(ia), &BigInt::from(ib));
-            assert_eq!(got, want, "symbolic net W({},{}) != concrete W({},{})", ia, ib, ia, ib);
+            let mut evaluated = false;
+            for cand in candidates.iter_mut() {
+                if den_vanishes_at(&rat, &cand.vals, cand.net.ctx.irr) {
+                    continue;
+                }
+                let got = eval_ratfn_at(&rat, &cand.vals, cand.net.ctx.irr);
+                let want = cand.net.w(&BigInt::from(ia), &BigInt::from(ib));
+                assert_eq!(got, want, "symbolic net W({},{}) != concrete W({},{}) at {}", ia, ib, ia, ib, cand.label);
+                evaluated = true;
+                break;
+            }
+            assert!(evaluated, "no candidate point avoids the poles at W({}, {})", ia, ib);
         }
     }
 
