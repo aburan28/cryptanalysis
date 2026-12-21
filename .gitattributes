@@ -161,3 +161,9 @@ experiments/chained-transfer-lp-presentation-01/evidence/whole-compiler-source-s
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-checkout-help.txt -whitespace
 
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-sparse-checkout-help.txt -whitespace
+
+# Generated visual artifacts for the six-summand wedge-incidence screen.
+benchmarks/20261221-prime-m6-wedge-incidence/*.pdf binary
+benchmarks/20261221-prime-m6-wedge-incidence/*.svg -whitespace
+research/prime_m6_wedge_incidence_20261221/reports/run-20261221T2104Z/*.pdf binary
+research/prime_m6_wedge_incidence_20261221/reports/run-20261221T2104Z/*.svg -whitespace
