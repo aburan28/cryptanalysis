@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1711Z-prime-trilinear-s3-bsgs-r2",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 50,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9563,6 +9563,98 @@
         }
       ],
       "problem": "ic:relation-phase-threads",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 6.4612,
+      "latest": 6.4612,
+      "latest_derived": {},
+      "metric": "batched_bsgs_fp_mul_over_sqrt_r_k20",
+      "points": [
+        {
+          "commit": "2a44869f7165",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 16,
+          "record": "20261221T1711Z-prime-trilinear-s3-bsgs-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "TRILINEAR-S3-CUBE-ROOT-BSGS (96 coordinate-only [d]G=Q instances across k_bits in {10..20}, 384/384 exact solves) plus core Lean 4 S3ResultantDegree.lean (0 sorry) and Otto audit (402 entries, PASS). Falsifier (< 0.48 F_p field-op exponent on k=12..20) did not fire (0.9523 subproduct, 0.7735 rank3_eval). Cube-root BSGS cuts curve group_ops to ~3*r^{1/3} (exponent 0.3378, 296 vs 1038 BSGS and 2033 rho at k=20), proving why uncharged group-op metrics mislead while the 2*(B-1)^2 resultant degree barrier forces Theta(r^{2/3}) F_p algebra (polylog-normalized exponents 0.7466 and 0.6765, 31.4x-104.6x slower in total F_p ops than batched_bsgs_sqrt's 6.46*sqrt(r) muls and 3.20x speedup over plain_rho_brent at k=20) [pcc:unverified].",
+          "value": 6.4612
+        }
+      ],
+      "problem": "ic:trilinear-s3-bsgs",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.337835,
+      "latest": 0.337835,
+      "latest_derived": {},
+      "metric": "cuberoot_s3_group_ops_exp_10_20",
+      "points": [
+        {
+          "commit": "2a44869f7165",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T1711Z-prime-trilinear-s3-bsgs-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "TRILINEAR-S3-CUBE-ROOT-BSGS (96 coordinate-only [d]G=Q instances across k_bits in {10..20}, 384/384 exact solves) plus core Lean 4 S3ResultantDegree.lean (0 sorry) and Otto audit (402 entries, PASS). Falsifier (< 0.48 F_p field-op exponent on k=12..20) did not fire (0.9523 subproduct, 0.7735 rank3_eval). Cube-root BSGS cuts curve group_ops to ~3*r^{1/3} (exponent 0.3378, 296 vs 1038 BSGS and 2033 rho at k=20), proving why uncharged group-op metrics mislead while the 2*(B-1)^2 resultant degree barrier forces Theta(r^{2/3}) F_p algebra (polylog-normalized exponents 0.7466 and 0.6765, 31.4x-104.6x slower in total F_p ops than batched_bsgs_sqrt's 6.46*sqrt(r) muls and 3.20x speedup over plain_rho_brent at k=20) [pcc:unverified].",
+          "value": 0.337835
+        }
+      ],
+      "problem": "ic:trilinear-s3-bsgs",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.773541,
+      "latest": 0.773541,
+      "latest_derived": {},
+      "metric": "cuberoot_s3_rank3_total_fp_ops_exp_12_20",
+      "points": [
+        {
+          "commit": "2a44869f7165",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 5,
+          "record": "20261221T1711Z-prime-trilinear-s3-bsgs-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "TRILINEAR-S3-CUBE-ROOT-BSGS (96 coordinate-only [d]G=Q instances across k_bits in {10..20}, 384/384 exact solves) plus core Lean 4 S3ResultantDegree.lean (0 sorry) and Otto audit (402 entries, PASS). Falsifier (< 0.48 F_p field-op exponent on k=12..20) did not fire (0.9523 subproduct, 0.7735 rank3_eval). Cube-root BSGS cuts curve group_ops to ~3*r^{1/3} (exponent 0.3378, 296 vs 1038 BSGS and 2033 rho at k=20), proving why uncharged group-op metrics mislead while the 2*(B-1)^2 resultant degree barrier forces Theta(r^{2/3}) F_p algebra (polylog-normalized exponents 0.7466 and 0.6765, 31.4x-104.6x slower in total F_p ops than batched_bsgs_sqrt's 6.46*sqrt(r) muls and 3.20x speedup over plain_rho_brent at k=20) [pcc:unverified].",
+          "value": 0.773541
+        }
+      ],
+      "problem": "ic:trilinear-s3-bsgs",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.952255,
+      "latest": 0.952255,
+      "latest_derived": {},
+      "metric": "cuberoot_s3_subproduct_total_fp_ops_exp_12_20",
+      "points": [
+        {
+          "commit": "2a44869f7165",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 5,
+          "record": "20261221T1711Z-prime-trilinear-s3-bsgs-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "TRILINEAR-S3-CUBE-ROOT-BSGS (96 coordinate-only [d]G=Q instances across k_bits in {10..20}, 384/384 exact solves) plus core Lean 4 S3ResultantDegree.lean (0 sorry) and Otto audit (402 entries, PASS). Falsifier (< 0.48 F_p field-op exponent on k=12..20) did not fire (0.9523 subproduct, 0.7735 rank3_eval). Cube-root BSGS cuts curve group_ops to ~3*r^{1/3} (exponent 0.3378, 296 vs 1038 BSGS and 2033 rho at k=20), proving why uncharged group-op metrics mislead while the 2*(B-1)^2 resultant degree barrier forces Theta(r^{2/3}) F_p algebra (polylog-normalized exponents 0.7466 and 0.6765, 31.4x-104.6x slower in total F_p ops than batched_bsgs_sqrt's 6.46*sqrt(r) muls and 3.20x speedup over plain_rho_brent at k=20) [pcc:unverified].",
+          "value": 0.952255
+        }
+      ],
+      "problem": "ic:trilinear-s3-bsgs",
       "unit": "ratio"
     },
     {
