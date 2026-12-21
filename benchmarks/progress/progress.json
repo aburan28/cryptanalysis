@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0637Z-zhang-zs3-tuple-pruning-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11955,6 +11955,98 @@
         }
       ],
       "problem": "zhang-sphere-sum-common-weight-table-length",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 3.154975,
+      "latest": 3.154975,
+      "latest_derived": {},
+      "metric": "c_readback_3axis_measured",
+      "points": [
+        {
+          "commit": "15bbd35d6614",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T0637Z-zhang-zs3-tuple-pruning-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact deterministic multi-level Fourier tuple-pruning evaluation (ZS3-TUPLE-PRUNING) across A in {2,3,4,5} (B in {5,10,17,26}), g in {1,2} (N_f up to 2.71e15 tuples), plus core Lean 4 TuplePruning.lean (0 sorry, standard axioms only) and Otto 24-run lab (judged refuted, audit 27 entries intact). Falsifier gamma <= 2.2 did not fire: damped-congruence (P_f=24) reads gamma_fe=3.976933 (99.998-100% of N_f kept at eps=2^-20) and integer-resolving Gaussian (sigma=0.5) reads gamma_fe=3.976026, raising the 3-axis PR #2970 candidate from c=2.1213 (131 bits) back to c=3.1550 (339 bits asym / 340 bits tuned) and leaving zero surviving cells in PR #2970's 72-cell lattice strictly below sqrt(6)=2.4495 [pcc:unverified].",
+          "value": 3.154975
+        }
+      ],
+      "problem": "zhang:zs3-tuple-pruning",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 3.976933,
+      "latest": 3.976933,
+      "latest_derived": {},
+      "metric": "gamma_damped_fe_eps20",
+      "points": [
+        {
+          "commit": "15bbd35d6614",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T0637Z-zhang-zs3-tuple-pruning-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact deterministic multi-level Fourier tuple-pruning evaluation (ZS3-TUPLE-PRUNING) across A in {2,3,4,5} (B in {5,10,17,26}), g in {1,2} (N_f up to 2.71e15 tuples), plus core Lean 4 TuplePruning.lean (0 sorry, standard axioms only) and Otto 24-run lab (judged refuted, audit 27 entries intact). Falsifier gamma <= 2.2 did not fire: damped-congruence (P_f=24) reads gamma_fe=3.976933 (99.998-100% of N_f kept at eps=2^-20) and integer-resolving Gaussian (sigma=0.5) reads gamma_fe=3.976026, raising the 3-axis PR #2970 candidate from c=2.1213 (131 bits) back to c=3.1550 (339 bits asym / 340 bits tuned) and leaving zero surviving cells in PR #2970's 72-cell lattice strictly below sqrt(6)=2.4495 [pcc:unverified].",
+          "value": 3.976933
+        }
+      ],
+      "problem": "zhang:zs3-tuple-pruning",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 3.976932,
+      "latest": 3.976932,
+      "latest_derived": {},
+      "metric": "gamma_flat_control_fe_eps20",
+      "points": [
+        {
+          "commit": "15bbd35d6614",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T0637Z-zhang-zs3-tuple-pruning-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact deterministic multi-level Fourier tuple-pruning evaluation (ZS3-TUPLE-PRUNING) across A in {2,3,4,5} (B in {5,10,17,26}), g in {1,2} (N_f up to 2.71e15 tuples), plus core Lean 4 TuplePruning.lean (0 sorry, standard axioms only) and Otto 24-run lab (judged refuted, audit 27 entries intact). Falsifier gamma <= 2.2 did not fire: damped-congruence (P_f=24) reads gamma_fe=3.976933 (99.998-100% of N_f kept at eps=2^-20) and integer-resolving Gaussian (sigma=0.5) reads gamma_fe=3.976026, raising the 3-axis PR #2970 candidate from c=2.1213 (131 bits) back to c=3.1550 (339 bits asym / 340 bits tuned) and leaving zero surviving cells in PR #2970's 72-cell lattice strictly below sqrt(6)=2.4495 [pcc:unverified].",
+          "value": 3.976932
+        }
+      ],
+      "problem": "zhang:zs3-tuple-pruning",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 3.976026,
+      "latest": 3.976026,
+      "latest_derived": {},
+      "metric": "gamma_unit_gaussian_fe_eps20",
+      "points": [
+        {
+          "commit": "15bbd35d6614",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T0637Z-zhang-zs3-tuple-pruning-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact deterministic multi-level Fourier tuple-pruning evaluation (ZS3-TUPLE-PRUNING) across A in {2,3,4,5} (B in {5,10,17,26}), g in {1,2} (N_f up to 2.71e15 tuples), plus core Lean 4 TuplePruning.lean (0 sorry, standard axioms only) and Otto 24-run lab (judged refuted, audit 27 entries intact). Falsifier gamma <= 2.2 did not fire: damped-congruence (P_f=24) reads gamma_fe=3.976933 (99.998-100% of N_f kept at eps=2^-20) and integer-resolving Gaussian (sigma=0.5) reads gamma_fe=3.976026, raising the 3-axis PR #2970 candidate from c=2.1213 (131 bits) back to c=3.1550 (339 bits asym / 340 bits tuned) and leaving zero surviving cells in PR #2970's 72-cell lattice strictly below sqrt(6)=2.4495 [pcc:unverified].",
+          "value": 3.976026
+        }
+      ],
+      "problem": "zhang:zs3-tuple-pruning",
       "unit": "ratio"
     }
   ],
