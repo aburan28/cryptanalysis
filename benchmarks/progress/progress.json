@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261220T2357Z-prime-threeway-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9413,6 +9413,129 @@
         }
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 319.2051,
+      "latest": 319.2051,
+      "latest_derived": {},
+      "metric": "f1_over_f3_cold_ratio",
+      "points": [
+        {
+          "commit": "b1be5828b6d4",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 10,
+          "record": "20261220T2357Z-prime-threeway-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "THREEWAY head-to-head charged comparison on 10 frozen ordinary prime-order curves (p in {100003,131071,262147}, B=12, m=4): P1-P4 confirmed, falsifier did not fire; generic non-IC k-SUM 319.21x cheaper per relation than structural qq-horner-pseudogcd (10/10), descent eligible 0/10, plain Teske-Brent Pollard rho beats all decomposition arms end-to-end (23.27x vs F3 E2E, 7433.46x vs F1 E2E, 10/10), 0 witness failures, 1.000000 A/A parity [pcc:unverified]",
+          "value": 319.2051
+        }
+      ],
+      "problem": "ic:prime-threeway",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 11157174.74,
+      "latest": 11157174.74,
+      "latest_derived": {
+        "value_over_reference": 572.46078
+      },
+      "metric": "family1_structural_cold_ops_per_target",
+      "points": [
+        {
+          "commit": "b1be5828b6d4",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 572.46078
+          },
+          "n": 100,
+          "record": "20261220T2357Z-prime-threeway-r1",
+          "reference": 19489.85,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "THREEWAY head-to-head charged comparison on 10 frozen ordinary prime-order curves (p in {100003,131071,262147}, B=12, m=4): P1-P4 confirmed, falsifier did not fire; generic non-IC k-SUM 319.21x cheaper per relation than structural qq-horner-pseudogcd (10/10), descent eligible 0/10, plain Teske-Brent Pollard rho beats all decomposition arms end-to-end (23.27x vs F3 E2E, 7433.46x vs F1 E2E, 10/10), 0 witness failures, 1.000000 A/A parity [pcc:unverified]",
+          "value": 11157174.74
+        }
+      ],
+      "problem": "ic:prime-threeway",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "family2_descent_eligible_count",
+      "points": [
+        {
+          "commit": "b1be5828b6d4",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 10,
+          "record": "20261220T2357Z-prime-threeway-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "THREEWAY head-to-head charged comparison on 10 frozen ordinary prime-order curves (p in {100003,131071,262147}, B=12, m=4): P1-P4 confirmed, falsifier did not fire; generic non-IC k-SUM 319.21x cheaper per relation than structural qq-horner-pseudogcd (10/10), descent eligible 0/10, plain Teske-Brent Pollard rho beats all decomposition arms end-to-end (23.27x vs F3 E2E, 7433.46x vs F1 E2E, 10/10), 0 witness failures, 1.000000 A/A parity [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:prime-threeway",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 34952.99,
+      "latest": 34952.99,
+      "latest_derived": {
+        "value_over_reference": 1.793395
+      },
+      "metric": "family3_generic_ksum_cold_ops_per_target",
+      "points": [
+        {
+          "commit": "b1be5828b6d4",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 1.793395
+          },
+          "n": 100,
+          "record": "20261220T2357Z-prime-threeway-r1",
+          "reference": 19489.85,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "THREEWAY head-to-head charged comparison on 10 frozen ordinary prime-order curves (p in {100003,131071,262147}, B=12, m=4): P1-P4 confirmed, falsifier did not fire; generic non-IC k-SUM 319.21x cheaper per relation than structural qq-horner-pseudogcd (10/10), descent eligible 0/10, plain Teske-Brent Pollard rho beats all decomposition arms end-to-end (23.27x vs F3 E2E, 7433.46x vs F1 E2E, 10/10), 0 witness failures, 1.000000 A/A parity [pcc:unverified]",
+          "value": 34952.99
+        }
+      ],
+      "problem": "ic:prime-threeway",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 19489.85,
+      "latest": 19489.85,
+      "latest_derived": {},
+      "metric": "rho_plain_brent_ops_per_target",
+      "points": [
+        {
+          "commit": "b1be5828b6d4",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 100,
+          "record": "20261220T2357Z-prime-threeway-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "THREEWAY head-to-head charged comparison on 10 frozen ordinary prime-order curves (p in {100003,131071,262147}, B=12, m=4): P1-P4 confirmed, falsifier did not fire; generic non-IC k-SUM 319.21x cheaper per relation than structural qq-horner-pseudogcd (10/10), descent eligible 0/10, plain Teske-Brent Pollard rho beats all decomposition arms end-to-end (23.27x vs F3 E2E, 7433.46x vs F1 E2E, 10/10), 0 witness failures, 1.000000 A/A parity [pcc:unverified]",
+          "value": 19489.85
+        }
+      ],
+      "problem": "ic:prime-threeway",
       "unit": "count"
     },
     {
