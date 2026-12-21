@@ -1181,6 +1181,12 @@ struct Sweep {
     scratch: Vec<u64>,
 }
 
+#[inline(always)]
+fn cyclic_index(j: usize, m: usize) -> usize {
+    debug_assert!(m > 0 && j < 2 * m);
+    if j >= m { j - m } else { j }
+}
+
 /// Decompose `target` as `α(P_o)` or `α(P_o) + β(P_o')` over the orbit
 /// base, or `None`.  `ops` is charged one per difference prepared: a block
 /// is paid for, its inversion shared, before the first hit in it is found.
@@ -1228,7 +1234,7 @@ fn decompose(
         }
         for start in (0..m).step_by(SWEEP_BLOCK) {
             let len = SWEEP_BLOCK.min(m - start);
-            let rep_at = |i: usize| (rep_off + start + i) % m;
+            let rep_at = |i: usize| cyclic_index(rep_off + start + i, m);
             sweep.den.clear();
             sweep.den.extend((0..len).map(|i| {
                 let d = f.sub(ra.x, fb.reps[rep_at(i)].x);
@@ -3948,6 +3954,22 @@ mod tests {
         // Representatives are distinct orbits.
         let xs: std::collections::HashSet<_> = fb.reps.iter().map(|p| p.x).collect();
         assert_eq!(xs.len(), fb.len());
+    }
+
+    #[test]
+    fn cyclic_index_matches_modulo_at_block_boundaries() {
+        for m in 1..=300usize {
+            for rep_off in [0, 1, m / 2, m - 1] {
+                for start in [0, 1, m / 2, m - 1] {
+                    let len = 256.min(m - start);
+                    for i in [0, 1, len / 2, len - 1].into_iter().filter(|&i| i < len) {
+                        let j = rep_off + start + i;
+                        assert!(j < 2 * m);
+                        assert_eq!(cyclic_index(j, m), j % m, "m={m} j={j}");
+                    }
+                }
+            }
+        }
     }
 
     #[test]

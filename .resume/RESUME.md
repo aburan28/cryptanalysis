@@ -1,31 +1,143 @@
-# Resume: cryptanalysis @ research/prime-field-relation-cheon-lifting-20261211
+# Resume: cryptanalysis @ research/prime-graeffe-membership-20261214
 
 ## Goal
-
-Continue lane 9a with the H-XEDN-4a5b50 Cheon/two-torsion prescribed-lift family: land the completed frozen panel via PR (#2895, cryptanalysis repo), then the documented next experiment — a same-sign/squareclass silent selector that avoids full ordinate-box enumeration on fresh coordinate-only targets and larger-prime held-out cells, retaining exact non-alias and direct-cost gates. Owner instruction 2026-12-14: work this thread; every item lands as a PR.
+Answer the cost question of `LEAD-ICP-shared-coefficient-membership`: is membership of
+*all* roots of a monic polynomial `C` of degree `m` in a Kummer or Dickson tower factor
+base `V = {x in F_p : M_t(x) = c_top}` testable by `t` Graeffe steps in `O(t m^2)` field
+operations, with exact agreement against root-finding and the quotient-ring tower test,
+and does the symbolic (unknown-coefficient) system share the quotient-ring tower's
+degree growth? Prime-field index-calculus workstream, wave 3. Worktree
+`/home/adamburan/work/wt-prime-graeffe-membership-20261214`, branch
+`research/prime-graeffe-membership-20261214`, draft PR
+https://github.com/isogeny-labs/cryptanalysis/pull/2884, Conductor task `T-788`.
 
 ## Lead / hypothesis
-
-H-XEDN-4a5b50 asks whether same-sign squareclasses permit a small exact dependency outside the conditional signed-square independence lemma. The silent-selector hypothesis: for a same-sign arm the box's two divisibility checks collapse to one congruence `det | Delta(j,k)` (Delta = C + B*m + A*s + p*s*m, m=j+k, s=j-k), so one linear solve per s in [-16,16] replaces the 289-cell box per representative pair, exactly (lossless) and cheaper. Design-time check: 18 frozen fixtures + 6,956 rep-pairs brute-force match, zero mismatches.
+Lead source: the orchestrator brief for wave 3 of the prime-field IC workstream
+(`briefs/LEAD_X_GRAEFFE.md`), and the README frozen in
+`research/prime_field_graeffe_membership_20261214/README.md` (commit `ec4cdba21`). The
+adjacent, already-measured lead `research/prime_field_qrs_tower_split_20261213/`
+(PROTOCOL.md section 2, M1) states the native membership test this lead is the cost
+question for: "All roots of `C` lie in `V` iff `C | M_t - c_top` iff the tower `R^(0) = x`,
+`R^(k+1) = (R^(k))^2 (-2) mod C` ends at the constant `c_top`." Hypothesis: the Graeffe
+transform `G(C)(x^2) = (-1)^m C(x) C(-x)` (Kummer step), composed with a Taylor shift
+`x -> x + 2` (Dickson step), decides the same membership in `t` steps and fewer field
+multiplications, and the two symbolic towers share a per-level doubling of total degree in
+the unknown coefficients.
+Confirms the lead: exact agreement on squarefree inputs plus a lower multiplication count.
+Kills the lead: any disagreement with root-finding on a squarefree input (falsifier F1),
+or a per-step cost whose fitted exponent in `m` falls outside `[1.8, 2.2]` (F2).
+Expected genuine gap: the quotient-ring test is *strictly stronger* -- it also enforces
+squarefreeness (`M_t - c_top` is squarefree), which the Graeffe test does not.
+Preregistered as prediction P2 / falsifier F4.
+Closed-form expectation to be checked by measurement (dense counting, cold target):
+`mul_graeffe(m,t) = t (m+1)^2 + m(m+1)/2` for Kummer, plus `t m(m+1)/2` Taylor-shift work
+for Dickson; `mul_qring(m,t) = t (3m^2 - m)/2` in both towers. On the registered panel
+(`m <= 8`, `t <= 8`) that makes the full-convolution Graeffe arm dearer than the
+quotient-ring tower in most cells, so the cost half of the hypothesis may fail even if the
+identity half holds; this is recorded as an expectation only, no number is measured yet.
 
 ## Spec
-
-Frozen selector protocol `research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/` (PROTOCOL.md, PREDICTIONS.json, input.json, seed_manifest.json, FREEZE.json; freeze commit 85c97375b, before outcomes). Source curve y^2=x(x^2-x+16); dev primes 31/43 (equivalence vs box), held-out 59/83 (bridge) and 101/103/107/109 (larger, fresh). All parameters carried over from the frozen panel (t_max=64, 4 representatives, shifts [-8,8], |a|,|b|<=8, base k=min(6,r-1)). Rust capability `suite/src/cryptanalysis/cheon_selector.rs`; thin driver under the research directory. Cost = charged API operations only; no timing.
+Protocol: `research/prime_field_graeffe_membership_20261214/PROTOCOL.md` (frozen before any
+measurement). Seeds: `research/prime_field_graeffe_membership_20261214/SEEDS.json`,
+schema `experiment-seeds/v1`, PRNG splitmix64 v1, root
+`5be2ffb044aff8e0beedaefa15c5121a2690038b5ca281cdd1425aa0d2600327`, child streams derived as
+`SHA256("<stream-name>" || root)`.
+Instances (public synthetic toy fixtures, reused from the adjacent lead so the two are
+comparable): K1 Kummer `p = 12289`, `y^2 = x^3 + 3x + 9`, `n = 12143`; D1 Dickson
+`p = 8191`, `y^2 = x^3 + 3x + 2`, `n = 8219`; K3 hold-out Kummer `p = 40961`, `a = 3`,
+`b` and `n` derived by the binary after the freeze commit.
+Arms: `graeffe` (candidate, full convolution), `graeffe_sym` (supplementary symmetric form,
+not registered), `qring` (strongest existing native baseline, the adjacent lead's test),
+`rootfind` (Cantor-Zassenhaus + per-root tower), and matched same-target negation-map
+Pollard rho in the same binary and process (context anchor only).
+Cost boundary: exact `F_p` mul / inv / add counters inside the membership call, cold per
+call; factor-base construction reported separately and never netted out.
 
 ## State
+Protocol and seeds frozen and committed (`ec4cdba21`, `782ccbc0b`); WIP handoff commit
+`f3e653bb7` carried the crate and the Lean file. Conductor `T-788` claimed, scope
+`dir:research/prime_field_graeffe_membership_20261214` write_exclusive, PR #2884 linked.
+`git config core.hooksPath .githooks` enabled.
+Resumption session (pi, 2026-12-14 19:20 local = 2026-12-15 03:20 UTC onward):
+- Crate `native/graeffe-membership/` builds; 55 unit tests pass; `cargo clippy
+  --all-targets -- -D warnings` is clean. Built with rustc 1.100.1 called directly from
+  `~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin` because the `rustup` proxy
+  binary is missing from `~/.cargo/bin` on this host since about 2026-12-14 16:06 local
+  (every entry there is a dangling symlink); the shared home directory was not modified.
+- Defects found and fixed in the WIP code before any panel cell was run: (1) `poly.rs`
+  skipped zero coefficients, which made every arm's count depend on the planted structure
+  of the input (fixed: dense counting, closed-form costs pinned by unit tests);
+  (2) the Pollard rho arm kept one step table per target, so a restart fell back into the
+  same fruitless negation-map cycle and one unit-test target never solved (fixed: a fresh
+  step table from the `rho` stream at every restart); (3) the symbolic stage only noticed
+  the 120 s / 4 GiB censor after a level finished (fixed: the level is abandoned at the
+  limit, RSS guard at 3 GiB); (4) the msolve parser did not read msolve 0.9.4's real
+  output (fixed, with a unit test on the real format); (5) the msolve stage pinned CPU 22
+  (fixed: `GRAEFE_PIN_CPU`, this session uses CPU 21).
+- `origin/main` (307 commits ahead) merged into the branch; append-only docs kept on both
+  sides; `pcc/ledger.jsonl` re-chained with `tools/pcc/ledger_rebase.py --onto origin/main`
+  (main's 3824 entries as a byte-identical prefix plus this branch's 7 `bypass` records).
+- Lean `lean/GraeffeMembership.lean`: the WIP file does NOT build (five theorems carry
+  `sorryAx` after `grind` gave up, one `unfold` error); it only covers fixed degrees
+  `m = 2, 3, 4`. The brief's general theorem is being written: a minimal polynomial ring in
+  core Lean 4, `G^t(C) = prod (X - rho_i^{2^t})` by induction on `t`, and the membership
+  equivalence over a field.
+- No panel cell had been run by this session before 2026-12-15T03:55Z; **first full run**
+  (commit `cfe253079`, 03:55-04:06 UTC, 11 min): every registered cell ran, 7056 samples, 0
+  disagreements, P1/P2/P5 hold, P3 fails (Graeffe dearer than the quotient-ring tower in
+  78/84 cells, fitted exponent 1.585/1.643), P4 fails in 9 cells; its outputs are kept in
+  `data-run1/` (never committed: over the size threshold; store only).
+- Code then gained the report tables (`src/tables.rs`), the in-product guard and label offsets
+  (commit `7632272ae`); the **second and published run** uses exactly those sources and writes
+  `data/`, `results-summary.json`, `report.svg`, `report.pdf`, `data/tables.md`.
+Raw output lands in
+`research/prime_field_graeffe_membership_20261214/data/` (per-sample JSONL) and
+`results-summary.json`, `report.svg`, `report.pdf`; files over 64 KiB go to the private
+store `isogeny-labs/artifacts` with tracked `.artifacts.json` pointers (S3 is not to be
+relied on, owner direction 2026-12-14).
 
-Selector implemented and run. Frozen-panel regression: the refactored cheon_lift.rs reproduces results.json byte-identically at SHA-256 aced3ff...f229 (the first RelationRecorder pass miscounted non-alias rank — caught by this regression, fixed before any selector run). Selector panel results (SHA-256 f59ef8d4...860a8, two runs byte-identical): all six frozen predictions hold — P1 ordered relation identity on dev cells; P2 selector strictly below box on all six non-vacuous cells (ratios 0.4137-0.7456; p=43: 103,206 vs 175,048); P3 all dependencies same-sign, mixed-arm fallback found none (exercised at p=101); P4 non-alias rank zero everywhere; P5 identical recovery sets (p=101: 5/10, p=103/107: 4/6, p=109: 0/1), coverage incomplete; P6 held_out_promotion=false. Nine new certified dependencies at larger primes (p=101: 1, encoding the base identity 4G=2*(2G); p=103: 4; p=107: 4), all line aliases. Unit controls: 6 selector tests + 12 cheon_lift tests pass; clippy and rustfmt clean on the new files. PR #2895 (draft) carries the landing + this study.
+Resumption (pi finisher, 2026-12-17 17:20 UTC onward): the four commits `4e3ccc186`, `390b24438`,
+`36d72d72e`, `889d9e439` (Lean general theorem, replay-check stage, published run, REPORT.md) were still
+unpushed and an `origin/main` merge was left in progress by the previous session; both were completed and
+pushed. The published run's 4 raw objects had never been committed to the artifacts store (they sat
+untracked in the local clone); they are now in `isogeny-labs/artifacts` study
+`20261216-prime-field-graeffe-membership` (PR #8, merged). `tests/independent_replay.rs` was added
+(no `src/` file changed, so the `source_sha256` pins in `results-summary.json` stay exact). The
+`docs/ACTIVE.md` line is unticked: `conductor check --scope path:docs/ACTIVE.md` exits 3 (T-706 holds
+the path write_exclusive). Decision unchanged: `negative-for-this-protocol`.
 
 ## Next steps
-
-1. Track PR #2895 to merge: CI (suite fmt/clippy/tests, research gate, pcc gate) green -> mark ready + `gh pr merge 2895 --auto --merge`. Pre-existing tree-wide fmt/clippy noise (files identical to origin/main) is reported, not fixed here.
-2. If the owner wants the thread continued after landing: the selector's dense-yield behavior (p=101 ratio 0.73) suggests charging the rational tail too — e.g. early-reject candidates whose (j,k) cannot yield |a|,|b|<=8 dependencies — or moving to larger subgroups (r > 11) where the box's rejection density differs.
-3. Retain limits: original 32-pair corpus not replayed; vacuous cells p=31/p=109 retained; verification cells charged separately; mixed arms out of selector scope by design.
+1. (done 2026-12-17) Concluded the interrupted `origin/main` merge and merged the newer `origin/main`
+   (`fea3250bd`); pushed `5e482235f..fe206c81f`.
+2. (done 2026-12-17) Re-verified without re-running the panel: 59 unit tests + the new
+   `tests/independent_replay.rs` pass, clippy clean, fresh `lake build` 0 errors / 0 `sorryAx` /
+   19 theorems on the standard axioms; every headline number recomputed from the published rows.
+3. (done 2026-12-17) Published the 4 raw objects to `isogeny-labs/artifacts`, study
+   `20261216-prime-field-graeffe-membership` (PR `isogeny-labs/artifacts#8`, merged).
+4. Closing step: lint the PR body (`python3 tools/pcc/pcc.py lint-prose --stdin`), `gh pr edit 2884`,
+   `gh pr ready 2884`, `gh pr merge 2884 --auto --merge`, track to merge (poll about every 10 minutes,
+   up to 90 minutes), then `conductor task done` if the task exists (`T-788` is not found: 404).
 
 ## Runs in flight
-
-None. Panel runs complete (run1 1m35.6s, run2 byte-identical; build 8m56s — both within the frozen budgets of 90m/45m). All raw outputs committed under research/prime_field_relation_next_20261211/cheon_silent_selector_20261214/.
+None. The published run (run 4) and its replay check are complete; no process of this study is running.
 
 ## Stop and success conditions
+Budget: single thread on CPU 21 only (never CPUs 0-3 / 32-35), under 4 GiB RSS, msolve
+timeout 60 s per call, symbolic level abandoned at 120 s wall or 3 GiB RSS; censored cells
+are kept and reported, never dropped or rerun for a better number.
+Success: every registered cell run or censored, with the preregistered predictions P1-P5
+each resolved by measurement and the decision recorded as positive /
+negative-for-this-protocol / obstructed / inconclusive.
+Failure (lead dies): falsifier F1 -- any `graeffe` vs `rootfind` disagreement on a
+squarefree input. Other falsifiers F2-F4 close individual predictions, not the lead.
+Stop rule: no cell is added to the panel after outcomes are seen; no seed is rerolled.
 
-Success = PR #2895 merged with the landing panel, the selector study and the byte-identical frozen regression all in-tree; every result [pcc:unverified]. Stop after merge + session log + ACTIVE.md tick. Any new protocol/corpus/prediction change requires a dated pre-outcome amendment; never substitute the original corpus claim or another 5077.a1 panel.
+## Open questions
+Whether the quotient-ring test's extra strength (it rejects repeated abscissae for free)
+is worth more to the index-calculus pipeline than any multiplication-count difference,
+since the adjacent lead relies on exactly that squarefreeness to kill the `m!` root-ordering
+multiplicity. The membership test is one inner step of relation collection: no end-to-end
+or sub-rho claim follows from any ratio measured here, and no `PCC-*` id is minted (no
+coordinate-input evaluator is built). Prediction P3's fitted `m`-exponent is expected to
+fall below 1.8 on the toy range because the per-step slope is exactly `(m+1)^2`; that
+outcome, if measured, is reported as written, not re-fitted.
