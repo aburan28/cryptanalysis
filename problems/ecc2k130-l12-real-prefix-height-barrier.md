@@ -138,6 +138,34 @@ and verified on scaled and Koblitz controls (see the verified state list).
      confluent determinant formula 3.2 with the denominator divisibility) is
      not yet in the repo — recorded as a follow-up; the Rust test pins the
      computation.
+   - **ACTUAL edge-box recovery-degree growth measured (added 2026-12-21,
+     commit `c216c7ce1d`, diagnostics `edge_box_height_growth_measurement`,
+     `edge_box_height_reference_measurement`, `edge_box_height_min_degree_search`
+     in `ecc2k130_l12_profile_provider.rs`, all ignored, release):** the Lean
+     certificate's worst-case cap bound (~2^224) obscures the ACTUAL recovery
+     degrees, measured on the scaled `F_{2^8}` (`b=2`) curve, order-5 point
+     `P`, `s0=2` columns. (1) **The order-1 `k = 2^(n-1)+1` pattern BREAKS at
+     `n=5`:** first-agreement degrees (`system_evaluate(k) ==
+     project_recover_at_one` at `len=2k+1`, nonzero) are `n=5->13, n=6->18,
+     n=7->22` — near-linear (+4..5 per `n`), not `17/33/65`. (2) **Order-5
+     `n=2`:** converged reference `V*` at `len 151` (checked at `121`); least
+     system degree equal to `V*` is **15** (search lower bound — downward
+     extension pending); the agreement value `18` and the reverted
+     diagnostic's "35" both overestimate — the agreement criterion lags the
+     system criterion because Project converges ~3 degrees later than System.
+     (3) **Order-5 `n=3`:** `V*` converged at `len 161` (checked at `131`);
+     **NO system degree in `[15,45]` equals `V*`** — either the true degree
+     is `>45` (consistent with the reverted ">= 49") or `system_evaluate` is
+     systematically off for `n=3`; high-range search `46..75` pending. (4)
+     **Order-5 `n=4`:** `V*(181)` did NOT converge (`project(151) !=
+     project(181)`), and NO system degree in `[15,50]` equals it — the `n=4`
+     true degree needs `len > 181` (degree `> ~90`); the `51..80` search and
+     a longer-length convergence check are pending. Interpretation: order-5
+     growth is much steeper than order-1 (`n=2 <=15` vs `n=3 >45` vs `n=4
+     >90`), but if the `n=3`/`n=4` degrees land at `~49-65`/`~90-130` the
+     growth is still polynomial, not `2^n`. Open questions: the `s0` scaling
+     (real scale `s0=11` vs scaled `s0=2`), multi-axis box behavior, and
+     whether `system_evaluate` is reliable at all for `n=3` order-5.
   - Full audit logs: `/tmp/lean-check-hasse.log` (Lean, 2026-12-20) and the
     mini-harness sweeps (157 passed, 1 known harness-stub failure) in
     `/tmp/full-sweep2.log`.
@@ -419,3 +447,13 @@ scaled controls already verified.
   the symbolic theta-net evaluator or a Lean structural theorem (recorded as
   the parallel action). Sweep: 200 passed, 1 known harness-stub failure,
   14 ignored.
+- 2026-12-21 (update, latest): actual edge-box recovery-degree growth
+  measured (commit `c216c7ce1d`, PR #2959). The order-1 `2^(n-1)+1` pattern
+  breaks at n=5 (agreement degrees 13/18/22 for n=5/6/7, near-linear).
+  Order-5: n=2 converged reference, least system degree 15 (agreement 18 and
+  the reverted "35" overestimate); n=3 converged reference, NO system degree
+  in [15,45] equals it (degree >45 or system suspect); n=4 reference did not
+  converge at len 181 (degree > ~90). Downward/high-range searches pending
+  (`edge_box_height_min_degree_search`). The cap bound ~2^224 obscures these
+  actual degrees; growth looks polynomial so far, but s0 scaling (real s0=11)
+  and multi-axis behavior are open.
