@@ -24,6 +24,7 @@ use crate::cryptanalysis::ecc2k130_l12_digitboxes::DigitBox;
 use crate::binary_ecc::f2m::F2mElement;
 use crate::cryptanalysis::ecc2k130_l12::F2Ctx;
 use crate::cryptanalysis::ecc2k130_l12_scalar_crt::{box_power_sum_f2m_crt_signed_with_node_and_inverse, box_power_sum_mod_ell_from_exponents, packed_unit_forms};
+use crate::cryptanalysis::ecc2k130_l12_boxfactor::factorized_packed_box_sum_mod_ell;
 
 fn discrete_log_table(ell: u64, gen: u64) -> Vec<u64> {
     let mut out = vec![0u64; ell as usize];
@@ -485,6 +486,38 @@ pub fn scalar_box_sum_crt(
         } else {
             scalar_box_sum_mod_ell(term, *ell, *gen, bases, max_volume)?
         };
+        primes.push(*ell);
+        residues.push(r);
+    }
+    crt_centered(&primes, &residues)
+}
+
+/// Reconstruct a scalar box sum across several auxiliary primes via centered
+/// CRT, using the exact factorized evaluator (connected-component decomposition
+/// of the coupling graph, with closed-form geometric-series handling of
+/// linear-only axes) instead of the f64 Fourier reconstruction.
+///
+/// This is the correct and fast evaluator for real-scale boxes (volume
+/// ~1.3e16).  The Fourier reconstruction accumulates `sum_u wu * S(u)` in f64;
+/// the u=0 frequency alone contributes `wu(0) * S(0) = (sum_j g^j mod ell) *
+/// volume ~ 5050 * 1.3e16 ~ 6.6e19`, far beyond f64's ~15-significant-digit
+/// mantissa, so the low bits that determine the residue mod ell are lost and
+/// the reconstruction can be off by one (measured on the first real N=1 term at
+/// ell=101: Fourier/peel returned 69, exact factorized returned 68).  The
+/// factorized path is exact integer arithmetic modulo ell throughout.
+///
+/// The `generator` in each prime tuple is unused here (the factorized path needs
+/// no discrete-log table); it is accepted for signature parity with
+/// [`scalar_box_sum_crt`] so the two are drop-in interchangeable.
+pub fn scalar_box_sum_crt_factorized(
+    term: &PackedTerm,
+    prime_data: &[(u64, u64, Vec<u64>)],
+) -> Result<num_bigint::BigInt, String> {
+    if prime_data.is_empty() { return Err("no auxiliary primes".into()); }
+    let mut primes = Vec::with_capacity(prime_data.len());
+    let mut residues = Vec::with_capacity(prime_data.len());
+    for (ell, _gen, bases) in prime_data {
+        let r = factorized_packed_box_sum_mod_ell(term, bases, *ell)?;
         primes.push(*ell);
         residues.push(r);
     }
@@ -971,6 +1004,52 @@ mod tests {
         // volume 4 <= 4, so the Gauss-table path runs instead of enumeration.
         let peeled_forced = scalar_box_sum_mod_ell_peeled(&packed, ell, gen, &bases, 4).unwrap();
         assert_eq!(peeled_forced, naive, "peeled CRT reconstruction (Gauss-table path) != naive");
+    }
+
+    /// The factorized CRT entry must reproduce the naive Fourier CRT on a small
+    /// term across several auxiliary primes.  Both paths compute the same box
+    /// sum; the factorized path is exact integer arithmetic and is the correct
+    /// evaluator for real-scale boxes where the f64 Fourier reconstruction loses
+    /// precision.  This test verifies the CRT wiring (factorized per-prime
+    /// evaluator + centered CRT) against the Fourier reference.
+    #[test]
+    fn scalar_box_sum_crt_factorized_matches_naive_on_small_term() {
+        let map = AffineVectorMap::new(
+            vec![BigInt::from(0u8), BigInt::from(0u8)],
+            vec![
+                vec![BigInt::from(1u8), BigInt::from(0u8)],
+                vec![BigInt::from(0u8), BigInt::from(1u8)],
+            ],
+        )
+        .unwrap();
+        let edge = AffineEdgeTerm {
+            ordinary: vec![map.clone()],
+            quotients: vec![],
+            external: vec![],
+        };
+        let packed = pack_edge_term(2, &[2, 2], 1, 3, &edge, &[]).unwrap();
+        let nforms = unit_forms(&packed).len();
+        // Several auxiliary primes; bases are distinct powers of a generator.
+        let primes: Vec<u64> = vec![17, 19, 23, 31];
+        let gens: Vec<u64> = vec![3, 2, 5, 3];
+        let prime_data: Vec<(u64, u64, Vec<u64>)> = primes
+            .iter()
+            .zip(gens.iter())
+            .map(|(&ell, &gen)| {
+                let bases: Vec<u64> = (0..nforms)
+                    .map(|i| {
+                        let mut v = 1u64;
+                        let mut e = (i as u64 * 3 + 1) % (ell - 1);
+                        while e > 0 { v = ((v as u128 * gen as u128) % ell as u128) as u64; e -= 1; }
+                        v
+                    })
+                    .collect();
+                (ell, gen, bases)
+            })
+            .collect();
+        let naive = scalar_box_sum_crt(&packed, &prime_data, 100_000, false).unwrap();
+        let fact = scalar_box_sum_crt_factorized(&packed, &prime_data).unwrap();
+        assert_eq!(naive, fact, "factorized CRT != naive Fourier CRT");
     }
     #[test]
     fn analytic_smoothed_phase_sum_matches_direct_scalar_box() {
