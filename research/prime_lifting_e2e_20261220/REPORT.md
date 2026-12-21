@@ -193,6 +193,29 @@ Evidence and the existing obstruction are updated in
 `crates/prime-field-m3-cdclt/COMPACT_CNF.md` and
 `problems/prime-field-m3-cdclt-implementation.md`.
 
+## Coleman–Lie elliptic-net gauge result
+
+The composite Lie-group track combined formal saturation, single and iterated Coleman integrals, and the
+elliptic-net zero-lattice slope. Existing complex elliptic-log and linear non-anomalous screens were reviewed;
+the new test adds iterated data and explicit wrong-candidate gauge fitting. `suite/src/cryptanalysis/
+lie_coleman_gauge.rs` and `ca-icx lie-coleman-gauge` retain every coordinate target and exact replay.
+
+`[pcc:unverified]` Development on the separate order-13 F7 curve passed its library and CLI controls. Frozen
+F67 reports are byte-identical with SHA-256
+`7b09cf704a9c05d20e260d23c36e63e805d6423595ba02255c71c9d9d0b4646e`. All 52 targets were evaluated with
+zero errors; formal d=5 controls returned 5 and 25 as required.
+
+`[pcc:unverified]` Only 4/52 linear candidates replayed (three nontrivial), and 6/52 quadratic cases had a
+replaying root (five nontrivial). These isolated hits do not recover the panel. Every one of the 2,652 wrong
+candidate/target pairs admitted an exact free formal correction, and all 52 gauge rows completed. Thus the
+local single and iterated functionals did not identify the scalar.
+
+The gauge equation is `u_Q = e u_G + N s_e`; unconstrained `s_e` is computable for every e. Length-two
+Coleman data on the same one-dimensional formal coordinate does not remove this freedom. A canonical curve
+lift alone is insufficient: compatible torsion points, a global dependent lift, or another explicit geometric
+relation must constrain `s_e`. Constructing that relation in charged sub-rho cost remains the only admitted
+continuation of this track. No such construction or sub-rho algorithm was found here.
+
 ## Final qualification
 
 The final semantics-preserving Clippy cleanup changed `a % p == 0` to `a.is_multiple_of(p)` in the new
@@ -232,9 +255,10 @@ Frozen protocols and inputs: `E2E-PROTOCOL.md`, `e2e_p67.json`, `SEEDS.json`,
 `NON-GENERIC-PROTOCOL.md`, `hilbert.json`, `SCALING-PROTOCOL.md`, `hilbert-n12.json`,
 `TENSOR-E2E-PROTOCOL.md`, `tensor_e2e_p5.json`, `TENSOR-SCALING-PROTOCOL.md`, `tensor_e2e_p67.json`,
 `COMPACT-CNF-PROTOCOL.md`, `static_two_chord_s5.json`, `KISSAT-DIAGNOSTIC-PROTOCOL.md`,
-`FUNCTIONAL-CNF-PROTOCOL.md` and `functional_cnf_s5.json` cover the practical CNF screen and functional
-modular-reduction ablation, and `SELECTOR-PROPAGATION-PROTOCOL.md` with
-`SELECTOR-PROPAGATION-INSTRUMENT.json` covers the selector-prioritized native
+`FUNCTIONAL-CNF-PROTOCOL.md`, `functional_cnf_s5.json`, `LIE-COLEMAN-PROTOCOL.md` and
+`lie_coleman_p67.json` cover the practical CNF, functional-reduction and Coleman–Lie screens;
+`SELECTOR-PROPAGATION-PROTOCOL.md` with `SELECTOR-PROPAGATION-INSTRUMENT.json` covers the
+selector-prioritized native
 propagation successor. Raw selector-propagation evidence is under
 `raw/selector-propagation-s5/` and `raw/selector-propagation-qualification/`;
 the `m3-two-chord-prop` binary SHA-256 is

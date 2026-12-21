@@ -137,3 +137,10 @@ rho would remain to be measured.
   for coordinate-only replay and full-cost admission. The registered
   XEDNI-FF-DEG2 proposal remains unrun because its required derived exponent
   below 1/2 is unavailable. Unresolved. [pcc:unverified]
+- **2026-12-20 Coleman–Lie gauge:** the all-target F67 hybrid screen evaluated52 independent coordinate
+  lifts with formal d=5 controls and zero errors. Linear/quadratic replay hit only4/52 and6/52 rows, while
+  every one of2652 wrong candidate/target pairs admitted an exact free formal correction. Single and iterated
+  Coleman functionals on the same one-dimensional formal coordinate therefore did not identify the scalar.
+  This is bounded local evidence, not a proof about global dependent lifts or compatible torsion points.
+  A continuation must supply such a gauge-breaking relation and charge its construction. Raw reports are in
+  `research/prime_lifting_e2e_20261220/raw/lie-coleman-p67/`. `[pcc:unverified]`

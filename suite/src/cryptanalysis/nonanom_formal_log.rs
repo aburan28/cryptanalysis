@@ -42,8 +42,9 @@
 //! recovered ratio is `d + (random unit)` mod `p`, **uniformly random
 //! in `F_p`**.  The attack fails for Hensel lifts.
 //!
-//! Canonical lifts force `T = 0` by construction.  Constructing them
-//! at cryptographic scale is the open hard problem.
+//! Canonical curve lifts alone do not force `T = 0`; compatible canonical/torsion
+//! point lifts or another explicit global relation are required. Constructing
+//! those lifts and bounding their cost is the open hard problem.
 //!
 //! # What this module does
 //!

@@ -101,6 +101,10 @@ controls, exact ranks and two byte-identical reports.
   replay binary `ab0a1754d97b300c53d3cd6aee34c4060fe661ad76566e409cdf2dbf9e5de10e`. Rust1.78 all-target
   check passes; strict Clippy retains five pre-existing library findings and none in the new emitter. No
   functional solver run has occurred. `[pcc:unverified]`
+- Frozen Lie/Coleman F67 reports are byte-identical with SHA-256
+  `7b09cf704a9c05d20e260d23c36e63e805d6423595ba02255c71c9d9d0b4646e`. All52 targets and formal controls
+  completed with zero errors. Linear/quadratic replay hit4/52 and6/52 rows, while all2652 wrong-candidate
+  gauge checks fit. No all-target recovery or sub-rho algorithm resulted. `[pcc:unverified]`
 - `tools/benchrec.py gate` is blocked by the pre-existing integrity exclusion on
   `benchmarks/records/20261104T0352Z-descent-walks-k0n53.json`; HEAD and origin/main have the same blob
   and this branch changes no benchmark files. Do not repair that unrelated record in this branch.
@@ -109,14 +113,11 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Commit/push the qualified Lie/Coleman evaluator, CLI fixture and four NAS qualification logs. Create
-   `LIE-COLEMAN-INSTRUMENT.json/.sha256` binding source, binary
-   `dab8b967af53b7dccf3ba47461a895dd03b492786e4d950b003363a0ca991c0a`, protocol and input.
-2. Run Git checkpoint push/gate, then two frozen F67 reports into `raw/lie-coleman-p67/run1.json` and
-   `run2.json`; require byte-identical bytes.
-3. Inspect formal d=5 controls, all52 target rows/errors, linear/quadratic independent replay and every wrong
-   scalar's gauge fit. Archive raw reports on NAS and update the combined report and PR#3108. Any sub-rho
-   continuation needs an explicit gauge-breaking construction and full-cost derivation.
+1. Commit/push the Lie/Coleman F67 results, raw manifests and combined visual on stacked PR#3145. Preserve
+   parent PR#3108 and the selector-propagation work already on this branch.
+2. Continue only with an explicit gauge-breaking global dependent lift, compatible torsion-point lift or
+   other geometric relation that constrains the formal discrepancy. Require a charged construction and a new
+   coordinate-only full-cost protocol. Do not rerun or tune local single/iterated ratios without that input.
 
 Completed F67 replay commands:
 
@@ -132,11 +133,8 @@ panels remain finite machinery controls, not evidence for the paper's asymptotic
 
 ## Runs in flight
 
-Lie/Coleman final build and focused library/CLI controls pass; Clippy retains41 unrelated findings and none
-in the new module. Development F7 controls exercise12 targets, formal ratios and132 wrong-candidate gauge
-fits. Frozen F67 has not run. Binary SHA-256
-`dab8b967af53b7dccf3ba47461a895dd03b492786e4d950b003363a0ca991c0a`. `[pcc:unverified]`
-No paid job or external pod is active.
+None. Both frozen Lie/Coleman F67 reports completed with formal controls and all gauge checks. Raw objects
+are NAS-verified. No paid job, solver process or external pod is active.
 
 ## Stop and success conditions
 
@@ -154,6 +152,6 @@ matched same-target rho under a separate protocol.
 
 ## Open questions
 
-Does removing free quotient/remainder/carry witnesses make the two-chord circuit practically solvable while
-preserving exact signed model semantics? The current existential encoding timed out under CaDiCaL and Kissat.
-The functional-reduction ablation is the next test; no asymptotic-only substitute is admitted.
+Can an explicit global dependent lift or compatible torsion-point lift constrain the formal discrepancy in
+charged sub-rho time? Local single/iterated Coleman ratios left every wrong F67 candidate gauge-consistent.
+The next algorithm requires that missing geometric relation; no local ratio-only continuation is admitted.

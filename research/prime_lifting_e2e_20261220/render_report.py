@@ -12,6 +12,7 @@ EXPECTED = {
     "hilbert-n12": "2b92124eac00d4e9c7f3d71ae9c2b7c3929c4912febff2843aed74dad5768d1f",
     "tensor-e2e-p5": "fcae09192ddccdb71851f1d109ebd72532c6d2384ff044f110eeae1fa5f14270",
     "tensor-e2e-p67": "276f6ceaddc4158b87674e3bc1bc1f55dfbcb7f542e212f74ee9e3bc4713f634",
+    "lie-coleman-p67": "7b09cf704a9c05d20e260d23c36e63e805d6423595ba02255c71c9d9d0b4646e",
 }
 
 
@@ -139,6 +140,7 @@ def main():
     n12 = load_pair("hilbert-n12")
     tensor5 = load_tensor_pair("tensor-e2e-p5")
     tensor67 = load_tensor_pair("tensor-e2e-p67")
+    lie = load_pair("lie-coleman-p67")
     assert e2e["all_verified"] and e2e["work_complete"]
     assert e2e["targets_evaluated"] == e2e["verified_recoveries"] == 52
     for result, size, rows in ((n8, 8, 240), (n12, 12, 552)):
@@ -175,12 +177,16 @@ def main():
     assert functional["decisions"] == 5145163
     assert functional["conflicts"] == 1771407
     assert functional["propagations"] == 1909254003
+    assert lie["targets_evaluated"] == 52 and lie["error_calls"] == 0
+    assert lie["all_formal_controls_pass"] and lie["all_gauge_checks_pass"]
+    assert lie["linear_verified"] == 4 and lie["quadratic_verified"] == 6
+    assert lie["gauge_wrong_fits_total"] == lie["gauge_expected_wrong_total"] == 2652
 
-    width, height = 1600, 3390
+    width, height = 1600, 3800
     s = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}">',
-        '<rect width="1600" height="3390" fill="#f5f7fb"/>',
+        '<rect width="1600" height="3800" fill="#f5f7fb"/>',
         '<rect width="1600" height="14" fill="#147d92"/>',
     ]
     text(s, 70, 85, "Prime-field lifting: E2E control and relation search", 42, "#132238", 700)
@@ -289,6 +295,17 @@ def main():
     text(s, 105, 3285, f'UNKNOWN at 300s: {functional["decisions"]:,} decisions; {functional["conflicts"]:,} conflicts; {functional["propagations"]:,} propagations.', 21, "#8a4037", 700)
     text(s, 105, 3318, "Fewer decisions/conflicts, more propagations, no SAT. Next: selector-prioritized functional propagation.", 18, "#27344a")
     text(s, 70, 3365, "Sources: COMPACT-CNF / FUNCTIONAL-CNF / KISSAT protocols; raw/static-two-chord-*; raw/functional-two-chord-*", 17, "#637087")
+
+    line(s, 70, 3415, 1530, 3415, "#b8c3d2", 2)
+    text(s, 70, 3470, "Coleman–Lie elliptic-net gauge: no scalar identification", 34, "#132238", 700)
+    text(s, 70, 3505, "Formal saturation + single/iterated Coleman ratios + explicit wrong-candidate corrections", 21, "#5c697d")
+    panel(s, 70, 3540, 1460, 200, "F67 all-target result", "52/52 evaluated | formal controls 5 and 25 pass | zero errors")
+    for i, (value, label) in enumerate([("4 / 52", "linear replay hits"), ("6 / 52", "quadratic replay hits"), ("2,652 / 2,652", "wrong gauge fits")]):
+        xx = 105 + i * 455
+        text(s, xx, 3660, value, 29, "#147d92" if i < 2 else "#8a4037", 700)
+        text(s, xx, 3690, label, 17, "#637087")
+    text(s, 105, 3722, "Isolated hits do not recover the panel. Every wrong candidate admits a free formal correction.", 19, "#8a4037", 700)
+    text(s, 70, 3770, "Next only an explicit gauge-breaking global/torsion relation with charged cost. Raw SHA-256 7b09cf70…b4646e.", 17, "#637087")
     s.append("</svg>")
     svg = ROOT / "REPORT.svg"
     svg.write_text("\n".join(s) + "\n")

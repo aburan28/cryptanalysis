@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="3390" viewBox="0 0 1600 3390">
-<rect width="1600" height="3390" fill="#f5f7fb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="3800" viewBox="0 0 1600 3800">
+<rect width="1600" height="3800" fill="#f5f7fb"/>
 <rect width="1600" height="14" fill="#147d92"/>
 <text x="70" y="85" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="700" fill="#132238" text-anchor="start">Prime-field lifting: E2E control and relation search</text>
 <text x="70" y="128" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172033" text-anchor="start">Exact certificates on a finite control; two bounded nulls for extra low-degree structure</text>
@@ -276,4 +276,18 @@
 <text x="105" y="3285" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#8a4037" text-anchor="start">UNKNOWN at 300s: 5,145,163 decisions; 1,771,407 conflicts; 1,909,254,003 propagations.</text>
 <text x="105" y="3318" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#27344a" text-anchor="start">Fewer decisions/conflicts, more propagations, no SAT. Next: selector-prioritized functional propagation.</text>
 <text x="70" y="3365" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Sources: COMPACT-CNF / FUNCTIONAL-CNF / KISSAT protocols; raw/static-two-chord-*; raw/functional-two-chord-*</text>
+<line x1="70" y1="3415" x2="1530" y2="3415" stroke="#b8c3d2" stroke-width="2"/>
+<text x="70" y="3470" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#132238" text-anchor="start">Coleman–Lie elliptic-net gauge: no scalar identification</text>
+<text x="70" y="3505" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#5c697d" text-anchor="start">Formal saturation + single/iterated Coleman ratios + explicit wrong-candidate corrections</text>
+<rect x="70" y="3540" width="1460" height="200" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="3588" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">F67 all-target result</text>
+<text x="100" y="3618" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">52/52 evaluated | formal controls 5 and 25 pass | zero errors</text>
+<text x="105" y="3660" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#147d92" text-anchor="start">4 / 52</text>
+<text x="105" y="3690" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">linear replay hits</text>
+<text x="560" y="3660" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#147d92" text-anchor="start">6 / 52</text>
+<text x="560" y="3690" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">quadratic replay hits</text>
+<text x="1015" y="3660" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#8a4037" text-anchor="start">2,652 / 2,652</text>
+<text x="1015" y="3690" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">wrong gauge fits</text>
+<text x="105" y="3722" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#8a4037" text-anchor="start">Isolated hits do not recover the panel. Every wrong candidate admits a free formal correction.</text>
+<text x="70" y="3770" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Next only an explicit gauge-breaking global/torsion relation with charged cost. Raw SHA-256 7b09cf70…b4646e.</text>
 </svg>
