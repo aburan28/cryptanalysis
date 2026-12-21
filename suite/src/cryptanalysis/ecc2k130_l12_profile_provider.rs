@@ -311,19 +311,21 @@ pub fn profile_box_resource(
             base *= BigUint::from(ordinary_len);
         }
         if ordinary_len > max_axis { max_axis = ordinary_len; }
-        // One representative mode volume: for the product over q quotient
-        // factors, Gb has the huge b axis while Lt has only K0-dependent axes.
-        let gb_extra = BigUint::from((k0 + 1) as u64)
-            * BigUint::from((k0 + 1) as u64)
-            * BigUint::from(provider.columns.b);
+        let mut term_min = base.clone();
+        let mut term_max = base;
         let lt_vol = BigUint::from(ordinary_len)
             * BigUint::from(k0.max(1) as u64)
             * BigUint::from((k0 + 1) as u64);
-        let term_min = &base * lt_vol.pow(q as u32);
-        let term_max = &base * gb_extra.pow(q as u32);
+        for (bq, _) in &term.quotients {
+            let gb_vol = BigUint::from((k0 + 1) as u64)
+                * BigUint::from((k0 + 1) as u64)
+                * BigUint::from(*bq);
+            max_axis = max_axis.max(*bq);
+            term_min *= gb_vol.clone().min(lt_vol.clone());
+            term_max *= gb_vol.max(lt_vol.clone());
+        }
         min_vol = Some(match min_vol { Some(v) => v.min(term_min), None => term_min });
         max_vol = Some(match max_vol { Some(v) => v.max(term_max), None => term_max });
-        if provider.columns.b > max_axis { max_axis = provider.columns.b; }
     }
     Ok(ProfileBoxResource {
         edge_terms: terms.len(),
