@@ -140,9 +140,14 @@ for kind in isogeny torus; do
   extra=""; [ "$kind" = isogeny ] && extra="--aux-supersingular"
   $B --p 2147483647 --kinds $kind $extra --m 4 --t-min 2 --max-t-m4 4 --max-t 4 \
      --controls tower,null --planted 1 --random 1 --ladder-t none --engine tower \
-     --budget 120 --seed 1347112276 --out data/m4_$kind.jsonl
+     --budget 120 --seed 1347112276 \
+     --out ../research/aux_curve_obstruction_round2_20261221/data/m4_$kind.jsonl
 done
 ```
+
+(Run from `suite/`; the `--out` path writes into this study's `data/` directory.
+The multi-seed robustness and dense-f4 cross-check snippets in round 1's REPORT
+apply unchanged with `--m 4`.)
 
 Data: `data/m4_*.jsonl`, synthesis in `data/synthesis.json` (round-1 m=2,3 data
 lives in `research/aux_curve_isogeny_dickson_conjugacy_20261219/data/`). Figure:
