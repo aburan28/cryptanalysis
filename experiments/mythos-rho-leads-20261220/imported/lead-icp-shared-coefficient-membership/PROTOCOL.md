@@ -50,3 +50,12 @@ them in this directory before any compute, then convert them into a `RESULT.md`.
 ## Result
 
 (pending — create RESULT.md when run)
+
+## Active work elsewhere (2026-12-20)
+
+This record is being worked in another session right now: the Graeffe-membership cost
+question ("is membership of all roots of C in a Kummer/Dickson tower factor base
+testable in t steps?"), branch `research/prime-graeffe-membership-20261214`, draft PR
+isogeny-labs/cryptanalysis#2884, worktree
+`/home/adamburan/work/wt-prime-graeffe-membership-20261214`. Do not start this
+experiment here without checking that thread first.
