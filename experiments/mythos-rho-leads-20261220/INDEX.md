@@ -118,12 +118,23 @@ anyway so the whole non-dead corpus has a home.
   `C4-subexp3-correlated-la/RESULT.md`.
 - **L2 executed 2026-12-21**: paired HornerQuad/QuotDiv report under identical
   conditions; verdict/nsol/qdim agreement on all completed cells (see its RESULT.md).
+- **C1 desk-verified 2026-12-21: obstruction named** — the lifting/xedni height gap
+  has no small-height lift selector in the recovered protocol; next experiment is the
+  r=7..9 height panel. `C1-lifting-height-gap/RESULT.md`.
+- **C2 desk-verified 2026-12-21: smoothness leg measured dead** — cost model built
+  from existing measurements; the smoothness leg is dead at R=1.002, the dependency
+  leg is the cost. `C2-char0-lifting-smoothness/RESULT.md`.
+- **B4 desk-verified 2026-12-21: verified complete/negative** — the LOWDEG-RANK vault
+  caveat is stale (instrument recovered, frozen verdict HOLDS); the gap stays t >= 2
+  joint equidistribution. `B4-lowdeg-t2-equidistribution/RESULT.md`.
 - G0 closed negative for the documented lead family (2026-12-13, `CLOSURE.md`); reopen
   paths are experiments A1 (|V|=2^18 cell), A3/A4 (memory-blocked cells),
   G42 (atlas KEY — now resolved). A2's CM route is now measured closed at 131 bits too.
 - Immediately runnable on this box: C4/C5 recorded kill screens (C5 closed; C4 scoped),
-  L2 (done). Desk experiments remaining: B1 (Lean gaps), B4 (t>=2 equidistribution),
-  C1 (lifting height gap), C2 (char0 smoothness cost model).
+  L2, C1, C2, B4 (all executed/desk-verified above). B1's Lean division-step gap
+  (recorded gap 1) is closed in crypto-lean — `normalForm_division_step` +
+  `curveIdeal_monic`, crypto-lean PR #56, audited 13 theorems / 0 failing / 0 trusted;
+  B1's remaining §9 obligations stay open.
 - Blocked on hardware: A1 (2^18), A3 (130-380 GB), A4 (t~45), L1 admission path (EKS).
 
 ## Provenance
