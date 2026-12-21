@@ -3132,6 +3132,37 @@ impl BinaryInstance {
         }
     }
 
+    /// Increment 18: [`Self::points_with_x`] for a whole batch of
+    /// abscissae with the inversions batched — one field inversion for
+    /// the batch (Montgomery's trick) instead of one chain inversion
+    /// per abscissa.  Identical points: the batched inverse is the same
+    /// field inverse, and `x == 0` takes the same inversion-free
+    /// branch as [`Self::points_with_x`] (the batch leaves it zero).
+    pub fn points_with_x_batch(&self, xs: &[u64]) -> Vec<Vec<FastPoint>> {
+        let f = &self.fast.field;
+        let mut invs = xs.to_vec();
+        f.batch_inv(&mut invs, &mut Vec::new());
+        xs.iter()
+            .zip(&invs)
+            .map(|(&x, &inv)| {
+                if x == 0 {
+                    let y = f.sqr_k(self.b, self.n - 1);
+                    vec![FastPoint::affine(0, y)]
+                } else {
+                    let c = x ^ self.a ^ f.mul(self.b, f.sqr(inv));
+                    match self.artin_schreier.solve(c) {
+                        Some(u) => {
+                            let y = f.mul(x, u);
+                            let p = FastPoint::affine(x, y);
+                            vec![p, self.fast.neg(p)]
+                        }
+                        None => Vec::new(),
+                    }
+                }
+            })
+            .collect()
+    }
+
     pub fn describe(&self) -> serde_json::Value {
         serde_json::json!({
             "name": self.name,
@@ -3741,15 +3772,24 @@ pub fn binary_affine_subspace_factor_base(
     });
     let mut solves = 0u64;
     let first = if offset == 0 { 1 } else { 0 };
-    for idx in first..(1u64 << l) {
-        let mut x = offset;
-        for (j, &e) in basis.iter().enumerate() {
-            if (idx >> j) & 1 == 1 {
-                x ^= e;
+    // Increment 18: batch the inversions — the subspace abscissae are
+    // known ahead, so `points_with_x_batch` (one field inversion for
+    // the whole batch) replaces the per-abscissa chain inversions of
+    // `points_with_x`.  Identical points.
+    let xs: Vec<u64> = (first..(1u64 << l))
+        .map(|idx| {
+            let mut x = offset;
+            for (j, &e) in basis.iter().enumerate() {
+                if (idx >> j) & 1 == 1 {
+                    x ^= e;
+                }
             }
-        }
+            x
+        })
+        .collect();
+    let all_pts = inst.points_with_x_batch(&xs);
+    for (&x, pts) in xs.iter().zip(all_pts) {
         solves += 1;
-        let pts = inst.points_with_x(x);
         if pts.is_empty() {
             continue;
         }
@@ -9130,6 +9170,45 @@ mod tests {
                 .map(|x| points_with_x(&curve, &gf.to_element(x)).len() as u64)
                 .sum::<u64>();
         assert_eq!(binary_point_count(&gf, &ash, a, b), brute);
+    }
+
+    #[test]
+    fn points_with_x_batch_matches_the_per_abscissa_method() {
+        // A Koblitz instance: cheap to construct (known order).
+        let inst = koblitz_instance(1, 19).unwrap();
+        let mut rng = StdRng::seed_from_u64(0xB1A7);
+        let mut xs = vec![0u64];
+        for _ in 0..300 {
+            xs.push(rng.gen::<u64>() & inst.gf.mask);
+        }
+        // The batch covers x = 0 (the inversion-free branch), solvable
+        // abscissae and trace-one (no-solution) ones.
+        let want: Vec<Vec<FastPoint>> =
+            xs.iter().map(|&x| inst.points_with_x(x)).collect();
+        let got = inst.points_with_x_batch(&xs);
+        assert_eq!(got, want, "batched points differ from per-abscissa");
+        // And the factor-base builder built from the batch agrees with
+        // the per-abscissa enumeration it replaced.
+        let basis: Vec<u64> = (0..8).map(|k| 1u64 << k).collect();
+        let fb = binary_affine_subspace_factor_base(&inst, &basis, 0);
+        let mut ref_points: Vec<FastPoint> = Vec::new();
+        let mut ref_abscissae = 0usize;
+        for idx in 1u64..(1u64 << 8) {
+            let mut x = 0u64;
+            for (j, &e) in basis.iter().enumerate() {
+                if (idx >> j) & 1 == 1 {
+                    x ^= e;
+                }
+            }
+            let pts = inst.points_with_x(x);
+            if pts.is_empty() {
+                continue;
+            }
+            ref_abscissae += 1;
+            ref_points.extend(pts);
+        }
+        assert_eq!(fb.points, ref_points);
+        assert_eq!(fb.abscissae, ref_abscissae);
     }
 
     #[test]
