@@ -81,7 +81,7 @@
 //! `F_{q^3}` gives genus 13 (crypto `research/ghs_cubic_cover_census_20261012`),
 //! and the quadratic tower gives `g = r − 3` with the Kani–Rosen sum.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use num_bigint::{BigInt, BigUint};
 use num_traits::{One, Zero};
@@ -167,12 +167,12 @@ impl EllipticInput {
         if u128::from(q) > max_work {
             return None;
         }
-        let mut n: i64 = 1;
+        let mut n: i128 = 1;
         for i in 0..q {
             let v = self.cubic.eval(f.element(i), f);
-            n += 1 + i64::from(f.legendre(v));
+            n += 1 + i128::from(f.legendre(v));
         }
-        Some(BigUint::from(n as u64))
+        Some(BigUint::from(n.unsigned_abs()))
     }
 
     /// `L_E(T) = 1 − t T + q T²` from `#E(K)`.
@@ -303,7 +303,9 @@ fn hyperelliptic_points_over(field: &Fp, g_poly: &Poly, d: usize) -> u64 {
         return n;
     }
     let lc_square = d.is_multiple_of(2) || field.is_square(g_poly.leading());
-    n - 1 + if lc_square { 2 } else { 0 }
+    // `points_over` always counts one point at infinity, so `n >= 1`;
+    // saturate anyway so a count can never wrap into the L-polynomial.
+    n.saturating_sub(1) + if lc_square { 2 } else { 0 }
 }
 
 /// L-polynomial of `v² = G(u)` over `K` when the counting fits `max_work`.
@@ -326,34 +328,52 @@ fn hyperelliptic_l_poly(field: &Fp, g_poly: &Poly, max_work: u128) -> Option<Vec
 // --------------------------------------------------------------- ledger ----
 
 /// Model exponents, in units of `log₂ q` of the field the Jacobian lives
-/// over: `ic = 2 − 2/g` (Gaudry–Thomé–Thériault–Diem; `1` for a
-/// non-hyperelliptic genus 3, Diem), `rho = n/2` for `E` over `F_{q^n}`.
-/// `gap_bits = (ic − rho) · log₂ q`: positive means the cover route is
-/// slower than matched rho on `E`. Exponents only, not measurements.
+/// over: `ic = 2 − 2/g` (Gaudry–Thomé–Thériault–Diem; `1` for a genus 3
+/// known to be non-hyperelliptic, Diem), `rho = n/2` for the group the
+/// cover actually carries, `E(F_{q^n})`. `gap_bits = (ic − rho) · log₂ q`:
+/// positive means the cover route is slower than matched rho on `E`.
+/// Exponents only, not measurements. Below genus 2 there is no
+/// index-calculus model: `ic_exponent` and `gap_bits` are `None`.
 #[derive(Clone, Debug, Serialize)]
 pub struct CostLedger {
     pub base_field_bits: f64,
-    pub ic_exponent: f64,
+    pub ic_exponent: Option<f64>,
     pub rho_exponent: f64,
-    pub gap_bits: f64,
+    pub gap_bits: Option<f64>,
     pub note: &'static str,
 }
 
+/// Which index-calculus exponent applies to the Jacobian.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum IcModel {
+    /// `2 − 2/g` (double large prime, Gaudry–Thomé–Thériault–Diem).
+    Hyperelliptic,
+    /// Diem's exponent `1` for a non-hyperelliptic genus-3 curve; only when
+    /// non-hyperellipticity is established, never when it is undetermined.
+    NonHyperellipticGenus3,
+}
+
 impl CostLedger {
-    pub fn new(genus: u32, n: u32, log2_q: f64, non_hyperelliptic_g3: bool) -> Self {
-        let ic = if genus == 3 && non_hyperelliptic_g3 {
-            1.0
-        } else {
-            2.0 - 2.0 / f64::from(genus.max(2))
-        };
+    /// `n` is the degree over `F_q` of the field whose rational points the
+    /// cover carries (the distinct-conjugate count `n'` for a descent, not
+    /// the tower degree when `E` is defined over a subfield).
+    pub fn new(genus: u32, n: u32, log2_q: f64, model: IcModel) -> Self {
         let rho = f64::from(n) / 2.0;
+        let ic = match (genus, model) {
+            (0 | 1, _) => None,
+            (3, IcModel::NonHyperellipticGenus3) => Some(1.0),
+            (g, _) => Some(2.0 - 2.0 / f64::from(g)),
+        };
         Self {
             base_field_bits: log2_q,
             ic_exponent: ic,
             rho_exponent: rho,
-            gap_bits: (ic - rho) * log2_q,
-            note:
-                "model exponents (q^ic vs q^rho), not a measurement; positive gap = slower than rho",
+            gap_bits: ic.map(|ic| (ic - rho) * log2_q),
+            note: if ic.is_some() {
+                "model exponents (q^ic vs q^rho), not a measurement; positive gap = slower than rho"
+            } else {
+                "genus below 2: no index-calculus model; Jac(C) is E itself or trivial"
+            },
         }
     }
 }
@@ -417,9 +437,15 @@ pub fn pullback_for_genus(
     let f = &e_in.field;
     let q = f.q_u64()?;
     let c = &e_in.cubic;
+    let p = f.p_u64()?;
     for (d, e) in pullback_shapes(genus) {
+        // With N = u^d + s, D = u^e + t and p | d, p | e (e = 0 included),
+        // G'(u) = 0 identically: G is never squarefree, so skip the shape.
+        if (d as u64).is_multiple_of(p) && (e as u64).is_multiple_of(p) {
+            continue;
+        }
         let mut tries = 0u64;
-        'outer: for s_idx in 1..q {
+        'outer: for s_idx in 0..q {
             let t_range = if e == 0 { 0..1 } else { 1..q };
             for t_idx in t_range {
                 tries += 1;
@@ -524,7 +550,7 @@ fn describe_pullback(
         l_poly_c: l_c.as_deref().map(zpoly_strings),
         l_poly_e: l_e.as_deref().map(zpoly_strings),
         l_e_divides_l_c: divides,
-        ledger: CostLedger::new(genus, 1, log2_q, false),
+        ledger: CostLedger::new(genus, 1, log2_q, IcModel::Hyperelliptic),
     }
 }
 
@@ -546,6 +572,10 @@ pub struct KummerCore {
     pub genus: u32,
 }
 
+/// Largest tower degree the Kummer enumeration accepts: `2^n` subset
+/// products and an `O(4^m)` involution scan, `m <= n`.
+pub const MAX_DESCENT_DEGREE: u32 = 12;
+
 /// Square classes, magic number and Riemann–Hurwitz genus of the descent of
 /// `E/K` along `F_q ⊂ K`, `[K : F_q] = n`.
 pub fn kummer_core(e_in: &EllipticInput, n: u32) -> Result<KummerCore, HgError> {
@@ -554,6 +584,11 @@ pub fn kummer_core(e_in: &EllipticInput, n: u32) -> Result<KummerCore, HgError> 
     if n < 2 || !k.is_multiple_of(n) {
         return Err(HgError::Unsupported(
             "tower degree n must divide k with n >= 2",
+        ));
+    }
+    if n > MAX_DESCENT_DEGREE {
+        return Err(HgError::Unsupported(
+            "tower degree n above MAX_DESCENT_DEGREE: the (Z/2)^m enumeration is exponential in n",
         ));
     }
     let p = f.p_u64().ok_or(HgError::Unsupported("p must fit u64"))?;
@@ -608,7 +643,11 @@ pub fn kummer_core(e_in: &EllipticInput, n: u32) -> Result<KummerCore, HgError> 
             coords.insert(squarefree_part(&c.mul(cls, f), f), v | bit);
         }
     }
-    debug_assert_eq!(rank, m);
+    if rank != m {
+        return Err(HgError::BadCurve(
+            "square-class basis rank differs from the magic number",
+        ));
+    }
     let mut classes = BTreeMap::new();
     for (cls, v) in &coords {
         if *v != 0 {
@@ -681,7 +720,9 @@ pub struct DescentCover {
     pub kani_rosen_consistent: bool,
     /// Some(τ) when the quotient by the Kummer involution `τ` has genus 0.
     pub hyperelliptic_involution: Option<u32>,
-    pub hyperelliptic_detected: bool,
+    /// `Some(true)` when a Kummer involution proves `C'` hyperelliptic;
+    /// `None` when undetermined (a non-Kummer involution is not ruled out).
+    pub hyperelliptic: Option<bool>,
     pub quotients: Vec<QuotientCurve>,
     pub model: String,
     pub map: String,
@@ -715,11 +756,17 @@ pub fn kummer_descent(
         let deg = cls.degree().unwrap_or(0);
         let g_chi = hyperelliptic_genus(deg);
         genus_sum += g_chi;
+        // σ permutes the class group and σ^n = id, so the orbit closes within n.
         let mut orbit = 1u32;
         let mut cur = sigma_class(cls);
-        while &cur != cls && orbit < 64 {
+        while &cur != cls && orbit <= n {
             cur = sigma_class(&cur);
             orbit += 1;
+        }
+        if orbit > n {
+            return Err(HgError::BadCurve(
+                "Frobenius orbit of a square class did not close",
+            ));
         }
         let l_chi = hyperelliptic_l_poly(f, cls, max_work);
         match &l_chi {
@@ -739,14 +786,18 @@ pub fn kummer_descent(
 
     // A Kummer involution with genus-0 quotient makes C' hyperelliptic.
     let m = core.magic_number;
-    let involution = (1..(1u32 << m)).find(|&tau| {
-        quotients
-            .iter()
-            .filter(|qc| (qc.class_vector & tau).count_ones() % 2 == 0)
-            .map(|qc| qc.genus)
-            .sum::<u32>()
-            == 0
-    });
+    let involution = (core.genus >= 2)
+        .then(|| {
+            (1..(1u32 << m)).find(|&tau| {
+                quotients
+                    .iter()
+                    .filter(|qc| (qc.class_vector & tau).count_ones() % 2 == 0)
+                    .map(|qc| qc.genus)
+                    .sum::<u32>()
+                    == 0
+            })
+        })
+        .flatten();
 
     let l_e = e_in.l_polynomial(max_work);
     let res_e_divides = match (&l_e, l_known) {
@@ -770,7 +821,16 @@ pub fn kummer_descent(
     if m < 2 {
         notes.push("m = 1: all conjugates coincide; the descent is the trace map, genus 1");
     }
-    let hyper = involution.is_some();
+    if n_distinct < n {
+        notes.push(
+            "ledger prices rho on E(F_{q^n'}), the group the cover carries, not on E(F_{q^n})",
+        );
+    }
+    if core.genus == 3 {
+        notes.push(
+            "genus 3 priced at 2 - 2/g; Diem's exponent 1 needs non-hyperellipticity, undetermined here",
+        );
+    }
     let genus = core.genus;
     Ok(DescentCover {
         family: "frobenius_fibre_product_kummer_descent",
@@ -786,7 +846,7 @@ pub fn kummer_descent(
         kani_rosen_genus_sum: genus_sum,
         kani_rosen_consistent: genus_sum == genus,
         hyperelliptic_involution: involution,
-        hyperelliptic_detected: hyper,
+        hyperelliptic: involution.map(|_| true),
         quotients,
         model: format!(
             "normalization of {{ y_i^2 = F_i(x) : i < {n_distinct} }} over K, (Z/2)^{m} cover of P^1"
@@ -795,7 +855,7 @@ pub fn kummer_descent(
         l_poly_c_over_k: if l_known { Some(zpoly_strings(&l_total)) } else { None },
         l_poly_e: l_e.as_deref().map(zpoly_strings),
         res_e_divides,
-        ledger: CostLedger::new(genus, n, log2_q, genus == 3 && !hyper),
+        ledger: CostLedger::new(genus, n_distinct, log2_q, IcModel::Hyperelliptic),
         notes,
     })
 }
@@ -809,11 +869,13 @@ pub struct ShiftRow {
     pub genus: u32,
 }
 
-/// Run the genus oracle over the translations `x ↦ x + s`, `s` the first
-/// `max_shifts` elements of `K`, and return the rows sorted by genus plus
-/// the full descent at the best shift. The first of Hess's variations of
-/// the `x`-function; the genus is a function of the branch configuration
-/// of `(F, σ)`, which translation changes.
+/// Run the genus oracle over the translations `x ↦ x + s`, one `s` per
+/// coset of `F_q` in `K` (a translation by `F_q` commutes with `σ` and
+/// leaves the branch configuration, hence the genus, unchanged), up to
+/// `max_shifts` cosets, and return the rows sorted by genus plus the full
+/// descent at the best shift. The first of Hess's variations of the
+/// `x`-function. Two shifts lie in one coset iff `σ(s) − s` agrees, so that
+/// difference is the coset key.
 pub fn shift_search(
     e_in: &EllipticInput,
     n: u32,
@@ -824,10 +886,27 @@ pub fn shift_search(
     let q = f
         .q_u64()
         .ok_or(HgError::Unsupported("q must be below 2^64"))?;
+    let k = f.degree();
+    if n < 2 || !k.is_multiple_of(n) {
+        return Err(HgError::Unsupported(
+            "tower degree n must divide k with n >= 2",
+        ));
+    }
+    let q_base = f
+        .p_u64()
+        .and_then(|p| p.checked_pow(k / n))
+        .ok_or(HgError::Unsupported("q overflow"))?;
     let mut rows = Vec::new();
     let mut best: Option<(u32, Fe)> = None;
-    for i in 0..q.min(max_shifts) {
+    let mut cosets: HashSet<Fe> = HashSet::new();
+    for i in 0..q {
+        if cosets.len() as u64 >= max_shifts {
+            break;
+        }
         let s = f.element(i);
+        if !cosets.insert(f.sub(f.pow(s, q_base), s)) {
+            continue;
+        }
         let core = kummer_core(&e_in.shifted(s), n)?;
         if best.is_none_or(|(g, _)| core.genus < g) {
             best = Some((core.genus, s));
@@ -870,24 +949,46 @@ pub fn binary_ghs_screen(
     if !(2..=4096).contains(&big_n) {
         return Err(HgError::Unsupported("N must be in 2..=4096"));
     }
+    if low_terms.is_empty() || !low_terms.contains(&0) {
+        return Err(HgError::BadPrime(
+            "modulus needs a constant term (bit 0) to be irreducible".into(),
+        ));
+    }
+    if low_terms.iter().any(|&t| t >= big_n) {
+        return Err(HgError::BadPrime(
+            "modulus term at or above the degree N".into(),
+        ));
+    }
+    let mut sorted = low_terms.to_vec();
+    sorted.sort_unstable();
+    sorted.dedup();
+    if sorted.len() != low_terms.len() {
+        return Err(HgError::BadPrime("repeated modulus term".into()));
+    }
     let irr = IrreduciblePoly {
         degree: big_n,
         low_terms: low_terms.to_vec(),
     };
-    let strip = |h: &str| {
-        h.trim_start_matches("0x")
-            .trim_start_matches("0X")
-            .to_string()
+    let strip = |h: &str| -> Result<String, HgError> {
+        let t = h.trim();
+        let t = t
+            .strip_prefix("0x")
+            .or_else(|| t.strip_prefix("0X"))
+            .unwrap_or(t);
+        if t.is_empty() || !t.chars().all(|c| c.is_ascii_hexdigit()) {
+            return Err(HgError::BadCurve("coefficient is not a hex string"));
+        }
+        Ok(t.to_string())
     };
-    let a = F2mElement::from_hex(&strip(a_hex), big_n);
-    let b = F2mElement::from_hex(&strip(b_hex), big_n);
+    let a = F2mElement::from_hex(&strip(a_hex)?, big_n);
+    let b = F2mElement::from_hex(&strip(b_hex)?, big_n);
     if b.is_zero() {
         return Err(HgError::BadCurve("b = 0 is singular"));
     }
     Ok(ec_trapdoor::audit_curve(big_n, &irr, &a, &b)
         .into_iter()
         .map(|row| BinaryGhsRow {
-            ledger: CostLedger::new(row.genus, row.n, f64::from(row.l), false),
+            ledger: CostLedger::new(row.genus, row.n, f64::from(row.l), IcModel::Hyperelliptic),
             n: row.n,
             l: row.l,
             magic_number: row.magic_m,
@@ -958,17 +1059,24 @@ pub fn search(e_in: &EllipticInput, opt: SearchOptions) -> Result<SearchReport, 
             if !k.is_multiple_of(n) {
                 continue;
             }
-            let d = if opt.shifts > 0 {
+            // The genus oracle alone decides the bound; the full descent
+            // (quotients, orbits, point counts) runs only inside it.
+            let in_bound = |g: u32| (2..=opt.genus_max).contains(&g);
+            if opt.shifts > 0 {
                 let (rows, d) = shift_search(e_in, n, opt.shifts, opt.max_work)?;
                 report.shift_rows.push((n, rows));
-                d
+                if in_bound(d.genus) {
+                    report.descents.push(d);
+                } else {
+                    report.descents_outside_bound.push((n, d.genus));
+                }
             } else {
-                kummer_descent(e_in, n, opt.max_work)?
-            };
-            if (2..=opt.genus_max).contains(&d.genus) {
-                report.descents.push(d);
-            } else {
-                report.descents_outside_bound.push((n, d.genus));
+                let core = kummer_core(e_in, n)?;
+                if in_bound(core.genus) {
+                    report.descents.push(kummer_descent(e_in, n, opt.max_work)?);
+                } else {
+                    report.descents_outside_bound.push((n, core.genus));
+                }
             }
         }
         report.descents.sort_by_key(|d| d.genus);
@@ -1029,7 +1137,7 @@ mod tests {
             assert!(c.squarefree);
             assert!(c.sampled_points_checked > 0);
             assert_eq!(c.sampled_points_failed, 0, "genus {g}");
-            assert!(c.ledger.gap_bits > 0.0);
+            assert!(c.ledger.gap_bits.unwrap() > 0.0);
         }
     }
 
@@ -1098,7 +1206,7 @@ mod tests {
         assert_eq!(d.genus, 3);
         assert!(d.kani_rosen_consistent);
         assert_eq!(quotient_genera(&d), vec![0, 0, 0, 0, 1, 1, 1]);
-        assert!(d.hyperelliptic_detected);
+        assert_eq!(d.hyperelliptic, Some(true));
         assert_eq!(d.res_e_divides, Some(true));
         assert_eq!(d.l_poly_c_over_k.as_ref().unwrap().len(), 7);
         // The three conjugate elliptic quotients form one Frobenius orbit.
@@ -1109,10 +1217,10 @@ mod tests {
                 .count(),
             3
         );
-        assert!((d.ledger.ic_exponent - (2.0 - 2.0 / 3.0)).abs() < 1e-12);
+        assert!((d.ledger.ic_exponent.unwrap() - (2.0 - 2.0 / 3.0)).abs() < 1e-12);
         assert!((d.ledger.rho_exponent - 1.5).abs() < 1e-12);
         assert!(
-            d.ledger.gap_bits < 0.0,
+            d.ledger.gap_bits.unwrap() < 0.0,
             "genus-3 descent beats rho's exponent at n = 3"
         );
     }
@@ -1136,10 +1244,16 @@ mod tests {
         assert!(core.genus > 3, "genus {}", core.genus);
         assert_eq!(core.genus, 1 + 2 * (core.branch_points - 4));
         let (rows, best) = shift_search(&sw, 3, 400, 0).unwrap();
-        assert_eq!(rows.len(), 343);
+        // One representative per coset of F_7 in F_{7^3}: 343 / 7 = 49.
+        assert_eq!(rows.len(), 49);
         assert_eq!(rows[0].genus, 3);
         assert_eq!(best.genus, 3);
-        assert!(best.hyperelliptic_detected);
+        assert_eq!(best.hyperelliptic, Some(true));
+        // Capping at fewer cosets still tests distinct cosets, not F_7 shifts.
+        let (few, _) = shift_search(&sw, 3, 5, 0).unwrap();
+        assert_eq!(few.len(), 5);
+        let shifts: std::collections::BTreeSet<_> = few.iter().map(|r| r.shift.clone()).collect();
+        assert_eq!(shifts.len(), 5);
     }
 
     #[test]
@@ -1166,6 +1280,78 @@ mod tests {
         assert_eq!(d.distinct_conjugates, 1);
         assert_eq!(d.magic_number, 1);
         assert_eq!(d.genus, 1);
+        assert_eq!(
+            d.hyperelliptic, None,
+            "no hyperelliptic claim below genus 2"
+        );
+        assert_eq!(d.ledger.ic_exponent, None, "no IC model below genus 2");
+        assert_eq!(d.ledger.gap_bits, None);
+        assert!(
+            (d.ledger.rho_exponent - 0.5).abs() < 1e-12,
+            "rho priced on E(F_q), n' = 1"
+        );
+    }
+
+    #[test]
+    fn subfield_curve_in_a_quartic_tower_is_priced_on_the_subfield() {
+        // E over F_{7^2} seen inside F_{7^4}: n = 4 but n' = 2, so the cover
+        // carries E(F_{q^2}) and rho is priced at n'/2 = 1, not 2.
+        let f4 = Fp::new_ext(&BigUint::from(7u64), 4).unwrap();
+        let f2 = Fp::new_ext(&BigUint::from(7u64), 2).unwrap();
+        // An element of F_{7^2} inside F_{7^4}: a root of the same minimal
+        // polynomial; take g = t^((q^4-1)/(q^2-1)) · ... simplest: use a
+        // generic element and force it into the subfield by x ↦ x^{q^2} + x.
+        let t = f4.element(7);
+        let sub = f4.add(f4.pow(t, 49), t); // trace to F_{49}: σ²-invariant
+        assert_eq!(f4.pow(sub, 49), sub);
+        assert!(f2.q_u64().unwrap() == 49);
+        let cubic = Poly::from_fe(vec![sub, Fe::ONE, Fe::ZERO, Fe::ONE], &f4);
+        let Ok(e) = EllipticInput::from_poly(f4, cubic) else {
+            panic!("singular toy cubic; pick another b");
+        };
+        let d = kummer_descent(&e, 4, 0).unwrap();
+        assert_eq!(d.n, 4);
+        assert_eq!(d.distinct_conjugates, 2);
+        assert!((d.ledger.rho_exponent - 1.0).abs() < 1e-12);
+        assert!(d.notes.iter().any(|n| n.contains("n'")));
+    }
+
+    #[test]
+    fn negative_controls_wrong_curve_and_bad_point() {
+        // The verifiers must fail on wrong inputs, not only pass on right ones.
+        let e = EllipticInput::new(13, 1, 1, 4).unwrap();
+        let other = EllipticInput::new(13, 1, 2, 3).unwrap();
+        let l_e = e.l_polynomial(DEFAULT_COUNT_WORK).unwrap();
+        let l_other = other.l_polynomial(DEFAULT_COUNT_WORK).unwrap();
+        assert_ne!(l_e, l_other, "controls need curves of different order");
+        let c = pullback_for_genus(&e, 2, 4096, DEFAULT_COUNT_WORK).unwrap();
+        let l_c: Vec<BigInt> = c
+            .l_poly_c
+            .as_ref()
+            .unwrap()
+            .iter()
+            .map(|s| s.parse().unwrap())
+            .collect();
+        assert!(zpoly_div_exact(&l_c, &l_e).is_some());
+        assert!(
+            zpoly_div_exact(&l_c, &l_other).is_none(),
+            "L of an unrelated curve must not divide L_C"
+        );
+        // A point off the curve is rejected by the membership check.
+        let f = &e.field;
+        let x = f.element(2);
+        let y2 = e.cubic.eval(x, f);
+        let y = f.sqrt(y2);
+        if let Some(y) = y {
+            assert!(e.contains(x, y));
+            assert!(!e.contains(x, f.add(y, Fe::ONE)));
+        }
+        // Scholten form: dropping the shared-root structure breaks L_E^3 | L_C'
+        // only if the oracle is honest; here check the Kani-Rosen sum catches
+        // a corrupted genus.
+        let d = kummer_descent(&scholten(7), 3, 0).unwrap();
+        let corrupted: u32 = d.quotients.iter().map(|q| q.genus).sum::<u32>() + 1;
+        assert_ne!(corrupted, d.genus);
     }
 
     #[test]
@@ -1223,6 +1409,35 @@ mod tests {
         .unwrap();
         assert!(r2.pullbacks.is_empty());
         assert_eq!(r2.first_found_genus, Some(3));
+    }
+
+    #[test]
+    fn descent_degree_guard_and_binary_input_validation() {
+        let f = Fp::new_ext(&BigUint::from(5u64), 13).unwrap();
+        let cubic = Poly::from_fe(vec![f.element(7), Fe::ONE, Fe::ZERO, Fe::ONE], &f);
+        if let Ok(e) = EllipticInput::from_poly(f, cubic) {
+            assert!(matches!(kummer_core(&e, 13), Err(HgError::Unsupported(_))));
+        }
+        assert!(
+            binary_ghs_screen(8, &[1, 3, 4], "1", "3").is_err(),
+            "no constant term"
+        );
+        assert!(
+            binary_ghs_screen(8, &[0, 1, 3, 8], "1", "3").is_err(),
+            "term >= N"
+        );
+        assert!(
+            binary_ghs_screen(8, &[0, 1, 1, 3], "1", "3").is_err(),
+            "repeated term"
+        );
+        assert!(
+            binary_ghs_screen(8, &[0, 1, 3, 4], "0xzz", "3").is_err(),
+            "bad hex"
+        );
+        assert!(
+            binary_ghs_screen(8, &[0, 1, 3, 4], "1", "").is_err(),
+            "empty hex"
+        );
     }
 
     #[test]

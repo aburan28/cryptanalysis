@@ -56,7 +56,17 @@ pub struct CoverArgs {
 }
 
 pub fn run(args: &CoverArgs) -> Result<Value, String> {
+    let binary_flags = args.binary_n.is_some()
+        || args.binary_irr.is_some()
+        || args.a_hex.is_some()
+        || args.b_hex.is_some();
     if args.p == 2 {
+        if args.a.is_some() || args.b.is_some() || args.cubic.is_some() || args.k != 1 {
+            return Err(
+                "--p 2 is the binary screen: it takes --binary-n, --binary-irr, --a-hex, --b-hex only"
+                    .into(),
+            );
+        }
         let n = args.binary_n.ok_or("--binary-n is required with --p 2")?;
         let irr = args
             .binary_irr
@@ -83,6 +93,9 @@ pub fn run(args: &CoverArgs) -> Result<Value, String> {
                 "no model constructed; MMT descent condition (8) not checked here",
             ],
         }));
+    }
+    if binary_flags {
+        return Err("--binary-n, --binary-irr, --a-hex and --b-hex need --p 2".into());
     }
     let e = match (&args.cubic, args.a, args.b) {
         (Some(c), _, _) => {
@@ -155,7 +168,7 @@ pub fn display(report: &Value) {
                 d["magic_number"],
                 d["branch_points"],
                 d["genus"],
-                d["hyperelliptic_detected"],
+                d["hyperelliptic"],
                 d["kani_rosen_consistent"],
                 d["res_e_divides"],
                 d["ledger"]["gap_bits"].as_f64().unwrap_or(f64::NAN)
