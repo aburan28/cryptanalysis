@@ -94,6 +94,8 @@ enum Action {
     TorsionMillerGauge(TorsionMillerGaugeArgs),
     /// Evaluate logarithmic-index periodic EDS values and compare them with Miller K2.
     PeriodicEdsGauge(TorsionMillerGaugeArgs),
+    /// Screen quadratic EDS diagonal and first-deformation relations with exact controls.
+    DeformationEdsGauge(TorsionMillerGaugeArgs),
     /// Collect and verify source relations from supplied direct Weierstrass lifts.
     XedniRelations(XedniRelationsArgs),
     /// Compare bounded lift availability and exact relation yield by global rank.
@@ -675,6 +677,23 @@ fn periodic_eds_gauge_cmd(args: &TorsionMillerGaugeArgs) -> Result<Value, String
     }))
 }
 
+fn deformation_eds_gauge_cmd(args: &TorsionMillerGaugeArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: torsion_miller_gauge::deformation_eds::DeformationEdsConfig =
+        serde_json::from_slice(&bytes)
+            .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = torsion_miller_gauge::deformation_eds::run_deformation_eds_gauge(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "deformation-eds-gauge",
+        "status": "complete",
+        "scope": "bounded quadratic diagonal/deformation EDS relation diagnostic; explicit polynomial replay and fresh coordinate-only cost admission are required for any algorithm claim",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
 fn xedni_coordinate_control_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
     let bytes =
         std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
@@ -1196,6 +1215,7 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::LieColemanGauge(a)) => lie_coleman_gauge_cmd(a),
         Some(Action::TorsionMillerGauge(a)) => torsion_miller_gauge_cmd(a),
         Some(Action::PeriodicEdsGauge(a)) => periodic_eds_gauge_cmd(a),
+        Some(Action::DeformationEdsGauge(a)) => deformation_eds_gauge_cmd(a),
         Some(Action::XedniRelations(a)) => xedni_relations_cmd(a),
         Some(Action::XedniRankControl(a)) => xedni_rank_control_cmd(a),
         Some(Action::Run(a)) => run_cmd(a, cli.json),

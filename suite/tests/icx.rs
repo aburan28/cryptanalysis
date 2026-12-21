@@ -263,6 +263,20 @@ fn periodic_eds_gauge_cli_checks_coordinate_identity() {
 }
 
 #[test]
+fn deformation_eds_gauge_cli_has_exact_controls() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/deformation_eds_p67.json"
+    );
+    let v = run_json(&["deformation-eds-gauge", "--input", fixture]);
+    assert_eq!(v["operation"], "deformation-eds-gauge");
+    assert_eq!(v["result"]["screen_admitted"], true);
+    assert_eq!(v["result"]["targets_evaluated"], 51);
+    assert_eq!(v["result"]["all_controls_pass"], true);
+    assert_eq!(v["result"]["sub_rho_gate_pass"], false);
+}
+
+#[test]
 fn xedni_coordinate_control_cli_visits_every_nonzero_target() {
     let fixture = concat!(
         env!("CARGO_MANIFEST_DIR"),
