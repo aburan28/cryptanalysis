@@ -1363,4 +1363,91 @@ mod tests {
         assert_eq!(fact, direct);
     }
 
+    /// Completeness check: does `factorized_packed_box_sum_mod_ell` handle every
+    /// real N=1 packed term, or does it error on some?  The factorized path
+    /// errors ("component too large") when a NON-linear-only connected component
+    /// of the coupling graph has volume > 2e6; linear-only single axes (zero
+    /// self-quadratic term) are handled by the geometric series at any length.
+    /// This iterates every real N=1 packed term (both prefix shifts, all digit
+    /// boxes) and reports the component structure, so we know whether a fallback
+    /// evaluator is needed for real-scale boxes.  It only builds the terms and
+    /// inspects the coupling graph — it does not evaluate any box sum.
+    #[test]
+    #[ignore]
+    fn real_profile_factorized_completeness_check() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use num_bigint::BigUint;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
+
+        let mut total_terms = 0usize;
+        let mut error_terms = 0usize;
+        let mut max_nonlinear_component_vol: u128 = 0;
+        let mut linear_only_huge = 0usize;
+        for shift in [PrefixShift::Zero, PrefixShift::MinusE2] {
+            for (bi, bx) in boxes.iter().enumerate() {
+                let terms = provider.packed_terms_for_box(shift, bx).unwrap();
+                for t in &terms {
+                    total_terms += 1;
+                    let forms = unit_forms(t);
+                    let n = t.axes.len();
+                    let mut is_fixed = vec![false; n];
+                    for i in 0..n { if t.axes[i].len == 1 { is_fixed[i] = true; } }
+                    let free: Vec<usize> = (0..n).filter(|&i| !is_fixed[i]).collect();
+                    let mut adj = vec![vec![false; n]; n];
+                    for &i in &free {
+                        for &j in &free {
+                            if i == j { continue; }
+                            if forms.iter().any(|f| !f.q[i][j].is_zero() || !f.q[j][i].is_zero()) {
+                                adj[i][j] = true;
+                            }
+                        }
+                    }
+                    let mut seen = vec![false; n];
+                    for &start in &free {
+                        if seen[start] { continue; }
+                        let mut comp = Vec::new();
+                        let mut stack = vec![start];
+                        seen[start] = true;
+                        while let Some(u) = stack.pop() {
+                            comp.push(u);
+                            for &v in &free {
+                                if !seen[v] && adj[u][v] { seen[v] = true; stack.push(v); }
+                            }
+                        }
+                        let linear_only = comp.len() == 1
+                            && forms.iter().all(|f| f.q[comp[0]][comp[0]].is_zero());
+                        let vol: u128 = comp.iter().map(|&i| t.axes[i].len as u128).product();
+                        if linear_only {
+                            if vol > 2_000_000 { linear_only_huge += 1; }
+                        } else {
+                            max_nonlinear_component_vol = max_nonlinear_component_vol.max(vol);
+                            if vol > 2_000_000 {
+                                error_terms += 1;
+                                eprintln!(
+                                    "shift={:?} box {bi}: component {:?} (axes {:?}) volume {} would ERROR",
+                                    shift, comp,
+                                    comp.iter().map(|&i| t.axes[i].len).collect::<Vec<u64>>(),
+                                    vol,
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        eprintln!(
+            "real N=1 factorized completeness: total_terms={total_terms} would-error={error_terms} \
+             linear-only-huge-components={linear_only_huge} max-nonlinear-component-volume={max_nonlinear_component_vol}",
+        );
+    }
+
 }
