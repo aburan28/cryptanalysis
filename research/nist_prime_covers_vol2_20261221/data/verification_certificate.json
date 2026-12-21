@@ -17,9 +17,17 @@
     "data/lead6_deg4_cover_bench.json": "b749c37c8bcb7e1575a026eded2a530712ebc0ebbf3a51fcade7f6fa3cecb796",
     "data/lead7_velu_chains.json": "23e47feadced1c93dbc30887fc155e2cfce14974178133236d8f783b869c8422",
     "data/lead8_lpoly_cert.json": "1ec555b2b29d4fdb745ccf6c0a17fd2af0dee193d080d3f9c8c4a7068aedceb2",
-    "data/lead9_genus3_cyclic_audit.json": "d6079125e3414d459be9a3f672c1f3dedebdd49cee86f182c7d6f7724a899e86"
+    "data/lead9_genus3_cyclic_audit.json": "d6079125e3414d459be9a3f672c1f3dedebdd49cee86f182c7d6f7724a899e86",
+    "data/lead10_rust_scaling_bench.json": "6314e9ddfe8a4fd9764701ce173de3c2ac132e0c3d9450ec7bb946622a702419",
+    "data/lead11_twist_factordb.json": "5f586eff4d50917d4bd734ffb49ec67c775ee347b62c6be87988a6590daf4e16",
+    "data/lead12_psi78.json": "4a12a17c1dc86f7e006f8c4282635aae50857c353e8cad3445fe3867a7f3d40b"
   },
   "lead7_velu_steps_verified": 23,
   "lead8_fp2_lpoly_splits_verified": 3,
-  "lead9_genus3_instances_audited": 16
+  "lead9_genus3_instances_audited": 16,
+  "lead10_rust_cargo_test": "PASS (1/1, release)",
+  "lead10_rust_paired_solves": 48,
+  "lead10_rank_ceiling_configs_verified": 12,
+  "lead11_twists_factordb_checked": 5,
+  "lead12_psi78_curves_certified": 5
 }
