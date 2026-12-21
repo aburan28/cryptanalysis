@@ -35,7 +35,7 @@ $ pi_(2,4)(X, Y) = ( (P_4(X))/((X^2 - 1)^2),quad (H_3(X) Y)/((X^2 - 1)^3) ). $
 
 == Small-Prime Companion-Curve $(4,4)$-Splitting Certification
 
-To certify that Theorem 2.1 produces genuine primitive $(4,4)$-split Jacobians $op("Jac")(C_(2,"deg4")) tilde.op E times E^((4)')$ (and not $(2,2)$- or $(3,3)$-degeneracies), we count $\#C_2(bb(F)_p)$ on four small prime curves $y^2 = x^3 - 3x + b$ and verify $a_p(E^((4)')) = a_p(C_2) - a_p(E) equiv a_p(E) (mod 4)$, $a_p(E^((4)')) != plus.minus a_p(E)$, and $upright("SL")_2(bb(F)_p)$-invariance of the Mestre--Igusa transvectant invariants:
+To certify that Theorem 2.1 produces genuine primitive $(4,4)$-split Jacobians $op("Jac")(C_(2,"deg4")) tilde.op E times E^((4)')$ (and not $(2,2)$- or $(3,3)$-degeneracies), we count $\# C_2(bb(F)_p)$ on four small prime curves $y^2 = x^3 - 3x + b$ and verify $a_p(E^((4)')) = a_p(C_2) - a_p(E) equiv a_p(E) (mod 4)$, $a_p(E^((4)')) != plus.minus a_p(E)$, and $upright("SL")_2(bb(F)_p)$-invariance of the Mestre--Igusa transvectant invariants:
 
 #table(
   columns: (auto, auto, auto, auto, auto, auto, auto, auto),
@@ -307,7 +307,7 @@ Factoring all 10 certified degree-4 $(4,4)$-split sextics $F_6(X)$ over $bb(F)_p
 
 == Lead 5: Complete 8-Node P-224 3-Volcano & 30 Certified 8-Step $X_0(ell^8)$ Towers
 
-Mapping the complete 3-isogeny connected component of P-224 ($v_3(Delta_pi) = 3$) certifies a 2-node ramified crater (`j0 <-> j_crater`, each of degree 4) with 3 descending floor leaves (`deg = 1`) hanging off each crater node (**8 nodes total**). Across all 5 NIST curves, all **30** 8-step $X_0(ell^8)$ Elkies walks (up to $ell = 31$) are loop-free (`9` distinct $j$-invariants, $Phi_ell(j_k, j_(k-1)) equiv 0 (mod p)$ verified for all 240 edges).
+Mapping the complete 3-isogeny connected component of P-224 ($v_3(Delta_pi) = 3$) certifies a 2-node ramified crater (`j0 <-> j_crater`, each of degree 4) with 3 descending floor leaves (`deg = 1`) hanging off each crater node (*8 nodes total*). Across all 5 NIST curves, all *30* 8-step $X_0(ell^8)$ Elkies walks (up to $ell = 31$) are loop-free (`9` distinct $j$-invariants, $Phi_ell(j_k, j_(k-1)) equiv 0 (mod p)$ verified for all 240 edges).
 
 ```
 P-224 Crater Node 0 (deg=4): 0xc55630164a29a17b465f4a532fa010aabe1ffc9fdea639fc47307d75
@@ -332,16 +332,72 @@ Using Theorem 2.1 covers $C_(2,"deg4"): Y^2 = F_6(X) -> E$, a single Cantor redu
 
 *Verdict (`DOMINATED_MECHANISM / SCOPED_NEGATIVE`):* All `16/16` coordinate-only targets solve and match Arm A on replay, confirming exact $[4]R$ pushforward with infinity cancellation; smoothness remains strictly generic (`1.19x` at 10-bit, `0.81x` at 12-bit) and cost is dominated by Pollard $rho$ by $515 times -> 4418 times$.
 
-= Appendix A: Independent Replay Verification Certificate (Leads 1--6)
 
-All algebraic identities, Richelot obstructions, 8-step modular towers, P-224 volcano edges, and empirical ECDLP outputs were independently re-verified from serialized JSON by `scripts/verify_all.py` and `scripts/verify_pari.gp`:
+= Wave 3 Parallel Extensions: Leads 7, 8 & 9
+
+== Lead 7: Exact Vélu $ell^k$-Isogeny Curve Chains & Base-Point Transport
+
+Computing explicit Vélu curve models $(A_k, B_k)$, kernel polynomials $h_k(x)$, and pushed-forward base points $G_k = (phi_k compose dots compose phi_1)(G) in E_k(bb(F)_p)$ across *23 certified steps* on all five NIST prime curves verifies `[n]G_k == O` (`23/23` `on_ok = 1`, `ord_ok = 1`). Ramified 2-cycles ($ell = 5$ on P-192/256/521, $ell = 3$ on P-256) explicitly return to the original $j$-invariant at step 2 with scaled Weierstrass model.
+
+#table(
+  columns: (auto, auto, auto, auto, auto, 1fr),
+  inset: 3.5pt, align: center,
+  [*Curve*], [*$ell$*], [*Step $k$*], [*$deg h_k$*], [*$[n]G_k=O$*], [*$j(E_k)$ (prefix)*],
+
+  [*P-192*], [5], [1], [2], [PASS], [`0x15c7ce9d3f6f3efc7855e672...`],
+  [*P-192*], [5], [2], [2], [PASS], [`0xfe40fc48ef4b5633d091b1a2...`],
+  [*P-192*], [5], [3], [2], [PASS], [`0x15c7ce9d3f6f3efc7855e672...`],
+  [*P-224*], [3], [1], [1], [PASS], [`0x43048c83bb7d2335649775f3...`],
+  [*P-224*], [3], [2], [1], [PASS], [`0x8d84bcdb06b7c8cb0c97b696...`],
+  [*P-224*], [3], [3], [1], [PASS], [`0x43048c83bb7d2335649775f3...`],
+  [*P-256*], [3], [1], [1], [PASS], [`0x85726f0ba76c40b5df1df6c8...`],
+  [*P-256*], [3], [2], [1], [PASS], [`0x1198954424ebb0f8479de431...`],
+  [*P-256*], [3], [3], [1], [PASS], [`0x85726f0ba76c40b5df1df6c8...`],
+  [*P-256*], [5], [1], [2], [PASS], [`0x44ea33bc96fd18c2cb5d1269...`],
+  [*P-256*], [5], [2], [2], [PASS], [`0x1198954424ebb0f8479de431...`],
+  [*P-256*], [5], [3], [2], [PASS], [`0x44ea33bc96fd18c2cb5d1269...`],
+  [*P-256*], [11], [1], [5], [PASS], [`0x1e83ce42e311c91e26e53422...`],
+  [*P-256*], [11], [2], [5], [PASS], [`0xc0ec50b574b7a87606e413e3...`],
+  [*P-256*], [11], [3], [5], [PASS], [`0x2fd45326c0e79b1f679ac624...`],
+  [*P-384*], [19], [1], [9], [PASS], [`0x5c41a4629955eed756c9114c...`],
+  [*P-384*], [19], [2], [9], [PASS], [`0x3d40720fb4d155664ccc7948...`],
+  [*P-521*], [5], [1], [2], [PASS], [`0x196feeeedea7da948204c399...`],
+  [*P-521*], [5], [2], [2], [PASS], [`0x10dec9284c5dafd5ade693a4...`],
+  [*P-521*], [5], [3], [2], [PASS], [`0x196feeeedea7da948204c399...`],
+  [*P-521*], [7], [1], [3], [PASS], [`0x6aa6b66b1766ed50c44f8833...`],
+  [*P-521*], [7], [2], [3], [PASS], [`0xc40713bf4b23f2fca2006133...`],
+  [*P-521*], [7], [3], [3], [PASS], [`0x2150600859383f35300c3a1a...`],
+)
+
+
+== Lead 8: Exact $bb(F)_(p^2)$ $L$-Polynomial Certification of $(4,4)$-Split Jacobians
+
+To certify full $L$-polynomial factorization $L_(C_(2,"deg4"))(T) = L_E(T) L_(E^((4)'))(T)$ (both linear $s_1$ and quadratic $s_2$ coefficients), we count $\# C_2(bb(F)_p)$ and $\# C_2(bb(F)_(p^2))$ directly over $bb(F)_(p^2)$:
+
+#table(
+  columns: (auto, auto, auto, auto, auto, auto, auto, auto),
+  inset: 4pt, align: center,
+  [*$p$*], [*$b$*], [*$a_p(E)$*], [*$a_p(E')$*], [*$(a_p-a_p') mod 4$*], [*$N_2$ (obs)*], [*$N_2$ (pred)*], [*Exact Split*],
+
+  [103], [3], [4], [-4], [0], [10990], [10990], [PASS],
+  [107], [1], [-12], [12], [0], [11590], [11590], [PASS],
+  [113], [3], [-6], [18], [0], [12862], [12862], [PASS],
+)
+
+
+== Lead 9: Coordinate-Only Genus-3 Cyclic Degree-3 Cover Audit ($C_(3,"deg3"): Z^3 = y - lambda_G x - c_0$)
+
+Across all 16 pre-committed 10- and 12-bit NIST-form instances (32,000 coordinate-only samples), the Theorem 1.10 genus-3 cyclic degree-3 tangent cover exhibits exact lift rate `0.3519` for $p equiv 1 (mod 3)$ (theoretical $1/3$) and `0.9992` for $p equiv 2 (mod 3)$ (theoretical $1.0$). Secant-line hits on $C_(3,"deg3")$ (`2428`) form a strict subset of direct hits on $E$ (`2701`) with zero smoothness enhancement (`DOMINATED_MECHANISM / SCOPED_NEGATIVE`).
+
+= Appendix A: Independent Replay Verification Certificate (Leads 1--9)
 
 ```
 Status:                        ALL_PASS
-Verified UTC:                  2026-12-21T16:54:08Z
+Verified UTC:                  2026-12-21T16:58:06Z
 PARI/GP Algebraic/Tower Checks: 416 passed, 0 failed
-Lead 3 Output-Root Verified:   True (70 scalars replayed)
-Lead 6 Output-Root Verified:   True (16 scalars replayed)
+Lead 7 Velu Chain Steps:       23/23 PASS ([n]G_k = O)
+Lead 8 F_(p^2) L-Poly Splits:  3/3 PASS
+Lead 9 Genus-3 Instances:      16 audited
 Total ECDLP Replays Verified:  86/86
 SHA-256 data/lead1_covers_44_55.json: 72f806f4c4c9fb390cc53ef33135d54c86e9da4f8dbd3acd66627c44eddfe71f
 SHA-256 data/lead2_towers.json: 5d76c52890cbec9feae91bce582d2aab273d6370421ebc2286a0da618091b283
@@ -349,4 +405,7 @@ SHA-256 data/lead2_factordb.json: 3748eeeccf8095471295b21b0e929535b542fbd3c00699
 SHA-256 data/lead3_pure_ic_cover_bench.json: 0372f87deea366b72f0bea1b9f70dafba246343c17ff23d4d77dd756f2ae835a
 SHA-256 data/lead4_5_richelot_towers.json: 4b49f94e58dfffe94a46c2292deac3937c47259449773c2d07db9ba676de11ce
 SHA-256 data/lead6_deg4_cover_bench.json: b749c37c8bcb7e1575a026eded2a530712ebc0ebbf3a51fcade7f6fa3cecb796
+SHA-256 data/lead7_velu_chains.json: 23e47feadced1c93dbc30887fc155e2cfce14974178133236d8f783b869c8422
+SHA-256 data/lead8_lpoly_cert.json: 1ec555b2b29d4fdb745ccf6c0a17fd2af0dee193d080d3f9c8c4a7068aedceb2
+SHA-256 data/lead9_genus3_cyclic_audit.json: d6079125e3414d459be9a3f672c1f3dedebdd49cee86f182c7d6f7724a899e86
 ```
