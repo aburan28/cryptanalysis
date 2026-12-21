@@ -11,8 +11,12 @@
 //! the emitted JSONL with `... -- replay replay.jsonl`.
 
 use cryptanalysis_suite::cryptanalysis::optimized_pdp_evaluator::{
-    pollard_rho_solve, solve_linear_mod_n, verify_linear_certificate, verify_rho_witness,
-    Curve as LibCurve, MontFp, Ops as LibOps, Point as LibPoint, RhoSymmetry,
+    a2_aff_triple_mont, a2_proj_triple_mont, b_polynomials_mont, bootstrap_paired_ratio_ci,
+    coset_factor_base, eliminant_c2_eval, holm_bonferroni_adjust, horner_eval_quartic_mont,
+    horner_quartic_mont, macaulay_split_diagnostics, pollard_rho_solve, resultant_mont,
+    s3_from_symmetric_invariants, s3_mont, solve_linear_mod_n, verify_linear_certificate,
+    verify_rho_witness, BootstrapRatioCi, Curve as LibCurve, FactorBase as LibFactorBase, MontFp,
+    MontFpN, MultiOps, Ops as LibOps, Point as LibPoint, RhoSymmetry,
 };
 use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha20Rng;
@@ -22,6 +26,7 @@ use std::env;
 use std::error::Error;
 use std::fmt;
 use std::fs;
+use std::hint::black_box;
 use std::io::{self, Write};
 use std::path::Path;
 use std::time::Instant;
@@ -2532,6 +2537,382 @@ fn run_pilot_ladder() -> Result<PilotReport, ExperimentError> {
     })
 }
 
+// ---------------------------------------------------------------------------
+// Multi-limb (L=2 127-bit, L=4 256-bit secp256k1 & P-256) component benchmarks
+// and growing-rung multi-replicate natural-target ladder (b = 10..20) with
+// polynomial-structure C1-C6 arms and bootstrap 95% CIs + Holm-Bonferroni.
+// ---------------------------------------------------------------------------
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+struct LimbComponentRow {
+    field_label: String,
+    limbs: usize,
+    suffix_len: usize,
+    reps: usize,
+    a0_ns_per_triple: f64,
+    a1_ns_per_triple: f64,
+    a2_proj_ns_per_triple: f64,
+    a2_aff_ns_per_triple: f64,
+    a2_aff_vs_a1_geom: f64,
+    a2_aff_vs_a1_ci_lo: f64,
+    a2_aff_vs_a1_ci_hi: f64,
+    a2_proj_vs_a1_geom: f64,
+    a2_proj_vs_a1_ci_lo: f64,
+    a2_proj_vs_a1_ci_hi: f64,
+    a0_ops_per_triple: [u64; 5],
+    a1_ops_per_triple: [u64; 5],
+    a2_proj_ops_per_triple: [u64; 5],
+    a2_aff_ops_per_triple: [u64; 5],
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+struct LimbBenchReport {
+    format: String,
+    scope: String,
+    evidence_class: String,
+    rows: Vec<LimbComponentRow>,
+}
+
+fn bench_limb_field<const L: usize>(
+    field_label: &str,
+    fp: MontFpN<L>,
+    curve_a_u64: u64,
+    curve_b_u64: u64,
+    suffix_len: usize,
+    reps: usize,
+) -> LimbComponentRow {
+    let curve_a = fp.from_u64(curve_a_u64);
+    let curve_b = fp.from_u64(curve_b_u64);
+    let mut setup_ops = MultiOps::default();
+    let four_b = fp.double(fp.double(curve_b, &mut setup_ops), &mut setup_ops);
+    let a_sq = fp.square(curve_a, &mut setup_ops);
+
+    let x1 = fp.from_u64(17);
+    let x2 = fp.from_u64(31);
+    let xr = fp.from_u64(53);
+    let s3_a = s3_mont(fp, curve_a, four_b, x1, x2, &mut setup_ops);
+    let (b2, b1, b0) = b_polynomials_mont(fp, curve_a, curve_b, a_sq, xr, &mut setup_ops);
+    let quartic = horner_quartic_mont(fp, s3_a, b2, b1, b0, &mut setup_ops);
+
+    let xs: Vec<[u64; L]> = (0..suffix_len)
+        .map(|k| fp.from_u64(101 + (k as u64) * 19))
+        .collect();
+    let taus: Vec<[[u64; L]; 2]> = (0..suffix_len)
+        .map(|k| {
+            [
+                fp.from_u64(701 + (k as u64) * 29),
+                fp.from_u64(907 + (k as u64) * 37),
+            ]
+        })
+        .collect();
+    let u_proj = [fp.from_u64(12345), fp.from_u64(67891)];
+    let v_proj = fp.from_u64(54321);
+    let rho_aff = [fp.from_u64(11111), fp.from_u64(22222)];
+
+    let mut a0_times = Vec::with_capacity(reps);
+    let mut a1_times = Vec::with_capacity(reps);
+    let mut a2p_times = Vec::with_capacity(reps);
+    let mut a2a_times = Vec::with_capacity(reps);
+    let mut r_aff_a1 = Vec::with_capacity(reps);
+    let mut r_proj_a1 = Vec::with_capacity(reps);
+
+    let mut a0_ops_sample = MultiOps::default();
+    let mut a1_ops_sample = MultiOps::default();
+    let mut a2p_ops_sample = MultiOps::default();
+    let mut a2a_ops_sample = MultiOps::default();
+
+    for rep in 0..reps {
+        let mut ops0 = MultiOps::default();
+        let t0 = Instant::now();
+        let mut hits0 = 0u64;
+        for &xk in &xs {
+            let s3_b = s3_mont(fp, curve_a, four_b, black_box(xk), xr, &mut ops0);
+            let res = resultant_mont(fp, s3_a, s3_b, &mut ops0);
+            if fp.equal(res, fp.zero(), &mut ops0) {
+                hits0 += 1;
+            }
+        }
+        black_box(hits0);
+        let ns0 = t0.elapsed().as_nanos() as f64 / suffix_len as f64;
+
+        let mut ops1 = MultiOps::default();
+        let t1 = Instant::now();
+        let mut hits1 = 0u64;
+        for &xk in &xs {
+            if horner_eval_quartic_mont(fp, &quartic, black_box(xk), &mut ops1) {
+                hits1 += 1;
+            }
+        }
+        black_box(hits1);
+        let ns1 = t1.elapsed().as_nanos() as f64 / suffix_len as f64;
+
+        let mut ops2p = MultiOps::default();
+        let t2p = Instant::now();
+        let mut hits2p = 0u64;
+        for &tau in &taus {
+            if a2_proj_triple_mont(fp, u_proj, v_proj, black_box(tau), &mut ops2p) {
+                hits2p += 1;
+            }
+        }
+        black_box(hits2p);
+        let ns2p = t2p.elapsed().as_nanos() as f64 / suffix_len as f64;
+
+        let mut ops2a = MultiOps::default();
+        let t2a = Instant::now();
+        let mut hits2a = 0u64;
+        for &tau in &taus {
+            if a2_aff_triple_mont(fp, rho_aff, black_box(tau), &mut ops2a) {
+                hits2a += 1;
+            }
+        }
+        black_box(hits2a);
+        let ns2a = t2a.elapsed().as_nanos() as f64 / suffix_len as f64;
+
+        if rep == 0 {
+            a0_ops_sample = ops0;
+            a1_ops_sample = ops1;
+            a2p_ops_sample = ops2p;
+            a2a_ops_sample = ops2a;
+        }
+        a0_times.push(ns0.max(0.01));
+        a1_times.push(ns1.max(0.01));
+        a2p_times.push(ns2p.max(0.01));
+        a2a_times.push(ns2a.max(0.01));
+        r_aff_a1.push(ns2a.max(0.01) / ns1.max(0.01));
+        r_proj_a1.push(ns2p.max(0.01) / ns1.max(0.01));
+    }
+
+    let ci_aff: BootstrapRatioCi = bootstrap_paired_ratio_ci(&r_aff_a1, 2000, 0xA2AF).unwrap();
+    let ci_proj: BootstrapRatioCi = bootstrap_paired_ratio_ci(&r_proj_a1, 2000, 0xA290).unwrap();
+    let mean = |v: &[f64]| v.iter().sum::<f64>() / v.len() as f64;
+    let per = |o: MultiOps| {
+        let d = suffix_len as u64;
+        [o.m / d, o.s / d, o.a / d, o.i / d, o.e / d]
+    };
+
+    LimbComponentRow {
+        field_label: field_label.into(),
+        limbs: L,
+        suffix_len,
+        reps,
+        a0_ns_per_triple: (mean(&a0_times) * 100.0).round() / 100.0,
+        a1_ns_per_triple: (mean(&a1_times) * 100.0).round() / 100.0,
+        a2_proj_ns_per_triple: (mean(&a2p_times) * 100.0).round() / 100.0,
+        a2_aff_ns_per_triple: (mean(&a2a_times) * 100.0).round() / 100.0,
+        a2_aff_vs_a1_geom: (ci_aff.geom_mean_ratio * 1000.0).round() / 1000.0,
+        a2_aff_vs_a1_ci_lo: (ci_aff.ci_low * 1000.0).round() / 1000.0,
+        a2_aff_vs_a1_ci_hi: (ci_aff.ci_high * 1000.0).round() / 1000.0,
+        a2_proj_vs_a1_geom: (ci_proj.geom_mean_ratio * 1000.0).round() / 1000.0,
+        a2_proj_vs_a1_ci_lo: (ci_proj.ci_low * 1000.0).round() / 1000.0,
+        a2_proj_vs_a1_ci_hi: (ci_proj.ci_high * 1000.0).round() / 1000.0,
+        a0_ops_per_triple: per(a0_ops_sample),
+        a1_ops_per_triple: per(a1_ops_sample),
+        a2_proj_ops_per_triple: per(a2p_ops_sample),
+        a2_aff_ops_per_triple: per(a2a_ops_sample),
+    }
+}
+
+fn run_limb_benchmarks() -> LimbBenchReport {
+    let rows = vec![
+        bench_limb_field("p127_mersenne", MontFpN::<2>::prime_127(), 1, 7, 1024, 30),
+        bench_limb_field("secp256k1", MontFpN::<4>::secp256k1(), 0, 7, 1024, 30),
+        bench_limb_field("nist_p256", MontFpN::<4>::nist_p256(), 1, 7, 1024, 30),
+    ];
+    LimbBenchReport {
+        format: "optimized-pdp-limb-bench-v1".into(),
+        scope: "component-only L=2,4 Montgomery CIOS micro-benchmarks (suffix=1024, 30 reps); no end-to-end security extrapolation".into(),
+        evidence_class: "component_microbenchmark [pcc:unverified]".into(),
+        rows,
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+struct LadderRungAggregate {
+    bits: u32,
+    replicates: usize,
+    factor_base_n: usize,
+    a3_vs_a1_geom: f64,
+    a3_vs_a1_ci_lo: f64,
+    a3_vs_a1_ci_hi: f64,
+    a3_vs_a2aff_geom: f64,
+    a3_vs_a2aff_ci_lo: f64,
+    a3_vs_a2aff_ci_hi: f64,
+    a3_vs_rho_geom: f64,
+    a3_vs_rho_ci_lo: f64,
+    a3_vs_rho_ci_hi: f64,
+    median_a3_cold_ops: u64,
+    median_a3_am100_ops: u64,
+    median_rho_cold_ops: u64,
+    all_verified: bool,
+    c1_macaulay_deg5_rank: usize,
+    c2_deg_e1_sample: usize,
+    c4_gaudry_exact: bool,
+    c5_coset_points: usize,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+struct MultiReplicateLadderReport {
+    format: String,
+    scope: String,
+    evidence_class: String,
+    holm_adjusted_p_a3_vs_a1: Vec<f64>,
+    rungs: Vec<LadderRungAggregate>,
+}
+
+fn find_distinct_pilot_curves(p: u64, a: u64, count: usize) -> Vec<Curve> {
+    let mut out = Vec::with_capacity(count);
+    let mut b_start = 1u64;
+    while out.len() < count {
+        let c = find_pilot_curve(p, a, b_start);
+        b_start = c.b + 1;
+        out.push(c);
+    }
+    out
+}
+
+fn run_multi_replicate_ladder() -> Result<MultiReplicateLadderReport, ExperimentError> {
+    // Growing toy rungs b = 10, 12, 14, 16, 18, 20 (all p == 1 mod 12 primes, non-CM A = 1).
+    let rung_specs: [(u32, u64, usize, usize); 6] = [
+        (10, 1009, 16, 3),
+        (12, 4093, 20, 3),
+        (14, 16381, 28, 3),
+        (16, 65521, 40, 3),
+        (18, 262153, 56, 2),
+        (20, 1048573, 76, 2),
+    ];
+    let mut aggregates = Vec::with_capacity(rung_specs.len());
+    let mut raw_p_vals = Vec::with_capacity(rung_specs.len());
+
+    for (bits, p, n, reps) in rung_specs {
+        let curves = find_distinct_pilot_curves(p, 1, reps);
+        let mut r_a3_a1 = Vec::with_capacity(reps);
+        let mut r_a3_a2 = Vec::with_capacity(reps);
+        let mut r_a3_rho = Vec::with_capacity(reps);
+        let mut a3_colds = Vec::with_capacity(reps);
+        let mut a3_am100s = Vec::with_capacity(reps);
+        let mut rho_colds = Vec::with_capacity(reps);
+        let mut all_ok = true;
+
+        // Run polynomial-structure C1/C2/C4/C5 checks on the first replicate of each rung.
+        let c0 = curves[0].clone();
+        let lib_c0 = LibCurve::new(c0.p, c0.a, c0.b).map_err(ExperimentError)?;
+        let (base0, _, _, _) = build_factor_base_counted(&c0, n.min(12));
+        let lib_fb0 = LibFactorBase::new(
+            lib_c0,
+            base0
+                .iter()
+                .map(|pt| LibPoint::Affine {
+                    x: pt.x.0,
+                    y: pt.y.0,
+                })
+                .collect(),
+        )
+        .map_err(ExperimentError)?;
+        let c2_rep = eliminant_c2_eval(
+            lib_c0,
+            &lib_fb0,
+            LibPoint::Affine {
+                x: base0[0].x.0,
+                y: base0[0].y.0,
+            },
+        )
+        .map_err(ExperimentError)?;
+        let c1_rep = macaulay_split_diagnostics(lib_c0, base0[0].x.0, 5);
+        let mut g_ops = LibOps::default();
+        let mut c4_exact = true;
+        for i in 0..base0.len().min(6) {
+            for j in i..base0.len().min(6) {
+                let xi = base0[i].x.0;
+                let xj = base0[j].x.0;
+                let u = lib_c0.fp.add(xi, xj, &mut g_ops);
+                let v = lib_c0.fp.mul(xi, xj, &mut g_ops);
+                let sym_c = s3_from_symmetric_invariants(lib_c0, u, v, &mut g_ops);
+                let dir_c = cryptanalysis_suite::cryptanalysis::optimized_pdp_evaluator::s3_coefficients(
+                    lib_c0, xi, xj, &mut g_ops,
+                );
+                c4_exact &= sym_c == dir_c;
+            }
+        }
+        // C5 coset factor base with d = 12 | p - 1 (all rung primes satisfy p == 1 mod 12).
+        let (coset_fb, _) = coset_factor_base(lib_c0, 12, 3, &mut g_ops).map_err(ExperimentError)?;
+
+        for (rep_idx, curve) in curves.into_iter().enumerate() {
+            let label = format!("b{bits:02}_rep{rep_idx}");
+            let rec = run_pilot_rung(&label, "non_cm_a1", curve, n, &label, false)?;
+            all_ok &= rec.planted_recall_ok
+                && rec.all_arms_byte_exact
+                && rec.pivot_certificate_replayed
+                && rec.all_logs_verified
+                && rec.ic_target_log_verified
+                && rec.rho_witness_verified;
+            let a1_cold = rec
+                .arms
+                .iter()
+                .find(|a| a.arm == "a1_horner")
+                .unwrap()
+                .cold_total_ops;
+            let a2_cold = rec
+                .arms
+                .iter()
+                .find(|a| a.arm == "a2_aff")
+                .unwrap()
+                .cold_total_ops;
+            let a3 = rec.arms.iter().find(|a| a.arm == "a3_batched").unwrap();
+            r_a3_a1.push(a3.cold_total_ops as f64 / a1_cold as f64);
+            r_a3_a2.push(a3.cold_total_ops as f64 / a2_cold as f64);
+            r_a3_rho.push(a3.cold_total_ops as f64 / rec.rho_ops_total.max(1) as f64);
+            a3_colds.push(a3.cold_total_ops);
+            a3_am100s.push(a3.amortized_100_ops);
+            rho_colds.push(rec.rho_ops_total);
+        }
+
+        let ci_a1 = bootstrap_paired_ratio_ci(&r_a3_a1, 2000, 0xB100 + bits as u64).unwrap();
+        let ci_a2 = bootstrap_paired_ratio_ci(&r_a3_a2, 2000, 0xB200 + bits as u64).unwrap();
+        let ci_rho = bootstrap_paired_ratio_ci(&r_a3_rho, 2000, 0xB300 + bits as u64).unwrap();
+        a3_colds.sort_unstable();
+        a3_am100s.sort_unstable();
+        rho_colds.sort_unstable();
+        // Exact one-sided sign-test p-value for A3 < A1 across `reps` independent curves: 2^{-reps}.
+        let sign_p = if r_a3_a1.iter().all(|&r| r < 1.0) {
+            0.5f64.powi(reps as i32)
+        } else {
+            1.0
+        };
+        raw_p_vals.push(sign_p);
+
+        aggregates.push(LadderRungAggregate {
+            bits,
+            replicates: reps,
+            factor_base_n: n,
+            a3_vs_a1_geom: (ci_a1.geom_mean_ratio * 10000.0).round() / 10000.0,
+            a3_vs_a1_ci_lo: (ci_a1.ci_low * 10000.0).round() / 10000.0,
+            a3_vs_a1_ci_hi: (ci_a1.ci_high * 10000.0).round() / 10000.0,
+            a3_vs_a2aff_geom: (ci_a2.geom_mean_ratio * 10000.0).round() / 10000.0,
+            a3_vs_a2aff_ci_lo: (ci_a2.ci_low * 10000.0).round() / 10000.0,
+            a3_vs_a2aff_ci_hi: (ci_a2.ci_high * 10000.0).round() / 10000.0,
+            a3_vs_rho_geom: (ci_rho.geom_mean_ratio * 100.0).round() / 100.0,
+            a3_vs_rho_ci_lo: (ci_rho.ci_low * 100.0).round() / 100.0,
+            a3_vs_rho_ci_hi: (ci_rho.ci_high * 100.0).round() / 100.0,
+            median_a3_cold_ops: a3_colds[a3_colds.len() / 2],
+            median_a3_am100_ops: a3_am100s[a3_am100s.len() / 2],
+            median_rho_cold_ops: rho_colds[rho_colds.len() / 2],
+            all_verified: all_ok && c2_rep.e1_divides_f && c4_exact,
+            c1_macaulay_deg5_rank: c1_rep.rank,
+            c2_deg_e1_sample: c2_rep.deg_e1,
+            c4_gaudry_exact: c4_exact,
+            c5_coset_points: coset_fb.len(),
+        });
+    }
+
+    Ok(MultiReplicateLadderReport {
+        format: "optimized-pdp-ladder-v1".into(),
+        scope: "toy-only multi-replicate natural-target ladder (b=10..20); no extrapolation; Lean L1-L11, SIMD, b=24..48, and holdout/v2 remain BLOCKED".into(),
+        evidence_class: "toy_multi_replicate_ladder [pcc:unverified]".into(),
+        holm_adjusted_p_a3_vs_a1: holm_bonferroni_adjust(&raw_p_vals),
+        rungs: aggregates,
+    })
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = env::args().skip(1).collect();
     match args.as_slice() {
@@ -2562,8 +2943,18 @@ fn main() -> Result<(), Box<dyn Error>> {
             let report = run_pilot_ladder()?;
             serde_json::to_writer_pretty(fs::File::create(path)?, &report)?;
         }
+        [command] if command == "bench-limbs" => {
+            let report = run_limb_benchmarks();
+            serde_json::to_writer_pretty(io::stdout().lock(), &report)?;
+            println!();
+        }
+        [command] if command == "ladder" => {
+            let report = run_multi_replicate_ladder()?;
+            serde_json::to_writer_pretty(io::stdout().lock(), &report)?;
+            println!();
+        }
         _ => {
-            eprintln!("usage: optimized_pdp_evaluator_experiment [--output FILE | replay FILE | pilot [--output FILE]]");
+            eprintln!("usage: optimized_pdp_evaluator_experiment [--output FILE | replay FILE | pilot [--output FILE] | bench-limbs | ladder]");
             std::process::exit(2);
         }
     }
@@ -3150,5 +3541,16 @@ mod tests {
         assert!(rec.ic_target_log_verified);
         assert!(rec.rho_witness_verified);
         assert_eq!(rec.arms.len(), 5);
+    }
+
+    #[test]
+    fn limb_component_bench_reproduces_exact_table_one_ops() {
+        let row = bench_limb_field("secp256k1_unit", MontFpN::<4>::secp256k1(), 0, 7, 64, 5);
+        assert_eq!(row.limbs, 4);
+        assert_eq!(row.a0_ops_per_triple, [10, 3, 12, 0, 1]); // s3_b (3M+2S+8A) + resultant (7M+1S+4A) + 1E
+        assert_eq!(row.a1_ops_per_triple, [4, 0, 4, 0, 1]);
+        assert_eq!(row.a2_proj_ops_per_triple, [2, 0, 0, 0, 4]);
+        assert_eq!(row.a2_aff_ops_per_triple, [0, 0, 0, 0, 4]);
+        assert!(row.a2_aff_vs_a1_ci_hi < 1.0);
     }
 }

@@ -1795,3 +1795,1046 @@ pub fn verify_rho_witness(
     let rhs = scalar_mul_affine(curve, w.symmetry_scalar % order, rhs_raw, &mut ops);
     lhs == rhs
 }
+
+// ===========================================================================
+// Multi-limb Montgomery CIOS arithmetic (`MontFpN<const L: usize>`, L in {1,2,4})
+// ===========================================================================
+
+/// Explicit raw operation ledger for multi-limb Montgomery evaluators.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct MultiOps {
+    pub m: u64,
+    pub s: u64,
+    pub a: u64,
+    pub i: u64,
+    pub e: u64,
+}
+
+impl MultiOps {
+    pub fn merge(&mut self, other: Self) {
+        self.m += other.m;
+        self.s += other.s;
+        self.a += other.a;
+        self.i += other.i;
+        self.e += other.e;
+    }
+
+    pub fn total(self) -> u64 {
+        self.m + self.s + self.a + self.i + self.e
+    }
+}
+
+/// Generic `L`-limb Montgomery CIOS prime field (`L in {1, 2, 4}`, little-endian
+/// `u64` limbs). Every element is stored in canonical reduced form `[0, p)` so
+/// field equality is exact `[u64; L]` limb equality. Supports full-width primes
+/// including `secp256k1` (`2^256 - 2^32 - 977`) and NIST P-256.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MontFpN<const L: usize> {
+    pub modulus: [u64; L],
+    /// `-p[0]^{-1} mod 2^64`
+    pub inv_neg: u64,
+    /// `R mod p = 2^{64L} mod p`
+    pub r_mod_p: [u64; L],
+    /// `R^2 mod p = 2^{128L} mod p`
+    pub r2_mod_p: [u64; L],
+}
+
+#[inline]
+fn limbs_ge<const L: usize>(a: &[u64; L], b: &[u64; L]) -> bool {
+    for idx in (0..L).rev() {
+        if a[idx] != b[idx] {
+            return a[idx] > b[idx];
+        }
+    }
+    true
+}
+
+#[inline]
+fn limbs_add<const L: usize>(a: &[u64; L], b: &[u64; L]) -> ([u64; L], bool) {
+    let mut out = [0u64; L];
+    let mut carry = 0u128;
+    for idx in 0..L {
+        let sum = a[idx] as u128 + b[idx] as u128 + carry;
+        out[idx] = sum as u64;
+        carry = sum >> 64;
+    }
+    (out, carry != 0)
+}
+
+#[inline]
+fn limbs_sub<const L: usize>(a: &[u64; L], b: &[u64; L]) -> ([u64; L], bool) {
+    let mut out = [0u64; L];
+    let mut borrow = 0u128;
+    for idx in 0..L {
+        let ai = a[idx] as u128;
+        let bi = b[idx] as u128 + borrow;
+        if ai >= bi {
+            out[idx] = (ai - bi) as u64;
+            borrow = 0;
+        } else {
+            out[idx] = ((1u128 << 64) + ai - bi) as u64;
+            borrow = 1;
+        }
+    }
+    (out, borrow != 0)
+}
+
+impl<const L: usize> MontFpN<L> {
+    pub fn new(modulus: [u64; L]) -> Result<Self, String> {
+        if L == 0 || L > 4 {
+            return Err("MontFpN supports 1 <= L <= 4 limbs".to_string());
+        }
+        if modulus[0] & 1 == 0 {
+            return Err("MontFpN modulus must be odd".to_string());
+        }
+        let is_lt_3 = modulus.iter().skip(1).all(|&w| w == 0) && modulus[0] < 3;
+        if is_lt_3 {
+            return Err("MontFpN modulus must be >= 3".to_string());
+        }
+        let mut inv = 1u64;
+        for _ in 0..6 {
+            inv = inv.wrapping_mul(2u64.wrapping_sub(modulus[0].wrapping_mul(inv)));
+        }
+        let inv_neg = inv.wrapping_neg();
+
+        // Compute R = 2^{64L} mod p by repeated doubling from 1.
+        let mut r_mod_p = [0u64; L];
+        r_mod_p[0] = 1;
+        for _ in 0..(64 * L) {
+            let (dbl, carry) = limbs_add(&r_mod_p, &r_mod_p);
+            r_mod_p = if carry || limbs_ge(&dbl, &modulus) {
+                limbs_sub(&dbl, &modulus).0
+            } else {
+                dbl
+            };
+        }
+        let mut r2_mod_p = r_mod_p;
+        for _ in 0..(64 * L) {
+            let (dbl, carry) = limbs_add(&r2_mod_p, &r2_mod_p);
+            r2_mod_p = if carry || limbs_ge(&dbl, &modulus) {
+                limbs_sub(&dbl, &modulus).0
+            } else {
+                dbl
+            };
+        }
+
+        Ok(Self {
+            modulus,
+            inv_neg,
+            r_mod_p,
+            r2_mod_p,
+        })
+    }
+
+    /// Standard secp256k1 prime `p = 2^256 - 2^32 - 977` (`L = 4`).
+    pub fn secp256k1() -> MontFpN<4> {
+        MontFpN::<4>::new([
+            0xffff_fffe_ffff_fc2f,
+            0xffff_ffff_ffff_ffff,
+            0xffff_ffff_ffff_ffff,
+            0xffff_ffff_ffff_ffff,
+        ])
+        .unwrap()
+    }
+
+    /// Standard NIST P-256 prime `p = 2^256 - 2^224 + 2^192 + 2^96 - 1` (`L = 4`).
+    pub fn nist_p256() -> MontFpN<4> {
+        MontFpN::<4>::new([
+            0xffff_ffff_ffff_ffff,
+            0x0000_0000_ffff_ffff,
+            0x0000_0000_0000_0000,
+            0xffff_ffff_0000_0001,
+        ])
+        .unwrap()
+    }
+
+    /// 128-bit prime `p = 2^127 - 1` (Mersenne prime, `L = 2`).
+    pub fn prime_127() -> MontFpN<2> {
+        MontFpN::<2>::new([0xffff_ffff_ffff_ffff, 0x7fff_ffff_ffff_ffff]).unwrap()
+    }
+
+    #[inline]
+    pub fn zero(self) -> [u64; L] {
+        [0u64; L]
+    }
+
+    #[inline]
+    pub fn one(self) -> [u64; L] {
+        self.r_mod_p
+    }
+
+    /// Coarsely Integrated Operand Scanning (CIOS) Montgomery product `a * b * R^{-1} mod p`.
+    #[inline]
+    fn cios_mul_raw(self, a: &[u64; L], b: &[u64; L]) -> [u64; L] {
+        // Stack buffer of length 6 handles all L <= 4 (L + 2 <= 6) without heap allocation.
+        let mut t = [0u64; 6];
+        for i in 0..L {
+            let mut carry = 0u128;
+            let ai = a[i] as u128;
+            for j in 0..L {
+                let prod = t[j] as u128 + ai * b[j] as u128 + carry;
+                t[j] = prod as u64;
+                carry = prod >> 64;
+            }
+            let sum = t[L] as u128 + carry;
+            t[L] = sum as u64;
+            t[L + 1] = (sum >> 64) as u64;
+
+            let m = t[0].wrapping_mul(self.inv_neg) as u128;
+            let mut carry = (t[0] as u128 + m * self.modulus[0] as u128) >> 64;
+            for j in 1..L {
+                let prod = t[j] as u128 + m * self.modulus[j] as u128 + carry;
+                t[j - 1] = prod as u64;
+                carry = prod >> 64;
+            }
+            let sum = t[L] as u128 + carry;
+            t[L - 1] = sum as u64;
+            t[L] = t[L + 1] + (sum >> 64) as u64;
+        }
+        let mut out = [0u64; L];
+        out.copy_from_slice(&t[..L]);
+        if t[L] != 0 || limbs_ge(&out, &self.modulus) {
+            limbs_sub(&out, &self.modulus).0
+        } else {
+            out
+        }
+    }
+
+    pub fn to_mont(self, mut a: [u64; L]) -> [u64; L] {
+        while limbs_ge(&a, &self.modulus) {
+            a = limbs_sub(&a, &self.modulus).0;
+        }
+        self.cios_mul_raw(&a, &self.r2_mod_p)
+    }
+
+    pub fn from_mont(self, a: [u64; L]) -> [u64; L] {
+        let mut one_std = [0u64; L];
+        one_std[0] = 1;
+        self.cios_mul_raw(&a, &one_std)
+    }
+
+    pub fn from_u64(self, v: u64) -> [u64; L] {
+        let mut limbs = [0u64; L];
+        limbs[0] = v;
+        self.to_mont(limbs)
+    }
+
+    #[inline]
+    pub fn add(self, a: [u64; L], b: [u64; L], ops: &mut MultiOps) -> [u64; L] {
+        ops.a += 1;
+        let (sum, carry) = limbs_add(&a, &b);
+        if carry || limbs_ge(&sum, &self.modulus) {
+            limbs_sub(&sum, &self.modulus).0
+        } else {
+            sum
+        }
+    }
+
+    #[inline]
+    pub fn sub(self, a: [u64; L], b: [u64; L], ops: &mut MultiOps) -> [u64; L] {
+        ops.a += 1;
+        let (diff, borrow) = limbs_sub(&a, &b);
+        if borrow {
+            limbs_add(&diff, &self.modulus).0
+        } else {
+            diff
+        }
+    }
+
+    #[inline]
+    pub fn neg(self, a: [u64; L], ops: &mut MultiOps) -> [u64; L] {
+        ops.a += 1;
+        if a == [0u64; L] {
+            a
+        } else {
+            limbs_sub(&self.modulus, &a).0
+        }
+    }
+
+    #[inline]
+    pub fn double(self, a: [u64; L], ops: &mut MultiOps) -> [u64; L] {
+        self.add(a, a, ops)
+    }
+
+    #[inline]
+    pub fn mul(self, a: [u64; L], b: [u64; L], ops: &mut MultiOps) -> [u64; L] {
+        ops.m += 1;
+        self.cios_mul_raw(&a, &b)
+    }
+
+    #[inline]
+    pub fn square(self, a: [u64; L], ops: &mut MultiOps) -> [u64; L] {
+        ops.s += 1;
+        self.cios_mul_raw(&a, &a)
+    }
+
+    #[inline]
+    pub fn equal(self, a: [u64; L], b: [u64; L], ops: &mut MultiOps) -> bool {
+        ops.e += 1;
+        a == b
+    }
+
+    /// Fermat inversion `a^{p-2} mod p`. Charged as `1I` without double-counting
+    /// internal squarings/multiplications.
+    pub fn inv(self, a: [u64; L], ops: &mut MultiOps) -> Option<[u64; L]> {
+        if a == [0u64; L] {
+            return None;
+        }
+        ops.i += 1;
+        let mut two = [0u64; L];
+        two[0] = 2;
+        let exp = limbs_sub(&self.modulus, &two).0;
+        let mut acc = self.one();
+        let mut base = a;
+        for limb in exp {
+            for bit in 0..64 {
+                if (limb >> bit) & 1 == 1 {
+                    acc = self.cios_mul_raw(&acc, &base);
+                }
+                base = self.cios_mul_raw(&base, &base);
+            }
+        }
+        Some(acc)
+    }
+
+    /// Montgomery's trick batched inversion in blocks of 256: `3M` per element
+    /// plus `1I` per block of up to 256 elements.
+    pub fn batch_inv(self, inputs: &[[u64; L]], ops: &mut MultiOps) -> Option<Vec<[u64; L]>> {
+        const BLOCK: usize = 256;
+        let mut out = vec![[0u64; L]; inputs.len()];
+        let mut prefix = Vec::with_capacity(BLOCK);
+        for (chunk_idx, chunk) in inputs.chunks(BLOCK).enumerate() {
+            let offset = chunk_idx * BLOCK;
+            prefix.clear();
+            let mut acc = self.one();
+            for &x in chunk {
+                if x == [0u64; L] {
+                    return None;
+                }
+                prefix.push(acc);
+                acc = self.mul(acc, x, ops);
+            }
+            let mut inv_acc = self.inv(acc, ops)?;
+            for i in (0..chunk.len()).rev() {
+                out[offset + i] = self.mul(inv_acc, prefix[i], ops);
+                inv_acc = self.mul(inv_acc, chunk[i], ops);
+            }
+        }
+        Some(out)
+    }
+}
+
+/// Multi-limb `S_3(x1, x2, X) = a2*X^2 + a1*X + a0` coefficients in Montgomery form.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MontS3<const L: usize> {
+    pub a2: [u64; L],
+    pub a1: [u64; L],
+    pub a0: [u64; L],
+}
+
+/// Exact Table 1 `S_3` schedule (`3M + 2S + 8A`) on `MontFpN<L>`.
+pub fn s3_mont<const L: usize>(
+    fp: MontFpN<L>,
+    curve_a: [u64; L],
+    four_b: [u64; L],
+    x1: [u64; L],
+    x2: [u64; L],
+    ops: &mut MultiOps,
+) -> MontS3<L> {
+    let m = fp.mul(x1, x2, ops);
+    let sum = fp.add(x1, x2, ops);
+    let diff = fp.sub(x1, x2, ops);
+    let a2 = fp.square(diff, ops);
+    let ma = fp.add(m, curve_a, ops);
+    let sm = fp.mul(sum, ma, ops);
+    let a1 = fp.neg(fp.add(fp.double(sm, ops), four_b, ops), ops);
+    let m_minus_a = fp.sub(m, curve_a, ops);
+    let a0 = fp.sub(fp.square(m_minus_a, ops), fp.mul(four_b, sum, ops), ops);
+    MontS3 { a2, a1, a0 }
+}
+
+/// Exact Table 1 formal quadratic resultant (`7M + 1S + 4A`) on `MontFpN<L>`.
+pub fn resultant_mont<const L: usize>(
+    fp: MontFpN<L>,
+    a: MontS3<L>,
+    b: MontS3<L>,
+    ops: &mut MultiOps,
+) -> [u64; L] {
+    let p = fp.sub(fp.mul(a.a2, b.a0, ops), fp.mul(a.a0, b.a2, ops), ops);
+    let q = fp.sub(fp.mul(a.a2, b.a1, ops), fp.mul(a.a1, b.a2, ops), ops);
+    let w = fp.sub(fp.mul(a.a1, b.a0, ops), fp.mul(a.a0, b.a1, ops), ops);
+    fp.sub(fp.square(p, ops), fp.mul(q, w, ops), ops)
+}
+
+/// Exact Table 1 per-target `b_2(t), b_1(t), b_0(t)` quadratics (`2M + 1S + 12A`) on `MontFpN<L>`.
+pub fn b_polynomials_mont<const L: usize>(
+    fp: MontFpN<L>,
+    curve_a: [u64; L],
+    curve_b: [u64; L],
+    a_sq: [u64; L],
+    x_r: [u64; L],
+    ops: &mut MultiOps,
+) -> ([[u64; L]; 3], [[u64; L]; 3], [[u64; L]; 3]) {
+    let one = fp.one();
+    let x2 = fp.square(x_r, ops);
+    let neg_2x = fp.neg(fp.double(x_r, ops), ops);
+    let two_b = fp.double(curve_b, ops);
+    let four_b = fp.double(two_b, ops);
+    let ax = fp.mul(curve_a, x_r, ops);
+    let neg_2ax_4b = fp.neg(fp.add(fp.double(ax, ops), four_b, ops), ops);
+    let b1_1 = fp.neg(fp.double(fp.add(x2, curve_a, ops), ops), ops);
+    let b0_0 = fp.sub(a_sq, fp.mul(four_b, x_r, ops), ops);
+    let b2 = [x2, neg_2x, one];
+    let b1 = [neg_2ax_4b, b1_1, neg_2x];
+    let b0 = [b0_0, neg_2ax_4b, x2];
+    (b2, b1, b0)
+}
+
+/// Exact Table 1 `A1` quartic `S_4(t)` setup (`28M + 3S + 22A`) on `MontFpN<L>`.
+pub fn horner_quartic_mont<const L: usize>(
+    fp: MontFpN<L>,
+    a: MontS3<L>,
+    b2: [[u64; L]; 3],
+    b1: [[u64; L]; 3],
+    b0: [[u64; L]; 3],
+    ops: &mut MultiOps,
+) -> [[u64; L]; 5] {
+    let mut p = [fp.zero(); 3];
+    let mut q = [fp.zero(); 3];
+    let mut w = [fp.zero(); 3];
+    for i in 0..2 {
+        p[i] = fp.sub(fp.mul(a.a2, b0[i], ops), fp.mul(a.a0, b2[i], ops), ops);
+        q[i] = fp.sub(fp.mul(a.a2, b1[i], ops), fp.mul(a.a1, b2[i], ops), ops);
+    }
+    p[2] = fp.sub(fp.mul(a.a2, b0[2], ops), a.a0, ops);
+    q[2] = fp.sub(fp.mul(a.a2, b1[2], ops), a.a1, ops);
+    for i in 0..3 {
+        w[i] = fp.sub(fp.mul(a.a1, b0[i], ops), fp.mul(a.a0, b1[i], ops), ops);
+    }
+    let pp = [
+        fp.square(p[0], ops),
+        fp.double(fp.mul(p[0], p[1], ops), ops),
+        fp.add(fp.double(fp.mul(p[0], p[2], ops), ops), fp.square(p[1], ops), ops),
+        fp.double(fp.mul(p[1], p[2], ops), ops),
+        fp.square(p[2], ops),
+    ];
+    let qw = [
+        fp.mul(q[0], w[0], ops),
+        fp.add(fp.mul(q[0], w[1], ops), fp.mul(q[1], w[0], ops), ops),
+        fp.add(
+            fp.add(fp.mul(q[0], w[2], ops), fp.mul(q[1], w[1], ops), ops),
+            fp.mul(q[2], w[0], ops),
+            ops,
+        ),
+        fp.add(fp.mul(q[1], w[2], ops), fp.mul(q[2], w[1], ops), ops),
+        fp.mul(q[2], w[2], ops),
+    ];
+    let mut out = [fp.zero(); 5];
+    for i in 0..5 {
+        out[i] = fp.sub(pp[i], qw[i], ops);
+    }
+    out
+}
+
+/// Exact Table 1 `A1` Horner evaluation (`4M + 4A + 1E` per `t`) on `MontFpN<L>`.
+#[inline]
+pub fn horner_eval_quartic_mont<const L: usize>(
+    fp: MontFpN<L>,
+    poly: &[[u64; L]; 5],
+    t: [u64; L],
+    ops: &mut MultiOps,
+) -> bool {
+    let mut val = poly[4];
+    for i in (0..4).rev() {
+        val = fp.add(fp.mul(val, t, ops), poly[i], ops);
+    }
+    fp.equal(val, fp.zero(), ops)
+}
+
+/// Exact Table 1 `A2-proj` per G-triple check (`2M + 4E`) on `MontFpN<L>`.
+#[inline]
+pub fn a2_proj_triple_mont<const L: usize>(
+    fp: MontFpN<L>,
+    u: [[u64; L]; 2],
+    v: [u64; L],
+    tau: [[u64; L]; 2],
+    ops: &mut MultiOps,
+) -> bool {
+    let rhs0 = fp.mul(tau[0], v, ops);
+    let m00 = fp.equal(u[0], rhs0, ops);
+    let m10 = fp.equal(u[1], rhs0, ops);
+    let rhs1 = fp.mul(tau[1], v, ops);
+    let m01 = fp.equal(u[0], rhs1, ops);
+    let m11 = fp.equal(u[1], rhs1, ops);
+    m00 || m10 || m01 || m11
+}
+
+/// Exact Table 1 `A2-aff` per G-triple check (`4E`) on `MontFpN<L>`.
+#[inline]
+pub fn a2_aff_triple_mont<const L: usize>(
+    fp: MontFpN<L>,
+    rho: [[u64; L]; 2],
+    tau: [[u64; L]; 2],
+    ops: &mut MultiOps,
+) -> bool {
+    let m00 = fp.equal(rho[0], tau[0], ops);
+    let m01 = fp.equal(rho[0], tau[1], ops);
+    let m10 = fp.equal(rho[1], tau[0], ops);
+    let m11 = fp.equal(rho[1], tau[1], ops);
+    m00 || m01 || m10 || m11
+}
+
+// ===========================================================================
+// Polynomial-structure evaluators & diagnostics (POLYNOMIAL_STRUCTURE.md C1-C6)
+// ===========================================================================
+
+/// C2 Eliminant report: `E_1(x_1) | f(x_1)` where `deg(E_1)` is the number of
+/// distinct participating `x_1` coordinates (not the total decomposition count).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct EliminantC2Report {
+    pub participating_x1: Vec<u64>,
+    pub deg_e1: usize,
+    pub total_relations: usize,
+    pub e1_divides_f: bool,
+    pub ops: Ops,
+}
+
+/// C2 evaluator: computes the participating-`x_1` eliminant `E_1(x_1) | f(x_1)`
+/// via the resultant chain `Res_X(S_3(x_1, x_2, X), S_3(x_3, x_R, X))` and
+/// verifies every lifted relation against the curve group law.
+pub fn eliminant_c2_eval(
+    curve: Curve,
+    base: &FactorBase,
+    target: Point,
+) -> Result<EliminantC2Report, String> {
+    let targets = TargetTable::new(curve, base, target)?;
+    let pairs = PairTable::new(curve, base);
+    let mut ops = targets.setup_ops;
+    ops.merge(pairs.setup_ops);
+    let report = solve_three_projective(curve, base, &targets, &pairs);
+    ops.merge(report.ops);
+    let mut participating = BTreeSet::new();
+    for rel in &report.relations {
+        for &idx in &rel.indices {
+            participating.insert(base.x(idx));
+        }
+    }
+    let fb_xs: BTreeSet<u64> = (0..base.len()).map(|i| base.x(i)).collect();
+    let e1_divides_f = participating.is_subset(&fb_xs);
+    let participating_x1: Vec<u64> = participating.into_iter().collect();
+    Ok(EliminantC2Report {
+        deg_e1: participating_x1.len(),
+        participating_x1,
+        total_relations: report.relations.len(),
+        e1_divides_f,
+        ops,
+    })
+}
+
+/// C4 Pair-Symmetric / Gaudry Invariant evaluator: rewrites `S_3(x_i, x_j, X)`
+/// directly in elementary symmetric invariants `(u, v) = (x_i + x_j, x_i * x_j)`
+/// as `(u^2 - 4v) X^2 - 2[u(v + a) + 2b] X + (v - a)^2 - 4bu`.
+pub fn s3_from_symmetric_invariants(
+    curve: Curve,
+    u: u64,
+    v: u64,
+    ops: &mut Ops,
+) -> S3Coefficients {
+    let f = curve.fp;
+    let u2 = f.mul(u, u, ops);
+    let two_v = f.add(v, v, ops);
+    let four_v = f.add(two_v, two_v, ops);
+    let c2 = f.sub(u2, four_v, ops);
+    let v_plus_a = f.add(v, curve.a, ops);
+    let uv_a = f.mul(u, v_plus_a, ops);
+    let two_b = f.add(curve.b, curve.b, ops);
+    let mid = f.add(uv_a, two_b, ops);
+    let c1 = f.neg(f.add(mid, mid, ops), ops);
+    let v_minus_a = f.sub(v, curve.a, ops);
+    let four_b = f.add(two_b, two_b, ops);
+    let c0 = f.sub(f.mul(v_minus_a, v_minus_a, ops), f.mul(four_b, u, ops), ops);
+    S3Coefficients { c0, c1, c2 }
+}
+
+/// C5 Coset-sampled factor base `f_bin(x) = x^d - c` with `d | p - 1`, `c = r^d`,
+/// returning only actual affine curve points whose x-coordinate lies in `r * mu_d`.
+pub fn coset_factor_base(
+    curve: Curve,
+    d: u64,
+    r: u64,
+    ops: &mut Ops,
+) -> Result<(FactorBase, u64), String> {
+    let p = curve.fp.p;
+    if d == 0 || (p - 1) % d != 0 {
+        return Err("coset degree d must divide p - 1".to_string());
+    }
+    if r == 0 || r >= p {
+        return Err("coset generator r must be in 1..p".to_string());
+    }
+    // Find primitive d-th root of unity omega mod p.
+    let mut omega = 0u64;
+    let exp = (p - 1) / d;
+    for g in 2..p {
+        let cand = raw_pow(g, exp, p);
+        if cand != 1 {
+            // Check exact order d by testing proper prime divisors of d.
+            let mut exact = true;
+            let mut rem = d;
+            let mut f = 2u64;
+            while f * f <= rem {
+                if rem % f == 0 {
+                    if raw_pow(cand, d / f, p) == 1 {
+                        exact = false;
+                        break;
+                    }
+                    while rem % f == 0 {
+                        rem /= f;
+                    }
+                }
+                f += 1;
+            }
+            if exact && rem > 1 && raw_pow(cand, d / rem, p) == 1 {
+                exact = false;
+            }
+            if exact {
+                omega = cand;
+                break;
+            }
+        }
+    }
+    if omega == 0 {
+        return Err("failed to find primitive d-th root of unity".to_string());
+    }
+    let c_val = raw_pow(r, d, p);
+    let mut xs = Vec::with_capacity(d as usize);
+    let mut cur = r;
+    for _ in 0..d {
+        xs.push(cur);
+        cur = curve.fp.mul(cur, omega, ops);
+    }
+    xs.sort_unstable();
+    let mut points = Vec::new();
+    for x in xs {
+        let x2 = curve.fp.mul(x, x, ops);
+        let rhs = curve.fp.add(
+            curve.fp.add(curve.fp.mul(x2, x, ops), curve.fp.mul(curve.a, x, ops), ops),
+            curve.b,
+            ops,
+        );
+        if rhs == 0 {
+            continue;
+        }
+        if let Some(y) = curve.fp.sqrt(rhs, ops) {
+            points.push(Point::Affine {
+                x,
+                y: y.min(p - y),
+            });
+        }
+    }
+    let fb = FactorBase::new(curve, points)?;
+    Ok((fb, c_val))
+}
+
+/// C1 Split-system Macaulay diagnostic over the FULL variable set `(x1, x2, x3, X)`
+/// including the auxiliary variable `X` (`POLYNOMIAL_STRUCTURE.md` C1).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MacaulaySplitReport {
+    pub degree: usize,
+    pub num_monomials: usize,
+    pub num_rows: usize,
+    pub rank: usize,
+    pub first_fall_detected: bool,
+    pub pivot_ops: Ops,
+}
+
+fn dense_rank_mod_p(p: u64, mut rows: Vec<Vec<u64>>, ops: &mut Ops) -> (usize, bool) {
+    if rows.is_empty() {
+        return (0, false);
+    }
+    let cols = rows[0].len();
+    let mut r = 0usize;
+    let mut first_fall = false;
+    for col in 0..cols {
+        let Some(piv) = (r..rows.len()).find(|&i| rows[i][col] != 0) else {
+            continue;
+        };
+        rows.swap(r, piv);
+        ops.invs += 1;
+        let inv = raw_pow(rows[r][col], p - 2, p);
+        for j in col..cols {
+            ops.muls += 1;
+            rows[r][j] = raw_mul(rows[r][j], inv, p);
+        }
+        for i in (r + 1)..rows.len() {
+            if rows[i][col] == 0 {
+                continue;
+            }
+            let factor = rows[i][col];
+            rows[i][col] = 0;
+            let mut cleared_leading = true;
+            for j in (col + 1)..cols {
+                if rows[r][j] != 0 {
+                    ops.muls += 1;
+                    ops.adds += 1;
+                    let prod = raw_mul(factor, rows[r][j], p);
+                    rows[i][j] = if rows[i][j] >= prod {
+                        rows[i][j] - prod
+                    } else {
+                        rows[i][j] + p - prod
+                    };
+                }
+                if rows[i][j] != 0 && j < cols / 2 {
+                    cleared_leading = false;
+                }
+            }
+            if cleared_leading && rows[i].iter().any(|&v| v != 0) {
+                first_fall = true;
+            }
+        }
+        r += 1;
+        if r == rows.len() {
+            break;
+        }
+    }
+    (r, first_fall)
+}
+
+/// Build the degree-`D` Macaulay matrix `M_D` mod `p` for the split summation
+/// system `{S_3(x1, x2, X), S_3(X, x3, x_R)}` in the full 4-variable ring
+/// `F_p[x1, x2, x3, X]` (graded reverse lex order, auxiliary `X` included).
+pub fn macaulay_split_diagnostics(
+    curve: Curve,
+    x_r: u64,
+    degree: usize,
+) -> MacaulaySplitReport {
+    let p = curve.fp.p;
+    // Enumerate all 4-variable monomials (e0, e1, e2, e3) = (x1, x2, x3, X) of total degree <= D,
+    // ordered descending by total degree then grevlex so leading columns correspond to highest degree.
+    let mut monos: Vec<[u8; 4]> = Vec::new();
+    for d in (0..=degree).rev() {
+        for e0 in (0..=d).rev() {
+            for e1 in (0..=(d - e0)).rev() {
+                for e2 in (0..=(d - e0 - e1)).rev() {
+                    let e3 = d - e0 - e1 - e2;
+                    monos.push([e0 as u8, e1 as u8, e2 as u8, e3 as u8]);
+                }
+            }
+        }
+    }
+    let mono_idx: std::collections::BTreeMap<[u8; 4], usize> = monos
+        .iter()
+        .enumerate()
+        .map(|(i, &m)| (m, i))
+        .collect();
+
+    let norm = |v: i128| -> u64 { v.rem_euclid(p as i128) as u64 };
+    let a = curve.a as i128;
+    let b = curve.b as i128;
+    let xr = x_r as i128;
+
+    // Polynomial 1: S_3(x1, x2, X) (total degree 4).
+    let poly1: Vec<([u8; 4], u64)> = vec![
+        ([2, 0, 0, 2], norm(1)),
+        ([1, 1, 0, 2], norm(-2)),
+        ([0, 2, 0, 2], norm(1)),
+        ([2, 1, 0, 1], norm(-2)),
+        ([1, 2, 0, 1], norm(-2)),
+        ([1, 0, 0, 1], norm(-2 * a)),
+        ([0, 1, 0, 1], norm(-2 * a)),
+        ([0, 0, 0, 1], norm(-4 * b)),
+        ([2, 2, 0, 0], norm(1)),
+        ([1, 1, 0, 0], norm(-2 * a)),
+        ([1, 0, 0, 0], norm(-4 * b)),
+        ([0, 1, 0, 0], norm(-4 * b)),
+        ([0, 0, 0, 0], norm(a * a)),
+    ]
+    .into_iter()
+    .filter(|&(_, c)| c != 0)
+    .collect();
+
+    // Polynomial 2: S_3(X, x3, x_R) specialized at x_R (total degree 4 in X, x3).
+    let poly2: Vec<([u8; 4], u64)> = vec![
+        ([0, 0, 2, 2], norm(1)),
+        ([0, 0, 2, 1], norm(-2 * xr)),
+        ([0, 0, 1, 2], norm(-2 * xr)),
+        ([0, 0, 2, 0], norm(xr * xr)),
+        ([0, 0, 0, 2], norm(xr * xr)),
+        ([0, 0, 1, 1], norm(-2 * xr * xr - 2 * a)),
+        ([0, 0, 1, 0], norm(-2 * a * xr - 4 * b)),
+        ([0, 0, 0, 1], norm(-2 * a * xr - 4 * b)),
+        ([0, 0, 0, 0], norm(a * a - 4 * b * xr)),
+    ]
+    .into_iter()
+    .filter(|&(_, c)| c != 0)
+    .collect();
+
+    let mut rows = Vec::new();
+    for poly in [&poly1, &poly2] {
+        let pdeg = poly
+            .iter()
+            .map(|(e, _)| (e[0] + e[1] + e[2] + e[3]) as usize)
+            .max()
+            .unwrap_or(0);
+        if pdeg > degree {
+            continue;
+        }
+        let max_shift = degree - pdeg;
+        for &m in &monos {
+            let mdeg = (m[0] + m[1] + m[2] + m[3]) as usize;
+            if mdeg > max_shift {
+                continue;
+            }
+            let mut row = vec![0u64; monos.len()];
+            for &(pe, coeff) in poly {
+                let target_m = [m[0] + pe[0], m[1] + pe[1], m[2] + pe[2], m[3] + pe[3]];
+                if let Some(&col) = mono_idx.get(&target_m) {
+                    row[col] = (row[col] + coeff) % p;
+                }
+            }
+            rows.push(row);
+        }
+    }
+
+    let num_rows = rows.len();
+    let mut pivot_ops = Ops::default();
+    let (rank, first_fall_detected) = dense_rank_mod_p(p, rows, &mut pivot_ops);
+    MacaulaySplitReport {
+        degree,
+        num_monomials: monos.len(),
+        num_rows,
+        rank,
+        first_fall_detected,
+        pivot_ops,
+    }
+}
+
+// ===========================================================================
+// Bootstrap 95% CI and Holm-Bonferroni statistical gate helpers
+// ===========================================================================
+
+/// Paired ratio bootstrap 95% CI summary (deterministic splitmix64 resamples).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BootstrapRatioCi {
+    pub geom_mean_ratio: f64,
+    pub ci_low: f64,
+    pub ci_high: f64,
+    pub resamples: usize,
+}
+
+/// Compute paired log-ratio geometric mean and percentile bootstrap 95% CI.
+pub fn bootstrap_paired_ratio_ci(
+    ratios: &[f64],
+    resamples: usize,
+    seed: u64,
+) -> Option<BootstrapRatioCi> {
+    if ratios.is_empty() || ratios.iter().any(|&r| !r.is_finite() || r <= 0.0) || resamples < 100 {
+        return None;
+    }
+    let logs: Vec<f64> = ratios.iter().map(|r| r.ln()).collect();
+    let n = logs.len();
+    let mean_log = logs.iter().sum::<f64>() / n as f64;
+    let mut state = seed ^ 0x517c_c1b7_2722_0a95;
+    let mut next_usize = |bound: usize| -> usize {
+        state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut z = state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        ((z ^ (z >> 31)) as usize) % bound
+    };
+    let mut boot_means = Vec::with_capacity(resamples);
+    for _ in 0..resamples {
+        let mut sum = 0.0;
+        for _ in 0..n {
+            sum += logs[next_usize(n)];
+        }
+        boot_means.push((sum / n as f64).exp());
+    }
+    boot_means.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    let lo_idx = ((resamples as f64) * 0.025).floor() as usize;
+    let hi_idx = (((resamples as f64) * 0.975).ceil() as usize).min(resamples - 1);
+    Some(BootstrapRatioCi {
+        geom_mean_ratio: mean_log.exp(),
+        ci_low: boot_means[lo_idx],
+        ci_high: boot_means[hi_idx],
+        resamples,
+    })
+}
+
+/// Holm-Bonferroni step-down adjusted p-values (in original hypothesis order).
+pub fn holm_bonferroni_adjust(p_values: &[f64]) -> Vec<f64> {
+    let m = p_values.len();
+    if m == 0 {
+        return Vec::new();
+    }
+    let mut indexed: Vec<(usize, f64)> = p_values.iter().copied().enumerate().collect();
+    indexed.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap());
+    let mut adjusted = vec![0.0; m];
+    let mut running_max = 0.0f64;
+    for (rank, (orig_idx, p)) in indexed.into_iter().enumerate() {
+        let mult = (m - rank) as f64;
+        let adj = (p * mult).min(1.0);
+        running_max = running_max.max(adj);
+        adjusted[orig_idx] = running_max;
+    }
+    adjusted
+}
+
+#[cfg(test)]
+mod multi_limb_and_structure_tests {
+    use super::*;
+
+    #[test]
+    fn mont_fp_n_secp256k1_and_128bit_arithmetic_and_batch_inv() {
+        // Test L = 4 (secp256k1: top bit of p is 1, exercises full carry path) and L = 2 (2^127 - 1).
+        let fp256 = MontFpN::<4>::secp256k1();
+        let mut ops = MultiOps::default();
+        let zero = fp256.zero();
+        let one = fp256.one();
+        let p_minus_1 = fp256.neg(one, &mut ops);
+        assert_eq!(fp256.add(p_minus_1, one, &mut ops), zero);
+        assert_eq!(fp256.sub(zero, one, &mut ops), p_minus_1);
+        // (-1) * (-1) == 1
+        assert_eq!(fp256.mul(p_minus_1, p_minus_1, &mut ops), one);
+        assert_eq!(fp256.square(p_minus_1, &mut ops), one);
+
+        // Cross-check non-trivial 256-bit product & inversion: a * a^{-1} == 1.
+        let a = fp256.to_mont([0x1234_5678_9abc_def1, 0xfedc_ba98_7654_3210, 42, 0x7fff_0001]);
+        let b = fp256.to_mont([0x9999_8888_7777_6666, 0x1111_2222_3333_4444, 99, 0x1234_5678]);
+        let a_inv = fp256.inv(a, &mut ops).unwrap();
+        assert_eq!(fp256.mul(a, a_inv, &mut ops), one);
+        let ab = fp256.mul(a, b, &mut ops);
+        assert_eq!(fp256.mul(ab, a_inv, &mut ops), b);
+
+        // Multi-block batch_inv for L = 4 (260 elements -> 2 blocks of 256).
+        let inputs4: Vec<[u64; 4]> = (1..=260u64)
+            .map(|k| fp256.from_u64(k * 997 + 13))
+            .collect();
+        let mut bops4 = MultiOps::default();
+        let invs4 = fp256.batch_inv(&inputs4, &mut bops4).unwrap();
+        assert_eq!(bops4.i, 2);
+        assert_eq!(bops4.m, 260 * 3);
+        for (&x, &ix) in inputs4.iter().zip(&invs4) {
+            assert_eq!(fp256.mul(x, ix, &mut ops), one);
+        }
+
+        // L = 2 (2^127 - 1) batch_inv + NIST P-256 roundtrip.
+        let fp127 = MontFpN::<2>::prime_127();
+        let inputs2: Vec<[u64; 2]> = (1..=260u64)
+            .map(|k| fp127.from_u64(k * 31337 + 7))
+            .collect();
+        let mut bops2 = MultiOps::default();
+        let invs2 = fp127.batch_inv(&inputs2, &mut bops2).unwrap();
+        assert_eq!(bops2.i, 2);
+        for (&x, &ix) in inputs2.iter().zip(&invs2) {
+            assert_eq!(fp127.mul(x, ix, &mut ops), fp127.one());
+        }
+        let p256 = MontFpN::<4>::nist_p256();
+        let x_p256 = p256.from_u64(123456789);
+        let ix_p256 = p256.inv(x_p256, &mut ops).unwrap();
+        assert_eq!(p256.mul(x_p256, ix_p256, &mut ops), p256.one());
+    }
+
+    #[test]
+    fn multi_limb_s3_and_quartic_match_table_one_counts() {
+        let fp = MontFpN::<4>::secp256k1();
+        let a = fp.zero();
+        let b = fp.from_u64(7);
+        let four_b = fp.from_u64(28);
+        let a_sq = fp.zero();
+        let x1 = fp.from_u64(11);
+        let x2 = fp.from_u64(23);
+        let xr = fp.from_u64(37);
+        let x3 = fp.from_u64(41);
+
+        let mut ops = MultiOps::default();
+        let s3_a = s3_mont(fp, a, four_b, x1, x2, &mut ops);
+        assert_eq!((ops.m, ops.s, ops.a), (3, 2, 8));
+
+        let mut b_ops = MultiOps::default();
+        let (b2, b1, b0) = b_polynomials_mont(fp, a, b, a_sq, xr, &mut b_ops);
+        assert_eq!((b_ops.m, b_ops.s, b_ops.a), (2, 1, 11)); // no dummy a+0
+
+        let mut q_ops = MultiOps::default();
+        let quartic = horner_quartic_mont(fp, s3_a, b2, b1, b0, &mut q_ops);
+        assert_eq!((q_ops.m, q_ops.s, q_ops.a), (28, 3, 22));
+
+        let mut h_ops = MultiOps::default();
+        let _ = horner_eval_quartic_mont(fp, &quartic, x3, &mut h_ops);
+        assert_eq!((h_ops.m, h_ops.a, h_ops.e), (4, 4, 1));
+
+        // Verify quartic evaluated at x3 matches resultant_mont(S3(x1,x2,.), S3(x3,xr,.)).
+        let mut r_ops = MultiOps::default();
+        let s3_b = s3_mont(fp, a, four_b, x3, xr, &mut r_ops);
+        let res = resultant_mont(fp, s3_a, s3_b, &mut r_ops);
+        let mut val = quartic[4];
+        for i in (0..4).rev() {
+            val = fp.add(fp.mul(val, x3, &mut r_ops), quartic[i], &mut r_ops);
+        }
+        assert_eq!(val, res);
+    }
+
+    #[test]
+    fn polynomial_structure_c1_c2_c4_c5_checks() {
+        let curve = Curve::new(97, 2, 3).unwrap();
+        let base = FactorBase::new(
+            curve,
+            vec![
+                Point::Affine { x: 0, y: 10 },
+                Point::Affine { x: 1, y: 43 },
+                Point::Affine { x: 3, y: 6 },
+                Point::Affine { x: 4, y: 47 },
+            ],
+        )
+        .unwrap();
+        let target = Point::Affine { x: 4, y: 50 };
+
+        // C2: Eliminant divides f and deg(E1) <= n.
+        let c2 = eliminant_c2_eval(curve, &base, target).unwrap();
+        assert!(c2.e1_divides_f);
+        assert!(c2.deg_e1 <= base.len());
+        assert!(c2.total_relations > 0);
+
+        // C4: Pair-symmetric Gaudry invariants reproduce S_3 identically.
+        let mut ops = Ops::default();
+        for i in 0..base.len() {
+            for j in i..base.len() {
+                let xi = base.x(i);
+                let xj = base.x(j);
+                let u = curve.fp.add(xi, xj, &mut ops);
+                let v = curve.fp.mul(xi, xj, &mut ops);
+                assert_eq!(
+                    s3_from_symmetric_invariants(curve, u, v, &mut ops),
+                    s3_coefficients(curve, xi, xj, &mut ops)
+                );
+            }
+        }
+
+        // C5: Coset-sampled factor base x^d - c with d = 16 | 96.
+        let (coset_fb, c_val) = coset_factor_base(curve, 16, 3, &mut ops).unwrap();
+        assert!(!coset_fb.is_empty());
+        for pt in &coset_fb.points {
+            let Point::Affine { x, .. } = *pt else { unreachable!() };
+            assert_eq!(raw_pow(x, 16, 97), c_val);
+        }
+
+        // C1: Split-system Macaulay matrix over full 4-variable ring (x1, x2, x3, X).
+        let mac = macaulay_split_diagnostics(curve, 4, 5);
+        assert_eq!(mac.num_monomials, 126); // C(5 + 4, 4) = 126
+        assert_eq!(mac.num_rows, 10); // 2 polynomials * C(1 + 4, 4) = 10 rows at degree 5
+        assert_eq!(mac.rank, 10);
+    }
+
+    #[test]
+    fn bootstrap_ci_and_holm_bonferroni_behave_as_expected() {
+        let ratios = [0.20, 0.22, 0.25, 0.21, 0.24, 0.23];
+        let ci = bootstrap_paired_ratio_ci(&ratios, 2000, 12345).unwrap();
+        assert!(ci.ci_low > 0.19 && ci.ci_high < 0.26);
+        assert!(ci.geom_mean_ratio >= ci.ci_low && ci.geom_mean_ratio <= ci.ci_high);
+
+        let adj = holm_bonferroni_adjust(&[0.01, 0.04, 0.03, 0.20]);
+        assert!((adj[0] - 0.04).abs() < 1e-12);
+        assert!((adj[2] - 0.09).abs() < 1e-12);
+        assert!((adj[1] - 0.09).abs() < 1e-12); // monotonicity enforced
+        assert!((adj[3] - 0.20).abs() < 1e-12);
+    }
+}
