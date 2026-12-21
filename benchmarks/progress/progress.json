@@ -27,17 +27,201 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0550Z-prime-l3-compression-budget",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "higher",
+      "first": 1.017,
+      "latest": 1.017,
+      "latest_derived": {},
+      "metric": "c_inj_over_mfact_m3_asym_max",
+      "points": [
+        {
+          "commit": "0d48bb373553",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-prime-l3-compression-budget",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment L3 closed: across 16 cells on p in {100003,131071} (m in {3,4}, V_asym and V_sym), C_inj/m! <= 1.017 (m=3) and <= 0.938 (m=4), negation-closed V_sym shows exact 2.0000x x-coordinate sign symmetry and no further compression, 0 brute-force mismatches, 0 pigeonhole violations, falsifier did not fire, Lean 4 CompressionBudget.lean compiles with 0 sorry, Otto audit intact [pcc:unverified].",
+          "value": 1.017
+        }
+      ],
+      "problem": "ecdlp-prime-l3-compression-budget",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.736,
+      "latest": 0.736,
+      "latest_derived": {},
+      "metric": "c_inj_over_mfact_m4_asym_max",
+      "points": [
+        {
+          "commit": "0d48bb373553",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-prime-l3-compression-budget",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment L3 closed: across 16 cells on p in {100003,131071} (m in {3,4}, V_asym and V_sym), C_inj/m! <= 1.017 (m=3) and <= 0.938 (m=4), negation-closed V_sym shows exact 2.0000x x-coordinate sign symmetry and no further compression, 0 brute-force mismatches, 0 pigeonhole violations, falsifier did not fire, Lean 4 CompressionBudget.lean compiles with 0 sorry, Otto audit intact [pcc:unverified].",
+          "value": 0.736
+        }
+      ],
+      "problem": "ecdlp-prime-l3-compression-budget",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 250900.0,
+      "latest": 250900.0,
+      "latest_derived": {},
+      "metric": "field_invs",
+      "points": [
+        {
+          "commit": "0d48bb373553",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-prime-l3-compression-budget",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment L3 closed: across 16 cells on p in {100003,131071} (m in {3,4}, V_asym and V_sym), C_inj/m! <= 1.017 (m=3) and <= 0.938 (m=4), negation-closed V_sym shows exact 2.0000x x-coordinate sign symmetry and no further compression, 0 brute-force mismatches, 0 pigeonhole violations, falsifier did not fire, Lean 4 CompressionBudget.lean compiles with 0 sorry, Otto audit intact [pcc:unverified].",
+          "value": 250900.0
+        }
+      ],
+      "problem": "ecdlp-prime-l3-compression-budget",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 754538.0,
+      "latest": 754538.0,
+      "latest_derived": {},
+      "metric": "field_muls",
+      "points": [
+        {
+          "commit": "0d48bb373553",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-prime-l3-compression-budget",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment L3 closed: across 16 cells on p in {100003,131071} (m in {3,4}, V_asym and V_sym), C_inj/m! <= 1.017 (m=3) and <= 0.938 (m=4), negation-closed V_sym shows exact 2.0000x x-coordinate sign symmetry and no further compression, 0 brute-force mismatches, 0 pigeonhole violations, falsifier did not fire, Lean 4 CompressionBudget.lean compiles with 0 sorry, Otto audit intact [pcc:unverified].",
+          "value": 754538.0
+        }
+      ],
+      "problem": "ecdlp-prime-l3-compression-budget",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 254128.0,
+      "latest": 254128.0,
+      "latest_derived": {},
+      "metric": "group_adds",
+      "points": [
+        {
+          "commit": "0d48bb373553",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-prime-l3-compression-budget",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment L3 closed: across 16 cells on p in {100003,131071} (m in {3,4}, V_asym and V_sym), C_inj/m! <= 1.017 (m=3) and <= 0.938 (m=4), negation-closed V_sym shows exact 2.0000x x-coordinate sign symmetry and no further compression, 0 brute-force mismatches, 0 pigeonhole violations, falsifier did not fire, Lean 4 CompressionBudget.lean compiles with 0 sorry, Otto audit intact [pcc:unverified].",
+          "value": 254128.0
+        }
+      ],
+      "problem": "ecdlp-prime-l3-compression-budget",
+      "unit": "gae"
+    },
+    {
+      "better": "higher",
+      "first": 24.492,
+      "latest": 24.492,
+      "latest_derived": {},
+      "metric": "mu_dist_m4_asym_mean",
+      "points": [
+        {
+          "commit": "0d48bb373553",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-prime-l3-compression-budget",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment L3 closed: across 16 cells on p in {100003,131071} (m in {3,4}, V_asym and V_sym), C_inj/m! <= 1.017 (m=3) and <= 0.938 (m=4), negation-closed V_sym shows exact 2.0000x x-coordinate sign symmetry and no further compression, 0 brute-force mismatches, 0 pigeonhole violations, falsifier did not fire, Lean 4 CompressionBudget.lean compiles with 0 sorry, Otto audit intact [pcc:unverified].",
+          "value": 24.492
+        }
+      ],
+      "problem": "ecdlp-prime-l3-compression-budget",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 6.147,
+      "latest": 6.147,
+      "latest_derived": {},
+      "metric": "mu_eff_m3_asym_mean",
+      "points": [
+        {
+          "commit": "0d48bb373553",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-prime-l3-compression-budget",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment L3 closed: across 16 cells on p in {100003,131071} (m in {3,4}, V_asym and V_sym), C_inj/m! <= 1.017 (m=3) and <= 0.938 (m=4), negation-closed V_sym shows exact 2.0000x x-coordinate sign symmetry and no further compression, 0 brute-force mismatches, 0 pigeonhole violations, falsifier did not fire, Lean 4 CompressionBudget.lean compiles with 0 sorry, Otto audit intact [pcc:unverified].",
+          "value": 6.147
+        }
+      ],
+      "problem": "ecdlp-prime-l3-compression-budget",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 2.0,
+      "latest": 2.0,
+      "latest_derived": {},
+      "metric": "x_compression_ratio_sym",
+      "points": [
+        {
+          "commit": "0d48bb373553",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-prime-l3-compression-budget",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment L3 closed: across 16 cells on p in {100003,131071} (m in {3,4}, V_asym and V_sym), C_inj/m! <= 1.017 (m=3) and <= 0.938 (m=4), negation-closed V_sym shows exact 2.0000x x-coordinate sign symmetry and no further compression, 0 brute-force mismatches, 0 pigeonhole violations, falsifier did not fire, Lean 4 CompressionBudget.lean compiles with 0 sorry, Otto audit intact [pcc:unverified].",
+          "value": 2.0
+        }
+      ],
+      "problem": "ecdlp-prime-l3-compression-budget",
+      "unit": "ratio"
+    },
     {
       "better": "lower",
       "first": 8.976,
