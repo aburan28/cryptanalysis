@@ -894,23 +894,49 @@ fn run_pc_at_degree_d(
         let mut added_from_top = false;
         if deg_d_end > 0 {
             let active_top: Vec<usize> = (0..deg_d_end).filter(|&c| pivots[c].is_some()).collect();
-            // Back-substitute top pivots from right to left inside `0..deg_d_end`
+            // Back-substitute top pivots from right to left inside `0..deg_d_end` using `work` u64
+            // accumulator so `% p` runs only once per dirty row instead of per `(ci, cj, col)` triple.
             for idx_i in (0..active_top.len()).rev() {
                 let ci = active_top[idx_i];
+                let mut row_dirty = false;
+                {
+                    let tail_i = pivots[ci].as_ref().unwrap();
+                    for &cj in &active_top[(idx_i + 1)..] {
+                        if tail_i[cj - ci - 1] != 0 {
+                            row_dirty = true;
+                            break;
+                        }
+                    }
+                }
+                if !row_dirty {
+                    continue;
+                }
+                {
+                    let tail_i = pivots[ci].as_ref().unwrap();
+                    for (dst, &v) in work[(ci + 1)..ncols].iter_mut().zip(tail_i.iter()) {
+                        *dst = v as u64;
+                    }
+                }
                 for &cj in &active_top[(idx_i + 1)..] {
-                    let coeff = pivots[ci].as_ref().unwrap()[cj - ci - 1] as u64;
+                    let raw = work[cj];
+                    if raw == 0 {
+                        continue;
+                    }
+                    let coeff = raw % p;
+                    work[cj] = 0;
                     if coeff == 0 {
                         continue;
                     }
                     let factor = p - coeff;
-                    let (left, right) = pivots.split_at_mut(cj);
-                    let tail_i = left[ci].as_mut().unwrap();
-                    let tail_j = right[0].as_ref().unwrap();
-                    tail_i[cj - ci - 1] = 0;
-                    let start_in_i = cj - ci;
-                    for (dst, &pv) in tail_i[start_in_i..].iter_mut().zip(tail_j.iter()) {
-                        *dst = (((*dst as u64) + factor * (pv as u64)) % p) as u32;
+                    let tail_j = pivots[cj].as_ref().unwrap();
+                    for (dst, &pv) in work[(cj + 1)..ncols].iter_mut().zip(tail_j.iter()) {
+                        *dst += factor * (pv as u64);
                     }
+                }
+                let tail_i = pivots[ci].as_mut().unwrap();
+                for (dst, src) in tail_i.iter_mut().zip(work[(ci + 1)..ncols].iter_mut()) {
+                    *dst = (*src % p) as u32;
+                    *src = 0;
                 }
             }
 
