@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0603Z-b4-joint-equidistribution",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,121 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "higher",
+      "first": 0.49113,
+      "latest": 0.49113,
+      "latest_derived": {},
+      "metric": "decay_slope_min_nondeg",
+      "points": [
+        {
+          "commit": "231559ac12a9",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0603Z-b4-joint-equidistribution",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "B4-GAP: square-root cancellation holds across all 5 non-degenerate t=2,3 random and adaptive tuple families on p in {1009,4099,16411} (max sqrt(r)|S|=3.258<=6.0, slopes 0.491-0.508, t=2 diag_frac 0.123-0.131); degenerate controls hit |S|=1.0; falsifier did not fire; Otto audit passes.",
+          "value": 0.49113
+        }
+      ],
+      "problem": "research:b4_joint_equidistribution",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.484881,
+      "latest": 0.484881,
+      "latest_derived": {},
+      "metric": "max_norm_box_disc_t2",
+      "points": [
+        {
+          "commit": "231559ac12a9",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0603Z-b4-joint-equidistribution",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "B4-GAP: square-root cancellation holds across all 5 non-degenerate t=2,3 random and adaptive tuple families on p in {1009,4099,16411} (max sqrt(r)|S|=3.258<=6.0, slopes 0.491-0.508, t=2 diag_frac 0.123-0.131); degenerate controls hit |S|=1.0; falsifier did not fire; Otto audit passes.",
+          "value": 0.484881
+        }
+      ],
+      "problem": "research:b4_joint_equidistribution",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 128.852629,
+      "latest": 128.852629,
+      "latest_derived": {},
+      "metric": "max_norm_s_control",
+      "points": [
+        {
+          "commit": "231559ac12a9",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0603Z-b4-joint-equidistribution",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "B4-GAP: square-root cancellation holds across all 5 non-degenerate t=2,3 random and adaptive tuple families on p in {1009,4099,16411} (max sqrt(r)|S|=3.258<=6.0, slopes 0.491-0.508, t=2 diag_frac 0.123-0.131); degenerate controls hit |S|=1.0; falsifier did not fire; Otto audit passes.",
+          "value": 128.852629
+        }
+      ],
+      "problem": "research:b4_joint_equidistribution",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 3.258498,
+      "latest": 3.258498,
+      "latest_derived": {},
+      "metric": "max_norm_s_nondeg",
+      "points": [
+        {
+          "commit": "231559ac12a9",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0603Z-b4-joint-equidistribution",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "B4-GAP: square-root cancellation holds across all 5 non-degenerate t=2,3 random and adaptive tuple families on p in {1009,4099,16411} (max sqrt(r)|S|=3.258<=6.0, slopes 0.491-0.508, t=2 diag_frac 0.123-0.131); degenerate controls hit |S|=1.0; falsifier did not fire; Otto audit passes.",
+          "value": 3.258498
+        }
+      ],
+      "problem": "research:b4_joint_equidistribution",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.969897,
+      "latest": 1.969897,
+      "latest_derived": {},
+      "metric": "wall_time",
+      "points": [
+        {
+          "commit": "231559ac12a9",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0603Z-b4-joint-equidistribution",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "B4-GAP: square-root cancellation holds across all 5 non-degenerate t=2,3 random and adaptive tuple families on p in {1009,4099,16411} (max sqrt(r)|S|=3.258<=6.0, slopes 0.491-0.508, t=2 diag_frac 0.123-0.131); degenerate controls hit |S|=1.0; falsifier did not fire; Otto audit passes.",
+          "value": 1.969897
+        }
+      ],
+      "problem": "research:b4_joint_equidistribution",
+      "unit": "wall_s"
     },
     {
       "better": "neutral",
