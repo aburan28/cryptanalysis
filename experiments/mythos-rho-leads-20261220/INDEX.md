@@ -1,0 +1,120 @@
+# Mythos rho-parity leads — experiment batch, 2026-12-20
+
+Every live lead in the local mythos corpus is now an experiment directory. Sources read:
+`mythos-run-rho/{LEADS.md, GOALS.md, goals.json, CLOSURE.md, LEDGER.md, TRANCHE-A.md,
+LEAD-A2-COST.md, LEAD-B5-RESULT.md, LEAD-S4-RESULT.md, g3/PLAN.md}` and the upstream
+heatmap corpus `work/crypto/research/prime_ic_lead_heatmap_20261114/leads.json`
+(304 records: 178 refuted, 69 out-of-scope, 21 unexamined, 13 engineering, 13 open,
+10 blocked — the refuted and out-of-scope sets stay dead per LEADS.md; nothing there is
+re-opened).
+
+Batch root: `cryptanalysis-make-install/experiments/mythos-rho-leads-20261220/`
+
+## Curated experiments (mythos-run-rho leads with claim/test/falsifier already on file)
+
+| experiment | lead |
+|---|---|
+| `A1-radix3-scaleup-2p18/` | A1 — radix-vs-levels discriminator at |V| = 2^18 (reopen cell) |
+| `A2-cm-small-d-131bit/` | A2 — CM small-D search for the mu_B splitter at 131 bits (the one opening) |
+| `A3-d83-pkm-tower/` | A3 — D(8,3) at the PKM tower (CH-L1) |
+| `A4-slope-t45/` | A4 — ENC-0.1 fall-degree slope at t ~ 45 (G1.2 + G1.3) |
+| `A5-enc02-nonzero-weight/` | A5 — ENC-0.2 non-degenerate tower pushed to w > 0 |
+| `B1-rigidity-lean-gaps/` | B1 — SUBEXP-1 rigidity: close the recorded Lean gaps |
+| `B4-lowdeg-t2-equidistribution/` | B4 — low-degree query bound: extend H1' to t >= 2 joint equidistribution |
+| `B5-velu-kernel-characterisation/` | B5 — Vélu isogeny tower: characterise ker(phi_6) and run the matched |V| = 64 comparison |
+| `C1-lifting-height-gap/` | Tier C — lifting/xedni height gap (three linked records) |
+| `C2-char0-lifting-smoothness/` | Tier C — char0 xedni lift smoothness (desk only) |
+| `C3-torsor-deck-period/` | Tier C — torsor/deck period (unexamined) |
+| `C4-subexp3-correlated-la/` | Tier C — SUBEXP-3: correlated targets for sub-quadratic linear algebra |
+| `C5-moon2-macaulay-cdcl/` | Tier C — MOON-2: Macaulay span as CDCL propagator |
+| `G42-atlas-key-sweep/` | G4.2 — unlock the lead atlas (KEY) and sweep the 93 atlas leads |
+| `L1-fp40-aa-rootcause/` | LEDGER open item — fp40 A/A: isolate the systematic rho per-copy effect |
+| `L2-hornerquad-paired-report/` | LEDGER open item — paired HornerQuad/QuotDiv report + cube-root threshold |
+
+Plus two ledger open-item experiments (`L1-fp40-aa-rootcause/`,
+`L2-hornerquad-paired-report/`) and the hygiene node `G42-atlas-key-sweep/`.
+
+## Imported live records (heatmap verdict `open` / `unexamined`, not covered above)
+
+Each carries the atlas record verbatim plus the corpus rule: register exact claim,
+cheapest discriminating test and pre-registered falsifier before the first run.
+
+| experiment | id | label | verdict |
+|---|---|---|---|
+| `imported/lead-icp-shared-coefficient-membership/` | LEAD-ICP-shared-coefficient-membership | shared-coefficient membership circuit | unexamined |
+| `imported/lead-icp-construction-normal-form/` | LEAD-ICP-construction-normal-form | construction normal form / instruments | unexamined |
+| `imported/lead-icp-xedni-function-field-sections/` | LEAD-ICP-xedni-function-field-sections | function-field xedni sections | open |
+| `imported/lead-trf-function-field-xedni-lift/` | LEAD-TRF-function-field-xedni-lift | function-field xedni: alpha=3 linear | open |
+| `imported/lead-exo-weak-class-instrument-calibration/` | LEAD-EXO-weak-class-instrument-calibration | weak-class: instruments blind | open |
+| `imported/idea-20261109-d448ce/` | IDEA-20261109-d448ce | Phantom points of Sha[2] | unexamined |
+| `imported/idea-20261109-65e19e/` | IDEA-20261109-65e19e | Quasi-quadratic p-adic height (EDS) | unexamined |
+| `imported/idea-20261109-d9715b/` | IDEA-20261109-d9715b | Root number of lift as bit of k | unexamined |
+| `imported/idea-20261109-6a9a3d/` | IDEA-20261109-6a9a3d | Gowers U3 of log image of x<p^b | unexamined |
+| `imported/idea-20261109-c6732a/` | IDEA-20261109-c6732a | Sherali-Adams level / MILP nodes | unexamined |
+| `imported/idea-20261109-0b50ea/` | IDEA-20261109-0b50ea | 0b50ea Cartier defect vs zeta | unexamined |
+| `imported/idea-20261109-b43920/` | IDEA-20261109-b43920 | b43920 Bilinear section presentation | unexamined |
+| `imported/idea-20261109-42f44f/` | IDEA-20261109-42f44f | 42f44f Chained x-doubling base | unexamined |
+| `imported/idea-20261109-e2592b/` | IDEA-20261109-e2592b | e2592b Coleman = E^nat coord | unexamined |
+| `imported/cl-a7/` | CL-A7 | A7 equation-budget-A attempt | unexamined |
+| `imported/ch-l4/` | CH-L4 | L4 lifting with growing rank | open |
+| `imported/lead-syn-s3/` | LEAD-SYN-S3 | S3 no-wrap closedness screen | unexamined |
+| `imported/moon-8/` | MOON-8 | F1 unsupervised U2 character learning | unexamined |
+
+## Adjacent tier (heatmap verdict `blocked` / `engineering`)
+
+Not part of the mythos live set (LEADS.md counts live = open + unexamined); converted
+anyway so the whole non-dead corpus has a home.
+
+| experiment | id | label | verdict |
+|---|---|---|---|
+| `imported/lead-icp-split-graph-secant-presentation/` | LEAD-ICP-split-graph-secant-presentation | split-graph / secant presentation | engineering |
+| `imported/lead-icp-prime-ic-constant-engineering/` | LEAD-ICP-prime-ic-constant-engineering | IC constant-factor engineering | engineering |
+| `imported/lead-icp-full-width-arity-grid/` | LEAD-ICP-full-width-arity-grid | 50-63 bit arity grid m=2..8 | blocked |
+| `imported/lead-ice-rootfind-pairtable-oracle/` | LEAD-ICE-rootfind-pairtable-oracle | Root-find / pair-table oracle | engineering |
+| `imported/lead-ice-gag-contraction-planner/` | LEAD-ICE-gag-contraction-planner | GAG contraction-order planner | engineering |
+| `imported/lead-ice-relation-graph-rank-large-prime/` | LEAD-ICE-relation-graph-rank-large-prime | Large-prime / 2LP rank accounting | engineering |
+| `imported/lead-str-class-representative-ic-selection/` | LEAD-STR-class-representative-ic-selection | Isogenous model with cheapest IC | engineering |
+| `imported/lead-str-special-j-ic-semaev/` | LEAD-STR-special-j-ic-semaev | Special j in Semaev / IC | engineering |
+| `imported/lead-str-automorphism-quotient-rho/` | LEAD-STR-automorphism-quotient-rho | Rho on E/Aut | engineering |
+| `imported/lead-str-curve-generation-provenance-seeds/` | LEAD-STR-curve-generation-provenance-seeds | Curve generation provenance / seeds | blocked |
+| `imported/lead-exo-lange-winterhof-interpolation/` | LEAD-EXO-lange-winterhof-interpolation | Lange-Winterhof: paper unread | blocked |
+| `imported/lead-exo-four-list-ktree-join/` | LEAD-EXO-four-list-ktree-join | four-list join: O2 kernel unseen | blocked |
+| `imported/lead-exo-invertible-hint-subset/` | LEAD-EXO-invertible-hint-subset | invertible hint subset: paper unread | blocked |
+| `imported/lead-exo-ideas-corpus-algebraic-transforms/` | LEAD-EXO-ideas-corpus-algebraic-transforms | idea-corpus: constructors missing | blocked |
+| `imported/lead-exo-lossy-object-propagation/` | LEAD-EXO-lossy-object-propagation | lossy objects: signal fades by 2^20 | blocked |
+| `imported/idea-20261109-58a146/` | IDEA-20261109-58a146 | Eisenstein-multiplier free relations | engineering |
+| `imported/cl-b1/` | CL-B1 | B1 CM-orbit base j=0/1728 | engineering |
+| `imported/cl-b2/` | CL-B2 | B2 paired translate x(R+-T) | engineering |
+| `imported/cl-b13/` | CL-B13 | B13 batched affine normalisation | engineering |
+| `imported/lead-p-p1/` | LEAD-P-P1 | P1 Kummer penultimate quotient law | blocked |
+| `imported/lead-p-p2/` | LEAD-P-P2 | P2 Kummer free-extension lift k=15-18 | blocked |
+| `imported/lead-p-p3/` | LEAD-P-P3 | P3 Kummer radix-2^rho presentation | engineering |
+
+## Resolved during the mythos program (no experiment; evidence on file)
+
+| heatmap id | resolution |
+|---|---|
+| IDEA-20261109-e512b8 | B2: tested, premise rejected at toy scale (LEAD-S4-RESULT.md, run-s4 proof_verified) |
+| IDEA-20261109-fec899 | B3: measured 2026-12-13, CDCL stays engineering baseline (crypto:research/b3_cdcl_scaling_20261213, PR crypto#8111) |
+
+## Status snapshot (as of conversion)
+
+- **A2 executed 2026-12-20: NO HIT** — no CM representation `4p - t^2 = D f^2` with
+  squarefree D <= 10^6 (or D = 1) at the ECCp-131 prime; A2 closes at every size and
+  the "coin flip" estimate in LEAD-A2-COST.md is refuted. Receipt and correction
+  history: `A2-cm-small-d-131bit/RESULT.md` (two implementations agree; the first run
+  was invalid and is preserved as such).
+- G0 closed negative for the documented lead family (2026-12-13, `CLOSURE.md`); reopen
+  paths are experiments A1 (|V|=2^18 cell), A3/A4 (memory-blocked cells),
+  G42 (atlas KEY). A2's CM route is now measured closed at 131 bits too.
+- Immediately runnable on this box: B5 step 1 (kernel search), C4/C5 recorded kill
+  screens, L2 (desk).
+- Blocked on hardware: A1 (2^18), A3 (130-380 GB), A4 (t~45), L1 admission path (EKS).
+
+## Provenance
+
+- Compiled from: `mythos-run-rho/` (read in full), heatmap `leads.json` (304 records),
+  `certicom131_rho_parity_20261023/pf64.h` (ECCp-131 prime), `goals.json` node states.
+- Conversion rule applied: one experiment per live lead; corpus four fields
+  (claim/test/falsifier/status) preserved verbatim where they existed; imported records
+  keep the atlas fields unaltered and mark triage as pending.
