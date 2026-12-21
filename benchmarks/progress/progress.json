@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0658Z-zhang-zs4-pade-nodes-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11955,6 +11955,98 @@
         }
       ],
       "problem": "zhang-sphere-sum-common-weight-table-length",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.9802,
+      "latest": 1.9802,
+      "latest_derived": {},
+      "metric": "cleared_reg_omega_node_slope",
+      "points": [
+        {
+          "commit": "1077fe84a7dc",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T0658Z-zhang-zs4-pade-nodes-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS4-PADE-NODE-DEGREE: 42/42 cells exact (0 parity mismatches); cleared regularised sphere sums require N_poly = N_pade = Y^2/2 + 1 = Theta(Y^2) (slope 1.9802) and un-cleared rational sums inflate via coprime division-polynomial LCM to N_pade = 23..9503 = Theta(Y^3) (slope 2.9163); <= 1.25 falsifier did not fire, refuting linear-degree-weight on Weierstrass deformation pencils E_t [pcc:unverified].",
+          "value": 1.9802
+        }
+      ],
+      "problem": "zhang:zs4-pade-node-degree",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 2.0416,
+      "latest": 2.0416,
+      "latest_derived": {},
+      "metric": "single_divpoly_deg_slope",
+      "points": [
+        {
+          "commit": "1077fe84a7dc",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T0658Z-zhang-zs4-pade-nodes-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS4-PADE-NODE-DEGREE: 42/42 cells exact (0 parity mismatches); cleared regularised sphere sums require N_poly = N_pade = Y^2/2 + 1 = Theta(Y^2) (slope 1.9802) and un-cleared rational sums inflate via coprime division-polynomial LCM to N_pade = 23..9503 = Theta(Y^3) (slope 2.9163); <= 1.25 falsifier did not fire, refuting linear-degree-weight on Weierstrass deformation pencils E_t [pcc:unverified].",
+          "value": 2.0416
+        }
+      ],
+      "problem": "zhang:zs4-pade-node-degree",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 2.0051,
+      "latest": 2.0051,
+      "latest_derived": {},
+      "metric": "single_quotient_pade_slope",
+      "points": [
+        {
+          "commit": "1077fe84a7dc",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T0658Z-zhang-zs4-pade-nodes-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS4-PADE-NODE-DEGREE: 42/42 cells exact (0 parity mismatches); cleared regularised sphere sums require N_poly = N_pade = Y^2/2 + 1 = Theta(Y^2) (slope 1.9802) and un-cleared rational sums inflate via coprime division-polynomial LCM to N_pade = 23..9503 = Theta(Y^3) (slope 2.9163); <= 1.25 falsifier did not fire, refuting linear-degree-weight on Weierstrass deformation pencils E_t [pcc:unverified].",
+          "value": 2.0051
+        }
+      ],
+      "problem": "zhang:zs4-pade-node-degree",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 2.9163,
+      "latest": 2.9163,
+      "latest_derived": {},
+      "metric": "uncleared_rational_pade_slope",
+      "points": [
+        {
+          "commit": "1077fe84a7dc",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T0658Z-zhang-zs4-pade-nodes-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS4-PADE-NODE-DEGREE: 42/42 cells exact (0 parity mismatches); cleared regularised sphere sums require N_poly = N_pade = Y^2/2 + 1 = Theta(Y^2) (slope 1.9802) and un-cleared rational sums inflate via coprime division-polynomial LCM to N_pade = 23..9503 = Theta(Y^3) (slope 2.9163); <= 1.25 falsifier did not fire, refuting linear-degree-weight on Weierstrass deformation pencils E_t [pcc:unverified].",
+          "value": 2.9163
+        }
+      ],
+      "problem": "zhang:zs4-pade-node-degree",
       "unit": "ratio"
     }
   ],
