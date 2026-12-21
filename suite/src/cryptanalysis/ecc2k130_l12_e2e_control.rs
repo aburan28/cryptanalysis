@@ -6,9 +6,12 @@
 //!    - `E_1(F_{2^7}): y^2 + xy = x^3 + x^2 + 1` (`#E = 142 = 2 * 71`, prime `r = 71`)
 //!    - `E_0(F_{2^7}): y^2 + xy = x^3 + 1` (`#E = 116 = 4 * 29`, prime `r = 29`)
 //!    with multiple non-trivial targets `Q = [k]G` and out-of-subgroup absent controls.
-//! 2. Real Section 6 + Section 7 bridge end-to-end verification wiring
-//!    `ecc2k130_l12_scalar_crt` (`F_{2^m}` auxiliary-prime CRT box lift) to
-//!    `ecc2k130_l12_scalarbox::scalar_box_sum_mod_ell_section7`.
+//!
+//! The Section 6 + Section 7 bridge wiring (`ecc2k130_l12_scalar_crt` CRT box
+//! lift to `ecc2k130_l12_scalarbox::scalar_box_sum_mod_ell_section7`) is
+//! covered by the `ecc2k130_l12_scalar_crt` and `ecc2k130_l12_scalarbox`
+//! test suites, which anchor the Section 7 checked path against the CRT
+//! Fourier reference and the direct signed `F_{2^m}` box evaluation.
 
 use std::collections::HashMap;
 
@@ -19,17 +22,10 @@ use num_traits::{One, ToPrimitive, Zero};
 use crate::binary_ecc::curve::{point_add, point_neg, scalar_mul, BinaryCurve, BinaryPoint};
 use crate::binary_ecc::f2m::{F2mElement, IrreduciblePoly};
 use crate::cryptanalysis::ecc2k130_l12::{Ecc2k130Net2, F2Ctx};
-use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
-use crate::cryptanalysis::ecc2k130_l12_pack::{PackedAxis, PackedTerm};
 use crate::cryptanalysis::ecc2k130_l12_prefix::{
     search_log_from_prefix_distinguished, search_order_from_prefix, LogPrefixOutcome, PrefixOracle,
     PrefixShift,
 };
-use crate::cryptanalysis::ecc2k130_l12_scalar::crt_centered;
-use crate::cryptanalysis::ecc2k130_l12_scalar_crt::{
-    box_power_sum_f2m_direct_signed, digit_eval_mod, packed_unit_forms,
-};
-use crate::cryptanalysis::ecc2k130_l12_scalarbox::scalar_box_sum_mod_ell_section7;
 use crate::cryptanalysis::ecc2k130_l12_section7_bridge::{
     evaluate_phase_box_section7, Section7BoxConfig,
 };
