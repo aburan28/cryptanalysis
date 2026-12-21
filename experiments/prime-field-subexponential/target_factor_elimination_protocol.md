@@ -25,7 +25,7 @@ The hypothesis is narrow: target equations may reduce the number of
 **solutions** far below the parent's 126 factors and 2,016 signings.
 This does not imply low Groebner computation cost. A mismatch between
 the remainder and basis zero sets, the recovered signed target, or the
-parent chart signings falsifies the control. An exponent improvement would
+parent chart signings falsifies the control. A reduced exponent would
 require a family-uniform bound on construction and solving cost at
 `m=Theta(log p/log B)` and `B=p^o(1)`; a small toy basis alone is not one.
 
