@@ -789,6 +789,74 @@ fn packed_box_power_sum_f2m_crt_section7_checked_with_limit_inner(
     )
 }
 
+/// Factorized Section 6.4 -> connected-component scalar-box -> auxiliary-prime
+/// CRT reconstruction.  This is the exact analogue of
+/// `packed_box_power_sum_f2m_crt_section7_checked_with_limit_inner`, but each
+/// auxiliary-prime node is evaluated by `factorized_packed_box_sum_mod_ell`
+/// (exact integer arithmetic over the coupling-graph components: linear-only
+/// axes by closed-form geometric series, coupled components by enumeration)
+/// instead of the Fourier/peel reconstruction.  The Fourier path accumulates
+/// `sum_u wu*S(u)` in `f64`, and the `u = 0` frequency of a real-scale box
+/// contributes `~5050 * 1.3e16 ~ 6.6e19`, beyond `f64`'s ~15-digit mantissa,
+/// so it loses the low bits that determine the residue mod `ell` (the
+/// three-way cross-check on the first real `N = 1` term gave factorized = 68,
+/// independent-exact = 68, peel-Fourier = 69).  The factorized path is exact,
+/// ~46x faster, and complete on every real `N = 1` term (all B-scale Gb axes
+/// are linear-only single-axis components; the largest coupled component has
+/// volume 4), so it is the production box-sum evaluator for real-scale boxes.
+fn packed_box_power_sum_f2m_crt_factorized_inner(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    inverse_bases: Option<&[F2mElement]>,
+    primes: &[u64],
+) -> Result<F2mElement, String> {
+    let forms_owned: Vec<_> = packed_unit_forms(term).into_iter().cloned().collect();
+    box_power_sum_f2m_crt_signed_with_node_and_inverse(
+        ctx,
+        bases_in_field,
+        inverse_bases,
+        &forms_owned,
+        &term.axes,
+        primes,
+        |digits, shifted_rows, ell, _x, shift| {
+            if digits.iter().any(|&d| d % ell == 0) {
+                return box_power_sum_mod_ell_from_exponents(digits, shifted_rows, ell);
+            }
+            let orig = factorized_packed_box_sum_mod_ell(term, digits, ell)?;
+            let mut val = orig;
+            if shift > 0 {
+                for &d in digits {
+                    val = ((val as u128 * mod_pow(d % ell, shift as i64, ell) as u128)
+                        % ell as u128) as u64;
+                }
+            }
+            Ok(val)
+        },
+    )
+}
+
+/// Factorized packed-term auxiliary-prime CRT reconstruction (no `f64`).
+pub fn packed_box_power_sum_f2m_crt_factorized(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    primes: &[u64],
+) -> Result<F2mElement, String> {
+    packed_box_power_sum_f2m_crt_factorized_inner(ctx, term, bases_in_field, None, primes)
+}
+
+/// Inverse-slot form of `packed_box_power_sum_f2m_crt_factorized`.
+pub fn packed_box_power_sum_f2m_crt_factorized_with_inverse(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases_in_field: &[F2mElement],
+    inverse_bases: &[F2mElement],
+    primes: &[u64],
+) -> Result<F2mElement, String> {
+    packed_box_power_sum_f2m_crt_factorized_inner(ctx, term, bases_in_field, Some(inverse_bases), primes)
+}
+
 /// Production fast Section 7 -> Fourier scalar-box -> auxiliary-prime CRT.
 pub fn packed_box_power_sum_f2m_crt_section7_fast(
     ctx: F2Ctx<'_>,
@@ -1051,6 +1119,79 @@ mod tests {
         let fact = scalar_box_sum_crt_factorized(&packed, &prime_data).unwrap();
         assert_eq!(naive, fact, "factorized CRT != naive Fourier CRT");
     }
+
+    /// The factorized `F_{2^m}` CRT reconstruction must equal the certified
+    /// Section 7 CRT reconstruction on the same packed term, bases and
+    /// auxiliary primes, and both must equal an independent closed-form
+    /// evaluation.  The box is a single axis of length 3 with the unit form
+    /// `f(x) = x`, so the box sum is the geometric series `1 + b + b^2` in
+    /// `F_{2^m}`.  This pins the factorized node wiring (exact integer
+    /// arithmetic via `factorized_packed_box_sum_mod_ell`) against the
+    /// Fourier/peel reference at the field level, complementing the integer-
+    /// level `scalar_box_sum_crt_factorized_matches_naive_on_small_term`.
+    #[test]
+    fn packed_box_power_sum_f2m_crt_factorized_matches_section7_and_closed_form() {
+        use crate::cryptanalysis::ecc2k130_l12_exponents::RationalQuadratic;
+        use crate::cryptanalysis::ecc2k130_l12_pack::PackedAxis;
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use num_bigint::BigInt;
+        use num_rational::BigRational;
+
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: None,
+            retention_bound_override: None,
+        };
+        // Single axis, length 3, low 0.  Unit form f(x) = x (linear[0] = 1);
+        // g_exp and lambda_exp are zero forms, so their bases are irrelevant
+        // (exponent always 0) but must be nonzero for the factorized path.
+        let mut t_exp = RationalQuadratic::constant(1, BigRational::zero());
+        t_exp.linear[0] = BigRational::from_integer(BigInt::from(1u8));
+        let zero = RationalQuadratic::zero(1);
+        let term = PackedTerm {
+            axes: vec![PackedAxis { low: 0, len: 3 }],
+            t_exp,
+            g_exp: zero.clone(),
+            u_exp: vec![],
+            theta_exp: vec![],
+            theta_pair_exp: vec![],
+            lambda_exp: zero,
+            external_exp: vec![],
+        };
+        // Three unit forms (t_exp, g_exp, lambda_exp); bases match.
+        let b0 = F2mElement::from_bit_positions(&[1, 2], 8);
+        let bases = vec![b0.clone(), ctx.one(), ctx.one()];
+        let primes = vec![101u64];
+        let generators = vec![2u64];
+
+        // Independent closed form: sum_{d=0}^{2} b0^d = 1 + b0 + b0^2.
+        let b0_sq = ctx.mul(&b0, &b0);
+        let closed = ctx.add(&ctx.one(), &ctx.add(&b0, &b0_sq));
+
+        let fact = super::packed_box_power_sum_f2m_crt_factorized(
+            ctx, &term, &bases, &primes,
+        ).unwrap();
+        let section7 = super::packed_box_power_sum_f2m_crt_section7_checked_with_limit(
+            ctx, &term, &bases, &primes, &generators, 100, &cfg, Some(2), 1e-4,
+        ).unwrap();
+        // The direct F_{2^m} connected-component evaluator (no auxiliary-prime
+        // CRT) must agree too: it is the node-table-free production evaluator
+        // for real-scale boxes, where the CRT path would need ~ell-1 node
+        // evaluations per term.
+        let field_level =
+            crate::cryptanalysis::ecc2k130_l12_boxfactor::factorized_packed_box_sum_f2m(
+                ctx, &term, &bases,
+            ).unwrap();
+        assert_eq!(fact, closed, "factorized CRT != closed-form geometric sum");
+        assert_eq!(section7, closed, "section7 CRT != closed-form geometric sum");
+        assert_eq!(field_level, closed, "field-level factorized != closed-form geometric sum");
+        assert_eq!(fact, section7, "factorized CRT != section7 CRT");
+        assert_eq!(fact, field_level, "factorized CRT != field-level factorized");
+    }
+
     #[test]
     fn analytic_smoothed_phase_sum_matches_direct_scalar_box() {
         let map = AffineVectorMap::new(
