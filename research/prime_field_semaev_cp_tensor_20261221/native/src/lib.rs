@@ -162,4 +162,13 @@ mod tests {
             assert_eq!(mitm_pre.decode(curve, &base, t, 4).relations, gt4);
         }
     }
+
+    #[test]
+    fn m4_handles_target_in_factor_base_at_p1009_b32() {
+        let p = 1009u64;
+        let curves = select_prime_order_curves(p, ROOT_SEED, 1);
+        let basis = EsymBasis35::build(p);
+        let cell = crate::experiment::run_part_b_cell(&curves[0], 0, 32, &basis);
+        assert_eq!(cell.bijection_mismatches, 0);
+    }
 }

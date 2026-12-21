@@ -262,33 +262,61 @@ pub fn decode_direct_semaev(
                 }
             }
             for (s_idx, &sp) in shifted.iter().enumerate() {
-                let Point::Affine(x_sub, y_sub) = sp else {
-                    continue;
-                };
                 let (l, s4) = shift_meta[s_idx];
-                let mut k_coeffs = vec![[0u64; 3]; l];
-                for k in 2..l {
-                    k_coeffs[k] =
-                        s3_quad_coeffs_counted(&mut cf, curve.a, curve.b, base[k].0, x_sub);
-                }
-                let want = Point::Affine(x_sub, y_sub);
-                for &(i, j, [a0, a1, a2]) in &pair_coeffs {
-                    if j + 1 >= l {
-                        continue;
-                    }
-                    for (k, &[b0, b1, b2]) in k_coeffs.iter().enumerate().take(l).skip(j + 1) {
-                        if bezout_res2_counted(&mut cf, a0, a1, a2, b0, b1, b2) == 0 {
-                            verify_and_push_triple(
-                                curve,
-                                &mut cf,
-                                base,
-                                want,
-                                i,
-                                j,
-                                k,
-                                &[(l, s4)],
-                                &mut rels,
+                match sp {
+                    Point::Affine(x_sub, y_sub) => {
+                        let mut k_coeffs = vec![[0u64; 3]; l];
+                        for k in 2..l {
+                            k_coeffs[k] = s3_quad_coeffs_counted(
+                                &mut cf, curve.a, curve.b, base[k].0, x_sub,
                             );
+                        }
+                        let want = Point::Affine(x_sub, y_sub);
+                        for &(i, j, [a0, a1, a2]) in &pair_coeffs {
+                            if j + 1 >= l {
+                                continue;
+                            }
+                            for (k, &[b0, b1, b2]) in
+                                k_coeffs.iter().enumerate().take(l).skip(j + 1)
+                            {
+                                if bezout_res2_counted(&mut cf, a0, a1, a2, b0, b1, b2) == 0 {
+                                    verify_and_push_triple(
+                                        curve,
+                                        &mut cf,
+                                        base,
+                                        want,
+                                        i,
+                                        j,
+                                        k,
+                                        &[(l, s4)],
+                                        &mut rels,
+                                    );
+                                }
+                            }
+                        }
+                    }
+                    Point::Infinity => {
+                        // R = s_4 P_l => remaining triple must satisfy s_1 P_i + s_2 P_j + s_3 P_k = O,
+                        // whose exact algebraic condition is S_3(v_i, v_j, v_k) == 0.
+                        for &(i, j, [a0, a1, a2]) in &pair_coeffs {
+                            if j + 1 >= l {
+                                continue;
+                            }
+                            for (k, &(vk, _)) in base.iter().enumerate().take(l).skip(j + 1) {
+                                if cf.poly_eval(&[a0, a1, a2], vk) == 0 {
+                                    verify_and_push_triple(
+                                        curve,
+                                        &mut cf,
+                                        base,
+                                        Point::Infinity,
+                                        i,
+                                        j,
+                                        k,
+                                        &[(l, s4)],
+                                        &mut rels,
+                                    );
+                                }
+                            }
                         }
                     }
                 }
@@ -479,33 +507,58 @@ impl SubproductPrecomp {
                 }
                 let outer_shifted = curve.batch_shifts_counted(&mut cf, target, &outer_pts);
                 for (oidx, &osp) in outer_shifted.iter().enumerate() {
-                    let Point::Affine(xo, yo) = osp else {
-                        continue;
-                    };
                     let (l, s4) = outer_meta[oidx];
-                    let mut inner_pts = Vec::with_capacity(2 * l.saturating_sub(2));
-                    let mut inner_meta = Vec::with_capacity(2 * l.saturating_sub(2));
-                    for (k, &pt) in base.iter().enumerate().take(l).skip(2) {
-                        inner_pts.push(pt);
-                        inner_meta.push((k, -1i8));
-                        let neg_y = cf.neg(pt.1);
-                        inner_pts.push((pt.0, neg_y));
-                        inner_meta.push((k, 1i8));
-                    }
-                    let inner_shifted =
-                        curve.batch_shifts_counted(&mut cf, (xo, yo), &inner_pts);
-                    for (iidx, &isp) in inner_shifted.iter().enumerate() {
-                        if let Point::Affine(xi, yi) = isp {
-                            let (k, s3) = inner_meta[iidx];
-                            self.solve_m2_prefix(
-                                curve,
-                                &mut cf,
-                                base,
-                                k,
-                                (xi, yi),
-                                &[(k, s3), (l, s4)],
-                                &mut rels,
-                            );
+                    match osp {
+                        Point::Affine(xo, yo) => {
+                            let mut inner_pts = Vec::with_capacity(2 * l.saturating_sub(2));
+                            let mut inner_meta = Vec::with_capacity(2 * l.saturating_sub(2));
+                            for (k, &pt) in base.iter().enumerate().take(l).skip(2) {
+                                inner_pts.push(pt);
+                                inner_meta.push((k, -1i8));
+                                let neg_y = cf.neg(pt.1);
+                                inner_pts.push((pt.0, neg_y));
+                                inner_meta.push((k, 1i8));
+                            }
+                            let inner_shifted =
+                                curve.batch_shifts_counted(&mut cf, (xo, yo), &inner_pts);
+                            for (iidx, &isp) in inner_shifted.iter().enumerate() {
+                                if let Point::Affine(xi, yi) = isp {
+                                    let (k, s3) = inner_meta[iidx];
+                                    self.solve_m2_prefix(
+                                        curve,
+                                        &mut cf,
+                                        base,
+                                        k,
+                                        (xi, yi),
+                                        &[(k, s3), (l, s4)],
+                                        &mut rels,
+                                    );
+                                }
+                            }
+                        }
+                        Point::Infinity => {
+                            // R = s_4 P_l => s_1 P_i + s_2 P_j = -s_3 P_k for 0 <= i < j < k < l.
+                            for (k, &pt) in base.iter().enumerate().take(l).skip(2) {
+                                let neg_y = cf.neg(pt.1);
+                                self.solve_m2_prefix(
+                                    curve,
+                                    &mut cf,
+                                    base,
+                                    k,
+                                    pt,
+                                    &[(k, -1i8), (l, s4)],
+                                    &mut rels,
+                                );
+                                self.solve_m2_prefix(
+                                    curve,
+                                    &mut cf,
+                                    base,
+                                    k,
+                                    (pt.0, neg_y),
+                                    &[(k, 1i8), (l, s4)],
+                                    &mut rels,
+                                );
+                            }
                         }
                     }
                 }
@@ -678,6 +731,59 @@ impl EsymQuotientPrecomp {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
+    fn solve_m3_infinity_prefix(
+        &self,
+        curve: &Curve,
+        cf: &mut CounterField,
+        base: &[(u64, u64)],
+        limit: usize,
+        suffix: &[(usize, i8)],
+        rels: &mut Vec<SignedRel>,
+    ) {
+        if limit < 3 {
+            return;
+        }
+        for i in 0..limit {
+            for j in (i + 1)..limit {
+                if j + 1 >= limit {
+                    continue;
+                }
+                let [c0, c1, c2] =
+                    s3_quad_coeffs_counted(cf, curve.a, curve.b, base[i].0, base[j].0);
+                let mut g = vec![c0, c1, c2];
+                crate::fp::trim_poly(&mut g);
+                if g.len() <= 1 {
+                    continue;
+                }
+                let gm = cf.make_monic(&g);
+                let p_tail = &self.interval_polys[j + 1][limit];
+                let rem = cf.poly_rem_monic(p_tail, &gm);
+                let gcd = if rem.is_empty() {
+                    gm
+                } else {
+                    cf.poly_gcd_monic(&gm, &rem)
+                };
+                if gcd.len() > 1 {
+                    let ks = self.extract_factor_base_roots(cf, &gcd, base, j, limit);
+                    for k in ks {
+                        verify_and_push_triple(
+                            curve,
+                            cf,
+                            base,
+                            Point::Infinity,
+                            i,
+                            j,
+                            k,
+                            suffix,
+                            rels,
+                        );
+                    }
+                }
+            }
+        }
+    }
+
     pub fn decode(
         &self,
         curve: &Curve,
@@ -704,17 +810,32 @@ impl EsymQuotientPrecomp {
                 }
                 let shifted = curve.batch_shifts_counted(&mut cf, target, &shift_pts);
                 for (idx, &sp) in shifted.iter().enumerate() {
-                    if let Point::Affine(xs, ys) = sp {
-                        let (l, s4) = shift_meta[idx];
-                        self.solve_m3_prefix(
-                            curve,
-                            &mut cf,
-                            base,
-                            l,
-                            (xs, ys),
-                            &[(l, s4)],
-                            &mut rels,
-                        );
+                    let (l, s4) = shift_meta[idx];
+                    match sp {
+                        Point::Affine(xs, ys) => {
+                            self.solve_m3_prefix(
+                                curve,
+                                &mut cf,
+                                base,
+                                l,
+                                (xs, ys),
+                                &[(l, s4)],
+                                &mut rels,
+                            );
+                        }
+                        Point::Infinity => {
+                            // R = s_4 P_l => s_1 P_i + s_2 P_j + s_3 P_k = O, solved via elementary-symmetric
+                            // S_3(s, p_12; x_3) = (s^2 - 4 p_12) x_3^2 - 2(s(p_12 + A) + 2 B) x_3 + (p_12 - A)^2 - 4 B s
+                            // quotient-ring Horner reduction modulo P_{V_{(j+1)..l}}(x_3) + GCD.
+                            self.solve_m3_infinity_prefix(
+                                curve,
+                                &mut cf,
+                                base,
+                                l,
+                                &[(l, s4)],
+                                &mut rels,
+                            );
+                        }
                     }
                 }
             }
@@ -849,33 +970,53 @@ impl PairTableMitm {
                 }
                 let outer_shifted = curve.batch_shifts_counted(&mut cf, target, &outer_pts);
                 for (oidx, &osp) in outer_shifted.iter().enumerate() {
-                    let Point::Affine(xo, yo) = osp else {
-                        continue;
-                    };
                     let (l, s4) = outer_meta[oidx];
-                    let mut inner_pts = Vec::with_capacity(2 * l.saturating_sub(2));
-                    let mut inner_meta = Vec::with_capacity(2 * l.saturating_sub(2));
-                    for (k, &pt) in base.iter().enumerate().take(l).skip(2) {
-                        inner_pts.push(pt);
-                        inner_meta.push((k, -1i8));
-                        let neg_y = cf.neg(pt.1);
-                        inner_pts.push((pt.0, neg_y));
-                        inner_meta.push((k, 1i8));
-                    }
-                    let inner_shifted =
-                        curve.batch_shifts_counted(&mut cf, (xo, yo), &inner_pts);
-                    for (iidx, &isp) in inner_shifted.iter().enumerate() {
-                        if let Point::Affine(xi, yi) = isp {
-                            let (k, s3) = inner_meta[iidx];
-                            if let Some(bucket) = self.by_x.get(&xi) {
-                                for e in bucket {
-                                    if e.j < k && e.y == yi {
-                                        rels.push(vec![
-                                            (e.i, e.s1),
-                                            (e.j, e.s2),
-                                            (k, s3),
-                                            (l, s4),
-                                        ]);
+                    match osp {
+                        Point::Affine(xo, yo) => {
+                            let mut inner_pts = Vec::with_capacity(2 * l.saturating_sub(2));
+                            let mut inner_meta = Vec::with_capacity(2 * l.saturating_sub(2));
+                            for (k, &pt) in base.iter().enumerate().take(l).skip(2) {
+                                inner_pts.push(pt);
+                                inner_meta.push((k, -1i8));
+                                let neg_y = cf.neg(pt.1);
+                                inner_pts.push((pt.0, neg_y));
+                                inner_meta.push((k, 1i8));
+                            }
+                            let inner_shifted =
+                                curve.batch_shifts_counted(&mut cf, (xo, yo), &inner_pts);
+                            for (iidx, &isp) in inner_shifted.iter().enumerate() {
+                                if let Point::Affine(xi, yi) = isp {
+                                    let (k, s3) = inner_meta[iidx];
+                                    if let Some(bucket) = self.by_x.get(&xi) {
+                                        for e in bucket {
+                                            if e.j < k && e.y == yi {
+                                                rels.push(vec![
+                                                    (e.i, e.s1),
+                                                    (e.j, e.s2),
+                                                    (k, s3),
+                                                    (l, s4),
+                                                ]);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        Point::Infinity => {
+                            for (k, &(xk, yk)) in base.iter().enumerate().take(l).skip(2) {
+                                let neg_yk = cf.neg(yk);
+                                for (s3, want_y) in [(-1i8, yk), (1i8, neg_yk)] {
+                                    if let Some(bucket) = self.by_x.get(&xk) {
+                                        for e in bucket {
+                                            if e.j < k && e.y == want_y {
+                                                rels.push(vec![
+                                                    (e.i, e.s1),
+                                                    (e.j, e.s2),
+                                                    (k, s3),
+                                                    (l, s4),
+                                                ]);
+                                            }
+                                        }
                                     }
                                 }
                             }
