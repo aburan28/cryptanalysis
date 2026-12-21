@@ -2905,6 +2905,13 @@ mod tests {
         let (_, order_bound) =
             crate::cryptanalysis::ecc2k130_l12_cost::ecc2k130_degree_order_bound();
         assert!(rep.max_box_volume < order_bound);
+        assert_eq!(rep.min_box_volume, BigUint::from(1_048_576u64));
+        assert_eq!(
+            rep.max_box_volume,
+            BigUint::parse_bytes(
+                b"45671925834283717188679288422016086387458048000", 10,
+            ).unwrap(),
+        );
         let boxes_b = partition_digit_boxes(
             &BigUint::from(cols.b), cols.b, cols.d as usize,
         ).unwrap();
