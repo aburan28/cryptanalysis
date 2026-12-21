@@ -3055,4 +3055,136 @@ mod tests {
         let _ = cols;
     }
 
+
+    /// Cost analysis (ignored by default) of the real N=1 packed terms for
+    /// the Section 6 Fourier/CRT layer: exact axis lengths and enumeration
+    /// volume, corner-based lower and analytic triangle-inequality upper
+    /// bounds on the exponent height, and the minimum auxiliary-prime
+    /// modulus the Fourier node table would need.  Run with
+    /// `cargo test real_profile_first_term_crt_layer_cost -- --ignored --nocapture`.
+    #[ignore]
+    #[test]
+    fn real_profile_first_term_crt_layer_cost_analysis() {
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_scalar_crt::packed_unit_forms;
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
+        let terms = provider.packed_terms_for_box(PrefixShift::Zero, &boxes[0]).unwrap();
+        eprintln!("real N=1 box: {} packed terms", terms.len());
+        assert_eq!(terms.len(), 344);
+        let m = 131usize;
+        let mut worst_axis: u64 = 0;
+        let mut worst_volume: u128 = 1;
+        let mut worst_hbound: u128 = 0;
+        let mut worst_hbound_upper: u128 = 0;
+        let mut worst_term = 0usize;
+        for (ti, term) in terms.iter().enumerate() {
+            // Exact enumeration volume (saturating at u128::MAX).
+            let mut volume: u128 = 1;
+            for ax in &term.axes {
+                volume = volume.saturating_mul(ax.len as u128);
+                worst_axis = worst_axis.max(ax.len);
+            }
+            let lens: Vec<u128> = term.axes.iter().map(|a| a.len as u128).collect();
+            let mut hbound: u128 = 0;
+            let mut hbound_upper: u128 = 0;
+            for f in packed_unit_forms(term) {
+                let dim = f.linear.len();
+                if dim > 20 {
+                    hbound_upper = hbound_upper.saturating_add(u128::MAX / 4);
+                    continue;
+                }
+                // Corner-based lower bound: origin, all-max, one-hot corners.
+                let mut corners: Vec<Vec<num_bigint::BigInt>> = Vec::new();
+                {
+                    let zero: Vec<num_bigint::BigInt> = (0..dim)
+                        .map(|_| num_bigint::BigInt::from(0i8))
+                        .collect();
+                    let maxs: Vec<num_bigint::BigInt> = (0..dim)
+                        .map(|j| {
+                            let l = term.axes.get(j).map(|a| a.len).unwrap_or(1);
+                            num_bigint::BigInt::from(l.saturating_sub(1) as i64)
+                        })
+                        .collect();
+                    corners.push(zero.clone());
+                    corners.push(maxs.clone());
+                    for j in 0..dim {
+                        let mut onehot = zero.clone();
+                        onehot[j] = maxs[j].clone();
+                        corners.push(onehot);
+                    }
+                }
+                let mut cmax: u128 = 0;
+                for x in &corners {
+                    if x.len() != dim { continue; }
+                    let val = f.eval(x);
+                    if val.denom() != &num_bigint::BigInt::from(1u8) {
+                        cmax = u128::MAX / 4;
+                        break;
+                    }
+                    let numer = val.numer();
+                    let abs = if numer.is_negative() { -numer.clone() } else { numer.clone() };
+                    let av = abs.to_string().parse::<u128>().unwrap_or(u128::MAX / 4);
+                    cmax = cmax.max(av);
+                }
+                hbound = hbound.saturating_add(cmax);
+                // Analytic upper bound via the triangle inequality:
+                // |Q(z)| <= |c0| + sum_j |lin_j|*(L_j-1)
+                //          + sum_{i,j} |q[i][j]|*(L_i-1)*(L_j-1).
+                let mut ub: num_rational::BigRational = f.c0.abs();
+                for j in 0..dim {
+                    ub += f.linear[j].abs() * num_rational::BigRational::from_integer(
+                        num_bigint::BigInt::from(lens[j].saturating_sub(1)),
+                    );
+                }
+                for j in 0..dim {
+                    if let Some(row) = f.q.get(j) {
+                        for k in 0..dim {
+                            if let Some(qjk) = row.get(k) {
+                                let lj = num_rational::BigRational::from_integer(
+                                    num_bigint::BigInt::from(lens[j].saturating_sub(1)),
+                                );
+                                let lk = num_rational::BigRational::from_integer(
+                                    num_bigint::BigInt::from(lens[k].saturating_sub(1)),
+                                );
+                                ub += qjk.abs() * lj * lk;
+                            }
+                        }
+                    }
+                }
+                let ub_abs = ub.numer().abs();
+                let ub_u128 = match ub_abs.to_string().parse::<u128>() {
+                    Ok(u) if u < u128::MAX / 4 => u + 1,
+                    _ => u128::MAX / 4,
+                };
+                hbound_upper = hbound_upper.saturating_add(ub_u128);
+            }
+            if hbound_upper > worst_hbound_upper {
+                worst_hbound_upper = hbound_upper;
+            }
+            if hbound > worst_hbound {
+                worst_hbound = hbound;
+                worst_term = ti;
+            }
+            worst_volume = worst_volume.max(volume);
+            if ti < 3 {
+                eprintln!("term {ti}: axes={:?} volume={volume} hbound_lower={hbound} hbound_upper={hbound_upper}",
+                    term.axes.iter().map(|a| a.len).collect::<Vec<u64>>());
+            }
+        }
+        let degree_bound_lower = worst_hbound.saturating_mul(m as u128);
+        let degree_bound_upper = worst_hbound_upper.saturating_mul(m as u128);
+        eprintln!("worst axis len: {worst_axis}");
+        eprintln!("worst enumeration volume: {worst_volume}");
+        eprintln!("worst term {worst_term}: hbound lower {worst_hbound}, degree_bound lower {degree_bound_lower}");
+        eprintln!("worst hbound upper {worst_hbound_upper}, degree_bound upper {degree_bound_upper}");
+        if degree_bound_upper > 0 && degree_bound_upper < u128::MAX / 4 {
+            eprintln!("required ell > degree_bound_upper: ell >= {} (~{} bits)",
+                degree_bound_upper + 1,
+                (degree_bound_upper + 1).ilog(2) + 1);
+        }
+    }
+
 }
