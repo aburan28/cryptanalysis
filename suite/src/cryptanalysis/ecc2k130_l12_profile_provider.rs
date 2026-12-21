@@ -3187,4 +3187,71 @@ mod tests {
         }
     }
 
+
+    /// Phase-cost measurement (ignored by default): run the Section 7 path
+    /// on the first real N=1 packed term with a small auxiliary prime and
+    /// bounded rectangle limit, to decide whether the per-term cost leaves
+    /// the 344-term real box tractable.  Run with
+    /// `cargo test real_profile_first_term_phase_cost -- --ignored --nocapture`.
+    #[ignore]
+    #[test]
+    fn real_profile_first_term_phase_cost_measurement() {
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_scalar_crt::packed_unit_forms;
+        use crate::cryptanalysis::ecc2k130_l12_section7_bridge::{
+            evaluate_phase_plans_moment_with_limit, smoothing_plans, Section7BoxConfig,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_scalarbox::scalar_box_sum_mod_ell_with;
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
+        let terms = provider.packed_terms_for_box(PrefixShift::Zero, &boxes[0]).unwrap();
+        assert_eq!(terms.len(), 344);
+        let term = &terms[0];
+        let forms = packed_unit_forms(term);
+        let nforms = forms.len();
+        // Nonzero integer bases mod 101 (representative cost structure; the
+        // phase coefficients depend on the bases but the axis/cost structure
+        // does not).
+        let ell = 101u64;
+        let bases: Vec<u64> = (0..nforms).map(|i| ((i as u64 + 2) % (ell - 1)) + 1).collect();
+        assert!(bases.iter().all(|&b| b != 0));
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 1,
+            pi_ratio_override: None,
+            retention_bound_override: None,
+        };
+        let mut phases = 0u64;
+        let mut max_cells = 0usize;
+        let t0 = std::time::Instant::now();
+        let v = scalar_box_sum_mod_ell_with(
+            term,
+            ell,
+            2,
+            &bases,
+            1u128 << 60,
+            |phase| {
+                phases += 1;
+                let b: Vec<u64> = phase.box_axes.iter().map(|ax| ax.len).collect();
+                let plans = smoothing_plans(cfg.precision, &b)?;
+                let (val, cells) =
+                    evaluate_phase_plans_moment_with_limit(phase, &plans, &cfg, Some(2))?;
+                max_cells = max_cells.max(cells);
+                Ok((val.re, val.im))
+            },
+        );
+        let dt = t0.elapsed();
+        let per_phase = dt / (phases.max(1) as u32);
+        match &v {
+            Ok(z) => eprintln!(
+                "term 0: ell={ell} phases={phases} total={dt:?} per-phase={per_phase:?} z={z} max_cells={max_cells}"
+            ),
+            Err(e) => eprintln!("term 0: ell={ell} phases={phases} total={dt:?} per-phase={per_phase:?} err: {e}"),
+        }
+        // The measurement itself must not hang: assert we made progress.
+        assert!(phases > 0 || v.is_err(), "no phases attempted");
+    }
+
 }
