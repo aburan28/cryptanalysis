@@ -1470,6 +1470,346 @@ impl ShortWeierstrass {
     }
 }
 
+/// Deterministic integer square root `floor(sqrt(n))` for `u128`.
+pub fn isqrt_u128(n: u128) -> u128 {
+    if n < 2 {
+        return n;
+    }
+    let mut x = 1_u128 << (128 - n.leading_zeros()).div_ceil(2);
+    loop {
+        let y = (x + n / x) >> 1;
+        if y >= x {
+            return x;
+        }
+        x = y;
+    }
+}
+
+/// Exact integer square root if `n` is a perfect square.
+fn exact_sqrt_u128(n: u128) -> Option<u128> {
+    let r = isqrt_u128(n);
+    (r * r == n).then_some(r)
+}
+
+/// Cornacchia's algorithm for `j = 1728`: given prime `p = 1 (mod 4)`, returns
+/// `(A, B)` with `A^2 + B^2 = p` and `A >= B > 0`.
+pub fn cornacchia_j1728(p: u64) -> Option<(u64, u64)> {
+    if p < 5 || !is_prime_u64(p) || p % 4 != 1 {
+        return None;
+    }
+    let mut field = CountedField::new(p).ok()?;
+    let r0 = field.sqrt(p - 1)?;
+    let mut r_prev = p as u128;
+    let mut r_curr = r0.max(p - r0) as u128;
+    let limit = isqrt_u128(p as u128);
+    while r_curr > limit {
+        let next = r_prev % r_curr;
+        r_prev = r_curr;
+        r_curr = next;
+    }
+    let rem = (p as u128).checked_sub(r_curr * r_curr)?;
+    let b = exact_sqrt_u128(rem)?;
+    let (a, b) = (r_curr as u64, b as u64);
+    Some(if a >= b { (a, b) } else { (b, a) })
+}
+
+/// Cornacchia's algorithm for `j = 0`: given prime `p = 1 (mod 3)`, returns
+/// `(L, M)` with `L^2 + 27 * M^2 = 4 * p` and `L > 0, M > 0`.
+pub fn cornacchia_j0(p: u64) -> Option<(u64, u64)> {
+    if p < 7 || !is_prime_u64(p) || p % 3 != 1 {
+        return None;
+    }
+    let mut field = CountedField::new(p).ok()?;
+    let neg3 = field.sub(0, 3);
+    let mut r0 = field.sqrt(neg3)?;
+    // Ensure r0 is odd so r0^2 = -3 (mod 4p).
+    if r0 % 2 == 0 {
+        r0 = p - r0;
+    }
+    let four_p = 4 * (p as u128);
+    let limit = isqrt_u128(four_p);
+    let mut r_prev = 2 * (p as u128);
+    let mut r_curr = r0 as u128;
+    while r_curr > limit {
+        let next = r_prev % r_curr;
+        r_prev = r_curr;
+        r_curr = next;
+    }
+    let rem = four_p.checked_sub(r_curr * r_curr)?;
+    if rem % 3 != 0 {
+        return None;
+    }
+    let y = exact_sqrt_u128(rem / 3)?;
+    let x = r_curr;
+    // Out of the 3 representations of 4p = u^2 + 3*v^2, pick the unique one with 3 | v.
+    let candidates = [
+        (x, y),
+        ((x + 3 * y) / 2, x.abs_diff(y) / 2),
+        (x.abs_diff(3 * y) / 2, (x + y) / 2),
+    ];
+    for (u, v) in candidates {
+        if v > 0 && v % 3 == 0 {
+            let m = v / 3;
+            if u * u + 27 * m * m == four_p {
+                return Some((u as u64, m as u64));
+            }
+        }
+    }
+    None
+}
+
+/// Certified CM or supersingular control curve with exact order, subgroup
+/// order, cofactor, generator, Hasse-uniqueness status, and optional
+/// endomorphism/eigenvalue.
+#[derive(Clone, Debug)]
+pub struct CertifiedCmCurve {
+    pub p: u64,
+    pub a: u64,
+    pub b: u64,
+    pub curve_order: u64,
+    pub subgroup_order: u64,
+    pub cofactor: u64,
+    pub generator: CoordinateTarget,
+    pub hasse_unique: bool,
+    pub endomorphism: Option<SpecialEndomorphism>,
+    pub eigenvalue: Option<EndomorphismEigenvalue>,
+}
+
+/// Certify a `j = 0` prime-order (`h = 1`) twist over `p = 1 (mod 3)` using
+/// Cornacchia `4p = L^2 + 27 M^2`, deterministic Miller-Rabin primality, and
+/// exact Hasse-interval uniqueness `n^2 > 16p`.
+pub fn find_certified_j0_curve(p: u64, start_b: u64) -> Option<CertifiedCmCurve> {
+    let (l, m) = cornacchia_j0(p)?;
+    let l_i = l as i128;
+    let m_i = m as i128;
+    let traces = [
+        l_i,
+        -l_i,
+        (l_i + 9 * m_i) / 2,
+        -(l_i + 9 * m_i) / 2,
+        (l_i - 9 * m_i) / 2,
+        -(l_i - 9 * m_i) / 2,
+    ];
+    let mut prime_orders = Vec::new();
+    for t in traces {
+        let ord = (p as i128 + 1 - t) as u64;
+        if is_prime_u64(ord) && (ord as u128) * (ord as u128) > 16 * (p as u128) {
+            prime_orders.push(ord);
+        }
+    }
+    if prime_orders.is_empty() {
+        return None;
+    }
+    let b0 = (start_b % (p - 1)) + 1;
+    for offset in 0..64.min(p - 1) {
+        let b = ((b0 - 1 + offset) % (p - 1)) + 1;
+        let Ok(mut curve) = ShortWeierstrass::new(p, 0, b) else {
+            continue;
+        };
+        let endo = SpecialEndomorphism::for_curve(&curve).ok()?;
+        let Some(pt) = (1..p.min(512)).find_map(|x| curve.lift_x(x)) else {
+            continue;
+        };
+        let Some(gen) = pt.coordinates() else {
+            continue;
+        };
+        for &n in &prime_orders {
+            if curve.scalar_mul(pt, n) == AffinePoint::Infinity {
+                // Compute lambda^2 + lambda + 1 = 0 (mod n) via sqrt(-3 mod n)
+                let mut fn_field = CountedField::new(n).ok()?;
+                let neg3 = fn_field.sub(0, 3);
+                let root = fn_field.sqrt(neg3)?;
+                let inv2 = fn_field.inv(2)?;
+                let m1 = fn_field.sub(0, 1);
+                let s1 = fn_field.add(m1, root);
+                let c1 = fn_field.mul(s1, inv2);
+                let s2 = fn_field.sub(m1, root);
+                let c2 = fn_field.mul(s2, inv2);
+                let img = curve.apply_endomorphism(&endo, pt).ok()?;
+                let lambda = if curve.scalar_mul(pt, c1) == img {
+                    c1
+                } else if curve.scalar_mul(pt, c2) == img {
+                    c2
+                } else {
+                    continue;
+                };
+                return Some(CertifiedCmCurve {
+                    p,
+                    a: 0,
+                    b,
+                    curve_order: n,
+                    subgroup_order: n,
+                    cofactor: 1,
+                    generator: gen,
+                    hasse_unique: true,
+                    endomorphism: Some(endo),
+                    eigenvalue: Some(EndomorphismEigenvalue { lambda, modulus: n }),
+                });
+            }
+        }
+    }
+    None
+}
+
+/// Certify a `j = 1728` twist (`h = 2`, `#E = 2n`, `-a` non-square) over
+/// `p = 1 (mod 4)` using Cornacchia `p = A^2 + B^2` and exact Hasse uniqueness
+/// `n^2 > 16p`.
+pub fn find_certified_j1728_curve(p: u64, start_a: u64) -> Option<CertifiedCmCurve> {
+    let (ca, cb) = cornacchia_j1728(p)?;
+    let traces = [
+        2 * ca as i128,
+        -2 * ca as i128,
+        2 * cb as i128,
+        -2 * cb as i128,
+    ];
+    let mut valid_n = Vec::new();
+    for t in traces {
+        let ord = (p as i128 + 1 - t) as u64;
+        if ord % 2 == 0 {
+            let n = ord / 2;
+            if is_prime_u64(n) && (n as u128) * (n as u128) > 16 * (p as u128) {
+                valid_n.push(n);
+            }
+        }
+    }
+    if valid_n.is_empty() {
+        return None;
+    }
+    let a0 = (start_a % (p - 1)) + 1;
+    for offset in 0..64.min(p - 1) {
+        let a = ((a0 - 1 + offset) % (p - 1)) + 1;
+        let Ok(mut curve) = ShortWeierstrass::new(p, a, 0) else {
+            continue;
+        };
+        // Protocol §2: require -a non-square so #E[2] = 2 (only (0,0)).
+        let neg_a = curve.field.sub(0, a);
+        if curve.field.legendre(neg_a) != -1 {
+            continue;
+        }
+        let endo = SpecialEndomorphism::for_curve(&curve).ok()?;
+        let Some(p0) = (1..p.min(512)).find_map(|x| curve.lift_x(x)) else {
+            continue;
+        };
+        let pt = curve.double(p0);
+        let Some(gen) = pt.coordinates() else {
+            continue;
+        };
+        for &n in &valid_n {
+            if curve.scalar_mul(pt, n) == AffinePoint::Infinity {
+                let mut fn_field = CountedField::new(n).ok()?;
+                let neg1 = fn_field.sub(0, 1);
+                let root = fn_field.sqrt(neg1)?;
+                let neg_root = fn_field.neg(root);
+                let img = curve.apply_endomorphism(&endo, pt).ok()?;
+                let lambda = if curve.scalar_mul(pt, root) == img {
+                    root
+                } else if curve.scalar_mul(pt, neg_root) == img {
+                    neg_root
+                } else {
+                    continue;
+                };
+                return Some(CertifiedCmCurve {
+                    p,
+                    a,
+                    b: 0,
+                    curve_order: 2 * n,
+                    subgroup_order: n,
+                    cofactor: 2,
+                    generator: gen,
+                    hasse_unique: true,
+                    endomorphism: Some(endo),
+                    eigenvalue: Some(EndomorphismEigenvalue { lambda, modulus: n }),
+                });
+            }
+        }
+    }
+    None
+}
+
+/// Deterministic `A-unavail` supersingular negative control (Protocol §2):
+/// prime `n in [min_n, max_n)` with `p = 6n - 1` prime (`p = 2 mod 3`,
+/// `#E = p + 1 = 6n`, `h = 6`, `zeta` not in `F_p`).
+pub fn find_unavailable_a_curve(min_n: u64, max_n: u64) -> Option<CertifiedCmCurve> {
+    for n in min_n..max_n {
+        if !is_prime_u64(n) {
+            continue;
+        }
+        let p = 6 * n - 1;
+        if !is_prime_u64(p) || p % 3 != 2 {
+            continue;
+        }
+        let mut curve = ShortWeierstrass::new(p, 0, 1).ok()?;
+        // Confirm zeta is unavailable.
+        if SpecialEndomorphism::for_curve(&curve).is_ok() {
+            continue;
+        }
+        for x in 1..p.min(512) {
+            if let Some(p0) = curve.lift_x(x) {
+                let g = curve.scalar_mul(p0, 6);
+                if let Some(gen) = g.coordinates() {
+                    if curve.scalar_mul(g, n) == AffinePoint::Infinity {
+                        return Some(CertifiedCmCurve {
+                            p,
+                            a: 0,
+                            b: 1,
+                            curve_order: 6 * n,
+                            subgroup_order: n,
+                            cofactor: 6,
+                            generator: gen,
+                            hasse_unique: (n as u128) * (n as u128) > 16 * (p as u128),
+                            endomorphism: None,
+                            eigenvalue: None,
+                        });
+                    }
+                }
+            }
+        }
+    }
+    None
+}
+
+/// Deterministic `B-null` supersingular negative control (Protocol §2):
+/// prime `n in [min_n, max_n)` with `p = 4n - 1` prime (`p = 3 mod 4`,
+/// `#E = p + 1 = 4n`, `h = 4`, `-a` non-square, `i` not in `F_p`).
+pub fn find_unavailable_b_curve(min_n: u64, max_n: u64) -> Option<CertifiedCmCurve> {
+    for n in min_n..max_n {
+        if !is_prime_u64(n) {
+            continue;
+        }
+        let p = 4 * n - 1;
+        if !is_prime_u64(p) || p % 4 != 3 {
+            continue;
+        }
+        // For p = 3 mod 4, -1 is a non-square, so a = 1 has -a = -1 non-square.
+        let mut curve = ShortWeierstrass::new(p, 1, 0).ok()?;
+        if SpecialEndomorphism::for_curve(&curve).is_ok() {
+            continue;
+        }
+        for x in 1..p.min(512) {
+            if let Some(p0) = curve.lift_x(x) {
+                let g = curve.scalar_mul(p0, 4);
+                if let Some(gen) = g.coordinates() {
+                    if curve.scalar_mul(g, n) == AffinePoint::Infinity {
+                        return Some(CertifiedCmCurve {
+                            p,
+                            a: 1,
+                            b: 0,
+                            curve_order: 4 * n,
+                            subgroup_order: n,
+                            cofactor: 4,
+                            generator: gen,
+                            hasse_unique: (n as u128) * (n as u128) > 16 * (p as u128),
+                            endomorphism: None,
+                            eigenvalue: None,
+                        });
+                    }
+                }
+            }
+        }
+    }
+    None
+}
+
 fn difference_counts(start: FieldOpCounts, end: FieldOpCounts) -> FieldOpCounts {
     FieldOpCounts {
         multiplications: end.multiplications - start.multiplications,
@@ -3225,6 +3565,87 @@ mod tests {
         // Opposite points P + (-P) = O
         let neg_p = c_a0.neg(p);
         assert_eq!(c_a0.add(p, neg_p), AffinePoint::Infinity);
+    }
+
+    #[test]
+    fn cornacchia_and_32bit_cm_instance_certification() {
+        // Small KATs
+        assert_eq!(cornacchia_j0(7), Some((1, 1)));
+        assert_eq!(cornacchia_j0(13), Some((5, 1)));
+        assert_eq!(cornacchia_j0(19), Some((7, 1)));
+        assert_eq!(cornacchia_j1728(5), Some((2, 1)));
+        assert_eq!(cornacchia_j1728(13), Some((3, 2)));
+        assert_eq!(cornacchia_j1728(17), Some((4, 1)));
+
+        // Frozen 32-bit window p in [2^31, 2^32): A-inst (j=0, h=1)
+        let mut cert_a = None;
+        for p in (1_u64 << 31)..((1_u64 << 31) + 50_000) {
+            if p % 3 == 1 && is_prime_u64(p) {
+                if let Some(c) = find_certified_j0_curve(p, 1) {
+                    cert_a = Some(c);
+                    break;
+                }
+            }
+        }
+        let cert_a = cert_a.expect("32-bit certified A-inst");
+        assert!(cert_a.p >= (1_u64 << 31));
+        assert_eq!(cert_a.cofactor, 1);
+        assert!(cert_a.hasse_unique);
+        assert!(is_prime_u64(cert_a.subgroup_order));
+        let mut ca = ShortWeierstrass::new(cert_a.p, cert_a.a, cert_a.b).unwrap();
+        assert!(ca.verify_endomorphism_eigenvalue(
+            &cert_a.endomorphism.unwrap(),
+            cert_a.generator,
+            cert_a.eigenvalue.unwrap(),
+        ));
+
+        // Frozen 32-bit window p in [2^31, 2^32): B-inst (j=1728, h=2)
+        let mut cert_b = None;
+        for p in (1_u64 << 31)..((1_u64 << 31) + 50_000) {
+            if p % 4 == 1 && is_prime_u64(p) {
+                if let Some(c) = find_certified_j1728_curve(p, 1) {
+                    cert_b = Some(c);
+                    break;
+                }
+            }
+        }
+        let cert_b = cert_b.expect("32-bit certified B-inst");
+        assert!(cert_b.p >= (1_u64 << 31));
+        assert_eq!(cert_b.cofactor, 2);
+        assert_eq!(cert_b.curve_order, 2 * cert_b.subgroup_order);
+        assert!(cert_b.hasse_unique);
+        assert!(is_prime_u64(cert_b.subgroup_order));
+        let mut cb = ShortWeierstrass::new(cert_b.p, cert_b.a, cert_b.b).unwrap();
+        assert!(cb.verify_endomorphism_eigenvalue(
+            &cert_b.endomorphism.unwrap(),
+            cert_b.generator,
+            cert_b.eigenvalue.unwrap(),
+        ));
+
+        // Unavailable 32-bit negative controls: A-unavail (p = 6n-1) and B-null (p = 4n-1)
+        let a_unavail = find_unavailable_a_curve(1_u64 << 31, (1_u64 << 31) + 50_000)
+            .expect("32-bit A-unavail");
+        assert_eq!(a_unavail.cofactor, 6);
+        assert_eq!(a_unavail.p, 6 * a_unavail.subgroup_order - 1);
+        assert!(a_unavail.endomorphism.is_none());
+        assert!(a_unavail.hasse_unique);
+        let ca_u = ShortWeierstrass::new(a_unavail.p, a_unavail.a, a_unavail.b).unwrap();
+        assert_eq!(
+            SpecialEndomorphism::for_curve(&ca_u),
+            Err(HarnessError::MissingCubeRoot)
+        );
+
+        let b_null = find_unavailable_b_curve(1_u64 << 31, (1_u64 << 31) + 50_000)
+            .expect("32-bit B-null");
+        assert_eq!(b_null.cofactor, 4);
+        assert_eq!(b_null.p, 4 * b_null.subgroup_order - 1);
+        assert!(b_null.endomorphism.is_none());
+        assert!(b_null.hasse_unique);
+        let cb_n = ShortWeierstrass::new(b_null.p, b_null.a, b_null.b).unwrap();
+        assert_eq!(
+            SpecialEndomorphism::for_curve(&cb_n),
+            Err(HarnessError::MissingFourthRoot)
+        );
     }
 
     fn naive_s3(curve: &mut ShortWeierstrass, xs: [u64; 3]) -> u64 {

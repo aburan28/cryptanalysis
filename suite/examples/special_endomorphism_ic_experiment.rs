@@ -11,15 +11,18 @@
 //! targets; the public experiment master is rejected for this purpose.
 
 use cryptanalysis_suite::cryptanalysis::special_endomorphism_ic::{
-    is_prime_u64, AffinePoint, CoordinateTarget, EndomorphismEigenvalue, FieldOpCounts,
-    Fp3AffinePoint, Fp3Element, GroupOpCounts, LinearRelation, RelationTerm, ShortWeierstrass,
-    ShortWeierstrassFp3, SpecialEndomorphism,
+    cornacchia_j0, cornacchia_j1728, find_certified_j0_curve, find_certified_j1728_curve,
+    find_unavailable_a_curve, find_unavailable_b_curve, is_prime_u64, AffinePoint,
+    CoordinateTarget, EndomorphismEigenvalue, FieldOpCounts, Fp3AffinePoint, Fp3Element,
+    GroupOpCounts, LinearRelation, RelationTerm, ShortWeierstrass, ShortWeierstrassFp3,
+    SpecialEndomorphism,
 };
 use rand::{RngCore, SeedableRng};
 use rand_chacha::ChaCha20Rng;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
+use std::time::Instant;
 
 const PUBLIC_MASTER_HEX: &str = "7a3e9c1d5b2f8e0a4c6d2b9f1e3a7c5d0b8f6e2a9c4d1b7e3f5a0c8d2e6b4f9a";
 const SEED_CONTEXT: &str = "experiment-seeds/v1.3";
@@ -51,6 +54,7 @@ impl Mechanism {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 enum Arm {
+    R0,
     Nf,
     Oc,
     Oi,
@@ -61,6 +65,7 @@ enum Arm {
 impl Arm {
     fn name(self) -> &'static str {
         match self {
+            Self::R0 => "R0",
             Self::Nf => "NF",
             Self::Oc => "OC",
             Self::Oi => "OI",
@@ -71,6 +76,29 @@ impl Arm {
 
     fn folded(self) -> bool {
         matches!(self, Self::Oi | Self::T)
+    }
+
+    fn is_r0(self) -> bool {
+        matches!(self, Self::R0)
+    }
+}
+
+/// Portable peak resident set size in bytes via `getrusage(RUSAGE_SELF)`.
+fn peak_rss_bytes() -> u64 {
+    unsafe {
+        let mut usage: libc::rusage = std::mem::zeroed();
+        if libc::getrusage(libc::RUSAGE_SELF, &mut usage) == 0 {
+            #[cfg(target_os = "macos")]
+            {
+                usage.ru_maxrss as u64
+            }
+            #[cfg(not(target_os = "macos"))]
+            {
+                (usage.ru_maxrss as u64).saturating_mul(1024)
+            }
+        } else {
+            0
+        }
     }
 }
 
@@ -747,12 +775,69 @@ struct PairEntry {
 struct PairTable {
     entries: Vec<PairEntry>,
     by_x: BTreeMap<u64, Vec<usize>>,
+    by_point: BTreeMap<CoordinateTarget, Vec<usize>>,
     unknowns: usize,
     expected_entries: usize,
     duplicates_removed: usize,
     fixed_entry_count: usize,
     one_unknown_pair: usize,
     one_unknown_doubling: usize,
+}
+
+/// R0 full-point enumeration: `2N` signed base unknowns `{P_0..P_{N-1}, -P_0..-P_{N-1}}`
+/// and `2 N^2` raw full-point pair entries (`4` per unordered pair `i < j`, `2` per doubling),
+/// indexed by full affine point `(x, y)` without negation folding.
+fn r0_entries(curve: &mut ShortWeierstrass, base: &FactorBase) -> Vec<PairEntry> {
+    let mut entries = Vec::with_capacity(2 * base.len() * base.len());
+    for (i, &left) in base.points.iter().enumerate() {
+        let neg_left = curve.neg(left);
+        let d_pos = curve.double(left);
+        let d_neg = curve.neg(d_pos);
+        entries.push(PairEntry {
+            output: d_pos,
+            raw_terms: vec![(left, 2)],
+            row: Vec::new(),
+            x_key: None,
+        });
+        entries.push(PairEntry {
+            output: d_neg,
+            raw_terms: vec![(neg_left, 2)],
+            row: Vec::new(),
+            x_key: None,
+        });
+        for &right in &base.points[i + 1..] {
+            let neg_right = curve.neg(right);
+            let s_pp = curve.add(left, right);
+            let s_pm = curve.add(left, neg_right);
+            let s_mp = curve.neg(s_pm);
+            let s_mm = curve.neg(s_pp);
+            entries.push(PairEntry {
+                output: s_pp,
+                raw_terms: vec![(left, 1), (right, 1)],
+                row: Vec::new(),
+                x_key: None,
+            });
+            entries.push(PairEntry {
+                output: s_pm,
+                raw_terms: vec![(left, 1), (neg_right, 1)],
+                row: Vec::new(),
+                x_key: None,
+            });
+            entries.push(PairEntry {
+                output: s_mp,
+                raw_terms: vec![(neg_left, 1), (right, 1)],
+                row: Vec::new(),
+                x_key: None,
+            });
+            entries.push(PairEntry {
+                output: s_mm,
+                raw_terms: vec![(neg_left, 1), (neg_right, 1)],
+                row: Vec::new(),
+                x_key: None,
+            });
+        }
+    }
+    entries
 }
 
 fn nf_entries(curve: &mut ShortWeierstrass, base: &FactorBase) -> Vec<PairEntry> {
@@ -1054,6 +1139,59 @@ fn build_pair_table(
     base: &FactorBase,
     arm: Arm,
 ) -> Result<PairTable, String> {
+    if arm.is_r0() {
+        let n = base.len();
+        let unknowns = 2 * n;
+        let expected_entries = 2 * n * n;
+        let mut point_map = BTreeMap::new();
+        for (i, &pt) in base.points.iter().enumerate() {
+            let neg_pt = instance.curve.neg(pt);
+            point_map.insert(pt, i);
+            point_map.insert(neg_pt, n + i);
+        }
+        let raw = r0_entries(&mut instance.curve, base);
+        let mut entries = Vec::with_capacity(raw.len());
+        let mut by_x = BTreeMap::<u64, Vec<usize>>::new();
+        let mut by_point = BTreeMap::<CoordinateTarget, Vec<usize>>::new();
+        for mut entry in raw {
+            let mut row = vec![0_u64; unknowns];
+            for &(pt, coeff) in &entry.raw_terms {
+                let &col = point_map.get(&pt).ok_or("R0 term left base")?;
+                let mag = coeff.unsigned_abs() % instance.n;
+                let signed = if coeff < 0 {
+                    sub_mod(0, mag, instance.n)
+                } else {
+                    mag
+                };
+                row[col] = add_mod(row[col], signed, instance.n);
+            }
+            entry.row = row;
+            if let Some(coords) = entry.output.coordinates() {
+                entry.x_key = Some(coords.x);
+                let idx = entries.len();
+                by_x.entry(coords.x).or_default().push(idx);
+                by_point.entry(coords).or_default().push(idx);
+            }
+            entries.push(entry);
+        }
+        if entries.len() != expected_entries {
+            return Err(format!(
+                "R0 pair count mismatch: got {}, expected {expected_entries}",
+                entries.len()
+            ));
+        }
+        return Ok(PairTable {
+            entries,
+            by_x,
+            by_point,
+            unknowns,
+            expected_entries,
+            duplicates_removed: 0,
+            fixed_entry_count: 0,
+            one_unknown_pair: 0,
+            one_unknown_doubling: 2 * n,
+        });
+    }
     let folded = arm.folded();
     let n = base.len();
     if folded && n % instance.mechanism.orbit_size() != 0 {
@@ -1189,6 +1327,7 @@ fn build_pair_table(
     Ok(PairTable {
         entries,
         by_x,
+        by_point: BTreeMap::new(),
         unknowns,
         expected_entries,
         duplicates_removed,
@@ -1422,6 +1561,65 @@ fn table_hits(
     alpha: u64,
     beta: u64,
 ) -> Result<TableHits, String> {
+    if arm.is_r0() {
+        let Some(coords) = current.coordinates() else {
+            return Ok(TableHits {
+                rows: Vec::new(),
+                hit_comparisons: 0,
+            });
+        };
+        let Some(bucket) = table.by_point.get(&coords) else {
+            return Ok(TableHits {
+                rows: Vec::new(),
+                hit_comparisons: 0,
+            });
+        };
+        let mut rows = Vec::with_capacity(bucket.len());
+        for &entry_index in bucket {
+            let entry = &table.entries[entry_index];
+            let terms: Vec<_> = entry
+                .raw_terms
+                .iter()
+                .map(|&(pt, coeff)| RelationTerm {
+                    point: pt.coordinates().expect("affine"),
+                    coefficient: coeff,
+                })
+                .collect();
+            let geometric = LinearRelation {
+                generator: instance.generator,
+                target: target.coordinates().unwrap_or(instance.generator),
+                alpha,
+                beta,
+                terms,
+            };
+            let output_x = coords.x;
+            let first_x = entry.raw_terms[0].0.coordinates().expect("affine").x;
+            let second_x = if entry.raw_terms.len() == 1 {
+                first_x
+            } else {
+                entry.raw_terms[1].0.coordinates().expect("affine").x
+            };
+            let semaev_zero = instance
+                .curve
+                .semaev_s3([first_x, second_x, output_x])
+                .value
+                == 0;
+            rows.push(RelationHit {
+                matrix_row: entry.row.clone(),
+                geometric,
+                semaev_zero,
+                entry_index,
+                probe: 0,
+                power: 0,
+                sign: 1,
+                current,
+            });
+        }
+        return Ok(TableHits {
+            hit_comparisons: rows.len() as u64,
+            rows,
+        });
+    }
     let q = if arm.folded() {
         instance.mechanism.orbit_size()
     } else {
@@ -1960,6 +2158,19 @@ fn run_arm(
     let mut transport_new_rows = 0_u64;
     let mut incremental_la = LaCounts::default();
     let relation_cap = table.unknowns.saturating_mul(6).saturating_add(32);
+    if arm.is_r0() {
+        let n_base = base.len();
+        for i in 0..n_base {
+            let mut id_row = vec![0_u64; table.unknowns + 1];
+            id_row[i] = 1;
+            id_row[n_base + i] = 1;
+            let row_id = row_id_v13(instance, arm, &base, &id_row);
+            row_ids.insert(row_id);
+            row_hashes.insert(hex::encode(row_id));
+            normalized_coefficients.insert(id_row[..table.unknowns].to_vec(), 0);
+            matrix.push(id_row);
+        }
+    }
     for walk_index in 0..relation_cap {
         let (hits, receipt) = walk_to_table(
             instance,
@@ -2214,6 +2425,25 @@ fn verify_base_logs(
     logs: &[u64],
 ) -> Result<Value, String> {
     let start = snapshot(instance);
+    if arm.is_r0() {
+        let n = base.len();
+        let mut verified = logs.len() == 2 * n;
+        for (i, &point) in base.points.iter().enumerate() {
+            let neg_point = instance.curve.neg(point);
+            verified &= instance
+                .curve
+                .scalar_mul(AffinePoint::Affine(instance.generator), logs[i])
+                == point;
+            verified &= instance
+                .curve
+                .scalar_mul(AffinePoint::Affine(instance.generator), logs[n + i])
+                == neg_point;
+        }
+        let verification = counter_json(delta_since(instance, start), 0);
+        instance.curve.field.counts = start.0;
+        instance.curve.group_counts = start.1;
+        return Ok(json!({"all_logs_verified": verified, "verification": verification}));
+    }
     let (point_map, _) = point_log_maps(
         &mut instance.curve,
         instance.mechanism,
@@ -2246,6 +2476,12 @@ fn quotient_logs(
     logs: &[u64],
 ) -> Result<BTreeMap<u64, u64>, String> {
     let mut out = BTreeMap::new();
+    if arm.is_r0() {
+        for (&point, &log) in base.points.iter().zip(logs.iter().take(base.len())) {
+            out.insert(point.coordinates().expect("affine").x, log);
+        }
+        return Ok(out);
+    }
     if arm.folded() {
         let mut curve = instance.curve.clone();
         let (map, _) = point_log_maps(
@@ -2471,9 +2707,17 @@ fn verify_replay_jsonl(text: &str) -> Result<Value, String> {
                 let n = value["base_x_classes"]
                     .as_u64()
                     .ok_or("missing pair base size")? as usize;
-                let folded = matches!(value["arm"].as_str(), Some("OI" | "T"));
-                let expected = expected_pair_count(mechanism, n, folded);
-                let expected_unknowns = if folded {
+                let arm_str = value["arm"].as_str();
+                let is_r0 = arm_str == Some("R0");
+                let folded = matches!(arm_str, Some("OI" | "T"));
+                let expected = if is_r0 {
+                    2 * n * n
+                } else {
+                    expected_pair_count(mechanism, n, folded)
+                };
+                let expected_unknowns = if is_r0 {
+                    2 * n
+                } else if folded {
                     folded_orbit_count(mechanism, n)
                 } else {
                     n
@@ -2485,10 +2729,14 @@ fn verify_replay_jsonl(text: &str) -> Result<Value, String> {
                 {
                     return Err("pair-count replay mismatch".into());
                 }
-                let (pair_rows, doubling_rows) = match (mechanism, folded) {
-                    (_, false) => (0, n),
-                    (Mechanism::A, true) => (2 * n / 3, n / 3),
-                    (Mechanism::B, true) => (n / 2, n / 2),
+                let (pair_rows, doubling_rows) = if is_r0 {
+                    (0, 2 * n)
+                } else {
+                    match (mechanism, folded) {
+                        (_, false) => (0, n),
+                        (Mechanism::A, true) => (2 * n / 3, n / 3),
+                        (Mechanism::B, true) => (n / 2, n / 2),
+                    }
                 };
                 if value["fixed_entry_count"].as_u64() != Some(0)
                     || value["one_unknown_entries"]["pair"].as_u64() != Some(pair_rows as u64)
@@ -3080,7 +3328,11 @@ fn run_pilot_panel(
 /// with prime `n = N_3 / N_1`, `gcd(N_1, n) == 1`, `N_orb >= 3` divisible by 3,
 /// and `N_raw >= 3` divisible by 3.
 fn find_toy_c_curve(min_p: u64) -> Result<(u64, u64, u64), String> {
-    for p in min_p..min_p.saturating_add(128) {
+    find_c_curve_with_min_orb(min_p, 3)
+}
+
+fn find_c_curve_with_min_orb(min_p: u64, min_orb: usize) -> Result<(u64, u64, u64), String> {
+    for p in min_p..min_p.saturating_add(256) {
         if !is_prime_u64(p) || p % 3 != 1 {
             continue;
         }
@@ -3099,7 +3351,7 @@ fn find_toy_c_curve(min_p: u64) -> Result<(u64, u64, u64), String> {
                 let n_raw = (1..p)
                     .filter(|&t| curve.lift_x(Fp3Element::new(t, t, 0)).is_some())
                     .count();
-                if n_orb >= 3 && n_orb % 3 == 0 && n_raw >= 3 && n_raw % 3 == 0 {
+                if n_orb >= min_orb && n_orb % 3 == 0 && n_raw >= min_orb && n_raw % 3 == 0 {
                     return Ok((p, a, b));
                 }
             }
@@ -3589,6 +3841,1371 @@ fn run_toy_panel(mechanism: Mechanism, size: usize, max_steps: usize) -> Result<
     Ok(())
 }
 
+fn ln_gamma(z: f64) -> f64 {
+    const COEFFS: [f64; 9] = [
+        0.999_999_999_999_809_9,
+        676.520_368_121_885_1,
+        -1_259.139_216_722_402_8,
+        771.323_428_777_653_1,
+        -176.615_029_162_140_6,
+        12.507_343_278_686_905,
+        -0.138_571_095_265_720_12,
+        9.984_369_578_019_572e-6,
+        1.505_632_735_149_311_6e-7,
+    ];
+    if z < 0.5 {
+        std::f64::consts::PI.ln() - (std::f64::consts::PI * z).sin().ln() - ln_gamma(1.0 - z)
+    } else {
+        let z = z - 1.0;
+        let mut x = COEFFS[0];
+        for (i, &c) in COEFFS.iter().enumerate().skip(1) {
+            x += c / (z + i as f64);
+        }
+        let t = z + 7.5;
+        0.5 * (2.0 * std::f64::consts::PI).ln() + (z + 0.5) * t.ln() - t + x.ln()
+    }
+}
+
+fn reg_inc_beta(x: f64, a: f64, b: f64) -> f64 {
+    if x <= 0.0 {
+        return 0.0;
+    }
+    if x >= 1.0 {
+        return 1.0;
+    }
+    let bt = (ln_gamma(a + b) - ln_gamma(a) - ln_gamma(b) + a * x.ln() + b * (1.0 - x).ln()).exp();
+    let cf = |x: f64, a: f64, b: f64| -> f64 {
+        let mut c = 1.0_f64;
+        let mut d = 1.0 - (a + b) * x / (a + 1.0);
+        if d.abs() < 1e-30 {
+            d = 1e-30;
+        }
+        d = 1.0 / d;
+        let mut h = d;
+        for m in 1..=200 {
+            let mf = m as f64;
+            let num1 = mf * (b - mf) * x / ((a + 2.0 * mf - 1.0) * (a + 2.0 * mf));
+            d = 1.0 + num1 * d;
+            if d.abs() < 1e-30 {
+                d = 1e-30;
+            }
+            c = 1.0 + num1 / c;
+            if c.abs() < 1e-30 {
+                c = 1e-30;
+            }
+            d = 1.0 / d;
+            h *= d * c;
+            let num2 = -(a + mf) * (a + b + mf) * x / ((a + 2.0 * mf) * (a + 2.0 * mf + 1.0));
+            d = 1.0 + num2 * d;
+            if d.abs() < 1e-30 {
+                d = 1e-30;
+            }
+            c = 1.0 + num2 / c;
+            if c.abs() < 1e-30 {
+                c = 1e-30;
+            }
+            d = 1.0 / d;
+            let del = d * c;
+            h *= del;
+            if (del - 1.0).abs() < 1e-12 {
+                break;
+            }
+        }
+        h
+    };
+    if x < (a + 1.0) / (a + b + 2.0) {
+        bt * cf(x, a, b) / a
+    } else {
+        1.0 - bt * cf(1.0 - x, b, a) / b
+    }
+}
+
+fn student_t_two_sided_p(t: f64, df: usize) -> f64 {
+    if df == 0 || !t.is_finite() {
+        return 1.0;
+    }
+    let dff = df as f64;
+    let x = dff / (dff + t * t);
+    reg_inc_beta(x, 0.5 * dff, 0.5).clamp(0.0, 1.0)
+}
+
+fn student_t_crit_95(df: usize) -> f64 {
+    if df == 0 {
+        return 1.959_963_984_54;
+    }
+    let mut lo = 0.0_f64;
+    let mut hi = 64.0_f64;
+    for _ in 0..80 {
+        let mid = 0.5 * (lo + hi);
+        if student_t_two_sided_p(mid, df) > 0.05 {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    0.5 * (lo + hi)
+}
+
+fn holm_bonferroni(p_values: &[f64]) -> Vec<f64> {
+    let m = p_values.len();
+    let mut order: Vec<usize> = (0..m).collect();
+    order.sort_by(|&i, &j| p_values[i].total_cmp(&p_values[j]));
+    let mut adjusted = vec![1.0_f64; m];
+    let mut running_max = 0.0_f64;
+    for (rank, &idx) in order.iter().enumerate() {
+        let mult = (m - rank) as f64;
+        let val = (p_values[idx] * mult).min(1.0);
+        running_max = running_max.max(val);
+        adjusted[idx] = running_max;
+    }
+    adjusted
+}
+
+#[derive(Clone, Debug)]
+struct PairedRatioStats {
+    n_total: usize,
+    n_defined: usize,
+    n_censored: usize,
+    geom_mean: f64,
+    median: f64,
+    sigma_hat: f64,
+    t_ci_lo: f64,
+    t_ci_hi: f64,
+    boot_ci_lo: f64,
+    boot_ci_hi: f64,
+    p_gt_one: f64,
+}
+
+fn summarize_paired_ratios(name: &str, ratios: &[Option<f64>]) -> PairedRatioStats {
+    let n_total = ratios.len();
+    let mut defined: Vec<f64> = ratios
+        .iter()
+        .filter_map(|&v| v.filter(|x| x.is_finite() && *x > 0.0))
+        .collect();
+    let n_defined = defined.len();
+    let n_censored = n_total - n_defined;
+    if n_defined == 0 {
+        return PairedRatioStats {
+            n_total,
+            n_defined: 0,
+            n_censored,
+            geom_mean: f64::NAN,
+            median: f64::NAN,
+            sigma_hat: f64::NAN,
+            t_ci_lo: f64::NAN,
+            t_ci_hi: f64::NAN,
+            boot_ci_lo: f64::NAN,
+            boot_ci_hi: f64::NAN,
+            p_gt_one: 1.0,
+        };
+    }
+    defined.sort_by(f64::total_cmp);
+    let median = if n_defined % 2 == 1 {
+        defined[n_defined / 2]
+    } else {
+        0.5 * (defined[n_defined / 2 - 1] + defined[n_defined / 2])
+    };
+    let logs: Vec<f64> = defined.iter().map(|&r| r.ln()).collect();
+    let mean_log = logs.iter().sum::<f64>() / n_defined as f64;
+    let geom_mean = mean_log.exp();
+    let (sigma_hat, t_ci_lo, t_ci_hi, p_gt_one) = if n_defined >= 2 {
+        let var = logs
+            .iter()
+            .map(|&x| (x - mean_log) * (x - mean_log))
+            .sum::<f64>()
+            / (n_defined - 1) as f64;
+        let sd = var.sqrt();
+        let se = sd / (n_defined as f64).sqrt();
+        let crit = student_t_crit_95(n_defined - 1);
+        let lo = (mean_log - crit * se).exp();
+        let hi = (mean_log + crit * se).exp();
+        let pgt = if se == 0.0 {
+            if mean_log > 0.0 {
+                0.0
+            } else if mean_log < 0.0 {
+                1.0
+            } else {
+                0.5
+            }
+        } else {
+            let t = mean_log / se;
+            let p2 = student_t_two_sided_p(t.abs(), n_defined - 1);
+            if t >= 0.0 {
+                0.5 * p2
+            } else {
+                1.0 - 0.5 * p2
+            }
+        };
+        (sd, lo, hi, pgt)
+    } else {
+        (0.0, geom_mean, geom_mean, 0.5)
+    };
+    let mut bstream = public_stream(format!("stats/bootstrap/{name}/0/0"));
+    let b_reps = 2000_usize;
+    let mut boot_means = Vec::with_capacity(b_reps);
+    for _ in 0..b_reps {
+        let mut sum = 0.0_f64;
+        for _ in 0..n_defined {
+            let idx = bstream.below(n_defined as u64).unwrap() as usize;
+            sum += logs[idx];
+        }
+        boot_means.push((sum / n_defined as f64).exp());
+    }
+    boot_means.sort_by(f64::total_cmp);
+    let boot_ci_lo = boot_means[(0.025 * b_reps as f64) as usize];
+    let boot_ci_hi = boot_means[((0.975 * b_reps as f64) as usize).min(b_reps - 1)];
+    PairedRatioStats {
+        n_total,
+        n_defined,
+        n_censored,
+        geom_mean,
+        median,
+        sigma_hat,
+        t_ci_lo,
+        t_ci_hi,
+        boot_ci_lo,
+        boot_ci_hi,
+        p_gt_one,
+    }
+}
+
+fn gate_verdict_ge(stats: &PairedRatioStats, pred: f64, kill_k: f64) -> &'static str {
+    if (stats.n_defined as f64) < 0.9 * (stats.n_total as f64) {
+        return "inconclusive_censored";
+    }
+    if stats.t_ci_lo >= pred * 0.85 {
+        "support"
+    } else if stats.t_ci_hi < kill_k {
+        "kill"
+    } else {
+        "inconclusive"
+    }
+}
+
+fn gate_verdict_eq(stats: &PairedRatioStats, target: f64) -> &'static str {
+    if (stats.n_defined as f64) < 0.9 * (stats.n_total as f64) {
+        return "inconclusive_censored";
+    }
+    let lo = 0.91 * target;
+    let hi = 1.10 * target;
+    if stats.t_ci_lo >= lo && stats.t_ci_hi <= hi {
+        "equivalence"
+    } else if stats.t_ci_hi < lo || stats.t_ci_lo > hi {
+        "fail"
+    } else {
+        "inconclusive"
+    }
+}
+
+fn gate_verdict_e_rho(stats: &PairedRatioStats) -> &'static str {
+    if (stats.n_defined as f64) < 0.9 * (stats.n_total as f64) {
+        return "inconclusive_censored";
+    }
+    if stats.t_ci_hi <= 0.1 {
+        "scoped_negative"
+    } else if stats.t_ci_lo > 1.0 {
+        "surprise_positive"
+    } else {
+        "inconclusive"
+    }
+}
+
+fn fp3_rho_solve(
+    curve: &mut ShortWeierstrassFp3,
+    generator: Fp3AffinePoint,
+    n: u64,
+    lambda_pi: u64,
+    targets: &[Fp3AffinePoint],
+    use_frobenius: bool,
+    replicate: usize,
+    dp_bits: u32,
+    max_steps: usize,
+) -> Result<(Vec<u64>, u64, FieldOpCounts, u64), String> {
+    let arm_name = if use_frobenius { "RHO-pi" } else { "RHO-neg" };
+    let start_counts = curve.field.base.counts;
+    let mut stream = public_stream(format!("C/{arm_name}/0/rho/{replicate}"));
+    let mut step_scalars = [0_u64; WALK_BRANCHES];
+    let mut step_points = [Fp3AffinePoint::Infinity; WALK_BRANCHES];
+    for i in 0..WALK_BRANCHES {
+        step_scalars[i] = stream.below(n).ok_or("zero order")?;
+        step_points[i] = curve.scalar_mul(generator, step_scalars[i]);
+    }
+    let dp_mask = (1_u64 << dp_bits) - 1;
+    let abort_cap = 20_usize.saturating_mul(1_usize << dp_bits).max(64);
+    let mut dp_store = BTreeMap::<(Fp3Element, Fp3Element), (u64, u64, usize)>::new();
+    let mut solved = vec![None; targets.len()];
+    let mut total_iters = 0_u64;
+    let mut total_probes = 0_u64;
+
+    for (tidx, &q_pt) in targets.iter().enumerate() {
+        while solved[tidx].is_none() && (total_iters as usize) < max_steps {
+            let mut a = stream.below(n).ok_or("zero order")?;
+            let mut b = stream.below(n - 1).ok_or("zero order")? + 1;
+            let ag = curve.scalar_mul(generator, a);
+            let bq = curve.scalar_mul(q_pt, b);
+            let mut cur = curve.add(ag, bq);
+            let mut prev = Fp3AffinePoint::Infinity;
+            let mut wsteps = 0_usize;
+            while wsteps < abort_cap && (total_iters as usize) < max_steps {
+                let Fp3AffinePoint::Affine { x, y } = cur else {
+                    break;
+                };
+                let (cx, cy, mult) = if use_frobenius {
+                    let ((xc, yc), power, sign) = curve.field.canonical_rep_c_slp(x, y);
+                    let lp = mod_pow(lambda_pi, power as u64, n);
+                    let m = if sign < 0 { sub_mod(0, lp, n) } else { lp };
+                    (xc, yc, m)
+                } else {
+                    let ny = curve.field.neg(y);
+                    if ny < y {
+                        (x, ny, n - 1)
+                    } else {
+                        (x, y, 1)
+                    }
+                };
+                a = mul_mod(a, mult, n);
+                b = mul_mod(b, mult, n);
+                cur = Fp3AffinePoint::Affine { x: cx, y: cy };
+                total_iters += 1;
+                wsteps += 1;
+                let key_hash = cx.c0 ^ cx.c1.rotate_left(7) ^ cx.c2.rotate_left(13);
+                if (key_hash & dp_mask) == 0 {
+                    total_probes += 1;
+                    if let Some(&(a_prev, b_prev, prev_idx)) = dp_store.get(&(cx, cy)) {
+                        let cand = if prev_idx == tidx {
+                            let db = sub_mod(b, b_prev, n);
+                            if db != 0 {
+                                let da = sub_mod(a_prev, a, n);
+                                Some(mul_mod(da, mod_pow(db, n - 2, n), n))
+                            } else {
+                                None
+                            }
+                        } else if let Some(s_prev) = solved[prev_idx] {
+                            if b != 0 {
+                                let rhs = add_mod(a_prev, mul_mod(b_prev, s_prev, n), n);
+                                let num = sub_mod(rhs, a, n);
+                                Some(mul_mod(num, mod_pow(b, n - 2, n), n))
+                            } else {
+                                None
+                            }
+                        } else {
+                            None
+                        };
+                        if let Some(s) = cand {
+                            let saved_c = curve.field.base.counts;
+                            let saved_g = curve.group_counts;
+                            let ok = curve.scalar_mul(generator, s) == q_pt;
+                            curve.field.base.counts = saved_c;
+                            curve.group_counts = saved_g;
+                            if ok {
+                                solved[tidx] = Some(s);
+                                break;
+                            }
+                        }
+                    } else {
+                        dp_store.insert((cx, cy), (a, b, tidx));
+                    }
+                    break;
+                }
+                let branch = (key_hash as usize) % WALK_BRANCHES;
+                let next = curve.add(cur, step_points[branch]);
+                if next == prev {
+                    prev = cur;
+                    cur = curve.double(cur);
+                    a = add_mod(a, a, n);
+                    b = add_mod(b, b, n);
+                } else {
+                    prev = cur;
+                    cur = next;
+                    a = add_mod(a, step_scalars[branch], n);
+                }
+            }
+        }
+    }
+    let end = curve.field.base.counts;
+    let diff = FieldOpCounts {
+        multiplications: end.multiplications - start_counts.multiplications,
+        squarings: end.squarings - start_counts.squarings,
+        inversions: end.inversions - start_counts.inversions,
+        additions: end.additions - start_counts.additions,
+        subtractions: end.subtractions - start_counts.subtractions,
+        negations: end.negations - start_counts.negations,
+        square_roots: end.square_roots - start_counts.square_roots,
+        legendre_tests: end.legendre_tests - start_counts.legendre_tests,
+        sqrt_multiplications: end.sqrt_multiplications - start_counts.sqrt_multiplications,
+        sqrt_squarings: end.sqrt_squarings - start_counts.sqrt_squarings,
+    };
+    let out: Result<Vec<u64>, _> = solved
+        .into_iter()
+        .map(|o| o.ok_or_else(|| format!("C {arm_name} failed to solve all targets")))
+        .collect();
+    Ok((out?, total_iters, diff, total_probes))
+}
+
+fn run_arm_c_e2e(p: u64, a: u64, b: u64, replicate: usize) -> Result<Value, String> {
+    let wall_start = Instant::now();
+    let mut curve = ShortWeierstrassFp3::new(p, a, b).map_err(|e| e.to_string())?;
+    let (n1, n3, n, trace) = curve.weil_orders();
+    if !is_prime_u64(n) || gcd(n1, n) != 1 {
+        return Err("invalid C curve orders".into());
+    }
+    let mut gen = None;
+    for t in 1..p {
+        if let Some(pt) = curve.lift_x(Fp3Element::new(0, t, 0)) {
+            let g = curve.scalar_mul(pt, n1);
+            if g != Fp3AffinePoint::Infinity && curve.scalar_mul(g, n) == Fp3AffinePoint::Infinity {
+                gen = Some(g);
+                break;
+            }
+        }
+    }
+    let gen = gen.ok_or("no C generator")?;
+    let mut fn_f =
+        cryptanalysis_suite::cryptanalysis::special_endomorphism_ic::CountedField::new(n)
+            .map_err(|e| e.to_string())?;
+    let t_mod = trace.rem_euclid(n as i64) as u64;
+    let t2 = fn_f.sqr(t_mod);
+    let four_p = (4 * p as u128 % n as u128) as u64;
+    let disc = fn_f.sub(t2, four_p);
+    let root = fn_f.sqrt(disc).ok_or("C frobenius eigenvalue root missing")?;
+    let inv2 = fn_f.inv(2).ok_or("inv2")?;
+    let s1 = fn_f.add(t_mod, root);
+    let c1 = fn_f.mul(s1, inv2);
+    let s2 = fn_f.sub(t_mod, root);
+    let c2 = fn_f.mul(s2, inv2);
+    let pi_g = curve.frobenius_point(gen);
+    let lambda_pi = if curve.scalar_mul(gen, c1) == pi_g {
+        c1
+    } else if curve.scalar_mul(gen, c2) == pi_g {
+        c2
+    } else {
+        return Err("C frobenius eigenvalue mismatch".into());
+    };
+    let lambda_pi_inv = mod_pow(lambda_pi, n - 2, n);
+
+    let mut fix_count = 0_usize;
+    let mut fix_all_killed = true;
+    for t in 1..p {
+        if let Some(pt) = curve.lift_x(Fp3Element::from_fp(t)) {
+            fix_count += 1;
+            fix_all_killed &= curve.scalar_mul(pt, n1) == Fp3AffinePoint::Infinity;
+        }
+    }
+    if !fix_all_killed {
+        return Err("W_fix point not killed by N_1".into());
+    }
+
+    let orb_pts: Vec<_> = (1..p)
+        .filter_map(|t| curve.lift_x(Fp3Element::new(0, t, 0)))
+        .collect();
+    let raw_pts: Vec<_> = (1..p)
+        .filter_map(|t| curve.lift_x(Fp3Element::new(t, t, 0)))
+        .collect();
+    let n_orb = orb_pts.len();
+    let n_raw = raw_pts.len();
+    if n_orb == 0 || n_orb % 3 != 0 || n_raw == 0 {
+        return Err("C base sizes invalid".into());
+    }
+
+    let mut h_stream = public_stream(format!("C/shared/0/holdout/{replicate}"));
+    let mut targets = Vec::new();
+    let mut seen_x = BTreeSet::new();
+    if let Fp3AffinePoint::Affine { x, .. } = gen {
+        seen_x.insert(x);
+    }
+    for &pt in orb_pts.iter().chain(raw_pts.iter()) {
+        if let Fp3AffinePoint::Affine { x, .. } = pt {
+            seen_x.insert(x);
+        }
+    }
+    while targets.len() < 4 {
+        let x0 = h_stream.below(p).unwrap();
+        let x1 = h_stream.below(p).unwrap();
+        let x2 = h_stream.below(p).unwrap();
+        let x = Fp3Element::new(x0, x1, x2);
+        if let Some(pt) = curve.lift_x(x) {
+            let q = curve.scalar_mul(pt, n1);
+            if let Fp3AffinePoint::Affine { x: qx, .. } = q {
+                if !seen_x.contains(&qx) {
+                    seen_x.insert(qx);
+                    targets.push(q);
+                }
+            }
+        }
+    }
+
+    let mut run_c_ic = |pts: &[Fp3AffinePoint],
+                        folded: bool,
+                        arm_label: &str|
+     -> Result<(Vec<u64>, u64, u64, u64, usize, usize, usize), String> {
+        let start_c = curve.field.base.counts;
+        let mut probes = 0_u64;
+        let mut pt_map = BTreeMap::<Fp3AffinePoint, (usize, u64)>::new();
+        let unknowns = if folded {
+            let mut reps = BTreeMap::<Fp3Element, usize>::new();
+            for &pt in pts {
+                let Fp3AffinePoint::Affine { x, .. } = pt else {
+                    continue;
+                };
+                let x1 = curve.field.frobenius(x);
+                let x2 = curve.field.frobenius(x1);
+                let rep_x = x.min(x1).min(x2);
+                let col = match reps.get(&rep_x) {
+                    Some(&c) => c,
+                    None => {
+                        let c = reps.len();
+                        reps.insert(rep_x, c);
+                        c
+                    }
+                };
+                let rep_pt = *pts
+                    .iter()
+                    .find(|&&q| matches!(q, Fp3AffinePoint::Affine { x: qx, .. } if qx == rep_x))
+                    .ok_or("C orb rep missing")?;
+                let mut cur = rep_pt;
+                for pow in 0..3 {
+                    let neg_cur = curve.neg(cur);
+                    let lp = mod_pow(lambda_pi, pow as u64, n);
+                    pt_map.insert(cur, (col, lp));
+                    pt_map.insert(neg_cur, (col, sub_mod(0, lp, n)));
+                    cur = curve.frobenius_point(cur);
+                }
+            }
+            reps.len()
+        } else {
+            for (i, &pt) in pts.iter().enumerate() {
+                let neg_pt = curve.neg(pt);
+                pt_map.insert(pt, (i, 1));
+                pt_map.insert(neg_pt, (i, n - 1));
+            }
+            pts.len()
+        };
+
+        let mut f_c = 0_usize;
+        let mut entries: Vec<(Fp3AffinePoint, Vec<u64>)> = Vec::new();
+        let mut seen_keys = BTreeSet::<Vec<(usize, u64)>>::new();
+        let mut by_x = BTreeMap::<Fp3Element, Vec<usize>>::new();
+        for (i, &p1) in pts.iter().enumerate() {
+            let mut pairs = vec![(curve.double(p1), vec![(p1, 2_i64)])];
+            for &p2 in &pts[i + 1..] {
+                let s = curve.add(p1, p2);
+                let np2 = curve.neg(p2);
+                let d = curve.add(p1, np2);
+                pairs.push((s, vec![(p1, 1), (p2, 1)]));
+                pairs.push((d, vec![(p1, 1), (p2, -1)]));
+            }
+            for (out, terms) in pairs {
+                if folded {
+                    if let Fp3AffinePoint::Affine { x, .. } = out {
+                        if x.is_in_fp() {
+                            f_c += 1;
+                        }
+                    }
+                }
+                let mut row = vec![0_u64; unknowns];
+                for &(pt, coeff) in &terms {
+                    let &(col, mult) = pt_map.get(&pt).ok_or("C term not mapped")?;
+                    let mag = mul_mod(mult, coeff.unsigned_abs(), n);
+                    let val = if coeff < 0 { sub_mod(0, mag, n) } else { mag };
+                    row[col] = add_mod(row[col], val, n);
+                }
+                let mut canon_out = out;
+                let mut canon_row = row;
+                if folded {
+                    if let Fp3AffinePoint::Affine { x, y } = out {
+                        let ((xc, yc), power, sign) = curve.field.canonical_rep_c_slp(x, y);
+                        canon_out = Fp3AffinePoint::Affine { x: xc, y: yc };
+                        let lp = mod_pow(lambda_pi, power as u64, n);
+                        let sc = if sign < 0 { sub_mod(0, lp, n) } else { lp };
+                        for v in &mut canon_row {
+                            *v = mul_mod(*v, sc, n);
+                        }
+                    }
+                    let key: Vec<(usize, u64)> = canon_row
+                        .iter()
+                        .enumerate()
+                        .filter(|(_, &v)| v != 0)
+                        .map(|(idx, &v)| (idx, v))
+                        .collect();
+                    if !seen_keys.insert(key) {
+                        if let Fp3AffinePoint::Affine { x, .. } = canon_out {
+                            if by_x.contains_key(&x) {
+                                continue;
+                            }
+                        }
+                    }
+                }
+                let idx = entries.len();
+                if let Fp3AffinePoint::Affine { x, .. } = canon_out {
+                    by_x.entry(x).or_default().push(idx);
+                }
+                entries.push((canon_out, canon_row));
+            }
+        }
+        let table_entries = entries.len();
+
+        let mut w_stream = public_stream(format!("C/{arm_label}/0/walk/{replicate}"));
+        let mut matrix: Vec<Vec<u64>> = Vec::new();
+        let mut seen_rows = BTreeSet::<Vec<u64>>::new();
+        let mut targets_processed = 0_u64;
+        let mut la_m = 0_u64;
+        let mut la_i = 0_u64;
+        let mut la_a = 0_u64;
+        let mut solution: Option<Vec<u64>> = None;
+        let q_probes = if folded { 3 } else { 1 };
+        let h_mod_n = n1 % n;
+
+        let max_targets = if folded { 4096 } else { 16_384 };
+        for _ in 0..max_targets {
+            let alpha = w_stream.below(n).unwrap();
+            let r_pt = curve.scalar_mul(gen, alpha);
+            targets_processed += 1;
+            let rhs_val = mul_mod(h_mod_n, alpha, n);
+            let prev_rows = matrix.len();
+            for &pk in pts {
+                let &(k_col, k_mult) = pt_map.get(&pk).unwrap();
+                for k_sign in [1_i64, -1_i64] {
+                    let rem = if k_sign == 1 {
+                        let npk = curve.neg(pk);
+                        curve.add(r_pt, npk)
+                    } else {
+                        curve.add(r_pt, pk)
+                    };
+                    let mut cur = rem;
+                    let mut reached = BTreeSet::new();
+                    let mut probed = Vec::with_capacity(q_probes);
+                    for _ in 0..q_probes {
+                        probes += 1;
+                        probed.push(cur);
+                        if let Fp3AffinePoint::Affine { x, .. } = cur {
+                            if let Some(bkt) = by_x.get(&x) {
+                                reached.extend(bkt.iter().copied());
+                            }
+                        }
+                        if folded {
+                            cur = curve.frobenius_point(cur);
+                        }
+                    }
+                    for eidx in reached {
+                        let (e_out, e_row) = &entries[eidx];
+                        'match_e: for (s_idx, &p_img) in probed.iter().enumerate() {
+                            for sgn in [1_i64, -1_i64] {
+                                let cand = if sgn == 1 { p_img } else { curve.neg(p_img) };
+                                if cand != *e_out {
+                                    continue;
+                                }
+                                let lp_inv = mod_pow(lambda_pi_inv, s_idx as u64, n);
+                                let scale = if sgn < 0 {
+                                    sub_mod(0, lp_inv, n)
+                                } else {
+                                    lp_inv
+                                };
+                                let mut full = vec![0_u64; unknowns + 1];
+                                for c in 0..unknowns {
+                                    full[c] = mul_mod(e_row[c], scale, n);
+                                }
+                                let k_val = if k_sign < 0 {
+                                    sub_mod(0, k_mult, n)
+                                } else {
+                                    k_mult
+                                };
+                                full[k_col] = add_mod(full[k_col], k_val, n);
+                                full[unknowns] = rhs_val;
+                                if let Ok(Some(norm)) = normalize_row(&full, n) {
+                                    if seen_rows.insert(norm.clone()) {
+                                        matrix.push(norm);
+                                    }
+                                }
+                                break 'match_e;
+                            }
+                        }
+                    }
+                }
+            }
+            if matrix.len() > prev_rows && matrix.len() >= unknowns {
+                let cert = dense_rank_certificate(&matrix, unknowns, n)?;
+                la_m += cert.counts.multiplications;
+                la_i += cert.counts.inversions;
+                la_a += cert.counts.additions;
+                if cert.rank == unknowns {
+                    solution = cert.solution;
+                    break;
+                }
+            }
+        }
+        let logs = solution.ok_or_else(|| format!("C {arm_label} did not reach full rank"))?;
+        for &pt in pts {
+            let &(col, mult) = pt_map.get(&pt).unwrap();
+            let log_val = mul_mod(logs[col], mult, n);
+            let saved_c = curve.field.base.counts;
+            let saved_g = curve.group_counts;
+            let lhs = curve.scalar_mul(gen, log_val);
+            let rhs = curve.scalar_mul(pt, n1);
+            curve.field.base.counts = saved_c;
+            curve.group_counts = saved_g;
+            if lhs != rhs {
+                return Err(format!("C {arm_label} base log verification failed"));
+            }
+        }
+        let mut d_stream = public_stream(format!("C/{arm_label}/0/descent/{replicate}"));
+        let mut solved_targets = Vec::with_capacity(targets.len());
+        for &q_pt in &targets {
+            let mut found_s = None;
+            for _ in 0..4096 {
+                let c_scalar = d_stream.below(n).unwrap();
+                let cg = curve.scalar_mul(gen, c_scalar);
+                let r_pt = curve.add(q_pt, cg);
+                'kd: for &pk in pts {
+                    let &(k_col, k_mult) = pt_map.get(&pk).unwrap();
+                    for k_sign in [1_i64, -1_i64] {
+                        let rem = if k_sign == 1 {
+                            let npk = curve.neg(pk);
+                            curve.add(r_pt, npk)
+                        } else {
+                            curve.add(r_pt, pk)
+                        };
+                        let mut cur = rem;
+                        let mut reached = BTreeSet::new();
+                        let mut probed = Vec::with_capacity(q_probes);
+                        for _ in 0..q_probes {
+                            probes += 1;
+                            probed.push(cur);
+                            if let Fp3AffinePoint::Affine { x, .. } = cur {
+                                if let Some(bkt) = by_x.get(&x) {
+                                    reached.extend(bkt.iter().copied());
+                                }
+                            }
+                            if folded {
+                                cur = curve.frobenius_point(cur);
+                            }
+                        }
+                        for eidx in reached {
+                            let (e_out, e_row) = &entries[eidx];
+                            for (s_idx, &p_img) in probed.iter().enumerate() {
+                                for sgn in [1_i64, -1_i64] {
+                                    let cand = if sgn == 1 { p_img } else { curve.neg(p_img) };
+                                    if cand != *e_out {
+                                        continue;
+                                    }
+                                    let lp_inv = mod_pow(lambda_pi_inv, s_idx as u64, n);
+                                    let scale = if sgn < 0 {
+                                        sub_mod(0, lp_inv, n)
+                                    } else {
+                                        lp_inv
+                                    };
+                                    let mut sum_e = 0_u64;
+                                    for col in 0..unknowns {
+                                        let coeff = mul_mod(e_row[col], scale, n);
+                                        sum_e = add_mod(sum_e, mul_mod(coeff, logs[col], n), n);
+                                    }
+                                    let k_val = if k_sign < 0 {
+                                        sub_mod(0, k_mult, n)
+                                    } else {
+                                        k_mult
+                                    };
+                                    sum_e = add_mod(sum_e, mul_mod(k_val, logs[k_col], n), n);
+                                    let h_inv = mod_pow(h_mod_n, n - 2, n);
+                                    let s = sub_mod(mul_mod(sum_e, h_inv, n), c_scalar, n);
+                                    let saved_c = curve.field.base.counts;
+                                    let saved_g = curve.group_counts;
+                                    let ok = curve.scalar_mul(gen, s) == q_pt;
+                                    curve.field.base.counts = saved_c;
+                                    curve.group_counts = saved_g;
+                                    if ok {
+                                        found_s = Some(s);
+                                        break 'kd;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if found_s.is_some() {
+                    break;
+                }
+            }
+            solved_targets.push(found_s.ok_or_else(|| format!("C {arm_label} descent failed"))?);
+        }
+        let end_c = curve.field.base.counts;
+        let field_w60 = FieldOpCounts {
+            multiplications: end_c.multiplications - start_c.multiplications,
+            squarings: end_c.squarings - start_c.squarings,
+            inversions: end_c.inversions - start_c.inversions,
+            additions: end_c.additions - start_c.additions,
+            subtractions: end_c.subtractions - start_c.subtractions,
+            negations: end_c.negations - start_c.negations,
+            square_roots: end_c.square_roots - start_c.square_roots,
+            legendre_tests: end_c.legendre_tests - start_c.legendre_tests,
+            sqrt_multiplications: end_c.sqrt_multiplications - start_c.sqrt_multiplications,
+            sqrt_squarings: end_c.sqrt_squarings - start_c.sqrt_squarings,
+        }
+        .weighted_cost_x10(60, probes);
+        let la_w60 = 10 * la_m + 600 * la_i + la_a;
+        Ok((
+            solved_targets,
+            targets_processed,
+            field_w60 + la_w60,
+            la_m,
+            unknowns,
+            table_entries,
+            f_c,
+        ))
+    };
+
+    let (orb_sol, orb_t, orb_w60, orb_la_m, orb_u, orb_entries, f_c) =
+        run_c_ic(&orb_pts, true, "Orb")?;
+    let (raw_sol, raw_t, raw_w60, raw_la_m, raw_u, raw_entries, _) =
+        run_c_ic(&raw_pts, false, "Raw")?;
+    if orb_sol != raw_sol {
+        return Err("C Orb and Raw target solutions disagreed".into());
+    }
+
+    let (rho_neg_sol, rho_neg_iters, rho_neg_c, rho_neg_probes) =
+        fp3_rho_solve(&mut curve, gen, n, lambda_pi, &targets, false, replicate, 2, 100_000)?;
+    let (rho_pi_sol, rho_pi_iters, rho_pi_c, rho_pi_probes) =
+        fp3_rho_solve(&mut curve, gen, n, lambda_pi, &targets, true, replicate, 2, 100_000)?;
+    if rho_neg_sol != orb_sol || rho_pi_sol != orb_sol {
+        return Err("C RHO and IC target solutions disagreed".into());
+    }
+    let rho_neg_w60 = rho_neg_c.weighted_cost_x10(60, rho_neg_probes);
+    let rho_pi_w60 = rho_pi_c.weighted_cost_x10(60, rho_pi_probes);
+
+    Ok(json!({
+        "record": "c_e2e_certificate",
+        "protocol": PROTOCOL_LABEL,
+        "p": p, "a": a, "b": b, "N1": n1, "N3": n3, "n": n,
+        "targets_verified": 4,
+        "Fix_points": fix_count, "Fix_rank": 0, "Fix_all_killed_by_N1": true,
+        "Orb": {"unknowns": orb_u, "entries": orb_entries, "f_C": f_c, "targets_processed": orb_t, "S2_M": orb_la_m, "cold_W60_x10": orb_w60},
+        "Raw": {"unknowns": raw_u, "entries": raw_entries, "targets_processed": raw_t, "S2_M": raw_la_m, "cold_W60_x10": raw_w60},
+        "RHO-neg": {"iterations": rho_neg_iters, "W60_x10": rho_neg_w60},
+        "RHO-pi": {"iterations": rho_pi_iters, "W60_x10": rho_pi_w60},
+        "wall_ms": wall_start.elapsed().as_millis() as u64,
+        "peak_rss_bytes": peak_rss_bytes(),
+    }))
+}
+
+fn run_certify_32bit() -> Result<(), String> {
+    let mut log = ReplayLog::new();
+    let t0 = Instant::now();
+    let mut cert_a = None;
+    for p in (1_u64 << 31)..((1_u64 << 31) + 50_000) {
+        if p % 3 == 1 && is_prime_u64(p) {
+            if let Some(c) = find_certified_j0_curve(p, 1) {
+                cert_a = Some(c);
+                break;
+            }
+        }
+    }
+    let cert_a = cert_a.ok_or("no 32-bit A-inst found")?;
+    let (la, ma) = cornacchia_j0(cert_a.p).ok_or("cornacchia_j0 failed")?;
+    let mut cert_b = None;
+    for p in (1_u64 << 31)..((1_u64 << 31) + 50_000) {
+        if p % 4 == 1 && is_prime_u64(p) {
+            if let Some(c) = find_certified_j1728_curve(p, 1) {
+                cert_b = Some(c);
+                break;
+            }
+        }
+    }
+    let cert_b = cert_b.ok_or("no 32-bit B-inst found")?;
+    let (aa, ba) = cornacchia_j1728(cert_b.p).ok_or("cornacchia_j1728 failed")?;
+    let a_unavail = find_unavailable_a_curve(1_u64 << 31, (1_u64 << 31) + 50_000)
+        .ok_or("no 32-bit A-unavail")?;
+    let b_null = find_unavailable_b_curve(1_u64 << 31, (1_u64 << 31) + 50_000)
+        .ok_or("no 32-bit B-null")?;
+    log.emit(json!({
+        "record": "certified_32bit_manifest",
+        "A_inst": {
+            "p": cert_a.p, "a": cert_a.a, "b": cert_a.b, "n": cert_a.subgroup_order,
+            "h": cert_a.cofactor, "L": la, "M": ma, "hasse_unique": cert_a.hasse_unique,
+            "lambda": cert_a.eigenvalue.map(|e| e.lambda),
+            "generator": coordinate_json(cert_a.generator),
+        },
+        "B_inst": {
+            "p": cert_b.p, "a": cert_b.a, "b": cert_b.b, "n": cert_b.subgroup_order,
+            "h": cert_b.cofactor, "A": aa, "B": ba, "hasse_unique": cert_b.hasse_unique,
+            "mu": cert_b.eigenvalue.map(|e| e.lambda),
+            "generator": coordinate_json(cert_b.generator),
+        },
+        "A_unavail": {
+            "p": a_unavail.p, "n": a_unavail.subgroup_order, "h": a_unavail.cofactor,
+            "hasse_unique": a_unavail.hasse_unique, "automorphism_refused": a_unavail.endomorphism.is_none(),
+        },
+        "B_null": {
+            "p": b_null.p, "n": b_null.subgroup_order, "h": b_null.cofactor,
+            "hasse_unique": b_null.hasse_unique, "automorphism_refused": b_null.endomorphism.is_none(),
+        },
+        "wall_ms": t0.elapsed().as_millis() as u64,
+        "peak_rss_bytes": peak_rss_bytes(),
+    }));
+    log.finish();
+    Ok(())
+}
+
+fn run_ladder(replicates: usize) -> Result<(), String> {
+    let ladder_start = Instant::now();
+    let rungs: &[(u32, u64, u64, usize, usize, u32)] = &[
+        (10, 1009, 2000, 18, 16, 2),
+        (12, 4099, 6000, 30, 28, 3),
+        (14, 16381, 20000, 48, 44, 4),
+        (16, 65537, 72000, 72, 64, 5),
+    ];
+    for &(bits, min_p, max_p, n_a, n_b, dp_bits) in rungs {
+        for mechanism in [Mechanism::A, Mechanism::B] {
+            let base_size = if mechanism == Mechanism::A { n_a } else { n_b };
+            let rung_t0 = Instant::now();
+            let mut h1_steps: Vec<Option<f64>> = Vec::new();
+            let mut h1_w60: Vec<Option<f64>> = Vec::new();
+            let mut h3_la_m: Vec<Option<f64>> = Vec::new();
+            let mut n1_oc_w60: Vec<Option<f64>> = Vec::new();
+            let mut hd1_rho_iters: Vec<Option<f64>> = Vec::new();
+            let mut hd2_glv_dbls: Vec<Option<f64>> = Vec::new();
+            let mut e_rho_vs_oi: Vec<Option<f64>> = Vec::new();
+            let mut r0_vs_nf_w60: Vec<Option<f64>> = Vec::new();
+            let mut fold_agreements = 0_usize;
+            let mut transport_zero_count = 0_usize;
+            let mut table_exact_count = 0_usize;
+
+            let mut next_p = min_p;
+            for rep in 0..replicates {
+                let mut found = None;
+                for p in next_p..max_p {
+                    if !is_prime_u64(p) {
+                        continue;
+                    }
+                    let cand = match mechanism {
+                        Mechanism::A if p % 3 == 1 => find_certified_j0_curve(p, (rep as u64) + 1),
+                        Mechanism::B if p % 4 == 1 => {
+                            find_certified_j1728_curve(p, (rep as u64) + 1)
+                        }
+                        _ => None,
+                    };
+                    if let Some(c) = cand {
+                        next_p = p + 1;
+                        found = Some(c);
+                        break;
+                    }
+                }
+                let Some(cm) = found else {
+                    break;
+                };
+                let curve = ShortWeierstrass::new(cm.p, cm.a, cm.b).map_err(|e| e.to_string())?;
+                let mut instance = PublicInstance::new(
+                    mechanism,
+                    curve,
+                    cm.subgroup_order,
+                    cm.cofactor,
+                    cm.generator,
+                )?;
+                let class_token = if mechanism == Mechanism::A { "CA" } else { "CB" };
+                let mut b_stream = public_stream(format!(
+                    "{}/{class_token}/{rep}/base/{rep}",
+                    mechanism.context_name()
+                ));
+                let Ok((base, _)) =
+                    FactorBase::deterministic_closed(&mut instance, base_size, &mut b_stream)
+                else {
+                    h1_steps.push(None);
+                    continue;
+                };
+                let mut excl: BTreeSet<u64> = base
+                    .points
+                    .iter()
+                    .map(|p| p.coordinates().unwrap().x)
+                    .collect();
+                excl.insert(instance.generator.x);
+                let mut h_stream = public_stream(format!(
+                    "{}/shared/{rep}/holdout/{rep}",
+                    mechanism.context_name()
+                ));
+                let Ok((holdouts, _, true)) =
+                    natural_holdouts(&mut instance, 4, &excl, &mut h_stream)
+                else {
+                    h1_steps.push(None);
+                    continue;
+                };
+
+                let mut qlog = ReplayLog::new();
+                let run_quiet_arm = |inst: &mut PublicInstance,
+                                     arm: Arm|
+                 -> Result<(ArmResult, u64, u64, u64, u64, usize), String> {
+                    let s0_t = snapshot(inst);
+                    let table = build_pair_table(inst, &base, arm)?;
+                    let s0_w60 = delta_since(inst, s0_t).field.weighted_cost_x10(60, 0);
+                    let s1_t = snapshot(inst);
+                    let mut w_stream = public_stream(format!(
+                        "{}/{}/{rep}/walk/{rep}",
+                        inst.mechanism.context_name(),
+                        arm.name()
+                    ));
+                    let transitions = build_walk_transitions(inst, &mut w_stream)?;
+                    let mut matrix = Vec::new();
+                    let mut row_ids = BTreeSet::new();
+                    let mut norm_map = BTreeMap::new();
+                    let mut steps_tot = 0_u64;
+                    let mut probes_tot = 0_u64;
+                    let mut inc_la = LaCounts::default();
+                    let mut t_new = 0_u64;
+                    if arm.is_r0() {
+                        let nb = base.len();
+                        for i in 0..nb {
+                            let mut id_row = vec![0_u64; table.unknowns + 1];
+                            id_row[i] = 1;
+                            id_row[nb + i] = 1;
+                            let rid = row_id_v13(inst, arm, &base, &id_row);
+                            row_ids.insert(rid);
+                            norm_map.insert(id_row[..table.unknowns].to_vec(), 0);
+                            matrix.push(id_row);
+                        }
+                    }
+                    let cap = table.unknowns.saturating_mul(6).saturating_add(32);
+                    let mut cert_opt = None;
+                    for _ in 0..cap {
+                        let (hits, rec) = walk_to_table(
+                            inst,
+                            &table,
+                            arm,
+                            AffinePoint::Affine(inst.generator),
+                            0,
+                            &transitions,
+                            &mut w_stream,
+                            65_536,
+                        )?;
+                        steps_tot += rec["steps"].as_u64().unwrap_or(0);
+                        probes_tot += rec["probes"].as_u64().unwrap_or(0);
+                        for hit in hits {
+                            let mut row = hit.matrix_row;
+                            row.push(hit.geometric.alpha);
+                            let mut cands = vec![(row, false)];
+                            if arm == Arm::T {
+                                let mult = match inst.mechanism {
+                                    Mechanism::A => sub_mod(1, inst.eigenvalue.lambda, inst.n),
+                                    Mechanism::B => add_mod(1, inst.eigenvalue.lambda, inst.n),
+                                };
+                                let tr = cands[0]
+                                    .0
+                                    .iter()
+                                    .map(|&v| mul_mod(v, mult, inst.n))
+                                    .collect();
+                                cands.push((tr, true));
+                            }
+                            for (cand, is_tr) in cands {
+                                if let Ok(Some(norm)) = normalize_row(&cand, inst.n) {
+                                    let cols = norm.len() - 1;
+                                    if let Some(&prev) = norm_map.get(&norm[..cols]) {
+                                        if prev != norm[cols] {
+                                            return Err("inconsistent row".into());
+                                        }
+                                    } else {
+                                        norm_map.insert(norm[..cols].to_vec(), norm[cols]);
+                                    }
+                                    let rid = row_id_v13(inst, arm, &base, &norm);
+                                    if row_ids.insert(rid) {
+                                        if is_tr {
+                                            t_new += 1;
+                                        }
+                                        matrix.push(norm);
+                                    }
+                                }
+                            }
+                        }
+                        if matrix.len() >= table.unknowns {
+                            let c = dense_rank_certificate(&matrix, table.unknowns, inst.n)?;
+                            if c.rank == table.unknowns {
+                                cert_opt = Some(c);
+                                break;
+                            }
+                            inc_la.multiplications += c.counts.multiplications;
+                            inc_la.inversions += c.counts.inversions;
+                            inc_la.additions += c.counts.additions;
+                        }
+                    }
+                    let cert = cert_opt.ok_or("rank_cap")?;
+                    if arm == Arm::T && t_new != 0 {
+                        return Err("transport_new_rows != 0".into());
+                    }
+                    let s1_w60 = delta_since(inst, s1_t)
+                        .field
+                        .weighted_cost_x10(60, probes_tot);
+                    let la_m = cert.counts.multiplications + inc_la.multiplications;
+                    let la_i = cert.counts.inversions + inc_la.inversions;
+                    let la_a = cert.counts.additions + inc_la.additions;
+                    let s2_w60 = 10 * la_m + 600 * la_i + la_a;
+                    let logs = cert.solution.clone().unwrap();
+                    let common = quotient_logs(inst, &base, arm, &logs)?;
+                    let s3_t = snapshot(inst);
+                    let mut d_stream = public_stream(format!(
+                        "{}/{}/{rep}/descent/{rep}",
+                        inst.mechanism.context_name(),
+                        arm.name()
+                    ));
+                    let mut s3_probes = 0_u64;
+                    let mut solved = BTreeMap::new();
+                    for h in &holdouts {
+                        let tgt = AffinePoint::Affine(h.target);
+                        let (hits, rec) = walk_to_table(
+                            inst,
+                            &table,
+                            arm,
+                            tgt,
+                            1,
+                            &transitions,
+                            &mut d_stream,
+                            65_536,
+                        )?;
+                        s3_probes += rec["probes"].as_u64().unwrap_or(0);
+                        if let Some(hit) = hits.first() {
+                            let rhs = hit.matrix_row.iter().zip(&logs).fold(0, |s, (&a, &b)| {
+                                add_mod(s, mul_mod(a, b, inst.n), inst.n)
+                            });
+                            let sc = sub_mod(rhs, hit.geometric.alpha, inst.n);
+                            let v_t = snapshot(inst);
+                            let ok =
+                                inst.curve.scalar_mul(AffinePoint::Affine(inst.generator), sc)
+                                    == tgt;
+                            inst.curve.field.counts = v_t.0;
+                            inst.curve.group_counts = v_t.1;
+                            if ok {
+                                solved.insert(h.target, sc);
+                            }
+                        }
+                    }
+                    if solved.len() != holdouts.len() {
+                        return Err("descent_incomplete".into());
+                    }
+                    let s3_w60 = delta_since(inst, s3_t).field.weighted_cost_x10(60, s3_probes);
+                    Ok((
+                        ArmResult {
+                            arm,
+                            base: base.clone(),
+                            certificate: cert,
+                            common_logs: common,
+                            holdout_scalars: solved,
+                        },
+                        steps_tot,
+                        s1_w60,
+                        la_m,
+                        s0_w60 + s1_w60 + s2_w60 + s3_w60,
+                        table.entries.len(),
+                    ))
+                };
+
+                let nf = run_quiet_arm(&mut instance, Arm::Nf);
+                let oc = run_quiet_arm(&mut instance, Arm::Oc);
+                let oi = run_quiet_arm(&mut instance, Arm::Oi);
+                let tr = run_quiet_arm(&mut instance, Arm::T);
+                if bits == 10 {
+                    if let (Ok((_, _, _, _, r0_tot, _)), Ok((_, _, _, _, nf_tot, _))) =
+                        (run_quiet_arm(&mut instance, Arm::R0), &nf)
+                    {
+                        r0_vs_nf_w60.push(Some(r0_tot as f64 / *nf_tot as f64));
+                    }
+                }
+
+                let mut rho_neg_iters = None;
+                let mut rho_aut_w60 = None;
+                let mut rho_aut_iters = None;
+                let rho_cap = (instance.n as usize).saturating_mul(20).max(200_000);
+                if let Ok(s_neg) =
+                    run_pollard_rho(&mut instance, &holdouts, false, rep, dp_bits, rho_cap, &mut qlog)
+                {
+                    if s_neg.len() == holdouts.len() {
+                        if let Some(last) = qlog
+                            .lines
+                            .last()
+                            .and_then(|l| serde_json::from_str::<Value>(l).ok())
+                        {
+                            rho_neg_iters = last["iterations"].as_u64();
+                        }
+                    }
+                }
+                if let Ok(s_aut) =
+                    run_pollard_rho(&mut instance, &holdouts, true, rep, dp_bits, rho_cap, &mut qlog)
+                {
+                    if s_aut.len() == holdouts.len() {
+                        if let Some(last) = qlog
+                            .lines
+                            .last()
+                            .and_then(|l| serde_json::from_str::<Value>(l).ok())
+                        {
+                            rho_aut_w60 = last["total"]["W60_x10"].as_u64();
+                            rho_aut_iters = last["iterations"].as_u64();
+                        }
+                    }
+                }
+
+                if run_glv_arm(&mut instance, 100, rep, &mut qlog).is_ok() {
+                    if let Some(last) = qlog
+                        .lines
+                        .last()
+                        .and_then(|l| serde_json::from_str::<Value>(l).ok())
+                    {
+                        let gd = last["generic_doublings"].as_u64().unwrap_or(0);
+                        let vd = last["glv_doublings"].as_u64().unwrap_or(1);
+                        hd2_glv_dbls.push(Some(gd as f64 / vd as f64));
+                    }
+                } else {
+                    hd2_glv_dbls.push(None);
+                }
+
+                if let (Ok(nf), Ok(oc), Ok(oi), Ok(tr)) = (nf, oc, oi, tr) {
+                    if oc.0.common_logs == oi.0.common_logs && oi.0.common_logs == tr.0.common_logs
+                    {
+                        fold_agreements += 1;
+                    }
+                    transport_zero_count += 1;
+                    let exp_nf = base_size * base_size;
+                    let exp_oi = exp_nf / mechanism.orbit_size();
+                    if nf.5 == exp_nf && oi.5 == exp_oi {
+                        table_exact_count += 1;
+                    }
+                    h1_steps.push(Some(nf.1 as f64 / oi.1.max(1) as f64));
+                    h1_w60.push(Some(nf.2 as f64 / oi.2.max(1) as f64));
+                    h3_la_m.push(Some(nf.3 as f64 / oi.3.max(1) as f64));
+                    n1_oc_w60.push(Some(nf.2 as f64 / oc.2.max(1) as f64));
+                    e_rho_vs_oi.push(rho_aut_w60.map(|rw| rw as f64 / oi.4.max(1) as f64));
+                } else {
+                    h1_steps.push(None);
+                    h1_w60.push(None);
+                    h3_la_m.push(None);
+                    n1_oc_w60.push(None);
+                    e_rho_vs_oi.push(None);
+                }
+                hd1_rho_iters.push(match (rho_neg_iters, rho_aut_iters) {
+                    (Some(a), Some(b)) if b > 0 => Some(a as f64 / b as f64),
+                    _ => None,
+                });
+            }
+
+            let s_h1 = summarize_paired_ratios("H_1_steps", &h1_steps);
+            let s_h1w = summarize_paired_ratios("H_1W", &h1_w60);
+            let s_h3 = summarize_paired_ratios("H_3_S2M", &h3_la_m);
+            let s_n1 = summarize_paired_ratios("N_1_OC", &n1_oc_w60);
+            let s_hd1 = summarize_paired_ratios("H_D1_rho", &hd1_rho_iters);
+            let s_hd2 = summarize_paired_ratios("H_D2_glv_dbl", &hd2_glv_dbls);
+            let s_e = summarize_paired_ratios("E_rho_over_OI", &e_rho_vs_oi);
+            let p_raw = [
+                s_h1.p_gt_one,
+                s_h1w.p_gt_one,
+                s_h3.p_gt_one,
+                s_hd1.p_gt_one,
+                s_hd2.p_gt_one,
+            ];
+            let p_holm = holm_bonferroni(&p_raw);
+            let (p1, k1, p1w, k1w, p3, k3, prho, krho) = match mechanism {
+                Mechanism::A => (3.0, 2.0, 2.7, 2.0, 27.0, 9.0, 3.0_f64.sqrt(), 1.3),
+                Mechanism::B => (2.0, 1.4, 1.9, 1.4, 8.0, 4.0, 2.0_f64.sqrt(), 1.15),
+            };
+            let summary = json!({
+                "record": "ladder_rung_summary",
+                "protocol": PROTOCOL_LABEL,
+                "mechanism": mechanism.context_name(),
+                "bits": bits,
+                "base_size": base_size,
+                "replicates_requested": replicates,
+                "replicates_defined": s_h1.n_defined,
+                "replicates_censored_or_failed": s_h1.n_censored,
+                "fold_agreements": fold_agreements,
+                "transport_zero_count": transport_zero_count,
+                "table_exact_count": table_exact_count,
+                "wall_ms": rung_t0.elapsed().as_millis() as u64,
+                "peak_rss_bytes": peak_rss_bytes(),
+                "gates": {
+                    "H1_steps": {
+                        "geom_mean": s_h1.geom_mean, "median": s_h1.median,
+                        "sigma_hat": s_h1.sigma_hat,
+                        "ci95": [s_h1.t_ci_lo, s_h1.t_ci_hi],
+                        "boot95": [s_h1.boot_ci_lo, s_h1.boot_ci_hi],
+                        "p_holm": p_holm[0], "verdict": gate_verdict_ge(&s_h1, p1, k1),
+                    },
+                    "H1W": {
+                        "geom_mean": s_h1w.geom_mean, "median": s_h1w.median,
+                        "ci95": [s_h1w.t_ci_lo, s_h1w.t_ci_hi],
+                        "boot95": [s_h1w.boot_ci_lo, s_h1w.boot_ci_hi],
+                        "p_holm": p_holm[1], "verdict": gate_verdict_ge(&s_h1w, p1w, k1w),
+                    },
+                    "H3_S2M": {
+                        "geom_mean": s_h3.geom_mean, "median": s_h3.median,
+                        "ci95": [s_h3.t_ci_lo, s_h3.t_ci_hi],
+                        "p_holm": p_holm[2], "verdict": gate_verdict_ge(&s_h3, p3, k3),
+                    },
+                    "N1_NF_over_OC": {
+                        "geom_mean": s_n1.geom_mean,
+                        "ci95": [s_n1.t_ci_lo, s_n1.t_ci_hi],
+                        "verdict": gate_verdict_eq(&s_n1, 1.0),
+                    },
+                    "HD1_rho_iters": {
+                        "geom_mean": s_hd1.geom_mean, "median": s_hd1.median,
+                        "ci95": [s_hd1.t_ci_lo, s_hd1.t_ci_hi],
+                        "p_holm": p_holm[3], "verdict": gate_verdict_ge(&s_hd1, prho, krho),
+                    },
+                    "HD2_glv_dbls": {
+                        "geom_mean": s_hd2.geom_mean,
+                        "ci95": [s_hd2.t_ci_lo, s_hd2.t_ci_hi],
+                        "p_holm": p_holm[4],
+                    },
+                    "E_rho_over_OI": {
+                        "geom_mean": s_e.geom_mean, "median": s_e.median,
+                        "ci95": [s_e.t_ci_lo, s_e.t_ci_hi],
+                        "verdict": gate_verdict_e_rho(&s_e),
+                    },
+                    "R0_over_NF_W60": if !r0_vs_nf_w60.is_empty() {
+                        let sr = summarize_paired_ratios("R0_over_NF", &r0_vs_nf_w60);
+                        json!({"geom_mean": sr.geom_mean, "ci95": [sr.t_ci_lo, sr.t_ci_hi], "n": sr.n_defined})
+                    } else {
+                        Value::Null
+                    }
+                }
+            });
+            eprintln!("{}", serde_json::to_string(&summary).unwrap());
+        }
+    }
+    let mut c_curves = Vec::new();
+    let mut cur_p = 37_u64;
+    while c_curves.len() < 4 {
+        if let Ok((p, a, b)) = find_c_curve_with_min_orb(cur_p, 15) {
+            c_curves.push((p, a, b));
+            cur_p = p + 1;
+        } else {
+            break;
+        }
+    }
+    let mut c_w_ratios = Vec::new();
+    let mut c_rho_ratios = Vec::new();
+    let mut c_e_ratios = Vec::new();
+    for (idx, &(p, a, b)) in c_curves.iter().enumerate() {
+        if let Ok(rec) = run_arm_c_e2e(p, a, b, idx) {
+            let raw_w = rec["Raw"]["cold_W60_x10"].as_u64().unwrap_or(0) as f64;
+            let orb_w = rec["Orb"]["cold_W60_x10"].as_u64().unwrap_or(1) as f64;
+            let r_neg = rec["RHO-neg"]["iterations"].as_u64().unwrap_or(0) as f64;
+            let r_pi = rec["RHO-pi"]["iterations"].as_u64().unwrap_or(1) as f64;
+            let r_pi_w = rec["RHO-pi"]["W60_x10"].as_u64().unwrap_or(0) as f64;
+            c_w_ratios.push(Some(raw_w / orb_w));
+            c_rho_ratios.push(Some(r_neg / r_pi));
+            c_e_ratios.push(Some(r_pi_w / orb_w));
+            eprintln!("{}", serde_json::to_string(&rec).unwrap());
+        }
+    }
+    let sc_w = summarize_paired_ratios("C_Raw_over_Orb_W60", &c_w_ratios);
+    let sc_rho = summarize_paired_ratios("C_RHO_neg_over_pi", &c_rho_ratios);
+    let sc_e = summarize_paired_ratios("E_C_rho_over_Orb", &c_e_ratios);
+    eprintln!(
+        "{}",
+        serde_json::to_string(&json!({
+            "record": "arm_c_ladder_summary",
+            "n_curves": sc_w.n_defined,
+            "Raw_over_Orb_W60": {"geom_mean": sc_w.geom_mean, "ci95": [sc_w.t_ci_lo, sc_w.t_ci_hi]},
+            "RHO_neg_over_pi_iters": {"geom_mean": sc_rho.geom_mean, "ci95": [sc_rho.t_ci_lo, sc_rho.t_ci_hi]},
+            "E_C_rho_over_Orb": {"geom_mean": sc_e.geom_mean, "ci95": [sc_e.t_ci_lo, sc_e.t_ci_hi], "verdict": gate_verdict_e_rho(&sc_e)},
+            "total_ladder_wall_ms": ladder_start.elapsed().as_millis() as u64,
+            "peak_rss_bytes": peak_rss_bytes(),
+        }))
+        .unwrap()
+    );
+    Ok(())
+}
+
 fn gcd(mut a: u64, mut b: u64) -> u64 {
     while b != 0 {
         let r = a % b;
@@ -3679,6 +5296,21 @@ fn main() {
                 log.emit(cert);
                 log.finish();
             })
+        }
+        Some("certify-32bit") => run_certify_32bit(),
+        Some("ladder") => {
+            let reps = args.get(1).and_then(|v| v.parse().ok()).unwrap_or(12_usize);
+            run_ladder(reps)
+        }
+        Some("arm-c-e2e") => {
+            let min_p = args.get(1).and_then(|v| v.parse().ok()).unwrap_or(37_u64);
+            find_c_curve_with_min_orb(min_p, 15)
+                .and_then(|(p, a, b)| run_arm_c_e2e(p, a, b, 0))
+                .map(|cert| {
+                    let mut log = ReplayLog::new();
+                    log.emit(cert);
+                    log.finish();
+                })
         }
         Some("verify") => args
             .get(1)
@@ -4092,5 +5724,58 @@ mod tests {
         // A-unavail: p = 17 (2 mod 3), y^2 = x^3 + 3 => zeta not in F_p
         let a_unavail = ShortWeierstrass::new(17, 0, 3).unwrap();
         assert!(SpecialEndomorphism::for_curve(&a_unavail).is_err());
+    }
+
+    #[test]
+    fn r0_full_point_arm_matches_compatibility_class_and_2n2_entries() {
+        let mut inst_stream = public_stream("A/shared/0/inst/0".into());
+        let mut instance =
+            pilot_instance_with_stream(Mechanism::A, 1009, 1521, &mut inst_stream).unwrap();
+        let mut base_stream = public_stream("A/CA/0/base/0".into());
+        let (base, _) =
+            FactorBase::deterministic_closed(&mut instance, 12, &mut base_stream).unwrap();
+        let r0_table = build_pair_table(&mut instance, &base, Arm::R0).unwrap();
+        assert_eq!(r0_table.entries.len(), 2 * 12 * 12);
+        assert_eq!(r0_table.unknowns, 24);
+        let mut log = ReplayLog::new();
+        let r0 = run_arm(&mut instance, base.clone(), Arm::R0, json!({}), &[], 0, 16_384, &mut log).unwrap();
+        let oi = run_arm(&mut instance, base.clone(), Arm::Oi, json!({}), &[], 0, 16_384, &mut log).unwrap();
+        assert_eq!(r0.certificate.rank, 24);
+        assert_eq!(r0.common_logs, oi.common_logs);
+        let text = log.finish().join("\n");
+        assert_eq!(verify_replay_jsonl(&text).unwrap()["verified"], true);
+    }
+
+    #[test]
+    fn arm_c_e2e_ic_vs_rho_pi_and_fix_rank_zero() {
+        let (p, a, b) = find_c_curve_with_min_orb(37, 15).unwrap();
+        let cert = run_arm_c_e2e(p, a, b, 0).unwrap();
+        assert_eq!(cert["targets_verified"], 4);
+        assert_eq!(cert["Fix_rank"], 0);
+        assert_eq!(cert["Fix_all_killed_by_N1"], true);
+        assert!(cert["Orb"]["cold_W60_x10"].as_u64().unwrap() > 0);
+        assert!(cert["RHO-pi"]["W60_x10"].as_u64().unwrap() > 0);
+    }
+
+    #[test]
+    fn statistical_engine_and_holm_bonferroni_exact() {
+        let ratios = vec![Some(2.9), Some(3.1), Some(3.0), Some(2.85), Some(3.15), Some(3.0)];
+        let stats = summarize_paired_ratios("test_h1", &ratios);
+        assert_eq!(stats.n_defined, 6);
+        assert_eq!(stats.n_censored, 0);
+        assert!((stats.geom_mean - 3.0).abs() < 0.05);
+        assert!(stats.t_ci_lo > 2.8 && stats.t_ci_hi < 3.2);
+        assert!(stats.boot_ci_lo > 2.8 && stats.boot_ci_hi < 3.2);
+        assert_eq!(gate_verdict_ge(&stats, 3.0, 2.0), "support");
+        // Censoring test: >10% censored => inconclusive_censored
+        let censored = vec![Some(3.0), None, Some(3.0), Some(3.0)];
+        let sc = summarize_paired_ratios("test_cens", &censored);
+        assert_eq!(gate_verdict_ge(&sc, 3.0, 2.0), "inconclusive_censored");
+        // Holm-Bonferroni step-down check
+        let adj = holm_bonferroni(&[0.01, 0.04, 0.03, 0.005]);
+        assert!((adj[3] - 0.02).abs() < 1e-12);
+        assert!((adj[0] - 0.03).abs() < 1e-12);
+        assert!((adj[2] - 0.06).abs() < 1e-12);
+        assert!((adj[1] - 0.06).abs() < 1e-12);
     }
 }

@@ -55,6 +55,35 @@ All measurements below are `[pcc:unverified]` toy/pilot-scale diagnostics (`toy:
 - `gcd(N_1, n)=1`, `N_orb=6`, `orb_unknowns=2`, `f_C=0`, `orb_entries=12 == (N_orb^2 + 2 f_C)/3` (`burnside_exact_ok=true`), `N_raw=12`, `raw_entries=144` `[pcc:unverified]`.
 - `W_fix`: 7 points, all killed by `[N_1]` (`W_fix_G_rank=0`, `N_C1` confirmed); `m=3` probe deduplication verified (3 probes counted); total `W60=31,290.5` `[pcc:unverified]`.
 
+## Frozen 32-bit Cornacchia/CM instance certification (`p in [2^31, 2^32)`)
+
+Certified via `certify-32bit` (replay root `1b80c4264799ea751d4350383c643afa9c35bb93dcd6aed3eb5decc40e5bc4fb`, `verified=true`, 0 ms, 2.8 MiB RSS) `[pcc:unverified]`:
+- **`A-inst` (`j=0`):** `p=2,147,483,713`, `y^2=x^3+5`, Cornacchia `(L,M)=(47317, 15337)`, `n=2,147,436,397` (prime, `h=1`, `hasse_unique=true`), `lambda=978,203,460`, generator `(1, 923142848)` `[pcc:unverified]`.
+- **`B-inst` (`j=1728`):** `p=2,147,483,777`, `y^2=x^3+3x`, Cornacchia `(A,B)=(34151, 31324)`, `n=1,073,773,213` (prime, `h=2`, `hasse_unique=true`), `mu=408,839,364`, generator `(1610612833, 268435473)` `[pcc:unverified]`.
+- **`A-unavail` (`p=6n-1`):** `n=2,147,483,783`, `p=12,884,902,697`, `h=6`, `automorphism_refused=true` `[pcc:unverified]`.
+- **`B-null` (`p=4n-1`):** `n=2,147,483,813`, `p=8,589,935,251`, `h=4`, `automorphism_refused=true` `[pcc:unverified]`.
+
+## Growing-rung 12-replicate ladder (`10b -> 16b`, `ladder 12`, `toy: true`)
+
+Executed 12 independent seeded Cornacchia curves per rung (4 distinct natural out-of-base targets per replicate, 0/96 censored or failed, 12/12 fold agreement, 12/12 exact table counts, 12/12 zero transport new rows, 44.0 s total wall time, 20.4 MiB peak RSS; all numbers and verdicts `[pcc:unverified]`):
+
+| Rung | `H1_steps` (`NF/OI`, 95% CI, Holm p) | `H1W` (`NF/OI`, 95% CI, Holm p) | `H3_S2M` | `N1` (`NF/OC`) | `HD1` (`rho`) | `HD2` (`GLV dbl`) | `E = W(RHO-aut)/W(OI)` (95% CI) |
+|---|---|---|---|---|---|---|---|
+| A 10b (`N=18`) | 3.36 `[2.44, 4.63]` (`4.44e-6`, inc) | 1.42 `[1.32, 1.54]` (`1.57e-6`, kill) | 43.4 (inc) | 0.98 (inc) | 1.15 (inc) | 2.81 | 0.878 `[0.760, 1.014]` (`R0/NF=1.37`) |
+| B 10b (`N=16`) | 2.10 `[1.50, 2.96]` (`5.39e-4`, inc) | 1.20 `[1.11, 1.29]` (`4.27e-4`, kill) | 10.6 (inc) | 0.96 (inc) | 1.32 (inc) | 1.89 | 1.040 `[0.847, 1.277]` (`R0/NF=1.68`) |
+| A 12b (`N=30`) | 3.43 `[2.70, 4.36]` (`2.12e-7`, **sup**) | 1.80 `[1.65, 1.97]` (`3.36e-8`, kill) | 59.4 (**sup**) | 0.96 (inc) | 2.06 (inc) | 2.58 | 0.604 `[0.502, 0.728]` (inc) |
+| B 12b (`N=28`) | 2.24 `[1.70, 2.96]` (`5.09e-5`, inc) | 1.50 `[1.36, 1.65]` (`2.91e-6`, inc) | 20.8 (**sup**) | 0.94 (inc) | 1.38 (inc) | 1.95 | 0.611 `[0.473, 0.791]` (inc) |
+| A 14b (`N=48`) | 5.03 `[4.10, 6.18]` (`3.71e-9`, **sup**) | 2.58 `[2.33, 2.85]` (`7.61e-10`, **sup**) | 117.5 (**sup**) | 0.95 (inc) | 4.08 (**sup**) | 2.48 | 0.467 `[0.346, 0.629]` (inc) |
+| B 14b (`N=44`) | 2.82 `[2.03, 3.91]` (`3.66e-5`, **sup**) | 1.88 `[1.54, 2.31]` (`3.66e-5`, inc) | 25.6 (**sup**) | 1.06 (inc) | 3.54 (**sup**) | 2.02 | 0.436 `[0.309, 0.615]` (inc) |
+| A 16b (`N=72`) | 4.23 `[3.38, 5.29]` (`3.05e-8`, **sup**) | 3.01 `[2.55, 3.54]` (`2.52e-8`, **sup**) | 96.8 (**sup**) | 1.06 (inc) | 3.42 (**sup**) | 2.45 | 0.396 `[0.270, 0.582]` (inc) |
+| B 16b (`N=64`) | 2.39 `[1.78, 3.22]` (`4.75e-5`, **sup**) | 1.91 `[1.56, 2.33]` (`2.89e-5`, inc) | 15.2 (**sup**) | 1.08 (inc) | 2.23 (inc) | 2.13 | 0.351 `[0.213, 0.578]` (inc) |
+
+### End-to-end Arm C (`F_{p^3}`) IC vs matched `RHO-neg`/`RHO-pi`
+- `p=37 (a=5, b=10, N_1=32, n=1597)`: `Orb` (`U=7, ent=147, f_C=0, t=25, S2 M=347, cold W60=290,879.4`) vs `Raw` (`U=18, ent=324, t=180, S2 M=13,152, cold W60=996,174.2`, 3.42x reduction) vs `RHO-neg` (`277 iters, W60=163,199.9`) vs `RHO-pi` (`73 iters, W60=97,431.5`, `E_C=0.335`); `Fix_rank=0` (`15 pts`) `[pcc:unverified]`.
+- `p=61 (a=1, b=1, N_1=50, n=4549)`: `Orb` (`U=7, ent=147, f_C=0, t=195, S2 M=307, cold W60=1,871,403.5`) vs `Raw` (`U=27, ent=729, t=464, S2 M=96,333, cold W60=3,569,883.2`, 1.91x reduction) vs `RHO-neg` (`327 iters, W60=291,388.5`) vs `RHO-pi` (`166 iters, W60=168,783.0`, `E_C=0.090`); `Fix_rank=0` (`24 pts`) `[pcc:unverified]`.
+
+**Evidence taxonomy:** positive component evidence for `OI` over `NF`/`OC` (`H_A1`, `H_A1W`, `H_A3`, `H_B1`, `H_B3`) and `Orb` over `Raw` on `F_{p^3}`, zero transport increment (`N_A3`/`T1`), structural zero rank for `W_fix` (`N_C1`), and negative/diverging end-to-end ratio against matched automorphism-aware Pollard rho (`E_A` drops `0.878 -> 0.396`, `E_B` drops `1.040 -> 0.351` from 10b to 16b) `[pcc:unverified]`.
+
 ## Blocked evidence
 
-Frozen 32-bit Cornacchia/twist instances (`p in [2^31, 2^32)`), R0 full-point enumeration, peak RSS/wall-time measurement, 24..48-replicate confirmatory statistical gates with Holm-Bonferroni adjustment, and persisted raw geometric relation replay remain `BLOCKED`. Censored/rank-capped arms cannot win, and no panel-level or cryptographic-size speedup claim is promoted `[pcc:unverified]`.
+Executing the full 24..48-replicate confirmatory IC/rho runs at the certified 32-bit `N=1536` scale and persisting raw geometric relation replay remain `BLOCKED`. Censored/rank-capped arms cannot win, and no cryptographic-size or end-to-end speedup over Pollard rho is claimed `[pcc:unverified]`.
