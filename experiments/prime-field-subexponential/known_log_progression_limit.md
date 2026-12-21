@@ -13,6 +13,14 @@ injective. A supplied parameter tuple gives the point's logarithm as the
 same linear combination of the seed logs. Recovering a tuple from an
 unlabelled point is a separate inversion task.
 
+For a genus-`g>=2` Jacobian, a group element in this grid is generally not
+the class of one rational curve point. The arity-four section evaluator needs
+four such degree-one point classes. Intersecting the grid with the Abel image
+can only shrink its sumset and preserves the bound below, but finding a large
+intersection is an additional sourcing obligation. The finite section
+controls do not construct such a progression inside the curve image.
+[pcc:unverified]
+
 ## Exact sumset bound
 
 For fixed arity `k`, adding `k` members of `S` gives a coefficient of `A_i`
