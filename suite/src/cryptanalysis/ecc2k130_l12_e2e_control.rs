@@ -500,8 +500,10 @@ mod tests {
     }
 
     // Diagnostic only: Section 7 moment evaluation with rational Taylor
-    // arithmetic is slow in debug builds (~10+ min for this tiny box), so
-    // it is ignored in the default sweep. Run explicitly with
+    // arithmetic is very slow — measured > 50 min in a debug build for this
+    // tiny 2-cell box (13 smoothing plans x up to 32 rectangles at
+    // taylor_order 5; SIGTERM at the 3000 s cap on 2026-12-20), so it is
+    // ignored in the default sweep. Run explicitly with
     // `cargo test ecc2k130_l12_e2e_control::diagnostic_section7 -- --ignored`.
     #[ignore]
     #[test]
