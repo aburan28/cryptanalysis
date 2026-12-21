@@ -443,6 +443,62 @@ mod tests {
         assert!(matches!(absent0, CoordinateDlpOutcome::Absent { .. }));
     }
 
+    /// The Step 2 pre-net coordinate branches resolve without any rank-2
+    /// net queries: `Q = O` (scalar 0), `Q = G` (scalar 1), `Q = -G`
+    /// (scalar r-1), and 2-torsion `x(Q) = 0` targets are certified Absent
+    /// after order recovery.
+    #[test]
+    fn coordinate_only_prebranch_controls_resolve_without_net_queries() {
+        let curve1 = koblitz_f2_7(1);
+        let (_count, g1) = count_points_and_find_order(&curve1, 71);
+        let two_torsion = BinaryPoint::Affine {
+            x: F2mElement::zero(7),
+            y: F2mElement::one(7),
+        };
+        assert!(is_on_binary_curve(&curve1, &two_torsion));
+
+        // Q = O: scalar 0, no log queries.
+        match solve_dlp_coordinate_only(&curve1, &g1, &BinaryPoint::Infinity).expect("Q=O") {
+            CoordinateDlpOutcome::Found { order, scalar, log_queries, .. } => {
+                assert_eq!(order, BigUint::from(71u64));
+                assert_eq!(scalar, BigUint::zero());
+                assert_eq!(log_queries, 0);
+            }
+            CoordinateDlpOutcome::Absent { .. } => panic!("Q=O must be Found with scalar 0"),
+        }
+
+        // Q = G: scalar 1, no log queries.
+        match solve_dlp_coordinate_only(&curve1, &g1, &g1).expect("Q=G") {
+            CoordinateDlpOutcome::Found { order, scalar, log_queries, .. } => {
+                assert_eq!(order, BigUint::from(71u64));
+                assert_eq!(scalar, BigUint::one());
+                assert_eq!(log_queries, 0);
+            }
+            CoordinateDlpOutcome::Absent { .. } => panic!("Q=G must be Found with scalar 1"),
+        }
+
+        // Q = -G: scalar r - 1 = 70, no log queries.
+        let neg_g = point_neg(&g1);
+        match solve_dlp_coordinate_only(&curve1, &g1, &neg_g).expect("Q=-G") {
+            CoordinateDlpOutcome::Found { order, scalar, log_queries, .. } => {
+                assert_eq!(order, BigUint::from(71u64));
+                assert_eq!(scalar, BigUint::from(70u64));
+                assert_eq!(log_queries, 0);
+            }
+            CoordinateDlpOutcome::Absent { .. } => panic!("Q=-G must be Found with scalar r-1"),
+        }
+
+        // Q = 2-torsion (0, 1): x(Q) = 0, outside <G>: Absent after order recovery.
+        match solve_dlp_coordinate_only(&curve1, &g1, &two_torsion).expect("2-torsion") {
+            CoordinateDlpOutcome::Absent { order, .. } => {
+                assert_eq!(order, BigUint::from(71u64));
+            }
+            CoordinateDlpOutcome::Found { scalar, .. } => {
+                panic!("2-torsion target must be Absent, got scalar {scalar}")
+            }
+        }
+    }
+
     // Diagnostic only: Section 7 moment evaluation with rational Taylor
     // arithmetic is slow in debug builds (~10+ min for this tiny box), so
     // it is ignored in the default sweep. Run explicitly with
