@@ -52,7 +52,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: "$RUSTUP_TOOLCHAIN"
+          toolchain: ${{ env.RUSTUP_TOOLCHAIN }}
       - name: Build and test the v2 native library
         shell: bash
         run: |

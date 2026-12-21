@@ -150,7 +150,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: "$RUSTUP_TOOLCHAIN"
+          toolchain: ${{ env.RUSTUP_TOOLCHAIN }}
       - name: Install the pinned toolchain, build and test both online crates, build the tuned rho
         shell: bash
         run: |

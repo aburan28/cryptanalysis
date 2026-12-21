@@ -162,7 +162,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: "$RUSTUP_TOOLCHAIN"
+          toolchain: ${{ env.RUSTUP_TOOLCHAIN }}
       - name: Install the pinned toolchain, test and build the frozen and counted crates
         shell: bash
         run: |

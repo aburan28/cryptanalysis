@@ -90,7 +90,7 @@ jobs:
         with:
           toolchain: stable
           components: rustfmt,clippy
-      - name: Install stable Rust with formatting and lint tools
+      - name: Pin RUSTUP_TOOLCHAIN for later steps
         run: |
           echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
       - uses: actions/cache@v6

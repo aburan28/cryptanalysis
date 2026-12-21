@@ -34,9 +34,9 @@ jobs:
           sparse-checkout: crates/prime-field-auxiliary-ic
       - uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: "$AUXILIARY_IC_TOOLCHAIN"
+          toolchain: ${{ matrix.rust }}
           components: clippy,rustfmt
-      - name: Install the selected Rust toolchain
+      - name: Pin RUSTUP_TOOLCHAIN for later steps
         env:
           AUXILIARY_IC_TOOLCHAIN: ${{ matrix.rust }}
         run: |
@@ -78,7 +78,7 @@ jobs:
         with:
           toolchain: stable
           components: rustfmt
-      - name: Install stable Rust and formatting tools
+      - name: Pin RUSTUP_TOOLCHAIN for later steps
         run: |
           echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
       - uses: actions/cache@v6
