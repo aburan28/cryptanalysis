@@ -10,7 +10,7 @@
   `certified/ECSolve/DegreeFamily.lean` (`Degree.order`), and the Rust mirror
   `ecc2k130_degree_order_bound` in `suite/src/cryptanalysis/ecc2k130_l12_cost.rs`.
 - **Next action owner:** OpenCode loop (this branch)
-- **Last updated:** 2026-12-20
+- **Last updated:** 2026-12-21
 
 ## Problem
 
@@ -49,6 +49,20 @@ and verified on scaled and Koblitz controls (see the verified state list).
     box volumes `min = 1048576`, `max = 45671925834283717188679288422016086387458048000`,
     max axis `17179869185`; `RealProfilePrefixEvaluator::try_prefix`
     explicitly rejects oversized real boxes.
+  - **CRT-layer cost analysis (added 2026-12-21, diagnostic
+    `real_profile_first_term_crt_layer_cost_analysis`, commit
+    `5d581505d1`, 148 s debug):** the real `N = 1` packed terms have axes
+    `[1, 4 x9, 2, 2, 12487490323]` (worst axis `17179869185`), so the
+    Section 6 `eval_signed_form_rows` Cartesian enumeration needs volume
+    `>= 1.3e16` (worst term saturates `u128`). But the exponent height is
+    *small*: corner lower bounds `89-106` and triangle-inequality upper
+    bounds `262-265` on the first terms give degree bound `~13,886`, i.e.
+    a required auxiliary prime `ell ~ 14K-35K` (15-16 bits) and a Fourier
+    node table of `~14K-35K` nodes per term. So the CRT path is blocked
+    first by the full box enumeration, not by the prime size: replacing
+    `eval_signed_form_rows` with analytic corner/interval shift and
+    height computation would leave `~14K-35K` Section 7 phase evaluations
+    per term (344 terms), whose feasibility hinges on per-phase cost.
   - Full audit logs: `/tmp/lean-check-hasse.log` (Lean, 2026-12-20) and the
     mini-harness sweeps (157 passed, 1 known harness-stub failure) in
     `/tmp/full-sweep2.log`.
@@ -77,9 +91,11 @@ and verified on scaled and Koblitz controls (see the verified state list).
   denominator `D0` (degree bound ≈ 2^224 over 767,637 entries), e.g. via a
   structured factorization of `D0` into low-degree chart-type factors instead
   of generic degree-2^224 polynomials; or an alternative verified edge-term
-  recovery that avoids the explicit height matrix (for example the certified
-  Section 6/7 box path driven directly by digit boxes, as in
-  `PackedDigitBoxPrefixOracle`).
+  recovery that avoids the explicit height matrix. On the Section 6/7 CRT
+  route the first concrete gap is the full `eval_signed_form_rows` box
+  enumeration (volume ≥ 1.3e16 on real terms): an analytic corner/interval
+  computation of the exponent shift and height would remove that wall and
+  leave only `~14K-35K` Section 7 phase evaluations per term.
 - **What this evidence does not establish:** that real recovery is impossible.
   Only the explicit dense-matrix path is infeasible at current scale; a
   sparse realization, a height-reducing reformulation, or a different
@@ -104,7 +120,15 @@ scaled controls already verified.
 
 ## Next discriminating step
 
-- **Action or proof obligation (primary):** investigate the factorization
+- **Action or proof obligation (primary, added 2026-12-21):** replace the
+  full `eval_signed_form_rows` Cartesian enumeration in the Section 6/7 CRT
+  path with an analytic computation of the exponent shift and height (the
+  cost analysis shows real terms need volume ≥ 1.3e16 but only ~14K-35K
+  auxiliary-prime modulus). Verify the analytic shift/height against the
+  explicit enumeration on the scaled order-1 boxes where both are feasible,
+  then measure the per-term Section 7 phase-evaluation cost on the real
+  `N = 1` terms to decide whether the 344-term box is tractable.
+- **Action or proof obligation (parallel):** investigate the factorization
   structure of the short-entry common denominator `D0`: on a scaled instance
   (order-1 edge boxes, `(n,k) = (4,9)`, which System already matches
   Project), compute `D0` explicitly and compare its true degree and factor
@@ -144,3 +168,11 @@ scaled controls already verified.
   `D0` (degree bound ≈ 2^224 over 767,637 entries), pinned in Rust by
   `ecc2k130_degree_budget_structure` (commit `924491fe34`). Added the D0
   factorization investigation as the primary next step.
+- 2026-12-21 (update): CRT-layer cost analysis
+  (`real_profile_first_term_crt_layer_cost_analysis`, commit `5d581505d1`)
+  measured the real `N = 1` packed terms: axes with a `17179869185` entry
+  force `eval_signed_form_rows` enumeration volume ≥ 1.3e16, while the
+  exponent height is only ~89-265 (degree bound ~13,886, auxiliary prime
+  ~14K-35K). The first concrete gap on the Section 6/7 route is therefore
+  the full box enumeration, now the primary next step; the D0 factorization
+  investigation runs in parallel.
