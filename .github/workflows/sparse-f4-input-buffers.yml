@@ -57,4 +57,4 @@ jobs:
           name: sparse-f4-input-buffers-${{ matrix.os }}
           path: input-buffer-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

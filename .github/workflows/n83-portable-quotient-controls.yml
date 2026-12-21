@@ -73,6 +73,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: n83-physical-x86-controls
           path: ${{ runner.temp }}/n83_x86_*.json
           if-no-files-found: warn
@@ -133,6 +134,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: n83-x86-scratch-abba
           path: ${{ runner.temp }}/n83-paired/*.json
           if-no-files-found: warn

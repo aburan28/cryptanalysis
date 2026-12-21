@@ -115,4 +115,4 @@ jobs:
           name: packed-truth-measurement-${{ matrix.os }}
           path: packed-truth-measurement/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7

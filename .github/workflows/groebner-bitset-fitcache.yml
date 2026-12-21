@@ -59,6 +59,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-fitcache-${{ matrix.os }}
           path: ${{ github.workspace }}/../f4-fitcache-evidence
           if-no-files-found: error

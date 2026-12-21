@@ -85,6 +85,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-f6-cutset-${{ matrix.os }}
           path: |
             f6-cutset-evidence

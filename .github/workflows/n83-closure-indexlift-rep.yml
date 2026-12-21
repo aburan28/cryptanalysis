@@ -179,4 +179,4 @@ jobs:
           name: n83-closure-indexlift-rep-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n83-clirep/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7

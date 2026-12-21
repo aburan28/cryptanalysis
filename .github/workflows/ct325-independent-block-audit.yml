@@ -60,4 +60,4 @@ jobs:
             ct325-controls.json
             ct325-reanalysis.json
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7

@@ -153,4 +153,4 @@ jobs:
         with:
           name: ct200-public48-typecheck-source-and-failure
           path: ct200-evidence/
-          retention-days: 30
+          retention-days: 7

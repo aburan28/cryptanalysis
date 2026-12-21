@@ -187,7 +187,7 @@ jobs:
           name: n19-native-tau6-v3-smoke-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n19v3
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 7
 
   timed:
     needs: sage-smoke
@@ -311,4 +311,4 @@ jobs:
           name: n19-native-tau6-v3-timed-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n19v3t
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7

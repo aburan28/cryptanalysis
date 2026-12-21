@@ -162,4 +162,4 @@ jobs:
           name: s23-tuned-rho-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/s23-tuned-rho/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7

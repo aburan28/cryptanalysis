@@ -47,6 +47,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-completion-frontier-${{ matrix.os }}
           path: groebner-completion-frontier-evidence
           if-no-files-found: error

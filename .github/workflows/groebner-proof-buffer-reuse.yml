@@ -47,6 +47,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-proof-buffer-reuse-${{ matrix.os }}
           path: groebner-proof-buffer-reuse-evidence
           if-no-files-found: error

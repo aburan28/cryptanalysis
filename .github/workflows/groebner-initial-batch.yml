@@ -60,6 +60,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-initial-batch-${{ matrix.os }}
           path: f4-initial-batch-evidence
           if-no-files-found: error

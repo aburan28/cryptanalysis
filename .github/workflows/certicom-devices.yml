@@ -127,6 +127,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: certicom-metal-hosted-device-observation-${{ matrix.phase }}
           path: certicom-device-*.log
           if-no-files-found: error
@@ -165,6 +166,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: certicom-${{ inputs.hardware_backend }}-device-correctness
           path: certicom-device-*.log
           if-no-files-found: error

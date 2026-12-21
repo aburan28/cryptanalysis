@@ -106,6 +106,7 @@ jobs:
         run: scripts/package.sh "$VERSION" dist
       - uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: cryptanalysis-linux-${{ matrix.machine }}
           path: ecc2k130/dist/*
           if-no-files-found: error
@@ -152,6 +153,7 @@ jobs:
         run: bash scripts/package_metal.sh "$VERSION" dist
       - uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: cryptanalysis-macos-arm64-metal
           path: ecc2k130/dist/cryptanalysis-*-macos-arm64.tar.gz*
           if-no-files-found: error
@@ -208,6 +210,7 @@ jobs:
           python3 scripts/sage_release.py bundle --version "$version" --out ecc2k130/dist
       - uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: cryptanalysis-sage-source
           path: ecc2k130/dist/cryptanalysis-sage-*
           if-no-files-found: error
@@ -293,6 +296,7 @@ jobs:
           python3 scripts/sage_release.py install-binary --sage "$RUNNER_TEMP/sage-upstream" --archive "${archives[0]}"
       - uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: cryptanalysis-sage-macos-arm64
           path: ecc2k130/dist/cryptanalysis-sage-*-macos-arm64-py*.tar.gz*
           if-no-files-found: error

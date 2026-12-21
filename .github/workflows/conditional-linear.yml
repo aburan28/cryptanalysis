@@ -120,4 +120,4 @@ jobs:
           name: conditional-linear-evidence-${{ matrix.os }}
           path: conditional-linear-evidence/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7

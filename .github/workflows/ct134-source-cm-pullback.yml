@@ -52,4 +52,4 @@ jobs:
         with:
           name: ct134-scope-source-runs
           path: ct134-artifacts/
-          retention-days: 30
+          retention-days: 7

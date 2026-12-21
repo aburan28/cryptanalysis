@@ -119,4 +119,4 @@ jobs:
           name: public-replay-measurement-${{ matrix.os }}
           path: public-replay-measurement/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7

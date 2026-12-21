@@ -85,6 +85,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: canon-n131-loop-${{ github.run_id }}-${{ github.run_attempt }}
           path: experiments/canon-n131-loop-20261014/results/ci/
           if-no-files-found: warn

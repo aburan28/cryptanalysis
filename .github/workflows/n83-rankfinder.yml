@@ -186,4 +186,4 @@ jobs:
           name: n83-rankfinder-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n83-rf/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7

@@ -49,6 +49,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-native-seeded-${{ matrix.os }}
           path: groebner-native-seeded-evidence
           if-no-files-found: error

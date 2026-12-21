@@ -41,6 +41,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-continuation-phases-${{ matrix.os }}
           path: groebner-phase-evidence
           if-no-files-found: warn
@@ -78,6 +79,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-gpu-query-host-${{ matrix.os }}
           path: groebner-gpu-query-host-evidence
           if-no-files-found: warn

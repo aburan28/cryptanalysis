@@ -220,7 +220,7 @@ jobs:
           name: n83-bl-arm-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n83-bl-arm/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
 
       - name: Preserve the stored BL table (table.bin, SHA-256 in the receipt)
         if: always()
@@ -229,5 +229,5 @@ jobs:
           name: n83-bl-arm-table-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n83-bl-arm-table/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
           compression-level: 0

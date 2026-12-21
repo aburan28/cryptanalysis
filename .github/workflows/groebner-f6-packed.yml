@@ -50,6 +50,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-f6-packed-${{ matrix.os }}
           path: f6-packed-evidence
           if-no-files-found: error

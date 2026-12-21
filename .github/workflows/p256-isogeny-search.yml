@@ -129,6 +129,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: matrix.python-version == '3.12'
         with:
+          retention-days: 7
           name: p256-control-run
           path: experiments/p256-isogeny-search-20261005/runs/ci
 
@@ -184,5 +185,6 @@ jobs:
           --output runs/ci-sage/benchmark.json
       - uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: p256-sage-depth-one
           path: experiments/p256-isogeny-search-20261005/runs/ci-sage

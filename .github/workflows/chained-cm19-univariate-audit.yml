@@ -49,4 +49,4 @@ jobs:
           name: cm19-complete-packet-core-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/cm19-audit-ci
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7

@@ -84,6 +84,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-f6-bitplane-${{ matrix.os }}
           path: |
             f6-bitplane-evidence

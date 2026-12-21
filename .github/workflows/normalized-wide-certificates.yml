@@ -87,4 +87,4 @@ jobs:
           name: normalized-proof-${{ matrix.os }}
           path: normalized-proof-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

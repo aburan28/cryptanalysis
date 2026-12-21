@@ -96,6 +96,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: synth-logs
           path: fpga/build/synth/*.log
           if-no-files-found: ignore
