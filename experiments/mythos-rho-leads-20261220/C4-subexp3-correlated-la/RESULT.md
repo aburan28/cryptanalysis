@@ -41,10 +41,29 @@ Only then can the structured-GE vs Wiedemann comparison and the singular-value
 profile run (the LA engines themselves exist — "no new engine" holds for the
 solvers, not for the matrix dump).
 
+## Regeneration (2026-12-21) — obstruction cleared
+
+The rebuild + patch + reproduce-summary + dump is **done**. `ic_m2_linear` was
+rebuilt from `crypto:examples/ic_m2_linear.rs` with a small opt-in patch that
+dumps the relation matrix (`M2_REL_DUMP` env var; the patch was reverted after
+the run, so the tree is clean). Run for a=1, n in {17, 19, 23}, 8 targets,
+seed 20261024 — the exact frozen invocation from the ladder `run.sh`.
+
+**Verification:** each regenerated rung reproduces the frozen summary exactly —
+all 8 targets' `ic_relations`, `ic_gauss_xors`, `ic_trials`,
+`ic_group_additions`, `ic_columns`, `ic_determined` match the frozen rung JSONs
+(a1_n17, a1_n19, a1_n23 all MATCH). The matrices are therefore trustworthy.
+
+The relation matrices are persisted in `relations/rels_a1_n{17,19,23}.json`
+(schema `ic-m2-linear-rels/v1`; each row `[target, [[col, coef], …], rhs]`).
+Factor-base column counts: n=17 K=31, n=19 and n=23 per the rung JSONs; n=23
+holds 1253 relations.
+
 ## Next action
 
-Rebuild + patch + reproduce-summary + dump, then the recorded probe. Until the
-dump exists, no kill screen has been exercised; the lead stays `unexamined`.
+The recorded probe: structured-GE vs Wiedemann plus the singular-value profile
+against an Erdos-Renyi null, on the regenerated matrices. Until that kill screen
+runs, the lead stays `unexamined`.
 
 ## Scope limits
 
