@@ -2922,6 +2922,13 @@ mod tests {
         assert!(rep_b.max_variables > rep.max_variables);
         assert_eq!(rep_b.max_axis_len, cols.b);
         assert!(rep_b.max_box_volume >= rep.min_box_volume);
+        let big_axis = cols.b * 2;
+        let bx_large = DigitBox {
+            ell: 0, len_ell: big_axis, fixed_high: vec![], axes: vec![big_axis],
+        };
+        let rep_large =
+            profile_box_resource(&provider, PrefixShift::Zero, &bx_large).unwrap();
+        assert_eq!(rep_large.max_axis_len, big_axis);
         eprintln!(
             "real profile resource(N=1,Zero): edge_terms={} packed_terms={} max_vars={} min_box_volume={} max_box_volume={} max_axis={}",
             rep.edge_terms, rep.packed_terms, rep.max_variables,
