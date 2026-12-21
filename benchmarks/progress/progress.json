@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1721Z-prime-m5-molien-slope-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6768,6 +6768,98 @@
       ],
       "problem": "ic:m31-pair-root-index",
       "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "max_special_stratum_molien_slope_delta_pct",
+      "points": [
+        {
+          "commit": "ffd2072cf04b",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 18,
+          "record": "20261221T1721Z-prime-m5-molien-slope-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Symmetry and monodromy-reduced Semaev F4 slope spectroscopy (M5-MOLIEN-SLOPE-20261221) across generic, j=0, j=1728, and full-E[2] curves over p in {769,12289,40897} (p=1 mod 48), m in {2,3}, |V| in {6,12,18,24} in msolve 0.11.0 (-v 2 -t 1), plus Otto lab audit and core Lean 4 MolienInvariance.lean (0 sorry, standard axioms only). 384/384 (100%) three-way SAT/UNSAT bijection agreement; S_m Molien presentation cuts first-GB columns by 2.2274x (m=2), 7.3758x (m=3), and 4.0532x overall, while special-j and full_e2 strata produce an exact 0.0000% change in both Molien log-column growth slope (0.146046 at m=2, 0.175073 at m=3) and solving-degree slope (1.000000). Falsifier (>15% slope drop) did not fire [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:m5-molien-slope",
+      "unit": "percent"
+    },
+    {
+      "better": "higher",
+      "first": 0.146046,
+      "latest": 0.146046,
+      "latest_derived": {},
+      "metric": "molien_beta_col_m2",
+      "points": [
+        {
+          "commit": "ffd2072cf04b",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 24,
+          "record": "20261221T1721Z-prime-m5-molien-slope-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Symmetry and monodromy-reduced Semaev F4 slope spectroscopy (M5-MOLIEN-SLOPE-20261221) across generic, j=0, j=1728, and full-E[2] curves over p in {769,12289,40897} (p=1 mod 48), m in {2,3}, |V| in {6,12,18,24} in msolve 0.11.0 (-v 2 -t 1), plus Otto lab audit and core Lean 4 MolienInvariance.lean (0 sorry, standard axioms only). 384/384 (100%) three-way SAT/UNSAT bijection agreement; S_m Molien presentation cuts first-GB columns by 2.2274x (m=2), 7.3758x (m=3), and 4.0532x overall, while special-j and full_e2 strata produce an exact 0.0000% change in both Molien log-column growth slope (0.146046 at m=2, 0.175073 at m=3) and solving-degree slope (1.000000). Falsifier (>15% slope drop) did not fire [pcc:unverified].",
+          "value": 0.146046
+        }
+      ],
+      "problem": "ic:m5-molien-slope",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.175073,
+      "latest": 0.175073,
+      "latest_derived": {},
+      "metric": "molien_beta_col_m3",
+      "points": [
+        {
+          "commit": "ffd2072cf04b",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 24,
+          "record": "20261221T1721Z-prime-m5-molien-slope-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Symmetry and monodromy-reduced Semaev F4 slope spectroscopy (M5-MOLIEN-SLOPE-20261221) across generic, j=0, j=1728, and full-E[2] curves over p in {769,12289,40897} (p=1 mod 48), m in {2,3}, |V| in {6,12,18,24} in msolve 0.11.0 (-v 2 -t 1), plus Otto lab audit and core Lean 4 MolienInvariance.lean (0 sorry, standard axioms only). 384/384 (100%) three-way SAT/UNSAT bijection agreement; S_m Molien presentation cuts first-GB columns by 2.2274x (m=2), 7.3758x (m=3), and 4.0532x overall, while special-j and full_e2 strata produce an exact 0.0000% change in both Molien log-column growth slope (0.146046 at m=2, 0.175073 at m=3) and solving-degree slope (1.000000). Falsifier (>15% slope drop) did not fire [pcc:unverified].",
+          "value": 0.175073
+        }
+      ],
+      "problem": "ic:m5-molien-slope",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 4.0532,
+      "latest": 4.0532,
+      "latest_derived": {},
+      "metric": "molien_col_cut_geomean_all",
+      "points": [
+        {
+          "commit": "ffd2072cf04b",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 384,
+          "record": "20261221T1721Z-prime-m5-molien-slope-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Symmetry and monodromy-reduced Semaev F4 slope spectroscopy (M5-MOLIEN-SLOPE-20261221) across generic, j=0, j=1728, and full-E[2] curves over p in {769,12289,40897} (p=1 mod 48), m in {2,3}, |V| in {6,12,18,24} in msolve 0.11.0 (-v 2 -t 1), plus Otto lab audit and core Lean 4 MolienInvariance.lean (0 sorry, standard axioms only). 384/384 (100%) three-way SAT/UNSAT bijection agreement; S_m Molien presentation cuts first-GB columns by 2.2274x (m=2), 7.3758x (m=3), and 4.0532x overall, while special-j and full_e2 strata produce an exact 0.0000% change in both Molien log-column growth slope (0.146046 at m=2, 0.175073 at m=3) and solving-degree slope (1.000000). Falsifier (>15% slope drop) did not fire [pcc:unverified].",
+          "value": 4.0532
+        }
+      ],
+      "problem": "ic:m5-molien-slope",
+      "unit": "ratio"
     },
     {
       "better": "higher",
