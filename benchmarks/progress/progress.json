@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1815Z-prime-m6-lowbit-finite-control",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
-    "invalid": 49,
-    "measured": 107,
+    "invalid": 50,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,29 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.03622656,
+      "latest": 0.03622656,
+      "latest_derived": {},
+      "metric": "structured_top_hit_fraction_p63211",
+      "points": [
+        {
+          "commit": "2ea3448eb673",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T1815Z-prime-m6-lowbit-finite-control",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped low-bit postfilter screen on three prime-order toy curves; no ECDLP claim",
+          "value": 0.03622656
+        }
+      ],
+      "problem": "prime-field-m6-lowbit-strata",
+      "unit": "ratio"
     },
     {
       "better": "lower",
