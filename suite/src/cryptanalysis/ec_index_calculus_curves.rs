@@ -54,7 +54,7 @@ use crate::cryptanalysis::ec_index_calculus_j0::{
     verify_s3_zeta_equivariance,
 };
 use crate::cryptanalysis::ic_curve_safety::{
-    verify_ordinary_curve_params, OrdinaryCurveParamsCertificate,
+    verify_ordinary_curve_params, OrdinaryCurveParamsWitness,
 };
 use crate::ecc::curve::CurveParams;
 use crate::ecc::point::Point;
@@ -426,7 +426,7 @@ pub fn solve_scaled_instance(
 /// quoted purely analytically.
 #[derive(Clone, Debug)]
 pub struct PurePrimeIcReport {
-    pub certificate: OrdinaryCurveParamsCertificate,
+    pub safety_witness: OrdinaryCurveParamsWitness,
     pub known_log: BigUint,
     pub subgroup_order: BigUint,
     pub factor_base: usize,
@@ -466,7 +466,7 @@ pub fn solve_scaled_instance_pure_ic(
     } else {
         fb
     };
-    let certificate = verify_ordinary_curve_params(curve, Some(fb_gate))?;
+    let safety_witness = verify_ordinary_curve_params(curve, Some(fb_gate))?;
 
     let a_fe = curve.a_fe();
     let attempts = opts.attempts.max(1);
@@ -501,7 +501,7 @@ pub fn solve_scaled_instance_pure_ic(
 
     let analytical_generic_sqrt_steps = (std::f64::consts::PI * biguint_to_f64(&n) / 4.0).sqrt();
     Ok(PurePrimeIcReport {
-        certificate,
+        safety_witness,
         known_log: inst.known_log.clone(),
         subgroup_order: n,
         factor_base: fb,

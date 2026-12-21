@@ -38,17 +38,17 @@ use num_bigint::BigUint;
 #[test]
 fn ordinary_curve_and_pure_ic_guardrails_reject_special_curves() {
     // 1. Real 256-bit NIST P-256 passes both 256-bit and CurveParams ordinary gates.
-    let p256_cert = verify_nist_p256_ordinary_guard().expect("NIST P-256 256-bit guard");
-    assert!(p256_cert.delta_nonzero && p256_cert.j_not_0_or_1728);
+    let p256_witness = verify_nist_p256_ordinary_guard().expect("NIST P-256 256-bit guard");
+    assert!(p256_witness.delta_nonzero && p256_witness.j_not_0_or_1728);
     let p256_params = CurveParams::p256();
-    let p256_cp_cert =
+    let p256_cp_witness =
         verify_ordinary_curve_params(&p256_params, Some(1024)).expect("NIST P-256 CurveParams");
     assert!(
-        p256_cp_cert.delta_nonzero
-            && p256_cp_cert.j_not_0_or_1728
-            && p256_cp_cert.non_2_3_modpoly_isogenous_to_0_1728
-            && p256_cp_cert.non_tate_fp_isogenous_to_0_1728
-            && p256_cp_cert.fb_sub_sqrt_ok
+        p256_cp_witness.delta_nonzero
+            && p256_cp_witness.j_not_0_or_1728
+            && p256_cp_witness.non_2_3_modpoly_isogenous_to_0_1728
+            && p256_cp_witness.non_tate_fp_isogenous_to_0_1728
+            && p256_cp_witness.fb_sub_sqrt_ok
     );
 
     // 2. j = 0 curve (y^2 = x^3 + 7 over F_1327) is rejected by Pure-IC entrypoints.
@@ -112,7 +112,7 @@ fn pure_ic_cold_end_to_end_suite() {
     ] {
         let (curve, gen_g) = CurveFp::find_a_minus_3_curve(p, 1).expect("ordinary curve");
         curve.assert_rules();
-        assert!(curve.cert.delta_nonzero && curve.cert.j_not_0_or_1728);
+        assert!(curve.safety_witness.delta_nonzero && curve.safety_witness.j_not_0_or_1728);
         let secret_x = secret_raw % curve.order_n;
         let target_q = curve.mul(gen_g, secret_x);
         let t0 = Instant::now();
@@ -139,7 +139,7 @@ fn pure_ic_cold_end_to_end_suite() {
     ] {
         let (curve, gen_g) = CurveFp::find_a_minus_3_curve(p, 1).expect("ordinary Dickson curve");
         curve.assert_rules();
-        assert!(curve.cert.delta_nonzero && curve.cert.j_not_0_or_1728);
+        assert!(curve.safety_witness.delta_nonzero && curve.safety_witness.j_not_0_or_1728);
         let towers = build_nested_dickson_t2_towers(&curve, 2).expect("towers");
         let secret_x = secret_raw % curve.order_n;
         let target_q = curve.mul(gen_g, secret_x);

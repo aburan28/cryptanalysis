@@ -39,9 +39,9 @@ impl AffinePt {
     }
 }
 
-/// Machine-checked safety certificate produced by [`verify_ordinary_non_special_curve`].
+/// Machine-checked safety witness produced by [`verify_ordinary_non_special_curve`].
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct OrdinaryCurveCertificate {
+pub struct OrdinaryCurveSafetyWitness {
     pub p: u64,
     pub a: u64,
     pub b: u64,
@@ -128,7 +128,7 @@ pub fn verify_ordinary_non_special_curve(
     a: u64,
     b: u64,
     fb_size_opt: Option<usize>,
-) -> Result<OrdinaryCurveCertificate, String> {
+) -> Result<OrdinaryCurveSafetyWitness, String> {
     if p <= 3 || !is_prime_u64(p) {
         return Err(format!("p={p} is not a prime > 3"));
     }
@@ -199,7 +199,7 @@ pub fn verify_ordinary_non_special_curve(
         }
     }
 
-    Ok(OrdinaryCurveCertificate {
+    Ok(OrdinaryCurveSafetyWitness {
         p,
         a,
         b,
@@ -229,7 +229,7 @@ pub struct CurveFp {
     pub j_invariant: u64,
     pub order_n: u64,
     pub trace_t: i64,
-    pub cert: OrdinaryCurveCertificate,
+    pub safety_witness: OrdinaryCurveSafetyWitness,
 }
 
 /// Explicit Weierstrass dilation `E_u : y^2 = x^3 + u^4 a x + u^6 b` (`(x, y) -> (u^2 x, u^3 y)`).
@@ -260,15 +260,15 @@ impl DilatedCurveFp {
 impl CurveFp {
     /// Constructs and programmatically verifies all mandatory ordinary-curve safety rules.
     pub fn new_checked(p: u64, a: u64, b: u64) -> Result<Self, String> {
-        let cert = verify_ordinary_non_special_curve(p, a, b, None)?;
+        let safety_witness = verify_ordinary_non_special_curve(p, a, b, None)?;
         let c = Self {
-            p: cert.p,
-            a: cert.a,
-            b: cert.b,
-            j_invariant: cert.j_invariant,
-            order_n: cert.order_n,
-            trace_t: cert.trace_t,
-            cert,
+            p,
+            a: a % p,
+            b: b % p,
+            j_invariant: safety_witness.j_invariant,
+            order_n: safety_witness.order_n,
+            trace_t: safety_witness.trace_t,
+            safety_witness,
         };
         c.assert_rules();
         Ok(c)
@@ -343,9 +343,9 @@ impl CurveFp {
         let u3_inv = mulm(u2_inv, u_inv, self.p);
         let a_u = mulm(u4, self.a, self.p);
         let b_u = mulm(u6, self.b, self.p);
-        let mut cert_u = self.cert.clone();
-        cert_u.a = a_u;
-        cert_u.b = b_u;
+        let mut witness_u = self.safety_witness.clone();
+        witness_u.a = a_u;
+        witness_u.b = b_u;
         let inner = CurveFp {
             p: self.p,
             a: a_u,
@@ -353,7 +353,7 @@ impl CurveFp {
             j_invariant: self.j_invariant,
             order_n: self.order_n,
             trace_t: self.trace_t,
-            cert: cert_u,
+            safety_witness: witness_u,
         };
         inner.assert_rules();
         DilatedCurveFp {
@@ -742,9 +742,9 @@ impl AffinePt256 {
     }
 }
 
-/// Machine-checked ordinary non-special guard certificate for real 256-bit NIST P-256 (`secp256r1`).
+/// Machine-checked ordinary non-special guard witness for real 256-bit NIST P-256 (`secp256r1`).
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct NistP256GuardCertificate {
+pub struct NistP256GuardWitness {
     pub v2_p_minus_1: u32,
     pub v2_p_plus_1: u32,
     pub j_invariant: Fp256,
@@ -765,13 +765,13 @@ pub struct CurveP256 {
     pub b: Fp256,
     pub j_invariant: Fp256,
     pub gen_g: AffinePt256,
-    pub cert: NistP256GuardCertificate,
+    pub safety_witness: NistP256GuardWitness,
 }
 
 /// Programmatically verifies that 256-bit NIST P-256 (`secp256r1`) satisfies every ordinary
 /// non-special ECDLP research rule (`Delta != 0`, `j != 0, 1728`, `Phi_2/Phi_3 != 0`, non-Tate
 /// isogenous, non-supersingular, non-anomalous, `ord_{r_256}(p_256) > 64`, `[r_256]G == O`).
-pub fn verify_nist_p256_ordinary_guard() -> Result<NistP256GuardCertificate, String> {
+pub fn verify_nist_p256_ordinary_guard() -> Result<NistP256GuardWitness, String> {
     if (P256_LIMBS[0] & 3) != 3 {
         return Err("v_2(p_256 - 1) != 1".into());
     }
@@ -851,7 +851,7 @@ pub fn verify_nist_p256_ordinary_guard() -> Result<NistP256GuardCertificate, Str
         return Err("NIST P-256 `[r_256]G != O`".into());
     }
 
-    Ok(NistP256GuardCertificate {
+    Ok(NistP256GuardWitness {
         v2_p_minus_1: 1,
         v2_p_plus_1: 96,
         j_invariant: j_inv,
@@ -914,13 +914,14 @@ fn p256_scalar_mul(a: Fp256, mut base: AffinePt256, exp: U256) -> AffinePt256 {
 impl CurveP256 {
     /// Instantiates real 256-bit NIST P-256 (`secp256r1`) after running [`verify_nist_p256_ordinary_guard`].
     pub fn nist_p256_checked() -> Self {
-        let cert = verify_nist_p256_ordinary_guard().expect("NIST P-256 ordinary guard must pass");
+        let safety_witness =
+            verify_nist_p256_ordinary_guard().expect("NIST P-256 ordinary guard must pass");
         Self {
             a: Fp256::from_u64(3).neg(),
             b: Fp256(U256(B256_LIMBS)),
-            j_invariant: cert.j_invariant,
+            j_invariant: safety_witness.j_invariant,
             gen_g: AffinePt256::new(Fp256(U256(GX256_LIMBS)), Fp256(U256(GY256_LIMBS))),
-            cert,
+            safety_witness,
         }
     }
 

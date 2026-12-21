@@ -31,12 +31,12 @@ use num_traits::{One, ToPrimitive, Zero};
 
 pub use crate::cryptanalysis::p256_cuberoot_refutation_cone_ic::{
     check_modpoly_2_3_not_0_1728, count_points_qr_bitset, verify_nist_p256_ordinary_guard,
-    verify_ordinary_non_special_curve, NistP256GuardCertificate, OrdinaryCurveCertificate,
+    verify_ordinary_non_special_curve, NistP256GuardWitness, OrdinaryCurveSafetyWitness,
 };
 
-/// Arbitrary-precision safety certificate for an ordinary non-special `CurveParams` instance.
+/// Arbitrary-precision safety witness for an ordinary non-special `CurveParams` instance.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct OrdinaryCurveParamsCertificate {
+pub struct OrdinaryCurveParamsWitness {
     pub p: BigUint,
     pub a_mod_p: BigUint,
     pub b_mod_p: BigUint,
@@ -135,7 +135,7 @@ pub fn check_modpoly_2_3_not_0_1728_biguint(j: &BigUint, p: &BigUint) -> bool {
 pub fn verify_ordinary_curve_params(
     curve: &CurveParams,
     signed_fb_size_opt: Option<usize>,
-) -> Result<OrdinaryCurveParamsCertificate, String> {
+) -> Result<OrdinaryCurveParamsWitness, String> {
     let p = &curve.p;
     if p <= &BigUint::from(3u32) || !is_probable_prime_biguint(p) {
         return Err(format!(
@@ -281,7 +281,7 @@ pub fn verify_ordinary_curve_params(
         }
     }
 
-    Ok(OrdinaryCurveParamsCertificate {
+    Ok(OrdinaryCurveParamsWitness {
         p: p.clone(),
         a_mod_p: a,
         b_mod_p: b,
@@ -309,9 +309,9 @@ pub fn verify_ordinary_curve_params(
 pub fn assert_ordinary_curve_params(
     curve: &CurveParams,
     signed_fb_size_opt: Option<usize>,
-) -> OrdinaryCurveParamsCertificate {
+) -> OrdinaryCurveParamsWitness {
     match verify_ordinary_curve_params(curve, signed_fb_size_opt) {
-        Ok(cert) => cert,
+        Ok(witness) => witness,
         Err(msg) => panic!("MANDATORY ORDINARY-CURVE / PURE-IC RULE VIOLATION: {msg}"),
     }
 }
@@ -516,9 +516,11 @@ mod tests {
     #[test]
     fn accepts_nist_p256_and_all_ordinary_bench_curves() {
         for (bits, curve) in bench_curves() {
-            let cert = verify_ordinary_curve_params(&curve, Some(6))
+            let witness = verify_ordinary_curve_params(&curve, Some(6))
                 .unwrap_or_else(|e| panic!("bench-{bits}bit should be valid ordinary curve: {e}"));
-            assert!(cert.delta_nonzero && cert.j_not_0_or_1728 && cert.prime_subgroup_order);
+            assert!(
+                witness.delta_nonzero && witness.j_not_0_or_1728 && witness.prime_subgroup_order
+            );
         }
 
         // Real 256-bit NIST P-256 (`secp256r1`) via arbitrary-precision CurveParams
@@ -556,13 +558,13 @@ mod tests {
             .unwrap(),
             h: 1,
         };
-        let cert256 =
+        let witness256 =
             verify_ordinary_curve_params(&p256, Some(1_048_576)).expect("NIST P-256 must pass");
-        assert!(cert256.delta_nonzero);
-        assert!(cert256.j_not_0_or_1728);
-        assert!(cert256.non_2_3_modpoly_isogenous_to_0_1728);
-        assert!(cert256.non_tate_fp_isogenous_to_0_1728);
-        assert!(cert256.high_embedding_degree);
+        assert!(witness256.delta_nonzero);
+        assert!(witness256.j_not_0_or_1728);
+        assert!(witness256.non_2_3_modpoly_isogenous_to_0_1728);
+        assert!(witness256.non_tate_fp_isogenous_to_0_1728);
+        assert!(witness256.high_embedding_degree);
 
         // Reject oversized factor base
         assert!(verify_ordinary_curve_params(&bench_curves()[3].1, Some(100)).is_err());

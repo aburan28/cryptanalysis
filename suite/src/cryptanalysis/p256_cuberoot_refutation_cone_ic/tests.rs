@@ -45,22 +45,22 @@ fn rejects_j0_and_j1728_and_isogenous_curves() {
     let (curve, _) = CurveFp::find_a_minus_3_curve(p, 1).expect("ordinary curve");
     assert!(verify_ordinary_non_special_curve(p, curve.a, curve.b, Some(500)).is_err());
     // 7. Accept valid ordinary non-special curve with sub-sqrt factor base
-    let cert = verify_ordinary_non_special_curve(p, curve.a, curve.b, Some(64))
+    let witness = verify_ordinary_non_special_curve(p, curve.a, curve.b, Some(64))
         .expect("valid ordinary curve must pass");
-    assert!(cert.delta_nonzero && cert.j_not_0_or_1728 && cert.prime_order);
+    assert!(witness.delta_nonzero && witness.j_not_0_or_1728 && witness.prime_order);
 }
 
 #[test]
 fn accepts_real_256bit_nist_p256_ordinary_guard() {
-    let cert = verify_nist_p256_ordinary_guard().expect("NIST P-256 must pass ordinary guard");
-    assert!(cert.delta_nonzero);
-    assert!(cert.j_not_0_or_1728);
-    assert!(cert.non_2_3_modpoly_isogenous_to_0_1728);
-    assert!(cert.non_tate_fp_isogenous_to_0_1728);
-    assert!(cert.non_supersingular);
-    assert!(cert.non_anomalous);
-    assert!(cert.embedding_deg_gt_64);
-    assert!(cert.generator_on_curve_and_order_r256);
+    let witness = verify_nist_p256_ordinary_guard().expect("NIST P-256 must pass ordinary guard");
+    assert!(witness.delta_nonzero);
+    assert!(witness.j_not_0_or_1728);
+    assert!(witness.non_2_3_modpoly_isogenous_to_0_1728);
+    assert!(witness.non_tate_fp_isogenous_to_0_1728);
+    assert!(witness.non_supersingular);
+    assert!(witness.non_anomalous);
+    assert!(witness.embedding_deg_gt_64);
+    assert!(witness.generator_on_curve_and_order_r256);
 
     let p256 = CurveP256::nist_p256_checked();
     let g2 = p256.add(p256.gen_g, p256.gen_g);
@@ -246,16 +246,16 @@ fn branch1_raw_pkm_buchberger_certifies_4_2_and_3_3() {
         assert!(!res.metrics.timed_out && !res.metrics.capped && !res.metrics.inconsistent);
         assert_eq!(res.metrics.solving_degree_max, expected_d);
 
-        let cert = certify_groebner_basis(
+        let gb_rep = certify_groebner_basis(
             &sys.eqs,
             &res.basis,
             sys.n_vars,
             p,
             CertPruneMode::FirstCriterionOnly,
         );
-        assert!(cert.buchberger_certified);
-        assert_eq!(cert.spoly_nonzero_remainders, 0);
-        assert_eq!(cert.pairs_chain_skipped, 0);
+        assert!(gb_rep.buchberger_certified);
+        assert_eq!(gb_rep.spoly_nonzero_remainders, 0);
+        assert_eq!(gb_rep.pairs_chain_skipped, 0);
 
         let (_qdim, sols, _) = extract_fp_solutions_from_gb(&res.basis, sys.n_vars, p);
         assert!(
@@ -287,14 +287,14 @@ fn branch1_pkm_5_2_finite_fiber_tower_below_null() {
     .expect("build (5,2) tower");
     let res_tower = f4_solve_grevlex(&sys_tower.eqs, sys_tower.n_vars, p, &cfg);
     assert!(!res_tower.metrics.timed_out && !res_tower.metrics.capped);
-    let cert_tower = certify_groebner_basis(
+    let rep_tower = certify_groebner_basis(
         &sys_tower.eqs,
         &res_tower.basis,
         sys_tower.n_vars,
         p,
         CertPruneMode::FirstCriterionOnly,
     );
-    assert!(cert_tower.buchberger_certified);
+    assert!(rep_tower.buchberger_certified);
     assert_eq!(res_tower.metrics.solving_degree_max, 6);
 
     let sys_null = build_pkm_system(
@@ -310,14 +310,14 @@ fn branch1_pkm_5_2_finite_fiber_tower_below_null() {
     .expect("build (5,2) null");
     let res_null = f4_solve_grevlex(&sys_null.eqs, sys_null.n_vars, p, &cfg);
     assert!(!res_null.metrics.timed_out && !res_null.metrics.capped);
-    let cert_null = certify_groebner_basis(
+    let rep_null = certify_groebner_basis(
         &sys_null.eqs,
         &res_null.basis,
         sys_null.n_vars,
         p,
         CertPruneMode::FirstCriterionOnly,
     );
-    assert!(cert_null.buchberger_certified);
+    assert!(rep_null.buchberger_certified);
     assert_eq!(res_null.metrics.solving_degree_max, 7);
     assert!(res_tower.metrics.solving_degree_max < res_null.metrics.solving_degree_max);
 }
@@ -343,14 +343,14 @@ fn bal_rootslope_drops_degree_on_4_2() {
     )
     .expect("raw (4,2)");
     let res_raw = f4_solve_grevlex(&sys_raw.eqs, sys_raw.n_vars, p, &cfg);
-    let cert_raw = certify_groebner_basis(
+    let rep_raw = certify_groebner_basis(
         &sys_raw.eqs,
         &res_raw.basis,
         sys_raw.n_vars,
         p,
         CertPruneMode::FirstCriterionOnly,
     );
-    assert!(cert_raw.buchberger_certified);
+    assert!(rep_raw.buchberger_certified);
     assert_eq!(res_raw.metrics.solving_degree_max, 6);
 
     let sys_bal = build_pkm_system(
@@ -365,14 +365,14 @@ fn bal_rootslope_drops_degree_on_4_2() {
     )
     .expect("bal (4,2)");
     let res_bal = f4_solve_grevlex(&sys_bal.eqs, sys_bal.n_vars, p, &cfg);
-    let cert_bal = certify_groebner_basis(
+    let rep_bal = certify_groebner_basis(
         &sys_bal.eqs,
         &res_bal.basis,
         sys_bal.n_vars,
         p,
         CertPruneMode::FirstCriterionOnly,
     );
-    assert!(cert_bal.buchberger_certified);
+    assert!(rep_bal.buchberger_certified);
     assert_eq!(res_bal.metrics.solving_degree_max, 5);
     assert!(res_bal.metrics.solving_degree_max < res_raw.metrics.solving_degree_max);
     assert!(res_bal.metrics.field_ops < res_raw.metrics.field_ops);
@@ -410,14 +410,14 @@ fn deployed_prime_dickson_t2_matches_kummer_staircase() {
         )
         .expect("Kummer sys");
         let res_k = f4_solve_grevlex(&sys_k.eqs, sys_k.n_vars, p_k, &cfg);
-        let cert_k = certify_groebner_basis(
+        let rep_k = certify_groebner_basis(
             &sys_k.eqs,
             &res_k.basis,
             sys_k.n_vars,
             p_k,
             CertPruneMode::FirstCriterionOnly,
         );
-        assert!(cert_k.buchberger_certified);
+        assert!(rep_k.buchberger_certified);
 
         let tw_d = &dickson_map[&t];
         let (tgt_d, pts_d) =
@@ -434,14 +434,14 @@ fn deployed_prime_dickson_t2_matches_kummer_staircase() {
         )
         .expect("Dickson sys");
         let res_d = f4_solve_grevlex(&sys_d.eqs, sys_d.n_vars, p_d, &cfg);
-        let cert_d = certify_groebner_basis(
+        let rep_d = certify_groebner_basis(
             &sys_d.eqs,
             &res_d.basis,
             sys_d.n_vars,
             p_d,
             CertPruneMode::FirstCriterionOnly,
         );
-        assert!(cert_d.buchberger_certified);
+        assert!(rep_d.buchberger_certified);
 
         assert_eq!(res_k.metrics.solving_degree_max, expected_d);
         assert_eq!(
