@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1731Z-prime-farey-nowrap-semaev-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -5473,6 +5473,105 @@
       ],
       "problem": "ic:bench-cell-wall-phase3",
       "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 888461028.0,
+      "latest": 888461028.0,
+      "latest_derived": {},
+      "metric": "farey_ops_per_indep_rel_p4194319",
+      "points": [
+        {
+          "commit": "167fab43950e",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 4,
+          "record": "20261221T1731Z-prime-farey-nowrap-semaev-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Preregistered FAREY-NOWRAP-INTEGER-SEMAEV-20261221 across 8 small-coefficient prime-order curves over p in {100003, 262147, 1048583, 4194319} plus core Lean 4 FareyNoWrap.lean (0 sorry) and audited Otto lab (161 entries, H1 & H2b refuted). P1-P4 all hold and sub-rho falsifier did not fire: 132/132 strict no-wrap triples satisfy F_Z == 0 over Z (0 wrap exceptions, 100% recall); exact Farey smoothness ratio kappa_exact_mid grand mean is 0.9989 (per-prime 0.9754..1.0162, walk 0.9323..1.0375, all in [0.80, 1.25]); strict no-wrap boxes starve with 0..2 non-doubling curve targets (< N_FB); and full-rank Farey F_Z=kp collection costs 219.9x..5330.9x more charged ops/rel than unfiltered MITM-scan (2.03x..4.65x worse even under k=0 oracle) and 2.18e4x..1.76e6x more total DLP ops than matched Pollard rho [pcc:unverified].",
+          "value": 888461028.0
+        }
+      ],
+      "problem": "ic:farey-nowrap-semaev",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 85612281784.0,
+      "latest": 85612281784.0,
+      "latest_derived": {
+        "value_over_reference": 1757591.496284
+      },
+      "metric": "farey_total_dlp_ops_p4194319",
+      "points": [
+        {
+          "commit": "167fab43950e",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 1757591.496284
+          },
+          "n": 4,
+          "record": "20261221T1731Z-prime-farey-nowrap-semaev-r1",
+          "reference": 48710.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Preregistered FAREY-NOWRAP-INTEGER-SEMAEV-20261221 across 8 small-coefficient prime-order curves over p in {100003, 262147, 1048583, 4194319} plus core Lean 4 FareyNoWrap.lean (0 sorry) and audited Otto lab (161 entries, H1 & H2b refuted). P1-P4 all hold and sub-rho falsifier did not fire: 132/132 strict no-wrap triples satisfy F_Z == 0 over Z (0 wrap exceptions, 100% recall); exact Farey smoothness ratio kappa_exact_mid grand mean is 0.9989 (per-prime 0.9754..1.0162, walk 0.9323..1.0375, all in [0.80, 1.25]); strict no-wrap boxes starve with 0..2 non-doubling curve targets (< N_FB); and full-rank Farey F_Z=kp collection costs 219.9x..5330.9x more charged ops/rel than unfiltered MITM-scan (2.03x..4.65x worse even under k=0 oracle) and 2.18e4x..1.76e6x more total DLP ops than matched Pollard rho [pcc:unverified].",
+          "value": 85612281784.0
+        }
+      ],
+      "problem": "ic:farey-nowrap-semaev",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.9989,
+      "latest": 0.9989,
+      "latest_derived": {},
+      "metric": "kappa_exact_mid_grand_mean",
+      "points": [
+        {
+          "commit": "167fab43950e",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T1731Z-prime-farey-nowrap-semaev-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.9754,
+            1.0162
+          ],
+          "summary": "Preregistered FAREY-NOWRAP-INTEGER-SEMAEV-20261221 across 8 small-coefficient prime-order curves over p in {100003, 262147, 1048583, 4194319} plus core Lean 4 FareyNoWrap.lean (0 sorry) and audited Otto lab (161 entries, H1 & H2b refuted). P1-P4 all hold and sub-rho falsifier did not fire: 132/132 strict no-wrap triples satisfy F_Z == 0 over Z (0 wrap exceptions, 100% recall); exact Farey smoothness ratio kappa_exact_mid grand mean is 0.9989 (per-prime 0.9754..1.0162, walk 0.9323..1.0375, all in [0.80, 1.25]); strict no-wrap boxes starve with 0..2 non-doubling curve targets (< N_FB); and full-rank Farey F_Z=kp collection costs 219.9x..5330.9x more charged ops/rel than unfiltered MITM-scan (2.03x..4.65x worse even under k=0 oracle) and 2.18e4x..1.76e6x more total DLP ops than matched Pollard rho [pcc:unverified].",
+          "value": 0.9989
+        }
+      ],
+      "problem": "ic:farey-nowrap-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "strict_nowrap_wrap_exceptions",
+      "points": [
+        {
+          "commit": "167fab43950e",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 132,
+          "record": "20261221T1731Z-prime-farey-nowrap-semaev-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Preregistered FAREY-NOWRAP-INTEGER-SEMAEV-20261221 across 8 small-coefficient prime-order curves over p in {100003, 262147, 1048583, 4194319} plus core Lean 4 FareyNoWrap.lean (0 sorry) and audited Otto lab (161 entries, H1 & H2b refuted). P1-P4 all hold and sub-rho falsifier did not fire: 132/132 strict no-wrap triples satisfy F_Z == 0 over Z (0 wrap exceptions, 100% recall); exact Farey smoothness ratio kappa_exact_mid grand mean is 0.9989 (per-prime 0.9754..1.0162, walk 0.9323..1.0375, all in [0.80, 1.25]); strict no-wrap boxes starve with 0..2 non-doubling curve targets (< N_FB); and full-rank Farey F_Z=kp collection costs 219.9x..5330.9x more charged ops/rel than unfiltered MITM-scan (2.03x..4.65x worse even under k=0 oracle) and 2.18e4x..1.76e6x more total DLP ops than matched Pollard rho [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:farey-nowrap-semaev",
+      "unit": "count"
     },
     {
       "better": "lower",
