@@ -1,0 +1,106 @@
+{
+  "P-192": {
+    "n_twist_bits": 193,
+    "fid": 1100000003630393839,
+    "status": "FF",
+    "small_factors": [
+      [
+        "23",
+        1
+      ]
+    ],
+    "max_factor_digits": 29,
+    "date_fetched": "2026-12-21"
+  },
+  "P-224": {
+    "n_twist_bits": 225,
+    "fid": 1100000008492206957,
+    "status": "FF",
+    "small_factors": [
+      [
+        "3",
+        2
+      ],
+      [
+        "11",
+        1
+      ],
+      [
+        "47",
+        1
+      ],
+      [
+        "3015283",
+        1
+      ],
+      [
+        "40375823",
+        1
+      ],
+      [
+        "267983539294927",
+        1
+      ]
+    ],
+    "max_factor_digits": 36,
+    "date_fetched": "2026-12-21"
+  },
+  "P-256": {
+    "n_twist_bits": 256,
+    "fid": 1100000001282410061,
+    "status": "FF",
+    "small_factors": [
+      [
+        "3",
+        1
+      ],
+      [
+        "5",
+        1
+      ],
+      [
+        "13",
+        1
+      ],
+      [
+        "179",
+        1
+      ]
+    ],
+    "max_factor_digits": 73,
+    "date_fetched": "2026-12-21"
+  },
+  "P-384": {
+    "n_twist_bits": 385,
+    "fid": 1100000011841756057,
+    "status": "P",
+    "small_factors": [],
+    "max_factor_digits": 116,
+    "date_fetched": "2026-12-21"
+  },
+  "P-521": {
+    "n_twist_bits": 522,
+    "fid": 1100000004672387685,
+    "status": "FF",
+    "small_factors": [
+      [
+        "5",
+        1
+      ],
+      [
+        "7",
+        1
+      ],
+      [
+        "69697531",
+        1
+      ],
+      [
+        "635884237",
+        1
+      ]
+    ],
+    "max_factor_digits": 139,
+    "date_fetched": "2026-12-21"
+  }
+}
