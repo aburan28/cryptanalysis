@@ -46,14 +46,7 @@ def partition(P):
     return int.from_bytes(hashlib.sha256(payload).digest()[:2],'big')%32
 
 def rho(f,a,G,Q,r,ci,ti):
-    jumps=[]
-    for j in range(32):
-        u=word(ci,'rho/jump/a',ti*32+j)%r
-        v=word(ci,'rho/jump/b',ti*32+j)%r
-        if u==0 and v==0:u=1
-        R=add(f,a,scalar(f,a,u,G),scalar(f,a,v,Q))
-        jumps.append((R,u,v))
-    precomp=dict(f.c);f.c.clear()
+    jumps=[];precomp_total=Counter()
     def step(state):
         P,u,v=state
         i=partition(P);f.c['rho_hash_step']+=1
@@ -78,6 +71,15 @@ def rho(f,a,G,Q,r,ci,ti):
     def table_stats():
         return {'entries':len(seen),'estimated_python_bytes':sys.getsizeof(seen)+sum(sys.getsizeof(P)+sys.getsizeof(z) for P,z in seen.items())}
     for restart in range(8):
+        jumps=[]
+        for j in range(32):
+            z=(ti*8+restart)*32+j
+            ju=word(ci,'rho/jump/a',z)%r
+            jv=word(ci,'rho/jump/b',z)%r
+            if ju==0 and jv==0:ju=1
+            R=add(f,a,scalar(f,a,ju,G),scalar(f,a,jv,Q))
+            jumps.append((R,ju,jv))
+        jump_cost=dict(f.c);precomp_total.update(jump_cost);f.c.clear()
         u=word(ci,'rho/start/u',ti*8+restart)%r
         v=word(ci,'rho/start/v',ti*8+restart)%r
         start=canonical(f,add(f,a,scalar(f,a,u,G),scalar(f,a,v,Q)),u,v,r)
@@ -100,10 +102,10 @@ def rho(f,a,G,Q,r,ci,ti):
             check=scalar(f,a,found,G)
             assert check==Q
             verify_cost=dict(f.c);f.c.clear()
-            restarts.append({'restart':restart,'steps':steps,'status':status,'start_cost':start_cost,'walk_cost':walk_cost,'verify_cost':verify_cost})
-            return found,precomp,restarts,table_stats()
-        restarts.append({'restart':restart,'steps':steps,'status':status,'start_cost':start_cost,'walk_cost':walk_cost,'verify_cost':{}})
-    return None,precomp,restarts,table_stats()
+            restarts.append({'restart':restart,'steps':steps,'status':status,'jump_cost':jump_cost,'start_cost':start_cost,'walk_cost':walk_cost,'verify_cost':verify_cost})
+            return found,dict(precomp_total),restarts,table_stats()
+        restarts.append({'restart':restart,'steps':steps,'status':status,'jump_cost':jump_cost,'start_cost':start_cost,'walk_cost':walk_cost,'verify_cost':{}})
+    return None,dict(precomp_total),restarts,table_stats()
 
 def main():
     out={'study':SEED['study'],'seed_sha256':hashlib.sha256((ROOT/'COLD_SEEDS.json').read_bytes()).hexdigest(),'original_raw_sha256':hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest(),'curves':[]}
