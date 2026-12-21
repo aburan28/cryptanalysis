@@ -2630,6 +2630,15 @@ mod tests {
                 assert_eq!(q.0, cols.b);
             }
         }
+        let edges5_minus = build_edge_terms(&cols, cols.d, &chain5, true).unwrap();
+        assert_eq!(edges5_minus.len(), chain5.len());
+        for (term, step) in edges5_minus.iter().zip(chain5.iter()) {
+            assert_eq!(term.quotients.len(), 1 + step.place as usize);
+            assert_eq!(term.quotients[0].0, step.odd_digit);
+            for q in term.quotients.iter().skip(1) {
+                assert_eq!(q.0, cols.b);
+            }
+        }
         // MinusE2 edge terms must agree between direct family evaluation
         // and packed interpolation after the quotient-multiplier fix.
         let edges_minus = build_edge_terms(&cols, cols.d, &chain, true).unwrap();
