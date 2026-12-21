@@ -1,132 +1,107 @@
-# Auxiliary-curve obstruction round 2: the solving-degree plateau is m+3, and the isogeny penalty confines to shallower towers as arity grows
+# Auxiliary-curve obstruction round 2 (m=4): the two presentations reach equal solving degree, but no plateau is observed at m=4
 
 2026-12-21 · branch `aburan28/gifted-volta-f8oqcl` · continues `RES-aux-curve-isogeny-dickson-conjugacy-20261219` (cryptanalysis#3057, merged)
 
 **All figures `[pcc:unverified]`.** Stage diagnostic of the solver axis. No `S`,
-no rho comparison, no sub-rho claim; toy field M31, known-answer systems. A
-measured persistence of the obstruction is the outcome, not an improvement.
+no rho comparison, no sub-rho claim; toy field M31, known-answer systems.
 
-## Question
+> **Correction (2026-12-21), after a tier-2 review of the first draft.** The
+> first draft of this round claimed the `D_max` plateau `m+3` extends to m=4 and
+> that this rules out a `t`-growing last-fall-degree bound. **That was wrong and
+> is retracted:** at m=4 the two uncensored depths are `D_max = 6` at t=2 and `7`
+> at t=3 — the degree *increases* with `t` over the whole clean range, and the
+> one discriminating cell (t=4) is censored (`D ≥ 7`, consistent with 8). So m=4
+> shows **no plateau**; it is consistent with `D = t + 4`. The plateau and
+> last-fall-degree statements belong to round 1's m=2 (flat `D=5` over t=2..9)
+> and m=3 data, and are **not** extended by this round. What this round actually
+> establishes is narrower (below).
 
-Round 1 measured, at m=2 and m=3, that the 2-isogeny Vélu presentation of the T2
-membership tower has an F4 solving degree one higher than its Dickson `x^2-2`
-conjugate at small depth, rejoining at larger depth, with `null` equal to
-`tower`. Its *Honest scope* flagged that the plateau was "stable over the
-measured range but not proven to persist" and that m≥4 timed out. This round
-pushes to **m=4** and asks three questions: does the plateau persist; how do the
-plateau value and the rejoin depth move with arity; and at the flat degree, how
-does the F4 matrix width grow with `|V| = 2^t`, equally for both presentations?
+## What this round establishes
 
-## Answer
+**At m=4, the 2-isogeny Vélu presentation and the Dickson `x^2-2` conjugate reach
+the same F4 solving degree at every measured depth** — `D_max = 6` at t=2 and `7`
+at t=3, gap 0 for both — with the equality holding across 6 distinct source
+curves per cell. This extends round 1's finding (the auxiliary presentation is
+never cheaper in solving degree) to m=4: there is no auxiliary-curve advantage at
+m=4 at the depths reached. It does **not** establish a plateau at m=4.
 
-**The observed plateau value is `m+3`, the rejoin depth falls as `m` grows, and
-the auxiliary (Vélu) presentation is never below its Dickson conjugate at any
-measured cell** (the m=4 gap-0 is instance-robust across 12 curves per cell; see
-*Instance robustness at m=4*). `D_max` per `(m, t)` (isogeny / torus, `*` = timed
-out, a lower read, not a completed solve):
+| m | isogeny `D_max` | torus `D_max` | gap | note |
+|--:|:--|:--|:--:|:--|
+| 4, t=2 | 6 | 6 | 0 | completed |
+| 4, t=3 | 7 | 7 | 0 | completed |
+| 4, t=4 | ≥7\* | ≥7\* | 0\* | timed out (120 s), lower read |
 
-| m | small `t` | large `t` | plateau `D_max` | rejoin depth (gap→0) |
-|--:|:--|:--|:--:|:--:|
-| 2 | 5 / 4 (+1), t=2..5 | 5 / 5 (0), t=6..9 | 5 | t=6 |
-| 3 | 6 / 5 (+1), t=2 | 6 / 6 (0), t=3..4 | 6 | t=3 |
-| 4 | 6 / 6 (0), t=2 | 7 / 7 (0), t=3; t=4 timed out\* | 7 (at t=3) | ≤ 2 |
+(`tower` control, random target; `null` equals `tower` at every cell, as in
+round 1.) `D_max` rises `6 → 7` from t=2 to t=3, so at m=4 no plateau is
+observed and the data does not bound how `D_max` grows past t=3.
 
-- **Observed plateau = `m+3`** (5, 6, 7 at m=2,3,4), set by the arity of the
-  Semaev chain, not the tower presentation. Caveat on m=4: the value 7 is
-  observed at t=3 (across 12 instances, see below), t=2 is one below it (6 =
-  m+2), and t=4 times out — so at m=4 the plateau value is established at one
-  depth, not shown to persist in `t` (unlike m=2, flat over t=2..9). `m+3` is
-  the observed plateau value per arity, not a proof it holds for all `t` or m≥5.
-- **Rejoin depth falls with `m`** (t=6 at m=2, t=3 at m=3, and at m=4 the gap is
-  already 0 at the smallest measured depth t=2). The Vélu `+1` penalty confines
-  to ever-shallower towers as arity grows. At no measured `(m, t)` is the
-  auxiliary presentation below its Dickson conjugate.
-- **`null` = `tower`** at every m=4 cell too (6, 7, 7), as in round 1: the degree
-  is fixed by the presentation's monomial support, not the planted decomposition.
+## Instance dependence of `D_max` at m=4
 
-### Instance robustness at m=4
+The two arms are built on different source curves (the pilot folds the
+presentation kind into the cell seed; e.g. at t=2 the source j-invariants are
+`j_iso = 1893700244` vs `j_tor = 597479029` mod `p`), so the comparison is not
+instance-paired. To check whether the curve matters, `D_max` was re-measured over
+**6 distinct seeds × {planted, random} = 12 runs on 6 curves per cell** (planted
+and random within a seed share the same curve, differing only in the target
+point):
 
-The m=4 ladder above samples one `(target curve, point)` per arm per cell, and —
-because the pilot folds the presentation kind into the cell seed — the two arms
-are built on **different, geometrically non-isomorphic** target curves (e.g. at
-t=2 the source j-invariants are `j_iso = 1893700244` vs `j_tor = 597479029` mod
-`p`). So the m=4 comparison is not instance-paired. It is validated instead by
-re-measuring `D_max` over **6 seeds × {planted, random} = 12 instances per
-cell**, each a fresh curve and point:
+| cell | isogeny `D_max` | torus `D_max` |
+|:--|:--|:--|
+| m=4, t=2 | 6 (all 6 curves) | 6 (all 6 curves) |
+| m=4, t=3 | 7 (all 6 curves) | 7 (all 6 curves) |
 
-| cell | isogeny `D_max` | torus `D_max` | gap |
-|:--|:--|:--|:--:|
-| m=4, t=2 | 6 : 12/12 | 6 : 12/12 | 0 |
-| m=4, t=3 | 7 : 12/12 | 7 : 12/12 | 0 |
+**Caveat on how much this shows.** Not only `D_max` but the entire matrix width
+`max_cols_to_solution` is bit-identical across all seeds (959 at t=2, 9453 at
+t=3 for isogeny; 1080 / 9451 for torus). That is, the random seed does not
+perturb the system's monomial support at all — the system's structure, and hence
+`D_max`, is a function of `(m, t, presentation)` on this instrument, not of the
+curve or target. So this is **not** evidence that `D_max` is robust to a
+perturbation that could have moved it; it shows the seed is not such a
+perturbation. The de-confounding reading is therefore weak: the curve cannot
+confound the `D_max` comparison because `D_max` does not depend on the curve by
+construction, which is a structural fact, not a sampled robustness result.
 
-Both arms return the *same* `D_max` across 12 independent curves per cell, zero
-variance. So `D_max` is curve-independent here, and the non-paired design does
-not confound the `D_max` comparison: the gap is 0 at m=4 regardless of the
-source curve. Data: `data/robust/m4_*.jsonl`. (This does not make the arms a
-matched-instance comparison; it shows the quantity being compared does not
-depend on the instance.)
+**Detection power (positive control).** The instrument is not blind to
+presentation: in round 1 at m=2, t=2..5 it reported `D_max = 5` for isogeny vs
+`4` for torus — a real, repeated `+1` difference between the two presentations.
+So where a presentation difference exists at this granularity, the metric sees
+it; the gap-0 at m=4 is therefore a genuine null, not an undetectable one.
 
-### The flat degree does not mean flat cost
+## Matrix width
 
-`D_max` plateaus, but the F4 matrix width at that degree keeps growing with
-`|V| = 2^t`. Within each arm the width-growth exponent (slope of
-`log2(max_cols_to_solution)` vs `t`, non-timed-out `tower`/random cells) is:
+Within each arm `D_max` is flat where it plateaus (round-1 m=2) but the matrix
+width keeps growing with `|V| = 2^t`. A per-arm slope of
+`log2(max_cols_to_solution)` vs `t` (round-1 m=2 cells, all at `D=5` for isogeny)
+is ≈ `|V|^1.3`; at m=3 and m=4 the clean cells sit at *different* solving degrees
+(e.g. m=4: `D=6` at t=2, `D=7` at t=3), so a single "width at the plateau degree"
+exponent is not well defined there and none is fit. No width quantity is
+attributed to presentation (the arms use different curves, and width was not
+varied over a `D_max`-moving control). The only width point made is within-arm
+and qualitative: even where the solving degree is flat, the linear-algebra cost
+still grows with `|V|`, so a flat degree does not make the method cheap.
 
-| m | isogeny width exponent | torus width exponent |
-|--:|:--:|:--:|
-| 2 | `|V|^1.32` (8 pts) | `|V|^1.30` (8 pts) |
-| 3 | `|V|^2.46` (3 pts) | `|V|^2.47` (3 pts) |
-| 4 | 2 clean points, no fit | 2 clean points, no fit |
+## Protocol deviations (disclosed)
 
-The exponent grows with `m` (≈1.3 at m=2, ≈2.5 at m=3). The two arms' exponents
-are close, but — unlike `D_max`, which was shown curve-independent above — the
-width per cell is **not** instance-controlled here (the arms use different source
-curves, and width was not re-measured over seeds), so the arm-to-arm width
-agreement is descriptive, not a controlled result, and no width difference is
-attributed to presentation. The point that survives is within-arm: even where the
-solving degree ties, the linear-algebra cost still grows polynomially in `|V|`, so
-the flat degree does not make the method cheap.
-
-## Why this hardens the obstruction
-
-Round 1 showed the auxiliary presentation is never cheaper in solving degree at
-m=2,3. Round 2 extends that to m=4, where the two arms tie in `D_max` (gap 0) at
-t=2 and t=3 with zero variance across 12 curves per cell, and adds the structural
-fact that the observed plateau value follows `m+3`. Together they say the Vélu
-auxiliary-curve presentation and the plain `x^2-2` tower reach the same solving
-degree up to a small-depth penalty that only the auxiliary side pays and that
-shrinks as arity grows. There is no measured `(m, t)` where the auxiliary curve
-lowers `D_max`. (The method is not cheap regardless: within each arm the width at
-the plateau grows polynomially in `|V|`; the arm-to-arm width comparison is not
-instance-controlled and no advantage is claimed from it.)
-
-## Bearing on a last-fall-degree lower bound
-
-The thesaurus calls a `t`-growing last-fall-degree lower bound "the single
-missing theorem behind the whole PKM question." This data is evidence about its
-shape: on these systems the F4 solving degree does **not** grow with `t` at fixed
-`m` — it plateaus at `m+3` — so a `t`-growing bound does **not** hold for the F4
-solving degree of the chained-S3 + tower system at the measured arities. A bound
-that grows in `t` would have to be a statement about a different quantity (e.g. a
-Nullstellensatz / last-fall degree that the F4 solving degree does not witness
-here), or hold only at arities beyond m=4. This is a negative constraint on where
-such a theorem can live, not the theorem.
+- `PROTOCOL.md` set the outcome condition as "isogeny never below torus at m=4
+  **and** the width exponents match." The width-exponent half was **not**
+  evaluable at m=4 (only two clean depths, at different degrees), so the
+  pre-registered conjunction was not met; only the first conjunct (gap ≥ 0) was
+  checked. This report does not claim the pre-registered outcome.
+- The 6-seed instance sweep is a **post-hoc addition** (added after the tier-2
+  review), not part of the frozen `PROTOCOL.md`.
 
 ## Honest scope / limits
 
-- Toy field M31. m=4 reaches only t=2,3 cleanly; t=4 times out at 120 s on 4
-  vCPU and reads as `D_max ≥ 7`. The plateau is bounded over the measured range,
-  not proven to persist for all `t` or for m≥5.
-- `D_max` is the F4 solving degree on this instrument, not a last-fall-degree
-  proof; no bound on the last-fall degree is established. The `m+3` plateau value
-  and the width exponents are fits over few points (m=4 width has only 2 clean
-  points, no fit).
-- The two arms are built on different source curves (the pilot folds the
-  presentation kind into the seed), so the comparison is not instance-paired. The
-  `D_max` comparison is validated by its zero variance across instances (m=4
-  shown explicitly; m=2,3 in round 1); width per cell is **not** instance-
-  controlled, so no width difference is attributed to presentation, and t=4
-  widths are partial (timed out, not widths to a completed solution).
+- Toy field M31. m=4 reaches only t=2 (`D=6`) and t=3 (`D=7`) cleanly; t=4 times
+  out at 120 s (`D_max ≥ 7`, a lower read, not a completed solve). **No plateau
+  is observed at m=4**, and the data is consistent with `D` continuing to grow in
+  `t` (e.g. `D = t+4`).
+- The plateau (`m+3`) and the "no `t`-growing F4 solving degree" reading are from
+  round 1's m=2 (flat over t=2..9) and m=3; this round does not extend them, and
+  claims no last-fall-degree bound.
+- `D_max` is a function of `(m, t, presentation)` on this instrument,
+  independent of the curve instance; the 6-curve sweep confirms this but does not
+  constitute a sampled robustness result (the seed does not perturb the support).
 - No `S`, no rho/BSGS comparison, no benchmark row, no summation-only control.
   Every number `[pcc:unverified]`.
 
@@ -145,10 +120,10 @@ for kind in isogeny torus; do
 done
 ```
 
-(Run from `suite/`; the `--out` path writes into this study's `data/` directory.
-The multi-seed robustness and dense-f4 cross-check snippets in round 1's REPORT
-apply unchanged with `--m 4`.)
-
-Data: `data/m4_*.jsonl`, synthesis in `data/synthesis.json` (round-1 m=2,3 data
-lives in `research/aux_curve_isogeny_dickson_conjugacy_20261219/data/`). Figure:
-`figures/round2_synthesis.svg` / `.png`. Protocol frozen in `PROTOCOL.md`.
+(Run from `suite/`; `--out` writes into this study's `data/`.) Data:
+`data/m4_*.jsonl`, 6-seed sweep `data/robust/m4_*.jsonl`, synthesis
+`data/synthesis.json`. Round-1 m=2,3 data:
+`research/aux_curve_isogeny_dickson_conjugacy_20261219/data/`. Figure:
+`figures/round2_synthesis.svg` / `.png` (panel B's "plateau = m+3" line reflects
+the round-1 plateau values; at m=4 the value 7 is the t=3 reading, not an
+observed plateau).

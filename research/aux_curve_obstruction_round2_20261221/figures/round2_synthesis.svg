@@ -1,88 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Inter,Helvetica,Arial,sans-serif">
-<rect width="900" height="430" fill="#fff"/>
-<text x="30" y="26" font-size="16" font-weight="700" fill="#111">Auxiliary-curve obstruction, round 2: the isogeny penalty confines to shallower towers as arity m grows</text>
-<text x="30" y="44" font-size="11.5" fill="#555">M31, sparse f4_fp_tower, tower control. Solid = isogeny (Vélu aux curve), dashed = torus (Dickson x²-2). [pcc:unverified]</text>
-<line x1="48" y1="364" x2="518" y2="364" stroke="#eee"/>
-<text x="40" y="368" font-size="11" text-anchor="end" fill="#444">3</text>
-<line x1="48" y1="304" x2="518" y2="304" stroke="#eee"/>
-<text x="40" y="308" font-size="11" text-anchor="end" fill="#444">4</text>
-<line x1="48" y1="244" x2="518" y2="244" stroke="#eee"/>
-<text x="40" y="248" font-size="11" text-anchor="end" fill="#444">5</text>
-<line x1="48" y1="184" x2="518" y2="184" stroke="#eee"/>
-<text x="40" y="188" font-size="11" text-anchor="end" fill="#444">6</text>
-<line x1="48" y1="124" x2="518" y2="124" stroke="#eee"/>
-<text x="40" y="128" font-size="11" text-anchor="end" fill="#444">7</text>
-<line x1="48" y1="64" x2="518" y2="64" stroke="#eee"/>
-<text x="40" y="68" font-size="11" text-anchor="end" fill="#444">8</text>
-<text x="48" y="382" font-size="10.5" text-anchor="middle" fill="#444">2</text>
-<text x="107" y="382" font-size="10.5" text-anchor="middle" fill="#444">3</text>
-<text x="166" y="382" font-size="10.5" text-anchor="middle" fill="#444">4</text>
-<text x="224" y="382" font-size="10.5" text-anchor="middle" fill="#444">5</text>
-<text x="283" y="382" font-size="10.5" text-anchor="middle" fill="#444">6</text>
-<text x="342" y="382" font-size="10.5" text-anchor="middle" fill="#444">7</text>
-<text x="400" y="382" font-size="10.5" text-anchor="middle" fill="#444">8</text>
-<text x="459" y="382" font-size="10.5" text-anchor="middle" fill="#444">9</text>
-<text x="518" y="382" font-size="10.5" text-anchor="middle" fill="#444">10</text>
-<text x="283" y="400" font-size="12" text-anchor="middle" fill="#222">tower depth t</text>
-<text x="16" y="214" font-size="12" text-anchor="middle" fill="#222" transform="rotate(-90 16 214)">F4 solving degree D_max</text>
-<path d="M48 244 L107 244 L166 244 L224 244 L283 244 L342 244 L400 244 L459 244" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-dasharray=""/>
-<circle cx="48" cy="244" r="3" fill="#1f6feb"/>
-<circle cx="107" cy="244" r="3" fill="#1f6feb"/>
-<circle cx="166" cy="244" r="3" fill="#1f6feb"/>
-<circle cx="224" cy="244" r="3" fill="#1f6feb"/>
-<circle cx="283" cy="244" r="3" fill="#1f6feb"/>
-<circle cx="342" cy="244" r="3" fill="#1f6feb"/>
-<circle cx="400" cy="244" r="3" fill="#1f6feb"/>
-<circle cx="459" cy="244" r="3" fill="#1f6feb"/>
-<path d="M48 304 L107 304 L166 304 L224 304 L283 244 L342 244 L400 244 L459 244" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-dasharray="5 4"/>
-<circle cx="48" cy="304" r="3" fill="#1f6feb"/>
-<circle cx="107" cy="304" r="3" fill="#1f6feb"/>
-<circle cx="166" cy="304" r="3" fill="#1f6feb"/>
-<circle cx="224" cy="304" r="3" fill="#1f6feb"/>
-<circle cx="283" cy="244" r="3" fill="#1f6feb"/>
-<circle cx="342" cy="244" r="3" fill="#1f6feb"/>
-<circle cx="400" cy="244" r="3" fill="#1f6feb"/>
-<circle cx="459" cy="244" r="3" fill="#1f6feb"/>
-<path d="M48 184 L107 184 L166 184" fill="none" stroke="#c1440e" stroke-width="2.2" stroke-dasharray=""/>
-<circle cx="48" cy="184" r="3" fill="#c1440e"/>
-<circle cx="107" cy="184" r="3" fill="#c1440e"/>
-<circle cx="166" cy="184" r="3" fill="#c1440e"/>
-<path d="M48 244 L107 184 L166 184" fill="none" stroke="#c1440e" stroke-width="2.2" stroke-dasharray="5 4"/>
-<circle cx="48" cy="244" r="3" fill="#c1440e"/>
-<circle cx="107" cy="184" r="3" fill="#c1440e"/>
-<circle cx="166" cy="184" r="3" fill="#c1440e"/>
-<path d="M48 184 L107 124" fill="none" stroke="#2a9d3a" stroke-width="2.2" stroke-dasharray=""/>
-<circle cx="48" cy="184" r="3" fill="#2a9d3a"/>
-<circle cx="107" cy="124" r="3" fill="#2a9d3a"/>
-<path d="M48 184 L107 124" fill="none" stroke="#2a9d3a" stroke-width="2.2" stroke-dasharray="5 4"/>
-<circle cx="48" cy="184" r="3" fill="#2a9d3a"/>
-<circle cx="107" cy="124" r="3" fill="#2a9d3a"/>
-<line x1="398" y1="72" x2="420" y2="72" stroke="#1f6feb" stroke-width="2.2"/>
-<text x="426" y="76" font-size="11" fill="#333">m=2 (plateau 5)</text>
-<line x1="398" y1="88" x2="420" y2="88" stroke="#c1440e" stroke-width="2.2"/>
-<text x="426" y="92" font-size="11" fill="#333">m=3 (plateau 6)</text>
-<line x1="398" y1="104" x2="420" y2="104" stroke="#2a9d3a" stroke-width="2.2"/>
-<text x="426" y="108" font-size="11" fill="#333">m=4 (plateau 7)</text>
-<text x="48" y="58" font-size="12" font-weight="600" fill="#333">A. D_max vs depth</text>
-<text x="600" y="58" font-size="12" font-weight="600" fill="#333">B. plateau = m+3, rejoin depth falls</text>
-<path d="M600 289 L725 214 L850 139" fill="none" stroke="#6a3d9a" stroke-width="2.4"/>
-<circle cx="600" cy="289" r="3.5" fill="#6a3d9a"/>
-<text x="600" y="281" font-size="10" text-anchor="middle" fill="#6a3d9a">5</text>
-<circle cx="725" cy="214" r="3.5" fill="#6a3d9a"/>
-<text x="725" y="206" font-size="10" text-anchor="middle" fill="#6a3d9a">6</text>
-<circle cx="850" cy="139" r="3.5" fill="#6a3d9a"/>
-<text x="850" y="131" font-size="10" text-anchor="middle" fill="#6a3d9a">7</text>
-<path d="M600 114 L725 264 L850 314" fill="none" stroke="#e08a00" stroke-width="2.4" stroke-dasharray="5 4"/>
-<circle cx="600" cy="114" r="3.5" fill="#e08a00"/>
-<text x="600" y="130" font-size="10" text-anchor="middle" fill="#e08a00">t=6</text>
-<circle cx="725" cy="264" r="3.5" fill="#e08a00"/>
-<text x="725" y="280" font-size="10" text-anchor="middle" fill="#e08a00">t=3</text>
-<circle cx="850" cy="314" r="3.5" fill="#e08a00"/>
-<text x="850" y="330" font-size="10" text-anchor="middle" fill="#e08a00">t=2</text>
-<text x="600" y="382" font-size="11" text-anchor="middle" fill="#444">m=2</text>
-<text x="725" y="382" font-size="11" text-anchor="middle" fill="#444">m=3</text>
-<text x="850" y="382" font-size="11" text-anchor="middle" fill="#444">m=4</text>
-<text x="725" y="400" font-size="12" text-anchor="middle" fill="#222">arity m</text>
-<text x="620" y="78" font-size="10.5" fill="#6a3d9a">plateau D_max (= m+3)</text>
-<text x="620" y="92" font-size="10.5" fill="#e08a00">rejoin depth (gap→0)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" font-family="Inter,Helvetica,Arial,sans-serif">
+<rect width="760" height="440" fill="#fff"/>
+<text x="60" y="26" font-size="15" font-weight="700" fill="#111">Isogeny (solid) vs Dickson (dashed) F4 solving degree, by arity m</text>
+<text x="60" y="43" font-size="11" fill="#555">M31, sparse f4_fp_tower, tower control. At m=2 D plateaus (flat 5); at m=4 only t=2,3 reached — D rises 6→7, no plateau observed. [pcc:unverified]</text>
+<line x1="60" y1="384" x2="730" y2="384" stroke="#eee"/>
+<text x="52" y="388" font-size="11" text-anchor="end" fill="#444">3</text>
+<line x1="60" y1="318" x2="730" y2="318" stroke="#eee"/>
+<text x="52" y="322" font-size="11" text-anchor="end" fill="#444">4</text>
+<line x1="60" y1="253" x2="730" y2="253" stroke="#eee"/>
+<text x="52" y="257" font-size="11" text-anchor="end" fill="#444">5</text>
+<line x1="60" y1="187" x2="730" y2="187" stroke="#eee"/>
+<text x="52" y="191" font-size="11" text-anchor="end" fill="#444">6</text>
+<line x1="60" y1="122" x2="730" y2="122" stroke="#eee"/>
+<text x="52" y="126" font-size="11" text-anchor="end" fill="#444">7</text>
+<line x1="60" y1="56" x2="730" y2="56" stroke="#eee"/>
+<text x="52" y="60" font-size="11" text-anchor="end" fill="#444">8</text>
+<text x="60" y="404" font-size="11" text-anchor="middle" fill="#444">2</text>
+<text x="156" y="404" font-size="11" text-anchor="middle" fill="#444">3</text>
+<text x="251" y="404" font-size="11" text-anchor="middle" fill="#444">4</text>
+<text x="347" y="404" font-size="11" text-anchor="middle" fill="#444">5</text>
+<text x="443" y="404" font-size="11" text-anchor="middle" fill="#444">6</text>
+<text x="539" y="404" font-size="11" text-anchor="middle" fill="#444">7</text>
+<text x="634" y="404" font-size="11" text-anchor="middle" fill="#444">8</text>
+<text x="730" y="404" font-size="11" text-anchor="middle" fill="#444">9</text>
+<text x="395" y="430" font-size="12" text-anchor="middle" fill="#222">tower depth t  (|V| = 2^t)</text>
+<text x="16" y="220" font-size="12" text-anchor="middle" fill="#222" transform="rotate(-90 16 220)">F4 solving degree D_max</text>
+<path d="M60 253 L156 253 L251 253 L347 253 L443 253 L539 253 L634 253 L730 253" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-dasharray=""/>
+<circle cx="60" cy="253" r="3" fill="#1f6feb"/>
+<circle cx="156" cy="253" r="3" fill="#1f6feb"/>
+<circle cx="251" cy="253" r="3" fill="#1f6feb"/>
+<circle cx="347" cy="253" r="3" fill="#1f6feb"/>
+<circle cx="443" cy="253" r="3" fill="#1f6feb"/>
+<circle cx="539" cy="253" r="3" fill="#1f6feb"/>
+<circle cx="634" cy="253" r="3" fill="#1f6feb"/>
+<circle cx="730" cy="253" r="3" fill="#1f6feb"/>
+<path d="M60 318 L156 318 L251 318 L347 318 L443 253 L539 253 L634 253 L730 253" fill="none" stroke="#1f6feb" stroke-width="2.2" stroke-dasharray="5 4"/>
+<circle cx="60" cy="318" r="3" fill="#1f6feb"/>
+<circle cx="156" cy="318" r="3" fill="#1f6feb"/>
+<circle cx="251" cy="318" r="3" fill="#1f6feb"/>
+<circle cx="347" cy="318" r="3" fill="#1f6feb"/>
+<circle cx="443" cy="253" r="3" fill="#1f6feb"/>
+<circle cx="539" cy="253" r="3" fill="#1f6feb"/>
+<circle cx="634" cy="253" r="3" fill="#1f6feb"/>
+<circle cx="730" cy="253" r="3" fill="#1f6feb"/>
+<path d="M60 187 L156 187 L251 187" fill="none" stroke="#c1440e" stroke-width="2.2" stroke-dasharray=""/>
+<circle cx="60" cy="187" r="3" fill="#c1440e"/>
+<circle cx="156" cy="187" r="3" fill="#c1440e"/>
+<circle cx="251" cy="187" r="3" fill="#c1440e"/>
+<path d="M60 253 L156 187 L251 187" fill="none" stroke="#c1440e" stroke-width="2.2" stroke-dasharray="5 4"/>
+<circle cx="60" cy="253" r="3" fill="#c1440e"/>
+<circle cx="156" cy="187" r="3" fill="#c1440e"/>
+<circle cx="251" cy="187" r="3" fill="#c1440e"/>
+<path d="M60 187 L156 122" fill="none" stroke="#2a9d3a" stroke-width="2.2" stroke-dasharray=""/>
+<circle cx="60" cy="187" r="3" fill="#2a9d3a"/>
+<circle cx="156" cy="122" r="3" fill="#2a9d3a"/>
+<path d="M60 187 L156 122" fill="none" stroke="#2a9d3a" stroke-width="2.2" stroke-dasharray="5 4"/>
+<circle cx="60" cy="187" r="3" fill="#2a9d3a"/>
+<circle cx="156" cy="122" r="3" fill="#2a9d3a"/>
+<circle cx="251" cy="122" r="4" fill="none" stroke="#2a9d3a" stroke-dasharray="2 2"/>
+<text x="257" y="116" font-size="9" fill="#2a9d3a">t=4 censored (≥7)</text>
+<line x1="580" y1="62" x2="602" y2="62" stroke="#1f6feb" stroke-width="2.2"/>
+<text x="608" y="66" font-size="10.5" fill="#333">m=2 (plateau 5)</text>
+<line x1="580" y1="77" x2="602" y2="77" stroke="#c1440e" stroke-width="2.2"/>
+<text x="608" y="81" font-size="10.5" fill="#333">m=3</text>
+<line x1="580" y1="92" x2="602" y2="92" stroke="#2a9d3a" stroke-width="2.2"/>
+<text x="608" y="96" font-size="10.5" fill="#333">m=4 (rises 6→7)</text>
 </svg>

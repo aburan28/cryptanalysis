@@ -24,47 +24,23 @@
    "t4*": "7/7"
   }
  },
- "plateau_Dmax": {
-  "m2": 5,
-  "m3": 6,
-  "m4": 7,
-  "law": "m+3"
- },
- "rejoin_depth_gap_to_0": {
-  "m2": 6,
-  "m3": 3,
-  "m4": 2
- },
- "width_exponent_log2cols_vs_t": {
-  "m2": {
-   "isogeny": 1.32,
-   "torus": 1.3
-  },
-  "m3": {
-   "isogeny": 2.46,
-   "torus": 2.47
-  },
-  "m4": "2 clean points, no fit"
- },
- "conclusion": "Across all measured cells and the 12-instance-per-cell m=4 robustness, the isogeny D_max is never below the torus D_max; at m=4 the two are tied (gap 0) at t=2 and t=3 with zero variance. The auxiliary curve gives no solving-degree advantage. Width and LFD claims are not made. [pcc:unverified]",
  "m4_instance_robustness": {
-  "design_note": "The pilot XORs the presentation kind into the cell seed, so the two arms are built on DIFFERENT target curves (geometrically non-isomorphic: e.g. at t=2 j_iso=1893700244 vs j_tor=597479029 mod p). The comparison is therefore not instance-paired. It is validated instead by zero variance across many instances:",
-  "Dmax_distribution_tower_12_instances_per_cell": {
+  "curves_per_cell": "6 distinct seeds (planted+random within a seed share the same curve); 12 runs, 6 curves",
+  "Dmax": {
    "t2": {
-    "isogeny": "6:12/12",
-    "torus": "6:12/12"
+    "isogeny": "6 on all 6 curves",
+    "torus": "6 on all 6 curves"
    },
    "t3": {
-    "isogeny": "7:12/12",
-    "torus": "7:12/12"
+    "isogeny": "7 on all 6 curves",
+    "torus": "7 on all 6 curves"
    }
   },
-  "reading": "Both arms return identical D_max across 12 independent curves per cell (6 seeds x {planted,random}), zero variance, so D_max is curve-independent and the non-paired design does not confound the D_max comparison. gap=0 at t=2 and t=3."
+  "caveat": "max_cols_to_solution is bit-identical across all seeds (959/9453 iso, 1080/9451 tor), so the seed does not perturb the monomial support. D_max is a function of (m,t,presentation) on this instrument, not of the curve. This is a structural fact (curve cannot confound D_max), NOT a sampled robustness result. Detection power is shown separately by the round-1 m=2 small-t +1 gap (5 vs 4).",
+  "post_hoc": "This 6-seed sweep is a post-hoc addition, not in the frozen PROTOCOL."
  },
- "honest_scope": [
-  "m=4 reaches only t=2 (D=6) and t=3 (D=7) cleanly; t=4 times out at 120s (D_max>=7, a lower read, not a completed solve).",
-  "The plateau value 7 at m=4 is observed at t=3 across 12 instances, but its persistence to deeper t at m=4 is unobserved (t=4 censored). 'plateau = m+3' is the observed plateau value per arity, not a proof it holds for all t or m>=5.",
-  "Arm target curves differ by construction; width differences between arms (e.g. t=2 959 vs 1080) are NOT attributed to presentation. t=4 widths are partial (timed-out, not widths to a completed solution).",
-  "D_max is the F4 solving degree on this instrument, not a last-fall-degree proof; no bound on LFD is established. [pcc:unverified]"
- ]
+ "CORRECTION_20261221": "After a tier-2 review: the plateau=m+3 and no-t-growth/LFD claims do NOT extend to m=4. At m=4 D_max rises 6(t=2)->7(t=3), t=4 censored; no plateau observed, consistent with D=t+4. The plateau/LFD reading is from round-1 m=2 (flat over t=2..9) and m=3 only.",
+ "what_round2_establishes": "At m=4 the isogeny and Dickson presentations reach EQUAL D_max at t=2 (6) and t=3 (7), gap 0, across 6 distinct curves per cell. Extends the presentation-equivalence (no auxiliary advantage) to m=4; does NOT establish a plateau at m=4.",
+ "protocol_deviation": "PROTOCOL stop criterion (gap AND width-exponent match) not met: width exponent not evaluable at m=4 (two depths, different degrees). Only gap>=0 was checked.",
+ "conclusion": "At m=4 the two presentations reach equal D_max (gap 0) at t=2,3. No auxiliary-curve solving-degree advantage. No plateau observed at m=4; no LFD bound; no width claim. [pcc:unverified]"
 }
