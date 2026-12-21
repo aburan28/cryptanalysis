@@ -85,9 +85,16 @@ and verified on scaled and Koblitz controls (see the verified state list).
      calls the same `smoothing_plans`, so **every** Section 7 evaluator
      (fast, certified, all-plan) shares this wall on many-axis real phases.
      Even dropping the huge axis leaves `9 * 17^9 * 13^2 ~= 1.8e14` plans.
-     The fix requires a structural redesign of plan evaluation (per-axis
-     factorization if the quadratic form is diagonal, or a streaming/
-     budgeted plan iterator), not a constant-factor tweak.
+     The fix requires a structural redesign of plan evaluation, not a
+     constant-factor tweak. The sparsity diagnostic
+     (`real_profile_first_term_phase_bottleneck_diagnosis`, extended in
+     commit `0fee5ebc56`) rules out the diagonal factorization route: the
+     real phase's quadratic form has `diagonal_nonzero=12`,
+     `off_diagonal_nonzero=26` (dim=13, `diagonal=false`), so the all-plan
+     sum does **not** factorize into per-axis sums. The remaining routes are
+     a streaming/budgeted plan iterator with an explicit error bound, a
+     tensor-product decomposition of the near-diagonal form, or a direct
+     Gauss-sum evaluation of the box sum that bypasses plans entirely.
    - **Phase-cost measurement (added 2026-12-21, diagnostic
      `real_profile_first_term_phase_cost_measurement`, commit
      `0bcb6fb657`):** running the Section 7 path on the first real `N = 1`
@@ -163,13 +170,14 @@ scaled controls already verified.
   loose), but the bottleneck diagnosis shows the decisive wall is the
   smoothing-plan Cartesian product (`~2.6e16` plans for the 13-axis real
   phase; linear contraction removes 0 axes). The primary step is now a
-  structural redesign of plan evaluation: (a) determine whether the real
-  phase's quadratic form is diagonal (then the all-plan sum factorizes into
-  per-axis sums, cutting `2.6e16` plans to `~300` per-axis evaluations), or
-  (b) replace `smoothing_plans`' eager `Vec` with a streaming/budgeted plan
-  iterator with an explicit error bound, and (c) generalize linear-axis
-  contraction to quadratic axes with small/structured coefficients. Verify
-  the redesign on the scaled order-1 boxes against the existing all-plan
+  structural redesign of plan evaluation. The diagonal factorization route
+  is ruled out (the real phase has `off_diagonal_nonzero=26`, `diagonal=
+  false`), so the candidates are: (a) replace `smoothing_plans`' eager
+  `Vec` with a streaming/budgeted plan iterator carrying an explicit error
+  bound, (b) a tensor-product decomposition exploiting the near-diagonal
+  form (12 diagonal vs 26 off-diagonal nonzeros), or (c) a direct Gauss-sum
+  evaluation of the box sum that bypasses plans entirely. Verify the chosen
+  redesign on the scaled order-1 boxes against the existing all-plan
   reference, then re-measure the real `N = 1` term.
 - **Action or proof obligation (parallel):** investigate the factorization
   structure of the short-entry common denominator `D0`: on a scaled instance
@@ -211,6 +219,12 @@ scaled controls already verified.
   `D0` (degree bound ≈ 2^224 over 767,637 entries), pinned in Rust by
   `ecc2k130_degree_budget_structure` (commit `924491fe34`). Added the D0
   factorization investigation as the primary next step.
+- 2026-12-21 (update, latest): sparsity diagnostic (commit `0fee5ebc56`)
+  shows the real phase's quadratic form is NOT diagonal (12 diagonal vs 26
+  off-diagonal nonzeros, dim=13), ruling out per-axis factorization of the
+  all-plan sum. Remaining redesign candidates: streaming/budgeted plan
+  iterator, tensor-product decomposition of the near-diagonal form, or a
+  direct Gauss-sum evaluation bypassing plans.
 - 2026-12-21 (update, latest): bottleneck diagnosis
   (`real_profile_first_term_phase_bottleneck_diagnosis`, commit
   `ee6c394c9f`) located the decisive Section 7 wall: linear-axis contraction
