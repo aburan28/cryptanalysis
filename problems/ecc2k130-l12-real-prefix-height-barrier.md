@@ -71,6 +71,23 @@ and verified on scaled and Koblitz controls (see the verified state list).
      quotient-Gb). The bounds are valid but loose (identity: shift 7 vs
      exact 4; h_bound ceiling 116 vs exact 84), so they remove the
      enumeration wall but not yet the node-count wall.
+   - **Plan-explosion bottleneck (added 2026-12-21, diagnostic
+     `real_profile_first_term_phase_bottleneck_diagnosis`, commit
+     `ee6c394c9f`):** timing the Section 7 stages on the first real `N = 1`
+     term separately shows phase construction takes 4.1 s and
+     `contract_linear_phase_axes` removes **0** axes (the `12487490323` axis
+     appears quadratically, so linear contraction keeps it; reduced dim stays
+     13). The smoothing-plan Cartesian product is then the wall: with
+     per-axis choice counts `[9, 17 x9, 13, 13, 145]` for axes
+     `[1, 4 x9, 2, 2, 12487490323]`, `smoothing_plans` would materialize
+     `9 * 17^9 * 13^2 * 145 ~= 2.6e16` plans (~2.6 exabytes), and the
+     diagnosis hung there (SIGTERM). `Section7ProductionRunner::new_with_config`
+     calls the same `smoothing_plans`, so **every** Section 7 evaluator
+     (fast, certified, all-plan) shares this wall on many-axis real phases.
+     Even dropping the huge axis leaves `9 * 17^9 * 13^2 ~= 1.8e14` plans.
+     The fix requires a structural redesign of plan evaluation (per-axis
+     factorization if the quadratic form is diagonal, or a streaming/
+     budgeted plan iterator), not a constant-factor tweak.
    - **Phase-cost measurement (added 2026-12-21, diagnostic
      `real_profile_first_term_phase_cost_measurement`, commit
      `0bcb6fb657`):** running the Section 7 path on the first real `N = 1`
@@ -143,14 +160,17 @@ scaled controls already verified.
 
 - **Action or proof obligation (primary, updated 2026-12-21):** the
   enumeration wall is addressed by `analytic_exponent_bounds` (valid but
-  loose; tighten via corner/vertex analysis), but the phase-cost
-  measurement shows the post-contraction Section 7 per-phase cost exceeds
-  ~24 s on real terms, so the primary step is now to cut that cost:
-  (a) bound or sample the smoothing-plan enumeration (the rectangle limit
-  does not limit plans), (b) strengthen linear-axis contraction so the
-  reduced phase has few axes, and (c) reduce per-cell rational Taylor cost.
-  Re-measure per-phase cost on the real `N = 1` term after each change and
-  re-decide 344-term tractability.
+  loose), but the bottleneck diagnosis shows the decisive wall is the
+  smoothing-plan Cartesian product (`~2.6e16` plans for the 13-axis real
+  phase; linear contraction removes 0 axes). The primary step is now a
+  structural redesign of plan evaluation: (a) determine whether the real
+  phase's quadratic form is diagonal (then the all-plan sum factorizes into
+  per-axis sums, cutting `2.6e16` plans to `~300` per-axis evaluations), or
+  (b) replace `smoothing_plans`' eager `Vec` with a streaming/budgeted plan
+  iterator with an explicit error bound, and (c) generalize linear-axis
+  contraction to quadratic axes with small/structured coefficients. Verify
+  the redesign on the scaled order-1 boxes against the existing all-plan
+  reference, then re-measure the real `N = 1` term.
 - **Action or proof obligation (parallel):** investigate the factorization
   structure of the short-entry common denominator `D0`: on a scaled instance
   (order-1 edge boxes, `(n,k) = (4,9)`, which System already matches
@@ -191,6 +211,14 @@ scaled controls already verified.
   `D0` (degree bound ≈ 2^224 over 767,637 entries), pinned in Rust by
   `ecc2k130_degree_budget_structure` (commit `924491fe34`). Added the D0
   factorization investigation as the primary next step.
+- 2026-12-21 (update, latest): bottleneck diagnosis
+  (`real_profile_first_term_phase_bottleneck_diagnosis`, commit
+  `ee6c394c9f`) located the decisive Section 7 wall: linear-axis contraction
+  removes 0 axes on the real 13-axis phase, and the smoothing-plan Cartesian
+  product is `~2.6e16` plans (~2.6 exabytes), shared by every Section 7
+  evaluator. Primary next step is now the structural plan-evaluation
+  redesign (diagonal factorization / streaming budgeted plans / quadratic
+  contraction), verified against the all-plan reference on scaled boxes.
 - 2026-12-21 (update, later): analytic exponent bounds
   (`analytic_exponent_bounds`, commit `76ee6d90ea`) verified against explicit
   enumeration on scaled terms; phase-cost measurement
