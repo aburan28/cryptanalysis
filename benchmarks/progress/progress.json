@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1813Z-prime-l6-orbit-propagator",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,130 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 17.46,
+      "latest": 17.46,
+      "latest_derived": {},
+      "metric": "l6_d2_amortized_ops_over_direct_enum_b20_stride",
+      "points": [
+        {
+          "commit": "738d214b59b1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 120,
+          "record": "20261221T1813Z-prime-l6-orbit-propagator",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L6-ORBIT-PROPAGATOR-20261221 falsified by C5 kill gate: fires 2.51x-798.18x more transferable Macaulay clauses/conflict than C5 and collapses planted G-invariant control conflicts by 16.69x-37.63x, but 0% x_R-dependent cross-target transfer and Z/BZ shift obstruction keep pooled e_norm = 0.9806 [0.9294, 1.0298] >= 0.70 and D=3 amortized ops at 798.69x-13951.63x direct enumeration.",
+          "value": 17.46
+        }
+      ],
+      "problem": "prime_l6_orbit_propagator",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 2.507,
+      "latest": 2.507,
+      "latest_derived": {},
+      "metric": "l6_over_c5_fired_per_conflict_min_ratio",
+      "points": [
+        {
+          "commit": "738d214b59b1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 48,
+          "record": "20261221T1813Z-prime-l6-orbit-propagator",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            2.507,
+            798.18
+          ],
+          "summary": "L6-ORBIT-PROPAGATOR-20261221 falsified by C5 kill gate: fires 2.51x-798.18x more transferable Macaulay clauses/conflict than C5 and collapses planted G-invariant control conflicts by 16.69x-37.63x, but 0% x_R-dependent cross-target transfer and Z/BZ shift obstruction keep pooled e_norm = 0.9806 [0.9294, 1.0298] >= 0.70 and D=3 amortized ops at 798.69x-13951.63x direct enumeration.",
+          "value": 2.507
+        }
+      ],
+      "problem": "prime_l6_orbit_propagator",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.980591,
+      "latest": 0.980591,
+      "latest_derived": {},
+      "metric": "l6_pooled_conflict_exponent_e_norm",
+      "points": [
+        {
+          "commit": "738d214b59b1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 960,
+          "record": "20261221T1813Z-prime-l6-orbit-propagator",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.929384,
+            1.029831
+          ],
+          "summary": "L6-ORBIT-PROPAGATOR-20261221 falsified by C5 kill gate: fires 2.51x-798.18x more transferable Macaulay clauses/conflict than C5 and collapses planted G-invariant control conflicts by 16.69x-37.63x, but 0% x_R-dependent cross-target transfer and Z/BZ shift obstruction keep pooled e_norm = 0.9806 [0.9294, 1.0298] >= 0.70 and D=3 amortized ops at 798.69x-13951.63x direct enumeration.",
+          "value": 0.980591
+        }
+      ],
+      "problem": "prime_l6_orbit_propagator",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 16.6875,
+      "latest": 16.6875,
+      "latest_derived": {},
+      "metric": "planted_symmetric_control_min_collapse_ratio",
+      "points": [
+        {
+          "commit": "738d214b59b1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 160,
+          "record": "20261221T1813Z-prime-l6-orbit-propagator",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            16.6875,
+            37.625
+          ],
+          "summary": "L6-ORBIT-PROPAGATOR-20261221 falsified by C5 kill gate: fires 2.51x-798.18x more transferable Macaulay clauses/conflict than C5 and collapses planted G-invariant control conflicts by 16.69x-37.63x, but 0% x_R-dependent cross-target transfer and Z/BZ shift obstruction keep pooled e_norm = 0.9806 [0.9294, 1.0298] >= 0.70 and D=3 amortized ops at 798.69x-13951.63x direct enumeration.",
+          "value": 16.6875
+        }
+      ],
+      "problem": "prime_l6_orbit_propagator",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "soundness_and_cadical_mismatches",
+      "points": [
+        {
+          "commit": "738d214b59b1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 960,
+          "record": "20261221T1813Z-prime-l6-orbit-propagator",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L6-ORBIT-PROPAGATOR-20261221 falsified by C5 kill gate: fires 2.51x-798.18x more transferable Macaulay clauses/conflict than C5 and collapses planted G-invariant control conflicts by 16.69x-37.63x, but 0% x_R-dependent cross-target transfer and Z/BZ shift obstruction keep pooled e_norm = 0.9806 [0.9294, 1.0298] >= 0.70 and D=3 amortized ops at 798.69x-13951.63x direct enumeration.",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime_l6_orbit_propagator",
+      "unit": "count"
     },
     {
       "better": "neutral",
