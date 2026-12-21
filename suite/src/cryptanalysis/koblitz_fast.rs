@@ -365,17 +365,21 @@ impl FastCurve {
         debug_assert_eq!(mx.len(), my.len());
         #[cfg(all(target_arch = "x86_64", suite_avx512))]
         if let Some(simd) = &self.simd {
-            return simd.add_many_lazy_soa(
-                self,
-                p,
-                mx,
-                my,
-                out,
-                lambdas,
-                scratch,
-                bound,
-                mask_out,
-            );
+            // SAFETY: the `Simd512` exists only after avx512f/vpclmulqdq
+            // detection, which is the callee's `target_feature` contract.
+            return unsafe {
+                simd.add_many_lazy_soa(
+                    self,
+                    p,
+                    mx,
+                    my,
+                    out,
+                    lambdas,
+                    scratch,
+                    bound,
+                    mask_out,
+                )
+            };
         }
         false
     }
@@ -2293,7 +2297,15 @@ mod simd512 {
         /// the whole extraction vectorises.  Returns `false`, having
         /// written nothing to `out` or `lambdas`, when a sum abscissa
         /// equals the target's — the caller then takes the scalar path.
-        pub(super) fn add_many_lazy_soa(
+        ///
+        /// `#[target_feature]`: the body's AVX-512 intrinsics (increment
+        /// 33's mask pass) can only inline inside a function that carries
+        /// the feature.  Merged into the wrapper — which has none — they
+        /// became out-of-line calls: the mask pass measured 14.4% of the
+        /// run as call overhead.  As its own feature-carrying symbol, they
+        /// inline as in the kernel.
+        #[target_feature(enable = "avx512f,vpclmulqdq")]
+        pub(super) unsafe fn add_many_lazy_soa(
             &self,
             curve: &FastCurve,
             p: FastPoint,
