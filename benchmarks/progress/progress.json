@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261220T2358Z-prime-s4-cdcl-tower-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6906,6 +6906,98 @@
       ],
       "problem": "ic:prime-qrs-tower-split-toy-staircase",
       "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.7705,
+      "latest": 0.7705,
+      "latest_derived": {},
+      "metric": "cadical_kummer_qrs_v16_wall_s",
+      "points": [
+        {
+          "commit": "69e89818794d",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 12,
+          "record": "20261220T2358Z-prime-s4-cdcl-tower-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment S4 (SAT twin of #2827, draft #2991): 144 instances across p in {257,641,769}, |V| in {4,8,16}, 4 arms, CaDiCaL/Kissat/msolve 0.11.0. P1 holds (370/370 oracle checks, 0 witness failures, 0 A/A drift); P2 holds (msolve dominates CDCL by 11x-437x on all QRS arms at |V|=16, falsifier 0/3); P3 measured 0.55x UNSAT conflict ratio (kummer/random) on CaDiCaL at |V|=16 [pcc:unverified].",
+          "value": 0.7705
+        }
+      ],
+      "problem": "ic:prime-s4-cdcl-tower",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 19.5721,
+      "latest": 19.5721,
+      "latest_derived": {},
+      "metric": "cadical_random_qrs_v16_wall_s",
+      "points": [
+        {
+          "commit": "69e89818794d",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 12,
+          "record": "20261220T2358Z-prime-s4-cdcl-tower-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment S4 (SAT twin of #2827, draft #2991): 144 instances across p in {257,641,769}, |V| in {4,8,16}, 4 arms, CaDiCaL/Kissat/msolve 0.11.0. P1 holds (370/370 oracle checks, 0 witness failures, 0 A/A drift); P2 holds (msolve dominates CDCL by 11x-437x on all QRS arms at |V|=16, falsifier 0/3); P3 measured 0.55x UNSAT conflict ratio (kummer/random) on CaDiCaL at |V|=16 [pcc:unverified].",
+          "value": 19.5721
+        }
+      ],
+      "problem": "ic:prime-s4-cdcl-tower",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.5487,
+      "latest": 0.5487,
+      "latest_derived": {},
+      "metric": "cadical_unsat_kummer_random_conflict_ratio_v16",
+      "points": [
+        {
+          "commit": "69e89818794d",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 6,
+          "record": "20261220T2358Z-prime-s4-cdcl-tower-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment S4 (SAT twin of #2827, draft #2991): 144 instances across p in {257,641,769}, |V| in {4,8,16}, 4 arms, CaDiCaL/Kissat/msolve 0.11.0. P1 holds (370/370 oracle checks, 0 witness failures, 0 A/A drift); P2 holds (msolve dominates CDCL by 11x-437x on all QRS arms at |V|=16, falsifier 0/3); P3 measured 0.55x UNSAT conflict ratio (kummer/random) on CaDiCaL at |V|=16 [pcc:unverified].",
+          "value": 0.5487
+        }
+      ],
+      "problem": "ic:prime-s4-cdcl-tower",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 370.0,
+      "latest": 370.0,
+      "latest_derived": {},
+      "metric": "oracle_agreement_checks",
+      "points": [
+        {
+          "commit": "69e89818794d",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 370,
+          "record": "20261220T2358Z-prime-s4-cdcl-tower-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment S4 (SAT twin of #2827, draft #2991): 144 instances across p in {257,641,769}, |V| in {4,8,16}, 4 arms, CaDiCaL/Kissat/msolve 0.11.0. P1 holds (370/370 oracle checks, 0 witness failures, 0 A/A drift); P2 holds (msolve dominates CDCL by 11x-437x on all QRS arms at |V|=16, falsifier 0/3); P3 measured 0.55x UNSAT conflict ratio (kummer/random) on CaDiCaL at |V|=16 [pcc:unverified].",
+          "value": 370.0
+        }
+      ],
+      "problem": "ic:prime-s4-cdcl-tower",
+      "unit": "count"
     },
     {
       "better": "lower",
