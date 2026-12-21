@@ -1,0 +1,3 @@
+# 2026-12-21 — elliptic-code six-summand screen
+
+Conductor T-645; branch `codex/prime-m6-ec-code-20261221`; PR #3231; run hash `rh1-38a891c3ab1e804d`. Protocol/seed commit `4b238eb660` preceded implementation and outcomes. Tested standard zero-word `L(7O)` interpolation/root forcing, derived no pole-degree window, measured 256 tuple tests for each of 64 natural coordinate-only targets on four toy ordinary prime-field curves, and independently replayed every complete direct 3+3 relation and sampled hit. Result: scoped negative for this certificate only; no cold logarithms, matched rho, or exponent improvement claim. See research report and benchmark record. [pcc:unverified]
