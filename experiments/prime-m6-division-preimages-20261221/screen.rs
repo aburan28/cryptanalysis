@@ -83,6 +83,7 @@ fn run_curve(p:u64,a:u64,b:u64,r:u64){let mut bsize=1_usize;while bsize*bsize*bs
     println!("curve p={p} r={r} B={bsize} targets={} fiber2={fiber2} fiber3={fiber3} root_scan_ms={} root_scan_a={} root_scan_leg={} root_scan_sqrt={} census_ms={} census_a={} census_inv={} base_setup_ms={} base_setup_a={} base_setup_leg={} base_setup_sqrt={} target_setup_ms={} support3={} support3_ms={} diagnostic_fiber_table_lower_bytes={}",
         qs.len(),root_cost.ms(),root_cost.a,root_cost.leg,root_cost.sqrt,census_cost.ms(),census_cost.a,census_cost.inv,base_setup.ms(),base_setup.a,base_setup.leg,base_setup.sqrt,target_cost.ms(),base_support.len(),support_base_cost.ms(),r*24);
     for (ell,depth,m,inv_steps,arm,pre_cost,pre_verify,support_cost,support_size) in prepared {
+        let repeated_x=bsize-arm.iter().map(|q|q.0).collect::<HashSet<_>>().len();
         let mut query_f=Field::new(p,a,b);let mut hit_verify_f=Field::new(p,a,b);let (hits,tuples)=query(&mut query_f,&mut hit_verify_f,&arm,&qs);
         let query_cost=query_f.counts();let hit_verify=hit_verify_f.counts();let mut map_f=Field::new(p,a,b);let mut mapped_query=Counts::default();let mut map_verify=Counts::default();
         if ell!=1 {let mapped_q:Vec<Pt>=qs.iter().map(|&q|map_f.scalar(m,Some(q)).unwrap()).collect();
@@ -93,8 +94,8 @@ fn run_curve(p:u64,a:u64,b:u64,r:u64){let mut bsize=1_usize;while bsize*bsize*bs
         let optimistic_b_hits_ms=setup_ms as f64 + query_ms as f64/pair_tests as f64/exact_p_rel*bsize as f64;
         let mapped_ms=mapped_query.ms()+map_verify.ms()+map_f.counts().ms();
         let mapped_b_hits_ms=if ell==1{optimistic_b_hits_ms}else{base_setup.ms() as f64 + mapped_ms as f64/pair_tests as f64/exact_p_rel*bsize as f64};
-        println!("arm p={p} r={r} B={bsize} ell={ell} depth={depth} geometric_degree={} rational_fiber=1 inverse_integer_steps={inv_steps} base_setup_ms={} preimage_ms={} preimage_a={} preimage_inv={} preimage_verify_ms={} query_ms={} query_a={} query_inv={} hit_verify_ms={} pair_tests={pair_tests} signed_hits={hits} empirical_p_rel={:.9} exact_uniform_p_rel={exact_p_rel:.9} support3={} support3_ms={} map_target_ms={} mapped_query_ms={} mapped_hit_verify_ms={} optimistic_B_hits_ms={optimistic_b_hits_ms:.2} mapped_B_hits_ms={mapped_b_hits_ms:.2} base_table_lower_bytes={} diagnostic_support_lower_bytes={}",
-            m*m,base_setup.ms(),pre_cost.ms(),pre_cost.a,pre_cost.inv,pre_verify.ms(),query_cost.ms(),query_cost.a,query_cost.inv,hit_verify.ms(),hits as f64/pair_tests as f64,
+        println!("arm p={p} r={r} B={bsize} ell={ell} depth={depth} geometric_degree={} rational_fiber=1 inverse_integer_steps={inv_steps} repeated_x={repeated_x} repeated_pairs={} base_setup_ms={} preimage_ms={} preimage_a={} preimage_inv={} preimage_verify_ms={} query_ms={} query_a={} query_inv={} hit_verify_ms={} pair_tests={pair_tests} signed_hits={hits} empirical_p_rel={:.9} exact_uniform_p_rel={exact_p_rel:.9} support3={} support3_ms={} map_target_ms={} mapped_query_ms={} mapped_hit_verify_ms={} optimistic_B_hits_ms={optimistic_b_hits_ms:.2} mapped_B_hits_ms={mapped_b_hits_ms:.2} base_table_lower_bytes={} diagnostic_support_lower_bytes={}",
+            m*m,32*bsize,base_setup.ms(),pre_cost.ms(),pre_cost.a,pre_cost.inv,pre_verify.ms(),query_cost.ms(),query_cost.a,query_cost.inv,hit_verify.ms(),hits as f64/pair_tests as f64,
             if ell==1{base_support.len() as u64}else{support_size},support_cost.ms(),map_f.counts().ms(),mapped_query.ms(),map_verify.ms(),bsize*16,if ell==1{base_support.len()}else{support_size as usize}*16);
     }
 }
@@ -112,4 +113,11 @@ mod tests{use super::*;
     #[test] fn scalar_inverse_is_unique(){for (p,a,b,r) in [(2579,983,1748,2621),(33647,24268,14204,33547),(63211,54713,13500,63647)]{
         let mut f=Field::new(p,a,b);let q=make_base(&mut f,0,1)[0];for ell in [2,3]{for depth in [1,2,4]{let m=small_power(ell,depth);
             let (inv,steps)=inv_mod(m%r,r);assert!(steps>0);let pre=f.scalar(inv,Some(q));assert_eq!(f.scalar(m,pre),Some(q));}}}}
+    #[test] fn repeated_points_and_all_equal_triple(){let mut f=Field::new(127,2,3);
+        let mut q=None;for x in 0..127 {if let Some(candidate)=canonical(f.roots(x)) {
+            if f.scalar(3,Some(candidate)).is_some(){q=Some(candidate);break}}}let q=q.unwrap();
+        let target=f.scalar(3,Some(q)).unwrap();let mut query_f=Field::new(127,2,3);let mut verify_f=Field::new(127,2,3);
+        let (hits,tuples)=query(&mut query_f,&mut verify_f,&[q],&[target]);
+        assert_eq!(hits,1);assert_eq!(tuples,vec![vec![(0,0,0)]]);
+    }
 }
