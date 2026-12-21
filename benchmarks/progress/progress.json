@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1915Z-prime-m6-displacement-rank",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9984,6 +9984,29 @@
       ],
       "problem": "kernel:prime_field_pqnd_next",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "min_displacement_rank_ratio",
+      "points": [
+        {
+          "commit": "ff23e6846cf0",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 192,
+          "record": "20261221T1915Z-prime-m6-displacement-rank",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagonal Cauchy and one-step shift displacement ranks equal B on all 192 toy target/base cells; no ECDLP performance claim",
+          "value": 1.0
+        }
+      ],
+      "problem": "kernel:prime_m6_displacement_rank",
+      "unit": "ratio"
     },
     {
       "better": "lower",
