@@ -1,0 +1,52 @@
+{
+ "schema": "prime-m3-selector-propagation-input/v1",
+ "protocol": "EXP-PRIME-M3-SELECTOR-PROPAGATION-20261220-V1",
+ "binary": "m3-two-chord-prop",
+ "crate": "crates/prime-field-m3-cdclt",
+ "decision_variables": 18,
+ "branch_priority": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  16,
+  6,
+  7,
+  8,
+  9,
+  10,
+  17,
+  11,
+  12,
+  13,
+  14,
+  15,
+  18
+ ],
+ "per_solve_cap_seconds": 120,
+ "repeat_invocations": 2,
+ "external_solver": null,
+ "wall_time_comparison": false,
+ "cases": [
+  {
+   "name": "planted",
+   "ir": "crates/prime-field-m3-cdclt/fixtures/s5/lead2b-s5-planted.ir",
+   "ir_sha256": "1dd4ef93b48499871e822f38e693f7d4d18a8c5cf4942e9345d3d866f8705a36",
+   "expected_models": 1,
+   "planted_selector": "0x2eddf"
+  },
+  {
+   "name": "natural",
+   "ir": "crates/prime-field-m3-cdclt/fixtures/s5/lead2b-s5-natural.ir",
+   "ir_sha256": "701972399e5849cabebcb35df5538990e335038e32a068a9185cdb89e7f45216",
+   "expected_models": 0
+  },
+  {
+   "name": "exact-unsat",
+   "ir": "crates/prime-field-m3-cdclt/fixtures/s5/lead2b-s5-exact-unsat.ir",
+   "ir_sha256": "53fa0069d6b5a4f5bee30f001904d31b7d96f05c76e6da3834fc29a935d1552f",
+   "expected_models": 0
+  }
+ ]
+}
