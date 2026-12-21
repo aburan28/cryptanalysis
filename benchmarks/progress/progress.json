@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0553Z-prime-s1-kfirst-cnf",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,121 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 23922.0,
+      "latest": 23922.0,
+      "latest_derived": {},
+      "metric": "kissat_p257_b6_free_conflicts",
+      "points": [
+        {
+          "commit": "f79bfaacce1a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 3,
+          "record": "20261221T0553Z-prime-s1-kfirst-cnf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment S1 negative (refuted, falsifier not triggered): 95/240 solved within 30s (95/95 verified [k_hat]G==Q); min conflicts 90,026 at b=10 and 62,097 at b=12 (>970x above 2^(0.5 b)); shadow/ordered fail to beat free; Otto judge outcome refuted [pcc:unverified].",
+          "value": 23922.0
+        }
+      ],
+      "problem": "prime-ecdlp-s1-kfirst-cnf",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 69593.0,
+      "latest": 69593.0,
+      "latest_derived": {},
+      "metric": "kissat_p257_b6_ordered_conflicts",
+      "points": [
+        {
+          "commit": "f79bfaacce1a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 3,
+          "record": "20261221T0553Z-prime-s1-kfirst-cnf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment S1 negative (refuted, falsifier not triggered): 95/240 solved within 30s (95/95 verified [k_hat]G==Q); min conflicts 90,026 at b=10 and 62,097 at b=12 (>970x above 2^(0.5 b)); shadow/ordered fail to beat free; Otto judge outcome refuted [pcc:unverified].",
+          "value": 69593.0
+        }
+      ],
+      "problem": "prime-ecdlp-s1-kfirst-cnf",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 41657.0,
+      "latest": 41657.0,
+      "latest_derived": {},
+      "metric": "kissat_p257_b6_shadow_conflicts",
+      "points": [
+        {
+          "commit": "f79bfaacce1a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 3,
+          "record": "20261221T0553Z-prime-s1-kfirst-cnf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment S1 negative (refuted, falsifier not triggered): 95/240 solved within 30s (95/95 verified [k_hat]G==Q); min conflicts 90,026 at b=10 and 62,097 at b=12 (>970x above 2^(0.5 b)); shadow/ordered fail to beat free; Otto judge outcome refuted [pcc:unverified].",
+          "value": 41657.0
+        }
+      ],
+      "problem": "prime-ecdlp-s1-kfirst-cnf",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 8479.0,
+      "latest": 8479.0,
+      "latest_derived": {},
+      "metric": "kissat_p257_b6_staged_jhalf_conflicts",
+      "points": [
+        {
+          "commit": "f79bfaacce1a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 3,
+          "record": "20261221T0553Z-prime-s1-kfirst-cnf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment S1 negative (refuted, falsifier not triggered): 95/240 solved within 30s (95/95 verified [k_hat]G==Q); min conflicts 90,026 at b=10 and 62,097 at b=12 (>970x above 2^(0.5 b)); shadow/ordered fail to beat free; Otto judge outcome refuted [pcc:unverified].",
+          "value": 8479.0
+        }
+      ],
+      "problem": "prime-ecdlp-s1-kfirst-cnf",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "verified_recovery_rate",
+      "points": [
+        {
+          "commit": "f79bfaacce1a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 95,
+          "record": "20261221T0553Z-prime-s1-kfirst-cnf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Experiment S1 negative (refuted, falsifier not triggered): 95/240 solved within 30s (95/95 verified [k_hat]G==Q); min conflicts 90,026 at b=10 and 62,097 at b=12 (>970x above 2^(0.5 b)); shadow/ordered fail to beat free; Otto judge outcome refuted [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-ecdlp-s1-kfirst-cnf",
+      "unit": "ratio"
     },
     {
       "better": "lower",
