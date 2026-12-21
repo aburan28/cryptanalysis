@@ -893,5 +893,5 @@ that avoids this full algebra remains open. [pcc:unverified]
 
 ```sh
 python3 "$fixture_dir/compact_root_factor_selector.py" |
-  diff -u "$fixture_dir/compact_root_factor_selector.json" -
+  cmp - <(gzip -dc "$fixture_dir/compact_root_factor_selector.json.gz")
 ```

@@ -20,9 +20,13 @@ For a subgroup `H` of order `B|p-1`, `U|X^B-1` is a compact prefilter.
 Only roots where the curve has a rational point belong in the exact split
 pool, so the true selector is `U|G_split`, where `G_split` is the product
 over those roots. The [frozen protocol](compact_root_factor_selector_protocol.md)
-and [complete raw rows](compact_root_factor_selector.json) exhaust that
-selector on three retained genus-two fields. A second run reproduced the
-JSON byte-for-byte. Every factor passed both divisibility checks, and every
+and [complete raw rows](compact_root_factor_selector.json.gz) exhaust that
+selector on three retained genus-two fields. The frozen command produced a
+pretty-printed JSON file; a second run reproduced it byte-for-byte. For PR
+reviewability the full raw file was then packaged with deterministic
+`gzip -n -9`, shrinking it from 6.0 MiB to 164 KiB without dropping rows.
+Decompression compared byte-for-byte with the original before packaging.
+Every factor passed both divisibility checks, and every
 signing's target was computed by direct Jacobian addition. [pcc:unverified]
 
 | `p` | `B` | split roots `s` | `m` | factors `binom(s,m)` | signings | covered `#J` classes | `#J` | charged additions |
