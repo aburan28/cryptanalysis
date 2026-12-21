@@ -88,8 +88,9 @@ following independently of the Miller routine:
 3. `[r]s(X)` is the identity modulo `p^n`;
 4. the section from the deterministic alternative affine Hensel lift is projectively identical;
 5. for the public `d=5` control, `s([5]P)=[5]s(P)` exactly;
-6. malformed coordinates and the fixed non-`r`-torsion control `E/F_11:y^2=x^3+x+1`, `R=(0,1)`, declared
-   order `r=7`, are rejected by the reduction/order certificate rather than silently normalized.
+6. malformed coordinates and the amended fixed non-`r`-torsion control `E/F_11:y^2=x^3+x+1`,
+   `R=(1,5)`, declared order `r=7`, are rejected by the reduction/order certificate rather than
+   silently normalized. Amendment 01 records why `(1,5)` replaces the original order-7 point `(0,1)`.
 
 For the compatible torsion lift, the old saturated formal logarithm is `log([r]Q~)=log(O)=0`; the abelian
 `1/r` normalization is also zero. No `0/0` ratio may be emitted as a candidate. This control supersedes the
