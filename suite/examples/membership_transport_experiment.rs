@@ -12,6 +12,12 @@
 
 #![forbid(unsafe_code)]
 
+use cryptanalysis_suite::cryptanalysis::membership_transport::{
+    dense_graeffe_membership_check, find_rational_three_torsion, find_rational_two_torsion,
+    C0PinSpec, CountedField, EllipticCurveFp3, Fp3Elem, Fp3Field, HyperellipticCurve,
+    IsogenyChain, IsogenyStep, MumfordDivisor, OperationCount, Point, PointFp3, PolyFp,
+    ShortWeierstrass, ThreeIsogenyCertificate, TwoIsogenyCertificate,
+};
 use rand::{RngCore, SeedableRng};
 use rand_chacha::ChaCha20Rng;
 use serde_json::{json, Value};
@@ -1495,6 +1501,1237 @@ fn blocked_records() -> Value {
         .collect()
 }
 
+fn cost_from_field_ops(ops: OperationCount) -> Cost {
+    // CountedField::inverse charges its Fermat exponentiation directly into
+    // `ops.multiplications`, so we leave `inv = 0` here to obey Rule 2
+    // (never double-count inversion exponentiation).
+    Cost {
+        mul: ops.multiplications,
+        sqr: 0,
+        add: ops.additions + ops.subtractions,
+        inv: 0,
+        lmul: 0,
+        wop: ops.probes + ops.rejected_probes,
+        gop: ops.group_additions + ops.group_doubles,
+        bytes: 0,
+    }
+}
+
+/// Generic deterministic r-adding Pollard rho (B3, r = 32) over any prime-order
+/// cyclic group `<g>` of order `ell`, accepting coordinate-only `(g, h)` with
+/// zero access to the secret scalar. Full cold cost is charged to `CostBook`.
+fn rho_solve_generic<E, AddFn, NegFn, MulFn, KeyFn>(
+    ell: u64,
+    g: E,
+    h: E,
+    seed_label: &str,
+    use_neg_orbit: bool,
+    mut add_fn: AddFn,
+    mut neg_fn: NegFn,
+    mut mul_fn: MulFn,
+    mut key_fn: KeyFn,
+) -> (u64, bool, u64, CostBook)
+where
+    E: Clone + PartialEq,
+    AddFn: FnMut(&E, &E, &mut Cost) -> E,
+    NegFn: FnMut(&E, &mut Cost) -> E,
+    MulFn: FnMut(u64, &E, &mut Cost) -> E,
+    KeyFn: FnMut(&E) -> u64,
+{
+    const R: usize = 32;
+    let mut costs = CostBook::new();
+    let mut setup = Cost::default();
+    let mut stream = rng(seed_label);
+    let mut step_a = Vec::with_capacity(R);
+    let mut step_b = Vec::with_capacity(R);
+    let mut step_pts = Vec::with_capacity(R);
+    for _ in 0..R {
+        let a = uniform_nonzero(&mut stream, ell);
+        let b = uniform_nonzero(&mut stream, ell);
+        let ga = mul_fn(a, &g, &mut setup);
+        let hb = mul_fn(b, &h, &mut setup);
+        let pt = add_fn(&ga, &hb, &mut setup);
+        step_a.push(a);
+        step_b.push(b);
+        step_pts.push(pt);
+    }
+    costs.add("setup", setup);
+
+    // Deterministic start and table-based collision detection (exact DP mask = 0 at pilot sizes).
+    let mut seen: BTreeMap<u64, (E, u64, u64)> = BTreeMap::new();
+    let mut probe_cost = Cost::default();
+    let mut la_cost = Cost::default();
+    let mut verify_cost = Cost::default();
+    let mut steps = 0u64;
+    let mut recovered = None;
+
+    for restart in 0..8u64 {
+        let mut a = uniform_nonzero(&mut stream, ell);
+        let mut b = uniform_nonzero(&mut stream, ell);
+        let ga = mul_fn(a, &g, &mut probe_cost);
+        let hb = mul_fn(b, &h, &mut probe_cost);
+        let mut cur = add_fn(&ga, &hb, &mut probe_cost);
+
+        let max_steps = (8.0 * (ell as f64).sqrt()).ceil() as u64 + 64;
+        for _ in 0..max_steps {
+            let (canon_pt, sign) = if use_neg_orbit {
+                let neg_pt = neg_fn(&cur, &mut probe_cost);
+                let k1 = key_fn(&cur);
+                let k2 = key_fn(&neg_pt);
+                probe_cost.wop += 1;
+                if k2 < k1 {
+                    (neg_pt, true)
+                } else {
+                    (cur.clone(), false)
+                }
+            } else {
+                (cur.clone(), false)
+            };
+            let eff_a = if sign { sub_mod(0, a, ell) } else { a };
+            let eff_b = if sign { sub_mod(0, b, ell) } else { b };
+            let k = key_fn(&canon_pt);
+            probe_cost.wop += 1;
+            if let Some((prev_pt, pa, pb)) = seen.get(&k) {
+                if *prev_pt == canon_pt && eff_b != *pb {
+                    let da = sub_mod(*pa, eff_a, ell);
+                    let db = sub_mod(eff_b, *pb, ell);
+                    let inv_db = inv_mod(db, ell);
+                    let cand = mul_scalar_mod(da, inv_db, ell);
+                    la_cost.lmul += 2;
+                    la_cost.add += 2;
+                    la_cost.wop += 1;
+                    let check = mul_fn(cand, &g, &mut verify_cost);
+                    if check == h {
+                        recovered = Some(cand);
+                        break;
+                    }
+                }
+            } else {
+                seen.insert(k, (canon_pt.clone(), eff_a, eff_b));
+            }
+
+            let idx = (k as usize) % R;
+            cur = add_fn(&canon_pt, &step_pts[idx], &mut probe_cost);
+            a = add_mod(eff_a, step_a[idx], ell);
+            b = add_mod(eff_b, step_b[idx], ell);
+            probe_cost.add += 2;
+            steps += 1;
+        }
+        if recovered.is_some() || restart == 7 {
+            break;
+        }
+    }
+
+    costs.add("probe.accepted", probe_cost);
+    costs.add("la", la_cost);
+    costs.add("verify", verify_cost);
+    costs.add(
+        "mem.peak",
+        Cost {
+            bytes: ((seen.len() * 3 + R * 3) * 8) as u64,
+            ..Cost::default()
+        },
+    );
+    let x = recovered.expect("pilot rho must recover coordinate-only target");
+    (x, true, steps, costs)
+}
+
+fn run_c0_pin() -> Value {
+    let pin = C0PinSpec::DEC14_PIN;
+    let mut cells = Vec::new();
+    let mut all_within_tol = true;
+    for &(m, t) in &[(2usize, 4usize), (4, 4), (6, 4), (8, 4)] {
+        let mut field = CountedField::new(pin.k1_p).expect("K1 prime");
+        let size = 1u64 << t;
+        let gen = field.pow(7, (pin.k1_p - 1) / size);
+        let mut poly = vec![1u64];
+        let mut r = gen;
+        for _ in 0..m {
+            let neg_r = field.neg(r);
+            let mut next = vec![0u64; poly.len() + 1];
+            for (i, &c) in poly.iter().enumerate() {
+                let prod = field.mul(c, neg_r);
+                next[i] = field.add(next[i], prod);
+                next[i + 1] = field.add(next[i + 1], c);
+            }
+            poly = next;
+            r = field.mul(r, gen);
+        }
+        let (sat_ok, muls_sat) = dense_graeffe_membership_check(&mut field, &poly, t, 1);
+        let mut perturbed = poly.clone();
+        perturbed[0] = field.add(perturbed[0], 1);
+        let (unsat_ok, muls_unsat) = dense_graeffe_membership_check(&mut field, &perturbed, t, 1);
+        let expected = C0PinSpec::expected_graeffe_muls(m as u64, t as u64);
+        let diff_sat = muls_sat.abs_diff(expected);
+        let diff_unsat = muls_unsat.abs_diff(expected);
+        let pass = sat_ok
+            && !unsat_ok
+            && diff_sat <= pin.discrete_count_tolerance
+            && diff_unsat <= pin.discrete_count_tolerance;
+        all_within_tol &= pass;
+        cells.push(json!({
+            "instance": "K1",
+            "p": pin.k1_p,
+            "m": m,
+            "t": t,
+            "sat_accepted": sat_ok,
+            "perturbed_rejected": !unsat_ok,
+            "measured_muls": muls_sat,
+            "expected_muls": expected,
+            "within_tolerance": pass,
+        }));
+    }
+    json!({
+        "arm": "C0",
+        "status": if all_within_tol { "PIN-REPLAY-OK" } else { "PIN-FAIL" },
+        "study": pin.study,
+        "merge_commit": pin.merge_commit,
+        "finisher_commit": pin.finisher_commit,
+        "seeds_root_sha256": pin.seeds_root_sha256,
+        "comparator": pin.comparator,
+        "discrete_count_tolerance": pin.discrete_count_tolerance,
+        "cells": cells,
+        "scope": "Dec-14 C0 pin metadata and K1 dense Graeffe formula replay verified; full F1 k in {40..64} plain-base IC replay remains blocked pending u128/Stage-3 F1 IC",
+    })
+}
+
+fn count_ec_fp_order(p: u64, a: u64, b: u64) -> u64 {
+    let mut f = CountedField::new(p).expect("prime");
+    let curve = ShortWeierstrass::new(&mut f, a, b).expect("nonsingular");
+    let mut count = 1u64;
+    for x in 0..p {
+        let rhs = curve.rhs(&mut f, x).expect("rhs");
+        if rhs == 0 {
+            count += 1;
+        } else if f.sqrt(rhs).is_some() {
+            count += 2;
+        }
+    }
+    count
+}
+
+fn largest_prime_factor(mut n: u64) -> u64 {
+    let mut best = 1;
+    let mut d = 2;
+    while d * d <= n {
+        while n.is_multiple_of(d) {
+            best = d;
+            n /= d;
+        }
+        d += 1;
+    }
+    if n > 1 {
+        best = n;
+    }
+    best
+}
+
+fn find_ec_generator(
+    field: &mut CountedField,
+    curve: ShortWeierstrass,
+    order: u64,
+    ell: u64,
+) -> Point {
+    let cofactor = order / ell;
+    for x in 0..curve.modulus {
+        let rhs = curve.rhs(field, x).expect("rhs");
+        if let Some(y) = field.sqrt(rhs) {
+            let pt = Point::Affine { x, y };
+            let g = curve.scalar_mul(field, cofactor, pt).expect("cofactor");
+            if g != Point::Infinity {
+                assert_eq!(
+                    curve.scalar_mul(field, ell, g).expect("order"),
+                    Point::Infinity
+                );
+                return g;
+            }
+        }
+    }
+    panic!("no prime-order generator found");
+}
+
+fn run_a3_controls() -> Value {
+    // 1. A3-F3T: trace-zero level on subfield curve E/F_13 lifted to F_{13^3}
+    let q = 13u64;
+    let mut base_f = CountedField::new(q).expect("q=13");
+    let ext = Fp3Field::new(&mut base_f, 2).expect("F_{13^3}");
+    // Deterministically pick smallest b >= 1 with nonsingular E: y^2 = x^3 + x + b
+    // such that ell || #E(F_{q^3}), ell > 30, ell does not divide #E(F_q).
+    let (f3t_b, n1, n3, f3t_ell) = (1..q)
+        .find_map(|b| {
+            let mut f = CountedField::new(q).ok()?;
+            ShortWeierstrass::new(&mut f, 1, b).ok()?;
+            let n1 = count_ec_fp_order(q, 1, b) as i64;
+            let t1 = (q as i64) + 1 - n1;
+            let t3 = t1 * t1 * t1 - 3 * (q as i64) * t1;
+            let n3 = ((q * q * q) as i64 + 1 - t3) as u64;
+            let n1_u = n1 as u64;
+            let ratio = n3 / n1_u;
+            let ell = largest_prime_factor(ratio);
+            if ell > 30 && !n1_u.is_multiple_of(ell) && !(n3 / ell).is_multiple_of(ell) {
+                Some((b, n1_u, n3, ell))
+            } else {
+                None
+            }
+        })
+        .expect("F3T curve over F_{13^3}");
+
+    let mut f3t_field = CountedField::new(q).expect("q=13");
+    let f3t_curve = EllipticCurveFp3::new(
+        &mut f3t_field,
+        ext,
+        Fp3Elem::from_base(1),
+        Fp3Elem::from_base(f3t_b),
+    )
+    .expect("F3T curve");
+    // Find a generator g in ker(Tr) of exact order f3t_ell
+    let f3t_cof = n3 / f3t_ell;
+    let mut f3t_g = PointFp3::Infinity;
+    'search_g: for c0 in 0..q {
+        for c1 in 1..q {
+            let x = Fp3Elem([c0, c1, 0]);
+            let rhs = f3t_curve.rhs(&mut f3t_field, x);
+            // Check if rhs is a square in F_{q^3}: since q^3 = 2197, scan y = rhs^((q^3-1)/2) == 1
+            // and use Cipolla/brute-force over small c2 for pilot clarity, or check y^2 == rhs directly
+            let mut pwr = Fp3Elem::ONE;
+            let mut bpow = rhs;
+            let mut e = (q * q * q - 1) / 2;
+            while e != 0 {
+                if e & 1 == 1 {
+                    pwr = ext.mul(&mut f3t_field, pwr, bpow);
+                }
+                bpow = ext.square(&mut f3t_field, bpow);
+                e >>= 1;
+            }
+            if pwr != Fp3Elem::ONE {
+                continue;
+            }
+            // Find y via Tonelli in F_{q^3}: q^3 - 1 = 2196 = 4 * 549, s = 2
+            let mut y_opt = None;
+            let mut z_nqr = Fp3Elem([1, 1, 0]);
+            for k in 0..q {
+                let cand = Fp3Elem([k, 1, 1]);
+                let mut acc = Fp3Elem::ONE;
+                let mut bp = cand;
+                let mut ee = (q * q * q - 1) / 2;
+                while ee != 0 {
+                    if ee & 1 == 1 {
+                        acc = ext.mul(&mut f3t_field, acc, bp);
+                    }
+                    bp = ext.square(&mut f3t_field, bp);
+                    ee >>= 1;
+                }
+                if acc != Fp3Elem::ONE && !cand.is_zero() {
+                    z_nqr = cand;
+                    break;
+                }
+            }
+            // Tonelli-Shanks in F_{q^3}
+            let pow3 = |ff: &mut CountedField, mut base: Fp3Elem, mut exp: u64| {
+                let mut acc = Fp3Elem::ONE;
+                while exp != 0 {
+                    if exp & 1 == 1 {
+                        acc = ext.mul(ff, acc, base);
+                    }
+                    base = ext.square(ff, base);
+                    exp >>= 1;
+                }
+                acc
+            };
+            let mut qq = q * q * q - 1;
+            let mut s = qq.trailing_zeros();
+            qq >>= s;
+            let mut c = pow3(&mut f3t_field, z_nqr, qq);
+            let mut t = pow3(&mut f3t_field, rhs, qq);
+            let mut root = pow3(&mut f3t_field, rhs, qq.div_ceil(2));
+            let mut ok = true;
+            while t != Fp3Elem::ONE {
+                let mut i = 0;
+                let mut t2 = t;
+                while t2 != Fp3Elem::ONE {
+                    t2 = ext.square(&mut f3t_field, t2);
+                    i += 1;
+                    if i >= s {
+                        ok = false;
+                        break;
+                    }
+                }
+                if !ok {
+                    break;
+                }
+                let b_step = pow3(&mut f3t_field, c, 1u64 << (s - i - 1));
+                s = i;
+                c = ext.square(&mut f3t_field, b_step);
+                t = ext.mul(&mut f3t_field, t, c);
+                root = ext.mul(&mut f3t_field, root, b_step);
+            }
+            if ok && ext.square(&mut f3t_field, root) == rhs {
+                y_opt = Some(root);
+            }
+            if let Some(y) = y_opt {
+                let pt = PointFp3::Affine { x, y };
+                let g_cand = f3t_curve
+                    .scalar_mul(&mut f3t_field, f3t_cof, pt)
+                    .expect("cof");
+                if g_cand != PointFp3::Infinity {
+                    assert_eq!(
+                        f3t_curve
+                            .scalar_mul(&mut f3t_field, f3t_ell, g_cand)
+                            .expect("ord"),
+                        PointFp3::Infinity
+                    );
+                    f3t_g = g_cand;
+                    break 'search_g;
+                }
+            }
+        }
+    }
+    assert_ne!(f3t_g, PointFp3::Infinity);
+    let _ = f3t_field.take_ops();
+    let mut f3t_off = CostBook::new();
+    let mut f3t_on = CostBook::new();
+    let mut stream = rng("tune/F3T/pilot/A3/trace-probes");
+    let mut f3t_acc = 0u64;
+    let mut f3t_rej = 0u64;
+    let mut f3t_nonid = 0u64;
+    for _ in 0..32 {
+        let a = uniform_nonzero(&mut stream, f3t_ell);
+        let z = f3t_curve
+            .scalar_mul(&mut f3t_field, a, f3t_g)
+            .expect("probe");
+        let gen_cost = cost_from_field_ops(f3t_field.take_ops());
+        f3t_nonid += u64::from(z != PointFp3::Infinity);
+        f3t_off.add("probe.accepted", gen_cost);
+
+        let tr = f3t_curve.trace(&mut f3t_field, z).expect("trace");
+        let tr_cost = cost_from_field_ops(f3t_field.take_ops());
+        if tr == PointFp3::Infinity {
+            f3t_acc += 1;
+            f3t_on.add("probe.accepted", gen_cost);
+            f3t_on.add("probe.accepted", tr_cost);
+        } else {
+            f3t_rej += 1;
+            f3t_on.add("probe.rejected", gen_cost);
+            f3t_on.add("probe.rejected", tr_cost);
+        }
+    }
+    assert_eq!(f3t_acc, 32);
+    assert_eq!(f3t_rej, 0);
+
+    // 2. A3-F4: certified isogeny-subgroup level (depth 2, deg 6) on E/F_p
+    let p_f4 = 1009u64; // p = 1 mod 12 so rational 2- and 3-torsion exist easily
+    let mut f4_field = CountedField::new(p_f4).expect("p=1009");
+    let (f4_curve, f4_order, f4_ell, f4_chain) = (1..200u64)
+        .find_map(|b| {
+            let mut ff = CountedField::new(p_f4).ok()?;
+            let c = ShortWeierstrass::new(&mut ff, 0, b).ok()?;
+            let ord = count_ec_fp_order(p_f4, 0, b);
+            let ell = largest_prime_factor(ord);
+            if ell <= 40 || (ord / ell).is_multiple_of(ell) || !ord.is_multiple_of(6) {
+                return None;
+            }
+            let two_roots = find_rational_two_torsion(&mut ff, c).ok()?;
+            let r2 = *two_roots.first()?;
+            let s1 = TwoIsogenyCertificate::new(&mut ff, c, r2).ok()?;
+            let three_pts = find_rational_three_torsion(&mut ff, s1.destination).ok()?;
+            let t3 = *three_pts.first()?;
+            let s2 = ThreeIsogenyCertificate::new(&mut ff, s1.destination, t3).ok()?;
+            let ch = IsogenyChain::new(&mut ff, vec![IsogenyStep::Deg2(s1), IsogenyStep::Deg3(s2)])
+                .ok()?;
+            Some((c, ord, ell, ch))
+        })
+        .expect("F4 curve with depth-2 deg-6 isogeny chain");
+    let f4_g = find_ec_generator(&mut f4_field, f4_curve, f4_order, f4_ell);
+    let _ = f4_field.take_ops();
+    let mut f4_on = CostBook::new();
+    let mut stream4 = rng("tune/F4/pilot/A3/isogeny-probes");
+    let mut f4_acc = 0u64;
+    let mut f4_rej = 0u64;
+    let mut f4_nonid = 0u64;
+    for _ in 0..32 {
+        let a = uniform_nonzero(&mut stream4, f4_ell);
+        let z = f4_curve.scalar_mul(&mut f4_field, a, f4_g).expect("probe");
+        let gen_cost = cost_from_field_ops(f4_field.take_ops());
+        f4_nonid += u64::from(z != Point::Infinity);
+        let mapped = f4_chain.map(&mut f4_field, z).expect("velu");
+        let iso_cost = cost_from_field_ops(f4_field.take_ops());
+        if mapped == Point::Infinity {
+            f4_acc += 1;
+            f4_on.add("probe.accepted", gen_cost);
+            f4_on.add("probe.accepted", iso_cost);
+        } else {
+            f4_rej += 1;
+            f4_on.add("probe.rejected", gen_cost);
+            f4_on.add("probe.rejected", iso_cost);
+        }
+    }
+    assert_eq!(f4_acc, 0);
+    assert_eq!(f4_rej, 32);
+
+    json!({
+        "arm": "A3",
+        "status": "PILOT-CONTROL-OK",
+        "inversion_accounting": "CountedField::inverse charges Fermat muls into mul; inv is not double-charged",
+        "f3t_trace_zero": {
+            "q": q,
+            "curve_b": f3t_b,
+            "order_fq": n1,
+            "order_fq3": n3,
+            "ell": f3t_ell,
+            "nonidentity_probes": f3t_nonid,
+            "accepted": f3t_acc,
+            "rejected": f3t_rej,
+            "cost_off_scaled_10": f3t_off.total().cost_scaled_10(),
+            "cost_on_scaled_10": f3t_on.total().cost_scaled_10(),
+        },
+        "f4_isogeny_subgroup": {
+            "p": p_f4,
+            "curve_a": f4_curve.a,
+            "curve_b": f4_curve.b,
+            "order": f4_order,
+            "ell": f4_ell,
+            "chain_degree": f4_chain.degree,
+            "nonidentity_probes": f4_nonid,
+            "accepted": f4_acc,
+            "rejected": f4_rej,
+            "cost_on_scaled_10": f4_on.total().cost_scaled_10(),
+        },
+    })
+}
+
+/// Exact genus-2 Jacobian order via Weil's formula `#J(C) = (N_1^2 + N_2)/2 - q`.
+fn genus2_jacobian_order(q: u64, f_coeffs: &[u64]) -> u64 {
+    let mut field = CountedField::new(q).expect("prime");
+    let f = PolyFp::from_coeffs(&field, f_coeffs.to_vec());
+    let mut n1 = 1u64; // P_inf
+    for x in 0..q {
+        let val = f.eval(&mut field, x);
+        if val == 0 {
+            n1 += 1;
+        } else if field.sqrt(val).is_some() {
+            n1 += 2;
+        }
+    }
+    // Count points over F_{q^2} = F_q[w]/(w^2 - d)
+    let d = (2..q)
+        .find(|&c| field.pow(c, (q - 1) / 2) == q - 1)
+        .expect("nqr");
+    let add2 = |a: (u64, u64), b: (u64, u64)| ((a.0 + b.0) % q, (a.1 + b.1) % q);
+    let mul2 = |a: (u64, u64), b: (u64, u64)| {
+        let r0 = (u128::from(a.0) * u128::from(b.0)
+            + u128::from(d) * u128::from(a.1) * u128::from(b.1))
+            % u128::from(q);
+        let r1 = (u128::from(a.0) * u128::from(b.1) + u128::from(a.1) * u128::from(b.0))
+            % u128::from(q);
+        (r0 as u64, r1 as u64)
+    };
+    let mut n2 = 1u64; // P_inf
+    for x0 in 0..q {
+        for x1 in 0..q {
+            let x = (x0, x1);
+            let mut val = (0u64, 0u64);
+            for &c in f.coeffs.iter().rev() {
+                val = add2(mul2(val, x), (c, 0));
+            }
+            if val == (0, 0) {
+                n2 += 1;
+            } else {
+                // val is a square in F_{q^2} iff its norm N(val) = val.0^2 - d*val.1^2 is a square in F_q
+                let nrm = sub_mod(
+                    mul_mod(val.0, val.0, q),
+                    mul_mod(d, mul_mod(val.1, val.1, q), q),
+                    q,
+                );
+                if nrm == 0 || pow_mod(nrm, (q - 1) / 2, q) == 1 {
+                    n2 += 2;
+                }
+            }
+        }
+    }
+    (n1 * n1 + n2) / 2 - q
+}
+
+fn find_f2_pilot_instance(q: u64) -> (HyperellipticCurve, u64, u64, MumfordDivisor, Vec<(u64, u64)>) {
+    for c0 in 1..q {
+        let coeffs = vec![c0, 2, 0, 1, 0, 1];
+        let mut f = CountedField::new(q).expect("prime");
+        let Ok(curve) = HyperellipticCurve::new(&mut f, 2, coeffs.clone()) else {
+            continue;
+        };
+        let order = genus2_jacobian_order(q, &coeffs);
+        let ell = largest_prime_factor(order);
+        let cof = order / ell;
+        if ell < q || cof > 16 || cof.is_multiple_of(ell) {
+            continue;
+        }
+        // Collect affine degree-1 places with canonical y > 0 (excluding 2-torsion y=0 and opposites)
+        let mut places = Vec::new();
+        for x in 0..q {
+            let rhs = curve.f.eval(&mut f, x);
+            if let Some(y) = f.sqrt(rhs) {
+                if y != 0 {
+                    places.push((x, y));
+                }
+            }
+        }
+        if places.len() < 8 {
+            continue;
+        }
+        // Find generator g = [cof]D of exact order ell
+        for &(x, y) in &places {
+            let pt = curve.from_point(&mut f, x, y).expect("pt");
+            let g = curve.scalar_mul(&mut f, cof, &pt).expect("cof");
+            if g != curve.identity() {
+                assert_eq!(curve.scalar_mul(&mut f, ell, &g).expect("ord"), curve.identity());
+                return (curve, order, ell, g, places);
+            }
+        }
+    }
+    panic!("no F2 pilot curve found for q={q}");
+}
+
+/// Solves a 2x4 homogeneous linear system over F_q and returns two independent
+/// basis vectors `(v0, v1)` for the 2-dimensional pencil space (or `None` if rank < 2).
+fn pencil_basis_2x4(field: &mut CountedField, r1: [u64; 4], r2: [u64; 4]) -> Option<([u64; 4], [u64; 4])> {
+    let mut m = [r1, r2];
+    let mut pivots = Vec::new();
+    let mut row = 0;
+    for col in 0..4 {
+        let found = (row..2).find(|&r| m[r][col] != 0);
+        let Some(p) = found else { continue };
+        m.swap(row, p);
+        let inv = field.inverse(m[row][col]).ok()?;
+        for c in col..4 {
+            m[row][c] = field.mul(m[row][c], inv);
+        }
+        for r in 0..2 {
+            if r != row && m[r][col] != 0 {
+                let fac = m[r][col];
+                for c in col..4 {
+                    let prod = field.mul(fac, m[row][c]);
+                    m[r][c] = field.sub(m[r][c], prod);
+                }
+            }
+        }
+        pivots.push(col);
+        row += 1;
+        if row == 2 {
+            break;
+        }
+    }
+    if pivots.len() != 2 {
+        return None;
+    }
+    let free: Vec<usize> = (0..4).filter(|c| !pivots.contains(c)).collect();
+    let mut basis = [[0u64; 4]; 2];
+    for (k, &fc) in free.iter().enumerate() {
+        basis[k][fc] = 1;
+        for (r, &pc) in pivots.iter().enumerate() {
+            basis[k][pc] = field.neg(m[r][fc]);
+        }
+    }
+    Some((basis[0], basis[1]))
+}
+
+fn run_a4_f2_pilot() -> Value {
+    let q = 29u64;
+    let (curve, order, ell, _g, places) = find_f2_pilot_instance(q);
+    let b_len = 8usize.min(places.len());
+    let base = &places[..b_len];
+    let base_map: BTreeMap<u64, (usize, u64)> = base
+        .iter()
+        .enumerate()
+        .map(|(idx, &(x, y))| (x, (idx, y)))
+        .collect();
+    let mut field = CountedField::new(q).expect("q");
+    let base_divs: Vec<MumfordDivisor> = base
+        .iter()
+        .map(|&(x, y)| curve.from_point(&mut field, x, y).expect("div"))
+        .collect();
+    let _ = field.take_ops();
+
+    let mut costs = CostBook::new();
+    let mut total_projective_functions = 0u64;
+    let mut excluded_lower_pole = 0u64;
+    let mut excluded_repeated_zero = 0u64;
+    let mut rejected_nonsplit = 0u64;
+    let mut accepted_rows = 0u64;
+    let mut verified_cantor_rows = 0u64;
+    let mut seen_rows: BTreeSet<Vec<(usize, i8)>> = BTreeSet::new();
+
+    for i in 0..b_len {
+        for j in (i + 1)..b_len {
+            let (x1, y1) = base[i];
+            let (x2, y2) = base[j];
+            let r1 = [1, x1, field.square(x1), y1];
+            let r2 = [1, x2, field.square(x2), y2];
+            let Some((v0, v1)) = pencil_basis_2x4(&mut field, r1, r2) else {
+                continue;
+            };
+            costs.add("setup", cost_from_field_ops(field.take_ops()));
+
+            // Enumerate all q + 1 projective functions [1:lambda] and [0:1] in the pencil
+            for step in 0..=q {
+                total_projective_functions += 1;
+                let mut c = [0u64; 4];
+                if step == q {
+                    c = v1;
+                } else {
+                    for k in 0..4 {
+                        let lv = field.mul(step, v1[k]);
+                        c[k] = field.add(v0[k], lv);
+                    }
+                }
+                // Exclude pole order < 5 (c[3] == 0)
+                if c[3] == 0 {
+                    excluded_lower_pole += 1;
+                    costs.add("probe.rejected", cost_from_field_ops(field.take_ops()));
+                    continue;
+                }
+                // Normalize c[3] = 1 so function is h(x) + y = 0, norm = h(x)^2 - f(x) (degree 5)
+                let inv_c3 = field.inverse(c[3]).expect("nonzero c3");
+                let h0 = field.mul(c[0], inv_c3);
+                let h1 = field.mul(c[1], inv_c3);
+                let h2 = field.mul(c[2], inv_c3);
+                let h_poly = PolyFp::from_coeffs(&field, vec![h0, h1, h2]);
+                let h2_poly = h_poly.mul(&mut field, &h_poly);
+                let norm = h2_poly.sub(&mut field, &curve.f);
+                let neg_x1 = field.neg(x1);
+                let factor1 = PolyFp::from_coeffs(&field, vec![neg_x1, 1]);
+                let neg_x2 = field.neg(x2);
+                let factor2 = PolyFp::from_coeffs(&field, vec![neg_x2, 1]);
+                let pair_poly = factor1.mul(&mut field, &factor2);
+                let (res, rem) = norm.div_rem(&mut field, &pair_poly).expect("div");
+                assert!(rem.is_zero(), "prescribed zeros must divide norm");
+                let res_monic = res.monic(&mut field).expect("monic");
+                if res_monic.degree() != Some(3) {
+                    excluded_lower_pole += 1;
+                    costs.add("probe.rejected", cost_from_field_ops(field.take_ops()));
+                    continue;
+                }
+                // Exclude repeated zeros: gcd(res, res') != 1 or root in {x1, x2}
+                let dres = res_monic.derivative(&mut field);
+                let g = PolyFp::gcd(&mut field, &res_monic, &dres).expect("gcd");
+                if g.degree() != Some(0)
+                    || res_monic.eval(&mut field, x1) == 0
+                    || res_monic.eval(&mut field, x2) == 0
+                {
+                    excluded_repeated_zero += 1;
+                    costs.add("probe.rejected", cost_from_field_ops(field.take_ops()));
+                    continue;
+                }
+                // Factor residual cubic over F_q and test splitting over B
+                let roots = res_monic.roots_fp(&mut field).expect("roots");
+                if roots.len() == 3 && roots.iter().all(|rx| base_map.contains_key(rx)) {
+                    let mut row: Vec<(usize, i8)> = vec![(i, 1), (j, 1)];
+                    for &rx in &roots {
+                        let (idx, by) = base_map[&rx];
+                        let h_rx = h_poly.eval(&mut field, rx);
+                        let y_val = field.neg(h_rx);
+                        let sign = if y_val == by { 1i8 } else { -1i8 };
+                        row.push((idx, sign));
+                    }
+                    row.sort_unstable();
+                    costs.add("probe.accepted", cost_from_field_ops(field.take_ops()));
+                    if seen_rows.insert(row.clone()) {
+                        accepted_rows += 1;
+                        // Cantor soundness verification: sum sign * P_idx == O in J(C)
+                        let mut acc = curve.identity();
+                        for &(idx, sign) in &row {
+                            let term = if sign > 0 {
+                                base_divs[idx].clone()
+                            } else {
+                                curve.neg(&mut field, &base_divs[idx]).expect("neg")
+                            };
+                            acc = curve.add(&mut field, &acc, &term).expect("add");
+                        }
+                        assert_eq!(acc, curve.identity(), "A4 RR row must sum to O in J(C)");
+                        verified_cantor_rows += 1;
+                        costs.add("verify", cost_from_field_ops(field.take_ops()));
+                    }
+                } else {
+                    rejected_nonsplit += 1;
+                    costs.add("probe.rejected", cost_from_field_ops(field.take_ops()));
+                }
+            }
+        }
+    }
+
+    json!({
+        "arm": "A4",
+        "presentation": "F2 (d=5, r=2), kappa_eff = 3",
+        "status": "PILOT-OK",
+        "q": q,
+        "jacobian_order": order,
+        "ell": ell,
+        "base_width": b_len,
+        "total_projective_functions": total_projective_functions,
+        "excluded_lower_pole": excluded_lower_pole,
+        "excluded_repeated_zero": excluded_repeated_zero,
+        "rejected_nonsplit": rejected_nonsplit,
+        "accepted_distinct_rows": accepted_rows,
+        "verified_cantor_rows": verified_cantor_rows,
+        "cost_total_scaled_10": costs.total().cost_scaled_10(),
+        "scope": "pilot F2 (5,2) Riemann-Roch pencil enumeration with full exclusion and Cantor verification; toy size only",
+    })
+}
+
+fn run_a6_native_velu_pilot() -> Value {
+    let p = 1009u64;
+    let mut field = CountedField::new(p).expect("p=1009");
+    let (source, order, ell, chain) = (1..200u64)
+        .find_map(|b| {
+            let mut ff = CountedField::new(p).ok()?;
+            let c = ShortWeierstrass::new(&mut ff, 0, b).ok()?;
+            let ord = count_ec_fp_order(p, 0, b);
+            let ell = largest_prime_factor(ord);
+            if ell <= 40 || (ord / ell).is_multiple_of(ell) || !ord.is_multiple_of(6) {
+                return None;
+            }
+            let two_roots = find_rational_two_torsion(&mut ff, c).ok()?;
+            let r2 = *two_roots.first()?;
+            let s1 = TwoIsogenyCertificate::new(&mut ff, c, r2).ok()?;
+            let three_pts = find_rational_three_torsion(&mut ff, s1.destination).ok()?;
+            let t3 = *three_pts.first()?;
+            let s2 = ThreeIsogenyCertificate::new(&mut ff, s1.destination, t3).ok()?;
+            let ch = IsogenyChain::new(&mut ff, vec![IsogenyStep::Deg2(s1), IsogenyStep::Deg3(s2)])
+                .ok()?;
+            Some((c, ord, ell, ch))
+        })
+        .expect("native Velu pilot curve");
+
+    let g = find_ec_generator(&mut field, source, order, ell);
+    let _ = field.take_ops();
+
+    // Build explicit dual chain and full transport certificate
+    let dual = chain.dual(&mut field).expect("dual chain");
+    assert_eq!(gcd(chain.degree, ell), 1);
+    let deg_inv = inv_mod(chain.degree % ell, ell);
+
+    // Coordinate-only natural target h (T2 hash-to-group via try-and-increment + cofactor clear)
+    let cof = order / ell;
+    let mut t2_stream = rng("pilot/F4/A6/t2-target");
+    let h = loop {
+        let x = uniform_nonzero(&mut t2_stream, p);
+        let rhs = source.rhs(&mut field, x).expect("rhs");
+        if let Some(y) = field.sqrt(rhs) {
+            let pt = source
+                .scalar_mul(&mut field, cof, Point::Affine { x, y })
+                .expect("cof");
+            if pt != Point::Infinity {
+                break pt;
+            }
+        }
+    };
+    let _ = field.take_ops();
+
+    let mut transport_setup = Cost::default();
+    let g_dest = chain.map(&mut field, g).expect("Phi(g)");
+    let h_dest = chain.map(&mut field, h).expect("Phi(h)");
+    assert_ne!(g_dest, Point::Infinity);
+    assert_eq!(
+        chain
+            .destination()
+            .scalar_mul(&mut field, ell, g_dest)
+            .expect("[ell]g'"),
+        Point::Infinity
+    );
+    // Verify Phi_hat(Phi(g)) == [deg]g and transported predicate M'(z') = M([deg^-1]Phi_hat(z'))
+    let back_g = dual.map(&mut field, g_dest).expect("dual(g')");
+    assert_eq!(back_g, source.scalar_mul(&mut field, chain.degree, g).expect("deg*g"));
+    let back_h = dual.map(&mut field, h_dest).expect("dual(h')");
+    assert_eq!(back_h, source.scalar_mul(&mut field, chain.degree, h).expect("deg*h"));
+    let pullback_h = source.scalar_mul(&mut field, deg_inv, back_h).expect("pullback");
+    assert_eq!(pullback_h, h, "transported predicate M'(h') = M(h) exact");
+    transport_setup.add(cost_from_field_ops(field.take_ops()));
+
+    let key_pt = |pt: &Point| match *pt {
+        Point::Infinity => u64::MAX,
+        Point::Affine { x, y } => (x << 32) ^ y,
+    };
+
+    // Destination-side solve on E' (coordinate-only, no access to scalar!)
+    let dest_curve = chain.destination();
+    let (x_dest, ok_dest, steps_dest, mut dest_costs) = rho_solve_generic(
+        ell,
+        g_dest,
+        h_dest,
+        "pilot/F4/A6/rho-dest",
+        true,
+        |a, b, cost| {
+            let mut f = CountedField::new(p).unwrap();
+            let out = dest_curve.add(&mut f, *a, *b).unwrap();
+            cost.add(cost_from_field_ops(f.take_ops()));
+            out
+        },
+        |a, cost| {
+            let mut f = CountedField::new(p).unwrap();
+            let out = dest_curve.neg(&mut f, *a).unwrap();
+            cost.add(cost_from_field_ops(f.take_ops()));
+            out
+        },
+        |k, a, cost| {
+            let mut f = CountedField::new(p).unwrap();
+            let out = dest_curve.scalar_mul(&mut f, k, *a).unwrap();
+            cost.add(cost_from_field_ops(f.take_ops()));
+            out
+        },
+        key_pt,
+    );
+    // Pull back x_dest to source group E and verify [x_dest]g == h in source group!
+    let mut pb_verify = Cost::default();
+    let mut vf = CountedField::new(p).unwrap();
+    let source_check = source.scalar_mul(&mut vf, x_dest, g).unwrap() == h;
+    pb_verify.add(cost_from_field_ops(vf.take_ops()));
+    assert!(ok_dest && source_check);
+    dest_costs.add("setup", transport_setup);
+    dest_costs.add("verify", pb_verify);
+
+    // Matched source-side solve on E directly (same target h)
+    let (x_src, ok_src, steps_src, src_costs) = rho_solve_generic(
+        ell,
+        g,
+        h,
+        "pilot/F4/A6/rho-src",
+        true,
+        |a, b, cost| {
+            let mut f = CountedField::new(p).unwrap();
+            let out = source.add(&mut f, *a, *b).unwrap();
+            cost.add(cost_from_field_ops(f.take_ops()));
+            out
+        },
+        |a, cost| {
+            let mut f = CountedField::new(p).unwrap();
+            let out = source.neg(&mut f, *a).unwrap();
+            cost.add(cost_from_field_ops(f.take_ops()));
+            out
+        },
+        |k, a, cost| {
+            let mut f = CountedField::new(p).unwrap();
+            let out = source.scalar_mul(&mut f, k, *a).unwrap();
+            cost.add(cost_from_field_ops(f.take_ops()));
+            out
+        },
+        key_pt,
+    );
+    assert!(ok_src && x_src == x_dest);
+
+    json!({
+        "arm": "A6(i)-native-velu-pilot",
+        "status": "PILOT-COMPLETE",
+        "p": p,
+        "source_curve": {"a": source.a, "b": source.b},
+        "destination_curve": {"a": dest_curve.a, "b": dest_curve.b},
+        "chain_steps": chain.steps.len(),
+        "chain_degree": chain.degree,
+        "dual_verified": true,
+        "ell": ell,
+        "recovered_x_source": x_src,
+        "recovered_x_destination": x_dest,
+        "identical_x": x_src == x_dest,
+        "source_group_verified": source_check,
+        "steps_source_rho": steps_src,
+        "steps_dest_rho": steps_dest,
+        "source_total_cost_scaled_10": src_costs.total().cost_scaled_10(),
+        "transported_total_cost_scaled_10": dest_costs.total().cost_scaled_10(),
+        "transport_setup_cost_scaled_10": transport_setup.cost_scaled_10(),
+        "scope": "native 2/3-isogeny chain with explicit dual and destination-side B3 solve + source pullback; toy p=1009 only",
+    })
+}
+
+fn run_f1_f5_pilot_ladders() -> Value {
+    // F1 pilot: safe-prime p = 2*ell + 1, ell in {509, 1019}
+    let mut f1_rows = Vec::new();
+    for &ell in &[509u64, 1019] {
+        let p = 2 * ell + 1;
+        let g = (2..p)
+            .map(|c| pow_mod(c, 2, p))
+            .find(|&v| v != 1 && pow_mod(v, ell, p) == 1)
+            .expect("F1 gen");
+        let mut s = rng(&format!("pilot/F1/{ell}/t2"));
+        let h_raw = uniform_nonzero(&mut s, p);
+        let h = pow_mod(h_raw, 2, p); // T2 cofactor-cleared
+        let (x, ok, steps, costs) = rho_solve_generic(
+            ell,
+            g,
+            h,
+            &format!("pilot/F1/{ell}/rho"),
+            false,
+            |a, b, c| {
+                c.mul += 1;
+                c.gop += 1;
+                mul_mod(*a, *b, p)
+            },
+            |a, c| {
+                c.wop += 1;
+                inv_mod(*a, p)
+            },
+            |k, a, c| counted_pow(*a, k, p, c),
+            |a| *a,
+        );
+        assert!(ok && pow_mod(g, x, p) == h);
+        f1_rows.push(json!({
+            "p": p,
+            "ell": ell,
+            "target_type": "T2",
+            "verified": true,
+            "rho_steps": steps,
+            "rho_cost_scaled_10": costs.total().cost_scaled_10(),
+        }));
+    }
+
+    // F2 pilot: genus-2 J(C)/F_q for q in {29, 43} with matched B3 rho (plain vs G2)
+    let mut f2_rows = Vec::new();
+    for &q in &[29u64, 43] {
+        let (curve, order, ell, g, places) = find_f2_pilot_instance(q);
+        let cof = order / ell;
+        let mut f = CountedField::new(q).unwrap();
+        let h_pt = curve
+            .from_point(&mut f, places[places.len() - 1].0, places[places.len() - 1].1)
+            .unwrap();
+        let h = curve.scalar_mul(&mut f, cof, &h_pt).unwrap();
+        assert_ne!(h, curve.identity());
+        let key_div = |d: &MumfordDivisor| {
+            let mut acc = 0u64;
+            for &c in &d.u {
+                acc = acc.wrapping_mul(131).wrapping_add(c);
+            }
+            for &c in &d.v {
+                acc = acc.wrapping_mul(257).wrapping_add(c);
+            }
+            acc
+        };
+        let (x_plain, ok_p, steps_p, cost_p) = rho_solve_generic(
+            ell,
+            g.clone(),
+            h.clone(),
+            &format!("pilot/F2/{q}/rho-plain"),
+            false,
+            |a, b, cost| {
+                let mut ff = CountedField::new(q).unwrap();
+                let out = curve.add(&mut ff, a, b).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            |a, cost| {
+                let mut ff = CountedField::new(q).unwrap();
+                let out = curve.neg(&mut ff, a).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            |k, a, cost| {
+                let mut ff = CountedField::new(q).unwrap();
+                let out = curve.scalar_mul(&mut ff, k, a).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            key_div,
+        );
+        let (x_g2, ok_g2, steps_g2, cost_g2) = rho_solve_generic(
+            ell,
+            g.clone(),
+            h.clone(),
+            &format!("pilot/F2/{q}/rho-g2"),
+            true,
+            |a, b, cost| {
+                let mut ff = CountedField::new(q).unwrap();
+                let out = curve.add(&mut ff, a, b).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            |a, cost| {
+                let mut ff = CountedField::new(q).unwrap();
+                let out = curve.neg(&mut ff, a).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            |k, a, cost| {
+                let mut ff = CountedField::new(q).unwrap();
+                let out = curve.scalar_mul(&mut ff, k, a).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            key_div,
+        );
+        assert!(ok_p && ok_g2 && x_plain == x_g2);
+        f2_rows.push(json!({
+            "q": q,
+            "order": order,
+            "ell": ell,
+            "verified": true,
+            "rho_plain_steps": steps_p,
+            "rho_plain_cost_scaled_10": cost_p.total().cost_scaled_10(),
+            "rho_g2_steps": steps_g2,
+            "rho_g2_cost_scaled_10": cost_g2.total().cost_scaled_10(),
+        }));
+    }
+
+    // F4 pilot: prime-field E/F_p (j=0 p=1009, j=1728 p=1013) plain vs G2 rho
+    let mut f4_rows = Vec::new();
+    for &(label, p, a, b) in &[("j0", 1009u64, 0u64, 1u64), ("j1728", 1013u64, 1u64, 0u64)] {
+        let mut f = CountedField::new(p).unwrap();
+        let curve = ShortWeierstrass::new(&mut f, a, b).unwrap();
+        let order = count_ec_fp_order(p, a, b);
+        let ell = largest_prime_factor(order);
+        let g = find_ec_generator(&mut f, curve, order, ell);
+        let cof = order / ell;
+        let mut st = rng(&format!("pilot/F4/{label}/t2"));
+        let h = loop {
+            let x = uniform_nonzero(&mut st, p);
+            let rhs = curve.rhs(&mut f, x).unwrap();
+            if let Some(y) = f.sqrt(rhs) {
+                let pt = curve.scalar_mul(&mut f, cof, Point::Affine { x, y }).unwrap();
+                if pt != Point::Infinity {
+                    break pt;
+                }
+            }
+        };
+        let key_pt = |pt: &Point| match *pt {
+            Point::Infinity => u64::MAX,
+            Point::Affine { x, y } => (x << 32) ^ y,
+        };
+        let (xp, okp, sp, cp) = rho_solve_generic(
+            ell,
+            g,
+            h,
+            &format!("pilot/F4/{label}/rho-plain"),
+            false,
+            |u, v, cost| {
+                let mut ff = CountedField::new(p).unwrap();
+                let out = curve.add(&mut ff, *u, *v).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            |u, cost| {
+                let mut ff = CountedField::new(p).unwrap();
+                let out = curve.neg(&mut ff, *u).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            |k, u, cost| {
+                let mut ff = CountedField::new(p).unwrap();
+                let out = curve.scalar_mul(&mut ff, k, *u).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            key_pt,
+        );
+        let (xg, okg, sg, cg) = rho_solve_generic(
+            ell,
+            g,
+            h,
+            &format!("pilot/F4/{label}/rho-g2"),
+            true,
+            |u, v, cost| {
+                let mut ff = CountedField::new(p).unwrap();
+                let out = curve.add(&mut ff, *u, *v).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            |u, cost| {
+                let mut ff = CountedField::new(p).unwrap();
+                let out = curve.neg(&mut ff, *u).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            |k, u, cost| {
+                let mut ff = CountedField::new(p).unwrap();
+                let out = curve.scalar_mul(&mut ff, k, *u).unwrap();
+                cost.add(cost_from_field_ops(ff.take_ops()));
+                out
+            },
+            key_pt,
+        );
+        assert!(okp && okg && xp == xg);
+        f4_rows.push(json!({
+            "label": label,
+            "p": p,
+            "order": order,
+            "ell": ell,
+            "verified": true,
+            "rho_plain_steps": sp,
+            "rho_plain_cost_scaled_10": cp.total().cost_scaled_10(),
+            "rho_g2_steps": sg,
+            "rho_g2_cost_scaled_10": cg.total().cost_scaled_10(),
+        }));
+    }
+
+    // F5 pilot: genus-3 J(C)/F_13, y^2 = x^7 + x + 1, exact prime subgroup via Cantor + matched B3 rho
+    let q5 = 13u64;
+    let mut f5 = CountedField::new(q5).unwrap();
+    let c5 = HyperellipticCurve::new(&mut f5, 3, vec![1, 1, 0, 0, 0, 0, 0, 1]).unwrap();
+    let base_pt5 = c5.from_point(&mut f5, 0, 1).unwrap();
+    // Compute exact order of base_pt5 in J(C) directly by small BSGS (order <= (sqrt(11)+1)^6 < 16000)
+    let mut cur5 = c5.identity();
+    let mut ord5 = 0u64;
+    for k in 1..=20_000u64 {
+        cur5 = c5.add(&mut f5, &cur5, &base_pt5).unwrap();
+        if cur5 == c5.identity() {
+            ord5 = k;
+            break;
+        }
+    }
+    let ell5 = largest_prime_factor(ord5);
+    let g5 = c5.scalar_mul(&mut f5, ord5 / ell5, &base_pt5).unwrap();
+    assert_ne!(g5, c5.identity());
+    let mut s5 = rng("pilot/F5/11/t1");
+    let x5_true = uniform_nonzero(&mut s5, ell5);
+    let h5 = c5.scalar_mul(&mut f5, x5_true, &g5).unwrap();
+    let key_div5 = |d: &MumfordDivisor| {
+        let mut acc = 0u64;
+        for &c in &d.u {
+            acc = acc.wrapping_mul(131).wrapping_add(c);
+        }
+        for &c in &d.v {
+            acc = acc.wrapping_mul(257).wrapping_add(c);
+        }
+        acc
+    };
+    let (x5_rec, ok5, steps5, cost5) = rho_solve_generic(
+        ell5,
+        g5,
+        h5,
+        "pilot/F5/11/rho-g2",
+        true,
+        |u, v, cost| {
+            let mut ff = CountedField::new(q5).unwrap();
+            let out = c5.add(&mut ff, u, v).unwrap();
+            cost.add(cost_from_field_ops(ff.take_ops()));
+            out
+        },
+        |u, cost| {
+            let mut ff = CountedField::new(q5).unwrap();
+            let out = c5.neg(&mut ff, u).unwrap();
+            cost.add(cost_from_field_ops(ff.take_ops()));
+            out
+        },
+        |k, u, cost| {
+            let mut ff = CountedField::new(q5).unwrap();
+            let out = c5.scalar_mul(&mut ff, k, u).unwrap();
+            cost.add(cost_from_field_ops(ff.take_ops()));
+            out
+        },
+        key_div5,
+    );
+    assert!(ok5 && x5_rec == x5_true);
+
+    json!({
+        "status": "PILOT-LADDERS-OK",
+        "scope": "toy/pilot sizes only; no asymptotic, slope, exponent, or holdout G0-G5 claim",
+        "F1": f1_rows,
+        "F2": f2_rows,
+        "F4": f4_rows,
+        "F5": {
+            "q": q5,
+            "point_order": ord5,
+            "ell": ell5,
+            "verified": true,
+            "rho_g2_steps": steps5,
+            "rho_g2_cost_scaled_10": cost5.total().cost_scaled_10(),
+        },
+    })
+}
+
 fn diagnostics() -> Value {
     let registry = Registry::fixture();
     json!({
@@ -1513,6 +2750,13 @@ fn diagnostics() -> Value {
             run_a5(&registry, 6, 2),
             a6_diagnostic(&registry),
         ],
+        "pilot_controls": {
+            "C0": run_c0_pin(),
+            "A3": run_a3_controls(),
+            "A4": run_a4_f2_pilot(),
+            "A6_native_velu": run_a6_native_velu_pilot(),
+            "F1_F5_pilots": run_f1_f5_pilot_ladders(),
+        },
         "implementation_matrix": {
             "all_gated_rows": "NOT IMPLEMENTED",
             "A6(i)": "NOT IMPLEMENTED; scalar known-answer smoke is not an isogeny implementation",
@@ -1604,6 +2848,7 @@ fn main() {
     let registry = Registry::fixture();
     match env::args().nth(1).as_deref() {
         None => println!("{}", serde_json::to_string_pretty(&diagnostics()).unwrap()),
+        Some("compact") => println!("{}", serde_json::to_string(&diagnostics()).unwrap()),
         Some("registry") => println!(
             "{}",
             serde_json::to_string_pretty(&registry.json()).unwrap()
@@ -1905,5 +3150,81 @@ mod tests {
         assert!(!counters.is_empty());
         assert!(hashes.iter().all(|entry| entry["replay_match"] == true));
         assert!(counters.iter().all(|entry| entry["replay_match"] == true));
+    }
+
+    #[test]
+    fn c0_pin_replays_exact_dec14_formula() {
+        let report = run_c0_pin();
+        assert_eq!(report["status"], "PIN-REPLAY-OK", "{report}");
+        assert_eq!(
+            report["merge_commit"],
+            "3f3c426fb4a77223c28356f7b569b2954214ca5f"
+        );
+        let cells = report["cells"].as_array().unwrap();
+        assert_eq!(cells.len(), 4);
+        assert!(cells.iter().all(|c| c["within_tolerance"] == true));
+    }
+
+    #[test]
+    fn a3_trace_zero_and_isogeny_subgroup_controls_pass() {
+        let report = run_a3_controls();
+        assert_eq!(report["status"], "PILOT-CONTROL-OK", "{report}");
+        assert_eq!(report["f3t_trace_zero"]["accepted"], 32);
+        assert_eq!(report["f3t_trace_zero"]["rejected"], 0);
+        assert!(
+            report["f3t_trace_zero"]["cost_on_scaled_10"]
+                .as_u64()
+                .unwrap()
+                > report["f3t_trace_zero"]["cost_off_scaled_10"]
+                    .as_u64()
+                    .unwrap()
+        );
+        assert_eq!(report["f4_isogeny_subgroup"]["accepted"], 0);
+        assert_eq!(report["f4_isogeny_subgroup"]["rejected"], 32);
+        assert_eq!(report["f4_isogeny_subgroup"]["chain_degree"], 6);
+    }
+
+    #[test]
+    fn a4_f2_riemann_roch_pencil_verifies_cantor_rows() {
+        let report = run_a4_f2_pilot();
+        assert_eq!(report["status"], "PILOT-OK", "{report}");
+        assert!(report["total_projective_functions"].as_u64().unwrap() > 0);
+        assert!(report["excluded_lower_pole"].as_u64().unwrap() > 0);
+        assert_eq!(
+            report["accepted_distinct_rows"],
+            report["verified_cantor_rows"]
+        );
+    }
+
+    #[test]
+    fn a6_native_velu_chain_solves_and_pulls_back_to_source() {
+        let report = run_a6_native_velu_pilot();
+        assert_eq!(report["status"], "PILOT-COMPLETE", "{report}");
+        assert_eq!(report["chain_degree"], 6);
+        assert_eq!(report["dual_verified"], true);
+        assert_eq!(report["identical_x"], true);
+        assert_eq!(report["source_group_verified"], true);
+    }
+
+    #[test]
+    fn f1_f5_pilot_ladders_verify_matched_rho() {
+        let report = run_f1_f5_pilot_ladders();
+        assert_eq!(report["status"], "PILOT-LADDERS-OK", "{report}");
+        assert!(report["F1"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|r| r["verified"] == true));
+        assert!(report["F2"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|r| r["verified"] == true));
+        assert!(report["F4"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|r| r["verified"] == true));
+        assert_eq!(report["F5"]["verified"], true);
     }
 }
