@@ -349,6 +349,82 @@ mod tests {
         );
     }
 
+    /// Headroom measurement (2026-12-21): every subgroup point is a double
+    /// (odd-order group), and x(2P) has absolute trace 0, so every
+    /// factor-base x-coordinate must have even Hamming weight in the
+    /// type-II ONB (trace = parity). Hence Hamming-weight-3 bases are
+    /// empty by parity and HW-4 is the next rung above HW-2. Also samples
+    /// canonical HW-4 representatives and measures the subgroup-acceptance
+    /// rate, which sizes B for the HW-4 rung.
+    #[test]
+    fn headroom_hw_parity_and_hw4_acceptance() {
+        use std::collections::BTreeSet;
+        let (curve, _target, base) = validated_profile().expect("exact ECC2K-130 profile");
+        let basis = CheckpointBasis::new().expect("basis");
+        let mut odd = 0usize;
+        for p in &base.points {
+            if let BinaryPoint::Affine { x, .. } = p {
+                if basis.to_coordinates(x).unwrap().count_ones() % 2 == 1 {
+                    odd += 1;
+                }
+            }
+        }
+        assert_eq!(odd, 0, "subgroup points must have even-HW x in the ONB");
+
+        // Sample canonical HW-4 representatives: random 4-subsets of
+        // {0..131}, reduced under Frobenius rotation, deduped.
+        let onb = Onb::new(DEGREE);
+        let conversion = CheckpointBasis::new().expect("basis");
+        let mut seen = BTreeSet::new();
+        let mut reps: Vec<BigUint> = Vec::new();
+        let mut state: u64 = 0x9E3779B97F4A7C15;
+        let mut next = || {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            state
+        };
+        while reps.len() < 2000 {
+            let mut bits = [0u32; 4];
+            for b in &mut bits {
+                *b = (next() % u64::from(DEGREE)) as u32;
+            }
+            bits.sort_unstable();
+            if bits.iter().collect::<BTreeSet<_>>().len() < 4 {
+                continue;
+            }
+            let mut coord = BigUint::zero();
+            for &b in &bits {
+                coord.set_bit(u64::from(b), true);
+            }
+            let canon = canonical_frobenius_coordinate(&coord, &onb);
+            if seen.insert(canon.clone()) {
+                reps.push(canon);
+            }
+        }
+        let (mut accepted, mut on_curve) = (0usize, 0usize);
+        for coord in &reps {
+            let Ok(x) = conversion.from_coordinates(coord) else { continue };
+            let pts = points_with_x(&curve.curve, &x);
+            if pts.is_empty() {
+                continue;
+            }
+            on_curve += 1;
+            if curve.mul(&pts[0], &curve.subgroup_order) == BinaryPoint::Infinity {
+                accepted += 1;
+            }
+        }
+        println!(
+            "HW4 sample: reps={} on_curve={} subgroup_accepted={} rate={:.4}",
+            reps.len(),
+            on_curve,
+            accepted,
+            accepted as f64 / on_curve.max(1) as f64
+        );
+        // Sanity only: the rate is a measurement, not a theorem.
+        assert!(accepted > 0 && accepted < on_curve);
+    }
+
     #[test]
     fn exact_curve_target_and_factor_base_validate_natively() {
         let (curve, target, base) = validated_profile().expect("exact ECC2K-130 profile");

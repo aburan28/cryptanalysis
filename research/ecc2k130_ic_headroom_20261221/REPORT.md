@@ -1,0 +1,116 @@
+# ECC2K-130 index calculus: how much is the existing code maxed out?
+
+Date: 2026-12-21. Branch: `research/ecc2k130-ic-headroom-20261221`.
+Question: the Rust IC code in `suite/src/cryptanalysis/` is good — what
+limits it, and how far is it from sub-ρ (total cost < 2^65 group operations)
+for ECC2K-130? This is a measurement + cost-model note, not a speedup
+claim. No DLP was solved; nothing here is a `PCC-*` claim.
+
+## Verdict
+
+**The implementation is not the bottleneck. The factor-base / decomposition
+tradeoff is.** At toy degrees every measured phase (selection, linear
+algebra conversion, oracle refutation) is cheap and scales gently. At 131
+the shipped HW-2 / 3-point campaign is ~49 bits above ρ in total cost
+because its hit rate is 2^-96.8 per probe. The only rung in the cost
+model that crosses below 2^65 is HW-6 / m=4, and that rung needs a
+decomposition oracle that does not exist in the codebase: the pair-table
+route needs 7×10^13 pair-orbits of storage, and the algebraic oracle
+(Gröebner/SAT) has never been measured on ONB-sparse bases. Sub-ρ for
+ECC2K-130 is therefore an oracle problem, not an engineering-polish
+problem.
+
+## Why 131 is structurally hard
+
+- 131 is prime and `ord_131(2) = 130`, so there is no nontrivial
+  Frobenius-invariant subspace and no nontrivial subfield factor base.
+  The general `build_frobenius_factor_base` ladder in
+  `koblitz_scaling_bench` stops being useful: ℓ stays ≤ 6 only because
+  the ladder n ≤ 63 has small `ord_n(2)`.
+- Every subgroup point is a double (odd-order group) and `x(2P)` has
+  absolute trace 0. In the type-II ONB, trace = Hamming-weight parity,
+  so **every factor-base x-coordinate has even Hamming weight**.
+  Hamming-weight-3 bases are empty by parity; HW-4 is the next rung
+  above the shipped HW-2 base. Verified by the new test
+  `headroom_hw_parity_and_hw4_acceptance` (0 odd-HW x among all 3,668
+  base points).
+
+## Measured state of the shipped campaign
+
+- `ecc2k130_index_calculus.rs`: HW-2 base, 14 Frobenius orbits,
+  3,668 signed points, validated against the published curve/target.
+- `ecc2k130_search.rs`: 3-point decomposition by SQLite pair-table
+  lookup over those 3,668 points; probes are uniform `[a]G + [b]Q`
+  (SHAKE-256 stream). Hit rate = C(3668,3)/2^129.7 ≈ **2^-96.8**.
+  ~30 relations for the 14 unknowns ⇒ ~2^101.7 probes, ~2^113.5
+  group operations including the per-probe table scan. Dead by ~49
+  bits. (The per-probe SQLite scan cost itself was not measured: no
+  campaign DB exists on this host.)
+
+## Measured next rung: HW-4
+
+New test samples canonical HW-4 representatives (random 4-subsets,
+reduced under Frobenius rotation):
+
+```
+HW4 sample: reps=2000 on_curve=986 subgroup_accepted=502 rate=0.5091
+```
+
+C(131,4)/131 = 89,440 canonical reps ⇒ ~49.3% on curve ⇒ ~51%
+in subgroup ⇒ **~22,400 orbits, B ≈ 5.9M signed points**. With an
+orbit-pair table (251M pair-orbits, ~8 GiB — feasible) and m=4, the
+model gives hit 2^-44.3, ~2^59.8 probes for ~45k relations, total
+~2^82.3 — still **17 bits above ρ**. HW-4 alone does not close it.
+
+## Toy-scale phase measurements (existing benches, this host)
+
+- `koblitz_phase_prices 53 15000`: one batched group addition
+  = 21.32 ns; selection of 144 orbits cost 431,871 group additions
+  total; LA multiply-add conversion = 0.34 group additions. Selection
+  and LA are not the wall at toy scale.
+- `koblitz_decompose_bench` (Frobenius-subspace Gröbner oracle):
+  n=15 m=3: 9.6 ms / 8 targets, 0 found; n=31 m=3: 427 ms / 8 targets,
+  125M word ops; n=15 m=4: 19.9 ms. At n=31 m=4 the system builder
+  returns `None` (budget guard trips, 0 F4 calls) — the oracle has a
+  hard applicability wall before it has a speed wall.
+- `koblitz_scaling_bench`: first-fall degree stays 2–3 on the ladder;
+  vars = m·ℓ + (m−2)·n, so cost growth is driven by the chaining
+  term, not by ℓ.
+
+## Cost model (hit rate = C(B,m)/r, r ≈ 2^129.7)
+
+| rung | B | m | hit/probe | probes | total (group ops) | vs ρ |
+|---|---:|---:|---:|---:|---:|---:|
+| HW-2 (shipped) | 3,668 | 3 | 2^-96.8 | 2^101.7 | 2^113.5 | +48.5 bits |
+| HW-2 | 3,668 | 4 | 2^-86.9 | 2^91.8 | 2^103.7 | +38.7 bits |
+| HW-4 (measured) | 5.9M | 3 | 2^-64.8 | 2^80.3 | 2^102.8 | +37.8 bits |
+| HW-4 (measured) | 5.9M | 4 | 2^-44.3 | 2^59.8 | 2^82.3 | +17.3 bits |
+| HW-6 (extrap.) | 3.1B | 3 | 2^-37.7 | 2^61.2 | 2^92.7 | +27.7 bits |
+| HW-6 (extrap.) | 3.1B | 4 | 2^-8.2 | 2^31.7 | 2^63.2 | **−1.8 bits** |
+
+Per-probe cost in the table is one B-length scan (pair/orbit-pair
+lookup). HW-6 numbers extrapolate the measured HW-4 acceptance rates
+(49% on curve, 51% subgroup) to C(131,6)/131 = 47.7M canonical reps.
+
+## What would actually move the goal
+
+1. **An m=4 decomposition oracle for ONB-sparse bases** whose
+   per-probe cost is ≪ B. The HW-6/m=4 row is the only sub-ρ row,
+   and it is only sub-ρ *if* the oracle is cheaper than a B-scan
+   without a 7×10^13-entry pair table. The Oct SAT work
+   (`experiments/ecc2k130-ic-goal-20260929/`, W15 gates) censored at
+   592 s per single query — never measured as a per-probe oracle
+   cost at toy scale. This is the missing experiment.
+2. Measure the HW-4 orbit-pair-table probe cost at 131 (build the
+   251M-entry table, time `find_in_snapshot`-style lookup) to confirm
+   the 2^82.3 projection is a scan-cost problem, not a storage
+   problem — i.e. confirm HW-4/m=4 is a dead end before spending on it.
+3. Only if (1) shows an oracle with per-probe cost ≤ ~2^25 ops at
+   toy scales: build the HW-4 (then HW-6) base generator generalising
+   `hamming_weight_two_factor_base` to even weight w, with the
+   canonical-representative census done exhaustively (89k reps is
+   cheap; 47.7M reps needs the fast subgroup test).
+
+Until (1) exists, further optimisation of the HW-2 campaign, the
+pair-table scan, or the LA phase cannot change the verdict: they
+optimise a 2^-97 hit rate.
