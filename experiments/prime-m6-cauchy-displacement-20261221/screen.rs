@@ -59,7 +59,7 @@ fn run_arm(p:u64,a:u64,b:u64,order:u64,name:&str,start:u64,targs:&[Pt]) {
     let fb_set:HashSet<Pt>=fb.iter().copied().collect();let x_set:HashSet<u64>=xroots.iter().copied().collect();
     let negs:Vec<Pt>=fb.iter().map(|&q|build.neg(Some(q)).unwrap()).collect();let build_ops=build.counts();
     let mut candidate=F::new(p,a,b);let mut direct=F::new(p,a,b);let mut ranks=F::new(p,a,b);let mut verify=F::new(p,a,b);
-    let mut total_hits=0_u64;let mut zeros=0_u64;let mut wrong_sign=0_u64;let mut infinity=0_u64;let mut collision=0_u64;
+    let mut total_hits=0_u64;let mut zeros=0_u64;let mut wrong_sign=0_u64;let mut infinity=0_u64;let mut collision=0_u64;let mut collision_infty=0_u64;let mut collision_double=0_u64;let mut collision_hzero=0_u64;let mut collision_false=0_u64;
     let mut rn_min=n;let mut rn_max=0;let mut rh_min=n;let mut rh_max=0;let mut rh_sum=0_usize;let mut row_repeats=0_u64;
     for (ti,&q) in targs.iter().enumerate(){let cbefore=candidate.counts();let dbefore=direct.counts();let rbefore=ranks.counts();
         let crow:Vec<Option<Pt>>=negs.iter().map(|&v|candidate.plus(Some(q),Some(v))).collect();
@@ -70,14 +70,15 @@ fn run_arm(p:u64,a:u64,b:u64,order:u64,name:&str,start:u64,targs:&[Pt]) {
                 // A row at infinity is handled by exact group arithmetic, outside the rational matrix.
                 if res.is_some_and(|v|fb_set.contains(&v)){true_hits+=1;total_hits+=1}continue};
             let (num,den)=numerator(&mut candidate,rpt,fb[j]);let h=homog(&mut candidate,num,den,&xroots);
-            nmat[i*n+j]=num;hmat[i*n+j]=h;if rpt.0==fb[j].0{collision+=1}
+            nmat[i*n+j]=num;hmat[i*n+j]=h;if rpt.0==fb[j].0{collision+=1;if rpt==fb[j]{collision_infty+=1}else{collision_double+=1}}
             let direct_res=direct.plus(drow[i],Some(negs[j]));
             if den!=0 {assert_eq!(direct_res.map(|v|verify.m(den,v.0)),Some(num),"wrong addition or sign")}
             if h==0 {hzero+=1;zeros+=1;let cand_res=candidate.plus(crow[i],Some(negs[j]));assert_eq!(cand_res,direct_res);
                 if let Some(v)=cand_res {if !fb_set.contains(&v) && x_set.contains(&v.0){wrong_sign+=1}}
                 else {infinity+=1}
             }
-            let hit=direct_res.is_some_and(|v|fb_set.contains(&v));if hit {assert_eq!(h,0,"false negative");true_hits+=1;total_hits+=1;
+            let hit=direct_res.is_some_and(|v|fb_set.contains(&v));if den==0 && h==0 {collision_hzero+=1;if !hit{collision_false+=1}}
+            if hit {assert_eq!(h,0,"false negative");true_hits+=1;total_hits+=1;
                 let k=*fb_set.get(&direct_res.unwrap()).unwrap();let z=verify.plus(Some(fb[i]),Some(fb[j]));assert_eq!(verify.plus(z,Some(k)),Some(q),"wrong full-point relation");}
         }}
         let rn=rank(&mut ranks,nmat,n);let rh=rank(&mut ranks,hmat,n);assert!(rn<=6,"numerator separable rank exceeded six");
@@ -88,7 +89,7 @@ fn run_arm(p:u64,a:u64,b:u64,order:u64,name:&str,start:u64,targs:&[Pt]) {
     let cand=candidate.counts();let dir=direct.counts();let rankops=ranks.counts();let ver=verify.counts();let tests=(targs.len()*n*n) as u64;
     let cand_proxy=if total_hits>0{build_ops.ms() as f64+n as f64*(cand.ms()+ver.ms()) as f64/total_hits as f64}else{f64::INFINITY};
     let dir_proxy=if total_hits>0{build_ops.ms() as f64+n as f64*(dir.ms()+ver.ms()) as f64/total_hits as f64}else{f64::INFINITY};
-    println!("summary arm={name} p={p} r={order} B={n} targets={} tests={tests} p_rel={:.9} base_setup_ms={} base_setup_a={} base_leg={} base_sqrt={} rank_n_min={rn_min} rank_n_max={rn_max} rank_h_min={rh_min} rank_h_max={rh_max} rank_h_mean={:.4} hzeros={zeros} true_hits={total_hits} wrong_sign={wrong_sign} infinity_zero={infinity} x_collision={collision} repeated_pairs={row_repeats} candidate_ms={} candidate_a={} candidate_inv={} direct_ms={} direct_a={} direct_inv={} rank_diagnostic_ms={} rank_diagnostic_a={} rank_diagnostic_inv={} verification_ms={} candidate_B_hits_proxy_ms={cand_proxy:.2} direct_B_hits_proxy_ms={dir_proxy:.2} matrix_payload_bytes={} point_payload_lower_bytes={}",targs.len(),total_hits as f64/tests as f64,build_ops.ms(),build_ops.a,build_ops.leg,build_ops.sqrt,rh_sum as f64/targs.len() as f64,cand.ms(),cand.a,cand.inv,dir.ms(),dir.a,dir.inv,rankops.ms(),rankops.a,rankops.inv,ver.ms(),2*n*n*8,(4*n+32)*16);
+    println!("summary arm={name} p={p} r={order} B={n} targets={} tests={tests} p_rel={:.9} base_setup_ms={} base_setup_a={} base_leg={} base_sqrt={} rank_n_min={rn_min} rank_n_max={rn_max} rank_h_min={rh_min} rank_h_max={rh_max} rank_h_mean={:.4} hzeros={zeros} true_hits={total_hits} wrong_sign={wrong_sign} infinity_zero={infinity} x_collision={collision} collision_infty={collision_infty} collision_double={collision_double} collision_hzero={collision_hzero} collision_false={collision_false} repeated_pairs={row_repeats} candidate_ms={} candidate_a={} candidate_inv={} direct_ms={} direct_a={} direct_inv={} rank_diagnostic_ms={} rank_diagnostic_a={} rank_diagnostic_inv={} verification_ms={} candidate_B_hits_proxy_ms={cand_proxy:.2} direct_B_hits_proxy_ms={dir_proxy:.2} matrix_payload_bytes={} point_payload_lower_bytes={}",targs.len(),total_hits as f64/tests as f64,build_ops.ms(),build_ops.a,build_ops.leg,build_ops.sqrt,rh_sum as f64/targs.len() as f64,cand.ms(),cand.a,cand.inv,dir.ms(),dir.a,dir.inv,rankops.ms(),rankops.a,rankops.inv,ver.ms(),2*n*n*8,(4*n+32)*16);
 }
 fn main(){for (p,a,b,r) in [(2579,983,1748,2621),(33647,24268,14204,33547),(63211,54713,13500,63647)]{
     let mut checker=F::new(p,a,b);let mut count=1_u64;for x in 0..p{count+=checker.roots(x).len() as u64}assert_eq!(count,r);
@@ -110,5 +111,9 @@ mod tests {use super::*;
             else if r==p {saw_infty=true;assert!(res.is_none())}
             else if r==Pt(p.0,f.sub(0,p.1)) {saw_tangent=true}
         }}assert!(saw_infty&&saw_tangent);
+        let q=*pts.iter().find(|q|q.1!=0).unwrap();let (ni,di)=numerator(&mut f,q,q);assert_eq!(di,0);assert_ne!(ni,0);assert_ne!(homog(&mut f,ni,di,&roots),0);assert_eq!(f.plus(Some(q),f.neg(Some(q))),None);
+        let nq=f.neg(Some(q)).unwrap();let (nd,dd)=numerator(&mut f,nq,q);assert_eq!((nd,dd),(0,0));assert_eq!(homog(&mut f,nd,dd,&roots),0);
+        let (nt,dt)=numerator(&mut f,torsion,torsion);assert_eq!((nt,dt),(0,0));assert_eq!(homog(&mut f,nt,dt,&roots),0);
+        let dbl=f.plus(Some(q),Some(q));let triple=f.plus(dbl,Some(q));let nqq=f.neg(Some(q));let once=f.plus(triple,nqq);let back=f.plus(once,nqq);assert_eq!(back,Some(q));
     }
 }
