@@ -46,5 +46,25 @@
   },
   "m4": "2 clean points, no fit"
  },
- "conclusion": "isogeny D_max is never below torus at any measured (m,t); the +1 penalty confines to shallower towers as m grows and is absent at m=4; the matrix-width growth exponent matches between the two presentations at each m. The auxiliary curve gives no solving-degree or width-exponent advantage. [pcc:unverified]"
+ "conclusion": "Across all measured cells and the 12-instance-per-cell m=4 robustness, the isogeny D_max is never below the torus D_max; at m=4 the two are tied (gap 0) at t=2 and t=3 with zero variance. The auxiliary curve gives no solving-degree advantage. Width and LFD claims are not made. [pcc:unverified]",
+ "m4_instance_robustness": {
+  "design_note": "The pilot XORs the presentation kind into the cell seed, so the two arms are built on DIFFERENT target curves (geometrically non-isomorphic: e.g. at t=2 j_iso=1893700244 vs j_tor=597479029 mod p). The comparison is therefore not instance-paired. It is validated instead by zero variance across many instances:",
+  "Dmax_distribution_tower_12_instances_per_cell": {
+   "t2": {
+    "isogeny": "6:12/12",
+    "torus": "6:12/12"
+   },
+   "t3": {
+    "isogeny": "7:12/12",
+    "torus": "7:12/12"
+   }
+  },
+  "reading": "Both arms return identical D_max across 12 independent curves per cell (6 seeds x {planted,random}), zero variance, so D_max is curve-independent and the non-paired design does not confound the D_max comparison. gap=0 at t=2 and t=3."
+ },
+ "honest_scope": [
+  "m=4 reaches only t=2 (D=6) and t=3 (D=7) cleanly; t=4 times out at 120s (D_max>=7, a lower read, not a completed solve).",
+  "The plateau value 7 at m=4 is observed at t=3 across 12 instances, but its persistence to deeper t at m=4 is unobserved (t=4 censored). 'plateau = m+3' is the observed plateau value per arity, not a proof it holds for all t or m>=5.",
+  "Arm target curves differ by construction; width differences between arms (e.g. t=2 959 vs 1080) are NOT attributed to presentation. t=4 widths are partial (timed-out, not widths to a completed solution).",
+  "D_max is the F4 solving degree on this instrument, not a last-fall-degree proof; no bound on LFD is established. [pcc:unverified]"
+ ]
 }
