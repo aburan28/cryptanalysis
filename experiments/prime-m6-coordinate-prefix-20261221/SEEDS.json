@@ -1,0 +1,21 @@
+{
+  "study_id": "prime-m6-coordinate-prefix-20261221/v1",
+  "schema": "public-seeds/v1",
+  "master_seed_hex": "f5273b191610764939663dec385ac3ff93653ddb337a604aa2538a14a896e59d",
+  "master_derivation": "SHA-256 of literal ASCII prime-m6-coordinate-prefix-20261221/public-diagnostic-v1",
+  "prng": "SHA-256 counter mode; Python 3 hashlib; UTF-8 label with ASCII vertical-bar separators; first eight digest bytes big-endian; accept-reject below floor(2^64/r)*r; reduce modulo r",
+  "streams": {
+    "blind": "study_id|blind|p|target_index|blind_index|retry_counter",
+    "random_thinning": "study_id|thin|p|pair_list_index|i|j"
+  },
+  "paired_inputs": "Both arms use identical curves, six disjoint factor-base lists, the same coordinate-only target points, the same public blind scalars, and the same precomputed pair sums. The arm only changes which pair sums survive thinning.",
+  "cells": [
+    {"p": 2579, "a": 983, "b": 1748, "r": 2621, "list_length": 14, "prefix_modulus": 16},
+    {"p": 33647, "a": 24268, "b": 14204, "r": 33547, "list_length": 33, "prefix_modulus": 32},
+    {"p": 63211, "a": 54713, "b": 13500, "r": 63647, "list_length": 40, "prefix_modulus": 32}
+  ],
+  "target_count_per_cell": 32,
+  "blinds_per_target": 64,
+  "replicates": [0],
+  "note": "One exploratory deterministic panel; no independent replication or performance claim. No planting or secret challenge scalar is used. Raw output retains per-target blind and input hashes."
+}
