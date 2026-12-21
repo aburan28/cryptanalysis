@@ -174,6 +174,7 @@ pub mod ecc2k130_l12_evaluator;
 pub mod ecc2k130_l12_pipeline;
 pub mod ecc2k130_l12_driver_bridge;
 pub mod ecc2k130_l12_scaled_e2e;
+pub mod ecc2k130_l12_e2e_control;
 pub mod ecc2k130_l12_normalize;
 pub mod ecc2k130_l12_columns;
 pub mod ecc2k130_l12_real_columns;
