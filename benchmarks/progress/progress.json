@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T2129Z-prime-gluing-level3-kuhn",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,159 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "higher",
+      "first": 136.0,
+      "latest": 136.0,
+      "latest_derived": {},
+      "metric": "blind_solves_verified",
+      "points": [
+        {
+          "commit": "b6a40534cfbe",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 136,
+          "record": "20261221T2129Z-prime-gluing-level3-kuhn",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "GLUING-LEVEL3-AND-KUHN-EXTENSION-20261221: 136/136 solves verified; falsifier FALSE; Clifford-Riemann-Roch conservation holds across F_p, F_{q^2}, F_{q^3}.",
+          "value": 136.0
+        }
+      ],
+      "problem": "prime_gluing_level3_kuhn",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1406.0946,
+      "latest": 1406.0946,
+      "latest_derived": {},
+      "metric": "stratum1_kuhn_over_rho_fpm_ratio",
+      "points": [
+        {
+          "commit": "b6a40534cfbe",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T2129Z-prime-gluing-level3-kuhn",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            582.3848,
+            5312.2379
+          ],
+          "summary": "GLUING-LEVEL3-AND-KUHN-EXTENSION-20261221: 136/136 solves verified; falsifier FALSE; Clifford-Riemann-Roch conservation holds across F_p, F_{q^2}, F_{q^3}.",
+          "value": 1406.0946
+        }
+      ],
+      "problem": "prime_gluing_level3_kuhn",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 164.0165,
+      "latest": 164.0165,
+      "latest_derived": {},
+      "metric": "stratum1_kuhn_over_s3_fpm_ratio",
+      "points": [
+        {
+          "commit": "b6a40534cfbe",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T2129Z-prime-gluing-level3-kuhn",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            68.0196,
+            634.3677
+          ],
+          "summary": "GLUING-LEVEL3-AND-KUHN-EXTENSION-20261221: 136/136 solves verified; falsifier FALSE; Clifford-Riemann-Roch conservation holds across F_p, F_{q^2}, F_{q^3}.",
+          "value": 164.0165
+        }
+      ],
+      "problem": "prime_gluing_level3_kuhn",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 736.6086,
+      "latest": 736.6086,
+      "latest_derived": {},
+      "metric": "stratum2_kuhn_over_s3_fpm_ratio",
+      "points": [
+        {
+          "commit": "b6a40534cfbe",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T2129Z-prime-gluing-level3-kuhn",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            206.7096,
+            2789.3166
+          ],
+          "summary": "GLUING-LEVEL3-AND-KUHN-EXTENSION-20261221: 136/136 solves verified; falsifier FALSE; Clifford-Riemann-Roch conservation holds across F_p, F_{q^2}, F_{q^3}.",
+          "value": 736.6086
+        }
+      ],
+      "problem": "prime_gluing_level3_kuhn",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 7027.5512,
+      "latest": 7027.5512,
+      "latest_derived": {},
+      "metric": "stratum3a_kuhn_over_s3_fpm_ratio",
+      "points": [
+        {
+          "commit": "b6a40534cfbe",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T2129Z-prime-gluing-level3-kuhn",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            2104.269,
+            29090.7135
+          ],
+          "summary": "GLUING-LEVEL3-AND-KUHN-EXTENSION-20261221: 136/136 solves verified; falsifier FALSE; Clifford-Riemann-Roch conservation holds across F_p, F_{q^2}, F_{q^3}.",
+          "value": 7027.5512
+        }
+      ],
+      "problem": "prime_gluing_level3_kuhn",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 141.7609,
+      "latest": 141.7609,
+      "latest_derived": {},
+      "metric": "stratum3b_kuhn_over_velu_ciani_fpm_ratio",
+      "points": [
+        {
+          "commit": "b6a40534cfbe",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T2129Z-prime-gluing-level3-kuhn",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            12.724,
+            485.0223
+          ],
+          "summary": "GLUING-LEVEL3-AND-KUHN-EXTENSION-20261221: 136/136 solves verified; falsifier FALSE; Clifford-Riemann-Roch conservation holds across F_p, F_{q^2}, F_{q^3}.",
+          "value": 141.7609
+        }
+      ],
+      "problem": "prime_gluing_level3_kuhn",
+      "unit": "ratio"
     },
     {
       "better": "neutral",
