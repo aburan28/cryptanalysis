@@ -500,10 +500,11 @@ mod tests {
     }
 
     // Diagnostic only: Section 7 moment evaluation with rational Taylor
-    // arithmetic is very slow — measured > 50 min in a debug build for this
-    // tiny 2-cell box (13 smoothing plans x up to 32 rectangles at
-    // taylor_order 5; SIGTERM at the 3000 s cap on 2026-12-20), so it is
-    // ignored in the default sweep. Run explicitly with
+    // arithmetic is very slow — measured > 50 min in a debug build and
+    // ~38 min CPU in a release build for this tiny 2-cell box (13
+    // smoothing plans x up to 32 rectangles at taylor_order 5; SIGTERM at
+    // the 3000 s / 2400 s caps on 2026-12-20), so it is ignored in the
+    // default sweep. Run explicitly with
     // `cargo test ecc2k130_l12_e2e_control::diagnostic_section7 -- --ignored`.
     #[ignore]
     #[test]
@@ -526,5 +527,44 @@ mod tests {
         };
         let (val, cells) = evaluate_phase_box_section7(&phase, &cfg).unwrap();
         println!("naive={naive:?} section7=({}, {}) cells={cells}", val.re, val.im);
+    }
+
+    // Bounded companion to the stress diagnostic above: same phase and
+    // Section 7 configuration, but the rectangle enumeration is capped at
+    // one rectangle per plan (`upper_sq_limit_override = 1`), so the full
+    // taylor_order 5 rational moment path completes in ~0.1 s instead of
+    // an hour (measured 2026-12-20). Runs in the default sweep and pins
+    // the current Section 7 behavior as a characterization regression.
+    #[test]
+    fn section7_bounded_box_evaluation_matches_pinned_values() {
+        use crate::cryptanalysis::ecc2k130_l12_phase::{BoxAxis, QuadraticPhase};
+        use crate::cryptanalysis::ecc2k130_l12_section7_bridge::{
+            evaluate_phase_plans_moment_with_limit, smoothing_plans,
+        };
+        let phase = QuadraticPhase::new(
+            1,
+            10,
+            vec![vec![1i64]],
+            vec![1i64],
+            0,
+            vec![BoxAxis { low: 0, len: 2 }],
+        )
+        .unwrap();
+        let plans = smoothing_plans(1, &[2]).unwrap();
+        let cfg = Section7BoxConfig {
+            precision: 1,
+            taylor_order: 5,
+            pi_ratio_override: Some(BigRational::new(BigInt::from(314159), BigInt::from(100000))),
+            retention_bound_override: Some(BigRational::from_integer(BigInt::from(4))),
+        };
+        let (val, cells) =
+            evaluate_phase_plans_moment_with_limit(&phase, &plans, &cfg, Some(1)).unwrap();
+        assert!(val.re.is_finite() && val.im.is_finite(), "section7 value must be finite");
+        assert!(cells > 0, "at least one cell must be retained");
+        // Pinned 2026-12-20 (exact rational arithmetic up to the final
+        // C64 conversion; deterministic on this toolchain):
+        assert!((val.re - (-12.497672169569409f64)).abs() < 1e-9, "re {}", val.re);
+        assert!((val.im - 7.598817281371932f64).abs() < 1e-9, "im {}", val.im);
+        assert_eq!(cells, 1);
     }
 }
