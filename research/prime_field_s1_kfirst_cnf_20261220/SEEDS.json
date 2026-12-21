@@ -1,0 +1,12 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "PRIME-S1-KFIRST-CNF-20261220",
+  "root_seed": 2026122011,
+  "primes": [257, 641],
+  "bit_lengths": [6, 8, 10, 12],
+  "seeds_per_cell": 3,
+  "timeout_seconds": 30,
+  "solvers": ["cadical", "kissat"],
+  "arms": ["free", "shadow", "ordered", "staged_j0", "staged_jhalf"],
+  "seed_derivation": "SplitMix64(root_seed ^ (prime << 32) ^ (b << 16) ^ seed_idx) selects planted scalar k in [1, 2^b - 1] and offset scalar c0 such that every active addition step along k avoids O and +-P_i."
+}
