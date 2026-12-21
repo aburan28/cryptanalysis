@@ -137,6 +137,38 @@ anyway so the whole non-dead corpus has a home.
   B1's remaining §9 obligations stay open.
 - Blocked on hardware: A1 (2^18), A3 (130-380 GB), A4 (t~45), L1 admission path (EKS).
 
+## Lead PRs on GitHub (registered 2026-12-21)
+
+This batch itself is PR #3183 (branch `mythos-rho-leads-experiments-20261220`,
+auto-merge armed). The next-wave leads — Mythos M1-M6 and Cross-Math L1-L8 from
+the leadmix corpus (generated in PR #3167) — each now have an open PR in
+`isogeny-labs/cryptanalysis`. Every PR head is fetched locally as
+`refs/remotes/pull/<N>/head` in `cryptanalysis-make-install`, so the local mythos
+dirs carry the PR content alongside this batch:
+
+| PR | branch | lead / content |
+|---|---|---|
+| #3167 | `research/crossmath-leadmix-20261220` | lead generation: Mythos + Astra 6.3 consultation + batch |
+| #3194 | `research/prime-l3-stride-calculus-20261221` | L3-STRIDE-CALCULUS: Paley difference-set expander vs AP/random/hybrid strides, m=3 |
+| #3195 | `research/prime-m3-epsilon-parity-20261221` | Mythos M3: global-lift root numbers, 2-descent parity vs hardcore bits of k + Lean 4 EpsilonParity |
+| #3197 | `research/prime-m5-molien-slope-20261221` | M5-MOLIEN-SLOPE: Semaev F4 slope spectroscopy (generic, j=0, j=1728, full-E[2]) + Lean 4 MolienInvariance |
+| #3202 | `research/prime-l1m1-quenched-sidon-20261221` | Wave 8A: Cross-Math L1 + Mythos M1 quenched census & Sidon B_m ceiling |
+| #3204 | `research/prime-l5-cubic-inverse-20261221` | Wave 8B: L5 Gowers U^3 norm & quadratic-phase inverse extractor + Lean 4 GowersU3 |
+| #3205 | `research/prime-m4-cubic-pencil-nogo-20261221` | Wave 8E: Mythos M4 Shioda-Tate plane-cubic pencil theorem + Lean 4 PencilSpecialization |
+| #3206 | `research/prime-m2-serre-tate-audit-20261221` | Mythos M2: M2-SERRE-TATE-SPLIT-AUDIT, local p-adic lift invariants mod p^4, four trace strata |
+| #3209 | `codex/prime-m6-lowbit-strata-20261221` | M6 probe: low-bit strata screen for six-summand decomposition |
+| #3210 | `research/prime-l8-tropical-theta-20261221` | L8: tropical theta parallelogram certificate refuted on 11 genus-4 kernels |
+| #3212 | `research/prime-l7-volcano-router-20261221` | L7-VOLCANO-ROUTER: priced isogeny-volcano Semaev descent study |
+| #3213 | `research/prime-l4c4-diffusive-la-20261221` | L4-C4: driven-diffusion optimal stopping & correlated-target LA + Lean 4 DiffusiveStopping |
+| #3215 | `research/prime-l6-orbit-propagator-20261221` | L6-ORBIT-PROPAGATOR: equivariant Macaulay orbit propagator & Lean shift obstruction |
+| #3216 | `codex/prime-m6-character-screen-20261221` | M6 probe: quadratic-character six-summand relation filter |
+| #3217 | `codex/prime-m6-cauchy-displacement-20261221` | M6 probe: rule out explicit homogeneous Cauchy membership filter |
+| #3219 | `codex/prime-m6-displacement-rank-20261221` | M6 probe: rule out two displacement operators for decomposition membership |
+
+These Wave 8 leads are distinct from this batch's A/B/C/G/L ledger items; the PRs
+are their record of work on GitHub. Local mirror of the corpus: `mythos-run-rho/`
+(see its `GITHUB_PRS.md` for the same mapping).
+
 ## Provenance
 
 - Compiled from: `mythos-run-rho/` (read in full), heatmap `leads.json` (304 records),
