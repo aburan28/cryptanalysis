@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0550Z-moon8-u2-learning",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,144 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 3.1798,
+      "latest": 3.1798,
+      "latest_derived": {},
+      "metric": "max_abs_z_e2",
+      "points": [
+        {
+          "commit": "d931d976cc5e",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-moon8-u2-learning",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "MOON-8 unsupervised U^2-energy spectral maximisation across 16 (p,beta,span) cells: falsifier NOT fired (16/16 |z_M|<3, 15/16 |z_E2|<3, single negative-direction boundary -3.18 at 262147/0.5/combined), planted AP control passes 16/16 (min z_E2=+130.35), A/A passes 16/16 (0 excursions), Otto audit intact (85 entries, 2/2 refuted), Lean 4 U2Energy.lean 0 sorry [pcc:unverified]",
+          "value": 3.1798
+        }
+      ],
+      "problem": "research:moon8_u2_learning",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.4036,
+      "latest": 2.4036,
+      "latest_derived": {},
+      "metric": "max_abs_z_m",
+      "points": [
+        {
+          "commit": "d931d976cc5e",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-moon8-u2-learning",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "MOON-8 unsupervised U^2-energy spectral maximisation across 16 (p,beta,span) cells: falsifier NOT fired (16/16 |z_M|<3, 15/16 |z_E2|<3, single negative-direction boundary -3.18 at 262147/0.5/combined), planted AP control passes 16/16 (min z_E2=+130.35), A/A passes 16/16 (0 excursions), Otto audit intact (85 entries, 2/2 refuted), Lean 4 U2Energy.lean 0 sorry [pcc:unverified]",
+          "value": 2.4036
+        }
+      ],
+      "problem": "research:moon8_u2_learning",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 130.3466,
+      "latest": 130.3466,
+      "latest_derived": {},
+      "metric": "min_planted_z_e2",
+      "points": [
+        {
+          "commit": "d931d976cc5e",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-moon8-u2-learning",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "MOON-8 unsupervised U^2-energy spectral maximisation across 16 (p,beta,span) cells: falsifier NOT fired (16/16 |z_M|<3, 15/16 |z_E2|<3, single negative-direction boundary -3.18 at 262147/0.5/combined), planted AP control passes 16/16 (min z_E2=+130.35), A/A passes 16/16 (0 excursions), Otto audit intact (85 entries, 2/2 refuted), Lean 4 U2Energy.lean 0 sorry [pcc:unverified]",
+          "value": 130.3466
+        }
+      ],
+      "problem": "research:moon8_u2_learning",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 21373027.0,
+      "latest": 21373027.0,
+      "latest_derived": {},
+      "metric": "total_field_muls",
+      "points": [
+        {
+          "commit": "d931d976cc5e",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-moon8-u2-learning",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "MOON-8 unsupervised U^2-energy spectral maximisation across 16 (p,beta,span) cells: falsifier NOT fired (16/16 |z_M|<3, 15/16 |z_E2|<3, single negative-direction boundary -3.18 at 262147/0.5/combined), planted AP control passes 16/16 (min z_E2=+130.35), A/A passes 16/16 (0 excursions), Otto audit intact (85 entries, 2/2 refuted), Lean 4 U2Energy.lean 0 sorry [pcc:unverified]",
+          "value": 21373027.0
+        }
+      ],
+      "problem": "research:moon8_u2_learning",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 7118338.0,
+      "latest": 7118338.0,
+      "latest_derived": {},
+      "metric": "total_group_ops",
+      "points": [
+        {
+          "commit": "d931d976cc5e",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-moon8-u2-learning",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "MOON-8 unsupervised U^2-energy spectral maximisation across 16 (p,beta,span) cells: falsifier NOT fired (16/16 |z_M|<3, 15/16 |z_E2|<3, single negative-direction boundary -3.18 at 262147/0.5/combined), planted AP control passes 16/16 (min z_E2=+130.35), A/A passes 16/16 (0 excursions), Otto audit intact (85 entries, 2/2 refuted), Lean 4 U2Energy.lean 0 sorry [pcc:unverified]",
+          "value": 7118338.0
+        }
+      ],
+      "problem": "research:moon8_u2_learning",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2.5697,
+      "latest": 2.5697,
+      "latest_derived": {},
+      "metric": "wall_time",
+      "points": [
+        {
+          "commit": "d931d976cc5e",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0550Z-moon8-u2-learning",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "MOON-8 unsupervised U^2-energy spectral maximisation across 16 (p,beta,span) cells: falsifier NOT fired (16/16 |z_M|<3, 15/16 |z_E2|<3, single negative-direction boundary -3.18 at 262147/0.5/combined), planted AP control passes 16/16 (min z_E2=+130.35), A/A passes 16/16 (0 excursions), Otto audit intact (85 entries, 2/2 refuted), Lean 4 U2Energy.lean 0 sorry [pcc:unverified]",
+          "value": 2.5697
+        }
+      ],
+      "problem": "research:moon8_u2_learning",
+      "unit": "wall_s"
     },
     {
       "better": "neutral",
