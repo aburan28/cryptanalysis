@@ -1,0 +1,22 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "EXP-PRIME-DEFORMATION-EDS-20261221-V1",
+  "randomized": true,
+  "master_seed": "0x0000000000000042",
+  "seed_panel": ["0x0000000000000042"],
+  "replicate_ids": ["run1", "run2"],
+  "prngs": [
+    {
+      "name": "SplitMix64",
+      "version": "reference 64-bit mix, one output per row",
+      "seed_width_encoding": "64-bit unsigned, little-endian state words in the Rust implementation",
+      "initialization": "state = 0x42 + 0x9E3779B97F4A7C15*(d+1) modulo 2^64; apply the standard SplitMix64 finalizer once to state",
+      "child_streams": "domain-separated only by the fixed nonzero target scalar d; no worker, scheduling or process randomness"
+    }
+  ],
+  "target_generation": "exhaustive d=2..52 on the fixed public subgroup; no random target selection",
+  "random_use": "matched pseudo-random target control only; primary EDS and deformation values are deterministic",
+  "stream_pairing": "identical control values for both invocations",
+  "replay": "two complete deterministic reports must be byte-identical; run2 is repeatability, not an independent sample",
+  "derived_seed_manifest": "input control_seed=66 is the hexadecimal master seed 0x42"
+}

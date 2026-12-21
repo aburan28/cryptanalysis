@@ -1,0 +1,13 @@
+{
+  "schema": "prime-deformation-eds-input/v1",
+  "modulus": 67,
+  "curve_order": 53,
+  "a": 3,
+  "b": 5,
+  "generator": [1, 3],
+  "subgroup_order": 53,
+  "deformation_lambdas": [0, 1, 2],
+  "degree": 2,
+  "control_seed": 66,
+  "max_ring_operations": 200000000
+}
