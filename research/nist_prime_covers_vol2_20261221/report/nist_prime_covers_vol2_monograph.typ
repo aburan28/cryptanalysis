@@ -441,7 +441,55 @@ We implemented a zero-dependency native Rust crate (`rust-cover-ic/`, `rustc 1.1
   [*P-521*], [`[1, 1, 1, 3, 6, 6, 6]`], [`[1, 1, 6]`], [`[12, 12]`],
 )
 
-= Appendix A: Independent Replay Verification Certificate (Leads 1--12)
+
+= Wave 5 Parallel Extensions: Rust `cover4` & Multi-Cover Union (Theorem 2.5), 16--20b Rho & $op("GL")_2(bb(F)_ell)$
+
+== Lead 13: Native Rust Deg-4 Rank-Ceiling & 16--20 Bit Pollard $rho$ Asymptotics
+
+All 4 Theorem 2.1 deg-4 identities verified natively in `rust-cover-ic/src/cover4.rs` (`verify_identity() == true`), confirming Theorem 2.4 (`rank < B`) on $(4,4)$-split covers as well. Native multi-threaded Pollard $rho$ across 16-, 18-, and 20-bit NIST-form curves:
+
+#table(
+  columns: (auto, auto, auto, auto, auto),
+  inset: 3.5pt, align: center,
+  [*Rung*], [*$p$*], [*Solved*], [*Median $M_"eq"$*], [*$log_2(M_"eq")$*],
+
+  [16-bit], [`59723`], [4/4], [42,003.2], [15.358],
+  [18-bit], [`155461`], [4/4], [51,943.7], [15.665],
+  [20-bit], [`635639`], [4/4], [52,079.7], [15.668],
+)
+
+
+== Lead 14: Theorem 2.5 — Multi-Cover Shared-Factor-Base Union Conservation (`galois_sieve.rs`)
+
+Uniting degree-3 and degree-4 covers onto *one shared factor base* $cal(F)_E subset E(bb(F)_p)$ ($B_E = 0.25 p$) confirms linear additivity ($op("rank")_"union" approx op("rank")_3 + op("rank")_4$, strictly $< B_E$) with zero super-additive synergy:
+
+#table(
+  columns: (auto, auto, auto, auto, auto, auto, auto),
+  inset: 3.5pt, align: center,
+  [*$p$*], [*$B_E$*], [*Rels (deg-3)*], [*Rels (deg-4)*], [*Rank 3*], [*Rank 4*], [*Union Rank ($< B_E$)*],
+
+  [`641`], [160], [40], [47], [40], [37], [76],
+  [`587`], [147], [27], [32], [27], [30], [55],
+  [`881`], [220], [53], [56], [53], [46], [99],
+  [`709`], [177], [46], [48], [41], [41], [82],
+)
+
+
+== Lead 15: Frobenius Order in $op("GL")_2(bb(F)_ell)$ ($ell in {2,3,5,7,11,13}$) & $Phi_(11), Phi_(13)$
+
+#table(
+  columns: (auto, auto, 1fr, 1fr),
+  inset: 3.5pt, align: left,
+  [*Curve*], [*Frob Orders $[2,3,5,7,11,13]$*], [*$Phi_(11)(X,j)$*], [*$Phi_(13)(X,j)$*],
+
+  [*P-192*], [`[3, 8, 20, 48, 55, 12]`], [`[1, 11]`], [`[1, 1, 3, 3, 3, 3]`],
+  [*P-224*], [`[3, 6, 6, 24, 10, 21]`], [`[1, 1, 10]`], [`[7, 7]`],
+  [*P-256*], [`[3, 6, 10, 16, 10, 4]`], [`[1, 1, 5, 5]`], [`[1, 1, 4, 4, 4]`],
+  [*P-384*], [`[3, 8, 12, 16, 40, 28]`], [`[4, 4, 4]`], [`[7, 7]`],
+  [*P-521*], [`[3, 4, 10, 6, 6, 12]`], [`[3, 3, 3, 3]`], [`[1, 1, 12]`],
+)
+
+= Appendix A: Independent Replay Verification Certificate (Leads 1--15)
 
 ```
 Status:                        ALL_PASS

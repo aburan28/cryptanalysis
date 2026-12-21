@@ -136,7 +136,7 @@ pub fn arm_pollard_rho(curve: &Curve, q_pt: Point, seed: u64) -> (Option<u64>, O
     let max_steps = (12.0 * (curve.n as f64).sqrt()) as usize + 500;
     let half_p = curve.p >> 1;
 
-    for _restart in 0..16 {
+    for _restart in 0..256 {
         let mut ca = rng.range(1, curve.n);
         let mut cb = rng.range(1, curve.n);
         let p1 = curve.mul(ca, curve.g, &mut oc);

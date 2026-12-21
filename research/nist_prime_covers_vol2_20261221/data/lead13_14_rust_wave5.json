@@ -1,0 +1,20 @@
+{
+  "elapsed_sec": 1.372,
+  "lead13_deg4_rank_ceiling": [
+    {"p": 641, "B": 160, "distinct_x": 321, "distinct_rels": 30, "rank": 30, "pred_B2_p": 39.9, "ratio": 0.751},
+    {"p": 587, "B": 147, "distinct_x": 299, "distinct_rels": 41, "rank": 32, "pred_B2_p": 36.8, "ratio": 1.114},
+    {"p": 881, "B": 220, "distinct_x": 443, "distinct_rels": 54, "rank": 44, "pred_B2_p": 54.9, "ratio": 0.983},
+    {"p": 709, "B": 177, "distinct_x": 341, "distinct_rels": 45, "rank": 38, "pred_B2_p": 44.2, "ratio": 1.018}
+  ],
+  "lead13_rho_16_20bit": [
+    {"bits": 16, "p": 59723, "n": 59453, "solved": 4, "median_meq_rho": 42003.2, "log2_meq": 15.358},
+    {"bits": 18, "p": 155461, "n": 155663, "solved": 4, "median_meq_rho": 51943.7, "log2_meq": 15.665},
+    {"bits": 20, "p": 635639, "n": 634741, "solved": 4, "median_meq_rho": 52079.7, "log2_meq": 15.668}
+  ],
+  "lead14_multi_cover_union": [
+    {"p": 641, "B_E": 160, "rels_deg3": 40, "rels_deg4": 47, "rank_deg3": 40, "rank_deg4": 37, "rank_union": 76, "pred_single": 39.9},
+    {"p": 587, "B_E": 147, "rels_deg3": 27, "rels_deg4": 32, "rank_deg3": 27, "rank_deg4": 30, "rank_union": 55, "pred_single": 36.8},
+    {"p": 881, "B_E": 220, "rels_deg3": 53, "rels_deg4": 56, "rank_deg3": 53, "rank_deg4": 46, "rank_union": 99, "pred_single": 54.9},
+    {"p": 709, "B_E": 177, "rels_deg3": 46, "rels_deg4": 48, "rank_deg3": 41, "rank_deg4": 41, "rank_union": 82, "pred_single": 44.2}
+  ]
+}
