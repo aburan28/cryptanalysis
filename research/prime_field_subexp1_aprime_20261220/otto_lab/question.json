@@ -1,0 +1,5 @@
+{
+  "type": "question",
+  "title": "Do low-SLP-complexity maps with free Frobenius, power, and Legendre gates approximate additive homomorphisms on ordinary prime-order curves E(F_p)?",
+  "decision_target": "Whether replacing geometric degree by straight-line-program complexity (T <= 8 arithmetic + Frobenius + power/Legendre gates) enables >= 5% additive homomorphism agreement on ordinary prime-order curves r != p, contrasted with Smart's exact O(log p) p-adic lift on an anomalous curve #E(F_p) = p."
+}

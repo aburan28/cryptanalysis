@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0618Z-subexp1-aprime-slp",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,75 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 100.0,
+      "latest": 100.0,
+      "latest_derived": {},
+      "metric": "anomalous_smart_agree_rate",
+      "points": [
+        {
+          "commit": "faf5bf65d2cc",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 10000,
+          "record": "20261221T0618Z-subexp1-aprime-slp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SUBEXP1-A closure: 0/3840 T<=8 ordinary SLPs reach >=5% excess additive agreement (max excess 0.45%, 0 exact homs, 0/384000 Frob mismatches); anomalous Smart positive control 100.0% (10000/10000); Otto refuted (67 entries audited); core Lean 4 SubexpSlp.lean 0 sorry [pcc:unverified]",
+          "value": 100.0
+        }
+      ],
+      "problem": "prime-field-ecdlp-slp-frob",
+      "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "frob_identity_mismatches",
+      "points": [
+        {
+          "commit": "faf5bf65d2cc",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 384000,
+          "record": "20261221T0618Z-subexp1-aprime-slp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SUBEXP1-A closure: 0/3840 T<=8 ordinary SLPs reach >=5% excess additive agreement (max excess 0.45%, 0 exact homs, 0/384000 Frob mismatches); anomalous Smart positive control 100.0% (10000/10000); Otto refuted (67 entries audited); core Lean 4 SubexpSlp.lean 0 sorry [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-field-ecdlp-slp-frob",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.45,
+      "latest": 0.45,
+      "latest_derived": {},
+      "metric": "max_excess_agree_mod_p",
+      "points": [
+        {
+          "commit": "faf5bf65d2cc",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 3840,
+          "record": "20261221T0618Z-subexp1-aprime-slp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SUBEXP1-A closure: 0/3840 T<=8 ordinary SLPs reach >=5% excess additive agreement (max excess 0.45%, 0 exact homs, 0/384000 Frob mismatches); anomalous Smart positive control 100.0% (10000/10000); Otto refuted (67 entries audited); core Lean 4 SubexpSlp.lean 0 sorry [pcc:unverified]",
+          "value": 0.45
+        }
+      ],
+      "problem": "prime-field-ecdlp-slp-frob",
+      "unit": "percent"
     },
     {
       "better": "lower",
