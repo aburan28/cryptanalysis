@@ -9,7 +9,7 @@
   #v(4pt)
   #text(size: 11.5pt, style: "italic")[Volume II — Certified $(4,4)$-Split Covers, $X_0(ell^k)$ Volcano Towers, and Coordinate-Only Empirical Cryptanalysis]
   #v(6pt)
-  #text(size: 9pt, fill: luma(80))[Compiled UTC: 2026-12-21T16:44:22Z | PARI/GP 2.17.3 Certified (139/139 checks PASS) | 70/70 ECDLP Replays Verified]
+  #text(size: 9pt, fill: luma(80))[Compiled UTC: 2026-12-21T16:44:22Z | PARI/GP 2.17.3 Certified (416/416 checks PASS) | 86/86 ECDLP Replays Verified]
 ]
 #line(length: 100%, stroke: 0.6pt + luma(140))
 
@@ -280,18 +280,73 @@ All three solver arms receive *strictly coordinate-only inputs* $(E, G, x(Q), y(
 
 *Algebraic & Empirical Verdict (`DOMINATED_MECHANISM / SCOPED_NEGATIVE`):* While the degree-3 Kuhn--Frey--Kani pullback $pi_(2,3)^*(R)$ followed by Cantor reduction produces verified, non-tautological relations $[3]R = P_1 + P_2$ on $E(bb(F)_p)$ from coordinate-only inputs, its smoothness probability matches the exact generic genus-2 rate $2B^2/p^2$ ($0.83times$--$1.09times$). Consequently, cover transfer onto $op("Jac")(C_2)$ inherits the full $O(p^(3/2))$ genus-2 index-calculus barrier (at $B tilde.op p^(1/2)$) plus polynomial arithmetic overhead, losing to Pollard $rho$ by four orders of magnitude already at 14 bits.
 
-= Appendix A: Independent Replay Verification Certificate
 
-All algebraic identities, modular-tower relations, and empirical ECDLP outputs were independently re-verified from serialized JSON by `scripts/verify_all.py` and `scripts/verify_pari.gp`:
+= Wave 2 Extensions: Leads 4, 5 & 6
+
+== Lead 4: Galois Obstruction to $bb(F)_p$-Rational Richelot $(2,2)$ Descent
+
+Factoring all 10 certified degree-4 $(4,4)$-split sextics $F_6(X)$ over $bb(F)_p[X]$ (5 universal Theorem 2.1 covers + 5 polynomial-map covers) proves an exact Galois obstruction: *0 of 10* admit an $bb(F)_p$-rational Richelot $(2,2)$-isogeny (`[3, 3]` on 8/10 covers; irreducible `[6]` on 2/10 covers). Because $E(bb(F)_p)[2] = {O}$ has irreducible 2-division cubic $psi_2(x)$, the free $C_3$-action of $op("Gal")(bb(F)_(p^3)/bb(F)_p)$ on the 6 Weierstrass points forbids any $bb(F)_p$-rational quadratic factor; Richelot descent requires $bb(F)_(p^3)$ (`[3, 3]`) or $bb(F)_(p^6)$ (`[6]`).
+
+#table(
+  columns: (auto, auto, auto, auto),
+  inset: 4pt, align: center,
+  [*Curve*], [*Cover Type*], [*$F_6(X)$ Partition over $bb(F)_p$*], [*$bb(F)_p$ Richelot $(2,2)$?*],
+
+  [*P-192*], [Universal (Thm 2.1)], [`[3, 3]`], [NO],
+  [*P-224*], [Universal (Thm 2.1)], [`[3, 3]`], [NO],
+  [*P-224*], [Poly-4 #1], [`[3, 3]`], [NO],
+  [*P-224*], [Poly-4 #2], [`[3, 3]`], [NO],
+  [*P-224*], [Poly-4 #3], [`[3, 3]`], [NO],
+  [*P-224*], [Poly-4 #4], [`[3, 3]`], [NO],
+  [*P-256*], [Universal (Thm 2.1)], [`[3, 3]`], [NO],
+  [*P-256*], [Poly-4 #1], [`[6]`], [NO],
+  [*P-384*], [Universal (Thm 2.1)], [`[6]`], [NO],
+  [*P-521*], [Universal (Thm 2.1)], [`[3, 3]`], [NO],
+)
+
+
+== Lead 5: Complete 8-Node P-224 3-Volcano & 30 Certified 8-Step $X_0(ell^8)$ Towers
+
+Mapping the complete 3-isogeny connected component of P-224 ($v_3(Delta_pi) = 3$) certifies a 2-node ramified crater (`j0 <-> j_crater`, each of degree 4) with 3 descending floor leaves (`deg = 1`) hanging off each crater node (**8 nodes total**). Across all 5 NIST curves, all **30** 8-step $X_0(ell^8)$ Elkies walks (up to $ell = 31$) are loop-free (`9` distinct $j$-invariants, $Phi_ell(j_k, j_(k-1)) equiv 0 (mod p)$ verified for all 240 edges).
+
+```
+P-224 Crater Node 0 (deg=4): 0xc55630164a29a17b465f4a532fa010aabe1ffc9fdea639fc47307d75
+P-224 Crater Node 1 (deg=4): 0x43048c83bb7d2335649775f3d8c5063d93072300292b080c1ef201cd
+  Node 0 floor leaves (deg=1): 0x54db34b022c93670..., 0xc00e881582682daa..., 0xc6f4df4376388239...
+  Node 1 floor leaves (deg=1): 0x8d84bcdb06b7c8cb..., 0x21e4973b0beefcf5..., 0x97b3b928ca8c1031...
+```
+
+== Lead 6: Coordinate-Only Degree-4 $(4,4)$-Split Cover-Transfer IC Benchmark (Arm D)
+
+Using Theorem 2.1 covers $C_(2,"deg4"): Y^2 = F_6(X) -> E$, a single Cantor reduction step reduces the degree-4 fiber $U_4(X) = P_4(X) - x_R (X^2-1)^2$ to a degree-2 divisor $U_2(X)$. Because $pi_(2,4)(infinity_+) + pi_(2,4)(infinity_-) = P_infinity + (-P_infinity) = O$, the infinity divisor cancels identically, yielding verified coordinate-only relations $[4]R = plus.minus P_1 plus.minus P_2$ on $E(bb(F)_p)$. Paired head-to-head on the exact same 16 pre-committed 10- and 12-bit instances as Lead 3:
+
+#table(
+  columns: (auto, auto, auto, auto, auto, auto),
+  inset: 4pt, align: center,
+  [*Rung*], [*Arm D Solved*], [*Cover-4 $M_"eq"$*], [*Cover-4 / Rho*], [*Cover-4 / Cover-3*], [*Smooth / $2 B^2/p^2$*],
+
+  [*10-bit*], [8/8], [8,572,157.8], [514.6x], [0.83x], [1.194x],
+  [*12-bit*], [8/8], [88,089,179.1], [4,418.4x], [1.28x], [0.809x],
+)
+
+
+*Verdict (`DOMINATED_MECHANISM / SCOPED_NEGATIVE`):* All `16/16` coordinate-only targets solve and match Arm A on replay, confirming exact $[4]R$ pushforward with infinity cancellation; smoothness remains strictly generic (`1.19x` at 10-bit, `0.81x` at 12-bit) and cost is dominated by Pollard $rho$ by $515 times -> 4418 times$.
+
+= Appendix A: Independent Replay Verification Certificate (Leads 1--6)
+
+All algebraic identities, Richelot obstructions, 8-step modular towers, P-224 volcano edges, and empirical ECDLP outputs were independently re-verified from serialized JSON by `scripts/verify_all.py` and `scripts/verify_pari.gp`:
 
 ```
 Status:                        ALL_PASS
-Verified UTC:                  2026-12-21T16:44:22Z
-PARI/GP Algebraic/Tower Checks: 139 passed, 0 failed
-Lead 3 Output-Root Verified:   True
-Lead 3 ECDLP Scalars Replayed: 70/70
-SHA-256 lead1_covers_44_55.json:     72f806f4c4c9fb390cc53ef33135d54c86e9da4f8dbd3acd66627c44eddfe71f
-SHA-256 lead2_towers.json:           5d76c52890cbec9feae91bce582d2aab273d6370421ebc2286a0da618091b283
-SHA-256 lead2_factordb.json:         3748eeeccf8095471295b21b0e929535b542fbd3c0069902151124b256b4a1e3
-SHA-256 lead3_pure_ic_cover_bench.json: 0372f87deea366b72f0bea1b9f70dafba246343c17ff23d4d77dd756f2ae835a
+Verified UTC:                  2026-12-21T16:54:08Z
+PARI/GP Algebraic/Tower Checks: 416 passed, 0 failed
+Lead 3 Output-Root Verified:   True (70 scalars replayed)
+Lead 6 Output-Root Verified:   True (16 scalars replayed)
+Total ECDLP Replays Verified:  86/86
+SHA-256 data/lead1_covers_44_55.json: 72f806f4c4c9fb390cc53ef33135d54c86e9da4f8dbd3acd66627c44eddfe71f
+SHA-256 data/lead2_towers.json: 5d76c52890cbec9feae91bce582d2aab273d6370421ebc2286a0da618091b283
+SHA-256 data/lead2_factordb.json: 3748eeeccf8095471295b21b0e929535b542fbd3c0069902151124b256b4a1e3
+SHA-256 data/lead3_pure_ic_cover_bench.json: 0372f87deea366b72f0bea1b9f70dafba246343c17ff23d4d77dd756f2ae835a
+SHA-256 data/lead4_5_richelot_towers.json: 4b49f94e58dfffe94a46c2292deac3937c47259449773c2d07db9ba676de11ce
+SHA-256 data/lead6_deg4_cover_bench.json: b749c37c8bcb7e1575a026eded2a530712ebc0ebbf3a51fcade7f6fa3cecb796
 ```

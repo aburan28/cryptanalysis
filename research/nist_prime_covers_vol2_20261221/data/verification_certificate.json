@@ -1,14 +1,19 @@
 {
-  "verified_utc": "2026-12-21T16:44:22Z",
-  "pari_gp_checks_passed": 139,
+  "verified_utc": "2026-12-21T16:54:08Z",
+  "pari_gp_checks_passed": 416,
   "pari_gp_checks_failed": 0,
   "lead3_output_root_verified": true,
   "lead3_solved_scalars_replayed": 70,
+  "lead6_output_root_verified": true,
+  "lead6_solved_scalars_replayed": 16,
+  "total_ecdlp_replays_verified": 86,
   "status": "ALL_PASS",
   "artifact_sha256": {
     "data/lead1_covers_44_55.json": "72f806f4c4c9fb390cc53ef33135d54c86e9da4f8dbd3acd66627c44eddfe71f",
     "data/lead2_towers.json": "5d76c52890cbec9feae91bce582d2aab273d6370421ebc2286a0da618091b283",
     "data/lead2_factordb.json": "3748eeeccf8095471295b21b0e929535b542fbd3c0069902151124b256b4a1e3",
-    "data/lead3_pure_ic_cover_bench.json": "0372f87deea366b72f0bea1b9f70dafba246343c17ff23d4d77dd756f2ae835a"
+    "data/lead3_pure_ic_cover_bench.json": "0372f87deea366b72f0bea1b9f70dafba246343c17ff23d4d77dd756f2ae835a",
+    "data/lead4_5_richelot_towers.json": "4b49f94e58dfffe94a46c2292deac3937c47259449773c2d07db9ba676de11ce",
+    "data/lead6_deg4_cover_bench.json": "b749c37c8bcb7e1575a026eded2a530712ebc0ebbf3a51fcade7f6fa3cecb796"
   }
 }
