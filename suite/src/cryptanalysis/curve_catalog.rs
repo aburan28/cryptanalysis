@@ -344,15 +344,313 @@ pub fn all() -> Vec<CatalogCurve> {
 /// Look a curve up by canonical name or alias (case-insensitive).
 pub fn by_name(query: &str) -> Option<CatalogCurve> {
     let q = query.to_ascii_lowercase();
-    all().into_iter().find(|c| {
-        c.name.eq_ignore_ascii_case(&q) || c.aliases.iter().any(|a| a.eq_ignore_ascii_case(&q))
-    })
+    // Increment 27: lazy lookup — construct only the matched entry.  The
+    // eager `all()` parses the Certicom challenges and constructs every
+    // catalogued curve; a single-curve consumer (e.g. `run`) paid all of
+    // it.  Family order (prime, binary, char3) and first-match semantics
+    // match `all()`; the consistency test below pins that.
+    find_prime_lazy(&q)
+        .or_else(|| find_binary_lazy(&q))
+        .or_else(|| find_char3_lazy(&q))
 }
+
+/// Lazy lookup for the prime family; see [`by_name`].
+
+/// Lazy lookup for the binary family; see [`by_name`].
+
+/// Lazy lookup for the characteristic-3 family; see [`by_name`].
 
 /// Every canonical name, for listings and shell completion.
 pub fn names() -> Vec<&'static str> {
     all().iter().map(|c| c.name).collect()
 }
+
+const BINARY_TABLE: &[(&str, &[&str], Family, &str, fn() -> BinaryCurve)] = &[
+    (
+        "sect113r1",
+        &[],
+        Family::BinaryRandom,
+        "SEC 2 v1",
+        BinaryCurve::sect113r1,
+    ),
+    (
+        "sect113r2",
+        &[],
+        Family::BinaryRandom,
+        "SEC 2 v1",
+        BinaryCurve::sect113r2,
+    ),
+    (
+        "sect131r1",
+        &[],
+        Family::BinaryRandom,
+        "SEC 2 v1",
+        BinaryCurve::sect131r1,
+    ),
+    (
+        "sect131r2",
+        &[],
+        Family::BinaryRandom,
+        "SEC 2 v1",
+        BinaryCurve::sect131r2,
+    ),
+    (
+        "sect163k1",
+        &["k-163", "nist-k163"],
+        Family::Koblitz,
+        "SEC 2 / NIST K-163",
+        BinaryCurve::sect163k1,
+    ),
+    (
+        "sect163r1",
+        &[],
+        Family::BinaryRandom,
+        "SEC 2 v1",
+        BinaryCurve::sect163r1,
+    ),
+    (
+        "sect163r2",
+        &["b-163", "nist-b163"],
+        Family::BinaryRandom,
+        "SEC 2 / NIST B-163",
+        BinaryCurve::sect163r2,
+    ),
+    (
+        "oakley-group-3",
+        &["ike-oakley-3", "ec2n-155"],
+        Family::BinaryRandom,
+        "RFC 2409 (EC2N; subgroup curve)",
+        BinaryCurve::ike_oakley_group3,
+    ),
+    // Full NIST/SECG binary curve suite (added with this engine).
+    (
+        "sect193r1",
+        &[],
+        Family::BinaryRandom,
+        "SEC 2 v2",
+        BinaryCurve::sect193r1,
+    ),
+    (
+        "sect193r2",
+        &[],
+        Family::BinaryRandom,
+        "SEC 2 v2",
+        BinaryCurve::sect193r2,
+    ),
+    (
+        "sect233k1",
+        &["k-233", "nist-k233", "ansit233k1"],
+        Family::Koblitz,
+        "SEC 2 / NIST K-233",
+        BinaryCurve::sect233k1,
+    ),
+    (
+        "sect233r1",
+        &["b-233", "nist-b233", "ansit233r1"],
+        Family::BinaryRandom,
+        "SEC 2 / NIST B-233",
+        BinaryCurve::sect233r1,
+    ),
+    (
+        "sect239k1",
+        &["ansit239k1"],
+        Family::Koblitz,
+        "SEC 2 v2",
+        BinaryCurve::sect239k1,
+    ),
+    (
+        "sect283k1",
+        &["k-283", "nist-k283", "ansit283k1"],
+        Family::Koblitz,
+        "SEC 2 / NIST K-283",
+        BinaryCurve::sect283k1,
+    ),
+    (
+        "sect283r1",
+        &["b-283", "nist-b283", "ansit283r1"],
+        Family::BinaryRandom,
+        "SEC 2 / NIST B-283",
+        BinaryCurve::sect283r1,
+    ),
+    (
+        "sect409k1",
+        &["k-409", "nist-k409", "ansit409k1"],
+        Family::Koblitz,
+        "SEC 2 / NIST K-409",
+        BinaryCurve::sect409k1,
+    ),
+    (
+        "sect409r1",
+        &["b-409", "nist-b409", "ansit409r1"],
+        Family::BinaryRandom,
+        "SEC 2 / NIST B-409",
+        BinaryCurve::sect409r1,
+    ),
+    (
+        "sect571k1",
+        &["k-571", "nist-k571", "ansit571k1"],
+        Family::Koblitz,
+        "SEC 2 / NIST K-571",
+        BinaryCurve::sect571k1,
+    ),
+    (
+        "sect571r1",
+        &["b-571", "nist-b571", "ansit571r1"],
+        Family::BinaryRandom,
+        "SEC 2 / NIST B-571",
+        BinaryCurve::sect571r1,
+    ),
+];
+const PRIME_ZOO: &[(&str, &[&str], &str, fn() -> CurveParams)] = &[
+    ("secp112r1", &[], "SEC 2 v1", CurveParams::secp112r1),
+    ("secp112r2", &[], "SEC 2 v1", CurveParams::secp112r2),
+    ("secp128r1", &[], "SEC 2 v1", CurveParams::secp128r1),
+    ("secp128r2", &[], "SEC 2 v1", CurveParams::secp128r2),
+    ("secp160k1", &[], "SEC 2 v1", CurveParams::secp160k1),
+    ("secp160r1", &[], "SEC 2 v1", CurveParams::secp160r1),
+    ("secp160r2", &[], "SEC 2 v1", CurveParams::secp160r2),
+    (
+        "secp192k1",
+        &["ansix9p192k1"],
+        "SEC 2 v1",
+        CurveParams::secp192k1,
+    ),
+    (
+        "secp224k1",
+        &["ansix9p224k1"],
+        "SEC 2 v1",
+        CurveParams::secp224k1,
+    ),
+    (
+        "p192",
+        &["secp192r1", "prime192v1", "nistp192"],
+        "NIST FIPS 186-4",
+        CurveParams::p192,
+    ),
+    (
+        "p224",
+        &["secp224r1", "nistp224"],
+        "NIST FIPS 186-4",
+        CurveParams::p224,
+    ),
+    (
+        "p384",
+        &["secp384r1", "nistp384"],
+        "NIST FIPS 186-4",
+        CurveParams::p384,
+    ),
+    (
+        "p521",
+        &["secp521r1", "nistp521"],
+        "NIST FIPS 186-4",
+        CurveParams::p521,
+    ),
+    (
+        "brainpoolp192r1",
+        &[],
+        "RFC 5639",
+        CurveParams::brainpool_p192r1,
+    ),
+    (
+        "brainpoolp224r1",
+        &[],
+        "RFC 5639",
+        CurveParams::brainpool_p224r1,
+    ),
+    (
+        "brainpoolp256r1",
+        &[],
+        "RFC 5639",
+        CurveParams::brainpool_p256r1,
+    ),
+    (
+        "brainpoolp320r1",
+        &[],
+        "RFC 5639",
+        CurveParams::brainpool_p320r1,
+    ),
+    (
+        "brainpoolp384r1",
+        &[],
+        "RFC 5639",
+        CurveParams::brainpool_p384r1,
+    ),
+    (
+        "brainpoolp512r1",
+        &[],
+        "RFC 5639",
+        CurveParams::brainpool_p512r1,
+    ),
+    ("frp256v1", &[], "ANSSI (France)", CurveParams::frp256v1),
+    (
+        "gost-cryptopro-a",
+        &[],
+        "RFC 4357",
+        CurveParams::gost_cryptopro_a,
+    ),
+    (
+        "gost-cryptopro-b",
+        &[],
+        "RFC 4357",
+        CurveParams::gost_cryptopro_b,
+    ),
+    (
+        "gost-cryptopro-c",
+        &[],
+        "RFC 4357",
+        CurveParams::gost_cryptopro_c,
+    ),
+    (
+        "gost-tc26-256-a",
+        &[],
+        "GOST R 34.10-2012 (256)",
+        CurveParams::gost_tc26_256_a,
+    ),
+    (
+        "gost-tc26-512-a",
+        &[],
+        "GOST R 34.10-2012 (512)",
+        CurveParams::gost_tc26_512_a,
+    ),
+    (
+        "gost-tc26-512-b",
+        &[],
+        "GOST R 34.10-2012 (512)",
+        CurveParams::gost_tc26_512_b,
+    ),
+];
+const PRIME_CORE: &[(&str, &[&str], &str, fn() -> CurveParams)] = &[
+    (
+        "secp256k1",
+        &["k256", "ansix9p256k1"],
+        "SEC 2 v2 / Bitcoin",
+        CurveParams::secp256k1,
+    ),
+    (
+        "p256",
+        &["secp256r1", "prime256v1", "nistp256"],
+        "NIST FIPS 186-4 / SEC 2",
+        CurveParams::p256,
+    ),
+    (
+        "sm2",
+        &["sm2p256v1"],
+        "GM/T 0003-2012 (China)",
+        CurveParams::sm2,
+    ),
+    (
+        "gost-2012-256-test",
+        &[],
+        "RFC 7836 test curve",
+        CurveParams::gost_3410_2012_256_test,
+    ),
+    (
+        "gost-2012-512-test",
+        &[],
+        "RFC 7836 test curve",
+        CurveParams::gost_3410_2012_512_test,
+    ),
+];
 
 fn prime_curves(v: &mut Vec<CatalogCurve>) {
     v.push(CatalogCurve {
@@ -371,39 +669,7 @@ fn prime_curves(v: &mut Vec<CatalogCurve>) {
         object: CurveObject::Prime(curve),
     });
     // Core standardized prime curves (src/ecc/curve.rs).
-    let core: &[(&str, &[&str], &str, fn() -> CurveParams)] = &[
-        (
-            "secp256k1",
-            &["k256", "ansix9p256k1"],
-            "SEC 2 v2 / Bitcoin",
-            CurveParams::secp256k1,
-        ),
-        (
-            "p256",
-            &["secp256r1", "prime256v1", "nistp256"],
-            "NIST FIPS 186-4 / SEC 2",
-            CurveParams::p256,
-        ),
-        (
-            "sm2",
-            &["sm2p256v1"],
-            "GM/T 0003-2012 (China)",
-            CurveParams::sm2,
-        ),
-        (
-            "gost-2012-256-test",
-            &[],
-            "RFC 7836 test curve",
-            CurveParams::gost_3410_2012_256_test,
-        ),
-        (
-            "gost-2012-512-test",
-            &[],
-            "RFC 7836 test curve",
-            CurveParams::gost_3410_2012_512_test,
-        ),
-    ];
-    for (name, aliases, std, ctor) in core {
+    for (name, aliases, std, ctor) in PRIME_CORE {
         v.push(CatalogCurve {
             name,
             aliases,
@@ -416,125 +682,7 @@ fn prime_curves(v: &mut Vec<CatalogCurve>) {
     // The curve zoo (src/ecc/curve_zoo.rs): SEC / NIST / Brainpool / ANSSI /
     // GOST prime curves.  All are on-curve and n·G = O verified in that file's
     // own tests; the catalog re-verifies them.
-    let zoo: &[(&str, &[&str], &str, fn() -> CurveParams)] = &[
-        ("secp112r1", &[], "SEC 2 v1", CurveParams::secp112r1),
-        ("secp112r2", &[], "SEC 2 v1", CurveParams::secp112r2),
-        ("secp128r1", &[], "SEC 2 v1", CurveParams::secp128r1),
-        ("secp128r2", &[], "SEC 2 v1", CurveParams::secp128r2),
-        ("secp160k1", &[], "SEC 2 v1", CurveParams::secp160k1),
-        ("secp160r1", &[], "SEC 2 v1", CurveParams::secp160r1),
-        ("secp160r2", &[], "SEC 2 v1", CurveParams::secp160r2),
-        (
-            "secp192k1",
-            &["ansix9p192k1"],
-            "SEC 2 v1",
-            CurveParams::secp192k1,
-        ),
-        (
-            "secp224k1",
-            &["ansix9p224k1"],
-            "SEC 2 v1",
-            CurveParams::secp224k1,
-        ),
-        (
-            "p192",
-            &["secp192r1", "prime192v1", "nistp192"],
-            "NIST FIPS 186-4",
-            CurveParams::p192,
-        ),
-        (
-            "p224",
-            &["secp224r1", "nistp224"],
-            "NIST FIPS 186-4",
-            CurveParams::p224,
-        ),
-        (
-            "p384",
-            &["secp384r1", "nistp384"],
-            "NIST FIPS 186-4",
-            CurveParams::p384,
-        ),
-        (
-            "p521",
-            &["secp521r1", "nistp521"],
-            "NIST FIPS 186-4",
-            CurveParams::p521,
-        ),
-        (
-            "brainpoolp192r1",
-            &[],
-            "RFC 5639",
-            CurveParams::brainpool_p192r1,
-        ),
-        (
-            "brainpoolp224r1",
-            &[],
-            "RFC 5639",
-            CurveParams::brainpool_p224r1,
-        ),
-        (
-            "brainpoolp256r1",
-            &[],
-            "RFC 5639",
-            CurveParams::brainpool_p256r1,
-        ),
-        (
-            "brainpoolp320r1",
-            &[],
-            "RFC 5639",
-            CurveParams::brainpool_p320r1,
-        ),
-        (
-            "brainpoolp384r1",
-            &[],
-            "RFC 5639",
-            CurveParams::brainpool_p384r1,
-        ),
-        (
-            "brainpoolp512r1",
-            &[],
-            "RFC 5639",
-            CurveParams::brainpool_p512r1,
-        ),
-        ("frp256v1", &[], "ANSSI (France)", CurveParams::frp256v1),
-        (
-            "gost-cryptopro-a",
-            &[],
-            "RFC 4357",
-            CurveParams::gost_cryptopro_a,
-        ),
-        (
-            "gost-cryptopro-b",
-            &[],
-            "RFC 4357",
-            CurveParams::gost_cryptopro_b,
-        ),
-        (
-            "gost-cryptopro-c",
-            &[],
-            "RFC 4357",
-            CurveParams::gost_cryptopro_c,
-        ),
-        (
-            "gost-tc26-256-a",
-            &[],
-            "GOST R 34.10-2012 (256)",
-            CurveParams::gost_tc26_256_a,
-        ),
-        (
-            "gost-tc26-512-a",
-            &[],
-            "GOST R 34.10-2012 (512)",
-            CurveParams::gost_tc26_512_a,
-        ),
-        (
-            "gost-tc26-512-b",
-            &[],
-            "GOST R 34.10-2012 (512)",
-            CurveParams::gost_tc26_512_b,
-        ),
-    ];
-    for (name, aliases, std, ctor) in zoo {
+    for (name, aliases, std, ctor) in PRIME_ZOO {
         v.push(CatalogCurve {
             name,
             aliases,
@@ -558,143 +706,7 @@ fn binary_curves(v: &mut Vec<CatalogCurve>) {
     // sect163k1 is a Koblitz curve; the sect*r* curves are random binary
     // curves; Oakley Group 3 is a subgroup curve (its generator has order
     // 4·q — see the crate constructor's documentation).
-    let bin: &[(&str, &[&str], Family, &str, fn() -> BinaryCurve)] = &[
-        (
-            "sect113r1",
-            &[],
-            Family::BinaryRandom,
-            "SEC 2 v1",
-            BinaryCurve::sect113r1,
-        ),
-        (
-            "sect113r2",
-            &[],
-            Family::BinaryRandom,
-            "SEC 2 v1",
-            BinaryCurve::sect113r2,
-        ),
-        (
-            "sect131r1",
-            &[],
-            Family::BinaryRandom,
-            "SEC 2 v1",
-            BinaryCurve::sect131r1,
-        ),
-        (
-            "sect131r2",
-            &[],
-            Family::BinaryRandom,
-            "SEC 2 v1",
-            BinaryCurve::sect131r2,
-        ),
-        (
-            "sect163k1",
-            &["k-163", "nist-k163"],
-            Family::Koblitz,
-            "SEC 2 / NIST K-163",
-            BinaryCurve::sect163k1,
-        ),
-        (
-            "sect163r1",
-            &[],
-            Family::BinaryRandom,
-            "SEC 2 v1",
-            BinaryCurve::sect163r1,
-        ),
-        (
-            "sect163r2",
-            &["b-163", "nist-b163"],
-            Family::BinaryRandom,
-            "SEC 2 / NIST B-163",
-            BinaryCurve::sect163r2,
-        ),
-        (
-            "oakley-group-3",
-            &["ike-oakley-3", "ec2n-155"],
-            Family::BinaryRandom,
-            "RFC 2409 (EC2N; subgroup curve)",
-            BinaryCurve::ike_oakley_group3,
-        ),
-        // Full NIST/SECG binary curve suite (added with this engine).
-        (
-            "sect193r1",
-            &[],
-            Family::BinaryRandom,
-            "SEC 2 v2",
-            BinaryCurve::sect193r1,
-        ),
-        (
-            "sect193r2",
-            &[],
-            Family::BinaryRandom,
-            "SEC 2 v2",
-            BinaryCurve::sect193r2,
-        ),
-        (
-            "sect233k1",
-            &["k-233", "nist-k233", "ansit233k1"],
-            Family::Koblitz,
-            "SEC 2 / NIST K-233",
-            BinaryCurve::sect233k1,
-        ),
-        (
-            "sect233r1",
-            &["b-233", "nist-b233", "ansit233r1"],
-            Family::BinaryRandom,
-            "SEC 2 / NIST B-233",
-            BinaryCurve::sect233r1,
-        ),
-        (
-            "sect239k1",
-            &["ansit239k1"],
-            Family::Koblitz,
-            "SEC 2 v2",
-            BinaryCurve::sect239k1,
-        ),
-        (
-            "sect283k1",
-            &["k-283", "nist-k283", "ansit283k1"],
-            Family::Koblitz,
-            "SEC 2 / NIST K-283",
-            BinaryCurve::sect283k1,
-        ),
-        (
-            "sect283r1",
-            &["b-283", "nist-b283", "ansit283r1"],
-            Family::BinaryRandom,
-            "SEC 2 / NIST B-283",
-            BinaryCurve::sect283r1,
-        ),
-        (
-            "sect409k1",
-            &["k-409", "nist-k409", "ansit409k1"],
-            Family::Koblitz,
-            "SEC 2 / NIST K-409",
-            BinaryCurve::sect409k1,
-        ),
-        (
-            "sect409r1",
-            &["b-409", "nist-b409", "ansit409r1"],
-            Family::BinaryRandom,
-            "SEC 2 / NIST B-409",
-            BinaryCurve::sect409r1,
-        ),
-        (
-            "sect571k1",
-            &["k-571", "nist-k571", "ansit571k1"],
-            Family::Koblitz,
-            "SEC 2 / NIST K-571",
-            BinaryCurve::sect571k1,
-        ),
-        (
-            "sect571r1",
-            &["b-571", "nist-b571", "ansit571r1"],
-            Family::BinaryRandom,
-            "SEC 2 / NIST B-571",
-            BinaryCurve::sect571r1,
-        ),
-    ];
-    for (name, aliases, family, std, ctor) in bin {
+    for (name, aliases, family, std, ctor) in BINARY_TABLE {
         v.push(CatalogCurve {
             name,
             aliases,
@@ -903,6 +915,29 @@ fn char3_curves(v: &mut Vec<CatalogCurve>) {
 #[cfg(test)]
 mod tests {
     #[test]
+    fn by_name_lazy_matches_eager_for_every_name_and_alias() {
+        // Increment 27: the lazy `by_name` must return the same entry as
+        // the eager `all()` scan for every canonical name and alias.
+        let all = super::all();
+        assert!(!all.is_empty());
+        for c in &all {
+            for name in std::iter::once(c.name).chain(c.aliases.iter().copied()) {
+                let lazy = super::by_name(name)
+                    .unwrap_or_else(|| panic!("by_name({name}) missed an eager entry"));
+                assert_eq!(lazy.name, c.name, "name mismatch for {name}");
+                assert_eq!(lazy.family, c.family, "family mismatch for {name}");
+                assert_eq!(lazy.standard, c.standard, "standard mismatch for {name}");
+            }
+        }
+    }
+
+    #[test]
+    fn by_name_misses_unknown_names() {
+        assert!(super::by_name("no-such-curve-xyz").is_none());
+        assert!(super::by_name("").is_none());
+    }
+
+    #[test]
     fn s56_catalog_alias_and_native_generator() {
         let curve = super::by_name("S56").expect("S56 alias");
         assert_eq!(curve.name, crate::ecc::s56::NAME);
@@ -1016,3 +1051,95 @@ mod tests {
         assert_eq!(c.field().bits, 256);
     }
 }
+
+fn find_prime_lazy(q: &str) -> Option<CatalogCurve> {
+    let s56_name = crate::ecc::s56::NAME;
+    if s56_name.eq_ignore_ascii_case(q) || q.eq_ignore_ascii_case("s56") {
+        return Some(CatalogCurve {
+            name: s56_name,
+            aliases: &["s56"],
+            family: Family::Prime,
+            standard: "Public synthetic research fixture; SHA-1 counter 1841 provenance unverified",
+            object: CurveObject::Prime(CurveParams::s56()),
+        });
+    }
+    if q.eq_ignore_ascii_case("eccp-131")
+        || q.eq_ignore_ascii_case("eccp-130")
+        || q.eq_ignore_ascii_case("eccp131")
+    {
+        let (curve, _) = crate::ecc::certicom::prime_challenge("eccp-131").unwrap();
+        return Some(CatalogCurve {
+            name: "eccp-131",
+            aliases: &["eccp-130", "eccp131"],
+            family: Family::Prime,
+            standard: "Certicom ECC Challenge",
+            object: CurveObject::Prime(curve),
+        });
+    }
+    for (name, aliases, std, ctor) in PRIME_CORE {
+        if name.eq_ignore_ascii_case(q) || aliases.iter().any(|a| a.eq_ignore_ascii_case(q)) {
+            return Some(CatalogCurve {
+                name,
+                aliases,
+                family: Family::Prime,
+                standard: std,
+                object: CurveObject::Prime(ctor()),
+            });
+        }
+    }
+    for (name, aliases, std, ctor) in PRIME_ZOO {
+        if name.eq_ignore_ascii_case(q) || aliases.iter().any(|a| a.eq_ignore_ascii_case(q)) {
+            return Some(CatalogCurve {
+                name,
+                aliases,
+                family: Family::Prime,
+                standard: std,
+                object: CurveObject::Prime(ctor()),
+            });
+        }
+    }
+    None
+}
+
+fn find_binary_lazy(q: &str) -> Option<CatalogCurve> {
+    if q.eq_ignore_ascii_case("ecc2-131") || q.eq_ignore_ascii_case("ecc2-130") {
+        let (curve, _) = crate::ecc::certicom::binary_challenge("ecc2-131").unwrap();
+        return Some(CatalogCurve {
+            name: "ecc2-131",
+            aliases: &["ecc2-130"],
+            family: Family::BinaryRandom,
+            standard: "Certicom ECC Challenge",
+            object: CurveObject::Binary(Box::new(curve)),
+        });
+    }
+    for (name, aliases, family, std, ctor) in BINARY_TABLE {
+        if name.eq_ignore_ascii_case(q) || aliases.iter().any(|a| a.eq_ignore_ascii_case(q)) {
+            return Some(CatalogCurve {
+                name,
+                aliases,
+                family: *family,
+                standard: std,
+                object: CurveObject::Binary(Box::new(ctor())),
+            });
+        }
+    }
+    None
+}
+
+fn find_char3_lazy(q: &str) -> Option<CatalogCurve> {
+    for c in CHAR3_CONSTS {
+        if c.name.eq_ignore_ascii_case(q) {
+            let entry = char3_from_const(c)?;
+            return Some(CatalogCurve {
+                name: c.name,
+                aliases: &[],
+                family: Family::Char3,
+                standard: "supersingular F_3^m (ηT pairing family); computed generator",
+                object: CurveObject::Char3(Box::new(entry)),
+            });
+        }
+    }
+    None
+}
+
+
