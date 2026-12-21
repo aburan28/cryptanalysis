@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T2257Z-prime-m6-slope-height",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,581 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "neutral",
+      "first": 4.0,
+      "latest": 4.0,
+      "latest_derived": {},
+      "metric": "hits_r2621_h14",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 4.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 3.0,
+      "latest": 3.0,
+      "latest_derived": {},
+      "metric": "hits_r2621_h8",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 3.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "hits_r33547_h14",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "hits_r33547_h33",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "hits_r63647_h16",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "hits_r63647_h40",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "hits_r999377_h100",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "hits_r999377_h32",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 3145728.0,
+      "latest": 3145728.0,
+      "latest_derived": {},
+      "metric": "peak_rss",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 1,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 3145728.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "bytes"
+    },
+    {
+      "better": "neutral",
+      "first": 42324.0,
+      "latest": 42324.0,
+      "latest_derived": {},
+      "metric": "setup_fp_r2621_h14",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 42324.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 15736.0,
+      "latest": 15736.0,
+      "latest_derived": {},
+      "metric": "setup_fp_r2621_h8",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 15736.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 81383.0,
+      "latest": 81383.0,
+      "latest_derived": {},
+      "metric": "setup_fp_r33547_h14",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 81383.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 416957.0,
+      "latest": 416957.0,
+      "latest_derived": {},
+      "metric": "setup_fp_r33547_h33",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 416957.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 131549.0,
+      "latest": 131549.0,
+      "latest_derived": {},
+      "metric": "setup_fp_r63647_h16",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 131549.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 766054.0,
+      "latest": 766054.0,
+      "latest_derived": {},
+      "metric": "setup_fp_r63647_h40",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 766054.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 6910598.0,
+      "latest": 6910598.0,
+      "latest_derived": {},
+      "metric": "setup_fp_r999377_h100",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 6910598.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 753949.0,
+      "latest": 753949.0,
+      "latest_derived": {},
+      "metric": "setup_fp_r999377_h32",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 753949.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.022892026,
+      "latest": 0.022892026,
+      "latest_derived": {},
+      "metric": "support_fraction_r2621_h14",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.022892026
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.013353682,
+      "latest": 0.013353682,
+      "latest_derived": {},
+      "metric": "support_fraction_r2621_h8",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.013353682
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "support_fraction_r33547_h14",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "support_fraction_r33547_h33",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "support_fraction_r63647_h16",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.003299449,
+      "latest": 0.003299449,
+      "latest_derived": {},
+      "metric": "support_fraction_r63647_h40",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.003299449
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.000715446,
+      "latest": 0.000715446,
+      "latest_derived": {},
+      "metric": "support_fraction_r999377_h100",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.000715446
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.000715446,
+      "latest": 0.000715446,
+      "latest_derived": {},
+      "metric": "support_fraction_r999377_h32",
+      "points": [
+        {
+          "commit": "8761490dabdb",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 128,
+          "record": "20261221T2257Z-prime-m6-slope-height",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Toy component negative: bounded-height chord-slope pairs plus explicit three-sum lookup retain an Omega(r^(3/5)) optimized cold floor; no ECDLP performance claim",
+          "value": 0.000715446
+        }
+      ],
+      "problem": "prime-m6-six-summand-slope",
+      "unit": "ratio"
     },
     {
       "better": "neutral",
