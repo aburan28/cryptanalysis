@@ -23,7 +23,7 @@ jobs:
     needs: [store]
     if: ${{ always() }}
     runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
-    timeout-minutes: 1
+    timeout-minutes: 5
     permissions:
       contents: read
     steps:
@@ -109,7 +109,7 @@ jobs:
     needs: [store]
     if: always()
     runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
-    timeout-minutes: 1
+    timeout-minutes: 5
     permissions:
       contents: read
     steps:
