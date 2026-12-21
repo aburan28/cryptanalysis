@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0605Z-torsor-deck-period",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11302,6 +11302,75 @@
         }
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.00996,
+      "latest": 0.00996,
+      "latest_derived": {},
+      "metric": "max_mi_primary",
+      "points": [
+        {
+          "commit": "327038804a77",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 96,
+          "record": "20261221T0605Z-torsor-deck-period",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "TORSOR-DECK-20261220: P1 (Lean 4 TorsorDeck.lean, 0 sorry, [propext, Quot.sound]), P2 (128 prime-order cells: min V_hom=48.71%, primary 49.19%, max MI=0.00996 bits), P3 (3 planted k-descent controls: 0/30000 violations, MI=log2(k)), Otto decision=refuted (audit pass), falsifier_fired=false [pcc:unverified]",
+          "value": 0.00996
+        }
+      ],
+      "problem": "prime-field-ecdlp-torsor-deck",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 49.19,
+      "latest": 49.19,
+      "latest_derived": {},
+      "metric": "min_v_hom_primary",
+      "points": [
+        {
+          "commit": "327038804a77",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 96,
+          "record": "20261221T0605Z-torsor-deck-period",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "TORSOR-DECK-20261220: P1 (Lean 4 TorsorDeck.lean, 0 sorry, [propext, Quot.sound]), P2 (128 prime-order cells: min V_hom=48.71%, primary 49.19%, max MI=0.00996 bits), P3 (3 planted k-descent controls: 0/30000 violations, MI=log2(k)), Otto decision=refuted (audit pass), falsifier_fired=false [pcc:unverified]",
+          "value": 49.19
+        }
+      ],
+      "problem": "prime-field-ecdlp-torsor-deck",
+      "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "planted_total_violations",
+      "points": [
+        {
+          "commit": "327038804a77",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 30000,
+          "record": "20261221T0605Z-torsor-deck-period",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "TORSOR-DECK-20261220: P1 (Lean 4 TorsorDeck.lean, 0 sorry, [propext, Quot.sound]), P2 (128 prime-order cells: min V_hom=48.71%, primary 49.19%, max MI=0.00996 bits), P3 (3 planted k-descent controls: 0/30000 violations, MI=log2(k)), Otto decision=refuted (audit pass), falsifier_fired=false [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-field-ecdlp-torsor-deck",
       "unit": "count"
     },
     {
