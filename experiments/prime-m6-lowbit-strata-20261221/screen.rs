@@ -86,3 +86,25 @@ fn main() {
         screen_arm(p,a,b,order,&random,&targets,f.ops.mul+f.ops.sqr,shuffle_seed,"random_null");
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn point_arithmetic_exceptional_branches() {
+        let mut f=F{p:127,a:2,b:3,ops:Ops::default()};
+        let mut points=Vec::new();for x in 0..127 {points.extend(f.roots(x))}
+        let set:HashSet<Pt>=points.iter().copied().collect();
+        let torsion=*points.iter().find(|q|q.1==0).unwrap();
+        assert_eq!(f.plus(Some(torsion),Some(torsion)),None);
+        let p=points[0];let q=points[2];
+        assert_eq!(f.plus(Some(p),None),Some(p));
+        assert_eq!(f.plus(None,Some(p)),Some(p));
+        assert_eq!(f.plus(Some(p),f.neg(Some(p))),None);
+        assert_eq!(f.plus(Some(p),Some(q)),f.plus(Some(q),Some(p)));
+        let trip=sum3(&mut f,&[p,q,torsion],0,0,0);
+        assert!(trip.is_none_or(|z|set.contains(&z)));
+        let wrong=f.plus(Some(p),Some(q));
+        assert_ne!(wrong,Some(points[3]));
+    }
+}
