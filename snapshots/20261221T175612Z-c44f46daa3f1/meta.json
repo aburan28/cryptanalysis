@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "codex/prime-height-filter-20261221",
+  "branch_key": "codex__prime-height-filter-20261221",
+  "head": "c44f46daa3f18000ef4259e3279fc33c13f2e08d",
+  "upstream": "origin/main",
+  "unpushed_commits": 0,
+  "worktree": "/Users/adamburan/.codex/worktrees/prime-height-filter/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261221T175612Z",
+  "stamp": "20261221T175612Z-c44f46daa3f1",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-height-filter-20261221:snapshots/20261221T175612Z-c44f46daa3f1/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__prime-height-filter-20261221/20261221T175612Z-c44f46daa3f1",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-height-filter-20261221:snapshots/20261221T175612Z-c44f46daa3f1/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__prime-height-filter-20261221"
+  }
+}
