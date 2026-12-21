@@ -258,6 +258,13 @@ both the query and sparse seed-log linear algebra. The next obligation is a
 compressed large logged set and log functional, not another explicit small
 seed. [pcc:unverified]
 
+For a fixed explicit seed and a uniform target in an order-`r` subgroup, the
+one-step success probability is rigorously at most `B^4/r`, or more tightly
+`e_4((m_x)_x)/r` for four distinct abscissae. This statement does not use
+independence of curve relations. The finite closure panels instead condition
+on degree-one targets, so their first bridges are not subject to this
+uniform-subgroup bound. [pcc:unverified]
+
 | Fixture | Scope |
 | --- | --- |
 | [Frey–Rück script](frey_ruck_witness.py) and [output](frey_ruck_witness.txt) | Point counts, pairing, bilinearity and discrete logarithm in one subgroup of order seven over $\mathbb F_{29}$ |
