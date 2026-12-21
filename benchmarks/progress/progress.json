@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1802Z-prime-l8-tropical-theta",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,98 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "neutral",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "algebraic_schottky_surviving_kernels",
+      "points": [
+        {
+          "commit": "792efba13e7a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 11,
+          "record": "20261221T1802Z-prime-l8-tropical-theta",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Refuted/closed L8-TROPICAL-THETA-20261221 across the 11 admitted genus-4 kernels at (p=31, c=16) and source control (p=61, c=2): 0/11 kernels pass min-plus tropical Riemann theta parallelogram equality (1925/2816 failing pairs for 2I_4, 2145/2816 for A_4 Cartan, 2033/2816 for adapted Omega_k due to Voronoi cell-wall crossings), unquotiented lifted period quadratics pass 11/11 blindly (10/11 Schottky false positives vs sole algebraic Jacobian survivor id=2), and Hensel Z/p^4Z Thomae valuations collapse to v_p=0 units with depth-4 residue cancellation. Proved in core Lean 4 TropicalParallelogram.lean (0 sorry, [propext, Quot.sound]) and verified in Otto lab (46 entries, audit --reverify exit 0) [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime_l8_tropical_theta",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 166001416.0,
+      "latest": 166001416.0,
+      "latest_derived": {},
+      "metric": "algebraic_screen_fp31_muls",
+      "points": [
+        {
+          "commit": "792efba13e7a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 11,
+          "record": "20261221T1802Z-prime-l8-tropical-theta",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Refuted/closed L8-TROPICAL-THETA-20261221 across the 11 admitted genus-4 kernels at (p=31, c=16) and source control (p=61, c=2): 0/11 kernels pass min-plus tropical Riemann theta parallelogram equality (1925/2816 failing pairs for 2I_4, 2145/2816 for A_4 Cartan, 2033/2816 for adapted Omega_k due to Voronoi cell-wall crossings), unquotiented lifted period quadratics pass 11/11 blindly (10/11 Schottky false positives vs sole algebraic Jacobian survivor id=2), and Hensel Z/p^4Z Thomae valuations collapse to v_p=0 units with depth-4 residue cancellation. Proved in core Lean 4 TropicalParallelogram.lean (0 sorry, [propext, Quot.sound]) and verified in Otto lab (46 entries, audit --reverify exit 0) [pcc:unverified].",
+          "value": 166001416.0
+        }
+      ],
+      "problem": "prime_l8_tropical_theta",
+      "unit": "fmul"
+    },
+    {
+      "better": "neutral",
+      "first": 671.0,
+      "latest": 671.0,
+      "latest_derived": {},
+      "metric": "tropical_minplus_a4_passing_pairs",
+      "points": [
+        {
+          "commit": "792efba13e7a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 2816,
+          "record": "20261221T1802Z-prime-l8-tropical-theta",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Refuted/closed L8-TROPICAL-THETA-20261221 across the 11 admitted genus-4 kernels at (p=31, c=16) and source control (p=61, c=2): 0/11 kernels pass min-plus tropical Riemann theta parallelogram equality (1925/2816 failing pairs for 2I_4, 2145/2816 for A_4 Cartan, 2033/2816 for adapted Omega_k due to Voronoi cell-wall crossings), unquotiented lifted period quadratics pass 11/11 blindly (10/11 Schottky false positives vs sole algebraic Jacobian survivor id=2), and Hensel Z/p^4Z Thomae valuations collapse to v_p=0 units with depth-4 residue cancellation. Proved in core Lean 4 TropicalParallelogram.lean (0 sorry, [propext, Quot.sound]) and verified in Otto lab (46 entries, audit --reverify exit 0) [pcc:unverified].",
+          "value": 671.0
+        }
+      ],
+      "problem": "prime_l8_tropical_theta",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "tropical_minplus_kernels_passing",
+      "points": [
+        {
+          "commit": "792efba13e7a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 11,
+          "record": "20261221T1802Z-prime-l8-tropical-theta",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Refuted/closed L8-TROPICAL-THETA-20261221 across the 11 admitted genus-4 kernels at (p=31, c=16) and source control (p=61, c=2): 0/11 kernels pass min-plus tropical Riemann theta parallelogram equality (1925/2816 failing pairs for 2I_4, 2145/2816 for A_4 Cartan, 2033/2816 for adapted Omega_k due to Voronoi cell-wall crossings), unquotiented lifted period quadratics pass 11/11 blindly (10/11 Schottky false positives vs sole algebraic Jacobian survivor id=2), and Hensel Z/p^4Z Thomae valuations collapse to v_p=0 units with depth-4 residue cancellation. Proved in core Lean 4 TropicalParallelogram.lean (0 sorry, [propext, Quot.sound]) and verified in Otto lab (46 entries, audit --reverify exit 0) [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime_l8_tropical_theta",
+      "unit": "count"
     },
     {
       "better": "neutral",
