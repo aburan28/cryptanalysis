@@ -18,7 +18,7 @@ Let `R_public` and `R_full` be their exact ranks over `F_p` on every nondegenera
 `target_relation_count = 6 - (R_full - R_public)`.
 
 This is the number of independent target-involving relations modulo the public-feature span. It is meaningful
-with 51 rows and 21 columns. The value 6 is the expected no-relation outcome; a smaller value supplies an
+with 51 rows and 21 columns. The value 0 is the expected no-relation outcome; a larger value supplies an
 explicit polynomial candidate. A relation solely among public features is not counted as an EDS selector.
 
 Repeat with the first deformation derivative. On `E_lambda: y^2=x^3+(a+p*lambda)x+b` modulo `p^2`, compute
@@ -49,7 +49,7 @@ Controls frozen before outcomes:
    and this exact polynomial must vanish on all 51 rows.
 2. **Matched pseudo-random target:** `z_d=1+(SplitMix64(seed,d) mod (p-1))`, with master seed
    `0x0000000000000042` and per-row initialization/mixing specified in `DEFORMATION-EDS-SEEDS.json`.
-   It must have target relation count 6. A control failure makes the report unresolved.
+   It must have target relation count 0. A control failure makes the report unresolved.
 3. **Deformation controls:** every section must satisfy reduction, lifted-curve and exact `r`-torsion checks;
    the lambda-2 first-order identity above must hold on all rows.
 4. **Replay:** two complete invocations must be byte-identical.
@@ -67,10 +67,10 @@ retained failed run. Raw reports go to `raw/deformation-eds-p67/` and qualificat
 
 ## Decision
 
-- **Positive mechanism signal:** actual `rho` or `delta` has target relation count below 6, all controls pass,
+- **Positive mechanism signal:** actual `rho` or `delta` has target relation count above 0, all controls pass,
   and an explicit target-involving polynomial independently vanishes on all rows. Derive a coordinate-only
   solver and its full cost before any algorithm claim.
-- **Bounded quadratic null:** actual counts are 6, deformation and planted/random controls pass. No quadratic
+- **Bounded quadratic null:** actual counts are 0, deformation and planted/random controls pass. No quadratic
   diagonal relation exists on this frozen panel; this does not exclude higher-degree or genuinely higher-jet
   relations.
 - **Unresolved:** any arithmetic, deformation, planted or random control fails.
