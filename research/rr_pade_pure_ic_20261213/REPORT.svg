@@ -17,90 +17,79 @@
     </style>
   </defs>
 
-  <!-- Background -->
   <rect x="0" y="0" width="1280" height="840" fill="#f1f5f9"/>
 
-  <!-- Top Header -->
+  <!-- Header -->
   <rect x="20" y="16" width="1240" height="68" rx="10" fill="url(#hdrGrad)"/>
   <text x="40" y="43" font-size="19" font-weight="bold" fill="#ffffff">Abel-Jacobi Riemann-Roch Pade (RR-Pade) &amp; Etale Quotient Pure Index Calculus (j != 0, 1728)</text>
-  <text x="40" y="66" font-size="12" fill="#cbd5e1">Strictly Ordinary Non-Special Prime-Field Curves | Zero BSGS / Zero Pollard Rho | 12 Lean 4 Theorems (0 sorry) | 42/42 Cold [x]G == Q Verified [pcc:unverified]</text>
+  <text x="40" y="66" font-size="12" fill="#cbd5e1">Strictly Ordinary Non-Special Prime-Field Curves | Zero BSGS / Zero Pollard Rho | 13 Lean 4 Theorems (0 sorry) | 42/42 Cold [x]G == Q Verified [pcc:unverified]</text>
 
-  <!-- PANEL A: Track 1 (m=2, m=3, EQ-SBM) -->
+  <!-- PANEL A: Track 1 (Strictly Matched Same-Curve Panels) -->
   <rect x="20" y="98" width="612" height="352" class="card"/>
-  <text x="38" y="123" class="title">Track 1: RR-Pade-4B (m=2), RR-Pade-S4 (m=3) &amp; EQ-SBM Scaling</text>
-  <text x="38" y="141" class="subtitle">Zero-rejection half-degree f_B(x,y) = A_0(x) - y B_0(x) in L(B*O) on E/F_8209 (n=8263, j=4404)</text>
+  <text x="38" y="123" class="title">Track 1: Matched Same-Curve RR-Pade-4B, RR-Pade-S4 &amp; EQ-SBM</text>
+  <text x="38" y="141" class="subtitle">0%-rejection f_B(x,y) = A_0(x) - y B_0(x) in L(B*O) on E/F_8209 + Matched p=23 Shared-Grid Panel</text>
 
-  <!-- Panel A left subbox: m=2 O(B^2) -->
+  <!-- Panel A left: m=2 E/F_8209 SAT+UNSAT -->
   <rect x="36" y="153" width="282" height="176" class="subbox"/>
-  <text x="48" y="172" font-size="12" font-weight="bold" fill="#1e3a8a">m=2 RR-Pade-4B (All 4 Sign Branches)</text>
+  <text x="48" y="172" font-size="12" font-weight="bold" fill="#1e3a8a">m=2 on E/F_8209 (SAT + UNSAT Targets)</text>
   <text x="48" y="188" class="lbl">0% setup rejections for all B &gt;= 4 (deg A_0 = B/2)</text>
+  <text x="48" y="209" class="mono">B=8  Dense 3v F4 : 28,060.4 ops</text>
+  <rect x="48" y="214" width="248" height="9" rx="3" fill="#94a3b8"/>
+  <text x="48" y="235" class="mono">B=8  Same-B qq   :  4,487.8 ops</text>
+  <rect x="48" y="240" width="66" height="9" rx="3" fill="#60a5fa"/>
+  <text x="48" y="261" class="mono" font-weight="bold">B=8  RR-Pade-4B  :  1,851.8 ops (15.15x vs F4)</text>
+  <rect x="48" y="266" width="28" height="9" rx="3" fill="#16a34a"/>
+  <text x="48" y="289" class="mono">B=8  True split  :  1,340.0 (unreachable B&gt;=12)</text>
+  <text x="48" y="305" class="mono">B=12..32 ops/B^2 : 26.67 - 27.42 (3.20x at B=32)</text>
+  <text x="48" y="321" class="mono">All 4 sign branches + [2]P_0 tangent verified</text>
 
-  <!-- Bars for m=2 at B=8 and B=32 -->
-  <text x="48" y="210" class="mono">B=8  Dense 3v F4 : 25,638.5 ops</text>
-  <rect x="48" y="215" width="248" height="10" rx="3" fill="#94a3b8"/>
-  <text x="48" y="238" class="mono">B=8  qq-horner   :  4,354.8 ops</text>
-  <rect x="48" y="243" width="68" height="10" rx="3" fill="#60a5fa"/>
-  <text x="48" y="266" class="mono" font-weight="bold">B=8  RR-Pade-4B  :  1,804.9 ops (14.2x)</text>
-  <rect x="48" y="271" width="28" height="10" rx="3" fill="#16a34a"/>
-
-  <text x="48" y="298" class="mono">B=6..32 ops/B^2  : 26.57 - 28.20 (flat O(B^2))</text>
-  <text x="48" y="315" class="mono">B=32 vs qq-horner: 27,273 vs 86,783 (3.18x)</text>
-
-  <!-- Panel A right subbox: m=3 S4 log10 comparison at B=14 / w=14 -->
+  <!-- Panel A right: Separated Matched m=3 Panels -->
   <rect x="332" y="153" width="284" height="176" class="subbox"/>
-  <text x="344" y="172" font-size="12" font-weight="bold" fill="#1e3a8a">m=3 S_4 Elimination at B=14 (log10 ops)</text>
-  <text x="344" y="188" class="lbl">wt_(2,1)(R_2, R_1, R_0) = (11, 13, 12), D_E = 71</text>
+  <text x="344" y="172" font-size="12" font-weight="bold" fill="#1e3a8a">m=3 S_4 (Strictly Matched Per-Curve Panels)</text>
+  <text x="344" y="190" class="mono" font-weight="bold">1. Matched p=23 Shared-Grid GB (w=14, s=124):</text>
+  <text x="344" y="206" class="mono">   Ordered F4  : 4.65e10 | Multiset F4: 1.86e9</text>
+  <text x="344" y="221" class="mono">   Grid Closure: 6.18e7  | EQ-SBM: 1.47e6 (42.0x)</text>
+  <text x="344" y="236" class="mono">   w=7 (136.6x SAT) | p=1009 UNSAT: 555.9x</text>
+  <text x="344" y="258" class="mono" font-weight="bold">2. Same-Curve E/F_7681 vs Ordered S_4 F4:</text>
+  <text x="344" y="273" class="mono">   B=6: 4,401x / 10,438x | B=8: 4,984x / 15,552x</text>
+  <text x="344" y="293" class="mono" font-weight="bold">3. Same-Curve E/F_8209 (s &lt;= 1, B=6..20):</text>
+  <text x="344" y="308" class="mono">   RR-Pade-S4: 934..446k (O~(B^3), indep. of s)</text>
+  <text x="344" y="323" class="mono">   EQ-SBM    : 1,025..21.5k (faster when s &lt;= 1)</text>
 
-  <text x="344" y="208" class="mono">Ordered S_4 F4 : 4.65e10 (1.0x)</text>
-  <rect x="344" y="212" width="256" height="9" rx="3" fill="#ef4444"/>
-
-  <text x="344" y="233" class="mono">Multiset F4    : 1.86e9  (25x)</text>
-  <rect x="344" y="237" width="222" height="9" rx="3" fill="#f97316"/>
-
-  <text x="344" y="258" class="mono">Grid Closure   : 6.18e7  (752x)</text>
-  <rect x="344" y="262" width="186" height="9" rx="3" fill="#eab308"/>
-
-  <text x="344" y="283" class="mono">EQ-SBM (ours)  : 1.47e6  (31,606x)</text>
-  <rect x="344" y="287" width="148" height="9" rx="3" fill="#2563eb"/>
-
-  <text x="344" y="308" class="mono" font-weight="bold">RR-Pade-S4     : 8.00e4  (581,130x)</text>
-  <rect x="344" y="312" width="116" height="9" rx="3" fill="#16a34a"/>
-
-  <!-- Panel A bottom callout -->
   <rect x="36" y="340" width="580" height="96" class="badge-green"/>
   <text x="50" y="360" font-size="12" font-weight="bold" fill="#14532d">Cold Coordinate-Only Pure-IC Solves (Sparse Krylov Wiedemann mod n + Free Abel-Jacobi Row)</text>
   <text x="50" y="379" class="mono">RR-Pade-4B (m=2): p=1031 (B=12) -&gt; x=335 | p=2017 (B=16) -&gt; x=630 | p=8209 (B=28) -&gt; x=2597 [PASS]</text>
   <text x="50" y="397" class="mono">RR-Pade-S4 (m=3): p=1031 (n=1061, j=847, B=8, |B|/sqrt(n)=0.246) -&gt; 11 rels, Wiedemann deg 9 -&gt; x=421 [PASS]</text>
-  <text x="50" y="416" class="mono">EQ-SBM UNSAT early-exit (p=1009, w=7, N=84 orbits): 1,465 ops vs 814,376 Grid Closure (555.9x speedup)</text>
+  <text x="50" y="416" class="mono">Zero cross-prime ratios: every m=2 and m=3 speedup compares identical (p, E, B, target) instances.</text>
 
-  <!-- PANEL B: Track 2 (12..24-bit Percolation) -->
+  <!-- PANEL B: Track 2 (Homogeneous Tower OLS & u64-Word Memory) -->
   <rect x="648" y="98" width="612" height="352" class="card"/>
-  <text x="666" y="123" class="title">Track 2: O(1)-RAM Algebraic-Tower LP Percolation (12..24 Bits)</text>
-  <text x="666" y="141" class="subtitle">36/36 Cold [x]G == Q Verified Across 9 Ordinary Curves (4,212.5x Subgroup Span, |B u L| &lt; 0.45 sqrt(n))</text>
+  <text x="666" y="123" class="title">Track 2: O(1)-RAM Tower LP Percolation (12..24 Bits, 36/36 Solves)</text>
+  <text x="666" y="141" class="subtitle">Homogeneous Kummer vs Dickson Fermat-Op OLS + Exact u64-Word (8-Byte) Sieve+DSU Accounting</text>
 
-  <!-- Panel B OLS slope bars -->
   <rect x="664" y="153" width="580" height="176" class="subbox"/>
-  <text x="678" y="172" font-size="12" font-weight="bold" fill="#1e3a8a">Measured OLS Exponents vs Subgroup Order n (log(metric) = alpha * log(n) + c)</text>
+  <text x="678" y="172" font-size="12" font-weight="bold" fill="#1e3a8a">Per-Tower Fermat-Op Slopes, EC Probe Slopes &amp; 24-Bit Dickson Cold Ops</text>
 
-  <text x="678" y="196" class="mono">Arm A (S_3 0-LP Baseline)            cold_ops: 1.0279 +- 0.085  | probes: 0.8060</text>
-  <rect x="678" y="201" width="411" height="10" rx="3" fill="#94a3b8"/>
+  <text x="678" y="195" class="mono">Arm A (0-LP)         Kummer: 0.971 | Dickson: 1.007 | 24b: 454.4M Fermat ops</text>
+  <rect x="678" y="200" width="403" height="9" rx="3" fill="#94a3b8"/>
 
-  <text x="678" y="227" class="mono">Arm B (S_3 + O(1)-RAM Tower 1-LP)    cold_ops: 0.8288 +- 0.105  | probes: 0.6286 | LP mem: 0.3967</text>
-  <rect x="678" y="232" width="331" height="10" rx="3" fill="#60a5fa"/>
+  <text x="678" y="224" class="mono" font-weight="bold">Arm B (Tower 1-LP)   Kummer: 0.730 | Dickson: 0.796 | 24b:  67.1M (6.73x, 24b winner)</text>
+  <rect x="678" y="229" width="318" height="9" rx="3" fill="#2563eb"/>
 
-  <text x="678" y="258" class="mono">Arm C (RR-Pade m=3 Parabola + Tower) cold_ops: 0.8025 +- 0.128  | probes: 0.3772 (13.33x fewer!)</text>
-  <rect x="678" y="263" width="321" height="10" rx="3" fill="#0d9488"/>
-  <rect x="678" y="275" width="151" height="6" rx="2" fill="#14b8a6"/>
+  <text x="678" y="253" class="mono">Arm C (RR-Pade m=3)  Kummer: 0.664 | Dickson: 0.835 | probes: 0.3772 (13.33x cut at 24b!)</text>
+  <rect x="678" y="258" width="334" height="9" rx="3" fill="#0d9488"/>
+  <rect x="678" y="269" width="151" height="5" rx="2" fill="#14b8a6"/>
 
-  <text x="678" y="300" class="mono" font-weight="bold">Arm D (2-Tier Hub + Tower 2-LP S_3)  cold_ops: 0.7909 +- 0.107  | LP mem: 0.3384 (13.89x RAM cut)</text>
-  <rect x="678" y="305" width="316" height="10" rx="3" fill="#16a34a"/>
+  <text x="678" y="293" class="mono">Arm D (2-Tier 2-LP)  Kummer: 0.660 | Dickson: 0.807 | 22b: 11.7M vs 15.6M (20-22b winner)</text>
+  <rect x="678" y="298" width="322" height="9" rx="3" fill="#16a34a"/>
 
-  <!-- Panel B bottom callout -->
+  <text x="678" y="321" class="mono">24b Homogeneous u64-Word Memory (Arm B): 2,691 words vs 18,792 (12L: 6.98x) / 8,952 (4L+8*lp: 3.33x)</text>
+
   <rect x="664" y="340" width="580" height="96" class="badge-blue"/>
-  <text x="678" y="360" font-size="12" font-weight="bold" fill="#1e3a8a">Memory Collapse Confirmed + Higher-Arity Oracle Conservation Identity Diagnosed</text>
-  <text x="678" y="379" class="mono">1. O(1)-RAM Tower (3 words Kummer/Dickson; 15 words Velu-2^7): |L| ~ n^0.511 -&gt; peak_LP ~ n^0.338 (15.5x RAM cut)</text>
-  <text x="678" y="397" class="mono">2. Arm C cuts 24b EC probes 27,040 -&gt; 2,029 (slope 0.3772 &lt; 0.5!), confirming 1/B probe collapse</text>
-  <text x="678" y="416" class="mono">3. Conservation law: W ~ (n/sqrt(L)) * C_oracle(m,B) / B^(m-3/2); B^2/B^(3/2) = sqrt(B) motivates Track 3!</text>
+  <text x="678" y="360" font-size="12" font-weight="bold" fill="#1e3a8a">Homogeneous Memory Collapse &amp; Oracle-Yield Conservation Law</text>
+  <text x="678" y="379" class="mono">1. Peak LP vertices scale as n^(0.338..0.397) vs |L| ~ n^0.511 (3.61x-4.66x LP vertex compression at 24b)</text>
+  <text x="678" y="397" class="mono">2. Arms B, C, D have overlapping 95% CIs around n^(3/4); Arm C cuts 24b EC probes 27,040 -&gt; 2,029</text>
+  <text x="678" y="416" class="mono">3. W ~ (n/sqrt(L)) * C_oracle(m,B) / B^(m-3/2): O(B^2) pair scan gives B^2/B^(3/2) = sqrt(B)</text>
 
   <!-- PANEL C: Track 3 (m>=4 RR-Pade-m & Top-Form Invariance) -->
   <rect x="20" y="466" width="612" height="354" class="card"/>
@@ -108,9 +97,9 @@
   <text x="38" y="509" class="subtitle">Boundary stripping R_0 = v_0 * R_0_tilde on E/F_7681 (n=7723, j=133) + 2 Cold m=4 [x]G == Q Solves</text>
 
   <rect x="36" y="521" width="580" height="178" class="subbox"/>
-  <text x="50" y="541" font-size="12" font-weight="bold" fill="#1e3a8a">Head-to-Head: RR-Pade-m (m-1 vars) vs Ordered Semaev S_{m+1} F4 (m vars)</text>
-  <text x="50" y="563" class="mono">m=4, B=6  Ordered S_5 F4 (4v): d_reg=32 | cols=8,232 | 11,221,522,501 ops (SAT) / 1.59B (UNSAT)</text>
-  <text x="50" y="581" class="mono" font-weight="bold">m=4, B=6  RR-Pade-4      (3v): d_reg= 3 | cols=   12 |            599 ops (SAT) -&gt; 18,733,760x speedup!</text>
+  <text x="50" y="541" font-size="12" font-weight="bold" fill="#1e3a8a">Same-Curve Head-to-Head: RR-Pade-m (m-1 vars) vs Ordered Semaev S_{m+1} F4 (m vars)</text>
+  <text x="50" y="563" class="mono">m=4, B=6  Ordered S_5 F4 (4v): d_max=32 (Mac LB 23) | cols=8,232 | 11,221,522,501 SAT ops</text>
+  <text x="50" y="581" class="mono" font-weight="bold">m=4, B=6  RR-Pade-4      (3v): d_reg= 3             | cols=   12 |            599 SAT ops (18.73Mx!)</text>
   <text x="50" y="601" class="mono">m=4, B=8  RR-Pade-4      (3v): d_reg= 5 | ord_deg=(4,4,4,3) | wt_(3,2,1)=(4,6,8,5) | 13,879 / 23,658 ops</text>
   <text x="50" y="619" class="mono">m=4, B=10 RR-Pade-4      (3v): d_reg= 7 | ord_deg=(6,6,6,5) | cols=67/198          | 125.8k / 211.0k ops</text>
   <text x="50" y="637" class="mono">m=4, B=12 RR-Pade-4      (3v): d_reg= 9 | ord_deg=(8,8,8,7) | cols=119/425         | 646.7k / 1.21M ops</text>
@@ -126,22 +115,22 @@
   <!-- PANEL D: Track 3 Tower Duality & Lean 4 Proof Summary -->
   <rect x="648" y="466" width="612" height="354" class="card"/>
   <text x="666" y="491" class="title">Track 3B: Quotient-Tower Duality &amp; Lean 4 Formalization</text>
-  <text x="666" y="509" class="subtitle">Resolution of the Log-Depth Rational Pade Remainder Conjecture + 12 Kernel-Checked Theorems</text>
+  <text x="666" y="509" class="subtitle">Resolution of the Log-Depth Rational Pade Remainder Conjecture + 13 Kernel-Checked Theorems</text>
 
   <rect x="664" y="521" width="580" height="162" class="subbox"/>
-  <text x="678" y="541" font-size="12" font-weight="bold" fill="#1e3a8a">Law 3: Coupled Quotient-Tower Degree-Variable Macaulay Duality (m=3, B = 2^k)</text>
-  <text x="678" y="562" class="mono">Tower Depth | Direct RR-Pade (2 vars)          | Coupled Quotient Tower in F_p[w][z]/(N_w(z))</text>
-  <text x="678" y="580" class="mono">k=2 (B=4)   | d_reg= 3 | cols= 16 |    691 ops | vars= 7 | in_deg=2 | d_reg=3 | cols=    54 |  6.01k ops</text>
-  <text x="678" y="598" class="mono">k=3 (B=8)   | d_reg= 5 | cols= 30 |  3,593 ops | vars=12 | in_deg=2 | d_reg=4 | cols= 1,649 | 11.86M ops</text>
-  <text x="678" y="616" class="mono">k=4 (B=16)  | d_reg=13 | cols=173 | 190.1k ops | vars=17 | in_deg=2 | d_reg=4 | cols=43,909 | 57.71B ops</text>
-  <text x="678" y="641" class="lbl" font-weight="bold">Verdict: Tower lifting DOES collapse F4 d_reg from Theta(B) (13) to O(m log B) (4), but</text>
-  <text x="678" y="658" class="lbl" font-weight="bold">Theta(m log B) auxiliary trace/norm variables inflate Macaulay width to B^{Theta(m)};</text>
+  <text x="678" y="541" font-size="12" font-weight="bold" fill="#1e3a8a">Law 3: Coupled Quotient-Tower Degree-Variable Macaulay Duality (m=3)</text>
+  <text x="678" y="562" class="mono">Tower Depth      | Direct RR-Pade (B = 6, 8, 16)    | Coupled Quotient Tower in F_p[w][z]/(N_w(z))</text>
+  <text x="678" y="580" class="mono">k=2 (fib=4, B=6) | d_reg= 3 | cols= 16 |    691 ops | vars= 7 | in_deg=2 | d_reg=3 | cols=    54 |  6.01k ops</text>
+  <text x="678" y="598" class="mono">k=3 (fib=8, B=8) | d_reg= 5 | cols= 30 |  3,593 ops | vars=12 | in_deg=2 | d_reg=4 | cols= 1,649 | 11.86M ops</text>
+  <text x="678" y="616" class="mono">k=4 (fib=16,B=16)| d_reg=13 | cols=173 | 190.1k ops | vars=17 | in_deg=2 | d_reg=4 | cols=43,909 | 57.71B ops</text>
+  <text x="678" y="641" class="lbl" font-weight="bold">Verdict: Tower lifting DOES collapse F4 d_reg from B - 3 (3, 5, 13) to O(m log B) (3, 4, 4),</text>
+  <text x="678" y="658" class="lbl" font-weight="bold">but Theta(m log B) auxiliary trace/norm variables inflate Macaulay width to B^{Theta(m)};</text>
   <text x="678" y="675" class="lbl" font-weight="bold">few-variable direct RR-Pade-m elimination strictly dominates F4 quotient-tower lifting.</text>
 
   <rect x="664" y="694" width="580" height="110" class="badge-green"/>
   <text x="678" y="714" font-size="12" font-weight="bold" fill="#14532d">Lean 4 Formal Proof Receipt: RrPadePureIc.lean (leanprover/lean4:v4.35.0-rc4)</text>
-  <text x="678" y="733" class="mono">12 theorems | 0 sorry | 0 failing, 0 trusted under AuditHeckeAxioms (propext, Classical.choice, Quot.sound)</text>
-  <text x="678" y="751" class="mono">- Zero-parasitic norm: elliptic_pade_norm_zero_parasitic, elliptic_pade_determinant_norm_annihilation</text>
+  <text x="678" y="733" class="mono">13 theorems | 0 sorry | 0 failing, 0 trusted under AuditHeckeAxioms (zero Pi instance shadowing)</text>
+  <text x="678" y="751" class="mono">- Finite-chart norm + boundary strip: elliptic_pade_*, chart_boundary_power_stripping (3 thms)</text>
   <text x="678" y="769" class="mono">- m=2 4-branch + tangent disc: m2_shifted_secant_norm_factorization .. m2_tangent_double_discriminant_iff</text>
-  <text x="678" y="787" class="mono">- m=3 (2,1)-weights + EQ-SBM radicality: m3_weighted_remainder_degree_bounds, eq_sbm_etale_square_radical</text>
+  <text x="678" y="787" class="mono">- m=3 (2,1)-exponent bounds + EQ-SBM radicality: m3_weighted_*, eq_sbm_etale_square_radical</text>
 </svg>

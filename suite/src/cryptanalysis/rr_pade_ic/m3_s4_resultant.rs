@@ -434,7 +434,8 @@ pub fn rr_pade_m3_resultant_solve(
     Ok(triples.into_iter().collect())
 }
 
-/// Summary row for `RR-Padé-S4` (`m = 3`) counted-operation scaling sweep across `B`.
+/// Summary row for `RR-Padé-S4` (`m = 3`) counted-operation scaling sweep across `B`,
+/// paired with same-curve, same-target `EQ-SBM` multiset evaluation on identical `(E/F_p, B, R)`.
 #[derive(Clone, Debug)]
 pub struct M3ScalingBenchmarkRow {
     pub p: u64,
@@ -448,6 +449,8 @@ pub struct M3ScalingBenchmarkRow {
     pub bezout_deg_u: usize,
     pub unsat_ops_fermat: u64,
     pub sat_ops_fermat: u64,
+    pub eq_sbm_same_curve_unsat_ops: u64,
+    pub eq_sbm_same_curve_sat_ops: u64,
     pub sat_recovered_planted: bool,
 }
 
@@ -495,17 +498,32 @@ pub fn benchmark_rr_pade_s4_at_b(
         ));
     }
 
-    // Deterministic UNSAT target search (first multiple `[k]P_0` with zero 3-summand hits)
+    let domain_d: Vec<u64> = fb.points.iter().map(|pt| pt[0]).collect();
+    let eq_sat = super::eq_sbm_multiset::eq_sbm_s4_reduced_grevlex_basis(
+        &domain_d, r_sat[0], curve.a, curve.b, curve.p,
+    );
+    let eq_sat_ops = eq_sat.ledger.fermat_ops();
+
+    // Deterministic UNSAT target search (first multiple `[k]P_0` with zero 3-summand hits
+    // across all sign combinations, i.e., `S_4(x_1, x_2, x_3, x_R) != 0` on `Sym^3(D)`)
     let mut unsat_ops = 0u64;
+    let mut eq_unsat_ops = 0u64;
     for k in 7..(curve.order.min(500)) {
         if let Some(r_cand) = curve.scalar_mul(Some(fb.points[0]), k) {
             if fb.index_by_x.contains_key(&r_cand[0]) {
+                continue;
+            }
+            let eq_u = super::eq_sbm_multiset::eq_sbm_s4_reduced_grevlex_basis(
+                &domain_d, r_cand[0], curve.a, curve.b, curve.p,
+            );
+            if eq_u.zero_orbits_s != 0 {
                 continue;
             }
             let mut f_u = CountedFp::new(curve.p);
             let hits = rr_pade_m3_resultant_solve(curve, &fb, r_cand, &mut f_u)?;
             if hits.is_empty() {
                 unsat_ops = f_u.ledger.fermat_ops();
+                eq_unsat_ops = eq_u.ledger.fermat_ops();
                 break;
             }
         }
@@ -523,6 +541,8 @@ pub fn benchmark_rr_pade_s4_at_b(
         bezout_deg_u: bezout_u,
         unsat_ops_fermat: unsat_ops,
         sat_ops_fermat: f_sat.ledger.fermat_ops(),
+        eq_sbm_same_curve_unsat_ops: eq_unsat_ops,
+        eq_sbm_same_curve_sat_ops: eq_sat_ops,
         sat_recovered_planted: sat_ok,
     })
 }

@@ -37,7 +37,7 @@ class RegisteredMathlibControls(unittest.TestCase):
         self.assertEqual(len(rows), 118)
         rr_pade = rows['research/rr_pade_pure_ic_20261213/lean/RrPadePureIc.lean']
         self.assertEqual(rr_pade['role'], 'mathlib-proof')
-        self.assertEqual(len(rr_pade['native_names']), 12)
+        self.assertEqual(len(rr_pade['native_names']), 13)
         self.assertEqual(rr_pade['native_names'][0], 'RrPadePureIc.elliptic_pade_norm_zero_parasitic')
         self.assertEqual(rr_pade['native_names'][-1], 'RrPadePureIc.eq_sbm_etale_square_radical')
         self.assertEqual(rows["suite/research/multiset_endpoint_sites_20261214/EndpointSites.lean"]["native_names"], ["EndpointSites.exchange", "EndpointSites.forced", "EndpointSites.interior"])

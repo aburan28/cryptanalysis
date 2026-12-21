@@ -166,6 +166,8 @@ pub fn generate_track1_results_json(out_path: Option<&Path>) -> Result<String, S
             "bezout_deg_u": r.bezout_deg_u,
             "unsat_ops_fermat": r.unsat_ops_fermat,
             "sat_ops_fermat": r.sat_ops_fermat,
+            "eq_sbm_same_curve_unsat_ops": r.eq_sbm_same_curve_unsat_ops,
+            "eq_sbm_same_curve_sat_ops": r.eq_sbm_same_curve_sat_ops,
             "ops_over_b_cubed": ((r.unsat_ops_fermat as f64 / ((b_sz * b_sz * b_sz) as f64)) * 100.0).round() / 100.0,
             "sat_recovered_planted": r.sat_recovered_planted,
         }));
@@ -278,7 +280,24 @@ pub fn generate_track1_results_json(out_path: Option<&Path>) -> Result<String, S
         "cold_pure_ic_ecdlp_solves": cold_solves,
     });
 
-    let serialized = serde_json::to_string_pretty(&doc).map_err(|e| e.to_string())?;
+    // Serialize with compact one-record-per-line arrays (< 10 KiB, ~45 lines) for clean PR diff reviewability.
+    let fmt_arr = |items: &[Value]| -> String {
+        let lines: Vec<String> = items
+            .iter()
+            .map(|v| format!("    {}", serde_json::to_string(v).unwrap()))
+            .collect();
+        format!("[\n{}\n  ]", lines.join(",\n"))
+    };
+    let serialized = format!(
+        "{{\n  \"schema\": \"cryptanalysis.rr_pade_pure_ic.track1/v1\",\n  \"guardrails\": {},\n  \"attribution\": {},\n  \"m2_rr_pade_4b_head_to_head\": {},\n  \"m3_rr_pade_s4_same_curve_scaling\": {},\n  \"eq_sbm_p23_shared_grid_groebner_panel\": {},\n  \"cold_pure_ic_ecdlp_solves\": {}\n}}\n",
+        serde_json::to_string(&doc["guardrails"]).unwrap(),
+        serde_json::to_string(&doc["attribution"]).unwrap(),
+        fmt_arr(&m2_rows),
+        fmt_arr(&m3_rows),
+        fmt_arr(&eq_sbm_rows),
+        fmt_arr(&cold_solves),
+    );
+    let _: Value = serde_json::from_str(&serialized).map_err(|e| e.to_string())?;
     if serialized.len() >= 60 * 1024 {
         return Err(format!(
             "track1_results.json size {} bytes exceeds 60 KiB cap",

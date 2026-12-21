@@ -965,10 +965,19 @@ pub fn compare_m2_rr_pade_vs_f4_and_qq_horner(
     let mut total_witnesses = 0usize;
 
     for t in 1..=num_targets {
-        let scalar = ((t as u64) * 19 + 3) % (curve.order - 1) + 1;
-        let r_pt = curve
-            .scalar_mul(Some(g_pt), scalar)
-            .ok_or_else(|| "unexpected identity target in m=2 benchmark".to_string())?;
+        // First 4 targets are deterministic planted SAT witnesses (`++`, `+-`, `-+`, and `[2]P_0` tangent double)
+        // so every B >= 6 tests all 4 sign branches + tangent doubles alongside random walk targets.
+        let r_pt = match t {
+            1 => curve.add(Some(fb.points[0]), Some(fb.points[1])),
+            2 => curve.add(Some(fb.points[0]), curve.neg(Some(fb.points[2]))),
+            3 => curve.add(curve.neg(Some(fb.points[1])), Some(fb.points[3])),
+            4 => curve.add(Some(fb.points[0]), Some(fb.points[0])),
+            _ => {
+                let scalar = ((t as u64) * 19 + 3) % (curve.order - 1) + 1;
+                curve.scalar_mul(Some(g_pt), scalar)
+            }
+        }
+        .ok_or_else(|| "unexpected identity target in m=2 benchmark".to_string())?;
 
         let mut f_rr = CountedFp::new(curve.p);
         let w_rr = rr_pade_4branch_m2_solve(curve, &fb, r_pt, &mut f_rr)?;
