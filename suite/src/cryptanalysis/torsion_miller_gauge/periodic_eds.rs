@@ -411,10 +411,8 @@ pub fn run_periodic_eds_gauge(config: &TorsionMillerConfig) -> Result<PeriodicEd
                 &root_exponent,
                 &mut cold_control_work,
             )?;
-            let phi_q_inverse = cold_control_work
-                .inv(&phi_q, &mut cold_control_work)
-                .unwrap();
-            let cold = cold_control_work.mul(&phi_previous, &phi_q_inverse, &mut cold_control_work);
+            let phi_q_inverse = ring.inv(&phi_q, &mut cold_control_work).unwrap();
+            let cold = ring.mul(&phi_previous, &phi_q_inverse, &mut cold_control_work);
             cold_control_match = Some(&cold) == periodic_values[scalar].as_ref();
         }
         total_ring_operations += coordinate_work.ring_operations()
