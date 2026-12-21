@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1756Z-prime-m2-serre-tate-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6640,6 +6640,98 @@
         }
       ],
       "problem": "ic:lift-bounded-window-lead-sweep-phase1",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "anomalous_smart_k_mod_p_recovery_rate",
+      "points": [
+        {
+          "commit": "a7024cfb7ce1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 1200,
+          "record": "20261221T1756Z-prime-m2-serre-tate-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mythos M2 Serre-Tate Z/p^4 Z splitting audit across 15 cyclic Weierstrass curves (p in {101,257,1009}) and four trace strata (ordinary r!=p, supersingular a_p=0, trace-2 a_p=2, anomalous a_p=1), two Z/p^4 Z curve lifts (minimal and perturbed A+p, B+2p), and four local p-adic instruments (I1 formal log, I2 Hensel CRT r-torsion projector, I3 local MTT quadratic discrepancy, I4 lifted division-polynomial valuation), plus core Lean 4 SerreTateSplit.lean (0 sorry) and Otto lab audit (70 entries). Falsifier did not fire: P1 confirmed 4,800/4,800 (0 mismatches, 0.000 bits k-leakage beyond Q mod p, confirming supersingular a_p=0 splits identically); P2 confirmed 1,200/1,200 (100% Smart k mod p recovery and MTT mod p^3 leak on anomalous control) [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "ic:m2-serre-tate-split-audit",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "prime_to_p_hat_q_mismatch_rate",
+      "points": [
+        {
+          "commit": "a7024cfb7ce1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 4800,
+          "record": "20261221T1756Z-prime-m2-serre-tate-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mythos M2 Serre-Tate Z/p^4 Z splitting audit across 15 cyclic Weierstrass curves (p in {101,257,1009}) and four trace strata (ordinary r!=p, supersingular a_p=0, trace-2 a_p=2, anomalous a_p=1), two Z/p^4 Z curve lifts (minimal and perturbed A+p, B+2p), and four local p-adic instruments (I1 formal log, I2 Hensel CRT r-torsion projector, I3 local MTT quadratic discrepancy, I4 lifted division-polynomial valuation), plus core Lean 4 SerreTateSplit.lean (0 sorry) and Otto lab audit (70 entries). Falsifier did not fire: P1 confirmed 4,800/4,800 (0 mismatches, 0.000 bits k-leakage beyond Q mod p, confirming supersingular a_p=0 splits identically); P2 confirmed 1,200/1,200 (100% Smart k mod p recovery and MTT mod p^3 leak on anomalous control) [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:m2-serre-tate-split-audit",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 2.533227,
+      "latest": 2.533227,
+      "latest_derived": {},
+      "metric": "prime_to_p_max_exhaustive_pop_z_score",
+      "points": [
+        {
+          "commit": "a7024cfb7ce1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 24,
+          "record": "20261221T1756Z-prime-m2-serre-tate-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mythos M2 Serre-Tate Z/p^4 Z splitting audit across 15 cyclic Weierstrass curves (p in {101,257,1009}) and four trace strata (ordinary r!=p, supersingular a_p=0, trace-2 a_p=2, anomalous a_p=1), two Z/p^4 Z curve lifts (minimal and perturbed A+p, B+2p), and four local p-adic instruments (I1 formal log, I2 Hensel CRT r-torsion projector, I3 local MTT quadratic discrepancy, I4 lifted division-polynomial valuation), plus core Lean 4 SerreTateSplit.lean (0 sorry) and Otto lab audit (70 entries). Falsifier did not fire: P1 confirmed 4,800/4,800 (0 mismatches, 0.000 bits k-leakage beyond Q mod p, confirming supersingular a_p=0 splits identically); P2 confirmed 1,200/1,200 (100% Smart k mod p recovery and MTT mod p^3 leak on anomalous control) [pcc:unverified].",
+          "value": 2.533227
+        }
+      ],
+      "problem": "ic:m2-serre-tate-split-audit",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "supersingular_hat_q_mismatch_rate",
+      "points": [
+        {
+          "commit": "a7024cfb7ce1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 1200,
+          "record": "20261221T1756Z-prime-m2-serre-tate-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mythos M2 Serre-Tate Z/p^4 Z splitting audit across 15 cyclic Weierstrass curves (p in {101,257,1009}) and four trace strata (ordinary r!=p, supersingular a_p=0, trace-2 a_p=2, anomalous a_p=1), two Z/p^4 Z curve lifts (minimal and perturbed A+p, B+2p), and four local p-adic instruments (I1 formal log, I2 Hensel CRT r-torsion projector, I3 local MTT quadratic discrepancy, I4 lifted division-polynomial valuation), plus core Lean 4 SerreTateSplit.lean (0 sorry) and Otto lab audit (70 entries). Falsifier did not fire: P1 confirmed 4,800/4,800 (0 mismatches, 0.000 bits k-leakage beyond Q mod p, confirming supersingular a_p=0 splits identically); P2 confirmed 1,200/1,200 (100% Smart k mod p recovery and MTT mod p^3 leak on anomalous control) [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:m2-serre-tate-split-audit",
       "unit": "ratio"
     },
     {
