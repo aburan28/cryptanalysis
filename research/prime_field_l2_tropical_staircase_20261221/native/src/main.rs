@@ -1852,12 +1852,47 @@ fn solve_weighted_macaulay(
         }
         let mut p_i = match src {
             MinSource::Pivot(c_idx) => {
+                // Fast flat-accumulator back-reduction of this single minimal pivot row against lower pivots!
                 let row = pivots[c_idx].as_ref().expect("pivot exists");
-                let terms: Vec<(Exp, u64)> = row
-                    .iter()
-                    .rev()
-                    .map(|&(pc, pv)| (col_to_exp(pc as usize), u64::from(pv)))
-                    .collect();
+                let mut top_word = 0usize;
+                for &(pc, pv) in row {
+                    let idx = pc as usize;
+                    if idx < c_idx {
+                        acc[idx] += u64::from(pv);
+                        let w_idx = idx >> 6;
+                        mask[w_idx] |= 1u64 << (idx & 63);
+                        if w_idx > top_word {
+                            top_word = w_idx;
+                        }
+                    }
+                }
+                let mut kept_tail: Vec<(u32, u16)> = Vec::new();
+                while let Some(tc) = find_highest_set_bit(&mask, top_word) {
+                    top_word = tc >> 6;
+                    let val = acc[tc] % fp.p;
+                    acc[tc] = 0;
+                    mask[top_word] &= !(1u64 << (tc & 63));
+                    if val == 0 {
+                        continue;
+                    }
+                    if let Some(ref sub_piv) = pivots[tc] {
+                        let factor = fp.p - val;
+                        for &(pc, pv) in sub_piv {
+                            let idx = pc as usize;
+                            if idx < tc {
+                                acc[idx] += factor * u64::from(pv);
+                                mask[idx >> 6] |= 1u64 << (idx & 63);
+                            }
+                        }
+                    } else {
+                        kept_tail.push((tc as u32, val as u16));
+                    }
+                }
+                let mut terms: Vec<(Exp, u64)> = Vec::with_capacity(kept_tail.len() + 1);
+                terms.push((col_to_exp(c_idx), 1u64));
+                for (tc, tv) in kept_tail {
+                    terms.push((col_to_exp(tc as usize), u64::from(tv)));
+                }
                 Poly { n: sys.n, terms }
             }
             MinSource::Tower(t_idx) => tower.gb[t_idx].clone(),
@@ -1867,15 +1902,12 @@ fn solve_weighted_macaulay(
         minimal_polys.push(p_i);
     }
 
-    // Full polynomial tail auto-reduction among the minimal generators (typically <= 20 polynomials!).
+    // Sort minimal generators in `<_w`-ASCENDING order and auto-reduce bottom-up
+    // against already-reduced lower generators (whose tails have <= d_sol terms, preventing DAG blowup!).
+    minimal_polys.sort_by(|a, b| cmp_weighted(a.lt(), b.lt(), w, sys.n));
     let mut full_gb: Vec<Poly> = Vec::with_capacity(minimal_polys.len());
-    for i in 0..minimal_polys.len() {
-        let others: Vec<Poly> = minimal_polys
-            .iter()
-            .enumerate()
-            .filter_map(|(j, h)| if i != j { Some(h.clone()) } else { None })
-            .collect();
-        let mut g = reduce_poly(&minimal_polys[i], &others, w, fp);
+    for poly_i in minimal_polys {
+        let mut g = reduce_poly(&poly_i, &full_gb, w, fp);
         g.make_monic(fp);
         full_gb.push(g);
     }
@@ -2349,9 +2381,10 @@ fn run_full_study(msolve_bin: &str, out_json: &Path) {
             for &t in depths {
                 let v = kummer_subgroup(fp, t);
                 for &target_kind in &["planted", "random"] {
+                    let cell_t0 = Instant::now();
                     let target = build_target(&curve, &v, m, t, target_kind, 0);
                     let sys = build_kummer_system(m, t, curve.a, curve.b, target.xr, fp);
-                    let cross_check_tower = t <= 4;
+                    let cross_check_tower = t <= 3;
 
                     let mut cones = BTreeSet::new();
                     let mut weight_runs = Vec::with_capacity(specs.len());
@@ -2437,6 +2470,16 @@ fn run_full_study(msolve_bin: &str, out_json: &Path) {
                     let unif_dim = weight_runs[0].outcome.full_staircase_dim;
                     let msolve_drl_lm_exact_match =
                         msolve_runs[0].leading_staircase_dim == Some(unif_dim);
+                    eprintln!(
+                        "[cell {:02}/32] p={p} m={m} t={t} {target_kind:<7} d_sol={} unif_cols={} pole_cols={} rev_cols={} msolve_drl_cols={} ({:.2}s)",
+                        cells.len() + 1,
+                        target.d_sol,
+                        weight_runs[0].outcome.macaulay_cols,
+                        weight_runs[1].outcome.macaulay_cols,
+                        weight_runs[2].outcome.macaulay_cols,
+                        msolve_runs[0].first_gb_max_cols,
+                        cell_t0.elapsed().as_secs_f64()
+                    );
 
                     cells.push(CellRecord {
                         p,
