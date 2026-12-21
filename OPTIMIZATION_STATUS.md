@@ -1167,7 +1167,7 @@ them moved the cost into the kernel's loads.
 is unchanged at increment 24: ~97.9% fewer instructions per run than
 increment 2 at the profiled size).
 
-## Increment 26 (2026-12-20): the deterministic T2 rootfinder wired into the M31 prime pipeline's root-splitting step (PR pending, stacked on the increment-25 record branch)
+## Increment 26 (2026-12-20): the deterministic T2 rootfinder wired into the M31 prime pipeline's root-splitting step (PR #3168, stacked on the increment-25 record branch)
 
 **Note: this is prime-pipeline work, not a binary-pipeline instruction
 increment** — the binary ratchet is unchanged at increment 24 (~97.9% vs
