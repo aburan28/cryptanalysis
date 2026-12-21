@@ -1,0 +1,96 @@
+{
+  "branch": "research/prime-m6-weighted-base-20261221",
+  "closed_utc": "2026-12-21T23:16:23+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/zsh",
+        "-c",
+        "/usr/bin/time -l .resume/prime_m6_weighted_base > research/prime_m6_weighted_base_20261221/raw.csv 2> research/prime_m6_weighted_base_20261221/raw.stderr"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T23:16:23+00:00",
+      "wall_s": 0.509
+    }
+  ],
+  "commit": "08a3bd04f8b95bb07c9204fb94c85fc70d961a35",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T23:16:13+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2316Z-prime-m6-weighted-base-final",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 999377,
+      "name": "weighted_largest_exact_support",
+      "note": "Toy full-point support, independent replay; no ECDLP performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 633382.0
+    }
+  ],
+  "problem": "prime-m6-six-summand-weighted",
+  "raw": [
+    {
+      "bytes": 1363,
+      "path": "research/prime_m6_weighted_base_20261221/raw.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3d/3d3ab8be20b312dc73e372c97118ebb11e06d40bf9dc1977fab0abcd7feb1fde",
+      "sha256": "3d3ab8be20b312dc73e372c97118ebb11e06d40bf9dc1977fab0abcd7feb1fde",
+      "uploaded": false
+    },
+    {
+      "bytes": 41923,
+      "path": "research/prime_m6_weighted_base_20261221/raw_rows.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fc/fc6e06d015207d8577613ed512ab66900f293540e324bc3598400012fbb84118",
+      "sha256": "fc6e06d015207d8577613ed512ab66900f293540e324bc3598400012fbb84118",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_weighted_base_20261221/raw.stderr",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7f/7fe8452ffac98f57370566c2e2aef1c3c81dad9d55f264d776615c3f83d57413",
+      "sha256": "7fe8452ffac98f57370566c2e2aef1c3c81dad9d55f264d776615c3f83d57413",
+      "uploaded": false
+    },
+    {
+      "bytes": 652,
+      "path": "research/prime_m6_weighted_base_20261221/analysis.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fc/fc7449b054de5bcf8c416d84f159af2255baf0a1ded4115f5e7a34f6c338af4b",
+      "sha256": "fc7449b054de5bcf8c416d84f159af2255baf0a1ded4115f5e7a34f6c338af4b",
+      "uploaded": false
+    },
+    {
+      "bytes": 179,
+      "path": "research/prime_m6_weighted_base_20261221/tests.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7c/7cdad1e79b0eeb9f163de50e813aa3daad650dd96b15635a5bf070697ab9f226",
+      "sha256": "7cdad1e79b0eeb9f163de50e813aa3daad650dd96b15635a5bf070697ab9f226",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_weighted_base_20261221/report.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_weighted_base_20261221/cost.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-weighted-base-final",
+  "status": "measured",
+  "summary": "Toy component screen: weighted support rises, explicit matcher remains Omega(r^(3/5)) cold; no end-to-end claim",
+  "validation": "research/prime_m6_weighted_base_20261221/tests.txt"
+}
