@@ -165,20 +165,33 @@ scaled controls already verified.
 
 ## Next discriminating step
 
-- **Action or proof obligation (primary, updated 2026-12-21):** the
-  enumeration wall is addressed by `analytic_exponent_bounds` (valid but
-  loose), but the bottleneck diagnosis shows the decisive wall is the
-  smoothing-plan Cartesian product (`~2.6e16` plans for the 13-axis real
-  phase; linear contraction removes 0 axes). The primary step is now a
-  structural redesign of plan evaluation. The diagonal factorization route
-  is ruled out (the real phase has `off_diagonal_nonzero=26`, `diagonal=
-  false`), so the candidates are: (a) replace `smoothing_plans`' eager
-  `Vec` with a streaming/budgeted plan iterator carrying an explicit error
-  bound, (b) a tensor-product decomposition exploiting the near-diagonal
-  form (12 diagonal vs 26 off-diagonal nonzeros), or (c) a direct Gauss-sum
-  evaluation of the box sum that bypasses plans entirely. Verify the chosen
-  redesign on the scaled order-1 boxes against the existing all-plan
-  reference, then re-measure the real `N = 1` term.
+- **Action or proof obligation (primary, updated 2026-12-21, later):** the
+  direct Gauss-sum route (candidate (c) below) is now implemented and
+  verified: `gauss_box_sum_via_peeling` in the new module
+  `ecc2k130_l12_gaussbox.rs` (commit `b9d3f82ac6`) evaluates the Section 7
+  box sum `S = Σ_{z∈box} exp(2πi·Q(z)/m)` by peeling the largest axis
+  analytically (incomplete quadratic Gauss sum `q·T[B] + Ψ[B]`, full-period
+  and incomplete tables built per phase by a Bluestein chirp-z FFT in
+  `O(m log m)`) and enumerating the remaining axes directly (each point
+  `O(1)`). This replaces the `~2.6e16`-plan Cartesian product with
+  `O(m log m)` table construction plus `O(small_vol)` enumeration. Verified
+  by 5 unit tests (Bluestein table vs naive DFT on random/constant/step
+  inputs; peel vs direct enumeration across 8 box shapes × 4 trials covering
+  `q=0`, `q≥1`, `r=0`, `r>0`, `A∈{0,1,m-1,random}`, off-diagonal coupling,
+  nonzero lows, dim 1-3; linear-only peel vs per-axis geometric product;
+  zero-phase peel vs box volume) and by a real-phase check (commit
+  `f7ab920f5b`): on the first real `N = 1` term at `ell = 101` the `u = 0`
+  phase is identically zero so `S` must equal the box volume — peel returns
+  `1.3094082652602768e16` vs volume `1.3094082652930048e16` (relative error
+  `2.5e-11`). Per-frequency cost on the real term (debug) is phase build
+  `~3.6 s` + box-sum eval `~3.2 s`. The primary step is now to make this
+  tractable end-to-end: (a) hoist the `u`-independent phase expansion
+  (`v0/vei/v2ei/init`, currently recomputed per `u` inside
+  `packed_term_to_phase`, `~3.6 s` each) so only the `O(dim²)` scalar
+  recombination runs per frequency; (b) reduce the `O(ds²)`-per-point
+  enumeration cost (incremental `C(z)` update along the odometer, `O(ds)`);
+  (c) wire the evaluator into the CRT path as the `phase_eval` callback and
+  re-run the e2e controls, then re-measure the real `N = 1` term.
 - **Action or proof obligation (parallel):** investigate the factorization
   structure of the short-entry common denominator `D0`: on a scaled instance
   (order-1 edge boxes, `(n,k) = (4,9)`, which System already matches
@@ -219,7 +232,18 @@ scaled controls already verified.
   `D0` (degree bound ≈ 2^224 over 767,637 entries), pinned in Rust by
   `ecc2k130_degree_budget_structure` (commit `924491fe34`). Added the D0
   factorization investigation as the primary next step.
-- 2026-12-21 (update, latest): sparsity diagnostic (commit `0fee5ebc56`)
+- 2026-12-21 (update, latest): axis-peeling Gauss box evaluator
+  (`ecc2k130_l12_gaussbox.rs`, commit `b9d3f82ac6`) implements the direct
+  Gauss-sum route: the largest axis is peeled analytically (incomplete
+  quadratic Gauss sum `q·T[B]+Ψ[B]`, tables via Bluestein chirp-z FFT in
+  `O(m log m)`) and the remaining axes enumerated directly (`O(1)` per
+  point), replacing the `~2.6e16`-plan Cartesian product. Verified by 5 unit
+  tests and a real-phase `u=0` closed-form check (peel = box volume within
+  `2.5e-11` relative, commit `f7ab920f5b`). Per-frequency cost on the real
+  term (debug): phase build `~3.6 s` + eval `~3.2 s`. Primary next step is
+  hoisting the `u`-independent phase expansion, reducing the per-point
+  enumeration cost, and wiring into the CRT path.
+- 2026-12-21 (update): sparsity diagnostic (commit `0fee5ebc56`)
   shows the real phase's quadratic form is NOT diagonal (12 diagonal vs 26
   off-diagonal nonzeros, dim=13), ruling out per-axis factorization of the
   all-plan sum. Remaining redesign candidates: streaming/budgeted plan
