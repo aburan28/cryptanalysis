@@ -1668,55 +1668,41 @@ fn solve_weighted_macaulay(
                         }
                     }
 
-                    // Reduce against existing pivots from highest column index downwards.
-                    let mut new_lead: Option<(usize, u64)> = None;
+                    // Reduce ALL columns against existing pivots from highest column index downwards
+                    // (immediate RREF tail reduction prevents triangular cascade fill-in!).
+                    let mut kept_nonpivots: Vec<(u32, u64)> = Vec::new();
                     while let Some(c_idx) = find_highest_set_bit(&mask, top_word) {
                         top_word = c_idx >> 6;
                         let val = acc[c_idx] % fp.p;
+                        acc[c_idx] = 0;
+                        mask[top_word] &= !(1u64 << (c_idx & 63));
                         if val == 0 {
-                            acc[c_idx] = 0;
-                            mask[top_word] &= !(1u64 << (c_idx & 63));
                             continue;
                         }
                         if let Some(ref piv_row) = pivots[c_idx] {
-                            // `piv_row` is monic (`lc == 1` at `c_idx`), so subtract `val * piv_row`.
+                            // `piv_row` is monic (`lc == 1` at `c_idx`), so subtract `val * piv_row` on tail `< c_idx`.
                             let factor = fp.p - val;
                             for &(pc, pv) in piv_row {
                                 let idx = pc as usize;
-                                acc[idx] += factor * u64::from(pv);
-                                mask[idx >> 6] |= 1u64 << (idx & 63);
+                                if idx < c_idx {
+                                    acc[idx] += factor * u64::from(pv);
+                                    mask[idx >> 6] |= 1u64 << (idx & 63);
+                                }
                             }
-                            // After adding `(p - val) * 1` to `acc[c_idx]`, `acc[c_idx] % p == 0`.
-                            acc[c_idx] = 0;
-                            mask[top_word] &= !(1u64 << (c_idx & 63));
                         } else {
-                            new_lead = Some((c_idx, val));
-                            break;
+                            kept_nonpivots.push((c_idx as u32, val));
                         }
                     }
 
-                    if let Some((lead_col, lead_val)) = new_lead {
+                    if !kept_nonpivots.is_empty() {
+                        let (lead_col_u32, lead_val) = kept_nonpivots[0];
+                        let lead_col = lead_col_u32 as usize;
                         let inv_lead = fp.inv(lead_val);
-                        let mut piv_entries: Vec<(u32, u16)> = Vec::new();
-                        // Extract all remaining nonzero entries <= lead_col and clear `acc`/`mask`.
-                        for (w_idx, mask_word) in mask.iter_mut().enumerate().take((lead_col >> 6) + 1) {
-                            let mut word = *mask_word;
-                            if word == 0 {
-                                continue;
-                            }
-                            *mask_word = 0;
-                            while word != 0 {
-                                let bit = word.trailing_zeros() as usize;
-                                word &= word - 1;
-                                let idx = (w_idx << 6) | bit;
-                                let v = acc[idx] % fp.p;
-                                acc[idx] = 0;
-                                if v != 0 {
-                                    let scaled = fp.mul(v, inv_lead) as u16;
-                                    piv_entries.push((idx as u32, scaled));
-                                }
-                            }
-                        }
+                        let piv_entries: Vec<(u32, u16)> = kept_nonpivots
+                            .iter()
+                            .rev()
+                            .map(|&(idx, v)| (idx, fp.mul(v, inv_lead) as u16))
+                            .collect();
                         debug_assert_eq!(
                             piv_entries.last().copied(),
                             Some((lead_col as u32, 1u16))
