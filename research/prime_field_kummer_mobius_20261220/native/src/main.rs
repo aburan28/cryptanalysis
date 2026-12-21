@@ -521,7 +521,7 @@ fn select_kummer_coset(curve: &Curve, n: usize) -> (u64, Vec<u64>) {
     let mu = mu_elements(curve.p, n);
     for c0 in 1..curve.p {
         let v: Vec<u64> = mu.iter().map(|&u| fp_mul(c0, u, curve.p)).collect();
-        if count_curve_x(curve, &v) >= 2 {
+        if count_curve_x(curve, &v) >= 3 {
             return (c0, v);
         }
     }
@@ -551,7 +551,7 @@ fn sample_mobius_conjugates(
             Some(v) => v,
             None => continue,
         };
-        if count_curve_x(curve, &img) < 2 {
+        if count_curve_x(curve, &img) < 3 {
             continue;
         }
         if require_disjoint && img.iter().any(|x| used.contains(x)) {
@@ -577,7 +577,7 @@ fn sample_random_set(curve: &Curve, n: usize, rng: &mut SplitMix64) -> Vec<u64> 
                 v.push(x);
             }
         }
-        if count_curve_x(curve, &v) >= 2 {
+        if count_curve_x(curve, &v) >= 3 {
             return v;
         }
     }
@@ -890,7 +890,9 @@ fn pick_planted_targets(curve: &Curve, v: &[u64], count: usize, rng: &mut SplitM
         if i == j {
             continue;
         }
-        let sum = curve.add(pts[i], pts[j]);
+        let use_neg = (rng.next_u64() & 1) == 1;
+        let p2 = if use_neg { curve.neg(pts[j]) } else { pts[j] };
+        let sum = curve.add(pts[i], p2);
         if let Point::Affine(xt, _) = sum {
             if seen.insert(xt) {
                 targets.push(xt);
