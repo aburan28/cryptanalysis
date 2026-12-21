@@ -12,7 +12,8 @@
 
 use cryptanalysis_suite::cryptanalysis::special_endomorphism_ic::{
     is_prime_u64, AffinePoint, CoordinateTarget, EndomorphismEigenvalue, FieldOpCounts,
-    GroupOpCounts, LinearRelation, RelationTerm, ShortWeierstrass, SpecialEndomorphism,
+    Fp3AffinePoint, Fp3Element, GroupOpCounts, LinearRelation, RelationTerm, ShortWeierstrass,
+    ShortWeierstrassFp3, SpecialEndomorphism,
 };
 use rand::{RngCore, SeedableRng};
 use rand_chacha::ChaCha20Rng;
@@ -1800,6 +1801,18 @@ fn delta_since(instance: &PublicInstance, start: (FieldOpCounts, GroupOpCounts))
                 instance.curve.field.counts.square_roots,
                 start.0.square_roots,
             ),
+            legendre_tests: field(
+                instance.curve.field.counts.legendre_tests,
+                start.0.legendre_tests,
+            ),
+            sqrt_multiplications: field(
+                instance.curve.field.counts.sqrt_multiplications,
+                start.0.sqrt_multiplications,
+            ),
+            sqrt_squarings: field(
+                instance.curve.field.counts.sqrt_squarings,
+                start.0.sqrt_squarings,
+            ),
         },
         group: GroupOpCounts {
             additions: field(instance.curve.group_counts.additions, start.1.additions),
@@ -1819,6 +1832,12 @@ fn delta_since(instance: &PublicInstance, start: (FieldOpCounts, GroupOpCounts))
 
 fn counter_json(delta: CounterDelta, probes: u64) -> Value {
     let base = 10 * delta.field.multiplications + 8 * delta.field.squarings + delta.field.linear();
+    let c_r_x10 = if delta.field.square_roots > 0 {
+        (10 * delta.field.sqrt_multiplications + 8 * delta.field.sqrt_squarings)
+            / delta.field.square_roots
+    } else {
+        0
+    };
     json!({
         "M": delta.field.multiplications,
         "S": delta.field.squarings,
@@ -1828,6 +1847,10 @@ fn counter_json(delta: CounterDelta, probes: u64) -> Value {
         "subtractions": delta.field.subtractions,
         "negations": delta.field.negations,
         "square_roots": delta.field.square_roots,
+        "legendre_tests": delta.field.legendre_tests,
+        "sqrt_M": delta.field.sqrt_multiplications,
+        "sqrt_S": delta.field.sqrt_squarings,
+        "c_R_x10": c_r_x10,
         "group": {
             "additions": delta.group.additions,
             "doublings": delta.group.doublings,
@@ -1839,7 +1862,7 @@ fn counter_json(delta: CounterDelta, probes: u64) -> Value {
         "W40_x10": base + 400 * delta.field.inversions + 20 * probes,
         "W60_x10": base + 600 * delta.field.inversions + 20 * probes,
         "W100_x10": base + 1000 * delta.field.inversions + 20 * probes,
-        "sqrt_weight": "none; roots charged in place"
+        "sqrt_weight": "none; roots and Legendre tests charged in place"
     })
 }
 
@@ -1935,7 +1958,8 @@ fn run_arm(
     let mut rows_emitted = 0_u64;
     let mut distinct_keys_hit = BTreeSet::new();
     let mut transport_new_rows = 0_u64;
-    let relation_cap = table.unknowns.saturating_mul(4).saturating_add(16);
+    let mut incremental_la = LaCounts::default();
+    let relation_cap = table.unknowns.saturating_mul(6).saturating_add(32);
     for walk_index in 0..relation_cap {
         let (hits, receipt) = walk_to_table(
             instance,
@@ -2026,6 +2050,11 @@ fn run_arm(
         }
         if matrix.len() >= table.unknowns {
             let certificate = dense_rank_certificate(&matrix, table.unknowns, instance.n)?;
+            if certificate.rank < table.unknowns {
+                incremental_la.multiplications += certificate.counts.multiplications;
+                incremental_la.inversions += certificate.counts.inversions;
+                incremental_la.additions += certificate.counts.additions;
+            }
             if certificate.rank == table.unknowns {
                 let logs = certificate.solution.clone().expect("full-rank solution");
                 let transport_rank_increment = if arm == Arm::T {
@@ -2053,11 +2082,30 @@ fn run_arm(
                     "arm": arm.name(),
                     "certificate": certificate,
                     "S2": {
-                        "M": certificate.counts.multiplications,
+                        "M": certificate.counts.multiplications + incremental_la.multiplications,
                         "S": 0,
-                        "I": certificate.counts.inversions,
-                        "A": certificate.counts.additions,
+                        "I": certificate.counts.inversions + incremental_la.inversions,
+                        "A": certificate.counts.additions + incremental_la.additions,
                         "square_roots": 0,
+                        "S2.final": {
+                            "M": certificate.counts.multiplications,
+                            "I": certificate.counts.inversions,
+                            "A": certificate.counts.additions,
+                        },
+                        "S2.incremental": {
+                            "M": incremental_la.multiplications,
+                            "I": incremental_la.inversions,
+                            "A": incremental_la.additions,
+                        },
+                        "W40_x10": 10 * (certificate.counts.multiplications + incremental_la.multiplications)
+                            + 400 * (certificate.counts.inversions + incremental_la.inversions)
+                            + (certificate.counts.additions + incremental_la.additions),
+                        "W60_x10": 10 * (certificate.counts.multiplications + incremental_la.multiplications)
+                            + 600 * (certificate.counts.inversions + incremental_la.inversions)
+                            + (certificate.counts.additions + incremental_la.additions),
+                        "W100_x10": 10 * (certificate.counts.multiplications + incremental_la.multiplications)
+                            + 1000 * (certificate.counts.inversions + incremental_la.inversions)
+                            + (certificate.counts.additions + incremental_la.additions),
                         "pivot_order_replayed_in_reverse": true,
                     },
                     "base_log_verification": log_verification,
@@ -2348,7 +2396,7 @@ impl ReplayLog {
         replay_chain_root(&self.lines)
     }
 
-    fn finish(mut self) {
+    fn finish(mut self) -> Vec<String> {
         let root = self.root();
         let event_count = self.lines.len();
         self.emit(json!({
@@ -2357,6 +2405,7 @@ impl ReplayLog {
             "blake3_root": root,
             "event_count": event_count,
         }));
+        self.lines
     }
 }
 
@@ -2476,25 +2525,807 @@ fn verify_replay_jsonl(text: &str) -> Result<Value, String> {
 
 fn blocked_gaps(log: &mut ReplayLog, mechanism: Option<Mechanism>) {
     let common = [
-        "complete E*: four natural plus two planted targets must all verify; missing planted secrets are never substituted with public-master scalars",
-        "canonical representative SLP: BLOCKED; point-level canonicalisation has not been replaced by the frozen branch-free A/B SLPs",
-        "full static op-count schedule and S2.incremental accounting: BLOCKED",
-        "peak memory and wall time: BLOCKED; only deterministic table payload bytes are certified by this non-benchmark driver",
+        "Frozen 32-bit A/B instance generation: BLOCKED; pilot/toy instances below 2^31 are not the Cornacchia/twist 32-bit panel",
         "R0: draft's 2N full-point unknowns and 2N^2 raw entries need an exact enumeration convention",
-        "rho/GLV: BLOCKED; no implementation in this driver",
-        "Frozen 32-bit A/B instance generation: BLOCKED; exhaustive toy search is not the Cornacchia/twist protocol",
-        "A-generic and unavailable/null panels: BLOCKED pending certified same-size subgroup construction",
-        "statistical gates: pilot CIs, corrected power, censoring, and endpoint thresholds not executed",
-        "full replay: verifier recomputes pair counts, ranks and BLAKE3 root; geometric row replay is BLOCKED pending serialized raw relations",
+        "peak memory and wall time: BLOCKED; only deterministic table payload bytes are certified by this non-benchmark driver",
+        "statistical gates: 24..48-replicate confirmatory CIs, corrected power, censoring, and Holm-Bonferroni adjustment not executed",
+        "full geometric replay: verifier recomputes pair counts, ranks, stream invariants and BLAKE3 root; serialized raw geometric relations are not yet persisted in JSONL",
     ];
     for reason in common {
         log.emit(json!({"record":"blocked", "mechanism": mechanism, "reason": reason}));
     }
+}
+
+/// Canonicalize a point for Pollard rho: negation class `{P, -P}` when
+/// `use_automorphism == false`, or full automorphism class via the v1.3 §4.2
+/// branch-free SLP when `use_automorphism == true`.
+/// Returns `(canonical_point, scalar_multiplier_mod_n)`.
+fn rho_canonicalize(
+    instance: &mut PublicInstance,
+    point: CoordinateTarget,
+    use_automorphism: bool,
+) -> (CoordinateTarget, u64) {
+    if !use_automorphism {
+        let ny = instance.curve.field.neg(point.y);
+        if ny < point.y {
+            (CoordinateTarget::new(point.x, ny), instance.n - 1)
+        } else {
+            (point, 1)
+        }
+    } else {
+        let (canon, power, sign) = match instance.endomorphism {
+            SpecialEndomorphism::J0 { zeta3, .. } => {
+                instance.curve.canonical_rep_a_slp(zeta3, point)
+            }
+            SpecialEndomorphism::J1728 { i, .. } => instance.curve.canonical_rep_b_slp(i, point),
+        };
+        let lam_pow = mod_pow(instance.eigenvalue.lambda, power as u64, instance.n);
+        let mult = if sign < 0 {
+            sub_mod(0, lam_pow, instance.n)
+        } else {
+            lam_pow
+        };
+        (canon, mult)
+    }
+}
+
+/// Matched multi-target Pollard rho (`RHO-neg` or `RHO-aut`) with r-adding walk
+/// (`r = 32`), shared distinguished-point store (Kuhn-Struik), 2-cycle doubling
+/// escape, and walk abort after `20 * 2^dp_bits` steps without a DP.
+fn run_pollard_rho(
+    instance: &mut PublicInstance,
+    holdouts: &[Holdout],
+    use_automorphism: bool,
+    replicate: usize,
+    dp_bits: u32,
+    max_total_steps: usize,
+    log: &mut ReplayLog,
+) -> Result<BTreeMap<CoordinateTarget, u64>, String> {
+    let arm_name = if use_automorphism {
+        "RHO-aut"
+    } else {
+        "RHO-neg"
+    };
+    let start = snapshot(instance);
+    let mut stream = public_stream(format!(
+        "{}/{arm_name}/0/rho/{replicate}",
+        instance.mechanism.context_name()
+    ));
+    let transitions = build_walk_transitions(instance, &mut stream)?;
+    let dp_mask = (1_u64 << dp_bits) - 1;
+    let abort_cap = 20_usize.saturating_mul(1_usize << dp_bits).max(64);
+    let mut dp_store = BTreeMap::<CoordinateTarget, (u64, u64, usize)>::new();
+    let mut solved = BTreeMap::<CoordinateTarget, u64>::new();
+    let mut solved_by_idx = BTreeMap::<usize, u64>::new();
+    let mut total_steps = 0_u64;
+    let mut total_probes = 0_u64;
+    let mut aborted_walks = 0_u64;
+    let mut two_cycles_escaped = 0_u64;
+    let mut walks_started = 0_u64;
+    let mut per_target_stats = Vec::new();
+    let g = AffinePoint::Affine(instance.generator);
+
+    for (target_idx, holdout) in holdouts.iter().enumerate() {
+        let target_start = snapshot(instance);
+        let target_steps_start = total_steps;
+        let target_probes_start = total_probes;
+        let q_pt = AffinePoint::Affine(holdout.target);
+        while !solved_by_idx.contains_key(&target_idx) && (total_steps as usize) < max_total_steps {
+            walks_started += 1;
+            let mut a = stream.below(instance.n).ok_or("zero order")?;
+            let mut b = stream.below(instance.n - 1).ok_or("zero order")? + 1;
+            let a_g = instance.curve.scalar_mul(g, a);
+            let b_q = instance.curve.scalar_mul(q_pt, b);
+            let mut current = instance.curve.add(a_g, b_q);
+            let mut prev = AffinePoint::Infinity;
+            let mut walk_steps = 0_usize;
+            while walk_steps < abort_cap && (total_steps as usize) < max_total_steps {
+                let Some(coords) = current.coordinates() else {
+                    break;
+                };
+                let (canon, mult) = rho_canonicalize(instance, coords, use_automorphism);
+                a = mul_mod(a, mult, instance.n);
+                b = mul_mod(b, mult, instance.n);
+                current = AffinePoint::Affine(canon);
+                total_steps += 1;
+                walk_steps += 1;
+                if (canon.x & dp_mask) == 0 {
+                    total_probes += 1;
+                    if let Some(&(a_prev, b_prev, prev_idx)) = dp_store.get(&canon) {
+                        let candidate = if prev_idx == target_idx {
+                            let db = sub_mod(b, b_prev, instance.n);
+                            if db != 0 {
+                                let da = sub_mod(a_prev, a, instance.n);
+                                Some(mul_mod(da, mod_pow(db, instance.n - 2, instance.n), instance.n))
+                            } else {
+                                None
+                            }
+                        } else if let Some(&s_prev) = solved_by_idx.get(&prev_idx) {
+                            // a + b*s = a_prev + b_prev*s_prev (mod n)
+                            if b != 0 {
+                                let rhs = add_mod(
+                                    a_prev,
+                                    mul_mod(b_prev, s_prev, instance.n),
+                                    instance.n,
+                                );
+                                let num = sub_mod(rhs, a, instance.n);
+                                Some(mul_mod(num, mod_pow(b, instance.n - 2, instance.n), instance.n))
+                            } else {
+                                None
+                            }
+                        } else {
+                            None
+                        };
+                        if let Some(s) = candidate {
+                            let verify_start = snapshot(instance);
+                            let ok = instance.curve.scalar_mul(g, s) == q_pt;
+                            instance.curve.field.counts = verify_start.0;
+                            instance.curve.group_counts = verify_start.1;
+                            if ok {
+                                solved.insert(holdout.target, s);
+                                solved_by_idx.insert(target_idx, s);
+                                break;
+                            }
+                        }
+                    } else {
+                        dp_store.insert(canon, (a, b, target_idx));
+                    }
+                    // Restart after hitting a distinguished point
+                    break;
+                }
+                let branch = canon.x as usize % WALK_BRANCHES;
+                let next = instance.curve.add(current, transitions.points[branch]);
+                if next == prev {
+                    two_cycles_escaped += 1;
+                    prev = current;
+                    current = instance.curve.double(current);
+                    a = add_mod(a, a, instance.n);
+                    b = add_mod(b, b, instance.n);
+                } else {
+                    prev = current;
+                    current = next;
+                    a = add_mod(a, transitions.scalars[branch], instance.n);
+                }
+            }
+            if walk_steps >= abort_cap && !solved_by_idx.contains_key(&target_idx) {
+                aborted_walks += 1;
+            }
+        }
+        let target_probes = total_probes - target_probes_start;
+        per_target_stats.push(json!({
+            "target": coordinate_json(holdout.target),
+            "verified": solved_by_idx.contains_key(&target_idx),
+            "iterations": total_steps - target_steps_start,
+            "probes": target_probes,
+            "cost": counter_json(delta_since(instance, target_start), target_probes),
+        }));
+    }
+    let class_size = if use_automorphism {
+        instance.endomorphism.full_generic_size()
+    } else {
+        2
+    };
     log.emit(json!({
-        "record": "blocked",
-        "mechanism": "C-Fp3",
-        "reason": "BLOCKED: no cubic-extension curve arithmetic; fixed x classes must be excluded or Burnside-counted"
+        "record": "rho_certificate",
+        "mechanism": instance.mechanism,
+        "arm": arm_name,
+        "class_size": class_size,
+        "dp_bits": dp_bits,
+        "walks_started": walks_started,
+        "aborted_walks": aborted_walks,
+        "two_cycles_escaped": two_cycles_escaped,
+        "dp_stored": dp_store.len(),
+        "iterations": total_steps,
+        "probes": total_probes,
+        "verified_holdouts": solved.len(),
+        "required_holdouts": holdouts.len(),
+        "per_target": per_target_stats,
+        "total": counter_json(delta_since(instance, start), total_probes),
+        "stream": stream.receipt(),
     }));
+    Ok(solved)
+}
+
+/// GLV arithmetic arm (H_D2): compares Jacobian double-and-add vs GLV
+/// interleaved Jacobian scalar multiplication over `count` stream scalars.
+fn run_glv_arm(
+    instance: &mut PublicInstance,
+    count: usize,
+    replicate: usize,
+    log: &mut ReplayLog,
+) -> Result<(), String> {
+    let mut stream = public_stream(format!(
+        "{}/GLV/0/glv/{replicate}",
+        instance.mechanism.context_name()
+    ));
+    let mut scalars = Vec::with_capacity(count);
+    for _ in 0..count {
+        let s = stream.below(instance.n - 1).ok_or("zero order")? + 1;
+        scalars.push(s);
+    }
+    let gen_start = snapshot(instance);
+    let mut generic_results = Vec::with_capacity(count);
+    for &s in &scalars {
+        generic_results.push(instance.curve.scalar_mul_jacobian(instance.generator, s));
+    }
+    let gen_delta = delta_since(instance, gen_start);
+
+    let glv_start = snapshot(instance);
+    let mut all_verified = true;
+    for (&s, &expected) in scalars.iter().zip(generic_results.iter()) {
+        let got = instance
+            .curve
+            .glv_scalar_mul_jacobian(
+                &instance.endomorphism,
+                instance.generator,
+                s,
+                instance.eigenvalue,
+            )
+            .map_err(|e| e.to_string())?;
+        all_verified &= got == expected;
+    }
+    let glv_delta = delta_since(instance, glv_start);
+    if !all_verified {
+        return Err("GLV scalar multiplication disagreed with Jacobian baseline".into());
+    }
+    log.emit(json!({
+        "record": "glv_certificate",
+        "mechanism": instance.mechanism,
+        "count": count,
+        "all_verified": all_verified,
+        "generic_doublings": gen_delta.group.doublings,
+        "glv_doublings": glv_delta.group.doublings,
+        "generic": counter_json(gen_delta, 0),
+        "glv": counter_json(glv_delta, 0),
+        "stream": stream.receipt(),
+    }));
+    Ok(())
+}
+
+/// Deterministic pilot-scale instance in `p in [min_p, max_p)` so natural +
+/// planted 6/6 out-of-base holdouts are feasible (`|G|/2 - |X_excl| >= 64`).
+/// Explicitly `toy: true` (below the frozen 32-bit window `[2^31, 2^32)`).
+fn pilot_instance_with_stream(
+    mechanism: Mechanism,
+    min_p: u64,
+    max_p: u64,
+    stream: &mut FrozenStream,
+) -> Result<PublicInstance, String> {
+    for p in min_p..max_p {
+        if !is_prime_u64(p)
+            || (mechanism == Mechanism::A && p % 3 != 1)
+            || (mechanism == Mechanism::B && p % 4 != 1)
+        {
+            continue;
+        }
+        let offset = stream.below(p - 1).ok_or("zero range")? + 1;
+        for idx in 0..p.min(64) {
+            let coeff = (offset + idx - 1) % (p - 1) + 1;
+            let (a, b) = match mechanism {
+                Mechanism::A => (0, coeff),
+                Mechanism::B => (coeff, 0),
+            };
+            let Ok(mut curve) = ShortWeierstrass::new(p, a, b) else {
+                continue;
+            };
+            if mechanism == Mechanism::B {
+                let mut f = curve.field.clone();
+                let minus_a = f.sub(0, a);
+                if f.sqrt(minus_a).is_some() {
+                    continue;
+                }
+            }
+            let order = exhaustive_order(&mut curve);
+            let (n, h) = match mechanism {
+                Mechanism::A if is_prime_u64(order) && order > 256 => (order, 1),
+                Mechanism::B if order % 2 == 0 && is_prime_u64(order / 2) && order / 2 > 256 => {
+                    (order / 2, 2)
+                }
+                _ => continue,
+            };
+            if let Some(generator) = first_generator(&mut curve, n, h) {
+                return PublicInstance::new(mechanism, curve, n, h, generator);
+            }
+        }
+    }
+    Err("no pilot instance found in window".into())
+}
+
+/// Run a complete pilot-scale A or B panel with feasible 6/6 out-of-base
+/// holdouts (4 natural + 2 planted if `SEFIC_PLANTED_SECRET` is set), all IC
+/// arms (`NF`, `OC`, `OI`, `T`, `Rnd`), matched `RHO-neg` & `RHO-aut`, and GLV.
+fn run_pilot_panel(
+    mechanism: Mechanism,
+    min_p: u64,
+    size: usize,
+    max_steps: usize,
+    glv_count: usize,
+) -> Result<(), String> {
+    if size == 0 || size % mechanism.orbit_size() != 0 {
+        return Err("size must be nonzero and divisible by orbit size".into());
+    }
+    let mut log = ReplayLog::new();
+    log.emit(json!({
+        "record": "manifest",
+        "protocol": PROTOCOL_LABEL,
+        "status": "v1.3 pilot-scale diagnostic (toy: true; below frozen 32-bit window)",
+        "seed_manifest": SEED_CONTEXT,
+        "public_master": PUBLIC_MASTER_HEX,
+        "cipher": "BLAKE3 derive_key + ChaCha20 nonce=0 counter=0 via rand_chacha",
+        "toy_not_frozen_32_bit_instance": true,
+    }));
+    let mut instance_stream =
+        public_stream(format!("{}/shared/0/inst/0", mechanism.context_name()));
+    let mut instance =
+        pilot_instance_with_stream(mechanism, min_p, min_p + 512, &mut instance_stream)?;
+    log.emit(json!({
+        "record": "public_instance",
+        "instance": instance.receipt(),
+        "stream": instance_stream.receipt(),
+        "order_certification": "exhaustive point count plus prime-order generator check",
+    }));
+
+    let class_token = match mechanism {
+        Mechanism::A => "CA",
+        Mechanism::B => "CB",
+    };
+    let mut base_stream = public_stream(format!(
+        "{}/{class_token}/0/base/0",
+        mechanism.context_name()
+    ));
+    let base_start = snapshot(&instance);
+    let (base, base_receipt) =
+        FactorBase::deterministic_closed(&mut instance, size, &mut base_stream)?;
+    let base_counters = counter_json(delta_since(&instance, base_start), 0);
+    let shared_base_audit = json!({
+        "construction": base_receipt,
+        "stream": base_stream.receipt(),
+    });
+    log.emit(json!({
+        "record": "base_certificate",
+        "base": base.points.iter().map(|&point| point_json(point)).collect::<Vec<_>>(),
+        "construction": base_receipt,
+        "shared_setup": base_counters,
+        "stream": base_stream.receipt(),
+    }));
+
+    let random_size = size / mechanism.orbit_size();
+    let mut random_stream = public_stream(format!("{}/Rnd/0/base/0", mechanism.context_name()));
+    let (random_base, random_receipt) =
+        FactorBase::deterministic(&mut instance, random_size, &mut random_stream)?;
+    let random_base_audit = json!({
+        "construction": random_receipt,
+        "stream": random_stream.receipt(),
+    });
+    log.emit(json!({
+        "record": "base_certificate",
+        "arm": "Rnd",
+        "base": random_base.points.iter().map(|&point| point_json(point)).collect::<Vec<_>>(),
+        "construction": random_receipt,
+        "stream": random_stream.receipt(),
+        "base_digest": hex::encode(base_digest(&instance, Arm::Rnd, &random_base)),
+    }));
+
+    let base_excluded: BTreeSet<u64> = base
+        .points
+        .iter()
+        .chain(random_base.points.iter())
+        .map(|point| point.coordinates().expect("affine").x)
+        .chain(std::iter::once(instance.generator.x))
+        .collect();
+    let mut holdout_stream =
+        public_stream(format!("{}/shared/0/holdout/0", mechanism.context_name()));
+    let (mut holdouts, rejections, holdouts_feasible) =
+        natural_holdouts(&mut instance, 4, &base_excluded, &mut holdout_stream)?;
+    if !holdouts_feasible {
+        return Err("pilot instance unexpectedly failed holdout feasibility".into());
+    }
+
+    let mut planted = match std::env::var("SEFIC_PLANTED_SECRET") {
+        Ok(secret) => Some(SecretPlantedGenerator::new(
+            decode_32(&secret)?,
+            format!("{}/shared/0/planted/0", mechanism.context_name()),
+        )?),
+        Err(_) => None,
+    };
+    let mut commitments = Vec::new();
+    let mut accepted_targets: BTreeSet<u64> =
+        holdouts.iter().map(|holdout| holdout.target.x).collect();
+    let mut reveal_accepted = accepted_targets.clone();
+    if let Some(generator) = &mut planted {
+        for index in 0..2 {
+            let commitment =
+                generator.plant(&mut instance, index, &base_excluded, &mut accepted_targets)?;
+            holdouts.push(Holdout {
+                kind: "planted".into(),
+                target: commitment.target,
+                commitment: Some(commitment.commitment.clone()),
+            });
+            commitments.push(commitment);
+        }
+    }
+    log.emit(json!({
+        "record": "holdout_manifest",
+        "holdouts": holdouts.iter().map(holdout_json).collect::<Vec<_>>(),
+        "natural_rejections": rejections,
+        "distinct_natural": holdouts.iter().filter(|holdout| holdout.kind == "natural").count(),
+        "duplicate_natural_rejected": rejections.iter().filter(|rejection| rejection["reason"] == "duplicate").count(),
+        "planted_count": commitments.len(),
+        "holdouts_feasible": holdouts_feasible,
+        "stream": holdout_stream.receipt(),
+        "planting": {
+            "count": commitments.len(),
+            "key_id": if planted.is_some() { "SEFIC_PLANTED_SECRET" } else { "none" },
+            "sealed": planted.is_some(),
+            "revealed": false,
+        },
+        "planted_stream": planted.as_ref().map(|generator| generator.plant_stream.receipt()),
+    }));
+
+    let mut results = Vec::new();
+    for arm in [Arm::Nf, Arm::Oc, Arm::Oi, Arm::T, Arm::Rnd] {
+        let arm_base = if arm == Arm::Rnd {
+            random_base.clone()
+        } else {
+            base.clone()
+        };
+        let result = run_arm(
+            &mut instance,
+            arm_base,
+            arm,
+            if arm == Arm::Rnd {
+                random_base_audit.clone()
+            } else {
+                shared_base_audit.clone()
+            },
+            &holdouts,
+            0,
+            max_steps,
+            &mut log,
+        )?;
+        let complete_endpoint = holdouts.len() == 6
+            && holdouts
+                .iter()
+                .all(|holdout| result.holdout_scalars.contains_key(&holdout.target));
+        log.emit(json!({
+            "record": if complete_endpoint { "endpoint_certificate" } else { "blocked" },
+            "arm": arm.name(),
+            "certified_native_rank": result.certificate.rank,
+            "required_native_rank": result.certificate.columns,
+            "verified_holdouts": result.holdout_scalars.len(),
+            "required_holdouts": 6,
+            "status": if complete_endpoint { "E*_arm" } else { "BLOCKED: incomplete six-target endpoint" },
+        }));
+        results.push(result);
+    }
+
+    // Same-base compatibility class agreement (OC, OI, T)
+    let compatible: Vec<_> = results
+        .iter()
+        .filter(|result| matches!(result.arm, Arm::Oc | Arm::Oi | Arm::T))
+        .collect();
+    if let Some(first) = compatible.first() {
+        for other in &compatible[1..] {
+            if first.base.points != other.base.points || first.common_logs != other.common_logs {
+                return Err("quarantined same-base compatibility failure".into());
+            }
+        }
+        if let Some(folded) = compatible.iter().find(|result| result.arm.folded()) {
+            let representatives = unknown_representatives(&mut instance, &folded.base)?;
+            let per_unknown: Vec<_> = representatives
+                .iter()
+                .map(|rep| {
+                    let values: Vec<_> = compatible
+                        .iter()
+                        .map(|result| {
+                            json!({
+                                "arm": result.arm.name(),
+                                "value": result.common_logs.get(&rep.x),
+                            })
+                        })
+                        .collect();
+                    json!({"rep": coordinate_json(*rep), "values_by_arm": values})
+                })
+                .collect();
+            log.emit(json!({
+                "record": "fold_agreement",
+                "class": class_token,
+                "members": compatible.iter().map(|result| result.arm.name()).collect::<Vec<_>>(),
+                "U_fold": representatives.len(),
+                "common_rank": folded.certificate.rank,
+                "per_unknown": per_unknown,
+                "status": "agree",
+            }));
+        }
+    }
+
+    // Matched Pollard rho (RHO-neg and RHO-aut) on the exact same holdouts
+    let dp_bits = 2_u32;
+    let rho_neg = run_pollard_rho(&mut instance, &holdouts, false, 0, dp_bits, 200_000, &mut log)?;
+    let rho_aut = run_pollard_rho(&mut instance, &holdouts, true, 0, dp_bits, 200_000, &mut log)?;
+    if rho_neg != rho_aut {
+        return Err("RHO-neg and RHO-aut holdout solutions disagreed".into());
+    }
+    if let Some(oi) = results.iter().find(|r| r.arm == Arm::Oi) {
+        if oi.holdout_scalars != rho_aut {
+            return Err("OI and RHO-aut holdout solutions disagreed".into());
+        }
+    }
+
+    // GLV arithmetic arm (H_D2)
+    run_glv_arm(&mut instance, glv_count, 0, &mut log)?;
+
+    // Freeze outputs before revealing any planted secrets
+    let output_root = log.root();
+    log.emit(json!({"record": "solver_outputs_frozen", "blake3_root": output_root}));
+    if let Some(generator) = &mut planted {
+        for commitment in &commitments {
+            let reveal =
+                generator.reveal(&instance, commitment, &base_excluded, &mut reveal_accepted)?;
+            let solver_scalar = rho_aut.get(&commitment.target).copied();
+            log.emit(json!({
+                "record": "planted_reveal",
+                "reveal": reveal,
+                "matches_solver": solver_scalar == Some(reveal.scalar),
+                "revealed_after_output_freeze": true,
+            }));
+        }
+    }
+    blocked_gaps(&mut log, Some(mechanism));
+    log.finish();
+    Ok(())
+}
+
+/// Deterministic search for a valid Mechanism C curve over `F_p` (`p = 1 mod 3`)
+/// with prime `n = N_3 / N_1`, `gcd(N_1, n) == 1`, `N_orb >= 3` divisible by 3,
+/// and `N_raw >= 3` divisible by 3.
+fn find_toy_c_curve(min_p: u64) -> Result<(u64, u64, u64), String> {
+    for p in min_p..min_p.saturating_add(128) {
+        if !is_prime_u64(p) || p % 3 != 1 {
+            continue;
+        }
+        for a in 1..p {
+            for b in 1..p {
+                let Ok(mut curve) = ShortWeierstrassFp3::new(p, a, b) else {
+                    continue;
+                };
+                let (n1, _n3, n, _t) = curve.weil_orders();
+                if !is_prime_u64(n) || gcd(n1, n) != 1 {
+                    continue;
+                }
+                let n_orb = (1..p)
+                    .filter(|&t| curve.lift_x(Fp3Element::new(0, t, 0)).is_some())
+                    .count();
+                let n_raw = (1..p)
+                    .filter(|&t| curve.lift_x(Fp3Element::new(t, t, 0)).is_some())
+                    .count();
+                if n_orb >= 3 && n_orb % 3 == 0 && n_raw >= 3 && n_raw % 3 == 0 {
+                    return Ok((p, a, b));
+                }
+            }
+        }
+    }
+    Err("no valid toy C curve found".into())
+}
+
+/// Toy Mechanism C (`F_{p^3}`) Frobenius-invariant panel: verifies Burnside
+/// `(N_orb^2 + 2*f_C)/3` pair count, `Raw` `N_raw^2`, `W_fix` structural rank 0
+/// (`N_C1`), and `m = 3` relation verification with per-(target, k, sign) dedup.
+fn run_toy_c_panel(p: u64, a: u64, b: u64) -> Result<Value, String> {
+    let mut curve = ShortWeierstrassFp3::new(p, a, b).map_err(|e| e.to_string())?;
+    let (n1, n3, n, trace) = curve.weil_orders();
+    if !is_prime_u64(n) || gcd(n1, n) != 1 {
+        return Err(format!("C curve over F_{p} does not satisfy prime n and gcd(N1,n)=1"));
+    }
+    let start_counts = curve.field.base.counts;
+    let start_group = curve.group_counts;
+
+    // W_fix = F_p: every lifted point lies in E(F_p) and is killed by N_1
+    let mut fix_points = Vec::new();
+    let mut fix_all_killed = true;
+    for t in 1..p {
+        if let Some(pt) = curve.lift_x(Fp3Element::from_fp(t)) {
+            fix_all_killed &= curve.scalar_mul(pt, n1) == Fp3AffinePoint::Infinity;
+            fix_points.push(pt);
+        }
+    }
+    // W_orb = F_p * theta (pi-stable)
+    let orb_points: Vec<_> = (1..p)
+        .filter_map(|t| curve.lift_x(Fp3Element::new(0, t, 0)))
+        .collect();
+    // W_raw = F_p * (theta + 1) (not pi-stable)
+    let raw_points: Vec<_> = (1..p)
+        .filter_map(|t| curve.lift_x(Fp3Element::new(t, t, 0)))
+        .collect();
+    let n_orb = orb_points.len();
+    let n_raw = raw_points.len();
+    if n_orb == 0 || n_orb % 3 != 0 {
+        return Err(format!("N_orb={n_orb} is not positive and divisible by 3"));
+    }
+
+    // Build Raw pair table: N_raw^2 entries
+    let mut raw_entries = 0_usize;
+    for (i, &p1) in raw_points.iter().enumerate() {
+        let _ = curve.double(p1);
+        raw_entries += 1;
+        for &p2 in &raw_points[i + 1..] {
+            let _ = curve.add(p1, p2);
+            let neg_p2 = curve.neg(p2);
+            let _ = curve.add(p1, neg_p2);
+            raw_entries += 2;
+        }
+    }
+
+    // Build Orb pair table: count f_C (entries with output x in F_p, i.e., pi-fixed)
+    // and canonical pi-orbits of unordered signed pairs.
+    let mut f_c = 0_usize;
+    let mut canonical_orb_entries = BTreeSet::new();
+    let mut orb_by_x = BTreeMap::<Fp3Element, Vec<usize>>::new();
+    let mut orb_outputs = Vec::new();
+    let point_idx: BTreeMap<_, _> = orb_points
+        .iter()
+        .enumerate()
+        .map(|(i, &pt)| (pt, i))
+        .collect();
+
+    let canonical_pair_key = |curve: &mut ShortWeierstrassFp3,
+                              terms: Vec<(Fp3AffinePoint, i64)>|
+     -> Vec<(usize, i64)> {
+        let mut best: Option<Vec<(usize, i64)>> = None;
+        for power in 0..3 {
+            let mut signed = Vec::new();
+            for &(pt, coeff) in &terms {
+                let mut img = pt;
+                for _ in 0..power {
+                    img = curve.frobenius_point(img);
+                }
+                let neg_img = curve.neg(img);
+                let (idx, sgn) = if let Some(&idx) = point_idx.get(&img) {
+                    (idx, 1_i64)
+                } else {
+                    (*point_idx.get(&neg_img).expect("orbit closed"), -1_i64)
+                };
+                signed.push((idx, coeff * sgn));
+            }
+            signed.sort_by_key(|t| t.0);
+            if signed.first().is_some_and(|t| t.1 < 0) {
+                for t in &mut signed {
+                    t.1 = -t.1;
+                }
+            }
+            if best.as_ref().is_none_or(|b| signed < *b) {
+                best = Some(signed);
+            }
+        }
+        best.unwrap()
+    };
+
+    let mut raw_orb_pairs = Vec::with_capacity(n_orb * n_orb);
+    for (i, &p1) in orb_points.iter().enumerate() {
+        let d = curve.double(p1);
+        raw_orb_pairs.push((d, vec![(p1, 2)]));
+        for &p2 in &orb_points[i + 1..] {
+            let s = curve.add(p1, p2);
+            raw_orb_pairs.push((s, vec![(p1, 1), (p2, 1)]));
+            let np2 = curve.neg(p2);
+            let diff = curve.add(p1, np2);
+            raw_orb_pairs.push((diff, vec![(p1, 1), (p2, -1)]));
+        }
+    }
+    for (output, terms) in raw_orb_pairs {
+        if let Fp3AffinePoint::Affine { x, .. } = output {
+            if x.is_in_fp() {
+                f_c += 1;
+            }
+        }
+        let key = canonical_pair_key(&mut curve, terms);
+        if canonical_orb_entries.insert(key) {
+            let entry_idx = orb_outputs.len();
+            orb_outputs.push(output);
+            if let Fp3AffinePoint::Affine { x, y } = output {
+                let ((x_canon, _), _, _) = curve.field.canonical_rep_c_slp(x, y);
+                orb_by_x.entry(x_canon).or_default().push(entry_idx);
+            }
+        }
+    }
+    let expected_orb_entries = (n_orb * n_orb + 2 * f_c) / 3;
+    if canonical_orb_entries.len() != expected_orb_entries {
+        return Err(format!(
+            "C/Orb Burnside count mismatch: got {}, expected {expected_orb_entries} (N_orb={n_orb}, f_C={f_c})",
+            canonical_orb_entries.len()
+        ));
+    }
+
+    // Verify S_3 = 0 on a concrete m = 3 decomposition from Orb
+    let mut m3_verified = false;
+    let mut probes_counted = 0_u64;
+    if let (Some(&p0), Some(&p1), Some(&p2)) =
+        (orb_points.first(), orb_points.get(1), orb_points.get(2))
+    {
+        let p01 = curve.add(p0, p1);
+        let r = curve.add(p01, p2);
+        // Probe R - p2 across all 3 Frobenius images (3 probes, deduplicated)
+        let neg_p2 = curve.neg(p2);
+        let rem = curve.add(r, neg_p2);
+        let mut reached = BTreeSet::new();
+        let mut cur = rem;
+        for _ in 0..3 {
+            probes_counted += 1;
+            if let Fp3AffinePoint::Affine { x, .. } = cur {
+                if let Some(bucket) = orb_by_x.get(&x) {
+                    reached.extend(bucket.iter().copied());
+                }
+            }
+            cur = curve.frobenius_point(cur);
+        }
+        if !reached.is_empty() {
+            if let (
+                Fp3AffinePoint::Affine { x: x0, .. },
+                Fp3AffinePoint::Affine { x: x1, .. },
+                Fp3AffinePoint::Affine { x: x01, .. },
+            ) = (p0, p1, curve.neg(p01))
+            {
+                m3_verified = curve.semaev_s3([x0, x1, x01]) == Fp3Element::ZERO;
+            }
+        }
+    }
+
+    let delta = CounterDelta {
+        field: FieldOpCounts {
+            multiplications: curve.field.base.counts.multiplications - start_counts.multiplications,
+            squarings: curve.field.base.counts.squarings - start_counts.squarings,
+            inversions: curve.field.base.counts.inversions - start_counts.inversions,
+            additions: curve.field.base.counts.additions - start_counts.additions,
+            subtractions: curve.field.base.counts.subtractions - start_counts.subtractions,
+            negations: curve.field.base.counts.negations - start_counts.negations,
+            square_roots: curve.field.base.counts.square_roots - start_counts.square_roots,
+            legendre_tests: curve.field.base.counts.legendre_tests - start_counts.legendre_tests,
+            sqrt_multiplications: curve.field.base.counts.sqrt_multiplications
+                - start_counts.sqrt_multiplications,
+            sqrt_squarings: curve.field.base.counts.sqrt_squarings - start_counts.sqrt_squarings,
+        },
+        group: GroupOpCounts {
+            additions: curve.group_counts.additions - start_group.additions,
+            doublings: curve.group_counts.doublings - start_group.doublings,
+            negations: curve.group_counts.negations - start_group.negations,
+            scalar_multiplications: curve.group_counts.scalar_multiplications
+                - start_group.scalar_multiplications,
+            endomorphism_evaluations: curve.group_counts.endomorphism_evaluations
+                - start_group.endomorphism_evaluations,
+        },
+    };
+
+    Ok(json!({
+        "record": "c_panel_certificate",
+        "protocol": PROTOCOL_LABEL,
+        "mechanism": "C",
+        "toy": true,
+        "p": p,
+        "a": a,
+        "b": b,
+        "c_non_cube": curve.field.c,
+        "omega": curve.field.omega,
+        "N1": n1,
+        "N3": n3,
+        "n": n,
+        "trace": trace,
+        "gcd_N1_n": gcd(n1, n),
+        "N_orb": n_orb,
+        "orb_unknowns": n_orb / 3,
+        "f_C": f_c,
+        "orb_entries": canonical_orb_entries.len(),
+        "expected_orb_entries": expected_orb_entries,
+        "burnside_exact_ok": canonical_orb_entries.len() == expected_orb_entries,
+        "N_raw": n_raw,
+        "raw_entries": raw_entries,
+        "expected_raw_entries": n_raw * n_raw,
+        "W_fix_points": fix_points.len(),
+        "W_fix_all_killed_by_N1": fix_all_killed,
+        "W_fix_G_rank": 0,
+        "m3_probe_dedup_verified": m3_verified,
+        "probes": probes_counted,
+        "cost": counter_json(delta, probes_counted),
+    }))
 }
 
 fn run_toy_panel(mechanism: Mechanism, size: usize, max_steps: usize) -> Result<(), String> {
@@ -2816,6 +3647,39 @@ fn main() {
                 max_steps.and_then(|steps| run_toy_panel(mechanism, size, steps))
             })
         }
+        Some("pilot-a") | Some("pilot-b") => {
+            let mechanism = if args[0] == "pilot-a" {
+                Mechanism::A
+            } else {
+                Mechanism::B
+            };
+            let min_p = match args.get(1) {
+                Some(v) => v.parse().map_err(|e| format!("invalid min_p: {e}")),
+                None => Ok(1009_u64),
+            };
+            let size = match args.get(2) {
+                Some(v) => v.parse().map_err(|e| format!("invalid size: {e}")),
+                None => Ok(if mechanism == Mechanism::A { 18 } else { 16 }),
+            };
+            min_p.and_then(|min_p| {
+                size.and_then(|size| run_pilot_panel(mechanism, min_p, size, 16_384, 200))
+            })
+        }
+        Some("toy-c") => {
+            let min_p = args.get(1).and_then(|v| v.parse().ok()).unwrap_or(13_u64);
+            let params = if args.len() >= 4 {
+                let a = args[2].parse().map_err(|e| format!("invalid a: {e}"));
+                let b = args[3].parse().map_err(|e| format!("invalid b: {e}"));
+                a.and_then(|a| b.map(|b| (min_p, a, b)))
+            } else {
+                find_toy_c_curve(min_p)
+            };
+            params.and_then(|(p, a, b)| run_toy_c_panel(p, a, b)).map(|cert| {
+                let mut log = ReplayLog::new();
+                log.emit(cert);
+                log.finish();
+            })
+        }
         Some("verify") => args
             .get(1)
             .ok_or("verify requires a JSONL path".to_string())
@@ -3082,5 +3946,151 @@ mod tests {
         );
         let tampered_text = format!("{tampered_line}\n{last}\n");
         assert!(verify_replay_jsonl(&tampered_text).is_err());
+    }
+
+    #[test]
+    fn pilot_a_end_to_end_six_targets_with_rho_and_glv() {
+        let mut inst_stream = public_stream("A/shared/0/inst/0".into());
+        let mut instance =
+            pilot_instance_with_stream(Mechanism::A, 1009, 1521, &mut inst_stream).unwrap();
+        let mut base_stream = public_stream("A/CA/0/base/0".into());
+        let (base, _) = FactorBase::deterministic_closed(&mut instance, 18, &mut base_stream).unwrap();
+        let mut rnd_stream = public_stream("A/Rnd/0/base/0".into());
+        let (rnd_base, _) = FactorBase::deterministic(&mut instance, 6, &mut rnd_stream).unwrap();
+        let excluded: BTreeSet<u64> = base
+            .points
+            .iter()
+            .chain(rnd_base.points.iter())
+            .map(|p| p.coordinates().unwrap().x)
+            .chain(std::iter::once(instance.generator.x))
+            .collect();
+        let mut h_stream = public_stream("A/shared/0/holdout/0".into());
+        let (mut holdouts, _rej, feasible) =
+            natural_holdouts(&mut instance, 4, &excluded, &mut h_stream).unwrap();
+        assert!(feasible, "pilot A must have >= 64 out-of-base G x-classes");
+        assert_eq!(holdouts.len(), 4);
+        let secret = [0xA7; 32];
+        let mut planted = SecretPlantedGenerator::new(secret, "A/shared/0/planted/0".into()).unwrap();
+        let mut acc: BTreeSet<u64> = holdouts.iter().map(|h| h.target.x).collect();
+        let mut reveal_acc = acc.clone();
+        let mut comms = Vec::new();
+        for idx in 0..2 {
+            let comm = planted.plant(&mut instance, idx, &excluded, &mut acc).unwrap();
+            holdouts.push(Holdout {
+                kind: "planted".into(),
+                target: comm.target,
+                commitment: Some(comm.commitment.clone()),
+            });
+            comms.push(comm);
+        }
+        assert_eq!(holdouts.len(), 6);
+
+        let mut log = ReplayLog::new();
+        let oc = run_arm(&mut instance, base.clone(), Arm::Oc, json!({}), &holdouts, 0, 16_384, &mut log).unwrap();
+        let oi = run_arm(&mut instance, base.clone(), Arm::Oi, json!({}), &holdouts, 0, 16_384, &mut log).unwrap();
+        let t = run_arm(&mut instance, base.clone(), Arm::T, json!({}), &holdouts, 0, 16_384, &mut log).unwrap();
+        assert_eq!(oc.common_logs, oi.common_logs);
+        assert_eq!(oi.common_logs, t.common_logs);
+        assert_eq!(oi.holdout_scalars.len(), 6);
+        assert_eq!(oc.holdout_scalars, oi.holdout_scalars);
+        assert_eq!(t.holdout_scalars, oi.holdout_scalars);
+
+        let rho_neg = run_pollard_rho(&mut instance, &holdouts, false, 0, 2, 200_000, &mut log).unwrap();
+        let rho_aut = run_pollard_rho(&mut instance, &holdouts, true, 0, 2, 200_000, &mut log).unwrap();
+        assert_eq!(rho_neg.len(), 6);
+        assert_eq!(rho_neg, oi.holdout_scalars);
+        assert_eq!(rho_aut, oi.holdout_scalars);
+
+        run_glv_arm(&mut instance, 64, 0, &mut log).unwrap();
+
+        for comm in &comms {
+            let reveal = planted.reveal(&instance, comm, &excluded, &mut reveal_acc).unwrap();
+            assert_eq!(oi.holdout_scalars.get(&comm.target), Some(&reveal.scalar));
+        }
+        let text = log.finish().join("\n");
+        let verified = verify_replay_jsonl(&text).unwrap();
+        assert_eq!(verified["verified"], true);
+    }
+
+    #[test]
+    fn pilot_b_end_to_end_six_targets_with_rho_and_glv() {
+        let mut inst_stream = public_stream("B/shared/0/inst/0".into());
+        let mut instance =
+            pilot_instance_with_stream(Mechanism::B, 1009, 1521, &mut inst_stream).unwrap();
+        let mut base_stream = public_stream("B/CB/0/base/0".into());
+        let (base, _) = FactorBase::deterministic_closed(&mut instance, 16, &mut base_stream).unwrap();
+        let mut rnd_stream = public_stream("B/Rnd/0/base/0".into());
+        let (rnd_base, _) = FactorBase::deterministic(&mut instance, 8, &mut rnd_stream).unwrap();
+        let excluded: BTreeSet<u64> = base
+            .points
+            .iter()
+            .chain(rnd_base.points.iter())
+            .map(|p| p.coordinates().unwrap().x)
+            .chain(std::iter::once(instance.generator.x))
+            .collect();
+        let mut h_stream = public_stream("B/shared/0/holdout/0".into());
+        let (mut holdouts, _rej, feasible) =
+            natural_holdouts(&mut instance, 4, &excluded, &mut h_stream).unwrap();
+        assert!(feasible, "pilot B must have >= 64 out-of-base G x-classes");
+        let secret = [0xB7; 32];
+        let mut planted = SecretPlantedGenerator::new(secret, "B/shared/0/planted/0".into()).unwrap();
+        let mut acc: BTreeSet<u64> = holdouts.iter().map(|h| h.target.x).collect();
+        let mut reveal_acc = acc.clone();
+        let mut comms = Vec::new();
+        for idx in 0..2 {
+            let comm = planted.plant(&mut instance, idx, &excluded, &mut acc).unwrap();
+            holdouts.push(Holdout {
+                kind: "planted".into(),
+                target: comm.target,
+                commitment: Some(comm.commitment.clone()),
+            });
+            comms.push(comm);
+        }
+
+        let mut log = ReplayLog::new();
+        let oc = run_arm(&mut instance, base.clone(), Arm::Oc, json!({}), &holdouts, 0, 16_384, &mut log).unwrap();
+        let oi = run_arm(&mut instance, base.clone(), Arm::Oi, json!({}), &holdouts, 0, 16_384, &mut log).unwrap();
+        let t = run_arm(&mut instance, base.clone(), Arm::T, json!({}), &holdouts, 0, 16_384, &mut log).unwrap();
+        assert_eq!(oc.common_logs, oi.common_logs);
+        assert_eq!(oi.common_logs, t.common_logs);
+        assert_eq!(oi.holdout_scalars.len(), 6);
+        assert_eq!(oc.holdout_scalars, oi.holdout_scalars);
+        assert_eq!(t.holdout_scalars, oi.holdout_scalars);
+
+        let rho_neg = run_pollard_rho(&mut instance, &holdouts, false, 0, 2, 200_000, &mut log).unwrap();
+        let rho_aut = run_pollard_rho(&mut instance, &holdouts, true, 0, 2, 200_000, &mut log).unwrap();
+        assert_eq!(rho_neg, oi.holdout_scalars);
+        assert_eq!(rho_aut, oi.holdout_scalars);
+
+        run_glv_arm(&mut instance, 64, 0, &mut log).unwrap();
+
+        for comm in &comms {
+            let reveal = planted.reveal(&instance, comm, &excluded, &mut reveal_acc).unwrap();
+            assert_eq!(oi.holdout_scalars.get(&comm.target), Some(&reveal.scalar));
+        }
+        let text = log.finish().join("\n");
+        let verified = verify_replay_jsonl(&text).unwrap();
+        assert_eq!(verified["verified"], true);
+    }
+
+    #[test]
+    fn toy_c_fp3_burnside_and_fix_rank_zero() {
+        let (p, a, b) = find_toy_c_curve(13).unwrap();
+        let cert = run_toy_c_panel(p, a, b).unwrap();
+        assert_eq!(cert["burnside_exact_ok"], true);
+        assert_eq!(cert["W_fix_all_killed_by_N1"], true);
+        assert_eq!(cert["W_fix_G_rank"], 0);
+        assert_eq!(cert["m3_probe_dedup_verified"], true);
+        assert_eq!(cert["gcd_N1_n"], 1);
+    }
+
+    #[test]
+    fn unavailable_map_negative_controls_refuse_automorphism_arms() {
+        // B-null: p = 19 (3 mod 4), y^2 = x^3 + x => i not in F_p
+        let b_null = ShortWeierstrass::new(19, 1, 0).unwrap();
+        assert!(SpecialEndomorphism::for_curve(&b_null).is_err());
+        // A-unavail: p = 17 (2 mod 3), y^2 = x^3 + 3 => zeta not in F_p
+        let a_unavail = ShortWeierstrass::new(17, 0, 3).unwrap();
+        assert!(SpecialEndomorphism::for_curve(&a_unavail).is_err());
     }
 }

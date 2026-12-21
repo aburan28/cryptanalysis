@@ -92,12 +92,25 @@ pub struct FieldOpCounts {
     pub subtractions: u64,
     pub negations: u64,
     pub square_roots: u64,
+    pub legendre_tests: u64,
+    pub sqrt_multiplications: u64,
+    pub sqrt_squarings: u64,
 }
 
 impl FieldOpCounts {
     /// Additions plus subtractions plus negations.
     pub const fn linear(self) -> u64 {
         self.additions + self.subtractions + self.negations
+    }
+
+    /// Integer weighted cost `10 * W_w = 10*M + 8*S + 10*w*I + A + 20*probes`.
+    /// Square roots and Legendre tests are charged in place via M/S/A.
+    pub const fn weighted_cost_x10(self, inv_weight: u64, probes: u64) -> u64 {
+        10 * self.multiplications
+            + 8 * self.squarings
+            + 10 * inv_weight * self.inversions
+            + self.linear()
+            + 20 * probes
     }
 
     /// Accumulate another ledger.
@@ -109,6 +122,9 @@ impl FieldOpCounts {
         self.subtractions += other.subtractions;
         self.negations += other.negations;
         self.square_roots += other.square_roots;
+        self.legendre_tests += other.legendre_tests;
+        self.sqrt_multiplications += other.sqrt_multiplications;
+        self.sqrt_squarings += other.sqrt_squarings;
     }
 }
 
@@ -176,50 +192,6 @@ fn pow_raw(mut a: u64, mut exponent: u64, p: u64) -> u64 {
         exponent >>= 1;
     }
     out
-}
-
-fn sqrt_raw(n: u64, p: u64) -> Option<u64> {
-    let n = n % p;
-    if n == 0 {
-        return Some(0);
-    }
-    if pow_raw(n, (p - 1) / 2, p) != 1 {
-        return None;
-    }
-    if p % 4 == 3 {
-        return Some(pow_raw(n, (p + 1) / 4, p));
-    }
-    let mut q = p - 1;
-    let mut s = 0_u32;
-    while q.is_multiple_of(2) {
-        q /= 2;
-        s += 1;
-    }
-    let mut z = 2;
-    while pow_raw(z, (p - 1) / 2, p) != p - 1 {
-        z += 1;
-    }
-    let mut m = s;
-    let mut c = pow_raw(z, q, p);
-    let mut t = pow_raw(n, q, p);
-    let mut r = pow_raw(n, q.div_ceil(2), p);
-    while t != 1 {
-        let mut i = 0;
-        let mut t2 = t;
-        while t2 != 1 {
-            t2 = mul_raw(t2, t2, p);
-            i += 1;
-            if i == m {
-                return None;
-            }
-        }
-        let b = pow_raw(c, 1_u64 << (m - i - 1), p);
-        m = i;
-        c = mul_raw(b, b, p);
-        t = mul_raw(t, c, p);
-        r = mul_raw(r, b, p);
-    }
-    Some(r)
 }
 
 /// A prime field together with its mutable operation ledger.
@@ -306,9 +278,97 @@ impl CountedField {
         (!a.is_multiple_of(self.p)).then(|| pow_raw(a, self.p - 2, self.p))
     }
 
+    /// Counted modular exponentiation using in-place `mul` and `sqr`.
+    pub fn pow_counted(&mut self, mut base: u64, mut exponent: u64) -> u64 {
+        let mut out = 1 % self.p;
+        base %= self.p;
+        while exponent != 0 {
+            if exponent & 1 == 1 {
+                out = self.mul(out, base);
+            }
+            exponent >>= 1;
+            if exponent != 0 {
+                base = self.sqr(base);
+            }
+        }
+        out
+    }
+
+    /// Counted Legendre symbol `(a / p) in {-1, 0, 1}`, charged in place.
+    pub fn legendre(&mut self, a: u64) -> i8 {
+        self.counts.legendre_tests += 1;
+        let a = a % self.p;
+        if a == 0 {
+            return 0;
+        }
+        let m0 = self.counts.multiplications;
+        let s0 = self.counts.squarings;
+        let val = self.pow_counted(a, (self.p - 1) / 2);
+        self.counts.sqrt_multiplications += self.counts.multiplications - m0;
+        self.counts.sqrt_squarings += self.counts.squarings - s0;
+        if val == 1 {
+            1
+        } else {
+            -1
+        }
+    }
+
+    /// Counted Tonelli-Shanks square root in `F_p`, charged in place.
     pub fn sqrt(&mut self, a: u64) -> Option<u64> {
         self.counts.square_roots += 1;
-        sqrt_raw(a, self.p)
+        let n = a % self.p;
+        if n == 0 {
+            self.counts.legendre_tests += 1;
+            return Some(0);
+        }
+        if self.legendre(n) != 1 {
+            return None;
+        }
+        let m0 = self.counts.multiplications;
+        let s0 = self.counts.squarings;
+        let result = if self.p % 4 == 3 {
+            Some(self.pow_counted(n, (self.p + 1) / 4))
+        } else {
+            let mut q = self.p - 1;
+            let mut s = 0_u32;
+            while q.is_multiple_of(2) {
+                q /= 2;
+                s += 1;
+            }
+            let mut z = 2_u64;
+            while pow_raw(z, (self.p - 1) / 2, self.p) != self.p - 1 {
+                z += 1;
+            }
+            let mut m = s;
+            let mut c = self.pow_counted(z, q);
+            let mut t = self.pow_counted(n, q);
+            let mut r = self.pow_counted(n, q.div_ceil(2));
+            let mut ok = true;
+            while t != 1 {
+                let mut i = 0;
+                let mut t2 = t;
+                while t2 != 1 {
+                    t2 = self.sqr(t2);
+                    i += 1;
+                    if i == m {
+                        ok = false;
+                        break;
+                    }
+                }
+                if !ok {
+                    break;
+                }
+                let b = self.pow_counted(c, 1_u64 << (m - i - 1));
+                m = i;
+                c = self.sqr(b);
+                t = self.mul(t, c);
+                r = self.mul(r, b);
+            }
+            ok.then_some(r)
+        };
+        self.counts.sqrt_multiplications += self.counts.multiplications - m0;
+        self.counts.sqrt_squarings += self.counts.squarings - s0;
+        result
     }
 
     /// Find a primitive cube root, returning `None` unless `3 divides p-1`.
@@ -552,6 +612,407 @@ impl ShortWeierstrass {
         } else {
             self.scalar_mul(point, scalar as u64)
         }
+    }
+
+    /// Branch-free SLP for the three Semaev `S_3(x1, x2, X)` coefficients
+    /// `[c0, c1, c2]`.  Exact counts (H_D3): general and `a = 0`: 3M + 2S;
+    /// `b = 0`: 2M + 2S.
+    pub fn semaev_s3_coefficients_slp(&mut self, x1: u64, x2: u64) -> [u64; 3] {
+        let product = self.field.mul(x1, x2);
+        let sum = self.field.add(x1, x2);
+        let diff = self.field.sub(x1, x2);
+        let c2 = self.field.sqr(diff);
+        let pa = self.field.add(product, self.a);
+        let sp = self.field.mul(sum, pa);
+        let two_b = self.field.add(self.b, self.b);
+        let inner = self.field.add(sp, two_b);
+        let doubled = self.field.add(inner, inner);
+        let c1 = self.field.neg(doubled);
+        let ma = self.field.sub(product, self.a);
+        let ma2 = self.field.sqr(ma);
+        let c0 = if self.b == 0 {
+            ma2
+        } else {
+            let four_b = self.field.add(two_b, two_b);
+            let corr = self.field.mul(four_b, sum);
+            self.field.sub(ma2, corr)
+        };
+        [c0, c1, c2]
+    }
+
+    /// Branch-free SLP for `S_4(x1, x2, x3, x4) = Res_X(S_3(x1, x2, X), S_3(x3, x4, X))`.
+    /// Exact counts (H_D3): general and `a = 0`: 13M + 5S; `b = 0`: 11M + 5S.
+    pub fn semaev_s4_slp(&mut self, xs: [u64; 4]) -> SemaevEvaluation<1> {
+        let start = self.field.counts;
+        let [x1, x2, x3, x4] = xs;
+        let [a0, a1, a2] = self.semaev_s3_coefficients_slp(x1, x2);
+        let [c0, c1, c2] = self.semaev_s3_coefficients_slp(x3, x4);
+        let a2c0 = self.field.mul(a2, c0);
+        let a0c2 = self.field.mul(a0, c2);
+        let t0 = self.field.sub(a2c0, a0c2);
+        let t0_sq = self.field.sqr(t0);
+        let a2c1 = self.field.mul(a2, c1);
+        let a1c2 = self.field.mul(a1, c2);
+        let t1 = self.field.sub(a2c1, a1c2);
+        let a1c0 = self.field.mul(a1, c0);
+        let a0c1 = self.field.mul(a0, c1);
+        let t2 = self.field.sub(a1c0, a0c1);
+        let t1t2 = self.field.mul(t1, t2);
+        let value = self.field.sub(t0_sq, t1t2);
+        SemaevEvaluation {
+            value,
+            coefficients: [value],
+            counts: difference_counts(start, self.field.counts),
+        }
+    }
+
+    /// Branch-free canonical representative SLP for Mechanism A (j = 0).
+    /// Returns `(canonical_point, power_applied, sign_applied)` where
+    /// `canonical_point = sign * phi^power(point)`.
+    /// Exact cost (v1.3 §4.2, H_D3): 2M + 1 neg.
+    pub fn canonical_rep_a_slp(
+        &mut self,
+        zeta3: u64,
+        pt: CoordinateTarget,
+    ) -> (CoordinateTarget, u8, i8) {
+        let x0 = pt.x;
+        let x1 = self.field.mul(zeta3, x0);
+        let x2 = self.field.mul(zeta3, x1);
+        let (x_min, power) = if x1 < x0 && x1 <= x2 {
+            (x1, 1_u8)
+        } else if x2 < x0 && x2 < x1 {
+            (x2, 2_u8)
+        } else {
+            (x0, 0_u8)
+        };
+        let ny = self.field.neg(pt.y);
+        let (y_min, sign) = if ny < pt.y { (ny, -1_i8) } else { (pt.y, 1_i8) };
+        (CoordinateTarget::new(x_min, y_min), power, sign)
+    }
+
+    /// Branch-free canonical representative SLP for Mechanism B (j = 1728).
+    /// Returns `(canonical_point, power_applied, sign_applied)` where
+    /// `canonical_point = sign * iota^power(point)`.
+    /// Exact cost (v1.3 §4.2, H_D3): 1M + 2 neg.
+    pub fn canonical_rep_b_slp(
+        &mut self,
+        i: u64,
+        pt: CoordinateTarget,
+    ) -> (CoordinateTarget, u8, i8) {
+        let nx = self.field.neg(pt.x);
+        let iy = self.field.mul(i, pt.y);
+        let (x_min, y_sel, power) = if nx < pt.x {
+            (nx, iy, 1_u8)
+        } else {
+            (pt.x, pt.y, 0_u8)
+        };
+        let ny_sel = self.field.neg(y_sel);
+        let (y_min, sign) = if ny_sel < y_sel {
+            (ny_sel, -1_i8)
+        } else {
+            (y_sel, 1_i8)
+        };
+        (CoordinateTarget::new(x_min, y_min), power, sign)
+    }
+
+    /// Convert an affine point to Jacobian coordinates `(X, Y, Z)` with `Z = 1`.
+    pub fn jacobian_from_affine(&self, point: AffinePoint) -> JacobianPoint {
+        match point {
+            AffinePoint::Infinity => JacobianPoint::INFINITY,
+            AffinePoint::Affine(c) => JacobianPoint { x: c.x, y: c.y, z: 1 },
+        }
+    }
+
+    /// Convert a Jacobian point `(X, Y, Z)` back to affine `(X/Z^2, Y/Z^3)`.
+    pub fn jacobian_to_affine(&mut self, p: JacobianPoint) -> AffinePoint {
+        if p.z == 0 {
+            return AffinePoint::Infinity;
+        }
+        let z_inv = match self.field.inv(p.z) {
+            Some(v) => v,
+            None => return AffinePoint::Infinity,
+        };
+        let z_inv2 = self.field.sqr(z_inv);
+        let z_inv3 = self.field.mul(z_inv2, z_inv);
+        let x = self.field.mul(p.x, z_inv2);
+        let y = self.field.mul(p.y, z_inv3);
+        AffinePoint::affine(x, y)
+    }
+
+    /// Jacobian point doubling with exact H_D3 formulas:
+    /// - `a = 0`: `dbl-2009-l` (2M + 5S)
+    /// - `a = -3`: `dbl-2001-b` (3M + 5S)
+    /// - general: `dbl-2007-bl` (1M + 8S + 1M_a)
+    pub fn jacobian_double(&mut self, p: JacobianPoint) -> JacobianPoint {
+        self.group_counts.doublings += 1;
+        if p.z == 0 || p.y == 0 {
+            return JacobianPoint::INFINITY;
+        }
+        if self.a == 0 {
+            let a = self.field.sqr(p.x);
+            let b = self.field.sqr(p.y);
+            let c = self.field.sqr(b);
+            let x_plus_b = self.field.add(p.x, b);
+            let x_plus_b_sq = self.field.sqr(x_plus_b);
+            let t1 = self.field.sub(x_plus_b_sq, a);
+            let t2 = self.field.sub(t1, c);
+            let d = self.field.add(t2, t2);
+            let e = self.field.mul_coefficient(3, a);
+            let f = self.field.sqr(e);
+            let two_d = self.field.add(d, d);
+            let x3 = self.field.sub(f, two_d);
+            let d_minus_x3 = self.field.sub(d, x3);
+            let e_dx = self.field.mul(e, d_minus_x3);
+            let two_c = self.field.add(c, c);
+            let four_c = self.field.add(two_c, two_c);
+            let eight_c = self.field.add(four_c, four_c);
+            let y3 = self.field.sub(e_dx, eight_c);
+            let yz = self.field.mul(p.y, p.z);
+            let z3 = self.field.add(yz, yz);
+            JacobianPoint {
+                x: x3,
+                y: y3,
+                z: z3,
+            }
+        } else if self.a == self.field.p - 3 {
+            let delta = self.field.sqr(p.z);
+            let gamma = self.field.sqr(p.y);
+            let beta = self.field.mul(p.x, gamma);
+            let x_minus_d = self.field.sub(p.x, delta);
+            let x_plus_d = self.field.add(p.x, delta);
+            let prod = self.field.mul(x_minus_d, x_plus_d);
+            let alpha = self.field.mul_coefficient(3, prod);
+            let alpha2 = self.field.sqr(alpha);
+            let two_beta = self.field.add(beta, beta);
+            let four_beta = self.field.add(two_beta, two_beta);
+            let eight_beta = self.field.add(four_beta, four_beta);
+            let x3 = self.field.sub(alpha2, eight_beta);
+            let y_plus_z = self.field.add(p.y, p.z);
+            let y_plus_z_sq = self.field.sqr(y_plus_z);
+            let z_t1 = self.field.sub(y_plus_z_sq, gamma);
+            let z3 = self.field.sub(z_t1, delta);
+            let fb_minus_x3 = self.field.sub(four_beta, x3);
+            let a_term = self.field.mul(alpha, fb_minus_x3);
+            let gamma2 = self.field.sqr(gamma);
+            let two_g2 = self.field.add(gamma2, gamma2);
+            let four_g2 = self.field.add(two_g2, two_g2);
+            let eight_g2 = self.field.add(four_g2, four_g2);
+            let y3 = self.field.sub(a_term, eight_g2);
+            JacobianPoint {
+                x: x3,
+                y: y3,
+                z: z3,
+            }
+        } else {
+            let xx = self.field.sqr(p.x);
+            let yy = self.field.sqr(p.y);
+            let yyyy = self.field.sqr(yy);
+            let zz = self.field.sqr(p.z);
+            let x_plus_yy = self.field.add(p.x, yy);
+            let x_plus_yy_sq = self.field.sqr(x_plus_yy);
+            let s1 = self.field.sub(x_plus_yy_sq, xx);
+            let s2 = self.field.sub(s1, yyyy);
+            let s = self.field.add(s2, s2);
+            let three_xx = self.field.mul_coefficient(3, xx);
+            let zz2 = self.field.sqr(zz);
+            let a_zz2 = self.field.mul(self.a, zz2);
+            let m = self.field.add(three_xx, a_zz2);
+            let m2 = self.field.sqr(m);
+            let two_s = self.field.add(s, s);
+            let x3 = self.field.sub(m2, two_s);
+            let s_minus_x3 = self.field.sub(s, x3);
+            let m_sx = self.field.mul(m, s_minus_x3);
+            let two_y4 = self.field.add(yyyy, yyyy);
+            let four_y4 = self.field.add(two_y4, two_y4);
+            let eight_y4 = self.field.add(four_y4, four_y4);
+            let y3 = self.field.sub(m_sx, eight_y4);
+            let y_plus_z = self.field.add(p.y, p.z);
+            let y_plus_z_sq = self.field.sqr(y_plus_z);
+            let z1 = self.field.sub(y_plus_z_sq, yy);
+            let z3 = self.field.sub(z1, zz);
+            JacobianPoint {
+                x: x3,
+                y: y3,
+                z: z3,
+            }
+        }
+    }
+
+    /// Jacobian mixed addition `madd-2007-bl` (7M + 4S for generic inputs).
+    pub fn jacobian_add_mixed(&mut self, p: JacobianPoint, q: CoordinateTarget) -> JacobianPoint {
+        self.group_counts.additions += 1;
+        if p.z == 0 {
+            return JacobianPoint {
+                x: q.x,
+                y: q.y,
+                z: 1,
+            };
+        }
+        let z1z1 = self.field.sqr(p.z);
+        let u2 = self.field.mul(q.x, z1z1);
+        let z1_cubed = self.field.mul(p.z, z1z1);
+        let s2 = self.field.mul(q.y, z1_cubed);
+        let h = self.field.sub(u2, p.x);
+        if h == 0 {
+            if s2 == p.y {
+                self.group_counts.additions -= 1;
+                return self.jacobian_double(p);
+            }
+            return JacobianPoint::INFINITY;
+        }
+        let hh = self.field.sqr(h);
+        let two_hh = self.field.add(hh, hh);
+        let i = self.field.add(two_hh, two_hh);
+        let j = self.field.mul(h, i);
+        let s2_minus_y1 = self.field.sub(s2, p.y);
+        let r = self.field.add(s2_minus_y1, s2_minus_y1);
+        let v = self.field.mul(p.x, i);
+        let r2 = self.field.sqr(r);
+        let two_v = self.field.add(v, v);
+        let x3_t = self.field.sub(r2, j);
+        let x3 = self.field.sub(x3_t, two_v);
+        let v_minus_x3 = self.field.sub(v, x3);
+        let r_vx = self.field.mul(r, v_minus_x3);
+        let y1j = self.field.mul(p.y, j);
+        let two_y1j = self.field.add(y1j, y1j);
+        let y3 = self.field.sub(r_vx, two_y1j);
+        let z1_plus_h = self.field.add(p.z, h);
+        let z1_plus_h_sq = self.field.sqr(z1_plus_h);
+        let z_t = self.field.sub(z1_plus_h_sq, z1z1);
+        let z3 = self.field.sub(z_t, hh);
+        JacobianPoint {
+            x: x3,
+            y: y3,
+            z: z3,
+        }
+    }
+
+    /// Jacobian general addition `add-2007-bl` (11M + 5S for generic inputs).
+    pub fn jacobian_add(&mut self, p: JacobianPoint, q: JacobianPoint) -> JacobianPoint {
+        self.group_counts.additions += 1;
+        if p.z == 0 {
+            return q;
+        }
+        if q.z == 0 {
+            return p;
+        }
+        let z1z1 = self.field.sqr(p.z);
+        let z2z2 = self.field.sqr(q.z);
+        let u1 = self.field.mul(p.x, z2z2);
+        let u2 = self.field.mul(q.x, z1z1);
+        let z2_cubed = self.field.mul(q.z, z2z2);
+        let s1 = self.field.mul(p.y, z2_cubed);
+        let z1_cubed = self.field.mul(p.z, z1z1);
+        let s2 = self.field.mul(q.y, z1_cubed);
+        let h = self.field.sub(u2, u1);
+        if h == 0 {
+            if s1 == s2 {
+                self.group_counts.additions -= 1;
+                return self.jacobian_double(p);
+            }
+            return JacobianPoint::INFINITY;
+        }
+        let two_h = self.field.add(h, h);
+        let i = self.field.sqr(two_h);
+        let j = self.field.mul(h, i);
+        let s2_minus_s1 = self.field.sub(s2, s1);
+        let r = self.field.add(s2_minus_s1, s2_minus_s1);
+        let v = self.field.mul(u1, i);
+        let r2 = self.field.sqr(r);
+        let two_v = self.field.add(v, v);
+        let x3_t = self.field.sub(r2, j);
+        let x3 = self.field.sub(x3_t, two_v);
+        let v_minus_x3 = self.field.sub(v, x3);
+        let r_vx = self.field.mul(r, v_minus_x3);
+        let s1j = self.field.mul(s1, j);
+        let two_s1j = self.field.add(s1j, s1j);
+        let y3 = self.field.sub(r_vx, two_s1j);
+        let z1_plus_z2 = self.field.add(p.z, q.z);
+        let z1_plus_z2_sq = self.field.sqr(z1_plus_z2);
+        let z_t1 = self.field.sub(z1_plus_z2_sq, z1z1);
+        let z_t2 = self.field.sub(z_t1, z2z2);
+        let z3 = self.field.mul(z_t2, h);
+        JacobianPoint {
+            x: x3,
+            y: y3,
+            z: z3,
+        }
+    }
+
+    /// Standard double-and-add scalar multiplication in Jacobian coordinates.
+    pub fn scalar_mul_jacobian(&mut self, point: CoordinateTarget, scalar: u64) -> AffinePoint {
+        self.group_counts.scalar_multiplications += 1;
+        if scalar == 0 {
+            return AffinePoint::Infinity;
+        }
+        let bits = 64 - scalar.leading_zeros();
+        let mut acc = JacobianPoint::INFINITY;
+        for shift in (0..bits).rev() {
+            if acc.z != 0 {
+                acc = self.jacobian_double(acc);
+            }
+            if (scalar >> shift) & 1 == 1 {
+                acc = self.jacobian_add_mixed(acc, point);
+            }
+        }
+        self.jacobian_to_affine(acc)
+    }
+
+    /// GLV interleaved scalar multiplication `[k1]P + [k2]phi(P)` in Jacobian
+    /// coordinates, using [`glv_decompose`] so `|k1|, |k2| <= sqrt(n)`.
+    pub fn glv_scalar_mul_jacobian(
+        &mut self,
+        endomorphism: &SpecialEndomorphism,
+        point: CoordinateTarget,
+        scalar: u64,
+        eigenvalue: EndomorphismEigenvalue,
+    ) -> Result<AffinePoint, HarnessError> {
+        self.group_counts.scalar_multiplications += 1;
+        let k = scalar % eigenvalue.modulus;
+        if k == 0 {
+            return Ok(AffinePoint::Infinity);
+        }
+        let (k1, k2) = glv_decompose(k, eigenvalue.modulus, eigenvalue.lambda);
+        let phi_p = self.apply_endomorphism(endomorphism, AffinePoint::Affine(point))?;
+        let p1 = if k1 < 0 {
+            self.neg(AffinePoint::Affine(point))
+        } else {
+            AffinePoint::Affine(point)
+        };
+        let p2 = if k2 < 0 { self.neg(phi_p) } else { phi_p };
+        let c1 = p1
+            .coordinates()
+            .ok_or(HarnessError::InfinityHasNoCoordinates)?;
+        let c2 = p2
+            .coordinates()
+            .ok_or(HarnessError::InfinityHasNoCoordinates)?;
+        let p12 = self.add(p1, p2);
+        let u1 = k1.unsigned_abs();
+        let u2 = k2.unsigned_abs();
+        let max_u = u1.max(u2);
+        if max_u == 0 {
+            return Ok(AffinePoint::Infinity);
+        }
+        let bits = 64 - max_u.leading_zeros();
+        let mut acc = JacobianPoint::INFINITY;
+        for shift in (0..bits).rev() {
+            if acc.z != 0 {
+                acc = self.jacobian_double(acc);
+            }
+            let b1 = (u1 >> shift) & 1 == 1;
+            let b2 = (u2 >> shift) & 1 == 1;
+            match (b1, b2) {
+                (true, true) => {
+                    if let AffinePoint::Affine(c12) = p12 {
+                        acc = self.jacobian_add_mixed(acc, c12);
+                    }
+                }
+                (true, false) => acc = self.jacobian_add_mixed(acc, c1),
+                (false, true) => acc = self.jacobian_add_mixed(acc, c2),
+                (false, false) => {}
+            }
+        }
+        Ok(self.jacobian_to_affine(acc))
     }
 
     /// Counted Semaev `S_3` value and its coefficients in the third variable.
@@ -1018,7 +1479,76 @@ fn difference_counts(start: FieldOpCounts, end: FieldOpCounts) -> FieldOpCounts 
         subtractions: end.subtractions - start.subtractions,
         negations: end.negations - start.negations,
         square_roots: end.square_roots - start.square_roots,
+        legendre_tests: end.legendre_tests - start.legendre_tests,
+        sqrt_multiplications: end.sqrt_multiplications - start.sqrt_multiplications,
+        sqrt_squarings: end.sqrt_squarings - start.sqrt_squarings,
     }
+}
+
+/// Jacobian projective point `(X : Y : Z)` representing `(X/Z^2, Y/Z^3)`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct JacobianPoint {
+    pub x: u64,
+    pub y: u64,
+    pub z: u64,
+}
+
+impl JacobianPoint {
+    pub const INFINITY: Self = Self { x: 1, y: 1, z: 0 };
+}
+
+/// GLV scalar decomposition `k = k1 + k2 * lambda (mod n)` via Euclidean
+/// short-basis reduction of `{(alpha, beta) : alpha + beta*lambda = 0 mod n}`.
+pub fn glv_decompose(k: u64, n: u64, lambda: u64) -> (i64, i64) {
+    let n_i = n as i128;
+    let mut r0 = n_i;
+    let mut r1 = (lambda % n) as i128;
+    let mut t0 = 0_i128;
+    let mut t1 = 1_i128;
+    let bound = (n as f64).sqrt().floor() as i128;
+    while r1 > bound {
+        let q = r0 / r1;
+        let r2 = r0 - q * r1;
+        let t2 = t0 - q * t1;
+        r0 = r1;
+        r1 = r2;
+        t0 = t1;
+        t1 = t2;
+    }
+    // v1 = (r1, -t1); v2 = shorter of (r0, -t0) and (r2_next, -t2_next)
+    let v1 = (r1, -t1);
+    let q = if r1 != 0 { r0 / r1 } else { 0 };
+    let cand_a = (r0, -t0);
+    let cand_b = (r0 - q * r1, -(t0 - q * t1));
+    let norm = |v: (i128, i128)| v.0 * v.0 + v.1 * v.1;
+    let v2 = if norm(cand_a) <= norm(cand_b) {
+        cand_a
+    } else {
+        cand_b
+    };
+    let det = v1.0 * v2.1 - v1.1 * v2.0;
+    if det == 0 {
+        return ((k % n) as i64, 0);
+    }
+    let k_i = (k % n) as i128;
+    let round_div = |num: i128, den: i128| -> i128 {
+        if den > 0 {
+            if num >= 0 {
+                (num + den / 2) / den
+            } else {
+                (num - den / 2) / den
+            }
+        } else if num >= 0 {
+            (num + den / 2) / den
+        } else {
+            (num - den / 2) / den
+        }
+    };
+    let c1 = round_div(v2.1 * k_i, det);
+    let c2 = round_div(-v1.1 * k_i, det);
+    let k1 = k_i - c1 * v1.0 - c2 * v2.0;
+    let k2 = -c1 * v1.1 - c2 * v2.1;
+    (k1 as i64, k2 as i64)
 }
 
 /// Value, coefficients and exact per-evaluation field ledger.
@@ -1404,6 +1934,520 @@ impl QuadraticExtension {
     }
 }
 
+/// Element `c0 + c1*theta + c2*theta^2` of `F_p[theta]/(theta^3 - c)`.
+/// Ordered lexicographically by `(c2, c1, c0)` per SEF-IC/v1.2 §7.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Fp3Element {
+    pub c0: u64,
+    pub c1: u64,
+    pub c2: u64,
+}
+
+impl Fp3Element {
+    pub const ZERO: Self = Self {
+        c0: 0,
+        c1: 0,
+        c2: 0,
+    };
+    pub const ONE: Self = Self {
+        c0: 1,
+        c1: 0,
+        c2: 0,
+    };
+
+    pub const fn new(c0: u64, c1: u64, c2: u64) -> Self {
+        Self { c0, c1, c2 }
+    }
+
+    pub const fn from_fp(c0: u64) -> Self {
+        Self { c0, c1: 0, c2: 0 }
+    }
+
+    pub const fn is_zero(self) -> bool {
+        self.c0 == 0 && self.c1 == 0 && self.c2 == 0
+    }
+
+    pub const fn is_in_fp(self) -> bool {
+        self.c1 == 0 && self.c2 == 0
+    }
+}
+
+impl Ord for Fp3Element {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        (self.c2, self.c1, self.c0).cmp(&(other.c2, other.c1, other.c0))
+    }
+}
+
+impl PartialOrd for Fp3Element {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+/// Cubic extension `F_{p^3} = F_p[theta]/(theta^3 - c)` for `p = 1 (mod 3)`,
+/// where `c` is a non-cube in `F_p` and `omega = c^((p-1)/3)`.
+/// All arithmetic runs on counted `F_p` operations charged in place.
+#[derive(Clone, Debug)]
+pub struct CubicExtension {
+    pub base: CountedField,
+    pub c: u64,
+    pub omega: u64,
+    pub omega2: u64,
+}
+
+impl CubicExtension {
+    pub fn new(p: u64) -> Result<Self, HarnessError> {
+        let base = CountedField::new(p)?;
+        if !(p - 1).is_multiple_of(3) {
+            return Err(HarnessError::MissingCubeRoot);
+        }
+        let exp = (p - 1) / 3;
+        let c = (2..p)
+            .find(|&cand| pow_raw(cand, exp, p) != 1)
+            .ok_or(HarnessError::MissingCubeRoot)?;
+        let omega = pow_raw(c, exp, p);
+        let omega2 = mul_raw(omega, omega, p);
+        Ok(Self {
+            base,
+            c,
+            omega,
+            omega2,
+        })
+    }
+
+    pub fn add(&mut self, a: Fp3Element, b: Fp3Element) -> Fp3Element {
+        Fp3Element {
+            c0: self.base.add(a.c0, b.c0),
+            c1: self.base.add(a.c1, b.c1),
+            c2: self.base.add(a.c2, b.c2),
+        }
+    }
+
+    pub fn sub(&mut self, a: Fp3Element, b: Fp3Element) -> Fp3Element {
+        Fp3Element {
+            c0: self.base.sub(a.c0, b.c0),
+            c1: self.base.sub(a.c1, b.c1),
+            c2: self.base.sub(a.c2, b.c2),
+        }
+    }
+
+    pub fn neg(&mut self, a: Fp3Element) -> Fp3Element {
+        Fp3Element {
+            c0: self.base.neg(a.c0),
+            c1: self.base.neg(a.c1),
+            c2: self.base.neg(a.c2),
+        }
+    }
+
+    pub fn mul_fp(&mut self, s: u64, a: Fp3Element) -> Fp3Element {
+        Fp3Element {
+            c0: self.base.mul(s, a.c0),
+            c1: self.base.mul(s, a.c1),
+            c2: self.base.mul(s, a.c2),
+        }
+    }
+
+    /// Karatsuba multiplication in `F_p[theta]/(theta^3 - c)`: 6 F_p-M + 2 mul_c.
+    pub fn mul(&mut self, a: Fp3Element, b: Fp3Element) -> Fp3Element {
+        let v0 = self.base.mul(a.c0, b.c0);
+        let v1 = self.base.mul(a.c1, b.c1);
+        let v2 = self.base.mul(a.c2, b.c2);
+        let a01 = self.base.add(a.c0, a.c1);
+        let b01 = self.base.add(b.c0, b.c1);
+        let m01 = self.base.mul(a01, b01);
+        let a12 = self.base.add(a.c1, a.c2);
+        let b12 = self.base.add(b.c1, b.c2);
+        let m12 = self.base.mul(a12, b12);
+        let a02 = self.base.add(a.c0, a.c2);
+        let b02 = self.base.add(b.c0, b.c2);
+        let m02 = self.base.mul(a02, b02);
+        // t0 = v0 + c * (m12 - v1 - v2)
+        let d12 = self.base.sub(m12, v1);
+        let d12 = self.base.sub(d12, v2);
+        let c_d12 = self.base.mul_coefficient(self.c, d12);
+        let c0 = self.base.add(v0, c_d12);
+        // t1 = (m01 - v0 - v1) + c * v2
+        let d01 = self.base.sub(m01, v0);
+        let d01 = self.base.sub(d01, v1);
+        let c_v2 = self.base.mul_coefficient(self.c, v2);
+        let c1 = self.base.add(d01, c_v2);
+        // t2 = (m02 - v0 - v2) + v1
+        let d02 = self.base.sub(m02, v0);
+        let d02 = self.base.sub(d02, v2);
+        let c2 = self.base.add(d02, v1);
+        Fp3Element { c0, c1, c2 }
+    }
+
+    pub fn sqr(&mut self, a: Fp3Element) -> Fp3Element {
+        let s0 = self.base.sqr(a.c0);
+        let s1 = self.base.sqr(a.c1);
+        let s2 = self.base.sqr(a.c2);
+        let a01 = self.base.mul(a.c0, a.c1);
+        let two_a01 = self.base.add(a01, a01);
+        let a12 = self.base.mul(a.c1, a.c2);
+        let two_a12 = self.base.add(a12, a12);
+        let a02 = self.base.mul(a.c0, a.c2);
+        let two_a02 = self.base.add(a02, a02);
+        let c_2a12 = self.base.mul_coefficient(self.c, two_a12);
+        let c0 = self.base.add(s0, c_2a12);
+        let c_s2 = self.base.mul_coefficient(self.c, s2);
+        let c1 = self.base.add(two_a01, c_s2);
+        let c2 = self.base.add(two_a02, s1);
+        Fp3Element { c0, c1, c2 }
+    }
+
+    /// Exact inversion in `F_p[theta]/(theta^3 - c)` via the cubic norm (1 F_p-I).
+    pub fn inv(&mut self, a: Fp3Element) -> Option<Fp3Element> {
+        if a.is_zero() {
+            return None;
+        }
+        let a0_sq = self.base.sqr(a.c0);
+        let a1_sq = self.base.sqr(a.c1);
+        let a2_sq = self.base.sqr(a.c2);
+        let a01 = self.base.mul(a.c0, a.c1);
+        let a02 = self.base.mul(a.c0, a.c2);
+        let a12 = self.base.mul(a.c1, a.c2);
+        let c_a12 = self.base.mul_coefficient(self.c, a12);
+        let t0 = self.base.sub(a0_sq, c_a12);
+        let c_a2_sq = self.base.mul_coefficient(self.c, a2_sq);
+        let t1 = self.base.sub(c_a2_sq, a01);
+        let t2 = self.base.sub(a1_sq, a02);
+        // norm = a0*t0 + c*(a2*t1 + a1*t2)
+        let n0 = self.base.mul(a.c0, t0);
+        let n1 = self.base.mul(a.c2, t1);
+        let n2 = self.base.mul(a.c1, t2);
+        let n12 = self.base.add(n1, n2);
+        let c_n12 = self.base.mul_coefficient(self.c, n12);
+        let norm = self.base.add(n0, c_n12);
+        let inv_norm = self.base.inv(norm)?;
+        Some(Fp3Element {
+            c0: self.base.mul(t0, inv_norm),
+            c1: self.base.mul(t1, inv_norm),
+            c2: self.base.mul(t2, inv_norm),
+        })
+    }
+
+    /// `p`-power Frobenius `pi(c0 + c1*theta + c2*theta^2) = c0 + omega*c1*theta + omega^2*c2*theta^2`.
+    /// Exact cost (H_D3): 2 F_p-M.
+    pub fn frobenius(&mut self, a: Fp3Element) -> Fp3Element {
+        Fp3Element {
+            c0: a.c0,
+            c1: self.base.mul(self.omega, a.c1),
+            c2: self.base.mul(self.omega2, a.c2),
+        }
+    }
+
+    /// Branch-free canonical representative SLP for Mechanism C (F_{p^3}, ω-basis).
+    /// Returns `((x_canon, y_canon), power_applied, sign_applied)`.
+    /// Exact cost (v1.3 §4.2, H_D3): 8 F_p-M + 3 F_p-neg.
+    pub fn canonical_rep_c_slp(
+        &mut self,
+        x: Fp3Element,
+        y: Fp3Element,
+    ) -> ((Fp3Element, Fp3Element), u8, i8) {
+        let x1 = self.frobenius(x);
+        let x2 = self.frobenius(x1);
+        let y1 = self.frobenius(y);
+        let y2 = self.frobenius(y1);
+        let (x_min, y_sel, power) = if x1 < x && x1 <= x2 {
+            (x1, y1, 1_u8)
+        } else if x2 < x && x2 < x1 {
+            (x2, y2, 2_u8)
+        } else {
+            (x, y, 0_u8)
+        };
+        let ny_sel = self.neg(y_sel);
+        let (y_min, sign) = if ny_sel < y_sel {
+            (ny_sel, -1_i8)
+        } else {
+            (y_sel, 1_i8)
+        };
+        ((x_min, y_min), power, sign)
+    }
+
+    /// Counted exponentiation `a^exp` in `F_{p^3}` for `u128` exponents.
+    pub fn pow(&mut self, mut base: Fp3Element, mut exp: u128) -> Fp3Element {
+        let mut out = Fp3Element::ONE;
+        while exp != 0 {
+            if exp & 1 == 1 {
+                out = self.mul(out, base);
+            }
+            exp >>= 1;
+            if exp != 0 {
+                base = self.sqr(base);
+            }
+        }
+        out
+    }
+
+    /// Counted square root in `F_{p^3}` via Tonelli-Shanks, charged in place.
+    pub fn sqrt(&mut self, a: Fp3Element) -> Option<Fp3Element> {
+        self.base.counts.square_roots += 1;
+        if a.is_zero() {
+            self.base.counts.legendre_tests += 1;
+            return Some(Fp3Element::ZERO);
+        }
+        let p = self.base.p as u128;
+        let q_order = p * p * p;
+        let m0 = self.base.counts.multiplications;
+        let s0 = self.base.counts.squarings;
+        self.base.counts.legendre_tests += 1;
+        let chi = self.pow(a, (q_order - 1) / 2);
+        let result = if chi != Fp3Element::ONE {
+            None
+        } else if q_order % 4 == 3 {
+            Some(self.pow(a, (q_order + 1) / 4))
+        } else {
+            let mut q = q_order - 1;
+            let mut s = 0_u32;
+            while q.is_multiple_of(2) {
+                q /= 2;
+                s += 1;
+            }
+            // Non-square in F_p is also a non-square in F_{p^3} since 3 is odd.
+            let z_fp = (2..self.base.p)
+                .find(|&cand| pow_raw(cand, (self.base.p - 1) / 2, self.base.p) == self.base.p - 1)
+                .expect("odd prime has a quadratic non-residue");
+            let z = Fp3Element::from_fp(z_fp);
+            let mut m = s;
+            let mut c = self.pow(z, q);
+            let mut t = self.pow(a, q);
+            let mut r = self.pow(a, q.div_ceil(2));
+            let mut ok = true;
+            while t != Fp3Element::ONE {
+                let mut i = 0_u32;
+                let mut t2 = t;
+                while t2 != Fp3Element::ONE {
+                    t2 = self.sqr(t2);
+                    i += 1;
+                    if i == m {
+                        ok = false;
+                        break;
+                    }
+                }
+                if !ok {
+                    break;
+                }
+                let b = self.pow(c, 1_u128 << (m - i - 1));
+                m = i;
+                c = self.sqr(b);
+                t = self.mul(t, c);
+                r = self.mul(r, b);
+            }
+            ok.then_some(r)
+        };
+        self.base.counts.sqrt_multiplications += self.base.counts.multiplications - m0;
+        self.base.counts.sqrt_squarings += self.base.counts.squarings - s0;
+        result
+    }
+}
+
+/// Affine point on `E(F_{p^3})`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Fp3AffinePoint {
+    Infinity,
+    Affine { x: Fp3Element, y: Fp3Element },
+}
+
+/// Short-Weierstrass curve `y^2 = x^3 + a*x + b` defined over `F_p`, evaluated
+/// over `F_{p^3}` (Mechanism C).
+#[derive(Clone, Debug)]
+pub struct ShortWeierstrassFp3 {
+    pub field: CubicExtension,
+    pub a: u64,
+    pub b: u64,
+    pub group_counts: GroupOpCounts,
+}
+
+impl ShortWeierstrassFp3 {
+    pub fn new(p: u64, a: u64, b: u64) -> Result<Self, HarnessError> {
+        let field = CubicExtension::new(p)?;
+        let a = a % p;
+        let b = b % p;
+        let a3 = mul_raw(mul_raw(a, a, p), a, p);
+        let b2 = mul_raw(b, b, p);
+        if (4 * a3 as u128 + 27 * b2 as u128) % p as u128 == 0 {
+            return Err(HarnessError::SingularCurve);
+        }
+        Ok(Self {
+            field,
+            a,
+            b,
+            group_counts: GroupOpCounts::default(),
+        })
+    }
+
+    pub fn rhs(&mut self, x: Fp3Element) -> Fp3Element {
+        let x2 = self.field.sqr(x);
+        let x3 = self.field.mul(x2, x);
+        let ax = self.field.mul_fp(self.a, x);
+        let sum = self.field.add(x3, ax);
+        self.field.add(sum, Fp3Element::from_fp(self.b))
+    }
+
+    pub fn is_on_curve(&mut self, point: Fp3AffinePoint) -> bool {
+        match point {
+            Fp3AffinePoint::Infinity => true,
+            Fp3AffinePoint::Affine { x, y } => self.field.sqr(y) == self.rhs(x),
+        }
+    }
+
+    pub fn lift_x(&mut self, x: Fp3Element) -> Option<Fp3AffinePoint> {
+        let rhs = self.rhs(x);
+        let y = self.field.sqrt(rhs)?;
+        let ny = self.field.neg(y);
+        Some(Fp3AffinePoint::Affine { x, y: y.min(ny) })
+    }
+
+    pub fn neg(&mut self, point: Fp3AffinePoint) -> Fp3AffinePoint {
+        self.group_counts.negations += 1;
+        match point {
+            Fp3AffinePoint::Infinity => Fp3AffinePoint::Infinity,
+            Fp3AffinePoint::Affine { x, y } => Fp3AffinePoint::Affine {
+                x,
+                y: self.field.neg(y),
+            },
+        }
+    }
+
+    pub fn frobenius_point(&mut self, point: Fp3AffinePoint) -> Fp3AffinePoint {
+        self.group_counts.endomorphism_evaluations += 1;
+        match point {
+            Fp3AffinePoint::Infinity => Fp3AffinePoint::Infinity,
+            Fp3AffinePoint::Affine { x, y } => Fp3AffinePoint::Affine {
+                x: self.field.frobenius(x),
+                y: self.field.frobenius(y),
+            },
+        }
+    }
+
+    pub fn double(&mut self, point: Fp3AffinePoint) -> Fp3AffinePoint {
+        self.group_counts.doublings += 1;
+        let Fp3AffinePoint::Affine { x, y } = point else {
+            return Fp3AffinePoint::Infinity;
+        };
+        if y.is_zero() {
+            return Fp3AffinePoint::Infinity;
+        }
+        let x2 = self.field.sqr(x);
+        let two_x2 = self.field.add(x2, x2);
+        let three_x2 = self.field.add(two_x2, x2);
+        let num = self.field.add(three_x2, Fp3Element::from_fp(self.a));
+        let den = self.field.add(y, y);
+        let Some(inv) = self.field.inv(den) else {
+            return Fp3AffinePoint::Infinity;
+        };
+        let slope = self.field.mul(num, inv);
+        let slope2 = self.field.sqr(slope);
+        let two_x = self.field.add(x, x);
+        let x3 = self.field.sub(slope2, two_x);
+        let dx = self.field.sub(x, x3);
+        let slope_dx = self.field.mul(slope, dx);
+        let y3 = self.field.sub(slope_dx, y);
+        Fp3AffinePoint::Affine { x: x3, y: y3 }
+    }
+
+    pub fn add(&mut self, left: Fp3AffinePoint, right: Fp3AffinePoint) -> Fp3AffinePoint {
+        self.group_counts.additions += 1;
+        match (left, right) {
+            (Fp3AffinePoint::Infinity, p) | (p, Fp3AffinePoint::Infinity) => return p,
+            _ => {}
+        }
+        let (
+            Fp3AffinePoint::Affine { x: x1, y: y1 },
+            Fp3AffinePoint::Affine { x: x2, y: y2 },
+        ) = (left, right)
+        else {
+            unreachable!()
+        };
+        if x1 == x2 {
+            if self.field.add(y1, y2).is_zero() {
+                return Fp3AffinePoint::Infinity;
+            }
+            self.group_counts.additions -= 1;
+            return self.double(left);
+        }
+        let num = self.field.sub(y2, y1);
+        let den = self.field.sub(x2, x1);
+        let Some(inv) = self.field.inv(den) else {
+            return Fp3AffinePoint::Infinity;
+        };
+        let slope = self.field.mul(num, inv);
+        let slope2 = self.field.sqr(slope);
+        let diff = self.field.sub(slope2, x1);
+        let x3 = self.field.sub(diff, x2);
+        let dx = self.field.sub(x1, x3);
+        let slope_dx = self.field.mul(slope, dx);
+        let y3 = self.field.sub(slope_dx, y1);
+        Fp3AffinePoint::Affine { x: x3, y: y3 }
+    }
+
+    pub fn scalar_mul(&mut self, point: Fp3AffinePoint, mut scalar: u64) -> Fp3AffinePoint {
+        self.group_counts.scalar_multiplications += 1;
+        let mut out = Fp3AffinePoint::Infinity;
+        let mut base = point;
+        while scalar != 0 {
+            if scalar & 1 == 1 {
+                out = self.add(out, base);
+            }
+            scalar >>= 1;
+            if scalar != 0 {
+                base = self.double(base);
+            }
+        }
+        out
+    }
+
+    /// Evaluate Semaev `S_3(x1, x2, x3)` over `F_{p^3}`.
+    pub fn semaev_s3(&mut self, xs: [Fp3Element; 3]) -> Fp3Element {
+        let [x1, x2, x3] = xs;
+        let prod = self.field.mul(x1, x2);
+        let sum = self.field.add(x1, x2);
+        let diff = self.field.sub(x1, x2);
+        let c2 = self.field.sqr(diff);
+        let pa = self.field.add(prod, Fp3Element::from_fp(self.a));
+        let sp = self.field.mul(sum, pa);
+        let two_b = Fp3Element::from_fp((2 * self.b) % self.field.base.p);
+        let inner = self.field.add(sp, two_b);
+        let doubled = self.field.add(inner, inner);
+        let c1 = self.field.neg(doubled);
+        let ma = self.field.sub(prod, Fp3Element::from_fp(self.a));
+        let ma2 = self.field.sqr(ma);
+        let four_b = (4 * self.b) % self.field.base.p;
+        let corr = self.field.mul_fp(four_b, sum);
+        let c0 = self.field.sub(ma2, corr);
+        let x3_sq = self.field.sqr(x3);
+        let t2 = self.field.mul(c2, x3_sq);
+        let t1 = self.field.mul(c1, x3);
+        let s = self.field.add(t2, t1);
+        self.field.add(s, c0)
+    }
+
+    /// Exhaustive `N_1 = #E(F_p)` and Weil `N_3 = #E(F_{p^3})` plus subgroup
+    /// order `n = N_3 / N_1` and trace `t = p + 1 - N_1`.
+    pub fn weil_orders(&self) -> (u64, u64, u64, i64) {
+        let p = self.field.base.p;
+        let mut n1 = 1_u64;
+        for x in 0..p {
+            let x2 = mul_raw(x, x, p);
+            let x3 = mul_raw(x2, x, p);
+            let ax = mul_raw(self.a, x, p);
+            let rhs = ((x3 as u128 + ax as u128 + self.b as u128) % p as u128) as u64;
+            if rhs == 0 {
+                n1 += 1;
+            } else if pow_raw(rhs, (p - 1) / 2, p) == 1 {
+                n1 += 2;
+            }
+        }
+        let t = p as i128 + 1 - n1 as i128;
+        let p_i = p as i128;
+        let t3 = t * t * t - 3 * p_i * t;
+        let n3 = (p_i * p_i * p_i + 1 - t3) as u64;
+        let n = n3 / n1;
+        (n1, n3, n, t as i64)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1430,9 +2474,12 @@ mod tests {
         assert_eq!(f.inv(0), None);
         assert_eq!(f.sqrt(2), Some(4));
         assert_eq!(f.sqrt(3), None);
-        assert_eq!(f.counts.multiplications, 0);
         assert_eq!(f.counts.inversions, 2);
         assert_eq!(f.counts.square_roots, 2);
+        assert_eq!(f.counts.legendre_tests, 2);
+        assert!(f.counts.sqrt_multiplications > 0 || f.counts.sqrt_squarings > 0);
+        assert_eq!(f.counts.multiplications, f.counts.sqrt_multiplications);
+        assert_eq!(f.counts.squarings, f.counts.sqrt_squarings);
     }
 
     #[test]
@@ -1881,6 +2928,303 @@ mod tests {
         );
         let singular = ShortWeierstrass::new(19, 0, 0);
         assert_eq!(singular.err(), Some(HarnessError::SingularCurve));
+    }
+
+    #[test]
+    fn h_d3_static_operation_counts_exact() {
+        // Affine add: 1I + 2M + 1S; affine dbl: 1I + 2M + 2S
+        let mut c_a0 = ShortWeierstrass::new(19, 0, 7).unwrap();
+        let p1 = AffinePoint::Affine(point(&mut c_a0, 8));
+        let p2 = AffinePoint::Affine(point(&mut c_a0, 12));
+        c_a0.reset_counts();
+        let _ = c_a0.add(p1, p2);
+        assert_eq!(
+            (
+                c_a0.field.counts.inversions,
+                c_a0.field.counts.multiplications,
+                c_a0.field.counts.squarings
+            ),
+            (1, 2, 1)
+        );
+        c_a0.reset_counts();
+        let _ = c_a0.double(p1);
+        assert_eq!(
+            (
+                c_a0.field.counts.inversions,
+                c_a0.field.counts.multiplications,
+                c_a0.field.counts.squarings
+            ),
+            (1, 2, 2)
+        );
+
+        // S3 coefficients & S4 SLP counts: general/a=0: 3M+2S & 13M+5S; b=0: 2M+2S & 11M+5S
+        let mut c_gen = ShortWeierstrass::new(19, 2, 7).unwrap();
+        let mut c_b0 = ShortWeierstrass::new(13, 3, 0).unwrap();
+        for (curve, exp_s3, exp_s4) in [
+            (&mut c_a0, (3, 2), (13, 5)),
+            (&mut c_gen, (3, 2), (13, 5)),
+            (&mut c_b0, (2, 2), (11, 5)),
+        ] {
+            curve.reset_counts();
+            let _ = curve.semaev_s3_coefficients_slp(3, 5);
+            assert_eq!(
+                (
+                    curve.field.counts.multiplications,
+                    curve.field.counts.squarings
+                ),
+                exp_s3
+            );
+            let s4 = curve.semaev_s4_slp([1, 2, 3, 4]);
+            assert_eq!((s4.counts.multiplications, s4.counts.squarings), exp_s4);
+        }
+
+        // Jacobian dbl: a=0 (2M+5S), a=-3 (3M+5S), general (1M+8S+1M_a = 2M+8S);
+        // mixed add (7M+4S), general add (11M+5S).
+        let jp1 = c_a0.jacobian_from_affine(p1);
+        let jp2 = c_a0.jacobian_from_affine(p2);
+        c_a0.reset_counts();
+        let _ = c_a0.jacobian_double(jp1);
+        assert_eq!(
+            (
+                c_a0.field.counts.multiplications,
+                c_a0.field.counts.squarings
+            ),
+            (2, 5)
+        );
+        let mut c_am3 = ShortWeierstrass::new(19, 16, 7).unwrap();
+        let x_am3 = (1..19)
+            .find(|&x| c_am3.lift_x(x).and_then(AffinePoint::coordinates).is_some_and(|c| c.y != 0))
+            .unwrap();
+        let pm3 = AffinePoint::Affine(point(&mut c_am3, x_am3));
+        let jpm3 = c_am3.jacobian_from_affine(pm3);
+        c_am3.reset_counts();
+        let _ = c_am3.jacobian_double(jpm3);
+        assert_eq!(
+            (
+                c_am3.field.counts.multiplications,
+                c_am3.field.counts.squarings
+            ),
+            (3, 5)
+        );
+        let x_gen = (1..19)
+            .find(|&x| c_gen.lift_x(x).and_then(AffinePoint::coordinates).is_some_and(|c| c.y != 0))
+            .unwrap();
+        let pg1 = AffinePoint::Affine(point(&mut c_gen, x_gen));
+        let jpg1 = c_gen.jacobian_from_affine(pg1);
+        c_gen.reset_counts();
+        let _ = c_gen.jacobian_double(jpg1);
+        assert_eq!(
+            (
+                c_gen.field.counts.multiplications,
+                c_gen.field.counts.squarings
+            ),
+            (2, 8)
+        );
+        c_a0.reset_counts();
+        let _ = c_a0.jacobian_add_mixed(jp1, p2.coordinates().unwrap());
+        assert_eq!(
+            (
+                c_a0.field.counts.multiplications,
+                c_a0.field.counts.squarings
+            ),
+            (7, 4)
+        );
+        c_a0.reset_counts();
+        let _ = c_a0.jacobian_add(jp1, jp2);
+        assert_eq!(
+            (
+                c_a0.field.counts.multiplications,
+                c_a0.field.counts.squarings
+            ),
+            (11, 5)
+        );
+
+        // Canonical rep SLPs (v1.3 §4.2): A = 2M + 1 neg; B = 1M + 2 neg; C = 8 F_p-M + 3 neg.
+        let SpecialEndomorphism::J0 { zeta3, .. } = SpecialEndomorphism::for_curve(&c_a0).unwrap()
+        else {
+            panic!()
+        };
+        c_a0.reset_counts();
+        let _ = c_a0.canonical_rep_a_slp(zeta3, p1.coordinates().unwrap());
+        assert_eq!(
+            (
+                c_a0.field.counts.multiplications,
+                c_a0.field.counts.negations
+            ),
+            (2, 1)
+        );
+        let SpecialEndomorphism::J1728 { i, .. } = SpecialEndomorphism::for_curve(&c_b0).unwrap()
+        else {
+            panic!()
+        };
+        let pb = point(&mut c_b0, 8);
+        c_b0.reset_counts();
+        let _ = c_b0.canonical_rep_b_slp(i, pb);
+        assert_eq!(
+            (
+                c_b0.field.counts.multiplications,
+                c_b0.field.counts.negations
+            ),
+            (1, 2)
+        );
+        let mut ext = CubicExtension::new(19).unwrap();
+        let x = Fp3Element::new(3, 5, 7);
+        let y = Fp3Element::new(2, 11, 13);
+        ext.base.reset_counts();
+        let _ = ext.frobenius(x);
+        assert_eq!(ext.base.counts.multiplications, 2);
+        ext.base.reset_counts();
+        let _ = ext.canonical_rep_c_slp(x, y);
+        assert_eq!(
+            (ext.base.counts.multiplications, ext.base.counts.negations),
+            (8, 3)
+        );
+    }
+
+    #[test]
+    fn semaev_s4_slp_matches_oracle_on_10000_inputs() {
+        let mut rng = SplitMix64::new(0x5ef1_c130);
+        for (p, a, b) in [(101, 0, 7), (101, 3, 0), (101, 2, 7)] {
+            let mut curve = ShortWeierstrass::new(p, a, b).unwrap();
+            for _ in 0..3334 {
+                let xs = [
+                    rng.below(p).unwrap(),
+                    rng.below(p).unwrap(),
+                    rng.below(p).unwrap(),
+                    rng.below(p).unwrap(),
+                ];
+                let slp = curve.semaev_s4_slp(xs);
+                let oracle = curve.semaev_s4(xs);
+                assert_eq!(slp.value, oracle.value);
+            }
+        }
+    }
+
+    #[test]
+    fn jacobian_and_glv_match_affine_and_halve_doublings() {
+        // Find a prime-order j=0 curve over F_1033 (p = 1 mod 3) deterministically.
+        let p = 1033_u64;
+        let mut found = None;
+        for b in 1..20 {
+            let mut curve = ShortWeierstrass::new(p, 0, b).unwrap();
+            let mut order = 1_u64;
+            for x in 0..p {
+                let rhs = curve.rhs(x);
+                if rhs == 0 {
+                    order += 1;
+                } else if curve.field.sqrt(rhs).is_some() {
+                    order += 2;
+                }
+            }
+            if is_prime_u64(order) && order > 500 {
+                let g = (1..p)
+                    .find_map(|x| curve.lift_x(x).and_then(AffinePoint::coordinates))
+                    .unwrap();
+                found = Some((curve, order, g));
+                break;
+            }
+        }
+        let (mut curve, order, g) = found.expect("prime-order j=0 curve over F_1033");
+        let endo = SpecialEndomorphism::for_curve(&curve).unwrap();
+        let eigen = curve
+            .find_endomorphism_eigenvalue(&endo, g, order, order)
+            .unwrap();
+        let mut generic_dbls = 0_u64;
+        let mut glv_dbls = 0_u64;
+        for k in [1_u64, 17, 257, 511, 888, order - 1] {
+            let aff = curve.scalar_mul(AffinePoint::Affine(g), k);
+            curve.reset_counts();
+            let jac = curve.scalar_mul_jacobian(g, k);
+            generic_dbls += curve.group_counts.doublings;
+            assert_eq!(jac, aff);
+            curve.reset_counts();
+            let glv = curve.glv_scalar_mul_jacobian(&endo, g, k, eigen).unwrap();
+            glv_dbls += curve.group_counts.doublings;
+            assert_eq!(glv, aff);
+        }
+        assert!(
+            generic_dbls > glv_dbls,
+            "GLV must reduce doublings: generic={generic_dbls}, glv={glv_dbls}"
+        );
+    }
+
+    #[test]
+    fn fp3_cubic_extension_and_curve_frobenius_arm_c() {
+        // p = 13 (1 mod 3), E: y^2 = x^3 + x + 1 over F_13
+        let mut curve = ShortWeierstrassFp3::new(13, 1, 1).unwrap();
+        let (n1, n3, n, _t) = curve.weil_orders();
+        assert_eq!(n3, n1 * n);
+        // Check F_{p^3} field inverse and Frobenius order 3
+        let a = Fp3Element::new(2, 5, 9);
+        let inv = curve.field.inv(a).unwrap();
+        assert_eq!(curve.field.mul(a, inv), Fp3Element::ONE);
+        let fa = curve.field.frobenius(a);
+        let f2a = curve.field.frobenius(fa);
+        let f3a = curve.field.frobenius(f2a);
+        assert_eq!(f3a, a);
+        // W_orb = F_p * theta is pi-stable; W_raw = F_p * (theta + 1) is not
+        let w_orb = Fp3Element::new(0, 3, 0);
+        assert_eq!(curve.field.frobenius(w_orb).c0, 0);
+        assert_eq!(curve.field.frobenius(w_orb).c2, 0);
+        let w_raw = Fp3Element::new(3, 3, 0);
+        let fw_raw = curve.field.frobenius(w_raw);
+        assert_ne!(fw_raw.c0, fw_raw.c1);
+        // W_fix = F_p: every lifted point lies in E(F_p) and is killed by N_1
+        for t in 1..13 {
+            if let Some(pt) = curve.lift_x(Fp3Element::from_fp(t)) {
+                assert_eq!(curve.scalar_mul(pt, n1), Fp3AffinePoint::Infinity);
+                assert_eq!(curve.frobenius_point(pt), pt);
+            }
+        }
+        // Find two distinct points on W_orb and check group law + S_3 = 0
+        let orb_pts: Vec<_> = (1..13)
+            .filter_map(|t| curve.lift_x(Fp3Element::new(0, t, 0)))
+            .collect();
+        assert!(orb_pts.len() >= 2);
+        let sum = curve.add(orb_pts[0], orb_pts[1]);
+        assert!(curve.is_on_curve(sum));
+        let Fp3AffinePoint::Affine { x: x1, .. } = orb_pts[0] else {
+            panic!()
+        };
+        let Fp3AffinePoint::Affine { x: x2, .. } = orb_pts[1] else {
+            panic!()
+        };
+        let Fp3AffinePoint::Affine { x: x3, .. } = curve.neg(sum) else {
+            panic!()
+        };
+        assert_eq!(curve.semaev_s3([x1, x2, x3]), Fp3Element::ZERO);
+        // Frobenius is a group homomorphism on E(F_{p^3})
+        let lhs = curve.frobenius_point(sum);
+        let fp0 = curve.frobenius_point(orb_pts[0]);
+        let fp1 = curve.frobenius_point(orb_pts[1]);
+        assert_eq!(lhs, curve.add(fp0, fp1));
+    }
+
+    #[test]
+    fn exceptional_branches_covered() {
+        let mut c_a0 = ShortWeierstrass::new(19, 0, 7).unwrap();
+        let mut c_b0 = ShortWeierstrass::new(13, 3, 0).unwrap();
+        // 2-torsion (0,0) on j=1728
+        let two_tors = AffinePoint::affine(0, 0);
+        assert!(c_b0.is_on_curve(two_tors));
+        assert_eq!(c_b0.double(two_tors), AffinePoint::Infinity);
+        assert_eq!(c_b0.add(two_tors, two_tors), AffinePoint::Infinity);
+        // Projective infinity identity
+        let p = AffinePoint::Affine(point(&mut c_a0, 8));
+        assert_eq!(c_a0.add(AffinePoint::Infinity, p), p);
+        assert_eq!(c_a0.add(p, AffinePoint::Infinity), p);
+        assert_eq!(c_a0.double(AffinePoint::Infinity), AffinePoint::Infinity);
+        // Repeated abscissae / leading-degree drop in S3: x1 == x2 => c2 == 0
+        let eval_eq = c_a0.semaev_s3([8, 8, 12]);
+        assert_eq!(eval_eq.coefficients[2], 0);
+        // All-equal triple (3-torsion test on y^2 = x^3 + 1 / F_19 where (0,1) has order 3)
+        let mut c_3t = ShortWeierstrass::new(19, 0, 1).unwrap();
+        let t3 = AffinePoint::affine(0, 1);
+        assert_eq!(c_3t.scalar_mul(t3, 3), AffinePoint::Infinity);
+        assert_eq!(c_3t.semaev_s3([0, 0, 0]).value, 0);
+        // Opposite points P + (-P) = O
+        let neg_p = c_a0.neg(p);
+        assert_eq!(c_a0.add(p, neg_p), AffinePoint::Infinity);
     }
 
     fn naive_s3(curve: &mut ShortWeierstrass, xs: [u64; 3]) -> u64 {

@@ -41,8 +41,16 @@ The initial B diagnostic exposed the obsolete 10-entry table convention and was 
 
 ## v1.3 driver
 
-The corrected driver implements full x-key multimap emission, per-state deduplication, saturation invariants, one-time r-adding setup, Brent cycles, W40/W60/W100, domain-separated hashes, canonical fold certificates, exact stream identities, sequential out-of-base targets, and v1.3 replay roots. It passes 10/10 tests, including fixed-C three-probe/one-row and F17 fold `(5,2)`. Toy replay verifies `[pcc:unverified]` with five pair and five rank certificates. Pilots/gates, C arithmetic, rho/GLV, canonicalization SLP certification, S2.incremental accounting, and full geometric replay remain `BLOCKED`.
+The v1.3 library (`suite/src/cryptanalysis/special_endomorphism_ic.rs`) and driver (`suite/examples/special_endomorphism_ic_experiment.rs`) now close the unblocked v1.3 implementation gates `[pcc:unverified]`:
+
+- **Counted arithmetic & H_D3 static gates:** in-place counted Tonelli-Shanks square roots and Legendre tests (`legendre_tests`, `sqrt_M`, `sqrt_S`, `c_R_x10`); branch-free `semaev_s4_slp` (13M+5S general/a=0, 11M+5S b=0, verified against `semaev_s4` on 10,000 inputs); Jacobian coordinates (`dbl` 2M+5S for a=0, 3M+5S for a=-3, 2M+8S general; `madd` 7M+4S; `add` 11M+5S); and v1.3 §4.2 branch-free canonical representative SLPs (A: 2M+1 neg, B: 1M+2 neg, C: 8 F_p-M+3 neg) `[pcc:unverified]`.
+- **Cubic extension `F_{p^3}` & Arm C:** `CubicExtension` (`2 F_p-M` Frobenius in the ω-basis) and `ShortWeierstrassFp3` with `W_orb`, `W_raw`, `W_fix`, Burnside `(N_orb^2 + 2 f_C)/3` pair-table check, `W_fix` structural rank 0 (`N_C1`), and `m=3` probe deduplication `[pcc:unverified]`.
+- **Matched Pollard rho & GLV:** multi-target `RHO-neg` and `RHO-aut` (Kuhn-Struik shared DP store, 2-cycle doubling escape, walk abort, W40/W60/W100) and Jacobian GLV (`glv_decompose` + interleaved scalar multiplication) `[pcc:unverified]`.
+- **Driver accounting & tests:** `S2.incremental` vs `S2.final` split, full x-key multimap emission, domain-separated v1.3 hashes, canonical fold certificates, sequential out-of-base holdouts, and exceptional-branch coverage. Passes 22/22 library tests (`cargo test --lib special_endomorphism_ic`) and 14/14 driver tests (`cargo test --example special_endomorphism_ic_experiment`) `[pcc:unverified]`.
+- **Verified replays (toy & pilot-scale diagnostic, `toy: true`):** `run-a-v13-smoke.jsonl` (`156276e2...`, 45,035 B), `run-b-v13-smoke.jsonl` (`9cc25b65...`, 42,356 B), `toy-c` (`f971f4e3...`, 1,050 B), `pilot-a` (`86b2e5b8...`, bit-exact replay verified), and `pilot-b` (`94981a18...`, bit-exact replay verified) all pass `verify` with 6/6 E* on both pilot-scale panels `[pcc:unverified]`.
+
+Remaining `BLOCKED` items: frozen 32-bit Cornacchia/twist instance search (`p in [2^31, 2^32)`), R0 full-point enumeration, peak RSS/wall-time measurement, 24..48-replicate confirmatory statistical gates with Holm-Bonferroni adjustment, and persisted raw geometric relation replay `[pcc:unverified]`.
 
 ## Evidence limits
 
-No experiment, benchmark, proof, or PCC claim has run. The protocol and seeds will be frozen before execution, and a durable GCS plus `/Volumes/data` checkpoint will precede measurements.
+All measured outputs are toy-only or 10-bit pilot-scale implementation diagnostics (`toy: true`), not confirmatory 32-bit panel evidence, benchmarks, Lean proofs, or PCC claims `[pcc:unverified]`. No extrapolation to cryptographic sizes is made.
