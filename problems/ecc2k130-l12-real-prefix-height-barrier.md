@@ -185,13 +185,23 @@ scaled controls already verified.
   `1.3094082652602768e16` vs volume `1.3094082652930048e16` (relative error
   `2.5e-11`). Per-frequency cost on the real term (debug) is phase build
   `~3.6 s` + box-sum eval `~3.2 s`. The primary step is now to make this
-  tractable end-to-end: (a) hoist the `u`-independent phase expansion
-  (`v0/vei/v2ei/init`, currently recomputed per `u` inside
-  `packed_term_to_phase`, `~3.6 s` each) so only the `O(dim²)` scalar
-  recombination runs per frequency; (b) reduce the `O(ds²)`-per-point
-  enumeration cost (incremental `C(z)` update along the odometer, `O(ds)`);
-  (c) wire the evaluator into the CRT path as the `phase_eval` callback and
-  re-run the e2e controls, then re-measure the real `N = 1` term.
+   tractable end-to-end. Step (a) is **done** (commit `db7d8ad440`):
+   `packed_term_to_phase` was split into `packed_term_phase_expansion` (the
+   `u`-independent `v0/vei/v2ei/init` unit-form evaluations, built once per
+   `(term, ell, bases)`) and `packed_term_phase_at_u` (the `O(dim^2)` scalar
+   recombination `c0=2uV0`, `v_i=u(2(V(ei)-V0)-D_ii)`, `f_ij=uD_ij` mod
+   `2m'`), with `packed_term_to_phase` kept as a wrapper; both CRT frequency
+   sweeps (`scalar_box_sum_mod_ell_with`, `scalar_box_sum_mod_ell_certified`)
+   now build the expansion once. Measured on the real term at `ell = 101`
+   (debug): per-frequency phase construction `3.64 s -> 5.85 us` (expansion
+   `3.66 s` once; 100 recombinations `585 us` total; hoisted phases equal the
+   monolithic construction for `u in {0,1,7,50}`), so for `ell-1 ~ 35000`
+   frequencies per `(term, ell)` phase construction drops from `~35 h` to
+   `~4 s`. The primary step is now (b) reduce the `O(ds^2)`-per-point
+   box-sum enumeration cost (incremental `C(z)` update along the odometer,
+   `O(ds)`) — the remaining per-phase bottleneck (`~3.2 s` debug) — and
+   (c) wire the peel evaluator into the CRT path as the `phase_eval`
+   callback, re-run the e2e controls, then re-measure the real `N = 1` term.
 - **Action or proof obligation (parallel):** investigate the factorization
   structure of the short-entry common denominator `D0`: on a scaled instance
   (order-1 edge boxes, `(n,k) = (4,9)`, which System already matches
@@ -232,7 +242,15 @@ scaled controls already verified.
   `D0` (degree bound ≈ 2^224 over 767,637 entries), pinned in Rust by
   `ecc2k130_degree_budget_structure` (commit `924491fe34`). Added the D0
   factorization investigation as the primary next step.
-- 2026-12-21 (update, latest): axis-peeling Gauss box evaluator
+- 2026-12-21 (update, latest): phase-construction hoisting
+  (commit `db7d8ad440`). `packed_term_to_phase` split into
+  `packed_term_phase_expansion` (u-independent, once per (term, ell,
+  bases)) + `packed_term_phase_at_u` (O(dim^2) recombination per
+  frequency); both CRT sweeps hoist the expansion. Per-frequency phase
+  construction on the real term: 3.64 s -> 5.85 us (debug); ~35 h -> ~4 s
+  per (term, ell) at ell-1 ~ 35000 frequencies. Remaining bottleneck:
+  O(ds^2)-per-point box-sum enumeration (~3.2 s debug).
+- 2026-12-21 (update): axis-peeling Gauss box evaluator
   (`ecc2k130_l12_gaussbox.rs`, commit `b9d3f82ac6`) implements the direct
   Gauss-sum route: the largest axis is peeled analytically (incomplete
   quadratic Gauss sum `q·T[B]+Ψ[B]`, tables via Bluestein chirp-z FFT in
