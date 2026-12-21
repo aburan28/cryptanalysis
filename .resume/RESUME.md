@@ -9,11 +9,12 @@ Worktree: `/home/adamburan/work/wt-prime-lifting-e2e-20261220`.
 
 ## Lead / hypothesis
 
-The active practical lead is a fully functional modular-reduction successor to the unresolved existential
-static two-chord CNF. The new native circuit will make every arithmetic wire a deterministic function of the
-18 selector bits, using ripple arithmetic and MSB-to-LSB long-division reduction with no free quotient or
-remainder words. The free-witness bottleneck is a hypothesis until this ablation runs. The owner-excluded
-hashed-tensor paper remains archived.
+The active hybrid lead is a Coleman--Lie elliptic-net gauge test. It combines formal Lie-group saturation,
+single and iterated Coleman integrals, and the elliptic-net zero-lattice slope. The key identifiability issue
+is the free formal lift discrepancy: for every candidate scalar e, a correction T_e may satisfy
+`log([N]Q~)=e log([N]G~)+N log(T_e)`. A sub-rho algorithm requires an explicit gauge-breaking global or
+torsion relation with charged construction cost. Local iterated functionals alone are functions of the same
+one-dimensional coordinate and do not remove this freedom.
 
 ## Spec
 
@@ -26,9 +27,9 @@ hashed-tensor paper remains archived.
 - N=12 scaling: `SCALING-PROTOCOL.md`, SHA-256
   `96bd6a961db57dc686482c44b62f5987aba8ff790b4828b7bff38460160e2269`; `hilbert-n12.json`, SHA-256
   `71bcd4cbffc8d98b14a2332cd62027c14c42ea23f3cf38849a64eac307512d02`; `SCALING-INSTRUMENT.json`.
-- Functional reduction: `FUNCTIONAL-CNF-PROTOCOL.md` and `functional_cnf_s5.json`, frozen before candidate
-  outcomes. Same three s=5 IRs and CaDiCaL2.1.3 caps. Production inputs limited to18 selectors; deterministic
-  modular arithmetic, native full-witness replay, planted uniqueness and both null DRAT proofs required.
+- Lie/Coleman hybrid: `LIE-COLEMAN-PROTOCOL.md` and `lie_coleman_p67.json`, frozen before outcomes. All52
+  coordinate targets on E/F67 order53, precision6 and8 series terms, formal d=5 positive controls, independent
+  linear/quadratic replay and exhaustive wrong-candidate gauge checks. Two byte-identical reports required.
 
 N=8 uses public curves (67,3,5),(127,3,2),(251,3,12), seed20261220, nine cells, 240 rows per cell.
 N=12 uses fresh public curves (509,3,2),(1021,3,64),(4093,3,2), seed20261221, nine cells, 552 rows
@@ -108,12 +109,14 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Commit/push the functional ablation result and updated combined report/PR. All98 study artifacts are
-   NAS-verified. Functional planted SAT returned UNKNOWN at300 seconds with5145163 decisions,1771407
-   conflicts and1909254003 propagations; uniqueness/null stages did not run. `[pcc:unverified]`
-2. Next proposed gap: exploit functional structure during search through selector-prioritized native
-   propagation. Freeze a fresh protocol before implementation. Do not repeat the same solver or arithmetic
-   ablation without a new search mechanism.
+1. Commit/push the frozen Lie/Coleman protocol and input; checkpoint before outcomes.
+2. Implement native `lie_coleman_gauge` and `ca-icx lie-coleman-gauge`: exact small-curve target generation,
+   independent Hensel lifts, formal saturation, single/iterated series ratios, coordinate-only scalar replay
+   and explicit free-correction construction for every wrong candidate.
+3. Require d=5 formal positive controls, all52 per-target outcomes and two byte-identical reports. Any
+   recovery claim requires independent `[x]G=Q`; isolated random-looking hits do not count as an algorithm.
+4. Archive raw reports on NAS, update the combined report and PR#3108. If gauge freedom excludes every local
+   candidate, pursue only an explicit gauge-breaking global/torsion construction with charged cost.
 
 Completed F67 replay commands:
 
