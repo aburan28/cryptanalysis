@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0549Z-prime-l8-repetition-free",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9414,6 +9414,84 @@
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.053435,
+      "latest": 1.053435,
+      "latest_derived": {},
+      "metric": "decoder_cost_ratio_pooled",
+      "points": [
+        {
+          "commit": "98e30608e9be",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 60,
+          "record": "20261221T0549Z-prime-l8-repetition-free",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.01012,
+            1.08821
+          ],
+          "summary": "L8 closed: charged MITM cost ratio in [1.0101, 1.0882] (P2 confirmed 6/6, falsifier did not fire), exact density ratio 0.967-0.974 at m=3 (P1 confirmed) and 0.764-0.795 at m=4 (6/B finite-B gap), 0 invalid relations, 0 mismatches, Otto audit passed (refuted >=2x), Lean RepetitionFree.lean 0 sorry [pcc:unverified]",
+          "value": 1.053435
+        }
+      ],
+      "problem": "ic:prime_l8_repetition_free",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.970699,
+      "latest": 0.970699,
+      "latest_derived": {},
+      "metric": "density_ratio_m3_mean",
+      "points": [
+        {
+          "commit": "98e30608e9be",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 30,
+          "record": "20261221T0549Z-prime-l8-repetition-free",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.96701,
+            0.973746
+          ],
+          "summary": "L8 closed: charged MITM cost ratio in [1.0101, 1.0882] (P2 confirmed 6/6, falsifier did not fire), exact density ratio 0.967-0.974 at m=3 (P1 confirmed) and 0.764-0.795 at m=4 (6/B finite-B gap), 0 invalid relations, 0 mismatches, Otto audit passed (refuted >=2x), Lean RepetitionFree.lean 0 sorry [pcc:unverified]",
+          "value": 0.970699
+        }
+      ],
+      "problem": "ic:prime_l8_repetition_free",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.777869,
+      "latest": 0.777869,
+      "latest_derived": {},
+      "metric": "density_ratio_m4_mean",
+      "points": [
+        {
+          "commit": "98e30608e9be",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 30,
+          "record": "20261221T0549Z-prime-l8-repetition-free",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.764098,
+            0.794633
+          ],
+          "summary": "L8 closed: charged MITM cost ratio in [1.0101, 1.0882] (P2 confirmed 6/6, falsifier did not fire), exact density ratio 0.967-0.974 at m=3 (P1 confirmed) and 0.764-0.795 at m=4 (6/B finite-B gap), 0 invalid relations, 0 mismatches, Otto audit passed (refuted >=2x), Lean RepetitionFree.lean 0 sorry [pcc:unverified]",
+          "value": 0.777869
+        }
+      ],
+      "problem": "ic:prime_l8_repetition_free",
+      "unit": "ratio"
     },
     {
       "better": "higher",
