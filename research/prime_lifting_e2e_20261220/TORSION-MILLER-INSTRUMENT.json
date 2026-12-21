@@ -1,0 +1,33 @@
+{
+  "schema": "prime-torsion-miller-gauge-instrument/v1",
+  "source": {
+    "repository": "isogeny-labs/cryptanalysis",
+    "commit": "0411fe3dcbed613c96441c3bf92e6553d7cfb489",
+    "branch": "research/prime-lifting-selector-prop-20261220",
+    "parent_pr": 3108,
+    "tracking_pr": 3145
+  },
+  "binary": {
+    "path": "suite/target/release/ca-icx",
+    "sha256": "a9889dcfc0d1751dadef892309c9593291e8a82ae607a12354e20591a0dc7a72",
+    "bytes": 13971000,
+    "rustc": "1.100.1"
+  },
+  "protocol_sha256": "72495518fc41402e2686c785d86095e8e00ca2d45975c5bab5144abc8309d238",
+  "amendment_01_sha256": "086d2fded1bb1d74ee5c9823809c09c3e040ed685541c1b2fb423f6fc9cebd59",
+  "seeds_sha256": "8e5e506fdc18c4d59775489fdf8dbc13eb342ecc3a0a3fb902774c779dc980bf",
+  "input_sha256": "4880c848d094fc959655d8e56f3ae34566d95c0d4e978e1dec4f9dc7f3b855ae",
+  "qualification": {
+    "library_controls": "6/6 pass across Miller and periodic child module",
+    "cli_controls": "3/3 pass: Coleman, Miller, periodic EDS",
+    "development_curve": "(7,0,3), order 13, generator (1,2)",
+    "miller_k1_k2": "pass at precisions 1 and 4",
+    "frozen_f67_outcomes_observed": false,
+    "pre_run": true
+  },
+  "parallel_group": "PRIME-TORSION-PERIODIC-PARALLEL-20261221-V1",
+  "repeat_invocations": 2,
+  "parallel_processes_total": 4,
+  "timeout_seconds_each": 120,
+  "wall_time_comparison": false
+}
