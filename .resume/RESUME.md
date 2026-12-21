@@ -109,14 +109,14 @@ controls, exact ranks and two byte-identical reports.
 
 ## Next steps
 
-1. Commit/push the frozen Lie/Coleman protocol and input; checkpoint before outcomes.
-2. Implement native `lie_coleman_gauge` and `ca-icx lie-coleman-gauge`: exact small-curve target generation,
-   independent Hensel lifts, formal saturation, single/iterated series ratios, coordinate-only scalar replay
-   and explicit free-correction construction for every wrong candidate.
-3. Require d=5 formal positive controls, all52 per-target outcomes and two byte-identical reports. Any
-   recovery claim requires independent `[x]G=Q`; isolated random-looking hits do not count as an algorithm.
-4. Archive raw reports on NAS, update the combined report and PR#3108. If gauge freedom excludes every local
-   candidate, pursue only an explicit gauge-breaking global/torsion construction with charged cost.
+1. Commit/push the qualified Lie/Coleman evaluator, CLI fixture and four NAS qualification logs. Create
+   `LIE-COLEMAN-INSTRUMENT.json/.sha256` binding source, binary
+   `dab8b967af53b7dccf3ba47461a895dd03b492786e4d950b003363a0ca991c0a`, protocol and input.
+2. Run Git checkpoint push/gate, then two frozen F67 reports into `raw/lie-coleman-p67/run1.json` and
+   `run2.json`; require byte-identical bytes.
+3. Inspect formal d=5 controls, all52 target rows/errors, linear/quadratic independent replay and every wrong
+   scalar's gauge fit. Archive raw reports on NAS and update the combined report and PR#3108. Any sub-rho
+   continuation needs an explicit gauge-breaking construction and full-cost derivation.
 
 Completed F67 replay commands:
 
@@ -132,9 +132,11 @@ panels remain finite machinery controls, not evidence for the paper's asymptotic
 
 ## Runs in flight
 
-None. Functional planted SAT returned UNKNOWN at300 seconds and later stages stopped under the frozen
-protocol. All functional qualification and solver artifacts are NAS-verified. No paid job, solver process or
-external pod is active.
+Lie/Coleman final build and focused library/CLI controls pass; Clippy retains41 unrelated findings and none
+in the new module. Development F7 controls exercise12 targets, formal ratios and132 wrong-candidate gauge
+fits. Frozen F67 has not run. Binary SHA-256
+`dab8b967af53b7dccf3ba47461a895dd03b492786e4d950b003363a0ca991c0a`. `[pcc:unverified]`
+No paid job or external pod is active.
 
 ## Stop and success conditions
 

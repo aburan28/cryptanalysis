@@ -1,0 +1,9 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "build.log": {"sha256": "f3ba7fe707547317c303fbf8b996642eb46451d7abc8cf019402658b9d97ee9c", "bytes": 162},
+  "cli.log": {"sha256": "e6110678a5f8ece119b89c5c38736e37747c6cb26251e3b5b1d2b646330d04fb", "bytes": 464},
+  "clippy.log": {"sha256": "a63902d13c02500ff37991f8505eea0ac4b7dacb0edc6696af6bca1a052b2653", "bytes": 23523},
+  "tests.log": {"sha256": "a37261237fb7e503d77d0f7dd770dbcf72d5cc3adc72c83591c723dca4bed85b", "bytes": 1649}
+ }
+}

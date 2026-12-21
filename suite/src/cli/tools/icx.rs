@@ -34,7 +34,8 @@ use serde_json::{json, Value};
 
 use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
 use crate::cryptanalysis::{
-    ic_engine, prime_fp_m3_ir, prime_fp_trail_truth, prime_m3_pencil_ratchet, prime_m4_ratchet,
+    ic_engine, lie_coleman_gauge, prime_fp_m3_ir, prime_fp_trail_truth, prime_m3_pencil_ratchet,
+    prime_m4_ratchet,
     prime_qq_prym_relations, prime_relation_hilbert, prime_split_graph, prime_split_graph_replay,
     xedni, xedni_lift, xedni_solver,
 };
@@ -88,6 +89,8 @@ enum Action {
     XedniCoordinateControl(XedniSolveArgs),
     /// Screen signed relation sets for unexpected coordinate-level polynomial dependencies.
     PrimeRelationHilbert(PrimeRelationHilbertArgs),
+    /// Test formal Lie/Coleman scalar ratios and free lift-correction gauge on every target.
+    LieColemanGauge(LieColemanGaugeArgs),
     /// Collect and verify source relations from supplied direct Weierstrass lifts.
     XedniRelations(XedniRelationsArgs),
     /// Compare bounded lift availability and exact relation yield by global rank.
@@ -312,6 +315,13 @@ struct XedniSolveArgs {
 #[derive(Args)]
 struct PrimeRelationHilbertArgs {
     /// JSON file specifying public curves, factor-base size and deterministic seed.
+    #[arg(long)]
+    input: std::path::PathBuf,
+}
+
+#[derive(Args)]
+struct LieColemanGaugeArgs {
+    /// JSON file specifying a public prime-field subgroup and p-adic precision.
     #[arg(long)]
     input: std::path::PathBuf,
 }
@@ -602,6 +612,22 @@ fn prime_relation_hilbert_cmd(args: &PrimeRelationHilbertArgs) -> Result<Value, 
         "operation": "prime-relation-hilbert",
         "status": "complete",
         "scope": "bounded exact relation-rank diagnostic; any rank signal requires an explicit polynomial and a separate E2E cost test",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn lie_coleman_gauge_cmd(args: &LieColemanGaugeArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: lie_coleman_gauge::LieColemanConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = lie_coleman_gauge::run_lie_coleman_gauge(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "lie-coleman-gauge",
+        "status": "complete",
+        "scope": "bounded formal Lie/Coleman scalar-identifiability diagnostic; free-gauge fits are not recoveries",
         "input": args.input,
         "result": report,
     }))
@@ -1125,6 +1151,7 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::XedniSolve(a)) => xedni_solve_cmd(a),
         Some(Action::XedniCoordinateControl(a)) => xedni_coordinate_control_cmd(a),
         Some(Action::PrimeRelationHilbert(a)) => prime_relation_hilbert_cmd(a),
+        Some(Action::LieColemanGauge(a)) => lie_coleman_gauge_cmd(a),
         Some(Action::XedniRelations(a)) => xedni_relations_cmd(a),
         Some(Action::XedniRankControl(a)) => xedni_rank_control_cmd(a),
         Some(Action::Run(a)) => run_cmd(a, cli.json),
