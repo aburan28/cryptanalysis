@@ -2617,6 +2617,19 @@ mod tests {
                 );
             }
         }
+        // Longer odd-digit chain: check quotient multipliers and place
+        // factors before any expensive packed evaluation.
+        let chain5 = split_odd_digit_chain(&BigUint::from(5u8), cols.b);
+        let edges5 = build_edge_terms(&cols, cols.d, &chain5, false).unwrap();
+        assert_eq!(edges5.len(), chain5.len());
+        for (term, step) in edges5.iter().zip(chain5.iter()) {
+            assert_eq!(term.quotients.len(), 1 + step.place as usize);
+            assert_eq!(term.quotients[0].0, step.odd_digit);
+            for (k, q) in term.quotients.iter().enumerate().skip(1) {
+                assert_eq!(k, 1 + (k - 1));
+                assert_eq!(q.0, cols.b);
+            }
+        }
         // MinusE2 edge terms must agree between direct family evaluation
         // and packed interpolation after the quotient-multiplier fix.
         let edges_minus = build_edge_terms(&cols, cols.d, &chain, true).unwrap();
