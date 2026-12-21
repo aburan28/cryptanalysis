@@ -72,8 +72,15 @@ Consequences:
   bin `ca-cm-small-d`): same algorithm, independent 192-bit-limb implementation; unit
   tests pin the five toy panels and the full-run receipt (candidates_checked =
   89,047,161, violations = 0, hits = 0, squarefree_D_scanned = 607,925).
+  Executed 2026-12-20: standalone `rustc --test` build, 8/8 tests pass; the ignored
+  full-run test reproduces the Python receipt exactly in 15.36 s.
   Test command: `cargo test --release --lib cm_small_d_search` (toy panels) and
   `cargo test --release --lib cm_small_d_search -- --ignored` (full run).
+  Two Rust bugs were found by the toy panels and fixed before the receipt was pinned:
+  the bit-by-bit isqrt recurrence (`x*(4*root+x)`, not `x*(2*root+x)`) and the
+  Tonelli–Shanks update (Cohen form `c = b^2; t = t*c`, preserving the invariant
+  `r^2 = a*t`; the wrong update looped forever at l = 97, which the original test prime
+  list did not include — 97 is now in it).
 
 ## Scope limits
 
@@ -87,6 +94,14 @@ Consequences:
   representation question is about (t, D, f) triples with t ≡ p+1 (mod B), a hit for a
   different B′ would need its own window — the recorded cost model uses B = p^{1/3}
   within a factor 1 + O(10^-12) of this B, so the window is the relevant one.
+
+## Visual-report note (repo rule)
+
+No graphable change: the result is a bounded exhaustive search (a verdict, not a
+spectrum). Graphs checked and why they stay current: the rho-parity barrier map and
+the prime-IC lead heatmap describe mechanisms, not this search's output; no curve,
+isogeny, or tower graph enters. The two receipts (`hits.json`, the Rust test output)
+are the complete evidence; a plot would add nothing to a zero-hit exhaustive scan.
 
 ## Next action
 
