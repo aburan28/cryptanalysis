@@ -2265,6 +2265,27 @@ mod tests {
     }
 
     #[test]
+    fn packed_term_box_degree_bound_covers_quotient_components() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let map = AffineVectorMap::new(
+            vec![BigInt::from(1u8), BigInt::from(0u8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let edge = AffineEdgeTerm {
+            ordinary: vec![], quotients: vec![(1, map)], external: vec![],
+        };
+        let mut terms = Vec::new();
+        for mode in quotient_mode_combinations(1).unwrap() {
+            terms.push(pack_edge_term(2, &[1], 1, 3, &edge, &mode).unwrap());
+        }
+        let degree = packed_term_box_degree_bound(ctx, &terms, 1).unwrap();
+        assert!(degree >= 8, "degree {degree}");
+    }
+
+    #[test]
     fn packed_term_box_degree_bound_covers_negative_inverse_components() {
         use crate::binary_ecc::f2m::IrreduciblePoly;
         use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
