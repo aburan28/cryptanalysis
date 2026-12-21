@@ -1,0 +1,114 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:0a89140c40bde52fb94cacb709b0f828566b294942f26951ee14d854bd221a23",
+  "title": "AP, Paley QR difference-set expander, or 50/50 hybrid strides cut combined m=3 collection + sparse Wiedemann LA ops by >=50% (>=2x) vs IID random strides",
+  "claim": "Across the 6 frozen (p, B) ordinary prime-order curve cells (10 paired seeds/cell, 60 solves/arm), AP, Paley difference-set, or 50/50 AP+Paley hybrid strides lower combined_wiedemann_ops by at least 50% (>=2.0x speedup) relative to IID random strides.",
+  "mechanism": "If cyclic translates of a Paley (q, (q-1)/2, (q-3)/4) quadratic-residue difference set or arithmetic progressions induce faster factor-base column coverage or low cyclic displacement / smaller Krylov minimal-polynomial degree in the m=3 relation matrix M, combined collection + Wiedemann LA operations drop; if log_G(P_i) scrambles factor-base indices pseudorandomly, all four stride schedules remain within +-15%.",
+  "novelty_status": "speculative",
+  "prior_art": "Wiedemann 1986 (sparse finite-field linear solver); Paley 1933 quadratic-residue difference sets; Isogeny Labs L3 smoothness/walk leads (research/relation_leads_20261202/l3_fb_walk).",
+  "arms": {
+    "random": {
+      "command": ["python3", "run_arm.py", "random"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "description": "Baseline IID random strides from an L-entry random jump table (6 cells summed per seed)"
+    },
+    "ap": {
+      "command": ["python3", "run_arm.py", "ap"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "description": "Arithmetic-progression constant strides R_0 + [j]T"
+    },
+    "paley": {
+      "command": ["python3", "run_arm.py", "paley"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "description": "Paley (q, (q-1)/2, (q-3)/4) quadratic-residue difference-set expander strides"
+    },
+    "hybrid": {
+      "command": ["python3", "run_arm.py", "hybrid"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "description": "50/50 interleaved AP + Paley QR difference-set hybrid strides"
+    },
+    "random_aa": {
+      "command": ["python3", "run_arm.py", "random_aa"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "description": "Negative A/A control: IID random strides on disjoint seed offset +1000"
+    },
+    "planted_circulant": {
+      "command": ["python3", "run_arm.py", "planted_circulant"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "description": "Positive control: planted full-rank weight-3 cyclic-circulant B x B relation matrices"
+    }
+  },
+  "baseline": "random",
+  "predictions": [
+    {
+      "metric": "combined_wiedemann_ops",
+      "arm": "paley",
+      "relative_to": "random",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 150000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "combined_wiedemann_ops",
+      "arm": "ap",
+      "relative_to": "random",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 150000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "combined_wiedemann_ops",
+      "arm": "hybrid",
+      "relative_to": "random",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 150000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "combined_wiedemann_ops",
+      "arm": "random_aa",
+      "relative_to": "random",
+      "max_abs_effect_ppm": 150000,
+      "aggregate": "sum"
+    },
+    {
+      "kind": "positive",
+      "metric": "displacement_rank",
+      "arm": "planted_circulant",
+      "relative_to": "random",
+      "direction": "decrease",
+      "minimum_effect_ppm": 950000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "Toy prime-order curves at p in {16411, 65537, 131071} with B in [26, 102] only.",
+    "Batch-affine MITM m=3 oracle is exact rather than algebraic Semaev-F4 decomposition.",
+    "Online rank-growth echelon basis is an uncharged stopping instrument so LA operations are counted once in Wiedemann/Markowitz."
+  ],
+  "falsification_criterion": "Refuted if ap, paley, or hybrid fails to reduce combined_wiedemann_ops by at least 15% relative to random (confirming P3 discrete-log scrambling invariance).",
+  "interpretation_limits": "Counts exact F_p and F_r multiplication-equivalent operations on toy prime-order curves; makes no cryptographic-scale or sub-rho security claim.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any statement about curves of cryptographic size",
+      "any sub-rho or PCC claim",
+      "any unverified wall-clock speedup claim"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 60,
+    "max_runs": 60
+  },
+  "code": {
+    "run_arm.py": "fc069590df3c63a01cc9f94adf8de04365d671af184556a6b9283f74df51e8f0"
+  },
+  "author": "antigravity",
+  "created_at": "2026-12-21T17:20:00+00:00"
+}
