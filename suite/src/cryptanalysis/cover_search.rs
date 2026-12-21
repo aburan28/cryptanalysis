@@ -898,6 +898,8 @@ pub fn shift_search(
         .ok_or(HgError::Unsupported("q overflow"))?;
     let mut rows = Vec::new();
     let mut best: Option<(u32, Fe)> = None;
+    // At least the untranslated model is always tried.
+    let max_shifts = max_shifts.max(1);
     let mut cosets: HashSet<Fe> = HashSet::new();
     for i in 0..q {
         if cosets.len() as u64 >= max_shifts {
@@ -1250,6 +1252,8 @@ mod tests {
         assert_eq!(best.genus, 3);
         assert_eq!(best.hyperelliptic, Some(true));
         // Capping at fewer cosets still tests distinct cosets, not F_7 shifts.
+        let (one, _) = shift_search(&sw, 3, 0, 0).unwrap();
+        assert_eq!(one.len(), 1, "max_shifts = 0 still tries s = 0");
         let (few, _) = shift_search(&sw, 3, 5, 0).unwrap();
         assert_eq!(few.len(), 5);
         let shifts: std::collections::BTreeSet<_> = few.iter().map(|r| r.shift.clone()).collect();

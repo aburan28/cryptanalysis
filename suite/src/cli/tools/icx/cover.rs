@@ -189,8 +189,10 @@ pub fn display(report: &Value) {
                 c["d"],
                 c["e"],
                 c["rhs"].as_array().map_or(0, |a| a.len().saturating_sub(1)),
-                c["sampled_points_checked"].as_u64().unwrap_or(0)
-                    - c["sampled_points_failed"].as_u64().unwrap_or(0),
+                c["sampled_points_checked"]
+                    .as_u64()
+                    .unwrap_or(0)
+                    .saturating_sub(c["sampled_points_failed"].as_u64().unwrap_or(0)),
                 c["sampled_points_checked"],
                 c["l_e_divides_l_c"],
                 c["ledger"]["gap_bits"].as_f64().unwrap_or(f64::NAN)
