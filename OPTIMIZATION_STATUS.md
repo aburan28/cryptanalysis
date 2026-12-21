@@ -1167,6 +1167,56 @@ them moved the cost into the kernel's loads.
 is unchanged at increment 24: ~97.9% fewer instructions per run than
 increment 2 at the profiled size).
 
+## Increment 26 (2026-12-20): the deterministic T2 rootfinder wired into the M31 prime pipeline's root-splitting step (PR pending, stacked on the increment-25 record branch)
+
+**Note: this is prime-pipeline work, not a binary-pipeline instruction
+increment** — the binary ratchet is unchanged at increment 24 (~97.9% vs
+increment 2). Requested alongside the binary wall report ("what about
+rootfind"): the `t2_rootfind` module (deterministic root splitting over
+F_p through the norm-one torus T2, promoted from the workspace trunk)
+was tested, found unwired, and wired into the one pipeline that does
+univariate root splitting over a smooth p+1.
+
+**The measurement (M31, planted roots × irreducible noise — the shape
+the resultant pipeline's Stage-C back-substitution sees; both splitters
+find identical roots; comparison test `t2_vs_cantor_zassenhaus_on_m31`):**
+
+| degree | C-Z muls | T2 TOT + Frobenius | C-Z wall | T2 wall |
+|---|---|---|---|---|
+| 4 | 46,695 | 3,699 + 60 | 54 µs | 75 µs |
+| 16 | 469,900 | 55,189 + 60 | 468 µs | 481 µs |
+| 32 | 1,648,235 | 216,706 + 60 | 1.63 ms | 1.65 ms |
+| 64 | 6,227,195 | 846,128 + 60 | 5.91 ms | 5.22 ms |
+| 100 | 14,759,740 | 2,021,276 + 60 | 12.14 ms | 10.83 ms |
+
+T2 charges **7–13× fewer field multiplications at every degree** (the
+protocol-relevant metric — S is op-count-based), is **deterministic**
+(C-Z has a random-retry loop), and is faster on wall at degrees ≥ 64;
+a wash below (T2's fixed ~60 Frobenius products dominate small inputs).
+
+**The wiring:** `T2Splitter::mersenne_splitter(p)` returns the explicit
+Mersenne instance (Lucas–Lehmer generator, no search) exactly when
+p + 1 is a power of two — M31 yes, P-256 no (p + 1 = 2^96 × odd, not
+smooth) — and `Fp64Field::poly_roots_counted` tries it first, charging
+the descent's F_p multiplications (`cf + cgf`) plus the Frobenius
+products in the same units and at the same `adds = muls / 2` convention
+as the C-Z path; every other prime keeps the randomized splitter. The
+wired path is verified against C-Z (`m31_rootfind_t2_matches_cantor_zassenhaus_with_fewer_ops`:
+same roots, fewer charged muls). 19 + 14 module tests pass; clippy-neutral.
+
+**Class:** stage improvement (the root-splitting step charges 7–13×
+fewer counted field multiplications on M31 and becomes deterministic;
+the algorithm, the roots and the answer are unchanged). The end-to-end
+S impact on the prime pipeline is unmeasured — the module is test-driven
+(no CLI cell); recorded as an open thread.
+
+**Files changed:**
+- `suite/src/cryptanalysis/t2_rootfind.rs` — `mersenne_splitter(p)`;
+  the comparison test.
+- `suite/src/cryptanalysis/m31_p256_resultant_multiradix_ic.rs` —
+  `Fp64Field::poly_roots_counted` tries the T2 descent first (Mersenne
+  primes only), honest cost charging; the wired-path test.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of

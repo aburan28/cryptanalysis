@@ -2548,6 +2548,24 @@ pub mod resultant_cone_ic {
                 seed: u64,
                 ops: &mut FieldOpCounts,
             ) -> Vec<u64> {
+                // Increment 26: the deterministic T2 descent when p + 1
+                // is a power of two (M31) — 7-13x fewer field
+                // multiplications than Cantor-Zassenhaus on the same
+                // polynomial (the comparison test in t2_rootfind), charged
+                // in the same units: the descent's F_p multiplications
+                // (cf + cgf) plus the Frobenius products, at the same
+                // adds = muls / 2 convention.  Every other prime keeps the
+                // randomized splitter.
+                if let Some(sp) =
+                    crate::cryptanalysis::t2_rootfind::T2Splitter::mersenne_splitter(self.p)
+                {
+                    if let Ok(t2) = sp.roots(poly) {
+                        let fp_muls = t2.descent.cf + t2.descent.cgf + t2.frobenius_products;
+                        ops.muls += fp_muls;
+                        ops.adds += fp_muls / 2;
+                        return t2.roots;
+                    }
+                }
                 let mut muls = 0u64;
                 let r = poly_roots_fp_counted(poly, self.p, seed, &mut muls);
                 ops.muls += muls;
@@ -25758,6 +25776,55 @@ mod tests {
             let (vc, _) = replay_cse_cone(&cse_cone, &mut ws_cse, spt.x, spt.y);
             assert!(matches!(vc, ReplayVerdict::NeedsFallback(_)));
         }
+    }
+
+    /// Increment 26: the wired pipeline path — `Fp64Field::poly_roots_counted`
+    /// over M31 (p + 1 = 2^31) uses the deterministic T2 descent: the same
+    /// roots as the Cantor-Zassenhaus splitter, charged in fewer field
+    /// multiplications (the comparison test in `t2_rootfind` prices the
+    /// step at 7-13x fewer at every degree).
+    #[test]
+    fn m31_rootfind_t2_matches_cantor_zassenhaus_with_fewer_ops() {
+        let fld = Fp64Field::new(P_M31);
+        let p = P_M31;
+        // Planted roots times an irreducible noise factor (x^2 - 3 has no
+        // root in F_p — 3 is a non-square mod M31), the shape the
+        // back-substitution sees.
+        let roots: Vec<u64> = (1..=20u64)
+            .map(|i| (7919u64 * i * i * i + 12345 * i + 1) % p)
+            .collect();
+        let mut f: Vec<u64> = vec![1];
+        for &r in &roots {
+            let nr = (p - r) % p;
+            let mut g = vec![0u64; f.len() + 1];
+            for i in 0..f.len() {
+                g[i] = (g[i] + f[i] * nr) % p;
+                g[i + 1] = (g[i + 1] + f[i]) % p;
+            }
+            f = g;
+        }
+        let noise = [p - 3, 0u64, 1u64];
+        let mut f2 = vec![0u64; f.len() + 2];
+        for i in 0..f.len() {
+            for j in 0..3 {
+                f2[i + j] = (f2[i + j] + f[i] * noise[j]) % p;
+            }
+        }
+        f = f2;
+        // Cantor-Zassenhaus reference.
+        let mut cz_muls = 0u64;
+        let cz = super::resultant_cone_ic::fp::poly_roots_fp_counted(
+            &f, p, 0x5117_2026, &mut cz_muls,
+        );
+        // The wired path.
+        let mut ops = FieldOpCounts::default();
+        let got = fld.poly_roots_counted(&f, 0x5117_2026, &mut ops);
+        assert_eq!(got, cz, "T2 path must match Cantor-Zassenhaus");
+        assert!(
+            ops.muls < cz_muls,
+            "T2 path must charge fewer muls: {} vs {}",
+            ops.muls, cz_muls
+        );
     }
 
     #[test]
