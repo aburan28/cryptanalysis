@@ -1,5 +1,6 @@
 name: Conditional single-target IC
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

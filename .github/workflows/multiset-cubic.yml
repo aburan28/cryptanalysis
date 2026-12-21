@@ -1,5 +1,6 @@
 name: Multiset cubic span
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

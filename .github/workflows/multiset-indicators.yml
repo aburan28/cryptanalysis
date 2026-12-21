@@ -1,5 +1,6 @@
 name: Indicator frame costs
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

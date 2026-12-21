@@ -1,5 +1,6 @@
 name: CT324 matched native cold rho-BSGS panel
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct324_cold_panel.py"

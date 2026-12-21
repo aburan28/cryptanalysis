@@ -1,5 +1,6 @@
 name: Minimum width cubic graphs
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

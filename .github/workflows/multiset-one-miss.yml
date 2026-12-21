@@ -1,5 +1,6 @@
 name: One remaining large miss
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

@@ -1,5 +1,6 @@
 name: Sparse verifier in one-target IC
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

@@ -1,6 +1,7 @@
 name: CT48 finite cross-factor Hom Smith controls
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "experiments/chained-transfer-reference/ct48/**"

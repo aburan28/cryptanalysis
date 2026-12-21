@@ -1,5 +1,6 @@
 name: Common site 93
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

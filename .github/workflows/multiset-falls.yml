@@ -1,5 +1,6 @@
 name: Ambient degree falls
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

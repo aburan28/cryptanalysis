@@ -1,5 +1,6 @@
 name: Twenty low entries
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

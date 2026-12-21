@@ -1,5 +1,6 @@
 name: Sparse regularity two
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

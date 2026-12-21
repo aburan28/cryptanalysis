@@ -1,6 +1,7 @@
 name: CT47 exact extension torsion-depth arithmetic
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "experiments/chained-transfer-reference/ct47/**"

@@ -1,5 +1,6 @@
 name: Ordered independent certificate
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

@@ -1,5 +1,6 @@
 name: First verified target relation
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

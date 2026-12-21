@@ -1,6 +1,7 @@
 name: CT149 q223 13-primary injectivity integer audit
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - research/ct146-correction-torsion-contract-20261115

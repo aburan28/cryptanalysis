@@ -1,5 +1,6 @@
 name: S4 structured elimination
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main, research/s4-pair-20261213]
     paths:

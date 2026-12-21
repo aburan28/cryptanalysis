@@ -1,6 +1,7 @@
 name: Producer coefficient transform
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

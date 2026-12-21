@@ -1,5 +1,6 @@
 name: ECC2K-130 root policy
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

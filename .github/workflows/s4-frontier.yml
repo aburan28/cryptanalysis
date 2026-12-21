@@ -1,5 +1,6 @@
 name: S4 frontier replay
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

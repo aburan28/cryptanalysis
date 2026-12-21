@@ -1,5 +1,6 @@
 name: Groebner F6 cutset bitplane exactness
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:

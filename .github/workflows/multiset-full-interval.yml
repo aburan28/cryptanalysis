@@ -1,5 +1,6 @@
 name: Full selection intervals
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

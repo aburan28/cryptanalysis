@@ -1,5 +1,6 @@
 name: CT244 exact-source C169 C13 D primitive probe
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct244_primitive_probe.py'

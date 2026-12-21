@@ -1,5 +1,6 @@
 name: Ambient cubic basis
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

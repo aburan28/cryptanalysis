@@ -1,5 +1,6 @@
 name: CT126 actual-map pricing source guards
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/**'

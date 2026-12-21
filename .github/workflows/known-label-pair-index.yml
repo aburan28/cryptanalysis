@@ -1,5 +1,6 @@
 name: Known-label pair-index correctness
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

@@ -1,5 +1,6 @@
 name: Joint membership exchanges
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

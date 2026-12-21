@@ -1,6 +1,7 @@
 name: P-256 isogeny search
 
 "on":
+  workflow_dispatch:
   push:
     branches: [main]
     paths:

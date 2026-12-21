@@ -1,5 +1,6 @@
 name: Complete cold-cost software checks
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'experiments/transfer-cold-cost-20261115/**'

@@ -1,5 +1,6 @@
 name: Single auxiliary support
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

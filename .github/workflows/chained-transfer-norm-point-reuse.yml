@@ -1,6 +1,7 @@
 # artifacts-scope: job
 name: CT125 pinned native norm reuse source guards
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/**'

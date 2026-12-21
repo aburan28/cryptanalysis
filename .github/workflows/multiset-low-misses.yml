@@ -1,5 +1,6 @@
 name: Large fibers missed by low forms
 on:
+  workflow_dispatch:
   pull_request:
     # A stacked PR reaches main through an edit to its base branch.
     types: [opened, synchronize, reopened, edited]

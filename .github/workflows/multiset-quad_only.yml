@@ -1,5 +1,6 @@
 name: Quadratic only graphs
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

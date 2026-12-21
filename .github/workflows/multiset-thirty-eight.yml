@@ -1,5 +1,6 @@
 name: Thirty-eight degree-ten entries
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

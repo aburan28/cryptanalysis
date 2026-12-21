@@ -1,5 +1,6 @@
 name: Minimum with four common supports
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
