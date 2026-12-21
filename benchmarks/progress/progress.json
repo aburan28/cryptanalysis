@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0537Z-prime-kummer-mobius-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,75 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.9581,
+      "latest": 0.9581,
+      "latest_derived": {},
+      "metric": "four_conj_to_single_rank_p12289_n128",
+      "points": [
+        {
+          "commit": "2aa42a06ddc3",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 10,
+          "record": "20261221T0537Z-prime-kummer-mobius-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "KUMMOB-20261220 closure: conjugated squaring chains keep constant D=6 (vs random D=11,19,35) across |V|=8,16,32 but widen first-GB columns 1.74x-2.52x over kummer-qrs (320/569/1046 vs 127/281/600); 4 Mobius conjugates yield 0.919x-0.958x of single-coset independent rank per 1e6 muls on well-sampled cells; neither falsifier fired; Otto audit passed [pcc:unverified].",
+          "value": 0.9581
+        }
+      ],
+      "problem": "prime-field-ecdlp-ic",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.9542,
+      "latest": 0.9542,
+      "latest_derived": {},
+      "metric": "four_conj_to_single_rank_p786433_n128",
+      "points": [
+        {
+          "commit": "2aa42a06ddc3",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 10,
+          "record": "20261221T0537Z-prime-kummer-mobius-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "KUMMOB-20261220 closure: conjugated squaring chains keep constant D=6 (vs random D=11,19,35) across |V|=8,16,32 but widen first-GB columns 1.74x-2.52x over kummer-qrs (320/569/1046 vs 127/281/600); 4 Mobius conjugates yield 0.919x-0.958x of single-coset independent rank per 1e6 muls on well-sampled cells; neither falsifier fired; Otto audit passed [pcc:unverified].",
+          "value": 0.9542
+        }
+      ],
+      "problem": "prime-field-ecdlp-ic",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.7433,
+      "latest": 1.7433,
+      "latest_derived": {},
+      "metric": "mobius_to_kummer_gb_cols_n32",
+      "points": [
+        {
+          "commit": "2aa42a06ddc3",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 24,
+          "record": "20261221T0537Z-prime-kummer-mobius-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "KUMMOB-20261220 closure: conjugated squaring chains keep constant D=6 (vs random D=11,19,35) across |V|=8,16,32 but widen first-GB columns 1.74x-2.52x over kummer-qrs (320/569/1046 vs 127/281/600); 4 Mobius conjugates yield 0.919x-0.958x of single-coset independent rank per 1e6 muls on well-sampled cells; neither falsifier fired; Otto audit passed [pcc:unverified].",
+          "value": 1.7433
+        }
+      ],
+      "problem": "prime-field-ecdlp-ic",
+      "unit": "ratio"
     },
     {
       "better": "lower",
