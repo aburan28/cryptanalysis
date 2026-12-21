@@ -2915,13 +2915,16 @@ mod tests {
         assert_eq!(rep_minus.edge_terms, provider.terms_minus_e2.len());
         assert!(rep_minus.packed_terms >= rep_minus.edge_terms);
         assert!(rep_minus.max_box_volume >= rep_minus.min_box_volume);
+        assert!(rep_minus.min_box_volume > prod);
+        assert_eq!(rep_minus.max_axis_len, cols.b);
         assert!(rep_minus.max_variables > 0);
+        let (_, order_bound) =
+            crate::cryptanalysis::ecc2k130_l12_cost::ecc2k130_degree_order_bound();
+        assert!(rep_minus.max_box_volume < order_bound);
         assert!(rep.packed_terms > rep.edge_terms, "expected quotient mode multiplication");
         assert!(rep.max_axis_len == cols.b, "Gb modes include radix axis B");
         assert!(rep.max_box_volume > rep.min_box_volume);
         assert!(rep.min_box_volume > prod);
-        let (_, order_bound) =
-            crate::cryptanalysis::ecc2k130_l12_cost::ecc2k130_degree_order_bound();
         assert!(rep.max_box_volume < order_bound);
         assert_eq!(rep.min_box_volume, BigUint::from(1_048_576u64));
         assert_eq!(
