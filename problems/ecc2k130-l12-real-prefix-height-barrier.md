@@ -63,6 +63,27 @@ and verified on scaled and Koblitz controls (see the verified state list).
     `eval_signed_form_rows` with analytic corner/interval shift and
     height computation would leave `~14K-35K` Section 7 phase evaluations
     per term (344 terms), whose feasibility hinges on per-phase cost.
+   - **Analytic exponent bounds (added 2026-12-21, commit `76ee6d90ea`):**
+     `analytic_exponent_bounds` in `ecc2k130_l12_scalar_crt.rs` computes a
+     valid `(shift_upper, height_upper)` pair via the per-form triangle
+     inequality, verified against explicit `eval_signed_form_rows`
+     enumeration on four scaled term shapes (identity/zero-map/unit-map/
+     quotient-Gb). The bounds are valid but loose (identity: shift 7 vs
+     exact 4; h_bound ceiling 116 vs exact 84), so they remove the
+     enumeration wall but not yet the node-count wall.
+   - **Phase-cost measurement (added 2026-12-21, diagnostic
+     `real_profile_first_term_phase_cost_measurement`, commit
+     `0bcb6fb657`):** running the Section 7 path on the first real `N = 1`
+     term with `ell = 101` (100 phases) and a bounded rectangle limit did
+     **not** complete within the 40-minute cap (SIGTERM at 2400 s, ~9.5 min
+     CPU at ~36% utilization), so the per-phase cost after linear-axis
+     contraction exceeds ~24 s. Extrapolating: at `ell ~ 14K-35K` the
+     per-term cost exceeds ~93 hours, and the 344-term box exceeds ~3
+     weeks per prime. The real `N = 1` box is therefore infeasible on the
+     Section 6/7 CRT route both from the enumeration volume and from the
+     per-phase cost; the bottleneck is the post-contraction plan/cell
+     evaluation (plan enumeration is not rectangle-limited), not the
+     enumeration itself.
   - Full audit logs: `/tmp/lean-check-hasse.log` (Lean, 2026-12-20) and the
     mini-harness sweeps (157 passed, 1 known harness-stub failure) in
     `/tmp/full-sweep2.log`.
@@ -120,14 +141,16 @@ scaled controls already verified.
 
 ## Next discriminating step
 
-- **Action or proof obligation (primary, added 2026-12-21):** replace the
-  full `eval_signed_form_rows` Cartesian enumeration in the Section 6/7 CRT
-  path with an analytic computation of the exponent shift and height (the
-  cost analysis shows real terms need volume ≥ 1.3e16 but only ~14K-35K
-  auxiliary-prime modulus). Verify the analytic shift/height against the
-  explicit enumeration on the scaled order-1 boxes where both are feasible,
-  then measure the per-term Section 7 phase-evaluation cost on the real
-  `N = 1` terms to decide whether the 344-term box is tractable.
+- **Action or proof obligation (primary, updated 2026-12-21):** the
+  enumeration wall is addressed by `analytic_exponent_bounds` (valid but
+  loose; tighten via corner/vertex analysis), but the phase-cost
+  measurement shows the post-contraction Section 7 per-phase cost exceeds
+  ~24 s on real terms, so the primary step is now to cut that cost:
+  (a) bound or sample the smoothing-plan enumeration (the rectangle limit
+  does not limit plans), (b) strengthen linear-axis contraction so the
+  reduced phase has few axes, and (c) reduce per-cell rational Taylor cost.
+  Re-measure per-phase cost on the real `N = 1` term after each change and
+  re-decide 344-term tractability.
 - **Action or proof obligation (parallel):** investigate the factorization
   structure of the short-entry common denominator `D0`: on a scaled instance
   (order-1 edge boxes, `(n,k) = (4,9)`, which System already matches
@@ -168,6 +191,16 @@ scaled controls already verified.
   `D0` (degree bound ≈ 2^224 over 767,637 entries), pinned in Rust by
   `ecc2k130_degree_budget_structure` (commit `924491fe34`). Added the D0
   factorization investigation as the primary next step.
+- 2026-12-21 (update, later): analytic exponent bounds
+  (`analytic_exponent_bounds`, commit `76ee6d90ea`) verified against explicit
+  enumeration on scaled terms; phase-cost measurement
+  (`real_profile_first_term_phase_cost_measurement`, commit `0bcb6fb657`)
+  showed the post-contraction Section 7 per-phase cost exceeds ~24 s on the
+  first real `N = 1` term (40-min SIGTERM before 100 phases completed), so
+  the real box is infeasible on the Section 6/7 route from both the
+  enumeration volume and the per-phase cost. Primary next step is now
+  cutting the per-phase Section 7 cost (plan bounding/sampling, stronger
+  contraction, cheaper cells).
 - 2026-12-21 (update): CRT-layer cost analysis
   (`real_profile_first_term_crt_layer_cost_analysis`, commit `5d581505d1`)
   measured the real `N = 1` packed terms: axes with a `17179869185` entry
