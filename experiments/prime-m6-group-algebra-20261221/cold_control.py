@@ -62,32 +62,48 @@ def rho(f,a,G,Q,r,ci,ti):
         f.c['r_add']+=2
         return canonical(f,P,(u+du)%r,(v+dv)%r,r)
     cap=40*math.isqrt(r)+40
-    restarts=[]
+    restarts=[];seen={}
+    def observe(state):
+        P,u,v=state
+        f.c['rho_collision_lookup']+=1
+        prior=seen.get(P)
+        if prior is None:
+            seen[P]=(u,v);f.c['rho_table_insert']+=1
+            return None,False
+        den=(prior[1]-v)%r
+        if den:
+            f.c['r_inv']+=1
+            return ((u-prior[0])*pow(den,-1,r))%r,True
+        return None,True
+    def table_stats():
+        return {'entries':len(seen),'estimated_python_bytes':sys.getsizeof(seen)+sum(sys.getsizeof(P)+sys.getsizeof(z) for P,z in seen.items())}
     for restart in range(8):
         u=word(ci,'rho/start/u',ti*8+restart)%r
         v=word(ci,'rho/start/v',ti*8+restart)%r
         start=canonical(f,add(f,a,scalar(f,a,u,G),scalar(f,a,v,Q)),u,v,r)
         start_cost=dict(f.c);f.c.clear()
-        power=lam=1;tortoise=start;hare=step(start);steps=1
-        while tortoise[0]!=hare[0] and steps<cap:
+        found,_=observe(start)
+        power=lam=1;tortoise=start;hare=start;steps=0
+        status='limit'
+        while steps<cap and found is None:
+            hare=step(hare);steps+=1
+            found,duplicate=observe(hare)
+            if found is not None:
+                status='solved';break
+            if duplicate or tortoise[0]==hare[0]:
+                status='fruitless';break
             if power==lam:
                 tortoise=hare;power*=2;lam=0
-            hare=step(hare);lam+=1;steps+=1
+            lam+=1
         walk_cost=dict(f.c);f.c.clear()
-        status='limit' if steps>=cap else 'fruitless'
-        if tortoise[0]==hare[0]:
-            den=(tortoise[2]-hare[2])%r
-            if den:
-                f.c['r_inv']+=1
-                d=((hare[1]-tortoise[1])*pow(den,-1,r))%r
-                status='solved'
-                check=scalar(f,a,d,G)
-                assert check==Q
-                verify_cost=dict(f.c);f.c.clear()
-                restarts.append({'restart':restart,'steps':steps,'status':status,'start_cost':start_cost,'walk_cost':walk_cost,'verify_cost':verify_cost})
-                return d,precomp,restarts
+        if found is not None:
+            check=scalar(f,a,found,G)
+            assert check==Q
+            verify_cost=dict(f.c);f.c.clear()
+            restarts.append({'restart':restart,'steps':steps,'status':status,'start_cost':start_cost,'walk_cost':walk_cost,'verify_cost':verify_cost})
+            return found,precomp,restarts,table_stats()
         restarts.append({'restart':restart,'steps':steps,'status':status,'start_cost':start_cost,'walk_cost':walk_cost,'verify_cost':{}})
-    return None,precomp,restarts
+    return None,precomp,restarts,table_stats()
 
 def main():
     out={'study':SEED['study'],'seed_sha256':hashlib.sha256((ROOT/'COLD_SEEDS.json').read_bytes()).hexdigest(),'original_raw_sha256':hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest(),'curves':[]}
@@ -105,9 +121,9 @@ def main():
             assert scalar(fi,a,d,G)==Q
             idx_verify=dict(fi.c);fi.c.clear()
             fr=Field(p)
-            dr,precomp,restarts=rho(fr,a,G,Q,r,ci,ti)
+            dr,precomp,restarts,rho_table=rho(fr,a,G,Q,r,ci,ti)
             if dr is None or dr!=d:raise AssertionError(f'rho failed r={r} target={ti}: {restarts}')
-            row['targets'].append({'Q':Q,'index_log':d,'rho_log':dr,'index_digest':digest,'index_cost':idx_cost,'index_verify_cost':idx_verify,'rho_precomp_cost':precomp,'rho_restarts':restarts,'peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss})
+            row['targets'].append({'Q':Q,'index_log':d,'rho_log':dr,'index_digest':digest,'index_cost':idx_cost,'index_verify_cost':idx_verify,'rho_precomp_cost':precomp,'rho_restarts':restarts,'rho_table':rho_table,'peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss})
             print(f'r={r} target={ti} rho_steps={sum(x["steps"] for x in restarts)} index_adds={idx_cost["ec_add"]}',file=sys.stderr)
         out['curves'].append(row)
     print(json.dumps(out,indent=2,sort_keys=True))
