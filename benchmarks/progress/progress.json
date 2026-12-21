@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1816Z-prime-b5-velu-v64",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,179 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 1.064753,
+      "latest": 1.064753,
+      "latest_derived": {},
+      "metric": "arm1_s3_velu_log2_col_slope",
+      "points": [
+        {
+          "commit": "bed4606d39c1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 80,
+          "record": "20261221T1816Z-prime-b5-velu-v64",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "B5-A5-VELU-V64-AND-CHAINED-XDBL-20261221: pre-registered falsifier refuted (H0 obstruction confirmed). Arm 1 (1400 primary msolve runs + 60 param cross-checks at p=131713 and p=65537): 280/280 SAT/UNSAT bijection across velu_chain, xdbl_chain, and flat_kernel_poly; log2-col slopes (velu 1.0648/1.8776, xdbl 0.9585/2.2486) fail the >15% reduction gate vs random_split_poly (1.0268/2.4299) and squaring_chain (1.3024/2.0605). Arm 2 (96/96 exact blind [x_secret]G=Q solves across w in {0,2,4,6} on 20, 22, 24-bit prime-order curves): ENC-0.2 / matched DP rho priced F_p ops span 4.85x-11.66x (20b), 14.51x-30.86x (22b), and 32.57x-63.32x (24b), never <1.0x.",
+          "value": 1.064753
+        }
+      ],
+      "problem": "prime_b5_velu_v64",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.958454,
+      "latest": 0.958454,
+      "latest_derived": {},
+      "metric": "arm1_s3_xdbl_log2_col_slope",
+      "points": [
+        {
+          "commit": "bed4606d39c1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 80,
+          "record": "20261221T1816Z-prime-b5-velu-v64",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "B5-A5-VELU-V64-AND-CHAINED-XDBL-20261221: pre-registered falsifier refuted (H0 obstruction confirmed). Arm 1 (1400 primary msolve runs + 60 param cross-checks at p=131713 and p=65537): 280/280 SAT/UNSAT bijection across velu_chain, xdbl_chain, and flat_kernel_poly; log2-col slopes (velu 1.0648/1.8776, xdbl 0.9585/2.2486) fail the >15% reduction gate vs random_split_poly (1.0268/2.4299) and squaring_chain (1.3024/2.0605). Arm 2 (96/96 exact blind [x_secret]G=Q solves across w in {0,2,4,6} on 20, 22, 24-bit prime-order curves): ENC-0.2 / matched DP rho priced F_p ops span 4.85x-11.66x (20b), 14.51x-30.86x (22b), and 32.57x-63.32x (24b), never <1.0x.",
+          "value": 0.958454
+        }
+      ],
+      "problem": "prime_b5_velu_v64",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.877572,
+      "latest": 1.877572,
+      "latest_derived": {},
+      "metric": "arm1_s4_velu_log2_col_slope",
+      "points": [
+        {
+          "commit": "bed4606d39c1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 60,
+          "record": "20261221T1816Z-prime-b5-velu-v64",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "B5-A5-VELU-V64-AND-CHAINED-XDBL-20261221: pre-registered falsifier refuted (H0 obstruction confirmed). Arm 1 (1400 primary msolve runs + 60 param cross-checks at p=131713 and p=65537): 280/280 SAT/UNSAT bijection across velu_chain, xdbl_chain, and flat_kernel_poly; log2-col slopes (velu 1.0648/1.8776, xdbl 0.9585/2.2486) fail the >15% reduction gate vs random_split_poly (1.0268/2.4299) and squaring_chain (1.3024/2.0605). Arm 2 (96/96 exact blind [x_secret]G=Q solves across w in {0,2,4,6} on 20, 22, 24-bit prime-order curves): ENC-0.2 / matched DP rho priced F_p ops span 4.85x-11.66x (20b), 14.51x-30.86x (22b), and 32.57x-63.32x (24b), never <1.0x.",
+          "value": 1.877572
+        }
+      ],
+      "problem": "prime_b5_velu_v64",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.24859,
+      "latest": 2.24859,
+      "latest_derived": {},
+      "metric": "arm1_s4_xdbl_log2_col_slope",
+      "points": [
+        {
+          "commit": "bed4606d39c1",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 60,
+          "record": "20261221T1816Z-prime-b5-velu-v64",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "B5-A5-VELU-V64-AND-CHAINED-XDBL-20261221: pre-registered falsifier refuted (H0 obstruction confirmed). Arm 1 (1400 primary msolve runs + 60 param cross-checks at p=131713 and p=65537): 280/280 SAT/UNSAT bijection across velu_chain, xdbl_chain, and flat_kernel_poly; log2-col slopes (velu 1.0648/1.8776, xdbl 0.9585/2.2486) fail the >15% reduction gate vs random_split_poly (1.0268/2.4299) and squaring_chain (1.3024/2.0605). Arm 2 (96/96 exact blind [x_secret]G=Q solves across w in {0,2,4,6} on 20, 22, 24-bit prime-order curves): ENC-0.2 / matched DP rho priced F_p ops span 4.85x-11.66x (20b), 14.51x-30.86x (22b), and 32.57x-63.32x (24b), never <1.0x.",
+          "value": 2.24859
+        }
+      ],
+      "problem": "prime_b5_velu_v64",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1028397.0,
+      "latest": 1028397.0,
+      "latest_derived": {
+        "value_over_reference": 8.741082
+      },
+      "metric": "arm2_20bit_w4_priced_fp_ops",
+      "points": [
+        {
+          "commit": "bed4606d39c1",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 8.741082
+          },
+          "n": 8,
+          "record": "20261221T1816Z-prime-b5-velu-v64",
+          "reference": 117651.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "B5-A5-VELU-V64-AND-CHAINED-XDBL-20261221: pre-registered falsifier refuted (H0 obstruction confirmed). Arm 1 (1400 primary msolve runs + 60 param cross-checks at p=131713 and p=65537): 280/280 SAT/UNSAT bijection across velu_chain, xdbl_chain, and flat_kernel_poly; log2-col slopes (velu 1.0648/1.8776, xdbl 0.9585/2.2486) fail the >15% reduction gate vs random_split_poly (1.0268/2.4299) and squaring_chain (1.3024/2.0605). Arm 2 (96/96 exact blind [x_secret]G=Q solves across w in {0,2,4,6} on 20, 22, 24-bit prime-order curves): ENC-0.2 / matched DP rho priced F_p ops span 4.85x-11.66x (20b), 14.51x-30.86x (22b), and 32.57x-63.32x (24b), never <1.0x.",
+          "value": 1028397.0
+        }
+      ],
+      "problem": "prime_b5_velu_v64",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 3056603.0,
+      "latest": 3056603.0,
+      "latest_derived": {
+        "value_over_reference": 26.312145
+      },
+      "metric": "arm2_22bit_w4_priced_fp_ops",
+      "points": [
+        {
+          "commit": "bed4606d39c1",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 26.312145
+          },
+          "n": 8,
+          "record": "20261221T1816Z-prime-b5-velu-v64",
+          "reference": 116167.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "B5-A5-VELU-V64-AND-CHAINED-XDBL-20261221: pre-registered falsifier refuted (H0 obstruction confirmed). Arm 1 (1400 primary msolve runs + 60 param cross-checks at p=131713 and p=65537): 280/280 SAT/UNSAT bijection across velu_chain, xdbl_chain, and flat_kernel_poly; log2-col slopes (velu 1.0648/1.8776, xdbl 0.9585/2.2486) fail the >15% reduction gate vs random_split_poly (1.0268/2.4299) and squaring_chain (1.3024/2.0605). Arm 2 (96/96 exact blind [x_secret]G=Q solves across w in {0,2,4,6} on 20, 22, 24-bit prime-order curves): ENC-0.2 / matched DP rho priced F_p ops span 4.85x-11.66x (20b), 14.51x-30.86x (22b), and 32.57x-63.32x (24b), never <1.0x.",
+          "value": 3056603.0
+        }
+      ],
+      "problem": "prime_b5_velu_v64",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 9319269.0,
+      "latest": 9319269.0,
+      "latest_derived": {
+        "value_over_reference": 63.324448
+      },
+      "metric": "arm2_24bit_w4_priced_fp_ops",
+      "points": [
+        {
+          "commit": "bed4606d39c1",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 63.324448
+          },
+          "n": 8,
+          "record": "20261221T1816Z-prime-b5-velu-v64",
+          "reference": 147167.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "B5-A5-VELU-V64-AND-CHAINED-XDBL-20261221: pre-registered falsifier refuted (H0 obstruction confirmed). Arm 1 (1400 primary msolve runs + 60 param cross-checks at p=131713 and p=65537): 280/280 SAT/UNSAT bijection across velu_chain, xdbl_chain, and flat_kernel_poly; log2-col slopes (velu 1.0648/1.8776, xdbl 0.9585/2.2486) fail the >15% reduction gate vs random_split_poly (1.0268/2.4299) and squaring_chain (1.3024/2.0605). Arm 2 (96/96 exact blind [x_secret]G=Q solves across w in {0,2,4,6} on 20, 22, 24-bit prime-order curves): ENC-0.2 / matched DP rho priced F_p ops span 4.85x-11.66x (20b), 14.51x-30.86x (22b), and 32.57x-63.32x (24b), never <1.0x.",
+          "value": 9319269.0
+        }
+      ],
+      "problem": "prime_b5_velu_v64",
+      "unit": "fmul"
     },
     {
       "better": "neutral",
