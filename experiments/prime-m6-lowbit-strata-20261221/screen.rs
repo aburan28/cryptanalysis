@@ -44,7 +44,7 @@ fn screen_arm(p:u64,a:u64,b:u64,order:u64,base:&[Pt],targets:&[Pt],setup_ms:u64,
     let build_ms=f.ops.mul+f.ops.sqr;
     let mut unique=[0_usize;5];for &q in map.keys(){unique[bucket(q)]+=1}
     let top=(0..5).max_by_key(|&i|(tuple_buckets[i],usize::MAX-i)).unwrap();
-    let mut shuffle=Rng(shuffle_seed ^ p); let shuffled=shuffle.range(5) as usize;
+    let mut shuffle=Rng(shuffle_seed ^ p); let shuffled=shuffle.range(4) as usize;
     let mut hits_full=0_u64;let mut hits_top=0_u64;let mut hits_shuf=0_u64;let mut checked_top=0;let mut checked_shuf=0;
     let query_before=f.ops.mul+f.ops.sqr;
     for &target in targets {let mut first_top=None;let mut first_shuf=None;
