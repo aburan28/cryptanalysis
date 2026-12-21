@@ -1,0 +1,11 @@
+{
+  "type": "question",
+  "title": "SEMAEV-CP-TENSOR-RANK: Does canonical-polyadic / symmetric tensor structure of prime-field Semaev S_3, S_4 or subproduct-tree multipoint evaluation break the flat per-tuple enumeration floor?",
+  "decision_target": "Decide whether M_3(x_R) (3x3) or T_4(x_R) = Res_z(S_3(x_1,x_2,z), S_3(x_3,x_R,z)) (5x5x5) ever drops to low rank <= 2 on generic targets over F_p (p in {1009, 4099, 16381}), and whether subproduct-tree multipoint evaluation or elementary-symmetric quotient-ring Horner achieves per-tuple slope <= -1.5 in B or beats the non-IC generic pair-table MITM reference across B in {8, 12, 16, 24, 32, 48}.",
+  "scope": {
+    "study_id": "SEMAEV-CP-TENSOR-20261221",
+    "primes": [1009, 4099, 16381],
+    "factor_base_sizes": [8, 12, 16, 24, 32, 48],
+    "standing": "Public synthetic toy prime-order curves only; every empirical claim carries [pcc:unverified]."
+  }
+}
