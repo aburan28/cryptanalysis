@@ -2853,6 +2853,541 @@ mod tests {
         }
     }
 
+    /// Measure the ACTUAL recovery-degree growth of the Section 5.3 edge
+    /// boxes, the quantity the Lean certificate's worst-case `cap` bound
+    /// (≈2^224 bits) obscures.  For each digit-chain order and box side `n`,
+    /// find the least recovery degree `k` at which `system_evaluate(k)`
+    /// agrees with `project_recover_at_one` at series length `len = 2k+1`
+    /// with a nonzero value (the criterion pinned by the order-1 test above:
+    /// n=2 first matches at k=3, n=3 at k=5, n=4 at k=9), plus a stability
+    /// check (the Project value at `len+4` must equal the found value).
+    /// Order-1 probes test whether the `k = 2^(n-1)+1` pattern persists at
+    /// n=5,6,7 or saturates; order-5 pins the exact degrees at n=2 (known
+    /// lower bound 35), n=3 (known lower bound 49) and n=4 (censored).
+    /// Run with
+    /// `cargo test --release --lib edge_box_height_growth_measurement -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn edge_box_height_growth_measurement() {
+        use std::time::Instant;
+        use crate::binary_ecc::curve::{point_add, BinaryCurve, BinaryPoint};
+        use crate::cryptanalysis::ecc2k130_l12_columns::build_shifted_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digits::split_odd_digit_chain;
+        use crate::cryptanalysis::ecc2k130_l12_edges::build_edge_terms;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+        use num_traits::One;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let b_el = F2mElement::from_biguint(&BigUint::from(2u8), 8);
+        let curve = BinaryCurve {
+            m: 8,
+            irreducible: irr.clone(),
+            a: F2mElement::zero(8),
+            b: b_el.clone(),
+            generator: BinaryPoint::Infinity,
+            order: BigUint::zero(),
+            cofactor: BigUint::from(1u8),
+        };
+        // Order-exactly-5 point P on the scaled curve (same criterion as the
+        // source test: 5P = O, 3P and 4P not O), Q = 2P.
+        let mut found = None;
+        'outer: for xi in 1u64..256 {
+            let x = F2mElement::from_biguint(&BigUint::from(xi), 8);
+            let x2 = ctx.square(&x);
+            for yi in 0u64..256 {
+                let y = F2mElement::from_biguint(&BigUint::from(yi), 8);
+                let lhs = ctx.add(&ctx.square(&y), &ctx.mul(&x, &y));
+                let rhs = ctx.add(&ctx.mul(&x2, &x), &b_el);
+                if lhs != rhs { continue; }
+                let p = BinaryPoint::Affine { x: x.clone(), y: y.clone() };
+                let q = point_add(&curve, &p, &p);
+                if q == BinaryPoint::Infinity { continue; }
+                if let BinaryPoint::Affine { x: qx, .. } = &q {
+                    if qx.is_zero() || qx == &x { continue; }
+                }
+                let p3 = point_add(&curve, &q, &p);
+                let p4 = point_add(&curve, &p3, &p);
+                let p5 = point_add(&curve, &p4, &p);
+                if p5 == BinaryPoint::Infinity && p3 != BinaryPoint::Infinity && p4 != BinaryPoint::Infinity {
+                    found = Some((p, q));
+                    break 'outer;
+                }
+            }
+        }
+        let (p, q) = found.expect("order-five point on scaled curve");
+        let image = |a: &BigInt, b: &BigInt| -> Option<F2mElement> {
+            let mut ap = BinaryPoint::Infinity;
+            let mut cur = p.clone();
+            let mut k = a.magnitude().clone();
+            while k > BigUint::zero() {
+                if (&k & BigUint::one()) == BigUint::one() { ap = point_add(&curve, &ap, &cur); }
+                cur = point_add(&curve, &cur, &cur);
+                k >>= 1u32;
+            }
+            if a.sign() == num_bigint::Sign::Minus { ap = crate::binary_ecc::curve::point_neg(&ap); }
+            let mut bq = BinaryPoint::Infinity;
+            let mut curq = q.clone();
+            let mut l = b.magnitude().clone();
+            while l > BigUint::zero() {
+                if (&l & BigUint::one()) == BigUint::one() { bq = point_add(&curve, &bq, &curq); }
+                curq = point_add(&curve, &curq, &curq);
+                l >>= 1u32;
+            }
+            if b.sign() == num_bigint::Sign::Minus { bq = crate::binary_ecc::curve::point_neg(&bq); }
+            match point_add(&curve, &ap, &bq) {
+                BinaryPoint::Infinity => None,
+                BinaryPoint::Affine { x, .. } => Some(x),
+            }
+        };
+        let cols = build_shifted_columns(1, 3, image).unwrap();
+        assert_eq!(cols.s0, 2);
+        let data = build_family_chart_data(ctx, &curve, &p, &q, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let y0: Vec<F2mElement> = data.columns_xy.iter().map(|(_, y)| y.clone()).collect();
+        let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, p, q);
+        let external = external_column_bases(ctx, &mut enet, &cols).unwrap();
+        let chain1 = split_odd_digit_chain(&BigUint::from(1u8), cols.b);
+        let edges1 = build_edge_terms(&cols, cols.d, &chain1, false).unwrap();
+        let chain5 = split_odd_digit_chain(&BigUint::from(5u8), cols.b);
+        let edges5 = build_edge_terms(&cols, cols.d, &chain5, false).unwrap();
+
+        // Least agreeing degree for one (edge set, box side) configuration.
+        let min_agreeing_degree = |edges: &[AffineEdgeTerm],
+                                   n: u64,
+                                   k_start: usize,
+                                   k_max: usize|
+         -> Option<(usize, usize, bool)> {
+            for k in k_start..=k_max {
+                let len = 2 * k + 1;
+                let bx = DigitBox { ell: 0, len_ell: n, fixed_high: vec![], axes: vec![n] };
+                let t0 = Instant::now();
+                let anchor_k = solve_anchor_series(ctx, &data.marks[0], &target, len).ok()?;
+                let ys_k =
+                    build_family_branch_ordinates(ctx, &data, &anchor_k, &data.marks[0].zeta, len).ok()?;
+                let direct_k =
+                    family_branch_box_values(ctx, &data, &anchor_k, edges, &bx, len, &external).ok()?;
+                let proj = project_recover_at_one(ctx, &y0, &ys_k, &direct_k, len).ok()?;
+                let step_ms = t0.elapsed().as_millis();
+                let sys = system_evaluate(ctx, &y0, &ys_k, &direct_k, k);
+                let agree = match &sys {
+                    Ok(v) => *v == proj && !proj.is_zero(),
+                    Err(_) => false,
+                };
+                if agree {
+                    // Stability: the Project value at len+4 must match.
+                    let len2 = len + 4;
+                    let stable = match solve_anchor_series(ctx, &data.marks[0], &target, len2) {
+                        Ok(anchor2) => match build_family_branch_ordinates(
+                            ctx, &data, &anchor2, &data.marks[0].zeta, len2,
+                        ) {
+                            Ok(ys2) => match family_branch_box_values(
+                                ctx, &data, &anchor2, edges, &bx, len2, &external,
+                            ) {
+                                Ok(direct2) => match project_recover_at_one(
+                                    ctx, &y0, &ys2, &direct2, len2,
+                                ) {
+                                    Ok(p2) => p2 == proj,
+                                    Err(_) => false,
+                                },
+                                Err(_) => false,
+                            },
+                            Err(_) => false,
+                        },
+                        Err(_) => false,
+                    };
+                    return Some((k, len, stable));
+                } else {
+                    println!(
+                        "  k={k} len={len} step={}ms agree={agree} sys_err={}",
+                        step_ms,
+                        sys.is_err()
+                    );
+                }
+            }
+            None
+        };
+
+        println!("=== order-1 edge boxes (pattern check: k = 2^(n-1)+1?) ===");
+        for (n, k_max) in [(5u64, 40usize), (6u64, 80usize), (7u64, 150usize)] {
+            let t0 = Instant::now();
+            match min_agreeing_degree(&edges1, n, 1, k_max) {
+                Some((k, len, stable)) => println!(
+                    "order1 n={n}: MIN k={k} len={len} stable={stable} ({}ms total)",
+                    t0.elapsed().as_millis()
+                ),
+                None => println!("order1 n={n}: NO agreement up to k={k_max}"),
+            }
+        }
+        println!("=== order-5 edge boxes (known: n=2 degree 35, n=3 >= 49) ===");
+        // Sanity: reproduce the known n=2 measurement from below.
+        match min_agreeing_degree(&edges5, 2, 1, 60) {
+            Some((k, len, stable)) => println!(
+                "order5 n=2: MIN k={k} len={len} stable={stable} (known lower bound 35)"
+            ),
+            None => println!("order5 n=2: NO agreement up to k=60"),
+        }
+        // n=3: start at the known lower bound 49.
+        match min_agreeing_degree(&edges5, 3, 49, 75) {
+            Some((k, len, stable)) => println!(
+                "order5 n=3: MIN k={k} len={len} stable={stable} (searched from 49)"
+            ),
+            None => println!("order5 n=3: NO agreement in [49,75] (censored)"),
+        }
+        // n=4: budget-capped search from 49.
+        match min_agreeing_degree(&edges5, 4, 49, 75) {
+            Some((k, len, stable)) => println!(
+                "order5 n=4: MIN k={k} len={len} stable={stable} (searched from 49)"
+            ),
+            None => println!("order5 n=4: NO agreement in [49,75] (censored)"),
+        }
+        // The order-1 pattern is the open question; the order-5 lower bounds
+        // are pinned by the reverted diagnostics.  Assert the source-test
+        // sanity values so a setup drift fails loudly.
+        for (n, k_box) in [(2u64, 3usize), (3u64, 5usize)] {
+            let bx = DigitBox { ell: 0, len_ell: n, fixed_high: vec![], axes: vec![n] };
+            let len = 2 * k_box + 1;
+            let anchor_k = solve_anchor_series(ctx, &data.marks[0], &target, len).unwrap();
+            let ys_k =
+                build_family_branch_ordinates(ctx, &data, &anchor_k, &data.marks[0].zeta, len).unwrap();
+            let direct_k = family_branch_box_values(ctx, &data, &anchor_k, &edges1, &bx, len, &external).unwrap();
+            let sys = system_evaluate(ctx, &y0, &ys_k, &direct_k, k_box).unwrap();
+            let proj = project_recover_at_one(ctx, &y0, &ys_k, &direct_k, len).unwrap();
+            assert_eq!(sys, proj, "sanity order1 edge box n={n} k={k_box}");
+            assert!(!sys.is_zero());
+        }
+    }
+
+    /// Reference-based degree measurement for the Section 5.3 edge boxes.
+    /// The growth measurement (`edge_box_height_growth_measurement`) found
+    /// first-agreement degrees (order-1: n=5,6,7 -> 13,18,22; order-5 n=2 ->
+    /// 18) that disagree with the reverted diagnostics' figures (order-5
+    /// "35"/">= 49"), and a search started at the old lower bound 49 found
+    /// no agreement at k=49..52 — either the degree is below 49 and
+    /// `system_evaluate` fails at high k (underdetermined), or the old figures
+    /// came from a different criterion.  This diagnostic decides both:
+    /// (1) compute a converged reference value V* = Project at a high series
+    ///     length (len 151/161/181 for n=2/3/4) with a convergence check at
+    ///     len-30; (2) search the least degree k with `system_evaluate(k)`
+    ///     equal to V*, searching from k=15 upward (below the expected
+    ///     degrees); (3) check whether agreement persists at k+5 (system
+    ///     robustness at higher degree).  Run with
+    /// `cargo test --release --lib edge_box_height_reference_measurement -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn edge_box_height_reference_measurement() {
+        use std::time::Instant;
+        use crate::binary_ecc::curve::{point_add, BinaryCurve, BinaryPoint};
+        use crate::cryptanalysis::ecc2k130_l12_columns::build_shifted_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digits::split_odd_digit_chain;
+        use crate::cryptanalysis::ecc2k130_l12_edges::build_edge_terms;
+                use num_traits::One;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let b_el = F2mElement::from_biguint(&BigUint::from(2u8), 8);
+        let curve = BinaryCurve {
+            m: 8,
+            irreducible: irr.clone(),
+            a: F2mElement::zero(8),
+            b: b_el.clone(),
+            generator: BinaryPoint::Infinity,
+            order: BigUint::zero(),
+            cofactor: BigUint::from(1u8),
+        };
+        let mut found = None;
+        'outer: for xi in 1u64..256 {
+            let x = F2mElement::from_biguint(&BigUint::from(xi), 8);
+            let x2 = ctx.square(&x);
+            for yi in 0u64..256 {
+                let y = F2mElement::from_biguint(&BigUint::from(yi), 8);
+                let lhs = ctx.add(&ctx.square(&y), &ctx.mul(&x, &y));
+                let rhs = ctx.add(&ctx.mul(&x2, &x), &b_el);
+                if lhs != rhs { continue; }
+                let p = BinaryPoint::Affine { x: x.clone(), y: y.clone() };
+                let q = point_add(&curve, &p, &p);
+                if q == BinaryPoint::Infinity { continue; }
+                if let BinaryPoint::Affine { x: qx, .. } = &q {
+                    if qx.is_zero() || qx == &x { continue; }
+                }
+                let p3 = point_add(&curve, &q, &p);
+                let p4 = point_add(&curve, &p3, &p);
+                let p5 = point_add(&curve, &p4, &p);
+                if p5 == BinaryPoint::Infinity && p3 != BinaryPoint::Infinity && p4 != BinaryPoint::Infinity {
+                    found = Some((p, q));
+                    break 'outer;
+                }
+            }
+        }
+        let (p, q) = found.expect("order-five point on scaled curve");
+        let image = |a: &BigInt, b: &BigInt| -> Option<F2mElement> {
+            let mut ap = BinaryPoint::Infinity;
+            let mut cur = p.clone();
+            let mut k = a.magnitude().clone();
+            while k > BigUint::zero() {
+                if (&k & BigUint::one()) == BigUint::one() { ap = point_add(&curve, &ap, &cur); }
+                cur = point_add(&curve, &cur, &cur);
+                k >>= 1u32;
+            }
+            if a.sign() == num_bigint::Sign::Minus { ap = crate::binary_ecc::curve::point_neg(&ap); }
+            let mut bq = BinaryPoint::Infinity;
+            let mut curq = q.clone();
+            let mut l = b.magnitude().clone();
+            while l > BigUint::zero() {
+                if (&l & BigUint::one()) == BigUint::one() { bq = point_add(&curve, &bq, &curq); }
+                curq = point_add(&curve, &curq, &curq);
+                l >>= 1u32;
+            }
+            if b.sign() == num_bigint::Sign::Minus { bq = crate::binary_ecc::curve::point_neg(&bq); }
+            match point_add(&curve, &ap, &bq) {
+                BinaryPoint::Infinity => None,
+                BinaryPoint::Affine { x, .. } => Some(x),
+            }
+        };
+        let cols = build_shifted_columns(1, 3, image).unwrap();
+        assert_eq!(cols.s0, 2);
+        let data = build_family_chart_data(ctx, &curve, &p, &q, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let y0: Vec<F2mElement> = data.columns_xy.iter().map(|(_, y)| y.clone()).collect();
+        let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, p, q);
+        let external = external_column_bases(ctx, &mut enet, &cols).unwrap();
+        let chain5 = split_odd_digit_chain(&BigUint::from(5u8), cols.b);
+        let edges5 = build_edge_terms(&cols, cols.d, &chain5, false).unwrap();
+
+        // Project recovery at a given series length.
+        let project_at = |edges: &[AffineEdgeTerm], n: u64, len: usize| -> Option<F2mElement> {
+            let bx = DigitBox { ell: 0, len_ell: n, fixed_high: vec![], axes: vec![n] };
+            let anchor = solve_anchor_series(ctx, &data.marks[0], &target, len).ok()?;
+            let ys = build_family_branch_ordinates(ctx, &data, &anchor, &data.marks[0].zeta, len).ok()?;
+            let direct = family_branch_box_values(ctx, &data, &anchor, edges, &bx, len, &external).ok()?;
+            project_recover_at_one(ctx, &y0, &ys, &direct, len).ok()
+        };
+        // System recovery at degree k (series length 2k+1).
+        let system_at = |edges: &[AffineEdgeTerm], n: u64, k: usize| -> Option<F2mElement> {
+            let len = 2 * k + 1;
+            let bx = DigitBox { ell: 0, len_ell: n, fixed_high: vec![], axes: vec![n] };
+            let anchor = solve_anchor_series(ctx, &data.marks[0], &target, len).ok()?;
+            let ys = build_family_branch_ordinates(ctx, &data, &anchor, &data.marks[0].zeta, len).ok()?;
+            let direct = family_branch_box_values(ctx, &data, &anchor, edges, &bx, len, &external).ok()?;
+            system_evaluate(ctx, &y0, &ys, &direct, k).ok()
+        };
+
+        // (n, reference length, search range for k)
+        let configs: &[(u64, usize, usize, usize)] = &[
+            (2, 151, 15, 45),
+            (3, 161, 15, 45),
+            (4, 181, 15, 50),
+        ];
+        for &(n, len_ref, k_lo, k_hi) in configs {
+            let t0 = Instant::now();
+            // Converged reference value and its convergence check.
+            let v_ref = project_at(&edges5, n, len_ref);
+            let v_check = project_at(&edges5, n, len_ref - 30);
+            let converged = match (&v_ref, &v_check) {
+                (Some(a), Some(b)) => a == b,
+                _ => false,
+            };
+            println!(
+                "order5 n={n}: V*(len={len_ref})={} converged(len-30)={converged} ({}ms)",
+                v_ref.is_some(),
+                t0.elapsed().as_millis()
+            );
+            let v_star = match v_ref {
+                Some(v) => v,
+                None => {
+                    println!("order5 n={n}: reference failed, skipping");
+                    continue;
+                }
+            };
+            // Least degree with system(k) == V*, and persistence at k+5.
+            let mut found_k: Option<usize> = None;
+            for k in k_lo..=k_hi {
+                match system_at(&edges5, n, k) {
+                    Some(v) if v == v_star => {
+                        if found_k.is_none() {
+                            found_k = Some(k);
+                            println!("order5 n={n}: MIN system degree vs V* = {k} (len={})", 2 * k + 1);
+                        }
+                    }
+                    _ => {
+                        if let Some(fk) = found_k {
+                            if k == fk + 5 {
+                                println!("order5 n={n}: agreement at k+5={} broken", fk + 5);
+                            }
+                        }
+                    }
+                }
+            }
+            if found_k.is_none() {
+                println!("order5 n={n}: NO system degree in [{k_lo},{k_hi}] equals V*");
+            }
+            println!("order5 n={n}: total {}ms", t0.elapsed().as_millis());
+        }
+    }
+
+    /// Minimum-degree search against the converged reference value, extending
+    /// `edge_box_height_reference_measurement` downward and to order 1.
+    /// The reference run found the order-5 n=2 minimum at the search lower
+    /// bound (k=15), so the true minimum may be lower; and the agreement
+    /// criterion's order-1 numbers (n=5,6,7 -> 13,18,22) may lag the system
+    /// criterion just as they lagged for order 5 (agreement 18 vs reference
+    /// 15 vs the reverted "35").  For each configuration: V* = Project at a
+    /// high length (with a convergence check), then the least degree k with
+    /// `system_evaluate(k)` equal to V*.  Run with
+    /// `cargo test --release --lib edge_box_height_min_degree_search -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn edge_box_height_min_degree_search() {
+        use std::time::Instant;
+        use crate::binary_ecc::curve::{point_add, BinaryCurve, BinaryPoint};
+        use crate::cryptanalysis::ecc2k130_l12_columns::build_shifted_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digits::split_odd_digit_chain;
+        use crate::cryptanalysis::ecc2k130_l12_edges::build_edge_terms;
+        use num_traits::One;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let b_el = F2mElement::from_biguint(&BigUint::from(2u8), 8);
+        let curve = BinaryCurve {
+            m: 8,
+            irreducible: irr.clone(),
+            a: F2mElement::zero(8),
+            b: b_el.clone(),
+            generator: BinaryPoint::Infinity,
+            order: BigUint::zero(),
+            cofactor: BigUint::from(1u8),
+        };
+        let mut found = None;
+        'outer: for xi in 1u64..256 {
+            let x = F2mElement::from_biguint(&BigUint::from(xi), 8);
+            let x2 = ctx.square(&x);
+            for yi in 0u64..256 {
+                let y = F2mElement::from_biguint(&BigUint::from(yi), 8);
+                let lhs = ctx.add(&ctx.square(&y), &ctx.mul(&x, &y));
+                let rhs = ctx.add(&ctx.mul(&x2, &x), &b_el);
+                if lhs != rhs { continue; }
+                let p = BinaryPoint::Affine { x: x.clone(), y: y.clone() };
+                let q = point_add(&curve, &p, &p);
+                if q == BinaryPoint::Infinity { continue; }
+                if let BinaryPoint::Affine { x: qx, .. } = &q {
+                    if qx.is_zero() || qx == &x { continue; }
+                }
+                let p3 = point_add(&curve, &q, &p);
+                let p4 = point_add(&curve, &p3, &p);
+                let p5 = point_add(&curve, &p4, &p);
+                if p5 == BinaryPoint::Infinity && p3 != BinaryPoint::Infinity && p4 != BinaryPoint::Infinity {
+                    found = Some((p, q));
+                    break 'outer;
+                }
+            }
+        }
+        let (p, q) = found.expect("order-five point on scaled curve");
+        let image = |a: &BigInt, b: &BigInt| -> Option<F2mElement> {
+            let mut ap = BinaryPoint::Infinity;
+            let mut cur = p.clone();
+            let mut k = a.magnitude().clone();
+            while k > BigUint::zero() {
+                if (&k & BigUint::one()) == BigUint::one() { ap = point_add(&curve, &ap, &cur); }
+                cur = point_add(&curve, &cur, &cur);
+                k >>= 1u32;
+            }
+            if a.sign() == num_bigint::Sign::Minus { ap = crate::binary_ecc::curve::point_neg(&ap); }
+            let mut bq = BinaryPoint::Infinity;
+            let mut curq = q.clone();
+            let mut l = b.magnitude().clone();
+            while l > BigUint::zero() {
+                if (&l & BigUint::one()) == BigUint::one() { bq = point_add(&curve, &bq, &curq); }
+                curq = point_add(&curve, &curq, &curq);
+                l >>= 1u32;
+            }
+            if b.sign() == num_bigint::Sign::Minus { bq = crate::binary_ecc::curve::point_neg(&bq); }
+            match point_add(&curve, &ap, &bq) {
+                BinaryPoint::Infinity => None,
+                BinaryPoint::Affine { x, .. } => Some(x),
+            }
+        };
+        let cols = build_shifted_columns(1, 3, image).unwrap();
+        assert_eq!(cols.s0, 2);
+        let data = build_family_chart_data(ctx, &curve, &p, &q, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let y0: Vec<F2mElement> = data.columns_xy.iter().map(|(_, y)| y.clone()).collect();
+        let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, p, q);
+        let external = external_column_bases(ctx, &mut enet, &cols).unwrap();
+        let chain1 = split_odd_digit_chain(&BigUint::from(1u8), cols.b);
+        let edges1 = build_edge_terms(&cols, cols.d, &chain1, false).unwrap();
+        let chain5 = split_odd_digit_chain(&BigUint::from(5u8), cols.b);
+        let edges5 = build_edge_terms(&cols, cols.d, &chain5, false).unwrap();
+
+        let project_at = |edges: &[AffineEdgeTerm], n: u64, len: usize| -> Option<F2mElement> {
+            let bx = DigitBox { ell: 0, len_ell: n, fixed_high: vec![], axes: vec![n] };
+            let anchor = solve_anchor_series(ctx, &data.marks[0], &target, len).ok()?;
+            let ys = build_family_branch_ordinates(ctx, &data, &anchor, &data.marks[0].zeta, len).ok()?;
+            let direct = family_branch_box_values(ctx, &data, &anchor, edges, &bx, len, &external).ok()?;
+            project_recover_at_one(ctx, &y0, &ys, &direct, len).ok()
+        };
+        let system_at = |edges: &[AffineEdgeTerm], n: u64, k: usize| -> Option<F2mElement> {
+            let len = 2 * k + 1;
+            let bx = DigitBox { ell: 0, len_ell: n, fixed_high: vec![], axes: vec![n] };
+            let anchor = solve_anchor_series(ctx, &data.marks[0], &target, len).ok()?;
+            let ys = build_family_branch_ordinates(ctx, &data, &anchor, &data.marks[0].zeta, len).ok()?;
+            let direct = family_branch_box_values(ctx, &data, &anchor, edges, &bx, len, &external).ok()?;
+            system_evaluate(ctx, &y0, &ys, &direct, k).ok()
+        };
+
+        // Least degree k with system(k) == V*, searching k from 1.
+        let min_degree_vs_ref = |edges: &[AffineEdgeTerm], n: u64, v_star: &F2mElement,
+                                 k_hi: usize| -> Option<usize> {
+            for k in 1..=k_hi {
+                if let Some(v) = system_at(edges, n, k) {
+                    if v == *v_star {
+                        return Some(k);
+                    }
+                }
+            }
+            None
+        };
+
+        // Part 1: order-5 n=2, extended downward from the reference bound 15.
+        {
+            let t0 = Instant::now();
+            let v_ref = project_at(&edges5, 2, 151);
+            let v_check = project_at(&edges5, 2, 121);
+            let converged = match (&v_ref, &v_check) { (Some(a), Some(b)) => a == b, _ => false };
+            println!("order5 n=2: V*(151) converged={converged} ({}ms)", t0.elapsed().as_millis());
+            if let Some(v) = v_ref {
+                match min_degree_vs_ref(&edges5, 2, &v, 15) {
+                    Some(k) => println!("order5 n=2: MIN degree vs V* (k=1..15) = {k}"),
+                    None => println!("order5 n=2: no degree in [1,15] equals V*"),
+                }
+            }
+        }
+        // Part 2: order-1 reference checks for n=5,6,7.
+        for (n, len_ref, k_hi) in [(5u64, 41usize, 25usize), (6, 51, 30), (7, 61, 35)] {
+            let t0 = Instant::now();
+            let v_ref = project_at(&edges1, n, len_ref);
+            let v_check = project_at(&edges1, n, len_ref - 10);
+            let converged = match (&v_ref, &v_check) { (Some(a), Some(b)) => a == b, _ => false };
+            println!("order1 n={n}: V*(len={len_ref}) converged={converged} ({}ms)",
+                t0.elapsed().as_millis());
+            if let Some(v) = v_ref {
+                match min_degree_vs_ref(&edges1, n, &v, k_hi) {
+                    Some(k) => println!("order1 n={n}: MIN degree vs V* = {k} (agreement criterion said {})",
+                        match n { 5 => 13, 6 => 18, _ => 22 }),
+                    None => println!("order1 n={n}: no degree in [1,{k_hi}] equals V*"),
+                }
+            }
+        }
+    }
+
     #[test]
     fn profile_provider_builds_real_box_packed_terms_and_branch_bases() {
         let cols = build_ecc2k130_real_columns().unwrap();
