@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0708Z-prime-semaev-cp-tensor-r2",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 50,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -8447,6 +8447,29 @@
     },
     {
       "better": "lower",
+      "first": 87.17,
+      "latest": 87.17,
+      "latest_derived": {},
+      "metric": "p16381_b48_m4_direct_over_non_ic_mitm_ops_ratio",
+      "points": [
+        {
+          "commit": "67be81fcac82",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T0708Z-prime-semaev-cp-tensor-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SEMAEV-CP-TENSOR-20261221: M_3(x_R) has rank 3 on 21,449/21,449 rational targets and T_4(x_R) has 5x25 flattening rank 5 on 384/384 rational targets (and 1009/1009 in F_1009), ruling out low-rank CP separation (P1 confirmed). Across B in {8..48} (36 cells, 0 bijection mismatches, 0 F4 matrices), subproduct-tree multipoint stays pre-crossover (m=2 slope 2.0028, m=4 per-tuple -0.0393, P2 refuted), esym quotient Horner has m=4 per-tuple slope -0.8575 (3.57x slower than direct S_4 at B=48), and direct S_4 stays at 1.54 ops/signed-4-tuple (87.2x non-IC pair-table MITM at p=16381, B=48); falsifier did not fire; core Lean 4 SemaevSymmetry.lean (0 sorry) and Otto audit pass [pcc:unverified].",
+          "value": 87.17
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
       "first": 74638.0,
       "latest": 74638.0,
       "latest_derived": {},
@@ -9054,6 +9077,121 @@
       ],
       "problem": "ic:prime-split-graph-secant-lane1",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "semaev_m3_rational_full_rank3_fraction",
+      "points": [
+        {
+          "commit": "67be81fcac82",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 21449,
+          "record": "20261221T0708Z-prime-semaev-cp-tensor-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SEMAEV-CP-TENSOR-20261221: M_3(x_R) has rank 3 on 21,449/21,449 rational targets and T_4(x_R) has 5x25 flattening rank 5 on 384/384 rational targets (and 1009/1009 in F_1009), ruling out low-rank CP separation (P1 confirmed). Across B in {8..48} (36 cells, 0 bijection mismatches, 0 F4 matrices), subproduct-tree multipoint stays pre-crossover (m=2 slope 2.0028, m=4 per-tuple -0.0393, P2 refuted), esym quotient Horner has m=4 per-tuple slope -0.8575 (3.57x slower than direct S_4 at B=48), and direct S_4 stays at 1.54 ops/signed-4-tuple (87.2x non-IC pair-table MITM at p=16381, B=48); falsifier did not fire; core Lean 4 SemaevSymmetry.lean (0 sorry) and Otto audit pass [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": -0.228,
+      "latest": -0.228,
+      "latest_derived": {},
+      "metric": "semaev_m4_direct_per_tuple_slope_in_b",
+      "points": [
+        {
+          "commit": "67be81fcac82",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 18,
+          "record": "20261221T0708Z-prime-semaev-cp-tensor-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SEMAEV-CP-TENSOR-20261221: M_3(x_R) has rank 3 on 21,449/21,449 rational targets and T_4(x_R) has 5x25 flattening rank 5 on 384/384 rational targets (and 1009/1009 in F_1009), ruling out low-rank CP separation (P1 confirmed). Across B in {8..48} (36 cells, 0 bijection mismatches, 0 F4 matrices), subproduct-tree multipoint stays pre-crossover (m=2 slope 2.0028, m=4 per-tuple -0.0393, P2 refuted), esym quotient Horner has m=4 per-tuple slope -0.8575 (3.57x slower than direct S_4 at B=48), and direct S_4 stays at 1.54 ops/signed-4-tuple (87.2x non-IC pair-table MITM at p=16381, B=48); falsifier did not fire; core Lean 4 SemaevSymmetry.lean (0 sorry) and Otto audit pass [pcc:unverified].",
+          "value": -0.228
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": -0.8575,
+      "latest": -0.8575,
+      "latest_derived": {},
+      "metric": "semaev_m4_esym_horner_per_tuple_slope_in_b",
+      "points": [
+        {
+          "commit": "67be81fcac82",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 18,
+          "record": "20261221T0708Z-prime-semaev-cp-tensor-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SEMAEV-CP-TENSOR-20261221: M_3(x_R) has rank 3 on 21,449/21,449 rational targets and T_4(x_R) has 5x25 flattening rank 5 on 384/384 rational targets (and 1009/1009 in F_1009), ruling out low-rank CP separation (P1 confirmed). Across B in {8..48} (36 cells, 0 bijection mismatches, 0 F4 matrices), subproduct-tree multipoint stays pre-crossover (m=2 slope 2.0028, m=4 per-tuple -0.0393, P2 refuted), esym quotient Horner has m=4 per-tuple slope -0.8575 (3.57x slower than direct S_4 at B=48), and direct S_4 stays at 1.54 ops/signed-4-tuple (87.2x non-IC pair-table MITM at p=16381, B=48); falsifier did not fire; core Lean 4 SemaevSymmetry.lean (0 sorry) and Otto audit pass [pcc:unverified].",
+          "value": -0.8575
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": -0.0393,
+      "latest": -0.0393,
+      "latest_derived": {},
+      "metric": "semaev_m4_subproduct_per_tuple_slope_in_b",
+      "points": [
+        {
+          "commit": "67be81fcac82",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 18,
+          "record": "20261221T0708Z-prime-semaev-cp-tensor-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SEMAEV-CP-TENSOR-20261221: M_3(x_R) has rank 3 on 21,449/21,449 rational targets and T_4(x_R) has 5x25 flattening rank 5 on 384/384 rational targets (and 1009/1009 in F_1009), ruling out low-rank CP separation (P1 confirmed). Across B in {8..48} (36 cells, 0 bijection mismatches, 0 F4 matrices), subproduct-tree multipoint stays pre-crossover (m=2 slope 2.0028, m=4 per-tuple -0.0393, P2 refuted), esym quotient Horner has m=4 per-tuple slope -0.8575 (3.57x slower than direct S_4 at B=48), and direct S_4 stays at 1.54 ops/signed-4-tuple (87.2x non-IC pair-table MITM at p=16381, B=48); falsifier did not fire; core Lean 4 SemaevSymmetry.lean (0 sorry) and Otto audit pass [pcc:unverified].",
+          "value": -0.0393
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "semaev_t4_rational_flattening_rank5_fraction",
+      "points": [
+        {
+          "commit": "67be81fcac82",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 384,
+          "record": "20261221T0708Z-prime-semaev-cp-tensor-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SEMAEV-CP-TENSOR-20261221: M_3(x_R) has rank 3 on 21,449/21,449 rational targets and T_4(x_R) has 5x25 flattening rank 5 on 384/384 rational targets (and 1009/1009 in F_1009), ruling out low-rank CP separation (P1 confirmed). Across B in {8..48} (36 cells, 0 bijection mismatches, 0 F4 matrices), subproduct-tree multipoint stays pre-crossover (m=2 slope 2.0028, m=4 per-tuple -0.0393, P2 refuted), esym quotient Horner has m=4 per-tuple slope -0.8575 (3.57x slower than direct S_4 at B=48), and direct S_4 stays at 1.54 ops/signed-4-tuple (87.2x non-IC pair-table MITM at p=16381, B=48); falsifier did not fire; core Lean 4 SemaevSymmetry.lean (0 sorry) and Otto audit pass [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "ic:prime-split-graph-secant-lane1",
+      "unit": "ratio"
     },
     {
       "better": "higher",
