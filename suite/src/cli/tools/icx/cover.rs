@@ -38,6 +38,16 @@ pub struct CoverArgs {
     /// Translations x -> x + s to try per tower (Hess variation); 0 for none.
     #[arg(long, default_value_t = 0)]
     shifts: u64,
+    /// Möbius x-function candidates per tower and curve (Hess variation over
+    /// PGL2 cocycles, quartic base models included); 0 for none.
+    #[arg(long, default_value_t = 0)]
+    mobius: usize,
+    /// Isogeny walk: largest prime degree (2, 3, 5 or 7); 0 for none.
+    #[arg(long, default_value_t = 0)]
+    isogeny_max_prime: u32,
+    /// Isogeny walk depth (breadth first from the input curve).
+    #[arg(long, default_value_t = 1)]
+    isogeny_depth: u32,
     /// Point-counting work cap for the L-polynomial checks (0 skips them).
     #[arg(long, default_value_t = DEFAULT_COUNT_WORK)]
     max_count_work: u128,
@@ -129,6 +139,9 @@ pub fn run(args: &CoverArgs) -> Result<Value, String> {
             mode,
             first_only: args.first,
             shifts: args.shifts,
+            mobius: args.mobius,
+            isogeny_max_prime: args.isogeny_max_prime,
+            isogeny_depth: args.isogeny_depth,
             max_work: args.max_count_work,
         },
     )
@@ -163,7 +176,7 @@ pub fn display(report: &Value) {
     if let Some(ds) = report["descents"].as_array() {
         for d in ds {
             println!(
-                "descent n={} : m={} r={} genus={} hyperelliptic={} kani_rosen_ok={} res_e_divides={} gap_bits={:.2}",
+                "descent n={} : m={} r={} genus={} hyperelliptic={} kani_rosen_ok={} res_e_divides={} L_fq_divisible={} L_fq_lift_ok={} x={} path_len={} gap_bits={:.2}",
                 d["n"],
                 d["magic_number"],
                 d["branch_points"],
@@ -171,7 +184,41 @@ pub fn display(report: &Value) {
                 d["hyperelliptic"],
                 d["kani_rosen_consistent"],
                 d["res_e_divides"],
+                d["res_e_divides_fq"],
+                d["l_poly_k_consistent"],
+                d["x_function"],
+                d["isogeny_path"].as_array().map_or(0, |a| a.len()),
                 d["ledger"]["gap_bits"].as_f64().unwrap_or(f64::NAN)
+            );
+            if let Some(l) = d["l_poly_c_over_fq"].as_array() {
+                println!(
+                    "    L_{{C/F_q}} = {l:?}  #Jac(C)(F_q) = {}",
+                    d["jac_order_fq"]
+                );
+            }
+        }
+    }
+    if let Some(ms) = report["mobius_rows"].as_array() {
+        for pair in ms {
+            let rows = pair[1].as_array().map_or(0, |a| a.len());
+            let best = pair[1]
+                .as_array()
+                .and_then(|a| a.iter().filter_map(|r| r["genus"].as_u64()).min());
+            println!(
+                "mobius n={} : {} x-functions tried, lowest genus {:?}",
+                pair[0], rows, best
+            );
+        }
+    }
+    if let Some(is) = report["isogeny_rows"].as_array() {
+        for pair in is {
+            let rows = pair[1].as_array().map_or(0, |a| a.len());
+            let best = pair[1]
+                .as_array()
+                .and_then(|a| a.iter().filter_map(|r| r["genus"].as_u64()).min());
+            println!(
+                "isogenies n={} : {} curves visited, lowest Weierstrass-x genus {:?}",
+                pair[0], rows, best
             );
         }
     }

@@ -83,6 +83,21 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
+pub mod hess;
+pub mod twisted;
+pub mod velu;
+
+pub use hess::{Mobius, MobiusRow};
+pub use twisted::TwistedCounts;
+pub use velu::IsogenyStep;
+
+/// Fallback pseudo-random source for the deterministic parts of the search
+/// (polynomial factoring needs one; the results do not depend on it).
+fn search_rng() -> rand::rngs::StdRng {
+    use rand::SeedableRng;
+    rand::rngs::StdRng::seed_from_u64(0x5eed_c0de_5ea7_c400)
+}
+
 use num_bigint::{BigInt, BigUint};
 use num_traits::{One, Zero};
 use serde::Serialize;
@@ -577,9 +592,20 @@ pub struct KummerCore {
 pub const MAX_DESCENT_DEGREE: u32 = 12;
 
 /// Square classes, magic number and Riemann–Hurwitz genus of the descent of
-/// `E/K` along `F_q ⊂ K`, `[K : F_q] = n`.
+/// `E/K` along `F_q ⊂ K`, `[K : F_q] = n`, for the Weierstrass x-function.
 pub fn kummer_core(e_in: &EllipticInput, n: u32) -> Result<KummerCore, HgError> {
-    let f = &e_in.field;
+    kummer_core_poly(&e_in.field, &e_in.cubic, n)
+}
+
+/// [`kummer_core`] for an arbitrary squarefree base model `y² = G(x)` of
+/// degree 3 or 4 over `K` (a quartic model is `E` with another degree-2
+/// x-function, see [`hess`]).
+pub fn kummer_core_poly(f: &Fp, base: &Poly, n: u32) -> Result<KummerCore, HgError> {
+    if !matches!(base.degree(), Some(3) | Some(4)) || !base.is_squarefree(f) {
+        return Err(HgError::BadCurve(
+            "base model must be squarefree of degree 3 or 4",
+        ));
+    }
     let k = f.degree();
     if n < 2 || !k.is_multiple_of(n) {
         return Err(HgError::Unsupported(
@@ -597,7 +623,7 @@ pub fn kummer_core(e_in: &EllipticInput, n: u32) -> Result<KummerCore, HgError> 
         .ok_or(HgError::Unsupported("q overflow"))?;
 
     // Conjugates (the orbit closes early when E is defined over a subfield).
-    let f0 = e_in.cubic.clone();
+    let f0 = base.clone();
     let mut conj = vec![f0.clone()];
     loop {
         let next = poly_frobenius(conj.last().unwrap(), f, q_base);
@@ -708,9 +734,15 @@ pub struct DescentCover {
     pub base_field_bits: f64,
     /// Number of distinct conjugate cubics (`n` unless `E` descends to a subfield).
     pub distinct_conjugates: u32,
-    /// `F` as used (after any shift), ascending hex coefficients.
+    /// The base model `G` as used (after any shift or Möbius change), ascending hex coefficients.
     pub cubic: Vec<String>,
-    /// Conjugate cubics `F_i`.
+    /// `deg G`: 3 for a Weierstrass x-function, 4 for a general degree-2 x-function.
+    pub base_degree: usize,
+    /// Which x-function produced the base model.
+    pub x_function: String,
+    /// Isogeny path from the input curve to the curve this descent covers (empty: the input itself).
+    pub isogeny_path: Vec<IsogenyStep>,
+    /// Conjugate models `G_i`.
     pub conjugates: Vec<Vec<String>>,
     pub magic_number: u32,
     pub branch_points: u32,
@@ -730,19 +762,53 @@ pub struct DescentCover {
     pub l_poly_e: Option<Vec<String>>,
     /// `L_E(T)^{n'} | L_{C'/K}(T)`.
     pub res_e_divides: Option<bool>,
+    /// `L_{C/F_q}(T)` from the twisted point counts of the descended curve
+    /// (see [`twisted`]); `None` when outside the work cap or unsupported.
+    pub l_poly_c_over_fq: Option<Vec<String>>,
+    /// `#C(F_{q^j})`, `j = 1..g`.
+    pub twisted_counts: Option<Vec<u64>>,
+    /// `#Jac(C)(F_q) = L_{C/F_q}(1)`.
+    pub jac_order_fq: Option<String>,
+    /// `L_E(T^{n}) | L_{C/F_q}(T)`: `Res_{K/F_q} E` is an isogeny factor of `Jac(C)`.
+    pub res_e_divides_fq: Option<bool>,
+    /// Lifting `L_{C/F_q}` to `K` reproduces the Kani–Rosen product `L_{C'/K}`.
+    pub l_poly_k_consistent: Option<bool>,
     pub ledger: CostLedger,
     pub notes: Vec<&'static str>,
 }
 
 /// The full descent profile: [`kummer_core`] plus quotient curves, Frobenius
-/// orbits, the hyperelliptic test and the L-polynomial checks.
+/// orbits, the hyperelliptic test and the L-polynomial checks, for the
+/// Weierstrass x-function of `E`.
 pub fn kummer_descent(
     e_in: &EllipticInput,
     n: u32,
     max_work: u128,
 ) -> Result<DescentCover, HgError> {
-    let f = &e_in.field;
-    let core = kummer_core(e_in, n)?;
+    kummer_descent_poly(
+        &e_in.field,
+        &e_in.cubic,
+        n,
+        max_work,
+        e_in.l_polynomial(max_work),
+        "weierstrass x".to_string(),
+        Vec::new(),
+    )
+}
+
+/// [`kummer_descent`] for a base model `G` of degree 3 or 4 (`E` with the
+/// x-function named by `x_function`, reached by `isogeny_path`), with
+/// `L_E` supplied by the caller (an isogeny invariant).
+pub fn kummer_descent_poly(
+    f: &Fp,
+    base: &Poly,
+    n: u32,
+    max_work: u128,
+    l_e: Option<Vec<BigInt>>,
+    x_function: String,
+    isogeny_path: Vec<IsogenyStep>,
+) -> Result<DescentCover, HgError> {
+    let core = kummer_core_poly(f, base, n)?;
     let q_base = core.q_base;
     let n_distinct = core.conjugates.len() as u32;
     let log2_q = (q_base as f64).log2();
@@ -799,7 +865,6 @@ pub fn kummer_descent(
         })
         .flatten();
 
-    let l_e = e_in.l_polynomial(max_work);
     let res_e_divides = match (&l_e, l_known) {
         (Some(le), true) => {
             let mut pow = vec![BigInt::one()];
@@ -813,7 +878,7 @@ pub fn kummer_descent(
 
     let mut notes = vec![
         "genus by Riemann-Hurwitz on the (Z/2)^m Kummer cover; Kani-Rosen sum checked",
-        "explicit descended model over F_q and L_{C/F_q} not emitted in this phase",
+        "explicit descended model over F_q not emitted; L_{C/F_q} comes from twisted counts when within the work cap",
     ];
     if n_distinct < n {
         notes.push("E is defined over a proper subfield of K: fewer than n distinct conjugates");
@@ -832,12 +897,35 @@ pub fn kummer_descent(
         );
     }
     let genus = core.genus;
+    // L_{C/F_q} from the twisted counts, and its two cross-checks.
+    let twisted = if genus >= 1 && max_work > 0 {
+        twisted::descended_l_poly(f, &core.conjugates, q_base, n, genus, max_work)?
+    } else {
+        None
+    };
+    let res_e_divides_fq = match (&twisted, &l_e) {
+        (Some(t), Some(le)) => {
+            let spread = twisted::spread(le, n);
+            Some(zpoly_div_exact(&t.l_poly, &spread).is_some())
+        }
+        _ => None,
+    };
+    let l_poly_k_consistent = match (&twisted, l_known) {
+        (Some(t), true) => Some(crate::highgenus::zeta::lift_l_poly(&t.l_poly, n) == l_total),
+        _ => None,
+    };
+    if twisted.is_some() {
+        notes.push("L_{C/F_q} from twisted point counts of the normalized fibre product (no explicit F_q model)");
+    }
     Ok(DescentCover {
         family: "frobenius_fibre_product_kummer_descent",
         n,
         base_field_bits: log2_q,
         distinct_conjugates: n_distinct,
-        cubic: poly_hex(&e_in.cubic),
+        cubic: poly_hex(base),
+        base_degree: base.degree().unwrap_or(0),
+        x_function,
+        isogeny_path,
         conjugates: core.conjugates.iter().map(poly_hex).collect(),
         magic_number: m,
         branch_points: core.branch_points,
@@ -855,9 +943,207 @@ pub fn kummer_descent(
         l_poly_c_over_k: if l_known { Some(zpoly_strings(&l_total)) } else { None },
         l_poly_e: l_e.as_deref().map(zpoly_strings),
         res_e_divides,
+        l_poly_c_over_fq: twisted.as_ref().map(|t| zpoly_strings(&t.l_poly)),
+        twisted_counts: twisted.as_ref().map(|t| t.counts.clone()),
+        jac_order_fq: twisted.as_ref().map(|t| t.jac_order_fq.to_string()),
+        res_e_divides_fq,
+        l_poly_k_consistent,
         ledger: CostLedger::new(genus, n_distinct, log2_q, IcModel::Hyperelliptic),
         notes,
     })
+}
+
+/// Hess's x-function variation over Möbius cocycles (see [`hess`]): every
+/// candidate `ν` from identifications of `K`-rational branch points of `E`
+/// with those of `E^σ`, solved to a base model `G = den(θ)⁴ F(θ(x'))` and
+/// priced by the genus oracle. Returns the rows and the full descent of
+/// the best (lowest-genus, `≥ 2` preferred) base model.
+pub fn mobius_search(
+    e_in: &EllipticInput,
+    n: u32,
+    max_candidates: usize,
+    max_work: u128,
+) -> Result<(Vec<MobiusRow>, Option<DescentCover>, &'static str), HgError> {
+    let f = &e_in.field;
+    let k = f.degree();
+    if n < 2 || !k.is_multiple_of(n) {
+        return Err(HgError::Unsupported(
+            "tower degree n must divide k with n >= 2",
+        ));
+    }
+    let p = f.p_u64().ok_or(HgError::Unsupported("p must fit u64"))?;
+    let q = p
+        .checked_pow(k / n)
+        .ok_or(HgError::Unsupported("q overflow"))?;
+    let (cands, note) = hess::candidate_cocycles(&e_in.cubic, f, q, max_candidates.max(1));
+    let mut rows = Vec::new();
+    let mut best: Option<(u32, Poly, String)> = None;
+    for (nu, ids) in cands {
+        let Some((theta, g)) = hess::base_model_for_cocycle(&e_in.cubic, &nu, f, q, n)? else {
+            continue;
+        };
+        let core = kummer_core_poly(f, &g, n)?;
+        let row = MobiusRow {
+            theta: theta.hex(f),
+            cocycle: nu.hex(f),
+            identifications: ids
+                .iter()
+                .map(|(a, b)| (hess::p1_hex(*a, f), hess::p1_hex(*b, f)))
+                .collect(),
+            base_model: poly_hex(&g),
+            base_degree: g.degree().unwrap_or(0),
+            magic_number: core.magic_number,
+            branch_points: core.branch_points,
+            genus: core.genus,
+        };
+        let better = match &best {
+            None => true,
+            Some((bg, _, _)) => {
+                // Prefer a genus ≥ 2 (a genus-1 "descent" is E over a subfield).
+                (core.genus >= 2 && (*bg < 2 || core.genus < *bg)) || (*bg < 2 && core.genus < *bg)
+            }
+        };
+        if better {
+            let label = format!("mobius theta=[{}]", row.theta.join(","));
+            best = Some((core.genus, g.clone(), label));
+        }
+        rows.push(row);
+    }
+    rows.sort_by_key(|r| r.genus);
+    let subfield_input = kummer_core(e_in, n)?.conjugates.len() < n as usize;
+    let d = match best {
+        Some((_, g, label)) => {
+            let mut d = kummer_descent_poly(
+                f,
+                &g,
+                n,
+                max_work,
+                e_in.l_polynomial(max_work),
+                label,
+                Vec::new(),
+            )?;
+            if subfield_input {
+                d.notes.push(
+                    "input curve is defined over a proper subfield: this x-function covers E(K), a larger group than the input's E over the subfield",
+                );
+            }
+            Some(d)
+        }
+        None => None,
+    };
+    Ok((rows, d, note))
+}
+
+/// One curve of the isogeny walk and its descent genus (Weierstrass
+/// x-function, and the best Möbius x-function when `mobius > 0`).
+#[derive(Clone, Debug, Serialize)]
+pub struct IsogenyRow {
+    pub path: Vec<IsogenyStep>,
+    pub cubic: Vec<String>,
+    pub j_invariant: Option<String>,
+    pub magic_number: u32,
+    pub branch_points: u32,
+    pub genus: u32,
+    /// Lowest genus over the Möbius candidates, when they were tried.
+    pub mobius_genus: Option<u32>,
+}
+
+/// Walk the `K`-rational isogeny graph of `E` (primes `2, 3, 5, 7` up to
+/// `max_prime`, breadth first to `depth`) and price the descent of every
+/// curve met. The DLP transfers along every step, so the cheapest cover in
+/// the class is the one that counts. Returns the rows and the full descent
+/// of the best curve and x-function found off the input curve.
+pub fn isogeny_search(
+    e_in: &EllipticInput,
+    n: u32,
+    max_prime: u32,
+    depth: u32,
+    mobius: usize,
+    max_work: u128,
+) -> Result<(Vec<IsogenyRow>, Option<DescentCover>), HgError> {
+    let f = &e_in.field;
+    let k = f.degree();
+    if n < 2 || !k.is_multiple_of(n) {
+        return Err(HgError::Unsupported(
+            "tower degree n must divide k with n >= 2",
+        ));
+    }
+    let p = f.p_u64().ok_or(HgError::Unsupported("p must fit u64"))?;
+    let q = p
+        .checked_pow(k / n)
+        .ok_or(HgError::Unsupported("q overflow"))?;
+    let primes: Vec<u32> = [2u32, 3, 5, 7]
+        .into_iter()
+        .filter(|&l| l <= max_prime)
+        .collect();
+    let mut rng = search_rng();
+    let mut seen: HashSet<(Fe, Fe)> = HashSet::new();
+    seen.insert(velu::short_weierstrass(&e_in.cubic, f));
+    let mut frontier: Vec<(Vec<IsogenyStep>, Poly)> = vec![(Vec::new(), e_in.cubic.clone())];
+    let mut rows = Vec::new();
+    let mut best: Option<(u32, Poly, String, Vec<IsogenyStep>)> = None;
+    let l_e = e_in.l_polynomial(max_work);
+    for _level in 0..depth {
+        let mut next = Vec::new();
+        for (path, cubic) in &frontier {
+            for (step, c2) in velu::neighbours(cubic, f, &primes, &mut rng)? {
+                let key = velu::short_weierstrass(&c2, f);
+                if !seen.insert(key) {
+                    continue;
+                }
+                let mut path2 = path.clone();
+                path2.push(step);
+                let core = kummer_core_poly(f, &c2, n)?;
+                let mut cand: Vec<(u32, Poly, String)> =
+                    vec![(core.genus, c2.clone(), "weierstrass x".to_string())];
+                let mut mobius_genus = None;
+                if mobius > 0 {
+                    let (cands, _) = hess::candidate_cocycles(&c2, f, q, mobius);
+                    for (nu, _) in cands {
+                        if let Some((theta, g)) = hess::base_model_for_cocycle(&c2, &nu, f, q, n)? {
+                            let cg = kummer_core_poly(f, &g, n)?.genus;
+                            mobius_genus = Some(mobius_genus.map_or(cg, |m: u32| m.min(cg)));
+                            cand.push((
+                                cg,
+                                g,
+                                format!("mobius theta=[{}]", theta.hex(f).join(",")),
+                            ));
+                        }
+                    }
+                }
+                for (g, model, label) in cand {
+                    let better = match &best {
+                        None => g >= 2,
+                        Some((bg, _, _, _)) => g >= 2 && g < *bg,
+                    };
+                    if better {
+                        best = Some((g, model, label, path2.clone()));
+                    }
+                }
+                rows.push(IsogenyRow {
+                    path: path2.clone(),
+                    cubic: poly_hex(&c2),
+                    j_invariant: velu::j_invariant(&c2, f).map(fe_hex),
+                    magic_number: core.magic_number,
+                    branch_points: core.branch_points,
+                    genus: core.genus,
+                    mobius_genus,
+                });
+                next.push((path2, c2));
+            }
+        }
+        frontier = next;
+        if frontier.is_empty() {
+            break;
+        }
+    }
+    let d = match best {
+        Some((_, model, label, path)) => Some(kummer_descent_poly(
+            f, &model, n, max_work, l_e, label, path,
+        )?),
+        None => None,
+    };
+    Ok((rows, d))
 }
 
 /// One translation `x ↦ x + s` and the descent genus it gives.
@@ -922,7 +1208,16 @@ pub fn shift_search(
     }
     rows.sort_by_key(|r| r.genus);
     let (_, s) = best.ok_or(HgError::Unsupported("no shift tried"))?;
-    let d = kummer_descent(&e_in.shifted(s), n, max_work)?;
+    let shifted = e_in.shifted(s);
+    let d = kummer_descent_poly(
+        f,
+        &shifted.cubic,
+        n,
+        max_work,
+        e_in.l_polynomial(max_work),
+        format!("x + {}", fe_hex(s)),
+        Vec::new(),
+    )?;
     Ok((rows, d))
 }
 
@@ -1022,6 +1317,10 @@ pub struct SearchReport {
     pub descents_outside_bound: Vec<(u32, u32)>,
     /// Per tower, the shift rows when a shift search ran: `(n, rows)`.
     pub shift_rows: Vec<(u32, Vec<ShiftRow>)>,
+    /// Per tower, the Möbius x-function rows when that search ran.
+    pub mobius_rows: Vec<(u32, Vec<MobiusRow>)>,
+    /// Per tower, the isogeny-walk rows when that search ran.
+    pub isogeny_rows: Vec<(u32, Vec<IsogenyRow>)>,
     pub first_found_genus: Option<u32>,
     pub notes: Vec<&'static str>,
 }
@@ -1035,6 +1334,12 @@ pub struct SearchOptions {
     pub first_only: bool,
     /// Translations `x ↦ x + s` to try per tower (0: none).
     pub shifts: u64,
+    /// Möbius cocycle candidates to try per tower and curve (0: none).
+    pub mobius: usize,
+    /// Isogeny walk: largest prime degree (0: none; 2, 3, 5 or 7).
+    pub isogeny_max_prime: u32,
+    /// Isogeny walk depth.
+    pub isogeny_depth: u32,
     pub max_work: u128,
 }
 
@@ -1049,6 +1354,8 @@ pub fn search(e_in: &EllipticInput, opt: SearchOptions) -> Result<SearchReport, 
         descents: Vec::new(),
         descents_outside_bound: Vec::new(),
         shift_rows: Vec::new(),
+        mobius_rows: Vec::new(),
+        isogeny_rows: Vec::new(),
         first_found_genus: None,
         notes: vec![
             "same-field covers enlarge the group: their IC exponent 2-2/g never reaches rho's 1/2",
@@ -1064,20 +1371,55 @@ pub fn search(e_in: &EllipticInput, opt: SearchOptions) -> Result<SearchReport, 
             // The genus oracle alone decides the bound; the full descent
             // (quotients, orbits, point counts) runs only inside it.
             let in_bound = |g: u32| (2..=opt.genus_max).contains(&g);
+            // Candidates: the Weierstrass x-function, then each variation
+            // that was asked for; the lowest genus >= 2 is reported in full.
+            let mut candidates: Vec<DescentCover> = Vec::new();
+            let mut genera_seen: Vec<u32> = Vec::new();
             if opt.shifts > 0 {
                 let (rows, d) = shift_search(e_in, n, opt.shifts, opt.max_work)?;
                 report.shift_rows.push((n, rows));
-                if in_bound(d.genus) {
-                    report.descents.push(d);
-                } else {
-                    report.descents_outside_bound.push((n, d.genus));
-                }
+                genera_seen.push(d.genus);
+                candidates.push(d);
             } else {
                 let core = kummer_core(e_in, n)?;
+                genera_seen.push(core.genus);
                 if in_bound(core.genus) {
-                    report.descents.push(kummer_descent(e_in, n, opt.max_work)?);
-                } else {
-                    report.descents_outside_bound.push((n, core.genus));
+                    candidates.push(kummer_descent(e_in, n, opt.max_work)?);
+                }
+            }
+            if opt.mobius > 0 {
+                let (rows, d, note) = mobius_search(e_in, n, opt.mobius, opt.max_work)?;
+                if !report.notes.contains(&note) {
+                    report.notes.push(note);
+                }
+                report.mobius_rows.push((n, rows));
+                if let Some(d) = d {
+                    genera_seen.push(d.genus);
+                    candidates.push(d);
+                }
+            }
+            if opt.isogeny_depth > 0 && opt.isogeny_max_prime >= 2 {
+                let (rows, d) = isogeny_search(
+                    e_in,
+                    n,
+                    opt.isogeny_max_prime,
+                    opt.isogeny_depth,
+                    opt.mobius,
+                    opt.max_work,
+                )?;
+                report.isogeny_rows.push((n, rows));
+                if let Some(d) = d {
+                    genera_seen.push(d.genus);
+                    candidates.push(d);
+                }
+            }
+            candidates.retain(|d| in_bound(d.genus));
+            candidates.sort_by_key(|d| d.genus);
+            match candidates.into_iter().next() {
+                Some(d) => report.descents.push(d),
+                None => {
+                    let g = genera_seen.iter().copied().min().unwrap_or(0);
+                    report.descents_outside_bound.push((n, g));
                 }
             }
         }
@@ -1390,6 +1732,9 @@ mod tests {
             mode: Mode::All,
             first_only: false,
             shifts: 0,
+            mobius: 0,
+            isogeny_max_prime: 0,
+            isogeny_depth: 0,
             max_work: DEFAULT_COUNT_WORK,
         };
         let r = search(&e, opt).unwrap();
@@ -1407,6 +1752,9 @@ mod tests {
                 mode: Mode::Descent,
                 first_only: true,
                 shifts: 0,
+                mobius: 0,
+                isogeny_max_prime: 0,
+                isogeny_depth: 0,
                 max_work: 0,
             },
         )
@@ -1453,5 +1801,187 @@ mod tests {
             assert_eq!(r.n * r.l, 8);
             assert!(r.magic_number >= 1 && r.magic_number <= r.n);
         }
+    }
+
+    #[test]
+    fn scholten_descended_l_polynomial_is_l_e_of_t_cubed() {
+        // Jac(C) ~ Res_{K/F_q} E for the Scholten curve, so L_{C/F_q}(T) = L_E(T^3),
+        // #Jac(C)(F_q) = #E(K), and the lift to K is the Kani–Rosen product.
+        for p in [5u64, 7, 11] {
+            let e = scholten(p);
+            let d = kummer_descent(&e, 3, DEFAULT_COUNT_WORK).unwrap();
+            let l_fq = d
+                .l_poly_c_over_fq
+                .clone()
+                .expect("twisted counts within work cap");
+            let l_e = d.l_poly_e.clone().unwrap();
+            assert_eq!(l_fq.len(), 7, "{p}");
+            let mut spread = vec!["0".to_string(); 7];
+            spread[0] = l_e[0].clone();
+            spread[3] = l_e[1].clone();
+            spread[6] = l_e[2].clone();
+            assert_eq!(l_fq, spread, "p = {p}");
+            assert_eq!(d.res_e_divides_fq, Some(true));
+            assert_eq!(d.l_poly_k_consistent, Some(true));
+            let counts = d.twisted_counts.clone().unwrap();
+            assert_eq!(counts[0], p + 1, "#C(F_q) = #P^1(F_q) + (traceless)");
+            assert_eq!(counts[1], p * p + 1);
+            assert_eq!(
+                d.jac_order_fq.as_deref(),
+                Some(e.order(DEFAULT_COUNT_WORK).unwrap().to_string().as_str())
+            );
+        }
+    }
+
+    #[test]
+    fn quadratic_descent_l_polynomial_lifts_to_the_kani_rosen_product() {
+        // n = 2, genus r − 3: L_{C/F_q} from twisted counts must lift to L_{C'/K}
+        // and be divisible by L_E(T^2); negative control: a perturbed conjugate
+        // breaks both (the counts then are not a curve's, or lift elsewhere).
+        let mut checked = 0;
+        for b in 7..40u64 {
+            let Ok(e) = EllipticInput::new(7, 2, 2, b) else {
+                continue;
+            };
+            let d = kummer_descent(&e, 2, DEFAULT_COUNT_WORK).unwrap();
+            if d.distinct_conjugates < 2 || d.l_poly_c_over_k.is_none() {
+                continue;
+            }
+            assert_eq!(d.l_poly_k_consistent, Some(true), "b = {b}: {d:?}");
+            assert_eq!(d.res_e_divides_fq, Some(true), "b = {b}");
+            checked += 1;
+        }
+        assert!(checked >= 5, "{checked}");
+        // Negative control: conjugates that are not a Frobenius orbit.
+        let e = EllipticInput::new(7, 2, 2, 9).unwrap();
+        let core = kummer_core(&e, 2).unwrap();
+        let mut bad = core.conjugates.clone();
+        bad[1] = e.shifted(e.field.element(3)).cubic;
+        let r = twisted::descended_l_poly(&e.field, &bad, 7, 2, core.genus, 1 << 30);
+        let lifted_matches = match r {
+            Ok(Some(t)) => {
+                let d = kummer_descent(&e, 2, DEFAULT_COUNT_WORK).unwrap();
+                Some(zpoly_strings(&crate::highgenus::zeta::lift_l_poly(
+                    &t.l_poly, 2,
+                ))) == d.l_poly_c_over_k
+            }
+            _ => false,
+        };
+        assert!(!lifted_matches);
+    }
+
+    #[test]
+    fn mobius_search_recovers_the_scholten_x_function() {
+        // The short-Weierstrass model of the Scholten form has genus 13; a
+        // Möbius change of x-function (here a translation, found as the cocycle
+        // fixed by three branch-point identifications) brings it back to 3.
+        let e = scholten(7);
+        let f = &e.field;
+        let third = f.inv(f.reduce_u64(3)).unwrap();
+        let s = f.mul(e.cubic.coeff(2), third);
+        let sw = e.shifted(f.neg(s));
+        assert!(kummer_core(&sw, 3).unwrap().genus > 3);
+        let (rows, best, _) = mobius_search(&sw, 3, 1024, DEFAULT_COUNT_WORK).unwrap();
+        assert!(rows.iter().any(|r| r.genus == 3), "{rows:?}");
+        let best = best.unwrap();
+        assert_eq!(best.genus, 3);
+        assert!(best.x_function.starts_with("mobius"));
+        assert_eq!(best.res_e_divides, Some(true));
+        assert_eq!(best.res_e_divides_fq, Some(true));
+        // Quartic base models appear too (a root sent to infinity).
+        assert!(rows.iter().any(|r| r.base_degree == 4));
+        // The search through `search` picks it up inside the genus bound.
+        let r = search(
+            &sw,
+            SearchOptions {
+                genus_max: 9,
+                mode: Mode::Descent,
+                first_only: true,
+                shifts: 0,
+                mobius: 1024,
+                isogeny_max_prime: 0,
+                isogeny_depth: 0,
+                max_work: 0,
+            },
+        )
+        .unwrap();
+        assert_eq!(r.first_found_genus, Some(3));
+        assert_eq!(r.mobius_rows.len(), 1);
+    }
+
+    #[test]
+    fn isogeny_walk_prices_every_neighbour_and_keeps_the_order() {
+        // y² = x(x − 1)(x − 3) over F_{7^2}: full rational 2-torsion, three
+        // 2-isogenous curves at depth 1; each has #E' = #E and a descent genus.
+        let f = Fp::new_ext(&BigUint::from(7u64), 2).unwrap();
+        let c = Poly::from_fe(
+            vec![Fe::ZERO, f.element(3), f.neg(f.element(4)), Fe::ONE],
+            &f,
+        );
+        let e = EllipticInput::from_poly(f, c).unwrap();
+        let n_e = e.order(DEFAULT_COUNT_WORK).unwrap();
+        let (rows, best) = isogeny_search(&e, 2, 3, 2, 0, DEFAULT_COUNT_WORK).unwrap();
+        assert!(rows.len() >= 3, "{rows:?}");
+        assert!(
+            rows.iter()
+                .filter(|r| r.path.len() == 1 && r.path[0].ell == 2)
+                .count()
+                >= 3
+        );
+        for r in &rows {
+            assert_eq!(
+                r.genus,
+                r.branch_points.saturating_sub(3).max(1),
+                "n = 2: g = r - 3"
+            );
+        }
+        // The same neighbours, directly: every one keeps #E.
+        let mut rng = search_rng();
+        let nb = velu::neighbours(&e.cubic, &f, &[2, 3], &mut rng).unwrap();
+        // Rows are deduplicated by isomorphism class, so at most one per neighbour.
+        assert!(nb.len() >= rows.iter().filter(|r| r.path.len() == 1).count());
+        for (_, c) in nb {
+            let e2 = EllipticInput::from_poly(f, c).unwrap();
+            assert_eq!(e2.order(DEFAULT_COUNT_WORK).unwrap(), n_e);
+        }
+        if let Some(d) = best {
+            assert!(!d.isogeny_path.is_empty());
+            assert!(d.genus >= 2);
+            assert_eq!(d.res_e_divides, Some(true));
+        }
+    }
+
+    #[test]
+    fn isogeny_and_mobius_together_beat_translations_alone() {
+        // y² = x³ + x + 9 over F_{7^3}: every translation gives genus 9, the
+        // Möbius candidates of the curve itself give 9, its 2-isogenous
+        // neighbour's Weierstrass x gives 9, but a Möbius x-function on a
+        // curve two isogeny steps away gives genus 3 (found by the CLI scan
+        // recorded in the session log; pinned here as the Phase 2 control).
+        let e = EllipticInput::new(7, 3, 1, 9).unwrap();
+        let (_, shifted) = shift_search(&e, 3, 400, 0).unwrap();
+        assert_eq!(shifted.genus, 9);
+        let (_, mob, _) = mobius_search(&e, 3, 2048, 0).unwrap();
+        assert_eq!(mob.unwrap().genus, 9);
+        let r = search(
+            &e,
+            SearchOptions {
+                genus_max: 60,
+                mode: Mode::Descent,
+                first_only: true,
+                shifts: 0,
+                mobius: 2048,
+                isogeny_max_prime: 3,
+                isogeny_depth: 2,
+                max_work: 0,
+            },
+        )
+        .unwrap();
+        assert_eq!(r.first_found_genus, Some(3), "{:?}", r.isogeny_rows);
+        let d = &r.descents[0];
+        assert!(!d.isogeny_path.is_empty());
+        assert!(d.x_function.starts_with("mobius"));
+        assert_eq!(d.base_degree, 4);
+        assert!(d.kani_rosen_consistent);
     }
 }

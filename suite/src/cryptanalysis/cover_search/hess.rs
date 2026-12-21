@@ -1,0 +1,498 @@
+//! Hess's variation of the x-function for the Frobenius fibre product.
+//!
+//! The descent genus depends on the branch configuration of `(F, σ)`, and
+//! every degree-2 function on `E` is a Möbius transform `x' = μ(x)` of the
+//! Weierstrass `x`. With `θ = μ^{-1}` the base model becomes the quartic
+//! `G(x') = den(θ)⁴ · F(θ(x'))`, whose conjugates `G_i = σ^i(G)` have branch
+//! sets `σ^i(θ)^{-1}(σ^i B_E)`, `B_E = {roots of F} ∪ {∞}`. A coincidence
+//! between the branch sets of `G₀` and `G₁` is `ν(b) = σ(b')` for
+//! `ν = σ(θ) ∘ θ^{-1} ∈ PGL₂(K)` and `b, b' ∈ B_E`. So the search runs over
+//! `ν` prescribed on up to three `K`-rational branch points (a 1-parameter
+//! scan when only two are rational), keeps the `ν` that satisfy the cocycle
+//! condition `σ^{n−1}(ν) ⋯ σ(ν) ν = 1`, solves `σ(θ) = ν θ` by Lang's
+//! theorem (`θ = Σ_i P_i σ^i(A)`, `P₀ = 1`, `P_{i+1} = ν^{-1} σ(P_i)`), and
+//! prices every resulting base model with the Kummer genus oracle.
+
+use std::collections::HashSet;
+
+use serde::Serialize;
+
+use crate::highgenus::fp::{Fe, Fp};
+use crate::highgenus::poly::Poly;
+use crate::highgenus::HgError;
+
+/// A point of `P¹(K)`: `None` is `∞`.
+pub type P1 = Option<Fe>;
+
+/// A `2×2` matrix over `K` acting on `P¹` as `z ↦ (a z + b)/(c z + d)`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Mobius {
+    pub a: Fe,
+    pub b: Fe,
+    pub c: Fe,
+    pub d: Fe,
+}
+
+impl Mobius {
+    pub fn identity() -> Self {
+        Self {
+            a: Fe::ONE,
+            b: Fe::ZERO,
+            c: Fe::ZERO,
+            d: Fe::ONE,
+        }
+    }
+
+    pub fn det(&self, f: &Fp) -> Fe {
+        f.sub(f.mul(self.a, self.d), f.mul(self.b, self.c))
+    }
+
+    pub fn compose(&self, o: &Self, f: &Fp) -> Self {
+        Self {
+            a: f.add(f.mul(self.a, o.a), f.mul(self.b, o.c)),
+            b: f.add(f.mul(self.a, o.b), f.mul(self.b, o.d)),
+            c: f.add(f.mul(self.c, o.a), f.mul(self.d, o.c)),
+            d: f.add(f.mul(self.c, o.b), f.mul(self.d, o.d)),
+        }
+    }
+
+    /// Adjugate: the inverse in `PGL₂`.
+    pub fn adjugate(&self, f: &Fp) -> Self {
+        Self {
+            a: self.d,
+            b: f.neg(self.b),
+            c: f.neg(self.c),
+            d: self.a,
+        }
+    }
+
+    pub fn scale(&self, s: Fe, f: &Fp) -> Self {
+        Self {
+            a: f.mul(self.a, s),
+            b: f.mul(self.b, s),
+            c: f.mul(self.c, s),
+            d: f.mul(self.d, s),
+        }
+    }
+
+    pub fn frobenius(&self, f: &Fp, q: u64) -> Self {
+        Self {
+            a: f.pow(self.a, q),
+            b: f.pow(self.b, q),
+            c: f.pow(self.c, q),
+            d: f.pow(self.d, q),
+        }
+    }
+
+    pub fn apply(&self, z: P1, f: &Fp) -> P1 {
+        match z {
+            None => {
+                if self.c.is_zero() {
+                    None
+                } else {
+                    f.div(self.a, self.c)
+                }
+            }
+            Some(z) => {
+                let num = f.add(f.mul(self.a, z), self.b);
+                let den = f.add(f.mul(self.c, z), self.d);
+                if den.is_zero() {
+                    None
+                } else {
+                    f.div(num, den)
+                }
+            }
+        }
+    }
+
+    /// Representative with the first nonzero entry equal to `1`.
+    pub fn normalized(&self, f: &Fp) -> Self {
+        for e in [self.a, self.b, self.c, self.d] {
+            if !e.is_zero() {
+                let inv = f.inv(e).expect("nonzero");
+                return self.scale(inv, f);
+            }
+        }
+        *self
+    }
+
+    pub fn is_scalar(&self) -> bool {
+        self.b.is_zero() && self.c.is_zero() && self.a == self.d && !self.a.is_zero()
+    }
+
+    pub fn hex(&self, _f: &Fp) -> [String; 4] {
+        let h = |e: Fe| format!("0x{:x}", e.to_biguint());
+        [h(self.a), h(self.b), h(self.c), h(self.d)]
+    }
+}
+
+/// The Möbius map sending `(z₁, z₂, z₃) ↦ (0, 1, ∞)` (distinct points).
+fn to_standard_triple(z: [P1; 3], f: &Fp) -> Mobius {
+    match z {
+        [None, Some(z2), Some(z3)] => Mobius {
+            a: Fe::ZERO,
+            b: f.sub(z2, z3),
+            c: Fe::ONE,
+            d: f.neg(z3),
+        },
+        [Some(z1), None, Some(z3)] => Mobius {
+            a: Fe::ONE,
+            b: f.neg(z1),
+            c: Fe::ONE,
+            d: f.neg(z3),
+        },
+        [Some(z1), Some(z2), None] => Mobius {
+            a: Fe::ONE,
+            b: f.neg(z1),
+            c: Fe::ZERO,
+            d: f.sub(z2, z1),
+        },
+        [Some(z1), Some(z2), Some(z3)] => {
+            let p = f.sub(z2, z3);
+            let r = f.sub(z2, z1);
+            Mobius {
+                a: p,
+                b: f.neg(f.mul(z1, p)),
+                c: r,
+                d: f.neg(f.mul(z3, r)),
+            }
+        }
+        _ => Mobius::identity(),
+    }
+}
+
+/// The Möbius map sending `(z₁, z₂) ↦ (0, ∞)`.
+fn to_standard_pair(z: [P1; 2], f: &Fp) -> Mobius {
+    match z {
+        [None, Some(z2)] => Mobius {
+            a: Fe::ZERO,
+            b: Fe::ONE,
+            c: Fe::ONE,
+            d: f.neg(z2),
+        },
+        [Some(z1), None] => Mobius {
+            a: Fe::ONE,
+            b: f.neg(z1),
+            c: Fe::ZERO,
+            d: Fe::ONE,
+        },
+        [Some(z1), Some(z2)] => Mobius {
+            a: Fe::ONE,
+            b: f.neg(z1),
+            c: Fe::ONE,
+            d: f.neg(z2),
+        },
+        _ => Mobius::identity(),
+    }
+}
+
+/// `den(θ)⁴ · F(θ(x'))` for a cubic `F`: the quartic (or cubic) base model
+/// of `E` for the x-function `x' = θ^{-1}(x)`.
+pub fn transformed_model(cubic: &Poly, theta: &Mobius, f: &Fp) -> Poly {
+    let num = Poly::from_fe(vec![theta.b, theta.a], f); // a x' + b
+    let den = Poly::from_fe(vec![theta.d, theta.c], f); // c x' + d
+    let mut acc = Poly::zero();
+    for k in 0..=3 {
+        let ck = cubic.coeff(k);
+        if ck.is_zero() {
+            continue;
+        }
+        let mut term = Poly::from_fe(vec![ck], f);
+        for _ in 0..k {
+            term = term.mul(&num, f);
+        }
+        for _ in 0..(4 - k) {
+            term = term.mul(&den, f);
+        }
+        acc = acc.add(&term, f);
+    }
+    acc
+}
+
+/// `σ^{n−1}(ν) ⋯ σ(ν) ν`, the cocycle product.
+fn cocycle_product(nu: &Mobius, f: &Fp, q: u64, n: u32) -> Mobius {
+    let mut prod = *nu;
+    let mut cur = *nu;
+    for _ in 1..n {
+        cur = cur.frobenius(f, q);
+        prod = cur.compose(&prod, f);
+    }
+    prod
+}
+
+/// Rescale `ν` so that the cocycle product is exactly the identity:
+/// find `c ∈ K` with `N_{K/F_q}(c) · λ = 1` (`λ ∈ F_q^*`, so `c` exists;
+/// a pseudo-random walk over `K^*` hits one with probability `1/(q−1)`
+/// per trial).
+fn make_exact_cocycle(nu: &Mobius, lambda: Fe, f: &Fp, q: u64, n: u32) -> Option<Mobius> {
+    if lambda == Fe::ONE {
+        return Some(*nu);
+    }
+    let lambda_inv = f.inv(lambda)?;
+    let qn = f.q_u64()?;
+    let norm_exp = (qn - 1) / (q - 1);
+    let _ = n;
+    let mut state: u64 = 0x9e37_79b9_7f4a_7c15;
+    let cap = (1u64 << 16).min(qn.saturating_mul(4));
+    for _ in 0..cap {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        let i = 1 + state % (qn - 1);
+        let c = f.element(i);
+        if f.pow(c, norm_exp) == lambda_inv {
+            return Some(nu.scale(c, f));
+        }
+    }
+    None
+}
+
+/// Lang's theorem: `θ` with `σ(θ) = ν θ` for an exact cocycle `ν`.
+fn lang_solution(nu: &Mobius, f: &Fp, q: u64, n: u32) -> Option<Mobius> {
+    let nu_inv = nu.adjugate(f).scale(f.inv(nu.det(f))?, f);
+    // P_0 = 1, P_{i+1} = ν^{-1} σ(P_i).
+    let mut ps = vec![Mobius::identity()];
+    for i in 0..(n as usize - 1) {
+        let next = nu_inv.compose(&ps[i].frobenius(f, q), f);
+        ps.push(next);
+    }
+    let qn = f.q_u64()?;
+    // Deterministic trial matrices A.
+    for t in 1..64u64 {
+        let a = Mobius {
+            a: f.element(t % qn),
+            b: f.element((t * 7 + 1) % qn),
+            c: f.element((t * 13 + 2) % qn),
+            d: f.element((t * 31 + 3) % qn),
+        };
+        let mut theta = Mobius {
+            a: Fe::ZERO,
+            b: Fe::ZERO,
+            c: Fe::ZERO,
+            d: Fe::ZERO,
+        };
+        let mut a_i = a;
+        for p_i in &ps {
+            let term = p_i.compose(&a_i, f);
+            theta.a = f.add(theta.a, term.a);
+            theta.b = f.add(theta.b, term.b);
+            theta.c = f.add(theta.c, term.c);
+            theta.d = f.add(theta.d, term.d);
+            a_i = a_i.frobenius(f, q);
+        }
+        if !theta.det(f).is_zero() {
+            // Check σ(θ) = ν θ.
+            let lhs = theta.frobenius(f, q);
+            let rhs = nu.compose(&theta, f);
+            if lhs == rhs {
+                return Some(theta);
+            }
+        }
+    }
+    None
+}
+
+/// One candidate x-function and the genus oracle's verdict on it.
+#[derive(Clone, Debug, Serialize)]
+pub struct MobiusRow {
+    /// `θ` with `x = θ(x')`, entries `[a, b, c, d]` in hex.
+    pub theta: [String; 4],
+    /// The cocycle `ν = σ(θ) θ^{-1}`.
+    pub cocycle: [String; 4],
+    /// Which branch points were identified: `(b, b')` with `ν(b) = σ(b')`.
+    pub identifications: Vec<(String, String)>,
+    pub base_model: Vec<String>,
+    pub base_degree: usize,
+    pub magic_number: u32,
+    pub branch_points: u32,
+    pub genus: u32,
+}
+
+/// Candidate cocycles from the `K`-rational branch points of `E`.
+/// Returns `(ν, identifications)` pairs, deduplicated in `PGL₂(K)`.
+pub fn candidate_cocycles(
+    cubic: &Poly,
+    f: &Fp,
+    q: u64,
+    max_candidates: usize,
+) -> (Vec<(Mobius, Vec<(P1, P1)>)>, &'static str) {
+    let mut points: Vec<P1> = vec![None];
+    for r in cubic.roots(f) {
+        points.push(Some(r));
+    }
+    let sigma = |z: P1| z.map(|v| f.pow(v, q));
+    let mut seen: HashSet<Mobius> = HashSet::new();
+    let mut out = Vec::new();
+    let mut push = |nu: Mobius, ids: Vec<(P1, P1)>, out: &mut Vec<_>| {
+        if nu.det(f).is_zero() {
+            return;
+        }
+        let key = nu.normalized(f);
+        if seen.insert(key) {
+            out.push((key, ids));
+        }
+    };
+    push(Mobius::identity(), Vec::new(), &mut out);
+    let note = match points.len() {
+        1 => "F has no K-rational root: only the identity x-function is tried",
+        2 => "one K-rational branch point besides infinity: 1-parameter cocycle scan",
+        _ => "three or more K-rational branch points: cocycles fixed by three identifications",
+    };
+    let m = points.len();
+    if m >= 3 {
+        for i1 in 0..m {
+            for i2 in 0..m {
+                for i3 in 0..m {
+                    if i1 == i2 || i1 == i3 || i2 == i3 {
+                        continue;
+                    }
+                    for j1 in 0..m {
+                        for j2 in 0..m {
+                            for j3 in 0..m {
+                                if j1 == j2 || j1 == j3 || j2 == j3 {
+                                    continue;
+                                }
+                                if out.len() >= max_candidates {
+                                    return (out, note);
+                                }
+                                let src = [points[i1], points[i2], points[i3]];
+                                let dst = [sigma(points[j1]), sigma(points[j2]), sigma(points[j3])];
+                                let t1 = to_standard_triple(src, f);
+                                let t2 = to_standard_triple(dst, f);
+                                let nu = t2.adjugate(f).compose(&t1, f);
+                                let ids = vec![
+                                    (points[i1], points[j1]),
+                                    (points[i2], points[j2]),
+                                    (points[i3], points[j3]),
+                                ];
+                                push(nu, ids, &mut out);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else if m == 2 {
+        let qn = f.q_u64().unwrap_or(0);
+        'scan: for i1 in 0..2 {
+            let i2 = 1 - i1;
+            for j1 in 0..2 {
+                let j2 = 1 - j1;
+                let src = [points[i1], points[i2]];
+                let dst = [sigma(points[j1]), sigma(points[j2])];
+                let t1 = to_standard_pair(src, f);
+                let t2 = to_standard_pair(dst, f);
+                for l in 1..qn {
+                    if out.len() >= max_candidates {
+                        break 'scan;
+                    }
+                    let dil = Mobius {
+                        a: f.element(l),
+                        b: Fe::ZERO,
+                        c: Fe::ZERO,
+                        d: Fe::ONE,
+                    };
+                    let nu = t2.adjugate(f).compose(&dil.compose(&t1, f), f);
+                    push(
+                        nu,
+                        vec![(points[i1], points[j1]), (points[i2], points[j2])],
+                        &mut out,
+                    );
+                }
+            }
+        }
+    }
+    (out, note)
+}
+
+/// For a cocycle candidate, the base model it induces: checks the cocycle
+/// condition, rescales, solves for `θ`, and returns `(θ, G)` with
+/// `G = den(θ)⁴ F(θ(x'))` squarefree of degree 3 or 4.
+pub fn base_model_for_cocycle(
+    cubic: &Poly,
+    nu: &Mobius,
+    f: &Fp,
+    q: u64,
+    n: u32,
+) -> Result<Option<(Mobius, Poly)>, HgError> {
+    let prod = cocycle_product(nu, f, q, n);
+    if !prod.is_scalar() {
+        return Ok(None);
+    }
+    let Some(exact) = make_exact_cocycle(nu, prod.a, f, q, n) else {
+        return Ok(None);
+    };
+    let Some(theta) = lang_solution(&exact, f, q, n) else {
+        return Ok(None);
+    };
+    let g = transformed_model(cubic, &theta, f);
+    match g.degree() {
+        Some(3) | Some(4) if g.is_squarefree(f) => Ok(Some((theta, g))),
+        _ => Ok(None),
+    }
+}
+
+pub fn p1_hex(z: P1, _f: &Fp) -> String {
+    match z {
+        None => "inf".into(),
+        Some(v) => format!("0x{:x}", v.to_biguint()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use num_bigint::BigUint;
+
+    #[test]
+    fn standard_triple_maps_points() {
+        let f = Fp::new(13).unwrap();
+        let z = [Some(f.element(2)), Some(f.element(5)), Some(f.element(9))];
+        let t = to_standard_triple(z, &f);
+        assert_eq!(t.apply(z[0], &f), Some(Fe::ZERO));
+        assert_eq!(t.apply(z[1], &f), Some(Fe::ONE));
+        assert_eq!(t.apply(z[2], &f), None);
+        let z = [None, Some(f.element(5)), Some(f.element(9))];
+        let t = to_standard_triple(z, &f);
+        assert_eq!(t.apply(None, &f), Some(Fe::ZERO));
+        assert_eq!(t.apply(z[1], &f), Some(Fe::ONE));
+        assert_eq!(t.apply(z[2], &f), None);
+    }
+
+    #[test]
+    fn lang_solves_a_translation_cocycle() {
+        // ν = translation by σ(s) − s is the cocycle of θ = translation by s.
+        let f = Fp::new_ext(&BigUint::from(7u64), 3).unwrap();
+        let q = 7;
+        let s = f.element(10);
+        let nu = Mobius {
+            a: Fe::ONE,
+            b: f.sub(f.pow(s, q), s),
+            c: Fe::ZERO,
+            d: Fe::ONE,
+        };
+        let prod = cocycle_product(&nu, &f, q, 3);
+        assert!(prod.is_scalar());
+        let exact = make_exact_cocycle(&nu, prod.a, &f, q, 3).unwrap();
+        let theta = lang_solution(&exact, &f, q, 3).unwrap();
+        assert_eq!(theta.frobenius(&f, q), exact.compose(&theta, &f));
+    }
+
+    #[test]
+    fn transformed_model_of_identity_is_the_cubic_times_one() {
+        let f = Fp::new(11).unwrap();
+        let cubic = Poly::from_fe(vec![f.element(3), f.element(1), Fe::ZERO, Fe::ONE], &f);
+        let g = transformed_model(&cubic, &Mobius::identity(), &f);
+        assert_eq!(g, cubic);
+        // x ↦ 1/x sends the model to its reversal x·(reversed cubic).
+        let inv = Mobius {
+            a: Fe::ZERO,
+            b: Fe::ONE,
+            c: Fe::ONE,
+            d: Fe::ZERO,
+        };
+        let g = transformed_model(&cubic, &inv, &f);
+        assert_eq!(g.degree(), Some(4));
+        assert!(g.coeff(0).is_zero());
+    }
+}
