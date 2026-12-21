@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0538Z-prime-l1e-decoder-ladder",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6768,6 +6768,52 @@
       ],
       "problem": "ic:m31-pair-root-index",
       "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 85.841,
+      "latest": 85.841,
+      "latest_derived": {},
+      "metric": "m3_p131071_pair_mitm_ratio_bench",
+      "points": [
+        {
+          "commit": "0b2dc81cffbd",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0538Z-prime-l1e-decoder-ladder",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L1E closed: P1/P2/P3 confirmed, falsifier did not fire; pair_mitm 85.8x/479.1x T_bench at p=131071 (c=1.000/1.912), oracle ntt_conv 159090x/514739x (c=2.830/4.318), 0 bijection/NTT/rho failures [pcc:unverified]",
+          "value": 85.841
+        }
+      ],
+      "problem": "ic:prime-l1e-decoder-ladder",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 479.084,
+      "latest": 479.084,
+      "latest_derived": {},
+      "metric": "m4_p131071_pair_mitm_ratio_bench",
+      "points": [
+        {
+          "commit": "0b2dc81cffbd",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0538Z-prime-l1e-decoder-ladder",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L1E closed: P1/P2/P3 confirmed, falsifier did not fire; pair_mitm 85.8x/479.1x T_bench at p=131071 (c=1.000/1.912), oracle ntt_conv 159090x/514739x (c=2.830/4.318), 0 bijection/NTT/rho failures [pcc:unverified]",
+          "value": 479.084
+        }
+      ],
+      "problem": "ic:prime-l1e-decoder-ladder",
+      "unit": "ratio"
     },
     {
       "better": "higher",
