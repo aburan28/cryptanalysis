@@ -62,3 +62,27 @@ fn main() {
         println!("p={p} a={a} b={b} order={order} H={h} B={} setup_ms={setup} trials={trials} hits={hits} probe_ms={probe} rel_yield={:.8} expected_trials={:.2} total_for_B_rel={:.2}",base.len(),hits as f64/trials as f64,if hits==0 {f64::INFINITY}else{trials as f64/hits as f64},if hits==0 {f64::INFINITY}else{setup as f64+probe as f64/hits as f64*base.len() as f64});
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn group_exceptional_branches_and_closure() {
+        let mut f=F{p:127,a:2,b:3,ops:Ops::default()};
+        let mut pts=Vec::new(); for x in 0..127 {pts.extend(f.roots(x))}
+        let set:HashSet<Pt>=pts.iter().copied().collect();
+        assert!(pts.iter().any(|q|q.1==0));
+        for &p in &pts {
+            assert_eq!(f.plus(Some(p),None),Some(p));
+            assert_eq!(f.plus(None,Some(p)),Some(p));
+            assert_eq!(f.plus(Some(p),f.neg(Some(p))),None);
+            let doubled=f.plus(Some(p),Some(p));
+            assert!(doubled.is_none_or(|q|set.contains(&q)));
+        }
+        for &p in &pts { for &q in &pts {
+            let pq=f.plus(Some(p),Some(q));
+            assert!(pq.is_none_or(|r|set.contains(&r)));
+            assert_eq!(pq,f.plus(Some(q),Some(p)));
+        }}
+    }
+}
