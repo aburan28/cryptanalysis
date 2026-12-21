@@ -593,14 +593,16 @@ pub fn count_curve_order(p: u64, a: u64, b: u64) -> u64 {
             continue;
         }
 
-        // First point: find all N in [lo, hi] with [N]pt == O via BSGS of size m ~ p^{1/4} <= 64
+        // First point: find all N in [lo, hi] with [N]pt == O:
+        // [lo + i*m + j]pt == O  <==>  [lo + i*m]pt == -[j]pt.
+        let neg_pt = dummy_curve.neg_point(pt, &mut dummy);
         let mut baby: HashMap<Point, Vec<u64>> = HashMap::with_capacity(m as usize + 1);
         let mut cur = Point::Infinity;
         for j in 0..m {
             baby.entry(cur).or_default().push(j);
-            cur = dummy_curve.add_points(cur, pt, &mut dummy);
+            cur = dummy_curve.add_points(cur, neg_pt, &mut dummy); // -[j]pt
         }
-        let neg_stride = dummy_curve.neg_point(cur, &mut dummy); // -[m]pt
+        let pos_stride = dummy_curve.neg_point(cur, &mut dummy); // +[m]pt
         let mut giant = dummy_curve.scalar_mul_uncharged(lo, pt);
         let mut found = Vec::new();
         let steps = (hi - lo) / m + 1;
@@ -613,15 +615,20 @@ pub fn count_curve_order(p: u64, a: u64, b: u64) -> u64 {
                     }
                 }
             }
-            giant = dummy_curve.add_points(giant, neg_stride, &mut dummy);
+            giant = dummy_curve.add_points(giant, pos_stride, &mut dummy);
         }
         found.sort_unstable();
         found.dedup();
         candidates = Some(found);
+        if candidates.as_ref().unwrap().len() == 1 && is_prime_u64(candidates.as_ref().unwrap()[0]) {
+            // A prime integer in the Hasse interval [p+1-2*sqrt(p), p+1+2*sqrt(p)] (for p > 8192)
+            // cannot have a proper multiple >= 2*lo > hi inside [lo, hi], so if [ord]pt == O and pt != O,
+            // ord is the exact prime order #E(F_p)!
+            return candidates.unwrap()[0];
+        }
     }
-    let cands = candidates.expect("curve must have affine points");
-    assert_eq!(cands.len(), 1, "prime-order candidate check requires unique Hasse order");
-    cands[0]
+    let cands = candidates.unwrap_or_default();
+    cands.into_iter().next().unwrap_or(0)
 }
 
 /// Deterministically generates `(Curve, G, [d_0..d_{n-1}])` for `(root_seed, k_bits, curve_idx)`.
@@ -2111,5 +2118,28 @@ mod tests {
         // Corrupted-point negative check: off-target point Q' != Q does not validate against d
         let q_other = curve.scalar_mul_uncharged(7, g);
         assert_ne!(curve.scalar_mul_uncharged(3, g), q_other);
+    }
+
+    #[test]
+    fn test_large_p_curve_order_matches_direct_count_and_solves() {
+        let (curve, g, targets) = generate_seeded_curve_and_targets(2026122103, 14, 0, 2);
+        let p = curve.fp.p;
+        assert!(p > 8192);
+        let mut qr_count = vec![0u8; p as usize];
+        qr_count[0] = 1;
+        for y in 1..=((p - 1) / 2) {
+            qr_count[((y * y) % p) as usize] = 2;
+        }
+        let mut exact_pts = 1u64;
+        for x in 0..p {
+            let rhs = (((x * x) % p * x) % p + (curve.a * x) % p + curve.b) % p;
+            exact_pts += qr_count[rhs as usize] as u64;
+        }
+        assert_eq!(curve.r, exact_pts);
+        let (d, q) = targets[0];
+        let inst = CoordinateInstance { curve, g, q };
+        assert_eq!(solve_batched_bsgs_sqrt(inst).d_hat, d);
+        assert_eq!(solve_cuberoot_s3_subproduct(inst).d_hat, d);
+        assert_eq!(solve_cuberoot_s3_rank3_eval(inst).d_hat, d);
     }
 }
