@@ -11,7 +11,6 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - '.github/workflows/groebner-f6-prepared.yml'
       - 'experiments/groebner-f6-prepared-20261009/**'
       - 'experiments/groebner-f6-packed-20261009/**'
       - 'experiments/groebner-f6-20261008/**'

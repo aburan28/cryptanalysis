@@ -10,7 +10,6 @@ on:
       - 'suite/src/cryptanalysis/certicom_dlp_cli.rs'
       - 'tests/certicom_solvers.rs'
       - 'suite/tests/certicom_solvers.rs'
-      - '.github/workflows/certicom-devices.yml'
   workflow_dispatch:
     inputs:
       hardware_backend:

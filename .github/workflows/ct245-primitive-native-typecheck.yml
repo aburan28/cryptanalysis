@@ -4,7 +4,6 @@ name: CT245 CT244 primitive clocks exact-source native typecheck
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct245-primitive-native-typecheck.yml'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct244_primitive_probe.py'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT245_NATIVE_TYPECHECK_PROTOCOL.md'
 permissions:

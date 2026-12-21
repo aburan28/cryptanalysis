@@ -4,7 +4,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/ct130-prime31/ct134_pullback.py'
       - 'experiments/chained-transfer-public-target/ct130-prime31/CT134_*'
-      - '.github/workflows/ct134-source-cm-pullback.yml'
   workflow_dispatch:
 jobs:
   cm-pullback:

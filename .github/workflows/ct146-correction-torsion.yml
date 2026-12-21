@@ -5,7 +5,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT146_*'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct146_transport_identity_canary.py'
-      - '.github/workflows/ct146-correction-torsion.yml'
   workflow_dispatch:
 
 permissions:

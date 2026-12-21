@@ -5,7 +5,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct315_complete_cold_panel.py'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT315_COMPLETE_COLD_PANEL_PROTOCOL.md'
-      - '.github/workflows/ct315-source-only-cold-panel.yml'
   workflow_dispatch:
 
 permissions:

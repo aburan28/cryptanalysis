@@ -4,7 +4,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT147_*'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct147_rational_isogeny_canary.py'
-      - '.github/workflows/ct147-rational-isogeny-canary.yml'
   workflow_dispatch:
 permissions:
   contents: read

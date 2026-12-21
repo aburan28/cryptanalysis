@@ -12,7 +12,6 @@ on:
     paths:
       - 'experiments/groebner-perf-20260924/round6/**'
       - 'experiments/groebner-perf-20260924/round7/**'
-      - '.github/workflows/gpu-rref-evidence.yml'
 
 # A new commit supersedes runs for this PR or branch; manual runs stay independent.
 concurrency:

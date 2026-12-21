@@ -4,7 +4,6 @@ on:
     branches: [main]
     paths:
       - 'suite/research/multiset_cubic_width_20261214/**'
-      - '.github/workflows/multiset-cubic_width.yml'
 permissions:
   contents: read
 jobs:

@@ -21,7 +21,6 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - '.github/workflows/groebner-f6-replay-plan.yml'
       - 'experiments/groebner-f6-replay-plan-20261009/**'
       - 'experiments/groebner-f6-cutset-packed-20261009/**'
       - 'experiments/groebner-f6-cutset-20261009/**'

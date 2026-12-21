@@ -37,7 +37,6 @@ on:
       - "experiments/sage-binary-batch/*.patch"
       - "experiments/sage-binary-hardware/*.patch"
       - "experiments/sage-ic-campaign/**/*.patch"
-      - ".github/workflows/ec2k-gpu-release.yml"
   workflow_dispatch:
 
 permissions:

@@ -11,7 +11,6 @@ on:
       - 'bindings/rust/Cargo.lock'
       - 'crates/hashed-ecdl-tensor/**'
       - 'crates/prime-field-auxiliary-ic/**'
-      - '.github/workflows/hashed-ecdl-tensor.yml'
   push:
     branches: [main]
     paths:

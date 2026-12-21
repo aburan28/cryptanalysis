@@ -2,7 +2,6 @@ name: CT185 counterbalanced order-dependent nuisance falsification (synthetic on
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct185-order-locked-null.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/test_ct185_order_locked_null.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT185_*'
   workflow_dispatch:

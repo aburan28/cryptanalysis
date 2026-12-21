@@ -8,7 +8,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct149_q223_injectivity_audit.py'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT149_Q223_INJECTIVITY_*.md'
-      - '.github/workflows/ct149-q223-injectivity.yml'
 
 permissions:
   contents: read

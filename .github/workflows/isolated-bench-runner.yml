@@ -4,7 +4,6 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - .github/workflows/isolated-bench-runner.yml
       - scripts/isolated_bench.py
       - scripts/make_j0_isolated_manifest.py
       - tests/test_isolated_bench.py

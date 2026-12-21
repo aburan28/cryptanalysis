@@ -3,7 +3,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-reference/ct39/**'
-      - '.github/workflows/ct39-zeta.yml'
   push:
     branches:
       - research/ct36-normalized-dual49-20261112

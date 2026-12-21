@@ -2,7 +2,6 @@ name: CT192 all-48 true norm operand source contract
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct192-public48-norm-source.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct192-public48-norm/**'
       - 'experiments/chained-transfer-public-target/fixed-jacobian-chain-evaluator-02/derived/lib.rs'
       - 'experiments/chained-transfer-public-target/evidence/fixed-chain-norm-point-native-01/literal-selected-vectors.json'

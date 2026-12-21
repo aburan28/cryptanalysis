@@ -4,7 +4,6 @@ on:
   pull_request:
     paths:
       - "experiments/chained-transfer-reference/ct47/**"
-      - ".github/workflows/ct47-extension-depth.yml"
   push:
     branches:
       - "research/ct47-exact-extension-depth-20261112"

@@ -7,7 +7,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-reference/ct49/**'
-      - '.github/workflows/ct49-richelot.yml'
   workflow_dispatch:
 jobs:
   ct49:

@@ -4,7 +4,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/arithmetic-audit/**'
       - 'experiments/chained-transfer-public-target/ARITHMETIC_*.md'
-      - '.github/workflows/chained-transfer-arithmetic-audit.yml'
   push:
     branches: [main]
     paths:

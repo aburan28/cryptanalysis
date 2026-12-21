@@ -2,7 +2,6 @@ name: CT191 exact norm point price source contract
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct191-actual-norm-source.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct191-actual-norm/**'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/src/main.rs'
       - 'experiments/chained-transfer-public-target/fixed-jacobian-chain-evaluator-02/derived/lib.rs'

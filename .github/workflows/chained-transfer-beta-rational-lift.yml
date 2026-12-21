@@ -3,7 +3,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-public-target/**'
-      - '.github/workflows/chained-transfer-beta-rational-lift.yml'
   push:
     branches: [main]
     paths:

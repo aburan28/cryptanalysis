@@ -2,7 +2,6 @@ name: CT183 balanced v2 transfer producer source gate
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct183-balanced-v2-producer-source.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct183_v2_cold_process_collector.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/test_ct183_v2_cold_process_collector.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT183_BALANCED_V2_PRODUCER_PROTOCOL.md'

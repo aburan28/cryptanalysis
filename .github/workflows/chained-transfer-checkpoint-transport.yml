@@ -4,7 +4,6 @@ on:
   pull_request:
     paths:
       - 'docs/chained-transfer-checkpoint-transport/**'
-      - '.github/workflows/chained-transfer-checkpoint-transport.yml'
   workflow_dispatch:
 
 permissions:

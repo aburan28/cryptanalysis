@@ -4,7 +4,6 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - research/chained_genus2_arithmetic_20261124/**
-      - .github/workflows/chained-genus2-arithmetic.yml
 permissions:
   contents: read
 jobs:

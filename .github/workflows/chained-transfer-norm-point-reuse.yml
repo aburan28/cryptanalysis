@@ -4,7 +4,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/**'
-      - '.github/workflows/chained-transfer-norm-point-reuse.yml'
   push:
     branches:
       - 'research/ct125-native-norm-point-reuse-20261114'

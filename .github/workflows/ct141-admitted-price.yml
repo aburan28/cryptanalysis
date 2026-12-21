@@ -3,7 +3,6 @@ name: CT141 admitted original/reuse native pricing (manual only)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct141-admitted-price.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct141_admitted_run.sh'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT141_ADMITTED_NATIVE_PROTOCOL.md'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT142_RECEIPT_PROTOCOL.md'

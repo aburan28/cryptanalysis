@@ -2,7 +2,6 @@ name: CT187 native-sham producer and reader source contracts (no native executio
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct187-native-sham-source.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct187_native_sham_panel.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/test_ct187_native_sham_panel.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT187_*'

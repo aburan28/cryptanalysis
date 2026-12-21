@@ -7,7 +7,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct160_*'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT160_*'
-      - '.github/workflows/ct160-fixed-nu12-census.yml'
   workflow_dispatch:
 permissions:
   contents: read

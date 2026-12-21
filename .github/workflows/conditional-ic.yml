@@ -20,7 +20,6 @@ on:
       - 'experiments/pdp-scaling/**'
       - 'experiments/ic-bench/**'
       - 'experiments/ic-candidate-catalog/**'
-      - '.github/workflows/conditional-ic.yml'
   push:
     branches: [main]
     paths:

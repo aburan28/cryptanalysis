@@ -3,7 +3,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-reference/ct40/**'
-      - '.github/workflows/ct40-tate-projector.yml'
   push:
     branches:
       - research/ct36-normalized-dual49-20261112

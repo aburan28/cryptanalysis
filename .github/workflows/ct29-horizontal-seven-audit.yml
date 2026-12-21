@@ -21,7 +21,6 @@ on:
       - 'experiments/chained-transfer-reference/ct35/**'
       - 'experiments/chained-transfer-reference/ct36/**'
       - 'experiments/chained-transfer-reference/ct37/**'
-      - '.github/workflows/ct29-horizontal-seven-audit.yml'
   workflow_dispatch:
 permissions:
   contents: read

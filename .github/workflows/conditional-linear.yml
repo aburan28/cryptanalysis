@@ -17,7 +17,6 @@ on:
       - 'experiments/pdp-scaling/**'
       - 'experiments/ic-bench/**'
       - 'experiments/ic-candidate-catalog/**'
-      - '.github/workflows/conditional-linear.yml'
   push:
     branches: [main]
     paths:

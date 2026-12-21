@@ -4,9 +4,6 @@ name: CT307 historical-model hydration order audit
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct307-hydration-order-audit.yml'
-      - '.github/workflows/ct200-public48-native-typecheck.yml'
-      - '.github/workflows/ct245-primitive-native-typecheck.yml'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct307_hydration_order_audit.py'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT307_HYDRATION_ORDER_GUARD_PROTOCOL.md'
   workflow_dispatch:

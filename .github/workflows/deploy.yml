@@ -33,7 +33,6 @@ on:
       - "bindings/go/coord.go"
       - "src/coord*.c"
       - "include/cryptanalysis/ca_coord.h"
-      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:

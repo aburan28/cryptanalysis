@@ -4,7 +4,6 @@ name: CT200 exact-public48 Rust release typecheck (NO BENCHMARK)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct200-public48-native-typecheck.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct192-public48-norm/**'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT200_NATIVE_TYPECHECK_PROTOCOL.md'
   workflow_dispatch:

@@ -2,7 +2,6 @@ name: CT184 CT183-to-CT182 pinned source compatibility (synthetic only)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct184-cross-stack-v2-source-gate.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/test_ct184_cross_stack_v2.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT184_CROSS_STACK_SOURCE_CONTRACT.md'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct183_v2_cold_process_collector.py'

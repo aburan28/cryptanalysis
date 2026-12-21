@@ -7,7 +7,6 @@ on:
       - 'tools/export_benchmark_snapshot.py'
       - 'tests/test_curve_identity.py'
       - 'tests/test_benchmark_export.py'
-      - '.github/workflows/curve-identities.yml'
   push:
     branches: [main]
     paths:

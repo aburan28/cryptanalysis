@@ -2,7 +2,6 @@ name: CT190 optimized norm-point route source contract (no native workload)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct190-norm-reuse-source-contract.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct190_norm_reuse_source_audit.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/test_ct190_norm_reuse_source_audit.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT190_NORM_REUSE_PROVENANCE_PROTOCOL.md'

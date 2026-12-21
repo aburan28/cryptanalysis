@@ -4,7 +4,6 @@ on:
     paths:
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct163_*"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/CT163_*"
-      - ".github/workflows/ct163-degree8-descent.yml"
   workflow_dispatch:
 
 jobs:

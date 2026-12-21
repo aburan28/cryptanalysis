@@ -10,7 +10,6 @@ on:
       - 'experiments/chained-transfer-lp-presentation-01/runtime-01/**'
       - 'experiments/chained-transfer-lp-presentation-01/lean/LPGraphCases02.lean'
       - 'experiments/chained-transfer-lp-presentation-01/evidence/direct-graph-proof-final-06/**'
-      - '.github/workflows/chained-transfer-lp-historical-development-01.yml'
   workflow_dispatch:
 permissions:
   contents: read

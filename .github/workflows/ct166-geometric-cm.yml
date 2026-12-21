@@ -4,7 +4,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct166_*'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT166_*'
-      - '.github/workflows/ct166-geometric-cm.yml'
   workflow_dispatch:
 permissions:
   contents: read

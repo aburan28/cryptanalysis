@@ -2,7 +2,6 @@ name: CT138 original-source guarded batch-width sweep
 on:
   pull_request:
     paths:
-      - ".github/workflows/ct138-batch-width-sweep.yml"
       - "experiments/chained-transfer-public-target/ct130-prime31/ct138_generate.py"
       - "experiments/chained-transfer-public-target/ct130-prime31/ct138_verify.py"
       - "experiments/chained-transfer-public-target/ct130-prime31/CT138_PROTOCOL.md"

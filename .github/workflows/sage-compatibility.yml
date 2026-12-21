@@ -9,7 +9,6 @@ on:
       - 'experiments/sage-ic-campaign/pari-result-20260926/**'
       - 'scripts/sage-release-manifest.json'
       - 'scripts/sage_release.py'
-      - '.github/workflows/sage-compatibility.yml'
   workflow_dispatch:
 
 permissions:

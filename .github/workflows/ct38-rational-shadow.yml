@@ -3,7 +3,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-reference/ct38/**'
-      - '.github/workflows/ct38-rational-shadow.yml'
   push:
     branches:
       - research/ct36-normalized-dual49-20261112

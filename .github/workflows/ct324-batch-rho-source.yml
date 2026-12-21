@@ -5,7 +5,6 @@ on:
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct324_batch_inverse.rs"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct324_prime31_batched_rho.rs"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/CT324_BATCH_INVERSION_RHO_PROTOCOL.md"
-      - ".github/workflows/ct324-batch-rho-source.yml"
   workflow_dispatch:
 permissions:
   contents: read

@@ -4,7 +4,6 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - .github/workflows/p192-quartic-factor-base-artifact.yml
       - research/p192_bielliptic_line_sweep_20261128/toy_quartic_factor_base_graph.py
       - experiments/p192-bielliptic-line-sweep/toy_quartic_factor_base_graph.py
   workflow_dispatch:

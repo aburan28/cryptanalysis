@@ -8,7 +8,6 @@ on:
       - 'tools/lean/transfer-audit/**'
       - 'suite/src/binary_ecc/**'
       - 'tools/lean/AuditAxioms.lean'
-      - '.github/workflows/transfer-audit.yml'
   push:
     branches: [main]
     paths:

@@ -19,7 +19,6 @@ on:
       - 'crates/prime-field-auxiliary-ic/**'
       - 'bindings/rust/cryptanalysis/**'
       - 'research/binary_genus2_cover_20261014/**'
-      - '.github/workflows/binary-genus2-cover.yml'
   workflow_dispatch:
 
 permissions:

@@ -2,7 +2,6 @@ name: CT140 low-lane native source and corrected unit guards
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct140-low-lane-source.yml'
       - 'experiments/chained-transfer-public-target/ct130-prime31/ct139_headroom.py'
       - 'experiments/chained-transfer-public-target/ct130-prime31/ct140_generate.py'
       - 'experiments/chained-transfer-public-target/ct130-prime31/ct140_verify.py'

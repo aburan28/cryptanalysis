@@ -10,7 +10,6 @@ on:
       - suite/docs/ic/runs/m31-e2e-20261127/check_delivery.py
       - scripts/m31-*
       - bindings/rust/cryptanalysis/tests/auxiliary_ic.rs
-      - .github/workflows/prime-field-auxiliary-ic.yml
   workflow_dispatch:
 
 permissions:

@@ -2,7 +2,6 @@ name: CT171 original-prime native pricing cohort source guard
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct171-cohort-coverage-source.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct171_selected_coverage.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT171_COHORT_COVERAGE_REPORT.md'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/src/main.rs'

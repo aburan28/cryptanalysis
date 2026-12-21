@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - 'experiments/groebner-perf-20260924/**'
-      - '.github/workflows/independent-multiplier-check.yml'
   push:
     branches: [main]
     paths:

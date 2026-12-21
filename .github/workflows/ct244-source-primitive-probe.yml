@@ -21,7 +21,6 @@ on:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT301_NATIVE_FIXTURE_BOUND_ADMISSION_PROTOCOL.md'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT248_SCOPED_PRIMITIVE_SAMPLES_PROTOCOL.md'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT244_PRIMITIVE_PRICING_PROTOCOL.md'
-      - '.github/workflows/ct244-source-primitive-probe.yml'
 permissions:
   contents: read
 jobs:

@@ -14,7 +14,6 @@ on:
       - 'include/cryptanalysis/ca_modarith.h'
       - 'include/cryptanalysis/ca_types.h'
       - 'verification/pqc-assay/**'
-      - '.github/workflows/pqc-assay.yml'
   workflow_dispatch:
 
 permissions:

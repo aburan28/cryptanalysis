@@ -4,7 +4,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct145_frobenius_trace_canary.py'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT145_FROBENIUS_TRACE_AUDIT.md'
-      - '.github/workflows/ct145-frobenius-source.yml'
   workflow_dispatch:
 
 jobs:

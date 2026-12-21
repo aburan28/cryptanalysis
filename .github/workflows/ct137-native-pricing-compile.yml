@@ -3,7 +3,6 @@ name: CT137 native CT126 compile and original/reuse source custody
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct137-native-pricing-compile.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT137_NATIVE_COMPILE_PROTOCOL.md'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/src/main.rs'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/Cargo.toml'

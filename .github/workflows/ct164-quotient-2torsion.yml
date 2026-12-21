@@ -4,7 +4,6 @@ on:
     paths:
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct164_*"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/CT164_*"
-      - ".github/workflows/ct164-quotient-2torsion.yml"
   workflow_dispatch:
 
 jobs:

@@ -2,7 +2,6 @@ name: CT172 native 48-public-packet replay source gate
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct172-native48-source.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT172_SELECTED48_NATIVE_PROTOCOL.md'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT172_NATIVE48_REPLAY_REPORT.md'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT172_SESSION_LOG.md'

@@ -3,7 +3,6 @@ name: CT201 complete cold ECDLP evidence source tests (NO BENCHMARK)
 on:
   pull_request:
     paths:
-      - ".github/workflows/ct201-complete-solve-source.yml"
       - "experiments/chained-transfer-public-target/primitive-pricing-01/ct201-complete-solve/**"
   workflow_dispatch:
 permissions:

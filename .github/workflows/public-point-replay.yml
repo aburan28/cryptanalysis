@@ -9,7 +9,6 @@ on:
       - 'experiments/groebner-perf-20260924/round4/**'
       - 'experiments/pdp-degree-heuristics/pdpkernel.c'
       - 'experiments/pdp-scaling/**'
-      - '.github/workflows/public-point-replay.yml'
   push:
     branches: [main]
     paths:

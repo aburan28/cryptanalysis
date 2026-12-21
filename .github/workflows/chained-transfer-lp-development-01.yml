@@ -4,7 +4,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-lp-presentation-01/**'
-      - '.github/workflows/chained-transfer-lp-development-01.yml'
   workflow_dispatch:
 
 permissions:

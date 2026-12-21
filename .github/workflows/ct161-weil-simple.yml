@@ -13,7 +13,6 @@ on:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct161_*'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT160_FULL_CENSUS.json'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT161_*'
-      - '.github/workflows/ct161-weil-simple.yml'
   workflow_dispatch:
 permissions:
   contents: read

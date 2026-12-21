@@ -4,7 +4,6 @@ on:
     paths:
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct153_*"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/CT153_*"
-      - ".github/workflows/ct153-original-source-reference.yml"
   push:
     branches:
       - research/ct146-correction-torsion-contract-20261115

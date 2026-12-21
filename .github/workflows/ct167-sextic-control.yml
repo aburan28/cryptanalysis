@@ -3,7 +3,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-public-target/ct167-sextic-control/**'
-      - '.github/workflows/ct167-sextic-control.yml'
   workflow_dispatch:
 permissions:
   contents: read

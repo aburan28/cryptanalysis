@@ -14,7 +14,6 @@ on:
       - 'experiments/groebner-perf-20260924/round30/**'
       - 'experiments/groebner-perf-20260924/round29/active*'
       - 'experiments/groebner-perf-20260924/round7/local*'
-      - '.github/workflows/row-map-rref.yml'
 
 permissions:
   contents: read

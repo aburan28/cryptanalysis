@@ -18,7 +18,6 @@ on:
       - 'experiments/pdp-scaling/**'
       - 'experiments/ic-bench/**'
       - 'experiments/ic-candidate-catalog/**'
-      - '.github/workflows/independent-replay.yml'
   push:
     branches: [main]
     paths:

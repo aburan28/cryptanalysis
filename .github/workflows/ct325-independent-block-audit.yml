@@ -2,7 +2,6 @@ name: CT325 original CT324 24-child block audit (NO native execution)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct325-independent-block-audit.yml'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct325_independent_block_audit.py'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT325_*'
   workflow_dispatch:

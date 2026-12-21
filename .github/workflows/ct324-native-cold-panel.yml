@@ -6,7 +6,6 @@ on:
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct324_prime31_batched_rho.rs"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct324_batch_inverse.rs"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/CT324_MATCHED_COLD_PANEL_PROTOCOL.md"
-      - ".github/workflows/ct324-native-cold-panel.yml"
 permissions:
   contents: read
 jobs:

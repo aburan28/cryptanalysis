@@ -4,7 +4,6 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - research/chained_cm19_univariate_audit_20261123/**
-      - .github/workflows/chained-cm19-univariate-audit.yml
 permissions:
   contents: read
 jobs:

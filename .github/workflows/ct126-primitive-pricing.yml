@@ -3,7 +3,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/**'
-      - '.github/workflows/ct126-primitive-pricing.yml'
   push:
     branches:
       - 'research/ct126-actual-primitive-pricing-20261115'

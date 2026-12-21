@@ -4,7 +4,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/ct168-cubic-census/**'
       - 'experiments/chained-transfer-public-target/ct167-sextic-control/ct167_sextic_control.py'
-      - '.github/workflows/ct168-census-source.yml'
   workflow_dispatch:
 permissions:
   contents: read

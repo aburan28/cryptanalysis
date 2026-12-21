@@ -4,7 +4,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/**'
       - 'experiments/chained-transfer-relation-diagnostics-02/**'
-      - '.github/workflows/chained-transfer-original-relation-02.yml'
   push:
     branches: [main]
     paths:

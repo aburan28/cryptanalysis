@@ -4,7 +4,6 @@ on:
     paths:
       - experiments/chained-transfer-public-target/ct130-prime31/ct133_*
       - experiments/chained-transfer-public-target/ct130-prime31/CT133_*
-      - .github/workflows/ct133-native-cm-holdout.yml
   workflow_dispatch:
 permissions:
   contents: read

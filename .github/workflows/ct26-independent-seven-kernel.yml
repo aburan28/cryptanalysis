@@ -4,7 +4,6 @@ on:
   pull_request:
     paths:
       - "experiments/chained-transfer-reference/ct26/**"
-      - ".github/workflows/ct26-independent-seven-kernel.yml"
   workflow_dispatch:
 
 permissions:

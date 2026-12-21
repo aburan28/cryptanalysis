@@ -2,7 +2,6 @@ name: CT188 randomized physical crossover design (source-only)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct188-physical-crossover-source.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct188_physical_crossover_design.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/test_ct188_physical_crossover_design.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT188_*'

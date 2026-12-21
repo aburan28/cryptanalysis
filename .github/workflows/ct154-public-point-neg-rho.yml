@@ -6,7 +6,6 @@ on:
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct153_original_cold_reference.cpp"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct153_reference_audit.py"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/CT154_*"
-      - ".github/workflows/ct154-public-point-neg-rho.yml"
   push:
     branches:
       - research/ct146-correction-torsion-contract-20261115

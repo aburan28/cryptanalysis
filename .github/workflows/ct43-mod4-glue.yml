@@ -3,7 +3,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-reference/ct43/**'
-      - '.github/workflows/ct43-mod4-glue.yml'
   push:
     branches:
       - research/ct36-normalized-dual49-20261112

@@ -7,7 +7,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct158_*'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT158_*'
-      - '.github/workflows/ct158-twist-census.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -3,7 +3,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-public-target/**'
-      - '.github/workflows/chained-transfer-new-target-ic.yml'
   push:
     branches: [main]
     paths:

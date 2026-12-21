@@ -5,7 +5,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct317_group_replay.py'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT317_INDEPENDENT_PRIMEFIELD_GROUP_REPLAY_PROTOCOL.md'
-      - '.github/workflows/ct317-source-only-group-replay.yml'
   workflow_dispatch:
 
 permissions:

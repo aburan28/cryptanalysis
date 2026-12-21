@@ -4,7 +4,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/ct130-prime31/ct135_*'
       - 'experiments/chained-transfer-public-target/ct130-prime31/CT135_*'
-      - '.github/workflows/ct135-fast-inverse-cold.yml'
   workflow_dispatch:
 jobs:
   prospective-holdout:

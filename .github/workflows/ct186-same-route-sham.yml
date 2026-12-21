@@ -2,7 +2,6 @@ name: CT186 same-route sham falsification (source-only)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct186-same-route-sham.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct186_same_route_sham.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/test_ct186_same_route_sham.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT186_*'

@@ -4,7 +4,6 @@ on:
   pull_request:
     paths:
       - "experiments/chained-transfer-reference/ct48/**"
-      - ".github/workflows/ct48-smith-cross-hom.yml"
   push:
     branches:
       - "research/ct47-exact-extension-depth-20261112"

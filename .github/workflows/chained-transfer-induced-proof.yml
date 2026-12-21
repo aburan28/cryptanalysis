@@ -9,7 +9,6 @@ on:
       - 'tools/pcc/**'
       - 'pcc/claims/**'
       - 'pcc/keyring.json'
-      - '.github/workflows/chained-transfer-induced-proof.yml'
   push:
     branches: [main]
     paths:

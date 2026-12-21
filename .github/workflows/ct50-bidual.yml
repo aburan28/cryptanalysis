@@ -7,7 +7,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-reference/ct50/**'
-      - '.github/workflows/ct50-bidual.yml'
   workflow_dispatch:
 jobs:
   ct50:

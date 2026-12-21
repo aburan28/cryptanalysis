@@ -8,7 +8,6 @@ on:
       - '**/lean-toolchain'
       - '**/*lean-receipt.json'
       - 'tools/audit_lean_evidence.py'
-      - '.github/workflows/lean-evidence-audit.yml'
   push:
     branches: [main]
     paths:

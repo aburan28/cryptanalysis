@@ -7,7 +7,6 @@ on:
       - 'experiments/groebner-perf-20260924/round14/**'
       - 'experiments/groebner-perf-20260924/round4/**'
       - 'experiments/pdp-scaling/**'
-      - '.github/workflows/ordered-certificate.yml'
   push:
     branches: [main]
     paths:

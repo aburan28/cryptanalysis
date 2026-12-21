@@ -3,7 +3,6 @@ on:
   pull_request:
     paths:
       - 'experiments/chained-transfer-reference/ct44/**'
-      - '.github/workflows/ct44-gluing-covariance.yml'
   push:
     branches:
       - research/ct36-normalized-dual49-20261112

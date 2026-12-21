@@ -2,7 +2,6 @@ name: CT189 source-only physical crossover producer-reader contract
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct189-native-physical-crossover-source.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct189_native_physical_crossover_panel.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/test_ct189_native_physical_crossover_panel.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT189_NATIVE_V3_CROSSOVER_PROTOCOL.md'

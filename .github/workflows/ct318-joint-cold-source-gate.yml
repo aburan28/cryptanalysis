@@ -14,7 +14,6 @@ on:
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct304_execution_receipt_gate.py"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct315_complete_cold_panel.py"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct317_group_replay.py"
-      - ".github/workflows/ct318-joint-cold-source-gate.yml"
   workflow_dispatch:
 
 permissions:

@@ -4,7 +4,6 @@ on:
     branches: [main]
     paths:
       - 'suite/research/multiset_joint_endpoints_20261214/**'
-      - '.github/workflows/multiset-joint-endpoints.yml'
 permissions:
   contents: read
 jobs:

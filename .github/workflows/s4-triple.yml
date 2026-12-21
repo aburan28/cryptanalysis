@@ -4,7 +4,6 @@ on:
     branches: [main]
     paths:
       - 'suite/research/s4_triple_20261213/**'
-      - '.github/workflows/s4-triple.yml'
 permissions:
   contents: read
 jobs:

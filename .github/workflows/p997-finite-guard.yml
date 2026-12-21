@@ -8,7 +8,6 @@ on:
       - 'tools/hecke-432-prime997/**'
       - 'experiments/hecke-432-prime997-20261025/**'
       - 'reports/2026-11-07-hecke-p997-audit-followup/receipt.json'
-      - '.github/workflows/p997-finite-guard.yml'
   push:
     branches: [main]
     paths:

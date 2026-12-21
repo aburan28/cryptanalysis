@@ -4,7 +4,6 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT148_*'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct148_velu13_subgroup_canary.py'
-      - '.github/workflows/ct148-degree13-dlp-preservation.yml'
   workflow_dispatch:
 permissions:
   contents: read
