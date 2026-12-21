@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0606Z-deg3-genus2-cover-20261220",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,75 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 4.664,
+      "latest": 4.664,
+      "latest_derived": {},
+      "metric": "deg3_vs_direct_ops_ratio_p1009",
+      "points": [
+        {
+          "commit": "4fb8d41429cd",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0606Z-deg3-genus2-cover-20261220",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Negative local evidence for Kuhn non-Galois deg-3 genus-2 cover: 0 pi exceptions, 0 norm violations, 4.66x-13.37x worse ops/indep, 2.29x-38.1x wider msolve F4 matrices, Lean 4 (0 sorry), Otto audit PASS (refuted -567.85%) [pcc:unverified]",
+          "value": 4.664
+        }
+      ],
+      "problem": "prime-field-ecdlp-deg3-cover",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 3.452,
+      "latest": 3.452,
+      "latest_derived": {},
+      "metric": "msolve_max_cols_ratio_v16_p257",
+      "points": [
+        {
+          "commit": "4fb8d41429cd",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0606Z-deg3-genus2-cover-20261220",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Negative local evidence for Kuhn non-Galois deg-3 genus-2 cover: 0 pi exceptions, 0 norm violations, 4.66x-13.37x worse ops/indep, 2.29x-38.1x wider msolve F4 matrices, Lean 4 (0 sorry), Otto audit PASS (refuted -567.85%) [pcc:unverified]",
+          "value": 3.452
+        }
+      ],
+      "problem": "prime-field-ecdlp-deg3-cover",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 33.015,
+      "latest": 33.015,
+      "latest_derived": {},
+      "metric": "prym_suppression_ratio_p509",
+      "points": [
+        {
+          "commit": "4fb8d41429cd",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0606Z-deg3-genus2-cover-20261220",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Negative local evidence for Kuhn non-Galois deg-3 genus-2 cover: 0 pi exceptions, 0 norm violations, 4.66x-13.37x worse ops/indep, 2.29x-38.1x wider msolve F4 matrices, Lean 4 (0 sorry), Otto audit PASS (refuted -567.85%) [pcc:unverified]",
+          "value": 33.015
+        }
+      ],
+      "problem": "prime-field-ecdlp-deg3-cover",
+      "unit": "ratio"
     },
     {
       "better": "lower",

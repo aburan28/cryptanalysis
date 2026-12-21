@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430">
+  <rect x="0" y="0" width="840" height="430" fill="#ffffff"/>
+  <text x="420" y="28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">
+    NON-GALOIS-DEG3-COVER-20261220: Prym Cost Penalty &amp; msolve 0.11.0 Width Inflation [pcc:unverified]
+  </text>
+
+  <!-- Left Panel: Part 1 Ops / Indep Ratio (Deg-3 / Direct E) and Prym Suppression -->
+  <rect x="24" y="48" width="384" height="330" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="216" y="72" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#123d68">
+    Part 1: Deg-3 Cover vs Direct E (Ops/Indep &amp; Prym Tax)
+  </text>
+
+  <!-- Axes Left -->
+  <line x1="74" y1="322" x2="386" y2="322" stroke="#475569" stroke-width="1.2"/>
+  <line x1="74" y1="98" x2="74" y2="322" stroke="#475569" stroke-width="1.2"/>
+  <!-- Parity line at 1x (y = 315) -->
+  <line x1="74" y1="315" x2="386" y2="315" stroke="#059669" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="382" y="311" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#059669">1x parity</text>
+
+  <!-- Y ticks (0 to 35x, scale 6.2 px per x) -->
+  <text x="68" y="325" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">0x</text>
+  <text x="68" y="260" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10x</text>
+  <line x1="74" y1="257" x2="386" y2="257" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="68" y="198" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">20x</text>
+  <line x1="74" y1="195" x2="386" y2="195" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="68" y="136" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">30x</text>
+  <line x1="74" y1="133" x2="386" y2="133" stroke="#e2e8f0" stroke-width="0.8"/>
+
+  <!-- Bars Left: p=131 (ops 11.39x, supp 7.25x), p=257 (6.67x, 8.96x), p=509 (13.37x, 33.02x), p=1009 (4.66x, 11.77x) -->
+  <!-- p=131 -->
+  <rect x="92" y="251" width="24" height="71" fill="#1e496f"/>
+  <text x="104" y="247" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e496f">11.4x</text>
+  <rect x="119" y="277" width="24" height="45" fill="#d97706"/>
+  <text x="131" y="273" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#b45309">7.2x</text>
+  <text x="117" y="338" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">p=131</text>
+
+  <!-- p=257 -->
+  <rect x="168" y="281" width="24" height="41" fill="#1e496f"/>
+  <text x="180" y="277" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e496f">6.7x</text>
+  <rect x="195" y="266" width="24" height="56" fill="#d97706"/>
+  <text x="207" y="262" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#b45309">9.0x</text>
+  <text x="193" y="338" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">p=257</text>
+
+  <!-- p=509 -->
+  <rect x="244" y="239" width="24" height="83" fill="#1e496f"/>
+  <text x="256" y="235" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e496f">13.4x</text>
+  <rect x="271" y="117" width="24" height="205" fill="#d97706"/>
+  <text x="283" y="113" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#b45309">33.0x</text>
+  <text x="269" y="338" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">p=509</text>
+
+  <!-- p=1009 -->
+  <rect x="320" y="293" width="24" height="29" fill="#1e496f"/>
+  <text x="332" y="289" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e496f">4.7x</text>
+  <rect x="347" y="249" width="24" height="73" fill="#d97706"/>
+  <text x="359" y="245" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#b45309">11.8x</text>
+  <text x="345" y="338" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">p=1009</text>
+
+  <!-- Legend Left -->
+  <rect x="86" y="354" width="12" height="10" fill="#1e496f"/>
+  <text x="102" y="363" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">Ops/indep ratio (Deg-3 / Direct)</text>
+  <rect x="250" y="354" width="12" height="10" fill="#d97706"/>
+  <text x="266" y="363" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">Prym raw suppression</text>
+
+  <!-- Right Panel: Part 2 msolve max_cols (p=257, target 0, log10 scale) -->
+  <rect x="432" y="48" width="384" height="330" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="624" y="72" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#123d68">
+    Part 2: msolve 0.11.0 Max F4 Columns (p=257, log scale)
+  </text>
+
+  <!-- Axes Right (log10 from 1 to 4: y = 322 - (log10(val)-1)*72) -->
+  <line x1="482" y1="322" x2="794" y2="322" stroke="#475569" stroke-width="1.2"/>
+  <line x1="482" y1="98" x2="482" y2="322" stroke="#475569" stroke-width="1.2"/>
+  <text x="476" y="325" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10</text>
+  <text x="476" y="253" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">100</text>
+  <line x1="482" y1="250" x2="794" y2="250" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="476" y="181" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">1000</text>
+  <line x1="482" y1="178" x2="794" y2="178" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="476" y="109" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10000</text>
+  <line x1="482" y1="106" x2="794" y2="106" stroke="#e2e8f0" stroke-width="0.8"/>
+
+  <!-- |V|=4: direct=21(y=299), dir-rat=48(y=273), cpl-rat=69(y=262), cpl-alg=191(y=230) -->
+  <rect x="498" y="299" width="18" height="23" fill="#059669"/>
+  <text x="507" y="295" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#047857">21</text>
+  <rect x="518" y="273" width="18" height="49" fill="#0284c7"/>
+  <text x="527" y="269" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0369a1">48</text>
+  <rect x="538" y="262" width="18" height="60" fill="#d97706"/>
+  <text x="547" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#b45309">69</text>
+  <rect x="558" y="230" width="18" height="92" fill="#dc2626"/>
+  <text x="567" y="226" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#b91c1c">191</text>
+  <text x="537" y="338" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">|V|=4</text>
+
+  <!-- |V|=8: direct=45(y=275), dir-rat=125(y=243), cpl-rat=189(y=230), cpl-alg=821(y=184) -->
+  <rect x="598" y="275" width="18" height="47" fill="#059669"/>
+  <text x="607" y="271" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#047857">45</text>
+  <rect x="618" y="243" width="18" height="79" fill="#0284c7"/>
+  <text x="627" y="239" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0369a1">125</text>
+  <rect x="638" y="230" width="18" height="92" fill="#d97706"/>
+  <text x="647" y="226" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#b45309">189</text>
+  <rect x="658" y="184" width="18" height="138" fill="#dc2626"/>
+  <text x="667" y="180" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#b91c1c">821</text>
+  <text x="637" y="338" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">|V|=8</text>
+
+  <!-- |V|=16: direct=93(y=252), dir-rat=321(y=213), cpl-rat=1099(y=175), cpl-alg=3545(y=138) -->
+  <rect x="698" y="252" width="18" height="70" fill="#059669"/>
+  <text x="707" y="248" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#047857">93</text>
+  <rect x="718" y="213" width="18" height="109" fill="#0284c7"/>
+  <text x="727" y="209" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0369a1">321</text>
+  <rect x="738" y="175" width="18" height="147" fill="#d97706"/>
+  <text x="747" y="171" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#b45309">1099</text>
+  <rect x="758" y="138" width="18" height="184" fill="#dc2626"/>
+  <text x="767" y="134" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#b91c1c">3545</text>
+  <text x="737" y="338" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#0f172a">|V|=16</text>
+
+  <!-- Legend Right -->
+  <rect x="462" y="354" width="10" height="10" fill="#059669"/>
+  <text x="476" y="363" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155">direct-E</text>
+  <rect x="526" y="354" width="10" height="10" fill="#0284c7"/>
+  <text x="540" y="363" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155">deg3-direct-rat</text>
+  <rect x="620" y="354" width="10" height="10" fill="#d97706"/>
+  <text x="634" y="363" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155">deg3-coupled-rat</text>
+  <rect x="722" y="354" width="10" height="10" fill="#dc2626"/>
+  <text x="736" y="363" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155">deg3-alg</text>
+
+  <!-- Footer summary -->
+  <text x="420" y="406" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">
+    Controls: 0/all pi exceptions, 0 norm violations, Lean 4 (0 sorry, std axioms), Otto audit PASS (refuted -567.85%, A/A 0.05%) [pcc:unverified]
+  </text>
+</svg>
