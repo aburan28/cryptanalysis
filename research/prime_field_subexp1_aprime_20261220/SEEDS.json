@@ -1,0 +1,17 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "SUBEXP1-A-20261220",
+  "root_seed": 2026122011,
+  "primes_ordinary": [1009, 4099, 16411],
+  "prime_anomalous_control": 1009,
+  "curves_per_prime": 2,
+  "pairs_per_slp": 10000,
+  "slp_max_gates": 8,
+  "slps_per_family": {
+    "random-slp-pow-frob": 256,
+    "poly-slp": 128,
+    "legendre-weighted-slp": 128,
+    "frobenius-twist-slp": 128
+  },
+  "curve_selection_rule": "Deterministic seeded scan over (A, B) in F_p^2 with 4*A^3 + 27*B^2 != 0 (mod p) and prime order r = #E(F_p) != p; two distinct curves per prime for A/A control. Anomalous positive control at p = 1009 selected as first (A >= 1, B >= 1) with #E(F_1009) = 1009 and non-canonical Z/p^2 Z lift."
+}
