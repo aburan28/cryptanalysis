@@ -238,11 +238,18 @@ scaled controls already verified.
    `scalar_box_sum_crt_factorized` (scalarbox.rs): centered CRT over
    auxiliary primes using the factorized evaluator per prime, with
    `scalar_box_sum_crt_factorized_matches_naive_on_small_term` verifying
-   against the Fourier reference across four primes. **The box-sum evaluator
-   obstacle for real-scale boxes is resolved** (factorized path correct +
-   fast); the Fourier/peel path remains the certified reference for small
-   boxes. The primary blocker is now solely the height barrier (`D0`
-   construction), tracked below.
+   against the Fourier reference across four primes. A completeness check
+   (`real_profile_factorized_completeness_check`, ignored diagnostic, commit
+   `62eb7ceba9`) builds every real N=1 packed term (both prefix shifts, all
+   digit boxes = 688 terms) and inspects the coupling-graph components:
+   **would-error=0, linear-only-huge-components=1252, max-nonlinear-component-
+   volume=4**. So the factorized path handles EVERY real N=1 term — all B-scale
+   Gb axes are linear-only single-axis components (geometric series) and the
+   largest coupled component has volume 4. **The box-sum evaluator obstacle for
+   real-scale boxes is resolved** (factorized path correct + fast + complete);
+   the Fourier/peel path remains the certified reference for small boxes. The
+   primary blocker is now solely the height barrier (`D0` construction),
+   tracked below.
 - **Action or proof obligation (parallel):** investigate the factorization
   structure of the short-entry common denominator `D0`: on a scaled instance
   (order-1 edge boxes, `(n,k) = (4,9)`, which System already matches
@@ -283,7 +290,12 @@ scaled controls already verified.
   `D0` (degree bound ≈ 2^224 over 767,637 entries), pinned in Rust by
   `ecc2k130_degree_budget_structure` (commit `924491fe34`). Added the D0
   factorization investigation as the primary next step.
-- 2026-12-21 (update, latest): factorized box-sum path verified correct and
+- 2026-12-21 (update, latest): factorized box-sum completeness verified on all
+  688 real N=1 terms (commit `62eb7ceba9`). would-error=0, 1252 linear-only
+  huge components, max non-linear component volume 4. The factorized path is
+  correct, fast, and complete for the real N=1 box. Primary blocker now solely
+  the height barrier (D0 construction).
+- 2026-12-21 (update): factorized box-sum path verified correct and
   fast; peel-Fourier f64 precision limit found (commits `6ecc1dbd5d`,
   `6fae19f5c4`). Three-way cross-check on the first real N=1 term at ell=101:
   factorized=68, independent-exact=68, peel-Fourier=69. The factorized path
