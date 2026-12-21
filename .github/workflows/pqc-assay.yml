@@ -32,8 +32,8 @@ jobs:
     steps:
       - name: Install the pinned compiler and bootstrap dependencies
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends \
+          apt-get -o DPkg::Lock::Timeout=300 update
+          apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends \
             ca-certificates clang-19=1:19.1.7-3+b1 curl git gcc libc6-dev
       - uses: actions/checkout@v7
         with:
