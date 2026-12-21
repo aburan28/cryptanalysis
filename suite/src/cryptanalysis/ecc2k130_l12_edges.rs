@@ -164,6 +164,22 @@ mod tests {
     use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
 
     #[test]
+    fn minus_e2_shift_encodes_negative_second_column_block() {
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let d = cols.d;
+        let start = (2 * d - 1) as usize;
+        let raw_minus = build_raw_index_map(
+            &cols, d, &BigInt::one(), &BigInt::from(2u8), true,
+        ).unwrap();
+        assert_eq!(raw_minus.constant[start], BigInt::from(-1i8));
+        assert!(raw_minus.constant[start + 1..].iter().all(|v| v.is_zero()));
+        let raw_zero = build_raw_index_map(
+            &cols, d, &BigInt::one(), &BigInt::from(2u8), false,
+        ).unwrap();
+        assert!(raw_zero.constant[start..].iter().all(|v| v.is_zero()));
+    }
+
+    #[test]
     fn builds_real_ecc2k130_edge_terms_and_checks_index_identity() {
         let cols = build_ecc2k130_real_columns().unwrap();
         let order = num_bigint::BigUint::parse_bytes(
