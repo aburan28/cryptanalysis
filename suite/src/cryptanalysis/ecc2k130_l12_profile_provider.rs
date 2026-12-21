@@ -3342,4 +3342,64 @@ mod tests {
         );
     }
 
+    /// Real-phase cost measurement for the axis-peeling Gauss box evaluator
+    /// (ignored by default).  Times the two stages that dominate the CRT path
+    /// per Fourier frequency: `packed_term_to_phase` (phase construction) and
+    /// `gauss_box_sum_via_peeling` (box-sum evaluation), on the first real
+    /// `N = 1` term at `ell = 101`.  Also checks the `u = 0` closed form (the
+    /// phase is identically zero there, so `S` must equal the box volume).
+    /// Run with `cargo test real_profile_first_term_peeled_gauss_box_cost -- --ignored --nocapture`.
+    #[ignore]
+    #[test]
+    fn real_profile_first_term_peeled_gauss_box_cost() {
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_gaussbox::{
+            gauss_box_sum_via_peeling, GAUSSBOX_DEFAULT_MAX_SMALL_VOLUME,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_packphase::packed_term_to_phase;
+        use crate::cryptanalysis::ecc2k130_l12_scalar_crt::packed_unit_forms;
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
+        let terms = provider.packed_terms_for_box(PrefixShift::Zero, &boxes[0]).unwrap();
+        assert_eq!(terms.len(), 344);
+        let term = &terms[0];
+        let nforms = packed_unit_forms(term).len();
+        let ell = 101u64;
+        let bases: Vec<u64> = (0..nforms).map(|i| ((i as u64 + 2) % (ell - 1)) + 1).collect();
+        assert!(bases.iter().all(|&b| b != 0));
+
+        // u = 0: every phase coefficient vanishes, so S = box volume exactly.
+        let t0 = std::time::Instant::now();
+        let phase0 = packed_term_to_phase(term, ell, 2, &bases, 0).unwrap();
+        let t_build0 = t0.elapsed();
+        let vol = phase0.box_volume();
+        let volf = vol.to_string().parse::<f64>().unwrap();
+        let t1 = std::time::Instant::now();
+        let (re0, im0, _e0) =
+            gauss_box_sum_via_peeling(&phase0, GAUSSBOX_DEFAULT_MAX_SMALL_VOLUME).unwrap();
+        let t_eval0 = t1.elapsed();
+        eprintln!(
+            "u=0: build={t_build0:?} eval={t_eval0:?} peel=({re0}, {im0}) volume={volf}"
+        );
+        let scale = 1e-4 * volf;
+        assert!(
+            (re0 - volf).abs() <= scale && im0.abs() <= scale,
+            "u=0 peel ({re0}, {im0}) != volume {volf}"
+        );
+
+        // A few nonzero frequencies: time construction and evaluation separately.
+        for u in 1..4u64 {
+            let t0 = std::time::Instant::now();
+            let phase = packed_term_to_phase(term, ell, 2, &bases, u).unwrap();
+            let t_build = t0.elapsed();
+            let t1 = std::time::Instant::now();
+            let (re, im, err) =
+                gauss_box_sum_via_peeling(&phase, GAUSSBOX_DEFAULT_MAX_SMALL_VOLUME).unwrap();
+            let t_eval = t1.elapsed();
+            eprintln!("u={u}: build={t_build:?} eval={t_eval:?} S=({re}, {im}) err={err}");
+        }
+    }
+
 }
