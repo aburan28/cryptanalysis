@@ -3325,7 +3325,182 @@ pub fn binary_point_count_fast(
 /// subgroup (`r² ∤ #E`, cofactor at most `max_cofactor`), found by
 /// counting points of random `(a, b)` until one qualifies.  The search
 /// is deterministic in the seed.
+///
+/// Increment 28: the search is a pure function of `(n, seed,
+/// max_cofactor)` and costs ~2.3M instructions at degree 23, so its
+/// result is memoised on disk in the user cache directory
+/// (`$XDG_CACHE_HOME/cryptanalysis-suite/instances`, falling back to
+/// `$HOME/.cache/...`).  A cached instance is re-verified (generator
+/// order, abscissa membership, cofactor arithmetic) before use; any
+/// failure recomputes.  Bump [`INSTANCE_CACHE_VERSION`] whenever the
+/// search logic changes.
 pub fn random_binary_instance(n: u32, seed: u64, max_cofactor: u64) -> Option<BinaryInstance> {
+    if let Some(inst) = load_cached_binary_instance(n, seed, max_cofactor) {
+        return Some(inst);
+    }
+    let inst = compute_random_binary_instance(n, seed, max_cofactor)?;
+    save_binary_instance_cache(&inst, seed, max_cofactor);
+    Some(inst)
+}
+
+const INSTANCE_CACHE_VERSION: &str = "v1";
+
+fn instance_cache_path(n: u32, seed: u64, max_cofactor: u64) -> Option<std::path::PathBuf> {
+    let base = std::env::var_os("XDG_CACHE_HOME")
+        .map(std::path::PathBuf::from)
+        .or_else(|| {
+            std::env::var_os("HOME")
+                .map(|h| std::path::PathBuf::from(h).join(".cache"))
+        })?;
+    let dir = base.join("cryptanalysis-suite").join("instances");
+    Some(dir.join(format!(
+        "bin-{n}-{seed:016x}-{max_cofactor}-{INSTANCE_CACHE_VERSION}.txt"
+    )))
+}
+
+/// Reconstruct the instance a cache file describes and verify it;
+/// `None` on any parse or verification failure.
+fn load_cached_binary_instance(n: u32, seed: u64, max_cofactor: u64) -> Option<BinaryInstance> {
+    let path = instance_cache_path(n, seed, max_cofactor)?;
+    let text = std::fs::read_to_string(path).ok()?;
+    let mut deg: Option<u32> = None;
+    let mut low: Vec<u32> = Vec::new();
+    let mut vals = [0u64; 8];
+    let mut filled = 0;
+    for line in text.lines() {
+        let mut words = line.split_whitespace();
+        match words.next().unwrap_or("") {
+            "ICBCACHE" => {
+                if words.next() != Some(INSTANCE_CACHE_VERSION) {
+                    return None;
+                }
+            }
+            "deg" => deg = words.next().and_then(|d| d.parse().ok()),
+            "low" => {
+                low = words.filter_map(|h| u32::from_str_radix(h, 16).ok()).collect();
+            }
+            "vals" => {
+                for h in words {
+                    if filled == 8 {
+                        return None;
+                    }
+                    vals[filled] = u64::from_str_radix(h, 16).ok()?;
+                    filled += 1;
+                }
+            }
+            _ => return None,
+        }
+    }
+    if filled != 8 {
+        return None;
+    }
+    let [a, b, order, r, h, gx, gy, ginf] = vals;
+    if ginf > 1 || r < 5 || h == 0 || order != r * h || h > max_cofactor {
+        return None;
+    }
+    let irreducible = IrreduciblePoly {
+        degree: deg?,
+        low_terms: low,
+    };
+    let gf = Gf2::new(&irreducible);
+    let curve = BinaryCurve {
+        m: n,
+        irreducible: irreducible.clone(),
+        a: gf.to_element(a),
+        b: gf.to_element(b),
+        generator: BinaryPoint::Infinity,
+        order: BigUint::from(r),
+        cofactor: BigUint::from(h),
+    };
+    let fast = FastCurve::new(&curve)?;
+    let inst = BinaryInstance {
+        name: format!("random-binary-n{n}-b{b:x}"),
+        n,
+        irreducible,
+        fast,
+        gf: gf.clone(),
+        artin_schreier: ArtinSchreier::new(&gf),
+        a,
+        b,
+        group_order: order,
+        r,
+        cofactor: h,
+        generator: if ginf == 1 {
+            FastPoint {
+                x: 0,
+                y: 0,
+                infinity: true,
+            }
+        } else {
+            FastPoint {
+                x: gx,
+                y: gy,
+                infinity: false,
+            }
+        },
+        koblitz: None,
+    };
+    let group = BinaryGroup(&inst.fast);
+    let mut ops = GroupOps::default();
+    if inst.generator.infinity || !group.mul(&mut ops, inst.generator, r).infinity {
+        return None;
+    }
+    if !inst
+        .points_with_x(gx)
+        .iter()
+        .any(|p| !p.infinity && p.x == gx && p.y == gy)
+    {
+        return None;
+    }
+    Some(inst)
+}
+
+/// Best-effort cache write; failures are ignored (the next run
+/// recomputes).
+fn save_binary_instance_cache(inst: &BinaryInstance, seed: u64, max_cofactor: u64) {
+    let Some(path) = instance_cache_path(inst.n, seed, max_cofactor) else {
+        return;
+    };
+    let Some(parent) = path.parent() else {
+        return;
+    };
+    if std::fs::create_dir_all(parent).is_err() {
+        return;
+    }
+    let low: Vec<String> = inst
+        .irreducible
+        .low_terms
+        .iter()
+        .map(|t| format!("{t:x}"))
+        .collect();
+    let g = &inst.generator;
+    let contents = format!(
+        "ICBCACHE {INSTANCE_CACHE_VERSION}\n\
+         deg {}\n\
+         low {}\n\
+         vals {:x} {:x} {:x} {:x} {:x} {:x} {:x} {}\n",
+        inst.irreducible.degree,
+        low.join(" "),
+        inst.a,
+        inst.b,
+        inst.group_order,
+        inst.r,
+        inst.cofactor,
+        g.x,
+        g.y,
+        u8::from(g.infinity),
+    );
+    let tmp = path.with_extension("tmp");
+    if std::fs::write(&tmp, contents).is_ok() {
+        let _ = std::fs::rename(&tmp, &path);
+    }
+}
+
+fn compute_random_binary_instance(
+    n: u32,
+    seed: u64,
+    max_cofactor: u64,
+) -> Option<BinaryInstance> {
     let irreducible = find_irreducible_sparse(n)?;
     let gf = Gf2::new(&irreducible);
     let ash = ArtinSchreier::new(&gf);
@@ -9078,6 +9253,36 @@ mod tests {
         assert!(is_prime_u64(inst.r));
         assert_eq!(inst.r * inst.cofactor, inst.group_order);
         assert!(inst.cofactor <= 8);
+    }
+
+    #[test]
+    fn instance_cache_roundtrip_is_faithful_and_corruption_heals() {
+        // A key unique to this test, so benchmark entries are untouched.
+        let (n, seed, max_cofactor) = (13u32, 0xDEADBEEFu64, 8u64);
+        let path = instance_cache_path(n, seed, max_cofactor).expect("cache path");
+        let _ = std::fs::remove_file(&path);
+        // Cold: compute, and the cache file must be written.
+        let cold = random_binary_instance(n, seed, max_cofactor).expect("a curve");
+        let text = std::fs::read_to_string(&path).expect("cache written on compute");
+        // Warm: the cached instance is identical field by field.
+        let warm = random_binary_instance(n, seed, max_cofactor).expect("a curve");
+        assert_eq!(cold.name, warm.name);
+        assert_eq!(cold.a, warm.a);
+        assert_eq!(cold.b, warm.b);
+        assert_eq!(cold.group_order, warm.group_order);
+        assert_eq!(cold.r, warm.r);
+        assert_eq!(cold.cofactor, warm.cofactor);
+        assert_eq!(cold.generator.x, warm.generator.x);
+        assert_eq!(cold.generator.y, warm.generator.y);
+        assert_eq!(cold.irreducible.degree, warm.irreducible.degree);
+        assert_eq!(cold.irreducible.low_terms, warm.irreducible.low_terms);
+        // Corruption: an unparseable vals line must not be trusted; the
+        // next call recomputes and rewrites a faithful entry.
+        std::fs::write(&path, text.replace("vals ", "vals XX ")).unwrap();
+        let healed = random_binary_instance(n, seed, max_cofactor).expect("a curve");
+        assert_eq!(healed.r, cold.r);
+        assert_eq!(healed.generator.x, cold.generator.x);
+        let _ = std::fs::remove_file(&path);
     }
 
     #[test]
