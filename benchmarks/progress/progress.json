@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0604Z-prime-syn-s3-closedness",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,75 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 22.0,
+      "latest": 22.0,
+      "latest_derived": {},
+      "metric": "tower_t5_d5_kernel_dim",
+      "points": [
+        {
+          "commit": "a74feeba05db",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 16,
+          "record": "20261221T0604Z-prime-syn-s3-closedness",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SYN-S3 no-wrap closedness screen: 288 primary + 64 control cells over F_2689 and F_6529; all 4 towers stay strictly non-closed through D=5 (rank=176, gain=210, ker=22 at t=5, D=5); dense_t0 closes at D=4 for t=0 and tracks Macaulay bound for t=3..5; falsifier NOT fired; 0 identity violations; Otto audit passed; Lean 4 NowrapClosed.lean 0 sorry [pcc:unverified]",
+          "value": 22.0
+        }
+      ],
+      "problem": "research:syn_s3_closedness",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 210.0,
+      "latest": 210.0,
+      "latest_derived": {},
+      "metric": "tower_t5_d5_rank_gain",
+      "points": [
+        {
+          "commit": "a74feeba05db",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 16,
+          "record": "20261221T0604Z-prime-syn-s3-closedness",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SYN-S3 no-wrap closedness screen: 288 primary + 64 control cells over F_2689 and F_6529; all 4 towers stay strictly non-closed through D=5 (rank=176, gain=210, ker=22 at t=5, D=5); dense_t0 closes at D=4 for t=0 and tracks Macaulay bound for t=3..5; falsifier NOT fired; 0 identity violations; Otto audit passed; Lean 4 NowrapClosed.lean 0 sorry [pcc:unverified]",
+          "value": 210.0
+        }
+      ],
+      "problem": "research:syn_s3_closedness",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 176.0,
+      "latest": 176.0,
+      "latest_derived": {},
+      "metric": "tower_t5_d5_rank",
+      "points": [
+        {
+          "commit": "a74feeba05db",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 16,
+          "record": "20261221T0604Z-prime-syn-s3-closedness",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SYN-S3 no-wrap closedness screen: 288 primary + 64 control cells over F_2689 and F_6529; all 4 towers stay strictly non-closed through D=5 (rank=176, gain=210, ker=22 at t=5, D=5); dense_t0 closes at D=4 for t=0 and tracks Macaulay bound for t=3..5; falsifier NOT fired; 0 identity violations; Otto audit passed; Lean 4 NowrapClosed.lean 0 sorry [pcc:unverified]",
+          "value": 176.0
+        }
+      ],
+      "problem": "research:syn_s3_closedness",
+      "unit": "count"
     },
     {
       "better": "neutral",
