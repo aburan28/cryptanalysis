@@ -92,3 +92,11 @@ replays and matched same-target Pollard rho would still be required before a per
   deformation and periodic EDS data. Primary sources checked include Silverman, *Four Faces of Lifting* and
   *Lifting and Elliptic Curve Discrete Logarithms*; Merel–Osterlé torsion bounds as summarized in
   Lozano–Robledo; Lozano–Robledo Theorem 2.1; and the lab's global-torsion/common-field records. Unresolved.
+- **2026-12-21 follow-up:** two byte-identical F67 deformation reports (SHA-256
+  `c4d56859aab4b59ac3298b9fdd5df45fcaa87b999bf8d74000eab1878c194213`) passed all51 first-order jet
+  identities and planted/random controls. Both actual quadratic arms had public rank15, full rank21 and zero
+  target relations; the planted arm had one replayed relation. This is a bounded quadratic diagonal null,
+  not a higher-degree/higher-jet absence result. `[pcc:unverified]` Modular-curve low-degree-point review
+  found no sparse common-field evaluator with sub-rho arithmetic. The next EDS test is a pooled fresh-curve
+  cubic screen or explicit higher-jet relation; the global opening remains compressed oriented transport with
+  CT124 rejection and total o(sqrt(r)) work. Unresolved.

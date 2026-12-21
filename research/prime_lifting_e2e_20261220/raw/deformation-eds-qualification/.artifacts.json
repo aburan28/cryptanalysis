@@ -1,0 +1,13 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "build-final.log": {"sha256": "a74ce3a1568e1545541738d5884065a036fe2bcac81e6ca57c31f0965d545dc5", "bytes": 3254},
+  "build.log": {"sha256": "c663462ee6e8bd687c13f4f43386d516f3f0bb8fc1cb3522d98b83bf3664d8fd", "bytes": 62},
+  "cli-final.log": {"sha256": "cee101f2906b778625f6294b3d78562340fc97c6e81eb7eacadb565dcbcaae0a", "bytes": 407},
+  "cli.log": {"sha256": "ac31854fd56ea2eeff57ba8e1190d6fc8d7299d21e7c7a6512229c90ea2df403", "bytes": 407},
+  "clippy-final.log": {"sha256": "e17caed3fb8ed9d083f5103fa9ef1799a2ec99d8622dd66c6a8d305f9cc27fea", "bytes": 25901},
+  "clippy.log": {"sha256": "2c6a57b57584bd912d19a66b5252de2b55699a00b4c1e40245e34fe3b3afd8df", "bytes": 100140},
+  "library-final.log": {"sha256": "1aee1f9ab1422e097c9ea31d76ebbf645afc78760590a2debb283e47db79e586", "bytes": 1663},
+  "library.log": {"sha256": "e2b32342005e73012a80163ca02ed8a82aa09ac454a4ef5eb9600cbd064cdad3", "bytes": 1563}
+ }
+}

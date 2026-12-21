@@ -1,0 +1,11 @@
+# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
+!.artifacts.json
+/build-final.log
+/build.log
+/cli-final.log
+/cli.log
+/clippy-final.log
+/clippy.log
+/library-final.log
+/library.log
+# <<< artifacts

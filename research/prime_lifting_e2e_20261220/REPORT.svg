@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="5300" viewBox="0 0 1600 5300">
-<rect width="1600" height="5300" fill="#f5f7fb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="5760" viewBox="0 0 1600 5760">
+<rect width="1600" height="5760" fill="#f5f7fb"/>
 <rect width="1600" height="14" fill="#147d92"/>
 <text x="70" y="85" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="700" fill="#132238" text-anchor="start">Prime-field lifting: relation gauges and EDS costs</text>
 <text x="70" y="128" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172033" text-anchor="start">Exact certificates, bounded relation screens, and charged p-adic/EDS gate experiments</text>
@@ -354,4 +354,23 @@
 <text x="70" y="5220" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#536078" text-anchor="start">Local deformations: L new K2 equations also carry L new rho_d(lambda) values; first-order scalar deformations are redundant.</text>
 <text x="70" y="5260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#8a4037" text-anchor="start">Open mechanism: compressed coordinate-only common-field/oriented-log transport with CT124 rejection and total o(sqrt(r)) work.</text>
 <text x="70" y="5290" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#637087" text-anchor="start">Sources: Silverman lifting surveys; Merel–Osterle; Lozano–Robledo Thm 2.1 | problem record + PR #3190</text>
+<line x1="70" y1="5320" x2="1530" y2="5320" stroke="#b8c3d2" stroke-width="2"/>
+<text x="70" y="5370" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#132238" text-anchor="start">Cross-deformation EDS: bounded quadratic null</text>
+<text x="70" y="5405" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#5c697d" text-anchor="start">Public coordinate/Phi features + auditor rho or first deformation derivative | 51 rows</text>
+<rect x="70" y="5430" width="1460" height="175" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="5478" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Exact target rank modulo the public quadratic span</text>
+<text x="100" y="5508" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">All deformation, random-control and planted-control gates pass; two byte-identical reports</text>
+<text x="105" y="5530" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#147d92" text-anchor="start">21 / 21</text>
+<text x="105" y="5560" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#637087" text-anchor="start">rho full rank | 0 relations</text>
+<text x="455" y="5530" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#147d92" text-anchor="start">21 / 21</text>
+<text x="455" y="5560" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#637087" text-anchor="start">derivative rank | 0 relations</text>
+<text x="805" y="5530" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#8a5a22" text-anchor="start">20 / 21</text>
+<text x="805" y="5560" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#637087" text-anchor="start">planted rank | 1 replayed relation</text>
+<text x="1155" y="5530" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#147d92" text-anchor="start">51 / 51</text>
+<text x="1155" y="5560" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#637087" text-anchor="start">lambda-2 identities</text>
+<text x="105" y="5590" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#536078" text-anchor="start">46,601 ring + 147,033 matrix/rank + 969 feature operations | raw c4d56859…4213</text>
+<text x="70" y="5640" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#8a4037" text-anchor="start">No quadratic diagonal selector was found. Higher-degree and higher-jet relations remain outside this bounded null.</text>
+<text x="70" y="5680" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#536078" text-anchor="start">Sparse common field: no qualifying compressed construction; modular low-degree points retain the Omega(sqrt(r)) field barrier.</text>
+<text x="70" y="5720" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#536078" text-anchor="start">Next: pooled fresh-curve cubic screen or explicit higher-jet relation; global route needs oriented CT124-safe arithmetic o(sqrt(r)).</text>
+<text x="70" y="5748" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#637087" text-anchor="start">Standing [pcc:unverified] | deformation protocol + amendment + NAS reports | sparse-field assessment is a construction gap</text>
 </svg>

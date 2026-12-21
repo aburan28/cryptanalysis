@@ -15,6 +15,7 @@ EXPECTED = {
     "lie-coleman-p67": "7b09cf704a9c05d20e260d23c36e63e805d6423595ba02255c71c9d9d0b4646e",
     "torsion-miller-p67": "84026bb4e307ca5cba0831a016aa7007c33f48b2cdf651d389fcfe9a9e2ad6e8",
     "periodic-eds-p67": "36e40848c00d0bd358b0450fbce1709c0be397541f43d68a3dfc264d04861b06",
+    "deformation-eds-p67": "c4d56859aab4b59ac3298b9fdd5df45fcaa87b999bf8d74000eab1878c194213",
 }
 
 
@@ -145,6 +146,7 @@ def main():
     lie = load_pair("lie-coleman-p67")
     torsion = load_pair("torsion-miller-p67")
     periodic = load_pair("periodic-eds-p67")
+    deformation = load_pair("deformation-eds-p67")
     assert e2e["all_verified"] and e2e["work_complete"]
     assert e2e["targets_evaluated"] == e2e["verified_recoveries"] == 52
     for result, size, rows in ((n8, 8, 240), (n12, 12, 552)):
@@ -203,12 +205,22 @@ def main():
     costs = [(row["stage_ratio_numerator"], row["stage_ratio_denominator"]) for row in periodic["precision_reports"]]
     assert costs == [(33306, 39989), (35652, 217621)]
     assert all(not row["constant_match"] and row["drift_match"] for row in periodic["precision_reports"])
+    assert deformation["decision"] == "bounded-quadratic-null"
+    assert deformation["targets_evaluated"] == 51 and deformation["all_controls_pass"]
+    assert deformation["deformation_identity_pass"] and deformation["planted_control_pass"] and deformation["random_control_pass"]
+    assert deformation["rho_relation_count"] == deformation["derivative_relation_count"] == 0
+    assert deformation["ring_operations"] == 46601 and deformation["rank_operations"] == 147033
+    assert deformation["feature_operations"] == 969
+    dranks = {row["arm"]: row for row in deformation["rank_reports"]}
+    assert all(dranks[arm]["public_rank"] == 15 and dranks[arm]["full_rank"] == 21 and dranks[arm]["target_relation_count"] == 0 for arm in ["rho", "derivative", "random"])
+    assert dranks["planted"]["full_rank"] == 20 and dranks["planted"]["target_relation_count"] == 1
+    assert len(dranks["planted"]["certificates"]) == 1 and dranks["planted"]["certificates"][0]["replay_pass"]
 
-    width, height = 1600, 5300
+    width, height = 1600, 5760
     s = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}">',
-        '<rect width="1600" height="5300" fill="#f5f7fb"/>',
+        '<rect width="1600" height="5760" fill="#f5f7fb"/>',
         '<rect width="1600" height="14" fill="#147d92"/>',
     ]
     text(s, 70, 85, "Prime-field lifting: relation gauges and EDS costs", 42, "#132238", 700)
@@ -378,6 +390,21 @@ def main():
     text(s, 70, 5220, "Local deformations: L new K2 equations also carry L new rho_d(lambda) values; first-order scalar deformations are redundant.", 18, "#536078")
     text(s, 70, 5260, "Open mechanism: compressed coordinate-only common-field/oriented-log transport with CT124 rejection and total o(sqrt(r)) work.", 18, "#8a4037", 700)
     text(s, 70, 5290, "Sources: Silverman lifting surveys; Merel–Osterle; Lozano–Robledo Thm 2.1 | problem record + PR #3190", 16, "#637087")
+
+    line(s, 70, 5320, 1530, 5320, "#b8c3d2", 2)
+    text(s, 70, 5370, "Cross-deformation EDS: bounded quadratic null", 32, "#132238", 700)
+    text(s, 70, 5405, "Public coordinate/Phi features + auditor rho or first deformation derivative | 51 rows", 20, "#5c697d")
+    panel(s, 70, 5430, 1460, 175, "Exact target rank modulo the public quadratic span", "All deformation, random-control and planted-control gates pass; two byte-identical reports")
+    dmetrics = [("21 / 21", "rho full rank | 0 relations"), ("21 / 21", "derivative rank | 0 relations"), ("20 / 21", "planted rank | 1 replayed relation"), ("51 / 51", "lambda-2 identities")]
+    for i, (value, label) in enumerate(dmetrics):
+        xx = 105 + i * 350
+        text(s, xx, 5530, value, 27, "#147d92" if i != 2 else "#8a5a22", 700)
+        text(s, xx, 5560, label, 15, "#637087")
+    text(s, 105, 5590, "46,601 ring + 147,033 matrix/rank + 969 feature operations | raw c4d56859…4213", 16, "#536078")
+    text(s, 70, 5640, "No quadratic diagonal selector was found. Higher-degree and higher-jet relations remain outside this bounded null.", 18, "#8a4037", 700)
+    text(s, 70, 5680, "Sparse common field: no qualifying compressed construction; modular low-degree points retain the Omega(sqrt(r)) field barrier.", 18, "#536078")
+    text(s, 70, 5720, "Next: pooled fresh-curve cubic screen or explicit higher-jet relation; global route needs oriented CT124-safe arithmetic o(sqrt(r)).", 17, "#536078")
+    text(s, 70, 5748, "Standing [pcc:unverified] | deformation protocol + amendment + NAS reports | sparse-field assessment is a construction gap", 16, "#637087")
     s.append("</svg>")
     svg = ROOT / "REPORT.svg"
     svg.write_text("\n".join(s) + "\n")

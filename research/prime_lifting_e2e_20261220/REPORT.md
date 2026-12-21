@@ -318,6 +318,33 @@ and the proposed local deformation sieve do not meet `o(sqrt(r))`. Sparse, impli
 transport remains open. `problems/compressed-global-torsion-lie-transport.md` records the exact evaluator,
 CT124 chimera controls and cost needed to reopen it. No new general theorem is asserted here.
 
+## Cross-deformation EDS and sparse-field follow-up
+
+`DEFORMATION-EDS-PROTOCOL.md` froze the first concrete cross-deformation test. For every nondegenerate target,
+public features `(x(Q),y(Q),Phi(Q),Phi(Q-P))` are combined with auditor `rho_d` or its first coefficient-
+deformation derivative. The screen measures six target monomials modulo the public quadratic span. Amendment
+01 corrects only the relation-count wording: zero means full target independence.
+
+`[pcc:unverified]` Both frozen F67 reports completed with empty stderr and byte-identical SHA-256
+`c4d56859aab4b59ac3298b9fdd5df45fcaa87b999bf8d74000eab1878c194213`. All 51 lambda-2 first-order
+deformation identities passed. Actual `rho` and derivative arms each had public rank 15, full rank 21 and zero
+target relations. The random control also had zero; the planted quadratic had full rank 20, one target relation
+and a replayed certificate. Work was 46,601 ring, 147,033 matrix/rank and 969 feature operations. Thus no
+quadratic diagonal relation was found on this panel, and no coordinate-only EDS selector resulted. This is a
+bounded quadratic null, not evidence against higher-degree or higher-jet relations.
+
+The sparse common-field track remains a construction gap rather than an experimental null. Modular-curve
+low-degree point results parameterize the same global torsion fields; they do not remove the Merel–Osterlé
+`Omega(sqrt(r))` degree barrier. The reviewed gonality/low-degree-place literature, including
+[Derickx–van Hoeij](https://arxiv.org/abs/1307.5719), supplies no general coordinate-only sparse evaluator
+with sub-rho arithmetic. A sparse polynomial or tower may reduce storage within a field whose degree remains
+large, but its oriented branch selection and arithmetic still need an explicit cost. No qualifying compressed
+construction was identified.
+
+The next EDS discriminator is a pooled fresh-curve cubic screen with enough rows to avoid trivial nullspaces,
+or an explicit higher-jet relation. The next global discriminator is a compressed oriented common-field
+construction with CT124 rejection and arithmetic `o(sqrt(r))`. Neither obligation is met here.
+
 ## Final qualification
 
 The combined torsion/Miller and periodic-EDS source is commit `0411fe3dcbed613c96441c3bf92e6553d7cfb489`;
