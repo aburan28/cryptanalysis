@@ -13,6 +13,8 @@ EXPECTED = {
     "tensor-e2e-p5": "fcae09192ddccdb71851f1d109ebd72532c6d2384ff044f110eeae1fa5f14270",
     "tensor-e2e-p67": "276f6ceaddc4158b87674e3bc1bc1f55dfbcb7f542e212f74ee9e3bc4713f634",
     "lie-coleman-p67": "7b09cf704a9c05d20e260d23c36e63e805d6423595ba02255c71c9d9d0b4646e",
+    "torsion-miller-p67": "84026bb4e307ca5cba0831a016aa7007c33f48b2cdf651d389fcfe9a9e2ad6e8",
+    "periodic-eds-p67": "36e40848c00d0bd358b0450fbce1709c0be397541f43d68a3dfc264d04861b06",
 }
 
 
@@ -141,6 +143,8 @@ def main():
     tensor5 = load_tensor_pair("tensor-e2e-p5")
     tensor67 = load_tensor_pair("tensor-e2e-p67")
     lie = load_pair("lie-coleman-p67")
+    torsion = load_pair("torsion-miller-p67")
+    periodic = load_pair("periodic-eds-p67")
     assert e2e["all_verified"] and e2e["work_complete"]
     assert e2e["targets_evaluated"] == e2e["verified_recoveries"] == 52
     for result, size, rows in ((n8, 8, 240), (n12, 12, 552)):
@@ -181,17 +185,35 @@ def main():
     assert lie["all_formal_controls_pass"] and lie["all_gauge_checks_pass"]
     assert lie["linear_verified"] == 4 and lie["quadratic_verified"] == 6
     assert lie["gauge_wrong_fits_total"] == lie["gauge_expected_wrong_total"] == 2652
+    assert torsion["targets_evaluated"] == 52 and torsion["section_rows"] == 104
+    assert torsion["all_section_controls_pass"] and torsion["higher_precision_reduction_pass"]
+    assert torsion["all_k1_pass"] and torsion["all_k2_pass"]
+    assert torsion["free_gauge_wrong_total"] == torsion["free_gauge_expected_wrong_total"] == 5100
+    assert torsion["ring_operations"] == 446965
+    assert all(row["k1"]["valid_pairs"] == 2352 and not row["k1"]["failures"] for row in torsion["precision_reports"])
+    assert all(row["k2"]["validated_rows"] == 51 and not row["k2"]["mismatches"] for row in torsion["precision_reports"])
+    assert periodic["targets_evaluated"] == 52
+    assert periodic["all_finite_identities_pass"] and periodic["all_higher_precision_identities_pass"]
+    assert periodic["higher_precision_reduction_pass"] and periodic["cold_control_match"]
+    assert not periodic["all_miller_normalizations_match"]
+    assert not periodic["finite_stage_improvement"] and not periodic["replacement_claim"]
+    assert periodic["ring_operations"] == 313829
+    cold = periodic["cold_control_work"]
+    assert cold["ring_add_sub"] + cold["ring_inv"] + cold["ring_mul"] == 2301
+    costs = [(row["stage_ratio_numerator"], row["stage_ratio_denominator"]) for row in periodic["precision_reports"]]
+    assert costs == [(33306, 39989), (35652, 217621)]
+    assert all(not row["constant_match"] and row["drift_match"] for row in periodic["precision_reports"])
 
-    width, height = 1600, 3800
+    width, height = 1600, 4700
     s = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}">',
-        '<rect width="1600" height="3800" fill="#f5f7fb"/>',
+        '<rect width="1600" height="4700" fill="#f5f7fb"/>',
         '<rect width="1600" height="14" fill="#147d92"/>',
     ]
-    text(s, 70, 85, "Prime-field lifting: E2E control and relation search", 42, "#132238", 700)
-    text(s, 70, 128, "Exact certificates on a finite control; two bounded nulls for extra low-degree structure", 23)
-    text(s, 1530, 45, "2026-12-20  |  [pcc:unverified]", 20, "#59677c", anchor="end")
+    text(s, 70, 85, "Prime-field lifting: relation gauges and EDS costs", 42, "#132238", 700)
+    text(s, 70, 128, "Exact certificates, bounded relation screens, and charged p-adic/EDS gate experiments", 23)
+    text(s, 1530, 45, "2026-12-21  |  [pcc:unverified]", 20, "#59677c", anchor="end")
 
     labels = ["target coordinates", "global lift", "certified relation", "source reduction", "[d]G = Q replay"]
     box_w, gap = 260, 34
@@ -306,6 +328,36 @@ def main():
         text(s, xx, 3690, label, 17, "#637087")
     text(s, 105, 3722, "Isolated hits do not recover the panel. Every wrong candidate admits a free formal correction.", 19, "#8a4037", 700)
     text(s, 70, 3770, "Next only an explicit gauge-breaking global/torsion relation with charged cost. Raw SHA-256 7b09cf70…b4646e.", 17, "#637087")
+
+    line(s, 70, 3805, 1530, 3805, "#b8c3d2", 2)
+    text(s, 70, 3855, "Compatible torsion + p-adic Miller: exact K1/K2, free EDS gauge remains", 32, "#132238", 700)
+    panel(s, 70, 3900, 1460, 180, "F67 frozen panel | precisions 1 and 6 | two byte-identical reports", "52 coordinate targets | all section certificates and higher-precision reductions pass")
+    miller_metrics = [("104", "section rows"), ("4,704", "valid K1 pairs"), ("102", "K2 rows"), ("5,100", "wrong free-EDS fits")]
+    for i, (value, label) in enumerate(miller_metrics):
+        xx = 105 + i * 350
+        text(s, xx, 4010, value, 29, "#147d92" if i < 3 else "#8a4037", 700)
+        text(s, xx, 4040, label, 17, "#637087")
+    text(s, 105, 4070, "K1 sign -1 | zero K1/K2 failures | 446,965 aggregate ring operations", 17, "#536078")
+    text(s, 70, 4120, "Miller raw SHA-256 84026bb4…ad6e8 | bounded structural null; additive logs are zero.", 17, "#637087")
+
+    line(s, 70, 4150, 1530, 4150, "#b8c3d2", 2)
+    text(s, 70, 4200, "Logarithmic periodic EDS: identities pass, panel cost rises", 32, "#132238", 700)
+    panel(s, 70, 4240, 1460, 330, "Same targets and exact operation units", "51/51 identities at each precision | cold coordinate control passes | replacement claim = false")
+    max_cost = max(max(pair) for pair in costs)
+    for i, ((miller_cost, periodic_cost), precision) in enumerate(zip(costs, [1, 6])):
+        yy = 4380 + i * 100
+        text(s, 105, yy + 18, f"precision {precision}", 19, "#27344a", 700)
+        text(s, 260, yy, "Miller", 16, "#536078")
+        mw = max(2, 820 * miller_cost / max_cost)
+        s.append(f'<rect x="400" y="{yy - 18}" width="{mw:.2f}" height="20" rx="5" fill="#147d92"/>')
+        text(s, 1240, yy, f"{miller_cost:,}", 17, "#147d92", 700)
+        text(s, 260, yy + 38, "Periodic", 16, "#8a5a22")
+        pw = max(2, 820 * periodic_cost / max_cost)
+        s.append(f'<rect x="400" y="{yy + 20}" width="{pw:.2f}" height="20" rx="5" fill="#d99032"/>')
+        text(s, 1240, yy + 38, f"{periodic_cost:,}", 17, "#8a5a22", 700)
+    text(s, 105, 4550, "Cold three-Phi control: 2,301 ops; no comparable one-target Miller row, so no cold ratio.", 17, "#536078")
+    text(s, 70, 4610, "Normalization: fixed factor explained by constants; drifts match. EDS Association and o(sqrt(r)) remain open.", 18, "#8a4037", 700)
+    text(s, 70, 4650, "Periodic raw SHA-256 36e40848…1b06 | all four NAS artifacts verified | standing [pcc:unverified]", 17, "#637087")
     s.append("</svg>")
     svg = ROOT / "REPORT.svg"
     svg.write_text("\n".join(s) + "\n")

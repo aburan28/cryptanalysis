@@ -12,7 +12,7 @@
   control and held-out relation screens in
   `research/prime_lifting_e2e_20261220/` (PR #3108)
 - **Next action owner:** unassigned
-- **Last updated:** 2026-12-20
+- **Last updated:** 2026-12-21
 
 ## Problem
 
@@ -144,3 +144,16 @@ rho would remain to be measured.
   This is bounded local evidence, not a proof about global dependent lifts or compatible torsion points.
   A continuation must supply such a gauge-breaking relation and charge its construction. Raw reports are in
   `research/prime_lifting_e2e_20261220/raw/lie-coleman-p67/`. `[pcc:unverified]`
+- **2026-12-21 torsion/Miller and periodic EDS:** four parallel F67 reports completed as two byte-identical
+  pairs. Compatible torsion sections passed104 target/precision rows; K1 passed2,352 pairs per precision and
+  K2 passed51 rows per precision. The additive formal log remained zero and all5,100 wrong free-EDS gauge
+  candidates fit. The logarithmic-index periodic normalization also passed all51 rows at both precisions and
+  higher-precision reduction, but its panel work exceeded Miller:39,989/33,306 at precision1 and
+  217,621/35,652 at precision6 (periodic/Miller). Direct normalization differed by a fixed factor explained
+  by the recorded constants and common drift. Lauter–Stange arXiv:0803.0728 identifies the remaining
+  coordinate-only unscaled-term problem as EDS Association in their stated hardness equivalence. The next
+  cost discriminator is a separately charged one-target symbolic Miller setup-plus-evaluation row against
+  the2,301-operation cold periodic control; the next algorithm discriminator is a coordinate-only EDS
+  Association solution with total o(sqrt(r)) work. Repeating K1/K2 without one of those inputs is not a new
+  experiment. Raw hashes are84026bb4…ad6e8 and36e40848…1b06; artifacts are NAS-verified.
+  `[pcc:unverified]`

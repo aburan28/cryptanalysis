@@ -252,10 +252,44 @@ Association in the subexponential equivalence with ECDLP. Thus the missing selec
 does not cross it. A successor can nevertheless use Shipsey's logarithmic-index block recurrence to replace
 the symbolic Miller constructor and independently test the identity, including at higher `p`-adic precision.
 
-The frozen F67 panel uses all 52 coordinate targets at precisions 1 and 6; its outcomes are recorded below
-after the two byte-identical invocations.
+`[pcc:unverified]` All four frozen F67 processes completed in parallel with empty stderr and byte-identical
+report pairs. The Miller raw SHA-256 is
+`84026bb4e307ca5cba0831a016aa7007c33f48b2cdf651d389fcfe9a9e2ad6e8`; the periodic raw SHA-256 is
+`36e40848c00d0bd358b0450fbce1709c0be397541f43d68a3dfc264d04861b06`.
+
+`[pcc:unverified]` Miller certified all 104 target/precision section rows. K1 passed 2,352 valid ordered
+pairs at each precision with 148 frozen support exclusions and global sign `-1`; K2 passed all 51 rows at
+each precision with zero mismatches. Higher-precision reduction passed, and all 5,100 wrong free-EDS gauge
+candidates fit. Aggregate Miller work was 446,965 ring operations.
+
+`[pcc:unverified]` The logarithmic-index periodic evaluator also passed every finite and higher-precision
+identity, reduction, and its cold coordinate control. The direct Miller normalization control failed on all
+51 rows per precision, but the raw constants explain the mismatch: Miller's constant is `-1` at both
+precisions, periodic `Phi(P)` is 49 at precision 1 and 22,348,512,880 at precision 6, and the drifts are
+identical. Since both K2 identities are exact, the values differ by the corresponding fixed normalization
+factor rather than a row-dependent signal.
+
+`[pcc:unverified]` The predicted panel stage improvement did not occur. Periodic/Miller work was
+39,989/33,306 ring operations at precision 1 and 217,621/35,652 at precision 6. The periodic cold three-Phi
+control used 2,301 operations, but the frozen baseline does not separate a comparable one-target symbolic
+Miller setup-plus-evaluation row, so no cold speed ratio is claimed. The periodic replacement flag is false.
+The exact higher-precision normalization is useful machinery evidence; the EDS Association selector and the
+full `o(sqrt(r))` requirement remain unresolved.
+
+Proof/formalization status: the finite-field periodic identity is cited to Lauter–Stange rather than claimed
+as a new theorem. A faithful Lean theorem for the higher-precision unit-exponent identity still needs general
+Weierstrass EDS evaluation and compatible torsion-section definitions over `ZMod(p^n)`, plus the Shipsey
+block equivalence; those bridges are not present in this branch. The higher-precision statement therefore
+remains a finite computational certificate on the frozen curves, with no general Lean theorem claimed.
 
 ## Final qualification
+
+The combined torsion/Miller and periodic-EDS source is commit `0411fe3dcbed613c96441c3bf92e6553d7cfb489`;
+the pre-run instruments are committed separately. Its ca-icx SHA-256 is
+`a9889dcfc0d1751dadef892309c9593291e8a82ae607a12354e20591a0dc7a72`. Six focused library controls and
+three gauge CLI controls pass. Strict Clippy retains 41 findings in unrelated modules and none in the new
+modules. Four frozen reports and nine qualification/failed-build logs are NAS-verified; the regenerated PDF
+and PNG are also NAS-backed and the cost chart was visually inspected. `[pcc:unverified]`
 
 The final semantics-preserving Clippy cleanup changed `a % p == 0` to `a.is_multiple_of(p)` in the new
 rank module. The rebuilt ca-icx SHA-256 is
@@ -302,6 +336,10 @@ propagation successor. Raw selector-propagation evidence is under
 `raw/selector-propagation-s5/` and `raw/selector-propagation-qualification/`;
 the `m3-two-chord-prop` binary SHA-256 is
 `8812aaf49e9a2259684d0d9a11f3af0dfafaff15729f84b04f4d8a536cb8c094`.
+The torsion/Miller panel is bound by `TORSION-MILLER-PROTOCOL.md`, Amendment 01,
+`TORSION-MILLER-SEEDS.json`, `torsion_miller_p67.json` and `TORSION-MILLER-INSTRUMENT.json`; the periodic
+successor uses `PERIODIC-EDS-PROTOCOL.md` and `PERIODIC-EDS-INSTRUMENT.json`. Their raw pairs are under
+`raw/torsion-miller-p67/` and `raw/periodic-eds-p67/`, with logs in `raw/torsion-miller-qualification/`.
 Source and binary bindings: `INSTRUMENT.json`, `HILBERT-INSTRUMENT.json`, `SCALING-INSTRUMENT.json`,
 `TENSOR-E2E-INSTRUMENT.json` and `TENSOR-SCALING-INSTRUMENT.json`. The rank-screen binary SHA-256 is
 `958012a6c85bf9ce752cfe7e2167097d380e56454a6019e00b289670056e59e6`; tensor bindings use source
@@ -315,6 +353,10 @@ suite/target/release/ca-icx prime-relation-hilbert \
 bindings/rust/target/release/hashed-ecdl coordinate-control \
   research/prime_lifting_e2e_20261220/tensor_e2e_p67.json NEW_REPORT.json
 bindings/rust/target/release/hashed-ecdl verify-coordinate NEW_REPORT.json
+suite/target/release/ca-icx torsion-miller-gauge \
+  --input research/prime_lifting_e2e_20261220/torsion_miller_p67.json --json
+suite/target/release/ca-icx periodic-eds-gauge \
+  --input research/prime_lifting_e2e_20261220/torsion_miller_p67.json --json
 ARTIFACTS_REMOTE=file:///mnt/nas-data/artifacts/store \
   python3 tools/artifacts/artifacts.py verify research/prime_lifting_e2e_20261220/raw --remote
 ```

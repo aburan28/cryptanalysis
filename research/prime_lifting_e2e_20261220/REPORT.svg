@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="3800" viewBox="0 0 1600 3800">
-<rect width="1600" height="3800" fill="#f5f7fb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="4700" viewBox="0 0 1600 4700">
+<rect width="1600" height="4700" fill="#f5f7fb"/>
 <rect width="1600" height="14" fill="#147d92"/>
-<text x="70" y="85" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="700" fill="#132238" text-anchor="start">Prime-field lifting: E2E control and relation search</text>
-<text x="70" y="128" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172033" text-anchor="start">Exact certificates on a finite control; two bounded nulls for extra low-degree structure</text>
-<text x="1530" y="45" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#59677c" text-anchor="end">2026-12-20  |  [pcc:unverified]</text>
+<text x="70" y="85" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="700" fill="#132238" text-anchor="start">Prime-field lifting: relation gauges and EDS costs</text>
+<text x="70" y="128" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172033" text-anchor="start">Exact certificates, bounded relation screens, and charged p-adic/EDS gate experiments</text>
+<text x="1530" y="45" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#59677c" text-anchor="end">2026-12-21  |  [pcc:unverified]</text>
 <rect x="70" y="170" width="260" height="82" rx="16" fill="#e5f3ef" stroke="#62a88e" stroke-width="2"/>
 <text x="200.0" y="219" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#185b45" text-anchor="middle">target coordinates</text>
 <line x1="335" y1="211" x2="357" y2="211" stroke="#5f8f7f" stroke-width="3"/>
@@ -290,4 +290,41 @@
 <text x="1015" y="3690" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">wrong gauge fits</text>
 <text x="105" y="3722" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#8a4037" text-anchor="start">Isolated hits do not recover the panel. Every wrong candidate admits a free formal correction.</text>
 <text x="70" y="3770" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Next only an explicit gauge-breaking global/torsion relation with charged cost. Raw SHA-256 7b09cf70…b4646e.</text>
+<line x1="70" y1="3805" x2="1530" y2="3805" stroke="#b8c3d2" stroke-width="2"/>
+<text x="70" y="3855" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#132238" text-anchor="start">Compatible torsion + p-adic Miller: exact K1/K2, free EDS gauge remains</text>
+<rect x="70" y="3900" width="1460" height="180" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="3948" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">F67 frozen panel | precisions 1 and 6 | two byte-identical reports</text>
+<text x="100" y="3978" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">52 coordinate targets | all section certificates and higher-precision reductions pass</text>
+<text x="105" y="4010" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#147d92" text-anchor="start">104</text>
+<text x="105" y="4040" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">section rows</text>
+<text x="455" y="4010" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#147d92" text-anchor="start">4,704</text>
+<text x="455" y="4040" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">valid K1 pairs</text>
+<text x="805" y="4010" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#147d92" text-anchor="start">102</text>
+<text x="805" y="4040" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">K2 rows</text>
+<text x="1155" y="4010" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#8a4037" text-anchor="start">5,100</text>
+<text x="1155" y="4040" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">wrong free-EDS fits</text>
+<text x="105" y="4070" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#536078" text-anchor="start">K1 sign -1 | zero K1/K2 failures | 446,965 aggregate ring operations</text>
+<text x="70" y="4120" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Miller raw SHA-256 84026bb4…ad6e8 | bounded structural null; additive logs are zero.</text>
+<line x1="70" y1="4150" x2="1530" y2="4150" stroke="#b8c3d2" stroke-width="2"/>
+<text x="70" y="4200" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#132238" text-anchor="start">Logarithmic periodic EDS: identities pass, panel cost rises</text>
+<rect x="70" y="4240" width="1460" height="330" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="4288" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Same targets and exact operation units</text>
+<text x="100" y="4318" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">51/51 identities at each precision | cold coordinate control passes | replacement claim = false</text>
+<text x="105" y="4398" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#27344a" text-anchor="start">precision 1</text>
+<text x="260" y="4380" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#536078" text-anchor="start">Miller</text>
+<rect x="400" y="4362" width="125.50" height="20" rx="5" fill="#147d92"/>
+<text x="1240" y="4380" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#147d92" text-anchor="start">33,306</text>
+<text x="260" y="4418" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#8a5a22" text-anchor="start">Periodic</text>
+<rect x="400" y="4400" width="150.68" height="20" rx="5" fill="#d99032"/>
+<text x="1240" y="4418" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#8a5a22" text-anchor="start">39,989</text>
+<text x="105" y="4498" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#27344a" text-anchor="start">precision 6</text>
+<text x="260" y="4480" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#536078" text-anchor="start">Miller</text>
+<rect x="400" y="4462" width="134.34" height="20" rx="5" fill="#147d92"/>
+<text x="1240" y="4480" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#147d92" text-anchor="start">35,652</text>
+<text x="260" y="4518" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#8a5a22" text-anchor="start">Periodic</text>
+<rect x="400" y="4500" width="820.00" height="20" rx="5" fill="#d99032"/>
+<text x="1240" y="4518" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#8a5a22" text-anchor="start">217,621</text>
+<text x="105" y="4550" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#536078" text-anchor="start">Cold three-Phi control: 2,301 ops; no comparable one-target Miller row, so no cold ratio.</text>
+<text x="70" y="4610" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#8a4037" text-anchor="start">Normalization: fixed factor explained by constants; drifts match. EDS Association and o(sqrt(r)) remain open.</text>
+<text x="70" y="4650" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">Periodic raw SHA-256 36e40848…1b06 | all four NAS artifacts verified | standing [pcc:unverified]</text>
 </svg>
