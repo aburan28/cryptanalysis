@@ -17,10 +17,75 @@ flag `--batch-inv`, branch `claude/hec-batch-inv-20261208`. [pcc:unverified]
   The `docs/ACTIVE.md` line was written and committed locally, but the required
   `git push` + draft PR could not be done: every `git push` triggers
   `.claude/hooks/benchrec-hook.sh`, which refuses the push while
-  `python3 tools/benchrec.py gate` fails, and the gate fails on ~700–1187
-  pre-existing record problems on `main` (the invalid-S3-token condition; none
-  of them introduced by this branch, none fixable here without touching other
-  sessions' records). The hook's own documented escape (`BENCHREC_SKIP=<reason>`)
+  `python3 tools/benchrec.py gate` failed at the time, so the push was refused.
+  The problem classes the gate printed were raw files "neither in Git, nor in a
+  `.artifacts.json` manifest, nor marked uploaded", reports and entry
+  directories "not in the checkout", one record left open by another session,
+  and a stale progress report. None were introduced by this branch.
+
+  **That block was real then and has since cleared, and the mechanism is now
+  established rather than inferred.** Measured in this container, which is a
+  complete checkout (`core.sparseCheckout` unset; 150,425 of 150,488 tracked
+  files on disk), each figure taken in a fresh `git worktree add --detach`:
+
+  | commit | records | gate |
+  | --- | --- | --- |
+  | `6d0e9f3a33cac703f18f8b7924347acf5d0c9062` (2026-12-08, the tree this work started on) | 108 | 707 problems, fails |
+  | `17c6716c7` (current `main`) | 158 | `OK, progress report current`, exit 0 |
+
+  Both rows have since been **reproduced independently in a second container**:
+  the orchestrating session desparsified a worktree of the same commit and got
+  `707 problem(s) across 108 record(s)` with 144,508 of 144,571 tracked files on
+  disk — the same figure, and the same file count, from a different container on
+  a complete checkout. 707 is therefore a two-container, complete-checkout
+  figure rather than one session's observation.
+
+  So the gate now passes on `main` unaided: other sessions landed the missing
+  manifests and regenerated the progress report in between. The final push on
+  this branch therefore carried **no** `BENCHREC_SKIP`, and the pre-push hook
+  passed on its own merits.
+
+  **Why counts disagreed between sessions.** The gate reports a problem for any
+  referenced file not present **on disk**: `stored_ok()` tests
+  `(root / p).is_file()` and `artifact_manifests()` globs
+  `root.rglob(".artifacts.json")`, both presence on disk rather than in Git. A
+  count therefore depends on the commit **and on how completely that commit is
+  checked out**, and a partial checkout inflates it without limit. The
+  orchestrating session's much larger counts for these same commits came from a
+  **sparse** checkout (a cone excluding `research/` and `experiments/`, which
+  hold many of the referenced raw files), and `git worktree add` **inherits
+  sparsity from its parent**, so its "clean worktree" figures were sparse too.
+  The pinning rule is therefore: quote a count only with its commit **and** a
+  checkout confirmed complete — check `git config core.sparseCheckout` where the
+  measurement was taken, and remember a worktree inherits it. What must be materialised
+  is the **manifests**, not the raw data: for much of `main` the raw files are
+  not on disk and not tracked anywhere, and it is the `.artifacts.json` beside
+  them that satisfies the record, through the manifest branch of `stored_ok()`.
+  A cone omitting manifest directories therefore hides the satisfying evidence
+  rather than the data. The check that settles it for any tree is
+
+  ```sh
+  git config core.sparseCheckout                                   # expect unset/false
+  find . -name .artifacts.json -not -path './.git/*' | wc -l       # on disk
+  git ls-tree -r --name-only HEAD | grep -c '\.artifacts\.json$'   # in the tree
+  ```
+
+  with the last two agreeing. Run here in a worktree of `6d0e9f3a3`: not sparse,
+  **993 manifests on disk against 994 in the tree** (902 of them under
+  `experiments/`, the directory whose absence inflated the other session's
+  figure), and 144,508 of 144,571 tracked files present. So this container's
+  checkout is complete for this purpose and its 707 is a property of that
+  commit, not of the container — which the clean `exit 0` on current `main` from
+  the same container independently confirms.
+
+  **One cause was wrongly attributed three times in this programme and is
+  refuted in the source:** no credential or S3 state can affect this gate, because
+  `cmd_gate` (`tools/benchrec.py`) is
+  `argparse.Namespace(base=None, local=True, verify_s3=False)` — S3 verification
+  is always off and the gate makes no network call, so its output never names a
+  credential. Earlier wording in this file that blamed "the invalid-S3-token
+  condition", and a later guess that the variation was "environmental /
+  S3-dependent checking", were both wrong and have been removed. The hook's own documented escape (`BENCHREC_SKIP=<reason>`)
   was denied by the auto-mode classifier as "Undermining Oversight." The
   checkpoint S3 route is also unavailable here (no `aws` CLI, no upload token).
   Per the parent session's direction, the skip was NOT retried and no alternate
