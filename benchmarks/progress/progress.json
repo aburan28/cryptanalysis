@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T2008Z-prime-m6-rr-residual",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6768,6 +6768,29 @@
       ],
       "problem": "ic:m31-pair-root-index",
       "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 24576.0,
+      "latest": 24576.0,
+      "latest_derived": {},
+      "metric": "independently_replayed_residual_parity",
+      "points": [
+        {
+          "commit": "d14aa96185e6",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 24576,
+          "record": "20261221T2008Z-prime-m6-rr-residual",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "An explicit L(7O) norm-cofactor residual-root routine matches direct subtraction on all 24576 probes but costs 3.1-4.0 times as many Fp M+S in the optimistic B-hit proxy; enumerative B-hit probes retain an Omega(r) term.",
+          "value": 24576.0
+        }
+      ],
+      "problem": "ic:prime-m6-rr-residual",
+      "unit": "count"
     },
     {
       "better": "higher",

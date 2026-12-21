@@ -1,7 +1,3 @@
-# Checkpoint: Riemann-Roch residual-root screen, 2026-12-21 20:08 UTC
-
-Conductor T-641, draft PR #3223, branch `codex/prime-m6-rr-residual-20261221`. The protocol and source are frozen and pushed; unit controls passed. Next run the single frozen panel through benchrec, retain raw/RSS, independently replay, and report the scoped result. Restore this shared resume file after the run; the checkpoint remains in Git history.
-
 # Resume: cryptanalysis @ research/prime-graeffe-membership-20261214
 
 ## Goal
