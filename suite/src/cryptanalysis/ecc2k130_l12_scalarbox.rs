@@ -11,6 +11,9 @@ use crate::cryptanalysis::ecc2k130_l12_packphase::{
     packed_term_phase_at_u, packed_term_phase_expansion,
 };
 use crate::cryptanalysis::ecc2k130_l12_evaluator::{evaluate_damped_phase, EvaluationConfig};
+use crate::cryptanalysis::ecc2k130_l12_gaussbox::{
+    gauss_box_sum_via_peeling, GAUSSBOX_DEFAULT_MAX_SMALL_VOLUME,
+};
 use crate::cryptanalysis::ecc2k130_l12_scalar::crt_centered;
 use crate::cryptanalysis::ecc2k130_l12_phase::QuadraticPhase;
 use crate::cryptanalysis::ecc2k130_l12_fourier::C64;
@@ -209,6 +212,41 @@ where
     }
     let inv_prod = mod_pow(prod_bases, -1, ell);
     Ok(((z_mod as u128 * inv_prod as u128) % ell as u128) as u64)
+}
+
+/// Scalar box reconstruction whose per-frequency box sum is evaluated by the
+/// axis-peeling Gauss evaluator ([`gauss_box_sum_via_peeling`]) instead of the
+/// plan-based Section 7 machinery.
+///
+/// The full box volume guard of [`scalar_box_sum_mod_ell_with`] does not apply
+/// here: the peel evaluator peels the largest axis analytically and only
+/// enumerates the remaining axes, enforcing its own budget `max_small_volume`
+/// on that remaining volume (it returns an error when the remaining volume is
+/// too large).  So the entry point passes an unbounded `max_volume` to the
+/// shared reconstruction and relies on the peel evaluator's budget.  This is
+/// the CRT-path entry that makes the real `N = 1` term (box volume ~1.3e16,
+/// remaining ~1.05e6 after peeling the `12487490323` axis) tractable.
+pub fn scalar_box_sum_mod_ell_peeled(
+    term: &PackedTerm,
+    ell: u64,
+    generator: u64,
+    bases: &[u64],
+    max_small_volume: u64,
+) -> Result<u64, String> {
+    scalar_box_sum_mod_ell_with(term, ell, generator, bases, u128::MAX, |phase| {
+        let (re, im, _err) = gauss_box_sum_via_peeling(phase, max_small_volume)?;
+        Ok((re, im))
+    })
+}
+
+/// Default-budget convenience wrapper around [`scalar_box_sum_mod_ell_peeled`].
+pub fn scalar_box_sum_mod_ell_peeled_default(
+    term: &PackedTerm,
+    ell: u64,
+    generator: u64,
+    bases: &[u64],
+) -> Result<u64, String> {
+    scalar_box_sum_mod_ell_peeled(term, ell, generator, bases, GAUSSBOX_DEFAULT_MAX_SMALL_VOLUME)
 }
 
 /// If an axis appears only linearly in the quadratic phase (zero row/column
@@ -886,6 +924,53 @@ mod tests {
         let expected = direct_box_sum_mod_ell(&packed, &bases, ell).unwrap();
         assert_eq!(got, expected, "Fourier scalar reconstruction");
         let _ = LtSign::Plus;
+    }
+
+    /// The axis-peeling CRT entry point must reproduce the naive Fourier
+    /// reconstruction's `z mod ell` on a packed term.  The box here is small,
+    /// so the peel evaluator falls back to its direct-enumeration path; this
+    /// verifies the CRT integration (peel evaluator + hoisted phase expansion +
+    /// Fourier reconstruction + unbounded-volume guard).  The peel-specific
+    /// path (analytic Gauss tables) is covered by the `ecc2k130_l12_gaussbox`
+    /// unit tests and the real-term end-to-end measurement.
+    #[test]
+    fn scalar_box_sum_peeled_matches_naive_on_small_term() {
+        let map = AffineVectorMap::new(
+            vec![BigInt::from(0u8), BigInt::from(0u8)],
+            vec![
+                vec![BigInt::from(1u8), BigInt::from(0u8)],
+                vec![BigInt::from(0u8), BigInt::from(1u8)],
+            ],
+        )
+        .unwrap();
+        let edge = AffineEdgeTerm {
+            ordinary: vec![map.clone()],
+            quotients: vec![],
+            external: vec![],
+        };
+        let packed = pack_edge_term(2, &[2, 2], 1, 3, &edge, &[]).unwrap();
+        let ell = 17u64;
+        let gen = 3u64;
+        let nforms = unit_forms(&packed).len();
+        let bases: Vec<u64> = (0..nforms).map(|i| {
+            let mut v = 1u64;
+            let mut e = (i as u64 * 3 + 1) % (ell - 1);
+            while e > 0 { v = ((v as u128 * gen as u128) % ell as u128) as u64; e -= 1; }
+            v
+        }).collect();
+        let naive = scalar_box_sum_mod_ell(&packed, ell, gen, &bases, 100_000).unwrap();
+        let direct = direct_box_sum_mod_ell(&packed, &bases, ell).unwrap();
+        assert_eq!(naive, direct, "naive CRT reconstruction != direct");
+        // Default budget: the box (volume 16) is below the peel budget, so the
+        // peel evaluator uses its direct-enumeration path; this still verifies
+        // the CRT integration end to end.
+        let peeled = scalar_box_sum_mod_ell_peeled_default(&packed, ell, gen, &bases).unwrap();
+        assert_eq!(peeled, naive, "peeled CRT reconstruction (direct path) != naive");
+        // Budget 4 forces the analytic peel path: the box [2,2,4] has volume
+        // 16 > 4, and peeling the length-4 axis leaves the [2,2] remainder of
+        // volume 4 <= 4, so the Gauss-table path runs instead of enumeration.
+        let peeled_forced = scalar_box_sum_mod_ell_peeled(&packed, ell, gen, &bases, 4).unwrap();
+        assert_eq!(peeled_forced, naive, "peeled CRT reconstruction (Gauss-table path) != naive");
     }
     #[test]
     fn analytic_smoothed_phase_sum_matches_direct_scalar_box() {
