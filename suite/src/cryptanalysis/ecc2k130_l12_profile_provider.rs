@@ -2265,6 +2265,24 @@ mod tests {
     }
 
     #[test]
+    fn packed_term_box_degree_bound_covers_negative_inverse_components() {
+        use crate::binary_ecc::f2m::IrreduciblePoly;
+        use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let map = AffineVectorMap::new(
+            vec![BigInt::from(0u8), BigInt::from(-1i8)],
+            vec![vec![BigInt::from(0u8), BigInt::from(0u8)]],
+        ).unwrap();
+        let edge = AffineEdgeTerm {
+            ordinary: vec![map], quotients: vec![], external: vec![],
+        };
+        let term = pack_edge_term(2, &[1], 1, 3, &edge, &[]).unwrap();
+        let degree = packed_term_box_degree_bound(ctx, &[term], 1).unwrap();
+        assert!(degree >= 10, "degree {degree}");
+    }
+
+    #[test]
     fn builds_family_branch_net_from_scaled_curve_columns() {
         use crate::binary_ecc::curve::{point_add, BinaryCurve, BinaryPoint};
         use crate::binary_ecc::f2m::IrreduciblePoly;
