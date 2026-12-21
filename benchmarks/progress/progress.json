@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1934Z-prime-m6-division-preimages",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9983,6 +9983,29 @@
         }
       ],
       "problem": "kernel:prime_field_pqnd_next",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "prime_subgroup_rational_fiber_max",
+      "points": [
+        {
+          "commit": "33ec149f63af",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 21,
+          "record": "20261221T1934Z-prime-m6-division-preimages",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Prime-to-rational preimage trees give one prime-subgroup preimage per image point; all 21 transported support counts equal their direct controls; explicit pair probes have an Omega(r) optimistic B-hit term.",
+          "value": 1.0
+        }
+      ],
+      "problem": "kernel:prime_m6_division_preimages",
       "unit": "count"
     },
     {
