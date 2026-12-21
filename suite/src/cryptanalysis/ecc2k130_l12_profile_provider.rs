@@ -2282,7 +2282,7 @@ mod tests {
             terms.push(pack_edge_term(2, &[1], 1, 3, &edge, &mode).unwrap());
         }
         let degree = packed_term_box_degree_bound(ctx, &terms, 1).unwrap();
-        assert!(degree >= 8, "degree {degree}");
+        assert!(degree >= 14, "degree {degree}");
     }
 
     #[test]
