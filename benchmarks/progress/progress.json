@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0536Z-prime-l12-level-structure",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,98 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "bonf_sig_count",
+      "points": [
+        {
+          "commit": "28ea05ca5ac3",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 56,
+          "record": "20261221T0536Z-prime-l12-level-structure",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L12 closed (independence confirmed; falsifier did not fire): 0/56 tests reach Bonferroni p<0.01 (min_p_bonf=0.298752, min_p_raw=0.005335), planted mod-3 positive control triggers chi2=4000 (p=0.0) on 4/4 curves, Otto audit clean, Lean 4 3-torsion proof 0 sorry 0 axioms [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-field-ecdlp-l12-level-structure",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.298752,
+      "latest": 0.298752,
+      "latest_derived": {},
+      "metric": "min_p_bonf",
+      "points": [
+        {
+          "commit": "28ea05ca5ac3",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 56,
+          "record": "20261221T0536Z-prime-l12-level-structure",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L12 closed (independence confirmed; falsifier did not fire): 0/56 tests reach Bonferroni p<0.01 (min_p_bonf=0.298752, min_p_raw=0.005335), planted mod-3 positive control triggers chi2=4000 (p=0.0) on 4/4 curves, Otto audit clean, Lean 4 3-torsion proof 0 sorry 0 axioms [pcc:unverified].",
+          "value": 0.298752
+        }
+      ],
+      "problem": "prime-field-ecdlp-l12-level-structure",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.005335,
+      "latest": 0.005335,
+      "latest_derived": {},
+      "metric": "min_p_raw",
+      "points": [
+        {
+          "commit": "28ea05ca5ac3",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 56,
+          "record": "20261221T0536Z-prime-l12-level-structure",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L12 closed (independence confirmed; falsifier did not fire): 0/56 tests reach Bonferroni p<0.01 (min_p_bonf=0.298752, min_p_raw=0.005335), planted mod-3 positive control triggers chi2=4000 (p=0.0) on 4/4 curves, Otto audit clean, Lean 4 3-torsion proof 0 sorry 0 axioms [pcc:unverified].",
+          "value": 0.005335
+        }
+      ],
+      "problem": "prime-field-ecdlp-l12-level-structure",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 500.0,
+      "latest": 500.0,
+      "latest_derived": {},
+      "metric": "planted_ctrl_chi2_over_df",
+      "points": [
+        {
+          "commit": "28ea05ca5ac3",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 4,
+          "record": "20261221T0536Z-prime-l12-level-structure",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "L12 closed (independence confirmed; falsifier did not fire): 0/56 tests reach Bonferroni p<0.01 (min_p_bonf=0.298752, min_p_raw=0.005335), planted mod-3 positive control triggers chi2=4000 (p=0.0) on 4/4 curves, Otto audit clean, Lean 4 3-torsion proof 0 sorry 0 axioms [pcc:unverified].",
+          "value": 500.0
+        }
+      ],
+      "problem": "prime-field-ecdlp-l12-level-structure",
+      "unit": "ratio"
     },
     {
       "better": "lower",
