@@ -7,6 +7,13 @@ on:
       - research/chained_genus2_arithmetic_20261124/**
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   actual-inert-genus2-cantor-cover-bsgs:
     if: ${{ !github.event.pull_request.draft }}
