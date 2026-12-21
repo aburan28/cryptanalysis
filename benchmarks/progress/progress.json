@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T1854Z-prime-m6-cauchy-corrected",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 109,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9983,6 +9983,135 @@
         }
       ],
       "problem": "kernel:prime_field_pqnd_next",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 123734.67,
+      "latest": 123734.67,
+      "latest_derived": {
+        "improvement_vs_first_percent": 0.0,
+        "improvement_vs_previous_percent": 0.0
+      },
+      "metric": "cauchy_b_hits_proxy_r2621",
+      "points": [
+        {
+          "commit": "f82a570ea382",
+          "date": "2026-12-21",
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
+          "n": 6272,
+          "record": "20261221T1852Z-prime-m6-cauchy-screen",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Initial toy Cauchy membership screen; corrected subtype counters retained in follow-up",
+          "value": 123734.67
+        },
+        {
+          "commit": "4222b451d653",
+          "date": "2026-12-21",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 0.0
+          },
+          "n": 6272,
+          "record": "20261221T1854Z-prime-m6-cauchy-corrected",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected exceptional-cell counters; existing metrics semantically replay the initial panel",
+          "value": 123734.67
+        }
+      ],
+      "problem": "kernel:prime_m6_cauchy_displacement",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 4529791.33,
+      "latest": 4529791.33,
+      "latest_derived": {
+        "improvement_vs_first_percent": 0.0,
+        "improvement_vs_previous_percent": 0.0
+      },
+      "metric": "cauchy_b_hits_proxy_r33547",
+      "points": [
+        {
+          "commit": "f82a570ea382",
+          "date": "2026-12-21",
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
+          "n": 34848,
+          "record": "20261221T1852Z-prime-m6-cauchy-screen",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Initial toy Cauchy membership screen; corrected subtype counters retained in follow-up",
+          "value": 4529791.33
+        },
+        {
+          "commit": "4222b451d653",
+          "date": "2026-12-21",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 0.0
+          },
+          "n": 34848,
+          "record": "20261221T1854Z-prime-m6-cauchy-corrected",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected exceptional-cell counters; existing metrics semantically replay the initial panel",
+          "value": 4529791.33
+        }
+      ],
+      "problem": "kernel:prime_m6_cauchy_displacement",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 3344236.77,
+      "latest": 3344236.77,
+      "latest_derived": {
+        "improvement_vs_first_percent": 0.0,
+        "improvement_vs_previous_percent": 0.0
+      },
+      "metric": "cauchy_b_hits_proxy_r63647",
+      "points": [
+        {
+          "commit": "f82a570ea382",
+          "date": "2026-12-21",
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
+          "n": 51200,
+          "record": "20261221T1852Z-prime-m6-cauchy-screen",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Initial toy Cauchy membership screen; corrected subtype counters retained in follow-up",
+          "value": 3344236.77
+        },
+        {
+          "commit": "4222b451d653",
+          "date": "2026-12-21",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 0.0
+          },
+          "n": 51200,
+          "record": "20261221T1854Z-prime-m6-cauchy-corrected",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected exceptional-cell counters; existing metrics semantically replay the initial panel",
+          "value": 3344236.77
+        }
+      ],
+      "problem": "kernel:prime_m6_cauchy_displacement",
       "unit": "count"
     },
     {
