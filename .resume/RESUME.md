@@ -1,7 +1,3 @@
-# Checkpoint: Hensel carry screen, 2026-12-21 19:51 UTC
-
-Conductor T-640, draft PR #3222, branch `codex/prime-m6-hensel-carry-20261221`. Protocol and source were pushed before outcomes. The next action is one benchrec run of `experiments/prime-m6-hensel-carry-20261221/screen.py`, followed by independent replay, scoped negative ledger or viable result, full charged costs, and PR checks. Restore this shared resume file after the run; the checkpoint remains in Git history.
-
 # Resume: cryptanalysis @ research/prime-graeffe-membership-20261214
 
 ## Goal
