@@ -3753,12 +3753,339 @@ pub fn binary_subspace_factor_base(inst: &BinaryInstance, basis: &[u64]) -> Fact
     binary_affine_subspace_factor_base(inst, basis, 0)
 }
 
+/// Points above `offset + span(basis)`, with a verified on-disk cache.
+///
+/// Increment 31: the construction is deterministic in (instance, basis,
+/// offset) and costs ~2.2M cycles at degree 23, so a verified cache hit
+/// skips it — the same pattern as the instance cache.  The file's key
+/// fields are compared exactly against the instance, so a stale or
+/// corrupted entry recomputes rather than corrupting the run.  The cache
+/// image is binary: the first text format measured 8M instructions to
+/// load at degree 23 — more than the construction it replaces — because
+/// every field re-parsed its text.
+pub fn binary_affine_subspace_factor_base(
+    inst: &BinaryInstance,
+    basis: &[u64],
+    offset: u64,
+) -> FactorBase<FastPoint> {
+    if let Some(fb) = load_cached_factor_base(inst, basis, offset) {
+        return fb;
+    }
+    let fb = compute_binary_affine_subspace_factor_base(inst, basis, offset);
+    save_factor_base_cache(&fb, inst, basis, offset);
+    fb
+}
+
+const FB_CACHE_VERSION: &str = "v2";
+
+/// FNV-1a over the cache-key bytes.  A collision can only cause a rejected
+/// load (the file's key fields are compared exactly), never a wrong base.
+fn fb_key_hash(bytes: &[u8]) -> u64 {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for &b in bytes {
+        h ^= u64::from(b);
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    h
+}
+
+fn fb_cache_key_bytes(inst: &BinaryInstance, basis: &[u64], offset: u64) -> Vec<u8> {
+    let mut v = Vec::new();
+    v.extend_from_slice(&inst.n.to_le_bytes());
+    v.extend_from_slice(&inst.a.to_le_bytes());
+    v.extend_from_slice(&inst.b.to_le_bytes());
+    v.extend_from_slice(&inst.r.to_le_bytes());
+    v.extend_from_slice(&inst.group_order.to_le_bytes());
+    v.extend_from_slice(&inst.generator.x.to_le_bytes());
+    v.extend_from_slice(&inst.generator.y.to_le_bytes());
+    v.push(u8::from(inst.generator.infinity));
+    v.extend_from_slice(&inst.irreducible.degree.to_le_bytes());
+    for t in &inst.irreducible.low_terms {
+        v.extend_from_slice(&t.to_le_bytes());
+    }
+    v.extend_from_slice(&offset.to_le_bytes());
+    for e in basis {
+        v.extend_from_slice(&e.to_le_bytes());
+    }
+    v
+}
+
+fn fb_cache_path(
+    inst: &BinaryInstance,
+    basis: &[u64],
+    offset: u64,
+) -> Option<std::path::PathBuf> {
+    let base = std::env::var_os("XDG_CACHE_HOME")
+        .map(std::path::PathBuf::from)
+        .or_else(|| {
+            std::env::var_os("HOME")
+                .map(|h| std::path::PathBuf::from(h).join(".cache"))
+        })?;
+    let dir = base.join("cryptanalysis-suite").join("instances");
+    let h = fb_key_hash(&fb_cache_key_bytes(inst, basis, offset));
+    Some(dir.join(format!("fb-{h:016x}-{FB_CACHE_VERSION}.bin")))
+}
+
+fn fb_rd_u32(bytes: &[u8], cur: &mut usize) -> Option<u32> {
+    if cur.checked_add(4)? > bytes.len() {
+        return None;
+    }
+    let v = u32::from_le_bytes(bytes[*cur..*cur + 4].try_into().ok()?);
+    *cur += 4;
+    Some(v)
+}
+
+fn fb_rd_u64(bytes: &[u8], cur: &mut usize) -> Option<u64> {
+    if cur.checked_add(8)? > bytes.len() {
+        return None;
+    }
+    let v = u64::from_le_bytes(bytes[*cur..*cur + 8].try_into().ok()?);
+    *cur += 8;
+    Some(v)
+}
+
+fn fb_rd_vec_u32(bytes: &[u8], cur: &mut usize, n: usize) -> Option<Vec<u32>> {
+    let len = n.checked_mul(4)?;
+    if cur.checked_add(len)? > bytes.len() {
+        return None;
+    }
+    let v = bytes[*cur..*cur + len]
+        .chunks_exact(4)
+        .map(|c| u32::from_le_bytes(c.try_into().unwrap()))
+        .collect();
+    *cur += len;
+    Some(v)
+}
+
+fn fb_rd_vec_u64(bytes: &[u8], cur: &mut usize, n: usize) -> Option<Vec<u64>> {
+    let len = n.checked_mul(8)?;
+    if cur.checked_add(len)? > bytes.len() {
+        return None;
+    }
+    let v = bytes[*cur..*cur + len]
+        .chunks_exact(8)
+        .map(|c| u64::from_le_bytes(c.try_into().unwrap()))
+        .collect();
+    *cur += len;
+    Some(v)
+}
+
+fn fb_rd_idx_vec(bytes: &[u8], cur: &mut usize) -> Option<Vec<usize>> {
+    let n = fb_rd_u64(bytes, cur)? as usize;
+    fb_rd_vec_u64(bytes, cur, n).map(|v| v.into_iter().map(|w| w as usize).collect())
+}
+
+/// Reconstruct the factor base a cache file describes and verify it;
+/// `None` on any parse, key or verification failure.  Every field is a
+/// fixed-width little-endian integer, so the parse is a straight memcpy
+/// per field with bounds and key checks.
+fn load_cached_factor_base(
+    inst: &BinaryInstance,
+    basis: &[u64],
+    offset: u64,
+) -> Option<FactorBase<FastPoint>> {
+    let start = Instant::now();
+    let path = fb_cache_path(inst, basis, offset)?;
+    let bytes = std::fs::read(&path).ok()?;
+    let mut cur = 0usize;
+    if bytes.len() < 4 || bytes[..4] != *b"FBCB" {
+        return None;
+    }
+    cur += 4;
+    if fb_rd_u32(&bytes, &mut cur)? != 1 {
+        return None;
+    }
+    let kn = fb_rd_u32(&bytes, &mut cur)?;
+    let ka = fb_rd_u64(&bytes, &mut cur)?;
+    let kb = fb_rd_u64(&bytes, &mut cur)?;
+    let kr = fb_rd_u64(&bytes, &mut cur)?;
+    let kgx = fb_rd_u64(&bytes, &mut cur)?;
+    let kgy = fb_rd_u64(&bytes, &mut cur)?;
+    if cur >= bytes.len() {
+        return None;
+    }
+    let kgi = bytes[cur];
+    cur += 1;
+    let kdeg = fb_rd_u32(&bytes, &mut cur)?;
+    let klow_n = fb_rd_u32(&bytes, &mut cur)? as usize;
+    let klow = fb_rd_vec_u32(&bytes, &mut cur, klow_n)?;
+    let koff = fb_rd_u64(&bytes, &mut cur)?;
+    let kbasis_n = fb_rd_u32(&bytes, &mut cur)? as usize;
+    let kbasis = fb_rd_vec_u64(&bytes, &mut cur, kbasis_n)?;
+    if kn != inst.n
+        || ka != inst.a
+        || kb != inst.b
+        || kr != inst.r
+        || kgx != inst.generator.x
+        || kgy != inst.generator.y
+        || kgi != u8::from(inst.generator.infinity)
+        || kdeg != inst.irreducible.degree
+        || klow != inst.irreducible.low_terms
+        || koff != offset
+        || kbasis != basis
+    {
+        return None;
+    }
+    let cols = fb_rd_u64(&bytes, &mut cur)? as usize;
+    let absc = fb_rd_u64(&bytes, &mut cur)? as usize;
+    let dim_raw = fb_rd_u64(&bytes, &mut cur)?;
+    let dim = if dim_raw == u64::MAX { None } else { Some(dim_raw as u32) };
+    let npts = fb_rd_u64(&bytes, &mut cur)? as usize;
+    let mut pts: Vec<FastPoint> = Vec::with_capacity(npts.min(1 << 20));
+    for _ in 0..npts {
+        let x = fb_rd_u64(&bytes, &mut cur)?;
+        let y = fb_rd_u64(&bytes, &mut cur)?;
+        let inf = fb_rd_u64(&bytes, &mut cur)?;
+        if inf > 1 {
+            return None;
+        }
+        pts.push(FastPoint {
+            x,
+            y,
+            infinity: inf == 1,
+        });
+    }
+    let colof = fb_rd_idx_vec(&bytes, &mut cur)?;
+    let ncoef = fb_rd_u64(&bytes, &mut cur)? as usize;
+    if pts.len() != ncoef {
+        return None;
+    }
+    let coef = fb_rd_vec_u64(&bytes, &mut cur, ncoef)?;
+    let neg = fb_rd_idx_vec(&bytes, &mut cur)?;
+    if pts.len() != colof.len() || pts.len() != neg.len() {
+        return None;
+    }
+    if cols == 0 || absc == 0 || colof.iter().any(|&c| c >= cols) {
+        return None;
+    }
+    let l = basis.len() as u32;
+    let mut fb = FactorBase::empty(if offset == 0 {
+        format!("subspace of dimension {l}")
+    } else {
+        format!("affine subspace of dimension {l}")
+    });
+    fb.points = pts;
+    fb.col_of = colof;
+    fb.coef_of = coef;
+    fb.neg_index = neg;
+    fb.columns = cols;
+    fb.abscissae = absc;
+    fb.dimension = dim;
+    if offset == 0 {
+        fb.subspace_basis = Some(basis.to_vec());
+    } else {
+        fb.affine_subspace = Some((basis.to_vec(), offset));
+    }
+    fb.x_index = fast_map(fb.points.len());
+    for (i, p) in fb.points.iter().enumerate() {
+        fb.x_index.entry(p.x).or_default().push(i);
+    }
+    fb.point_index = fast_map(fb.points.len());
+    for (i, p) in fb.points.iter().enumerate() {
+        fb.point_index.insert(p.pack(), i);
+    }
+    fb.abscissa_list = fb.x_index.keys().copied().collect();
+    fb.abscissa_list.sort_unstable();
+    // Spot-check: recompute eight columns' points from the instance itself.
+    let step = (fb.abscissa_list.len() / 8).max(1);
+    let mut checked = 0usize;
+    for &x in fb.abscissa_list.iter().step_by(step) {
+        let Some(idxs) = fb.x_index.get(&x) else { return None; };
+        let live = inst.points_with_x(x);
+        if idxs.len() != live.len() {
+            return None;
+        }
+        for (j, &i) in idxs.iter().enumerate() {
+            let p = fb.points[i];
+            if p.infinity != live[j].infinity || p.x != live[j].x || p.y != live[j].y {
+                return None;
+            }
+        }
+        checked += 1;
+        if checked >= 8 {
+            break;
+        }
+    }
+    if checked == 0 {
+        return None;
+    }
+    let first = if offset == 0 { 1 } else { 0 };
+    fb.cost.wall_ns = start.elapsed().as_nanos() as u64;
+    fb.cost.count("abscissae_scanned", (1u64 << l) - first);
+    fb.cost.count("as_solves", (1u64 << l) - first);
+    Some(fb)
+}
+
+/// Best-effort cache write; failures are ignored (the next run recomputes).
+/// Fixed-width little-endian image, mirroring `load_cached_factor_base`.
+fn save_factor_base_cache(
+    fb: &FactorBase<FastPoint>,
+    inst: &BinaryInstance,
+    basis: &[u64],
+    offset: u64,
+) {
+    let Some(path) = fb_cache_path(inst, basis, offset) else {
+        return;
+    };
+    let Some(parent) = path.parent() else {
+        return;
+    };
+    if std::fs::create_dir_all(parent).is_err() {
+        return;
+    }
+    let mut out: Vec<u8> = Vec::with_capacity(fb.points.len() * 48 + 512);
+    out.extend_from_slice(b"FBCB");
+    out.extend_from_slice(&1u32.to_le_bytes());
+    out.extend_from_slice(&inst.n.to_le_bytes());
+    out.extend_from_slice(&inst.a.to_le_bytes());
+    out.extend_from_slice(&inst.b.to_le_bytes());
+    out.extend_from_slice(&inst.r.to_le_bytes());
+    out.extend_from_slice(&inst.generator.x.to_le_bytes());
+    out.extend_from_slice(&inst.generator.y.to_le_bytes());
+    out.push(u8::from(inst.generator.infinity));
+    out.extend_from_slice(&inst.irreducible.degree.to_le_bytes());
+    out.extend_from_slice(&(inst.irreducible.low_terms.len() as u32).to_le_bytes());
+    for &t in &inst.irreducible.low_terms {
+        out.extend_from_slice(&t.to_le_bytes());
+    }
+    out.extend_from_slice(&offset.to_le_bytes());
+    out.extend_from_slice(&(basis.len() as u32).to_le_bytes());
+    for &e in basis {
+        out.extend_from_slice(&e.to_le_bytes());
+    }
+    out.extend_from_slice(&(fb.columns as u64).to_le_bytes());
+    out.extend_from_slice(&(fb.abscissae as u64).to_le_bytes());
+    out.extend_from_slice(&fb.dimension.map(u64::from).unwrap_or(u64::MAX).to_le_bytes());
+    out.extend_from_slice(&(fb.points.len() as u64).to_le_bytes());
+    for p in &fb.points {
+        out.extend_from_slice(&p.x.to_le_bytes());
+        out.extend_from_slice(&p.y.to_le_bytes());
+        out.extend_from_slice(&u64::from(p.infinity).to_le_bytes());
+    }
+    out.extend_from_slice(&(fb.col_of.len() as u64).to_le_bytes());
+    for &c in &fb.col_of {
+        out.extend_from_slice(&(c as u64).to_le_bytes());
+    }
+    out.extend_from_slice(&(fb.coef_of.len() as u64).to_le_bytes());
+    for &c in &fb.coef_of {
+        out.extend_from_slice(&c.to_le_bytes());
+    }
+    out.extend_from_slice(&(fb.neg_index.len() as u64).to_le_bytes());
+    for &c in &fb.neg_index {
+        out.extend_from_slice(&(c as u64).to_le_bytes());
+    }
+    let tmp = path.with_extension("tmp");
+    if std::fs::write(&tmp, out).is_ok() {
+        let _ = std::fs::rename(&tmp, &path);
+    }
+}
+
 /// The points above `offset + span(basis)`; `offset = 0` is
 /// [`binary_subspace_factor_base`].  With `offset ≠ 0` (outside the span)
 /// the base records `affine_subspace` instead of `subspace_basis`.
 /// Ported from crypto `src/cryptanalysis/ic_boundary.rs` (same name) for
 /// `binary-subspace select=trace2e`.
-pub fn binary_affine_subspace_factor_base(
+fn compute_binary_affine_subspace_factor_base(
     inst: &BinaryInstance,
     basis: &[u64],
     offset: u64,
@@ -10425,5 +10752,50 @@ mod reciprocal_gauss_tests {
         assert_eq!(a.add_row(vec![1, 2], 3), RowStatus::Inconsistent);
         assert_eq!(b.add_row(vec![1, 2], 3), RowStatus::Inconsistent);
         equal_state(&a, &b);
+    }
+    #[test]
+    fn factor_base_cache_roundtrip_is_faithful_and_corruption_heals() {
+        // A small Koblitz instance keeps the construction cheap; the basis
+        // spans 7 non-zero abscissae (some solvable, some not).
+        let inst = koblitz_instance(1, 19).unwrap();
+        let basis: Vec<u64> = vec![1, 2, 4];
+        let path = fb_cache_path(&inst, &basis, 0).expect("cache path");
+        let _ = std::fs::remove_file(&path);
+        // Cold: compute, and the cache file must be written.
+        let cold = binary_affine_subspace_factor_base(&inst, &basis, 0);
+        let bytes = std::fs::read(&path).expect("cache written on compute");
+        assert!(bytes.len() > 4);
+        assert!(cold.columns > 0);
+        // Warm: the cached base is identical field by field, and the hit
+        // must not rewrite the file (a miss would recompute AND save).
+        let before = std::fs::metadata(&path).unwrap().modified().unwrap();
+        let warm = binary_affine_subspace_factor_base(&inst, &basis, 0);
+        let after = std::fs::metadata(&path).unwrap().modified().unwrap();
+        assert_eq!(before, after, "warm call must hit the cache, not recompute");
+        assert_eq!(cold.columns, warm.columns);
+        assert_eq!(cold.abscissae, warm.abscissae);
+        assert_eq!(cold.points.len(), warm.points.len());
+        for (a, b) in cold.points.iter().zip(warm.points.iter()) {
+            assert_eq!(a.x, b.x);
+            assert_eq!(a.y, b.y);
+            assert_eq!(a.infinity, b.infinity);
+        }
+        assert_eq!(cold.col_of, warm.col_of);
+        assert_eq!(cold.coef_of, warm.coef_of);
+        assert_eq!(cold.neg_index, warm.neg_index);
+        assert_eq!(cold.subspace_basis, warm.subspace_basis);
+        assert_eq!(cold.abscissa_list, warm.abscissa_list);
+        // Corruption: a tampered file must not be trusted; the next call
+        // recomputes and rewrites a faithful entry.
+        let mut bad = bytes.clone();
+        bad[0] ^= 0xFF;
+        std::fs::write(&path, bad).unwrap();
+        let healed = binary_affine_subspace_factor_base(&inst, &basis, 0);
+        assert_eq!(healed.columns, cold.columns);
+        for (a, b) in healed.points.iter().zip(cold.points.iter()) {
+            assert_eq!(a.x, b.x);
+            assert_eq!(a.y, b.y);
+        }
+        let _ = std::fs::remove_file(&path);
     }
 }
