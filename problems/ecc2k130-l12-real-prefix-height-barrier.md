@@ -206,11 +206,19 @@ scaled controls already verified.
    point instead of `O(ds^2)` + ~27 divisions; exact integer arithmetic mod `m`
    (no roundoff accumulates). The 5 gaussbox unit tests pass unchanged, the
    real-phase `u=0` check still returns the volume, and the box-sum eval drops
-   `3.2 s -> 0.66 s` per phase on the real term (debug, 4.8x). The primary
-   step is now (c) wire the peel evaluator into the CRT path as the
-   `phase_eval` callback (production wrapper `scalar_box_sum_mod_ell`,
-   scalarbox.rs:135-145, currently `evaluate_damped_phase`/`naive_sum`),
-   re-run the e2e controls, then re-measure the real `N = 1` term end-to-end.
+   `3.2 s -> 0.66 s` per phase on the real term (debug, 4.8x). Step (c) is partially
+   done (commit `81c4b1a81f`): `scalar_box_sum_mod_ell_peeled` (+ `_default`)
+   now runs the Fourier reconstruction with the peel evaluator as the
+   per-frequency box sum, passing an unbounded `max_volume` to the shared
+   `scalar_box_sum_mod_ell_with` (the full-volume guard does not apply — the
+   peel evaluator enforces its own budget on the post-peel remainder). Test
+   `scalar_box_sum_peeled_matches_naive_on_small_term` verifies the wiring on
+   box `[2,2,4]`: the default budget (direct fallback) and budget 4 (which
+   forces the analytic Gauss-table peel path, volume 16 > 4 with the `[2,2]`
+   remainder 4 <= 4) both reproduce the naive reconstruction's `z mod ell`.
+   The remaining step is to point the production recovery path (boxfactor.rs /
+   the CRT reconstruction) at the peel entry, re-run the e2e controls, and
+   re-measure the real `N = 1` term end-to-end.
 - **Action or proof obligation (parallel):** investigate the factorization
   structure of the short-entry common denominator `D0`: on a scaled instance
   (order-1 edge boxes, `(n,k) = (4,9)`, which System already matches
@@ -251,7 +259,14 @@ scaled controls already verified.
   `D0` (degree bound ≈ 2^224 over 767,637 entries), pinned in Rust by
   `ecc2k130_degree_budget_structure` (commit `924491fe34`). Added the D0
   factorization investigation as the primary next step.
-- 2026-12-21 (update, latest): incremental peel enumeration
+- 2026-12-21 (update, latest): CRT peel entry point
+  (commit `81c4b1a81f`). `scalar_box_sum_mod_ell_peeled` runs the Fourier
+  reconstruction with the peel evaluator as the box sum (unbounded
+  max_volume; peel budget governs). Wiring test on box [2,2,4] verifies both
+  the direct fallback and the forced Gauss-table peel path reproduce the
+  naive z mod ell. Remaining: point production recovery at the peel entry,
+  re-run e2e controls, re-measure the real N=1 term.
+- 2026-12-21 (update): incremental peel enumeration
   (commit `180e5130b7`). C(z)/B(z) maintained modulo m incrementally along
   the odometer (O(ds) + 3 divisions per point, was O(ds^2) + ~27); exact mod-m
   arithmetic. 5 gaussbox tests pass, u=0 = volume, box-sum eval 3.2 s ->
