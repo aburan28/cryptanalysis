@@ -1,72 +1,143 @@
-# Resume: cryptanalysis @ aburan28/admiring-edison-9k3xhl
+# Resume: cryptanalysis @ research/prime-graeffe-membership-20261214
 
 ## Goal
-Owner goal, 2026-12-16, pinned in the trunk model
-`workspace:docs/decompositions/zhang-sphere-sum/FRONTIER.md`: get the
-asymptotic constant of K. Zhang's L[1/2] elliptic-net sphere-sum ECDLP
-algorithm (preprint 2026-12-16, kzoacn/math) **strictly below sqrt 6**, from
-its published `sqrt12 = 3.4641`. The constant map landed in PR #2970 (merged,
-`ecdlp-ideas/zhang-l-half-sphere-sums-20261216/constant-map/`). ZS-2, this
-effort, tests the one axis that map says everything depends on. Tracking:
-`docs/ACTIVE.md` first line, draft PR #2973.
+Answer the cost question of `LEAD-ICP-shared-coefficient-membership`: is membership of
+*all* roots of a monic polynomial `C` of degree `m` in a Kummer or Dickson tower factor
+base `V = {x in F_p : M_t(x) = c_top}` testable by `t` Graeffe steps in `O(t m^2)` field
+operations, with exact agreement against root-finding and the quotient-ring tower test,
+and does the symbolic (unknown-coefficient) system share the quotient-ring tower's
+degree growth? Prime-field index-calculus workstream, wave 3. Worktree
+`/home/adamburan/work/wt-prime-graeffe-membership-20261214`, branch
+`research/prime-graeffe-membership-20261214`, draft PR
+https://github.com/isogeny-labs/cryptanalysis/pull/2884, Conductor task `T-788`.
 
 ## Lead / hypothesis
-The schedule's local term pays `n^{d/2}` per frequency tuple, (10.2), and that
-factor is exactly the scale-group product of (9.3),
-`N_G = prod_i (1 + 2 J_i)` with `J_i = ceil(log2(2 A_0 L_i)) = O(X_n)`, since
-`X_n = sqrt(n log2 n)`. H0: the product is tight, `k(J) ~ J^d`, `nu = 2` is
-real and every two-axis route below sqrt 6 dies. H1: `gamma <= d/2`, the
-`nu = 4` that gives `c = sqrt6`. H2 (mechanism): `|C_g|` decays like
-`2^{-kappa sum_i j_i}`, so the needed groups are a simplex whose radius is set
-by the precision, not by `J`, and the whole factor becomes `2^{O(d log log n)}`,
-already inside `D*`.
+Lead source: the orchestrator brief for wave 3 of the prime-field IC workstream
+(`briefs/LEAD_X_GRAEFFE.md`), and the README frozen in
+`research/prime_field_graeffe_membership_20261214/README.md` (commit `ec4cdba21`). The
+adjacent, already-measured lead `research/prime_field_qrs_tower_split_20261213/`
+(PROTOCOL.md section 2, M1) states the native membership test this lead is the cost
+question for: "All roots of `C` lie in `V` iff `C | M_t - c_top` iff the tower `R^(0) = x`,
+`R^(k+1) = (R^(k))^2 (-2) mod C` ends at the constant `c_top`." Hypothesis: the Graeffe
+transform `G(C)(x^2) = (-1)^m C(x) C(-x)` (Kummer step), composed with a Taylor shift
+`x -> x + 2` (Dickson step), decides the same membership in `t` steps and fewer field
+multiplications, and the two symbolic towers share a per-level doubling of total degree in
+the unknown coefficients.
+Confirms the lead: exact agreement on squarefree inputs plus a lower multiplication count.
+Kills the lead: any disagreement with root-finding on a squarefree input (falsifier F1),
+or a per-step cost whose fitted exponent in `m` falls outside `[1.8, 2.2]` (F2).
+Expected genuine gap: the quotient-ring test is *strictly stronger* -- it also enforces
+squarefreeness (`M_t - c_top` is squarefree), which the Graeffe test does not.
+Preregistered as prediction P2 / falsifier F4.
+Closed-form expectation to be checked by measurement (dense counting, cold target):
+`mul_graeffe(m,t) = t (m+1)^2 + m(m+1)/2` for Kummer, plus `t m(m+1)/2` Taylor-shift work
+for Dickson; `mul_qring(m,t) = t (3m^2 - m)/2` in both towers. On the registered panel
+(`m <= 8`, `t <= 8`) that makes the full-convolution Graeffe arm dearer than the
+quotient-ring tower in most cells, so the cost half of the hypothesis may fail even if the
+identity half holds; this is recorded as an expectation only, no number is measured yet.
 
 ## Spec
-`ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs2-scale-groups/PROTOCOL.md`
-(frozen, with amendments A1 on the positive control and A2 on `A_0 = 3` and the
-P1 tolerance) and `seeds.json` (splitmix64 streams 7719216443002511171,
-2863311530482048843, 1181783497276652981; 3 instances per cell). Instrument
-`suite/src/cryptanalysis/zhang_scale_groups.rs` (Phi by an all-positive erf
-series, `E_sigma`, the telescope with both endpoint pieces per scale so
-`1 + 2J` terms, mode-folding contraction over `d` coordinates) and runner
-`suite/examples/zhang_scale_groups_run.rs`. Grid `d in {1,2,3}`,
-`L in {1,2,4,8,16}` so `J = 3..7`, `R = 24`, box `|z_i| <= 96`,
-`eps in {2^-10, 2^-20}`, telescope and equal-mass control.
+Protocol: `research/prime_field_graeffe_membership_20261214/PROTOCOL.md` (frozen before any
+measurement). Seeds: `research/prime_field_graeffe_membership_20261214/SEEDS.json`,
+schema `experiment-seeds/v1`, PRNG splitmix64 v1, root
+`5be2ffb044aff8e0beedaefa15c5121a2690038b5ca281cdd1425aa0d2600327`, child streams derived as
+`SHA256("<stream-name>" || root)`.
+Instances (public synthetic toy fixtures, reused from the adjacent lead so the two are
+comparable): K1 Kummer `p = 12289`, `y^2 = x^3 + 3x + 9`, `n = 12143`; D1 Dickson
+`p = 8191`, `y^2 = x^3 + 3x + 2`, `n = 8219`; K3 hold-out Kummer `p = 40961`, `a = 3`,
+`b` and `n` derived by the binary after the freeze commit.
+Arms: `graeffe` (candidate, full convolution), `graeffe_sym` (supplementary symmetric form,
+not registered), `qring` (strongest existing native baseline, the adjacent lead's test),
+`rootfind` (Cantor-Zassenhaus + per-root tower), and matched same-target negation-map
+Pollard rho in the same binary and process (context anchor only).
+Cost boundary: exact `F_p` mul / inv / add counters inside the membership call, cold per
+call; factor-base construction reported separately and never netted out.
 
 ## State
-**ZS-2 is run and reported.** `cargo test --release --lib
-cryptanalysis::zhang_scale_groups` = 10 passed, 0 failed; clippy clean on the
-module and both examples; the frozen grid ran in 1m47s and its output is
-`zs2-scale-groups/tables.raw` (quoted verbatim in `TABLES.md`). Verdict: H0
-confirmed, H1 and H2 refuted on the `s = d` family - P1 45/45, the equal-mass
-control reads `needed/N_G = 1.000` and `gamma = 0.900/1.799/2.699`, and the
-telescope needs `gamma = 1.127/2.221/3.298` at `d = 1,2,3`. Read back through
-PR #2970's map that is `nu = 1.78..1.82`, `c = 3.63..3.68`, against the
-preprint's `sqrt12`; `c = sqrt6` needs `nu = 4`. ZS-2b (correlated forms,
-A3/A4) is void by the protocol's own control rule: A1's equal-mass control
-does not transfer to `d > s`. Records written: `REPORT.md`, `TABLES.md`,
-`figures/`, `REPORT.pdf`, `build.log`, `build.sh`. ACTIVE line ticked, session
-log `docs/session-logs/2026-12-17.md` written.
+Protocol and seeds frozen and committed (`ec4cdba21`, `782ccbc0b`); WIP handoff commit
+`f3e653bb7` carried the crate and the Lean file. Conductor `T-788` claimed, scope
+`dir:research/prime_field_graeffe_membership_20261214` write_exclusive, PR #2884 linked.
+`git config core.hooksPath .githooks` enabled.
+Resumption session (pi, 2026-12-14 19:20 local = 2026-12-15 03:20 UTC onward):
+- Crate `native/graeffe-membership/` builds; 55 unit tests pass; `cargo clippy
+  --all-targets -- -D warnings` is clean. Built with rustc 1.100.1 called directly from
+  `~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin` because the `rustup` proxy
+  binary is missing from `~/.cargo/bin` on this host since about 2026-12-14 16:06 local
+  (every entry there is a dangling symlink); the shared home directory was not modified.
+- Defects found and fixed in the WIP code before any panel cell was run: (1) `poly.rs`
+  skipped zero coefficients, which made every arm's count depend on the planted structure
+  of the input (fixed: dense counting, closed-form costs pinned by unit tests);
+  (2) the Pollard rho arm kept one step table per target, so a restart fell back into the
+  same fruitless negation-map cycle and one unit-test target never solved (fixed: a fresh
+  step table from the `rho` stream at every restart); (3) the symbolic stage only noticed
+  the 120 s / 4 GiB censor after a level finished (fixed: the level is abandoned at the
+  limit, RSS guard at 3 GiB); (4) the msolve parser did not read msolve 0.9.4's real
+  output (fixed, with a unit test on the real format); (5) the msolve stage pinned CPU 22
+  (fixed: `GRAEFE_PIN_CPU`, this session uses CPU 21).
+- `origin/main` (307 commits ahead) merged into the branch; append-only docs kept on both
+  sides; `pcc/ledger.jsonl` re-chained with `tools/pcc/ledger_rebase.py --onto origin/main`
+  (main's 3824 entries as a byte-identical prefix plus this branch's 7 `bypass` records).
+- Lean `lean/GraeffeMembership.lean`: the WIP file does NOT build (five theorems carry
+  `sorryAx` after `grind` gave up, one `unfold` error); it only covers fixed degrees
+  `m = 2, 3, 4`. The brief's general theorem is being written: a minimal polynomial ring in
+  core Lean 4, `G^t(C) = prod (X - rho_i^{2^t})` by induction on `t`, and the membership
+  equivalence over a field.
+- No panel cell had been run by this session before 2026-12-15T03:55Z; **first full run**
+  (commit `cfe253079`, 03:55-04:06 UTC, 11 min): every registered cell ran, 7056 samples, 0
+  disagreements, P1/P2/P5 hold, P3 fails (Graeffe dearer than the quotient-ring tower in
+  78/84 cells, fitted exponent 1.585/1.643), P4 fails in 9 cells; its outputs are kept in
+  `data-run1/` (never committed: over the size threshold; store only).
+- Code then gained the report tables (`src/tables.rs`), the in-product guard and label offsets
+  (commit `7632272ae`); the **second and published run** uses exactly those sources and writes
+  `data/`, `results-summary.json`, `report.svg`, `report.pdf`, `data/tables.md`.
+Raw output lands in
+`research/prime_field_graeffe_membership_20261214/data/` (per-sample JSONL) and
+`results-summary.json`, `report.svg`, `report.pdf`; files over 64 KiB go to the private
+store `isogeny-labs/artifacts` with tracked `.artifacts.json` pointers (S3 is not to be
+relied on, owner direction 2026-12-14).
+
+Resumption (pi finisher, 2026-12-17 17:20 UTC onward): the four commits `4e3ccc186`, `390b24438`,
+`36d72d72e`, `889d9e439` (Lean general theorem, replay-check stage, published run, REPORT.md) were still
+unpushed and an `origin/main` merge was left in progress by the previous session; both were completed and
+pushed. The published run's 4 raw objects had never been committed to the artifacts store (they sat
+untracked in the local clone); they are now in `isogeny-labs/artifacts` study
+`20261216-prime-field-graeffe-membership` (PR #8, merged). `tests/independent_replay.rs` was added
+(no `src/` file changed, so the `source_sha256` pins in `results-summary.json` stay exact). The
+`docs/ACTIVE.md` line is unticked: `conductor check --scope path:docs/ACTIVE.md` exits 3 (T-706 holds
+the path write_exclusive). Decision unchanged: `negative-for-this-protocol`.
 
 ## Next steps
-1. Commit and push the branch; update PR #2973's body with the run report,
-   mark it ready for review, add the `large-file-ok` label for `REPORT.pdf`,
-   and track it to merge.
-2. ZS-3: fix the positive control for `d > s` (renormalise over the restricted
-   set, not the ambient lattice) and re-run the correlated family past
-   `d = 5`; `nu` rose with `d` there (2.19, 2.48, 2.53) on the void run.
-3. Price the three-axis routes below `sqrt6` from PR #2970 that avoid
-   `smooth-cutoffs` (cheapest `c = 2.121`, crossover 131 bits), now that the
-   two-axis ones are closed on uncorrelated instances. `e_node = 6` is
-   untouched.
+1. (done 2026-12-17) Concluded the interrupted `origin/main` merge and merged the newer `origin/main`
+   (`fea3250bd`); pushed `5e482235f..fe206c81f`.
+2. (done 2026-12-17) Re-verified without re-running the panel: 59 unit tests + the new
+   `tests/independent_replay.rs` pass, clippy clean, fresh `lake build` 0 errors / 0 `sorryAx` /
+   19 theorems on the standard axioms; every headline number recomputed from the published rows.
+3. (done 2026-12-17) Published the 4 raw objects to `isogeny-labs/artifacts`, study
+   `20261216-prime-field-graeffe-membership` (PR `isogeny-labs/artifacts#8`, merged).
+4. Closing step: lint the PR body (`python3 tools/pcc/pcc.py lint-prose --stdin`), `gh pr edit 2884`,
+   `gh pr ready 2884`, `gh pr merge 2884 --auto --merge`, track to merge (poll about every 10 minutes,
+   up to 90 minutes), then `conductor task done` if the task exists (`T-788` is not found: 404).
 
-## Blockers
-- Shared `research-kb` MCP server and CLI unavailable this session, so no
-  novelty claim is made anywhere in ZS-1a, the constant map or ZS-2.
-- The S3 artifact store is unreachable: `aws` was missing (installed with
-  `pip install awscli`) and this environment's credentials are rejected by the
-  bucket (`InvalidAccessKeyId` on PutObject, 403 on HeadObject). Data files
-  over 64 KiB stay out of Git (regenerable, SHA-256 in `build.log`) and the
-  `large-file-ok` label carries the PDF.
-- Numerics are double precision; the preprint's own error bounds at its `A_0`
-  are far below that floor, which is why A2 exists.
+## Runs in flight
+None. The published run (run 4) and its replay check are complete; no process of this study is running.
+
+## Stop and success conditions
+Budget: single thread on CPU 21 only (never CPUs 0-3 / 32-35), under 4 GiB RSS, msolve
+timeout 60 s per call, symbolic level abandoned at 120 s wall or 3 GiB RSS; censored cells
+are kept and reported, never dropped or rerun for a better number.
+Success: every registered cell run or censored, with the preregistered predictions P1-P5
+each resolved by measurement and the decision recorded as positive /
+negative-for-this-protocol / obstructed / inconclusive.
+Failure (lead dies): falsifier F1 -- any `graeffe` vs `rootfind` disagreement on a
+squarefree input. Other falsifiers F2-F4 close individual predictions, not the lead.
+Stop rule: no cell is added to the panel after outcomes are seen; no seed is rerolled.
+
+## Open questions
+Whether the quotient-ring test's extra strength (it rejects repeated abscissae for free)
+is worth more to the index-calculus pipeline than any multiplication-count difference,
+since the adjacent lead relies on exactly that squarefreeness to kill the `m!` root-ordering
+multiplicity. The membership test is one inner step of relation collection: no end-to-end
+or sub-rho claim follows from any ratio measured here, and no `PCC-*` id is minted (no
+coordinate-input evaluator is built). Prediction P3's fitted `m`-exponent is expected to
+fall below 1.8 on the toy range because the per-step slope is exactly `(m+1)^2`; that
+outcome, if measured, is reported as written, not re-fitted.
