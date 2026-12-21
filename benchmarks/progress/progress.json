@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T2209Z-prime-m6-group-algebra-cold",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 109,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6767,6 +6767,221 @@
         }
       ],
       "problem": "ic:m31-pair-root-index",
+      "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 8.0,
+      "latest": 8.0,
+      "latest_derived": {},
+      "metric": "matched_cold_logs",
+      "points": [
+        {
+          "commit": "15095a93ba5a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 8,
+          "record": "20261221T2209Z-prime-m6-group-algebra-cold",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Eight matched cold logs recovered; explicit index circular and Omega(r); adaptive rho control disclosed",
+          "value": 8.0
+        }
+      ],
+      "problem": "ic:prime-m6-group-algebra-cold",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 999377.0,
+      "latest": 999377.0,
+      "latest_derived": {},
+      "metric": "r999377_cold_index_entries",
+      "points": [
+        {
+          "commit": "15095a93ba5a",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 2,
+          "record": "20261221T2209Z-prime-m6-group-algebra-cold",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Eight matched cold logs recovered; explicit index circular and Omega(r); adaptive rho control disclosed",
+          "value": 999377.0
+        }
+      ],
+      "problem": "ic:prime-m6-group-algebra-cold",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 36977764.0,
+      "latest": 36977764.0,
+      "latest_derived": {
+        "value_over_reference": 39.92891
+      },
+      "metric": "r999377_holdout0_index_fp_ops",
+      "points": [
+        {
+          "commit": "15095a93ba5a",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 39.92891
+          },
+          "n": 1,
+          "record": "20261221T2209Z-prime-m6-group-algebra-cold",
+          "reference": 926090.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Eight matched cold logs recovered; explicit index circular and Omega(r); adaptive rho control disclosed",
+          "value": 36977764.0
+        }
+      ],
+      "problem": "ic:prime-m6-group-algebra-cold",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 36977571.0,
+      "latest": 36977571.0,
+      "latest_derived": {
+        "value_over_reference": 63.968949
+      },
+      "metric": "r999377_holdout1_index_fp_ops",
+      "points": [
+        {
+          "commit": "15095a93ba5a",
+          "date": "2026-12-21",
+          "derived": {
+            "value_over_reference": 63.968949
+          },
+          "n": 1,
+          "record": "20261221T2209Z-prime-m6-group-algebra-cold",
+          "reference": 578055.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Eight matched cold logs recovered; explicit index circular and Omega(r); adaptive rho control disclosed",
+          "value": 36977571.0
+        }
+      ],
+      "problem": "ic:prime-m6-group-algebra-cold",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 476233728.0,
+      "latest": 476233728.0,
+      "latest_derived": {},
+      "metric": "peak_rss_bytes",
+      "points": [
+        {
+          "commit": "75d99487fda0",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 1,
+          "record": "20261221T2157Z-prime-m6-group-algebra",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: cyclic FFT indexing materializes r logs/slots and reveals target log",
+          "value": 476233728.0
+        }
+      ],
+      "problem": "ic:prime-m6-group-algebra",
+      "unit": "bytes"
+    },
+    {
+      "better": "lower",
+      "first": 999377.0,
+      "latest": 999377.0,
+      "latest_derived": {},
+      "metric": "r999377_cold_index_group_calls",
+      "points": [
+        {
+          "commit": "75d99487fda0",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 1,
+          "record": "20261221T2157Z-prime-m6-group-algebra",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: cyclic FFT indexing materializes r logs/slots and reveals target log",
+          "value": 999377.0
+        }
+      ],
+      "problem": "ic:prime-m6-group-algebra",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 71.0,
+      "latest": 71.0,
+      "latest_derived": {},
+      "metric": "r999377_direct_relation_count",
+      "points": [
+        {
+          "commit": "75d99487fda0",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 64,
+          "record": "20261221T2157Z-prime-m6-group-algebra",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: cyclic FFT indexing materializes r logs/slots and reveals target log",
+          "value": 71.0
+        }
+      ],
+      "problem": "ic:prime-m6-group-algebra",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 632513.0,
+      "latest": 632513.0,
+      "latest_derived": {},
+      "metric": "r999377_fft_support",
+      "points": [
+        {
+          "commit": "75d99487fda0",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 999377,
+          "record": "20261221T2157Z-prime-m6-group-algebra",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: cyclic FFT indexing materializes r logs/slots and reveals target log",
+          "value": 632513.0
+        }
+      ],
+      "problem": "ic:prime-m6-group-algebra",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.3717712499992558,
+      "latest": 0.3717712499992558,
+      "latest_derived": {},
+      "metric": "r999377_fft_wall",
+      "points": [
+        {
+          "commit": "75d99487fda0",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 1,
+          "record": "20261221T2157Z-prime-m6-group-algebra",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: cyclic FFT indexing materializes r logs/slots and reveals target log",
+          "value": 0.3717712499992558
+        }
+      ],
+      "problem": "ic:prime-m6-group-algebra",
       "unit": "wall_s"
     },
     {

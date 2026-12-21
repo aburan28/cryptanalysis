@@ -70,18 +70,18 @@ def rho(f,a,G,Q,r,ci,ti):
         return None,True
     def table_stats():
         return {'entries':len(seen),'estimated_python_bytes':sys.getsizeof(seen)+sum(sys.getsizeof(P)+sys.getsizeof(z) for P,z in seen.items())}
-    for restart in range(8):
+    for restart in range(64):
         jumps=[]
         for j in range(32):
-            z=(ti*8+restart)*32+j
+            z=(ti*64+restart)*32+j
             ju=word(ci,'rho/jump/a',z)%r
             jv=word(ci,'rho/jump/b',z)%r
             if ju==0 and jv==0:ju=1
             R=add(f,a,scalar(f,a,ju,G),scalar(f,a,jv,Q))
             jumps.append((R,ju,jv))
         jump_cost=dict(f.c);precomp_total.update(jump_cost);f.c.clear()
-        u=word(ci,'rho/start/u',ti*8+restart)%r
-        v=word(ci,'rho/start/v',ti*8+restart)%r
+        u=word(ci,'rho/start/u',ti*64+restart)%r
+        v=word(ci,'rho/start/v',ti*64+restart)%r
         start=canonical(f,add(f,a,scalar(f,a,u,G),scalar(f,a,v,Q)),u,v,r)
         start_cost=dict(f.c);f.c.clear()
         found,_=observe(start)

@@ -161,3 +161,9 @@ experiments/chained-transfer-lp-presentation-01/evidence/whole-compiler-source-s
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-checkout-help.txt -whitespace
 
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-sparse-checkout-help.txt -whitespace
+
+# Generated group-algebra screen visual artifacts.
+research/prime_m6_group_algebra_20261221/reports/run-20261221T2200Z/*.pdf binary
+research/prime_m6_group_algebra_20261221/reports/run-20261221T2200Z/*.svg -whitespace
+benchmarks/20261221-prime-m6-group-algebra/*.pdf binary
+benchmarks/20261221-prime-m6-group-algebra/*.svg -whitespace
