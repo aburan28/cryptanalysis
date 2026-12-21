@@ -11,7 +11,7 @@ The frozen public panel used ordinary prime-order curves with r `2621, 33547, 63
 | 63,647 | 125 | 1.6601e-5 | 216,216 | 2,744 | 43,906 | 2,889,267 |
 | 999,377 | 63 | 9.8438e-7 | 630,180 | 8,000 | 128,000 | 2,878,417 |
 
-The sampled wedge column is 256 fixed probes per target plus all direct hits; it is diagnostic and cannot be compared as a full search to the direct 3+3 column. Each dot alone costs exactly 175 M. Independent Sage replay regenerated all 360 relations by full-point 3+3 matching and verified every relation by group summation and determinant. The direct control and wedge arm share inputs. Peak process RSS was 27,967,488 bytes. The raw contains per-target scans, all failures, exact M/S/A/I and exponentiation counters, and verification costs.
+The sampled wedge column is 256 fixed probes per target plus all direct hits; it is diagnostic and cannot be compared as a full search to the direct 3+3 column. Each dot alone costs exactly 175 M. Independent Sage replay regenerated all 360 relations by full-point 3+3 matching and verified every relation by group summation and determinant `[pcc:unverified]`. The direct control and wedge arm share inputs. Peak process RSS was 27,967,488 bytes. The raw contains per-target scans, all failures, exact M/S/A/I and exponentiation counters, and verification costs.
 
 The 35-minor representation has an `Omega(N³)=Omega(sqrt(r))` cold construction floor and `Theta(N⁶)=Theta(r)` exhaustive probe count. These statements are about this explicit representation, not an algebraic lower bound for all relation algorithms. No full logarithm recovery or rho comparison was performed, so there is no end-to-end claim.
 
