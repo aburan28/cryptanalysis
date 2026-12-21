@@ -1,0 +1,30 @@
+{
+  "schema": "prime-deformation-eds-instrument/v1",
+  "source": {
+    "repository": "isogeny-labs/cryptanalysis",
+    "commit": "68975858e9242fd5f56fa194cf54133c1cb98f1a",
+    "branch": "research/prime-lie-deformation-20261221",
+    "tracking_pr": 3190,
+    "stacked_on_pr": 3145
+  },
+  "binary": {
+    "path": "suite/target/release/ca-icx",
+    "sha256": "f43f4e784572be2838bdcdf61f39a22040665c36e28546cab6c8812a82c1588d",
+    "bytes": 11835984
+  },
+  "protocol_sha256": "35860ef9a8ebc94020fe95ce11c220ab55b8d6a6c65d708f27d387330c90c5cc",
+  "amendment_01_sha256": "39bf505ea042e056f441aba2b6a76dffeee2adec034750cb3f69f1b4ff753980",
+  "seeds_sha256": "58e8b57c2c99b9209d656057ca50f4b6c1037c88728134b00ed2d4f2038ce067",
+  "input_sha256": "9c0fc7e26abc2b07af84da96bab9f2d09bc831e525472ff9d732b56453442151",
+  "qualification": {
+    "library_controls": "2/2 pass: development deformation identity and frozen-size planted/random/replay",
+    "cli_control": "pass",
+    "development_matrix": "15 public + 6 target columns",
+    "clippy": "41 unrelated findings under Rust 1.100.1; none in deformation/periodic/torsion modules",
+    "frozen_f67_outcomes_observed": false,
+    "pre_run": true
+  },
+  "repeat_invocations": 2,
+  "timeout_seconds_each": 120,
+  "wall_time_comparison": false
+}
