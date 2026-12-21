@@ -7,7 +7,9 @@ use num_rational::BigRational;
 use num_traits::{ToPrimitive, Zero};
 
 use crate::cryptanalysis::ecc2k130_l12_pack::PackedTerm;
-use crate::cryptanalysis::ecc2k130_l12_packphase::packed_term_to_phase;
+use crate::cryptanalysis::ecc2k130_l12_packphase::{
+    packed_term_phase_at_u, packed_term_phase_expansion,
+};
 use crate::cryptanalysis::ecc2k130_l12_evaluator::{evaluate_damped_phase, EvaluationConfig};
 use crate::cryptanalysis::ecc2k130_l12_scalar::crt_centered;
 use crate::cryptanalysis::ecc2k130_l12_phase::QuadraticPhase;
@@ -177,6 +179,9 @@ where
     let mut acc_re = 0.0f64;
     let mut acc_im = 0.0f64;
     let pi = std::f64::consts::PI;
+    // The u-independent phase expansion is built once; each frequency only
+    // needs the O(dim^2) scalar recombination.
+    let phase_exp = packed_term_phase_expansion(term, ell, generator, bases)?;
     for u in 0..mprime {
         let mut wu_re = 0.0f64;
         let mut wu_im = 0.0f64;
@@ -185,7 +190,7 @@ where
             wu_re += wj as f64 * ang.cos();
             wu_im += wj as f64 * ang.sin();
         }
-        let phase = packed_term_to_phase(term, ell, generator, bases, u)?;
+        let phase = packed_term_phase_at_u(&phase_exp, u)?;
         let (su_re, su_im, _) = evaluate_phase_sum_contracted(&phase, |p| {
             let (r, i) = phase_eval(p)?;
             Ok((r, i, 0.0))
@@ -366,6 +371,9 @@ where
     let mut acc_im = 0.0f64;
     let mut err_sum = 0.0f64;
     let mut non_round_abs = 0.0f64;
+    // The u-independent phase expansion is built once; each frequency only
+    // needs the O(dim^2) scalar recombination.
+    let phase_exp = packed_term_phase_expansion(term, ell, generator, bases)?;
     for u in 0..mprime {
         let mut wu_re = 0.0f64;
         let mut wu_im = 0.0f64;
@@ -375,7 +383,7 @@ where
             wu_im += wj as f64 * ang.sin();
         }
         let wnorm = (wu_re * wu_re + wu_im * wu_im).sqrt();
-        let phase = packed_term_to_phase(term, ell, generator, bases, u)?;
+        let phase = packed_term_phase_at_u(&phase_exp, u)?;
         let (su_re, su_im, e_u) = evaluate_phase_sum_contracted(&phase, &mut phase_eval)?;
         if !(su_re.is_finite() && su_im.is_finite() && e_u.is_finite() && e_u >= 0.0) {
             return Err("invalid certified phase evaluator result".into());

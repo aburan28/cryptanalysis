@@ -3402,4 +3402,66 @@ mod tests {
         }
     }
 
+    /// Phase-construction hoisting speedup (ignored by default).  The CRT path
+    /// sweeps `ell-1` Fourier frequencies for one packed term; previously each
+    /// frequency rebuilt the `u`-independent expansion through
+    /// `packed_term_to_phase` (~3.6 s each on the real term).  This measures
+    /// the hoisted split: build the expansion once, then the `O(dim^2)`
+    /// recombination per frequency.  Also asserts the hoisted phase equals the
+    /// monolithic construction.  Run with
+    /// `cargo test real_profile_phase_hoisting_speedup -- --ignored --nocapture`.
+    #[ignore]
+    #[test]
+    fn real_profile_phase_hoisting_speedup() {
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_packphase::{
+            packed_term_phase_at_u, packed_term_phase_expansion, packed_term_to_phase,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_scalar_crt::packed_unit_forms;
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
+        let terms = provider.packed_terms_for_box(PrefixShift::Zero, &boxes[0]).unwrap();
+        assert_eq!(terms.len(), 344);
+        let term = &terms[0];
+        let nforms = packed_unit_forms(term).len();
+        let ell = 101u64;
+        let bases: Vec<u64> = (0..nforms).map(|i| ((i as u64 + 2) % (ell - 1)) + 1).collect();
+
+        // Correctness: hoisted phase == monolithic phase.
+        let exp = packed_term_phase_expansion(term, ell, 2, &bases).unwrap();
+        for u in [0u64, 1, 7, 50] {
+            let hoisted = packed_term_phase_at_u(&exp, u).unwrap();
+            let monolithic = packed_term_to_phase(term, ell, 2, &bases, u).unwrap();
+            assert_eq!(hoisted, monolithic, "hoisted phase != monolithic at u={u}");
+        }
+
+        // Timing: expansion once, then 100 per-frequency recombinations.
+        let t0 = std::time::Instant::now();
+        let exp = packed_term_phase_expansion(term, ell, 2, &bases).unwrap();
+        let t_expand = t0.elapsed();
+        let t1 = std::time::Instant::now();
+        for u in 0..100u64 {
+            let _ = packed_term_phase_at_u(&exp, u).unwrap();
+        }
+        let t_recomb = t1.elapsed();
+        eprintln!(
+            "expansion (once): {t_expand:?}; 100 recombinations: {t_recomb:?} \
+             (per-frequency {:?})",
+            t_recomb / 100
+        );
+
+        // Old behavior: monolithic construction per frequency (3 samples).
+        let t2 = std::time::Instant::now();
+        for u in 0..3u64 {
+            let _ = packed_term_to_phase(term, ell, 2, &bases, u).unwrap();
+        }
+        let t_old = t2.elapsed();
+        eprintln!(
+            "old monolithic: 3 calls {t_old:?} (per call {:?}) — was rebuilt every frequency",
+            t_old / 3
+        );
+    }
+
 }

@@ -54,13 +54,32 @@ fn mod_i128(v: i128, m: i128) -> i128 { v.rem_euclid(m) }
 /// nonzero unit base values `bases` (same order as `unit_forms`), and
 /// Fourier frequency `u`, into a `QuadraticPhase` over variables
 /// `y_k = x_k - axis.low` in `[0,axis.len)`.
-pub fn packed_term_to_phase(
+/// `u`-independent expansion data for the Section 6.4 phase construction.
+///
+/// Computing the expansion requires `O(dim^2)` evaluations of the unit forms
+/// (the expensive part, seconds per `(term, ell, bases)`); the phase at a
+/// given Fourier frequency `u` is then an `O(dim^2)` scalar recombination.
+/// Callers that sweep many frequencies — the CRT Fourier reconstruction in
+/// `scalarbox.rs` — build the expansion once and call
+/// [`packed_term_phase_at_u`] per frequency instead of rebuilding the
+/// expansion through [`packed_term_to_phase`] each time.
+pub struct PackedTermPhaseExpansion {
+    mprime: u64,
+    modulus2: i128,
+    dim: usize,
+    v0: i128,
+    vei: Vec<i128>,
+    init: Vec<Vec<i128>>,
+    axes: Vec<BoxAxis>,
+}
+
+/// Compute the `u`-independent part of the packed-term phase expansion.
+pub fn packed_term_phase_expansion(
     term: &PackedTerm,
     ell: u64,
     generator: u64,
     bases: &[u64],
-    u_freq: u64,
-) -> Result<QuadraticPhase, String> {
+) -> Result<PackedTermPhaseExpansion, String> {
     if ell < 3 || ell % 2 == 0 {
         return Err("ell must be an odd prime".into());
     }
@@ -113,21 +132,46 @@ pub fn packed_term_to_phase(
         }
     }
 
+    let axes: Vec<BoxAxis> = term
+        .axes
+        .iter()
+        .map(|a: &PackedAxis| BoxAxis { low: 0, len: a.len })
+        .collect();
+    Ok(PackedTermPhaseExpansion {
+        mprime,
+        modulus2,
+        dim,
+        v0,
+        vei,
+        init,
+        axes,
+    })
+}
+
+/// Build the `QuadraticPhase` at Fourier frequency `u_freq` from a previously
+/// computed [`PackedTermPhaseExpansion`].  This is the `O(dim^2)` scalar
+/// recombination `c0 = 2 u V0`, `v_i = u(2(V(ei)-V0) - D_ii)`,
+/// `f_ij = u D_ij` (all modulo `2m'`), with no unit-form evaluation.
+pub fn packed_term_phase_at_u(
+    exp: &PackedTermPhaseExpansion,
+    u_freq: u64,
+) -> Result<QuadraticPhase, String> {
     let u = u_freq as i128;
-    let modulus_phase = modulus2 as u64;
-    let c0 = mod_i128(u * 2 * v0, modulus2);
+    let modulus2 = exp.modulus2;
+    let dim = exp.dim;
+    let c0 = mod_i128(u * 2 * exp.v0, modulus2);
     let mut v_lin = vec![0i128; dim];
     for i in 0..dim {
         // 2(V(ei)-V0) - Dii
         v_lin[i] = mod_i128(
-            u * (2 * (vei[i] - v0) - init[i][i]),
+            u * (2 * (exp.vei[i] - exp.v0) - exp.init[i][i]),
             modulus2,
         );
     }
     let mut f = vec![vec![0i128; dim]; dim];
     for i in 0..dim {
         for j in 0..dim {
-            f[i][j] = mod_i128(u * init[i][j], modulus2);
+            f[i][j] = mod_i128(u * exp.init[i][j], modulus2);
         }
     }
 
@@ -137,19 +181,29 @@ pub fn packed_term_to_phase(
         .map(|row| row.iter().map(|&x| convert(x)).collect())
         .collect();
     let v64: Vec<i64> = v_lin.iter().map(|&x| convert(x)).collect();
-    let axes: Vec<BoxAxis> = term
-        .axes
-        .iter()
-        .map(|a: &PackedAxis| BoxAxis { low: 0, len: a.len })
-        .collect();
     QuadraticPhase::new(
         dim,
-        modulus_phase,
+        modulus2 as u64,
         f64_mat,
         v64,
         convert(c0),
-        axes,
+        exp.axes.clone(),
     )
+}
+
+/// Convert a packed term at Fourier frequency `u_freq` into a
+/// [`QuadraticPhase`].  This rebuilds the `u`-independent expansion on every
+/// call; callers sweeping many frequencies should use
+/// [`packed_term_phase_expansion`] + [`packed_term_phase_at_u`] instead.
+pub fn packed_term_to_phase(
+    term: &PackedTerm,
+    ell: u64,
+    generator: u64,
+    bases: &[u64],
+    u_freq: u64,
+) -> Result<QuadraticPhase, String> {
+    let exp = packed_term_phase_expansion(term, ell, generator, bases)?;
+    packed_term_phase_at_u(&exp, u_freq)
 }
 
 #[cfg(test)]
