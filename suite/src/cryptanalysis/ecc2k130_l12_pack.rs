@@ -138,7 +138,9 @@ fn external_exponent_forms(
 /// Build one packed Section 6.2 term for an edge under a concrete choice of
 /// each quotient's four mode family (`Gb` or one of the two `L_t` shapes).
 /// The ordinary theta index variables and quotient mode variables are added
-/// as free box axes with their Section 6.2 ranges.
+/// as free box axes with their Section 6.2 ranges.  `b` is the digit radix;
+/// each quotient factor uses its own multiplier `bq` for `Gb`/`Lt` axes and
+/// `Z`-exponents.
 pub fn pack_edge_term(
     columns_count: usize,
     digit_axes: &[u64],
@@ -256,7 +258,7 @@ pub fn pack_edge_term(
                 axes.push(PackedAxis { low: 0, len: (k0 + 1) as u64 });
                 axes.push(PackedAxis { low: 0, len: (k0 + 1) as u64 });
                 axes.push(PackedAxis { low: 0, len: *bq });
-                // j = x + y + eta; v = x - y; Z exp = b*v + r.
+                // j = x + y + eta; v = x - y; Z exp = bq*v + r.
                 let eta_c = RationalQuadratic::constant(vars, BigRational::from_integer(BigInt::from(eta)));
                 let j = x.add(&y).add(&eta_c);
                 let j_plus1 = j.add(&RationalQuadratic::constant(vars, BigRational::one()));
