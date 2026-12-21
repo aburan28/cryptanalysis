@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0618Z-constr-nf",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,52 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.090543,
+      "latest": 0.090543,
+      "latest_derived": {},
+      "metric": "max_class_pair_rel_gap_12289",
+      "points": [
+        {
+          "commit": "a49069596c82",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0618Z-constr-nf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CONSTR-NF: 7 structured prime-field factor-base constructions collapse to 4 exact PGL2/sign classes on p in {12289, 65537}; all 6 negation-closed classes within +-4.62% / +-1.74% of random; split-graph +9.17% / +5.65% from O(1/B) absence of P+(-P)=O cancellations; falsifier (>=25%) did not fire; Otto audit 63/63 intact; NormalForm.lean 0 sorry [pcc:unverified]",
+          "value": 0.090543
+        }
+      ],
+      "problem": "prime-field-construction-normal-form",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.06283,
+      "latest": 0.06283,
+      "latest_derived": {},
+      "metric": "max_class_pair_rel_gap_65537",
+      "points": [
+        {
+          "commit": "a49069596c82",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": null,
+          "record": "20261221T0618Z-constr-nf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CONSTR-NF: 7 structured prime-field factor-base constructions collapse to 4 exact PGL2/sign classes on p in {12289, 65537}; all 6 negation-closed classes within +-4.62% / +-1.74% of random; split-graph +9.17% / +5.65% from O(1/B) absence of P+(-P)=O cancellations; falsifier (>=25%) did not fire; Otto audit 63/63 intact; NormalForm.lean 0 sorry [pcc:unverified]",
+          "value": 0.06283
+        }
+      ],
+      "problem": "prime-field-construction-normal-form",
+      "unit": "ratio"
     },
     {
       "better": "lower",
