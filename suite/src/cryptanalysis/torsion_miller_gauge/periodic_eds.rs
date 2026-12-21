@@ -92,11 +92,20 @@ fn block_step(
     for (slot, output) in terms.iter_mut().enumerate() {
         work.eds_recurrence_steps += 1;
         let offset = slot as i64 - 3;
-        let index = if offset >= 0 {
-            &center + BigUint::from(offset as u64)
+        let (index, negate) = if offset >= 0 {
+            (&center + BigUint::from(offset as u64), false)
         } else {
-            &center - BigUint::from((-offset) as u64)
+            let magnitude = BigUint::from((-offset) as u64);
+            if magnitude > center {
+                (&magnitude - &center, true)
+            } else {
+                (&center - magnitude, false)
+            }
         };
+        if index.is_zero() {
+            *output = ring.zero();
+            continue;
+        }
         let value = if index.is_even() {
             let i = &index >> 1usize;
             let wi = block.get(ring, &i)?;
@@ -122,7 +131,11 @@ fn block_step(
             let right = ring.mul(&wim2, &ring.mul(&wi, &ring.mul(&wi, &wi, work), work), work);
             ring.sub(&left, &right, work)
         };
-        *output = value;
+        if negate {
+            *output = ring.sub(&ring.zero(), &value, work);
+        } else {
+            *output = value;
+        }
     }
     Ok(EdsBlock { center, terms })
 }
