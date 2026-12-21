@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T0549Z-prime-l13-ml-null",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,84 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.508906,
+      "latest": 0.508906,
+      "latest_derived": {},
+      "metric": "max_real_s3_auc",
+      "points": [
+        {
+          "commit": "53c5ceda7ac9",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 72,
+          "record": "20261221T0549Z-prime-l13-ml-null",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.49363,
+            0.508906
+          ],
+          "summary": "L13 powered ML null on prime-field curve coordinates (p in {100003,131071,199999}, 431,458 affine points): 72/72 real 1_{S_3} cells <= 0.52 (range [0.4936, 0.5089], 0/72 falsifier, 0/72 Bonferroni-significant), 48/48 planted positive controls >= 0.999980, 12/12 shuffled null <= 0.5082, Otto harness refuted & audit PASS [pcc:unverified].",
+          "value": 0.508906
+        }
+      ],
+      "problem": "prime-field-ecdlp-ml-null",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.508169,
+      "latest": 0.508169,
+      "latest_derived": {},
+      "metric": "max_shuffled_null_auc",
+      "points": [
+        {
+          "commit": "53c5ceda7ac9",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 12,
+          "record": "20261221T0549Z-prime-l13-ml-null",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.495664,
+            0.508169
+          ],
+          "summary": "L13 powered ML null on prime-field curve coordinates (p in {100003,131071,199999}, 431,458 affine points): 72/72 real 1_{S_3} cells <= 0.52 (range [0.4936, 0.5089], 0/72 falsifier, 0/72 Bonferroni-significant), 48/48 planted positive controls >= 0.999980, 12/12 shuffled null <= 0.5082, Otto harness refuted & audit PASS [pcc:unverified].",
+          "value": 0.508169
+        }
+      ],
+      "problem": "prime-field-ecdlp-ml-null",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.99998,
+      "latest": 0.99998,
+      "latest_derived": {},
+      "metric": "min_planted_control_auc",
+      "points": [
+        {
+          "commit": "53c5ceda7ac9",
+          "date": "2026-12-21",
+          "derived": {},
+          "n": 48,
+          "record": "20261221T0549Z-prime-l13-ml-null",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.99998,
+            1.0
+          ],
+          "summary": "L13 powered ML null on prime-field curve coordinates (p in {100003,131071,199999}, 431,458 affine points): 72/72 real 1_{S_3} cells <= 0.52 (range [0.4936, 0.5089], 0/72 falsifier, 0/72 Bonferroni-significant), 48/48 planted positive controls >= 0.999980, 12/12 shuffled null <= 0.5082, Otto harness refuted & audit PASS [pcc:unverified].",
+          "value": 0.99998
+        }
+      ],
+      "problem": "prime-field-ecdlp-ml-null",
+      "unit": "ratio"
     },
     {
       "better": "lower",
