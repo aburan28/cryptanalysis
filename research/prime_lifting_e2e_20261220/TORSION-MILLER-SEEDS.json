@@ -1,0 +1,15 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "EXP-PRIME-TORSION-MILLER-GAUGE-20261220-V1",
+  "randomized": false,
+  "master_seed": null,
+  "seed_panel": [],
+  "replicate_ids": ["run1", "run2"],
+  "prngs": [],
+  "target_generation": "exhaustive nonzero scalars on the fixed public subgroup; scalars remain in evaluator custody",
+  "alternative_lift_control": "deterministic delta=(x+y+1) mod p; no PRNG",
+  "child_streams": [],
+  "stream_pairing": "not applicable",
+  "replay": "two complete deterministic invocations must be byte-identical; run2 is repeatability, not an independent sample",
+  "seed_width_encoding": "not applicable; no random stream is initialized"
+}

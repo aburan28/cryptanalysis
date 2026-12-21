@@ -1,0 +1,13 @@
+{
+  "schema": "prime-torsion-miller-gauge-input/v1",
+  "modulus": 7,
+  "curve_order": 13,
+  "a": 0,
+  "b": 3,
+  "generator": [1, 2],
+  "subgroup_order": 13,
+  "precisions": [1, 4],
+  "identity_fit_scalars": [2, 3],
+  "formal_control_scalar": 5,
+  "max_ring_operations": 20000000
+}
