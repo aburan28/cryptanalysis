@@ -58,8 +58,8 @@ use cryptanalysis_suite::highgenus::cantor::{Divisor, HyperellipticCurve};
 use cryptanalysis_suite::highgenus::fp::{Fe, Fp};
 use cryptanalysis_suite::highgenus::ic::{
     build_factor_base_capped, collect_relations, hasse_weil_contains, largest_prime_factor,
-    lattice_index, solve_log_mod_n, solve_log_mod_n_wide, FactorBase, IcParams, Relation,
-    DEFAULT_MAX_ENUMERATION,
+    lattice_index, solve_log_mod_n, solve_log_mod_n_wide, wide_modulus_ok, FactorBase, IcParams,
+    Relation, DEFAULT_MAX_ENUMERATION,
 };
 use cryptanalysis_suite::highgenus::poly::Poly;
 use cryptanalysis_suite::highgenus::relfile;
@@ -489,7 +489,9 @@ fn cmd_merge_order(
     instance_out: &Path,
     row_out: &Path,
 ) -> Result<(), String> {
-    let (lo, hi) = (n_bits[0], n_bits[1]);
+    let [lo, hi] = *n_bits else {
+        return Err(format!("--n-bits takes exactly lo,hi (got {n_bits:?})"));
+    };
     if lo < 3 || lo > hi || hi > 255 {
         return Err(format!(
             "--n-bits takes lo,hi with 3 <= lo <= hi <= 255 (got {lo},{hi})"
@@ -714,6 +716,12 @@ fn cmd_solve(
     let t = Instant::now();
     // N below 2^63 keeps the dense solver of earlier versions; a wider prime
     // (up to 2^256) goes to the sparse solver in 64- to 256-bit arithmetic.
+    if !wide_modulus_ok(&inst.n) {
+        return Err(format!(
+            "the planted N = {} is not a prime in 5..2^256, so there is no solve to run",
+            inst.n
+        ));
+    }
     let (sol, dim) = match inst.n.to_u64().filter(|&v| v < (1u64 << 63)) {
         Some(n64) => {
             let (x, dim) = solve_log_mod_n(&good, s.fb.len(), n64);
@@ -951,6 +959,11 @@ mod tests {
         let c = args(Some(11), None, None, none);
         for bits in [[3u32, 256], [2, 10], [30, 20]] {
             let e = cmd_merge_order(&c, &[], &bits, 1, 3, none, none).unwrap_err();
+            assert!(e.contains("--n-bits"), "{bits:?}: {e}");
+        }
+        // A wrong number of values is an error, not an index panic.
+        for bits in [&[][..], &[40][..], &[3, 20, 30][..]] {
+            let e = cmd_merge_order(&c, &[], bits, 1, 3, none, none).unwrap_err();
             assert!(e.contains("--n-bits"), "{bits:?}: {e}");
         }
     }

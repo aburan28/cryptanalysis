@@ -6,6 +6,7 @@
 //! direct count.
 
 use num_bigint::BigUint;
+use num_traits::ToPrimitive;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 
@@ -579,17 +580,39 @@ fn supersingular_picard_order_over_prime_and_quadratic_extension() {
             assert!(c2.is_identity(&c2.scalar_mul(&order2, &r)), "p {p}: h R = 0 over F_p^2");
             assert!(c2.is_identity(&c2.scalar_mul(&n, &r)), "p {p}: (p+1) R = 0 over F_p^2");
         }
-        // The exponent is exactly p + 1, not smaller: some class is not
-        // killed by (p + 1) / 2.
-        let cof = &n / 2u32;
-        let mut seen_survivor = false;
-        for _ in 0..40 {
-            let r = c2.random_element(3, &mut rng);
-            if !c2.is_identity(&c2.scalar_mul(&cof, &r)) {
-                seen_survivor = true;
-                break;
+        // The exponent is exactly p + 1, not smaller: for every prime q
+        // dividing p + 1 some class is not killed by (p + 1) / q, so no
+        // proper divisor of p + 1 annihilates the group.
+        let n64 = n.to_u64().unwrap();
+        let mut rest = n64;
+        let mut primes = Vec::new();
+        let mut q = 2u64;
+        while q * q <= rest {
+            if rest % q == 0 {
+                primes.push(q);
+                while rest % q == 0 {
+                    rest /= q;
+                }
             }
+            q += 1;
         }
-        assert!(seen_survivor, "p {p}: exponent of Jac(F_p^2) is exactly p + 1, not smaller");
+        if rest > 1 {
+            primes.push(rest);
+        }
+        for q in primes {
+            let cof = &n / q;
+            let mut seen_survivor = false;
+            for _ in 0..60 {
+                let r = c2.random_element(3, &mut rng);
+                if !c2.is_identity(&c2.scalar_mul(&cof, &r)) {
+                    seen_survivor = true;
+                    break;
+                }
+            }
+            assert!(
+                seen_survivor,
+                "p {p}: exponent of Jac(F_p^2) is exactly p + 1; (p+1)/{q} kills every sampled class"
+            );
+        }
     }
 }
