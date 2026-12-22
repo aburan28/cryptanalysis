@@ -1,0 +1,7 @@
+# Negative-results ledger: uniform k-pinned L(7O) sampling
+
+Entry `prime-m6-rr-pinned-20261222`, 2026-12-22 UTC, PR #3266. Mechanism: choose a uniform k-subset of distinct base points, `1<=k<=5`, then a uniform projective function in `L(7O)` through that subset and `-Q`; test the remaining base for six-distinct full-point zeros. Coordinate-only Q, uniform full-group natural-source law. [pcc:unverified]
+
+**Exact failure term:** `p_rel=M_eligible*C(6,k)/(r*C(N,k)*T_k)` with `T_k=(p^(6-k)-1)/(p-1)`. At `N=Theta(r^(1/6))`, `p=Theta(r)`, `p_rel=O(r^(-5+5k/6))`; even at one Fp operation per draw, `N/p_rel=Omega(r^(31/6-5k/6))`. The optimal member `k=5` costs `Omega(r)` in this optimistic component boundary, versus `r^(1/2)` rho scale. Direct measured interpolation/base evaluation costs 693–965 Fp M+S+A per k=5 trial on the four toy rungs, with additional setup and verification accounted separately. No full solver was built. [pcc:unverified]
+
+The [frozen protocol](PROTOCOL.md), [20 source-linked rows](results.jsonl), [independent Sage census/rank replay](sage_audit.jsonl), [report](REPORT.md), and [PDF graph](REPORT.pdf) retain the exact evidence. One local preliminary run started before the required checkpoint push; the final deterministic run and Sage audit followed a successful checkpoint push/gate. This process lapse does not change the exact law and is retained for audit. The negative applies only to uniform partial pinning, not adaptive witness-biased selection or implicit indexing. [pcc:unverified]

@@ -161,3 +161,5 @@ experiments/chained-transfer-lp-presentation-01/evidence/whole-compiler-source-s
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-checkout-help.txt -whitespace
 
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-sparse-checkout-help.txt -whitespace
+research/prime_m6_rr_pinned_20261222/*.pdf binary
+research/prime_m6_rr_pinned_20261222/*.svg -whitespace
