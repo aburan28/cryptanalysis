@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0701Z-ewalk-nonaut-equiv",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -2095,6 +2095,144 @@
       ],
       "problem": "ecdlp:zhang-table-denominators",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.487,
+      "latest": 0.487,
+      "latest_derived": {},
+      "metric": "j0_p16411_aut6_ops_ratio",
+      "points": [
+        {
+          "commit": "f1fb2d585ce5",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T0701Z-ewalk-nonaut-equiv",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "EWALK-NONAUT-EQUIV-20261222: obstruction confirmed (0/3 primes p>=4099 triggered Part A or Part B falsifier; h=48 charged ops 48.49x-82.83x worse; j=0 Aut(E) control 0.487x-0.554x)",
+          "value": 0.487
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 82.83,
+      "latest": 82.83,
+      "latest_derived": {},
+      "metric": "p16411_h48_ops_ratio",
+      "points": [
+        {
+          "commit": "f1fb2d585ce5",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T0701Z-ewalk-nonaut-equiv",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "EWALK-NONAUT-EQUIV-20261222: obstruction confirmed (0/3 primes p>=4099 triggered Part A or Part B falsifier; h=48 charged ops 48.49x-82.83x worse; j=0 Aut(E) control 0.487x-0.554x)",
+          "value": 82.83
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 48.49,
+      "latest": 48.49,
+      "latest_derived": {},
+      "metric": "p4099_h48_ops_ratio",
+      "points": [
+        {
+          "commit": "f1fb2d585ce5",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T0701Z-ewalk-nonaut-equiv",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "EWALK-NONAUT-EQUIV-20261222: obstruction confirmed (0/3 primes p>=4099 triggered Part A or Part B falsifier; h=48 charged ops 48.49x-82.83x worse; j=0 Aut(E) control 0.487x-0.554x)",
+          "value": 48.49
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 79.42,
+      "latest": 79.42,
+      "latest_derived": {},
+      "metric": "p65537_h40_ops_ratio",
+      "points": [
+        {
+          "commit": "f1fb2d585ce5",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T0701Z-ewalk-nonaut-equiv",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "EWALK-NONAUT-EQUIV-20261222: obstruction confirmed (0/3 primes p>=4099 triggered Part A or Part B falsifier; h=48 charged ops 48.49x-82.83x worse; j=0 Aut(E) control 0.487x-0.554x)",
+          "value": 79.42
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 74.59,
+      "latest": 74.59,
+      "latest_derived": {},
+      "metric": "p65537_h48_ops_ratio",
+      "points": [
+        {
+          "commit": "f1fb2d585ce5",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T0701Z-ewalk-nonaut-equiv",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "EWALK-NONAUT-EQUIV-20261222: obstruction confirmed (0/3 primes p>=4099 triggered Part A or Part B falsifier; h=48 charged ops 48.49x-82.83x worse; j=0 Aut(E) control 0.487x-0.554x)",
+          "value": 74.59
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.806,
+      "latest": 0.806,
+      "latest_derived": {},
+      "metric": "part_b_min_nonaut_vr",
+      "points": [
+        {
+          "commit": "f1fb2d585ce5",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0701Z-ewalk-nonaut-equiv",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "EWALK-NONAUT-EQUIV-20261222: obstruction confirmed (0/3 primes p>=4099 triggered Part A or Part B falsifier; h=48 charged ops 48.49x-82.83x worse; j=0 Aut(E) control 0.487x-0.554x)",
+          "value": 0.806
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "ratio"
     },
     {
       "better": "higher",
