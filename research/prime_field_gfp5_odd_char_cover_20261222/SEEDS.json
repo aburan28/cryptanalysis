@@ -1,0 +1,26 @@
+{
+  "experiment_id": "GFP5-ODD-CHAR-COVER-20261222",
+  "frozen_at": "2026-12-22",
+  "part_a": {
+    "primes": [7, 11, 13, 17, 19],
+    "non_subfield_curves_per_prime": 20,
+    "planted_subfield_curves_per_prime": 4,
+    "seed_non_subfield": 2026122201,
+    "seed_planted_subfield": 2026122202
+  },
+  "part_b": {
+    "primes": [5, 7, 11],
+    "targets_per_prime_per_stream": 5,
+    "split_probe_samples": 1000,
+    "seed_curve_search": 2026122203,
+    "seed_stream_a": 2026122204,
+    "seed_stream_a_prime": 2026122205,
+    "seed_split_probe": 2026122206,
+    "seed_planted_control": 2026122207
+  },
+  "part_c": {
+    "target_prime_expr": "2^64 - 2^32 + 1",
+    "target_prime": 18446744069414584321,
+    "rho_exp_bits": 160.0
+  }
+}
