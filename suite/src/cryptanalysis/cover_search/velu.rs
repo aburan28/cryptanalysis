@@ -5,10 +5,14 @@
 //! DLP transfers along any `K`-rational isogeny, so the search walks the
 //! isogeny graph: 2-isogenies from `K`-rational 2-torsion (roots of the
 //! cubic), odd `ℓ`-isogenies from `K`-rational kernel polynomials, i.e.
-//! degree-`(ℓ−1)/2` factors of the `ℓ`-division polynomial `f_ℓ` (for
-//! `ℓ = 3` every root; for `ℓ ≥ 5` the irreducible factors of that degree,
-//! which are exactly the kernels whose points' `x`-coordinates are not
-//! individually rational). `#E' = #E` is checked when counting is cheap.
+//! degree-`(ℓ−1)/2` kernel polynomials dividing the `ℓ`-division polynomial
+//! `f_ℓ`. A `K`-rational kernel polynomial is a product of irreducible
+//! factors of `f_ℓ` of total degree `(ℓ−1)/2`, but not every such product is
+//! one (a Galois orbit of `x`-coordinates can straddle several subgroups),
+//! so each candidate is checked for closure under the doubling map
+//! `x ↦ x(2P)`; for `ℓ ∈ {3, 5, 7}` the doubling orbit of a point meets
+//! every `±` pair of its subgroup, so closure characterises the kernels.
+//! `#E' = #E` is checked in the tests.
 
 use serde::Serialize;
 
@@ -149,6 +153,83 @@ pub fn odd_isogenous(cubic: &Poly, h: &Poly, f: &Fp) -> Option<Poly> {
     out.is_squarefree(f).then_some(out)
 }
 
+/// Whether the monic `h` is the kernel polynomial of a `K`-rational
+/// subgroup of odd prime order `ℓ ∈ {3, 5, 7}`: `h | f_ℓ` and the roots of
+/// `h` are closed under `x ↦ x(2P) = x − f_3(x)/(4F(x))`, i.e.
+/// `h(N/D) · D^{deg h} ≡ 0 (mod h)` with `N = 4xF − f_3`, `D = 4F`.
+pub fn is_kernel_polynomial(cubic: &Poly, h: &Poly, ell: u32, f: &Fp) -> bool {
+    let Some(d) = h.degree() else {
+        return false;
+    };
+    if d != (ell as usize - 1) / 2 || !matches!(ell, 3 | 5 | 7) {
+        return false;
+    }
+    let fs = division_polys(cubic, f, ell as usize);
+    if !fs[ell as usize].rem(h, f).is_zero() {
+        return false;
+    }
+    let four_f = cubic.mul_scalar(f.reduce_u64(4), f);
+    let num = Poly::x().mul(&four_f, f).sub(&fs[3], f);
+    let den = four_f;
+    // Σ h_i N^i D^{d−i} mod h.
+    let mut acc = Poly::zero();
+    let mut num_pow = Poly::one();
+    let mut den_pows = vec![Poly::one()];
+    for _ in 0..d {
+        let next = den_pows.last().unwrap().mul(&den, f).rem(h, f);
+        den_pows.push(next);
+    }
+    for i in 0..=d {
+        let term = num_pow
+            .mul(&den_pows[d - i], f)
+            .mul_scalar(h.coeff(i), f)
+            .rem(h, f);
+        acc = acc.add(&term, f);
+        num_pow = num_pow.mul(&num, f).rem(h, f);
+    }
+    acc.rem(h, f).is_zero()
+}
+
+/// Every `K`-rational kernel polynomial of degree `(ℓ−1)/2` dividing `f_ℓ`:
+/// products of irreducible factors of total degree `(ℓ−1)/2` that pass
+/// [`is_kernel_polynomial`].
+pub fn kernel_polynomials(
+    cubic: &Poly,
+    ell: u32,
+    f: &Fp,
+    rng: &mut impl rand::RngCore,
+) -> Vec<Poly> {
+    let fs = division_polys(cubic, f, ell as usize);
+    let want = (ell as usize - 1) / 2;
+    let mut factors: Vec<Poly> = Vec::new();
+    for (h, mult) in fs[ell as usize].factor(f, rng) {
+        let h = h.monic(f);
+        for _ in 0..mult {
+            factors.push(h.clone());
+        }
+    }
+    factors.retain(|h| h.degree().is_some_and(|d| d >= 1 && d <= want));
+    // Subsets of total degree `want` (small: at most C(24, 3) for ℓ = 7).
+    let mut out: Vec<Poly> = Vec::new();
+    let m = factors.len();
+    let mut stack: Vec<(usize, usize, Poly)> = vec![(0, 0, Poly::one())];
+    while let Some((start, deg, prod)) = stack.pop() {
+        if deg == want {
+            if is_kernel_polynomial(cubic, &prod, ell, f) && !out.contains(&prod) {
+                out.push(prod);
+            }
+            continue;
+        }
+        for i in start..m {
+            let di = factors[i].degree().unwrap_or(0);
+            if deg + di <= want {
+                stack.push((i + 1, deg + di, prod.mul(&factors[i], f)));
+            }
+        }
+    }
+    out
+}
+
 /// One step in the isogeny graph.
 #[derive(Clone, Debug, Serialize)]
 pub struct IsogenyStep {
@@ -187,14 +268,7 @@ pub fn neighbours(
                 }
             }
             3 | 5 | 7 => {
-                let fs = division_polys(cubic, f, ell as usize);
-                let f_ell = &fs[ell as usize];
-                let want = (ell as usize - 1) / 2;
-                let factors = f_ell.factor(f, rng);
-                for (h, _mult) in factors {
-                    if h.degree() != Some(want) {
-                        continue;
-                    }
+                for h in kernel_polynomials(cubic, ell, f, rng) {
                     if let Some(e_iso) = odd_isogenous(cubic, &h, f) {
                         out.push((
                             IsogenyStep {
@@ -235,6 +309,7 @@ pub fn j_invariant(cubic: &Poly, f: &Fp) -> Option<Fe> {
 mod tests {
     use super::*;
     use crate::cryptanalysis::cover_search::EllipticInput;
+    use num_traits::Zero;
 
     #[test]
     fn division_polynomial_degrees() {
@@ -280,6 +355,65 @@ mod tests {
             let e4 = EllipticInput::from_poly(*f, c).unwrap();
             assert_eq!(e4.order(1 << 20).unwrap(), n3);
         }
+    }
+
+    #[test]
+    fn rational_five_torsion_kernel_is_found_from_linear_factors() {
+        // Tate normal form with b = c = t: y² + (1−t)xy − t y = x³ − t x² has
+        // the rational 5-torsion point (0, 0); completing the square gives
+        // y² = x³ − t x² + ((1−t)x − t)²/4. Its kernel polynomial is a product
+        // of two linear factors of f_5, which a degree filter alone misses.
+        let f = Fp::new(101).unwrap();
+        let t = f.element(7);
+        let half = f.inv(f.reduce_u64(2)).unwrap();
+        let lin = Poly::from_fe(vec![f.neg(t), f.sub(Fe::ONE, t)], &f); // (1−t)x − t
+        let sq = lin.mul(&lin, &f).mul_scalar(f.mul(half, half), &f);
+        let cubic = Poly::from_fe(vec![Fe::ZERO, Fe::ZERO, f.neg(t), Fe::ONE], &f).add(&sq, &f);
+        let e = EllipticInput::from_poly(f, cubic.clone()).unwrap();
+        let n_e = e.order(1 << 20).unwrap();
+        assert!((&n_e % 5u32).is_zero(), "rational 5-torsion: {n_e}");
+        let mut rng = rand::rngs::OsRng;
+        let kernels = kernel_polynomials(&cubic, 5, &f, &mut rng);
+        assert!(
+            !kernels.is_empty(),
+            "the subgroup <(0,0)> has a rational kernel polynomial"
+        );
+        for h in &kernels {
+            assert!(is_kernel_polynomial(&cubic, h, 5, &f));
+            let roots = h.roots(&f);
+            assert_eq!(
+                roots.len(),
+                2,
+                "both x-coordinates of <(0,0)> are rational: {h:?}"
+            );
+            assert!(roots.contains(&Fe::ZERO));
+            let e2 = EllipticInput::from_poly(f, odd_isogenous(&cubic, h, &f).unwrap()).unwrap();
+            assert_eq!(e2.order(1 << 20).unwrap(), n_e);
+        }
+        // Negative control: a degree-2 product of f_5 factors that is not a
+        // subgroup fails the doubling closure.
+        let fs = division_polys(&cubic, &f, 5);
+        let factors: Vec<Poly> = fs[5]
+            .factor(&f, &mut rng)
+            .into_iter()
+            .map(|(h, _)| h.monic(&f))
+            .collect();
+        let lin_factors: Vec<&Poly> = factors.iter().filter(|h| h.degree() == Some(1)).collect();
+        let mut rejected = 0;
+        for i in 0..lin_factors.len() {
+            for j in (i + 1)..lin_factors.len() {
+                let prod = lin_factors[i].mul(lin_factors[j], &f);
+                if !kernels.contains(&prod) {
+                    assert!(!is_kernel_polynomial(&cubic, &prod, 5, &f));
+                    rejected += 1;
+                }
+            }
+        }
+        assert!(
+            rejected >= 1 || lin_factors.len() <= 2,
+            "{} linear factors",
+            lin_factors.len()
+        );
     }
 
     #[test]

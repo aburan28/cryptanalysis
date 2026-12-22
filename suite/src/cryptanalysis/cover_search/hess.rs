@@ -221,9 +221,11 @@ fn cocycle_product(nu: &Mobius, f: &Fp, q: u64, n: u32) -> Mobius {
 }
 
 /// Rescale `ν` so that the cocycle product is exactly the identity:
-/// find `c ∈ K` with `N_{K/F_q}(c) · λ = 1` (`λ ∈ F_q^*`, so `c` exists;
-/// a pseudo-random walk over `K^*` hits one with probability `1/(q−1)`
-/// per trial).
+/// find `c ∈ K` with `N_{K/F_q}(c) · λ = 1` (`λ ∈ F_q^*`). When
+/// `gcd(n, q−1) = 1` take `c ∈ F_q` with `c^n = λ^{-1}` directly; otherwise
+/// a pseudo-random walk over `K^*` hits a preimage with probability
+/// `1/(q−1)` per trial, and `None` after the cap means the candidate is
+/// dropped (counted by the caller).
 fn make_exact_cocycle(nu: &Mobius, lambda: Fe, f: &Fp, q: u64, n: u32) -> Option<Mobius> {
     if lambda == Fe::ONE {
         return Some(*nu);
@@ -231,9 +233,17 @@ fn make_exact_cocycle(nu: &Mobius, lambda: Fe, f: &Fp, q: u64, n: u32) -> Option
     let lambda_inv = f.inv(lambda)?;
     let qn = f.q_u64()?;
     let norm_exp = (qn - 1) / (q - 1);
-    let _ = n;
+    let n64 = u64::from(n);
+    if gcd_u64(n64, q - 1) == 1 {
+        // c = λ^{-1/n} in F_q: exponent n^{-1} mod (q − 1).
+        let e = mod_inverse(n64, q - 1)?;
+        let c = f.pow(lambda_inv, e);
+        if f.pow(c, norm_exp) == lambda_inv {
+            return Some(nu.scale(c, f));
+        }
+    }
     let mut state: u64 = 0x9e37_79b9_7f4a_7c15;
-    let cap = (1u64 << 16).min(qn.saturating_mul(4));
+    let cap = (1u64 << 18).min(qn.saturating_mul(4));
     for _ in 0..cap {
         state ^= state << 13;
         state ^= state >> 7;
@@ -245,6 +255,29 @@ fn make_exact_cocycle(nu: &Mobius, lambda: Fe, f: &Fp, q: u64, n: u32) -> Option
         }
     }
     None
+}
+
+fn gcd_u64(a: u64, b: u64) -> u64 {
+    if b == 0 {
+        a
+    } else {
+        gcd_u64(b, a % b)
+    }
+}
+
+/// `a^{-1} mod m` by the extended Euclidean algorithm.
+fn mod_inverse(a: u64, m: u64) -> Option<u64> {
+    let (mut old_r, mut r) = (i128::from(a), i128::from(m));
+    let (mut old_s, mut s) = (1i128, 0i128);
+    while r != 0 {
+        let qt = old_r / r;
+        (old_r, r) = (r, old_r - qt * r);
+        (old_s, s) = (s, old_s - qt * s);
+    }
+    if old_r != 1 {
+        return None;
+    }
+    Some(old_s.rem_euclid(i128::from(m)) as u64)
 }
 
 /// Lang's theorem: `θ` with `σ(θ) = ν θ` for an exact cocycle `ν`.
@@ -405,30 +438,43 @@ pub fn candidate_cocycles(
     (out, note)
 }
 
+/// What became of one cocycle candidate.
+#[derive(Clone, Debug)]
+pub enum CocycleOutcome {
+    /// `σ^{n−1}(ν)⋯ν` is not scalar: not a cocycle.
+    NotCocycle,
+    /// The norm equation for the exact rescaling was not solved within the
+    /// trial cap (large `q` with `gcd(n, q−1) > 1`); the candidate is dropped.
+    NormUnsolved,
+    /// Lang's equation was not solved or the base model is degenerate.
+    Degenerate,
+    /// `(θ, G)` with `G = den(θ)⁴ F(θ(x'))` squarefree of degree 3 or 4.
+    Model(Mobius, Poly),
+}
+
 /// For a cocycle candidate, the base model it induces: checks the cocycle
-/// condition, rescales, solves for `θ`, and returns `(θ, G)` with
-/// `G = den(θ)⁴ F(θ(x'))` squarefree of degree 3 or 4.
+/// condition, rescales, solves for `θ`, and builds `G`.
 pub fn base_model_for_cocycle(
     cubic: &Poly,
     nu: &Mobius,
     f: &Fp,
     q: u64,
     n: u32,
-) -> Result<Option<(Mobius, Poly)>, HgError> {
+) -> Result<CocycleOutcome, HgError> {
     let prod = cocycle_product(nu, f, q, n);
     if !prod.is_scalar() {
-        return Ok(None);
+        return Ok(CocycleOutcome::NotCocycle);
     }
     let Some(exact) = make_exact_cocycle(nu, prod.a, f, q, n) else {
-        return Ok(None);
+        return Ok(CocycleOutcome::NormUnsolved);
     };
     let Some(theta) = lang_solution(&exact, f, q, n) else {
-        return Ok(None);
+        return Ok(CocycleOutcome::Degenerate);
     };
     let g = transformed_model(cubic, &theta, f);
     match g.degree() {
-        Some(3) | Some(4) if g.is_squarefree(f) => Ok(Some((theta, g))),
-        _ => Ok(None),
+        Some(3) | Some(4) if g.is_squarefree(f) => Ok(CocycleOutcome::Model(theta, g)),
+        _ => Ok(CocycleOutcome::Degenerate),
     }
 }
 
@@ -476,6 +522,23 @@ mod tests {
         let exact = make_exact_cocycle(&nu, prod.a, &f, q, 3).unwrap();
         let theta = lang_solution(&exact, &f, q, 3).unwrap();
         assert_eq!(theta.frobenius(&f, q), exact.compose(&theta, &f));
+    }
+
+    #[test]
+    fn norm_equation_solved_directly_when_n_is_prime_to_q_minus_one() {
+        // F_{7^3} over F_7: gcd(3, 6) = 3, so the walk is used; F_{5^3}:
+        // gcd(3, 4) = 1, the direct n-th root. Both must give an exact cocycle.
+        for (p, q) in [(7u64, 7u64), (5, 5)] {
+            let f = Fp::new_ext(&BigUint::from(p), 3).unwrap();
+            let lambda = f.element(p - 1); // an element of F_q^* ⊂ K
+            let nu = Mobius::identity().scale(f.element(2), &f);
+            let scaled = make_exact_cocycle(&nu, lambda, &f, q, 3).unwrap();
+            let c = f.div(scaled.a, nu.a).unwrap();
+            let norm_exp = (p.pow(3) - 1) / (q - 1);
+            assert_eq!(f.mul(f.pow(c, norm_exp), lambda), Fe::ONE);
+        }
+        assert_eq!(mod_inverse(3, 4), Some(3));
+        assert_eq!(mod_inverse(3, 6), None);
     }
 
     #[test]

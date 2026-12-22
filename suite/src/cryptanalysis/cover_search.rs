@@ -87,7 +87,7 @@ pub mod hess;
 pub mod twisted;
 pub mod velu;
 
-pub use hess::{Mobius, MobiusRow};
+pub use hess::{CocycleOutcome, Mobius, MobiusRow};
 pub use twisted::TwistedCounts;
 pub use velu::IsogenyStep;
 
@@ -819,13 +819,21 @@ pub fn kummer_descent_poly(
     let mut l_known = true;
     let mut genus_sum = 0u32;
     for (v, (cls, mask)) in &core.classes {
+        // `cls` is the monic (geometric) class; the quotient curve over `K`
+        // keeps the constant: `∏_{i∈S} lc(G_i)`, a nonsquare of which is a
+        // quadratic twist that changes `L_{H_χ/K}` (irrelevant to the genus).
+        let lc = (0..core.conjugates.len())
+            .filter(|i| mask & (1 << i) != 0)
+            .fold(Fe::ONE, |acc, i| f.mul(acc, core.conjugates[i].leading()));
+        let cls = &cls.mul_scalar(lc, f);
         let deg = cls.degree().unwrap_or(0);
         let g_chi = hyperelliptic_genus(deg);
         genus_sum += g_chi;
         // σ permutes the class group and σ^n = id, so the orbit closes within n.
         let mut orbit = 1u32;
+        let cls_monic = cls.monic(f);
         let mut cur = sigma_class(cls);
-        while &cur != cls && orbit <= n {
+        while cur != cls_monic && orbit <= n {
             cur = sigma_class(&cur);
             orbit += 1;
         }
@@ -978,9 +986,15 @@ pub fn mobius_search(
     let (cands, note) = hess::candidate_cocycles(&e_in.cubic, f, q, max_candidates.max(1));
     let mut rows = Vec::new();
     let mut best: Option<(u32, Poly, String)> = None;
+    let mut norm_unsolved = 0usize;
     for (nu, ids) in cands {
-        let Some((theta, g)) = hess::base_model_for_cocycle(&e_in.cubic, &nu, f, q, n)? else {
-            continue;
+        let (theta, g) = match hess::base_model_for_cocycle(&e_in.cubic, &nu, f, q, n)? {
+            CocycleOutcome::Model(theta, g) => (theta, g),
+            CocycleOutcome::NormUnsolved => {
+                norm_unsolved += 1;
+                continue;
+            }
+            _ => continue,
         };
         let core = kummer_core_poly(f, &g, n)?;
         let row = MobiusRow {
@@ -1025,6 +1039,11 @@ pub fn mobius_search(
             if subfield_input {
                 d.notes.push(
                     "input curve is defined over a proper subfield: this x-function covers E(K), a larger group than the input's E over the subfield",
+                );
+            }
+            if norm_unsolved > 0 {
+                d.notes.push(
+                    "some Möbius cocycle candidates were dropped: the norm equation for the exact rescaling was not solved within the trial cap",
                 );
             }
             Some(d)
@@ -1100,7 +1119,9 @@ pub fn isogeny_search(
                 if mobius > 0 {
                     let (cands, _) = hess::candidate_cocycles(&c2, f, q, mobius);
                     for (nu, _) in cands {
-                        if let Some((theta, g)) = hess::base_model_for_cocycle(&c2, &nu, f, q, n)? {
+                        if let CocycleOutcome::Model(theta, g) =
+                            hess::base_model_for_cocycle(&c2, &nu, f, q, n)?
+                        {
                             let cg = kummer_core_poly(f, &g, n)?.genus;
                             mobius_genus = Some(mobius_genus.map_or(cg, |m: u32| m.min(cg)));
                             cand.push((
@@ -1983,5 +2004,41 @@ mod tests {
         assert!(d.x_function.starts_with("mobius"));
         assert_eq!(d.base_degree, 4);
         assert!(d.kani_rosen_consistent);
+        // With the L-polynomial checks on: the quartic base model has a
+        // nonsquare leading coefficient, so the genus-1 quotients are only
+        // E up to the constant; keeping it, L_{C'/K} = L_E^3 and the twisted
+        // L_{C/F_q} = L_E(T^3) lifts to it. (This caught the monic-class
+        // twist bug.)
+        let r = search(
+            &e,
+            SearchOptions {
+                genus_max: 60,
+                mode: Mode::Descent,
+                first_only: true,
+                shifts: 0,
+                mobius: 2048,
+                isogeny_max_prime: 3,
+                isogeny_depth: 2,
+                max_work: 100_000_000,
+            },
+        )
+        .unwrap();
+        let d = &r.descents[0];
+        assert_eq!(d.genus, 3);
+        assert_eq!(d.res_e_divides, Some(true), "{:?}", d.l_poly_c_over_k);
+        assert_eq!(d.res_e_divides_fq, Some(true));
+        assert_eq!(
+            d.l_poly_k_consistent,
+            Some(true),
+            "{:?} vs {:?}",
+            d.l_poly_c_over_fq,
+            d.l_poly_c_over_k
+        );
+        assert!(
+            d.quotients
+                .iter()
+                .any(|q| q.rhs.last().is_some_and(|lc| lc != "0x1")),
+            "a non-monic quotient model is present"
+        );
     }
 }

@@ -168,16 +168,20 @@ pub fn descended_l_poly(
         .ok_or(HgError::Unsupported("p must fit u64"))?;
     let k_deg = k_field.degree();
     let e_base = k_deg / n; // q = p^{e_base}
-                            // Work estimate: Σ_j |B_j| where B_j = F_{q^{lcm(n,j)}}.
+                            // Work estimate: Σ_j q^j elements enumerated (each with O(n) field
+                            // operations in B_j = F_{q^{lcm(n,j)}}, which must fit in u64).
     let mut work: u128 = 0;
     for j in 1..=genus {
         let l = lcm(n, j);
         let digits = u128::from(e_base) * u128::from(l);
-        let size = (p as u128).checked_pow(digits as u32);
-        match size {
-            Some(s) if s <= max_work => work += s,
-            _ => return Ok(None),
+        if (p as u128)
+            .checked_pow(digits as u32)
+            .is_none_or(|s| s > u128::from(u64::MAX))
+        {
+            return Ok(None);
         }
+        let qj = (p as u128).pow(e_base * j);
+        work += qj;
         if work > max_work {
             return Ok(None);
         }
@@ -218,12 +222,16 @@ pub fn descended_l_poly(
         let half = (qj - 1) / 2;
         let b_size = b_field.q_u64().ok_or(HgError::Unsupported("B too large"))?;
         let mut total: u64 = 0;
-        // Finite x₀ ∈ F_{q^j} ⊂ B.
-        for idx in 0..b_size {
-            let x0 = b_field.element(idx);
-            if b_size != qj && b_field.pow(x0, qj) != x0 {
-                continue;
-            }
+        // Finite x₀ ∈ F_{q^j} ⊂ B, enumerated through an F_p-basis of the
+        // subfield (O(q^j), not O(|B|)).
+        let subfield: Vec<Fe> = if b_size == qj {
+            (0..b_size).map(|i| b_field.element(i)).collect()
+        } else {
+            subfield_elements(&b_field, p, qj).ok_or(HgError::BadCurve(
+                "could not build an F_p-basis of F_{q^j} inside B",
+            ))?
+        };
+        for x0 in subfield {
             let vals: Vec<Fe> = polys.iter().map(|c| c.eval(x0, &b_field)).collect();
             let dvals: Vec<Fe> = derivs.iter().map(|c| c.eval(x0, &b_field)).collect();
             match local_factor(&b_field, half, &vals, &dvals, &cyc) {
@@ -260,6 +268,118 @@ pub fn descended_l_poly(
     }))
 }
 
+/// The elements of the subfield `F_{qj} ⊂ B` (`qj = q^j`), from an
+/// `F_p`-basis made of traces `Tr_{B/F_{qj}}(t^i)` of the basis monomials of
+/// `B`: the trace is `F_p`-linear onto the subfield, so the traces span it;
+/// Gaussian elimination over `F_p` on the digit vectors picks a basis.
+fn subfield_elements(b: &Fp, p: u64, qj: u64) -> Option<Vec<Fe>> {
+    let deg_b = b.degree() as usize;
+    let b_size = b.q_u64()?;
+    // [B : F_{qj}] and the subfield's F_p-dimension.
+    let mut ratio = 0u32;
+    let mut acc = qj as u128;
+    while acc <= b_size as u128 {
+        ratio += 1;
+        if acc == b_size as u128 {
+            break;
+        }
+        acc *= qj as u128;
+    }
+    if acc != b_size as u128 || ratio == 0 {
+        return None;
+    }
+    let dim = deg_b / ratio as usize;
+    let trace = |z: Fe| -> Fe {
+        let mut t = z;
+        let mut pw = z;
+        for _ in 1..ratio {
+            pw = b.pow(pw, qj);
+            t = b.add(t, pw);
+        }
+        t
+    };
+    let digits = |z: Fe| -> Vec<u64> {
+        let mut idx = b.index(z);
+        (0..deg_b)
+            .map(|_| {
+                let d = idx % p;
+                idx /= p;
+                d
+            })
+            .collect()
+    };
+    // Row-reduce the trace vectors over F_p, keeping the originating elements.
+    let mut rows: Vec<(Vec<u64>, Fe)> = Vec::new(); // reduced digit vector, element
+    let mut pivots: Vec<usize> = Vec::new();
+    let inv_mod = |a: u64| -> u64 {
+        // p prime: a^{p-2}
+        let mut r = 1u128;
+        let mut base = a as u128 % p as u128;
+        let mut e = p - 2;
+        while e > 0 {
+            if e & 1 == 1 {
+                r = r * base % p as u128;
+            }
+            base = base * base % p as u128;
+            e >>= 1;
+        }
+        r as u64
+    };
+    let mut basis: Vec<Fe> = Vec::new();
+    for i in 0..deg_b {
+        if basis.len() == dim {
+            break;
+        }
+        let z = trace(b.element(p.pow(i as u32)));
+        let mut v = digits(z);
+        for (r, (rv, _)) in rows.iter().enumerate() {
+            let c = v[pivots[r]];
+            if c != 0 {
+                for k in 0..deg_b {
+                    v[k] = (v[k] + p - (c as u128 * rv[k] as u128 % p as u128) as u64) % p;
+                }
+            }
+        }
+        if let Some(piv) = v.iter().position(|&d| d != 0) {
+            let inv = inv_mod(v[piv]);
+            for d in v.iter_mut() {
+                *d = (*d as u128 * inv as u128 % p as u128) as u64;
+            }
+            rows.push((v, z));
+            pivots.push(piv);
+            basis.push(z);
+        }
+    }
+    if basis.len() != dim {
+        return None;
+    }
+    // All F_p-combinations.
+    let mut out = Vec::with_capacity(qj as usize);
+    let mut coeffs = vec![0u64; dim];
+    loop {
+        let mut z = Fe::ZERO;
+        for (c, bz) in coeffs.iter().zip(&basis) {
+            if *c != 0 {
+                z = b.add(z, b.mul(b.element(*c), *bz));
+            }
+        }
+        out.push(z);
+        let mut k = 0;
+        loop {
+            if k == dim {
+                return Some(out);
+            }
+            coeffs[k] += 1;
+            if coeffs[k] == p {
+                coeffs[k] = 0;
+                k += 1;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
 fn gcd(a: u32, b: u32) -> u32 {
     if b == 0 {
         a
@@ -293,6 +413,23 @@ mod tests {
         assert_eq!(cycles(3, 1), vec![vec![0, 1, 2]]);
         assert_eq!(cycles(3, 3), vec![vec![0], vec![1], vec![2]]);
         assert_eq!(cycles(4, 2), vec![vec![0, 2], vec![1, 3]]);
+    }
+
+    #[test]
+    fn subfield_enumeration_is_the_fixed_field_of_frobenius() {
+        // F_{7^2} inside F_{7^6}: 49 distinct elements, all fixed by x ↦ x^49.
+        let b = Fp::new_ext(&num_bigint::BigUint::from(7u64), 6).unwrap();
+        let els = subfield_elements(&b, 7, 49).unwrap();
+        assert_eq!(els.len(), 49);
+        let set: std::collections::HashSet<u64> = els.iter().map(|&e| b.index(e)).collect();
+        assert_eq!(set.len(), 49);
+        for &e in &els {
+            assert_eq!(b.pow(e, 49), e);
+        }
+        // F_{7^3} inside F_{7^6}.
+        let els = subfield_elements(&b, 7, 343).unwrap();
+        assert_eq!(els.len(), 343);
+        assert!(els.iter().all(|&e| b.pow(e, 343) == e));
     }
 
     #[test]
