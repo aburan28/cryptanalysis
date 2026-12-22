@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Port the SAC 2020 ECC2K-130 Rust factor-base and relation experiments from certicom-ecc-challenges into the cryptanalysis suite, audit overlap and evidence, and retire the misplaced PR (Codex, started 2026-12-21, branch codex/sac2020-ecc2k130-port-20261221) [pcc:unverified]
 - [x] Prove the split group structure and conjugation laws for normalized six-vector transformations (Codex, started 2026-12-12, branch codex/chebyshev-effective-group, PR #2650, follows #2649).
 - [x] Normalize six-vector transformations and count distinct fixing maps in Lean (Codex, started 2026-12-12, branch codex/chebyshev-effective-tuples, PR #2649, follows #2648).
 - [x] Classify equal orbit sizes across weights for Klein and matching actions in Lean (Codex, started 2026-12-12, branch codex/chebyshev-size-coincidences, PR #2648, follows #2647).
