@@ -20,6 +20,6 @@ Both `lhw_mitm_reference` and `lhw_polymem_rho` should use fewer median steps an
 Re-running `(m=20, w=5)` with the identical seed schedule produces zero differences in recovered scalars, step counts, restarts, same-side collisions, peak memory entries, and `F_p` op counts.
 
 ## P6 — Formal Lean 4 Bounds
-Zero-dependency Lean 4 (`leanprover/lean4:v4.34.1`, `0 sorry`, standard axioms only) proves:
+Zero-dependency Lean 4 (`leanprover/lean4:v4.34.1`, `0 sorry`, standard axioms only) proves `[pcc:unverified]`:
 1. Split-weight binomial bound: `C(m_1, w_1) * C(m_2, w_2) <= C(m_1 + m_2, w_1 + w_2)` (instantiated to `m_1 = m / 2`, `m_2 = m - m / 2`, `w_1 + w_2 = w`).
 2. Exact representation count of additive decompositions of a weight-`w` subset into disjoint weight-`w_1` and weight-`w_2` subsets equals `C(w, w_1)`.

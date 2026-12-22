@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0741Z-lhw-polymem-collision-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -10548,6 +10548,160 @@
         }
       ],
       "problem": "kernel:suite_gf2_koblitz",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "aa_mismatches",
+      "points": [
+        {
+          "commit": "cfd1a6763fc7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 90,
+          "record": "20261222T0741Z-lhw-polymem-collision-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: lhw_polymem_rho keeps 4 dynamic entries (<10) with 100% blind recovery (270/270 + 30/30 A/A), but median steps/sqrt(C(m,w)) is 29.85x-68.35x across focal cells (20,4),(20,5),(24,4),(24,5), exceeding 2.5x due to same-side birthday collisions [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "lhw-ecdlp-polymem",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 4.0,
+      "latest": 4.0,
+      "latest_derived": {},
+      "metric": "polymem_max_dynamic_entries",
+      "points": [
+        {
+          "commit": "cfd1a6763fc7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 270,
+          "record": "20261222T0741Z-lhw-polymem-collision-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: lhw_polymem_rho keeps 4 dynamic entries (<10) with 100% blind recovery (270/270 + 30/30 A/A), but median steps/sqrt(C(m,w)) is 29.85x-68.35x across focal cells (20,4),(20,5),(24,4),(24,5), exceeding 2.5x due to same-side birthday collisions [pcc:unverified]",
+          "value": 4.0
+        }
+      ],
+      "problem": "lhw-ecdlp-polymem",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 44.24,
+      "latest": 44.24,
+      "latest_derived": {
+        "value_over_reference": 42.133333
+      },
+      "metric": "polymem_median_ratio_m20_w4",
+      "points": [
+        {
+          "commit": "cfd1a6763fc7",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 42.133333
+          },
+          "n": 30,
+          "record": "20261222T0741Z-lhw-polymem-collision-20261222",
+          "reference": 1.05,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "FALSIFIED: lhw_polymem_rho keeps 4 dynamic entries (<10) with 100% blind recovery (270/270 + 30/30 A/A), but median steps/sqrt(C(m,w)) is 29.85x-68.35x across focal cells (20,4),(20,5),(24,4),(24,5), exceeding 2.5x due to same-side birthday collisions [pcc:unverified]",
+          "value": 44.24
+        }
+      ],
+      "problem": "lhw-ecdlp-polymem",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 29.85,
+      "latest": 29.85,
+      "latest_derived": {
+        "value_over_reference": 14.080189
+      },
+      "metric": "polymem_median_ratio_m20_w5",
+      "points": [
+        {
+          "commit": "cfd1a6763fc7",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 14.080189
+          },
+          "n": 30,
+          "record": "20261222T0741Z-lhw-polymem-collision-20261222",
+          "reference": 2.12,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "FALSIFIED: lhw_polymem_rho keeps 4 dynamic entries (<10) with 100% blind recovery (270/270 + 30/30 A/A), but median steps/sqrt(C(m,w)) is 29.85x-68.35x across focal cells (20,4),(20,5),(24,4),(24,5), exceeding 2.5x due to same-side birthday collisions [pcc:unverified]",
+          "value": 29.85
+        }
+      ],
+      "problem": "lhw-ecdlp-polymem",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 46.71,
+      "latest": 46.71,
+      "latest_derived": {
+        "value_over_reference": 22.565217
+      },
+      "metric": "polymem_median_ratio_m24_w4",
+      "points": [
+        {
+          "commit": "cfd1a6763fc7",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 22.565217
+          },
+          "n": 30,
+          "record": "20261222T0741Z-lhw-polymem-collision-20261222",
+          "reference": 2.07,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "FALSIFIED: lhw_polymem_rho keeps 4 dynamic entries (<10) with 100% blind recovery (270/270 + 30/30 A/A), but median steps/sqrt(C(m,w)) is 29.85x-68.35x across focal cells (20,4),(20,5),(24,4),(24,5), exceeding 2.5x due to same-side birthday collisions [pcc:unverified]",
+          "value": 46.71
+        }
+      ],
+      "problem": "lhw-ecdlp-polymem",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 68.35,
+      "latest": 68.35,
+      "latest_derived": {
+        "value_over_reference": 26.087786
+      },
+      "metric": "polymem_median_ratio_m24_w5",
+      "points": [
+        {
+          "commit": "cfd1a6763fc7",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 26.087786
+          },
+          "n": 30,
+          "record": "20261222T0741Z-lhw-polymem-collision-20261222",
+          "reference": 2.62,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "FALSIFIED: lhw_polymem_rho keeps 4 dynamic entries (<10) with 100% blind recovery (270/270 + 30/30 A/A), but median steps/sqrt(C(m,w)) is 29.85x-68.35x across focal cells (20,4),(20,5),(24,4),(24,5), exceeding 2.5x due to same-side birthday collisions [pcc:unverified]",
+          "value": 68.35
+        }
+      ],
+      "problem": "lhw-ecdlp-polymem",
       "unit": "ratio"
     },
     {
