@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1559Z-prime-m6-collision-audit-4007",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 110,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,242 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "higher",
+      "first": 0.8192651439920556,
+      "latest": 0.36819875776397515,
+      "latest_derived": {
+        "improvement_vs_first_percent": -55.0574,
+        "improvement_vs_previous_percent": -57.4748
+      },
+      "metric": "exact_relation_support",
+      "points": [
+        {
+          "commit": "18d2650f312d",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
+          "n": null,
+          "record": "20261222T1559Z-prime-m6-collision-audit-1019",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact support audit and same-Q cold rho passed for p=1019; optimistic N-row field-work remains above rho, no verified rank",
+          "value": 0.8192651439920556
+        },
+        {
+          "commit": "18d2650f312d",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": 5.6845,
+            "improvement_vs_previous_percent": 5.6845
+          },
+          "n": null,
+          "record": "20261222T1559Z-prime-m6-collision-audit-16067",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact support audit and same-Q cold rho passed for p=16067; optimistic N-row field-work remains above rho, no verified rank",
+          "value": 0.8658361881033946
+        },
+        {
+          "commit": "18d2650f312d",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -55.0574,
+            "improvement_vs_previous_percent": -57.4748
+          },
+          "n": null,
+          "record": "20261222T1559Z-prime-m6-collision-audit-4007",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact support audit and same-Q cold rho passed for p=4007; optimistic N-row field-work remains above rho, no verified rank",
+          "value": 0.36819875776397515
+        }
+      ],
+      "problem": "prime-m6-collision-tree",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 204014.1903030303,
+      "latest": 382557.7800269906,
+      "latest_derived": {
+        "improvement_vs_first_percent": -87.5153,
+        "improvement_vs_previous_percent": 43.2161,
+        "value_over_reference": 38.610999
+      },
+      "metric": "optimistic_n_row_fp_ops",
+      "points": [
+        {
+          "commit": "18d2650f312d",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "value_over_reference": 80.005565
+          },
+          "n": null,
+          "record": "20261222T1559Z-prime-m6-collision-audit-1019",
+          "reference": 2550.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Exact support audit and same-Q cold rho passed for p=1019; optimistic N-row field-work remains above rho, no verified rank",
+          "value": 204014.1903030303
+        },
+        {
+          "commit": "18d2650f312d",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -230.2262,
+            "improvement_vs_previous_percent": -230.2262,
+            "value_over_reference": 23.083272
+          },
+          "n": null,
+          "record": "20261222T1559Z-prime-m6-collision-audit-16067",
+          "reference": 29186.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Exact support audit and same-Q cold rho passed for p=16067; optimistic N-row field-work remains above rho, no verified rank",
+          "value": 673708.3659359039
+        },
+        {
+          "commit": "18d2650f312d",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -87.5153,
+            "improvement_vs_previous_percent": 43.2161,
+            "value_over_reference": 38.610999
+          },
+          "n": null,
+          "record": "20261222T1559Z-prime-m6-collision-audit-4007",
+          "reference": 9908.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Exact support audit and same-Q cold rho passed for p=4007; optimistic N-row field-work remains above rho, no verified rank",
+          "value": 382557.7800269906
+        }
+      ],
+      "problem": "prime-m6-collision-tree",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2244608.0,
+      "latest": 2244608.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": 0.0,
+        "improvement_vs_previous_percent": 11.039
+      },
+      "metric": "peak_rss_bytes",
+      "points": [
+        {
+          "commit": "18d2650f312d",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
+          "n": null,
+          "record": "20261222T1559Z-prime-m6-collision-audit-1019",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact support audit and same-Q cold rho passed for p=1019; optimistic N-row field-work remains above rho, no verified rank",
+          "value": 2244608.0
+        },
+        {
+          "commit": "18d2650f312d",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -12.4088,
+            "improvement_vs_previous_percent": -12.4088
+          },
+          "n": null,
+          "record": "20261222T1559Z-prime-m6-collision-audit-16067",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact support audit and same-Q cold rho passed for p=16067; optimistic N-row field-work remains above rho, no verified rank",
+          "value": 2523136.0
+        },
+        {
+          "commit": "18d2650f312d",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 11.039
+          },
+          "n": null,
+          "record": "20261222T1559Z-prime-m6-collision-audit-4007",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact support audit and same-Q cold rho passed for p=4007; optimistic N-row field-work remains above rho, no verified rank",
+          "value": 2244608.0
+        }
+      ],
+      "problem": "prime-m6-collision-tree",
+      "unit": "bytes"
+    },
+    {
+      "better": "lower",
+      "first": 448.0,
+      "latest": 448.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": 0.0,
+        "improvement_vs_previous_percent": 66.0606
+      },
+      "metric": "witness_edges",
+      "points": [
+        {
+          "commit": "18d2650f312d",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
+          "n": null,
+          "record": "20261222T1559Z-prime-m6-collision-audit-1019",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact support audit and same-Q cold rho passed for p=1019; optimistic N-row field-work remains above rho, no verified rank",
+          "value": 448.0
+        },
+        {
+          "commit": "18d2650f312d",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -194.6429,
+            "improvement_vs_previous_percent": -194.6429
+          },
+          "n": null,
+          "record": "20261222T1559Z-prime-m6-collision-audit-16067",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact support audit and same-Q cold rho passed for p=16067; optimistic N-row field-work remains above rho, no verified rank",
+          "value": 1320.0
+        },
+        {
+          "commit": "18d2650f312d",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 66.0606
+          },
+          "n": null,
+          "record": "20261222T1559Z-prime-m6-collision-audit-4007",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact support audit and same-Q cold rho passed for p=4007; optimistic N-row field-work remains above rho, no verified rank",
+          "value": 448.0
+        }
+      ],
+      "problem": "prime-m6-collision-tree",
+      "unit": "count"
     },
     {
       "better": "neutral",

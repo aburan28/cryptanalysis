@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="520" height="115" preserveAspectRatio="xMinYMin meet" viewBox="0 0 520 115" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="520" height="115"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-115)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="2" y="50" width="96" height="40" rx="5" ry="5" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,96%); fill-rule: evenodd;"/>
+			<text x="24.436" y="70" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,140) scale(1,-1)">N curve points</text>
+			<rect x="109" y="50" width="96" height="40" rx="5" ry="5" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,96%); fill-rule: evenodd;"/>
+			<text x="129.656" y="70" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,140) scale(1,-1)">K signed triples</text>
+			<rect x="216" y="50" width="96" height="40" rx="5" ry="5" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,96%); fill-rule: evenodd;"/>
+			<text x="237.548" y="70" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,140) scale(1,-1)">U sum buckets</text>
+			<rect x="323" y="50" width="96" height="40" rx="5" ry="5" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,96%); fill-rule: evenodd;"/>
+			<text x="349.436" y="70" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,140) scale(1,-1)">T - S lookup</text>
+			<rect x="430" y="50" width="96" height="40" rx="5" ry="5" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,96%); fill-rule: evenodd;"/>
+			<text x="450.88" y="70" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,140) scale(1,-1)">full-point replay</text>
+			<path d="M 100,70 L 108,70 Z" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="108 70, 103 73, 103 67" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,19%,30%); fill-rule: evenodd;"/>
+			<path d="M 207,70 L 215,70 Z" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="215 70, 210 73, 210 67" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,19%,30%); fill-rule: evenodd;"/>
+			<path d="M 314,70 L 322,70 Z" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="322 70, 317 73, 317 67" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,19%,30%); fill-rule: evenodd;"/>
+			<path d="M 421,70 L 429,70 Z" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="429 70, 424 73, 424 67" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,19%,30%); fill-rule: evenodd;"/>
+			<text x="131.453" y="24" style="font-family: Helvetica-Oblique; font-size: 9px;fill: rgb(62%,29%,29%); stroke:none;" transform="translate(0,48) scale(1,-1)">Every bucket retains all K witness edges for disjoint-label checks</text>
+		</g>
+	</g>
+</svg>

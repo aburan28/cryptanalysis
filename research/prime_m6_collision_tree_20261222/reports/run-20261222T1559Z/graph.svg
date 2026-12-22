@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="520" height="225" preserveAspectRatio="xMinYMin meet" viewBox="0 0 520 225" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="520" height="225"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-225)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="10" y="207" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,414) scale(1,-1)">Canonical triple witnesses K and distinct full-point sums U</text>
+			<text x="10" y="191" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,382) scale(1,-1)">Count (full-point tuples); three frozen development curves</text>
+			<rect x="63" y="37" width="30" height="43.44242424242424" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(30%,53%,71%); fill-rule: evenodd;"/>
+			<text x="71.328" y="85.44242424242424" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,170) scale(1,-1)">448</text>
+			<rect x="106" y="37" width="30" height="35.97575757575757" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,56%,45%); fill-rule: evenodd;"/>
+			<text x="114.328" y="77.97575757575757" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,155) scale(1,-1)">371</text>
+			<text x="86.436" y="22" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,44) scale(1,-1)">r=1009</text>
+			<rect x="218" y="37" width="30" height="43.44242424242424" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(30%,53%,71%); fill-rule: evenodd;"/>
+			<text x="226.328" y="85.44242424242424" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,170) scale(1,-1)">448</text>
+			<rect x="261" y="37" width="30" height="43.24848484848485" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,56%,45%); fill-rule: evenodd;"/>
+			<text x="269.328" y="85.24848484848485" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,170) scale(1,-1)">446</text>
+			<text x="241.436" y="22" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,44) scale(1,-1)">r=4027</text>
+			<rect x="373" y="37" width="30" height="128.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(30%,53%,71%); fill-rule: evenodd;"/>
+			<text x="379.104" y="170.0" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,340) scale(1,-1)">1320</text>
+			<rect x="416" y="37" width="30" height="123.92727272727274" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,56%,45%); fill-rule: evenodd;"/>
+			<text x="422.104" y="165.92727272727274" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,331) scale(1,-1)">1278</text>
+			<text x="394.212" y="22" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,44) scale(1,-1)">r=16057</text>
+			<rect x="365" y="196" width="10" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(30%,53%,71%); fill-rule: evenodd;"/>
+			<text x="379" y="198" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,396) scale(1,-1)">K</text>
+			<rect x="403" y="196" width="10" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,56%,45%); fill-rule: evenodd;"/>
+			<text x="417" y="198" style="font-family: Helvetica; font-size: 8px;fill: rgb(8%,19%,30%); stroke:none;" transform="translate(0,396) scale(1,-1)">U</text>
+			<path d="M 37,37 L 504,37 Z" style="stroke: rgb(8%,19%,30%); stroke-linecap: butt; stroke-width: 0.7;"/>
+		</g>
+	</g>
+</svg>

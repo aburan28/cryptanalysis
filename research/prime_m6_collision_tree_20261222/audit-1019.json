@@ -1,0 +1,18 @@
+{
+  "support_all_points": 827,
+  "eligible_source_hits": 825,
+  "eligible_source_count": 1007,
+  "source_hit_agreement": 8,
+  "recovered_log_q": 232,
+  "rho_cost": {
+    "add": 684,
+    "mul": 910,
+    "sqr": 956,
+    "inv": 91,
+    "hash_draws": 2,
+    "hash_probes": 0
+  },
+  "rho_restarts": 1,
+  "rho_steps": 63,
+  "independent_group_checks": 64
+}
