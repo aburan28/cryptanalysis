@@ -813,11 +813,13 @@ struct HypOddCtx {
     g: usize,
     leg: [i8; 8],
     ext2: ExtField,
-    e2: Vec<[u8; 4]>,
+    /// Flat power table for F_{q^2}: pow2[pt_idx][k] = x^k
+    pow2: Vec<[[u8; 4]; 9]>,
     qchar2: Vec<i8>,
     ext3: Option<ExtField>,
-    e3: Option<Vec<[u8; 4]>>,
-    qchar3: Option<Vec<i8>>,
+    /// Flat power table for F_{q^3}: pow3[pt_idx][k] = x^k
+    pow3: Vec<[[u8; 4]; 9]>,
+    qchar3: Vec<i8>,
 }
 
 impl HypOddCtx {
@@ -825,18 +827,43 @@ impl HypOddCtx {
         let ext2 = ExtField::new(q, 2);
         let e2 = ext2.elements();
         let qchar2 = ext2.quad_char_table();
-        let ext3 = if g == 3 { Some(ExtField::new(q, 3)) } else { None };
-        let e3 = ext3.as_ref().map(|e| e.elements());
-        let qchar3 = ext3.as_ref().map(|e| e.quad_char_table());
+        let pow2 = e2
+            .iter()
+            .map(|&x| {
+                let mut p = [ext2.one(); 9];
+                for k in 1..9 {
+                    p[k] = ext2.mul(p[k - 1], x);
+                }
+                p
+            })
+            .collect();
+        let (ext3, pow3, qchar3) = if g == 3 {
+            let e3x = ExtField::new(q, 3);
+            let e3 = e3x.elements();
+            let qc3 = e3x.quad_char_table();
+            let p3 = e3
+                .iter()
+                .map(|&x| {
+                    let mut p = [e3x.one(); 9];
+                    for k in 1..9 {
+                        p[k] = e3x.mul(p[k - 1], x);
+                    }
+                    p
+                })
+                .collect();
+            (Some(e3x), p3, qc3)
+        } else {
+            (None, Vec::new(), Vec::new())
+        };
         Self {
             q,
             g,
             leg: legendre_table(q),
             ext2,
-            e2,
+            pow2,
             qchar2,
             ext3,
-            e3,
+            pow3,
             qchar3,
         }
     }
@@ -844,39 +871,64 @@ impl HypOddCtx {
     fn eval_counts(&self, f: &[u8]) -> (i64, i64, i64) {
         let deg = f.len() - 1;
         let lc = f[deg];
+        let q = self.q;
+        let q16 = q as u16;
         let mut n1 = if deg == 2 * self.g + 1 {
             1i64
         } else {
             1 + self.leg[lc as usize] as i64
         };
-        for x in 0..self.q {
+        for x in 0..q {
             let mut val = 0u8;
             for &c in f.iter().rev() {
-                val = (val * x + c) % self.q;
+                val = (val * x + c) % q;
             }
             n1 += 1 + self.leg[val as usize] as i64;
         }
         let mut n2 = if deg == 2 * self.g + 1 { 1i64 } else { 2i64 };
-        for &x in &self.e2 {
-            let val = eval_poly_ext(f, x, &self.ext2);
-            n2 += 1 + self.qchar2[self.ext2.elem_to_idx(&val)] as i64;
+        let p2 = q as usize;
+        for pw in &self.pow2 {
+            let mut s0 = 0u16;
+            let mut s1 = 0u16;
+            for (k, &c) in f.iter().enumerate() {
+                if c != 0 {
+                    let cu = c as u16;
+                    s0 += cu * pw[k][0] as u16;
+                    s1 += cu * pw[k][1] as u16;
+                }
+            }
+            let idx = (s0 % q16) as usize + (s1 % q16) as usize * p2;
+            n2 += 1 + self.qchar2[idx] as i64;
         }
-        let n3 = if let (Some(e3x), Some(pts3), Some(qc3)) =
-            (self.ext3.as_ref(), self.e3.as_deref(), self.qchar3.as_deref())
-        {
+        let n3 = if let Some(_e3x) = self.ext3.as_ref() {
             let mut c3 = if deg == 2 * self.g + 1 {
                 1i64
             } else {
                 1 + self.leg[lc as usize] as i64
             };
-            for &x in pts3 {
-                let val = eval_poly_ext(f, x, e3x);
-                c3 += 1 + qc3[e3x.elem_to_idx(&val)] as i64;
+            let p2sq = p2 * p2;
+            for pw in &self.pow3 {
+                let mut s0 = 0u16;
+                let mut s1 = 0u16;
+                let mut s2 = 0u16;
+                for (k, &c) in f.iter().enumerate() {
+                    if c != 0 {
+                        let cu = c as u16;
+                        s0 += cu * pw[k][0] as u16;
+                        s1 += cu * pw[k][1] as u16;
+                        s2 += cu * pw[k][2] as u16;
+                    }
+                }
+                let idx = (s0 % q16) as usize
+                    + (s1 % q16) as usize * p2
+                    + (s2 % q16) as usize * p2sq;
+                c3 += 1 + self.qchar3[idx] as i64;
             }
             c3
         } else {
             0
         };
+        let _ = &self.ext2;
         (n1, n2, n3)
     }
 }
@@ -1817,6 +1869,10 @@ fn main() {
         } else {
             run_hyp_odd_exhaustive(q, 2, &tset, &sset)
         };
+        eprintln!(
+            "[done] n=2 hyp q={} smooth={} matched={}/{} ({} ms)",
+            q, r.smooth_curves, r.matched_target_traces.len(), tlen, r.elapsed_ms
+        );
         results.push((r, tlen, slen));
     }
 
@@ -1829,6 +1885,10 @@ fn main() {
             7 => run_hyp_odd_sampled(7, 3, 20261222071, 1_000_000, &tset, &sset),
             _ => unreachable!(),
         };
+        eprintln!(
+            "[done] n=3 hyp q={} ({}) smooth={} matched={}/{} ({} ms)",
+            q, r.mode, r.smooth_curves, r.matched_target_traces.len(), tlen, r.elapsed_ms
+        );
         results.push((r, tlen, slen));
     }
 
@@ -1841,6 +1901,10 @@ fn main() {
             7 => run_quartic_sampled(7, 20261222072, 1_000_000, &tset, &sset),
             _ => unreachable!(),
         };
+        eprintln!(
+            "[done] n=3 quartic q={} ({}) smooth={} matched={}/{} ({} ms)",
+            q, r.mode, r.smooth_curves, r.matched_target_traces.len(), tlen, r.elapsed_ms
+        );
         results.push((r, tlen, slen));
     }
 
