@@ -17,7 +17,7 @@ Four primes spanning a `64x` scale range:
 - `p in {4099, 16411, 65537, 262147}`
 
 For each prime `p`, the implementation deterministically selects:
-1. A **primary** prime-order short Weierstrass curve `E_p: y^2 = x^3 + a x + b` with cofactor `1` (exact order `n = #E_p(F_p)` verified by full Legendre symbol summation and primality check).
+1. A **primary** prime-order short Weierstrass curve `E_p: y^2 = x^3 + a x + b` with cofactor `1` (exact order `n = #E_p(F_p)` verified by full Legendre symbol summation and primality check `[pcc:unverified]`).
 2. A **disjoint A/A replicate** prime-order curve `E_p': y^2 = x^3 + a' x + b'` with a distinct `j`-invariant (`j(E_p') != j(E_p)`), independent generator offset `Q'`, and independent RNG seed.
 
 ### 2.2 Bases
