@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "codex/prime-m6-collision-tree-20261222",
+  "branch_key": "codex__prime-m6-collision-tree-20261222",
+  "head": "7fe0ab4cdde358cddab176aa3cc208497d0cc8cd",
+  "upstream": "upstream/codex/prime-m6-collision-tree-20261222",
+  "unpushed_commits": 0,
+  "worktree": "/Users/adamburan/.codex/worktrees/prime-m6-collision-tree/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261222T154933Z",
+  "stamp": "20261222T154933Z-7fe0ab4cdde3",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-collision-tree-20261222:snapshots/20261222T154933Z-7fe0ab4cdde3/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__prime-m6-collision-tree-20261222/20261222T154933Z-7fe0ab4cdde3",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-collision-tree-20261222:snapshots/20261222T154933Z-7fe0ab4cdde3/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__prime-m6-collision-tree-20261222"
+  }
+}
