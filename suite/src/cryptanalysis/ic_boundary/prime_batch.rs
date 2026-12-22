@@ -26,7 +26,7 @@
 //! identical to `PairTable::build` / `build_negation_folded`, and the
 //! tests check that entry by entry.
 
-use super::{invmod, FactorBase, GroupOps, PairTable, PairWitnessMap, PrimeCurve, PrimePoint};
+use super::{invmod, FactorBase, GroupOps, PairTable, PairWitnessMap, PrimeCurve, PrimePoint, XRun};
 use std::time::Instant;
 
 /// Montgomery arithmetic modulo one odd word prime `p < 2^63`.
@@ -249,11 +249,7 @@ impl PairTable {
         let start = Instant::now();
         let base = MontBase::new(curve, &fb.points)
             .ok_or("prime batched preparation needs an odd word prime below 2^63 and affine points")?;
-        let groups: Vec<&Vec<usize>> = fb
-            .abscissa_list
-            .iter()
-            .map(|x| fb.x_index.get(x).expect("every listed abscissa is indexed"))
-            .collect();
+        let groups: Vec<XRun<'_>> = fb.x_index.runs_sorted();
         let a = groups.len();
         let n = fb.points.len();
         let compact = compact_prime_shape(curve.p, n);
@@ -269,7 +265,7 @@ impl PairTable {
             (n as u64) * (n as u64 + 1) / 2
         };
         for (ai, group) in groups.iter().enumerate() {
-            let i = group[0] as u32;
+            let i = group.first().expect("every run holds its group's first point") as u32;
             // Own abscissa: `2P_i` (skipped when `y = 0`, where `2P = O`,
             // exactly as the scalar build skips the identity sum).
             if fb.points[i as usize].y != 0 {
@@ -281,13 +277,13 @@ impl PairTable {
                 });
             }
             for later in groups.iter().skip(ai + 1) {
-                let j0 = later[0] as u32;
+                let j0 = later.first().expect("every run holds its group's first point") as u32;
                 scratch.pending.push(Pending {
                     i,
                     j: Some(j0),
                     w_plus: j0,
                     w_minus: if later.len() > 1 {
-                        later[1] as u32
+                        later.at(1) as u32
                     } else {
                         u32::MAX
                     },
@@ -381,7 +377,7 @@ fn flush_pairs(base: &MontBase, scratch: &mut PrimeBatchScratch, map: &mut PairW
 #[allow(clippy::too_many_arguments)]
 pub fn prime_probe_candidates(
     base: &MontBase,
-    groups: &[&Vec<usize>],
+    groups: &[XRun<'_>],
     target: PrimePoint,
     scratch: &mut PrimeBatchScratch,
     out: &mut Vec<(usize, Option<PrimePoint>)>,
@@ -391,7 +387,7 @@ pub fn prime_probe_candidates(
     scratch.dens.clear();
     scratch.pending.clear();
     for group in groups {
-        let i = group[0];
+        let i = group.first().expect("every run holds its group's first point");
         let (xi, yi) = (base.xs[i], base.ys[i]);
         if xi != xr {
             scratch.dens.push(f.sub(xi, xr));
@@ -419,7 +415,7 @@ pub fn prime_probe_candidates(
     for ((group, q), &inv) in groups.iter().zip(&scratch.pending).zip(&scratch.dens) {
         let i = q.i as usize;
         let (xi, yi) = (base.xs[i], base.ys[i]);
-        let neg_index = group.get(1).copied();
+        let neg_index = group.iter().nth(1);
         match q.j {
             Some(_) => {
                 // R − P_i = R + (x_i, −y_i): λ = (−y_i − y_R)/(x_i − x_R).
@@ -667,11 +663,7 @@ mod tests {
         let fb = prime_factor_base(&inst, 48);
         let table = PairTable::build_prime_batched(curve, &fb, true, 256).unwrap();
         let base = MontBase::new(curve, &fb.points).unwrap();
-        let groups: Vec<&Vec<usize>> = fb
-            .abscissa_list
-            .iter()
-            .map(|x| fb.x_index.get(x).unwrap())
-            .collect();
+        let groups: Vec<XRun<'_>> = fb.x_index.runs_sorted();
         let g = inst.generator_point();
         let mut ops = GroupOps::default();
         let mut rng = StdRng::seed_from_u64(4);

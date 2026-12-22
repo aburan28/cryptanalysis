@@ -3649,6 +3649,231 @@ pub enum ColumnFold {
     SignedFrobeniusOrbit,
 }
 
+/// One abscissa's share of the base's point indices.  The cached
+/// factor base arrives in column order — sorted by abscissa, one
+/// contiguous, ascending run of point indices per abscissa — so the
+/// common case needs no storage at all: just the range.  The
+/// hash-map builders keep explicit index lists.
+#[derive(Clone, Copy)]
+pub enum XRun<'a> {
+    /// Point indices `start..end`, ascending and contiguous.
+    Range { start: u32, end: u32 },
+    /// An explicit, arbitrary index list.
+    List(&'a [usize]),
+}
+
+impl<'a> XRun<'a> {
+    /// The number of indices.
+    pub fn len(&self) -> usize {
+        match *self {
+            XRun::Range { start, end } => (end - start) as usize,
+            XRun::List(v) => v.len(),
+        }
+    }
+
+    /// Whether the run holds no indices.
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    /// The first index, if any.
+    pub fn first(&self) -> Option<usize> {
+        match *self {
+            XRun::Range { start, end } => (start != end).then_some(start as usize),
+            XRun::List(v) => v.first().copied(),
+        }
+    }
+
+    /// The `k`-th index, in list order.  `k` must be below `len()`.
+    pub fn at(&self, k: usize) -> usize {
+        match *self {
+            XRun::Range { start, .. } => (start + k as u32) as usize,
+            XRun::List(v) => v[k],
+        }
+    }
+
+    /// The indices, in list order.
+    pub fn iter(&self) -> XRunIter<'a> {
+        XRunIter {
+            run: *self,
+            pos: 0,
+        }
+    }
+
+    /// The indices as a fresh vector — only for the rare callers that
+    /// need owned storage outliving the base.
+    pub fn to_vec(&self) -> Vec<usize> {
+        match *self {
+            XRun::Range { start, end } => (start as usize..end as usize).collect(),
+            XRun::List(v) => v.to_vec(),
+        }
+    }
+}
+
+/// [`XRun::iter`]'s cursor.
+pub struct XRunIter<'a> {
+    run: XRun<'a>,
+    pos: usize,
+}
+
+impl Iterator for XRunIter<'_> {
+    type Item = usize;
+
+    fn next(&mut self) -> Option<usize> {
+        let v = match self.run {
+            XRun::Range { start, end } => {
+                let p = start as usize + self.pos;
+                if p >= end as usize {
+                    return None;
+                }
+                p
+            }
+            XRun::List(v) => *v.get(self.pos)?,
+        };
+        self.pos += 1;
+        Some(v)
+    }
+}
+
+/// Abscissa → indices of the points above it.  Two representations:
+/// - `Runs`: the cached factor base arrives in column order (sorted by
+///   abscissa, verified at load), so one contiguous ascending run of
+///   point indices covers each abscissa.  Building needs no hashing
+///   and no per-abscissa allocation; lookups binary-search a sorted
+///   abscissa array.
+/// - `Map`: the hash map every other builder uses — per-abscissa
+///   `Vec<usize>`, arbitrary index sets — exactly as before.
+pub enum XIndex {
+    Runs {
+        abscissae: Vec<u64>,
+        starts: Vec<u32>,
+        ends: Vec<u32>,
+    },
+    Map(FastMap<Vec<usize>>),
+}
+
+impl XIndex {
+    /// An empty index — the hash map, as every builder starts.
+    pub fn empty() -> Self {
+        XIndex::Map(fast_map(0))
+    }
+
+    /// The indices of one abscissa, if the base holds it.
+    pub fn get(&self, x: u64) -> Option<XRun<'_>> {
+        match self {
+            XIndex::Runs {
+                abscissae,
+                starts,
+                ends,
+            } => {
+                let k = abscissae.binary_search(&x).ok()?;
+                Some(XRun::Range {
+                    start: starts[k],
+                    end: ends[k],
+                })
+            }
+            XIndex::Map(m) => m.get(&x).map(|v| XRun::List(v)),
+        }
+    }
+
+    /// The first index of an abscissa, if the base holds it and the
+    /// run is non-empty.
+    pub fn first_index(&self, x: u64) -> Option<usize> {
+        self.get(x).and_then(|r| r.first())
+    }
+
+    pub fn contains_key(&self, x: u64) -> bool {
+        match self {
+            XIndex::Runs { abscissae, .. } => abscissae.binary_search(&x).is_ok(),
+            XIndex::Map(m) => m.contains_key(&x),
+        }
+    }
+
+    /// The number of distinct abscissae.
+    pub fn len(&self) -> usize {
+        match self {
+            XIndex::Runs { abscissae, .. } => abscissae.len(),
+            XIndex::Map(m) => m.len(),
+        }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    /// The largest abscissa, if any.
+    pub fn max_key(&self) -> Option<u64> {
+        match self {
+            XIndex::Runs { abscissae, .. } => abscissae.last().copied(),
+            XIndex::Map(m) => m.keys().max().copied(),
+        }
+    }
+
+    /// Whether any abscissa is at or above `bound`.
+    pub fn any_key_at_or_above(&self, bound: u64) -> bool {
+        match self {
+            XIndex::Runs { abscissae, .. } => abscissae.last().is_some_and(|&x| x >= bound),
+            XIndex::Map(m) => m.keys().any(|&x| x >= bound),
+        }
+    }
+
+    /// The index's keys, sorted ascending — the base's
+    /// `abscissa_list`.
+    pub fn sorted_keys(&self) -> Vec<u64> {
+        match self {
+            XIndex::Runs { abscissae, .. } => abscissae.clone(),
+            XIndex::Map(m) => {
+                let mut ks: Vec<u64> = m.keys().copied().collect();
+                ks.sort_unstable();
+                ks
+            }
+        }
+    }
+
+    /// One run per abscissa, aligned with [`Self::sorted_keys`]: every
+    /// listed abscissa is indexed, so the pair builders take this
+    /// instead of one lookup per abscissa.
+    pub fn runs_sorted(&self) -> Vec<XRun<'_>> {
+        match self {
+            XIndex::Runs { starts, ends, .. } => starts
+                .iter()
+                .zip(ends)
+                .map(|(&s, &e)| XRun::Range { start: s, end: e })
+                .collect(),
+            XIndex::Map(m) => self
+                .sorted_keys()
+                .iter()
+                .map(|&x| XRun::List(m.get(&x).expect("key from self")))
+                .collect(),
+        }
+    }
+
+    /// Insert an abscissa's index list.  Only the hash-map builders
+    /// use this; a run index is built wholesale at load.
+    pub fn insert(&mut self, x: u64, v: Vec<usize>) {
+        match self {
+            XIndex::Map(m) => {
+                m.insert(x, v);
+            }
+            XIndex::Runs { .. } => panic!("insert into a run index"),
+        }
+    }
+
+    /// The map's entry API for the builders that push per-point.
+    pub fn entry(&mut self, x: u64) -> std::collections::hash_map::Entry<'_, u64, Vec<usize>> {
+        match self {
+            XIndex::Map(m) => m.entry(x),
+            XIndex::Runs { .. } => panic!("entry into a run index"),
+        }
+    }
+
+    /// Reset to an empty hash-map index (the test harness's rebuild
+    /// path pushes through `entry`).
+    pub fn clear(&mut self) {
+        *self = XIndex::Map(fast_map(0));
+    }
+}
+
 /// A materialised factor base with its column map.  Both `P` and `−P`
 /// are entries, so an oracle can name a signed point by index and a
 /// relation row is a sum of `coef_of` over the summands.
@@ -3664,7 +3889,7 @@ pub struct FactorBase<E> {
     /// Every abscissa of the base, sorted.
     pub abscissa_list: Vec<u64>,
     /// Abscissa → indices of the points above it.
-    pub x_index: FastMap<Vec<usize>>,
+    pub x_index: XIndex,
     /// Packed point → index.
     pub point_index: FastMap<usize>,
     pub cost: PhaseCost,
@@ -3695,7 +3920,7 @@ impl<E: Copy> FactorBase<E> {
             dimension: None,
             description,
             abscissa_list: Vec::new(),
-            x_index: fast_map(0),
+            x_index: XIndex::empty(),
             point_index: fast_map(0),
             cost: PhaseCost::default(),
             subspace_basis: None,
@@ -3747,8 +3972,7 @@ pub fn prime_factor_base(inst: &PrimeInstance, size: usize) -> FactorBase<PrimeP
     for (i, p) in fb.points.iter().enumerate() {
         fb.point_index.insert(curve.key(p), i);
     }
-    fb.abscissa_list = fb.x_index.keys().copied().collect();
-    fb.abscissa_list.sort_unstable();
+    fb.abscissa_list = fb.x_index.sorted_keys();
     fb.cost.wall_ns = start.elapsed().as_nanos() as u64;
     fb.cost.count("abscissae_scanned", scanned);
     fb.cost.count("legendre_symbols", scanned);
@@ -3985,22 +4209,37 @@ fn load_cached_factor_base(
     } else {
         fb.affine_subspace = Some((basis.to_vec(), offset));
     }
-    fb.x_index = fast_map(fb.points.len());
-    // Increment 55: the cached points arrive in column order — sorted
-    // by abscissa, one run per column.  Verify that cheaply and build
-    // the index as linear runs: no hashing, one exactly-sized Vec per
-    // run.  Any other order falls back to the hash build, and the
-    // indices stay ascending per abscissa either way, so the map's
-    // contents — and everything downstream of it — are identical.
-    if fb.points.windows(2).all(|w| w[0].x <= w[1].x) {
+    // Increment 57: the cached points arrive in column order — sorted
+    // by abscissa, one contiguous ascending run of point indices per
+    // column.  Verify that cheaply and build the index as runs over a
+    // sorted abscissa array: no hashing, no per-abscissa allocation,
+    // and no per-index storage — the indices are the positions
+    // themselves.  Any other order falls back to the hash build, and
+    // the indices stay ascending per abscissa either way, so the
+    // index's contents — and everything downstream of it — are
+    // identical.
+    if fb.points.len() <= u32::MAX as usize
+        && fb.points.windows(2).all(|w| w[0].x <= w[1].x)
+    {
+        let mut abscissae: Vec<u64> = Vec::new();
+        let mut starts: Vec<u32> = Vec::new();
+        let mut ends: Vec<u32> = Vec::new();
         let mut run = 0usize;
         for i in 1..=fb.points.len() {
             if i == fb.points.len() || fb.points[i].x != fb.points[run].x {
-                fb.x_index.insert(fb.points[run].x, (run..i).collect());
+                abscissae.push(fb.points[run].x);
+                starts.push(run as u32);
+                ends.push(i as u32);
                 run = i;
             }
         }
+        fb.x_index = XIndex::Runs {
+            abscissae,
+            starts,
+            ends,
+        };
     } else {
+        fb.x_index = XIndex::empty();
         for (i, p) in fb.points.iter().enumerate() {
             fb.x_index.entry(p.x).or_default().push(i);
         }
@@ -4009,18 +4248,17 @@ fn load_cached_factor_base(
     for (i, p) in fb.points.iter().enumerate() {
         fb.point_index.insert(p.pack(), i);
     }
-    fb.abscissa_list = fb.x_index.keys().copied().collect();
-    fb.abscissa_list.sort_unstable();
+    fb.abscissa_list = fb.x_index.sorted_keys();
     // Spot-check: recompute eight columns' points from the instance itself.
     let step = (fb.abscissa_list.len() / 8).max(1);
     let mut checked = 0usize;
     for &x in fb.abscissa_list.iter().step_by(step) {
-        let Some(idxs) = fb.x_index.get(&x) else { return None; };
+        let Some(run) = fb.x_index.get(x) else { return None; };
         let live = inst.points_with_x(x);
-        if idxs.len() != live.len() {
+        if run.len() != live.len() {
             return None;
         }
-        for (j, &i) in idxs.iter().enumerate() {
+        for (j, i) in run.iter().enumerate() {
             let p = fb.points[i];
             if p.infinity != live[j].infinity || p.x != live[j].x || p.y != live[j].y {
                 return None;
@@ -4173,8 +4411,7 @@ fn compute_binary_affine_subspace_factor_base(
     for (i, p) in fb.points.iter().enumerate() {
         fb.point_index.insert(p.pack(), i);
     }
-    fb.abscissa_list = fb.x_index.keys().copied().collect();
-    fb.abscissa_list.sort_unstable();
+    fb.abscissa_list = fb.x_index.sorted_keys();
     fb.cost.wall_ns = start.elapsed().as_nanos() as u64;
     fb.cost.count("abscissae_scanned", (1u64 << l) - first);
     fb.cost.count("as_solves", solves);
@@ -4214,7 +4451,7 @@ pub fn koblitz_factor_base(
                 let col = *abscissa_col.entry(fp.x).or_insert(next);
                 // The first point seen above an abscissa is the
                 // positive representative; the second is its negative.
-                let negated = out.x_index.contains_key(&fp.x);
+                let negated = out.x_index.contains_key(fp.x);
                 (col, if negated { r - 1 } else { 1 })
             }
         };
@@ -4233,8 +4470,7 @@ pub fn koblitz_factor_base(
         .collect();
     out.point_index = key_to_index;
     out.abscissae = out.x_index.len();
-    out.abscissa_list = out.x_index.keys().copied().collect();
-    out.abscissa_list.sort_unstable();
+    out.abscissa_list = out.x_index.sorted_keys();
     out.columns = match fold {
         ColumnFold::SignedFrobeniusOrbit => fb.signed_orbits.len(),
         ColumnFold::Abscissa => abscissa_col.len(),
@@ -4610,11 +4846,7 @@ impl PairTable {
         let mut vector_pairs = 0;
         let mut indexed_prepare_pairs = 0;
         let map = {
-            let groups: Vec<_> = fb
-                .abscissa_list
-                .iter()
-                .map(|x| fb.x_index.get(x).expect("every listed abscissa is indexed"))
-                .collect();
+            let groups: Vec<XRun<'_>> = fb.x_index.runs_sorted();
             let compact = x_only && const_strategy && compact_pair_storage_eligible(curve, fb);
             let mut map = PairWitnessMap::new(groups.len() * groups.len() + 1, compact);
             let indexed = compact
@@ -4712,9 +4944,9 @@ impl PairTable {
                 indices.clear();
             };
             for (ai, group) in groups.iter().enumerate() {
-                let i = group[0];
+                let i = group.first().expect("every run holds its group's first point");
                 for later in groups.iter().skip(ai) {
-                    for &j in later.iter() {
+                    for j in later.iter() {
                         if gather_points {
                             ps.push(fb.points[i]);
                             qs.push(fb.points[j]);
@@ -4843,17 +5075,13 @@ impl PairTable {
     ) -> Self {
         let start = Instant::now();
         let mut ops = GroupOps::default();
-        let groups: Vec<&Vec<usize>> = fb
-            .abscissa_list
-            .iter()
-            .map(|x| fb.x_index.get(x).expect("every listed abscissa is indexed"))
-            .collect();
+        let groups: Vec<XRun<'_>> = fb.x_index.runs_sorted();
         let a = groups.len();
         let mut map: FastMap<(u32, u32)> = fast_map(a * a + 1);
         for ai in 0..a {
-            let i = groups[ai][0];
+            let i = groups[ai].first().expect("every run holds its group's first point");
             for group in groups.iter().skip(ai) {
-                for &j in group.iter() {
+                for j in group.iter() {
                     if let Some(keep) = keep {
                         if !keep(i, j) {
                             continue;
@@ -5372,22 +5600,22 @@ pub(crate) fn lift_abscissae<G: CountedGroup>(
     xs: &[u64],
     target: G::Elt,
 ) -> Option<Vec<usize>> {
-    let mut choices: Vec<&Vec<usize>> = Vec::with_capacity(xs.len());
+    let mut choices: Vec<XRun<'_>> = Vec::with_capacity(xs.len());
     for x in xs {
-        choices.push(fb.x_index.get(x)?);
+        choices.push(fb.x_index.get(*x)?);
     }
     let mut current = vec![0usize; xs.len()];
     loop {
         let mut acc = g.identity();
         for (k, &c) in current.iter().enumerate() {
-            acc = g.add(ops, acc, fb.points[choices[k][c]]);
+            acc = g.add(ops, acc, fb.points[choices[k].at(c)]);
         }
         if acc == target {
             return Some(
                 current
                     .iter()
                     .enumerate()
-                    .map(|(k, &c)| choices[k][c])
+                    .map(|(k, &c)| choices[k].at(c))
                     .collect(),
             );
         }
@@ -5449,7 +5677,7 @@ fn decompose_prime(
                     if xj == u64::MAX {
                         continue;
                     }
-                    if !fb.x_index.contains_key(&xj) {
+                    if !fb.x_index.contains_key(xj) {
                         continue;
                     }
                     ctr.lookups += 1;
