@@ -5,8 +5,8 @@ import itertools
 import json
 import math
 import resource
+import subprocess
 import sys
-import urllib.request
 from collections import Counter
 from pathlib import Path
 
@@ -20,8 +20,8 @@ def hashint(label, mod):
 
 
 def fdb(n):
-    with urllib.request.urlopen('https://factordb.com/api?query=' + str(n), timeout=30) as response:
-        return json.load(response)
+    return json.loads(subprocess.check_output(['curl', '-fsS', '--max-time', '30',
+                                                'https://factordb.com/api?query=' + str(n)]))
 
 
 def roots_table(p):
