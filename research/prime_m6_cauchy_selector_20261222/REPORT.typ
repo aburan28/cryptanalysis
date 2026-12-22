@@ -13,7 +13,7 @@ The target-coordinate Cauchy score selected supported first pins 22, 14, 10 and 
 
 Each row is an ordinary full-prime-order short Weierstrass curve over `Fp`, with a base of `N` distinct even-y full points. All 256 targets per rung were generated from committed SHA-256 coordinate streams, outside the full-point base. A hit means the exact full target is a sum of six distinct positive-sign base points and the selected point belongs to one such subset. It is neither a verified logarithm nor an independent matrix row. The scorer receives no scalar labels. [pcc:unverified]
 
-The score is `s_i(Q)=sum_(j != i) x(P_i+P_j)/(x_j-x(Q))`. A zero denominator is omitted as the dated amendment states. The four-term displacement numerator is prior work in #link("https://github.com/isogeny-labs/cryptanalysis/pull/3262")[PR #3262]; this report tests its target-aware contraction as a pin selector. [pcc:unverified]
+The score is `s_i(Q)=sum_(j != i) x(P_i+P_j)/(x_j-x(Q))`. A zero denominator is omitted as the dated amendment states. The four-term displacement numerator is prior work in #link("https://github.com/isogeny-labs/cryptanalysis/pull/3262")[PR #3262]. Its polynomial expansion carries evaluated certificate `IDC1h37573cc14be1b159`: 64 issuer points plus 32 extra checker-seeded points accepted by the pinned native checker. There is no formal proof or signed PCC standing. This report tests the target-aware contraction as a pin selector. [pcc:unverified]
 
 == Measured component counts
 
