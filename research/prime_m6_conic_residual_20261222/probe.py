@@ -204,15 +204,19 @@ def rho(G,Q,a,r,F):
         if P is not None and P[1]>F.p//2:
             return (P[0],(-P[1])%F.p),(-u)%r,(-v)%r
         return state
+    jumps=[]
     def step(state):
         P,u,v=state
-        slot=(P[0] if P else 0)%3
-        if slot==0:
-            return canon((add(P,G,a,F),(u+1)%r,v))
-        if slot==1:
-            return canon((add(P,Q,a,F),u,(v+1)%r))
-        return canon((add(P,P,a,F),(2*u)%r,(2*v)%r))
+        slot=(P[0] if P else 0)%len(jumps)
+        J,du,dv=jumps[slot]
+        return canon((add(P,J,a,F),(u+du)%r,(v+dv)%r))
     for retry in range(32):
+        jumps.clear()
+        for j in range(16):
+            du=hashint(f'rho/jump/a/{F.p}/{retry}/{j}',r)
+            dv=hashint(f'rho/jump/b/{F.p}/{retry}/{j}',r)
+            J=add(mul(du,G,a,F),mul(dv,Q,a,F),a,F)
+            jumps.append((J,du,dv))
         u=hashint(f'rho/a/{F.p}/{retry}',r)
         v=hashint(f'rho/b/{F.p}/{retry}',r)
         start=canon((add(mul(u,G,a,F),mul(v,Q,a,F),a,F),u,v))
