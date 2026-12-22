@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="8280" viewBox="0 0 900 8280" font-family="Helvetica, Arial, sans-serif" font-size="12">
 <rect width="900" height="8280" fill="white"/>
 <text x="60" y="30" font-size="18" font-weight="bold">Benchmark progress: cryptanalysis</text>
-<text x="60" y="50" fill="#555">Values from bench.record/v1 records; percentages and ratios derived, same unit within a series. Records: open 0, measured 110, invalid 49, censored 14.</text>
+<text x="60" y="50" fill="#555">Values from bench.record/v1 records; percentages and ratios derived, same unit within a series. Records: open 0, measured 111, invalid 49, censored 14.</text>
 <text x="60" y="67" fill="#a03030">5 historical measured records excluded from comparisons; see PROGRESS.md.</text>
 <text x="60" y="84" font-weight="bold">Cumulative gain vs first record, unit S (derived, %)</text>
 <rect x="60" y="94" width="560" height="220" fill="none" stroke="#999"/>
@@ -472,24 +472,25 @@
 <circle cx="546.0" cy="553.9" r="4" fill="#69879e"><title>20261215T0157Z-prime-table-ic-e2e-r1: 738,186 count (n=8)</title></circle>
 <rect x="636" y="2145" width="10" height="10" fill="#69879e"/>
 <text x="650" y="2154">ic:prime-split-graph-secant-lane1 </text>
-<polyline fill="none" stroke="#b05c5c" stroke-width="2" points="620.0,534.4 620.0,546.6 620.0,541.6"/>
+<polyline fill="none" stroke="#b05c5c" stroke-width="2" points="620.0,534.4 620.0,546.6 620.0,541.6 620.0,539.7"/>
 <circle cx="620.0" cy="534.4" r="4" fill="#b05c5c"><title>20261222T1559Z-prime-m6-collision-audit-1019: 204,014.1903 count (n=None)</title></circle>
 <circle cx="620.0" cy="546.6" r="4" fill="#b05c5c"><title>20261222T1559Z-prime-m6-collision-audit-16067: 673,708.3659 count (n=None)</title></circle>
 <circle cx="620.0" cy="541.6" r="4" fill="#b05c5c"><title>20261222T1559Z-prime-m6-collision-audit-4007: 382,557.78 count (n=None)</title></circle>
+<circle cx="620.0" cy="539.7" r="4" fill="#b05c5c"><title>20261222T1608Z-prime-m6-collision-audit-64007: 1.438e+06 count (n=None)</title></circle>
 <rect x="636" y="2161" width="10" height="10" fill="#b05c5c"/>
 <text x="650" y="2170">prime-m6-collision-tree · optimist</text>
 <text x="60" y="2208" font-weight="bold">Series in unit bytes: gain vs first record (derived, %)</text>
 <rect x="60" y="2218" width="560" height="220" fill="none" stroke="#999"/>
 <line x1="60" y1="2438.0" x2="620" y2="2438.0" stroke="#eee"/>
-<text x="54" y="2442.0" text-anchor="end" fill="#555">-13.6</text>
+<text x="54" y="2442.0" text-anchor="end" fill="#555">-28.1</text>
 <line x1="60" y1="2383.0" x2="620" y2="2383.0" stroke="#eee"/>
-<text x="54" y="2387.0" text-anchor="end" fill="#555">-9.93</text>
+<text x="54" y="2387.0" text-anchor="end" fill="#555">-20.4</text>
 <line x1="60" y1="2328.0" x2="620" y2="2328.0" stroke="#eee"/>
-<text x="54" y="2332.0" text-anchor="end" fill="#555">-6.2</text>
+<text x="54" y="2332.0" text-anchor="end" fill="#555">-12.8</text>
 <line x1="60" y1="2273.0" x2="620" y2="2273.0" stroke="#eee"/>
-<text x="54" y="2277.0" text-anchor="end" fill="#555">-2.48</text>
+<text x="54" y="2277.0" text-anchor="end" fill="#555">-5.11</text>
 <line x1="60" y1="2218.0" x2="620" y2="2218.0" stroke="#eee"/>
-<text x="54" y="2222.0" text-anchor="end" fill="#555">1.24</text>
+<text x="54" y="2222.0" text-anchor="end" fill="#555">2.55</text>
 <text x="60.0" y="2454" text-anchor="middle" fill="#555">2026-12-21</text>
 <text x="246.7" y="2454" text-anchor="middle" fill="#555">2026-12-22</text>
 <text x="433.3" y="2454" text-anchor="middle" fill="#555">2026-12-22</text>
@@ -500,29 +501,30 @@
 <text x="650" y="2232">kernel:prime_field_pqnd_next · max</text>
 <rect x="636" y="2239" width="10" height="10" fill="#637bad"/>
 <text x="650" y="2248">pkm-tower-presentation-max-cols · </text>
-<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="340.0,2236.3 340.0,2419.7 340.0,2236.3"/>
+<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="340.0,2236.3 340.0,2325.4 340.0,2236.3 340.0,2419.7"/>
 <circle cx="340.0" cy="2236.3" r="4" fill="#aa8b5b"><title>20261222T1559Z-prime-m6-collision-audit-1019: 2.245e+06 bytes (n=None)</title></circle>
-<circle cx="340.0" cy="2419.7" r="4" fill="#aa8b5b"><title>20261222T1559Z-prime-m6-collision-audit-16067: 2.523e+06 bytes (n=None)</title></circle>
+<circle cx="340.0" cy="2325.4" r="4" fill="#aa8b5b"><title>20261222T1559Z-prime-m6-collision-audit-16067: 2.523e+06 bytes (n=None)</title></circle>
 <circle cx="340.0" cy="2236.3" r="4" fill="#aa8b5b"><title>20261222T1559Z-prime-m6-collision-audit-4007: 2.245e+06 bytes (n=None)</title></circle>
+<circle cx="340.0" cy="2419.7" r="4" fill="#aa8b5b"><title>20261222T1608Z-prime-m6-collision-audit-64007: 2.818e+06 bytes (n=None)</title></circle>
 <rect x="636" y="2255" width="10" height="10" fill="#aa8b5b"/>
 <text x="650" y="2264">prime-m6-collision-tree · peak_rss</text>
 <text x="60" y="2518" font-weight="bold">Series in unit count: gain vs first record (derived, %)</text>
 <rect x="60" y="2528" width="560" height="220" fill="none" stroke="#999"/>
 <line x1="60" y1="2748.0" x2="620" y2="2748.0" stroke="#eee"/>
-<text x="54" y="2752.0" text-anchor="end" fill="#555">-263</text>
+<text x="54" y="2752.0" text-anchor="end" fill="#555">-675</text>
 <line x1="60" y1="2693.0" x2="620" y2="2693.0" stroke="#eee"/>
-<text x="54" y="2697.0" text-anchor="end" fill="#555">-164</text>
+<text x="54" y="2697.0" text-anchor="end" fill="#555">-464</text>
 <line x1="60" y1="2638.0" x2="620" y2="2638.0" stroke="#eee"/>
-<text x="54" y="2642.0" text-anchor="end" fill="#555">-65.3</text>
+<text x="54" y="2642.0" text-anchor="end" fill="#555">-253</text>
 <line x1="60" y1="2583.0" x2="620" y2="2583.0" stroke="#eee"/>
-<text x="54" y="2587.0" text-anchor="end" fill="#555">33.6</text>
+<text x="54" y="2587.0" text-anchor="end" fill="#555">-41.2</text>
 <line x1="60" y1="2528.0" x2="620" y2="2528.0" stroke="#eee"/>
-<text x="54" y="2532.0" text-anchor="end" fill="#555">133</text>
+<text x="54" y="2532.0" text-anchor="end" fill="#555">170</text>
 <text x="60.0" y="2764" text-anchor="middle" fill="#555">2026-12-13</text>
 <text x="246.7" y="2764" text-anchor="middle" fill="#555">2026-12-16</text>
 <text x="433.3" y="2764" text-anchor="middle" fill="#555">2026-12-19</text>
 <text x="620.0" y="2764" text-anchor="middle" fill="#555">2026-12-22</text>
-<line x1="60" y1="2601.7" x2="620" y2="2601.7" stroke="#bbb" stroke-dasharray="4 3"/>
+<line x1="60" y1="2572.3" x2="620" y2="2572.3" stroke="#bbb" stroke-dasharray="4 3"/>
 <text transform="translate(16,2638.0) rotate(-90)" text-anchor="middle" fill="#555">% better than first</text>
 <rect x="636" y="2533" width="10" height="10" fill="#167f73"/>
 <text x="650" y="2542">ecdlp:toy-fp5-r7-forced-non-source</text>
@@ -612,15 +614,15 @@
 <text x="650" y="3214">ic:prime-split-graph-secant-lane1 </text>
 <rect x="636" y="3221" width="10" height="10" fill="#93a1a4"/>
 <text x="650" y="3230">ic:prime-split-graph-secant-lane1 </text>
-<polyline fill="none" stroke="#69879e" stroke-width="2" points="60.0,2601.7 122.2,2546.7"/>
-<circle cx="60.0" cy="2601.7" r="4" fill="#69879e"><title>20261213T1933Z-prime-m3-all8-pencil-ratchet-r1: 8.156e+07 count (n=None)</title></circle>
-<circle cx="122.2" cy="2546.7" r="4" fill="#69879e"><title>20261214T1640Z-prime-m4-all16-shifted-ratchet-r1: 859,343 count (n=None)</title></circle>
+<polyline fill="none" stroke="#69879e" stroke-width="2" points="60.0,2572.3 122.2,2546.5"/>
+<circle cx="60.0" cy="2572.3" r="4" fill="#69879e"><title>20261213T1933Z-prime-m3-all8-pencil-ratchet-r1: 8.156e+07 count (n=None)</title></circle>
+<circle cx="122.2" cy="2546.5" r="4" fill="#69879e"><title>20261214T1640Z-prime-m4-all16-shifted-ratchet-r1: 859,343 count (n=None)</title></circle>
 <rect x="636" y="3237" width="10" height="10" fill="#69879e"/>
 <text x="650" y="3246">ic:prime-split-graph-secant-lane1 </text>
 <rect x="636" y="3253" width="10" height="10" fill="#b05c5c"/>
 <text x="650" y="3262">ic:prime-split-graph-secant-lane1 </text>
-<polyline fill="none" stroke="#5c8a3a" stroke-width="2" points="60.0,2601.7 122.2,2546.3"/>
-<circle cx="60.0" cy="2601.7" r="4" fill="#5c8a3a"><title>20261213T1933Z-prime-m3-all8-pencil-ratchet-r1: 1.098e+08 count (n=None)</title></circle>
+<polyline fill="none" stroke="#5c8a3a" stroke-width="2" points="60.0,2572.3 122.2,2546.3"/>
+<circle cx="60.0" cy="2572.3" r="4" fill="#5c8a3a"><title>20261213T1933Z-prime-m3-all8-pencil-ratchet-r1: 1.098e+08 count (n=None)</title></circle>
 <circle cx="122.2" cy="2546.3" r="4" fill="#5c8a3a"><title>20261214T1640Z-prime-m4-all16-shifted-ratchet-r1: 431,990 count (n=None)</title></circle>
 <rect x="636" y="3269" width="10" height="10" fill="#5c8a3a"/>
 <text x="650" y="3278">ic:prime-split-graph-secant-lane1 </text>
@@ -640,9 +642,9 @@
 <text x="650" y="3390">ic:prime-split-graph-secant-lane1 </text>
 <rect x="636" y="3397" width="10" height="10" fill="#5c8a3a"/>
 <text x="650" y="3406">ic:prime-split-graph-secant-lane1 </text>
-<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="60.0,2601.7 60.0,2566.8"/>
-<circle cx="60.0" cy="2601.7" r="4" fill="#8a5ca8"><title>20261213T0807Z-prime-qq-horner-gcd-prym-relations-r3: 283,441.125 count (n=16)</title></circle>
-<circle cx="60.0" cy="2566.8" r="4" fill="#8a5ca8"><title>20261213T1933Z-prime-m3-all8-pencil-ratchet-r1: 105,235.625 count (n=16)</title></circle>
+<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="60.0,2572.3 60.0,2555.9"/>
+<circle cx="60.0" cy="2572.3" r="4" fill="#8a5ca8"><title>20261213T0807Z-prime-qq-horner-gcd-prym-relations-r3: 283,441.125 count (n=16)</title></circle>
+<circle cx="60.0" cy="2555.9" r="4" fill="#8a5ca8"><title>20261213T1933Z-prime-m3-all8-pencil-ratchet-r1: 105,235.625 count (n=16)</title></circle>
 <rect x="636" y="3413" width="10" height="10" fill="#8a5ca8"/>
 <text x="650" y="3422">ic:prime-split-graph-secant-lane1 </text>
 <rect x="636" y="3429" width="10" height="10" fill="#167f73"/>
@@ -691,10 +693,10 @@
 <text x="650" y="3774">kernel:s4-grid-closure-fp23-w14 · </text>
 <rect x="636" y="3781" width="10" height="10" fill="#5c8a3a"/>
 <text x="650" y="3790">kernel:s4-grid-interior-fp101-w20 </text>
-<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="60.0,2601.7 60.0,2566.7 60.0,2558.6"/>
-<circle cx="60.0" cy="2601.7" r="4" fill="#8a5ca8"><title>20261213T0209Z-s4-grid-structured: 1.178e+07 count (n=1)</title></circle>
-<circle cx="60.0" cy="2566.7" r="4" fill="#8a5ca8"><title>20261213T0211Z-s4-grid-selected: 4.359e+06 count (n=1)</title></circle>
-<circle cx="60.0" cy="2558.6" r="4" fill="#8a5ca8"><title>20261213T0226Z-s4-grid-boundary: 2.644e+06 count (n=1)</title></circle>
+<polyline fill="none" stroke="#8a5ca8" stroke-width="2" points="60.0,2572.3 60.0,2555.9 60.0,2552.1"/>
+<circle cx="60.0" cy="2572.3" r="4" fill="#8a5ca8"><title>20261213T0209Z-s4-grid-structured: 1.178e+07 count (n=1)</title></circle>
+<circle cx="60.0" cy="2555.9" r="4" fill="#8a5ca8"><title>20261213T0211Z-s4-grid-selected: 4.359e+06 count (n=1)</title></circle>
+<circle cx="60.0" cy="2552.1" r="4" fill="#8a5ca8"><title>20261213T0226Z-s4-grid-boundary: 2.644e+06 count (n=1)</title></circle>
 <rect x="636" y="3797" width="10" height="10" fill="#8a5ca8"/>
 <text x="650" y="3806">kernel:s4-grid-maximal-fp101-w20 ·</text>
 <rect x="636" y="3813" width="10" height="10" fill="#167f73"/>
@@ -715,16 +717,18 @@
 <text x="650" y="3934">pkm-tower-presentation-max-cols · </text>
 <rect x="636" y="3941" width="10" height="10" fill="#167f73"/>
 <text x="650" y="3950">prime-field-ecdlp-index-calculus-r</text>
-<polyline fill="none" stroke="#637bad" stroke-width="2" points="620.0,2601.7 620.0,2729.7 620.0,2650.3"/>
-<circle cx="620.0" cy="2601.7" r="4" fill="#637bad"><title>20261222T1559Z-prime-m6-collision-audit-1019: 204,014.1903 count (n=None)</title></circle>
-<circle cx="620.0" cy="2729.7" r="4" fill="#637bad"><title>20261222T1559Z-prime-m6-collision-audit-16067: 673,708.3659 count (n=None)</title></circle>
-<circle cx="620.0" cy="2650.3" r="4" fill="#637bad"><title>20261222T1559Z-prime-m6-collision-audit-4007: 382,557.78 count (n=None)</title></circle>
+<polyline fill="none" stroke="#637bad" stroke-width="2" points="620.0,2572.3 620.0,2632.2 620.0,2595.0 620.0,2729.7"/>
+<circle cx="620.0" cy="2572.3" r="4" fill="#637bad"><title>20261222T1559Z-prime-m6-collision-audit-1019: 204,014.1903 count (n=None)</title></circle>
+<circle cx="620.0" cy="2632.2" r="4" fill="#637bad"><title>20261222T1559Z-prime-m6-collision-audit-16067: 673,708.3659 count (n=None)</title></circle>
+<circle cx="620.0" cy="2595.0" r="4" fill="#637bad"><title>20261222T1559Z-prime-m6-collision-audit-4007: 382,557.78 count (n=None)</title></circle>
+<circle cx="620.0" cy="2729.7" r="4" fill="#637bad"><title>20261222T1608Z-prime-m6-collision-audit-64007: 1.438e+06 count (n=None)</title></circle>
 <rect x="636" y="3957" width="10" height="10" fill="#637bad"/>
 <text x="650" y="3966">prime-m6-collision-tree · optimist</text>
-<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="620.0,2601.7 620.0,2709.9 620.0,2601.7"/>
-<circle cx="620.0" cy="2601.7" r="4" fill="#aa8b5b"><title>20261222T1559Z-prime-m6-collision-audit-1019: 448 count (n=None)</title></circle>
-<circle cx="620.0" cy="2709.9" r="4" fill="#aa8b5b"><title>20261222T1559Z-prime-m6-collision-audit-16067: 1,320 count (n=None)</title></circle>
-<circle cx="620.0" cy="2601.7" r="4" fill="#aa8b5b"><title>20261222T1559Z-prime-m6-collision-audit-4007: 448 count (n=None)</title></circle>
+<polyline fill="none" stroke="#aa8b5b" stroke-width="2" points="620.0,2572.3 620.0,2622.9 620.0,2572.3 620.0,2679.2"/>
+<circle cx="620.0" cy="2572.3" r="4" fill="#aa8b5b"><title>20261222T1559Z-prime-m6-collision-audit-1019: 448 count (n=None)</title></circle>
+<circle cx="620.0" cy="2622.9" r="4" fill="#aa8b5b"><title>20261222T1559Z-prime-m6-collision-audit-16067: 1,320 count (n=None)</title></circle>
+<circle cx="620.0" cy="2572.3" r="4" fill="#aa8b5b"><title>20261222T1559Z-prime-m6-collision-audit-4007: 448 count (n=None)</title></circle>
+<circle cx="620.0" cy="2679.2" r="4" fill="#aa8b5b"><title>20261222T1608Z-prime-m6-collision-audit-64007: 2,288 count (n=None)</title></circle>
 <rect x="636" y="3973" width="10" height="10" fill="#aa8b5b"/>
 <text x="650" y="3982">prime-m6-collision-tree · witness_</text>
 <rect x="636" y="3989" width="10" height="10" fill="#93a1a4"/>
@@ -1177,10 +1181,11 @@
 <text x="650" y="6962">prime-field-ecdlp-index-calculus-r</text>
 <rect x="636" y="6969" width="10" height="10" fill="#167f73"/>
 <text x="650" y="6978">prime-ic-pair-table-setup-wall · h</text>
-<polyline fill="none" stroke="#637bad" stroke-width="2" points="620.0,4715.7 620.0,4713.8 620.0,4733.7"/>
+<polyline fill="none" stroke="#637bad" stroke-width="2" points="620.0,4715.7 620.0,4713.8 620.0,4733.7 620.0,4715.0"/>
 <circle cx="620.0" cy="4715.7" r="4" fill="#637bad"><title>20261222T1559Z-prime-m6-collision-audit-1019: 0.8193 ratio (n=None)</title></circle>
 <circle cx="620.0" cy="4713.8" r="4" fill="#637bad"><title>20261222T1559Z-prime-m6-collision-audit-16067: 0.8658 ratio (n=None)</title></circle>
 <circle cx="620.0" cy="4733.7" r="4" fill="#637bad"><title>20261222T1559Z-prime-m6-collision-audit-4007: 0.3682 ratio (n=None)</title></circle>
+<circle cx="620.0" cy="4715.0" r="4" fill="#637bad"><title>20261222T1608Z-prime-m6-collision-audit-64007: 0.8361 ratio (n=None)</title></circle>
 <rect x="636" y="6985" width="10" height="10" fill="#637bad"/>
 <text x="650" y="6994">prime-m6-collision-tree · exact_re</text>
 <rect x="636" y="7001" width="10" height="10" fill="#aa8b5b"/>

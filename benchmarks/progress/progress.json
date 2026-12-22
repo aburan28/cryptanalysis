@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261222T1559Z-prime-m6-collision-audit-4007",
+  "latest_record": "20261222T1608Z-prime-m6-collision-audit-64007",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 110,
+    "measured": 111,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11468,10 +11468,10 @@
     {
       "better": "higher",
       "first": 0.8192651439920556,
-      "latest": 0.36819875776397515,
+      "latest": 0.83610104906619,
       "latest_derived": {
-        "improvement_vs_first_percent": -55.0574,
-        "improvement_vs_previous_percent": -57.4748
+        "improvement_vs_first_percent": 2.055,
+        "improvement_vs_previous_percent": 127.0787
       },
       "metric": "exact_relation_support",
       "points": [
@@ -11518,6 +11518,21 @@
           "spread": null,
           "summary": "Exact support audit and same-Q cold rho passed for p=4007; optimistic N-row field-work remains above rho, no verified rank",
           "value": 0.36819875776397515
+        },
+        {
+          "commit": "83a3cc780d59",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": 2.055,
+            "improvement_vs_previous_percent": 127.0787
+          },
+          "n": null,
+          "record": "20261222T1608Z-prime-m6-collision-audit-64007",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched p=64007 source-hit audit and same-Q cold rho passed; 46.81x optimistic component screen versus rho, no verified rank",
+          "value": 0.83610104906619
         }
       ],
       "problem": "prime-m6-collision-tree",
@@ -11526,11 +11541,11 @@
     {
       "better": "lower",
       "first": 204014.1903030303,
-      "latest": 382557.7800269906,
+      "latest": 1437592.9255190457,
       "latest_derived": {
-        "improvement_vs_first_percent": -87.5153,
-        "improvement_vs_previous_percent": 43.2161,
-        "value_over_reference": 38.610999
+        "improvement_vs_first_percent": -604.6534,
+        "improvement_vs_previous_percent": -275.7845,
+        "value_over_reference": 46.808835
       },
       "metric": "optimistic_n_row_fp_ops",
       "points": [
@@ -11580,6 +11595,22 @@
           "spread": null,
           "summary": "Exact support audit and same-Q cold rho passed for p=4007; optimistic N-row field-work remains above rho, no verified rank",
           "value": 382557.7800269906
+        },
+        {
+          "commit": "83a3cc780d59",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -604.6534,
+            "improvement_vs_previous_percent": -275.7845,
+            "value_over_reference": 46.808835
+          },
+          "n": null,
+          "record": "20261222T1608Z-prime-m6-collision-audit-64007",
+          "reference": 30712.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Untouched p=64007 source-hit audit and same-Q cold rho passed; 46.81x optimistic component screen versus rho, no verified rank",
+          "value": 1437592.9255190457
         }
       ],
       "problem": "prime-m6-collision-tree",
@@ -11588,10 +11619,10 @@
     {
       "better": "lower",
       "first": 2244608.0,
-      "latest": 2244608.0,
+      "latest": 2818048.0,
       "latest_derived": {
-        "improvement_vs_first_percent": 0.0,
-        "improvement_vs_previous_percent": 11.039
+        "improvement_vs_first_percent": -25.5474,
+        "improvement_vs_previous_percent": -25.5474
       },
       "metric": "peak_rss_bytes",
       "points": [
@@ -11638,6 +11669,21 @@
           "spread": null,
           "summary": "Exact support audit and same-Q cold rho passed for p=4007; optimistic N-row field-work remains above rho, no verified rank",
           "value": 2244608.0
+        },
+        {
+          "commit": "83a3cc780d59",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -25.5474,
+            "improvement_vs_previous_percent": -25.5474
+          },
+          "n": null,
+          "record": "20261222T1608Z-prime-m6-collision-audit-64007",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched p=64007 source-hit audit and same-Q cold rho passed; 46.81x optimistic component screen versus rho, no verified rank",
+          "value": 2818048.0
         }
       ],
       "problem": "prime-m6-collision-tree",
@@ -11646,10 +11692,10 @@
     {
       "better": "lower",
       "first": 448.0,
-      "latest": 448.0,
+      "latest": 2288.0,
       "latest_derived": {
-        "improvement_vs_first_percent": 0.0,
-        "improvement_vs_previous_percent": 66.0606
+        "improvement_vs_first_percent": -410.7143,
+        "improvement_vs_previous_percent": -410.7143
       },
       "metric": "witness_edges",
       "points": [
@@ -11696,6 +11742,21 @@
           "spread": null,
           "summary": "Exact support audit and same-Q cold rho passed for p=4007; optimistic N-row field-work remains above rho, no verified rank",
           "value": 448.0
+        },
+        {
+          "commit": "83a3cc780d59",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -410.7143,
+            "improvement_vs_previous_percent": -410.7143
+          },
+          "n": null,
+          "record": "20261222T1608Z-prime-m6-collision-audit-64007",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched p=64007 source-hit audit and same-Q cold rho passed; 46.81x optimistic component screen versus rho, no verified rank",
+          "value": 2288.0
         }
       ],
       "problem": "prime-m6-collision-tree",
