@@ -224,6 +224,7 @@ pub mod lattice;
 pub mod lattice_fplll;
 pub mod legacy_curve_attacks;
 pub mod m31_p256_resultant_multiradix_ic;
+pub mod m6_hashed_btn;
 pub mod matrix_f5_f2;
 pub mod mazur_tate_sigma;
 pub mod md5_chosen_prefix;
