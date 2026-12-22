@@ -1,7 +1,7 @@
 //! Residual-nearest-base partial-sum beam on ordinary prime-field toys.
 #![forbid(unsafe_code)]
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::fs::File;
 use std::io::{BufWriter, Write};
 
@@ -24,10 +24,10 @@ const PANEL: [Curve; 4] = [
     Curve { p: 131071, a: 35095, b: 108302, r: 131009, n: 19 },
     Curve { p: 524287, a: 45093, b: 323012, r: 524497, n: 24 },
 ];
-const BASE_SEED: &str = "1b525a11c0f0515fe06d48c658f48a04e3a633c91e76f4ee8b1876ce49b67a44";
-const TARGET_SEED: &str = "88582d9ce8cc27dfbba9ad0ade9a5834c23cf298e045409792a2fa7ec07af47f";
-const BLIND_SEED: &str = "1ba7fb841f35db7234b162070439f18bf63ded6fbd2c57d854b141f048e7e680";
-const CONTROL_SEED: &str = "5212fdd69edd1d072f4f812737d6ca89b4b405a5835b09fbb20e8eefc36de30d";
+const BASE_SEED: &str = "004c5a024a8edc6f1d23399e98c73124777890ec51b2fe826bd93b44b066de58";
+const TARGET_SEED: &str = "78e0aababcdc4a2c3abe5bd2f011048a69ee776953747a30a192ca595b0e9f3e";
+const BLIND_SEED: &str = "0663715cd52fcaff1a68b4e7a3000908209960b0f1b4029e15527324f4874596";
+const CONTROL_SEED: &str = "52d3fb9d2cfbe389b792068044cf2ac68fd3b5fbd01713da294b8620af0e131b";
 
 #[derive(Clone, Copy, Default)]
 struct Ops {
@@ -229,6 +229,7 @@ struct BeamInput<'a> {
     b:&'a [Point],
     neg_b:&'a [Point],
     sorted_x:&'a [(u64,usize)],
+    pairs:&'a HashMap<Point, Vec<(usize,usize)>>,
     s:Point,
     control_seed:&'a [u8;32],
 }
@@ -240,6 +241,9 @@ struct Outcome {
     duplicate_masks:u64,
     integer_ops:u64,
     hashes:u64,
+    pair_lookups:u64,
+    pair_candidates:u64,
+    overlap_rejects:u64,
     max_live_children:usize,
     ops:Ops,
 }
@@ -279,11 +283,11 @@ fn sum_mask(c:Curve,b:&[Point],mask:u64,o:&mut Ops)->Point {
     acc
 }
 fn beam(input:BeamInput<'_>,width:usize,arm:Arm)->Outcome {
-    let BeamInput{c,ci,b,neg_b,sorted_x,s,control_seed}=input;
+    let BeamInput{c,ci,b,neg_b,sorted_x,pairs,s,control_seed}=input;
     assert!(width>=1 && width<=b.len());
     let mut result=Outcome::default();
     let mut states=vec![BeamState{mask:0,residual:s,rank:Rank::Distance(0)}];
-    for depth in 0..6u32 {
+    for depth in 0..4u32 {
         let mut seen=HashSet::new();
         let mut next=Vec::new();
         for state in &states {
@@ -293,12 +297,23 @@ fn beam(input:BeamInput<'_>,width:usize,arm:Arm)->Outcome {
                 if !seen.insert(child_mask) {result.duplicate_masks+=1;continue;}
                 let residual=ec_add(c,state.residual,neg_pt,&mut result.ops);
                 result.children+=1;
-                if depth==5 {
-                    if residual==Point::O {
-                        assert_eq!(sum_mask(c,b,child_mask,&mut result.ops),s,"full-point witness");
-                        result.hit=true;
-                        result.mask=child_mask;
-                        return result;
+                if depth==3 {
+                    result.pair_lookups+=1;
+                    if let Some(completions)=pairs.get(&residual) {
+                        for &(k,l) in completions {
+                            result.pair_candidates+=1;
+                            let pair_mask=(1u64<<k)|(1u64<<l);
+                            if child_mask&pair_mask!=0 {
+                                result.overlap_rejects+=1;
+                                continue;
+                            }
+                            let full_mask=child_mask|pair_mask;
+                            assert_eq!(full_mask.count_ones(),6);
+                            assert_eq!(sum_mask(c,b,full_mask,&mut result.ops),s,"full-point witness");
+                            result.hit=true;
+                            result.mask=full_mask;
+                            return result;
+                        }
                     }
                 } else {
                     let rank=match arm {
@@ -312,7 +327,7 @@ fn beam(input:BeamInput<'_>,width:usize,arm:Arm)->Outcome {
                 }
             }
         }
-        if depth<5 {
+        if depth<3 {
             result.max_live_children=result.max_live_children.max(next.len());
             next.sort_unstable_by(|a,b|{
                 result.integer_ops+=1;
@@ -332,6 +347,9 @@ struct Acc {
     duplicate_masks:u64,
     integer_ops:u64,
     hashes:u64,
+    pair_lookups:u64,
+    pair_candidates:u64,
+    overlap_rejects:u64,
     max_live_children:usize,
     ops:Ops,
 }
@@ -342,6 +360,9 @@ impl Acc {
         self.duplicate_masks+=outcome.duplicate_masks;
         self.integer_ops+=outcome.integer_ops;
         self.hashes+=outcome.hashes;
+        self.pair_lookups+=outcome.pair_lookups;
+        self.pair_candidates+=outcome.pair_candidates;
+        self.overlap_rejects+=outcome.overlap_rejects;
         self.max_live_children=self.max_live_children.max(outcome.max_live_children);
         self.ops=self.ops.plus(outcome.ops);
     }
@@ -358,6 +379,18 @@ fn run(ci:usize,c:Curve,summary:&mut impl Write,rows:&mut impl Write) {
         let Point::P(x,_)=pt else {unreachable!()}; (x,i)
     }).collect::<Vec<_>>();
     sorted_x.sort_unstable();
+    let mut pairs:HashMap<Point,Vec<(usize,usize)>>=HashMap::new();
+    let mut pair_collisions=0u64;
+    for i in 0..c.n {
+        for j in i+1..c.n {
+            let sum=ec_add(c,b[i],b[j],&mut setup);
+            let bucket=pairs.entry(sum).or_default();
+            if !bucket.is_empty() {pair_collisions+=1;}
+            bucket.push((i,j));
+        }
+    }
+    let pair_entries=c.n*(c.n-1)/2;
+    let pair_logical_words=2*pairs.len()+2*pair_entries;
     let mut prior=Vec::new();
     let mut target_ops=Ops::default();
     let mut source_ops=Ops::default();
@@ -374,7 +407,7 @@ fn run(ci:usize,c:Curve,summary:&mut impl Write,rows:&mut impl Write) {
             let mut source_trial_ops=Ops::default();
             let s=ec_add(c,q,mul_point(c,g,u,&mut source_trial_ops),&mut source_trial_ops);
             source_ops=source_ops.plus(source_trial_ops);
-            let input=BeamInput{c,ci,b:&b,neg_b:&neg_b,sorted_x:&sorted_x,s,control_seed:&control_seed};
+            let input=BeamInput{c,ci,b:&b,neg_b:&neg_b,sorted_x:&sorted_x,pairs:&pairs,s,control_seed:&control_seed};
             let outcomes=[
                 beam(input,1,Arm::Score),beam(input,1,Arm::Control),
                 beam(input,c.n,Arm::Score),beam(input,c.n,Arm::Control),
@@ -391,7 +424,7 @@ fn run(ci:usize,c:Curve,summary:&mut impl Write,rows:&mut impl Write) {
             let (sx,sy)=match s {Point::O=>(c.p,c.p),Point::P(x,y)=>(x,y)};
             let mut cells=vec![ci.to_string(),ti.to_string(),bi.to_string(),qx.to_string(),qy.to_string(),u.to_string(),sx.to_string(),sy.to_string(),q_draws.to_string(),u_draws.to_string(),source_trial_ops.m.to_string(),source_trial_ops.s.to_string(),source_trial_ops.a.to_string(),source_trial_ops.i.to_string()];
             for out in outcomes {
-                cells.extend([u8::from(out.hit).to_string(),out.mask.to_string(),out.children.to_string(),out.duplicate_masks.to_string(),out.ops.m.to_string(),out.ops.s.to_string(),out.ops.a.to_string(),out.ops.i.to_string(),out.integer_ops.to_string(),out.hashes.to_string()]);
+                cells.extend([u8::from(out.hit).to_string(),out.mask.to_string(),out.children.to_string(),out.duplicate_masks.to_string(),out.ops.m.to_string(),out.ops.s.to_string(),out.ops.a.to_string(),out.ops.i.to_string(),out.integer_ops.to_string(),out.hashes.to_string(),out.pair_lookups.to_string(),out.pair_candidates.to_string(),out.overlap_rejects.to_string()]);
             }
             writeln!(rows,"{}",cells.join(",")).unwrap();
         }
@@ -400,12 +433,13 @@ fn run(ci:usize,c:Curve,summary:&mut impl Write,rows:&mut impl Write) {
         let width=if arm_index<2 {1} else {c.n};
         let arm=if arm_index%2==0 {"score"} else {"control"};
         let cold=if stat.hits==0 {"null".to_string()} else {
-            (setup.total() as f64+c.n as f64*(source_ops.total()+stat.ops.total()) as f64/stat.hits as f64).to_string()
+            (setup.total() as f64+target_ops.total() as f64+c.n as f64*(source_ops.total()+stat.ops.total()) as f64/stat.hits as f64).to_string()
         };
         let cells=vec![
             ci.to_string(),c.p.to_string(),c.r.to_string(),c.n.to_string(),width.to_string(),arm.to_string(),
             stat.hits.to_string(),stat.children.to_string(),stat.duplicate_masks.to_string(),
-            stat.integer_ops.to_string(),stat.hashes.to_string(),stat.max_live_children.to_string(),
+            stat.integer_ops.to_string(),stat.hashes.to_string(),stat.pair_lookups.to_string(),stat.pair_candidates.to_string(),stat.overlap_rejects.to_string(),stat.max_live_children.to_string(),
+            pair_entries.to_string(),pairs.len().to_string(),pair_collisions.to_string(),pair_logical_words.to_string(),
             base_draws.to_string(),target_draws.to_string(),blind_draws.to_string(),
             setup.m.to_string(),setup.s.to_string(),setup.a.to_string(),setup.i.to_string(),
             target_ops.total().to_string(),source_ops.total().to_string(),
@@ -420,8 +454,14 @@ fn main() {
     assert_eq!(args.len(),3,"usage: prime_m6_partial_beam SUMMARY.csv ROWS.csv");
     let mut summary=BufWriter::new(File::create(&args[1]).expect("summary file"));
     let mut rows=BufWriter::new(File::create(&args[2]).expect("rows file"));
-    writeln!(summary,"ci,p,r,n,width,arm,hits,children,duplicate_masks,integer_ops,hashes,max_live_children,base_draws,target_draws,blind_draws,setup_m,setup_s,setup_a,setup_i,target_msa,source_msa,walk_m,walk_s,walk_a,walk_i,optimistic_cold_msa").unwrap();
-    writeln!(rows,"ci,ti,bi,qx,qy,u,sx,sy,q_draws,u_draws,source_m,source_s,source_a,source_i,score1_hit,score1_mask,score1_children,score1_duplicates,score1_m,score1_s,score1_a,score1_i,score1_integer,score1_hashes,control1_hit,control1_mask,control1_children,control1_duplicates,control1_m,control1_s,control1_a,control1_i,control1_integer,control1_hashes,scoreN_hit,scoreN_mask,scoreN_children,scoreN_duplicates,scoreN_m,scoreN_s,scoreN_a,scoreN_i,scoreN_integer,scoreN_hashes,controlN_hit,controlN_mask,controlN_children,controlN_duplicates,controlN_m,controlN_s,controlN_a,controlN_i,controlN_integer,controlN_hashes").unwrap();
+    writeln!(summary,"ci,p,r,n,width,arm,hits,children,duplicate_masks,integer_ops,hashes,pair_lookups,pair_candidates,overlap_rejects,max_live_children,pair_entries,pair_keys,pair_collisions,pair_logical_words,base_draws,target_draws,blind_draws,setup_m,setup_s,setup_a,setup_i,target_msa,source_msa,walk_m,walk_s,walk_a,walk_i,optimistic_cold_msa").unwrap();
+    let mut header=String::from("ci,ti,bi,qx,qy,u,sx,sy,q_draws,u_draws,source_m,source_s,source_a,source_i");
+    for arm in ["score1","control1","scoreN","controlN"] {
+        for field in ["hit","mask","children","duplicates","m","s","a","i","integer","hashes","pair_lookups","pair_candidates","overlap_rejects"] {
+            header.push_str(&format!(",{arm}_{field}"));
+        }
+    }
+    writeln!(rows,"{header}").unwrap();
     for (ci,c) in PANEL.iter().copied().enumerate() {run(ci,c,&mut summary,&mut rows);}
 }
 #[cfg(test)]
@@ -439,11 +479,13 @@ mod tests {
         let (_,all,_)=base(c,0,&hex_seed(BASE_SEED),&mut o);
         let b=all[..6].to_vec();
         let neg_b=b.iter().map(|&pt|neg(c,pt,&mut o)).collect::<Vec<_>>();
+        let mut pairs:HashMap<Point,Vec<(usize,usize)>>=HashMap::new();
+        for i in 0..b.len() {for j in i+1..b.len() {pairs.entry(ec_add(c,b[i],b[j],&mut o)).or_default().push((i,j));}}
         let mut sorted_x=b.iter().enumerate().map(|(i,&pt)|{let Point::P(x,_)=pt else {unreachable!()};(x,i)}).collect::<Vec<_>>();
         sorted_x.sort_unstable();
         let s=sum_mask(c,&b,63,&mut o);
         let seed=hex_seed(CONTROL_SEED);
-        let input=BeamInput{c,ci:0,b:&b,neg_b:&neg_b,sorted_x:&sorted_x,s,control_seed:&seed};
+        let input=BeamInput{c,ci:0,b:&b,neg_b:&neg_b,sorted_x:&sorted_x,pairs:&pairs,s,control_seed:&seed};
         let out=beam(input,b.len(),Arm::Score);
         assert!(out.hit);
         assert_eq!(out.mask.count_ones(),6);
