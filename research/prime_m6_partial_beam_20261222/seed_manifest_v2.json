@@ -1,0 +1,15 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study": "prime-m6-partial-beam/2-corrected",
+  "prng": "SHA-256 FIPS 180-4, domain-separated counter streams",
+  "base_seed_hex": "004c5a024a8edc6f1d23399e98c73124777890ec51b2fe826bd93b44b066de58",
+  "target_seed_hex": "78e0aababcdc4a2c3abe5bd2f011048a69ee776953747a30a192ca595b0e9f3e",
+  "blind_seed_hex": "0663715cd52fcaff1a68b4e7a3000908209960b0f1b4029e15527324f4874596",
+  "control_seed_hex": "52d3fb9d2cfbe389b792068044cf2ac68fd3b5fbd01713da294b8620af0e131b",
+  "bootstrap_seed_hex": "e8777b813351f8907fb8e2b9202a18968e69c59ceb241af7c6aa745f8a2c8f8f",
+  "encoding": "seed32 || domain_utf8 || curve_index_u16be || target_or_base_index_u32be || blind_index_u32be || counter_u32be || extra; first 8 digest bytes u64 big-endian; reject when word >= floor(2^64/m)*m, then reduce modulo m",
+  "domains": ["base-x/v1", "target-x/v1", "target-sign/v1", "blind/v1", "control/v1"],
+  "panel": {"curve_indices":[0,1,2,3],"base_sizes":[11,17,19,24],"targets_per_curve":32,"blinds_per_target":128,"beam_widths":["1","N"],"arms":["residual-nearest-base","SHA-control"]},
+  "replicates": "one new public v2 toy panel, fresh from first outcomes; replay is not independent sampling",
+  "private_planting_key": null
+}
