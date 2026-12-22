@@ -442,17 +442,8 @@ fn ref_triples(c: Curve, a:&[Point],b:&[Point],d:&[Point]) -> Vec<Point> {
     out
 }
 
-#[derive(Clone,Copy)]
+#[derive(Clone,Copy,Debug)]
 struct Walk { p:Point, a:u64, b:u64 }
-
-fn canonical_walk(c:Curve,mut w:Walk,f:&mut Field) -> Walk {
-    if !w.p.inf && w.p.y>c.p-w.p.y {
-        w.p=f.neg(w.p);
-        w.a=if w.a==0 {0} else {c.r-w.a};
-        w.b=if w.b==0 {0} else {c.r-w.b};
-    }
-    w
-}
 
 fn rho_step(c:Curve,jumps:&[(Point,u64,u64)],mut w:Walk,f:&mut Field) -> Walk {
     let index=if w.p.inf {0} else {((w.p.x^(w.p.x>>7)^(w.p.y<<1))&15) as usize};
@@ -460,7 +451,7 @@ fn rho_step(c:Curve,jumps:&[(Point,u64,u64)],mut w:Walk,f:&mut Field) -> Walk {
     w.p=f.point_add(w.p,jump);
     w.a=(w.a+a)%c.r;
     w.b=(w.b+b)%c.r;
-    canonical_walk(c,w,f)
+    w
 }
 
 fn rho(c:Curve,g:Point,q:Point) -> (u64,Cost,u64,u64) {
@@ -482,7 +473,7 @@ fn rho(c:Curve,g:Point,q:Point) -> (u64,Cost,u64,u64) {
         let b=1+start_rng.next()%(c.r-1);
         let ag=f.scalar(g,a);
         let bq=f.scalar(q,b);
-        let start=canonical_walk(c,Walk{p:f.point_add(ag,bq),a,b},&mut f);
+        let start=Walk{p:f.point_add(ag,bq),a,b};
         let mut slow=start;
         let mut fast=start;
         for _ in 0..limit {
@@ -490,10 +481,14 @@ fn rho(c:Curve,g:Point,q:Point) -> (u64,Cost,u64,u64) {
             fast=rho_step(c,&jumps,fast,&mut f);
             fast=rho_step(c,&jumps,fast,&mut f);
             steps+=3;
-            if slow.p==fast.p {
-                let den=rem(slow.b as i128-fast.b as i128,c.r);
+            if slow.p.x==fast.p.x && (slow.p.inf==fast.p.inf) {
+                let opposite=slow.p!=fast.p;
+                if opposite { assert_eq!(f.add(slow.p.y,fast.p.y),0); }
+                let fast_a=if opposite && fast.a!=0 {c.r-fast.a} else {fast.a};
+                let fast_b=if opposite && fast.b!=0 {c.r-fast.b} else {fast.b};
+                let den=rem(slow.b as i128-fast_b as i128,c.r);
                 if den!=0 {
-                    let num=rem(fast.a as i128-slow.a as i128,c.r);
+                    let num=rem(fast_a as i128-slow.a as i128,c.r);
                     let d=rem(num as i128*ref_inv(den,c.r) as i128,c.r);
                     if ref_scalar(c,g,d)==q { return (d,f.cost,steps,attempt+1); }
                 }
@@ -598,5 +593,30 @@ mod tests {
             }
         }
         assert_eq!(points.into_iter().collect::<HashSet<_>>(),expected);
+    }
+
+    #[test]
+    fn rho_walk_preserves_linear_coordinates() {
+        let c=Curve{p:2027,a:1086,b:64,r:2069};
+        let g=Point{x:458,y:183,inf:false};
+        let q=Point{x:2009,y:440,inf:false};
+        let mut f=Field::new(c);
+        let mut rng=SplitMix64(0xd1b54a32d192ed03 ^ c.p ^ c.r);
+        let mut jumps=Vec::new();
+        for _ in 0..16 {
+            let a=1+rng.next()%(c.r-1);
+            let b=1+rng.next()%(c.r-1);
+            let ag=f.scalar(g,a);
+            let bq=f.scalar(q,b);
+            jumps.push((f.point_add(ag,bq),a,b));
+        }
+        let mut w=Walk{p:g,a:1,b:0};
+        for _ in 0..1000 {
+            assert_eq!(ref_add(c,ref_scalar(c,g,w.a),ref_scalar(c,q,w.b)),w.p);
+            w=rho_step(c,&jumps,w,&mut f);
+        }
+        let (d,_,steps,_)=rho(c,g,q);
+        assert!(steps>0);
+        assert_eq!(ref_scalar(c,g,d),q);
     }
 }
