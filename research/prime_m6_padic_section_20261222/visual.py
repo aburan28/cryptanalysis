@@ -71,7 +71,7 @@ def pdf(path):
     lines=[
       'Measured: all six words, base rejection/root recovery, Fp and ring M/S/A/I, censored branches.',
       'Largest rung: 2 certified source points; at most 4 after granting both censored words success.',
-      'Explicit 3+3 table: C(N,3) = Theta(N^3) entries and scans; N = Theta(r^1/3) gives Theta(r).',
+      'Explicit 3+3 table: C(N,3) = Theta(N^3); N = Theta(r^1/6) gives Theta(r^1/2).',
       'Peak process RSS: 81,346,560 bytes. Rank, descent and verification remain unmeasured.',
       'No held-out target log or attack performance claim. Full cube-root objective remains open.'
     ]
