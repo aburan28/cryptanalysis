@@ -126,8 +126,14 @@ pub struct CoverChecks {
     /// Whether `#E(F_{p^6})` divides `#Jac(H)(F_{p²})` (here: equality).
     pub divides: bool,
     /// `L_{H/k}(T)` (ascending coefficients, degree 6) computed from the
-    /// point counts `#H(F_{p²}), #H(F_{p⁴}), #H(F_{p^6})`.
+    /// point counts `#H(F_{p²}), #H(F_{p⁴}), #H(F_{p^6})`; empty when
+    /// unavailable.
     pub l_poly_h_fp2: Vec<BigInt>,
+    /// Whether `L_{H/k}` could be computed at all (the cover is
+    /// non-degenerate, the `F_{p⁴}` embedding was built and the counts are a
+    /// genus-3 curve's). `false` here separates "could not test" from a
+    /// failed `weil_restriction_l_poly_matches`.
+    pub l_poly_available: bool,
     /// Whether `L_{H/k}(T) = L_{E/K}(T³)`: the Weil-restriction claim
     /// `Jac(H) ~ Res_{K/k}(E)`, tested rather than assumed.
     pub weil_restriction_l_poly_matches: bool,
@@ -407,7 +413,7 @@ impl GhsCoverFq6 {
     /// `F_{p²}`-point above `x = ∞`, so the **predicted finite count is `p²`**.
     pub fn count_h_fp2_finite(&self) -> u64 {
         let fq = &self.fq6;
-        let pp = BigUint::from(self.p * self.p);
+        let pp = BigUint::from(self.p).pow(2);
         let [a0, a1, _] = &self.orbit;
         let mut n = 0u64;
         for x in enumerate_fq(fq) {
@@ -540,8 +546,8 @@ impl GhsCoverFq6 {
     /// by `σ²` is a root of all three) exactly one of the four places is
     /// fixed, which `1 + χ(0) = 1` also gives. One place above `∞`. So
     /// `#H(F_{p⁴}) = #{(x, y) ∈ F_{p⁴}² : y² = N(x)} + 1`.
-    pub fn count_h_fp4(&self) -> Option<u64> {
-        let (fq4, norm) = self.norm_poly_over_fp4()?;
+    pub fn count_h_fp4(&self, rng: &mut impl RngCore) -> Option<u64> {
+        let (fq4, norm) = self.norm_poly_over_fp4(rng)?;
         let mut n = 1u64; // the place at infinity
         for x in enumerate_fq(&fq4) {
             let v = norm.eval(&x, &fq4);
@@ -562,8 +568,9 @@ impl GhsCoverFq6 {
     /// `d ∉ R`, are square roots of `g_d(x)`: the rational places number
     /// `∏_{l ∈ R∖i*} (1 + χ(g_l'(x)/g_{i*}'(x))) · ∏_{d ∉ R} (1 + χ(g_d(x)))`.
     /// Above `∞` all three covers ramify with leading coefficient `1`, giving
-    /// `2² = 4` rational places.
-    pub fn count_h_fp6(&self) -> u64 {
+    /// `2² = 4` rational places. `None` when some `gᵢ` has a repeated root
+    /// (a degenerate cover: the local factor is then undefined).
+    pub fn count_h_fp6(&self) -> Option<u64> {
         let fq = &self.fq6;
         let g: [Vec<Poly>; 3] = [self.g_poly(0), self.g_poly(1), self.g_poly(2)];
         let eval = |c: &[Poly], x: &Poly| -> Poly {
@@ -581,10 +588,8 @@ impl GhsCoverFq6 {
             }
             acc
         };
-        let chi1 = |v: &Poly| -> u64 {
-            if v.is_zero() {
-                1
-            } else if fq.is_square(v) {
+        let one_plus_chi = |v: &Poly| -> u64 {
+            if fq.is_square(v) {
                 2
             } else {
                 0
@@ -592,68 +597,113 @@ impl GhsCoverFq6 {
         };
         let mut n = 4u64; // places above infinity
         for x in enumerate_fq(fq) {
-            let vals: Vec<Poly> = g.iter().map(|c| eval(c, &x)).collect();
-            let r: Vec<usize> = (0..3).filter(|&i| vals[i].is_zero()).collect();
+            let vals = [eval(&g[0], &x), eval(&g[1], &x), eval(&g[2], &x)];
             let mut local = 1u64;
-            for d in (0..3).filter(|i| !r.contains(i)) {
-                local *= chi1(&vals[d]);
+            let mut i_star: Option<usize> = None;
+            for (i, v) in vals.iter().enumerate() {
+                if v.is_zero() {
+                    if i_star.is_none() {
+                        i_star = Some(i);
+                    }
+                } else if local != 0 {
+                    local *= one_plus_chi(v);
+                }
             }
-            if let Some(&i_star) = r.first() {
+            if local == 0 {
+                continue;
+            }
+            if let Some(i_star) = i_star {
                 let d_star = deriv(&g[i_star], &x);
-                let inv = fq.inv(&d_star).expect("simple root");
-                for &l in &r[1..] {
-                    let ratio = fq.mul(&deriv(&g[l], &x), &inv);
-                    local *= chi1(&ratio);
+                let inv = fq.inv(&d_star)?; // repeated root: undefined
+                for (l, v) in vals.iter().enumerate().skip(i_star + 1) {
+                    if !v.is_zero() {
+                        continue;
+                    }
+                    let d_l = deriv(&g[l], &x);
+                    if d_l.is_zero() {
+                        return None;
+                    }
+                    local *= one_plus_chi(&fq.mul(&d_l, &inv));
+                    if local == 0 {
+                        break;
+                    }
                 }
             }
             n += local;
         }
-        n
+        Some(n)
     }
 
     /// `L_{H/k}(T)` over `k = F_{p²}` from `#H(F_{p²}), #H(F_{p⁴}), #H(F_{p^6})`
-    /// (genus 3, so three counts determine it). `None` when the `F_{p⁴}`
-    /// embedding cannot be built or the counts are not those of a genus-3
-    /// curve.
-    pub fn l_poly_h_fp2(&self) -> Option<Vec<BigInt>> {
+    /// (genus 3, so three counts determine it). `None` for a degenerate cover
+    /// (`orbit_size_three` false or a zero branch point), when the `F_{p⁴}`
+    /// embedding cannot be built, or when the counts are not those of a
+    /// genus-3 curve. The caller's `rng` drives the `F_{p⁴}` construction, so
+    /// a run is reproducible from its seed.
+    pub fn l_poly_h_fp2(&self, rng: &mut impl RngCore) -> Option<Vec<BigInt>> {
+        if !self.orbit_size_three() || self.orbit.iter().any(|a| a.is_zero()) {
+            return None;
+        }
         let counts = [
             BigUint::from(self.count_h_fp2()),
-            BigUint::from(self.count_h_fp4()?),
-            BigUint::from(self.count_h_fp6()),
+            BigUint::from(self.count_h_fp4(rng)?),
+            BigUint::from(self.count_h_fp6()?),
         ];
-        l_poly_from_counts(&BigUint::from(self.p * self.p), &counts).ok()
+        let l = l_poly_from_counts(&BigUint::from(self.p).pow(2), &counts).ok()?;
+        // Functional equation a_{6−i} = q^{3−i} a_i: a genus-3 L-polynomial.
+        let q = BigInt::from(self.p).pow(2);
+        for i in 0..3 {
+            if l[6 - i] != &l[i] * q.pow(3 - i as u32) {
+                return None;
+            }
+        }
+        Some(l)
     }
 
-    /// `L_{E/K}(T) = 1 − t T + p^6 T²` from the exhaustive `#E(F_{p^6})`.
-    pub fn l_poly_e_fp6(&self) -> Vec<BigInt> {
+    /// `L_{E/K}(T) = 1 − t T + p^6 T²` from an already computed `#E(F_{p^6})`.
+    pub fn l_poly_e_from_order(&self, order_e: &BigUint) -> Vec<BigInt> {
         let q6 = BigInt::from(self.p).pow(6);
-        let t = &q6 + BigInt::one() - BigInt::from(self.order_e_fp6());
+        let t = &q6 + BigInt::one() - BigInt::from(order_e.clone());
         vec![BigInt::one(), -t, q6]
     }
 
+    /// `L_{E/K}(T)` from the exhaustive `#E(F_{p^6})`.
+    pub fn l_poly_e_fp6(&self) -> Vec<BigInt> {
+        self.l_poly_e_from_order(&self.order_e_fp6())
+    }
+
+    /// `L_{E/K}(T³)`, the L-polynomial of `Res_{K/k}(E)` over `k`.
+    pub fn l_poly_res_e(&self, order_e: &BigUint) -> Vec<BigInt> {
+        let l_e = self.l_poly_e_from_order(order_e);
+        let mut l_res = vec![BigInt::zero(); 7];
+        l_res[0] = l_e[0].clone();
+        l_res[3] = l_e[1].clone();
+        l_res[6] = l_e[2].clone();
+        l_res
+    }
+
     /// `#Jac(H)(F_{p²}) = L_{H/k}(1)`, computed from the point counts of `H`
-    /// alone. Returns `0` when the L-polynomial is unavailable, so that the
-    /// divisibility check fails rather than passes by default.
-    pub fn order_jac_h_fp2(&self) -> BigUint {
-        let Some(l) = self.l_poly_h_fp2() else {
-            return BigUint::zero();
-        };
+    /// alone. `None` when the L-polynomial is unavailable.
+    pub fn order_jac_h_fp2(&self, rng: &mut impl RngCore) -> Option<BigUint> {
+        let l = self.l_poly_h_fp2(rng)?;
         let sum: BigInt = l.iter().sum();
-        sum.to_biguint().unwrap_or_default()
+        sum.to_biguint()
     }
 
     /// `N = g₀g₁g₂ ∈ F_{p²}[x]` carried into a freshly built `F_{p⁴}`
     /// (`F_{p²} ⊂ F_{p⁴}` via a root of the minimal polynomial of a generator
     /// `w` of the subfield `F_{p²} ⊂ F_{p^6}`).
-    fn norm_poly_over_fp4(&self) -> Option<(Fq, ExtPoly)> {
+    fn norm_poly_over_fp4(&self, rng: &mut impl RngCore) -> Option<(Fq, ExtPoly)> {
         let fq6 = &self.fq6;
         let p = self.p;
-        let pp = BigUint::from(p * p);
-        // A generator of F_{p²} inside F_{p^6}: w = Tr_{K/k}(a) for the first a
-        // whose trace is outside F_p.
+        let pp = BigUint::from(p).pow(2);
+        // A generator of F_{p²} inside F_{p^6}: w = Tr_{K/k}(a) for the first
+        // basis monomial a = t^i whose trace is outside F_p (the trace is
+        // F_p-linear onto F_{p²}, so one of t, …, t^5 works).
         let in_fp = |z: &Poly| z.degree().is_none_or(|d| d == 0);
         let mut w = None;
-        for a in enumerate_fq(fq6) {
+        for i in 1..6u64 {
+            let a = Poly::from_coeffs((0..=i).map(|j| u64::from(j == i)).collect(), &fq6.f);
             let a1 = fq6.pow(&a, &pp);
             let a2 = fq6.pow(&a1, &pp);
             let tr = fq6.add(&a, &fq6.add(&a1, &a2));
@@ -671,9 +721,8 @@ impl GhsCoverFq6 {
             return None;
         }
         let const_of = |z: &Poly| -> u64 { z.coeff(0).lo() };
-        let mut rng = rand::rngs::OsRng;
         let fp = fq6.f;
-        let pi4 = Poly::random_irreducible(4, &fp, &mut rng);
+        let pi4 = Poly::random_irreducible(4, &fp, rng);
         let fq4 = Fq::new(fp, pi4);
         let mu = ExtPoly::from_coeffs(
             vec![
@@ -686,7 +735,7 @@ impl GhsCoverFq6 {
             ],
             &fq4,
         );
-        let w4 = mu.roots(&fq4, &mut rng).into_iter().next()?;
+        let w4 = mu.roots(&fq4, rng).into_iter().next()?;
         // z = u + v·w for z ∈ F_{p²} ⊂ F_{p^6}: solve on a coordinate where w
         // has a nonzero digit, then check.
         let w_coeffs = poly_coeffs_u64(&w);
@@ -694,15 +743,15 @@ impl GhsCoverFq6 {
         let embed = |z: &Poly| -> Option<Poly> {
             let zc = poly_coeffs_u64(z);
             let zi = zc.get(pivot).copied().unwrap_or(0);
-            let fp6 = &fq6.f;
-            let v = fp6.mul(fp6.element(zi), fp6.inv(fp6.element(w_coeffs[pivot]))?);
-            let u = fp6.sub(
-                fp6.element(zc.first().copied().unwrap_or(0)),
-                fp6.mul(v, fp6.element(w_coeffs[0])),
+            let fp = &fq6.f;
+            let v = fp.mul(fp.element(zi), fp.inv(fp.element(w_coeffs[pivot]))?);
+            let u = fp.sub(
+                fp.element(zc.first().copied().unwrap_or(0)),
+                fp.mul(v, fp.element(w_coeffs[0])),
             );
             let back = fq6.add(
-                &Poly::from_coeffs(vec![u.lo()], fp6),
-                &fq6.mul(&Poly::from_coeffs(vec![v.lo()], fp6), &w),
+                &Poly::from_coeffs(vec![u.lo()], fp),
+                &fq6.mul(&Poly::from_coeffs(vec![v.lo()], fp), &w),
             );
             if &back != z {
                 return None;
@@ -718,7 +767,8 @@ impl GhsCoverFq6 {
         for c in &norm6 {
             coeffs.push(embed(c)?);
         }
-        Some((fq4.clone(), ExtPoly::from_coeffs(coeffs, &fq4)))
+        let norm4 = ExtPoly::from_coeffs(coeffs, &fq4);
+        Some((fq4, norm4))
     }
 
     /// Transfer a planted DLP `(P, Q = d·P)` on `E(F_{p^6})` into the
@@ -802,16 +852,18 @@ impl GhsCoverFq6 {
             && a2 != &Poly::zero()
             && self.orbit_size_three();
         let order_e = self.order_e_fp6();
-        let l_h = self.l_poly_h_fp2().unwrap_or_default();
+        // L_{H/k} only for a non-degenerate cover (the local factors need
+        // simple roots); it fails closed otherwise.
+        let l_h = if frobenius_structure_ok {
+            self.l_poly_h_fp2(rng).unwrap_or_default()
+        } else {
+            Vec::new()
+        };
+        let l_poly_available = !l_h.is_empty();
         let order_jac: BigUint = l_h.iter().sum::<BigInt>().to_biguint().unwrap_or_default();
-        let divides = !order_jac.is_zero() && (&order_jac % &order_e).is_zero();
-        // L_{E/K}(T³): the L-polynomial of Res_{K/k}(E) over k.
-        let l_e = self.l_poly_e_fp6();
-        let mut l_res = vec![BigInt::zero(); 7];
-        l_res[0] = l_e[0].clone();
-        l_res[3] = l_e[1].clone();
-        l_res[6] = l_e[2].clone();
-        let weil_restriction_l_poly_matches = !l_h.is_empty() && l_h == l_res;
+        let divides = l_poly_available && (&order_jac % &order_e).is_zero();
+        let weil_restriction_l_poly_matches =
+            l_poly_available && l_h == self.l_poly_res_e(&order_e);
         CoverChecks {
             frobenius_structure_ok,
             orbit_size_three: self.orbit_size_three(),
@@ -822,6 +874,7 @@ impl GhsCoverFq6 {
             order_jac_h_fp2: order_jac,
             divides,
             l_poly_h_fp2: l_h,
+            l_poly_available,
             weil_restriction_l_poly_matches,
             dlp_roundtrip_ok: self.transfer_dlp_roundtrip(dlp_scalar, rng),
         }
@@ -1106,6 +1159,7 @@ mod tests {
         );
         assert!(c.divides, "#E(F_p^6) divides #Jac(H)(F_p^2)");
         assert_eq!(c.order_jac_h_fp2, c.order_e_fp6, "Res_{{K/k}}(E)(k) = E(K)");
+        assert!(c.l_poly_available);
         assert_eq!(c.l_poly_h_fp2.len(), 7, "genus 3");
         assert!(
             c.weil_restriction_l_poly_matches,
@@ -1186,38 +1240,82 @@ mod tests {
         // over k and over k_2, so #H(F_{p^2}) = p^2 + 1 and #H(F_{p^4}) = p^4 + 1
         // while #H(F_{p^6}) = p^6 + 1 - 3t. All three counts are taken on the
         // curve, none of them from #E.
-        let mut rng = rand::rngs::OsRng;
-        for p in [5u64, 7] {
+        for (seed, p) in [(0x7769_7374u64, 5u64), (0x7769_7375, 7)] {
+            let mut rng = StdRng::seed_from_u64(seed);
             let cover = GhsCoverFq6::random(p, 200, &mut rng).expect("instance");
-            assert_eq!(cover.count_h_fp2(), p * p + 1);
-            assert_eq!(cover.count_h_fp4().expect("F_p^4"), p.pow(4) + 1);
-            let n6 = cover.count_h_fp6();
             let n_e = cover.order_e_fp6();
-            let t = BigInt::from(p.pow(6)) + 1 - BigInt::from(n_e);
+            assert_eq!(cover.count_h_fp2(), p * p + 1);
+            assert_eq!(cover.count_h_fp4(&mut rng).expect("F_p^4"), p.pow(4) + 1);
+            let n6 = cover.count_h_fp6().expect("simple roots");
+            let t = BigInt::from(p.pow(6)) + 1 - BigInt::from(n_e.clone());
             assert_eq!(BigInt::from(n6), BigInt::from(p.pow(6)) + 1 - 3 * t);
-            let l = cover.l_poly_h_fp2().expect("L-polynomial");
+            let l = cover.l_poly_h_fp2(&mut rng).expect("L-polynomial");
+            assert_eq!(l, cover.l_poly_res_e(&n_e), "L_H(T) = L_E(T^3)");
             let sum: BigInt = l.iter().sum();
-            assert_eq!(sum.to_biguint().unwrap(), cover.order_e_fp6());
+            assert_eq!(sum.to_biguint().unwrap(), n_e);
+            // Two draws of the F_{p^4} model give the same count and L.
+            let mut rng2 = StdRng::seed_from_u64(seed ^ 0xff);
+            assert_eq!(cover.l_poly_h_fp2(&mut rng2), Some(l));
         }
+    }
+
+    /// Local factor at the common root `x = 0`: the ratios `g_l'(0)/g_0'(0)`
+    /// are `σ^l(b)/b`-type quotients of norm 1, so all four places are
+    /// rational: `#H(F_{p^6}) − (count with x = 0 excluded) = 4`.
+    #[test]
+    fn local_factor_at_the_shared_root_is_four() {
+        let mut rng = StdRng::seed_from_u64(0x006c_6f63_616c);
+        let cover = GhsCoverFq6::random(5, 200, &mut rng).expect("instance");
+        let fq = &cover.fq6;
+        let [a0, a1, a2] = &cover.orbit;
+        // g_i'(0) = α_i α_{i+1}; the ratios g_1'(0)/g_0'(0) = α_2/α_0 and
+        // g_2'(0)/g_0'(0) = α_2 α_0/(α_0 α_1) = α_2/α_1 are squares in F_{p^6}.
+        let r1 = fq.mul(a2, &fq.inv(a0).unwrap());
+        let r2 = fq.mul(a2, &fq.inv(a1).unwrap());
+        assert!(fq.is_square(&r1) && fq.is_square(&r2));
+    }
+
+    #[test]
+    fn negative_control_corrupted_cover_fails_the_l_polynomial_check() {
+        // The same instance passes; the instance with its third conjugate
+        // replaced by a non-conjugate element fails: either the F_{p^4} norm
+        // polynomial is no longer F_{p^2}-rational (no embedding, L
+        // unavailable) or the counts give an L that is not L_E(T^3).
+        let mut rng = StdRng::seed_from_u64(0x6e65_6761_7469_7665);
+        let cover = GhsCoverFq6::random(5, 200, &mut rng).expect("instance");
+        let d = BigUint::from(99u32);
+        let good = cover.checks(&d, &mut rng);
+        assert!(good.l_poly_available && good.weil_restriction_l_poly_matches);
+        let mut bad = cover.clone();
+        bad.orbit[2] = bad
+            .fq6
+            .add(&bad.orbit[2], &Poly::from_coeffs(vec![1], &bad.fq6.f));
+        let l_bad = bad.l_poly_h_fp2(&mut rng);
+        let order_e = bad.order_e_fp6();
+        assert_ne!(l_bad, Some(bad.l_poly_res_e(&order_e)));
+        let c = bad.checks(&d, &mut rng);
+        assert!(!c.weil_restriction_l_poly_matches);
+        assert!(!c.divides);
     }
 
     #[test]
     fn negative_control_perturbed_counts_do_not_match() {
-        // Newton's identities reject counts that are not a genus-3 curve's, and a
-        // wrong but admissible count gives an L-polynomial that is not L_E(T^3).
-        let mut rng = rand::rngs::OsRng;
+        // Newton's identities reject a count that is not a genus-3 curve's
+        // (+2 makes 3·a_3 ≡ 1 mod 3), and an admissible wrong count (+6)
+        // gives an L-polynomial that is not L_E(T^3) and whose L(1) is not #E.
+        let mut rng = StdRng::seed_from_u64(0x0070_6572_7475_7262);
         let cover = GhsCoverFq6::random(5, 200, &mut rng).expect("instance");
         let q = BigUint::from(25u32);
         let n1 = BigUint::from(cover.count_h_fp2());
-        let n2 = BigUint::from(cover.count_h_fp4().unwrap());
-        let n3 = BigUint::from(cover.count_h_fp6());
+        let n2 = BigUint::from(cover.count_h_fp4(&mut rng).unwrap());
+        let n3 = BigUint::from(cover.count_h_fp6().unwrap());
+        let order_e = cover.order_e_fp6();
         let good = l_poly_from_counts(&q, &[n1.clone(), n2.clone(), n3.clone()]).unwrap();
-        let bad = l_poly_from_counts(&q, &[&n1 + 2u32, n2, n3]);
-        // Err means Newton's identities rejected the counts: also a failure of the check.
-        if let Ok(l) = bad {
-            assert_ne!(l, good, "a different N1 must change L");
-        }
-        let sum_good: BigInt = good.iter().sum();
-        assert_eq!(sum_good, BigInt::from(cover.order_e_fp6()));
+        assert_eq!(good, cover.l_poly_res_e(&order_e));
+        assert!(l_poly_from_counts(&q, &[&n1 + 2u32, n2.clone(), n3.clone()]).is_err());
+        let bad = l_poly_from_counts(&q, &[&n1 + 6u32, n2, n3]).expect("admissible");
+        assert_ne!(bad, good);
+        let sum_bad: BigInt = bad.iter().sum();
+        assert_ne!(sum_bad, BigInt::from(order_e));
     }
 }
