@@ -523,58 +523,64 @@ mod tests {
         }
         assert_eq!(odd, 0, "subgroup points must have even-HW x in the ONB");
 
-        // Sample canonical HW-4 representatives: random 4-subsets of
-        // {0..131}, reduced under Frobenius rotation, deduped.
+        // Sample canonical HW-w representatives: random w-subsets of
+        // {0..131}, reduced under Frobenius rotation, deduped. Measures
+        // the on-curve and subgroup-acceptance rates that size B for
+        // each rung (HW-4 was sampled before; HW-6 is the only rung
+        // whose cost model crosses below rho, so its extrapolation
+        // from HW-4 rates must be checked, not assumed).
         let onb = Onb::new(DEGREE);
         let conversion = CheckpointBasis::new().expect("basis");
-        let mut seen = BTreeSet::new();
-        let mut reps: Vec<BigUint> = Vec::new();
-        let mut state: u64 = 0x9E3779B97F4A7C15;
-        let mut next = || {
-            state ^= state << 13;
-            state ^= state >> 7;
-            state ^= state << 17;
-            state
+        let sample = |weight: usize, target_reps: usize| -> (usize, usize, usize) {
+            let mut seen = BTreeSet::new();
+            let mut reps: Vec<BigUint> = Vec::new();
+            let mut state: u64 = 0x9E3779B97F4A7C15 ^ (weight as u64).wrapping_mul(0xD1B54A32D192ED03);
+            let mut next = || {
+                state ^= state << 13;
+                state ^= state >> 7;
+                state ^= state << 17;
+                state
+            };
+            while reps.len() < target_reps {
+                let mut bits: Vec<u32> = (0..weight)
+                    .map(|_| (next() % u64::from(DEGREE)) as u32)
+                    .collect();
+                bits.sort_unstable();
+                if bits.iter().collect::<BTreeSet<_>>().len() < weight {
+                    continue;
+                }
+                let mut coord = BigUint::zero();
+                for &b in &bits {
+                    coord.set_bit(u64::from(b), true);
+                }
+                let canon = canonical_frobenius_coordinate(&coord, &onb);
+                if seen.insert(canon.clone()) {
+                    reps.push(canon);
+                }
+            }
+            let (mut accepted, mut on_curve) = (0usize, 0usize);
+            for coord in &reps {
+                let Ok(x) = conversion.from_coordinates(coord) else { continue };
+                let pts = points_with_x(&curve.curve, &x);
+                if pts.is_empty() {
+                    continue;
+                }
+                on_curve += 1;
+                if curve.mul(&pts[0], &curve.subgroup_order) == BinaryPoint::Infinity {
+                    accepted += 1;
+                }
+            }
+            (reps.len(), on_curve, accepted)
         };
-        while reps.len() < 2000 {
-            let mut bits = [0u32; 4];
-            for b in &mut bits {
-                *b = (next() % u64::from(DEGREE)) as u32;
-            }
-            bits.sort_unstable();
-            if bits.iter().collect::<BTreeSet<_>>().len() < 4 {
-                continue;
-            }
-            let mut coord = BigUint::zero();
-            for &b in &bits {
-                coord.set_bit(u64::from(b), true);
-            }
-            let canon = canonical_frobenius_coordinate(&coord, &onb);
-            if seen.insert(canon.clone()) {
-                reps.push(canon);
-            }
+        for weight in [4usize, 6] {
+            let (reps, on_curve, accepted) = sample(weight, 2000);
+            println!(
+                "HW{weight} sample: reps={reps} on_curve={on_curve} ({:.4} of reps) subgroup_accepted={accepted} ({:.4} of on-curve)",
+                on_curve as f64 / reps as f64,
+                accepted as f64 / on_curve.max(1) as f64
+            );
+            assert!(accepted > 0 && accepted < on_curve);
         }
-        let (mut accepted, mut on_curve) = (0usize, 0usize);
-        for coord in &reps {
-            let Ok(x) = conversion.from_coordinates(coord) else { continue };
-            let pts = points_with_x(&curve.curve, &x);
-            if pts.is_empty() {
-                continue;
-            }
-            on_curve += 1;
-            if curve.mul(&pts[0], &curve.subgroup_order) == BinaryPoint::Infinity {
-                accepted += 1;
-            }
-        }
-        println!(
-            "HW4 sample: reps={} on_curve={} subgroup_accepted={} rate={:.4}",
-            reps.len(),
-            on_curve,
-            accepted,
-            accepted as f64 / on_curve.max(1) as f64
-        );
-        // Sanity only: the rate is a measurement, not a theorem.
-        assert!(accepted > 0 && accepted < on_curve);
     }
 
     #[test]

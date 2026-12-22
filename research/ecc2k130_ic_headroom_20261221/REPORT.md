@@ -129,3 +129,25 @@ The HW-4 sampling estimate above is replaced by exact enumeration via
   `hamming_weight_survey_two_matches_fixed_profile`; the fast ONB
   canonicalisation is pinned against the BigUint code by
   `fast_canonical_matches_biguint`.
+
+## Addendum 2: sparse-weight SAT oracle probe (toy scale, negative)
+
+`suite/examples/koblitz_hw_sat_probe.rs` encodes the symmetrised S4
+system with free bits (l = n) plus sequential-counter exactly-w
+constraints per summand, and compares against a pair-table scan for
+the same HW-w base. At n=15, w=2 (base: 2 subgroup points):
+
+- SAT median 9.6 s/probe (max 16.7 s), scan median 0.005 ms/probe.
+- All 4 random targets and all 4 planted targets returned SAT, but
+  **0/8 decoded triples verified** as subgroup decompositions
+  (weight, lift-to-subgroup, sign-consistent sum to target).
+
+The x-only S4 system has no way to express subgroup membership of
+the summands, so models are algebraic decompositions into
+non-subgroup points. The oracle as built is therefore not a valid
+relation oracle, and its per-probe cost is already ~2^21× the scan at
+n=15 (vars 45; at n=131 the system has 393 x-variables). The HW-6/m=4
+row's oracle requirement (<= 2^33.3 ops/probe) is not met by this
+encoding at toy scale, let alone at 131. A usable oracle needs the
+subgroup/cofactor structure inside the encoding (the Oct W15 work
+attacked exactly this via cofactor classes and censored at 592 s).
