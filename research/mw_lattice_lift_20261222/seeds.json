@@ -1,8 +1,8 @@
 {
   "schema": "experiment-seeds/v1",
   "study_id": "mw-lattice-lift-20261222",
-  "master_seed_hex": "4d574c41545449434532303236313232",
-  "master_seed_encoding": "16 ASCII bytes, hexadecimal decoded; domain-separated KDF input",
+  "master_seed_hex": "4d574c4154544943453230323631323232",
+  "master_seed_encoding": "17 ASCII bytes (MWLATTICE20261222), hexadecimal decoded; domain-separated KDF input",
   "replicates": ["r0", "r1", "r2"],
   "cells": [
     {"p": 11, "d": 6, "t0": 2, "U": 7},
