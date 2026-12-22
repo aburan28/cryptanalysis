@@ -65,6 +65,18 @@ def s3_coeff(u, v, a, b, f):
     return c2, c1, c0
 
 
+def construct_fq(roots, p):
+    f = Field(p)
+    coeffs = [1]
+    for z in roots:
+        next_coeffs = [0] * (len(coeffs) + 1)
+        for i, coefficient in enumerate(coeffs):
+            next_coeffs[i] = f.sub(next_coeffs[i], f.mul(z, coefficient))
+            next_coeffs[i+1] = f.add(next_coeffs[i+1], coefficient)
+        coeffs = next_coeffs
+    return coeffs, f
+
+
 def grid(nodes, roots, a, b, p):
     f = Field(p)
     matrix = []
@@ -113,6 +125,8 @@ def run(panel):
     p, a, b, r, n = panel
     s = setup(*panel)
     m = len(s["nodes"])
+    fq_coeffs, fq_ops = construct_fq(s["roots"], p)
+    assert len(fq_coeffs) == len(s["roots"]) + 1 and fq_coeffs[-1] == 1
     matrix, zeros, evaluation = grid(s["nodes"], s["roots"], a, b, p)
     rank, pivots, elimination = matrix_rank(matrix, p)
     p_num = len(s["support"])
@@ -120,7 +134,7 @@ def run(panel):
     assert p_num > 0
     p_rel = p_num / p_den
     cold_fp = sum(x.row()["fp"] for x in (s["scan"], s["target_scan"],
-                  s["pair_ops"], s["translate"], evaluation, elimination))
+                  s["pair_ops"], s["translate"], fq_ops, evaluation, elimination))
     words_min = 2*m*rank
     optimistic = n*words_min/p_rel
     measured = n*cold_fp/p_rel
@@ -140,7 +154,7 @@ def run(panel):
                 cold_fp=cold_fp, base_rejections=s["rejected"],
                 base_scan_ops=s["scan"].row(), target_scan_ops=s["target_scan"].row(),
                 pair_ops=s["pair_ops"].row(), translation_ops=s["translate"].row(),
-                evaluation_ops=evaluation.row(), elimination_ops=elimination.row(),
+                fq_ops=fq_ops.row(), evaluation_ops=evaluation.row(), elimination_ops=elimination.row(),
                 support_audit_ops_not_charged=s["audit"].row(),
                 peak_matrix_words=m*m, peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
