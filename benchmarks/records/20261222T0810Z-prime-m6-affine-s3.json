@@ -1,0 +1,115 @@
+{
+  "branch": "research/prime-m6-affine-hash-sparsity-20261222",
+  "closed_utc": "2026-12-22T08:17:12+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_affine_hash_sparsity_20261222/harness.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T08:11:02+00:00",
+      "wall_s": 3.098
+    }
+  ],
+  "commit": "02bee50bed91c8b87f6762c571dca69f2dd67bbd",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T08:10:31+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0810Z-prime-m6-affine-s3",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "r4073_optimistic_grid_over_rho",
+      "note": "Component full-grid operation projection divided by sqrt(r); not a matched rho run or ECDLP solve.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 7220420.572480686
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "r65831_optimistic_grid_over_rho",
+      "note": "Component full-grid operation projection divided by sqrt(r); not a matched rho run or ECDLP solve.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 17431256.01032329
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "r131009_optimistic_grid_over_rho",
+      "note": "Component full-grid operation projection divided by sqrt(r); not a matched rho run or ECDLP solve.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 22801539.142307308
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "r524497_optimistic_grid_over_rho",
+      "note": "Component full-grid operation projection divided by sqrt(r); not a matched rho run or ECDLP solve.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 47221553.51596306
+    }
+  ],
+  "problem": "ic:prime-m6-affine-s3",
+  "raw": [
+    {
+      "bytes": 6489,
+      "path": "research/prime_m6_affine_hash_sparsity_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4b/4bb6a880e9f6f8803962bcc1d86693dff2ae06241e4db159dc6efec90c275155",
+      "sha256": "4bb6a880e9f6f8803962bcc1d86693dff2ae06241e4db159dc6efec90c275155",
+      "uploaded": false
+    },
+    {
+      "bytes": 586,
+      "path": "research/prime_m6_affine_hash_sparsity_20261222/sage_audit_v1.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6b/6bf96321f7401f7362c4b3f5cc83c289851ede0e895daf433b2cf23a9875766f",
+      "sha256": "6bf96321f7401f7362c4b3f5cc83c289851ede0e895daf433b2cf23a9875766f",
+      "uploaded": false
+    },
+    {
+      "bytes": 698,
+      "path": "research/prime_m6_affine_hash_sparsity_20261222/sage_audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/60/601e8a910eabdea7ce6524f2a09d1584499415814762d804d09a872cb1e49227",
+      "sha256": "601e8a910eabdea7ce6524f2a09d1584499415814762d804d09a872cb1e49227",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_affine_hash_sparsity_20261222/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-affine-s3",
+  "status": "measured",
+  "summary": "Frozen toy affine S3 operation and exact natural-yield screen; scoped negative, no ECDLP solve or rho comparison.",
+  "validation": null
+}
