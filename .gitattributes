@@ -10,6 +10,7 @@ experiments/shifted-base-geometry/solver-smoke.json linguist-generated=true
 
 # The generated hashed-ECDL report contains PDF binary streams.
 docs/hashed-ecdl.pdf binary
+research/prime_m6_multiplier_closure_20261222/REPORT.pdf binary
 research/xedni_lift_relations_20261209/*.pdf binary
 research/xedni_rank_controlled_relations_20261210/*.pdf binary
 

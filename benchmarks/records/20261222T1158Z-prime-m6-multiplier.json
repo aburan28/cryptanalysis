@@ -1,6 +1,6 @@
 {
   "branch": "codex/prime-m6-multiplier-20261222",
-  "closed_utc": "2026-12-22T12:02:07.621002+00:00",
+  "closed_utc": "2026-12-22T12:03:58.326587+00:00",
   "commands": [
     {
       "argv": [
@@ -604,11 +604,18 @@
       "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a8/a8c957f2b146457a12cb24c2bb0dd7bcbdb62287baac11419f08957f4ba9c4d5",
       "sha256": "a8c957f2b146457a12cb24c2bb0dd7bcbdb62287baac11419f08957f4ba9c4d5",
       "uploaded": false
+    },
+    {
+      "bytes": 3660,
+      "path": "research/prime_m6_multiplier_closure_20261222/REPORT.pdf",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5b/5b79dda4883fd345438d03e6500d07d298c9c2ffe41eda64e0cc41113d2a233d",
+      "sha256": "5b79dda4883fd345438d03e6500d07d298c9c2ffe41eda64e0cc41113d2a233d",
+      "uploaded": false
     }
   ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "research/prime_m6_multiplier_closure_20261222/REPORT.pdf",
     "png": [],
     "svg": []
   },
