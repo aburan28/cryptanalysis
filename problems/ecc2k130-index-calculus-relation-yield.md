@@ -36,6 +36,9 @@ as `Q = kP` on the exact curve.
 - **Derived:** The cofactor-projected weight-two base in PR #4 has 8,384 subgroup
   points. For uniformly selected targets, five-summand coverage is at most
   `8384^5 / 680564733841876926932320129493409985129 < 6.09e-20`; this holds without a random-sum heuristic. [pcc:unverified]
+- **Derived:** At degree 131, `X^131 - 1` has invariant factor degrees 1 and 130.
+  The native degree-one base has no prime-subgroup points, while the degree-130
+  trace-zero space has `2^130` elements and cannot be enumerated as a factor base. [pcc:unverified]
 - **Observed:** The retained cold full-rank experiment explicitly concludes
   that its toy-curve controls do not supply n=131 relation yield, rank, target
   descent, or an end-to-end attack. [pcc:unverified]

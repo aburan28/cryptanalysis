@@ -420,4 +420,43 @@ mod tests {
             curve.mul(&base.points[orbit[0]], &curve.subgroup_order) == BinaryPoint::Infinity
         }));
     }
+
+    #[test]
+    fn exact_field_invariant_factor_degrees_and_small_base() {
+        use crate::cryptanalysis::koblitz_index_calculus::{
+            build_frobenius_factor_base_from_divisor, invariant_factors, order_of_2_mod_n,
+            subspace_basis_for_factors,
+        };
+
+        let curve = curve().unwrap();
+        assert_eq!(order_of_2_mod_n(DEGREE), Some(130));
+        let factors = invariant_factors(&curve);
+        assert_eq!(
+            factors.iter().map(|f| f.degree()).collect::<Vec<_>>(),
+            vec![Some(1), Some(130)]
+        );
+        let small = build_frobenius_factor_base_from_divisor(&curve, &[0]).unwrap();
+        assert_eq!(small.ell, 1);
+        assert_eq!(small.subspace.len(), 2);
+        assert!(small
+            .subspace
+            .iter()
+            .all(|x| x.square(&curve.curve.irreducible) == *x));
+        assert!(small
+            .points
+            .iter()
+            .all(|point| { curve.mul(point, &curve.subgroup_order) != BinaryPoint::Infinity }));
+
+        let (trace_kernel, _) = subspace_basis_for_factors(&curve, &[1]).unwrap();
+        assert_eq!(trace_kernel.len(), 130);
+        for x in trace_kernel {
+            let mut trace = F2mElement::zero(DEGREE);
+            let mut conjugate = x;
+            for _ in 0..DEGREE {
+                trace = trace.add(&conjugate);
+                conjugate = conjugate.square(&curve.curve.irreducible);
+            }
+            assert!(trace.is_zero());
+        }
+    }
 }

@@ -23,3 +23,12 @@ Success: destination suite contains the nonduplicate projected factor-base path,
 
 ## Open questions
 The projected base reproduces the independent 32/8384 count using the suite's checkpoint normal basis. Challenge-scale five-term relation yield and a cheaper decomposition oracle remain open. The existing repository clippy baseline blocks a ready PR under the project rules.
+
+## Current continuation
+The projected weight-two base's five-sum uniform-target coverage is bounded by 8384^5/N < 6.09e-20; this was added to the existing problem record and PR #4 at commit 7e6c040e2. The misplaced source PR is closed. A new exact n=131 invariant-factor representation and small-base unit test uncovered that `kernel_basis_of` truncates both images and preimages to u64. The first release test failed when the small base returned None. An uncommitted full-width BigUint elimination branch now fixes that path. Next run: `cd suite && cargo test --release --lib exact_field_invariant_factor_degrees_and_small_base` after checkpoint push and gate. This is a deterministic correctness control, no performance or public-log claim.
+
+The first rerun passed after the BigUint fix. The test now additionally checks that the small invariant base has no prime-subgroup points and that the degree-130 factor yields a 130-dimensional trace-zero kernel. Rerun this strengthened test after checkpoint push and gate before committing.
+
+The strengthened exact-field test passed (0.05s test after release build). The degree-one base contains no prime-subgroup points; the other invariant factor has degree 130. Update the existing problem record and PR, run required build and clippy gate, then commit and push. Do not claim a usable relation oracle.
+
+The latest `ca-icx` release build passed. Required clippy still fails on the same 33 existing diagnostics, with none in the two touched Rust modules; touched-file rustfmt and diff whitespace checks pass. Commit and push the exact-field invariant-factor fix to draft PR #4 and update its body. The no-yield result applies to the linearized invariant factors, not to arbitrary nonlinear Frobenius-invariant bases.

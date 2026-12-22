@@ -1387,6 +1387,31 @@ pub fn q_linearised_kernel_basis(
 /// Kernel basis of an `F_2`-linear map on `F_{2^n}` given by its action
 /// on the polynomial basis.
 fn kernel_basis_of(n: u32, image: impl Fn(&F2mElement) -> F2mElement) -> Vec<F2mElement> {
+    if n > 64 {
+        // The single-word path below discards every image bit above 63.
+        // Exact challenge fields need full-width image and preimage rows.
+        let mut pivots: Vec<Option<(BigUint, BigUint)>> = vec![None; n as usize];
+        let mut kernel = Vec::new();
+        for i in 0..n {
+            let basis = F2mElement::from_bit_positions(&[i], n);
+            let mut img = image(&basis).to_biguint();
+            let mut pre = BigUint::one() << i;
+            while !img.is_zero() {
+                let lead = (img.bits() - 1) as usize;
+                if let Some((pivot_img, pivot_pre)) = &pivots[lead] {
+                    img ^= pivot_img;
+                    pre ^= pivot_pre;
+                } else {
+                    pivots[lead] = Some((img.clone(), pre.clone()));
+                    break;
+                }
+            }
+            if img.is_zero() {
+                kernel.push(F2mElement::from_biguint(&pre, n));
+            }
+        }
+        return kernel;
+    }
     // Column i = F(z^i), packed into the low n bits of a u64.
     let mut rows: Vec<(u64, u64)> = Vec::with_capacity(n as usize);
     for i in 0..n {
@@ -1670,6 +1695,16 @@ fn poly_sort_key(p: &F2mPoly) -> (usize, Vec<BigUint>) {
 pub fn invariant_factors(kc: &KoblitzCurve) -> Vec<F2mPoly> {
     let n = kc.n;
     if kc.k == 1 {
+        // For the exact ECC2K-130 field, ord_131(2) = 130, so
+        // X^131 + 1 = (X + 1)(1 + X + ... + X^130). The latter is
+        // irreducible and cannot fit the u64 mask used by the toy path.
+        if n == 131 {
+            let one = F2mElement::one(n);
+            return vec![
+                F2mPoly::from_coeffs(vec![one.clone(), one.clone()], n),
+                F2mPoly::from_coeffs(vec![one; 131], n),
+            ];
+        }
         return all_factors_of_x_n_minus_1(n)
             .into_iter()
             .map(|mask| bitmask_poly(mask, n))
