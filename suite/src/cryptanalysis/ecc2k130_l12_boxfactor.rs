@@ -1450,4 +1450,99 @@ mod tests {
         );
     }
 
+    /// Generality check for the factorized prefix oracle on the order/log
+    /// driver's bisection inputs.  The driver queries `N = U+1` for
+    /// `U = 1, 2, 4, 8, ...`, so this inspects the coupling-graph connected
+    /// components of every real packed term for those digit boxes (both prefix
+    /// shifts) WITHOUT evaluating the box sums.  The factorized evaluator only
+    /// errors when a NON-linear-only component has volume > 2e6; linear-only
+    /// single axes use the geometric series at any length.  If `would-error`
+    /// stays 0 across the range, the factorized oracle can serve the full
+    /// bisection on the real profile (bypassing the Section 7 axis guards and
+    /// the System/Project rational-height barrier, which the direct F_{2^m}
+    /// box sums never touch).
+    #[test]
+    #[ignore = "diagnostic; run explicitly"]
+    fn real_profile_factorized_generality_check() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use num_bigint::BigUint;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        eprintln!("real radix b={} digits d={}", cols.b, cols.d);
+
+        let mut n_vals: Vec<u64> = Vec::new();
+        for j in 0..=5u32 { n_vals.push((1u64 << j) + 1); }
+        n_vals.push(1000);
+        for n in n_vals {
+            let n_big = BigUint::from(n);
+            let boxes = partition_digit_boxes(&n_big, cols.b, cols.d as usize).unwrap();
+            let mut total_terms = 0usize;
+            let mut error_terms = 0usize;
+            let mut max_nonlinear_vol: u128 = 0;
+            for shift in [PrefixShift::Zero, PrefixShift::MinusE2] {
+                for bx in &boxes {
+                    let terms = provider.packed_terms_for_box(shift, bx).unwrap();
+                    for t in &terms {
+                        total_terms += 1;
+                        let forms = unit_forms(t);
+                        let na = t.axes.len();
+                        let mut is_fixed = vec![false; na];
+                        for i in 0..na { if t.axes[i].len == 1 { is_fixed[i] = true; } }
+                        let free: Vec<usize> = (0..na).filter(|&i| !is_fixed[i]).collect();
+                        let mut adj = vec![vec![false; na]; na];
+                        for &i in &free {
+                            for &j in &free {
+                                if i == j { continue; }
+                                if forms.iter().any(|f| !f.q[i][j].is_zero() || !f.q[j][i].is_zero()) {
+                                    adj[i][j] = true;
+                                }
+                            }
+                        }
+                        let mut seen = vec![false; na];
+                        for &start in &free {
+                            if seen[start] { continue; }
+                            let mut comp = Vec::new();
+                            let mut stack = vec![start];
+                            seen[start] = true;
+                            while let Some(u) = stack.pop() {
+                                comp.push(u);
+                                for &v in &free {
+                                    if !seen[v] && adj[u][v] { seen[v] = true; stack.push(v); }
+                                }
+                            }
+                            let linear_only = comp.len() == 1
+                                && forms.iter().all(|f| f.q[comp[0]][comp[0]].is_zero());
+                            let vol: u128 = comp.iter().map(|&i| t.axes[i].len as u128)
+                                .fold(1u128, |acc, l| acc.saturating_mul(l));
+                            if !linear_only {
+                                max_nonlinear_vol = max_nonlinear_vol.max(vol);
+                                if vol > 2_000_000 {
+                                    error_terms += 1;
+                                    if error_terms <= 5 {
+                                        eprintln!(
+                                            "  would-error component: axes {:?} volume {}",
+                                            comp.iter().map(|&i| t.axes[i].len).collect::<Vec<u64>>(),
+                                            vol,
+                                        );
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            eprintln!(
+                "N={n}: boxes={} total_terms={total_terms} would-error={error_terms} max-nonlinear-vol={max_nonlinear_vol}",
+                boxes.len(),
+            );
+        }
+    }
+
 }
