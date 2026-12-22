@@ -1,0 +1,93 @@
+{
+  "branch": "research/prime-m6-pencil-resultant-20261222",
+  "closed_utc": "2026-12-22T08:54:51+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_pencil_resultant_20261222/harness.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T08:52:49+00:00",
+      "wall_s": 0.963
+    }
+  ],
+  "commit": "3593adf177f9b34eb788710a67d139a1d7833fae",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T08:52:41+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0852Z-prime-m6-pencil-resultant",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "selector_fp_per_fifth_largest",
+      "note": "Fp M+S+A, fixed coordinate target, 128 four-pin pencils",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 923.1947115384615
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "selector_over_direct_largest",
+      "note": "Matched fixed-input Fp operation counts; not end-to-end",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 17.43141793754539
+    }
+  ],
+  "problem": "prime-m6-pencil-resultant",
+  "raw": [
+    {
+      "bytes": 314088,
+      "path": "research/prime_m6_pencil_resultant_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/71/71f59a3261ece866fd31d5af533a3db1df431b293f61952fc064807ca34ab47c",
+      "sha256": "71f59a3261ece866fd31d5af533a3db1df431b293f61952fc064807ca34ab47c",
+      "uploaded": false
+    },
+    {
+      "bytes": 179,
+      "path": "research/prime_m6_pencil_resultant_20261222/sage_audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/dd/ddd422cd02e6cf188928b11e07a486c644d6036e4c9f16ae930638211e6d96d9",
+      "sha256": "ddd422cd02e6cf188928b11e07a486c644d6036e4c9f16ae930638211e6d96d9",
+      "uploaded": false
+    },
+    {
+      "bytes": 3974,
+      "path": "research/prime_m6_pencil_resultant_20261222/PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2a/2a90175424453e9821ba9ed24d2f2883e13ec12272cab7320e495e777ffac203",
+      "sha256": "2a90175424453e9821ba9ed24d2f2883e13ec12272cab7320e495e777ffac203",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_pencil_resultant_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_pencil_resultant_20261222/cost_gap.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-pencil-resultant",
+  "status": "censored",
+  "summary": "Exact natural fifth-point law; fixed-target sample had zero hits and is censored; no solver claim",
+  "validation": null
+}
