@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T2222Z-sym-semaev-res-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,110 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 100.0,
+      "latest": 100.0,
+      "latest_derived": {},
+      "metric": "s4_res_consistency_pct",
+      "points": [
+        {
+          "commit": "a2baff9491de",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 384,
+          "record": "20261222T2222Z-sym-semaev-res-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: sym_resultant_s4 is 12.77x ops30 slower than m4_mitm_join and 12.90x slower than cyclefree_pollard_rho at 18b Stream A; 384/384 algebraic consistency and 240/240 verified blind solves [pcc:unverified]",
+          "value": 100.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 326574.0,
+      "latest": 326574.0,
+      "latest_derived": {
+        "value_over_reference": 5.570749
+      },
+      "metric": "sym_resultant_s4_ops30_18b_stream_ap",
+      "points": [
+        {
+          "commit": "a2baff9491de",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 5.570749
+          },
+          "n": 8,
+          "record": "20261222T2222Z-sym-semaev-res-20261222",
+          "reference": 58623.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "FALSIFIED: sym_resultant_s4 is 12.77x ops30 slower than m4_mitm_join and 12.90x slower than cyclefree_pollard_rho at 18b Stream A; 384/384 algebraic consistency and 240/240 verified blind solves [pcc:unverified]",
+          "value": 326574.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 844254.0,
+      "latest": 844254.0,
+      "latest_derived": {
+        "value_over_reference": 12.900403
+      },
+      "metric": "sym_resultant_s4_ops30_18b_stream_a",
+      "points": [
+        {
+          "commit": "a2baff9491de",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 12.900403
+          },
+          "n": 8,
+          "record": "20261222T2222Z-sym-semaev-res-20261222",
+          "reference": 65444.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "FALSIFIED: sym_resultant_s4 is 12.77x ops30 slower than m4_mitm_join and 12.90x slower than cyclefree_pollard_rho at 18b Stream A; 384/384 algebraic consistency and 240/240 verified blind solves [pcc:unverified]",
+          "value": 844254.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.001233388,
+      "latest": 0.001233388,
+      "latest_derived": {
+        "value_over_reference": 8.475728
+      },
+      "metric": "sym_resultant_s4_wall_s_18b_stream_a",
+      "points": [
+        {
+          "commit": "a2baff9491de",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 8.475728
+          },
+          "n": 8,
+          "record": "20261222T2222Z-sym-semaev-res-20261222",
+          "reference": 0.00014552,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "FALSIFIED: sym_resultant_s4 is 12.77x ops30 slower than m4_mitm_join and 12.90x slower than cyclefree_pollard_rho at 18b Stream A; 384/384 algebraic consistency and 240/240 verified blind solves [pcc:unverified]",
+          "value": 0.001233388
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "wall_s"
     },
     {
       "better": "lower",
