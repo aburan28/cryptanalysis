@@ -22,12 +22,17 @@ seed is a CLI flag and is echoed into every output file. Must build warning-free
   addition formulas for a = 0 (Algorithm 7/8/9 of eprint 2015/1060). These are polynomial
   identities valid over any ring; the output is a valid point over Z/p^m because its reduction
   mod p is a valid point. Identity = (0:1:0). Scalar mul by u128 (double-and-add).
-- Normalization to affine when Z is a unit mod p; `is_identity` iff Z ≡ 0 mod p^m AND X ≡ 0 mod p^m
-  (after projective normalisation: compare X*Z2 == X2*Z etc. for equality — implement
-  `eq` by cross-multiplication).
+- Normalization to affine when Z is a unit mod p. `is_identity` iff Z ≡ 0 AND X ≡ 0 (mod p^m); this
+  is sound because a valid projective triple over Z/p^m has at least one unit coordinate (the
+  complete formulas cannot output a triple with all coordinates divisible by p, since its reduction
+  mod p is a valid point of E(F_p)), so Y is then automatically a unit — add a debug assertion.
+  `eq`: two triples are equal iff they differ by a unit scalar. Over the local ring Z/p^m test it by
+  all three 2×2 minors, X1*Y2 == X2*Y1 AND X1*Z2 == X2*Z1 AND Y1*Z2 == Y2*Z1 (cross-multiplying
+  only against Z is wrong for formal-group points, whose Z is a non-unit), or equivalently
+  normalise both triples at a coordinate where the first has a unit and compare.
 - Curve search (`cm`): for a target bit size, find prime p ≡ 1 (mod 3). Write 4p = L^2 + 27M^2 by
-  brute force over M (p ≤ 2^44). Candidate traces t ∈ {±L, ±(L+9M)/2, ±(L−9M)/2} (if (L+9M)
-  odd, use (L±9M) with 4p = L^2+27M^2 ⇒ L ≡ M mod 2, so (L±9M)/2 integral). Candidate orders
+  brute force over M (p ≤ 2^44). Candidate traces t ∈ {±L, ±(L+9M)/2, ±(L−9M)/2}; since
+  4p = L^2 + 27M^2 forces L ≡ M (mod 2), L ± 9M is always even and the halves are integers. Candidate orders
   n_i = p + 1 − t_i. For random b ∈ F_p^*, find which n_i kills two random points; accept the
   curve if that n is prime and n ≠ p and n ∤ p^k − 1 for k ≤ 20 (embedding degree > 20).
   Record (p, b, n, t). Prime test: deterministic Miller–Rabin for u64 (bases 2,3,5,7,11,13,17,
@@ -38,7 +43,9 @@ Given P = (x0,y0) ∈ E(F_p), modulus p^m:
 1. Lift: x̃ = x0 (as integer), ỹ = sqrt_lift(y0, x̃^3 + b, p, m). P̃ ∈ E(Z/p^m).
 2. c = (p^{m−1})^{-1} mod n.  P̂ = [c · p^{m−1}] P̃.  (Kills the formal-group component.)
 3. Return affine P̂ = (x̂, ŷ) mod p^m.
-Provide `witt1(P) = ((x̂ − x0)/p) mod p` (second Witt coordinate of x̂, m = 2), and
+Provide `digit1(P) = ((x̂ − x0)/p) mod p` (second base-p digit x_1 of x̂, m = 2; this is NOT the
+second Witt component, which is w_1 = x_1 − x0·q_p(x0) mod p with q_p the Fermat quotient; f_x
+below equals 12·w_1/x0 mod p, so the Witt component is covered by f_x), and
 `padic_log_unit(u, p, m)`: Iwasawa log of a unit u mod p^m: z = u^{p−1} − 1 (∈ pZ), log(1+z) =
 Σ_{j≥1} (−1)^{j+1} z^j / j, truncated at j = m+2 (valid while m+2 < p), then divide by (p−1).
 Return `log(u)/p mod p^{m−1}` as integer. Define
@@ -51,17 +58,21 @@ E1 `lift-check --seed S --count 20 --bits 14..20 --m 2,3,4`:
    initial lift x̃' = x0 + p·r (random r, re-Hensel y) and assert same P̂; (d) [p^{m−1}]-image of
    P̃ − P̂ is identity (formal component killed). Write pass/fail rows.
 E2 `witt-stats --seed S --bits 20`: one curve with n ≈ 2^20. For ALL a ∈ [1,n): compute
-   P_a = aP (incrementally, affine over F_p), its torsion lift mod p^2, and the three canonical
-   functions g ∈ {witt1, f_x, f_y} (f_* with m = 3, reduce to mod p). Report, for each g:
+   P_a = aP (incrementally, affine over F_p), its torsion lift mod p^3, and the three canonical
+   functions g ∈ {digit1, f_x, f_y}: digit1 from the lift reduced mod p^2; f_x, f_y as the first
+   p-adic digit `log(u)/p mod p`, which depends only on u mod p^2 (so the mod p^3 lift gives one
+   spare digit; record `log(u)/p mod p^2` as well in the CSV). Report, for each g:
    - uniformity χ² over 64 equal bins of g/p (df 63; report statistic and whether < 82.5 (p≈.05));
    - lag-1 serial correlation of g(aP) sequence;
    - Pearson correlation between a and g(aP);
    - mutual information (bits) between (a mod 4) and bin(g) with 16 bins, vs a shuffled baseline
      (shuffle g, recompute) — report both.
-   Also save the raw (a, witt1, f_x, f_y) table as CSV.
+   Also save the raw (a, digit1, f_x, f_y) table as CSV.
 E3 `near-pairs --seed S --bits 20 --B 1024 --samples 200000`: same curve. Sample pairs
-   (R, S=R−jP) with j uniform in [1,B] (group A) and j uniform in [1,n) (group B). Compute
-   d = (witt1(R) − witt1(S)) mod p and likewise for f_x. Two-sample χ² over 32 bins between A
+   (R, S=R−jP) with R uniform in E(F_p)∖{O}, j uniform in [1,B] (group A) and j uniform in [1,n)
+   (group B); resample when S = O (probability 1/n per draw; the canonical functions are
+   undefined at O). Compute
+   d = (digit1(R) − digit1(S)) mod p and likewise for f_x. Two-sample χ² over 32 bins between A
    and B. Report statistic (df 31; threshold 44.99 at 5%).
 E4 `rho --seed S --bits 20,24,28,32 --trials 100`: Pollard rho with a 32-adding walk
    (R_i = R + c_j P + d_j Q by hash of x mod 32), Brent cycle detection, affine F_p arithmetic

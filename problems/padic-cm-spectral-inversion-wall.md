@@ -1,22 +1,25 @@
-# p-adic / CM spectral reformulation of the prime-field ECDLP: inversion needs conductor-`𝔫` p-adic L-values or a character of `E(F_p)`
+# p-adic / CM spectral reformulation of the prime-field ECDLP: inversion needs conductor-𝔫 p-adic L-values or a multiplicative character of the unknown scalar
 
 - **Status:** `open` [pcc:unverified]
 - **Kind:** proved obstruction (written, unformalized) for the p-adic-homomorphism route; proof gap (informal trichotomy) for the spectral route; assistance restriction and access/tool limit for the planned experiment and the knowledge-base check
 - **Affected work:** `ecdlp-ideas/padic-cm-spectral-ecdlp-20261222/` (REPORT.md §4–§8, SPEC.md), isogeny-labs/cryptanalysis PR #3291, isogeny-labs/crypto PR #8785
 - **Next action owner:** unassigned (owner decides whether Conjecture 8.1 merits an experiment and a proof attempt)
-- **Last updated:** 2026-12-22
+- **Last updated:** 2026-12-22 (revision 2)
 
 ## Problem
 
 We cannot turn the exact reformulation of the ECDLP on `E(F_p)` (`n = #E(F_p)` prime,
 `n ≠ p`, embedding degree `e = ord_n(p)` large) through canonical torsion lifts, the CM
-main theorem and the p-adic Kronecker limit formula into an algorithm below `Θ(√n)`,
+main theorem and the p-adic Kronecker limit formula into an algorithm below `√n` group operations,
 because the only step that is not polynomial, the inversion of the p-adic signal
 `F(σ) = log_p Θ_𝔞(σP̂)` on the ray class group `G ≅ F_n^×/O^×` from its two samples
 `F(1)` and `F(σ_k)`, needs either the full spectrum `(L_p(χ))_χ` of about `n/|O^×|`
-Katz p-adic L-values of conductor dividing `𝔫 = (π−1)`, or the value of a non-trivial
-character of `E(F_p)` at `Q`, which is defined in low degree only over `F_{p^e}`.
-`[pcc:unverified]`
+Katz p-adic L-values of conductor dividing `𝔫 = (π−1)`, or the value `χ(k)` of a non-trivial
+*multiplicative* character `χ` of `F_n^×/O^×` at the unknown scalar `k`, computed from the group
+element `kP`; for the latter no method and no reduction to a known problem is given. (This is
+not the MOV wall: MOV concerns additive characters of `E(F_p) ≅ (Z/n, +)`, which live over
+`F_{p^e}`; an additive character value does not yield `χ(k)` without a discrete logarithm in
+`μ_n`, and `χ(k)` is not governed by the embedding degree.) `[pcc:unverified]`
 
 Instance identity: any ordinary prime-field curve with the hypotheses above; the CM
 steps (§5–§7 of the report) additionally need small class number `h(O)` (the `j = 0`
@@ -38,20 +41,24 @@ prime-field ECDLP algorithm with cost below Pollard rho.
     Buium δ-characters. Proof: torsion maps to torsion.
   - Theorem 4.3 (needs the CM main theorem, cited): the residue degree of a prime `𝔮`
     of `K` in `K(Ẽ[𝔫])` is the order of `ψ(𝔮) mod 𝔫` in `F_n^×`; at `𝔭` it is 1, at
-    `𝔭̄` it is `e`; primes of degree `≤ B` have density about `B/n`.
+    `𝔭̄` it is `e`; primes of degree `≤ B` have density `(Σ_{d | n−1, d ≤ B} φ(d))/(n−1)`, at
+    most `B²/(n−1)` and exactly `2/(n−1)` for `n = 2r+1`, `r` prime, `B < r`.
   - Proposition 4.2: `n = p ⇔ 𝔫 = 𝔭̄`, placing the anomalous attack as the degenerate
-    case where Theorem 4.1's hypothesis fails.
+    case where Theorem 4.1's hypothesis fails; the canonical lift splits (`Z/p ⊕ Z/p`) and the
+    attack needs a non-canonical lift (corrected in revision 2).
 - **Suspected explanation:** Proposition 6.2 (report) is an informal trichotomy, not a
   lower bound: an inversion procedure either reconstructs the spectrum, or evaluates a
-  character, or is generic. A formal statement would need a model of "algorithms that
-  use the Fourier structure"; none is given.
+  multiplicative character of the scalar, or is generic. Case (ii) is open: nothing here shows
+  that a multiplicative character of `k` is hard to compute from `kP`. A formal statement
+  would need a model of "algorithms that use the Fourier structure"; none is given.
 - **Missing capability:** (1) a sub-linear algorithm for Katz p-adic L-values of
-  conductor `≈ 2^256` ray class characters (none known to the author); (2) the
+  conductor `≈ 2^256` ray class characters (none known to the author); (1') any method, or any
+  hardness reduction, for computing a multiplicative character of `k` from `kP`; (2) the
   experiment harness of `SPEC.md`; (3) a knowledge-base and lead-atlas check of the
   reformulation's novelty; (4) Lean statements for Lemma 3.1 and Theorem 4.1 (the group
   `E(Z/p^m)` and the formal group are believed absent from Mathlib, unverified).
 - **What this evidence does not establish:** that no smoothness-free prime-field
-  algorithm exists; that Conjecture 8.1 (equidistribution of Witt coordinates of torsion
+  algorithm exists; that Conjecture 8.1 (equidistribution of p-adic digit coordinates of torsion
   lifts against the discrete log) is true or false; that the reformulation is new.
 
 ## What would unblock it
@@ -89,3 +96,7 @@ not touch the spectral wall, which stays as stated. The third settles only novel
 ## Resolution and history
 
 - 2026-12-22: record created with the assessment (PR #3291). Unresolved.
+- 2026-12-22, revision 2: after the tier-2 reviews on PR #3291, the title and problem statement
+  corrected (multiplicative character of the scalar, not a character of `E(F_p)`), the density
+  made exact, Proposition 4.2's canonical-lift statement corrected. Still unresolved; case (ii)
+  added as an open question.

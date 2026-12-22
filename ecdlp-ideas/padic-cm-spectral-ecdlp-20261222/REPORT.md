@@ -1,14 +1,20 @@
 # Prime-field ECDLP without smoothness: a p-adic / class-field-theoretic reformulation, the "Frobenius-coset" algorithm, and where it hits the wall
 
-Assessment, 2026-12-22. Claude Code (model id `claude-mythos-5-1` as configured; the
-serving model may differ), branch `research/padic-cm-spectral-ecdlp-20261222`;
+Assessment, 2026-12-22, revision 2. Claude Code, branch `research/padic-cm-spectral-ecdlp-20261222`;
 isogeny-labs/cryptanalysis PR #3291, isogeny-labs/crypto PR #8785 (same content).
 Assessment and analysis only: no code, no experiment, no measurement, no `PCC-*`
 claim. Every mathematical statement below is a written argument by this session,
 checked by nobody else, with no Lean formalization (see "Proof map"); every
 literature statement is from memory (see "Sources checked"). `[pcc:unverified]`
 throughout. Change class: none (nothing lands on a scoreboard; this is a lead
-assessment with a negative disposition and one open conjecture).
+assessment: no route found by this session, one open conjecture, one open case).
+
+Revision 2 (2026-12-22, after the tier-2 reviews on PR #3291): Proposition 4.2's statement
+about the canonical lift corrected (it splits; the anomalous attack needs a non-canonical lift);
+Proposition 6.2(ii) restated, since a character of `G ≅ F_n^×/O^×` is a *multiplicative*
+character of the scalar and is not the MOV (additive-character) wall, so case (ii) is open rather
+than closed; the density bullet of Theorem 4.3 made exact; proof labels changed from "complete"
+to "written, unchecked by others"; the disposition reworded accordingly.
 
 ![Figure 1. The reformulation chain, the three walls, and the two known attacks as the degenerate cases.](figures/reformulation.svg)
 
@@ -38,19 +44,22 @@ transfer).
 2. A concrete algorithm, **FC** (Frobenius-coset / spectral inversion), that implements this
    chain. Every step except the last is polynomial time. (§7)
 
-3. Two "wall" theorems with proofs (4.1, 4.3) and one informal trichotomy (6.2) that pin down
-   why the last step is not polynomial, and that unify the two known structural attacks
-   (anomalous curves and MOV) as the two degenerate cases of one class-field-theoretic statement. (§4, §6)
+3. Two "wall" theorems with written proofs (4.1, 4.3) and one informal trichotomy (6.2) that
+   say where the last step is not known to be polynomial, and that place the two known
+   structural attacks (anomalous curves and MOV) as the two degenerate cases of one
+   class-field-theoretic statement. One case of the trichotomy, evaluating a multiplicative
+   character of the unknown scalar from the group element, is left open. (§4, §6)
 
-4. New, poly-time *canonical functions* on `E(F_p)` (Witt coordinates of torsion lifts), a
+4. New, poly-time *canonical functions* on `E(F_p)` (p-adic digit coordinates of torsion lifts), a
    precise equidistribution conjecture about them, and a reproducible experimental protocol to
    test it and to benchmark against Pollard rho. (§8–§9)
 
-**What this memo does not deliver.** An algorithm that beats `O(√n)`. I did not find one, and [pcc:unverified]
-§4–§6 prove that *this* family of ideas cannot give one without first solving a problem
-(p-adic L-values of conductor `≈ 2^256`, or character evaluation on `E(F_p)`) that is at least
-as hard as the known walls. Anyone claiming a sub-`√n` classical prime-field ECDLP algorithm
-without smoothness must get around Theorem 4.3 and Proposition 6.2 below. I state this up front
+**What this memo does not deliver.** An algorithm that beats `O(√n)`. I did not find one. [pcc:unverified]
+§4–§6 argue (written proofs for 4.1–4.3, an informal trichotomy for 6.2) that *this* family of
+ideas gives none unless one of two things happens: p-adic L-values of conductor `≈ 2^256` become
+computable, or a multiplicative character of the unknown scalar `k` becomes computable from
+`kP` (Proposition 6.2(ii), open). The p-adic-homomorphism route (Theorem 4.1) and the
+"reduce at another prime" route (Theorem 4.3) are closed by one-line arguments. I state this up front
 because the alternative, a long memo that *sounds* like a breakthrough, would be worthless to
 an empiricist.
 
@@ -116,12 +125,21 @@ Tate, used algorithmically by Satoh for point counting) matters only in §5, whe
 lifted curve to have CM. For `j = 0` every lift `y² = x³ + b̃` is already canonical (all such
 lifts are `Z_p`-isomorphic, since `b̃/b̃' ≡ 1 (mod p)` is a sixth power by Hensel).
 
-**Definition 3.2 (Witt coordinates of a point).** Write `x(P̂) = x_0 + p x_1 + p² x_2 + …` with
-digits `x_i ∈ [0,p)`. Then `x_0 = x(P)` and the functions `X_i : E(F_p) → F_p`, `X_i(P) := x_i`,
+**Definition 3.2 (p-adic digit coordinates of a point).** Write `x(P̂) = x_0 + p x_1 + p² x_2 + …`
+with digits `x_i ∈ [0,p)`. Then `x_0 = x(P)` and the functions `X_i : E(F_p) → F_p`, `X_i(P) := x_i`,
 are *canonical* (independent of all choices once the lift of the curve is fixed), computable in
 `O(m log n)` ring operations, and—by Lemma 3.1—compatible with the group law in the sense that
 `(X_0, …, X_{m−1})(kP)` is the `x`-coordinate of `[k]P̂`. These functions are the new objects
 in this memo; §8 states what is known and conjectured about them.
+
+*Terminology (corrected in revision 2).* The `x_i` are base-`p` digits, not the components of
+`x(P̂)` as a Witt vector in `W(F_p) = Z_p`; the Witt components `w_i ∈ F_p` are defined by the
+Teichmüller expansion `x(P̂) = Σ [w_i] p^i`, and `w_0 = x_0`, `w_1 ≡ x_1 − x_0·q_p(x_0) (mod p)`
+with `q_p(a) = (a^{p−1} − 1)/p` the Fermat quotient. For fixed `x_0` the map `x_1 ↦ w_1` is a
+bijection of `F_p`, so every statement below about joint distributions of `(a, X_1(aP))` holds
+for `(a, w_1(aP))` as well, and conversely. Moreover `p^{−1} log_p(x(P̂)) ≡ w_1/x_0 (mod p)`, so
+the function `f_x` of §8 and `SPEC.md` is `12·w_1/x_0 (mod p)`: the spec computes the genuine
+second Witt component under another name.
 
 ## 4. The p-adic wall, and a unification of the anomalous attack with MOV
 
@@ -148,13 +166,23 @@ lifts, or arithmetic differential operators.
 **Where, then, does the anomalous attack live?** Exactly where Theorem 4.1's hypothesis fails:
 
 **Proposition 4.2.** `n = p` if and only if `𝔫 = (π−1)` divides `(p)` in `O`; in that case
-`𝔫 = 𝔭̄ := (π̄)` and `E(F_p) = E[π̄]` is the *étale* part of the `p`-torsion of `Ẽ^can`. In
-particular the Frobenius lift `π` acts on `Ẽ^can[p] = Ẽ^can[π] ⊕ Ẽ^can[π̄]` with `Ẽ^can[π]` the
-connected (formal-group) part, and `Ẽ(Z/p²)` fails to split as in Lemma 3.1.
+`𝔫 = 𝔭̄ := (π̄)` and `E(F_p) = E[π̄]` is the *étale* part of the `p`-torsion. For the canonical
+lift, `Ẽ^can[p] = Ẽ^can[π] ⊕ Ẽ^can[π̄]` with `Ẽ^can[π]` connected (the formal group's `p`-torsion)
+and `Ẽ^can[π̄]` étale; the étale part lifts to `Z_p`-rational points of order `p` (an étale group
+scheme over a henselian base is determined by its special fibre, and here that fibre is
+`E(F_p) ≅ Z/p`), so `Ẽ^can(Z_p)` has `p`-torsion and `Ẽ^can(Z/p²) ≅ Z/p ⊕ Z/p` *splits*. On the
+canonical lift the anomalous attack's map `P ↦ log_Ê([p]P̃)` is therefore identically zero; this
+is the known failure case of Smart's attack. For a non-canonical lift `Ẽ(Z_p)` has no
+`p`-torsion, `Ẽ(Z/p²) ≅ Z/p²` is non-split, and the formal logarithm of `[p]P̃` reads off `k`.
+Either way the mechanism is `𝔫 | (p)`: the torsion carrying `k` is `p`-torsion, which is what
+p-adic analysis sees, and Lemma 3.1's coprimality hypothesis fails.
 
 *Proof.* `N(π−1) = p` forces `(π−1)` to be a prime above `p`; `(π−1) = (π)` would give
-`π(1−u) = 1` for a unit `u`, impossible. Hence `(π−1) = (π̄)`. The rest is the standard
-connected–étale decomposition of `p`-torsion of an ordinary curve. ∎
+`π(1−u) = 1` for a unit `u`, impossible. Hence `(π−1) = (π̄)`. The decomposition is the standard connected–étale
+decomposition of the `p`-torsion of an ordinary curve; the lifting statement for the étale part
+and the two splitting statements are standard facts about the canonical lift and about
+non-canonical lifts (Smart 1999 notes the canonical-lift failure), written here without
+formalization. ∎
 
 **Theorem 4.3 (cross-prime wall).** Assume `h(O) = 1` for simplicity (the general case replaces
 `K` by the ring class field) and let `ψ` be the Grössencharacter of `Ẽ^can/K`, so `ψ(𝔭) = π`.
@@ -163,8 +191,10 @@ For every prime `𝔮` of `K` not dividing `p·𝔫·disc`, the residue degree o
 
 - at `𝔭 = (π)`: `ψ(𝔭) ≡ 1`, residue degree 1 — this is why `E(F_p) = E[π−1]` is rational;
 - at `𝔭̄`: `ψ(𝔭̄) = π̄ ≡ p (mod 𝔫)`, residue degree `ord_n(p) = e`, **the MOV embedding degree**;
-- the Dirichlet density of primes `𝔮` at which the Galois action on `Ẽ[𝔫]` has order `≤ B` is
-  `≤ (number of elements of order ≤ B in F_n^×)/(n−1)`.
+- the Dirichlet density of primes `𝔮` at which the Galois action on `Ẽ[𝔫]` has order `≤ B`
+  equals `(Σ_{d | n−1, d ≤ B} φ(d)) / (n−1)`, the proportion of elements of order `≤ B` in the
+  cyclic group `F_n^×`. This is at most `B²/(n−1)`, and it depends on the factorization of
+  `n − 1`: for `n = 2r + 1` with `r` prime and `B < r` it is exactly `2/(n−1)`.
 
 *Proof.* `K(Ẽ[𝔫])/K` is abelian and unramified outside `𝔫·disc·(conductor of ψ)`; the Artin
 symbol of `𝔮` acts on `Ẽ[𝔫] ≅ O/𝔫` as multiplication by `ψ(𝔮)` (main theorem of CM, Shimura
@@ -201,7 +231,10 @@ extension `K(Ẽ[𝔫])/K` that carries the algebraic point `P̂` to the algebra
 only their images under one embedding `K(Ẽ[𝔫]) ↪ Q_p`.**
 
 *Proof.* Surjectivity onto `(O/𝔫)^×`: `ψ(𝔞)` ranges over all `α ∈ O` with `α ≡ 1` modulo the
-conductor of `ψ`, which is coprime to `𝔫`; CRT. Simple transitivity: `F_n^×` on `F_n ∖ 0`. ∎
+conductor of `ψ`. That conductor is supported on the primes of bad reduction of `Ẽ` (for
+`j = 0`, on primes dividing `6b̃`; from memory), so choose the lift `b̃` of `b` with
+`gcd(b̃, n) = 1`: if `n | b̃` for the representative in `[1, p)`, which can happen when `n < p`,
+replace `b̃` by `b̃ + p`. Then the conductor is coprime to `𝔫` and CRT applies. Simple transitivity: `F_n^×` on `F_n ∖ 0`. ∎
 
 Two immediate consequences, both of which are *reformulations of the cost* rather than
 reductions of it:
@@ -213,7 +246,12 @@ reductions of it:
 - (Weber-function form.) Replacing `Ẽ[𝔫]` by its image under the Weber function `h`
   (`h = x³` up to a constant for `j = 0`) lands in the ray class field `K_𝔫` with
   `Gal(K_𝔫/K) ≅ (O/𝔫)^×/O^×`, cyclic of order `(n−1)/|O^×|`. This is the group on which the
-  Fourier analysis of §6 takes place.
+  Fourier analysis of §6 takes place. Note the two groups: Theorem 5.1 is about the full
+  torsion field `K(Ẽ[𝔫])`, whose group is `F_n^×` acting faithfully on `Ẽ[𝔫]`; the signal of §6
+  is `O^×`-invariant (for `j = 0`, `x([ζ]T) = ζ x(T)` and the `−6(N𝔞 − 1)`-th power of a sixth
+  root of unity is `1`), so it lives on the quotient `G = F_n^×/O^×` and determines `σ_k` only
+  up to `O^×`, i.e. `k` up to the `|O^×| ≤ 6` units; the ambiguity is removed by at most six
+  trial multiplications and is the same GLV-type constant as in Lemma 2.1's remark.
 
 ## 6. The spectral reformulation: elliptic units and the p-adic Kronecker limit formula
 
@@ -238,11 +276,16 @@ embedding at `𝔭`. Each value `F(σ_k) = log_p Θ_𝔞(kP̂)` is computable *f
 **Theorem 6.1 (p-adic Kronecker limit formula; Katz 1976, de Shalit 1987, Thm. II.5.2 — cited
 from memory, normalisations suppressed).** For every non-trivial character `χ` of `G`,
 
-    Σ_{σ ∈ G} χ(σ) F(σ) = c_χ · (N𝔞 − χ(𝔞)) · L_p(χ),
+    Σ_{σ ∈ G} χ(σ) F(σ) = c_χ · (N𝔞 − χ(𝔞)^{±1}) · L_p(χ),
 
 where `L_p(χ)` is the Katz two-variable p-adic L-function of `K` evaluated at the finite-order
 Hecke character `χ` (the p-adic analogue of `L'(0, χ̄)`), and `c_χ` is an explicit constant
-(a p-adic period, a Gauss-sum-type factor, and Euler-type factors at `𝔭, 𝔭̄`). Caution: in our
+(a p-adic period, a Gauss-sum-type factor, and Euler-type factors at `𝔭, 𝔭̄`). The sign of the
+exponent in the `𝔞`-factor depends on the Fourier convention and on which of `𝔞`, `𝔞^{−1}` the
+Galois element `σ_𝔞` is taken to act through: writing `Θ_𝔞` as a quotient of Siegel functions
+gives `F(σ) = N𝔞·H(σ) − H(σσ_𝔞)` for a function `H` on `G`, and then
+`Σ_σ χ(σ)F(σ) = (N𝔞 − χ(𝔞)^{−1}) Ĥ(χ)` (substitute `τ = σσ_𝔞`); with `χ̄` in the transform it is
+`χ(𝔞)`. Nothing below depends on the sign. Caution: in our
 setting `σ_𝔭 = 1` in `G` and `σ_𝔭̄ = σ_p`, so the Euler factors must be read off carefully from
 de Shalit's normalisation; `c_χ` may vanish for a thin set of `χ`, which does not affect the
 argument below. Equivalently: **the Fourier transform of the
@@ -263,21 +306,32 @@ DLP has become a statement about special values of p-adic L-functions.
 
 **Proposition 6.2 (the spectral wall — an informal trichotomy, not a formal lower bound).** Let `𝒜` be any algorithm that outputs `k` from `(F(1),
 F(σ_k))` and is correct for all `k`. Then at least one of the following holds:
-(i) `𝒜` evaluates, or is given, `Ω(|G|)` of the values `L_p(χ)`, `χ ∈ Ĝ`; or
-(ii) `𝒜` computes, for some non-trivial `χ`, the value `χ(σ_k)` from `Q`—equivalently it
-evaluates a non-trivial character of `E(F_p)` at `Q`, which is possible in low degree only over
-`F_{p^e}`, `e = ord_n(p)` (Theorem 4.3, second bullet; this is the MOV wall); or
+(i) `𝒜` evaluates, or is given, enough of the values `L_p(χ)`, `χ ∈ Ĝ`, to determine `F`;
+absent algebraic relations among them (none are known to the author, §11.1) that is `Ω(|G|)`
+values, but the count is an assumption about the L-values, not a theorem; or
+(ii) `𝒜` computes, for some non-trivial `χ ∈ Ĝ`, the value `χ(σ_k) = χ(k mod O^×)` from
+`Q = kP`. Here `χ` is a *multiplicative* character of `F_n^×/O^×` evaluated at the unknown
+scalar: for `χ` of order `d | (n−1)/|O^×|`, `χ(k) = ζ_d^{ind(k) mod d}` with `ind` the index of
+`k` to a fixed generator of `F_n^×`. For a generating `χ` this is the ECDLP restated
+(`k ↔ ind(k)`); for small `d` it is a `d`-valued predicate of `k` that is random-self-reducible
+(`χ(rk) = χ(r)χ(k)` and `(rk)P` is computable), so any noticeable advantage amplifies to exact
+evaluation. No efficient method and no hardness reduction for it are known to the author.
+**This case is open.** It is *not* the MOV wall: MOV concerns *additive* characters of
+`E(F_p) ≅ (Z/n, +)`, `kP ↦ ζ_n^k`, realised by the Tate pairing over `F_{p^e}`; an additive
+character value yields `χ(k)` only after a discrete logarithm in `μ_n`, and conversely `χ(k)`
+is not governed by the embedding degree `e`; or
 (iii) `𝒜` does not use the Fourier structure at all and is a generic algorithm on `G`, hence
 `Ω(√|G|)` by Shoup.
 
 *Proof sketch.* `F` is a `Q_p`-valued function on a cyclic group of order `N = |G|`. Two samples
 of `F` determine `k` only through the global shape of `F`. Any procedure that exploits the shape
-through the Fourier side either reconstructs `F` (needs the spectrum: `Ω(N)` coefficients, since
-the L-values have no known algebraic relations among them—(i)), or extracts the character
-coordinates of the shift (that is `χ(σ_k)`—(ii)), while a procedure that ignores the shape sees
-`G` as a black box (iii). Case (ii) is the statement that characters of `E(F_p) ≅ F_n` are
-defined over the field containing `μ_n`, i.e. `F_{p^e}`; a single character value is the Tate
-pairing with a fixed point of the `p`-eigenline. ∎
+through the Fourier side either reconstructs `F` (needs the spectrum—(i)), or extracts the
+character coordinates of the shift (that is `χ(σ_k)`—(ii)), while a procedure that ignores the
+shape sees `G` as a black box (iii). The trichotomy is exhaustive only relative to the informal
+notion "uses the Fourier structure"; it is a map of where an algorithm would have to live, not a
+lower bound, and it says nothing about the cost of (ii). (An earlier draft identified (ii) with
+the MOV wall; that conflated multiplicative characters of the scalar with additive characters of
+the group, and was corrected in revision 2 after review.) ∎
 
 *What (i) costs.* No sub-linear algorithm for a p-adic L-value of a ray class character of
 conductor `N(𝔫) = n ≈ 2^256` is known; the complex analogue `L(1, χ)` for conductor `n` is, via
@@ -292,26 +346,30 @@ Input: `E/F_p` with small `h(O)`, `P`, `Q = kP`, precision `m`.
 1. **Lift the curve** to `Ẽ^can/Z_p` (for `j = 0`: same equation; otherwise via the CM method,
    `j(Ẽ) = j(E)`'s Hilbert-class-polynomial root lifted by Hensel). Poly time for fixed `h`.
 2. **Torsion lifts** `P̂, Q̂ ∈ Ẽ(Z/p^m)` by Lemma 3.1: two scalar multiplications by
-   `c·p^{m−1}`. `O(m² log n)` word operations for `p` of word size.
+   `c·p^{m−1}` (apply `[p^{m−1}]` then `[c]`). `O(m²(m log p + log n))` word operations for
+   `p` of word size, since the scalar has `(m−1) log p + log n` bits and each group operation
+   over `Z/p^m` costs `O(m²)` word operations.
 3. **Elliptic-unit values**: factor the `𝔞`-kernel polynomial over `Z/p^m` (Hensel from `F_p`),
    evaluate `Θ_𝔞(P̂), Θ_𝔞(Q̂)`, take Iwasawa logs: `F(1), F(σ_k)`. Poly time.
 4. **Spectral inversion**: recover `σ_k ∈ G` from `(F(1), F(σ_k))`.
    - 4a (table): enumerate `σ`, compute `F(σ)`, match. `O(|G|) = O(n)`. Correct, useless.
    - 4b (spectral): obtain `(L_p(χ))_χ`, synthesise `F`, locate. Blocked by Proposition 6.2(i).
-   - 4c (character): compute `χ(σ_k)` for a generator `χ`. Blocked by Proposition 6.2(ii) = MOV.
+   - 4c (character): compute `χ(σ_k)` for a generator `χ`. Proposition 6.2(ii): for a generator
+     this is the ECDLP restated; for small-order `χ` no method is known. Open, not blocked.
 5. Output `k = ψ(𝔞) mod 𝔫` for `σ_k = σ_𝔞`.
 
 **Verdict.** Steps 1–3 and 5 are polynomial and, as far as I know, this *pipeline* (ECDLP → torsion
 lift → Galois element → p-adic Kronecker limit formula) has not been written down before (I could
 not run a literature check in this session; see §9). Step 4 is the ECDLP in a new coordinate
-system; Proposition 6.2 shows the new coordinates do not make it cheaper. The honest complexity of FC
-is `Θ(n)` (4a) or `Θ(√n)` if one runs a generic collision search *inside* step 4 (4a with
-baby-step/giant-step on `G`), i.e. exactly Pollard rho with extra overhead.
+system; Proposition 6.2 gives no sub-`√n` route through it and leaves case (ii) open. The
+complexity of FC as specified is `Θ(n)` for 4a, and `O(√n)` group operations for 4a with
+baby-step/giant-step on `G` (an upper bound: Pollard rho with extra overhead). No lower bound on
+step 4 is proved here; that is exactly what Proposition 6.2 does not supply. [pcc:unverified]
 
 ## 8. What survives: canonical functions on `E(F_p)` and an equidistribution conjecture
 
 Theorem 4.1 kills every *homomorphic* use of lifts. The torsion lift still produces, for free,
-a family of canonical **non-homomorphic** functions (Definition 3.2): the Witt coordinates
+a family of canonical **non-homomorphic** functions (Definition 3.2): the p-adic digit coordinates
 `X_1, X_2, …` of `x(P̂)`, and the p-adic logarithms `f_x(P) := p^{−1} log_p x(P̂)^{12}`,
 `f_y(P) := p^{−1} log_p y(P̂)^{12}` (the `j = 0` heuristic signal of §6). They are:
 
@@ -330,14 +388,16 @@ and I know of no theorem about it: the relevant exponential sums run over the *t
 Kohel–Shparlinski for sums over `E(F_p)` twisted by multiples, Igusa/Denef–Sperber for sums over
 all of `E(Z/p^m)`) do not obviously cover it.
 
-**Conjecture 8.1 (equidistribution of Witt coordinates on the torsion lift).** For `P` of prime
-order `n ≈ p` and any fixed lift of the curve, the point set
-`{(a/n, X_1(aP)/p) : 1 ≤ a < n} ⊂ [0,1)²` has discrepancy `O(p^{−1/2+ε})`; equivalently, for all
-`(u, v) ≠ (0,0)`,
+**Conjecture 8.1 (equidistribution of digit coordinates on the torsion lift).** For `P` of prime
+order `n ≈ p` and any fixed lift of the curve, for all `(u, v) ∈ (Z/n × Z/p) ∖ {(0,0)}`,
 
     | Σ_{a=1}^{n−1} e(u a/n) · e_p(v · X_1(aP)) |  ≤  C_ε · p^{1/2+ε}.
 
-The same is conjectured for `(X_1, X_2)` jointly and for `f_x, f_y`.
+By the Erdős–Turán–Koksma inequality this implies that the point set
+`{(a/n, X_1(aP)/p) : 1 ≤ a < n} ⊂ [0,1)²` has discrepancy `O(p^{−1/2+ε})`; the exponential-sum
+form is the stronger statement and the one the experiments of `SPEC.md` test (E2 estimates the
+sums for small `(u, v)`). The same is conjectured for `(X_1, X_2)` jointly, for the Witt
+component `w_1` (equivalent, by the remark after Definition 3.2), and for `f_x, f_y`.
 
 Why it matters either way: if 8.1 is *true*, the canonical functions are provably useless for
 the DLP (no correlation with `a` at any scale), and the p-adic route is closed with a theorem
@@ -355,7 +415,7 @@ the distribution of `ψ(𝔮) mod 𝔫` in `F_n^×`; it follows from Chebotarev 
 
 ## 9. Experimental protocol and status
 
-`SPEC.md` in this directory (copied from the session's working tree) specifies a dependency-free Rust crate (`ecdlp-lab`, excluded from
+`SPEC.md` in this directory specifies a dependency-free Rust crate (`ecdlp-lab`, excluded from
 the parent workspace) with five experiments, all deterministic from a CLI seed:
 
 | Exp | Purpose | Null hypothesis / expected |
@@ -406,14 +466,14 @@ attempted in this session. Status per result:
 
 | Result | Written proof | Lean 4 | Blocking definitions for a faithful statement |
 |---|---|---|---|
-| Lemma 2.1 (endomorphism collapse) | complete, elementary | not attempted | `End(E)` as an order, `E[π−1]`, module structure over `O/𝔫` |
-| Lemma 3.1 (torsion lifts) | complete, elementary | not attempted | `E(Z/p^m)` as a group, formal group `Ê`, reduction sequence |
-| Theorem 4.1 (p-adic wall) | complete, one line given 3.1 | not attempted | as 3.1 plus `Z_p`-module homomorphisms |
-| Proposition 4.2 (anomalous ⇔ `𝔫 = 𝔭̄`) | complete | not attempted | ideal arithmetic in an imaginary quadratic order |
-| Theorem 4.3 (cross-prime wall) | complete modulo the CM main theorem (cited) | not feasible now | Shimura reciprocity / Grössencharacter action on torsion |
-| Theorem 5.1 (ECDLP = Artin symbol) | complete modulo CM main theorem | not feasible now | same |
+| Lemma 2.1 (endomorphism collapse) | written, elementary; unchecked by others | not attempted | `End(E)` as an order, `E[π−1]`, module structure over `O/𝔫` |
+| Lemma 3.1 (torsion lifts) | written, elementary; unchecked by others | not attempted | `E(Z/p^m)` as a group, formal group `Ê`, reduction sequence |
+| Theorem 4.1 (p-adic wall) | written, one line given 3.1; unchecked | not attempted | as 3.1 plus `Z_p`-module homomorphisms |
+| Proposition 4.2 (anomalous ⇔ `𝔫 = 𝔭̄`) | written; canonical-lift splitting corrected in rev. 2; unchecked | not attempted | ideal arithmetic in an imaginary quadratic order |
+| Theorem 4.3 (cross-prime wall) | written modulo the CM main theorem (cited); density made exact in rev. 2; unchecked | not feasible now | Shimura reciprocity / Grössencharacter action on torsion |
+| Theorem 5.1 (ECDLP = Artin symbol) | written modulo the CM main theorem (cited); conductor hypothesis made explicit in rev. 2; unchecked | not feasible now | same |
 | Theorem 6.1 (p-adic Kronecker limit formula) | **cited**, not reproved; normalisations suppressed | not feasible now | Katz p-adic L-function |
-| Proposition 6.2 (spectral wall) | informal trichotomy, not a theorem | not applicable | — |
+| Proposition 6.2 (spectral wall) | informal trichotomy, not a theorem; case (ii) open; (ii)≠MOV corrected in rev. 2 | not applicable | — |
 | Conjecture 8.1 | open | — | — |
 
 A faithful Lean statement of 2.1, 3.1, 4.1 and 4.2 is plausible against Mathlib's
@@ -458,10 +518,12 @@ full theorem stays open in the sense of the rule; the written proofs stand as wr
    relations among `L_p(χ)` across `χ ∈ Ĝ` would collapse FC's step 4. Non-vanishing theorems
    point the other way; I know of no evidence for structure. This is where the "several fields"
    genuinely meet, and it is a question for Iwasawa theory, not for cryptography.
-2. **A character of `E(F_p)` in low degree** (Proposition 6.2(ii)). Equivalent to a pairing-like
-   map into a group of order divisible by `n` that is not `F_{p^e}^×`; abelian varieties over
-   `F_p` with `n | #A(F_p)` and small dimension are isogenous to `E`-related objects, so this
-   looks closed, but I have no proof covering non-abelian targets.
+2. **A multiplicative character of the scalar** (Proposition 6.2(ii)): compute `χ(k)` from `kP`
+   for some non-trivial `χ` of `F_n^×`, say the Legendre symbol `(k/n)`. For a generating `χ`
+   this is the ECDLP itself; for small order it is a random-self-reducible predicate of `k`. I
+   know neither an algorithm nor a reduction showing it as hard as ECDLP; the bit-security
+   literature for prime-order groups (Håstad–Näslund-type results, from memory) covers *additive*
+   bits of `k`, not multiplicative characters. This is the one genuinely open case in the memo.
 3. **Failure of Conjecture 8.1**: a correlation between a canonical lift function and `k`. The
    cheapest to test (E2/E3). Expected outcome: no correlation; then 8.1 deserves a proof.
 4. **The multiplicative side**: `Aut(E(F_p)) = F_n^×` acting through Lattès maps `x ↦ x([m]P)`.

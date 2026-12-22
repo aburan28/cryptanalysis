@@ -26,4 +26,22 @@ s = """#set page(paper: "a4", margin: (x: 1.6cm, y: 1.9cm), numbering: "1")
 io.open(p, "w", encoding="utf-8").write(s)
 typst.compile(p, output="REPORT.pdf", root=".")
 PY
-echo "wrote REPORT.pdf"
+# Record the sources the PDF was built from, so a reviewer can check that REPORT.pdf is in
+# step with REPORT.md and the figure (research-visuals: the PDF is a rendering, not a source).
+python3 - <<'PY'
+import hashlib, io, re
+def h(p): return hashlib.sha256(open(p, "rb").read()).hexdigest()
+block = ("<!-- pdf-provenance:begin -->\n"
+         "PDF provenance (written by `build_pdf.sh`; rebuild and recommit the PDF whenever these change):\n\n"
+         f"- `REPORT.md` sha256 `{h('REPORT.md')}`\n"
+         f"- `figures/reformulation.svg` sha256 `{h('figures/reformulation.svg')}`\n"
+         f"- `REPORT.pdf` sha256 `{h('REPORT.pdf')}`\n"
+         "<!-- pdf-provenance:end -->")
+s = io.open("README.md", encoding="utf-8").read()
+if "<!-- pdf-provenance:begin -->" in s:
+    s = re.sub(r"<!-- pdf-provenance:begin -->.*?<!-- pdf-provenance:end -->", block, s, flags=re.S)
+else:
+    s = s.rstrip("\n") + "\n\n" + block + "\n"
+io.open("README.md", "w", encoding="utf-8").write(s)
+PY
+echo "wrote REPORT.pdf and updated README.md provenance block"
