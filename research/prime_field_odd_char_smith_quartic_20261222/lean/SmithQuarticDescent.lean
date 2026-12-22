@@ -73,7 +73,7 @@ structure LPolyG3 where
 def splitCianiLPoly (q t1 t2 t3 : Int) : LPolyG3 :=
   { a1 := -(t1 + t2 + t3)
     a2 := t1 * t2 + t2 * t3 + t3 * t1 + 3 * q
-    a3 := -(t1 * t2 * t3 + q * (t1 + t2 + t3)) }
+    a3 := -(t1 * t2 * t3 + 2 * q * (t1 + t2 + t3)) }
 
 /-- The Weil restriction L-polynomial Res_{F_{q^3}/F_q}(E) = 1 - t_E*T^3 + q^3*T^6. -/
 def weilRes3LPoly (tE : Int) : LPolyG3 :=
