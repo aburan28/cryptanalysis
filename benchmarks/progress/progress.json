@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T2103Z-rho-advice-grumpy-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,121 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 10.278204,
+      "latest": 10.278204,
+      "latest_derived": {},
+      "metric": "best_of_2_shared_pm_c_c20",
+      "points": [
+        {
+          "commit": "18f465b8772b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 100,
+          "record": "20261222T2103Z-rho-advice-grumpy-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-ADVICE-AND-GRUMPY-20261222: 3000/3000 exact blind solves, falsifier not triggered (min_grumpy_c=1.164691, min_advice_tmd_ops_w10=24.169820), Otto audit --reverify exit 0, Lean 4 0 sorry [pcc:unverified]",
+          "value": 10.278204
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 3000.0,
+      "latest": 3000.0,
+      "latest_derived": {},
+      "metric": "exact_blind_recoveries",
+      "points": [
+        {
+          "commit": "18f465b8772b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 3000,
+          "record": "20261222T2103Z-rho-advice-grumpy-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-ADVICE-AND-GRUMPY-20261222: 3000/3000 exact blind solves, falsifier not triggered (min_grumpy_c=1.164691, min_advice_tmd_ops_w10=24.169820), Otto audit --reverify exit 0, Lean 4 0 sorry [pcc:unverified]",
+          "value": 3000.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 24.16982,
+      "latest": 24.16982,
+      "latest_derived": {},
+      "metric": "min_advice_tmd_ops_w10",
+      "points": [
+        {
+          "commit": "18f465b8772b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 100,
+          "record": "20261222T2103Z-rho-advice-grumpy-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-ADVICE-AND-GRUMPY-20261222: 3000/3000 exact blind solves, falsifier not triggered (min_grumpy_c=1.164691, min_advice_tmd_ops_w10=24.169820), Otto audit --reverify exit 0, Lean 4 0 sorry [pcc:unverified]",
+          "value": 24.16982
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.164691,
+      "latest": 1.164691,
+      "latest_derived": {},
+      "metric": "min_grumpy_c",
+      "points": [
+        {
+          "commit": "18f465b8772b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 100,
+          "record": "20261222T2103Z-rho-advice-grumpy-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-ADVICE-AND-GRUMPY-20261222: 3000/3000 exact blind solves, falsifier not triggered (min_grumpy_c=1.164691, min_advice_tmd_ops_w10=24.169820), Otto audit --reverify exit 0, Lean 4 0 sorry [pcc:unverified]",
+          "value": 1.164691
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.612475,
+      "latest": 1.612475,
+      "latest_derived": {},
+      "metric": "plain_dp_rho_c_c20",
+      "points": [
+        {
+          "commit": "18f465b8772b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 100,
+          "record": "20261222T2103Z-rho-advice-grumpy-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-ADVICE-AND-GRUMPY-20261222: 3000/3000 exact blind solves, falsifier not triggered (min_grumpy_c=1.164691, min_advice_tmd_ops_w10=24.169820), Otto audit --reverify exit 0, Lean 4 0 sorry [pcc:unverified]",
+          "value": 1.612475
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
     },
     {
       "better": "lower",
