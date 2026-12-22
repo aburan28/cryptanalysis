@@ -454,12 +454,12 @@ fn canonical_walk(c:Curve,mut w:Walk,f:&mut Field) -> Walk {
     w
 }
 
-fn rho_step(c:Curve,g:Point,q:Point,mut w:Walk,f:&mut Field) -> Walk {
-    match if w.p.inf {0} else {w.p.x%3} {
-        0 => { w.p=f.point_add(w.p,g); w.a=(w.a+1)%c.r; }
-        1 => { w.p=f.point_add(w.p,q); w.b=(w.b+1)%c.r; }
-        _ => { w.p=f.point_add(w.p,w.p); w.a=(2*w.a)%c.r; w.b=(2*w.b)%c.r; }
-    }
+fn rho_step(c:Curve,jumps:&[(Point,u64,u64)],mut w:Walk,f:&mut Field) -> Walk {
+    let index=if w.p.inf {0} else {((w.p.x^(w.p.x>>7)^(w.p.y<<1))&15) as usize};
+    let (jump,a,b)=jumps[index];
+    w.p=f.point_add(w.p,jump);
+    w.a=(w.a+a)%c.r;
+    w.b=(w.b+b)%c.r;
     canonical_walk(c,w,f)
 }
 
@@ -467,18 +467,28 @@ fn rho(c:Curve,g:Point,q:Point) -> (u64,Cost,u64,u64) {
     let mut f=Field::new(c);
     let mut steps=0;
     let limit=40*(c.r as f64).sqrt().ceil() as u64+1000;
+    let mut jump_rng=SplitMix64(0xd1b54a32d192ed03 ^ c.p ^ c.r);
+    let mut jumps=Vec::new();
+    for _ in 0..16 {
+        let a=1+jump_rng.next()%(c.r-1);
+        let b=1+jump_rng.next()%(c.r-1);
+        let ag=f.scalar(g,a);
+        let bq=f.scalar(q,b);
+        jumps.push((f.point_add(ag,bq),a,b));
+    }
+    let mut start_rng=SplitMix64(0x94d049bb133111eb ^ c.p ^ c.r);
     for attempt in 0..64u64 {
-        let a=(attempt+1)%c.r;
-        let b=(2*attempt+1)%c.r;
+        let a=1+start_rng.next()%(c.r-1);
+        let b=1+start_rng.next()%(c.r-1);
         let ag=f.scalar(g,a);
         let bq=f.scalar(q,b);
         let start=canonical_walk(c,Walk{p:f.point_add(ag,bq),a,b},&mut f);
         let mut slow=start;
         let mut fast=start;
         for _ in 0..limit {
-            slow=rho_step(c,g,q,slow,&mut f);
-            fast=rho_step(c,g,q,fast,&mut f);
-            fast=rho_step(c,g,q,fast,&mut f);
+            slow=rho_step(c,&jumps,slow,&mut f);
+            fast=rho_step(c,&jumps,fast,&mut f);
+            fast=rho_step(c,&jumps,fast,&mut f);
             steps+=3;
             if slow.p==fast.p {
                 let den=rem(slow.b as i128-fast.b as i128,c.r);
