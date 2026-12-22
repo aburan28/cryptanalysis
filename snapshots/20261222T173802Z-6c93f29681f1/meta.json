@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "codex/prime-m6-conic-residual-20261222",
+  "branch_key": "codex__prime-m6-conic-residual-20261222",
+  "head": "6c93f29681f1a417dd7ab4e710f38859230733ac",
+  "upstream": "upstream/codex/prime-m6-conic-residual-20261222",
+  "unpushed_commits": 0,
+  "worktree": "/Users/adamburan/.codex/worktrees/prime-m6-conic-residual/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261222T173802Z",
+  "stamp": "20261222T173802Z-6c93f29681f1",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-conic-residual-20261222:snapshots/20261222T173802Z-6c93f29681f1/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__prime-m6-conic-residual-20261222/20261222T173802Z-6c93f29681f1",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-conic-residual-20261222:snapshots/20261222T173802Z-6c93f29681f1/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__prime-m6-conic-residual-20261222"
+  }
+}
