@@ -1,0 +1,66 @@
+{
+  "branch": "research/prime-m6-cauchy-selector-20261222",
+  "closed_utc": "2026-12-22T09:36:36+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_cauchy_selector_20261222/harness.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T09:27:45+00:00",
+      "wall_s": 1.118
+    }
+  ],
+  "commit": "e0806ed599528dd5504020aa4196bea9db13bb07",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T09:27:36+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0927Z-prime-m6-cauchy-selector-gate",
+  "metrics": [],
+  "problem": "ecdlp:prime-m6-cauchy-selector",
+  "raw": [
+    {
+      "bytes": 219735,
+      "path": "research/prime_m6_cauchy_selector_20261222/python_invalid_results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a6/a68169ce092e1d4ec65607fb689b73c20f941dfcc6ba9671d2937bbec9fd8549",
+      "sha256": "a68169ce092e1d4ec65607fb689b73c20f941dfcc6ba9671d2937bbec9fd8549",
+      "uploaded": false
+    },
+    {
+      "bytes": 1378,
+      "path": "research/prime_m6_cauchy_selector_20261222/python_invalid_audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/dc/dc73649de129ceb9efdae52c3c041b27fc99a159b2a05e69f2606edea4e81fe6",
+      "sha256": "dc73649de129ceb9efdae52c3c041b27fc99a159b2a05e69f2606edea4e81fe6",
+      "uploaded": false
+    },
+    {
+      "bytes": 1621,
+      "path": "research/prime_m6_cauchy_selector_20261222/AMENDMENT.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/04/048d2fa3af64a2d87d026aed56f2a4941efa9e052ba945055a483a33d81cbc22",
+      "sha256": "048d2fa3af64a2d87d026aed56f2a4941efa9e052ba945055a483a33d81cbc22",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-cauchy-selector-gate",
+  "status": "invalid",
+  "summary": "Completed Python arithmetic prototype disallowed as result evidence by repository AGENTS; superseded by Rust rerun",
+  "validation": null
+}
