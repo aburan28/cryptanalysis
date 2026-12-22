@@ -75,6 +75,72 @@ pub fn ecc2k130_degree_budget_structure() -> (BigUint, BigUint, BigUint, BigUint
     (short_count, d0_degree_bound, power, net_budget, order)
 }
 
+/// Per-operand pair-step degree sum (Lean `pair_step_degree_of`): the exact
+/// degree one Ward pair step accumulates from operand denominator degrees
+/// `(dhp, dhp1, dhp2, dhq, dhq1, dhq2)` and pivot degree `dn`.
+pub fn pair_step_degree_sum(
+    dhp: u64,
+    dhp1: u64,
+    dhp2: u64,
+    dhq: u64,
+    dhq1: u64,
+    dhq2: u64,
+    dn: u64,
+) -> BigUint {
+    BigUint::from(dhp1)
+        + BigUint::from(dhp2)
+        + BigUint::from(2u8) * BigUint::from(dhp)
+        + BigUint::from(dhq1)
+        + BigUint::from(dhq2)
+        + BigUint::from(2u8) * BigUint::from(dhq)
+        + BigUint::from(dn)
+}
+
+/// Per-operand Ward-step degree sum (Lean `ward_step_degree_of`): the exact
+/// degree one Ward step accumulates from eight operand denominator degrees
+/// and the three pivot degrees `dn`, `de`, `df`.
+pub fn ward_step_degree_sum(
+    da: u64,
+    db: u64,
+    dc: u64,
+    dd: u64,
+    du: u64,
+    dv: u64,
+    dw: u64,
+    dx: u64,
+    dn: u64,
+    de: u64,
+    df: u64,
+) -> BigUint {
+    BigUint::from(da)
+        + BigUint::from(db)
+        + BigUint::from(dc)
+        + BigUint::from(dd)
+        + BigUint::from(du)
+        + BigUint::from(dv)
+        + BigUint::from(dw)
+        + BigUint::from(dx)
+        + BigUint::from(dn)
+        + BigUint::from(de)
+        + BigUint::from(df)
+}
+
+/// Mirror of the Lean `ECSolve.Height` step-degree accumulations
+/// (`kzoacn-math` `ECSolve/NetHeight.lean`): one Ward pair step combines
+/// seven operands with denominator degrees `(dhp, dhp1, dhp2, dhq, dhq1,
+/// dhq2)` and a pivot of degree `dn` into the exact sum
+/// `dhp1 + dhp2 + 2*dhp + dhq1 + dhq2 + 2*dhq + dn` (Lean
+/// `pair_step_degree_of`); one Ward step sums eight operand degrees and the
+/// three pivot degrees `dn + de + df` (Lean `ward_step_degree_of`). The
+/// uniform `Cost` instance — every operand at the bound `cap m = 16^(m+1)` —
+/// recovers `9 * cap m` and `11 * cap m`. Returns the pair and Ward uniform
+/// accumulations at index `m`; the per-operand mechanism is what route (b)
+/// instantiates with actual chart-factor degrees instead of `cap m`.
+pub fn step_degree_uniform_accumulations(m: u32) -> (BigUint, BigUint) {
+    let cap = BigUint::from(16u8).pow(m + 1);
+    (BigUint::from(9u8) * &cap, BigUint::from(11u8) * &cap)
+}
+
 /// Assemble the Section 8.2/8.3 finite parameters for ECC2K-130.
 pub fn ecc2k130_budget() -> Budget {
     let s: FormalSchedule = ecc2k130_formal_schedule();
@@ -168,5 +234,57 @@ mod tests {
         assert_eq!(power, BigUint::from(8u8) * &h * &h);
         assert_eq!(net_budget.bits(), 391);
         assert_eq!(order.bits(), 461);
+    }
+
+    #[test]
+    fn step_degree_accumulations_match_lean_net_height() {
+        // Per-operand pair step (Lean `pair_step_degree_of`): on the exact
+        // sum of operand and pivot degrees.
+        assert_eq!(
+            pair_step_degree_sum(3, 5, 7, 11, 13, 17, 19),
+            BigUint::from(5u32 + 7u32 + 2u32 * 3u32 + 13u32 + 17u32 + 2u32 * 11u32 + 19u32)
+        );
+        // Per-operand Ward step (Lean `ward_step_degree_of`).
+        assert_eq!(
+            ward_step_degree_sum(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11),
+            BigUint::from(1u32 + 2u32 + 3u32 + 4u32 + 5u32 + 6u32 + 7u32 + 8u32 + 9u32 + 10u32 + 11u32)
+        );
+        // Uniform `Cost` instance: every operand at `cap m = 16^(m+1)`
+        // recovers `9 * cap m` (pair) and `11 * cap m` (Ward).
+        for m in 0..5u32 {
+            let cap = BigUint::from(16u8).pow(m + 1);
+            let (pair_acc, ward_acc) = step_degree_uniform_accumulations(m);
+            assert_eq!(pair_acc, BigUint::from(9u8) * &cap);
+            assert_eq!(ward_acc, BigUint::from(11u8) * &cap);
+            let cap_u64: u64 = 16u64.pow(m + 1); // exact: m + 1 <= 5
+            assert_eq!(
+                pair_step_degree_sum(
+                    cap_u64,
+                    cap_u64,
+                    cap_u64,
+                    cap_u64,
+                    cap_u64,
+                    cap_u64,
+                    cap_u64
+                ),
+                pair_acc
+            );
+            assert_eq!(
+                ward_step_degree_sum(
+                    cap_u64,
+                    cap_u64,
+                    cap_u64,
+                    cap_u64,
+                    cap_u64,
+                    cap_u64,
+                    cap_u64,
+                    cap_u64,
+                    cap_u64,
+                    cap_u64,
+                    cap_u64
+                ),
+                ward_acc
+            );
+        }
     }
 }
