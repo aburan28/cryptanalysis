@@ -1,0 +1,2 @@
+{"exact_rank_equality": true, "exact_resultant_equality": true, "group_support": 28, "n": 8, "ordinary": true, "p": 4099, "r": 4073, "rank": 28, "root_count": 28, "sample_resultants": [2970, 90, 90], "support_sha256": "13ee0031ca837cc9db9985cee5c52975cbeb9f41bd2fdb45d746db9aea191d31"}
+{"exact_rank_equality": true, "exact_resultant_equality": true, "group_support": 915, "n": 12, "ordinary": true, "p": 65519, "r": 65831, "rank": 66, "root_count": 66, "sample_resultants": [20339, 0, 0], "support_sha256": "873ac5611e4d5cce5423633f12425ade1e8a8ee7416dfb61dc769628e36bd90e"}
