@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0409Z-prime-auxtorsion-deuring",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,166 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "aux_bijection_mismatches",
+      "points": [
+        {
+          "commit": "cb13ba0f7c8b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 10368,
+          "record": "20261222T0409Z-prime-auxtorsion-deuring",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Refuted and closed AUXTORSION-AND-DEURING-20261221 (IDEA-20261109-61a2cf and G32-002): auxiliary-curve F_p[X]/(h(X)) [B]-ladder achieves 10368/10368 exact root bijection without B | p - 1 (0 wrong_aux_curve hits), 0.963351x relation yield vs random |V_x|, 9.7599x-12.0638x higher F_p-mul cost than mu_B squaring, 0.00% msolve 0.11.0 F4 slope difference on S_3 and S_4, and 1778.6432x Pollard-rho F_p muls; Deuring small-prime isogeny cycles satisfy prime-order l in {2,3} non-splitting, collapse via pi(P)=P to [a+b mod r]P (1778/1778 checks, 0 mismatches), give 0.982818x random-scalar coverage, and cost 4.7856x-40.1204x (mean 16.7886x) Pollard-rho group ops. Proved in core Lean 4 AuxTorsionDeuring.lean (8 theorems, 0 sorry) and verified in Otto lab (83 entries, audit --reverify exit 0) [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime_auxtorsion_deuring",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 220313420.0,
+      "latest": 220313420.0,
+      "latest_derived": {
+        "value_over_reference": 1778.643211
+      },
+      "metric": "aux_blind_dlp_total_fmul",
+      "points": [
+        {
+          "commit": "cb13ba0f7c8b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 1778.643211
+          },
+          "n": 16,
+          "record": "20261222T0409Z-prime-auxtorsion-deuring",
+          "reference": 123866.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Refuted and closed AUXTORSION-AND-DEURING-20261221 (IDEA-20261109-61a2cf and G32-002): auxiliary-curve F_p[X]/(h(X)) [B]-ladder achieves 10368/10368 exact root bijection without B | p - 1 (0 wrong_aux_curve hits), 0.963351x relation yield vs random |V_x|, 9.7599x-12.0638x higher F_p-mul cost than mu_B squaring, 0.00% msolve 0.11.0 F4 slope difference on S_3 and S_4, and 1778.6432x Pollard-rho F_p muls; Deuring small-prime isogeny cycles satisfy prime-order l in {2,3} non-splitting, collapse via pi(P)=P to [a+b mod r]P (1778/1778 checks, 0 mismatches), give 0.982818x random-scalar coverage, and cost 4.7856x-40.1204x (mean 16.7886x) Pollard-rho group ops. Proved in core Lean 4 AuxTorsionDeuring.lean (8 theorems, 0 sorry) and verified in Otto lab (83 entries, audit --reverify exit 0) [pcc:unverified].",
+          "value": 220313420.0
+        }
+      ],
+      "problem": "prime_auxtorsion_deuring",
+      "unit": "fmul"
+    },
+    {
+      "better": "higher",
+      "first": 0.963351,
+      "latest": 0.963351,
+      "latest_derived": {
+        "value_over_reference": 0.963351
+      },
+      "metric": "aux_pno_yield_ratio_over_random",
+      "points": [
+        {
+          "commit": "cb13ba0f7c8b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 0.963351
+          },
+          "n": 18,
+          "record": "20261222T0409Z-prime-auxtorsion-deuring",
+          "reference": 1.0,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Refuted and closed AUXTORSION-AND-DEURING-20261221 (IDEA-20261109-61a2cf and G32-002): auxiliary-curve F_p[X]/(h(X)) [B]-ladder achieves 10368/10368 exact root bijection without B | p - 1 (0 wrong_aux_curve hits), 0.963351x relation yield vs random |V_x|, 9.7599x-12.0638x higher F_p-mul cost than mu_B squaring, 0.00% msolve 0.11.0 F4 slope difference on S_3 and S_4, and 1778.6432x Pollard-rho F_p muls; Deuring small-prime isogeny cycles satisfy prime-order l in {2,3} non-splitting, collapse via pi(P)=P to [a+b mod r]P (1778/1778 checks, 0 mismatches), give 0.982818x random-scalar coverage, and cost 4.7856x-40.1204x (mean 16.7886x) Pollard-rho group ops. Proved in core Lean 4 AuxTorsionDeuring.lean (8 theorems, 0 sorry) and verified in Otto lab (83 entries, audit --reverify exit 0) [pcc:unverified].",
+          "value": 0.963351
+        }
+      ],
+      "problem": "prime_auxtorsion_deuring",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 16.7886,
+      "latest": 16.7886,
+      "latest_derived": {
+        "value_over_reference": 16.7886
+      },
+      "metric": "deuring_blind_dlp_group_ops_mean_ratio",
+      "points": [
+        {
+          "commit": "cb13ba0f7c8b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 16.7886
+          },
+          "n": 128,
+          "record": "20261222T0409Z-prime-auxtorsion-deuring",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": [
+            4.7856,
+            40.1204
+          ],
+          "summary": "Refuted and closed AUXTORSION-AND-DEURING-20261221 (IDEA-20261109-61a2cf and G32-002): auxiliary-curve F_p[X]/(h(X)) [B]-ladder achieves 10368/10368 exact root bijection without B | p - 1 (0 wrong_aux_curve hits), 0.963351x relation yield vs random |V_x|, 9.7599x-12.0638x higher F_p-mul cost than mu_B squaring, 0.00% msolve 0.11.0 F4 slope difference on S_3 and S_4, and 1778.6432x Pollard-rho F_p muls; Deuring small-prime isogeny cycles satisfy prime-order l in {2,3} non-splitting, collapse via pi(P)=P to [a+b mod r]P (1778/1778 checks, 0 mismatches), give 0.982818x random-scalar coverage, and cost 4.7856x-40.1204x (mean 16.7886x) Pollard-rho group ops. Proved in core Lean 4 AuxTorsionDeuring.lean (8 theorems, 0 sorry) and verified in Otto lab (83 entries, audit --reverify exit 0) [pcc:unverified].",
+          "value": 16.7886
+        }
+      ],
+      "problem": "prime_auxtorsion_deuring",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.982818,
+      "latest": 0.982818,
+      "latest_derived": {
+        "value_over_reference": 0.982818
+      },
+      "metric": "deuring_coverage_ratio_over_random",
+      "points": [
+        {
+          "commit": "cb13ba0f7c8b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 0.982818
+          },
+          "n": 8,
+          "record": "20261222T0409Z-prime-auxtorsion-deuring",
+          "reference": 1.0,
+          "reference_kind": "baseline",
+          "spread": [
+            0.953917,
+            0.996428
+          ],
+          "summary": "Refuted and closed AUXTORSION-AND-DEURING-20261221 (IDEA-20261109-61a2cf and G32-002): auxiliary-curve F_p[X]/(h(X)) [B]-ladder achieves 10368/10368 exact root bijection without B | p - 1 (0 wrong_aux_curve hits), 0.963351x relation yield vs random |V_x|, 9.7599x-12.0638x higher F_p-mul cost than mu_B squaring, 0.00% msolve 0.11.0 F4 slope difference on S_3 and S_4, and 1778.6432x Pollard-rho F_p muls; Deuring small-prime isogeny cycles satisfy prime-order l in {2,3} non-splitting, collapse via pi(P)=P to [a+b mod r]P (1778/1778 checks, 0 mismatches), give 0.982818x random-scalar coverage, and cost 4.7856x-40.1204x (mean 16.7886x) Pollard-rho group ops. Proved in core Lean 4 AuxTorsionDeuring.lean (8 theorems, 0 sorry) and verified in Otto lab (83 entries, audit --reverify exit 0) [pcc:unverified].",
+          "value": 0.982818
+        }
+      ],
+      "problem": "prime_auxtorsion_deuring",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "deuring_eigenvalue_collapse_mismatches",
+      "points": [
+        {
+          "commit": "cb13ba0f7c8b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1778,
+          "record": "20261222T0409Z-prime-auxtorsion-deuring",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Refuted and closed AUXTORSION-AND-DEURING-20261221 (IDEA-20261109-61a2cf and G32-002): auxiliary-curve F_p[X]/(h(X)) [B]-ladder achieves 10368/10368 exact root bijection without B | p - 1 (0 wrong_aux_curve hits), 0.963351x relation yield vs random |V_x|, 9.7599x-12.0638x higher F_p-mul cost than mu_B squaring, 0.00% msolve 0.11.0 F4 slope difference on S_3 and S_4, and 1778.6432x Pollard-rho F_p muls; Deuring small-prime isogeny cycles satisfy prime-order l in {2,3} non-splitting, collapse via pi(P)=P to [a+b mod r]P (1778/1778 checks, 0 mismatches), give 0.982818x random-scalar coverage, and cost 4.7856x-40.1204x (mean 16.7886x) Pollard-rho group ops. Proved in core Lean 4 AuxTorsionDeuring.lean (8 theorems, 0 sorry) and verified in Otto lab (83 entries, audit --reverify exit 0) [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime_auxtorsion_deuring",
+      "unit": "count"
     },
     {
       "better": "neutral",
