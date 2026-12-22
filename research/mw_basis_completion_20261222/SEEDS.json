@@ -1,0 +1,14 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "EXP-MW-BASIS-COMPLETION-20261222-V1",
+  "randomized": false,
+  "master_seed": null,
+  "seed_panel": [],
+  "replicate_ids": ["run1", "run2"],
+  "prngs": [],
+  "target_generation": "exhaustive d=1..52 on the fixed public subgroup; scalar remains evaluator metadata and only target coordinates enter the solver",
+  "random_use": "none; curve coefficients, rational-point enumeration, height completion, auxiliary primes and linear algebra are deterministic",
+  "stream_pairing": "identical deterministic inputs for both invocations",
+  "replay": "two complete mathematical JSON reports must be byte-identical; run2 is repeatability, not an independent sample",
+  "derived_seed_manifest": "not applicable"
+}
