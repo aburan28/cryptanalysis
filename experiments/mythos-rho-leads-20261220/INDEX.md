@@ -24,7 +24,7 @@ Batch root: `cryptanalysis-make-install/experiments/mythos-rho-leads-20261220/`
 | `B5-velu-kernel-characterisation/` | B5 — Vélu isogeny tower: characterise ker(phi_6) and run the matched |V| = 64 comparison |
 | `C1-lifting-height-gap/` | Tier C — lifting/xedni height gap (three linked records) |
 | `C2-char0-lifting-smoothness/` | Tier C — char0 xedni lift smoothness (desk only) |
-| `C3-torsor-deck-period/` | Tier C — torsor/deck period (unexamined) |
+| `C3-torsor-deck-period/` | Tier C — torsor/deck period (triaged 2026-12-22; real object deferred to descent machinery) |
 | `C4-subexp3-correlated-la/` | Tier C — SUBEXP-3: correlated targets for sub-quadratic linear algebra |
 | `C5-moon2-macaulay-cdcl/` | Tier C — MOON-2: Macaulay span as CDCL propagator |
 | `G42-atlas-key-sweep/` | G4.2 — unlock the lead atlas (KEY) and sweep the 93 atlas leads |
@@ -120,6 +120,12 @@ anyway so the whole non-dead corpus has a home.
   null with both engines solving real and null to full rank, and a decoupled
   structured control was detected outside the band on every rung — the
   pre-registered falsifier is met. `C4-subexp3-correlated-la/RESULT.md`.
+- **C3 triaged 2026-12-22: real object deferred to descent machinery** — the
+  torsor/deck-period lead's cheap selector screen is already on file (only the
+  2-descent character leaks, giving DL mod 2); the real object (non-Galois cover,
+  cubical/biextension, isogeny) needs the descent/character-orbit machinery, so it
+  is deferred to the two ledger proposals already filed against it.
+  `C3-torsor-deck-period/PROTOCOL.md`.
 - **L2 executed 2026-12-21**: paired HornerQuad/QuotDiv report under identical
   conditions; verdict/nsol/qdim agreement on all completed cells (see its RESULT.md).
 - **C1 desk-verified 2026-12-21: obstruction named** — the lifting/xedni height gap
