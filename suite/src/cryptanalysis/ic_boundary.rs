@@ -4180,7 +4180,19 @@ fn fb_rd_vec_u64(bytes: &[u8], cur: &mut usize, n: usize) -> Option<Vec<u64>> {
 
 fn fb_rd_idx_vec(bytes: &[u8], cur: &mut usize) -> Option<Vec<usize>> {
     let n = fb_rd_u64(bytes, cur)? as usize;
-    fb_rd_vec_u64(bytes, cur, n).map(|v| v.into_iter().map(|w| w as usize).collect())
+    // Increment 61: one pass — the indices are read straight into the
+    // `usize` vector instead of a bulk `u64` read followed by a
+    // conversion pass and a second allocation.
+    let len = n.checked_mul(8)?;
+    if cur.checked_add(len)? > bytes.len() {
+        return None;
+    }
+    let v = bytes[*cur..*cur + len]
+        .chunks_exact(8)
+        .map(|c| u64::from_le_bytes(c.try_into().unwrap()) as usize)
+        .collect();
+    *cur += len;
+    Some(v)
 }
 
 /// Reconstruct the factor base a cache file describes and verify it;
@@ -4239,11 +4251,22 @@ fn load_cached_factor_base(
     let dim_raw = fb_rd_u64(&bytes, &mut cur)?;
     let dim = if dim_raw == u64::MAX { None } else { Some(dim_raw as u32) };
     let npts = fb_rd_u64(&bytes, &mut cur)? as usize;
+    // Increment 61: the point records are fixed 24-byte little-endian
+    // triples.  One bounds check up front, then the parse walks chunk
+    // records — the per-field word reads carried a bounds check and a
+    // cursor bump per field; the chunk loop pays neither.  The
+    // validation is identical: every record's inf word must be 0 or 1,
+    // and a short file fails the up-front length check exactly as the
+    // per-field reads failed.
+    let npts_bytes = npts.checked_mul(24)?;
+    if cur.checked_add(npts_bytes)? > bytes.len() {
+        return None;
+    }
     let mut pts: Vec<FastPoint> = Vec::with_capacity(npts.min(1 << 20));
-    for _ in 0..npts {
-        let x = fb_rd_u64(&bytes, &mut cur)?;
-        let y = fb_rd_u64(&bytes, &mut cur)?;
-        let inf = fb_rd_u64(&bytes, &mut cur)?;
+    for chunk in bytes[cur..cur + npts_bytes].chunks_exact(24) {
+        let x = u64::from_le_bytes(chunk[0..8].try_into().unwrap());
+        let y = u64::from_le_bytes(chunk[8..16].try_into().unwrap());
+        let inf = u64::from_le_bytes(chunk[16..24].try_into().unwrap());
         if inf > 1 {
             return None;
         }
@@ -4253,6 +4276,7 @@ fn load_cached_factor_base(
             infinity: inf == 1,
         });
     }
+    cur += npts_bytes;
     let colof = fb_rd_idx_vec(&bytes, &mut cur)?;
     let ncoef = fb_rd_u64(&bytes, &mut cur)? as usize;
     if pts.len() != ncoef {
