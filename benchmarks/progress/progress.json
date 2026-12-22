@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0644Z-prime-m6-fivesum-eliminant-gate",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9983,6 +9983,29 @@
         }
       ],
       "problem": "kernel:prime_field_pqnd_next",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 108390.0,
+      "latest": 108390.0,
+      "latest_derived": {},
+      "metric": "largest-rung-distinct-five-sum-x-keys",
+      "points": [
+        {
+          "commit": "0d2150bf9b6a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 30,
+          "record": "20261222T0644Z-prime-m6-fivesum-eliminant-gate",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit dense five-sum eliminant output degree exceeds square-root scale on four toy rungs",
+          "value": 108390.0
+        }
+      ],
+      "problem": "kernel:prime_m6_fivesum_eliminant",
       "unit": "count"
     },
     {
