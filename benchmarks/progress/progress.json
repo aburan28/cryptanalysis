@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1645Z-m6-hashed-curve-selection-retry",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
-    "invalid": 49,
-    "measured": 107,
+    "invalid": 50,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,29 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "higher",
+      "first": 4.0,
+      "latest": 4.0,
+      "latest_derived": {},
+      "metric": "eligible_curves",
+      "points": [
+        {
+          "commit": "061a6486ae63",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1645Z-m6-hashed-curve-selection-retry",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Four first-eligible prime-order ordinary curves selected from frozen candidate lists; 54 order lookups recorded.",
+          "value": 4.0
+        }
+      ],
+      "problem": "prime-m6-hashed-btn-curve-selection",
+      "unit": "count"
     },
     {
       "better": "neutral",
