@@ -51,10 +51,14 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-same-field-fp-prym-20261222
+  commit: e6d030ac4070712227c386b7596b1c11bb2b05de
   frozen:
     - path: research/prime_field_same_field_fp_prym_20261222/PROTOCOL.md
+      sha256: f5bf7a32f12b87f708dcbb33e542bf6ca27b4262cd6f8eee983f7ac2eb5d1c5c
     - path: research/prime_field_same_field_fp_prym_20261222/PREDICTIONS.md
+      sha256: 7ab37ba267a179f5ab654a9488827aafc747d9b7b67c4d62ec95606f4350fa30
     - path: research/prime_field_same_field_fp_prym_20261222/SEEDS.json
+      sha256: 9e2748ed0cdf240b6b61519b650110b6d98167c18b15baaf911b415a5b9b1545
 paths:
   root: research/prime_field_same_field_fp_prym_20261222
   out: research/prime_field_same_field_fp_prym_20261222/results
@@ -163,5 +167,52 @@ agent:
     git_push: allowed
     open_pr: allowed
 results:
-  status: pending_measurement
-  note: "Populated in Commit 3 after frozen Commit 1 and Commit 2 implementation."
+  status: measured
+  verdict: obstruction-confirmed
+  falsifier_triggered: false
+  total_solves: 192
+  total_verified: 192
+  exact_recovery_rate: 1.0
+  total_wall_s: 26.0275
+  measurements_file: research/prime_field_same_field_fp_prym_20261222/results/measurements.json
+  measurements_sha256: f30d1dc1641d014aea6424f09a67454d707d83a2f2d91fd368daed529eb5da67
+  lean_file: research/prime_field_same_field_fp_prym_20261222/lean/SameFieldPrymGluing.lean
+  lean_sha256: 6fa142fbe21f38f303834097c6301213bd4420405a8d1b7f2726bd88b60e70be
+  lean_theorems: 19
+  lean_sorry_count: 0
+  benchrec_id: 20261222T2311Z-same-field-fp-prym-20261222
+  headline_c19_p524287:
+    hlp_g2_prym:
+      mean_ops30: 88466718.42
+      ops30_ratio_vs_rho: 1016.4684
+      mean_wall_ns: 186393287.00
+      wall_ratio_vs_rho: 1153.0659
+      empirical_smooth_prob: 1.42836442e-6
+      local_slope_17_19: 0.768876
+      ols_slope_13_19: 0.957341
+    ciani_g3_diem:
+      mean_ops30: 192364402.33
+      ops30_ratio_vs_rho: 2210.2361
+      mean_wall_ns: 508550261.00
+      wall_ratio_vs_rho: 3145.9928
+      empirical_smooth_prob: 2.44253865e-6
+      local_slope_17_19: 0.984242
+      ols_slope_13_19: 1.061419
+    ec_m5_ic:
+      mean_ops30: 134839.92
+      ops30_ratio_vs_rho: 1.5493
+      mean_wall_ns: 512107.92
+      wall_ratio_vs_rho: 3.1680
+      local_slope_17_19: 0.481253
+      ols_slope_13_19: 0.447402
+    cyclefree_pollard_rho:
+      mean_ops30: 87033.42
+      mean_wall_ns: 161650.17
+      local_slope_17_19: 0.118370
+      ols_slope_13_19: 0.127314
+  symmetry_collapse_summary:
+    sym_split_lines_total: 954
+    sym_surviving_rank_all_primes: [0, 0, 0, 0]
+    asym_surviving_rank_all_primes: [26, 51, 102, 205]
+    fb_k_all_primes: [26, 51, 102, 205]
+  note: "All empirical figures carry [pcc:unverified]; zero PCC-* IDs minted."
