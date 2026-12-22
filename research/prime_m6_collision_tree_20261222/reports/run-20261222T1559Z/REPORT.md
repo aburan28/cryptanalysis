@@ -2,7 +2,7 @@
 
 ## Question and frozen inputs
 
-Test whether full-point collision buckets and shared pair prefixes remove the direct `3+3` six-summand table/query bottleneck. The [protocol](../../PROTOCOL.md), [source and binary freeze](../../source-freeze.json), [curve selection and FactorDB trail](../../selection.json), and [candidate-output freeze](../../development-freeze.json) were committed before any post-freeze support enumeration or target-log recovery. The code used Rust `sha2 0.10.9`, public domain-separated SHA-256 draws, and the committed release binary. Three development fields were run; `p=64007` remained untouched at this stage. [pcc:unverified]
+Test whether full-point collision buckets remove the direct `3+3` six-summand table/query bottleneck. The [protocol](../../PROTOCOL.md), [source and binary freeze](../../source-freeze.json), [curve selection and FactorDB trail](../../selection.json), and [candidate-output freeze](../../development-freeze.json) were committed before any post-freeze support enumeration or target-log recovery. The code used Rust `sha2 0.10.9`, public domain-separated SHA-256 draws, and the committed release binary. Three development fields were run; `p=64007` remained untouched at this stage. [pcc:unverified]
 
 | Curve `y²=x³+ax+b`, full prime order `r` | Generator `G` | Coordinate-only `Q` | FactorDB selected-order fid/status |
 |---|---|---|---|
@@ -25,6 +25,8 @@ The candidate built `K=8*C(N,3)` canonical signed three-label witnesses, grouped
 Fp means counted field `M+S+A`, with each inversion charged through its exponentiation operations once; factor-base rejected x-values, Legendre tests, roots, generator check, all table additions, source shifts, query scans and accepted-witness replay are included. Hash draws/probes and allocated payload bytes are separately in [candidate JSON](../../candidate-1019.json), [candidate 4007](../../candidate-4007.json), and [candidate 16067](../../candidate-16067.json). Exact support and rho costs are in [audit 1019](../../audit-1019.json), [audit 4007](../../audit-4007.json), and [audit 16067](../../audit-16067.json). The [derived rows](../../screen-development.json) retain exact rational numerators and denominators. No wall-time or weighted field-multiplication speed claim is made. [pcc:unverified]
 
 The preregistered optimistic diagnostic is `setup + N*(eight-query Fp/8)/p_rel`; it grants `N` independent rows without demonstrating any matrix rank or descent. Its ratios to same-Q plain rho were 80.0, 38.6, and 23.1. A stronger automorphism-aware rho or the best existing IC implementation would be a stricter end-to-end control, but this architecture is already the direct signed `3+3` enumeration plus bucket bookkeeping. No end-to-end gain, equivalence, or growing-size exponent is inferred from these toy ratios. [pcc:unverified]
+
+**Dated implementation correction (2026-12-22).** The protocol proposed sharing pair-prefix additions, but the frozen Rust loop recomputes each pair inside the `k` and sign loops. Its `pair_prefix_nodes` field counts possible nodes, not cached additions. Reported setup costs are therefore for the unshared implementation. Granting *zero* setup to a hypothetical optimally shared direct table still leaves query-only optimistic `N`-row work of 179,186, 355,493, and 591,055 Fp operations, respectively 70.27, 35.88, and 20.25 times same-Q cold rho. The retained-witness scan bound below does not depend on pair-prefix reuse. [pcc:unverified]
 
 ## Development decision and exact failure term
 

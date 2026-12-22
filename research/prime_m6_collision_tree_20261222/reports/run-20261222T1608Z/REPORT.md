@@ -10,7 +10,7 @@ The [FactorDB recheck](../../factordb-final-recheck.json) at `2026-12-22T16:09:4
 
 ## Holdout component screen
 
-The candidate retained `K=8*C(13,3)=2288` signed, distinct-label triple witnesses in `U=2242` full-point sum buckets, despite shared pair-prefix additions. It observed eight hits in eight shifts. The independent exact enumerator found eligible-source support `53319/63771=0.836101...`, agreed on all eight hit booleans, and cross-checked 169 base-point pair additions through a separate Euclidean-inverse group law. The [candidate](../../candidate-64007.json), [audit](../../audit-64007.json), and [derived row](../../screen-holdout.json) retain raw and derived values. [pcc:unverified]
+The candidate retained `K=8*C(13,3)=2288` signed, distinct-label triple witnesses in `U=2242` full-point sum buckets. It observed eight hits in eight shifts. The independent exact enumerator found eligible-source support `53319/63771=0.836101...`, agreed on all eight hit booleans, and cross-checked 169 base-point pair additions through a separate Euclidean-inverse group law. The [candidate](../../candidate-64007.json), [audit](../../audit-64007.json), and [derived row](../../screen-holdout.json) retain raw and derived values. [pcc:unverified]
 
 | Holdout measure | Value |
 |---|---:|
@@ -34,6 +34,8 @@ Fp counts charge rejected factor-base x candidates, Legendre/square roots, gener
 | **Untouched holdout** | **63,773** | **13** | **2,288** | **2,242** | **53,319/63,771** | **1,437,593** | **30,712** | **46.81** |
 
 The retained-witness representation stores and scans `K=Theta(N³)` triples per query. Even if every attempted source succeeds and each successful relation is independent, collecting `N` rows requires `Omega(N⁴/p_rel)` scan work and `Omega(N³)` table space. Setting `N=Theta(r^(1/6))` leaves `Omega(r^(2/3))` scans and `Omega(r^(1/2))` space. This exceeds the sought `O(r^(1/3+o(1)))` cold complexity before algebraic solving, linear algebra, descent or verification. It is a proof about this explicit representation, not a lower bound for all six-summand decomposition methods. The [negative-results ledger](../../NEGATIVE_RESULTS.md) records the exact failure term. [pcc:unverified]
+
+**Dated implementation correction (2026-12-22).** Although the frozen protocol proposed sharing pair prefixes, the Rust candidate recomputed the pair addition for each `k` and sign pattern. `pair_prefix_nodes` counts possible nodes only. The reported setup cost therefore overstates a version with cached pair sums. Even granting a hypothetical shared table *zero* setup, the holdout's query-only optimistic `N`-row work is 1,286,071 counted Fp operations, 41.88 times the same-Q cold rho count. The `Omega(N⁴/p_rel)` witness-scan obstruction holds with or without cached pair additions. No frozen candidate output or audit was changed. [pcc:unverified]
 
 This is a **toy-only dominated mechanism**. The run supplies no common certified relation rank, no natural-target end-to-end ECDLP gain, no growing-size exponent, and no general-curve security conclusion. Stronger automorphism-aware rho and existing IC implementations remain necessary controls for any future end-to-end candidate; the present routine already fails the component screen. The [diagram](diagram.svg), [quantitative graph](graph.svg), and [PDF](REPORT.pdf) are source-linked views of the frozen rows. [pcc:unverified]
 
