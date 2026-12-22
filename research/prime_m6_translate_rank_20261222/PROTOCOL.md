@@ -1,6 +1,6 @@
 # Frozen protocol: translated elliptic x-kernel rank
 
-Frozen 2026-12-22T05:14:00Z before outcomes. This study tests a **component** of a proposed six-summand decomposition routine on ordinary prime-field curves. It does not supply a single-target ECDLP algorithm. The latest default base is `upstream/main` at `459465ca8c1dd735a13c7f9df54fceaf3057d513`; draft [PR #3260](https://github.com/isogeny-labs/cryptanalysis/pull/3260) tracks the study. [pcc:unverified]
+Frozen 2026-12-22T05:14:28Z before outcomes. This study tests a **component** of a proposed six-summand decomposition routine on ordinary prime-field curves. It does not supply a single-target ECDLP algorithm. The latest default base is `upstream/main` at `459465ca8c1dd735a13c7f9df54fceaf3057d513`; draft [PR #3260](https://github.com/isogeny-labs/cryptanalysis/pull/3260) tracks the study. [pcc:unverified]
 
 ## Mechanism and exact scope
 

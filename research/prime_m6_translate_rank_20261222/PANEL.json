@@ -1,6 +1,6 @@
 {
   "study": "prime-m6-translate-rank-20261222",
-  "frozen_utc": "2026-12-22T05:14:00Z",
+  "frozen_utc": "2026-12-22T05:14:28Z",
   "source_law": "uniform full point in E(Fp); exact six-distinct support census",
   "base_rule": "first N even-y low-third points excluding first such generator G",
   "matrix_rule": "K_ij = x(P_i + P_j) over Fp, with both row and column points from the base",
