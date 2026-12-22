@@ -189,6 +189,26 @@ and verified on scaled and Koblitz controls (see the verified state list).
     `1.2e10-1.5e10`, so a star hub-sum is `~ 140 days`. This blocks `N ~ 2^129`
     prefix evaluation, hence real order/log recovery, and is **distinct from**
     the `N = 1` height barrier resolved by the factorized path.
+  - **Field-structure shortcut for the quadratic sum ruled out (added
+    2026-12-22, diagnostic `real_profile_base_order_probe`, log
+    `/tmp/opencode/order-probe.log`):** `2^131-1 = 263 *
+    10350794431055162386718619237468234569` is **composite** with both factors
+    prime (sympy `factorint`), so `F_{2^131}^*` has order `263 * N` with `N`
+    prime and every element's order lies in `{1, 263, N, 263*N}`. The probe
+    tests all 146 real guarded bases and the first four integer-`q[0][0]`
+    self-quad forms' bases `G = base^{q[0][0]}` against `ord | 263` / `ord | N`
+    (with the Fermat sanity `base^|F*| = 1`): **all 150 elements have full
+    order `263*N`**, zero small-order collapses. Since the axis runs over
+    `z < b = 2^34+1 < N`, `z^2 < 2^68 < N` gives no exponent wraparound, so
+    only `ord | 263` would make `G^(z^2)` periodic in `z` (period 263) and the
+    sum fast-evaluable; the measurement rules that out. The recursive-halving
+    identity `z = 2w+epsilon` gives subsums with bases `G^(4^j) =` Frobenius
+    to the `2j`, whose orbit period is the field degree `131 > 34 = log2(b)`,
+    so no Frobenius collapse either. Conclusion: the field-structure route
+    (candidate (a) below) is measured-infeasible for these bases; a table
+    (candidate (d)) would have to be rebuilt per `(G, H)` pair and the bases
+    change with `N`, so amortization is doubtful. Candidates (b) transfer
+    matrix / digit-DP and (c) arbitrary-shift decomposition remain.
   - Full audit logs: `/tmp/lean-check-hasse.log` (Lean, 2026-12-20) and the
     mini-harness sweeps (157 passed, 1 known harness-stub failure) in
     `/tmp/full-sweep2.log`.
@@ -242,14 +262,18 @@ and verified on scaled and Koblitz controls (see the verified state list).
       of the radix-axis quadratic exponential sum
       `Sum_{z in [0,b)} G^(z^2) H^z` in `F_{2^131}` (`b = 2^34+1`), or a
       prefix decomposition whose digit boxes avoid a long self-quadratic radix
-      axis. Candidate routes, in order of promise: (a) a closed form or
-      `O(polylog b)` algorithm exploiting `b = 2^34+1` / Artin–Schreier
-      structure from the half-integer `q[0][0]`; (b) a transfer-matrix /
+      axis. Candidate routes, in order of promise (updated 2026-12-22 after the
+      order probe): (a) a closed form or `O(polylog b)` algorithm exploiting
+      field structure -- **measured-infeasible for the real bases** (all 146
+      guarded bases and the probed `G = base^{q[0][0]}` have full order
+      `263*N`, so no small-order periodicity and no Frobenius collapse at
+      depth `34 < 131`; see the evidence bullet above); (b) a transfer-matrix /
       digit-DP over the digit ladder if the leading quadratic term can be
       peeled per digit; (c) an arbitrary-shift prefix decomposition (today only
       `PrefixShift::Zero/MinusE2`) that keeps every digit axis linear-only;
       (d) a precomputed radix-sum table amortized over the `~2 j*` bisection
-      queries. Acceptance: one `ell >= 1` real digit-box evaluated exactly in
+      queries -- doubtful, since the `(G, H)` pairs change with `N`. Acceptance:
+      one `ell >= 1` real digit-box evaluated exactly in
       `< 10^4 s` and matched against a small-`b` brute-force reference.
 
 Meeting the first two conditions would establish a real-instance `N = 1`
@@ -513,3 +537,12 @@ already verified.
   semantics and the reduced-box tie-break `plain == manual == brute` passes;
   the full N=2 acceptance run and `ecc2k130_l12_boxfactor.rs` commit are
   pending on the code branch.
+
+- **2026-12-22 (order probe):** `real_profile_base_order_probe` (boxfactor.rs,
+  code branch) measured the multiplicative orders of the real quadratic-sum
+  bases: `2^131-1 = 263 * N` with `N` prime (sympy `factorint`), and all 146
+  guarded bases plus the four probed `G = base^{q[0][0]}` have full order
+  `263*N` (log `/tmp/opencode/order-probe.log`). The field-structure route for
+  the `N ~ 2^129` radix-axis sum (candidate (a)) is measured-infeasible; the
+  record's unblock candidates are updated accordingly (transfer-matrix/digit-DP
+  and arbitrary-shift decomposition remain).
