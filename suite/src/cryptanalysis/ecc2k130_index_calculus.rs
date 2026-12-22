@@ -350,6 +350,72 @@ pub fn projected_weight_three_orbit_census(
     })
 }
 
+/// Coordinate-input membership for a cofactor-projected low-weight base.
+///
+/// If `P` lies in the prime subgroup, `[4]^{-1}P` has four curve preimages:
+/// one subgroup preimage and its translates by `ker[4] = E(F_2)`. Testing
+/// their normal-basis abscissae avoids a table of all projected points.
+pub struct ProjectedNormalWeightMembership<'a> {
+    curve: &'a KoblitzCurve,
+    conversion: CheckpointBasis,
+    inverse_four: BigUint,
+    kernel_four: Vec<BinaryPoint>,
+}
+
+impl<'a> ProjectedNormalWeightMembership<'a> {
+    pub fn new(curve: &'a KoblitzCurve) -> Result<Self, String> {
+        if curve.n != DEGREE || curve.a != 0 || curve.cofactor != BigUint::from(4u8) {
+            return Err("projected low-weight membership requires ECC2K-130".into());
+        }
+        let four = BigUint::from(4u8);
+        let inverse_four = (1u8..=4)
+            .map(|k| &curve.subgroup_order * BigUint::from(k) + BigUint::one())
+            .find(|candidate| candidate % &four == BigUint::zero())
+            .ok_or_else(|| "four has no inverse modulo the subgroup order".to_string())?
+            / &four;
+        let mut kernel_four = vec![BinaryPoint::Infinity];
+        for x in [F2mElement::zero(DEGREE), F2mElement::one(DEGREE)] {
+            kernel_four.extend(points_with_x(&curve.curve, &x));
+        }
+        if kernel_four.len() != 4
+            || kernel_four
+                .iter()
+                .any(|point| curve.mul(point, &four) != BinaryPoint::Infinity)
+        {
+            return Err("the four rational points do not form ker[4]".into());
+        }
+        Ok(Self {
+            curve,
+            conversion: CheckpointBasis::new()?,
+            inverse_four,
+            kernel_four,
+        })
+    }
+
+    pub fn contains(&self, point: &BinaryPoint, max_weight: u32) -> Result<bool, String> {
+        if *point == BinaryPoint::Infinity {
+            return Ok(false);
+        }
+        if !self.curve.curve.is_on_curve(point)
+            || self.curve.mul(point, &self.curve.subgroup_order) != BinaryPoint::Infinity
+        {
+            return Err("projected-base query must be a prime-subgroup curve point".into());
+        }
+        let subgroup_preimage = self.curve.mul(point, &self.inverse_four);
+        if self.curve.mul(&subgroup_preimage, &self.curve.cofactor) != *point {
+            return Err("inverse-cofactor preimage failed verification".into());
+        }
+        for torsion in &self.kernel_four {
+            if let BinaryPoint::Affine { x, .. } = self.curve.add(&subgroup_preimage, torsion) {
+                if self.conversion.to_coordinates(&x)?.count_ones() <= max_weight as u64 {
+                    return Ok(true);
+                }
+            }
+        }
+        Ok(false)
+    }
+}
+
 /// Reconstruct the exact Hamming-weight-two factor base used by the durable
 /// fixed workflow, then hand it to the native Rust orbit machinery.
 pub fn hamming_weight_two_factor_base(curve: &KoblitzCurve) -> Result<FrobeniusFactorBase, String> {
@@ -391,7 +457,8 @@ pub fn hamming_weight_two_factor_base(curve: &KoblitzCurve) -> Result<FrobeniusF
 /// lifts already in the prime subgroup. Projection changes their abscissae:
 /// the resulting nonlinear, Frobenius-closed domain must be materialized as
 /// explicit orbit representatives. It does not have a low-weight membership
-/// predicate on the projected abscissae.
+/// predicate on the projected abscissae; [`ProjectedNormalWeightMembership`]
+/// instead tests the four preimages under `[4]`.
 pub fn projected_hamming_weight_two_factor_base(
     curve: &KoblitzCurve,
 ) -> Result<FrobeniusFactorBase, String> {
@@ -504,6 +571,38 @@ mod tests {
             PROJECTED_WEIGHT_THREE_ORBIT_COLUMNS
         );
         assert_eq!(census.signed_points, PROJECTED_WEIGHT_THREE_SIGNED_POINTS);
+    }
+
+    #[test]
+    fn projected_low_weight_membership_matches_materialized_orbits() {
+        let curve = curve().unwrap();
+        let membership = ProjectedNormalWeightMembership::new(&curve).unwrap();
+        let base = projected_hamming_weight_two_factor_base(&curve).unwrap();
+        for orbit in &base.signed_orbits {
+            assert!(membership.contains(&base.points[orbit[0]], 2).unwrap());
+        }
+        let public_target = target(&curve).unwrap();
+        assert!(!membership.contains(&public_target, 2).unwrap());
+        assert!(!membership.contains(&public_target, 3).unwrap());
+
+        let conversion = CheckpointBasis::new().unwrap();
+        let mut projected = None;
+        'seed: for second in 1..DEGREE {
+            for third in second + 1..DEGREE {
+                let coordinate =
+                    BigUint::one() | (BigUint::one() << second) | (BigUint::one() << third);
+                let x = conversion.from_coordinates(&coordinate).unwrap();
+                if let Some(seed) = points_with_x(&curve.curve, &x).first() {
+                    let candidate = curve.mul(seed, &curve.cofactor);
+                    if candidate != BinaryPoint::Infinity {
+                        projected = Some(candidate);
+                        break 'seed;
+                    }
+                }
+            }
+        }
+        let projected = projected.unwrap();
+        assert!(membership.contains(&projected, 3).unwrap());
     }
 
     #[test]

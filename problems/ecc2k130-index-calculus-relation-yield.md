@@ -45,6 +45,9 @@ as `Q = kP` on the exact curve.
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]
+- **Implementation:** PR #4 now has a coordinate-input projected-base membership
+  predicate using four `[4]` preimages rather than an explicit orbit table.
+  This removes storage for membership queries, but does not find decompositions or change the low-weight coverage ceilings. [pcc:unverified]
 - **Observed:** The retained cold full-rank experiment explicitly concludes
   that its toy-curve controls do not supply n=131 relation yield, rank, target
   descent, or an end-to-end attack. [pcc:unverified]
