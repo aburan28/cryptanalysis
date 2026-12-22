@@ -1,0 +1,35 @@
+{
+  "branch": "claude/blissful-johnson-qqryxs",
+  "closed_utc": null,
+  "commands": [],
+  "commit": "e67cae4b12c6fa0dbcd11b059d919b64b8953fdc",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T05:54:59+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261222-sha256-trail-r6-kernel-pin"
+  ],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39"
+  },
+  "id": "20261222T0554Z-sha256-trail-r6-kernel-pin",
+  "metrics": [],
+  "problem": "kernel:sha256_trail_cnf_r19_pinned",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "sha256-trail-r6-kernel-pin",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}
