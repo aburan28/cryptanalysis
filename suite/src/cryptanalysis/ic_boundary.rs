@@ -7036,8 +7036,12 @@ pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Ca
     // these two serial loops, and the rates they measure feed only the
     // wall-time pricing and s_wall — never the operation-based S, the
     // native counters, or the recovered log — so the pinning absorbs the
-    // added sampling noise at a still-sub-ms window.
-    let samples = 8_000u64;
+    // added sampling noise at a still-sub-ms window.  Increment 38
+    // shrinks the window again for the same reason: ns_per_add cancels
+    // in every pinned ratio, the unpinned units all carry zero counters
+    // on this path, and 2k samples still measure the affine rates well
+    // above timer resolution.
+    let samples = 2_000u64;
     let mut acc = points[0];
     let start = Instant::now();
     for i in 0..samples {
@@ -7066,7 +7070,7 @@ pub fn calibrate_row_ops(modulus: u64, calib: &mut Calibration) {
     let cols = 2048usize;
     let pivot: Vec<u64> = (0..cols).map(|_| rng.gen_range(0..modulus)).collect();
     let mut row: Vec<u64> = (0..cols).map(|_| rng.gen_range(0..modulus)).collect();
-    let reps = 50u64; // increment 7: few-ms measurement (see calibrate_group)
+    let reps = 16u64; // increment 38: sub-ms measurement (see calibrate_group)
     let start = Instant::now();
     for k in 0..reps {
         let f = (k + 3) % modulus;
@@ -7084,7 +7088,7 @@ pub fn calibrate_word_xor() -> f64 {
     let words = 4096usize;
     let mut a: Vec<u64> = (0..words as u64).map(mix).collect();
     let b: Vec<u64> = (0..words as u64).map(|i| mix(i + 77)).collect();
-    let reps = 200u64; // increment 7: few-ms measurement (see calibrate_group)
+    let reps = 64u64; // increment 38: sub-ms measurement (see calibrate_group)
     let start = Instant::now();
     for k in 0..reps {
         let shift = (k % 7) as usize;
@@ -7836,7 +7840,7 @@ fn calibrate_binary(inst: &BinaryInstance, calib: &mut Calibration) {
         .collect();
     calibrate_group(&g, &pts, calib);
     calibrate_row_ops(inst.r, calib);
-    let samples = 20_000u64; // increment 7: few-ms measurement (see calibrate_group)
+    let samples = 4_000u64; // increment 38: sub-ms measurement (see calibrate_group)
     let cs: Vec<u64> = (0..1024).map(|_| rng.gen::<u64>() & inst.gf.mask).collect();
     let start = Instant::now();
     let mut acc = 0u64;
