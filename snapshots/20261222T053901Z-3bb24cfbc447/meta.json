@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis.git",
+  "branch": "codex/sac2020-ecc2k130-port-20261221",
+  "branch_key": "codex__sac2020-ecc2k130-port-20261221",
+  "head": "3bb24cfbc447b88cc35c19b9348a284a27acf945",
+  "upstream": "",
+  "unpushed_commits": 7,
+  "worktree": "/workspace/scratch/cryptanalysis",
+  "host": "a58ce7cb8e24",
+  "user": "agent",
+  "created_utc": "20261222T053901Z",
+  "stamp": "20261222T053901Z-3bb24cfbc447",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__sac2020-ecc2k130-port-20261221:snapshots/20261222T053901Z-3bb24cfbc447/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__sac2020-ecc2k130-port-20261221/20261222T053901Z-3bb24cfbc447",
+  "share": "git+https://github.com/aburan28/cryptanalysis.git#refs/heads/checkpoints/cryptanalysis/codex__sac2020-ecc2k130-port-20261221:snapshots/20261222T053901Z-3bb24cfbc447/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis.git",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__sac2020-ecc2k130-port-20261221"
+  }
+}
