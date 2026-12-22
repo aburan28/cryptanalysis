@@ -1,0 +1,25 @@
+# Resume: SAC 2020 ECC2K-130 port
+
+## Goal
+Move the useful, independently checked Rust SAC 2020 ECC2K-130 work from aburan28/certicom-ecc-challenges PR #1 into aburan28/cryptanalysis PR #4. Integrate with the existing suite instead of replacing its stronger implementations. No public-target DLP or speedup is claimed.
+
+## Lead / hypothesis
+The standalone crate's cofactor-projected normal-weight-two factor base is distinct from the destination's subgroup-filtered fixed profile: 32 signed Frobenius columns and 8384 subgroup points versus 14 columns and 3668 points. Check this through the native suite factor-base builder.
+
+## Spec
+Source: /workspace/scratch/certicom-ecc-challenges/ecc-oracle-rust, especially SAC2020.md and sac2020_normal_basis.jsonl. Destination: suite/src/cryptanalysis/ecc2k130_index_calculus.rs and existing suite/docs/ic/FIXED_PARAMETERS.md. Deterministic exact-parameter control; no random seeds, new performance claim, or benchmark admission. PR #4 is the draft tracking record.
+
+## State
+Branch codex/sac2020-ecc2k130-port-20261221 is based on origin/main. Tracking line in docs/ACTIVE.md and draft PR #4 are pushed. Existing suite has Semaev, descent, Groebner, Frobenius orbit, and normal-basis machinery. Uncommitted changes add projected_hamming_weight_two_factor_base and a 32-column/8384-point test; its initial release test passed (5m04s build, 0.13s test), and the test now checks all 32 representatives. A new native binary S6 resultant and exhaustive five-bit ANF descent control is added. First compile failed on one test array type annotation; fixed and pending rerun. Source crate separately recorded those toy properties, but its claims remain unverified under this repo's PCC rules.
+
+## Next steps
+Push this checkpoint, run the exact unit test and required Rust gates, fix any mismatch, then document only the independent result and scope. Audit any remaining source capability against existing suite before porting. Update PR #4, close the misplaced source PR only after destination work is reviewable. Track PR #4 to merge under repository rules.
+
+## Runs in flight
+None. Planned commands: cd suite && cargo test --release --lib projected_weight_two_base_matches_independent_reference; cargo test --release --lib five_slot_s6_descent_matches_group_witness_and_direct_truth_table; cargo build --release --bin ca-icx; cargo clippy --release --lib --bin ca-icx --test icx -- -D warnings.
+
+## Stop and success conditions
+Success: destination suite contains the nonduplicate projected factor-base path, its exact controls pass, the source techniques are mapped to native capabilities or recorded as inapplicable, documentation and PR are accurate, and the destination PR is merged or explicitly blocked. No ECC2K-130 solve is implied. Stop on a concrete authorization or infrastructure blocker after reasonable alternatives.
+
+## Open questions
+Whether the projected base reproduces the independent 32/8384 count using the suite's checkpoint normal basis. Whether any additional source experiments offer a capability absent from the existing suite.
