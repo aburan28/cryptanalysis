@@ -103,7 +103,8 @@ def arm(row,rep,B):
     base=[mul(z,G,a,F) for z in scalars]
     base_ops=Counter(F.c)
     table={};retained=set();checksums=Counter()
-    counts=Counter()
+    counts=Counter({k:0 for k in ('canonical','ordered','six_distinct','infinity',
+                                  'point_collisions','true_tuple_retained')})
     def visit(start,depth,P,s,c,path):
         if depth==6:
             counts['canonical']+=1
