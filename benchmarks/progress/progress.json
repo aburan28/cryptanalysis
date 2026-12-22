@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0652Z-digit-char-census",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11076,6 +11076,98 @@
         }
       ],
       "problem": "pkm-tower-presentation-max-cols",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "aa_replicated_hits",
+      "points": [
+        {
+          "commit": "46be27f8236f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0652Z-digit-char-census",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NULL_HELD: 0/888 primary and 0/888 A/A replicated hits; controls separated cleanly [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-field-digit-char-census",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0195,
+      "latest": 0.0195,
+      "latest_derived": {},
+      "metric": "ctrl_fragile_low2_max_stability",
+      "points": [
+        {
+          "commit": "46be27f8236f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0652Z-digit-char-census",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NULL_HELD: 0/888 primary and 0/888 A/A replicated hits; controls separated cleanly [pcc:unverified]",
+          "value": 0.0195
+        }
+      ],
+      "problem": "prime-field-digit-char-census",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.9812,
+      "latest": 0.9812,
+      "latest_derived": {},
+      "metric": "ctrl_pgl2_inv_min_stability",
+      "points": [
+        {
+          "commit": "46be27f8236f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0652Z-digit-char-census",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NULL_HELD: 0/888 primary and 0/888 A/A replicated hits; controls separated cleanly [pcc:unverified]",
+          "value": 0.9812
+        }
+      ],
+      "problem": "prime-field-digit-char-census",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "primary_replicated_hits",
+      "points": [
+        {
+          "commit": "46be27f8236f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0652Z-digit-char-census",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NULL_HELD: 0/888 primary and 0/888 A/A replicated hits; controls separated cleanly [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-field-digit-char-census",
       "unit": "count"
     },
     {
