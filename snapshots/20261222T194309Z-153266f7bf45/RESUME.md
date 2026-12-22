@@ -1,0 +1,28 @@
+# Resume: split-line RR pencil ECDLP screen
+
+## Goal
+Test whether an explicit classical degree-three Riemann–Roch pencil on general ordinary prime-field curves can turn six-summand point decomposition into a cold single-target O(r^(1/3+o(1))) ECDLP routine. Keep full preprocessing, root, failed-line, field, memory, linear-algebra and descent costs; no positive claim without natural target recovery and matched rho.
+
+## Lead / hypothesis
+The pencil L(3O)=span(1,y) gives a rational zero-sum triple from each fully split horizontal line y=c on y²=x³+Ax+B. Disjoint split fibers yield K certified short rows in an N=3K factor base. This follows the single-prescribed-divisor negative in PR #3338, whose one row could not create six-sum equalities for N>12. Screen whether K short rows compress triple keys or improve useful relation yield enough to change the cold exponent. Analytical square-root lookup or N-row collection floors falsify the explicit route.
+
+## Spec
+Frozen protocol: research/prime_m6_split_line_pencil_20261222/PROTOCOL.md at commit de09b48d58. Draft PR #3344, Conductor T-14153. Fields p=10007,40009,160001 are development and p=640007 is untouched holdout; all returned FactorDB P with fids equal to p on 2026-12-22. Deterministic first-full-prime-order curve scan, K=ceil(r^(1/6)/3), first K split-line fibers, paired random N-point base, four coordinate-only natural Q and 256 SHA-256 scalar masks per Q are fixed there. No candidate probes yet. Strongest direct evaluator and same-Q BSGS/rho are controls.
+
+## State
+Tracking line and draft PR #3344 opened first. Protocol committed and pushed to isogeny-labs/cryptanalysis at de09b48d58. Selector source select.py was committed at 0ef332b136. Its first run exited 1 before any selection because the name shadowed Python stdlib select. The byte-identical renamed select_fibers.py and dated amendment, invalid first record and progress report were committed/pushed at 153266f7bf. No curve selection, factor-base construction, probes, controls, metrics or outcomes have run. The worktree is /Users/adamburan/.codex/worktrees/prime-m6-split-line-pencil/cryptanalysis. Conductor .conductor/WORKFLOW.md is absent in this checkout and upstream/main; task card T-14153 was read and claimed. FactorDB quick API confirmed the four field primes before protocol.
+
+## Next steps
+1. Implement the minimal exact curve-order and split-fiber selector under research/prime_m6_split_line_pencil_20261222, without candidate solver plumbing. Commit and checkpoint the source.
+2. Run `python3 tools/benchrec.py init --slug prime-m6-split-line-pencil-selection --problem prime-m6-split-line-pencil --entry research/prime_m6_split_line_pencil_20261222`, then run the committed selector under `python3 tools/benchrec.py run <record> -- python3 research/prime_m6_split_line_pencil_20261222/select_fibers.py`; freeze and commit its manifest before probes.
+3. Implement counted direct 3+3 screen, paired arms and exact six-support census. Commit and checkpoint code before development run. Run development under benchrec, commit decision before holdout.
+4. Run untouched holdout, then cold same-Q controls and independent replay; close benchmark records, write report and persistent negative ledger, run local gates, update PR #3344, and track exact-head CI.
+
+## Runs in flight
+None.
+
+## Stop and success conditions
+Stop candidate solver plumbing if the frozen cost/yield screen or analytic bound stays at or above square-root exponent. A genuine success would require an explicit classical O(r^(1/3+o(1))) total cold single-target routine on general ordinary Fp curves with complete proof and growing-family natural-target recovery beating same-Q rho; this component alone does not establish that. Record a scoped negative with the exact failure term if screened out. No token or wall budget was specified.
+
+## Open questions
+Whether split fibers reduce the leading triple-key count rather than only duplicate a lower-order number of entries; whether independent natural masked rows add rank beyond the known K divisor rows; whether a non-materialized implicit query can exploit the fiber partition (outside this direct-table screen).
