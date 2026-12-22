@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1452Z-prime-m6-bivar-resultant",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 50,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -948,6 +948,374 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 284968.0,
+      "latest": 284968.0,
+      "latest_derived": {},
+      "metric": "cold_fp_trial_r131009",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 64,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 284968.0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 174324.46875,
+      "latest": 174324.46875,
+      "latest_derived": {},
+      "metric": "cold_fp_trial_r4073",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 64,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 174324.46875
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 355998.890625,
+      "latest": 355998.890625,
+      "latest_derived": {},
+      "metric": "cold_fp_trial_r524497",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 64,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 355998.890625
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 256821.328125,
+      "latest": 256821.328125,
+      "latest_derived": {},
+      "metric": "cold_fp_trial_r65831",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 64,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 256821.328125
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.02543776620918126,
+      "latest": 0.02543776620918126,
+      "latest_derived": {},
+      "metric": "p_trial_r131009",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 64,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 0.02543776620918126
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.15300982800982801,
+      "latest": 0.15300982800982801,
+      "latest_derived": {},
+      "metric": "p_trial_r4073",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 64,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 0.15300982800982801
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.011423390925349003,
+      "latest": 0.011423390925349003,
+      "latest_derived": {},
+      "metric": "p_trial_r524497",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 64,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 0.011423390925349003
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.03738150938810233,
+      "latest": 0.03738150938810233,
+      "latest_derived": {},
+      "metric": "p_trial_r65831",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 64,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 0.03738150938810233
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 212848563.6465116,
+      "latest": 212848563.6465116,
+      "latest_derived": {},
+      "metric": "projected_n_rows_fp_r131009",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 212848563.6465116
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 12532326.721698115,
+      "latest": 12532326.721698115,
+      "latest_derived": {},
+      "metric": "projected_n_rows_fp_r4073",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 12532326.721698115
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 747936705.5574148,
+      "latest": 747936705.5574148,
+      "latest_derived": {},
+      "metric": "projected_n_rows_fp_r524497",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 747936705.5574148
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 116794710.79663211,
+      "latest": 116794710.79663211,
+      "latest_derived": {},
+      "metric": "projected_n_rows_fp_r65831",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 116794710.79663211
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 84249.0,
+      "latest": 84249.0,
+      "latest_derived": {},
+      "metric": "rho_cold_fp_r131009",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 84249.0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 17398.0,
+      "latest": 17398.0,
+      "latest_derived": {},
+      "metric": "rho_cold_fp_r4073",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 17398.0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 111783.0,
+      "latest": 111783.0,
+      "latest_derived": {},
+      "metric": "rho_cold_fp_r524497",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 111783.0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 83621.0,
+      "latest": 83621.0,
+      "latest_derived": {},
+      "metric": "rho_cold_fp_r65831",
+      "points": [
+        {
+          "commit": "ed7f1e0638f2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1452Z-prime-m6-bivar-resultant",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen 64-trial fixed-triple S6 sieve on four ordinary toy curves; all 256 hit booleans audited, explicit resultant fails cold row-work gate.",
+          "value": 83621.0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-bivar-resultant-toy",
+      "unit": "count"
     },
     {
       "better": "lower",
