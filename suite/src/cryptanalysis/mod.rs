@@ -107,6 +107,7 @@ pub mod bielliptic_quartic;
 pub mod binary_isogeny;
 pub mod binary_semaev;
 pub mod binary_semaev_s4;
+pub mod binary_semaev_s6;
 pub mod binary_velu;
 pub mod bleichenbacher;
 pub mod boolean;

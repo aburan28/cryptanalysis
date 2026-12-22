@@ -21,6 +21,8 @@ use crate::cryptanalysis::koblitz_index_calculus::{
 pub const DEGREE: u32 = 131;
 pub const EXPECTED_ORBIT_COLUMNS: usize = 14;
 pub const EXPECTED_SIGNED_POINTS: usize = 3_668;
+pub const PROJECTED_WEIGHT_TWO_ORBIT_COLUMNS: usize = 32;
+pub const PROJECTED_WEIGHT_TWO_SIGNED_POINTS: usize = 8_384;
 
 const SUBGROUP_ORDER_DECIMAL: &str = "680564733841876926932320129493409985129";
 const GENERATOR_X: &str = "051C99BFA6F18DE467C80C23B98C7994AA";
@@ -263,24 +265,27 @@ fn canonical_frobenius_coordinate(coordinates: &BigUint, onb: &Onb) -> BigUint {
     best
 }
 
+fn weight_two_candidate_coordinates() -> BTreeSet<BigUint> {
+    let onb = Onb::new(DEGREE);
+    let mut candidates = BTreeSet::new();
+    let singleton = BigUint::one();
+    candidates.insert(canonical_frobenius_coordinate(&singleton, &onb));
+    for tail in 1..DEGREE {
+        let coordinate = &singleton | (BigUint::one() << tail);
+        candidates.insert(canonical_frobenius_coordinate(&coordinate, &onb));
+    }
+    candidates
+}
+
 /// Reconstruct the exact Hamming-weight-two factor base used by the durable
 /// fixed workflow, then hand it to the native Rust orbit machinery.
 pub fn hamming_weight_two_factor_base(curve: &KoblitzCurve) -> Result<FrobeniusFactorBase, String> {
     if curve.n != DEGREE || curve.a != 0 {
         return Err("the ECC2K-130 Hamming base requires K_0 over GF(2^131)".into());
     }
-    let onb = Onb::new(DEGREE);
     let conversion = CheckpointBasis::new()?;
-    let mut candidate_coordinates = BTreeSet::new();
-    let singleton = BigUint::one();
-    candidate_coordinates.insert(canonical_frobenius_coordinate(&singleton, &onb));
-    for tail in 1..DEGREE {
-        let coordinate = &singleton | (BigUint::one() << tail);
-        candidate_coordinates.insert(canonical_frobenius_coordinate(&coordinate, &onb));
-    }
-
     let mut representatives = Vec::new();
-    for coordinates in candidate_coordinates {
+    for coordinates in weight_two_candidate_coordinates() {
         // Odd-order points are doubles, and x(2P) has absolute trace zero.
         if coordinates.count_ones() % 2 == 1 {
             continue;
@@ -300,6 +305,47 @@ pub fn hamming_weight_two_factor_base(curve: &KoblitzCurve) -> Result<FrobeniusF
     if base.unknowns() != EXPECTED_ORBIT_COLUMNS || base.points.len() != EXPECTED_SIGNED_POINTS {
         return Err(format!(
             "native ECC2K-130 factor base disagrees with the fixed profile: got {} columns and {} points",
+            base.unknowns(),
+            base.points.len()
+        ));
+    }
+    Ok(base)
+}
+
+/// Weight-two normal-coordinate base with every curve lift projected by `[4]`.
+///
+/// This differs from [`hamming_weight_two_factor_base`], which retains only
+/// lifts already in the prime subgroup. Projection changes their abscissae:
+/// the resulting nonlinear, Frobenius-closed domain must be materialized as
+/// explicit orbit representatives. It does not have a low-weight membership
+/// predicate on the projected abscissae.
+pub fn projected_hamming_weight_two_factor_base(
+    curve: &KoblitzCurve,
+) -> Result<FrobeniusFactorBase, String> {
+    if curve.n != DEGREE || curve.a != 0 || curve.cofactor != BigUint::from(4u8) {
+        return Err("the projected ECC2K-130 base requires K_0 with cofactor four".into());
+    }
+    let conversion = CheckpointBasis::new()?;
+    let mut projected_x = BTreeSet::new();
+    for coordinates in weight_two_candidate_coordinates() {
+        let x = conversion.from_coordinates(&coordinates)?;
+        for point in points_with_x(&curve.curve, &x) {
+            if let BinaryPoint::Affine { x, .. } = curve.mul(&point, &curve.cofactor) {
+                projected_x.insert(x.to_biguint());
+            }
+        }
+    }
+    let representatives: Vec<_> = projected_x
+        .into_iter()
+        .map(|x| F2mElement::from_biguint(&x, DEGREE))
+        .collect();
+    let base = build_explicit_frobenius_orbit_factor_base(curve, &representatives)
+        .ok_or_else(|| "native projected factor-base construction failed".to_string())?;
+    if base.unknowns() != PROJECTED_WEIGHT_TWO_ORBIT_COLUMNS
+        || base.points.len() != PROJECTED_WEIGHT_TWO_SIGNED_POINTS
+    {
+        return Err(format!(
+            "projected factor base disagrees with the independent reference: got {} columns and {} points",
             base.unknowns(),
             base.points.len()
         ));
@@ -362,5 +408,16 @@ mod tests {
         );
         assert_eq!(base.unknowns(), EXPECTED_ORBIT_COLUMNS);
         assert_eq!(base.points.len(), EXPECTED_SIGNED_POINTS);
+    }
+
+    #[test]
+    fn projected_weight_two_base_matches_independent_reference() {
+        let curve = curve().unwrap();
+        let base = projected_hamming_weight_two_factor_base(&curve).unwrap();
+        assert_eq!(base.unknowns(), PROJECTED_WEIGHT_TWO_ORBIT_COLUMNS);
+        assert_eq!(base.points.len(), PROJECTED_WEIGHT_TWO_SIGNED_POINTS);
+        assert!(base.signed_orbits.iter().all(|orbit| {
+            curve.mul(&base.points[orbit[0]], &curve.subgroup_order) == BinaryPoint::Infinity
+        }));
     }
 }

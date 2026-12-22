@@ -1,0 +1,205 @@
+//! Five-slot binary Semaev control. The two quartics are joined by their
+//! Sylvester resultant; the small Boolean descent is an exhaustive oracle.
+//! It is deliberately bounded to five one-bit slots and is not a degree-131
+//! relation search.
+
+use crate::binary_ecc::{F2mElement, IrreduciblePoly};
+use crate::cryptanalysis::binary_semaev_s4::AnfPoly;
+
+fn s4_coefficients(x: [&F2mElement; 3], irr: &IrreduciblePoly) -> [F2mElement; 5] {
+    let [x1, x2, x3] = x;
+    let a = x1.add(x2).add(x3);
+    let b = x1.mul(x2, irr).add(&x1.mul(x3, irr)).add(&x2.mul(x3, irr));
+    let c = x1.mul(x2, irr).mul(x3, irr);
+    let a2 = a.square(irr);
+    let b2 = b.square(irr);
+    let c2 = c.square(irr);
+    let one = F2mElement::one(irr.degree);
+    [
+        a2.square(irr).add(&c2.square(irr)).add(&c2),
+        c.mul(&a2.add(&c2), irr),
+        b2.add(&a2.mul(&c2, irr)),
+        c.mul(&one.add(&b2), irr),
+        one.add(&b2.square(irr)).add(&c2),
+    ]
+}
+
+/// Evaluate `S6(x1,...,x6)` for the binary Koblitz curve with `b=1`.
+/// The subset recurrence computes the characteristic-two determinant of the
+/// 8 by 8 Sylvester matrix without field inversions.
+pub fn s6_eval(xs: [&F2mElement; 6], irr: &IrreduciblePoly) -> F2mElement {
+    let left = s4_coefficients([xs[0], xs[1], xs[2]], irr);
+    let right = s4_coefficients([xs[3], xs[4], xs[5]], irr);
+    let zero = F2mElement::zero(irr.degree);
+    let mut matrix: [[F2mElement; 8]; 8] =
+        std::array::from_fn(|_| std::array::from_fn(|_| zero.clone()));
+    for shift in 0..4 {
+        for degree in 0..=4 {
+            matrix[shift][shift + degree] = left[4 - degree].clone();
+            matrix[4 + shift][shift + degree] = right[4 - degree].clone();
+        }
+    }
+    let mut dp = vec![zero; 256];
+    dp[0] = F2mElement::one(irr.degree);
+    for mask in 1usize..256 {
+        let row = mask.count_ones() as usize - 1;
+        let mut value = F2mElement::zero(irr.degree);
+        for col in 0..8 {
+            if mask & (1 << col) != 0 {
+                value = value.add(&dp[mask ^ (1 << col)].mul(&matrix[row][col], irr));
+            }
+        }
+        dp[mask] = value;
+    }
+    dp[255].clone()
+}
+
+/// Exhaustively descend five binary choices `x_i = slots[i] + bit_i*delta[i]`.
+/// Returns one ANF equation per field coordinate. Its 32 evaluations make it
+/// a toy correctness oracle, not a scalable symbolic descent.
+pub fn five_bit_descent(
+    slots: &[F2mElement; 5],
+    deltas: &[F2mElement; 5],
+    target_x: &F2mElement,
+    irr: &IrreduciblePoly,
+) -> Vec<AnfPoly> {
+    let mut truth = vec![[false; 32]; irr.degree as usize];
+    for assignment in 0..32usize {
+        let chosen: [F2mElement; 5] = std::array::from_fn(|i| {
+            if assignment & (1 << i) == 0 {
+                slots[i].clone()
+            } else {
+                slots[i].add(&deltas[i])
+            }
+        });
+        let xs = [
+            &chosen[0], &chosen[1], &chosen[2], &chosen[3], &chosen[4], target_x,
+        ];
+        let bits = s6_eval(xs, irr).to_biguint();
+        for (coordinate, row) in truth.iter_mut().enumerate() {
+            row[assignment] = bits.bit(coordinate as u64);
+        }
+    }
+    truth
+        .into_iter()
+        .map(|mut row| {
+            for bit in 0..5 {
+                for mask in 0..32 {
+                    if mask & (1 << bit) != 0 {
+                        row[mask] ^= row[mask ^ (1 << bit)];
+                    }
+                }
+            }
+            let mut polynomial = AnfPoly::zero();
+            for (mask, coefficient) in row.into_iter().enumerate() {
+                if coefficient {
+                    let mut monomial = AnfPoly::one();
+                    for bit in 0..5 {
+                        if mask & (1 << bit) != 0 {
+                            monomial = monomial.mul(&AnfPoly::var(bit));
+                        }
+                    }
+                    polynomial.xor_assign(&monomial);
+                }
+            }
+            polynomial
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::binary_ecc::curve::{point_add, BinaryCurve, BinaryPoint};
+    use crate::cryptanalysis::ecc2k130_index_calculus;
+    use num_bigint::BigUint;
+
+    #[test]
+    fn five_slot_s6_descent_matches_group_witness_and_direct_truth_table() {
+        let irr = IrreduciblePoly {
+            degree: 7,
+            low_terms: vec![0, 1],
+        };
+        let e = |v: u32| F2mElement::from_biguint(&BigUint::from(v), 7);
+        let generator = BinaryPoint::Affine { x: e(12), y: e(17) };
+        let curve = BinaryCurve {
+            m: 7,
+            irreducible: irr.clone(),
+            a: e(0),
+            b: e(1),
+            generator: generator.clone(),
+            order: BigUint::from(1u8),
+            cofactor: BigUint::from(1u8),
+        };
+        assert!(curve.is_on_curve(&generator));
+        let mut multiple = BinaryPoint::Infinity;
+        let mut sum = BinaryPoint::Infinity;
+        let slots: [F2mElement; 5] = std::array::from_fn(|_| e(0));
+        let mut slots = slots;
+        for slot in &mut slots {
+            multiple = point_add(&curve, &multiple, &generator);
+            let BinaryPoint::Affine { x, .. } = &multiple else {
+                panic!("unexpected infinity")
+            };
+            *slot = x.clone();
+            sum = point_add(&curve, &sum, &multiple);
+        }
+        let BinaryPoint::Affine { x: target_x, .. } = sum else {
+            panic!("unexpected infinity")
+        };
+        let deltas = std::array::from_fn(|_| e(1));
+        let equations = five_bit_descent(&slots, &deltas, &target_x, &irr);
+        assert_eq!(equations.len(), 7);
+        let mut solutions = 0;
+        for mask in 0..32usize {
+            let chosen: [F2mElement; 5] = std::array::from_fn(|i| {
+                if mask & (1 << i) == 0 {
+                    slots[i].clone()
+                } else {
+                    slots[i].add(&deltas[i])
+                }
+            });
+            let value = s6_eval(
+                [
+                    &chosen[0], &chosen[1], &chosen[2], &chosen[3], &chosen[4], &target_x,
+                ],
+                &irr,
+            );
+            let assignment: [bool; 5] = std::array::from_fn(|i| mask & (1 << i) != 0);
+            assert_eq!(
+                equations.iter().all(|p| !p.eval(&assignment)),
+                value.is_zero()
+            );
+            solutions += usize::from(value.is_zero());
+        }
+        assert!(s6_eval(
+            [&slots[0], &slots[1], &slots[2], &slots[3], &slots[4], &target_x],
+            &irr
+        )
+        .is_zero());
+        assert_eq!(solutions, 3);
+    }
+
+    #[test]
+    fn s6_exact_ecc2k130_group_witness() {
+        let curve = ecc2k130_index_calculus::curve().unwrap();
+        let mut sum = BinaryPoint::Infinity;
+        let mut xs = Vec::new();
+        for scalar in 1u8..=5 {
+            let point = curve.mul(&curve.curve.generator, &BigUint::from(scalar));
+            let BinaryPoint::Affine { x, .. } = &point else {
+                panic!("unexpected infinity")
+            };
+            xs.push(x.clone());
+            sum = curve.add(&sum, &point);
+        }
+        let BinaryPoint::Affine { x: target_x, .. } = sum else {
+            panic!("unexpected infinity")
+        };
+        assert!(s6_eval(
+            [&xs[0], &xs[1], &xs[2], &xs[3], &xs[4], &target_x],
+            &curve.curve.irreducible
+        )
+        .is_zero());
+    }
+}

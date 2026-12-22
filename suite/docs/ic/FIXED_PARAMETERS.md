@@ -258,6 +258,33 @@ established. A wider or differently structured base still needs measured yield
 and affordable decomposition. The exact remaining obligation is tracked in the
 [ECC2K-130 relation-yield problem record](../../../problems/ecc2k130-index-calculus-relation-yield.md).
 
+The separate `projected_hamming_weight_two_factor_base` control starts from
+the same normal-coordinate weight-two x candidates, lifts all curve points,
+and maps them through the public cofactor `[4]` before closing their abscissae
+under Frobenius. The native builder obtains **32 signed orbit columns and
+8,384 subgroup points**, matching an independently written Rust control in
+`aburan28/certicom-ecc-challenges` PR #1. [pcc:unverified] Projection changes
+the x-coordinates: this is an explicit nonlinear orbit domain, not the
+supplied 14-column fixed campaign profile, and its larger size does not
+establish a cheaper relation query or an ECC2K-130 logarithm. The suite unit
+test checks the count and each signed-orbit representative's subgroup order.
+
+The SAC 2020 slide controls are integrated through the Rust modules:
+binary `S₃` and symmetric `S₄` Weil descent in `binary_semaev` and
+`binary_semaev_s4`; the five-slot `S₆` Sylvester resultant and bounded Boolean
+descent in `binary_semaev_s6`; linearized-polynomial invariant bases, signed
+Frobenius orbit columns, shifted orbit bases, relation verification, and
+Gröbner/SAT decomposition in `koblitz_index_calculus`; and the exact challenge
+curve, ONB conversion, and both weight-two base recipes in
+`ecc2k130_index_calculus`. The toy `S₆` exhaustive ANF builder has 32 input
+assignments and does not serve as the degree-131 relation oracle. A separate
+unit test checks its resultant on a known five-point sum over the exact
+ECC2K-130 field. [pcc:unverified]
+The slide 13 torus construction supplies multiplicative smoothness relations;
+its pointwise rational-kernel premise over the only proper subfield `F₂` is
+not met by a degree-131 elliptic kernel. No elliptic point-sum relation
+algorithm follows from that construction for this curve. [pcc:unverified]
+
 ## Evidence and accounting
 
 The [fixed campaign contract](https://github.com/aburan28/crypto/blob/main/research/fixed_parameters_20260915/contract.json)
