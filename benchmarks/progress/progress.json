@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T2120Z-prime-full-width-arity-grid",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1424,6 +1424,98 @@
       ],
       "problem": "ecdlp:prime31aux-retrospective",
       "unit": "cpu_s"
+    },
+    {
+      "better": "lower",
+      "first": 25.7,
+      "latest": 25.7,
+      "latest_derived": {},
+      "metric": "best_ic_over_rho_ops30_gap_p1048583",
+      "points": [
+        {
+          "commit": "622c4e6bfc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 8,
+          "record": "20261222T2120Z-prime-full-width-arity-grid",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Full (m, |B|, p) arity-width grid: 1180/1180 blind solves verified in 11.828s; falsifier not triggered; best 20b gap 25.7x ops30 (5.8x wall) at m=5 wide [pcc:unverified]",
+          "value": 25.7
+        }
+      ],
+      "problem": "ecdlp:prime_full_width_arity_grid",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.454,
+      "latest": 0.454,
+      "latest_derived": {},
+      "metric": "cyclefree_rho_total_ops30_slope",
+      "points": [
+        {
+          "commit": "622c4e6bfc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 40,
+          "record": "20261222T2120Z-prime-full-width-arity-grid",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Full (m, |B|, p) arity-width grid: 1180/1180 blind solves verified in 11.828s; falsifier not triggered; best 20b gap 25.7x ops30 (5.8x wall) at m=5 wide [pcc:unverified]",
+          "value": 0.454
+        }
+      ],
+      "problem": "ecdlp:prime_full_width_arity_grid",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 16.97,
+      "latest": 16.97,
+      "latest_derived": {},
+      "metric": "m2_wide_2core_lp1_ops30_ratio_p1048583",
+      "points": [
+        {
+          "commit": "622c4e6bfc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 8,
+          "record": "20261222T2120Z-prime-full-width-arity-grid",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Full (m, |B|, p) arity-width grid: 1180/1180 blind solves verified in 11.828s; falsifier not triggered; best 20b gap 25.7x ops30 (5.8x wall) at m=5 wide [pcc:unverified]",
+          "value": 16.97
+        }
+      ],
+      "problem": "ecdlp:prime_full_width_arity_grid",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.438,
+      "latest": 0.438,
+      "latest_derived": {},
+      "metric": "m5_wide_plain_total_ops30_slope",
+      "points": [
+        {
+          "commit": "622c4e6bfc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 40,
+          "record": "20261222T2120Z-prime-full-width-arity-grid",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Full (m, |B|, p) arity-width grid: 1180/1180 blind solves verified in 11.828s; falsifier not triggered; best 20b gap 25.7x ops30 (5.8x wall) at m=5 wide [pcc:unverified]",
+          "value": 0.438
+        }
+      ],
+      "problem": "ecdlp:prime_full_width_arity_grid",
+      "unit": "ratio"
     },
     {
       "better": "lower",
