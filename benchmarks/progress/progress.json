@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0621Z-prime-lp-2core-cyclebasis",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,229 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 0.614157,
+      "latest": 0.614157,
+      "latest_derived": {},
+      "metric": "m2_lp1_ols_slope",
+      "points": [
+        {
+          "commit": "865c018e2d33",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T0621Z-prime-lp-2core-cyclebasis",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LP-2CORE-CYCLEBASIS-20261222: lp1_2core & lp2_2core achieve 160/160 blind recovery and cut cold trials 12.9x-95.5x (m=2, full_only censored 5/80) and 1.53x-2.32x (m=3, uncensored) vs full_only_2core; lp1_2core strictly beats lp2_2core on total charged ops in 8/8 primary cells; neither IC arm beats cyclefree_pollard_rho at p>=1048583 and no IC slope drops below 0.50 (falsifier NOT triggered) [pcc:unverified].",
+          "value": 0.614157
+        }
+      ],
+      "problem": "prime_lp_2core_cyclebasis",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.609815,
+      "latest": 0.609815,
+      "latest_derived": {},
+      "metric": "m2_lp2_ols_slope",
+      "points": [
+        {
+          "commit": "865c018e2d33",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T0621Z-prime-lp-2core-cyclebasis",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LP-2CORE-CYCLEBASIS-20261222: lp1_2core & lp2_2core achieve 160/160 blind recovery and cut cold trials 12.9x-95.5x (m=2, full_only censored 5/80) and 1.53x-2.32x (m=3, uncensored) vs full_only_2core; lp1_2core strictly beats lp2_2core on total charged ops in 8/8 primary cells; neither IC arm beats cyclefree_pollard_rho at p>=1048583 and no IC slope drops below 0.50 (falsifier NOT triggered) [pcc:unverified].",
+          "value": 0.609815
+        }
+      ],
+      "problem": "prime_lp_2core_cyclebasis",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.825495,
+      "latest": 0.825495,
+      "latest_derived": {},
+      "metric": "m3_lp1_ols_slope",
+      "points": [
+        {
+          "commit": "865c018e2d33",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T0621Z-prime-lp-2core-cyclebasis",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LP-2CORE-CYCLEBASIS-20261222: lp1_2core & lp2_2core achieve 160/160 blind recovery and cut cold trials 12.9x-95.5x (m=2, full_only censored 5/80) and 1.53x-2.32x (m=3, uncensored) vs full_only_2core; lp1_2core strictly beats lp2_2core on total charged ops in 8/8 primary cells; neither IC arm beats cyclefree_pollard_rho at p>=1048583 and no IC slope drops below 0.50 (falsifier NOT triggered) [pcc:unverified].",
+          "value": 0.825495
+        }
+      ],
+      "problem": "prime_lp_2core_cyclebasis",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.791611,
+      "latest": 0.791611,
+      "latest_derived": {},
+      "metric": "m3_lp2_ols_slope",
+      "points": [
+        {
+          "commit": "865c018e2d33",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T0621Z-prime-lp-2core-cyclebasis",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LP-2CORE-CYCLEBASIS-20261222: lp1_2core & lp2_2core achieve 160/160 blind recovery and cut cold trials 12.9x-95.5x (m=2, full_only censored 5/80) and 1.53x-2.32x (m=3, uncensored) vs full_only_2core; lp1_2core strictly beats lp2_2core on total charged ops in 8/8 primary cells; neither IC arm beats cyclefree_pollard_rho at p>=1048583 and no IC slope drops below 0.50 (falsifier NOT triggered) [pcc:unverified].",
+          "value": 0.791611
+        }
+      ],
+      "problem": "prime_lp_2core_cyclebasis",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.532895,
+      "latest": 0.532895,
+      "latest_derived": {},
+      "metric": "m3_rho_ols_slope",
+      "points": [
+        {
+          "commit": "865c018e2d33",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T0621Z-prime-lp-2core-cyclebasis",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LP-2CORE-CYCLEBASIS-20261222: lp1_2core & lp2_2core achieve 160/160 blind recovery and cut cold trials 12.9x-95.5x (m=2, full_only censored 5/80) and 1.53x-2.32x (m=3, uncensored) vs full_only_2core; lp1_2core strictly beats lp2_2core on total charged ops in 8/8 primary cells; neither IC arm beats cyclefree_pollard_rho at p>=1048583 and no IC slope drops below 0.50 (falsifier NOT triggered) [pcc:unverified].",
+          "value": 0.532895
+        }
+      ],
+      "problem": "prime_lp_2core_cyclebasis",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 558442.3,
+      "latest": 558442.3,
+      "latest_derived": {
+        "value_over_reference": 15.451596
+      },
+      "metric": "p4194319_m2_lp1_total_charged",
+      "points": [
+        {
+          "commit": "865c018e2d33",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 15.451596
+          },
+          "n": 20,
+          "record": "20261222T0621Z-prime-lp-2core-cyclebasis",
+          "reference": 36141.4,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "LP-2CORE-CYCLEBASIS-20261222: lp1_2core & lp2_2core achieve 160/160 blind recovery and cut cold trials 12.9x-95.5x (m=2, full_only censored 5/80) and 1.53x-2.32x (m=3, uncensored) vs full_only_2core; lp1_2core strictly beats lp2_2core on total charged ops in 8/8 primary cells; neither IC arm beats cyclefree_pollard_rho at p>=1048583 and no IC slope drops below 0.50 (falsifier NOT triggered) [pcc:unverified].",
+          "value": 558442.3
+        }
+      ],
+      "problem": "prime_lp_2core_cyclebasis",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 734006.7,
+      "latest": 734006.7,
+      "latest_derived": {
+        "value_over_reference": 20.309305
+      },
+      "metric": "p4194319_m2_lp2_total_charged",
+      "points": [
+        {
+          "commit": "865c018e2d33",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 20.309305
+          },
+          "n": 20,
+          "record": "20261222T0621Z-prime-lp-2core-cyclebasis",
+          "reference": 36141.4,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "LP-2CORE-CYCLEBASIS-20261222: lp1_2core & lp2_2core achieve 160/160 blind recovery and cut cold trials 12.9x-95.5x (m=2, full_only censored 5/80) and 1.53x-2.32x (m=3, uncensored) vs full_only_2core; lp1_2core strictly beats lp2_2core on total charged ops in 8/8 primary cells; neither IC arm beats cyclefree_pollard_rho at p>=1048583 and no IC slope drops below 0.50 (falsifier NOT triggered) [pcc:unverified].",
+          "value": 734006.7
+        }
+      ],
+      "problem": "prime_lp_2core_cyclebasis",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 7405849.2,
+      "latest": 7405849.2,
+      "latest_derived": {
+        "value_over_reference": 230.188332
+      },
+      "metric": "p4194319_m3_lp1_total_charged",
+      "points": [
+        {
+          "commit": "865c018e2d33",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 230.188332
+          },
+          "n": 20,
+          "record": "20261222T0621Z-prime-lp-2core-cyclebasis",
+          "reference": 32173.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "LP-2CORE-CYCLEBASIS-20261222: lp1_2core & lp2_2core achieve 160/160 blind recovery and cut cold trials 12.9x-95.5x (m=2, full_only censored 5/80) and 1.53x-2.32x (m=3, uncensored) vs full_only_2core; lp1_2core strictly beats lp2_2core on total charged ops in 8/8 primary cells; neither IC arm beats cyclefree_pollard_rho at p>=1048583 and no IC slope drops below 0.50 (falsifier NOT triggered) [pcc:unverified].",
+          "value": 7405849.2
+        }
+      ],
+      "problem": "prime_lp_2core_cyclebasis",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 9356819.7,
+      "latest": 9356819.7,
+      "latest_derived": {
+        "value_over_reference": 290.828325
+      },
+      "metric": "p4194319_m3_lp2_total_charged",
+      "points": [
+        {
+          "commit": "865c018e2d33",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 290.828325
+          },
+          "n": 20,
+          "record": "20261222T0621Z-prime-lp-2core-cyclebasis",
+          "reference": 32173.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "LP-2CORE-CYCLEBASIS-20261222: lp1_2core & lp2_2core achieve 160/160 blind recovery and cut cold trials 12.9x-95.5x (m=2, full_only censored 5/80) and 1.53x-2.32x (m=3, uncensored) vs full_only_2core; lp1_2core strictly beats lp2_2core on total charged ops in 8/8 primary cells; neither IC arm beats cyclefree_pollard_rho at p>=1048583 and no IC slope drops below 0.50 (falsifier NOT triggered) [pcc:unverified].",
+          "value": 9356819.7
+        }
+      ],
+      "problem": "prime_lp_2core_cyclebasis",
+      "unit": "count"
     },
     {
       "better": "neutral",
