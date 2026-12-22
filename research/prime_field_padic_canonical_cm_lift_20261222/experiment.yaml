@@ -1,0 +1,237 @@
+# Structured experiment specification for PADIC-CANONICAL-CM-LIFT-20261222
+# Schema: crypto.experiment/v1 (validates against tools/expspec/experiment.v1.schema.json)
+schema: crypto.experiment/v1
+id: EXP-PRIMEIC-PADICCMLIFT-001
+version: 1
+title: "p-adic canonical lifts (Z/p^3 Z) and small-|D| CM Hilbert Q-lifts on prime-order ordinary E(F_p)"
+status: draft
+owner: adam
+created: "2026-12-22"
+tags: [prime-field-ic, padic-canonical-lift, cm-hilbert-lift, xedni-height]
+
+links:
+  protocol: research/prime_field_padic_canonical_cm_lift_20261222/PROTOCOL.md
+  results: research/prime_field_padic_canonical_cm_lift_20261222/REPORT.md
+  predecessors: [research/prime_field_char0_xedni_height_20261222/REPORT.md]
+  prs: [isogeny-labs/cryptanalysis#3272]
+
+question:
+  summary: >-
+    Does non-random algebraic characteristic-0 / p-adic lifting — either (1) the unique
+    Serre-Tate canonical lift E^can / (Z / p^3 Z) via modular polynomial Phi_5 crater-cycle
+    Newton iteration coupled with blind coordinate-only eigenlift selection rules, or
+    (2) fixed height-O(1) Hilbert-class-1 CM Q-lifts E_D / Q for |D| in {7, 8, 11, 19, 43} —
+    leak discrete-logarithm bits above uniform 1/p torsor invariance or beat O(1)-memory
+    cyclefree_pollard_rho at 16-22 bits?
+  questions:
+    - id: Q1
+      text: >-
+        Does any blind coordinate-only canonical lift rule (y_hensel, x_teichmuller,
+        phi2_isogeny, min_padic_val) into E^can(Z / p^3 Z) achieve > 3.0 sigma psi-ratio
+        collision leakage above 1/p on ordinary n != p prime-order curves across
+        p in {101, 257, 509, 1009}, while planted coherent and n = p anomalous controls pass 100%?
+    - id: Q2
+      text: >-
+        On fixed height-O(1) CM Hilbert Q-lifts E_D / Q (|D| in {7, 8, 11, 19, 43}),
+        does cold blind rational-section / minimal-height integral-lift m=4 MITM DLP
+        (cm_qlift_dlp) beat matched cyclefree_pollard_rho in pooled ops30 and wall_ns
+        at 20-22 bits with 100% verified [x]G == Q?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Planted coherent eigenlift control and anomalous n = p Smart/Satoh control achieve 100% recovery, while true n-torsion eigenlifts satisfy psi(P_tilde^can) = 0."
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: "All 4 blind coordinate-only lift rules remain within <= 3.0 sigma of the uniform 1/p torsor baseline across p in {101, 257, 509, 1009}."
+      confidence: 0.95
+    - id: P3
+      about: [Q2]
+      text: "CM Q-curve coefficient height slope vs log2 p is 0.000 (O(1)), while E_D(Q) point logarithmic height grows quadratically as k^2 * h_hat(P_0) and Q-box smoothness decays as Theta(p^{-1})."
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: "cm_qlift_dlp verifies 100% [x]G == Q across 16-22 bits but exceeds cyclefree_pollard_rho in pooled ops30 and wall_ns at 20-22 bits on all |D| in {7, 8, 11, 19, 43}."
+      confidence: 0.95
+
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-padic-canonical-cm-lift-20261222
+  allow_drift: true
+  frozen:
+    - path: research/prime_field_padic_canonical_cm_lift_20261222/PROTOCOL.md
+      sha256: "c1b42820ec547c42228f4ae0dbf300983b6065bd0457313be6556e151d60d8c6"
+    - path: research/prime_field_padic_canonical_cm_lift_20261222/PREDICTIONS.md
+      sha256: "0844272030079d1a3ecef5ac769d6edea0f3331cdcf21afa74a1ee4977f96cd9"
+    - path: research/prime_field_padic_canonical_cm_lift_20261222/SEEDS.json
+      sha256: "c4a967b047e2f97654412133fec03799d4bebaeb3594617e05d4c84b3b7642b1"
+
+paths:
+  root: research/prime_field_padic_canonical_cm_lift_20261222
+  out: research/prime_field_padic_canonical_cm_lift_20261222/results
+
+cells:
+  - {id: ctrl-planted-eigenlift, role: control, params: {kind: planted_eigenlift, primes: "101,257,509,1009"}}
+  - {id: ctrl-anomalous-smart, role: control, params: {kind: anomalous_n_eq_p, primes: "101,257,509,1009"}}
+  - {id: cm-d7-16to22, role: measure, params: {disc: 7, j: -3375, bits: "16,18,20,22"}}
+  - {id: cm-d8-16to22, role: measure, params: {disc: 8, j: 8000, bits: "16,18,20,22"}}
+  - {id: cm-d11-16to22, role: measure, params: {disc: 11, j: -32768, bits: "16,18,20,22"}}
+  - {id: cm-d19-16to22, role: measure, params: {disc: 19, j: -884736, bits: "16,18,20,22"}}
+  - {id: cm-d43-16to22, role: measure, params: {disc: 43, j: -884736000, bits: "16,18,20,22"}}
+
+matrix:
+  axes:
+    p: ["101", "257", "509", "1009"]
+    rule: ["y-hensel", "x-teichmuller", "phi2-isogeny", "min-padic-val"]
+  id_template: "padic-p{{p}}-{{rule}}"
+
+steps:
+  - id: build
+    title: Build zero-dependency release Rust experiment harness
+    scope: per_host
+    runs_on: host
+    argv: [cargo, build, --release, --manifest-path, "research/prime_field_padic_canonical_cm_lift_20261222/native/Cargo.toml"]
+    timeout_s: 600
+    outputs: ["research/prime_field_padic_canonical_cm_lift_20261222/native/target/release/padic-canonical-cm-lift"]
+    on_failure: stop
+  - id: measure
+    title: Execute p-adic canonical lift and small-|D| CM Q-lift benchmark suite
+    scope: once
+    runs_on: host
+    needs: [build]
+    argv: ["research/prime_field_padic_canonical_cm_lift_20261222/native/target/release/padic-canonical-cm-lift", "--out", "{{paths.out}}/measurements.json"]
+    timeout_s: 600
+    outputs: ["{{paths.out}}/measurements.json"]
+    gates: {after: [measurements-ok]}
+    evidence: true
+    on_failure: stop
+  - id: verify-lean
+    title: Verify zero-sorry core Lean 4 torsor-bijection and CM height proofs
+    scope: once
+    runs_on: host
+    needs: [measure]
+    cwd: research/prime_field_padic_canonical_cm_lift_20261222/lean
+    argv: [lake, build]
+    timeout_s: 300
+    on_failure: stop
+
+gates:
+  - id: measurements-ok
+    kind: checks
+    description: Positive controls pass 100% and all cold blind DLP solves verify [x]G == Q
+    checks:
+      - kind: json
+        json: {file: "{{paths.out}}/measurements.json", path: controls_all_passed}
+        op: eq
+        value: true
+      - kind: json
+        json: {file: "{{paths.out}}/measurements.json", path: cm_summary.all_verified}
+        op: eq
+        value: true
+    on_fail: stop
+
+hosts:
+  selection: ordered
+  candidates:
+    - id: workstation
+      backend: local
+      paid: false
+      provides: {vcpus: 4, memory_gb: 16, arch: x86_64}
+      timing_valid: false
+      preemptible: false
+
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+
+metrics:
+  - id: max-blind-sigma
+    kind: derived
+    unit: sigma
+    primary: true
+    description: Maximum pooled Binomial z-score across all 4 blind coordinate-only canonical lift rules and 4 primes
+    source: {file: "{{paths.out}}/measurements.json", path: padic_summary.max_pooled_sigma}
+  - id: planted-eigenlift-rate
+    kind: derived
+    unit: ratio
+    description: Exact recovery rate on planted coherent homomorphic eigenlifts in E^can(Z / p^3 Z)
+    source: {file: "{{paths.out}}/measurements.json", path: padic_summary.planted_recovery_rate}
+  - id: anomalous-smart-rate
+    kind: derived
+    unit: ratio
+    description: Exact recovery rate of blind Smart/Satoh lift on anomalous n = p curves
+    source: {file: "{{paths.out}}/measurements.json", path: padic_summary.anomalous_recovery_rate}
+  - id: cm-curve-height-slope
+    kind: derived
+    unit: slope
+    description: Fitted slope of CM Q-model log2 coefficient height vs log2 p (O(1) curve height test)
+    source: {file: "{{paths.out}}/measurements.json", path: cm_summary.curve_height_slope}
+  - id: cm-min-ops30-ratio-20to22
+    kind: counted
+    unit: ratio
+    primary: true
+    description: Minimum pooled cm_qlift_dlp / cyclefree_pollard_rho ops30 ratio across |D| in {7, 8, 11, 19, 43} at 20-22 bits
+    source: {file: "{{paths.out}}/measurements.json", path: cm_summary.min_ops30_ratio_20_22}
+  - id: cm-min-wall-ratio-20to22
+    kind: timing
+    unit: ratio
+    description: Minimum pooled cm_qlift_dlp / cyclefree_pollard_rho wall_ns ratio across |D| in {7, 8, 11, 19, 43} at 20-22 bits
+    source: {file: "{{paths.out}}/measurements.json", path: cm_summary.min_wall_ratio_20_22}
+
+outcome:
+  decision_rules:
+    - id: R1-obstruction-confirmed
+      about: [Q1, Q2]
+      when: >-
+        controls_all_passed == true, cm_summary.all_verified == true, and falsifier_fired == false
+        (no blind coordinate-only canonical lift rule exceeds 3.0 sigma with replication and
+        no CM Q-lift cell at 20-22 bits beats cyclefree_pollard_rho in both ops30 and wall_ns)
+      verdict: OBSTRUCTION_CONFIRMED
+      checks:
+        - kind: json
+          json: {file: "{{paths.out}}/measurements.json", path: falsifier_fired}
+          op: eq
+          value: false
+    - id: R2-falsifier-fired
+      about: [Q1, Q2]
+      when: >-
+        controls_all_passed == true and falsifier_fired == true
+        (a blind coordinate-only lift rule exceeds 3.0 sigma or cm_qlift_dlp beats rho at 20-22 bits)
+      verdict: FALSIFIER_FIRED_OPEN_LEAD
+      checks:
+        - kind: json
+          json: {file: "{{paths.out}}/measurements.json", path: falsifier_fired}
+          op: eq
+          value: true
+  invalidation:
+    - Any failure of planted_eigenlift_oracle, anomalous_smart_satoh, or exhaustive_torsor_bijection_p101 invalidates Q1 readings.
+    - Any unverified [x]G != Q return in cm_qlift_dlp or cyclefree_pollard_rho invalidates Q2 readings.
+  censoring:
+    - Timeouts or host kills are recorded as censored and never counted toward falsifier triggers.
+
+reporting:
+  results_file: research/prime_field_padic_canonical_cm_lift_20261222/REPORT.md
+  sections: [executive summary, padic canonical lift and torsor test, small-D CM Hilbert Q-lift vs rho, formal Lean 4 proofs, conclusions]
+  required_artifacts:
+    - "{{paths.out}}/measurements.json"
+    - research/prime_field_padic_canonical_cm_lift_20261222/REPORT.md
+    - research/prime_field_padic_canonical_cm_lift_20261222/REPORT.svg
+    - research/prime_field_padic_canonical_cm_lift_20261222/REPORT.pdf
+  visuals: true
+
+agent:
+  executor_model: claude-haiku-5-5
+  director_model: claude-sonnet-5-5
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: allowed
+    retry_failed_step: never
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]
+  instructions: >-
+    Status at Commit 1: frozen pre-registration. After measurement (Commit 3), record
+    results/measurements.json, benchrec record, Otto certificate audit, and REPORT.{md,svg,pdf}
+    with every empirical figure tagged [pcc:unverified] and zero new PCC-* IDs.
