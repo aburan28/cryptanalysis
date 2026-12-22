@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "codex/prime-m6-progression-blocks-20261222",
+  "branch_key": "codex__prime-m6-progression-blocks-20261222",
+  "head": "f6565f89fb46548a37357271e08bcc3dfe089786",
+  "upstream": "upstream/codex/prime-m6-progression-blocks-20261222",
+  "unpushed_commits": 0,
+  "worktree": "/Users/adamburan/.codex/worktrees/prime-m6-progression-blocks/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261222T201639Z",
+  "stamp": "20261222T201639Z-f6565f89fb46",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-progression-blocks-20261222:snapshots/20261222T201639Z-f6565f89fb46/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__prime-m6-progression-blocks-20261222/20261222T201639Z-f6565f89fb46",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-progression-blocks-20261222:snapshots/20261222T201639Z-f6565f89fb46/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__prime-m6-progression-blocks-20261222"
+  }
+}
