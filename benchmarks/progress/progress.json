@@ -27,17 +27,194 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T2229Z-m4-vs-m5-eng-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "lower",
+      "first": 0.0235539,
+      "latest": 0.0235539,
+      "latest_derived": {
+        "value_over_reference": 29.90212
+      },
+      "metric": "p26_m4_median_wall_s",
+      "points": [
+        {
+          "commit": "d7f80d26760b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 29.90212
+          },
+          "n": 12,
+          "record": "20261222T2229Z-m4-vs-m5-eng-20261222",
+          "reference": 0.0007877,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "M4-VS-M5-ENGINEERED-20261222: clean engineered m=4,5,6 (zero miss-collision cache) vs cyclefree_pollard_rho (W=16) across p in {18,20,22,24,26} bits; 240/240 verified [x]G==Q in 1.376s; falsifier negative (rho wins at every size; m5 dominates m4,m6).",
+          "value": 0.0235539
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1788236.0,
+      "latest": 1788236.0,
+      "latest_derived": {
+        "value_over_reference": 12.007225
+      },
+      "metric": "p26_m5_median_ops30",
+      "points": [
+        {
+          "commit": "d7f80d26760b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 12.007225
+          },
+          "n": 12,
+          "record": "20261222T2229Z-m4-vs-m5-eng-20261222",
+          "reference": 148930.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "M4-VS-M5-ENGINEERED-20261222: clean engineered m=4,5,6 (zero miss-collision cache) vs cyclefree_pollard_rho (W=16) across p in {18,20,22,24,26} bits; 240/240 verified [x]G==Q in 1.376s; falsifier negative (rho wins at every size; m5 dominates m4,m6).",
+          "value": 1788236.0
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.0057907,
+      "latest": 0.0057907,
+      "latest_derived": {
+        "value_over_reference": 7.351403
+      },
+      "metric": "p26_m5_median_wall_s",
+      "points": [
+        {
+          "commit": "d7f80d26760b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 7.351403
+          },
+          "n": 12,
+          "record": "20261222T2229Z-m4-vs-m5-eng-20261222",
+          "reference": 0.0007877,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "M4-VS-M5-ENGINEERED-20261222: clean engineered m=4,5,6 (zero miss-collision cache) vs cyclefree_pollard_rho (W=16) across p in {18,20,22,24,26} bits; 240/240 verified [x]G==Q in 1.376s; falsifier negative (rho wins at every size; m5 dominates m4,m6).",
+          "value": 0.0057907
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 2061636.0,
+      "latest": 2061636.0,
+      "latest_derived": {},
+      "metric": "p26_m5_table_bytes",
+      "points": [
+        {
+          "commit": "d7f80d26760b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 12,
+          "record": "20261222T2229Z-m4-vs-m5-eng-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "M4-VS-M5-ENGINEERED-20261222: clean engineered m=4,5,6 (zero miss-collision cache) vs cyclefree_pollard_rho (W=16) across p in {18,20,22,24,26} bits; 240/240 verified [x]G==Q in 1.376s; falsifier negative (rho wins at every size; m5 dominates m4,m6).",
+          "value": 2061636.0
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "bytes"
+    },
+    {
+      "better": "lower",
+      "first": 0.0349038,
+      "latest": 0.0349038,
+      "latest_derived": {
+        "value_over_reference": 44.311032
+      },
+      "metric": "p26_m6_median_wall_s",
+      "points": [
+        {
+          "commit": "d7f80d26760b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 44.311032
+          },
+          "n": 12,
+          "record": "20261222T2229Z-m4-vs-m5-eng-20261222",
+          "reference": 0.0007877,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "M4-VS-M5-ENGINEERED-20261222: clean engineered m=4,5,6 (zero miss-collision cache) vs cyclefree_pollard_rho (W=16) across p in {18,20,22,24,26} bits; 240/240 verified [x]G==Q in 1.376s; falsifier negative (rho wins at every size; m5 dominates m4,m6).",
+          "value": 0.0349038
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.0007877,
+      "latest": 0.0007877,
+      "latest_derived": {},
+      "metric": "p26_rho_median_wall_s",
+      "points": [
+        {
+          "commit": "d7f80d26760b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 12,
+          "record": "20261222T2229Z-m4-vs-m5-eng-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "M4-VS-M5-ENGINEERED-20261222: clean engineered m=4,5,6 (zero miss-collision cache) vs cyclefree_pollard_rho (W=16) across p in {18,20,22,24,26} bits; 240/240 verified [x]G==Q in 1.376s; falsifier negative (rho wins at every size; m5 dominates m4,m6).",
+          "value": 0.0007877
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "verified_fraction",
+      "points": [
+        {
+          "commit": "d7f80d26760b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 240,
+          "record": "20261222T2229Z-m4-vs-m5-eng-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "M4-VS-M5-ENGINEERED-20261222: clean engineered m=4,5,6 (zero miss-collision cache) vs cyclefree_pollard_rho (W=16) across p in {18,20,22,24,26} bits; 240/240 verified [x]G==Q in 1.376s; falsifier negative (rho wins at every size; m5 dominates m4,m6).",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "ratio"
+    },
     {
       "better": "lower",
       "first": 8.976,
