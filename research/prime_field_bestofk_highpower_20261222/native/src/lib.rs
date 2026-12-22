@@ -653,15 +653,22 @@ pub fn solve_instance(
             } else {
                 wk.steps_since_dp += 1;
                 if wk.steps_since_dp >= max_no_dp {
-                    if let Point::Affine(x3, y3) =
-                        curve.double_affine_counted(wk.x, wk.y, &mut counts)
-                    {
-                        wk.prev_x = Some(wk.x);
+                    // Escape DP-free cycle with deterministic re-randomized point `a*G + b*Q`.
+                    let a_new = secret_rng.next_range(1, n);
+                    let b_new = secret_rng.next_range(1, n);
+                    let pt = curve.add(
+                        curve.scalar_mul(a_new, curve.generator()),
+                        curve.scalar_mul(b_new, q),
+                    );
+                    if let Point::Affine(x3, y3) = pt {
+                        wk.prev_x = None;
                         wk.x = x3;
                         wk.y = y3;
-                        wk.a = add_mod(wk.a, wk.a, n);
-                        wk.b = add_mod(wk.b, wk.b, n);
+                        wk.a = a_new;
+                        wk.b = b_new;
                         wk.steps_since_dp = 0;
+                        counts.doublings += 1;
+                        counts.muls += 2 * (64 - n.leading_zeros() as u64);
                     }
                 }
             }
