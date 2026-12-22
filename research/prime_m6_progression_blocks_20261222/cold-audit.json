@@ -1,0 +1,296 @@
+{
+  "schema": "progression-block-cold-independent-replay/v1",
+  "audited": [
+    {
+      "p": 12011,
+      "arm": "blocks",
+      "target_index": 0,
+      "probes": 1,
+      "failed_prefix": 0,
+      "Fp_ops": 4040,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 12011,
+      "arm": "paired",
+      "target_index": 0,
+      "probes": 23,
+      "failed_prefix": 22,
+      "Fp_ops": 21465,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 12011,
+      "arm": "blocks",
+      "target_index": 1,
+      "probes": 30,
+      "failed_prefix": 29,
+      "Fp_ops": 23228,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 12011,
+      "arm": "paired",
+      "target_index": 1,
+      "probes": 50,
+      "failed_prefix": 49,
+      "Fp_ops": 43465,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 12011,
+      "arm": "blocks",
+      "target_index": 2,
+      "probes": 93,
+      "failed_prefix": 92,
+      "Fp_ops": 65151,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 12011,
+      "arm": "paired",
+      "target_index": 2,
+      "probes": 5,
+      "failed_prefix": 4,
+      "Fp_ops": 6573,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 12011,
+      "arm": "blocks",
+      "target_index": 3,
+      "probes": 245,
+      "failed_prefix": 244,
+      "Fp_ops": 167121,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 12011,
+      "arm": "paired",
+      "target_index": 3,
+      "probes": 35,
+      "failed_prefix": 34,
+      "Fp_ops": 31299,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 48017,
+      "arm": "blocks",
+      "target_index": 0,
+      "probes": 144,
+      "failed_prefix": 143,
+      "Fp_ops": 153351,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 48017,
+      "arm": "paired",
+      "target_index": 0,
+      "probes": 17,
+      "failed_prefix": 16,
+      "Fp_ops": 39387,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 48017,
+      "arm": "blocks",
+      "target_index": 1,
+      "probes": 8,
+      "failed_prefix": 7,
+      "Fp_ops": 12439,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 48017,
+      "arm": "paired",
+      "target_index": 1,
+      "probes": 13,
+      "failed_prefix": 12,
+      "Fp_ops": 30130,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 48017,
+      "arm": "blocks",
+      "target_index": 2,
+      "probes": 45,
+      "failed_prefix": 44,
+      "Fp_ops": 50449,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 48017,
+      "arm": "paired",
+      "target_index": 2,
+      "probes": 25,
+      "failed_prefix": 24,
+      "Fp_ops": 54998,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 48017,
+      "arm": "blocks",
+      "target_index": 3,
+      "probes": 12,
+      "failed_prefix": 11,
+      "Fp_ops": 16459,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 48017,
+      "arm": "paired",
+      "target_index": 3,
+      "probes": 33,
+      "failed_prefix": 32,
+      "Fp_ops": 72704,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 192007,
+      "arm": "blocks",
+      "target_index": 0,
+      "probes": 556,
+      "failed_prefix": 555,
+      "Fp_ops": 785932,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 192007,
+      "arm": "paired",
+      "target_index": 0,
+      "probes": 3,
+      "failed_prefix": 2,
+      "Fp_ops": 20343,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 192007,
+      "arm": "blocks",
+      "target_index": 1,
+      "probes": 256,
+      "failed_prefix": 255,
+      "Fp_ops": 364123,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 192007,
+      "arm": "paired",
+      "target_index": 1,
+      "probes": 13,
+      "failed_prefix": 12,
+      "Fp_ops": 62069,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 192007,
+      "arm": "blocks",
+      "target_index": 2,
+      "probes": 132,
+      "failed_prefix": 131,
+      "Fp_ops": 189226,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 192007,
+      "arm": "paired",
+      "target_index": 2,
+      "probes": 1,
+      "failed_prefix": 0,
+      "Fp_ops": 9353,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 192007,
+      "arm": "blocks",
+      "target_index": 3,
+      "probes": 410,
+      "failed_prefix": 409,
+      "Fp_ops": 579799,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 192007,
+      "arm": "paired",
+      "target_index": 3,
+      "probes": 20,
+      "failed_prefix": 19,
+      "Fp_ops": 93230,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 768013,
+      "arm": "blocks",
+      "target_index": 0,
+      "probes": 519,
+      "failed_prefix": 518,
+      "Fp_ops": 925242,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 768013,
+      "arm": "paired",
+      "target_index": 0,
+      "probes": 18,
+      "failed_prefix": 17,
+      "Fp_ops": 146791,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 768013,
+      "arm": "blocks",
+      "target_index": 1,
+      "probes": 1062,
+      "failed_prefix": 1061,
+      "Fp_ops": 1888191,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 768013,
+      "arm": "paired",
+      "target_index": 1,
+      "probes": 1,
+      "failed_prefix": 0,
+      "Fp_ops": 13608,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 768013,
+      "arm": "blocks",
+      "target_index": 2,
+      "probes": 146,
+      "failed_prefix": 145,
+      "Fp_ops": 265335,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 768013,
+      "arm": "paired",
+      "target_index": 2,
+      "probes": 2,
+      "failed_prefix": 1,
+      "Fp_ops": 22716,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 768013,
+      "arm": "blocks",
+      "target_index": 3,
+      "probes": 553,
+      "failed_prefix": 552,
+      "Fp_ops": 984793,
+      "wrong_log_rejected": true
+    },
+    {
+      "p": 768013,
+      "arm": "paired",
+      "target_index": 3,
+      "probes": 2,
+      "failed_prefix": 1,
+      "Fp_ops": 24025,
+      "wrong_log_rejected": true
+    }
+  ],
+  "arm_target_solves": 32,
+  "failed_prefix_probes": 4441,
+  "wrong_log_rejections": 32
+}

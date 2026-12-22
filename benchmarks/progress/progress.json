@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261222T2035Z-prime-m6-progression-cold-candidate",
+  "latest_record": "20261222T2037Z-prime-m6-progression-cold-audit",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 113,
+    "measured": 114,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -967,6 +967,29 @@
           "spread": null,
           "summary": "Independent producer-code-free affine replay matched four exact group orders, bases, 4096 sources, hit truth and 16 cold logs; 260 wrong scalars and 11 exception branches rejected/passed.",
           "value": 4096.0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-progression-blocks",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 32.0,
+      "latest": 32.0,
+      "latest_derived": {},
+      "metric": "cold_arm_target_prefixes_replayed",
+      "points": [
+        {
+          "commit": "cda6d3b36e68",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2037Z-prime-m6-progression-cold-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent first-hit and all 4441 prior-miss prefixes verified for 32 cold arm-target solves; 32 wrong logs rejected.",
+          "value": 32.0
         }
       ],
       "problem": "ecdlp:prime-m6-progression-blocks",
