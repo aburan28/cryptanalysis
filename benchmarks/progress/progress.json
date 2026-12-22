@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0412Z-prime-dixon-bezout-linexcess",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,121 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 6.861,
+      "latest": 6.861,
+      "latest_derived": {},
+      "metric": "c4a_bezout_vs_gcd_ops_ratio",
+      "points": [
+        {
+          "commit": "8c7a6ec65e3e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261222T0412Z-prime-dixon-bezout-linexcess",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Guarded C1-C4 matched-input comparison (16 frozen cohorts, 320 Semaev S_3/S_4 systems) and 768-base Boolean/F_p linearization-excess e(V) screen across 12 (p, m, |V|) cells, plus core Lean 4.34.1 DixonBezoutCongruence.lean (11 theorems, 0 sorry) and Otto lab (audit --reverify exit 0). Falsifier did not fire: 0/320 root parity mismatches; split-grid C1-C3 diagonalizes exactly with 0 rank compression; poly_gcd_join beats quotient_dixon by 32.58x-92360.52x and bezoutian_elim by 2.33x-38.88x across 16/16 cohorts (32.58x and 6.86x on C4a dim 36 < 64); top_e bases lower msolve F4 D_wall in 0/12 cells while planted quadratic positive controls drop D_wall 15->5 and 21->12 [pcc:unverified].",
+          "value": 6.861
+        }
+      ],
+      "problem": "prime_dixon_bezout_linexcess",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 32.5849,
+      "latest": 32.5849,
+      "latest_derived": {},
+      "metric": "c4a_dixon_vs_gcd_ops_ratio",
+      "points": [
+        {
+          "commit": "8c7a6ec65e3e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261222T0412Z-prime-dixon-bezout-linexcess",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Guarded C1-C4 matched-input comparison (16 frozen cohorts, 320 Semaev S_3/S_4 systems) and 768-base Boolean/F_p linearization-excess e(V) screen across 12 (p, m, |V|) cells, plus core Lean 4.34.1 DixonBezoutCongruence.lean (11 theorems, 0 sorry) and Otto lab (audit --reverify exit 0). Falsifier did not fire: 0/320 root parity mismatches; split-grid C1-C3 diagonalizes exactly with 0 rank compression; poly_gcd_join beats quotient_dixon by 32.58x-92360.52x and bezoutian_elim by 2.33x-38.88x across 16/16 cohorts (32.58x and 6.86x on C4a dim 36 < 64); top_e bases lower msolve F4 D_wall in 0/12 cells while planted quadratic positive controls drop D_wall 15->5 and 21->12 [pcc:unverified].",
+          "value": 32.5849
+        }
+      ],
+      "problem": "prime_dixon_bezout_linexcess",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "part_a_parity_mismatches",
+      "points": [
+        {
+          "commit": "8c7a6ec65e3e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 320,
+          "record": "20261222T0412Z-prime-dixon-bezout-linexcess",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Guarded C1-C4 matched-input comparison (16 frozen cohorts, 320 Semaev S_3/S_4 systems) and 768-base Boolean/F_p linearization-excess e(V) screen across 12 (p, m, |V|) cells, plus core Lean 4.34.1 DixonBezoutCongruence.lean (11 theorems, 0 sorry) and Otto lab (audit --reverify exit 0). Falsifier did not fire: 0/320 root parity mismatches; split-grid C1-C3 diagonalizes exactly with 0 rank compression; poly_gcd_join beats quotient_dixon by 32.58x-92360.52x and bezoutian_elim by 2.33x-38.88x across 16/16 cohorts (32.58x and 6.86x on C4a dim 36 < 64); top_e bases lower msolve F4 D_wall in 0/12 cells while planted quadratic positive controls drop D_wall 15->5 and 21->12 [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime_dixon_bezout_linexcess",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "part_b_cells_top_e_lowers_dwall",
+      "points": [
+        {
+          "commit": "8c7a6ec65e3e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 12,
+          "record": "20261222T0412Z-prime-dixon-bezout-linexcess",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Guarded C1-C4 matched-input comparison (16 frozen cohorts, 320 Semaev S_3/S_4 systems) and 768-base Boolean/F_p linearization-excess e(V) screen across 12 (p, m, |V|) cells, plus core Lean 4.34.1 DixonBezoutCongruence.lean (11 theorems, 0 sorry) and Otto lab (audit --reverify exit 0). Falsifier did not fire: 0/320 root parity mismatches; split-grid C1-C3 diagonalizes exactly with 0 rank compression; poly_gcd_join beats quotient_dixon by 32.58x-92360.52x and bezoutian_elim by 2.33x-38.88x across 16/16 cohorts (32.58x and 6.86x on C4a dim 36 < 64); top_e bases lower msolve F4 D_wall in 0/12 cells while planted quadratic positive controls drop D_wall 15->5 and 21->12 [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime_dixon_bezout_linexcess",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 93.8626,
+      "latest": 93.8626,
+      "latest_derived": {},
+      "metric": "part_b_min_f4_vs_gcd_ops_per_rel_ratio",
+      "points": [
+        {
+          "commit": "8c7a6ec65e3e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 12,
+          "record": "20261222T0412Z-prime-dixon-bezout-linexcess",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Guarded C1-C4 matched-input comparison (16 frozen cohorts, 320 Semaev S_3/S_4 systems) and 768-base Boolean/F_p linearization-excess e(V) screen across 12 (p, m, |V|) cells, plus core Lean 4.34.1 DixonBezoutCongruence.lean (11 theorems, 0 sorry) and Otto lab (audit --reverify exit 0). Falsifier did not fire: 0/320 root parity mismatches; split-grid C1-C3 diagonalizes exactly with 0 rank compression; poly_gcd_join beats quotient_dixon by 32.58x-92360.52x and bezoutian_elim by 2.33x-38.88x across 16/16 cohorts (32.58x and 6.86x on C4a dim 36 < 64); top_e bases lower msolve F4 D_wall in 0/12 cells while planted quadratic positive controls drop D_wall 15->5 and 21->12 [pcc:unverified].",
+          "value": 93.8626
+        }
+      ],
+      "problem": "prime_dixon_bezout_linexcess",
+      "unit": "ratio"
     },
     {
       "better": "neutral",
