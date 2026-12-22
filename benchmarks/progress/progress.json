@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T2132Z-structured-fb-2core-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1747,6 +1747,129 @@
       ],
       "problem": "ecdlp:rho-plain-negmap",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 46582.0,
+      "latest": 46582.0,
+      "latest_derived": {
+        "value_over_reference": 15.168349
+      },
+      "metric": "p20_fb_random_ops30_ap",
+      "points": [
+        {
+          "commit": "dd682a2f1e1b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 15.168349
+          },
+          "n": 16,
+          "record": "20261222T2132Z-structured-fb-2core-20261222",
+          "reference": 3071.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "H0_NOT_REJECTED across 576/576 verified solves in 19.9756s; fb_scalar_ap drops m=2 yield to 0.0391x/0.0301x of fb_random at p=20 bits; fb_x_window and fb_doubling_chain match fb_random; control_planted_linear passed; rho W=16 is 11.46x-16.79x cheaper in ops30 [pcc:unverified]",
+          "value": 46582.0
+        }
+      ],
+      "problem": "ecdlp:structured-fb-2core",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 45843.0,
+      "latest": 45843.0,
+      "latest_derived": {
+        "value_over_reference": 11.463616
+      },
+      "metric": "p20_fb_random_ops30_a",
+      "points": [
+        {
+          "commit": "dd682a2f1e1b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 11.463616
+          },
+          "n": 16,
+          "record": "20261222T2132Z-structured-fb-2core-20261222",
+          "reference": 3999.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "H0_NOT_REJECTED across 576/576 verified solves in 19.9756s; fb_scalar_ap drops m=2 yield to 0.0391x/0.0301x of fb_random at p=20 bits; fb_x_window and fb_doubling_chain match fb_random; control_planted_linear passed; rho W=16 is 11.46x-16.79x cheaper in ops30 [pcc:unverified]",
+          "value": 45843.0
+        }
+      ],
+      "problem": "ecdlp:structured-fb-2core",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.0301,
+      "latest": 0.0301,
+      "latest_derived": {},
+      "metric": "p20_fb_scalar_ap_yield_ratio_ap",
+      "points": [
+        {
+          "commit": "dd682a2f1e1b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T2132Z-structured-fb-2core-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "H0_NOT_REJECTED across 576/576 verified solves in 19.9756s; fb_scalar_ap drops m=2 yield to 0.0391x/0.0301x of fb_random at p=20 bits; fb_x_window and fb_doubling_chain match fb_random; control_planted_linear passed; rho W=16 is 11.46x-16.79x cheaper in ops30 [pcc:unverified]",
+          "value": 0.0301
+        }
+      ],
+      "problem": "ecdlp:structured-fb-2core",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.0391,
+      "latest": 0.0391,
+      "latest_derived": {},
+      "metric": "p20_fb_scalar_ap_yield_ratio_a",
+      "points": [
+        {
+          "commit": "dd682a2f1e1b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T2132Z-structured-fb-2core-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "H0_NOT_REJECTED across 576/576 verified solves in 19.9756s; fb_scalar_ap drops m=2 yield to 0.0391x/0.0301x of fb_random at p=20 bits; fb_x_window and fb_doubling_chain match fb_random; control_planted_linear passed; rho W=16 is 11.46x-16.79x cheaper in ops30 [pcc:unverified]",
+          "value": 0.0391
+        }
+      ],
+      "problem": "ecdlp:structured-fb-2core",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 12.2344,
+      "latest": 12.2344,
+      "latest_derived": {},
+      "metric": "p20_planted_control_yield_ratio_a",
+      "points": [
+        {
+          "commit": "dd682a2f1e1b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T2132Z-structured-fb-2core-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "H0_NOT_REJECTED across 576/576 verified solves in 19.9756s; fb_scalar_ap drops m=2 yield to 0.0391x/0.0301x of fb_random at p=20 bits; fb_x_window and fb_doubling_chain match fb_random; control_planted_linear passed; rho W=16 is 11.46x-16.79x cheaper in ops30 [pcc:unverified]",
+          "value": 12.2344
+        }
+      ],
+      "problem": "ecdlp:structured-fb-2core",
+      "unit": "ratio"
     },
     {
       "better": "neutral",
