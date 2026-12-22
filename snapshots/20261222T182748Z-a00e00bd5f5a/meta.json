@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "codex/prime-m6-coordinate-character-20261222",
+  "branch_key": "codex__prime-m6-coordinate-character-20261222",
+  "head": "a00e00bd5f5a77317f401bca22875e63d16281bf",
+  "upstream": "upstream/main",
+  "unpushed_commits": 0,
+  "worktree": "/Users/adamburan/.codex/worktrees/prime-m6-coordinate-character/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261222T182748Z",
+  "stamp": "20261222T182748Z-a00e00bd5f5a",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-coordinate-character-20261222:snapshots/20261222T182748Z-a00e00bd5f5a/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__prime-m6-coordinate-character-20261222/20261222T182748Z-a00e00bd5f5a",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-coordinate-character-20261222:snapshots/20261222T182748Z-a00e00bd5f5a/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__prime-m6-coordinate-character-20261222"
+  }
+}
