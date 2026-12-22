@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1116Z-prime-m6-btn-leaf",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -948,6 +948,190 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 1590128,
+      "latest": 1590128,
+      "latest_derived": {},
+      "metric": "cold_exhaustive_leaf_fp_ops_r131009",
+      "points": [
+        {
+          "commit": "6e7f5157da8e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1116Z-prime-m6-btn-leaf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact fixed-six exhaustive tensor leaf has Theta(r) candidate setup; no ECDLP gain claim",
+          "value": 1590128
+        }
+      ],
+      "problem": "ecdlp:prime-m6-btn-leaf",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 21576,
+      "latest": 21576,
+      "latest_derived": {},
+      "metric": "cold_exhaustive_leaf_fp_ops_r4073",
+      "points": [
+        {
+          "commit": "6e7f5157da8e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1116Z-prime-m6-btn-leaf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact fixed-six exhaustive tensor leaf has Theta(r) candidate setup; no ECDLP gain claim",
+          "value": 21576
+        }
+      ],
+      "problem": "ecdlp:prime-m6-btn-leaf",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 7971059,
+      "latest": 7971059,
+      "latest_derived": {},
+      "metric": "cold_exhaustive_leaf_fp_ops_r524497",
+      "points": [
+        {
+          "commit": "6e7f5157da8e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1116Z-prime-m6-btn-leaf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact fixed-six exhaustive tensor leaf has Theta(r) candidate setup; no ECDLP gain claim",
+          "value": 7971059
+        }
+      ],
+      "problem": "ecdlp:prime-m6-btn-leaf",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 706275,
+      "latest": 706275,
+      "latest_derived": {},
+      "metric": "cold_exhaustive_leaf_fp_ops_r65831",
+      "points": [
+        {
+          "commit": "6e7f5157da8e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1116Z-prime-m6-btn-leaf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact fixed-six exhaustive tensor leaf has Theta(r) candidate setup; no ECDLP gain claim",
+          "value": 706275
+        }
+      ],
+      "problem": "ecdlp:prime-m6-btn-leaf",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.18513995221702326,
+      "latest": 0.18513995221702326,
+      "latest_derived": {},
+      "metric": "natural_six_sum_support_r131009",
+      "points": [
+        {
+          "commit": "6e7f5157da8e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1116Z-prime-m6-btn-leaf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact fixed-six exhaustive tensor leaf has Theta(r) candidate setup; no ECDLP gain claim",
+          "value": 0.18513995221702326
+        }
+      ],
+      "problem": "ecdlp:prime-m6-btn-leaf",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.10778296096243555,
+      "latest": 0.10778296096243555,
+      "latest_derived": {},
+      "metric": "natural_six_sum_support_r4073",
+      "points": [
+        {
+          "commit": "6e7f5157da8e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1116Z-prime-m6-btn-leaf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact fixed-six exhaustive tensor leaf has Theta(r) candidate setup; no ECDLP gain claim",
+          "value": 0.10778296096243555
+        }
+      ],
+      "problem": "ecdlp:prime-m6-btn-leaf",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.22389641885463596,
+      "latest": 0.22389641885463596,
+      "latest_derived": {},
+      "metric": "natural_six_sum_support_r524497",
+      "points": [
+        {
+          "commit": "6e7f5157da8e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1116Z-prime-m6-btn-leaf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact fixed-six exhaustive tensor leaf has Theta(r) candidate setup; no ECDLP gain claim",
+          "value": 0.22389641885463596
+        }
+      ],
+      "problem": "ecdlp:prime-m6-btn-leaf",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.1743859276024973,
+      "latest": 0.1743859276024973,
+      "latest_derived": {},
+      "metric": "natural_six_sum_support_r65831",
+      "points": [
+        {
+          "commit": "6e7f5157da8e",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1116Z-prime-m6-btn-leaf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact fixed-six exhaustive tensor leaf has Theta(r) candidate setup; no ECDLP gain claim",
+          "value": 0.1743859276024973
+        }
+      ],
+      "problem": "ecdlp:prime-m6-btn-leaf",
+      "unit": "ratio"
     },
     {
       "better": "lower",

@@ -1,0 +1,516 @@
+{
+  "protocol_sha256": "104d14ca82e4bf568f5d49c9ce8c112bb13a11281b373588f947d17925afb2a6",
+  "rows": [
+    {
+      "N": 11,
+      "a": 3368,
+      "b": 1303,
+      "base_counts": {
+        "A": 38,
+        "I": 0,
+        "M": 98,
+        "S": 349,
+        "legendre": 19,
+        "sqrt": 11
+      },
+      "base_fp_ops": 485,
+      "base_points": [
+        [
+          2,
+          1636
+        ],
+        [
+          4,
+          1524
+        ],
+        [
+          5,
+          3168
+        ],
+        [
+          7,
+          736
+        ],
+        [
+          8,
+          1672
+        ],
+        [
+          9,
+          1228
+        ],
+        [
+          11,
+          2710
+        ],
+        [
+          12,
+          706
+        ],
+        [
+          13,
+          494
+        ],
+        [
+          17,
+          676
+        ],
+        [
+          18,
+          2928
+        ]
+      ],
+      "base_x_candidates": 19,
+      "branch_counts": {
+        "doubling": 0,
+        "identity": 6,
+        "inverse": 0,
+        "ordinary": 917
+      },
+      "candidate_visits_over_sqrt_r": 7.239103242967139,
+      "cold_fp_ops": 21576,
+      "cold_fp_ops_over_sqrt_r": 338.07552287934845,
+      "cold_fp_ops_per_subset": 46.701298701298704,
+      "enumeration_counts": {
+        "A": 5502,
+        "I": 917,
+        "M": 3668,
+        "S": 11921,
+        "legendre": 0,
+        "sqrt": 0
+      },
+      "enumeration_fp_ops": 21091,
+      "enumeration_wall_s": 0.0023387920009554364,
+      "nodes_by_depth": [
+        0,
+        6,
+        21,
+        56,
+        126,
+        252,
+        462
+      ],
+      "optimistic_N_useful_probes": 102.05694760820046,
+      "p": 4099,
+      "p_rel": 0.10778296096243555,
+      "p_rel_den": 4073,
+      "p_rel_num": 439,
+      "process_peak_rss_bytes": 21659648,
+      "r": 4073,
+      "six_subset_candidates": 462,
+      "support_sha256": "a539c9cc4c5d5d49848dd3a0bb5b47b0dca06a51993fc458e9c22ecf8896a4b6",
+      "support_size": 439
+    },
+    {
+      "N": 17,
+      "a": 35217,
+      "b": 65113,
+      "base_counts": {
+        "A": 68,
+        "I": 0,
+        "M": 748,
+        "S": 748,
+        "legendre": 34,
+        "sqrt": 17
+      },
+      "base_fp_ops": 1564,
+      "base_points": [
+        [
+          0,
+          23000
+        ],
+        [
+          1,
+          24116
+        ],
+        [
+          2,
+          30114
+        ],
+        [
+          3,
+          57652
+        ],
+        [
+          4,
+          17852
+        ],
+        [
+          8,
+          18212
+        ],
+        [
+          9,
+          59506
+        ],
+        [
+          12,
+          59400
+        ],
+        [
+          13,
+          30668
+        ],
+        [
+          15,
+          46448
+        ],
+        [
+          17,
+          61084
+        ],
+        [
+          19,
+          9378
+        ],
+        [
+          24,
+          33192
+        ],
+        [
+          26,
+          34742
+        ],
+        [
+          29,
+          23314
+        ],
+        [
+          31,
+          64790
+        ],
+        [
+          33,
+          62654
+        ]
+      ],
+      "base_x_candidates": 34,
+      "branch_counts": {
+        "doubling": 0,
+        "identity": 17,
+        "inverse": 1,
+        "ordinary": 18545
+      },
+      "candidate_visits_over_sqrt_r": 48.23531006212833,
+      "cold_fp_ops": 706275,
+      "cold_fp_ops_over_sqrt_r": 2752.69825582819,
+      "cold_fp_ops_per_subset": 57.06811570782159,
+      "enumeration_counts": {
+        "A": 111271,
+        "I": 18545,
+        "M": 296720,
+        "S": 296720,
+        "legendre": 0,
+        "sqrt": 0
+      },
+      "enumeration_fp_ops": 704711,
+      "enumeration_wall_s": 0.07168337500479538,
+      "nodes_by_depth": [
+        0,
+        12,
+        78,
+        364,
+        1365,
+        4368,
+        12376
+      ],
+      "optimistic_N_useful_probes": 97.48493031358885,
+      "p": 65519,
+      "p_rel": 0.1743859276024973,
+      "p_rel_den": 65831,
+      "p_rel_num": 11480,
+      "process_peak_rss_bytes": 25231360,
+      "r": 65831,
+      "six_subset_candidates": 12376,
+      "support_sha256": "60f661a988293ffa6ffa2309ee33e8f6fe20e045f7624aa27fbdd6e0d8bff54b",
+      "support_size": 11480
+    },
+    {
+      "N": 19,
+      "a": 35095,
+      "b": 108302,
+      "base_counts": {
+        "A": 70,
+        "I": 0,
+        "M": 649,
+        "S": 864,
+        "legendre": 35,
+        "sqrt": 19
+      },
+      "base_fp_ops": 1583,
+      "base_points": [
+        [
+          1,
+          58832
+        ],
+        [
+          3,
+          64552
+        ],
+        [
+          4,
+          70852
+        ],
+        [
+          5,
+          119222
+        ],
+        [
+          10,
+          42492
+        ],
+        [
+          11,
+          64684
+        ],
+        [
+          12,
+          60708
+        ],
+        [
+          13,
+          114054
+        ],
+        [
+          17,
+          45206
+        ],
+        [
+          21,
+          6192
+        ],
+        [
+          24,
+          116606
+        ],
+        [
+          25,
+          122842
+        ],
+        [
+          27,
+          95032
+        ],
+        [
+          28,
+          35098
+        ],
+        [
+          30,
+          12442
+        ],
+        [
+          31,
+          20272
+        ],
+        [
+          32,
+          85508
+        ],
+        [
+          33,
+          70778
+        ],
+        [
+          34,
+          57538
+        ]
+      ],
+      "base_x_candidates": 35,
+      "branch_counts": {
+        "doubling": 0,
+        "identity": 14,
+        "inverse": 0,
+        "ordinary": 38745
+      },
+      "candidate_visits_over_sqrt_r": 74.96028732815762,
+      "cold_fp_ops": 1590128,
+      "cold_fp_ops_over_sqrt_r": 4393.205505253893,
+      "cold_fp_ops_per_subset": 58.607106000294856,
+      "enumeration_counts": {
+        "A": 232470,
+        "I": 38745,
+        "M": 697410,
+        "S": 658665,
+        "legendre": 0,
+        "sqrt": 0
+      },
+      "enumeration_fp_ops": 1588545,
+      "enumeration_wall_s": 0.15640320900274673,
+      "nodes_by_depth": [
+        0,
+        14,
+        105,
+        560,
+        2380,
+        8568,
+        27132
+      ],
+      "optimistic_N_useful_probes": 102.62506699649556,
+      "p": 131071,
+      "p_rel": 0.18513995221702326,
+      "p_rel_den": 131009,
+      "p_rel_num": 24255,
+      "process_peak_rss_bytes": 32849920,
+      "r": 131009,
+      "six_subset_candidates": 27132,
+      "support_sha256": "952e0792cbf4226c67f4e85dc9a66b86a25636e28746a03df6d8494193b186a4",
+      "support_size": 24255
+    },
+    {
+      "N": 24,
+      "a": 45093,
+      "b": 323012,
+      "base_counts": {
+        "A": 100,
+        "I": 0,
+        "M": 1024,
+        "S": 1332,
+        "legendre": 50,
+        "sqrt": 24
+      },
+      "base_fp_ops": 2456,
+      "base_points": [
+        [
+          0,
+          415214
+        ],
+        [
+          2,
+          191182
+        ],
+        [
+          3,
+          333024
+        ],
+        [
+          5,
+          362440
+        ],
+        [
+          8,
+          492524
+        ],
+        [
+          14,
+          520014
+        ],
+        [
+          15,
+          382060
+        ],
+        [
+          17,
+          175836
+        ],
+        [
+          18,
+          444208
+        ],
+        [
+          19,
+          233508
+        ],
+        [
+          20,
+          104122
+        ],
+        [
+          21,
+          336156
+        ],
+        [
+          22,
+          183288
+        ],
+        [
+          23,
+          179712
+        ],
+        [
+          24,
+          172170
+        ],
+        [
+          32,
+          317198
+        ],
+        [
+          34,
+          9758
+        ],
+        [
+          43,
+          56970
+        ],
+        [
+          44,
+          189244
+        ],
+        [
+          45,
+          459436
+        ],
+        [
+          46,
+          86994
+        ],
+        [
+          47,
+          31718
+        ],
+        [
+          48,
+          237560
+        ],
+        [
+          49,
+          485066
+        ]
+      ],
+      "base_x_candidates": 50,
+      "branch_counts": {
+        "doubling": 1,
+        "identity": 19,
+        "inverse": 0,
+        "ordinary": 177079
+      },
+      "candidate_visits_over_sqrt_r": 185.84917999283653,
+      "cold_fp_ops": 7971059,
+      "cold_fp_ops_over_sqrt_r": 11006.380418619568,
+      "cold_fp_ops_per_subset": 59.22210912657137,
+      "enumeration_counts": {
+        "A": 1062480,
+        "I": 177080,
+        "M": 3541602,
+        "S": 3364521,
+        "legendre": 0,
+        "sqrt": 0
+      },
+      "enumeration_fp_ops": 7968603,
+      "enumeration_wall_s": 0.7566916659998242,
+      "nodes_by_depth": [
+        0,
+        19,
+        190,
+        1330,
+        7315,
+        33649,
+        134596
+      ],
+      "optimistic_N_useful_probes": 107.19242461658989,
+      "p": 524287,
+      "p_rel": 0.22389641885463596,
+      "p_rel_den": 524497,
+      "p_rel_num": 117433,
+      "process_peak_rss_bytes": 62488576,
+      "r": 524497,
+      "six_subset_candidates": 134596,
+      "support_sha256": "bbc8fc51c86131624eb7837bd584ed736fd1787a51bb21257a232876052b5879",
+      "support_size": 117433
+    }
+  ],
+  "schema": "prime-m6-btn-leaf/1",
+  "scope": "toy component, exhaustive functional leaf, no DLP performance claim",
+  "source_sha256": "ed6e0fd50a9a8c592a9079db8eb15e6183b82d4a42494c85f607311c5dd16660"
+}

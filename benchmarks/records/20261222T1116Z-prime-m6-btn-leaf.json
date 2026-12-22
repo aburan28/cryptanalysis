@@ -1,0 +1,216 @@
+{
+  "branch": "codex/prime-m6-btn-leaf-20261222",
+  "closed_utc": "2026-12-22T11:20:53.667225+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_btn_leaf_20261222/harness.py",
+        "--output",
+        "research/prime_m6_btn_leaf_20261222/results-repeat.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T11:20:27.048058+00:00",
+      "wall_s": 1.0727289159985958
+    }
+  ],
+  "commit": "6e7f5157da8e24d78d951267f8fe0f662fb05c13",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T11:20:53.667225+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_btn_leaf_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1116Z-prime-m6-btn-leaf",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "natural_six_sum_support_r4073",
+      "note": "Exact toy component; no held-out DLP or rho performance endpoint",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.10778296096243555
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "cold_exhaustive_leaf_fp_ops_r4073",
+      "note": "Exact toy component; no held-out DLP or rho performance endpoint",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 21576
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "natural_six_sum_support_r65831",
+      "note": "Exact toy component; no held-out DLP or rho performance endpoint",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.1743859276024973
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "cold_exhaustive_leaf_fp_ops_r65831",
+      "note": "Exact toy component; no held-out DLP or rho performance endpoint",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 706275
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "natural_six_sum_support_r131009",
+      "note": "Exact toy component; no held-out DLP or rho performance endpoint",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.18513995221702326
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "cold_exhaustive_leaf_fp_ops_r131009",
+      "note": "Exact toy component; no held-out DLP or rho performance endpoint",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1590128
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "natural_six_sum_support_r524497",
+      "note": "Exact toy component; no held-out DLP or rho performance endpoint",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.22389641885463596
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "cold_exhaustive_leaf_fp_ops_r524497",
+      "note": "Exact toy component; no held-out DLP or rho performance endpoint",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 7971059
+    }
+  ],
+  "problem": "ecdlp:prime-m6-btn-leaf",
+  "raw": [
+    {
+      "bytes": 4635,
+      "path": "research/prime_m6_btn_leaf_20261222/PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/10/104d14ca82e4bf568f5d49c9ce8c112bb13a11281b373588f947d17925afb2a6",
+      "sha256": "104d14ca82e4bf568f5d49c9ce8c112bb13a11281b373588f947d17925afb2a6",
+      "uploaded": false
+    },
+    {
+      "bytes": 6008,
+      "path": "research/prime_m6_btn_leaf_20261222/harness.py",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ed/ed6e0fd50a9a8c592a9079db8eb15e6183b82d4a42494c85f607311c5dd16660",
+      "sha256": "ed6e0fd50a9a8c592a9079db8eb15e6183b82d4a42494c85f607311c5dd16660",
+      "uploaded": false
+    },
+    {
+      "bytes": 9389,
+      "path": "research/prime_m6_btn_leaf_20261222/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f1/f1355a816246bad757bf1b5ba09646b60d1c08da4849938d2bba39e164a43aba",
+      "sha256": "f1355a816246bad757bf1b5ba09646b60d1c08da4849938d2bba39e164a43aba",
+      "uploaded": false
+    },
+    {
+      "bytes": 9389,
+      "path": "research/prime_m6_btn_leaf_20261222/results-repeat.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7e/7e1c6a21481b7cc27739c06d4e8c57510e933e9afc422ed954fbe157f2c9375b",
+      "sha256": "7e1c6a21481b7cc27739c06d4e8c57510e933e9afc422ed954fbe157f2c9375b",
+      "uploaded": false
+    },
+    {
+      "bytes": 520,
+      "path": "research/prime_m6_btn_leaf_20261222/repeat-command.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4c/4c60f12546c086806ae8cc9ff4f38736a9fe8b585589147339f0847d410f7b48",
+      "sha256": "4c60f12546c086806ae8cc9ff4f38736a9fe8b585589147339f0847d410f7b48",
+      "uploaded": false
+    },
+    {
+      "bytes": 2484,
+      "path": "research/prime_m6_btn_leaf_20261222/audit.py",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5a/5a15b7be34eb08bb30b8e6d6b4bf90f94d55b972de862f895cec89a6084bc6ac",
+      "sha256": "5a15b7be34eb08bb30b8e6d6b4bf90f94d55b972de862f895cec89a6084bc6ac",
+      "uploaded": false
+    },
+    {
+      "bytes": 881,
+      "path": "research/prime_m6_btn_leaf_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3f/3fb2db1b643855d7953aa47679e12df8d2a97f301d0639a14fb12e93e63e9a4f",
+      "sha256": "3fb2db1b643855d7953aa47679e12df8d2a97f301d0639a14fb12e93e63e9a4f",
+      "uploaded": false
+    },
+    {
+      "bytes": 4729,
+      "path": "research/prime_m6_btn_leaf_20261222/REPORT.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2b/2b25193be712fa1fa6eab1822cf735199dc08d023aee46ea0dd56feb596f80a4",
+      "sha256": "2b25193be712fa1fa6eab1822cf735199dc08d023aee46ea0dd56feb596f80a4",
+      "uploaded": false
+    },
+    {
+      "bytes": 1455,
+      "path": "research/prime_m6_btn_leaf_20261222/NEGATIVE_RESULTS.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/42/42785d27c9a31e5bca8d5ceb6757b9a7a4adb702bd296c3adf7e0d3cfc55bd4d",
+      "sha256": "42785d27c9a31e5bca8d5ceb6757b9a7a4adb702bd296c3adf7e0d3cfc55bd4d",
+      "uploaded": false
+    },
+    {
+      "bytes": 3010,
+      "path": "research/prime_m6_btn_leaf_20261222/REPORT.pdf",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9e/9ee1d398f04b47251098e74febf1ed4fda9bc7ac171bef0dcbe5568d0818ae78",
+      "sha256": "9ee1d398f04b47251098e74febf1ed4fda9bc7ac171bef0dcbe5568d0818ae78",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_btn_leaf_20261222/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-btn-leaf",
+  "status": "measured",
+  "summary": "Exact fixed-six exhaustive tensor leaf has Theta(r) candidate setup; no ECDLP gain claim",
+  "validation": "research/prime_m6_btn_leaf_20261222/audit.json"
+}

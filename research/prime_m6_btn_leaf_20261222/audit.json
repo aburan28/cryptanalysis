@@ -1,0 +1,33 @@
+{
+  "schema": "prime-m6-btn-leaf-audit/1",
+  "rows": [
+    {
+      "p": 4099,
+      "order": 4073,
+      "ordinary_trace": 27,
+      "six_sum_support": 439,
+      "support_sha256": "a539c9cc4c5d5d49848dd3a0bb5b47b0dca06a51993fc458e9c22ecf8896a4b6"
+    },
+    {
+      "p": 65519,
+      "order": 65831,
+      "ordinary_trace": -311,
+      "six_sum_support": 11480,
+      "support_sha256": "60f661a988293ffa6ffa2309ee33e8f6fe20e045f7624aa27fbdd6e0d8bff54b"
+    },
+    {
+      "p": 131071,
+      "order": 131009,
+      "ordinary_trace": 63,
+      "six_sum_support": 24255,
+      "support_sha256": "952e0792cbf4226c67f4e85dc9a66b86a25636e28746a03df6d8494193b186a4"
+    },
+    {
+      "p": 524287,
+      "order": 524497,
+      "ordinary_trace": -209,
+      "six_sum_support": 117433,
+      "support_sha256": "bbc8fc51c86131624eb7837bd584ed736fd1787a51bb21257a232876052b5879"
+    }
+  ]
+}
