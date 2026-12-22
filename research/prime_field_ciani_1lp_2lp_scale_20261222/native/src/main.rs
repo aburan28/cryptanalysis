@@ -121,6 +121,13 @@ fn main() {
         .and_then(|i| args.get(i + 1))
         .map(String::as_str)
         .unwrap_or("../results/measurements.json");
+    let max_q: u64 = args
+        .iter()
+        .position(|s| s == "--max-q")
+        .and_then(|i| args.get(i + 1))
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(127);
+    let active_primes: Vec<u64> = PRIMES.iter().copied().filter(|&p| p <= max_q).collect();
 
     // 1. Planted positive control (q = 31, x_secret = 7)
     let (pc_curve, pc_meta, pc_g) = select_ordinary_curve_fq3(31, CURVE_SEED);
@@ -176,7 +183,7 @@ fn main() {
     );
     println!("{}", "-".repeat(120));
 
-    for &q in &PRIMES {
+    for &q in &active_primes {
         let (curve, meta, g) = select_ordinary_curve_fq3(q, CURVE_SEED);
         let mut mean_full_fpm = 0.0;
         let mut mean_1lp_fpm = 0.0;
@@ -282,7 +289,7 @@ fn main() {
         log_s3.push(mean_s3_fpm.log2());
         log_rho.push(mean_rho_fpm.log2());
 
-        if q == *PRIMES.last().unwrap() {
+        if q == *active_primes.last().unwrap() {
             largest_summary = (
                 q,
                 mean_full_fpm as u64,
