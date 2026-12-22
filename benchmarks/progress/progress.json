@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0622Z-prime-fq2-fq3-descent-rho",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,181 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 0.5777,
+      "latest": 0.5777,
+      "latest_derived": {},
+      "metric": "arm1_weil_ols_slope",
+      "points": [
+        {
+          "commit": "3832bae7e263",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 6,
+          "record": "20261222T0622Z-prime-fq2-fq3-descent-rho",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.4214,
+            0.7339
+          ],
+          "summary": "FQ2-FQ3-DESCENT-VS-RHO-20261222: FALSIFIED against cyclefree_pollard_rho (both arms slower in cold FPM and OLS upper 95% CI >= 0.50); Arm 1 Weil beats native S_3 up to 5.02x (q=331), Arm 2 fast-routed Ciani beats native S_3 up to 7.17x (q=47) with 6151 routing FPM at q=31.",
+          "value": 0.5777
+        }
+      ],
+      "problem": "prime_fq2_fq3_descent_rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 5.0244,
+      "latest": 5.0244,
+      "latest_derived": {},
+      "metric": "arm1_weil_vs_native_q331",
+      "points": [
+        {
+          "commit": "3832bae7e263",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0622Z-prime-fq2-fq3-descent-rho",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FQ2-FQ3-DESCENT-VS-RHO-20261222: FALSIFIED against cyclefree_pollard_rho (both arms slower in cold FPM and OLS upper 95% CI >= 0.50); Arm 1 Weil beats native S_3 up to 5.02x (q=331), Arm 2 fast-routed Ciani beats native S_3 up to 7.17x (q=47) with 6151 routing FPM at q=31.",
+          "value": 5.0244
+        }
+      ],
+      "problem": "prime_fq2_fq3_descent_rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.0764,
+      "latest": 0.0764,
+      "latest_derived": {
+        "value_over_reference": 3e-06
+      },
+      "metric": "arm1_weil_vs_rho_q331",
+      "points": [
+        {
+          "commit": "3832bae7e263",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 3e-06
+          },
+          "n": null,
+          "record": "20261222T0622Z-prime-fq2-fq3-descent-rho",
+          "reference": 28664.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "FQ2-FQ3-DESCENT-VS-RHO-20261222: FALSIFIED against cyclefree_pollard_rho (both arms slower in cold FPM and OLS upper 95% CI >= 0.50); Arm 1 Weil beats native S_3 up to 5.02x (q=331), Arm 2 fast-routed Ciani beats native S_3 up to 7.17x (q=47) with 6151 routing FPM at q=31.",
+          "value": 0.0764
+        }
+      ],
+      "problem": "prime_fq2_fq3_descent_rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.6851,
+      "latest": 0.6851,
+      "latest_derived": {},
+      "metric": "arm2_ciani_ols_slope",
+      "points": [
+        {
+          "commit": "3832bae7e263",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 6,
+          "record": "20261222T0622Z-prime-fq2-fq3-descent-rho",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.4142,
+            0.9561
+          ],
+          "summary": "FQ2-FQ3-DESCENT-VS-RHO-20261222: FALSIFIED against cyclefree_pollard_rho (both arms slower in cold FPM and OLS upper 95% CI >= 0.50); Arm 1 Weil beats native S_3 up to 5.02x (q=331), Arm 2 fast-routed Ciani beats native S_3 up to 7.17x (q=47) with 6151 routing FPM at q=31.",
+          "value": 0.6851
+        }
+      ],
+      "problem": "prime_fq2_fq3_descent_rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 7.1682,
+      "latest": 7.1682,
+      "latest_derived": {},
+      "metric": "arm2_ciani_vs_native_q47",
+      "points": [
+        {
+          "commit": "3832bae7e263",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0622Z-prime-fq2-fq3-descent-rho",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FQ2-FQ3-DESCENT-VS-RHO-20261222: FALSIFIED against cyclefree_pollard_rho (both arms slower in cold FPM and OLS upper 95% CI >= 0.50); Arm 1 Weil beats native S_3 up to 5.02x (q=331), Arm 2 fast-routed Ciani beats native S_3 up to 7.17x (q=47) with 6151 routing FPM at q=31.",
+          "value": 7.1682
+        }
+      ],
+      "problem": "prime_fq2_fq3_descent_rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.0524,
+      "latest": 0.0524,
+      "latest_derived": {
+        "value_over_reference": 1e-06
+      },
+      "metric": "arm2_ciani_vs_rho_q47",
+      "points": [
+        {
+          "commit": "3832bae7e263",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 1e-06
+          },
+          "n": null,
+          "record": "20261222T0622Z-prime-fq2-fq3-descent-rho",
+          "reference": 81464.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "FQ2-FQ3-DESCENT-VS-RHO-20261222: FALSIFIED against cyclefree_pollard_rho (both arms slower in cold FPM and OLS upper 95% CI >= 0.50); Arm 1 Weil beats native S_3 up to 5.02x (q=331), Arm 2 fast-routed Ciani beats native S_3 up to 7.17x (q=47) with 6151 routing FPM at q=31.",
+          "value": 0.0524
+        }
+      ],
+      "problem": "prime_fq2_fq3_descent_rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 6151.0,
+      "latest": 6151.0,
+      "latest_derived": {},
+      "metric": "arm2_route_fpm_q31",
+      "points": [
+        {
+          "commit": "3832bae7e263",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0622Z-prime-fq2-fq3-descent-rho",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FQ2-FQ3-DESCENT-VS-RHO-20261222: FALSIFIED against cyclefree_pollard_rho (both arms slower in cold FPM and OLS upper 95% CI >= 0.50); Arm 1 Weil beats native S_3 up to 5.02x (q=331), Arm 2 fast-routed Ciani beats native S_3 up to 7.17x (q=47) with 6151 routing FPM at q=31.",
+          "value": 6151.0
+        }
+      ],
+      "problem": "prime_fq2_fq3_descent_rho",
+      "unit": "fmul"
     },
     {
       "better": "neutral",
