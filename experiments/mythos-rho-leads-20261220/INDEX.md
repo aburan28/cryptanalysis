@@ -113,9 +113,13 @@ anyway so the whole non-dead corpus has a home.
 - **G42 executed 2026-12-21: atlas unlocked without KEY** — 206 plaintext atlas leads
   swept; 93 covered by the heatmap corpus (the "93-lead" figure of goals.json G4.2),
   113 atlas-only (77 open_*), documented in `G42-atlas-key-sweep/ATLAS_SWEEP.md`.
-- **C4 scoped 2026-12-21: blocked on unpreserved relation matrices** — the 16-24-bit
-  relation sets exist only as cost summaries; regeneration path named in
-  `C4-subexp3-correlated-la/RESULT.md`.
+- **C4 killed 2026-12-22: relation matrix is Erdős–Rényi-like, no sub-quadratic LA** —
+  the regenerated 16-24-bit relation matrices (n=17/19/23) were driven through
+  structured-Gaussian elimination and Wiedemann (the repo's own factory engines)
+  against a shape-matched random null; all six real cells landed in [0.8, 1.25] ×
+  null with both engines solving real and null to full rank, and a decoupled
+  structured control was detected outside the band on every rung — the
+  pre-registered falsifier is met. `C4-subexp3-correlated-la/RESULT.md`.
 - **L2 executed 2026-12-21**: paired HornerQuad/QuotDiv report under identical
   conditions; verdict/nsol/qdim agreement on all completed cells (see its RESULT.md).
 - **C1 desk-verified 2026-12-21: obstruction named** — the lifting/xedni height gap
@@ -130,7 +134,7 @@ anyway so the whole non-dead corpus has a home.
 - G0 closed negative for the documented lead family (2026-12-13, `CLOSURE.md`); reopen
   paths are experiments A1 (|V|=2^18 cell), A3/A4 (memory-blocked cells),
   G42 (atlas KEY — now resolved). A2's CM route is now measured closed at 131 bits too.
-- Immediately runnable on this box: C4/C5 recorded kill screens (C5 closed; C4 scoped),
+- Immediately runnable on this box: C4/C5 recorded kill screens (C5 closed; C4 killed),
   L2, C1, C2, B4 (all executed/desk-verified above). B1's Lean division-step gap
   (recorded gap 1) is closed in crypto-lean — `normalForm_division_step` +
   `curveIdeal_monic`, crypto-lean PR #56, audited 13 theorems / 0 failing / 0 trusted;

@@ -4,7 +4,7 @@
 disposition "[proposed; toy compute] probe 3; expected closure")
 **Program**: mythos rho-parity (`mythos-run-rho/`)
 **Converted**: 2026-12-20
-**Status**: `unexamined`
+**Status**: `killed` (2026-12-22; kill screen met the pre-registered falsifier — see RESULT.md)
 
 ## Claim
 
