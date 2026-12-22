@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "codex/prime-m6-polynomial-graph-20261222",
+  "branch_key": "codex__prime-m6-polynomial-graph-20261222",
+  "head": "2727d6b2651c6fbf5d9ef0940f3356fcb5a97e46",
+  "upstream": "upstream/codex/prime-m6-polynomial-graph-20261222",
+  "unpushed_commits": 1,
+  "worktree": "/Users/adamburan/.codex/worktrees/prime-m6-polynomial-graph/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261222T175835Z",
+  "stamp": "20261222T175835Z-2727d6b2651c",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-polynomial-graph-20261222:snapshots/20261222T175835Z-2727d6b2651c/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__prime-m6-polynomial-graph-20261222/20261222T175835Z-2727d6b2651c",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-polynomial-graph-20261222:snapshots/20261222T175835Z-2727d6b2651c/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__prime-m6-polynomial-graph-20261222"
+  }
+}
