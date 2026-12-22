@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0415Z-prime-banded-2core-colg",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,141 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 7614.85,
+      "latest": 7614.85,
+      "latest_derived": {},
+      "metric": "part_a_b1024_m3_cold_trials_2core_colg",
+      "points": [
+        {
+          "commit": "4c0adc363ba2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261222T0415Z-prime-banded-2core-colg",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            7087.0,
+            8017.0
+          ],
+          "summary": "BANDED-2CORE-COLG-PIVOT-20261221: streaming 2-core col_G-pivot stopping cuts cold Pure-IC trials by 2.23x-9.71x across |B| in {256..4096} (200/200 exact; min 2.68x at |B|>=1024), while G33-010 cold banded filters (40.4x-1749.8x rho) and known-RHS recurrence menus (1.52x-10.87x rho in FPM) remain strictly above matched Pollard rho across all 36 cold cells [pcc:unverified].",
+          "value": 7614.85
+        }
+      ],
+      "problem": "prime_banded_2core_colg",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 15006.15,
+      "latest": 15006.15,
+      "latest_derived": {},
+      "metric": "part_a_b4096_m2_cold_trials_2core_colg",
+      "points": [
+        {
+          "commit": "4c0adc363ba2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261222T0415Z-prime-banded-2core-colg",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            5353.0,
+            18297.0
+          ],
+          "summary": "BANDED-2CORE-COLG-PIVOT-20261221: streaming 2-core col_G-pivot stopping cuts cold Pure-IC trials by 2.23x-9.71x across |B| in {256..4096} (200/200 exact; min 2.68x at |B|>=1024), while G33-010 cold banded filters (40.4x-1749.8x rho) and known-RHS recurrence menus (1.52x-10.87x rho in FPM) remain strictly above matched Pollard rho across all 36 cold cells [pcc:unverified].",
+          "value": 15006.15
+        }
+      ],
+      "problem": "prime_banded_2core_colg",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 30190.4,
+      "latest": 30190.4,
+      "latest_derived": {},
+      "metric": "part_a_b4096_m3_cold_trials_2core_colg",
+      "points": [
+        {
+          "commit": "4c0adc363ba2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261222T0415Z-prime-banded-2core-colg",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            29305.0,
+            31832.0
+          ],
+          "summary": "BANDED-2CORE-COLG-PIVOT-20261221: streaming 2-core col_G-pivot stopping cuts cold Pure-IC trials by 2.23x-9.71x across |B| in {256..4096} (200/200 exact; min 2.68x at |B|>=1024), while G33-010 cold banded filters (40.4x-1749.8x rho) and known-RHS recurrence menus (1.52x-10.87x rho in FPM) remain strictly above matched Pollard rho across all 36 cold cells [pcc:unverified].",
+          "value": 30190.4
+        }
+      ],
+      "problem": "prime_banded_2core_colg",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 32158.62,
+      "latest": 32158.62,
+      "latest_derived": {
+        "value_over_reference": 2.203493
+      },
+      "metric": "part_b_p1048583_b256_known_rhs_handle_total_fpm",
+      "points": [
+        {
+          "commit": "4c0adc363ba2",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 2.203493
+          },
+          "n": 8,
+          "record": "20261222T0415Z-prime-banded-2core-colg",
+          "reference": 14594.38,
+          "reference_kind": "matched_rho",
+          "spread": [
+            11852.0,
+            50608.0
+          ],
+          "summary": "BANDED-2CORE-COLG-PIVOT-20261221: streaming 2-core col_G-pivot stopping cuts cold Pure-IC trials by 2.23x-9.71x across |B| in {256..4096} (200/200 exact; min 2.68x at |B|>=1024), while G33-010 cold banded filters (40.4x-1749.8x rho) and known-RHS recurrence menus (1.52x-10.87x rho in FPM) remain strictly above matched Pollard rho across all 36 cold cells [pcc:unverified].",
+          "value": 32158.62
+        }
+      ],
+      "problem": "prime_banded_2core_colg",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 25536724.12,
+      "latest": 25536724.12,
+      "latest_derived": {
+        "value_over_reference": 1749.764233
+      },
+      "metric": "part_b_p1048583_b256_windowed_banded_w8_total_fpm",
+      "points": [
+        {
+          "commit": "4c0adc363ba2",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 1749.764233
+          },
+          "n": 8,
+          "record": "20261222T0415Z-prime-banded-2core-colg",
+          "reference": 14594.38,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "BANDED-2CORE-COLG-PIVOT-20261221: streaming 2-core col_G-pivot stopping cuts cold Pure-IC trials by 2.23x-9.71x across |B| in {256..4096} (200/200 exact; min 2.68x at |B|>=1024), while G33-010 cold banded filters (40.4x-1749.8x rho) and known-RHS recurrence menus (1.52x-10.87x rho in FPM) remain strictly above matched Pollard rho across all 36 cold cells [pcc:unverified].",
+          "value": 25536724.12
+        }
+      ],
+      "problem": "prime_banded_2core_colg",
+      "unit": "count"
     },
     {
       "better": "neutral",
