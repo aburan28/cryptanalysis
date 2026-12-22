@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0419Z-prime-l2-tropical-staircase-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6768,6 +6768,98 @@
       ],
       "problem": "ic:m31-pair-root-index",
       "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "best_tropical_vs_uniform_macaulay_cols_ratio_m2_t3_6",
+      "points": [
+        {
+          "commit": "57e2117ecf43",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T0419Z-prime-l2-tropical-staircase-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Executed L2-STAIRCASE-SLOPE-20261221 across 32 Kummer/Semaev instances (p in {12289, 40961}, m=2 at t=2..6, m=3 at t=2..4, planted & random) x 35 tropical weight schedules (1,120 exact pure-Rust weighted quotient-Macaulay solves) + 7 msolve 0.11.0 schedules (224 first-GB runs), core Lean 4 TropicalInitial.lean (0 sorry, standard axioms), and Otto lab (35 entries, otto audit --reverify clean). Falsifier did not fire (1.0000x of degrevlex at m=2 across t=3..6); P1 confirmed (1,120/1,120 exact 2^{mt} tower staircase and CRT closure parity); P2 confirmed at m=2 (exact 4.0000x >= 3.5x per level) and missed 12x at m=3 (8.0000x-13.1208x per level, anchored at the true 2^3=8.0000x Kummer staircase floor) [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "ic:prime-l2-tropical-staircase",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.545455,
+      "latest": 0.545455,
+      "latest_derived": {},
+      "metric": "best_tropical_vs_uniform_macaulay_cols_ratio_m3_t2_4",
+      "points": [
+        {
+          "commit": "57e2117ecf43",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 12,
+          "record": "20261222T0419Z-prime-l2-tropical-staircase-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Executed L2-STAIRCASE-SLOPE-20261221 across 32 Kummer/Semaev instances (p in {12289, 40961}, m=2 at t=2..6, m=3 at t=2..4, planted & random) x 35 tropical weight schedules (1,120 exact pure-Rust weighted quotient-Macaulay solves) + 7 msolve 0.11.0 schedules (224 first-GB runs), core Lean 4 TropicalInitial.lean (0 sorry, standard axioms), and Otto lab (35 entries, otto audit --reverify clean). Falsifier did not fire (1.0000x of degrevlex at m=2 across t=3..6); P1 confirmed (1,120/1,120 exact 2^{mt} tower staircase and CRT closure parity); P2 confirmed at m=2 (exact 4.0000x >= 3.5x per level) and missed 12x at m=3 (8.0000x-13.1208x per level, anchored at the true 2^3=8.0000x Kummer staircase floor) [pcc:unverified].",
+          "value": 0.545455
+        }
+      ],
+      "problem": "ic:prime-l2-tropical-staircase",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 4.0,
+      "latest": 4.0,
+      "latest_derived": {},
+      "metric": "min_per_level_macaulay_cols_step_ratio_m2",
+      "points": [
+        {
+          "commit": "57e2117ecf43",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T0419Z-prime-l2-tropical-staircase-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Executed L2-STAIRCASE-SLOPE-20261221 across 32 Kummer/Semaev instances (p in {12289, 40961}, m=2 at t=2..6, m=3 at t=2..4, planted & random) x 35 tropical weight schedules (1,120 exact pure-Rust weighted quotient-Macaulay solves) + 7 msolve 0.11.0 schedules (224 first-GB runs), core Lean 4 TropicalInitial.lean (0 sorry, standard axioms), and Otto lab (35 entries, otto audit --reverify clean). Falsifier did not fire (1.0000x of degrevlex at m=2 across t=3..6); P1 confirmed (1,120/1,120 exact 2^{mt} tower staircase and CRT closure parity); P2 confirmed at m=2 (exact 4.0000x >= 3.5x per level) and missed 12x at m=3 (8.0000x-13.1208x per level, anchored at the true 2^3=8.0000x Kummer staircase floor) [pcc:unverified].",
+          "value": 4.0
+        }
+      ],
+      "problem": "ic:prime-l2-tropical-staircase",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 8.0,
+      "latest": 8.0,
+      "latest_derived": {},
+      "metric": "min_per_level_macaulay_cols_step_ratio_m3",
+      "points": [
+        {
+          "commit": "57e2117ecf43",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 8,
+          "record": "20261222T0419Z-prime-l2-tropical-staircase-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Executed L2-STAIRCASE-SLOPE-20261221 across 32 Kummer/Semaev instances (p in {12289, 40961}, m=2 at t=2..6, m=3 at t=2..4, planted & random) x 35 tropical weight schedules (1,120 exact pure-Rust weighted quotient-Macaulay solves) + 7 msolve 0.11.0 schedules (224 first-GB runs), core Lean 4 TropicalInitial.lean (0 sorry, standard axioms), and Otto lab (35 entries, otto audit --reverify clean). Falsifier did not fire (1.0000x of degrevlex at m=2 across t=3..6); P1 confirmed (1,120/1,120 exact 2^{mt} tower staircase and CRT closure parity); P2 confirmed at m=2 (exact 4.0000x >= 3.5x per level) and missed 12x at m=3 (8.0000x-13.1208x per level, anchored at the true 2^3=8.0000x Kummer staircase floor) [pcc:unverified].",
+          "value": 8.0
+        }
+      ],
+      "problem": "ic:prime-l2-tropical-staircase",
+      "unit": "ratio"
     },
     {
       "better": "higher",
