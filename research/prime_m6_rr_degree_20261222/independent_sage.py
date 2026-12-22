@@ -74,9 +74,15 @@ for cfg in panel["curves"]:
         KW=matrix(F,witness_rows).right_kernel()
         KN=matrix(F,nonwitness_rows).right_kernel()
         assert KW.dimension()==d-7 and KN.dimension()==d-7
+        outside=next(i for i in range(n) if i not in witness)
+        extra=matrix(F,witness_rows+[phi(base[outside],d)])
         if d==8:
             assert int(KW.basis()[0][-1])==0  # witness is in L(7O)
             assert int(KN.basis()[0][-1])!=0  # nonwitness needs degree 8
+            assert extra.right_kernel().dimension()==0
+        else:
+            assert extra.right_kernel().dimension()==1
+            assert len({int(P[0]) for P in base})==n
         for k in range(1,6):
             for pins in combinations(witness,k):
                 A=matrix(F,[phi(-q,d)]+[phi(base[i],d) for i in pins])
@@ -84,9 +90,12 @@ for cfg in panel["curves"]:
             T=sum(p**j for j in range(d-k-1))
             U=sum(p**j for j in range(d-7))
             assert U*p**(6-k)<T
+            inside_pairs=int(binomial(6,k))*U
+            outside_one_pairs=(int(binomial(6,k-1))*(n-6) if d==9 else 0)
             out=dict(p=p,r=r,n=n,d=d,k=k,eligible_words=eligible_words,w_q=wq,
-                     yield_upper_num=eligible_words*int(binomial(6,k))*U,
+                     inside_witness_pairs=inside_pairs,outside_one_pairs=outside_one_pairs,
+                     yield_upper_num=eligible_words*(inside_pairs+outside_one_pairs),
                      yield_upper_den=r*int(binomial(n,k))*T,
-                     is_exact=(d==8),pin_nullity=d-k-1,witness_nullity=d-7,
+                     is_exact=True,pin_nullity=d-k-1,witness_nullity=d-7,
                      nonwitness_nullity=d-7)
             print(json.dumps(out,sort_keys=True))

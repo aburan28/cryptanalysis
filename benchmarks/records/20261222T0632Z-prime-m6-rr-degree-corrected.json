@@ -1,0 +1,77 @@
+{
+  "branch": "research/prime-m6-rr-degree-20261222",
+  "closed_utc": "2026-12-22T06:34:46+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "python3 research/prime_m6_rr_degree_20261222/harness.py > research/prime_m6_rr_degree_20261222/results_v2.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T06:32:54+00:00",
+      "wall_s": 2.578
+    }
+  ],
+  "commit": "4a07057e9b39842fdf28a0da0780526471d27626",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T06:32:46+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_rr_degree_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0632Z-prime-m6-rr-degree-corrected",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 30,
+      "name": "largest-rung-d9-k5-corrected-exact-p-rel",
+      "note": "Corrected full-group d9,k5 probability includes one pin outside witness; no attack performance",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 9.092242836469414e-11
+    }
+  ],
+  "problem": "kernel:prime_m6_rr_degree_corrected",
+  "raw": [
+    {
+      "bytes": 54608,
+      "path": "research/prime_m6_rr_degree_20261222/results_v2.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c3/c36278b896c49c0422c3884c7034b0b8c80c7b5a730ba550aa92a7dc97463ad8",
+      "sha256": "c36278b896c49c0422c3884c7034b0b8c80c7b5a730ba550aa92a7dc97463ad8",
+      "uploaded": false
+    },
+    {
+      "bytes": 12036,
+      "path": "research/prime_m6_rr_degree_20261222/sage_audit_v2.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/35/350d08c2017ee34e10d179bced053c1b0c1528cd012543eefb610e9efdfea61b",
+      "sha256": "350d08c2017ee34e10d179bced053c1b0c1528cd012543eefb610e9efdfea61b",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_rr_degree_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_rr_degree_20261222/yield_gate.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-rr-degree-corrected",
+  "status": "measured",
+  "summary": "Corrected degree-nine RR outside-witness pin incidence",
+  "validation": "research/prime_m6_rr_degree_20261222/sage_audit_v2.jsonl"
+}

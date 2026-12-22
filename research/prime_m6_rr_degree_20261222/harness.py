@@ -165,7 +165,9 @@ def main():
             if witnesses>1: multiple_witness_draws+=1
         T=projective_count(p,d-k-1)
         U=projective_count(p,d-7)
-        numerator=M*math.comb(6,k)*U
+        inside_pairs=math.comb(6,k)*U
+        outside_one_pairs=(math.comb(6,k-1)*(N-6) if d==9 else 0)
+        numerator=M*(inside_pairs+outside_one_pairs)
         denominator=r*math.comb(N,k)*T
         prob_upper=numerator/denominator
         assert U*p**(6-k)<T
@@ -173,7 +175,9 @@ def main():
                  eligible_words=M,w_q=W,projective_conditioned=str(T),
                  projective_witness=str(U),yield_upper_num=numerator,
                  yield_upper_den=denominator,p_rel_upper=prob_upper,
-                 is_exact=(d==8),fixed_q_upper=W*math.comb(6,k)*U/(math.comb(N,k)*T),
+                 is_exact=True,inside_witness_pairs=inside_pairs,
+                 outside_one_pairs=outside_one_pairs,
+                 fixed_q_upper=W*(inside_pairs+outside_one_pairs)/(math.comb(N,k)*T),
                  optimistic_n_trials_floor=N/prob_upper,
                  optimistic_over_sqrt_r_floor=N/prob_upper/math.sqrt(r),
                  trial_ops=ops.record(),mean_fp_msa=(ops.m+ops.s+ops.a)/DRAWS,
