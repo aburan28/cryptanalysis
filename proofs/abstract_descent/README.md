@@ -1,5 +1,7 @@
 # What forces the quadratic obstruction?
 
+For draft #3010, see the consolidated [periods theorem and proof guide](THEOREM.md).
+
 [pcc:unverified] Proof review for [#2981](https://github.com/isogeny-labs/cryptanalysis/pull/2981).
 The [#2979 index](https://github.com/isogeny-labs/cryptanalysis/blob/5a32180b5fd8e7d55c2f381d52537d69f6b5b4cc/tools/p224_evidence/README.md)
 locates the historical inputs. Its offline comparison matched four snapshots
