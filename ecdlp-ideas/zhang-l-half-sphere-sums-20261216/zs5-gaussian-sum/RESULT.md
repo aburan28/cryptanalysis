@@ -279,3 +279,67 @@ implementation of the paper's algorithm as written; whether a different
 route (a better closest-vector oracle, Elkies-Kieffer-style evaluation at the
 `d` of interest, or restructuring A.4 to avoid `4^s` Gram entries) can reach
 the `2^20` target is untested here.
+
+## Red-team review and corrections applied (2026-12-22, main session, post-outcome)
+
+An independent red-team review (`REVIEW.md`, findings C1-C13) returned
+"kill holds with corrections". The frozen artifacts above are unchanged; this
+section records the corrected reading. Every statement here is
+`[pcc:unverified]`.
+
+1. **Outcome restated (C1, C4, C8).** The result is: for the Appendix A.4
+   recursion as written, at `s = 1..3`, the counted constant is about 6.2 bits
+   per unit `s` over a floor of 4.16 bits per unit `s` that follows from the
+   paper's own counts with no fit (`2^s (2^(s+1) - 1)` T-calls per level, each
+   over `2^(2s+1)` half translates, one operation per translate: 5.58, 9.81,
+   13.91 bits at `s = 1, 2, 3`, 42.0 bits at `s = 10`). The registered
+   acceptance `c <= 2` is therefore excluded by construction, not only by the
+   measurement. The model option's own kill wording ("growth consistent with
+   `(s+1)^(s+1)` or above on the ladder `s = 2..12`") is NOT claimed: the
+   ladder is partial (`s = 1..3`), and the `(s+1)^(s+1)` comparator is a
+   formula in no stated unit.
+2. **Extrapolations withdrawn (C3).** The figures `2^73` per level at
+   `s = 10`, "35 and 53 bits above", and "about 12 hours for `s = 4`" rest on
+   three distinct `s` values with a significant lack of fit (F(1,15) = 25.5;
+   increments 6.37 then 5.96 bits) and on the mapping `s = d`, which the paper
+   does not give (its routine runs on `s + 2d(1 + 2l)` variables, Section 9.4
+   and Lemma 9.2). They are replaced by the derived floor above. The repo's
+   four-sizes rule is not met by this ladder.
+3. **Incumbent unpriced (C2).** `(d+1)^(d+1)` is the model's comparator, not a
+   quantity in the paper, and it has no unit. The in-repo direct sum is
+   counted in the same rows (`direct_count`) but not priced in ring
+   operations per point here; no external theta evaluator is installed in
+   this runtime. Open.
+4. **Instrument identity and replay (C6, C7).** The committed source
+   `suite/src/cryptanalysis/zhang_gaussian_sum.rs` has sha256
+   `8acf70c43f287a54069d69eb879aedf7a969f560c673a00e7ee61195e0d937e2`, the
+   example `suite/examples/zhang_gaussian_sum.rs`
+   `fc097a09598bad5282f483c90bc5b40e7d45ad260803e902bfff36270d5e8ee9`, the
+   rebuilt binary
+   `47a1ff446fe39b24634f91b66b3213cef7db620bb8153f840fbc3252eadc121c`, and
+   `PROTOCOL.md` as committed
+   `a0c57ec05558e85b71bfdb367558d7d1a40bf71ce1a3badc01d4b823e74e523b`. All 12
+   cells with `s <= 2` were re-run under that binary by the main session
+   (`replay-s-le-2-final-binary.jsonl`): every field except `wall_ms` and
+   `commit` is identical to the frozen rows (12 compared, 0 differing). The
+   `s = 3` cells were not replayed (about 25 minutes each). The post-outcome
+   protocol amendments listed at the end of `PROTOCOL.md` stand as written;
+   the one of substance (standard-error interval to a 95 percent Student
+   interval) widens the interval and does not change the kill decision.
+5. **Limitation outside the frozen range (C5).** The reviewer's probes report
+   silent wrong values for `eps <= 2^-11` (relative error 1.0 in 8 of 12
+   runs at `s = 1`, 0.56 at `s = 2`, `eps = 2^-12`), unaffected by extra
+   guard bits. The frozen cells (`eps = 2^-2, 2^-4`) are inside the range
+   where direct enumeration agrees; the instrument must not be used below
+   `eps = 2^-10` until this is diagnosed. Recorded in
+   `problems/zhang-zs5-gaussian-sum-ladder-and-precision.md`.
+6. **Layer B wording (C9).** Layer B applies the paper's closed-form counts
+   with norm-ball pruning; "enumerated" overstates it. H1 was decidable by
+   hand and H0 is arithmetic. The rows stand as a counted table.
+7. **Precision sentence (C10).** "Counts depend on precision only through J"
+   is wrong as stated: absolute ring operations grow 1.7-1.8x from
+   `P = 16` to `P = 160` in the reviewer's sweep, while the slope in `s`
+   stays 6.34-6.42. The slope is precision-neutral; the intercept is not.
+8. **Not done here.** The sampled T-call ladder at `s = 4, 5` (about 7
+   minutes) and the direct-arm pricing are left as the next discriminating
+   steps in the problems record.
