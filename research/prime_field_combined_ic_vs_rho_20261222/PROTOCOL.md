@@ -14,15 +14,15 @@ Across prior verified experiments in this workstream, four constant-factor speed
 3. PR `#3273` (`lp1_2core`): single-large-prime (`1LP`, `|L_1| = 4B`) enrichment stacked on `2`-core `col_G`-pivot (`12.9x-75.5x` additional trial cut at `m = 2` `[pcc:unverified]`).
 4. PRs `#3290`/`#3293` (`best_of_2_shared_pm`): shared-inversion `(P + R, P - R)` cycle-free DP Pollard rho (`0.864x` wall `ns/solve`, `0.760x` `ops30/solve` at `W = 16` `[pcc:unverified]`).
 
-This experiment runs a **single end-to-end head-to-head cold DLP benchmark** combining our best verified IC stack (`ic_combined_2core_lp1_m2`) against baseline full-rank IC (`ic_baseline_fullrank_m2`), plain batched DP rho (`rho_plain_dp_w16`), and shared-inversion best-of-2 DP rho (`rho_bestof2_shared_pm_w16`) on identical prime-order curves and blind targets `[x_secret]G = Q`.
+This experiment runs a **single end-to-end head-to-head cold DLP benchmark** combining our best prior IC stack (`ic_combined_2core_lp1_m2`) against baseline full-rank IC (`ic_baseline_fullrank_m2`), plain batched DP rho (`rho_plain_dp_w16`), and shared-inversion best-of-2 DP rho (`rho_bestof2_shared_pm_w16`) on identical prime-order curves and blind targets `[x_secret]G = Q` `[pcc:unverified]`.
 
 We measure BOTH:
 - **Charged `F_p + F_r` operations** under inversion weights `inv_w in {10, 30}` (`ops10`, `ops30`), AND
 - **Real single-thread wall-clock time** (`ms/solve`).
 
 We compute:
-- Exact multiplicative speedup of `ic_combined_2core_lp1_m2` over `ic_baseline_fullrank_m2`,
-- Exact multiplicative speedup of `rho_bestof2_shared_pm_w16` over `rho_plain_dp_w16`,
+- Exact multiplicative speedup of `ic_combined_2core_lp1_m2` over `ic_baseline_fullrank_m2` `[pcc:unverified]`,
+- Exact multiplicative speedup of `rho_bestof2_shared_pm_w16` over `rho_plain_dp_w16` `[pcc:unverified]`,
 - The gap ratio `ic_combined_2core_lp1_m2 / rho_bestof2_shared_pm_w16` across `p` (`16 -> 22` bits),
 - OLS log-log scaling slopes against `log_2(r)` with `95%` bootstrap confidence intervals (`2000` resamples),
 - `100%` exact blind recovery (`[x_cand]G == Q`), and
@@ -46,7 +46,7 @@ Four non-anomalous prime-order short-Weierstrass curves `E/F_p : y^2 = x^3 + A x
 - **Factor base `F`:** first `B_fb = round(p^{1/3})` valid canonical curve points `P_j = (x_j, min(y_j, p - y_j))` with `x_j >= 1`.
 - **Large-prime pool `L_1`:** next `|L_1| = 4 * B_fb` valid canonical curve points immediately following `F` in `x`-order.
 - **Targets:** `20` blind scalars `x_secret in [2, r - 2]` per curve (`80` distinct targets total, shared across all four solvers).
-- **Blindness:** every solver receives only `(E, G, Q)` where `Q = [x_secret]G`, never `x_secret`. Every returned `x_cand` is verified by checking `[x_cand]G == Q`.
+- **Blindness:** every solver receives only `(E, G, Q)` where `Q = [x_secret]G`, never `x_secret`. Every returned `x_cand` is checked against `[x_cand]G == Q` `[pcc:unverified]`.
 
 ## 4. Four End-to-End Cold DLP Solvers
 
@@ -68,7 +68,7 @@ For each solve:
 - `ops30 = fp_ops_inv30 + fr_ops_inv30 + table_ops`
 - `wall_ms`: single-thread monotonic elapsed wall time in milliseconds per solve.
 - `trials` (IC arms) or `steps` (rho arms).
-- `verified`: `1` iff `[x_cand]G == Q`.
+- `verified`: `1` iff `[x_cand]G == Q` `[pcc:unverified]`.
 
 ## 6. Pre-registered Falsifier
 
