@@ -114,3 +114,18 @@ lookup). HW-6 numbers extrapolate the measured HW-4 acceptance rates
 Until (1) exists, further optimisation of the HW-2 campaign, the
 pair-table scan, or the LA phase cannot change the verdict: they
 optimise a 2^-97 hit rate.
+
+## Addendum (exact census, 2026-12-21)
+
+The HW-4 sampling estimate above is replaced by exact enumeration via
+`hamming_weight_factor_base` (`suite/examples/koblitz_hw_base_survey.rs`):
+
+- w <= 3: 2,795 distinct canonical orbits, **0** even-parity (w=3 adds
+  nothing, exactly). 20 s.
+- w <= 4: 89,440 distinct canonical orbits, 44,719 lifts, 22,269
+  subgroup reps -> **22,283 orbits, 5,838,146 signed points** (vs
+  sampled ~22,400 / ~5.9M). 830 s single-threaded.
+- w=2 reproduces the shipped profile exactly (14 / 3,668), pinned by
+  `hamming_weight_survey_two_matches_fixed_profile`; the fast ONB
+  canonicalisation is pinned against the BigUint code by
+  `fast_canonical_matches_biguint`.
