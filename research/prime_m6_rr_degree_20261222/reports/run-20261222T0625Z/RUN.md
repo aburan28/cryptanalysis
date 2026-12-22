@@ -1,0 +1,7 @@
+# Run 20261222T0625Z — degree-elevated RR gate
+
+The [protocol](../../PROTOCOL.md) froze at 2026-12-22T06:23:06Z UTC in commit `54244ebd8d`. Benchmark command started at 2026-12-22T06:26:03Z UTC on shared macOS 27.2 arm64 and exited zero after 2.544 s: `python3 research/prime_m6_rr_degree_20261222/harness.py > research/prime_m6_rr_degree_20261222/results.jsonl`. Independent replay used `sage -python research/prime_m6_rr_degree_20261222/independent_sage.py > research/prime_m6_rr_degree_20261222/sage_audit.jsonl`. Each of 40 cells had 1,024 draws. [pcc:unverified]
+
+SHA-256: [harness](../../harness.py) `4ccdb60da969c92719382004110ef297c4b451d5fd3b3277fbf9ff9cd1d8817c`; [results](../../results.jsonl) `2c97c614e2b90cd07d09e7d34dd646fdd08490044871b0b045df827c69639579`; [Sage source](../../independent_sage.py) `887dc47d05d760d5097005a7fcc19e8a1a537dafd8e9848ca588d4caabf206a5`; [Sage output](../../sage_audit.jsonl) `e3251e65bfde9cb0a042faa9c5591f84b079945481547fc1581b972613dcc79b`. All 40 formula/census rows agreed; all witness/conditioned kernel dimensions passed. Zero accepted six-sum hits is descriptive only. [pcc:unverified]
+
+The [benchmark record](../../../../benchmarks/records/20261222T0625Z-prime-m6-rr-degree-gate.json) pins command, host, raw hashes and the exact largest-rung probability. The checkpoint push/gate preceded the final run. No held-out target log, linear algebra, descent or matched rho measurement was performed because the optimistic exact component bound already failed. [pcc:unverified]

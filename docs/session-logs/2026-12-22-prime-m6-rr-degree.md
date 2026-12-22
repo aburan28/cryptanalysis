@@ -1,0 +1,3 @@
+# Prime m6 degree-elevated RR sampler — 2026-12-22 UTC
+
+Task T-14093, PR #3269. Uniform `L(dO)` sampling for `d>=8` and 1–5 pinned base points fails the exact/union natural-source yield gate: best optimistic N-row cost is Omega(r²) at k=5. The [report](../../research/prime_m6_rr_degree_20261222/REPORT.md), [negative ledger](../../research/prime_m6_rr_degree_20261222/NEGATIVE_RESULTS.md), frozen protocol, 40-cell harness and independent Sage audit retain the evidence. This is a scoped component negative with no ECDLP performance claim. Next: test a coordinate-computable nonuniform function distribution, charging its preparation and recovery. [pcc:unverified]
