@@ -1,0 +1,44 @@
+{
+  "branch": "codex/prime-m6-coordinate-character-20261222",
+  "closed_utc": null,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_coordinate_character_20261222/solve_controls.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T18:26:05+00:00",
+      "wall_s": 0.417
+    }
+  ],
+  "commit": "90cc152159cff403a9838f96b60a9dca6aca233a",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T18:25:58+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1825Z-coordinate-character-controls-20261222",
+  "metrics": [],
+  "problem": "prime-field-ecdlp-coordinate-character",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "coordinate-character-controls-20261222",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}
