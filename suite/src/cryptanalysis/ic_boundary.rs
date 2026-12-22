@@ -694,6 +694,69 @@ pub(crate) fn fast_map<V>(capacity: usize) -> FastMap<V> {
     HashMap::with_capacity_and_hasher(capacity, BuildHasherDefault::default())
 }
 
+/// Packed point → index.  Two representations:
+/// - `Direct`: the cached binary base arrives in column order with
+///   every abscissa below a bound, so every packed key `2(x+1)+sign`
+///   is below `2·(max_x+1)+1`.  A table indexed by the key replaces
+///   the hash map: the build is a store per point with no hashing, and
+///   every lookup — `index_of_key` and the direct `.get` callers — is
+///   one indexed load.  Absent is `usize::MAX`.
+/// - `Map`: the hash map every other builder uses, exactly as before.
+pub enum PointIndex {
+    Direct(Vec<usize>),
+    Map(FastMap<usize>),
+}
+
+impl PointIndex {
+    /// An empty index — the hash map, as every builder starts.
+    pub fn empty() -> Self {
+        PointIndex::Map(fast_map(0))
+    }
+
+    /// The index of the point with this key, if the base holds it.
+    pub fn get(&self, key: &u64) -> Option<&usize> {
+        match self {
+            PointIndex::Direct(t) => {
+                let k = *key as usize;
+                t.get(k).and_then(|v| {
+                    if *v == usize::MAX {
+                        None
+                    } else {
+                        Some(v)
+                    }
+                })
+            }
+            PointIndex::Map(m) => m.get(key),
+        }
+    }
+
+    pub fn contains_key(&self, key: &u64) -> bool {
+        match self {
+            PointIndex::Direct(t) => t
+                .get(*key as usize)
+                .is_some_and(|&v| v != usize::MAX),
+            PointIndex::Map(m) => m.contains_key(key),
+        }
+    }
+
+    /// Insert a key's index.  Only the hash-map builders use this; a
+    /// direct table is built wholesale at load.
+    pub fn insert(&mut self, key: u64, i: usize) {
+        match self {
+            PointIndex::Map(m) => {
+                m.insert(key, i);
+            }
+            PointIndex::Direct(_) => panic!("insert into a direct point index"),
+        }
+    }
+
+    /// Reset to an empty hash-map index (the test harness's rebuild
+    /// path pushes through `insert`).
+    pub fn clear(&mut self) {
+        *self = PointIndex::Map(fast_map(0));
+    }
+}
+
 // ── Modular arithmetic on u64 ──────────────────────────────────────
 
 /// `a·b mod m`.  When everything fits a word the product fits two, and
@@ -3891,7 +3954,7 @@ pub struct FactorBase<E> {
     /// Abscissa → indices of the points above it.
     pub x_index: XIndex,
     /// Packed point → index.
-    pub point_index: FastMap<usize>,
+    pub point_index: PointIndex,
     pub cost: PhaseCost,
     /// Subspace basis (single words) when the base is a linear subspace.
     pub subspace_basis: Option<Vec<u64>>,
@@ -3921,7 +3984,7 @@ impl<E: Copy> FactorBase<E> {
             description,
             abscissa_list: Vec::new(),
             x_index: XIndex::empty(),
-            point_index: fast_map(0),
+            point_index: PointIndex::empty(),
             cost: PhaseCost::default(),
             subspace_basis: None,
             affine_subspace: None,
@@ -4218,9 +4281,8 @@ fn load_cached_factor_base(
     // the indices stay ascending per abscissa either way, so the
     // index's contents — and everything downstream of it — are
     // identical.
-    if fb.points.len() <= u32::MAX as usize
-        && fb.points.windows(2).all(|w| w[0].x <= w[1].x)
-    {
+    let sorted = fb.points.windows(2).all(|w| w[0].x <= w[1].x);
+    if sorted && fb.points.len() <= u32::MAX as usize {
         let mut abscissae: Vec<u64> = Vec::new();
         let mut starts: Vec<u32> = Vec::new();
         let mut ends: Vec<u32> = Vec::new();
@@ -4244,9 +4306,33 @@ fn load_cached_factor_base(
             fb.x_index.entry(p.x).or_default().push(i);
         }
     }
-    fb.point_index = fast_map(fb.points.len());
-    for (i, p) in fb.points.iter().enumerate() {
-        fb.point_index.insert(p.pack(), i);
+    // Increment 59: the packed key is `2(x+1)+sign`, so when the points
+    // arrive sorted every key is below `2·(max_x+1)+1` — a bound the
+    // cached prefix-subspace bases sit far below.  A direct table
+    // indexed by the key then replaces the hash map: the build is a
+    // store per point with no hashing, and every lookup — the per-hit
+    // `index_of_key` and the direct `.get` callers — is one indexed
+    // load.  A base whose keys do not fit the cap keeps the hash map,
+    // and the contents are identical either way.
+    let max_key = if sorted && !fb.points.is_empty() {
+        fb.points[fb.points.len() - 1]
+            .x
+            .saturating_mul(2)
+            .saturating_add(3)
+    } else {
+        u64::MAX
+    };
+    if max_key < 1 << 20 {
+        let mut t = vec![usize::MAX; max_key as usize + 1];
+        for (i, p) in fb.points.iter().enumerate() {
+            t[p.pack() as usize] = i;
+        }
+        fb.point_index = PointIndex::Direct(t);
+    } else {
+        fb.point_index = PointIndex::empty();
+        for (i, p) in fb.points.iter().enumerate() {
+            fb.point_index.insert(p.pack(), i);
+        }
     }
     fb.abscissa_list = fb.x_index.sorted_keys();
     // Spot-check: recompute eight columns' points from the instance itself.
@@ -4468,7 +4554,7 @@ pub fn koblitz_factor_base(
                 .expect("base closed under negation")
         })
         .collect();
-    out.point_index = key_to_index;
+    out.point_index = PointIndex::Map(key_to_index);
     out.abscissae = out.x_index.len();
     out.abscissa_list = out.x_index.sorted_keys();
     out.columns = match fold {
