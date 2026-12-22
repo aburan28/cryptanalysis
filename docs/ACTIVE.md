@@ -314,7 +314,7 @@
 - [x] CT313 retain bounded failed-native capture bytes and separate SHA-bound refusal receipts (ChatGPT, started 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): four nonzero/timeout/overflow/spawn mocks, independent source-only failure receipt checker and four SHA tamper refusals; [source CI #45045972591](https://github.com/isogeny-labs/cryptanalysis/actions/runs/45045972591) passed at d1a31e2b. No native model execution, complete solver, authenticated S3 or PCC.
 
 ## Blocked / questions
-- SAC 2020 ECC2K-130 port (PR #4, 2026-12-21): focused Rust tests and `ca-icx` release build pass; required whole-suite clippy with `-D warnings` fails on 33 existing diagnostics outside the changed files. The port remains draft until that repository gate is cleared. No ECC2K-130 logarithm or faster relation oracle has been established. [pcc:unverified]
+- SAC 2020 ECC2K-130 port (PR #4, 2026-12-21): focused Rust tests and `ca-icx` release build pass; required whole-suite clippy with `-D warnings` fails on 33 existing diagnostics outside the changed files. Sampled Actions jobs on this PR and PR #3 fail with no runner or steps assigned; the cause is unavailable to this integration. The port remains draft. No ECC2K-130 logarithm or faster relation oracle has been established. [pcc:unverified]
 - pqbias (PR #2600, 2026-12-11): the Bouncy Castle driver is not built; fetching its jar from Maven Central was refused in the session. Owner: approve that download if the driver is wanted.
 
 - PR #2303 awaits the required PCC gate. The artifact-store download step received AWS `InvalidAccessKeyId` on this PR and also fails on the base commit. Restore the repository artifact-store credentials, then rerun the gate. [pcc:unverified]

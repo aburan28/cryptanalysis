@@ -301,6 +301,21 @@ pub struct ProjectedOrbitCensus {
     pub signed_points: usize,
 }
 
+/// Abscissa of `[4]P` from `x(P)` alone on a binary curve with `b != 0`.
+/// For `y²+xy=x³+a x²+b`, doubling has `x([2]P)=x²+b/x²`.
+/// `None` means `[4]P=O` (the input or intermediate double has x zero).
+pub fn cofactor_four_abscissa(
+    x: &F2mElement,
+    b: &F2mElement,
+    irr: &IrreduciblePoly,
+) -> Option<F2mElement> {
+    let double_x = |value: &F2mElement| {
+        let reciprocal = value.flt_inverse(irr)?;
+        Some(value.square(irr).add(&b.mul(&reciprocal.square(irr), irr)))
+    };
+    double_x(&double_x(x)?)
+}
+
 /// Census the cofactor-projected weight-at-most-three normal-basis domain.
 /// The construction applies `[4]` to each curve lift, then closes every
 /// resulting abscissa under Frobenius and counts its rational lifts.
@@ -315,26 +330,29 @@ pub fn projected_weight_three_orbit_census(
     let mut projected_orbits = BTreeMap::new();
     for coordinates in &candidates {
         let x = conversion.from_coordinates(coordinates)?;
-        for point in points_with_x(&curve.curve, &x) {
-            let BinaryPoint::Affine { x, .. } = curve.mul(&point, &curve.cofactor) else {
-                continue;
-            };
-            let start = x.clone();
-            let mut current = x;
-            let mut smallest = current.to_biguint();
-            let mut orbit_len = 0;
-            loop {
-                orbit_len += 1;
-                current = curve.frobenius_x(&current);
-                if current == start {
-                    break;
-                }
-                smallest = smallest.min(current.to_biguint());
+        if points_with_x(&curve.curve, &x).is_empty() {
+            continue;
+        }
+        let Some(projected_x) =
+            cofactor_four_abscissa(&x, &curve.curve.b, &curve.curve.irreducible)
+        else {
+            continue;
+        };
+        let start = projected_x.clone();
+        let mut current = projected_x;
+        let mut smallest = current.to_biguint();
+        let mut orbit_len = 0;
+        loop {
+            orbit_len += 1;
+            current = curve.frobenius_x(&current);
+            if current == start {
+                break;
             }
-            if let Some(previous) = projected_orbits.insert(smallest, orbit_len) {
-                if previous != orbit_len {
-                    return Err("inconsistent projected Frobenius orbit length".into());
-                }
+            smallest = smallest.min(current.to_biguint());
+        }
+        if let Some(previous) = projected_orbits.insert(smallest, orbit_len) {
+            if previous != orbit_len {
+                return Err("inconsistent projected Frobenius orbit length".into());
             }
         }
     }
@@ -469,9 +487,11 @@ pub fn projected_hamming_weight_two_factor_base(
     let mut projected_x = BTreeSet::new();
     for coordinates in weight_two_candidate_coordinates() {
         let x = conversion.from_coordinates(&coordinates)?;
-        for point in points_with_x(&curve.curve, &x) {
-            if let BinaryPoint::Affine { x, .. } = curve.mul(&point, &curve.cofactor) {
-                projected_x.insert(x.to_biguint());
+        if !points_with_x(&curve.curve, &x).is_empty() {
+            if let Some(projected) =
+                cofactor_four_abscissa(&x, &curve.curve.b, &curve.curve.irreducible)
+            {
+                projected_x.insert(projected.to_biguint());
             }
         }
     }
@@ -559,6 +579,25 @@ mod tests {
         assert!(base.signed_orbits.iter().all(|orbit| {
             curve.mul(&base.points[orbit[0]], &curve.subgroup_order) == BinaryPoint::Infinity
         }));
+    }
+
+    #[test]
+    fn cofactor_four_abscissa_matches_exact_group_doubling() {
+        let curve = curve().unwrap();
+        let conversion = CheckpointBasis::new().unwrap();
+        for coordinates in weight_two_candidate_coordinates() {
+            let x = conversion.from_coordinates(&coordinates).unwrap();
+            for point in points_with_x(&curve.curve, &x) {
+                let expected = match curve.mul(&point, &curve.cofactor) {
+                    BinaryPoint::Infinity => None,
+                    BinaryPoint::Affine { x, .. } => Some(x),
+                };
+                assert_eq!(
+                    cofactor_four_abscissa(&x, &curve.curve.b, &curve.curve.irreducible),
+                    expected
+                );
+            }
+        }
     }
 
     #[test]

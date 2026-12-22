@@ -277,6 +277,12 @@ at most four additions and four basis conversions. Tests compare it with the
 materialized weight-two signed orbits and a weight-three seed; it does not
 produce a point-sum witness. [pcc:unverified]
 
+For base construction, `cofactor_four_abscissa` composes the binary-curve
+identity `x([2]P)=x(P)²+b/x(P)²` twice after confirming that the seed x lifts.
+It obtains `x([4]P)` without a y-coordinate or group scalar multiplication;
+exact group-law tests and the weight-two/three census tests agree. This changes
+construction operations, not the relation-yield bound. [pcc:unverified]
+
 The native weight-at-most-three projected census enumerates 2,862 normal-basis
 x-orbits and obtains 1,392 signed orbit columns and 364,704 subgroup points
 without materializing that full base. It is a counting control, not a relation
