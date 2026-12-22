@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "research/prime-m6-translated-rr-20261222",
+  "branch_key": "research__prime-m6-translated-rr-20261222",
+  "head": "171364e93798e8c5c40269e277b5678ff68d9d6e",
+  "upstream": "upstream/main",
+  "unpushed_commits": 0,
+  "worktree": "/Users/adamburan/.codex/worktrees/prime-m6-translated-rr/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261222T004131Z",
+  "stamp": "20261222T004131Z-171364e93798",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__prime-m6-translated-rr-20261222:snapshots/20261222T004131Z-171364e93798/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/research__prime-m6-translated-rr-20261222/20261222T004131Z-171364e93798",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__prime-m6-translated-rr-20261222:snapshots/20261222T004131Z-171364e93798/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/research__prime-m6-translated-rr-20261222"
+  }
+}
