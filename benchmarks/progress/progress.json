@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0410Z-prime-minors-gd",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,278 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "falsifier_fired",
+      "points": [
+        {
+          "commit": "ec1a6029cce2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T0410Z-prime-minors-gd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "MINORS-GUESS-AND-DETERMINE-20261221: falsifier NOT fired; scan3=0.965 gd3=0.964 scan4=0.898 gd4=0.815 vs rho=0.662 (unit-inv 0.591); rho beats all minor arms 7.8x-425.7x at 18-20 bits [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime_minors_gd",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1028489.0,
+      "latest": 1028489.0,
+      "latest_derived": {
+        "value_over_reference": 21.110201
+      },
+      "metric": "median_ops_20b_gd_n3",
+      "points": [
+        {
+          "commit": "ec1a6029cce2",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 21.110201
+          },
+          "n": 20,
+          "record": "20261222T0410Z-prime-minors-gd",
+          "reference": 48720.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "MINORS-GUESS-AND-DETERMINE-20261221: falsifier NOT fired; scan3=0.965 gd3=0.964 scan4=0.898 gd4=0.815 vs rho=0.662 (unit-inv 0.591); rho beats all minor arms 7.8x-425.7x at 18-20 bits [pcc:unverified]",
+          "value": 1028489.0
+        }
+      ],
+      "problem": "prime_minors_gd",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 48720.0,
+      "latest": 48720.0,
+      "latest_derived": {},
+      "metric": "median_ops_20b_rho",
+      "points": [
+        {
+          "commit": "ec1a6029cce2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261222T0410Z-prime-minors-gd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "MINORS-GUESS-AND-DETERMINE-20261221: falsifier NOT fired; scan3=0.965 gd3=0.964 scan4=0.898 gd4=0.815 vs rho=0.662 (unit-inv 0.591); rho beats all minor arms 7.8x-425.7x at 18-20 bits [pcc:unverified]",
+          "value": 48720.0
+        }
+      ],
+      "problem": "prime_minors_gd",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 4624447.5,
+      "latest": 4624447.5,
+      "latest_derived": {
+        "value_over_reference": 94.918873
+      },
+      "metric": "median_ops_20b_scan_n3",
+      "points": [
+        {
+          "commit": "ec1a6029cce2",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 94.918873
+          },
+          "n": 20,
+          "record": "20261222T0410Z-prime-minors-gd",
+          "reference": 48720.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "MINORS-GUESS-AND-DETERMINE-20261221: falsifier NOT fired; scan3=0.965 gd3=0.964 scan4=0.898 gd4=0.815 vs rho=0.662 (unit-inv 0.591); rho beats all minor arms 7.8x-425.7x at 18-20 bits [pcc:unverified]",
+          "value": 4624447.5
+        }
+      ],
+      "problem": "prime_minors_gd",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.590802,
+      "latest": 0.590802,
+      "latest_derived": {},
+      "metric": "slope_cyclefree_pollard_rho_unit_inv",
+      "points": [
+        {
+          "commit": "ec1a6029cce2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 80,
+          "record": "20261222T0410Z-prime-minors-gd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.475393,
+            0.649779
+          ],
+          "summary": "MINORS-GUESS-AND-DETERMINE-20261221: falsifier NOT fired; scan3=0.965 gd3=0.964 scan4=0.898 gd4=0.815 vs rho=0.662 (unit-inv 0.591); rho beats all minor arms 7.8x-425.7x at 18-20 bits [pcc:unverified]",
+          "value": 0.590802
+        }
+      ],
+      "problem": "prime_minors_gd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.662477,
+      "latest": 0.662477,
+      "latest_derived": {},
+      "metric": "slope_cyclefree_pollard_rho",
+      "points": [
+        {
+          "commit": "ec1a6029cce2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 80,
+          "record": "20261222T0410Z-prime-minors-gd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.546641,
+            0.724982
+          ],
+          "summary": "MINORS-GUESS-AND-DETERMINE-20261221: falsifier NOT fired; scan3=0.965 gd3=0.964 scan4=0.898 gd4=0.815 vs rho=0.662 (unit-inv 0.591); rho beats all minor arms 7.8x-425.7x at 18-20 bits [pcc:unverified]",
+          "value": 0.662477
+        }
+      ],
+      "problem": "prime_minors_gd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.96504,
+      "latest": 0.96504,
+      "latest_derived": {
+        "value_over_reference": 1.456715
+      },
+      "metric": "slope_minors_cofactor_scan_n3",
+      "points": [
+        {
+          "commit": "ec1a6029cce2",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 1.456715
+          },
+          "n": 80,
+          "record": "20261222T0410Z-prime-minors-gd",
+          "reference": 0.662477,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.741971,
+            1.249791
+          ],
+          "summary": "MINORS-GUESS-AND-DETERMINE-20261221: falsifier NOT fired; scan3=0.965 gd3=0.964 scan4=0.898 gd4=0.815 vs rho=0.662 (unit-inv 0.591); rho beats all minor arms 7.8x-425.7x at 18-20 bits [pcc:unverified]",
+          "value": 0.96504
+        }
+      ],
+      "problem": "prime_minors_gd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.897769,
+      "latest": 0.897769,
+      "latest_derived": {
+        "value_over_reference": 1.35517
+      },
+      "metric": "slope_minors_cofactor_scan_n4",
+      "points": [
+        {
+          "commit": "ec1a6029cce2",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 1.35517
+          },
+          "n": 80,
+          "record": "20261222T0410Z-prime-minors-gd",
+          "reference": 0.662477,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.768949,
+            1.132145
+          ],
+          "summary": "MINORS-GUESS-AND-DETERMINE-20261221: falsifier NOT fired; scan3=0.965 gd3=0.964 scan4=0.898 gd4=0.815 vs rho=0.662 (unit-inv 0.591); rho beats all minor arms 7.8x-425.7x at 18-20 bits [pcc:unverified]",
+          "value": 0.897769
+        }
+      ],
+      "problem": "prime_minors_gd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.963593,
+      "latest": 0.963593,
+      "latest_derived": {
+        "value_over_reference": 1.45453
+      },
+      "metric": "slope_minors_gd_direct_n3",
+      "points": [
+        {
+          "commit": "ec1a6029cce2",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 1.45453
+          },
+          "n": 80,
+          "record": "20261222T0410Z-prime-minors-gd",
+          "reference": 0.662477,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.74579,
+            1.270859
+          ],
+          "summary": "MINORS-GUESS-AND-DETERMINE-20261221: falsifier NOT fired; scan3=0.965 gd3=0.964 scan4=0.898 gd4=0.815 vs rho=0.662 (unit-inv 0.591); rho beats all minor arms 7.8x-425.7x at 18-20 bits [pcc:unverified]",
+          "value": 0.963593
+        }
+      ],
+      "problem": "prime_minors_gd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.814724,
+      "latest": 0.814724,
+      "latest_derived": {
+        "value_over_reference": 1.229815
+      },
+      "metric": "slope_minors_gd_direct_n4",
+      "points": [
+        {
+          "commit": "ec1a6029cce2",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 1.229815
+          },
+          "n": 80,
+          "record": "20261222T0410Z-prime-minors-gd",
+          "reference": 0.662477,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.673311,
+            1.046319
+          ],
+          "summary": "MINORS-GUESS-AND-DETERMINE-20261221: falsifier NOT fired; scan3=0.965 gd3=0.964 scan4=0.898 gd4=0.815 vs rho=0.662 (unit-inv 0.591); rho beats all minor arms 7.8x-425.7x at 18-20 bits [pcc:unverified]",
+          "value": 0.814724
+        }
+      ],
+      "problem": "prime_minors_gd",
+      "unit": "ratio"
     },
     {
       "better": "neutral",
