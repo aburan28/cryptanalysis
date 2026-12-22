@@ -477,6 +477,7 @@ pub fn lll_3d(mut basis: [[i128; 3]; 3]) -> ([[i128; 3]; 3], u64) {
                     v[c] -= mu[i][j] * bs[j][c];
                 }
             }
+            mu[i][i] = 1.0;
             bs[i] = v;
             norm[i] = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
         }
