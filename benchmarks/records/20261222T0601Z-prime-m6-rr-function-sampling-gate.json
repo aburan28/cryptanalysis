@@ -1,0 +1,84 @@
+{
+  "branch": "research/prime-m6-rr-function-sampling-20261222",
+  "closed_utc": "2026-12-22T06:04:08+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/tmp/prime_m6_rr_function_sampling > research/prime_m6_rr_function_sampling_20261222/results.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T06:04:07+00:00",
+      "wall_s": 0.722
+    }
+  ],
+  "commit": "459465ca8c1dd735a13c7f9df54fceaf3057d513",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T06:01:57+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_rr_function_sampling_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0601Z-prime-m6-rr-function-sampling-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 30,
+      "name": "largest-rung-uniform-function-hit-probability",
+      "note": "Exact eligible-word count divided by r and projective function count; not an empirical success rate or attack comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.857761903622975e-29
+    }
+  ],
+  "problem": "kernel:prime_m6_rr_function_sampling",
+  "raw": [
+    {
+      "bytes": 3444,
+      "path": "research/prime_m6_rr_function_sampling_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e8/e8c19e3ceaa95fe99fa0e3c0e484d6a90ffa3cbc1de39688d4bce165c2dbe2b1",
+      "sha256": "e8c19e3ceaa95fe99fa0e3c0e484d6a90ffa3cbc1de39688d4bce165c2dbe2b1",
+      "uploaded": false
+    },
+    {
+      "bytes": 1224,
+      "path": "research/prime_m6_rr_function_sampling_20261222/sage_audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f9/f98dcfd8b31ebc2e53314e017a0f34910681c1d8e3036b04ac8eeeb2aa427702",
+      "sha256": "f98dcfd8b31ebc2e53314e017a0f34910681c1d8e3036b04ac8eeeb2aa427702",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_rr_function_sampling_20261222/resource.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c4/c4f5b837c5b7fd093e90d090b91308e897b37b872236ca3afef4a077a91a1f37",
+      "sha256": "c4f5b837c5b7fd093e90d090b91308e897b37b872236ca3afef4a077a91a1f37",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_rr_function_sampling_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_rr_function_sampling_20261222/yield_cost.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-rr-function-sampling-gate",
+  "status": "measured",
+  "summary": "Uniform conditioned RR function sampling has exact natural yield far below cold relation budget",
+  "validation": "research/prime_m6_rr_function_sampling_20261222/sage_audit.jsonl"
+}
