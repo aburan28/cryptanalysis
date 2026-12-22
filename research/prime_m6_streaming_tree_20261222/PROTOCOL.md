@@ -1,0 +1,19 @@
+# Frozen component protocol: memory-bounded 3+3 collision tree
+
+Frozen 2026-12-22T06:55:47Z UTC before implementation or outcomes. This is an oblivious sampled collision-tree mechanism for six-distinct-summand relations, not a general lower bound for coordinate-aware implicit membership circuits or an end-to-end ECDLP claim. [pcc:unverified]
+
+## Candidate and source law
+
+Use an ordinary prime-order E(Fp), a deterministic coordinate-selected factor base B of N distinct full points, and two independently domain-separated sets L and R of K unordered triples of distinct base labels. Let K=floor(r^(1/3)); choose each side's K triples by the lowest SHA-256 priorities specified in `seed_manifest.json`, with lexicographic tie-breaks. Materialize full-point triple sums and their label masks. For a coordinate-only relation source Q, scan each right triple T, look up Q-T in the left full-point table, and accept only a disjoint six-label witness whose full sum is Q. Multiple witnesses for one Q give one source hit; x-only matches with the wrong sign are rejected. No target scalar is supplied to the query. [pcc:unverified]
+
+The natural source law is uniform Q over E(Fp) excluding O and B. Count the exact distinct eligible support D among all L x R disjoint pairs; `p_rel=D/(r-1-N)` is exact for this source law. This is optimistic for N useful independent rows; no rank is certified. The primary component endpoint is `C_cold = construction_Fp + (N/p_rel)*failed_query_Fp`, plus separately reported verification and memory. The even more favorable abstract gate uses one field operation per failed right candidate and zero construction: `C_optimistic=N*(1-p_rel)*K/p_rel`. Compare it with sqrt(r) on each finite rung, with no fitted exponent. If either lower bound fails, do not build solver plumbing. [pcc:unverified]
+
+For any fixed L,R, D<=K^2 before disjointness and duplicate sums, so `p_rel<=K^2/(r-1-N)`. Since K=Theta(r^(1/3)), p_rel=O(r^(-1/3)). Every failed scan inspects K candidates, yielding the scoped bound `N*(1-p_rel)*K/p_rel >= N*((r-1-N)/K-K)`. At N=Theta(r^(1/6)), this is Omega(r^(5/6)) when the right side is positive. This bound applies to this oblivious full-scan collision tree; a Q-adaptive algebraic solver or a differently compressed membership test is outside scope. [pcc:unverified]
+
+## Frozen panel and accounting
+
+Use `(p,a,b,r,N)` = `(4099,3368,1303,4073,20)`, `(65519,35217,65113,65831,24)`, `(131071,35095,108302,131009,28)`, `(524287,45093,323012,524497,30)`. FactorDB returned P for all eight p/r fids equal to their values on 2026-12-22 UTC; independently verify each curve order in Sage. Choose G as the first even-y point found for x in the low third, then B as the next N such points. Choose a fixed cost-query Q as the first even-y point for x in the upper half, solely by coordinates. The toy N exceeds a unit-multiplier r^(1/6); report this and do not fit an exponent. [pcc:unverified]
+
+Count cold base scans and rejected x, Legendre/square roots, triple construction, hash insertion, query elliptic additions and underlying Fp M/S/A/I with inversion exponentiation counted once, sign/disjoint rejections, successful witness verification, and peak memory. The exact support census is an audit outside attack cost; do not credit its work to the candidate. Include infinity, duplicate labels, opposite-x cancellation, wrong signs, coincident target/base, and table collisions. Independent Sage must recompute curve orders, selected triples, disjoint support, p_rel and one fixed coordinate-only query. [pcc:unverified]
+
+No attack-performance claim follows from a component screen. Such a claim would require fresh held-out arbitrary-target logarithms from cold start and the same-target automorphism-aware rho, best direct quotient-Horner and current IC controls with a complete cost ledger, certified relation rank, sparse linear algebra, descent and verification. [pcc:unverified]
