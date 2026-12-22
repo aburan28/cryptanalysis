@@ -1,0 +1,9 @@
+{
+  "study": "prime-m6-translate-rank-20261222",
+  "schema": "deterministic-coordinate-v1",
+  "frozen_utc": "2026-12-22T05:14:00Z",
+  "randomness": "none",
+  "base": "coordinate scan and even-y choice",
+  "replicates": ["exact-census"],
+  "independence": "No independent random performance sample is claimed."
+}
