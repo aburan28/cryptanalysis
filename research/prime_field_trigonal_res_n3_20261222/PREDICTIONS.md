@@ -16,7 +16,7 @@ Alternative hypothesis (dual of the $C_2$ hyperelliptic even-$t_E$ law): matched
 Test whether $P_E(T^3)$-matched smooth Picard curves require an extra $C_2$ involution ($c_1 = 0$, giving an elliptic quotient $C \to E: y^3 = z^2 + c_2 z + c_0$) or extra $C_3$/$C_4$ symmetry ($c_2 = c_0 = 0$ or $c_2 = c_1 = 0$), or whether generic `C_3` curves realize $P_E(T^3)$ without extra automorphisms.
 
 ## Formal Statement (Lean 4)
-Prove with zero `sorry` and standard axioms only that for any prime $q \equiv 1 \pmod 3$ and any function $f : \mathbb{F}_q \to \mathbb{F}_q$, the Picard curve point count formula
+Prove with zero `sorry` and standard axioms only that for any prime $q \equiv 1 \pmod 3$ and any function $f : \mathbb{F}_q \to \mathbb{F}_q$, the Picard curve point count formula [pcc:unverified]
 $$\#C(\mathbb{F}_q) = 1 + \sum_{x \in \mathbb{F}_q} N(f(x))$$
 (with $N(0) = 1$ and $N(v) \in \{0, 3\}$ for $v \neq 0$) satisfies:
 1. $\#C(\mathbb{F}_q) \equiv 1 + \#\{x \in \mathbb{F}_q : f(x) = 0\} \pmod 3$, and

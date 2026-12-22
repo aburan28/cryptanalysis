@@ -15,7 +15,7 @@ and whether matched Picard curves obey a $3$-adic parity restriction on $t_E \bm
 ## Arms and Enumeration
 For each prime $q \in \{7, 13, 19, 31\}$:
 1. **Exhaustive canonical family:** Enumerate all $\lambda \in \{1, g, g^2\}$ (representatives of $\mathbb{F}_q^\times / (\mathbb{F}_q^\times)^3$ using the least primitive root $g \bmod q$) and all $(c_2, c_1, c_0) \in \mathbb{F}_q^3$, keeping all separable quartics ($\gcd(f, f') = 1$ in $\mathbb{F}_q[x]$). Because $\gcd(4, q) = 1$, every smooth Picard curve $y^3 = c_4 x^4 + c_3 x^3 + c_2 x^2 + c_1 x + c_0$ ($c_4 \neq 0$) is $\mathbb{F}_q$-isomorphic to a member of this $3 q^3$ family.
-2. **200,000-curve sampled verification arm:** Using deterministic `SplitMix64` seeds from `SEEDS.json`, sample exactly `200,000` smooth Picard curves $y^3 = c_4 x^4 + c_3 x^3 + c_2 x^2 + c_1 x + c_0$ ($c_4 \in \mathbb{F}_q^\times$) per prime $q$ to verify invariance under general linear shifts and leading-coefficient scalings and confirm the $(a_1, a_2) = (0, 0)$ slice rate on random smooth Picard curves.
+2. **200,000-curve sampled verification arm:** Using deterministic `SplitMix64` seeds from `SEEDS.json`, sample exactly `200,000` smooth Picard curves $y^3 = c_4 x^4 + c_3 x^3 + c_2 x^2 + c_1 x + c_0$ ($c_4 \in \mathbb{F}_q^\times$) per prime $q$ to verify invariance under general linear shifts and leading-coefficient scalings and confirm the $(a_1, a_2) = (0, 0)$ slice rate on random smooth Picard curves [pcc:unverified].
 
 ## Measurements
 For each smooth curve $C$, compute exact point counts $\#C(\mathbb{F}_q)$, $\#C(\mathbb{F}_{q^2})$, $\#C(\mathbb{F}_{q^3})$ via exact cubic-residue tests in $\mathbb{F}_q$, $\mathbb{F}_{q^2}$, and $\mathbb{F}_{q^3}$, then derive exact Frobenius $L$-polynomial coefficients $(a_1, a_2, a_3)$ via Newton's identities:
@@ -49,6 +49,6 @@ The null/falsifying hypothesis is satisfied if smooth Picard $C_3$ genus-3 curve
 ## Reproducibility and Verification
 - Zero-dependency `#![forbid(unsafe_code)]` Rust binary in `native/`.
 - Zero-dependency Lean 4 (`leanprover/lean4:v4.34.1`) proof in `lean/PicardMod3Parity.lean` with `0 sorry` and standard axioms only.
-- Otto ledger in `otto_lab/` verified with `otto audit --reverify`.
+- Otto ledger in `otto_lab/` verified with `otto audit --reverify` [pcc:unverified].
 - Benchmark record in `benchmarks/records/` closed as `measured`.
 - All empirical claims tagged `[pcc:unverified]`. Zero `PCC-*` IDs minted.
