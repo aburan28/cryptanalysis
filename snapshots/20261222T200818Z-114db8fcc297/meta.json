@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "codex/prime-m6-split-line-pencil-20261222",
+  "branch_key": "codex__prime-m6-split-line-pencil-20261222",
+  "head": "114db8fcc2970a59426042aee840cec0bc7a233a",
+  "upstream": "upstream/main",
+  "unpushed_commits": 1,
+  "worktree": "/Users/adamburan/.codex/worktrees/prime-m6-split-line-pencil/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261222T200818Z",
+  "stamp": "20261222T200818Z-114db8fcc297",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-split-line-pencil-20261222:snapshots/20261222T200818Z-114db8fcc297/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__prime-m6-split-line-pencil-20261222/20261222T200818Z-114db8fcc297",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-split-line-pencil-20261222:snapshots/20261222T200818Z-114db8fcc297/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__prime-m6-split-line-pencil-20261222"
+  }
+}
