@@ -27,17 +27,86 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T2046Z-cyclic-cover-genus-sweep",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "higher",
+      "first": 9.0,
+      "latest": 9.0,
+      "latest_derived": {},
+      "metric": "covers_pe_div_pc_pass",
+      "points": [
+        {
+          "commit": "ade289d46397",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2046Z-cyclic-cover-genus-sweep",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CYCLIC-COVER-GENUS-SWEEP-20261222: g_min(2,3,4_cyc,5)=(2,3,4,5), 9/9 P_E|P_C Weil ok, falsifier triggered verbatim (B1 n=3 d=3 37.70%; B2 scan-only caveat) [pcc:unverified]",
+          "value": 9.0
+        }
+      ],
+      "problem": "ecdlp-prime-extension-transfer",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1355.0,
+      "latest": 1355.0,
+      "latest_derived": {},
+      "metric": "fpm_q103_cover_scan_vs_rho",
+      "points": [
+        {
+          "commit": "ade289d46397",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2046Z-cyclic-cover-genus-sweep",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CYCLIC-COVER-GENUS-SWEEP-20261222: g_min(2,3,4_cyc,5)=(2,3,4,5), 9/9 P_E|P_C Weil ok, falsifier triggered verbatim (B1 n=3 d=3 37.70%; B2 scan-only caveat) [pcc:unverified]",
+          "value": 1355.0
+        }
+      ],
+      "problem": "ecdlp-prime-extension-transfer",
+      "unit": "fmul"
+    },
+    {
+      "better": "higher",
+      "first": 37.6953,
+      "latest": 37.6953,
+      "latest_derived": {},
+      "metric": "max_d3_n3_exponent_win_frac",
+      "points": [
+        {
+          "commit": "ade289d46397",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2046Z-cyclic-cover-genus-sweep",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CYCLIC-COVER-GENUS-SWEEP-20261222: g_min(2,3,4_cyc,5)=(2,3,4,5), 9/9 P_E|P_C Weil ok, falsifier triggered verbatim (B1 n=3 d=3 37.70%; B2 scan-only caveat) [pcc:unverified]",
+          "value": 37.6953
+        }
+      ],
+      "problem": "ecdlp-prime-extension-transfer",
+      "unit": "percent"
+    },
     {
       "better": "lower",
       "first": 8.976,
