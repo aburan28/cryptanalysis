@@ -2447,36 +2447,33 @@ mod simd512 {
                 }
                 qx.push(q.x);
                 qy.push(q.y);
-                dens.push(p.x ^ q.x);
             }
-            // Pad to whole vectors with a harmless denominator of 1.
-            // Increment 44: only the denominators need a fill.  The three
-            // zero-resizes were a libc memset each, every block (~9 KB on a
-            // full block); the kernel's forward pass writes every `acc`
-            // word — the prefix-product store — before anything reads it,
-            // and the `qx`/`qy` padding lanes are discarded lane-wise (the
-            // caller reads only `[..qs.len()]`), so the same inc39
-            // `reserve_exact` + `set_len` sizing replaces them.  The
-            // exposed padding bytes are plain `u64`s — stale from an
-            // earlier block, or allocator-fresh — which the kernel reads
-            // and throws away.
+            // Increment 56: the kernel forms the denominators from `qx`
+            // on the fly (`qx + p.x`) — the dens push is gone — and writes
+            // the slopes into `dens`, which is now the lambda output.  The
+            // qx padding is `p.x ^ 1`, so the padding denominators come
+            // out 1.  Increment 44 stays: only the fills that are still
+            // needed happen; the kernel's forward pass writes every `acc`
+            // word before anything reads it, and the padding lanes are
+            // discarded lane-wise (the caller reads only `[..qs.len()]`).
             dens.resize(padded, 1);
             qx.reserve_exact(padded);
             qy.reserve_exact(padded);
             acc.reserve_exact(padded);
             // SAFETY: every element the kernel reads is written by the
-            // push loop (qx/qy/dens[0..qs.len()]), filled here
-            // (dens[qs.len()..padded]), written by the kernel before any
-            // read (acc), or a discarded padding lane (qx/qy).
+            // push loop (qx/qy[0..qs.len()]), filled here (the qx padding
+            // below and dens's length), or written by the kernel before
+            // any read (acc).
             unsafe {
                 qx.set_len(padded);
                 qy.set_len(padded);
                 acc.set_len(padded);
+                qx[qs.len()..].fill(p.x ^ 1);
             }
             // SAFETY: a `Simd512` is only built after detecting avx512f
             // and vpclmulqdq; every slice holds `padded` words.  The
             // point-array path has no mask (increment 47): null.
-            unsafe { self.kernel(curve, p, dens, acc, qx, qy, 0, std::ptr::null_mut()) };
+            unsafe { self.kernel(curve, p, qx, dens, acc, qy, 0, std::ptr::null_mut()) };
             // `acc` now holds the abscissae and `dens` the slopes.
             out.reserve(qs.len());
             lambdas.reserve(qs.len());
@@ -2519,19 +2516,16 @@ mod simd512 {
             let BatchScratch { qx, qy, .. } = scratch;
             qx.clear();
             qy.clear();
-            // Increment 46 (kept): the kernel's outputs land directly in
-            // the caller's vectors — `out` is the kernel's prefix-product/
-            // x3 buffer and `lambdas` the denominator buffer, both trimmed
-            // to `n` after the mask pass.  Increment 51: when `n` is a
-            // multiple of eight — every middle block, the block size being
-            // 384 — the kernel's vector reads stay inside the caller's
-            // slices, so the addends are read directly and the extraction
-            // only runs the degenerate test and forms the denominators;
-            // the partial last block keeps the copying extraction, whose
-            // padding reads stay inside the scratch.  Increment 44 stays:
-            // `qx`/`qy` are sized without zero-fill (the padding lanes are
-            // discarded lane-wise), and the denominator padding keeps its
-            // harmless 1 (an empty range when `n % 8 == 0`).
+            // Increment 56: the kernel forms every denominator from the
+            // addend abscissae on the fly (`mx + p.x`) — no dens buffer,
+            // no extraction pass.  The direct path (`n % 8 == 0`, every
+            // middle block) hands the caller's slices straight to the
+            // kernel; the partial last block copies the raw addends into
+            // the scratch, padding with `p.x ^ 1` so the kernel's
+            // on-the-fly denominators stay non-zero (a degenerate lane
+            // is caught by the kernel's chain-product check).  The
+            // kernel's outputs land directly in the caller's vectors
+            // (increment 46), trimmed to `n` after the mask pass.
             let direct = n % 8 == 0;
             if !direct {
                 qx.reserve_exact(padded);
@@ -2539,14 +2533,14 @@ mod simd512 {
             }
             out.reserve_exact(padded);
             lambdas.reserve_exact(padded);
-            // SAFETY: every element read is written before the read — the
-            // extraction writes lambdas[0..n] (and, on the copying path,
-            // qx/qy[0..n]) and the kernel writes every word of out and
-            // lambdas (prefix products first, then x3/slopes); on the
-            // copying path the denominator tail [n..padded) is filled with
-            // 1 below and the qx/qy padding is discarded lane-wise (the
-            // mask pass forces its bits and only out[..n]/lambdas[..n] is
-            // read); on the direct path there is no padding.
+            // SAFETY: the kernel writes every word of out and lambdas
+            // (prefix products first, then x3/slopes) before anything
+            // reads them; on the copying path the raw addends are copied
+            // in below and the qx padding is `p.x ^ 1`, so the kernel's
+            // padding denominators are 1; the padding lanes are discarded
+            // lane-wise (the mask pass forces their tail bits and only
+            // out[..n]/lambdas[..n] is read); on the direct path there is
+            // no padding.
             unsafe {
                 out.set_len(padded);
                 lambdas.set_len(padded);
@@ -2555,20 +2549,10 @@ mod simd512 {
                     qy.set_len(padded);
                 }
             }
-            lambdas[n..].fill(1);
-            // Increment 11: eight-lane denominator formation
-            // replaces the per-point push loop.  Degenerate lanes are
-            // flagged before any kernel work, so the writes of a rejected
-            // block are harmless: both caller vectors go back to length 0.
-            let ok = if direct {
-                unsafe { self.extract_soa_direct(p.x, mx, lambdas) }
-            } else {
-                unsafe { self.extract_soa(p.x, mx, my, qx, qy, lambdas) }
-            };
-            if !ok {
-                out.set_len(0);
-                lambdas.set_len(0);
-                return false;
+            if !direct {
+                // SAFETY: qx/qy hold `padded` words; the copy writes
+                // [0..n) from the caller's slices and the padding below.
+                unsafe { self.copy_addends_raw(p.x, mx, my, qx, qy) };
             }
             // Increment 47: the out-of-bound mask is folded into the
             // kernel's backward loop (the x₃ is in a register there).
@@ -2578,7 +2562,7 @@ mod simd512 {
             mask_out.clear();
             let words = padded.div_ceil(64);
             mask_out.resize(words, 0);
-            let qx_r: &[u64] = if direct { mx } else { qx };
+            let mx_r: &[u64] = if direct { mx } else { qx };
             let qy_r: &[u64] = if direct { my } else { qy };
             // SAFETY: a `Simd512` is only built after detecting avx512f
             // and vpclmulqdq; every slice holds `padded` words and
@@ -2586,10 +2570,10 @@ mod simd512 {
             // RMW (the highest word it touches is `(groups - 1) >> 3`).
             // On the direct path `mx`/`my` hold exactly `padded` words.
             // Increment 54: the kernel reports a degenerate block (a
-            // zero chain product) instead of the extraction testing
-            // every lane; the block falls back to the point-array path.
+            // zero chain product); the block falls back to the
+            // point-array path.
             let kernel_ok = unsafe {
-                self.kernel(curve, p, lambdas, out, qx_r, qy_r, bound, mask_out.as_mut_ptr())
+                self.kernel(curve, p, mx_r, lambdas, out, qy_r, bound, mask_out.as_mut_ptr())
             };
             if !kernel_ok {
                 out.set_len(0);
@@ -2610,89 +2594,58 @@ mod simd512 {
             true
         }
 
-        /// Eight lanes at a time: copy the addends into the kernel's
-        /// scratch and form the denominators `px ^ mx`, returning `false`
-        /// at the first abscissa equal to `px`.  All slices hold at least
-        /// `mx.len()` words; the caller pads.
+        /// Increment 56: copy the raw addends into the scratch, padding
+        /// the last group.  The kernel forms the denominators from these
+        /// words on the fly (`mx + p.x`), so the qx padding is `p.x ^ 1`
+        /// — the padding denominators come out 1, non-zero — and a
+        /// degenerate real lane is caught by the kernel's chain-product
+        /// check.  No denominators, no degeneracy test.  `qx`/`qy` hold
+        /// exactly `padded` words; the caller sizes them.
         #[target_feature(enable = "avx512f")]
-        unsafe fn extract_soa(
+        unsafe fn copy_addends_raw(
             &self,
             px: u64,
             mx: &[u64],
             my: &[u64],
             qx: &mut Vec<u64>,
             qy: &mut Vec<u64>,
-            dens: &mut Vec<u64>,
-        ) -> bool {
-            let pxv = _mm512_set1_epi64(px as i64);
+        ) {
+            let n = mx.len();
             let mut i = 0;
-            while i + 8 <= mx.len() {
-                let m = _mm512_loadu_si512(mx.as_ptr().add(i) as *const _);
-                if _mm512_cmpeq_epi64_mask(m, pxv) != 0 {
-                    return false;
-                }
-                _mm512_storeu_si512(qx.as_mut_ptr().add(i) as *mut _, m);
+            while i + 8 <= n {
+                _mm512_storeu_si512(
+                    qx.as_mut_ptr().add(i) as *mut _,
+                    _mm512_loadu_si512(mx.as_ptr().add(i) as *const _),
+                );
                 _mm512_storeu_si512(
                     qy.as_mut_ptr().add(i) as *mut _,
                     _mm512_loadu_si512(my.as_ptr().add(i) as *const _),
                 );
-                _mm512_storeu_si512(
-                    dens.as_mut_ptr().add(i) as *mut _,
-                    _mm512_xor_si512(m, pxv),
-                );
                 i += 8;
             }
-            for j in i..mx.len() {
-                if mx[j] == px {
-                    return false;
-                }
+            for j in i..n {
                 qx[j] = mx[j];
                 qy[j] = my[j];
-                dens[j] = px ^ mx[j];
             }
-            true
-        }
-
-        /// Increment 51: the direct-extraction variant — the kernel reads
-        /// the addends straight from the caller's slices, so only the
-        /// degenerate test and the denominator formation remain.  Used
-        /// when `n % 8 == 0`, so the kernel's vector reads stay inside
-        /// `mx`/`my`; the copying [`Self::extract_soa`] pads the partial
-        /// group's scratch instead.  `dens` holds at least `mx.len()`
-        /// words; the caller pads.
-        ///
-        /// Increment 54: no degeneracy test here at all — the kernel
-        /// checks its chain product for zeros once per block, so this
-        /// only forms the denominators (load, xor, store).  A rejected
-        /// block's `dens` is never read (the caller resets the output
-        /// vectors to length 0).
-        #[target_feature(enable = "avx512f")]
-        unsafe fn extract_soa_direct(&self, px: u64, mx: &[u64], dens: &mut Vec<u64>) -> bool {
-            let pxv = _mm512_set1_epi64(px as i64);
-            let mut i = 0;
-            while i + 8 <= mx.len() {
-                let m = _mm512_loadu_si512(mx.as_ptr().add(i) as *const _);
-                _mm512_storeu_si512(
-                    dens.as_mut_ptr().add(i) as *mut _,
-                    _mm512_xor_si512(m, pxv),
-                );
-                i += 8;
+            let pad = px ^ 1;
+            for j in n..qx.len() {
+                qx[j] = pad;
+                qy[j] = 0;
             }
-            for j in i..mx.len() {
-                dens[j] = px ^ mx[j];
-            }
-            true
         }
 
         /// Montgomery's trick across eight lanes, then the slope and
-        /// abscissa of every sum.  On return `pre` holds `x₃` and `dens`
-        /// holds `λ`, lane for lane.  With a non-null `mask`, the
-        /// increment-33 out-of-bound bits are folded in here (increment
-        /// 47): the `x₃` is in a register at the lane's store, so the
-        /// compare and the mask RMW replace the separate pass that
-        /// re-loaded the abscissae.  `mask` holds `dens.len() / 64`
-        /// words, zero-initialised by the caller; the point-array path
-        /// passes null and gets no mask.
+        /// abscissa of every sum.  `mx` holds the addends' abscissae:
+        /// increment 56 forms each denominator from them on the fly
+        /// (`mx + p.x`) — no dens buffer round-trip — and reads the same
+        /// words as the x₃ abscissae.  On return `pre` holds `x₃` and
+        /// `lambda_out` holds `λ`, lane for lane.  With a non-null
+        /// `mask`, the increment-33 out-of-bound bits are folded in here
+        /// (increment 47): the `x₃` is in a register at the lane's
+        /// store, so the compare and the mask RMW replace the separate
+        /// pass that re-loaded the abscissae.  `mask` holds
+        /// `mx.len() / 64` words, zero-initialised by the caller; the
+        /// point-array path passes null and gets no mask.
         ///
         /// Increment 54: returns `false` — and skips the inversion and
         /// the backward pass — when any lane's chain product is zero:
@@ -2704,27 +2657,29 @@ mod simd512 {
             &self,
             curve: &FastCurve,
             p: FastPoint,
-            dens: &mut [u64],
+            mx: &[u64],
+            lambda_out: &mut [u64],
             pre: &mut [u64],
-            qx: &[u64],
             qy: &[u64],
             bound: u64,
             mask: *mut u64,
         ) -> bool {
-            let groups = dens.len() / 8;
+            let groups = mx.len() / 8;
             let ld = |s: &[u64], g: usize| _mm512_loadu_si512(s.as_ptr().add(8 * g) as *const _);
+            let pxv = _mm512_set1_epi64(p.x as i64);
             let mut acc = _mm512_set1_epi64(1);
             for g in 0..groups {
                 _mm512_storeu_si512(pre.as_mut_ptr().add(8 * g) as *mut _, acc);
-                acc = self.mul(acc, ld(dens, g));
+                acc = self.mul(acc, _mm512_xor_si512(ld(mx, g), pxv));
             }
             // Increment 54: the degeneracy check.  A lane's chain
             // product is zero exactly when one of its denominators
             // was zero — the stride cancellation makes each lane's
             // chain contribute its own `1/D_j` at every step, so a
             // zero denominator zeroes that lane's chain and nothing
-            // else.  The padding denominator is 1, so only a real
-            // degenerate lane trips this.
+            // else.  The padding denominator is 1 (the callers pad
+            // with `p.x ^ 1`), so only a real degenerate lane trips
+            // this.
             if _mm512_cmpeq_epi64_mask(acc, _mm512_setzero_si512()) != 0 {
                 return false;
             }
@@ -2741,23 +2696,26 @@ mod simd512 {
             let px_a = _mm512_set1_epi64((p.x ^ curve.a) as i64);
             let boundv = _mm512_set1_epi64(bound as i64);
             for g in (0..groups).rev() {
-                let d = ld(dens, g);
+                // Increment 56: the addend word serves both roles — the
+                // denominator (`+ p.x`) and the x₃ abscissa — one load.
+                let m = ld(mx, g);
+                let d = _mm512_xor_si512(m, pxv);
                 let inv = self.mul(inv_acc, ld(pre, g));
                 inv_acc = self.mul(inv_acc, d);
                 let lambda = self.mul(_mm512_xor_si512(py, ld(qy, g)), inv);
                 let x3 = _mm512_xor_si512(
                     _mm512_xor_si512(self.mul(lambda, lambda), lambda),
-                    _mm512_xor_si512(px_a, ld(qx, g)),
+                    _mm512_xor_si512(px_a, m),
                 );
                 _mm512_storeu_si512(pre.as_mut_ptr().add(8 * g) as *mut _, x3);
-                _mm512_storeu_si512(dens.as_mut_ptr().add(8 * g) as *mut _, lambda);
+                _mm512_storeu_si512(lambda_out.as_mut_ptr().add(8 * g) as *mut _, lambda);
                 if !mask.is_null() {
                     // Increment 47: the lane's out-of-bound bit — the
                     // same compare and the same word/bit mapping as the
                     // separate pass this replaces (group `g` holds lanes
                     // `8g..8g+8`; word `g >> 3`, bits `(g & 7) << 3`).
-                    let m = _mm512_cmpge_epu64_mask(x3, boundv) as u64;
-                    *mask.add(g >> 3) |= m << ((g & 7) << 3);
+                    let mb = _mm512_cmpge_epu64_mask(x3, boundv) as u64;
+                    *mask.add(g >> 3) |= mb << ((g & 7) << 3);
                 }
             }
             true
