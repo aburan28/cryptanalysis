@@ -12,13 +12,13 @@ All empirical numbers and claims produced under this protocol MUST be tagged `[p
 PR `#3283` (`RHO-BESTOF-K-INDEGREE`) tested `best_of_2_shared_pm` (`(P + R, P - R)` sharing one Montgomery batch inversion) against `plain_dp_rho` at `n = 40` solves/cell (Rayleigh SE `~8%`) and observed `0.9513x` (`W = 16`), `0.9445x` (`W = 32`), `1.0722x` (`W = 64`), and `1.0665x` (`W = 256`) at `inv_weight = 10` (`[pcc:unverified]` reference values from PR `#3283`). At `n = 40`, Rayleigh variance cannot cleanly distinguish a true sub-`1.0x` constant-factor win at `W <= 32` from noise.
 
 This experiment performs a high-power replication at **`n = 500` matched-seed blind `[x_secret]G = Q` solves/cell** (Rayleigh SE `< 1.5%` per cell) to measure:
-1. Exact step speedup of `best_of_2_shared_pm` vs `plain_dp_rho` compared to the theoretical `sqrt(4/3) = 1.154701x`.
-2. Exact net `F_p` operation ratio (`best_of_2_shared_pm / plain_dp_rho`) at every `(p, W, inv_weight)` cell.
-3. Exact Rayleigh-free break-even batch size `W*`.
+1. Exact step speedup of `best_of_2_shared_pm` vs `plain_dp_rho` compared to the theoretical `sqrt(4/3) = 1.154701x` `[pcc:unverified]`.
+2. Exact net `F_p` operation ratio (`best_of_2_shared_pm / plain_dp_rho`) at every `(p, W, inv_weight)` cell `[pcc:unverified]`.
+3. Exact Rayleigh-free break-even batch size `W*` `[pcc:unverified]`.
 
 ## 2. Curves
 
-Three prime-order short Weierstrass curves `E: y^2 = x^3 + a*x + b (mod p)` over primes `p in {65537, 262147, 1048583}` (17-bit, 19-bit, and 21-bit prime fields). Exact curve parameters `(p, a, b, Gx, Gy, n_order)` are chosen deterministically as the smallest `b >= 1` with `a = 1` yielding a prime group order `#E(F_p) = n_order`, verified by exact point counting and primality checking in Rust unit tests.
+Three prime-order short Weierstrass curves `E: y^2 = x^3 + a*x + b (mod p)` over primes `p in {65537, 262147, 1048583}` (17-bit, 19-bit, and 21-bit prime fields). Exact curve parameters `(p, a, b, Gx, Gy, n_order)` are chosen deterministically as the smallest `b >= 1` with `a = 1` yielding a prime group order `#E(F_p) = n_order`, verified by exact point counting and primality checking in Rust unit tests `[pcc:unverified]`.
 
 ## 3. Experimental Arms
 

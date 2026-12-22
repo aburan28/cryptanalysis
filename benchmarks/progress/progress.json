@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0731Z-bestofk-w32-highpower",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9984,6 +9984,107 @@
       ],
       "problem": "kernel:prime_field_pqnd_next",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.9333,
+      "latest": 0.9333,
+      "latest_derived": {},
+      "metric": "ops_ratio_w16_iw10_gmean",
+      "points": [
+        {
+          "commit": "c9ce302dd414",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1500,
+          "record": "20261222T0731Z-bestofk-w32-highpower",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.9047,
+            0.9628
+          ],
+          "summary": "BESTOFK-W32-HIGHPOWER-20261222: 24000/24000 recovered, 0 fruitless cycles, A/A 1.000000. Per-prime gate INCONCLUSIVE (W=16: 1/3, W=32: 0/3 < 0.97x upper CI); pooled W=16 is 0.9333x [0.9047,0.9628], W=32 is 0.9744x [0.9454,1.0039] [pcc:unverified]",
+          "value": 0.9333
+        }
+      ],
+      "problem": "kernel:rho_bestof2_shared_pm",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.9744,
+      "latest": 0.9744,
+      "latest_derived": {},
+      "metric": "ops_ratio_w32_iw10_gmean",
+      "points": [
+        {
+          "commit": "c9ce302dd414",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1500,
+          "record": "20261222T0731Z-bestofk-w32-highpower",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.9454,
+            1.0039
+          ],
+          "summary": "BESTOFK-W32-HIGHPOWER-20261222: 24000/24000 recovered, 0 fruitless cycles, A/A 1.000000. Per-prime gate INCONCLUSIVE (W=16: 1/3, W=32: 0/3 < 0.97x upper CI); pooled W=16 is 0.9333x [0.9047,0.9628], W=32 is 0.9744x [0.9454,1.0039] [pcc:unverified]",
+          "value": 0.9744
+        }
+      ],
+      "problem": "kernel:rho_bestof2_shared_pm",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.8821,
+      "latest": 0.8821,
+      "latest_derived": {},
+      "metric": "ops_ratio_w4_iw10_gmean",
+      "points": [
+        {
+          "commit": "c9ce302dd414",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1500,
+          "record": "20261222T0731Z-bestofk-w32-highpower",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.8517,
+            0.9145
+          ],
+          "summary": "BESTOFK-W32-HIGHPOWER-20261222: 24000/24000 recovered, 0 fruitless cycles, A/A 1.000000. Per-prime gate INCONCLUSIVE (W=16: 1/3, W=32: 0/3 < 0.97x upper CI); pooled W=16 is 0.9333x [0.9047,0.9628], W=32 is 0.9744x [0.9454,1.0039] [pcc:unverified]",
+          "value": 0.8821
+        }
+      ],
+      "problem": "kernel:rho_bestof2_shared_pm",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.300389,
+      "latest": 1.300389,
+      "latest_derived": {},
+      "metric": "step_speedup_gmean",
+      "points": [
+        {
+          "commit": "c9ce302dd414",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 10500,
+          "record": "20261222T0731Z-bestofk-w32-highpower",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BESTOFK-W32-HIGHPOWER-20261222: 24000/24000 recovered, 0 fruitless cycles, A/A 1.000000. Per-prime gate INCONCLUSIVE (W=16: 1/3, W=32: 0/3 < 0.97x upper CI); pooled W=16 is 0.9333x [0.9047,0.9628], W=32 is 0.9744x [0.9454,1.0039] [pcc:unverified]",
+          "value": 1.300389
+        }
+      ],
+      "problem": "kernel:rho_bestof2_shared_pm",
+      "unit": "ratio"
     },
     {
       "better": "lower",
