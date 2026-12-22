@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0426Z-prime-m6-pseudoslope-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6768,6 +6768,98 @@
       ],
       "problem": "ic:m31-pair-root-index",
       "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 2.0,
+      "latest": 2.0,
+      "latest_derived": {},
+      "metric": "m2_d_nss_slope_per_bit",
+      "points": [
+        {
+          "commit": "a709e700f9c0",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 40,
+          "record": "20261222T0426Z-prime-m6-pseudoslope-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 7A Mythos M6 (M6-PSEUDO-SLOPE-20261221): measured multilinear Boolean-Macaulay / Polynomial-Calculus refutation-degree slope D_pc(b), exact Static Boolean Nullstellensatz degree D_nss(b), and msolve 0.11.0 F4 solving degree D_f4(b) on bit-encoded Semaev S_3 (m=2) and chained S_4 (m=3) across b in {3,4,5,6,7} (160 Galois-clean 12..20-bit targets + 80 parity controls), plus core Lean 4 BooleanMacaulay.lean (0 sorry, standard axioms only) and Otto lab audit. Falsifier (<=0.03/bit) did not fire: 0 oracle disagreements; parity controls collapse to constant D_pc in {1,2} (slope 0.0000/bit); m=2 D_pc grows as floor((b+7)/2) (5,5,6,6,7; slope 0.5000/bit, R^2=0.8929), m=2 D_nss = 2b (slope 2.0000/bit), m=3 D_nss = 3b (slope 3.0000/bit), and chained m=3 D_pc steps 7->8 (b=3->4) and exceeds 18,000 columns (F4>=9) at b=5 [pcc:unverified].",
+          "value": 2.0
+        }
+      ],
+      "problem": "ic:m6-pseudoslope",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.5,
+      "latest": 0.5,
+      "latest_derived": {},
+      "metric": "m2_d_pc_slope_per_bit",
+      "points": [
+        {
+          "commit": "a709e700f9c0",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 40,
+          "record": "20261222T0426Z-prime-m6-pseudoslope-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 7A Mythos M6 (M6-PSEUDO-SLOPE-20261221): measured multilinear Boolean-Macaulay / Polynomial-Calculus refutation-degree slope D_pc(b), exact Static Boolean Nullstellensatz degree D_nss(b), and msolve 0.11.0 F4 solving degree D_f4(b) on bit-encoded Semaev S_3 (m=2) and chained S_4 (m=3) across b in {3,4,5,6,7} (160 Galois-clean 12..20-bit targets + 80 parity controls), plus core Lean 4 BooleanMacaulay.lean (0 sorry, standard axioms only) and Otto lab audit. Falsifier (<=0.03/bit) did not fire: 0 oracle disagreements; parity controls collapse to constant D_pc in {1,2} (slope 0.0000/bit); m=2 D_pc grows as floor((b+7)/2) (5,5,6,6,7; slope 0.5000/bit, R^2=0.8929), m=2 D_nss = 2b (slope 2.0000/bit), m=3 D_nss = 3b (slope 3.0000/bit), and chained m=3 D_pc steps 7->8 (b=3->4) and exceeds 18,000 columns (F4>=9) at b=5 [pcc:unverified].",
+          "value": 0.5
+        }
+      ],
+      "problem": "ic:m6-pseudoslope",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 3.0,
+      "latest": 3.0,
+      "latest_derived": {},
+      "metric": "m3_d_nss_slope_per_bit",
+      "points": [
+        {
+          "commit": "a709e700f9c0",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 40,
+          "record": "20261222T0426Z-prime-m6-pseudoslope-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 7A Mythos M6 (M6-PSEUDO-SLOPE-20261221): measured multilinear Boolean-Macaulay / Polynomial-Calculus refutation-degree slope D_pc(b), exact Static Boolean Nullstellensatz degree D_nss(b), and msolve 0.11.0 F4 solving degree D_f4(b) on bit-encoded Semaev S_3 (m=2) and chained S_4 (m=3) across b in {3,4,5,6,7} (160 Galois-clean 12..20-bit targets + 80 parity controls), plus core Lean 4 BooleanMacaulay.lean (0 sorry, standard axioms only) and Otto lab audit. Falsifier (<=0.03/bit) did not fire: 0 oracle disagreements; parity controls collapse to constant D_pc in {1,2} (slope 0.0000/bit); m=2 D_pc grows as floor((b+7)/2) (5,5,6,6,7; slope 0.5000/bit, R^2=0.8929), m=2 D_nss = 2b (slope 2.0000/bit), m=3 D_nss = 3b (slope 3.0000/bit), and chained m=3 D_pc steps 7->8 (b=3->4) and exceeds 18,000 columns (F4>=9) at b=5 [pcc:unverified].",
+          "value": 3.0
+        }
+      ],
+      "problem": "ic:m6-pseudoslope",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "positive_control_parity_slope_per_bit",
+      "points": [
+        {
+          "commit": "a709e700f9c0",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 80,
+          "record": "20261222T0426Z-prime-m6-pseudoslope-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 7A Mythos M6 (M6-PSEUDO-SLOPE-20261221): measured multilinear Boolean-Macaulay / Polynomial-Calculus refutation-degree slope D_pc(b), exact Static Boolean Nullstellensatz degree D_nss(b), and msolve 0.11.0 F4 solving degree D_f4(b) on bit-encoded Semaev S_3 (m=2) and chained S_4 (m=3) across b in {3,4,5,6,7} (160 Galois-clean 12..20-bit targets + 80 parity controls), plus core Lean 4 BooleanMacaulay.lean (0 sorry, standard axioms only) and Otto lab audit. Falsifier (<=0.03/bit) did not fire: 0 oracle disagreements; parity controls collapse to constant D_pc in {1,2} (slope 0.0000/bit); m=2 D_pc grows as floor((b+7)/2) (5,5,6,6,7; slope 0.5000/bit, R^2=0.8929), m=2 D_nss = 2b (slope 2.0000/bit), m=3 D_nss = 3b (slope 3.0000/bit), and chained m=3 D_pc steps 7->8 (b=3->4) and exceeds 18,000 columns (F4>=9) at b=5 [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:m6-pseudoslope",
+      "unit": "ratio"
     },
     {
       "better": "higher",
