@@ -22,7 +22,7 @@ c.setFillColor(navy); c.setFont('Helvetica-Bold',18)
 c.drawString(42,710,'Triple keys versus six-sum coverage')
 c.setFillColor(muted); c.setFont('Helvetica',10)
 c.drawString(42,690,'Exact support S, relation probability S/r, and full-Fp-operation one-hit proxy.')
-heads=[('r / L',42),('arm',125),('T',210),('S',257),('S/r',320),('hits / 1024',390),('one hit Fp',478)]
+heads=[('r / L',42),('arm',150),('T',223),('S',271),('S/r',327),('hits / 1024',397),('one hit Fp',480)]
 c.setFillColor(teal); c.rect(42,634,528,28,fill=1,stroke=0)
 c.setFillColor(HexColor('#ffffff')); c.setFont('Helvetica-Bold',9)
 for name,x in heads:c.drawString(x,644,name)
