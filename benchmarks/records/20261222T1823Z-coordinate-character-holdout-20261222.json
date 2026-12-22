@@ -1,6 +1,6 @@
 {
   "branch": "codex/prime-m6-coordinate-character-20261222",
-  "closed_utc": null,
+  "closed_utc": "2026-12-22T18:33:53+00:00",
   "commands": [
     {
       "argv": [
@@ -27,19 +27,70 @@
     "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
   },
   "id": "20261222T1823Z-coordinate-character-holdout-20261222",
-  "metrics": [],
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 8,
+      "name": "retained_true_tuples_holdout_primary",
+      "note": "One retained true tuple among 7392 canonical tuples across eight bases",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.0
+    }
+  ],
   "problem": "prime-field-ecdlp-coordinate-character",
-  "raw": [],
+  "raw": [
+    {
+      "bytes": 17989,
+      "path": "research/prime_m6_coordinate_character_20261222/candidate-holdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/27/276c4608f1ceb70feac0f35be47c8cd67f918c8a5b3c08f211979838c7cba613",
+      "sha256": "276c4608f1ceb70feac0f35be47c8cd67f918c8a5b3c08f211979838c7cba613",
+      "uploaded": false
+    },
+    {
+      "bytes": 275,
+      "path": "research/prime_m6_coordinate_character_20261222/candidate-holdout-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d8/d8debba7bf06540189d50c804bcd8368342ecb9da0873885f690cd161b6a3f87",
+      "sha256": "d8debba7bf06540189d50c804bcd8368342ecb9da0873885f690cd161b6a3f87",
+      "uploaded": false
+    },
+    {
+      "bytes": 2011,
+      "path": "research/prime_m6_coordinate_character_20261222/DEV_DECISION.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b1/b15cbc7c0eb4472b5f09c4b4b705d5a457951f895be6534dc76ba8a6198391fc",
+      "sha256": "b15cbc7c0eb4472b5f09c4b4b705d5a457951f895be6534dc76ba8a6198391fc",
+      "uploaded": false
+    },
+    {
+      "bytes": 7121,
+      "path": "research/prime_m6_coordinate_character_20261222/summary.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2a/2aafa4eabe3c5c41dd4a9076e7067dda891ba8e1aa355f0a81343d2369316dd3",
+      "sha256": "2aafa4eabe3c5c41dd4a9076e7067dda891ba8e1aa355f0a81343d2369316dd3",
+      "uploaded": false
+    },
+    {
+      "bytes": 11210,
+      "path": "research/prime_m6_coordinate_character_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3f/3fcae095d129bcb82434d75c8cc7d7b428d9d8d92bf9c04a65ca626068681509",
+      "sha256": "3fcae095d129bcb82434d75c8cc7d7b428d9d8d92bf9c04a65ca626068681509",
+      "uploaded": false
+    }
+  ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "research/prime_m6_coordinate_character_20261222/REPORT.pdf",
     "png": [],
-    "svg": []
+    "svg": [
+      "research/prime_m6_coordinate_character_20261222/support.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "coordinate-character-holdout-20261222",
-  "status": "open",
-  "summary": "",
+  "status": "measured",
+  "summary": "Family-disjoint holdout checksum retention and false-positive census",
   "validation": null
 }

@@ -1,6 +1,6 @@
 {
   "branch": "codex/prime-m6-coordinate-character-20261222",
-  "closed_utc": null,
+  "closed_utc": "2026-12-22T18:33:49+00:00",
   "commands": [
     {
       "argv": [
@@ -40,17 +40,48 @@
   "id": "20261222T1822Z-coordinate-character-dev-20261222",
   "metrics": [],
   "problem": "prime-field-ecdlp-coordinate-character",
-  "raw": [],
+  "raw": [
+    {
+      "bytes": 51228,
+      "path": "research/prime_m6_coordinate_character_20261222/candidate-dev.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ff/fff65f64885618e99f2059d6439ec9046a9c878c1d3a09408c6281240e08d08e",
+      "sha256": "fff65f64885618e99f2059d6439ec9046a9c878c1d3a09408c6281240e08d08e",
+      "uploaded": false
+    },
+    {
+      "bytes": 325,
+      "path": "research/prime_m6_coordinate_character_20261222/candidate-dev-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a5/a5a8e44a2e3e5aa7e67db1af0007648ce5ea241c0b54313220b680d213cdbf85",
+      "sha256": "a5a8e44a2e3e5aa7e67db1af0007648ce5ea241c0b54313220b680d213cdbf85",
+      "uploaded": false
+    },
+    {
+      "bytes": 521,
+      "path": "research/prime_m6_coordinate_character_20261222/CORRECTION.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/09/09208519733affe060a0573e1a32050fa9a1298da6f68ca506245a948c459c28",
+      "sha256": "09208519733affe060a0573e1a32050fa9a1298da6f68ca506245a948c459c28",
+      "uploaded": false
+    },
+    {
+      "bytes": 12171,
+      "path": "research/prime_m6_coordinate_character_20261222/curve-selection.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e6/e6ff652a4b1e829954b4baa19ce0971c0eb0e9fd6e916cd9a837247a5e186a3a",
+      "sha256": "e6ff652a4b1e829954b4baa19ce0971c0eb0e9fd6e916cd9a837247a5e186a3a",
+      "uploaded": false
+    }
+  ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "research/prime_m6_coordinate_character_20261222/REPORT.pdf",
     "png": [],
-    "svg": []
+    "svg": [
+      "research/prime_m6_coordinate_character_20261222/support.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "coordinate-character-dev-20261222",
-  "status": "open",
-  "summary": "",
+  "status": "invalid",
+  "summary": "First launch exited before output; zero-counter correction and successful invocation retained",
   "validation": null
 }
