@@ -571,7 +571,7 @@ pub fn solve_hnp_lll(curve: &Curve, inst: &HnpInstance) -> LllSolveResult {
     compute_gso(&basis, &mut bstar, &mut mu, &mut norm_sq);
 
     let delta = Dd::from_f64(0.99);
-    let max_iters: u64 = 100_000;
+    let max_iters: u64 = 50_000;
     let mut iters: u64 = 0;
     let mut swaps: u64 = 0;
     let mut overflowed = false;
@@ -580,8 +580,7 @@ pub fn solve_hnp_lll(curve: &Curve, inst: &HnpInstance) -> LllSolveResult {
     while k < d && iters < max_iters {
         iters += 1;
 
-        // Size-reduce row k against j = k-1 .. 0, keeping exact i128 basis.
-        let mut modified = false;
+        // Size-reduce row k against j = k-1 .. 0 with O(d) mu updates.
         for j in (0..k).rev() {
             if mu[k][j].abs_gt_half() {
                 let Some(q) = mu[k][j].round_to_i128() else {
@@ -593,15 +592,19 @@ pub fn solve_hnp_lll(curve: &Curve, inst: &HnpInstance) -> LllSolveResult {
                         overflowed = true;
                         break;
                     }
-                    modified = true;
+                    let q_dd = Dd::from_i128(q);
+                    let (head, tail) = mu.split_at_mut(k);
+                    let mu_k = &mut tail[0];
+                    let mu_j = &head[j];
+                    mu_k[j] = mu_k[j].sub(q_dd);
+                    for (dst, &src) in mu_k.iter_mut().zip(mu_j.iter()).take(j) {
+                        *dst = dst.sub(q_dd.mul(src));
+                    }
                 }
             }
         }
         if overflowed {
             break;
-        }
-        if modified {
-            compute_gso(&basis, &mut bstar, &mut mu, &mut norm_sq);
         }
 
         // Lovasz condition: ||b*_k||^2 >= (delta - mu_{k,k-1}^2) ||b*_{k-1}||^2
@@ -613,7 +616,33 @@ pub fn solve_hnp_lll(curve: &Curve, inst: &HnpInstance) -> LllSolveResult {
         } else {
             basis.swap(k, k - 1);
             swaps += 1;
-            compute_gso(&basis, &mut bstar, &mut mu, &mut norm_sq);
+            if swaps.is_multiple_of(64) {
+                compute_gso(&basis, &mut bstar, &mut mu, &mut norm_sq);
+            } else {
+                // Standard O(d) Lovasz swap update for mu and norm_sq.
+                let b_k1 = norm_sq[k - 1];
+                let b_k = norm_sq[k];
+                let mu_k_k1 = mu[k][k - 1];
+                let b_new = b_k.add(mu_k_k1.mul(mu_k_k1).mul(b_k1));
+                if b_new.hi == 0.0 && b_new.lo == 0.0 {
+                    compute_gso(&basis, &mut bstar, &mut mu, &mut norm_sq);
+                } else {
+                    let mu_new = mu_k_k1.mul(b_k1).div(b_new);
+                    let b_k_new = b_k.mul(b_k1).div(b_new);
+                    norm_sq[k - 1] = b_new;
+                    norm_sq[k] = b_k_new;
+                    mu[k][k - 1] = mu_new;
+                    let (head, tail) = mu.split_at_mut(k);
+                    for (a, b) in head[k - 1].iter_mut().zip(tail[0].iter_mut()).take(k - 1) {
+                        std::mem::swap(a, b);
+                    }
+                    for row in tail.iter_mut().take(d - k).skip(1) {
+                        let t = row[k];
+                        row[k] = row[k - 1].sub(mu_k_k1.mul(t));
+                        row[k - 1] = t.add(mu_new.mul(row[k]));
+                    }
+                }
+            }
             if k > 1 {
                 k -= 1;
             }
