@@ -38,7 +38,7 @@ For prime $q \in \{2, 3, 5, 7\}$ and $n \in \{2, 3\}$, a trace $t_E \in \mathbb{
    - for $n = 2$: $t_E \ne t_0^2 - 2q$ for all $t_0 \in \mathbb{Z}$ with $|t_0| \le \lfloor 2\sqrt{q} \rfloor$;
    - for $n = 3$: $t_E \ne t_0^3 - 3q t_0$ for all $t_0 \in \mathbb{Z}$ with $|t_0| \le \lfloor 2\sqrt{q} \rfloor$.
 
-Every $t_E \in \mathcal{T}(q, n)$ is additionally verified to be realized by an explicit elliptic curve $E / \mathbb{F}_{q^n}$ (via direct curve search in the Rust instrument).
+Every $t_E \in \mathcal{T}(q, n)$ is additionally verified to be realized by an explicit elliptic curve $E / \mathbb{F}_{q^n}$ (via direct curve search in the Rust instrument) `[pcc:unverified]`.
 
 ## 4. Census Cells
 
@@ -58,11 +58,11 @@ Every $t_E \in \mathcal{T}(q, n)$ is additionally verified to be realized by an 
   - $q = 5$: deterministic seeded sample (`SEEDS.json`: $2{,}000{,}000$ trials).
   - $q = 7$: deterministic seeded sample (`SEEDS.json`: $1{,}000{,}000$ trials).
 
-Smoothness over $\overline{\mathbb{F}_q}$ for a plane quartic $F = 0$ is verified by checking that the Jacobian system $F = F_X = F_Y = F_Z = 0$ has no solution in $\mathbb{P}^2(\mathbb{F}_{q^d})$ for $d \in \{1, 2, 3, 4\}$ (note: $F = 0$ is required in characteristic $2$ since Euler's identity vanishes).
+Smoothness over $\overline{\mathbb{F}_q}$ for a plane quartic $F = 0$ is verified by checking that the Jacobian system $F = F_X = F_Y = F_Z = 0$ has no solution in $\mathbb{P}^2(\mathbb{F}_{q^d})$ for $d \in \{1, 2, 3, 4\}$ (note: $F = 0$ is required in characteristic $2$ since Euler's identity vanishes) `[pcc:unverified]`.
 
 ## 5. Controls
 
-1. **Planted positive control:** Construct an explicit genus-2 curve $H / \mathbb{F}_q$ ($q \in \{3, 5\}$) that satisfies $a_1 = 0$ and $a_2 = -t_E$ for a verified ordinary elliptic curve $E / \mathbb{F}_{q^2}$, and confirm both $P_H(T) = P_E(T^2)$ and $\#\mathrm{Jac}(H)(\mathbb{F}_q) = \#E(\mathbb{F}_{q^2})$. Also verify the explicit bielliptic construction $H: y^2 = x^6 + a x^4 + b x^2 + c$ whose Jacobian decomposes as $E_1 \times E_2$.
+1. **Planted positive control:** Construct an explicit genus-2 curve $H / \mathbb{F}_q$ ($q \in \{3, 5\}$) that satisfies $a_1 = 0$ and $a_2 = -t_E$ for a verified ordinary elliptic curve $E / \mathbb{F}_{q^2}$, and confirm both $P_H(T) = P_E(T^2)$ and $\#\mathrm{Jac}(H)(\mathbb{F}_q) = \#E(\mathbb{F}_{q^2})$ `[pcc:unverified]`. Also verify the explicit bielliptic construction $H: y^2 = x^6 + a x^4 + b x^2 + c$ whose Jacobian decomposes as $E_1 \times E_2$.
 2. **A/A replicate control:** Re-run the exact same seeded pipeline on `(n=3, q=5)` with an independent replicate seed (`aa_seed`) and also verify byte-identical replay on the primary seed.
 
 ## 6. Pre-registered Falsifier
