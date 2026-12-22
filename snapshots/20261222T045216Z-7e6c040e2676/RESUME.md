@@ -1,0 +1,30 @@
+# Resume: SAC 2020 ECC2K-130 port
+
+## Goal
+Move the useful, independently checked Rust SAC 2020 ECC2K-130 work from aburan28/certicom-ecc-challenges PR #1 into aburan28/cryptanalysis PR #4. Integrate with the existing suite instead of replacing its stronger implementations. No public-target DLP or speedup is claimed.
+
+## Lead / hypothesis
+The standalone crate's cofactor-projected normal-weight-two factor base is distinct from the destination's subgroup-filtered fixed profile: 32 signed Frobenius columns and 8384 subgroup points versus 14 columns and 3668 points. Check this through the native suite factor-base builder.
+
+## Spec
+Source: /workspace/scratch/certicom-ecc-challenges/ecc-oracle-rust, especially SAC2020.md and sac2020_normal_basis.jsonl. Destination: suite/src/cryptanalysis/ecc2k130_index_calculus.rs and existing suite/docs/ic/FIXED_PARAMETERS.md. Deterministic exact-parameter control; no random seeds, new performance claim, or benchmark admission. PR #4 is the draft tracking record.
+
+## State
+Branch codex/sac2020-ecc2k130-port-20261221 is based on origin/main. Tracking line in docs/ACTIVE.md and draft PR #4 are pushed. Existing suite has Semaev, descent, Groebner, Frobenius orbit, and normal-basis machinery. The projected_hamming_weight_two_factor_base, the 32-column/8384-point exact test, the native binary S6 resultant, and both toy and exact ECC2K-130 S6 group-witness controls passed. Source crate separately recorded those properties, but its claims remain unverified under this repo's PCC rules. Repository-wide clippy fails on 33 unrelated existing diagnostics; draft PR remains blocked on that gate.
+
+## Next steps
+The code and gate record are pushed to PR #4, and the misplaced source PR is closed with a pointer. The projected weight-two base has a rigorous five-summand uniform-target coverage ceiling below 6.09e-20, so seek a substantially wider base with an affordable coordinate-input decomposition oracle. Resolve the repository-wide clippy baseline before marking this PR ready. No merge while the gate fails.
+
+## Runs in flight
+None. Passed: cargo test --release --lib projected_weight_two_base_matches_independent_reference; cargo test --release --lib five_slot_s6_descent_matches_group_witness_and_direct_truth_table; cargo test --release --lib s6_exact_ecc2k130_group_witness; cargo build --release --bin ca-icx. Full workspace cargo fmt --all --check found widespread preexisting drift; touched Rust files pass rustfmt --check. Required clippy command fails on 33 unrelated existing warnings, none in changed files.
+
+## Stop and success conditions
+Success: destination suite contains the nonduplicate projected factor-base path, its exact controls pass, the source techniques are mapped to native capabilities or recorded as inapplicable, documentation and PR are accurate, and the destination PR is merged or explicitly blocked. No ECC2K-130 solve is implied. Stop on a concrete authorization or infrastructure blocker after reasonable alternatives.
+
+## Open questions
+The projected base reproduces the independent 32/8384 count using the suite's checkpoint normal basis. Challenge-scale five-term relation yield and a cheaper decomposition oracle remain open. The existing repository clippy baseline blocks a ready PR under the project rules.
+
+## Current continuation
+The projected weight-two base's five-sum uniform-target coverage is bounded by 8384^5/N < 6.09e-20; this was added to the existing problem record and PR #4 at commit 7e6c040e2. The misplaced source PR is closed. A new exact n=131 invariant-factor representation and small-base unit test uncovered that `kernel_basis_of` truncates both images and preimages to u64. The first release test failed when the small base returned None. An uncommitted full-width BigUint elimination branch now fixes that path. Next run: `cd suite && cargo test --release --lib exact_field_invariant_factor_degrees_and_small_base` after checkpoint push and gate. This is a deterministic correctness control, no performance or public-log claim.
+
+The first rerun passed after the BigUint fix. The test now additionally checks that the small invariant base has no prime-subgroup points and that the degree-130 factor yields a 130-dimensional trace-zero kernel. Rerun this strengthened test after checkpoint push and gate before committing.
