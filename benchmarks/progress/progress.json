@@ -27,17 +27,385 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1215Z-prime-m6-gram-detector",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "lower",
+      "first": 3286.515625,
+      "latest": 3286.515625,
+      "latest_derived": {},
+      "metric": "candidate_fp_ops_per_probe_r131009",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 3286.515625
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1555.44140625,
+      "latest": 1555.44140625,
+      "latest_derived": {},
+      "metric": "candidate_fp_ops_per_probe_r4073",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 1555.44140625
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 4055.4765625,
+      "latest": 4055.4765625,
+      "latest_derived": {},
+      "metric": "candidate_fp_ops_per_probe_r524497",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 4055.4765625
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2915.98828125,
+      "latest": 2915.98828125,
+      "latest_derived": {},
+      "metric": "candidate_fp_ops_per_probe_r65831",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 2915.98828125
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 31.0,
+      "latest": 31.0,
+      "latest_derived": {},
+      "metric": "natural_true_relations_r131009",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 31.0
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 23.0,
+      "latest": 23.0,
+      "latest_derived": {},
+      "metric": "natural_true_relations_r4073",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 23.0
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 64.0,
+      "latest": 64.0,
+      "latest_derived": {},
+      "metric": "natural_true_relations_r524497",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 64.0
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 40.0,
+      "latest": 40.0,
+      "latest_derived": {},
+      "metric": "natural_true_relations_r65831",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 40.0
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 546145.0,
+      "latest": 546145.0,
+      "latest_derived": {},
+      "metric": "rho_cold_fp_ops_r131009",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 546145.0
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 26394.0,
+      "latest": 26394.0,
+      "latest_derived": {},
+      "metric": "rho_cold_fp_ops_r4073",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 26394.0
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 6990283.0,
+      "latest": 6990283.0,
+      "latest_derived": {},
+      "metric": "rho_cold_fp_ops_r524497",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 6990283.0
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 116913.0,
+      "latest": 116913.0,
+      "latest_derived": {},
+      "metric": "rho_cold_fp_ops_r65831",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 116913.0
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "useful_gram_detections_r131009",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "useful_gram_detections_r4073",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "useful_gram_detections_r524497",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "useful_gram_detections_r65831",
+      "points": [
+        {
+          "commit": "481a33a9fe86",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1215Z-prime-m6-gram-detector",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+      "unit": "count"
+    },
     {
       "better": "lower",
       "first": 8.976,
