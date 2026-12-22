@@ -619,4 +619,26 @@ mod tests {
         assert!(steps>0);
         assert_eq!(ref_scalar(c,g,d),q);
     }
+
+    #[test]
+    fn exceptional_full_point_branches() {
+        let c=Curve{p:7,a:0,b:1,r:12};
+        let p=Point{x:0,y:1,inf:false};
+        let minus=Point{x:0,y:6,inf:false};
+        let torsion=Point{x:3,y:0,inf:false};
+        let mut f=Field::new(c);
+        assert_eq!(f.point_add(p,minus),Point::O);
+        assert_eq!(f.point_add(torsion,torsion),Point::O);
+        assert_eq!(f.point_add(Point::O,p),p);
+        assert_eq!(f.point_add(p,Point::O),p);
+        assert_eq!(f.point_add(p,p),ref_add(c,p,p));
+        let triple=triples(&mut f,&[p],&[p],&[p]);
+        assert_eq!(triple[0].0,ref_add(c,ref_add(c,p,p),p));
+        assert!(f.cost.vertical>=2 && f.cost.doubling>=1);
+        let prime=Curve{p:2027,a:1086,b:64,r:2069};
+        let g=Point{x:458,y:183,inf:false};
+        let q=Point{x:2009,y:440,inf:false};
+        assert_eq!(ref_scalar(prime,g,1087),q);
+        assert_ne!(ref_scalar(prime,g,prime.r-1087),q);
+    }
 }
