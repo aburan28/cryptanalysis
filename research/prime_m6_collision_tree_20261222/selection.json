@@ -1,0 +1,931 @@
+{
+  "schema": "m6-collision-curve-selection/v1",
+  "factor_db_fetch_utc_end": "2026-12-22T15:55:20Z",
+  "selection_rule": "first nonsingular SHA-derived curve with FactorDB P full-group order r and r != p; first 256 candidate indices",
+  "panel": [
+    {
+      "p": 1019,
+      "candidate_file": "curves-1019.json",
+      "candidate_sha256": "04a69f5b3f4cde22087e8556a96b91e1e9dc480ba36beb1bb550095f42ad4a26",
+      "checked": [
+        {
+          "index": 0,
+          "order": 987,
+          "fid": 987,
+          "status": "FF"
+        },
+        {
+          "index": 1,
+          "order": 968,
+          "fid": 968,
+          "status": "FF"
+        },
+        {
+          "index": 2,
+          "order": 1009,
+          "fid": 1009,
+          "status": "P"
+        }
+      ],
+      "selected": {
+        "index": 2,
+        "a": 554,
+        "b": 58,
+        "r": 1009,
+        "fid": 1009,
+        "status": "P"
+      }
+    },
+    {
+      "p": 4007,
+      "candidate_file": "curves-4007-256.json",
+      "candidate_sha256": "1feb353c4795e308afff6b8cb27e1b8b299fb70b1ac29c3793a772d93266564f",
+      "checked": [
+        {
+          "index": 0,
+          "order": 3933,
+          "fid": 3933,
+          "status": "FF"
+        },
+        {
+          "index": 1,
+          "order": 3916,
+          "fid": 3916,
+          "status": "FF"
+        },
+        {
+          "index": 2,
+          "order": 3891,
+          "fid": 3891,
+          "status": "FF"
+        },
+        {
+          "index": 3,
+          "order": 4120,
+          "fid": 4120,
+          "status": "FF"
+        },
+        {
+          "index": 4,
+          "order": 3962,
+          "fid": 3962,
+          "status": "FF"
+        },
+        {
+          "index": 5,
+          "order": 4088,
+          "fid": 4088,
+          "status": "FF"
+        },
+        {
+          "index": 6,
+          "order": 4072,
+          "fid": 4072,
+          "status": "FF"
+        },
+        {
+          "index": 7,
+          "order": 3986,
+          "fid": 3986,
+          "status": "FF"
+        },
+        {
+          "index": 8,
+          "order": 4000,
+          "fid": 4000,
+          "status": "FF"
+        },
+        {
+          "index": 9,
+          "order": 4012,
+          "fid": 4012,
+          "status": "FF"
+        },
+        {
+          "index": 10,
+          "order": 4120,
+          "fid": 4120,
+          "status": "FF"
+        },
+        {
+          "index": 11,
+          "order": 4008,
+          "fid": 4008,
+          "status": "FF"
+        },
+        {
+          "index": 12,
+          "order": 4062,
+          "fid": 4062,
+          "status": "FF"
+        },
+        {
+          "index": 13,
+          "order": 4039,
+          "fid": 4039,
+          "status": "FF"
+        },
+        {
+          "index": 14,
+          "order": 3921,
+          "fid": 3921,
+          "status": "FF"
+        },
+        {
+          "index": 15,
+          "order": 4061,
+          "fid": 4061,
+          "status": "FF"
+        },
+        {
+          "index": 16,
+          "order": 3965,
+          "fid": 3965,
+          "status": "FF"
+        },
+        {
+          "index": 17,
+          "order": 3976,
+          "fid": 3976,
+          "status": "FF"
+        },
+        {
+          "index": 18,
+          "order": 4104,
+          "fid": 4104,
+          "status": "FF"
+        },
+        {
+          "index": 19,
+          "order": 4036,
+          "fid": 4036,
+          "status": "FF"
+        },
+        {
+          "index": 20,
+          "order": 3952,
+          "fid": 3952,
+          "status": "FF"
+        },
+        {
+          "index": 21,
+          "order": 3984,
+          "fid": 3984,
+          "status": "FF"
+        },
+        {
+          "index": 22,
+          "order": 4032,
+          "fid": 4032,
+          "status": "FF"
+        },
+        {
+          "index": 23,
+          "order": 3930,
+          "fid": 3930,
+          "status": "FF"
+        },
+        {
+          "index": 24,
+          "order": 4056,
+          "fid": 4056,
+          "status": "FF"
+        },
+        {
+          "index": 25,
+          "order": 4062,
+          "fid": 4062,
+          "status": "FF"
+        },
+        {
+          "index": 26,
+          "order": 3959,
+          "fid": 3959,
+          "status": "FF"
+        },
+        {
+          "index": 27,
+          "order": 4058,
+          "fid": 4058,
+          "status": "FF"
+        },
+        {
+          "index": 28,
+          "order": 3983,
+          "fid": 3983,
+          "status": "FF"
+        },
+        {
+          "index": 29,
+          "order": 4103,
+          "fid": 4103,
+          "status": "FF"
+        },
+        {
+          "index": 30,
+          "order": 3999,
+          "fid": 3999,
+          "status": "FF"
+        },
+        {
+          "index": 31,
+          "order": 4056,
+          "fid": 4056,
+          "status": "FF"
+        },
+        {
+          "index": 32,
+          "order": 3956,
+          "fid": 3956,
+          "status": "FF"
+        },
+        {
+          "index": 33,
+          "order": 3973,
+          "fid": 3973,
+          "status": "FF"
+        },
+        {
+          "index": 34,
+          "order": 4020,
+          "fid": 4020,
+          "status": "FF"
+        },
+        {
+          "index": 35,
+          "order": 3915,
+          "fid": 3915,
+          "status": "FF"
+        },
+        {
+          "index": 36,
+          "order": 3916,
+          "fid": 3916,
+          "status": "FF"
+        },
+        {
+          "index": 37,
+          "order": 4008,
+          "fid": 4008,
+          "status": "FF"
+        },
+        {
+          "index": 38,
+          "order": 3905,
+          "fid": 3905,
+          "status": "FF"
+        },
+        {
+          "index": 39,
+          "order": 4000,
+          "fid": 4000,
+          "status": "FF"
+        },
+        {
+          "index": 40,
+          "order": 4047,
+          "fid": 4047,
+          "status": "FF"
+        },
+        {
+          "index": 41,
+          "order": 4006,
+          "fid": 4006,
+          "status": "FF"
+        },
+        {
+          "index": 42,
+          "order": 3950,
+          "fid": 3950,
+          "status": "FF"
+        },
+        {
+          "index": 43,
+          "order": 4022,
+          "fid": 4022,
+          "status": "FF"
+        },
+        {
+          "index": 44,
+          "order": 3884,
+          "fid": 3884,
+          "status": "FF"
+        },
+        {
+          "index": 45,
+          "order": 4000,
+          "fid": 4000,
+          "status": "FF"
+        },
+        {
+          "index": 46,
+          "order": 3996,
+          "fid": 3996,
+          "status": "FF"
+        },
+        {
+          "index": 47,
+          "order": 3982,
+          "fid": 3982,
+          "status": "FF"
+        },
+        {
+          "index": 48,
+          "order": 3960,
+          "fid": 3960,
+          "status": "FF"
+        },
+        {
+          "index": 49,
+          "order": 4024,
+          "fid": 4024,
+          "status": "FF"
+        },
+        {
+          "index": 50,
+          "order": 4128,
+          "fid": 4128,
+          "status": "FF"
+        },
+        {
+          "index": 51,
+          "order": 3925,
+          "fid": 3925,
+          "status": "FF"
+        },
+        {
+          "index": 52,
+          "order": 3986,
+          "fid": 3986,
+          "status": "FF"
+        },
+        {
+          "index": 53,
+          "order": 4072,
+          "fid": 4072,
+          "status": "FF"
+        },
+        {
+          "index": 54,
+          "order": 4027,
+          "fid": 4027,
+          "status": "P"
+        }
+      ],
+      "selected": {
+        "index": 54,
+        "a": 2172,
+        "b": 680,
+        "r": 4027,
+        "fid": 4027,
+        "status": "P"
+      }
+    },
+    {
+      "p": 16067,
+      "candidate_file": "curves-16067.json",
+      "candidate_sha256": "39a030908b37b0e9131fe819bee6966dc6b1d87cff3054aa6dcf0059366fbdc6",
+      "checked": [
+        {
+          "index": 0,
+          "order": 15872,
+          "fid": 15872,
+          "status": "FF"
+        },
+        {
+          "index": 1,
+          "order": 15831,
+          "fid": 15831,
+          "status": "FF"
+        },
+        {
+          "index": 2,
+          "order": 16232,
+          "fid": 16232,
+          "status": "FF"
+        },
+        {
+          "index": 3,
+          "order": 16200,
+          "fid": 16200,
+          "status": "FF"
+        },
+        {
+          "index": 4,
+          "order": 16106,
+          "fid": 16106,
+          "status": "FF"
+        },
+        {
+          "index": 5,
+          "order": 16120,
+          "fid": 16120,
+          "status": "FF"
+        },
+        {
+          "index": 6,
+          "order": 15990,
+          "fid": 15990,
+          "status": "FF"
+        },
+        {
+          "index": 7,
+          "order": 15996,
+          "fid": 15996,
+          "status": "FF"
+        },
+        {
+          "index": 8,
+          "order": 16032,
+          "fid": 16032,
+          "status": "FF"
+        },
+        {
+          "index": 9,
+          "order": 16008,
+          "fid": 16008,
+          "status": "FF"
+        },
+        {
+          "index": 10,
+          "order": 16173,
+          "fid": 16173,
+          "status": "FF"
+        },
+        {
+          "index": 11,
+          "order": 16296,
+          "fid": 16296,
+          "status": "FF"
+        },
+        {
+          "index": 12,
+          "order": 15897,
+          "fid": 15897,
+          "status": "FF"
+        },
+        {
+          "index": 13,
+          "order": 15852,
+          "fid": 15852,
+          "status": "FF"
+        },
+        {
+          "index": 14,
+          "order": 16266,
+          "fid": 16266,
+          "status": "FF"
+        },
+        {
+          "index": 15,
+          "order": 16213,
+          "fid": 16213,
+          "status": "FF"
+        },
+        {
+          "index": 16,
+          "order": 16057,
+          "fid": 16057,
+          "status": "P"
+        }
+      ],
+      "selected": {
+        "index": 16,
+        "a": 13138,
+        "b": 4477,
+        "r": 16057,
+        "fid": 16057,
+        "status": "P"
+      }
+    },
+    {
+      "p": 64007,
+      "candidate_file": "curves-64007-256.json",
+      "candidate_sha256": "a61ad3f0a4aaaf37ec1dde577cfdabe396a4ec22f94477d09c4fbe4813b5c47e",
+      "checked": [
+        {
+          "index": 0,
+          "order": 63881,
+          "fid": 63881,
+          "status": "FF"
+        },
+        {
+          "index": 1,
+          "order": 64210,
+          "fid": 64210,
+          "status": "FF"
+        },
+        {
+          "index": 2,
+          "order": 64110,
+          "fid": 64110,
+          "status": "FF"
+        },
+        {
+          "index": 3,
+          "order": 64086,
+          "fid": 64086,
+          "status": "FF"
+        },
+        {
+          "index": 4,
+          "order": 64315,
+          "fid": 64315,
+          "status": "FF"
+        },
+        {
+          "index": 5,
+          "order": 64418,
+          "fid": 64418,
+          "status": "FF"
+        },
+        {
+          "index": 6,
+          "order": 63840,
+          "fid": 63840,
+          "status": "FF"
+        },
+        {
+          "index": 7,
+          "order": 64116,
+          "fid": 64116,
+          "status": "FF"
+        },
+        {
+          "index": 8,
+          "order": 64396,
+          "fid": 64396,
+          "status": "FF"
+        },
+        {
+          "index": 9,
+          "order": 63789,
+          "fid": 63789,
+          "status": "FF"
+        },
+        {
+          "index": 10,
+          "order": 64388,
+          "fid": 64388,
+          "status": "FF"
+        },
+        {
+          "index": 11,
+          "order": 64328,
+          "fid": 64328,
+          "status": "FF"
+        },
+        {
+          "index": 12,
+          "order": 63861,
+          "fid": 63861,
+          "status": "FF"
+        },
+        {
+          "index": 13,
+          "order": 63780,
+          "fid": 63780,
+          "status": "FF"
+        },
+        {
+          "index": 14,
+          "order": 63975,
+          "fid": 63975,
+          "status": "FF"
+        },
+        {
+          "index": 15,
+          "order": 64221,
+          "fid": 64221,
+          "status": "FF"
+        },
+        {
+          "index": 16,
+          "order": 63705,
+          "fid": 63705,
+          "status": "FF"
+        },
+        {
+          "index": 17,
+          "order": 64132,
+          "fid": 64132,
+          "status": "FF"
+        },
+        {
+          "index": 18,
+          "order": 64152,
+          "fid": 64152,
+          "status": "FF"
+        },
+        {
+          "index": 19,
+          "order": 64090,
+          "fid": 64090,
+          "status": "FF"
+        },
+        {
+          "index": 20,
+          "order": 64430,
+          "fid": 64430,
+          "status": "FF"
+        },
+        {
+          "index": 21,
+          "order": 63889,
+          "fid": 63889,
+          "status": "FF"
+        },
+        {
+          "index": 22,
+          "order": 64321,
+          "fid": 64321,
+          "status": "FF"
+        },
+        {
+          "index": 23,
+          "order": 63608,
+          "fid": 63608,
+          "status": "FF"
+        },
+        {
+          "index": 24,
+          "order": 64100,
+          "fid": 64100,
+          "status": "FF"
+        },
+        {
+          "index": 25,
+          "order": 64161,
+          "fid": 64161,
+          "status": "FF"
+        },
+        {
+          "index": 26,
+          "order": 64203,
+          "fid": 64203,
+          "status": "FF"
+        },
+        {
+          "index": 27,
+          "order": 63600,
+          "fid": 63600,
+          "status": "FF"
+        },
+        {
+          "index": 28,
+          "order": 64148,
+          "fid": 64148,
+          "status": "FF"
+        },
+        {
+          "index": 29,
+          "order": 63741,
+          "fid": 63741,
+          "status": "FF"
+        },
+        {
+          "index": 30,
+          "order": 63583,
+          "fid": 63583,
+          "status": "FF"
+        },
+        {
+          "index": 31,
+          "order": 64484,
+          "fid": 64484,
+          "status": "FF"
+        },
+        {
+          "index": 32,
+          "order": 63984,
+          "fid": 63984,
+          "status": "FF"
+        },
+        {
+          "index": 33,
+          "order": 64027,
+          "fid": 64027,
+          "status": "FF"
+        },
+        {
+          "index": 34,
+          "order": 64248,
+          "fid": 64248,
+          "status": "FF"
+        },
+        {
+          "index": 35,
+          "order": 64235,
+          "fid": 64235,
+          "status": "FF"
+        },
+        {
+          "index": 36,
+          "order": 63645,
+          "fid": 63645,
+          "status": "FF"
+        },
+        {
+          "index": 37,
+          "order": 63740,
+          "fid": 63740,
+          "status": "FF"
+        },
+        {
+          "index": 38,
+          "order": 63508,
+          "fid": 63508,
+          "status": "FF"
+        },
+        {
+          "index": 39,
+          "order": 63718,
+          "fid": 63718,
+          "status": "FF"
+        },
+        {
+          "index": 40,
+          "order": 63920,
+          "fid": 63920,
+          "status": "FF"
+        },
+        {
+          "index": 41,
+          "order": 64388,
+          "fid": 64388,
+          "status": "FF"
+        },
+        {
+          "index": 42,
+          "order": 63678,
+          "fid": 63678,
+          "status": "FF"
+        },
+        {
+          "index": 43,
+          "order": 63594,
+          "fid": 63594,
+          "status": "FF"
+        },
+        {
+          "index": 44,
+          "order": 64234,
+          "fid": 64234,
+          "status": "FF"
+        },
+        {
+          "index": 45,
+          "order": 63546,
+          "fid": 63546,
+          "status": "FF"
+        },
+        {
+          "index": 46,
+          "order": 63946,
+          "fid": 63946,
+          "status": "FF"
+        },
+        {
+          "index": 47,
+          "order": 64509,
+          "fid": 64509,
+          "status": "FF"
+        },
+        {
+          "index": 48,
+          "order": 63656,
+          "fid": 63656,
+          "status": "FF"
+        },
+        {
+          "index": 49,
+          "order": 63725,
+          "fid": 63725,
+          "status": "FF"
+        },
+        {
+          "index": 50,
+          "order": 63690,
+          "fid": 63690,
+          "status": "FF"
+        },
+        {
+          "index": 51,
+          "order": 64322,
+          "fid": 64322,
+          "status": "FF"
+        },
+        {
+          "index": 52,
+          "order": 63694,
+          "fid": 63694,
+          "status": "FF"
+        },
+        {
+          "index": 53,
+          "order": 64090,
+          "fid": 64090,
+          "status": "FF"
+        },
+        {
+          "index": 54,
+          "order": 63686,
+          "fid": 63686,
+          "status": "FF"
+        },
+        {
+          "index": 55,
+          "order": 63600,
+          "fid": 63600,
+          "status": "FF"
+        },
+        {
+          "index": 56,
+          "order": 63960,
+          "fid": 63960,
+          "status": "FF"
+        },
+        {
+          "index": 57,
+          "order": 64098,
+          "fid": 64098,
+          "status": "FF"
+        },
+        {
+          "index": 58,
+          "order": 64256,
+          "fid": 64256,
+          "status": "FF"
+        },
+        {
+          "index": 59,
+          "order": 64409,
+          "fid": 64409,
+          "status": "FF"
+        },
+        {
+          "index": 60,
+          "order": 64101,
+          "fid": 64101,
+          "status": "FF"
+        },
+        {
+          "index": 61,
+          "order": 64191,
+          "fid": 64191,
+          "status": "FF"
+        },
+        {
+          "index": 62,
+          "order": 64206,
+          "fid": 64206,
+          "status": "FF"
+        },
+        {
+          "index": 63,
+          "order": 64496,
+          "fid": 64496,
+          "status": "FF"
+        },
+        {
+          "index": 64,
+          "order": 64291,
+          "fid": 64291,
+          "status": "FF"
+        },
+        {
+          "index": 65,
+          "order": 63800,
+          "fid": 63800,
+          "status": "FF"
+        },
+        {
+          "index": 66,
+          "order": 63861,
+          "fid": 63861,
+          "status": "FF"
+        },
+        {
+          "index": 67,
+          "order": 63890,
+          "fid": 63890,
+          "status": "FF"
+        },
+        {
+          "index": 68,
+          "order": 63773,
+          "fid": 63773,
+          "status": "P"
+        }
+      ],
+      "selected": {
+        "index": 68,
+        "a": 1285,
+        "b": 28846,
+        "r": 63773,
+        "fid": 63773,
+        "status": "P"
+      }
+    }
+  ]
+}
