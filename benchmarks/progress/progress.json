@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1926Z-frob-chain-modn-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -2411,6 +2411,98 @@
       ],
       "problem": "elliptic-net-instrument-cost",
       "unit": "ops_per_s"
+    },
+    {
+      "better": "lower",
+      "first": 947.35,
+      "latest": 947.35,
+      "latest_derived": {},
+      "metric": "m3_k5_max_cols_frob",
+      "points": [
+        {
+          "commit": "22a0e77f69ce",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 40,
+          "record": "20261222T1926Z-frob-chain-modn-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FROBENIUS-CHAIN-MOD-N-20261222: 720/720 msolve runs exit 0, FALSIFIED vs flat_sym_poly (6.579x max F4 cols at m=3,k=5), beats point_level_chain (0.061x cols, 32.8x faster). All 13 frob/flat vs point differences are repeated-root-only SAT targets.",
+          "value": 947.35
+        }
+      ],
+      "problem": "frob-chain-modn",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 15493.0,
+      "latest": 15493.0,
+      "latest_derived": {},
+      "metric": "m3_k5_max_cols_point",
+      "points": [
+        {
+          "commit": "22a0e77f69ce",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 40,
+          "record": "20261222T1926Z-frob-chain-modn-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FROBENIUS-CHAIN-MOD-N-20261222: 720/720 msolve runs exit 0, FALSIFIED vs flat_sym_poly (6.579x max F4 cols at m=3,k=5), beats point_level_chain (0.061x cols, 32.8x faster). All 13 frob/flat vs point differences are repeated-root-only SAT targets.",
+          "value": 15493.0
+        }
+      ],
+      "problem": "frob-chain-modn",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 6.578819,
+      "latest": 6.578819,
+      "latest_derived": {},
+      "metric": "m3_k5_ratio_vs_flat",
+      "points": [
+        {
+          "commit": "22a0e77f69ce",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 40,
+          "record": "20261222T1926Z-frob-chain-modn-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FROBENIUS-CHAIN-MOD-N-20261222: 720/720 msolve runs exit 0, FALSIFIED vs flat_sym_poly (6.579x max F4 cols at m=3,k=5), beats point_level_chain (0.061x cols, 32.8x faster). All 13 frob/flat vs point differences are repeated-root-only SAT targets.",
+          "value": 6.578819
+        }
+      ],
+      "problem": "frob-chain-modn",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.061147,
+      "latest": 0.061147,
+      "latest_derived": {},
+      "metric": "m3_k5_ratio_vs_point",
+      "points": [
+        {
+          "commit": "22a0e77f69ce",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 40,
+          "record": "20261222T1926Z-frob-chain-modn-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FROBENIUS-CHAIN-MOD-N-20261222: 720/720 msolve runs exit 0, FALSIFIED vs flat_sym_poly (6.579x max F4 cols at m=3,k=5), beats point_level_chain (0.061x cols, 32.8x faster). All 13 frob/flat vs point differences are repeated-root-only SAT targets.",
+          "value": 0.061147
+        }
+      ],
+      "problem": "frob-chain-modn",
+      "unit": "ratio"
     },
     {
       "better": "lower",
