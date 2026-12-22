@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1924Z-prime-combined-ic-vs-rho",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1424,6 +1424,127 @@
       ],
       "problem": "ecdlp:prime31aux-retrospective",
       "unit": "cpu_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.749,
+      "latest": 0.749,
+      "latest_derived": {},
+      "metric": "ic_combined_ops30_slope",
+      "points": [
+        {
+          "commit": "646fd9bd729f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 80,
+          "record": "20261222T1924Z-prime-combined-ic-vs-rho",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.706,
+            0.787
+          ],
+          "summary": "COMBINED-2CORE-LP1-BESTOFK-E2E-20261222: 400/400 blind recoveries, IC combined 6.68x-11.76x ops30 vs baseline, rho best-of-2 0.631x-0.821x ops30 vs plain DP, gap widens 218.3x->678.1x (ops30), falsifier not triggered [pcc:unverified]",
+          "value": 0.749
+        }
+      ],
+      "problem": "ecdlp:prime_combined_ic_vs_rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 678.1,
+      "latest": 678.1,
+      "latest_derived": {},
+      "metric": "ic_combined_over_rho_ops30_gap_p4194319",
+      "points": [
+        {
+          "commit": "646fd9bd729f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261222T1924Z-prime-combined-ic-vs-rho",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "COMBINED-2CORE-LP1-BESTOFK-E2E-20261222: 400/400 blind recoveries, IC combined 6.68x-11.76x ops30 vs baseline, rho best-of-2 0.631x-0.821x ops30 vs plain DP, gap widens 218.3x->678.1x (ops30), falsifier not triggered [pcc:unverified]",
+          "value": 678.1
+        }
+      ],
+      "problem": "ecdlp:prime_combined_ic_vs_rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 11.762,
+      "latest": 11.762,
+      "latest_derived": {},
+      "metric": "ic_combined_vs_base_ops30_ratio_p4194319",
+      "points": [
+        {
+          "commit": "646fd9bd729f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261222T1924Z-prime-combined-ic-vs-rho",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "COMBINED-2CORE-LP1-BESTOFK-E2E-20261222: 400/400 blind recoveries, IC combined 6.68x-11.76x ops30 vs baseline, rho best-of-2 0.631x-0.821x ops30 vs plain DP, gap widens 218.3x->678.1x (ops30), falsifier not triggered [pcc:unverified]",
+          "value": 11.762
+        }
+      ],
+      "problem": "ecdlp:prime_combined_ic_vs_rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.5,
+      "latest": 0.5,
+      "latest_derived": {},
+      "metric": "rho_bestof2_ops30_slope",
+      "points": [
+        {
+          "commit": "646fd9bd729f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 80,
+          "record": "20261222T1924Z-prime-combined-ic-vs-rho",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.437,
+            0.568
+          ],
+          "summary": "COMBINED-2CORE-LP1-BESTOFK-E2E-20261222: 400/400 blind recoveries, IC combined 6.68x-11.76x ops30 vs baseline, rho best-of-2 0.631x-0.821x ops30 vs plain DP, gap widens 218.3x->678.1x (ops30), falsifier not triggered [pcc:unverified]",
+          "value": 0.5
+        }
+      ],
+      "problem": "ecdlp:prime_combined_ic_vs_rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.748,
+      "latest": 0.748,
+      "latest_derived": {},
+      "metric": "rho_bestof2_vs_plain_ops30_ratio_p4194319",
+      "points": [
+        {
+          "commit": "646fd9bd729f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261222T1924Z-prime-combined-ic-vs-rho",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "COMBINED-2CORE-LP1-BESTOFK-E2E-20261222: 400/400 blind recoveries, IC combined 6.68x-11.76x ops30 vs baseline, rho best-of-2 0.631x-0.821x ops30 vs plain DP, gap widens 218.3x->678.1x (ops30), falsifier not triggered [pcc:unverified]",
+          "value": 0.748
+        }
+      ],
+      "problem": "ecdlp:prime_combined_ic_vs_rho",
+      "unit": "ratio"
     },
     {
       "better": "lower",
