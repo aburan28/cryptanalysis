@@ -1,0 +1,54 @@
+{
+  "branch": "codex/prime-m6-rr-zero-base-20261222",
+  "closed_utc": null,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_rr_zero_base_20261222/solve_controls.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T18:51:15+00:00",
+      "wall_s": 0.498
+    }
+  ],
+  "commit": "2006fa26b98487ce27dc7dc27e8937d1e782d542",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T18:51:07+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_rr_zero_base_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1851Z-prime-m6-rr-zero-base-controls",
+  "metrics": [],
+  "problem": "kernel:rr_zero_base",
+  "raw": [
+    {
+      "bytes": 8883,
+      "path": "research/prime_m6_rr_zero_base_20261222/controls.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e2/e2e192f242bdc302d38869884edfc5ff977dc4fd2684fe91a010ba767c637e4b",
+      "sha256": "e2e192f242bdc302d38869884edfc5ff977dc4fd2684fe91a010ba767c637e4b",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-rr-zero-base-controls",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}
