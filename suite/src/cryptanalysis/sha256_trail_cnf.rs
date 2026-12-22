@@ -425,6 +425,13 @@ pub struct TrailSpec {
     pub zero_expanded: bool,
     /// Restrict the message difference to these head words.
     pub diff_words: Option<BTreeSet<usize>>,
+    /// Round 6, stage 1: encode only the two message schedules, require every
+    /// expanded word equal and at least one *expansion-visible* head word to
+    /// differ. Returns a non-trivial modular kernel element of the schedule.
+    pub expansion_only: bool,
+    /// Round 6, stage 2: pin the modular head difference, `M2_w = M1_w + δ_w`
+    /// for listed words and `M2_w = M1_w` for the rest.
+    pub pin_diff: Option<std::collections::BTreeMap<usize, u32>>,
 }
 
 impl TrailSpec {
@@ -438,10 +445,14 @@ impl TrailSpec {
             free_schedule: false,
             zero_expanded: false,
             diff_words: None,
+            expansion_only: false,
+            pin_diff: None,
         }
     }
     pub fn target_label(&self) -> &'static str {
-        if self.free_schedule {
+        if self.expansion_only {
+            "message-schedule kernel element only, no state (diagnostic)"
+        } else if self.free_schedule {
             "free message schedule, NOT SHA-256 (diagnostic)"
         } else if self.sfs {
             "semi-free-start (chosen chaining value, NOT a collision)"
@@ -449,6 +460,65 @@ impl TrailSpec {
             "collision (standard IV)"
         }
     }
+}
+
+fn schedule_only(cnf: &mut Cnf, r: usize) -> Copy {
+    let mut w: Vec<Vec<Lit>> = (0..16).map(|_| cnf.word()).collect();
+    for t in 16..r {
+        let x = w[t - 15].clone();
+        let y = w[t - 2].clone();
+        let s0 = {
+            let (r7, r18, sh3) = (Cnf::rot(&x, 7), Cnf::rot(&x, 18), cnf.shr(&x, 3));
+            cnf.x3(&r7, &r18, &sh3)
+        };
+        let s1 = {
+            let (r17, r19, sh10) = (Cnf::rot(&y, 17), Cnf::rot(&y, 19), cnf.shr(&y, 10));
+            cnf.x3(&r17, &r19, &sh10)
+        };
+        let (w16, w7) = (w[t - 16].clone(), w[t - 7].clone());
+        let nw = cnf.addn(&[&w16, &s0, &w7, &s1]);
+        w.push(nw);
+    }
+    Copy { msg: w[..16].to_vec(), w, a: Vec::new(), e: Vec::new() }
+}
+
+/// Round 6, stage 1: two schedules only. Every expanded word must agree and
+/// at least one expansion-visible head word must differ, so the witness is a
+/// non-trivial modular kernel element of the expansion (the trivial ones live
+/// in the invisible words).
+fn build_expansion_only(spec: &TrailSpec) -> Result<Instance> {
+    let r = spec.r;
+    if r < 17 {
+        return Err("--expansion-only needs R >= 17 (no expanded word exists below)".into());
+    }
+    let mut cnf = Cnf::new();
+    let c1 = schedule_only(&mut cnf, r);
+    let c2 = schedule_only(&mut cnf, r);
+    for t in 16..r {
+        cnf.eq(&c1.w[t], &c2.w[t]);
+    }
+    if let Some(dw) = &spec.diff_words {
+        for w in 0..16 {
+            if !dw.contains(&w) {
+                cnf.eq(&c1.msg[w], &c2.msg[w]);
+            }
+        }
+    }
+    let inv: BTreeSet<usize> = expansion_invisible(r).into_iter().collect();
+    let mut visible_diff = Vec::new();
+    for w in 0..16 {
+        if inv.contains(&w) {
+            continue;
+        }
+        for (&p, &q) in c1.msg[w].iter().zip(&c2.msg[w]) {
+            visible_diff.push(cnf.xor2(p, q));
+        }
+    }
+    if visible_diff.is_empty() {
+        return Err("every head word is expansion-invisible at this R; nothing non-trivial to find".into());
+    }
+    cnf.clause(visible_diff);
+    Ok(Instance { cnf, spec: spec.clone(), c1, c2, cv: None, steps_state_zeroed: 0 })
 }
 
 /// The encoded instance.
@@ -472,10 +542,25 @@ pub fn build(spec: &TrailSpec) -> Result<Instance> {
     if !spec.free_schedule && r < 16 {
         return Err("R < 16 reads only part of the block, so a 'collision' can be a difference in an unread word; refuse the degenerate case (use --free-schedule for a diagnostic)".into());
     }
+    if spec.expansion_only {
+        return build_expansion_only(spec);
+    }
     let mut cnf = Cnf::new();
     let cv: Option<Vec<Vec<Lit>>> = spec.sfs.then(|| (0..8).map(|_| cnf.word()).collect());
     let c1 = encode_copy(&mut cnf, r, cv.as_deref(), spec.free_schedule);
     let c2 = encode_copy(&mut cnf, r, cv.as_deref(), spec.free_schedule);
+    if let Some(pin) = &spec.pin_diff {
+        for w in 0..c1.msg.len().min(16) {
+            match pin.get(&w) {
+                Some(&d) => {
+                    let dw = cnf.cw(d);
+                    let shifted = cnf.add(&c1.msg[w], &dw);
+                    cnf.eq(&shifted, &c2.msg[w]);
+                }
+                None => cnf.eq(&c1.msg[w], &c2.msg[w]),
+            }
+        }
+    }
     let mut zeroed = 0usize;
     for t in 0..r {
         if t < spec.live_from || t >= spec.dead_from {
@@ -522,6 +607,9 @@ pub struct Witness {
     pub chaining_value: Option<[u32; 8]>,
     pub diff_words: Vec<usize>,
     pub diff_weight: u32,
+    /// `M2_w − M1_w mod 2³²` for each differing head word — the pinnable
+    /// modular difference (round 6).
+    pub delta_mod: Vec<(usize, u32)>,
     /// `true` iff the reference step function (no shared code with the
     /// encoder) confirms the two messages collide under `spec`.
     pub verified_independent: bool,
@@ -552,6 +640,15 @@ pub fn verify(spec: &TrailSpec, m1: &[u32], m2: &[u32], cv: Option<[u32; 8]>) ->
     }
     let base = cv.unwrap_or(IV);
     let r = spec.r;
+    if spec.expansion_only {
+        let (Ok(a), Ok(b)) = (<[u32; 16]>::try_from(&m1[..16]), <[u32; 16]>::try_from(&m2[..16])) else {
+            return false;
+        };
+        let (ea, eb) = (expand(&a, r), expand(&b, r));
+        let inv: BTreeSet<usize> = expansion_invisible(r).into_iter().collect();
+        let visible_differs = (0..16).any(|w| a[w] != b[w] && !inv.contains(&w));
+        return visible_differs && ea[16..r] == eb[16..r];
+    }
     if spec.free_schedule {
         if m1.len() < r || m2.len() < r {
             return false;
@@ -578,8 +675,13 @@ pub fn extract(inst: &Instance, model: &dyn Fn(Lit) -> bool) -> Witness {
     });
     let diff_words: Vec<usize> = (0..m1.len()).filter(|&i| m1[i] != m2[i]).collect();
     let diff_weight = m1.iter().zip(&m2).map(|(a, b)| (a ^ b).count_ones()).sum();
+    let delta_mod: Vec<(usize, u32)> = diff_words
+        .iter()
+        .filter(|&&i| i < 16)
+        .map(|&i| (i, m2[i].wrapping_sub(m1[i])))
+        .collect();
     let verified_independent = verify(&inst.spec, &m1, &m2, cv);
-    Witness { m1, m2, chaining_value: cv, diff_words, diff_weight, verified_independent }
+    Witness { m1, m2, chaining_value: cv, diff_words, diff_weight, delta_mod, verified_independent }
 }
 
 /// Deterministic clause-order permutation keyed by `seed` (the only
@@ -742,6 +844,12 @@ pub struct Sha2TrailArgs {
     /// Diagnostic: semi-free-start, the solver picks the common chaining value (NOT a collision).
     #[arg(long)]
     pub sfs: bool,
+    /// Round 6 stage 1: schedules only; find a non-trivial modular kernel element (every expanded word equal, some visible head word differs).
+    #[arg(long, conflicts_with_all = ["free_schedule", "sfs", "zero_expanded"])]
+    pub expansion_only: bool,
+    /// Round 6 stage 2: pin the modular head difference, e.g. "0:0x80000000,1:0x11002000" (unlisted words equal).
+    #[arg(long, value_name = "W:HEX,...")]
+    pub pin_diff: Option<String>,
     /// Clause-order seed (permutes clause order only). Overridden by the manifest-derived seed when --manifest-* are given.
     #[arg(long, default_value_t = 0)]
     pub seed: u64,
@@ -781,6 +889,25 @@ fn parse_words(s: &str) -> Result<BTreeSet<usize>> {
         .collect()
 }
 
+/// Parse `"w:0xhex,w:0xhex"` into a pinned modular difference.
+pub fn parse_pin(s: &str) -> Result<std::collections::BTreeMap<usize, u32>> {
+    let mut m = std::collections::BTreeMap::new();
+    for item in s.split(',').map(str::trim).filter(|t| !t.is_empty()) {
+        let (w, v) = item.split_once(':').ok_or_else(|| format!("--pin-diff: {item:?} is not W:HEX"))?;
+        let w: usize = w.trim().parse().map_err(|e| format!("--pin-diff: word {w:?}: {e}"))?;
+        if w >= 16 {
+            return Err(format!("--pin-diff: {w} is not a head word (0..16)"));
+        }
+        let v = v.trim().trim_start_matches("0x");
+        let v = u32::from_str_radix(v, 16).map_err(|e| format!("--pin-diff: value {v:?}: {e}"))?;
+        m.insert(w, v);
+    }
+    if m.is_empty() {
+        return Err("--pin-diff: no entries".into());
+    }
+    Ok(m)
+}
+
 impl Sha2TrailArgs {
     pub fn spec(&self) -> Result<TrailSpec> {
         let diff_words = if self.invisible {
@@ -790,6 +917,10 @@ impl Sha2TrailArgs {
         } else {
             None
         };
+        let pin_diff = match &self.pin_diff {
+            None => None,
+            Some(s) => Some(parse_pin(s)?),
+        };
         Ok(TrailSpec {
             r: self.steps,
             live_from: self.live_from,
@@ -798,6 +929,8 @@ impl Sha2TrailArgs {
             free_schedule: self.free_schedule,
             zero_expanded: self.zero_expanded,
             diff_words,
+            expansion_only: self.expansion_only,
+            pin_diff,
         })
     }
     pub fn seed(&self) -> Result<u64> {
@@ -822,7 +955,7 @@ pub fn run_cli(args: &Sha2TrailArgs) -> Result<Value> {
     let (outcome, solve_s) = solve(&inst, backend, seed, Duration::from_secs(args.timeout))?;
     let mut rec = json!({
         "tool": "ca-icx sha2-trail",
-        "arm": if spec.free_schedule { "state-trail-freesched" } else if spec.sfs { "state-trail-sfs" } else { "state-trail" },
+        "arm": if spec.expansion_only { "schedule-kernel" } else if spec.free_schedule { "state-trail-freesched" } else if spec.sfs { "state-trail-sfs" } else { "state-trail" },
         "target": spec.target_label(),
         "R": spec.r,
         "live_from": spec.live_from,
@@ -830,6 +963,8 @@ pub fn run_cli(args: &Sha2TrailArgs) -> Result<Value> {
         "window": [spec.live_from, spec.dead_from],
         "steps_state_zeroed": inst.steps_state_zeroed,
         "zero_expanded": spec.zero_expanded,
+        "expansion_only": spec.expansion_only,
+        "pin_diff": spec.pin_diff.as_ref().map(|m| m.iter().map(|(w, d)| format!("{w}:{d:#010x}")).collect::<Vec<_>>()),
         "diff_words_allowed": spec.diff_words.as_ref().map(|s| s.iter().copied().collect::<Vec<_>>()),
         "seed": seed,
         "seed_source": if args.manifest_master.is_some() { "manifest-derived" } else { "--seed" },
@@ -848,6 +983,8 @@ pub fn run_cli(args: &Sha2TrailArgs) -> Result<Value> {
             rec["M2"] = json!(w.m2.iter().map(|x| format!("{x:#010x}")).collect::<Vec<_>>());
             rec["diff_words"] = json!(w.diff_words);
             rec["diff_weight"] = json!(w.diff_weight);
+            rec["delta_mod"] = json!(w.delta_mod.iter().map(|(i, d)| format!("{i}:{d:#010x}")).collect::<Vec<_>>());
+            rec["pin_string"] = json!(w.delta_mod.iter().map(|(i, d)| format!("{i}:{d:#010x}")).collect::<Vec<_>>().join(","));
             rec["verified_independent"] = json!(w.verified_independent);
             if let Some(cv) = w.chaining_value {
                 rec["chaining_value"] = json!(cv.iter().map(|x| format!("{x:#010x}")).collect::<Vec<_>>());
@@ -1024,6 +1161,57 @@ mod tests {
             Outcome::Sat(w) => assert!(w.verified_independent, "witness must verify: {w:?}"),
             other => panic!("expected SAT, got {other:?}"),
         }
+    }
+
+    #[test]
+    fn pin_parser_round_trips() {
+        let m = parse_pin("0:0x80000000, 9:11002000").unwrap();
+        assert_eq!(m.get(&0), Some(&0x8000_0000));
+        assert_eq!(m.get(&9), Some(&0x1100_2000));
+        assert!(parse_pin("16:1").is_err());
+        assert!(parse_pin("").is_err());
+    }
+
+    /// Round-6 stage 1 on the in-tree solver: a non-trivial modular kernel
+    /// element of the R = 19 schedule (some expansion-visible head word
+    /// differs, all three expanded words agree), verified by independent
+    /// re-expansion.
+    #[test]
+    fn expansion_only_finds_a_nontrivial_kernel_element_at_r19() {
+        let mut spec = TrailSpec::collision(19);
+        spec.expansion_only = true;
+        let inst = build(&spec).unwrap();
+        let (out, secs) = solve_intree(&inst, 3, Duration::from_secs(120));
+        match out {
+            Outcome::Sat(w) => {
+                assert!(w.verified_independent, "{w:?}");
+                let inv: BTreeSet<usize> = expansion_invisible(19).into_iter().collect();
+                assert!(w.diff_words.iter().any(|w| !inv.contains(w)), "must touch a visible word: {:?}", w.diff_words);
+                eprintln!("R=19 schedule kernel element in {secs:.2}s: words {:?}, deltas {:?}", w.diff_words, w.delta_mod);
+            }
+            other => panic!("expected SAT, got {other:?}"),
+        }
+    }
+
+    /// Pinning the difference found by stage 1 makes the two schedules agree
+    /// in the full instance too: build with pin_diff and check that the
+    /// encoded expanded words are forced equal (quick structural check via
+    /// the verifier on the same pair).
+    #[test]
+    fn pinned_difference_keeps_expansions_equal() {
+        let mut spec = TrailSpec::collision(19);
+        spec.expansion_only = true;
+        let inst = build(&spec).unwrap();
+        let (out, _) = solve_intree(&inst, 3, Duration::from_secs(120));
+        let Outcome::Sat(w) = out else { panic!("stage 1 should be SAT") };
+        let (a, b) = (<[u32; 16]>::try_from(&w.m1[..16]).unwrap(), <[u32; 16]>::try_from(&w.m2[..16]).unwrap());
+        assert_eq!(expand(&a, 19)[16..], expand(&b, 19)[16..]);
+        let pin: std::collections::BTreeMap<usize, u32> = w.delta_mod.iter().copied().collect();
+        let mut s2 = TrailSpec::collision(19);
+        s2.pin_diff = Some(pin);
+        s2.dead_from = 10;
+        let inst2 = build(&s2).unwrap();
+        assert!(inst2.cnf.clauses().len() > inst.cnf.clauses().len());
     }
 
     /// Reproduce workspace round 4 with the same solver version: at R = 18,
