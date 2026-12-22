@@ -10,7 +10,7 @@ Akshima et al. (2026), opencryptology.org/2026/3187.pdf, prove hashed-base cover
 Operative protocol research/prime_m6_hashed_btn_20261222/PROTOCOL.md, pre-outcome corrected manifest SEED_MANIFEST_v2.txt, hash-prime-selection.json. Branch codex/prime-m6-hashed-btn-20261222, worktree /Users/adamburan/.codex/worktrees/prime-m6-hashed-btn/cryptanalysis, draft PR https://github.com/isogeny-labs/cryptanalysis/pull/3328, Conductor T-14144 and T-14145. p panel 2027, 8087, 32003, and untouched 131111. Public seeds only; Q is coordinate-only and outside all bases.
 
 ## State
-No curve-selection or relation outcome yet. Operative protocol and v2 manifest committed/pushed at a31e86075e. Minimal Rust curve enumerator committed at 061a6486ae; direct rustc test passes. Full suite build attempted but fails from missing unrelated tracked fixtures in sparse worktree. First curve-selection record invalid from shell quoting; retry record 20261222T1645Z-m6-hashed-curve-selection-retry.json opened. A digest-pinned historical integrity exclusion is pending for four pre-existing records with nonzero or unknown exits.
+Curve selection frozen at 196711c0e1; raw candidate lists and FactorDB trail selected r=2069,7951,31907,131267. Counted Rust screen committed and pushed at 0c5f0290d7; direct rustc tests pass. Development candidate runs for p=2027,8087,32003 completed under benchrec record 20261222T1652Z-m6-hashed-direct-development.json; hashes are in candidate-output-freeze.json. No audit or rho reveal yet. Full suite build fails from missing unrelated fixtures in sparse checkout. Curve-selection retry benchmark record closed; first shell-quoting attempt preserved invalid.
 
 ## Next steps
 1. Commit Rust curve enumerator; direct compile/test with rustc.
