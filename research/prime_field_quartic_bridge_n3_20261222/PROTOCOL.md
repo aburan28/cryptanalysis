@@ -10,7 +10,7 @@
 
 The predecessor census showed that smooth genus-3 curves over $\mathbb{F}_q$ share $L(C) = T^6 - t_E T^3 + q^3$ with $\mathrm{Res}_{\mathbb{F}_{q^3}/\mathbb{F}_q}(E)$ for `75%–96.6%` of ordinary non-subfield traces $t_E$, and that at odd $q$ hyperelliptic curves realize **only even** $t_E$ while smooth plane quartics hit **both parities** `[pcc:unverified]`.
 
-Sharing an $L$-polynomial only establishes $\mathbb{F}_q$-isogeny-class equality, not an efficiently computable homomorphism or cover $C \to E$. Here we test whether the matched smooth plane quartics (especially odd-$t_E$ non-hyperelliptic quartics) carry low-degree automorphisms or quotient covers:
+Sharing an $L$-polynomial only implies $\mathbb{F}_q$-isogeny-class equality, not an efficiently computable homomorphism or cover $C \to E$ `[pcc:unverified]`. Here we test whether the matched smooth plane quartics (especially odd-$t_E$ non-hyperelliptic quartics) carry low-degree automorphisms or quotient covers:
 
 1. **(a) Exact automorphism & involution census on matched quartics:** For smooth plane quartics $C/\mathbb{F}_q$ ($q \in \{2, 3, 5, 7\}$) inside the $P_E(T^3)$ slice ($a_1 = 0, a_2 = 0, a_3 = -t_E$):
    - Compute exact $|\mathrm{Aut}_{\mathbb{F}_q}(C)|$ via projective linear transformations in $\mathrm{PGL}_3(\mathbb{F}_q)$ (full scan for $q \in \{2, 3\}$, tangent-signature-invariant projective frame search for $q \in \{5, 7\}$).
@@ -41,6 +41,6 @@ The **automorphism-trivial obstruction hypothesis** is falsified (falsifier **TR
 ## 4. Formal Verification & Tooling Gates
 
 - **Rust (`native/`):** Zero external dependencies, `#![forbid(unsafe_code)]`, `cargo test --release` pass, `cargo clippy --all-targets -- -D warnings` pass.
-- **Lean 4 (`lean/CianiAutQuotient.lean`):** Zero external dependencies, `leanprover/lean4:v4.34.1`, `lake build` exit `0`, `0 sorry`, standard axioms only. Proves Ciani $V_4$ involution invariance, Klein-four group closure, degree-2 quotient map onto $E_x : v^2 = (b_2 u^2 + b_1)^2 - 4 a_0 (a_1 u^4 + b_0 u^2 + a_2)$, and the Ciani $L$-polynomial slice identity.
-- **Otto (`otto_lab/`):** Executed with `/home/adamburan/work/otto/bin/otto` and verified with `otto audit --reverify` exit `0`.
+- **Lean 4 (`lean/CianiAutQuotient.lean`):** Zero external dependencies, `leanprover/lean4:v4.34.1`, `lake build` exit `0`, `0 sorry`, standard axioms only. Proves Ciani $V_4$ involution invariance, Klein-four group closure, degree-2 quotient map onto $E_x : v^2 = (b_2 u^2 + b_1)^2 - 4 a_0 (a_1 u^4 + b_0 u^2 + a_2)$, and the Ciani $L$-polynomial slice identity `[pcc:unverified]`.
+- **Otto (`otto_lab/`):** Executed with `/home/adamburan/work/otto/bin/otto` and checked with `otto audit --reverify` exit `0` `[pcc:unverified]`.
 - **Benchrec:** Closed `measured` record with `commit_dirty: false`.
