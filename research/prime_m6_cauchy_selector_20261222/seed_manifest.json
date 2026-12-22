@@ -1,0 +1,9 @@
+{
+  "schema": "prime-m6-cauchy-selector-seeds/1",
+  "target_seed_hex": "c0a6c4e39dba5d285b564af4518408a8a319a65b172cb4e66a1434c7ec84162a",
+  "control_seed_hex": "54e51e122ec84706b40f1418091d6e1ca68ae26658d42292850304e859773a40",
+  "hash": "SHA-256",
+  "streams": ["natural-target-coordinate", "natural-target-sign", "random-control-rank"],
+  "target_indices_per_curve": 256,
+  "no_planted_scalar_stream": true
+}
