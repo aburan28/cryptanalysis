@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0514Z-prime-sos-survey-crt",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11463,6 +11463,147 @@
         }
       ],
       "problem": "prime-ic-pipeline-phase-map",
+      "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "control_semantic_mismatches",
+      "points": [
+        {
+          "commit": "19fe7032a215",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 694,
+          "record": "20261222T0514Z-prime-sos-survey-crt",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact rational SA/SoS refutation degree grows linearly (0.571..0.943/bit; p=347 fooled at d=4,6), SP/BP decimation collapses on Semaev-CNF (0.56%/0.00% vs 100%/96.7% 3-SAT control), and joint J-curve CRT Semaev is 103.08x..7407.20x slower than single/sequential CRT BSGS [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime_sos_survey_crt",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 100.0,
+      "latest": 100.0,
+      "latest_derived": {},
+      "metric": "g33_008_p347_deg4_deg6_fooled_pct",
+      "points": [
+        {
+          "commit": "19fe7032a215",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 45,
+          "record": "20261222T0514Z-prime-sos-survey-crt",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact rational SA/SoS refutation degree grows linearly (0.571..0.943/bit; p=347 fooled at d=4,6), SP/BP decimation collapses on Semaev-CNF (0.56%/0.00% vs 100%/96.7% 3-SAT control), and joint J-curve CRT Semaev is 103.08x..7407.20x slower than single/sequential CRT BSGS [pcc:unverified].",
+          "value": 100.0
+        }
+      ],
+      "problem": "prime_sos_survey_crt",
+      "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 103.0786,
+      "latest": 103.0786,
+      "latest_derived": {},
+      "metric": "min_joint_crt_over_baseline_ops_ratio",
+      "points": [
+        {
+          "commit": "19fe7032a215",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 320,
+          "record": "20261222T0514Z-prime-sos-survey-crt",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            103.0786,
+            7407.2
+          ],
+          "summary": "Exact rational SA/SoS refutation degree grows linearly (0.571..0.943/bit; p=347 fooled at d=4,6), SP/BP decimation collapses on Semaev-CNF (0.56%/0.00% vs 100%/96.7% 3-SAT control), and joint J-curve CRT Semaev is 103.08x..7407.20x slower than single/sequential CRT BSGS [pcc:unverified].",
+          "value": 103.0786
+        }
+      ],
+      "problem": "prime_sos_survey_crt",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.571429,
+      "latest": 0.571429,
+      "latest_derived": {},
+      "metric": "sa_carry_level_slope",
+      "points": [
+        {
+          "commit": "19fe7032a215",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 70,
+          "record": "20261222T0514Z-prime-sos-survey-crt",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact rational SA/SoS refutation degree grows linearly (0.571..0.943/bit; p=347 fooled at d=4,6), SP/BP decimation collapses on Semaev-CNF (0.56%/0.00% vs 100%/96.7% 3-SAT control), and joint J-curve CRT Semaev is 103.08x..7407.20x slower than single/sequential CRT BSGS [pcc:unverified].",
+          "value": 0.571429
+        }
+      ],
+      "problem": "prime_sos_survey_crt",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.942857,
+      "latest": 0.942857,
+      "latest_derived": {},
+      "metric": "sa_s3_box_level_slope",
+      "points": [
+        {
+          "commit": "19fe7032a215",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 70,
+          "record": "20261222T0514Z-prime-sos-survey-crt",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact rational SA/SoS refutation degree grows linearly (0.571..0.943/bit; p=347 fooled at d=4,6), SP/BP decimation collapses on Semaev-CNF (0.56%/0.00% vs 100%/96.7% 3-SAT control), and joint J-curve CRT Semaev is 103.08x..7407.20x slower than single/sequential CRT BSGS [pcc:unverified].",
+          "value": 0.942857
+        }
+      ],
+      "problem": "prime_sos_survey_crt",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.5556,
+      "latest": 0.5556,
+      "latest_derived": {},
+      "metric": "sp_semaev_sat_witness_recovery_pct",
+      "points": [
+        {
+          "commit": "19fe7032a215",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 180,
+          "record": "20261222T0514Z-prime-sos-survey-crt",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact rational SA/SoS refutation degree grows linearly (0.571..0.943/bit; p=347 fooled at d=4,6), SP/BP decimation collapses on Semaev-CNF (0.56%/0.00% vs 100%/96.7% 3-SAT control), and joint J-curve CRT Semaev is 103.08x..7407.20x slower than single/sequential CRT BSGS [pcc:unverified].",
+          "value": 0.5556
+        }
+      ],
+      "problem": "prime_sos_survey_crt",
       "unit": "percent"
     },
     {
