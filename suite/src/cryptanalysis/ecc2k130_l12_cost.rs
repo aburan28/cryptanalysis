@@ -154,6 +154,23 @@ pub fn axis_bdd_pow_degree(k: u32) -> BigUint {
     BigUint::from(9u8).pow(k)
 }
 
+/// Explicit degree bound `Delta n = 161 * 9^n` (Lean `ECSolve.Height.Delta`
+/// in `kzoacn-math` `ECSolve/BlockHeight.lean`): the explicit per-operand
+/// degree bound replacing the worst-case `cap` tower in the block-height
+/// recursion (Lean `block_bdd` / `Positions.low_bdd`).  The closed form
+/// dominates the axis values `9^k` and both step accumulations
+/// (`6*Delta m + 80 <= Delta (m+1)` — the extend step; `8*Delta m + 16 <=
+/// Delta (m+1)` — the row pair step), and beats `cap n = 16^(n+1)` by a
+/// factor ~ `(16/9)^n` from `n = 5` onward.
+pub fn delta_degree(n: u32) -> BigUint {
+    BigUint::from(161u32) * BigUint::from(9u8).pow(n)
+}
+
+/// Worst-case cap tower `cap n = 16^(n+1)` (Lean `ECSolve.Height.cap`).
+pub fn cap_degree(n: u32) -> BigUint {
+    BigUint::from(16u8).pow(n + 1)
+}
+
 /// Assemble the Section 8.2/8.3 finite parameters for ECC2K-130.
 pub fn ecc2k130_budget() -> Budget {
     let s: FormalSchedule = ecc2k130_formal_schedule();
@@ -347,5 +364,64 @@ mod tests {
                 "9^k must be below cap k = 16^(k+1) for k={k}"
             );
         }
+    }
+
+    /// Rust mirror of the Lean route-(b) Delta machinery
+    /// (`ECSolve/BlockHeight.lean`: `Delta`, `Delta_ward`, `Delta_pair_row`,
+    /// `block_bdd`, and `SmallColumns.lean`'s `Positions.low_bdd`): the closed
+    /// form `Delta n = 161*9^n` dominates the axis bound `9^k` (the `block_bdd`
+    /// base case), satisfies both step accumulations, and beats the cap tower
+    /// from index 5 onward — the improvement range the short-index bound
+    /// `4*card ι+6` lives in.
+    #[test]
+    fn delta_bound_matches_lean_block_height() {
+        // Delta dominates the axis bound 9^k (block_bdd nil-list base case).
+        for k in 0..40u32 {
+            assert!(
+                axis_bdd_pow_degree(k) <= delta_degree(k),
+                "Delta k = 161*9^k must dominate 9^k for k={k}"
+            );
+        }
+        // Step accumulations: Delta_ward (extend step) and Delta_pair_row
+        // (row pair step).
+        for m in 0..40u32 {
+            let dm = delta_degree(m);
+            let dm1 = delta_degree(m + 1);
+            assert!(
+                BigUint::from(6u8) * &dm + BigUint::from(80u8) <= dm1,
+                "6*Delta m + 80 <= Delta (m+1) must hold for m={m}"
+            );
+            assert!(
+                BigUint::from(8u8) * &dm + BigUint::from(16u8) <= dm1,
+                "8*Delta m + 16 <= Delta (m+1) must hold for m={m}"
+            );
+        }
+        // Delta beats cap from index 5 onward (the improvement range).
+        for n in 5..60u32 {
+            assert!(
+                delta_degree(n) < cap_degree(n),
+                "Delta n must be below cap n = 16^(n+1) for n={n}"
+            );
+        }
+        // The short-index bound index 4*card+6 (card >= 1) is in the
+        // improvement range; at card = 131 the ratio is astronomical.
+        for card in 1..20u32 {
+            let idx = 4 * card + 6;
+            assert!(delta_degree(idx) < cap_degree(idx));
+        }
+        let d524 = delta_degree(524);
+        let c524 = cap_degree(524);
+        assert!(c524 > d524);
+        // cap(524)/Delta(524) = (16/9)^524 * 16/161 ~ 10^130: the quotient has
+        // at least 100 digits (digit-count difference of the two bounds).
+        let quotient_digits = {
+            let cd = c524.to_str_radix(10).len();
+            let dd = d524.to_str_radix(10).len();
+            cd.saturating_sub(dd)
+        };
+        assert!(
+            quotient_digits >= 100,
+            "cap(524)/Delta(524) must have at least 100 digits, got {quotient_digits}"
+        );
     }
 }
