@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="600" viewBox="0 0 980 600" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="arrred" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b00020"/></marker>
+  </defs>
+  <style>
+    .box{fill:#f4f6fa;stroke:#334;stroke-width:1.4}
+    .wall{fill:#fdecec;stroke:#b00020;stroke-width:1.6;stroke-dasharray:6 3}
+    .known{fill:#eef7ee;stroke:#2e7d32;stroke-width:1.4}
+    .t{fill:#111}
+    .s{fill:#444;font-size:11px}
+    .w{fill:#b00020;font-weight:bold}
+    .g{fill:#2e7d32;font-weight:bold}
+    .edge{stroke:#333;stroke-width:1.4;fill:none;marker-end:url(#arr)}
+    .bad{stroke:#b00020;stroke-width:1.6;fill:none;stroke-dasharray:6 3;marker-end:url(#arrred)}
+  </style>
+  <text x="490" y="26" text-anchor="middle" font-size="16" font-weight="bold" class="t">Prime-field ECDLP without smoothness: the reformulation chain and where it stops</text>
+  <text x="490" y="44" text-anchor="middle" class="s">E/F_p, #E(F_p) = n prime, n ≠ p, embedding degree e = ord_n(p) large; 𝔫 = (π−1), E(F_p) ≅ O/𝔫 ≅ F_n. All statements [pcc:unverified].</text>
+
+  <!-- row 1: the chain -->
+  <rect x="20" y="70" width="170" height="64" rx="6" class="box"/>
+  <text x="105" y="96" text-anchor="middle" class="t">ECDLP in E(F_p)</text>
+  <text x="105" y="114" text-anchor="middle" class="s">Q = kP, find k ∈ Z/n</text>
+
+  <rect x="230" y="70" width="190" height="64" rx="6" class="box"/>
+  <text x="325" y="90" text-anchor="middle" class="t">Torsion lift (Lemma 3.1)</text>
+  <text x="325" y="108" text-anchor="middle" class="s">P̂ = [c·p^(m−1)]P̃ ∈ E(Z/p^m)</text>
+  <text x="325" y="124" text-anchor="middle" class="s">Q̂ = [k]P̂ exactly</text>
+
+  <rect x="460" y="70" width="220" height="64" rx="6" class="box"/>
+  <text x="570" y="90" text-anchor="middle" class="t">CM form (Thm 5.1, small h(O))</text>
+  <text x="570" y="108" text-anchor="middle" class="s">Gal(K(Ẽ[𝔫])/K) ≅ F_n^×, σ_𝔞 ↦ ψ(𝔞)</text>
+  <text x="570" y="124" text-anchor="middle" class="s">find σ with σ(P̂) = Q̂</text>
+
+  <rect x="720" y="70" width="240" height="64" rx="6" class="box"/>
+  <text x="840" y="90" text-anchor="middle" class="t">Spectral form (Thm 6.1)</text>
+  <text x="840" y="108" text-anchor="middle" class="s">F(σ) = log_p Θ_𝔞(σP̂) on G = F_n^×/O^×</text>
+  <text x="840" y="124" text-anchor="middle" class="s">F̂(χ) ∝ (N𝔞 − χ(𝔞))·L_p(χ)</text>
+
+  <line x1="190" y1="102" x2="228" y2="102" class="edge"/>
+  <line x1="420" y1="102" x2="458" y2="102" class="edge"/>
+  <line x1="680" y1="102" x2="718" y2="102" class="edge"/>
+
+  <!-- row 2: attempted exits, each hitting a wall -->
+  <rect x="230" y="190" width="190" height="78" rx="6" class="wall"/>
+  <text x="325" y="212" text-anchor="middle" class="w">p-adic wall (Thm 4.1)</text>
+  <text x="325" y="230" text-anchor="middle" class="s">every hom. E(Z_p) → Z_p (formal log,</text>
+  <text x="325" y="246" text-anchor="middle" class="s">δ-characters) kills E(Z_p)_tors ≅ Z/n</text>
+  <text x="325" y="262" text-anchor="middle" class="s">gcd(n,p)=1 ⇒ zero information</text>
+  <line x1="325" y1="134" x2="325" y2="188" class="bad"/>
+
+  <rect x="460" y="190" width="220" height="78" rx="6" class="wall"/>
+  <text x="570" y="212" text-anchor="middle" class="w">cross-prime wall (Thm 4.3)</text>
+  <text x="570" y="230" text-anchor="middle" class="s">residue degree of 𝔮 in K(Ẽ[𝔫])</text>
+  <text x="570" y="246" text-anchor="middle" class="s">= ord of ψ(𝔮) mod 𝔫 in F_n^×</text>
+  <text x="570" y="262" text-anchor="middle" class="s">density of degree ≤ B primes ≈ B/n</text>
+  <line x1="570" y1="134" x2="570" y2="188" class="bad"/>
+
+  <rect x="720" y="190" width="240" height="78" rx="6" class="wall"/>
+  <text x="840" y="212" text-anchor="middle" class="w">spectral wall (Prop 6.2, informal)</text>
+  <text x="840" y="230" text-anchor="middle" class="s">invert F from (F(1), F(σ_k)) needs</text>
+  <text x="840" y="246" text-anchor="middle" class="s">(i) ~n L-values of conductor 𝔫, or</text>
+  <text x="840" y="262" text-anchor="middle" class="s">(ii) a character of E(F_p): MOV, or (iii) generic √n</text>
+  <line x1="840" y1="134" x2="840" y2="188" class="bad"/>
+
+  <!-- row 3: the two degenerate cases where the wall opens (known attacks) -->
+  <rect x="380" y="320" width="230" height="70" rx="6" class="known"/>
+  <text x="495" y="342" text-anchor="middle" class="g">degenerate case 1: 𝔫 = 𝔭̄ (Prop 4.2)</text>
+  <text x="495" y="360" text-anchor="middle" class="s">n = p; E(F_p) = Ẽ[π̄] is the étale p-torsion;</text>
+  <text x="495" y="376" text-anchor="middle" class="s">formal log sees it ⇒ anomalous attack (poly time)</text>
+
+  <rect x="650" y="320" width="300" height="70" rx="6" class="known"/>
+  <text x="800" y="342" text-anchor="middle" class="g">degenerate case 2: ord(ψ(𝔭̄) mod 𝔫) = e small</text>
+  <text x="800" y="360" text-anchor="middle" class="s">ψ(𝔭̄) = π̄ ≡ p (mod 𝔫); residue degree e at 𝔭̄</text>
+  <text x="800" y="376" text-anchor="middle" class="s">⇒ characters live in F_{p^e}: MOV / Frey–Rück</text>
+
+  <line x1="400" y1="268" x2="470" y2="318" class="edge"/>
+  <line x1="600" y1="268" x2="760" y2="318" class="edge"/>
+
+  <!-- row 4: what survives -->
+  <rect x="20" y="430" width="420" height="110" rx="6" class="box"/>
+  <text x="230" y="452" text-anchor="middle" class="t">What survives (§8): canonical non-homomorphic functions</text>
+  <text x="230" y="472" text-anchor="middle" class="s">Witt coordinates X_i(P) of x(P̂); f_x, f_y = p^(−1) log_p of x(P̂)^12, y(P̂)^12</text>
+  <text x="230" y="490" text-anchor="middle" class="s">poly-time, canonical, hash-like unless correlated with k</text>
+  <text x="230" y="510" text-anchor="middle" class="s">Conjecture 8.1: equidistributed against a ↦ aP (discrepancy O(p^(−1/2+ε)))</text>
+  <text x="230" y="528" text-anchor="middle" class="s">Experiments E1–E5 (SPEC.md): specified, NOT run in this session</text>
+
+  <rect x="480" y="430" width="480" height="110" rx="6" class="box"/>
+  <text x="720" y="452" text-anchor="middle" class="t">Honest cost of Algorithm FC (§7)</text>
+  <text x="720" y="472" text-anchor="middle" class="s">steps 1–3, 5 (lift, elliptic units, p-adic logs, read off k = ψ(𝔞) mod 𝔫): polynomial</text>
+  <text x="720" y="490" text-anchor="middle" class="s">step 4 (spectral inversion): Θ(n) by table, Θ(√n) by generic collision inside G</text>
+  <text x="720" y="510" text-anchor="middle" class="s">⇒ no improvement over Pollard rho; the new coordinates do not make the DLP cheaper</text>
+  <text x="720" y="528" text-anchor="middle" class="s">Shoup's Ω(√n) still binds every step that touches E(F_p) only through the group law</text>
+
+  <text x="490" y="580" text-anchor="middle" class="s">Legend: grey = exact reformulation (proved, elementary); red dashed = obstruction (theorem or informal trichotomy); green = the two known special cases where the obstruction fails.</text>
+</svg>
