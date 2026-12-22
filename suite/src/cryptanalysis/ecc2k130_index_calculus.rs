@@ -8,7 +8,7 @@
 //! and target, and reconstructs the fixed workflow's Hamming-weight-two normal
 //! basis factor base as native [`F2mElement`] values.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use num_bigint::BigUint;
 use num_traits::{One, Zero};
@@ -23,6 +23,8 @@ pub const EXPECTED_ORBIT_COLUMNS: usize = 14;
 pub const EXPECTED_SIGNED_POINTS: usize = 3_668;
 pub const PROJECTED_WEIGHT_TWO_ORBIT_COLUMNS: usize = 32;
 pub const PROJECTED_WEIGHT_TWO_SIGNED_POINTS: usize = 8_384;
+pub const PROJECTED_WEIGHT_THREE_ORBIT_COLUMNS: usize = 1_392;
+pub const PROJECTED_WEIGHT_THREE_SIGNED_POINTS: usize = 364_704;
 
 const SUBGROUP_ORDER_DECIMAL: &str = "680564733841876926932320129493409985129";
 const GENERATOR_X: &str = "051C99BFA6F18DE467C80C23B98C7994AA";
@@ -277,6 +279,77 @@ fn weight_two_candidate_coordinates() -> BTreeSet<BigUint> {
     candidates
 }
 
+fn weight_three_candidate_coordinates() -> BTreeSet<BigUint> {
+    let onb = Onb::new(DEGREE);
+    let mut candidates = weight_two_candidate_coordinates();
+    candidates.insert(BigUint::zero());
+    for second in 1..DEGREE {
+        for third in second + 1..DEGREE {
+            let coordinate =
+                BigUint::one() | (BigUint::one() << second) | (BigUint::one() << third);
+            candidates.insert(canonical_frobenius_coordinate(&coordinate, &onb));
+        }
+    }
+    candidates
+}
+
+/// Exact orbit counts without materializing hundreds of thousands of points.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ProjectedOrbitCensus {
+    pub candidate_x_orbits: usize,
+    pub signed_orbit_columns: usize,
+    pub signed_points: usize,
+}
+
+/// Census the cofactor-projected weight-at-most-three normal-basis domain.
+/// The construction applies `[4]` to each curve lift, then closes every
+/// resulting abscissa under Frobenius and counts its rational lifts.
+pub fn projected_weight_three_orbit_census(
+    curve: &KoblitzCurve,
+) -> Result<ProjectedOrbitCensus, String> {
+    if curve.n != DEGREE || curve.a != 0 || curve.cofactor != BigUint::from(4u8) {
+        return Err("the projected census requires ECC2K-130 with cofactor four".into());
+    }
+    let conversion = CheckpointBasis::new()?;
+    let candidates = weight_three_candidate_coordinates();
+    let mut projected_orbits = BTreeMap::new();
+    for coordinates in &candidates {
+        let x = conversion.from_coordinates(coordinates)?;
+        for point in points_with_x(&curve.curve, &x) {
+            let BinaryPoint::Affine { x, .. } = curve.mul(&point, &curve.cofactor) else {
+                continue;
+            };
+            let start = x.clone();
+            let mut current = x;
+            let mut smallest = current.to_biguint();
+            let mut orbit_len = 0;
+            loop {
+                orbit_len += 1;
+                current = curve.frobenius_x(&current);
+                if current == start {
+                    break;
+                }
+                smallest = smallest.min(current.to_biguint());
+            }
+            if let Some(previous) = projected_orbits.insert(smallest, orbit_len) {
+                if previous != orbit_len {
+                    return Err("inconsistent projected Frobenius orbit length".into());
+                }
+            }
+        }
+    }
+    let mut signed_points = 0;
+    for (representative, orbit_len) in &projected_orbits {
+        let x = F2mElement::from_biguint(representative, DEGREE);
+        signed_points += orbit_len * points_with_x(&curve.curve, &x).len();
+    }
+    Ok(ProjectedOrbitCensus {
+        candidate_x_orbits: candidates.len(),
+        signed_orbit_columns: projected_orbits.len(),
+        signed_points,
+    })
+}
+
 /// Reconstruct the exact Hamming-weight-two factor base used by the durable
 /// fixed workflow, then hand it to the native Rust orbit machinery.
 pub fn hamming_weight_two_factor_base(curve: &KoblitzCurve) -> Result<FrobeniusFactorBase, String> {
@@ -419,6 +492,18 @@ mod tests {
         assert!(base.signed_orbits.iter().all(|orbit| {
             curve.mul(&base.points[orbit[0]], &curve.subgroup_order) == BinaryPoint::Infinity
         }));
+    }
+
+    #[test]
+    fn projected_weight_three_census_matches_independent_reference() {
+        let curve = curve().unwrap();
+        let census = projected_weight_three_orbit_census(&curve).unwrap();
+        assert_eq!(census.candidate_x_orbits, 2_862);
+        assert_eq!(
+            census.signed_orbit_columns,
+            PROJECTED_WEIGHT_THREE_ORBIT_COLUMNS
+        );
+        assert_eq!(census.signed_points, PROJECTED_WEIGHT_THREE_SIGNED_POINTS);
     }
 
     #[test]

@@ -269,6 +269,12 @@ supplied 14-column fixed campaign profile, and its larger size does not
 establish a cheaper relation query or an ECC2K-130 logarithm. The suite unit
 test checks the count and each signed-orbit representative's subgroup order.
 
+The native weight-at-most-three projected census enumerates 2,862 normal-basis
+x-orbits and obtains 1,392 signed orbit columns and 364,704 subgroup points
+without materializing that full base. It is a counting control, not a relation
+query; its five-summand uniform-target coverage ceiling is below `9.49e-12`.
+[pcc:unverified]
+
 The SAC 2020 slide controls are integrated through the Rust modules:
 binary `S₃` and symmetric `S₄` Weil descent in `binary_semaev` and
 `binary_semaev_s4`; the five-slot `S₆` Sylvester resultant and bounded Boolean

@@ -42,6 +42,9 @@ as `Q = kP` on the exact curve.
 - **Implementation limit:** PR #4 repairs the three-summand SAT domain trie so
   exact 131-bit abscissae retain their high bits. The existing generic chained
   four-or-more-summand polynomial system still caps the field at 64 bits and reports exhaustion rather than a false refutation. [pcc:unverified]
+- **Derived:** The native weight-at-most-three projected census has 1,392 signed
+  columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
+  at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]
 - **Observed:** The retained cold full-rank experiment explicitly concludes
   that its toy-curve controls do not supply n=131 relation yield, rank, target
   descent, or an end-to-end attack. [pcc:unverified]
