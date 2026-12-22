@@ -26,7 +26,7 @@ use crate::cryptanalysis::ecc2k130_l12_digits::split_odd_digit_chain;
 use crate::cryptanalysis::ecc2k130_l12_pack::{
     pack_edge_term, PackedTerm, QuotientMode,
 };
-use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+use crate::cryptanalysis::ecc2k130_l12_prefix::{PrefixOracle, PrefixShift};
 use crate::cryptanalysis::ecc2k130_l12_qexpansion::LtSign;
 use crate::cryptanalysis::ecc2k130_l12_section7_bridge::Section7BoxConfig;
 use crate::cryptanalysis::ecc2k130_l12_scalarbox::{
@@ -1464,6 +1464,58 @@ impl<'a> RealProfilePrefixEvaluator<'a> {
             total = self.ctx.add(&total, &box_acc);
         }
         Ok(total)
+    }
+}
+
+/// Factorized real-profile prefix oracle for the order/log driver.  The
+/// Section 7 certified path (`RealProfilePrefixEvaluator::try_prefix`) rejects
+/// the real `N = 1` box via its `max_axis_len` guard, so this oracle evaluates
+/// each packed term's box sum directly over the coupling-graph connected
+/// components in `F_{2^m}`
+/// (`factorized_packed_box_sum_f2m_with_inverse_bases`): linear-only single
+/// axes (including the real `12487490323` axis) by closed-form geometric
+/// series, and only the small coupled components (largest volume 4 on every
+/// real `N = 1` term; all 688 terms verified complete) by enumeration.  The
+/// Section 7 `max_axis_len`/`max_box_volume` guards do not apply because the
+/// box is never enumerated.  Requires the branch-node bases to be nonzero (the
+/// real node search already avoids zero bases).  Mirrors the Section 7
+/// `PackedTermsDigitBoxPrefixOracle` digit-box summation but with the exact
+/// factorized box-sum evaluator instead of the Fourier/CRT path.
+pub struct FactorizedRealPrefixOracle<'a> {
+    pub ctx: F2Ctx<'a>,
+    pub provider: Ecc2k130BoxPackedProvider,
+    pub bases: Vec<F2mElement>,
+    pub inverse_bases: Vec<F2mElement>,
+}
+
+impl<'a> PrefixOracle for FactorizedRealPrefixOracle<'a> {
+    type Weight = F2mElement;
+
+    fn prefix(&mut self, shift: PrefixShift, n: &BigUint) -> F2mElement {
+        let boxes = partition_digit_boxes(
+            n,
+            self.provider.columns.b,
+            self.provider.columns.d as usize,
+        )
+        .expect("factorized prefix oracle: digit-box partition failed");
+        let mut total = self.ctx.zero();
+        for bx in &boxes {
+            let terms = self
+                .provider
+                .packed_terms_for_box(shift, bx)
+                .expect("factorized prefix oracle: packed terms failed");
+            for term in &terms {
+                let v = factorized_packed_box_sum_f2m_with_inverse_bases(
+                    self.ctx,
+                    term,
+                    &self.bases,
+                    &self.inverse_bases,
+                )
+                .expect("factorized prefix oracle: box-sum evaluation failed");
+                total = self.ctx.add(&total, &v);
+            }
+        }
+        total
     }
 }
 
@@ -3608,6 +3660,81 @@ mod tests {
         );
         eprintln!("real-profile guard: {err}");
         let _ = cols;
+    }
+
+    /// Real-scale verification of the factorized prefix oracle: the oracle's
+    /// digit-box loop and per-term factorized box-sum must reproduce the
+    /// independently-threaded
+    /// `evaluate_profile_box_f2m_factorized_parallel_with_inverse` value on the
+    /// real N=1 box (344 terms, F_{2^131}).  N=0 must be zero for both shifts.
+    /// The Section 7 certified path rejects this box via `max_axis_len`, so the
+    /// factorized evaluator is the only feasible real-scale prefix route; this
+    /// is the acceptance check that the oracle bridges the order/log driver to
+    /// it.
+    #[test]
+    #[ignore = "expensive real N=1 box evaluation; run explicitly"]
+    fn real_profile_factorized_prefix_oracle_matches_parallel_evaluator() {
+        use crate::cryptanalysis::ecc2k130_l12_boxfactor::
+            evaluate_profile_box_f2m_factorized_parallel_with_inverse;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let (curve, p0, q0) =
+            crate::cryptanalysis::ecc2k130_l12_real_columns::public_curve_and_target();
+        let data = build_family_chart_data(ctx, &curve, &p0, &q0, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let bits = vec![false; cols.s0 - 1];
+        let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, p0, q0);
+        let mut node = F2mElement::from_biguint(&BigUint::from(2u8), ctx.m);
+        let mut pair = family_profile_bases_at_node_with_inverse(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+        ).unwrap();
+        let mut tries = 0u64;
+        while (pair.0.iter().any(|b| b.is_zero()) || pair.1.iter().any(|b| b.is_zero()))
+            && tries < 32
+        {
+            tries += 1;
+            node = F2mElement::from_biguint(&BigUint::from(tries + 2), ctx.m);
+            pair = family_profile_bases_at_node_with_inverse(
+                ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+            ).unwrap();
+        }
+        assert!(!pair.0.iter().any(|b| b.is_zero()));
+        assert!(!pair.1.iter().any(|b| b.is_zero()));
+
+        let mut oracle = FactorizedRealPrefixOracle {
+            ctx,
+            provider,
+            bases: pair.0,
+            inverse_bases: pair.1,
+        };
+        // N=0 has no digit boxes and must return zero for both shifts.
+        assert!(oracle.prefix(PrefixShift::Zero, &BigUint::from(0u8)).is_zero());
+        assert!(oracle.prefix(PrefixShift::MinusE2, &BigUint::from(0u8)).is_zero());
+
+        // Cross-check the oracle's N=1 value against the independent threaded
+        // factorized evaluator on the same digit box.
+        let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
+        assert_eq!(boxes.len(), 1);
+        let (val_parallel, nterms) = evaluate_profile_box_f2m_factorized_parallel_with_inverse(
+            ctx, &oracle.provider, PrefixShift::Zero, &boxes[0],
+            &oracle.bases, &oracle.inverse_bases, 16,
+        ).unwrap();
+        assert_eq!(nterms, 344);
+        let val_oracle = oracle.prefix(PrefixShift::Zero, &BigUint::from(1u8));
+        assert_eq!(val_oracle, val_parallel, "oracle vs parallel evaluator mismatch");
+        assert!(!val_oracle.is_zero(), "real N=1 prefix value must be nonzero");
+        eprintln!(
+            "factorized oracle N=1 matches parallel evaluator: terms={nterms}",
+        );
     }
 
 
