@@ -1,6 +1,6 @@
 {
   "branch": "codex/prime-m6-rr-zero-base-20261222",
-  "closed_utc": null,
+  "closed_utc": "2026-12-22T18:57:23+00:00",
   "commands": [
     {
       "argv": [
@@ -29,7 +29,80 @@
     "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
   },
   "id": "20261222T1849Z-prime-m6-rr-zero-base-dev",
-  "metrics": [],
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_favorable_floor_fp_ops_p1601",
+      "note": "Measured mean root M+S+A+I divided by exact upper acceptance probability; optimistic lower bound, excludes setup/LA/descent",
+      "reference": 14485.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 31567.256041174838
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_accepted_p1601",
+      "note": "Raw count of accepted bases, not a success probability estimate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_favorable_floor_fp_ops_p6421",
+      "note": "Measured mean root M+S+A+I divided by exact upper acceptance probability; optimistic lower bound, excludes setup/LA/descent",
+      "reference": 70763.25,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 307555.5719869373
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_accepted_p6421",
+      "note": "Raw count of accepted bases, not a success probability estimate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_favorable_floor_fp_ops_p25621",
+      "note": "Measured mean root M+S+A+I divided by exact upper acceptance probability; optimistic lower bound, excludes setup/LA/descent",
+      "reference": 134105.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 2636853.8072443996
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_accepted_p25621",
+      "note": "Raw count of accepted bases, not a success probability estimate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
   "problem": "kernel:rr_zero_base",
   "raw": [
     {
@@ -42,14 +115,16 @@
   ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "research/prime_m6_rr_zero_base_20261222/cost-comparison.pdf",
     "png": [],
-    "svg": []
+    "svg": [
+      "research/prime_m6_rr_zero_base_20261222/cost-comparison.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "prime-m6-rr-zero-base-dev",
-  "status": "open",
-  "summary": "",
-  "validation": null
+  "status": "measured",
+  "summary": "Development 256 draws per curve, exact factorial acceptance bound and favorable cost floor; no candidate log solve",
+  "validation": "research/prime_m6_rr_zero_base_20261222/audit.json"
 }

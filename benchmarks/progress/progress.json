@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1852Z-prime-m6-rr-zero-base-audit",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 111,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9983,6 +9983,413 @@
         }
       ],
       "problem": "kernel:prime_field_pqnd_next",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 5122.0,
+      "latest": 5122.0,
+      "latest_derived": {},
+      "metric": "cold_bsgs_fp_ops_p102461",
+      "points": [
+        {
+          "commit": "2006fa26b984",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1851Z-prime-m6-rr-zero-base-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "16 same-Q coordinate-only natural logs recovered cold by BSGS and rho",
+          "value": 5122.0
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 905.5,
+      "latest": 905.5,
+      "latest_derived": {},
+      "metric": "cold_bsgs_fp_ops_p1601",
+      "points": [
+        {
+          "commit": "2006fa26b984",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1851Z-prime-m6-rr-zero-base-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "16 same-Q coordinate-only natural logs recovered cold by BSGS and rho",
+          "value": 905.5
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2639.5,
+      "latest": 2639.5,
+      "latest_derived": {},
+      "metric": "cold_bsgs_fp_ops_p25621",
+      "points": [
+        {
+          "commit": "2006fa26b984",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1851Z-prime-m6-rr-zero-base-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "16 same-Q coordinate-only natural logs recovered cold by BSGS and rho",
+          "value": 2639.5
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1430.5,
+      "latest": 1430.5,
+      "latest_derived": {},
+      "metric": "cold_bsgs_fp_ops_p6421",
+      "points": [
+        {
+          "commit": "2006fa26b984",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1851Z-prime-m6-rr-zero-base-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "16 same-Q coordinate-only natural logs recovered cold by BSGS and rho",
+          "value": 1430.5
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 559298.5,
+      "latest": 559298.5,
+      "latest_derived": {},
+      "metric": "cold_rho32_fp_ops_p102461",
+      "points": [
+        {
+          "commit": "2006fa26b984",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1851Z-prime-m6-rr-zero-base-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "16 same-Q coordinate-only natural logs recovered cold by BSGS and rho",
+          "value": 559298.5
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 14485.0,
+      "latest": 14485.0,
+      "latest_derived": {},
+      "metric": "cold_rho32_fp_ops_p1601",
+      "points": [
+        {
+          "commit": "2006fa26b984",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1851Z-prime-m6-rr-zero-base-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "16 same-Q coordinate-only natural logs recovered cold by BSGS and rho",
+          "value": 14485.0
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 134105.0,
+      "latest": 134105.0,
+      "latest_derived": {},
+      "metric": "cold_rho32_fp_ops_p25621",
+      "points": [
+        {
+          "commit": "2006fa26b984",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1851Z-prime-m6-rr-zero-base-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "16 same-Q coordinate-only natural logs recovered cold by BSGS and rho",
+          "value": 134105.0
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 70763.25,
+      "latest": 70763.25,
+      "latest_derived": {},
+      "metric": "cold_rho32_fp_ops_p6421",
+      "points": [
+        {
+          "commit": "2006fa26b984",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1851Z-prime-m6-rr-zero-base-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "16 same-Q coordinate-only natural logs recovered cold by BSGS and rho",
+          "value": 70763.25
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1024.0,
+      "latest": 1024.0,
+      "latest_derived": {},
+      "metric": "direct_replayed_trials",
+      "points": [
+        {
+          "commit": "c51def02387a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1024,
+          "record": "20261222T1852Z-prime-m6-rr-zero-base-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent full-curve replay of 1024 trial zero sets and 16 control logs",
+          "value": 1024.0
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "rr_base_accepted_p102461",
+      "points": [
+        {
+          "commit": "db3eb6fc3566",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1850Z-prime-m6-rr-zero-base-holdout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched 256-draw holdout: zero accepted bases, bound recorded",
+          "value": 0.0
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 3.0,
+      "latest": 3.0,
+      "latest_derived": {},
+      "metric": "rr_base_accepted_p1601",
+      "points": [
+        {
+          "commit": "41366c5f21e2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1849Z-prime-m6-rr-zero-base-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Development 256 draws per curve, exact factorial acceptance bound and favorable cost floor; no candidate log solve",
+          "value": 3.0
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "rr_base_accepted_p25621",
+      "points": [
+        {
+          "commit": "41366c5f21e2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1849Z-prime-m6-rr-zero-base-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Development 256 draws per curve, exact factorial acceptance bound and favorable cost floor; no candidate log solve",
+          "value": 0.0
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "rr_base_accepted_p6421",
+      "points": [
+        {
+          "commit": "41366c5f21e2",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T1849Z-prime-m6-rr-zero-base-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Development 256 draws per curve, exact factorial acceptance bound and favorable cost floor; no candidate log solve",
+          "value": 1.0
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 28774047.660518344,
+      "latest": 28774047.660518344,
+      "latest_derived": {
+        "value_over_reference": 51.446674
+      },
+      "metric": "rr_base_favorable_floor_fp_ops_p102461",
+      "points": [
+        {
+          "commit": "db3eb6fc3566",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 51.446674
+          },
+          "n": 256,
+          "record": "20261222T1850Z-prime-m6-rr-zero-base-holdout",
+          "reference": 559298.5,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Untouched 256-draw holdout: zero accepted bases, bound recorded",
+          "value": 28774047.660518344
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 31567.256041174838,
+      "latest": 31567.256041174838,
+      "latest_derived": {
+        "value_over_reference": 2.179307
+      },
+      "metric": "rr_base_favorable_floor_fp_ops_p1601",
+      "points": [
+        {
+          "commit": "41366c5f21e2",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 2.179307
+          },
+          "n": 256,
+          "record": "20261222T1849Z-prime-m6-rr-zero-base-dev",
+          "reference": 14485.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Development 256 draws per curve, exact factorial acceptance bound and favorable cost floor; no candidate log solve",
+          "value": 31567.256041174838
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2636853.8072443996,
+      "latest": 2636853.8072443996,
+      "latest_derived": {
+        "value_over_reference": 19.662606
+      },
+      "metric": "rr_base_favorable_floor_fp_ops_p25621",
+      "points": [
+        {
+          "commit": "41366c5f21e2",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 19.662606
+          },
+          "n": 256,
+          "record": "20261222T1849Z-prime-m6-rr-zero-base-dev",
+          "reference": 134105.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Development 256 draws per curve, exact factorial acceptance bound and favorable cost floor; no candidate log solve",
+          "value": 2636853.8072443996
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 307555.5719869373,
+      "latest": 307555.5719869373,
+      "latest_derived": {
+        "value_over_reference": 4.346261
+      },
+      "metric": "rr_base_favorable_floor_fp_ops_p6421",
+      "points": [
+        {
+          "commit": "41366c5f21e2",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 4.346261
+          },
+          "n": 256,
+          "record": "20261222T1849Z-prime-m6-rr-zero-base-dev",
+          "reference": 70763.25,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Development 256 draws per curve, exact factorial acceptance bound and favorable cost floor; no candidate log solve",
+          "value": 307555.5719869373
+        }
+      ],
+      "problem": "kernel:rr_zero_base",
       "unit": "count"
     },
     {

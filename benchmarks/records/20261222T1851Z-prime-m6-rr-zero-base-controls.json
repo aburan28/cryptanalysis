@@ -1,6 +1,6 @@
 {
   "branch": "codex/prime-m6-rr-zero-base-20261222",
-  "closed_utc": null,
+  "closed_utc": "2026-12-22T18:57:23+00:00",
   "commands": [
     {
       "argv": [
@@ -28,7 +28,104 @@
     "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
   },
   "id": "20261222T1851Z-prime-m6-rr-zero-base-controls",
-  "metrics": [],
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "cold_bsgs_fp_ops_p1601",
+      "note": "Mean same-Q cold BSGS M+S+A+I including setup and verification",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 905.5
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "cold_rho32_fp_ops_p1601",
+      "note": "Mean same-Q cold negation-aware rho M+S+A+I including retries and verification",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 14485.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "cold_bsgs_fp_ops_p6421",
+      "note": "Mean same-Q cold BSGS M+S+A+I including setup and verification",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1430.5
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "cold_rho32_fp_ops_p6421",
+      "note": "Mean same-Q cold negation-aware rho M+S+A+I including retries and verification",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 70763.25
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "cold_bsgs_fp_ops_p25621",
+      "note": "Mean same-Q cold BSGS M+S+A+I including setup and verification",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2639.5
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "cold_rho32_fp_ops_p25621",
+      "note": "Mean same-Q cold negation-aware rho M+S+A+I including retries and verification",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 134105.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "cold_bsgs_fp_ops_p102461",
+      "note": "Mean same-Q cold BSGS M+S+A+I including setup and verification",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 5122.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "cold_rho32_fp_ops_p102461",
+      "note": "Mean same-Q cold negation-aware rho M+S+A+I including retries and verification",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 559298.5
+    }
+  ],
   "problem": "kernel:rr_zero_base",
   "raw": [
     {
@@ -41,14 +138,16 @@
   ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "research/prime_m6_rr_zero_base_20261222/cost-comparison.pdf",
     "png": [],
-    "svg": []
+    "svg": [
+      "research/prime_m6_rr_zero_base_20261222/cost-comparison.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "prime-m6-rr-zero-base-controls",
-  "status": "open",
-  "summary": "",
-  "validation": null
+  "status": "measured",
+  "summary": "16 same-Q coordinate-only natural logs recovered cold by BSGS and rho",
+  "validation": "research/prime_m6_rr_zero_base_20261222/audit.json"
 }
