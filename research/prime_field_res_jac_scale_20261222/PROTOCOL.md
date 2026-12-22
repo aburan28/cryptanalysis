@@ -94,9 +94,9 @@ fast in zero-dep Rust!
 ## Pre-registered Falsifier
 
 At `n = 3` (`q = 11, 13`), the hypothesis fails if **EITHER**:
-1. **Parity falsifier:** The odd-`q` hyperelliptic even-`t_E` parity law breaks
+1. **Parity falsifier:** The odd-`q` hyperelliptic even-`t_E` parity law breaks `[pcc:unverified]`
    (an ordinary non-subfield **odd** `t_E` hit occurs on a smooth genus-3
-   hyperelliptic curve at `q = 11` or `q = 13`).
+   hyperelliptic curve at `q = 11` or `q = 13`) `[pcc:unverified]`.
 2. **Density falsifier:** The `(a_1 = 0, a_2 = 0)` smooth plane-quartic slice
    density stays `> 1%` (`> 0.01`) at `q = 13` (violating `O(q^{-2})` scaling,
    since `13^{-2} ≈ 0.00592` `[pcc:unverified]`).
