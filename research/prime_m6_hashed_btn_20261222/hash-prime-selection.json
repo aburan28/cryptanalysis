@@ -1,0 +1,96 @@
+{
+  "fetched_utc": "2026-12-22T16:36:17.412249+00:00",
+  "fields": [
+    {
+      "candidates": [
+        {
+          "fid": 4055,
+          "n": 4055,
+          "status": "FF"
+        },
+        {
+          "fid": 4057,
+          "n": 4057,
+          "status": "P"
+        }
+      ],
+      "p": 2027,
+      "selected_h": 4057
+    },
+    {
+      "candidates": [
+        {
+          "fid": 16175,
+          "n": 16175,
+          "status": "FF"
+        },
+        {
+          "fid": 16177,
+          "n": 16177,
+          "status": "FF"
+        },
+        {
+          "fid": 16179,
+          "n": 16179,
+          "status": "FF"
+        },
+        {
+          "fid": 16181,
+          "n": 16181,
+          "status": "FF"
+        },
+        {
+          "fid": 16183,
+          "n": 16183,
+          "status": "P"
+        }
+      ],
+      "p": 8087,
+      "selected_h": 16183
+    },
+    {
+      "candidates": [
+        {
+          "fid": 64007,
+          "n": 64007,
+          "status": "P"
+        }
+      ],
+      "p": 32003,
+      "selected_h": 64007
+    },
+    {
+      "candidates": [
+        {
+          "fid": 262223,
+          "n": 262223,
+          "status": "FF"
+        },
+        {
+          "fid": 262225,
+          "n": 262225,
+          "status": "FF"
+        },
+        {
+          "fid": 262227,
+          "n": 262227,
+          "status": "FF"
+        },
+        {
+          "fid": 262229,
+          "n": 262229,
+          "status": "FF"
+        },
+        {
+          "fid": 262231,
+          "n": 262231,
+          "status": "P"
+        }
+      ],
+      "p": 131111,
+      "selected_h": 262231
+    }
+  ],
+  "rule": "first FactorDB P at or above 2p+1, below 4p",
+  "schema": "m6-hashed-btn-hash-prime-selection/v1"
+}
