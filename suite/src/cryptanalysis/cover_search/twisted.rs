@@ -154,18 +154,23 @@ fn local_factor(b: &Fp, half: u64, vals: &[Fe], derivs: &[Fe], cyc: &[Vec<usize>
 pub fn descended_l_poly(
     k_field: &Fp,
     conj: &[Poly],
+    magic_number: u32,
     q_base: u64,
     n: u32,
     genus: u32,
     max_work: u128,
 ) -> Result<Option<TwistedCounts>, HgError> {
     let n_usize = n as usize;
-    if conj.len() != n_usize || genus == 0 {
+    // The count below is of the full fibre product `{y_i² = F_i}_{i ∈ Z/n}`,
+    // which is the curve `C'` only when the `n` conjugates are independent
+    // modulo squares (`m = n`); for `m < n` it is reducible (`2^{n−m}`
+    // components) and its fixed-point counts are not those of `C`.
+    if conj.len() != n_usize || magic_number != n || genus == 0 {
         return Ok(None);
     }
-    let p = k_field
-        .p_u64()
-        .ok_or(HgError::Unsupported("p must fit u64"))?;
+    let Some(p) = k_field.p_u64() else {
+        return Ok(None);
+    };
     let k_deg = k_field.degree();
     let e_base = k_deg / n; // q = p^{e_base}
                             // Work estimate: Σ_j q^j elements enumerated (each with O(n) field
@@ -181,7 +186,7 @@ pub fn descended_l_poly(
             return Ok(None);
         }
         let qj = (p as u128).pow(e_base * j);
-        work += qj;
+        work = work.saturating_add(qj);
         if work > max_work {
             return Ok(None);
         }
@@ -195,7 +200,9 @@ pub fn descended_l_poly(
         let (b_field, polys): (Fp, Vec<Poly>) = if l == n {
             (*k_field, conj.to_vec())
         } else {
-            let b = Fp::new_ext(&BigUint::from(p), e_base * l)?;
+            let Ok(b) = Fp::new_ext(&BigUint::from(p), e_base * l) else {
+                return Ok(None);
+            };
             let modulus = Poly::from_coeffs(k_field.modulus_coeffs(), &b);
             let rho = *modulus
                 .roots(&b)
@@ -216,9 +223,9 @@ pub fn descended_l_poly(
             })
             .collect();
         let reversed_derivs: Vec<Poly> = reversed.iter().map(|c| c.derivative(&b_field)).collect();
-        let qj = q_base
-            .checked_pow(j)
-            .ok_or(HgError::Unsupported("q^j overflow"))?;
+        let Some(qj) = q_base.checked_pow(j) else {
+            return Ok(None);
+        };
         let half = (qj - 1) / 2;
         let b_size = b_field.q_u64().ok_or(HgError::Unsupported("B too large"))?;
         let mut total: u64 = 0;
@@ -394,12 +401,12 @@ fn lcm(a: u32, b: u32) -> u32 {
 
 /// `L(T^n)` as an ascending coefficient vector.
 pub fn spread(l: &[BigInt], n: u32) -> Vec<BigInt> {
+    if l.is_empty() {
+        return vec![BigInt::one()];
+    }
     let mut out = vec![BigInt::zero(); (l.len() - 1) * n as usize + 1];
     for (i, c) in l.iter().enumerate() {
         out[i * n as usize] = c.clone();
-    }
-    if out.is_empty() {
-        out.push(BigInt::one());
     }
     out
 }
@@ -430,6 +437,11 @@ mod tests {
         let els = subfield_elements(&b, 7, 343).unwrap();
         assert_eq!(els.len(), 343);
         assert!(els.iter().all(|&e| b.pow(e, 343) == e));
+    }
+
+    #[test]
+    fn spread_of_empty_is_one() {
+        assert_eq!(spread(&[], 3), vec![BigInt::one()]);
     }
 
     #[test]

@@ -907,10 +907,28 @@ pub fn kummer_descent_poly(
     let genus = core.genus;
     // L_{C/F_q} from the twisted counts, and its two cross-checks.
     let twisted = if genus >= 1 && max_work > 0 {
-        twisted::descended_l_poly(f, &core.conjugates, q_base, n, genus, max_work)?
+        twisted::descended_l_poly(
+            f,
+            &core.conjugates,
+            core.magic_number,
+            q_base,
+            n,
+            genus,
+            max_work,
+        )?
     } else {
         None
     };
+    if genus >= 1 && max_work > 0 && twisted.is_none() && core.magic_number < n {
+        notes.push(
+            "magic number below n: the full fibre product is reducible, so L_{C/F_q} from twisted counts is not computed",
+        );
+    }
+    if !isogeny_path.is_empty() || x_function.starts_with("mobius") {
+        notes.push(
+            "θ and the kernel polynomials are recorded; the composed map E' -> E and x-function are not verified by point pushforward here",
+        );
+    }
     let res_e_divides_fq = match (&twisted, &l_e) {
         (Some(t), Some(le)) => {
             let spread = twisted::spread(le, n);
@@ -983,7 +1001,7 @@ pub fn mobius_search(
     let q = p
         .checked_pow(k / n)
         .ok_or(HgError::Unsupported("q overflow"))?;
-    let (cands, note) = hess::candidate_cocycles(&e_in.cubic, f, q, max_candidates.max(1));
+    let (cands, note) = hess::candidate_cocycles(&e_in.cubic, f, q, n, max_candidates.max(1));
     let mut rows = Vec::new();
     let mut best: Option<(u32, Poly, String)> = None;
     let mut norm_unsolved = 0usize;
@@ -1036,7 +1054,7 @@ pub fn mobius_search(
                 label,
                 Vec::new(),
             )?;
-            if subfield_input {
+            if subfield_input && d.distinct_conjugates == n {
                 d.notes.push(
                     "input curve is defined over a proper subfield: this x-function covers E(K), a larger group than the input's E over the subfield",
                 );
@@ -1095,9 +1113,20 @@ pub fn isogeny_search(
         .into_iter()
         .filter(|&l| l <= max_prime)
         .collect();
+    if p < 5 {
+        return Err(HgError::Unsupported(
+            "isogeny walk needs p >= 5 (short Weierstrass form)",
+        ));
+    }
+    if !matches!(max_prime, 0 | 2 | 3 | 5 | 7) {
+        return Err(HgError::Unsupported(
+            "isogeny_max_prime must be one of 0, 2, 3, 5, 7",
+        ));
+    }
+    let subfield_input = kummer_core(e_in, n)?.conjugates.len() < n as usize;
     let mut rng = search_rng();
-    let mut seen: HashSet<(Fe, Fe)> = HashSet::new();
-    seen.insert(velu::short_weierstrass(&e_in.cubic, f));
+    let mut seen: HashSet<(Option<Fe>, u8, Fe, Fe)> = HashSet::new();
+    seen.insert(velu::iso_class_key(&e_in.cubic, f));
     let mut frontier: Vec<(Vec<IsogenyStep>, Poly)> = vec![(Vec::new(), e_in.cubic.clone())];
     let mut rows = Vec::new();
     let mut best: Option<(u32, Poly, String, Vec<IsogenyStep>)> = None;
@@ -1106,7 +1135,7 @@ pub fn isogeny_search(
         let mut next = Vec::new();
         for (path, cubic) in &frontier {
             for (step, c2) in velu::neighbours(cubic, f, &primes, &mut rng)? {
-                let key = velu::short_weierstrass(&c2, f);
+                let key = velu::iso_class_key(&c2, f);
                 if !seen.insert(key) {
                     continue;
                 }
@@ -1117,7 +1146,7 @@ pub fn isogeny_search(
                     vec![(core.genus, c2.clone(), "weierstrass x".to_string())];
                 let mut mobius_genus = None;
                 if mobius > 0 {
-                    let (cands, _) = hess::candidate_cocycles(&c2, f, q, mobius);
+                    let (cands, _) = hess::candidate_cocycles(&c2, f, q, n, mobius);
                     for (nu, _) in cands {
                         if let CocycleOutcome::Model(theta, g) =
                             hess::base_model_for_cocycle(&c2, &nu, f, q, n)?
@@ -1159,9 +1188,15 @@ pub fn isogeny_search(
         }
     }
     let d = match best {
-        Some((_, model, label, path)) => Some(kummer_descent_poly(
-            f, &model, n, max_work, l_e, label, path,
-        )?),
+        Some((_, model, label, path)) => {
+            let mut d = kummer_descent_poly(f, &model, n, max_work, l_e, label, path)?;
+            if subfield_input && d.distinct_conjugates == n {
+                d.notes.push(
+                    "input curve is defined over a proper subfield: this cover carries E'(K), a larger group than the input's E over the subfield",
+                );
+            }
+            Some(d)
+        }
         None => None,
     };
     Ok((rows, d))
@@ -1878,17 +1913,28 @@ mod tests {
         let core = kummer_core(&e, 2).unwrap();
         let mut bad = core.conjugates.clone();
         bad[1] = e.shifted(e.field.element(3)).cubic;
-        let r = twisted::descended_l_poly(&e.field, &bad, 7, 2, core.genus, 1 << 30);
-        let lifted_matches = match r {
+        let r =
+            twisted::descended_l_poly(&e.field, &bad, core.magic_number, 7, 2, core.genus, 1 << 30);
+        // The corruption is detected one of two ways, each asserted: the
+        // twisted counts of the wrong pair are not those of a genus-g curve
+        // (the fixed points of a Φ that is no longer a descent datum), or
+        // they are and the lift then differs from L_{C'/K}. A None (budget or
+        // field construction) would be an unrelated failure and fails here.
+        match r {
+            Err(HgError::BadCurve(msg)) => {
+                assert!(msg.contains("not those of a curve"), "{msg}");
+            }
+            Err(e) => panic!("unexpected error {e:?}"),
+            Ok(None) => panic!("the count was skipped"),
             Ok(Some(t)) => {
                 let d = kummer_descent(&e, 2, DEFAULT_COUNT_WORK).unwrap();
-                Some(zpoly_strings(&crate::highgenus::zeta::lift_l_poly(
+                let lifted = Some(zpoly_strings(&crate::highgenus::zeta::lift_l_poly(
                     &t.l_poly, 2,
-                ))) == d.l_poly_c_over_k
+                )));
+                assert!(d.l_poly_c_over_k.is_some());
+                assert_ne!(lifted, d.l_poly_c_over_k);
             }
-            _ => false,
-        };
-        assert!(!lifted_matches);
+        }
     }
 
     #[test]
@@ -1934,6 +1980,10 @@ mod tests {
     fn isogeny_walk_prices_every_neighbour_and_keeps_the_order() {
         // y² = x(x − 1)(x − 3) over F_{7^2}: full rational 2-torsion, three
         // 2-isogenous curves at depth 1; each has #E' = #E and a descent genus.
+        // λ = 3 gives λ² − λ + 1 ≡ 0 (mod 7), so j(E) = 0 and the
+        // automorphisms of order 3 (F_49 has cube roots of unity) permute the
+        // three 2-torsion points: the three 2-isogenous curves are
+        // K-isomorphic and the isomorphism-class dedup keeps one row.
         let f = Fp::new_ext(&BigUint::from(7u64), 2).unwrap();
         let c = Poly::from_fe(
             vec![Fe::ZERO, f.element(3), f.neg(f.element(4)), Fe::ONE],
@@ -1941,13 +1991,15 @@ mod tests {
         );
         let e = EllipticInput::from_poly(f, c).unwrap();
         let n_e = e.order(DEFAULT_COUNT_WORK).unwrap();
+        assert_eq!(velu::j_invariant(&e.cubic, &f), Some(Fe::ZERO));
         let (rows, best) = isogeny_search(&e, 2, 3, 2, 0, DEFAULT_COUNT_WORK).unwrap();
-        assert!(rows.len() >= 3, "{rows:?}");
-        assert!(
+        assert!(!rows.is_empty(), "{rows:?}");
+        assert_eq!(
             rows.iter()
                 .filter(|r| r.path.len() == 1 && r.path[0].ell == 2)
-                .count()
-                >= 3
+                .count(),
+            1,
+            "{rows:?}"
         );
         for r in &rows {
             assert_eq!(
@@ -1959,7 +2011,14 @@ mod tests {
         // The same neighbours, directly: every one keeps #E.
         let mut rng = search_rng();
         let nb = velu::neighbours(&e.cubic, &f, &[2, 3], &mut rng).unwrap();
-        // Rows are deduplicated by isomorphism class, so at most one per neighbour.
+        // Three 2-isogenous curves, one K-isomorphism class.
+        assert_eq!(nb.iter().filter(|(s, _)| s.ell == 2).count(), 3);
+        let keys: HashSet<_> = nb
+            .iter()
+            .filter(|(s, _)| s.ell == 2)
+            .map(|(_, c)| velu::iso_class_key(c, &f))
+            .collect();
+        assert_eq!(keys.len(), 1, "{keys:?}");
         assert!(nb.len() >= rows.iter().filter(|r| r.path.len() == 1).count());
         for (_, c) in nb {
             let e2 = EllipticInput::from_poly(f, c).unwrap();

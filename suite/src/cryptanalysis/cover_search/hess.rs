@@ -290,13 +290,22 @@ fn lang_solution(nu: &Mobius, f: &Fp, q: u64, n: u32) -> Option<Mobius> {
         ps.push(next);
     }
     let qn = f.q_u64()?;
-    // Deterministic trial matrices A.
-    for t in 1..64u64 {
+    // Deterministic pseudo-random trial matrices A over all of K (entries
+    // with index below p would lie in F_p ⊂ F_q and be Frobenius-fixed, which
+    // collapses θ to (Σ P_i) A, singular for e.g. involutions at n = 2).
+    let mut state: u64 = 0x2545_f491_4f6c_dd1d;
+    let mut draw = || {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        f.element(state % qn)
+    };
+    for _ in 0..256 {
         let a = Mobius {
-            a: f.element(t % qn),
-            b: f.element((t * 7 + 1) % qn),
-            c: f.element((t * 13 + 2) % qn),
-            d: f.element((t * 31 + 3) % qn),
+            a: draw(),
+            b: draw(),
+            c: draw(),
+            d: draw(),
         };
         let mut theta = Mobius {
             a: Fe::ZERO,
@@ -347,6 +356,7 @@ pub fn candidate_cocycles(
     cubic: &Poly,
     f: &Fp,
     q: u64,
+    n: u32,
     max_candidates: usize,
 ) -> (Vec<(Mobius, Vec<(P1, P1)>)>, &'static str) {
     let mut points: Vec<P1> = vec![None];
@@ -356,12 +366,17 @@ pub fn candidate_cocycles(
     let sigma = |z: P1| z.map(|v| f.pow(v, q));
     let mut seen: HashSet<Mobius> = HashSet::new();
     let mut out = Vec::new();
+    // `max_candidates` bounds the distinct cocycles kept, not the maps tried:
+    // singular maps, repeats and non-cocycles are discarded here.
     let mut push = |nu: Mobius, ids: Vec<(P1, P1)>, out: &mut Vec<_>| {
         if nu.det(f).is_zero() {
             return;
         }
         let key = nu.normalized(f);
-        if seen.insert(key) {
+        if !seen.insert(key) {
+            return;
+        }
+        if cocycle_product(&key, f, q, n).is_scalar() {
             out.push((key, ids));
         }
     };
@@ -406,32 +421,35 @@ pub fn candidate_cocycles(
             }
         }
     } else if m == 2 {
+        // Two pairings (∞ ↦ σ∞ or ∞ ↦ σr; swapping the source as well gives
+        // the same family with the dilation inverted), interleaved over the
+        // dilation parameter so a small budget still sees both.
         let qn = f.q_u64().unwrap_or(0);
-        'scan: for i1 in 0..2 {
-            let i2 = 1 - i1;
-            for j1 in 0..2 {
-                let j2 = 1 - j1;
-                let src = [points[i1], points[i2]];
-                let dst = [sigma(points[j1]), sigma(points[j2])];
-                let t1 = to_standard_pair(src, f);
-                let t2 = to_standard_pair(dst, f);
-                for l in 1..qn {
-                    if out.len() >= max_candidates {
-                        break 'scan;
-                    }
-                    let dil = Mobius {
-                        a: f.element(l),
-                        b: Fe::ZERO,
-                        c: Fe::ZERO,
-                        d: Fe::ONE,
-                    };
-                    let nu = t2.adjugate(f).compose(&dil.compose(&t1, f), f);
-                    push(
-                        nu,
-                        vec![(points[i1], points[j1]), (points[i2], points[j2])],
-                        &mut out,
-                    );
+        let src = [points[0], points[1]];
+        let t1 = to_standard_pair(src, f);
+        let pairings: Vec<(usize, Mobius)> = (0..2)
+            .map(|j1| {
+                let dst = [sigma(points[j1]), sigma(points[1 - j1])];
+                (j1, to_standard_pair(dst, f))
+            })
+            .collect();
+        'scan: for l in 1..qn {
+            for (j1, t2) in &pairings {
+                if out.len() >= max_candidates {
+                    break 'scan;
                 }
+                let dil = Mobius {
+                    a: f.element(l),
+                    b: Fe::ZERO,
+                    c: Fe::ZERO,
+                    d: Fe::ONE,
+                };
+                let nu = t2.adjugate(f).compose(&dil.compose(&t1, f), f);
+                push(
+                    nu,
+                    vec![(points[0], points[*j1]), (points[1], points[1 - *j1])],
+                    &mut out,
+                );
             }
         }
     }
@@ -539,6 +557,54 @@ mod tests {
         }
         assert_eq!(mod_inverse(3, 4), Some(3));
         assert_eq!(mod_inverse(3, 6), None);
+    }
+
+    #[test]
+    fn lang_solves_an_involution_cocycle_over_a_large_prime() {
+        // ν = (0 1; 1 0) over F_{p²}, p > 2000: Σ P_i = 1 + ν^{-1} is singular,
+        // so a Frobenius-fixed trial matrix can never work. ν is a cocycle
+        // since ν² = 1 and σ(ν) = ν.
+        let f = Fp::new_ext(&BigUint::from(2003u64), 2).unwrap();
+        let nu = Mobius {
+            a: Fe::ZERO,
+            b: Fe::ONE,
+            c: Fe::ONE,
+            d: Fe::ZERO,
+        };
+        assert!(cocycle_product(&nu, &f, 2003, 2).is_scalar());
+        let theta = lang_solution(&nu, &f, 2003, 2).expect("Lang's theorem");
+        assert_eq!(theta.frobenius(&f, 2003), nu.compose(&theta, &f));
+        assert!(!theta.det(&f).is_zero());
+    }
+
+    #[test]
+    fn two_rational_branch_points_interleave_both_pairings() {
+        // A cubic x³ + x + c over F_{7²} with exactly one rational root: the
+        // two K-rational branch points are ∞ and r. At n = 2 both pairings
+        // (∞ ↦ ∞ dilations, and ∞ ↦ r swaps x ↦ l/x with l ∈ F_q) give
+        // cocycles; a swap cocycle needs n even, so n = 3 would show none.
+        let f = Fp::new_ext(&BigUint::from(7u64), 2).unwrap();
+        let cubic = (1..49u64)
+            .map(|c| Poly::from_fe(vec![f.element(c), Fe::ONE, Fe::ZERO, Fe::ONE], &f))
+            .find(|c| c.roots(&f).len() == 1 && c.is_squarefree(&f))
+            .expect("a cubic with one rational root");
+        let (cands, _) = candidate_cocycles(&cubic, &f, 7, 2, 12);
+        assert!(cands.len() > 1);
+        let swaps = cands
+            .iter()
+            .filter(|(_, ids)| ids.first().is_some_and(|(s, d)| s.is_none() && d.is_some()))
+            .count();
+        let fixes = cands
+            .iter()
+            .filter(|(_, ids)| ids.first().is_some_and(|(s, d)| s.is_none() && d.is_none()))
+            .count();
+        assert!(
+            swaps >= 1 && fixes >= 1,
+            "swaps {swaps} fixes {fixes}: {cands:?}"
+        );
+        for (nu, _) in &cands {
+            assert!(cocycle_product(nu, &f, 7, 2).is_scalar());
+        }
     }
 
     #[test]

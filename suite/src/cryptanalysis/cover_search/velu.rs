@@ -246,12 +246,22 @@ pub fn neighbours(
     rng: &mut impl rand::RngCore,
 ) -> Result<Vec<(IsogenyStep, Poly)>, HgError> {
     let mut out = Vec::new();
+    let p = f.p_u64().unwrap_or(0);
+    if p < 5 {
+        return Err(HgError::Unsupported(
+            "isogeny walk needs p >= 5 (short Weierstrass form)",
+        ));
+    }
     let hex = |p: &Poly| -> Vec<String> {
         (0..=p.degree().unwrap_or(0))
             .map(|i| format!("0x{:x}", p.coeff(i).to_biguint()))
             .collect()
     };
     for &ell in primes {
+        if u64::from(ell) == p {
+            // ℓ = p: the division polynomial is inseparable; skipped.
+            continue;
+        }
         match ell {
             2 => {
                 for r in cubic.roots(f) {
@@ -294,6 +304,22 @@ pub fn short_weierstrass(cubic: &Poly, f: &Fp) -> (Fe, Fe) {
     let s = f.mul(c2, third); // x = x' − c2/3
     let shifted = shift_poly(cubic, f.neg(s), f);
     (shifted.coeff(1), shifted.coeff(0))
+}
+
+/// A key separating `K`-isomorphism classes: `(j, square class of A·B)` for
+/// `j ∉ {0, 1728}` (curves with equal `j` are quadratic twists of each other,
+/// `(A, B) ↦ (w²A, w³B)`, and `A·B ↦ w⁵·A·B` is a square iff `w` is), and the
+/// raw short Weierstrass pair when `A·B = 0` (quartic or sextic twists; the
+/// raw pair is a finer key, so a class may be revisited there, never merged).
+pub fn iso_class_key(cubic: &Poly, f: &Fp) -> (Option<Fe>, u8, Fe, Fe) {
+    let (a, b) = short_weierstrass(cubic, f);
+    let ab = f.mul(a, b);
+    if ab.is_zero() {
+        (j_invariant(cubic, f), 0, a, b)
+    } else {
+        let class = if f.is_square(ab) { 1 } else { 2 };
+        (j_invariant(cubic, f), class, Fe::ZERO, Fe::ZERO)
+    }
 }
 
 /// `j`-invariant of a monic cubic model.
@@ -339,9 +365,10 @@ mod tests {
             assert_eq!(e2.order(1 << 20).unwrap(), n_e, "ell = {}", step.ell);
             seen_odd |= step.ell > 2;
         }
-        // Over F_101 every curve has a rational 3-isogeny or not; just require
-        // the search to have produced something to check against.
-        assert!(!nb.is_empty() || !seen_odd);
+        // y² = x³ + x + 46 over F_101 has rational 2-torsion (one root of
+        // the cubic), so the walk must have produced something to check.
+        assert!(!nb.is_empty());
+        let _ = seen_odd;
         // A curve with full rational 2-torsion: y² = x(x−1)(x−3) over F_101.
         let c = Poly::from_fe(
             vec![Fe::ZERO, f.element(3), f.neg(f.element(4)), Fe::ONE],
@@ -414,6 +441,27 @@ mod tests {
             "{} linear factors",
             lin_factors.len()
         );
+    }
+
+    #[test]
+    fn iso_class_key_merges_rescalings_and_separates_twists() {
+        let f = Fp::new(101).unwrap();
+        let (a, b) = (f.element(3), f.element(5));
+        let mk = |a: Fe, b: Fe| Poly::from_fe(vec![b, a, Fe::ZERO, Fe::ONE], &f);
+        let u = f.element(7);
+        let (u4, u6) = (f.pow(u, 4), f.pow(u, 6));
+        assert_eq!(
+            iso_class_key(&mk(a, b), &f),
+            iso_class_key(&mk(f.mul(u4, a), f.mul(u6, b)), &f)
+        );
+        // The quadratic twist by a nonsquare w has the same j and another class.
+        let w = (1..101u64)
+            .map(|i| f.element(i))
+            .find(|&w| !f.is_square(w))
+            .unwrap();
+        let tw = mk(f.mul(f.mul(w, w), a), f.mul(f.pow(w, 3), b));
+        assert_eq!(j_invariant(&mk(a, b), &f), j_invariant(&tw, &f));
+        assert_ne!(iso_class_key(&mk(a, b), &f), iso_class_key(&tw, &f));
     }
 
     #[test]
