@@ -644,7 +644,7 @@ prime-field lift pipeline, while continuing to track the binary/Koblitz source
 and construction gates. [pcc:unverified]
 
 ## Active items (top = next)
-- [ ] Test degree-elevated L(dO) six-summand sampling (Codex, started 2026-12-22, branch research/prime-m6-rr-degree-20261222) [pcc:unverified]
+- [ ] Test degree-elevated L(dO) six-summand sampling (Codex, started 2026-12-22, branch research/prime-m6-rr-degree-20261222, PR #3269) [pcc:unverified]
 Prime-field index-calculus ECDLP is the direction to push on (owner,
 2026-12-13). The items below are the prime-field IC work the 2026-12-12
 correctness audit turned up, ordered so the blocking ones come first; take the
