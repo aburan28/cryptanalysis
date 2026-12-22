@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1251Z-prime-m6-dual-line",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11302,6 +11302,558 @@
         }
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1226532,
+      "latest": 1226532,
+      "latest_derived": {},
+      "metric": "direct_cold_fp_r131009",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 1226532
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 141947,
+      "latest": 141947,
+      "latest_derived": {},
+      "metric": "direct_cold_fp_r4073",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 141947
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2910924,
+      "latest": 2910924,
+      "latest_derived": {},
+      "metric": "direct_cold_fp_r524497",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 2910924
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 846497,
+      "latest": 846497,
+      "latest_derived": {},
+      "metric": "direct_cold_fp_r65831",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 846497
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 34811.21875,
+      "latest": 34811.21875,
+      "latest_derived": {},
+      "metric": "direct_mean_query_fp_r131009",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 34811.21875
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 3767.28125,
+      "latest": 3767.28125,
+      "latest_derived": {},
+      "metric": "direct_mean_query_fp_r4073",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 3767.28125
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 83961.40625,
+      "latest": 83961.40625,
+      "latest_derived": {},
+      "metric": "direct_mean_query_fp_r524497",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 83961.40625
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 23897.1875,
+      "latest": 23897.1875,
+      "latest_derived": {},
+      "metric": "direct_mean_query_fp_r65831",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 23897.1875
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 43637420,
+      "latest": 43637420,
+      "latest_derived": {},
+      "metric": "dual_cold_fp_r131009",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 43637420
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2091931,
+      "latest": 2091931,
+      "latest_derived": {},
+      "metric": "dual_cold_fp_r4073",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 2091931
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 141357430,
+      "latest": 141357430,
+      "latest_derived": {},
+      "metric": "dual_cold_fp_r524497",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 141357430
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 26077055,
+      "latest": 26077055,
+      "latest_derived": {},
+      "metric": "dual_cold_fp_r65831",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 26077055
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1362415.4375,
+      "latest": 1362415.4375,
+      "latest_derived": {},
+      "metric": "dual_mean_query_fp_r131009",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 1362415.4375
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 64901.9375,
+      "latest": 64901.9375,
+      "latest_derived": {},
+      "metric": "dual_mean_query_fp_r4073",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 64901.9375
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 4415719.09375,
+      "latest": 4415719.09375,
+      "latest_derived": {},
+      "metric": "dual_mean_query_fp_r524497",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 4415719.09375
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 813805.625,
+      "latest": 813805.625,
+      "latest_derived": {},
+      "metric": "dual_mean_query_fp_r65831",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 813805.625
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 35.57788952917657,
+      "latest": 35.57788952917657,
+      "latest_derived": {},
+      "metric": "dual_over_direct_cold_r131009",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 35.57788952917657
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 14.737409032948918,
+      "latest": 14.737409032948918,
+      "latest_derived": {},
+      "metric": "dual_over_direct_cold_r4073",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 14.737409032948918
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 48.561017051630344,
+      "latest": 48.561017051630344,
+      "latest_derived": {},
+      "metric": "dual_over_direct_cold_r524497",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 48.561017051630344
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 30.805844557039187,
+      "latest": 30.805844557039187,
+      "latest_derived": {},
+      "metric": "dual_over_direct_cold_r65831",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 30.805844557039187
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 7,
+      "latest": 7,
+      "latest_derived": {},
+      "metric": "natural_relation_hits_r131009",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 7
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 2,
+      "latest": 2,
+      "latest_derived": {},
+      "metric": "natural_relation_hits_r4073",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 2
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 5,
+      "latest": 5,
+      "latest_derived": {},
+      "metric": "natural_relation_hits_r524497",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 5
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 5,
+      "latest": 5,
+      "latest_derived": {},
+      "metric": "natural_relation_hits_r65831",
+      "points": [
+        {
+          "commit": "81a5118faca9",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 32,
+          "record": "20261222T1251Z-prime-m6-dual-line",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+          "value": 5
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
       "unit": "count"
     },
     {

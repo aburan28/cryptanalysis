@@ -145,6 +145,7 @@ experiments/chained-transfer-lp-presentation-01/historical-01/src/original_count
 experiments/chained-transfer-relation-diagnostics-03/evidence/exact-source-publication-01/normal-branch/push.log -whitespace
 
 experiments/chained-transfer-lp-presentation-01/report-historical-adapter-01/REPORT.pdf binary
+research/prime_m6_dual_line_20261222/REPORT.pdf binary
 experiments/chained-transfer-lp-presentation-01/report-historical-adapter-01/adapter.svg -whitespace
 experiments/chained-transfer-lp-presentation-01/evidence/complete-CI-runtime-normal-publication-03/push.log -whitespace
 experiments/chained-transfer-lp-presentation-01/evidence/population-driver-metadata-and-input-bytes-02/entire-actual-population-source/phases-01.sh -whitespace
