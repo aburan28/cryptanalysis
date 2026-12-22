@@ -71,6 +71,8 @@ harness = false
 
 [features]
 default = []
+# Real SAT solving for `sha256_trail_cnf` (compiles CaDiCaL's C++; needs a C++ compiler).
+cadical = ["dep:cadical"]
 # Experimental six-product three-limb carryless multiply; timing not established.
 f2m-karatsuba3 = []
 # Fixed two-fold reduction for bounded three-limb element products.
@@ -127,6 +129,10 @@ streebog = "0.10.2"
 # The C library (64-bit groups, Montgomery arithmetic) behind `crax`'s generic
 # discrete-log solvers, compiled from ../src by its own build script.
 libca = { package = "cryptanalysis", path = "../bindings/rust/cryptanalysis" }
+# CaDiCaL 1.9.5 compiled from its vendored C++ source, behind the `cadical` feature:
+# the SHA-256 trail-CNF machinery solves with it when enabled and otherwise
+# falls back to the in-tree CDCL (`cryptanalysis::sat`) or DIMACS export.
+cadical = { version = "0.1.16", optional = true }
 
 [lints.rust]
 # md5_hashclash_ffi links the external HashClash library only when a build
