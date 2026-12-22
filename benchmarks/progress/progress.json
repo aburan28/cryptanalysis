@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T2139Z-prime-homotopy-agscore",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,98 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 15408.9153,
+      "latest": 15408.9153,
+      "latest_derived": {},
+      "metric": "part_a_heldout_homotopy_m1_ops_per_rel",
+      "points": [
+        {
+          "commit": "d89e15f3163b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 12,
+          "record": "20261221T2139Z-prime-homotopy-agscore",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Closes G33-004 (LEAD-ICE-homotopy-semaev) and G33-001 (LEAD-ICP-public-score-list-decoder); pre-registered falsifier did not fire (falsifier_fired=false). Part A: 0 identically t-invariant fixed triples, 18472/18472 exact mod t^K Newton lifts, 222/222 Davidenko ODE t^p zero-denominator hits, 2/2740 (0.073%) K=64 series valid at t=1 on p>=1009; moving-coordinate homotopy costs 24.82x (M=1) and 94.67x (M=4) more charged F_p ops/relation than direct MITM point-join (620.85 ops/rel, A/A 0.997970), while rank-2 t=s^2 rational cusp sections preserve 30/30 planted relations at s=1 with 0 novel relations outside their known subgroup. Part B: F_101 (r=107) calibration reproduces exact 53/47 nonzero line split and 101-root full-pass lower bound (>= p on p=101..4099); oracle-posterior positive control recovers 64/64 (100%) planted m=3 relations, whereas uniform GS (0 strict passes, 12.10M ops) and public quad-char (5.77M ops) / Weierstrass (2.16M ops) scores recover 0 valid held-out m=3 relations vs 4452 for direct MITM (141.52 ops/rel, A/A 1.004717). Core Lean 4 HomotopyAgScore.lean (18 theorems, 0 sorry) and 88-entry Otto lab (otto audit --reverify exit 0) verified [pcc:unverified].",
+          "value": 15408.9153
+        }
+      ],
+      "problem": "prime_homotopy_agscore",
+      "unit": "fmul"
+    },
+    {
+      "better": "neutral",
+      "first": 0.00073,
+      "latest": 0.00073,
+      "latest_derived": {},
+      "metric": "part_a_heldout_k64_t1_valid_fraction",
+      "points": [
+        {
+          "commit": "d89e15f3163b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 12,
+          "record": "20261221T2139Z-prime-homotopy-agscore",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Closes G33-004 (LEAD-ICE-homotopy-semaev) and G33-001 (LEAD-ICP-public-score-list-decoder); pre-registered falsifier did not fire (falsifier_fired=false). Part A: 0 identically t-invariant fixed triples, 18472/18472 exact mod t^K Newton lifts, 222/222 Davidenko ODE t^p zero-denominator hits, 2/2740 (0.073%) K=64 series valid at t=1 on p>=1009; moving-coordinate homotopy costs 24.82x (M=1) and 94.67x (M=4) more charged F_p ops/relation than direct MITM point-join (620.85 ops/rel, A/A 0.997970), while rank-2 t=s^2 rational cusp sections preserve 30/30 planted relations at s=1 with 0 novel relations outside their known subgroup. Part B: F_101 (r=107) calibration reproduces exact 53/47 nonzero line split and 101-root full-pass lower bound (>= p on p=101..4099); oracle-posterior positive control recovers 64/64 (100%) planted m=3 relations, whereas uniform GS (0 strict passes, 12.10M ops) and public quad-char (5.77M ops) / Weierstrass (2.16M ops) scores recover 0 valid held-out m=3 relations vs 4452 for direct MITM (141.52 ops/rel, A/A 1.004717). Core Lean 4 HomotopyAgScore.lean (18 theorems, 0 sorry) and 88-entry Otto lab (otto audit --reverify exit 0) verified [pcc:unverified].",
+          "value": 0.00073
+        }
+      ],
+      "problem": "prime_homotopy_agscore",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 141.5211,
+      "latest": 141.5211,
+      "latest_derived": {},
+      "metric": "part_b_heldout_direct_join_ops_per_rel",
+      "points": [
+        {
+          "commit": "d89e15f3163b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 12,
+          "record": "20261221T2139Z-prime-homotopy-agscore",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Closes G33-004 (LEAD-ICE-homotopy-semaev) and G33-001 (LEAD-ICP-public-score-list-decoder); pre-registered falsifier did not fire (falsifier_fired=false). Part A: 0 identically t-invariant fixed triples, 18472/18472 exact mod t^K Newton lifts, 222/222 Davidenko ODE t^p zero-denominator hits, 2/2740 (0.073%) K=64 series valid at t=1 on p>=1009; moving-coordinate homotopy costs 24.82x (M=1) and 94.67x (M=4) more charged F_p ops/relation than direct MITM point-join (620.85 ops/rel, A/A 0.997970), while rank-2 t=s^2 rational cusp sections preserve 30/30 planted relations at s=1 with 0 novel relations outside their known subgroup. Part B: F_101 (r=107) calibration reproduces exact 53/47 nonzero line split and 101-root full-pass lower bound (>= p on p=101..4099); oracle-posterior positive control recovers 64/64 (100%) planted m=3 relations, whereas uniform GS (0 strict passes, 12.10M ops) and public quad-char (5.77M ops) / Weierstrass (2.16M ops) scores recover 0 valid held-out m=3 relations vs 4452 for direct MITM (141.52 ops/rel, A/A 1.004717). Core Lean 4 HomotopyAgScore.lean (18 theorems, 0 sorry) and 88-entry Otto lab (otto audit --reverify exit 0) verified [pcc:unverified].",
+          "value": 141.5211
+        }
+      ],
+      "problem": "prime_homotopy_agscore",
+      "unit": "fmul"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "part_b_oracle_posterior_recovery_rate",
+      "points": [
+        {
+          "commit": "d89e15f3163b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261221T2139Z-prime-homotopy-agscore",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Closes G33-004 (LEAD-ICE-homotopy-semaev) and G33-001 (LEAD-ICP-public-score-list-decoder); pre-registered falsifier did not fire (falsifier_fired=false). Part A: 0 identically t-invariant fixed triples, 18472/18472 exact mod t^K Newton lifts, 222/222 Davidenko ODE t^p zero-denominator hits, 2/2740 (0.073%) K=64 series valid at t=1 on p>=1009; moving-coordinate homotopy costs 24.82x (M=1) and 94.67x (M=4) more charged F_p ops/relation than direct MITM point-join (620.85 ops/rel, A/A 0.997970), while rank-2 t=s^2 rational cusp sections preserve 30/30 planted relations at s=1 with 0 novel relations outside their known subgroup. Part B: F_101 (r=107) calibration reproduces exact 53/47 nonzero line split and 101-root full-pass lower bound (>= p on p=101..4099); oracle-posterior positive control recovers 64/64 (100%) planted m=3 relations, whereas uniform GS (0 strict passes, 12.10M ops) and public quad-char (5.77M ops) / Weierstrass (2.16M ops) scores recover 0 valid held-out m=3 relations vs 4452 for direct MITM (141.52 ops/rel, A/A 1.004717). Core Lean 4 HomotopyAgScore.lean (18 theorems, 0 sorry) and 88-entry Otto lab (otto audit --reverify exit 0) verified [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime_homotopy_agscore",
+      "unit": "ratio"
     },
     {
       "better": "neutral",
