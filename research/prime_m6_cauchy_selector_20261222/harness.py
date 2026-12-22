@@ -18,7 +18,7 @@ PANEL = [(4099, 3368, 1303, 4073, 11),
 class Field:
     def __init__(self, p, a, b):
         self.p, self.a_curve, self.b_curve = p, a, b
-        self.c = {k: 0 for k in ("M", "S", "A", "I", "leg", "sqrt", "add", "double", "infinity")}
+        self.c = {k: 0 for k in ("M", "S", "A", "I", "leg", "sqrt", "add", "double", "infinity", "pole")}
 
     def addf(self, x, y):
         self.c["A"] += 1
@@ -180,7 +180,14 @@ def kernel(f, base):
 
 def score(f, base, K, q):
     n = len(base)
-    weight = [f.inv(f.subf(pt[0], q[0])) for pt in base]
+    weight = []
+    for pt in base:
+        denominator = f.subf(pt[0], q[0])
+        if denominator:
+            weight.append(f.inv(denominator))
+        else:
+            f.c["pole"] += 1
+            weight.append(0)
     scored = []
     for i in range(n):
         s = 0

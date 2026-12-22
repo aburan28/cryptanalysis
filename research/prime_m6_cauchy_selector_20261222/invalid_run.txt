@@ -1,0 +1,5 @@
+Observed at 2026-12-22T09:26:02Z. Command: python3 research/prime_m6_cauchy_selector_20261222/harness.py
+Exit 1 before the first output row; results.jsonl was empty (0 bytes).
+Traceback endpoint: score -> Field.inv -> assert x % self.p -> AssertionError.
+Cause: natural target Q=-P_j has x(Q)=x_j although Q is not a full-point base member.
+Source commit 61ce476c1f; protocol commit 7532f9bc63.
