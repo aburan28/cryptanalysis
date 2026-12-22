@@ -366,6 +366,199 @@ pub fn screen(c: Curve, h: u64, manifest: &str) -> Vec<String> {
     rows
 }
 
+fn rem(x: i128, p: u64) -> u64 { x.rem_euclid(p as i128) as u64 }
+
+fn ref_inv(x: u64, p: u64) -> u64 {
+    let (mut a,mut b)=(p as i128,x as i128);
+    let (mut u,mut v)=(0i128,1i128);
+    while b!=0 { let q=a/b; (a,b)=(b,a-q*b); (u,v)=(v,u-q*v); }
+    assert_eq!(a,1);
+    rem(u,p)
+}
+
+fn ref_add(c: Curve, p: Point, q: Point) -> Point {
+    if p.inf { return q; }
+    if q.inf { return p; }
+    if p.x==q.x && (p.y+q.y)%c.p==0 { return Point::O; }
+    let (num,den)=if p==q {
+        (rem(3*(p.x as i128).pow(2)+c.a as i128,c.p),rem(2*p.y as i128,c.p))
+    } else {
+        (rem(q.y as i128-p.y as i128,c.p),rem(q.x as i128-p.x as i128,c.p))
+    };
+    let m=rem(num as i128*ref_inv(den,c.p) as i128,c.p);
+    let x=rem((m as i128).pow(2)-p.x as i128-q.x as i128,c.p);
+    let y=rem(m as i128*(p.x as i128-x as i128)-p.y as i128,c.p);
+    Point { x,y,inf:false }
+}
+
+fn ref_scalar(c: Curve, p: Point, mut k: u64) -> Point {
+    let mut z=Point::O;
+    let mut base=p;
+    while k!=0 {
+        if k&1!=0 { z=ref_add(c,z,base); }
+        k>>=1;
+        if k!=0 { base=ref_add(c,base,base); }
+    }
+    z
+}
+
+fn ref_bases(c: Curve,h:u64,tau:u64,seeds:&Seeds) -> Vec<Vec<Vec<Point>>> {
+    let mut roots=vec![None;c.p as usize];
+    for y in 0..c.p {
+        let z=((y as u128*y as u128)%c.p as u128) as usize;
+        let canonical=y.min(if y==0 {0} else {c.p-y});
+        roots[z]=Some(canonical);
+    }
+    let mut points=Vec::new();
+    for x in 0..c.p {
+        let z=(((x as u128).pow(3)+c.a as u128*x as u128+c.b as u128)%c.p as u128) as usize;
+        if let Some(y)=roots[z] {
+            points.push(Point{x,y,inf:false});
+            if y!=0 { points.push(Point{x,y:c.p-y,inf:false}); }
+        }
+    }
+    assert_eq!(points.len() as u64+1,c.r);
+    let mut result=Vec::new();
+    for rep in &seeds.reps {
+        let mut lists=Vec::new();
+        for &(alpha,beta) in &rep.hash {
+            let mut list:Vec<_>=points.iter().copied().filter(|p|
+                ((alpha as u128*p.code() as u128+beta as u128)%h as u128) < tau as u128
+            ).collect();
+            list.sort_by_key(|p|p.code());
+            lists.push(list);
+        }
+        result.push(lists);
+    }
+    result
+}
+
+fn ref_triples(c: Curve, a:&[Point],b:&[Point],d:&[Point]) -> Vec<Point> {
+    let mut out=Vec::new();
+    for p in a { for q in b {
+        let pair=ref_add(c,*p,*q);
+        for z in d { out.push(ref_add(c,pair,*z)); }
+    }}
+    out
+}
+
+#[derive(Clone,Copy)]
+struct Walk { p:Point, a:u64, b:u64 }
+
+fn canonical_walk(c:Curve,mut w:Walk,f:&mut Field) -> Walk {
+    if !w.p.inf && w.p.y>c.p-w.p.y {
+        w.p=f.neg(w.p);
+        w.a=if w.a==0 {0} else {c.r-w.a};
+        w.b=if w.b==0 {0} else {c.r-w.b};
+    }
+    w
+}
+
+fn rho_step(c:Curve,g:Point,q:Point,mut w:Walk,f:&mut Field) -> Walk {
+    match if w.p.inf {0} else {w.p.x%3} {
+        0 => { w.p=f.point_add(w.p,g); w.a=(w.a+1)%c.r; }
+        1 => { w.p=f.point_add(w.p,q); w.b=(w.b+1)%c.r; }
+        _ => { w.p=f.point_add(w.p,w.p); w.a=(2*w.a)%c.r; w.b=(2*w.b)%c.r; }
+    }
+    canonical_walk(c,w,f)
+}
+
+fn rho(c:Curve,g:Point,q:Point) -> (u64,Cost,u64,u64) {
+    let mut f=Field::new(c);
+    let mut steps=0;
+    let limit=40*(c.r as f64).sqrt().ceil() as u64+1000;
+    for attempt in 0..64u64 {
+        let a=(attempt+1)%c.r;
+        let b=(2*attempt+1)%c.r;
+        let ag=f.scalar(g,a);
+        let bq=f.scalar(q,b);
+        let start=canonical_walk(c,Walk{p:f.point_add(ag,bq),a,b},&mut f);
+        let mut slow=start;
+        let mut fast=start;
+        for _ in 0..limit {
+            slow=rho_step(c,g,q,slow,&mut f);
+            fast=rho_step(c,g,q,fast,&mut f);
+            fast=rho_step(c,g,q,fast,&mut f);
+            steps+=3;
+            if slow.p==fast.p {
+                let den=rem(slow.b as i128-fast.b as i128,c.r);
+                if den!=0 {
+                    let num=rem(fast.a as i128-slow.a as i128,c.r);
+                    let d=rem(num as i128*ref_inv(den,c.r) as i128,c.r);
+                    if ref_scalar(c,g,d)==q { return (d,f.cost,steps,attempt+1); }
+                }
+                break;
+            }
+        }
+    }
+    panic!("rho did not recover log in frozen restart budget")
+}
+
+/// Independent post-freeze support scan and same-target negation-aware rho.
+/// Exact support uses a y-square table and Euclidean group law, not candidate
+/// inverse hashing or candidate field arithmetic.
+pub fn audit(c:Curve,h:u64,manifest:&str,candidate:&str) -> Vec<String> {
+    let seeds=parse_manifest(manifest,c.p,h);
+    let mut n=1u64;
+    while (n as u128).pow(6)<c.r as u128 { n+=1; }
+    let tau=(h*n+c.r-1)/c.r;
+    let bases=ref_bases(c,h,tau,&seeds);
+    let mut rows=Vec::new();
+    let mut g=None;
+    let mut q=None;
+    let mut sizes=HashMap::new();
+    let mut queries=Vec::new();
+    for line in candidate.lines() {
+        let w:Vec<_>=line.split('\t').collect();
+        match w[0] {
+            "field" => {
+                assert_eq!((w[1].parse::<u64>().unwrap(),w[4].parse::<u64>().unwrap(),w[5].parse::<u64>().unwrap()),(c.p,c.r,h));
+                g=Some(Point{x:w[8].parse().unwrap(),y:w[9].parse().unwrap(),inf:false});
+                q=Some(Point{x:w[10].parse().unwrap(),y:w[11].parse().unwrap(),inf:false});
+            }
+            "base" => { sizes.insert((w[1].parse::<usize>().unwrap(),w[2].parse::<usize>().unwrap()),w[3].parse::<usize>().unwrap()); }
+            "query" => { queries.push(w.iter().map(|s|s.to_string()).collect::<Vec<_>>()); }
+            _ => {}
+        }
+    }
+    let g=g.expect("candidate generator");
+    let q=q.expect("candidate target");
+    assert_eq!(ref_scalar(c,g,c.r),Point::O);
+    assert_eq!(ref_scalar(c,q,c.r),Point::O);
+    assert!(!bases.iter().flatten().flatten().any(|p|*p==q));
+    for (rep,lists) in bases.iter().enumerate() {
+        for (slot,list) in lists.iter().enumerate() {
+            assert_eq!(sizes[&(rep,slot)],list.len(),"base enumeration mismatch");
+        }
+        let left=ref_triples(c,&lists[0],&lists[1],&lists[2]);
+        let right=ref_triples(c,&lists[3],&lists[4],&lists[5]);
+        let mut support=HashSet::new();
+        for l in &left { for r in &right { support.insert(ref_add(c,*l,*r)); }}
+        let mut observed=0;
+        for w in queries.iter().filter(|w|w[1].parse::<usize>().unwrap()==rep) {
+            let u=w[3].parse::<u64>().unwrap();
+            let target=Point{x:w[4].parse().unwrap(),y:w[5].parse().unwrap(),inf:false};
+            let hit=w[6].parse::<u64>().unwrap()!=0;
+            assert_eq!(ref_add(c,q,ref_scalar(c,g,u)),target);
+            assert_eq!(support.contains(&target),hit,"candidate hit/miss mismatch");
+            if hit {
+                observed+=1;
+                let labels:Vec<usize>=w[16].split(',').map(|s|s.parse().unwrap()).collect();
+                assert_eq!(labels.len(),6);
+                let mut sum=Point::O;
+                for slot in 0..6 { sum=ref_add(c,sum,lists[slot][labels[slot]]); }
+                assert_eq!(sum,target,"witness mismatch");
+            }
+        }
+        let eligible_support=support.iter().filter(|p|!p.inf && **p!=q).count();
+        assert_eq!(queries.iter().filter(|w|w[1].parse::<usize>().unwrap()==rep).count(),8);
+        rows.push(format!("support\t{}\t{}\t{}\t{}\t{}\t{}\t{}",rep,eligible_support,c.r-2,observed,left.len(),right.len(),support.len()));
+    }
+    let (d,cost,steps,restarts)=rho(c,g,q);
+    rows.push(format!("rho\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",d,cost.fp(),cost.add,cost.mul,cost.sqr,cost.inv,cost.vertical,cost.doubling,steps,restarts));
+    rows
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
