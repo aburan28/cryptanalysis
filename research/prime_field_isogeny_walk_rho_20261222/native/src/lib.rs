@@ -457,7 +457,9 @@ fn run_single_curve_rho(
     let mut steps = 0u64;
     let mut dp_inserts = 0u64;
     let mut since_dp = 0u64;
-    let max_since_dp = (1u64 << (dp_bits + 5)).max(256);
+    let max_since_dp = (1u64 << (dp_bits + 4)).max(256);
+    let mut recent_x = [u64::MAX; 8];
+    let mut recent_pos = 0usize;
 
     loop {
         let (npt, na, nb) = canonical_step(curve, &branches, pt, a, b, muls);
@@ -467,13 +469,24 @@ fn run_single_curve_rho(
         steps += 1;
         since_dp += 1;
 
-        if matches!(pt, Point::Infinity) || since_dp >= max_since_dp {
+        let cur_x = match pt {
+            Point::Infinity => None,
+            Point::Affine { x, .. } => Some(x),
+        };
+        let in_short_cycle = cur_x.map(|x| recent_x.contains(&x)).unwrap_or(true);
+        if in_short_cycle || since_dp >= max_since_dp {
             let (rpt, ra, rb) = fresh_start(curve, g, q, &mut rng, muls);
             pt = rpt;
             a = ra;
             b = rb;
             since_dp = 0;
+            recent_x = [u64::MAX; 8];
+            recent_pos = 0;
             continue;
+        }
+        if let Some(x) = cur_x {
+            recent_x[recent_pos] = x;
+            recent_pos = (recent_pos + 1) & 7;
         }
 
         if let Some(x) = is_dp(pt, dp_mask) {
@@ -484,11 +497,12 @@ fn run_single_curve_rho(
                         return (cand, steps, dp_inserts);
                     }
                 }
-                // Try negated collision sign just in case of degenerate y=0
                 let (rpt, ra, rb) = fresh_start(curve, g, q, &mut rng, muls);
                 pt = rpt;
                 a = ra;
                 b = rb;
+                recent_x = [u64::MAX; 8];
+                recent_pos = 0;
             } else {
                 table.insert(x, (a, b));
                 dp_inserts += 1;
@@ -580,7 +594,11 @@ pub fn solve_rho_iso_dual_walk(
     let mut dp_inserts = 0u64;
     let mut since_dp_e = 0u64;
     let mut since_dp_ep = 0u64;
-    let max_since_dp = (1u64 << (dp_bits + 5)).max(256);
+    let max_since_dp = (1u64 << (dp_bits + 4)).max(256);
+    let mut recent_e = [u64::MAX; 8];
+    let mut pos_e = 0usize;
+    let mut recent_ep = [u64::MAX; 8];
+    let mut pos_ep = 0usize;
 
     let recovered = loop {
         let on_e = (steps & 1) == 0;
@@ -593,13 +611,24 @@ pub fn solve_rho_iso_dual_walk(
             be = nb;
             since_dp_e += 1;
 
-            if matches!(pe, Point::Infinity) || since_dp_e >= max_since_dp {
+            let cur_x = match pe {
+                Point::Infinity => None,
+                Point::Affine { x, .. } => Some(x),
+            };
+            let in_short_cycle = cur_x.map(|x| recent_e.contains(&x)).unwrap_or(true);
+            if in_short_cycle || since_dp_e >= max_since_dp {
                 let (rpt, ra, rb) = fresh_start(domain, g, q, &mut rng_e, &mut muls);
                 pe = rpt;
                 ae = ra;
                 be = rb;
                 since_dp_e = 0;
+                recent_e = [u64::MAX; 8];
+                pos_e = 0;
                 continue;
+            }
+            if let Some(x) = cur_x {
+                recent_e[pos_e] = x;
+                pos_e = (pos_e + 1) & 7;
             }
 
             // Evaluate Velu map phi(P) into E' for shared DP table check (full cost charged).
@@ -623,6 +652,8 @@ pub fn solve_rho_iso_dual_walk(
                     pe = rpt;
                     ae = ra;
                     be = rb;
+                    recent_e = [u64::MAX; 8];
+                    pos_e = 0;
                 } else {
                     table.insert(x, (ma, mb));
                     dp_inserts += 1;
@@ -635,13 +666,24 @@ pub fn solve_rho_iso_dual_walk(
             bep = nb;
             since_dp_ep += 1;
 
-            if matches!(pep, Point::Infinity) || since_dp_ep >= max_since_dp {
+            let cur_x = match pep {
+                Point::Infinity => None,
+                Point::Affine { x, .. } => Some(x),
+            };
+            let in_short_cycle = cur_x.map(|x| recent_ep.contains(&x)).unwrap_or(true);
+            if in_short_cycle || since_dp_ep >= max_since_dp {
                 let (rpt, ra, rb) = fresh_start(&iso.codomain, g_prime, q_prime, &mut rng_ep, &mut muls);
                 pep = rpt;
                 aep = ra;
                 bep = rb;
                 since_dp_ep = 0;
+                recent_ep = [u64::MAX; 8];
+                pos_ep = 0;
                 continue;
+            }
+            if let Some(x) = cur_x {
+                recent_ep[pos_ep] = x;
+                pos_ep = (pos_ep + 1) & 7;
             }
 
             if let Some(x) = is_dp(pep, dp_mask) {
@@ -656,6 +698,8 @@ pub fn solve_rho_iso_dual_walk(
                     pep = rpt;
                     aep = ra;
                     bep = rb;
+                    recent_ep = [u64::MAX; 8];
+                    pos_ep = 0;
                 } else {
                     table.insert(x, (aep, bep));
                     dp_inserts += 1;
