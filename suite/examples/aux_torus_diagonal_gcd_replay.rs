@@ -1,0 +1,694 @@
+//! Repository-native replay of the N=8 diagonal gcd mechanism.
+//!
+//! This is a toy-modulus experiment.  It reconstructs determinant and top
+//! cofactor polynomials, factors their gcd over split Chebyshev moduli, and
+//! checks the root-line replacement factors described in
+//! `research/aux_torus_xl_macaulay_20261210/DIAGONAL_GCD_MECHANISM.md`.
+//!
+//! ```bash
+//! cargo run --release --example aux_torus_diagonal_gcd_replay
+//! ```
+
+type Field = u64;
+
+#[derive(Clone, Copy)]
+struct Fp {
+    p: Field,
+}
+
+impl Fp {
+    const fn new(p: Field) -> Self {
+        Self { p }
+    }
+
+    fn norm(self, x: i128) -> Field {
+        x.rem_euclid(i128::from(self.p)) as Field
+    }
+
+    const fn add(self, a: Field, b: Field) -> Field {
+        (a + b) % self.p
+    }
+
+    const fn sub(self, a: Field, b: Field) -> Field {
+        if a >= b {
+            a - b
+        } else {
+            self.p - (b - a)
+        }
+    }
+
+    fn neg(self, a: Field) -> Field {
+        if a == 0 {
+            0
+        } else {
+            self.p - a
+        }
+    }
+
+    fn mul(self, a: Field, b: Field) -> Field {
+        ((u128::from(a) * u128::from(b)) % u128::from(self.p)) as Field
+    }
+
+    fn pow(self, mut a: Field, mut e: usize) -> Field {
+        let mut out = 1;
+        while e != 0 {
+            if e & 1 != 0 {
+                out = self.mul(out, a);
+            }
+            a = self.mul(a, a);
+            e >>= 1;
+        }
+        out
+    }
+
+    fn inv(self, a: Field) -> Option<Field> {
+        if a == 0 {
+            None
+        } else {
+            Some(self.pow(a, (self.p - 2) as usize))
+        }
+    }
+}
+
+fn chebyshev_coefficients(n: usize) -> Vec<i128> {
+    if n == 0 {
+        return vec![1];
+    }
+    if n == 1 {
+        return vec![0, 1];
+    }
+    let mut t0 = vec![1_i128];
+    let mut t1 = vec![0_i128, 1_i128];
+    for k in 2..=n {
+        let mut next = vec![0_i128; k + 1];
+        for i in 1..=k {
+            next[i] += 2 * t1[i - 1];
+        }
+        for i in 0..k - 1 {
+            next[i] -= t0[i];
+        }
+        t0 = t1;
+        t1 = next;
+    }
+    t1
+}
+
+/// Return the monic polynomial `T_N(u)-1` over `F_p`.
+fn monic_chebyshev_relation(fp: Fp, n: usize) -> Vec<Field> {
+    let mut h: Vec<Field> = chebyshev_coefficients(n)
+        .iter()
+        .map(|&c| fp.norm(c))
+        .collect();
+    h[0] = fp.sub(h[0], 1);
+    let lc = fp
+        .inv(h[n])
+        .expect("odd characteristic gives a unit leading coefficient");
+    for c in &mut h {
+        *c = fp.mul(*c, lc);
+    }
+    h
+}
+
+fn index(n: usize, i: usize, j: usize) -> usize {
+    i * n + j
+}
+
+fn monomial(n: usize, i: usize, j: usize) -> Vec<Field> {
+    let mut out = vec![0; n * n];
+    out[index(n, i, j)] = 1;
+    out
+}
+
+fn add_assign(fp: Fp, a: &mut [Field], b: &[Field]) {
+    for (x, &y) in a.iter_mut().zip(b) {
+        *x = fp.add(*x, y);
+    }
+}
+
+fn scaled(fp: Fp, a: &[Field], c: Field) -> Vec<Field> {
+    a.iter().map(|&x| fp.mul(x, c)).collect()
+}
+
+/// Multiply in `F_p[u1,u2]/(h(u1),h(u2))`, where `h` is monic.
+fn multiply_quotient(fp: Fp, h: &[Field], a: &[Field], b: &[Field]) -> Vec<Field> {
+    let n = h.len() - 1;
+    let wide_n = 2 * n - 1;
+    let mut wide = vec![0; wide_n * wide_n];
+
+    for i1 in 0..n {
+        for j1 in 0..n {
+            let av = a[index(n, i1, j1)];
+            if av == 0 {
+                continue;
+            }
+            for i2 in 0..n {
+                for j2 in 0..n {
+                    let bv = b[index(n, i2, j2)];
+                    if bv != 0 {
+                        let at = (i1 + i2) * wide_n + (j1 + j2);
+                        wide[at] = fp.add(wide[at], fp.mul(av, bv));
+                    }
+                }
+            }
+        }
+    }
+
+    // Reduce the first coordinate from high degree to low degree.
+    for i in (n..wide_n).rev() {
+        let shift = i - n;
+        for j in 0..wide_n {
+            let c = wide[i * wide_n + j];
+            if c == 0 {
+                continue;
+            }
+            for k in 0..=n {
+                let to = (shift + k) * wide_n + j;
+                wide[to] = fp.sub(wide[to], fp.mul(c, h[k]));
+            }
+        }
+    }
+
+    // Reduce the second coordinate.
+    for j in (n..wide_n).rev() {
+        let shift = j - n;
+        for i in 0..n {
+            let c = wide[i * wide_n + j];
+            if c == 0 {
+                continue;
+            }
+            for k in 0..=n {
+                let to = i * wide_n + shift + k;
+                wide[to] = fp.sub(wide[to], fp.mul(c, h[k]));
+            }
+        }
+    }
+
+    let mut out = vec![0; n * n];
+    for i in 0..n {
+        for j in 0..n {
+            out[index(n, i, j)] = wide[i * wide_n + j];
+        }
+    }
+    out
+}
+
+fn semaev_parts(fp: Fp, h: &[Field], a: Field, b: Field) -> (Vec<Field>, Vec<Field>, Vec<Field>) {
+    let n = h.len() - 1;
+    let one = monomial(n, 0, 0);
+    let u1 = monomial(n, 1, 0);
+    let u2 = monomial(n, 0, 1);
+    let u1u2 = multiply_quotient(fp, h, &u1, &u2);
+    let u1_sq = multiply_quotient(fp, h, &u1, &u1);
+    let u2_sq = multiply_quotient(fp, h, &u2, &u2);
+
+    let mut d = u1_sq;
+    add_assign(fp, &mut d, &scaled(fp, &u1u2, fp.neg(2 % fp.p)));
+    add_assign(fp, &mut d, &u2_sq);
+
+    let mut sum = u1.clone();
+    add_assign(fp, &mut sum, &u2);
+    let mut product_plus_a = u1u2.clone();
+    add_assign(fp, &mut product_plus_a, &scaled(fp, &one, a));
+    let mut e = multiply_quotient(fp, h, &sum, &product_plus_a);
+    add_assign(fp, &mut e, &scaled(fp, &one, fp.mul(2, b)));
+
+    let mut product_minus_a = u1u2;
+    add_assign(fp, &mut product_minus_a, &scaled(fp, &one, fp.neg(a)));
+    let mut f = multiply_quotient(fp, h, &product_minus_a, &product_minus_a);
+    add_assign(fp, &mut f, &scaled(fp, &sum, fp.neg(fp.mul(4, b))));
+
+    (f, scaled(fp, &e, fp.neg(2 % fp.p)), d)
+}
+
+fn multiplication_matrix(fp: Fp, h: &[Field], element: &[Field]) -> Vec<Field> {
+    let n = h.len() - 1;
+    let dim = n * n;
+    let mut matrix = vec![0; dim * dim];
+    for col in 0..dim {
+        let mut basis = vec![0; dim];
+        basis[col] = 1;
+        let image = multiply_quotient(fp, h, element, &basis);
+        for (row, value) in image.into_iter().enumerate() {
+            matrix[row * dim + col] = value;
+        }
+    }
+    matrix
+}
+
+fn semaev_matrix_at(fp: Fp, m0: &[Field], m1: &[Field], m2: &[Field], x: Field) -> Vec<Field> {
+    let x2 = fp.mul(x, x);
+    let mut out = vec![0; m0.len()];
+    for i in 0..m0.len() {
+        out[i] = fp.add(m0[i], fp.add(fp.mul(x, m1[i]), fp.mul(x2, m2[i])));
+    }
+    out
+}
+
+struct SemaevReplay {
+    fp: Fp,
+    h: Vec<Field>,
+    m0: Vec<Field>,
+    m1: Vec<Field>,
+    m2: Vec<Field>,
+}
+
+impl SemaevReplay {
+    fn new(fp: Fp, n: usize, a: Field, b: Field) -> Self {
+        let h = monic_chebyshev_relation(fp, n);
+        let (f, minus_two_e, d) = semaev_parts(fp, &h, a, b);
+        let m0 = multiplication_matrix(fp, &h, &f);
+        let m1 = multiplication_matrix(fp, &h, &minus_two_e);
+        let m2 = multiplication_matrix(fp, &h, &d);
+        Self { fp, h, m0, m1, m2 }
+    }
+}
+
+#[derive(Debug)]
+struct DegreeProfile {
+    determinant: Vec<Field>,
+    cofactor: Vec<Field>,
+    gcd: Vec<Field>,
+}
+
+fn trim_poly(poly: &mut Vec<Field>) {
+    while poly.len() > 1 && poly.last() == Some(&0) {
+        poly.pop();
+    }
+}
+
+fn degree(poly: &[Field]) -> usize {
+    poly.len() - 1
+}
+
+fn interpolate_polynomial(fp: Fp, samples: &[(Field, Field)]) -> Vec<Field> {
+    let xs: Vec<Field> = samples.iter().map(|&(x, _)| x).collect();
+    let mut coefficients: Vec<Field> = samples.iter().map(|&(_, y)| y).collect();
+    for k in 1..samples.len() {
+        for j in (k..samples.len()).rev() {
+            coefficients[j] = fp.mul(
+                fp.sub(coefficients[j], coefficients[j - 1]),
+                fp.inv(fp.sub(xs[j], xs[j - k]))
+                    .expect("distinct interpolation nodes"),
+            );
+        }
+    }
+
+    let mut polynomial = vec![0];
+    let mut basis = vec![1];
+    for (k, &coefficient) in coefficients.iter().enumerate() {
+        if polynomial.len() < basis.len() {
+            polynomial.resize(basis.len(), 0);
+        }
+        for (i, &value) in basis.iter().enumerate() {
+            polynomial[i] = fp.add(polynomial[i], fp.mul(coefficient, value));
+        }
+        let mut next_basis = vec![0; basis.len() + 1];
+        for (i, &value) in basis.iter().enumerate() {
+            next_basis[i] = fp.sub(next_basis[i], fp.mul(xs[k], value));
+            next_basis[i + 1] = fp.add(next_basis[i + 1], value);
+        }
+        basis = next_basis;
+    }
+    trim_poly(&mut polynomial);
+    polynomial
+}
+
+fn determinant_and_solution(
+    fp: Fp,
+    matrix: &[Field],
+    rhs: &[Field],
+) -> Option<(Field, Vec<Field>)> {
+    let dim = rhs.len();
+    let mut a = matrix.to_vec();
+    let mut b = rhs.to_vec();
+    let mut determinant = 1;
+
+    for col in 0..dim {
+        let pivot = (col..dim).find(|&row| a[row * dim + col] != 0)?;
+        if pivot != col {
+            for k in col..dim {
+                a.swap(col * dim + k, pivot * dim + k);
+            }
+            b.swap(col, pivot);
+            determinant = fp.neg(determinant);
+        }
+        let pivot_value = a[col * dim + col];
+        determinant = fp.mul(determinant, pivot_value);
+        let inverse_pivot = fp.inv(pivot_value)?;
+        for row in (col + 1)..dim {
+            let factor = fp.mul(a[row * dim + col], inverse_pivot);
+            if factor == 0 {
+                continue;
+            }
+            for k in col..dim {
+                let delta = fp.mul(factor, a[col * dim + k]);
+                a[row * dim + k] = fp.sub(a[row * dim + k], delta);
+            }
+            b[row] = fp.sub(b[row], fp.mul(factor, b[col]));
+        }
+    }
+
+    let mut solution = vec![0; dim];
+    for row in (0..dim).rev() {
+        let mut value = b[row];
+        for col in (row + 1)..dim {
+            value = fp.sub(value, fp.mul(a[row * dim + col], solution[col]));
+        }
+        solution[row] = fp.mul(
+            value,
+            fp.inv(a[row * dim + row])
+                .expect("triangular solve has unit pivots"),
+        );
+    }
+    Some((determinant, solution))
+}
+
+fn polynomial_multiply(fp: Fp, a: &[Field], b: &[Field]) -> Vec<Field> {
+    let mut out = vec![0; a.len() + b.len() - 1];
+    for (i, &av) in a.iter().enumerate() {
+        if av == 0 {
+            continue;
+        }
+        for (j, &bv) in b.iter().enumerate() {
+            out[i + j] = fp.add(out[i + j], fp.mul(av, bv));
+        }
+    }
+    trim_poly(&mut out);
+    out
+}
+
+fn polynomial_divmod(
+    fp: Fp,
+    numerator: &[Field],
+    denominator: &[Field],
+) -> (Vec<Field>, Vec<Field>) {
+    assert_ne!(denominator, &[0], "polynomial division by zero");
+    let mut remainder = numerator.to_vec();
+    let mut quotient = vec![0; numerator.len().max(1)];
+    let inverse_leading = fp
+        .inv(*denominator.last().expect("nonzero denominator"))
+        .expect("monic or unit leading coefficient");
+    while remainder.len() >= denominator.len() && remainder != [0] {
+        let shift = remainder.len() - denominator.len();
+        let coefficient = fp.mul(
+            *remainder.last().expect("nonzero remainder"),
+            inverse_leading,
+        );
+        quotient[shift] = coefficient;
+        for i in 0..denominator.len() {
+            remainder[shift + i] =
+                fp.sub(remainder[shift + i], fp.mul(coefficient, denominator[i]));
+        }
+        trim_poly(&mut remainder);
+    }
+    trim_poly(&mut quotient);
+    (quotient, remainder)
+}
+
+fn polynomial_gcd(fp: Fp, a: &[Field], b: &[Field]) -> Vec<Field> {
+    let mut a = a.to_vec();
+    let mut b = b.to_vec();
+    while b != [0] {
+        let (_, remainder) = polynomial_divmod(fp, &a, &b);
+        a = b;
+        b = remainder;
+    }
+    let inverse_leading = fp
+        .inv(*a.last().expect("nonzero gcd"))
+        .expect("unit gcd leading");
+    for coefficient in &mut a {
+        *coefficient = fp.mul(*coefficient, inverse_leading);
+    }
+    a
+}
+
+fn polynomial_pow(fp: Fp, base: &[Field], exponent: usize) -> Vec<Field> {
+    let mut out = vec![1];
+    for _ in 0..exponent {
+        out = polynomial_multiply(fp, &out, base);
+    }
+    out
+}
+
+fn determinant_cofactor_profile(replay: &SemaevReplay, max_degree: usize) -> DegreeProfile {
+    let n = replay.h.len() - 1;
+    let dim = n * n;
+    let top = index(n, n - 1, n - 1);
+    let mut determinant_samples = Vec::with_capacity(max_degree + 1);
+    let mut cofactor_samples = Vec::with_capacity(max_degree + 1);
+    for x in 1..replay.fp.p {
+        let matrix = semaev_matrix_at(replay.fp, &replay.m0, &replay.m1, &replay.m2, x);
+        let mut rhs = vec![0; dim];
+        rhs[0] = 1;
+        let Some((determinant, solution)) = determinant_and_solution(replay.fp, &matrix, &rhs)
+        else {
+            continue;
+        };
+        determinant_samples.push((x, determinant));
+        cofactor_samples.push((x, replay.fp.mul(determinant, solution[top])));
+        if determinant_samples.len() == max_degree + 1 {
+            break;
+        }
+    }
+    assert_eq!(determinant_samples.len(), max_degree + 1);
+    let determinant = interpolate_polynomial(replay.fp, &determinant_samples);
+    let cofactor = interpolate_polynomial(replay.fp, &cofactor_samples);
+    let gcd = polynomial_gcd(replay.fp, &determinant, &cofactor);
+    DegreeProfile {
+        determinant,
+        cofactor,
+        gcd,
+    }
+}
+
+fn s3_at_roots(fp: Fp, a: Field, b: Field, r: Field, s: Field) -> Vec<Field> {
+    let d = fp.mul(fp.sub(r, s), fp.sub(r, s));
+    let e = fp.add(fp.mul(fp.add(r, s), fp.add(fp.mul(r, s), a)), fp.mul(2, b));
+    let f = fp.sub(
+        fp.mul(fp.sub(fp.mul(r, s), a), fp.sub(fp.mul(r, s), a)),
+        fp.mul(4, fp.mul(b, fp.add(r, s))),
+    );
+    let mut out = vec![f, fp.neg(fp.mul(2, e)), d];
+    trim_poly(&mut out);
+    out
+}
+
+/// Generic gcd factor template found by the split-modulus replay: diagonal
+/// factors occur only for double roots, while an unordered off-diagonal pair
+/// contributes exponent `m_r*m_s`, plus one when both roots are double.
+fn generic_gcd_template(
+    fp: Fp,
+    a: Field,
+    b: Field,
+    roots: &[Field],
+    multiplicities: &[usize],
+    skip_diagonal: Option<Field>,
+) -> Vec<Field> {
+    let mut out = vec![1];
+    for (i, &r) in roots.iter().enumerate() {
+        for (j, &s) in roots.iter().enumerate().skip(i) {
+            if i == j {
+                if multiplicities[i] <= 1 || skip_diagonal == Some(r) {
+                    continue;
+                }
+                let factor = s3_at_roots(fp, a, b, r, s);
+                if degree(&factor) == 0 {
+                    continue;
+                }
+                out = polynomial_multiply(fp, &out, &factor);
+            } else {
+                let factor = s3_at_roots(fp, a, b, r, s);
+                if degree(&factor) == 0 {
+                    continue;
+                }
+                let exponent = multiplicities[i] * multiplicities[j]
+                    + usize::from(multiplicities[i] == 2 && multiplicities[j] == 2);
+                out = polynomial_multiply(fp, &out, &polynomial_pow(fp, &factor, exponent));
+            }
+        }
+    }
+    out
+}
+
+fn replacement_endpoint(fp: Fp, u: Field, a: Field, b: Field) -> Vec<Field> {
+    let linear = vec![fp.sub(u, b), 1];
+    let quadratic = vec![
+        fp.add(fp.add(fp.mul(2, fp.mul(a, a)), fp.mul(8, a)), 7),
+        fp.mul(u, fp.add(fp.mul(4, a), 10)),
+        1,
+    ];
+    polynomial_multiply(fp, &linear, &quadratic)
+}
+
+fn replacement_interior(fp: Fp, other_root: Field, a: Field, b: Field) -> Vec<Field> {
+    polynomial_multiply(
+        fp,
+        &vec![fp.neg(b), 1],
+        &vec![fp.neg(fp.add(a, 1)), other_root],
+    )
+}
+
+fn replacement_zero(fp: Fp, a: Field, exceptional: bool) -> Vec<Field> {
+    let base = vec![fp.neg(fp.mul(2, fp.mul(a, a))), 0, 1];
+    if exceptional {
+        polynomial_multiply(fp, &base, &vec![0, 0, 1])
+    } else {
+        base
+    }
+}
+
+fn assert_profile(
+    label: &str,
+    fp: Fp,
+    a: Field,
+    b: Field,
+    expected_degrees: (usize, usize, usize, usize, usize),
+    expected_gcd: Vec<Field>,
+) {
+    let replay = SemaevReplay::new(fp, 8, a, b);
+    let profile = determinant_cofactor_profile(&replay, 130);
+    let (det_deg, cof_deg, gcd_deg, num_deg, den_deg) = expected_degrees;
+    assert_eq!(
+        degree(&profile.determinant),
+        det_deg,
+        "{label}: determinant degree"
+    );
+    assert_eq!(
+        degree(&profile.cofactor),
+        cof_deg,
+        "{label}: cofactor degree"
+    );
+    assert_eq!(degree(&profile.gcd), gcd_deg, "{label}: gcd degree");
+    assert_eq!(
+        degree(&profile.cofactor) - gcd_deg,
+        num_deg,
+        "{label}: numerator degree"
+    );
+    assert_eq!(
+        degree(&profile.determinant) - gcd_deg,
+        den_deg,
+        "{label}: denominator degree"
+    );
+    assert_eq!(profile.gcd, expected_gcd, "{label}: gcd template");
+    println!("{label}: det={det_deg} cofactor={cof_deg} gcd={gcd_deg} reduced={num_deg}/{den_deg}");
+}
+
+fn monic_scale(fp: Fp, polynomial: &[Field]) -> Vec<Field> {
+    let inverse = fp
+        .inv(*polynomial.last().expect("nonzero polynomial"))
+        .expect("unit leading");
+    polynomial.iter().map(|&c| fp.mul(c, inverse)).collect()
+}
+
+fn main() {
+    println!("=== N=8 diagonal gcd replay (toy split moduli only) ===");
+    println!("schema=aux-torus-diagonal-gcd-replay/v1");
+    println!("standing=repository-native independent replay; no PCC claim");
+
+    let fp191 = Fp::new(191);
+    let roots191 = [0, 1, 67, 124, 190];
+    let mult191 = [2_usize, 1, 2, 2, 1];
+
+    for (a, b) in [(1, 3), (5, 7)] {
+        let expected = monic_scale(
+            fp191,
+            &generic_gcd_template(fp191, a, b, &roots191, &mult191, None),
+        );
+        assert_profile(
+            &format!("p191 generic a={a} b={b}"),
+            fp191,
+            a,
+            b,
+            (114, 114, 59, 55, 55),
+            expected,
+        );
+    }
+
+    for u in [1, 190] {
+        for a in [1, 3, 4, 5] {
+            let b = fp191.neg(fp191.mul(u, fp191.add(fp191.mul(u, u), a)));
+            let mut expected = generic_gcd_template(fp191, a, b, &roots191, &mult191, Some(u));
+            expected = polynomial_multiply(fp191, &expected, &replacement_endpoint(fp191, u, a, b));
+            assert_profile(
+                &format!("p191 endpoint u={u} a={a}"),
+                fp191,
+                a,
+                b,
+                (113, 113, 62, 51, 51),
+                monic_scale(fp191, &expected),
+            );
+        }
+    }
+
+    for (u, other) in [(67, 124), (124, 67)] {
+        for a in 1..=5 {
+            let b = fp191.neg(fp191.mul(u, fp191.add(fp191.mul(u, u), a)));
+            let mut expected = generic_gcd_template(fp191, a, b, &roots191, &mult191, Some(u));
+            expected =
+                polynomial_multiply(fp191, &expected, &replacement_interior(fp191, other, a, b));
+            assert_profile(
+                &format!("p191 interior u={u} a={a}"),
+                fp191,
+                a,
+                b,
+                (110, 112, 60, 52, 50),
+                monic_scale(fp191, &expected),
+            );
+        }
+    }
+
+    for a in 1..=10 {
+        let b = 0;
+        let mut expected = generic_gcd_template(fp191, a, b, &roots191, &mult191, Some(0));
+        expected = polynomial_multiply(fp191, &expected, &replacement_zero(fp191, a, a == 1));
+        let gcd_degree = if a == 1 { 62 } else { 60 };
+        let numerator_degree = if a == 1 { 50 } else { 52 };
+        let denominator_degree = if a == 1 { 48 } else { 50 };
+        assert_profile(
+            &format!("p191 zero-root b=0 a={a}"),
+            fp191,
+            a,
+            b,
+            (110, 112, gcd_degree, numerator_degree, denominator_degree),
+            monic_scale(fp191, &expected),
+        );
+    }
+
+    let fp239 = Fp::new(239);
+    let roots239 = [0, 1, 70, 169, 238];
+    let mult239 = [2_usize, 1, 2, 2, 1];
+    for (u, other, stable_a) in [(70, 169, [2_u64, 3, 6, 7]), (169, 70, [2, 3, 6, 7])] {
+        for a in stable_a {
+            let b = fp239.neg(fp239.mul(u, fp239.add(fp239.mul(u, u), a)));
+            let mut expected = generic_gcd_template(fp239, a, b, &roots239, &mult239, Some(u));
+            expected =
+                polynomial_multiply(fp239, &expected, &replacement_interior(fp239, other, a, b));
+            assert_profile(
+                &format!("p239 interior u={u} a={a}"),
+                fp239,
+                a,
+                b,
+                (110, 112, 60, 52, 50),
+                monic_scale(fp239, &expected),
+            );
+        }
+    }
+    for u in [1, 238] {
+        for a in 1..=3 {
+            let b = fp239.neg(fp239.mul(u, fp239.add(fp239.mul(u, u), a)));
+            let mut expected = generic_gcd_template(fp239, a, b, &roots239, &mult239, Some(u));
+            expected = polynomial_multiply(fp239, &expected, &replacement_endpoint(fp239, u, a, b));
+            assert_profile(
+                &format!("p239 endpoint u={u} a={a}"),
+                fp239,
+                a,
+                b,
+                (113, 113, 62, 51, 51),
+                monic_scale(fp239, &expected),
+            );
+        }
+    }
+
+    println!("replay_status=pass");
+    println!("scope=toy split moduli p=191,239; small-modulus extra cancellations excluded");
+}
