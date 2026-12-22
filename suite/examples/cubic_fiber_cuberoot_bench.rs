@@ -6,15 +6,16 @@
 //!    ordinary prime-order curves per rung, 16 arbitrary coordinate-only
 //!    out-of-base targets per curve, paired identically across all 4 arms):
 //!    - Arm A: `CubicFiberIC` (Depth-1 Horizontal Cubic Fiber, `U = 2/3 M`)
-//!    - Arm B: `CubicSecantTreeIC` (Depth-2 Secant-Tree, `U = 4/7 M`)
+//!    - Arm B: `CubicSecantTreeIC` (Depth-2 Weight-<=2 Secant-Tree, `U = 4/7 M`)
 //!    - Arm C: `StandardCube3IC` (Matched non-fiber 3-summand IC, `U = M`)
-//!    - Arm D: `PollardRhoNegFold` (Matched negation-folded Pollard rho)
+//!    - Arm D: `PollardRhoNegFold` (Matched batch-inverted 16-lane negation-folded Pollard rho)
 //!
-//! Writes structured summary JSON to
-//! `research/cuberoot_cubic_fiber_ecdlp_20261220/results-summary.json`.
+//! Separates `online_descent_muls` from `online_verify_muls`, reports `la_cert_muls`
+//! explicitly, fixes even-length medians, and reports per-curve min/max/wins
+//! alongside geometric means.
 
 use cryptanalysis_suite::cryptanalysis::cubic_fiber_cuberoot_ic::{
-    cube_root_target_m, eval_point, generate_ordinary_prime_curve, pollard_rho_neg_fold,
+    cube_root_target_m, eval_point_split, generate_ordinary_prime_curve, pollard_rho_neg_fold,
     prepare_cube_ic, AffinePt, FactorBaseMode, OpLedger, SplitMix64,
 };
 use serde::{Deserialize, Serialize};
@@ -58,13 +59,24 @@ struct ArmCurveMetrics {
     pair_table_muls: u64,
     rel_collect_muls: u64,
     la_muls: u64,
-    la_field_muls: u64,
+    la_cert_muls: u64,
     offline_work_muls: u64,
+    mean_online_descent_muls: f64,
+    mean_online_verify_muls: f64,
     mean_online_work_muls: f64,
     cold_single_target_work_muls: f64,
     offline_wall_us: u64,
     mean_online_wall_us: f64,
     targets_solved: usize,
+}
+
+#[derive(Serialize)]
+struct RatioStats {
+    gmean: f64,
+    min: f64,
+    max: f64,
+    wins_below_1: usize,
+    total: usize,
 }
 
 #[derive(Serialize)]
@@ -80,6 +92,7 @@ struct CurveBenchRecord {
     standard_ic: ArmCurveMetrics,
     rho_mean_work_muls: f64,
     rho_mean_steps: f64,
+    rho_steps_over_sqrt_r: f64,
     rho_mean_wall_us: f64,
     rho_targets_solved: usize,
     ratio_fiber_vs_std_cold: f64,
@@ -99,13 +112,16 @@ struct RungSummary {
     gmean_fiber_cold: f64,
     gmean_tree_cold: f64,
     gmean_std_cold: f64,
-    gmean_fiber_online: f64,
+    gmean_fiber_online_descent: f64,
+    gmean_fiber_online_verify: f64,
+    gmean_fiber_online_total: f64,
     gmean_rho_work: f64,
-    gmean_ratio_fiber_vs_std_cold: f64,
-    gmean_ratio_fiber_vs_std_rel: f64,
-    gmean_ratio_fiber_vs_std_la: f64,
-    gmean_ratio_tree_vs_std_cold: f64,
-    gmean_ratio_tree_vs_std_la: f64,
+    mean_rho_steps_over_sqrt_r: f64,
+    fiber_vs_std_cold: RatioStats,
+    fiber_vs_std_rel: RatioStats,
+    fiber_vs_std_la: RatioStats,
+    tree_vs_std_cold: RatioStats,
+    tree_vs_std_la: RatioStats,
     gmean_gap_fiber_cold_to_rho: f64,
     gmean_speedup_fiber_online_vs_rho: f64,
     median_crossover_n_vs_rho: Option<f64>,
@@ -120,6 +136,8 @@ struct ExhaustiveControlSummary {
     u_unknowns: usize,
     scalars_tested: u64,
     scalars_passed: u64,
+    mean_online_descent_muls: f64,
+    mean_online_verify_muls: f64,
     mean_online_work_muls: f64,
     wall_ms: u64,
 }
@@ -146,6 +164,31 @@ fn gmean(vals: &[f64]) -> f64 {
     }
     let s: f64 = vals.iter().map(|&v| v.max(1e-12).ln()).sum();
     (s / vals.len() as f64).exp()
+}
+
+fn ratio_stats(vals: &[f64]) -> RatioStats {
+    let min = vals.iter().copied().fold(f64::INFINITY, f64::min);
+    let max = vals.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+    let wins_below_1 = vals.iter().filter(|&&v| v < 1.0).count();
+    RatioStats {
+        gmean: gmean(vals),
+        min,
+        max,
+        wins_below_1,
+        total: vals.len(),
+    }
+}
+
+fn exact_median(sorted: &[f64]) -> Option<f64> {
+    let n = sorted.len();
+    if n == 0 {
+        return None;
+    }
+    if n % 2 == 1 {
+        Some(sorted[n / 2])
+    } else {
+        Some(0.5 * (sorted[n / 2 - 1] + sorted[n / 2]))
+    }
 }
 
 fn ols_log2_fit(xs: &[f64], ys: &[f64], name: &str) -> ScalingFit {
@@ -184,32 +227,46 @@ fn eval_ic_arm(
     target_m: usize,
     fb_seed: u64,
     probe_seed: u64,
-    targets: &[(u64, u64, u64)], // (secret_d_for_check_only, qx, qy)
+    targets: &[(u64, u64, u64)],
 ) -> ArmCurveMetrics {
     let prep = prepare_cube_ic(curve, mode, target_m, fb_seed, probe_seed)
         .unwrap_or_else(|e| panic!("prepare_cube_ic({mode:?}) failed: {e}"));
     let rep = &prep.offline_report;
 
-    let mut online_work_sum = 0u64;
+    let mut descent_sum = 0u64;
+    let mut verify_sum = 0u64;
     let mut online_wall_sum = 0u64;
     let mut solved = 0usize;
     for (idx, &(secret_d, qx, qy)) in targets.iter().enumerate() {
         let t0 = Instant::now();
-        let (rec_d, on_ops, _probes) =
-            eval_point(&prep, qx, qy, probe_seed.wrapping_add(100_000 + idx as u64))
-                .unwrap_or_else(|| panic!("eval_point failed for {mode:?} target {idx}"));
+        let out = eval_point_split(&prep, qx, qy, probe_seed.wrapping_add(100_000 + idx as u64))
+            .unwrap_or_else(|| panic!("eval_point failed for {mode:?} target {idx}"));
         let elapsed_us = t0.elapsed().as_micros() as u64;
-        assert_eq!(rec_d, secret_d, "scalar mismatch on {mode:?} target {idx}");
-        online_work_sum += on_ops.total_work_muls();
+        assert_eq!(out.scalar, secret_d, "scalar mismatch on {mode:?} target {idx}");
+        descent_sum += out.descent_ops.total_work_muls();
+        verify_sum += out.verify_ops.total_work_muls();
         online_wall_sum += elapsed_us;
         solved += 1;
     }
 
     let off_tot = rep.total_offline_ledger();
     let offline_work_muls = off_tot.total_work_muls();
-    let mean_online_work_muls = online_work_sum as f64 / targets.len() as f64;
-    let mean_online_wall_us = online_wall_sum as f64 / targets.len() as f64;
+    let nt = targets.len() as f64;
+    let mean_online_descent_muls = descent_sum as f64 / nt;
+    let mean_online_verify_muls = verify_sum as f64 / nt;
+    let mean_online_work_muls = (descent_sum + verify_sum) as f64 / nt;
+    let mean_online_wall_us = online_wall_sum as f64 / nt;
     let cold_single_target_work_muls = offline_work_muls as f64 + mean_online_work_muls;
+
+    let fb_build_muls = rep.fb_build.mul_total();
+    let pair_table_muls = rep.pair_table.mul_total();
+    let rel_collect_muls = rep.rel_collect.mul_total();
+    let la_muls = rep.linear_algebra.la_muls + rep.linear_algebra.la_invs;
+    let la_cert_muls = rep.linear_algebra.mul_total();
+    debug_assert_eq!(
+        fb_build_muls + pair_table_muls + rel_collect_muls + la_muls + la_cert_muls,
+        offline_work_muls
+    );
 
     ArmCurveMetrics {
         m_points: rep.m_points,
@@ -218,12 +275,14 @@ fn eval_ic_arm(
         full_trees: rep.full_trees,
         peak_table_entries: rep.peak_table_entries,
         probes_tried: rep.probes_tried,
-        fb_build_muls: rep.fb_build.mul_total(),
-        pair_table_muls: rep.pair_table.mul_total(),
-        rel_collect_muls: rep.rel_collect.mul_total(),
-        la_muls: rep.linear_algebra.la_muls + rep.linear_algebra.la_invs,
-        la_field_muls: rep.linear_algebra.mul_total(),
+        fb_build_muls,
+        pair_table_muls,
+        rel_collect_muls,
+        la_muls,
+        la_cert_muls,
         offline_work_muls,
+        mean_online_descent_muls,
+        mean_online_verify_muls,
         mean_online_work_muls,
         cold_single_target_work_muls,
         offline_wall_us: rep.wall_us,
@@ -258,18 +317,21 @@ fn main() {
     let mut dummy_ops = OpLedger::default();
     let mut cur = ctrl.g;
     let mut ctrl_passed = 0u64;
-    let mut ctrl_online_sum = 0u64;
+    let mut ctrl_desc_sum = 0u64;
+    let mut ctrl_ver_sum = 0u64;
     for d in 1..ctrl.order {
         let AffinePt::Pt(qx, qy) = cur else {
             panic!("unexpected O at d={d}");
         };
-        let (rec, on_ops, _) = eval_point(&ctrl_prep, qx, qy, 9_000_000 + d)
+        let out = eval_point_split(&ctrl_prep, qx, qy, 9_000_000 + d)
             .unwrap_or_else(|| panic!("exhaustive control failed at d={d}"));
-        assert_eq!(rec, d);
+        assert_eq!(out.scalar, d);
         ctrl_passed += 1;
-        ctrl_online_sum += on_ops.total_work_muls();
+        ctrl_desc_sum += out.descent_ops.total_work_muls();
+        ctrl_ver_sum += out.verify_ops.total_work_muls();
         cur = ctrl.add(cur, ctrl.g, &mut dummy_ops);
     }
+    let n_ctrl = (ctrl.order - 1) as f64;
     let exhaustive_control = ExhaustiveControlSummary {
         bits: seeds.exhaustive_control.bits,
         p: ctrl.p,
@@ -278,17 +340,20 @@ fn main() {
         u_unknowns: ctrl_prep.offline_report.u_unknowns,
         scalars_tested: ctrl.order - 1,
         scalars_passed: ctrl_passed,
-        mean_online_work_muls: ctrl_online_sum as f64 / (ctrl.order - 1) as f64,
+        mean_online_descent_muls: ctrl_desc_sum as f64 / n_ctrl,
+        mean_online_verify_muls: ctrl_ver_sum as f64 / n_ctrl,
+        mean_online_work_muls: (ctrl_desc_sum + ctrl_ver_sum) as f64 / n_ctrl,
         wall_ms: t_ex.elapsed().as_millis() as u64,
     };
     eprintln!(
-        "[CONTROL] b={} p={} r={} passed={}/{} mean_online_muls={:.1} ({} ms)",
+        "[CONTROL] b={} p={} r={} passed={}/{} descent={:.1} verify={:.1} ({} ms)",
         exhaustive_control.bits,
         exhaustive_control.p,
         exhaustive_control.order,
         exhaustive_control.scalars_passed,
         exhaustive_control.scalars_tested,
-        exhaustive_control.mean_online_work_muls,
+        exhaustive_control.mean_online_descent_muls,
+        exhaustive_control.mean_online_verify_muls,
         exhaustive_control.wall_ms
     );
 
@@ -305,7 +370,6 @@ fn main() {
                 .wrapping_add((bits as u64) * 1000 + c_idx as u64);
             let curve = generate_ordinary_prime_curve(bits, c_seed);
 
-            // Generate arbitrary out-of-base coordinate-only targets
             let mut t_rng = SplitMix64::new(
                 seeds
                     .scaling_ladder
@@ -322,7 +386,6 @@ fn main() {
                 targets.push((d, qx, qy));
             }
 
-            // Match M identically between CubicFiberIC and StandardCube3IC
             let m_fiber = cube_root_target_m(
                 curve.p,
                 seeds.scaling_ladder.factor_base_c_multiplier,
@@ -365,7 +428,6 @@ fn main() {
                 &targets,
             );
 
-            // Matched negation-folded Pollard rho on identical targets
             let mut rho_work_sum = 0u64;
             let mut rho_steps_sum = 0u64;
             let mut rho_wall_sum = 0u64;
@@ -385,9 +447,11 @@ fn main() {
                 rho_wall_sum += elapsed;
                 rho_solved += 1;
             }
-            let rho_mean_work_muls = rho_work_sum as f64 / targets.len() as f64;
-            let rho_mean_steps = rho_steps_sum as f64 / targets.len() as f64;
-            let rho_mean_wall_us = rho_wall_sum as f64 / targets.len() as f64;
+            let nt = targets.len() as f64;
+            let rho_mean_work_muls = rho_work_sum as f64 / nt;
+            let rho_mean_steps = rho_steps_sum as f64 / nt;
+            let rho_steps_over_sqrt_r = rho_mean_steps / (curve.order as f64).sqrt();
+            let rho_mean_wall_us = rho_wall_sum as f64 / nt;
 
             let ratio_fiber_vs_std_cold =
                 cubic_fiber.cold_single_target_work_muls / standard_ic.cold_single_target_work_muls;
@@ -410,7 +474,7 @@ fn main() {
                     None
                 };
 
-            let rec = CurveBenchRecord {
+            rung_records.push(CurveBenchRecord {
                 bits,
                 curve_idx: c_idx,
                 p: curve.p,
@@ -422,6 +486,7 @@ fn main() {
                 standard_ic,
                 rho_mean_work_muls,
                 rho_mean_steps,
+                rho_steps_over_sqrt_r,
                 rho_mean_wall_us,
                 rho_targets_solved: rho_solved,
                 ratio_fiber_vs_std_cold,
@@ -430,12 +495,14 @@ fn main() {
                 ratio_tree_vs_std_cold,
                 ratio_tree_vs_std_la,
                 crossover_n_fiber_vs_rho,
-            };
-            rung_records.push(rec);
+            });
         }
 
-        let mean_order =
-            rung_records.iter().map(|r| r.order as f64).sum::<f64>() / rung_records.len() as f64;
+        let nc = rung_records.len() as f64;
+        let mean_order = rung_records.iter().map(|r| r.order as f64).sum::<f64>() / nc;
+        let mean_rho_steps_over_sqrt_r =
+            rung_records.iter().map(|r| r.rho_steps_over_sqrt_r).sum::<f64>() / nc;
+
         let gmean_fiber_cold = gmean(
             &rung_records
                 .iter()
@@ -454,7 +521,19 @@ fn main() {
                 .map(|r| r.standard_ic.cold_single_target_work_muls)
                 .collect::<Vec<_>>(),
         );
-        let gmean_fiber_online = gmean(
+        let gmean_fiber_online_descent = gmean(
+            &rung_records
+                .iter()
+                .map(|r| r.cubic_fiber.mean_online_descent_muls)
+                .collect::<Vec<_>>(),
+        );
+        let gmean_fiber_online_verify = gmean(
+            &rung_records
+                .iter()
+                .map(|r| r.cubic_fiber.mean_online_verify_muls)
+                .collect::<Vec<_>>(),
+        );
+        let gmean_fiber_online_total = gmean(
             &rung_records
                 .iter()
                 .map(|r| r.cubic_fiber.mean_online_work_muls)
@@ -466,31 +545,32 @@ fn main() {
                 .map(|r| r.rho_mean_work_muls)
                 .collect::<Vec<_>>(),
         );
-        let gmean_ratio_fiber_vs_std_cold = gmean(
+
+        let fiber_vs_std_cold = ratio_stats(
             &rung_records
                 .iter()
                 .map(|r| r.ratio_fiber_vs_std_cold)
                 .collect::<Vec<_>>(),
         );
-        let gmean_ratio_fiber_vs_std_rel = gmean(
+        let fiber_vs_std_rel = ratio_stats(
             &rung_records
                 .iter()
                 .map(|r| r.ratio_fiber_vs_std_rel)
                 .collect::<Vec<_>>(),
         );
-        let gmean_ratio_fiber_vs_std_la = gmean(
+        let fiber_vs_std_la = ratio_stats(
             &rung_records
                 .iter()
                 .map(|r| r.ratio_fiber_vs_std_la)
                 .collect::<Vec<_>>(),
         );
-        let gmean_ratio_tree_vs_std_cold = gmean(
+        let tree_vs_std_cold = ratio_stats(
             &rung_records
                 .iter()
                 .map(|r| r.ratio_tree_vs_std_cold)
                 .collect::<Vec<_>>(),
         );
-        let gmean_ratio_tree_vs_std_la = gmean(
+        let tree_vs_std_la = ratio_stats(
             &rung_records
                 .iter()
                 .map(|r| r.ratio_tree_vs_std_la)
@@ -502,11 +582,7 @@ fn main() {
             .filter_map(|r| r.crossover_n_fiber_vs_rho)
             .collect();
         crossovers.sort_by(|a, b| a.partial_cmp(b).unwrap());
-        let median_crossover_n_vs_rho = if crossovers.is_empty() {
-            None
-        } else {
-            Some(crossovers[crossovers.len() / 2])
-        };
+        let median_crossover_n_vs_rho = exact_median(&crossovers);
 
         let rs = RungSummary {
             bits,
@@ -516,28 +592,40 @@ fn main() {
             gmean_fiber_cold,
             gmean_tree_cold,
             gmean_std_cold,
-            gmean_fiber_online,
+            gmean_fiber_online_descent,
+            gmean_fiber_online_verify,
+            gmean_fiber_online_total,
             gmean_rho_work,
-            gmean_ratio_fiber_vs_std_cold,
-            gmean_ratio_fiber_vs_std_rel,
-            gmean_ratio_fiber_vs_std_la,
-            gmean_ratio_tree_vs_std_cold,
-            gmean_ratio_tree_vs_std_la,
+            mean_rho_steps_over_sqrt_r,
+            fiber_vs_std_cold,
+            fiber_vs_std_rel,
+            fiber_vs_std_la,
+            tree_vs_std_cold,
+            tree_vs_std_la,
             gmean_gap_fiber_cold_to_rho: gmean_fiber_cold / gmean_rho_work,
-            gmean_speedup_fiber_online_vs_rho: gmean_rho_work / gmean_fiber_online,
+            gmean_speedup_fiber_online_vs_rho: gmean_rho_work / gmean_fiber_online_total,
             median_crossover_n_vs_rho,
         };
         eprintln!(
-            "[RUNG b={:2}] fiber/std cold={:.3} rel={:.3} la={:.3} | tree/std cold={:.3} la={:.3} | online={:.0} vs rho={:.0} (online_speedup={:.2}x, cold_gap={:.2}x, N*={:?})",
+            "[RUNG b={:2}] F/S cold={:.3}({}/{}) rel={:.3} la={:.3}({}/{}) | T/S cold={:.3}({}/{}) la={:.3}({}/{}) | desc={:.0}+ver={:.0} vs rho={:.0} (steps/sqrt_r={:.2}, cold_gap={:.2}x, N*={:?})",
             rs.bits,
-            rs.gmean_ratio_fiber_vs_std_cold,
-            rs.gmean_ratio_fiber_vs_std_rel,
-            rs.gmean_ratio_fiber_vs_std_la,
-            rs.gmean_ratio_tree_vs_std_cold,
-            rs.gmean_ratio_tree_vs_std_la,
-            rs.gmean_fiber_online,
+            rs.fiber_vs_std_cold.gmean,
+            rs.fiber_vs_std_cold.wins_below_1,
+            rs.fiber_vs_std_cold.total,
+            rs.fiber_vs_std_rel.gmean,
+            rs.fiber_vs_std_la.gmean,
+            rs.fiber_vs_std_la.wins_below_1,
+            rs.fiber_vs_std_la.total,
+            rs.tree_vs_std_cold.gmean,
+            rs.tree_vs_std_cold.wins_below_1,
+            rs.tree_vs_std_cold.total,
+            rs.tree_vs_std_la.gmean,
+            rs.tree_vs_std_la.wins_below_1,
+            rs.tree_vs_std_la.total,
+            rs.gmean_fiber_online_descent,
+            rs.gmean_fiber_online_verify,
             rs.gmean_rho_work,
-            rs.gmean_speedup_fiber_online_vs_rho,
+            rs.mean_rho_steps_over_sqrt_r,
             rs.gmean_gap_fiber_cold_to_rho,
             rs.median_crossover_n_vs_rho.map(|v| (v * 10.0).round() / 10.0),
         );
@@ -554,13 +642,29 @@ fn main() {
         ),
         ols_log2_fit(
             &orders,
+            &rung_summaries.iter().map(|r| r.gmean_tree_cold).collect::<Vec<_>>(),
+            "CubicSecantTreeIC_cold_work_muls",
+        ),
+        ols_log2_fit(
+            &orders,
             &rung_summaries.iter().map(|r| r.gmean_std_cold).collect::<Vec<_>>(),
             "StandardCube3IC_cold_work_muls",
         ),
         ols_log2_fit(
             &orders,
-            &rung_summaries.iter().map(|r| r.gmean_fiber_online).collect::<Vec<_>>(),
-            "CubicFiberIC_online_work_muls",
+            &rung_summaries
+                .iter()
+                .map(|r| r.gmean_fiber_online_descent)
+                .collect::<Vec<_>>(),
+            "CubicFiberIC_online_descent_muls",
+        ),
+        ols_log2_fit(
+            &orders,
+            &rung_summaries
+                .iter()
+                .map(|r| r.gmean_fiber_online_total)
+                .collect::<Vec<_>>(),
+            "CubicFiberIC_online_total_muls",
         ),
         ols_log2_fit(
             &orders,
@@ -570,7 +674,7 @@ fn main() {
     ];
     for fit in &scaling_fits {
         eprintln!(
-            "[FIT] {:32} exponent={:.4}  R2={:.4}",
+            "[FIT] {:36} exponent={:.4}  R2={:.4}",
             fit.name, fit.slope, fit.r2
         );
     }
