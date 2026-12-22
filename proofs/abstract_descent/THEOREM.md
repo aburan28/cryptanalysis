@@ -79,6 +79,14 @@ on completeness of the SmallGroups library at their listed orders.
 Run from the repository root with Python, SymPy 1.14.0, GAP 4.14.0,
 SmallGrp 1.5.4 and the Lean version pinned in this directory.
 
+The combined replay checks the dependency versions, completion markers
+and stored GAP transcripts as well as the Python and Lean checks.
+Set `GAP_COMMAND` to a GAP executable path if it is absent from PATH.
+
+    bash proofs/abstract_descent/check-periods.sh
+
+Individual components can also be run as follows.
+
     python3 proofs/abstract_descent/construction-audit.py
     python3 proofs/abstract_descent/positive-audit.py
     bash proofs/abstract_descent/check-ambiguity.sh
