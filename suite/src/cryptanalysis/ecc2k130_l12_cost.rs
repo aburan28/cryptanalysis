@@ -141,6 +141,19 @@ pub fn step_degree_uniform_accumulations(m: u32) -> (BigUint, BigUint) {
     (BigUint::from(9u8) * &cap, BigUint::from(11u8) * &cap)
 }
 
+/// Axis denominator-degree bound `9^k` (Lean `ECSolve.Height.Anchor.axis_bdd_pow_nat`
+/// in `kzoacn-math` `ECSolve/NetHeight.lean`): the axis value `W(k•e)` has
+/// denominator degree at most `9^k`, replacing the worst-case `cap k = 16^(k+1)`
+/// carried by `Cost`.  The bound is proved by strong induction: for `k ≥ 5` a
+/// Ward pair step splits `k = i + j` with every operand index at most `k-1`, so
+/// raising each operand to the uniform bound `9^(k-1)` makes the accumulated
+/// degree `9 * 9^(k-1) = 9^k`; the base values `W(0)=0`, `W(e)=1`, `W(2e)=a`,
+/// `W(3e)=s·a²`, `W(4e)=a⁴(rs-a)` have degree `≤ 7 ≤ 9^k`.  Returns the exact
+/// bound `9^k` for the axis index `k`.
+pub fn axis_bdd_pow_degree(k: u32) -> BigUint {
+    BigUint::from(9u8).pow(k)
+}
+
 /// Assemble the Section 8.2/8.3 finite parameters for ECC2K-130.
 pub fn ecc2k130_budget() -> Budget {
     let s: FormalSchedule = ecc2k130_formal_schedule();
@@ -284,6 +297,54 @@ mod tests {
                     cap_u64
                 ),
                 ward_acc
+            );
+        }
+    }
+
+    #[test]
+    fn axis_bdd_pow_matches_lean_net_height() {
+        // Lean `Anchor.axis_bdd_pow_nat`: the axis value `W(k•e)` has
+        // denominator degree at most `9^k`.
+        for k in 0..8u32 {
+            assert_eq!(axis_bdd_pow_degree(k), BigUint::from(9u8).pow(k));
+        }
+        // Core induction step (k >= 5): every pair-step operand index is at
+        // most k-1, so raising each operand to the uniform bound `9^(k-1)` and
+        // accumulating the exact per-operand degree sum recovers `9^k`.
+        for k in 5..8u32 {
+            let operand = BigUint::from(9u8).pow(k - 1);
+            let operand_u64: u64 = {
+                // exact: 9^(k-1) <= 9^6 = 531441 for k <= 7
+                let mut acc: u64 = 1;
+                for _ in 0..(k - 1) {
+                    acc *= 9;
+                }
+                acc
+            };
+            let accumulated = pair_step_degree_sum(
+                operand_u64,
+                operand_u64,
+                operand_u64,
+                operand_u64,
+                operand_u64,
+                operand_u64,
+                operand_u64,
+            );
+            let accumulated = BigUint::from(accumulated);
+            assert_eq!(
+                accumulated,
+                BigUint::from(9u8) * &operand,
+                "pair step at uniform operand bound must equal 9^k for k={k}"
+            );
+            assert_eq!(accumulated, axis_bdd_pow_degree(k));
+        }
+        // The bound beats the worst-case `cap k = 16^(k+1)` carried by `Cost`
+        // by a factor growing like 2^k: 9^k < 16^(k+1) for every k.
+        for k in 0..12u32 {
+            let cap = BigUint::from(16u8).pow(k + 1);
+            assert!(
+                axis_bdd_pow_degree(k) < cap,
+                "9^k must be below cap k = 16^(k+1) for k={k}"
             );
         }
     }
