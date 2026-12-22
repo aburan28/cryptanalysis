@@ -10,7 +10,7 @@
   `certified/ECSolve/DegreeFamily.lean` (`Degree.order`), and the Rust mirror
   `ecc2k130_degree_order_bound` in `suite/src/cryptanalysis/ecc2k130_l12_cost.rs`.
 - **Next action owner:** OpenCode loop (this branch)
-- **Last updated:** 2026-12-21
+- **Last updated:** 2026-12-22
 
 ## Problem
 
@@ -168,6 +168,27 @@ and verified on scaled and Koblitz controls (see the verified state list).
       the `n=3` system failure (System recovery is unusable for `n=3` order-5 —
       the route must use Project or fix `system_evaluate`), the `s0` scaling
       (real scale `s0=11` vs scaled `s0=2`), and multi-axis box behavior.
+  - **Large-N digit boxes hit a quadratic-exponential-sum wall (added
+    2026-12-22, diagnostics `real_profile_multidigit_hub_cost` and
+    `real_profile_radix_selfquad_coefficients`, logs `/tmp/opencode/mdd.log`,
+    `/tmp/opencode/selfquad.log`):** the factorized box-sum path above is
+    complete for the real `N = 1` box, but the order/log bisection needs
+    prefixes at `N ~ 2^129` (`r ~ 2^129`, 4 base-`b` digits, `b = 2^34+1`),
+    and those digit boxes are a different object. Surveying every `ell >= 1`
+    box across `N = b+1, 2b, 2b+1, b^2+1, b^2+b+1, r-1, r/2`: the radix axis
+    (length `b`) is **self-quadratic in all 344 packed terms**
+    (`radix-self-quad=344/344`), so its contribution is a quadratic
+    exponential sum `Sum_{z in [0,b)} G^(z^2) H^z` in `F_{2^131}` with generic
+    large coefficients (`q[0][0] ~ 2^70`, rationals with denominator 1 or 2
+    pairing to integral exponents via `z^2 = z mod 2`; `25/146` forms have a
+    nonzero `q[0][0]`). There is **no geometric-series closed form**
+    (self-quad `!= 0`), and direct enumeration is `O(b) ~ 1.7e10 ~ 3 days` per
+    axis even with `G, H` precomputed. Consequently `ell >= 1` boxes have
+    **no single-hub decoupling** (`hub-none = 340-344/344`), and even the
+    `ell = 0` boxes at `N = r-1, r/2` carry digit axes of length
+    `1.2e10-1.5e10`, so a star hub-sum is `~ 140 days`. This blocks `N ~ 2^129`
+    prefix evaluation, hence real order/log recovery, and is **distinct from**
+    the `N = 1` height barrier resolved by the factorized path.
   - Full audit logs: `/tmp/lean-check-hasse.log` (Lean, 2026-12-20) and the
     mini-harness sweeps (157 passed, 1 known harness-stub failure) in
     `/tmp/full-sweep2.log`.
@@ -217,11 +238,25 @@ and verified on scaled and Koblitz controls (see the verified state list).
       values for at least one real `N = 1` box within the
       `profile_box_resource` envelope, checked against an independent direct
       evaluation on a scaled analogue.
+- [ ] **For the `N ~ 2^129` bisection (added 2026-12-22):** a fast evaluation
+      of the radix-axis quadratic exponential sum
+      `Sum_{z in [0,b)} G^(z^2) H^z` in `F_{2^131}` (`b = 2^34+1`), or a
+      prefix decomposition whose digit boxes avoid a long self-quadratic radix
+      axis. Candidate routes, in order of promise: (a) a closed form or
+      `O(polylog b)` algorithm exploiting `b = 2^34+1` / Artin–Schreier
+      structure from the half-integer `q[0][0]`; (b) a transfer-matrix /
+      digit-DP over the digit ladder if the leading quadratic term can be
+      peeled per digit; (c) an arbitrary-shift prefix decomposition (today only
+      `PrefixShift::Zero/MinusE2`) that keeps every digit axis linear-only;
+      (d) a precomputed radix-sum table amortized over the `~2 j*` bisection
+      queries. Acceptance: one `ell >= 1` real digit-box evaluated exactly in
+      `< 10^4 s` and matched against a small-`b` brute-force reference.
 
-Meeting either condition would establish a real-instance prefix evaluation;
-full order/log recovery would still require the complete digit-box partition
-and the order/log drivers over it. Neither condition is necessary for the
-scaled controls already verified.
+Meeting the first two conditions would establish a real-instance `N = 1`
+prefix evaluation; full order/log recovery would still require the complete
+digit-box partition, the order/log drivers over it, and the third condition's
+`N ~ 2^129` radix-axis evaluation. None is necessary for the scaled controls
+already verified.
 
 ## Next discriminating step
 
@@ -461,3 +496,20 @@ scaled controls already verified.
    NOT grow exponentially in the box side. Open: the n=3 system failure
    (System recovery unusable for n=3 order-5), s0 scaling (real s0=11), and
    multi-axis behavior.
+- 2026-12-22 (update, latest): named the `N ~ 2^129` obstruction. The
+  factorized box-sum path is complete for `N = 1`, but the order/log bisection
+  needs prefixes at `N ~ 2^129`, and the `ell >= 1` digit boxes there have the
+  radix axis (length `b = 2^34+1`) self-quadratic in all 344 packed terms
+  (`radix-self-quad=344/344`, `hub-none=340-344/344`; diagnostics
+  `real_profile_multidigit_hub_cost`, `real_profile_radix_selfquad_coefficients`,
+  logs `/tmp/opencode/mdd.log`, `/tmp/opencode/selfquad.log`). The radix-axis
+  sum is a quadratic exponential sum `Sum_z G^(z^2) H^z` in `F_{2^131}` with
+  no geometric closed form; `O(b) ~ 3 days` per axis, `~140 days` for the
+  `ell = 0` long-digit boxes. This is distinct from the `N = 1` height barrier
+  and blocks real order/log recovery. Added the radix-axis fast-evaluation
+  route as a third unblock condition. In parallel the `N > 1` star evaluator
+  negative-exponent bug (inverse slot is not the multiplicative inverse;
+  `146/146` non-inverse on real N=2 bases) was fixed to true field-inverse
+  semantics and the reduced-box tie-break `plain == manual == brute` passes;
+  the full N=2 acceptance run and `ecc2k130_l12_boxfactor.rs` commit are
+  pending on the code branch.
