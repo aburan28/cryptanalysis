@@ -27,17 +27,109 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0653Z-sig-d6-syzygy-cascade",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "neutral",
+      "first": 212.2,
+      "latest": 212.2,
+      "latest_derived": {},
+      "metric": "d6_n15_nsyz_excess",
+      "points": [
+        {
+          "commit": "0d3d65fe58ce",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0653Z-sig-d6-syzygy-cascade",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SIG-D6-SYZYGY-CASCADE-20261222: 0/472 soundness violations, planted slope +1.000000 (d2 and d3), falsifier NOT triggered (non-monotonic D=6 excess, d_reg deficit 0 at n=15).",
+          "value": 212.2
+        }
+      ],
+      "problem": "SIG-D6-SYZYGY-CASCADE-20261222",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "planted_slope_d2",
+      "points": [
+        {
+          "commit": "0d3d65fe58ce",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0653Z-sig-d6-syzygy-cascade",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SIG-D6-SYZYGY-CASCADE-20261222: 0/472 soundness violations, planted slope +1.000000 (d2 and d3), falsifier NOT triggered (non-monotonic D=6 excess, d_reg deficit 0 at n=15).",
+          "value": 1.0
+        }
+      ],
+      "problem": "SIG-D6-SYZYGY-CASCADE-20261222",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "planted_slope_d3",
+      "points": [
+        {
+          "commit": "0d3d65fe58ce",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0653Z-sig-d6-syzygy-cascade",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SIG-D6-SYZYGY-CASCADE-20261222: 0/472 soundness violations, planted slope +1.000000 (d2 and d3), falsifier NOT triggered (non-monotonic D=6 excess, d_reg deficit 0 at n=15).",
+          "value": 1.0
+        }
+      ],
+      "problem": "SIG-D6-SYZYGY-CASCADE-20261222",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "soundness_violations",
+      "points": [
+        {
+          "commit": "0d3d65fe58ce",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0653Z-sig-d6-syzygy-cascade",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SIG-D6-SYZYGY-CASCADE-20261222: 0/472 soundness violations, planted slope +1.000000 (d2 and d3), falsifier NOT triggered (non-monotonic D=6 excess, d_reg deficit 0 at n=15).",
+          "value": 0.0
+        }
+      ],
+      "problem": "SIG-D6-SYZYGY-CASCADE-20261222",
+      "unit": "count"
+    },
     {
       "better": "lower",
       "first": 8.976,
