@@ -24,15 +24,17 @@ def fdb(n):
                                                 'https://factordb.com/api?query=' + str(n)]))
 
 
-def roots_table(p):
+def roots_table(p, F=None):
     roots = [[] for _ in range(p)]
     for y in range(p):
-        roots[y * y % p].append(y)
+        roots[(F.mul(y,y) if F else y*y % p)].append(y)
     return roots
 
 
-def points(p, a, b, roots):
-    return [(x, y) for x in range(p) for y in roots[(x*x*x+a*x+b) % p]]
+def points(p, a, b, roots, F=None):
+    def fx(x):
+        return F.add(F.add(F.mul(x,F.mul(x,x)),F.mul(a,x)),b) if F else (x*x*x+a*x+b)%p
+    return [(x, y) for x in range(p) for y in roots[fx(x)]]
 
 
 def select():
@@ -233,11 +235,17 @@ def run():
     for idx,row in enumerate(chosen):
         p,a,b,r=(row[k] for k in ('p','a','b','r'))
         F=Field(p)
-        roots=roots_table(p)
-        pts=points(p,a,b,roots)
+        roots=roots_table(p,F)
+        pts=points(p,a,b,roots,F)
         assert len(pts)+1==r
         B=next(n for n in range(1,r) if n**6>=r)
-        base=pts[:B]; base_set=set(base);G=pts[0]
+        base=[]; seen_x=set()
+        for P in pts:
+            if P[0] not in seen_x:
+                base.append(P);seen_x.add(P[0])
+            if len(base)==B:
+                break
+        base_set=set(base);G=pts[0]
         offset=0
         while True:
             x=hashint(f'target/{p}/{offset}',p)
@@ -252,7 +260,8 @@ def run():
             before=Counter(F.c)
             u=hashint(f'source/{p}/{i}',r)
             T=add(Q,mul(u,G,a,F),a,F)
-            four=[base[hashint(f'tuple/{p}/{i}/{j}',B)] for j in range(4)]
+            ids=sorted(range(B),key=lambda j:hashint(f'tuple/{p}/{i}/{j}',1<<256))[:4]
+            four=[base[j] for j in ids]
             R,status=conic_residual([T]+four,a,b,F,roots)
             outcomes[status]+=1
             if status=='ok' and R in base_set:
