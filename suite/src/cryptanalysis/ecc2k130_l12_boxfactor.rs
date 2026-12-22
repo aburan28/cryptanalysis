@@ -916,6 +916,24 @@ mod tests {
     }
 
     #[test]
+    fn star_factorized_delegates_to_plain_on_small_term() {
+        // A term whose every component is within the cap must delegate to the
+        // plain factorized evaluator unchanged (the N=1 / already-small path
+        // used by the real-profile prefix oracle).
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let (bases, inv) = star_test_bases(ctx);
+        let term = synthetic_hub_term(2, 3);
+        let star = star_factorized_packed_box_sum_f2m_with_inverse_bases(
+            ctx, &term, &bases, &inv,
+        ).unwrap();
+        let plain = factorized_packed_box_sum_f2m_with_inverse_bases(
+            ctx, &term, &bases, &inv,
+        ).unwrap();
+        assert_eq!(star, plain);
+    }
+
+    #[test]
     fn star_factorized_matches_manual_hub_sum_f2m() {
         let irr = IrreduciblePoly::deg_8();
         let ctx = F2Ctx { irr: &irr, m: 8 };

@@ -35,7 +35,10 @@ use crate::cryptanalysis::ecc2k130_l12_scalarbox::{
 };
 use crate::cryptanalysis::ecc2k130_l12_scalar_crt::packed_unit_forms;
 use crate::cryptanalysis::ecc2k130_l12_scalar::lagrange_interpolate;
-use crate::cryptanalysis::ecc2k130_l12_boxfactor::factorized_packed_box_sum_f2m_with_inverse_bases;
+use crate::cryptanalysis::ecc2k130_l12_boxfactor::{
+    factorized_packed_box_sum_f2m_with_inverse_bases,
+    star_factorized_packed_box_sum_f2m_with_inverse_bases,
+};
 use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
 use crate::cryptanalysis::ecc2k130_l12_marks::{choose_marks, Mark};
 use crate::cryptanalysis::ecc2k130_l12_real_columns::{
@@ -1505,7 +1508,7 @@ impl<'a> PrefixOracle for FactorizedRealPrefixOracle<'a> {
                 .packed_terms_for_box(shift, bx)
                 .expect("factorized prefix oracle: packed terms failed");
             for term in &terms {
-                let v = factorized_packed_box_sum_f2m_with_inverse_bases(
+                let v = star_factorized_packed_box_sum_f2m_with_inverse_bases(
                     self.ctx,
                     term,
                     &self.bases,
