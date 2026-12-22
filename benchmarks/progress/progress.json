@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1920Z-prime-m6-interpolated-zero-base-audit",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
-    "invalid": 49,
-    "measured": 107,
+    "invalid": 50,
+    "measured": 111,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9983,6 +9983,505 @@
         }
       ],
       "problem": "kernel:prime_field_pqnd_next",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 12.0,
+      "latest": 12.0,
+      "latest_derived": {},
+      "metric": "audited_augmented_rank_p128021",
+      "points": [
+        {
+          "commit": "e0fdd50cd1c8",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1920Z-prime-m6-interpolated-zero-base-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent full-curve, 4096-probe, coefficient and 16-log replay; directed exceptional cases.",
+          "value": 12.0
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 10.0,
+      "latest": 10.0,
+      "latest_derived": {},
+      "metric": "audited_augmented_rank_p32003",
+      "points": [
+        {
+          "commit": "e0fdd50cd1c8",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1920Z-prime-m6-interpolated-zero-base-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent full-curve, 4096-probe, coefficient and 16-log replay; directed exceptional cases.",
+          "value": 10.0
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 10.0,
+      "latest": 10.0,
+      "latest_derived": {},
+      "metric": "audited_augmented_rank_p512009",
+      "points": [
+        {
+          "commit": "e0fdd50cd1c8",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1920Z-prime-m6-interpolated-zero-base-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent full-curve, 4096-probe, coefficient and 16-log replay; directed exceptional cases.",
+          "value": 10.0
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 9.0,
+      "latest": 9.0,
+      "latest_derived": {},
+      "metric": "audited_augmented_rank_p8009",
+      "points": [
+        {
+          "commit": "e0fdd50cd1c8",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1920Z-prime-m6-interpolated-zero-base-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent full-curve, 4096-probe, coefficient and 16-log replay; directed exceptional cases.",
+          "value": 9.0
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 5527.5,
+      "latest": 5527.5,
+      "latest_derived": {},
+      "metric": "cold_bsgs_fp_ops_p128021",
+      "points": [
+        {
+          "commit": "16bcf2822ac4",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1918Z-prime-m6-interpolated-zero-base-controls-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected 1024-restart cap; all 16 natural target logarithms recovered cold by BSGS and matched rho.",
+          "value": 5527.5
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2572.5,
+      "latest": 2572.5,
+      "latest_derived": {},
+      "metric": "cold_bsgs_fp_ops_p32003",
+      "points": [
+        {
+          "commit": "16bcf2822ac4",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1918Z-prime-m6-interpolated-zero-base-controls-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected 1024-restart cap; all 16 natural target logarithms recovered cold by BSGS and matched rho.",
+          "value": 2572.5
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 11902.5,
+      "latest": 11902.5,
+      "latest_derived": {},
+      "metric": "cold_bsgs_fp_ops_p512009",
+      "points": [
+        {
+          "commit": "16bcf2822ac4",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1918Z-prime-m6-interpolated-zero-base-controls-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected 1024-restart cap; all 16 natural target logarithms recovered cold by BSGS and matched rho.",
+          "value": 11902.5
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1868.0,
+      "latest": 1868.0,
+      "latest_derived": {},
+      "metric": "cold_bsgs_fp_ops_p8009",
+      "points": [
+        {
+          "commit": "16bcf2822ac4",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1918Z-prime-m6-interpolated-zero-base-controls-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected 1024-restart cap; all 16 natural target logarithms recovered cold by BSGS and matched rho.",
+          "value": 1868.0
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 656684.25,
+      "latest": 656684.25,
+      "latest_derived": {},
+      "metric": "cold_rho_fp_ops_p128021",
+      "points": [
+        {
+          "commit": "16bcf2822ac4",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1918Z-prime-m6-interpolated-zero-base-controls-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected 1024-restart cap; all 16 natural target logarithms recovered cold by BSGS and matched rho.",
+          "value": 656684.25
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 50804.75,
+      "latest": 50804.75,
+      "latest_derived": {},
+      "metric": "cold_rho_fp_ops_p32003",
+      "points": [
+        {
+          "commit": "16bcf2822ac4",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1918Z-prime-m6-interpolated-zero-base-controls-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected 1024-restart cap; all 16 natural target logarithms recovered cold by BSGS and matched rho.",
+          "value": 50804.75
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1492134.0,
+      "latest": 1492134.0,
+      "latest_derived": {},
+      "metric": "cold_rho_fp_ops_p512009",
+      "points": [
+        {
+          "commit": "16bcf2822ac4",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1918Z-prime-m6-interpolated-zero-base-controls-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected 1024-restart cap; all 16 natural target logarithms recovered cold by BSGS and matched rho.",
+          "value": 1492134.0
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 80297.75,
+      "latest": 80297.75,
+      "latest_derived": {},
+      "metric": "cold_rho_fp_ops_p8009",
+      "points": [
+        {
+          "commit": "16bcf2822ac4",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T1918Z-prime-m6-interpolated-zero-base-controls-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected 1024-restart cap; all 16 natural target logarithms recovered cold by BSGS and matched rho.",
+          "value": 80297.75
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 117578.94099341746,
+      "latest": 117578.94099341746,
+      "latest_derived": {
+        "value_over_reference": 0.179049
+      },
+      "metric": "favorable_one_row_fp_ops_p128021",
+      "points": [
+        {
+          "commit": "457404915652",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 0.179049
+          },
+          "n": 1024,
+          "record": "20261222T1915Z-prime-m6-interpolated-zero-base-dev",
+          "reference": 656684.25,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Development panel: three frozen ordinary full-prime-order families; full six-sum and distinct complement yields.",
+          "value": 117578.94099341746
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 51441.57176466112,
+      "latest": 51441.57176466112,
+      "latest_derived": {
+        "value_over_reference": 1.012535
+      },
+      "metric": "favorable_one_row_fp_ops_p32003",
+      "points": [
+        {
+          "commit": "457404915652",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 1.012535
+          },
+          "n": 1024,
+          "record": "20261222T1915Z-prime-m6-interpolated-zero-base-dev",
+          "reference": 50804.75,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Development panel: three frozen ordinary full-prime-order families; full six-sum and distinct complement yields.",
+          "value": 51441.57176466112
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 336038.00864783354,
+      "latest": 336038.00864783354,
+      "latest_derived": {
+        "value_over_reference": 0.225206
+      },
+      "metric": "favorable_one_row_fp_ops_p512009",
+      "points": [
+        {
+          "commit": "619c46c4bd9c",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 0.225206
+          },
+          "n": 1024,
+          "record": "20261222T1917Z-prime-m6-interpolated-zero-base-holdout",
+          "reference": 1492134.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Untouched holdout ordinary family; one interpolated base and 1024 frozen natural-target probes.",
+          "value": 336038.00864783354
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 24302.11330461274,
+      "latest": 24302.11330461274,
+      "latest_derived": {
+        "value_over_reference": 0.30265
+      },
+      "metric": "favorable_one_row_fp_ops_p8009",
+      "points": [
+        {
+          "commit": "457404915652",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 0.30265
+          },
+          "n": 1024,
+          "record": "20261222T1915Z-prime-m6-interpolated-zero-base-dev",
+          "reference": 80297.75,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Development panel: three frozen ordinary full-prime-order families; full six-sum and distinct complement yields.",
+          "value": 24302.11330461274
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 20.0,
+      "latest": 20.0,
+      "latest_derived": {},
+      "metric": "full_six_hits_p128021",
+      "points": [
+        {
+          "commit": "457404915652",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1024,
+          "record": "20261222T1915Z-prime-m6-interpolated-zero-base-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Development panel: three frozen ordinary full-prime-order families; full six-sum and distinct complement yields.",
+          "value": 20.0
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 16.0,
+      "latest": 16.0,
+      "latest_derived": {},
+      "metric": "full_six_hits_p32003",
+      "points": [
+        {
+          "commit": "457404915652",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1024,
+          "record": "20261222T1915Z-prime-m6-interpolated-zero-base-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Development panel: three frozen ordinary full-prime-order families; full six-sum and distinct complement yields.",
+          "value": 16.0
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 9.0,
+      "latest": 9.0,
+      "latest_derived": {},
+      "metric": "full_six_hits_p512009",
+      "points": [
+        {
+          "commit": "619c46c4bd9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1024,
+          "record": "20261222T1917Z-prime-m6-interpolated-zero-base-holdout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched holdout ordinary family; one interpolated base and 1024 frozen natural-target probes.",
+          "value": 9.0
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 27.0,
+      "latest": 27.0,
+      "latest_derived": {},
+      "metric": "full_six_hits_p8009",
+      "points": [
+        {
+          "commit": "457404915652",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1024,
+          "record": "20261222T1915Z-prime-m6-interpolated-zero-base-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Development panel: three frozen ordinary full-prime-order families; full six-sum and distinct complement yields.",
+          "value": 27.0
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 4096.0,
+      "latest": 4096.0,
+      "latest_derived": {},
+      "metric": "replayed_probes",
+      "points": [
+        {
+          "commit": "e0fdd50cd1c8",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4096,
+          "record": "20261222T1920Z-prime-m6-interpolated-zero-base-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent full-curve, 4096-probe, coefficient and 16-log replay; directed exceptional cases.",
+          "value": 4096.0
+        }
+      ],
+      "problem": "kernel:rr_interpolated_zero_base",
       "unit": "count"
     },
     {

@@ -1,6 +1,6 @@
 {
   "branch": "codex/prime-m6-interpolated-zero-base-20261222",
-  "closed_utc": null,
+  "closed_utc": "2026-12-22T19:29:31+00:00",
   "commands": [
     {
       "argv": [
@@ -29,7 +29,80 @@
     "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
   },
   "id": "20261222T1915Z-prime-m6-interpolated-zero-base-dev",
-  "metrics": [],
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1024,
+      "name": "favorable_one_row_fp_ops_p8009",
+      "note": "Measured setup plus mean scanned query divided by exact S/r; optimistic lower proxy, excludes source and LA/descent",
+      "reference": 80297.75,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 24302.11330461274
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1024,
+      "name": "full_six_hits_p8009",
+      "note": "Raw masked source hits; not an attack success count",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 27.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1024,
+      "name": "favorable_one_row_fp_ops_p32003",
+      "note": "Measured setup plus mean scanned query divided by exact S/r; optimistic lower proxy, excludes source and LA/descent",
+      "reference": 50804.75,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 51441.57176466112
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1024,
+      "name": "full_six_hits_p32003",
+      "note": "Raw masked source hits; not an attack success count",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1024,
+      "name": "favorable_one_row_fp_ops_p128021",
+      "note": "Measured setup plus mean scanned query divided by exact S/r; optimistic lower proxy, excludes source and LA/descent",
+      "reference": 656684.25,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 117578.94099341746
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1024,
+      "name": "full_six_hits_p128021",
+      "note": "Raw masked source hits; not an attack success count",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 20.0
+    }
+  ],
   "problem": "kernel:rr_interpolated_zero_base",
   "raw": [
     {
@@ -42,14 +115,16 @@
   ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "research/prime_m6_interpolated_zero_base_20261222/cost-comparison.pdf",
     "png": [],
-    "svg": []
+    "svg": [
+      "research/prime_m6_interpolated_zero_base_20261222/cost-comparison.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "prime-m6-interpolated-zero-base-dev",
-  "status": "open",
-  "summary": "",
-  "validation": null
+  "status": "measured",
+  "summary": "Development panel: three frozen ordinary full-prime-order families; full six-sum and distinct complement yields.",
+  "validation": "research/prime_m6_interpolated_zero_base_20261222/candidate-dev.json"
 }
