@@ -27,17 +27,147 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T2144Z-j1728-aut4-bestof2-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "lower",
+      "first": 0.5566,
+      "latest": 0.5566,
+      "latest_derived": {},
+      "metric": "aut4_vs_plain_steps_ratio",
+      "points": [
+        {
+          "commit": "a1bf2f127cea",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 800,
+          "record": "20261222T2144Z-j1728-aut4-bestof2-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.5318,
+            0.5832
+          ],
+          "summary": "J1728-AUT4-BESTOF2-20261222: 4800/4800 exact [x_hat]G==Q, falsifier FAIL (steps pass 0.8777x/0.7709x; wall misses 1.0200x/1.0566x on u64 toy curves) [pcc:unverified]",
+          "value": 0.5566
+        }
+      ],
+      "problem": "ecdlp-prime-j1728-aut4-bestof2-toy",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.8777,
+      "latest": 0.8777,
+      "latest_derived": {},
+      "metric": "bestof2_vs_aut4_steps_ratio",
+      "points": [
+        {
+          "commit": "a1bf2f127cea",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 800,
+          "record": "20261222T2144Z-j1728-aut4-bestof2-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.838,
+            0.9196
+          ],
+          "summary": "J1728-AUT4-BESTOF2-20261222: 4800/4800 exact [x_hat]G==Q, falsifier FAIL (steps pass 0.8777x/0.7709x; wall misses 1.0200x/1.0566x on u64 toy curves) [pcc:unverified]",
+          "value": 0.8777
+        }
+      ],
+      "problem": "ecdlp-prime-j1728-aut4-bestof2-toy",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.02,
+      "latest": 1.02,
+      "latest_derived": {},
+      "metric": "bestof2_vs_aut4_wall_ratio",
+      "points": [
+        {
+          "commit": "a1bf2f127cea",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 800,
+          "record": "20261222T2144Z-j1728-aut4-bestof2-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.0099,
+            1.0302
+          ],
+          "summary": "J1728-AUT4-BESTOF2-20261222: 4800/4800 exact [x_hat]G==Q, falsifier FAIL (steps pass 0.8777x/0.7709x; wall misses 1.0200x/1.0566x on u64 toy curves) [pcc:unverified]",
+          "value": 1.02
+        }
+      ],
+      "problem": "ecdlp-prime-j1728-aut4-bestof2-toy",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.7709,
+      "latest": 0.7709,
+      "latest_derived": {},
+      "metric": "bestof3_vs_aut4_steps_ratio",
+      "points": [
+        {
+          "commit": "a1bf2f127cea",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 800,
+          "record": "20261222T2144Z-j1728-aut4-bestof2-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.7369,
+            0.8078
+          ],
+          "summary": "J1728-AUT4-BESTOF2-20261222: 4800/4800 exact [x_hat]G==Q, falsifier FAIL (steps pass 0.8777x/0.7709x; wall misses 1.0200x/1.0566x on u64 toy curves) [pcc:unverified]",
+          "value": 0.7709
+        }
+      ],
+      "problem": "ecdlp-prime-j1728-aut4-bestof2-toy",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.0566,
+      "latest": 1.0566,
+      "latest_derived": {},
+      "metric": "bestof3_vs_aut4_wall_ratio",
+      "points": [
+        {
+          "commit": "a1bf2f127cea",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 800,
+          "record": "20261222T2144Z-j1728-aut4-bestof2-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.045,
+            1.0682
+          ],
+          "summary": "J1728-AUT4-BESTOF2-20261222: 4800/4800 exact [x_hat]G==Q, falsifier FAIL (steps pass 0.8777x/0.7709x; wall misses 1.0200x/1.0566x on u64 toy curves) [pcc:unverified]",
+          "value": 1.0566
+        }
+      ],
+      "problem": "ecdlp-prime-j1728-aut4-bestof2-toy",
+      "unit": "ratio"
+    },
     {
       "better": "lower",
       "first": 8.976,

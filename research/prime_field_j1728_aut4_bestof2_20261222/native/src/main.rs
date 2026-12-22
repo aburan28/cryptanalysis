@@ -291,6 +291,21 @@ fn ec_mul(mut k: u64, base: Point, curve: &Curve) -> Point {
     acc
 }
 
+/// Counted affine point doubling on `y^2 = x^3 + ax mod p` (stateless cycle escape).
+fn ec_double_counted(x: u64, y: u64, curve: &Curve, c: &mut Counters) -> Point {
+    let p = curve.p;
+    if y == 0 {
+        return None;
+    }
+    let xx = fsqr(x, p, c);
+    let num = fadd(fmul_raw(3, xx, p), curve.a, p);
+    let den = fadd(y, y, p);
+    let lam = fmul(num, finv(den, p, c), p, c);
+    let x3 = fsub(fsub(fsqr(lam, p, c), x, p), x, p);
+    let y3 = fsub(fmul(lam, fsub(x, x3, p), p, c), y, p);
+    Some((x3, y3))
+}
+
 #[derive(Clone, Copy)]
 struct StepEntry {
     x: u64,
@@ -515,15 +530,30 @@ fn solve_instance(curve: &Curve, q: (u64, u64), arm: Arm, walk_seed: u64) -> Sol
                     let dy = fsub(s0.y, old_y, p);
                     let lam = fmul(dy, inv_dx0, p, &mut counters);
                     let x3 = fsub(fsub(fsqr(lam, p, &mut counters), old_x, p), s0.x, p);
-                    let y3 = fsub(fmul(lam, fsub(old_x, x3, p), p, &mut counters), old_y, p);
-                    (x3, y3, fadd(lane.a, s0.alpha, n), fadd(lane.b, s0.beta, n))
+                    if x3 == old_x || x3 == lane.prev_x {
+                        match ec_double_counted(old_x, old_y, curve, &mut counters) {
+                            Some((dx, dy)) => (dx, dy, fadd(lane.a, lane.a, n), fadd(lane.b, lane.b, n)),
+                            None => (0, 0, 0, 0),
+                        }
+                    } else {
+                        let y3 = fsub(fmul(lam, fsub(old_x, x3, p), p, &mut counters), old_y, p);
+                        (x3, y3, fadd(lane.a, s0.alpha, n), fadd(lane.b, s0.beta, n))
+                    }
                 }
                 Arm::Aut4Only => {
                     let dy = fsub(s0.y, old_y, p);
                     let lam = fmul(dy, inv_dx0, p, &mut counters);
                     let x3 = fsub(fsub(fsqr(lam, p, &mut counters), old_x, p), s0.x, p);
-                    let y3 = fsub(fmul(lam, fsub(old_x, x3, p), p, &mut counters), old_y, p);
-                    (x3, y3, fadd(lane.a, s0.alpha, n), fadd(lane.b, s0.beta, n))
+                    let cx3 = canon_x(x3, p);
+                    if cx3 == old_x || cx3 == lane.prev_x {
+                        match ec_double_counted(old_x, old_y, curve, &mut counters) {
+                            Some((dx, dy)) => (dx, dy, fadd(lane.a, lane.a, n), fadd(lane.b, lane.b, n)),
+                            None => (0, 0, 0, 0),
+                        }
+                    } else {
+                        let y3 = fsub(fmul(lam, fsub(old_x, x3, p), p, &mut counters), old_y, p);
+                        (x3, y3, fadd(lane.a, s0.alpha, n), fadd(lane.b, s0.beta, n))
+                    }
                 }
                 Arm::Aut4BestOf2Canon => {
                     let lam_p = fmul(fsub(s0.y, old_y, p), inv_dx0, p, &mut counters);
@@ -533,21 +563,29 @@ fn solve_instance(curve: &Curve, q: (u64, u64), arm: Arm, walk_seed: u64) -> Sol
                     // 0-mul canonical abscissa scoring!
                     let cx_p = canon_x(x_p, p);
                     let cx_m = canon_x(x_m, p);
-                    let h_p = mix_x(cx_p);
-                    let h_m = mix_x(cx_m);
-                    let dp_p = (h_p & DP_MASK) == 0;
-                    let dp_m = (h_m & DP_MASK) == 0;
-                    let bt_p = cx_p == lane.prev_x;
-                    let bt_m = cx_m == lane.prev_x;
+                    let bt_p = cx_p == old_x || cx_p == lane.prev_x;
+                    let bt_m = cx_m == old_x || cx_m == lane.prev_x;
 
-                    let key_p = (bt_p as u8, dp_p as u8, h_p);
-                    let key_m = (bt_m as u8, dp_m as u8, h_m);
-                    if key_p <= key_m {
-                        let y_p = fsub(fmul(lam_p, fsub(old_x, x_p, p), p, &mut counters), old_y, p);
-                        (x_p, y_p, fadd(lane.a, s0.alpha, n), fadd(lane.b, s0.beta, n))
+                    if bt_p && bt_m {
+                        match ec_double_counted(old_x, old_y, curve, &mut counters) {
+                            Some((dx, dy)) => (dx, dy, fadd(lane.a, lane.a, n), fadd(lane.b, lane.b, n)),
+                            None => (0, 0, 0, 0),
+                        }
                     } else {
-                        let y_m = fsub(fmul(lam_m, fsub(old_x, x_m, p), p, &mut counters), old_y, p);
-                        (x_m, y_m, fsub(lane.a, s0.alpha, n), fsub(lane.b, s0.beta, n))
+                        let pick_plus = if bt_p {
+                            false
+                        } else if bt_m {
+                            true
+                        } else {
+                            mix_x(cx_p) <= mix_x(cx_m)
+                        };
+                        if pick_plus {
+                            let y_p = fsub(fmul(lam_p, fsub(old_x, x_p, p), p, &mut counters), old_y, p);
+                            (x_p, y_p, fadd(lane.a, s0.alpha, n), fadd(lane.b, s0.beta, n))
+                        } else {
+                            let y_m = fsub(fmul(lam_m, fsub(old_x, x_m, p), p, &mut counters), old_y, p);
+                            (x_m, y_m, fsub(lane.a, s0.alpha, n), fsub(lane.b, s0.beta, n))
+                        }
                     }
                 }
                 Arm::Aut4BestOf3Canon => {
@@ -566,23 +604,29 @@ fn solve_instance(curve: &Curve, q: (u64, u64), arm: Arm, walk_seed: u64) -> Sol
                     let cx_p = canon_x(x_p, p);
                     let cx_m = canon_x(x_m, p);
                     let cx_1 = canon_x(x_1, p);
-                    let h_p = mix_x(cx_p);
-                    let h_m = mix_x(cx_m);
-                    let h_1 = mix_x(cx_1);
+                    let bt_p = cx_p == old_x || cx_p == lane.prev_x;
+                    let bt_m = cx_m == old_x || cx_m == lane.prev_x;
+                    let bt_1 = cx_1 == old_x || cx_1 == lane.prev_x;
 
-                    let key_p = ((cx_p == lane.prev_x) as u8, ((h_p & DP_MASK) == 0) as u8, h_p);
-                    let key_m = ((cx_m == lane.prev_x) as u8, ((h_m & DP_MASK) == 0) as u8, h_m);
-                    let key_1 = ((cx_1 == lane.prev_x) as u8, ((h_1 & DP_MASK) == 0) as u8, h_1);
-
-                    if key_p <= key_m && key_p <= key_1 {
-                        let y_p = fsub(fmul(lam_p, fsub(old_x, x_p, p), p, &mut counters), old_y, p);
-                        (x_p, y_p, fadd(lane.a, s0.alpha, n), fadd(lane.b, s0.beta, n))
-                    } else if key_m <= key_1 {
-                        let y_m = fsub(fmul(lam_m, fsub(old_x, x_m, p), p, &mut counters), old_y, p);
-                        (x_m, y_m, fsub(lane.a, s0.alpha, n), fsub(lane.b, s0.beta, n))
+                    if bt_p && bt_m && bt_1 {
+                        match ec_double_counted(old_x, old_y, curve, &mut counters) {
+                            Some((dx, dy)) => (dx, dy, fadd(lane.a, lane.a, n), fadd(lane.b, lane.b, n)),
+                            None => (0, 0, 0, 0),
+                        }
                     } else {
-                        let y_1 = fsub(fmul(lam_1, fsub(old_x, x_1, p), p, &mut counters), old_y, p);
-                        (x_1, y_1, fadd(lane.a, s1.alpha, n), fadd(lane.b, s1.beta, n))
+                        let key_p = (bt_p as u8, mix_x(cx_p));
+                        let key_m = (bt_m as u8, mix_x(cx_m));
+                        let key_1 = (bt_1 as u8, mix_x(cx_1));
+                        if key_p <= key_m && key_p <= key_1 {
+                            let y_p = fsub(fmul(lam_p, fsub(old_x, x_p, p), p, &mut counters), old_y, p);
+                            (x_p, y_p, fadd(lane.a, s0.alpha, n), fadd(lane.b, s0.beta, n))
+                        } else if key_m <= key_1 {
+                            let y_m = fsub(fmul(lam_m, fsub(old_x, x_m, p), p, &mut counters), old_y, p);
+                            (x_m, y_m, fsub(lane.a, s0.alpha, n), fsub(lane.b, s0.beta, n))
+                        } else {
+                            let y_1 = fsub(fmul(lam_1, fsub(old_x, x_1, p), p, &mut counters), old_y, p);
+                            (x_1, y_1, fadd(lane.a, s1.alpha, n), fadd(lane.b, s1.beta, n))
+                        }
                     }
                 }
             };
