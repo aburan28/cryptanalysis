@@ -1,7 +1,7 @@
-//! Paired A/B Pure Algebraic Index Calculus Benchmark Harness:
+//! Paired A/B Pure Algebraic Index Calculus Benchmark Harness (16..39 bits, 8.38M x span):
 //! - Arm 0: 0-LP `S_3` Full-FB Baseline
-//! - Arm 1: 4-Way ILP Parallel-Stream Half-Montgomery 2-LP (`12(L-1)+9 == 3(4L-1)`)
-//! - Arm 2: 8-Way ILP Parallel-Stream Half-Montgomery 2-LP (`24(L-1)+21 == 3(8L-1)`)
+//! - Arm 1: 4-Way ILP Half-Montgomery 2-LP (`12(L-1)+9 == 3(4L-1)`, 1T)
+//! - Arm 2: 8-Way ILP Montgomery-Domain-Locus 2-LP (`24(L-1)+21 == 3(8L-1)`, zero `from_mont` in hot loop, 1T & Multi-Thread Rayon)
 //! - Arm 3: Multi-Target Shared-Reservoir Amortized 2-LP (`N` natural arbitrary targets)
 //! - Arm 4: `L(4O)` Vieta-Pencil `s_1`-Inversion (`r=2` passive roots) & Coppersmith `S_m` Audit
 //!
@@ -9,8 +9,9 @@
 
 use cryptanalysis_suite::cryptanalysis::pure_ic_cuberoot_2lp_ilp::{
     audit_l4o_vieta_pencil_s1_inversion, certified_ordinary_ladder, solve_cold_0lp_s3_baseline,
-    solve_cold_2lp_ilp_pure_ic, solve_multitarget_shared_reservoir_2lp,
-    verify_coppersmith_semaev_s3_bound, AffinePt, IlpWidth, SplitMix64,
+    solve_cold_2lp_8way_mont_locus_parallel, solve_cold_2lp_ilp_pure_ic,
+    solve_multitarget_shared_reservoir_2lp, verify_coppersmith_semaev_s3_bound, AffinePt, IlpWidth,
+    SplitMix64,
 };
 use std::fs;
 use std::path::Path;
@@ -42,11 +43,16 @@ fn main() {
     let out_dir = Path::new("research/pure_ic_cuberoot_2lp_ilp_20261220");
     fs::create_dir_all(out_dir).expect("create output dir");
 
+    let workers = rayon::current_num_threads();
     let ladder = certified_ordinary_ladder();
-    println!("=== Certified Strictly Ordinary Prime-Order Curve Ladder ({} curves) ===", ladder.len());
+    println!(
+        "=== Certified Strictly Ordinary Prime-Order Curve Ladder ({} curves, {} Rayon threads) ===",
+        ladder.len(),
+        workers
+    );
     for c in &ladder {
         println!(
-            "  {:12} | bits={:2} | p={:<11} | n={:<11} | j={:<11} | t={}",
+            "  {:12} | bits={:2} | p={:<13} | n={:<13} | j={:<13} | t={}",
             c.name,
             64 - c.p.leading_zeros(),
             c.p,
@@ -59,53 +65,62 @@ fn main() {
     let mut json_rows = Vec::new();
     let mut log_n_4w = Vec::new();
     let mut log_muls_4w = Vec::new();
-    let mut log_muls_8w = Vec::new();
+    let mut log_n_8w_1t = Vec::new();
+    let mut log_muls_8w_1t = Vec::new();
+    let mut log_n_8w_mt = Vec::new();
+    let mut log_muls_8w_mt = Vec::new();
     let mut log_n_0lp = Vec::new();
     let mut log_muls_0lp = Vec::new();
 
-    // Experiment 1: Paired Cold A/B (4-Way vs 8-Way ILP Half-Montgomery 2-LP, plus 0-LP baseline)
-    println!("\n=== Experiment 1: Paired Cold Solve Ladder (3 natural targets/curve) ===");
+    // Experiment 1: Paired Cold A/B across 16..39 bits (8.38M x span) with fixed |B| = 8 (true 0.75 regime)
+    println!("\n=== Experiment 1: Paired Cold Solve Ladder (|B|=8 constant algebraic base, |L|<=0.41*sqrt(n)) ===");
     for curve in &ladder {
         let bits = 64 - curve.p.leading_zeros();
         let n_f = curve.order_n as f64;
-        // Sub-square-root algebraic locus: |B| = max(8, round(n^0.12)), |L| <= 0.42 * sqrt(n)
-        // Interval width lp_window = floor(0.82 * sqrt(n)) => ~0.41 * sqrt(n) curve points up to sign.
-        let fb_size = (n_f.powf(0.14).round() as usize).clamp(8, 64);
+        let fb_size = 8usize;
         let lp_window = ((0.82 * n_f.sqrt()) as u64).max(40);
-        let reps = if bits <= 26 { 3usize } else { 1usize };
+        let reps = if bits <= 24 { 3usize } else { 1usize };
 
-        let mut rng = SplitMix64::new(0xC0DE_2026_0000_0001 ^ curve.p);
+        let mut rng = SplitMix64::new(0xC0DE_2026_0000_0002 ^ curve.p);
         let mut sum_muls_4w = 0.0;
         let mut sum_sec_4w = 0.0;
-        let mut sum_muls_8w = 0.0;
-        let mut sum_sec_8w = 0.0;
+        let mut sum_muls_8w_1t = 0.0;
+        let mut sum_sec_8w_1t = 0.0;
+        let mut sum_muls_8w_mt = 0.0;
+        let mut sum_sec_8w_mt = 0.0;
         let mut sum_active_lp = 0.0;
         let mut sum_muls_0lp = 0.0;
         let mut sum_sec_0lp = 0.0;
-        let mut run_0lp = false;
+        let run_1t = bits <= 31;
+        let run_0lp = bits <= 22;
 
         for rep in 0..reps {
             let secret_x = 1 + rng.next_range(curve.order_n - 1);
             let q = curve.mul(curve.gen_g, secret_x);
             let seed = 0x5EED_0000_0000_0000 ^ (curve.p << 8) ^ (rep as u64);
 
-            let r4 = solve_cold_2lp_ilp_pure_ic(curve, q, fb_size, lp_window, IlpWidth::Way4, seed)
-                .expect("4-way solve");
-            assert!(r4.verified && r4.recovered_x == secret_x);
-            let m4 = r4.ops.total_mul_equiv(bits) as f64;
-            sum_muls_4w += m4;
-            sum_sec_4w += r4.wall_secs;
-            sum_active_lp += r4.active_lp_slots as f64;
+            if run_1t {
+                let r4 = solve_cold_2lp_ilp_pure_ic(curve, q, fb_size, lp_window, IlpWidth::Way4, seed)
+                    .expect("4-way solve");
+                assert!(r4.verified && r4.recovered_x == secret_x);
+                sum_muls_4w += r4.ops.total_mul_equiv(bits) as f64;
+                sum_sec_4w += r4.wall_secs;
 
-            let r8 = solve_cold_2lp_ilp_pure_ic(curve, q, fb_size, lp_window, IlpWidth::Way8, seed)
-                .expect("8-way solve");
-            assert!(r8.verified && r8.recovered_x == secret_x);
-            let m8 = r8.ops.total_mul_equiv(bits) as f64;
-            sum_muls_8w += m8;
-            sum_sec_8w += r8.wall_secs;
+                let r8_1t = solve_cold_2lp_8way_mont_locus_parallel(curve, q, fb_size, lp_window, 1, seed)
+                    .expect("8-way mont-locus 1T solve");
+                assert!(r8_1t.verified && r8_1t.recovered_x == secret_x);
+                sum_muls_8w_1t += r8_1t.ops.total_mul_equiv(bits) as f64;
+                sum_sec_8w_1t += r8_1t.wall_secs;
+            }
 
-            if bits <= 22 {
-                run_0lp = true;
+            let r8_mt = solve_cold_2lp_8way_mont_locus_parallel(curve, q, fb_size, lp_window, workers, seed)
+                .expect("8-way mont-locus MT solve");
+            assert!(r8_mt.verified && r8_mt.recovered_x == secret_x);
+            sum_muls_8w_mt += r8_mt.ops.total_mul_equiv(bits) as f64;
+            sum_sec_8w_mt += r8_mt.wall_secs;
+            sum_active_lp += r8_mt.active_lp_slots as f64;
+
+            if run_0lp {
                 let fb_0lp = (n_f.powf(1.0 / 3.0).round() as usize).max(16);
                 let r0 = solve_cold_0lp_s3_baseline(curve, q, fb_0lp, seed).expect("0-LP solve");
                 assert!(r0.verified && r0.recovered_x == secret_x);
@@ -114,68 +129,91 @@ fn main() {
             }
         }
 
-        let avg_m4 = sum_muls_4w / (reps as f64);
-        let avg_s4 = sum_sec_4w / (reps as f64);
-        let avg_m8 = sum_muls_8w / (reps as f64);
-        let avg_s8 = sum_sec_8w / (reps as f64);
+        let avg_m_mt = sum_muls_8w_mt / (reps as f64);
+        let avg_s_mt = sum_sec_8w_mt / (reps as f64);
         let avg_lp = sum_active_lp / (reps as f64);
-        let rho_ref = 1.2533 * n_f.sqrt() * 8.0; // matched Pollard rho reference (~8 F_p muls/step)
+        let rho_ref = 1.2533 * n_f.sqrt() * 8.0;
         let cube_ref = n_f.powf(1.0 / 3.0);
 
-        log_n_4w.push(n_f.log2());
-        log_muls_4w.push(avg_m4.log2());
-        log_muls_8w.push(avg_m8.log2());
+        log_n_8w_mt.push(n_f.log2());
+        log_muls_8w_mt.push(avg_m_mt.log2());
 
-        if run_0lp {
+        let (m4_json, s4_json, m81_json, s81_json) = if run_1t {
+            let avg_m4 = sum_muls_4w / (reps as f64);
+            let avg_s4 = sum_sec_4w / (reps as f64);
+            let avg_m81 = sum_muls_8w_1t / (reps as f64);
+            let avg_s81 = sum_sec_8w_1t / (reps as f64);
+            log_n_4w.push(n_f.log2());
+            log_muls_4w.push(avg_m4.log2());
+            log_n_8w_1t.push(n_f.log2());
+            log_muls_8w_1t.push(avg_m81.log2());
+            println!(
+                "  {:12} ({:2}b) | 4W-1T: {:.3e} ({:.4}s, {:.1}M/s) | 8W-ML-1T: {:.3e} ({:.4}s, {:.1}M/s) | 8W-ML-{}T: {:.3e} ({:.4}s, {:.2}B/s) | active_L={:.0} | MT/rho={:.1}x",
+                curve.name,
+                bits,
+                avg_m4,
+                avg_s4,
+                avg_m4 / avg_s4 / 1e6,
+                avg_m81,
+                avg_s81,
+                avg_m81 / avg_s81 / 1e6,
+                workers,
+                avg_m_mt,
+                avg_s_mt,
+                avg_m_mt / avg_s_mt / 1e9,
+                avg_lp,
+                avg_m_mt / rho_ref
+            );
+            (
+                format!("{avg_m4:.1}"),
+                format!("{avg_s4:.6}"),
+                format!("{avg_m81:.1}"),
+                format!("{avg_s81:.6}"),
+            )
+        } else {
+            println!(
+                "  {:12} ({:2}b) | 8W-ML-{}T: {:.3e} muls ({:.4}s, {:.2}B muls/s!) | active_L={:.0} | MT/rho={:.1}x",
+                curve.name,
+                bits,
+                workers,
+                avg_m_mt,
+                avg_s_mt,
+                avg_m_mt / avg_s_mt / 1e9,
+                avg_lp,
+                avg_m_mt / rho_ref
+            );
+            (
+                "null".to_string(),
+                "null".to_string(),
+                "null".to_string(),
+                "null".to_string(),
+            )
+        };
+
+        let (m0_json, s0_json) = if run_0lp {
             let avg_m0 = sum_muls_0lp / (reps as f64);
             let avg_s0 = sum_sec_0lp / (reps as f64);
             log_n_0lp.push(n_f.log2());
             log_muls_0lp.push(avg_m0.log2());
-            println!(
-                "  {:12} ({:2}b) | 4W: {:.3e} muls ({:.4}s, {:.2}M/s) | 8W: {:.3e} muls ({:.4}s, {:.2}M/s) | 0LP: {:.3e} ({:.4}s) | ratio 4W/rho={:.2}x",
-                curve.name,
-                bits,
-                avg_m4,
-                avg_s4,
-                avg_m4 / avg_s4 / 1e6,
-                avg_m8,
-                avg_s8,
-                avg_m8 / avg_s8 / 1e6,
-                avg_m0,
-                avg_s0,
-                avg_m4 / rho_ref
-            );
-            json_rows.push(format!(
-                "    {{\"curve\":\"{}\",\"bits\":{},\"p\":{},\"n\":{},\"reps\":{},\"fb_size\":{},\"lp_window\":{},\"active_lps\":{:.1},\"muls_4w\":{:.1},\"sec_4w\":{:.6},\"muls_8w\":{:.1},\"sec_8w\":{:.6},\"muls_0lp\":{:.1},\"sec_0lp\":{:.6},\"rho_ref_muls\":{:.1},\"cube_ref_n13\":{:.1}}}",
-                curve.name, bits, curve.p, curve.order_n, reps, fb_size, lp_window, avg_lp, avg_m4, avg_s4, avg_m8, avg_s8, avg_m0, avg_s0, rho_ref, cube_ref
-            ));
+            (format!("{avg_m0:.1}"), format!("{avg_s0:.6}"))
         } else {
-            println!(
-                "  {:12} ({:2}b) | 4W: {:.3e} muls ({:.4}s, {:.2}M/s) | 8W: {:.3e} muls ({:.4}s, {:.2}M/s) | active_L={:.0} | ratio 4W/rho={:.2}x",
-                curve.name,
-                bits,
-                avg_m4,
-                avg_s4,
-                avg_m4 / avg_s4 / 1e6,
-                avg_m8,
-                avg_s8,
-                avg_m8 / avg_s8 / 1e6,
-                avg_lp,
-                avg_m4 / rho_ref
-            );
-            json_rows.push(format!(
-                "    {{\"curve\":\"{}\",\"bits\":{},\"p\":{},\"n\":{},\"reps\":{},\"fb_size\":{},\"lp_window\":{},\"active_lps\":{:.1},\"muls_4w\":{:.1},\"sec_4w\":{:.6},\"muls_8w\":{:.1},\"sec_8w\":{:.6},\"muls_0lp\":null,\"sec_0lp\":null,\"rho_ref_muls\":{:.1},\"cube_ref_n13\":{:.1}}}",
-                curve.name, bits, curve.p, curve.order_n, reps, fb_size, lp_window, avg_lp, avg_m4, avg_s4, avg_m8, avg_s8, rho_ref, cube_ref
-            ));
-        }
+            ("null".to_string(), "null".to_string())
+        };
+
+        json_rows.push(format!(
+            "    {{\"curve\":\"{}\",\"bits\":{},\"p\":{},\"n\":{},\"reps\":{},\"fb_size\":{},\"lp_window\":{},\"active_lps\":{:.1},\"muls_4w_1t\":{},\"sec_4w_1t\":{},\"muls_8w_ml_1t\":{},\"sec_8w_ml_1t\":{},\"muls_8w_ml_mt\":{:.1},\"sec_8w_ml_mt\":{:.6},\"muls_0lp\":{},\"sec_0lp\":{},\"rho_ref_muls\":{:.1},\"cube_ref_n13\":{:.1}}}",
+            curve.name, bits, curve.p, curve.order_n, reps, fb_size, lp_window, avg_lp,
+            m4_json, s4_json, m81_json, s81_json, avg_m_mt, avg_s_mt, m0_json, s0_json, rho_ref, cube_ref
+        ));
     }
 
     let (alpha_4w, r2_4w) = ols_slope(&log_n_4w, &log_muls_4w);
-    let (alpha_8w, r2_8w) = ols_slope(&log_n_4w, &log_muls_8w);
+    let (alpha_8w_1t, r2_8w_1t) = ols_slope(&log_n_8w_1t, &log_muls_8w_1t);
+    let (alpha_8w_mt, r2_8w_mt) = ols_slope(&log_n_8w_mt, &log_muls_8w_mt);
     let (alpha_0lp, r2_0lp) = ols_slope(&log_n_0lp, &log_muls_0lp);
     println!(
-        "\nFitted Cold Exponents: 4W alpha={:.4} (R^2={:.4}), 8W alpha={:.4} (R^2={:.4}), 0LP alpha={:.4} (R^2={:.4})",
-        alpha_4w, r2_4w, alpha_8w, r2_8w, alpha_0lp, r2_0lp
+        "\nFitted Cold Exponents (|B|=8): 4W-1T alpha={:.4} (R^2={:.4}), 8W-ML-1T alpha={:.4} (R^2={:.4}), 8W-ML-{}T alpha={:.4} (R^2={:.4}), 0LP alpha={:.4} (R^2={:.4})",
+        alpha_4w, r2_4w, alpha_8w_1t, r2_8w_1t, workers, alpha_8w_mt, r2_8w_mt, alpha_0lp, r2_0lp
     );
 
     // Experiment 2: Multi-Target Shared-Reservoir Amortized Scaling (N = 1, 4, 16, 64 on 20-bit & 22-bit curves)
@@ -186,7 +224,7 @@ fn main() {
         b == 20 || b == 22
     }) {
         let n_f = curve.order_n as f64;
-        let fb_size = (n_f.powf(0.14).round() as usize).clamp(8, 32);
+        let fb_size = 8usize;
         let lp_window = (0.82 * n_f.sqrt()) as u64;
         let mut rng = SplitMix64::new(0x7777_1111_2026 ^ curve.p);
 
@@ -197,7 +235,6 @@ fn main() {
                     curve.mul(curve.gen_g, k)
                 })
                 .collect();
-            // Optimal K* = min(0.40*sqrt(n), max(sqrt(2*|B|*|L|), sqrt(0.41*N)*n^0.25))
             let l_est = 0.41 * n_f.sqrt();
             let k_min = (2.0 * (fb_size as f64) * l_est).sqrt();
             let k_opt = (0.41 * (num_t as f64)).sqrt() * n_f.powf(0.25);
@@ -258,11 +295,14 @@ fn main() {
     );
 
     let json = format!(
-        "{{\n  \"alpha_4w\": {:.6},\n  \"r2_4w\": {:.6},\n  \"alpha_8w\": {:.6},\n  \"r2_8w\": {:.6},\n  \"alpha_0lp\": {:.6},\n  \"r2_0lp\": {:.6},\n  \"coppersmith_s3\": {{\"beta_max\": {:.6}, \"beta_exist\": {:.6}, \"obstructed\": {}}},\n  \"cold_ladder\": [\n{}\n  ],\n  \"multitarget\": [\n{}\n  ],\n  \"vieta_pencil\": [\n{}\n  ]\n}}\n",
+        "{{\n  \"workers\": {},\n  \"alpha_4w_1t\": {:.6},\n  \"r2_4w_1t\": {:.6},\n  \"alpha_8w_ml_1t\": {:.6},\n  \"r2_8w_ml_1t\": {:.6},\n  \"alpha_8w_ml_mt\": {:.6},\n  \"r2_8w_ml_mt\": {:.6},\n  \"alpha_0lp\": {:.6},\n  \"r2_0lp\": {:.6},\n  \"coppersmith_s3\": {{\"beta_max\": {:.6}, \"beta_exist\": {:.6}, \"obstructed\": {}}},\n  \"cold_ladder\": [\n{}\n  ],\n  \"multitarget\": [\n{}\n  ],\n  \"vieta_pencil\": [\n{}\n  ]\n}}\n",
+        workers,
         alpha_4w,
         r2_4w,
-        alpha_8w,
-        r2_8w,
+        alpha_8w_1t,
+        r2_8w_1t,
+        alpha_8w_mt,
+        r2_8w_mt,
         alpha_0lp,
         r2_0lp,
         beta_cop,

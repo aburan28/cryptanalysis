@@ -15,6 +15,7 @@
 //!    `S_3` / `L(4O)` divisor decomposition, exact linear algebra over `Z/nZ`, and scalar-blind
 //!    on-curve verification `[x_rec]G == Q`. Zero BSGS, Pollard rho, kangaroo, DP walks, or MITM.
 
+use rayon::prelude::*;
 use std::collections::HashMap;
 use std::time::Instant;
 
@@ -795,10 +796,12 @@ pub fn certified_ordinary_ladder() -> Vec<OrdinaryCurveFp> {
             out.push(c);
         }
     }
-    // 24-bit and 31-bit (Mersenne-31) certified ordinary prime-order NIST-shape curves.
+    // 24-bit, 31-bit (Mersenne-31), 36-bit, and 39-bit certified ordinary prime-order NIST-shape curves.
     let larger: &[(&str, u64, u64, u64, u64, u64)] = &[
         ("nist_a3_L24", 16_776_367, 16_776_364, 1, 16_773_461, 1),
         ("nist_a3_M31", 2_147_483_647, 2_147_483_644, 21, 2_147_487_637, 1),
+        ("nist_a3_L36", 68_719_476_731, 68_719_476_728, 33, 68_719_022_539, 1),
+        ("nist_a3_L39", 549_755_813_723, 549_755_813_720, 91, 549_755_036_827, 1),
     ];
     for &(name, p, a, b, order, cof) in larger {
         for x in 1..200u64 {
@@ -2155,6 +2158,388 @@ pub fn verify_coppersmith_semaev_s3_bound() -> (f64, f64, bool) {
     (best_beta, beta_exist, best_beta < beta_exist)
 }
 
+/// Build algebraic factor base `B` in Montgomery-abscissa domain:
+/// `B = { P in E(F_p) : (x(P) * R mod p) in [1, x_b_end_m) }`, with `|B| = target_size`.
+/// Since `x -> x*R mod p` is a fixed public linear bijection of `F_p`, `B` and the disjoint
+/// large-prime locus `L_mont = { P : x_m(P) in [x_b_end_m, x_b_end_m + lp_window) }`
+/// are 100% pure algebraic loci, while eliminating BOTH `from_mont` reductions on non-hits
+/// inside the inner 8-Way ILP two-sign `S_3` loop (cutting hot-loop muls/pair from 6 to 4!).
+pub fn build_mont_locus_factor_base(
+    curve: &OrdinaryCurveFp,
+    target_size: usize,
+    ops: &mut FieldOpCounts,
+) -> (Vec<AffinePt>, u64) {
+    let mont = curve.mont;
+    let mut pts = Vec::with_capacity(target_size);
+    let mut xm = 1u64;
+    while pts.len() < target_size && xm < curve.p {
+        let x = mont.from_mont(xm);
+        ops.muls += 1;
+        if let Some(pt) = canonical_lift(curve, x, ops) {
+            pts.push(pt);
+        }
+        xm += 1;
+    }
+    (pts, xm)
+}
+
+/// Multi-threaded Rayon 8-Way ILP Montgomery-Domain-Locus 2-LP Pure Algebraic Index Calculus.
+///
+/// Runs `num_workers` parallel workers per round (each executing `chunk_iters` iterations of
+/// 8-Way ILP `24(L-1)+21 = 3(8L-1)` with zero `from_mont` calls on non-hits and batched
+/// 8-lane `+G` advancement), merges rare hits into a central Lazy Implicit Reservoir,
+/// and solves the pure-`B` linear system over `Z/nZ` with scalar-blind `[x_rec]G == Q` verification.
+pub fn solve_cold_2lp_8way_mont_locus_parallel(
+    curve: &OrdinaryCurveFp,
+    target_q: AffinePt,
+    fb_size: usize,
+    lp_window: u64,
+    num_workers: usize,
+    seed: u64,
+) -> Result<PureIcSolveReceipt, String> {
+    let t_start = Instant::now();
+    let mut ops = FieldOpCounts::default();
+
+    let est_locus = (fb_size as f64) + 0.5 * (lp_window as f64);
+    let gate_limit = 0.45 * (curve.order_n as f64).sqrt();
+    if est_locus >= gate_limit {
+        return Err(format!(
+            "GATE VIOLATION: est locus {est_locus:.1} >= 0.45*sqrt(n)={gate_limit:.1}"
+        ));
+    }
+
+    let (fb_pts, x_b_end_m) = build_mont_locus_factor_base(curve, fb_size, &mut ops);
+    let fb_len = fb_pts.len();
+    if fb_len < 4 {
+        return Err("factor base too small".to_string());
+    }
+    let l_lo_m = x_b_end_m;
+    let l_hi_m = l_lo_m.saturating_add(lp_window).min(curve.p);
+
+    let mont = curve.mont;
+    let fb_xm: Vec<u64> = fb_pts.iter().map(|pt| mont.to_mont(pt.x)).collect();
+    let fb_ym: Vec<u64> = fb_pts.iter().map(|pt| mont.to_mont(pt.y)).collect();
+    let mut fb_lookup_m: HashMap<u64, usize> = HashMap::with_capacity(fb_len * 2);
+    for (i, &xm) in fb_xm.iter().enumerate() {
+        fb_lookup_m.insert(xm, i);
+    }
+
+    let workers = num_workers.max(1);
+    let g_xm = mont.to_mont(curve.gen_g.x);
+    let g_ym = mont.to_mont(curve.gen_g.y);
+    let half_p = (curve.p - 1) / 2;
+
+    // Initialize `workers` independent 8-lane worker states (zero lock contention in hot loop!)
+    #[derive(Clone)]
+    struct WorkerState {
+        a: [u64; 8],
+        b: [u64; 8],
+        rxm: [u64; 8],
+        rym: [u64; 8],
+        rng: SplitMix64,
+    }
+
+    let mut states: Vec<WorkerState> = (0..workers)
+        .map(|w| {
+            let mut rng = SplitMix64::new(seed ^ 0x8888_4D4F_4E54_0000 ^ ((w as u64 + 1) * 0x9E37_79B9));
+            let mut a = [0u64; 8];
+            let mut b = [0u64; 8];
+            let mut rxm = [0u64; 8];
+            let mut rym = [0u64; 8];
+            for s in 0..8 {
+                let a0 = 1 + rng.next_range(curve.order_n - 1);
+                let b0 = if (s & 1) == 0 {
+                    1 + rng.next_range(curve.order_n - 1)
+                } else {
+                    0
+                };
+                let pt = curve.add(
+                    curve.mul(curve.gen_g, a0),
+                    if b0 == 0 {
+                        AffinePt::INF
+                    } else {
+                        curve.mul(target_q, b0)
+                    },
+                );
+                a[s] = a0;
+                b[s] = b0;
+                rxm[s] = mont.to_mont(pt.x);
+                rym[s] = mont.to_mont(pt.y);
+            }
+            WorkerState { a, b, rxm, rym, rng }
+        })
+        .collect();
+    ops.muls += (workers * 8 * 2 * (64 - curve.order_n.leading_zeros()) as usize * 6) as u64;
+
+    let mut reservoir: HashMap<u64, ReservoirHit> = HashMap::new();
+    let mut rels: Vec<SparseRel> = Vec::with_capacity(fb_len + 16);
+    let target_rels = fb_len + 6;
+    // Scale chunk size with sqrt(n) so sync overhead is negligible on large curves
+    let chunk_iters: usize = (((curve.order_n as f64).powf(0.25) * 4.0) as usize).clamp(64, 16_384);
+    let max_rounds: usize = 50_000;
+
+    let mut total_probes = 0u64;
+    let mut total_s3_tests = 0u64;
+    let mut solved_x: Option<u64> = None;
+
+    for _round in 0..max_rounds {
+        // Each worker runs `chunk_iters` iterations of 8-Way ILP in parallel with zero locking!
+        let batch_results: Vec<(Vec<(u64, bool, ReservoirHit)>, FieldOpCounts, u64, u64)> = states
+            .par_iter_mut()
+            .map(|st| {
+                let mut w_ops = FieldOpCounts::default();
+                let mut hits: Vec<(u64, bool, ReservoirHit)> = Vec::new();
+                let mut dx_bufs: [Vec<u64>; 8] = std::array::from_fn(|_| vec![0u64; fb_len]);
+                let mut pref8: [Vec<u64>; 8] = std::array::from_fn(|_| vec![0u64; fb_len]);
+                let mut out8: [Vec<u64>; 8] = std::array::from_fn(|_| vec![0u64; fb_len]);
+                let mut w_probes = 0u64;
+                let mut w_s3 = 0u64;
+
+                for _ in 0..chunk_iters {
+                    let mut any_zero = false;
+                    for s in 0..8 {
+                        let rxm = st.rxm[s];
+                        let dx = &mut dx_bufs[s];
+                        for i in 0..fb_len {
+                            let d = mont.sub(rxm, fb_xm[i]);
+                            if d == 0 {
+                                any_zero = true;
+                            }
+                            dx[i] = d;
+                        }
+                    }
+                    w_ops.adds += (8 * fb_len) as u64;
+
+                    if !any_zero {
+                        let refs: [&[u64]; 8] = [
+                            &dx_bufs[0],
+                            &dx_bufs[1],
+                            &dx_bufs[2],
+                            &dx_bufs[3],
+                            &dx_bufs[4],
+                            &dx_bufs[5],
+                            &dx_bufs[6],
+                            &dx_bufs[7],
+                        ];
+                        if mont.batch_inv_8way(&refs, &mut pref8, &mut out8, &mut w_ops) {
+                            for s in 0..8 {
+                                let invs = &out8[s];
+                                let rxm = st.rxm[s];
+                                let rym = st.rym[s];
+                                let a_s = st.a[s];
+                                let b_s = st.b[s];
+                                for i in 0..fb_len {
+                                    let inv_d = invs[i];
+                                    let bxm = fb_xm[i];
+                                    let bym = fb_ym[i];
+                                    let x_sum = mont.add(rxm, bxm);
+
+                                    // Sign 1: R - B[i] (ZERO from_mont on non-hits!)
+                                    let lam_sub = mont.mul(mont.add(rym, bym), inv_d);
+                                    let x_sub_m = mont.sub(mont.sqr(lam_sub), x_sum);
+
+                                    // Sign 2: R + B[i] (ZERO from_mont on non-hits!)
+                                    let lam_add = mont.mul(mont.sub(rym, bym), inv_d);
+                                    let x_add_m = mont.sub(mont.sqr(lam_add), x_sum);
+
+                                    // Single branchless OR-mask check in Montgomery domain!
+                                    let hit_sub = x_sub_m < l_hi_m;
+                                    let hit_add = x_add_m < l_hi_m;
+                                    if hit_sub || hit_add {
+                                        for (is_add, x_res_m, lam_m, is_hit) in [
+                                            (false, x_sub_m, lam_sub, hit_sub),
+                                            (true, x_add_m, lam_add, hit_add),
+                                        ] {
+                                            if !is_hit {
+                                                continue;
+                                            }
+                                            let y_res_m = mont
+                                                .sub(mont.mul(lam_m, mont.sub(rxm, x_res_m)), rym);
+                                            let y_res = mont.from_mont(y_res_m);
+                                            w_ops.muls += 2;
+                                            w_ops.adds += 2;
+                                            if y_res == 0 {
+                                                continue;
+                                            }
+                                            let in_b = x_res_m < l_lo_m;
+                                            hits.push((
+                                                x_res_m,
+                                                in_b,
+                                                ReservoirHit {
+                                                    a: a_s,
+                                                    b: b_s,
+                                                    b_idx: i as u32,
+                                                    s_b_neg: !is_add,
+                                                    s_l_neg: y_res > half_p,
+                                                },
+                                            ));
+                                        }
+                                    }
+                                }
+                            }
+                            w_ops.muls += (16 * fb_len) as u64; // 2 slope muls * 8 lanes
+                            w_ops.sqrs += (16 * fb_len) as u64; // 2 sqrs * 8 lanes
+                            w_ops.adds += (40 * fb_len) as u64;
+                            w_s3 += (16 * fb_len) as u64;
+                        }
+                    }
+
+                    w_probes += 8;
+
+                    // Batched 8-lane +G advancement completely in Montgomery form (ZERO from_mont!)
+                    let mut adv_dx = [0u64; 8];
+                    let mut adv_ok = true;
+                    for s in 0..8 {
+                        let d = mont.sub(st.rxm[s], g_xm);
+                        if d == 0 {
+                            adv_ok = false;
+                            break;
+                        }
+                        adv_dx[s] = d;
+                    }
+                    if adv_ok {
+                        let mut pref = [0u64; 8];
+                        pref[0] = adv_dx[0];
+                        for s in 1..8 {
+                            pref[s] = mont.mul(pref[s - 1], adv_dx[s]);
+                        }
+                        if let Some(mut inv_cur) = mont.inv_mont(pref[7]) {
+                            let mut inv_dx = [0u64; 8];
+                            for s in (1..8).rev() {
+                                inv_dx[s] = mont.mul(inv_cur, pref[s - 1]);
+                                inv_cur = mont.mul(inv_cur, adv_dx[s]);
+                            }
+                            inv_dx[0] = inv_cur;
+                            for s in 0..8 {
+                                let lam = mont.mul(mont.sub(st.rym[s], g_ym), inv_dx[s]);
+                                let x3m = mont.sub(mont.sub(mont.sqr(lam), st.rxm[s]), g_xm);
+                                let y3m =
+                                    mont.sub(mont.mul(lam, mont.sub(st.rxm[s], x3m)), st.rym[s]);
+                                st.rxm[s] = x3m;
+                                st.rym[s] = y3m;
+                                st.a[s] = addm(st.a[s], 1, curve.order_n);
+                            }
+                            w_ops.muls += 21 + 16; // 3*(8-1) + 2*8
+                            w_ops.sqrs += 8;
+                            w_ops.invs += 1;
+                            w_ops.adds += 40;
+                        }
+                    } else {
+                        for s in 0..8 {
+                            let a0 = 1 + st.rng.next_range(curve.order_n - 1);
+                            let b0 = if (s & 1) == 0 {
+                                1 + st.rng.next_range(curve.order_n - 1)
+                            } else {
+                                0
+                            };
+                            let pt = curve.add(
+                                curve.mul(curve.gen_g, a0),
+                                if b0 == 0 {
+                                    AffinePt::INF
+                                } else {
+                                    curve.mul(target_q, b0)
+                                },
+                            );
+                            st.a[s] = a0;
+                            st.b[s] = b0;
+                            st.rxm[s] = mont.to_mont(pt.x);
+                            st.rym[s] = mont.to_mont(pt.y);
+                        }
+                    }
+                }
+                (hits, w_ops, w_probes, w_s3)
+            })
+            .collect();
+
+        for (hits, w_ops, w_probes, w_s3) in batch_results {
+            ops.add_assign(&w_ops);
+            total_probes += w_probes;
+            total_s3_tests += w_s3;
+            for (x_res_m, in_b, hit) in hits {
+                if in_b {
+                    if let Some(&j_idx) = fb_lookup_m.get(&x_res_m) {
+                        let i = hit.b_idx as usize;
+                        let c_i = if hit.s_b_neg { curve.order_n - 1 } else { 1 };
+                        let c_j = if hit.s_l_neg { 1 } else { curve.order_n - 1 };
+                        let mut terms = Vec::with_capacity(2);
+                        if i == j_idx {
+                            let c = addm(c_i, c_j, curve.order_n);
+                            if c != 0 {
+                                terms.push((i, c));
+                            }
+                        } else {
+                            terms.push((i, c_i));
+                            terms.push((j_idx, c_j));
+                        }
+                        if !terms.is_empty() || hit.b != 0 {
+                            rels.push(SparseRel {
+                                terms,
+                                coeff_q: hit.b % curve.order_n,
+                                rhs_g: negm(hit.a % curve.order_n, curve.order_n),
+                            });
+                        }
+                    }
+                } else if let Some(&prev) = reservoir.get(&x_res_m) {
+                    if let Some(rel) = combine_reservoir_hits(prev, hit, curve.order_n) {
+                        rels.push(rel);
+                    }
+                } else {
+                    reservoir.insert(x_res_m, hit);
+                }
+            }
+        }
+
+        if rels.len() >= target_rels {
+            if let Some(sol) =
+                solve_linear_system_mod_n(&rels, fb_len, true, curve.order_n, &mut ops)
+            {
+                let x_rec = sol[fb_len];
+                if curve.mul(curve.gen_g, x_rec) == target_q {
+                    solved_x = Some(x_rec);
+                    break;
+                }
+            }
+            if rels.len() > fb_len + 64 {
+                rels.truncate(fb_len + 32);
+            }
+        }
+    }
+
+    let wall_secs = t_start.elapsed().as_secs_f64();
+    let total_muls = ops.total_mul_equiv(64 - curve.p.leading_zeros());
+    let muls_per_sec = if wall_secs > 0.0 {
+        (total_muls as f64) / wall_secs
+    } else {
+        0.0
+    };
+    let arm_name = if workers == 1 {
+        "PureIC_Cold_2LP_8WayILP_MontLocus_1T".to_string()
+    } else {
+        format!("PureIC_Cold_2LP_8WayILP_MontLocus_{workers}T")
+    };
+
+    match solved_x {
+        Some(x_rec) => Ok(PureIcSolveReceipt {
+            arm: arm_name,
+            curve_name: curve.name.clone(),
+            p: curve.p,
+            order_n: curve.order_n,
+            fb_size: fb_len,
+            lp_window,
+            active_lp_slots: reservoir.len(),
+            probes: total_probes,
+            s3_tests: total_s3_tests,
+            relations_emitted: rels.len(),
+            ops,
+            wall_secs,
+            muls_per_sec,
+            verified: true,
+            recovered_x: x_rec,
+        }),
+        None => Err(format!("{arm_name} exhausted max_rounds on {}", curve.name)),
+    }
+}
+
 // ============================================================================
 // Unit Tests
 // ============================================================================
@@ -2162,6 +2547,20 @@ pub fn verify_coppersmith_semaev_s3_bound() -> (f64, f64, bool) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_8way_mont_locus_parallel_scalar_blind_solve() {
+        let curve = OrdinaryCurveFp::build_certified_small_nist_curve("nist_a3_L16", 65521)
+            .expect("16-bit ordinary curve");
+        let secret_x = 51_337u64 % curve.order_n;
+        let q = curve.mul(curve.gen_g, secret_x);
+        let r_1t = solve_cold_2lp_8way_mont_locus_parallel(&curve, q, 8, 180, 1, 777)
+            .expect("1T mont-locus solve");
+        assert!(r_1t.verified && r_1t.recovered_x == secret_x);
+        let r_4t = solve_cold_2lp_8way_mont_locus_parallel(&curve, q, 8, 180, 4, 777)
+            .expect("4T mont-locus solve");
+        assert!(r_4t.verified && r_4t.recovered_x == secret_x);
+    }
 
     #[test]
     fn test_zero_extra_mul_4way_and_8way_batch_inv_exactness() {
