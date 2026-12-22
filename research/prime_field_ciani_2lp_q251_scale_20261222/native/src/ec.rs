@@ -129,15 +129,15 @@ impl CurveFq3 {
             if p == Pt3::Inf {
                 continue;
             }
-            // Baby steps: j * P for j in 0..m
+            // Baby steps: -j * P for j in 0..m
             let mut table: HashMap<Pt3, Vec<u64>> = HashMap::with_capacity(m as usize + 1);
             let mut cur = Pt3::Inf;
             for j in 0..m {
-                table.entry(cur).or_default().push(j);
+                table.entry(self.neg(cur)).or_default().push(j);
                 cur = self.add(cur, p, &mut c);
             }
-            let mp = self.neg(cur); // -m * P
-            // Giant steps: (lo + i*m) * P
+            let mp = cur; // +m * P
+            // Giant steps: (lo + i*m) * P == -j * P  =>  (lo + i*m + j) * P == O
             let mut giant = self.scalar_mul(p, lo, &mut c);
             let mut found = Vec::new();
             let max_i = span / m + 2;
