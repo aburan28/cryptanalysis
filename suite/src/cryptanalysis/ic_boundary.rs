@@ -3194,6 +3194,15 @@ impl CountedGroup for BinaryGroup<'_> {
         ops.adds += 1;
         self.0.add_abscissa_key(p, q)
     }
+    /// Increment 52: the López–Dahab ladder instead of the affine
+    /// double-and-add — the same logical op count (one double per bit
+    /// below the top, one add per set bit), but one inversion at the
+    /// final conversion instead of a Euclidean walk on every step.
+    fn mul(&self, ops: &mut GroupOps, p: FastPoint, k: u64) -> FastPoint {
+        ops.scalar_mults += 1;
+        self.0
+            .mul_laddered(p, k, &mut ops.doubles, &mut ops.adds)
+    }
     fn add_pairwise(
         &self,
         ops: &mut GroupOps,
