@@ -1,0 +1,172 @@
+schema: crypto.experiment/v1
+id: EXP-NON-SEMAEV-RR-VOLCANO-001
+experiment_tag: NON-SEMAEV-RR-VOLCANO-20261222
+version: 1
+title: "Non-Semaev Riemann-Roch osculating Pade section splitting L(d*O) and small-|D| volcano endomorphism coordinates vs m=5 Semaev MITM and Pollard rho"
+status: draft
+owner: antigravity
+created: "2026-12-22"
+tags:
+  - prime-field-ecdlp
+  - non-semaev
+  - riemann-roch-pade
+  - osculating-sections
+  - isogeny-volcano
+  - cm-endomorphism
+links:
+  protocol: research/prime_field_non_semaev_rr_volcano_20261222/PROTOCOL.md
+  results: research/prime_field_non_semaev_rr_volcano_20261222/REPORT.md
+  prs:
+    - isogeny-labs/cryptanalysis#3380
+    - isogeny-labs/cryptanalysis#3381
+    - isogeny-labs/cryptanalysis#3383
+question:
+  summary: >-
+    Can high-degree Riemann-Roch osculating / Pade section splitting in L(d*O) (d in {4, 5, 6, 8, 10})
+    constructed via O(d^3) F_p linear algebra and O(deg(g)^2 log |B|) subproduct-tree batch-GCD
+    splitting (zero Semaev summation polynomials), or small-|D| volcano-crater rational CM
+    endomorphism coordinates phi_D : E -> E (|D| in {7, 8, 11, 19} on j != 0, 1728 curves) via
+    phi_D-invariant factor-base column halving ({P, phi_D(P)}) or GLV-2D Kangaroo / volcano DP rho,
+    achieve sub-rho local scaling slope < 0.48 and beat cyclefree_pollard_rho in cold ops30 and
+    wall-clock ns/solve at 20-22 bits?
+  questions:
+    - id: Q1
+      text: "Does any RR osculating Pade (d, m_0) arm or phi_D-folded RR arm achieve local scaling slope < 0.48 AND beat cyclefree_pollard_rho in cold ops30 and wall ns/solve at 20-22 bits with 100% [x]G == Q?"
+    - id: Q2
+      text: "How does Pr[g_RR splits in B] compare against uniform random degree-(d-K) polynomials over F_p ((1/(d-K)!) * (|B|/p)^{d-K}), and does Hermite osculating contact m_0 >= 2 improve smoothness per field multiplication over m_0 = 1?"
+    - id: Q3
+      text: "Do explicit Velu + crater isomorphism endomorphisms phi_D (|D| in {7, 8, 11, 19}) halve required SparseEchelon rank to |B|/2 columns under {P, phi_D(P)} folding, and how do volcano DP rho and GLV-2D Kangaroo compare against cyclefree_pollard_rho on j != 0, 1728 curves?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Falsifier NOT triggered: every non-MITM RR Pade arm scales with exponent >= 1.0 (1 + (delta - 1)(1 - alpha)) and loses to engineered m=5 Semaev MITM (~0.60) and cyclefree_pollard_rho (~0.50) at 20-22 bits."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "RR Pade norm quotients exhibit an exact 2^delta * (r/p) curve-rationality splitting boost over uniform random degree-delta F_p polynomials while retaining the 1/delta! factorial penalty; m_0 >= 2 Hermite contact beats m_0 = 1 in relations per 10^6 field multiplications, ops30, and total_ns."
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: "phi_D-invariant factor bases {P, phi_D(P)} halve required SparseEchelon columns from |B| to |B|/2 (~2x fewer relations and cold ops30 vs unfolded RR), while ord_r(lambda) = Theta(r) prevents cross-orbit DP trail merging in volcano DP rho."
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-non-semaev-rr-volcano-20261222
+  frozen:
+    - path: research/prime_field_non_semaev_rr_volcano_20261222/PROTOCOL.md
+      sha256: 4993b49a48c7ab0b9988b6559802a553cb8baa875bbe20debfe31b72b34134b3
+    - path: research/prime_field_non_semaev_rr_volcano_20261222/PREDICTIONS.md
+      sha256: 99e232105cd6bf94b5da245415c60c81b270a80bd216739675f1bf8e5b0b10e0
+    - path: research/prime_field_non_semaev_rr_volcano_20261222/SEEDS.json
+      sha256: df069d7e254eddcfb82ebfc702f5c1ea1aa75ffd6f357edd12b061ed2f76d6f9
+paths:
+  root: research/prime_field_non_semaev_rr_volcano_20261222
+  out: research/prime_field_non_semaev_rr_volcano_20261222/results
+matrix:
+  axes:
+    bits: [16, 18, 20, 22]
+    family: [generic_rr_pade, volcano_d7, volcano_d8, volcano_d11, volcano_d19]
+    stream: [A, A_prime]
+  id_template: "b{{bits}}-{{family}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_non_semaev_rr_volcano_20261222/native/Cargo.toml]
+    timeout_s: 120
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_non_semaev_rr_volcano_20261222/lean, build]
+    timeout_s: 120
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_non_semaev_rr_volcano_20261222/native/target/release/non_semaev_rr_volcano
+      - --out
+      - research/prime_field_non_semaev_rr_volcano_20261222/results/measurements.json
+    timeout_s: 120
+    outputs:
+      - research/prime_field_non_semaev_rr_volcano_20261222/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.1
+metrics:
+  - id: exact-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of blind ECDLP solves satisfying [x]G == Q (required 1.0 across all blind solves)."
+    primary: true
+  - id: median-ops30
+    kind: counted
+    unit: fmul
+    description: "Median charged field operations (fp_mul + fp_sqr + fr_mul + 30*(fp_inv + fr_inv) + table_ops) per cold blind solve."
+    primary: true
+  - id: median-wall-ns
+    kind: timing
+    unit: ns
+    description: "Median cold wall-clock nanoseconds per blind solve."
+    primary: true
+  - id: local-slope-20-22
+    kind: derived
+    unit: exponent
+    description: "Local log-log scaling exponent log2(v22 / v20) / 2 from 20-bit to 22-bit primes."
+    primary: true
+  - id: rr-vs-unif-split-ratio
+    kind: derived
+    unit: ratio
+    description: "Ratio Pr[g_RR splits in B] / Pr[g_unif splits in B] across degree delta = d - K."
+    primary: false
+  - id: phi-folded-column-ratio
+    kind: derived
+    unit: ratio
+    description: "Ratio of SparseEchelon pivot columns required by phi_D-folded vs unfolded RR Pade (predicted 0.50)."
+    primary: false
+outcome:
+  decision_rules:
+    - id: FALSIFIER-SUB-RHO-NON-SEMAEV
+      about: [Q1]
+      when: "any RR osculating Pade (d, m_0) arm or phi_D-folded RR arm achieves local_slope_20_22 < 0.48 AND beats cyclefree_pollard_rho in cold median_ops30 AND median_wall_ns at 20-22 bits with exact_recovery_rate == 1.0"
+      verdict: "falsifier-triggered (non-Semaev RR Pade or volcano folding achieves sub-rho advantage)"
+    - id: OBSTRUCTION-CONFIRMED
+      about: [Q1, Q2, Q3]
+      when: "exact_recovery_rate == 1.0 across all blind solves, phi_D-folding halves echelon columns to |B|/2, m_0 >= 2 improves smoothness per field mul over m_0 = 1, and no non-Semaev RR or volcano arm triggers FALSIFIER-SUB-RHO-NON-SEMAEV"
+      verdict: "obstruction-confirmed (O(d^3) RR Pade eliminates Semaev polynomials with a 2^delta curve-rationality boost and phi_D halves echelon rank, but non-MITM splitting scales at exponent >= 1.0 >> 0.50 Pollard rho)"
+  invalidation:
+    - "Any blind solve failing [x]G == Q verification."
+    - "Any non-zero sorry or non-standard axiom in lean/NonSemaevRrVolcano.lean."
+  censoring:
+    - "Wall-clock timeout > 120 s on full measurement suite."
+reporting:
+  results_file: research/prime_field_non_semaev_rr_volcano_20261222/REPORT.md
+  required_artifacts:
+    - research/prime_field_non_semaev_rr_volcano_20261222/results/measurements.json
+    - research/prime_field_non_semaev_rr_volcano_20261222/REPORT.md
+    - research/prime_field_non_semaev_rr_volcano_20261222/REPORT.svg
+    - research/prime_field_non_semaev_rr_volcano_20261222/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: pending_measurement
+  note: "Frozen in Commit 1; populated with measured Commit 3 metrics after implementation and execution."
