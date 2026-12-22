@@ -36,10 +36,10 @@ Over any commutative ring / field $\mathbb{F}$:
 - **Subgroup exponent:** $k \in \{3, 4, 5\}$, so $|V| = 2^k \in \{8, 16, 32\}$.
 - **Coset definition:** generator $g = 3 \in \mathbb{F}_p^\times$, $\omega = 3^{(p-1)/2^k} \bmod p$ of exact order $2^k$, $V = \{g \cdot \omega^i \bmod p : 0 \le i < 2^k\}$, $c_V = g^{2^k} \bmod p$.
 - **Cells:** $2 \times 2 \times 3 = 12$ cells $(p, m, k)$.
-- **Instances per cell:** $10$ planted SAT targets + $10$ verified random UNSAT targets = $20$ targets/cell ($240$ total instances, $720$ exact `msolve` runs).
+- **Instances per cell:** $10$ planted SAT targets + $10$ checked random UNSAT targets = $20$ targets/cell ($240$ total instances, $720$ exact `msolve` runs).
 - **Target equation:** $e_1 - t = 0$ (i.e. $\sum_{i=1}^m x_i = t \bmod p$), identically passed as a degree-1 equation in all three arms.
   - Planted SAT targets: sample $m$ elements $x_1, \dots, x_m \in V$ deterministically from the frozen seed in `SEEDS.json`, set $t = \sum_{i=1}^m x_i \bmod p$.
-  - Verified UNSAT targets: sample $t \in \mathbb{F}_p$ deterministically and verify exhaustively against the exact set of all $\binom{|V|+m-1}{m}$ multiset sums $\sum_{i=1}^m v_i \bmod p$ that $t$ has zero solutions in $V^m$.
+  - Exhaustively checked UNSAT targets: sample $t \in \mathbb{F}_p$ deterministically and verify exhaustively against the exact set of all $\binom{|V|+m-1}{m}$ multiset sums $\sum_{i=1}^m v_i \bmod p$ that $t$ has zero solutions in $V^m$.
 - **Solver:** `/home/adamburan/.local/bin/msolve -v 2 -t 1 -f <input.ms>` (exact finite-field F4 over $\mathbb{F}_p$, single thread, DRL order).
 
 ### 3.2 Three Exact `msolve` Arms
