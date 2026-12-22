@@ -59,7 +59,7 @@ def pdf(path):
     for i,label in enumerate(['six point word','Hensel p² lift','ring addition','bucket compare']):
         x=43+i*142;c.roundRect(x,595,128,34,5,stroke=1,fill=0);c.drawCentredString(x+64,608,label)
         if i<3:c.line(x+128,612,x+142,612)
-    c.setFont('Helvetica-Bold',10);c.drawString(42,566,'r');c.drawString(113,566,'N');c.drawString(145,566,'mod-p support');c.drawString(275,566,'p² lower-upper');c.drawString(415,566,'triple keys')
+    c.setFont('Helvetica-Bold',10);c.drawString(42,566,'r');c.drawString(113,566,'N');c.drawString(145,566,'mod-p support');c.drawString(275,566,'p² lower-upper');c.drawString(415,566,'triple entries')
     c.setFont('Helvetica',10)
     for i,row in enumerate(ROWS):
         y=548-i*20;c.drawString(42,y,f"{row['r']:,}");c.drawString(113,y,str(row['n']));c.drawString(145,y,f"{row['support']:,}");c.drawString(275,y,f"{row['accepted']}-{row['upper']}");
@@ -71,7 +71,7 @@ def pdf(path):
     lines=[
       'Measured: all six words, base rejection/root recovery, Fp and ring M/S/A/I, censored branches.',
       'Largest rung: 2 certified source points; at most 4 after granting both censored words success.',
-      'Explicit 3+3 table: C(N,3) = Theta(N^3) keys and scans; N = Theta(r^1/3) gives Theta(r).',
+      'Explicit 3+3 table: C(N,3) = Theta(N^3) entries and scans; N = Theta(r^1/3) gives Theta(r).',
       'Peak process RSS: 81,346,560 bytes. Rank, descent and verification remain unmeasured.',
       'No held-out target log or attack performance claim. Full cube-root objective remains open.'
     ]
