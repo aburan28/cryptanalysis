@@ -27,17 +27,155 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T2103Z-lowdeg-query-lb-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "f2_low_d_trace_primes",
+      "points": [
+        {
+          "commit": "9efe97290584",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T2103Z-lowdeg-query-lb-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NOT FALSIFIED: exact d_RR=r, deg_uni=m-1, 0 annihilators (D=1..16), 0 trace syzygies (D<=8), lattice |z|<3.0 vs planted z<-21; Lean 4 0 sorry [propext, Quot.sound].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp-lowdeg-query-lb",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2.82,
+      "latest": 2.82,
+      "latest_derived": {},
+      "metric": "max_abs_lattice_z_2d",
+      "points": [
+        {
+          "commit": "9efe97290584",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 5,
+          "record": "20261222T2103Z-lowdeg-query-lb-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NOT FALSIFIED: exact d_RR=r, deg_uni=m-1, 0 annihilators (D=1..16), 0 trace syzygies (D<=8), lattice |z|<3.0 vs planted z<-21; Lean 4 0 sorry [propext, Quot.sound].",
+          "value": 2.82
+        }
+      ],
+      "problem": "ecdlp-lowdeg-query-lb",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.12,
+      "latest": 2.12,
+      "latest_derived": {},
+      "metric": "max_abs_lattice_z_3d",
+      "points": [
+        {
+          "commit": "9efe97290584",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 5,
+          "record": "20261222T2103Z-lowdeg-query-lb-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NOT FALSIFIED: exact d_RR=r, deg_uni=m-1, 0 annihilators (D=1..16), 0 trace syzygies (D<=8), lattice |z|<3.0 vs planted z<-21; Lean 4 0 sorry [propext, Quot.sound].",
+          "value": 2.12
+        }
+      ],
+      "problem": "ecdlp-lowdeg-query-lb",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "max_abs_trace_z_d_le_4",
+      "points": [
+        {
+          "commit": "9efe97290584",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T2103Z-lowdeg-query-lb-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NOT FALSIFIED: exact d_RR=r, deg_uni=m-1, 0 annihilators (D=1..16), 0 trace syzygies (D<=8), lattice |z|<3.0 vs planted z<-21; Lean 4 0 sorry [propext, Quot.sound].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp-lowdeg-query-lb",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "max_annihilator_dim_d1_16",
+      "points": [
+        {
+          "commit": "9efe97290584",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 5,
+          "record": "20261222T2103Z-lowdeg-query-lb-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NOT FALSIFIED: exact d_RR=r, deg_uni=m-1, 0 annihilators (D=1..16), 0 trace syzygies (D<=8), lattice |z|<3.0 vs planted z<-21; Lean 4 0 sorry [propext, Quot.sound].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp-lowdeg-query-lb",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "min_biv_drr_over_r",
+      "points": [
+        {
+          "commit": "9efe97290584",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4,
+          "record": "20261222T2103Z-lowdeg-query-lb-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NOT FALSIFIED: exact d_RR=r, deg_uni=m-1, 0 annihilators (D=1..16), 0 trace syzygies (D<=8), lattice |z|<3.0 vs planted z<-21; Lean 4 0 sorry [propext, Quot.sound].",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp-lowdeg-query-lb",
+      "unit": "ratio"
+    },
     {
       "better": "lower",
       "first": 8.976,
