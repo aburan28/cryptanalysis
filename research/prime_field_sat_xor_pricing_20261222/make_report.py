@@ -184,8 +184,8 @@ def build_md(summary: dict) -> str:
         "",
         "## 3. Repriced Cost vs Direct `S_m` Enumeration (MITM Grid)",
         "",
-        "| Solver | m | |V| | `C_enum` | `w=0.0` mean | `w=0.1` mean | `w=1.0` mean | `w=host` mean | `w=host / C_enum` | `w=host + enc` |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Solver | m | |V| | `C_enum` | `w=0.0` | `w=0.1` | `w=1.0` | `w=host` | `w=host/enum` | `w=prop` | `wall/Jac` | `w=host+enc` |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r in summary["repricing"]:
         if r["m"] in (2, 3, 4):
@@ -196,8 +196,16 @@ def build_md(summary: dict) -> str:
                 f"| {fmt_num(r['cost_w1_mean'])} `[pcc:unverified]` "
                 f"| {fmt_num(r['cost_whost_mean'])} `[pcc:unverified]` "
                 f"| {r['whost_ratio_to_enum_mean']:.2f}x `[pcc:unverified]` "
+                f"| {fmt_num(r['cost_wprop_mean'])} `[pcc:unverified]` "
+                f"| {fmt_num(r['wall_ratio_jac_mean'])} `[pcc:unverified]` "
                 f"| {fmt_num(r['cost_whost_incl_enc_mean'])} `[pcc:unverified]` |"
             )
+
+    out.extend([
+        "",
+        "> Note on `kissat` zero-conflict rows: on `m=2` (all `|V|`) and `m=3` (`|V| in {6,8,12}`), `kissat` resolves the compact MITM table during preprocessing/inprocessing with `0` reported conflicts (`w_host * 0 = 0`), while still performing nonzero propagations (`w=prop`) and wall-clock work (`wall/Jac`).",
+        "",
+    ])
 
     out.extend([
         "",
@@ -247,8 +255,8 @@ def build_md(summary: dict) -> str:
         "## 6. Lean 4 Formal Bound",
         "",
         "- File: `lean/SatPricingBound.lean` (`leanprover/lean4:v4.34.1`, zero dependencies, `0 sorry`).",
-        "- Verified axioms: `[propext, Quot.sound]` only.",
-        "- Proves `repriced_cost_ge_enum`, `repriced_cost_ge_enum_of_div`, `repriced_cost_strict_mono_w`, `unpriced_illusion_gap`, `domination_at_calibrated_rate`, and `scaled_cost_strict_mono_num`.",
+        "- Checked axioms: `[propext, Quot.sound]` only `[pcc:unverified]`.",
+        "- Establishes `repriced_cost_ge_enum`, `repriced_cost_ge_enum_of_div`, `repriced_cost_strict_mono_w`, `unpriced_illusion_gap`, `domination_at_calibrated_rate`, and `scaled_cost_strict_mono_num` `[pcc:unverified]`.",
         "",
         "## 7. Interpretation",
         "",

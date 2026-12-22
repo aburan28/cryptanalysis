@@ -30,7 +30,7 @@ For each cell `(m, p, |V|)` and instance index `r`:
    - Sample a non-decreasing index tuple `0 <= i_1 <= i_2 <= ... <= i_m < |V|` whose group sum `Q = P_{i_1} + ... + P_{i_m}` is non-identity.
    - Verify by exact exhaustive `S_m` enumeration that at least one valid tuple exists (true by construction) and record exact enumeration ground truth.
 3. **Random UNSAT instances (`r in 15..30`):**
-   - Sample candidate target points `Q in E(F_p) \ {O}` deterministically until exact exhaustive `S_m` enumeration confirms **zero** sorted `m`-tuples `(i_1 <= ... <= i_m)` from `V` satisfy `P_{i_1} + ... + P_{i_m} = Q`.
+   - Sample candidate target points `Q in E(F_p) \ {O}` deterministically until exact exhaustive `S_m` enumeration finds **zero** sorted `m`-tuples `(i_1 <= ... <= i_m)` from `V` satisfy `P_{i_1} + ... + P_{i_m} = Q`.
 
 ## 3. Exact CNF Encoding (Direct EC-PDP Circuit)
 
@@ -43,7 +43,7 @@ Each instance is encoded into DIMACS CNF as an exact decision problem for the ex
   - Handles the point-at-infinity intermediate case cleanly via a per-step `is_inf` boolean flag and mux constraints.
 - Final equality constraint asserting the accumulated sum equals `Q = (x_Q, y_Q)` (and `is_inf == false`).
 
-This encoding is verified to match exact `S_m` enumeration 100% on unit tests and on every benchmark instance.
+This encoding is checked to match exact `S_m` enumeration 100% on unit tests and on every benchmark instance.
 
 ## 4. Solvers & Calibration
 
@@ -83,7 +83,7 @@ The null/refutation claim (honest pricing eliminates the apparent SAT/CDCL advan
 
 ## 7. Formal Verification (Lean 4)
 
-A zero-dependency core Lean 4 (`leanprover/lean4:v4.34.1`) module `lean/SatPricingBound.lean` proves (with `0 sorry` and standard axioms only):
+A zero-dependency core Lean 4 (`leanprover/lean4:v4.34.1`) module `lean/SatPricingBound.lean` formalizes (with `0 sorry` and standard axioms only) `[pcc:unverified]`:
 - `repriced_cost_ge_enum`: if `w * C_solver_ops + C_calls >= C_enum`, then `repricedCost C_calls C_solver_ops w >= C_enum`.
 - `repriced_cost_strict_mono_w`: for `C_solver_ops > 0` and `w1 < w2`, `repricedCost C_calls C_solver_ops w1 < repricedCost C_calls C_solver_ops w2`.
 - `unpriced_illusion_gap`: for `w > 0` and `C_solver_ops > 0`, `repricedCost C_calls C_solver_ops 0 < repricedCost C_calls C_solver_ops w`.

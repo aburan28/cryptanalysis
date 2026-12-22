@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0745Z-sat-xor-pdp-pricing-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -10180,6 +10180,202 @@
       ],
       "problem": "kernel:s4-grid-profile-fp23-w20",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.91,
+      "latest": 1.91,
+      "latest_derived": {},
+      "metric": "cadical_alpha_m3",
+      "points": [
+        {
+          "commit": "dbeb678a23ba",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 360,
+          "record": "20261222T0745Z-sat-xor-pdp-pricing-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.695,
+            2.121
+          ],
+          "summary": "SAT-XOR-PDP-PRICING-20261222: cost_falsifier=False (host-calibrated repricing dominates direct S_m enum on all |V|>=12 m in {3,4} cells with nonzero conflicts), alpha_falsifier=True on cadical m=4 MITM table (2.343 [2.129,2.544] vs 3). 2160/2160 MITM parity, 35/35 solved bitblast parity, 85/96 msolve solved (11 timeouts). Lean 4 0 sorry [propext, Quot.sound]. [pcc:unverified]",
+          "value": 1.91
+        }
+      ],
+      "problem": "kernel:sat_xor_pdp_pricing",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.343,
+      "latest": 2.343,
+      "latest_derived": {},
+      "metric": "cadical_alpha_m4",
+      "points": [
+        {
+          "commit": "dbeb678a23ba",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 360,
+          "record": "20261222T0745Z-sat-xor-pdp-pricing-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            2.129,
+            2.544
+          ],
+          "summary": "SAT-XOR-PDP-PRICING-20261222: cost_falsifier=False (host-calibrated repricing dominates direct S_m enum on all |V|>=12 m in {3,4} cells with nonzero conflicts), alpha_falsifier=True on cadical m=4 MITM table (2.343 [2.129,2.544] vs 3). 2160/2160 MITM parity, 35/35 solved bitblast parity, 85/96 msolve solved (11 timeouts). Lean 4 0 sorry [propext, Quot.sound]. [pcc:unverified]",
+          "value": 2.343
+        }
+      ],
+      "problem": "kernel:sat_xor_pdp_pricing",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 523.4,
+      "latest": 523.4,
+      "latest_derived": {},
+      "metric": "cadical_gae_per_conflict_jac",
+      "points": [
+        {
+          "commit": "dbeb678a23ba",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0745Z-sat-xor-pdp-pricing-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SAT-XOR-PDP-PRICING-20261222: cost_falsifier=False (host-calibrated repricing dominates direct S_m enum on all |V|>=12 m in {3,4} cells with nonzero conflicts), alpha_falsifier=True on cadical m=4 MITM table (2.343 [2.129,2.544] vs 3). 2160/2160 MITM parity, 35/35 solved bitblast parity, 85/96 msolve solved (11 timeouts). Lean 4 0 sorry [propext, Quot.sound]. [pcc:unverified]",
+          "value": 523.4
+        }
+      ],
+      "problem": "kernel:sat_xor_pdp_pricing",
+      "unit": "gae"
+    },
+    {
+      "better": "lower",
+      "first": 2.196,
+      "latest": 2.196,
+      "latest_derived": {},
+      "metric": "kissat_alpha_m3",
+      "points": [
+        {
+          "commit": "dbeb678a23ba",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 360,
+          "record": "20261222T0745Z-sat-xor-pdp-pricing-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.766,
+            2.636
+          ],
+          "summary": "SAT-XOR-PDP-PRICING-20261222: cost_falsifier=False (host-calibrated repricing dominates direct S_m enum on all |V|>=12 m in {3,4} cells with nonzero conflicts), alpha_falsifier=True on cadical m=4 MITM table (2.343 [2.129,2.544] vs 3). 2160/2160 MITM parity, 35/35 solved bitblast parity, 85/96 msolve solved (11 timeouts). Lean 4 0 sorry [propext, Quot.sound]. [pcc:unverified]",
+          "value": 2.196
+        }
+      ],
+      "problem": "kernel:sat_xor_pdp_pricing",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 5.441,
+      "latest": 5.441,
+      "latest_derived": {},
+      "metric": "kissat_alpha_m4",
+      "points": [
+        {
+          "commit": "dbeb678a23ba",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 360,
+          "record": "20261222T0745Z-sat-xor-pdp-pricing-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            4.981,
+            5.874
+          ],
+          "summary": "SAT-XOR-PDP-PRICING-20261222: cost_falsifier=False (host-calibrated repricing dominates direct S_m enum on all |V|>=12 m in {3,4} cells with nonzero conflicts), alpha_falsifier=True on cadical m=4 MITM table (2.343 [2.129,2.544] vs 3). 2160/2160 MITM parity, 35/35 solved bitblast parity, 85/96 msolve solved (11 timeouts). Lean 4 0 sorry [propext, Quot.sound]. [pcc:unverified]",
+          "value": 5.441
+        }
+      ],
+      "problem": "kernel:sat_xor_pdp_pricing",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 4014.4,
+      "latest": 4014.4,
+      "latest_derived": {},
+      "metric": "kissat_gae_per_conflict_jac",
+      "points": [
+        {
+          "commit": "dbeb678a23ba",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0745Z-sat-xor-pdp-pricing-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SAT-XOR-PDP-PRICING-20261222: cost_falsifier=False (host-calibrated repricing dominates direct S_m enum on all |V|>=12 m in {3,4} cells with nonzero conflicts), alpha_falsifier=True on cadical m=4 MITM table (2.343 [2.129,2.544] vs 3). 2160/2160 MITM parity, 35/35 solved bitblast parity, 85/96 msolve solved (11 timeouts). Lean 4 0 sorry [propext, Quot.sound]. [pcc:unverified]",
+          "value": 4014.4
+        }
+      ],
+      "problem": "kernel:sat_xor_pdp_pricing",
+      "unit": "gae"
+    },
+    {
+      "better": "lower",
+      "first": 73.51,
+      "latest": 73.51,
+      "latest_derived": {},
+      "metric": "ns_per_ec_add_affine",
+      "points": [
+        {
+          "commit": "dbeb678a23ba",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0745Z-sat-xor-pdp-pricing-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SAT-XOR-PDP-PRICING-20261222: cost_falsifier=False (host-calibrated repricing dominates direct S_m enum on all |V|>=12 m in {3,4} cells with nonzero conflicts), alpha_falsifier=True on cadical m=4 MITM table (2.343 [2.129,2.544] vs 3). 2160/2160 MITM parity, 35/35 solved bitblast parity, 85/96 msolve solved (11 timeouts). Lean 4 0 sorry [propext, Quot.sound]. [pcc:unverified]",
+          "value": 73.51
+        }
+      ],
+      "problem": "kernel:sat_xor_pdp_pricing",
+      "unit": "ns_per_gae"
+    },
+    {
+      "better": "lower",
+      "first": 28.24,
+      "latest": 28.24,
+      "latest_derived": {},
+      "metric": "ns_per_ec_add_jacobian",
+      "points": [
+        {
+          "commit": "dbeb678a23ba",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0745Z-sat-xor-pdp-pricing-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SAT-XOR-PDP-PRICING-20261222: cost_falsifier=False (host-calibrated repricing dominates direct S_m enum on all |V|>=12 m in {3,4} cells with nonzero conflicts), alpha_falsifier=True on cadical m=4 MITM table (2.343 [2.129,2.544] vs 3). 2160/2160 MITM parity, 35/35 solved bitblast parity, 85/96 msolve solved (11 timeouts). Lean 4 0 sorry [propext, Quot.sound]. [pcc:unverified]",
+          "value": 28.24
+        }
+      ],
+      "problem": "kernel:sat_xor_pdp_pricing",
+      "unit": "ns_per_gae"
     },
     {
       "better": "lower",

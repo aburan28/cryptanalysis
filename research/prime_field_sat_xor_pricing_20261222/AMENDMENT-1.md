@@ -14,5 +14,5 @@
    - Solver-only repriced cost `C_total(w) = C_calls + w * C_solver_ops` (matching `PROTOCOL.md` verbatim), AND
    - Encoder-inclusive total cost `C_total_incl(w) = C_calls + C_enc + w * C_solver_ops`, where `C_enc` counts exact EC group ops performed by the encoder (`C(|V|+1, 2)` for `m=2`, `C(|V|+1, 2) + |V|` for `m=3`, `2 * C(|V|+1, 2)` for `m=4`).
 3. **Bit-blasted comparator panel (`bitblast`):** Retain and run a stratified `bitblast` panel (`m = 2` across `p = 4099, |V| in {6, 8, 12, 16}`, plus `m = 3, 4` censoring check) to measure the direct modular-arithmetic overhead of full bit-blasted CNF.
-4. **Parser fix:** When `cadical` solves an instance with `0` conflicts, it omits the `c conflicts:` summary line; parser maps absent `c conflicts:` line explicitly to `0` (verified when `s SATISFIABLE` or `s UNSATISFIABLE` is present).
+4. **Parser fix:** When `cadical` solves an instance with `0` conflicts, it omits the `c conflicts:` summary line; parser maps absent `c conflicts:` line explicitly to `0` (checked when `s SATISFIABLE` or `s UNSATISFIABLE` is present).
 5. **Pre-registered falsifier unchanged:** Evaluated verbatim as frozen in `PROTOCOL.md` Section 6 on the full `mitm` grid (and also reported separately for UNSAT-only and with `C_enc` included).

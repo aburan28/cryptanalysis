@@ -1151,7 +1151,9 @@ pub fn encode_pdp_msolve(
         let xv = format!("x{}", k);
         let yv = format!("y{}", k);
         eqs.push(format_poly(&xv, &vanish));
-        eqs.push(format!("{} - ({})", yv, format_poly(&xv, &y_interp)));
+        // msolve does not support `-(...)` parentheses; negate coefficients explicitly.
+        let neg_y_interp: Vec<u64> = y_interp.iter().map(|&c| fp.neg(c)).collect();
+        eqs.push(format!("{} + {}", yv, format_poly(&xv, &neg_y_interp)));
     }
 
     let mut px = "x1".to_string();
@@ -1165,10 +1167,14 @@ pub fn encode_pdp_msolve(
         } else {
             (target.0.to_string(), target.1.to_string())
         };
-        // Slope equation for distinct x (generic chord)
-        eqs.push(format!("{}*({} - {}) - ({} - {})", lv, qx, px, qy, py));
-        eqs.push(format!("{}^2 - {} - {} - ({})", lv, px, qx, rx));
-        eqs.push(format!("{}*({} - ({})) - {} - ({})", lv, px, rx, py, ry));
+        // Slope equation for distinct x (generic chord), coefficient first for msolve
+        eqs.push(format!("{}*{} - {}*{} - {} + {}", lv, qx, lv, px, qy, py));
+        eqs.push(format!("{}^2 - {} - {} - {}", lv, px, qx, rx));
+        if k + 1 < m {
+            eqs.push(format!("{}*{} - {}*{} - {} - {}", lv, px, lv, rx, py, ry));
+        } else {
+            eqs.push(format!("{}*{} - {}*{} - {} - {}", lv, px, rx, lv, py, ry));
+        }
         px = rx;
         py = ry;
     }
