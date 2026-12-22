@@ -49,7 +49,7 @@ def rho32(row, target, tid):
             return negate(P, F), (-u) % r, (-v) % r
         return st
 
-    for retry in range(128):
+    for retry in range(1024):
         jumps = []
         for j in range(32):
             du = screen.H(f'rho32/a/{p}/{tid}/{retry}/{j}') % r
