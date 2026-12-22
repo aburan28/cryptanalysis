@@ -1,0 +1,153 @@
+{
+  "branch": "codex/prime-m6-split-line-pencil-20261222",
+  "closed_utc": null,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_split_line_pencil_20261222/probe.py",
+        "--phase",
+        "holdout"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T19:52:16+00:00",
+      "wall_s": 1.455
+    }
+  ],
+  "commit": "7c91f2437821fa610eb991d916694b5efc9991ef",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T19:52:05+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_split_line_pencil_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1952Z-prime-m6-split-line-pencil-holdout",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "six_support_structured_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 11278.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "full_hits_structured_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 29.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "one_row_fp_ops_structured_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4083956.356900343
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p_rel_structured_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.017640866495336385
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "six_support_random_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 12235.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "full_hits_random_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 22.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "one_row_fp_ops_random_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 868562.9500102166
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p_rel_random_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.019137790527614884
+    }
+  ],
+  "problem": "prime-m6-split-line-pencil",
+  "raw": [
+    {
+      "bytes": 892545,
+      "path": "research/prime_m6_split_line_pencil_20261222/candidate-holdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/34/3442a1b2fe5c8504db3e5c5fd5b23ef8e193aa26c54afe966cbfec59c14c3b61",
+      "sha256": "3442a1b2fe5c8504db3e5c5fd5b23ef8e193aa26c54afe966cbfec59c14c3b61",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-split-line-pencil-holdout",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}
