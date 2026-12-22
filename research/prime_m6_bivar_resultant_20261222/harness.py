@@ -254,6 +254,19 @@ def s4(F, u, v, w, a, b):
     return poly_sub(F, poly_mul(F, C, C), poly_mul(F, D, E))
 
 
+def s4_formal(F, u, v, w, a, b):
+    """Fixed-degree S4 polynomial; preserve projective factors on degree drops."""
+    A = s3_constant(F, u, v, a, b)
+    B = s3_variable(F, w, a, b)
+    C = poly_sub(F, poly_scale(F, B[0], A[2][0]),
+                 poly_scale(F, B[2], A[0][0]))
+    D = poly_sub(F, poly_scale(F, B[1], A[2][0]),
+                 poly_scale(F, B[2], A[1][0]))
+    E = poly_sub(F, poly_scale(F, B[0], A[1][0]),
+                 poly_scale(F, B[1], A[0][0]))
+    return poly_sub(F, poly_mul(F, C, C), poly_mul(F, D, E))
+
+
 def resultant(F, A, B):
     A = list(A)
     B = list(B)
@@ -294,6 +307,40 @@ def resultant(F, A, B):
                 continue
             factor = F.mul(rows[i][k], inverse)
             for j in range(k+1,size):
+                rows[i][j] = F.sub(rows[i][j], F.mul(factor, rows[k][j]))
+    return det
+
+
+def resultant_fixed4(F, A, B):
+    """Formal quartic resultant, including specialized leading-degree drops."""
+    assert len(A) <= 5 and len(B) <= 5
+    A = (list(A) + [0]*5)[:5][::-1]
+    B = (list(B) + [0]*5)[:5][::-1]
+    rows = []
+    for i in range(4):
+        row = [0]*8
+        row[i:i+5] = A
+        rows.append(row)
+    for i in range(4):
+        row = [0]*8
+        row[i:i+5] = B
+        rows.append(row)
+    det = 1
+    for k in range(8):
+        pivot = next((i for i in range(k,8) if rows[i][k]), None)
+        if pivot is None:
+            return 0
+        if pivot != k:
+            rows[k], rows[pivot] = rows[pivot], rows[k]
+            det = F.sub(0, det)
+        value = rows[k][k]
+        det = F.mul(det, value)
+        inverse = F.inv(value)
+        for i in range(k+1,8):
+            if not rows[i][k]:
+                continue
+            factor = F.mul(rows[i][k], inverse)
+            for j in range(k+1,8):
                 rows[i][j] = F.sub(rows[i][j], F.mul(factor, rows[k][j]))
     return det
 
@@ -427,14 +474,14 @@ def lagrange_basis(F):
 
 
 def s6_value(F, a, b, x, y, jkl, rx):
-    A = s4(F, x, y, jkl[0], a, b)
-    B = s4(F, jkl[1], jkl[2], rx, a, b)
-    return resultant(F, A, B)
+    A = s4_formal(F, x, y, jkl[0], a, b)
+    B = s4_formal(F, jkl[1], jkl[2], rx, a, b)
+    return resultant_fixed4(F, A, B)
 
 
 def interpolate_h(F, a, b, jkl, rx, basis):
-    B = s4(F, jkl[1], jkl[2], rx, a, b)
-    values = [[resultant(F, s4(F, x, y, jkl[0], a, b), B)
+    B = s4_formal(F, jkl[1], jkl[2], rx, a, b)
+    values = [[resultant_fixed4(F, s4_formal(F, x, y, jkl[0], a, b), B)
                for y in range(17)] for x in range(17)]
     # Tensor interpolation: H(X,Y) = sum_i,j H(i,j)L_i(X)L_j(Y).
     temp = [[0]*17 for _ in range(17)]
@@ -453,7 +500,7 @@ def interpolate_h(F, a, b, jkl, rx, basis):
             coeff[k][ell] = v
     for x, y in ((17,18),(18,17),(19,20),(20,19)):
         v = poly_eval(F, [poly_eval(F, row, y) for row in coeff], x)
-        assert v == resultant(F, s4(F, x, y, jkl[0], a, b), B)
+        assert v == resultant_fixed4(F, s4_formal(F, x, y, jkl[0], a, b), B)
     return coeff
 
 
