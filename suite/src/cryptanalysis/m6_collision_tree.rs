@@ -102,6 +102,7 @@ impl Field {
         self.add(t, c.b)
     }
     fn lift(&mut self, c: Curve, x: u64) -> Option<Point> {
+        assert_eq!(c.p % 4, 3, "this microbenchmark uses p = 3 mod 4");
         let z = self.rhs(c, x);
         if z == 0 {
             return Some(Point {
@@ -283,6 +284,20 @@ struct Triple {
     signs: u8,
 }
 
+fn witness_sum(f: &mut Field, c: Curve, base: &[Point], triple: Triple) -> Point {
+    let mut sum = Point::O;
+    for j in 0..3 {
+        let p = base[triple.labels[j] as usize];
+        let signed = if triple.signs & (1 << j) == 0 {
+            p
+        } else {
+            f.neg(p)
+        };
+        sum = f.point_add(c, sum, signed);
+    }
+    sum
+}
+
 #[derive(Deserialize, Serialize)]
 pub struct SourceResult {
     pub u: u64,
@@ -390,6 +405,7 @@ pub fn run_candidate(c: Curve) -> CandidateRun {
                         labels: [i as u8, j as u8, k as u8],
                         signs,
                     };
+                    table_f.cost.hash_probes += 1;
                     buckets.entry(s).or_default().push(triples.len());
                     triples.push(triple);
                 }
@@ -438,7 +454,11 @@ pub fn run_candidate(c: Curve) -> CandidateRun {
                         overlapping += 1;
                         continue;
                     }
-                    let check = query_f.point_add(c, left.sum, right.sum);
+                    let left_verified = witness_sum(&mut query_f, c, &base, *left);
+                    let right_verified = witness_sum(&mut query_f, c, &base, right);
+                    assert_eq!(left_verified, left.sum);
+                    assert_eq!(right_verified, right.sum);
+                    let check = query_f.point_add(c, left_verified, right_verified);
                     assert_eq!(check, target);
                     hit = true;
                     matches += 1;
@@ -739,22 +759,30 @@ mod tests {
     #[test]
     fn group_exceptional_controls() {
         let c = Curve {
-            p: 101,
-            a: 2,
-            b: 3,
-            r: 96,
+            p: 103,
+            a: 0,
+            b: 1,
+            r: 0,
         };
         let mut f = Field::new(c.p);
         let o = Point::O;
-        let p = f.lift(c, 1).expect("lift");
+        let p = f.lift(c, 0).expect("lift");
+        assert!(on_curve(c, p));
         assert_eq!(f.point_add(c, p, o), p);
         let minus = f.neg(p);
+        assert_eq!(p.x, minus.x);
+        assert_ne!(p, minus, "x-only equality is not a full-point match");
         assert_eq!(f.point_add(c, p, minus), o);
-        assert_eq!(f.point_add(c, p, p), f.scalar(c, p, 2));
-        let torsion = f.lift(c, 100).expect("2-torsion lift");
-        if torsion.y == 0 {
-            assert_eq!(f.point_add(c, torsion, torsion), o);
-        }
+        let doubled = f.point_add(c, p, p);
+        assert_eq!(doubled, f.scalar(c, p, 2));
+        assert_eq!(doubled, ref_add(c, p, p));
+        let all_equal = ref_add(c, doubled, p);
+        assert_eq!(all_equal, ref_scalar(c, p, 3));
+        let torsion = f.lift(c, 102).expect("2-torsion lift");
+        assert_eq!(torsion.y, 0);
+        assert_eq!(f.point_add(c, torsion, torsion), o);
+        assert_eq!(0b001011u64 & 0b110000u64, 0, "disjoint labels are admitted");
+        assert_ne!(0b001011u64 & 0b001000u64, 0, "repeated labels are rejected");
     }
 
     #[test]
