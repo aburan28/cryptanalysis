@@ -5449,6 +5449,41 @@ fn add_coordinate_domain(
     visit(solver, offset, ell, codes, &mut Vec::new());
 }
 
+/// Full-width version for an explicit orbit domain over a field wider than
+/// one machine word. In particular, ECC2K-130 x-coordinates must not be
+/// identified by their low 64 bits when constraining the S4 SAT model.
+fn add_coordinate_domain_big(
+    solver: &mut crate::cryptanalysis::sat::Solver,
+    offset: usize,
+    width: usize,
+    codes: &[BigUint],
+) {
+    fn visit(
+        solver: &mut crate::cryptanalysis::sat::Solver,
+        offset: usize,
+        bit: usize,
+        codes: &[BigUint],
+        prefix: &mut Vec<i32>,
+    ) {
+        if codes.is_empty() {
+            solver.add_clause(prefix.clone());
+            return;
+        }
+        if bit == 0 {
+            return;
+        }
+        let b = bit - 1;
+        let split = codes.partition_point(|code| !code.bit(b as u64));
+        let lit = (offset + b + 1) as i32;
+        prefix.push(lit);
+        visit(solver, offset, b, &codes[..split], prefix);
+        *prefix.last_mut().unwrap() = -lit;
+        visit(solver, offset, b, &codes[split..], prefix);
+        prefix.pop();
+    }
+    visit(solver, offset, width, codes, &mut Vec::new());
+}
+
 /// Absolute trace F_(2^n) -> F_2 in the configured field representation.
 fn absolute_trace_bit(x: &F2mElement, n: u32, irr: &IrreduciblePoly) -> bool {
     let mut t = F2mElement::zero(n);
@@ -5616,7 +5651,10 @@ pub fn sat_decompose_with(
         st,
     ) {
         Some(sys) => sys,
-        None => return (None, stats),
+        None => {
+            stats.exhausted = true;
+            return (None, stats);
+        }
     };
 
     // Algebraic preprocessing: hand the solver the degree-`D` Macaulay
@@ -5797,18 +5835,18 @@ fn sat_decompose_union_s4(
         options.encoding,
     );
     enc.solver.conflict_budget = options.conflict_budget;
-    let mut codes: Vec<_> = fb
+    let mut codes: Vec<BigUint> = fb
         .points
         .iter()
         .filter_map(|p| match p {
-            BinaryPoint::Affine { x, .. } => Some(x.raw_bits().first().copied().unwrap_or(0)),
+            BinaryPoint::Affine { x, .. } => Some(x.to_biguint()),
             BinaryPoint::Infinity => None,
         })
         .collect();
     codes.sort_unstable();
     codes.dedup();
     for i in 0..3 {
-        add_coordinate_domain(&mut enc.solver, i * kc.n as usize, kc.n as usize, &codes);
+        add_coordinate_domain_big(&mut enc.solver, i * kc.n as usize, kc.n as usize, &codes);
     }
     if options.trace_constraint {
         let mut vars = Vec::new();
@@ -11483,6 +11521,34 @@ mod tests {
                     assert_eq!(solver.solve() == SolveResult::Sat, codes.contains(&x));
                 }
             }
+        }
+    }
+
+    #[test]
+    fn wide_domain_trie_distinguishes_high_coordinate_bits() {
+        use crate::cryptanalysis::sat::{SolveResult, Solver};
+
+        let allowed = vec![
+            BigUint::one(),
+            (BigUint::one() << 130) | (BigUint::one() << 7),
+        ];
+        let forbidden = vec![(BigUint::one() << 64) | BigUint::one(), BigUint::one() << 7];
+        for (coordinate, expected) in allowed
+            .iter()
+            .map(|x| (x, true))
+            .chain(forbidden.iter().map(|x| (x, false)))
+        {
+            let mut solver = Solver::new(131);
+            add_coordinate_domain_big(&mut solver, 0, 131, &allowed);
+            for bit in 0..131u32 {
+                let literal = (bit + 1) as i32;
+                solver.add_clause(vec![if coordinate.bit(bit as u64) {
+                    literal
+                } else {
+                    -literal
+                }]);
+            }
+            assert_eq!(solver.solve() == SolveResult::Sat, expected);
         }
     }
 

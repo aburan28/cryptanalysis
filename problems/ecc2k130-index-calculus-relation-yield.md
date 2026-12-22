@@ -39,6 +39,9 @@ as `Q = kP` on the exact curve.
 - **Derived:** At degree 131, `X^131 - 1` has invariant factor degrees 1 and 130.
   The native degree-one base has no prime-subgroup points, while the degree-130
   trace-zero space has `2^130` elements and cannot be enumerated as a factor base. [pcc:unverified]
+- **Implementation limit:** PR #4 repairs the three-summand SAT domain trie so
+  exact 131-bit abscissae retain their high bits. The existing generic chained
+  four-or-more-summand polynomial system still caps the field at 64 bits and reports exhaustion rather than a false refutation. [pcc:unverified]
 - **Observed:** The retained cold full-rank experiment explicitly concludes
   that its toy-curve controls do not supply n=131 relation yield, rank, target
   descent, or an end-to-end attack. [pcc:unverified]
