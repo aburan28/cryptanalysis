@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0410Z-prime-lattice-ic-lemmat",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,225 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "higher",
+      "first": 1.1682,
+      "latest": 1.1682,
+      "latest_derived": {},
+      "metric": "f101_newton_shift_vs_s3_ratio",
+      "points": [
+        {
+          "commit": "b4d838221c59",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 3,
+          "record": "20261222T0410Z-prime-lattice-ic-lemmat",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LATTICE-IC-LEMMA-T-20261221: Lean 4 LemmaTFloor verified (0 sorry, [propext, Quot.sound]); 72/72 Lemma T checks pass; 21/21 planted controls pass; F_25 Z/2xZ/12 rejected with 0 false solves. Pre-registered falsifier triggered on core density_ppm via newton_shift incremental pa+/-G amortization (F_43: 2732 vs 1515, F_97: 1039 vs 1035, F_101: 1410 vs 1207), while gauss_lll_sv is strictly dominated (-77.4% in Otto F_97) and 0/4 scaling rungs beat cyclefree_pollard_rho (at p=65537: 11.34x-54.86x slower).",
+          "value": 1.1682
+        }
+      ],
+      "problem": "prime_lattice_ic_lemmat",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.8033,
+      "latest": 1.8033,
+      "latest_derived": {},
+      "metric": "f43_newton_shift_vs_s3_ratio",
+      "points": [
+        {
+          "commit": "b4d838221c59",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 3,
+          "record": "20261222T0410Z-prime-lattice-ic-lemmat",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LATTICE-IC-LEMMA-T-20261221: Lean 4 LemmaTFloor verified (0 sorry, [propext, Quot.sound]); 72/72 Lemma T checks pass; 21/21 planted controls pass; F_25 Z/2xZ/12 rejected with 0 false solves. Pre-registered falsifier triggered on core density_ppm via newton_shift incremental pa+/-G amortization (F_43: 2732 vs 1515, F_97: 1039 vs 1035, F_101: 1410 vs 1207), while gauss_lll_sv is strictly dominated (-77.4% in Otto F_97) and 0/4 scaling rungs beat cyclefree_pollard_rho (at p=65537: 11.34x-54.86x slower).",
+          "value": 1.8033
+        }
+      ],
+      "problem": "prime_lattice_ic_lemmat",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.2,
+      "latest": 0.2,
+      "latest_derived": {},
+      "metric": "f97_gauss_lll_vs_s3_ratio",
+      "points": [
+        {
+          "commit": "b4d838221c59",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 3,
+          "record": "20261222T0410Z-prime-lattice-ic-lemmat",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LATTICE-IC-LEMMA-T-20261221: Lean 4 LemmaTFloor verified (0 sorry, [propext, Quot.sound]); 72/72 Lemma T checks pass; 21/21 planted controls pass; F_25 Z/2xZ/12 rejected with 0 false solves. Pre-registered falsifier triggered on core density_ppm via newton_shift incremental pa+/-G amortization (F_43: 2732 vs 1515, F_97: 1039 vs 1035, F_101: 1410 vs 1207), while gauss_lll_sv is strictly dominated (-77.4% in Otto F_97) and 0/4 scaling rungs beat cyclefree_pollard_rho (at p=65537: 11.34x-54.86x slower).",
+          "value": 0.2
+        }
+      ],
+      "problem": "prime_lattice_ic_lemmat",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0039,
+      "latest": 1.0039,
+      "latest_derived": {},
+      "metric": "f97_newton_shift_vs_s3_ratio",
+      "points": [
+        {
+          "commit": "b4d838221c59",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 3,
+          "record": "20261222T0410Z-prime-lattice-ic-lemmat",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LATTICE-IC-LEMMA-T-20261221: Lean 4 LemmaTFloor verified (0 sorry, [propext, Quot.sound]); 72/72 Lemma T checks pass; 21/21 planted controls pass; F_25 Z/2xZ/12 rejected with 0 false solves. Pre-registered falsifier triggered on core density_ppm via newton_shift incremental pa+/-G amortization (F_43: 2732 vs 1515, F_97: 1039 vs 1035, F_101: 1410 vs 1207), while gauss_lll_sv is strictly dominated (-77.4% in Otto F_97) and 0/4 scaling rungs beat cyclefree_pollard_rho (at p=65537: 11.34x-54.86x slower).",
+          "value": 1.0039
+        }
+      ],
+      "problem": "prime_lattice_ic_lemmat",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 72.0,
+      "latest": 72.0,
+      "latest_derived": {},
+      "metric": "lemma_t_floor_passed",
+      "points": [
+        {
+          "commit": "b4d838221c59",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 72,
+          "record": "20261222T0410Z-prime-lattice-ic-lemmat",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LATTICE-IC-LEMMA-T-20261221: Lean 4 LemmaTFloor verified (0 sorry, [propext, Quot.sound]); 72/72 Lemma T checks pass; 21/21 planted controls pass; F_25 Z/2xZ/12 rejected with 0 false solves. Pre-registered falsifier triggered on core density_ppm via newton_shift incremental pa+/-G amortization (F_43: 2732 vs 1515, F_97: 1039 vs 1035, F_101: 1410 vs 1207), while gauss_lll_sv is strictly dominated (-77.4% in Otto F_97) and 0/4 scaling rungs beat cyclefree_pollard_rho (at p=65537: 11.34x-54.86x slower).",
+          "value": 72.0
+        }
+      ],
+      "problem": "prime_lattice_ic_lemmat",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 54.8554,
+      "latest": 54.8554,
+      "latest_derived": {
+        "value_over_reference": 54.8554
+      },
+      "metric": "p65537_gauss_lll_vs_rho_ratio",
+      "points": [
+        {
+          "commit": "b4d838221c59",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 54.8554
+          },
+          "n": 3,
+          "record": "20261222T0410Z-prime-lattice-ic-lemmat",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "LATTICE-IC-LEMMA-T-20261221: Lean 4 LemmaTFloor verified (0 sorry, [propext, Quot.sound]); 72/72 Lemma T checks pass; 21/21 planted controls pass; F_25 Z/2xZ/12 rejected with 0 false solves. Pre-registered falsifier triggered on core density_ppm via newton_shift incremental pa+/-G amortization (F_43: 2732 vs 1515, F_97: 1039 vs 1035, F_101: 1410 vs 1207), while gauss_lll_sv is strictly dominated (-77.4% in Otto F_97) and 0/4 scaling rungs beat cyclefree_pollard_rho (at p=65537: 11.34x-54.86x slower).",
+          "value": 54.8554
+        }
+      ],
+      "problem": "prime_lattice_ic_lemmat",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 11.3393,
+      "latest": 11.3393,
+      "latest_derived": {
+        "value_over_reference": 11.3393
+      },
+      "metric": "p65537_native_s3_vs_rho_ratio",
+      "points": [
+        {
+          "commit": "b4d838221c59",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 11.3393
+          },
+          "n": 3,
+          "record": "20261222T0410Z-prime-lattice-ic-lemmat",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "LATTICE-IC-LEMMA-T-20261221: Lean 4 LemmaTFloor verified (0 sorry, [propext, Quot.sound]); 72/72 Lemma T checks pass; 21/21 planted controls pass; F_25 Z/2xZ/12 rejected with 0 false solves. Pre-registered falsifier triggered on core density_ppm via newton_shift incremental pa+/-G amortization (F_43: 2732 vs 1515, F_97: 1039 vs 1035, F_101: 1410 vs 1207), while gauss_lll_sv is strictly dominated (-77.4% in Otto F_97) and 0/4 scaling rungs beat cyclefree_pollard_rho (at p=65537: 11.34x-54.86x slower).",
+          "value": 11.3393
+        }
+      ],
+      "problem": "prime_lattice_ic_lemmat",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 14.6465,
+      "latest": 14.6465,
+      "latest_derived": {
+        "value_over_reference": 14.6465
+      },
+      "metric": "p65537_newton_shift_vs_rho_ratio",
+      "points": [
+        {
+          "commit": "b4d838221c59",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 14.6465
+          },
+          "n": 3,
+          "record": "20261222T0410Z-prime-lattice-ic-lemmat",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "LATTICE-IC-LEMMA-T-20261221: Lean 4 LemmaTFloor verified (0 sorry, [propext, Quot.sound]); 72/72 Lemma T checks pass; 21/21 planted controls pass; F_25 Z/2xZ/12 rejected with 0 false solves. Pre-registered falsifier triggered on core density_ppm via newton_shift incremental pa+/-G amortization (F_43: 2732 vs 1515, F_97: 1039 vs 1035, F_101: 1410 vs 1207), while gauss_lll_sv is strictly dominated (-77.4% in Otto F_97) and 0/4 scaling rungs beat cyclefree_pollard_rho (at p=65537: 11.34x-54.86x slower).",
+          "value": 14.6465
+        }
+      ],
+      "problem": "prime_lattice_ic_lemmat",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "rank2_f25_false_solves",
+      "points": [
+        {
+          "commit": "b4d838221c59",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T0410Z-prime-lattice-ic-lemmat",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LATTICE-IC-LEMMA-T-20261221: Lean 4 LemmaTFloor verified (0 sorry, [propext, Quot.sound]); 72/72 Lemma T checks pass; 21/21 planted controls pass; F_25 Z/2xZ/12 rejected with 0 false solves. Pre-registered falsifier triggered on core density_ppm via newton_shift incremental pa+/-G amortization (F_43: 2732 vs 1515, F_97: 1039 vs 1035, F_101: 1410 vs 1207), while gauss_lll_sv is strictly dominated (-77.4% in Otto F_97) and 0/4 scaling rungs beat cyclefree_pollard_rho (at p=65537: 11.34x-54.86x slower).",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime_lattice_ic_lemmat",
+      "unit": "count"
     },
     {
       "better": "neutral",
