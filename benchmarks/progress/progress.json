@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0409Z-prime-wagner-o2-variance",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,121 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 0.015633,
+      "latest": 0.015633,
+      "latest_derived": {},
+      "metric": "i_mm_max_public_p262147",
+      "points": [
+        {
+          "commit": "118edfc7d8ea",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0409Z-prime-wagner-o2-variance",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SMALL-W: all 5 public coordinate-only filters show zero excess bucket variance up to p=262147 (max W_eff=0.002349, max I_mm=0.015633 vs null 0.015339), while planted log mod M gives W=M/2-1 (and M-1 non-wrap). Charged 4-list Wagner join is 1.30x-2.58x worse than cycle-free Pollard rho in F_p ops and widening.",
+          "value": 0.015633
+        }
+      ],
+      "problem": "prime_wagner_o2_variance",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.002349,
+      "latest": 0.002349,
+      "latest_derived": {},
+      "metric": "w_eff_max_public_p262147",
+      "points": [
+        {
+          "commit": "118edfc7d8ea",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0409Z-prime-wagner-o2-variance",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SMALL-W: all 5 public coordinate-only filters show zero excess bucket variance up to p=262147 (max W_eff=0.002349, max I_mm=0.015633 vs null 0.015339), while planted log mod M gives W=M/2-1 (and M-1 non-wrap). Charged 4-list Wagner join is 1.30x-2.58x worse than cycle-free Pollard rho in F_p ops and widening.",
+          "value": 0.002349
+        }
+      ],
+      "problem": "prime_wagner_o2_variance",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 7.000345,
+      "latest": 7.000345,
+      "latest_derived": {},
+      "metric": "w_eff_planted_m16_p262147",
+      "points": [
+        {
+          "commit": "118edfc7d8ea",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0409Z-prime-wagner-o2-variance",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SMALL-W: all 5 public coordinate-only filters show zero excess bucket variance up to p=262147 (max W_eff=0.002349, max I_mm=0.015633 vs null 0.015339), while planted log mod M gives W=M/2-1 (and M-1 non-wrap). Charged 4-list Wagner join is 1.30x-2.58x worse than cycle-free Pollard rho in F_p ops and widening.",
+          "value": 7.000345
+        }
+      ],
+      "problem": "prime_wagner_o2_variance",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.0636,
+      "latest": 0.0636,
+      "latest_derived": {},
+      "metric": "wagner_hit_rate_p65537",
+      "points": [
+        {
+          "commit": "118edfc7d8ea",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0409Z-prime-wagner-o2-variance",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SMALL-W: all 5 public coordinate-only filters show zero excess bucket variance up to p=262147 (max W_eff=0.002349, max I_mm=0.015633 vs null 0.015339), while planted log mod M gives W=M/2-1 (and M-1 non-wrap). Charged 4-list Wagner join is 1.30x-2.58x worse than cycle-free Pollard rho in F_p ops and widening.",
+          "value": 0.0636
+        }
+      ],
+      "problem": "prime_wagner_o2_variance",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.5796,
+      "latest": 2.5796,
+      "latest_derived": {},
+      "metric": "wagner_over_rho_ops_p65537",
+      "points": [
+        {
+          "commit": "118edfc7d8ea",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0409Z-prime-wagner-o2-variance",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SMALL-W: all 5 public coordinate-only filters show zero excess bucket variance up to p=262147 (max W_eff=0.002349, max I_mm=0.015633 vs null 0.015339), while planted log mod M gives W=M/2-1 (and M-1 non-wrap). Charged 4-list Wagner join is 1.30x-2.58x worse than cycle-free Pollard rho in F_p ops and widening.",
+          "value": 2.5796
+        }
+      ],
+      "problem": "prime_wagner_o2_variance",
+      "unit": "ratio"
     },
     {
       "better": "neutral",
