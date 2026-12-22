@@ -293,6 +293,7 @@ pub mod semaev_corpus;
 pub mod semaev_decomp;
 pub mod semaev_decomp_parallel;
 pub mod semaev_higher;
+pub mod m6_collision_tree;
 pub mod semaev_leading_form;
 pub mod semaev_sat;
 pub mod sha1_differential;
