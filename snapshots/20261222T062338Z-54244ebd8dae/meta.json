@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "research/prime-m6-rr-degree-20261222",
+  "branch_key": "research__prime-m6-rr-degree-20261222",
+  "head": "54244ebd8dae025c20f5315fb7490fbd143af69b",
+  "upstream": "upstream/main",
+  "unpushed_commits": 1,
+  "worktree": "/Users/adamburan/.codex/worktrees/prime-m6-rr-degree/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261222T062338Z",
+  "stamp": "20261222T062338Z-54244ebd8dae",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__prime-m6-rr-degree-20261222:snapshots/20261222T062338Z-54244ebd8dae/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/research__prime-m6-rr-degree-20261222/20261222T062338Z-54244ebd8dae",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__prime-m6-rr-degree-20261222:snapshots/20261222T062338Z-54244ebd8dae/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/research__prime-m6-rr-degree-20261222"
+  }
+}
