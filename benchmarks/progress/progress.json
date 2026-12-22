@@ -27,17 +27,144 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0653Z-fp6-jv-walk-teske",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "lower",
+      "first": 0.077838,
+      "latest": 0.077838,
+      "latest_derived": {},
+      "metric": "frac_d_gt4",
+      "points": [
+        {
+          "commit": "c12dfc30be5b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1850,
+          "record": "20261222T0653Z-fp6-jv-walk-teske",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FP6-JV-WALK-AND-TESKE-20261222: 27/27 blind DLP verified; falsifier TRIGGERED (mean walk_fpm/sieve_fpm=0.1735 > 0.10, pooled d_walk>4=0.0778); cold JV is 11.80x/27.56x/33.77x slower than cyclefree_pollard_rho at p=7/11/13 [pcc:unverified].",
+          "value": 0.077838
+        }
+      ],
+      "problem": "ecdlp-fp6-jv-walk-teske",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 27.564931,
+      "latest": 27.564931,
+      "latest_derived": {
+        "value_over_reference": 0.000401
+      },
+      "metric": "jv_over_rho_p11",
+      "points": [
+        {
+          "commit": "c12dfc30be5b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 0.000401
+          },
+          "n": 6,
+          "record": "20261222T0653Z-fp6-jv-walk-teske",
+          "reference": 68691.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "FP6-JV-WALK-AND-TESKE-20261222: 27/27 blind DLP verified; falsifier TRIGGERED (mean walk_fpm/sieve_fpm=0.1735 > 0.10, pooled d_walk>4=0.0778); cold JV is 11.80x/27.56x/33.77x slower than cyclefree_pollard_rho at p=7/11/13 [pcc:unverified].",
+          "value": 27.564931
+        }
+      ],
+      "problem": "ecdlp-fp6-jv-walk-teske",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 33.774132,
+      "latest": 33.774132,
+      "latest_derived": {
+        "value_over_reference": 0.000223
+      },
+      "metric": "jv_over_rho_p13",
+      "points": [
+        {
+          "commit": "c12dfc30be5b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 0.000223
+          },
+          "n": 6,
+          "record": "20261222T0653Z-fp6-jv-walk-teske",
+          "reference": 151572.83,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "FP6-JV-WALK-AND-TESKE-20261222: 27/27 blind DLP verified; falsifier TRIGGERED (mean walk_fpm/sieve_fpm=0.1735 > 0.10, pooled d_walk>4=0.0778); cold JV is 11.80x/27.56x/33.77x slower than cyclefree_pollard_rho at p=7/11/13 [pcc:unverified].",
+          "value": 33.774132
+        }
+      ],
+      "problem": "ecdlp-fp6-jv-walk-teske",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 11.801406,
+      "latest": 11.801406,
+      "latest_derived": {
+        "value_over_reference": 0.000179
+      },
+      "metric": "jv_over_rho_p7",
+      "points": [
+        {
+          "commit": "c12dfc30be5b",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 0.000179
+          },
+          "n": 6,
+          "record": "20261222T0653Z-fp6-jv-walk-teske",
+          "reference": 65999.83,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "FP6-JV-WALK-AND-TESKE-20261222: 27/27 blind DLP verified; falsifier TRIGGERED (mean walk_fpm/sieve_fpm=0.1735 > 0.10, pooled d_walk>4=0.0778); cold JV is 11.80x/27.56x/33.77x slower than cyclefree_pollard_rho at p=7/11/13 [pcc:unverified].",
+          "value": 11.801406
+        }
+      ],
+      "problem": "ecdlp-fp6-jv-walk-teske",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.173504,
+      "latest": 0.173504,
+      "latest_derived": {},
+      "metric": "mean_walk_over_sieve",
+      "points": [
+        {
+          "commit": "c12dfc30be5b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 18,
+          "record": "20261222T0653Z-fp6-jv-walk-teske",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FP6-JV-WALK-AND-TESKE-20261222: 27/27 blind DLP verified; falsifier TRIGGERED (mean walk_fpm/sieve_fpm=0.1735 > 0.10, pooled d_walk>4=0.0778); cold JV is 11.80x/27.56x/33.77x slower than cyclefree_pollard_rho at p=7/11/13 [pcc:unverified].",
+          "value": 0.173504
+        }
+      ],
+      "problem": "ecdlp-fp6-jv-walk-teske",
+      "unit": "ratio"
+    },
     {
       "better": "lower",
       "first": 8.976,
