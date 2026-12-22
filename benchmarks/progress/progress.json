@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1958Z-prime-m6-split-line-pencil-audit",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 51,
-    "measured": 107,
+    "measured": 112,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,1409 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "neutral",
+      "first": 1823.5,
+      "latest": 1823.5,
+      "latest_derived": {},
+      "metric": "cold_bsgs_mean_fp_ops_p10007",
+      "points": [
+        {
+          "commit": "44d1e2993152",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+          "value": 1823.5
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 5842.0,
+      "latest": 5842.0,
+      "latest_derived": {},
+      "metric": "cold_bsgs_mean_fp_ops_p160001",
+      "points": [
+        {
+          "commit": "44d1e2993152",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+          "value": 5842.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 3557.0,
+      "latest": 3557.0,
+      "latest_derived": {},
+      "metric": "cold_bsgs_mean_fp_ops_p40009",
+      "points": [
+        {
+          "commit": "44d1e2993152",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+          "value": 3557.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 12121.0,
+      "latest": 12121.0,
+      "latest_derived": {},
+      "metric": "cold_bsgs_mean_fp_ops_p640007",
+      "points": [
+        {
+          "commit": "44d1e2993152",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+          "value": 12121.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 57961.5,
+      "latest": 57961.5,
+      "latest_derived": {},
+      "metric": "cold_rho_mean_fp_ops_p10007",
+      "points": [
+        {
+          "commit": "44d1e2993152",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+          "value": 57961.5
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 331773.75,
+      "latest": 331773.75,
+      "latest_derived": {},
+      "metric": "cold_rho_mean_fp_ops_p160001",
+      "points": [
+        {
+          "commit": "44d1e2993152",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+          "value": 331773.75
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 87526.5,
+      "latest": 87526.5,
+      "latest_derived": {},
+      "metric": "cold_rho_mean_fp_ops_p40009",
+      "points": [
+        {
+          "commit": "44d1e2993152",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+          "value": 87526.5
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 3066335.25,
+      "latest": 3066335.25,
+      "latest_derived": {},
+      "metric": "cold_rho_mean_fp_ops_p640007",
+      "points": [
+        {
+          "commit": "44d1e2993152",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+          "value": 3066335.25
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 41.0,
+      "latest": 41.0,
+      "latest_derived": {},
+      "metric": "full_hits_random_p10007",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 41.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 14.0,
+      "latest": 14.0,
+      "latest_derived": {},
+      "metric": "full_hits_random_p160001",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 14.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 13.0,
+      "latest": 13.0,
+      "latest_derived": {},
+      "metric": "full_hits_random_p40009",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 13.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 22.0,
+      "latest": 22.0,
+      "latest_derived": {},
+      "metric": "full_hits_random_p640007",
+      "points": [
+        {
+          "commit": "7c91f2437821",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1952Z-prime-m6-split-line-pencil-holdout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched family-disjoint holdout: 1024 same-source paired probes, frozen before log controls.",
+          "value": 22.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 47.0,
+      "latest": 47.0,
+      "latest_derived": {},
+      "metric": "full_hits_structured_p10007",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 47.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 18.0,
+      "latest": 18.0,
+      "latest_derived": {},
+      "metric": "full_hits_structured_p160001",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 18.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 15.0,
+      "latest": 15.0,
+      "latest_derived": {},
+      "metric": "full_hits_structured_p40009",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 15.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 29.0,
+      "latest": 29.0,
+      "latest_derived": {},
+      "metric": "full_hits_structured_p640007",
+      "points": [
+        {
+          "commit": "7c91f2437821",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1952Z-prime-m6-split-line-pencil-holdout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched family-disjoint holdout: 1024 same-source paired probes, frozen before log controls.",
+          "value": 29.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 9851.0,
+      "latest": 9851.0,
+      "latest_derived": {},
+      "metric": "group_order_p10007",
+      "points": [
+        {
+          "commit": "b426c54cef16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+          "value": 9851.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 159977.0,
+      "latest": 159977.0,
+      "latest_derived": {},
+      "metric": "group_order_p160001",
+      "points": [
+        {
+          "commit": "b426c54cef16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+          "value": 159977.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 39901.0,
+      "latest": 39901.0,
+      "latest_derived": {},
+      "metric": "group_order_p40009",
+      "points": [
+        {
+          "commit": "b426c54cef16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+          "value": 39901.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 639311.0,
+      "latest": 639311.0,
+      "latest_derived": {},
+      "metric": "group_order_p640007",
+      "points": [
+        {
+          "commit": "b426c54cef16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+          "value": 639311.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 29363.567258804564,
+      "latest": 29363.567258804564,
+      "latest_derived": {},
+      "metric": "one_row_fp_ops_random_p10007",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 29363.567258804564
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 274310.4198173828,
+      "latest": 274310.4198173828,
+      "latest_derived": {},
+      "metric": "one_row_fp_ops_random_p160001",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 274310.4198173828
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 116246.89524089954,
+      "latest": 116246.89524089954,
+      "latest_derived": {},
+      "metric": "one_row_fp_ops_random_p40009",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 116246.89524089954
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 868562.9500102166,
+      "latest": 868562.9500102166,
+      "latest_derived": {},
+      "metric": "one_row_fp_ops_random_p640007",
+      "points": [
+        {
+          "commit": "7c91f2437821",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1952Z-prime-m6-split-line-pencil-holdout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched family-disjoint holdout: 1024 same-source paired probes, frozen before log controls.",
+          "value": 868562.9500102166
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 80336.32830299415,
+      "latest": 80336.32830299415,
+      "latest_derived": {},
+      "metric": "one_row_fp_ops_structured_p10007",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 80336.32830299415
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1085589.7078445652,
+      "latest": 1085589.7078445652,
+      "latest_derived": {},
+      "metric": "one_row_fp_ops_structured_p160001",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 1085589.7078445652
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 324764.7199199412,
+      "latest": 324764.7199199412,
+      "latest_derived": {},
+      "metric": "one_row_fp_ops_structured_p40009",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 324764.7199199412
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 4083956.356900343,
+      "latest": 4083956.356900343,
+      "latest_derived": {},
+      "metric": "one_row_fp_ops_structured_p640007",
+      "points": [
+        {
+          "commit": "7c91f2437821",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1952Z-prime-m6-split-line-pencil-holdout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched family-disjoint holdout: 1024 same-source paired probes, frozen before log controls.",
+          "value": 4083956.356900343
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.044767028728047914,
+      "latest": 0.044767028728047914,
+      "latest_derived": {},
+      "metric": "p_rel_random_p10007",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 0.044767028728047914
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.018752695700006875,
+      "latest": 0.018752695700006875,
+      "latest_derived": {},
+      "metric": "p_rel_random_p160001",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 0.018752695700006875
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.011553595147991279,
+      "latest": 0.011553595147991279,
+      "latest_derived": {},
+      "metric": "p_rel_random_p40009",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 0.011553595147991279
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.019137790527614884,
+      "latest": 0.019137790527614884,
+      "latest_derived": {},
+      "metric": "p_rel_random_p640007",
+      "points": [
+        {
+          "commit": "7c91f2437821",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1952Z-prime-m6-split-line-pencil-holdout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched family-disjoint holdout: 1024 same-source paired probes, frozen before log controls.",
+          "value": 0.019137790527614884
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.041214089940107605,
+      "latest": 0.041214089940107605,
+      "latest_derived": {},
+      "metric": "p_rel_structured_p10007",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 0.041214089940107605
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.016714902767272794,
+      "latest": 0.016714902767272794,
+      "latest_derived": {},
+      "metric": "p_rel_structured_p160001",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 0.016714902767272794
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.010125059522317736,
+      "latest": 0.010125059522317736,
+      "latest_derived": {},
+      "metric": "p_rel_structured_p40009",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 0.010125059522317736
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.017640866495336385,
+      "latest": 0.017640866495336385,
+      "latest_derived": {},
+      "metric": "p_rel_structured_p640007",
+      "points": [
+        {
+          "commit": "7c91f2437821",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1952Z-prime-m6-split-line-pencil-holdout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched family-disjoint holdout: 1024 same-source paired probes, frozen before log controls.",
+          "value": 0.017640866495336385
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 4096.0,
+      "latest": 4096.0,
+      "latest_derived": {},
+      "metric": "replayed_probes",
+      "points": [
+        {
+          "commit": "4c5a54c0e0ac",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1958Z-prime-m6-split-line-pencil-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent complete curve, line, six-support, 4096-source, row, log and exceptional-case replay; per-Q native rank audit.",
+          "value": 4096.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 3.0,
+      "latest": 3.0,
+      "latest_derived": {},
+      "metric": "rho_max_retry_p10007",
+      "points": [
+        {
+          "commit": "44d1e2993152",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+          "value": 3.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 25.0,
+      "latest": 25.0,
+      "latest_derived": {},
+      "metric": "rho_max_retry_p160001",
+      "points": [
+        {
+          "commit": "44d1e2993152",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+          "value": 25.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 7.0,
+      "latest": 7.0,
+      "latest_derived": {},
+      "metric": "rho_max_retry_p40009",
+      "points": [
+        {
+          "commit": "44d1e2993152",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+          "value": 7.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 147.0,
+      "latest": 147.0,
+      "latest_derived": {},
+      "metric": "rho_max_retry_p640007",
+      "points": [
+        {
+          "commit": "44d1e2993152",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+          "value": 147.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 22904832.0,
+      "latest": 22904832.0,
+      "latest_derived": {},
+      "metric": "selector_peak_rss_p10007",
+      "points": [
+        {
+          "commit": "b426c54cef16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+          "value": 22904832.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "bytes"
+    },
+    {
+      "better": "lower",
+      "first": 32014336.0,
+      "latest": 32014336.0,
+      "latest_derived": {},
+      "metric": "selector_peak_rss_p160001",
+      "points": [
+        {
+          "commit": "b426c54cef16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+          "value": 32014336.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "bytes"
+    },
+    {
+      "better": "lower",
+      "first": 24674304.0,
+      "latest": 24674304.0,
+      "latest_derived": {},
+      "metric": "selector_peak_rss_p40009",
+      "points": [
+        {
+          "commit": "b426c54cef16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+          "value": 24674304.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "bytes"
+    },
+    {
+      "better": "lower",
+      "first": 63766528.0,
+      "latest": 63766528.0,
+      "latest_derived": {},
+      "metric": "selector_peak_rss_p640007",
+      "points": [
+        {
+          "commit": "b426c54cef16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+          "value": 63766528.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "bytes"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "single_target_rowspan_determined_random",
+      "points": [
+        {
+          "commit": "4c5a54c0e0ac",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1958Z-prime-m6-split-line-pencil-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent complete curve, line, six-support, 4096-source, row, log and exceptional-case replay; per-Q native rank audit.",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 8.0,
+      "latest": 8.0,
+      "latest_derived": {},
+      "metric": "single_target_rowspan_determined_structured",
+      "points": [
+        {
+          "commit": "4c5a54c0e0ac",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1958Z-prime-m6-split-line-pencil-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent complete curve, line, six-support, 4096-source, row, log and exceptional-case replay; per-Q native rank audit.",
+          "value": 8.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 441.0,
+      "latest": 441.0,
+      "latest_derived": {},
+      "metric": "six_support_random_p10007",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 441.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 3000.0,
+      "latest": 3000.0,
+      "latest_derived": {},
+      "metric": "six_support_random_p160001",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 3000.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 461.0,
+      "latest": 461.0,
+      "latest_derived": {},
+      "metric": "six_support_random_p40009",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 461.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 12235.0,
+      "latest": 12235.0,
+      "latest_derived": {},
+      "metric": "six_support_random_p640007",
+      "points": [
+        {
+          "commit": "7c91f2437821",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1952Z-prime-m6-split-line-pencil-holdout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched family-disjoint holdout: 1024 same-source paired probes, frozen before log controls.",
+          "value": 12235.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 406.0,
+      "latest": 406.0,
+      "latest_derived": {},
+      "metric": "six_support_structured_p10007",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 406.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 2674.0,
+      "latest": 2674.0,
+      "latest_derived": {},
+      "metric": "six_support_structured_p160001",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 2674.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 404.0,
+      "latest": 404.0,
+      "latest_derived": {},
+      "metric": "six_support_structured_p40009",
+      "points": [
+        {
+          "commit": "497c0cb81af7",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1950Z-prime-m6-split-line-pencil-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Three frozen development curves, paired full-point six-sum support and 3072 natural-source probes.",
+          "value": 404.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 11278.0,
+      "latest": 11278.0,
+      "latest_derived": {},
+      "metric": "six_support_structured_p640007",
+      "points": [
+        {
+          "commit": "7c91f2437821",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1952Z-prime-m6-split-line-pencil-holdout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched family-disjoint holdout: 1024 same-source paired probes, frozen before log controls.",
+          "value": 11278.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 2.0,
+      "latest": 2.0,
+      "latest_derived": {},
+      "metric": "split_line_rejects_p10007",
+      "points": [
+        {
+          "commit": "b426c54cef16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+          "value": 2.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 10.0,
+      "latest": 10.0,
+      "latest_derived": {},
+      "metric": "split_line_rejects_p160001",
+      "points": [
+        {
+          "commit": "b426c54cef16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+          "value": 10.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 2.0,
+      "latest": 2.0,
+      "latest_derived": {},
+      "metric": "split_line_rejects_p40009",
+      "points": [
+        {
+          "commit": "b426c54cef16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+          "value": 2.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 14.0,
+      "latest": 14.0,
+      "latest_derived": {},
+      "metric": "split_line_rejects_p640007",
+      "points": [
+        {
+          "commit": "b426c54cef16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+          "value": 14.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 16.0,
+      "latest": 16.0,
+      "latest_derived": {},
+      "metric": "verified_cold_logs",
+      "points": [
+        {
+          "commit": "4c5a54c0e0ac",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1958Z-prime-m6-split-line-pencil-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent complete curve, line, six-support, 4096-source, row, log and exceptional-case replay; per-Q native rank audit.",
+          "value": 16.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 199.0,
+      "latest": 199.0,
+      "latest_derived": {},
+      "metric": "wrong_rows_rejected",
+      "points": [
+        {
+          "commit": "4c5a54c0e0ac",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1958Z-prime-m6-split-line-pencil-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent complete curve, line, six-support, 4096-source, row, log and exceptional-case replay; per-Q native rank audit.",
+          "value": 199.0
+        }
+      ],
+      "problem": "prime-m6-split-line-pencil",
+      "unit": "count"
     },
     {
       "better": "neutral",

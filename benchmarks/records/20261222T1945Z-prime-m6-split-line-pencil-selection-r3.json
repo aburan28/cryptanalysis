@@ -1,6 +1,6 @@
 {
   "branch": "codex/prime-m6-split-line-pencil-20261222",
-  "closed_utc": null,
+  "closed_utc": "2026-12-22T20:06:39+00:00",
   "commands": [
     {
       "argv": [
@@ -186,14 +186,16 @@
   ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "research/prime_m6_split_line_pencil_20261222/cost-comparison.pdf",
     "png": [],
-    "svg": []
+    "svg": [
+      "research/prime_m6_split_line_pencil_20261222/cost-comparison.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "prime-m6-split-line-pencil-selection-r3",
-  "status": "open",
-  "summary": "",
-  "validation": null
+  "status": "measured",
+  "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+  "validation": "research/prime_m6_split_line_pencil_20261222/selection.json"
 }
