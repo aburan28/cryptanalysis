@@ -192,6 +192,7 @@
 - [x] Select minimum S₄ coordinate counts from pivots (Codex, started 2026-12-13, branch research/s4-selector-20261213, PR #2813)
 - [x] Determine minimum S₄ coordinate count (Codex, started 2026-12-13, branch research/s4-fourth-20261213, PR #2811)
 - [x] Classify third S₄ coordinates (Codex, started 2026-12-13, branch research/s4-triple-20261213, PR #2810)
+- [ ] Benchmark 1-LP and 2-LP signed gain-graph Diem secant-line sieving with `2`-core pruning on fast-routed `F_{q^3}` Ciani `(2,2,2)` quartics (`q = 31..127`, strictly ordinary `j != 0, 1728`, `|B U L| < 0.45*sqrt(n)`) vs `ciani_full_only`, `native_s3`, and `cyclefree_pollard_rho` (Antigravity, started 2026-12-22, branch research/prime-ciani-1lp-2lp-scale-20261222, closes `LEAD-TRF-ciani-plane-quartic-cubic-descent` scaling) [pcc:unverified]
 - [x] Test two S₄ graph coordinates (Codex, started 2026-12-13, branch research/s4-double-20261213, PR #2809)
 - [x] Compare adaptive S₄ image construction (Codex, started 2026-12-13, branch research/s4-adaptive-20261213, PR #2808)
 - [x] Build S₄ graph relations symbolically (Codex, started 2026-12-13, branch research/s4-symbolic-20261213, PR #2807)
