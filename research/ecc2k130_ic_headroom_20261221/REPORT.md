@@ -151,3 +151,30 @@ row's oracle requirement (<= 2^33.3 ops/probe) is not met by this
 encoding at toy scale, let alone at 131. A usable oracle needs the
 subgroup/cofactor structure inside the encoding (the Oct W15 work
 attacked exactly this via cofactor classes and censored at 592 s).
+
+## Addendum 3: Groebner cardinality probe (toy scale, negative)
+
+`suite/examples/koblitz_hw_groebner_probe.rs` adds per-summand parity
+equations e_k(s) = C(w,k) (mod 2), k = 1..=w+1, to the free-bit S3
+chain (n=15, m=3, w=2). Median 15 ms/probe (1000x faster than SAT),
+but 0/8 found: the parity equations only pin popcount mod 2^b, and
+the solver returns roots of weights 10, 2, 6 / 14, 2, 6 that the lift
+filter rejects. Pinning weight exactly with F2 parities needs k up to
+n (2^n monomials); a sequential-counter polynomial encoding needs
+>64 variables, and `F2BoolMono` / `BoolSystemSatEncoding` hard-cap
+monomials at 64 variables. The oracle infrastructure itself cannot
+express the cardinality constraint at the sizes that matter.
+
+## Overall assessment
+
+Sub-rho for ECC2K-130 via Hamming-weight index calculus is
+obstructed on three independent measured grounds: (1) hit-rate
+counting (HW-2/m=3 is 49 bits above rho; HW-4/m=4 is 17 bits above;
+only HW-6/m=4 crosses, needing an oracle <= 2^33.3/probe);
+(2) both oracle encodings tried fail at toy scale (SAT: ~10 s/probe
+and no subgroup enforcement; Groebner: parity equations don't pin
+weight and the 64-var cap blocks counter encodings); (3) the
+subgroup/cofactor condition is not expressible in x-only systems.
+The only remaining direction is the Oct W15 cofactor-class SAT
+approach (experiments/ecc2k130-ic-goal-20260929/), which was censored
+at 592 s per query and never priced as an oracle.
