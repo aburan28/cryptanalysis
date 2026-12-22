@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "codex/prime-m6-hashed-btn-20261222",
+  "branch_key": "codex__prime-m6-hashed-btn-20261222",
+  "head": "061a6486ae63733ce60603d64afc5ddc5a9591d1",
+  "upstream": "upstream/codex/prime-m6-hashed-btn-20261222",
+  "unpushed_commits": 1,
+  "worktree": "/Users/adamburan/.codex/worktrees/prime-m6-hashed-btn/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261222T164532Z",
+  "stamp": "20261222T164532Z-061a6486ae63",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-hashed-btn-20261222:snapshots/20261222T164532Z-061a6486ae63/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__prime-m6-hashed-btn-20261222/20261222T164532Z-061a6486ae63",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-hashed-btn-20261222:snapshots/20261222T164532Z-061a6486ae63/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__prime-m6-hashed-btn-20261222"
+  }
+}
