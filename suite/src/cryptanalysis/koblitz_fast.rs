@@ -2652,15 +2652,36 @@ mod simd512 {
         /// `mx`/`my`; the copying [`Self::extract_soa`] pads the partial
         /// group's scratch instead.  `dens` holds at least `mx.len()`
         /// words; the caller pads.
+        ///
+        /// Increment 53: no per-group branch.  The degeneracy masks
+        /// accumulate over sixteen-lane chunks and the block is rejected
+        /// at the end; the denominators are stored unconditionally — a
+        /// rejected block's `dens` is never read (the caller resets the
+        /// output vectors to length 0), so the extra stores are harmless
+        /// and the per-group `test`/`jne` — the function's hottest line —
+        /// is gone.
         #[target_feature(enable = "avx512f")]
         unsafe fn extract_soa_direct(&self, px: u64, mx: &[u64], dens: &mut Vec<u64>) -> bool {
             let pxv = _mm512_set1_epi64(px as i64);
+            let mut acc: u8 = 0;
             let mut i = 0;
+            while i + 16 <= mx.len() {
+                let m0 = _mm512_loadu_si512(mx.as_ptr().add(i) as *const _);
+                let m1 = _mm512_loadu_si512(mx.as_ptr().add(i + 8) as *const _);
+                acc |= _mm512_cmpeq_epi64_mask(m0, pxv) | _mm512_cmpeq_epi64_mask(m1, pxv);
+                _mm512_storeu_si512(
+                    dens.as_mut_ptr().add(i) as *mut _,
+                    _mm512_xor_si512(m0, pxv),
+                );
+                _mm512_storeu_si512(
+                    dens.as_mut_ptr().add(i + 8) as *mut _,
+                    _mm512_xor_si512(m1, pxv),
+                );
+                i += 16;
+            }
             while i + 8 <= mx.len() {
                 let m = _mm512_loadu_si512(mx.as_ptr().add(i) as *const _);
-                if _mm512_cmpeq_epi64_mask(m, pxv) != 0 {
-                    return false;
-                }
+                acc |= _mm512_cmpeq_epi64_mask(m, pxv);
                 _mm512_storeu_si512(
                     dens.as_mut_ptr().add(i) as *mut _,
                     _mm512_xor_si512(m, pxv),
@@ -2673,7 +2694,7 @@ mod simd512 {
                 }
                 dens[j] = px ^ mx[j];
             }
-            true
+            acc == 0
         }
 
         /// Montgomery's trick across eight lanes, then the slope and
