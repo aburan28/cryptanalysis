@@ -343,3 +343,14 @@ section records the corrected reading. Every statement here is
 8. **Not done here.** The sampled T-call ladder at `s = 4, 5` (about 7
    minutes) and the direct-arm pricing are left as the next discriminating
    steps in the problems record.
+9. **Interval with only three distinct `s` (PR review, pseudo-replication).** The 18-cell fit treats
+   replicates and the two `eps` values as independent points, which they are
+   not for the slope in `s`. Fitting the three per-`s` means (17.438, 23.809,
+   29.792 bits) gives the same slope 6.18 with one residual degree of freedom,
+   standard error 0.112 and a 95 percent Student half-width of 1.42 (t = 12.706),
+   so the interval is `[4.76, 7.60]`; the two increments are 6.37 and 5.98 bits.
+   The lower end stays above 2, and above the derived floor of 4.16; the
+   headline half-width 0.075 is the within-cell precision, not the slope's.
+   The record's metric `fit_slope_log2_ring_ops_per_level_per_s` and the units
+   `count` on the slopes and the relative error stand as recorded because a
+   closed record is immutable here; the correct reading is this paragraph.
