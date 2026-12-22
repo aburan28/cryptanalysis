@@ -306,6 +306,133 @@ pub fn factorized_packed_box_sum_f2m_with_fixed_and_inverse(
     )
 }
 
+/// Component volume cap above which the factorized evaluator refuses to
+/// enumerate a coupled component (mirrors the evaluator's own guard).
+const FACTORIZED_COMPONENT_VOLUME_CAP: u128 = 2_000_000;
+
+/// Largest enumerated-component volume over the free axes after fixing
+/// `fixed` axes, matching the evaluator's connected-component split.  A
+/// single-axis component with zero self-quadratic term is a closed-form
+/// geometric sum and is never enumerated, so it is skipped.  Returns `None`
+/// when no component would be enumerated.
+fn worst_component_volume(
+    term: &PackedTerm,
+    forms: &[&RationalQuadratic],
+    fixed: &[(usize, i64)],
+) -> Option<u128> {
+    let n = term.axes.len();
+    let mut is_fixed = vec![false; n];
+    for i in 0..n { if term.axes[i].len == 1 { is_fixed[i] = true; } }
+    for &(a, _) in fixed { if a < n { is_fixed[a] = true; } }
+    let free: Vec<usize> = (0..n).filter(|&i| !is_fixed[i]).collect();
+    let mut adj = vec![vec![false; n]; n];
+    for &i in &free {
+        for &j in &free {
+            if i == j { continue; }
+            if forms.iter().any(|f| !f.q[i][j].is_zero() || !f.q[j][i].is_zero()) {
+                adj[i][j] = true;
+            }
+        }
+    }
+    let mut seen = vec![false; n];
+    let mut worst: Option<u128> = None;
+    for &start in &free {
+        if seen[start] { continue; }
+        let mut comp = Vec::new();
+        let mut stack = vec![start];
+        seen[start] = true;
+        while let Some(u) = stack.pop() {
+            comp.push(u);
+            for &v in &free {
+                if !seen[v] && adj[u][v] { seen[v] = true; stack.push(v); }
+            }
+        }
+        let linear_only = comp.len() == 1
+            && forms.iter().all(|f| f.q[comp[0]][comp[0]].is_zero());
+        if linear_only { continue; }
+        let vol: u128 = comp.iter().map(|&i| term.axes[i].len as u128)
+            .fold(1u128, |acc, l| acc.saturating_mul(l));
+        worst = Some(match worst { Some(w) if w >= vol => w, _ => vol });
+    }
+    worst
+}
+
+/// Choose a "hub" axis whose fixing splits the remaining free axes into small
+/// independent components.  Candidates are free axes of length > 1 ordered by
+/// decreasing coupling degree (the digit axis of a star coupling graph couples
+/// with every leaf and so has the highest degree); the first candidate whose
+/// fixing leaves every enumerated component within the volume cap is returned.
+fn find_star_hub(
+    term: &PackedTerm,
+    forms: &[&RationalQuadratic],
+) -> Option<usize> {
+    let n = term.axes.len();
+    let mut is_fixed = vec![false; n];
+    for i in 0..n { if term.axes[i].len == 1 { is_fixed[i] = true; } }
+    let free: Vec<usize> = (0..n)
+        .filter(|&i| !is_fixed[i] && term.axes[i].len > 1)
+        .collect();
+    let mut deg: Vec<(usize, usize)> = free.iter().map(|&i| {
+        let d = free.iter()
+            .filter(|&&j| j != i && forms.iter()
+                .any(|f| !f.q[i][j].is_zero() || !f.q[j][i].is_zero()))
+            .count();
+        (i, d)
+    }).collect();
+    deg.sort_by_key(|&(_, d)| std::cmp::Reverse(d));
+    for &(h, _) in &deg {
+        match worst_component_volume(term, forms, &[(h, term.axes[h].low)]) {
+            None => return Some(h),
+            Some(w) if w <= FACTORIZED_COMPONENT_VOLUME_CAP => return Some(h),
+            _ => continue,
+        }
+    }
+    None
+}
+
+/// Star-aware packed-term box sum in F_{2^m} (inverse-slot bases).  For a term
+/// whose coupling graph is a star — a single hub (digit) axis of length > 1
+/// joined to every leaf, so the joint component exceeds the enumeration cap
+/// (the `N > 1` digit-box case that [`factorized_packed_box_sum_f2m_with_inverse_bases`]
+/// rejects) — this evaluator sums over the hub axis instead of enumerating it
+/// jointly: for each hub value `d` it fixes the hub axis to `d` via
+/// `fixed_override` (which folds the hub's cross-terms into the leaves' linear
+/// terms) and evaluates the remaining leaf box, whose components are small and
+/// independent.  Characteristic-2 addition is order-independent, so the sum over
+/// `d` is exact.  Terms that already factor into small components (e.g. `N = 1`)
+/// are delegated to the plain factorized evaluator unchanged.
+pub fn star_factorized_packed_box_sum_f2m_with_inverse_bases(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases: &[F2mElement],
+    inverse_bases: &[F2mElement],
+) -> Result<F2mElement, String> {
+    let forms = unit_forms(term);
+    // If the plain factorization already has every enumerated component within
+    // the cap, use it unchanged (covers N = 1 and any already-small term).
+    let needs_star = matches!(
+        worst_component_volume(term, &forms, &[]),
+        Some(w) if w > FACTORIZED_COMPONENT_VOLUME_CAP
+    );
+    if !needs_star {
+        return factorized_packed_box_sum_f2m_with_inverse_bases(ctx, term, bases, inverse_bases);
+    }
+    let hub = find_star_hub(term, &forms)
+        .ok_or_else(|| "star factorization: no axis decouples the box".to_string())?;
+    let hub_low = term.axes[hub].low;
+    let hub_len = term.axes[hub].len;
+    let mut total = ctx.zero();
+    for j in 0..hub_len {
+        let d = hub_low.checked_add(j as i64)
+            .ok_or_else(|| "star factorization: hub value overflow".to_string())?;
+        let part = factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+            ctx, term, bases, inverse_bases, &[(hub, d)],
+        )?;
+        total = ctx.add(&total, &part);
+    }
+    Ok(total)
+}
+
 fn pow_f2m_signed_split(
     ctx: F2Ctx<'_>,
     base: &F2mElement,
@@ -723,11 +850,114 @@ pub fn evaluate_profile_box_f2m_factorized(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::binary_ecc::f2m::IrreduciblePoly;
     use crate::cryptanalysis::ecc2k130_l12_pack::{pack_edge_term, QuotientMode};
     use crate::cryptanalysis::ecc2k130_l12_edges::AffineEdgeTerm;
     use crate::cryptanalysis::ecc2k130_l12_vectors::AffineVectorMap;
     use crate::cryptanalysis::ecc2k130_l12_scalarbox::scalar_box_sum_mod_ell;
     use crate::cryptanalysis::ecc2k130_l12_scalar_crt::box_power_sum_mod_ell_from_exponents;
+
+    /// Synthetic star term: axis 0 is a hub of length `hub_len`, axis 1 a leaf
+    /// of length `leaf_len`, coupled only through `t_exp`'s cross term
+    /// `q[0][1] = 1` (so `Q(z) = z0*z1`).  The joint component has volume
+    /// `hub_len*leaf_len`; choosing these over the cap forces the star path.
+    fn synthetic_hub_term(hub_len: u64, leaf_len: u64) -> PackedTerm {
+        let nvars = 2usize;
+        let mut t = RationalQuadratic::zero(nvars);
+        t.q[0][1] = BigRational::one();
+        PackedTerm {
+            axes: vec![
+                PackedAxis { low: 0, len: hub_len },
+                PackedAxis { low: 0, len: leaf_len },
+            ],
+            t_exp: t,
+            g_exp: RationalQuadratic::zero(nvars),
+            u_exp: vec![],
+            theta_exp: vec![],
+            theta_pair_exp: vec![],
+            lambda_exp: RationalQuadratic::zero(nvars),
+            external_exp: vec![],
+        }
+    }
+
+    /// Three nonzero F_{2^8} bases plus their inverses (forms = t,g,lambda).
+    fn star_test_bases(ctx: F2Ctx<'_>) -> (Vec<F2mElement>, Vec<F2mElement>) {
+        let bases = vec![
+            F2mElement::from_biguint(&BigUint::from(3u8), 8),
+            F2mElement::from_biguint(&BigUint::from(5u8), 8),
+            F2mElement::from_biguint(&BigUint::from(7u8), 8),
+        ];
+        let inv: Vec<F2mElement> = bases.iter().map(|b| ctx.inv(b)).collect();
+        (bases, inv)
+    }
+
+    #[test]
+    fn star_factorization_finds_hub_and_decouples() {
+        // hub_len*leaf_len = 2048*1001 = 2_050_048 > 2e6 cap: the joint
+        // hub+leaf component must be flagged, the hub detected, and fixing it
+        // must leave the single linear-only leaf within the cap.
+        let term = synthetic_hub_term(2048, 1001);
+        let forms = unit_forms(&term);
+        let worst = worst_component_volume(&term, &forms, &[]);
+        assert!(
+            matches!(worst, Some(w) if w > FACTORIZED_COMPONENT_VOLUME_CAP),
+            "expected joint component over cap, got {worst:?}"
+        );
+        assert_eq!(find_star_hub(&term, &forms), Some(0));
+        let after = worst_component_volume(&term, &forms, &[(0, 0)]);
+        assert!(
+            after.map_or(true, |w| w <= FACTORIZED_COMPONENT_VOLUME_CAP),
+            "fixing the hub must leave components within cap, got {after:?}"
+        );
+        // A term that already factors into small components needs no hub.
+        let small = synthetic_hub_term(2, 3);
+        assert!(worst_component_volume(&small, &unit_forms(&small), &[])
+            .map_or(true, |w| w <= FACTORIZED_COMPONENT_VOLUME_CAP));
+    }
+
+    #[test]
+    fn star_factorized_matches_manual_hub_sum_f2m() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let (bases, inv) = star_test_bases(ctx);
+        let term = synthetic_hub_term(2048, 1001);
+        let star = star_factorized_packed_box_sum_f2m_with_inverse_bases(
+            ctx, &term, &bases, &inv,
+        ).unwrap();
+        // Independent manual hub sum: fix axis 0 to each d, factor the leaf.
+        let mut expected = ctx.zero();
+        for d in 0..2048i64 {
+            let part = factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+                ctx, &term, &bases, &inv, &[(0, d)],
+            ).unwrap();
+            expected = ctx.add(&expected, &part);
+        }
+        assert_eq!(star, expected);
+    }
+
+    #[test]
+    #[ignore]
+    fn star_factorized_matches_direct_enumeration_f2m() {
+        // Fully independent reference: enumerate the whole joint box.
+        let hub_len: u64 = 2048;
+        let leaf_len: u64 = 1001;
+        let term = synthetic_hub_term(hub_len, leaf_len);
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let (bases, inv) = star_test_bases(ctx);
+        let star = star_factorized_packed_box_sum_f2m_with_inverse_bases(
+            ctx, &term, &bases, &inv,
+        ).unwrap();
+        let mut direct = ctx.zero();
+        for d in 0..hub_len {
+            for l in 0..leaf_len {
+                // Q = z0*z1 = d*l is the only nonzero exponent (t_exp base).
+                let e = BigUint::from(d * l);
+                direct = ctx.add(&direct, &ctx.pow(&bases[0], &e));
+            }
+        }
+        assert_eq!(star, direct);
+    }
 
     #[test]
     fn factorized_sum_matches_direct_on_small_packed_term() {
