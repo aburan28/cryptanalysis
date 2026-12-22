@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1423Z-prime-m6-resultant-norm",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
-    "invalid": 49,
-    "measured": 107,
+    "invalid": 50,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,558 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 658933,
+      "latest": 658933,
+      "latest_derived": {},
+      "metric": "direct23_fp_16_sources_r131009",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 658933
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 65375,
+      "latest": 65375,
+      "latest_derived": {},
+      "metric": "direct23_fp_16_sources_r4073",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 65375
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1509926,
+      "latest": 1509926,
+      "latest_derived": {},
+      "metric": "direct23_fp_16_sources_r524497",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 1509926
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 403111,
+      "latest": 403111,
+      "latest_derived": {},
+      "metric": "direct23_fp_16_sources_r65831",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 403111
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.8466036166006397,
+      "latest": 0.8466036166006397,
+      "latest_derived": {},
+      "metric": "distinct_p_rel_r131009",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 131007,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 0.8466036166006397
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.8951117661508229,
+      "latest": 0.8951117661508229,
+      "latest_derived": {},
+      "metric": "distinct_p_rel_r4073",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4071,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 0.8951117661508229
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.8622103165902439,
+      "latest": 0.8622103165902439,
+      "latest_derived": {},
+      "metric": "distinct_p_rel_r524497",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 524495,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 0.8622103165902439
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.8742499506296617,
+      "latest": 0.8742499506296617,
+      "latest_derived": {},
+      "metric": "distinct_p_rel_r65831",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 65829,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 0.8742499506296617
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 15,
+      "latest": 15,
+      "latest_derived": {},
+      "metric": "distinct_source_hits_r131009",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 15
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 15,
+      "latest": 15,
+      "latest_derived": {},
+      "metric": "distinct_source_hits_r4073",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 15
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 14,
+      "latest": 14,
+      "latest_derived": {},
+      "metric": "distinct_source_hits_r524497",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 14
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 16,
+      "latest": 16,
+      "latest_derived": {},
+      "metric": "distinct_source_hits_r65831",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 16
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 26334,
+      "latest": 26334,
+      "latest_derived": {},
+      "metric": "norm_factors_r131009",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 26334
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2002,
+      "latest": 2002,
+      "latest_derived": {},
+      "metric": "norm_factors_r4073",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 2002
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 80730,
+      "latest": 80730,
+      "latest_derived": {},
+      "metric": "norm_factors_r524497",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 80730
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 15504,
+      "latest": 15504,
+      "latest_derived": {},
+      "metric": "norm_factors_r65831",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 15504
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 9154730,
+      "latest": 9154730,
+      "latest_derived": {},
+      "metric": "norm_fp_one_source_r131009",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 9154730
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 422439,
+      "latest": 422439,
+      "latest_derived": {},
+      "metric": "norm_fp_one_source_r4073",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 422439
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 31217345,
+      "latest": 31217345,
+      "latest_derived": {},
+      "metric": "norm_fp_one_source_r524497",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 31217345
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 4988728,
+      "latest": 4988728,
+      "latest_derived": {},
+      "metric": "norm_fp_one_source_r65831",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 4988728
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.9590098239025395,
+      "latest": 0.9590098239025395,
+      "latest_derived": {},
+      "metric": "raw_norm_p_r131009",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 131007,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 0.9590098239025395
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.9995087202161631,
+      "latest": 0.9995087202161631,
+      "latest_derived": {},
+      "metric": "raw_norm_p_r4073",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4071,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 0.9995087202161631
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.9658147360794669,
+      "latest": 0.9658147360794669,
+      "latest_derived": {},
+      "metric": "raw_norm_p_r524497",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 524495,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 0.9658147360794669
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.9885308906409029,
+      "latest": 0.9885308906409029,
+      "latest_derived": {},
+      "metric": "raw_norm_p_r65831",
+      "points": [
+        {
+          "commit": "94376ee39a16",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 65829,
+          "record": "20261222T1423Z-prime-m6-resultant-norm",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit symmetric-power norm factor visits: M=C(N+3,5), conditional Omega(N^6/p_rel) cold visits; 60/64 distinct natural-source hits, all factors independently replayed; no candidate DLP solve.",
+          "value": 0.9885308906409029
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
     },
     {
       "better": "lower",
