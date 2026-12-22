@@ -122,6 +122,7 @@ pub fn largest_prime_factor(mut n: u64) -> u64 {
 }
 
 pub fn select_curve_and_generator(q: u64) -> (u64, u64, u64, u64, FpPoint) {
+    let mut fallback: Option<(u64, u64, u64, u64, FpPoint)> = None;
     for a in 1..q {
         for b in 1..q {
             if !is_nonsingular_fp(q, a, b) {
@@ -134,10 +135,13 @@ pub fn select_curve_and_generator(q: u64) -> (u64, u64, u64, u64, FpPoint) {
                 continue;
             }
             let r = largest_prime_factor(order);
-            if r < 5 {
+            if r < q / 2 {
                 continue;
             }
             let cofac = order / r;
+            if cofac.is_multiple_of(r) {
+                continue;
+            }
             let mut f = FpmField::new(q);
             for &pt in &pts {
                 if let FpPoint::Aff(_, y) = pt {
@@ -150,7 +154,13 @@ pub fn select_curve_and_generator(q: u64) -> (u64, u64, u64, u64, FpPoint) {
                             let two_g = fp_ec_add(&mut f, a, g, g);
                             let three_g = fp_ec_add(&mut f, a, two_g, g);
                             if two_g != FpPoint::Inf && three_g != FpPoint::Inf {
-                                return (a, b, order, r, g);
+                                if order == r {
+                                    // Prefer exact prime-order curves!
+                                    return (a, b, order, r, g);
+                                }
+                                if fallback.is_none() {
+                                    fallback = Some((a, b, order, r, g));
+                                }
                             }
                         }
                     }
@@ -158,7 +168,7 @@ pub fn select_curve_and_generator(q: u64) -> (u64, u64, u64, u64, FpPoint) {
             }
         }
     }
-    panic!("no suitable curve found for q={q}");
+    fallback.unwrap_or_else(|| panic!("no suitable curve found for q={q}"))
 }
 
 #[allow(dead_code)]

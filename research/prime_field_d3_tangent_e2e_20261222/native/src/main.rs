@@ -59,7 +59,11 @@ fn main() {
 
             assert!(rho.solved && rho.recovered_x == secret_x, "rho failed q={q} t={t}");
             assert!(pm.solved && pm.recovered_x == secret_x, "pm failed q={q} t={t}");
-            assert!(cov.solved && cov.recovered_x == secret_x, "cover failed q={q} t={t}");
+            assert!(
+                cov.solved && cov.recovered_x == secret_x,
+                "cover failed q={q} t={t} r={r} order={order} solved={} rec={} sec={} fb={} rels={} core={}x{} trials={} direct={} line={} fpm={}",
+                cov.solved, cov.recovered_x, secret_x, cov.fb_size, cov.raw_relations, cov.core_rows, cov.core_cols, cov.pullback_trials, cov.direct_hits, cov.line_hits, cov.total_fpm
+            );
 
             cover_ok += usize::from(cov.solved);
             rho_ok += usize::from(rho.solved);

@@ -384,11 +384,8 @@ pub fn d3_tangent_cover_e2e_solve(
 
     while pullback_trials < max_trials {
         pullback_trials += 1;
-        // Advance R_j
-        let idx = match r_pt {
-            FpPoint::Inf => 0,
-            FpPoint::Aff(x, _) => (x as usize) % step_w,
-        };
+        // Advance R_j blindly using deterministic RNG branch selection (avoids short cycles)
+        let idx = rng.gen_range(step_w as u64) as usize;
         r_pt = fp_ec_add(&mut f2, a, r_pt, st_pt[idx]);
         r_a = fp_add_raw(r_a, st_a[idx], r);
         r_b = fp_add_raw(r_b, st_b[idx], r);
