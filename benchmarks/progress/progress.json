@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1043Z-prime-m6-partial-beam-corrected",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 50,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -948,6 +948,190 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "higher",
+      "first": 0.003662109375,
+      "latest": 0.003662109375,
+      "latest_derived": {},
+      "metric": "natural_hit_fraction_r131009_width1",
+      "points": [
+        {
+          "commit": "08ff7e4284f1",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4096,
+          "record": "20261222T1043Z-prime-m6-partial-beam-corrected",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected shared pair-completion component: width-one score has no consistent toy yield gain; width-N has formal cubic-N cold row floor; no ECDLP attack gain",
+          "value": 0.003662109375
+        }
+      ],
+      "problem": "ecdlp:prime-m6-partial-beam",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.009765625,
+      "latest": 0.009765625,
+      "latest_derived": {},
+      "metric": "natural_hit_fraction_r4073_width1",
+      "points": [
+        {
+          "commit": "08ff7e4284f1",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4096,
+          "record": "20261222T1043Z-prime-m6-partial-beam-corrected",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected shared pair-completion component: width-one score has no consistent toy yield gain; width-N has formal cubic-N cold row floor; no ECDLP attack gain",
+          "value": 0.009765625
+        }
+      ],
+      "problem": "ecdlp:prime-m6-partial-beam",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.002685546875,
+      "latest": 0.002685546875,
+      "latest_derived": {},
+      "metric": "natural_hit_fraction_r524497_width1",
+      "points": [
+        {
+          "commit": "08ff7e4284f1",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4096,
+          "record": "20261222T1043Z-prime-m6-partial-beam-corrected",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected shared pair-completion component: width-one score has no consistent toy yield gain; width-N has formal cubic-N cold row floor; no ECDLP attack gain",
+          "value": 0.002685546875
+        }
+      ],
+      "problem": "ecdlp:prime-m6-partial-beam",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.00634765625,
+      "latest": 0.00634765625,
+      "latest_derived": {},
+      "metric": "natural_hit_fraction_r65831_width1",
+      "points": [
+        {
+          "commit": "08ff7e4284f1",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4096,
+          "record": "20261222T1043Z-prime-m6-partial-beam-corrected",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected shared pair-completion component: width-one score has no consistent toy yield gain; width-N has formal cubic-N cold row floor; no ECDLP attack gain",
+          "value": 0.00634765625
+        }
+      ],
+      "problem": "ecdlp:prime-m6-partial-beam",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 20068507.133333333,
+      "latest": 20068507.133333333,
+      "latest_derived": {},
+      "metric": "optimistic_n_row_msa_r131009_width1",
+      "points": [
+        {
+          "commit": "08ff7e4284f1",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4096,
+          "record": "20261222T1043Z-prime-m6-partial-beam-corrected",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected shared pair-completion component: width-one score has no consistent toy yield gain; width-N has formal cubic-N cold row floor; no ECDLP attack gain",
+          "value": 20068507.133333333
+        }
+      ],
+      "problem": "ecdlp:prime-m6-partial-beam",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1422422.85,
+      "latest": 1422422.85,
+      "latest_derived": {},
+      "metric": "optimistic_n_row_msa_r4073_width1",
+      "points": [
+        {
+          "commit": "08ff7e4284f1",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4096,
+          "record": "20261222T1043Z-prime-m6-partial-beam-corrected",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected shared pair-completion component: width-one score has no consistent toy yield gain; width-N has formal cubic-N cold row floor; no ECDLP attack gain",
+          "value": 1422422.85
+        }
+      ],
+      "problem": "ecdlp:prime-m6-partial-beam",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 47159723.36363637,
+      "latest": 47159723.36363637,
+      "latest_derived": {},
+      "metric": "optimistic_n_row_msa_r524497_width1",
+      "points": [
+        {
+          "commit": "08ff7e4284f1",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4096,
+          "record": "20261222T1043Z-prime-m6-partial-beam-corrected",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected shared pair-completion component: width-one score has no consistent toy yield gain; width-N has formal cubic-N cold row floor; no ECDLP attack gain",
+          "value": 47159723.36363637
+        }
+      ],
+      "problem": "ecdlp:prime-m6-partial-beam",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 8627474.692307692,
+      "latest": 8627474.692307692,
+      "latest_derived": {},
+      "metric": "optimistic_n_row_msa_r65831_width1",
+      "points": [
+        {
+          "commit": "08ff7e4284f1",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 4096,
+          "record": "20261222T1043Z-prime-m6-partial-beam-corrected",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected shared pair-completion component: width-one score has no consistent toy yield gain; width-N has formal cubic-N cold row floor; no ECDLP attack gain",
+          "value": 8627474.692307692
+        }
+      ],
+      "problem": "ecdlp:prime-m6-partial-beam",
+      "unit": "count"
     },
     {
       "better": "lower",

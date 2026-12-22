@@ -55,7 +55,7 @@
     },
     {
       "bytes": 20531,
-      "path": "suite/examples/prime_m6_partial_beam.rs",
+      "path": "research/prime_m6_partial_beam_20261222/source_v1.rs",
       "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/96/96ceee8bfbae169d0672d54809ed7bb3b9ab9de136f453e12b7492a9e8dca77d",
       "sha256": "96ceee8bfbae169d0672d54809ed7bb3b9ab9de136f453e12b7492a9e8dca77d",
       "uploaded": false

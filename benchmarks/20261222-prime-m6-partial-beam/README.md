@@ -1,0 +1,5 @@
+# 2026-12-22 partial-sum beam component costs
+
+The [study report](../../research/prime_m6_partial_beam_20261222/REPORT.md), [initial invalid run](../../research/prime_m6_partial_beam_20261222/reports/run-20261222T1036Z/REPORT.md), and [corrected run](../../research/prime_m6_partial_beam_20261222/reports/run-20261222T1044Z/REPORT.md) are the source of truth. This directory copies the [report PDF](report.pdf), both quantitative graphs as SVG and 150 dpi PNG for benchmark browsing. [pcc:unverified]
+
+The corrected width-one score/control full-point hits per 4,096 sources were `40/55,26/24,15/18,11/13` at subgroup orders `4073,65831,131009,524497`; the first run's score/control gap was invalidated. The corrected benchmark record is [20261222T1043Z](../records/20261222T1043Z-prime-m6-partial-beam-corrected.json) with a separate [machine-readable hardware and execution manifest](../../research/prime_m6_partial_beam_20261222/hardware_manifest.json). Host: macOS 27.2 arm64, 14 online CPUs, isolation unstated; corrected component wall time `64.775 s`. No ECDLP solver speedup is claimed. [pcc:unverified]
