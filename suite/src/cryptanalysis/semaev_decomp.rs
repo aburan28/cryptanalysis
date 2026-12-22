@@ -208,6 +208,11 @@ pub struct Gf2 {
     /// [`Self::reduce`] folds by shifts, `0` when the table is used.
     tri: u32,
     has_clmul: bool,
+    /// Increment 48: `lzcnt` support, recorded at construction (x86_64
+    /// only; the field does not exist elsewhere) — selects the `lzcnt`
+    /// arm of [`Self::inv_euclidean`].
+    #[cfg(target_arch = "x86_64")]
+    has_lzcnt: bool,
     euclidean_inverse: bool,
 }
 
@@ -266,6 +271,10 @@ impl Gf2 {
         let has_clmul = std::arch::is_aarch64_feature_detected!("aes");
         #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
         let has_clmul = false;
+        // Increment 48: the `lzcnt` arm of the Euclidean inverse (the
+        // baseline target compiles `leading_zeros()` to `bsr` + `xor 63`).
+        #[cfg(target_arch = "x86_64")]
+        let has_lzcnt = std::arch::is_x86_feature_detected!("lzcnt");
 
         // The shift fold needs `h · z^t` (h below `2^{n−1}`) to fit a
         // word and the second fold's overflow, below `2^{t−1}`, to land
@@ -302,6 +311,8 @@ impl Gf2 {
             positions,
             tri,
             has_clmul,
+            #[cfg(target_arch = "x86_64")]
+            has_lzcnt,
             // Increment 18: the Euclidean inverse replaces the
             // exponentiation-chain inverse for n <= 32 (measured -3.6%
             // instructions at the degree-23 analogue, -13.8% at degree
@@ -652,7 +663,11 @@ impl Gf2 {
     /// Polynomial extended Euclid, with u/v degrees at most n and Bezout
     /// coefficient shifts below 2n. The 32-bit guard keeps every intermediate
     /// in u64. Inputs are canonical elements of the irreducible field.
-    fn inv_euclidean(&self, a: u64) -> u64 {
+    /// The binary-Euclidean walk, shared by the baseline and `lzcnt`
+    /// arms (increment 48); inlined into each, so the two code paths
+    /// are the same loop with the same values.
+    #[inline(always)]
+    fn inv_euclidean_body(&self, a: u64) -> u64 {
         if a == 0 {
             return 0;
         }
@@ -670,6 +685,28 @@ impl Gf2 {
         }
         debug_assert_eq!(x & !self.mask, 0);
         x
+    }
+
+    /// Increment 48: the same walk with `lzcnt` enabled.  The baseline
+    /// target compiles `leading_zeros()` to `bsr` + `xor 63` — three
+    /// instructions — and the loop recomputes both degrees every
+    /// iteration; `lzcnt` is one instruction each.  Runtime-detected
+    /// (the `has_clmul` pattern): hosts without the feature take
+    /// [`Self::inv_euclidean_body`].
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "lzcnt")]
+    unsafe fn inv_euclidean_lzcnt(&self, a: u64) -> u64 {
+        self.inv_euclidean_body(a)
+    }
+
+    fn inv_euclidean(&self, a: u64) -> u64 {
+        #[cfg(target_arch = "x86_64")]
+        if self.has_lzcnt {
+            // SAFETY: `has_lzcnt` records the runtime detection of
+            // `lzcnt` at construction.
+            return unsafe { self.inv_euclidean_lzcnt(a) };
+        }
+        self.inv_euclidean_body(a)
     }
 
     /// `a^{-1}` by Fermat: `a^(2^n − 2)`.  Zero maps to zero.
