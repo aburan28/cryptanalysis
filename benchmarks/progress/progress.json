@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1315Z-prime-m6-small-roots",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11302,6 +11302,466 @@
         }
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 672279,
+      "latest": 672279,
+      "latest_derived": {},
+      "metric": "direct33_cold_fp_r131009",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 672279
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 67674,
+      "latest": 67674,
+      "latest_derived": {},
+      "metric": "direct33_cold_fp_r4073",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 67674
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1581839,
+      "latest": 1581839,
+      "latest_derived": {},
+      "metric": "direct33_cold_fp_r524497",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 1581839
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 446634,
+      "latest": 446634,
+      "latest_derived": {},
+      "metric": "direct33_cold_fp_r65831",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 446634
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 601718,
+      "latest": 601718,
+      "latest_derived": {},
+      "metric": "join42_cold_fp_r131009",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 601718
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 48352,
+      "latest": 48352,
+      "latest_derived": {},
+      "metric": "join42_cold_fp_r4073",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 48352
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1656269,
+      "latest": 1656269,
+      "latest_derived": {},
+      "metric": "join42_cold_fp_r524497",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 1656269
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 366150,
+      "latest": 366150,
+      "latest_derived": {},
+      "metric": "join42_cold_fp_r65831",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 366150
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.8950420881806512,
+      "latest": 0.8950420881806512,
+      "latest_derived": {},
+      "metric": "join42_over_direct33_cold_r131009",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 0.8950420881806512
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.7144841445754647,
+      "latest": 0.7144841445754647,
+      "latest_derived": {},
+      "metric": "join42_over_direct33_cold_r4073",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 0.7144841445754647
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.0470528290173653,
+      "latest": 1.0470528290173653,
+      "latest_derived": {},
+      "metric": "join42_over_direct33_cold_r524497",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 1.0470528290173653
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.8197987614019533,
+      "latest": 0.8197987614019533,
+      "latest_derived": {},
+      "metric": "join42_over_direct33_cold_r65831",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 0.8197987614019533
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2825968,
+      "latest": 2825968,
+      "latest_derived": {},
+      "metric": "pin4_cold_fp_r131009",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 2825968
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 139088,
+      "latest": 139088,
+      "latest_derived": {},
+      "metric": "pin4_cold_fp_r4073",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 139088
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 8723204,
+      "latest": 8723204,
+      "latest_derived": {},
+      "metric": "pin4_cold_fp_r524497",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 8723204
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1651348,
+      "latest": 1651348,
+      "latest_derived": {},
+      "metric": "pin4_cold_fp_r65831",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 1651348
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 2,
+      "latest": 2,
+      "latest_derived": {},
+      "metric": "relation_hits_r131009",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 2
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 2,
+      "latest": 2,
+      "latest_derived": {},
+      "metric": "relation_hits_r4073",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 2
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1,
+      "latest": 1,
+      "latest_derived": {},
+      "metric": "relation_hits_r524497",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 1
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 3,
+      "latest": 3,
+      "latest_derived": {},
+      "metric": "relation_hits_r65831",
+      "points": [
+        {
+          "commit": "11d29a4bc95f",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T1315Z-prime-m6-small-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Scoped negative for explicit modular small-root pinning: pin-four and 4+2 need Theta(N^4) cold work or space. Eight of 64 natural toy relation hits matched direct 3+3; no candidate DLP solve.",
+          "value": 3
+        }
+      ],
+      "problem": "prime-field-ecdlp-six-summand-relation-stage",
       "unit": "count"
     },
     {
