@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1143Z-prime-m6-korobov",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -948,6 +948,374 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "neutral",
+      "first": 1594483.6709725084,
+      "latest": 1594483.6709725084,
+      "latest_derived": {},
+      "metric": "candidate_cold_fp_ops_r131009",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 1594483.6709725084
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 23982.862702226215,
+      "latest": 23982.862702226215,
+      "latest_derived": {},
+      "metric": "candidate_cold_fp_ops_r4073",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 23982.862702226215
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 7976098.761098494,
+      "latest": 7976098.761098494,
+      "latest_derived": {},
+      "metric": "candidate_cold_fp_ops_r524497",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 7976098.761098494
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 710227.4487045063,
+      "latest": 710227.4487045063,
+      "latest_derived": {},
+      "metric": "candidate_cold_fp_ops_r65831",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 710227.4487045063
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.18688029066705342,
+      "latest": 0.18688029066705342,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r131009",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0.18688029066705342
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.11097471151485391,
+      "latest": 0.11097471151485391,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r4073",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0.11097471151485391
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.22345599688844742,
+      "latest": 0.22345599688844742,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r524497",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0.22345599688844742
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.17484163995685922,
+      "latest": 0.17484163995685922,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r65831",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0.17484163995685922
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 67889,
+      "latest": 67889,
+      "latest_derived": {},
+      "metric": "rho_v2_cold_fp_ops_r131009",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 67889
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 133266,
+      "latest": 133266,
+      "latest_derived": {},
+      "metric": "rho_v2_cold_fp_ops_r4073",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 133266
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 247052,
+      "latest": 247052,
+      "latest_derived": {},
+      "metric": "rho_v2_cold_fp_ops_r524497",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 247052
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 2167352,
+      "latest": 2167352,
+      "latest_derived": {},
+      "metric": "rho_v2_cold_fp_ops_r65831",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 2167352
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0,
+      "latest": 0,
+      "latest_derived": {},
+      "metric": "target_log_dependency_yield_r131009",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0,
+      "latest": 0,
+      "latest_derived": {},
+      "metric": "target_log_dependency_yield_r4073",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0,
+      "latest": 0,
+      "latest_derived": {},
+      "metric": "target_log_dependency_yield_r524497",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0,
+      "latest": 0,
+      "latest_derived": {},
+      "metric": "target_log_dependency_yield_r65831",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
     },
     {
       "better": "lower",
