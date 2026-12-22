@@ -11,6 +11,8 @@ use std::fs;
 use std::io::Write as IoWrite;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::sync::atomic::{AtomicUsize, Ordering as AtomicOrdering};
+use std::thread;
 use std::time::Instant;
 
 const STUDY_ID: &str = "L2-STAIRCASE-SLOPE-20261221";
@@ -1481,36 +1483,59 @@ fn find_highest_set_bit(mask: &[u64], mut top_word: usize) -> Option<usize> {
     }
 }
 
-/// Lazily path-compresses `pivots[c_idx]` whenever an entry `< c_idx` in its tail
-/// has subsequently acquired a pivot (e.g. via a weighted degree fall), preventing
-/// repeated cascade traversal across later rows.
+#[derive(Clone, Debug)]
+struct PivotRow {
+    epoch: u32,
+    /// Monic pivot tail entries strictly `< lead_col` in ascending column order.
+    tail: Vec<(u32, u16)>,
+}
+
+/// Lazily path-compresses `pivots[c_idx]` only when `row.epoch < cur_epoch` (i.e. a
+/// lower-column pivot arrived after `pivots[c_idx]` was last reduced) and a tail
+/// entry actually hits an existing pivot.
 fn ensure_pivot_rref(
     c_idx: usize,
-    pivots: &mut [Option<Vec<(u32, u16)>>],
+    cur_epoch: u32,
+    pivots: &mut [Option<PivotRow>],
     comp_acc: &mut [u64],
     comp_mask: &mut [u64],
     fp: Fp,
 ) {
+    let mut mark_fresh = false;
     let needs_compress = match pivots[c_idx].as_ref() {
-        Some(row) => row
-            .iter()
-            .any(|&(pc, _)| (pc as usize) < c_idx && pivots[pc as usize].is_some()),
+        Some(prow) => {
+            if prow.epoch == cur_epoch {
+                false
+            } else if prow
+                .tail
+                .iter()
+                .any(|&(pc, _)| pivots[pc as usize].is_some())
+            {
+                true
+            } else {
+                mark_fresh = true;
+                false
+            }
+        }
         None => false,
     };
+    if mark_fresh {
+        if let Some(prow) = pivots[c_idx].as_mut() {
+            prow.epoch = cur_epoch;
+        }
+    }
     if !needs_compress {
         return;
     }
-    let old_row = pivots[c_idx].take().expect("pivot exists");
+    let old_prow = pivots[c_idx].take().expect("pivot exists");
     let mut top_word = 0usize;
-    for &(pc, pv) in &old_row {
+    for &(pc, pv) in &old_prow.tail {
         let idx = pc as usize;
-        if idx < c_idx {
-            comp_acc[idx] += u64::from(pv);
-            let w_idx = idx >> 6;
-            comp_mask[w_idx] |= 1u64 << (idx & 63);
-            if w_idx > top_word {
-                top_word = w_idx;
-            }
+        comp_acc[idx] += u64::from(pv);
+        let w_idx = idx >> 6;
+        comp_mask[w_idx] |= 1u64 << (idx & 63);
+        if w_idx > top_word {
+            top_word = w_idx;
         }
     }
     let mut kept_tail: Vec<(u32, u16)> = Vec::new();
@@ -1524,23 +1549,20 @@ fn ensure_pivot_rref(
         }
         if let Some(ref sub_piv) = pivots[tc] {
             let factor = fp.p - val;
-            for &(pc, pv) in sub_piv {
+            for &(pc, pv) in &sub_piv.tail {
                 let idx = pc as usize;
-                if idx < tc {
-                    comp_acc[idx] += factor * u64::from(pv);
-                    comp_mask[idx >> 6] |= 1u64 << (idx & 63);
-                }
+                comp_acc[idx] += factor * u64::from(pv);
+                comp_mask[idx >> 6] |= 1u64 << (idx & 63);
             }
         } else {
             kept_tail.push((tc as u32, val as u16));
         }
     }
-    let mut new_row = Vec::with_capacity(kept_tail.len() + 1);
-    for &(tc, tv) in kept_tail.iter().rev() {
-        new_row.push((tc, tv));
-    }
-    new_row.push((c_idx as u32, 1u16));
-    pivots[c_idx] = Some(new_row);
+    kept_tail.reverse();
+    pivots[c_idx] = Some(PivotRow {
+        epoch: cur_epoch,
+        tail: kept_tail,
+    });
 }
 
 fn solve_weighted_macaulay(
@@ -1619,7 +1641,9 @@ fn solve_weighted_macaulay(
     let mut col_wdeg: Vec<u32> = Vec::new();
     let mut col_of: Vec<Vec<u32>> = Vec::new(); // col_of[r][tau] = col_idx (u32::MAX if unallocated)
 
-    let mut pivots: Vec<Option<Vec<(u32, u16)>>> = Vec::new();
+    let mut pivots: Vec<Option<PivotRow>> = Vec::new();
+    let mut highest_pivot_col: usize = 0;
+    let mut cur_epoch: u32 = 0;
     let mut acc: Vec<u64> = Vec::new();
     let mut mask: Vec<u64> = Vec::new();
     let mut comp_acc: Vec<u64> = Vec::new();
@@ -1748,6 +1772,7 @@ fn solve_weighted_macaulay(
                         if pivots[c_idx].is_some() {
                             ensure_pivot_rref(
                                 c_idx,
+                                cur_epoch,
                                 &mut pivots,
                                 &mut comp_acc,
                                 &mut comp_mask,
@@ -1755,14 +1780,12 @@ fn solve_weighted_macaulay(
                             );
                         }
                         if let Some(ref piv_row) = pivots[c_idx] {
-                            // `piv_row` is monic (`lc == 1` at `c_idx`), so subtract `val * piv_row` on tail `< c_idx`.
+                            // `piv_row` is monic (`lc == 1` at `c_idx`), so subtract `val * piv_row.tail` on `< c_idx`.
                             let factor = fp.p - val;
-                            for &(pc, pv) in piv_row {
+                            for &(pc, pv) in &piv_row.tail {
                                 let idx = pc as usize;
-                                if idx < c_idx {
-                                    acc[idx] += factor * u64::from(pv);
-                                    mask[idx >> 6] |= 1u64 << (idx & 63);
-                                }
+                                acc[idx] += factor * u64::from(pv);
+                                mask[idx >> 6] |= 1u64 << (idx & 63);
                             }
                         } else {
                             kept_nonpivots.push((c_idx as u32, val));
@@ -1773,15 +1796,16 @@ fn solve_weighted_macaulay(
                         let (lead_col_u32, lead_val) = kept_nonpivots[0];
                         let lead_col = lead_col_u32 as usize;
                         let inv_lead = fp.inv(lead_val);
-                        let piv_entries: Vec<(u32, u16)> = kept_nonpivots
+                        let piv_tail: Vec<(u32, u16)> = kept_nonpivots[1..]
                             .iter()
                             .rev()
                             .map(|&(idx, v)| (idx, fp.mul(v, inv_lead) as u16))
                             .collect();
-                        debug_assert_eq!(
-                            piv_entries.last().copied(),
-                            Some((lead_col as u32, 1u16))
-                        );
+                        if lead_col < highest_pivot_col {
+                            cur_epoch = cur_epoch.wrapping_add(1);
+                        } else {
+                            highest_pivot_col = lead_col;
+                        }
 
                         if col_wdeg[lead_col] < w_cur && d_fall.is_none() {
                             d_fall = Some(w_cur);
@@ -1811,7 +1835,10 @@ fn solve_weighted_macaulay(
                                 }
                             }
                         }
-                        pivots[lead_col] = Some(piv_entries);
+                        pivots[lead_col] = Some(PivotRow {
+                            epoch: cur_epoch,
+                            tail: piv_tail,
+                        });
                     }
                 }
             }
@@ -1914,17 +1941,15 @@ fn solve_weighted_macaulay(
         let mut p_i = match src {
             MinSource::Pivot(c_idx) => {
                 // Fast flat-accumulator back-reduction of this single minimal pivot row against lower pivots!
-                let row = pivots[c_idx].as_ref().expect("pivot exists");
+                let prow = pivots[c_idx].as_ref().expect("pivot exists");
                 let mut top_word = 0usize;
-                for &(pc, pv) in row {
+                for &(pc, pv) in &prow.tail {
                     let idx = pc as usize;
-                    if idx < c_idx {
-                        acc[idx] += u64::from(pv);
-                        let w_idx = idx >> 6;
-                        mask[w_idx] |= 1u64 << (idx & 63);
-                        if w_idx > top_word {
-                            top_word = w_idx;
-                        }
+                    acc[idx] += u64::from(pv);
+                    let w_idx = idx >> 6;
+                    mask[w_idx] |= 1u64 << (idx & 63);
+                    if w_idx > top_word {
+                        top_word = w_idx;
                     }
                 }
                 let mut kept_tail: Vec<(u32, u16)> = Vec::new();
@@ -1938,12 +1963,10 @@ fn solve_weighted_macaulay(
                     }
                     if let Some(ref sub_piv) = pivots[tc] {
                         let factor = fp.p - val;
-                        for &(pc, pv) in sub_piv {
+                        for &(pc, pv) in &sub_piv.tail {
                             let idx = pc as usize;
-                            if idx < tc {
-                                acc[idx] += factor * u64::from(pv);
-                                mask[idx >> 6] |= 1u64 << (idx & 63);
-                            }
+                            acc[idx] += factor * u64::from(pv);
+                            mask[idx >> 6] |= 1u64 << (idx & 63);
                         }
                     } else {
                         kept_tail.push((tc as u32, val as u16));
@@ -2447,44 +2470,80 @@ fn run_full_study(msolve_bin: &str, out_json: &Path) {
                     let sys = build_kummer_system(m, t, curve.a, curve.b, target.xr, fp);
                     let cross_check_tower = t <= 3;
 
+                    let expected_tower_dim = 1usize << (m * t);
+                    let n_workers = thread::available_parallelism()
+                        .map(|nz| nz.get().min(24))
+                        .unwrap_or(8)
+                        .min(specs.len());
+                    let next_spec = AtomicUsize::new(0);
+                    let mut slots: Vec<Option<WeightRunRecord>> = vec![None; specs.len()];
+
+                    thread::scope(|s| {
+                        let mut handles = Vec::with_capacity(n_workers);
+                        for _ in 0..n_workers {
+                            let next_ref = &next_spec;
+                            let specs_ref = &specs;
+                            let sys_ref = &sys;
+                            handles.push(s.spawn(move || {
+                                let mut local_done = Vec::new();
+                                loop {
+                                    let idx = next_ref.fetch_add(1, AtomicOrdering::Relaxed);
+                                    if idx >= specs_ref.len() {
+                                        break;
+                                    }
+                                    let spec = &specs_ref[idx];
+                                    let w = spec.instantiate(sys_ref);
+                                    let outcome = solve_weighted_macaulay(
+                                        sys_ref,
+                                        &w,
+                                        target.d_sol,
+                                        fp,
+                                        cross_check_tower,
+                                    );
+                                    if ((m == 2 && t <= 3) || (m == 3 && t == 2))
+                                        && spec.kind != "searched_asym"
+                                    {
+                                        assert!(
+                                            verify_gb_spairs_zero(&outcome.full_gb_polys, &w, fp),
+                                            "extracted G_w(I_full) failed S-pair check on p={p} m={m} t={t} {}",
+                                            spec.name
+                                        );
+                                    }
+                                    local_done.push((
+                                        idx,
+                                        WeightRunRecord {
+                                            schedule: spec.name.clone(),
+                                            kind: spec.kind,
+                                            weights: w,
+                                            outcome,
+                                        },
+                                    ));
+                                }
+                                local_done
+                            }));
+                        }
+                        for h in handles {
+                            for (idx, rec) in h.join().expect("worker panicked") {
+                                slots[idx] = Some(rec);
+                            }
+                        }
+                    });
+
                     let mut cones = BTreeSet::new();
                     let mut weight_runs = Vec::with_capacity(specs.len());
-                    let expected_tower_dim = 1usize << (m * t);
-
-                    for spec in &specs {
-                        let w = spec.instantiate(&sys);
-                        let outcome = solve_weighted_macaulay(
-                            &sys,
-                            &w,
-                            target.d_sol,
-                            fp,
-                            cross_check_tower,
-                        );
+                    for slot in slots {
+                        let rec = slot.expect("every spec completed");
                         total_weighted_solves += 1;
-
                         p1_tower_staircase_checks += 1;
-                        if outcome.tower_staircase_dim != expected_tower_dim {
+                        if rec.outcome.tower_staircase_dim != expected_tower_dim {
                             p1_tower_staircase_failures += 1;
                         }
                         p1_full_staircase_checks += 1;
-                        if outcome.full_staircase_dim != target.d_sol {
+                        if rec.outcome.full_staircase_dim != target.d_sol {
                             p1_full_staircase_failures += 1;
                         }
-                        // On small cells, verify S-pair closure of extracted G_w(I_full) directly.
-                        if ((m == 2 && t <= 3) || (m == 3 && t == 2)) && spec.kind != "searched_asym" {
-                            assert!(
-                                verify_gb_spairs_zero(&outcome.full_gb_polys, &w, fp),
-                                "extracted G_w(I_full) failed S-pair check on p={p} m={m} t={t} {}",
-                                spec.name
-                            );
-                        }
-                        cones.insert(outcome.tower_cone_signature.clone());
-                        weight_runs.push(WeightRunRecord {
-                            schedule: spec.name.clone(),
-                            kind: spec.kind,
-                            weights: w,
-                            outcome,
-                        });
+                        cones.insert(rec.outcome.tower_cone_signature.clone());
+                        weight_runs.push(rec);
                     }
 
                     // Ray-scaling invariance control `scale(3, pole)` on all `t <= 4` cells.
