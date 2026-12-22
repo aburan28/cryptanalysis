@@ -47,6 +47,37 @@ pub fn ecc2k130_degree_order_bound() -> (BigUint, BigUint) {
     (net_budget, order)
 }
 
+/// Route-(b) mirror: the same budget with the explicit-degree `Delta`
+/// short-index bound (Lean `Degree.netBudget_bdd`, `ECSolve/HeightControl.lean`,
+/// via `Family.Data.common_bdd` / `Positions.low_bdd`) in place of the cap
+/// tower.  For the ECC2K-130 schedule (`d = 4`, short index `4*n+6 = 50 >= 5`)
+/// this is strictly smaller than the cap budget — `Delta n < cap n` from
+/// `n = 5` onward, by the factor `cap(50)/Delta(50)`.
+pub fn ecc2k130_degree_order_bound_bdd() -> (BigUint, BigUint) {
+    let s = ecc2k130_formal_schedule();
+    let b = BigUint::from(s.b);
+    let d = s.d;
+    let n = 3 * d - 1;
+    let radius = BigUint::from(100u64)
+        * BigUint::from(d + 1).pow(3)
+        * &b
+        * &b;
+    let delta = delta_degree((4 * n + 6) as u32);
+    let short_factor = BigUint::from(13u8) * BigUint::from(3u8).pow((n - 1) as u32);
+    let h = &radius + BigUint::one();
+    // Lean: netBudget_bdd B d = QuotientHalve.budget (Delta (4*n+6)) n (radius+1)
+    //         = 2*Delta(4*n+6)*(13*3^(n-1))*(8*H^2).
+    let net_budget_bdd = BigUint::from(2u8)
+        * &delta
+        * short_factor
+        * BigUint::from(8u8)
+        * &h
+        * &h;
+    let exponent = BigUint::from(4 * d) + BigUint::from(d) * &b * &b;
+    let order_bdd = (&net_budget_bdd + BigUint::one()) * exponent;
+    (net_budget_bdd, order_bdd)
+}
+
 /// Structural decomposition of the Lean `Degree.netBudget` certificate
 /// (`ECSolve.QuotientHalve.common` / `common_powers`): the recovered
 /// denominator is `D = D0^(8*H^2)` where `D0` is the common denominator of
@@ -422,6 +453,57 @@ mod tests {
         assert!(
             quotient_digits >= 100,
             "cap(524)/Delta(524) must have at least 100 digits, got {quotient_digits}"
+        );
+    }
+
+    /// Lean `Degree.netBudget_bdd` (route (b)) beats the cap-tower
+    /// `Degree.netBudget` on the real ECC2K-130 schedule, and the precision /
+    /// pool mirrors `Bounds.precision_bdd = 2*order(netBudget_bdd)` and
+    /// `Bounds.poolSize_bdd` keep the same shape.
+    #[test]
+    fn delta_budget_beats_cap_on_real_schedule() {
+        let (net_cap, order_cap) = ecc2k130_degree_order_bound();
+        let (net_bdd, order_bdd) = ecc2k130_degree_order_bound_bdd();
+        // The Delta short-index bound is strictly smaller at the real
+        // schedule's index (d = 4 => 4*(3*d-1)+6 = 50 >= 5).
+        assert!(
+            net_bdd < net_cap,
+            "route-(b) Delta budget must beat the cap-tower budget"
+        );
+        assert!(order_bdd < order_cap, "order bound must shrink too");
+        // Exact formula identity (pins the Lean budget formula):
+        // netBudget_bdd = 2 * Delta(50) * 13 * 3^(n-1) * 8 * H^2 with
+        // n = 3*d-1 = 11, H = radius+1.
+        let s = ecc2k130_formal_schedule();
+        let n = 3 * s.d - 1;
+        let radius = BigUint::from(100u64)
+            * BigUint::from(s.d + 1).pow(3)
+            * BigUint::from(s.b)
+            * BigUint::from(s.b);
+        let h = &radius + BigUint::one();
+        let expected = BigUint::from(2u8)
+            * delta_degree((4 * n + 6) as u32)
+            * BigUint::from(13u8)
+            * BigUint::from(3u8).pow((n - 1) as u32)
+            * BigUint::from(8u8)
+            * &h
+            * &h;
+        assert_eq!(net_bdd, expected, "netBudget_bdd formula identity");
+        // Bounds.precision_bdd = 2 * order(netBudget_bdd); the pool bound
+        // poolSize_bdd = max(edgeScan(precision_bdd), 6*d+2) dominates the
+        // seed requirement 6*d+2 = 26 at d = 4.
+        let precision_bdd = BigUint::from(2u8) * &order_bdd;
+        assert!(precision_bdd >= BigUint::from(6u32 * 4 + 2));
+        // Improvement factor at the real index: cap(50)/Delta(50) =
+        // 16*(16/9)^50/161 ~ 10^11.5, i.e. a dozen digits of improvement.
+        let ratio_digits = {
+            let cd = cap_degree(50).to_str_radix(10).len();
+            let dd = delta_degree(50).to_str_radix(10).len();
+            cd.saturating_sub(dd)
+        };
+        assert!(
+            ratio_digits >= 10,
+            "cap(50)/Delta(50) should have >= 10 digits, got {ratio_digits}"
         );
     }
 }
