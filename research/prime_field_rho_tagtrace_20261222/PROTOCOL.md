@@ -100,7 +100,7 @@ For every solve, the harness records exact counts:
 across **at least 2 of the 3 primes** at batch width **$W \ge 16$** (constant-factor
 win; expected scaling exponent remains $0.50$ `[pcc:unverified]`).
 
-Otherwise, the falsifier is **refuted** (null / negative result for tag tracing
+Otherwise, the falsifier is **refuted** `[pcc:unverified]` (null / negative result for tag tracing
 at batched widths $W \ge 16$).
 
 ## 7. Formal Proof & Audit Requirements
