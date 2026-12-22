@@ -1,0 +1,7 @@
+# Run 20261222T0517Z — translated x-kernel rank census
+
+The [frozen protocol](../../PROTOCOL.md), [dated cost-unit amendment](../../AMENDMENT.md), [panel](../../PANEL.json), and [deterministic seed manifest](../../SEEDS.json) define this exact four-rung toy run. Host: macOS 27.2 arm64, 14 online CPUs, shared/unisolated. No timing comparison or independent stochastic replicates are claimed. Four of four rungs completed without timeout. [pcc:unverified]
+
+Measured finite ranks are `20/20,24/24,28/28,30/30`; exact six-distinct full-point support is `4073/4073,58121/65831,123902/131009,353682/524497`. The [quantitative graph](rank_support.svg) shows these recorded fractions. The support is an exact fixed-base census, not an estimate; there is no sampling interval. [Raw Rust rows](../../results.jsonl), [independent Sage replay](../../sage_audit.jsonl), [resource trace](../../resource.txt), and [source-linked PDF](RUN.pdf) are the run evidence. No target discrete log or matched rho was run, so no attack comparison is made. [pcc:unverified]
+
+Source pins (SHA-256): Rust `c3444d59a53b61beff2774fe05fe0ed3ebb498cc919c15ff664065f82f446078`; protocol `8d68df96756ce8540abbe99ee9a1d0471420d1b4d78f55e090bbee59940b7d5c`; panel `68133ccc5512beca391bb38ff3c1d807dd6718a4054cae55aec8e9f81f326441`; seed manifest `3d4be2261dea098f45079ab908c4e3caa56622f6219a4ad89381c414e27e7db5`. The closed benchmark record pins raw hashes. [pcc:unverified]

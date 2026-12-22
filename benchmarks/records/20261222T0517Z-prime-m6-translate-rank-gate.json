@@ -1,0 +1,85 @@
+{
+  "branch": "research/prime-m6-translate-rank-20261222",
+  "closed_utc": "2026-12-22T05:20:49+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/tmp/prime_m6_translate_rank > research/prime_m6_translate_rank_20261222/results.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T05:17:25+00:00",
+      "wall_s": 0.702
+    }
+  ],
+  "commit": "137531da0c1ed1b9ee79d95bcb1e7a851072d670",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T05:17:15+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_translate_rank_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0517Z-prime-m6-translate-rank-gate",
+  "metrics": [
+    {
+      "baseline": 30.0,
+      "better": "lower",
+      "n": 30,
+      "name": "largest-rung-finite-kernel-rank",
+      "note": "Exact rank over Fp of x(P_i+P_j); no low-rank compression on this frozen base",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 30.0
+    }
+  ],
+  "problem": "kernel:prime_m6_translate_rank",
+  "raw": [
+    {
+      "bytes": 1685,
+      "path": "research/prime_m6_translate_rank_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/11/11a40116a69d17cb581ff371c374d66c3a6f79bc5700175701118962634cabd6",
+      "sha256": "11a40116a69d17cb581ff371c374d66c3a6f79bc5700175701118962634cabd6",
+      "uploaded": false
+    },
+    {
+      "bytes": 407,
+      "path": "research/prime_m6_translate_rank_20261222/sage_audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c7/c732fd74d6ddbd2b39f1930a141e49290cdfb3d50dba0f11fa1d08330c20d5c8",
+      "sha256": "c732fd74d6ddbd2b39f1930a141e49290cdfb3d50dba0f11fa1d08330c20d5c8",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_translate_rank_20261222/resource.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/37/37abf9a25ac14084f8c509d3e72feb8315cad58a9cf4ded00c123f1ffbc194c2",
+      "sha256": "37abf9a25ac14084f8c509d3e72feb8315cad58a9cf4ded00c123f1ffbc194c2",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_translate_rank_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_translate_rank_20261222/rank_support.svg",
+      "research/prime_m6_translate_rank_20261222/diagram.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-translate-rank-gate",
+  "status": "measured",
+  "summary": "Exact pole identity and four full-rank toy matrices reject plain separable translated x-kernel compression; no DLP claim.",
+  "validation": "research/prime_m6_translate_rank_20261222/sage_audit.jsonl"
+}
