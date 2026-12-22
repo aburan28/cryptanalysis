@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0703Z-rho-bestof-k-indegree",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,213 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.3699,
+      "latest": 1.3699,
+      "latest_derived": {},
+      "metric": "bestof2_step_speedup_gmean",
+      "points": [
+        {
+          "commit": "9c15baa945af",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 840,
+          "record": "20261222T0703Z-rho-bestof-k-indegree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-BESTOF-K-INDEGREE-20261222: 3360/3360 blind solves recovered, 240/240 A/A exact (1.000000). Verdict inv_weight=10 (<0.97x gate): PARTIAL (W=16: 0.9513x, W=32: 0.9445x, W=64: 1.0722x, W=256: 1.0665x; W*=32). Empirical step speedups: k=2 1.3699x, k=3 1.2866x, k=4 1.6660x.",
+          "value": 1.3699
+        }
+      ],
+      "problem": "prime-field-ecdlp-rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.9513,
+      "latest": 0.9513,
+      "latest_derived": {},
+      "metric": "bestof2_w16_ratio_w10",
+      "points": [
+        {
+          "commit": "9c15baa945af",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 120,
+          "record": "20261222T0703Z-rho-bestof-k-indegree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-BESTOF-K-INDEGREE-20261222: 3360/3360 blind solves recovered, 240/240 A/A exact (1.000000). Verdict inv_weight=10 (<0.97x gate): PARTIAL (W=16: 0.9513x, W=32: 0.9445x, W=64: 1.0722x, W=256: 1.0665x; W*=32). Empirical step speedups: k=2 1.3699x, k=3 1.2866x, k=4 1.6660x.",
+          "value": 0.9513
+        }
+      ],
+      "problem": "prime-field-ecdlp-rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.0665,
+      "latest": 1.0665,
+      "latest_derived": {},
+      "metric": "bestof2_w256_ratio_w10",
+      "points": [
+        {
+          "commit": "9c15baa945af",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 120,
+          "record": "20261222T0703Z-rho-bestof-k-indegree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-BESTOF-K-INDEGREE-20261222: 3360/3360 blind solves recovered, 240/240 A/A exact (1.000000). Verdict inv_weight=10 (<0.97x gate): PARTIAL (W=16: 0.9513x, W=32: 0.9445x, W=64: 1.0722x, W=256: 1.0665x; W*=32). Empirical step speedups: k=2 1.3699x, k=3 1.2866x, k=4 1.6660x.",
+          "value": 1.0665
+        }
+      ],
+      "problem": "prime-field-ecdlp-rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.9445,
+      "latest": 0.9445,
+      "latest_derived": {},
+      "metric": "bestof2_w32_ratio_w10",
+      "points": [
+        {
+          "commit": "9c15baa945af",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 120,
+          "record": "20261222T0703Z-rho-bestof-k-indegree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-BESTOF-K-INDEGREE-20261222: 3360/3360 blind solves recovered, 240/240 A/A exact (1.000000). Verdict inv_weight=10 (<0.97x gate): PARTIAL (W=16: 0.9513x, W=32: 0.9445x, W=64: 1.0722x, W=256: 1.0665x; W*=32). Empirical step speedups: k=2 1.3699x, k=3 1.2866x, k=4 1.6660x.",
+          "value": 0.9445
+        }
+      ],
+      "problem": "prime-field-ecdlp-rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.0722,
+      "latest": 1.0722,
+      "latest_derived": {},
+      "metric": "bestof2_w64_ratio_w10",
+      "points": [
+        {
+          "commit": "9c15baa945af",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 120,
+          "record": "20261222T0703Z-rho-bestof-k-indegree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-BESTOF-K-INDEGREE-20261222: 3360/3360 blind solves recovered, 240/240 A/A exact (1.000000). Verdict inv_weight=10 (<0.97x gate): PARTIAL (W=16: 0.9513x, W=32: 0.9445x, W=64: 1.0722x, W=256: 1.0665x; W*=32). Empirical step speedups: k=2 1.3699x, k=3 1.2866x, k=4 1.6660x.",
+          "value": 1.0722
+        }
+      ],
+      "problem": "prime-field-ecdlp-rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.0595,
+      "latest": 1.0595,
+      "latest_derived": {},
+      "metric": "bestof2_w64_ratio_w30",
+      "points": [
+        {
+          "commit": "9c15baa945af",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 120,
+          "record": "20261222T0703Z-rho-bestof-k-indegree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-BESTOF-K-INDEGREE-20261222: 3360/3360 blind solves recovered, 240/240 A/A exact (1.000000). Verdict inv_weight=10 (<0.97x gate): PARTIAL (W=16: 0.9513x, W=32: 0.9445x, W=64: 1.0722x, W=256: 1.0665x; W*=32). Empirical step speedups: k=2 1.3699x, k=3 1.2866x, k=4 1.6660x.",
+          "value": 1.0595
+        }
+      ],
+      "problem": "prime-field-ecdlp-rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.2866,
+      "latest": 1.2866,
+      "latest_derived": {},
+      "metric": "bestof3_step_speedup_gmean",
+      "points": [
+        {
+          "commit": "9c15baa945af",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 840,
+          "record": "20261222T0703Z-rho-bestof-k-indegree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-BESTOF-K-INDEGREE-20261222: 3360/3360 blind solves recovered, 240/240 A/A exact (1.000000). Verdict inv_weight=10 (<0.97x gate): PARTIAL (W=16: 0.9513x, W=32: 0.9445x, W=64: 1.0722x, W=256: 1.0665x; W*=32). Empirical step speedups: k=2 1.3699x, k=3 1.2866x, k=4 1.6660x.",
+          "value": 1.2866
+        }
+      ],
+      "problem": "prime-field-ecdlp-rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.666,
+      "latest": 1.666,
+      "latest_derived": {},
+      "metric": "bestof4_step_speedup_gmean",
+      "points": [
+        {
+          "commit": "9c15baa945af",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 840,
+          "record": "20261222T0703Z-rho-bestof-k-indegree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-BESTOF-K-INDEGREE-20261222: 3360/3360 blind solves recovered, 240/240 A/A exact (1.000000). Verdict inv_weight=10 (<0.97x gate): PARTIAL (W=16: 0.9513x, W=32: 0.9445x, W=64: 1.0722x, W=256: 1.0665x; W*=32). Empirical step speedups: k=2 1.3699x, k=3 1.2866x, k=4 1.6660x.",
+          "value": 1.666
+        }
+      ],
+      "problem": "prime-field-ecdlp-rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "grid_recovery_rate",
+      "points": [
+        {
+          "commit": "9c15baa945af",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 3360,
+          "record": "20261222T0703Z-rho-bestof-k-indegree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "RHO-BESTOF-K-INDEGREE-20261222: 3360/3360 blind solves recovered, 240/240 A/A exact (1.000000). Verdict inv_weight=10 (<0.97x gate): PARTIAL (W=16: 0.9513x, W=32: 0.9445x, W=64: 1.0722x, W=256: 1.0665x; W*=32). Empirical step speedups: k=2 1.3699x, k=3 1.2866x, k=4 1.6660x.",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-field-ecdlp-rho",
+      "unit": "ratio"
     },
     {
       "better": "lower",

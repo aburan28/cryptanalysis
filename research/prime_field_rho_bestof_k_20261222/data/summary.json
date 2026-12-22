@@ -1,0 +1,266 @@
+{
+  "grid_total": 3360,
+  "grid_ok": 3360,
+  "aa_total": 240,
+  "aa_ok": 240,
+  "aa_summary": {
+    "p65537": {
+      "arm_a_w10": 3580.45,
+      "arm_b_w10": 3580.45,
+      "ratio": 1.0
+    },
+    "p262147": {
+      "arm_a_w10": 6694.325,
+      "arm_b_w10": 6694.325,
+      "ratio": 1.0
+    },
+    "p1048583": {
+      "arm_a_w10": 10723.275,
+      "arm_b_w10": 10723.275,
+      "ratio": 1.0
+    }
+  },
+  "verdict_w10": "PARTIAL",
+  "gate_gmeans_w10": {
+    "16": 0.951296086444367,
+    "32": 0.9444896902683027,
+    "64": 1.0721739193469206,
+    "256": 1.0665198027613214
+  },
+  "gate_gmeans_w30": {
+    "16": 0.9150762640726128,
+    "32": 0.9238096031219104,
+    "64": 1.059484722157781,
+    "256": 1.063243616007178
+  },
+  "w_star_w10": 32,
+  "w_star_w30": 32,
+  "overall_speedup": {
+    "plain_dp_rho": {
+      "k": 1,
+      "theory": 1.0,
+      "mean": 1.0,
+      "median": 1.0,
+      "gmean": 1.0
+    },
+    "best_of_2_shared_pm": {
+      "k": 2,
+      "theory": 1.1547005383792515,
+      "mean": 1.3781517276800528,
+      "median": 1.37875056999544,
+      "gmean": 1.3698578854642174
+    },
+    "best_of_3_rho": {
+      "k": 3,
+      "theory": 1.3416407864998738,
+      "mean": 1.2915779163154966,
+      "median": 1.2667985785818123,
+      "gmean": 1.2866463654592728
+    },
+    "best_of_4_rho": {
+      "k": 4,
+      "theory": 1.5118578920369088,
+      "mean": 1.680841283633037,
+      "median": 1.6457349700975763,
+      "gmean": 1.6660434536917108
+    }
+  },
+  "agg_by_w_walk": {
+    "W1:plain_dp_rho": {
+      "gmean_ratio_w10": 1.0,
+      "gmean_ratio_w30": 1.0,
+      "gmean_step_speedup": 1.0,
+      "min_ratio_w10": 1.0,
+      "max_ratio_w10": 1.0
+    },
+    "W1:best_of_2_shared_pm": {
+      "gmean_ratio_w10": 0.8179274915738728,
+      "gmean_ratio_w30": 0.7518468871078382,
+      "gmean_step_speedup": 1.4106478830551592,
+      "min_ratio_w10": 0.7805670035052726,
+      "max_ratio_w10": 0.8376962615071385
+    },
+    "W1:best_of_3_rho": {
+      "gmean_ratio_w10": 1.3958159659646243,
+      "gmean_ratio_w30": 1.0280674844230537,
+      "gmean_step_speedup": 1.26738065564279,
+      "min_ratio_w10": 1.328923044254862,
+      "max_ratio_w10": 1.4747960943740872
+    },
+    "W1:best_of_4_rho": {
+      "gmean_ratio_w10": 1.0953350161937012,
+      "gmean_ratio_w30": 0.823857553471006,
+      "gmean_step_speedup": 1.544650374542278,
+      "min_ratio_w10": 0.9492160802546089,
+      "max_ratio_w10": 1.2694505360313835
+    },
+    "W4:plain_dp_rho": {
+      "gmean_ratio_w10": 1.0,
+      "gmean_ratio_w30": 1.0,
+      "gmean_step_speedup": 1.0,
+      "min_ratio_w10": 1.0,
+      "max_ratio_w10": 1.0
+    },
+    "W4:best_of_2_shared_pm": {
+      "gmean_ratio_w10": 0.8248185922548036,
+      "gmean_ratio_w30": 0.7586668121804179,
+      "gmean_step_speedup": 1.5253690892410547,
+      "min_ratio_w10": 0.8021209907603406,
+      "max_ratio_w10": 0.8578178908945447
+    },
+    "W4:best_of_3_rho": {
+      "gmean_ratio_w10": 1.6923565876601783,
+      "gmean_ratio_w30": 1.3184268998041773,
+      "gmean_step_speedup": 1.3539228983807838,
+      "min_ratio_w10": 1.5837609605420484,
+      "max_ratio_w10": 1.866810007167025
+    },
+    "W4:best_of_4_rho": {
+      "gmean_ratio_w10": 1.1058948947872709,
+      "gmean_ratio_w30": 0.8732013890480357,
+      "gmean_step_speedup": 1.9559031930710835,
+      "min_ratio_w10": 1.0504143417032017,
+      "max_ratio_w10": 1.2029294317807873
+    },
+    "W8:plain_dp_rho": {
+      "gmean_ratio_w10": 1.0,
+      "gmean_ratio_w30": 1.0,
+      "gmean_step_speedup": 1.0,
+      "min_ratio_w10": 1.0,
+      "max_ratio_w10": 1.0
+    },
+    "W8:best_of_2_shared_pm": {
+      "gmean_ratio_w10": 0.9054054977596503,
+      "gmean_ratio_w30": 0.8512585185273883,
+      "gmean_step_speedup": 1.4260978075375157,
+      "min_ratio_w10": 0.8093169867232214,
+      "max_ratio_w10": 0.9730481376860128
+    },
+    "W8:best_of_3_rho": {
+      "gmean_ratio_w10": 1.6979940059767245,
+      "gmean_ratio_w30": 1.4293415786920418,
+      "gmean_step_speedup": 1.4476121190095776,
+      "min_ratio_w10": 1.6516395030165696,
+      "max_ratio_w10": 1.7675183358273754
+    },
+    "W8:best_of_4_rho": {
+      "gmean_ratio_w10": 1.3169979304673542,
+      "gmean_ratio_w30": 1.1179280146112678,
+      "gmean_step_speedup": 1.7545045238929058,
+      "min_ratio_w10": 1.1943532533434047,
+      "max_ratio_w10": 1.453583107022114
+    },
+    "W16:plain_dp_rho": {
+      "gmean_ratio_w10": 1.0,
+      "gmean_ratio_w30": 1.0,
+      "gmean_step_speedup": 1.0,
+      "min_ratio_w10": 1.0,
+      "max_ratio_w10": 1.0
+    },
+    "W16:best_of_2_shared_pm": {
+      "gmean_ratio_w10": 0.951296086444367,
+      "gmean_ratio_w30": 0.9150762640726128,
+      "gmean_step_speedup": 1.3766290187271806,
+      "min_ratio_w10": 0.8589648334670059,
+      "max_ratio_w10": 1.1436750961295572
+    },
+    "W16:best_of_3_rho": {
+      "gmean_ratio_w10": 2.1706199826326764,
+      "gmean_ratio_w30": 1.955096324806607,
+      "gmean_step_speedup": 1.17722575409651,
+      "min_ratio_w10": 2.017949840823095,
+      "max_ratio_w10": 2.468803502764602
+    },
+    "W16:best_of_4_rho": {
+      "gmean_ratio_w10": 1.3974594625746954,
+      "gmean_ratio_w30": 1.2651044247768517,
+      "gmean_step_speedup": 1.7187139865544818,
+      "min_ratio_w10": 1.213125706650221,
+      "max_ratio_w10": 1.5424887965795653
+    },
+    "W32:plain_dp_rho": {
+      "gmean_ratio_w10": 1.0,
+      "gmean_ratio_w30": 1.0,
+      "gmean_step_speedup": 1.0,
+      "min_ratio_w10": 1.0,
+      "max_ratio_w10": 1.0
+    },
+    "W32:best_of_2_shared_pm": {
+      "gmean_ratio_w10": 0.9444896902683027,
+      "gmean_ratio_w30": 0.9238096031219104,
+      "gmean_step_speedup": 1.3978643036492107,
+      "min_ratio_w10": 0.8570191148901982,
+      "max_ratio_w10": 1.0521074159701227
+    },
+    "W32:best_of_3_rho": {
+      "gmean_ratio_w10": 1.9921413076358006,
+      "gmean_ratio_w30": 1.8790520884010293,
+      "gmean_step_speedup": 1.3132465029943503,
+      "min_ratio_w10": 1.8201579696648078,
+      "max_ratio_w10": 2.155352206036894
+    },
+    "W32:best_of_4_rho": {
+      "gmean_ratio_w10": 1.3925921476567453,
+      "gmean_ratio_w30": 1.317393718191086,
+      "gmean_step_speedup": 1.7611511848612826,
+      "min_ratio_w10": 1.3127274500742006,
+      "max_ratio_w10": 1.5437327211291287
+    },
+    "W64:plain_dp_rho": {
+      "gmean_ratio_w10": 1.0,
+      "gmean_ratio_w30": 1.0,
+      "gmean_step_speedup": 1.0,
+      "min_ratio_w10": 1.0,
+      "max_ratio_w10": 1.0
+    },
+    "W64:best_of_2_shared_pm": {
+      "gmean_ratio_w10": 1.0721739193469206,
+      "gmean_ratio_w30": 1.059484722157781,
+      "gmean_step_speedup": 1.2354076735960455,
+      "min_ratio_w10": 0.9830251615696715,
+      "max_ratio_w10": 1.1256689240843558
+    },
+    "W64:best_of_3_rho": {
+      "gmean_ratio_w10": 2.246216192623638,
+      "gmean_ratio_w30": 2.177699638753148,
+      "gmean_step_speedup": 1.183519551182726,
+      "min_ratio_w10": 2.212191644089548,
+      "max_ratio_w10": 2.292565965760353
+    },
+    "W64:best_of_4_rho": {
+      "gmean_ratio_w10": 1.6795769037562103,
+      "gmean_ratio_w30": 1.6307753196271633,
+      "gmean_step_speedup": 1.477929348751453,
+      "min_ratio_w10": 1.6695684205523078,
+      "max_ratio_w10": 1.694128165242074
+    },
+    "W256:plain_dp_rho": {
+      "gmean_ratio_w10": 1.0,
+      "gmean_ratio_w30": 1.0,
+      "gmean_step_speedup": 1.0,
+      "min_ratio_w10": 1.0,
+      "max_ratio_w10": 1.0
+    },
+    "W256:best_of_2_shared_pm": {
+      "gmean_ratio_w10": 1.0665198027613214,
+      "gmean_ratio_w30": 1.063243616007178,
+      "gmean_step_speedup": 1.2407763127144675,
+      "min_ratio_w10": 0.9358021953653397,
+      "max_ratio_w10": 1.2208866573120771
+    },
+    "W256:best_of_3_rho": {
+      "gmean_ratio_w10": 2.115941878973888,
+      "gmean_ratio_w30": 2.098329224629923,
+      "gmean_step_speedup": 1.2843391489891833,
+      "min_ratio_w10": 1.998062615007319,
+      "max_ratio_w10": 2.1873059345291432
+    },
+    "W256:best_of_4_rho": {
+      "gmean_ratio_w10": 1.6553107979283634,
+      "gmean_ratio_w30": 1.6421638902268871,
+      "gmean_step_speedup": 1.5025132317964345,
+      "min_ratio_w10": 1.379233146345119,
+      "max_ratio_w10": 1.9318072954528807
+    }
+  }
+}
