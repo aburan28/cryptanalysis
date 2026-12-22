@@ -468,6 +468,7 @@ impl BigInt {
     }
 
     /// Exact round-to-nearest of `self / denom` (denom > 0).
+    #[allow(dead_code)]
     pub fn round_div(&self, denom: &Self) -> Self {
         assert!(!denom.is_zero() && !denom.is_neg());
         let (mut q, r) = self.abs().div_rem(denom);
@@ -482,12 +483,14 @@ impl BigInt {
     }
 }
 
+#[allow(dead_code)]
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct BigRat {
     pub num: BigInt,
     pub den: BigInt, // Always strictly positive.
 }
 
+#[allow(dead_code)]
 impl BigRat {
     pub fn zero() -> Self {
         Self {

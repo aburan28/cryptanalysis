@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T2222Z-prime-coppersmith-semaev-ap-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -5472,6 +5472,167 @@
         }
       ],
       "problem": "ic:bench-cell-wall-phase3",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 6985568.0,
+      "latest": 6985568.0,
+      "latest_derived": {},
+      "metric": "direct_p20_stream_a_cold_ops30",
+      "points": [
+        {
+          "commit": "43e779164504",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T2222Z-prime-coppersmith-semaev-ap-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "COPPERSMITH-SEMAEV-AP-20261222 falsifier REFUTED: coppersmith_hg_s3 fails to beat s3_direct_lookup or cyclefree_pollard_rho in cold ops30 and cold wall_s at p=20 bits across both Stream A and Stream A' (192/192 blind solves verified [x]G==Q, 192/192 planted beta=0.25 control recovered, 0 false roots). Lean 4 HowgraveGraham.lean: 9 theorems, 0 sorry, standard axioms only [pcc:unverified].",
+          "value": 6985568.0
+        }
+      ],
+      "problem": "ic:coppersmith-semaev-ap",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.017926,
+      "latest": 0.017926,
+      "latest_derived": {},
+      "metric": "direct_p20_stream_a_cold_wall_s",
+      "points": [
+        {
+          "commit": "43e779164504",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T2222Z-prime-coppersmith-semaev-ap-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "COPPERSMITH-SEMAEV-AP-20261222 falsifier REFUTED: coppersmith_hg_s3 fails to beat s3_direct_lookup or cyclefree_pollard_rho in cold ops30 and cold wall_s at p=20 bits across both Stream A and Stream A' (192/192 blind solves verified [x]G==Q, 192/192 planted beta=0.25 control recovered, 0 false roots). Lean 4 HowgraveGraham.lean: 9 theorems, 0 sorry, standard axioms only [pcc:unverified].",
+          "value": 0.017926
+        }
+      ],
+      "problem": "ic:coppersmith-semaev-ap",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 7052696.0,
+      "latest": 7052696.0,
+      "latest_derived": {},
+      "metric": "hg_p20_stream_a_cold_ops30",
+      "points": [
+        {
+          "commit": "43e779164504",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T2222Z-prime-coppersmith-semaev-ap-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "COPPERSMITH-SEMAEV-AP-20261222 falsifier REFUTED: coppersmith_hg_s3 fails to beat s3_direct_lookup or cyclefree_pollard_rho in cold ops30 and cold wall_s at p=20 bits across both Stream A and Stream A' (192/192 blind solves verified [x]G==Q, 192/192 planted beta=0.25 control recovered, 0 false roots). Lean 4 HowgraveGraham.lean: 9 theorems, 0 sorry, standard axioms only [pcc:unverified].",
+          "value": 7052696.0
+        }
+      ],
+      "problem": "ic:coppersmith-semaev-ap",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.054976,
+      "latest": 0.054976,
+      "latest_derived": {},
+      "metric": "hg_p20_stream_a_cold_wall_s",
+      "points": [
+        {
+          "commit": "43e779164504",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T2222Z-prime-coppersmith-semaev-ap-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "COPPERSMITH-SEMAEV-AP-20261222 falsifier REFUTED: coppersmith_hg_s3 fails to beat s3_direct_lookup or cyclefree_pollard_rho in cold ops30 and cold wall_s at p=20 bits across both Stream A and Stream A' (192/192 blind solves verified [x]G==Q, 192/192 planted beta=0.25 control recovered, 0 false roots). Lean 4 HowgraveGraham.lean: 9 theorems, 0 sorry, standard axioms only [pcc:unverified].",
+          "value": 0.054976
+        }
+      ],
+      "problem": "ic:coppersmith-semaev-ap",
+      "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "planted_beta025_recovery_rate",
+      "points": [
+        {
+          "commit": "43e779164504",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 192,
+          "record": "20261222T2222Z-prime-coppersmith-semaev-ap-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "COPPERSMITH-SEMAEV-AP-20261222 falsifier REFUTED: coppersmith_hg_s3 fails to beat s3_direct_lookup or cyclefree_pollard_rho in cold ops30 and cold wall_s at p=20 bits across both Stream A and Stream A' (192/192 blind solves verified [x]G==Q, 192/192 planted beta=0.25 control recovered, 0 false roots). Lean 4 HowgraveGraham.lean: 9 theorems, 0 sorry, standard axioms only [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "ic:coppersmith-semaev-ap",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 101385.0,
+      "latest": 101385.0,
+      "latest_derived": {},
+      "metric": "rho_p20_stream_a_cold_ops30",
+      "points": [
+        {
+          "commit": "43e779164504",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T2222Z-prime-coppersmith-semaev-ap-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "COPPERSMITH-SEMAEV-AP-20261222 falsifier REFUTED: coppersmith_hg_s3 fails to beat s3_direct_lookup or cyclefree_pollard_rho in cold ops30 and cold wall_s at p=20 bits across both Stream A and Stream A' (192/192 blind solves verified [x]G==Q, 192/192 planted beta=0.25 control recovered, 0 false roots). Lean 4 HowgraveGraham.lean: 9 theorems, 0 sorry, standard axioms only [pcc:unverified].",
+          "value": 101385.0
+        }
+      ],
+      "problem": "ic:coppersmith-semaev-ap",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.000275,
+      "latest": 0.000275,
+      "latest_derived": {},
+      "metric": "rho_p20_stream_a_cold_wall_s",
+      "points": [
+        {
+          "commit": "43e779164504",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 16,
+          "record": "20261222T2222Z-prime-coppersmith-semaev-ap-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "COPPERSMITH-SEMAEV-AP-20261222 falsifier REFUTED: coppersmith_hg_s3 fails to beat s3_direct_lookup or cyclefree_pollard_rho in cold ops30 and cold wall_s at p=20 bits across both Stream A and Stream A' (192/192 blind solves verified [x]G==Q, 192/192 planted beta=0.25 control recovered, 0 false roots). Lean 4 HowgraveGraham.lean: 9 theorems, 0 sorry, standard axioms only [pcc:unverified].",
+          "value": 0.000275
+        }
+      ],
+      "problem": "ic:coppersmith-semaev-ap",
       "unit": "wall_s"
     },
     {

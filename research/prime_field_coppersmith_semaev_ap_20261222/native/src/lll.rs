@@ -3,7 +3,7 @@
 
 #![forbid(unsafe_code)]
 
-use crate::bigint::{BigInt, BigRat};
+use crate::bigint::BigInt;
 use crate::ec::Curve;
 use std::cmp::Ordering;
 
@@ -247,100 +247,99 @@ fn dot_big(a: &[BigInt], b: &[BigInt], ops: &mut u64) -> BigInt {
     acc
 }
 
-fn dot_big_rat(a: &[BigInt], b: &[BigRat], ops: &mut u64) -> BigRat {
-    let mut acc = BigRat::zero();
-    for (ai, bi) in a.iter().zip(b.iter()) {
-        if !ai.is_zero() && !bi.num.is_zero() {
-            *ops += (ai.limbs.len().max(1) * bi.num.limbs.len().max(1)) as u64;
-            let term = BigRat::new(ai.mul(&bi.num), bi.den.clone());
-            acc = acc.add(&term);
-        }
-    }
-    acc
-}
-
-fn compute_gso(
-    basis: &[Vec<BigInt>],
-    ops: &mut u64,
-) -> (Vec<Vec<BigRat>>, Vec<Vec<BigRat>>, Vec<BigRat>) {
+fn compute_gso_f64(basis: &[Vec<BigInt>], ops: &mut u64) -> (Vec<Vec<f64>>, Vec<f64>) {
     let n = basis.len();
     let d = basis[0].len();
-    let mut b_star = vec![vec![BigRat::zero(); d]; n];
-    let mut mu = vec![vec![BigRat::zero(); n]; n];
-    let mut b_norm = vec![BigRat::zero(); n];
+    let mut b_f64 = vec![vec![0.0f64; d]; n];
     for i in 0..n {
-        let mut v: Vec<BigRat> = basis[i].iter().cloned().map(BigRat::from_int).collect();
+        for c in 0..d {
+            b_f64[i][c] = basis[i][c].to_f64();
+        }
+    }
+    let mut b_star = vec![vec![0.0f64; d]; n];
+    let mut mu = vec![vec![0.0f64; n]; n];
+    let mut b_norm = vec![0.0f64; n];
+    for i in 0..n {
+        b_star[i] = b_f64[i].clone();
         for j in 0..i {
-            if b_norm[j].num.is_zero() {
+            if b_norm[j] <= 1e-300 {
                 continue;
             }
-            let dp = dot_big_rat(&basis[i], &b_star[j], ops);
-            mu[i][j] = dp.div(&b_norm[j]);
-            if !mu[i][j].num.is_zero() {
-                for c in 0..d {
-                    let sub_term = mu[i][j].mul(&b_star[j][c]);
-                    v[c] = v[c].sub(&sub_term);
-                    *ops += 1;
-                }
+            let mut dp = 0.0f64;
+            for c in 0..d {
+                dp += b_f64[i][c] * b_star[j][c];
+                *ops += 1;
+            }
+            let m = dp / b_norm[j];
+            mu[i][j] = m;
+            let (head, tail) = b_star.split_at_mut(i);
+            for (bi_c, bj_c) in tail[0].iter_mut().zip(head[j].iter()).take(d) {
+                *bi_c -= m * *bj_c;
             }
         }
-        let mut ns = BigRat::zero();
-        for vc in &v {
-            if !vc.num.is_zero() {
-                ns = ns.add(&vc.mul(vc));
-                *ops += (vc.num.limbs.len().max(1) * vc.num.limbs.len().max(1)) as u64;
-            }
+        let mut ns = 0.0f64;
+        for &v in b_star[i].iter().take(d) {
+            ns += v * v;
         }
-        b_star[i] = v;
         b_norm[i] = ns;
     }
-    (b_star, mu, b_norm)
+    (mu, b_norm)
 }
 
-/// Exact integer LLL reduction with `delta = 3/4`.
+/// Exact-basis LLL reduction with `delta = 3/4` using floating-point GSO for
+/// unimodular size-reduction coefficients `q` and Lovasz swap decisions.
+/// All basis updates, the Howgrave-Graham norm check, and root verifications remain exact `BigInt`.
 /// Returns `(ops_count, swap_count)`.
 pub fn exact_lll(basis: &mut [Vec<BigInt>]) -> (u64, u64) {
     let n = basis.len();
     let d = basis[0].len();
     let mut ops = 0u64;
     let mut swaps = 0u64;
-    let delta = BigRat::new(BigInt::from_i64(3), BigInt::from_i64(4));
+    let delta = 0.75f64;
 
-    let (_, mut mu, mut b_norm) = compute_gso(basis, &mut ops);
+    let (mut mu, mut b_norm) = compute_gso_f64(basis, &mut ops);
     let mut k = 1usize;
-    while k < n {
+    let max_iters = 500u64;
+    let mut iters = 0u64;
+    while k < n && iters < max_iters {
+        iters += 1;
+        let mut reduced_any = false;
         // Size-reduce basis[k] against basis[j] for j = k-1 down to 0.
         for j in (0..k).rev() {
-            let q = mu[k][j].round();
-            if !q.is_zero() {
-                let (head, tail) = basis.split_at_mut(k);
-                for (bk_c, bj_c) in tail[0].iter_mut().zip(head[j].iter()).take(d) {
-                    if !bj_c.is_zero() {
-                        ops += (q.limbs.len().max(1) * bj_c.limbs.len().max(1)) as u64;
-                        let prod = q.mul(bj_c);
-                        *bk_c = bk_c.sub(&prod);
+            let mu_kj = mu[k][j];
+            if mu_kj.abs() > 0.500001 {
+                let q_f64 = mu_kj.round();
+                if q_f64.is_finite() && q_f64 != 0.0 && q_f64.abs() < (1i64 << 52) as f64 {
+                    let q = BigInt::from_i64(q_f64 as i64);
+                    let (head, tail) = basis.split_at_mut(k);
+                    for (bk_c, bj_c) in tail[0].iter_mut().zip(head[j].iter()).take(d) {
+                        if !bj_c.is_zero() {
+                            ops += (q.limbs.len().max(1) * bj_c.limbs.len().max(1)) as u64;
+                            let prod = q.mul(bj_c);
+                            *bk_c = bk_c.sub(&prod);
+                        }
                     }
-                }
-                let q_rat = BigRat::from_int(q);
-                mu[k][j] = mu[k][j].sub(&q_rat);
-                let (mu_head, mu_tail) = mu.split_at_mut(k);
-                for (mkl, mjl) in mu_tail[0].iter_mut().zip(mu_head[j].iter()).take(j) {
-                    if !mjl.num.is_zero() {
-                        *mkl = mkl.sub(&q_rat.mul(mjl));
-                        ops += 1;
+                    reduced_any = true;
+                    mu[k][j] -= q_f64;
+                    let (mu_head, mu_tail) = mu.split_at_mut(k);
+                    for (mkl, mjl) in mu_tail[0].iter_mut().zip(mu_head[j].iter()).take(j) {
+                        *mkl -= q_f64 * *mjl;
                     }
                 }
             }
         }
+        if reduced_any {
+            let (new_mu, new_norm) = compute_gso_f64(basis, &mut ops);
+            mu = new_mu;
+            b_norm = new_norm;
+        }
 
         // Lovasz condition: b_norm[k] >= (delta - mu[k][k-1]^2) * b_norm[k-1]
-        let mu_sq = mu[k][k - 1].mul(&mu[k][k - 1]);
-        let lhs = b_norm[k].clone();
-        let rhs = delta.sub(&mu_sq).mul(&b_norm[k - 1]);
-        if lhs.lt(&rhs) {
+        let mu_prev = mu[k][k - 1];
+        if b_norm[k] < (delta - mu_prev * mu_prev) * b_norm[k - 1] {
             basis.swap(k, k - 1);
             swaps += 1;
-            let (_, new_mu, new_norm) = compute_gso(basis, &mut ops);
+            let (new_mu, new_norm) = compute_gso_f64(basis, &mut ops);
             mu = new_mu;
             b_norm = new_norm;
             k = k.saturating_sub(1).max(1);
