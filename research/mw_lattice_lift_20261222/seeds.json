@@ -1,0 +1,39 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "mw-lattice-lift-20261222",
+  "master_seed_hex": "4d574c41545449434532303236313232",
+  "master_seed_encoding": "16 ASCII bytes, hexadecimal decoded; domain-separated KDF input",
+  "replicates": ["r0", "r1", "r2"],
+  "cells": [
+    {"p": 11, "d": 6, "t0": 2, "U": 7},
+    {"p": 47, "d": 12, "t0": 2, "U": 12},
+    {"p": 17, "d": 18, "t0": 2, "U": 17}
+  ],
+  "prng": {
+    "name": "SplitMix64",
+    "version": "mw-lattice-lift-20261222/r1",
+    "seed_width_bits": 64,
+    "state_initialization": "little-endian u64 of first 8 bytes of child_digest",
+    "next_u64": "state += 0x9E3779B97F4A7C15 mod 2^64; z=state; z=(z xor (z shr 30))*0xBF58476D1CE4E5B9; z=(z xor (z shr 27))*0x94D049BB133111EB; return z xor (z shr 31), all multiplication mod 2^64",
+    "bounded_index": "Lemire rejection sampling: product=u64 random * u128 bound; low=u64 product; if low<bound, threshold=(-bound mod 2^64) mod bound and redraw while low<threshold; return high-u64(product)"
+  },
+  "child_kdf": {
+    "algorithm": "BLAKE3",
+    "library": "Rust blake3 crate from suite/Cargo.lock",
+    "input": "master_seed_bytes || 0x00 || label_utf8",
+    "output": "32 bytes; first 8 initialize SplitMix64",
+    "label_template": "mw-lattice-lift-20261222/v1/{replicate}/p{p}/d{d}/t{t0}/{stream}",
+    "streams": ["planted-section-index", "honest-affine-index"],
+    "pairing": "A/A/structured/replay/generic arms reuse materialized targets; planted and honest streams are independent"
+  },
+  "selection": {
+    "planted": "one index into the fully signed archived section list, then evaluate at t0",
+    "honest": "enumerate affine fibre points in lexicographic (x,y) order and select one index",
+    "negative": "first lexicographic affine point outside the archived specialization image; no PRNG",
+    "mutated": "first cyclic one-coefficient +1 mod p mutation off the surface; no PRNG",
+    "invalid": "first honest target whose y+1 mod p is off curve, scanning subsequent affine points if necessary; no PRNG"
+  },
+  "schedule": ["AA-structured", "structured", "structured-replay", "generic-U7-U12-only-if-admitted"],
+  "resource_envelope": {"threads": 1, "memory_gib": 15, "timeout_seconds_per_target": 3600},
+  "frozen_before_outcomes": true
+}
