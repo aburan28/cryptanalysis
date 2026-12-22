@@ -1,0 +1,181 @@
+{
+  "branch": "research/prime-m6-binary-orbit-20261222",
+  "closed_utc": "2026-12-22T04:38:55+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/prime-m6-binary-orbit"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T04:38:34+00:00",
+      "wall_s": 0.082
+    }
+  ],
+  "commit": "6e6b4a9b63ddfd60bfbcf2c6a16e0063523810fe",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T04:36:51+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_binary_orbit_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0436Z-prime-m6-binary-orbit-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "largest_r_even_split_support",
+      "note": "Exact full-group support among r=524497 sources, not a sample",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 14400.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "largest_r_even_split_trial_fp",
+      "note": "Mean Fp M+S+A for complete lookup on frozen 32 coordinate-only target controls",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 5400.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "largest_r_even_split_table_keys",
+      "note": "Left triple group points; right triple list and masks add memory",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 120.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "largest_r_nominal_two_row_fp",
+      "note": "Derived 2*C_trial/p_rel component statistic, excludes solver, source generation, LA, descent and verification",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 393373.0
+    }
+  ],
+  "problem": "kernel:prime_m6_binary_orbit",
+  "raw": [
+    {
+      "bytes": 4361,
+      "path": "research/prime_m6_binary_orbit_20261222/PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f0/f0a3a3b1313a75be1dee6cc0a6cbede3730bde8cd7433a1eb5dd7c5915f34b66",
+      "sha256": "f0a3a3b1313a75be1dee6cc0a6cbede3730bde8cd7433a1eb5dd7c5915f34b66",
+      "uploaded": false
+    },
+    {
+      "bytes": 1076,
+      "path": "research/prime_m6_binary_orbit_20261222/PANEL.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/16/16855af2c042d979233843b82d4eaa035f23004da0b8b2e85c0b23479f5e3e11",
+      "sha256": "16855af2c042d979233843b82d4eaa035f23004da0b8b2e85c0b23479f5e3e11",
+      "uploaded": false
+    },
+    {
+      "bytes": 471,
+      "path": "research/prime_m6_binary_orbit_20261222/SEEDS.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0c/0c8d45ff37aedea4f2123b2dadd1f6a1157dfa3eb51ef5c311bb064c02672134",
+      "sha256": "0c8d45ff37aedea4f2123b2dadd1f6a1157dfa3eb51ef5c311bb064c02672134",
+      "uploaded": false
+    },
+    {
+      "bytes": 1307,
+      "path": "research/prime_m6_binary_orbit_20261222/raw.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/25/2594632706bad75e828137529aaa13559198f7b109bf0c2765b9ac968fd56123",
+      "sha256": "2594632706bad75e828137529aaa13559198f7b109bf0c2765b9ac968fd56123",
+      "uploaded": false
+    },
+    {
+      "bytes": 351,
+      "path": "research/prime_m6_binary_orbit_20261222/audit.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6f/6f1e59acb650434ff97f8e3916e16944bcd7d9d9dac800288c35af4cca95d87a",
+      "sha256": "6f1e59acb650434ff97f8e3916e16944bcd7d9d9dac800288c35af4cca95d87a",
+      "uploaded": false
+    },
+    {
+      "bytes": 3450,
+      "path": "research/prime_m6_binary_orbit_20261222/audit.rs",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4f/4f2d3419b86ff7b4263b4e79ea5f018f34ab78e7af4e44f4835666028b4dae81",
+      "sha256": "4f2d3419b86ff7b4263b4e79ea5f018f34ab78e7af4e44f4835666028b4dae81",
+      "uploaded": false
+    },
+    {
+      "bytes": 7213,
+      "path": "research/prime_m6_binary_orbit_20261222/REPORT.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/dc/dce7fb6f55a913f129912d8bcd4902834f3ed235d106fed9f2a6834e08ff9bfd",
+      "sha256": "dce7fb6f55a913f129912d8bcd4902834f3ed235d106fed9f2a6834e08ff9bfd",
+      "uploaded": false
+    },
+    {
+      "bytes": 1959,
+      "path": "research/prime_m6_binary_orbit_20261222/NEGATIVE_RESULTS.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a2/a2d98f8caf5d23a1522bbf1986708973a7b47b03c529210889613f4f3cd359a6",
+      "sha256": "a2d98f8caf5d23a1522bbf1986708973a7b47b03c529210889613f4f3cd359a6",
+      "uploaded": false
+    },
+    {
+      "bytes": 4155,
+      "path": "research/prime_m6_binary_orbit_20261222/visualize.py",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/20/20c98903db3e719f751bf62e224447644a580f70532e4a11739018c1289519c8",
+      "sha256": "20c98903db3e719f751bf62e224447644a580f70532e4a11739018c1289519c8",
+      "uploaded": false
+    },
+    {
+      "bytes": 148440,
+      "path": "research/prime_m6_binary_orbit_20261222/support_and_cost.png",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c7/c71cabd340593644cb1d450917d876cbda76c74ca0943257846302c65bb9ff2b",
+      "sha256": "c71cabd340593644cb1d450917d876cbda76c74ca0943257846302c65bb9ff2b",
+      "uploaded": false
+    },
+    {
+      "bytes": 80634,
+      "path": "research/prime_m6_binary_orbit_20261222/support_and_cost.svg",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/12/122d397734c1d5f7d8df21e974bf7357620d2c5f2c6a5a0f1afb567e77e0d4c7",
+      "sha256": "122d397734c1d5f7d8df21e974bf7357620d2c5f2c6a5a0f1afb567e77e0d4c7",
+      "uploaded": false
+    },
+    {
+      "bytes": 10666,
+      "path": "suite/examples/prime_m6_binary_orbit.rs",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/03/034838ebd35d6e60eb0d2dc0a1876c47182824b2fe8321701d39bed299119847",
+      "sha256": "034838ebd35d6e60eb0d2dc0a1876c47182824b2fe8321701d39bed299119847",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_binary_orbit_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_binary_orbit_20261222/support_and_cost.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-binary-orbit-gate",
+  "status": "measured",
+  "summary": "Exact toy component gain for binary scalar orbit and balanced low-weight lookup; explicit complete-scan cold floor Omega(r^1/2), no end-to-end ECDLP claim.",
+  "validation": "research/prime_m6_binary_orbit_20261222/audit.csv"
+}

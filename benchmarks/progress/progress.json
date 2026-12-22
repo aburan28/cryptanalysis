@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0436Z-prime-m6-binary-orbit-gate",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9983,6 +9983,98 @@
         }
       ],
       "problem": "kernel:prime_field_pqnd_next",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 14400.0,
+      "latest": 14400.0,
+      "latest_derived": {},
+      "metric": "largest_r_even_split_support",
+      "points": [
+        {
+          "commit": "6e6b4a9b63dd",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0436Z-prime-m6-binary-orbit-gate",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact toy component gain for binary scalar orbit and balanced low-weight lookup; explicit complete-scan cold floor Omega(r^1/2), no end-to-end ECDLP claim.",
+          "value": 14400.0
+        }
+      ],
+      "problem": "kernel:prime_m6_binary_orbit",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 120.0,
+      "latest": 120.0,
+      "latest_derived": {},
+      "metric": "largest_r_even_split_table_keys",
+      "points": [
+        {
+          "commit": "6e6b4a9b63dd",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0436Z-prime-m6-binary-orbit-gate",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact toy component gain for binary scalar orbit and balanced low-weight lookup; explicit complete-scan cold floor Omega(r^1/2), no end-to-end ECDLP claim.",
+          "value": 120.0
+        }
+      ],
+      "problem": "kernel:prime_m6_binary_orbit",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 5400.0,
+      "latest": 5400.0,
+      "latest_derived": {},
+      "metric": "largest_r_even_split_trial_fp",
+      "points": [
+        {
+          "commit": "6e6b4a9b63dd",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0436Z-prime-m6-binary-orbit-gate",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact toy component gain for binary scalar orbit and balanced low-weight lookup; explicit complete-scan cold floor Omega(r^1/2), no end-to-end ECDLP claim.",
+          "value": 5400.0
+        }
+      ],
+      "problem": "kernel:prime_m6_binary_orbit",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 393373.0,
+      "latest": 393373.0,
+      "latest_derived": {},
+      "metric": "largest_r_nominal_two_row_fp",
+      "points": [
+        {
+          "commit": "6e6b4a9b63dd",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0436Z-prime-m6-binary-orbit-gate",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact toy component gain for binary scalar orbit and balanced low-weight lookup; explicit complete-scan cold floor Omega(r^1/2), no end-to-end ECDLP claim.",
+          "value": 393373.0
+        }
+      ],
+      "problem": "kernel:prime_m6_binary_orbit",
       "unit": "count"
     },
     {

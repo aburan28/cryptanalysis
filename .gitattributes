@@ -161,3 +161,10 @@ experiments/chained-transfer-lp-presentation-01/evidence/whole-compiler-source-s
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-checkout-help.txt -whitespace
 
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-sparse-checkout-help.txt -whitespace
+
+# Binary scalar-orbit six-summand component report.
+research/prime_m6_binary_orbit_20261222/*.pdf binary
+research/prime_m6_binary_orbit_20261222/*.png binary
+research/prime_m6_binary_orbit_20261222/*.svg -whitespace
+benchmarks/progress/progress.pdf binary
+benchmarks/progress/progress.svg -whitespace
