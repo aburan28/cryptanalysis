@@ -78,7 +78,7 @@ def run(panel,row):
                 samples.append(int(res))
     assert zeros==row['q_zero_cells'] and ones==row['q_one_cells']
     assert len(distinct)==row['q_distinct_eigenvalues']
-    assert bool(zeros)==mapping[q] in selected
+    assert bool(zeros)==(mapping[q] in selected)
     return dict(p=p,r=r,ordinary=True,selector_size=len(selected),tp=len(selected&vs),
                 fp=len(selected-vs),fn=len(vs-selected),fixed_q_zero_cells=zeros,
                 distinct_eigenvalues=len(distinct),actual_resultants=samples,
