@@ -1,0 +1,94 @@
+{
+  "branch": "codex/prime-m6-progression-blocks-20261222",
+  "closed_utc": "2026-12-22T20:30:30+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_progression_blocks_20261222/audit.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T20:29:14+00:00",
+      "wall_s": 0.982
+    },
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_progression_blocks_20261222/exceptions.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T20:29:56+00:00",
+      "wall_s": 0.043
+    }
+  ],
+  "commit": "d7417c223803c739efc590b62630862ddf35b10a",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T20:29:11+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T2029Z-prime-m6-progression-audit",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "audited_source_points",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4096.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "wrong_scalar_certificates_rejected",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 260.0
+    }
+  ],
+  "problem": "ecdlp:prime-m6-progression-blocks",
+  "raw": [
+    {
+      "bytes": 2182,
+      "path": "research/prime_m6_progression_blocks_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2b/2bf38df572e49c9131b5ac2bacf30e38fe5c3e5823e011df640c7adf0c956f8c",
+      "sha256": "2bf38df572e49c9131b5ac2bacf30e38fe5c3e5823e011df640c7adf0c956f8c",
+      "uploaded": false
+    },
+    {
+      "bytes": 572,
+      "path": "research/prime_m6_progression_blocks_20261222/exceptions.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7f/7f5638489c6a59d81c31f71a0ff01351a493c00605e543322207b420e4cf433b",
+      "sha256": "7f5638489c6a59d81c31f71a0ff01351a493c00605e543322207b420e4cf433b",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_progression_blocks_20261222/audit-receipt.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-progression-audit",
+  "status": "measured",
+  "summary": "Independent producer-code-free affine replay matched four exact group orders, bases, 4096 sources, hit truth and 16 cold logs; 260 wrong scalars and 11 exception branches rejected/passed.",
+  "validation": null
+}
