@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T2344Z-non-semaev-rr-volcano-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,191 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 22421.0,
+      "latest": 22421.0,
+      "latest_derived": {},
+      "metric": "cyclefree_pollard_rho_p22_median_ops30",
+      "points": [
+        {
+          "commit": "3f9cbcba8023",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 12,
+          "record": "20261222T2344Z-non-semaev-rr-volcano-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Falsifier NOT triggered (1456/1456 verified): O(d^3) RR osculating Pade eliminates Semaev polynomials with a 2^delta curve-rationality boost and phi_D-folding cuts D=11 22b RR ops30 by 1.44x (26.61% mean), while rho remains >=621x lower in ops30 at 22b [pcc:unverified]",
+          "value": 22421.0
+        }
+      ],
+      "problem": "prime-ecdlp-non-semaev",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 29850436.0,
+      "latest": 29850436.0,
+      "latest_derived": {
+        "value_over_reference": 1331.360599
+      },
+      "metric": "rr_pade_d4_m2_p22_median_ops30",
+      "points": [
+        {
+          "commit": "3f9cbcba8023",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 1331.360599
+          },
+          "n": 12,
+          "record": "20261222T2344Z-non-semaev-rr-volcano-20261222",
+          "reference": 22421.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (1456/1456 verified): O(d^3) RR osculating Pade eliminates Semaev polynomials with a 2^delta curve-rationality boost and phi_D-folding cuts D=11 22b RR ops30 by 1.44x (26.61% mean), while rho remains >=621x lower in ops30 at 22b [pcc:unverified]",
+          "value": 29850436.0
+        }
+      ],
+      "problem": "prime-ecdlp-non-semaev",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 118424578.0,
+      "latest": 118424578.0,
+      "latest_derived": {
+        "value_over_reference": 5281.859774
+      },
+      "metric": "rr_pade_d8_m2_p22_median_ops30",
+      "points": [
+        {
+          "commit": "3f9cbcba8023",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 5281.859774
+          },
+          "n": 12,
+          "record": "20261222T2344Z-non-semaev-rr-volcano-20261222",
+          "reference": 22421.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (1456/1456 verified): O(d^3) RR osculating Pade eliminates Semaev polynomials with a 2^delta curve-rationality boost and phi_D-folding cuts D=11 22b RR ops30 by 1.44x (26.61% mean), while rho remains >=621x lower in ops30 at 22b [pcc:unverified]",
+          "value": 118424578.0
+        }
+      ],
+      "problem": "prime-ecdlp-non-semaev",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 606550.0,
+      "latest": 606550.0,
+      "latest_derived": {
+        "value_over_reference": 27.052763
+      },
+      "metric": "semaev_m5_asym_3_2_p22_median_ops30",
+      "points": [
+        {
+          "commit": "3f9cbcba8023",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 27.052763
+          },
+          "n": 12,
+          "record": "20261222T2344Z-non-semaev-rr-volcano-20261222",
+          "reference": 22421.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (1456/1456 verified): O(d^3) RR osculating Pade eliminates Semaev polynomials with a 2^delta curve-rationality boost and phi_D-folding cuts D=11 22b RR ops30 by 1.44x (26.61% mean), while rho remains >=621x lower in ops30 at 22b [pcc:unverified]",
+          "value": 606550.0
+        }
+      ],
+      "problem": "prime-ecdlp-non-semaev",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 62115.0,
+      "latest": 62115.0,
+      "latest_derived": {
+        "value_over_reference": 2.572689
+      },
+      "metric": "volcano_d11_glv2d_kangaroo_p22_median_ops30",
+      "points": [
+        {
+          "commit": "3f9cbcba8023",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 2.572689
+          },
+          "n": 12,
+          "record": "20261222T2344Z-non-semaev-rr-volcano-20261222",
+          "reference": 24144.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (1456/1456 verified): O(d^3) RR osculating Pade eliminates Semaev polynomials with a 2^delta curve-rationality boost and phi_D-folding cuts D=11 22b RR ops30 by 1.44x (26.61% mean), while rho remains >=621x lower in ops30 at 22b [pcc:unverified]",
+          "value": 62115.0
+        }
+      ],
+      "problem": "prime-ecdlp-non-semaev",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 17550178.0,
+      "latest": 17550178.0,
+      "latest_derived": {
+        "value_over_reference": 726.89604
+      },
+      "metric": "volcano_d11_rr_phi_folded_p22_median_ops30",
+      "points": [
+        {
+          "commit": "3f9cbcba8023",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 726.89604
+          },
+          "n": 12,
+          "record": "20261222T2344Z-non-semaev-rr-volcano-20261222",
+          "reference": 24144.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (1456/1456 verified): O(d^3) RR osculating Pade eliminates Semaev polynomials with a 2^delta curve-rationality boost and phi_D-folding cuts D=11 22b RR ops30 by 1.44x (26.61% mean), while rho remains >=621x lower in ops30 at 22b [pcc:unverified]",
+          "value": 17550178.0
+        }
+      ],
+      "problem": "prime-ecdlp-non-semaev",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 25357095.0,
+      "latest": 25357095.0,
+      "latest_derived": {
+        "value_over_reference": 1050.24416
+      },
+      "metric": "volcano_d11_rr_unfolded_p22_median_ops30",
+      "points": [
+        {
+          "commit": "3f9cbcba8023",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 1050.24416
+          },
+          "n": 12,
+          "record": "20261222T2344Z-non-semaev-rr-volcano-20261222",
+          "reference": 24144.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (1456/1456 verified): O(d^3) RR osculating Pade eliminates Semaev polynomials with a 2^delta curve-rationality boost and phi_D-folding cuts D=11 22b RR ops30 by 1.44x (26.61% mean), while rho remains >=621x lower in ops30 at 22b [pcc:unverified]",
+          "value": 25357095.0
+        }
+      ],
+      "problem": "prime-ecdlp-non-semaev",
+      "unit": "fmul"
     },
     {
       "better": "lower",

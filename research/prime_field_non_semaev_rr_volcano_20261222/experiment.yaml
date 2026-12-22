@@ -168,5 +168,53 @@ agent:
     git_push: allowed
     open_pr: allowed
 results:
-  status: pending_measurement
-  note: "Frozen in Commit 1; populated with measured Commit 3 metrics after implementation and execution."
+  status: completed
+  verdict: OBSTRUCTION-CONFIRMED
+  falsifier_triggered: false
+  commit_1_freeze_sha: 756a795d0f812daf76d4474c27325f06bf03c39a
+  commit_2_implement_sha: 3f9cbcba80232b7e6b05a0cff0cba3be28db4df0
+  measurements_file: research/prime_field_non_semaev_rr_volcano_20261222/results/measurements.json
+  measurements_sha256: 6c8cc2c7caf7b165cb33cb182b47067d2ac2b663df313e69c02cd7bba58733bb
+  benchrec_record: benchmarks/records/20261222T2344Z-non-semaev-rr-volcano-20261222.json
+  otto_ledger: research/prime_field_non_semaev_rr_volcano_20261222/otto_lab/ledger.jsonl
+  otto_entries: 17
+  lean_theorems: 23
+  lean_sorry_count: 0
+  summary_metrics:
+    total_blind_solves: 1456
+    verified_blind_solves: 1456
+    exact_recovery_rate: 1.0
+    census_cells: 176
+    elapsed_s: 149.498
+    peak_rss_kb: 4684
+    generic_22b_median_ops30:
+      rr_pade_d4_m1: 13913296
+      rr_pade_d4_m2: 29850436
+      rr_pade_d5_m1: 50396364
+      rr_pade_d5_m2: 49407338
+      rr_pade_d6_m1: 41213643
+      rr_pade_d6_m2: 47030459
+      rr_pade_d8_m1: 143690148
+      rr_pade_d8_m2: 118424578
+      semaev_m5_asym_3_2: 606550
+      cyclefree_pollard_rho: 22421
+    deg2_18b_median_ops30:
+      rr_pade_d4_deg2_m1: 5435609256
+      rr_pade_d4_deg2_m2: 4878847642
+      local_slope_16_18_m2: 1.850
+    volcano_22b_phi_folding_median_ops30:
+      d7_unfolded: 5619212
+      d7_phi_folded: 4790768
+      d8_unfolded: 9088814
+      d8_phi_folded: 9088818
+      d11_unfolded: 25357095
+      d11_phi_folded: 17550178
+      d19_unfolded: 27030342
+      d19_phi_folded: 24689419
+  note: >-
+    All 1456/1456 blind solves verified [x]G == Q and all 176 splitting-census cells verified exact
+    d-term divisor relations [pcc:unverified]. Frozen falsifier NOT triggered: at 22 bits,
+    cyclefree_pollard_rho ran in 0.304 ms (22,421 ops30) and semaev_m5_asym_3_2 in 1.584 ms
+    (606,550 ops30), whereas RR osculating Pade required 51.6-410.3 ms (13.9M-143.7M ops30) and
+    D=11 phi_11-folded RR required 65.8 ms (17.55M ops30, a 1.44x median / 26.61% mean reduction
+    over unfolded RR) [pcc:unverified].
