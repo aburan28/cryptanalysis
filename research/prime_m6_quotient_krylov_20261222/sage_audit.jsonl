@@ -1,0 +1,2 @@
+{"actual_resultants": [2970, 774, 2132], "distinct_eigenvalues": 386, "exact_support_and_resultant_equality": true, "fixed_q_zero_cells": 3, "fn": 0, "fp": 3584, "ordinary": true, "p": 4099, "r": 4073, "selector_size": 3612, "tp": 28}
+{"actual_resultants": [20339, 10912, 14890], "distinct_eigenvalues": 2124, "exact_support_and_resultant_equality": true, "fixed_q_zero_cells": 90, "fn": 0, "fp": 52096, "ordinary": true, "p": 65519, "r": 65831, "selector_size": 53011, "tp": 915}
