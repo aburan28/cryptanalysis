@@ -6,6 +6,7 @@ Sources (committed, read at --ref):
   ecc2k130/runner/research/production/**/result.json    GPU paired A/B runs (return_rate_billion_per_second)
   ecc2k130/README.md                                    headline B/s (prose; parsed as a fallback only)
   experiments/ghs-sweeper/quartic-cubic-checks/         exact local spectral census (no attack/novelty claim)
+  benchmarks/records/20261222T1354Z-prime-m6-crt-spectrum.json  toy Semaev spectrum and signed-yield component
 Run: python3 tools/progress_metrics.py [--ref origin/main] [--since YYYY-MM-DD]
 """
 # ---- progress-metrics exporter boilerplate (copied verbatim into each repo's tools/progress_metrics.py) ----
@@ -249,9 +250,36 @@ def main():
     ecc2k130_runs(a.ref, a.since)
     readme_headline(a.ref)
     ghs_quartic_evidence(a.ref, a.since)
+    prime_m6_crt_spectrum_evidence(a.ref, a.since)
     hecke_d39_finite(a.ref, a.since)
     hecke_sparse_study(a.ref, a.since)
     hecke_pair_reuse(a.ref, a.since)
+
+
+def prime_m6_crt_spectrum_evidence(ref, since):
+    """Committed toy spectrum and signed yield, never an ECDLP speed series."""
+    path = "benchmarks/records/20261222T1354Z-prime-m6-crt-spectrum.json"
+    raw = show(ref, path)
+    if not raw:
+        return
+    try:
+        record = json.loads(raw)
+    except json.JSONDecodeError:
+        return
+    day = record.get("created_utc", "")[:10]
+    if (day < since or record.get("schema") != "bench.record/v1"
+            or record.get("problem") != "prime-field-ecdlp-six-summand-relation-stage"
+            or record.get("status") != "measured"):
+        return
+    for item in record.get("metrics", []):
+        name = item.get("name", "")
+        if not re.fullmatch(r"(?:distinct_over_values|signed_source_hits)_r(?:4073|65831|131009|524497)", name):
+            continue
+        emit("ic.prime_m6_crt_spectrum.toy." + name, item.get("value"),
+             date=day, problem=record["problem"], unit=item.get("unit", ""),
+             better=item.get("better", "neutral"), kind="event",
+             label="Toy CRT Semaev spectrum/signed yield component; no DLP solve: " + name,
+             source=path)
 
 
 def m31_e2e_evidence(ref, since):
