@@ -580,13 +580,16 @@ struct PcGaussResult {
 /// - `ncols - 1 - n_bits .. ncols - 1` are the `n_bits` linear bit variables (`w_exp = 0, mask = 1 << k`).
 fn enumerate_monomials_up_to_d(n_bits: usize, has_w: bool, d: usize) -> Option<Vec<MonomKey>> {
     // Compute exact count first via binomial coefficients to guard MAX_MACAULAY_COLS without allocating huge vectors.
-    let eff_n = if has_w { n_bits + 1 } else { n_bits };
-    let d_eff = d.min(eff_n);
-    let mut total: usize = 1;
+    let k_max = d.min(n_bits);
+    let mut total: usize = if has_w { d + 1 } else { 1 };
+    if total > MAX_MACAULAY_COLS {
+        return None;
+    }
     let mut binom: usize = 1;
-    for k in 1..=d_eff {
-        binom = binom.saturating_mul(eff_n - k + 1) / k;
-        total = total.saturating_add(binom);
+    for k in 1..=k_max {
+        binom = binom.saturating_mul(n_bits - k + 1) / k;
+        let w_choices = if has_w { d - k + 1 } else { 1 };
+        total = total.saturating_add(binom.saturating_mul(w_choices));
         if total > MAX_MACAULAY_COLS {
             return None;
         }
@@ -652,9 +655,13 @@ fn run_pc_at_degree_d(
     d: usize,
     p: u64,
     stop_on_refute: bool,
+    sat_kernel_dim_cap: Option<usize>,
 ) -> Option<FixedDResult> {
     let monoms = enumerate_monomials_up_to_d(n_bits, has_w, d)?;
     let ncols = monoms.len();
+    let max_pivots_cap = sat_kernel_dim_cap
+        .map(|k_sols| ncols.saturating_sub(k_sols))
+        .unwrap_or(ncols);
     debug_assert_eq!(monoms[ncols - 1], MonomKey { mask: 0, w_exp: 0 });
 
     // Map MonomKey -> column index. For pure-Boolean without w and n_bits <= 15, direct table lookup!
@@ -723,79 +730,169 @@ fn run_pc_at_degree_d(
         Vec::new()
     };
 
-    // Upper-triangular monic row-echelon table: pivots[col] holds tail columns `col+1 .. ncols`.
-    let mut pivots: Vec<Option<Box<[u32]>>> = vec![None; ncols];
-    let mut work = vec![0u64; ncols];
-    let mut low_deg_queue: Vec<usize> = Vec::new();
+    // Upper-triangular monic row-echelon table: pivots[col] holds sorted nonzero `(target_col, val)`
+    // pairs for `target_col > col` (`ncols <= MAX_MACAULAY_COLS = 18_000 < u16::MAX`), paired with
+    // a 64-lane column-major AVX-512 batch buffer `batch: Vec<[u64; 64]>` so pivot rows stream once
+    // per 64 candidate shifts with 100% zero-skipping.
+    type SparseTail = Box<[(u16, u32)]>;
+    let mut pivots: Vec<Option<SparseTail>> = (0..ncols).map(|_| None).collect();
+    let mut num_pivots: usize = 0;
+    let mut batch: Vec<[u64; 64]> = vec![[0u64; 64]; ncols];
+    let mut batch_len: usize = 0;
+    let mut batch_min_col: usize = ncols;
+    let mut work: Vec<u64> = vec![0u64; ncols];
+    let mut low_deg_queue: std::collections::BinaryHeap<usize> =
+        std::collections::BinaryHeap::new();
     let mut expanded_low = vec![false; ncols];
 
-    let insert_dense_work = |work: &mut [u64],
-                             start_col: usize,
-                             pivots: &mut [Option<Box<[u32]>>],
-                             low_deg_queue: &mut Vec<usize>,
-                             expanded_low: &[bool]|
-     -> Option<usize> {
-        let mut first_nz = None;
-        for col in start_col..ncols {
-            let raw = work[col];
-            if raw == 0 {
-                continue;
-            }
-            let c = raw % p;
-            work[col] = 0;
-            if c == 0 {
-                continue;
-            }
-            if let Some(ref tail) = pivots[col] {
-                let factor = p - c;
-                for (dst, &pv) in work[(col + 1)..].iter_mut().zip(tail.iter()) {
-                    *dst += factor * (pv as u64);
-                }
-            } else {
-                first_nz = Some((col, c));
-                break;
-            }
-        }
-        let (piv_col, piv_val) = first_nz?;
-        let inv = fp_inv(piv_val, p);
-        let tail_len = ncols - 1 - piv_col;
-        let mut tail = Vec::with_capacity(tail_len);
-        for val in &mut work[(piv_col + 1)..] {
-            let v = ((*val % p) * inv) % p;
-            *val = 0;
-            tail.push(v as u32);
-        }
-        pivots[piv_col] = Some(tail.into_boxed_slice());
-        if piv_col >= deg_d_end && piv_col < ncols - 1 && !expanded_low[piv_col] {
-            low_deg_queue.push(piv_col);
-        }
-        Some(piv_col)
+    let coeff_at_sparse = |entries: &[(u16, u32)], target_col: usize| -> u32 {
+        entries
+            .binary_search_by_key(&(target_col as u16), |&(c, _)| c)
+            .map_or(0, |idx| entries[idx].1)
     };
 
-    // 1. Insert generators of degree <= d (and their immediate static shifts of degree <= d)
+    let flush_batch = |batch: &mut [[u64; 64]],
+                       batch_len: &mut usize,
+                       batch_min_col: &mut usize,
+                       pivots: &mut [Option<SparseTail>],
+                       num_pivots: &mut usize,
+                       low_deg_queue: &mut std::collections::BinaryHeap<usize>,
+                       expanded_low: &[bool]|
+     -> (bool, bool) {
+        let n_lanes = *batch_len;
+        if n_lanes == 0 {
+            return (false, false);
+        }
+        let start = *batch_min_col;
+        *batch_len = 0;
+        *batch_min_col = ncols;
+        let mut any_added = false;
+
+        for col in start..ncols {
+            let mut any_nz = false;
+            let mut neg_c = [0u64; 64];
+            let mut first_piv: Option<(usize, u64)> = None;
+            {
+                let slot = &mut batch[col];
+                for (r, cell) in slot.iter_mut().enumerate().take(n_lanes) {
+                    let raw = *cell;
+                    if raw != 0 {
+                        *cell = 0;
+                        let cm = raw % p;
+                        if cm != 0 {
+                            any_nz = true;
+                            neg_c[r] = p - cm;
+                            if first_piv.is_none() {
+                                first_piv = Some((r, cm));
+                            }
+                        }
+                    }
+                }
+            }
+            if !any_nz {
+                continue;
+            }
+
+            if let Some(ref entries) = pivots[col] {
+                for &(tcol, pv) in entries.iter() {
+                    let pv64 = pv as u64;
+                    let dst = &mut batch[tcol as usize];
+                    for r in 0..64 {
+                        dst[r] += neg_c[r] * pv64;
+                    }
+                }
+            } else {
+                let (piv_lane, piv_val) = first_piv.unwrap();
+                let inv = fp_inv(piv_val, p);
+                let mut entries: Vec<(u16, u32)> = Vec::new();
+                for (off, dst_slot) in batch[(col + 1)..ncols].iter_mut().enumerate() {
+                    let raw = dst_slot[piv_lane];
+                    if raw != 0 {
+                        dst_slot[piv_lane] = 0;
+                        let v = ((raw % p) * inv) % p;
+                        if v != 0 {
+                            entries.push(((col + 1 + off) as u16, v as u32));
+                        }
+                    }
+                }
+                let boxed = entries.into_boxed_slice();
+                neg_c[piv_lane] = 0;
+                if neg_c[..n_lanes].iter().any(|&x| x != 0) {
+                    for &(tcol, pv) in boxed.iter() {
+                        let pv64 = pv as u64;
+                        let dst = &mut batch[tcol as usize];
+                        for r in 0..64 {
+                            dst[r] += neg_c[r] * pv64;
+                        }
+                    }
+                }
+                pivots[col] = Some(boxed);
+                *num_pivots += 1;
+                any_added = true;
+                if col >= deg_d_end && col < ncols - 1 && !expanded_low[col] {
+                    low_deg_queue.push(col);
+                }
+                if stop_on_refute && col == ncols - 1 {
+                    return (true, true);
+                }
+            }
+        }
+        (any_added, pivots[ncols - 1].is_some() && stop_on_refute)
+    };
+
+    // 1. Insert generators of degree <= d
     for g in gens {
         if g.max_degree() > d || g.terms.is_empty() {
             continue;
         }
-        let mut min_col = ncols;
+        let lane = batch_len;
+        let mut pushed = false;
         for &(k, coeff) in &g.terms {
             let col = lookup_col(k).expect("generator term within degree d");
-            work[col] = (work[col] + coeff) % p;
-            if col < min_col {
-                min_col = col;
+            batch[col][lane] += coeff;
+            batch_min_col = batch_min_col.min(col);
+            pushed = true;
+        }
+        if pushed {
+            batch_len += 1;
+            if batch_len == 64 {
+                let (_, refuted) = flush_batch(
+                    &mut batch,
+                    &mut batch_len,
+                    &mut batch_min_col,
+                    &mut pivots,
+                    &mut num_pivots,
+                    &mut low_deg_queue,
+                    &expanded_low,
+                );
+                if refuted {
+                    return Some(FixedDResult {
+                        refuted: true,
+                        ncols,
+                        linear_rank: 0,
+                        determined_bits: None,
+                    });
+                }
             }
         }
-        if let Some(piv) =
-            insert_dense_work(&mut work, min_col, &mut pivots, &mut low_deg_queue, &expanded_low)
-        {
-            if stop_on_refute && piv == ncols - 1 {
-                return Some(FixedDResult {
-                    refuted: true,
-                    ncols,
-                    linear_rank: 0,
-                    determined_bits: None,
-                });
-            }
+    }
+    {
+        let (_, refuted) = flush_batch(
+            &mut batch,
+            &mut batch_len,
+            &mut batch_min_col,
+            &mut pivots,
+            &mut num_pivots,
+            &mut low_deg_queue,
+            &expanded_low,
+        );
+        if refuted {
+            return Some(FixedDResult {
+                refuted: true,
+                ncols,
+                linear_rank: 0,
+                determined_bits: None,
+            });
         }
     }
 
@@ -804,78 +901,125 @@ fn run_pc_at_degree_d(
     let mut expanded_top_pair = vec![false; n_bits * deg_d_end.max(1)];
     loop {
         while let Some(piv_col) = low_deg_queue.pop() {
+            if num_pivots >= max_pivots_cap {
+                low_deg_queue.clear();
+                break;
+            }
             if expanded_low[piv_col] {
                 continue;
             }
             expanded_low[piv_col] = true;
             // Snapshot sparse nonzero entries of pivot row `piv_col`
-            let mut sparse: Vec<(usize, u64)> = Vec::new();
+            let tail_len = pivots[piv_col].as_ref().map_or(0, |e| e.len());
+            let mut sparse: Vec<(usize, u64)> = Vec::with_capacity(1 + tail_len);
             sparse.push((piv_col, 1));
-            if let Some(ref tail) = pivots[piv_col] {
-                for (offset, &v) in tail.iter().enumerate() {
-                    if v != 0 {
-                        sparse.push((piv_col + 1 + offset, v as u64));
-                    }
+            if let Some(ref entries) = pivots[piv_col] {
+                for &(c_idx, v) in entries.iter() {
+                    sparse.push((c_idx as usize, v as u64));
                 }
             }
             for k in 0..n_bits {
                 let row_off = k * ncols;
-                let mut min_col = ncols;
+                let lane = batch_len;
                 for &(c_idx, val) in &sparse {
                     let tc = mul_bit[row_off + c_idx] as usize;
                     debug_assert!(tc < ncols);
-                    work[tc] += val;
-                    if tc < min_col {
-                        min_col = tc;
+                    batch[tc][lane] += val;
+                    if tc < batch_min_col {
+                        batch_min_col = tc;
                     }
                 }
-                if min_col < ncols {
-                    if let Some(new_piv) = insert_dense_work(
-                        &mut work,
-                        min_col,
+                batch_len += 1;
+                if batch_len == 64 {
+                    let (_, refuted) = flush_batch(
+                        &mut batch,
+                        &mut batch_len,
+                        &mut batch_min_col,
                         &mut pivots,
+                        &mut num_pivots,
                         &mut low_deg_queue,
                         &expanded_low,
-                    ) {
-                        if stop_on_refute && new_piv == ncols - 1 {
-                            return Some(FixedDResult {
-                                refuted: true,
-                                ncols,
-                                linear_rank: 0,
-                                determined_bits: None,
-                            });
-                        }
+                    );
+                    if refuted {
+                        return Some(FixedDResult {
+                            refuted: true,
+                            ncols,
+                            linear_rank: 0,
+                            determined_bits: None,
+                        });
                     }
                 }
             }
             if has_w {
-                let mut min_col = ncols;
+                let lane = batch_len;
                 for &(c_idx, val) in &sparse {
                     let tc = mul_w[c_idx] as usize;
                     debug_assert!(tc < ncols);
-                    work[tc] += val;
-                    if tc < min_col {
-                        min_col = tc;
+                    batch[tc][lane] += val;
+                    if tc < batch_min_col {
+                        batch_min_col = tc;
                     }
                 }
-                if min_col < ncols {
-                    if let Some(new_piv) = insert_dense_work(
-                        &mut work,
-                        min_col,
+                batch_len += 1;
+                if batch_len == 64 {
+                    let (_, refuted) = flush_batch(
+                        &mut batch,
+                        &mut batch_len,
+                        &mut batch_min_col,
                         &mut pivots,
+                        &mut num_pivots,
                         &mut low_deg_queue,
                         &expanded_low,
-                    ) {
-                        if stop_on_refute && new_piv == ncols - 1 {
-                            return Some(FixedDResult {
-                                refuted: true,
-                                ncols,
-                                linear_rank: 0,
-                                determined_bits: None,
-                            });
-                        }
+                    );
+                    if refuted {
+                        return Some(FixedDResult {
+                            refuted: true,
+                            ncols,
+                            linear_rank: 0,
+                            determined_bits: None,
+                        });
                     }
                 }
+            }
+            // Flush eagerly once `batch_len >= 16` if `low_deg_queue` ran dry so newly discovered
+            // lower-degree pivots enter `low_deg_queue` right away!
+            if low_deg_queue.is_empty() && batch_len > 0 {
+                let (_, refuted) = flush_batch(
+                    &mut batch,
+                    &mut batch_len,
+                    &mut batch_min_col,
+                    &mut pivots,
+                    &mut num_pivots,
+                    &mut low_deg_queue,
+                    &expanded_low,
+                );
+                if refuted {
+                    return Some(FixedDResult {
+                        refuted: true,
+                        ncols,
+                        linear_rank: 0,
+                        determined_bits: None,
+                    });
+                }
+            }
+        }
+        if batch_len > 0 {
+            let (_, refuted) = flush_batch(
+                &mut batch,
+                &mut batch_len,
+                &mut batch_min_col,
+                &mut pivots,
+                &mut num_pivots,
+                &mut low_deg_queue,
+                &expanded_low,
+            );
+            if refuted {
+                return Some(FixedDResult {
+                    refuted: true,
+                    ncols,
+                    linear_rank: 0,
+                    determined_bits: None,
+                });
             }
         }
 
@@ -887,6 +1031,9 @@ fn run_pc_at_degree_d(
                 determined_bits: None,
             });
         }
+        if num_pivots >= max_pivots_cap {
+            break;
+        }
 
         // Back-substitute within the degree-d block (`0 .. deg_d_end`) so degree-d RREF rows
         // sharing a bit variable `b_k` across all their remaining degree-d terms can also shift
@@ -894,53 +1041,58 @@ fn run_pc_at_degree_d(
         let mut added_from_top = false;
         if deg_d_end > 0 {
             let active_top: Vec<usize> = (0..deg_d_end).filter(|&c| pivots[c].is_some()).collect();
-            // Back-substitute top pivots from right to left inside `0..deg_d_end` using `work` u64
-            // accumulator so `% p` runs only once per dirty row instead of per `(ci, cj, col)` triple.
-            for idx_i in (0..active_top.len()).rev() {
-                let ci = active_top[idx_i];
-                let mut row_dirty = false;
-                {
-                    let tail_i = pivots[ci].as_ref().unwrap();
-                    for &cj in &active_top[(idx_i + 1)..] {
-                        if tail_i[cj - ci - 1] != 0 {
-                            row_dirty = true;
-                            break;
-                        }
-                    }
-                }
+            for &ci in active_top.iter().rev() {
+                let row_dirty = pivots[ci]
+                    .as_ref()
+                    .unwrap()
+                    .iter()
+                    .take_while(|&&(c_idx, _)| (c_idx as usize) < deg_d_end)
+                    .any(|&(c_idx, _)| pivots[c_idx as usize].is_some());
                 if !row_dirty {
                     continue;
                 }
-                {
-                    let tail_i = pivots[ci].as_ref().unwrap();
-                    for (dst, &v) in work[(ci + 1)..ncols].iter_mut().zip(tail_i.iter()) {
-                        *dst = v as u64;
+                let mut max_touched = ci + 1;
+                for &(c_idx, pv) in pivots[ci].as_ref().unwrap().iter() {
+                    let cu = c_idx as usize;
+                    work[cu] = pv as u64;
+                    if cu >= max_touched {
+                        max_touched = cu + 1;
                     }
                 }
-                for &cj in &active_top[(idx_i + 1)..] {
+                for cj in (ci + 1)..deg_d_end.min(max_touched) {
                     let raw = work[cj];
                     if raw == 0 {
                         continue;
                     }
-                    let coeff = raw % p;
-                    work[cj] = 0;
-                    if coeff == 0 {
-                        continue;
-                    }
-                    let factor = p - coeff;
-                    let tail_j = pivots[cj].as_ref().unwrap();
-                    for (dst, &pv) in work[(cj + 1)..ncols].iter_mut().zip(tail_j.iter()) {
-                        *dst += factor * (pv as u64);
+                    if let Some(ref entries_j) = pivots[cj] {
+                        let coeff = raw % p;
+                        work[cj] = 0;
+                        if coeff != 0 {
+                            let factor = p - coeff;
+                            for &(tcol, pv) in entries_j.iter() {
+                                let tu = tcol as usize;
+                                work[tu] += factor * (pv as u64);
+                                if tu >= max_touched {
+                                    max_touched = tu + 1;
+                                }
+                            }
+                        }
                     }
                 }
-                let tail_i = pivots[ci].as_mut().unwrap();
-                for (dst, src) in tail_i.iter_mut().zip(work[(ci + 1)..ncols].iter_mut()) {
-                    *dst = (*src % p) as u32;
-                    *src = 0;
+                let mut new_entries: Vec<(u16, u32)> = Vec::new();
+                for (off, val) in work[(ci + 1)..max_touched].iter_mut().enumerate() {
+                    if *val != 0 {
+                        let v = *val % p;
+                        *val = 0;
+                        if v != 0 {
+                            new_entries.push(((ci + 1 + off) as u16, v as u32));
+                        }
+                    }
                 }
+                pivots[ci] = Some(new_entries.into_boxed_slice());
             }
 
-            for &ci in &active_top {
+            'top_scan: for &ci in &active_top {
                 for k in 0..n_bits {
                     if expanded_top_pair[k * deg_d_end + ci] {
                         continue;
@@ -949,53 +1101,78 @@ fn run_pc_at_degree_d(
                     if mul_bit[row_off + ci] == u32::MAX {
                         continue;
                     }
-                    // Check if all remaining nonzero degree-d entries of row `ci` contain bit `k`
-                    let mut eligible = true;
-                    {
-                        let tail = pivots[ci].as_ref().unwrap();
-                        let top_span = deg_d_end - 1 - ci;
-                        for (off, &v) in tail[..top_span].iter().enumerate() {
-                            if v != 0 && mul_bit[row_off + ci + 1 + off] == u32::MAX {
-                                eligible = false;
-                                break;
-                            }
-                        }
-                    }
+                    let eligible = pivots[ci]
+                        .as_ref()
+                        .unwrap()
+                        .iter()
+                        .take_while(|&&(c_idx, _)| (c_idx as usize) < deg_d_end)
+                        .all(|&(c_idx, _)| mul_bit[row_off + (c_idx as usize)] != u32::MAX);
                     if !eligible {
                         continue;
                     }
                     expanded_top_pair[k * deg_d_end + ci] = true;
-                    let mut min_col = mul_bit[row_off + ci] as usize;
-                    work[min_col] += 1;
-                    {
-                        let tail = pivots[ci].as_ref().unwrap();
-                        for (off, &v) in tail.iter().enumerate() {
-                            if v != 0 {
-                                let tc = mul_bit[row_off + ci + 1 + off] as usize;
-                                work[tc] += v as u64;
-                                if tc < min_col {
-                                    min_col = tc;
-                                }
+                    let lane = batch_len;
+                    let mut has_any = false;
+                    for &(c_idx, v) in pivots[ci].as_ref().unwrap().iter() {
+                        let cu = c_idx as usize;
+                        let tc = mul_bit[row_off + cu] as usize;
+                        if tc != cu {
+                            batch[tc][lane] += v as u64;
+                            batch[cu][lane] += p - (v as u64);
+                            batch_min_col = batch_min_col.min(tc).min(cu);
+                            has_any = true;
+                        }
+                    }
+                    if has_any {
+                        batch_len += 1;
+                        if batch_len == 64 {
+                            let (added, refuted) = flush_batch(
+                                &mut batch,
+                                &mut batch_len,
+                                &mut batch_min_col,
+                                &mut pivots,
+                                &mut num_pivots,
+                                &mut low_deg_queue,
+                                &expanded_low,
+                            );
+                            if added {
+                                added_from_top = true;
+                            }
+                            if refuted {
+                                return Some(FixedDResult {
+                                    refuted: true,
+                                    ncols,
+                                    linear_rank: 0,
+                                    determined_bits: None,
+                                });
+                            }
+                            if num_pivots >= max_pivots_cap {
+                                break 'top_scan;
                             }
                         }
                     }
-                    if let Some(new_piv) = insert_dense_work(
-                        &mut work,
-                        min_col,
-                        &mut pivots,
-                        &mut low_deg_queue,
-                        &expanded_low,
-                    ) {
-                        added_from_top = true;
-                        if stop_on_refute && new_piv == ncols - 1 {
-                            return Some(FixedDResult {
-                                refuted: true,
-                                ncols,
-                                linear_rank: 0,
-                                determined_bits: None,
-                            });
-                        }
-                    }
+                }
+            }
+            if batch_len > 0 {
+                let (added, refuted) = flush_batch(
+                    &mut batch,
+                    &mut batch_len,
+                    &mut batch_min_col,
+                    &mut pivots,
+                    &mut num_pivots,
+                    &mut low_deg_queue,
+                    &expanded_low,
+                );
+                if added {
+                    added_from_top = true;
+                }
+                if refuted {
+                    return Some(FixedDResult {
+                        refuted: true,
+                        ncols,
+                        linear_rank: 0,
+                        determined_bits: None,
+                    });
                 }
             }
         }
@@ -1022,16 +1199,14 @@ fn run_pc_at_degree_d(
         .count();
     let determined_bits = if lin_rank == n_bits {
         // Back-substitute the n_bits x (n_bits + 1) upper-triangular block to recover bit values:
-        // In our ordering (mask descending among deg=1, w_exp=0), col `lin_start + r` has mask `1 << (n_bits - 1 - r)`.
-        // Monic row `col` represents `b_idx + sum_{s > r} c_s * b_{idx_s} + c_const = 0`.
-        let mut vals = vec![0u64; n_bits]; // indexed by r in 0..n_bits
+        let mut vals = vec![0u64; n_bits];
         for r in (0..n_bits).rev() {
             let col = lin_start + r;
-            let tail = pivots[col].as_ref().unwrap();
-            let mut sum = tail[n_bits - 1 - r] as u64; // constant column entry
-            for s in (r + 1)..n_bits {
-                let coeff = tail[s - r - 1] as u64;
-                sum = (sum + coeff * vals[s]) % p;
+            let entries = pivots[col].as_ref().unwrap();
+            let mut sum = coeff_at_sparse(entries, ncols - 1) as u64;
+            for (s, &val_s) in vals.iter().enumerate().skip(r + 1) {
+                let coeff = coeff_at_sparse(entries, lin_start + s) as u64;
+                sum = (sum + coeff * val_s) % p;
             }
             vals[r] = fp_neg(sum, p);
         }
@@ -1065,6 +1240,7 @@ fn run_pc_at_degree_d(
     })
 }
 
+#[allow(clippy::too_many_arguments)]
 fn solve_pc_gauss(
     gens: &[BoolWPoly],
     n_bits: usize,
@@ -1073,6 +1249,7 @@ fn solve_pc_gauss(
     is_unsat_target: bool,
     expected_max_lin_rank: usize,
     min_sat_check_d: usize,
+    sat_num_sols: usize,
 ) -> PcGaussResult {
     let min_gen_d = gens
         .iter()
@@ -1082,6 +1259,17 @@ fn solve_pc_gauss(
         .unwrap_or(1)
         .max(1);
     let max_possible_d = if has_w { n_bits + 2 } else { n_bits };
+    let start_d = if is_unsat_target {
+        min_gen_d
+    } else {
+        min_sat_check_d.max(min_gen_d)
+    };
+    let sat_kernel_dim_cap = if !is_unsat_target && !has_w && (sat_num_sols == 1 || sat_num_sols == 2)
+    {
+        Some(sat_num_sols)
+    } else {
+        None
+    };
 
     let mut d_reached = 0usize;
     let mut max_cols_used = 0usize;
@@ -1089,8 +1277,16 @@ fn solve_pc_gauss(
     let mut determined_bits = None;
     let mut censored = false;
 
-    for d in min_gen_d..=max_possible_d {
-        match run_pc_at_degree_d(gens, n_bits, has_w, d, p, is_unsat_target) {
+    for d in start_d..=max_possible_d {
+        match run_pc_at_degree_d(
+            gens,
+            n_bits,
+            has_w,
+            d,
+            p,
+            is_unsat_target,
+            sat_kernel_dim_cap,
+        ) {
             Some(res) => {
                 d_reached = d;
                 max_cols_used = max_cols_used.max(res.ncols);
@@ -1491,18 +1687,30 @@ fn pack_coords_to_mask(coords: &[u64], b: usize) -> u32 {
     mask
 }
 
-fn generate_cell_targets(m: usize, b: usize) -> Vec<TargetSpec> {
-    let limit = 1u64 << b;
-    let mut targets = Vec::with_capacity(16);
+/// Fast meet-in-the-middle exact `[0, 2^b)^m` ground-truth solver on `E(F_p)`.
+/// Precomputes `fb_pos`, `fb_signed`, and (for `m = 3`) `pair_sums_by_x: x_w -> Vec<(x1, x2)>` in `O(2^{2b})`,
+/// then finds exact solutions `Vec<u32>` for any target `R = (xr, yr)` in `O(2^b)`!
+struct CellOracle {
+    curve: CurveSpec,
+    m: usize,
+    b: usize,
+    limit: u64,
+    fb_pos: Vec<(u64, EcPoint)>,
+    fb_signed: Vec<(u64, EcPoint)>,
+    /// For m = 2: `xr -> sorted distinct bitmasks`; for m = 3: `xw -> sorted distinct (x1 <= x2) pairs`,
+    /// plus `pair_has_inf` when `P1 + (-P1) = O` (`x1 == x2` for any `x1` in `fb_pos`).
+    m2_map: BTreeMap<u64, Vec<u32>>,
+    m3_pair_x: BTreeMap<u64, Vec<(u64, u64)>>,
+}
 
-    for curve in CURVES {
+impl CellOracle {
+    fn new(curve: CurveSpec, m: usize, b: usize) -> Self {
         let p = curve.p;
-        // Enumerate all on-curve points with x in [0, 2^b)
-        let mut fb_pos: Vec<(u64, EcPoint)> = Vec::new();
-        let mut fb_signed: Vec<(u64, EcPoint)> = Vec::new();
+        let limit = 1u64 << b;
+        let mut fb_pos = Vec::new();
+        let mut fb_signed = Vec::new();
         for x in 0..limit {
-            let rhs = curve_rhs(curve, x);
-            if let Some(y) = fp_sqrt(rhs, p) {
+            if let Some(y) = fp_sqrt(curve_rhs(curve, x), p) {
                 let pt = EcPoint::Affine(x, y);
                 fb_pos.push((x, pt));
                 fb_signed.push((x, pt));
@@ -1513,9 +1721,8 @@ fn generate_cell_targets(m: usize, b: usize) -> Vec<TargetSpec> {
             fb_pos.len() >= 3,
             "factor base [0, 2^{b}) on p={p} has < 3 points"
         );
-
-        // Exhaustive group-law decomposition map: x_R (>= 2^b) -> sorted distinct solution bitmasks
-        let mut decomp_map: BTreeMap<u64, Vec<u32>> = BTreeMap::new();
+        let mut m2_map: BTreeMap<u64, Vec<u32>> = BTreeMap::new();
+        let mut m3_pair_x: BTreeMap<u64, Vec<(u64, u64)>> = BTreeMap::new();
         if m == 2 {
             for &(x1, p1) in &fb_pos {
                 for &(x2, p2) in &fb_signed {
@@ -1523,7 +1730,7 @@ fn generate_cell_targets(m: usize, b: usize) -> Vec<TargetSpec> {
                         if xr >= limit {
                             let m12 = pack_coords_to_mask(&[x1, x2], b);
                             let m21 = pack_coords_to_mask(&[x2, x1], b);
-                            let entry = decomp_map.entry(xr).or_default();
+                            let entry = m2_map.entry(xr).or_default();
                             entry.push(m12);
                             if m21 != m12 {
                                 entry.push(m21);
@@ -1532,36 +1739,143 @@ fn generate_cell_targets(m: usize, b: usize) -> Vec<TargetSpec> {
                     }
                 }
             }
+            for sols in m2_map.values_mut() {
+                sols.sort_unstable();
+                sols.dedup();
+            }
         } else {
             for &(x1, p1) in &fb_pos {
                 for &(x2, p2) in &fb_signed {
-                    let p12 = ec_add(p1, p2, curve);
-                    for &(x3, p3) in &fb_signed {
-                        if let EcPoint::Affine(xr, _) = ec_add(p12, p3, curve) {
-                            if xr >= limit {
-                                let perms = [
-                                    [x1, x2, x3],
-                                    [x1, x3, x2],
-                                    [x2, x1, x3],
-                                    [x2, x3, x1],
-                                    [x3, x1, x2],
-                                    [x3, x2, x1],
-                                ];
-                                let entry = decomp_map.entry(xr).or_default();
-                                for coords in perms {
-                                    entry.push(pack_coords_to_mask(&coords, b));
-                                }
-                            }
+                    if let EcPoint::Affine(xw, _) = ec_add(p1, p2, curve) {
+                        let pair = if x1 <= x2 { (x1, x2) } else { (x2, x1) };
+                        m3_pair_x.entry(xw).or_default().push(pair);
+                    }
+                }
+            }
+            for pairs in m3_pair_x.values_mut() {
+                pairs.sort_unstable();
+                pairs.dedup();
+            }
+        }
+        Self {
+            curve,
+            m,
+            b,
+            limit,
+            fb_pos,
+            fb_signed,
+            m2_map,
+            m3_pair_x,
+        }
+    }
+
+    /// Return all distinct solution bitmasks in `{0, 1}^{m*b}` for `R = (xr, yr)` (`xr >= 2^b`).
+    fn solutions_for(&self, xr: u64, yr: u64) -> Vec<u32> {
+        debug_assert!(xr >= self.limit);
+        if self.m == 2 {
+            return self.m2_map.get(&xr).cloned().unwrap_or_default();
+        }
+        // For m = 3 and xr >= 2^b: since x3 < 2^b <= xr, P1 + P2 = +-R - P3 can never be Infinity!
+        // Because fb_signed is negation-closed, {R - P3 : P3 in fb_signed} == {R + P3 : P3 in fb_signed},
+        // and x(-R + P3) == x(R - P3), so scanning `R + P3` for `P3 in fb_signed` finds every triple!
+        let r_pt = EcPoint::Affine(xr, yr);
+        let mut sols = Vec::new();
+        for &(x3, p3) in &self.fb_signed {
+            if let EcPoint::Affine(xw, _) = ec_add(r_pt, p3, self.curve) {
+                if let Some(pairs) = self.m3_pair_x.get(&xw) {
+                    for &(x1, x2) in pairs {
+                        let perms = [
+                            [x1, x2, x3],
+                            [x1, x3, x2],
+                            [x2, x1, x3],
+                            [x2, x3, x1],
+                            [x3, x1, x2],
+                            [x3, x2, x1],
+                        ];
+                        for coords in perms {
+                            sols.push(pack_coords_to_mask(&coords, self.b));
                         }
                     }
                 }
             }
         }
-        for sols in decomp_map.values_mut() {
-            sols.sort_unstable();
-            sols.dedup();
-        }
+        sols.sort_unstable();
+        sols.dedup();
+        sols
+    }
 
+    fn is_unsat(&self, xr: u64, yr: u64) -> bool {
+        if self.m == 2 {
+            return !self.m2_map.contains_key(&xr);
+        }
+        let r_pt = EcPoint::Affine(xr, yr);
+        for &(_x3, p3) in &self.fb_signed {
+            if let EcPoint::Affine(xw, _) = ec_add(r_pt, p3, self.curve) {
+                if self.m3_pair_x.contains_key(&xw) {
+                    return false;
+                }
+            }
+        }
+        true
+    }
+
+    /// Deterministically pick `count` distinct UNSAT `(xr, yr)` points with `xr >= 2^b`,
+    /// returning `None` if the curve is 100% SAT-saturated at `(m, b)`.
+    fn pick_unsat_targets(&self, rng: &mut SplitMix64, count: usize) -> Option<Vec<(u64, u64)>> {
+        let span = self.curve.p - self.limit;
+        let mut out: Vec<(u64, u64)> = Vec::with_capacity(count);
+        for _ in 0..count {
+            let start = rng.next_u64() % span;
+            // Use an odd/coprime stride mod `span` so a single pass visits every x in [2^b, p)
+            let mut stride = (rng.next_u64() % span).max(1);
+            while gcd_u64(stride, span) != 1 {
+                stride = (stride + 1) % span;
+                if stride == 0 {
+                    stride = 1;
+                }
+            }
+            let mut found = None;
+            let mut cur = start;
+            for _ in 0..span {
+                let cand_x = self.limit + cur;
+                cur += stride;
+                if cur >= span {
+                    cur -= span;
+                }
+                if out.iter().any(|&(x, _)| x == cand_x) {
+                    continue;
+                }
+                if let Some(y) = fp_sqrt(curve_rhs(self.curve, cand_x), self.curve.p) {
+                    if self.is_unsat(cand_x, y) {
+                        found = Some((cand_x, y));
+                        break;
+                    }
+                }
+            }
+            out.push(found?);
+        }
+        Some(out)
+    }
+}
+
+fn gcd_u64(mut a: u64, mut b: u64) -> u64 {
+    while b != 0 {
+        let r = a % b;
+        a = b;
+        b = r;
+    }
+    a
+}
+
+fn generate_cell_targets(m: usize, b: usize) -> Vec<TargetSpec> {
+    let limit = 1u64 << b;
+    let oracles: Vec<CellOracle> = CURVES.iter().map(|&c| CellOracle::new(c, m, b)).collect();
+    let mut targets = Vec::with_capacity(16);
+    let mut global_used_unsat: Vec<(u64, u64)> = Vec::new();
+
+    for (c_idx, &curve) in CURVES.iter().enumerate() {
+        let p = curve.p;
+        let oracle = &oracles[c_idx];
         let seed = ROOT_SEED ^ ((m as u64) << 16) ^ ((b as u64) << 8) ^ p;
         let mut rng = SplitMix64::new(seed);
 
@@ -1569,14 +1883,15 @@ fn generate_cell_targets(m: usize, b: usize) -> Vec<TargetSpec> {
         // preferring unique decomposition (`sols.len() == 1`) so all m*b linear bits are uniquely determined!
         let mut diag_unique = Vec::new();
         let mut diag_any = Vec::new();
-        for &(_x1, p1) in &fb_pos {
+        for &(_x1, p1) in &oracle.fb_pos {
             if let EcPoint::Affine(xr, yr) = ec_scalar_mul(m, p1, curve) {
                 if xr >= limit {
-                    let sols = decomp_map.get(&xr).expect("diagonal sum in decomp_map");
+                    let sols = oracle.solutions_for(xr, yr);
+                    assert!(!sols.is_empty(), "diagonal sum must be in solutions_for");
                     if sols.len() == 1 {
-                        diag_unique.push((xr, yr, sols.clone()));
+                        diag_unique.push((xr, yr, sols));
                     } else {
-                        diag_any.push((xr, yr, sols.clone()));
+                        diag_any.push((xr, yr, sols));
                     }
                 }
             }
@@ -1611,9 +1926,9 @@ fn generate_cell_targets(m: usize, b: usize) -> Vec<TargetSpec> {
             let mut used_x = Vec::with_capacity(m);
             for slot in 0..m {
                 let (x, pt) = if slot == 0 {
-                    fb_pos[(rng.next_u64() as usize) % fb_pos.len()]
+                    oracle.fb_pos[(rng.next_u64() as usize) % oracle.fb_pos.len()]
                 } else {
-                    fb_signed[(rng.next_u64() as usize) % fb_signed.len()]
+                    oracle.fb_signed[(rng.next_u64() as usize) % oracle.fb_signed.len()]
                 };
                 used_x.push(x);
                 sum_pt = ec_add(sum_pt, pt, curve);
@@ -1625,8 +1940,9 @@ fn generate_cell_targets(m: usize, b: usize) -> Vec<TargetSpec> {
             }
             if let EcPoint::Affine(xr, yr) = sum_pt {
                 if xr >= limit && xr != sat0_xr {
-                    let sols = decomp_map.get(&xr).expect("planted sum in decomp_map");
-                    break (xr, yr, sols.clone());
+                    let sols = oracle.solutions_for(xr, yr);
+                    assert!(!sols.is_empty());
+                    break (xr, yr, sols);
                 }
             }
         };
@@ -1642,24 +1958,32 @@ fn generate_cell_targets(m: usize, b: usize) -> Vec<TargetSpec> {
             ground_truth_sols: sat1.2,
         });
 
-        // UNSAT-0 (`target_set = 0`) and UNSAT-1 (`target_set = 1`)
-        let mut picked_unsat_xrs: Vec<u64> = Vec::new();
-        for tset in [0usize, 1usize] {
-            let (xr, yr) = loop {
-                let cand_x = limit + (rng.next_u64() % (p - limit));
-                if picked_unsat_xrs.contains(&cand_x) || decomp_map.contains_key(&cand_x) {
-                    continue;
+        // UNSAT-0 (`target_set = 0`) and UNSAT-1 (`target_set = 1`):
+        // If a small prime is 100% SAT-saturated at (m=3, b>=6), promote deterministically to the
+        // next Galois-clean prime in CURVES that has genuine on-curve UNSAT targets.
+        let mut chosen_curve = curve;
+        let mut unsat_pair: Option<Vec<(u64, u64)>> = None;
+        for cand_oracle in oracles.iter().skip(c_idx) {
+            if let Some(pair) = cand_oracle.pick_unsat_targets(&mut rng, 4) {
+                let fresh: Vec<(u64, u64)> = pair
+                    .into_iter()
+                    .filter(|&(xr, _)| !global_used_unsat.contains(&(cand_oracle.curve.p, xr)))
+                    .take(2)
+                    .collect();
+                if fresh.len() == 2 {
+                    chosen_curve = cand_oracle.curve;
+                    unsat_pair = Some(fresh);
+                    break;
                 }
-                let rhs = curve_rhs(curve, cand_x);
-                if let Some(y) = fp_sqrt(rhs, p) {
-                    picked_unsat_xrs.push(cand_x);
-                    break (cand_x, y);
-                }
-            };
+            }
+        }
+        let pair = unsat_pair.expect("at least 20-bit curve has abundant UNSAT targets");
+        for (tset, (xr, yr)) in pair.into_iter().enumerate() {
+            global_used_unsat.push((chosen_curve.p, xr));
             targets.push(TargetSpec {
                 m,
                 b,
-                curve,
+                curve: chosen_curve,
                 target_set: tset,
                 is_sat: false,
                 kind: "unsat_seeded",
@@ -1704,6 +2028,91 @@ struct TargetMeasurement {
     msolve_agrees_ground_truth: Option<bool>,
 }
 
+/// Direct fast truth-table evaluation + Mobius Nullstellensatz degree for `S_4(x1, x2, x3, xR)`
+/// across all `2^{3b}` points of `[0, 2^b)^3` without symbolic `BTreeMap` expansion blowup at `b >= 4`.
+fn solve_s4_nss_direct(b: usize, xr: u64, c: CurveSpec) -> (Vec<u32>, Option<usize>) {
+    let p = c.p;
+    let lim = 1usize << b;
+    let n_bits = 3 * b;
+    let size = 1usize << n_bits;
+
+    let mut a2_tbl = vec![0u64; lim * lim];
+    let mut a1_tbl = vec![0u64; lim * lim];
+    let mut a0_tbl = vec![0u64; lim * lim];
+    for x1 in 0..lim {
+        let u1 = x1 as u64;
+        for x2 in 0..lim {
+            let u2 = x2 as u64;
+            let idx12 = x1 | (x2 << b);
+            let d12 = fp_sub(u1, u2, p);
+            a2_tbl[idx12] = fp_mul(d12, d12, p);
+            let s12 = fp_add(u1, u2, p);
+            let p12 = fp_mul(u1, u2, p);
+            a1_tbl[idx12] = fp_mul(
+                fp_neg(2 % p, p),
+                fp_add(fp_mul(s12, fp_add(p12, c.a % p, p), p), (2 * c.b) % p, p),
+                p,
+            );
+            let p12a = fp_sub(p12, c.a % p, p);
+            a0_tbl[idx12] = fp_sub(fp_mul(p12a, p12a, p), fp_mul((4 * c.b) % p, s12, p), p);
+        }
+    }
+
+    let mut b2_tbl = vec![0u64; lim];
+    let mut b1_tbl = vec![0u64; lim];
+    let mut b0_tbl = vec![0u64; lim];
+    for x3 in 0..lim {
+        let u3 = x3 as u64;
+        let d3r = fp_sub(u3, xr, p);
+        b2_tbl[x3] = fp_mul(d3r, d3r, p);
+        let s3r = fp_add(u3, xr, p);
+        let p3r = fp_mul(u3, xr, p);
+        b1_tbl[x3] = fp_mul(
+            fp_neg(2 % p, p),
+            fp_add(fp_mul(s3r, fp_add(p3r, c.a % p, p), p), (2 * c.b) % p, p),
+            p,
+        );
+        let p3ra = fp_sub(p3r, c.a % p, p);
+        b0_tbl[x3] = fp_sub(fp_mul(p3ra, p3ra, p), fp_mul((4 * c.b) % p, s3r, p), p);
+    }
+
+    let mut evals = vec![0u64; size];
+    let mut zeros = Vec::new();
+    let stride12 = lim * lim;
+    for x3 in 0..lim {
+        let b2 = b2_tbl[x3];
+        let b1 = b1_tbl[x3];
+        let b0 = b0_tbl[x3];
+        let base3 = x3 << (2 * b);
+        for idx12 in 0..stride12 {
+            let a2 = a2_tbl[idx12];
+            let a1 = a1_tbl[idx12];
+            let a0 = a0_tbl[idx12];
+            let ta = fp_sub(fp_mul(a2, b0, p), fp_mul(a0, b2, p), p);
+            let tb = fp_sub(fp_mul(a2, b1, p), fp_mul(a1, b2, p), p);
+            let tc = fp_sub(fp_mul(a1, b0, p), fp_mul(a0, b1, p), p);
+            let val = fp_sub(fp_mul(ta, ta, p), fp_mul(tb, tc, p), p);
+            let mask = base3 | idx12;
+            evals[mask] = val;
+            if val == 0 {
+                zeros.push(mask as u32);
+            }
+        }
+    }
+    if !zeros.is_empty() {
+        return (zeros, None);
+    }
+    let inv_evals = batch_fp_invert(&evals, p).expect("all nonzero on UNSAT");
+    let coeffs = fast_boolean_mobius_coeffs(inv_evals, n_bits, p);
+    let mut k_min = 0usize;
+    for (mask, &coef) in coeffs.iter().enumerate() {
+        if coef != 0 {
+            k_min = k_min.max(mask.count_ones() as usize);
+        }
+    }
+    (zeros, Some(k_min))
+}
+
 fn measure_single_target(
     t: &TargetSpec,
     min_sat_check_d: usize,
@@ -1732,18 +2141,27 @@ fn measure_single_target(
         }
     }
 
-    // Build pure-Boolean polynomial (`S_3` for m=2, resultant-eliminated `S_4` for m=3)
-    // and run exact Fast Zeta + Mobius solver (`solve_nss_mobius`).
-    let pure_bool_poly = if m == 2 {
+    // Build pure-Boolean polynomial (`S_3` for m=2, resultant-eliminated `S_4` for m=3 at b=3)
+    // and run exact Fast Zeta + Mobius solver (`solve_nss_mobius` / `solve_s4_nss_direct`).
+    let (pure_bool_poly_opt, mut alg_zeros, d_nss) = if m == 2 {
         let x1 = BoolWPoly::x_coord(0, b, p);
         let x2 = BoolWPoly::x_coord(1, b, p);
         let xr = BoolWPoly::constant(t.xr, p);
-        build_s3_poly(&x1, &x2, &xr, t.curve)
+        let poly = build_s3_poly(&x1, &x2, &xr, t.curve);
+        let (z, k) = solve_nss_mobius(&poly, n_bits);
+        (Some(poly), z, k)
+    } else if b <= 3 {
+        let poly = build_eliminated_s4_poly(b, t.xr, t.curve);
+        let (z, k) = solve_nss_mobius(&poly, n_bits);
+        let (z_dir, k_dir) = solve_s4_nss_direct(b, t.xr, t.curve);
+        assert_eq!(z, z_dir);
+        assert_eq!(k, k_dir);
+        (Some(poly), z, k)
     } else {
-        build_eliminated_s4_poly(b, t.xr, t.curve)
+        let (z, k) = solve_s4_nss_direct(b, t.xr, t.curve);
+        (None, z, k)
     };
 
-    let (mut alg_zeros, d_nss) = solve_nss_mobius(&pure_bool_poly, n_bits);
     alg_zeros.sort_unstable();
     let algebraic_oracle_matches_group = alg_zeros == t.ground_truth_sols;
     assert!(
@@ -1754,7 +2172,8 @@ fn measure_single_target(
 
     // Cross-check explicit static Macaulay Gaussian elimination for all N <= 10 UNSAT cells
     let static_gauss_matches_nss = if !t.is_sat && n_bits <= 10 {
-        let explicit_k = solve_static_macaulay_gauss_explicit(&pure_bool_poly, n_bits);
+        let poly_ref = pure_bool_poly_opt.as_ref().expect("N <= 10 has symbolic poly");
+        let explicit_k = solve_static_macaulay_gauss_explicit(poly_ref, n_bits);
         assert_eq!(
             explicit_k, d_nss,
             "Static Macaulay Gaussian elimination != Mobius degree at N={n_bits}"
@@ -1766,7 +2185,7 @@ fn measure_single_target(
 
     // Build generators for Boolean Macaulay / PC and msolve (`S_3` for m=2, chained `S_3` pair for m=3)
     let (gens, has_w) = if m == 2 {
-        (vec![pure_bool_poly], false)
+        (vec![pure_bool_poly_opt.unwrap()], false)
     } else {
         let x1 = BoolWPoly::x_coord(0, b, p);
         let x2 = BoolWPoly::x_coord(1, b, p);
@@ -1792,6 +2211,7 @@ fn measure_single_target(
         !t.is_sat,
         expected_linear_hull_rank,
         min_sat_check_d,
+        t.ground_truth_sols.len(),
     );
 
     if t.is_sat {
@@ -1883,7 +2303,7 @@ fn measure_positive_controls(msolve_workdir: &Path) -> Vec<ControlMeasurement> {
             for curve in CURVES {
                 let p = curve.p;
                 let lin_gens = build_linear_parity_control(n_bits, p);
-                let pc_lin = solve_pc_gauss(&lin_gens, n_bits, false, p, true, 0, 1);
+                let pc_lin = solve_pc_gauss(&lin_gens, n_bits, false, p, true, 0, 1, 0);
                 let ms_lin = run_msolve_system(
                     &lin_gens,
                     n_bits,
@@ -1905,7 +2325,7 @@ fn measure_positive_controls(msolve_workdir: &Path) -> Vec<ControlMeasurement> {
                 });
 
                 let xor_gens = build_xor_parity_control(n_bits, p);
-                let pc_xor = solve_pc_gauss(&xor_gens, n_bits, false, p, true, 0, 1);
+                let pc_xor = solve_pc_gauss(&xor_gens, n_bits, false, p, true, 0, 1, 0);
                 let ms_xor = run_msolve_system(
                     &xor_gens,
                     n_bits,
@@ -2521,107 +2941,71 @@ fn run_otto_arm(arm: &str) {
     let metrics_path = env::var("OTTO_METRICS").expect("OTTO_METRICS required");
 
     let slot = seed % 8; // 0..8 selects one of the 8 UNSAT targets (4 curves x 2 target_sets)
-    let curve = CURVES[slot / 2];
+    let curve_idx = slot / 2;
     let sub_idx = slot % 2;
     let salt = if seed >= 100 { 0xA5A5_5A5A_u64 } else { 0u64 };
 
-    let pick_unsat_xr = |m: usize, b: usize| -> u64 {
-        let limit = 1u64 << b;
-        let p = curve.p;
-        let mut fb_pos = Vec::new();
-        let mut fb_signed = Vec::new();
-        for x in 0..limit {
-            if let Some(y) = fp_sqrt(curve_rhs(curve, x), p) {
-                let pt = EcPoint::Affine(x, y);
-                fb_pos.push(pt);
-                fb_signed.push(pt);
-                fb_signed.push(ec_neg(pt, p));
+    let pick_unsat_target = |m: usize, b: usize| -> (CurveSpec, u64) {
+        for &c in CURVES.iter().skip(curve_idx) {
+            let oracle = CellOracle::new(c, m, b);
+            let mut rng = SplitMix64::new(
+                ROOT_SEED
+                    ^ salt
+                    ^ ((slot as u64) << 24)
+                    ^ ((m as u64) << 16)
+                    ^ ((b as u64) << 8)
+                    ^ c.p,
+            );
+            if let Some(found) = oracle.pick_unsat_targets(&mut rng, sub_idx + 1) {
+                return (c, found[sub_idx].0);
             }
         }
-        let mut covered = std::collections::BTreeSet::new();
-        if m == 2 {
-            for &p1 in &fb_pos {
-                for &p2 in &fb_signed {
-                    if let EcPoint::Affine(xr, _) = ec_add(p1, p2, curve) {
-                        if xr >= limit {
-                            covered.insert(xr);
-                        }
-                    }
-                }
-            }
-        } else {
-            for &p1 in &fb_pos {
-                for &p2 in &fb_signed {
-                    let p12 = ec_add(p1, p2, curve);
-                    for &p3 in &fb_signed {
-                        if let EcPoint::Affine(xr, _) = ec_add(p12, p3, curve) {
-                            if xr >= limit {
-                                covered.insert(xr);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        let mut rng = SplitMix64::new(
-            ROOT_SEED ^ salt ^ ((m as u64) << 16) ^ ((b as u64) << 8) ^ p,
-        );
-        let mut found = Vec::new();
-        while found.len() <= sub_idx {
-            let cand_x = limit + (rng.next_u64() % (p - limit));
-            if covered.contains(&cand_x) || found.contains(&cand_x) {
-                continue;
-            }
-            if fp_sqrt(curve_rhs(curve, cand_x), p).is_some() {
-                found.push(cand_x);
-            }
-        }
-        found[sub_idx]
+        panic!("no UNSAT target found for m={m}, b={b}");
     };
 
     let (d_pc, d_nss, n_bits) = match arm {
         "m2_b3_base" | "aa_m2_b3" => {
-            let xr = pick_unsat_xr(2, 3);
-            let x1 = BoolWPoly::x_coord(0, 3, curve.p);
-            let x2 = BoolWPoly::x_coord(1, 3, curve.p);
-            let g = build_s3_poly(&x1, &x2, &BoolWPoly::constant(xr, curve.p), curve);
+            let (c, xr) = pick_unsat_target(2, 3);
+            let x1 = BoolWPoly::x_coord(0, 3, c.p);
+            let x2 = BoolWPoly::x_coord(1, 3, c.p);
+            let g = build_s3_poly(&x1, &x2, &BoolWPoly::constant(xr, c.p), c);
             let (_, nss) = solve_nss_mobius(&g, 6);
-            let pc = solve_pc_gauss(&[g], 6, false, curve.p, true, 0, 1)
+            let pc = solve_pc_gauss(&[g], 6, false, c.p, true, 0, 1, 0)
                 .d_min
                 .expect("uncensored m=2 b=3");
             (pc, nss.unwrap(), 6usize)
         }
         "m2_b7_semaev" => {
-            let xr = pick_unsat_xr(2, 7);
-            let x1 = BoolWPoly::x_coord(0, 7, curve.p);
-            let x2 = BoolWPoly::x_coord(1, 7, curve.p);
-            let g = build_s3_poly(&x1, &x2, &BoolWPoly::constant(xr, curve.p), curve);
+            let (c, xr) = pick_unsat_target(2, 7);
+            let x1 = BoolWPoly::x_coord(0, 7, c.p);
+            let x2 = BoolWPoly::x_coord(1, 7, c.p);
+            let g = build_s3_poly(&x1, &x2, &BoolWPoly::constant(xr, c.p), c);
             let (_, nss) = solve_nss_mobius(&g, 14);
-            let pc = solve_pc_gauss(&[g], 14, false, curve.p, true, 0, 1)
+            let pc = solve_pc_gauss(&[g], 14, false, c.p, true, 0, 1, 0)
                 .d_min
                 .expect("uncensored m=2 b=7");
             (pc, nss.unwrap(), 14usize)
         }
         "m3_b7_semaev" => {
-            let xr = pick_unsat_xr(3, 7);
-            let g_s4 = build_eliminated_s4_poly(7, xr, curve);
-            let (_, nss) = solve_nss_mobius(&g_s4, 21);
-            // At m=3, b=7, use m=3 b=4 uncensored PC check + exact S_4 Nullstellensatz degree
-            let xr4 = pick_unsat_xr(3, 4);
-            let x1 = BoolWPoly::x_coord(0, 4, curve.p);
-            let x2 = BoolWPoly::x_coord(1, 4, curve.p);
-            let x3 = BoolWPoly::x_coord(2, 4, curve.p);
-            let w = BoolWPoly::free_w(curve.p);
-            let g1 = build_s3_poly(&x1, &x2, &w, curve);
-            let g2 = build_s3_poly(&w, &x3, &BoolWPoly::constant(xr4, curve.p), curve);
-            let pc4 = solve_pc_gauss(&[g1, g2], 12, true, curve.p, true, 0, 1)
+            let (c7, xr) = pick_unsat_target(3, 7);
+            let (_, nss) = solve_s4_nss_direct(7, xr, c7);
+            // At m=3, b=7, pair with m=3 b=4 uncensored PC check + exact S_4 Nullstellensatz degree
+            let (c4, xr4) = pick_unsat_target(3, 4);
+            let x1 = BoolWPoly::x_coord(0, 4, c4.p);
+            let x2 = BoolWPoly::x_coord(1, 4, c4.p);
+            let x3 = BoolWPoly::x_coord(2, 4, c4.p);
+            let w = BoolWPoly::free_w(c4.p);
+            let g1 = build_s3_poly(&x1, &x2, &w, c4);
+            let g2 = build_s3_poly(&w, &x3, &BoolWPoly::constant(xr4, c4.p), c4);
+            let pc4 = solve_pc_gauss(&[g1, g2], 12, true, c4.p, true, 0, 1, 0)
                 .d_min
                 .expect("uncensored m=3 b=4");
             (pc4, nss.unwrap(), 21usize)
         }
         "pos_xor_b7" => {
-            let gens = build_xor_parity_control(14, curve.p);
-            let pc = solve_pc_gauss(&gens, 14, false, curve.p, true, 0, 1)
+            let c = CURVES[curve_idx];
+            let gens = build_xor_parity_control(14, c.p);
+            let pc = solve_pc_gauss(&gens, 14, false, c.p, true, 0, 1, 0)
                 .d_min
                 .expect("xor parity b=7");
             (pc, pc, 14usize)
@@ -2678,12 +3062,12 @@ mod tests {
         for b in [3usize, 4, 5, 6] {
             let n = 2 * b;
             let lin = build_linear_parity_control(n, p);
-            let res_lin = solve_pc_gauss(&lin, n, false, p, true, 0, 1);
+            let res_lin = solve_pc_gauss(&lin, n, false, p, true, 0, 1, 0);
             assert!(res_lin.refuted);
             assert_eq!(res_lin.d_min, Some(1));
 
             let xor = build_xor_parity_control(n, p);
-            let res_xor = solve_pc_gauss(&xor, n, false, p, true, 0, 1);
+            let res_xor = solve_pc_gauss(&xor, n, false, p, true, 0, 1, 0);
             assert!(res_xor.refuted);
             assert_eq!(res_xor.d_min, Some(2));
         }
@@ -2752,7 +3136,16 @@ mod tests {
             } else {
                 0
             };
-            let res = solve_pc_gauss(&[s3], 6, false, t.curve.p, !t.is_sat, exp_rank, 6);
+            let res = solve_pc_gauss(
+                &[s3],
+                6,
+                false,
+                t.curve.p,
+                !t.is_sat,
+                exp_rank,
+                6,
+                t.ground_truth_sols.len(),
+            );
             if t.is_sat {
                 assert!(!res.refuted);
                 assert_eq!(res.linear_rank_final, exp_rank);
