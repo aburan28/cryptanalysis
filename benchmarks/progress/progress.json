@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261221T2330Z-zhang-zs5-gaussian-sum",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
-    "censored": 14,
+    "censored": 15,
     "invalid": 49,
-    "measured": 107,
+    "measured": 109,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -10551,6 +10551,182 @@
       "unit": "ratio"
     },
     {
+      "better": "neutral",
+      "first": 6.177,
+      "latest": 6.177,
+      "latest_derived": {},
+      "metric": "fit_slope_log2_ring_ops_per_level_per_s",
+      "points": [
+        {
+          "commit": "a2540a3bfa8a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 18,
+          "record": "20261221T2330Z-zhang-zs5-gaussian-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            6.102,
+            6.252
+          ],
+          "summary": "ZS-5: Appendix A recursion measured at s=1..3 (18 cells, rel err <= 4.3e-15 vs direct): log2(ring ops per level) = 11.33 + 6.18 s (slope 95% half-width 0.075; acceptance c<=2 not met, kill met); Lemma 9.2 box schedule counted for m=1..6 x log2(2B0)=8..32 (24 cells), enumerated paths 2^21.8 at m=1 (target 2^20 refuted). Raw files in Git; S3 upload blocked (no AWS credentials in this session).",
+          "value": 6.177
+        }
+      ],
+      "problem": "kernel:zhang_gaussian_sum",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 2.008,
+      "latest": 2.008,
+      "latest_derived": {},
+      "metric": "fit_slope_log2_ring_ops_per_tcall_per_rank",
+      "points": [
+        {
+          "commit": "a2540a3bfa8a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 18,
+          "record": "20261221T2330Z-zhang-zs5-gaussian-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.978,
+            2.038
+          ],
+          "summary": "ZS-5: Appendix A recursion measured at s=1..3 (18 cells, rel err <= 4.3e-15 vs direct): log2(ring ops per level) = 11.33 + 6.18 s (slope 95% half-width 0.075; acceptance c<=2 not met, kill met); Lemma 9.2 box schedule counted for m=1..6 x log2(2B0)=8..32 (24 cells), enumerated paths 2^21.8 at m=1 (target 2^20 refuted). Raw files in Git; S3 upload blocked (no AWS credentials in this session).",
+          "value": 2.008
+        }
+      ],
+      "problem": "kernel:zhang_gaussian_sum",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 21.82,
+      "latest": 21.82,
+      "latest_derived": {},
+      "metric": "log2_paths_enumerated_m1_log2_2b0_8",
+      "points": [
+        {
+          "commit": "a2540a3bfa8a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261221T2330Z-zhang-zs5-gaussian-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-5: Appendix A recursion measured at s=1..3 (18 cells, rel err <= 4.3e-15 vs direct): log2(ring ops per level) = 11.33 + 6.18 s (slope 95% half-width 0.075; acceptance c<=2 not met, kill met); Lemma 9.2 box schedule counted for m=1..6 x log2(2B0)=8..32 (24 cells), enumerated paths 2^21.8 at m=1 (target 2^20 refuted). Raw files in Git; S3 upload blocked (no AWS credentials in this session).",
+          "value": 21.82
+        }
+      ],
+      "problem": "kernel:zhang_gaussian_sum",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 4.25e-15,
+      "latest": 4.25e-15,
+      "latest_derived": {},
+      "metric": "max_rel_err_vs_direct",
+      "points": [
+        {
+          "commit": "a2540a3bfa8a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 18,
+          "record": "20261221T2330Z-zhang-zs5-gaussian-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-5: Appendix A recursion measured at s=1..3 (18 cells, rel err <= 4.3e-15 vs direct): log2(ring ops per level) = 11.33 + 6.18 s (slope 95% half-width 0.075; acceptance c<=2 not met, kill met); Lemma 9.2 box schedule counted for m=1..6 x log2(2B0)=8..32 (24 cells), enumerated paths 2^21.8 at m=1 (target 2^20 refuted). Raw files in Git; S3 upload blocked (no AWS credentials in this session).",
+          "value": 4.25e-15
+        }
+      ],
+      "problem": "kernel:zhang_gaussian_sum",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 177561.0,
+      "latest": 177561.0,
+      "latest_derived": {},
+      "metric": "ring_ops_per_level_s1",
+      "points": [
+        {
+          "commit": "a2540a3bfa8a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T2330Z-zhang-zs5-gaussian-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            173163.0,
+            183975.0
+          ],
+          "summary": "ZS-5: Appendix A recursion measured at s=1..3 (18 cells, rel err <= 4.3e-15 vs direct): log2(ring ops per level) = 11.33 + 6.18 s (slope 95% half-width 0.075; acceptance c<=2 not met, kill met); Lemma 9.2 box schedule counted for m=1..6 x log2(2B0)=8..32 (24 cells), enumerated paths 2^21.8 at m=1 (target 2^20 refuted). Raw files in Git; S3 upload blocked (no AWS credentials in this session).",
+          "value": 177561.0
+        }
+      ],
+      "problem": "kernel:zhang_gaussian_sum",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 14700191.0,
+      "latest": 14700191.0,
+      "latest_derived": {},
+      "metric": "ring_ops_per_level_s2",
+      "points": [
+        {
+          "commit": "a2540a3bfa8a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T2330Z-zhang-zs5-gaussian-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            14225045.0,
+            15323404.0
+          ],
+          "summary": "ZS-5: Appendix A recursion measured at s=1..3 (18 cells, rel err <= 4.3e-15 vs direct): log2(ring ops per level) = 11.33 + 6.18 s (slope 95% half-width 0.075; acceptance c<=2 not met, kill met); Lemma 9.2 box schedule counted for m=1..6 x log2(2B0)=8..32 (24 cells), enumerated paths 2^21.8 at m=1 (target 2^20 refuted). Raw files in Git; S3 upload blocked (no AWS credentials in this session).",
+          "value": 14700191.0
+        }
+      ],
+      "problem": "kernel:zhang_gaussian_sum",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 932185607.0,
+      "latest": 932185607.0,
+      "latest_derived": {},
+      "metric": "ring_ops_per_level_s3",
+      "points": [
+        {
+          "commit": "a2540a3bfa8a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 6,
+          "record": "20261221T2330Z-zhang-zs5-gaussian-sum",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            832327207.0,
+            1043566832.0
+          ],
+          "summary": "ZS-5: Appendix A recursion measured at s=1..3 (18 cells, rel err <= 4.3e-15 vs direct): log2(ring ops per level) = 11.33 + 6.18 s (slope 95% half-width 0.075; acceptance c<=2 not met, kill met); Lemma 9.2 box schedule counted for m=1..6 x log2(2B0)=8..32 (24 cells), enumerated paths 2^21.8 at m=1 (target 2^20 refuted). Raw files in Git; S3 upload blocked (no AWS credentials in this session).",
+          "value": 932185607.0
+        }
+      ],
+      "problem": "kernel:zhang_gaussian_sum",
+      "unit": "count"
+    },
+    {
       "better": "higher",
       "first": 2.793,
       "latest": 2.793,
@@ -11956,6 +12132,121 @@
       ],
       "problem": "zhang-sphere-sum-common-weight-table-length",
       "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 10.0,
+      "latest": 10.0,
+      "latest_derived": {},
+      "metric": "censored_at_kmax400",
+      "points": [
+        {
+          "commit": "a2540a3bfa8a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261221T2351Z-zhang-zs6-degeneration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-1/ZS-6 milestone 1: Section 5 degeneration of Zhang's preprint specialised at S=1 equals the Stage A net exactly on the 20 frozen toy instances (450 + 92 values, 0 mismatches, 2 censored C_65); actual K/e far below the paper's bounds; e_used=0 at toy size; exact computation, no cost claim, no D* measurement",
+          "value": 10.0
+        }
+      ],
+      "problem": "zhang-sphere-sum-degeneration-series-ring",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "e_used_panel",
+      "points": [
+        {
+          "commit": "a2540a3bfa8a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261221T2351Z-zhang-zs6-degeneration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-1/ZS-6 milestone 1: Section 5 degeneration of Zhang's preprint specialised at S=1 equals the Stage A net exactly on the 20 frozen toy instances (450 + 92 values, 0 mismatches, 2 censored C_65); actual K/e far below the paper's bounds; e_used=0 at toy size; exact computation, no cost claim, no D* measurement",
+          "value": 0.0
+        }
+      ],
+      "problem": "zhang-sphere-sum-degeneration-series-ring",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.498,
+      "latest": 0.498,
+      "latest_derived": {},
+      "metric": "kneeded_c17_over_y2_koblitz",
+      "points": [
+        {
+          "commit": "a2540a3bfa8a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 14,
+          "record": "20261221T2351Z-zhang-zs6-degeneration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-1/ZS-6 milestone 1: Section 5 degeneration of Zhang's preprint specialised at S=1 equals the Stage A net exactly on the 20 frozen toy instances (450 + 92 values, 0 mismatches, 2 censored C_65); actual K/e far below the paper's bounds; e_used=0 at toy size; exact computation, no cost claim, no D* measurement",
+          "value": 0.498
+        }
+      ],
+      "problem": "zhang-sphere-sum-degeneration-series-ring",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "mismatches",
+      "points": [
+        {
+          "commit": "a2540a3bfa8a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261221T2351Z-zhang-zs6-degeneration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-1/ZS-6 milestone 1: Section 5 degeneration of Zhang's preprint specialised at S=1 equals the Stage A net exactly on the 20 frozen toy instances (450 + 92 values, 0 mismatches, 2 censored C_65); actual K/e far below the paper's bounds; e_used=0 at toy size; exact computation, no cost claim, no D* measurement",
+          "value": 0.0
+        }
+      ],
+      "problem": "zhang-sphere-sum-degeneration-series-ring",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 450.0,
+      "latest": 450.0,
+      "latest_derived": {},
+      "metric": "values_compared_exact",
+      "points": [
+        {
+          "commit": "a2540a3bfa8a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 20,
+          "record": "20261221T2351Z-zhang-zs6-degeneration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ZS-1/ZS-6 milestone 1: Section 5 degeneration of Zhang's preprint specialised at S=1 equals the Stage A net exactly on the 20 frozen toy instances (450 + 92 values, 0 mismatches, 2 censored C_65); actual K/e far below the paper's bounds; e_used=0 at toy size; exact computation, no cost claim, no D* measurement",
+          "value": 450.0
+        }
+      ],
+      "problem": "zhang-sphere-sum-degeneration-series-ring",
+      "unit": "count"
     }
   ],
   "units": {
