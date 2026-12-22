@@ -7074,7 +7074,7 @@ pub fn calibrate_row_ops(modulus: u64, calib: &mut Calibration) {
     let cols = 2048usize;
     let pivot: Vec<u64> = (0..cols).map(|_| rng.gen_range(0..modulus)).collect();
     let mut row: Vec<u64> = (0..cols).map(|_| rng.gen_range(0..modulus)).collect();
-    let reps = 16u64; // increment 38: sub-ms measurement (see calibrate_group)
+    let reps = 4u64; // increment 42: timer-floor window (s pinned by inc41; see calibrate_group)
     let start = Instant::now();
     for k in 0..reps {
         let f = (k + 3) % modulus;
@@ -7092,7 +7092,7 @@ pub fn calibrate_word_xor() -> f64 {
     let words = 4096usize;
     let mut a: Vec<u64> = (0..words as u64).map(mix).collect();
     let b: Vec<u64> = (0..words as u64).map(|i| mix(i + 77)).collect();
-    let reps = 64u64; // increment 38: sub-ms measurement (see calibrate_group)
+    let reps = 16u64; // increment 42: timer-floor window (s pinned by inc41; see calibrate_group)
     let start = Instant::now();
     for k in 0..reps {
         let shift = (k % 7) as usize;
@@ -7844,7 +7844,10 @@ fn calibrate_binary(inst: &BinaryInstance, calib: &mut Calibration) {
         .collect();
     calibrate_group(&g, &pts, calib);
     calibrate_row_ops(inst.r, calib);
-    let samples = 4_000u64; // increment 38: sub-ms measurement (see calibrate_group)
+    // Increment 42: timer-floor window for the as_solve and Frobenius loops
+    // below — both ratios are pinned for the benchmark instances (inc41), so
+    // the measurements feed only s_wall and the reported measured factors.
+    let samples = 512u64;
     let cs: Vec<u64> = (0..1024).map(|_| rng.gen::<u64>() & inst.gf.mask).collect();
     let start = Instant::now();
     let mut acc = 0u64;
