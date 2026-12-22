@@ -1,0 +1,157 @@
+{
+  "branch": "research/prime-m6-cauchy-selector-20261222",
+  "closed_utc": "2026-12-22T09:46:57+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/prime_m6_cauchy_selector",
+        "research/prime_m6_cauchy_selector_20261222/rust_results.jsonl",
+        "research/prime_m6_cauchy_selector_20261222/rust_targets.csv"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T09:37:28+00:00",
+      "wall_s": 0.247
+    },
+    {
+      "argv": [
+        "/tmp/prime_m6_cauchy_audit",
+        "research/prime_m6_cauchy_selector_20261222/rust_targets.csv",
+        "research/prime_m6_cauchy_selector_20261222/rust_audit.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T09:39:09+00:00",
+      "wall_s": 0.183
+    },
+    {
+      "argv": [
+        "/tmp/prime_m6_cauchy_audit",
+        "research/prime_m6_cauchy_selector_20261222/rust_targets.csv",
+        "research/prime_m6_cauchy_selector_20261222/rust_audit.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T09:42:52+00:00",
+      "wall_s": 0.181
+    }
+  ],
+  "commit": "ed6a559f3232812dc49f53d516bb6d34234b3cbf",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T09:37:17+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0937Z-prime-m6-cauchy-rust-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "selected_pin_hits_largest",
+      "note": "Toy-only exact full-point support, coordinate-only targets; no log recovery",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 256,
+      "name": "control_pin_hits_largest",
+      "note": "Matched SHA selector on identical natural targets",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "optimistic_cold_floor_largest",
+      "note": "M+S+A plus one operation per failed explicit triple probe for N rows; omits positive costs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1454179.0
+    }
+  ],
+  "problem": "ecdlp:prime-m6-cauchy-selector",
+  "raw": [
+    {
+      "bytes": 1775,
+      "path": "research/prime_m6_cauchy_selector_20261222/rust_results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/68/68e8f17c191c675a0ab4d2d28f5885114c15df187211fde6e8737c7e977d1bea",
+      "sha256": "68e8f17c191c675a0ab4d2d28f5885114c15df187211fde6e8737c7e977d1bea",
+      "uploaded": false
+    },
+    {
+      "bytes": 53735,
+      "path": "research/prime_m6_cauchy_selector_20261222/rust_targets.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1d/1d8dba9f55ef24e2aed19902fb98a501a479ac90a11cfdeb2f6024a027367ae1",
+      "sha256": "1d8dba9f55ef24e2aed19902fb98a501a479ac90a11cfdeb2f6024a027367ae1",
+      "uploaded": false
+    },
+    {
+      "bytes": 684,
+      "path": "research/prime_m6_cauchy_selector_20261222/rust_audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/dc/dc8cf8bb6bd97244088070e5c3f0708c3a5cf501cf3b7e284bcbfca6d992c5d2",
+      "sha256": "dc8cf8bb6bd97244088070e5c3f0708c3a5cf501cf3b7e284bcbfca6d992c5d2",
+      "uploaded": false
+    },
+    {
+      "bytes": 4976,
+      "path": "research/prime_m6_cauchy_selector_20261222/PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ba/baf6c0e8a16a43761cc51b9092b57bc17833ddcb5f0893cf03476abc279f7e59",
+      "sha256": "baf6c0e8a16a43761cc51b9092b57bc17833ddcb5f0893cf03476abc279f7e59",
+      "uploaded": false
+    },
+    {
+      "bytes": 412,
+      "path": "research/prime_m6_cauchy_selector_20261222/seed_manifest.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/26/26b6b2f0a5ffd3cd699d62f44f1c3914f4d25a4ef20ce60f2f0d14d289e980c0",
+      "sha256": "26b6b2f0a5ffd3cd699d62f44f1c3914f4d25a4ef20ce60f2f0d14d289e980c0",
+      "uploaded": false
+    },
+    {
+      "bytes": 14396,
+      "path": "suite/examples/prime_m6_cauchy_selector.rs",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fa/fa6801f68f688042c53cf5518299a2ea70b597d782bed8a15e268e3ff87c0304",
+      "sha256": "fa6801f68f688042c53cf5518299a2ea70b597d782bed8a15e268e3ff87c0304",
+      "uploaded": false
+    },
+    {
+      "bytes": 6069,
+      "path": "suite/examples/prime_m6_cauchy_audit.rs",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c0/c004bbc6e7408b804d2ee41e903ba41dcf513d8968a52a478a4f3303b555d511",
+      "sha256": "c004bbc6e7408b804d2ee41e903ba41dcf513d8968a52a478a4f3303b555d511",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_cauchy_selector_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_cauchy_selector_20261222/score_hits.svg",
+      "research/prime_m6_cauchy_selector_20261222/mechanism.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-cauchy-rust-gate",
+  "status": "measured",
+  "summary": "Rust target-aware first-pin screen and separate Rust replay; explicit five-sum full-scan architecture has Omega(r^(2/3)) cold relation floor",
+  "validation": null
+}

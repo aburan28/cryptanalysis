@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0937Z-prime-m6-cauchy-rust-gate",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 51,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -948,6 +948,75 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "neutral",
+      "first": 14.0,
+      "latest": 14.0,
+      "latest_derived": {},
+      "metric": "control_pin_hits_largest",
+      "points": [
+        {
+          "commit": "ed6a559f3232",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T0937Z-prime-m6-cauchy-rust-gate",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Rust target-aware first-pin screen and separate Rust replay; explicit five-sum full-scan architecture has Omega(r^(2/3)) cold relation floor",
+          "value": 14.0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-cauchy-selector",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1454179.0,
+      "latest": 1454179.0,
+      "latest_derived": {},
+      "metric": "optimistic_cold_floor_largest",
+      "points": [
+        {
+          "commit": "ed6a559f3232",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0937Z-prime-m6-cauchy-rust-gate",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Rust target-aware first-pin screen and separate Rust replay; explicit five-sum full-scan architecture has Omega(r^(2/3)) cold relation floor",
+          "value": 1454179.0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-cauchy-selector",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 16.0,
+      "latest": 16.0,
+      "latest_derived": {},
+      "metric": "selected_pin_hits_largest",
+      "points": [
+        {
+          "commit": "ed6a559f3232",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 256,
+          "record": "20261222T0937Z-prime-m6-cauchy-rust-gate",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Rust target-aware first-pin screen and separate Rust replay; explicit five-sum full-scan architecture has Omega(r^(2/3)) cold relation floor",
+          "value": 16.0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-cauchy-selector",
+      "unit": "count"
     },
     {
       "better": "lower",
