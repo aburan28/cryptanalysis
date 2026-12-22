@@ -29,7 +29,7 @@ All empirical figures are tagged `[pcc:unverified]`. Zero `PCC-*` IDs are minted
 1. `cp_rank6_s4_evaluator`: Exact closed-form rank-`6` Bezout resultant CP splitting of `S_4(x_1, x_2, x_3, x_4) = sum_{t=1}^6 u_t(x_1, x_2) v_t(x_3, x_4)`. Charges basis precomputation, all `m(m+1)/2` inner products, root extraction on zero hits, signed point lifting, and canonical relation-key matching.
 2. `cp_rank15_s5_evaluator`: Exact CP splitting of `S_5(x_1, x_2, x_3, x_4; x_R)` computed by exact rank-`r` matrix factorization over `F_p` (`r = 15` generic / order-`2`, `r = 6` order-`4`, `r = 13` order-`8`). Charges basis precomputation, CP matrix factorization, all inner products, root extraction/lifting on zero hits, and canonical relation-key matching.
 3. `direct_secant_mitm_join`: Direct `E(F_p)` pairwise sum/difference computation (`P_i + P_j`, `P_i - P_j`) with hash-table MITM join keyed by `x`-coordinate (`R = O`) or target difference `R - (+-P_i +-P_j)` (fixed `R`). Charges all `F_p` ops in curve arithmetic and point lifting/verification.
-4. `cyclefree_pollard_rho`: Deterministic cycle-free distinguished-point Pollard rho (`16`-branch `r`-adding walk) on blind `[x_secret]G = Q` over the 4 prime-order curves. Charges every `F_p` op during walk initialization and steps until verified key recovery.
+4. `cyclefree_pollard_rho`: Deterministic cycle-free distinguished-point Pollard rho (`16`-branch `r`-adding walk) on blind `[x_secret]G = Q` over the 4 prime-order curves. Charges every `F_p` op during walk initialization and steps until verified key recovery. `[pcc:unverified]`
 
 ## Cost Accounting
 
