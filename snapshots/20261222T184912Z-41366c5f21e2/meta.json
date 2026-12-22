@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "codex/prime-m6-rr-zero-base-20261222",
+  "branch_key": "codex__prime-m6-rr-zero-base-20261222",
+  "head": "41366c5f21e2ad4831be7247fdc495318cfc0965",
+  "upstream": "upstream/main",
+  "unpushed_commits": 0,
+  "worktree": "/Users/adamburan/.codex/worktrees/prime-m6-rr-zero-base/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261222T184912Z",
+  "stamp": "20261222T184912Z-41366c5f21e2",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-rr-zero-base-20261222:snapshots/20261222T184912Z-41366c5f21e2/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/codex__prime-m6-rr-zero-base-20261222/20261222T184912Z-41366c5f21e2",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/codex__prime-m6-rr-zero-base-20261222:snapshots/20261222T184912Z-41366c5f21e2/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/codex__prime-m6-rr-zero-base-20261222"
+  }
+}
