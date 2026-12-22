@@ -33,6 +33,9 @@ as `Q = kP` on the exact curve.
   target, Frobenius transport, basis map, and factor-base census without using a
   target scalar. Focused unit and CLI integration tests exercise that path.
   [pcc:unverified]
+- **Derived:** The cofactor-projected weight-two base in PR #4 has 8,384 subgroup
+  points. For uniformly selected targets, five-summand coverage is at most
+  `8384^5 / 680564733841876926932320129493409985129 < 6.09e-20`; this holds without a random-sum heuristic. [pcc:unverified]
 - **Observed:** The retained cold full-rank experiment explicitly concludes
   that its toy-curve controls do not supply n=131 relation yield, rank, target
   descent, or an end-to-end attack. [pcc:unverified]
