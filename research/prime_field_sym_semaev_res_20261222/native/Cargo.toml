@@ -1,0 +1,10 @@
+[package]
+name = "sym-semaev-res"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "sym-semaev-res"
+path = "src/main.rs"
+
+[dependencies]
