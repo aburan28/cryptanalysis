@@ -7040,8 +7040,12 @@ pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Ca
     // shrinks the window again for the same reason: ns_per_add cancels
     // in every pinned ratio, the unpinned units all carry zero counters
     // on this path, and 2k samples still measure the affine rates well
-    // above timer resolution.
-    let samples = 2_000u64;
+    // above timer resolution.  Increment 41 cuts it to 512 now that the
+    // benchmark instances' as_solve/row_op ratios are pinned in
+    // docs/ic/calibration.json: the pinned gae cancels ns_per_add
+    // exactly (ratio·add/add), so the window's only remaining consumers
+    // are the s_wall note and the reported measured factors.
+    let samples = 512u64;
     let mut acc = points[0];
     let start = Instant::now();
     for i in 0..samples {
