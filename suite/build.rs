@@ -1,12 +1,15 @@
 //! Build script for the suite.
 //!
-//! Its only job is optional: with the `gpu-emulator` feature it compiles
+//! Its unconditional job is small: it emits the link argument that makes
+//! the `ca-icx` binary non-PIE (increment 43; see the comment at the
+//! `rustc-link-arg-bin` line in `main`).  Everything else is optional:
+//! with the `gpu-emulator` feature it compiles
 //! the GPU kernel's source, `cuda/f4_gf2_device.cuh`, as C through
 //! `cuda/f4_gf2_emulate.c` and links it, so the tests run the device
 //! algorithm on the host.  It uses the system C compiler (`CC`, else `cc`)
-//! and `ar` directly rather than a build dependency.  Without the feature
-//! it does nothing, and the CUDA backend never needs it: libcuda and NVRTC
-//! are opened at run time.
+//! and `ar` directly rather than a build dependency.  Without the
+//! feature the GPU part does nothing, and the CUDA backend never needs
+//! it: libcuda and NVRTC are opened at run time.
 //!
 //! With the `fplll` feature it also compiles `csrc/fplll_shim.cpp` with the
 //! system C++ compiler (`CXX`, else `c++`) and links libfplll, libmpfr and
@@ -21,6 +24,19 @@ use std::process::Command;
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-env-changed=RUSTC");
+    // Increment 43: link the `ca-icx` binary non-PIE.  A PIE executable
+    // carries a relocation table for every relative address in the image
+    // that ld.so must process at startup (~1.4M instructions on this
+    // host, measurable as a fixed adder on every run); non-PIE resolves
+    // those at link time, leaving only the dynamic-import relocations.
+    // Scoped to the one binary target with `rustc-link-arg-bin`, so proc
+    // macros and build scripts keep the default PIC linking and the
+    // build commands in AGENTS.md and CI are unchanged.  Measured
+    // same-session A/B against the PIE head: deg-23 −84.0K instructions
+    // (−0.14%), deg-13 −85.4K (−1.71%), `--help` startup −84K (−6.2%);
+    // outputs, counters and `s` identical (the runtime code is the same;
+    // only the link layout differs).
+    println!("cargo:rustc-link-arg-bin=ca-icx=-no-pie");
     // AVX-512 target features and intrinsics are stable from Rust 1.89,
     // above the crate's MSRV (1.87): the AVX-512 kernels compile only when
     // the toolchain has them, and older toolchains take the AVX2 / scalar
