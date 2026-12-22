@@ -59,7 +59,7 @@ def pdf(path):
  c.setFont('Helvetica',9)
  for i,line in enumerate([
   'Frozen diagnostic counts 2Nd multiplications per dense contraction; additions are extra.',
-  'At N=Theta(r^1/3), N successful rows cost Theta(N^3)=Theta(r) in this architecture.',
+  'At N=Theta(r^1/6), N successful rows cost Theta(N^3)=Theta(r^1/2).',
   'Measured setup: base roots/rejections, N^2 point additions, Gaussian Fp M/S/A/I.',
   'Largest matrix 900 entries; full diagnostic process peak RSS 28,573,696 bytes.',
   'No target log, matched rho result, end-to-end index calculus, or security claim.'
