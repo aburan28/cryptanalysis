@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "research/prime-m6-padic-section-20261222",
+  "branch_key": "research__prime-m6-padic-section-20261222",
+  "head": "ebd7a2c3ee3c4c991fb829e6858a02f7d9535570",
+  "upstream": "upstream/research/prime-m6-padic-section-20261222",
+  "unpushed_commits": 0,
+  "worktree": "/Users/adamburan/.codex/worktrees/prime-m6-padic-section/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261222T045027Z",
+  "stamp": "20261222T045027Z-ebd7a2c3ee3c",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__prime-m6-padic-section-20261222:snapshots/20261222T045027Z-ebd7a2c3ee3c/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/research__prime-m6-padic-section-20261222/20261222T045027Z-ebd7a2c3ee3c",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__prime-m6-padic-section-20261222:snapshots/20261222T045027Z-ebd7a2c3ee3c/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/research__prime-m6-padic-section-20261222"
+  }
+}
