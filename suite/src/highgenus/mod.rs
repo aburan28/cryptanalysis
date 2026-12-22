@@ -2,12 +2,13 @@
 //! index calculus for hyperelliptic and non-hyperelliptic curves.
 //!
 //! Scope (owner request, 2026-11-21): genus `5 ..= 131`, curves over a
-//! prime field `F_p` with `p < 2^32`, in two model families that share one
-//! polynomial substrate:
+//! finite field `F_q` with `q < 2^256` (prime fields, binary `F_{2^k}` and odd
+//! `F_{p^k}`; `p < 2^32` is only the fast path), in two model families that
+//! share one polynomial substrate:
 //!
 //! | model | curve | group law | genera |
 //! |:--|:--|:--|:--|
-//! | [`cantor`] | hyperelliptic `y² = f(x)`, `deg f = 2g+1`, odd `p` | Mumford pairs, Cantor composition and reduction | every `g ≥ 1` |
+//! | [`cantor`] | hyperelliptic `y² + h(x) y = f(x)`, `deg f = 2g+1` (`h = 0` needs odd characteristic) | Mumford pairs, Cantor composition and reduction | every `g ≥ 1` |
 //! | [`kummer`] | superelliptic one-point model `y^m = ∏ f_i(x)^{e_i}`, `p ∤ m`, `gcd(m, deg) = 1` | ideals of the maximal order (Hermite form over `F_p[x]`), Arita-style reduction by the minimal pole-order element | every `g ≥ 1`; `m ≥ 3` is non-hyperelliptic for `g ≥ 5` (Castelnuovo–Severi) |
 //!
 //! The canonical representative of a divisor class is the unique effective
@@ -50,6 +51,10 @@ pub mod fpext;
 pub mod ghs_cover;
 #[cfg(test)]
 mod fq_tests;
+#[cfg(test)]
+mod field_matrix_tests;
+#[cfg(test)]
+mod order_audit_tests;
 pub mod ic;
 pub mod instances;
 pub mod jacobi;

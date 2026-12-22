@@ -15,6 +15,14 @@
 //! all of them append to files that survive a kill and are extended by
 //! running the same command again.
 //!
+//! The field is `--p <prime>` or `--field <p^k | 2^k | p>` (as in
+//! `ca-ic hec --field`; a coefficient of an extension field is the packed
+//! integer of `Fp::new_ext`), and `y² + h y = f` takes `--h c0,c1,...`
+//! (needed in characteristic 2). The field and `h` are part of the
+//! relation-file identity, so a resume under another field or `h` is refused.
+//! `--n-bits lo,hi` may go up to 255; a Jacobian too small to have a prime
+//! factor of that size ends with an error, not a plant.
+//!
 //! ```sh
 //! highgenus_order collect --f-file f.txt --p 3 --bound 7 --mode order \
 //!     --out order.1.jsonl --seed 1 --target 170 --max-seconds 3000
@@ -47,10 +55,11 @@ use rand::{RngCore, SeedableRng};
 use serde_json::{json, Value};
 
 use cryptanalysis_suite::highgenus::cantor::{Divisor, HyperellipticCurve};
-use cryptanalysis_suite::highgenus::fp::Fp;
+use cryptanalysis_suite::highgenus::fp::{Fe, Fp};
 use cryptanalysis_suite::highgenus::ic::{
-    build_factor_base, collect_relations, hasse_weil_contains, largest_prime_factor, lattice_index,
-    solve_log_mod_n, FactorBase, IcParams, Relation,
+    build_factor_base_capped, collect_relations, hasse_weil_contains, largest_prime_factor,
+    lattice_index, solve_log_mod_n, solve_log_mod_n_wide, FactorBase, IcParams, Relation,
+    DEFAULT_MAX_ENUMERATION,
 };
 use cryptanalysis_suite::highgenus::poly::Poly;
 use cryptanalysis_suite::highgenus::relfile;
@@ -69,12 +78,25 @@ struct CurveArgs {
     /// File with the coefficients of f, constant term first, comma separated.
     #[arg(long)]
     f_file: PathBuf,
-    /// The prime p (odd, below 2^64).
+    /// The prime p (below 2^64). Give --p or --field.
     #[arg(long)]
-    p: u64,
+    p: Option<u64>,
+    /// The field `p^k` (or `2^k`, or just `p`): p prime below 2^256 for k = 1,
+    /// below 2^64 for k > 1. Coefficients of f and h over `F_{p^k}` are the
+    /// packed integers of `Fp::new_ext`. Give --p or --field.
+    #[arg(long)]
+    field: Option<String>,
+    /// Coefficients of h in y^2 + h(x) y = f(x), constant term first, comma
+    /// separated (decimal or 0x hex); omitted means h = 0.
+    #[arg(long, value_delimiter = ',')]
+    h: Option<Vec<String>>,
     /// Factor-base bound: all places of degree at most this.
     #[arg(long)]
     bound: usize,
+    /// Refuse a factor base whose enumeration cost sum q^d (d <= bound)
+    /// exceeds this (the library default is 1e8).
+    #[arg(long, default_value_t = DEFAULT_MAX_ENUMERATION)]
+    max_enumeration: f64,
 }
 
 #[derive(Subcommand)]
@@ -108,7 +130,8 @@ enum Cmd {
         curve: CurveArgs,
         #[arg(long, value_delimiter = ',')]
         files: Vec<PathBuf>,
-        /// Bit range lo,hi of the prime N (at most 62 bits).
+        /// Bit range lo,hi of the prime N (3 <= lo <= hi <= 255). A prime
+        /// factor of the lattice index in that range must exist.
         #[arg(long, value_delimiter = ',', default_value = "20,60")]
         n_bits: Vec<u32>,
         #[arg(long, default_value_t = 1)]
@@ -145,58 +168,137 @@ struct Setup {
     curve: HyperellipticCurve,
     fb: FactorBase<Divisor>,
     desc: String,
-    p: u64,
+    /// The characteristic, as a number when it fits a `u64`, else a string.
+    p: Value,
+}
+
+/// `p^k`, `2^k` or `p` (the grammar of `ca-ic hec --field`).
+fn parse_field_spec(text: &str) -> Result<(BigUint, u32), String> {
+    let (p, k) = match text.split_once('^') {
+        Some((p, k)) => (
+            parse_fe(p)?.to_biguint(),
+            k.trim()
+                .parse::<u32>()
+                .map_err(|_| format!("bad extension degree in --field {text:?}"))?,
+        ),
+        None => (parse_fe(text)?.to_biguint(), 1),
+    };
+    if k == 0 {
+        return Err(format!("--field {text:?} needs a degree of at least 1"));
+    }
+    Ok((p, k))
+}
+
+/// A decimal or `0x` hexadecimal integer below `2^256`.
+fn parse_fe(text: &str) -> Result<Fe, String> {
+    Fe::parse(text).ok_or_else(|| format!("bad integer {text:?} (decimal or 0x hex, below 2^256)"))
+}
+
+/// The field named by `--p` or `--field` (exactly one of them).
+fn build_field(a: &CurveArgs) -> Result<Fp, String> {
+    match (a.p, &a.field) {
+        (Some(_), Some(_)) => Err("give --p or --field, not both".into()),
+        (None, None) => Err("give --p <prime> or --field <p^k>".into()),
+        (Some(p), None) => Fp::new(p).map_err(|e| e.to_string()),
+        (None, Some(text)) => {
+            let (p, k) = parse_field_spec(text)?;
+            Fp::new_ext(&p, k).map_err(|e| e.to_string())
+        }
+    }
+}
+
+/// A polynomial from comma-separated integers (constant term first), each
+/// read as a field element as in `Fp::canon`.
+fn parse_poly<'a>(items: impl IntoIterator<Item = &'a str>, fp: &Fp) -> Result<Poly, String> {
+    let coeffs: Vec<Fe> = items
+        .into_iter()
+        .map(|t| parse_fe(t.trim()).map_err(|e| format!("bad coefficient: {e}")))
+        .collect::<Result<_, _>>()?;
+    Ok(Poly::from_fe(coeffs, fp))
+}
+
+fn characteristic_json(fp: &Fp) -> Value {
+    match fp.p().to_u64() {
+        Some(v) => json!(v),
+        None => json!(fp.p_big().to_string()),
+    }
+}
+
+/// The run description that heads every relation file. For a prime field
+/// with `h = 0` it is the text earlier versions wrote; an extension field
+/// adds its size and modulus, a nonzero `h` adds its canonical coefficients,
+/// so a different field or `h` is a different relation-file identity.
+fn describe(curve: &HyperellipticCurve, f_text: &str) -> String {
+    let fp = &curve.field;
+    let mut d = format!("hyperelliptic genus {} over {}", curve.genus, fp.name());
+    if !fp.is_prime_field() {
+        d.push_str(&format!(" (modulus {:?})", fp.modulus_coeffs()));
+    }
+    d.push_str(&format!(", f = {f_text}"));
+    if !curve.h.is_zero() {
+        let h: Vec<String> = curve
+            .h
+            .c
+            .iter()
+            .map(|c| c.to_biguint().to_string())
+            .collect();
+        d.push_str(&format!(", h = {}", h.join(",")));
+    }
+    d
 }
 
 fn setup(a: &CurveArgs) -> Result<Setup, String> {
     let text =
         std::fs::read_to_string(&a.f_file).map_err(|e| format!("{}: {e}", a.f_file.display()))?;
-    let coeffs: Vec<u64> = text
-        .trim()
-        .split(',')
-        .map(|t| {
-            t.trim()
-                .parse::<u64>()
-                .map_err(|e| format!("bad coefficient {t:?}: {e}"))
-        })
-        .collect::<Result<_, _>>()?;
-    let fp = Fp::new(a.p).map_err(|e| e.to_string())?;
-    let f = Poly::from_coeffs(coeffs, &fp);
-    let curve = HyperellipticCurve::new(fp, f).map_err(|e| e.to_string())?;
+    let fp = build_field(a)?;
+    let f = parse_poly(text.trim().split(','), &fp)?;
+    let h = match &a.h {
+        Some(items) => parse_poly(items.iter().map(String::as_str), &fp)?,
+        None => Poly::zero(),
+    };
+    let curve = HyperellipticCurve::with_h(fp, h, f).map_err(|e| e.to_string())?;
     // Fixed seed: the factor base must be identical in every process.
     let mut rng = StdRng::seed_from_u64(0);
-    let fb = build_factor_base(&curve, a.bound, &mut rng).map_err(|e| e.to_string())?;
-    let desc = format!(
-        "hyperelliptic genus {} over F_{}, f = {}",
-        curve.genus,
-        a.p,
-        text.trim()
-    );
-    Ok(Setup {
-        curve,
-        fb,
-        desc,
-        p: a.p,
-    })
+    let fb = build_factor_base_capped(&curve, a.bound, a.max_enumeration, &mut rng)
+        .map_err(|e| e.to_string())?;
+    let desc = describe(&curve, text.trim());
+    let p = characteristic_json(&curve.field);
+    Ok(Setup { curve, fb, desc, p })
+}
+
+/// A coefficient as a JSON number when it fits a `u64`, else a decimal string
+/// (packed extension-field elements and wide primes can be 256 bits).
+fn fe_json(c: &Fe) -> Value {
+    match c.to_u64() {
+        Some(v) => json!(v),
+        None => json!(c.to_biguint().to_string()),
+    }
 }
 
 fn div_json(d: &Divisor) -> Value {
-    let lo = |p: &Poly| p.c.iter().map(|c| c.0[0]).collect::<Vec<u64>>();
+    let lo = |p: &Poly| p.c.iter().map(fe_json).collect::<Vec<Value>>();
     json!({"u": lo(&d.u), "v": lo(&d.v)})
 }
 
 fn div_from_json(v: &Value, fp: &Fp) -> Result<Divisor, String> {
-    let get = |k: &str| -> Result<Vec<u64>, String> {
+    let get = |k: &str| -> Result<Vec<Fe>, String> {
         v.get(k)
             .and_then(|x| x.as_array())
             .ok_or_else(|| format!("missing {k}"))?
             .iter()
-            .map(|x| x.as_u64().ok_or_else(|| "bad coefficient".to_string()))
+            .map(|x| match x {
+                Value::Number(n) => n
+                    .as_u64()
+                    .map(Fe::from_u64)
+                    .ok_or_else(|| "bad coefficient".to_string()),
+                Value::String(t) => parse_fe(t),
+                _ => Err("bad coefficient".to_string()),
+            })
             .collect()
     };
     Ok(Divisor {
-        u: Poly::from_coeffs(get("u")?, fp),
-        v: Poly::from_coeffs(get("v")?, fp),
+        u: Poly::from_fe(get("u")?, fp),
+        v: Poly::from_fe(get("v")?, fp),
     })
 }
 
@@ -208,10 +310,20 @@ struct Instance {
     raw: Value,
 }
 
-fn load_instance(path: &Path, fp: &Fp) -> Result<Instance, String> {
+fn load_instance(path: &Path, fp: &Fp, desc: &str) -> Result<Instance, String> {
     let raw: Value =
         serde_json::from_str(&std::fs::read_to_string(path).map_err(|e| e.to_string())?)
             .map_err(|e| e.to_string())?;
+    // Instances written by this version name their curve (field, f, h);
+    // older ones do not and are not checked.
+    if let Some(curve) = raw.get("curve").and_then(|c| c.as_str()) {
+        if curve != desc {
+            return Err(format!(
+                "{} belongs to another curve: it was planted on {curve:?}, this run is {desc:?}",
+                path.display()
+            ));
+        }
+    }
     let big = |k: &str| -> Result<BigUint, String> {
         raw.get(k)
             .and_then(|x| x.as_str())
@@ -258,6 +370,7 @@ fn cmd_collect(
         "dlp" => Some(load_instance(
             instance.ok_or("--instance is required in dlp mode")?,
             &s.curve.field,
+            &s.desc,
         )?),
         other => return Err(format!("--mode must be order or dlp, not {other}")),
     };
@@ -376,8 +489,13 @@ fn cmd_merge_order(
     instance_out: &Path,
     row_out: &Path,
 ) -> Result<(), String> {
+    let (lo, hi) = (n_bits[0], n_bits[1]);
+    if lo < 3 || lo > hi || hi > 255 {
+        return Err(format!(
+            "--n-bits takes lo,hi with 3 <= lo <= hi <= 255 (got {lo},{hi})"
+        ));
+    }
     let s = setup(c)?;
-    let (lo, hi) = (n_bits[0], n_bits[1].min(62));
     let want = relfile::header(
         &s.desc,
         "order",
@@ -448,7 +566,7 @@ fn cmd_merge_order(
                 .is_identity(&s.curve.scalar_mul(&h, &s.fb.places[i].elem))
         })
         .count();
-    let in_hw = hasse_weil_contains(s.p as f64, s.curve.genus, &h);
+    let in_hw = hasse_weil_contains(s.curve.field.q_f64(), s.curve.genus, &h);
     let factors = prime_factors(&h);
     let factor_bits: Vec<u64> = factors
         .as_ref()
@@ -456,7 +574,8 @@ fn cmd_merge_order(
         .unwrap_or_default();
     let mut row = json!({
         "schema": "highgenus.order/v1", "task": "ic-order-parallel", "model": "cantor",
-        "genus": s.curve.genus, "p": s.p, "bound": c.bound, "curve": s.desc,
+        "genus": s.curve.genus, "p": s.p, "field": s.curve.field.name(),
+        "ext_degree": s.curve.field.degree(), "bound": c.bound, "curve": s.desc,
         "fb_size": s.fb.len(), "fb_places_in_relations": used_places.len(),
         "relation_lines": raw, "unreadable_lines_skipped": skipped,
         "relations_distinct_verified": good.len(), "relations_rejected": bad.len(),
@@ -470,17 +589,34 @@ fn cmd_merge_order(
     });
     if bad.is_empty() && unkilled == 0 && !good.is_empty() {
         let factors = factors.ok_or("the lattice index did not factor completely")?;
-        let pick = factors
+        let Some(pick) = factors
             .iter()
             .filter(|f| f.bits() >= lo as u64 && f.bits() <= hi as u64)
             .max()
             .cloned()
-            .ok_or_else(|| {
-                format!(
-                    "no prime factor of the index has {lo}..{hi} bits (factor bits {:?})",
-                    row["prime_factor_bits"]
-                )
-            })?;
+        else {
+            // Say why (a Jacobian too small for the request, or no factor of
+            // that size) and keep the row: the collection was not wasted.
+            let msg = format!(
+                "no prime factor of the lattice index has {lo}..{hi} bits: the index has {} bits, \
+                 prime factor bits {:?}{}",
+                h.bits(),
+                row["prime_factor_bits"],
+                if h.bits() < lo as u64 {
+                    format!(
+                        "; the Jacobian of this curve is too small for --n-bits {lo},{hi} \
+                         (|J(F_q)| <= (sqrt(q)+1)^(2g) is about 2^{:.0})",
+                        2.0 * s.curve.genus as f64 * (s.curve.field.q_f64().sqrt() + 1.0).log2()
+                    )
+                } else {
+                    String::new()
+                }
+            );
+            row["note"] = json!(format!("instance not planted: {msg}"));
+            std::fs::write(row_out, format!("{row}\n")).map_err(|e| e.to_string())?;
+            println!("{row}");
+            return Err(msg);
+        };
         let mut rng = StdRng::seed_from_u64(seed ^ 0x5eed);
         let cof = &h / &pick;
         let mut d1 = None;
@@ -508,7 +644,8 @@ fn cmd_merge_order(
         }
         let d2 = s.curve.scalar_mul(&k, &d1);
         let inst = json!({
-            "p": s.p, "genus": s.curve.genus, "bound": c.bound, "n": pick.to_string(), "k": k.to_string(),
+            "p": s.p, "field": s.curve.field.name(), "curve": s.desc,
+            "genus": s.curve.genus, "bound": c.bound, "n": pick.to_string(), "k": k.to_string(),
             "d1": div_json(&d1), "d2": div_json(&d2), "lattice_index": h.to_string(), "cofactor": cof.to_string(),
         });
         std::fs::write(instance_out, format!("{inst}\n")).map_err(|e| e.to_string())?;
@@ -530,7 +667,7 @@ fn cmd_solve(
     row_out: &Path,
 ) -> Result<(), String> {
     let s = setup(c)?;
-    let inst = load_instance(instance, &s.curve.field)?;
+    let inst = load_instance(instance, &s.curve.field, &s.desc)?;
     let dv = d1d2_value(&inst);
     let want = relfile::header(
         &s.desc,
@@ -574,24 +711,29 @@ fn cmd_solve(
         }
     }
     let verify_s = t.elapsed().as_secs_f64();
-    let n64 = inst.n.to_u64().ok_or("N does not fit in 64 bits")?;
     let t = Instant::now();
-    let (sol, dim) = solve_log_mod_n(&good, s.fb.len(), n64);
+    // N below 2^63 keeps the dense solver of earlier versions; a wider prime
+    // (up to 2^256) goes to the sparse solver in 64- to 256-bit arithmetic.
+    let (sol, dim) = match inst.n.to_u64().filter(|&v| v < (1u64 << 63)) {
+        Some(n64) => {
+            let (x, dim) = solve_log_mod_n(&good, s.fb.len(), n64);
+            (x.map(BigUint::from), dim)
+        }
+        None => solve_log_mod_n_wide(&good, s.fb.len(), &inst.n),
+    };
     let la_s = t.elapsed().as_secs_f64();
     let (found, verified, matches_planted) = match sol {
-        Some(x) => {
-            let xb = BigUint::from(x);
-            (
-                Some(xb.to_string()),
-                s.curve.scalar_mul(&xb, &inst.d1) == inst.d2,
-                xb == inst.k,
-            )
-        }
+        Some(xb) => (
+            Some(xb.to_string()),
+            s.curve.scalar_mul(&xb, &inst.d1) == inst.d2,
+            xb == inst.k,
+        ),
         None => (None, false, false),
     };
     let row = json!({
         "schema": "highgenus.order/v1", "task": "ic-dlp-parallel", "model": "cantor",
-        "genus": s.curve.genus, "p": s.p, "bound": c.bound, "curve": s.desc, "fb_size": s.fb.len(),
+        "genus": s.curve.genus, "p": s.p, "field": s.curve.field.name(),
+        "ext_degree": s.curve.field.degree(), "bound": c.bound, "curve": s.desc, "fb_size": s.fb.len(),
         "n_bits": inst.n.bits(), "n": inst.n.to_string(),
         "relation_lines": raw, "unreadable_lines_skipped": skipped,
         "relations_distinct_verified": good.len(), "relations_rejected": bad.len(), "verify_s": verify_s,
@@ -664,5 +806,152 @@ fn main() {
     if let Err(e) = res {
         eprintln!("highgenus_order: {e}");
         std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn args(p: Option<u64>, field: Option<&str>, h: Option<&[&str]>, f_file: &Path) -> CurveArgs {
+        CurveArgs {
+            f_file: f_file.to_path_buf(),
+            p,
+            field: field.map(str::to_string),
+            h: h.map(|v| v.iter().map(|t| t.to_string()).collect()),
+            bound: 1,
+            max_enumeration: DEFAULT_MAX_ENUMERATION,
+        }
+    }
+
+    fn tmp_dir(tag: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("hgorder-{tag}-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    #[test]
+    fn field_spec_grammar() {
+        assert_eq!(parse_field_spec("7").unwrap(), (BigUint::from(7u32), 1));
+        assert_eq!(parse_field_spec("3^2").unwrap(), (BigUint::from(3u32), 2));
+        assert_eq!(
+            parse_field_spec(" 2 ^ 3 ").unwrap(),
+            (BigUint::from(2u32), 3)
+        );
+        assert_eq!(parse_field_spec("0x11").unwrap(), (BigUint::from(17u32), 1));
+        assert!(parse_field_spec("3^0").is_err());
+        assert!(parse_field_spec("3^x").is_err());
+        assert!(parse_field_spec("abc").is_err());
+    }
+
+    #[test]
+    fn p_xor_field_and_the_field_is_what_was_asked() {
+        let f = Path::new("unused");
+        assert!(build_field(&args(None, None, None, f)).is_err());
+        assert!(build_field(&args(Some(3), Some("3^2"), None, f)).is_err());
+        let fp = build_field(&args(Some(7), None, None, f)).unwrap();
+        assert_eq!(fp, Fp::new(7).unwrap());
+        assert_eq!(build_field(&args(None, Some("7"), None, f)).unwrap(), fp);
+        let f9 = build_field(&args(None, Some("3^2"), None, f)).unwrap();
+        assert_eq!((f9.degree(), f9.p().to_u64()), (2, Some(3)));
+        let f8 = build_field(&args(None, Some("2^3"), None, f)).unwrap();
+        assert_eq!((f8.degree(), f8.char_two()), (3, true));
+        assert!(build_field(&args(Some(9), None, None, f)).is_err());
+    }
+
+    /// A relation file written for one field / `h` is refused by a run over
+    /// another, though the f-file and bound are the same; the same curve
+    /// reopens.
+    #[test]
+    fn resume_under_another_field_or_h_is_refused() {
+        let dir = tmp_dir("ident");
+        let ffile = dir.join("f.txt");
+        std::fs::write(&ffile, "1,1,0,0,0,1\n").unwrap(); // x^5 + x + 1
+        let header = |s: &Setup| {
+            relfile::header(
+                &s.desc,
+                "order",
+                1,
+                s.fb.len(),
+                &relfile::fb_digest(&s.fb),
+                None,
+                None,
+            )
+        };
+        let base = setup(&args(Some(11), None, None, &ffile)).unwrap();
+        let again = setup(&args(None, Some("11"), None, &ffile)).unwrap();
+        let ext = setup(&args(None, Some("11^2"), None, &ffile)).unwrap();
+        let withh = setup(&args(Some(11), None, Some(&["1"]), &ffile)).unwrap();
+        let withh2 = setup(&args(Some(11), None, Some(&["0", "1"]), &ffile)).unwrap();
+        // --p and --field p are the same run; an explicit zero h too.
+        assert_eq!(base.desc, again.desc);
+        let zero_h = setup(&args(Some(11), None, Some(&["0"]), &ffile)).unwrap();
+        assert_eq!(base.desc, zero_h.desc);
+        assert!(base
+            .desc
+            .starts_with("hyperelliptic genus 2 over F_11, f = 1,1,0,0,0,1"));
+        for (name, other) in [("F_121", &ext), ("h=1", &withh), ("h=x", &withh2)] {
+            assert_ne!(base.desc, other.desc, "{name}");
+            assert!(
+                !relfile::same_identity(&header(&base), &header(other)),
+                "{name}"
+            );
+        }
+        assert!(!relfile::same_identity(&header(&withh), &header(&withh2)));
+        let path = dir.join("order.jsonl");
+        drop(relfile::open_append(&path, &header(&base)).unwrap());
+        assert!(relfile::open_append(&path, &header(&ext)).is_err());
+        assert!(relfile::open_append(&path, &header(&withh)).is_err());
+        assert!(relfile::open_append(&path, &header(&withh2)).is_err());
+        assert!(relfile::open_append(&path, &header(&again)).is_ok());
+        // An instance planted on one curve is refused on another.
+        let inst = dir.join("inst.json");
+        let j = json!({"n": "5", "k": "2", "curve": base.desc,
+                       "d1": {"u": [1], "v": []}, "d2": {"u": [1], "v": []}});
+        std::fs::write(&inst, j.to_string()).unwrap();
+        assert!(load_instance(&inst, &base.curve.field, &base.desc).is_ok());
+        let e = load_instance(&inst, &ext.curve.field, &ext.desc)
+            .err()
+            .unwrap();
+        assert!(e.contains("another curve"), "{e}");
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    /// Divisors over a field with elements above 64 bits (F_2^70) and a
+    /// 128-bit prime round-trip through the instance JSON.
+    #[test]
+    fn divisor_json_keeps_wide_coefficients() {
+        let f70 = Fp::new_ext(&BigUint::from(2u32), 70).unwrap();
+        let big = Fe::parse("0x2a5a5a5a5a5a5a5a5a").unwrap(); // 70 bits
+        assert!(big.to_u64().is_none());
+        let d = Divisor {
+            u: Poly::from_fe(vec![big, Fe::from_u64(3), Fe::ONE], &f70),
+            v: Poly::from_fe(vec![Fe::from_u64(5)], &f70),
+        };
+        let back = div_from_json(&div_json(&d), &f70).unwrap();
+        assert_eq!(back, d);
+        // Old instance files hold plain numbers.
+        let old = json!({"u": [4, 1], "v": [2]});
+        let fp = Fp::new(11).unwrap();
+        let d = div_from_json(&old, &fp).unwrap();
+        assert_eq!(div_json(&d), old);
+        let p128 = BigUint::from(2u32).pow(127) - 1u32;
+        let f128 = Fp::new_big(&p128).unwrap();
+        let c = Fe::from_biguint(&(&p128 - 2u32)).unwrap();
+        let d = Divisor {
+            u: Poly::from_fe(vec![c, Fe::ONE], &f128),
+            v: Poly::from_fe(vec![c], &f128),
+        };
+        assert_eq!(div_from_json(&div_json(&d), &f128).unwrap(), d);
+    }
+
+    #[test]
+    fn n_bits_range_is_validated_before_any_work() {
+        let none = Path::new("nonexistent");
+        let c = args(Some(11), None, None, none);
+        for bits in [[3u32, 256], [2, 10], [30, 20]] {
+            let e = cmd_merge_order(&c, &[], &bits, 1, 3, none, none).unwrap_err();
+            assert!(e.contains("--n-bits"), "{bits:?}: {e}");
+        }
     }
 }
