@@ -325,6 +325,6 @@
   "session": null,
   "slug": "prime-m6-height-lift",
   "status": "measured",
-  "summary": "Scoped negative: no-wrap height window contained zero base points on four ordinary toy rungs; exact target-window bound gives Omega(r) cold target tests for Theta(r^(1/6)) useful rows on r~p families, even with one Fp op per test. No DLP solve or speedup claim. [pcc:unverified]",
+  "summary": "Scoped negative: no-wrap height window contained zero base points on four ordinary toy rungs; exact target-window bound gives an Omega(r^(5/6)) one-hit cold target-test floor on r~p families, even with one Fp op per test. No DLP solve or speedup claim. [pcc:unverified]",
   "validation": "research/prime_m6_height_lift_20261222/audit.json"
 }

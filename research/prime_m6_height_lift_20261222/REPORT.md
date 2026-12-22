@@ -4,9 +4,10 @@
 
 The proposed no-wrap height window cannot provide the missing near-linear
 six-summand oracle for general ordinary full-prime-order curves. It has a
-deterministic target-eligibility ceiling that makes `N_rel=Theta(r^(1/6))`
-useful rows cost `Omega(r)` target tests even if each test is unrealistically
-priced at one Fp operation. On the frozen four-curve toy panel, no eligible
+deterministic target-eligibility ceiling that makes even one eligible source
+cost `Omega(r^(5/6))` uniform tests in expectation on full-order families,
+even if each test is unrealistically priced at one Fp operation. On the
+frozen four-curve toy panel, no eligible
 base point occurred in any no-wrap window. This is a scoped negative for
 bounded-height *canonical integer-coordinate lifts*, not a lower bound for
 other implicit oracles or a rational point lift to `E(Q)`. [pcc:unverified]
@@ -27,9 +28,11 @@ More decisively, there are at most `(2H+1)^2=O(p^(1/6))` nonidentity points
 in this coordinate window. A nonzero public multiplier of a fixed target is
 uniform over the prime subgroup, so the chance that a natural target enters
 the window is at most `O(p^(1/6)/r)`. On full-order families `r~p`, this is
-`O(r^(-5/6))`. At least `Theta(r^(1/6))` useful relation rows would need
-`Omega(r)` tests even if every eligible target gave a useful independent
-relation and each test cost one Fp operation. Base construction, rejected
+`O(r^(-5/6))`. Finding even one eligible target therefore needs
+`Omega(r^(5/6))` uniform tests in expectation, already beyond the desired
+cube-root budget. If each eligible source gave at most one independent row,
+`Theta(r^(1/6))` rows would need `Omega(r)` tests; the one-hit obstruction
+does not depend on that extra row-multiplicity assumption. Base construction, rejected
 targets, point multiplication, linear algebra, descent and verification only
 increase that cost. For smaller subgroups, this theorem is stated in its
 `O(p^(1/6)/r)` form and no universal `r` exponent is inferred. [pcc:unverified]

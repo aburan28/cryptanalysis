@@ -25,10 +25,14 @@ For a full-prime-order curve, the eligible nonidentity target count is at most
 `(2H+1)^2`. A uniform nonzero public multiplier of a fixed nonidentity target
 is uniform in the subgroup, so `p_window <= (2H+1)^2/(r-1)` and useful
 six-summand yield is at most this. When `p~r`, the no-wrap bound has
-`H=O(r^(1/12))`, so `p_window=O(r^(-5/6))`. Even a one-Fp-operation test
-repeated for `N_rel=Theta(r^(1/6))` useful rows would then cost `Omega(r)`
-before setup or linear algebra. This is a necessary-condition bound on this
-height-window strategy, not a lower bound for unrestricted implicit oracles.
+`H=O(r^(1/12))`, so `p_window=O(r^(-5/6))`. Even one eligible target needs
+`Omega(r^(5/6))` uniform source tests in expectation, priced at an optimistic
+one Fp operation each. Collecting `N_rel=Theta(r^(1/6))` rows would cost
+`Omega(r)` **if** each eligible source supplied at most one independent row;
+that extra condition is not assumed in the one-hit bound. This is a
+necessary-condition bound on this height-window strategy, not a lower bound
+for unrestricted implicit oracles. Dated clarification after the frozen run:
+2026-12-22 UTC; the source and output bytes are unchanged.
 [pcc:unverified]
 
 ## Frozen inputs and controls
@@ -69,8 +73,8 @@ included once), rejected x, wall time and peak RSS. The primary endpoint is
 `(cost_per_trial/p_useful)*N_target`, with zero useful yield reported as
 undefined/infinite. No CI containing 1 will be called equivalence. [pcc:unverified]
 
-Falsify this strategy if the exact target-window upper bound alone has exponent
-at least one-half after `N_target` relation demand, or if the frozen natural
+Falsify this strategy if the exact one-hit target-window lower cost alone
+exceeds the cube-root budget, or if the frozen natural
 source screen has zero useful relations. Do not write full solver plumbing
 after either failure. The direct/quotient-Horner, existing IC and
 automorphism-aware rho baselines remain the comparators for any later
