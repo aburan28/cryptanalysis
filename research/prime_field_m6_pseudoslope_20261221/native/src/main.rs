@@ -648,6 +648,119 @@ struct FixedDResult {
     determined_bits: Option<u32>,
 }
 
+/// Compute exact F_p rank of monomial evaluation matrix `(witnesses x monoms)` (`K x ncols`).
+/// By rank-nullity, any subspace `V_d` of polynomials vanishing on `witnesses` satisfies
+/// `dim(V_d) <= ncols - rank`, giving an exact stopping ceiling for all SAT targets (`K >= 1`).
+fn compute_sat_eval_rank(monoms: &[MonomKey], witnesses: &[(u32, u64)], p: u64) -> usize {
+    if witnesses.is_empty() {
+        return 0;
+    }
+    let ncols = monoms.len();
+    let max_w = monoms.iter().map(|m| m.w_exp as usize).max().unwrap_or(0);
+    let mut rows: Vec<(usize, Vec<u64>)> = Vec::with_capacity(witnesses.len());
+
+    for &(w_mask, w_val) in witnesses {
+        let mut w_pows = vec![1u64; max_w + 1];
+        for e in 1..=max_w {
+            w_pows[e] = (w_pows[e - 1] * (w_val % p)) % p;
+        }
+        let mut row = vec![0u64; ncols];
+        for (col, m) in monoms.iter().enumerate() {
+            if (w_mask & m.mask) == m.mask {
+                row[col] = w_pows[m.w_exp as usize];
+            }
+        }
+        for &(piv_col, ref prow) in &rows {
+            let c = row[piv_col] % p;
+            if c != 0 {
+                let factor = p - c;
+                for (dst, &pv) in row[piv_col..].iter_mut().zip(prow[piv_col..].iter()) {
+                    *dst += factor * pv;
+                }
+            }
+        }
+        let mut found_piv = None;
+        for (col, val) in row.iter_mut().enumerate() {
+            let c = *val % p;
+            *val = c;
+            if c != 0 && found_piv.is_none() {
+                found_piv = Some((col, c));
+            }
+        }
+        if let Some((piv_col, piv_val)) = found_piv {
+            let inv = fp_inv(piv_val, p);
+            for val in &mut row[piv_col..] {
+                *val = (*val * inv) % p;
+            }
+            rows.push((piv_col, row));
+        }
+    }
+    rows.len()
+}
+
+fn build_sat_witnesses(t: &TargetSpec) -> Vec<(u32, u64)> {
+    if !t.is_sat {
+        return Vec::new();
+    }
+    if t.m == 2 {
+        return t.ground_truth_sols.iter().map(|&m| (m, 0u64)).collect();
+    }
+    let p = t.curve.p;
+    let b = t.b;
+    let low_mask = (1u32 << b) - 1;
+    let mut out = Vec::new();
+    for &mask in &t.ground_truth_sols {
+        let x1 = (mask & low_mask) as u64;
+        let x2 = ((mask >> b) & low_mask) as u64;
+        let x3 = ((mask >> (2 * b)) & low_mask) as u64;
+        // Solve quadratic S_3(w, x3, xR) = B2 w^2 + B1 w + B0 = 0 mod p (B2 = (x3 - xR)^2 != 0)
+        let d3r = fp_sub(x3, t.xr, p);
+        let b2 = fp_mul(d3r, d3r, p);
+        let s3r = fp_add(x3, t.xr, p);
+        let p3r = fp_mul(x3, t.xr, p);
+        let b1 = fp_mul(
+            fp_neg(2 % p, p),
+            fp_add(
+                fp_mul(s3r, fp_add(p3r, t.curve.a % p, p), p),
+                (2 * t.curve.b) % p,
+                p,
+            ),
+            p,
+        );
+        let p3ra = fp_sub(p3r, t.curve.a % p, p);
+        let b0 = fp_sub(
+            fp_mul(p3ra, p3ra, p),
+            fp_mul((4 * t.curve.b) % p, s3r, p),
+            p,
+        );
+        let disc = fp_sub(fp_mul(b1, b1, p), fp_mul(4 % p, fp_mul(b2, b0, p), p), p);
+        if let Some(sq) = fp_sqrt(disc, p) {
+            let inv_2b2 = fp_inv(fp_mul(2 % p, b2, p), p);
+            let neg_b1 = fp_neg(b1, p);
+            let w_a = fp_mul(fp_add(neg_b1, sq, p), inv_2b2, p);
+            let w_b = fp_mul(fp_sub(neg_b1, sq, p), inv_2b2, p);
+            for w in if w_a == w_b {
+                vec![w_a]
+            } else {
+                vec![w_a, w_b]
+            } {
+                if eval_s3_scalar(x1, x2, w, t.curve) == 0
+                    && eval_s3_scalar(w, x3, t.xr, t.curve) == 0
+                {
+                    out.push((mask, w));
+                }
+            }
+        }
+    }
+    out.sort_unstable();
+    out.dedup();
+    assert!(
+        !out.is_empty(),
+        "SAT m=3 target must have at least one F_p w witness"
+    );
+    out
+}
+
 fn run_pc_at_degree_d(
     gens: &[BoolWPoly],
     n_bits: usize,
@@ -655,13 +768,12 @@ fn run_pc_at_degree_d(
     d: usize,
     p: u64,
     stop_on_refute: bool,
-    sat_kernel_dim_cap: Option<usize>,
+    sat_witnesses: &[(u32, u64)],
 ) -> Option<FixedDResult> {
     let monoms = enumerate_monomials_up_to_d(n_bits, has_w, d)?;
     let ncols = monoms.len();
-    let max_pivots_cap = sat_kernel_dim_cap
-        .map(|k_sols| ncols.saturating_sub(k_sols))
-        .unwrap_or(ncols);
+    let eval_rank = compute_sat_eval_rank(&monoms, sat_witnesses, p);
+    let max_pivots_cap = ncols.saturating_sub(eval_rank);
     debug_assert_eq!(monoms[ncols - 1], MonomKey { mask: 0, w_exp: 0 });
 
     // Map MonomKey -> column index. For pure-Boolean without w and n_bits <= 15, direct table lookup!
@@ -1249,7 +1361,7 @@ fn solve_pc_gauss(
     is_unsat_target: bool,
     expected_max_lin_rank: usize,
     min_sat_check_d: usize,
-    sat_num_sols: usize,
+    sat_witnesses: &[(u32, u64)],
 ) -> PcGaussResult {
     let min_gen_d = gens
         .iter()
@@ -1263,12 +1375,6 @@ fn solve_pc_gauss(
         min_gen_d
     } else {
         min_sat_check_d.max(min_gen_d)
-    };
-    let sat_kernel_dim_cap = if !is_unsat_target && !has_w && (sat_num_sols == 1 || sat_num_sols == 2)
-    {
-        Some(sat_num_sols)
-    } else {
-        None
     };
 
     let mut d_reached = 0usize;
@@ -1285,7 +1391,7 @@ fn solve_pc_gauss(
             d,
             p,
             is_unsat_target,
-            sat_kernel_dim_cap,
+            sat_witnesses,
         ) {
             Some(res) => {
                 d_reached = d;
@@ -1308,8 +1414,10 @@ fn solve_pc_gauss(
                 // On SAT targets, once full theoretical linear bit rank is achieved and we have
                 // checked at least up to `min_sat_check_d`, stop without wasting higher-D passes.
                 if !is_unsat_target
-                    && linear_rank_final == expected_max_lin_rank
                     && d >= min_sat_check_d
+                    && (linear_rank_final == expected_max_lin_rank
+                        || sat_witnesses.len() > 2
+                        || (has_w && sat_witnesses.len() > 1))
                 {
                     break;
                 }
@@ -2203,6 +2311,7 @@ fn measure_single_target(
         0
     };
 
+    let sat_witnesses = build_sat_witnesses(t);
     let pc_res = solve_pc_gauss(
         &gens,
         n_bits,
@@ -2211,7 +2320,7 @@ fn measure_single_target(
         !t.is_sat,
         expected_linear_hull_rank,
         min_sat_check_d,
-        t.ground_truth_sols.len(),
+        &sat_witnesses,
     );
 
     if t.is_sat {
@@ -2303,7 +2412,7 @@ fn measure_positive_controls(msolve_workdir: &Path) -> Vec<ControlMeasurement> {
             for curve in CURVES {
                 let p = curve.p;
                 let lin_gens = build_linear_parity_control(n_bits, p);
-                let pc_lin = solve_pc_gauss(&lin_gens, n_bits, false, p, true, 0, 1, 0);
+                let pc_lin = solve_pc_gauss(&lin_gens, n_bits, false, p, true, 0, 1, &[]);
                 let ms_lin = run_msolve_system(
                     &lin_gens,
                     n_bits,
@@ -2325,7 +2434,7 @@ fn measure_positive_controls(msolve_workdir: &Path) -> Vec<ControlMeasurement> {
                 });
 
                 let xor_gens = build_xor_parity_control(n_bits, p);
-                let pc_xor = solve_pc_gauss(&xor_gens, n_bits, false, p, true, 0, 1, 0);
+                let pc_xor = solve_pc_gauss(&xor_gens, n_bits, false, p, true, 0, 1, &[]);
                 let ms_xor = run_msolve_system(
                     &xor_gens,
                     n_bits,
@@ -2970,7 +3079,7 @@ fn run_otto_arm(arm: &str) {
             let x2 = BoolWPoly::x_coord(1, 3, c.p);
             let g = build_s3_poly(&x1, &x2, &BoolWPoly::constant(xr, c.p), c);
             let (_, nss) = solve_nss_mobius(&g, 6);
-            let pc = solve_pc_gauss(&[g], 6, false, c.p, true, 0, 1, 0)
+            let pc = solve_pc_gauss(&[g], 6, false, c.p, true, 0, 1, &[])
                 .d_min
                 .expect("uncensored m=2 b=3");
             (pc, nss.unwrap(), 6usize)
@@ -2981,7 +3090,7 @@ fn run_otto_arm(arm: &str) {
             let x2 = BoolWPoly::x_coord(1, 7, c.p);
             let g = build_s3_poly(&x1, &x2, &BoolWPoly::constant(xr, c.p), c);
             let (_, nss) = solve_nss_mobius(&g, 14);
-            let pc = solve_pc_gauss(&[g], 14, false, c.p, true, 0, 1, 0)
+            let pc = solve_pc_gauss(&[g], 14, false, c.p, true, 0, 1, &[])
                 .d_min
                 .expect("uncensored m=2 b=7");
             (pc, nss.unwrap(), 14usize)
@@ -2997,7 +3106,7 @@ fn run_otto_arm(arm: &str) {
             let w = BoolWPoly::free_w(c4.p);
             let g1 = build_s3_poly(&x1, &x2, &w, c4);
             let g2 = build_s3_poly(&w, &x3, &BoolWPoly::constant(xr4, c4.p), c4);
-            let pc4 = solve_pc_gauss(&[g1, g2], 12, true, c4.p, true, 0, 1, 0)
+            let pc4 = solve_pc_gauss(&[g1, g2], 12, true, c4.p, true, 0, 1, &[])
                 .d_min
                 .expect("uncensored m=3 b=4");
             (pc4, nss.unwrap(), 21usize)
@@ -3005,7 +3114,7 @@ fn run_otto_arm(arm: &str) {
         "pos_xor_b7" => {
             let c = CURVES[curve_idx];
             let gens = build_xor_parity_control(14, c.p);
-            let pc = solve_pc_gauss(&gens, 14, false, c.p, true, 0, 1, 0)
+            let pc = solve_pc_gauss(&gens, 14, false, c.p, true, 0, 1, &[])
                 .d_min
                 .expect("xor parity b=7");
             (pc, pc, 14usize)
@@ -3062,12 +3171,12 @@ mod tests {
         for b in [3usize, 4, 5, 6] {
             let n = 2 * b;
             let lin = build_linear_parity_control(n, p);
-            let res_lin = solve_pc_gauss(&lin, n, false, p, true, 0, 1, 0);
+            let res_lin = solve_pc_gauss(&lin, n, false, p, true, 0, 1, &[]);
             assert!(res_lin.refuted);
             assert_eq!(res_lin.d_min, Some(1));
 
             let xor = build_xor_parity_control(n, p);
-            let res_xor = solve_pc_gauss(&xor, n, false, p, true, 0, 1, 0);
+            let res_xor = solve_pc_gauss(&xor, n, false, p, true, 0, 1, &[]);
             assert!(res_xor.refuted);
             assert_eq!(res_xor.d_min, Some(2));
         }
@@ -3136,6 +3245,7 @@ mod tests {
             } else {
                 0
             };
+            let sat_w = build_sat_witnesses(t);
             let res = solve_pc_gauss(
                 &[s3],
                 6,
@@ -3144,7 +3254,7 @@ mod tests {
                 !t.is_sat,
                 exp_rank,
                 6,
-                t.ground_truth_sols.len(),
+                &sat_w,
             );
             if t.is_sat {
                 assert!(!res.refuted);
