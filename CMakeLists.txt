@@ -165,6 +165,7 @@ set(CA_SOURCES
   src/group_common.c
   src/group_zp.c
   src/group_ec.c
+  src/cn04_tree8_ifma.c
   src/ec_tau.c
   src/bsgs.c
   src/rho.c
@@ -432,7 +433,7 @@ endif()
 
 if(CA_BUILD_TESTS)
   enable_testing()
-  set(CA_TESTS modarith group bsgs rho kangaroo grumpy precomp curve sixclass joint_tau pohlig cheon linalg indexcalc ic_projection ffi wide_ffi gpu coord glv_trace_accounting robustness wide wide256)
+  set(CA_TESTS modarith group bsgs rho kangaroo grumpy precomp curve sixclass joint_tau pohlig cheon linalg indexcalc ic_projection ffi wide_ffi gpu coord glv_trace_accounting robustness wide wide256 cn04_tree8_ifma)
   foreach(t ${CA_TESTS})
     if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_${t}.c)
       add_executable(test_${t} tests/test_${t}.c)
