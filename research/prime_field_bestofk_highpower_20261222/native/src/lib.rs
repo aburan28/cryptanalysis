@@ -383,6 +383,7 @@ struct Walker {
     a: u64,
     b: u64,
     prev_x: Option<u64>,
+    steps_since_dp: u64,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -443,6 +444,7 @@ fn init_walkers(curve: &Curve, q: Point, batch_w: usize, seed: u64) -> Vec<Walke
                 a,
                 b,
                 prev_x: None,
+                steps_since_dp: 0,
             });
         }
     }
@@ -610,10 +612,12 @@ pub fn solve_instance(
             counts.steps += 1;
         }
 
-        // Check distinguished points.
+        // Check distinguished points and escape DP-free cycles.
+        let max_no_dp = 64u64 << curve.dp_bits;
         for wk in &mut walkers {
             let w = *wk;
             if curve.is_dp(w.x) {
+                wk.steps_since_dp = 0;
                 counts.dp_hits += 1;
                 if let Some(&(y0, a0, b0)) = dp_table.get(&w.x) {
                     let (da, db) = if w.y == y0 {
@@ -632,6 +636,7 @@ pub fn solve_instance(
                             wk.y = y3;
                             wk.a = add_mod(wk.a, wk.a, n);
                             wk.b = add_mod(wk.b, wk.b, n);
+                            wk.steps_since_dp = 0;
                         }
                         continue;
                     }
@@ -644,6 +649,20 @@ pub fn solve_instance(
                     };
                 } else {
                     dp_table.insert(w.x, (w.y, w.a, w.b));
+                }
+            } else {
+                wk.steps_since_dp += 1;
+                if wk.steps_since_dp >= max_no_dp {
+                    if let Point::Affine(x3, y3) =
+                        curve.double_affine_counted(wk.x, wk.y, &mut counts)
+                    {
+                        wk.prev_x = Some(wk.x);
+                        wk.x = x3;
+                        wk.y = y3;
+                        wk.a = add_mod(wk.a, wk.a, n);
+                        wk.b = add_mod(wk.b, wk.b, n);
+                        wk.steps_since_dp = 0;
+                    }
                 }
             }
         }
