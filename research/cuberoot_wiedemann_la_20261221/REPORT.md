@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary & Evidence Taxonomy
 
-Building on PR #3177 (`CubicFiberIC` and Weight-$\le 2$ `CubicSecantTreeIC`), we implement an exact zero-fill-in **Sparse Wiedemann** solver over $\mathbb{F}_r$ ([cubic_fiber_wiedemann.rs](../../suite/src/cryptanalysis/cubic_fiber_wiedemann.rs)) using the matrix-free normal operator $B(v) = A^T (D (A v))$ (zero dense Gaussian elimination, zero fill-in), and evaluate three pre-registered questions across `b = 14..24` (`24` fresh strictly ordinary prime-order curves, `192` coordinate-only targets × 4 arms = `768` solves, plus `48` Adaptive-$c$ curve runs):
+Building on PR #3177 (`CubicFiberIC` and Weight-$\le 2$ `CubicSecantTreeIC`), we implement an exact zero-fill-in **Sparse Wiedemann** solver over $\mathbb{F}_r$ ([cubic_fiber_wiedemann.rs](../../suite/src/cryptanalysis/cubic_fiber_wiedemann.rs)) using the matrix-free normal operator $B(v) = A^T (D (A v))$ (zero dense Gaussian elimination, zero fill-in), and evaluate three pre-registered questions across `b = 14..24` (`24` fresh strictly ordinary prime-order curves, `192` coordinate-only targets × 4 arms = `768` solves, plus `48` Adaptive-$c$ curve runs) `[pcc:unverified]`:
 
 ### Headline Findings (`[pcc:unverified]`)
 1. **True $O(U^2) = O(p^{2/3})$ LA Scaling Verified (`W3` PASS):** Across `b = 14..24` ($1024\times$ dynamic range), Sparse Wiedemann `la_muls` scales with empirical OLS log-log slope **`0.6498`** ($R^2 = 0.9999$) for `StandardCube3IC`, **`0.6807`** ($R^2 = 0.9976$) for Weight-$\le 2$ `CubicSecantTreeIC`, and **`0.7496`** ($R^2 = 0.9804$) for `CubicFiberIC` — matching the theoretical $2/3 \approx 0.667$ exponent `[pcc:unverified]`.
