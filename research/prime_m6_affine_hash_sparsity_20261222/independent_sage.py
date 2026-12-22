@@ -91,8 +91,18 @@ def one(panel, row):
     assert q - q == E(0)
     # The finite-root list intentionally excludes the Q-S=O branch.
     assert q - q == E(0)
+    assert [pt for pt in (q - q,) if pt != E(0)] == []
     # In this panel q is outside pair sums, so no identity translation occurs.
     assert q not in pairs
+
+    wrong_map_disagrees = any(
+        direct(F(x), F(y), F(z)) != transformed(
+            F(aa[0])*F(x)+F(bb[0])+1,
+            F(aa[1])*F(y)+F(bb[1]),
+            F(aa[2])*F(z)+F(bb[2]))
+        for x, y, z in itertools.islice(itertools.product(pair_x[:3], pair_x[:3], roots[:3]), 10)
+    )
+    assert wrong_map_disagrees
 
     signed_checks = 0
     nonzero_pairs = [pt for pt in pairs if pt != E(0)]
@@ -107,7 +117,8 @@ def one(panel, row):
                 native_support=len(direct.dict()), affine_support=len(transformed.dict()),
                 equal_grid_triples=checked, signed_s3_zeros=signed_checks,
                 repeated_x_and_all_equal=True, projective_infinity=True,
-                identity_translation_branch=True)
+                identity_translation_branch=True, wrong_map_rejected=True,
+                two_torsion_absent=(r % 2 == 1))
 
 
 if __name__ == "__main__":
