@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T0621Z-prime-odd-ghs-humbert",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,52 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 9.6066,
+      "latest": 9.6066,
+      "latest_derived": {},
+      "metric": "humbert_g5_vs_rho_ratio_q13",
+      "points": [
+        {
+          "commit": "7d842fda838b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0621Z-prime-odd-ghs-humbert",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Both leads negative/genus-floor obstructed: 0/954 (n=3) and 0/400 (n=5) orbit-n curves admit g_full<=n; Humbert g=5 V4 cover is 9.61x-22.55x slower than cyclefree_pollard_rho in cold F_q FPM over F_{q^4}; 80/80 Kani-Rosen exact and 80/80 rho verified; falsifier not triggered.",
+          "value": 9.6066
+        }
+      ],
+      "problem": "prime_odd_ghs_humbert",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 22.549,
+      "latest": 22.549,
+      "latest_derived": {},
+      "metric": "humbert_g5_vs_rho_ratio_q19",
+      "points": [
+        {
+          "commit": "7d842fda838b",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T0621Z-prime-odd-ghs-humbert",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Both leads negative/genus-floor obstructed: 0/954 (n=3) and 0/400 (n=5) orbit-n curves admit g_full<=n; Humbert g=5 V4 cover is 9.61x-22.55x slower than cyclefree_pollard_rho in cold F_q FPM over F_{q^4}; 80/80 Kani-Rosen exact and 80/80 rho verified; falsifier not triggered.",
+          "value": 22.549
+        }
+      ],
+      "problem": "prime_odd_ghs_humbert",
+      "unit": "ratio"
     },
     {
       "better": "neutral",
