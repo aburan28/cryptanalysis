@@ -1000,9 +1000,9 @@ fn eval_shifted_coeff_chart(
     let px2 = t.sq[px as usize]; let px3 = t.cube[px as usize]; let px4 = t.pow4[px as usize];
     let py2 = t.sq[py as usize]; let py3 = t.cube[py as usize]; let py4 = t.pow4[py as usize];
 
-    let two = t.base[2];
-    let three = t.base[3];
-    let four = t.base[4];
+    let two = t.base[2 % t.q as usize];
+    let three = t.base[3 % t.q as usize];
+    let four = t.base[4 % t.q as usize];
     let six = t.base[6 % t.q as usize];
     let eight = t.base[8 % t.q as usize];
 
@@ -1203,7 +1203,7 @@ fn ec_poly_from_f024(t: &Fq3Table, f0: u16, f2: [u16; 3], f4: [u16; 5]) -> [u16;
             d[i + j] = t.a(d[i + j], t.m(f2_asc[i], f2_asc[j]));
         }
     }
-    let four_f0 = t.m(t.base[4], f0);
+    let four_f0 = t.m(t.base[4 % t.q as usize], f0);
     for i in 0..5 {
         d[i] = t.s(d[i], t.m(four_f0, f4[4 - i]));
     }
@@ -1216,8 +1216,8 @@ fn find_involutions_fq3(f: &Fq, t: &Fq3Table, c: &Quartic, t_e: i64) -> Involuti
         for i in 0..15 { arr[i] = t.base[c[i] as usize]; }
         arr
     };
-    let inv4 = t.inv[t.base[4] as usize];
-    let inv2 = t.inv[t.base[2] as usize];
+    let inv4 = t.inv[t.base[4 % t.q as usize] as usize];
+    let inv2 = t.inv[t.base[2 % t.q as usize] as usize];
     let q3 = t.n as i64;
     let q = f.q as i64;
 
