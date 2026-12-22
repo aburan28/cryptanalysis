@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T1158Z-prime-m6-multiplier",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -948,6 +948,926 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "neutral",
+      "first": 20259788.316964287,
+      "latest": 20259788.316964287,
+      "latest_derived": {},
+      "metric": "cold_one_hit_fp_ops_r131009_m1",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 20259788.316964287
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 443399.26168727974,
+      "latest": 443399.26168727974,
+      "latest_derived": {},
+      "metric": "cold_one_hit_fp_ops_r131009_m2",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 443399.26168727974
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 247849.15658543562,
+      "latest": 247849.15658543562,
+      "latest_derived": {},
+      "metric": "cold_one_hit_fp_ops_r131009_m3",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 247849.15658543562
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 5106781.5,
+      "latest": 5106781.5,
+      "latest_derived": {},
+      "metric": "cold_one_hit_fp_ops_r4073_m1",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 5106781.5
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 34567.73672615521,
+      "latest": 34567.73672615521,
+      "latest_derived": {},
+      "metric": "cold_one_hit_fp_ops_r4073_m2",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 34567.73672615521
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 41356.52592175109,
+      "latest": 41356.52592175109,
+      "latest_derived": {},
+      "metric": "cold_one_hit_fp_ops_r4073_m3",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 41356.52592175109
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 39310761.43303572,
+      "latest": 39310761.43303572,
+      "latest_derived": {},
+      "metric": "cold_one_hit_fp_ops_r524497_m1",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 39310761.43303572
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1244245.600328475,
+      "latest": 1244245.600328475,
+      "latest_derived": {},
+      "metric": "cold_one_hit_fp_ops_r524497_m2",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 1244245.600328475
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 532371.8396742892,
+      "latest": 532371.8396742892,
+      "latest_derived": {},
+      "metric": "cold_one_hit_fp_ops_r524497_m3",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 532371.8396742892
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 28924097.07589286,
+      "latest": 28924097.07589286,
+      "latest_derived": {},
+      "metric": "cold_one_hit_fp_ops_r65831_m1",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 28924097.07589286
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 373689.22231617646,
+      "latest": 373689.22231617646,
+      "latest_derived": {},
+      "metric": "cold_one_hit_fp_ops_r65831_m2",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 373689.22231617646
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 164874.25676531286,
+      "latest": 164874.25676531286,
+      "latest_derived": {},
+      "metric": "cold_one_hit_fp_ops_r65831_m3",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 164874.25676531286
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0002137257745651062,
+      "latest": 0.0002137257745651062,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r131009_m1",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 0.0002137257745651062
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.06063705546947156,
+      "latest": 0.06063705546947156,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r131009_m2",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 0.06063705546947156
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.6172476700074041,
+      "latest": 0.6172476700074041,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r131009_m3",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 0.6172476700074041
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.00024551927326295114,
+      "latest": 0.00024551927326295114,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r4073_m1",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 0.00024551927326295114
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.20721826663393075,
+      "latest": 0.20721826663393075,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r4073_m2",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 0.20721826663393075
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.959734839184876,
+      "latest": 0.959734839184876,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r4073_m3",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 0.959734839184876
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.00016015344225038465,
+      "latest": 0.00016015344225038465,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r524497_m1",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 0.00016015344225038465
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.03319370749499044,
+      "latest": 0.03319370749499044,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r524497_m2",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 0.03319370749499044
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.36499541465442126,
+      "latest": 0.36499541465442126,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r524497_m3",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 0.36499541465442126
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.00010633288268444958,
+      "latest": 0.00010633288268444958,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r65831_m1",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 0.00010633288268444958
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.04519147514089107,
+      "latest": 0.04519147514089107,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r65831_m2",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 0.04519147514089107
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.5345657820783521,
+      "latest": 0.5345657820783521,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r65831_m3",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 0.5345657820783521
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 205157,
+      "latest": 205157,
+      "latest_derived": {},
+      "metric": "rho_cold_fp_ops_r131009",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 205157
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 54102,
+      "latest": 54102,
+      "latest_derived": {},
+      "metric": "rho_cold_fp_ops_r4073",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 54102
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 5410610,
+      "latest": 5410610,
+      "latest_derived": {},
+      "metric": "rho_cold_fp_ops_r524497",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 5410610
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 176679,
+      "latest": 176679,
+      "latest_derived": {},
+      "metric": "rho_cold_fp_ops_r65831",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 176679
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 56,
+      "latest": 56,
+      "latest_derived": {},
+      "metric": "triple_lookup_entries_r131009_m1",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 56
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 560,
+      "latest": 560,
+      "latest_derived": {},
+      "metric": "triple_lookup_entries_r131009_m2",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 560
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 2024,
+      "latest": 2024,
+      "latest_derived": {},
+      "metric": "triple_lookup_entries_r131009_m3",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 2024
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 20,
+      "latest": 20,
+      "latest_derived": {},
+      "metric": "triple_lookup_entries_r4073_m1",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 20
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 220,
+      "latest": 220,
+      "latest_derived": {},
+      "metric": "triple_lookup_entries_r4073_m2",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 220
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 816,
+      "latest": 816,
+      "latest_derived": {},
+      "metric": "triple_lookup_entries_r4073_m3",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 816
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 84,
+      "latest": 84,
+      "latest_derived": {},
+      "metric": "triple_lookup_entries_r524497_m1",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 84
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 816,
+      "latest": 816,
+      "latest_derived": {},
+      "metric": "triple_lookup_entries_r524497_m2",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 816
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 2925,
+      "latest": 2925,
+      "latest_derived": {},
+      "metric": "triple_lookup_entries_r524497_m3",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 2925
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 35,
+      "latest": 35,
+      "latest_derived": {},
+      "metric": "triple_lookup_entries_r65831_m1",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 35
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 364,
+      "latest": 364,
+      "latest_derived": {},
+      "metric": "triple_lookup_entries_r65831_m2",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 364
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1330,
+      "latest": 1330,
+      "latest_derived": {},
+      "metric": "triple_lookup_entries_r65831_m3",
+      "points": [
+        {
+          "commit": "0d8fefaefc4a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1158Z-prime-m6-multiplier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Explicit multiplier-closed 3+3 six-sum lookup has an Omega(sqrt(r)) cold one-match floor; toy geometric support rises, but no end-to-end ECDLP gain",
+          "value": 1330
+        }
+      ],
+      "problem": "ecdlp:prime-m6-multiplier",
+      "unit": "count"
     },
     {
       "better": "lower",
