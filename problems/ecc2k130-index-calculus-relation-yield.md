@@ -48,6 +48,9 @@ as `Q = kP` on the exact curve.
 - **Implementation:** PR #4 now has a coordinate-input projected-base membership
   predicate using four `[4]` preimages rather than an explicit orbit table.
   This removes storage for membership queries, but does not find decompositions or change the low-weight coverage ceilings. [pcc:unverified]
+- **Derived:** Every projected normal-weight-at-most-four base has at most
+  `2*sum_{j=0}^4 C(131,j)=24,182,864` points. Thus five-summand uniform-target
+  coverage is at most `(24,182,864)^5/N < 0.01216`, even with no sum collisions. [pcc:unverified]
 - **Observed:** The retained cold full-rank experiment explicitly concludes
   that its toy-curve controls do not supply n=131 relation yield, rank, target
   descent, or an end-to-end attack. [pcc:unverified]
