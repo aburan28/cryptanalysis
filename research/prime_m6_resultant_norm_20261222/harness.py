@@ -236,6 +236,15 @@ def s3_variable(F, w, a, b):
 def s4(F, u, v, w, a, b):
     A = s3_constant(F, u, v, a, b)
     B = s3_variable(F, w, a, b)
+    # A drops to linear for u=v; the padded quadratic formula is invalid.
+    if A[2][0] == 0:
+        a0, a1 = A[0][0], A[1][0]
+        if a1 == 0:
+            return [F.sq(a0)]
+        return poly_add(F,
+                        poly_sub(F, poly_scale(F, B[2], F.sq(a0)),
+                                 poly_scale(F, B[1], F.mul(a0, a1))),
+                        poly_scale(F, B[0], F.sq(a1)))
     C = poly_sub(F, poly_scale(F, B[0], A[2][0]),
                  poly_scale(F, B[2], A[0][0]))
     D = poly_sub(F, poly_scale(F, B[1], A[2][0]),
