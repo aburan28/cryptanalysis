@@ -1481,6 +1481,68 @@ fn find_highest_set_bit(mask: &[u64], mut top_word: usize) -> Option<usize> {
     }
 }
 
+/// Lazily path-compresses `pivots[c_idx]` whenever an entry `< c_idx` in its tail
+/// has subsequently acquired a pivot (e.g. via a weighted degree fall), preventing
+/// repeated cascade traversal across later rows.
+fn ensure_pivot_rref(
+    c_idx: usize,
+    pivots: &mut [Option<Vec<(u32, u16)>>],
+    comp_acc: &mut [u64],
+    comp_mask: &mut [u64],
+    fp: Fp,
+) {
+    let needs_compress = match pivots[c_idx].as_ref() {
+        Some(row) => row
+            .iter()
+            .any(|&(pc, _)| (pc as usize) < c_idx && pivots[pc as usize].is_some()),
+        None => false,
+    };
+    if !needs_compress {
+        return;
+    }
+    let old_row = pivots[c_idx].take().expect("pivot exists");
+    let mut top_word = 0usize;
+    for &(pc, pv) in &old_row {
+        let idx = pc as usize;
+        if idx < c_idx {
+            comp_acc[idx] += u64::from(pv);
+            let w_idx = idx >> 6;
+            comp_mask[w_idx] |= 1u64 << (idx & 63);
+            if w_idx > top_word {
+                top_word = w_idx;
+            }
+        }
+    }
+    let mut kept_tail: Vec<(u32, u16)> = Vec::new();
+    while let Some(tc) = find_highest_set_bit(comp_mask, top_word) {
+        top_word = tc >> 6;
+        let val = comp_acc[tc] % fp.p;
+        comp_acc[tc] = 0;
+        comp_mask[top_word] &= !(1u64 << (tc & 63));
+        if val == 0 {
+            continue;
+        }
+        if let Some(ref sub_piv) = pivots[tc] {
+            let factor = fp.p - val;
+            for &(pc, pv) in sub_piv {
+                let idx = pc as usize;
+                if idx < tc {
+                    comp_acc[idx] += factor * u64::from(pv);
+                    comp_mask[idx >> 6] |= 1u64 << (idx & 63);
+                }
+            }
+        } else {
+            kept_tail.push((tc as u32, val as u16));
+        }
+    }
+    let mut new_row = Vec::with_capacity(kept_tail.len() + 1);
+    for &(tc, tv) in kept_tail.iter().rev() {
+        new_row.push((tc, tv));
+    }
+    new_row.push((c_idx as u32, 1u16));
+    pivots[c_idx] = Some(new_row);
+}
+
 fn solve_weighted_macaulay(
     sys: &DecompositionSystem,
     w: &[u32],
@@ -1560,6 +1622,8 @@ fn solve_weighted_macaulay(
     let mut pivots: Vec<Option<Vec<(u32, u16)>>> = Vec::new();
     let mut acc: Vec<u64> = Vec::new();
     let mut mask: Vec<u64> = Vec::new();
+    let mut comp_acc: Vec<u64> = Vec::new();
+    let mut comp_mask: Vec<u64> = Vec::new();
 
     let mut alive_m2 = if !sys.has_u {
         vec![1u8; n_std]
@@ -1626,6 +1690,8 @@ fn solve_weighted_macaulay(
             pivots.resize(cols.len(), None);
             acc.resize(cols.len(), 0);
             mask.resize((cols.len() + 63) >> 6, 0);
+            comp_acc.resize(cols.len(), 0);
+            comp_mask.resize((cols.len() + 63) >> 6, 0);
         }
 
         if w_cur < min_gen_wdeg {
@@ -1678,6 +1744,15 @@ fn solve_weighted_macaulay(
                         mask[top_word] &= !(1u64 << (c_idx & 63));
                         if val == 0 {
                             continue;
+                        }
+                        if pivots[c_idx].is_some() {
+                            ensure_pivot_rref(
+                                c_idx,
+                                &mut pivots,
+                                &mut comp_acc,
+                                &mut comp_mask,
+                                fp,
+                            );
                         }
                         if let Some(ref piv_row) = pivots[c_idx] {
                             // `piv_row` is monic (`lc == 1` at `c_idx`), so subtract `val * piv_row` on tail `< c_idx`.
