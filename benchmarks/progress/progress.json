@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T2054Z-d3-tangent-cover-e2e",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11076,6 +11076,121 @@
         }
       ],
       "problem": "pkm-tower-presentation-max-cols",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 18.0,
+      "latest": 18.0,
+      "latest_derived": {},
+      "metric": "blind_recoveries",
+      "points": [
+        {
+          "commit": "e6105ab22f41",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2054Z-d3-tangent-cover-e2e",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete cold blind E2E d=3, g=3 cyclic tangent cover DLP solver (18/18 recovered): falsifier NOT TRIGGERED (0/3 primes q>=61 beat rho; cover/rho=1.131x..5.927x), F_{q^3} obstruction 3/3 [pcc:unverified]",
+          "value": 18.0
+        }
+      ],
+      "problem": "prime-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 3.19,
+      "latest": 3.19,
+      "latest_derived": {},
+      "metric": "cover_over_rho_q103",
+      "points": [
+        {
+          "commit": "e6105ab22f41",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2054Z-d3-tangent-cover-e2e",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete cold blind E2E d=3, g=3 cyclic tangent cover DLP solver (18/18 recovered): falsifier NOT TRIGGERED (0/3 primes q>=61 beat rho; cover/rho=1.131x..5.927x), F_{q^3} obstruction 3/3 [pcc:unverified]",
+          "value": 3.19
+        }
+      ],
+      "problem": "prime-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 5.927,
+      "latest": 5.927,
+      "latest_derived": {},
+      "metric": "cover_over_rho_q199",
+      "points": [
+        {
+          "commit": "e6105ab22f41",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2054Z-d3-tangent-cover-e2e",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete cold blind E2E d=3, g=3 cyclic tangent cover DLP solver (18/18 recovered): falsifier NOT TRIGGERED (0/3 primes q>=61 beat rho; cover/rho=1.131x..5.927x), F_{q^3} obstruction 3/3 [pcc:unverified]",
+          "value": 5.927
+        }
+      ],
+      "problem": "prime-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 3.0,
+      "latest": 3.0,
+      "latest_derived": {},
+      "metric": "fq3_obstructed_count",
+      "points": [
+        {
+          "commit": "e6105ab22f41",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2054Z-d3-tangent-cover-e2e",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete cold blind E2E d=3, g=3 cyclic tangent cover DLP solver (18/18 recovered): falsifier NOT TRIGGERED (0/3 primes q>=61 beat rho; cover/rho=1.131x..5.927x), F_{q^3} obstruction 3/3 [pcc:unverified]",
+          "value": 3.0
+        }
+      ],
+      "problem": "prime-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "primes_ge61_cover_beats_rho",
+      "points": [
+        {
+          "commit": "e6105ab22f41",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2054Z-d3-tangent-cover-e2e",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete cold blind E2E d=3, g=3 cyclic tangent cover DLP solver (18/18 recovered): falsifier NOT TRIGGERED (0/3 primes q>=61 beat rho; cover/rho=1.131x..5.927x), F_{q^3} obstruction 3/3 [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-ecdlp",
       "unit": "count"
     },
     {
