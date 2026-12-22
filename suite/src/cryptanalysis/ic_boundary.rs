@@ -8082,13 +8082,18 @@ fn two_summand_row_fits(
 /// doubling, Artin–Schreier solve, Frobenius map, row operation, word
 /// XOR.  The lookup and `S₄` factors are added by the callers that
 /// build the table and the oracle.
-pub fn calibrate_binary_instance(inst: &BinaryInstance) -> Calibration {
+///
+/// Increment 58: a unit the repository's pinned-ratios table already
+/// carries for `(regime, inst.name)` is not measured — the pin
+/// replaces it with `ratio·ns_per_add` before any consumer sees it.
+/// An instance outside the table keeps every measurement.
+pub fn calibrate_binary_instance(inst: &BinaryInstance, regime: &str) -> Calibration {
     let mut c = Calibration::default();
-    calibrate_binary(inst, &mut c);
+    calibrate_binary(inst, regime, &mut c);
     c
 }
 
-fn calibrate_binary(inst: &BinaryInstance, calib: &mut Calibration) {
+fn calibrate_binary(inst: &BinaryInstance, regime: &str, calib: &mut Calibration) {
     let g = BinaryGroup(&inst.fast);
     let mut rng = StdRng::seed_from_u64(inst.r ^ 0xB1);
     let mut ops = GroupOps::default();
@@ -8096,30 +8101,53 @@ fn calibrate_binary(inst: &BinaryInstance, calib: &mut Calibration) {
         .map(|_| g.mul(&mut ops, inst.generator, rng.gen_range(1..inst.r)))
         .collect();
     calibrate_group(&g, &pts, calib);
-    calibrate_row_ops(inst.r, calib);
-    // Increment 42: timer-floor window for the as_solve and Frobenius loops
-    // below — both ratios are pinned for the benchmark instances (inc41), so
-    // the measurements feed only s_wall and the reported measured factors.
-    let samples = 512u64;
-    let cs: Vec<u64> = (0..1024).map(|_| rng.gen::<u64>() & inst.gf.mask).collect();
-    let start = Instant::now();
-    let mut acc = 0u64;
-    for i in 0..samples {
-        acc ^= inst
-            .artin_schreier
-            .solve(cs[(i % 1024) as usize])
-            .unwrap_or(1);
+    // Increment 58: a unit the repository's pinned-ratios table already
+    // carries for this instance needs no measurement — the pin replaces
+    // it with `ratio·ns_per_add` before any consumer sees it, and the
+    // measured values feed only the s_wall note and the reported
+    // measured factors, neither of which any output carries.  An
+    // instance the table does not carry keeps every measurement, so a
+    // pipeline outside the table prices exactly as before.
+    let table = pinned_ratios(regime, &inst.name);
+    let pinned = |name: &str| {
+        table
+            .as_ref()
+            .is_some_and(|t| t.get(name).is_some())
+    };
+    // Increment 42: timer-floor window for the as_solve and Frobenius
+    // loops below — both ratios are pinned for the benchmark instances
+    // (inc41), so the measurements feed only s_wall and the reported
+    // measured factors.
+    if !pinned("ns_per_row_op") {
+        calibrate_row_ops(inst.r, calib);
     }
-    calib.ns_per_as_solve = Some(start.elapsed().as_nanos() as f64 / samples as f64);
-    std::hint::black_box(acc);
-    let start = Instant::now();
-    let mut acc = pts[0];
-    for _ in 0..samples {
-        acc = inst.fast.frobenius_k(acc, 1);
+    if !pinned("ns_per_as_solve") {
+        let samples = 512u64;
+        let cs: Vec<u64> = (0..1024).map(|_| rng.gen::<u64>() & inst.gf.mask).collect();
+        let start = Instant::now();
+        let mut acc = 0u64;
+        for i in 0..samples {
+            acc ^= inst
+                .artin_schreier
+                .solve(cs[(i % 1024) as usize])
+                .unwrap_or(1);
+        }
+        calib.ns_per_as_solve = Some(start.elapsed().as_nanos() as f64 / samples as f64);
+        std::hint::black_box(acc);
     }
-    calib.ns_per_frobenius = Some(start.elapsed().as_nanos() as f64 / samples as f64);
-    std::hint::black_box(acc);
-    calib.ns_per_word_xor = Some(calibrate_word_xor());
+    if !pinned("ns_per_frobenius") {
+        let samples = 512u64;
+        let start = Instant::now();
+        let mut acc = pts[0];
+        for _ in 0..samples {
+            acc = inst.fast.frobenius_k(acc, 1);
+        }
+        calib.ns_per_frobenius = Some(start.elapsed().as_nanos() as f64 / samples as f64);
+        std::hint::black_box(acc);
+    }
+    if !pinned("ns_per_word_xor") {
+        calib.ns_per_word_xor = Some(calibrate_word_xor());
+    }
 }
 
 /// Nanoseconds per pair of the `S₄` pairs-and-solve loop, measured on
@@ -8314,7 +8342,7 @@ pub fn run_char2_instance(inst: &BinaryInstance, cfg: &BoundaryConfig) -> Option
     let g = BinaryGroup(&inst.fast);
     let r = inst.r;
     let mut calib = Calibration::default();
-    calibrate_binary(inst, &mut calib);
+    calibrate_binary(inst, "char2", &mut calib);
     let l = inst.n.div_ceil(3);
     let basis: Vec<u64> = (0..l).map(|i| 1u64 << i).collect();
     let mut fb = binary_subspace_factor_base(inst, &basis);
@@ -8547,7 +8575,7 @@ pub fn run_koblitz_instance(inst: &BinaryInstance, cfg: &BoundaryConfig) -> Opti
     let r = inst.r;
     let n = inst.n;
     let mut calib = Calibration::default();
-    calibrate_binary(inst, &mut calib);
+    calibrate_binary(inst, "koblitz", &mut calib);
     let (mut frob, mut description) = choose_koblitz_base(inst, cfg.seed, cfg.max_table_points)?;
     // Which summand counts actually reach the subgroup from this base?
     // The cofactor-class test is the cheap necessary filter; the census
@@ -10733,7 +10761,7 @@ mod tests {
         eprintln!("table: {} entries in {:?}", table.entries, t.elapsed());
         let mut calib = Calibration::default();
         let t = Instant::now();
-        calibrate_binary(&inst, &mut calib);
+        calibrate_binary(&inst, "koblitz", &mut calib);
         eprintln!("calibration in {:?}: {:?}", t.elapsed(), calib);
         let mut ops = GroupOps::default();
         let d = 123 % inst.r;
