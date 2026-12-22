@@ -6,6 +6,7 @@ import hashlib
 import json
 import resource
 import subprocess
+import sys
 from array import array
 from datetime import datetime, timezone
 from pathlib import Path
@@ -185,7 +186,9 @@ def choose(p: int) -> dict:
         "root_table_entries": p,
         "root_table_fp_ops": {"M": 2 * p, "S": 2 * p, "A": 2 * p,
                               "I": 0},
-        "peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+        "peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (
+            1024 if sys.platform.startswith("linux") else 1
+        ),
     }
 
 
