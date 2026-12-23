@@ -94,11 +94,11 @@ pcc claims, benchmark rows or a review gate.
   1. Independent verifier sign-offs transitioning existing `PCC-*` claims from `unverified` to `verified`.
   2. Fixes for failing CI, prose lint, or `origin/main` parity/lock mismatches.
   3. Defect fixes within files already introduced by the PR.
-- **Unverified debt & blocker cap:** Never exceed **2 unverified `PCC-*` claims** on any branch (including drafts), and never push new research commits onto a branch while CI parity locks fail or Conductor claim checks are unreachable.
+- **Unverified debt & blocker cap:** Never exceed **2 unverified `PCC-*` claims** on any branch (including drafts), and never push new research commits onto a branch while CI parity locks fail.
 
 ### 4. Clean Halt Over Activity Padding
 
-- If no coordinate-input evaluator clears the control screen—or if Conductor/CI parity blocks edits—emit `STATUS: BLOCKED (<exact reason>)` and stop immediately. Never commit algebraic side-notes to demonstrate progress.
+- If no coordinate-input evaluator clears the control screen—or if CI parity blocks edits—emit `STATUS: BLOCKED (<exact reason>)` and stop immediately. Never commit algebraic side-notes to demonstrate progress.
 
 ### Enforcement
 
