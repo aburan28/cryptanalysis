@@ -290,6 +290,7 @@ pub mod s3_affine_projection;
 pub mod sat;
 pub mod sbox;
 pub mod semaev_corpus;
+pub mod semaev_cp_evaluator;
 pub mod semaev_decomp;
 pub mod semaev_decomp_parallel;
 pub mod semaev_higher;
