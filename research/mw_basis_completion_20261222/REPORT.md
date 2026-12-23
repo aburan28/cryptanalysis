@@ -1,8 +1,9 @@
 # Mordell–Weil basis completion with known-log reductions
 
-Status: exact rational-lift arithmetic and development controls are implemented. The frozen F67 panel is
-**unexecuted** because both required S3 checkpoint operations failed with HTTP 403. Every empirical statement is
-`[pcc:unverified]`. No novelty, sub-rho performance or general-recovery claim is made.
+Status: exact rational-lift arithmetic and development controls are implemented. Amendment 06 corrects the initial
+relation quotient: the initial residual counts below are superseded-instrument evidence, and the claimed
+target-bearing residual relation is withdrawn as negation closure. Corrected replay results are stated separately.
+Every empirical statement is `[pcc:unverified]`. No novelty, sub-rho performance or general-recovery claim is made.
 
 ## Construction and certificates
 
@@ -24,7 +25,7 @@ independently checked by the coordinate evaluator as `[d]G=Q`.
 Implementation: `suite/src/cryptanalysis/mw_basis_completion.rs`, CLI `ca-icx mw-basis-completion`, and controls in
 `suite/tests/icx.rs`. Protocol and four pre-frozen amendments are in this directory. `[pcc:unverified]`
 
-## Honest development outcome
+## Initial development outcome (classification superseded)
 
 Two invocations of the separate public development instance `E/F7:y^2=x^3+3`, order 13, `G=(1,2)`, completed all
 12 coordinate targets with zero errors and byte-identical JSON. SHA-256 for both reports is
@@ -44,11 +45,11 @@ ca-icx SHA-256 is `8b55f01239ca1f2663840de5f10050619bec723885aa77a1522ed4fb58868
 | Errors / resource-limit hits | 0 / 0 |
 | Total diagnostic work | 7,784 |
 
-At `d=3` and `d=8`, three residual relations each have zero target coefficient; their rank-two auxiliary systems
-leave `d` free. At `d=10`, the exact residual relation has coefficient vector `[1,-1,1,-1]` in `(G~,Q~,P~_2,P~_3)`.
-Its target coefficient is invertible, but two auxiliary logarithms appear and the complete system has rank one, so
-recovery is correctly refused. This is a certified non-tautological global-relation observation, not an ECDLP solve.
-`[pcc:unverified]`
+The initial instrument reported three residual relations each at `d=3,8` and a target-bearing residual relation at
+`d=10`. Exact negation review later showed that the three representatives at each of `d=3,8` share one quotient
+class, while the `d=10` relation is entirely negation closure. The target-bearing non-tautological interpretation is
+therefore **withdrawn**. The original scalar refusal and replay results remain valid; corrected quotient counts are
+reported below after replay. `[pcc:unverified]`
 
 Work comprises 4 setup checks, 64 global-curve checks, 88 coordinate reductions, 96 rational-`x` evaluations, 96
 square tests, 184 global group operations, 260 height duplications, 76 height pairings, 24 basis solves, 20 rational
@@ -60,15 +61,18 @@ The planted `H=2G`, `T=3G` and `T-G-H` relations, 5077.a1 no-small-relation cont
 control and forced-target controls are implementation qualification only. They are never counted as honest search
 results. `[pcc:unverified]`
 
-## Frozen F67 execution status
+## Original frozen F67 execution (superseded classifier)
 
-| Invocation | Status | Reason |
-| --- | --- | --- |
-| F67 run 1 | **unexecuted** | `CHECKPOINT_TRANSPORT=s3 scripts/checkpoint.sh push` returned HTTP 403 |
-| F67 run 2 | **unexecuted** | `scripts/checkpoint.sh gate` returned HTTP 403 on the same S3 route |
+S3 checkpoint push and gate initially failed with HTTP 403, so the panel remained unexecuted during the F7-only
+stage. Amendment 05 later authorized the documented Git fallback. Git push and gate succeeded at snapshot
+`20261223T012136Z-6da3e4e4799a`, checkpoint commit `e062efe707fa5252a548cbc073305c2d10bad988`. Both original F67
+invocations then ran and were byte-identical with SHA-256
+`3d1f20400c26e2cfe685f181724613ceea54529c970705ae2d93608b03a180b4`. `[pcc:unverified]`
 
-No Git checkpoint fallback, `CHECKPOINT_SKIP`, or other admission bypass was used. The all-target F67 relation
-count, recovery count and cost are therefore unknown, not zero. `[pcc:unverified]`
+Each original run stopped after 3/52 targets at the 300-second cap with `resource_limit_exceeded=true`,
+`complete=false`, one forced replayed recovery, zero honest positives and 2,513 diagnostic operations. The other 49
+targets are unresolved. Their two residual-classified relations were subsequently identified as negation closure
+and are withdrawn; corrected runs are reported separately. `[pcc:unverified]`
 
 ## Qualification and evidence
 

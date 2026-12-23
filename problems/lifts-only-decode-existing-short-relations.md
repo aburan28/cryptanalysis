@@ -163,11 +163,9 @@ rho would remain to be measured.
   `[pcc:unverified]`
 - **2026-12-22 MW basis completion:** PR #3388 implements a target-dependent rational short-Weierstrass lift,
   bounded additional rational points, numerical height-pairing proposals, exact global certificates and full
-  auxiliary-log RREF. Two byte-identical F7 development reports certify19 relations, including7 residual. At d=10
-  a residual relation has invertible target coefficient -1 but two undetermined auxiliary logarithms and rank1;
-  at d=3/8 all six other residual relations are target-free. Non-forced recoveries are0; only forced Q=+/-G
-  recoveries replay. Total development work is7,784 diagnostic operations. This is a non-tautological relation
-  observation with insufficient independent known-log relations, not a solve or absence proof. The frozen F67
-  panel remains unexecuted because S3 checkpoint push and gate both returned HTTP403. Full canonical-height
-  intervals, MW descent/saturation and a charged useful-lift construction remain open.
-  `[pcc:unverified]`
+  auxiliary-log RREF. The initial F7 and F67 residual-relation classifications were withdrawn after exact review
+  showed negation-closure representatives and duplicate quotient classes. Amendment 06 replaces them with exact
+  rational negation/line/conic quotienting and projective residual deduplication; corrected replay counts are
+  reported separately. Both original F67 reports stopped at3/52 targets under the300-second cap with one forced
+  replayed recovery and zero honest positives, leaving the other49 targets unresolved. Full canonical-height
+  intervals, MW descent/saturation and a charged useful-lift construction remain open. `[pcc:unverified]`

@@ -108,6 +108,7 @@ impl MwWork {
 pub struct MwRelation {
     pub source: String,
     pub coefficients: Vec<i64>,
+    pub quotient_coefficients: Vec<String>,
     pub classification: String,
     pub residual: bool,
     pub target_coefficient: String,
@@ -746,7 +747,7 @@ fn enumerate_points(
     Ok(points)
 }
 
-fn classify_relation(coefficients: &[i64], points: &[RationalPoint]) -> String {
+fn direct_relation_classification(coefficients: &[i64], points: &[RationalPoint]) -> String {
     let support = coefficients
         .iter()
         .enumerate()
@@ -779,6 +780,118 @@ fn classify_relation(coefficients: &[i64], points: &[RationalPoint]) -> String {
         return "conic".into();
     }
     "residual".into()
+}
+
+fn exact_rref(mut rows: Vec<Vec<BigRational>>, columns: usize) -> Vec<Vec<BigRational>> {
+    let mut rank = 0usize;
+    for column in 0..columns {
+        let Some(pivot) = (rank..rows.len()).find(|&row| !rows[row][column].is_zero()) else {
+            continue;
+        };
+        rows.swap(rank, pivot);
+        let divisor = rows[rank][column].clone();
+        for entry in &mut rows[rank][column..] {
+            *entry /= &divisor;
+        }
+        let pivot_row = rows[rank].clone();
+        for row in 0..rows.len() {
+            if row == rank || rows[row][column].is_zero() {
+                continue;
+            }
+            let factor = rows[row][column].clone();
+            for entry in column..columns {
+                rows[row][entry] -= &factor * &pivot_row[entry];
+            }
+        }
+        rank += 1;
+    }
+    rows.truncate(rank);
+    rows
+}
+
+fn relation_rationals(coefficients: &[i64]) -> Vec<BigRational> {
+    coefficients
+        .iter()
+        .map(|&value| BigRational::from_integer(BigInt::from(value)))
+        .collect()
+}
+
+fn tautology_basis(
+    curve: &RationalCurve,
+    points: &[RationalPoint],
+    certified: &[Vec<i64>],
+    work: &mut MwWork,
+) -> Result<Vec<Vec<BigRational>>, String> {
+    let mut rows = Vec::new();
+    for left in 0..points.len() {
+        for right in left + 1..points.len() {
+            if points[left] == curve.negate(&points[right]) {
+                let mut row = vec![BigRational::zero(); points.len()];
+                row[left] = BigRational::one();
+                row[right] = BigRational::one();
+                rows.push(row);
+            }
+        }
+    }
+    for first in 0..points.len() {
+        for second in first + 1..points.len() {
+            for third in second + 1..points.len() {
+                for (sign_first, sign_second, sign_third) in
+                    [(1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1)]
+                {
+                    let signs = [sign_first, sign_second, sign_third];
+                    let selected = [&points[first], &points[second], &points[third]];
+                    let signed = selected
+                        .iter()
+                        .zip(signs)
+                        .map(|(point, sign)| curve.scalar_mul(sign, point, work))
+                        .collect::<Result<Vec<_>, _>>()?;
+                    work.rational_cert_checks += 1;
+                    if !curve.relation_is_zero(&[1, 1, 1], &signed, work)? {
+                        continue;
+                    }
+                    let mut row = vec![BigRational::zero(); points.len()];
+                    row[first] = BigRational::from_integer(BigInt::from(sign_first));
+                    row[second] = BigRational::from_integer(BigInt::from(sign_second));
+                    row[third] = BigRational::from_integer(BigInt::from(sign_third));
+                    rows.push(row);
+                }
+            }
+        }
+    }
+    for coefficients in certified {
+        let positive = coefficients.iter().all(|&value| value >= 0);
+        let degree = coefficients
+            .iter()
+            .map(|value| value.unsigned_abs())
+            .sum::<u64>();
+        if positive && degree == 6 {
+            rows.push(relation_rationals(coefficients));
+        }
+    }
+    Ok(exact_rref(rows, points.len()))
+}
+
+fn reduce_modulo_tautologies(coefficients: &[i64], basis: &[Vec<BigRational>]) -> Vec<BigRational> {
+    let mut reduced = relation_rationals(coefficients);
+    for row in basis {
+        let Some(pivot) = row.iter().position(|entry| !entry.is_zero()) else {
+            continue;
+        };
+        if reduced[pivot].is_zero() {
+            continue;
+        }
+        let factor = reduced[pivot].clone();
+        for (entry, basis_entry) in reduced.iter_mut().zip(row) {
+            *entry -= &factor * basis_entry;
+        }
+    }
+    if let Some(first) = reduced.iter().find(|entry| !entry.is_zero()).cloned() {
+        for entry in &mut reduced {
+            *entry /= &first;
+        }
+    }
+    reduced
 }
 
 fn reduce_rational(value: &BigRational, modulus: &BigInt) -> Result<BigInt, String> {
@@ -1118,7 +1231,13 @@ fn analyze_target(
             .map(|relation| relation.fixed_flex_scalars),
     );
 
+    let canonical_exact = exact
+        .iter()
+        .filter_map(|coefficients| canonicalize_relation(coefficients.clone()))
+        .collect::<Vec<_>>();
+    let tautologies = tautology_basis(&curve, &points, &canonical_exact, &mut work)?;
     let mut seen = HashSet::new();
+    let mut seen_residual = HashSet::new();
     let mut relations = Vec::new();
     for (source_name, coefficients) in exact.iter().enumerate().map(|(index, coefficients)| {
         if index < proposals.iter().filter(|proposal| proposal.exact).count() {
@@ -1138,12 +1257,23 @@ fn analyze_target(
             return Err("exact global relation replay failed".into());
         }
         work.relation_classifications += 1;
-        let classification = classify_relation(&canonical, &points);
-        let residual = classification == "residual";
+        let direct_classification = direct_relation_classification(&canonical, &points);
+        let quotient = reduce_modulo_tautologies(&canonical, &tautologies);
+        let quotient_is_zero = quotient.iter().all(Zero::is_zero);
+        let residual = direct_classification == "residual" && !quotient_is_zero;
+        if residual && !seen_residual.insert(quotient.clone()) {
+            continue;
+        }
+        let classification = if direct_classification == "residual" && quotient_is_zero {
+            "known-sum-closure".into()
+        } else {
+            direct_classification
+        };
         relations.push(MwRelation {
             source: source_name.to_string(),
             target_coefficient: canonical[1].to_string(),
             auxiliary_coefficients: canonical[2..].to_vec(),
+            quotient_coefficients: quotient.iter().map(ToString::to_string).collect(),
             coefficients: canonical,
             classification,
             residual,
@@ -1408,12 +1538,33 @@ mod tests {
     }
 
     #[test]
+    fn exact_tautology_quotient_collapses_negation_closure_and_scales_residuals() {
+        let curve = RationalCurve::new(rational(3), rational(5)).unwrap();
+        let points = vec![point(1, 3), point(4, -9), point(1, -3), point(4, 9)];
+        let certified = vec![vec![1, 1, 1, 1], vec![1, -1, 1, -1]];
+        let mut work = MwWork::default();
+        let basis = tautology_basis(&curve, &points, &certified, &mut work).unwrap();
+        for relation in &certified {
+            let quotient = reduce_modulo_tautologies(relation, &basis);
+            assert!(quotient.iter().all(Zero::is_zero), "{quotient:?}");
+        }
+        let residual_curve = RationalCurve::new(rational(-7), rational(10)).unwrap();
+        let residual_points = vec![point(1, 2), point(2, 2), point(-1, 4), point(-1, -4)];
+        let residual_basis = tautology_basis(&residual_curve, &residual_points, &[], &mut work).unwrap();
+        let first = reduce_modulo_tautologies(&[2, 0, 1, 0], &residual_basis);
+        let second = reduce_modulo_tautologies(&[4, 0, -1, -3], &residual_basis);
+        assert_eq!(first, second);
+        assert!(first.iter().any(|entry| !entry.is_zero()));
+    }
+
+    #[test]
     fn unknown_auxiliary_logarithm_requires_a_determining_relation() {
         let mut work = MwWork::default();
         let order = BigInt::from(53);
         let relation = MwRelation {
             source: "test".into(),
             coefficients: vec![2, 3, 4],
+            quotient_coefficients: Vec::new(),
             classification: "residual".into(),
             residual: true,
             target_coefficient: "3".into(),
@@ -1435,6 +1586,7 @@ mod tests {
         let first = MwRelation {
             source: "test".into(),
             coefficients: vec![2, 3, 4],
+            quotient_coefficients: Vec::new(),
             classification: "residual".into(),
             residual: true,
             target_coefficient: "3".into(),
@@ -1443,6 +1595,7 @@ mod tests {
         let second = MwRelation {
             source: "test".into(),
             coefficients: vec![1, 0, 1],
+            quotient_coefficients: Vec::new(),
             classification: "residual".into(),
             residual: true,
             target_coefficient: "0".into(),
