@@ -2493,6 +2493,24 @@ fn greedy_diff_search(
     if sfs { eprintln!("  Semi-free-start: randomizing IV"); }
     let mut best_iv = IV;
 
+    // PHASE2=1 — two-phase cancellation: at step 11, inject ΔW[11] = -σ₀_add(ΔW[3])
+    // so that expansion at step 18 is cancelled (ΔW[18] = ΔW[11] + σ₀_add(ΔW[3]) = 0)
+    let phase2 = std::env::var("PHASE2").ok().map(|s| s == "1").unwrap_or(false);
+    if phase2 { eprintln!("  Two-phase: inject at step 11 for expansion cancellation"); }
+
+    // DUAL_INJECT=step:bitmask — second injection point, XOR bitmask applied at given step
+    let dual_inject: Option<(usize, u32)> = std::env::var("DUAL_INJECT").ok().and_then(|s| {
+        let parts: Vec<&str> = s.split(':').collect();
+        if parts.len() == 2 {
+            let step: usize = parts[0].parse().ok()?;
+            let mask: u32 = u32::from_str_radix(parts[1].trim_start_matches("0x"), 16).ok()?;
+            Some((step, mask))
+        } else { None }
+    });
+    if let Some((s, m)) = dual_inject {
+        eprintln!("  Dual inject: step {s} mask {m:#010x}");
+    }
+
     while trials < max_trials && start.elapsed() < time_limit {
         let mut msg1 = [0u32; 16];
         for w in &mut msg1 { *w = rng.r#gen(); }
@@ -2516,8 +2534,16 @@ fn greedy_diff_search(
         for t in 0..16.min(r) {
             let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
 
+            let is_dual = dual_inject.map(|(s, _)| s == t).unwrap_or(false);
             if t == inject_step {
                 msg2[t] = msg1[t] ^ (1u32 << inject_bit);
+            } else if is_dual {
+                msg2[t] = msg1[t] ^ dual_inject.unwrap().1;
+            } else if phase2 && t == 11 && a1 == a2 && e1 == e2 {
+                // Two-phase: inject ΔW[11] = -σ₀_add(ΔW[3]) to cancel expansion at step 18
+                let sigma0_add = small_sigma0(msg2[inject_step]).wrapping_sub(small_sigma0(msg1[inject_step]));
+                let cancel_delta = (0u32).wrapping_sub(sigma0_add);
+                msg2[11] = msg1[11].wrapping_add(cancel_delta);
             } else if frozen_set[t] || (a1 == a2 && e1 == e2) {
                 // Frozen word or states identical — keep msg2[t] = msg1[t]
                 msg2[t] = msg1[t];
@@ -2618,7 +2644,7 @@ fn greedy_diff_search(
         a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
     }
 
-    json!({
+    let mut result = json!({
         "status": "no_collision",
         "r": r, "trials": trials,
         "time_s": start.elapsed().as_secs_f64(),
@@ -2626,7 +2652,14 @@ fn greedy_diff_search(
         "mean_dist": dist_sum as f64 / trials.max(1) as f64,
         "active_head_words": active_words,
         "step_diffs": step_diffs,
-    })
+        "msg1": best_msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+        "msg2": best_msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+    });
+    if sfs {
+        result["iv"] = json!(best_iv.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>());
+        result["sfs"] = json!(true);
+    }
+    result
 }
 
 /// Exhaustive injection greedy: for each random msg1, try ALL 512 (step, bit)
