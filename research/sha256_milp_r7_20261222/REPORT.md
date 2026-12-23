@@ -438,29 +438,68 @@ differences.
    it marks where expansion-word differences become unavoidable and
    propagate enough state difference to activate many carry positions.
 
+### Critical finding: SAT collisions bypass XOR-linear weight
+
+The CaDiCaL SAT solver finds R=16 collisions in 0.1s with the free
+(unpinned) search. Analysis of the solution:
+
+| Property | XOR-linear kernel | SAT-found collision |
+|----------|-------------------|---------------------|
+| Active msg words | 6 | 8 |
+| Message diff hw | 27 | 48 |
+| Output-only xdp+ | 6 | 324 |
+| Full xdp+ weight | 92 | 1046 |
+| Boundary hw | 0 | **124** |
+| Expansion kernel? | Yes | **No** (ΔW[16]≠0) |
+| Time to solve | N/A (brute force 2^92) | 0.1s |
+
+The SAT-found collision has XOR-linear boundary hw=124 — the XOR-linear
+prediction is completely wrong for this differential. The SAT solver
+exploits **carry cancellations**: nonlinear effects in the actual carry
+chains that make the collision hold despite the high XOR-linear weight.
+
+Implications:
+- XOR-linear kernel weight is a loose lower bound, not the true collision cost
+- The SAT solver finds paths where carry differences in opposite directions
+  cancel each other, which the xdp+ weight model cannot capture
+- For R=19+, the approach should combine MILP-guided trails with SAT-based
+  instantiation, not minimize XOR-linear weight alone
+- Added `--pin-xor-diff` to the SAT builder for kernel-constrained search
+
+### SAT collision search results
+
+| R | Free search | Kernel-pinned | Time |
+|---|-------------|---------------|------|
+| 16 | SAT (0.1s) | TIMEOUT (300s) | — |
+| 17 | SAT (2.7s) | — | — |
+| 18 | SAT (58s) | — | — |
+| 19 | TIMEOUT (600s) | — | — |
+
+R=19 is the SAT frontier.
+
 ## Next steps (round 8)
 
-1. **Message modification for R=16/17**: With weight 92 concentrated in
-   3 steps (1, 2, 5), and all 16 message words free (no expansion),
-   message modification can control most T1-chain carry conditions.
-   Steps 0, 3-4, 6-15 have zero weight. The 92 conditions are all in the
-   free-message range, so the effective weight after modification could
-   be very low (0-20 bits). This is the most promising path to a first
-   collision.
+1. **R=19 SAT collision**: The free SAT search times out at 600s.
+   Strategies: (a) longer timeout or multiple seeds, (b) guided SAT
+   with MILP-derived partial trails, (c) reduced dead zone
+   (live_from/dead_from), (d) the Gong et al. MILP+SAT+message-
+   modification pipeline.
 
-2. **Full carry-chain MILP (all 7 additions)**: Extend the model to track
+2. **Signed (additive) differential trails**: The key to progress is
+   modeling additive differences Δ = M' - M (not XOR). The carry-chain
+   analysis shows that XOR weight is a poor proxy for actual collision
+   difficulty because carry cancellations dominate. A signed MILP model
+   would directly optimize for trails where carry cancellations help.
+
+3. **Full carry-chain MILP (all 7 additions)**: Extend the model to track
    carries through ALL additions, not just the 2 output ones. This would
    give the true minimum xdp+ weight for R=18+ and might reveal non-XOR-
    linear trails with significantly lower weight than 478.
 
-3. **Non-XOR-linear (signed) differential trails**: The XOR-linear
-   approximation gives one trail per kernel message. Signed-difference
-   models (Δ ∈ {-1,0,+1} per bit) can find trails where Ch and Maj
-   behavior creates cancellations that XOR-linear analysis misses.
-
-4. **Hybrid MILP-SAT**: Use the carry-chain trail to generate partial
-   assignments (fix state bits along the high-probability path) and
-   reduce the SAT search space for R≥18.
+4. **Semi-free-start for R=24+**: The GF(2) rank=256 result means perfect
+   XOR-linear SFS collisions exist for R=16-24. These have zero XOR-linear
+   weight, so the actual collision cost depends entirely on carry cancellations.
+   SAT with SFS mode could potentially find R=24+ collisions.
 
 ## Files
 

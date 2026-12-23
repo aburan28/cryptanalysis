@@ -432,6 +432,10 @@ pub struct TrailSpec {
     /// Round 6, stage 2: pin the modular head difference, `M2_w = M1_w + δ_w`
     /// for listed words and `M2_w = M1_w` for the rest.
     pub pin_diff: Option<std::collections::BTreeMap<usize, u32>>,
+    /// Round 7: pin the XOR head difference, `M2_w = M1_w ⊕ δ_w`
+    /// for listed words and `M2_w = M1_w` for the rest. Encodes as unit
+    /// clauses on the per-bit XOR of the two message copies.
+    pub pin_xor_diff: Option<std::collections::BTreeMap<usize, u32>>,
 }
 
 impl TrailSpec {
@@ -447,6 +451,7 @@ impl TrailSpec {
             diff_words: None,
             expansion_only: false,
             pin_diff: None,
+            pin_xor_diff: None,
         }
     }
     pub fn target_label(&self) -> &'static str {
@@ -558,6 +563,24 @@ pub fn build(spec: &TrailSpec) -> Result<Instance> {
                     cnf.eq(&shifted, &c2.msg[w]);
                 }
                 None => cnf.eq(&c1.msg[w], &c2.msg[w]),
+            }
+        }
+    }
+    if let Some(pin) = &spec.pin_xor_diff {
+        for w in 0..c1.msg.len().min(16) {
+            let delta = pin.get(&w).copied().unwrap_or(0);
+            for i in 0..32 {
+                let p = c1.msg[w][i];
+                let q = c2.msg[w][i];
+                if (delta >> i) & 1 == 1 {
+                    // p ≠ q: (p ∨ q) ∧ (¬p ∨ ¬q)
+                    cnf.clauses.push(vec![p, q]);
+                    cnf.clauses.push(vec![-p, -q]);
+                } else {
+                    // p = q: (¬p ∨ q) ∧ (p ∨ ¬q)
+                    cnf.clauses.push(vec![-p, q]);
+                    cnf.clauses.push(vec![p, -q]);
+                }
             }
         }
     }
@@ -850,6 +873,9 @@ pub struct Sha2TrailArgs {
     /// Round 6 stage 2: pin the modular head difference, e.g. "0:0x80000000,1:0x11002000" (unlisted words equal).
     #[arg(long, value_name = "W:HEX,...")]
     pub pin_diff: Option<String>,
+    /// Round 7: pin the XOR head difference (M2 = M1 ⊕ Δ), e.g. "0:0x80000000,1:0x22140240" (unlisted words equal).
+    #[arg(long, value_name = "W:HEX,...", conflicts_with = "pin_diff")]
+    pub pin_xor_diff: Option<String>,
     /// Clause-order seed (permutes clause order only). Overridden by the manifest-derived seed when --manifest-* are given.
     #[arg(long, default_value_t = 0)]
     pub seed: u64,
@@ -921,6 +947,10 @@ impl Sha2TrailArgs {
             None => None,
             Some(s) => Some(parse_pin(s)?),
         };
+        let pin_xor_diff = match &self.pin_xor_diff {
+            None => None,
+            Some(s) => Some(parse_pin(s)?),
+        };
         Ok(TrailSpec {
             r: self.steps,
             live_from: self.live_from,
@@ -931,6 +961,7 @@ impl Sha2TrailArgs {
             diff_words,
             expansion_only: self.expansion_only,
             pin_diff,
+            pin_xor_diff,
         })
     }
     pub fn seed(&self) -> Result<u64> {
@@ -965,6 +996,7 @@ pub fn run_cli(args: &Sha2TrailArgs) -> Result<Value> {
         "zero_expanded": spec.zero_expanded,
         "expansion_only": spec.expansion_only,
         "pin_diff": spec.pin_diff.as_ref().map(|m| m.iter().map(|(w, d)| format!("{w}:{d:#010x}")).collect::<Vec<_>>()),
+        "pin_xor_diff": spec.pin_xor_diff.as_ref().map(|m| m.iter().map(|(w, d)| format!("{w}:{d:#010x}")).collect::<Vec<_>>()),
         "diff_words_allowed": spec.diff_words.as_ref().map(|s| s.iter().copied().collect::<Vec<_>>()),
         "seed": seed,
         "seed_source": if args.manifest_master.is_some() { "manifest-derived" } else { "--seed" },
