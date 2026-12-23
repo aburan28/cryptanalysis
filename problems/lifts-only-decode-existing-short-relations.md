@@ -169,3 +169,10 @@ rho would remain to be measured.
   reported separately. Both original F67 reports stopped at3/52 targets under the300-second cap with one forced
   replayed recovery and zero honest positives, leaving the other49 targets unresolved. Full canonical-height
   intervals, MW descent/saturation and a charged useful-lift construction remain open. `[pcc:unverified]`
+- **2026-12-22 corrected quotient replay:** the exact-quotient F7 panel completed all12 targets twice byte-
+  identically, retaining15 relations with exactly2 residual classes. Both residuals are target-free at d=3/8;
+  the d=10 candidate is known-sum closure. Non-forced recoveries are0 and corrected work is8,640 diagnostic
+  operations. Two byte-identical corrected F67 runs each reached5/52 targets before the300-second cap, retained55
+  relations entirely explained by negation/lines/conics/known sums, and had zero residual classes and zero
+  non-forced recoveries. Their work is6,756 diagnostic operations; the remaining47 targets are unresolved.
+  `[pcc:unverified]`

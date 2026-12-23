@@ -17,13 +17,14 @@ pairing Gram matrix by eight exact `x(2P)` duplication steps, and greedily propo
 completion. Continued-fraction proposals and relations from the existing modular-kernel/LLL path are accepted only
 after exact rational group replay. Heights do not certify independence or a full MW basis.
 
-Relations are classified as negation, line/known group sum, effective conic, torsion or residual. Only residual
-relations enter the modular system. Every auxiliary point has a distinct unknown reduction logarithm. Exact RREF
-must determine the target and every auxiliary simultaneously; otherwise recovery is refused. Every candidate is
-independently checked by the coordinate evaluator as `[d]G=Q`.
+Relations are reduced modulo an exact rational RREF basis of negations, signed lines and certified conics. Zero
+quotients are classified as tautology closure; nonzero residual classes are projectively canonicalized and
+deduplicated. Only those residuals enter the modular system. Every auxiliary point has a distinct unknown reduction
+logarithm. Exact RREF must determine the target and every auxiliary simultaneously; otherwise recovery is refused.
+Every candidate is independently checked by the coordinate evaluator as `[d]G=Q`.
 
 Implementation: `suite/src/cryptanalysis/mw_basis_completion.rs`, CLI `ca-icx mw-basis-completion`, and controls in
-`suite/tests/icx.rs`. Protocol and four pre-frozen amendments are in this directory. `[pcc:unverified]`
+`suite/tests/icx.rs`. Protocol and six amendments are in this directory. `[pcc:unverified]`
 
 ## Initial development outcome (classification superseded)
 
@@ -61,6 +62,34 @@ The planted `H=2G`, `T=3G` and `T-G-H` relations, 5077.a1 no-small-relation cont
 control and forced-target controls are implementation qualification only. They are never counted as honest search
 results. `[pcc:unverified]`
 
+## Corrected honest development outcome
+
+The corrected F7 pair covered all 12 coordinate targets with zero errors and byte-identical JSON SHA-256
+`998cd021d25c473dc32433ed4ff3c7fabeba98cf44cdf95929aeb90a499edf87`; both stderr files are empty. Corrected
+ca-icx SHA-256 is `08ffad3abe09f67079688448005da30c7d03b6675c74061a111d6df9cde89cbe`, bound to source commit
+`62787dd3e4`. `[pcc:unverified]`
+
+| Corrected F7 observable | Exact result |
+| --- | ---: |
+| Coordinate targets / forced cases | 12 / 2 |
+| Retained relations after exact quotient deduplication | 15 |
+| Negation / conic / known-sum closure / residual | 10 / 2 / 1 / 2 |
+| Residuals with nonzero target coefficient | 0 |
+| Verified recoveries | 2, exactly forced `d=1,12` |
+| Non-forced honest positives / errors / resource hits | 0 / 0 / 0 |
+| Total diagnostic work | 8,640 |
+
+The only residual classes occur at `d=3` and `d=8`. Each has original coefficient vector `[2,0,1,0]`, quotient
+vector `[1,0,0,-1/2]`, target coefficient zero and modular rank one. Thus no residual relation determines the target,
+and no non-forced recovery occurs. The earlier `d=10` candidate is correctly classified as known-sum closure.
+`[pcc:unverified]`
+
+Corrected work comprises 4 setup checks, 64 global-curve checks, 88 coordinate reductions, 96 rational-`x`
+evaluations, 96 square tests, 976 global group operations, 260 height duplications, 76 height pairings, 24 basis
+solves, 20 rational reconstructions, 6,434 auxiliary-curve group operations, 10 LLL calls, 132 rational
+certificates, 19 classifications, 6 modular RREF operations, 329 source group operations and 6 replay group
+operations. The unweighted total is 8,640. `[pcc:unverified]`
+
 ## Original frozen F67 execution (superseded classifier)
 
 S3 checkpoint push and gate initially failed with HTTP 403, so the panel remained unexecuted during the F7-only
@@ -74,9 +103,27 @@ Each original run stopped after 3/52 targets at the 300-second cap with `resourc
 targets are unresolved. Their two residual-classified relations were subsequently identified as negation closure
 and are withdrawn; corrected runs are reported separately. `[pcc:unverified]`
 
+## Corrected F67 replay (resource-limited)
+
+The corrected pair used Git checkpoint snapshot `20261223T020156Z-62787dd3e431`, with a second pre-run snapshot at
+`20261223T020803Z-62787dd3e431`. Both invocations completed their resource-limited prefixes and were byte-identical
+with SHA-256 `ba1eb5821c3d4dc7003b7b6a266236aed4df936d5ed4392c2c79c57d3c4f5f45`; both stderr files are empty.
+`[pcc:unverified]`
+
+Each run reached 5/52 targets before the 300-second cap with `resource_limit_exceeded=true`, `complete=false`, zero
+residual relations, one forced replayed recovery and zero non-forced honest positives. It retained 55 relations:
+6 negation, 6 line/known-sum, 6 conic and 37 known-sum closure. The remaining 47 targets are unresolved; this is a
+bounded-prefix result and not an absence statement. `[pcc:unverified]`
+
+Corrected F67 work was 6,756 operations: 4 setup checks, 26 global-curve checks, 40 coordinate reductions, 184
+rational-`x` evaluations, 184 square tests, 1,609 global group operations, 296 height duplications, 43 pairings, 12
+basis solves, 13 reconstructions, 3,853 auxiliary-curve group operations, 4 LLL calls, 221 rational certificates,
+55 classifications, 0 modular RREF operations, 211 source group operations and 1 replay group operation.
+`[pcc:unverified]`
+
 ## Qualification and evidence
 
-- `cargo test --release --lib mw_basis_completion`: 4/4 passed.
+- `cargo test --release --lib mw_basis_completion`: 5/5 passed after the exact tautology-quotient correction.
 - `cargo test --release --lib xedni_solver`: 13/13 passed.
 - `cargo test --release --lib prime_relation_hilbert`: 2/2 passed.
 - `cargo test --release --test icx mw_basis_completion`: 1/1 passed.
@@ -86,15 +133,18 @@ and are withdrawn; corrected runs are reported separately. `[pcc:unverified]`
   module is rustfmt-clean; unrelated formatter churn was reverted.
 - Prose lint and `git diff --check` are run on the final documents.
 
-`[pcc:unverified]` Raw development reports and qualification logs are under `raw/development-p7/` and
-`raw/qualification/` with artifact-store manifests. All 10 entries passed remote verification with zero problems. Reproduce the development arm with:
+`[pcc:unverified]` Original and corrected development reports are under `raw/development-p7/`,
+`raw/development-p7-corrected/`, `raw/frozen-p67/` and `raw/frozen-p67-corrected/`; qualification logs are under
+`raw/qualification/`. All 26 artifact entries passed remote verification with zero problems. Reproduce the development
+arm with:
 
 ```sh
 suite/target/release/ca-icx mw-basis-completion \
   --input suite/tests/fixtures/mw_basis_control_p7.json --json
 ```
 
-The frozen F67 command is documented in `PROTOCOL.md` but was not executed. `[pcc:unverified]`
+The frozen F67 command in `PROTOCOL.md` was executed in both the original and corrected panels described above.
+`[pcc:unverified]`
 
 ## Precise missing capabilities
 
@@ -108,8 +158,8 @@ A certified MW basis requires more than this instrument provides:
    `[pcc:unverified]`
 
 The bounded rational-`x` box and coefficient-bounded LLL search cannot prove relation absence. Zero non-forced
-recovery is limited to the exact synthetic development input and bounds. Restored S3 checkpoint access is separately required
-before the frozen F67 runs may start. `[pcc:unverified]`
+recovery is limited to the exact synthetic inputs and bounds. The 47 unevaluated F67 targets remain resource-blocked,
+and a complete certified MW basis remains unavailable. `[pcc:unverified]`
 
 ## Sources and graphs
 

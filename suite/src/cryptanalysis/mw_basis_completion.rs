@@ -1550,7 +1550,8 @@ mod tests {
         }
         let residual_curve = RationalCurve::new(rational(-7), rational(10)).unwrap();
         let residual_points = vec![point(1, 2), point(2, 2), point(-1, 4), point(-1, -4)];
-        let residual_basis = tautology_basis(&residual_curve, &residual_points, &[], &mut work).unwrap();
+        let residual_basis =
+            tautology_basis(&residual_curve, &residual_points, &[], &mut work).unwrap();
         let first = reduce_modulo_tautologies(&[2, 0, 1, 0], &residual_basis);
         let second = reduce_modulo_tautologies(&[4, 0, -1, -3], &residual_basis);
         assert_eq!(first, second);
