@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect width="1400" height="900" fill="#f8fafc"/>
+  <style>
+    .title { font: 700 30px sans-serif; fill: #0f172a; }
+    .head { font: 700 20px sans-serif; fill: #0f172a; }
+    .body { font: 16px sans-serif; fill: #1e293b; }
+    .small { font: 14px sans-serif; fill: #334155; }
+    .box { fill: #ffffff; stroke: #64748b; stroke-width: 2; rx: 12; }
+    .exact { fill: #ecfdf5; stroke: #059669; }
+    .numeric { fill: #eff6ff; stroke: #2563eb; }
+    .blocked { fill: #fef2f2; stroke: #dc2626; }
+    .arrow { stroke: #475569; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+  <text x="55" y="58" class="title">Mordell–Weil basis completion with known-log reductions</text>
+  <text x="55" y="88" class="body">Finite exact-arithmetic control • PR #3388 • source 77fed434ff</text>
+
+  <rect x="55" y="125" width="205" height="105" class="box"/>
+  <text x="75" y="158" class="head">Coordinate target</text>
+  <text x="75" y="187" class="body">Q = (x,y) only</text>
+  <text x="75" y="211" class="small">scalar stays evaluator-side</text>
+  <rect x="305" y="125" width="245" height="105" class="box"/>
+  <text x="325" y="158" class="head">Global lift over Q</text>
+  <text x="325" y="187" class="body">E_Q through G~ and Q~</text>
+  <text x="325" y="211" class="small">bounded rational-point search</text>
+  <rect x="595" y="110" width="280" height="135" class="box numeric"/>
+  <text x="615" y="143" class="head">Relation proposals</text>
+  <text x="615" y="172" class="body">height-pairing Gram matrix</text>
+  <text x="615" y="196" class="body">+ modular-kernel / LLL</text>
+  <text x="615" y="222" class="small">numerical heights are not certificates</text>
+  <rect x="920" y="125" width="210" height="105" class="box exact"/>
+  <text x="940" y="158" class="head">Exact certificates</text>
+  <text x="940" y="187" class="body">global sum = O over Q</text>
+  <text x="940" y="211" class="small">quotient tautologies</text>
+  <rect x="1170" y="110" width="185" height="135" class="box exact"/>
+  <text x="1190" y="143" class="head">Reduction</text>
+  <text x="1190" y="172" class="body">full auxiliary</text>
+  <text x="1190" y="196" class="body">RREF rank</text>
+  <text x="1190" y="222" class="small">then [d]G = Q</text>
+  <path d="M260 177 H305" class="arrow"/><path d="M550 177 H595" class="arrow"/>
+  <path d="M875 177 H920" class="arrow"/><path d="M1130 177 H1170" class="arrow"/>
+
+  <rect x="55" y="300" width="615" height="300" class="box exact"/>
+  <text x="80" y="340" class="head">Honest F7 development arm (two byte-identical runs)</text>
+  <text x="80" y="382" class="body">12 coordinate targets; 2 forced Q = ±G exclusions</text>
+  <text x="80" y="420" class="body">Residual global relations: 7 (one target-bearing)</text>
+  <text x="80" y="458" class="body">Verified recoveries: 2 (forced only)</text>
+  <text x="80" y="496" class="body">Honest positive targets: 0</text>
+  <text x="80" y="534" class="body">Errors: 0 • total diagnostic work: 7,784</text>
+  <text x="80" y="572" class="small">Planted relations are qualification controls, never honest hits.</text>
+
+  <rect x="715" y="300" width="640" height="300" class="box blocked"/>
+  <text x="740" y="340" class="head">Frozen F67 panel: UNEXECUTED</text>
+  <text x="740" y="382" class="body">S3 checkpoint push: HTTP 403</text>
+  <text x="740" y="420" class="body">S3 checkpoint gate: HTTP 403</text>
+  <text x="740" y="458" class="body">Run 1: not launched • Run 2: not launched</text>
+  <text x="740" y="496" class="body">No transport fallback or bypass used</text>
+  <text x="740" y="534" class="small">F67 relation, recovery and cost outcomes are unknown.</text>
+  <text x="740" y="558" class="small">They are not zero and are not inferred from F7.</text>
+
+  <rect x="55" y="645" width="1300" height="175" class="box"/>
+  <text x="80" y="682" class="head">Evidence boundary and next obligation</text>
+  <text x="80" y="716" class="body">Exact relation replay is sound; numerical independence and bounded absence are not certified.</text>
+  <text x="80" y="746" class="body">Missing: rigorous height intervals, MW descent/saturation, and a charged useful-lift construction.</text>
+  <text x="80" y="776" class="body">No novelty, sub-rho performance or general recovery claim • [pcc:unverified]</text>
+  <text x="55" y="862" class="small">Sources: accepted lifting atlas rows; KN-LIT-021; prior lifting E2E report; short-relation obstruction.</text>
+</svg>

@@ -10,9 +10,10 @@
   supplied-lift relation-row interface in
   `research/xedni_lift_relations_20261209/` (PR #2559); coordinate-only E2E
   control and held-out relation screens in
-  `research/prime_lifting_e2e_20261220/` (PR #3108)
+  `research/prime_lifting_e2e_20261220/` (PR #3108); target-dependent rational
+  curves and height-pairing completion in `research/mw_basis_completion_20261222/` (PR #3388)
 - **Next action owner:** unassigned
-- **Last updated:** 2026-12-21
+- **Last updated:** 2026-12-22
 
 ## Problem
 
@@ -77,7 +78,10 @@ rather than for one-shot solves? [pcc:unverified]
   not linear-algebraic mod p. For target recovery, the relation must also be
   non-tautological in the independently selected source points and carry an
   invertible target coefficient; a geometrically derived ninth point whose
-  source sum is already known does not meet this condition.
+  source sum is already known does not meet this condition. For basis completion specifically, numerical
+  duplication-limit height pairings do not prove independence or saturation. A full MW basis requires rigorous
+  local/canonical-height intervals and determinant bounds, plus descent/saturation and torsion certification;
+  those capabilities are absent from the current Rust implementation. `[pcc:unverified]`
 - **What this evidence does not establish:**
   - nothing about rank ≥ 3 lifts (counting no longer excludes them);
   - nothing about number-field lifts of growing degree;
@@ -156,4 +160,14 @@ rho would remain to be measured.
   the2,301-operation cold periodic control; the next algorithm discriminator is a coordinate-only EDS
   Association solution with total o(sqrt(r)) work. Repeating K1/K2 without one of those inputs is not a new
   experiment. Raw hashes are84026bb4…ad6e8 and36e40848…1b06; artifacts are NAS-verified.
+  `[pcc:unverified]`
+- **2026-12-22 MW basis completion:** PR #3388 implements a target-dependent rational short-Weierstrass lift,
+  bounded additional rational points, numerical height-pairing proposals, exact global certificates and full
+  auxiliary-log RREF. Two byte-identical F7 development reports certify19 relations, including7 residual. At d=10
+  a residual relation has invertible target coefficient -1 but two undetermined auxiliary logarithms and rank1;
+  at d=3/8 all six other residual relations are target-free. Non-forced recoveries are0; only forced Q=+/-G
+  recoveries replay. Total development work is7,784 diagnostic operations. This is a non-tautological relation
+  observation with insufficient independent known-log relations, not a solve or absence proof. The frozen F67
+  panel remains unexecuted because S3 checkpoint push and gate both returned HTTP403. Full canonical-height
+  intervals, MW descent/saturation and a charged useful-lift construction remain open.
   `[pcc:unverified]`
