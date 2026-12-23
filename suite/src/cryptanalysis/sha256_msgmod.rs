@@ -884,6 +884,150 @@ fn search_differential_trail(
     }))
 }
 
+// ───────────────── Forward propagation evaluator ───────────────────────
+
+/// Big-sigma functions (Σ₀, Σ₁) for XOR differences — these are GF(2)-linear.
+fn big_sigma0_xor(x: u32) -> u32 { x.rotate_right(2) ^ x.rotate_right(13) ^ x.rotate_right(22) }
+fn big_sigma1_xor(x: u32) -> u32 { x.rotate_right(6) ^ x.rotate_right(11) ^ x.rotate_right(25) }
+
+/// Evaluate a differential trail by forward-propagating XOR differences.
+///
+/// Given ΔW[0..r-1] (XOR message schedule differences), propagates through
+/// the SHA-256 round function and computes:
+/// - The XOR state differences Δa[t], Δe[t] at each step
+/// - A condition count: how many bit-level conditions are needed for the
+///   differential to hold with nonzero probability
+/// - The final collision distance (XOR hamming weight of Δstate at the end)
+///
+/// The condition sources:
+/// 1. Ch(e,f,g): each bit where Δf ≠ Δg costs 1 condition (need to know e)
+/// 2. Maj(a,b,c): each bit where inputs disagree costs 1 condition
+/// 3. Modular addition: each bit pair that might carry costs 1 condition
+///    (approximated by xdp+ weight)
+fn evaluate_xor_trail(dw: &[u32], r: usize) -> TrailEvaluation {
+    assert!(dw.len() >= r);
+
+    // State difference arrays: Δa[t] and Δe[t] for t = -4..r
+    // We store Δa[-4..r-1] and Δe[-4..r-1] using offset indexing.
+    // Initial state (IV): Δa[-4..-1] = Δe[-4..-1] = 0
+    let off = 4usize;
+    let len = r + off;
+    let mut da = vec![0u32; len]; // da[off + t] = Δa[t]
+    let mut de = vec![0u32; len]; // de[off + t] = Δe[t]
+
+    let mut total_conditions = 0u32;
+    let mut step_conditions = vec![0u32; r];
+
+    for t in 0..r {
+        // Current state XOR diffs (from previous steps)
+        let da_prev1 = da[off + t - 1]; // Δa[t-1]
+        let da_prev2 = if t >= 2 { da[off + t - 2] } else { 0 };
+        let da_prev3 = if t >= 3 { da[off + t - 3] } else { 0 };
+        let da_prev4 = if t >= 4 { da[off + t - 4] } else { 0 };
+
+        let de_prev1 = de[off + t - 1];
+        let de_prev2 = if t >= 2 { de[off + t - 2] } else { 0 };
+        let de_prev3 = if t >= 3 { de[off + t - 3] } else { 0 };
+        let de_prev4 = if t >= 4 { de[off + t - 4] } else { 0 };
+
+        // Σ₁(e_{t-1}): XOR-linear, deterministic
+        let d_sigma1 = big_sigma1_xor(de_prev1);
+
+        // Ch(e_{t-1}, e_{t-2}, e_{t-3}): nonlinear
+        // Ch = e & f ^ ~e & g = g ^ (e & (f ^ g))
+        // ΔCh is deterministic where Δf = Δg (both flip or neither), but
+        // costs 1 condition per bit where Δf ≠ Δg.
+        let ch_uncertain = (de_prev2 ^ de_prev3) & (de_prev1 | de_prev2 | de_prev3);
+        // The certain part of ΔCh: where Δe=0, ΔCh depends on (f,g) diffs alone
+        // Where Δe≠0 and Δf=Δg: ΔCh = Δg (deterministic conditional on e's diff pattern)
+        // For the XOR diff of Ch: use worst case = Δe | Δf | Δg (any input active → may flip)
+        // This overestimates but is safe.
+        let d_ch_approx = de_prev1 | de_prev2 | de_prev3;
+        let ch_conds = ch_uncertain.count_ones();
+
+        // h = e[t-4]: Δh = Δe[t-4]
+        let d_h = de_prev4;
+
+        // ΔT₁ = Δh ⊕ ΔΣ₁ ⊕ ΔCh ⊕ ΔW[t]
+        // For condition counting, we need to handle the modular additions in T₁.
+        // T₁ = h + Σ₁(e) + Ch(e,f,g) + K + W (four additions)
+        // For XOR diffs: each addition step introduces carry conditions.
+        // Approximate: each active bit in any input contributes ~0.5 conditions
+        // per addition. With 4 additions and n active bits: ~2n conditions.
+        // But this is very rough. Use a simpler model:
+        // The number of conditions from T₁ additions ≈ popcount(Δh | ΔΣ₁ | ΔCh | ΔW) / 2
+        let dt1_active = d_h | d_sigma1 | d_ch_approx | dw[t];
+        let t1_add_conds = dt1_active.count_ones() / 2;
+
+        // Σ₀(a_{t-1}): XOR-linear
+        let d_sigma0 = big_sigma0_xor(da_prev1);
+
+        // Maj(a_{t-1}, a_{t-2}, a_{t-3}): nonlinear
+        // Maj(a,b,c) = (a & b) ^ (a & c) ^ (b & c)
+        // Condition: bits where not all three diffs agree
+        let maj_uncertain = (da_prev1 ^ da_prev2) | (da_prev1 ^ da_prev3);
+        let d_maj_approx = da_prev1 | da_prev2 | da_prev3;
+        let maj_conds = maj_uncertain.count_ones();
+
+        // ΔT₂ = ΔΣ₀ ⊕ ΔMaj
+        let dt2_active = d_sigma0 | d_maj_approx;
+        let t2_add_conds = dt2_active.count_ones() / 2;
+
+        // e_t = d + T₁ = a_{t-4} + T₁
+        // Δe_t ≈ Δa_{t-4} ⊕ ΔT₁ (XOR approximation, ignoring carry changes)
+        // The carry conditions are captured by t1_add_conds above.
+        // For the XOR diff approximation:
+        let dt1_xor = d_h ^ d_sigma1 ^ d_ch_approx ^ dw[t];
+        de[off + t] = da_prev4 ^ dt1_xor;
+
+        // a_t = T₁ + T₂
+        let dt2_xor = d_sigma0 ^ d_maj_approx;
+        da[off + t] = dt1_xor ^ dt2_xor;
+
+        let conds = ch_conds + maj_conds + t1_add_conds + t2_add_conds;
+        step_conditions[t] = conds;
+        total_conditions += conds;
+    }
+
+    // Collision distance: XOR weight of final 4 state words
+    let mut collision_dist = 0u32;
+    for t in (r - 4)..r {
+        collision_dist += da[off + t].count_ones();
+        collision_dist += de[off + t].count_ones();
+    }
+
+    TrailEvaluation {
+        r,
+        delta_a: (0..r).map(|t| da[off + t]).collect(),
+        delta_e: (0..r).map(|t| de[off + t]).collect(),
+        total_conditions,
+        step_conditions,
+        collision_dist,
+    }
+}
+
+struct TrailEvaluation {
+    r: usize,
+    delta_a: Vec<u32>,
+    delta_e: Vec<u32>,
+    total_conditions: u32,
+    step_conditions: Vec<u32>,
+    collision_dist: u32,
+}
+
+impl TrailEvaluation {
+    fn to_json(&self) -> Value {
+        json!({
+            "r": self.r,
+            "total_conditions": self.total_conditions,
+            "collision_dist": self.collision_dist,
+            "step_conditions": self.step_conditions,
+            "delta_a_hw": self.delta_a.iter().map(|d| d.count_ones()).collect::<Vec<_>>(),
+            "delta_e_hw": self.delta_e.iter().map(|d| d.count_ones()).collect::<Vec<_>>(),
+        })
+    }
+}
+
 // ───────────────────── CLI ──────────────────────────────────────────────
 
 /// SHA-256 message modification engine for step-reduced collision search.
@@ -996,6 +1140,306 @@ pub fn run_cli(args: &Sha2MsgModArgs) -> Result<Value> {
             let result = search_differential_trail(r, args.seed, time_limit)?;
             if let Some(ref path) = args.output {
                 std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "anneal" => {
+            eprintln!("R={r} simulated annealing (actual SHA-256)");
+            let start = Instant::now();
+            let mut rng = StdRng::seed_from_u64(args.seed);
+            let mut global_best = u32::MAX;
+            let mut restarts = 0u64;
+
+            while start.elapsed() < time_limit {
+                restarts += 1;
+                let mut msg: [u32; 16] = [0; 16];
+                for w in &mut msg { *w = rng.r#gen(); }
+                let mut msg2 = msg;
+                let n_dw = rng.gen_range(1..=3);
+                for _ in 0..n_dw {
+                    let wi = rng.gen_range(0..16);
+                    msg2[wi] ^= 1u32 << rng.gen_range(0..32);
+                }
+                if msg == msg2 { continue; }
+
+                let w1 = expand(&msg, r);
+                let s1 = compress_words(&w1, r, IV);
+                let w2 = expand(&msg2, r);
+                let s2 = compress_words(&w2, r, IV);
+                let mut cur_dist: u32 = (0..8).map(|i| (s1[i] ^ s2[i]).count_ones()).sum();
+
+                // SA schedule: T starts high, drops geometrically
+                let mut temp = 50.0f64;
+                let cool = 0.9999;
+                let mut sa_steps = 0u64;
+                let sa_limit = 200_000u64;
+
+                while sa_steps < sa_limit && start.elapsed() < time_limit {
+                    // Random single-bit flip in msg2
+                    let wi = rng.gen_range(0..16);
+                    let bit = rng.gen_range(0..32u32);
+                    msg2[wi] ^= 1 << bit;
+                    if msg == msg2 { msg2[wi] ^= 1 << bit; continue; }
+
+                    let w2t = expand(&msg2, r);
+                    let s2t = compress_words(&w2t, r, IV);
+                    let new_dist: u32 = (0..8).map(|i| (s1[i] ^ s2t[i]).count_ones()).sum();
+
+                    let delta = new_dist as f64 - cur_dist as f64;
+                    if delta < 0.0 || rng.gen::<f64>() < (-delta / temp).exp() {
+                        cur_dist = new_dist;
+                    } else {
+                        msg2[wi] ^= 1 << bit; // reject: undo
+                    }
+                    temp *= cool;
+                    sa_steps += 1;
+
+                    if cur_dist < global_best {
+                        global_best = cur_dist;
+                        eprintln!("  restart {restarts}, step {sa_steps}, T={temp:.2}: dist={cur_dist}");
+                    }
+                    if cur_dist == 0 {
+                        assert_ne!(msg, msg2);
+                        eprintln!("COLLISION! restart={restarts}, sa_steps={sa_steps}");
+                        return Ok(json!({"r": r, "collision": true, "restarts": restarts}));
+                    }
+                }
+                if restarts % 100 == 0 {
+                    eprintln!("  ... {restarts} restarts, global best={global_best}, {:.1}s",
+                        start.elapsed().as_secs_f64());
+                }
+            }
+            eprintln!("Done: {restarts} restarts, global best={global_best}");
+            Ok(json!({"r": r, "collision": false, "best": global_best, "restarts": restarts}))
+        }
+        "hill-climb" => {
+            eprintln!("R={r} steepest-descent hill-climb (actual SHA-256)");
+            let start = Instant::now();
+            let mut rng = StdRng::seed_from_u64(args.seed);
+            let mut global_best_dist = u32::MAX;
+            let mut restarts = 0u64;
+
+            while start.elapsed() < time_limit {
+                restarts += 1;
+                // Random starting message pair with sparse diff
+                let mut msg: [u32; 16] = [0; 16];
+                for w in &mut msg { *w = rng.r#gen(); }
+                let mut msg2 = msg;
+                loop {
+                    let n_dw = rng.gen_range(1..=3);
+                    for _ in 0..n_dw {
+                        let wi = rng.gen_range(0..16);
+                        let nb = rng.gen_range(1..=2);
+                        for _ in 0..nb {
+                            msg2[wi] ^= 1u32 << rng.gen_range(0..32);
+                        }
+                    }
+                    if msg != msg2 { break; }
+                }
+
+                // Evaluate initial distance
+                let w1 = expand(&msg, r);
+                let w2 = expand(&msg2, r);
+                let s1 = compress_words(&w1, r, IV);
+                let s2 = compress_words(&w2, r, IV);
+                let mut best_dist: u32 = (0..8).map(|i| (s1[i] ^ s2[i]).count_ones()).sum();
+
+                // Steepest descent: try flipping each bit in msg2
+                let mut improved = true;
+                let mut iters = 0u32;
+                while improved && start.elapsed() < time_limit {
+                    improved = false;
+                    iters += 1;
+                    let mut best_flip: Option<(usize, u32)> = None;
+                    for wi in 0..16 {
+                        for bit in 0..32u32 {
+                            msg2[wi] ^= 1 << bit;
+                            // Skip if msgs become identical
+                            if msg == msg2 { msg2[wi] ^= 1 << bit; continue; }
+                            let w2t = expand(&msg2, r);
+                            let s2t = compress_words(&w2t, r, IV);
+                            let d: u32 = (0..8).map(|i| (s1[i] ^ s2t[i]).count_ones()).sum();
+                            if d < best_dist {
+                                best_dist = d;
+                                best_flip = Some((wi, bit));
+                                improved = true;
+                            }
+                            msg2[wi] ^= 1 << bit; // undo
+                        }
+                    }
+                    if let Some((wi, bit)) = best_flip {
+                        msg2[wi] ^= 1 << bit;
+                        // Reject if messages became identical
+                        if msg == msg2 {
+                            msg2[wi] ^= 1 << bit; // undo
+                            improved = false;
+                            continue;
+                        }
+                    }
+                    if best_dist == 0 {
+                        // Verify messages are actually different
+                        assert_ne!(msg, msg2, "trivial collision");
+                        eprintln!("COLLISION FOUND! restart={restarts}, iters={iters}");
+                        return Ok(json!({
+                            "r": r, "collision": true,
+                            "msg1": msg.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                            "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                            "restarts": restarts, "iters": iters,
+                        }));
+                    }
+                }
+
+                if best_dist < global_best_dist {
+                    global_best_dist = best_dist;
+                    eprintln!("  restart {restarts}: local min dist={best_dist} in {iters} iters");
+                }
+                if restarts % 50 == 0 {
+                    eprintln!("  ... {restarts} restarts, global best dist={global_best_dist}, {:.1}s",
+                        start.elapsed().as_secs_f64());
+                }
+            }
+            eprintln!("Done: {restarts} restarts, global best dist={global_best_dist}");
+            Ok(json!({
+                "r": r, "collision": false,
+                "global_best_dist": global_best_dist,
+                "restarts": restarts,
+            }))
+        }
+        "eval-trails" => {
+            eprintln!("R={r} systematic trail evaluation");
+            let start = Instant::now();
+            // Evaluate single-bit and multi-bit message diffs
+            let invisible: Vec<usize> = match r {
+                19 => vec![4, 5, 6, 7, 8, 12, 13],
+                18 => vec![3, 4, 5, 6, 7, 8, 11, 12, 13],
+                _ => (0..16).collect(),
+            };
+            eprintln!("  Expansion-invisible words for R={r}: {invisible:?}");
+
+            let mut best_dist = u32::MAX;
+            let mut best_conds = u32::MAX;
+            let mut results = Vec::new();
+
+            // Phase 1: single-bit diffs in invisible words
+            eprintln!("\n  === Phase 1: single-bit diffs ===");
+            for &w_idx in &invisible {
+                for bit in 0..32 {
+                    let mut dw_msg = [0u32; 16];
+                    dw_msg[w_idx] = 1u32 << bit;
+                    // Expand to full schedule
+                    let mut dw_full: Vec<u32> = dw_msg.to_vec();
+                    for t in 16..r {
+                        let s0 = sigma0_xor(dw_full[t - 15]);
+                        let s1 = sigma1_xor(dw_full[t - 2]);
+                        dw_full.push(dw_full[t - 16] ^ s0 ^ dw_full[t - 7] ^ s1);
+                    }
+                    let eval = evaluate_xor_trail(&dw_full, r);
+                    if eval.collision_dist < best_dist
+                        || (eval.collision_dist == best_dist && eval.total_conditions < best_conds)
+                    {
+                        best_dist = eval.collision_dist;
+                        best_conds = eval.total_conditions;
+                        eprintln!(
+                            "  W[{w_idx}] bit {bit}: dist={}, conds={}",
+                            eval.collision_dist, eval.total_conditions
+                        );
+                    }
+                    results.push(json!({
+                        "word": w_idx,
+                        "bit": bit,
+                        "collision_dist": eval.collision_dist,
+                        "total_conditions": eval.total_conditions,
+                        "step_conditions": eval.step_conditions,
+                    }));
+                }
+            }
+
+            // Phase 2: two-bit diffs (pairs of invisible words)
+            eprintln!("\n  === Phase 2: two-bit diffs (same word) ===");
+            let mut rng = StdRng::seed_from_u64(args.seed);
+            let mut phase2_trials = 0u64;
+            let phase2_limit = 10000u64;
+            while phase2_trials < phase2_limit && start.elapsed() < time_limit {
+                let w_idx = invisible[rng.gen_range(0..invisible.len())];
+                let b1 = rng.gen_range(0..32u32);
+                let b2 = rng.gen_range(0..32u32);
+                if b1 == b2 { continue; }
+                let mut dw_msg = [0u32; 16];
+                dw_msg[w_idx] = (1u32 << b1) ^ (1u32 << b2);
+                let mut dw_full: Vec<u32> = dw_msg.to_vec();
+                for t in 16..r {
+                    let s0 = sigma0_xor(dw_full[t - 15]);
+                    let s1 = sigma1_xor(dw_full[t - 2]);
+                    dw_full.push(dw_full[t - 16] ^ s0 ^ dw_full[t - 7] ^ s1);
+                }
+                let eval = evaluate_xor_trail(&dw_full, r);
+                if eval.collision_dist < best_dist
+                    || (eval.collision_dist == best_dist && eval.total_conditions < best_conds)
+                {
+                    best_dist = eval.collision_dist;
+                    best_conds = eval.total_conditions;
+                    eprintln!(
+                        "  W[{w_idx}] bits {b1},{b2}: dist={}, conds={}",
+                        eval.collision_dist, eval.total_conditions
+                    );
+                }
+                phase2_trials += 1;
+            }
+
+            // Phase 3: multi-word diffs
+            eprintln!("\n  === Phase 3: random multi-word diffs ===");
+            let mut phase3_trials = 0u64;
+            while start.elapsed() < time_limit {
+                let n_words = rng.gen_range(2..=4);
+                let mut dw_msg = [0u32; 16];
+                for _ in 0..n_words {
+                    let w_idx = invisible[rng.gen_range(0..invisible.len())];
+                    let n_bits = rng.gen_range(1..=2u32);
+                    for _ in 0..n_bits {
+                        dw_msg[w_idx] ^= 1u32 << rng.gen_range(0..32);
+                    }
+                }
+                if dw_msg.iter().all(|&w| w == 0) { continue; }
+
+                let mut dw_full: Vec<u32> = dw_msg.to_vec();
+                for t in 16..r {
+                    let s0 = sigma0_xor(dw_full[t - 15]);
+                    let s1 = sigma1_xor(dw_full[t - 2]);
+                    dw_full.push(dw_full[t - 16] ^ s0 ^ dw_full[t - 7] ^ s1);
+                }
+                let eval = evaluate_xor_trail(&dw_full, r);
+                if eval.collision_dist < best_dist
+                    || (eval.collision_dist == best_dist && eval.total_conditions < best_conds)
+                {
+                    best_dist = eval.collision_dist;
+                    best_conds = eval.total_conditions;
+                    let active: Vec<usize> = (0..16).filter(|&i| dw_msg[i] != 0).collect();
+                    eprintln!(
+                        "  multi-word {active:?}: dist={}, conds={}",
+                        eval.collision_dist, eval.total_conditions
+                    );
+                }
+                phase3_trials += 1;
+                if phase3_trials % 1000000 == 0 {
+                    eprintln!(
+                        "  ... {phase3_trials} multi-word trials, best dist={best_dist}, conds={best_conds}"
+                    );
+                }
+            }
+
+            eprintln!("\nBest: dist={best_dist}, conds={best_conds}");
+
+            let result = json!({
+                "r": r,
+                "best_collision_dist": best_dist,
+                "best_conditions": best_conds,
+                "invisible_words": invisible,
+                "single_bit_results": results.len(),
+            });
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(
+                    &json!({"summary": result, "details": results})).unwrap())
                     .map_err(|e| e.to_string())?;
             }
             Ok(result)
