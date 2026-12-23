@@ -752,3 +752,18 @@ already verified.
   nested-Horner optimization (commit `b4066fb2e5`, 8 -> 3 muls per
   length-4 leaf factor, real-term cross-check PASSED 558.91 s; full real
   ell=1 box ~3.9 -> ~2 days on 64 threads).
+- **2026-12-23 (feasible-regime oracle wiring complete; char-2 geometric
+  closed form mirrored):** `FactorizedRealPrefixOracle::prefix` now dispatches
+  per digit-box structure (commit `b4a7668cdf`): ell=1 boxes go through the
+  two-hub factored evaluator (public entry `ell1x_packed_box_sum_f2m`, valid
+  while the digit length fits the inner cap 2^20); ell>=2 boxes panic with the
+  explicit general multi-radix blocker message; ell=0 boxes keep the star
+  evaluator (the verified N=1/N=2 paths untouched).  The dispatch assumption
+  (ell=1 box terms have axis layout [b, len_ell, leaves...]) is checked
+  structurally on the real provider (N=b+1 and N=2b+2).  Boxfactor group
+  20/20, profile_provider 17/17.  Queries whose top box is ell=0 or ell=1
+  with L <= 2^20 are now servable end-to-end; the remaining wall is the
+  sub-volume algorithm for the top ~87 bisection bits.  Lean mirror: the
+  char-2 geometric closed form behind the huge components,
+  `geom_sum_char2_ne_one` / `geom_sum_char2_one` in `Ell1Boxes.lean` (commit
+  `73517d2`, audit PASS 524 modules 347.6 s, axioms clean).
