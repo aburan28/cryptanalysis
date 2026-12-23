@@ -152,17 +152,33 @@ CaDiCaL solver to find actual message pairs for step-reduced collisions.
 | 16 | cadical    | 42   | 0.1s       | 9 (W7-15) | Yes      |
 | 17 | cadical    | 42   | 2.7s       | all 16+1   | Yes      |
 | 18 | cadical    | 42   | 57.4s      | all 16+2   | Yes      |
-| 19 | cadical    | 42   | (running)  |            |          |
+| 19 | cadical    | 42   | TIMEOUT    | —          | —        |
+| 19 | cadical    | 1337 | TIMEOUT    | —          | —        |
 
-**All collisions are standard-IV** (SHA-256 initial value, not semi-free-
-start). Each is independently verified: both messages produce the same
-intermediate state at the collision window.
+**R=16-18 collisions are standard-IV** (SHA-256 initial value, not semi-
+free-start). Each is independently verified: both messages produce the
+same intermediate state at the collision window.
 
-The scaling is roughly 20x per step (exponential in R). R=19 estimated
-at ~1200s. R=20+ likely needs either:
-- Message modification techniques (neutral bits, boomerangs)
-- Structural constraints from the MILP trail to guide the search
-- Parallel random restarts with varied seeds
+Scaling: R=16→0.1s, R=17→2.7s (27x), R=18→57s (21x). **R=19 is
+intractable for direct SAT** — both seeds timed out at 3600s (>60x jump
+from R=18). Also tried: `--dead-from 16` (600s timeout), `--zero-expanded`
+(600s timeout), pinned R=18 differences (600s timeout). The first
+expansion word W[16] creates a dense coupling that makes R=19 a qualitative
+barrier for pure SAT solving.
+
+### Analysis of the R=18→R=19 barrier
+
+The expansion word W[16] = σ₁(W[14]) + W[9] + σ₀(W[1]) + W[0] couples
+four previously-independent message words through modular addition carry
+chains, creating a cascade of hard constraints. This is fundamentally
+different from R=18 which also has W[16] and W[17] but where the collision
+window (steps 14-17) doesn't force the solver to satisfy conditions on
+the expanded-word round.
+
+At R=19, the collision window (steps 15-18) includes step 18 which uses
+W[18] = σ₁(W[16]) + W[11] + σ₀(W[3]) + W[2] — a doubly-expanded word
+that depends on W[16] which itself depends on 4 head words. This cascade
+makes the constraint graph much denser.
 
 ### MILP-guided restriction
 
@@ -172,13 +188,17 @@ uses to satisfy the collision condition. The unguided search (all words
 free) is faster because the solver can distribute differences across more
 words to find a solution.
 
-## Next steps
+## Next steps (round 8)
 
-1. Wait for R=19 collision search result (~1200s estimated).
-2. If R=19 succeeds, attempt R=20 with longer timeout.
-3. Add bit-level carry-chain constraints to the MILP model for tighter
-   probability bounds at higher R.
-4. Consider message modification techniques for R>20.
+1. **Message modification**: Implement automated message modification
+   (the standard technique for higher-round hash collisions). For R=19,
+   steps 0-15 can be satisfied by direct modification of head words;
+   steps 16-18 need indirect modification via neutral bits.
+2. **Carry-chain MILP**: Add bit-level carry constraints to find trails
+   with high differential probability (sparse bit differences), making
+   the SAT instance easier.
+3. **Hybrid MILP-SAT**: Use the MILP trail to generate partial assignments
+   (fix some state bits) and reduce the SAT search space.
 
 ## Files
 
