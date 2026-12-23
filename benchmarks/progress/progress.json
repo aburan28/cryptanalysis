@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261222T2355Z-prime-padic-canonical-cm-lift",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,171 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "anomalous_recovery_rate",
+      "points": [
+        {
+          "commit": "739b9841f094",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2355Z-prime-padic-canonical-cm-lift",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "PADIC-CANONICAL-CM-LIFT-20261222 OBSTRUCTION_CONFIRMED: planted 1600/1600, anomalous 1600/1600, max blind canonical-lift sigma 1.4920 (<=3.0), CM Q-curve height slope 0.0000, Q-box smoothness slope -0.9995, 320/320 cold blind cm_qlift_dlp 1.321x-3.802x ops30 vs cyclefree_pollard_rho at 20-22 bits [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime_padic_canonical_cm_lift",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "cm_curve_height_slope",
+      "points": [
+        {
+          "commit": "739b9841f094",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2355Z-prime-padic-canonical-cm-lift",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "PADIC-CANONICAL-CM-LIFT-20261222 OBSTRUCTION_CONFIRMED: planted 1600/1600, anomalous 1600/1600, max blind canonical-lift sigma 1.4920 (<=3.0), CM Q-curve height slope 0.0000, Q-box smoothness slope -0.9995, 320/320 cold blind cm_qlift_dlp 1.321x-3.802x ops30 vs cyclefree_pollard_rho at 20-22 bits [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime_padic_canonical_cm_lift",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 465663.75,
+      "latest": 465663.75,
+      "latest_derived": {
+        "value_over_reference": 3.80183
+      },
+      "metric": "cm_d43_22b_ops30",
+      "points": [
+        {
+          "commit": "739b9841f094",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 3.80183
+          },
+          "n": null,
+          "record": "20261222T2355Z-prime-padic-canonical-cm-lift",
+          "reference": 122484.12,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "PADIC-CANONICAL-CM-LIFT-20261222 OBSTRUCTION_CONFIRMED: planted 1600/1600, anomalous 1600/1600, max blind canonical-lift sigma 1.4920 (<=3.0), CM Q-curve height slope 0.0000, Q-box smoothness slope -0.9995, 320/320 cold blind cm_qlift_dlp 1.321x-3.802x ops30 vs cyclefree_pollard_rho at 20-22 bits [pcc:unverified]",
+          "value": 465663.75
+        }
+      ],
+      "problem": "prime_padic_canonical_cm_lift",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 1.321031,
+      "latest": 1.321031,
+      "latest_derived": {},
+      "metric": "cm_min_ops30_ratio_20_22",
+      "points": [
+        {
+          "commit": "739b9841f094",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2355Z-prime-padic-canonical-cm-lift",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "PADIC-CANONICAL-CM-LIFT-20261222 OBSTRUCTION_CONFIRMED: planted 1600/1600, anomalous 1600/1600, max blind canonical-lift sigma 1.4920 (<=3.0), CM Q-curve height slope 0.0000, Q-box smoothness slope -0.9995, 320/320 cold blind cm_qlift_dlp 1.321x-3.802x ops30 vs cyclefree_pollard_rho at 20-22 bits [pcc:unverified]",
+          "value": 1.321031
+        }
+      ],
+      "problem": "prime_padic_canonical_cm_lift",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.49203,
+      "latest": 1.49203,
+      "latest_derived": {},
+      "metric": "max_blind_pooled_sigma",
+      "points": [
+        {
+          "commit": "739b9841f094",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2355Z-prime-padic-canonical-cm-lift",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "PADIC-CANONICAL-CM-LIFT-20261222 OBSTRUCTION_CONFIRMED: planted 1600/1600, anomalous 1600/1600, max blind canonical-lift sigma 1.4920 (<=3.0), CM Q-curve height slope 0.0000, Q-box smoothness slope -0.9995, 320/320 cold blind cm_qlift_dlp 1.321x-3.802x ops30 vs cyclefree_pollard_rho at 20-22 bits [pcc:unverified]",
+          "value": 1.49203
+        }
+      ],
+      "problem": "prime_padic_canonical_cm_lift",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "planted_recovery_rate",
+      "points": [
+        {
+          "commit": "739b9841f094",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2355Z-prime-padic-canonical-cm-lift",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "PADIC-CANONICAL-CM-LIFT-20261222 OBSTRUCTION_CONFIRMED: planted 1600/1600, anomalous 1600/1600, max blind canonical-lift sigma 1.4920 (<=3.0), CM Q-curve height slope 0.0000, Q-box smoothness slope -0.9995, 320/320 cold blind cm_qlift_dlp 1.321x-3.802x ops30 vs cyclefree_pollard_rho at 20-22 bits [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime_padic_canonical_cm_lift",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.697265,
+      "latest": 0.697265,
+      "latest_derived": {},
+      "metric": "total_wall_s",
+      "points": [
+        {
+          "commit": "739b9841f094",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2355Z-prime-padic-canonical-cm-lift",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "PADIC-CANONICAL-CM-LIFT-20261222 OBSTRUCTION_CONFIRMED: planted 1600/1600, anomalous 1600/1600, max blind canonical-lift sigma 1.4920 (<=3.0), CM Q-curve height slope 0.0000, Q-box smoothness slope -0.9995, 320/320 cold blind cm_qlift_dlp 1.321x-3.802x ops30 vs cyclefree_pollard_rho at 20-22 bits [pcc:unverified]",
+          "value": 0.697265
+        }
+      ],
+      "problem": "prime_padic_canonical_cm_lift",
+      "unit": "wall_s"
     },
     {
       "better": "neutral",

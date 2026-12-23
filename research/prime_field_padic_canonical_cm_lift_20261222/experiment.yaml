@@ -232,6 +232,26 @@ agent:
     open_pr: allowed
   escalate_on: [gate_failed, step_failed, spec_drift, any_error]
   instructions: >-
-    Status at Commit 1: frozen pre-registration. After measurement (Commit 3), record
-    results/measurements.json, benchrec record, Otto certificate audit, and REPORT.{md,svg,pdf}
-    with every empirical figure tagged [pcc:unverified] and zero new PCC-* IDs.
+    Measured on clean commit 739b9841f094799027051f05e35e8485af8c0209 [pcc:unverified]:
+    verdict=OBSTRUCTION_CONFIRMED, falsifier_fired=false (falsifier_f1_fired=false,
+    falsifier_f2_fired=false), controls_all_passed=true (planted 1600/1600, eigenlift kernel
+    zero 1600/1600, anomalous Smart 1600/1600, torsor bijection p=101 8/8), max_pooled_sigma=1.492030
+    (range [-1.804890, +1.492030]), max_abs_delta_mi_bits=0.070092, cm_all_verified=true (320/320
+    cm_qlift_dlp and 320/320 cyclefree_pollard_rho), cm_curve_height_slope=0.000000,
+    cm_qbox_smooth_slope=-0.999489, cm_min_ops30_ratio_20_22=1.321031 (up to 3.8018x at 22b),
+    cm_min_wall_ratio_20_22=1.411793 (up to 4.0415x at 22b), total_wall_s=0.697265 [pcc:unverified].
+
+# Measured Results Summary (machine-readable mirror of results/measurements.json) [pcc:unverified]:
+# results:
+#   verdict: OBSTRUCTION_CONFIRMED
+#   falsifier_fired: false
+#   controls_all_passed: true
+#   planted_recovery_rate: 1.000000
+#   anomalous_recovery_rate: 1.000000
+#   max_pooled_sigma: 1.492030
+#   min_pooled_sigma: -1.804890
+#   cm_curve_height_slope: 0.000000
+#   cm_qbox_smooth_slope: -0.999489
+#   cm_min_ops30_ratio_20_22: 1.321031
+#   cm_min_wall_ratio_20_22: 1.411793
+#   total_wall_s: 0.697265
