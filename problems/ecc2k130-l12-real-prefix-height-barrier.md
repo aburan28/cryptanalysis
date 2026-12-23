@@ -693,3 +693,29 @@ already verified.
   kernel argument: distinct parity paths give distinct subproblem
   parameters below the group order `263*N`, so the recursion tree has `2^k`
   distinct subproblems at level `k` — no memoization collapse).
+- **2026-12-23 (factored ell=1 evaluator landed; general multi-radix gap
+  identified):** the factored ell=1 digit-box evaluator is implemented and
+  validated on the REAL coefficients (commit `075d5439d8` + chunked
+  `7a0e89e603`, branch `opencode/ecdlp-l12-rust-20261215`).  Structure: the
+  non-hub axes of an ell=1 box split into connected components coupled only
+  to the radix hub (real structure: 9 length-4 leaf singletons + a coupled
+  length-2 pair + the huge linear-only quotient axis); given the hub value z
+  the components are independent, so each packed term's box sum is
+  `sum_{z<b} hub_c hub_g^{z^2} hub_h^z prod_C L_C(z)` with O(1) field work
+  per hub value per component (enumerated components stream the per-axis
+  ratios; the huge linear-only component uses the geometric closed form
+  `(1 + A U^z)/(1 + B V^z)`).  Rational exponents (25/146 forms, non-integral
+  self-quad) use the mod-order interpretation `base^{n/d} := base^{n d^{-1}
+  mod (2^m-1)}`.  Validated: synthetic term vs factorized reference +
+  brute force (131072 points); real-term truncated cross-check (65536
+  points, 11 components extracted, every denominator invertible mod
+  2^131-1); chunk-consistency.  Measured (F_{2^131}): inv = 3.5 us, mul =
+  29 ns; ~4.86 us/hub value (synthetic, inverse-dominated) => ~1,300 s per
+  term on 64 threads (real ~3,300 s).  **General gap:** the bisection
+  evaluates S(N) at ARBITRARY N, whose top box has ell full radix axes plus a
+  top digit axis of length d_ell > 1 (e.g. N = 2^40+1 gives digit-1 = 63;
+  component volume 63*4^9 >> the enumeration cap).  The current evaluator
+  handles only the N=b+1 case (top digit fixed) + small components; the full
+  recovery path needs the general multi-radix treatment (top digit as a second
+  hub-like axis, O(b*L) per box, or a reformulation).  Speedup levers for
+  when it lands: batch inversion (~2.2x), PCLMULQDQ mul kernel (~3x).
