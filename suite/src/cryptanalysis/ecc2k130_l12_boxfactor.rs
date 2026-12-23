@@ -453,7 +453,6 @@ const ELL1_COMP_ENUM_CAP: u64 = 256;
 enum Ell1Comp {
     Enum {
         lens: Vec<u64>,
-        coords: Vec<Vec<u64>>, // box-point coordinates, mixed-radix order
         ks: Vec<F2mElement>,   // K_x = prod_rho base_rho^(sum_j a_rho j x_j + sum_{j,k} q_rho jk x_j x_k)
         ss: Vec<F2mElement>,   // S_j = prod_rho base_rho^(q_rho[0][j] + q_rho[j][0])
     },
@@ -656,7 +655,7 @@ fn ell1_term_coefficients(
                 }
                 ss.push(s);
             }
-            comps.push(Ell1Comp::Enum { lens, coords, ks, ss });
+            comps.push(Ell1Comp::Enum { lens, ks, ss });
         }
     }
     Ok(Ell1Coeffs { hub_c, hub_g, hub_h, comps })
@@ -666,29 +665,39 @@ fn ell1_term_coefficients(
 fn ell1_comp_factor(ctx: F2Ctx<'_>, comp: &Ell1Comp, state: &Ell1State) -> F2mElement {
     match (comp, state) {
         (
-            Ell1Comp::Enum { lens, coords, ks, .. },
+            Ell1Comp::Enum { lens, ks, .. },
             Ell1State::Enum { ys },
         ) => {
-            // Per-axis power columns Y_j^x for x < len_j.
-            let mut cols: Vec<Vec<F2mElement>> = Vec::with_capacity(lens.len());
-            for (j, y) in ys.iter().enumerate() {
-                let mut col = Vec::with_capacity(lens[j] as usize);
-                let mut cur = ctx.one();
-                for _ in 0..lens[j] {
-                    col.push(cur.clone());
-                    cur = ctx.mul(&cur, y);
+            // The factor is the polynomial `sum_x K_x * prod_j w_j^{x_j}`
+            // with `w_j = S_j^z = ys[j]` (the streaming state), summed over
+            // the mixed-radix box points `x`.  Evaluate it by nested Horner,
+            // folding the least-significant axis first: after folding the
+            // axes above `j`, axis `j` is the least-significant remaining
+            // one, so its digit is the low part of the table index and the
+            // sum over its `len_j` values is a contiguous-block Horner
+            // (`len_j - 1` muls per block).  This is bit-identical to
+            // rebuilding the per-axis power columns `w_j^x` and summing the
+            // point products (exact field arithmetic, char-2 addition is
+            // order-independent), but costs `sum_j (len_j - 1) * blocks`
+            // muls instead of `sum_j len_j * blocks + points * axes`:
+            // 8 -> 3 muls per length-4 leaf, 12 -> 3 per coupled length-2
+            // pair.
+            let mut cur: Vec<F2mElement> = ks.clone();
+            for j in (0..lens.len()).rev() {
+                let len_j = lens[j] as usize;
+                let outer = cur.len() / len_j;
+                let mut next: Vec<F2mElement> = Vec::with_capacity(outer);
+                for b in 0..outer {
+                    let base = b * len_j;
+                    let mut acc = cur[base + len_j - 1].clone();
+                    for x in (0..len_j - 1).rev() {
+                        acc = ctx.add(&ctx.mul(&acc, &ys[j]), &cur[base + x]);
+                    }
+                    next.push(acc);
                 }
-                cols.push(col);
+                cur = next;
             }
-            let mut acc = ctx.zero();
-            for (pi, k) in ks.iter().enumerate() {
-                let mut pw = k.clone();
-                for (j, &xj) in coords[pi].iter().enumerate() {
-                    pw = ctx.mul(&pw, &cols[j][xj as usize]);
-                }
-                acc = ctx.add(&acc, &pw);
-            }
-            acc
+            cur[0].clone()
         }
         (Ell1Comp::Huge { lens, .. }, Ell1State::Huge { nus, dvs }) => {
             let mut acc = ctx.one();
