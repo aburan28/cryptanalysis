@@ -1,7 +1,19 @@
 {
   "branch": "research/tropical-semaev-20261223",
   "closed_utc": null,
-  "commands": [],
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "cd suite && CARGO_PROFILE_RELEASE_LTO=false cargo run --release --example tropical_semaev -- --panel all > ../research/tropical_semaev_20261223/results-all-r1.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T06:34:21+00:00",
+      "wall_s": 612.576
+    }
+  ],
   "commit": "ba3cb8f6fcb5dbb7283fd54b3f3465b45d32925d",
   "commit_dirty": true,
   "created_utc": "2026-12-23T06:32:39+00:00",
@@ -15,9 +27,75 @@
     "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
   },
   "id": "20261223T0632Z-tropical-semaev-r1",
-  "metrics": [],
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "f4_cells_exact",
+      "note": "All seven F4 cells exact in each arm; zero realized matrices; planted control invalid",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "realized_matrix_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": 4362458.0,
+      "better": "lower",
+      "n": null,
+      "name": "tropical_complete_work",
+      "note": "Tropical versus full-shift complete work; diagnostic only, zero realized matrices and invalid planted control",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4204717.0
+    }
+  ],
   "problem": "ecdlp:semaev-tropical-shift-public-toys",
-  "raw": [],
+  "raw": [
+    {
+      "bytes": 1011150,
+      "path": "research/tropical_semaev_20261223/results-all-r1.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d4/d469aa858e8d3b767d6621c65310fcd2984996f1fadbcaf3544fe6cd0b27c799",
+      "sha256": "d469aa858e8d3b767d6621c65310fcd2984996f1fadbcaf3544fe6cd0b27c799",
+      "uploaded": false
+    },
+    {
+      "bytes": 20810,
+      "path": "research/tropical_semaev_20261223/analysis-summary-r1.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f3/f336bd7edd7e41da4280ce1ec74a1759a2ec5c53c9d2f6c68370d06cc2d7fc4f",
+      "sha256": "f336bd7edd7e41da4280ce1ec74a1759a2ec5c53c9d2f6c68370d06cc2d7fc4f",
+      "uploaded": false
+    },
+    {
+      "bytes": 2406,
+      "path": "research/tropical_semaev_20261223/REPORT.svg",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/71/716a8b46edcd5f7988b683557c14210470a2290c294cdbc69ed7f87dc998371f",
+      "sha256": "716a8b46edcd5f7988b683557c14210470a2290c294cdbc69ed7f87dc998371f",
+      "uploaded": false
+    },
+    {
+      "bytes": 2360,
+      "path": "research/tropical_semaev_20261223/HARDWARE.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/83/83bfa19beec1be754da4865eda0bc606f547da83a9a8deb5f1f61fe087a6ca79",
+      "sha256": "83bfa19beec1be754da4865eda0bc606f547da83a9a8deb5f1f61fe087a6ca79",
+      "uploaded": false
+    }
+  ],
   "repo": "cryptanalysis",
   "reports": {
     "pdf": null,

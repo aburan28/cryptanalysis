@@ -82,6 +82,20 @@ fn run_cell(name: String, instance: PublicInstance) -> Value {
             }
         }
     }
+    let tropical_null_selections_equal =
+        match (arms.get("tropical_shift_f4"), arms.get("null_valuation_f4")) {
+            (Some(tropical), Some(null)) => tropical["selections"]
+                .as_array()
+                .zip(null["selections"].as_array())
+                .is_some_and(|(tropical, null)| {
+                    tropical.len() == null.len()
+                        && tropical
+                            .iter()
+                            .zip(null)
+                            .all(|(tropical, null)| tropical["selected"] == null["selected"])
+                }),
+            _ => false,
+        };
     let matrix_gate = match (arms.get("full_shift_f4"), arms.get("tropical_shift_f4")) {
         (Some(full), Some(tropical)) => {
             let full_elements = full["stats"]["max_f4_matrix_elements"]
@@ -111,6 +125,7 @@ fn run_cell(name: String, instance: PublicInstance) -> Value {
         },
         "arms": arms,
         "exact": exact,
+        "tropical_null_selections_equal": tropical_null_selections_equal,
         "matrix_gate": matrix_gate,
         "independent_replay_errors": errors,
     })
@@ -140,7 +155,13 @@ fn planted_instance(instance: &PublicInstance) -> Option<(PublicInstance, [u64; 
 }
 
 fn run_controls() -> Value {
-    let instance = development_instances().remove(0).1;
+    let instance = PublicInstance {
+        p: 103,
+        a: 0,
+        b: 5,
+        base: vec![2, 3, 19],
+        target: (102, 2),
+    };
     let Some((planted, planted_key)) = planted_instance(&instance) else {
         return json!({"pass": false, "error": "no planted relation"});
     };
@@ -258,6 +279,10 @@ fn main() {
             .unwrap_or(0)
             > 0
     });
+    let tropical_null_selection_mismatch_cells = f4_cells
+        .iter()
+        .filter(|cell| cell["tropical_null_selections_equal"] != true)
+        .count();
     let complete_work_totals: BTreeMap<&str, u64> = TropicalArm::ALL
         .into_iter()
         .map(|arm| {
@@ -297,6 +322,7 @@ fn main() {
             "realized_matrix_cells": matrix_cells,
             "matrix_and_work_gate": matrix_gate,
             "nonconvex_observed": nonconvex,
+            "tropical_null_selection_mismatch_cells": tropical_null_selection_mismatch_cells,
             "complete_work_totals": complete_work_totals,
             "escalate": escalate,
         }
