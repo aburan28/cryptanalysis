@@ -1,0 +1,206 @@
+# Experiment Spec: LHW-PREPROCESSING-FRONTIER-20261223
+# Closing open_unexamined atlas lead LEAD-RHO-lhw-preprocessing-frontier (IDEA-20260930-79abd9)
+schema: crypto.experiment/v1
+id: EXP-LHW-PREPROC-FRONTIER-001
+version: 1
+title: "Low-weight ECDLP preprocessing frontier (P, S, T, epsilon, U) at m in {32, 40}, w in {4, 5, 6} (LEAD-RHO-lhw-preprocessing-frontier)"
+status: draft
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - low-hamming-weight
+  - preprocessing-frontier
+  - coppersmith-split-advice
+  - bernstein-lange-dp
+  - lead-atlas-closure
+links:
+  protocol: research/prime_field_lhw_preprocessing_frontier_20261223/PROTOCOL.md
+  results: research/prime_field_lhw_preprocessing_frontier_20261223/REPORT.md
+  predecessors:
+    - IDEA-20260930-79abd9
+    - LEAD-RHO-lhw-preprocessing-frontier
+  prs:
+    - isogeny-labs/cryptanalysis#3092
+question:
+  summary: >-
+    Closing open_unexamined generic-rho atlas lead LEAD-RHO-lhw-preprocessing-frontier
+    (IDEA-20260930-79abd9, "Low-weight DLP with preprocessing: the (P, S, T, epsilon, U) frontier"):
+    on a verified ordinary prime-order curve E(F_p) with p = 2^61 - 1 and prime order n > 2^61 > 2^40,
+    what are the exact (P, S, T, epsilon, |U|, S*T/|U|, S*T^2/|U|) frontier points across
+    (m, w) in {(32, 4), (32, 5), (32, 6), (40, 4), (40, 5), (40, 6)} and storage budgets
+    S in {64, 256, 1024, 4096} for coppersmith_split_advice, weight_restricted_bl_dp,
+    randomized_perm_split_advice, and online_coppersmith_babystep_no_precomp, and can any
+    preprocessing arm achieve S * T < 0.50 * |U| AND S * T^2 < 0.25 * |U|^2 while beating both
+    incumbents by >= 1.50x in online ops30 at matched (P, S) across m = 40, w in {5, 6}?
+  questions:
+    - id: Q1
+      text: "Does any preprocessing arm achieve S * T < 0.50 * |U| AND S * T^2 < 0.25 * |U|^2 while beating both coppersmith_split_advice and weight_restricted_bl_dp by >= 1.50x in online ops30 at matched (P, S) across m = 40, w in {5, 6} on Stream A and Stream A'?"
+    - id: Q2
+      text: "Does multi-mask compacted randomized_perm_split_advice strictly improve online T, online ops30, and advice hit probability epsilon over fixed-half coppersmith_split_advice at identical (P, S) once S > C(m/2, floor(w/2))?"
+    - id: Q3
+      text: "Does weight_restricted_bl_dp confirm the IDEA-20260930-79abd9 non-closure walk-region blowup |B(m, w) + J_T| >> |U| (achieving high genuine DP collision rate at m=32, w=4, S=4096 while collapsing to low epsilon and S * T^2 / |U| >> 10^4 at m=40, w in {5, 6})?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "FALSIFIER-LHW-SUBLINEAR-PREPROC NOT triggered: every arm stays on or above the static list-advice floor S * T >= 0.50 * |U| (predicted S * T / |U| >= 0.85 across all 24 (m, w, S) cells on both Stream A and Stream A'), with 6,144/6,144 (100%) verified [x]G == Q blind solves."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "In the post-saturation regime S > C(m/2, floor(w/2)) (notably S = 4096 across m=40, w in {5, 6}), randomized_perm_split_advice pushes epsilon -> 0.95..1.00 and beats fixed-half coppersmith_split_advice by >= 2.0x in online T and online ops30 at exact 1.000x matched (P, S)."
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: "weight_restricted_bl_dp achieves epsilon > 0.80 pure DP-trail collisions at (m=32, w=4, S=4096) with S * T^2 / |U| > 10^3, and drops to epsilon < 0.15 within T_bl_cap = 4096 steps at (m=40, w in {5, 6}), confirming IDEA-20260930-79abd9 walk-region expansion."
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-lhw-preproc-frontier-20261223
+  frozen:
+    - path: research/prime_field_lhw_preprocessing_frontier_20261223/PROTOCOL.md
+      sha256: 29047142e77a494a1b8d66665e37f9d308f13df22fbfceaa998c3d1c5892503f
+    - path: research/prime_field_lhw_preprocessing_frontier_20261223/PREDICTIONS.md
+      sha256: 694b5aac9c2a4c48e864bae986bd1973509b3ff871037ddea8ebed6e15462284
+    - path: research/prime_field_lhw_preprocessing_frontier_20261223/SEEDS.json
+      sha256: caaf36d03b54650761d9a620e69854a3d18193eaec75c28c7482963c285574a9
+paths:
+  root: research/prime_field_lhw_preprocessing_frontier_20261223
+  out: research/prime_field_lhw_preprocessing_frontier_20261223/results
+matrix:
+  axes:
+    m: [32, 40]
+    w: [4, 5, 6]
+    s: [64, 256, 1024, 4096]
+    arm:
+      - coppersmith_split_advice
+      - weight_restricted_bl_dp
+      - randomized_perm_split_advice
+      - online_coppersmith_babystep_no_precomp
+    stream: [A, A_prime]
+  id_template: "m{{m}}-w{{w}}-s{{s}}-{{arm}}-{{stream}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_lhw_preprocessing_frontier_20261223/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check Lean 4 proofs (Vandermonde split loss, Coppersmith permutation floor, TMD/list-advice bounds)"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_lhw_preprocessing_frontier_20261223/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-frontier
+    title: "Execute frozen 192-cell (6,144 blind solves) LHW preprocessing frontier sweep"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_lhw_preprocessing_frontier_20261223/native/Cargo.toml
+      - --
+      - --out
+      - research/prime_field_lhw_preprocessing_frontier_20261223/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_lhw_preprocessing_frontier_20261223/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured frontier measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_lhw_preprocessing_frontier_20261223/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.025
+metrics:
+  - id: exact-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 6,144 blind low-weight ECDLP solves verifying [x]G == Q, x < 2^m, popcount(x) == w (required 1.0)."
+    source:
+      file: research/prime_field_lhw_preprocessing_frontier_20261223/results/measurements.json
+      path: exact_recovery_rate
+    primary: true
+  - id: min-st-over-u
+    kind: derived
+    unit: ratio
+    description: "Minimum observed S * T / |U| across all 192 cells (falsifier clause requires < 0.50)."
+    source:
+      file: research/prime_field_lhw_preprocessing_frontier_20261223/results/measurements.json
+      path: min_st_over_u
+    primary: true
+  - id: min-st2-over-u2
+    kind: derived
+    unit: ratio
+    description: "Minimum observed S * T^2 / |U|^2 across m = 40, w in {5, 6} preprocessing cells."
+    source:
+      file: research/prime_field_lhw_preprocessing_frontier_20261223/results/measurements.json
+      path: min_m40_w56_st2_over_u2
+    primary: true
+  - id: perm-vs-fixed-ops30-gain-m40-s4096
+    kind: derived
+    unit: ratio
+    description: "Online ops30 speedup ratio of randomized_perm_split_advice over coppersmith_split_advice at m = 40, w in {5, 6}, S = 4096."
+    source:
+      file: research/prime_field_lhw_preprocessing_frontier_20261223/results/measurements.json
+      path: min_m40_w56_s4096_perm_vs_fixed_ops30_gain
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-LHW-SUBLINEAR-PREPROC
+      about: [Q1]
+      when: "any preprocessing arm achieves S * T < 0.50 * |U| AND S * T^2 < 0.25 * |U|^2 while beating both coppersmith_split_advice and weight_restricted_bl_dp by >= 1.50x in online ops30 at matched (P, S) across m = 40, w in {5, 6} on Stream A and Stream A' with 100% verified [x]G == Q"
+      verdict: "falsifier-triggered (sub-linear low-weight preprocessing point breaks the S * T >= 0.50 * |U| list-advice barrier)"
+    - id: FRONTIER-MAPPED-LEAD-CLOSED
+      about: [Q1, Q2, Q3]
+      when: "exact_recovery_rate == 1.0 across all 6,144 blind solves in < 90 s, FALSIFIER-LHW-SUBLINEAR-PREPROC is NOT triggered (S * T / |U| >= 0.50 everywhere), randomized_perm_split_advice beats fixed-half coppersmith_split_advice at S > C(m/2, floor(w/2)) under matched (P, S), and weight_restricted_bl_dp confirms walk-region blowup S * T^2 / |U| >> 1"
+      verdict: "lead-closed-frontier-mapped (randomized_perm_split_advice beats fixed-half Coppersmith by constant factors in the post-saturation regime S > C(m/2, floor(w/2)), but list advice remains bound to S * T = Theta(|U|) and translation-walk DP tables suffer non-closure walk-region expansion)"
+  invalidation:
+    - "Any of the 6,144 blind solves failing [x]G == Q, x < 2^m, or popcount(x) == w."
+    - "Any non-zero sorry or non-standard axiom in lean/LhwPreprocFrontier.lean."
+  censoring:
+    - "Full 192-cell measurement runtime must remain strictly < 90 s."
+reporting:
+  results_file: research/prime_field_lhw_preprocessing_frontier_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_lhw_preprocessing_frontier_20261223/results/measurements.json
+    - research/prime_field_lhw_preprocessing_frontier_20261223/REPORT.md
+    - research/prime_field_lhw_preprocessing_frontier_20261223/REPORT.svg
+    - research/prime_field_lhw_preprocessing_frontier_20261223/REPORT.pdf
+    - research/prime_field_lhw_preprocessing_frontier_20261223/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]
