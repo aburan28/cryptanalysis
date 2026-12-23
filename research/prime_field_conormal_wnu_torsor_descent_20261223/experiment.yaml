@@ -1,0 +1,191 @@
+schema: crypto.experiment/v1
+id: EXP-CONORMAL-WNU-TORSOR-DESCENT-001
+experiment_tag: CONORMAL-WNU-TORSOR-DESCENT-20261223
+version: 1
+title: "ECDLP-IDEA-159 Non-Diagonal Conormal-Polar / Relative Jacobian Generic-Stalk Rees Blowup Audit (m = 3, 4, 5), ECDLP-IDEA-158 Nonfaithful x-Only WNU Polymorphism & Sign-Branch Lift Audit, and ECDLP-IDEA-010 Torsor Deck-Orbit Canonicalization & Certified Pushforward Descent vs W = 16 Pollard Rho (12..20-Bit Cold ECDLP)"
+status: frozen
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - ecdlp-idea-159
+  - conormal-polar-blowup
+  - ecdlp-idea-158
+  - kummer-wnu-polymorphism
+  - ecdlp-idea-010
+  - torsor-deck-orbit-descent
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-EXO-ideas-corpus-algebraic-transforms
+  protocol: research/prime_field_conormal_wnu_torsor_descent_20261223/PROTOCOL.md
+  predictions: research/prime_field_conormal_wnu_torsor_descent_20261223/PREDICTIONS.md
+  seeds: research/prime_field_conormal_wnu_torsor_descent_20261223/SEEDS.json
+  results: research/prime_field_conormal_wnu_torsor_descent_20261223/REPORT.md
+  prior_evidence:
+    - research/a3_pkm_m5_inputs_20261129/PROTOCOL.md
+    - research/aux_curve_isogeny_dickson_conjugacy_20261219/REPORT.md
+question:
+  summary: >-
+    (1) On the reduced elliptic addition incidence V_R^{(m)} (m in {3,4,5}) over ordinary prime-field
+    curves E(F_p) (10b..18b), does any target-independent relative Jacobian/Fitting, non-diagonal
+    Teissier conormal-polar, or Semaev chain Hessian ideal avoid unit-stalk collapse on the generic
+    all-distinct etale stratum or yield source-distinguishing Rees valuation atoms? (2) On prime-order
+    E(F_p), do 4 adjacent Kummer abscissas and 7 ternary S_3 atoms primitive-positive define faithful
+    signed addition, do all proper sign-branch subsets fail x-only lift-invariance, and do any
+    non-affine ternary WNU polymorphisms survive on non-degenerate induced sparse x-factor-base
+    templates (|F_x| in {4,5,6,7})? (3) Across explicit degree-d (d in {2,3,4,5,7}) cyclic torsor
+    covers pi_d : E' -> E (12b..20b), does scalar-blind deck-orbit canonicalization beat cover-ablated
+    source-base IC or W = 16 Pollard rho, or does non-homomorphic Gamma-coset drift (~(d-1)/d) collapse
+    per-trial yield by ~1/d (and trivialize to 1.00x parity when Gamma(F_p) = {O})?
+  questions:
+    - id: Q1
+      text: "Across 48 ordinary prime-order curves (10b..18b) and arities m in {3, 4, 5}, what is the generic all-distinct etale unit-stalk rate of J_Fit^{(m)}, J_pol^{(m)}, and J_Semaev^{(m)} (57,600 witnesses) vs ramified diagonal/anti-diagonal/2-torsion density and Rees valuation source-permutation collision rate (vs 4,800 planted nodal/cuspidal toric blowup positive-control trials)?"
+    - id: Q2
+      text: "Across 48 ordinary prime-order curves (10b..18b), what is the 4-state Kummer orientation & 7-atom S_3 signed-addition exactness, what fraction of the 14 + 254 + 65,534 proper non-empty signed summation branch subsets fail x-only lift-invariance, and how many non-degenerate induced sparse factor-base Kummer templates (|F_x| in {4, 5, 6, 7}, 96 cells) admit a preserving ternary WNU polymorphism vs planted non-affine semilattice/majority controls?"
+    - id: Q3
+      text: "Across 12b..20b cold ECDLP and cover degrees d in {2, 3, 4, 5, 7} (1,240 cold solves across Regime I split Gamma(F_p) ~= Z/dZ Velu cyclic torsors and Regime II non-split Gamma(F_p) = {O} [d]_E torsors), how do canonical_deck_orbit_ic, exhaustive_branch_ic, oracle_branch_posctrl, and cover_ablated_base_ic compare in Gamma-coset defect, trial yield, cold ops30, and wall ms against W = 16 cyclefree_pollard_rho?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Across 48 ordinary curves and m in {3,4,5}, J_Fit^{(m)} and J_Semaev^{(m)} achieve 100.00% (57,600/57,600) generic etale unit stalk (0 exceptional Rees atoms) and J_pol^{(m)} >= 99.99% unit stalk; ramified sub-strata exhibit codimension >= 1 density (<= 3/B) and 100.00% Rees valuation collisions across source-permuted/distinct atom pairs; planted nodal/cuspidal toric blowup control achieves 100.00% (4,800/4,800) branch recovery."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "4-state Kummer windows recover signed A in E(F_p) with 100.00% uniqueness (0 collisions across 16 exhaustive sweeps and 24,000 random points across 48 curves), 7-atom Add_D achieves 100.00% true-sum acceptance and 100.00% distinct sign-flip rejection, and 100.00% (3,158,496/3,158,496) of proper non-empty sign-branch subsets fail x-only lift-invariance."
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: "Exact arc-consistent backtracking (50,000-node cap) finds a non-affine idempotent ternary WNU in 96/96 (100.00%) planted semilattice/majority CSP controls vs 0/96 (0.00%) non-degenerate induced Kummer templates on |F_x| in {4,5,6,7} (blocked by S_3(u,u,u) = -psi_3(u) != 0), with oriented-lift polymorphisms collapsing 100.00% to trivial coordinate projections."
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: "All 1,240/1,240 cold ECDLP solves verify [x]P == Q with 0 false pushforward certificates and 100% corrupted-certificate rejection; Regime I canonical_deck_orbit_ic suffers Gamma-coset defect >= 0.44 at d=2 rising to >= 0.80 at d=7 (yield ~1/d of cover_ablated_base_ic), Regime II collapses to 1.0000x yield parity, and W=16 cyclefree_pollard_rho beats all cover/IC arms by > 8x in median cold ops30 at 20b (> 25x vs canonical_deck_orbit_ic at d=7)."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-conormal-wnu-torsor-descent-20261223
+  frozen:
+    - path: research/prime_field_conormal_wnu_torsor_descent_20261223/PROTOCOL.md
+      sha256: 264d9b875297e774c65d1dfb5834569c3fad73807b7e6fb84cbbff6659626c27
+    - path: research/prime_field_conormal_wnu_torsor_descent_20261223/PREDICTIONS.md
+      sha256: d43bdfe14cff4e133729f2b6ad0a1482fec0cff8c86eeadee5b8956af89f6add
+    - path: research/prime_field_conormal_wnu_torsor_descent_20261223/SEEDS.json
+      sha256: e24134848d5b560c48f9f531bda576ecf03aaa71d2358de2e5b831045d2c5a43
+paths:
+  root: research/prime_field_conormal_wnu_torsor_descent_20261223
+  out: research/prime_field_conormal_wnu_torsor_descent_20261223/results
+matrix:
+  axes:
+    bits: [12, 14, 16, 18, 20]
+    torsor_degree_d: [2, 3, 4, 5, 7]
+    solver:
+      - canonical_deck_orbit_ic
+      - exhaustive_branch_ic
+      - oracle_branch_posctrl
+      - cover_ablated_base_ic
+      - cyclefree_pollard_rho
+    wnu_fx_size: [4, 5, 6, 7]
+    conormal_arity_m: [3, 4, 5]
+    stream: [A, A_prime]
+  id_template: "b{{bits}}-d{{torsor_degree_d}}-{{solver}}-Fx{{wnu_fx_size}}-m{{conormal_arity_m}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_conormal_wnu_torsor_descent_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_conormal_wnu_torsor_descent_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_conormal_wnu_torsor_descent_20261223/native/target/release/conormal_wnu_torsor
+      - --out
+      - research/prime_field_conormal_wnu_torsor_descent_20261223/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_conormal_wnu_torsor_descent_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.011
+metrics:
+  - id: idea159-generic-etale-unit-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of generic all-distinct etale witnesses (57,600 across 48 ordinary curves and m in {3,4,5}) where J_Fit^{(m)} and J_Semaev^{(m)} generate the unit ideal F_p (must equal 1.0)."
+    primary: true
+  - id: idea159-ramified-valuation-collision-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of ramified diagonal/anti-diagonal source-permuted / distinct factor-base pairs producing identical Rees exceptional valuation orders."
+    primary: true
+  - id: idea158-kummer-4window-uniqueness-rate
+    kind: derived
+    unit: ratio
+    description: "Signed-point orientation uniqueness rate of 4 adjacent Kummer abscissas and 7-atom S_3 faithful addition across 48 ordinary curves (must equal 1.0)."
+    primary: true
+  - id: idea158-proper-branch-deletion-failure-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of all 14 + 254 + 65,534 proper non-empty signed summation branch subsets failing x-only quotient lift-invariance across 48 curves (must equal 1.0)."
+    primary: true
+  - id: idea158-nondeg-kummer-wnu-survivors
+    kind: counted
+    unit: count
+    description: "Number of non-degenerate induced Kummer templates (|F_x| in {4,5,6,7}, 96 cells) admitting any preserving ternary WNU polymorphism (vs 96/96 planted positive controls)."
+    primary: true
+  - id: idea010-20b-canonical-over-rho-ops30
+    kind: derived
+    unit: ratio
+    description: "Ratio of median cold ops30 at 20b for canonical_deck_orbit_ic (pooled and at d = 7) relative to W = 16 cyclefree_pollard_rho."
+    primary: true
+outcome:
+  decision_rules:
+    - id: TRIPLE-OBSTRUCTION-CONFIRMED-GENERIC-STALK-KUMMER-WNU-TORSOR-BRANCH
+      about: [Q1, Q2, Q3]
+      when: "idea159_generic_etale_unit_rate == 1.0 AND idea159_ramified_valuation_collision_rate == 1.0 AND idea159_planted_toric_recovery_rate == 1.0 AND idea158_kummer_4window_uniqueness_rate == 1.0 AND idea158_proper_branch_deletion_failure_rate == 1.0 AND idea158_planted_wnu_found == 96 AND idea158_nondeg_kummer_wnu_survivors == 0 AND idea010_verified_solves == 1240 AND idea010_regime1_d2_coset_defect >= 0.44 AND idea010_regime1_d7_coset_defect >= 0.80 AND idea010_regime2_yield_parity == 1.0 AND idea010_20b_ablated_over_rho_ops30 > 8.0 AND idea010_20b_d7_canonical_over_rho_ops30 > 25.0"
+      verdict: "triple-obstruction-confirmed (ECDLP-IDEA-159 target-independent relative Jacobian/Semaev/polar ideals collapse to unit generic stalks creating 0 exceptional Rees atoms while colliding on codimension >= 1 ramified strata; ECDLP-IDEA-158 4-state Kummer windows + 7 S_3 atoms pp-define signed addition, 100% of proper sign-branch subsets fail x-only lift-invariance, and 0/96 non-degenerate induced Kummer templates admit a ternary WNU; ECDLP-IDEA-010 scalar-blind deck-orbit canonicalization suffers ~(d-1)/d Gamma-coset drift cutting yield by ~1/d while Gamma(F_p)={O} trivializes to 1.00x yield parity, with W=16 Pollard rho strictly dominating all torsor/IC arms across 12..20 bits)"
+    - id: FALSIFIER-SUB-RHO-POLAR-WNU-OR-TORSOR-DESCENT
+      about: [Q1, Q2, Q3]
+      when: "idea159_generic_etale_unit_rate < 1.0 OR idea158_nondeg_kummer_wnu_survivors > 0 OR idea010_20b_canonical_over_rho_ops30 < 1.0 OR idea010_20b_exhaustive_over_rho_ops30 < 1.0"
+      verdict: "sub-obstruction-detected (either a target-independent polar ideal is nonunit on the generic etale stratum, a non-degenerate induced Kummer template admits a ternary WNU, or a torsor deck-orbit arm beats cold W = 16 Pollard rho at 20 bits)"
+  invalidation:
+    - "Any failure of planted nodal/cuspidal toric Rees blowup positive control (< 100% recovery across 4,800 trials)."
+    - "Any failure of planted non-affine semilattice/majority WNU positive control (< 96/96 discovered within 50,000-node cap)."
+    - "Any false upstairs/pushforward certificate, accepted corrupted negative-control certificate, or discrete-log verification failure [x]P != Q across 1,240 cold solves."
+    - "Any sorry or non-standard axiom in lean/ConormalWnuTorsor.lean."
+  censoring:
+    - "Total measurement suite runtime exceeding 40 s."
+reporting:
+  results_file: research/prime_field_conormal_wnu_torsor_descent_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_conormal_wnu_torsor_descent_20261223/results/measurements.json
+    - research/prime_field_conormal_wnu_torsor_descent_20261223/REPORT.md
+    - research/prime_field_conormal_wnu_torsor_descent_20261223/REPORT.svg
+    - research/prime_field_conormal_wnu_torsor_descent_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
