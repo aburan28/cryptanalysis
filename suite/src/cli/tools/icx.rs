@@ -24,10 +24,11 @@
 mod isogeny_class;
 mod summation_gb;
 
+use std::ffi::{OsString};
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
-use clap::{Args, Parser, Subcommand};
+use clap::{Args, FromArgMatches, Parser, Subcommand};
 use serde_json::{json, Value};
 
 use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
@@ -1118,12 +1119,128 @@ fn execute(cli: &Cli) -> Result<Value, String> {
 
 /// Run the `ca-icx` command line on `args` (the first item is the program
 /// name, as in `std::env::args_os`).
+/// The subcommand names the lazy dispatcher knows: clap's kebab-case
+/// rendering of every `Action` variant.  `lazy_dispatch_covers_every_subcommand`
+/// checks this list against the tree that was actually built, so a variant
+/// that forgets its entry here falls back to the full parse rather than
+/// being silently skipped.
+const LAZY_SUBCOMMANDS: &[&str] = &[
+    "summation-gb",
+    "isogeny-class",
+    "solve",
+    "list",
+    "inspect",
+    "estimate",
+    "xedni",
+    "xedni-lift",
+    "xedni-solve",
+    "xedni-relations",
+    "xedni-rank-control",
+    "run",
+    "split-graph",
+    "split-graph-fresh",
+    "split-graph-verify",
+    "qq-prym-relations",
+    "fp-trail-truth",
+    "fp-m3-ir",
+    "m3-pencil-ratchet",
+    "m4-ratchet",
+    "fes",
+    "install",
+    "update",
+];
+
+/// The parent's `--json` flag, mirrored onto a subcommand tree: the
+/// parent declares it `global = true`, so the full parse accepts it
+/// anywhere in the subcommand's arguments; the lazy tree gets the same
+/// flag with the same semantics.
+fn json_arg() -> clap::Arg {
+    clap::Arg::new("json")
+        .long("json")
+        .global(true)
+        .action(clap::ArgAction::SetTrue)
+        .help("Emit a machine-readable JSON report.")
+}
+
+/// Increment 68: the run path builds only the one subcommand it was
+/// invoked with.  clap's derive builds the whole `Action` tree at every
+/// process start — ~0.8M instructions for a binary whose every run uses
+/// one subcommand (`--version`, which builds the tree and prints one
+/// line, costs 0.83M — a third of the degree-13 run).  This dispatcher
+/// recognises a known subcommand name, builds that subcommand's own
+/// tree plus the global `--json` flag, and parses against it; every
+/// other invocation — `--help`, `--version`, an unknown subcommand, a
+/// positional curve, a failed lazy parse — falls through to the full
+/// `Cli::parse_from`, so the help, error and suggestion behaviour is
+/// untouched.
+fn lazy_cli(argv: &[OsString]) -> Option<Cli> {
+    let name = argv.get(1)?.to_str()?;
+    if !LAZY_SUBCOMMANDS.contains(&name) {
+        return None;
+    }
+    let rest: Vec<OsString> = argv[2..].to_vec();
+    // One arm per variant: the name selects exactly one tree, so a
+    // subcommand's arguments are never parsed against another's.  A
+    // failed parse (or a failed arg extraction) yields `None` and the
+    // caller falls back to the full parse, which renders clap's own
+    // errors.
+    macro_rules! sub {
+        ($ty:ty, $variant:ident) => {{
+            let cmd = <$ty>::augment_args(clap::Command::new("icx")).arg(json_arg());
+            // clap's standalone parse expects the program name as the
+            // first element: the subcommand name stands in for it.
+            match cmd.try_get_matches_from(
+                std::iter::once(OsString::from(name)).chain(rest.iter().cloned()),
+            ) {
+                Ok(m) => {
+                    let json = m.get_flag("json");
+                    <$ty>::from_arg_matches(&m).ok().map(|args| Cli {
+                        command: Some(Action::$variant(args)),
+                        curve: None,
+                        json,
+                    })
+                }
+                Err(_) => None,
+            }
+        }};
+    }
+    match name {
+        "summation-gb" => sub!(summation_gb::SummationGbArgs, SummationGb),
+        "isogeny-class" => sub!(isogeny_class::IsogenyClassArgs, IsogenyClass),
+        "solve" => sub!(crate::cryptanalysis::certicom_dlp_cli::SolveArgs, Solve),
+        "list" => sub!(ListArgs, List),
+        "inspect" => sub!(CurveArg, Inspect),
+        "estimate" => sub!(EstimateArgs, Estimate),
+        "xedni" => sub!(XedniArgs, Xedni),
+        "xedni-lift" => sub!(XedniLiftArgs, XedniLift),
+        "xedni-solve" => sub!(XedniSolveArgs, XedniSolve),
+        "xedni-relations" => sub!(XedniRelationsArgs, XedniRelations),
+        "xedni-rank-control" => sub!(XedniRankControlArgs, XedniRankControl),
+        "run" => sub!(RunArgs, Run),
+        "split-graph" => sub!(SplitGraphArgs, SplitGraph),
+        "split-graph-fresh" => sub!(SplitGraphFreshArgs, SplitGraphFresh),
+        "split-graph-verify" => sub!(SplitGraphVerifyArgs, SplitGraphVerify),
+        "qq-prym-relations" => sub!(prime_qq_prym_relations::QqPrymCliArgs, QqPrymRelations),
+        "fp-trail-truth" => sub!(prime_fp_trail_truth::FpTrailTruthArgs, FpTrailTruth),
+        "fp-m3-ir" => sub!(prime_fp_m3_ir::FpM3IrArgs, FpM3Ir),
+        "m3-pencil-ratchet" => sub!(prime_m3_pencil_ratchet::M3PencilCliArgs, M3PencilRatchet),
+        "m4-ratchet" => sub!(prime_m4_ratchet::M4RatchetCliArgs, M4Ratchet),
+        "fes" => sub!(FesArgs, Fes),
+        "install" => sub!(InstallArgs, Install),
+        "update" => sub!(UpdateArgs, Update),
+        _ => None,
+    }
+}
+
 pub fn run_from<I, T>(args: I) -> ExitCode
 where
     I: IntoIterator<Item = T>,
     T: Into<std::ffi::OsString> + Clone,
 {
-    let cli = Cli::parse_from(args);
+    // Increment 68: lazy dispatch — the known-subcommand path builds
+    // one subcommand's tree; everything else takes the full parse.
+    let argv: Vec<OsString> = args.into_iter().map(Into::into).collect();
+    let cli = lazy_cli(&argv).unwrap_or_else(|| Cli::parse_from(argv.iter().cloned()));
     let mut report = match execute(&cli) {
         Ok(v) => v,
         Err(message) => json!({
@@ -1148,3 +1265,75 @@ where
         ExitCode::FAILURE
     }
 }
+
+#[cfg(test)]
+mod lazy_dispatch_tests {
+    use super::*;
+
+    /// The static name list must match the built tree exactly, so a
+    /// variant that forgets its entry here falls back to the full parse
+    /// rather than being silently skipped — and a renamed variant cannot
+    /// strand its lazy arm.
+    #[test]
+    fn lazy_dispatch_covers_every_subcommand() {
+        let cmd = <Action as Subcommand>::augment_subcommands(clap::Command::new("icx"));
+        let built: Vec<String> = cmd.get_subcommands().map(|s| s.get_name().to_string()).collect();
+        assert_eq!(
+            built.len(),
+            LAZY_SUBCOMMANDS.len(),
+            "subcommand count: built {built:?} vs lazy {LAZY_SUBCOMMANDS:?}"
+        );
+        for name in &built {
+            assert!(
+                LAZY_SUBCOMMANDS.contains(&name.as_str()),
+                "missing from LAZY_SUBCOMMANDS: {name}"
+            );
+        }
+    }
+
+    /// The lazy and the full parse must produce the same report for a
+    /// light subcommand — the dispatch may move the work, never the
+    /// outcome.
+    #[test]
+    fn lazy_and_full_agree_on_a_light_subcommand() {
+        let argv: Vec<OsString> = ["ca-icx", "list"].iter().map(|s| OsString::from(s)).collect();
+        let lazy = lazy_cli(&argv).expect("lazy dispatch must handle `list`");
+        let full = Cli::try_parse_from(argv.iter().cloned()).expect("full parse");
+        let r_lazy = execute(&lazy).expect("execute lazy");
+        let r_full = execute(&full).expect("execute full");
+        assert_eq!(r_lazy, r_full);
+    }
+
+    /// The global `--json` flag must survive the lazy path (the parent
+    /// declares it `global = true`; the lazy tree mirrors it).
+    #[test]
+    fn lazy_path_carries_the_json_flag() {
+        let argv: Vec<OsString> =
+            ["ca-icx", "list", "--json"].iter().map(|s| OsString::from(s)).collect();
+        let lazy = lazy_cli(&argv).expect("lazy dispatch");
+        assert!(lazy.json, "--json must reach the lazy parse");
+    }
+
+    /// Everything the lazy path does not claim falls through: unknown
+    /// subcommands, the help and version flags, and help rendered inside
+    /// a subcommand (a lazy parse of `--help` fails and the full parse
+    /// renders clap's own help).
+    #[test]
+    fn the_lazy_path_falls_through_when_it_does_not_claim() {
+        for argv in [
+            vec!["ca-icx"],
+            vec!["ca-icx", "--help"],
+            vec!["ca-icx", "--version"],
+            vec!["ca-icx", "nosuchsub"],
+            vec!["ca-icx", "run", "--help"],
+            vec!["ca-icx", "--json", "run", "ecc2-131"],
+        ] {
+            let os: Vec<OsString> = argv.iter().map(|s| OsString::from(s)).collect();
+            assert!(
+                lazy_cli(&os).is_none(),
+                "lazy must not claim {argv:?}"
+            );
+        }
+    }
+}
+
