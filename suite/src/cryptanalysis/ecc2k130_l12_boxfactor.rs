@@ -2703,6 +2703,27 @@ mod tests {
         assert_eq!(ell1x_box_sum_factored_chunked_f2m(ctx, &coeffs, 10, 4, 0), ctx.zero());
     }
 
+    /// Two-hub evaluator at digit length 1 (the N = b+1 acceptance shape):
+    /// brute-force ground truth at a tiny volume.
+    #[test]
+    fn ell1x_matches_bruteforce_digit_length_one() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let bases = vec![
+            F2mElement::from_biguint(&BigUint::from(3u8), 8),
+            F2mElement::from_biguint(&BigUint::from(5u8), 8),
+            F2mElement::from_biguint(&BigUint::from(7u8), 8),
+        ];
+        let term = synthetic_ell1x_term(4, 1, 2, 2, 8, true);
+        let forms = unit_forms(&term);
+        let ref_sum = brute_force_box_sum_f2m(ctx, &term, &bases, &bases, &[]).unwrap();
+        let coeffs = ell1x_term_coefficients(ctx, &term, &forms, &bases, 4, 1).unwrap();
+        let got = ell1x_box_sum_factored_f2m(ctx, &coeffs, 4, 1);
+        assert_eq!(got, ref_sum);
+        let par = ell1x_box_terms_parallel_sum_f2m(ctx, &[term], &bases, 4, 1, 2).unwrap();
+        assert_eq!(par, ref_sum);
+    }
+
     /// Parallel == sequential for the two-hub term-level parallel entry
     /// point (the oracle's dispatch path): three distinct synthetic terms
     /// (digit-leaf coupling on/off, different huge lengths), 4 threads;

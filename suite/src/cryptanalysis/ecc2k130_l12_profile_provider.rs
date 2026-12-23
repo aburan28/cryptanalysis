@@ -3794,6 +3794,69 @@ mod tests {
         );
     }
 
+    /// ACCEPTANCE (ignored): the FULL real ell>=1 digit box — S_0(b+1) and
+    /// S_-e2(b+1) through the prefix oracle (two-hub dispatch, term-level
+    /// parallel, 64 threads).  First end-to-end real-coefficient run of the
+    /// two-hub path; expected ~1 day per shift on 64 threads (~23 h each,
+    /// ~0.91 us per hub value x 2^34 hub values x 344 terms).  Launch under
+    /// `exp compute` as a durable job.  The artifacts are the two prefix
+    /// values and the wall time (printed); a dispatch error would panic with
+    /// the two-hub/blocker message rather than return a value.
+    #[test]
+    #[ignore]
+    fn real_profile_full_ell1_box_acceptance() {
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let (curve, p0, q0) =
+            crate::cryptanalysis::ecc2k130_l12_real_columns::public_curve_and_target();
+        let data = build_family_chart_data(ctx, &curve, &p0, &q0, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let bits = vec![false; cols.s0 - 1];
+        let mut enet = crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2::new(&curve, p0, q0);
+        let mut node = F2mElement::from_biguint(&BigUint::from(2u8), ctx.m);
+        let mut pair = family_profile_bases_at_node_with_inverse(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+        ).unwrap();
+        let mut tries = 0u64;
+        while (pair.0.iter().any(|b| b.is_zero()) || pair.1.iter().any(|b| b.is_zero()))
+            && tries < 32
+        {
+            tries += 1;
+            node = F2mElement::from_biguint(&BigUint::from(tries + 2), ctx.m);
+            pair = family_profile_bases_at_node_with_inverse(
+                ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+            ).unwrap();
+        }
+        let mut oracle = FactorizedRealPrefixOracle {
+            ctx,
+            provider,
+            bases: pair.0,
+            inverse_bases: pair.1,
+            max_threads: 64,
+        };
+        let b_plus_1 = BigUint::from(cols.b) + BigUint::from(1u8);
+        let t0 = std::time::Instant::now();
+        let s0 = oracle.prefix(crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift::Zero,
+            &b_plus_1);
+        let e0 = t0.elapsed();
+        let t1 = std::time::Instant::now();
+        let sme2 = oracle.prefix(crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift::MinusE2,
+            &b_plus_1);
+        let e1 = t1.elapsed();
+        println!(
+            "full ell=1 box (N=b+1): S0 is_zero={} in {:.0}s; S_-e2 is_zero={} in {:.0}s",
+            s0.is_zero(), e0.as_secs_f64(), sme2.is_zero(), e1.as_secs_f64()
+        );
+    }
+
 
     /// Cost analysis (ignored by default) of the real N=1 packed terms for
     /// the Section 6 Fourier/CRT layer: exact axis lengths and enumeration
