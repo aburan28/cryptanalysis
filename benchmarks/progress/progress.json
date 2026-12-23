@@ -25,14 +25,19 @@
       "reason": "The raw outputs, entry directory and report PDF are absent. The record is pinned in benchmarks/evidence-loss.json and excluded from comparisons; its report.pdf is a loss note.",
       "record": "benchmarks/records/20261121T2238Z-mitm-coset-filter-ratchet.json",
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
+    },
+    {
+      "reason": "Closed historical evidence retained unchanged. Its cold interval omitted closure enumeration and output certification, and U=7 discovery was unresolved; its 1.401260 value is only the OLS slope of discovery-inclusive lower-bound medians and its cold gate is undecided. Corrected measurements use a separate record and raw paths.",
+      "record": "benchmarks/records/20261223T0030Z-mw-lattice-lift.json",
+      "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261223T0030Z-mw-lattice-lift",
-  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
+  "latest_record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 108,
+    "measured": 109,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1750,48 +1755,51 @@
     },
     {
       "better": "lower",
-      "first": 38.9133140865,
-      "latest": 38.9133140865,
+      "first": 38.9298474775,
+      "latest": 38.9298474775,
       "latest_derived": {},
-      "metric": "cold_median_u17",
+      "metric": "complete_cold_median_u17",
       "points": [
         {
-          "commit": "a308a2a52f4f",
+          "commit": "94ccb34f9988",
           "date": "2026-12-23",
           "derived": {},
           "n": null,
-          "record": "20261223T0030Z-mw-lattice-lift",
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
           "reference": null,
           "reference_kind": null,
           "spread": null,
-          "summary": "Exact SA-23 MW lattice: solver slope 1.021518, discovery-inclusive cold slope 1.401260; cold <1.2 reopening gate fails",
-          "value": 38.9133140865
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 38.9298474775
         }
       ],
-      "problem": "ecdlp:sa23-mw-lattice-lift",
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
       "unit": "wall_s"
     },
     {
       "better": "lower",
-      "first": 1.4012600241516247,
-      "latest": 1.4012600241516247,
+      "first": 1.5928754980877462,
+      "latest": 1.5928754980877462,
       "latest_derived": {},
-      "metric": "cold_slope_bits_per_unknown",
+      "metric": "complete_cold_slope_bits_per_unknown",
       "points": [
         {
-          "commit": "a308a2a52f4f",
+          "commit": "94ccb34f9988",
           "date": "2026-12-23",
           "derived": {},
-          "n": null,
-          "record": "20261223T0030Z-mw-lattice-lift",
+          "n": 2000,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
           "reference": null,
           "reference_kind": null,
-          "spread": null,
-          "summary": "Exact SA-23 MW lattice: solver slope 1.021518, discovery-inclusive cold slope 1.401260; cold <1.2 reopening gate fails",
-          "value": 1.4012600241516247
+          "spread": [
+            1.5924945156122436,
+            1.593410135343845
+          ],
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 1.5928754980877462
         }
       ],
-      "problem": "ecdlp:sa23-mw-lattice-lift",
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
       "unit": "ratio"
     },
     {
@@ -1802,42 +1810,42 @@
       "metric": "enumeration_slope_bits_per_unknown",
       "points": [
         {
-          "commit": "a308a2a52f4f",
+          "commit": "94ccb34f9988",
           "date": "2026-12-23",
           "derived": {},
           "n": null,
-          "record": "20261223T0030Z-mw-lattice-lift",
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
           "reference": null,
           "reference_kind": null,
           "spread": null,
-          "summary": "Exact SA-23 MW lattice: solver slope 1.021518, discovery-inclusive cold slope 1.401260; cold <1.2 reopening gate fails",
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
           "value": 0.8253954896299731
         }
       ],
-      "problem": "ecdlp:sa23-mw-lattice-lift",
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
       "unit": "ratio"
     },
     {
       "better": "lower",
-      "first": 1.0215179854615517,
-      "latest": 1.0215179854615517,
+      "first": 0.9832860412019693,
+      "latest": 0.9832860412019693,
       "latest_derived": {},
       "metric": "solver_slope_bits_per_unknown",
       "points": [
         {
-          "commit": "a308a2a52f4f",
+          "commit": "94ccb34f9988",
           "date": "2026-12-23",
           "derived": {},
           "n": null,
-          "record": "20261223T0030Z-mw-lattice-lift",
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
           "reference": null,
           "reference_kind": null,
           "spread": null,
-          "summary": "Exact SA-23 MW lattice: solver slope 1.021518, discovery-inclusive cold slope 1.401260; cold <1.2 reopening gate fails",
-          "value": 1.0215179854615517
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 0.9832860412019693
         }
       ],
-      "problem": "ecdlp:sa23-mw-lattice-lift",
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
       "unit": "ratio"
     },
     {

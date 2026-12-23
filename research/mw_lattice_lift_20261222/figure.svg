@@ -13,7 +13,7 @@
   </defs>
   <rect width="1200" height="720" fill="white"/>
   <text x="45" y="50" class="title">SA-23 explicit Mordell–Weil lattice lift</text>
-  <text x="45" y="80" class="small">Sources: SA-23 REPORT/AUDIT and ERRATA 8–9; frozen protocol in this directory</text>
+  <text x="45" y="80" class="small">Sources: SA-23 REPORT/AUDIT and ERRATA 8–9; corrected amendment and record in this directory</text>
 
   <rect x="45" y="115" width="300" height="190" class="box"/>
   <text x="65" y="148" class="head">1. Exact lattice setup</text>
@@ -21,7 +21,7 @@
   <text x="65" y="208" class="text">Shioda height pairing</text>
   <text x="65" y="236" class="text">Bareiss + Hermite saturation</text>
   <text x="65" y="264" class="text">Integral root coordinates</text>
-  <text x="65" y="292" class="small">Charge discovery and every setup phase</text>
+  <text x="65" y="292" class="small">Charge fresh U=7 discovery and closure</text>
 
   <rect x="450" y="115" width="300" height="190" class="box"/>
   <text x="470" y="148" class="head">2. Structured solver</text>
@@ -37,15 +37,17 @@
   <text x="875" y="208" class="text">Exact fibre target match</text>
   <text x="875" y="236" class="text">Planted + honest targets</text>
   <text x="875" y="264" class="text">Negative + mutated controls</text>
-  <text x="875" y="292" class="small">A/A counters and coordinates</text>
+  <text x="875" y="292" class="small">Certificates inside cold work; all 3 arms</text>
   <path d="M345 210 L445 210" class="arrow"/>
   <path d="M750 210 L850 210" class="arrow"/>
 
-  <rect x="45" y="345" width="520" height="155" class="gate"/>
-  <text x="65" y="378" class="head">Prescribed-fibre and reopening gate</text>
-  <text x="65" y="410" class="text">Fixed d: Pr[lift] ≤ S/(p+1) = Θ(p⁻¹), so α = 1.</text>
-  <text x="65" y="440" class="text">Caps: U ≥ (5/12) log₂p + O(log log p).</text>
-  <text x="65" y="470" class="text">Total exponent &lt; 1/2 requires cold u &lt; 1.2.</text>
+  <rect x="45" y="345" width="520" height="190" class="gate"/>
+  <text x="65" y="378" class="head">Prescribed-fibre and cold gate</text>
+  <text x="65" y="410" class="text">Pr = |sp_aff(S)|/#E_aff; #E_aff = p+O(1).</text>
+  <text x="65" y="438" class="text">1 ≤ |sp_aff(S)| ≤ S, so fixed-d α = 1.</text>
+  <text x="65" y="466" class="text">Cold OLS = 1.592875; bootstrap upper = 1.593410.</text>
+  <text x="65" y="494" class="text">Gate: AT_OR_ABOVE_1_2.</text>
+  <text x="65" y="522" class="small">Proxy 0.663698 is not an asymptotic bound.</text>
 
   <rect x="610" y="345" width="545" height="310" class="box"/>
   <text x="630" y="378" class="head">Development full-sphere counts [pcc:unverified]</text>
@@ -57,9 +59,9 @@
   <rect x="630" y="562" width="420" height="20" fill="#5b8fc9"/>
   <text x="630" y="620" class="small">Counts are diagnostics, not a wall-time or sub-rho claim.</text>
 
-  <text x="45" y="545" class="head">Control boundary</text>
-  <text x="45" y="578" class="text">At (p,d)=(17,18), every affine fibre point lifts.</text>
-  <text x="45" y="608" class="text">The non-liftable negative is inapplicable; the frozen</text>
-  <text x="45" y="638" class="text">kill-clause conflict remains explicit.</text>
+  <text x="45" y="560" class="head">Control boundary</text>
+  <text x="45" y="590" class="text">At (p,d)=(17,18), every affine fibre point lifts.</text>
+  <text x="45" y="620" class="text">The non-liftable negative is inapplicable and the</text>
+  <text x="45" y="650" class="text">literal kill clause triggers. Old cold gate: UNDECIDED.</text>
   <text x="45" y="685" class="small">All empirical statements are [pcc:unverified].</text>
 </svg>

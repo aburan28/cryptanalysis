@@ -1,131 +1,158 @@
 # Explicit Mordell–Weil lattice lifts of SA-23
 
-Status: development correctness evidence; cold benchmark record pending.
-All empirical statements are `[pcc:unverified]`. Draft PR:
+Status: corrected complete-work record; cold slope is at or above 1.2, and the
+U=17 literal negative-control kill clause triggers. All empirical statements
+are `[pcc:unverified]`. Draft PR:
 https://github.com/isogeny-labs/cryptanalysis/pull/3389.
 
-## Decision framework
+## Review correction and historical record
 
-This study implements only the registered explicit-lattice solver reopening of
-`LEAD-ICP-xedni-function-field-sections` and
-`LEAD-TRF-function-field-xedni-lift`. It uses the actual SA-23 systems
-`Y^2=X^3+t^d+1` and their archived integral sections. It does not revisit the
-older p^-3 family or substitute generic lattice reduction on another system.
+Independent review found that closed record `20261223T0030Z-mw-lattice-lift`
+had omitted closure enumeration and output certification from its timed work
+and inserted U=7 discovery as zero at unresolved precision. Its cold gate is
+therefore **UNDECIDED**. The record and its raw files remain unchanged. Its
+1.4012600242 value is only the OLS slope of its discovery-inclusive lower-bound
+medians. An additive entry in `benchmarks/integrity-exclusions.json` excludes
+that fit from decision-grade progress without altering the historical record.
 
-For fixed d, `S` is bounded in p and one section has one value at the prescribed
-fibre, so
+The old caps conversion 0.583858 and the corrected value 0.6636981242 are only
+three-cell lower-bound-fit/cold-fit proxies. **Neither is an asymptotic
+exponent bound.** A genuine growing-d argument would have to cover rank and
+section-count growth together with complete cold cost; no such argument is
+presented here.
 
-`Pr_R[liftable] = |sp(S)|/(p+1) <= S/(p+1) = Theta(p^-1)`.
+## Fibre probability and threshold
 
-The fixed-family prescribed-fibre exponent is alpha=1. Under the audited caps
-bound, covering half a growing fibre needs
-`U >= (5/12)log2 p + O(log log p)`. A cold cost `2^(u U)` has total exponent
-below 1/2 only when `u<1.2` bits per unknown. This derivation preceded solver
-outcomes and is frozen in `PROTOCOL.md`.
+For fixed d, `S` is bounded in p and the archived/pullback sections supply at
+least one affine specialization. For a uniform affine fibre point,
 
-## Structured implementation
+`Pr_R[liftable] = |sp_aff(S)|/#E_aff`, with `#E_aff = p + O(1)` and
+`1 <= |sp_aff(S)| <= S`.
 
-`suite/src/cryptanalysis/mw_lattice_lift.rs` performs:
+The probability is therefore `Theta(p^-1)`, giving fixed-family exponent
+alpha=1. Under the audited caps bound, covering half a growing fibre needs
+`U >= (5/12)log2 p + O(log log p)`, so an asymptotic cold cost `2^(u U)` below
+1/2 would require `u<1.2` bits per unknown. The measured three-cell fits are not
+extrapolated to that regime.
 
-1. archived high-to-low coefficient parsing, both section signs, exact surface
-   and degree certificates;
-2. the SA-23 Shioda pairing, including affine and infinity intersections;
-3. exact Bareiss independent-row selection and rational section coordinates;
-4. integer Hermite saturation of the coordinate lattice (mandatory at d=18),
-   followed by exact transformed Gram and integral root-coordinate checks;
-5. exact rational LDL decomposition and height-sphere recursion. All interval
-   bounds and all inclusion decisions use integers/rationals; no floating point
-   can drop a vector;
-6. complete enumeration at height `2 chi`, equality against every archived
-   minimal vector, target comparison, and exact surface/fibre certificates for
-   every returned section.
+## Corrected implementation
 
-`seeds.json` fixes BLAKE3 domain-separated child seeds and SplitMix64 draws for
-three public replicates. The runner charges archived section discovery, input
-and lattice setup, full enumeration, and certificates. Full enumeration always
-finishes before returning, so a negative answer has the same complete-search
-boundary as a positive answer.
+`suite/src/cryptanalysis/mw_lattice_lift.rs` retains the exact Shioda pairing,
+Bareiss independent-row selection, Hermite saturation, rational LDL sphere
+enumeration with integer-only bounds, and complete archived-root closure. The
+review added:
 
-## Development results
+- fresh exhaustive polynomial-X discovery at U=7 with exact polynomial square
+  extraction and equality against the archived signed section set;
+- explicit closure and output-certificate timing inside complete cold work;
+- `aa`, `structured`, and `structured_replay` arms on every target;
+- eight public replicates, repeat markers, and three first-unique independent
+  replicates per cell for analysis;
+- matching-section lattice coordinates, mutation and invalid-target witnesses,
+  target-comparison counters, output-certificate counts, and fibre group-op
+  counts (zero because specialization is direct affine evaluation);
+- a deterministic 2,000-iteration cluster bootstrap over the selected
+  independent replicates.
 
-The exact setup reproduced the independent SA-23 metadata:
+The complete interval is
+`T_discovery + T_setup + T_closure + T_target_enumeration +
+T_output_certificates`. No closure or certificate work is left outside it.
 
-| p | d | U | rank | lattice determinant | archived roots | recursion nodes | unrepresented |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 11 | 6 | 7 | 4 | 16 | 8 | 88 | 0 |
-| 47 | 12 | 12 | 7 | 3072 | 34 | 499 | 0 |
-| 17 | 18 | 17 | 16 | 18939904 | 240 | 26864 | 0 |
+## Corrected measurements
 
-`[pcc:unverified]` The d=18 greedy determinant is 170459136, nine times the
-saturated determinant squared ratio expected from the archived index; the
-saturated lattice determinant is 18939904. Every archived root has integral
-coordinates and exact height 6 in that basis.
+New record: `20261223T0140Z-mw-lattice-lift-complete-v2`.
+The exact Git checkpoint commands were
 
-The full-sphere node counts give an ordinary least-squares diagnostic slope of
-approximately 0.8244 log2-nodes per unknown over U=7,12,17; successive slopes
-are approximately 0.5006 and 1.1509. Setup counters are reported separately and
-are not hidden by this solver-only diagnostic:
+```
+CHECKPOINT_TRANSPORT=git scripts/checkpoint.sh push
+CHECKPOINT_TRANSPORT=git scripts/checkpoint.sh gate
+```
 
-| U | input certificates | Gram entries | Bareiss updates | rational row ops | HNF row ops |
+The successful receipt serialized in the raw run is
+`git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__mw-lattice-lift-20261222:snapshots/20261223T014012Z-94ccb34f9988/`.
+The gate succeeded before record creation and execution.
+
+| U | discovery (s) | setup (s) | closure (s) | solver incl. output certificates (s) | complete-cold median (s) |
 |---:|---:|---:|---:|---:|---:|
-| 7 | 8 | 28 | 98 | 128 | 4 |
-| 12 | 34 | 561 | 5448 | 686 | 55 |
-| 17 | 240 | 28680 | 823208 | 8192 | 1759 |
+| 7 | 0.000292652 fresh Rust | 0.000172601 | 0.000081113 | 0.0000777275 | 0.0006240935 |
+| 12 | 11.92 archived | 0.002791798 | 0.000574528 | 0.000464206 | 11.923830532 |
+| 17 | 38.67 archived | 0.118002166 | 0.070959286 | 0.0708860255 | 38.9298474775 |
 
-These are exact operation counts, not wall times and not an atlas-reopening
-result. The archived generic-msolve reference remains 0.05–0.10 s at U=12 and
-328–796 s at U=17 (2.4–2.7 bits/unknown), with different targets and accounting;
-no timing ratio is formed between those historical rows and development node
-counts.
+The selected independent replicates are r0/r1/r3 at U=7 and r0/r1/r2 at
+U=12/17. All r0–r7 panels remain in the raw file, with later unique targets
+marked reserve and repeated targets marked repeatability.
 
-## Controls
+| diagnostic | value |
+|---|---:|
+| exact-node OLS slope | 0.8253954896 |
+| solver-only OLS slope | 0.9832860412 |
+| complete-cold OLS slope | **1.5928754981** |
+| complete-cold bootstrap 95% interval | **[1.5924945156, 1.5934101353]** |
+| cold gate | **COLD_SLOPE_AT_OR_ABOVE_1_2** |
+| caps conversion of the three-cell fit proxy | 0.6636981242, not asymptotic |
 
-- Planted recovery returns the planted archived section among all certified
-  matches at every development cell.
-- Honest targets are drawn from all affine fibre points, independently of
-  liftability; every returned match is certified.
-- Negative targets at U=7 and U=12 return no matches after complete sphere
-  enumeration.
-- At U=17, p=17, t0=2, every one of the 17 affine fibre points is in the
-  section image. The non-liftable negative control is therefore inapplicable.
-  The frozen protocol's negative-arm rule says to mark this inapplicable, while
-  its later kill list says failure to construct such a control kills the
-  mechanism. That contradiction is preserved and blocks a reopening-success
-  declaration. `[pcc:unverified]`
-- The first off-surface one-coefficient mutation is rejected, and an off-fibre
-  target is rejected before enumeration.
-- A/A replay has identical section indices, root coverage, and counters.
+The complete-cold gate is decided against the 1.2 threshold on this three-cell
+panel. It does not establish a growing-d exponent. Wall measurements remain
+exploratory readings from one shared development host. `[pcc:unverified]`
 
-## Cost and infrastructure boundaries
+## Panel completeness and controls
 
-The cold interval is
-`T_discovery + T_input + T_certify_inputs + T_gram + T_basis + T_saturation +
-T_LDL + T_enumeration + T_certify_outputs`. Historical discovery is 11.92 s at
-U=12 and 38.67 s at U=17. U=7 is reported as 0.00 s with only two-decimal
-resolution and is treated as an unresolved small cost, not zero.
+The new raw panel has 227 rows:
 
-The S3 resume upload failed with HTTP 403. The repository's append-only Git
-checkpoint transport succeeded and its gate passed at snapshot
-`20261222T233714Z-f94564d3b840` (and subsequent snapshots). This is recorded as
-the durable resume route, not as S3 availability. Frozen timing and benchmark
-storage results, when present, will be added below with their exact receipts.
+- 64 `aa`, 64 `structured`, and 64 `structured_replay` rows;
+- 18 structured rows in the independent analysis set;
+- 69 rows explicitly marked repeatability;
+- 24 invalid-target rows with rejected witnesses;
+- 8 U=17 full-coverage negative rows;
+- 3 mutated-section rows with rejected witnesses.
 
-## Remaining obligations
+Every matching section index is accompanied by its exact lattice coordinate
+vector. The raw rows include target comparisons, output-certificate operations,
+fibre group operations, closure coverage, and all setup/enumeration counters.
+All three arms have identical mathematical outputs and counters.
+`[pcc:unverified]`
 
-- Complete the cold runner, benchmark record, and exact wall/counter table.
-- Keep fresh msolve 0.11.0 separate from SA-23's archived 0.10.1 reference.
-- U=22 and U=27 have no committed explicit section lattice; no scaling claim
-  covers them.
-- No end-to-end ECDLP solve or same-target growing-size rho comparison is in
-  this study, so no sub-rho statement is made.
+At U=17, every affine fibre point lifts. The non-liftable negative control is
+inapplicable **and the original protocol's literal kill clause triggers** because
+that required control cannot be constructed. This is not harmonized away. The
+prospective amendment preserves that interpretation independently of the cold
+slope result.
 
-![Exact lattice pipeline, exponent gate, and development counts](figure.png)
+## Generic-solver context
+
+No fresh same-target generic ratio exists. The archived generic msolve 0.10.1
+figures are historical context with different primes, targets, section
+populations, and accounting: 0.05–0.10 s at (47,12), 329 s at (53,18), and
+328/796 s at (71,18). At the actual structured cell (17,18), generic msolve was
+censored above **5,400 s**. The installed msolve 0.11.0 was not run. These
+historical figures are not used for a comparative performance claim.
+
+## Evidence and validation
+
+- New raw: `benchmarks/20261223-mw-lattice-lift-complete/results.json`,
+  714,084 bytes, SHA-256
+  `ae8f1517e9f2b3f374156c3b29b060c84a95aa3344b77ee5e9d7aaec7bf04420`.
+- Executable SHA-256:
+  `1c25e97ba2db6d73f4aa19f8641a178c0bd5c819fbb8f1c2597e174d72f9e8b2`.
+- Old raw remains at `benchmarks/20261222-mw-lattice-lift/results.json` with
+  its original digest and bytes.
+- `cargo test --release --lib mw_`: 21 passed, including fresh U=7 discovery,
+  certificate counters, and all prior lattice/section controls.
+- Formatting, strict clippy, release `icx` tests, benchrec/progress checks, and
+  prose/research gates are recorded in `docs/session-logs/2026-12-22.md` after
+  the final run.
+- S3 remains unavailable; the authorized Git checkpoint route was used. Small
+  raw files are retained in Git with `uploaded:false` where applicable.
+
+U=22/27 still lack explicit committed section lattices. No end-to-end ECDLP or
+sub-rho claim is made.
+
+![Corrected lattice pipeline, probability statement, and cold outcome](figure.png)
 
 ## Sources
 
 Accepted lead YAML files, SA-23 preregistration, REPORT, main-session AUDIT,
-ERRATA 8–9, native `enum.c`, `lift.py`, `lift2.py`, and `cell.py` are pinned in
-`PROTOCOL.md` and `inputs/manifest.json`. Existing exact function-field
-arithmetic comes from `suite/src/cryptanalysis/ic_framework/mw_sections.rs`.
-KB CLI and atlas CLI fallback failures are recorded in
-`docs/session-logs/2026-12-22.md`; no absence inference is based on them.
+ERRATA 8–9, and native generators are pinned in `PROTOCOL.md` and
+`inputs/manifest.json`. `AMENDMENT-20261222.md` and `seeds-complete-v2.json`
+govern the corrected panel. KB CLI and atlas CLI fallback failures are recorded
+in the session log; no absence inference is based on them.

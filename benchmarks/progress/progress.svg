@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="7970" viewBox="0 0 900 7970" font-family="Helvetica, Arial, sans-serif" font-size="12">
 <rect width="900" height="7970" fill="white"/>
 <text x="60" y="30" font-size="18" font-weight="bold">Benchmark progress: cryptanalysis</text>
-<text x="60" y="50" fill="#555">Values from bench.record/v1 records; percentages and ratios derived, same unit within a series. Records: open 0, measured 108, invalid 49, censored 14.</text>
-<text x="60" y="67" fill="#a03030">5 historical measured records excluded from comparisons; see PROGRESS.md.</text>
+<text x="60" y="50" fill="#555">Values from bench.record/v1 records; percentages and ratios derived, same unit within a series. Records: open 0, measured 109, invalid 49, censored 14.</text>
+<text x="60" y="67" fill="#a03030">6 historical measured records excluded from comparisons; see PROGRESS.md.</text>
 <text x="60" y="84" font-weight="bold">Cumulative gain vs first record, unit S (derived, %)</text>
 <rect x="60" y="94" width="560" height="220" fill="none" stroke="#999"/>
 <line x1="60" y1="314.0" x2="620" y2="314.0" stroke="#eee"/>
@@ -817,11 +817,11 @@
 <rect x="636" y="4355" width="10" height="10" fill="#93a1a4"/>
 <text x="650" y="4364">ecdlp:rho-plain-negmap · group_ops</text>
 <rect x="636" y="4371" width="10" height="10" fill="#69879e"/>
-<text x="650" y="4380">ecdlp:sa23-mw-lattice-lift · cold_</text>
+<text x="650" y="4380">ecdlp:sa23-mw-lattice-lift-complet</text>
 <rect x="636" y="4387" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="4396">ecdlp:sa23-mw-lattice-lift · enume</text>
+<text x="650" y="4396">ecdlp:sa23-mw-lattice-lift-complet</text>
 <rect x="636" y="4403" width="10" height="10" fill="#5c8a3a"/>
-<text x="650" y="4412">ecdlp:sa23-mw-lattice-lift · solve</text>
+<text x="650" y="4412">ecdlp:sa23-mw-lattice-lift-complet</text>
 <rect x="636" y="4419" width="10" height="10" fill="#8a5ca8"/>
 <text x="650" y="4428">ecdlp:track26-two-lp-replay · fres</text>
 <rect x="636" y="4435" width="10" height="10" fill="#167f73"/>
@@ -1197,7 +1197,7 @@
 <rect x="636" y="6865" width="10" height="10" fill="#69879e"/>
 <text x="650" y="6874">ecdlp:prime31aux-retrospective · v</text>
 <rect x="636" y="6881" width="10" height="10" fill="#b05c5c"/>
-<text x="650" y="6890">ecdlp:sa23-mw-lattice-lift · cold_</text>
+<text x="650" y="6890">ecdlp:sa23-mw-lattice-lift-complet</text>
 <rect x="636" y="6897" width="10" height="10" fill="#5c8a3a"/>
 <text x="650" y="6906">ecdlp:track26-two-lp-replay · fres</text>
 <rect x="636" y="6913" width="10" height="10" fill="#8a5ca8"/>
