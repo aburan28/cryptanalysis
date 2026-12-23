@@ -730,36 +730,49 @@ fn ell1_comp_advance(ctx: F2Ctx<'_>, comp: &Ell1Comp, state: &mut Ell1State) {
     }
 }
 
-/// Factored evaluation of an ell=1 digit-box box sum:
-/// `sum_{z < b} hub_c * hub_g^(z^2) * hub_h^z * prod_C L_C(z)`.
-///
-/// The hub self-quadratic powers `hub_g^(z^2)` stream via the recurrence
-/// `P_{z+1} = P_z * T_z`, `T_{z+1} = T_z * hub_g^2` (the same hypergeometric
-/// state as the radix-axis quadratic sum), and every component factor is
-/// updated in O(1) per hub value (the component ratios stream
-/// multiplicatively).  Total cost O(b) with O(1) field work per hub value,
-/// versus O(b * volume) for direct enumeration.
-fn ell1_box_sum_factored_f2m(
+/// Seed the streaming states at hub value `z = start` (two `ctx.pow` calls
+/// per state), so a chunk can be streamed independently of the prefix.
+fn ell1_seed_state(
     ctx: F2Ctx<'_>,
     coeffs: &Ell1Coeffs,
-    b: u64,
-) -> F2mElement {
-    let mut sum = ctx.zero();
-    if b == 0 { return sum; }
-    let g2 = ctx.square(&coeffs.hub_g);
-    let mut p = ctx.one();
-    let mut t = coeffs.hub_g.clone();
-    let mut hh = ctx.one();
-    let mut states: Vec<Ell1State> = coeffs.comps.iter().map(|c| match c {
+    start: u64,
+) -> (F2mElement, F2mElement, F2mElement, Vec<Ell1State>) {
+    let sb = BigUint::from(start);
+    let ssq = &sb * &sb;
+    let p = ctx.pow(&coeffs.hub_g, &ssq);
+    let t = ctx.pow(&coeffs.hub_g, &BigUint::from(2 * start + 1));
+    let hh = ctx.pow(&coeffs.hub_h, &sb);
+    let states: Vec<Ell1State> = coeffs.comps.iter().map(|c| match c {
         Ell1Comp::Enum { ss, .. } => Ell1State::Enum {
-            ys: ss.iter().map(|_| ctx.one()).collect(),
+            ys: ss.iter().map(|s| ctx.pow(s, &sb)).collect(),
         },
-        Ell1Comp::Huge { a_s, b_s, .. } => Ell1State::Huge {
-            nus: a_s.clone(),
-            dvs: b_s.iter().map(|bv| ctx.add(&ctx.one(), bv)).collect(),
+        Ell1Comp::Huge { a_s, u_s, b_s, v_s, .. } => Ell1State::Huge {
+            nus: a_s.iter().zip(u_s.iter())
+                .map(|(a, u)| ctx.mul(a, &ctx.pow(u, &sb))).collect(),
+            dvs: b_s.iter().zip(v_s.iter())
+                .map(|(b, v)| ctx.add(&ctx.one(), &ctx.mul(b, &ctx.pow(v, &sb)))).collect(),
         },
     }).collect();
-    for _z in 0..b {
+    (p, t, hh, states)
+}
+
+/// Stream the hub values `[start, start + len)` and return the partial box
+/// sum.  The hub self-quadratic powers `hub_g^(z^2)` stream via the
+/// recurrence `P_{z+1} = P_z * T_z`, `T_{z+1} = T_z * hub_g^2` (the same
+/// hypergeometric state as the radix-axis quadratic sum), and every
+/// component factor is updated in O(1) per hub value (the component ratios
+/// stream multiplicatively).
+fn ell1_box_sum_slice_f2m(
+    ctx: F2Ctx<'_>,
+    coeffs: &Ell1Coeffs,
+    start: u64,
+    len: u64,
+) -> F2mElement {
+    let mut sum = ctx.zero();
+    if len == 0 { return sum; }
+    let g2 = ctx.square(&coeffs.hub_g);
+    let (mut p, mut t, mut hh, mut states) = ell1_seed_state(ctx, coeffs, start);
+    for _z in 0..len {
         let mut term = coeffs.hub_c.clone();
         term = ctx.mul(&term, &p);
         term = ctx.mul(&term, &hh);
@@ -775,6 +788,48 @@ fn ell1_box_sum_factored_f2m(
         for (ci, comp) in coeffs.comps.iter().enumerate() {
             ell1_comp_advance(ctx, comp, &mut states[ci]);
         }
+    }
+    sum
+}
+
+/// Factored evaluation of an ell=1 digit-box box sum:
+/// `sum_{z < b} hub_c * hub_g^(z^2) * hub_h^z * prod_C L_C(z)`.
+/// Total cost O(b) with O(1) field work per hub value, versus
+/// O(b * volume) for direct enumeration.
+fn ell1_box_sum_factored_f2m(
+    ctx: F2Ctx<'_>,
+    coeffs: &Ell1Coeffs,
+    b: u64,
+) -> F2mElement {
+    ell1_box_sum_slice_f2m(ctx, coeffs, 0, b)
+}
+
+/// Chunked wrapper for [`ell1_box_sum_slice_f2m`]: splits `[0, b)` into
+/// `min(chunk_count, b)` slices, seeds and streams each slice independently
+/// (the seeds are the only place the absolute hub offset enters), and
+/// combines the partial sums by field addition (the box sum is a plain
+/// XOR-sum, associative).  This is the thread-parallel entry point: one
+/// slice per thread.
+fn ell1_box_sum_factored_chunked_f2m(
+    ctx: F2Ctx<'_>,
+    coeffs: &Ell1Coeffs,
+    b: u64,
+    chunk_count: u64,
+) -> F2mElement {
+    let mut sum = ctx.zero();
+    if b == 0 || chunk_count == 0 {
+        return sum;
+    }
+    let p = chunk_count.min(b);
+    let q = b / p;
+    let r = b % p;
+    let mut start = 0u64;
+    for j in 0..p {
+        let len = if j < r { q + 1 } else { q };
+        if len > 0 {
+            sum = ctx.add(&sum, &ell1_box_sum_slice_f2m(ctx, coeffs, start, len));
+        }
+        start += len;
     }
     sum
 }
@@ -1674,6 +1729,46 @@ mod tests {
     }
 
 
+    /// BENCHMARK: per-z cost structure of the ell=1 evaluator on the real
+    /// field (ignored; run with `cargo test --release -- --ignored`).
+    #[test]
+    #[ignore]
+    fn ell1_real_scale_bench() {
+        let irr = IrreduciblePoly::deg_131();
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let bases: Vec<F2mElement> = (2u8..5u8)
+            .map(|b| F2mElement::from_biguint(&BigUint::from(b), 131))
+            .collect();
+        // ctx.inv cost (Fermat inverse).
+        let x = bases[0].clone();
+        let n_inv = 2000u32;
+        let t0 = std::time::Instant::now();
+        let mut acc = ctx.zero();
+        for _ in 0..n_inv {
+            acc = ctx.add(&acc, &ctx.inv(&x));
+        }
+        let inv_ns = t0.elapsed().as_nanos() as f64 / n_inv as f64;
+        // ctx.mul cost.
+        let n_mul = 20000u32;
+        let t0 = std::time::Instant::now();
+        let mut m = x.clone();
+        for _ in 0..n_mul {
+            m = ctx.mul(&m, &bases[1]);
+        }
+        let mul_ns = t0.elapsed().as_nanos() as f64 / n_mul as f64;
+        println!("deg_131: inv = {inv_ns:.0} ns, mul = {mul_ns:.1} ns");
+        // ell=1 evaluator per-z cost on the synthetic 4-component term.
+        let term = synthetic_ell1_term(1 << 20, 4, 2, 512);
+        let forms = unit_forms(&term);
+        let coeffs = ell1_term_coefficients(ctx, &term, &forms, &bases, 1 << 20).unwrap();
+        let t0 = std::time::Instant::now();
+        let _s = ell1_box_sum_factored_f2m(ctx, &coeffs, 1 << 20);
+        let el = t0.elapsed().as_secs_f64();
+        let per_z = el / (1u64 << 20) as f64;
+        println!("ell1 eval: 2^20 hub values in {el:.2}s = {per_z:.1} us/z;                   extrapolated 2^34 = {:.0}s single-thread per term",
+            per_z * (1u64 << 34) as f64);
+    }
+
     /// The factored ell=1 evaluator must reproduce the verified factorized
     /// evaluator on a synthetic ell=1-structure term (box volume
     /// 8*4*4*2*512 = 131072, one coupled component).  The huge axis (length
@@ -1701,6 +1796,34 @@ mod tests {
         assert_eq!((n_enum, n_huge), (3, 1));
         let got = ell1_box_sum_factored_f2m(ctx, &coeffs, 8);
         assert_eq!(got, ref_sum);
+    }
+
+    /// Chunk-consistency: the chunked ell=1 evaluator (independent slice
+    /// seeding) must reproduce the single-threaded evaluation for non-divisor
+    /// chunk counts (unequal slices exercise the re-seeding at arbitrary hub
+    /// offsets) and the degenerate boundaries.
+    #[test]
+    fn ell1_factored_chunked_consistency() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let bases = vec![
+            F2mElement::from_biguint(&BigUint::from(3u8), 8),
+            F2mElement::from_biguint(&BigUint::from(5u8), 8),
+            F2mElement::from_biguint(&BigUint::from(7u8), 8),
+        ];
+        let term = synthetic_ell1_term(97, 4, 2, 512);
+        let forms = unit_forms(&term);
+        let coeffs = ell1_term_coefficients(ctx, &term, &forms, &bases, 97).unwrap();
+        let single = ell1_box_sum_factored_f2m(ctx, &coeffs, 97);
+        for cc in [2u64, 3, 5, 7, 8, 97, 128] {
+            assert_eq!(
+                ell1_box_sum_factored_chunked_f2m(ctx, &coeffs, 97, cc),
+                single,
+                "chunked b = 97 with chunk_count = {cc}"
+            );
+        }
+        assert_eq!(ell1_box_sum_factored_chunked_f2m(ctx, &coeffs, 0, 4), ctx.zero());
+        assert_eq!(ell1_box_sum_factored_chunked_f2m(ctx, &coeffs, 10, 0), ctx.zero());
     }
 
     /// The huge-component geometric closed form at the current streaming
