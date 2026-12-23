@@ -101,6 +101,9 @@ enum Action {
     /// SHA-256 differential-trail CNF: two-copy step-reduced collision search with state-window,
     /// support, zero-expanded, free-schedule and semi-free-start constraints; DIMACS export; verified witnesses.
     Sha2Trail(crate::cryptanalysis::sha256_trail_cnf::Sha2TrailArgs),
+    /// SHA-256 MILP differential-trail search: find minimum-weight differential characteristics
+    /// using mixed-integer linear programming (HiGHS solver).
+    Sha2Milp(crate::cryptanalysis::sha256_milp::Sha2MilpArgs),
     /// Typed canonical IR checks and seeded development-census generation for the prime-field m3 screen.
     FpM3Ir(prime_fp_m3_ir::FpM3IrArgs),
     /// Run complete 8-sign m=3 cubic-quotient, Boolean-offset pencil, sublinear-p setup, and DLP S ratchet.
@@ -1101,6 +1104,7 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::QqPrymRelations(a)) => prime_qq_prym_relations::run_cli(a),
         Some(Action::FpTrailTruth(a)) => prime_fp_trail_truth::run_cli(a),
         Some(Action::Sha2Trail(a)) => crate::cryptanalysis::sha256_trail_cnf::run_cli(a),
+        Some(Action::Sha2Milp(a)) => crate::cryptanalysis::sha256_milp::run_cli(a),
         Some(Action::FpM3Ir(a)) => prime_fp_m3_ir::run_cli(a),
         Some(Action::M3PencilRatchet(a)) => prime_m3_pencil_ratchet::run_cli(a),
         Some(Action::M4Ratchet(a)) => prime_m4_ratchet::run_cli(a),

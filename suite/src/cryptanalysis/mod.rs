@@ -297,6 +297,7 @@ pub mod semaev_leading_form;
 pub mod semaev_sat;
 pub mod sha1_differential;
 pub mod sha256_trail_cnf;
+pub mod sha256_milp;
 pub mod shor;
 pub mod signal_ratchet;
 pub mod signature_corpus;

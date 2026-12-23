@@ -75,6 +75,8 @@ default = []
 cadical = ["dep:cadical"]
 # Experimental six-product three-limb carryless multiply; timing not established.
 f2m-karatsuba3 = []
+# MILP-based differential trail search for SHA-256 (needs cmake + C++ compiler for HiGHS).
+highs = ["dep:highs"]
 # Fixed two-fold reduction for bounded three-limb element products.
 f2m-fixed-reduction = []
 # Direct canonical S3 coefficients for the algebraic decomposition oracle.
@@ -133,6 +135,8 @@ libca = { package = "cryptanalysis", path = "../bindings/rust/cryptanalysis" }
 # the SHA-256 trail-CNF machinery solves with it when enabled and otherwise
 # falls back to the in-tree CDCL (`cryptanalysis::sat`) or DIMACS export.
 cadical = { version = "0.1.16", optional = true }
+# HiGHS MILP solver for SHA-256 differential trail search (round 7).
+highs = { version = "1.8", optional = true }
 
 [lints.rust]
 # md5_hashclash_ffi links the external HashClash library only when a build
