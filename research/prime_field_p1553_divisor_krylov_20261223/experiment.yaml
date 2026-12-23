@@ -1,0 +1,188 @@
+schema: crypto.experiment/v1
+id: EXP-P1553-DIVISOR-KRYLOV-001
+experiment_tag: P1553-DIVISOR-KRYLOV-20261223
+version: 1
+title: "ECDLP-IDEA-012 / P1553 L(3O) Lambda^6 Complement-Divisor Determinant vs Fermat Zero-Mask Tensor-Train Rank & Query2P1 Bisection (m = 5) and ECDLP-IDEA-056 Shared-Module A_L Block-Krylov Two-Transition Intersection Extractor vs Pollard Rho (16..22-Bit Cold ECDLP)"
+status: frozen
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - ecdlp-idea-012
+  - p1553-complement-divisor
+  - tensor-train-rank
+  - query2p1-bisection
+  - ecdlp-idea-056
+  - block-krylov-intersection
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-EXO-ideas-corpus-algebraic-transforms
+  protocol: research/prime_field_p1553_divisor_krylov_20261223/PROTOCOL.md
+  predictions: research/prime_field_p1553_divisor_krylov_20261223/PREDICTIONS.md
+  seeds: research/prime_field_p1553_divisor_krylov_20261223/SEEDS.json
+  results: research/prime_field_p1553_divisor_krylov_20261223/REPORT.md
+  prior_evidence:
+    - research/a3_pkm_m5_inputs_20261129/PROTOCOL.md
+    - research/aux_curve_isogeny_dickson_conjugacy_20261219/REPORT.md
+question:
+  summary: >-
+    (1) On pairwise-distinct affine 6-tuples over ordinary prime-field curves E(F_p), does the
+    Riemann-Roch L(3O) / L(6O) determinant D_R(A_1..A_5) = det(v(A_1),...,v(A_5), v(-R)) retain
+    its low exterior-power Tensor-Train unfolding ranks [5, 10, 10, 5] under entrywise Schur/Hadamard
+    powering toward the Fermat zero-mask M_R = 1 - D_R^{[p-1]} or yield a sub-B^{5/4} Query2P1
+    existence oracle without known discrete-log FFT coordinates? (2) Do two consecutive Semaev
+    transitions S_3(x_1, z, x_2) = 0 and S_3(z, x_3, x(R - P_4)) = 0 over |F_x| = L admit a
+    shared faithful Block-Krylov module of dimension L^{alpha + o(1)} with alpha <= 1.25
+    (ECDLP-IDEA-056 promotion gate), or does F_p-rational pair-abscissa splitting force
+    dim_Krylov(L) = Theta(L^2) (alpha >= 2.00) and strict dominance by W = 16 cycle-free Pollard
+    rho across 16..22-bit cold ECDLP?
+  questions:
+    - id: Q1
+      text: "Across 48 ordinary prime-field curves (120,000 tuples) and deck sizes B in {6, 8, 10, 12, 14}, does D_R(A_1..A_5) achieve 100% pairwise-distinct biconditionality and pre-mask TT ranks [6,15,20,15,6] / [5,10,10,5], how rapidly does middle-cut rank Flat_{2|3}(D_R^{[d]}) saturate B^2 for d in {1,2,3,4,(p-1)/2,p-1}, does post-mask rank Flat_{2|3}(M_R) == r_S hold identically on x-small and AP-scalar decks, and what is the empirical query exponent kappa_hat of elliptic Query2P1 subdeck bisection vs planted cyclic-FFT positive control?"
+    - id: Q2
+      text: "Across 24 ordinary prime-field curves and L in {8, 12, 16, 24, 32, 48}, what is the exact minimal-polynomial / Krylov dimension scaling exponent alpha_hat = d ln dim_Krylov(L) / d ln L of real elliptic two-transition Semaev intersection vs a planted degree-L shared-invariant-module positive control?"
+    - id: Q3
+      text: "Across 16b, 18b, 20b, and 22b prime-order curves (32 cold targets/rung = 512 total solves), how do p1553_det_bisect_ic and krylov_two_trans_ic compare in cold ops30 and wall ms against m5_asym_3_2_mitm and W = 16 cyclefree_pollard_rho?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "D_R(A_1..A_5) = 0 <-> A_1 + ... + A_5 = R holds with 0 false positives and 0 false negatives across all pairwise-distinct affine tuples on 48 ordinary curves (including distinct vertical pairs A_i = -A_j, y != 0), while 100% of repeated-input (D1) and target-collision (D2) non-relations produce false determinant zeros."
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: "Exact F_p TT ranks equal [6,15,20,15,6] for D and [5,10,10,5] for D_R; Schur/Hadamard powers D_R^{[d]} saturate 100% of the B^2 middle-cut ceiling by d = 4 << p - 1 for all B in {6,8,10,12,14}; post-mask rank Flat_{2|3}(M_R) == r_{2|3} holds with 0 mismatches on x-small and AP-scalar decks (with AP blind hit rate collapsing to (5B-4)/N); and elliptic Query2P1 scales with kappa_hat >= 2.80 >> 0.25 in <= 5 ceil(log2 B) bisection queries."
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: "Planted shared-invariant-module positive control achieves dim_Krylov(L) = L (alpha_plant = 1.000 <= 1.25, 100% witness lift), whereas real elliptic two-transition intersection exhibits dim_Krylov(L) = |Z_1| ~ L(L - 1) with fitted alpha_Krylov >= 2.00, refuting IDEA-056's alpha <= 1.25 gate."
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: "All 512 / 512 cold ECDLP solves across 16..22 bits verify [k]G == Q, and W = 16 cyclefree_pollard_rho beats m5_asym_3_2_mitm, p1553_det_bisect_ic, and krylov_two_trans_ic by > 5x (> 15x against p1553 and krylov) in median cold ops30 and wall ms at 20b and 22b."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-p1553-divisor-krylov-20261223
+  frozen:
+    - path: research/prime_field_p1553_divisor_krylov_20261223/PROTOCOL.md
+      sha256: 21bdcd3527effab653c057ac47293e0c9764cb2d519ed8ca72644580bcd09e04
+    - path: research/prime_field_p1553_divisor_krylov_20261223/PREDICTIONS.md
+      sha256: 3ad03c0fd47149cb739523359f976af3e2b528a2675d71393b0ebebae48c2b13
+    - path: research/prime_field_p1553_divisor_krylov_20261223/SEEDS.json
+      sha256: 643a3afcf4e844099b31ddb035e0b48db81193a2237fc45c6dd6557e3f45f70d
+paths:
+  root: research/prime_field_p1553_divisor_krylov_20261223
+  out: research/prime_field_p1553_divisor_krylov_20261223/results
+matrix:
+  axes:
+    bits: [16, 18, 20, 22]
+    solver:
+      - p1553_det_bisect_ic
+      - krylov_two_trans_ic
+      - m5_asym_3_2_mitm
+      - cyclefree_pollard_rho
+    tt_deck_B: [6, 8, 10, 12, 14]
+    krylov_deck_L: [8, 12, 16, 24, 32, 48]
+    stream: [A, A_prime]
+  id_template: "b{{bits}}-{{solver}}-B{{tt_deck_B}}-L{{krylov_deck_L}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_p1553_divisor_krylov_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_p1553_divisor_krylov_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_p1553_divisor_krylov_20261223/native/target/release/p1553_divisor_krylov
+      - --out
+      - research/prime_field_p1553_divisor_krylov_20261223/results/measurements.json
+    timeout_s: 45
+    outputs:
+      - research/prime_field_p1553_divisor_krylov_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0125
+metrics:
+  - id: p1553-pairwise-distinct-mismatches
+    kind: counted
+    unit: count
+    description: "False positives + false negatives of D_R(A_1..A_5) = 0 <-> sum A_i = R on pairwise-distinct affine 6-tuples across 48 ordinary curves (must equal 0)."
+    primary: true
+  - id: hadamard-d4-b2-saturation-ratio
+    kind: derived
+    unit: ratio
+    description: "Minimum middle-cut saturation ratio rank Flat_{2|3}(D_R^{[4]}) / B^2 across B in {6, 8, 10, 12, 14}."
+    primary: true
+  - id: postmask-endpoint-rank-mismatches
+    kind: counted
+    unit: count
+    description: "Mismatches between rank Flat_{s|5-s}(M_R) and opposite-sign endpoint intersection count r_s across x-small and AP-scalar decks (must equal 0)."
+    primary: true
+  - id: query2p1-elliptic-query-exponent
+    kind: derived
+    unit: exponent
+    description: "Empirical log-log scaling exponent kappa_hat = d ln ops_query / d ln B of real elliptic Query2P1 existence evaluation across B in {8, 16, 32, 64}."
+    primary: true
+  - id: idea056-elliptic-krylov-exponent
+    kind: derived
+    unit: exponent
+    description: "Fitted log-log scaling exponent alpha_hat = d ln dim_Krylov(L) / d ln L of real elliptic two-transition Semaev intersection across L in {8, 12, 16, 24, 32, 48}."
+    primary: true
+  - id: e2e-22b-median-ops30-vs-rho
+    kind: derived
+    unit: ratio
+    description: "Ratio of median cold total ops30 at 22b for p1553_det_bisect_ic and krylov_two_trans_ic relative to W = 16 cyclefree_pollard_rho."
+    primary: true
+outcome:
+  decision_rules:
+    - id: DUAL-OBSTRUCTION-CONFIRMED-HADAMARD-SATURATION-AND-L2-KRYLOV
+      about: [Q1, Q2, Q3]
+      when: "p1553_pairwise_distinct_mismatches == 0 AND postmask_endpoint_rank_mismatches == 0 AND hadamard_d4_b2_saturation_ratio == 1.0 AND query2p1_elliptic_query_exponent >= 2.50 AND idea056_planted_krylov_exponent <= 1.05 AND idea056_elliptic_krylov_exponent >= 1.95 AND e2e_verified_solves == 512 AND median_ops30_22b(cyclefree_pollard_rho) < median_ops30_22b(m5_asym_3_2_mitm) AND median_ops30_22b(m5_asym_3_2_mitm) < median_ops30_22b(p1553_det_bisect_ic) AND median_ops30_22b(cyclefree_pollard_rho) < median_ops30_22b(krylov_two_trans_ic)"
+      verdict: "dual-obstruction-confirmed (ECDLP-IDEA-012 / P1553 Fermat zero-mask hits 100% B^2 Schur-Hadamard middle-cut saturation by d = 4 << p - 1 with Query2P1 trapped at Theta(B^3) complementary traffic and AP decks collapsing to O(B/N) blind target hit density; ECDLP-IDEA-056 two-transition Krylov dimension equals |Z_1| = Theta(L^2) with alpha_hat >= 2.00 >> 1.25; W = 16 Pollard rho strictly dominates all three IC arms at 16..22 bits)"
+    - id: FALSIFIER-SUBQUADRATIC-KRYLOV-OR-SUCCINCT-QUERY2P1
+      about: [Q1, Q2, Q3]
+      when: "query2p1_elliptic_query_exponent <= 1.25 OR idea056_elliptic_krylov_exponent <= 1.25 OR median_ops30_22b(p1553_det_bisect_ic) < median_ops30_22b(cyclefree_pollard_rho) OR median_ops30_22b(krylov_two_trans_ic) < median_ops30_22b(cyclefree_pollard_rho)"
+      verdict: "sub-obstruction-detected (either elliptic Query2P1 achieves <= B^{5/4} query scaling, two-transition Block-Krylov achieves alpha <= 1.25, or an aggregate-divisor / Krylov IC arm beats cold W = 16 Pollard rho at 22 bits)"
+  invalidation:
+    - "Any false positive or false negative on the pairwise-distinct affine L(3O) determinant stratum across the 48 ordinary curves."
+    - "Any mismatch in pre-mask TT ranks [6,15,20,15,6] / [5,10,10,5], post-mask rank Flat_{s|5-s}(M_R) == r_s, or Phase-1 IDEA-056 two-transition source lift."
+    - "Any end-to-end discrete logarithm verification failure [k]G != Q across the 512 cold solves."
+    - "Any sorry or non-standard axiom in lean/P1553DivisorKrylov.lean."
+  censoring:
+    - "Total measurement suite runtime exceeding 45 s."
+reporting:
+  results_file: research/prime_field_p1553_divisor_krylov_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_p1553_divisor_krylov_20261223/results/measurements.json
+    - research/prime_field_p1553_divisor_krylov_20261223/REPORT.md
+    - research/prime_field_p1553_divisor_krylov_20261223/REPORT.svg
+    - research/prime_field_p1553_divisor_krylov_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
