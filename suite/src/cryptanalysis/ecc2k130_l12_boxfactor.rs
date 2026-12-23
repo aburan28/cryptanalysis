@@ -756,12 +756,53 @@ fn ell1_seed_state(
     (p, t, hh, states)
 }
 
+/// Montgomery batch inversion: invert every NONZERO value of `vals` with a
+/// single Fermat inverse (~2 muls per value); zeros map to zero (the caller
+/// handles them through its own edge case).  This amortises the per-hub-value
+/// field inversion of the huge linear-only component to ~0.1 us, which is
+/// what makes the ell=1 evaluator mul-bound instead of inverse-bound.
+fn ell1_batch_invert(ctx: F2Ctx<'_>, vals: &[F2mElement]) -> Vec<F2mElement> {
+    let n = vals.len();
+    let nz: Vec<usize> = (0..n).filter(|&i| !vals[i].is_zero()).collect();
+    let mut out = vec![ctx.zero(); n];
+    if nz.is_empty() {
+        return out;
+    }
+    let m = nz.len();
+    let mut prefix: Vec<F2mElement> = Vec::with_capacity(m + 1);
+    prefix.push(ctx.one());
+    for &i in &nz {
+        let last = prefix.last().unwrap().clone();
+        prefix.push(ctx.mul(&last, &vals[i]));
+    }
+    let total = prefix[m].clone(); // nonzero: every participating value is nonzero
+    let mut suffix = ctx.inv(&total);
+    for k in (0..m).rev() {
+        let i = nz[k];
+        out[i] = ctx.mul(&suffix, &prefix[k]);
+        suffix = ctx.mul(&suffix, &vals[i]);
+    }
+    out
+}
+
+/// One huge linear-only axis of the term (component index, axis index within
+/// the component, and the axis length), flattened across all huge components.
+struct Ell1HugeAxis {
+    comp: usize,
+    axis: usize,
+    len: u64,
+}
+
 /// Stream the hub values `[start, start + len)` and return the partial box
-/// sum.  The hub self-quadratic powers `hub_g^(z^2)` stream via the
+/// sum, using block-based batch inversion of the huge-component
+/// denominators.  The hub self-quadratic powers `hub_g^(z^2)` stream via the
 /// recurrence `P_{z+1} = P_z * T_z`, `T_{z+1} = T_z * hub_g^2` (the same
 /// hypergeometric state as the radix-axis quadratic sum), and every
-/// component factor is updated in O(1) per hub value (the component ratios
-/// stream multiplicatively).
+/// component factor is updated in O(1) per hub value.  The huge linear-only
+/// component's geometric closed form `(1 + A U^z)/(1 + B V^z)` needs a field
+/// inversion per hub value; processing the slice in blocks of `ELL1_BATCH`
+/// hub values lets [`ell1_batch_invert`] amortise that inversion to ~2 muls
+/// per value, so the per-hub-value cost is mul-bound.
 fn ell1_box_sum_slice_f2m(
     ctx: F2Ctx<'_>,
     coeffs: &Ell1Coeffs,
@@ -769,25 +810,94 @@ fn ell1_box_sum_slice_f2m(
     len: u64,
 ) -> F2mElement {
     let mut sum = ctx.zero();
-    if len == 0 { return sum; }
-    let g2 = ctx.square(&coeffs.hub_g);
-    let (mut p, mut t, mut hh, mut states) = ell1_seed_state(ctx, coeffs, start);
-    for _z in 0..len {
-        let mut term = coeffs.hub_c.clone();
-        term = ctx.mul(&term, &p);
-        term = ctx.mul(&term, &hh);
+    if len == 0 {
+        return sum;
+    }
+    // Flatten the huge axes (component, axis-in-component, length).
+    let huge_axes: Vec<Ell1HugeAxis> = {
+        let mut v = Vec::new();
         for (ci, comp) in coeffs.comps.iter().enumerate() {
-            let lf = ell1_comp_factor(ctx, comp, &states[ci]);
-            term = ctx.mul(&term, &lf);
+            if let Ell1Comp::Huge { lens, .. } = comp {
+                for (a, &l) in lens.iter().enumerate() {
+                    v.push(Ell1HugeAxis { comp: ci, axis: a, len: l });
+                }
+            }
         }
-        sum = ctx.add(&sum, &term);
-        // Advance z -> z + 1.
-        p = ctx.mul(&p, &t);
-        t = ctx.mul(&t, &g2);
-        hh = ctx.mul(&hh, &coeffs.hub_h);
-        for (ci, comp) in coeffs.comps.iter().enumerate() {
-            ell1_comp_advance(ctx, comp, &mut states[ci]);
+        v
+    };
+    let k = huge_axes.len();
+    const BLOCK: u64 = 1 << 20;
+    let mut pos = 0u64;
+    while pos < len {
+        let blen = BLOCK.min(len - pos);
+        let block_start = start + pos;
+        let g2 = ctx.square(&coeffs.hub_g);
+        let (mut p, mut t, mut hh, mut states) =
+            ell1_seed_state(ctx, coeffs, block_start);
+        // Pass 1: stream and store the non-huge part P_z and the huge
+        // numerators/denominators nus_z, dvs_z (flat, z-major, k columns).
+        let n = blen as usize;
+        let mut pbuf: Vec<F2mElement> = Vec::with_capacity(n);
+        let mut nus_buf: Vec<F2mElement> = Vec::with_capacity(n * k);
+        let mut dvs_buf: Vec<F2mElement> = Vec::with_capacity(n * k);
+        for _ in 0..blen {
+            let mut ph = coeffs.hub_c.clone();
+            ph = ctx.mul(&ph, &p);
+            ph = ctx.mul(&ph, &hh);
+            for (ci, comp) in coeffs.comps.iter().enumerate() {
+                if !matches!(comp, Ell1Comp::Huge { .. }) {
+                    ph = ctx.mul(&ph, &ell1_comp_factor(ctx, comp, &states[ci]));
+                }
+            }
+            pbuf.push(ph);
+            for ha in &huge_axes {
+                if let Ell1State::Huge { nus, dvs } = &states[ha.comp] {
+                    nus_buf.push(nus[ha.axis].clone());
+                    dvs_buf.push(dvs[ha.axis].clone());
+                }
+            }
+            // Advance z -> z + 1.
+            p = ctx.mul(&p, &t);
+            t = ctx.mul(&t, &g2);
+            hh = ctx.mul(&hh, &coeffs.hub_h);
+            for (ci, comp) in coeffs.comps.iter().enumerate() {
+                ell1_comp_advance(ctx, comp, &mut states[ci]);
+            }
         }
+        // Batch-invert each huge-axis denominator column.
+        let mut inv_buf: Vec<F2mElement> = Vec::with_capacity(n * k);
+        for col in 0..k {
+            let column: Vec<F2mElement> =
+                (0..n).map(|z| dvs_buf[z * k + col].clone()).collect();
+            let invs = ell1_batch_invert(ctx, &column);
+            inv_buf.extend(invs);
+        }
+        // Pass 2: combine.
+        for z in 0..n {
+            let mut term = pbuf[z].clone();
+            let mut dead = false;
+            for col in 0..k {
+                let dv = &dvs_buf[z * k + col];
+                if dv.is_zero() {
+                    // R = 1: the geometric sum is len mod 2 in char 2; an even
+                    // length zeroes the whole term.
+                    if huge_axes[col].len % 2 == 0 {
+                        dead = true;
+                        break;
+                    }
+                } else {
+                    let factor = ctx.mul(
+                        &ctx.add(&ctx.one(), &nus_buf[z * k + col]),
+                        &inv_buf[z * k + col],
+                    );
+                    term = ctx.mul(&term, &factor);
+                }
+            }
+            if !dead {
+                sum = ctx.add(&sum, &term);
+            }
+        }
+        pos += blen;
     }
     sum
 }
