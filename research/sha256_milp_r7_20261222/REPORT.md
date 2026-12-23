@@ -515,6 +515,37 @@ For the best GF(2) kernel, the R=19 XOR-linear weight breaks down as:
 Even with perfect message modification, complexity is 2^278 — infeasible
 via the XOR-linear approach.
 
+### Structural barrier at R=19: message expansion is the bottleneck
+
+Diagnostic tests isolating the difficulty source:
+
+| R | Config | Conditions | Result |
+|---|--------|------------|--------|
+| 19 | free_schedule | state only (no expansion) | **SAT 0.1s** |
+| 19 | standard | state + expansion | TIMEOUT 600s |
+| 19 | SFS + dead_from=18 | 64-bit partial match, free CV | TIMEOUT 300s |
+| 19 | SFS | full collision, free CV | TIMEOUT 300s |
+| 19 | dead_from=18 | 64-bit partial match | TIMEOUT 300s |
+
+The R=19 state propagation with **free messages** is trivial (0.1s). The
+bottleneck is entirely the **message expansion schedule**, which couples
+W[0..15] through the σ₀, σ₁ functions to determine W[16..18]. This creates
+a highly constrained multi-objective problem that CDCL cannot decompose.
+
+SAT encoding statistics:
+
+| R | Vars | Clauses | Ratio | Solve time |
+|---|------|---------|-------|------------|
+| 16 | 28,961 | 128,706 | 4.444 | 0.1s |
+| 17 | 31,533 | 140,362 | 4.451 | 2.7s |
+| 18 | 34,105 | 152,018 | 4.457 | 108s |
+| 19 | 36,677 | 163,674 | 4.463 | >3600s |
+
+The clause-to-variable ratio increases linearly (~0.006 per step), ruling
+out a ratio-driven phase transition. The hardness jump is structural: the
+message expansion at steps 16-18 creates nonlinear dependencies that the
+solver cannot decompose by learned-clause propagation alone.
+
 ## Next steps (round 8)
 
 1. **R=19 SAT with 1-hour timeout**: Currently running. Extrapolated
