@@ -3,7 +3,7 @@ id: EXP-HUMBERT-G5-2LP-WALL-CROSSOVER-001
 experiment_tag: HUMBERT-G5-2LP-WALL-CROSSOVER-20261222
 version: 1
 title: "Uniform-cofactor (h = 4) replication and 39.5..44.6-bit F_{q^4} wall-clock + ops30 crossover scale-up of GTTD 2LP signed gain-graph index calculus on the twisted Humbert genus-5 cover C/F_q vs 1LP 2-core and W=16 cyclefree_pollard_rho (transfers_to_prime_field_fp: false)"
-status: draft
+status: completed
 owner: antigravity
 created: "2026-12-22"
 tags:
@@ -181,3 +181,69 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: SUPPORTED
+  falsifier_triggered: true
+  transfers_to_prime_field_fp: false
+  uniform_cofactor_h: 4
+  commit_1_freeze_sha: 28c34c01f1a0c58798d2b2450078729d202e9814
+  commit_2_implement_sha: cdc8eb2566b65075726f158abcd3e54671b0fd22
+  measurements_file: research/prime_field_humbert_g5_2lp_wall_crossover_20261222/results/measurements.json
+  measurements_sha256: af94d3b67abf33181f874aa4dd17795a4c84edd90b6fc35ceb5143781caffc11
+  benchrec_record: benchmarks/records/20261223T0150Z-humbert-g5-wall-crossover-20261222.json
+  otto_ledger: research/prime_field_humbert_g5_2lp_wall_crossover_20261222/otto_lab/ledger.jsonl
+  otto_entries: 66
+  lean_theorems: 29
+  lean_sorry_count: 0
+  summary_metrics:
+    total_blind_solves: 180
+    verified_blind_solves: 180
+    exact_recovery_rate: 1.0
+    max_pure_ic_folded_ratio: 0.001639
+    max_pure_ic_unfolded_ratio: 0.003278
+    elapsed_s: 43.9576
+    peak_rss_kb: 13640
+    otto_ab_top2_2lp_vs_rho_wall_reduction_pct: 58.28
+    ols_slope_log_r_6_primes:
+      humbert_1lp_2core_ops30: 0.245913
+      humbert_2lp_gttd_ops30: 0.232736
+      cyclefree_pollard_rho_ops30: 0.497322
+      humbert_2lp_gttd_wall_ns: 0.185181
+      cyclefree_pollard_rho_wall_ns: 0.494130
+    q2411_pooled:
+      r: 8447513584633
+      r_bits: 42.9417
+      mean_1lp_ops30: 425328606.9
+      mean_2lp_ops30: 215215216.2
+      mean_rho_ops30: 643938679.6
+      ratio_2lp_over_rho_mean_ops30: 0.334217
+      mean_1lp_ms: 283.3807
+      mean_2lp_ms: 142.0615
+      mean_rho_ms: 273.1546
+      ratio_2lp_over_rho_mean_wall: 0.520077
+      mean_balanced_2lp_cycles: 77.8
+    q3203_pooled:
+      r: 26312842171393
+      r_bits: 44.5808
+      mean_1lp_ops30: 588742930.5
+      mean_2lp_ops30: 311228561.8
+      mean_rho_ops30: 1249331284.6
+      ratio_2lp_over_rho_mean_ops30: 0.249116
+      mean_1lp_ms: 376.3411
+      mean_2lp_ms: 196.0826
+      mean_rho_ms: 537.3287
+      ratio_2lp_over_rho_mean_wall: 0.364921
+      mean_balanced_2lp_cycles: 93.8
+  note: >-
+    CRITICAL SCOPE RULE (transfers_to_prime_field_fp: false): Extension-field E / F_{q^4}
+    Weil-descent result ONLY; zero transfer to prime-field E(F_p) or binary E(F_{2^{131}}).
+    Under uniform minimal cofactor h = 4 (#E(F_{q^4}) = 4 * r, r prime) across q in
+    {619, 911, 1327, 1801, 2411, 3203} on n = 10 independent blind targets/prime (Stream B +
+    Stream B', 180/180 = 100% [x]G == Q, 2|B U L|/sqrt(r) <= 0.0033 < 0.01), humbert_2lp_gttd
+    triggers SUPPORTED [pcc:unverified]: beats W=16 cyclefree_pollard_rho in both ops30 and
+    wall-clock at every q >= 1327, achieves OLS slope 0.2327 (ops30) and 0.1852 (wall) vs
+    log(r) (vs rho 0.4973 / 0.4941), clears < 0.65x in both mean/median ops30 and wall_ns on
+    both Stream B and Stream B' at q in {2411, 3203}, and reaches 0.2491x ops30 (4.01x faster)
+    and 0.3649x wall-clock (196.08 ms vs 537.33 ms = 2.74x faster, < 0.50x) at q = 3203
+    (r = 26.31 T, 44.58b) [pcc:unverified].

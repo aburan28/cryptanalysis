@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0150Z-humbert-g5-wall-crossover-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,83 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 1249331284.6,
+      "latest": 1249331284.6,
+      "latest_derived": {},
+      "metric": "cyclefree_pollard_rho_q3203_mean_ops30",
+      "points": [
+        {
+          "commit": "cdc8eb2566b6",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 10,
+          "record": "20261223T0150Z-humbert-g5-wall-crossover-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SUPPORTED on F_{q^4} (transfers_to_prime_field_fp=false): 180/180 (100%) blind ECDLP solves verified under uniform cofactor h=4 across q in {619,911,1327,1801,2411,3203} (2|B U L|/sqrt(r) <= 0.0033 < 0.01); humbert_2lp_gttd achieves OLS slope 0.2327 (ops30) / 0.1852 (wall) vs rho 0.4973 / 0.4941, beats W=16 cyclefree_pollard_rho in BOTH ops30 and wall-clock across q in {1327..3203}, clears < 0.65x on both Stream B and B' at q in {2411,3203}, and reaches 0.2491x ops30 (4.01x faster) and 0.3649x wall-clock (196.08 ms vs 537.33 ms = 2.74x faster, < 0.50x) at q=3203 (r=26.31T, 44.58b); zero transfer to prime-field E(F_p) [pcc:unverified]",
+          "value": 1249331284.6
+        }
+      ],
+      "problem": "quartic-ecdlp-humbert-g5",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 588742930.5,
+      "latest": 588742930.5,
+      "latest_derived": {
+        "value_over_reference": 0.471246
+      },
+      "metric": "humbert_1lp_2core_q3203_mean_ops30",
+      "points": [
+        {
+          "commit": "cdc8eb2566b6",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 0.471246
+          },
+          "n": 10,
+          "record": "20261223T0150Z-humbert-g5-wall-crossover-20261222",
+          "reference": 1249331284.6,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "SUPPORTED on F_{q^4} (transfers_to_prime_field_fp=false): 180/180 (100%) blind ECDLP solves verified under uniform cofactor h=4 across q in {619,911,1327,1801,2411,3203} (2|B U L|/sqrt(r) <= 0.0033 < 0.01); humbert_2lp_gttd achieves OLS slope 0.2327 (ops30) / 0.1852 (wall) vs rho 0.4973 / 0.4941, beats W=16 cyclefree_pollard_rho in BOTH ops30 and wall-clock across q in {1327..3203}, clears < 0.65x on both Stream B and B' at q in {2411,3203}, and reaches 0.2491x ops30 (4.01x faster) and 0.3649x wall-clock (196.08 ms vs 537.33 ms = 2.74x faster, < 0.50x) at q=3203 (r=26.31T, 44.58b); zero transfer to prime-field E(F_p) [pcc:unverified]",
+          "value": 588742930.5
+        }
+      ],
+      "problem": "quartic-ecdlp-humbert-g5",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 311228561.8,
+      "latest": 311228561.8,
+      "latest_derived": {
+        "value_over_reference": 0.249116
+      },
+      "metric": "humbert_2lp_gttd_q3203_mean_ops30",
+      "points": [
+        {
+          "commit": "cdc8eb2566b6",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 0.249116
+          },
+          "n": 10,
+          "record": "20261223T0150Z-humbert-g5-wall-crossover-20261222",
+          "reference": 1249331284.6,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "SUPPORTED on F_{q^4} (transfers_to_prime_field_fp=false): 180/180 (100%) blind ECDLP solves verified under uniform cofactor h=4 across q in {619,911,1327,1801,2411,3203} (2|B U L|/sqrt(r) <= 0.0033 < 0.01); humbert_2lp_gttd achieves OLS slope 0.2327 (ops30) / 0.1852 (wall) vs rho 0.4973 / 0.4941, beats W=16 cyclefree_pollard_rho in BOTH ops30 and wall-clock across q in {1327..3203}, clears < 0.65x on both Stream B and B' at q in {2411,3203}, and reaches 0.2491x ops30 (4.01x faster) and 0.3649x wall-clock (196.08 ms vs 537.33 ms = 2.74x faster, < 0.50x) at q=3203 (r=26.31T, 44.58b); zero transfer to prime-field E(F_p) [pcc:unverified]",
+          "value": 311228561.8
+        }
+      ],
+      "problem": "quartic-ecdlp-humbert-g5",
+      "unit": "fmul"
     },
     {
       "better": "neutral",
