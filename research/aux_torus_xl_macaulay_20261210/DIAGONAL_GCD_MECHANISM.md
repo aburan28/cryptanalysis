@@ -1,17 +1,17 @@
 # Diagonal gcd mechanism for the unequal-degree `N=8` fractions
 
-- **Date:** 2026-12-22
-- **Status:** split-modulus mechanism replayed in repository Rust; toy parameters only
-- **Scope:** determinant/top-cofactor gcd of the `N=8` Chebyshev quotient; no PCC, deployed-curve, or cube-root claim
+- **Date:** 2026-12-22; local valuation argument added 2026-12-23
+- **Status:** generic exponent template has a local Gorenstein/CRT argument; replacement factors are replay-validated at `N=8`
+- **Scope:** determinant/top-cofactor gcd of toy Chebyshev quotients; no PCC, deployed-curve, or cube-root claim
 - **Source:** `suite/examples/aux_torus_diagonal_gcd_replay.rs`
 - **Source SHA-256:** `15a02fc3ceb84cd718896628fb37178eafc4d8731a4723c9c9f1ced5e59d9a84`
 - **Replay-output SHA-256:** `2d42eca59adab1888d12dba666507925f8537270eee8929dca96289c600cbd40`
 
 ## Setup
 
-Let `F_rs(x)=S3(r,s,x)` for roots `r,s` of the monic `H_8=T_8-1`, with root
-multiplicity `m_r`.  Over the split toy moduli `p=191` and `p=239`, the radical
-roots are
+Let `F_rs(x)=S3(r,s,x)` for roots `r,s` of the monic `H_N=T_N-1`, with root
+multiplicity `m_r`.  For `N=8`, over the split toy moduli `p=191` and `p=239`,
+the radical roots are
 
 ```text
 p=191:  0, ±1, ±67       with m_0=m_{±67}=2, m_{±1}=1
@@ -26,19 +26,88 @@ G(x) = gcd(Delta(x), C(x)),
 q_top(x) = C(x)/Delta(x) = (C/G)/(Delta/G).
 ```
 
-## Generic gcd template
+## Local valuation argument for the generic template
 
-The split-modulus replay validates, up to scalar normalization, the generic
-template
+Work one local root at a time.  Put `t=u-r` and write
 
 ```text
-G_8(x) =
-  prod_{r: m_r=2} F_rr(x)
-  prod_{r<s} F_rs(x)^(m_r*m_s + 1_{m_r=m_s=2}).
+H_N(r+t) = t^{m_r} * q_r(t),        q_r(0) != 0.
 ```
 
-For the above root multiplicities this has degree 59.  Both `Delta` and `C`
-have degree 114, so the generic reduced fraction is `55/55`.
+The coefficient functional `lambda_N` on `F[u]/(H_N)` has the local component
+
+```text
+lambda_r(f) = [t^{m_r-1}]  f(r+t)/q_r(t),
+```
+
+so on the tensor product the top functional picks the local monomial
+`t^{m_r-1} * s^{m_s-1}` in a block indexed by `(r,s)`.
+
+Let `S=S3` and expand in that block:
+
+```text
+S = S_00 + L + O((t,s)^2),
+S_00 = F_rs(x),
+L = t*S_t(r,s) + s*S_s(r,s).
+```
+
+Then
+
+```text
+S^-1 = sum_{k>=0} (-1)^k * (L+O((t,s)^2))^k / S_00^{k+1}.
+```
+
+The top functional has total local degree
+`d=(m_r-1)+(m_s-1)=m_r+m_s-2`.  The first term of the inverse that can
+contain the required monomial is the `k=d` term, so generically the local
+partial-fraction pole order is `d+1=m_r+m_s-1`, not the full local algebra
+dimension `m_r*m_s`.  This is the key cancellation.
+
+For a diagonal pair, the determinant contributes `F_rr^(m_r^2)`, while the
+local pole order is `2*m_r-1`; therefore
+
+```text
+v_{F_rr}(Delta) = m_r^2,
+v_{F_rr}(C)     = m_r^2 - (2*m_r-1) = (m_r-1)^2.
+```
+
+For an unordered off-diagonal pair, symmetry of `S3` gives determinant
+exponent `2*m_r*m_s`, while the local pole order is `m_r+m_s-1`; therefore
+
+```text
+v_{F_rs}(Delta) = 2*m_r*m_s,
+v_{F_rs}(C)     = 2*m_r*m_s - (m_r+m_s-1)
+                 = m_r*m_s + (m_r-1)*(m_s-1).
+```
+
+Consequently the generic gcd template is
+
+```text
+G_N(x) =
+  prod_r F_rr(x)^((m_r-1)^2)
+  prod_{r<s} F_rs(x)^(m_r*m_s + (m_r-1)*(m_s-1)),
+```
+
+with the usual caveat that additional cancellations occur on exceptional
+curve/target loci where the leading local-linear coefficient vanishes.
+
+### `N=4` control
+
+For `H_4=u^2*(u-1)*(u+1)`, multiplicities are `m_0=2` and `m_{±1}=1`.  The
+formula gives
+
+```text
+G_4 = F_00 * F_01^2 * F_0,-1^2 * F_1,-1,
+```
+
+of total degree `1+4+4+2=11`.  The determinant and top cofactor both have
+degree 26, so the reduced fraction is `15/15`, matching the explicit `N=4`
+replay and the `1/(8*b^2)` leading-ratio computation.
+
+### `N=8` consequence
+
+For `m_0=m_{±r}=2` and `m_{±1}=1`, the template has degree 59.  Both
+`Delta` and `C` have degree 114, so the generic reduced fraction is `55/55`.
 
 ## Root-line replacements
 
@@ -49,7 +118,10 @@ L_u:  b + u*(u^2+a) = 0,
 ```
 
 the diagonal factor `F_uu(x)=A(u)x+B(u)` becomes the constant `B(u)`.  The gcd
-does not merely lose that factor; it gains a small replacement factor.
+does not merely lose that factor; it gains a small replacement factor.  These
+factors are the exceptional leading-coefficient layer of the local expansion
+above.  They are currently replay-validated at `N=8`; deriving them directly
+from the same local inverse coefficients is the next proof step.
 
 ### Endpoint roots `u=±1`
 
@@ -128,11 +200,14 @@ degree drops, are excluded rather than promoted to a stable family.
 
 ## Consequence
 
-The unequal `52/50` degrees are no longer an unexplained reconstruction
-artifact: they follow from the determinant dropping four degrees, the cofactor
-dropping two, and the gcd gaining one degree on interior double-root lines.
-The endpoint and zero-root replacements give a complete local explanation for
-all stable `N=8` degree tables tested so far.  This strengthens the diagonal
-exceptional-locus account but does not prove a general-`N` theorem, an
+The generic gcd exponent template now follows from a local Gorenstein/CRT
+valuation argument, not only from interpolation.  The unequal `52/50` degrees
+are explained by the determinant dropping four degrees, the cofactor dropping
+two, and the gcd gaining one degree on interior double-root lines.  The explicit
+replacement factors give a replay-validated local explanation for all stable
+`N=8` degree tables tested so far.
+
+This still does not prove the replacement factors for general `N`, an
 `O(r^(1/3))` single-target algorithm, or an auxiliary-torus impossibility
-result.
+result.  The next discriminating proof obligation is to derive the replacement
+polynomials from the higher-order terms of the same local inverse expansion.
