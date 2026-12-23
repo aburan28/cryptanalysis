@@ -17,9 +17,7 @@ static void load_fe8_all(ca_cn04_fe8 *r, const uint64_t w64[4]) {
     for (int i = 0; i < 5; i++) r->v[i] = _mm512_set1_epi64((long long)l[i]);
 }
 
-/* Exact affine coordinates for k*G on secp256k1 (verified with Python) */
 static int test_tree8(void) {
-    /* Points P0..P7 = [1, 2, 3, 4, 5, 6, 7, 8]*G -> sum = 36*G */
     const uint64_t pts_x[8][4] = {
         {0x59F2815B16F81798ULL, 0x029BFCDB2DCE28D9ULL, 0x55A06295CE870B07ULL, 0x79BE667EF9DCBBACULL},
         {0xABAC09B95C709EE5ULL, 0x5C778E4B8CEF3CA7ULL, 0x3045406E95C07CD8ULL, 0xC6047F9441ED7D6DULL},
@@ -49,8 +47,12 @@ static int test_tree8(void) {
         load_fe8_all(&y, pts_y[i]);
         ca_cn04_fe8_add(&n[i], &y, &y);
     }
-    ca_cn04_secp256k1_tree8_8x(&Xo, &No, &Zo, x, n);
-    /* Verify Zo != 0 and projective equality with 36*G across ALL 8 lanes */
+    uint8_t bad = ca_cn04_secp256k1_tree8_8x_checked(&Xo, &No, &Zo, x, n);
+    if (bad != 0) {
+        fprintf(stderr, "tree8_8x_checked unexpectedly flagged mask=0x%02x\n", bad);
+        return -4;
+    }
+    /* Verify projective equality with 36*G across ALL 8 lanes */
     ca_cn04_fe8 ex, ey, en, Z2, Z3, rx, rn;
     load_fe8_all(&ex, exp_36x);
     load_fe8_all(&ey, exp_36y);
@@ -79,6 +81,16 @@ static int test_tree8(void) {
             return -3;
         }
     }
+    /* Inject P1 = P0 (equal x-coordinate) on lane 3 only and verify mask == 0x08 */
+    __mmask8 m3 = (__mmask8)(1u << 3);
+    for (int i = 0; i < 5; i++) {
+        x[1].v[i] = _mm512_mask_blend_epi64(m3, x[1].v[i], x[0].v[i]);
+    }
+    bad = ca_cn04_secp256k1_tree8_8x_checked(&Xo, &No, &Zo, x, n);
+    if (bad != (1u << 3)) {
+        fprintf(stderr, "tree8_8x_checked expected mask=0x08 for injected P0.x=P1.x on lane 3, got 0x%02x\n", bad);
+        return -5;
+    }
     return 0;
 }
 #endif
@@ -95,7 +107,7 @@ int main(void) {
         return 1;
     }
     if (test_tree8() != 0) return 1;
-    printf("PASS: ca_cn04_secp256k1_selftest + tree8_8x\n");
+    printf("PASS: ca_cn04_secp256k1_selftest + tree8_8x + tree8_8x_checked (mask=0x08)\n");
 #endif
     return 0;
 }

@@ -242,6 +242,20 @@ void ca_cn04_secp256k1_tree8_8x(ca_cn04_fe8 *Xo, ca_cn04_fe8 *No, ca_cn04_fe8 *Z
     pair_step(Xo, No, &X2[0], &N2[0], &X2[1], &N2[1], &one, &W3, &T3);
 }
 
+uint8_t ca_cn04_secp256k1_tree8_8x_checked(ca_cn04_fe8 *Xo, ca_cn04_fe8 *No, ca_cn04_fe8 *Zo,
+                                           const ca_cn04_fe8 x[8], const ca_cn04_fe8 n[8]) {
+    ca_cn04_secp256k1_tree8_8x(Xo, No, Zo, x, n);
+    uint8_t bad_mask = 0;
+    for (int lane = 0; lane < 8; lane++) {
+        uint64_t z[4];
+        ca_cn04_fe8_extract_mod_p(z, Zo, lane);
+        if ((z[0] | z[1] | z[2] | z[3]) == 0) {
+            bad_mask |= (uint8_t)(1u << lane);
+        }
+    }
+    return bad_mask;
+}
+
 void ca_cn04_secp256k1_dbl_jac_a0_8x(ca_cn04_fe8 *X, ca_cn04_fe8 *Y, ca_cn04_fe8 *Z) {
     ca_cn04_fe8 S, M, T, Y2, Y4, X2, twoS, M2, sub;
     ca_cn04_fe8_sqr(&Y2, Y);

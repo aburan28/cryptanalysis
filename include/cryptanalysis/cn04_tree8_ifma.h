@@ -48,6 +48,12 @@ void ca_cn04_fe8_extract_mod_p(uint64_t out[4], const ca_cn04_fe8 *a, int lane);
 void ca_cn04_secp256k1_tree8_8x(ca_cn04_fe8 *Xo, ca_cn04_fe8 *No, ca_cn04_fe8 *Zo,
                                 const ca_cn04_fe8 x[8], const ca_cn04_fe8 n[8]);
 
+/* Compute 8-lane tree_8 and return an 8-bit mask of exceptional lanes (bit l = 1
+ * iff Zo == 0 mod p on lane l, indicating an equal or opposite intermediate pair).
+ * Callers should fall back to complete/affine addition for flagged lanes. */
+uint8_t ca_cn04_secp256k1_tree8_8x_checked(ca_cn04_fe8 *Xo, ca_cn04_fe8 *No, ca_cn04_fe8 *Zo,
+                                           const ca_cn04_fe8 x[8], const ca_cn04_fe8 n[8]);
+
 /* 8-lane baseline a=0 Jacobian doubling (3M+4S). */
 void ca_cn04_secp256k1_dbl_jac_a0_8x(ca_cn04_fe8 *X, ca_cn04_fe8 *Y, ca_cn04_fe8 *Z);
 
