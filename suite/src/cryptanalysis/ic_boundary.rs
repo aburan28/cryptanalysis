@@ -8236,7 +8236,14 @@ fn calibrate_binary(inst: &BinaryInstance, regime: &str, calib: &mut Calibration
     // so all eight are visited; 64 distinct points bought no measurable
     // rate stability (both sets are L1-resident) and cost 56 extra
     // scalar multiplications per run.
-    let pts: Vec<FastPoint> = (0..8)
+    // Increment 66: four points — the same reasoning one step further:
+    // 7 is coprime with 4, the window still visits every point, the set
+    // stays L1-resident, and the four fewer ladder multiplications are
+    // 49K instructions on the degree-23 run and 29K on the degree-13
+    // run.  The seeding costs sit in this ledger alone, never the run's
+    // (increment 62 made that s-neutral), so nothing downstream can
+    // observe the difference.
+    let pts: Vec<FastPoint> = (0..4)
         .map(|_| g.mul(&mut ops, inst.generator, rng.gen_range(1..inst.r)))
         .collect();
     // Increment 58: a unit the repository's pinned-ratios table already
