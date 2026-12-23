@@ -1,0 +1,186 @@
+schema: crypto.experiment/v1
+id: EXP-IDEAS-CORPUS-TRANSFORMS-001
+experiment_tag: IDEAS-CORPUS-TRANSFORMS-20261223
+version: 1
+title: "Four-panel empirical & Lean-4 preflight across algebraic-geometric, spinor-matchgate, elliptic-net, Cremona-toric, and isogeny-class representations (ECDLP-IDEA-050, ECDLP-IDEA-006, ECDLP-IDEA-059, ECDLP-IDEA-434)"
+status: frozen
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - spinor-matchgate
+  - elliptic-net-annihilator
+  - cremona-toric-mixed-volume
+  - isogeny-class-semaev-yield
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-EXO-ideas-corpus-algebraic-transforms
+  protocol: research/prime_field_ideas_corpus_transforms_20261223/PROTOCOL.md
+  predictions: research/prime_field_ideas_corpus_transforms_20261223/PREDICTIONS.md
+  seeds: research/prime_field_ideas_corpus_transforms_20261223/SEEDS.json
+  results: research/prime_field_ideas_corpus_transforms_20261223/REPORT.md
+  prior_evidence:
+    - research/prime_field_construction_normal_form_20261223/REPORT.md
+question:
+  summary: >-
+    Across four flagship representation-changing and sequence-compression proposals in the ECDLP
+    ideas corpus — (A) ECDLP-IDEA-050 spinor-matchgate addition transform across 96 ordinary curves
+    (11..18 bits), (B) ECDLP-IDEA-006 Stange rank-2 elliptic-net short displacement annihilator
+    across 112 prime-order curves (10..16 bits), (C) ECDLP-IDEA-059 target-independent Cremona-shrunk
+    toric decomposition across 96 ordinary curves (11..16 bits, m in {3, 4}), and (D) ECDLP-IDEA-434
+    F_p-isogeny-class variation of Semaev m=3 decomposition yield plus cold Velu-class-selected
+    Pure-IC vs W=16 Pollard rho across 16 ordinary isogeny classes (12..18 bits, |C_t| >= 4) —
+    does any candidate achieve a valid public target-independent sub-rho structural reduction, or
+    do spinor rank-3 obstructions, linear r*(N) = Theta(N) Hankel scaling, birational mixed-volume
+    non-decrease, and C_2^{m-2} monodromy invariance falsify all four while every planted positive
+    control succeeds at 100%?
+  questions:
+    - id: Q1
+      text: "Across 96 ordinary prime-field curves (11..18 bits), what fraction of 4-ary factor-base elliptic addition signature families lie in Valiant's GL_2(F_p)^4 spinor-matchgate orbit vs a planted planar matchgate network positive control?"
+    - id: Q2
+      text: "Across 112 strictly prime-order curves E(F_p) (10..16 bits), what is the exact minimal Berlekamp-Massey / Hankel annihilator order scaling exponent rho_hat = d(ln r*)/d(ln N) of normalized Stange rank-2 elliptic-net ratio sequences vs a planted r*=4 linear-recurring shift control?"
+    - id: Q3
+      text: "Across 96 ordinary curves (11..16 bits) on 2D S_3 and 3D chained S_4 factor-base systems, do target-independent monomial Cremona inversions or quadratic de Jonquieres syzygy maps ever strictly decrease saturated Newton mixed volume MV_sat < MV_orig while preserving 100% of open-torus witnesses (compared against a Borger-Kahle-Kretschmer 0.50x positive control)?"
+    - id: Q4
+      text: "Across 16 ordinary F_p-isogeny classes (12..18 bits, |C_t| >= 4 via ell in {2,3,5,7} Velu walks), does exact m=3 fibering decomposition yield spread max(Y)/min(Y) - 1 under canonical F_E = {P : x(P) < B} grow with p or decay as O(p^{-1/6}) binomial noise around H0 invariance, and how does cold Velu-class-selected Pure-IC compare in counted operations against single-curve Pure-IC and W=16 cyclefree_pollard_rho?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Planted planar matchgate network passes 100% (96/96) spinor-invariant & GP checks with 100% Pfaffian self-reduction recovery, whereas 100% (96/96) of elliptic factor-base subdeck families violate the GL_2(F_p)^4 matchgate orbit (forbidden flattening rank 3; 0 valid exhaustive GL_2(F_q)^4 bases)."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Planted r*=4 LRS control achieves r*=4 (slope 0.000) and 112/112 O(1) shift recoveries, whereas normalized rank-2 elliptic-net ratio blocks exhibit r*(N) in [N-2, N] with OLS slope rho_hat in [0.98, 1.02] and lower 95% CI >= 0.95 >= 0.25 falsification gate."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Torus saturation conserves 100% (0 lost, 0 false) of open-torus witnesses across all 96 curves and BKK positive control achieves exact 0.500x saturated MV drop, whereas 100% (96/96) of elliptic S_3 and S_4 systems satisfy MV_sat / MV_orig >= 1.000 (1.000x under monomial inversion, 1.500x..2.000x inflation under de Jonquieres)."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "Transported Weierstrass u^2 isomorphism control has 0.000000 yield drift, intra-class m=3 yield spread log-log slope vs p lies in [-0.35, +0.02] <= 0.05 (confirming H0 monodromy invariance), 48/48 cold ECDLP solves verify [k]G_0 == Q_0, and cold Velu-selected Pure-IC is strictly costlier than both single-curve Pure-IC and W=16 Pollard rho."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-ideas-corpus-transforms-20261223
+  frozen:
+    - path: research/prime_field_ideas_corpus_transforms_20261223/PROTOCOL.md
+      sha256: 18a67c9730badf1e3d54b8642366c0d7c1e6532fef0ac1c503ff00584079d04b
+    - path: research/prime_field_ideas_corpus_transforms_20261223/PREDICTIONS.md
+      sha256: 79f998a7eb669d85cc75fb911f671164c8ac7f862488256af77ff293ed03597a
+    - path: research/prime_field_ideas_corpus_transforms_20261223/SEEDS.json
+      sha256: a62b0acac701967f3b58e077f1abd177927f8bb5a38c8d48f9fd2754c4ff50f0
+paths:
+  root: research/prime_field_ideas_corpus_transforms_20261223
+  out: research/prime_field_ideas_corpus_transforms_20261223/results
+matrix:
+  axes:
+    panel:
+      - A_idea_050_spinor_matchgate
+      - B_idea_006_elliptic_net_annihilator
+      - C_idea_059_cremona_toric
+      - D_idea_434_isogeny_class_yield
+    bits: [10, 11, 12, 13, 14, 15, 16, 17, 18]
+    stream: [A, A_prime]
+  id_template: "{{panel}}-b{{bits}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_ideas_corpus_transforms_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_ideas_corpus_transforms_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_ideas_corpus_transforms_20261223/native/target/release/ideas_corpus_transforms
+      - --out
+      - research/prime_field_ideas_corpus_transforms_20261223/results/measurements.json
+    timeout_s: 45
+    outputs:
+      - research/prime_field_ideas_corpus_transforms_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0125
+metrics:
+  - id: idea050-spinor-violation-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 96 ordinary curves (11..18b) whose 4-ary factor-base addition family violates the GL_2(F_p)^4 spinor-matchgate orbit."
+    primary: true
+  - id: idea006-annihilator-slope-rho
+    kind: derived
+    unit: exponent
+    description: "OLS log-log slope d(ln r*)/d(ln N) of exact minimal elliptic-net ratio annihilator order across 112 prime-order curves (10..16b)."
+    primary: true
+  - id: idea059-min-saturated-mv-ratio
+    kind: derived
+    unit: ratio
+    description: "Minimum saturated Newton mixed-volume ratio MV_sat / MV_orig across all target-independent Cremona maps on 96 elliptic S_3/S_4 curves."
+    primary: true
+  - id: idea059-torus-witness-mismatches
+    kind: counted
+    unit: count
+    description: "Total lost or false open-torus factor-base decomposition witnesses after Cremona torus/exceptional saturation (must equal 0)."
+    primary: true
+  - id: idea434-yield-spread-slope
+    kind: derived
+    unit: exponent
+    description: "OLS slope of ln(max_{E in C_t} Y / min_{E in C_t} Y - 1) vs ln p across 16 ordinary isogeny classes (12..18b)."
+    primary: true
+  - id: idea434-cold-ic-over-rho-ratio
+    kind: derived
+    unit: ratio
+    description: "Mean counted operation ratio of cold Velu-class-selected m=3 Pure-IC over matched W=16 cyclefree_pollard_rho at 18 bits."
+    primary: true
+outcome:
+  decision_rules:
+    - id: ALL-FOUR-CORPUS-HYPOTHESES-FALSIFIED-NULL-INVARIANTS-CONFIRMED
+      about: [Q1, Q2, Q3, Q4]
+      when: "idea050_spinor_violation_rate == 1.0 AND idea050_planted_mg_pass_rate == 1.0 AND idea006_rho_lower95 >= 0.25 AND idea006_planted_lrs_recovery == 1.0 AND idea059_min_saturated_mv_ratio >= 1.0 AND idea059_bkk_mv_ratio == 0.5 AND idea059_torus_witness_mismatches == 0 AND idea434_yield_spread_slope <= 0.05 AND idea434_verified_ecdlp_rate == 1.0 AND idea434_cold_ic_over_rho_ratio > 1.0"
+      verdict: "all-four-corpus-subrho-hypotheses-falsified (ECDLP-IDEA-050 refuted by universal rank-3 spinor-matchgate violation; ECDLP-IDEA-006 refuted by r*(N) = Theta(N) slope ~ 1.00 >= 0.25; ECDLP-IDEA-059 refuted by MV_sat / MV_orig >= 1.000 across all Cremona maps despite 100% open-torus witness conservation; ECDLP-IDEA-434 H0 monodromy yield invariance confirmed with O(p^{-1/6}) decay and cold Pollard-rho dominance)"
+    - id: CANDIDATE-SUBRHO-SURVIVOR-REQUIRES-PROMOTION-AUDIT
+      about: [Q1, Q2, Q3, Q4]
+      when: "idea050_spinor_violation_rate < 1.0 OR idea006_rho_lower95 < 0.25 OR idea059_min_saturated_mv_ratio < 1.0 OR idea434_yield_spread_slope > 0.05 OR idea434_cold_ic_over_rho_ratio <= 1.0"
+      verdict: "at-least-one-candidate-mechanism-survived-toy-preflight (requires independent scale-up verification)"
+  invalidation:
+    - "Any failure on planted planar matchgate positive control, planted r*=4 LRS shift recovery, or BKK 0.50x mixed-volume positive control."
+    - "Any lost or false open-torus factor-base witness under Cremona saturation or non-zero transported Weierstrass isomorphism drift."
+    - "Any unverified cold ECDLP solve [k]G_0 != Q_0 across the 48 Panel D runs."
+    - "Any sorry or non-standard axiom in lean/IdeasCorpusTransforms.lean."
+  censoring:
+    - "Total measurement suite runtime exceeding 45 s."
+reporting:
+  results_file: research/prime_field_ideas_corpus_transforms_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_ideas_corpus_transforms_20261223/results/measurements.json
+    - research/prime_field_ideas_corpus_transforms_20261223/REPORT.md
+    - research/prime_field_ideas_corpus_transforms_20261223/REPORT.svg
+    - research/prime_field_ideas_corpus_transforms_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
