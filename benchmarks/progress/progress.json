@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0030Z-mw-lattice-lift",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1747,6 +1747,98 @@
       ],
       "problem": "ecdlp:rho-plain-negmap",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 38.9133140865,
+      "latest": 38.9133140865,
+      "latest_derived": {},
+      "metric": "cold_median_u17",
+      "points": [
+        {
+          "commit": "a308a2a52f4f",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0030Z-mw-lattice-lift",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact SA-23 MW lattice: solver slope 1.021518, discovery-inclusive cold slope 1.401260; cold <1.2 reopening gate fails",
+          "value": 38.9133140865
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.4012600241516247,
+      "latest": 1.4012600241516247,
+      "latest_derived": {},
+      "metric": "cold_slope_bits_per_unknown",
+      "points": [
+        {
+          "commit": "a308a2a52f4f",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0030Z-mw-lattice-lift",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact SA-23 MW lattice: solver slope 1.021518, discovery-inclusive cold slope 1.401260; cold <1.2 reopening gate fails",
+          "value": 1.4012600241516247
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.8253954896299731,
+      "latest": 0.8253954896299731,
+      "latest_derived": {},
+      "metric": "enumeration_slope_bits_per_unknown",
+      "points": [
+        {
+          "commit": "a308a2a52f4f",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0030Z-mw-lattice-lift",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact SA-23 MW lattice: solver slope 1.021518, discovery-inclusive cold slope 1.401260; cold <1.2 reopening gate fails",
+          "value": 0.8253954896299731
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.0215179854615517,
+      "latest": 1.0215179854615517,
+      "latest_derived": {},
+      "metric": "solver_slope_bits_per_unknown",
+      "points": [
+        {
+          "commit": "a308a2a52f4f",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0030Z-mw-lattice-lift",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Exact SA-23 MW lattice: solver slope 1.021518, discovery-inclusive cold slope 1.401260; cold <1.2 reopening gate fails",
+          "value": 1.0215179854615517
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift",
+      "unit": "ratio"
     },
     {
       "better": "neutral",
