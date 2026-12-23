@@ -196,26 +196,27 @@ pub struct Calibration {
     pub pinned_units: Vec<String>,
 }
 
-/// The unit's conversion ratios, pinned in the repository.
-///
-/// Through Round 3 every factor above was measured on the host at the
-/// start of each run, and the *ratios* to `ns_per_add` then drifted by a
-/// median of `1.08` and up to `3.70` between runs on one machine.  That
-/// repriced rows which had done identical native work by up to eight per
-/// cent and put a floor under every cross-run comparison: 111 of 166
-/// rows in the Round-3 comparison moved without an operation changing.
-///
-/// `AGENTS.md` §6 says operation counts are the metric "because they
-/// survive hardware".  A conversion re-measured per run does not, so the
-/// ratios now come from `docs/ic/calibration.json`, compiled in here.
-/// The measured factors are still taken and still reported — they are
-/// the wall-clock practicality note, and they say whether the host has
-/// changed — but they no longer price anything.
-///
-/// Increment 63: the table is generated into `OUT_DIR` by the build
-/// script as a compile-time const lookup; the runtime pays a linear scan
-/// instead of the one parse per process the embedded document cost
-/// (~200K instructions, ~6% of the degree-13 run).
+// The unit's conversion ratios, pinned in the repository.  Through
+// Round 3 every factor above was measured on the host at the start of
+// each run, and the *ratios* to `ns_per_add` then drifted by a median of
+// `1.08` and up to `3.70` between runs on one machine.  That repriced
+// rows which had done identical native work by up to eight per cent and
+// put a floor under every cross-run comparison: 111 of 166 rows in the
+// Round-3 comparison moved without an operation changing.
+//
+// `AGENTS.md` §6 says operation counts are the metric "because they
+// survive hardware".  A conversion re-measured per run does not, so the
+// ratios now come from `docs/ic/calibration.json`, compiled in here.
+// The measured factors are still taken and still reported — they are
+// the wall-clock practicality note, and they say whether the host has
+// changed — but they no longer price anything.
+//
+// Increment 63: the table is generated into `OUT_DIR` by the build
+// script as a compile-time const lookup; the runtime pays a linear scan
+// instead of the one parse per process the embedded document cost
+// (~200K instructions, ~6% of the degree-13 run).  This is a plain
+// comment block because rustdoc does not document macro invocations —
+// a `///` block here drew `unused_doc_comments`.
 include!(concat!(env!("OUT_DIR"), "/pinned_ratios.rs"));
 
 /// Ratios for one instance, and which units had none.
