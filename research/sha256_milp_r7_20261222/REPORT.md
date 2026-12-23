@@ -188,6 +188,33 @@ uses to satisfy the collision condition. The unguided search (all words
 free) is faster because the solver can distribute differences across more
 words to find a solution.
 
+## Near-collision landscape (R=19)
+
+Birthday search on the full 256-bit state at R=19 (standard IV):
+
+| Truncation | Trials    | Time  | Matching bits |
+|------------|-----------|-------|---------------|
+| 16-bit     | 214       | <0.01s| 133/256       |
+| 24-bit     | 3,501     | <0.01s| 132/256       |
+| 32-bit     | 119,994   | 0.06s | 116/256       |
+| 40-bit     | 1,326,033 | 1.0s  | 111/256       |
+| 48-bit     | 31.7M     | 27s   | 122/256       |
+
+Structural analysis of single-word differences (10M trials):
+
+| Word  | Best dist | Note                             |
+|-------|-----------|----------------------------------|
+| W[15] | 52/256    | Last head word, nearest to window|
+| W[14] | 80/256    | Feeds σ₁ for W[16]              |
+| W[0]  | 92/256    | Typical interior word            |
+
+**W[15] is structurally optimal** for single-word differences because it's
+the last head word before the collision window. But even the best
+single-word perturbation leaves 52 of 256 state bits wrong — far from
+the 0 needed for a collision. SHA-256's diffusion makes random
+perturbation infeasible; a constructive message modification approach
+is required for R≥19.
+
 ## Next steps (round 8)
 
 1. **Message modification**: Implement automated message modification
