@@ -565,3 +565,22 @@ already verified.
   boxes; if both shifts are self-quadratic, candidate (c) (arbitrary-shift
   decomposition) must change the box geometry itself, not just the shift.
 - **2026-12-22 (shift-dependence experiment, DECISIVE):** `real_profile_multidigit_shift_dependence` (boxfactor.rs, code branch; log `/tmp/opencode/shift-dep.log`, 239.6 s) measured the radix-axis self-quadratic distribution **per shift** at `N = b+1` and `N = r/2`. Result: the self-quadratic structure is **shift-independent** — every long-axis box is `radix-self-quad = 344/344` under BOTH `PrefixShift::Zero` and `MinusE2` (at `N = b+1` the ell=1 box; at `N = r/2` ALL four boxes, including the ell=0 box whose long digit axis `1.2e10-1.5e10` is itself self-quadratic). The ell>=1 boxes at `N = r/2` have `hub-none = 344/344` (no star hub exists at all). **Consequences:** (1) the log query `S_{-e2}(r)` cannot bypass the quadratic exponential sum by changing the shift — candidate (c) must change the box geometry itself; (2) at real scale every digit box contributes a quadratic sum (over ranges of length `1.2e10-1.5e10` or `b`), so the transfer-matrix / digit-DP route (candidate (b)) is the primary remaining unblock path; (3) the `N = 1` box (the only verified servable case) has a length-1 digit axis, which is why the factorized path completed there.
+- **2026-12-22 (coupling structure of the ell>=1 boxes, from `mdd.log` +
+  code reading):** the ell>=1 digit boxes are NOT star-free in the coupling
+  sense: the radix axis (length `b`) is the hub (coupling degree 12-13) and
+  the leaves are independent self-quadratic length-4 axes plus length-2 axes
+  plus the huge linear-only quotient axis (`find_star_hub` succeeds but the
+  hub length `b = 2^34+1 > 1e6` makes the hub-sum the cost wall: `b` hub
+  values x ~0.75 s leaf evaluation ~ 4000 days). The leaf sum `L(d)` at hub
+  value `d` is a product over leaf axes of `Sum_{j<4} K_j S_j^d` — an
+  exponential polynomial in `d` of degree 36, expanding to 4^9 = 262144
+  exponential terms, so `S_box = Sum_c T_c * Sum_{d<b} G^{d^2} R_c^d` is 262144
+  quadratic sums sharing the same `G = base^q`. The order probe rules out
+  base collapse; the remaining structure to exploit is (i) a fast algorithm
+  for one quadratic sum in `F_{2^131}` (classical Gauss-sum theory does not
+  apply directly — the phase is multiplicative, not an additive character),
+  (ii) evaluating the 262144 shared-`G` sums jointly (generating-function /
+  subgroup-Fourier structure of the `R_c` values), or (iii) a digit DP over
+  the higher digits once the radix axis is handled. A small-`b` structural
+  experiment (Sage/Rust, `b ~ 2^8`) should search for (i)/(ii) before any
+  large-`b` implementation.
