@@ -209,11 +209,41 @@ Structural analysis of single-word differences (10M trials):
 | W[0]  | 92/256    | Typical interior word            |
 
 **W[15] is structurally optimal** for single-word differences because it's
-the last head word before the collision window. But even the best
-single-word perturbation leaves 52 of 256 state bits wrong — far from
-the 0 needed for a collision. SHA-256's diffusion makes random
-perturbation infeasible; a constructive message modification approach
-is required for R≥19.
+the last head word before the collision window.
+
+### Carry-controlled and optimization results
+
+XOR-linearized trail analysis confirms W[15] as optimal (collision_hw=60
+in the linear model vs 118 for the MILP-suggested W[7]+W[12] pattern).
+The linear model predicts the state difference cascade: 1→10→20→28 active
+bits across the 4 collision-window steps (15-18).
+
+| Method                     | Best dist | Trials/Time | Note                       |
+|----------------------------|-----------|-------------|----------------------------|
+| Random (ΔW[15]=1)          | 48/256    | 10M / 2s    | Baseline                   |
+| Carry-controlled bit 0     | 46/256    | 50M / 6s    | Force S15+W[15] even       |
+| Carry-controlled bit 1     | 45/256    | 2M / 0.4s   | Best bit position          |
+| Greedy 1-pass (1000 starts)| 49/256    | 480K evals  | Local minimum floor        |
+| Simulated annealing (120s) | 43/256    | 482M iters  | Best single-word result    |
+| Triple cancellation (SA)   | 78/256    | 90s         | WORSE: carry kills XOR cancel |
+
+**The dist=43 floor** is set by the expansion steps (16-18), where carry
+effects through modular additions create ~40-50 uncontrollable conditions.
+Expansion cancellation (setting ΔW[0]=σ₀(σ₁(δ)), ΔW[1]=σ₁(δ) to zero out
+expansion word differences) fails because: (a) σ₁ is invertible over
+GF(2)^32 (kernel is {0}), so ΔW[17]≠0 for any nonzero ΔW[15]; (b) the
+modular additions in expansion destroy XOR-linear cancellation (actual
+ΔW[16] has hw=4-9 instead of predicted 0); (c) the early-word differences
+propagate through 15 rounds, adding more state divergence.
+
+### Complexity estimate for R=19 collision
+
+Based on the experiments: a collision requires carry-chain MILP + full
+message modification. Direct modification handles step 15 (head word,
+~2-3 carry conditions). Steps 16-18 require neutral-bit tunnels (~40-50
+conditions total). With a good carry-chain trail guiding the neutral-bit
+search, estimated complexity is **2^{30-40}** — feasible with dedicated
+implementation (CPU-hours to CPU-days) but NOT with greedy/SA heuristics.
 
 ## The MILP-SAT disconnect
 
@@ -239,15 +269,26 @@ approach in the hash collision literature (Mendel et al. 2011, Stevens
 bit differences that avoid carry propagation), which the SAT solver can
 then realize.
 
+### R=19 SFS result
+
+Semi-free-start (chosen chaining value, all words free) with CaDiCaL:
+TIMEOUT at 1800s (36933 vars, seed 42). Confirms that even with IV
+freedom, the SAT encoding cannot solve R=19 — the barrier is structural,
+not just about the standard IV.
+
 ## Next steps (round 8)
 
 1. **Carry-chain MILP**: Model the differential probability of modular
-   addition at the bit level (signed-bit differences, generalized
-   conditions). Find trails with probability 2^{-p} for small p.
+   addition at the bit level. For each addition z = x + y, introduce
+   carry-difference variables Δc[i] constrained by Δc[i] ≤ Δx[i] + Δy[i]
+   + Δc[i-1], with weight = Σ Δc[i]. Apply to both round-function
+   additions (T1=h+Σ₁(e)+Ch+K+W, e=d+T1, a=T1+T2) and expansion
+   additions. Find trails with probability 2^{-p} for small p.
 2. **Message modification**: Given a high-probability trail from (1),
    implement step-by-step constructive message modification:
-   - Direct modification for steps 0-15 (head words)
-   - Neutral-bit tunnels for steps 16-18 (expanded words)
+   - Direct modification for step 15 (head word, ~2-3 carry conditions)
+   - Neutral-bit tunnels for steps 16-18 (expanded words, ~40-50
+     conditions; σ₁ invertible → cannot zero expansion diffs)
    - Expected complexity: 2^p trials per random starting point
 3. **Hybrid MILP-SAT**: Use the carry-chain trail to generate partial
    assignments (fix state bits along the high-probability path) and
