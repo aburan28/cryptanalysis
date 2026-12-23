@@ -48,7 +48,7 @@ R4 F4 logical memory ranges from **11,904 to 25,256 bytes per cell**. The inclus
 4. **R3 — `measured`:** 21/21 complete and exact F4 cells and no F4 timeout. Raw SHA-256: `bdfd6114e7c7dc2281c778798f0b38cbb8c107fa5b0b91cfbfb2163a7a6a1190`.
 5. **R4 — `measured` corrected accounting:** 21/21 exact four-arm cells, CP/direct ratio 0.995919..1.420000, zero enumeration reduction, and kill. Raw SHA-256: `87aae3f65ad66e8da1fba1932da26398af9d0b0c789e5322e67dda50cb8d4218`.
 
-All four records are closed with their required summaries. PDF/SVG attachments are present on measured records. `python3 tools/benchrec.py gate` passes with 176 records and current progress after restoring the full sparse record set and regenerating progress. Raw objects and the study manifest are preserved in isogeny-labs/artifacts PR #17; Git checkpoints alone were not used to satisfy benchrec custody.
+All four records are closed with their required summaries. PDF/SVG attachments are present on measured records. `python3 tools/benchrec.py gate` passes with 176 records and current progress after restoring the full sparse record set and regenerating progress. Raw objects and the study manifest are preserved in merged isogeny-labs/artifacts PR #17; Git checkpoints alone were not used to satisfy benchrec custody.
 
 ## Validation commands
 
