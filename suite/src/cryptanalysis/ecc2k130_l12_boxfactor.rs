@@ -1481,6 +1481,55 @@ pub fn ell1x_packed_box_sum_f2m(
     Ok(ell1x_box_sum_factored_f2m(ctx, &coeffs, b, L))
 }
 
+/// Parallel evaluation of the two-hub box sums of all packed terms of an
+/// ell=1 digit box: term-level work-stealing parallelism (the same
+/// `std::thread::scope` + atomic-counter + channel pattern as
+/// `evaluate_profile_box_f2m_factorized_parallel_inner`).  The box sum is a
+/// plain XOR-sum, so the term partial sums combine by field addition in any
+/// order.  This is the thread-parallel entry point for the oracle's two-hub
+/// dispatch: one full term per thread (~344 terms / 64 threads ~ 5.4 terms
+/// per thread for the real ell=1 box).
+pub fn ell1x_box_terms_parallel_sum_f2m(
+    ctx: F2Ctx<'_>,
+    terms: &[PackedTerm],
+    bases: &[F2mElement],
+    b: u64,
+    L: u64,
+    max_threads: usize,
+) -> Result<F2mElement, String> {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::mpsc;
+    let total = terms.len();
+    if total == 0 {
+        return Ok(ctx.zero());
+    }
+    let next = AtomicUsize::new(0);
+    let threads = max_threads.max(1).min(total);
+    let (tx, rx) = mpsc::channel::<(usize, Result<F2mElement, String>)>();
+    std::thread::scope(|scope| {
+        for _ in 0..threads {
+            let tx = tx.clone();
+            let next = &next;
+            let terms = terms;
+            scope.spawn(move || loop {
+                let i = next.fetch_add(1, Ordering::Relaxed);
+                if i >= total { break; }
+                let r = ell1x_packed_box_sum_f2m(ctx, &terms[i], bases, b, L);
+                if tx.send((i, r)).is_err() { break; }
+            });
+        }
+        drop(tx);
+    });
+    let mut sum = ctx.zero();
+    let mut count = 0;
+    for (_, r) in rx {
+        sum = ctx.add(&sum, &r?);
+        count += 1;
+    }
+    debug_assert_eq!(count, total);
+    Ok(sum)
+}
+
 /// Chunked wrapper for [`ell1x_box_sum_slice_f2m`]: splits the radix-hub
 /// range `[0, b)` into `min(chunk_count, b)` slices, seeds and streams each
 /// slice independently, and combines by field addition.  One slice per
@@ -2652,6 +2701,36 @@ mod tests {
         }
         assert_eq!(ell1x_box_sum_factored_chunked_f2m(ctx, &coeffs, 0, 4, 4), ctx.zero());
         assert_eq!(ell1x_box_sum_factored_chunked_f2m(ctx, &coeffs, 10, 4, 0), ctx.zero());
+    }
+
+    /// Parallel == sequential for the two-hub term-level parallel entry
+    /// point (the oracle's dispatch path): three distinct synthetic terms
+    /// (digit-leaf coupling on/off, different huge lengths), 4 threads;
+    /// plus the empty-term boundary.
+    #[test]
+    fn ell1x_box_terms_parallel_matches_sequential() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let bases = vec![
+            F2mElement::from_biguint(&BigUint::from(3u8), 8),
+            F2mElement::from_biguint(&BigUint::from(5u8), 8),
+            F2mElement::from_biguint(&BigUint::from(7u8), 8),
+        ];
+        let terms = vec![
+            synthetic_ell1x_term(8, 4, 4, 2, 512, true),
+            synthetic_ell1x_term(8, 4, 4, 2, 512, false),
+            synthetic_ell1x_term(8, 4, 4, 2, 128, true),
+        ];
+        let mut seq = ctx.zero();
+        for term in &terms {
+            seq = ctx.add(&seq, &ell1x_packed_box_sum_f2m(ctx, term, &bases, 8, 4).unwrap());
+        }
+        let par = ell1x_box_terms_parallel_sum_f2m(ctx, &terms, &bases, 8, 4, 4).unwrap();
+        assert_eq!(par, seq, "parallel (4 threads) == sequential");
+        let par1 = ell1x_box_terms_parallel_sum_f2m(ctx, &terms, &bases, 8, 4, 1).unwrap();
+        assert_eq!(par1, seq, "single thread == sequential");
+        let empty = ell1x_box_terms_parallel_sum_f2m(ctx, &[], &bases, 8, 4, 4).unwrap();
+        assert_eq!(empty, ctx.zero(), "empty term set");
     }
 
     /// The huge-component geometric closed form at the current streaming
@@ -4885,6 +4964,7 @@ mod tests {
             provider,
             bases,
             inverse_bases,
+            max_threads: 64,
         };
         let got_zero = oracle.prefix(PrefixShift::Zero, &BigUint::from(2u8));
         let got_me2 = oracle.prefix(PrefixShift::MinusE2, &BigUint::from(2u8));

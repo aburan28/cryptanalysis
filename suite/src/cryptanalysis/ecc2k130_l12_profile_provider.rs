@@ -37,7 +37,7 @@ use crate::cryptanalysis::ecc2k130_l12_scalar_crt::packed_unit_forms;
 use crate::cryptanalysis::ecc2k130_l12_scalar::lagrange_interpolate;
 use crate::cryptanalysis::ecc2k130_l12_boxfactor::{
     factorized_packed_box_sum_f2m_with_inverse_bases,
-    star_factorized_packed_box_sum_f2m_with_inverse_bases, ell1x_packed_box_sum_f2m,
+    star_factorized_packed_box_sum_f2m_with_inverse_bases, ell1x_box_terms_parallel_sum_f2m,
     ELL1X_INNER_CAP,
 };
 use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
@@ -1490,6 +1490,9 @@ pub struct FactorizedRealPrefixOracle<'a> {
     pub provider: Ecc2k130BoxPackedProvider,
     pub bases: Vec<F2mElement>,
     pub inverse_bases: Vec<F2mElement>,
+    /// Thread budget for the two-hub (ell=1) box-sum path; ignored by the
+    /// ell=0 star path (sequential).
+    pub max_threads: usize,
 }
 
 impl<'a> PrefixOracle for FactorizedRealPrefixOracle<'a> {
@@ -1508,57 +1511,60 @@ impl<'a> PrefixOracle for FactorizedRealPrefixOracle<'a> {
                 .provider
                 .packed_terms_for_box(shift, bx)
                 .expect("factorized prefix oracle: packed terms failed");
-            for term in &terms {
-                // Dispatch per digit-box structure.  An ell=1 box has the
-                // radix hub (axis 0, length b) plus a top digit axis of
-                // length `bx.len_ell`; the digit axis couples to BOTH the
-                // hub and the leaves, so the star evaluator cannot decouple
-                // it — use the two-hub factored evaluator instead (valid
-                // while the digit length fits the inner cap).  Every other
-                // box goes through the star evaluator; an ell >= 2 box has
-                // mutually coupled radix axes (clique coupling, no
-                // factorization — see ell_ge1_findings_report.md) and is
-                // the open general multi-radix blocker.
-                let v = if bx.ell == 1 {
-                    if bx.len_ell <= ELL1X_INNER_CAP {
-                        ell1x_packed_box_sum_f2m(
-                            self.ctx,
-                            term,
-                            &self.bases,
-                            self.provider.columns.b,
-                            bx.len_ell,
-                        )
-                        .expect(
-                            "factorized prefix oracle: two-hub box-sum evaluation failed",
-                        )
-                    } else {
-                        panic!(
-                            "factorized prefix oracle: ell=1 box with digit axis \
-                             length {} exceeds the two-hub inner cap {} — needs the \
-                             sub-volume algorithm",
-                            bx.len_ell, ELL1X_INNER_CAP
-                        );
-                    }
-                } else if bx.ell >= 2 {
-                    panic!(
-                        "factorized prefix oracle: general multi-radix blocker — \
-                         ell = {} box (digit axis length {}) needs the sub-volume \
-                         algorithm for the coupled multi-dim quadratic exponential \
-                         sum (nested streaming O(b^ell * L) is infeasible at real \
-                         scale)",
-                        bx.ell, bx.len_ell
-                    );
+            // Dispatch per digit-box structure.  An ell=1 box has the radix
+            // hub (axis 0, length b) plus a top digit axis of length
+            // `bx.len_ell`; the digit axis couples to BOTH the hub and the
+            // leaves, so the star evaluator cannot decouple it — use the
+            // two-hub factored evaluator instead (valid while the digit
+            // length fits the inner cap), evaluated term-parallel.  Every
+            // other box goes through the star evaluator; an ell >= 2 box has
+            // mutually coupled radix axes (clique coupling, no factorization
+            // — see ell_ge1_findings_report.md) and is the open general
+            // multi-radix blocker.
+            let v = if bx.ell == 1 {
+                if bx.len_ell <= ELL1X_INNER_CAP {
+                    ell1x_box_terms_parallel_sum_f2m(
+                        self.ctx,
+                        &terms,
+                        &self.bases,
+                        self.provider.columns.b,
+                        bx.len_ell,
+                        self.max_threads,
+                    )
+                    .expect(
+                        "factorized prefix oracle: two-hub box-sum evaluation failed",
+                    )
                 } else {
-                    star_factorized_packed_box_sum_f2m_with_inverse_bases(
+                    panic!(
+                        "factorized prefix oracle: ell=1 box with digit axis \
+                         length {} exceeds the two-hub inner cap {} — needs the \
+                         sub-volume algorithm",
+                        bx.len_ell, ELL1X_INNER_CAP
+                    );
+                }
+            } else if bx.ell >= 2 {
+                panic!(
+                    "factorized prefix oracle: general multi-radix blocker — \
+                     ell = {} box (digit axis length {}) needs the sub-volume \
+                     algorithm for the coupled multi-dim quadratic exponential \
+                     sum (nested streaming O(b^ell * L) is infeasible at real \
+                     scale)",
+                    bx.ell, bx.len_ell
+                );
+            } else {
+                let mut s = self.ctx.zero();
+                for term in &terms {
+                    s = self.ctx.add(&s, &star_factorized_packed_box_sum_f2m_with_inverse_bases(
                         self.ctx,
                         term,
                         &self.bases,
                         &self.inverse_bases,
                     )
-                    .expect("factorized prefix oracle: box-sum evaluation failed")
-                };
-                total = self.ctx.add(&total, &v);
-            }
+                    .expect("factorized prefix oracle: box-sum evaluation failed"));
+                }
+                s
+            };
+            total = self.ctx.add(&total, &v);
         }
         total
     }
@@ -3760,6 +3766,7 @@ mod tests {
             provider,
             bases: pair.0,
             inverse_bases: pair.1,
+            max_threads: 64,
         };
         // N=0 has no digit boxes and must return zero for both shifts.
         assert!(oracle.prefix(PrefixShift::Zero, &BigUint::from(0u8)).is_zero());
