@@ -49,58 +49,78 @@ Solver: HiGHS (open-source MILP), Rust `highs` crate v1.8.
 | 32 | 2      | {8,9}             |                     |
 | 40 | 2      | {8,9}             |                     |
 
-### Bit-level model with forced propagation
+### Bit-level model with forced propagation (CORRECTED 2026-12-23)
 
-| R  | Weight | Active W    | Solve time | Note                      |
-|----|--------|-------------|------------|---------------------------|
-| 16 | 6      |             | <1s        | No expansion              |
-| 17 | 7      |             | <1s        |                           |
-| 18 | **4**  |             | <1s        | Plateau starts            |
-| 19 | **4**  | {13}        | 0.69s      | Target round count        |
-| 20 | **4**  |             | <1s        |                           |
-| 21 | **4**  |             | <1s        |                           |
-| 22 | **4**  |             | <1s        |                           |
-| 23 | **4**  |             | <1s        | Plateau ends              |
-| 24 | 7      |             | <1s        | Expansion bites           |
-| 25 | 11     |             | varies     |                           |
-| 26+ | —     |             | >120s      | Timeout (needs more time) |
+**Bug fix applied**: The initial bit-level model was missing upper-bound
+constraints on `act_e[t+1]` and `act_a[t+1]`, allowing phantom state
+activations with no active inputs. The old weight=4 results for R≥18 were
+invalid. Three fixes applied:
 
-### R=19 optimal trail detail
+1. **Upper-bound constraints**: `act_e[t+1] ≤ sum(step-t inputs)` and
+   `act_a[t+1] ≤ sum(step-t inputs)` — prevents phantom activations.
+2. **T2 coupling constraint**: When `a[t]` is the sole active T2 input
+   (`a[t-1]=a[t-2]=0`), `Σ₀(Δa)≠0` forces `T2≠0`, so at least one of
+   `{new_a, new_e}` must be active.
+3. **Sum weight constraint**: `w_step[t] ≥ act_a[t+1] + act_e[t+1]`,
+   charging weight for each active output.
+
+| R  | Old Weight | Corrected | Active W    | Note                      |
+|----|------------|-----------|-------------|---------------------------|
+| 16 | 6          | **5**     |             | No expansion              |
+| 17 | 7          | **5**     |             |                           |
+| 18 | 4 (buggy)  | **6**     |             |                           |
+| 19 | 4 (buggy)  | **5**     | {7,12}      | Target round count        |
+| 20 | 4 (buggy)  | **5**     |             |                           |
+| 21 | 4 (buggy)  | **5**     |             |                           |
+| 22 | 4 (buggy)  | **5**     |             |                           |
+| 23 | 4 (buggy)  | **8**     |             |                           |
+| 24 | 7          | **8**     |             | Expansion bites           |
+| 25 | 11         | **8**     |             |                           |
+| 26+ | —         |           |             | Timeout (needs more time) |
+
+### R=19 optimal trail detail (corrected)
 
 ```
-W[13] = 0xFFFFFFFF (all 32 bits active)
-de[9]  = 0x40000000 (bit 30)
-de[10] = 0x00004000 (bit 14)
-da[10] = 0x00000400 (bit 10)
-Steps 11-18: all state zero (differences absorbed)
+W[7]  = 0xFFFFFFFF (all 32 bits active)
+W[12] = 0xFFFFFFFF (all 32 bits active)
+da[8]  = 0xFFFFFFFF (all 32 bits active)
+de[8]  = 0xFFFFFFFF (all 32 bits active)
+de[9]  = 0xFFFFFFFF (all 32 bits active)
+Steps 10-18: all state zero (differences absorbed)
 ```
 
-Step weights: step 8 → 1, step 9 → 2, step 13 → 1. Total = 4.
+Step weights: step 7 → 3, step 8 → 1, step 12 → 1. Total = 5.
 
-The trail concentrates the difference in a single late message word (W[13])
-that activates state at steps 9-10 through the forced propagation chain,
-then needs those differences to be absorbed by steps 11-15 (before the
-collision window at steps 15-18).
+Two message words W[7] and W[12] are active, creating a concentrated burst
+of state differences at steps 7-9 that must be absorbed by steps 10-15
+before the collision window at steps 15-18.
 
 ## Analysis
 
-1. **Weight=4 plateau at R=18-23**: The expansion constraints only begin
-   at step 16, and for R≤23, there are few enough expanded words that the
-   solver can route differences around them. The minimum weight of 4
-   represents the structural cost of creating and absorbing state
-   differences in the round function.
+1. **Weight=5 plateau at R=16-22**: With the corrected model, the minimum
+   weight is 5 for R=16-17 and R=19-22, with R=18 slightly higher at 6.
+   The plateau represents the structural cost of creating and absorbing
+   state differences through the SHA-256 round function.
 
-2. **Sharp increase at R=24+**: The expansion's diffusion becomes dense
-   enough that message differences must propagate broadly. Weight=7 at
-   R=24, weight=11 at R=25.
+2. **Jump at R=23**: The expansion's diffusion becomes dense enough that
+   message differences must propagate broadly. Weight jumps to 8 at R=23
+   and stays at 8 through R=25.
 
-3. **R=19 is in the sweet spot**: Weight=4 (same as the plateau minimum),
-   with only 3 expansion constraints (W16, W17, W18) to satisfy.
+3. **R=19 is in the sweet spot**: Weight=5 (plateau minimum), with only
+   3 expansion constraints (W16, W17, W18) to satisfy. The trail uses two
+   message words, which provides more flexibility for the concrete
+   differential search.
 
 4. **Comparison with Gong et al. (ePrint 2026/3538)**: Their 40-step SFS
    collision uses a trail with many more active words. Our R=40 word-level
    bound of 2 (too loose) and bit-level solver timeout confirm that 40
    steps is a much harder target.
+
+5. **Impact of the bug fix**: The old weight=4 results were artifacts of
+   the solver placing active state at steps where no input was active —
+   physically impossible. The corrected model is consistent: every active
+   output has at least one active input, and the T2 coupling correctly
+   prevents isolated a-chain activations from vanishing silently.
 
 ## Limitations
 
