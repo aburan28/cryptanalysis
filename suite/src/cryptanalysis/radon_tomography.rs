@@ -152,7 +152,7 @@ fn sample_index_lines(phi: &[f64], r: u64, d: u64) -> Vec<Vec<f64>> {
         .iter()
         .map(|&(u, v, c)| {
             (0..LINE_SAMPLES)
-                .map(|t| phi[((c + (u + d * v) * t as u64) % r) as usize])
+                .map(|t| phi[((c + d * v + (u + d * v) * t as u64) % r) as usize])
                 .collect()
         })
         .collect()
@@ -196,7 +196,7 @@ fn coordinate_only_spectral_extract(
         let mut concentration = 0.0;
         for (line_index, &(u, v, c)) in specs.iter().enumerate() {
             let predicted = (0..LINE_SAMPLES)
-                .map(|t| phi[((c + (u + candidate * v) * t as u64) % r) as usize])
+                .map(|t| phi[((c + candidate * v + (u + candidate * v) * t as u64) % r) as usize])
                 .collect::<Vec<_>>();
             let spectrum = dft_with_roots(&predicted, &roots);
             residual += spectrum
@@ -860,6 +860,7 @@ pub fn run_cli(args: &RadonCliArgs) -> Result<Value, String> {
         .collect::<Result<Vec<_>, _>>()?;
     let report = json!({
         "schema": "radon-xline-results/v1",
+        "status": "complete",
         "study_id": STUDY_ID,
         "protocol_sha256": "7deaa82902faf34a4555cc79bb4bb094c9f7904a87df373aabae295151a017c2",
         "seed_manifest_sha256": "5952a166470b3e2bb77346771cb2bae4a498b12c21c626e6193625d6ec188895",
@@ -1120,6 +1121,20 @@ mod tests {
         assert_eq!(peaks[0].0, planted);
         assert!((peaks[0].1 - (r * r) as f64).abs() < 1e-9);
         assert!(peaks[1].1 < 1e-9);
+    }
+
+    #[test]
+    fn actual_line_sampling_matches_the_public_xline() {
+        let spec = &case_specs()[0];
+        let inst = materialize_instance(spec).expect("fixed curve");
+        let d = 62;
+        let mut fixture_ops = GroupOps::default();
+        let q = inst.curve.mul(&mut fixture_ops, inst.generator_point(), d);
+        let (phi, _) = public_x_line(&inst);
+        let (observed, _, queries, unique_queries) = sample_actual_lines(&inst, q);
+        assert_eq!(observed, sample_index_lines(&phi, inst.r, d));
+        assert_eq!(queries, 36);
+        assert_eq!(unique_queries, 36);
     }
 
     #[test]

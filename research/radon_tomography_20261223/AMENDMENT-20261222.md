@@ -44,6 +44,19 @@ those in commit `825af80743`.
    gate requires; the best-wrong residual already did so. This pre-outcome
    accounting correction does not change a threshold. A further stale release
    build was cancelled before test execution for this correction.
+9. The first complete panel build executed every case but is **invalid as an
+   instrument** and is retained as `results-invalid-offset.{json,stdout}`. The
+   protocol identity contains an offset typo: for line parameters
+   `F(c+u*t,v+t)`, the scalar is `c+d*v+(u+d*v)*t`, not `c+(u+d*v)*t`. Actual
+   sampling correctly included the initial `[v]Q`, while synthetic/reference
+   indexing omitted `d*v`; consequently the actual dev179 candidate was wrong
+   (`30`, true rank 74) even though planted controls passed. Both indexing
+   paths now include the offset, and a new release unit test directly asserts
+   actual EC samples equal the public x-line at all 36 points. The CLI report
+   also carries `status: complete`, matching the existing `icx` exit contract.
+   No conclusion from the invalid panel is used; all frozen seeds, instances
+   and decision thresholds remain unchanged. The corrected complete panel and
+   replay are rerun in full rather than selecting cases.
 
 No natural-curve spectral extraction, matched-null panel, growing-order cost
 comparison or held-out result had been observed when these corrections were
