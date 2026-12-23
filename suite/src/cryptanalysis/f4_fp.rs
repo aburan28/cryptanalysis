@@ -70,6 +70,7 @@ pub struct FieldOpCounts {
     pub field_adds: u64,
     pub field_muls: u64,
     pub field_inversions: u64,
+    pub key_inserts: u64,
 }
 
 static FIELD_OP_COUNTING: AtomicBool = AtomicBool::new(false);
@@ -77,6 +78,14 @@ static FIELD_OP_LOCK: Mutex<()> = Mutex::new(());
 static FIELD_ADDS: AtomicU64 = AtomicU64::new(0);
 static FIELD_MULS: AtomicU64 = AtomicU64::new(0);
 static FIELD_INVERSIONS: AtomicU64 = AtomicU64::new(0);
+static FIELD_KEY_INSERTS: AtomicU64 = AtomicU64::new(0);
+
+#[inline(always)]
+fn note_key_inserts(n: u64) {
+    if FIELD_OP_COUNTING.load(AtomicOrdering::Relaxed) {
+        FIELD_KEY_INSERTS.fetch_add(n, AtomicOrdering::Relaxed);
+    }
+}
 
 #[inline(always)]
 fn note_adds(n: u64) {
@@ -108,6 +117,7 @@ pub fn with_field_op_counting<T>(f: impl FnOnce() -> T) -> (T, FieldOpCounts) {
     FIELD_ADDS.store(0, AtomicOrdering::Relaxed);
     FIELD_MULS.store(0, AtomicOrdering::Relaxed);
     FIELD_INVERSIONS.store(0, AtomicOrdering::Relaxed);
+    FIELD_KEY_INSERTS.store(0, AtomicOrdering::Relaxed);
     FIELD_OP_COUNTING.store(true, AtomicOrdering::Relaxed);
     let value = f();
     FIELD_OP_COUNTING.store(false, AtomicOrdering::Relaxed);
@@ -115,6 +125,7 @@ pub fn with_field_op_counting<T>(f: impl FnOnce() -> T) -> (T, FieldOpCounts) {
         field_adds: FIELD_ADDS.load(AtomicOrdering::Relaxed),
         field_muls: FIELD_MULS.load(AtomicOrdering::Relaxed),
         field_inversions: FIELD_INVERSIONS.load(AtomicOrdering::Relaxed),
+        key_inserts: FIELD_KEY_INSERTS.load(AtomicOrdering::Relaxed),
     };
     (value, counts)
 }
@@ -220,6 +231,7 @@ pub fn normalise(terms: &[(Vec<u32>, u64)], p: u64, ord: Ordering) -> Poly {
         if c == 0 {
             continue;
         }
+        note_key_inserts(1);
         let v = map.entry(e.clone()).or_insert(0);
         *v = addmod(*v, c, p);
     }
@@ -1200,6 +1212,7 @@ pub fn solve(input: &[Poly], n_vars: usize, p: u64, opts: &F4Options) -> SolveRe
         &mut top,
         &mut timed_out,
         &mut max_basis_terms,
+        0,
     );
     let (solving_degree, degree_reached) = top.unwrap_or((0, 0));
     SolveReport {
@@ -1227,6 +1240,7 @@ fn solve_rec(
     top: &mut Option<(u32, u32)>,
     timed_out: &mut bool,
     max_basis_terms: &mut usize,
+    live_basis_terms: usize,
 ) -> Verdict {
     if n_vars == 0 {
         // constants only: consistent iff all zero
@@ -1238,7 +1252,8 @@ fn solve_rec(
         };
     }
     let r = f4(input, n_vars, p, opts);
-    *max_basis_terms = (*max_basis_terms).max(r.basis.iter().map(|g| g.len()).sum());
+    let parent_terms = r.basis.iter().map(|g| g.len()).sum::<usize>();
+    *max_basis_terms = (*max_basis_terms).max(live_basis_terms + parent_terms);
     *runs += 1;
     *max_rows = (*max_rows).max(r.max_rows);
     *max_cols = (*max_cols).max(r.max_cols);
@@ -1292,7 +1307,8 @@ fn solve_rec(
             .map(|g| normalise(&specialise(g, var, a, p), p, opts.order))
             .filter(|g| !g.is_empty())
             .collect();
-        *max_basis_terms = (*max_basis_terms).max(sub.iter().map(|g| g.len()).sum());
+        let child_terms = sub.iter().map(|g| g.len()).sum::<usize>();
+        *max_basis_terms = (*max_basis_terms).max(live_basis_terms + parent_terms + child_terms);
         match solve_rec(
             &sub,
             n_vars - 1,
@@ -1304,6 +1320,7 @@ fn solve_rec(
             top,
             timed_out,
             max_basis_terms,
+            live_basis_terms + parent_terms + child_terms,
         ) {
             Verdict::Inconsistent => {}
             Verdict::Undetermined => return Verdict::Undetermined,
@@ -1450,6 +1467,38 @@ mod tests {
         };
         sols.sort();
         assert_eq!(sols, vec![vec![2, 2], vec![5, 5]]);
+    }
+
+    #[test]
+    fn normalise_charges_every_internal_map_entry() {
+        let terms = vec![
+            (vec![0, 0], 1),
+            (vec![0, 0], 2),
+            (vec![1, 0], 3),
+            (vec![0, 0], 4),
+        ];
+        let (_, counts) = with_field_op_counting(|| normalise(&terms, 7, Ordering::Grevlex));
+        assert_eq!(counts.key_inserts, terms.len() as u64);
+    }
+
+    #[test]
+    fn recursive_basis_memory_includes_parent_and_child() {
+        let p = 7;
+        let f = poly(&[(&[2, 0], 1), (&[0, 2], 1), (&[0, 0], 6)]);
+        let g = poly(&[(&[1, 0], 1), (&[0, 1], 6)]);
+        let opts = F4Options::new(Ordering::Grevlex, 8);
+        let parent = f4(&[f.clone(), g.clone()], 2, p, &opts);
+        let parent_terms = parent.basis.iter().map(|g| g.len()).sum::<usize>();
+        let child: Vec<Poly> = parent
+            .basis
+            .iter()
+            .map(|g| normalise(&specialise(g, 0, 2, p), p, opts.order))
+            .filter(|g| !g.is_empty())
+            .collect();
+        let child_terms = child.iter().map(|g| g.len()).sum::<usize>();
+        assert!(child_terms > 0);
+        let report = solve(&[f, g], 2, p, &opts);
+        assert!(report.max_basis_terms >= parent_terms + child_terms);
     }
 
     #[test]

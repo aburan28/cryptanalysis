@@ -88,9 +88,11 @@ pub struct Work {
     pub group_adds: u64,
     pub point_lifts: u64,
     pub f4_runs: u64,
+    pub f4_solver_key_inserts: u64,
     pub f4_candidates: u64,
     pub f4_candidate_rejections: u64,
     pub f4_matrix_rows: u64,
+    pub f4_pair_payloads: Vec<usize>,
     pub f4_max_rows: usize,
     pub f4_max_cols: usize,
     pub finite_inner_cells: u64,
@@ -125,6 +127,8 @@ impl Work {
         self.field_adds += counts.field_adds;
         self.field_muls += counts.field_muls;
         self.field_inversions += counts.field_inversions;
+        self.key_inserts += counts.key_inserts;
+        self.f4_solver_key_inserts += counts.key_inserts;
     }
 }
 
@@ -1106,6 +1110,7 @@ fn expanded_s5_poly(cf: &mut CounterField, s4_expanded: &Poly, left: &[u64; 15])
         }
     }
     let product_terms = products.iter().map(|poly| poly.len()).sum::<usize>();
+    let mut construction_peak = 0;
     let mut out = Vec::new();
     for (i, row) in SPLIT_MATRIX.iter().enumerate() {
         for (j, &c) in row.iter().enumerate() {
@@ -1115,10 +1120,14 @@ fn expanded_s5_poly(cf: &mut CounterField, s4_expanded: &Poly, left: &[u64; 15])
             let matrix_coefficient = cf.constant(c);
             let coefficient = cf.mul(left[i], matrix_coefficient);
             let scaled = poly_scale(cf, &products[j], coefficient, 2);
+            construction_peak =
+                construction_peak.max(d_terms + product_terms + out.len() + scaled.len());
             out = poly_add(cf, &out, &scaled, 2);
+            construction_peak =
+                construction_peak.max(d_terms + product_terms + out.len() + scaled.len());
         }
     }
-    (out, d_terms + product_terms)
+    (out, construction_peak)
 }
 
 fn poly_eval_values(cf: &mut CounterField, poly: &Poly, values: &[u64]) -> u64 {
@@ -1236,11 +1245,14 @@ fn expanded_f4_evaluate(instance: &PublicInstance) -> Result<EvalOutput, String>
                 + returned_candidates
                 + matrix_elements;
             let persistent = s4_expanded.len() + membership_z.len() + membership_w.len() + 15;
-            cf.work.retained_field_elements =
-                (persistent + construction_payload.max(solver_payload)) as u64;
+            cf.work
+                .f4_pair_payloads
+                .push(persistent + construction_payload.max(solver_payload));
         }
     }
     verify_output(instance, &mut cf, &relations)?;
+    cf.work.retained_field_elements =
+        cf.work.f4_pair_payloads.iter().max().copied().unwrap_or(0) as u64;
     cf.work.retained_point_records = (2 * instance.base.len()) as u64;
     Ok(EvalOutput {
         relations,
@@ -1530,7 +1542,50 @@ mod tests {
         let f4 = evaluate(&instance, EvaluatorArm::ExpandedF4).unwrap();
         assert!(f4.complete);
         assert!(f4.work.key_inserts > 0);
+        assert!(f4.work.f4_solver_key_inserts > 0);
+        assert_eq!(f4.work.f4_pair_payloads.len(), 6);
+        let max_position = f4
+            .work
+            .f4_pair_payloads
+            .iter()
+            .position(|payload| payload == f4.work.f4_pair_payloads.iter().max().unwrap())
+            .unwrap();
+        assert!(max_position < f4.work.f4_pair_payloads.len() - 1);
+        assert_eq!(
+            f4.work.retained_field_elements as usize,
+            *f4.work.f4_pair_payloads.iter().max().unwrap()
+        );
+        assert_eq!(
+            f4.work.charged_work(),
+            f4.work.field_adds
+                + f4.work.field_muls
+                + f4.work.field_inversions
+                + f4.work.key_inserts
+                + f4.work.key_lookups
+                + f4.work.candidate_pair_visits
+        );
         assert!(f4.work.logical_retained_bytes() > 1_000);
+    }
+
+    #[test]
+    fn construction_memory_includes_out_and_scaled_polynomials() {
+        let instance = control_instance();
+        let mut cf = CounterField::new(instance.p);
+        let s4 = expanded_s4_poly(&mut cf, &instance);
+        let a = s3_coeffs_counted(&mut cf, &instance, 2, 2);
+        let left = left_features_counted(&mut cf, &a);
+        let (expanded, construction) = expanded_s5_poly(&mut cf, &s4, &left);
+        let d = extract_u_coefficients(&mut cf, &s4);
+        let d_terms = d.iter().map(|poly| poly.len()).sum::<usize>();
+        let mut products = Vec::new();
+        for i in 0..5 {
+            for j in i..5 {
+                products.push(poly_mul(&mut cf, &d[i], &d[j], 2));
+            }
+        }
+        let product_terms = products.iter().map(|poly| poly.len()).sum::<usize>();
+        assert!(construction > d_terms + product_terms);
+        assert!(construction >= d_terms + product_terms + expanded.len());
     }
 
     #[test]
