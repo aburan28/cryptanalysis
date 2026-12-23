@@ -767,3 +767,18 @@ already verified.
   char-2 geometric closed form behind the huge components,
   `geom_sum_char2_ne_one` / `geom_sum_char2_one` in `Ell1Boxes.lean` (commit
   `73517d2`, audit PASS 524 modules 347.6 s, axioms clean).
+- **2026-12-23 (term-level parallelism; full-box acceptance run launched):** the
+  oracle's two-hub (ell=1) branch now evaluates the box's packed terms in
+  parallel (work-stealing `thread::scope` + atomic counter + channel, the same
+  pattern as the existing parallel evaluator; the box sum is a plain XOR-sum)
+  via `ell1x_box_terms_parallel_sum_f2m`; `FactorizedRealPrefixOracle` gained a
+  `max_threads` field.  A full real ell=1 box drops from ~347 days
+  single-threaded to ~2 days on 64 threads.  The acceptance artifact for "one
+  ell>=1 real digit box" — S_0(b+1) and S_-e2(b+1) through the oracle (the
+  first end-to-end real-coefficient two-hub run) — is launched as the durable
+  job `exp-durable-ell1-box-accept.service` (log
+  /tmp/opencode/ell1-box-accept.log, ~2 days per shift; the real 11-component
+  term is ~2x the synthetic per-pair cost).  The two-hub evaluator at digit
+  length 1 (the N=b+1 acceptance shape) is pinned by brute-force ground truth
+  (volume 256, factored + parallel); Boxfactor group 22/22.  Rust commit
+  `52dd633014`, gate OK, pushed.
