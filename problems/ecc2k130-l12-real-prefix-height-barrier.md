@@ -720,3 +720,35 @@ already verified.
   hub-like axis, O(b*L) per box, or a reformulation).  Speedup levers for
   when it lands: batch inversion (~2.2x), PCLMULQDQ mul kernel (~3x).
 - **2026-12-23 (batch inversion landed; Lean mirror of the ell=1 factorization):** the ell=1 evaluator's per-hub-value cost was inverse-dominated (Fermat `inv` = 3.5 us on F_{2^131} vs 29 ns `mul`; the huge linear-only component's geometric closed form `(1 + A U^z)/(1 + B V^z)` inverts one denominator per hub value).  Montgomery batch inversion (commit `a92befbfb9`): process the hub slice in blocks of 2^20 values, stream pass 1 storing the non-huge term part and every huge-axis numerator/denominator, invert each denominator column with ONE Fermat inverse plus ~2 muls per value (prefix/suffix product trick), combine in pass 2; zeros go through the R = 1 edge (len mod 2 in char 2).  Measured 3.3x: 4.86 -> 1.46 us per hub value; the real 11-component term is ~980 s on 64 threads, so the full 344-term ell=1 box is ~3.9 days on 64 threads (was ~13).  The batch combine initially dropped the "+1" numerator; the synthetic-vs-reference test caught it immediately.  Lean mirror (commit `b46b9f6`, audit PASS 524 modules, axioms clean): `ECSolve/Ell1Boxes.lean` proves the shift identity (`x_i = low_i + y_i` decomposes the exponent form with `c' = c0 + sum lin_i low_i + sum q_ij low_i low_j` and `a'_k = lin_k + sum_i (q_ki + q_ik) low_i`, in any commutative ring) and the Montgomery identity `prefix(k) * suffix(k) * total^{-1} = (v_k)^{-1}`; `QuadraticSum.lean` gains the streaming telescoping identity `prod_{j<z} (G^(2j+1) H) = G^(z^2) H^z`.
+- **2026-12-23 (general multi-radix structure resolved; feasibility wall quantified;
+  sub-volume algorithm is the recovery blocker):** the research study
+  (`ell_ge1_findings_report.md`) settled the digit-axis structure: the ell+1
+  digit axes form a **clique** under the coupling graph (every pair coupled;
+  ell=1 -> q[0][1] in 34 forms; ell=3 -> all 6 pairs; 8/8 packed terms, both
+  shifts), with **strong Toeplitz** cross-coupling (depends only on |i-j|,
+  identical fingerprints per distance) but *shifted* self-quadratic diagonal
+  entries and non-periodic ranges — no DFT diagonalization, no shared bases,
+  no low-rank structure.  The ell-dimensional radix sum is a genuinely
+  coupled multi-dimensional quadratic exponential sum; no product-of-1-D-sums
+  decomposition exists.  **Design (strongest exact route, no closed form,
+  honoring the Lean kernel obstruction):** a multi-axis factored evaluator
+  treating all ell+1 digit axes as streaming summation axes (self-quadratic
+  via the hypergeometric recurrence, bilinear digit-digit couplings as
+  per-axis linear states), leaves as connected components.  Cost/term:
+  ell=1 -> O(b*L); ell=2 -> O(b^2*L); ell=3 -> O(b^3*L).  **Feasibility
+  wall:** cost/term ~ b^ell*L (digit-tuple product; leaves O(1)/tuple), so a
+  bisection query of size M costs ~344*M; the log bisection visits ~131
+  midpoints over [0, 2^131) and queries with M > ~2^44 (the top ~87 bits,
+  including the first query at ~2^130) are unservable by nested streaming.
+  Pohlig-Hellman (263*N, both prime) makes log mod 263 cheap but log mod N
+  still needs ~124 arbitrary-N queries; route-(b) is a degree-budget
+  optimization within the box-sum framework, not a substitute.  The
+  sub-volume exact algorithm for the coupled multi-dim sum (open avenue:
+  bounded-state transfer matrix in the difference variables for the
+  strong-Toeplitz coupling; ruled out only for the single-axis case by the
+  Lean kernel argument) is the load-bearing recovery blocker; a research
+  probe is underway (structure verification + candidate algorithms +
+  deg_8/b=97 prototype).  Also landed this cycle: the Enum-component
+  nested-Horner optimization (commit `b4066fb2e5`, 8 -> 3 muls per
+  length-4 leaf factor, real-term cross-check PASSED 558.91 s; full real
+  ell=1 box ~3.9 -> ~2 days on 64 threads).
