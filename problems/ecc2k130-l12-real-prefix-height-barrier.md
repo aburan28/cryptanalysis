@@ -546,3 +546,21 @@ already verified.
   the `N ~ 2^129` radix-axis sum (candidate (a)) is measured-infeasible; the
   record's unblock candidates are updated accordingly (transfer-matrix/digit-DP
   and arbitrary-shift decomposition remain).
+- **2026-12-22 (blocker structure refinement, from the digit-ladder code
+  `ecc2k130_l12_digitboxes.rs`):** the large-N obstacle has exactly two
+  faces. `partition_digit_boxes(n, b, d)` emits a digit ladder: for each
+  level `ell` a box whose digits `0..ell-1` vary over the full radix
+  (`axes = [b; ell]`), digit `ell` varies over `[0, len_ell)`, and digits
+  `> ell` are fixed; `S(N)` is the sum over all boxes. (1) Every `ell >= 1`
+  box carries a length-`b` radix axis measured self-quadratic in all packed
+  terms (the quadratic-exponential-sum face). (2) The `ell = 0` box at
+  `N = r-1, r/2` has a single varying digit axis of length `1.2e10-1.5e10`
+  which is the star hub (the long-hub face; `~140 days` hub-sum).
+  **Next discriminating experiment:** measure whether the self-quadratic
+  radix structure is shift-dependent — the existing survey reported
+  `radix-self-quad = 344/344` without separating `PrefixShift::Zero` from
+  `MinusE2`. If the `MinusE2` (log-search) boxes are linear-only on the
+  radix axis, the log query `S_{-e2}(r)` bypasses the quadratic sum and the
+  remaining work is the `ell = 0` long-hub face plus the order-search `S_0`
+  boxes; if both shifts are self-quadratic, candidate (c) (arbitrary-shift
+  decomposition) must change the box geometry itself, not just the shift.
