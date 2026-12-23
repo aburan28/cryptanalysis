@@ -54,6 +54,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-invertible-hint-subset-20261222
+  commit: bf12d0901b736eaa2e3e7a6d83f64f8c33d12fd4
   frozen:
     - path: research/prime_field_invertible_hint_subset_20261222/PROTOCOL.md
       sha256: aae885a051d47d848c6b1e7449e22841aabd39ea1d1304ded4c80cdfe76ffa75
@@ -178,4 +179,66 @@ agent:
     git_push: allowed
     open_pr: allowed
 results:
-  status: pending
+  status: measured
+  verdict: lead-closed-algebraic-omega-null
+  falsifier_triggered: false
+  primary_falsifier_triggered: false
+  secondary_window_falsifier_triggered: false
+  total_wall_s: 85.707043
+  primary_cells_count: 10
+  null_permutations_per_cell: 16
+  planted_cells_total: 30
+  planted_cells_recovered: 30
+  planted_recovery_rate: 1.0
+  planted_dlp_solves_total: 320
+  planted_dlp_solves_verified: 320
+  measurements_file: research/prime_field_invertible_hint_subset_20261222/results/measurements.json
+  measurements_sha256: 409eb5832e707debea7ca14713409d7e8344771f0833fd74d790aa643b4f40a0
+  lean_file: research/prime_field_invertible_hint_subset_20261222/lean/InvertibleHintSubset.lean
+  lean_sha256: 64cc067794d21d8ca3c21ae4d0ed9d35d020bfe25107905752c9f04d5412eac7
+  lean_theorems: 36
+  lean_sorry_count: 0
+  benchrec_id: 20261223T0140Z-invertible-hint-subset-20261222
+  otto_head_sha256: 37ae2926b5dee1ab1b35893bbc21cf204218369fd512166380e2d7ca1b85aad8
+  otto_score: 350
+  scaling_exponents_p257_2053:
+    ols_a1_stream_A: 0.133798
+    ols_a1_stream_A_prime: 0.099482
+    ols_ax3_stream_A: 0.055205
+    ols_ax3_stream_A_prime: 0.060325
+    ols_aalg22_stream_A: 0.024639
+    ols_aalg22_stream_A_prime: 0.028364
+    ols_planted_dlp_ops_stream_A: 0.251209
+    ols_planted_dlp_ops_stream_A_prime: 0.270250
+  headline_p2053:
+    stream_A:
+      order_n: 2081
+      exact_a1_ec: 12
+      exact_a1_null_mean: 12.625
+      exact_a1_z: -0.869510
+      log_a1_over_log_n: 0.325224
+      ax_1_to_4_ec: [9, 13, 13, 14]
+      gs_ec_list_sizes_d1_d4: [0, 0, 0, 0]
+      a_alg_11_ec: 12
+      a_alg_22_ec: 17
+      a_alg_22_null_mean: 16.8125
+      a_alg_22_z: 0.250000
+      planted_d2_recovered_agreement: 144
+      planted_dlp_mean_group_ops: 13.3125
+      planted_dlp_ratio_vs_sqrt_n: 0.291826
+    stream_A_prime:
+      order_n: 1987
+      exact_a1_ec: 12
+      exact_a1_null_mean: 12.125
+      exact_a1_z: -0.250000
+      log_a1_over_log_n: 0.327203
+      ax_1_to_4_ec: [9, 12, 14, 14]
+      gs_ec_list_sizes_d1_d4: [0, 0, 0, 0]
+      a_alg_11_ec: 12
+      a_alg_22_ec: 17
+      a_alg_22_null_mean: 16.6875
+      a_alg_22_z: 0.519034
+      planted_d2_recovered_agreement: 140
+      planted_dlp_mean_group_ops: 12.84375
+      planted_dlp_ratio_vs_sqrt_n: 0.288133
+  note: "All empirical figures carry [pcc:unverified]; zero PCC-* IDs minted."
