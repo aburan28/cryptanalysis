@@ -162,6 +162,13 @@ pub struct MilpTrailConfig {
     pub max_weight: Option<f64>,
     /// Time limit in seconds.
     pub time_limit_s: f64,
+    /// First step allowed to have nonzero message difference.
+    /// All dw[t] for t < first_active are forced to zero.
+    pub first_active: usize,
+    /// Fixed message differences (head block only, 16 words).
+    /// When set, dw[0..16] are pinned to these values and only state/carry
+    /// variables are optimized. Expansion words are still free (from expansion).
+    pub fixed_message: Option<[u32; 16]>,
 }
 
 /// A differential trail for SHA-256.
@@ -1062,7 +1069,446 @@ fn ssigma0_bits(i: usize) -> Vec<(usize, f64)> {
     bits
 }
 
+// ─── Carry-chain MILP model ─────────────────────────────────────────────────
+//
+// Models the differential probability of modular additions with explicit
+// carry-difference variables. For each step, two output additions:
+//   new_e = d + T1  and  new_a = T1 + T2
+// get carry chains c_e[i] and c_a[i]. The intermediate T1 and T2 differences
+// are computed XOR-linearly (Ch linearized as Δe, Maj as Δa). The carry
+// variables give the EXACT weight of each output addition (number of carry
+// positions), yielding a tighter bound than the word-level activity model.
+
+/// Add an XOR constraint to the MILP: sum of positive-coeff terms ≡ output (mod 2).
+/// Merges duplicate column entries (even count → cancels in XOR).
+/// `xor_inputs`: columns that XOR together (each with coeff 1.0)
+/// `max_aux`: floor(n/2) where n is the number of surviving inputs
+/// `output`: (col, coeff) with coeff = -1.0
+/// `pb`: the RowProblem to add to
+#[cfg(feature = "highs")]
+fn add_xor_row(
+    pb: &mut highs::RowProblem,
+    xor_inputs: &[highs::Col],
+    output: highs::Col,
+) {
+    // Merge duplicates: same column appearing twice cancels in XOR
+    let mut seen: Vec<(highs::Col, u32)> = Vec::new();
+    'outer: for &col in xor_inputs {
+        for entry in seen.iter_mut() {
+            // Compare columns by adding a constraint and checking — too expensive.
+            // Instead: columns are created in order, so we can track indices.
+            // For now, use pointer equality on the Col representation.
+            // Col is Copy, so we can compare byte representations.
+            let a: [u8; std::mem::size_of::<highs::Col>()] = unsafe { std::mem::transmute_copy(&entry.0) };
+            let b: [u8; std::mem::size_of::<highs::Col>()] = unsafe { std::mem::transmute_copy(&col) };
+            if a == b {
+                entry.1 += 1;
+                continue 'outer;
+            }
+        }
+        seen.push((col, 1));
+    }
+
+    let mut terms: Vec<(highs::Col, f64)> = Vec::new();
+    let mut n_odd = 0u32;
+    for &(col, count) in &seen {
+        if count % 2 == 1 {
+            terms.push((col, 1.0));
+            n_odd += 1;
+        }
+    }
+
+    let max_aux = n_odd / 2;
+    let aux = pb.add_integer_column(0.0, 0..=(max_aux as i32));
+    terms.push((aux, -2.0));
+    terms.push((output, -1.0));
+    pb.add_row(0.0..=0.0, terms);
+}
+
+/// Σ₀(x) = ROTR2(x) ⊕ ROTR13(x) ⊕ ROTR22(x): source bits for position i.
+fn sigma0_source_bits(i: usize) -> [usize; 3] {
+    [(i + 2) % 32, (i + 13) % 32, (i + 22) % 32]
+}
+
+/// Σ₁(x) = ROTR6(x) ⊕ ROTR11(x) ⊕ ROTR25(x): source bits for position i.
+fn sigma1_source_bits(i: usize) -> [usize; 3] {
+    [(i + 6) % 32, (i + 11) % 32, (i + 25) % 32]
+}
+
+#[cfg(feature = "highs")]
+pub fn solve_milp_trail_carrychain(config: &MilpTrailConfig) -> Result<Option<DiffTrail>> {
+    use highs::{HighsModelStatus, Sense, RowProblem};
+
+    let r = config.steps;
+    if r < 1 || r > 64 {
+        return Err(format!("steps must be in [1, 64], got {r}"));
+    }
+
+    let start = Instant::now();
+    let mut pb = RowProblem::new();
+
+    // ── State and message difference variables (binary, bit-level) ──
+    let mk_word = |pb: &mut RowProblem| -> Vec<highs::Col> {
+        (0..32).map(|_| pb.add_integer_column(0.0, 0..=1)).collect()
+    };
+
+    let da: Vec<Vec<highs::Col>> = (0..r+1).map(|_| mk_word(&mut pb)).collect();
+    let de: Vec<Vec<highs::Col>> = (0..r+1).map(|_| mk_word(&mut pb)).collect();
+    let dw: Vec<Vec<highs::Col>> = (0..r).map(|_| mk_word(&mut pb)).collect();
+
+    // ── Standard IV constraint ──
+    if config.standard_iv {
+        for i in 0..32 {
+            pb.add_row(0.0..=0.0, [(da[0][i], 1.0)]);
+            pb.add_row(0.0..=0.0, [(de[0][i], 1.0)]);
+        }
+    }
+
+    // ── Collision condition: final 4 state words zero ──
+    for t in r.saturating_sub(3)..=r {
+        for i in 0..32 {
+            if t < r + 1 {
+                pb.add_row(0.0..=0.0, [(da[t][i], 1.0)]);
+                pb.add_row(0.0..=0.0, [(de[t][i], 1.0)]);
+            }
+        }
+    }
+
+    // ── Fixed message constraint ──
+    if let Some(ref fixed) = config.fixed_message {
+        for t in 0..r.min(16) {
+            for i in 0..32 {
+                let bit = ((fixed[t] >> i) & 1) as f64;
+                pb.add_row(bit..=bit, [(dw[t][i], 1.0)]);
+            }
+        }
+    }
+
+    // ── First-active constraint: fix dw[t]=0 for t < first_active ──
+    if config.fixed_message.is_none() {
+        for t in 0..config.first_active.min(r) {
+            for i in 0..32 {
+                pb.add_row(0.0..=0.0, [(dw[t][i], 1.0)]);
+            }
+        }
+        if config.standard_iv && config.first_active > 0 {
+            for t in 1..=config.first_active.min(r) {
+                for i in 0..32 {
+                    pb.add_row(0.0..=0.0, [(da[t][i], 1.0)]);
+                    pb.add_row(0.0..=0.0, [(de[t][i], 1.0)]);
+                }
+            }
+        }
+    }
+
+    // ── Non-triviality ──
+    {
+        let terms: Vec<(highs::Col, f64)> = dw.iter()
+            .flat_map(|w| w.iter().map(|&c| (c, 1.0)))
+            .collect();
+        pb.add_row(1.0..=f64::INFINITY, terms);
+    }
+
+    // ── Message expansion (XOR-linear, same as bitlevel model) ──
+    for t in 16..r {
+        for i in 0..32 {
+            let sig1_bits = ssigma1_bits(i);
+            let sig0_bits = ssigma0_bits(i);
+            let aux = pb.add_integer_column(0.0, 0..=2);
+            let mut terms: Vec<(highs::Col, f64)> = Vec::new();
+            for &(bit_idx, coeff) in &sig1_bits {
+                terms.push((dw[t - 2][bit_idx], coeff));
+            }
+            terms.push((dw[t - 7][i], 1.0));
+            for &(bit_idx, coeff) in &sig0_bits {
+                terms.push((dw[t - 15][bit_idx], coeff));
+            }
+            terms.push((dw[t - 16][i], 1.0));
+            terms.push((aux, -2.0));
+            terms.push((dw[t][i], -1.0));
+            pb.add_row(0.0..=0.0, terms);
+        }
+    }
+
+    // ── Carry-chain round function ──
+    // Per step t, compute ΔT1 and ΔT2 (XOR-linear), then model the two
+    // output additions with carry chains.
+    //
+    // ΔT1[i] = Δh[i] ⊕ Σ₁(Δe)[i] ⊕ ΔCh[i] ⊕ ΔW[i]
+    //   where h = e[t-3], Σ₁ applied to e[t], Ch linearized as Δe[t].
+    //   Expanding Σ₁: de[t][(i+6)%32] ⊕ de[t][(i+11)%32] ⊕ de[t][(i+25)%32]
+    //   So ΔT1[i] = de[t-3][i] ⊕ de[t][(i+6)%32] ⊕ de[t][(i+11)%32]
+    //              ⊕ de[t][(i+25)%32] ⊕ de[t][i] ⊕ dw[t][i]
+    //   This is a 6-way XOR; aux in {0,1,2,3}.
+    //
+    // ΔT2[i] = Σ₀(Δa)[i] ⊕ ΔMaj[i]
+    //   where Σ₀ applied to a[t], Maj linearized as Δa[t].
+    //   Expanding: da[t][(i+2)%32] ⊕ da[t][(i+13)%32] ⊕ da[t][(i+22)%32] ⊕ da[t][i]
+    //   This is a 4-way XOR; aux in {0,1,2}.
+    //
+    // Output addition new_e: Δe[t+1][i] = Δd[i] ⊕ ΔT1[i] ⊕ c_e[i-1]
+    //   where d = a[t-3], c_e[-1] = 0.
+    //   3-way XOR; aux in {0,1}. Carry: c_e[i] ≤ Δd[i] + ΔT1[i] + c_e[i-1].
+    //
+    // Output addition new_a: Δa[t+1][i] = ΔT1[i] ⊕ ΔT2[i] ⊕ c_a[i-1]
+    //   3-way XOR; aux in {0,1}. Carry: c_a[i] ≤ ΔT1[i] + ΔT2[i] + c_a[i-1].
+
+    for t in 0..r {
+        let ti = t as i32;
+
+        // ── ΔT1 variables ──
+        let dt1: Vec<highs::Col> = (0..32).map(|_|
+            pb.add_integer_column(0.0, 0..=1)
+        ).collect();
+
+        for i in 0..32 {
+            // 6-way XOR (may have duplicates when t < 3 in SFS mode)
+            let mut inputs: Vec<highs::Col> = Vec::new();
+
+            // Δh = de[t-3]
+            if ti - 3 >= 0 {
+                inputs.push(de[(ti - 3) as usize][i]);
+            } else if !config.standard_iv {
+                inputs.push(de[0][i]);
+            }
+
+            // Σ₁(Δe[t]) bits
+            let s1 = sigma1_source_bits(i);
+            inputs.push(de[t][s1[0]]);
+            inputs.push(de[t][s1[1]]);
+            inputs.push(de[t][s1[2]]);
+
+            // ΔCh linearized as Δe[t]
+            inputs.push(de[t][i]);
+
+            // ΔW[t]
+            inputs.push(dw[t][i]);
+
+            add_xor_row(&mut pb, &inputs, dt1[i]);
+        }
+
+        // ── ΔT2 variables ──
+        let dt2: Vec<highs::Col> = (0..32).map(|_|
+            pb.add_integer_column(0.0, 0..=1)
+        ).collect();
+
+        for i in 0..32 {
+            // 4-way XOR (may have duplicates from Σ₀ rotation collisions)
+            let s0 = sigma0_source_bits(i);
+            let inputs = vec![
+                da[t][s0[0]], da[t][s0[1]], da[t][s0[2]], da[t][i],
+            ];
+            add_xor_row(&mut pb, &inputs, dt2[i]);
+        }
+
+        // ── Carry chain for new_e = d + T1 ──
+        // d = a[t-3]; Δd[i] = da[t-3][i] (or 0 for standard IV when t < 3)
+        // Carry-diff cd_e[i] is a free binary variable with upper bound only:
+        //   cd_e[i] ≤ Δd[i] + ΔT1[i] + cd_e[i-1]
+        // Weight uses OR-based variables: w_e[i] = OR(Δd[i], ΔT1[i], cd_e[i])
+        //   counting every position where the differential is nontrivial.
+        let ce: Vec<highs::Col> = (0..32).map(|_|
+            pb.add_integer_column(0.0, 0..=1)
+        ).collect();
+
+        for i in 0..32 {
+            let dd_col: Option<highs::Col> = if ti - 3 >= 0 {
+                Some(da[(ti - 3) as usize][i])
+            } else if !config.standard_iv {
+                Some(da[0][i])
+            } else {
+                None // standard IV → Δd = 0
+            };
+
+            // XOR constraint: de[t+1][i] = Δd[i] ⊕ ΔT1[i] ⊕ cd_e[i]
+            let aux = pb.add_integer_column(0.0, 0..=1);
+            let mut terms: Vec<(highs::Col, f64)> = Vec::new();
+            if let Some(dd) = dd_col {
+                terms.push((dd, 1.0));
+            }
+            terms.push((dt1[i], 1.0));
+            if i > 0 {
+                terms.push((ce[i - 1], 1.0));
+            }
+            terms.push((aux, -2.0));
+            terms.push((de[t + 1][i], -1.0));
+            pb.add_row(0.0..=0.0, terms);
+
+            // Carry upper bound: cd_e[i] ≤ Δd[i] + ΔT1[i] + cd_e[i-1]
+            let mut carry_terms: Vec<(highs::Col, f64)> = vec![(ce[i], 1.0)];
+            if let Some(dd) = dd_col {
+                carry_terms.push((dd, -1.0));
+            }
+            carry_terms.push((dt1[i], -1.0));
+            if i > 0 {
+                carry_terms.push((ce[i - 1], -1.0));
+            }
+            pb.add_row(f64::NEG_INFINITY..=0.0, carry_terms);
+
+            // Weight variable: w_e[i] = OR(Δd[i], ΔT1[i], cd_e[i])
+            // Only for bits 0..30 (bit 31 never generates a carry out)
+            if i < 31 {
+                let we = pb.add_integer_column(1.0, 0..=1);
+                // w_e ≥ each input
+                if let Some(dd) = dd_col {
+                    pb.add_row(0.0..=f64::INFINITY, [(we, 1.0), (dd, -1.0)]);
+                }
+                pb.add_row(0.0..=f64::INFINITY, [(we, 1.0), (dt1[i], -1.0)]);
+                pb.add_row(0.0..=f64::INFINITY, [(we, 1.0), (ce[i], -1.0)]);
+                // w_e ≤ sum of inputs
+                let mut ub: Vec<(highs::Col, f64)> = vec![(we, 1.0)];
+                if let Some(dd) = dd_col { ub.push((dd, -1.0)); }
+                ub.push((dt1[i], -1.0));
+                ub.push((ce[i], -1.0));
+                pb.add_row(f64::NEG_INFINITY..=0.0, ub);
+            }
+        }
+
+        // ── Carry chain for new_a = T1 + T2 ──
+        let ca: Vec<highs::Col> = (0..32).map(|_|
+            pb.add_integer_column(0.0, 0..=1)
+        ).collect();
+
+        for i in 0..32 {
+            // XOR constraint: da[t+1][i] = ΔT1[i] ⊕ ΔT2[i] ⊕ cd_a[i]
+            let aux = pb.add_integer_column(0.0, 0..=1);
+            let mut terms: Vec<(highs::Col, f64)> = vec![
+                (dt1[i], 1.0),
+                (dt2[i], 1.0),
+            ];
+            if i > 0 {
+                terms.push((ca[i - 1], 1.0));
+            }
+            terms.push((aux, -2.0));
+            terms.push((da[t + 1][i], -1.0));
+            pb.add_row(0.0..=0.0, terms);
+
+            // Carry upper bound: cd_a[i] ≤ ΔT1[i] + ΔT2[i] + cd_a[i-1]
+            let mut carry_terms: Vec<(highs::Col, f64)> = vec![
+                (ca[i], 1.0),
+                (dt1[i], -1.0),
+                (dt2[i], -1.0),
+            ];
+            if i > 0 {
+                carry_terms.push((ca[i - 1], -1.0));
+            }
+            pb.add_row(f64::NEG_INFINITY..=0.0, carry_terms);
+
+            // Weight variable: w_a[i] = OR(ΔT1[i], ΔT2[i], cd_a[i])
+            if i < 31 {
+                let wa = pb.add_integer_column(1.0, 0..=1);
+                pb.add_row(0.0..=f64::INFINITY, [(wa, 1.0), (dt1[i], -1.0)]);
+                pb.add_row(0.0..=f64::INFINITY, [(wa, 1.0), (dt2[i], -1.0)]);
+                pb.add_row(0.0..=f64::INFINITY, [(wa, 1.0), (ca[i], -1.0)]);
+                pb.add_row(f64::NEG_INFINITY..=0.0, [
+                    (wa, 1.0), (dt1[i], -1.0), (dt2[i], -1.0), (ca[i], -1.0),
+                ]);
+            }
+        }
+    }
+
+    // ── Solve (minimize total xdp+ weight) ──
+    let mut model = pb.optimise(Sense::Minimise);
+    model.set_option("time_limit", config.time_limit_s);
+    model.set_option("output_flag", false);
+
+    let solved = model.solve();
+    let status = solved.status();
+
+    match status {
+        HighsModelStatus::Optimal | HighsModelStatus::ObjectiveBound => {
+            let sol = solved.get_solution();
+            let cols = sol.columns();
+
+            // Extract bit-level differences from the first columns
+            let mut offset = 0;
+            let mut da_words = Vec::with_capacity(r + 1);
+            for _t in 0..r+1 {
+                let mut word = 0u32;
+                for i in 0..32 {
+                    if cols[offset + i] > 0.5 { word |= 1 << i; }
+                }
+                da_words.push(word);
+                offset += 32;
+            }
+
+            let mut de_words = Vec::with_capacity(r + 1);
+            for _t in 0..r+1 {
+                let mut word = 0u32;
+                for i in 0..32 {
+                    if cols[offset + i] > 0.5 { word |= 1 << i; }
+                }
+                de_words.push(word);
+                offset += 32;
+            }
+
+            let mut dw_words = Vec::with_capacity(r);
+            for _t in 0..r {
+                let mut word = 0u32;
+                for i in 0..32 {
+                    if cols[offset + i] > 0.5 { word |= 1 << i; }
+                }
+                dw_words.push(word);
+                offset += 32;
+            }
+
+            // Compute per-step carry weight from state differences.
+            // For each step, reconstruct XOR-linear T1 and T2, then count
+            // how many bit positions the actual output disagrees (= carry effects).
+            let total_weight = solved.objective_value();
+            let step_weights: Vec<f64> = (0..r).map(|t| {
+                // ΔT1 = Δh ⊕ Σ₁(Δe) ⊕ Δe(ch) ⊕ ΔW
+                let dh = if t >= 3 { de_words[t - 3] } else if config.standard_iv { 0 } else { de_words[0] };
+                let sig1_e = sigma1(de_words[t]);
+                let ch_lin = de_words[t];
+                let dt1_xor = dh ^ sig1_e ^ ch_lin ^ dw_words[t];
+
+                // ΔT2 = Σ₀(Δa) ⊕ Δa(maj)
+                let sig0_a = sigma0(da_words[t]);
+                let maj_lin = da_words[t];
+                let dt2_xor = sig0_a ^ maj_lin;
+
+                // new_e carry weight: positions where de[t+1] ≠ Δd ⊕ ΔT1 (XOR-linear)
+                let dd = if t >= 3 { da_words[t - 3] } else if config.standard_iv { 0 } else { da_words[0] };
+                let ne_linear = dd ^ dt1_xor;
+                let ce = de_words[t + 1] ^ ne_linear;
+
+                // new_a carry weight: positions where da[t+1] ≠ ΔT1 ⊕ ΔT2
+                let na_linear = dt1_xor ^ dt2_xor;
+                let ca = da_words[t + 1] ^ na_linear;
+
+                (ce.count_ones() + ca.count_ones()) as f64
+            }).collect();
+
+            Ok(Some(DiffTrail {
+                da: da_words,
+                de: de_words,
+                dw: dw_words,
+                total_weight,
+                step_weights,
+            }))
+        }
+        HighsModelStatus::Infeasible => Ok(None),
+        _ => Err(format!("MILP solver returned status: {:?} after {:.1}s",
+                        status, start.elapsed().as_secs_f64())),
+    }
+}
+
 // ────────────────────────── CLI interface ──────────────────────────────────
+
+fn parse_fixed_message(s: &str) -> [u32; 16] {
+    let mut result = [0u32; 16];
+    for (i, part) in s.split(',').enumerate() {
+        if i >= 16 { break; }
+        let part = part.trim();
+        if part.starts_with("0x") || part.starts_with("0X") {
+            result[i] = u32::from_str_radix(&part[2..], 16).expect("bad hex in fixed_message");
+        } else {
+            result[i] = part.parse().expect("bad int in fixed_message");
+        }
+    }
+    result
+}
 
 #[derive(Args, Clone, Debug)]
 pub struct Sha2MilpArgs {
@@ -1078,6 +1524,10 @@ pub struct Sha2MilpArgs {
     #[arg(long)]
     pub bitlevel: bool,
 
+    /// Use the carry-chain model (models modular addition carries exactly).
+    #[arg(long)]
+    pub carrychain: bool,
+
     /// Time limit in seconds.
     #[arg(long, default_value_t = 300.0)]
     pub time_limit: f64,
@@ -1085,6 +1535,15 @@ pub struct Sha2MilpArgs {
     /// Maximum weight to search for.
     #[arg(long)]
     pub max_weight: Option<f64>,
+
+    /// First step allowed to have nonzero message difference (0 = all free).
+    #[arg(long)]
+    pub first_active: Option<usize>,
+
+    /// Fixed 16-word message difference (comma-separated hex u32, e.g. "0,0,...,0x1,0").
+    /// When set, only state/carry variables are optimized (message is pinned).
+    #[arg(long)]
+    pub fixed_message: Option<String>,
 
     /// Output JSON file.
     #[arg(long)]
@@ -1098,6 +1557,8 @@ pub fn run_cli(args: &Sha2MilpArgs) -> Result<Value> {
         standard_iv: !args.sfs,
         max_weight: args.max_weight,
         time_limit_s: args.time_limit,
+        first_active: args.first_active.unwrap_or(0),
+        fixed_message: args.fixed_message.as_ref().map(|s| parse_fixed_message(s)),
     };
 
     eprintln!("SHA-256 MILP trail search: R={}, IV={}, time_limit={:.0}s",
@@ -1105,8 +1566,15 @@ pub fn run_cli(args: &Sha2MilpArgs) -> Result<Value> {
         if config.standard_iv { "standard" } else { "SFS" },
         config.time_limit_s);
 
+    let model_name = if args.carrychain { "carrychain" }
+        else if args.bitlevel { "bitlevel" }
+        else { "word" };
+    eprintln!("Model: {}", model_name);
+
     let start = Instant::now();
-    let result = if args.bitlevel {
+    let result = if args.carrychain {
+        solve_milp_trail_carrychain(&config)?
+    } else if args.bitlevel {
         solve_milp_trail_bitlevel(&config)?
     } else {
         solve_milp_trail(&config)?
@@ -1126,7 +1594,7 @@ pub fn run_cli(args: &Sha2MilpArgs) -> Result<Value> {
             json!({
                 "steps": config.steps,
                 "standard_iv": config.standard_iv,
-                "bitlevel": args.bitlevel,
+                "model": model_name,
                 "total_weight": trail.total_weight,
                 "step_weights": trail.step_weights,
                 "active_w": active_w,
@@ -1231,6 +1699,7 @@ mod tests {
             standard_iv: false,
             max_weight: None,
             time_limit_s: 30.0,
+            first_active: 0, fixed_message: None,
         };
         let result = solve_milp_trail(&config).unwrap();
         assert!(result.is_some(), "SFS R=16 should be feasible");
@@ -1249,6 +1718,7 @@ mod tests {
             standard_iv: true,
             max_weight: None,
             time_limit_s: 30.0,
+            first_active: 0, fixed_message: None,
         };
         let result = solve_milp_trail(&config).unwrap();
         assert!(result.is_some(), "R=18 standard IV should be feasible");
@@ -1265,6 +1735,7 @@ mod tests {
             standard_iv: true,
             max_weight: None,
             time_limit_s: 60.0,
+            first_active: 0, fixed_message: None,
         };
         let result = solve_milp_trail(&config).unwrap();
         // We don't assert feasibility — this is what we're testing

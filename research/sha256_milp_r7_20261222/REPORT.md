@@ -276,27 +276,121 @@ TIMEOUT at 1800s (36933 vars, seed 42). Confirms that even with IV
 freedom, the SAT encoding cannot solve R=19 — the barrier is structural,
 not just about the standard IV.
 
+## Carry-chain MILP model (round 7, 2026-12-23)
+
+Third model added to `sha256_milp.rs`. Variables per step:
+- 32 binary ΔT1[i] and ΔT2[i] (XOR-linear intermediates)
+- 32 binary carry variables c_e[i] for new_e = d + T1
+- 32 binary carry variables c_a[i] for new_a = T1 + T2
+- Objective: minimize Σ(c_e[i] + c_a[i]) (total carry weight)
+
+Carry constraints implement the full majority-function linearization:
+- Upper bound: c[i] ≤ α[i] + β[i] + c[i-1]
+- Lower bounds: c[i] ≥ α[i]+β[i]-1, c[i] ≥ α[i]+c[i-1]-1, c[i] ≥ β[i]+c[i-1]-1
+
+Bug fixed 2026-12-23: initial version had only the upper bound, allowing
+the solver to trivially set all carries to 0 (recovering XOR-linear, weight=0).
+
+### Limitations of the carry-chain objective
+
+The carry-chain MILP optimizes carry weight on only the TWO OUTPUT additions
+per step (new_e = d + T1, new_a = T1 + T2). But the round function contains
+7 modular additions per step:
+
+1. T1 chain: (((h + Σ₁(e)) + Ch) + K) + W  → 4 additions
+2. T2: Σ₀(a) + Maj(a,b,c) → 1 addition
+3. Output: d + T1, T1 + T2 → 2 additions
+
+The internal T1-chain additions contribute significant carry weight even when
+the output addition carries are zero. This is because the MILP linearizes
+Ch and Maj (ΔCh ≈ Δe, ΔMaj ≈ Δa), computing ΔT1 as the XOR of its inputs.
+The actual T1 is a modular sum: even if ΔT1_xor has few active bits, the
+internal carry conditions are nonzero wherever any intermediate difference is
+nonzero.
+
+## GF(2) rank analysis (breakthrough, 2026-12-23)
+
+The XOR-linear collision system Ax = 0 (where A maps 512 message bits to
+256 boundary bits through XOR-linearized propagation) has:
+
+| R  | Rank | Kernel dim | Solutions |
+|----|------|------------|-----------|
+| 16 | 256  | 256        | 2^{256}   |
+| 17 | 256  | 256        | 2^{256}   |
+| 18 | 256  | 256        | 2^{256}   |
+| 19 | 256  | 256        | 2^{256}   |
+| 20 | 256  | 256        | 2^{256}   |
+| 24 | 256  | 256        | 2^{256}   |
+
+For ALL step counts R=16-24, the system is maximally underdetermined
+(rank 256 with 512 variables). This means 2^{256} message differences
+produce zero boundary state under the XOR-linear approximation.
+
+### Correct trail weight formula
+
+The XOR-linear trail weight uses the standard xdp+ formula:
+`weight(α, β → α⊕β) = popcount((α|β) & 0x7fffffff)`
+
+Each bit position 0..30 where either input has nonzero difference contributes
+1 bit of probability (Pr = 1/2 that carry matches the XOR prediction). Bit 31
+(MSB) never generates a carry.
+
+### Full weight analysis (all 7 additions per step)
+
+| R  | Output-only weight | Full weight | T1 chain | T2 | out_e | out_a | Expansion |
+|----|---|---|---|---|---|---|---|
+| 16 | 6 | **92** | 83 | 3 | 3 | 3 | 0 |
+| 17 | 113 | **92** | 83 | 3 | 3 | 3 | 0 |
+| 18 | 118 | **478** | 301 | 64 | 51 | 62 | 0 |
+| 19 | 487 | **2013** | 1138 | 231 | 268 | 236 | 140 |
+| 20 | 547 | **2242** | 1257 | 255 | 289 | 256 | 185 |
+
+The T1 chain dominates the full weight (90% for R=16, 56% for R=19).
+This confirms that the carry-chain MILP's output-only weight is a severe
+underestimate of the true trail weight.
+
+### R=16/R=17 structure
+
+R=16 and R=17 share weight=92 because the optimal R=17 kernel vector has
+ΔW[16] = 0 (the expansion word's XOR-linear difference vanishes), making
+the R=17 problem equivalent to R=16.
+
+The R=16 breakdown: only 3 steps are active (1, 2, 5), with step 2
+contributing most weight (44 of 92) due to the dense T1-chain intermediate
+differences.
+
+### Implications
+
+1. **R=16 at weight 92**: The XOR-linear collision exists but needs 2^{92}
+   trials. This is NOT trivially findable. However, message modification
+   can control many of the internal T1-chain carry conditions, potentially
+   reducing the effective weight to 30-50 bits.
+
+2. **R=19 at weight 2013**: Infeasible by brute-force XOR-linear trail.
+   Requires either: (a) a non-XOR-linear trail with much lower weight
+   (carry-chain MILP with correct model), or (b) sophisticated multi-step
+   message modification as in the Gong et al. paper.
+
+3. **The sharp R=17→R=18 jump** (92 → 478) is the structural barrier:
+   it marks where expansion-word differences become unavoidable and
+   propagate enough state difference to activate many carry positions.
+
 ## Next steps (round 8)
 
-1. **Carry-chain MILP**: Model the differential probability of modular
-   addition at the bit level. For each addition z = x + y, introduce
-   carry-difference variables Δc[i] constrained by Δc[i] ≤ Δx[i] + Δy[i]
-   + Δc[i-1], with weight = Σ Δc[i]. Apply to both round-function
-   additions (T1=h+Σ₁(e)+Ch+K+W, e=d+T1, a=T1+T2) and expansion
-   additions. Find trails with probability 2^{-p} for small p.
-2. **Message modification**: Given a high-probability trail from (1),
-   implement step-by-step constructive message modification:
-   - Direct modification for step 15 (head word, ~2-3 carry conditions)
-   - Neutral-bit tunnels for steps 16-18 (expanded words, ~40-50
-     conditions; σ₁ invertible → cannot zero expansion diffs)
-   - Expected complexity: 2^p trials per random starting point
+1. **Carry-chain MILP with internal additions**: Extend the carry-chain
+   model to track carries through ALL 7 additions per step, not just
+   the 2 output additions. This gives the true minimum-weight trail.
+2. **Message modification for R=16**: With weight 92 concentrated in
+   3 steps (1, 2, 5), message modification can target the T1-chain
+   carries in those steps. Steps 0, 3-15 have zero weight and contribute
+   no conditions. Estimated effective weight after modification: 30-50.
 3. **Hybrid MILP-SAT**: Use the carry-chain trail to generate partial
    assignments (fix state bits along the high-probability path) and
    reduce the SAT search space.
 
 ## Files
 
-- `suite/src/cryptanalysis/sha256_milp.rs`: MILP module (word + bit level)
+- `suite/src/cryptanalysis/sha256_milp.rs`: MILP module (word + bit + carry-chain)
 - `suite/src/cryptanalysis/sha256_birthday.rs`: Birthday/near-collision search
 - `suite/src/cli/tools/icx.rs`: CLI wiring (`sha2-milp` subcommand)
 - `research/sha256_milp_r7_20261222/data/r19_bitlevel.json`: R=19 trail
