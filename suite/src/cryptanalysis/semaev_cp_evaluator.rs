@@ -88,6 +88,8 @@ pub struct Work {
     pub group_adds: u64,
     pub point_lifts: u64,
     pub f4_runs: u64,
+    pub f4_candidates: u64,
+    pub f4_candidate_rejections: u64,
     pub f4_matrix_rows: u64,
     pub f4_max_rows: usize,
     pub f4_max_cols: usize,
@@ -1173,16 +1175,24 @@ fn expanded_f4_evaluate(instance: &PublicInstance) -> Result<EvalOutput, String>
                 Verdict::Inconsistent => {}
                 Verdict::Solutions(roots) => {
                     for root in roots {
+                        cf.work.f4_candidates += 1;
                         let z = root[0];
                         let w = root[1];
                         let expanded_value = poly_eval_values(&mut cf, &expanded, &[z, w]);
+                        let membership_z_value = poly_eval_values(&mut cf, &membership_z, &[z, w]);
+                        let membership_w_value = poly_eval_values(&mut cf, &membership_w, &[z, w]);
                         let d = s4_coeffs_counted(&mut cf, instance, z, w);
                         let direct_value = resultant_quadratic_quartic(&mut cf, &a, &d);
-                        if expanded_value != 0 || direct_value != 0 {
+                        if expanded_value != direct_value {
                             complete = false;
                             errors.push(format!(
-                                "expanded F4 returned invalid root ({x},{y},{z},{w}): expanded={expanded_value}, direct={direct_value}"
+                                "expanded/direct polynomial mismatch at ({x},{y},{z},{w}): expanded={expanded_value}, direct={direct_value}"
                             ));
+                            continue;
+                        }
+                        if expanded_value != 0 || membership_z_value != 0 || membership_w_value != 0
+                        {
+                            cf.work.f4_candidate_rejections += 1;
                             continue;
                         }
                         extract_signs(
