@@ -7394,7 +7394,12 @@ where
 /// Public because `ic_framework` calibrates the same way the ledger
 /// does; the pinned ratios of §12 then convert every other counter, so
 /// only `ns_per_add` is ever host-dependent and it cancels.
-pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Calibration) {
+pub fn calibrate_group<G: CountedGroup>(
+    g: &G,
+    points: &[G::Elt],
+    calib: &mut Calibration,
+    measure_double: bool,
+) {
     let mut ops = GroupOps::default();
     let n = points.len();
     // Increment 7 cut this from 200k, which made the calibration ~49% of
@@ -7423,16 +7428,25 @@ pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Ca
     }
     calib.ns_per_add = start.elapsed().as_nanos() as f64 / samples as f64;
     std::hint::black_box(acc);
-    let mut acc = points[1];
-    let start = Instant::now();
-    for i in 0..samples {
-        acc = g.double(&mut ops, acc);
-        if g.is_identity(&acc) {
-            acc = points[(i as usize + 5) % n];
+    // Increment 64: the doubling window runs only when the instance's
+    // `ns_per_double` is not pinned.  Like every other unit the table
+    // carries, a pinned double is replaced by `ratio·ns_per_add` before
+    // any consumer sees it, and the measured value feeds only the s_wall
+    // note and the reported measured factors — neither of which any
+    // output carries — so a 512-sample serial window of Euclidean
+    // inversions was pure cost on the pinned instances.
+    if measure_double {
+        let mut acc = points[1];
+        let start = Instant::now();
+        for i in 0..samples {
+            acc = g.double(&mut ops, acc);
+            if g.is_identity(&acc) {
+                acc = points[(i as usize + 5) % n];
+            }
         }
+        calib.ns_per_double = start.elapsed().as_nanos() as f64 / samples as f64;
+        std::hint::black_box(acc);
     }
-    calib.ns_per_double = start.elapsed().as_nanos() as f64 / samples as f64;
-    std::hint::black_box(acc);
 }
 
 /// Measure this host's nanoseconds per relation-matrix multiply-subtract.
@@ -7789,7 +7803,7 @@ pub fn run_prime_instance(inst: &PrimeInstance, cfg: &BoundaryConfig) -> RegimeI
     let pts: Vec<PrimePoint> = (0..64)
         .map(|_| curve.mul(&mut ops, g, rng.gen_range(1..r)))
         .collect();
-    calibrate_group(curve, &pts, &mut calib);
+    calibrate_group(curve, &pts, &mut calib, true);
     calibrate_row_ops(r, &mut calib);
     {
         let mut residues = Vec::new();
@@ -8219,7 +8233,6 @@ fn calibrate_binary(inst: &BinaryInstance, regime: &str, calib: &mut Calibration
     let pts: Vec<FastPoint> = (0..8)
         .map(|_| g.mul(&mut ops, inst.generator, rng.gen_range(1..inst.r)))
         .collect();
-    calibrate_group(&g, &pts, calib);
     // Increment 58: a unit the repository's pinned-ratios table already
     // carries for this instance needs no measurement — the pin replaces
     // it with `ratio·ns_per_add` before any consumer sees it, and the
@@ -8229,6 +8242,11 @@ fn calibrate_binary(inst: &BinaryInstance, regime: &str, calib: &mut Calibration
     // pipeline outside the table prices exactly as before.
     let table = pinned_ratios(regime, &inst.name);
     let pinned = |name: &str| table.is_some_and(|t| t.iter().any(|(n, _)| *n == name));
+    // Increment 64: the doubling window follows the same rule — the
+    // pinned instances never need the measurement.  The add window
+    // stays: `ns_per_add` is the ratio's base, and the cancellation
+    // (inc41) makes the measured value s-neutral but not unobservable.
+    calibrate_group(&g, &pts, calib, !pinned("ns_per_double"));
     // Increment 42: timer-floor window for the as_solve and Frobenius
     // loops below — both ratios are pinned for the benchmark instances
     // (inc41), so the measurements feed only s_wall and the reported

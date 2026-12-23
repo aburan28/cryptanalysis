@@ -9,7 +9,8 @@
   "ic-boundary-ledger-round3-rotation-2026-09-21.json",
   "ic-boundary-ledger-round3-2026-09-21.json",
   "increment-41-2026-12-22: mean of 3 (n23) / 9 (n13) instrumented calibration runs on this host (AMD Threadripper PRO); as_solve + row_op only \u2014 the two units whose counters feed s on the run path; lookup deliberately absent (0.0 in the run path; pinning it would level-shift s)",
-  "increment-58-2026-12-22: mean of 3 instrumented calibration runs per degree on this host (AMD Threadripper PRO); adds frobenius + word_xor to the two benchmark rows so calibrate_binary skips their measurement windows - both units carry zero counters on the run path (no word_xor conversion in price_phase; no frobenius_maps counter), so pinning them is s-neutral"
+  "increment-58-2026-12-22: mean of 3 instrumented calibration runs per degree on this host (AMD Threadripper PRO); adds frobenius + word_xor to the two benchmark rows so calibrate_binary skips their measurement windows - both units carry zero counters on the run path (no word_xor conversion in price_phase; no frobenius_maps counter), so pinning them is s-neutral",
+  "increment-64-2026-12-23: median of 3 instrumented calibration runs per degree on this host (AMD Threadripper PRO); adds ns_per_double to the two benchmark rows so calibrate_binary skips the 512-sample doubling window - price_phase carries no doubles conversion (group doubling is priced through group_ops.gae) and s_wall uses ns_per_add alone, so pinning is s-neutral and output-neutral"
  ],
  "fallback": "An instance with no entry here keeps the factors measured on the host for that run, and the report names the units that fell back, so a row priced the old way says so.",
  "regenerate": "python3 docs/ic/tools/boundary_pin_calibration.py docs/ic/runs/<run>.json \u2026",
@@ -236,13 +237,15 @@
    "ns_per_as_solve": 0.176362,
    "ns_per_row_op": 0.014355,
    "ns_per_frobenius": 0.124009,
-   "ns_per_word_xor": 0.002206
+   "ns_per_word_xor": 0.002206,
+   "ns_per_double": 0.974112
   },
   "char2/random-binary-n13-b1503": {
    "ns_per_as_solve": 0.147499,
    "ns_per_row_op": 0.02359,
    "ns_per_frobenius": 0.194200,
-   "ns_per_word_xor": 0.003058
+   "ns_per_word_xor": 0.003058,
+   "ns_per_double": 1.005515
   }
  }
 }
