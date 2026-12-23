@@ -953,6 +953,546 @@ fn ell1_box_sum_factored_chunked_f2m(
     sum
 }
 
+// ── Two-hub (ell=1 with top digit axis) factored evaluator ──────────
+//
+// For boxes whose top digit axis has length L > 1 (e.g. N = 2^40+1 gives
+// axes [b, 63]), the digit axis is a SECOND summation axis: the box sum
+// factorizes as
+//
+//   sum_{z < b} sum_{y < L} hub_c * G0^(z^2) * H0^z * G1^(y^2) *
+//        (H1 * Q01^z)^y * prod_C L_C(z, y)
+//
+// where G0/H0/G1/H1/Q01 are the per-form products of the decomposed
+// coefficients (same shift identity as the one-hub evaluator) and every
+// leaf component L_C(z, y) is O(1) per digit tuple: the Enum components
+// stream the 2D states w_j = S_j0^z * S_j1^y (Horner evaluation of the
+// point polynomial), and the huge linear-only component uses the 2D
+// geometric closed form (1 + R^len)/(1 + R) with
+// R(z, y) = R00 * R0^z * R1^y.  Total cost O(b*L) with O(1) field work
+// per digit tuple, versus O(b*L*volume) for direct enumeration.
+
+/// Maximum inner (digit) axis length of the two-hub evaluator: the inner
+/// loop is a single block (the huge denominators are batch-inverted over
+/// the whole inner range).
+const ELL1X_INNER_CAP: u64 = 1 << 20;
+
+/// Component of a two-hub term.
+enum Ell1XComp {
+    Enum {
+        lens: Vec<u64>,
+        ks: Vec<F2mElement>,
+        ss0: Vec<F2mElement>, // S_j0 = prod_rho base_rho^(q_rho[0][j] + q_rho[j][0])
+        ss1: Vec<F2mElement>, // S_j1 = prod_rho base_rho^(q_rho[1][j] + q_rho[j][1])
+    },
+    Huge {
+        lens: Vec<u64>,
+        a_s: Vec<F2mElement>,  // R00_j^len
+        u0_s: Vec<F2mElement>, // R0_j^len
+        u1_s: Vec<F2mElement>, // R1_j^len
+        b_s: Vec<F2mElement>,  // R00_j
+        v0_s: Vec<F2mElement>, // R0_j
+        v1_s: Vec<F2mElement>, // R1_j
+    },
+}
+
+/// Streaming state of one two-hub component.
+enum Ell1XState {
+    Enum { ws: Vec<F2mElement> }, // w_j = S_j0^z * S_j1^y per axis
+    Huge { nus: Vec<F2mElement>, dvs: Vec<F2mElement> }, // R^len, 1 + R
+}
+
+/// Precomputed coefficients of a two-hub digit-box box sum.
+struct Ell1XCoeffs {
+    hub_c: F2mElement,
+    hub_g: F2mElement,     // G_0 = prod base^(q[0][0])
+    hub_h: F2mElement,     // H_0 = prod base^(a'[0])
+    digit_g: F2mElement,   // G_1 = prod base^(q[1][1])
+    digit_h: F2mElement,   // H_1 = prod base^(a'[1])
+    digit_q01: F2mElement, // Q01 = prod base^(q[0][1] + q[1][0])
+    comps: Vec<Ell1XComp>,
+}
+
+/// Extract the two-hub factored coefficients of one packed term: axis 0
+/// (length `b`, the radix hub) and axis 1 (length `L`, the top digit axis)
+/// are the two summation axes; the remaining free axes split into
+/// connected components coupled only to the hubs.  Uses the same shift
+/// identity (`x_i = low_i + y_i`, decomposed coefficients `c'` and
+/// `a'_k = lin_k + sum_i (q_ki + q_ik) low_i`) and the same mod-order
+/// rational-exponent interpretation as the one-hub evaluator.
+fn ell1x_term_coefficients(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    forms: &[&RationalQuadratic],
+    bases: &[F2mElement],
+    b: u64,
+    L: u64,
+) -> Result<Ell1XCoeffs, String> {
+    if forms.len() != bases.len() {
+        return Err("ell1x coefficients: form/base count mismatch".into());
+    }
+    let n = term.axes.len();
+    if n < 2 || term.axes[0].len != b || term.axes[1].len != L {
+        return Err("ell1x coefficients: hub/digit axes missing or wrong length".into());
+    }
+    if L == 0 || L > ELL1X_INNER_CAP {
+        return Err("ell1x coefficients: digit length out of range".into());
+    }
+    let nf = forms.len();
+    let lows: Vec<BigInt> = term.axes.iter().map(|a| BigInt::from(a.low)).collect();
+    // Decompose every form into free-variable coordinates.
+    let mut cprime: Vec<BigRational> = Vec::with_capacity(nf);
+    let mut aprime: Vec<Vec<BigRational>> = Vec::with_capacity(nf);
+    for f in forms {
+        let mut cp = f.c0.clone();
+        for i in 0..n {
+            cp = cp + f.linear[i].clone() * BigRational::from_integer(lows[i].clone());
+            for j in 0..n {
+                cp = cp + f.q[i][j].clone()
+                    * BigRational::from_integer(&lows[i] * &lows[j]);
+            }
+        }
+        let mut ap = vec![BigRational::zero(); n];
+        for k in 0..n {
+            ap[k] = f.linear[k].clone();
+            for i in 0..n {
+                ap[k] = ap[k].clone()
+                    + f.q[k][i].clone() * BigRational::from_integer(lows[i].clone());
+                ap[k] = ap[k].clone()
+                    + f.q[i][k].clone() * BigRational::from_integer(lows[i].clone());
+            }
+        }
+        cprime.push(cp);
+        aprime.push(ap);
+    }
+    // Hub factors (radix axis 0).
+    let mut hub_c = ctx.one();
+    let mut hub_g = ctx.one();
+    let mut hub_h = ctx.one();
+    // Digit factors (axis 1): self-quadratic, decomposed linear, and the
+    // symmetrized hub-digit cross coupling.
+    let mut digit_g = ctx.one();
+    let mut digit_h = ctx.one();
+    let mut digit_q01 = ctx.one();
+    for rho in 0..nf {
+        hub_c = ctx.mul(&hub_c, &pow_f2m_rational(ctx, &bases[rho], &cprime[rho])?);
+        hub_g = ctx.mul(&hub_g, &pow_f2m_rational(ctx, &bases[rho], &forms[rho].q[0][0])?);
+        hub_h = ctx.mul(&hub_h, &pow_f2m_rational(ctx, &bases[rho], &aprime[rho][0])?);
+        digit_g = ctx.mul(&digit_g, &pow_f2m_rational(ctx, &bases[rho], &forms[rho].q[1][1])?);
+        digit_h = ctx.mul(&digit_h, &pow_f2m_rational(ctx, &bases[rho], &aprime[rho][1])?);
+        let cross = forms[rho].q[0][1].clone() + forms[rho].q[1][0].clone();
+        digit_q01 = ctx.mul(&digit_q01, &pow_f2m_rational(ctx, &bases[rho], &cross)?);
+    }
+    // Free (length > 1) non-hub axes (indices >= 2) and their coupling
+    // components.  Coupling to the hubs is handled by the 2D states; only
+    // leaf-leaf couplings form components.
+    let free: Vec<usize> = (2..n).filter(|&i| term.axes[i].len > 1).collect();
+    let mut uf: Vec<usize> = (0..n).collect();
+    fn uf_find(uf: &mut Vec<usize>, x: usize) -> usize {
+        if uf[x] != x {
+            uf[x] = uf_find(uf, uf[x]);
+        }
+        uf[x]
+    }
+    for &i in &free {
+        for &j in &free {
+            if i >= j { continue; }
+            for rho in 0..nf {
+                let cross = forms[rho].q[i][j].clone() + forms[rho].q[j][i].clone();
+                if !cross.is_zero() {
+                    let ri = uf_find(&mut uf, i);
+                    let rj = uf_find(&mut uf, j);
+                    if ri != rj { uf[rj] = ri; }
+                    break;
+                }
+            }
+        }
+    }
+    let mut roots: Vec<usize> = Vec::new();
+    let mut groups: Vec<Vec<usize>> = Vec::new();
+    for &i in &free {
+        let r = uf_find(&mut uf, i);
+        match roots.iter().position(|&x| x == r) {
+            Some(pos) => groups[pos].push(i),
+            None => { roots.push(r); groups.push(vec![i]); }
+        }
+    }
+    // Build one component per group.
+    let mut comps: Vec<Ell1XComp> = Vec::new();
+    for axes in &groups {
+        let lens: Vec<u64> = axes.iter().map(|&j| term.axes[j].len).collect();
+        let vol: u128 = lens.iter().map(|&l| l as u128).product();
+        if vol > ELL1_COMP_ENUM_CAP as u128 {
+            // Huge component: must be linear-only among the leaf axes
+            // (coupling to the hubs is allowed — the 2D closed form handles
+            // it).
+            for rho in 0..nf {
+                for &j in axes {
+                    for &k in axes {
+                        if !forms[rho].q[j][k].is_zero() {
+                            return Err(format!(
+                                "ell1x coefficients: huge component (volume {vol}) \
+                                 not linear-only (axis {j}, form {rho})"));
+                        }
+                    }
+                }
+            }
+            let mut a_s = Vec::new();
+            let mut u0_s = Vec::new();
+            let mut u1_s = Vec::new();
+            let mut b_s = Vec::new();
+            let mut v0_s = Vec::new();
+            let mut v1_s = Vec::new();
+            for (idx, &j) in axes.iter().enumerate() {
+                let mut r00 = ctx.one();
+                let mut r0 = ctx.one();
+                let mut r1 = ctx.one();
+                for rho in 0..nf {
+                    r00 = ctx.mul(&r00,
+                        &pow_f2m_rational(ctx, &bases[rho], &aprime[rho][j])?);
+                    let cpl0 = forms[rho].q[0][j].clone() + forms[rho].q[j][0].clone();
+                    r0 = ctx.mul(&r0,
+                        &pow_f2m_rational(ctx, &bases[rho], &cpl0)?);
+                    let cpl1 = forms[rho].q[1][j].clone() + forms[rho].q[j][1].clone();
+                    r1 = ctx.mul(&r1,
+                        &pow_f2m_rational(ctx, &bases[rho], &cpl1)?);
+                }
+                let len_bu = BigUint::from(lens[idx]);
+                a_s.push(ctx.pow(&r00, &len_bu));
+                u0_s.push(ctx.pow(&r0, &len_bu));
+                u1_s.push(ctx.pow(&r1, &len_bu));
+                b_s.push(r00);
+                v0_s.push(r0);
+                v1_s.push(r1);
+            }
+            comps.push(Ell1XComp::Huge { lens, a_s, u0_s, u1_s, b_s, v0_s, v1_s });
+        } else {
+            // Enumerated component: mixed-radix box points.
+            let k: usize = axes.len();
+            let v = lens.iter().map(|&l| l as usize).product::<usize>();
+            let strides: Vec<usize> = (0..k)
+                .map(|j| lens[j + 1..].iter().map(|&l| l as usize).product())
+                .collect();
+            let mut coords: Vec<Vec<u64>> = Vec::with_capacity(v);
+            for idx in 0..v {
+                let mut rem = idx;
+                let mut point = Vec::with_capacity(k);
+                for j in 0..k {
+                    point.push((rem / strides[j]) as u64);
+                    rem %= strides[j];
+                }
+                coords.push(point);
+            }
+            let mut ks: Vec<F2mElement> = Vec::with_capacity(v);
+            for point in &coords {
+                let mut kx = ctx.one();
+                for rho in 0..nf {
+                    let mut e = BigRational::zero();
+                    for (li, &j) in axes.iter().enumerate() {
+                        let xj = BigRational::from_integer(BigInt::from(point[li]));
+                        e = e + aprime[rho][j].clone() * xj.clone();
+                        for (lj, &k2) in axes.iter().enumerate() {
+                            let xk = BigRational::from_integer(BigInt::from(point[lj]));
+                            e = e + forms[rho].q[j][k2].clone() * (xj.clone() * xk);
+                        }
+                    }
+                    kx = ctx.mul(&kx, &pow_f2m_rational(ctx, &bases[rho], &e)?);
+                }
+                ks.push(kx);
+            }
+            let mut ss0: Vec<F2mElement> = Vec::new();
+            let mut ss1: Vec<F2mElement> = Vec::new();
+            for &j in axes {
+                let mut s0 = ctx.one();
+                let mut s1 = ctx.one();
+                for rho in 0..nf {
+                    let cpl0 = forms[rho].q[0][j].clone() + forms[rho].q[j][0].clone();
+                    s0 = ctx.mul(&s0, &pow_f2m_rational(ctx, &bases[rho], &cpl0)?);
+                    let cpl1 = forms[rho].q[1][j].clone() + forms[rho].q[j][1].clone();
+                    s1 = ctx.mul(&s1, &pow_f2m_rational(ctx, &bases[rho], &cpl1)?);
+                }
+                ss0.push(s0);
+                ss1.push(s1);
+            }
+            comps.push(Ell1XComp::Enum { lens, ks, ss0, ss1 });
+        }
+    }
+    Ok(Ell1XCoeffs { hub_c, hub_g, hub_h, digit_g, digit_h, digit_q01, comps })
+}
+
+/// Enum-component factor at the current state: the polynomial
+/// `sum_x K_x * prod_j w_j^{x_j}` evaluated by nested Horner (the
+/// least-significant axis is folded first; its digit is the low part of
+/// the table index, so the sum over its values is a contiguous-block
+/// Horner).  `w_j = S_j0^z * S_j1^y` is the 2D hub state.
+fn ell1x_enum_factor(ctx: F2Ctx<'_>, comp: &Ell1XComp, state: &Ell1XState) -> F2mElement {
+    let (Ell1XComp::Enum { lens, ks, .. }, Ell1XState::Enum { ws }) = (comp, state) else {
+        unreachable!("component state misaligned with component");
+    };
+    let mut cur: Vec<F2mElement> = ks.clone();
+    for j in (0..lens.len()).rev() {
+        let len_j = lens[j] as usize;
+        let outer = cur.len() / len_j;
+        let mut next: Vec<F2mElement> = Vec::with_capacity(outer);
+        for base in (0..outer).map(|bb| bb * len_j) {
+            let mut acc = cur[base + len_j - 1].clone();
+            for x in (0..len_j - 1).rev() {
+                acc = ctx.add(&ctx.mul(&acc, &ws[j]), &cur[base + x]);
+            }
+            next.push(acc);
+        }
+        cur = next;
+    }
+    cur[0].clone()
+}
+
+/// Advance the component states from y to y+1 (inner digit axis).
+fn ell1x_comp_advance(ctx: F2Ctx<'_>, comp: &Ell1XComp, state: &mut Ell1XState) {
+    match (comp, state) {
+        (Ell1XComp::Enum { ss1, .. }, Ell1XState::Enum { ws }) => {
+            for (j, s) in ss1.iter().enumerate() {
+                ws[j] = ctx.mul(&ws[j], s);
+            }
+        }
+        (Ell1XComp::Huge { u1_s, v1_s, .. }, Ell1XState::Huge { nus, dvs }) => {
+            for j in 0..v1_s.len() {
+                nus[j] = ctx.mul(&nus[j], &u1_s[j]);
+                // Dv_{y+1} = 1 + R00 R0^z R1^{y+1} = Dv_y * R1 + (1 + R1).
+                dvs[j] = ctx.add(
+                    &ctx.mul(&dvs[j], &v1_s[j]),
+                    &ctx.add(&ctx.one(), &v1_s[j]),
+                );
+            }
+        }
+        _ => unreachable!("component state misaligned with component"),
+    }
+}
+
+/// Advance the hub-side component states from z to z+1 (outer radix axis).
+/// The Enum states are the y=0 slices `w_j = S_j0^z` (cloned into the inner
+/// state at the start of each inner loop); the Huge states are the y=0
+/// slices `nus = R00^len R0^{len z}`, `dvs = 1 + R00 R0^z`.
+fn ell1x_comp_advance_z(ctx: F2Ctx<'_>, comp: &Ell1XComp, state: &mut Ell1XState) {
+    match (comp, state) {
+        (Ell1XComp::Enum { ss0, .. }, Ell1XState::Enum { ws }) => {
+            for (j, s) in ss0.iter().enumerate() {
+                ws[j] = ctx.mul(&ws[j], s);
+            }
+        }
+        (Ell1XComp::Huge { u0_s, v0_s, .. }, Ell1XState::Huge { nus, dvs }) => {
+            for j in 0..v0_s.len() {
+                nus[j] = ctx.mul(&nus[j], &u0_s[j]);
+                dvs[j] = ctx.add(
+                    &ctx.mul(&dvs[j], &v0_s[j]),
+                    &ctx.add(&ctx.one(), &v0_s[j]),
+                );
+            }
+        }
+        _ => unreachable!("component state misaligned with component"),
+    }
+}
+
+/// Stream the radix-hub values `[start, start + len)`; for each, stream the
+/// digit values `[0, L)` and return the partial two-hub box sum.  The radix
+/// self-quadratic streams via the hypergeometric recurrence, the digit
+/// self-quadratic re-seeds per hub value, and every leaf component is O(1)
+/// per digit tuple (Horner for Enum components, batch-inverted geometric
+/// closed form for huge linear-only components).
+fn ell1x_box_sum_slice_f2m(
+    ctx: F2Ctx<'_>,
+    coeffs: &Ell1XCoeffs,
+    b: u64,
+    L: u64,
+    start: u64,
+    len: u64,
+) -> F2mElement {
+    let mut sum = ctx.zero();
+    if len == 0 || L == 0 {
+        return sum;
+    }
+    // Seed the radix-hub state at z = start.
+    let sb = BigUint::from(start);
+    let g2 = ctx.square(&coeffs.hub_g);
+    let mut p = ctx.pow(&coeffs.hub_g, &(&sb * &sb));
+    let mut t = ctx.pow(&coeffs.hub_g, &BigUint::from(2 * start + 1));
+    let mut hh = ctx.pow(&coeffs.hub_h, &sb);
+    let mut q01z = ctx.pow(&coeffs.digit_q01, &sb);
+    // Seed the component outer (y = 0) states at z = start.
+    let mut zstates: Vec<Ell1XState> = coeffs.comps.iter().map(|c| match c {
+        Ell1XComp::Enum { ss0, .. } => Ell1XState::Enum {
+            ws: ss0.iter().map(|s| ctx.pow(s, &sb)).collect(),
+        },
+        Ell1XComp::Huge { a_s, u0_s, b_s, v0_s, .. } => Ell1XState::Huge {
+            nus: a_s.iter().zip(u0_s.iter())
+                .map(|(a, u)| ctx.mul(a, &ctx.pow(u, &sb))).collect(),
+            dvs: b_s.iter().zip(v0_s.iter())
+                .map(|(bb, v)| ctx.add(&ctx.one(), &ctx.mul(bb, &ctx.pow(v, &sb)))).collect(),
+        },
+    }).collect();
+    for _z in 0..len {
+        // The non-huge, non-digit part is constant within the inner loop.
+        let mut ph = coeffs.hub_c.clone();
+        ph = ctx.mul(&ph, &p);
+        ph = ctx.mul(&ph, &hh);
+        // Digit linear coefficient at this hub value: H_1 * Q01^z.
+        let h1 = ctx.mul(&coeffs.digit_h, &q01z);
+        let inner = ell1x_inner_sum(ctx, coeffs, &ph, &h1, &zstates, L);
+        sum = ctx.add(&sum, &inner);
+        // Advance z -> z + 1.
+        p = ctx.mul(&p, &t);
+        t = ctx.mul(&t, &g2);
+        hh = ctx.mul(&hh, &coeffs.hub_h);
+        q01z = ctx.mul(&q01z, &coeffs.digit_q01);
+        for (ci, comp) in coeffs.comps.iter().enumerate() {
+            ell1x_comp_advance_z(ctx, comp, &mut zstates[ci]);
+        }
+    }
+    sum
+}
+
+/// Stream the digit values `[0, L)` for one fixed hub value and return the
+/// partial sum.  The digit self-quadratic streams via the hypergeometric
+/// recurrence; the Enum components start from the z-seeded states and
+/// advance by their digit couplings; the huge components batch-invert their
+/// geometric denominators over the whole inner range.
+fn ell1x_inner_sum(
+    ctx: F2Ctx<'_>,
+    coeffs: &Ell1XCoeffs,
+    ph: &F2mElement,
+    h1: &F2mElement,
+    zstates: &[Ell1XState],
+    L: u64,
+) -> F2mElement {
+    let g1sq = ctx.square(&coeffs.digit_g);
+    let mut p1 = ctx.one();
+    let mut t1 = coeffs.digit_g.clone();
+    let mut hh1 = h1.clone();
+    // Inner component states at y = 0: clone of the z-seeded states.
+    let mut states: Vec<Ell1XState> = zstates.iter().map(|s| match s {
+        Ell1XState::Enum { ws } => Ell1XState::Enum { ws: ws.clone() },
+        Ell1XState::Huge { nus, dvs } => Ell1XState::Huge { nus: nus.clone(), dvs: dvs.clone() },
+    }).collect();
+    // Flatten the huge axes (component, axis-in-component, length).
+    let huge_axes: Vec<(usize, usize, u64)> = {
+        let mut v = Vec::new();
+        for (ci, comp) in coeffs.comps.iter().enumerate() {
+            if let Ell1XComp::Huge { lens, .. } = comp {
+                for (a, &l) in lens.iter().enumerate() {
+                    v.push((ci, a, l));
+                }
+            }
+        }
+        v
+    };
+    let k = huge_axes.len();
+    let n = L as usize;
+    // Pass 1: stream and store the non-huge part and the huge
+    // numerators/denominators (flat, y-major, k columns).
+    let mut pbuf: Vec<F2mElement> = Vec::with_capacity(n);
+    let mut nus_buf: Vec<F2mElement> = Vec::with_capacity(n * k);
+    let mut dvs_buf: Vec<F2mElement> = Vec::with_capacity(n * k);
+    for _y in 0..L {
+        let mut term = ph.clone();
+        term = ctx.mul(&term, &p1);
+        term = ctx.mul(&term, &hh1);
+        for (ci, comp) in coeffs.comps.iter().enumerate() {
+            if !matches!(comp, Ell1XComp::Huge { .. }) {
+                let lf = ell1x_enum_factor(ctx, comp, &states[ci]);
+                term = ctx.mul(&term, &lf);
+            }
+        }
+        pbuf.push(term);
+        for &(ci, ai, _) in &huge_axes {
+            if let Ell1XState::Huge { nus, dvs } = &states[ci] {
+                nus_buf.push(nus[ai].clone());
+                dvs_buf.push(dvs[ai].clone());
+            }
+        }
+        // Advance y -> y + 1.
+        p1 = ctx.mul(&p1, &t1);
+        t1 = ctx.mul(&t1, &g1sq);
+        hh1 = ctx.mul(&hh1, &h1);
+        for (ci, comp) in coeffs.comps.iter().enumerate() {
+            ell1x_comp_advance(ctx, comp, &mut states[ci]);
+        }
+    }
+    // Batch-invert each huge-axis denominator column.
+    let mut inv_buf: Vec<F2mElement> = Vec::with_capacity(n * k);
+    for col in 0..k {
+        let column: Vec<F2mElement> =
+            (0..n).map(|y| dvs_buf[y * k + col].clone()).collect();
+        let invs = ell1_batch_invert(ctx, &column);
+        inv_buf.extend(invs);
+    }
+    // Pass 2: combine.
+    let mut sum = ctx.zero();
+    for y in 0..n {
+        let mut term = pbuf[y].clone();
+        let mut dead = false;
+        for col in 0..k {
+            let dv = &dvs_buf[y * k + col];
+            if dv.is_zero() {
+                // R = 1: the geometric sum is len mod 2 in char 2; an even
+                // length zeroes the whole term.
+                if huge_axes[col].2 % 2 == 0 {
+                    dead = true;
+                    break;
+                }
+            } else {
+                let factor = ctx.mul(
+                    &ctx.add(&ctx.one(), &nus_buf[y * k + col]),
+                    &inv_buf[y * k + col],
+                );
+                term = ctx.mul(&term, &factor);
+            }
+        }
+        if !dead {
+            sum = ctx.add(&sum, &term);
+        }
+    }
+    sum
+}
+
+/// Factored evaluation of a two-hub (ell=1 with top digit axis) box sum:
+/// `sum_{z < b} sum_{y < L} hub_c * G0^(z^2) * H0^z * G1^(y^2) *
+/// (H1 * Q01^z)^y * prod_C L_C(z, y)`.
+fn ell1x_box_sum_factored_f2m(
+    ctx: F2Ctx<'_>,
+    coeffs: &Ell1XCoeffs,
+    b: u64,
+    L: u64,
+) -> F2mElement {
+    ell1x_box_sum_slice_f2m(ctx, coeffs, b, L, 0, b)
+}
+
+/// Chunked wrapper for [`ell1x_box_sum_slice_f2m`]: splits the radix-hub
+/// range `[0, b)` into `min(chunk_count, b)` slices, seeds and streams each
+/// slice independently, and combines by field addition.  One slice per
+/// thread.
+fn ell1x_box_sum_factored_chunked_f2m(
+    ctx: F2Ctx<'_>,
+    coeffs: &Ell1XCoeffs,
+    b: u64,
+    L: u64,
+    chunk_count: u64,
+) -> F2mElement {
+    let mut sum = ctx.zero();
+    if b == 0 || chunk_count == 0 {
+        return sum;
+    }
+    let p = chunk_count.min(b);
+    let q = b / p;
+    let r = b % p;
+    let mut start = 0u64;
+    for j in 0..p {
+        let len = if j < r { q + 1 } else { q };
+        if len > 0 {
+            sum = ctx.add(&sum, &ell1x_box_sum_slice_f2m(ctx, coeffs, b, L, start, len));
+        }
+        start += len;
+    }
+    sum
+}
+
 /// Direct `F_{2^m}` sparse connected-component evaluation of a packed-term
 /// box sum.  This is the field-level analogue of the modular factorization
 /// and avoids auxiliary-prime CRT for bounded digit boxes.
@@ -1943,6 +2483,131 @@ mod tests {
         }
         assert_eq!(ell1_box_sum_factored_chunked_f2m(ctx, &coeffs, 0, 4), ctx.zero());
         assert_eq!(ell1_box_sum_factored_chunked_f2m(ctx, &coeffs, 10, 0), ctx.zero());
+    }
+
+    /// Synthetic two-hub term: axes [hub, digit, leaf, leaf, len2, huge].
+    /// Form t: hub0 self-quadratic + hub0-hub1 cross + hub1 self-quadratic +
+    /// linear + constant.  Form g: hub0-leaf couplings + leaf self-quadratics;
+    /// with `digit_leaf`, digit-leaf couplings (the ss1 states).  Form lam:
+    /// hub0-huge coupling + huge linear; with `digit_leaf`, digit-huge
+    /// coupling (the 2D huge closed form).
+    fn synthetic_ell1x_term(
+        hub_len: u64, digit_len: u64, leaf_len: u64, len2_len: u64, huge_len: u64,
+        digit_leaf: bool,
+    ) -> PackedTerm {
+        let nvars = 6usize;
+        let mut t = RationalQuadratic::zero(nvars);
+        t.q[0][0] = BigRational::one();
+        t.q[0][1] = BigRational::one();
+        t.q[1][0] = BigRational::one();
+        t.q[1][1] = BigRational::one();
+        t.linear[0] = BigRational::one();
+        t.c0 = BigRational::one();
+        let mut g = RationalQuadratic::zero(nvars);
+        g.q[0][2] = BigRational::one();
+        g.q[2][2] = BigRational::one();
+        g.q[0][3] = BigRational::one();
+        g.q[3][3] = BigRational::one();
+        if digit_leaf {
+            g.q[1][2] = BigRational::one();
+            g.q[1][3] = BigRational::one();
+        }
+        let mut lam = RationalQuadratic::zero(nvars);
+        lam.q[0][5] = BigRational::one();
+        lam.linear[5] = BigRational::one();
+        if digit_leaf {
+            lam.q[1][5] = BigRational::one();
+        }
+        PackedTerm {
+            axes: vec![
+                PackedAxis { low: 0, len: hub_len },
+                PackedAxis { low: 0, len: digit_len },
+                PackedAxis { low: 0, len: leaf_len },
+                PackedAxis { low: 0, len: leaf_len },
+                PackedAxis { low: 0, len: len2_len },
+                PackedAxis { low: 0, len: huge_len },
+            ],
+            t_exp: t,
+            g_exp: g,
+            u_exp: vec![],
+            theta_exp: vec![],
+            theta_pair_exp: vec![],
+            lambda_exp: lam,
+            external_exp: vec![],
+        }
+    }
+
+    /// Two-hub synthetic term (digit couples only to hub0): the factored
+    /// two-hub evaluator must reproduce the factorized reference (star hub =
+    /// axis 0; after fixing the hub every remaining component is small).
+    #[test]
+    fn ell1x_factored_matches_factorized_on_synthetic_term() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let bases = vec![
+            F2mElement::from_biguint(&BigUint::from(3u8), 8),
+            F2mElement::from_biguint(&BigUint::from(5u8), 8),
+            F2mElement::from_biguint(&BigUint::from(7u8), 8),
+        ];
+        let term = synthetic_ell1x_term(8, 4, 4, 2, 512, false);
+        let forms = unit_forms(&term);
+        let ref_sum = factorized_packed_box_sum_f2m(ctx, &term, &bases).unwrap();
+        let coeffs = ell1x_term_coefficients(ctx, &term, &forms, &bases, 8, 4).unwrap();
+        assert_eq!(coeffs.comps.len(), 4,
+            "two leaves + one length-2 axis + one huge component");
+        let n_enum = coeffs.comps.iter().filter(|c| matches!(c, Ell1XComp::Enum { .. })).count();
+        let n_huge = coeffs.comps.iter().filter(|c| matches!(c, Ell1XComp::Huge { .. })).count();
+        assert_eq!((n_enum, n_huge), (3, 1));
+        let got = ell1x_box_sum_factored_f2m(ctx, &coeffs, 8, 4);
+        assert_eq!(got, ref_sum);
+    }
+
+    /// Two-hub synthetic term with digit-leaf couplings (the ss1 states and
+    /// the 2D huge closed form): brute-force ground truth at a small volume.
+    #[test]
+    fn ell1x_matches_bruteforce_with_digit_leaf_coupling() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let bases = vec![
+            F2mElement::from_biguint(&BigUint::from(3u8), 8),
+            F2mElement::from_biguint(&BigUint::from(5u8), 8),
+            F2mElement::from_biguint(&BigUint::from(7u8), 8),
+        ];
+        let term = synthetic_ell1x_term(4, 3, 2, 2, 512, true);
+        let forms = unit_forms(&term);
+        // `pow_f2m_signed_split` runs true-field here (use_inverse_slot =
+        // false), so the inverse slots are ignored but must be indexable.
+        let ref_sum = brute_force_box_sum_f2m(ctx, &term, &bases, &bases, &[]).unwrap();
+        let coeffs = ell1x_term_coefficients(ctx, &term, &forms, &bases, 4, 3).unwrap();
+        let got = ell1x_box_sum_factored_f2m(ctx, &coeffs, 4, 3);
+        assert_eq!(got, ref_sum);
+    }
+
+    /// Chunk-consistency for the two-hub evaluator: the chunked entry point
+    /// (independent outer-slice seeding) must reproduce the single-threaded
+    /// evaluation for non-divisor chunk counts and the degenerate boundaries.
+    #[test]
+    fn ell1x_factored_chunked_consistency() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let bases = vec![
+            F2mElement::from_biguint(&BigUint::from(3u8), 8),
+            F2mElement::from_biguint(&BigUint::from(5u8), 8),
+            F2mElement::from_biguint(&BigUint::from(7u8), 8),
+        ];
+        let term = synthetic_ell1x_term(97, 4, 4, 2, 512, true);
+        let forms = unit_forms(&term);
+        let coeffs = ell1x_term_coefficients(ctx, &term, &forms, &bases, 97, 4).unwrap();
+        let single = ell1x_box_sum_factored_f2m(ctx, &coeffs, 97, 4);
+        for cc in [2u64, 3, 5, 7, 8, 97, 128] {
+            assert_eq!(
+                ell1x_box_sum_factored_chunked_f2m(ctx, &coeffs, 97, 4, cc),
+                single,
+                "two-hub chunked b = 97 with chunk_count = {cc}"
+            );
+        }
+        assert_eq!(ell1x_box_sum_factored_chunked_f2m(ctx, &coeffs, 0, 4, 4), ctx.zero());
+        assert_eq!(ell1x_box_sum_factored_chunked_f2m(ctx, &coeffs, 10, 4, 0), ctx.zero());
     }
 
     /// The huge-component geometric closed form at the current streaming
