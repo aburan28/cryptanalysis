@@ -37,6 +37,7 @@ fn run_cell(name: String, instance: PublicInstance) -> Value {
     }
     let direct = relations.get("direct_grid");
     let exact_outputs = direct.is_some()
+        && relations.len() == EvaluatorArm::ALL.len()
         && relations.iter().all(|(arm, map)| {
             Some(map) == direct
                 && (*arm != "expanded_f4" || outputs["expanded_f4"]["complete"] == true)

@@ -652,7 +652,20 @@ pub fn f4(input: &[Poly], n_vars: usize, p: u64, opts: &F4Options) -> F4Report {
             continue;
         }
         if total_degree(&f[0].0) == 0 {
-            return report(&basis, &alive, true, 0, 0, 0, 0, 0, false, 0, (0, 0, 0), &level_max_cols);
+            return report(
+                &basis,
+                &alive,
+                true,
+                0,
+                0,
+                0,
+                0,
+                0,
+                false,
+                0,
+                (0, 0, 0),
+                &level_max_cols,
+            );
         }
         add(
             f,
@@ -1122,6 +1135,7 @@ pub struct SolveReport {
     pub max_rows: usize,
     pub max_cols: usize,
     pub f4_runs: usize,
+    pub max_basis_terms: usize,
     pub ms: f64,
     pub timed_out: bool,
 }
@@ -1174,6 +1188,7 @@ pub fn solve(input: &[Poly], n_vars: usize, p: u64, opts: &F4Options) -> SolveRe
     let mut max_cols = 0;
     let mut top: Option<(u32, u32)> = None;
     let mut timed_out = false;
+    let mut max_basis_terms = 0;
     let verdict = solve_rec(
         input,
         n_vars,
@@ -1184,6 +1199,7 @@ pub fn solve(input: &[Poly], n_vars: usize, p: u64, opts: &F4Options) -> SolveRe
         &mut max_cols,
         &mut top,
         &mut timed_out,
+        &mut max_basis_terms,
     );
     let (solving_degree, degree_reached) = top.unwrap_or((0, 0));
     SolveReport {
@@ -1193,6 +1209,7 @@ pub fn solve(input: &[Poly], n_vars: usize, p: u64, opts: &F4Options) -> SolveRe
         max_rows,
         max_cols,
         f4_runs: runs,
+        max_basis_terms,
         ms: t0.elapsed().as_secs_f64() * 1e3,
         timed_out,
     }
@@ -1209,6 +1226,7 @@ fn solve_rec(
     max_cols: &mut usize,
     top: &mut Option<(u32, u32)>,
     timed_out: &mut bool,
+    max_basis_terms: &mut usize,
 ) -> Verdict {
     if n_vars == 0 {
         // constants only: consistent iff all zero
@@ -1220,6 +1238,7 @@ fn solve_rec(
         };
     }
     let r = f4(input, n_vars, p, opts);
+    *max_basis_terms = (*max_basis_terms).max(r.basis.iter().map(|g| g.len()).sum());
     *runs += 1;
     *max_rows = (*max_rows).max(r.max_rows);
     *max_cols = (*max_cols).max(r.max_cols);
@@ -1273,6 +1292,7 @@ fn solve_rec(
             .map(|g| normalise(&specialise(g, var, a, p), p, opts.order))
             .filter(|g| !g.is_empty())
             .collect();
+        *max_basis_terms = (*max_basis_terms).max(sub.iter().map(|g| g.len()).sum());
         match solve_rec(
             &sub,
             n_vars - 1,
@@ -1283,6 +1303,7 @@ fn solve_rec(
             max_cols,
             top,
             timed_out,
+            max_basis_terms,
         ) {
             Verdict::Inconsistent => {}
             Verdict::Undetermined => return Verdict::Undetermined,
@@ -1447,7 +1468,14 @@ mod tests {
         assert_eq!(r.solving_degree_max, 8);
         assert!(r.max_cols_to_solution <= r.max_cols);
         assert!(r.steps_to_solution <= r.steps);
-        assert_eq!(r.max_cols, r.level_max_cols.iter().map(|(_, cols)| *cols).max().unwrap_or(0));
+        assert_eq!(
+            r.max_cols,
+            r.level_max_cols
+                .iter()
+                .map(|(_, cols)| *cols)
+                .max()
+                .unwrap_or(0)
+        );
         assert!(r.level_max_cols.iter().all(|(degree, _)| *degree > 0));
     }
 

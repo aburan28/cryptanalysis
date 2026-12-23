@@ -515,6 +515,7 @@ fn prepare(
             return Err(format!("base abscissa {x} does not have two lifts"));
         }
         let other = cf.neg(y);
+        cf.work.key_inserts += 1;
         lifts.insert(
             x,
             [
@@ -724,6 +725,7 @@ fn extract_signs(
     relations: &mut RelationMap,
 ) -> Result<(), String> {
     let target = Point::Affine(instance.target.0, instance.target.1);
+    cf.work.key_lookups += 4;
     let left0 = lifts[&key[0]];
     let left1 = lifts[&key[1]];
     let right0 = lifts[&key[2]];
@@ -817,6 +819,7 @@ fn grid_evaluate(instance: &PublicInstance, arm: EvaluatorArm) -> Result<EvalOut
         } else {
             [0; 15]
         };
+        cf.work.key_inserts += 1;
         left.insert((x, y), (a, features));
     }
     for &z in &instance.base {
@@ -827,13 +830,16 @@ fn grid_evaluate(instance: &PublicInstance, arm: EvaluatorArm) -> Result<EvalOut
             } else {
                 [0; 15]
             };
+            cf.work.key_inserts += 1;
             right.insert((z, w), (d, features));
         }
     }
     for &(x, y) in &pairs {
+        cf.work.key_lookups += 1;
         let &(a, left_features) = &left[&(x, y)];
         for &z in &instance.base {
             for &w in &instance.base {
+                cf.work.key_lookups += 1;
                 let &(d, right_features) = &right[&(z, w)];
                 cf.work.grid_cells += 1;
                 let value = if arm == EvaluatorArm::CpSplit {
@@ -970,6 +976,7 @@ fn poly_collect(cf: &mut CounterField, terms: &[(Vec<u32>, u64)], n_vars: usize)
     let mut map: BTreeMap<Vec<u32>, u64> = BTreeMap::new();
     for (exponents, coefficient) in terms {
         debug_assert_eq!(exponents.len(), n_vars);
+        cf.work.key_inserts += 1;
         let entry = map.entry(exponents.clone()).or_insert(0);
         *entry = cf.add(*entry, *coefficient);
     }
@@ -1089,14 +1096,16 @@ fn extract_u_coefficients(cf: &mut CounterField, poly: &Poly) -> [Poly; 5] {
     out
 }
 
-fn expanded_s5_poly(cf: &mut CounterField, s4_expanded: &Poly, left: &[u64; 15]) -> Poly {
+fn expanded_s5_poly(cf: &mut CounterField, s4_expanded: &Poly, left: &[u64; 15]) -> (Poly, usize) {
     let d = extract_u_coefficients(cf, s4_expanded);
+    let d_terms = d.iter().map(|poly| poly.len()).sum::<usize>();
     let mut products = Vec::new();
     for i in 0..5 {
         for j in i..5 {
             products.push(poly_mul(cf, &d[i], &d[j], 2));
         }
     }
+    let product_terms = products.iter().map(|poly| poly.len()).sum::<usize>();
     let mut out = Vec::new();
     for (i, row) in SPLIT_MATRIX.iter().enumerate() {
         for (j, &c) in row.iter().enumerate() {
@@ -1109,7 +1118,7 @@ fn expanded_s5_poly(cf: &mut CounterField, s4_expanded: &Poly, left: &[u64; 15])
             out = poly_add(cf, &out, &scaled, 2);
         }
     }
-    out
+    (out, d_terms + product_terms)
 }
 
 fn poly_eval_values(cf: &mut CounterField, poly: &Poly, values: &[u64]) -> u64 {
@@ -1152,25 +1161,31 @@ fn expanded_f4_evaluate(instance: &PublicInstance) -> Result<EvalOutput, String>
         for &y in &instance.base[i..] {
             let a = s3_coeffs_counted(&mut cf, instance, x, y);
             let left = left_features_counted(&mut cf, &a);
-            let expanded = expanded_s5_poly(&mut cf, &s4_expanded, &left);
+            let (expanded, construction_payload) = expanded_s5_poly(&mut cf, &s4_expanded, &left);
             let input = [expanded.clone(), membership_z.clone(), membership_w.clone()];
-            let (report, counts) = with_field_op_counting(|| {
+            let ((report, normalized_terms), counts) = with_field_op_counting(|| {
                 let normalized: Vec<Poly> = input
                     .iter()
                     .map(|poly| normalise(poly, instance.p, Ordering::Grevlex))
                     .collect();
-                solve(
+                let normalized_terms = normalized.iter().map(|poly| poly.len()).sum::<usize>();
+                let report = solve(
                     &normalized,
                     2,
                     instance.p,
                     &F4Options::new(Ordering::Grevlex, 12).with_budget(Duration::from_secs(5)),
-                )
+                );
+                (report, normalized_terms)
             });
             cf.work.add_f4_counts(counts);
             cf.work.f4_runs += report.f4_runs as u64;
             cf.work.f4_matrix_rows += report.max_rows as u64;
             cf.work.f4_max_rows = cf.work.f4_max_rows.max(report.max_rows);
             cf.work.f4_max_cols = cf.work.f4_max_cols.max(report.max_cols);
+            let returned_candidates = match &report.verdict {
+                Verdict::Solutions(roots) => roots.len() * 2,
+                _ => 0,
+            };
             match report.verdict {
                 Verdict::Inconsistent => {}
                 Verdict::Solutions(roots) => {
@@ -1213,11 +1228,19 @@ fn expanded_f4_evaluate(instance: &PublicInstance) -> Result<EvalOutput, String>
                 complete = false;
                 errors.push(format!("expanded F4 timed out at left pair ({x},{y})"));
             }
+            let matrix_elements = cf.work.f4_max_rows.saturating_mul(cf.work.f4_max_cols);
+            let solver_payload = expanded.len()
+                + input.iter().map(|poly| poly.len()).sum::<usize>()
+                + normalized_terms
+                + report.max_basis_terms
+                + returned_candidates
+                + matrix_elements;
+            let persistent = s4_expanded.len() + membership_z.len() + membership_w.len() + 15;
+            cf.work.retained_field_elements =
+                (persistent + construction_payload.max(solver_payload)) as u64;
         }
     }
     verify_output(instance, &mut cf, &relations)?;
-    let matrix_elements = cf.work.f4_max_rows.saturating_mul(cf.work.f4_max_cols) as u64;
-    cf.work.retained_field_elements = matrix_elements + 2 * (instance.base.len() as u64 + 1) + 15;
     cf.work.retained_point_records = (2 * instance.base.len()) as u64;
     Ok(EvalOutput {
         relations,
@@ -1378,6 +1401,10 @@ pub struct FixtureCurve {
     pub order: u64,
 }
 
+fn supported_fixture_order(p: u64, order: u64) -> bool {
+    order != p && order != p + 1 && order > 3 && is_prime(order)
+}
+
 pub fn select_fixture_curve(p: u64, seed: u64) -> FixtureCurve {
     assert!(is_prime(p) && p > 7);
     let mut rng = SplitMix64::new(seed);
@@ -1402,7 +1429,7 @@ pub fn select_fixture_curve(p: u64, seed: u64) -> FixtureCurve {
             let solutions = (0..p).filter(|&y| mulmod(y, y, p) == value).count() as u64;
             order += solutions;
         }
-        if order != p && order > 3 && is_prime(order) {
+        if supported_fixture_order(p, order) {
             return FixtureCurve { p, a, b, order };
         }
     }
@@ -1495,6 +1522,24 @@ mod tests {
     }
 
     #[test]
+    fn map_operations_are_charged_and_f4_memory_includes_live_polynomials() {
+        let instance = control_instance();
+        let direct = evaluate(&instance, EvaluatorArm::DirectGrid).unwrap();
+        assert!(direct.work.key_inserts >= 18);
+        assert_eq!(direct.work.key_lookups, 88);
+        let f4 = evaluate(&instance, EvaluatorArm::ExpandedF4).unwrap();
+        assert!(f4.complete);
+        assert!(f4.work.key_inserts > 0);
+        assert!(f4.work.logical_retained_bytes() > 1_000);
+    }
+
+    #[test]
+    fn supersingular_order_is_rejected() {
+        assert!(!supported_fixture_order(101, 102));
+        assert!(supported_fixture_order(101, 97));
+    }
+
+    #[test]
     fn published_padded_resultant_vectors_match() {
         let instance = control_instance();
         let mut cf = CounterField::new(instance.p);
@@ -1559,7 +1604,7 @@ mod tests {
             for &y in &instance.base[i..] {
                 let a = s3_coeffs_counted(&mut cf, &instance, x, y);
                 let left = left_features_counted(&mut cf, &a);
-                let expanded = expanded_s5_poly(&mut cf, &s4, &left);
+                let (expanded, _) = expanded_s5_poly(&mut cf, &s4, &left);
                 for &z in &instance.base {
                     for &w in &instance.base {
                         let got = poly_eval_values(&mut cf, &expanded, &[z, w]);

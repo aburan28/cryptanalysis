@@ -106,6 +106,8 @@ fn main() {
             .as_f64()
             .is_some_and(|value| value < 0.90)
     });
+    let all_arm_exact = fast_exact && rows.iter().all(|row| row["f4_exact"] == true);
+    let escalate = all_arm_exact && every_ratio_below && enumeration_reduced;
     let summary = json!({
         "schema": "semaev.cp-evaluator.analysis/v1",
         "study_id": raw["study_id"],
@@ -116,12 +118,13 @@ fn main() {
         "panel_charged_work_totals": panels,
         "summary": {
             "fast_exact": fast_exact,
+            "all_arm_exact": all_arm_exact,
             "f4_complete_cells": rows.iter().filter(|row| row["f4_complete"] == true).count(),
             "f4_exact_cells": rows.iter().filter(|row| row["f4_exact"] == true).count(),
             "every_cp_direct_ratio_below_0_90": every_ratio_below,
             "enumeration_reduced_on_any_cell": enumeration_reduced,
-            "escalate": fast_exact && every_ratio_below && enumeration_reduced,
-            "kill": !(fast_exact && every_ratio_below && enumeration_reduced),
+            "escalate": escalate,
+            "kill": !escalate,
         }
     });
     fs::write(
