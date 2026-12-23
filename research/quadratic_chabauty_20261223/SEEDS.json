@@ -1,0 +1,13 @@
+{
+  "schema": "quadratic-chabauty-seeds/v1",
+  "protocol": "EXP-QC-RANK1-37A-P11-20261223-V1",
+  "randomness": "none",
+  "prng": null,
+  "prng_version": null,
+  "logical_child_streams": [],
+  "target_law": "for d=1,...,16 in increasing order, evaluator computes [d](0,4) on y^2=x^3+6x+5 over F_11 and passes only affine coordinates",
+  "construction_law": "for n=1,...,16 in increasing order, select the unique exact rational [n](0,4) on y^2=x^3-16x+16 reducing to the coordinate target",
+  "repetitions": 2,
+  "independent_replays_per_report": 1,
+  "frozen": true
+}
