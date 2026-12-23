@@ -258,8 +258,8 @@ fn main() -> Result<(), Box<dyn Error>> {
                         "complete_cold_seconds": complete_cold,
                         "enumeration": report,
                         "counter_semantics": {
-                            "output_certificate_operations_per_match": 11,
-                            "breakdown": "5 polynomial multiplications + 2 degree checks + 2 fibre evaluations + 1 fibre membership check + 1 surface identity check",
+                            "output_certificate_operations_per_match": 14,
+                            "breakdown": "8 Poly::mul calls + 2 degree checks + 2 fibre evaluations + 1 fibre membership check + 1 surface identity check",
                             "fibre_group_operations": "0: direct affine evaluation uses no group addition"
                         }
                     }));
@@ -301,7 +301,10 @@ fn main() -> Result<(), Box<dyn Error>> {
                 "kind": "invalid_target",
                 "sampling_class": "control",
                 "analysis_independent": false,
+                "source_honest_target": point(meta.panel.honest),
+                "source_honest_affine_index": meta.panel.honest_affine_index,
                 "target": point(meta.panel.invalid),
+                "derived_invalid_affine_index": meta.panel.invalid_affine_index,
                 "rejected": rejected,
             }));
         }

@@ -102,7 +102,7 @@ impl LatticeCell {
         for section in &sections {
             certificate_on_surface(&curve, section, chi)?;
             setup_costs.input_certificate_checks += 1;
-            setup_costs.polynomial_multiplications += 5;
+            setup_costs.polynomial_multiplications += 8;
         }
 
         let n = sections.len();
@@ -403,7 +403,7 @@ impl LatticeCell {
         for &section_index in &report.matching_sections {
             self.section_certificate(section_index, t0, target)?;
             report.output_certificates += 1;
-            report.output_certificate_operations += 11;
+            report.output_certificate_operations += 14;
         }
         Ok(())
     }
@@ -458,8 +458,10 @@ pub struct TargetPanel {
     pub planted_section: usize,
     pub planted: PrimePoint,
     pub honest: PrimePoint,
+    pub honest_affine_index: usize,
     pub negative: Option<PrimePoint>,
     pub invalid: PrimePoint,
+    pub invalid_affine_index: usize,
 }
 
 pub fn target_panel(cell: &LatticeCell, t0: u64, replicate: &str) -> Result<TargetPanel, String> {
@@ -484,7 +486,8 @@ pub fn target_panel(cell: &LatticeCell, t0: u64, replicate: &str) -> Result<Targ
         cell.sections.len(),
     )?;
     let planted = cell.specialize(planted_section, t0)?;
-    let honest = affine[draw_index(cell, t0, replicate, "honest-affine-index", affine.len())?];
+    let honest_affine_index = draw_index(cell, t0, replicate, "honest-affine-index", affine.len())?;
+    let honest = affine[honest_affine_index];
     let image: BTreeSet<(u64, u64)> = cell
         .specialization_image(t0)?
         .into_iter()
@@ -494,18 +497,27 @@ pub fn target_panel(cell: &LatticeCell, t0: u64, replicate: &str) -> Result<Targ
         .iter()
         .copied()
         .find(|point| !image.contains(&(point.x, point.y)));
-    let invalid = affine
+    let (invalid_affine_index, invalid) = affine[honest_affine_index..]
         .iter()
-        .copied()
-        .map(|point| PrimePoint::affine(point.x, (point.y + 1) % cell.p))
-        .find(|point| !fibre.is_on_curve(*point))
-        .ok_or_else(|| "could not construct an off-fibre target".to_string())?;
+        .enumerate()
+        .map(|(offset, point)| {
+            (
+                honest_affine_index + offset,
+                PrimePoint::affine(point.x, (point.y + 1) % cell.p),
+            )
+        })
+        .find(|(_, point)| !fibre.is_on_curve(*point))
+        .ok_or_else(|| {
+            "could not construct an off-fibre target at or after the honest index".to_string()
+        })?;
     Ok(TargetPanel {
         planted_section,
         planted,
         honest,
+        honest_affine_index,
         negative,
         invalid,
+        invalid_affine_index,
     })
 }
 
@@ -1273,13 +1285,41 @@ mod tests {
         );
         assert_eq!(
             report.output_certificate_operations,
-            11 * report.output_certificates
+            14 * report.output_certificates
         );
         assert_eq!(report.fibre_group_operations, 0);
         assert_eq!(cell.setup_costs.parsed_sections, 34);
-        assert_eq!(cell.setup_costs.polynomial_multiplications, 170);
+        assert_eq!(cell.setup_costs.polynomial_multiplications, 272);
         let mutation = first_mutation_control(&cell).expect("mutation witness");
         assert!(mutation.rejected);
+    }
+
+    #[test]
+    fn invalid_targets_start_at_the_selected_honest_index() {
+        for (p, d) in [(11, 6), (47, 12), (17, 18)] {
+            let cell = cell(p, d);
+            let fibre = cell.fibre(2).expect("fibre");
+            let affine: Vec<PrimePoint> = (0..p)
+                .flat_map(|x| (0..p).map(move |y| PrimePoint::affine(x, y)))
+                .filter(|&point| fibre.is_on_curve(point))
+                .collect();
+            for replicate in ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7"] {
+                let panel = target_panel(&cell, 2, replicate).expect("panel");
+                assert_eq!(panel.honest, affine[panel.honest_affine_index]);
+                assert!(panel.invalid_affine_index >= panel.honest_affine_index);
+                for index in panel.honest_affine_index..panel.invalid_affine_index {
+                    let point = affine[index];
+                    let changed = PrimePoint::affine(point.x, (point.y + 1) % p);
+                    assert!(fibre.is_on_curve(changed));
+                }
+                let source = affine[panel.invalid_affine_index];
+                assert_eq!(
+                    panel.invalid,
+                    PrimePoint::affine(source.x, (source.y + 1) % p)
+                );
+                assert!(!fibre.is_on_curve(panel.invalid));
+            }
+        }
     }
 
     #[test]
