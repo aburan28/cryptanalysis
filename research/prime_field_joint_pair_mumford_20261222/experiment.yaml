@@ -52,10 +52,14 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-joint-pair-mumford-20261222
+  commit: a7f1ce7e3052f9e3cbc104a32bd35a846a475d5c
   frozen:
     - path: research/prime_field_joint_pair_mumford_20261222/PROTOCOL.md
+      sha256: f2b707ccaf3f7c7d66fca3f10e1beb0e773c7c447df02bb209fa47a40ddfd1b9
     - path: research/prime_field_joint_pair_mumford_20261222/PREDICTIONS.md
+      sha256: d5e5bf8a8ac25949a802a530df47e3df353141d0fb888c41e4a1090aa54c0ca2
     - path: research/prime_field_joint_pair_mumford_20261222/SEEDS.json
+      sha256: d45dcaf3df0b3458704c109f47435a05a1aac1fd7397e06674736b00130de28b
 paths:
   root: research/prime_field_joint_pair_mumford_20261222
   out: research/prime_field_joint_pair_mumford_20261222/results
@@ -173,5 +177,65 @@ agent:
     git_push: allowed
     open_pr: allowed
 results:
-  status: pending_measurement
-  note: "Populated in Commit 3 after frozen Commit 1 and Commit 2 implementation."
+  status: measured
+  verdict: obstruction-confirmed
+  falsifier_triggered: false
+  f1_noniso_leakage_triggered: false
+  f2_glued_subrho_triggered: false
+  total_ec_solves: 128
+  total_ec_verified: 128
+  total_planted_g2_solves: 24
+  total_planted_g2_verified: 24
+  total_blind_solves: 152
+  total_blind_verified: 152
+  exact_recovery_rate: 1.0
+  total_wall_s: 60.5107
+  measurements_file: research/prime_field_joint_pair_mumford_20261222/results/measurements.json
+  measurements_sha256: 2644745952237d9411b9a6146db81db29d2774a33f6a23ad9ece429479709c95
+  lean_file: research/prime_field_joint_pair_mumford_20261222/lean/JointPairMumfordProjection.lean
+  lean_sha256: 60126bbf7a75df972f313681631e6c4630ec3a2b5149ef990334ed53325c7ac2
+  lean_theorems: 21
+  lean_sorry_count: 0
+  benchrec_id: 20261223T0023Z-joint-pair-mumford-20261222
+  noniso_joint_pair_summary:
+    total_hom_probes: 4096
+    total_hom_matches: 0
+    total_surviving_ec_relations: 0
+    max_noniso_corr_sigma: 1.7015
+    mean_excess_mi_bits: 0.00629
+    max_noniso_excess_mi_bits: 0.04845
+  planted_g2_cantor_control:
+    g2_ctrl_16b_q251_r60727_mean_ops30: 417151.38
+    g2_ctrl_18b_q509_r242059_mean_ops30: 654873.88
+    g2_ctrl_20b_q1021_r1041983_mean_ops30: 1149419.00
+    exact_recovery_rate: 1.0
+  headline_c20_p1048573:
+    self_glued_g2:
+      mean_ops30: 107175111.25
+      ops30_ratio_vs_rho: 1172.8316
+      mean_wall_ns: 258039077.50
+      wall_ratio_vs_rho: 1526.7523
+      empirical_smooth_prob: 1.12100259e-6
+      local_slope_18_20: 0.633776
+      ols_slope_16_20: 1.005638
+    twist_glued_g2:
+      mean_ops30: 152201065.62
+      ops30_ratio_vs_rho: 1665.5567
+      mean_wall_ns: 345118825.62
+      wall_ratio_vs_rho: 2041.9813
+      empirical_smooth_prob: 1.78737872e-6
+      local_slope_18_20: 0.772850
+      ols_slope_16_20: 0.821859
+    ec_m5_ic:
+      mean_ops30: 168795.88
+      ops30_ratio_vs_rho: 1.8472
+      mean_wall_ns: 721558.75
+      wall_ratio_vs_rho: 4.2693
+      local_slope_18_20: 0.526912
+      ols_slope_16_20: 0.467688
+    cyclefree_pollard_rho:
+      mean_ops30: 91381.50
+      mean_wall_ns: 169011.75
+      local_slope_18_20: 0.106928
+      ols_slope_16_20: 0.114642
+  note: "All empirical figures carry [pcc:unverified]; zero PCC-* IDs minted."
