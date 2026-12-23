@@ -55,8 +55,8 @@ The following public source controls are retained separately:
 
 For a Néron-induced route through a **global rational `r`-torsion section on an elliptic curve over `Q`**,
 Mazur's torsion theorem restricts a cyclic rational torsion subgroup to orders `1..10` or `12`. Thus the
-required compatible global section does not exist for these two controls. This is a proved obstruction for
-exactly that rational-global-section family. It does not assert nonexistence over number fields, function
+required compatible global section does not exist for these two controls. This is a proved obstruction
+`[pcc:unverified]` for exactly that rational-global-section family. It does not assert nonexistence over number fields, function
 fields, non-Tate global constructions with additional structure, or unrelated abstract homomorphisms.
 
 ## Exact arithmetic and certificates
@@ -94,7 +94,7 @@ and equality/certificate checks as applicable; zero is explicit. Setup is report
 transport/destination/return and included in the cold total. No omitted phase may be treated as free.
 
 The coordinate transfer is expected to require a bounded section-table scan. Consequently even a successful
-certificate does not establish a complexity improvement. Escalation would require a coordinate-only transfer
+certificate does not establish a complexity improvement `[pcc:unverified]`. Escalation would require a coordinate-only transfer
 and exact recovery with derived total cost `o(sqrt(r))`, a non-circular destination mechanism, and a successor
 same-target Pollard-rho protocol. None is authorized by a certificate alone.
 
