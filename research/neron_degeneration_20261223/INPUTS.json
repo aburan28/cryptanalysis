@@ -1,0 +1,38 @@
+{
+  "schema": "neron-nodal-inputs/v1",
+  "protocol": "EXP-NERON-NODAL-20261223-V1",
+  "positive": {
+    "global_curve": {
+      "equation": "y^2-y=x^3-x^2",
+      "a1": 0,
+      "a2": -1,
+      "a3": -1,
+      "a4": 0,
+      "a6": 0
+    },
+    "global_generator": [0, 0],
+    "subgroup_order": 5,
+    "source_prime": 5,
+    "auxiliary_prime": 11,
+    "source_generator": [0, 0],
+    "target_scalars_in_evaluator_custody": [1, 2, 3, 4],
+    "torus_formula": "u=(t-s1)/(t-s2), t=Y/X in node-centred coordinates",
+    "inverse_formula": "t=(s1-u*s2)/(1-u), then residual line-cubic intersection"
+  },
+  "rational_section_obstructions": [
+    {
+      "prime": 7,
+      "equation": "y^2=x^3+3",
+      "subgroup_order": 13,
+      "generator": [1, 2]
+    },
+    {
+      "prime": 67,
+      "equation": "y^2=x^3+3*x+5",
+      "subgroup_order": 53,
+      "generator": [1, 3]
+    }
+  ],
+  "randomness": "none",
+  "production_targets": false
+}
