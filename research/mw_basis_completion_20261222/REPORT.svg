@@ -13,7 +13,7 @@
   </style>
   <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
   <text x="55" y="58" class="title">Mordell–Weil basis completion with known-log reductions</text>
-  <text x="55" y="88" class="body">Finite exact-arithmetic control • PR #3388 • source 62787dd3e4</text>
+  <text x="55" y="88" class="body">Finite exact-arithmetic control • PR #3388 • source f3c9bf5706</text>
 
   <rect x="55" y="125" width="205" height="105" class="box"/>
   <text x="75" y="158" class="head">Coordinate target</text>
@@ -43,24 +43,24 @@
   <rect x="55" y="300" width="615" height="300" class="box exact"/>
   <text x="80" y="340" class="head">Honest F7 development arm (two byte-identical runs)</text>
   <text x="80" y="382" class="body">12 coordinate targets; 2 forced Q = ±G exclusions</text>
-  <text x="80" y="420" class="body">Residual global relations: 2 (both target-free)</text>
+  <text x="80" y="420" class="body">Residual global relations: 0 • tangent/line: 2</text>
   <text x="80" y="458" class="body">Verified recoveries: 2 (forced only)</text>
   <text x="80" y="496" class="body">Honest positive targets: 0</text>
-  <text x="80" y="534" class="body">Errors: 0 • total diagnostic work: 8,640</text>
+  <text x="80" y="534" class="body">Errors: 0 • total diagnostic work: 10,565</text>
   <text x="80" y="572" class="small">Planted relations are qualification controls, never honest hits.</text>
 
   <rect x="715" y="300" width="640" height="300" class="box blocked"/>
-  <text x="740" y="340" class="head">Corrected F67 panel: RESOURCE-LIMITED</text>
+  <text x="740" y="340" class="head">Review-07 F67 panel: INCOMPLETE</text>
   <text x="740" y="382" class="body">Git checkpoint push + gate: admitted</text>
-  <text x="740" y="420" class="body">Two byte-identical runs: 5/52 targets each</text>
+  <text x="740" y="420" class="body">Run 1: 4/52 • Run 2: 3/52 targets</text>
   <text x="740" y="458" class="body">Residual relations: 0 • forced recoveries: 1</text>
-  <text x="740" y="496" class="body">Work: 6,756 • 300-second cap reached</text>
-  <text x="740" y="534" class="small">55 retained relations are tautology closure.</text>
-  <text x="740" y="558" class="small">The remaining 47 targets are unresolved.</text>
+  <text x="740" y="496" class="body">Work: 3,372 / 1,456 • in-target stop</text>
+  <text x="740" y="534" class="small">Elapsed: 304,274 / 305,359 ms</text>
+  <text x="740" y="558" class="small">48/49 targets unresolved • repeatability unresolved</text>
 
   <rect x="55" y="645" width="1300" height="175" class="box"/>
   <text x="80" y="682" class="head">Evidence boundary and next obligation</text>
-  <text x="80" y="716" class="body">Exact RREF removes negation/line/conic duplicates; numerical independence is uncertified.</text>
+  <text x="80" y="716" class="body">Exact RREF now includes tangent/repeated lines; every representative is retained.</text>
   <text x="80" y="746" class="body">Missing: rigorous height intervals, MW descent/saturation, and a charged useful-lift construction.</text>
   <text x="80" y="776" class="body">No novelty, sub-rho performance or general recovery claim • [pcc:unverified]</text>
   <text x="55" y="862" class="small">Sources: accepted lifting atlas rows; KN-LIT-021; prior lifting E2E report; short-relation obstruction.</text>

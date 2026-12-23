@@ -1,5 +1,6 @@
 # >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
 !.artifacts.json
 /REPORT-corrected.png
+/REPORT-review-07.png
 /REPORT.png
 # <<< artifacts

@@ -176,3 +176,11 @@ rho would remain to be measured.
   relations entirely explained by negation/lines/conics/known sums, and had zero residual classes and zero
   non-forced recoveries. Their work is6,756 diagnostic operations; the remaining47 targets are unresolved.
   `[pcc:unverified]`
+- **2026-12-22 independent review, Amendments 07–08:** repeated `2P+R` tangent lines and degree-three
+  multiplicities now enter exact tautology RREF, every modular representative is retained, CM models are refused
+  before honest residual admission, and setup-inclusive checks fire inside target work. The complete review-07-v2
+  F7 panel has zero residual classes: the two former residuals are tangent closure. It retains10 negation,2
+  tangent/line,2 conic and5 known-sum closure, with two forced recoveries and10,565 diagnostic operations. Two
+  resource-limited F67 runs stopped at4/52 and3/52 targets with zero residuals and one forced recovery each;
+  repeatability is unresolved and48/49 targets remain unevaluated. Exact invocation, elapsed, binary and source
+  receipts are retained. `[pcc:unverified]`

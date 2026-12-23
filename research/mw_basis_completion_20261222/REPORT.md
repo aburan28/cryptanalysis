@@ -1,8 +1,9 @@
 # Mordell–Weil basis completion with known-log reductions
 
-Status: exact rational-lift arithmetic and development controls are implemented. Amendment 06 corrects the initial
-relation quotient: the initial residual counts below are superseded-instrument evidence, and the claimed
-target-bearing residual relation is withdrawn as negation closure. Corrected replay results are stated separately.
+Status: exact rational-lift arithmetic and development controls are implemented. Amendments 06–08 preserve successive
+quotient and receipt corrections. The initial and pre-review residual counts below are superseded-instrument
+history. Independent review proved the remaining F7 residuals were tangent closure; the final review-07-v2 panel has
+zero residual classes. Corrected replay results are stated separately.
 Every empirical statement is `[pcc:unverified]`. No novelty, sub-rho performance or general-recovery claim is made.
 
 ## Construction and certificates
@@ -24,7 +25,47 @@ logarithm. Exact RREF must determine the target and every auxiliary simultaneous
 Every candidate is independently checked by the coordinate evaluator as `[d]G=Q`.
 
 Implementation: `suite/src/cryptanalysis/mw_basis_completion.rs`, CLI `ca-icx mw-basis-completion`, and controls in
-`suite/tests/icx.rs`. Protocol and six amendments are in this directory. `[pcc:unverified]`
+`suite/tests/icx.rs`. Protocol and eight amendments are in this directory. `[pcc:unverified]`
+
+## Review-07-v2 final outcomes
+
+The complete F7 development pair covered all 12 targets with zero errors. Canonical `.result` payloads are
+byte-identical with SHA-256 `025e4bfb34f9f161f3d3f51791a9bc1980c47b05a2e665522add0696761659dc`; the full
+reports have SHA-256 `bf3aebab0b6bfd4fbd4d527024201a6ee2d61901590fdc54044c851a9a640cf0`. Exact tangent and
+repeated-support quotienting leaves **zero residual relations**: 10 negation, 2 tangent/line, 2 conic and 5
+known-sum closure. Recoveries are exactly the forced `d=1,12` cases; non-forced positives are 0. Work is 10,565
+diagnostic operations. The two former F7 residual classes are tangent closure, as independently proved by the
+review. `[pcc:unverified]`
+
+Both F67 invocations remained incomplete under setup-inclusive in-target resource checks. Their deterministic
+result payloads differ because the resource stops occurred at different targets, so F67 repeatability is unresolved:
+
+| F67 receipt | Run 1 | Run 2 |
+| --- | ---: | ---: |
+| Targets evaluated | 4/52 | 3/52 |
+| Elapsed milliseconds | 304,274 | 305,359 |
+| Total diagnostic work | 3,372 | 1,456 |
+| Residual relations | 0 | 0 |
+| Relation classes | 3 negation, 2 conic, 2 known-sum closure | 1 negation |
+| Forced replayed recoveries / honest positives | 1 / 0 | 1 / 0 |
+| Full JSON SHA-256 | `e7ec93fb7ca81e61fe85cfb2e78640fed2a6c343247f53d3afd3b9c7f9302407` | `f65c850b195d10970b22b42ec34c8581c3245bce283738a4e44932ece735428b` |
+| Result SHA-256 | `22f19c5de67e671a5bbd640366c1e5c60a0b8d34d726c8398b671d0032d6b28b` | `bb93bc13d733f80a7e3b32bd70b53275d824d2f81d369f247bc46ceaea96da0c` |
+
+Run 1 stopped inside `d=4`, retaining 251 partial-target operations; run 2 stopped inside `d=3`, retaining 247.
+There are 48/49 unevaluated targets respectively. Both rows and aggregates have `resource_limit_exceeded=true` and
+`complete=false`; this is not an absence result. `[pcc:unverified]`
+
+The exact F67 reproduction command is:
+
+```sh
+suite/target/release/ca-icx mw-basis-completion \
+  --input research/mw_basis_completion_20261222/mw_basis_p67.json --json
+```
+
+Receipts identify source `f3c9bf570614f43efd26b057bff9edbcb295f955`, binary BLAKE3
+`ad9edcb1e500aa8fd73a1a6b967b7af22a85dcfa9be7a9470aa094cd269be634`, exact invocation and elapsed times. Git
+checkpoint snapshot `20261223T031012Z-f3c9bf570614` admitted the panel, with pre-run-2 snapshot
+`20261223T031747Z-f3c9bf570614`. `[pcc:unverified]`
 
 ## Initial development outcome (classification superseded)
 
@@ -62,7 +103,7 @@ The planted `H=2G`, `T=3G` and `T-G-H` relations, 5077.a1 no-small-relation cont
 control and forced-target controls are implementation qualification only. They are never counted as honest search
 results. `[pcc:unverified]`
 
-## Corrected honest development outcome
+## Pre-review corrected development outcome (superseded by tangent review)
 
 The corrected F7 pair covered all 12 coordinate targets with zero errors and byte-identical JSON SHA-256
 `998cd021d25c473dc32433ed4ff3c7fabeba98cf44cdf95929aeb90a499edf87`; both stderr files are empty. Corrected
@@ -123,7 +164,7 @@ basis solves, 13 reconstructions, 3,853 auxiliary-curve group operations, 4 LLL 
 
 ## Qualification and evidence
 
-- `cargo test --release --lib mw_basis_completion`: 5/5 passed after the exact tautology-quotient correction.
+- `cargo test --release --lib mw_basis_completion`: 8/8 passed after tangent, representative, CM and resource corrections.
 - `cargo test --release --lib xedni_solver`: 13/13 passed.
 - `cargo test --release --lib prime_relation_hilbert`: 2/2 passed.
 - `cargo test --release --test icx mw_basis_completion`: 1/1 passed.
@@ -131,12 +172,14 @@ basis solves, 13 reconstructions, 3,853 auxiliary-curve group operations, 4 LLL 
   modules; the first run's sole new-module finding was fixed and the final run has no new-module diagnostic.
 - `cargo fmt --all -- --check`: failed on broad pre-existing formatting differences across the crate. The new
   module is rustfmt-clean; unrelated formatter churn was reverted.
-- Prose lint and `git diff --check` are run on the final documents.
+- Prose lint and `git diff --check` pass on the final documents; `tools/prepush_research_gate.py --base origin/main`
+  returns `STATUS: OK`. Full-crate formatting remains red on inherited differences, and PCC ledger verification is
+  blocked by the inherited keyring parity difference unchanged from the assigned base.
 
-`[pcc:unverified]` Original and corrected development reports are under `raw/development-p7/`,
-`raw/development-p7-corrected/`, `raw/frozen-p67/` and `raw/frozen-p67-corrected/`; qualification logs are under
-`raw/qualification/`. All 26 artifact entries passed remote verification with zero problems. Reproduce the development
-arm with:
+`[pcc:unverified]` Original, corrected and review-07 reports are under `raw/development-p7*/`,
+`raw/frozen-p67*/`, including `development-p7-review-07-v2` and `frozen-p67-review-07-v2`; qualification logs are
+under `raw/qualification/`. All 49 artifact entries passed remote verification with zero problems. Reproduce the
+development arm with:
 
 ```sh
 suite/target/release/ca-icx mw-basis-completion \
@@ -158,7 +201,7 @@ A certified MW basis requires more than this instrument provides:
    `[pcc:unverified]`
 
 The bounded rational-`x` box and coefficient-bounded LLL search cannot prove relation absence. Zero non-forced
-recovery is limited to the exact synthetic inputs and bounds. The 47 unevaluated F67 targets remain resource-blocked,
+recovery is limited to the exact synthetic inputs and bounds. The 48/49 unevaluated F67 targets in the final runs remain resource-blocked,
 and a complete certified MW basis remains unavailable. `[pcc:unverified]`
 
 ## Sources and graphs

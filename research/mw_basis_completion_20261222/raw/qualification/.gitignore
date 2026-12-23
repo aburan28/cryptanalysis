@@ -1,11 +1,15 @@
 # >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
 !.artifacts.json
 /checkpoint-git.log
+/checkpoint-review-07.log
 /checkpoint.log
 /clippy-corrected.log
 /clippy-final.log
+/clippy-review-07.log
 /clippy.log
 /corrected-tests.log
+/format-review-07.log
 /format.log
 /relevant-tests.log
+/review-07-tests.log
 # <<< artifacts
