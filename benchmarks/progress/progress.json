@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0358Z-xedni-e8-shioda-surface-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,148 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.715439,
+      "latest": 0.715439,
+      "latest_derived": {},
+      "metric": "alpha9_hit_decay_exponent_p257_4093",
+      "points": [
+        {
+          "commit": "1e924542230c",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 640,
+          "record": "20261223T0358Z-xedni-e8-shioda-surface-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-JKSSS-AND-MOBIUS-GAUGE): 6240/6240 runs in 13.488 s; 2D Mobius gauge caps reduced Jacobian rank at [18,21,24,26,28] (square at k=8, codim-1 at k=9) while isotrivial twists collapse rank to 4; 0/640 JKSSS-free 9-tuples lift (alpha9_hit=0.7154 > 0.50); 576/576 planted E_8 surfaces recover exact integer relations; blind ECDLP is 8.75x slower than cyclefree_pollard_rho at p=4093 [pcc:unverified]",
+          "value": 0.715439
+        }
+      ],
+      "problem": "prime-ecdlp-xedni-e8-shioda-surface",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "jksss_obstruction_ctrl_hits",
+      "points": [
+        {
+          "commit": "1e924542230c",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 640,
+          "record": "20261223T0358Z-xedni-e8-shioda-surface-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-JKSSS-AND-MOBIUS-GAUGE): 6240/6240 runs in 13.488 s; 2D Mobius gauge caps reduced Jacobian rank at [18,21,24,26,28] (square at k=8, codim-1 at k=9) while isotrivial twists collapse rank to 4; 0/640 JKSSS-free 9-tuples lift (alpha9_hit=0.7154 > 0.50); 576/576 planted E_8 surfaces recover exact integer relations; blind ECDLP is 8.75x slower than cyclefree_pollard_rho at p=4093 [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-ecdlp-xedni-e8-shioda-surface",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 26.0,
+      "latest": 26.0,
+      "latest_derived": {},
+      "metric": "k9_non_isotrivial_jacobian_rank",
+      "points": [
+        {
+          "commit": "1e924542230c",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 64,
+          "record": "20261223T0358Z-xedni-e8-shioda-surface-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-JKSSS-AND-MOBIUS-GAUGE): 6240/6240 runs in 13.488 s; 2D Mobius gauge caps reduced Jacobian rank at [18,21,24,26,28] (square at k=8, codim-1 at k=9) while isotrivial twists collapse rank to 4; 0/640 JKSSS-free 9-tuples lift (alpha9_hit=0.7154 > 0.50); 576/576 planted E_8 surfaces recover exact integer relations; blind ECDLP is 8.75x slower than cyclefree_pollard_rho at p=4093 [pcc:unverified]",
+          "value": 26.0
+        }
+      ],
+      "problem": "prime-ecdlp-xedni-e8-shioda-surface",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 173822.56,
+      "latest": 173822.56,
+      "latest_derived": {
+        "value_over_reference": 8.750509
+      },
+      "metric": "p4093_xedni_e8_blind_dlp_mean_fpm",
+      "points": [
+        {
+          "commit": "1e924542230c",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 8.750509
+          },
+          "n": 32,
+          "record": "20261223T0358Z-xedni-e8-shioda-surface-20261223",
+          "reference": 19864.28,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-JKSSS-AND-MOBIUS-GAUGE): 6240/6240 runs in 13.488 s; 2D Mobius gauge caps reduced Jacobian rank at [18,21,24,26,28] (square at k=8, codim-1 at k=9) while isotrivial twists collapse rank to 4; 0/640 JKSSS-free 9-tuples lift (alpha9_hit=0.7154 > 0.50); 576/576 planted E_8 surfaces recover exact integer relations; blind ECDLP is 8.75x slower than cyclefree_pollard_rho at p=4093 [pcc:unverified]",
+          "value": 173822.56
+        }
+      ],
+      "problem": "prime-ecdlp-xedni-e8-shioda-surface",
+      "unit": "fmul"
+    },
+    {
+      "better": "neutral",
+      "first": 576.0,
+      "latest": 576.0,
+      "latest_derived": {},
+      "metric": "planted_e8_dep_9tuple_recovered",
+      "points": [
+        {
+          "commit": "1e924542230c",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 576,
+          "record": "20261223T0358Z-xedni-e8-shioda-surface-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-JKSSS-AND-MOBIUS-GAUGE): 6240/6240 runs in 13.488 s; 2D Mobius gauge caps reduced Jacobian rank at [18,21,24,26,28] (square at k=8, codim-1 at k=9) while isotrivial twists collapse rank to 4; 0/640 JKSSS-free 9-tuples lift (alpha9_hit=0.7154 > 0.50); 576/576 planted E_8 surfaces recover exact integer relations; blind ECDLP is 8.75x slower than cyclefree_pollard_rho at p=4093 [pcc:unverified]",
+          "value": 576.0
+        }
+      ],
+      "problem": "prime-ecdlp-xedni-e8-shioda-surface",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 13.488,
+      "latest": 13.488,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "1e924542230c",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 6240,
+          "record": "20261223T0358Z-xedni-e8-shioda-surface-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-JKSSS-AND-MOBIUS-GAUGE): 6240/6240 runs in 13.488 s; 2D Mobius gauge caps reduced Jacobian rank at [18,21,24,26,28] (square at k=8, codim-1 at k=9) while isotrivial twists collapse rank to 4; 0/640 JKSSS-free 9-tuples lift (alpha9_hit=0.7154 > 0.50); 576/576 planted E_8 surfaces recover exact integer relations; blind ECDLP is 8.75x slower than cyclefree_pollard_rho at p=4093 [pcc:unverified]",
+          "value": 13.488
+        }
+      ],
+      "problem": "prime-ecdlp-xedni-e8-shioda-surface",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

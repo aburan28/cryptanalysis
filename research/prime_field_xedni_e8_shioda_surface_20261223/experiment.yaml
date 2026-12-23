@@ -3,7 +3,7 @@ id: EXP-XEDNI-E8-SHIODA-SURFACE-001
 experiment_tag: XEDNI-E8-SHIODA-SURFACE-20261223
 version: 1
 title: "Shioda-Tate E_8 rational elliptic surface (deg a <= 4, deg b <= 6, rank <= 8) k = 7, 8, 9 prescribed-fiber function-field Xedni construction, hidden 2D Mobius gauge & isotrivial rank-collapse audit, JKSSS bounded-height obstruction, and cold ECDLP cost vs cyclefree_pollard_rho"
-status: planned
+status: completed
 owner: antigravity
 created: "2026-12-23"
 tags:
@@ -186,3 +186,41 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: OBSTRUCTION-CONFIRMED-JKSSS-AND-MOBIUS-GAUGE
+  falsifier_triggered: false
+  commit_1_freeze_sha: 86ba22b5e5273b9bcabeaef2401b82ef97140ac1
+  commit_2_implement_sha: 1e924542230c2def3f669fa2546bf0d6f91847a6
+  measurements_file: research/prime_field_xedni_e8_shioda_surface_20261223/results/measurements.json
+  measurements_sha256: 4916932d705aec6d71cd8413e03d896e0e216135aa25f4dd302abd784327a46a
+  benchrec_record: benchmarks/records/20261223T0358Z-xedni-e8-shioda-surface-20261223.json
+  otto_ledger: research/prime_field_xedni_e8_shioda_surface_20261223/otto_lab/ledger.jsonl
+  otto_entries: 18
+  lean_theorems: 42
+  lean_sorry_count: 0
+  summary_metrics:
+    total_runs: 6240
+    elapsed_s: 13.488
+    peak_rss_kb: 3604
+    isotrivial_jacobian_rank_k6_to_10: [4, 4, 4, 4, 4]
+    non_isotrivial_jacobian_rank_k6_to_10: [18, 21, 24, 26, 28]
+    mobius_gauge_dimension: 2
+    isotrivial_locus_dimension: 1
+    jksss_obstruction_ctrl_hits: "0/640"
+    planted_e8_dep_9tuple_recovered: "576/576"
+    alpha9_hit_exponent_p257_4093: 0.715439
+    alpha9_sol_exponent_p257_4093: 0.850109
+    alpha8_hit_exponent_p257_4093: -0.019750
+    k7_sol_growth_exponent_p257_4093: 1.016428
+    p4093_xedni_mean_fpm: 173822.56
+    p4093_rho_mean_fpm: 19864.28
+    p4093_fpm_ratio_xedni_over_rho: 8.7505
+  note: >-
+    All 6240/6240 deterministic audits and paired ECDLP runs completed in 13.488 s (peak RSS 3604 KiB) [pcc:unverified].
+    Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-JKSSS-AND-MOBIUS-GAUGE): cleared 2D Mobius
+    gauge Aut(P^1, 0) caps reduced (2k+10)->3k non-isotrivial Jacobian rank at [18,21,24,26,28]
+    (square 24=24 at k=8, codimension-1 26<27 at k=9), isotrivial twists collapse Jacobian rank to 4,
+    0/640 bounded-height-free 9-tuples admit non-isotrivial lifts (alpha9_hit=0.7154 > 0.50,
+    alpha9_sol=0.8501), 576/576 planted E_8 surfaces recover exact integer kernels, and cold blind
+    ECDLP loses strictly to cyclefree_pollard_rho across every prime (8.75x slower at p=4093) [pcc:unverified].
