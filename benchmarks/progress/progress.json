@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0453Z-gag-contraction-topology-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,125 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.113419,
+      "latest": 0.113419,
+      "latest_derived": {},
+      "metric": "fp3_n3m3_mono_over_chain_total_f4_cells_ratio",
+      "points": [
+        {
+          "commit": "35ae1905cf71",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 30,
+          "record": "20261223T0453Z-gag-contraction-topology-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED): 710/710 runs in 60.075 s (630/630 exact msolve enumeration agreement, 80/80 verified blind ECDLP); Weil-descended E(F_{p^3}) n=m=3 monolithic S_4 uses 0.1134x total (0.1782x peak, 0.3431x net wall) F4 cells vs chain (tree 1.1034x; A/A 1.0259x / 1.0000x); prime-field E(F_p) m=4 monolithic S_5 uses 301.36x MORE peak F4 cells than chain (tree 0.8555x); cold blind ECDLP at p=16381 is 6,363.5x slower in ops30 than cyclefree_pollard_rho and 43,725.1x slower than engineered_mitm [pcc:unverified]",
+          "value": 0.113419
+        }
+      ],
+      "problem": "prime-ecdlp-gag-contraction-topology",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.003318,
+      "latest": 0.003318,
+      "latest_derived": {},
+      "metric": "fp_m4_chain_over_mono_peak_f4_cells_ratio",
+      "points": [
+        {
+          "commit": "35ae1905cf71",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 24,
+          "record": "20261223T0453Z-gag-contraction-topology-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED): 710/710 runs in 60.075 s (630/630 exact msolve enumeration agreement, 80/80 verified blind ECDLP); Weil-descended E(F_{p^3}) n=m=3 monolithic S_4 uses 0.1134x total (0.1782x peak, 0.3431x net wall) F4 cells vs chain (tree 1.1034x; A/A 1.0259x / 1.0000x); prime-field E(F_p) m=4 monolithic S_5 uses 301.36x MORE peak F4 cells than chain (tree 0.8555x); cold blind ECDLP at p=16381 is 6,363.5x slower in ops30 than cyclefree_pollard_rho and 43,725.1x slower than engineered_mitm [pcc:unverified]",
+          "value": 0.003318
+        }
+      ],
+      "problem": "prime-ecdlp-gag-contraction-topology",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 630.0,
+      "latest": 630.0,
+      "latest_derived": {},
+      "metric": "msolve_enumeration_exact_matches",
+      "points": [
+        {
+          "commit": "35ae1905cf71",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 630,
+          "record": "20261223T0453Z-gag-contraction-topology-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED): 710/710 runs in 60.075 s (630/630 exact msolve enumeration agreement, 80/80 verified blind ECDLP); Weil-descended E(F_{p^3}) n=m=3 monolithic S_4 uses 0.1134x total (0.1782x peak, 0.3431x net wall) F4 cells vs chain (tree 1.1034x; A/A 1.0259x / 1.0000x); prime-field E(F_p) m=4 monolithic S_5 uses 301.36x MORE peak F4 cells than chain (tree 0.8555x); cold blind ECDLP at p=16381 is 6,363.5x slower in ops30 than cyclefree_pollard_rho and 43,725.1x slower than engineered_mitm [pcc:unverified]",
+          "value": 630.0
+        }
+      ],
+      "problem": "prime-ecdlp-gag-contraction-topology",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 192718347.25,
+      "latest": 192718347.25,
+      "latest_derived": {
+        "value_over_reference": 6363.491737
+      },
+      "metric": "p16381_best_gag_f4_blind_dlp_mean_ops30",
+      "points": [
+        {
+          "commit": "35ae1905cf71",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 6363.491737
+          },
+          "n": 4,
+          "record": "20261223T0453Z-gag-contraction-topology-20261223",
+          "reference": 30285.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED): 710/710 runs in 60.075 s (630/630 exact msolve enumeration agreement, 80/80 verified blind ECDLP); Weil-descended E(F_{p^3}) n=m=3 monolithic S_4 uses 0.1134x total (0.1782x peak, 0.3431x net wall) F4 cells vs chain (tree 1.1034x; A/A 1.0259x / 1.0000x); prime-field E(F_p) m=4 monolithic S_5 uses 301.36x MORE peak F4 cells than chain (tree 0.8555x); cold blind ECDLP at p=16381 is 6,363.5x slower in ops30 than cyclefree_pollard_rho and 43,725.1x slower than engineered_mitm [pcc:unverified]",
+          "value": 192718347.25
+        }
+      ],
+      "problem": "prime-ecdlp-gag-contraction-topology",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 60.075,
+      "latest": 60.075,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "35ae1905cf71",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 710,
+          "record": "20261223T0453Z-gag-contraction-topology-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED): 710/710 runs in 60.075 s (630/630 exact msolve enumeration agreement, 80/80 verified blind ECDLP); Weil-descended E(F_{p^3}) n=m=3 monolithic S_4 uses 0.1134x total (0.1782x peak, 0.3431x net wall) F4 cells vs chain (tree 1.1034x; A/A 1.0259x / 1.0000x); prime-field E(F_p) m=4 monolithic S_5 uses 301.36x MORE peak F4 cells than chain (tree 0.8555x); cold blind ECDLP at p=16381 is 6,363.5x slower in ops30 than cyclefree_pollard_rho and 43,725.1x slower than engineered_mitm [pcc:unverified]",
+          "value": 60.075
+        }
+      ],
+      "problem": "prime-ecdlp-gag-contraction-topology",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

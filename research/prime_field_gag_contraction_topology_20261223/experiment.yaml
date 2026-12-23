@@ -3,7 +3,7 @@ id: EXP-GAG-CONTRACTION-TOPOLOGY-001
 experiment_tag: GAG-CONTRACTION-TOPOLOGY-20261223
 version: 1
 title: "Graphical Algebraic Geometry presentation planning (chain vs balanced_tree vs monolithic S_4/S_5 Semaev diagram contractions) under measured msolve 0.11.0 F4 cost on E(F_p) (m=3, 4) and Weil-descended E(F_{p^3}) (n=m=3), plus cold blind ECDLP cost vs engineered_mitm and cyclefree_pollard_rho"
-status: running
+status: completed
 owner: antigravity
 created: "2026-12-23"
 tags:
@@ -178,3 +178,52 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED
+  falsifier_triggered: false
+  commit_1_freeze_sha: 9f55b16bc010fb116e38f70f9592d6096c6c54db
+  commit_2_implement_sha: 35ae1905cf716d0d84753f1d53b5462e71b3eaab
+  measurements_file: research/prime_field_gag_contraction_topology_20261223/results/measurements.json
+  measurements_sha256: 34deb6d980043c364a6de5144dc2add572a31feaaf5aaf7a16783909f6b6398a
+  benchrec_record: benchmarks/records/20261223T0453Z-gag-contraction-topology-20261223.json
+  otto_ledger: research/prime_field_gag_contraction_topology_20261223/otto_lab/ledger.jsonl
+  otto_entries: 18
+  lean_theorems: 36
+  lean_sorry_count: 0
+  summary_metrics:
+    total_msolve_runs: 630
+    total_enumeration_matches: 630
+    total_blind_dlp_runs: 80
+    total_blind_dlp_verified: 80
+    elapsed_s: 60.0746
+    peak_rss_kb: 6860
+    fp_m3_mono_over_chain_peak_cells_b4_b6_b8: [11.348, 2.751, 0.279]
+    fp_m4_chain_over_mono_peak_cells: 0.003318
+    fp_m4_mono_over_chain_peak_cells: 301.356
+    fp_m4_tree_over_chain_peak_cells: 0.855511
+    fp3_n3m3_mono_over_chain_total_cells: 0.113419
+    fp3_n3m3_tree_over_chain_total_cells: 1.103380
+    fp3_n3m3_chain_aa_over_chain_total_cells: 1.025938
+    fp3_n3m3_mono_aa_over_mono_total_cells: 1.000000
+    fp3_n3m3_mono_over_chain_peak_cells: 0.178230
+    fp3_n3m3_mono_over_chain_net_wall: 0.343086
+    p16381_chain_mean_ops30: 561101050.75
+    p16381_tree_mean_ops30: 632821103.50
+    p16381_mono_mean_ops30: 192718347.25
+    p16381_engineered_mitm_mean_ops30: 4407.50
+    p16381_cyclefree_rho_mean_ops30: 30285.00
+    p16381_best_gag_over_mitm_ops30: 43725.0930
+    p16381_best_gag_over_rho_ops30: 6363.4917
+  note: >-
+    All 710/710 deterministic runs (630 msolve 0.11.0 F4 runs + 80 cold blind ECDLP runs) completed in
+    60.075 s (peak RSS 6860 KiB) with 630/630 (100.0%) exact enumeration agreement and 80/80 (100.0%)
+    verified [x*]G == Q [pcc:unverified]. Frozen falsifier NOT triggered
+    (TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED): (1) on Weil-descended E(F_{p^3}) n=m=3 (30 planted
+    instances across p in {307, 1009, 4099}), monolithic S_4 uses 0.1134x total F4 matrix cells
+    ([0.1066x, 0.1140x], replicating the atlas 0.110x finding), 0.1782x peak cells, and 0.3431x net wall
+    time vs chain (tree 1.1034x; A/A 1.0259x / 1.0000x) [pcc:unverified]; (2) on prime-field E(F_p) m=4
+    (|B| in {3,4,5}), degree-32 Macaulay overflow inverts the ranking so monolithic S_5 uses 301.36x MORE
+    peak F4 cells than chain (tree/chain 0.8555x) [pcc:unverified]; (3) at p=16381, the fastest cold GAG
+    F4 ECDLP arm is 6,363.5x slower in ops30 than cyclefree_pollard_rho and 43,725.1x slower than
+    engineered_mitm [pcc:unverified].
