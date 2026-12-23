@@ -1,0 +1,166 @@
+{
+  "branch": "research/semaev-cp-evaluator-20261222",
+  "closed_utc": null,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "cd suite && RAYON_NUM_THREADS=1 cargo run --release --example semaev_cp_evaluator -- --panel all > ../research/semaev_cp_evaluator_20261222/results-all-r3.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T01:48:38+00:00",
+      "wall_s": 173.582
+    }
+  ],
+  "commit": "b441a5590ce59bbc0ba00ae329a2f598beb6ec43",
+  "commit_dirty": true,
+  "created_utc": "2026-12-23T01:48:32+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/semaev_cp_evaluator_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "operation-count-unisolated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0148Z-semaev-cp-evaluator-r3",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "cp_direct_ratio_max",
+      "note": "",
+      "reference": 0.9,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.433252427184466
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "cp_direct_ratio_min",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.995887362718563
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "exact_four_arm_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 21.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "enumeration_reduced_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "direct_charged_work_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4112654.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "cp_charged_work_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4129081.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "secant_charged_work_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 142229.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "f4_charged_work_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 45085116.0
+    }
+  ],
+  "problem": "ic:semaev-cp-evaluator-toys",
+  "raw": [
+    {
+      "bytes": 1632374,
+      "path": "research/semaev_cp_evaluator_20261222/results-all-r3.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/bd/bdfd6114e7c7dc2281c778798f0b38cbb8c107fa5b0b91cfbfb2163a7a6a1190",
+      "sha256": "bdfd6114e7c7dc2281c778798f0b38cbb8c107fa5b0b91cfbfb2163a7a6a1190",
+      "uploaded": false
+    },
+    {
+      "bytes": 17584,
+      "path": "research/semaev_cp_evaluator_20261222/analysis-summary-r3.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a8/a8f1c1ca5317dc686d4a044de87882cbc3185c1df5b6d99e46465ba986924cb5",
+      "sha256": "a8f1c1ca5317dc686d4a044de87882cbc3185c1df5b6d99e46465ba986924cb5",
+      "uploaded": false
+    },
+    {
+      "bytes": 2235,
+      "path": "research/semaev_cp_evaluator_20261222/HARDWARE.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8e/8e0b2322d430795075f7d26bd6da1a8216faa41ed76d788fd9834cbb19af7f50",
+      "sha256": "8e0b2322d430795075f7d26bd6da1a8216faa41ed76d788fd9834cbb19af7f50",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "semaev-cp-evaluator-r3",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}

@@ -32,6 +32,7 @@ fn main() {
         .expect("usage: semaev_cp_evaluator_analysis RESULTS SUMMARY SVG");
     let summary_path = args.next().expect("missing summary path");
     let svg_path = args.next().expect("missing SVG path");
+    let tables_path = args.next().expect("missing TABLES.md path");
     assert!(args.next().is_none());
     let bytes = fs::read(&input).unwrap();
     let source_sha256 = format!("{:x}", Sha256::digest(&bytes));
@@ -128,6 +129,54 @@ fn main() {
         serde_json::to_string_pretty(&summary).unwrap() + "\n",
     )
     .unwrap();
+
+    let mut tables = String::from(
+        "# Per-cell charged work and exactness\n\nAll values are cold charged work units from the frozen protocol. Ratios are candidate/baseline. [pcc:unverified]\n\n| Cell | Direct | CP | Secant | F4 | CP/direct | CP/secant | CP/F4 | CP/direct grid | Fast exact | F4 exact |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|:---:|:---:|\n",
+    );
+    for row in &rows {
+        let cell = row["cell"].as_str().unwrap();
+        let work = &row["charged_work"];
+        let ratios = &row["ratios"];
+        let fmt = |value: &Value| {
+            value
+                .as_f64()
+                .map_or("n/a".to_string(), |v| format!("{v:.6}"))
+        };
+        tables.push_str(&format!(
+            "| {cell} | {} | {} | {} | {} | {} | {} | {} | {}/{} | {} | {} |\n",
+            work["direct_grid"].as_u64().unwrap(),
+            work["cp_split"].as_u64().unwrap(),
+            work["secant_join"].as_u64().unwrap(),
+            work["expanded_f4"].as_u64().unwrap(),
+            fmt(&ratios["cp_over_direct"]),
+            fmt(&ratios["cp_over_secant"]),
+            fmt(&ratios["cp_over_f4"]),
+            row["cp_grid_cells"].as_u64().unwrap(),
+            row["direct_grid_cells"].as_u64().unwrap(),
+            row["fast_exact"].as_bool().unwrap(),
+            row["f4_exact"].as_bool().unwrap(),
+        ));
+    }
+    tables.push_str("\n# Logical retained memory\n\nThe frozen logical payload model is not process RSS. [pcc:unverified]\n\n| Cell | Direct bytes | CP bytes | Secant bytes | F4 bytes |\n|---|---:|---:|---:|---:|\n");
+    for row in &rows {
+        let memory = &row["logical_retained_bytes"];
+        tables.push_str(&format!(
+            "| {} | {} | {} | {} | {} |\n",
+            row["cell"].as_str().unwrap(),
+            memory["direct_grid"].as_u64().unwrap(),
+            memory["cp_split"].as_u64().unwrap(),
+            memory["secant_join"].as_u64().unwrap(),
+            memory["expanded_f4"].as_u64().unwrap(),
+        ));
+    }
+    tables.push_str("\n# Panel charged-work totals\n\n| Panel | Direct | CP | Secant | F4 |\n|---|---:|---:|---:|---:|\n");
+    for (panel, totals) in &panels {
+        tables.push_str(&format!(
+            "| {panel} | {} | {} | {} | {} |\n",
+            totals["direct_grid"], totals["cp_split"], totals["secant_join"], totals["expanded_f4"]
+        ));
+    }
+    fs::write(&tables_path, tables).unwrap();
 
     let width = 1200;
     let row_height = 30;
