@@ -1,0 +1,189 @@
+schema: crypto.experiment/v1
+id: EXP-LOSSY-DOUBLING-PROP-24B-001
+experiment_tag: LOSSY-DOUBLING-PROPAGATION-24B-20261223
+version: 1
+title: "Multi-step disjoint lossy doubling projection panel (16..24 bits, L in {1, 2, 3, 4, 6}), exact diagnosis of the 16-bit z = 16.9 one-step doubling anomaly, endpoint-only (G, Q) forward-backward scalar trellis belief propagation vs planted leaky side-channel hint control, and cold ECDLP cost vs cyclefree_pollard_rho"
+status: in_progress
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - lossy-object-propagation
+  - belief-propagation
+  - multi-step-doubling
+  - kummer-quotient-oversampling
+  - translation-doubling-rigidity
+  - markov-spectral-contraction
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-EXO-lossy-object-propagation
+  protocol: research/prime_field_lossy_doubling_prop_20261223/PROTOCOL.md
+  predictions: research/prime_field_lossy_doubling_prop_20261223/PREDICTIONS.md
+  seeds: research/prime_field_lossy_doubling_prop_20261223/SEEDS.json
+  results: research/prime_field_lossy_doubling_prop_20261223/REPORT.md
+  prior_evidence:
+    - docs/known-label-pair-index-20261029/ATLAS_INPUTS.json
+    - research/prime_field_tmd_bsgs_vs_rho_20261222/REPORT.md
+question:
+  summary: >-
+    Does any 4-bit lossy point projection h(P) in {x_msb4, x_lsb4, x_plus_y_msb4, xy_msb4,
+    dbl_slope_msb4, legendre_tuple} (or any of the 30 disjoint projection pairs) retain
+    statistically significant mutual information (z > 3.5 at 22 and 24 bits) across multi-step
+    doubling chains P -> [2^L]P (L in {4, 6}) once with-replacement canonical-y birthday
+    multiplicity and {+-1} Kummer duplication are removed, or enable endpoint-only (G, Q)
+    forward-backward trellis belief propagation to predict secret scalar bits of Q = [k]G above
+    50.0% (> 3.5 sigma at 20-24 bits) or beat cyclefree_pollard_rho — or do translation/doubling
+    quotient rigidity on Z/nZ and O(p)-wrap Kloosterman dispersion erase endpoint-only lossy
+    information to 0.000 bits while intermediate leaky 4-bit side-channel hints recover 100% of
+    scalars in < 1 ms?
+  questions:
+    - id: Q1
+      text: "Across 16, 18, 20, 22, 24 bits and L in {1, 2, 3, 4, 6}, what are the exact 16x16 mutual information, chi^2 / point-relabelling permutation z-scores, and transition singular values sigma_2(M^{(L)}) across all 36 self and disjoint projection pairs on Kummer-deduplicated curve points, and does the 4-arm ablation reproduce and explain the 2026-11-10 16-bit max z = 16.91 anomaly via with-replacement canonical-y / Kummer multiplicity N / M_eff vs row-shuffle null?"
+    - id: Q2
+      text: "Given public endpoints (G, Q) only for secret b-bit k, what is the forward-backward trellis belief propagation posterior bit bias Pr_BP[k_i == true_bit_i] - 0.50 (z-score vs 0.50) across all bit positions i = 0..b-1 across 16..24 bits?"
+    - id: Q3
+      text: "How does cold blind ECDLP search cost (ops30 = mul + sqr + 30*inv and wall ns/solve) compare across endpoint_bp_mitm_dlp, O(1)-memory cyclefree_pollard_rho, and the planted 4-bit intermediate side-channel hint control planted_sidechannel_bp_dlp across 16..24 bits?"
+  predictions:
+    - id: P1
+      about: [Q1, Q2]
+      text: "Falsifier NOT triggered: 0/36 projection pairs achieve z_perm > 3.5 (or z_chi2 > 3.5) at both 22 and 24 bits for L >= 4, and endpoint-only (G, Q) trellis BP achieves |z_bp| <= 3.5 around 50.0% (0.000 bits scalar leakage) across 20-24 bits."
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: "Both legacy_with_replacement_ec_dbl and with_replacement_random_bijection_ctrl reproduce z > 12 at 16 bits (and z ~ 16.9 on the exact p = 39119 replay cell), decaying ~4x per +2 bits (Theta(N/p)) to |z| < 2.8 at 20-24 bits, whereas Kummer deduplication + point-relabelling null collapses 16-bit z into |z| < 3.5 immediately; Z/nZ bounded-1-wrap positive control achieves MI ~ 2.0 bits (z > 300) at L = 1 and decays exponentially as 2^{-L} to 0 by L >= 4."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "endpoint_bp_mitm_dlp exhibits mean candidate rank quantile ~ 0.500 (zero pruning advantage) and loses strictly to cyclefree_pollard_rho in ops30 and wall_ns across 20-24 bits, whereas planted_sidechannel_bp_dlp recovers 100% of scalars [k]G == Q in < 1 ms (< 1,000 ops30) via 2*(1/16) = 1/8 subcritical branching."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-lossy-doubling-prop-20261223
+  frozen:
+    - path: research/prime_field_lossy_doubling_prop_20261223/PROTOCOL.md
+      sha256: f5875a068dccac324be544b90b93543eddb799e1fefc2934f77cf17c95ad3934
+    - path: research/prime_field_lossy_doubling_prop_20261223/PREDICTIONS.md
+      sha256: 24236ccd2554d30901a797959bdee6be67b9c127419f9e8f10a8599d4070fad7
+    - path: research/prime_field_lossy_doubling_prop_20261223/SEEDS.json
+      sha256: cfebcdbc11b00fe06461b4881ffb25db02e038f2e19d04f87c858f417e50ba19
+paths:
+  root: research/prime_field_lossy_doubling_prop_20261223
+  out: research/prime_field_lossy_doubling_prop_20261223/results
+matrix:
+  axes:
+    bits: [16, 18, 20, 22, 24]
+    L: [1, 2, 3, 4, 6]
+    projection:
+      - x_msb4
+      - x_lsb4
+      - x_plus_y_msb4
+      - xy_msb4
+      - dbl_slope_msb4
+      - legendre_tuple
+    arm:
+      - kummer_dedup_disjoint_panel
+      - legacy_with_replacement_ec_dbl
+      - with_replacement_random_bijection_ctrl
+      - zn_bounded_wrap_pos_ctrl
+      - endpoint_bp_bit_audit
+      - endpoint_bp_mitm_dlp
+      - cyclefree_pollard_rho
+      - planted_sidechannel_bp_dlp
+    stream: [A, A_prime]
+  id_template: "b{{bits}}-L{{L}}-{{projection}}-{{arm}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_lossy_doubling_prop_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_lossy_doubling_prop_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_lossy_doubling_prop_20261223/native/target/release/lossy_doubling_prop
+      - --out
+      - research/prime_field_lossy_doubling_prop_20261223/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_lossy_doubling_prop_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.025
+metrics:
+  - id: max-multistep-z-perm-22-24b
+    kind: derived
+    unit: z_score
+    description: "Maximum pooled point-relabelling permutation z-score across all 36 projection pairs jointly exceeding threshold at 22 and 24 bits for L in {4, 6}."
+    primary: true
+  - id: legacy-16b-oversampling-z
+    kind: derived
+    unit: z_score
+    description: "One-step 16-bit row-shuffle z-score under legacy with-replacement canonical-y sampling vs random-bijection control vs Kummer-deduplicated point-relabelling."
+    primary: true
+  - id: endpoint-bp-bit-accuracy-z-20-24b
+    kind: derived
+    unit: z_score
+    description: "Maximum binomial z-score above 50.0% bit prediction accuracy for endpoint-only (G, Q) forward-backward trellis belief propagation across 20, 22, 24 bits."
+    primary: true
+  - id: endpoint-bp-mitm-ops30-ratio-vs-rho
+    kind: derived
+    unit: ratio
+    description: "Ratio of mean cold ops30 (mul + sqr + 30*inv) for endpoint_bp_mitm_dlp divided by cyclefree_pollard_rho across 20-24 bits."
+    primary: true
+  - id: planted-sidechannel-bp-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Exact [k_hat]G == Q scalar recovery fraction and < 1 ms wall-time compliance when intermediate 4-bit x_msb4 tags are provided."
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-LOSSY-DOUBLING-OR-BP-LEAKAGE
+      about: [Q1, Q2, Q3]
+      when: "any projection pair achieves z_perm > 3.5 (or z_chi2 > 3.5) at BOTH 22 and 24 bits for L in {4, 6} OR endpoint_bp_bit_accuracy_z_20_24b > 3.5 OR endpoint_bp_mitm_dlp beats cyclefree_pollard_rho in pooled ops30 and wall_ns at 20-24 bits"
+      verdict: "falsifier-triggered (multi-step lossy doubling dependence or endpoint-only scalar trellis BP advantage discovered)"
+    - id: OBSTRUCTION-CONFIRMED-RIGIDITY-AND-SPECTRAL-MIXING
+      about: [Q1, Q2, Q3]
+      when: "0/36 pairs exceed z = 3.5 at both 22 and 24 bits for L >= 4, 16-bit z = 16.9 anomaly is reproduced by with-replacement multiplicity and eliminated by Kummer deduplication, |endpoint_bp_bit_accuracy_z_20_24b| <= 3.5, planted_sidechannel_bp_recovery_rate == 1.0 in < 1 ms, and endpoint_bp_mitm_ops30_ratio_vs_rho > 1.0 across 20-24 bits"
+      verdict: "obstruction-confirmed (16-bit z = 16.9 anomaly resolved as with-replacement canonical-y / Kummer birthday oversampling against a row-shuffle null; translation/doubling rigidity on Z/nZ and Theta(p) rational modular wrap erase multi-step lossy correlation and force 0.000 bits of endpoint-only (G, Q) trellis BP scalar signal, while planted intermediate 4-bit hints recover 100% of scalars in < 1 ms)"
+  invalidation:
+    - "Any blind ECDLP discrete logarithm verification failure [k_hat]G != Q across any of the 1,440 Panel 2b solves."
+    - "Failure of planted_sidechannel_bp_dlp to achieve 100% exact recovery in < 1 ms mean wall time."
+    - "Failure of zn_bounded_wrap_pos_ctrl to achieve z > 100 at L = 1."
+    - "Any non-zero sorry or non-standard axiom in lean/LossyDoublingPropagation.lean."
+  censoring:
+    - "Total measurement suite runtime exceeding 90 s."
+reporting:
+  results_file: research/prime_field_lossy_doubling_prop_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_lossy_doubling_prop_20261223/results/measurements.json
+    - research/prime_field_lossy_doubling_prop_20261223/REPORT.md
+    - research/prime_field_lossy_doubling_prop_20261223/REPORT.svg
+    - research/prime_field_lossy_doubling_prop_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
