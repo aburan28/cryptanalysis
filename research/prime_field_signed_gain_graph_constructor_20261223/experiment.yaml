@@ -1,0 +1,194 @@
+schema: crypto.experiment/v1
+id: EXP-SIGNED-GAIN-GRAPH-CONSTRUCTOR-001
+experiment_tag: PRIME-SIGNED-GAIN-GRAPH-CONSTRUCTOR-20261223
+version: 1
+title: "Prime-field signed {+1,-1} gain-graph known-label domain constructors (H(Z) product/remainder-tree pair index vs batched pair dictionary vs 4-seed cubic Prony moment base vs multi-target BSGS & Pollard rho across 12b..20b), ECDLP-IDEA-173 Zaslavsky coordinate gain-graph cycle-balance audit (48 curves, 12b..18b), and LEAD-ICE-relation-graph-rank-large-prime 2LP signed multigraph percolation vs configuration-model rewire null (16b..22b)"
+status: frozen
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - signed-gain-graph
+  - known-label-domain-constructor
+  - polynomial-remainder-tree
+  - cubic-prony-moments
+  - zaslavsky-cycle-balance
+  - two-large-prime-percolation
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-ICE-relation-graph-rank-large-prime
+  idea_refs:
+    - ECDLP-IDEA-173
+    - docs/known-label-next-leads-20261028/README.md
+    - docs/known-label-pair-index-20261029/README.md
+    - problems/known-label-thin-coordinate-construction.md
+  protocol: research/prime_field_signed_gain_graph_constructor_20261223/PROTOCOL.md
+  predictions: research/prime_field_signed_gain_graph_constructor_20261223/PREDICTIONS.md
+  seeds: research/prime_field_signed_gain_graph_constructor_20261223/SEEDS.json
+  results: research/prime_field_signed_gain_graph_constructor_20261223/REPORT.md
+  prior_evidence:
+    - cryptanalysis:docs/known-label-pair-index-20261029/PROTOCOL.md
+    - crypto-autoresearcher:ledger/evidence/EV-RELN-3c9a24.yaml
+question:
+  summary: >-
+    (1) Across a 5-prime ladder (12b..20b, 16 matched instances/rung across x^B = c multiplicative
+    cosets and x < B small-abscissa intervals after 100% calibration parity on E/F_{827}), do the
+    unbenchmarked known-label thin-domain constructors (poly_tree_signed_graph H(Z),
+    hash_pair_dict_signed_graph, cubic_prony_4seed) achieve lower charged ops30 and wall time than
+    reusable_multitarget_bsgs on complete-set labeling or cyclefree_pollard_rho on end-to-end blind
+    ECDLP? (2) Can partial elliptic-sum transition graphs carry a scalar-blind coordinate-only
+    Zaslavsky-balanced group gain over F_p, F_p^*, or PGL_2(F_p) across 48 prime-order curves
+    (12b..18b), or do non-logarithmic coordinate gains fail cycle balance at ~1 - 1/|Gamma|? (3) In
+    m = 5 3+2 MITM prime-field IC (16b..22b, |B| = round(p^{1/5}), |L| = round(p^{2/5})), do
+    elliptic 2LP signed multigraphs exhibit cycle-enrichment excess beyond a degree-preserving
+    configuration-model rewire null, or reduce whole-solve ops30 below 1lp_2core_ic and W=16
+    cyclefree_pollard_rho?
+  questions:
+    - id: Q1
+      text: "Across 80 matched thin-domain instances (12b..20b, x^B = c cosets and x < B intervals) and the F_{827} fixture, how do poly_tree_signed_graph, hash_pair_dict_signed_graph, cubic_prony_4seed, reusable_multitarget_bsgs, and cyclefree_pollard_rho compare in complete-set labeling ops30/wall_ns and end-to-end blind ECDLP ops30/wall_ns?"
+    - id: Q2
+      text: "Across 48 ordinary prime-order curves (12b..18b) with gcd(r, p(p^2 - 1)) = 1, what is the fundamental-cycle imbalance rate and switching-potential source recall of 5 coordinate-only gain families over (F_p, +), (F_p^*, *), and PGL_2(F_p) relative to the planted scalar-difference positive control?"
+    - id: Q3
+      text: "Across 16b..22b at |B| = round(p^{1/5}) and |L| = round(p^{2/5}) (m = 5 3+2 MITM), what is the elliptic 2LP signed multigraph cycle-rank and short-cycle z-score vs a 32-replicate configuration-model rewire null across delta in {0.20, 0.60, 1.10}, what is natural stopping delta_nat vs 1/4, and how does whole-solve 2LP gain-graph IC compare against 1LP 2-core IC and W=16 cyclefree_pollard_rho?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "At 20b (p = 1,048,681), poly_tree_signed_graph performs 0 index-build EC additions with 100% witness parity against hash_pair_dict_signed_graph yet costs > 5x more ops30 due to degree-n(n-1) polynomial arithmetic; both signed-graph constructors cost > 2x more complete-labeling ops30 than reusable_multitarget_bsgs, and all three constructors cost > 8x more E2E ECDLP ops30 than W=16 cyclefree_pollard_rho."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Across 48/48 prime-order curves (12b..18b), planted_scalar_diff_zmod_r achieves 0.0% cycle imbalance and 100.0% source inversion, whereas all 5 coordinate-only gain families fail Zaslavsky cycle balance (> 98.5% fundamental-cycle or relation-cycle imbalance rate)."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Across 16b..22b, elliptic 2LP signed multigraphs match the degree-preserving configuration-model rewire null (pooled |z| <= 2.5), natural stopping delta_nat stays strictly below 1/4, and both 2lp_gaingraph_ic and 2lp_supercritical_ic cost strictly more whole-solve ops30 than 1lp_2core_ic and > 15x more than cyclefree_pollard_rho at 22b."
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-signed-gain-graph-constructor-20261223
+  frozen:
+    - path: research/prime_field_signed_gain_graph_constructor_20261223/PROTOCOL.md
+      sha256: 91784d9c10a5b997b302f170d05faf1967fe93372199c07a6642a0caac5024ac
+    - path: research/prime_field_signed_gain_graph_constructor_20261223/PREDICTIONS.md
+      sha256: 2de9cd3f5a808da099f40fedef677c3acb98e50a7642a7f176d81fd69bc5d736
+    - path: research/prime_field_signed_gain_graph_constructor_20261223/SEEDS.json
+      sha256: 5217ffbf35655e3e0ce4f53d1c3df3a006eb9ec11c06a1c0c3883fcdee0124c1
+paths:
+  root: research/prime_field_signed_gain_graph_constructor_20261223
+  out: research/prime_field_signed_gain_graph_constructor_20261223/results
+matrix:
+  axes:
+    panel: [known_label_ladder, zaslavsky_gain_audit, lp2_percolation_and_ic]
+    bits: [12, 14, 16, 18, 20, 22]
+    arm:
+      - poly_tree_signed_graph
+      - hash_pair_dict_signed_graph
+      - cubic_prony_4seed
+      - reusable_multitarget_bsgs
+      - 1lp_2core_ic
+      - 2lp_gaingraph_ic
+      - 2lp_supercritical_ic
+      - cyclefree_pollard_rho
+    stream: [A, A_prime]
+  id_template: "{{panel}}-b{{bits}}-{{arm}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_signed_gain_graph_constructor_20261223/native/Cargo.toml]
+    timeout_s: 45
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_signed_gain_graph_constructor_20261223/lean, build]
+    timeout_s: 45
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_signed_gain_graph_constructor_20261223/native/target/release/signed_gain_graph_constructor
+      - --out
+      - research/prime_field_signed_gain_graph_constructor_20261223/results/measurements.json
+    timeout_s: 45
+    outputs:
+      - research/prime_field_signed_gain_graph_constructor_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0125
+metrics:
+  - id: p20b-poly-over-hash-e2e-ops30
+    kind: derived
+    unit: ratio
+    description: "Ratio of poly_tree_signed_graph mean E2E ops30 divided by hash_pair_dict_signed_graph mean E2E ops30 at 20b (p = 1,048,681)."
+    primary: true
+  - id: p20b-best-constructor-over-rho-ops30
+    kind: derived
+    unit: ratio
+    description: "Ratio of best known-label constructor mean E2E ops30 divided by W=16 cyclefree_pollard_rho mean ops30 at 20b (p = 1,048,681)."
+    primary: true
+  - id: p20b-best-graph-over-multibsgs-label-ops30
+    kind: derived
+    unit: ratio
+    description: "Ratio of best signed-graph constructor complete-set labeling mean ops30 divided by reusable_multitarget_bsgs complete-set labeling mean ops30 at 20b."
+    primary: true
+  - id: panel2-min-coord-gain-imbalance-rate
+    kind: counted
+    unit: ratio
+    description: "Minimum fundamental/relation-cycle imbalance rate observed across all 5 scalar-blind coordinate-only gain families over 48 prime-order curves (12b..18b)."
+    primary: true
+  - id: panel3-rewire-null-cycle-zscore
+    kind: derived
+    unit: count
+    description: "Pooled z-score of elliptic 2LP signed multigraph cycle rank relative to the 32-replicate degree-preserving configuration-model rewire null at supercritical delta = 0.60."
+    primary: true
+  - id: p22b-2lp-over-rho-ops30
+    kind: derived
+    unit: ratio
+    description: "Ratio of 2lp_gaingraph_ic mean whole-solve ops30 divided by W=16 cyclefree_pollard_rho mean ops30 at 22b (p = 4,195,441)."
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-ANY-GAIN-GRAPH-WIN-OR-ENRICHMENT
+      about: [Q1, Q2, Q3]
+      when: "p20b_best_constructor_over_rho_ops30 < 1.0 OR p20b_best_graph_over_multibsgs_label_ops30 < 1.0 OR panel2_min_coord_gain_imbalance_rate < 0.50 OR abs(panel3_rewire_null_cycle_zscore) > 2.5 OR p22b_2lp_over_rho_ops30 < 1.0"
+      verdict: "falsifier-triggered (sub-rho known-label constructor, balanced coordinate Zaslavsky gain, or non-random 2LP cycle enrichment discovered)"
+    - id: ALL-THREE-GAIN-GRAPH-OBSTRUCTIONS-CONFIRMED
+      about: [Q1, Q2, Q3]
+      when: "p20b_poly_over_hash_e2e_ops30 > 5.0 AND p20b_best_graph_over_multibsgs_label_ops30 > 2.0 AND p20b_best_constructor_over_rho_ops30 > 8.0 AND panel2_min_coord_gain_imbalance_rate > 0.985 AND abs(panel3_rewire_null_cycle_zscore) <= 2.5 AND p22b_2lp_over_rho_ops30 > 15.0"
+      verdict: "all-three-gain-graph-obstructions-confirmed (H(Z) remainder-tree witness parity holds with 0 index EC adds yet loses >5x to batched pair tables and >2x..8x+ to multi-target BSGS and Pollard rho; all 5 coordinate Zaslavsky gains fail cycle balance via the Hom(ZMod r, Gamma) obstruction; elliptic 2LP multigraphs show zero cycle excess over configuration-model rewiring and stay subcritical delta < 1/4 at whole-solve rank stopping)"
+  invalidation:
+    - "Any failure on the F_{827} (r = 823) calibration fixture or any witness mismatch between poly_tree_signed_graph and hash_pair_dict_signed_graph."
+    - "Any unverified [x*]P != Q or R_i != [u_i]P + [v_i]Q across Panel 1 (400 runs) or Panel 3B (128 runs)."
+    - "Any non-zero cycle imbalance on the Panel 2 planted_scalar_diff_zmod_r positive control."
+    - "Any non-zero sorry or non-standard axiom in lean/SignedGainGraph.lean."
+  censoring:
+    - "Total measurement suite runtime exceeding 45 s."
+reporting:
+  results_file: research/prime_field_signed_gain_graph_constructor_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_signed_gain_graph_constructor_20261223/results/measurements.json
+    - research/prime_field_signed_gain_graph_constructor_20261223/REPORT.md
+    - research/prime_field_signed_gain_graph_constructor_20261223/REPORT.svg
+    - research/prime_field_signed_gain_graph_constructor_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3.1-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
