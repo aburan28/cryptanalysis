@@ -12,6 +12,7 @@
 //! - `icx xedni-coordinate-control` — evaluate every nonzero scalar on a finite subgroup;
 //! - `icx xedni-relations` — decode verified relations from supplied lifts;
 //! - `icx xedni-rank-control` — compare lift availability and relation yield;
+//! - `icx mw-basis-completion` — test target-dependent rational lifts and known-log relation reductions;
 //! - `icx summation-gb` — compute a reduced S4 basis on an explicit grid;
 //! - `icx <curve>` — shorthand for `inspect`.
 //!
@@ -34,9 +35,10 @@ use serde_json::{json, Value};
 
 use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
 use crate::cryptanalysis::{
-    ic_engine, lie_coleman_gauge, prime_fp_m3_ir, prime_fp_trail_truth, prime_m3_pencil_ratchet,
-    prime_m4_ratchet, prime_qq_prym_relations, prime_relation_hilbert, prime_split_graph,
-    prime_split_graph_replay, torsion_miller_gauge, xedni, xedni_lift, xedni_solver,
+    ic_engine, lie_coleman_gauge, mw_basis_completion, prime_fp_m3_ir, prime_fp_trail_truth,
+    prime_m3_pencil_ratchet, prime_m4_ratchet, prime_qq_prym_relations, prime_relation_hilbert,
+    prime_split_graph, prime_split_graph_replay, torsion_miller_gauge, xedni, xedni_lift,
+    xedni_solver,
 };
 
 #[derive(Parser)]
@@ -86,6 +88,8 @@ enum Action {
     XedniSolve(XedniSolveArgs),
     /// Evaluate every nonzero target scalar with coordinate-only solver inputs.
     XedniCoordinateControl(XedniSolveArgs),
+    /// Complete target-dependent rational lifts with exact known-log relation reductions.
+    MwBasisCompletion(XedniSolveArgs),
     /// Screen signed relation sets for unexpected coordinate-level polynomial dependencies.
     PrimeRelationHilbert(PrimeRelationHilbertArgs),
     /// Test formal Lie/Coleman scalar ratios and free lift-correction gauge on every target.
@@ -613,6 +617,22 @@ fn xedni_relations_cmd(args: &XedniRelationsArgs) -> Result<Value, String> {
     }))
 }
 
+fn mw_basis_completion_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: mw_basis_completion::MwBasisConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = mw_basis_completion::evaluate_mw_basis_control(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "mw-basis-completion",
+        "status": "complete",
+        "scope": "bounded exact global-relation control with coordinate-only targets and full auxiliary-log rank; no general-recovery or performance claim",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
 fn prime_relation_hilbert_cmd(args: &PrimeRelationHilbertArgs) -> Result<Value, String> {
     let bytes =
         std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
@@ -856,6 +876,18 @@ fn display(report: &Value) {
                 r["relation_rank"],
                 r["verified"],
                 r["recovered_discrete_log"].as_str().unwrap_or("none"),
+            );
+        }
+        Some("mw-basis-completion") => {
+            let r = &report["result"];
+            println!(
+                "MW basis completion: targets={} forced={} residual_relations={} recoveries={} honest_positives={} errors={}",
+                r["targets_evaluated"],
+                r["forced_targets"],
+                r["certified_residual_relations"],
+                r["verified_recoveries"],
+                r["honest_positive_targets"],
+                r["errors"],
             );
         }
         Some("xedni-rank-control") => {
@@ -1211,6 +1243,7 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::XedniLift(a)) => xedni_lift_cmd(a),
         Some(Action::XedniSolve(a)) => xedni_solve_cmd(a),
         Some(Action::XedniCoordinateControl(a)) => xedni_coordinate_control_cmd(a),
+        Some(Action::MwBasisCompletion(a)) => mw_basis_completion_cmd(a),
         Some(Action::PrimeRelationHilbert(a)) => prime_relation_hilbert_cmd(a),
         Some(Action::LieColemanGauge(a)) => lie_coleman_gauge_cmd(a),
         Some(Action::TorsionMillerGauge(a)) => torsion_miller_gauge_cmd(a),

@@ -557,3 +557,24 @@ fn split_graph_fresh_and_verify_cli_expose_frozen_contracts() {
         .status
         .success());
 }
+
+#[test]
+fn mw_basis_completion_cli_preserves_coordinate_custody_and_replay() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/mw_basis_control_p7.json"
+    );
+    let v = run_json(&["mw-basis-completion", "--input", fixture]);
+    assert_eq!(v["operation"], "mw-basis-completion");
+    assert_eq!(v["result"]["coordinate_input_only"], true);
+    assert_eq!(v["result"]["targets_evaluated"], 12);
+    assert_eq!(v["result"]["forced_targets"], 2);
+    assert_eq!(v["result"]["errors"], 0, "{v}");
+    assert_eq!(v["result"]["complete"], true);
+    assert_eq!(v["result"]["all_recoveries_replayed"], true);
+    assert!(v["result"]["targets"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|row| row["evaluator_scalar"].is_string()));
+}

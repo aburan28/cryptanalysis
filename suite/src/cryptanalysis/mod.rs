@@ -318,6 +318,7 @@ pub mod weak_curves;
 pub mod weil_charts;
 pub mod wide_groebner;
 pub mod prime_relation_hilbert;
+pub mod mw_basis_completion;
 pub mod xedni;
 pub mod xedni_lift;
 pub mod xedni_solver;
