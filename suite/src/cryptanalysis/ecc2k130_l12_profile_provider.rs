@@ -3678,7 +3678,7 @@ mod tests {
     #[ignore = "expensive real N=1 box evaluation; run explicitly"]
     fn real_profile_factorized_prefix_oracle_matches_parallel_evaluator() {
         use crate::cryptanalysis::ecc2k130_l12_boxfactor::
-            evaluate_profile_box_f2m_factorized_parallel_with_inverse;
+            evaluate_profile_box_f2m_factorized_parallel;
 
         let cols = build_ecc2k130_real_columns().unwrap();
         let order = ecc2k130_profile_order().unwrap();
@@ -3724,12 +3724,17 @@ mod tests {
         assert!(oracle.prefix(PrefixShift::MinusE2, &BigUint::from(0u8)).is_zero());
 
         // Cross-check the oracle's N=1 value against the independent threaded
-        // factorized evaluator on the same digit box.
+        // factorized evaluator on the same digit box.  The oracle serves the
+        // TRUE-FIELD box sum (the star evaluator's delegation and hub path both
+        // use the genuine field inverse), so the reference is the true-field
+        // parallel evaluator `evaluate_profile_box_f2m_factorized_parallel`
+        // (no inverse bases), NOT the inverse-slot variant — the two quantities
+        // differ whenever some exponent difference is negative.
         let boxes = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
         assert_eq!(boxes.len(), 1);
-        let (val_parallel, nterms) = evaluate_profile_box_f2m_factorized_parallel_with_inverse(
+        let (val_parallel, nterms) = evaluate_profile_box_f2m_factorized_parallel(
             ctx, &oracle.provider, PrefixShift::Zero, &boxes[0],
-            &oracle.bases, &oracle.inverse_bases, 16,
+            &oracle.bases, 16,
         ).unwrap();
         assert_eq!(nterms, 344);
         let val_oracle = oracle.prefix(PrefixShift::Zero, &BigUint::from(1u8));

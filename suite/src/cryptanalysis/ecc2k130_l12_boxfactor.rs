@@ -288,12 +288,20 @@ pub fn factorized_packed_box_sum_f2m_with_inverse_bases(
     bases: &[F2mElement],
     inverse_bases: &[F2mElement],
 ) -> Result<F2mElement, String> {
+    // Lean `Expand`/Jet inverse-slot semantics: negative exponents use the
+    // supplied provider inverse slot (the guarded-family interpolation controls
+    // pin this quantity).
     factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
-        ctx, term, bases, Some(inverse_bases), &[],
+        ctx, term, bases, Some(inverse_bases), &[], true,
     )
 }
 
-/// Inverse-slot evaluator with explicitly fixed axes.
+/// Inverse-slot evaluator with explicitly fixed axes.  Used by the star
+/// evaluator's per-hub-value leaf evaluation, so it uses **true field
+/// semantics** for negative exponents: the baseline factorization's exponent
+/// addition law `base^{a+b} = base^a * base^b` requires the genuine field
+/// inverse (the provider's inverse slot is not one), which the hub-fixing
+/// baseline split relies on.
 pub fn factorized_packed_box_sum_f2m_with_fixed_and_inverse(
     ctx: F2Ctx<'_>,
     term: &PackedTerm,
@@ -302,7 +310,7 @@ pub fn factorized_packed_box_sum_f2m_with_fixed_and_inverse(
     fixed_override: &[(usize, i64)],
 ) -> Result<F2mElement, String> {
     factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
-        ctx, term, bases, Some(inverse_bases), fixed_override,
+        ctx, term, bases, Some(inverse_bases), fixed_override, false,
     )
 }
 
@@ -390,8 +398,52 @@ fn find_star_hub(
     None
 }
 
-/// Star-aware packed-term box sum in F_{2^m} (inverse-slot bases).  For a term
-/// whose coupling graph is a star — a single hub (digit) axis of length > 1
+/// Per-state contribution of one leaf component at hub value `d`, the building
+/// block of the factored hub-sum evaluator.  A connected component `comp` of
+/// free axes (after the hub is fixed) is assigned the state `y`: each component
+/// axis takes the value `low + y[k]` while every other free axis stays at the
+/// baseline `0`.  The contribution is `Π_rho base_rho^(e_rho(x) − e_rho(baseline_d))`.
+/// Because the hub value `d` appears identically in `x` and `baseline_d`, the
+/// hub self-quadratic, hub-linear and hub–length-1 cross terms cancel; the only
+/// `d`-dependent exponent term is the component–hub cross term
+/// `q[axis][hub]·(low+y)·d`, which is linear in `d`.  Hence the contribution is
+/// an exponential polynomial `K·R^d` in the hub offset — the structure the
+/// factored hub-sum evaluator exploits to iterate hub values with `O(1)` work
+/// per (component, state) instead of re-enumerating every component for every
+/// hub value.
+#[allow(clippy::too_many_arguments)]
+fn leaf_component_state_value_f2m(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    forms: &[&RationalQuadratic],
+    bases: &[F2mElement],
+    comp: &[usize],
+    y: &[i64],
+    hub: usize,
+    d: i64,
+) -> Result<F2mElement, String> {
+    let n = term.axes.len();
+    let mut baseline = vec![0i64; n];
+    for i in 0..n {
+        if term.axes[i].len == 1 {
+            baseline[i] = term.axes[i].low;
+        }
+    }
+    baseline[hub] = d;
+    let mut x = baseline.clone();
+    for (k, &axis) in comp.iter().enumerate() {
+        x[axis] = term.axes[axis].low + y[k];
+    }
+    let mut prod = ctx.one();
+    for (rho, f) in forms.iter().enumerate() {
+        let e = &eval_big(f, &x)? - &eval_big(f, &baseline)?;
+        prod = ctx.mul(&prod, &pow_f2m_signed(ctx, &bases[rho], &e)?);
+    }
+    Ok(prod)
+}
+
+/// Star-aware packed-term box sum in F_{2^m} (true-field semantics).  For a
+/// term whose coupling graph is a star — a single hub (digit) axis of length > 1
 /// joined to every leaf, so the joint component exceeds the enumeration cap
 /// (the `N > 1` digit-box case that [`factorized_packed_box_sum_f2m_with_inverse_bases`]
 /// rejects) — this evaluator sums over the hub axis instead of enumerating it
@@ -400,7 +452,25 @@ fn find_star_hub(
 /// terms) and evaluates the remaining leaf box, whose components are small and
 /// independent.  Characteristic-2 addition is order-independent, so the sum over
 /// `d` is exact.  Terms that already factor into small components (e.g. `N = 1`)
-/// are delegated to the plain factorized evaluator unchanged.
+/// are delegated to the plain factorized evaluator.
+///
+/// **Semantics.**  Both the hub path and the `!needs_star` delegation use TRUE
+/// FIELD semantics for negative exponents (the genuine multiplicative inverse of
+/// each base), NOT the provider inverse slot.  The hub-fixing baseline split and
+/// the linear-axis geometric peeling both rely on the exponent-addition law
+/// `base^{a+b} = base^a * base^b`, which holds only for the genuine field inverse
+/// (the provider inverse slot `guard(u^{-1})` is not the inverse of `guard(u)`:
+/// their product is `1 + K(u+u^{-1}) + K^2 ≠ 1`).  This makes the star evaluator
+/// — and the [`FactorizedRealPrefixOracle`](crate::cryptanalysis::ecc2k130_l12_profile_provider::FactorizedRealPrefixOracle)
+/// that serves it — a uniform true-field box sum across all `N`, which is the
+/// quantity the order/log bisection and the CRT/log-recovery layer consume.  The
+/// inverse-slot quantity (the Lean `Expand.Slot` guarded-ring polynomial
+/// evaluation, a different formal quantity) is served separately by
+/// [`factorized_packed_box_sum_f2m_with_inverse_bases`], used by the guarded-family
+/// interpolation/degree-recovery path and its controls.  The two agree on every
+/// point whose exponent differences are all nonnegative; see
+/// `real_profile_n1_inverse_slot_vs_true_field_discrimination` for the real-profile
+/// measurement.
 pub fn star_factorized_packed_box_sum_f2m_with_inverse_bases(
     ctx: F2Ctx<'_>,
     term: &PackedTerm,
@@ -409,13 +479,17 @@ pub fn star_factorized_packed_box_sum_f2m_with_inverse_bases(
 ) -> Result<F2mElement, String> {
     let forms = unit_forms(term);
     // If the plain factorization already has every enumerated component within
-    // the cap, use it unchanged (covers N = 1 and any already-small term).
+    // the cap, use it unchanged (covers N = 1 and any already-small term).  This
+    // is the true-field variant (empty fixed override), matching the hub path's
+    // semantics so the oracle is a uniform true-field box sum across all N.
     let needs_star = matches!(
         worst_component_volume(term, &forms, &[]),
         Some(w) if w > FACTORIZED_COMPONENT_VOLUME_CAP
     );
     if !needs_star {
-        return factorized_packed_box_sum_f2m_with_inverse_bases(ctx, term, bases, inverse_bases);
+        return factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+            ctx, term, bases, inverse_bases, &[],
+        );
     }
     let hub = find_star_hub(term, &forms)
         .ok_or_else(|| "star factorization: no axis decouples the box".to_string())?;
@@ -433,28 +507,38 @@ pub fn star_factorized_packed_box_sum_f2m_with_inverse_bases(
     Ok(total)
 }
 
+/// Evaluate `base^exp` in F_{2^m} with a selectable negative-exponent policy.
+///
+/// `use_inverse_slot = true` reproduces the original Lean `Expand`/Jet inverse-slot
+/// semantics: a negative exponent is evaluated with the supplied provider inverse
+/// slot `guard K (u^{-1})` rather than the scalar reciprocal of `u`.  This is the
+/// quantity the guarded-family interpolation controls check (they pin the Lean
+/// Jet K=1 shifted-polynomial evaluation), and the provider's inverse slot is NOT
+/// the multiplicative inverse of the positive slot (`guard(u)·guard(u^{-1}) =
+/// 1 + K(u+u^{-1}) + K^2 ≠ 1`, verified 146/146 on the real profile bases).
+///
+/// `use_inverse_slot = false` uses true field semantics: `pow_f2m_signed` reduces
+/// the exponent modulo the multiplicative group order `2^m - 1`, so a negative
+/// exponent becomes a genuine inverse power of the base.  This is required by the
+/// baseline factorization (base_factor times a component sum of exponent
+/// *differences*) and the linear-axis geometric series (const_contrib * ratio^j),
+/// which both rely on the exponent-addition law `base^{a+b} = base^a * base^b`;
+/// that law holds only for the genuine field inverse, so the inverse slot breaks
+/// it whenever a baseline exponent and an exponent difference have opposite signs
+/// (negative axis lows) — exactly the N>1 digit-box case the star evaluator serves.
 fn pow_f2m_signed_split(
     ctx: F2Ctx<'_>,
     base: &F2mElement,
-    _inverse: Option<&F2mElement>,
+    inverse: Option<&F2mElement>,
+    use_inverse_slot: bool,
     exp: &BigInt,
 ) -> Result<F2mElement, String> {
-    // The provider's inverse slot `guard K (u^{-1})` is NOT the multiplicative
-    // inverse of the guarded positive slot `guard K (u)`: their product is
-    // `1 + K*(u + u^{-1}) + K^2`, not `1` (verified 146/146 non-inverse on the
-    // real N=2 profile bases).  The baseline factorization (base_factor times a
-    // component sum of exponent *differences*) and the linear-axis geometric
-    // series (const_contrib * ratio^j) both rely on the exponent-addition law
-    // `base^{a+b} = base^a * base^b`, which holds only for the genuine field
-    // inverse.  With the inverse slot the law fails whenever a baseline exponent
-    // and an exponent difference have opposite signs (negative axis lows), which
-    // is exactly the N>1 digit-box case.  We therefore always use true field
-    // semantics: `pow_f2m_signed` reduces the exponent modulo the multiplicative
-    // group order `2^m - 1`, so negative exponents become genuine inverse powers
-    // of the base.  This also makes the N>1 star evaluator consistent with the
-    // N=1 oracle path, which passes no inverse bases and already uses this
-    // semantics.  The inverse-slot argument is kept for API compatibility only.
-    let _ = _inverse;
+    if use_inverse_slot && exp.sign() == num_bigint::Sign::Minus {
+        if let Some(inv) = inverse {
+            let pos = -exp;
+            return pow_f2m_signed(ctx, inv, &pos);
+        }
+    }
     pow_f2m_signed(ctx, base, exp)
 }
 
@@ -464,8 +548,10 @@ pub fn factorized_packed_box_sum_f2m_with_fixed(
     bases: &[F2mElement],
     fixed_override: &[(usize, i64)],
 ) -> Result<F2mElement, String> {
+    // No inverse bases supplied, so negative exponents already use true field
+    // semantics; the flag is irrelevant here.
     factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
-        ctx, term, bases, None, fixed_override,
+        ctx, term, bases, None, fixed_override, false,
     )
 }
 
@@ -475,6 +561,7 @@ fn factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
     bases: &[F2mElement],
     inverse_bases: Option<&[F2mElement]>,
     fixed_override: &[(usize, i64)],
+    use_inverse_slot: bool,
 ) -> Result<F2mElement, String> {
     let forms = unit_forms(term);
     if forms.len() != bases.len() { return Err("base/form count mismatch".into()); }
@@ -508,7 +595,7 @@ fn factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
     let mut base_factor = ctx.one();
     for (rho, f) in forms.iter().enumerate() {
         let e = eval_big(f, &baseline)?;
-        base_factor = ctx.mul(&base_factor, &pow_f2m_signed_split(ctx, &bases[rho], inverse_bases.map(|v| &v[rho]), &e)?);
+        base_factor = ctx.mul(&base_factor, &pow_f2m_signed_split(ctx, &bases[rho], inverse_bases.map(|v| &v[rho]), use_inverse_slot, &e)?);
         baseline_vals.push(e);
     }
     let free: Vec<usize> = (0..n).filter(|&i| !is_fixed[i]).collect();
@@ -553,11 +640,11 @@ fn factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
                 let e_low = &slope * BigInt::from(low);
                 const_contrib = ctx.mul(
                     &const_contrib,
-                    &pow_f2m_signed_split(ctx, &bases[rho], inverse_bases.map(|v| &v[rho]), &e_low)?,
+                    &pow_f2m_signed_split(ctx, &bases[rho], inverse_bases.map(|v| &v[rho]), use_inverse_slot, &e_low)?,
                 );
                 ratio = ctx.mul(
                     &ratio,
-                    &pow_f2m_signed_split(ctx, &bases[rho], inverse_bases.map(|v| &v[rho]), &slope)?,
+                    &pow_f2m_signed_split(ctx, &bases[rho], inverse_bases.map(|v| &v[rho]), use_inverse_slot, &slope)?,
                 );
             }
             let g = geom_sum_f2m(ctx, &ratio, len)?;
@@ -582,6 +669,7 @@ fn factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
                 ctx: F2Ctx<'_>,
                 bases: &[F2mElement],
                 inverse_bases: Option<&[F2mElement]>,
+                use_inverse_slot: bool,
                 x: &mut [i64],
                 sum: &mut F2mElement,
             ) -> Result<(), String> {
@@ -589,7 +677,7 @@ fn factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
                     let mut prod = ctx.one();
                     for (rho, f) in forms.iter().enumerate() {
                         let e = &eval_big(f, x)? - &baseline_vals[rho];
-                        prod = ctx.mul(&prod, &pow_f2m_signed_split(ctx, &bases[rho], inverse_bases.map(|v| &v[rho]), &e)?);
+                        prod = ctx.mul(&prod, &pow_f2m_signed_split(ctx, &bases[rho], inverse_bases.map(|v| &v[rho]), use_inverse_slot, &e)?);
                     }
                     *sum = ctx.add(sum, &prod);
                     return Ok(());
@@ -598,12 +686,12 @@ fn factorized_packed_box_sum_f2m_with_fixed_and_inverse_inner(
                 let ax = &term.axes[axis];
                 for j in 0..ax.len {
                     x[axis] = ax.low + j as i64;
-                    rec(k + 1, comp, term, forms, baseline_vals, ctx, bases, inverse_bases, x, sum)?;
+                    rec(k + 1, comp, term, forms, baseline_vals, ctx, bases, inverse_bases, use_inverse_slot, x, sum)?;
                 }
                 x[axis] = 0;
                 Ok(())
             }
-            rec(0, &comp, term, &forms, &baseline_vals, ctx, bases, inverse_bases, &mut x, &mut comp_sum)?;
+            rec(0, &comp, term, &forms, &baseline_vals, ctx, bases, inverse_bases, use_inverse_slot, &mut x, &mut comp_sum)?;
             comp_sum
         };
         total = ctx.mul(&total, &comp_sum);
@@ -985,6 +1073,43 @@ mod tests {
             }
         }
         assert_eq!(star, direct);
+    }
+
+    #[test]
+    fn leaf_component_state_value_is_exponential_polynomial_in_hub() {
+        // Structure check for the factored hub-sum evaluator: with the hub
+        // (axis 0) fixed, the per-state contribution of a leaf component is
+        // K·R^d in the hub value d, because the only d-dependent exponent term
+        // is the component-hub cross term (linear in d).  On the synthetic star
+        // term (exponent z0*z1, base_0) the leaf state l contributes
+        // base_0^{d*l}, so the helper must equal base_0^{d*l} and the
+        // hub-to-hub ratio must be the constant R = base_0^l.
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let (bases, _inv) = star_test_bases(ctx);
+        let term = synthetic_hub_term(4, 3);
+        let forms = unit_forms(&term);
+        let comp = vec![1usize]; // leaf axis
+        let b0 = &bases[0];
+        let mut prev: Option<F2mElement> = None;
+        let mut ratio: Option<F2mElement> = None;
+        for d in 0..3i64 {
+            let got = leaf_component_state_value_f2m(
+                ctx, &term, &forms, &bases, &comp, &[1], 0, d,
+            ).unwrap();
+            // Direct reference for this term: leaf state l=1 gives base_0^{d}.
+            let expected = ctx.pow(b0, &BigUint::from(d as u64));
+            assert_eq!(got, expected, "per-state contribution mismatch at d={d}");
+            if let Some(p) = &prev {
+                let r = ctx.mul(&got, &ctx.inv(p));
+                match &ratio {
+                    None => ratio = Some(r),
+                    Some(rr) => assert_eq!(r, *rr, "hub-to-hub ratio not constant"),
+                }
+            }
+            prev = Some(got);
+        }
+        assert!(ratio.is_some(), "need at least two hub values");
     }
 
     #[test]
@@ -1603,7 +1728,7 @@ mod tests {
                 let mut prod = ctx.one();
                 for (rho, f) in forms.iter().enumerate() {
                     let e = eval_big(f, x).unwrap();
-                    prod = ctx.mul(&prod, &pow_f2m_signed_split(ctx, &bases[rho], Some(&inv[rho]), &e).unwrap());
+                    prod = ctx.mul(&prod, &pow_f2m_signed_split(ctx, &bases[rho], Some(&inv[rho]), true, &e).unwrap());
                 }
                 *acc = ctx.add(acc, &prod);
                 return;
@@ -2497,7 +2622,7 @@ mod tests {
                     let e = eval_big(f, x)?;
                     prod = ctx.mul(
                         &prod,
-                        &pow_f2m_signed_split(ctx, &bases[rho], Some(&inverse_bases[rho]), &e)?,
+                        &pow_f2m_signed_split(ctx, &bases[rho], Some(&inverse_bases[rho]), false, &e)?,
                     );
                 }
                 *total = ctx.add(total, &prod);
@@ -2633,7 +2758,7 @@ mod tests {
         for (rho, f) in forms.iter().enumerate() {
             let e = eval_big(f, &baseline).expect("baseline eval");
             base_factor = ctx.mul(&base_factor, &pow_f2m_signed_split(
-                ctx, &bases[rho], Some(&inverse_bases[rho]), &e,
+                ctx, &bases[rho], Some(&inverse_bases[rho]), false, &e,
             ).expect("baseline pow"));
             baseline_vals.push(e);
         }
@@ -2655,7 +2780,7 @@ mod tests {
                         for (rho, f) in forms.iter().enumerate() {
                             let e = &eval_big(f, &x).expect("leaf eval") - &baseline_vals[rho];
                             prod = ctx.mul(&prod, &pow_f2m_signed_split(
-                                ctx, &bases[rho], Some(&inverse_bases[rho]), &e,
+                                ctx, &bases[rho], Some(&inverse_bases[rho]), false, &e,
                             ).expect("leaf pow"));
                         }
                         comp_sum = ctx.add(&comp_sum, &prod);
@@ -2669,6 +2794,128 @@ mod tests {
         eprintln!("DECOMP product   ={product:?}");
         eprintln!("DECOMP product==brute:{} product==plain:{}",
             product == red_bf, product == red_plain);
+    }
+
+    /// Discrimination probe: do the real N=1 packed terms distinguish the
+    /// inverse-slot (Lean `Expand.Slot`) box-sum semantics from true-field
+    /// semantics?  The two agree on every point whose exponent differences are
+    /// all nonnegative, and differ exactly when some exponent difference is
+    /// negative while the provider inverse slot is not the multiplicative
+    /// inverse of the positive slot (verified 146/146 non-inverse on the real
+    /// profile bases).  For each real N=1 term (both prefix shifts) the term is
+    /// evaluated under both semantics:
+    ///   - inverse slot: `factorized_packed_box_sum_f2m_with_inverse_bases`
+    ///     (the quantity the guarded-family interpolation controls pin, and the
+    ///     `packed_family_branch_box_values` degree-recovery path uses);
+    ///   - true field: `factorized_packed_box_sum_f2m_with_fixed_and_inverse`
+    ///     with an empty fixed override (the baseline-split addition law and the
+    ///     geometric peeling require the genuine field inverse, so this is the
+    ///     production box sum the prefix oracle must serve).
+    /// The count of differing terms is the evidence for whether the two layers
+    /// (interpolation vs prefix oracle) are genuinely different quantities on
+    /// the real profile, and whether the star evaluator's `!needs_star`
+    /// delegation (inverse slot) and its hub path (true field) are observationally
+    /// distinct at N=1.
+    #[test]
+    #[ignore = "diagnostic; run explicitly"]
+    fn real_profile_n1_inverse_slot_vs_true_field_discrimination() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, build_family_chart_data, ecc2k130_profile_order,
+            family_profile_bases_at_node_with_inverse,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_solve::{
+            AnchorTarget, solve_anchor_series,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::{
+            build_ecc2k130_real_columns, public_curve_and_target,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2;
+        use num_bigint::BigUint;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let (curve, p0, q0) = public_curve_and_target();
+        let data = build_family_chart_data(ctx, &curve, &p0, &q0, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let bits = vec![false; cols.s0 - 1];
+        let mut enet = Ecc2k130Net2::new(&curve, p0, q0);
+        let mut node = F2mElement::from_biguint(&BigUint::from(2u8), ctx.m);
+        let mut pair = family_profile_bases_at_node_with_inverse(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+        ).unwrap();
+        let mut tries = 0u64;
+        while (pair.0.iter().any(|b| b.is_zero()) || pair.1.iter().any(|b| b.is_zero()))
+            && tries < 32
+        {
+            tries += 1;
+            node = F2mElement::from_biguint(&BigUint::from(tries + 2), ctx.m);
+            pair = family_profile_bases_at_node_with_inverse(
+                ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+            ).unwrap();
+        }
+        assert!(!pair.0.iter().any(|b| b.is_zero()));
+        let bases = pair.0;
+        let inverse_bases = pair.1;
+
+        let mut scanned = 0usize;
+        let mut first_discriminating: Option<(PrefixShift, usize)> = None;
+        let mut cap = 0usize;
+        'outer: for shift in [PrefixShift::Zero, PrefixShift::MinusE2] {
+            let boxes = partition_digit_boxes(
+                &BigUint::from(1u8), cols.b, cols.d as usize,
+            ).unwrap();
+            assert_eq!(boxes.len(), 1);
+            let terms = provider.packed_terms_for_box(shift, &boxes[0]).unwrap();
+            for (idx, t) in terms.iter().enumerate() {
+                scanned += 1;
+                cap += 1;
+                if scanned % 10 == 0 {
+                    eprintln!("  ...scanned {scanned} N=1 terms (cap {cap})");
+                }
+                let v_inv = factorized_packed_box_sum_f2m_with_inverse_bases(
+                    ctx, t, &bases, &inverse_bases,
+                ).expect("inverse-slot N=1 evaluation failed");
+                let v_true = factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+                    ctx, t, &bases, &inverse_bases, &[],
+                ).expect("true-field N=1 evaluation failed");
+                if v_inv != v_true {
+                    first_discriminating = Some((shift, idx));
+                    eprintln!(
+                        "DISCRIMINATES: first differing term at shift={shift:?} index={idx} \
+                         (after {scanned} scans)",
+                    );
+                    break 'outer;
+                }
+                // Bound the no-discrimination scan so the probe stays cheap; a
+                // clean prefix is sample evidence, and the uniform-semantics
+                // requirement (search_order_from_prefix compares S(N) to S(1))
+                // holds independently of whether the real terms happen to differ.
+                if scanned >= 120 {
+                    eprintln!("scan cap reached ({scanned} terms) with no discrimination");
+                    break 'outer;
+                }
+            }
+        }
+        match first_discriminating {
+            Some((shift, idx)) => eprintln!(
+                "N=1 semantics discrimination: inverse-slot != true-field at \
+                 shift={shift:?} index={idx} ({scanned} scanned)",
+            ),
+            None => eprintln!(
+                "N=1 semantics discrimination: no difference in first {scanned} terms \
+                 (scan capped)",
+            ),
+        }
     }
 
     /// Real-profile N>1 star-evaluator acceptance check (both prefix shifts).
@@ -2743,14 +2990,19 @@ mod tests {
         let inverse_bases = pair.1;
 
         for shift in [PrefixShift::Zero, PrefixShift::MinusE2] {
-            // N=1 reference: plain factorized evaluation of the N=1 box.
+            // N=1 reference: plain factorized evaluation of the N=1 box under
+            // the SAME true-field semantics the star evaluator's hub path uses
+            // for the N=2 hub-0 slice below (the baseline-split addition law and
+            // the geometric peeling require the genuine field inverse).  Using
+            // the inverse-slot evaluator here would compare two different
+            // quantities whenever some exponent difference is negative.
             let boxes1 = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
             assert_eq!(boxes1.len(), 1);
             let terms1 = provider.packed_terms_for_box(shift, &boxes1[0]).unwrap();
             let mut v1 = ctx.zero();
             for t in &terms1 {
-                let v = factorized_packed_box_sum_f2m_with_inverse_bases(
-                    ctx, t, &bases, &inverse_bases,
+                let v = factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+                    ctx, t, &bases, &inverse_bases, &[],
                 ).expect("N=1 term evaluation failed");
                 v1 = ctx.add(&v1, &v);
             }
