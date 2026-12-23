@@ -231,7 +231,7 @@ A certified MW basis requires more than this instrument provides:
    `[pcc:unverified]`
 
 The bounded rational-`x` box and coefficient-bounded LLL search cannot prove relation absence. Zero non-forced
-recovery is limited to the exact synthetic inputs and bounds. The 48/49 unevaluated F67 targets in the final runs remain resource-blocked,
+recovery is limited to the exact synthetic inputs and bounds. The 47 unevaluated F67 targets in the final runs remain resource-blocked,
 and a complete certified MW basis remains unavailable. `[pcc:unverified]`
 
 ## Sources and graphs

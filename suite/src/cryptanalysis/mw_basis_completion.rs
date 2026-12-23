@@ -125,7 +125,10 @@ impl MwInvocation {
 
     fn check(&self, work: &MwWork, extra_operations: u64) -> Result<(), String> {
         let operations = self.completed_work.charged_ops() + work.charged_ops() + extra_operations;
-        if operations > self.max_operations || self.started.elapsed() >= self.max_elapsed {
+        if self.max_operations == 0
+            || operations > self.max_operations
+            || self.started.elapsed() >= self.max_elapsed
+        {
             return Err(format!(
                 "resource limit exceeded: operations={operations}, elapsed_ms={}",
                 self.started.elapsed().as_millis()
@@ -1948,6 +1951,13 @@ mod tests {
 
         invocation = test_invocation();
         invocation.max_operations = 0;
+        assert!(exact_rref(
+            vec![vec![BigRational::one()]],
+            1,
+            &mut MwWork::default(),
+            &invocation,
+        )
+        .is_err());
         invocation.completed_work = MwWork {
             source_group_ops: 1,
             ..MwWork::default()
