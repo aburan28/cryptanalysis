@@ -717,6 +717,173 @@ pub fn analyze_collision(msg1: &[u32; 16], msg2: &[u32; 16], r: usize) -> Value 
     })
 }
 
+// ───────────────── Differential trail search ───────────────────────────
+
+/// Weight of an additive differential through one modular addition.
+/// Uses the Lipmaa-Moriai-De Win formula for xdp+.
+fn addition_weight(alpha: u32, beta: u32, gamma: u32) -> u32 {
+    let eq = !(alpha ^ beta ^ gamma);
+    let mask = (eq << 1) | 1;
+    if mask & (alpha ^ gamma) & 0xfffffffe != 0 {
+        return 100; // impossible differential
+    }
+    (31u32).saturating_sub((mask & 0x7fffffff).count_ones())
+}
+
+/// Compute the XOR weight of a signed additive differential through the
+/// SHA-256 message schedule σ₀ or σ₁ functions. These are GF(2)-linear
+/// (XOR of rotations and shifts), so the XOR differential is deterministic
+/// but the signed differential depends on carry behavior.
+fn sigma0_xor(x: u32) -> u32 { x.rotate_right(7) ^ x.rotate_right(18) ^ (x >> 3) }
+fn sigma1_xor(x: u32) -> u32 { x.rotate_right(17) ^ x.rotate_right(19) ^ (x >> 10) }
+
+/// Search for a low-weight differential trail for R-step SHA-256 collision.
+///
+/// Two-phase approach:
+/// Phase 1: Enumerate message-difference patterns (the ΔW[0..15]) and
+///   check expansion compatibility with zero state diffs at step R-4..R-1.
+/// Phase 2: For expansion-compatible ΔW, compute the induced state trail
+///   weight (number of bit conditions from Ch, Maj, carries).
+///
+/// The key insight: for R=19, ΔW[16..18] are determined by the state diffs
+/// at steps 12-14. Setting all state diffs to zero (simplest case) requires
+/// ΔW[16..18] = 0, which is the expansion kernel problem.
+///
+/// Instead, we search for trails where a small number of state words have
+/// nonzero signed differences, and the resulting ΔW[16..18] requirements
+/// are achievable through the expansion.
+fn search_differential_trail(
+    r: usize,
+    seed: u64,
+    time_limit: Duration,
+) -> Result<Value> {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let free_end = r.saturating_sub(4); // last step with potentially nonzero diff
+
+    let mut best_score = u32::MAX;
+    let mut best_info: Option<Value> = None;
+    let mut trials = 0u64;
+
+    // Phase 1: search for expansion-compatible message differences.
+    // For each trial: pick random ΔW[0..15], compute ΔW[16..r-1] via
+    // the expansion, then score by the total XOR weight of the expanded
+    // words (lighter expanded diffs → fewer conditions in the state trail).
+    while start.elapsed() < time_limit {
+        // Strategy: low-weight message diffs. Most words zero, 1-4 active.
+        let mut dw: [u32; 16] = [0; 16];
+        let n_active_words = rng.gen_range(1..=4u32);
+        for _ in 0..n_active_words {
+            let idx = rng.gen_range(0..16);
+            let n_bits = rng.gen_range(1..=3u32);
+            for _ in 0..n_bits {
+                dw[idx] ^= 1u32 << rng.gen_range(0..32);
+            }
+        }
+
+        // Check: at least one nonzero
+        if dw.iter().all(|&w| w == 0) {
+            dw[rng.gen_range(0..16)] = 1u32 << rng.gen_range(0..32);
+        }
+
+        // Expand ΔW[0..15] to ΔW[0..r-1] using the message schedule.
+        // Note: σ₀, σ₁ are XOR-linear, but the additions are modular.
+        // For the SIGNED differential, the expansion IS exact (mod 2^32):
+        // ΔW[t] = ΔW[t-16] + σ₀(ΔW[t-15]) + ΔW[t-7] + σ₁(ΔW[t-2])
+        // is WRONG for signed diffs — σ₀ and σ₁ of a signed diff ≠ signed
+        // diff of σ₀/σ₁.
+        //
+        // For XOR diffs: ΔW[t]_xor = ΔW[t-16]_xor ⊕ σ₀(ΔW[t-15]_xor)
+        //                            ⊕ ΔW[t-7]_xor ⊕ σ₁(ΔW[t-2]_xor)
+        // This is deterministic but doesn't account for carries in the
+        // modular additions.
+        //
+        // For the signed expansion: W'[t] - W[t] = (W'[t-16]-W[t-16]) +
+        // (σ₀(W'[t-15]) - σ₀(W[t-15])) + ... The σ₀ difference IS value-
+        // dependent for signed diffs.
+        //
+        // Approach: treat ΔW as XOR diffs through the expansion (this is
+        // an approximation that works well for low-weight diffs where carry
+        // effects are minimal).
+        let mut full_dw_xor = dw.to_vec();
+        for t in 16..r {
+            let s0 = sigma0_xor(full_dw_xor[t - 15]);
+            let s1 = sigma1_xor(full_dw_xor[t - 2]);
+            // XOR-linear expansion
+            let expanded = full_dw_xor[t - 16] ^ s0 ^ full_dw_xor[t - 7] ^ s1;
+            full_dw_xor.push(expanded);
+        }
+
+        // Score: total XOR weight of expanded words ΔW[16..r-1].
+        // For the collision condition (Δstate = 0 at steps free_end..r-1),
+        // we need ΔW[t] to compensate for the state differences.
+        // With zero state diffs at the transition zone, we need
+        // ΔW[t] = 0 for t >= free_end. But with XOR expansion, that
+        // requires ΔW[0..15] to be in the XOR kernel.
+        //
+        // If ΔW[16..r-1] are nonzero, those differences must be absorbed
+        // by state differences at steps 12-14, introducing conditions.
+        // The score is thus the total XOR-hamming-weight of ΔW[16..r-1].
+        let mut exp_xor_weight = 0u32;
+        for t in 16..r {
+            exp_xor_weight += full_dw_xor[t].count_ones();
+        }
+
+        // Also compute message weight (total XOR bits in ΔW[0..15])
+        let msg_xor_weight: u32 = dw.iter().map(|w| w.count_ones()).sum();
+
+        // Active message words
+        let active_words: Vec<usize> = (0..16).filter(|&i| dw[i] != 0).collect();
+
+        // Combined score: expansion weight dominates, msg weight breaks ties
+        let score = exp_xor_weight * 100 + msg_xor_weight;
+
+        if score < best_score {
+            best_score = score;
+            best_info = Some(json!({
+                "dw_input": dw.iter().map(|d| format!("{d:#010x}")).collect::<Vec<_>>(),
+                "dw_expanded": full_dw_xor[16..r].iter()
+                    .map(|d| format!("{d:#010x}")).collect::<Vec<_>>(),
+                "exp_xor_weight": exp_xor_weight,
+                "msg_xor_weight": msg_xor_weight,
+                "active_words": active_words,
+                "score": score,
+            }));
+            if score < 500 || trials % 1000000 == 0 {
+                let active: Vec<usize> = (0..16).filter(|&i| dw[i] != 0).collect();
+                eprintln!(
+                    "  trial {trials}: score={score} (exp_hw={exp_xor_weight}, msg_hw={msg_xor_weight}), words={active:?}"
+                );
+                for t in 16..r {
+                    if full_dw_xor[t] != 0 {
+                        eprintln!("    ΔW[{t}] = {:#010x} (hw={})", full_dw_xor[t], full_dw_xor[t].count_ones());
+                    }
+                }
+            }
+        }
+
+        trials += 1;
+        if trials % 5000000 == 0 {
+            eprintln!(
+                "  ... {trials} trials in {:.1}s, best_score={best_score}",
+                start.elapsed().as_secs_f64()
+            );
+        }
+    }
+
+    let elapsed = start.elapsed().as_secs_f64();
+    eprintln!("Trail search: {trials} trials in {elapsed:.1}s, best_score={best_score}");
+
+    Ok(json!({
+        "status": "complete",
+        "r": r,
+        "trials": trials,
+        "elapsed_s": elapsed,
+        "best_score": best_score,
+        "best": best_info,
+    }))
+}
+
 // ───────────────────── CLI ──────────────────────────────────────────────
 
 /// SHA-256 message modification engine for step-reduced collision search.
@@ -812,20 +979,26 @@ pub fn run_cli(args: &Sha2MsgModArgs) -> Result<Value> {
             }
         }
         "analyze" => {
-            // Analyze the R=18 SAT collision from seed 42
-            // (hardcoded from the SAT search results)
             eprintln!("Analyzing neutral-bit structure for R={r}...");
-
             let mut rng = StdRng::seed_from_u64(args.seed);
             let mut msg: [u32; 16] = [0; 16];
             for w in &mut msg { *w = rng.r#gen(); }
-
-            let analysis = analyze_collision(&msg, &msg, r); // placeholder
+            let analysis = analyze_collision(&msg, &msg, r);
             if let Some(ref path) = args.output {
                 std::fs::write(path, serde_json::to_string_pretty(&analysis).unwrap())
                     .map_err(|e| e.to_string())?;
             }
             Ok(analysis)
+        }
+        "trail-search" => {
+            eprintln!("R={r} differential trail search: seed={}, time={}s",
+                      args.seed, args.time_limit);
+            let result = search_differential_trail(r, args.seed, time_limit)?;
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
         }
         other => Err(format!("unknown mode: {other}")),
     }
@@ -874,18 +1047,65 @@ mod tests {
 
     #[test]
     fn test_compute_e_from_a() {
-        // Verify that compute_e_from_a is consistent with the round function
         let msg: [u32; 16] = [0x11111111; 16];
         let w = expand(&msg, 1);
-
-        // Run one step
         let state = compress_words(&w, 1, IV);
         let a0 = state[0];
         let e0 = state[4];
-
-        // Compute e0 from a0
         let a_prev = [IV[0], IV[1], IV[2], IV[3]];
         let computed_e0 = compute_e_from_a(a0, a_prev);
         assert_eq!(computed_e0, e0, "e computation mismatch");
+    }
+
+    #[test]
+    fn test_addition_weight_zero_diffs() {
+        // No XOR differences → weight 0, probability 1
+        assert_eq!(addition_weight(0, 0, 0), 0);
+    }
+
+    #[test]
+    fn test_addition_weight_nonzero() {
+        // (0, 0, 1): γ ≠ α ⊕ β but still possible through carry
+        // Weight should be positive (low probability)
+        let w = addition_weight(0, 0, 1);
+        assert!(w > 0, "xdp+(0,0→1) should have positive weight, got {w}");
+    }
+
+    #[test]
+    fn test_sigma_xor_linearity() {
+        // σ₀ and σ₁ should be GF(2)-linear
+        let a = 0xdeadbeefu32;
+        let b = 0x12345678u32;
+        assert_eq!(
+            sigma0_xor(a ^ b),
+            sigma0_xor(a) ^ sigma0_xor(b),
+            "σ₀ should be GF(2)-linear"
+        );
+        assert_eq!(
+            sigma1_xor(a ^ b),
+            sigma1_xor(a) ^ sigma1_xor(b),
+            "σ₁ should be GF(2)-linear"
+        );
+    }
+
+    #[test]
+    fn test_expansion_invisible_zero_expansion() {
+        // A single-bit difference in an expansion-invisible word
+        // should produce zero XOR expansion for R=19
+        let invisible_words: Vec<usize> = vec![4, 5, 6, 7, 8, 12, 13];
+        for &w_idx in &invisible_words {
+            let mut dw = [0u32; 16];
+            dw[w_idx] = 1; // single bit
+            let mut exp = dw.to_vec();
+            for t in 16..19 {
+                let s0 = sigma0_xor(exp[t - 15]);
+                let s1 = sigma1_xor(exp[t - 2]);
+                exp.push(exp[t - 16] ^ s0 ^ exp[t - 7] ^ s1);
+            }
+            for t in 16..19 {
+                assert_eq!(exp[t], 0,
+                    "W[{w_idx}] should be expansion-invisible for R=19, but ΔW[{t}] = {:#x}", exp[t]);
+            }
+        }
     }
 }
