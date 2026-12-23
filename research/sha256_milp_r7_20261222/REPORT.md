@@ -546,25 +546,63 @@ out a ratio-driven phase transition. The hardness jump is structural: the
 message expansion at steps 16-18 creates nonlinear dependencies that the
 solver cannot decompose by learned-clause propagation alone.
 
+### R=18 collision extension analysis
+
+The R=18 collision (seed=42, 108s) uses ALL 16 message words with heavy
+additive differences (hw 14-20 per word). The state differences converge:
+Δa → 0 from step 11 onward, Δe → 0 from step 15 onward, giving the
+R=18 collision at steps 15-18.
+
+Extending to R=19 requires W[18] = σ₁(W[16]) + W[11] + σ₀(W[3]) + W[2]
+to have zero (or small) XOR difference. The actual expansion difference
+is 0xbf61269c (hw=17) — far too heavy for a single-step differential.
+
+This means R=19 collisions require different message pairs than R=18
+collisions. The expansion schedule at step 18 couples W[16], W[11],
+W[3], W[2] nonlinearly, and the R=18 collision's heavy differences in
+all 16 words leave no room for adjustment.
+
+### Random expansion gap distribution
+
+For random 16-word message pairs, the XOR difference of expanded words
+W[16..18] follows a binomial distribution: mean hw = 48/96, minimum
+found in 50M trials = 23. Finding hw=0 requires ~2^96 trials. The
+expansion schedule acts as an essentially random function of the message
+difference.
+
+### Zero-expanded R=19 SAT
+
+Even constraining messages to the GF(2) expansion kernel (ΔW[16..18]=0),
+the R=19 state-side SAT problem times out at 600s. This confirms that
+the difficulty is not just the expansion coupling but also satisfying
+the state conditions: the kernel messages that zero out expansion have
+very specific structure, leaving fewer degrees of freedom for the state
+collision.
+
 ## Next steps (round 8)
 
-1. **R=19 SAT with 1-hour timeout**: Currently running. Extrapolated
-   solve time ~4000s suggests it may succeed within 3600s.
+1. **R=19 SAT with 1-hour timeout**: Currently running (CaDiCaL, seed=0,
+   3600s). Also testing CryptoMiniSat with native XOR reasoning.
+   Extrapolated solve time ~4000s suggests it may succeed within 3600s.
 
-2. **Signed (additive) differential trails**: Model additive differences
+2. **Differential trail + message modification pipeline**: The
+   established approach for >20-step SHA-256 collisions (Gong et al.
+   2026/3538, Mendel-Nad-Schläffer, Stevens-Karpman-Peyrin). Combines
+   MILP differential characteristics, sufficient conditions, neutral bits
+   and step-by-step message modification. This decouples the problem into
+   tractable subproblems that the monolithic SAT approach cannot.
+
+3. **Signed (additive) differential trails**: Model additive differences
    Δ = M' - M (not XOR). The carry-chain analysis shows XOR weight is a
-   poor proxy for actual collision difficulty because carry cancellations
-   dominate. The SAT solver finds R=18 collisions with XOR-linear weight
-   1000+ by exploiting these cancellations. A signed MILP model would
-   directly optimize for trails where carry cancellations help.
+   poor proxy for actual collision difficulty. The SAT solver finds R=18
+   collisions with XOR-linear weight 1000+ by exploiting carry
+   cancellations. A signed MILP model would directly optimize for trails
+   where carry cancellations help.
 
-3. **Gong et al. pipeline**: The 2026/3538 paper achieves 40-step SHA-256
-   SFS collisions by combining MILP differential characteristics + neutral
-   bits + step-by-step message modification. Implementing their pipeline
-   would extend our reach beyond the SAT ceiling.
-
-4. **Alternative SAT solvers**: Kissat, CryptoMiniSat (with native XOR
-   reasoning), or Glucose may perform differently on this problem structure.
+4. **Decomposed SAT encoding**: Instead of a monolithic two-copy
+   encoding, separate the state propagation (easy, 0.1s) from the
+   expansion schedule constraints. Incremental SAT with assumptions
+   could solve the state side first and then check expansion compatibility.
 
 ## Files
 
