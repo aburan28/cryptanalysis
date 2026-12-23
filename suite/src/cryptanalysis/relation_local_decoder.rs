@@ -298,7 +298,7 @@ fn tonelli_shanks(value: u64, r: u64, cost: &mut Cost) -> Option<Vec<u64>> {
     }
     let mut q = r - 1;
     let mut s = 0u32;
-    while q % 2 == 0 {
+    while q.is_multiple_of(2) {
         q /= 2;
         s += 1;
     }
@@ -311,7 +311,7 @@ fn tonelli_shanks(value: u64, r: u64, cost: &mut Cost) -> Option<Vec<u64>> {
     }
     let z = nonresidue?;
     let mut c = pow_mod(z, q, r, cost);
-    let mut x = pow_mod(value, (q + 1) / 2, r, cost);
+    let mut x = pow_mod(value, q.div_ceil(2), r, cost);
     let mut t = pow_mod(value, q, r, cost);
     let mut m = s;
     while t != 1 {
@@ -1003,7 +1003,7 @@ fn affine_add_raw(
     left: PublicPoint,
     right: PublicPoint,
 ) -> Option<PublicPoint> {
-    if left.x == right.x && (left.y + right.y) % instance.p == 0 {
+    if left.x == right.x && (left.y + right.y).is_multiple_of(instance.p) {
         return None;
     }
     let slope = if left == right {
@@ -1049,12 +1049,12 @@ fn is_prime(value: u64) -> bool {
     if value < 2 {
         return false;
     }
-    if value % 2 == 0 {
+    if value.is_multiple_of(2) {
         return value == 2;
     }
     let mut divisor = 3;
     while divisor * divisor <= value {
-        if value % divisor == 0 {
+        if value.is_multiple_of(divisor) {
             return false;
         }
         divisor += 2;

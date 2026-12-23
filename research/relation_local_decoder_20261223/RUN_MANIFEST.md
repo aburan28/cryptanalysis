@@ -61,6 +61,9 @@ The CLI refuses changed protocol/seed hashes and existing output paths. Raw JSON
 - A repository-wide `cargo fmt --all` reformatted unrelated files; all unrelated changes were reverted. Only lane files remain.
 - Second build: killed by the 15-minute harness cap while compiling; zero tests executed.
 - First completed test build: 5 controls passed and 3 assertions failed. Two were stale/incorrect test expectations (direct-join sign and four-query early kill), and one hard-coded order 5 although the frozen first `p=3` curve has order 7. The follow-up build passed 7 of 8 controls and established that no order-five curve exists over `F_3` under the deterministic discovery rule. The positive candidate controls are synthetic quadratics; independent actual-group replay now covers every nonzero target scalar on the order-seven control. A scalar-by-scalar BigUint/affine consistency control was added.
+- Final release unit controls: 8 passed, 0 failed; all BigUint/affine scalar parity checks and every nonzero order-seven coordinate replay passed.
+- Repository-wide fmt check: failed on pre-existing formatting in `suite/examples/decomp_parallel_bench.rs` and other untouched files; the changed decoder passes `rustfmt --check`.
+- First strict release Clippy: 45 library errors, of which five were in the new decoder (`manual_is_multiple_of`/`manual_div_ceil`) and were fixed with equivalent idioms. The other 40 are pre-existing outside this diff, beginning with `clippy::precedence` at `suite/src/cryptanalysis/sym_techniques/hash/characteristic_search.rs:611`; no suppression or unrelated edit was made. A strict rerun is required on the final source.
 - CI on the initial protocol commit: `lab-parity` did not start because the check-run annotation reported an Actions budget restriction. Later heads still need applicable checks before merge.
 
 ## Resume and storage
