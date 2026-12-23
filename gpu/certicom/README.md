@@ -83,6 +83,9 @@ is found earlier in that batch. Counts are not timing or speedup measurements.
 make -C gpu/certicom host
 make -C gpu/certicom host-test
 make -C gpu/certicom bench
+# `bench` prints host-reference walk throughput and Floyd rho iteration
+# throughput (the batched advance shares one inversion across the tortoise and
+# first hare step). It is a CPU arithmetic benchmark, not a GPU timing claim.
 # Shared device source on CPU, explicitly labelled gpu-emulator:
 icx solve ECC2-130 --method bsgs --secret 12345 --interval-width 65536 \
   --backend gpu-emulator --gpu-worker gpu/certicom/certicom_emulator --json

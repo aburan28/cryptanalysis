@@ -10,6 +10,24 @@
 #endif
 typedef unsigned int cc_u32;
 typedef unsigned long long cc_u64;
+CC_HD int cc_clz64(cc_u64 x)
+{
+#if defined(__CUDACC__)
+    return __clzll((long long)x);
+#elif defined(__METAL_VERSION__)
+    // Portable fallback for Metal: no 64-bit clz assumption.
+    int n = 0;
+    if (!(x >> 32)) { n += 32; x <<= 32; }
+    if (!(x >> 48)) { n += 16; x <<= 16; }
+    if (!(x >> 56)) { n += 8; x <<= 8; }
+    if (!(x >> 60)) { n += 4; x <<= 4; }
+    if (!(x >> 62)) { n += 2; x <<= 2; }
+    if (!(x >> 63)) { n += 1; }
+    return n;
+#else
+    return __builtin_clzll(x);
+#endif
+}
 struct CcInteger {
     cc_u32 v[5];
 };
@@ -25,6 +43,17 @@ struct CcCurve {
 struct CcWalk {
     CcPoint point;
     CcInteger a, b;
+};
+// A pending affine point addition.  Only the field inversion is deferred so
+// that independent additions can share one inversion (Montgomery's trick).
+struct CcPointPending {
+    CcPoint p, q, result;
+    CcInteger num, den;
+    cc_u32 kind, need_inv;
+};
+struct CcWalkPending {
+    CcWalk next;
+    CcPointPending add;
 };
 struct CcRho {
     CcWalk tortoise, hare;
@@ -148,18 +177,45 @@ CC_HD CcWide3 cc_w3_shr(CcWide3 a)
 }
 CC_HD CcWide3 cc_w3_halfmod(CcWide3 a, CcWide3 n)
 {
-    if (a.v[0] & 1) {
-        cc_u64 old = a.v[0];
-        a.v[0] = old + n.v[0];
-        cc_u64 carry = a.v[0] < old;
-        cc_u64 s1 = a.v[1] + n.v[1];
-        cc_u64 c1 = s1 < a.v[1];
-        cc_u64 s2 = s1 + carry;
-        c1 |= s2 < s1;
-        a.v[1] = s2;
-        a.v[2] += n.v[2] + c1;
-    }
-    return cc_w3_shr(a);
+    // Branchless (a/2 mod n): add n when a is odd, then shift.  Branching on
+    // a random parity bit mispredicts about half the time in the hot loop.
+    cc_u64 mask = (cc_u64)0 - (a.v[0] & 1);
+    cc_u64 n0 = n.v[0] & mask, n1 = n.v[1] & mask, n2 = n.v[2] & mask;
+    cc_u64 t0 = a.v[0] + n0;
+    cc_u64 carry = t0 < a.v[0];
+    cc_u64 t1 = a.v[1] + n1;
+    cc_u64 c1 = t1 < a.v[1];
+    cc_u64 t1b = t1 + carry;
+    c1 |= t1b < t1;
+    cc_u64 t2 = a.v[2] + n2 + c1;
+    CcWide3 r;
+    r.v[0] = (t0 >> 1) | (t1b << 63);
+    r.v[1] = (t1b >> 1) | (t2 << 63);
+    r.v[2] = t2 >> 1;
+    return r;
+}
+CC_HD CcWide3 cc_w3_submod(CcWide3 a, CcWide3 b, CcWide3 n)
+{
+    // Branchless a - b mod n for 0 <= a,b < n.
+    cc_u64 d0 = a.v[0] - b.v[0], br = a.v[0] < b.v[0];
+    cc_u64 t1 = a.v[1] - b.v[1], d1 = t1 - br;
+    cc_u64 br1 = (a.v[1] < b.v[1]) | (t1 < br);
+    cc_u64 t2 = a.v[2] - b.v[2], d2 = t2 - br1;
+    cc_u64 br2 = (a.v[2] < b.v[2]) | (t2 < br1);
+    cc_u64 mask = (cc_u64)0 - br2;
+    cc_u64 n0 = n.v[0] & mask, n1 = n.v[1] & mask, n2 = n.v[2] & mask;
+    cc_u64 s0 = d0 + n0;
+    cc_u64 c0 = s0 < d0;
+    cc_u64 s1 = d1 + n1;
+    cc_u64 c1 = s1 < d1;
+    cc_u64 s1b = s1 + c0;
+    c1 |= s1b < s1;
+    cc_u64 s2 = d2 + n2 + c1;
+    CcWide3 r;
+    r.v[0] = s0;
+    r.v[1] = s1b;
+    r.v[2] = s2;
+    return r;
 }
 CC_HD CcInteger cc_addmod(CcInteger a, CcInteger b, CcInteger n)
 {
@@ -239,12 +295,10 @@ CC_HD CcInteger cc_invmod(CcInteger a, CcInteger n)
         }
         if (cc_w3_ge(u, v)) {
             u = cc_w3_sub(u, v);
-            x = cc_w3_ge(x, y) ? cc_w3_sub(x, y)
-                               : cc_w3_sub(mod, cc_w3_sub(y, x));
+            x = cc_w3_submod(x, y, mod);
         } else {
             v = cc_w3_sub(v, u);
-            y = cc_w3_ge(y, x) ? cc_w3_sub(y, x)
-                               : cc_w3_sub(mod, cc_w3_sub(x, y));
+            y = cc_w3_submod(y, x, mod);
         }
     }
     return cc_w3_to(cc_w3_one(u) ? x : y);
@@ -404,19 +458,9 @@ CC_HD CcWide3 cc_gf3_mulx_k(CcWide3 a, int k, CcWide3 polynomial)
 }
 CC_HD int cc_gf3_deg(CcWide3 a)
 {
-    for (int i = 2; i >= 0; --i) {
-        cc_u64 w = a.v[i];
-        if (w != 0) {
-            int bit = 0;
-            if (w >> 32) { w >>= 32; bit += 32; }
-            if (w >> 16) { w >>= 16; bit += 16; }
-            if (w >> 8) { w >>= 8; bit += 8; }
-            if (w >> 4) { w >>= 4; bit += 4; }
-            if (w >> 2) { w >>= 2; bit += 2; }
-            if (w >> 1) { w >>= 1; bit += 1; }
-            return i * 64 + bit;
-        }
-    }
+    if (a.v[2]) return 128 + 63 - cc_clz64(a.v[2]);
+    if (a.v[1]) return 64 + 63 - cc_clz64(a.v[1]);
+    if (a.v[0]) return 63 - cc_clz64(a.v[0]);
     return -1;
 }
 CC_HD CcInteger cc_gf_inv(CcInteger a, CcInteger polynomial)
@@ -426,7 +470,7 @@ CC_HD CcInteger cc_gf_inv(CcInteger a, CcInteger polynomial)
     CcWide3 x = {{1, 0, 0}}, y = {{0, 0, 0}};
     CcWide3 poly = cc_w3_from(polynomial);
     int du = cc_gf3_deg(u), dv = cc_gf3_deg(v);
-    while (!cc_w3_one(u)) {
+    while (du != 0) {
         int j = du - dv;
         if (j < 0) {
             CcWide3 t = u; u = v; v = t;
@@ -469,43 +513,104 @@ CC_HD bool cc_point_eq(CcPoint p, CcPoint q)
     if (p.infinity || q.infinity) return p.infinity == q.infinity;
     return cc_eq(p.x, q.x) && cc_eq(p.y, q.y);
 }
-CC_HD CcPoint cc_point_add(CcCurve c, CcPoint p, CcPoint q)
+CC_HD CcPointPending cc_point_add_prep(CcCurve c, CcPoint p, CcPoint q)
 {
-    if (p.infinity) return q;
-    if (q.infinity) return p;
+    CcPointPending o;
+    o.p = p;
+    o.q = q;
+    o.need_inv = 0;
+    o.kind = 0;
+    o.num = cc_zero();
+    o.den = cc_zero();
+    if (p.infinity) { o.result = q; return o; }
+    if (q.infinity) { o.result = p; return o; }
     bool same_x = cc_eq(p.x, q.x);
-    CcInteger slope;
     if (c.binary) {
         if (same_x) {
-            if (!cc_eq(p.y, q.y) || cc_is_zero(p.x)) return cc_infinity();
-            slope = cc_fadd(c, p.x, cc_fmul(c, p.y, cc_finv(c, p.x)));
+            if (!cc_eq(p.y, q.y) || cc_is_zero(p.x)) {
+                o.result = cc_infinity();
+                return o;
+            }
+            o.kind = 4; // binary doubling: slope = x + y/x
+            o.den = p.x;
+            o.need_inv = 1;
         } else {
-            slope = cc_fmul(c, cc_fadd(c, p.y, q.y), cc_finv(c, cc_fadd(c, p.x, q.x)));
+            o.kind = 3; // binary addition: slope = (y1+y2)/(x1+x2)
+            o.num = cc_fadd(c, p.y, q.y);
+            o.den = cc_fadd(c, p.x, q.x);
+            o.need_inv = 1;
         }
-        CcPoint r;
-        r.infinity = 0;
-        r.x = cc_fadd(c, cc_fadd(c, cc_fmul(c, slope, slope), slope), c.a);
-        if (same_x) {
-            r.y = cc_fadd(c, cc_fmul(c, p.x, p.x), cc_fmul(c, cc_fadd(c, slope, cc_one()), r.x));
-        } else {
-            r.x = cc_fadd(c, r.x, cc_fadd(c, p.x, q.x));
-            r.y = cc_fadd(c, cc_fadd(c, cc_fmul(c, slope, cc_fadd(c, p.x, r.x)), r.x), p.y);
-        }
-        return r;
+        return o;
     }
     if (same_x) {
-        if (!cc_eq(p.y, q.y) || cc_is_zero(p.y)) return cc_infinity();
+        if (!cc_eq(p.y, q.y) || cc_is_zero(p.y)) {
+            o.result = cc_infinity();
+            return o;
+        }
         CcInteger x2 = cc_fmul(c, p.x, p.x);
-        slope = cc_fmul(c, cc_fadd(c, cc_fadd(c, cc_fadd(c, x2, x2), x2), c.a),
-                        cc_finv(c, cc_fadd(c, p.y, p.y)));
+        o.num = cc_fadd(c, cc_fadd(c, cc_fadd(c, x2, x2), x2), c.a);
+        o.den = cc_fadd(c, p.y, p.y);
+        o.kind = 2;
     } else {
-        slope = cc_fmul(c, cc_fsub(c, q.y, p.y), cc_finv(c, cc_fsub(c, q.x, p.x)));
+        o.num = cc_fsub(c, q.y, p.y);
+        o.den = cc_fsub(c, q.x, p.x);
+        o.kind = 1;
     }
+    o.need_inv = 1;
+    return o;
+}
+CC_HD CcPoint cc_point_add_finish(CcCurve c, CcPointPending o, CcInteger inv_den)
+{
+    if (!o.need_inv) return o.result;
     CcPoint r;
     r.infinity = 0;
-    r.x = cc_fsub(c, cc_fsub(c, cc_fmul(c, slope, slope), p.x), q.x);
-    r.y = cc_fsub(c, cc_fmul(c, slope, cc_fsub(c, p.x, r.x)), p.y);
+    if (o.kind == 3) {
+        CcInteger slope = cc_fmul(c, o.num, inv_den);
+        r.x = cc_fadd(c, cc_fadd(c, cc_fmul(c, slope, slope), slope), c.a);
+        r.x = cc_fadd(c, r.x, cc_fadd(c, o.p.x, o.q.x));
+        r.y = cc_fadd(c, cc_fadd(c, cc_fmul(c, slope, cc_fadd(c, o.p.x, r.x)), r.x),
+                      o.p.y);
+        return r;
+    }
+    if (o.kind == 4) {
+        CcInteger slope = cc_fadd(c, o.p.x, cc_fmul(c, o.p.y, inv_den));
+        r.x = cc_fadd(c, cc_fadd(c, cc_fmul(c, slope, slope), slope), c.a);
+        r.y = cc_fadd(c, cc_fmul(c, o.p.x, o.p.x),
+                      cc_fmul(c, cc_fadd(c, slope, cc_one()), r.x));
+        return r;
+    }
+    CcInteger slope = cc_fmul(c, o.num, inv_den);
+    r.x = cc_fsub(c, cc_fsub(c, cc_fmul(c, slope, slope), o.p.x), o.q.x);
+    r.y = cc_fsub(c, cc_fmul(c, slope, cc_fsub(c, o.p.x, r.x)), o.p.y);
     return r;
+}
+CC_HD CcPoint cc_point_add(CcCurve c, CcPoint p, CcPoint q)
+{
+    CcPointPending o = cc_point_add_prep(c, p, q);
+    if (!o.need_inv) return o.result;
+    return cc_point_add_finish(c, o, cc_finv(c, o.den));
+}
+CC_HD void cc_point_add_pair(CcCurve c, CcPointPending *a, CcPointPending *b,
+                             CcPoint *ra, CcPoint *rb)
+{
+    if (a->need_inv && b->need_inv) {
+        // One inversion for two independent affine additions.
+        CcInteger prod = cc_fmul(c, a->den, b->den);
+        CcInteger inv_prod = cc_finv(c, prod);
+        CcInteger inv_a = cc_fmul(c, inv_prod, b->den);
+        CcInteger inv_b = cc_fmul(c, inv_prod, a->den);
+        *ra = cc_point_add_finish(c, *a, inv_a);
+        *rb = cc_point_add_finish(c, *b, inv_b);
+    } else if (a->need_inv) {
+        *ra = cc_point_add(c, a->p, a->q);
+        *rb = b->result;
+    } else if (b->need_inv) {
+        *ra = a->result;
+        *rb = cc_point_add(c, b->p, b->q);
+    } else {
+        *ra = a->result;
+        *rb = b->result;
+    }
 }
 CC_HD CcPoint cc_point_mul(CcCurve c, CcPoint p, CcInteger k)
 {
@@ -551,12 +656,14 @@ CC_HD bool cc_point_same_class(CcPoint p, CcPoint q)
     // On both curve forms a given x has the two y values y and -y.
     return cc_eq(p.x, q.x);
 }
-CC_HD CcWalk cc_walk_step(CcCurve c, CcWalk w)
+CC_HD CcWalkPending cc_walk_prep(CcCurve c, CcWalk w)
 {
     // Keep the orientation of the group element and its tags.  The step is
     // equivariant, f(-P) = -f(P), and the partition only reads x, which is
     // sign-invariant.  Canonicalising the state after every step would create
     // short 2-cycles: P -> -(P+J), then -(P+J) -> P.
+    CcWalkPending out;
+    out.next = w;
     cc_u32 hash = 2166136261u;
     for (int i = 0; i < 5; ++i) hash = (hash ^ w.point.x.v[i]) * 16777619u;
     hash = (hash ^ w.point.infinity) * 16777619u;
@@ -568,24 +675,45 @@ CC_HD CcWalk cc_walk_step(CcCurve c, CcWalk w)
         else if (!c.generator.infinity) bucket = 0u;
         else bucket = 2u;
     }
+    CcPoint q;
     if (bucket == 0) {
-        w.point = cc_point_add(c, w.point, c.generator);
-        w.a = cc_addmod(w.a, cc_one(), c.order);
+        q = c.generator;
+        out.next.a = cc_addmod(w.a, cc_one(), c.order);
     } else if (bucket == 1) {
-        w.point = cc_point_add(c, w.point, c.target);
-        w.b = cc_addmod(w.b, cc_one(), c.order);
+        q = c.target;
+        out.next.b = cc_addmod(w.b, cc_one(), c.order);
     } else {
-        w.point = cc_point_add(c, w.point, w.point);
-        w.a = cc_addmod(w.a, w.a, c.order);
-        w.b = cc_addmod(w.b, w.b, c.order);
+        q = w.point;
+        out.next.a = cc_addmod(w.a, w.a, c.order);
+        out.next.b = cc_addmod(w.b, w.b, c.order);
     }
-    return w;
+    out.add = cc_point_add_prep(c, w.point, q);
+    return out;
+}
+CC_HD CcWalk cc_walk_finish(CcCurve c, CcWalkPending p, CcInteger inv_den)
+{
+    p.next.point = cc_point_add_finish(c, p.add, inv_den);
+    return p.next;
+}
+CC_HD CcWalk cc_walk_step(CcCurve c, CcWalk w)
+{
+    CcWalkPending p = cc_walk_prep(c, w);
+    if (!p.add.need_inv) return cc_walk_finish(c, p, cc_zero());
+    return cc_walk_finish(c, p, cc_finv(c, p.add.den));
 }
 CC_HD CcRho cc_rho_advance(CcCurve c, CcRho r, cc_u32 steps)
 {
     for (cc_u32 i = 0; i < steps && !r.collision; ++i) {
-        r.tortoise = cc_walk_step(c, r.tortoise);
-        r.hare = cc_walk_step(c, cc_walk_step(c, r.hare));
+        // The tortoise step and the hare's first step depend only on their
+        // current states, so share one field inversion between them.
+        CcWalkPending tp = cc_walk_prep(c, r.tortoise);
+        CcWalkPending hp = cc_walk_prep(c, r.hare);
+        CcPoint rt, rh1;
+        cc_point_add_pair(c, &tp.add, &hp.add, &rt, &rh1);
+        tp.next.point = rt;
+        r.tortoise = tp.next;
+        hp.next.point = rh1;
+        r.hare = cc_walk_step(c, hp.next);
         if (++r.iterations_lo == 0) ++r.iterations_hi;
         if (cc_point_same_class(r.tortoise.point, r.hare.point)) {
             // Normalize the colliding pair to the same representative and flip

@@ -80,6 +80,18 @@ static int checkFields(const char *name, CcCurve c)
 static int checkCurve(const char *name, CcCurve c)
 {
     if (checkFields(name, c)) return 1;
+    // Integer inversion is also used on the scalar order by host solving.
+    {
+        CcInteger v = cc_addmod(c.generator.x, cc_one(), c.order);
+        CcInteger step = H("0123456789ABCDEF");
+        for (int i = 0; i < 6; ++i) {
+            CcInteger inv = cc_invmod(v, c.order);
+            if (!cc_eq(cc_mulmod(v, inv, c.order), cc_one())) {
+                printf("%s: order inverse mismatch\n", name); return 1;
+            }
+            v = cc_addmod(v, step, c.order);
+        }
+    }
     CcPoint p = c.generator;
     CcInteger scalar = cc_one();
     for (int i = 1; i <= 3; ++i) {
@@ -136,6 +148,58 @@ static int checkCurve(const char *name, CcCurve c)
     inf.b = cc_zero();
     CcWalk out = cc_walk_step(c, inf);
     if (out.point.infinity) { printf("%s: infinity absorbed\n", name); return 1; }
+
+    // Shared-inversion point updates must match independent additions, including
+    // the doubling and handled-without-inversion cases.
+    {
+        CcPoint p1 = c.generator;
+        CcPoint p2 = cc_point_add(c, c.generator, c.generator);
+        for (int i = 0; i < 6; ++i) {
+            CcPoint q1, q2, e1, e2;
+            if (i == 0) { q1 = c.generator; q2 = c.target; }
+            else if (i == 1) { q1 = p1; q2 = p2; }
+            else if (i == 2) { q1 = cc_infinity(); q2 = c.generator; }
+            else if (i == 3) { q1 = p1; q2 = negpt(c, p1); }
+            else if (i == 4) { q1 = c.target; q2 = c.target; }
+            else { q1 = p2; q2 = p1; }
+            CcPointPending a = cc_point_add_prep(c, p1, q1);
+            CcPointPending b = cc_point_add_prep(c, p2, q2);
+            cc_point_add_pair(c, &a, &b, &e1, &e2);
+            CcPoint r1 = cc_point_add(c, p1, q1);
+            CcPoint r2 = cc_point_add(c, p2, q2);
+            if (!cc_point_eq(e1, r1) || !cc_point_eq(e2, r2)) {
+                printf("%s: paired point add mismatch\n", name); return 1;
+            }
+            p1 = r1; p2 = r2;
+        }
+    }
+
+    // Batched Floyd advance must produce exactly the same walk states as three
+    // sequential steps.
+    {
+        CcRho r{};
+        r.tortoise.point = c.generator;
+        r.tortoise.a = cc_one();
+        r.tortoise.b = cc_zero();
+        r.hare = r.tortoise;
+        for (int it = 0; it < 16; ++it) {
+            CcRho expected = r;
+            expected.tortoise = cc_walk_step(c, expected.tortoise);
+            expected.hare = cc_walk_step(c, cc_walk_step(c, expected.hare));
+            CcRho got = cc_rho_advance(c, r, 1);
+            if (got.tortoise.point.infinity != expected.tortoise.point.infinity ||
+                !cc_point_eq(got.tortoise.point, expected.tortoise.point) ||
+                !cc_eq(got.tortoise.a, expected.tortoise.a) ||
+                !cc_eq(got.tortoise.b, expected.tortoise.b) ||
+                !cc_point_eq(got.hare.point, expected.hare.point) ||
+                !cc_eq(got.hare.a, expected.hare.a) ||
+                !cc_eq(got.hare.b, expected.hare.b)) {
+                printf("%s: batched rho walk mismatch\n", name); return 1;
+            }
+            r = got;
+            if (r.collision) break;
+        }
+    }
 
     // End-to-end collision solve with Q = -G.  The scalar walk lives in a
     // small window, so Floyd collides well within the published fixture budget.

@@ -56,7 +56,22 @@ static void bench(const char *name, CcCurve c, int n)
     for (int i = 0; i < n; ++i) w = cc_walk_step(c, w);
     auto t1 = std::chrono::steady_clock::now();
     double s = std::chrono::duration<double>(t1 - t0).count();
-    printf("%s n=%d wall_s=%.6f us_per_step=%.3f steps_per_s=%.1f\n", name, n, s, s * 1e6 / n, n / s);
+    printf("%s walk n=%d wall_s=%.6f us_per_step=%.3f steps_per_s=%.1f\n",
+           name, n, s, s * 1e6 / n, n / s);
+    CcRho r{};
+    r.tortoise.point = c.generator;
+    r.tortoise.a = cc_one();
+    r.tortoise.b = cc_zero();
+    r.hare = r.tortoise;
+    auto t2 = std::chrono::steady_clock::now();
+    for (int i = 0; i < n; ++i) {
+        if (r.collision) r.collision = 0;
+        r = cc_rho_advance(c, r, 1);
+    }
+    auto t3 = std::chrono::steady_clock::now();
+    double rs = std::chrono::duration<double>(t3 - t2).count();
+    printf("%s rho  n=%d wall_s=%.6f us_per_iter=%.3f iters_per_s=%.1f\n",
+           name, n, rs, rs * 1e6 / n, n / rs);
     (void)w;
 }
 int main(int argc, char **argv)
