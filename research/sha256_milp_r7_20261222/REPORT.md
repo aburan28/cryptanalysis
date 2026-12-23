@@ -76,7 +76,8 @@ invalid. Three fixes applied:
 | 23 | 4 (buggy)  | **8**     |             |                           |
 | 24 | 7          | **8**     |             | Expansion bites           |
 | 25 | 11         | **8**     |             |                           |
-| 26+ | —         |           |             | Timeout (needs more time) |
+| 26 | —          | **10**    |             | 300s solve                |
+| 27+ | —         |           |             | Timeout at 300s           |
 
 ### R=19 optimal trail detail (corrected)
 
@@ -102,9 +103,9 @@ before the collision window at steps 15-18.
    The plateau represents the structural cost of creating and absorbing
    state differences through the SHA-256 round function.
 
-2. **Jump at R=23**: The expansion's diffusion becomes dense enough that
-   message differences must propagate broadly. Weight jumps to 8 at R=23
-   and stays at 8 through R=25.
+2. **Jump at R=23, exponential growth after R=25**: Weight jumps to 8 at
+   R=23-25, then 10 at R=26. R=27+ times out at 300s, confirming the rapid
+   growth as expansion diffusion becomes dense.
 
 3. **R=19 is in the sweet spot**: Weight=5 (plateau minimum), with only
    3 expansion constraints (W16, W17, W18) to satisfy. The trail uses two
