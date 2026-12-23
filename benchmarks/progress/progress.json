@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0033Z-split-graph-secant-e2e-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,137 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 50789.0,
+      "latest": 50789.0,
+      "latest_derived": {},
+      "metric": "cyclefree_pollard_rho_p4093_d4_median_ops30",
+      "points": [
+        {
+          "commit": "47f86b9f5129",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 12,
+          "record": "20261223T0033Z-split-graph-secant-e2e-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Falsifier NOT triggered (1200/1200 blind solves verified, 0 extraction caps): split_graph_secant_elim halves F4 degree (d+1 vs 2d+2) and narrows 1-branch width (35 vs 45 cols at d=4), but 4-branch ops30 (45.22M) exceeds 1-branch dense_semaev_elim (25.84M), MITM (79.2k), and rho (50.8k) at p=4093 [pcc:unverified]",
+          "value": 50789.0
+        }
+      ],
+      "problem": "prime-ecdlp-split-graph-secant",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 25841678.0,
+      "latest": 25841678.0,
+      "latest_derived": {
+        "value_over_reference": 508.804623
+      },
+      "metric": "dense_semaev_elim_p4093_d4_median_ops30",
+      "points": [
+        {
+          "commit": "47f86b9f5129",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 508.804623
+          },
+          "n": 12,
+          "record": "20261223T0033Z-split-graph-secant-e2e-20261222",
+          "reference": 50789.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (1200/1200 blind solves verified, 0 extraction caps): split_graph_secant_elim halves F4 degree (d+1 vs 2d+2) and narrows 1-branch width (35 vs 45 cols at d=4), but 4-branch ops30 (45.22M) exceeds 1-branch dense_semaev_elim (25.84M), MITM (79.2k), and rho (50.8k) at p=4093 [pcc:unverified]",
+          "value": 25841678.0
+        }
+      ],
+      "problem": "prime-ecdlp-split-graph-secant",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 79185.0,
+      "latest": 79185.0,
+      "latest_derived": {
+        "value_over_reference": 1.559097
+      },
+      "metric": "engineered_mitm_p4093_d4_median_ops30",
+      "points": [
+        {
+          "commit": "47f86b9f5129",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 1.559097
+          },
+          "n": 12,
+          "record": "20261223T0033Z-split-graph-secant-e2e-20261222",
+          "reference": 50789.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (1200/1200 blind solves verified, 0 extraction caps): split_graph_secant_elim halves F4 degree (d+1 vs 2d+2) and narrows 1-branch width (35 vs 45 cols at d=4), but 4-branch ops30 (45.22M) exceeds 1-branch dense_semaev_elim (25.84M), MITM (79.2k), and rho (50.8k) at p=4093 [pcc:unverified]",
+          "value": 79185.0
+        }
+      ],
+      "problem": "prime-ecdlp-split-graph-secant",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 45219699.0,
+      "latest": 45219699.0,
+      "latest_derived": {
+        "value_over_reference": 890.344346
+      },
+      "metric": "split_graph_secant_elim_p4093_d4_median_ops30",
+      "points": [
+        {
+          "commit": "47f86b9f5129",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 890.344346
+          },
+          "n": 12,
+          "record": "20261223T0033Z-split-graph-secant-e2e-20261222",
+          "reference": 50789.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (1200/1200 blind solves verified, 0 extraction caps): split_graph_secant_elim halves F4 degree (d+1 vs 2d+2) and narrows 1-branch width (35 vs 45 cols at d=4), but 4-branch ops30 (45.22M) exceeds 1-branch dense_semaev_elim (25.84M), MITM (79.2k), and rho (50.8k) at p=4093 [pcc:unverified]",
+          "value": 45219699.0
+        }
+      ],
+      "problem": "prime-ecdlp-split-graph-secant",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 75682440.0,
+      "latest": 75682440.0,
+      "latest_derived": {
+        "value_over_reference": 1490.134478
+      },
+      "metric": "split_graph_secant_explicit5_p4093_d4_median_ops30",
+      "points": [
+        {
+          "commit": "47f86b9f5129",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 1490.134478
+          },
+          "n": 12,
+          "record": "20261223T0033Z-split-graph-secant-e2e-20261222",
+          "reference": 50789.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (1200/1200 blind solves verified, 0 extraction caps): split_graph_secant_elim halves F4 degree (d+1 vs 2d+2) and narrows 1-branch width (35 vs 45 cols at d=4), but 4-branch ops30 (45.22M) exceeds 1-branch dense_semaev_elim (25.84M), MITM (79.2k), and rho (50.8k) at p=4093 [pcc:unverified]",
+          "value": 75682440.0
+        }
+      ],
+      "problem": "prime-ecdlp-split-graph-secant",
+      "unit": "fmul"
     },
     {
       "better": "lower",
