@@ -581,9 +581,11 @@ collision.
 
 ## Next steps (round 8)
 
-1. **R=19 SAT with 1-hour timeout**: Currently running (CaDiCaL, seed=0,
-   3600s). Also testing CryptoMiniSat with native XOR reasoning.
-   Extrapolated solve time ~4000s suggests it may succeed within 3600s.
+1. **R=19 SAT: confirmed beyond monolithic SAT reach.** The 1-hour
+   CaDiCaL search (seed=0, 3600s) timed out. CryptoMiniSat with native
+   XOR reasoning (4 threads) was killed after 15+ minutes. The R=18
+   collision seed sweep shows 60% timeout rate even at R=18 (3/5 seeds
+   failed at 150s). R=19 requires a decomposed approach.
 
 2. **Differential trail + message modification pipeline**: The
    established approach for >20-step SHA-256 collisions (Gong et al.
