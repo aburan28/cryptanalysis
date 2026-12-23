@@ -15,7 +15,7 @@ speedup or full public-challenge solution is claimed.
 
 | Method | Device work | Host work |
 | --- | --- | --- |
-| rho | Parallel independent Floyd walks on `{P, -P}` classes (negation map: binary `(x, y) -> (x, y + x)`, prime `(x, y) -> (x, p - y)`), point arithmetic, and full-width tag updates with sign flips. | Seed scheduling, collision solving, restarts and final scalar replay. |
+| rho | Parallel independent Floyd walks with a sign-invariant `x`-only partition and collision detection up to `P ~ -P` (binary `(x, y) ~ (x, y + x)`, prime `(x, y) ~ (x, p - y)`). The walk keeps its group orientation while stepping; on a sign-class collision both `(point, a, b)` pairs are normalised to the same representative with matching tag sign flips before host solving. | Seed scheduling, collision solving, restarts and final scalar replay. |
 | BSGS | Batched baby points and giant queries, with full-width scalar offsets. | Complete-coordinate lookup tables, interval checks and scalar replay. |
 | index calculus | Query scalar multiplications and batched signed-pair point decomposition. | Factor-base lifting, relation verification, full-rank BigUint modular linear algebra, scheduling and final replay. |
 
@@ -81,6 +81,8 @@ is found earlier in that batch. Counts are not timing or speedup measurements.
 
 ```sh
 make -C gpu/certicom host
+make -C gpu/certicom host-test
+make -C gpu/certicom bench
 # Shared device source on CPU, explicitly labelled gpu-emulator:
 icx solve ECC2-130 --method bsgs --secret 12345 --interval-width 65536 \
   --backend gpu-emulator --gpu-worker gpu/certicom/certicom_emulator --json

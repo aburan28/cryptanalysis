@@ -1,5 +1,6 @@
 // Host unit test for the shared device arithmetic: negation-map canonical
-// representatives, class well-definedness of the walk and tag consistency.
+// representatives, equivariant walk semantics, collision normalization, fast
+// field arithmetic and end-to-end rho collision solving on both 131-bit curves.
 #include "arithmetic.h"
 #include <cstdio>
 #include <cstdlib>
@@ -23,37 +24,143 @@ static CcPoint PT(const char *x, const char *y)
 }
 static CcPoint negpt(CcCurve c, CcPoint p)
 {
+    if (p.infinity) return p;
     if (c.binary) p.y = cc_xor(p.y, p.x);
     else p.y = cc_submod(cc_zero(), p.y, c.modulus);
     return p;
 }
+static CcInteger mulmod_ref(CcInteger a, CcInteger b, CcInteger n)
+{
+    CcInteger r = cc_zero();
+    for (int i = 0; i < 131; ++i) {
+        if ((b.v[i / 32] >> (i % 32)) & 1u) r = cc_addmod(r, a, n);
+        a = cc_addmod(a, a, n);
+    }
+    return r;
+}
+static CcInteger gf_mul_ref(CcInteger a, CcInteger b, CcInteger polynomial)
+{
+    CcInteger r = cc_zero();
+    for (int i = 0; i < 131; ++i) {
+        if ((b.v[i / 32] >> (i % 32)) & 1u) r = cc_xor(r, a);
+        a = cc_gf_shift(a, polynomial);
+    }
+    return r;
+}
+static int checkFields(const char *name, CcCurve c)
+{
+    CcInteger step = H("0123456789ABCDEF0123456789ABCDEF01");
+    CcInteger a = c.binary ? cc_xor(c.generator.x, step)
+                           : cc_xor(c.generator.x, cc_one());
+    CcInteger b = c.binary ? cc_xor(c.target.x, step)
+                           : cc_addmod(c.target.x, step, c.modulus);
+    for (int i = 0; i < 12; ++i) {
+        CcInteger got = c.binary ? cc_gf_mul(a, b, c.modulus)
+                                 : cc_mulmod(a, b, c.modulus);
+        CcInteger ref = c.binary ? gf_mul_ref(a, b, c.modulus)
+                                 : mulmod_ref(a, b, c.modulus);
+        if (!cc_eq(got, ref)) { printf("%s: field multiply mismatch\n", name); return 1; }
+        if (!cc_is_zero(a)) {
+            CcInteger inv = c.binary ? cc_gf_inv(a, c.modulus)
+                                     : cc_invmod(a, c.modulus);
+            CcInteger one = c.binary ? cc_gf_mul(a, inv, c.modulus)
+                                     : cc_mulmod(a, inv, c.modulus);
+            if (!cc_eq(one, cc_one())) { printf("%s: field inverse mismatch\n", name); return 1; }
+        }
+        if (c.binary) {
+            a = cc_xor(a, step);
+            b = cc_xor(b, cc_shl(step));
+        } else {
+            a = cc_addmod(a, step, c.modulus);
+            b = cc_addmod(b, step, c.modulus);
+        }
+    }
+    return 0;
+}
 static int checkCurve(const char *name, CcCurve c)
 {
+    if (checkFields(name, c)) return 1;
     CcPoint p = c.generator;
+    CcInteger scalar = cc_one();
     for (int i = 1; i <= 3; ++i) {
         p = cc_point_add(c, p, c.generator);
+        scalar = cc_addmod(scalar, cc_one(), c.order);
         CcPoint n = negpt(c, p), rp, rn;
         int fp = cc_point_canon(c, p, &rp), fn = cc_point_canon(c, n, &rn);
         if (!cc_point_eq(rp, rn)) { printf("%s: canon mismatch\n", name); return 1; }
-        int consistent = fp != fn;
-        if (!consistent) { printf("%s: canon XOR mismatch\n", name); return 1; }
-        CcWalk w; w.point = p; w.a = cc_one(); w.b = cc_zero();
-        CcWalk mn; mn.point = n; mn.a = cc_negmod(w.a, c.order); mn.b = cc_negmod(w.b, c.order);
-        CcWalk s1 = cc_walk_step(c, w), s2 = cc_walk_step(c, mn);
-        if (!cc_point_eq(s1.point, s2.point) || !cc_eq(s1.a, s2.a) || !cc_eq(s1.b, s2.b)) {
-            printf("%s: walk not a function of the class\n", name); return 1;
+        if (fp == fn) { printf("%s: canon sign mismatch\n", name); return 1; }
+        CcWalk w; w.point = p; w.a = scalar; w.b = cc_zero();
+        CcWalk wn; wn.point = n; wn.a = cc_negmod(w.a, c.order);
+        wn.b = cc_negmod(w.b, c.order);
+        CcWalk cw = cc_walk_canon(c, w), cwn = cc_walk_canon(c, wn);
+        if (!cc_point_eq(cw.point, cwn.point) || !cc_eq(cw.a, cwn.a) ||
+            !cc_eq(cw.b, cwn.b)) {
+            printf("%s: canonical tag pair mismatch\n", name); return 1;
         }
-        CcPoint rep;
-        if (cc_point_canon(c, s1.point, &rep)) { printf("%s: step output not canonical\n", name); return 1; }
-        if (!cc_point_eq(rep, s1.point)) { printf("%s: rep mismatch\n", name); return 1; }
+        // Both orientations keep tags consistent with the represented point.
+        CcWalk s1 = cc_walk_step(c, w), s2 = cc_walk_step(c, wn);
+        for (int which = 0; which < 2; ++which) {
+            CcWalk s = which == 0 ? s1 : s2;
+            CcPoint lhs = cc_point_mul(c, c.generator, s.a);
+            lhs = cc_point_add(c, lhs, cc_point_mul(c, c.target, s.b));
+            if (!cc_point_eq(lhs, s.point)) {
+                printf("%s: tag representation mismatch\n", name); return 1;
+            }
+        }
+        if (!cc_point_same_class(s1.point, negpt(c, s1.point)) ||
+            !cc_point_same_class(s2.point, negpt(c, s2.point))) {
+            printf("%s: same-class test failed\n", name); return 1;
+        }
     }
-    // Tags stay consistent with the point after a step.
-    CcWalk w; w.point = c.generator; w.a = cc_one(); w.b = cc_zero();
-    w = cc_walk_step(c, w);
-    CcPoint lhs = cc_point_mul(c, c.generator, w.a);
-    lhs = cc_point_add(c, lhs, cc_point_mul(c, c.target, w.b));
-    if (!cc_point_eq(lhs, w.point)) { printf("%s: tag representation mismatch\n", name); return 1; }
-    printf("%s ok\n", name);
+    // A canonicalising additive walk creates 2-cycles; keep the state oriented
+    // and verify that the first steps do not revisit a sign class.
+    {
+        CcWalk q;
+        q.point = c.generator;
+        q.a = cc_one();
+        q.b = cc_zero();
+        CcPoint seen[8];
+        for (int i = 0; i < 8; ++i) {
+            for (int j = 0; j < i; ++j)
+                if (cc_point_same_class(seen[j], q.point)) {
+                    printf("%s: walk entered a short sign-class cycle\n", name); return 1;
+                }
+            seen[i] = q.point;
+            q = cc_walk_step(c, q);
+        }
+    }
+    // Infinity must leave infinity instead of selecting the doubling bucket.
+    CcWalk inf;
+    inf.point = cc_infinity();
+    inf.a = cc_zero();
+    inf.b = cc_zero();
+    CcWalk out = cc_walk_step(c, inf);
+    if (out.point.infinity) { printf("%s: infinity absorbed\n", name); return 1; }
+
+    // End-to-end collision solve with Q = -G.  The scalar walk lives in a
+    // small window, so Floyd collides well within the published fixture budget.
+    CcCurve fixture = c;
+    fixture.target = negpt(c, c.generator);
+    CcRho r{};
+    r.tortoise.point = fixture.generator;
+    r.tortoise.a = cc_one();
+    r.tortoise.b = cc_zero();
+    r.hare = r.tortoise;
+    for (int i = 0; i < 4096 && !r.collision; ++i)
+        r = cc_rho_advance(fixture, r, 1);
+    if (!r.collision || !cc_point_eq(r.tortoise.point, r.hare.point)) {
+        printf("%s: rho did not produce a normalized collision\n", name); return 1;
+    }
+    CcInteger num = cc_submod(r.tortoise.a, r.hare.a, fixture.order);
+    CcInteger den = cc_submod(r.hare.b, r.tortoise.b, fixture.order);
+    if (cc_is_zero(den)) { printf("%s: sterile rho collision\n", name); return 1; }
+    CcInteger inv = cc_invmod(den, fixture.order);
+    CcInteger k = cc_mulmod(num, inv, fixture.order);
+    CcInteger expected = cc_sub(fixture.order, cc_one());
+    if (!cc_eq(k, expected)) {
+        printf("%s: rho recovered wrong scalar\n", name); return 1;
+    }
+    printf("%s ok (rho %u iterations)\n", name, r.iterations_lo);
     return 0;
 }
 int main()
