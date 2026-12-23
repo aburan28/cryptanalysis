@@ -3,7 +3,7 @@ id: EXP-SIGNED-GAIN-GRAPH-CONSTRUCTOR-001
 experiment_tag: PRIME-SIGNED-GAIN-GRAPH-CONSTRUCTOR-20261223
 version: 1
 title: "Prime-field signed {+1,-1} gain-graph known-label domain constructors (H(Z) product/remainder-tree pair index vs batched pair dictionary vs 4-seed cubic Prony moment base vs multi-target BSGS & Pollard rho across 12b..20b), ECDLP-IDEA-173 Zaslavsky coordinate gain-graph cycle-balance audit (48 curves, 12b..18b), and LEAD-ICE-relation-graph-rank-large-prime 2LP signed multigraph percolation vs configuration-model rewire null (16b..22b)"
-status: frozen
+status: completed
 owner: antigravity
 created: "2026-12-23"
 tags:
@@ -192,3 +192,54 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: ALL-THREE-GAIN-GRAPH-OBSTRUCTIONS-CONFIRMED
+  falsifier_triggered: false
+  commit_1_freeze_sha: bb7bb92819e61de6276b1b21be48637ca23c19c1
+  commit_2_implement_sha: 41e7b8250854bf93f95c1c6375aab75b70a6ada1
+  measurements_file: research/prime_field_signed_gain_graph_constructor_20261223/results/measurements.json
+  measurements_sha256: 99de2d31a0e51e36ccea4bac06e7ace78c759d17b97ee800c1c51d0334240d66
+  benchrec_record: benchmarks/records/20261223T0610Z-signed-gain-graph-constructor-20261223.json
+  otto_ledger: research/prime_field_signed_gain_graph_constructor_20261223/otto_lab/ledger.jsonl
+  otto_entries: 20
+  lean_theorems: 36
+  lean_sorry_count: 0
+  summary_metrics:
+    elapsed_s: 2.4326
+    peak_rss_kb: 6888
+    calibration_827_checks_passed: 10
+    panel1_total_runs: 400
+    panel1_witness_parity_pairs: 80
+    panel1_poly_index_total_ec_adds: 0
+    p20b_poly_e2e_mean_ops30: 22993206.94
+    p20b_hash_e2e_mean_ops30: 180955.75
+    p20b_prony_e2e_mean_ops30: 161163.62
+    p20b_bsgs_e2e_mean_ops30: 38397.62
+    p20b_rho_e2e_mean_ops30: 22237.12
+    p20b_poly_over_hash_e2e_ops30: 127.0654
+    p20b_best_graph_over_multibsgs_label_ops30: 3.4126
+    p20b_best_constructor_over_rho_ops30: 7.2475
+    panel2_curves_audited: 48
+    panel2_min_coord_relation_imbalance_rate: 1.000000
+    panel3_delta060_pooled_cycle_rewire_z: 0.3683
+    panel3_delta060_pooled_short_cycle_rewire_z: -0.1435
+    p22b_lp1_2core_mean_ops30: 555087.88
+    p22b_lp2_gaingraph_mean_ops30: 620702.25
+    p22b_lp2_supercritical_mean_ops30: 4045729.88
+    p22b_rho_mean_ops30: 51456.25
+    p22b_lp2_natural_delta: 0.02775
+    p22b_2lp_over_1lp_ops30: 1.1182
+    p22b_2lp_over_rho_ops30: 12.0627
+  note: >-
+    All deterministic gates and sweeps completed in 2.433 s (peak RSS 6888 KiB) with 10/10 F_{827}
+    calibration checks, 400/400 verified Panel 1 runs (80/80 witness parity, 0 index EC additions on
+    poly_tree), 48/48 Panel 2 curves, and 128/128 verified Panel 3B solves [pcc:unverified]. Frozen
+    falsifiers NOT triggered (ALL-THREE-GAIN-GRAPH-OBSTRUCTIONS-CONFIRMED): (1) at 20b, poly_tree H(Z)
+    is 127.07x costlier in ops30 than hash_pair_dict, complete-set graph labeling is >= 3.41x costlier
+    than multi-target BSGS, and all three constructors are 7.25x..1,034.0x costlier than W=16
+    cyclefree_pollard_rho [pcc:unverified]; (2) all 5 coordinate-only Zaslavsky gain families exhibit
+    100.0% relation-cycle imbalance and 0.0% source recall across 48 curves [pcc:unverified]; (3)
+    elliptic 2LP multigraphs show zero cycle excess over configuration-model rewiring (z = +0.3683 at
+    delta = 0.60), stay subcritical at whole-solve rank stopping (delta_nat = 0.0278 < 0.25 at 22b),
+    and lose 1.12x to 1lp_2core_ic and 12.06x to cyclefree_pollard_rho at 22b [pcc:unverified].

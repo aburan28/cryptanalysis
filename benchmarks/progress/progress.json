@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0610Z-signed-gain-graph-constructor-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,152 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 161163.62,
+      "latest": 161163.62,
+      "latest_derived": {
+        "value_over_reference": 7.247504
+      },
+      "metric": "p20b_best_known_label_constructor_e2e_ops30",
+      "points": [
+        {
+          "commit": "41e7b8250854",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 7.247504
+          },
+          "n": 16,
+          "record": "20261223T0610Z-signed-gain-graph-constructor-20261223",
+          "reference": 22237.12,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Frozen falsifiers NOT triggered (ALL-THREE-GAIN-GRAPH-OBSTRUCTIONS-CONFIRMED): 2.433 s clean-tree run (10/10 F_{827} parity, 400/400 Panel 1 runs with 80/80 witness parity & 0 poly_tree index EC adds yet 127.07x ops30 overhead vs hash_pair_dict, >=3.41x complete-label loss vs multi-target BSGS, and 7.25x..1,034.0x E2E loss vs W=16 Pollard rho at 20b; 100.0% relation-cycle Zaslavsky imbalance & 0.0% source recall across all 5 coordinate gain families on 48 curves; elliptic 2LP cycle z=+0.3683 & short-cycle z=-0.1435 vs configuration-model rewire null, subcritical natural stop delta_nat=0.0278 < 0.25 at 22b, 1.12x slower than 1lp_2core_ic and 12.06x slower than Pollard rho) [pcc:unverified]",
+          "value": 161163.62
+        }
+      ],
+      "problem": "prime-ecdlp-signed-gain-graph-constructor",
+      "unit": "fmul"
+    },
+    {
+      "better": "neutral",
+      "first": 127.0654,
+      "latest": 127.0654,
+      "latest_derived": {},
+      "metric": "p20b_poly_over_hash_pair_e2e_ops30_ratio",
+      "points": [
+        {
+          "commit": "41e7b8250854",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 16,
+          "record": "20261223T0610Z-signed-gain-graph-constructor-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifiers NOT triggered (ALL-THREE-GAIN-GRAPH-OBSTRUCTIONS-CONFIRMED): 2.433 s clean-tree run (10/10 F_{827} parity, 400/400 Panel 1 runs with 80/80 witness parity & 0 poly_tree index EC adds yet 127.07x ops30 overhead vs hash_pair_dict, >=3.41x complete-label loss vs multi-target BSGS, and 7.25x..1,034.0x E2E loss vs W=16 Pollard rho at 20b; 100.0% relation-cycle Zaslavsky imbalance & 0.0% source recall across all 5 coordinate gain families on 48 curves; elliptic 2LP cycle z=+0.3683 & short-cycle z=-0.1435 vs configuration-model rewire null, subcritical natural stop delta_nat=0.0278 < 0.25 at 22b, 1.12x slower than 1lp_2core_ic and 12.06x slower than Pollard rho) [pcc:unverified]",
+          "value": 127.0654
+        }
+      ],
+      "problem": "prime-ecdlp-signed-gain-graph-constructor",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 620702.25,
+      "latest": 620702.25,
+      "latest_derived": {
+        "value_over_reference": 12.062718
+      },
+      "metric": "p22b_2lp_gaingraph_whole_solve_ops30",
+      "points": [
+        {
+          "commit": "41e7b8250854",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 12.062718
+          },
+          "n": 8,
+          "record": "20261223T0610Z-signed-gain-graph-constructor-20261223",
+          "reference": 51456.25,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Frozen falsifiers NOT triggered (ALL-THREE-GAIN-GRAPH-OBSTRUCTIONS-CONFIRMED): 2.433 s clean-tree run (10/10 F_{827} parity, 400/400 Panel 1 runs with 80/80 witness parity & 0 poly_tree index EC adds yet 127.07x ops30 overhead vs hash_pair_dict, >=3.41x complete-label loss vs multi-target BSGS, and 7.25x..1,034.0x E2E loss vs W=16 Pollard rho at 20b; 100.0% relation-cycle Zaslavsky imbalance & 0.0% source recall across all 5 coordinate gain families on 48 curves; elliptic 2LP cycle z=+0.3683 & short-cycle z=-0.1435 vs configuration-model rewire null, subcritical natural stop delta_nat=0.0278 < 0.25 at 22b, 1.12x slower than 1lp_2core_ic and 12.06x slower than Pollard rho) [pcc:unverified]",
+          "value": 620702.25
+        }
+      ],
+      "problem": "prime-ecdlp-signed-gain-graph-constructor",
+      "unit": "fmul"
+    },
+    {
+      "better": "neutral",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel2_coord_gain_relation_imbalance_rate",
+      "points": [
+        {
+          "commit": "41e7b8250854",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 48,
+          "record": "20261223T0610Z-signed-gain-graph-constructor-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifiers NOT triggered (ALL-THREE-GAIN-GRAPH-OBSTRUCTIONS-CONFIRMED): 2.433 s clean-tree run (10/10 F_{827} parity, 400/400 Panel 1 runs with 80/80 witness parity & 0 poly_tree index EC adds yet 127.07x ops30 overhead vs hash_pair_dict, >=3.41x complete-label loss vs multi-target BSGS, and 7.25x..1,034.0x E2E loss vs W=16 Pollard rho at 20b; 100.0% relation-cycle Zaslavsky imbalance & 0.0% source recall across all 5 coordinate gain families on 48 curves; elliptic 2LP cycle z=+0.3683 & short-cycle z=-0.1435 vs configuration-model rewire null, subcritical natural stop delta_nat=0.0278 < 0.25 at 22b, 1.12x slower than 1lp_2core_ic and 12.06x slower than Pollard rho) [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-ecdlp-signed-gain-graph-constructor",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.3683,
+      "latest": 0.3683,
+      "latest_derived": {},
+      "metric": "panel3_delta060_rewire_null_cycle_zscore",
+      "points": [
+        {
+          "commit": "41e7b8250854",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 32,
+          "record": "20261223T0610Z-signed-gain-graph-constructor-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifiers NOT triggered (ALL-THREE-GAIN-GRAPH-OBSTRUCTIONS-CONFIRMED): 2.433 s clean-tree run (10/10 F_{827} parity, 400/400 Panel 1 runs with 80/80 witness parity & 0 poly_tree index EC adds yet 127.07x ops30 overhead vs hash_pair_dict, >=3.41x complete-label loss vs multi-target BSGS, and 7.25x..1,034.0x E2E loss vs W=16 Pollard rho at 20b; 100.0% relation-cycle Zaslavsky imbalance & 0.0% source recall across all 5 coordinate gain families on 48 curves; elliptic 2LP cycle z=+0.3683 & short-cycle z=-0.1435 vs configuration-model rewire null, subcritical natural stop delta_nat=0.0278 < 0.25 at 22b, 1.12x slower than 1lp_2core_ic and 12.06x slower than Pollard rho) [pcc:unverified]",
+          "value": 0.3683
+        }
+      ],
+      "problem": "prime-ecdlp-signed-gain-graph-constructor",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2.433,
+      "latest": 2.433,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "41e7b8250854",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 576,
+          "record": "20261223T0610Z-signed-gain-graph-constructor-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifiers NOT triggered (ALL-THREE-GAIN-GRAPH-OBSTRUCTIONS-CONFIRMED): 2.433 s clean-tree run (10/10 F_{827} parity, 400/400 Panel 1 runs with 80/80 witness parity & 0 poly_tree index EC adds yet 127.07x ops30 overhead vs hash_pair_dict, >=3.41x complete-label loss vs multi-target BSGS, and 7.25x..1,034.0x E2E loss vs W=16 Pollard rho at 20b; 100.0% relation-cycle Zaslavsky imbalance & 0.0% source recall across all 5 coordinate gain families on 48 curves; elliptic 2LP cycle z=+0.3683 & short-cycle z=-0.1435 vs configuration-model rewire null, subcritical natural stop delta_nat=0.0278 < 0.25 at 22b, 1.12x slower than 1lp_2core_ic and 12.06x slower than Pollard rho) [pcc:unverified]",
+          "value": 2.433
+        }
+      ],
+      "problem": "prime-ecdlp-signed-gain-graph-constructor",
+      "unit": "wall_s"
     },
     {
       "better": "lower",
