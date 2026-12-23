@@ -297,6 +297,91 @@ fn radix_quadratic_sum_bruteforce_f2m(
     sum
 }
 
+/// Streaming evaluation of the radix-axis quadratic exponential sum
+/// `Sum_{z in [start, start+count)} G^(z^2) H^z` in F_{2^m}.
+///
+/// The summand sequence is hypergeometric: consecutive terms satisfy
+/// `t_{z+1} / t_z = G^(2z+1) H`, so with `R_z = G^(2z+1) H` the pair
+/// `(t_z, R_z)` evolves by the constant two-state recurrence
+///
+/// ```text
+/// t_{z+1} = t_z * R_z,   R_{z+1} = R_z * G^2.
+/// ```
+///
+/// Two field multiplications per term replace the two `ctx.pow`
+/// exponentiations (~400 field ops per term) of the brute-force reference —
+/// a ~200x reduction, exact with no approximation.  The chunk is seeded by
+/// two `ctx.pow` calls at `z = start`:
+/// `t_start = G^(start^2) H^start`, `R_start = G^(2 start + 1) H`.
+///
+/// Research report 2026-12-23 (quadratic-sum fast-evaluation study): the
+/// full-period char-2 quadratic sums collapse to phases and the full-period
+/// analogue `Sum_{z in Z/M} A^(z^2) = 1` holds, but the interval twist has
+/// no closed form (Weil/Gauss/partial-sum literature gives bounds only, and
+/// the x2-orbit trace trick fails because the chirp scales as 4^k under
+/// doubling while Frobenius scales as 2^k); the streaming evaluator is the
+/// strongest exact route found.  Chunk-parallelism: the sum is a plain
+/// XOR-sum (associative), so slices can be seeded and streamed independently
+/// and combined by field addition — see [`radix_quadratic_sum_chunked_f2m`].
+fn radix_quadratic_sum_streaming_f2m(
+    ctx: F2Ctx<'_>,
+    g: &F2mElement,
+    h: &F2mElement,
+    start: u64,
+    count: u64,
+) -> F2mElement {
+    let mut sum = ctx.zero();
+    if count == 0 {
+        return sum;
+    }
+    let startbu = BigUint::from(start);
+    let startsq = &startbu * &startbu;
+    let mut t = ctx.mul(&ctx.pow(g, &startsq), &ctx.pow(h, &startbu));
+    let mut r = ctx.mul(&ctx.pow(g, &BigUint::from(2 * start + 1)), h);
+    let g2 = ctx.square(g);
+    for _ in 0..count {
+        sum = ctx.add(&sum, &t);
+        t = ctx.mul(&t, &r);
+        r = ctx.mul(&r, &g2);
+    }
+    sum
+}
+
+/// Chunked wrapper for [`radix_quadratic_sum_streaming_f2m`]: splits
+/// `[0, b)` into `min(chunk_count, b)` slices of near-equal length, seeds
+/// and streams each slice independently (two `ctx.pow` calls per slice), and
+/// combines the partial sums by field addition.  The chunk seeds are the
+/// only place the absolute offset enters, so the validation suite exercises
+/// non-divisor chunk counts (where slice lengths differ) to check the
+/// re-seeding at arbitrary offsets.
+fn radix_quadratic_sum_chunked_f2m(
+    ctx: F2Ctx<'_>,
+    g: &F2mElement,
+    h: &F2mElement,
+    b: u64,
+    chunk_count: u64,
+) -> F2mElement {
+    let mut sum = ctx.zero();
+    if b == 0 || chunk_count == 0 {
+        return sum;
+    }
+    let p = chunk_count.min(b);
+    let q = b / p;
+    let r = b % p;
+    let mut start = 0u64;
+    for j in 0..p {
+        let len = if j < r { q + 1 } else { q };
+        if len > 0 {
+            sum = ctx.add(
+                &sum,
+                &radix_quadratic_sum_streaming_f2m(ctx, g, h, start, len),
+            );
+        }
+        start += len;
+    }
+    sum
+}
+
 /// Direct `F_{2^m}` sparse connected-component evaluation of a packed-term
 /// box sum.  This is the field-level analogue of the modular factorization
 /// and avoids auxiliary-prime CRT for bounded digit boxes.
@@ -1083,6 +1168,94 @@ mod tests {
         let h2 = ctx.pow(&h, &BigUint::from(2u8));
         let expected3 = ctx.add(&expected2, &ctx.mul(&g4, &h2));
         assert_eq!(radix_quadratic_sum_bruteforce_f2m(ctx, &g, &h, 3), expected3);
+    }
+
+    /// The streaming evaluator must reproduce the brute-force reference
+    /// exactly: at the tiny manual-`B` values (1, 2, 3), at a larger odd `B`
+    /// (257), under chunking with non-divisor chunk counts (`B = 97`,
+    /// `chunk_count in {2, 3, 5, 7, 8, 97, 128}` — the non-divisor counts
+    /// give slices of unequal length, which is the real check of the
+    /// re-seeding at arbitrary offsets), and at the degenerate boundaries
+    /// (`b = 0`, `count = 0`, `chunk_count > b` caps at `b`).
+    #[test]
+    fn radix_quadratic_sum_streaming_matches_bruteforce_small_b() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let g = F2mElement::from_biguint(&BigUint::from(3u8), 8);
+        let h = F2mElement::from_biguint(&BigUint::from(5u8), 8);
+        for b in [1u64, 2, 3, 17, 257] {
+            assert_eq!(
+                radix_quadratic_sum_streaming_f2m(ctx, &g, &h, 0, b),
+                radix_quadratic_sum_bruteforce_f2m(ctx, &g, &h, b),
+                "streaming vs brute force at b = {b}"
+            );
+        }
+        for cc in [2u64, 3, 5, 7, 8, 97, 128] {
+            assert_eq!(
+                radix_quadratic_sum_chunked_f2m(ctx, &g, &h, 97, cc),
+                radix_quadratic_sum_bruteforce_f2m(ctx, &g, &h, 97),
+                "chunked b = 97 with chunk_count = {cc}"
+            );
+        }
+        // Degenerate boundaries.
+        assert_eq!(radix_quadratic_sum_streaming_f2m(ctx, &g, &h, 0, 0), ctx.zero());
+        assert_eq!(radix_quadratic_sum_streaming_f2m(ctx, &g, &h, 5, 0), ctx.zero());
+        assert_eq!(radix_quadratic_sum_chunked_f2m(ctx, &g, &h, 0, 4), ctx.zero());
+        assert_eq!(radix_quadratic_sum_chunked_f2m(ctx, &g, &h, 10, 0), ctx.zero());
+        assert_eq!(
+            radix_quadratic_sum_chunked_f2m(ctx, &g, &h, 10, 64),
+            radix_quadratic_sum_bruteforce_f2m(ctx, &g, &h, 10),
+            "chunk_count > b caps at b"
+        );
+    }
+
+    /// Streaming throughput benchmark on the real field F_{2^131} (ignored;
+    /// run with `cargo test --release -- --ignored radix_quadratic_sum`).
+    /// Measures the per-term cost of the streaming recurrence to validate the
+    /// large-N extrapolation `2^34 terms x 2 muls/term` against the
+    /// `< 10^4 s` per-axis acceptance target.
+    #[test]
+    #[ignore]
+    fn radix_quadratic_sum_streaming_bench_deg131() {
+        let irr = IrreduciblePoly::deg_131();
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let g = F2mElement::from_biguint(&BigUint::from(3u8), 131);
+        let h = F2mElement::from_biguint(&BigUint::from(5u8), 131);
+        let sample = 1u64 << 20;
+        let start = std::time::Instant::now();
+        let _s = radix_quadratic_sum_streaming_f2m(ctx, &g, &h, 0, sample);
+        let elapsed = start.elapsed().as_secs_f64();
+        let per_term = elapsed / sample as f64;
+        println!(
+            "streaming deg_131: {sample} terms in {elapsed:.3}s = {:.1} ns/term; \
+             extrapolated 2^34 terms = {:.0}s single-thread",
+            per_term * 1e9,
+            per_term * (1u64 << 34) as f64
+        );
+        assert!(per_term < 1e-5, "streaming per-term cost implausibly high");
+    }
+
+    /// Frobenius conjugate audit (research report acceptance (iii)): in
+    /// characteristic 2 the field Frobenius is additive and
+    /// `(G^(z^2) H^z)^(2^k) = (G^(2^k))^(z^2) (H^(2^k))^z`, so
+    /// `S(G^2, H^2, b) = S(G, H, b)^2`.  A structural check that the
+    /// streaming recurrence agrees with the field's Frobenius action, for
+    /// every `b` tested here (the chunked path is covered by the equality
+    /// test above).
+    #[test]
+    fn radix_quadratic_sum_frobenius_conjugate_small_b() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let g = F2mElement::from_biguint(&BigUint::from(3u8), 8);
+        let h = F2mElement::from_biguint(&BigUint::from(5u8), 8);
+        let g2 = ctx.square(&g);
+        let h2 = ctx.square(&h);
+        for b in [1u64, 2, 3, 17, 97] {
+            let s = radix_quadratic_sum_bruteforce_f2m(ctx, &g, &h, b);
+            let s2 = ctx.square(&s);
+            let conjugate = radix_quadratic_sum_streaming_f2m(ctx, &g2, &h2, 0, b);
+            assert_eq!(s2, conjugate, "Frobenius audit at b = {b}");
+        }
     }
 
     #[test]
