@@ -1,0 +1,189 @@
+schema: crypto.experiment/v1
+id: EXP-PADIC-VALUATION-JET-RAMIFICATION-001
+experiment_tag: PADIC-VALUATION-JET-RAMIFICATION-20261223
+version: 1
+title: "ECDLP-IDEA-436 Canonical Prime-to-p Torsion Lift Coordinate-Valuation Profile & GGM-Simulability Gate, ECDLP-IDEA-004 Order-h (h in {1..4}) Witt/Infinitesimal Deformation-Jet Cocycle Audit, and ECDLP-IDEA-160 Functorial Local Ramification & Division-Fiber Invariance vs BSGS & Pollard Rho (12..20-Bit Cold ECDLP)"
+status: active
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - ecdlp-idea-436
+  - padic-torsion-valuation-profile
+  - ggm-simulability-gate
+  - ecdlp-idea-004
+  - witt-deformation-jet-cocycle
+  - ecdlp-idea-160
+  - ramification-division-fiber-invariance
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-EXO-ideas-corpus-algebraic-transforms
+  protocol: research/prime_field_padic_valuation_jet_ramification_20261223/PROTOCOL.md
+  predictions: research/prime_field_padic_valuation_jet_ramification_20261223/PREDICTIONS.md
+  seeds: research/prime_field_padic_valuation_jet_ramification_20261223/SEEDS.json
+  results: research/prime_field_padic_valuation_jet_ramification_20261223/REPORT.md
+  prior_evidence:
+    - research/aux_curve_isogeny_dickson_conjugacy_20261219/REPORT.md
+question:
+  summary: >-
+    (1) On ordinary prime-field elliptic curves E(F_p) of prime order N != p (gcd(N, p) = 1),
+    does the coordinate-valuation profile inv_{j,r}(x) = min(r, v_p(x(Q_hat) - x([j] P_hat)))
+    of the scalar-blind Hensel prime-to-p torsion lift S_hat in E(Z / p^r Z)[N] (without mapping
+    into the formal group) exhibit any intermediate partial-proximity gradient 1 <= v_p < r or
+    escape O(1) strict-GGM / single-Fp-abscissa simulability (ECDLP-IDEA-436)? (2) Across jet
+    orders h in {1, 2, 3, 4} over Z / p^{h+1} Z, does any cocycle-quotiented lift-invariant
+    additive prime-to-p deformation-jet functional J_h^inv : <P> -> Z / p^h Z survive
+    pro-p annihilation Hom(Z / N Z, Z / p^h Z) = {0} (ECDLP-IDEA-004)? (3) Do functorial
+    [p]-division Newton polygons or [ell]-division F_p-splitting factor-degree partitions vary
+    across nonzero subgroup generators Q = [x]P (ECDLP-IDEA-160), and how does
+    padic_torsion_valuation_search compare in cold ops30 and wall ms against bsgs_plain and
+    W = 16 cyclefree_pollard_rho across 12..20-bit cold ECDLP?
+  questions:
+    - id: Q1
+      text: "Across 144 ordinary prime-order curves (10b..20b) and precisions r in {1, 2, 3, 4, 6} (720 cells, 47,520 probes) vs 24 anomalous #E(F_p) = p controls, does scalar-blind Hensel torsion projection achieve 100% exactness ([N]S_hat == O, Q_hat == [x]P_hat mod p^r), how many non-hit pairs exhibit intermediate valuations 1 <= inv_{j,r}(x) < r, and does inv_{j,r}(x) match the O(1) strict-GGM / single-Fp-abscissa simulator identically?"
+    - id: Q2
+      text: "Across 160 ordinary prime-to-p curves (10b..18b) and jet orders h in {1, 2, 3, 4} over Z / p^{h+1} Z (640 cells, 6,400 triples) vs 24 anomalous controls and 160 synthetic N-torsion dual-number jet groups, what fraction of cocycle-quotiented lift-invariant jets J_h^inv(R) are nonzero vs lift-choice noise on unquotiented coordinates?"
+    - id: Q3
+      text: "Across 16 small-prime [p]-division curves (p in {11..37}) and 40 ordinary 12b..20b [ell]-division curves (ell in {2, 3, 5, 7}, 2,560 fiber factorizations) vs planted Lubin-Tate p-primary controls, what is the scalar mutual information of functorial local ramification / division-fiber invariants across nonzero generators Q = [x]P, and how do padic_torsion_valuation_search, bsgs_plain, and W = 16 cyclefree_pollard_rho compare across 480 cold 12b..20b ECDLP solves?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "100% (720/720 cells) exact scalar-blind Hensel prime-to-p torsion lifts; 0/46,080 non-hit probes have 1 <= inv_{j,r}(x) < r (ultrametric flatness inv_{j,r} in {0, r}); 0/47,520 mismatches against the O(1) strict-GGM / single-Fp-abscissa simulator (D2 parity |Z| <= 3.0); and 24/24 (100%) 1-query scalar recovery on anomalous #E(F_p) = p controls."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "100.0% (640/640 cells, 6,400/6,400 triples) vanishing of cocycle-quotiented lift-invariant prime-to-p jets J_h^inv(R) == 0 mod p^h across h in {1, 2, 3, 4}, >99% lift-choice noise on unquotiented coordinates, and 100.0% exact additivity + 1-step recovery on anomalous and synthetic dual-number controls."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "0 generator-dependent differences (0.000000 bits scalar mutual information) in centered [p]-division Newton polygons [(1,1),(p,0),(p^2,0)] and [p]/[ell]-division F_p-splitting factor-degree partitions across all nonzero x in (Z/NZ)^x, vs 100.0% (640/640) base-p digit extraction on the planted Lubin-Tate p-primary control."
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: "All 480/480 cold ECDLP solves across 12b..20b verify [x]P == Q; padic_torsion_valuation_search scales linearly with exponent >= 0.95 >> 0.50; and W = 16 cyclefree_pollard_rho beats bsgs_plain and beats padic_torsion_valuation_search by > 100x in median cold ops30 (> 25x in cold wall ms) at 20b."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-padic-valuation-jet-ramification-20261223
+  frozen:
+    - path: research/prime_field_padic_valuation_jet_ramification_20261223/PROTOCOL.md
+      sha256: 9ac86ee1acc8cc2021ada0b18d84e66c1cdb20f15da49753082f0aa15fd3ec1e
+    - path: research/prime_field_padic_valuation_jet_ramification_20261223/PREDICTIONS.md
+      sha256: 1949ae8829e774ba3e9acefe6554227c96e42c4f17cbcb58ea0c0988c1b10918
+    - path: research/prime_field_padic_valuation_jet_ramification_20261223/SEEDS.json
+      sha256: a63f10a873c034483b9e1cc8558a5a0510f5b5c1b0fdb3739a9cb029644b17c1
+paths:
+  root: research/prime_field_padic_valuation_jet_ramification_20261223
+  out: research/prime_field_padic_valuation_jet_ramification_20261223/results
+matrix:
+  axes:
+    bits: [12, 14, 16, 18, 20]
+    solver:
+      - padic_torsion_valuation_search
+      - bsgs_plain
+      - cyclefree_pollard_rho
+    precision_r: [1, 2, 3, 4, 6]
+    jet_order_h: [1, 2, 3, 4]
+    stream: [A, A_prime]
+  id_template: "b{{bits}}-{{solver}}-r{{precision_r}}-h{{jet_order_h}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_padic_valuation_jet_ramification_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_padic_valuation_jet_ramification_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_padic_valuation_jet_ramification_20261223/native/target/release/padic_valuation_jet_ramification
+      - --out
+      - research/prime_field_padic_valuation_jet_ramification_20261223/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_padic_valuation_jet_ramification_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0111
+metrics:
+  - id: idea436-intermediate-valuations
+    kind: counted
+    unit: count
+    description: "Non-hit probes across 144 ordinary curves and r in {1,2,3,4,6} with intermediate valuation 1 <= inv_{j,r}(x) < r (must equal 0)."
+    primary: true
+  - id: idea436-ggm-simulator-mismatches
+    kind: counted
+    unit: count
+    description: "Mismatches between inv_{j,r}(x) and O(1) strict-GGM / single-Fp-abscissa simulator across 47,520 probes (must equal 0)."
+    primary: true
+  - id: idea004-lift-invariant-nonzero-jets
+    kind: counted
+    unit: count
+    description: "Ordinary prime-to-p curve-order cells (out of 640 across h in {1,2,3,4}) with nonzero cocycle-quotiented lift-invariant additive jet J_h^inv(R) (must equal 0)."
+    primary: true
+  - id: idea160-functorial-fiber-mi-bits
+    kind: derived
+    unit: bits
+    description: "Maximum empirical scalar mutual information (in bits) of [p]-division Newton polygons and [p]/[ell]-division factor-degree partitions across nonzero subgroup generators Q = [x]P."
+    primary: true
+  - id: padic-valuation-search-ops-exponent
+    kind: derived
+    unit: exponent
+    description: "Empirical log-log scaling exponent d ln median_ops30 / d ln N of padic_torsion_valuation_search across 12b..20b."
+    primary: true
+  - id: e2e-20b-padic-over-rho-ops30
+    kind: derived
+    unit: ratio
+    description: "Ratio of median cold ops30 at 20b for padic_torsion_valuation_search relative to W = 16 cyclefree_pollard_rho."
+    primary: true
+outcome:
+  decision_rules:
+    - id: TRIPLE-PADIC-OBSTRUCTION-CONFIRMED-FLAT-VALUATION-JET-ANNIHILATION-FIBER-INVARIANCE
+      about: [Q1, Q2, Q3]
+      when: "idea436_torsion_lift_failures == 0 AND idea436_intermediate_valuations == 0 AND idea436_ggm_simulator_mismatches == 0 AND anomalous_1query_recoveries == 24 AND idea004_lift_invariant_nonzero_jets == 0 AND idea004_dual_control_recoveries == 160 AND idea160_functorial_fiber_mi_bits == 0.0 AND idea160_lubin_tate_control_recoveries == 640 AND e2e_verified_solves == 480 AND padic_valuation_search_ops_exponent >= 0.90 AND median_ops30_20b(cyclefree_pollard_rho) < median_ops30_20b(bsgs_plain) AND median_ops30_20b(bsgs_plain) < median_ops30_20b(padic_torsion_valuation_search)"
+      verdict: "triple-padic-obstruction-confirmed (ECDLP-IDEA-436 prime-to-p torsion lift coordinate valuation is ultrametric-flat inv_{j,r} in {0, r} with 0 intermediate valuations and 0 strict-GGM simulator mismatches; ECDLP-IDEA-004 cocycle-quotiented Witt/infinitesimal jets vanish identically across h = 1..4 via Hom(Z/NZ, Z/p^h Z) = {0}; ECDLP-IDEA-160 functorial [p]/[ell]-division fibers have 0.000000 bits scalar MI across nonzero generators; W = 16 Pollard rho strictly dominates bsgs_plain and padic_torsion_valuation_search across 12..20 bits)"
+    - id: FALSIFIER-PADIC-PROXIMITY-NONZERO-JET-OR-SCALAR-RAMIFICATION
+      about: [Q1, Q2, Q3]
+      when: "idea436_intermediate_valuations > 0 OR idea004_lift_invariant_nonzero_jets > 0 OR idea160_functorial_fiber_mi_bits > 0.01 OR padic_valuation_search_ops_exponent <= 0.45 OR median_ops30_20b(padic_torsion_valuation_search) < median_ops30_20b(cyclefree_pollard_rho)"
+      verdict: "sub-obstruction-detected (either prime-to-p torsion coordinate valuations exhibit partial proximity 1 <= v_p < r, a lift-invariant additive prime-to-p jet is nonzero, functorial division fibers leak scalar digits, or padic_torsion_valuation_search beats cold W = 16 Pollard rho at 20 bits)"
+  invalidation:
+    - "Any failure of [N]P_hat == O, [N]Q_hat == O, or Q_hat == [x]P_hat mod p^r on the 720 ordinary torsion-lift cells."
+    - "Any failure on the 24 anomalous #E(F_p) = p controls, 160 synthetic dual-number jet controls, or 640 planted Lubin-Tate p-primary controls."
+    - "Any end-to-end discrete logarithm verification failure [x]P != Q across the 480 cold solves."
+    - "Any sorry or non-standard axiom in lean/PadicValuationJetRamification.lean."
+  censoring:
+    - "Total measurement suite runtime exceeding 40 s."
+reporting:
+  results_file: research/prime_field_padic_valuation_jet_ramification_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_padic_valuation_jet_ramification_20261223/results/measurements.json
+    - research/prime_field_padic_valuation_jet_ramification_20261223/REPORT.md
+    - research/prime_field_padic_valuation_jet_ramification_20261223/REPORT.svg
+    - research/prime_field_padic_valuation_jet_ramification_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
