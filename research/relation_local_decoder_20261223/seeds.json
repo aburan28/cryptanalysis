@@ -6,8 +6,8 @@
   "seed_encoding": "32-byte lowercase hexadecimal, interpreted as opaque BLAKE3 key material",
   "prng": {
     "name": "BLAKE3-counter-v1",
-    "library": "blake3 Rust crate 1.5.x from suite/Cargo.lock",
-    "derivation": "BLAKE3(key=master_seed_bytes, input=domain || 0x00 || case_id || 0x00 || logical_stream || 0x00 || counter_u64_le)",
+    "library": "blake3 Rust crate 1.8.7 from suite/Cargo.lock (Cargo.toml requirement 1.5)",
+    "derivation": "BLAKE3(key=master_seed_bytes, input=study_id || '/' || domain || 0x00 || case_id || 0x00 || logical_stream || 0x00 || replicate_u64_le || 0x00 || counter_u64_le); ordinary draws use counter=0; for Fisher-Yates descending index i the initial logical_stream is 'permutation-fisher-yates/i', and each rejection increments that decimal suffix",
     "output": "concatenate 32-byte blocks for counter=0,1,...; consume each random integer from 8 little-endian bytes; rejection-sample when a bounded integer draw is >= floor(2^64/bound)*bound",
     "rejection_rule": "for bounded draws only; target d uses the single frozen modulo reduction specified in PROTOCOL.md instead",
     "independence": "domain-separated logical streams; no OS entropy, wall clock, process ID, host name, scheduling order or worker identity"

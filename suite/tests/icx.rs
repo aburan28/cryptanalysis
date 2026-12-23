@@ -465,3 +465,41 @@ fn split_graph_fresh_and_verify_cli_expose_frozen_contracts() {
         .status
         .success());
 }
+
+
+#[test]
+fn relation_local_decoder_runs_frozen_controls_through_the_cli() {
+    let protocol = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../research/relation_local_decoder_20261223/PROTOCOL.md"
+    );
+    let seeds = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../research/relation_local_decoder_20261223/seeds.json"
+    );
+    let output = std::env::temp_dir().join(format!(
+        "relation-local-decoder-{}-{:?}.jsonl",
+        std::process::id(),
+        std::thread::current().id()
+    ));
+    let output_text = output.to_str().expect("UTF-8 temporary path");
+    let report = run_json(&[
+        "relation-local-decoder",
+        "--protocol",
+        protocol,
+        "--seeds",
+        seeds,
+        "--output",
+        output_text,
+    ]);
+    assert_eq!(report["operation"], "relation_local_decoder");
+    assert_eq!(report["control_failures"], 0);
+    assert_eq!(report["planted_failures"], 0);
+    assert!(report["rows"].as_u64().unwrap() >= 12);
+    let bytes = std::fs::read(&output).expect("frozen JSONL output");
+    assert_eq!(
+        bytes.iter().filter(|byte| **byte == b'\n').count() as u64,
+        report["rows"].as_u64().unwrap()
+    );
+    std::fs::remove_file(output).expect("remove temporary JSONL");
+}
