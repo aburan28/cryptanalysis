@@ -1,0 +1,188 @@
+schema: crypto.experiment/v1
+id: EXP-XEDNI-E8-SHIODA-SURFACE-001
+experiment_tag: XEDNI-E8-SHIODA-SURFACE-20261223
+version: 1
+title: "Shioda-Tate E_8 rational elliptic surface (deg a <= 4, deg b <= 6, rank <= 8) k = 7, 8, 9 prescribed-fiber function-field Xedni construction, hidden 2D Mobius gauge & isotrivial rank-collapse audit, JKSSS bounded-height obstruction, and cold ECDLP cost vs cyclefree_pollard_rho"
+status: planned
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - xedni
+  - function-field-lift
+  - rational-elliptic-surface
+  - shioda-tate-e8-lattice
+  - mobius-gauge-symmetry
+  - jksss-compatibility-law
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-TRF-function-field-xedni-lift
+  secondary_atlas_lead: LEAD-EXO-global-lift-height
+  protocol: research/prime_field_xedni_e8_shioda_surface_20261223/PROTOCOL.md
+  predictions: research/prime_field_xedni_e8_shioda_surface_20261223/PREDICTIONS.md
+  seeds: research/prime_field_xedni_e8_shioda_surface_20261223/SEEDS.json
+  results: research/prime_field_xedni_e8_shioda_surface_20261223/REPORT.md
+  prior_evidence:
+    - research/prime_field_xedni_ff_deg2_20261220/REPORT.md
+    - research/prime_field_open_leads_registry_20261217/EXPERIMENTS/XEDNI-FF-DEG2.md
+    - research/prime_field_open_leads_registry_20261217/EXPERIMENTS/LIFT-GLOBAL.md
+question:
+  summary: >-
+    Do random independent k = 9 point tuples P_1, ..., P_9 on an ordinary prime-order elliptic
+    curve E/F_p : y^2 = x^3 + A x + B admit non-isotrivial Shioda-Tate E_8 rational elliptic
+    surface lifts Y^2 = X^3 + a(t) X + b(t) (deg a <= 4, deg b <= 6, rank <= 8) with degree-(2, 3)
+    polynomial sections specializing to P_i at t = 0 with asymptotic probability p^{-alpha_9} for
+    alpha_9 < 0.50 (yielding integer linear relations faster than cyclefree_pollard_rho), or do
+    the hidden 2D Mobius gauge group Aut(P^1, 0) (capping moduli at 2k + 8 vs 3k equations),
+    isotrivial twist rank collapse (rank = 4), and the JKSSS / Shioda E_8 bounded-height
+    compatibility law restrict k = 9 non-isotrivial lifts to pre-existing bounded-integer
+    relations with asymptotic probability O(p^{-1}) (alpha_9 >= 1.0) and Theta(p) cold ECDLP cost?
+  questions:
+    - id: Q1
+      text: "After exact linear t^1..t^3 elimination of (v_{i,1}, v_{i,2}, v_{i,3}) from (5k + 10, 6k) to (2k + 10, 3k), what is the exact Jacobian rank of the reduced system across k in {6, 7, 8, 9, 10} and p in {101, 257, 509, 1009} at the isotrivial twist locus I(alpha), on smooth non-isotrivial solutions, after 2D Mobius gauge fixing, and at generic off-solution points?"
+    - id: Q2
+      text: "Across p in {19, 31, 61, 101, 257, 509, 1009, 2003, 4093} and k in {7, 8, 9}, what is the exact non-isotrivial lift hit probability p^{-alpha_k} and Shioda E_8 Gram rank, and does ANY k = 9 tuple admit a non-isotrivial lift unless a bounded-integer E_8 root relation already holds on E(F_p)?"
+    - id: Q3
+      text: "Does planted_e8_dep_9tuple recover the exact rank-8 E_8 integer kernel 100% of the time, and how does cold blind ECDLP cost via function-field E_8 surface relation search compare against cyclefree_pollard_rho in charged F_p multiplications across p?"
+  predictions:
+    - id: P1
+      about: [Q2, Q3]
+      text: "Falsifier NOT triggered: across p in {257, 509, 1009, 2003, 4093} (n > 232), expected k = 9 non-isotrivial lifts follow 232 / (n - 1) = Theta(p^{-1}) (alpha_{9,sol} ~ 1.00 >> 0.50, alpha_{9,hit} > 0.50), and xedni_e8_surface_blind_dlp scales as Theta(p^{1.0}) losing strictly to cyclefree_pollard_rho Theta(p^{0.5}) across p >= 509."
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: "Exact Jacobian rank collapses to 4 at every isotrivial point I(alpha), equals [18, 21, 24, 26, 28] = min(3k, 2k + 8) on every smooth non-isotrivial solution due to the free 2D Mobius gauge orbit (square 24 = 24 at k = 8, codimension-1 26 < 27 at k = 9), and equals [18, 21, 24, 27, 30] at generic ambient points."
+      confidence: 0.99
+    - id: P3
+      about: [Q2, Q3]
+      text: "k = 8 generic lifts succeed with O(1) non-isotrivial orbit (alpha_8 ~ 0.00) but full Shioda Gram rank 8 (det = 9 != 0, 0 ECDLP relations); 100% of non-isotrivial k = 9 lifts obey rank <= 8 and JKSSS compatibility (0/640 lifts on jksss_obstruction_ctrl); 576/576 planted_e8_dep_9tuple instances recover exact integer relations."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-xedni-e8-shioda-20261223
+  frozen:
+    - path: research/prime_field_xedni_e8_shioda_surface_20261223/PROTOCOL.md
+      sha256: e47c43aeffec27a904d3de8df4244758ee4a805ffffe82461cc95706362150b1
+    - path: research/prime_field_xedni_e8_shioda_surface_20261223/PREDICTIONS.md
+      sha256: bcbd7bf4813bb5ce4c8138a90a4d6725a14abae7d7781188e867d36f205eea5f
+    - path: research/prime_field_xedni_e8_shioda_surface_20261223/SEEDS.json
+      sha256: a707f04f130069383108d5fdcf01fed5d1863d50623dec49b70da144b47726b9
+paths:
+  root: research/prime_field_xedni_e8_shioda_surface_20261223
+  out: research/prime_field_xedni_e8_shioda_surface_20261223/results
+matrix:
+  axes:
+    p: [19, 31, 61, 101, 257, 509, 1009, 2003, 4093]
+    k: [6, 7, 8, 9, 10]
+    arm:
+      - isotrivial_locus
+      - non_isotrivial_solution
+      - gauge_fixed_non_isotrivial
+      - random_independent_tuple
+      - jksss_obstruction_ctrl
+      - planted_e8_dep_9tuple
+      - xedni_e8_surface_blind_dlp
+      - cyclefree_pollard_rho
+    stream: [A, A_prime]
+  id_template: "p{{p}}-k{{k}}-{{arm}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_xedni_e8_shioda_surface_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_xedni_e8_shioda_surface_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_xedni_e8_shioda_surface_20261223/native/target/release/xedni_e8_shioda_surface
+      - --out
+      - research/prime_field_xedni_e8_shioda_surface_20261223/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_xedni_e8_shioda_surface_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.025
+metrics:
+  - id: jacobian-rank-isotrivial
+    kind: counted
+    unit: rank
+    description: "Exact mod-p Jacobian rank of the reduced (2k + 10) -> 3k system at the isotrivial twist locus I(alpha)."
+    primary: true
+  - id: jacobian-rank-non-isotrivial
+    kind: counted
+    unit: rank
+    description: "Exact mod-p Jacobian rank of the reduced (2k + 10) -> 3k system on smooth 12-I_1 non-isotrivial solutions."
+    primary: true
+  - id: alpha9-non-isotrivial-hit-exponent
+    kind: derived
+    unit: exponent
+    description: "Fitted log-log scaling exponent alpha_9 of P_hit(k = 9) ~ p^{-alpha_9} across p in {257, 509, 1009, 2003, 4093} (falsifier gate < 0.50)."
+    primary: true
+  - id: alpha9-non-isotrivial-sol-exponent
+    kind: derived
+    unit: exponent
+    description: "Fitted log-log scaling exponent of expected non-isotrivial k = 9 section lifts per random 9-tuple across p in {257..4093}."
+    primary: true
+  - id: planted-e8-kernel-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of planted non-isotrivial 9-section rational elliptic surfaces where rank(<s_i, s_j>_{E_8}) <= 8 recovers exact integer relation sum c_i P_i = O."
+    primary: true
+  - id: blind-dlp-fpm-ratio-vs-rho
+    kind: derived
+    unit: ratio
+    description: "Ratio of mean charged F_p multiplications for xedni_e8_surface_blind_dlp divided by cyclefree_pollard_rho."
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-SUBRHO-E8-SURFACE-LIFT
+      about: [Q2, Q3]
+      when: "alpha9_non_isotrivial_hit_exponent < 0.50 across p in {257, 509, 1009, 2003, 4093} OR xedni_e8_surface_blind_dlp achieves lower mean total_fpm than cyclefree_pollard_rho across p in {509, 1009, 2003, 4093}"
+      verdict: "falsifier-triggered (sub-rho function-field E_8 surface lift relation rate discovered)"
+    - id: OBSTRUCTION-CONFIRMED-JKSSS-AND-MOBIUS-GAUGE
+      about: [Q1, Q2, Q3]
+      when: "jacobian_rank_isotrivial == 4, jacobian_rank_non_isotrivial == [18,21,24,26,28], planted_e8_kernel_recovery_rate == 1.0, jksss_obstruction_ctrl_hits == 0, alpha9_non_isotrivial_hit_exponent >= 0.50, and blind_dlp_fpm_ratio_vs_rho > 1.0 across p >= 509"
+      verdict: "obstruction-confirmed (2D Mobius gauge reduces effective parameters to 2k + 8 vs 3k making k = 9 codimension-1, isotrivial twists collapse Jacobian rank to 4, and Shioda-Tate E_8 bounded height forces k = 9 non-isotrivial lifts to require pre-existing tiny-integer relations with O(p^{-1}) hit probability and Theta(p) blind ECDLP cost)"
+  invalidation:
+    - "Any polynomial section residual Y_i(t)^2 - X_i(t)^3 - a(t) X_i(t) - b(t) != 0 mod p or t = 0 specialization mismatch."
+    - "Failure of planted_e8_dep_9tuple to satisfy rank(<s_i, s_j>_{E_8}) <= 8 and recover sum c_i P_i = O."
+    - "Any blind ECDLP discrete logarithm verification failure x_rec * G != Q."
+    - "Any non-zero sorry or forbidden token in lean/XedniE8ShiodaSurface.lean."
+  censoring:
+    - "Total measurement suite runtime exceeding 90 s."
+reporting:
+  results_file: research/prime_field_xedni_e8_shioda_surface_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_xedni_e8_shioda_surface_20261223/results/measurements.json
+    - research/prime_field_xedni_e8_shioda_surface_20261223/REPORT.md
+    - research/prime_field_xedni_e8_shioda_surface_20261223/REPORT.svg
+    - research/prime_field_xedni_e8_shioda_surface_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
