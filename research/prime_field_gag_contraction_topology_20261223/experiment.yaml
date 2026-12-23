@@ -1,0 +1,180 @@
+schema: crypto.experiment/v1
+id: EXP-GAG-CONTRACTION-TOPOLOGY-001
+experiment_tag: GAG-CONTRACTION-TOPOLOGY-20261223
+version: 1
+title: "Graphical Algebraic Geometry presentation planning (chain vs balanced_tree vs monolithic S_4/S_5 Semaev diagram contractions) under measured msolve 0.11.0 F4 cost on E(F_p) (m=3, 4) and Weil-descended E(F_{p^3}) (n=m=3), plus cold blind ECDLP cost vs engineered_mitm and cyclefree_pollard_rho"
+status: running
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - extension-field-weil-descent
+  - graphical-algebraic-geometry
+  - semaev-summation-polynomials
+  - sylvester-resultant-contraction
+  - msolve-f4-groebner
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-ICE-gag-contraction-planner
+  literature_refs:
+    - KN-LIT-c9e59d
+    - KN-TECH-b18366
+  protocol: research/prime_field_gag_contraction_topology_20261223/PROTOCOL.md
+  predictions: research/prime_field_gag_contraction_topology_20261223/PREDICTIONS.md
+  seeds: research/prime_field_gag_contraction_topology_20261223/SEEDS.json
+  results: research/prime_field_gag_contraction_topology_20261223/REPORT.md
+  prior_evidence:
+    - crypto:research/lead_sweep_20261110/LEAD-ICE-gag-contraction-planner/RESULT.md
+question:
+  summary: >-
+    Does Graphical Algebraic Geometry (KN-LIT-c9e59d) presentation choice among chain,
+    balanced_tree, and resultant-contracted monolithic S_{m+1} Semaev diagram rewrites alter
+    measured msolve 0.11.0 classical F4 Gröbner matrix cells and net wall time beyond A/A
+    separating-form/permutation noise across prime-field E(F_p) (m = 3, 4; p in {307, 1009, 4099,
+    16381}) and Weil-descended E(F_{p^3}) (n = m = 3; p in {307, 1009, 4099}), why do the two
+    field regimes sit on opposite sides of the variable-count vs degree Macaulay crossover, and
+    does any GAG F4 topology achieve cold prime-field E(F_p) blind ECDLP cost beating
+    engineered_mitm and cyclefree_pollard_rho at p = 16,381?
+  questions:
+    - id: Q1
+      text: "On prime-field E(F_p) across p in {307, 1009, 4099, 16381} with univariate factor-base membership M_B(x_i) = 0 (m = 3 with |B| in {4, 6, 8}; m = 4 with |B| in {3, 4, 5}), how do chain, balanced_tree, and monolithic (S_4, S_5) compare in exact F4 degree, peak F4 matrix cells, total F4 cells, net wall time, A/A spread, and exact enumeration agreement?"
+    - id: Q2
+      text: "On Weil-descended extension-field E(F_{p^3}) (n = m = 3) across p in {307, 1009, 4099} (30 planted instances across Stream A + Stream A'), does monolithic S_4 (contracting the internal wire over F_{p^3} before Weil descent to halve base-field variables 6 -> 3) replicate the ~0.110x F4 matrix-cell advantage over chain far outside A/A spread with 100% enumeration agreement?"
+    - id: Q3
+      text: "In end-to-end cold prime-field E(F_p) blind ECDLP across p in {307, 1009, 4099, 16381}, how do in-process DRL F4 GAG topologies (chain, balanced_tree, monolithic) compare in counted F_p operations (ops30) and wall-clock time against engineered_mitm and cyclefree_pollard_rho?"
+  predictions:
+    - id: P1
+      about: [Q3]
+      text: "Falsifier NOT triggered: at p = 16,381 (and across all 4 primes), all three GAG F4 cold blind ECDLP arms cost > 50x more counted F_p ops30 and wall time than both engineered_mitm and cyclefree_pollard_rho, with 100% (80/80) verified [x*]G == Q."
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: "On prime-field E(F_p) at m = 4 with |B| in {3, 4, 5} < 8 = deg_{x_i}(S_5), chain and balanced_tree use < 0.01x (> 100x fewer) peak F4 matrix cells than monolithic S_5 due to degree-32 Macaulay overflow prior to degree-|B| clipping, while balanced_tree / chain stays order-1 ([0.65x, 1.50x]); at m = 3, monolithic / chain > 1.2x at |B| = 4 and decreases monotonically as |B| grows 4 -> 6 -> 8."
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: "On Weil-descended E(F_{p^3}) (n = m = 3, 30 planted instances across p in {307, 1009, 4099}), monolithic S_4 uses ~0.110x ([0.08x, 0.15x]) total F4 matrix cells and ~0.18x ([0.12x, 0.25x]) peak F4 matrix cells vs chain on 30/30 instances, far beyond the < 5% A/A spread, while balanced_tree / chain stays near ~1.10x; 100% (630/630) Panel 1 + Panel 2 runs match exact group-law enumeration."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-gag-contraction-topology-20261223
+  frozen:
+    - path: research/prime_field_gag_contraction_topology_20261223/PROTOCOL.md
+      sha256: d9d2fd70805be97524426280efc10ebc2b71ed2e5bf8ae25416d38532464bccd
+    - path: research/prime_field_gag_contraction_topology_20261223/PREDICTIONS.md
+      sha256: e443cff4987bdee4c53e76f1893dff245c8cc3d5715acf5be23549387124a972
+    - path: research/prime_field_gag_contraction_topology_20261223/SEEDS.json
+      sha256: 34cb3bc65efdf71aae5ed388f9f943a137469f2de81673819bdcf96fec7ec000
+paths:
+  root: research/prime_field_gag_contraction_topology_20261223
+  out: research/prime_field_gag_contraction_topology_20261223/results
+matrix:
+  axes:
+    p: [307, 1009, 4099, 16381]
+    panel: [fp_m3, fp_m4, fp3_n3m3, cold_blind_ecdlp]
+    topology:
+      - chain
+      - balanced_tree
+      - monolithic
+      - chain_aa
+      - monolithic_aa
+      - engineered_mitm
+      - cyclefree_pollard_rho
+    stream: [A, A_prime]
+  id_template: "p{{p}}-{{panel}}-{{topology}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_gag_contraction_topology_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_gag_contraction_topology_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_gag_contraction_topology_20261223/native/target/release/gag_contraction_topology
+      - --out
+      - research/prime_field_gag_contraction_topology_20261223/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_gag_contraction_topology_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.025
+metrics:
+  - id: fp-m4-chain-over-mono-peak-cells
+    kind: derived
+    unit: ratio
+    description: "Geometric/pooled ratio of peak msolve F4 matrix cells (chain / monolithic S_5) on prime-field E(F_p) m = 4 across p in {307, 1009, 4099, 16381} and |B| in {3, 4, 5}."
+    primary: true
+  - id: fp3-n3m3-mono-over-chain-total-cells
+    kind: derived
+    unit: ratio
+    description: "Mean ratio of total msolve F4 matrix cells (monolithic S_4 / chain) across 30 planted Weil-descended E(F_{p^3}) n = m = 3 instances over p in {307, 1009, 4099}."
+    primary: true
+  - id: fp3-n3m3-mono-over-chain-peak-cells
+    kind: derived
+    unit: ratio
+    description: "Mean ratio of peak msolve F4 matrix cells (monolithic S_4 / chain) across 30 planted Weil-descended E(F_{p^3}) n = m = 3 instances over p in {307, 1009, 4099}."
+    primary: true
+  - id: enumeration-agreement-rate
+    kind: counted
+    unit: ratio
+    description: "Fraction of all 630 Panel 1 + Panel 2 msolve runs whose lifted & curve-verified relation set matches exact group-law tuple enumeration."
+    primary: true
+  - id: p16381-best-gag-ic-over-rho-ops30
+    kind: derived
+    unit: ratio
+    description: "Ratio of best cold GAG F4 index-calculus arm mean ops30 divided by cyclefree_pollard_rho mean ops30 at p = 16,381."
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-SUBRHO-PRIME-GAG-TOPOLOGY
+      about: [Q1, Q3]
+      when: "any GAG topology reduces msolve F4 matrix cells >= 20% (> 2x max A/A deviation) across p in {307, 1009, 4099, 16381} AND achieves lower mean ops30 and wall_ns than both engineered_mitm and cyclefree_pollard_rho at p = 16,381"
+      verdict: "falsifier-triggered (sub-rho prime-field GAG F4 contraction topology discovered)"
+    - id: TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED
+      about: [Q1, Q2, Q3]
+      when: "enumeration_agreement_rate == 1.0, fp_m4_chain_over_mono_peak_cells < 0.01, fp3_n3m3_mono_over_chain_total_cells in [0.08, 0.16] outside A/A spread, and all GAG F4 cold blind ECDLP arms cost strictly more ops30 and wall_ns than engineered_mitm and cyclefree_pollard_rho at p = 16,381"
+      verdict: "two-regime-crossover-confirmed-subrho-falsified (presentation choice is a real >9x..300x F4 solver-stage parameter governed by the Weil-wire vs FB-degree Macaulay crossover, replicating ~0.110x monolithic S_4 on F_{p^3} while inverting to <0.01x chain/tree vs monolithic S_5 on small-|B| F_p, and losing strictly to MITM and Pollard rho on cold E(F_p) blind ECDLP)"
+  invalidation:
+    - "Any discrepancy between msolve lifted canonical relations and exact group-law tuple enumeration across the 630 Panel 1 + Panel 2 runs."
+    - "Any non-zero polynomial residual in the internal Rust evaluator on extracted msolve roots."
+    - "Any cold blind ECDLP discrete-logarithm verification failure [x*]G != Q across the 80 Panel 3 solves."
+    - "Any non-zero sorry or non-standard axiom in lean/GagContractionTopology.lean."
+  censoring:
+    - "Total measurement suite runtime exceeding 90 s."
+reporting:
+  results_file: research/prime_field_gag_contraction_topology_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_gag_contraction_topology_20261223/results/measurements.json
+    - research/prime_field_gag_contraction_topology_20261223/REPORT.md
+    - research/prime_field_gag_contraction_topology_20261223/REPORT.svg
+    - research/prime_field_gag_contraction_topology_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3.1-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
