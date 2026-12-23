@@ -140,13 +140,45 @@ before the collision window at steps 15-18.
   carry propagation in the modular additions of the schedule (which are
   actually XOR in SHA-256's schedule, so this is correct).
 
+## SAT-based collision search (MILP-guided)
+
+Using the round-6 CNF/SAT infrastructure (`sha256_trail_cnf.rs`) with
+CaDiCaL solver to find actual message pairs for step-reduced collisions.
+
+### Verified collisions found
+
+| R  | Solver     | Seed | Solve time | Diff words | Verified |
+|----|------------|------|------------|------------|----------|
+| 16 | cadical    | 42   | 0.1s       | 9 (W7-15) | Yes      |
+| 17 | cadical    | 42   | 2.7s       | all 16+1   | Yes      |
+| 18 | cadical    | 42   | 57.4s      | all 16+2   | Yes      |
+| 19 | cadical    | 42   | (running)  |            |          |
+
+**All collisions are standard-IV** (SHA-256 initial value, not semi-free-
+start). Each is independently verified: both messages produce the same
+intermediate state at the collision window.
+
+The scaling is roughly 20x per step (exponential in R). R=19 estimated
+at ~1200s. R=20+ likely needs either:
+- Message modification techniques (neutral bits, boomerangs)
+- Structural constraints from the MILP trail to guide the search
+- Parallel random restarts with varied seeds
+
+### MILP-guided restriction
+
+Restricting diff_words to {7,12} (from the MILP trail) makes the SAT
+instance harder, not easier: the solver loses degrees of freedom that it
+uses to satisfy the collision condition. The unguided search (all words
+free) is faster because the solver can distribute differences across more
+words to find a solution.
+
 ## Next steps
 
-1. Add bit-level carry-chain constraints for the round function's modular
-   additions (Mouha-Preneel approach) to get tighter probability bounds.
-2. Run R=26-40 with longer time limits (600s+) to complete the curve.
-3. Use the R=19 optimal trail as a starting point for a concrete collision
-   search with the CNF/SAT machinery from round 6.
+1. Wait for R=19 collision search result (~1200s estimated).
+2. If R=19 succeeds, attempt R=20 with longer timeout.
+3. Add bit-level carry-chain constraints to the MILP model for tighter
+   probability bounds at higher R.
+4. Consider message modification techniques for R>20.
 
 ## Files
 
