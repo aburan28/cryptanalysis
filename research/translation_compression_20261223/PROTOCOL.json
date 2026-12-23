@@ -3,6 +3,13 @@
   "study_id": "translation-compression-20261223",
   "frozen_on": "2026-12-22",
   "base_commit": "36c97b32f0314f02e680fe9ac55388c64068c612",
+  "pre_outcome_amendments": [
+    {
+      "date": "2026-12-22",
+      "reason": "Close accounting gaps found during implementation, before any panel outcome existed",
+      "change": "Count hash-table reads/writes, permutation seen-table writes, primality trials, field setup, and rank zero tests; remove an accidental duplicate curve enumeration. Targets, controls, threshold, and predictions are unchanged."
+    }
+  ],
   "pr": 3416,
   "seed_manifest_sha256": "30540c4833095dcbf406ddad012e44a1ff9d0f5b164c6f2ea59e961671f51382",
   "question": "Does exact translation-by-G on the full affine-coordinate delta-function basis admit coordinate-structure compression whose complete construction, certification, target eigencomponent extraction, scalar extraction, and verification cost is strictly below sqrt(r)?",
@@ -55,7 +62,7 @@
     "random_permutation": "Each frozen Fisher-Yates permutation must be rejected by the exact translation certificate; spectral extraction is refused when that certificate fails."
   },
   "work_accounting": {
-    "unit": "one affine group addition, scalar-multiplication group operation, coordinate-basis evaluation, binary-search comparison, field multiplication/division in exact linear algebra or spectral arithmetic, or dense table write",
+    "unit": "one affine group addition, scalar-multiplication group operation, coordinate-basis evaluation, binary-search comparison, field multiplication/division or primality trial in exact arithmetic, rank zero test, dense table write, or hash/seen-table read/write",
     "charged_total": "all curve enumeration/setup, on-the-fly construction, exact certificates, dense controls, eigencomponent evaluation, scalar extraction, and final [d]G=Q verification; report separate counters as well as their sum",
     "threshold": "For each curve and complete recovery path, escalation requires charged_total^2 < r (strict integer form of charged_total < sqrt(r)). A constant-size formula with r required evaluations does not qualify. Dense r by r materialization is control-only and can never qualify.",
     "rho_comparison": "Report charged_total / floor(sqrt(r)) as a scale diagnostic. No measured Pollard-rho wall-time or speedup claim is made."

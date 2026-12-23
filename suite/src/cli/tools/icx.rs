@@ -33,8 +33,8 @@ use serde_json::{json, Value};
 use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
 use crate::cryptanalysis::{
     ic_engine, prime_fp_m3_ir, prime_fp_trail_truth, prime_m3_pencil_ratchet, prime_m4_ratchet,
-    prime_qq_prym_relations, prime_split_graph, prime_split_graph_replay, xedni, xedni_lift,
-    xedni_solver,
+    prime_qq_prym_relations, prime_split_graph, prime_split_graph_replay, translation_compression,
+    xedni, xedni_lift, xedni_solver,
 };
 
 #[derive(Parser)]
@@ -104,6 +104,10 @@ enum Action {
     M3PencilRatchet(prime_m3_pencil_ratchet::M3PencilCliArgs),
     /// Run Stage-3 m=4 all-16-sign quartic-quotient, batch-shifted m=3, reseeded setup, and DLP ratchet.
     M4Ratchet(prime_m4_ratchet::M4RatchetCliArgs),
+    /// Run the frozen exact coordinate-basis translation compression panel.
+    TranslationCompression(translation_compression::TranslationCompressionArgs),
+    /// Independently replay the frozen translation compression panel.
+    TranslationCompressionReplay(translation_compression::TranslationCompressionReplayArgs),
     /// Solve a quadratic Boolean system with the FES kernel (CPU or GPU worker).
     Fes(FesArgs),
     /// Install `ca-icx` with `cargo install` from this source checkout.
@@ -1100,6 +1104,8 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::FpM3Ir(a)) => prime_fp_m3_ir::run_cli(a),
         Some(Action::M3PencilRatchet(a)) => prime_m3_pencil_ratchet::run_cli(a),
         Some(Action::M4Ratchet(a)) => prime_m4_ratchet::run_cli(a),
+        Some(Action::TranslationCompression(a)) => translation_compression::run_cli(a),
+        Some(Action::TranslationCompressionReplay(a)) => translation_compression::replay_cli(a),
         Some(Action::Fes(a)) => fes_cmd(a),
         Some(Action::Install(a)) => install_cmd(a),
         Some(Action::Update(a)) => update_cmd(a),

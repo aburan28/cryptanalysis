@@ -308,6 +308,7 @@ pub mod sym_ir;
 pub mod sym_techniques;
 pub mod symmetrized_semaev;
 pub mod t2_rootfind;
+pub mod translation_compression;
 pub mod tls12_kdf;
 pub mod tls13_kdf;
 pub mod visual_demos;
