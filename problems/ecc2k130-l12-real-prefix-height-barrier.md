@@ -584,3 +584,28 @@ already verified.
   the higher digits once the radix axis is handled. A small-`b` structural
   experiment (Sage/Rust, `b ~ 2^8`) should search for (i)/(ii) before any
   large-`b` implementation.
+- **2026-12-23 (exponential-polynomial structure of the hub sum, derived +
+  to be measured):** the star evaluator's hub sum `Σ_d contribution(d)` has a
+  hidden exponential-polynomial structure that the current evaluator does not
+  exploit.  Derivation (from the packed-term exponent forms): with the hub
+  (digit) axis fixed to `d`, every leaf connected component's per-state
+  contribution is `Π_rho base_rho^{e_rho(state,d)−e_rho(baseline_d)}`.  The
+  hub self-quadratic, hub-linear and hub–length1 cross terms appear identically
+  in `state` and `baseline_d` and cancel; the only `d`-dependent exponent term
+  is the component–hub cross term `q[axis][hub]·(low+y)·d`, which is **linear
+  in `d`**.  Hence each per-state contribution is `K_state·R_state^d` and each
+  component sum is `L_comp(d)=Σ_states K·R^d` — an exponential polynomial in
+  `d`.  Likewise the huge linear-only quotient axis's geometric-series ratio is
+  `ratio(d)=ratio_0·W^d` (a geometric progression in `d`), so its closed-form
+  contribution is `O(1)` per `d` after precomputation.  **Consequence:** the
+  hub sum can be evaluated by precomputing the per-state `(K,R)` pairs once
+  (two component evaluations per state) and then iterating `d` with `O(1)` work
+  per (component, state) — instead of re-enumerating every component (≈146
+  field power-computations per state) for every hub value.  This cuts the
+  per-hub-value cost by ~4 orders of magnitude and extends the servable
+  digit-axis hub length from ~2^20 to ~2^29 for the order/log bisection's
+  `N < b` regime.  **Limit:** it does not remove the radix-axis wall — the
+  ell>=1 boxes at real scale are `hub-none` (multiple large coupled radix
+  axes), so the multi-dimensional quadratic sum still needs a transfer-matrix /
+  digit-DP.  Next: land the per-state contribution helper + a structure check,
+  then the full factored hub-sum evaluator validated against the star evaluator.
