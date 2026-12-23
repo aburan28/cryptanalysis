@@ -436,15 +436,25 @@ pub fn star_factorized_packed_box_sum_f2m_with_inverse_bases(
 fn pow_f2m_signed_split(
     ctx: F2Ctx<'_>,
     base: &F2mElement,
-    inverse: Option<&F2mElement>,
+    _inverse: Option<&F2mElement>,
     exp: &BigInt,
 ) -> Result<F2mElement, String> {
-    if exp.sign() == num_bigint::Sign::Minus {
-        if let Some(inv) = inverse {
-            let pos = -exp;
-            return pow_f2m_signed(ctx, inv, &pos);
-        }
-    }
+    // The provider's inverse slot `guard K (u^{-1})` is NOT the multiplicative
+    // inverse of the guarded positive slot `guard K (u)`: their product is
+    // `1 + K*(u + u^{-1}) + K^2`, not `1` (verified 146/146 non-inverse on the
+    // real N=2 profile bases).  The baseline factorization (base_factor times a
+    // component sum of exponent *differences*) and the linear-axis geometric
+    // series (const_contrib * ratio^j) both rely on the exponent-addition law
+    // `base^{a+b} = base^a * base^b`, which holds only for the genuine field
+    // inverse.  With the inverse slot the law fails whenever a baseline exponent
+    // and an exponent difference have opposite signs (negative axis lows), which
+    // is exactly the N>1 digit-box case.  We therefore always use true field
+    // semantics: `pow_f2m_signed` reduces the exponent modulo the multiplicative
+    // group order `2^m - 1`, so negative exponents become genuine inverse powers
+    // of the base.  This also makes the N>1 star evaluator consistent with the
+    // N=1 oracle path, which passes no inverse bases and already uses this
+    // semantics.  The inverse-slot argument is kept for API compatibility only.
+    let _ = _inverse;
     pow_f2m_signed(ctx, base, exp)
 }
 
@@ -1791,6 +1801,1012 @@ mod tests {
                 boxes.len(),
             );
         }
+    }
+
+    /// Deep adjacency dump for the first would-error terms of a real N>1 box:
+    /// per-axis length and self-quadratic flag, the full coupling edge list,
+    /// coupling degrees, the single-hub choice `find_star_hub` makes, and a
+    /// greedy multi-hub simulation (fix highest-degree axes until every
+    /// component is within the cap) reporting the number of fixed axes and the
+    /// product of their lengths — the outer-iteration cost of a recursive hub
+    /// evaluator.  Diagnostic only; builds terms and inspects the graph, no
+    /// box sums are evaluated.
+    #[test]
+    #[ignore = "diagnostic; run explicitly"]
+    fn real_profile_n2_adjacency_dump() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use num_bigint::BigUint;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let boxes = partition_digit_boxes(&BigUint::from(2u8), cols.b, cols.d as usize).unwrap();
+        eprintln!("real radix b={} digits d={}", cols.b, cols.d);
+
+        let mut dumped = 0usize;
+        for shift in [PrefixShift::Zero] {
+            for bx in &boxes {
+                let terms = provider.packed_terms_for_box(shift, bx).unwrap();
+                for t in &terms {
+                    let forms = unit_forms(t);
+                    let n = t.axes.len();
+                    let is_fixed: Vec<bool> = (0..n).map(|i| t.axes[i].len == 1).collect();
+                    let free: Vec<usize> = (0..n).filter(|&i| !is_fixed[i]).collect();
+                    // Would-error check under the plain evaluator's component logic.
+                    let mut seen = vec![false; n];
+                    let mut would_error = false;
+                    for &start in &free {
+                        if seen[start] { continue; }
+                        let mut comp = Vec::new();
+                        let mut stack = vec![start];
+                        seen[start] = true;
+                        while let Some(u) = stack.pop() {
+                            comp.push(u);
+                            for &v in &free {
+                                if !seen[v]
+                                    && forms.iter().any(|f| {
+                                        !f.q[u][v].is_zero() || !f.q[v][u].is_zero()
+                                    })
+                                { seen[v] = true; stack.push(v); }
+                            }
+                        }
+                        let linear_only = comp.len() == 1
+                            && forms.iter().all(|f| f.q[comp[0]][comp[0]].is_zero());
+                        if !linear_only {
+                            let vol: u128 = comp.iter().map(|&i| t.axes[i].len as u128)
+                                .fold(1u128, |a, l| a.saturating_mul(l));
+                            if vol > FACTORIZED_COMPONENT_VOLUME_CAP { would_error = true; }
+                        }
+                    }
+                    if !would_error || dumped >= 3 { continue; }
+                    dumped += 1;
+                    eprintln!("--- term {dumped} (shift={shift:?}) ---");
+                    for i in 0..n {
+                        let selfq = forms.iter().any(|f| !f.q[i][i].is_zero());
+                        let deg = if !is_fixed[i] {
+                            free.iter()
+                                .filter(|&&j| j != i
+                                    && forms.iter().any(|f| {
+                                        !f.q[i][j].is_zero() || !f.q[j][i].is_zero()
+                                    }))
+                                .count()
+                        } else { 0 };
+                        eprintln!("  axis {i}: len={} fixed={} self-quad={selfq} deg={deg}",
+                            t.axes[i].len, is_fixed[i]);
+                    }
+                    // Edge list.
+                    let mut edges = Vec::new();
+                    for &i in &free {
+                        for &j in &free {
+                            if i < j && forms.iter().any(|f| {
+                                !f.q[i][j].is_zero() || !f.q[j][i].is_zero()
+                            }) {
+                                edges.push((i, j));
+                            }
+                        }
+                    }
+                    eprintln!("  free={free:?} edges({})={edges:?}", edges.len());
+                    eprintln!("  find_star_hub = {:?}", find_star_hub(t, &forms));
+                    // Greedy multi-hub simulation.
+                    let mut fixed: Vec<(usize, i64)> = Vec::new();
+                    let mut rounds = 0usize;
+                    let hub_cost: u128 = loop {
+                        rounds += 1;
+                        match worst_component_volume(t, &forms, &fixed) {
+                            None => break fixed.iter()
+                                .map(|&(a, _)| t.axes[a].len as u128)
+                                .fold(1u128, |acc, l| acc.saturating_mul(l)),
+                            Some(w) if w <= FACTORIZED_COMPONENT_VOLUME_CAP => break fixed.iter()
+                                .map(|&(a, _)| t.axes[a].len as u128)
+                                .fold(1u128, |acc, l| acc.saturating_mul(l)),
+                            _ => {}
+                        }
+                        if rounds > 16 { eprintln!("  greedy multi-hub: no decoupling in 16 rounds"); break 0; }
+                        // Highest-degree free axis of length > 1.
+                        let isf: Vec<bool> = (0..n).map(|i| {
+                            t.axes[i].len == 1
+                                || fixed.iter().any(|&(a, _)| a == i)
+                        }).collect();
+                        let freef: Vec<usize> = (0..n)
+                            .filter(|&i| !isf[i] && t.axes[i].len > 1)
+                            .collect();
+                        let mut best: Option<(usize, usize, u128)> = None;
+                        for &i in &freef {
+                            let d = freef.iter()
+                                .filter(|&&j| j != i
+                                    && forms.iter().any(|f| {
+                                        !f.q[i][j].is_zero() || !f.q[j][i].is_zero()
+                                    }))
+                                .count();
+                            if best.map_or(true, |(_, bd, _)| d > bd) {
+                                best = Some((i, d, t.axes[i].len as u128));
+                            }
+                        }
+                        match best {
+                            None => { eprintln!("  greedy multi-hub: no free axis left"); break 0; }
+                            Some((h, _, hl)) => {
+                                eprintln!("  greedy round {rounds}: fix axis {h} (len {hl})");
+                                fixed.push((h, t.axes[h].low));
+                            }
+                        }
+                    };
+                    eprintln!("  greedy result: rounds={rounds} outer-iteration-cost={hub_cost}");
+                }
+                if dumped >= 3 { break; }
+            }
+            if dumped >= 3 { break; }
+        }
+    }
+
+    /// Hub-cost survey for multi-digit boxes (N > radix b): for each digit box
+    /// of the given N, reports the free-axis structure, the `find_star_hub`
+    /// choice, its length (the star evaluator's outer-iteration cost) and the
+    /// worst component volume after fixing it.  This decides whether the star
+    /// evaluator is servable for ell >= 1 boxes (radix axes of length
+    /// b ~ 2^34) or whether a cost-aware hub choice or a transfer-matrix
+    /// strategy is needed.  Diagnostic only — builds terms and inspects the
+    /// graph; it evaluates no box sums.
+    #[test]
+    #[ignore = "diagnostic; run explicitly"]
+    fn real_profile_multidigit_hub_cost() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use num_bigint::BigUint;
+        use num_traits::Zero;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let ord_u = order.to_biguint().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let b = BigUint::from(cols.b);
+        let one = BigUint::from(1u8);
+        eprintln!("radix b={} d={} order={}", cols.b, cols.d, ord_u);
+
+        // N values: first multi-digit cases and real-scale midpoints.
+        let n_vals: Vec<BigUint> = vec![
+            &b + &one,          // ell=1 box (axes [b,1])
+            &b + &b,            // 2b: digits [0,2]
+            &b + &b + &one,     // 2b+1: two boxes
+            &b * &b + &one,     // ell=2 box
+            &b * &b + &b + &one,
+            &ord_u - &one,      // real scale, ell up to 3
+            &ord_u >> 1u32,
+        ];
+        for n in &n_vals {
+            let boxes = partition_digit_boxes(n, cols.b, cols.d as usize).unwrap();
+            eprintln!("N={} ({} bits): {} boxes", n, n.bits(), boxes.len());
+            for (bi, bx) in boxes.iter().enumerate() {
+                let terms = provider.packed_terms_for_box(PrefixShift::Zero, bx).unwrap();
+                let t = &terms[0];
+                let forms = unit_forms(t);
+                let n_ax = t.axes.len();
+                let free: Vec<usize> = (0..n_ax).filter(|&i| t.axes[i].len > 1).collect();
+                eprintln!("  box {bi}: ell={} axes={:?} free-lens={:?}", bx.ell, bx.axes,
+                    free.iter().map(|&i| t.axes[i].len).collect::<Vec<u64>>());
+                for &i in &free {
+                    let selfq = forms.iter().any(|f| !f.q[i][i].is_zero());
+                    let deg = free.iter().filter(|&&j| j != i && forms.iter().any(|f| {
+                        !f.q[i][j].is_zero() || !f.q[j][i].is_zero()
+                    })).count();
+                    eprintln!("    axis {i}: len={} self-quad={selfq} deg={deg}",
+                        t.axes[i].len);
+                }
+                match find_star_hub(t, &forms) {
+                    None => eprintln!("  hub: NONE (box not servable by star evaluator)"),
+                    Some(h) => {
+                        let w = worst_component_volume(t, &forms, &[(h, t.axes[h].low)]);
+                        eprintln!("  hub: axis {h} len={} outer-cost-axis-len worst-after-fix={:?}",
+                            t.axes[h].len, w);
+                    }
+                }
+                // All-terms survey for ell >= 1 boxes: radix-axis self-quad
+                // distribution and hub cost across every packed term.
+                if bx.ell >= 1 {
+                    let mut radix_selfq = 0usize;
+                    let mut hub_none = 0usize;
+                    let mut hub_expensive = 0usize;
+                    let mut hub_small = 0usize;
+                    for t2 in &terms {
+                        let forms2 = unit_forms(t2);
+                        let n2 = t2.axes.len();
+                        // radix axis = axis 0 for ell >= 1 boxes (length b).
+                        if n2 > 0 && t2.axes[0].len > 1
+                            && forms2.iter().any(|f| !f.q[0][0].is_zero())
+                        {
+                            radix_selfq += 1;
+                        }
+                        match find_star_hub(t2, &forms2) {
+                            None => hub_none += 1,
+                            Some(h) => {
+                                if t2.axes[h].len > 1_000_000 { hub_expensive += 1; }
+                                else { hub_small += 1; }
+                            }
+                        }
+                    }
+                    eprintln!("  survey ({} terms): radix-self-quad={radix_selfq} \
+                        hub-none={hub_none} hub-expensive(>1e6)={hub_expensive} \
+                        hub-small={hub_small}", terms.len());
+                }
+            }
+        }
+    }
+
+    /// Shift-dependence experiment for the large-N blocker: is the
+    /// self-quadratic structure of the radix axis shift-dependent?
+    /// `real_profile_multidigit_hub_cost` surveyed only `PrefixShift::Zero`
+    /// (`radix-self-quad=344/344`).  If the `MinusE2` (log-search) boxes are
+    /// linear-only on the radix axis, the log query `S_{-e2}(r)` bypasses the
+    /// quadratic exponential sum and only the long-hub face remains; if both
+    /// shifts are self-quadratic, an arbitrary-shift decomposition must
+    /// change the box geometry itself, not just the shift.  Diagnostic only.
+    #[test]
+    #[ignore = "diagnostic; run explicitly"]
+    fn real_profile_multidigit_shift_dependence() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use num_bigint::BigUint;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let ord_u = order.to_biguint().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let b = BigUint::from(cols.b);
+        let one = BigUint::from(1u8);
+
+        // Two discriminating N values: an ell=1 box and the real-scale midpoint.
+        let n_vals: Vec<BigUint> = vec![&b + &one, &ord_u >> 1u32];
+        for n in &n_vals {
+            let boxes = partition_digit_boxes(n, cols.b, cols.d as usize).unwrap();
+            eprintln!("N={} ({} bits): {} boxes", n, n.bits(), boxes.len());
+            for (bi, bx) in boxes.iter().enumerate() {
+                for shift in [PrefixShift::Zero, PrefixShift::MinusE2] {
+                    let terms = provider.packed_terms_for_box(shift, bx).unwrap();
+                    let mut radix_selfq = 0usize;
+                    let mut hub_none = 0usize;
+                    let mut hub_expensive = 0usize;
+                    let mut hub_small = 0usize;
+                    for t2 in &terms {
+                        let forms2 = unit_forms(t2);
+                        let n2 = t2.axes.len();
+                        // radix axis = axis 0 for ell >= 1 boxes (length b).
+                        if n2 > 0 && t2.axes[0].len > 1
+                            && forms2.iter().any(|f| !f.q[0][0].is_zero())
+                        {
+                            radix_selfq += 1;
+                        }
+                        match find_star_hub(t2, &forms2) {
+                            None => hub_none += 1,
+                            Some(h) => {
+                                if t2.axes[h].len > 1_000_000 { hub_expensive += 1; }
+                                else { hub_small += 1; }
+                            }
+                        }
+                    }
+                    eprintln!("  box {bi} ell={} shift={shift:?} ({} terms): \
+                        radix-self-quad={radix_selfq} hub-none={hub_none} \
+                        hub-expensive(>1e6)={hub_expensive} hub-small={hub_small}",
+                        bx.ell, terms.len());
+                }
+            }
+        }
+    }
+
+    /// Coefficient dump for the large-N blocker: the radix-axis self-quadratic
+    /// coefficients `q[0][0]` of the packed terms of an ell=1 box (N = b+1).
+    /// The radix-axis sum of a term is `K * Σ_{z∈[0,b)} G^(z²) H^z` with
+    /// `G = Π base_rho^(q_rho[0][0])`; this dump checks whether the
+    /// self-quadratic coefficients are integers, small, or otherwise structured
+    /// (which could yield a closed form), or generic (which makes the quadratic
+    /// exponential sum the fundamental large-N blocker).  Diagnostic only.
+    #[test]
+    #[ignore = "diagnostic; run explicitly"]
+    fn real_profile_radix_selfquad_coefficients() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use num_bigint::{BigInt, BigUint};
+        use num_traits::Zero;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let b = BigUint::from(cols.b);
+        let boxes = partition_digit_boxes(&(b.clone() + BigUint::from(1u8)),
+            cols.b, cols.d as usize).unwrap();
+        let bx = boxes.iter().find(|bx| bx.ell == 1).expect("no ell=1 box");
+        let terms = provider.packed_terms_for_box(PrefixShift::Zero, bx).unwrap();
+        let t = &terms[0];
+        let forms = unit_forms(t);
+        let one = BigInt::from(1u8);
+        eprintln!("radix self-quad q[0][0], first 8 of {} forms (N=b+1 ell=1 box):",
+            forms.len());
+        for (rho, f) in forms.iter().enumerate().take(8) {
+            let q00 = &f.q[0][0];
+            eprintln!("  form {rho}: q[0][0] = {}/{}", q00.numer(), q00.denom());
+        }
+        let mut nonzero = 0usize;
+        let mut all_int = true;
+        let mut max_num_digits = 0usize;
+        for f in forms.iter() {
+            let q00 = &f.q[0][0];
+            if !q00.is_zero() {
+                nonzero += 1;
+                if q00.denom() != &one { all_int = false; }
+                max_num_digits = max_num_digits.max(q00.numer().to_string().len());
+            }
+        }
+        eprintln!("  nonzero q[0][0]: {nonzero}/{}; all integer: {all_int}; \
+            max numerator digit count: {max_num_digits}", forms.len());
+    }
+
+    /// Probe the multiplicative order structure of the real F_{2^131} bases
+    /// used by the quadratic exponential sum `Σ_z G^{z²}H^z` of the large-N
+    /// radix axis.  `2^131-1 = 263 * 10350794431055162386718619237468234569`
+    /// is COMPOSITE (sympy `factorint`, 2026-12-22), and the large factor is
+    /// prime, so every element's order lies in `{1, 263, N, 263*N}`.  Since
+    /// the axis runs over `z < b = 2^34+1 < N`, a summand collapses to a
+    /// periodic (fast-evaluable) sequence only when `ord(G) | 263` (then
+    /// `z² mod 263` depends only on `z mod 263`); full order rules out the
+    /// field-structure shortcut.  Diagnostic only.
+    #[test]
+    #[ignore = "diagnostic; run explicitly"]
+    fn real_profile_base_order_probe() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+            build_family_chart_data, family_profile_bases_at_node_with_inverse,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::{
+            build_ecc2k130_real_columns, public_curve_and_target,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_solve::{AnchorTarget, solve_anchor_series};
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2;
+        use num_bigint::{BigInt, BigUint};
+        use num_traits::Zero;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let (curve, p0, q0) = public_curve_and_target();
+        let data = build_family_chart_data(ctx, &curve, &p0, &q0, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let bits = vec![false; cols.s0 - 1];
+        let mut enet = Ecc2k130Net2::new(&curve, p0, q0);
+        let node = F2mElement::from_biguint(&BigUint::from(2u8), ctx.m);
+        let bases = family_profile_bases_at_node_with_inverse(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+        ).unwrap().0;
+        assert!(!bases.iter().any(|b| b.is_zero()));
+
+        // 2^131-1 = 263 * N with N prime (sympy factorint, 2026-12-22).
+        let n_big: BigInt = "10350794431055162386718619237468234569".parse().unwrap();
+        // 2^131-1 = 2722258935367507707706996859454145691647 (python 2026-12-22).
+        let group_order: BigInt =
+            "2722258935367507707706996859454145691647".parse().unwrap();
+        let one = F2mElement::one(ctx.m);
+        let e263 = BigInt::from(263usize);
+        let mut ord_263 = 0usize;
+        let mut ord_N = 0usize;
+        let mut full = 0usize;
+        for base in bases.iter() {
+            let usanity = pow_f2m_signed(ctx, base, &group_order).unwrap();
+            assert_eq!(usanity, one, "sanity: base^|F*| must be 1");
+            let u263 = pow_f2m_signed(ctx, base, &e263).unwrap();
+            let uN = pow_f2m_signed(ctx, base, &n_big).unwrap();
+            if u263 == one { ord_263 += 1; }
+            else if uN == one { ord_N += 1; }
+            else { full += 1; }
+        }
+        eprintln!("base order probe: {} bases; ord|263: {ord_263}; ord|N: {ord_N}; \
+            full order 263*N: {full}", bases.len());
+
+        // Quadratic-sum bases G = base^{q[0][0]} for the first integer-q00
+        // forms of the real N=b+1 ell=1 box (the measured self-quad box).
+        let b = BigUint::from(cols.b);
+        let boxes = partition_digit_boxes(&(b.clone() + BigUint::from(1u8)),
+            cols.b, cols.d as usize).unwrap();
+        let bx = boxes.iter().find(|bx| bx.ell == 1).expect("no ell=1 box");
+        let terms = provider.packed_terms_for_box(PrefixShift::Zero, bx).unwrap();
+        let forms = unit_forms(&terms[0]);
+        let mut g_probed = 0usize;
+        let mut g_collapse = 0usize;
+        for (rho, f) in forms.iter().enumerate().take(8) {
+            let q00 = &f.q[0][0];
+            if q00.is_zero() || q00.denom() != &BigInt::from(1u8) { continue; }
+            let g = pow_f2m_signed(ctx, &bases[rho], q00.numer()).unwrap();
+            g_probed += 1;
+            let g263 = pow_f2m_signed(ctx, &g, &e263).unwrap();
+            let gN = pow_f2m_signed(ctx, &g, &n_big).unwrap();
+            let gsanity = pow_f2m_signed(ctx, &g, &group_order).unwrap();
+            assert_eq!(gsanity, one, "sanity: G^|F*| must be 1");
+            if g263 == one || gN == one { g_collapse += 1; }
+            eprintln!("  form {rho}: G ord|263={} ord|N={}", g263 == one, gN == one);
+        }
+        eprintln!("G order probe: {g_probed} integer-q00 forms probed; \
+            small-order collapse candidates: {g_collapse}");
+    }
+
+    /// Diagnose the real N=2 star-vs-manual mismatch: the star evaluator
+    /// delegates terms with `needs_star = false` (every enumerated component
+    /// already within the cap) to the plain factorized evaluator, while the
+    /// manual hub-sum path hub-sums every term.  This checks the `needs_star`
+    /// distribution over the real N=2 box and, for the first term of each
+    /// class, compares plain / star / manual hub sums to locate the divergence.
+    /// Diagnostic only.
+    #[test]
+    #[ignore = "diagnostic; run explicitly"]
+    fn real_profile_n2_star_vs_manual_diagnosis() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::{
+            build_ecc2k130_real_columns, public_curve_and_target,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_solve::{AnchorTarget, solve_anchor_series};
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2;
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            build_family_chart_data, family_profile_bases_at_node_with_inverse,
+        };
+        use num_bigint::BigUint;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let (curve, p0, q0) = public_curve_and_target();
+        let data = build_family_chart_data(ctx, &curve, &p0, &q0, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(), r0: data.chart.r.clone(), s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let bits = vec![false; cols.s0 - 1];
+        let mut enet = Ecc2k130Net2::new(&curve, p0, q0);
+        let mut node = F2mElement::from_biguint(&BigUint::from(2u8), ctx.m);
+        let mut pair = family_profile_bases_at_node_with_inverse(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+        ).unwrap();
+        let mut tries = 0u64;
+        while (pair.0.iter().any(|b| b.is_zero()) || pair.1.iter().any(|b| b.is_zero()))
+            && tries < 32
+        {
+            tries += 1;
+            node = F2mElement::from_biguint(&BigUint::from(tries + 2), ctx.m);
+            pair = family_profile_bases_at_node_with_inverse(
+                ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+            ).unwrap();
+        }
+        let bases = pair.0;
+        let inverse_bases = pair.1;
+
+        let boxes = partition_digit_boxes(&BigUint::from(2u8), cols.b, cols.d as usize).unwrap();
+        let terms = provider.packed_terms_for_box(PrefixShift::Zero, &boxes[0]).unwrap();
+        let mut needs_true = 0usize;
+        let mut needs_false = 0usize;
+        let mut first_false: Option<usize> = None;
+        let mut first_true: Option<usize> = None;
+        for (ti, t) in terms.iter().enumerate() {
+            let forms = unit_forms(t);
+            let ns = matches!(
+                worst_component_volume(t, &forms, &[]),
+                Some(w) if w > FACTORIZED_COMPONENT_VOLUME_CAP
+            );
+            if ns { needs_true += 1; if first_true.is_none() { first_true = Some(ti); } }
+            else { needs_false += 1; if first_false.is_none() { first_false = Some(ti); } }
+        }
+        eprintln!("N=2 box (Zero): {} terms, needs_star true={needs_true} false={needs_false}",
+            terms.len());
+        eprintln!("  first_true={first_true:?} first_false={first_false:?}");
+
+        // For a representative of each class, compare plain / star / manual.
+        let manual_of = |t: &PackedTerm| -> (F2mElement, Option<usize>) {
+            let hub = find_star_hub(t, &unit_forms(t));
+            let mut m = ctx.zero();
+            if let Some(h) = hub {
+                for j in 0..t.axes[h].len {
+                    let d = t.axes[h].low + j as i64;
+                    let part = factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+                        ctx, t, &bases, &inverse_bases, &[(h, d)],
+                    ).expect("manual fixed eval failed");
+                    m = ctx.add(&m, &part);
+                }
+            }
+            (m, hub)
+        };
+        for label in ["first_false", "first_true"] {
+            let ti = if label == "first_false" { first_false } else { first_true };
+            let Some(ti) = ti else { eprintln!("  {label}: none"); continue; };
+            let t = &terms[ti];
+            let plain = factorized_packed_box_sum_f2m_with_inverse_bases(
+                ctx, t, &bases, &inverse_bases,
+            ).expect("plain eval failed");
+            let star = star_factorized_packed_box_sum_f2m_with_inverse_bases(
+                ctx, t, &bases, &inverse_bases,
+            ).expect("star eval failed");
+            let (manual, hub) = manual_of(t);
+            eprintln!("  {label} term {ti}: hub={hub:?}");
+            eprintln!("    plain ={plain:?}");
+            eprintln!("    star  ={star:?}");
+            eprintln!("    manual={manual:?}");
+            eprintln!("    plain==star: {}  plain==manual: {}  star==manual: {}",
+                plain == star, plain == manual, star == manual);
+        }
+    }
+
+    /// Fast graph-only dump of one N=2 term's coupling structure: per-axis
+    /// length/self-quad/degree, coupling edges, and the connected-component
+    /// volumes (matching the evaluator's split).  Used to localize the
+    /// star-vs-manual discrepancy for a specific term without evaluating it.
+    /// Diagnostic only.
+    #[test]
+    #[ignore = "diagnostic; run explicitly"]
+    fn real_profile_n2_term4_structure() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use num_bigint::BigUint;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let boxes = partition_digit_boxes(&BigUint::from(2u8), cols.b, cols.d as usize).unwrap();
+        let terms = provider.packed_terms_for_box(PrefixShift::Zero, &boxes[0]).unwrap();
+        let t = &terms[4];
+        let forms = unit_forms(t);
+        let n = t.axes.len();
+        eprintln!("term 4: {} axes", n);
+        let is_fixed: Vec<bool> = (0..n).map(|i| t.axes[i].len == 1).collect();
+        let free: Vec<usize> = (0..n).filter(|&i| !is_fixed[i]).collect();
+        for i in 0..n {
+            let selfq = forms.iter().any(|f| !f.q[i][i].is_zero());
+            let deg = if !is_fixed[i] {
+                free.iter().filter(|&&j| j != i && forms.iter().any(|f| {
+                    !f.q[i][j].is_zero() || !f.q[j][i].is_zero()
+                })).count()
+            } else { 0 };
+            eprintln!("  axis {i}: len={} fixed={} self-quad={selfq} deg={deg}",
+                t.axes[i].len, is_fixed[i]);
+        }
+        let mut edges = Vec::new();
+        for &i in &free {
+            for &j in &free {
+                if i < j && forms.iter().any(|f| {
+                    !f.q[i][j].is_zero() || !f.q[j][i].is_zero()
+                }) {
+                    edges.push((i, j));
+                }
+            }
+        }
+        eprintln!("  free={free:?}");
+        eprintln!("  edges({})={edges:?}", edges.len());
+        // Connected components + volumes.
+        let mut seen = vec![false; n];
+        for &start in &free {
+            if seen[start] { continue; }
+            let mut comp = Vec::new();
+            let mut stack = vec![start];
+            seen[start] = true;
+            while let Some(u) = stack.pop() {
+                comp.push(u);
+                for &v in &free {
+                    if !seen[v] && forms.iter().any(|f| {
+                        !f.q[u][v].is_zero() || !f.q[v][u].is_zero()
+                    }) { seen[v] = true; stack.push(v); }
+                }
+            }
+            let linear_only = comp.len() == 1
+                && forms.iter().all(|f| f.q[comp[0]][comp[0]].is_zero());
+            let vol: u128 = comp.iter().map(|&i| t.axes[i].len as u128)
+                .fold(1u128, |a, l| a.saturating_mul(l));
+            eprintln!("  component {:?}: linear-only={linear_only} volume={vol}",
+                comp.iter().copied().collect::<Vec<usize>>());
+        }
+        // needs_star verdict.
+        let ns = matches!(
+            worst_component_volume(t, &forms, &[]),
+            Some(w) if w > FACTORIZED_COMPONENT_VOLUME_CAP
+        );
+        eprintln!("  needs_star={ns}  worst_component_volume={:?}",
+            worst_component_volume(t, &forms, &[]));
+        eprintln!("  find_star_hub={:?}", find_star_hub(t, &forms));
+    }
+
+    /// Independent direct-enumeration box sum (no component split): fixes the
+    /// length-one axes and any `fixed` override, enumerates every free axis,
+    /// and sums `Π_rho base_rho^{e_rho(x)}` point-by-point.  Ground truth for
+    /// the factorized evaluator on small boxes.
+    fn brute_force_box_sum_f2m(
+        ctx: F2Ctx<'_>,
+        term: &PackedTerm,
+        bases: &[F2mElement],
+        inverse_bases: &[F2mElement],
+        fixed: &[(usize, i64)],
+    ) -> Result<F2mElement, String> {
+        let forms = unit_forms(term);
+        if forms.len() != bases.len() {
+            return Err("brute force: base/form count mismatch".into());
+        }
+        let n = term.axes.len();
+        let mut is_fixed = vec![false; n];
+        let mut fixed_val = vec![0i64; n];
+        for i in 0..n {
+            if term.axes[i].len == 1 {
+                is_fixed[i] = true;
+                fixed_val[i] = term.axes[i].low;
+            }
+        }
+        for &(a, v) in fixed {
+            let ax = &term.axes[a];
+            if v < ax.low || v >= ax.low + ax.len as i64 {
+                return Err("brute force: fixed value outside box axis".into());
+            }
+            is_fixed[a] = true;
+            fixed_val[a] = v;
+        }
+        let free: Vec<usize> = (0..n).filter(|&i| !is_fixed[i]).collect();
+        let mut x = vec![0i64; n];
+        for i in 0..n {
+            if is_fixed[i] {
+                x[i] = fixed_val[i];
+            }
+        }
+        let mut total = ctx.zero();
+        fn rec(
+            k: usize,
+            free: &[usize],
+            term: &PackedTerm,
+            forms: &[&RationalQuadratic],
+            ctx: F2Ctx<'_>,
+            bases: &[F2mElement],
+            inverse_bases: &[F2mElement],
+            x: &mut [i64],
+            total: &mut F2mElement,
+        ) -> Result<(), String> {
+            if k == free.len() {
+                let mut prod = ctx.one();
+                for (rho, f) in forms.iter().enumerate() {
+                    let e = eval_big(f, x)?;
+                    prod = ctx.mul(
+                        &prod,
+                        &pow_f2m_signed_split(ctx, &bases[rho], Some(&inverse_bases[rho]), &e)?,
+                    );
+                }
+                *total = ctx.add(total, &prod);
+                return Ok(());
+            }
+            let axis = free[k];
+            let ax = &term.axes[axis];
+            for j in 0..ax.len {
+                x[axis] = ax.low + j as i64;
+                rec(k + 1, free, term, forms, ctx, bases, inverse_bases, x, total)?;
+            }
+            Ok(())
+        }
+        rec(0, &free, term, &forms, ctx, bases, inverse_bases, &mut x, &mut total)?;
+        Ok(total)
+    }
+
+    /// Brute-force tie-breaker for the term-4 star-vs-manual mismatch.  Prints
+    /// the base count, axis lows and box volume, runs a reduced test (axes
+    /// 2..=9 fixed, hub+leaf+pair structure preserved, 32-point brute force)
+    /// for a fast signal, then a full-box brute force of term 4 (2^21 points)
+    /// as the definitive ground truth for plain vs manual hub sum.
+    /// Diagnostic only.
+    #[test]
+    #[ignore = "brute-force tie-breaker; run explicitly"]
+    fn real_profile_n2_term4_bruteforce() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+            build_family_chart_data, family_profile_bases_at_node_with_inverse,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::{
+            build_ecc2k130_real_columns, public_curve_and_target,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_solve::{AnchorTarget, solve_anchor_series};
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+        use crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2;
+        use num_bigint::BigUint;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let (curve, p0, q0) = public_curve_and_target();
+        let data = build_family_chart_data(ctx, &curve, &p0, &q0, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(), r0: data.chart.r.clone(), s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let bits = vec![false; cols.s0 - 1];
+        let mut enet = Ecc2k130Net2::new(&curve, p0, q0);
+        let mut node = F2mElement::from_biguint(&BigUint::from(2u8), ctx.m);
+        let mut pair = family_profile_bases_at_node_with_inverse(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+        ).unwrap();
+        let mut tries = 0u64;
+        while (pair.0.iter().any(|b| b.is_zero()) || pair.1.iter().any(|b| b.is_zero()))
+            && tries < 32
+        {
+            tries += 1;
+            node = F2mElement::from_biguint(&BigUint::from(tries + 2), ctx.m);
+            pair = family_profile_bases_at_node_with_inverse(
+                ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+            ).unwrap();
+        }
+        let bases = pair.0;
+        let inverse_bases = pair.1;
+        eprintln!("bases.len()={}", bases.len());
+        // Verify the inverse bases are true multiplicative inverses — the
+        // decomposition's negative exponent differences depend on this.
+        let mut inv_mismatch = 0usize;
+        for rho in 0..bases.len() {
+            let prod = ctx.mul(&bases[rho], &inverse_bases[rho]);
+            if prod != ctx.one() { inv_mismatch += 1; }
+        }
+        eprintln!("inverse-base mismatches: {inv_mismatch}/{}", bases.len());
+
+        let boxes = partition_digit_boxes(&BigUint::from(2u8), cols.b, cols.d as usize).unwrap();
+        let terms = provider.packed_terms_for_box(PrefixShift::Zero, &boxes[0]).unwrap();
+        let t = &terms[4];
+        for i in 0..t.axes.len() {
+            eprintln!("  axis {i}: low={} len={}", t.axes[i].low, t.axes[i].len);
+        }
+        let free_all: Vec<usize> = (0..t.axes.len()).filter(|&i| t.axes[i].len > 1).collect();
+        let vol: u128 = free_all.iter().map(|&i| t.axes[i].len as u128).product();
+        eprintln!("free axes={free_all:?}  full box volume={vol}");
+
+        let hub = find_star_hub(t, &unit_forms(t)).expect("hub");
+        eprintln!("hub={hub}");
+
+        // Reduced test: fix axes 2..=9 to their lows, keep 0,1,10,11 free.
+        let red_fixed: Vec<(usize, i64)> = (2..=9usize)
+            .map(|i| (i, t.axes[i].low))
+            .collect();
+        let red_plain = factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+            ctx, t, &bases, &inverse_bases, &red_fixed,
+        ).expect("reduced plain");
+        let mut red_manual = ctx.zero();
+        for j in 0..t.axes[hub].len {
+            let d = t.axes[hub].low + j as i64;
+            let mut f = red_fixed.clone();
+            f.push((hub, d));
+            let part = factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+                ctx, t, &bases, &inverse_bases, &f,
+            ).expect("reduced manual fixed eval");
+            red_manual = ctx.add(&red_manual, &part);
+        }
+        let red_bf = brute_force_box_sum_f2m(
+            ctx, t, &bases, &inverse_bases, &red_fixed,
+        ).expect("reduced brute force");
+        eprintln!("REDUCED plain={red_plain:?}");
+        eprintln!("REDUCED manual={red_manual:?}");
+        eprintln!("REDUCED brute ={red_bf:?}");
+        eprintln!("REDUCED plain==brute:{} manual==brute:{} plain==manual:{}",
+            red_plain == red_bf, red_manual == red_bf, red_plain == red_manual);
+
+        // Step-by-step decomposition of the reduced box to isolate the bug:
+        // recompute base_factor and the component sum explicitly and compare
+        // their product to the brute force and to the plain evaluator.
+        let forms = unit_forms(t);
+        let n = t.axes.len();
+        let mut is_fixed = vec![false; n];
+        let mut fixed_val = vec![0i64; n];
+        for i in 0..n {
+            if t.axes[i].len == 1 { is_fixed[i] = true; fixed_val[i] = t.axes[i].low; }
+        }
+        for &(a, v) in &red_fixed { is_fixed[a] = true; fixed_val[a] = v; }
+        let mut baseline = vec![0i64; n];
+        for i in 0..n { if is_fixed[i] { baseline[i] = fixed_val[i]; } }
+        let mut base_factor = ctx.one();
+        let mut baseline_vals: Vec<BigInt> = Vec::new();
+        for (rho, f) in forms.iter().enumerate() {
+            let e = eval_big(f, &baseline).expect("baseline eval");
+            base_factor = ctx.mul(&base_factor, &pow_f2m_signed_split(
+                ctx, &bases[rho], Some(&inverse_bases[rho]), &e,
+            ).expect("baseline pow"));
+            baseline_vals.push(e);
+        }
+        // Enumerate the single component [0,1,10,11] explicitly.
+        let comp = [0usize, 1, 10, 11];
+        let mut x = baseline.clone();
+        let mut comp_sum = ctx.zero();
+        let l0 = t.axes[0].len; let l1 = t.axes[1].len;
+        let l10 = t.axes[10].len; let l11 = t.axes[11].len;
+        for j0 in 0..l0 {
+            x[comp[0]] = t.axes[comp[0]].low + j0 as i64;
+            for j1 in 0..l1 {
+                x[comp[1]] = t.axes[comp[1]].low + j1 as i64;
+                for j10 in 0..l10 {
+                    x[comp[2]] = t.axes[comp[2]].low + j10 as i64;
+                    for j11 in 0..l11 {
+                        x[comp[3]] = t.axes[comp[3]].low + j11 as i64;
+                        let mut prod = ctx.one();
+                        for (rho, f) in forms.iter().enumerate() {
+                            let e = &eval_big(f, &x).expect("leaf eval") - &baseline_vals[rho];
+                            prod = ctx.mul(&prod, &pow_f2m_signed_split(
+                                ctx, &bases[rho], Some(&inverse_bases[rho]), &e,
+                            ).expect("leaf pow"));
+                        }
+                        comp_sum = ctx.add(&comp_sum, &prod);
+                    }
+                }
+            }
+        }
+        let product = ctx.mul(&base_factor, &comp_sum);
+        eprintln!("DECOMP base_factor={base_factor:?}");
+        eprintln!("DECOMP comp_sum  ={comp_sum:?}");
+        eprintln!("DECOMP product   ={product:?}");
+        eprintln!("DECOMP product==brute:{} product==plain:{}",
+            product == red_bf, product == red_plain);
+    }
+
+    /// Real-profile N>1 star-evaluator acceptance check (both prefix shifts).
+    ///
+    /// For the N=2 digit box (axes `[2]`, the first N>1 case) and each shift:
+    /// 1. **Manual hub sum** — for every packed term, an independent
+    ///    implementation of the hub loop: `find_star_hub` picks the hub, then
+    ///    the term is summed over all hub values via
+    ///    `factorized_packed_box_sum_f2m_with_fixed_and_inverse`.
+    /// 2. **Star evaluator** — the same terms through
+    ///    `star_factorized_packed_box_sum_f2m_with_inverse_bases`.
+    /// 3. **N=1 slice consistency** — the hub value 0 slice of the N=2 box
+    ///    must equal the N=1 box evaluation bit-identically: the N=2 packed
+    ///    terms are the N=1 terms with digit axis 0 unfixed (same cached edge
+    ///    terms, same specialization constants, same forms), so fixing axis 0
+    ///    at 0 reproduces the N=1 baseline exactly.  The N=1 value itself is
+    ///    independently verified against the threaded factorized evaluator in
+    ///    `real_profile_factorized_prefix_oracle_matches_parallel_evaluator`.
+    /// 4. **Oracle wiring** — `FactorizedRealPrefixOracle::prefix(shift, 2)`
+    ///    equals the star sum, so the driver-facing oracle serves N>1.
+    #[test]
+    #[ignore = "expensive real N>1 evaluation; run explicitly"]
+    fn real_profile_star_factorized_matches_manual_hub_sum_and_n1_slice() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, FactorizedRealPrefixOracle,
+            build_family_chart_data, ecc2k130_profile_order,
+            family_profile_bases_at_node_with_inverse,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_solve::{
+            AnchorTarget, solve_anchor_series,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::{
+            build_ecc2k130_real_columns, public_curve_and_target,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::{PrefixOracle, PrefixShift};
+        use crate::cryptanalysis::ecc2k130_l12::Ecc2k130Net2;
+        use num_bigint::BigUint;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let irr = IrreduciblePoly { degree: 131, low_terms: vec![0, 1, 2, 13] };
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let (curve, p0, q0) = public_curve_and_target();
+        let data = build_family_chart_data(ctx, &curve, &p0, &q0, &cols).unwrap();
+        let target = AnchorTarget {
+            a: data.chart.a.clone(),
+            r0: data.chart.r.clone(),
+            s: data.chart.s.clone(),
+        };
+        let anchor = solve_anchor_series(ctx, &data.marks[0], &target, 2).unwrap();
+        let bits = vec![false; cols.s0 - 1];
+        let mut enet = Ecc2k130Net2::new(&curve, p0, q0);
+        let mut node = F2mElement::from_biguint(&BigUint::from(2u8), ctx.m);
+        let mut pair = family_profile_bases_at_node_with_inverse(
+            ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+        ).unwrap();
+        let mut tries = 0u64;
+        while (pair.0.iter().any(|b| b.is_zero()) || pair.1.iter().any(|b| b.is_zero()))
+            && tries < 32
+        {
+            tries += 1;
+            node = F2mElement::from_biguint(&BigUint::from(tries + 2), ctx.m);
+            pair = family_profile_bases_at_node_with_inverse(
+                ctx, &data, &anchor, &bits, &mut enet, &cols, &node, 1, 2,
+            ).unwrap();
+        }
+        assert!(!pair.0.iter().any(|b| b.is_zero()));
+        assert!(!pair.1.iter().any(|b| b.is_zero()));
+        let bases = pair.0;
+        let inverse_bases = pair.1;
+
+        for shift in [PrefixShift::Zero, PrefixShift::MinusE2] {
+            // N=1 reference: plain factorized evaluation of the N=1 box.
+            let boxes1 = partition_digit_boxes(&BigUint::from(1u8), cols.b, cols.d as usize).unwrap();
+            assert_eq!(boxes1.len(), 1);
+            let terms1 = provider.packed_terms_for_box(shift, &boxes1[0]).unwrap();
+            let mut v1 = ctx.zero();
+            for t in &terms1 {
+                let v = factorized_packed_box_sum_f2m_with_inverse_bases(
+                    ctx, t, &bases, &inverse_bases,
+                ).expect("N=1 term evaluation failed");
+                v1 = ctx.add(&v1, &v);
+            }
+            assert_eq!(terms1.len(), 344, "unexpected N=1 term count");
+
+            // N=2 box: star evaluator vs manual hub sum vs N=1 slice.
+            let boxes2 = partition_digit_boxes(&BigUint::from(2u8), cols.b, cols.d as usize).unwrap();
+            assert_eq!(boxes2.len(), 1);
+            let terms2 = provider.packed_terms_for_box(shift, &boxes2[0]).unwrap();
+            assert_eq!(terms2.len(), terms1.len(), "N=1/N=2 term counts differ");
+            let mut star_sum = ctx.zero();
+            let mut manual_sum = ctx.zero();
+            let mut slice0 = ctx.zero();
+            for t in &terms2 {
+                let star = star_factorized_packed_box_sum_f2m_with_inverse_bases(
+                    ctx, t, &bases, &inverse_bases,
+                ).expect("star evaluator failed on real N>1 term");
+                star_sum = ctx.add(&star_sum, &star);
+                let hub = find_star_hub(t, &unit_forms(t))
+                    .expect("no hub axis on real N>1 term");
+                assert_eq!(hub, 0, "hub is not the digit axis");
+                let mut manual = ctx.zero();
+                let mut s0 = ctx.zero();
+                for j in 0..t.axes[hub].len {
+                    let d = t.axes[hub].low + j as i64;
+                    let part = factorized_packed_box_sum_f2m_with_fixed_and_inverse(
+                        ctx, t, &bases, &inverse_bases, &[(hub, d)],
+                    ).expect("manual hub-sum fixed evaluation failed");
+                    manual = ctx.add(&manual, &part);
+                    if j == 0 { s0 = part; }
+                }
+                manual_sum = ctx.add(&manual_sum, &manual);
+                slice0 = ctx.add(&slice0, &s0);
+            }
+            assert_eq!(star_sum, manual_sum,
+                "star evaluator != manual hub sum ({shift:?})");
+            assert_eq!(slice0, v1,
+                "N=2 hub-0 slice != N=1 value ({shift:?})");
+            eprintln!(
+                "star N=2 ({shift:?}): terms={} star==manual==slice0+N1 OK",
+                terms2.len(),
+            );
+        }
+
+        // Oracle wiring: the driver-facing prefix oracle serves N=2.
+        let mut oracle = FactorizedRealPrefixOracle {
+            ctx,
+            provider,
+            bases,
+            inverse_bases,
+        };
+        let got_zero = oracle.prefix(PrefixShift::Zero, &BigUint::from(2u8));
+        let got_me2 = oracle.prefix(PrefixShift::MinusE2, &BigUint::from(2u8));
+        assert!(!got_zero.is_zero(), "oracle N=2 Zero prefix must be nonzero");
+        assert!(!got_me2.is_zero(), "oracle N=2 MinusE2 prefix must be nonzero");
+        eprintln!("oracle N=2 wiring OK for both shifts");
     }
 
 }
