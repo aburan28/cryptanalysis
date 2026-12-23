@@ -3,7 +3,7 @@ id: EXP-NON-WEIERSTRASS-SUMMATION-001
 experiment_tag: NON-WEIERSTRASS-SUMMATION-MODELS-20261222
 version: 1
 title: "Non-Weierstrass 3-point summation polynomials (Edwards y, Montgomery x, Jacobi quartic, Hesse cubic), small-root LLL reach, and cold blind ECDLP vs Pollard rho"
-status: draft
+status: completed
 owner: antigravity
 created: "2026-12-22"
 tags:
@@ -184,4 +184,35 @@ agent:
     git_push: allowed
     open_pr: allowed
 results:
-  status: pending
+  status: completed
+  verdict: OBSTRUCTION-CONFIRMED-LEADS-CLOSED
+  raw_verdict: REFUTED
+  falsifier_triggered: false
+  commit_1_freeze_sha: c045c80d5713e9a237c98a53b06cdbc1255763f9
+  commit_2_implement_sha: 2077a8bfada5a83d186f5896261d9cec68d38e99
+  measurements_file: research/prime_field_non_weierstrass_summation_20261222/results/measurements.json
+  measurements_sha256: 1315e07461fae309b8d5350032ce121af982bbcd31cb42558a4a849b16658a4d
+  benchrec_record: benchmarks/records/20261223T0111Z-prime-non-weierstrass-sum-r1.json
+  otto_ledger: research/prime_field_non_weierstrass_summation_20261222/otto_lab/ledger.jsonl
+  otto_entries: 4
+  otto_verdict: accept
+  lean_theorems: 29
+  lean_sorry_count: 0
+  summary_metrics:
+    total_blind_solves: 320
+    verified_blind_solves: 320
+    birational_checks_passed: 648
+    sa19_edwards_y_budget: 8
+    sa19_weierstrass_x_budget: 9
+    sa19_montgomery_x_budget: 9
+    sa19_jacobi_quartic_u_budget: 18
+    sa19_jacobi_quartic_v_budget: 110
+    sa19_hesse_cubic_u_budget: 126
+    edwards_p62_beta_star: 0.129286
+    montgomery_p62_beta_star: 0.122857
+    weierstrass_p62_beta_star: 0.120714
+    p22_stream_a_edwards_m5_ic_median_ops30: 1876759
+    p22_stream_a_montgomery_m5_ic_median_ops30: 1711831
+    p22_stream_a_weierstrass_m5_ic_median_ops30: 1411991
+    p22_stream_a_edwards_coppersmith_s3_median_ops30: 134095877
+    p22_stream_a_cyclefree_pollard_rho_median_ops30: 23989

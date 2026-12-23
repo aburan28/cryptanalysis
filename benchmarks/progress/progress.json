@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0111Z-prime-non-weierstrass-sum-r1",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -6768,6 +6768,233 @@
       ],
       "problem": "ic:m31-pair-root-index",
       "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "blind_dlp_verification_rate",
+      "points": [
+        {
+          "commit": "2077a8bfada5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 320,
+          "record": "20261223T0111Z-prime-non-weierstrass-sum-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NON-WEIERSTRASS-SUMMATION-MODELS-20261222 falsifier REFUTED: 7-row S_3 census verifies Edwards y w=8 (9 monoms, p62 reach 0.1293) vs Weierstrass/Montgomery w=9 (0.1207/0.1229), Jacobi u w=18, Jacobi v w=110, Hesse u w=126; all multidegrees >= (2,2,2), all small-root reaches < 0.50, 320/320 blind solves verified [x]G==Q across E_Ed/E_Mont/E_W, and all IC/Coppersmith arms lose to cyclefree_pollard_rho by >=58.9x ops30 and >=17.0x wall at 22 bits. Lean 4: 29 theorems, 0 sorry [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "ic:non-weierstrass-summation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 134095877.0,
+      "latest": 134095877.0,
+      "latest_derived": {
+        "value_over_reference": 5589.890241
+      },
+      "metric": "edwards_coppersmith_s3_p22_stream_a_median_ops30",
+      "points": [
+        {
+          "commit": "2077a8bfada5",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 5589.890241
+          },
+          "n": 8,
+          "record": "20261223T0111Z-prime-non-weierstrass-sum-r1",
+          "reference": 23989.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "NON-WEIERSTRASS-SUMMATION-MODELS-20261222 falsifier REFUTED: 7-row S_3 census verifies Edwards y w=8 (9 monoms, p62 reach 0.1293) vs Weierstrass/Montgomery w=9 (0.1207/0.1229), Jacobi u w=18, Jacobi v w=110, Hesse u w=126; all multidegrees >= (2,2,2), all small-root reaches < 0.50, 320/320 blind solves verified [x]G==Q across E_Ed/E_Mont/E_W, and all IC/Coppersmith arms lose to cyclefree_pollard_rho by >=58.9x ops30 and >=17.0x wall at 22 bits. Lean 4: 29 theorems, 0 sorry [pcc:unverified].",
+          "value": 134095877.0
+        }
+      ],
+      "problem": "ic:non-weierstrass-summation",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 1876759.0,
+      "latest": 1876759.0,
+      "latest_derived": {
+        "value_over_reference": 78.234149
+      },
+      "metric": "edwards_m5_ic_p22_stream_a_median_ops30",
+      "points": [
+        {
+          "commit": "2077a8bfada5",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 78.234149
+          },
+          "n": 8,
+          "record": "20261223T0111Z-prime-non-weierstrass-sum-r1",
+          "reference": 23989.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "NON-WEIERSTRASS-SUMMATION-MODELS-20261222 falsifier REFUTED: 7-row S_3 census verifies Edwards y w=8 (9 monoms, p62 reach 0.1293) vs Weierstrass/Montgomery w=9 (0.1207/0.1229), Jacobi u w=18, Jacobi v w=110, Hesse u w=126; all multidegrees >= (2,2,2), all small-root reaches < 0.50, 320/320 blind solves verified [x]G==Q across E_Ed/E_Mont/E_W, and all IC/Coppersmith arms lose to cyclefree_pollard_rho by >=58.9x ops30 and >=17.0x wall at 22 bits. Lean 4: 29 theorems, 0 sorry [pcc:unverified].",
+          "value": 1876759.0
+        }
+      ],
+      "problem": "ic:non-weierstrass-summation",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.00592,
+      "latest": 0.00592,
+      "latest_derived": {
+        "value_over_reference": 17.060519
+      },
+      "metric": "edwards_m5_ic_p22_stream_a_median_wall_s",
+      "points": [
+        {
+          "commit": "2077a8bfada5",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 17.060519
+          },
+          "n": 8,
+          "record": "20261223T0111Z-prime-non-weierstrass-sum-r1",
+          "reference": 0.000347,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "NON-WEIERSTRASS-SUMMATION-MODELS-20261222 falsifier REFUTED: 7-row S_3 census verifies Edwards y w=8 (9 monoms, p62 reach 0.1293) vs Weierstrass/Montgomery w=9 (0.1207/0.1229), Jacobi u w=18, Jacobi v w=110, Hesse u w=126; all multidegrees >= (2,2,2), all small-root reaches < 0.50, 320/320 blind solves verified [x]G==Q across E_Ed/E_Mont/E_W, and all IC/Coppersmith arms lose to cyclefree_pollard_rho by >=58.9x ops30 and >=17.0x wall at 22 bits. Lean 4: 29 theorems, 0 sorry [pcc:unverified].",
+          "value": 0.00592
+        }
+      ],
+      "problem": "ic:non-weierstrass-summation",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1711831.0,
+      "latest": 1711831.0,
+      "latest_derived": {
+        "value_over_reference": 71.358998
+      },
+      "metric": "montgomery_m5_ic_p22_stream_a_median_ops30",
+      "points": [
+        {
+          "commit": "2077a8bfada5",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 71.358998
+          },
+          "n": 8,
+          "record": "20261223T0111Z-prime-non-weierstrass-sum-r1",
+          "reference": 23989.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "NON-WEIERSTRASS-SUMMATION-MODELS-20261222 falsifier REFUTED: 7-row S_3 census verifies Edwards y w=8 (9 monoms, p62 reach 0.1293) vs Weierstrass/Montgomery w=9 (0.1207/0.1229), Jacobi u w=18, Jacobi v w=110, Hesse u w=126; all multidegrees >= (2,2,2), all small-root reaches < 0.50, 320/320 blind solves verified [x]G==Q across E_Ed/E_Mont/E_W, and all IC/Coppersmith arms lose to cyclefree_pollard_rho by >=58.9x ops30 and >=17.0x wall at 22 bits. Lean 4: 29 theorems, 0 sorry [pcc:unverified].",
+          "value": 1711831.0
+        }
+      ],
+      "problem": "ic:non-weierstrass-summation",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 23989.0,
+      "latest": 23989.0,
+      "latest_derived": {},
+      "metric": "rho_p22_stream_a_median_ops30",
+      "points": [
+        {
+          "commit": "2077a8bfada5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 8,
+          "record": "20261223T0111Z-prime-non-weierstrass-sum-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NON-WEIERSTRASS-SUMMATION-MODELS-20261222 falsifier REFUTED: 7-row S_3 census verifies Edwards y w=8 (9 monoms, p62 reach 0.1293) vs Weierstrass/Montgomery w=9 (0.1207/0.1229), Jacobi u w=18, Jacobi v w=110, Hesse u w=126; all multidegrees >= (2,2,2), all small-root reaches < 0.50, 320/320 blind solves verified [x]G==Q across E_Ed/E_Mont/E_W, and all IC/Coppersmith arms lose to cyclefree_pollard_rho by >=58.9x ops30 and >=17.0x wall at 22 bits. Lean 4: 29 theorems, 0 sorry [pcc:unverified].",
+          "value": 23989.0
+        }
+      ],
+      "problem": "ic:non-weierstrass-summation",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.000347,
+      "latest": 0.000347,
+      "latest_derived": {},
+      "metric": "rho_p22_stream_a_median_wall_s",
+      "points": [
+        {
+          "commit": "2077a8bfada5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 8,
+          "record": "20261223T0111Z-prime-non-weierstrass-sum-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NON-WEIERSTRASS-SUMMATION-MODELS-20261222 falsifier REFUTED: 7-row S_3 census verifies Edwards y w=8 (9 monoms, p62 reach 0.1293) vs Weierstrass/Montgomery w=9 (0.1207/0.1229), Jacobi u w=18, Jacobi v w=110, Hesse u w=126; all multidegrees >= (2,2,2), all small-root reaches < 0.50, 320/320 blind solves verified [x]G==Q across E_Ed/E_Mont/E_W, and all IC/Coppersmith arms lose to cyclefree_pollard_rho by >=58.9x ops30 and >=17.0x wall at 22 bits. Lean 4: 29 theorems, 0 sorry [pcc:unverified].",
+          "value": 0.000347
+        }
+      ],
+      "problem": "ic:non-weierstrass-summation",
+      "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 0.129286,
+      "latest": 0.129286,
+      "latest_derived": {},
+      "metric": "sa19_edwards_y_beta_star",
+      "points": [
+        {
+          "commit": "2077a8bfada5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 256,
+          "record": "20261223T0111Z-prime-non-weierstrass-sum-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NON-WEIERSTRASS-SUMMATION-MODELS-20261222 falsifier REFUTED: 7-row S_3 census verifies Edwards y w=8 (9 monoms, p62 reach 0.1293) vs Weierstrass/Montgomery w=9 (0.1207/0.1229), Jacobi u w=18, Jacobi v w=110, Hesse u w=126; all multidegrees >= (2,2,2), all small-root reaches < 0.50, 320/320 blind solves verified [x]G==Q across E_Ed/E_Mont/E_W, and all IC/Coppersmith arms lose to cyclefree_pollard_rho by >=58.9x ops30 and >=17.0x wall at 22 bits. Lean 4: 29 theorems, 0 sorry [pcc:unverified].",
+          "value": 0.129286
+        }
+      ],
+      "problem": "ic:non-weierstrass-summation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1411991.0,
+      "latest": 1411991.0,
+      "latest_derived": {
+        "value_over_reference": 58.859936
+      },
+      "metric": "weierstrass_m5_ic_p22_stream_a_median_ops30",
+      "points": [
+        {
+          "commit": "2077a8bfada5",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 58.859936
+          },
+          "n": 8,
+          "record": "20261223T0111Z-prime-non-weierstrass-sum-r1",
+          "reference": 23989.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "NON-WEIERSTRASS-SUMMATION-MODELS-20261222 falsifier REFUTED: 7-row S_3 census verifies Edwards y w=8 (9 monoms, p62 reach 0.1293) vs Weierstrass/Montgomery w=9 (0.1207/0.1229), Jacobi u w=18, Jacobi v w=110, Hesse u w=126; all multidegrees >= (2,2,2), all small-root reaches < 0.50, 320/320 blind solves verified [x]G==Q across E_Ed/E_Mont/E_W, and all IC/Coppersmith arms lose to cyclefree_pollard_rho by >=58.9x ops30 and >=17.0x wall at 22 bits. Lean 4: 29 theorems, 0 sorry [pcc:unverified].",
+          "value": 1411991.0
+        }
+      ],
+      "problem": "ic:non-weierstrass-summation",
+      "unit": "fmul"
     },
     {
       "better": "higher",
