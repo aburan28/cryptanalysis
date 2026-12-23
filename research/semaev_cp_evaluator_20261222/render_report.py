@@ -340,6 +340,7 @@ def build() -> None:
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="main")
     doc.addPageTemplates([PageTemplate(id="report", frames=[frame], onPage=footer)])
     story = markdown_flow(ROOT / "REPORT.md")
+    story.extend(markdown_flow(ROOT / "TABLES.md"))
     story.append(PageBreak())
     story.append(Paragraph("CP split / direct-grid charged-work ratios and the 0.90 gate", H1))
     drawing = svg2rlg(str(ROOT / "REPORT.svg"))
