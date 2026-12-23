@@ -1,0 +1,188 @@
+schema: crypto.experiment/v1
+id: EXP-CONSTRUCTION-NORMAL-FORM-BIAS-001
+experiment_tag: CONSTRUCTION-NORMAL-FORM-BIAS-20261223
+version: 1
+title: "Decidable canonical normal-form quotienter NF(sys) across 64 prime-field ECDLP proposals (exact F_101 / F_257 fiber equivalence audit) and single-cell / narrow-window log-log exponent estimator bias & dynamic-range calibration across 8..28-bit primes"
+status: frozen
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - construction-normal-form
+  - equivalence-quotient
+  - estimator-bias
+  - dynamic-range-calibration
+  - log-log-slope-turnover
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-ICP-construction-normal-form
+  protocol: research/prime_field_construction_normal_form_20261223/PROTOCOL.md
+  predictions: research/prime_field_construction_normal_form_20261223/PREDICTIONS.md
+  seeds: research/prime_field_construction_normal_form_20261223/SEEDS.json
+  results: research/prime_field_construction_normal_form_20261223/REPORT.md
+  prior_evidence:
+    - research/lead_sweep_20261110/LEAD-ICP-construction-normal-form/PROTOCOL.md
+    - research/prime_field_m5_m6_turnover_20261222/REPORT.md
+    - research/prime_field_xedni_e8_shioda_surface_20261223/REPORT.md
+question:
+  summary: >-
+    (1) Does the decidable 7-tuple canonical normal-form compiler
+    NF(sys) = (base_class, arity_m, nvars, deg_seq, symmetry_quotient, solver_oracle, transfer_field_deg)
+    compress 64 proposed prime-field ECDLP attack formulations across all 14 campaign families by
+    >= 2.5x into canonical equivalence classes with 0 intra-fiber solution-set mismatches on
+    F_{101} and F_{257}? (2) Do uncalibrated single-cell (log ops / log p) and narrow-window
+    (12..20-bit OLS) exponent estimators exhibit > 25% false-sub-rho trigger rates (alpha_hat < 0.48)
+    on true alpha >= 0.50 additive-overhead campaign work models while AIC_c-selected two-term
+    debiased estimation with a >= 16x dynamic-range and > 4 sigma separation gate achieves 0%
+    false-sub-rho rate and 100% recovery on a planted alpha = 0.400 sub-rho GTTD oracle across
+    the 8..28-bit prime ladder?
+  questions:
+    - id: Q1
+      text: "Across all 64 proposed prime-field ECDLP attack formulations spanning 14 campaign families, what is the exact quotient compression ratio 64 -> K_nf under NF(sys), and do 100% of intra-fiber pairs produce identical canonical solution sets and solution counts on F_{101} and F_{257} across Stream A and Stream A'?"
+    - id: Q2
+      text: "Across the 8..28-bit sealed prime ladder (11 primes, Stream A + Stream A') and 5 ground-truth non-sub-rho campaign work models (alpha_true in {0.500, 0.500, 0.500, 0.600, 1.000}), what are the exact false-sub-rho trigger rates (alpha_hat < 0.48) and RMSEs of est_single_cell, est_narrow_ols_12_20, est_top_diff_24_28, and est_aic_two_term_debiased?"
+    - id: Q3
+      text: "On the planted sub-rho GTTD oracle (alpha_true = 0.400), does est_aic_two_term_debiased pass the >= 16x dynamic-range gate and > 4 sigma separation gate from 0.500 with 100% sub-rho recovery?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "NF(sys) compresses 64 raw proposals into K_nf = 19 canonical equivalence classes (3.3684x >= 2.50x compression) with 0 / 1,408 intra-fiber solution-set or solution-count mismatches across all 16 (F_{101}, F_{257}) x (Stream A, A') test fixtures."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "est_narrow_ols_12_20 triggers false sub-rho flags on 75% of additive-overhead alpha >= 0.50 series (60% overall) and est_single_cell triggers on 50% of additive-overhead series (40% overall), both strictly exceeding 25%, due to additive setup depression and sub-unit prefactor log bias."
+      confidence: 0.99
+    - id: P3
+      about: [Q2, Q3]
+      text: "est_aic_two_term_debiased achieves 0% (0 / 160) false-sub-rho rate on all alpha_true >= 0.50 models, 100% (32 / 32) sub-rho recovery (> 4 sigma separation, dynamic ratio > 100x >= 16x) on planted alpha = 0.400, and > 5x lower pooled RMSE than est_narrow_ols_12_20 and est_single_cell."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-construction-normal-form-20261223
+  frozen:
+    - path: research/prime_field_construction_normal_form_20261223/PROTOCOL.md
+      sha256: b6b5e577e2e0a3169ce8ac757757f6e7229fafbaea6b5f23c849f73d7794c94e
+    - path: research/prime_field_construction_normal_form_20261223/PREDICTIONS.md
+      sha256: ab86d3c4703031247c11b94bdeef744a6ace5ed9f93e6a95cd53dc10761aa2d7
+    - path: research/prime_field_construction_normal_form_20261223/SEEDS.json
+      sha256: 7c29d1afaee370b4e67c39e7764da2ad9846f69d46da8aeb9b35d386a2e7e74a
+paths:
+  root: research/prime_field_construction_normal_form_20261223
+  out: research/prime_field_construction_normal_form_20261223/results
+matrix:
+  axes:
+    bits: [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+    model:
+      - M1_pure_pollard_rho
+      - M2_cold_setup_rho_w16_r32
+      - M3_batch_simd_rho
+      - M4_m5_mitm_turnover
+      - M5_same_field_genus23_proj
+      - M6_planted_subrho_gttd_040
+    estimator:
+      - est_single_cell
+      - est_narrow_ols_12_20
+      - est_top_diff_24_28
+      - est_aic_two_term_debiased
+    stream: [A, A_prime]
+  id_template: "b{{bits}}-{{model}}-{{estimator}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_construction_normal_form_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_construction_normal_form_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_construction_normal_form_20261223/native/target/release/construction_normal_form_bias
+      - --out
+      - research/prime_field_construction_normal_form_20261223/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_construction_normal_form_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.025
+metrics:
+  - id: nf-compression-ratio
+    kind: derived
+    unit: ratio
+    description: "Quotient compression ratio 64 / K_nf of the 64 prime-field attack formulations under NF(sys)."
+    primary: true
+  - id: nf-intra-fiber-mismatches
+    kind: counted
+    unit: count
+    description: "Total intra-fiber solution-set or solution-count mismatches across all F_101 and F_257 test fixtures (must equal 0)."
+    primary: true
+  - id: false-subrho-rate-uncalibrated
+    kind: derived
+    unit: ratio
+    description: "False-sub-rho trigger rate (alpha_hat < 0.48) of est_single_cell and est_narrow_ols_12_20 across additive-overhead alpha_true >= 0.50 models."
+    primary: true
+  - id: false-subrho-rate-debiased
+    kind: derived
+    unit: ratio
+    description: "False-sub-rho trigger rate of est_aic_two_term_debiased across all alpha_true >= 0.50 models."
+    primary: true
+  - id: planted-subrho-040-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of planted alpha_true = 0.400 series certified sub-rho (alpha_hat < 0.48, dynamic_ratio >= 16x, > 4 sigma below 0.50) by est_aic_two_term_debiased."
+    primary: true
+  - id: estimator-pooled-rmse
+    kind: derived
+    unit: exponent
+    description: "Pooled RMSE sqrt(mean((alpha_hat - alpha_true)^2)) across all 6 ground-truth work models for each estimator."
+    primary: true
+outcome:
+  decision_rules:
+    - id: MECHANISM-CONFIRMED-NF-QUOTIENT-AND-CALIBRATED-ESTIMATOR
+      about: [Q1, Q2, Q3]
+      when: "(false_subrho_rate(est_single_cell) > 0.25 OR false_subrho_rate(est_narrow_ols_12_20) > 0.25 on additive-overhead alpha >= 0.50 models) AND false_subrho_rate(est_aic_two_term_debiased) == 0.0 AND planted_040_recovery(est_aic_two_term_debiased) == 1.0 AND nf_compression_ratio >= 2.5 AND nf_intra_fiber_mismatches == 0"
+      verdict: "mechanism-confirmed (uncalibrated narrow-window / single-cell sub-rho estimators and duplicate rewritings refuted; NF(sys) deduplicates 64 -> K_nf exact equivalence classes with 0 fiber mismatches, and AIC_c two-term debiased estimation with >= 16x dynamic-range & > 4 sigma gates eliminates false sub-rho triggers while recovering planted alpha = 0.40 at 100%)"
+    - id: FALSIFIER-LEAD-MECHANISM-REFUTED
+      about: [Q1, Q2, Q3]
+      when: "nf_intra_fiber_mismatches > 0 OR nf_compression_ratio < 2.5 OR (false_subrho_rate(est_single_cell) <= 0.25 AND false_subrho_rate(est_narrow_ols_12_20) <= 0.25) OR false_subrho_rate(est_aic_two_term_debiased) > 0.0 OR planted_040_recovery(est_aic_two_term_debiased) < 1.0"
+      verdict: "lead-falsified (normal-form quotient produces a false merge or insufficient compression, or calibrated debiased estimator fails specificity/sensitivity gates)"
+  invalidation:
+    - "Any intra-fiber solution-set mismatch on F_{101} or F_{257}."
+    - "Any real Pollard-rho discrete logarithm recovery failure x_rec * G_b != Q_b across 8..28 bits."
+    - "Any non-zero sorry or non-standard axiom in lean/ConstructionNormalFormBias.lean."
+  censoring:
+    - "Total measurement suite runtime exceeding 90 s."
+reporting:
+  results_file: research/prime_field_construction_normal_form_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_construction_normal_form_20261223/results/measurements.json
+    - research/prime_field_construction_normal_form_20261223/REPORT.md
+    - research/prime_field_construction_normal_form_20261223/REPORT.svg
+    - research/prime_field_construction_normal_form_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
