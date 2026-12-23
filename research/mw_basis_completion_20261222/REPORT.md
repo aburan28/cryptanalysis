@@ -19,9 +19,9 @@ completion. Continued-fraction proposals and relations from the existing modular
 after exact rational group replay. Heights do not certify independence or a full MW basis.
 
 Relations are reduced modulo an exact rational RREF basis of negations, signed lines and certified conics. Zero
-quotients are classified as tautology closure; nonzero residual classes are projectively canonicalized and
-deduplicated. Only those residuals enter the modular system. Every auxiliary point has a distinct unknown reduction
-logarithm. Exact RREF must determine the target and every auxiliary simultaneously; otherwise recovery is refused.
+quotients are classified as tautology closure; normalized nonzero quotients are used only for classification.
+Every distinct certified modular representative is retained. Only residuals enter the modular system. Every
+auxiliary point has a distinct unknown reduction logarithm. Exact RREF must determine the target and every auxiliary simultaneously; otherwise recovery is refused.
 Every candidate is independently checked by the coordinate evaluator as `[d]G=Q`.
 
 Implementation: `suite/src/cryptanalysis/mw_basis_completion.rs`, CLI `ca-icx mw-basis-completion`, and controls in

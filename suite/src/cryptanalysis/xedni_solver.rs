@@ -40,7 +40,7 @@ use num_traits::{One, Signed, ToPrimitive, Zero};
 use serde::{Deserialize, Serialize};
 
 use crate::cryptanalysis::factoring::arith::{is_prime_u64, is_probable_prime};
-use crate::cryptanalysis::lattice::lll_reduce_hp;
+use crate::cryptanalysis::lattice::lll_reduce_hp_with_checkpoint;
 use crate::cryptanalysis::xedni_lift::{
     collinear_point_triples, homogeneous_congruence_sublattice, integer_kernel_basis,
     jksst_projective_frame_mod_p, lift_projective_point_lll, optimize_jksst_plane_cubic_lift,
@@ -694,10 +694,16 @@ fn single_prime_relation_kernel(
     Some((kernel_rows, subgroup.len() as u64))
 }
 
-fn row_hermite_full_rank(mut rows: Vec<Vec<BigInt>>, ncols: usize) -> Vec<Vec<BigInt>> {
+fn row_hermite_full_rank(
+    mut rows: Vec<Vec<BigInt>>,
+    ncols: usize,
+    checkpoint: &mut dyn FnMut() -> Result<(), String>,
+) -> Result<Vec<Vec<BigInt>>, String> {
     let mut rank = 0usize;
     for col in 0..ncols {
+        checkpoint()?;
         loop {
+            checkpoint()?;
             let active: Vec<usize> = (rank..rows.len())
                 .filter(|&i| !rows[i][col].is_zero())
                 .collect();
@@ -709,6 +715,7 @@ fn row_hermite_full_rank(mut rows: Vec<Vec<BigInt>>, ncols: usize) -> Vec<Vec<Bi
                 .min_by(|&&a, &&b| rows[a][col].magnitude().cmp(rows[b][col].magnitude()))
                 .expect("active nonempty");
             for &i in &active {
+                checkpoint()?;
                 if i == piv {
                     continue;
                 }
@@ -743,7 +750,7 @@ fn row_hermite_full_rank(mut rows: Vec<Vec<BigInt>>, ncols: usize) -> Vec<Vec<Bi
         }
     }
     rows.truncate(rank);
-    rows
+    Ok(rows)
 }
 
 /// Exact Zassenhaus intersection `rowspan_Z(b1) \cap rowspan_Z(b2)` of two `r x r` lattices.
@@ -751,6 +758,7 @@ fn intersect_full_rank_lattices(
     b1: &[Vec<BigInt>],
     b2: &[Vec<BigInt>],
     r: usize,
+    checkpoint: &mut dyn FnMut() -> Result<(), String>,
 ) -> Result<Vec<Vec<BigInt>>, String> {
     let mut eqs = vec![vec![BigInt::zero(); 2 * r]; r];
     for col in 0..r {
@@ -759,7 +767,9 @@ fn intersect_full_rank_lattices(
             eqs[col][r + i] = -&b2[i][col];
         }
     }
+    checkpoint()?;
     let null_basis = integer_kernel_basis(&eqs, 2 * r)?;
+    checkpoint()?;
     let mut generators = Vec::with_capacity(null_basis.len());
     for w in null_basis {
         let mut v = vec![BigInt::zero(); r];
@@ -772,7 +782,7 @@ fn intersect_full_rank_lattices(
         }
         generators.push(v);
     }
-    let hnf = row_hermite_full_rank(generators, r);
+    let hnf = row_hermite_full_rank(generators, r, checkpoint)?;
     if hnf.len() != r {
         return Err("internal error: intersected modular relation lattice lost full rank".into());
     }
@@ -911,8 +921,10 @@ pub fn find_relations_modular_kernel_lll_with_checkpoint(
             continue;
         };
         lattice = Some(match lattice {
-            None => row_hermite_full_rank(kern_q, r),
-            Some(prev) => intersect_full_rank_lattices(&prev, &kern_q, r)?,
+            None => row_hermite_full_rank(kern_q, r, &mut || checkpoint(aux_ops))?,
+            Some(prev) => {
+                intersect_full_rank_lattices(&prev, &kern_q, r, &mut || checkpoint(aux_ops))?
+            }
         });
         used_primes.push(q);
         subgroup_orders.push(sub_ord);
@@ -923,7 +935,10 @@ pub fn find_relations_modular_kernel_lll_with_checkpoint(
         return Err("failed to find any good auxiliary prime for modular kernel".into());
     };
     checkpoint(aux_ops)?;
-    lll_reduce_hp(&mut basis, 0.99).map_err(str::to_string)?;
+    lll_reduce_hp_with_checkpoint(&mut basis, 0.99, &mut || {
+        checkpoint(aux_ops).map_err(|_| "resource limit exceeded")
+    })
+    .map_err(str::to_string)?;
     checkpoint(aux_ops)?;
 
     // Collect short primitive candidate vectors from the LLL-reduced basis and pairwise sums/diffs.
@@ -3022,5 +3037,24 @@ mod tests {
         composite_order.curves[0].selected_point_orders = Some(vec![4, 2]);
         let error = run_xedni_rank_control(&composite_order).unwrap_err();
         assert!(error.contains("needs a prime exact order"), "{error}");
+    }
+
+    #[test]
+    fn hnf_checkpoint_interrupts_reduction() {
+        let rows = vec![
+            vec![BigInt::from(2), BigInt::zero()],
+            vec![BigInt::from(4), BigInt::from(2)],
+        ];
+        let mut calls = 0usize;
+        let error = row_hermite_full_rank(rows, 2, &mut || {
+            calls += 1;
+            if calls >= 2 {
+                return Err("resource limit exceeded".into());
+            }
+            Ok(())
+        })
+        .unwrap_err();
+        assert_eq!(error, "resource limit exceeded");
+        assert_eq!(calls, 2);
     }
 }

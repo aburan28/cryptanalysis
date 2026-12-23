@@ -171,6 +171,8 @@ pub struct MwTargetReport {
     pub verified: bool,
     pub honest_positive: bool,
     pub error: Option<String>,
+    pub resource_limit_exceeded: bool,
+    pub complete: bool,
     pub work: MwWork,
 }
 
@@ -202,6 +204,8 @@ impl MwTargetReport {
             verified: false,
             honest_positive: false,
             error: None,
+            resource_limit_exceeded: false,
+            complete: true,
             work,
         }
     }
@@ -839,9 +843,15 @@ fn direct_relation_classification(coefficients: &[i64], points: &[RationalPoint]
     "residual".into()
 }
 
-fn exact_rref(mut rows: Vec<Vec<BigRational>>, columns: usize) -> Vec<Vec<BigRational>> {
+fn exact_rref(
+    mut rows: Vec<Vec<BigRational>>,
+    columns: usize,
+    work: &mut MwWork,
+    invocation: &MwInvocation,
+) -> Result<Vec<Vec<BigRational>>, String> {
     let mut rank = 0usize;
     for column in 0..columns {
+        invocation.check(work, 0)?;
         let Some(pivot) = (rank..rows.len()).find(|&row| !rows[row][column].is_zero()) else {
             continue;
         };
@@ -852,6 +862,7 @@ fn exact_rref(mut rows: Vec<Vec<BigRational>>, columns: usize) -> Vec<Vec<BigRat
         }
         let pivot_row = rows[rank].clone();
         for row in 0..rows.len() {
+            invocation.check(work, 0)?;
             if row == rank || rows[row][column].is_zero() {
                 continue;
             }
@@ -863,7 +874,7 @@ fn exact_rref(mut rows: Vec<Vec<BigRational>>, columns: usize) -> Vec<Vec<BigRat
         rank += 1;
     }
     rows.truncate(rank);
-    rows
+    Ok(rows)
 }
 
 fn relation_rationals(coefficients: &[i64]) -> Vec<BigRational> {
@@ -952,7 +963,7 @@ fn tautology_basis(
             rows.push(relation_rationals(coefficients));
         }
     }
-    Ok(exact_rref(rows, points.len()))
+    exact_rref(rows, points.len(), work, invocation)
 }
 
 fn reduce_modulo_tautologies(coefficients: &[i64], basis: &[Vec<BigRational>]) -> Vec<BigRational> {
@@ -1082,7 +1093,11 @@ fn parse_decimal(value: &str, name: &str) -> Result<BigInt, String> {
         .map_err(|_| format!("invalid decimal {name}: {value:?}"))
 }
 
-fn parse_source(config: &MwBasisConfig) -> Result<(FiniteCurve, FinitePoint, BigInt, u64), String> {
+fn parse_source(
+    config: &MwBasisConfig,
+    invocation: &MwInvocation,
+) -> Result<(FiniteCurve, FinitePoint, BigInt, u64), String> {
+    invocation.check(&MwWork::default(), 0)?;
     let modulus = parse_decimal(&config.modulus, "modulus")?;
     let order = parse_decimal(&config.subgroup_order, "subgroup_order")?;
     if modulus <= BigInt::from(3) || order <= BigInt::from(3) {
@@ -1091,6 +1106,13 @@ fn parse_source(config: &MwBasisConfig) -> Result<(FiniteCurve, FinitePoint, Big
     if !is_probable_prime(modulus.magnitude()) || !is_probable_prime(order.magnitude()) {
         return Err("this exact finite control requires prime field and subgroup orders".into());
     }
+    invocation.check(
+        &MwWork {
+            setup_checks: 4,
+            ..MwWork::default()
+        },
+        0,
+    )?;
     let curve = FiniteCurve {
         a: parse_decimal(&config.a, "a")?.mod_floor(&modulus),
         b: parse_decimal(&config.b, "b")?.mod_floor(&modulus),
@@ -1113,6 +1135,14 @@ fn parse_source(config: &MwBasisConfig) -> Result<(FiniteCurve, FinitePoint, Big
     if curve.scalar_mul(&order, &generator, &mut operations)? != FinitePoint::Infinity {
         return Err("generator is not in the declared subgroup".into());
     }
+    invocation.check(
+        &MwWork {
+            setup_checks: 4,
+            source_group_ops: operations,
+            ..MwWork::default()
+        },
+        0,
+    )?;
     Ok((curve, generator, order, operations))
 }
 
@@ -1121,8 +1151,12 @@ fn unique_modular_solution(
     auxiliary_count: usize,
     order: &BigInt,
     work: &mut MwWork,
+    invocation: Option<&MwInvocation>,
 ) -> Result<(Option<BigInt>, usize), String> {
     let columns = auxiliary_count + 1;
+    if let Some(invocation) = invocation {
+        invocation.check(work, 0)?;
+    }
     let mut matrix = relations
         .iter()
         .map(|relation| {
@@ -1155,6 +1189,9 @@ fn unique_modular_solution(
     let mut rank = 0usize;
     let mut pivots = vec![None; columns];
     for column in 0..columns {
+        if let Some(invocation) = invocation {
+            invocation.check(work, 0)?;
+        }
         let Some(pivot) = (rank..matrix.len()).find(|&row| !matrix[row][column].is_zero()) else {
             continue;
         };
@@ -1170,6 +1207,9 @@ fn unique_modular_solution(
         }
         let pivot_row = matrix[rank].clone();
         for row in 0..matrix.len() {
+            if let Some(invocation) = invocation {
+                invocation.check(work, 0)?;
+            }
             if row == rank || matrix[row][column].is_zero() {
                 continue;
             }
@@ -1359,6 +1399,7 @@ fn analyze_target(
         if !curve.relation_is_zero(&canonical, &points, work)? {
             return Err("exact global relation replay failed".into());
         }
+        invocation.check(work, 0)?;
         work.relation_classifications += 1;
         let direct_classification = direct_relation_classification(&canonical, &points);
         let quotient = reduce_modulo_tautologies(&canonical, &tautologies);
@@ -1385,10 +1426,12 @@ fn analyze_target(
         .cloned()
         .collect::<Vec<_>>();
     let (candidate, auxiliary_rank) =
-        unique_modular_solution(&residual, points.len() - 2, order, work)?;
+        unique_modular_solution(&residual, points.len() - 2, order, work, Some(invocation))?;
     let mut verified = false;
     if let Some(value) = &candidate {
+        invocation.check(work, 0)?;
         verified = source.scalar_mul(value, generator, &mut work.replay_group_ops)? == *target;
+        invocation.check(work, 0)?;
         if !verified {
             return Err("recovered target logarithm failed independent [d]G=Q replay".into());
         }
@@ -1414,6 +1457,8 @@ fn analyze_target(
         verified,
         honest_positive: verified,
         error: None,
+        resource_limit_exceeded: false,
+        complete: true,
         work: work.clone(),
     })
 }
@@ -1433,7 +1478,7 @@ pub fn analyze_mw_coordinate_target(
         return Err("invalid bounded-search configuration".into());
     }
     let invocation = MwInvocation::new(MwWork::default());
-    let (source, generator, order, setup_operations) = parse_source(config)?;
+    let (source, generator, order, setup_operations) = parse_source(config, &invocation)?;
     let target = FinitePoint::Affine(
         parse_decimal(&target_coordinates[0], "target.x")?.mod_floor(&source.modulus),
         parse_decimal(&target_coordinates[1], "target.y")?.mod_floor(&source.modulus),
@@ -1469,7 +1514,7 @@ pub fn evaluate_mw_basis_control(config: &MwBasisConfig) -> Result<MwBasisReport
     {
         return Err("invalid bounded-search configuration".into());
     }
-    let (source, generator, order, setup_operations) = parse_source(config)?;
+    let (source, generator, order, setup_operations) = parse_source(config, &invocation_template)?;
     let Some(order_u64) = order.to_u64() else {
         return Err("exhaustive coordinate control requires a machine-sized subgroup order".into());
     };
@@ -1485,7 +1530,6 @@ pub fn evaluate_mw_basis_control(config: &MwBasisConfig) -> Result<MwBasisReport
     let mut resource_limit_exceeded = false;
     for scalar in 1..order_u64 {
         let mut invocation = invocation_template.clone();
-        invocation.completed_work = total_work.clone();
         if invocation.check(&MwWork::default(), 0).is_err() {
             resource_limit_exceeded = true;
             break;
@@ -1495,6 +1539,7 @@ pub fn evaluate_mw_basis_control(config: &MwBasisConfig) -> Result<MwBasisReport
             &generator,
             &mut total_work.source_group_ops,
         )?;
+        invocation.completed_work = total_work.clone();
         let mut row_work = MwWork::default();
         let mut row = match analyze_target(
             config,
@@ -1526,6 +1571,8 @@ pub fn evaluate_mw_basis_control(config: &MwBasisConfig) -> Result<MwBasisReport
                     recovered_discrete_log: None,
                     verified: false,
                     honest_positive: false,
+                    resource_limit_exceeded: error.starts_with("resource limit exceeded"),
+                    complete: false,
                     error: Some(error),
                     work: row_work.clone(),
                 }
@@ -1538,8 +1585,10 @@ pub fn evaluate_mw_basis_control(config: &MwBasisConfig) -> Result<MwBasisReport
         row.evaluator_scalar = Some(scalar.to_string());
         if let Some(candidate) = &row.recovered_discrete_log {
             let candidate = parse_decimal(candidate, "recovered logarithm")?;
+            let replay_operations_before = total_work.replay_group_ops;
             let replay =
                 source.scalar_mul(&candidate, &generator, &mut total_work.replay_group_ops)?;
+            let replay_operations = total_work.replay_group_ops - replay_operations_before;
             let agrees = replay == target && candidate == BigInt::from(scalar);
             row.scalar_agrees = Some(agrees);
             row.verified = agrees;
@@ -1548,17 +1597,28 @@ pub fn evaluate_mw_basis_control(config: &MwBasisConfig) -> Result<MwBasisReport
                     Some("evaluator-side scalar replay or scalar custody check failed".into());
                 row.honest_positive = false;
             }
+            if let Err(error) = invocation.check(&row.work, replay_operations) {
+                row.error = Some(error);
+                row.resource_limit_exceeded = true;
+                row.complete = false;
+                row.verified = false;
+                row.honest_positive = false;
+            }
         }
-        let resource_stop = row
-            .error
-            .as_deref()
-            .is_some_and(|error| error.starts_with("resource limit exceeded"));
+        let resource_stop = row.resource_limit_exceeded;
         total_work.add(&row.work);
         targets.push(row);
         if resource_stop {
             resource_limit_exceeded = true;
             break;
         }
+    }
+    let final_invocation = MwInvocation {
+        completed_work: total_work.clone(),
+        ..invocation_template
+    };
+    if final_invocation.check(&MwWork::default(), 0).is_err() {
+        resource_limit_exceeded = true;
     }
     total_work.finalize();
     let forced_targets = targets
@@ -1575,9 +1635,17 @@ pub fn evaluate_mw_basis_control(config: &MwBasisConfig) -> Result<MwBasisReport
         .iter()
         .filter(|row| row.honest_positive && row.forced_classification.is_none())
         .count();
-    let errors = targets.iter().filter(|row| row.error.is_some()).count()
-        + usize::from(resource_limit_exceeded);
-    let complete = targets.len() as u64 == order_u64 - 1 && errors == 0;
+    let resource_stop_rows = targets
+        .iter()
+        .filter(|row| row.resource_limit_exceeded)
+        .count();
+    let non_resource_errors = targets
+        .iter()
+        .filter(|row| row.error.is_some() && !row.resource_limit_exceeded)
+        .count();
+    let errors =
+        non_resource_errors + usize::from(resource_limit_exceeded || resource_stop_rows > 0);
+    let complete = targets.len() as u64 == order_u64 - 1 && errors == 0 && !resource_limit_exceeded;
     let all_recoveries_replayed = targets
         .iter()
         .all(|row| row.recovered_discrete_log.is_none() || row.scalar_agrees == Some(true));
@@ -1770,7 +1838,8 @@ mod tests {
         let representatives = vec![first, second];
         assert_eq!(representatives.len(), 2);
         let (solution, rank) =
-            unique_modular_solution(&representatives, 1, &BigInt::from(53), &mut work).unwrap();
+            unique_modular_solution(&representatives, 1, &BigInt::from(53), &mut work, None)
+                .unwrap();
         assert_eq!(rank, 2);
         assert_eq!(solution, Some(BigInt::zero()));
     }
@@ -1789,7 +1858,7 @@ mod tests {
             auxiliary_coefficients: vec![4],
         };
         let (solution, rank) =
-            unique_modular_solution(&[relation.clone()], 1, &order, &mut work).unwrap();
+            unique_modular_solution(&[relation.clone()], 1, &order, &mut work, None).unwrap();
         assert_eq!(solution, None);
         assert_eq!(rank, 1);
         let second = MwRelation {
@@ -1798,7 +1867,8 @@ mod tests {
             auxiliary_coefficients: vec![1],
             ..relation
         };
-        let (solution, rank) = unique_modular_solution(&[second], 1, &order, &mut work).unwrap();
+        let (solution, rank) =
+            unique_modular_solution(&[second], 1, &order, &mut work, None).unwrap();
         assert_eq!(rank, 1);
         assert_eq!(solution, None);
         let first = MwRelation {
@@ -1820,7 +1890,7 @@ mod tests {
             auxiliary_coefficients: vec![1],
         };
         let (solution, rank) =
-            unique_modular_solution(&[first, second], 1, &order, &mut work).unwrap();
+            unique_modular_solution(&[first, second], 1, &order, &mut work, None).unwrap();
         assert_eq!(rank, 2);
         let value = solution.unwrap();
         assert_eq!(
@@ -1874,6 +1944,50 @@ mod tests {
         assert!(work.rational_x_evaluations <= 2);
         invocation.max_elapsed = Duration::ZERO;
         assert!(invocation.check(&MwWork::default(), 0).is_err());
+        assert!(parse_source(&p67_config(), &invocation).is_err());
+
+        invocation = test_invocation();
+        invocation.max_operations = 0;
+        invocation.completed_work = MwWork {
+            source_group_ops: 1,
+            ..MwWork::default()
+        };
+        assert!(exact_rref(
+            vec![vec![BigRational::one()]],
+            1,
+            &mut MwWork::default(),
+            &invocation,
+        )
+        .is_err());
+        assert!(unique_modular_solution(
+            &[],
+            0,
+            &BigInt::from(53),
+            &mut MwWork::default(),
+            Some(&invocation),
+        )
+        .is_err());
+        let mut lll_basis = vec![
+            vec![BigInt::from(1), BigInt::zero()],
+            vec![BigInt::zero(), BigInt::one()],
+        ];
+        assert!(
+            crate::cryptanalysis::lattice::lll_reduce_hp_with_checkpoint(
+                &mut lll_basis,
+                0.99,
+                &mut || Err("resource limit exceeded"),
+            )
+            .is_err()
+        );
+
+        invocation.max_operations = 2;
+        invocation.completed_work = MwWork {
+            source_group_ops: 3,
+            ..MwWork::default()
+        };
+        assert!(invocation.check(&MwWork::default(), 0).is_err());
+        invocation.max_operations = 3;
+        assert!(invocation.check(&MwWork::default(), 0).is_ok());
 
         let config = p67_config();
         let forced = analyze_mw_coordinate_target(&config, ["1".into(), "3".into()]).unwrap();
