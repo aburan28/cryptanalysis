@@ -39,7 +39,7 @@ fn run_cell(name: String, instance: PublicInstance) -> Value {
     let exact_outputs = direct.is_some()
         && relations.iter().all(|(arm, map)| {
             Some(map) == direct
-                && (arm != "expanded_f4" || outputs["expanded_f4"]["complete"] == true)
+                && (*arm != "expanded_f4" || outputs["expanded_f4"]["complete"] == true)
         });
     let ratio = match (outputs.get("cp_split"), outputs.get("direct_grid")) {
         (Some(cp), Some(direct)) => {

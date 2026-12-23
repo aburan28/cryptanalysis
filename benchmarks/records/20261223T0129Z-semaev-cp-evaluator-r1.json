@@ -1,0 +1,47 @@
+{
+  "branch": "research/semaev-cp-evaluator-20261222",
+  "closed_utc": null,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "cd suite && RAYON_NUM_THREADS=1 cargo run --release --example semaev_cp_evaluator -- --panel all > ../research/semaev_cp_evaluator_20261222/results-all.json"
+      ],
+      "cwd": ".",
+      "exit": 101,
+      "started_utc": "2026-12-23T01:30:52+00:00",
+      "wall_s": 261.495
+    }
+  ],
+  "commit": "e46668713c7bb192d19f29ea943e4f72c2c6f18e",
+  "commit_dirty": true,
+  "created_utc": "2026-12-23T01:29:20+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/semaev_cp_evaluator_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "operation-count-unisolated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0129Z-semaev-cp-evaluator-r1",
+  "metrics": [],
+  "problem": "ic:semaev-cp-evaluator-toys",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "semaev-cp-evaluator-r1",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}
