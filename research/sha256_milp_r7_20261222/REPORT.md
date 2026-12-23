@@ -215,21 +215,49 @@ the 0 needed for a collision. SHA-256's diffusion makes random
 perturbation infeasible; a constructive message modification approach
 is required for R≥19.
 
+## The MILP-SAT disconnect
+
+The word-level MILP model finds a weight-5 trail for R=19 with zero
+state difference in the collision window (steps 15-18). The SAT solver
+cannot realize this because:
+
+1. **The MILP model ignores carry chains**: modular addition `a + b`
+   creates carry propagation that the word-level activity model abstracts
+   away. A single active bit in one input can generate 32 active bits
+   in the output through cascading carries.
+2. **The expansion barrier is modular, not XOR**: W[16] = σ₁(W[14]) +
+   W[9] + σ₀(W[1]) + W[0] mixes four 32-bit values through modular
+   addition, creating carry-chain dependencies across all words.
+3. **Near-collision evidence**: the best random perturbation achieves
+   48/256 state bits wrong (W[15] 1-bit difference), confirming that
+   carry effects prevent convergence to zero.
+
+The cure is a **carry-chain MILP model** that tracks bit-level
+differential probability through the modular additions — the standard
+approach in the hash collision literature (Mendel et al. 2011, Stevens
+2012, Gong et al. 2026). This finds trails with high probability (sparse
+bit differences that avoid carry propagation), which the SAT solver can
+then realize.
+
 ## Next steps (round 8)
 
-1. **Message modification**: Implement automated message modification
-   (the standard technique for higher-round hash collisions). For R=19,
-   steps 0-15 can be satisfied by direct modification of head words;
-   steps 16-18 need indirect modification via neutral bits.
-2. **Carry-chain MILP**: Add bit-level carry constraints to find trails
-   with high differential probability (sparse bit differences), making
-   the SAT instance easier.
-3. **Hybrid MILP-SAT**: Use the MILP trail to generate partial assignments
-   (fix some state bits) and reduce the SAT search space.
+1. **Carry-chain MILP**: Model the differential probability of modular
+   addition at the bit level (signed-bit differences, generalized
+   conditions). Find trails with probability 2^{-p} for small p.
+2. **Message modification**: Given a high-probability trail from (1),
+   implement step-by-step constructive message modification:
+   - Direct modification for steps 0-15 (head words)
+   - Neutral-bit tunnels for steps 16-18 (expanded words)
+   - Expected complexity: 2^p trials per random starting point
+3. **Hybrid MILP-SAT**: Use the carry-chain trail to generate partial
+   assignments (fix state bits along the high-probability path) and
+   reduce the SAT search space.
 
 ## Files
 
 - `suite/src/cryptanalysis/sha256_milp.rs`: MILP module (word + bit level)
+- `suite/src/cryptanalysis/sha256_birthday.rs`: Birthday/near-collision search
 - `suite/src/cli/tools/icx.rs`: CLI wiring (`sha2-milp` subcommand)
 - `research/sha256_milp_r7_20261222/data/r19_bitlevel.json`: R=19 trail
+- `research/sha256_milp_r7_20261222/data/near_collision_landscape.json`: Near-collision landscape
 - `research/sha256_milp_r7_20261222/REPORT.md`: This report
