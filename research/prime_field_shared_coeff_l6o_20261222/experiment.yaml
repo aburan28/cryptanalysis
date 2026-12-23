@@ -1,0 +1,177 @@
+schema: crypto.experiment/v1
+id: EXP-SHARED-COEFF-MEMBERSHIP-L6O-001
+experiment_tag: SHARED-COEFF-MEMBERSHIP-L6O-20261222
+version: 1
+title: "Shared divisor-coefficient circuits (quotient_mod_u, graeffe_tower, and msolve Gröbner F4) in L((k+1)O) up to L(6O) vs per_root_pkm, engineered MITM, and Pollard rho (closing LEAD-ICP-shared-coefficient-membership)"
+status: draft
+owner: antigravity
+created: "2026-12-22"
+tags:
+  - prime-field-ecdlp
+  - shared-coefficient-membership
+  - riemann-roch-l6o
+  - graeffe-tower
+  - quotient-ring-membership
+  - groebner-f4-msolve
+  - lead-atlas-closure
+links:
+  protocol: research/prime_field_shared_coeff_l6o_20261222/PROTOCOL.md
+  results: research/prime_field_shared_coeff_l6o_20261222/REPORT.md
+  prs:
+    - isogeny-labs/cryptanalysis#1347
+    - isogeny-labs/cryptanalysis#2884
+question:
+  summary: >-
+    Closing open_unexamined atlas lead LEAD-ICP-shared-coefficient-membership: when a (k+1)-point
+    elliptic-curve relation on E(F_p) : y^2 = x^3 + a x + b is represented by a Riemann-Roch section
+    A_s(X) + Y B_s(X) in L((k+1)O) vanishing at R (k in {2, 3, 4, 5}, k=5 -> L(6O) with deg A <= 3,
+    deg B <= 1, parameterized by k-1 free affine section parameters s = (s_1, ..., s_{k-1})) whose
+    norm satisfies +/-(A_s(X)^2 - (X^3 + a X + b) B_s(X)^2) = (X - x_R) U_s(X), does enforcing
+    implicit factor-base membership Roots(U_s) subset B (|B| = 2^t, x^{2^t} = c_0) via one shared
+    divisor-coefficient circuit (quotient_mod_u: (X^{2^t} - c_0) rem U_s(X) == 0, or graeffe_tower:
+    U_s^{(t)}(X) == (X - c_0)^k) and solving the k-1-variable symmetry-free polynomial system via
+    Gröbner F4 (msolve_f4_shared) achieve PDP exponent e < k/2 - 1 (with setup a < k/2) and beat
+    both engineered MITM and cyclefree_pollard_rho in cold ops30 and wall ns/solve with 100% [x]G == Q?
+  questions:
+    - id: Q1
+      text: "Does graeffe_tower or quotient_mod_u algebraic solving over L((k+1)O) achieve PDP scaling exponent e < k/2 - 1 (and setup a < k/2) AND beat both engineered MITM and cyclefree_pollard_rho in cold ops30 and wall ns/solve at the largest tested prime (c20_786433) with 100% [x]G == Q?"
+    - id: Q2
+      text: "Does the canonical monic Weierstrass chart C_k(R) subset L((k+1)O) \\ L(kO) verify 0 Abel-sum violations across k in {2, 3, 4, 5}, separate squarefree (quotient_mod_u) from repeated-root (graeffe_tower) relations, confirm the k=2 empty-chart negative control, and require explicit coprimality rationality gcd(A_s, B_s) = 1 at arity k >= 4?"
+    - id: Q3
+      text: "How do actual Gröbner F4 solving degree d_reg, Macaulay matrix width, elimination ops, and ideal degree (1 vs k!) scale across t and k in {2, 3, 4, 5} on >= 5 primes p with 2^t | (p-1), and how do per_root_pkm, quotient_mod_u, and graeffe_tower compare in per-call ops30 and cold blind ECDLP recovery?"
+  predictions:
+    - id: P1
+      about: [Q1, Q3]
+      text: "Falsifier NOT triggered: eliminating k! permutation symmetry collapses ideal degree from k! to 1 on decomposable probes, yet quadratic section coefficients u_j(s) give degree 2 * 2^t = 2|B| and Bézout bound (2|B|)^{k-1}, forcing F4 d_reg = Theta(k * 2^t), matrix width Theta(|B|^{k-1}), and e >= k - 1 >> k/2 - 1, losing to engineered MITM and cyclefree_pollard_rho."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "0 Abel-sum violations on all coprime sections; 100% agreement on squarefree SAT and random UNSAT; 100% separation on repeated-root SAT (graeffe_tower accepts, quotient_mod_u rejects) and twist non-coprime spoofs at k >= 3 (guarded rejects, unguarded Graeffe accepts); 0 squarefree solutions in L(2O) k=2 control."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Symmetric parity-split Graeffe ((k+1) + floor(k^2/4) muls/step) and quotient_mod_u beat per_root_pkm by >= 2.5x per call and reduce cold filter ops30 in L(6O) blind ECDLP with 100% [x]G == Q across all 6 primes on Stream A + Stream A'."
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-shared-coeff-l6o-20261222
+  frozen:
+    - path: research/prime_field_shared_coeff_l6o_20261222/PROTOCOL.md
+      sha256: 131fd5ed28f91145be2507c5f443a07e526bf89aeae5e80921b222018c6a24e6
+    - path: research/prime_field_shared_coeff_l6o_20261222/PREDICTIONS.md
+      sha256: ba3db79e309628342d1583ea7e21b9e2e23ad33c968f567f92e58914eaf08379
+    - path: research/prime_field_shared_coeff_l6o_20261222/SEEDS.json
+      sha256: ef1aff7e7e6055b49a065638ab0369989d623e6230586ba74efe98a7d165a4b3
+paths:
+  root: research/prime_field_shared_coeff_l6o_20261222
+  out: research/prime_field_shared_coeff_l6o_20261222/results
+matrix:
+  axes:
+    curve: [c15_40961, c16_65537, c17_114689, c17b_147457, c17c_163841, c20_786433]
+    arity_k: [2, 3, 4, 5]
+    circuit: [per_root_pkm, quotient_mod_u, graeffe_tower, msolve_f4_shared, engineered_mitm, cyclefree_pollard_rho]
+    stream: [A, A_prime]
+  id_template: "{{curve}}-k{{arity_k}}-{{circuit}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_shared_coeff_l6o_20261222/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_shared_coeff_l6o_20261222/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_shared_coeff_l6o_20261222/native/target/release/shared_coeff_l6o
+      - --out
+      - research/prime_field_shared_coeff_l6o_20261222/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_shared_coeff_l6o_20261222/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.05
+metrics:
+  - id: exact-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of blind ECDLP solves satisfying [x]G == Q across Panel 3a and Sub-Panel 3b (required 1.0)."
+    primary: true
+  - id: abel-violations
+    kind: counted
+    unit: count
+    description: "Count of accepted coprime L((k+1)O) sections violating R + sum_i Q_i == O on E(F_p) (required 0)."
+    primary: true
+  - id: median-ops30
+    kind: counted
+    unit: fmul
+    description: "Median charged field operations (fp_mul + fp_sqr + fr_mul + 30*(fp_inv + fr_inv) + table_ops + f4_la_ops) per cold blind solve."
+    primary: true
+  - id: median-wall-ns
+    kind: timing
+    unit: ns
+    description: "Median cold wall-clock nanoseconds per solve."
+    primary: true
+  - id: f4-pdp-exponent-e
+    kind: derived
+    unit: exponent
+    description: "Fitted PDP scaling exponent e in cost ~ |B|^e = 2^{e*t} for msolve_f4_shared vs gate k/2 - 1."
+    primary: true
+  - id: f4-max-matrix-width
+    kind: counted
+    unit: cols
+    description: "Maximum Macaulay F4 matrix column width reported by msolve -v 2."
+    primary: false
+outcome:
+  decision_rules:
+    - id: FALSIFIER-SHARED-COEFF-SUB-RHO
+      about: [Q1]
+      when: "graeffe_tower or quotient_mod_u algebraic solve achieves e < k/2 - 1 AND beats both engineered MITM and cyclefree_pollard_rho in cold ops30 and wall ns/solve at c20_786433 with exact_recovery_rate == 1.0"
+      verdict: "falsifier-triggered (shared divisor-coefficient circuit achieves sub-rho PDP exponent and wall/ops advantage)"
+    - id: LEAD-CLOSED-OBSTRUCTION-CONFIRMED
+      about: [Q1, Q2, Q3]
+      when: "exact_recovery_rate == 1.0 across all blind solves, abel_violations == 0 across all coprime charts, and neither graeffe_tower nor quotient_mod_u triggers FALSIFIER-SHARED-COEFF-SUB-RHO"
+      verdict: "lead-closed-obstruction-confirmed (L((k+1)O) shared coefficient circuits remove k! root-permutation symmetry and accelerate numeric filtering, but quadratic section parameterization forces Bézout degree (2|B|)^{k-1} and F4 exponent e >= k - 1 >> k/2 - 1)"
+  invalidation:
+    - "Any blind solve failing [x]G == Q verification."
+    - "Any Abel-sum violation on an accepted coprime L((k+1)O) section."
+    - "Any non-zero sorry or non-standard axiom in lean/SharedCoeffL6O.lean."
+  censoring:
+    - "Individual msolve subprocess invocations exceeding 4000 ms are recorded as status censored_timeout."
+    - "Full measurement suite runtime must remain < 90 s."
+reporting:
+  results_file: research/prime_field_shared_coeff_l6o_20261222/REPORT.md
+  required_artifacts:
+    - research/prime_field_shared_coeff_l6o_20261222/results/measurements.json
+    - research/prime_field_shared_coeff_l6o_20261222/REPORT.md
+    - research/prime_field_shared_coeff_l6o_20261222/REPORT.svg
+    - research/prime_field_shared_coeff_l6o_20261222/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: pending
