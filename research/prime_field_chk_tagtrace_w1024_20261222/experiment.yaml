@@ -54,6 +54,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-chk-tagtrace-w1024-20261222
+  commit: 346f895fb936e3dabb9e91c4fca7d73b94e7393e
   frozen:
     - path: research/prime_field_chk_tagtrace_w1024_20261222/PROTOCOL.md
       sha256: ef4315f82233bd950017e9c5ef1b439eacb5353459fa0dab926965999c416689
@@ -178,4 +179,69 @@ agent:
     git_push: allowed
     open_pr: allowed
 results:
-  status: pending
+  status: measured
+  verdict: closed-obstructed-cost-model
+  falsifier_triggered: false
+  total_wall_s: 15.742566
+  measurements_file: research/prime_field_chk_tagtrace_w1024_20261222/results/measurements.json
+  measurements_sha256: f5e3f223579f7207908bb840a3be8f8fbbd997469b1853945076b96e4d7158f4
+  lean_file: research/prime_field_chk_tagtrace_w1024_20261222/lean/ChkTagtraceW1024.lean
+  lean_sha256: 53e16e85ccfc97b8e03d07ba81810aff868cf63bfae0ceb950f3f8800b74d1f1
+  lean_theorems: 28
+  lean_sorry_count: 0
+  benchrec_id: 20261223T0222Z-chk-tagtrace-w1024-20261222
+  otto_head_sha256: 5cf133fe4cfeb0d4c404e226475555c3e25d4c4f74ca2fc2dcf3da6162d86cb6
+  otto_score: 7872
+  headline:
+    min_raw_256_ns_visited_ratio: 1.004060
+    min_net_256_ns_useful_ratio: 0.953108
+    min_cold_22_24b_wall_ns_ratio: 0.986128
+    max_aa_drift: 0.027166
+    fp_star_256bit_b12_skip_rate: 0.928650
+    fp_star_256bit_b12_ns_ratio: 0.605227
+    fp_star_dlp_solves_total: 192
+    fp_star_dlp_solves_verified: 192
+    fp_star_dlp_mean_skip_rate: 0.919169
+    fp_star_dlp_mean_muls_ratio: 0.546199
+    ec_256bit_b12_skip_rate: 0.0
+    ec_256bit_b12_xy_witness_disagreements: 4096
+    ec_omniscient_b12_max_skip_rate: 0.0
+    ecdlp_solves_total: 7680
+    ecdlp_solves_verified: 7680
+    ecdlp_dp_replay_verified: 7680
+  w_sweep_256bit_net_ns_useful_ratio:
+    w8:
+      plain_batched_affine_ns: 559.6720
+      chk_msb_tag_trace: 1.004252
+      macro_r2_table_walk: 0.979486
+      macro_r3_table_walk: 1.054018
+    w32:
+      plain_batched_affine_ns: 208.5646
+      chk_msb_tag_trace: 1.014052
+      macro_r2_table_walk: 0.953108
+      macro_r3_table_walk: 0.980105
+    w128:
+      plain_batched_affine_ns: 119.4565
+      chk_msb_tag_trace: 1.008123
+      macro_r2_table_walk: 1.020213
+      macro_r3_table_walk: 1.007885
+    w512:
+      plain_batched_affine_ns: 96.7524
+      chk_msb_tag_trace: 1.027458
+      macro_r2_table_walk: 0.997562
+      macro_r3_table_walk: 1.014255
+    w1024:
+      plain_batched_affine_ns: 92.6649
+      chk_msb_tag_trace: 1.032088
+      macro_r2_table_walk: 1.048222
+      macro_r3_table_walk: 1.060667
+  note: >-
+    Closes the elliptic-curve tag-tracing arm of LEAD-RHO-cheaper-step-primitives as
+    closed_obstructed (cost_model) for affine batched EC walks [pcc:unverified]: planted F_p^*
+    CHK control achieves 92.87% skip rate (0.6052x ns/useful_step) at b=12 on 256-bit F_p^* and
+    91.92% skip rate (0.5462x muls, 192/192 solves) on safe-prime F_p^* blind DLP, whereas E(F_p)
+    collapses to 0.0000% skip rate across all 4,096 256-bit secp256k1 buckets and all 24 omniscient
+    20..24-bit curve-point oracle cells; macro_r2 and macro_r3 inflate nominal steps by 1.97x and
+    2.93x..2.98x (walk EC_adds ~ 0.98x..1.00x, raw 256-bit ns/visited >= 1.0041x, net ns/useful >=
+    0.9531x, cold 22-24b wall >= 0.9861x across 7,680/7,680 DP-replayed solves) [pcc:unverified].
+    Zero PCC-* IDs minted.

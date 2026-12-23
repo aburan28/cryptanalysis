@@ -27,17 +27,140 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0222Z-chk-tagtrace-w1024-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "blind_ecdlp_dp_replay_verified_rate",
+      "points": [
+        {
+          "commit": "346f895fb936",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 7680,
+          "record": "20261223T0222Z-chk-tagtrace-w1024-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CHK-TAGTRACE-W1024-SWEEP-20261222: 15.74s; falsifier NOT triggered (closed_obstructed cost_model for EC tag tracing); planted F_p^* CHK achieves 92.87% skip rate (0.6052x 256-bit ns/step) and 192/192 safe-prime F_p^* blind DLP solves (91.92% skip, 0.5462x muls), while E(F_p) collapses to 0.0000% skip rate; macro_r2/macro_r3 inflate nominal steps 1.97x/2.95x (walk EC_adds ~ 0.985x-1.000x), keeping raw 256-bit ns/visited >= 1.0041x, net ns/useful >= 0.9531x, and cold 22-24b wall >= 0.9861x across 7,680/7,680 DP-replayed blind ECDLP solves",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "ec_b12_unambiguous_skip_rate",
+      "points": [
+        {
+          "commit": "346f895fb936",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 4096,
+          "record": "20261223T0222Z-chk-tagtrace-w1024-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CHK-TAGTRACE-W1024-SWEEP-20261222: 15.74s; falsifier NOT triggered (closed_obstructed cost_model for EC tag tracing); planted F_p^* CHK achieves 92.87% skip rate (0.6052x 256-bit ns/step) and 192/192 safe-prime F_p^* blind DLP solves (91.92% skip, 0.5462x muls), while E(F_p) collapses to 0.0000% skip rate; macro_r2/macro_r3 inflate nominal steps 1.97x/2.95x (walk EC_adds ~ 0.985x-1.000x), keeping raw 256-bit ns/visited >= 1.0041x, net ns/useful >= 0.9531x, and cold 22-24b wall >= 0.9861x across 7,680/7,680 DP-replayed blind ECDLP solves",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.92865,
+      "latest": 0.92865,
+      "latest_derived": {},
+      "metric": "fp_star_256bit_b12_skip_rate",
+      "points": [
+        {
+          "commit": "346f895fb936",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 524288,
+          "record": "20261223T0222Z-chk-tagtrace-w1024-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CHK-TAGTRACE-W1024-SWEEP-20261222: 15.74s; falsifier NOT triggered (closed_obstructed cost_model for EC tag tracing); planted F_p^* CHK achieves 92.87% skip rate (0.6052x 256-bit ns/step) and 192/192 safe-prime F_p^* blind DLP solves (91.92% skip, 0.5462x muls), while E(F_p) collapses to 0.0000% skip rate; macro_r2/macro_r3 inflate nominal steps 1.97x/2.95x (walk EC_adds ~ 0.985x-1.000x), keeping raw 256-bit ns/visited >= 1.0041x, net ns/useful >= 0.9531x, and cold 22-24b wall >= 0.9861x across 7,680/7,680 DP-replayed blind ECDLP solves",
+          "value": 0.92865
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.953108,
+      "latest": 0.953108,
+      "latest_derived": {
+        "value_over_reference": 0.953108
+      },
+      "metric": "min_net_256_ns_useful_ratio",
+      "points": [
+        {
+          "commit": "346f895fb936",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 0.953108
+          },
+          "n": 10,
+          "record": "20261223T0222Z-chk-tagtrace-w1024-20261222",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "CHK-TAGTRACE-W1024-SWEEP-20261222: 15.74s; falsifier NOT triggered (closed_obstructed cost_model for EC tag tracing); planted F_p^* CHK achieves 92.87% skip rate (0.6052x 256-bit ns/step) and 192/192 safe-prime F_p^* blind DLP solves (91.92% skip, 0.5462x muls), while E(F_p) collapses to 0.0000% skip rate; macro_r2/macro_r3 inflate nominal steps 1.97x/2.95x (walk EC_adds ~ 0.985x-1.000x), keeping raw 256-bit ns/visited >= 1.0041x, net ns/useful >= 0.9531x, and cold 22-24b wall >= 0.9861x across 7,680/7,680 DP-replayed blind ECDLP solves",
+          "value": 0.953108
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.00406,
+      "latest": 1.00406,
+      "latest_derived": {
+        "value_over_reference": 1.00406
+      },
+      "metric": "min_raw_256_ns_visited_ratio",
+      "points": [
+        {
+          "commit": "346f895fb936",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 1.00406
+          },
+          "n": 10,
+          "record": "20261223T0222Z-chk-tagtrace-w1024-20261222",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "CHK-TAGTRACE-W1024-SWEEP-20261222: 15.74s; falsifier NOT triggered (closed_obstructed cost_model for EC tag tracing); planted F_p^* CHK achieves 92.87% skip rate (0.6052x 256-bit ns/step) and 192/192 safe-prime F_p^* blind DLP solves (91.92% skip, 0.5462x muls), while E(F_p) collapses to 0.0000% skip rate; macro_r2/macro_r3 inflate nominal steps 1.97x/2.95x (walk EC_adds ~ 0.985x-1.000x), keeping raw 256-bit ns/visited >= 1.0041x, net ns/useful >= 0.9531x, and cold 22-24b wall >= 0.9861x across 7,680/7,680 DP-replayed blind ECDLP solves",
+          "value": 1.00406
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "ratio"
+    },
     {
       "better": "lower",
       "first": 8.976,
