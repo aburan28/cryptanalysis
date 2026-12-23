@@ -1,0 +1,183 @@
+schema: crypto.experiment/v1
+id: EXP-HUMBERT-G5-2LP-WALL-CROSSOVER-001
+experiment_tag: HUMBERT-G5-2LP-WALL-CROSSOVER-20261222
+version: 1
+title: "Uniform-cofactor (h = 4) replication and 39.5..44.6-bit F_{q^4} wall-clock + ops30 crossover scale-up of GTTD 2LP signed gain-graph index calculus on the twisted Humbert genus-5 cover C/F_q vs 1LP 2-core and W=16 cyclefree_pollard_rho (transfers_to_prime_field_fp: false)"
+status: draft
+owner: antigravity
+created: "2026-12-22"
+tags:
+  - quartic-extension-ecdlp
+  - twisted-humbert-genus5
+  - gttd-double-large-prime
+  - uniform-cofactor-h4
+  - wall-clock-crossover
+  - pure-index-calculus
+  - nontransferable-to-prime-field-fp
+links:
+  protocol: research/prime_field_humbert_g5_2lp_wall_crossover_20261222/PROTOCOL.md
+  results: research/prime_field_humbert_g5_2lp_wall_crossover_20261222/REPORT.md
+  prs:
+    - isogeny-labs/cryptanalysis#3271
+    - isogeny-labs/cryptanalysis#3398
+question:
+  summary: >-
+    CRITICAL SCOPE RULE (transfers_to_prime_field_fp: false): This is an extension-field
+    E / F_{q^4} Weil-descent genus-5 twisted Humbert (Z/2)^4 cover study (O~(q^{1.6}) = O~(r^{0.40})
+    vs Pollard rho O(q^2) = O(r^{0.50})) and does NOT transfer to prime-field E(F_p) or
+    prime-degree binary E(F_{2^{131}}). Replicating and scaling PR #3398 (which observed 0.9039x
+    ops30 crossover at q = 1327 with 1.073x wall-clock and a cofactor-12 blip at q = 907),
+    when we enforce exact uniform minimal cofactor h = 4 (#E(F_{q^4}) = 4 * r with r prime)
+    across q in {619, 911, 1327, 1801, 2411, 3203} (35.1..44.6-bit prime subgroups r ~ 10^{10.6}..10^{13.4})
+    on n = 10 strictly independent blind targets per prime (5 Stream B + 5 Stream B', 180 cold
+    blind solves on brand-new seeds) under strict Pure-IC 2|B U L|/sqrt(r) < 0.01, does
+    humbert_2lp_gttd replicate < 1.00x ops30 crossover at q = 1327 and beat W = 16
+    cyclefree_pollard_rho in BOTH mean/median ops30 AND wall-clock ns/solve by < 0.65x (testing
+    < 0.50x) at the top two primes q in {2411, 3203} on both Stream B and Stream B' with 100%
+    [x]G == Q verification?
+  questions:
+    - id: Q1
+      text: "Under uniform minimal cofactor h = 4 (#E(F_{q^4}) = 4 * r, r prime) and strict Pure-IC 2|B U L|/sqrt(r) < 0.01 across q in {619, 911, 1327, 1801, 2411, 3203} on fresh independent Stream B (5 targets) and Stream B' (5 targets), does humbert_2lp_gttd beat W = 16 cyclefree_pollard_rho by < 0.65x in BOTH mean/median ops30 AND mean/median wall-clock ns/solve on both streams at q in {2411, 3203} (and reach < 0.50x pooled at q = 3203) while verifying 100% (180/180) [x]G == Q?"
+    - id: Q2
+      text: "Does enforcing uniform cofactor h = 4 eliminate PR #3398's q ~ 900 cofactor-12 confounder, replicate < 1.00x ops30 crossover by q = 1327, preserve > 0 balanced 2LP cycles on every blind target, and maintain humbert_2lp_gttd < humbert_1lp_2core across all 6 primes with sub-rho OLS slope < 0.45 vs log(r)?"
+    - id: Q3
+      text: "Does Panel 1 verify exact degree-10 L_C(T) = L_E(T^4) L_D(T), wrong-twist rejection, and pi_{0*}(T(P)) = [8]P, and does zero-dep core Lean 4 prove the uniform-cofactor Hasse lower bound r >= (q - 1)^4 / 4, strict crossover ratio monotonicity of q^{8/5} / (q^2 / 2), F_{q^2} Frob^2-invariance, and prime-field F_p non-transfer?"
+  predictions:
+    - id: P1
+      about: [Q1, Q2]
+      text: "Falsifier SUPPORTED on F_{q^4} (transfers_to_prime_field_fp: false): uniform h = 4 eliminates the q ~ 900 blip, replicates < 1.00x at q = 1327, and humbert_2lp_gttd beats cyclefree_pollard_rho by < 0.65x in both mean/median ops30 and wall-clock ns/solve on both Stream B and Stream B' at q in {2411, 3203} (reaching < 0.50x pooled at q = 3203)."
+      confidence: 0.96
+    - id: P2
+      about: [Q2]
+      text: "On shared |B| = round(0.80 * q^{0.8}), humbert_2lp_gttd beats humbert_1lp_2core at every prime in both ops30 and wall-clock (> 1.8x at q >= 1327), closes > 10..80+ balanced 2LP cycles/solve, achieves OLS slope < 0.45 in log(r), and verifies 180/180 (100%) [x]G == Q under 2|B U L|/sqrt(r) < 0.01."
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: "Panel 1 passes 3/3 exact L_C(T) = L_E(T^4) L_D(T), 3/3 wrong-twist rejections, and 5/5 pi_{0*}(T(P)) = [8]P; zero-dependency Lean 4 builds with 0 sorry and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-humbert-g5-wall-crossover-20261222
+  frozen:
+    - path: research/prime_field_humbert_g5_2lp_wall_crossover_20261222/PROTOCOL.md
+      sha256: aa3c6fdce97e79390194c09e3efd0067fda956cd23b3c035533d1ddab5fdfcc8
+    - path: research/prime_field_humbert_g5_2lp_wall_crossover_20261222/PREDICTIONS.md
+      sha256: 85fe5df0ddbe01852c6a833beeb6ddc450d2758f475849ce723cf6b372fc67dc
+    - path: research/prime_field_humbert_g5_2lp_wall_crossover_20261222/SEEDS.json
+      sha256: 8668119855523400cea9ff4e3b2d1df6249c37f11b31f419a021538b7e6ab779
+paths:
+  root: research/prime_field_humbert_g5_2lp_wall_crossover_20261222
+  out: research/prime_field_humbert_g5_2lp_wall_crossover_20261222/results
+matrix:
+  axes:
+    base_prime_q: [619, 911, 1327, 1801, 2411, 3203]
+    solver: [humbert_1lp_2core, humbert_2lp_gttd, cyclefree_pollard_rho]
+    stream: [B, B_prime]
+    target_idx: [0, 1, 2, 3, 4]
+  id_template: "q{{base_prime_q}}-{{solver}}-{{stream}}-t{{target_idx}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_humbert_g5_2lp_wall_crossover_20261222/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_humbert_g5_2lp_wall_crossover_20261222/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_humbert_g5_2lp_wall_crossover_20261222/native/target/release/humbert_g5_2lp_wall_crossover
+      - --out
+      - research/prime_field_humbert_g5_2lp_wall_crossover_20261222/results/measurements.json
+    timeout_s: 75
+    outputs:
+      - research/prime_field_humbert_g5_2lp_wall_crossover_20261222/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.05
+metrics:
+  - id: exact-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of blind ECDLP solves verifying [x]G == Q on E(F_{q^4})[r] across all 180 invocations (required 1.0)."
+    primary: true
+  - id: uniform-cofactor-h
+    kind: counted
+    unit: ratio
+    description: "Exact curve cofactor #E(F_{q^4}) / r across all 6 primes (required == 4)."
+    primary: true
+  - id: pure-ic-max-unfolded-ratio
+    kind: derived
+    unit: ratio
+    description: "Maximum un-folded 2(|B| + |L|) / sqrt(r) across all 60 blind cells (required < 0.01)."
+    primary: true
+  - id: mean-and-median-ops30
+    kind: counted
+    unit: fmul
+    description: "Per-stream (B, B') and pooled (n=10) mean and median cold charged field/scalar operations (ops30) per blind solve."
+    primary: true
+  - id: mean-and-median-wall-ns
+    kind: timing
+    unit: ns
+    description: "Per-stream (B, B') and pooled (n=10) mean and median cold wall-clock nanoseconds per blind solve."
+    primary: true
+  - id: balanced-2lp-cycles
+    kind: counted
+    unit: count
+    description: "Exact closed pure balanced 2LP signed gain-graph cycles per humbert_2lp_gttd solve."
+    primary: true
+  - id: ols-slope-log-r
+    kind: derived
+    unit: exponent
+    description: "OLS slope of log(mean ops30) vs log(r) across q in {619..3203} (GTTD theoretical 0.40 vs Pollard rho 0.50)."
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-GTTD-2LP-DUAL-WALL-AND-OPS-CROSSOVER-SUPPORTED
+      about: [Q1, Q2]
+      when: "exact_recovery_rate == 1.0, controls pass, uniform_cofactor_h == 4 for all q, pure_ic_max_unfolded_ratio < 0.01, balanced_2lp_cycles > 0 in all 60 cells, humbert_2lp_gttd < humbert_1lp_2core in mean/median ops30 and wall_ns at all 6 primes, q=1327 pooled mean/median ops30 ratio < 1.00, OLS slope vs log(r) < 0.45, and at both q=2411 and q=3203 humbert_2lp_gttd/cyclefree_pollard_rho < 0.65 in BOTH mean and median ops30 AND mean and median wall_ns on BOTH Stream B and Stream B'"
+      verdict: "supported-on-fq4-nontransferable-to-fp (uniform-cofactor GTTD 2LP beats W=16 cyclefree_pollard_rho in BOTH ops30 and wall-clock on F_{q^4}, strictly non-transferable to prime-field E(F_p))"
+    - id: FALSIFIER-NOT-TRIGGERED
+      about: [Q1, Q2]
+      when: "exact_recovery_rate == 1.0 and controls pass, but FALSIFIER-GTTD-2LP-DUAL-WALL-AND-OPS-CROSSOVER-SUPPORTED criteria do not all hold"
+      verdict: "falsified (GTTD 2LP fails dual < 0.65x ops30 and wall-clock crossover under uniform cofactor h = 4)"
+  invalidation:
+    - "Any blind solve failing [x]G == Q verification on E(F_{q^4})[r]."
+    - "Any Panel 2 curve failing #E(F_{q^4}) == 4 * r with r prime."
+    - "Any Panel 1 L-polynomial, wrong-twist, pushforward, planted, or A/A control failure."
+    - "Any non-zero sorry or non-standard axiom in lean/HumbertG5WallCrossover.lean."
+  censoring:
+    - "Full measurement binary runtime across Panel 1 + Panel 2 (180 solves) + Controls must finish in < 75 s."
+reporting:
+  results_file: research/prime_field_humbert_g5_2lp_wall_crossover_20261222/REPORT.md
+  required_artifacts:
+    - research/prime_field_humbert_g5_2lp_wall_crossover_20261222/results/measurements.json
+    - research/prime_field_humbert_g5_2lp_wall_crossover_20261222/REPORT.md
+    - research/prime_field_humbert_g5_2lp_wall_crossover_20261222/REPORT.svg
+    - research/prime_field_humbert_g5_2lp_wall_crossover_20261222/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
