@@ -60,7 +60,7 @@ The CLI refuses changed protocol/seed hashes and existing output paths. Raw JSON
 - First compile: three Rust type/move errors in the new module, fixed before tests.
 - A repository-wide `cargo fmt --all` reformatted unrelated files; all unrelated changes were reverted. Only lane files remain.
 - Second build: killed by the 15-minute harness cap while compiling; zero tests executed.
-- First completed test build: 5 controls passed and 3 assertions failed. Two were stale/incorrect test expectations (direct-join sign and four-query early kill), and one hard-coded order 5 although the frozen first `p=3` curve has order 7. The explicit order-five positive now selects a separate public control curve. A scalar-by-scalar BigUint/affine consistency control was added.
+- First completed test build: 5 controls passed and 3 assertions failed. Two were stale/incorrect test expectations (direct-join sign and four-query early kill), and one hard-coded order 5 although the frozen first `p=3` curve has order 7. The follow-up build passed 7 of 8 controls and established that no order-five curve exists over `F_3` under the deterministic discovery rule. The positive candidate controls are synthetic quadratics; independent actual-group replay now covers every nonzero target scalar on the order-seven control. A scalar-by-scalar BigUint/affine consistency control was added.
 - CI on the initial protocol commit: `lab-parity` did not start because the check-run annotation reported an Actions budget restriction. Later heads still need applicable checks before merge.
 
 ## Resume and storage

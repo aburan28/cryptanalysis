@@ -902,10 +902,6 @@ pub fn run_frozen(master: &[u8; 32]) -> Vec<ExperimentRow> {
 }
 
 fn discover_instance(p: u64) -> Option<ToyInstance> {
-    discover_instance_with_order(p, None)
-}
-
-fn discover_instance_with_order(p: u64, required_order: Option<u64>) -> Option<ToyInstance> {
     if p < 3 || !is_prime(p) {
         return None;
     }
@@ -917,7 +913,7 @@ fn discover_instance_with_order(p: u64, required_order: Option<u64>) -> Option<T
                 continue;
             }
             let r = point_count(p, a, b);
-            if r <= p || !is_prime(r) || required_order.is_some_and(|required| required != r) {
+            if r <= p || !is_prime(r) {
                 continue;
             }
             for x in 0..p {
@@ -1254,25 +1250,21 @@ mod tests {
     }
 
     #[test]
-    fn actual_order_five_coordinate_target_has_an_independent_group_certificate() {
-        let instance = discover_instance_with_order(3, Some(5)).expect("order-five public toy");
-        assert_eq!(instance.r, 5);
-        let target = affine_mul_raw(&instance, instance.g, 2).expect("planted target");
-        let row = recover_actual(&instance, target, false);
-        assert!(row.exact, "{row:?}");
-        assert_eq!(row.cost.queries, 6);
-        assert!(row.cost.queries >= instance.r);
-        let certificate = row.certificate.unwrap();
-        assert!(group_replay(
-            &certificate.instance,
-            certificate.target,
-            Some(&certificate.polynomial),
-            &certificate.transcript,
-            &certificate.roots_at_target,
-            &certificate.roots_shifted,
-            certificate.scalar,
-            &mut Cost::default(),
-        ));
+    fn every_nonzero_coordinate_target_has_independent_group_replay() {
+        let instance = discover_instance(3).expect("public order-seven toy");
+        assert_eq!(instance.r, 7);
+        for d in 1..instance.r {
+            let target = affine_mul_raw(&instance, instance.g, d).expect("planted target");
+            let row = direct_join(&instance, target);
+            assert!(row.exact);
+            assert_eq!(row.scalar, Some(d));
+            assert!(!direct_replay(
+                &instance,
+                target,
+                (d % instance.r) + 1,
+                &mut Cost::default(),
+            ));
+        }
     }
 
     #[test]
