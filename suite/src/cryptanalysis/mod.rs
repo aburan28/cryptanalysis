@@ -299,6 +299,7 @@ pub mod sha1_differential;
 pub mod sha256_birthday;
 pub mod sha256_trail_cnf;
 pub mod sha256_milp;
+pub mod sha256_msgmod;
 pub mod shor;
 pub mod signal_ratchet;
 pub mod signature_corpus;
