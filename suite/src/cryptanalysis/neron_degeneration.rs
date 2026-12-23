@@ -753,10 +753,8 @@ fn coordinate_transport(
         .filter(|section| section.source != FpPoint::Infinity)
     {
         work.equality_checks += 1;
-        if &section.source == target {
-            if image.replace(section.torus).is_some() {
-                return Err("source target has multiple global section lifts".into());
-            }
+        if &section.source == target && image.replace(section.torus).is_some() {
+            return Err("source target has multiple global section lifts".into());
         }
     }
     image.ok_or_else(|| "source target has no global torsion section".into())
