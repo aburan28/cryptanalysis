@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0539Z-p1553-divisor-krylov-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,175 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 162863282.0,
+      "latest": 162863282.0,
+      "latest_derived": {
+        "value_over_reference": 3538.121744
+      },
+      "metric": "e2e_22b_median_ops30_krylov_two_trans",
+      "points": [
+        {
+          "commit": "2e1517d8e3ca",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 3538.121744
+          },
+          "n": 32,
+          "record": "20261223T0539Z-p1553-divisor-krylov-20261223",
+          "reference": 46031.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Dual obstruction confirmed (DUAL-OBSTRUCTION-CONFIRMED-HADAMARD-SATURATION-AND-L2-KRYLOV, testing #1 next_action of LEAD-EXO-ideas-corpus-algebraic-transforms): P1553 L(3O) det achieves 100% (96,000/96,000) pairwise-distinct biconditionality and TT ranks [6,15,20,15,6]/[5,10,10,5] but Schur powers saturate 100% B^2 by d=6 << p-1 with Query2P1 kappa=2.7347 >> 0.25; IDEA-056 two-transition Krylov scales at alpha=2.0341 >= 2.00 (vs 1.0000 planted control); W=16 Pollard rho beats m5 MITM by 10.47x, P1553 bisect by 196.70x, and Krylov IC by 3,538.12x at 22b across 512/512 verified solves in 35.126 s [pcc:unverified]",
+          "value": 162863282.0
+        }
+      ],
+      "problem": "prime-ecdlp-p1553-divisor-krylov",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 9054264.0,
+      "latest": 9054264.0,
+      "latest_derived": {
+        "value_over_reference": 196.699268
+      },
+      "metric": "e2e_22b_median_ops30_p1553_bisect",
+      "points": [
+        {
+          "commit": "2e1517d8e3ca",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 196.699268
+          },
+          "n": 32,
+          "record": "20261223T0539Z-p1553-divisor-krylov-20261223",
+          "reference": 46031.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Dual obstruction confirmed (DUAL-OBSTRUCTION-CONFIRMED-HADAMARD-SATURATION-AND-L2-KRYLOV, testing #1 next_action of LEAD-EXO-ideas-corpus-algebraic-transforms): P1553 L(3O) det achieves 100% (96,000/96,000) pairwise-distinct biconditionality and TT ranks [6,15,20,15,6]/[5,10,10,5] but Schur powers saturate 100% B^2 by d=6 << p-1 with Query2P1 kappa=2.7347 >> 0.25; IDEA-056 two-transition Krylov scales at alpha=2.0341 >= 2.00 (vs 1.0000 planted control); W=16 Pollard rho beats m5 MITM by 10.47x, P1553 bisect by 196.70x, and Krylov IC by 3,538.12x at 22b across 512/512 verified solves in 35.126 s [pcc:unverified]",
+          "value": 9054264.0
+        }
+      ],
+      "problem": "prime-ecdlp-p1553-divisor-krylov",
+      "unit": "fmul"
+    },
+    {
+      "better": "neutral",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "hadamard_d6_b2_saturation_ratio",
+      "points": [
+        {
+          "commit": "2e1517d8e3ca",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 10,
+          "record": "20261223T0539Z-p1553-divisor-krylov-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Dual obstruction confirmed (DUAL-OBSTRUCTION-CONFIRMED-HADAMARD-SATURATION-AND-L2-KRYLOV, testing #1 next_action of LEAD-EXO-ideas-corpus-algebraic-transforms): P1553 L(3O) det achieves 100% (96,000/96,000) pairwise-distinct biconditionality and TT ranks [6,15,20,15,6]/[5,10,10,5] but Schur powers saturate 100% B^2 by d=6 << p-1 with Query2P1 kappa=2.7347 >> 0.25; IDEA-056 two-transition Krylov scales at alpha=2.0341 >= 2.00 (vs 1.0000 planted control); W=16 Pollard rho beats m5 MITM by 10.47x, P1553 bisect by 196.70x, and Krylov IC by 3,538.12x at 22b across 512/512 verified solves in 35.126 s [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-ecdlp-p1553-divisor-krylov",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2.034097,
+      "latest": 2.034097,
+      "latest_derived": {},
+      "metric": "idea056_elliptic_krylov_exponent",
+      "points": [
+        {
+          "commit": "2e1517d8e3ca",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 144,
+          "record": "20261223T0539Z-p1553-divisor-krylov-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Dual obstruction confirmed (DUAL-OBSTRUCTION-CONFIRMED-HADAMARD-SATURATION-AND-L2-KRYLOV, testing #1 next_action of LEAD-EXO-ideas-corpus-algebraic-transforms): P1553 L(3O) det achieves 100% (96,000/96,000) pairwise-distinct biconditionality and TT ranks [6,15,20,15,6]/[5,10,10,5] but Schur powers saturate 100% B^2 by d=6 << p-1 with Query2P1 kappa=2.7347 >> 0.25; IDEA-056 two-transition Krylov scales at alpha=2.0341 >= 2.00 (vs 1.0000 planted control); W=16 Pollard rho beats m5 MITM by 10.47x, P1553 bisect by 196.70x, and Krylov IC by 3,538.12x at 22b across 512/512 verified solves in 35.126 s [pcc:unverified]",
+          "value": 2.034097
+        }
+      ],
+      "problem": "prime-ecdlp-p1553-divisor-krylov",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "p1553_pairwise_distinct_mismatches",
+      "points": [
+        {
+          "commit": "2e1517d8e3ca",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 96000,
+          "record": "20261223T0539Z-p1553-divisor-krylov-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Dual obstruction confirmed (DUAL-OBSTRUCTION-CONFIRMED-HADAMARD-SATURATION-AND-L2-KRYLOV, testing #1 next_action of LEAD-EXO-ideas-corpus-algebraic-transforms): P1553 L(3O) det achieves 100% (96,000/96,000) pairwise-distinct biconditionality and TT ranks [6,15,20,15,6]/[5,10,10,5] but Schur powers saturate 100% B^2 by d=6 << p-1 with Query2P1 kappa=2.7347 >> 0.25; IDEA-056 two-transition Krylov scales at alpha=2.0341 >= 2.00 (vs 1.0000 planted control); W=16 Pollard rho beats m5 MITM by 10.47x, P1553 bisect by 196.70x, and Krylov IC by 3,538.12x at 22b across 512/512 verified solves in 35.126 s [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-ecdlp-p1553-divisor-krylov",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2.734664,
+      "latest": 2.734664,
+      "latest_derived": {},
+      "metric": "query2p1_elliptic_query_exponent",
+      "points": [
+        {
+          "commit": "2e1517d8e3ca",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 256,
+          "record": "20261223T0539Z-p1553-divisor-krylov-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Dual obstruction confirmed (DUAL-OBSTRUCTION-CONFIRMED-HADAMARD-SATURATION-AND-L2-KRYLOV, testing #1 next_action of LEAD-EXO-ideas-corpus-algebraic-transforms): P1553 L(3O) det achieves 100% (96,000/96,000) pairwise-distinct biconditionality and TT ranks [6,15,20,15,6]/[5,10,10,5] but Schur powers saturate 100% B^2 by d=6 << p-1 with Query2P1 kappa=2.7347 >> 0.25; IDEA-056 two-transition Krylov scales at alpha=2.0341 >= 2.00 (vs 1.0000 planted control); W=16 Pollard rho beats m5 MITM by 10.47x, P1553 bisect by 196.70x, and Krylov IC by 3,538.12x at 22b across 512/512 verified solves in 35.126 s [pcc:unverified]",
+          "value": 2.734664
+        }
+      ],
+      "problem": "prime-ecdlp-p1553-divisor-krylov",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 35.126,
+      "latest": 35.126,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "2e1517d8e3ca",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 512,
+          "record": "20261223T0539Z-p1553-divisor-krylov-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Dual obstruction confirmed (DUAL-OBSTRUCTION-CONFIRMED-HADAMARD-SATURATION-AND-L2-KRYLOV, testing #1 next_action of LEAD-EXO-ideas-corpus-algebraic-transforms): P1553 L(3O) det achieves 100% (96,000/96,000) pairwise-distinct biconditionality and TT ranks [6,15,20,15,6]/[5,10,10,5] but Schur powers saturate 100% B^2 by d=6 << p-1 with Query2P1 kappa=2.7347 >> 0.25; IDEA-056 two-transition Krylov scales at alpha=2.0341 >= 2.00 (vs 1.0000 planted control); W=16 Pollard rho beats m5 MITM by 10.47x, P1553 bisect by 196.70x, and Krylov IC by 3,538.12x at 22b across 512/512 verified solves in 35.126 s [pcc:unverified]",
+          "value": 35.126
+        }
+      ],
+      "problem": "prime-ecdlp-p1553-divisor-krylov",
+      "unit": "wall_s"
     },
     {
       "better": "lower",
