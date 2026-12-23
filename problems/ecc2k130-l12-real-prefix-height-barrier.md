@@ -619,3 +619,77 @@ already verified.
   axes), so the multi-dimensional quadratic sum still needs a transfer-matrix /
   digit-DP.  Next: land the per-state contribution helper + a structure check,
   then the full factored hub-sum evaluator validated against the star evaluator.
+- **2026-12-23 (quadratic-sum fast-evaluation study: all closed forms
+  resisted; chunked streaming evaluator landed and validated):** the
+  research subagent closed every candidate closed-form route for the
+  radix-axis sum `S(G,H,B) = Sum_{z in [0,B)} G^(z^2) H^z` in `F_{2^131}`,
+  `B = b = 2^34+1`:
+  (a) **char-2 quadratic/Weil/Kloosterman sums do not apply.** Full-field
+  char-2 quadratic sums `S(f) = Sum_x (-1)^Tr f(x)` collapse to
+  `epsilon * 2^((n+l(f))/2)` (Carlitz; Coulter; Hou; Fitzgerald-Yucas; FFA
+  2006/2012), and the full-period multiplicative analogue collapses too
+  (verified in the `F_{2^10}` analogue: `Sum_{w in Z/M} A^(w^2) = 1` and
+  `Sum_z A^(z^2+cz) = A^(-c^2/4)` exactly, for `M = 1023 = 3*11*31`).
+  But these are full-period additive-character sums; our sum is a
+  multiplicative-character sum over an integer interval — a different
+  object. Partial/incomplete Gauss sums (Vinogradov, Burgess; arXiv
+  1002.0670; Glasgow Math. J. 34 (1992)) have bounds only, no closed forms
+  and no sublinear exact evaluation. The x2-orbit/Poisson-trace trick fails:
+  the interval factor scales as Frobenius `2^k` under doubling but the chirp
+  `C(xi) = g^(-(c+a^-1 xi)^2/(4a))` scales as `4^k`, so
+  `W(2^k xi) = phase * U(xi)^(2^k)` only at `k=1` (verified term-by-term).
+  Kloosterman/Saleie structure (a `1/z` pole) is absent.
+  (b) **no structure in `z^2` over `[0,b)` beyond convexity.**
+  `(2^34)^2 = 2^68 < M = 2^131-1`: no modular reduction occurs, the
+  exponents are `b` distinct integer squares, no collisions, no 2-adic
+  carries. `ord(2 mod M) = 131` (prime); `gcd(b, M) = 1`. The only
+  structure is the constant second difference `t_{z+1}/t_z = G^(2z+1) H` —
+  a hypergeometric term with q-ratio.
+  (c) **bounded-state transfer matrix resists; the kernel is infinite.**
+  The carry state is ~`2^68` (cross-term `2*Sum_{j<k} z_j z_k 2^(j+k)`),
+  no polynomial-size carry (`M` odd => no 2-adic simplification). Kernel
+  argument (verified by probe, levels 1-9 and in the real field through
+  `k=34`): the level-`k` decimated subsequence is the same family with
+  bases `(G^(4^k), G^(e_k) H^(2^k))`, `e_k = 2^(k+1) * (prefix bits < 2^k)`;
+  `M` odd => `2^(k+1)` invertible => the `2^k` values are distinct mod `M`.
+  So the sequence has an infinite kernel => no finite-dimensional linear
+  representation, no automatic-summation (Bell-Coons) shortcut.
+  (d) **CRT splits of the radix preserve total work.** Correction:
+  `b = 2^34+1 = 5 * 137 * 953 * 26317` (four prime factors; the earlier
+  note "3435973837" is itself `137*953*26317`). Splitting `z = f*i + r`
+  gives `f` sub-sums of length `b/f` with bases `(G^(f^2), G^(2fr) H^f)`
+  (verified); the full mixed-radix CRT gives a 4-dimensional product box
+  with complete K4 coupling (all 6 digit pairs carry cross terms) — worst
+  case for connected-component factorization. The CRT of the exponent ring
+  (`M = 263*N`) factorizes the full-period sum into two closed-form phases
+  but the interval `[0,b)` is a slanted region in the `263 x N` grid.
+  **Strongest route found: the chunked streaming evaluator** (landed as
+  Rust commit `9b843d9f56`, branch `opencode/ecdlp-l12-rust-20261215`):
+  the hypergeometric recurrence `t_{z+1} = t_z * R_z`, `R_{z+1} = R_z * G^2`
+  with `R_z = G^(2z+1) H` costs two field multiplications per term instead
+  of the two `ctx.pow` exponentiations (~400 field ops/term) of the
+  brute-force reference. Chunks are seeded independently (two `ctx.pow`
+  calls) and combined by field addition (the sum is a plain XOR-sum).
+  Validation (deg_8 field): streaming == brute force at `b in {1,2,3,17,257}`;
+  chunked == brute force at `b=97` with chunk counts `{2,3,5,7,8,97,128}`
+  (non-divisor counts exercise re-seeding at arbitrary offsets); degenerate
+  boundaries; Frobenius conjugate audit `S(G^2,H^2,b) = S(G,H,b)^2`.
+  Measured throughput on the real `F_{2^131}` (2^20 terms, under load):
+  61-119 ns/term => ~1000-2000 s per radix sum single-threaded, meeting
+  the `<10^4 s` per-axis acceptance target with 5-10x margin; the
+  344-packed-term `ell=1` box is ~5600-11000 s on 64 threads (borderline
+  for the `10^4 s` box target; a PCLMULQDQ-tightened 3-limb mul kernel
+  (~40-60 ns/mul) closes the gap if needed). Acceptance (ii)-(iv) of the
+  research report remain: chunk consistency at large `b` (re-seed
+  cross-check), the 131-fold Frobenius audit at the real scale, and the
+  `b = M` boundary closed-form check `S = A^(-c^2/4)` (the one length where
+  a closed form exists).
+  **Lean mirror (same day):** `certified/ECSolve/QuadraticSum.lean`
+  formalizes the obstruction content: `radixSum_parity` (the parity
+  recursion identity), `no_fold` (no modular reduction over the radix),
+  `cross_term_formula`/`cross_term_nonzero_mod` (the explicit nonzero
+  cross term `2^(j+1) z + 2^(2j)`, magnitude up to ~`2^68` — the per-bit
+  digit-DP obstruction), and `beta_injective`/`parity_no_collapse` (the
+  kernel argument: distinct parity paths give distinct subproblem
+  parameters below the group order `263*N`, so the recursion tree has `2^k`
+  distinct subproblems at level `k` — no memoization collapse).
