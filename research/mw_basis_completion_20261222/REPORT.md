@@ -1,6 +1,6 @@
 # Mordell–Weil basis completion with known-log reductions
 
-Status: exact rational-lift arithmetic and development controls are implemented. Amendments 06–08 preserve successive
+Status: exact rational-lift arithmetic and development controls are implemented. Amendments 06–09 preserve successive
 quotient and receipt corrections. The initial and pre-review residual counts below are superseded-instrument
 history. Independent review proved the remaining F7 residuals were tangent closure; the final review-07-v2 panel has
 zero residual classes. Corrected replay results are stated separately.
@@ -25,7 +25,37 @@ auxiliary point has a distinct unknown reduction logarithm. Exact RREF must dete
 Every candidate is independently checked by the coordinate evaluator as `[d]G=Q`.
 
 Implementation: `suite/src/cryptanalysis/mw_basis_completion.rs`, CLI `ca-icx mw-basis-completion`, and controls in
-`suite/tests/icx.rs`. Protocol and eight amendments are in this directory. `[pcc:unverified]`
+`suite/tests/icx.rs`. Protocol and nine amendments are in this directory. `[pcc:unverified]`
+
+## Review-09 final resource enforcement and outcomes
+
+The complete F7 panel again has zero residuals: 10 negation, 2 tangent/line, 2 conic and 5 known-sum closure, with
+two forced recoveries and 10,565 diagnostic operations. Both `.result` payloads are byte-identical with SHA-256
+`6b9776169ca7e412f4771ba4202bcaa41e74a7e5a4f01e8b1315e962f048f427`; full JSON SHA-256 is
+`c5f18b47e23aadfba54699538811827e6f9d2c66eded193314f8104871cd0fab`. `[pcc:unverified]`
+
+Both F67 invocations stopped inside `d=5`, with zero residuals and one forced replayed recovery. Each has exactly
+one aggregate error and one row with `resource_limit_exceeded=true` and `complete=false`; every other row has both
+flags in the expected false/true states. Stop operations now equal final aggregate work exactly, including current
+target generation. `[pcc:unverified]`
+
+| Review-09 F67 receipt | Run 1 | Run 2 |
+| --- | ---: | ---: |
+| Targets evaluated | 5/52 | 5/52 |
+| Elapsed milliseconds | 301,969 | 300,277 |
+| Stop operations = aggregate work | 7,047 | 7,059 |
+| Aggregate errors | 1 | 1 |
+| Partial `d=5` row work | 185 | 197 |
+| Residual relations | 0 | 0 |
+| Relation classes | 5 negation, 9 line, 6 conic, 34 closure | 5 negation, 9 line, 6 conic, 34 closure |
+| Full JSON SHA-256 | `d6aff5acbd798ac88591234d1fb78e2315b4b4ab8e8f2fcf6d8ecb46f1e1934a` | `a72208cddc02e4e913a3201a407671854fd79d51912bac1cd95420d9922d4493` |
+| Result SHA-256 | `4cc0bfc6b1496433ce1f815546b7a3689973a363e940eb6db5a1f6c2cacd9d78` | `a3ab8784cc1fa56bd7f647be85c34ac85e2015a0699d41cdd516b31f7a30a932` |
+
+Both runs have `resource_limit_exceeded=true` and `complete=false` at aggregate level, with 47 unevaluated targets.
+Their result payloads differ in the partial fifth target, so repeatability remains unresolved. Source
+`faf6ba0590a6bc009b337dbfe7698c26a5859216` and binary BLAKE3
+`d28641e6f8a6ac836d23a528b8d4f574015e0b69afb0650dd1533fc024c1aa36` are retained with exact invocations.
+`[pcc:unverified]`
 
 ## Review-07-v2 final outcomes
 
@@ -113,7 +143,7 @@ ca-icx SHA-256 is `08ffad3abe09f67079688448005da30c7d03b6675c74061a111d6df9cde89
 | Corrected F7 observable | Exact result |
 | --- | ---: |
 | Coordinate targets / forced cases | 12 / 2 |
-| Retained relations after exact quotient deduplication | 15 |
+| Retained relations after historical quotient processing | 15 |
 | Negation / conic / known-sum closure / residual | 10 / 2 / 1 / 2 |
 | Residuals with nonzero target coefficient | 0 |
 | Verified recoveries | 2, exactly forced `d=1,12` |
@@ -165,7 +195,7 @@ basis solves, 13 reconstructions, 3,853 auxiliary-curve group operations, 4 LLL 
 ## Qualification and evidence
 
 - `cargo test --release --lib mw_basis_completion`: 8/8 passed after tangent, representative, CM and resource corrections.
-- `cargo test --release --lib xedni_solver`: 13/13 passed.
+- `cargo test --release --lib xedni_solver`: 14/14 passed, including HNF interruption.
 - `cargo test --release --lib prime_relation_hilbert`: 2/2 passed.
 - `cargo test --release --test icx mw_basis_completion`: 1/1 passed.
 - `cargo clippy --release --lib --bin ca-icx --test icx -- -D warnings`: failed on 41 inherited findings in other
@@ -178,7 +208,7 @@ basis solves, 13 reconstructions, 3,853 auxiliary-curve group operations, 4 LLL 
 
 `[pcc:unverified]` Original, corrected and review-07 reports are under `raw/development-p7*/`,
 `raw/frozen-p67*/`, including `development-p7-review-07-v2` and `frozen-p67-review-07-v2`; qualification logs are
-under `raw/qualification/`. All 49 artifact entries passed remote verification with zero problems. Reproduce the
+under `raw/qualification/`. All 66 artifact entries passed remote verification with zero problems. Reproduce the
 development arm with:
 
 ```sh

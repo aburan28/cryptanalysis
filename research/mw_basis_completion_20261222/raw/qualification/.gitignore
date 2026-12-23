@@ -2,14 +2,18 @@
 !.artifacts.json
 /checkpoint-git.log
 /checkpoint-review-07.log
+/checkpoint-review-09.log
 /checkpoint.log
 /clippy-corrected.log
 /clippy-final.log
 /clippy-review-07.log
+/clippy-review-09.log
 /clippy.log
 /corrected-tests.log
 /format-review-07.log
+/format-review-09.log
 /format.log
 /relevant-tests.log
 /review-07-tests.log
+/review-09-tests.log
 # <<< artifacts

@@ -13,7 +13,7 @@
   </style>
   <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
   <text x="55" y="58" class="title">Mordell–Weil basis completion with known-log reductions</text>
-  <text x="55" y="88" class="body">Finite exact-arithmetic control • PR #3388 • source f3c9bf5706</text>
+  <text x="55" y="88" class="body">Finite exact-arithmetic control • PR #3388 • source faf6ba0590</text>
 
   <rect x="55" y="125" width="205" height="105" class="box"/>
   <text x="75" y="158" class="head">Coordinate target</text>
@@ -50,13 +50,13 @@
   <text x="80" y="572" class="small">Planted relations are qualification controls, never honest hits.</text>
 
   <rect x="715" y="300" width="640" height="300" class="box blocked"/>
-  <text x="740" y="340" class="head">Review-07 F67 panel: INCOMPLETE</text>
+  <text x="740" y="340" class="head">Review-09 F67 panel: INCOMPLETE</text>
   <text x="740" y="382" class="body">Git checkpoint push + gate: admitted</text>
-  <text x="740" y="420" class="body">Run 1: 4/52 • Run 2: 3/52 targets</text>
+  <text x="740" y="420" class="body">Both runs: 5/52 targets • errors: 1</text>
   <text x="740" y="458" class="body">Residual relations: 0 • forced recoveries: 1</text>
-  <text x="740" y="496" class="body">Work: 3,372 / 1,456 • in-target stop</text>
-  <text x="740" y="534" class="small">Elapsed: 304,274 / 305,359 ms</text>
-  <text x="740" y="558" class="small">48/49 targets unresolved • repeatability unresolved</text>
+  <text x="740" y="496" class="body">Stop work = aggregate: 7,047 / 7,059</text>
+  <text x="740" y="534" class="small">Elapsed: 301,969 / 300,277 ms</text>
+  <text x="740" y="558" class="small">47 targets unresolved • repeatability unresolved</text>
 
   <rect x="55" y="645" width="1300" height="175" class="box"/>
   <text x="80" y="682" class="head">Evidence boundary and next obligation</text>

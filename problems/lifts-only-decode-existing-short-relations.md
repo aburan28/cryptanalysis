@@ -184,3 +184,9 @@ rho would remain to be measured.
   resource-limited F67 runs stopped at4/52 and3/52 targets with zero residuals and one forced recovery each;
   repeatability is unresolved and48/49 targets remain unevaluated. Exact invocation, elapsed, binary and source
   receipts are retained. `[pcc:unverified]`
+- **2026-12-22 Amendment 09:** checkpoints now cover HNF/intersection, fixed-point LLL, exact/modular RREF,
+  classification and replay, with setup admission and final invocation checks. Review-09 F7 again has zero
+  residuals. Both F67 runs stopped inside d=5 with zero residuals, one forced recovery and exactly one aggregate
+  error. Stop operations equal aggregate work:7,047 and7,059, including current target generation. Stop rows have
+  explicit resource/complete flags and185/197 partial operations;47 targets remain unevaluated and repeatability is
+  unresolved. `[pcc:unverified]`
