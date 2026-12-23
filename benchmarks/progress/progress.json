@@ -32,12 +32,12 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+  "latest_record": "20261223T0225Z-mw-lattice-lift-controls-v3",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 109,
+    "measured": 110,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1754,6 +1754,29 @@
       "unit": "S"
     },
     {
+      "better": "neutral",
+      "first": 3.0,
+      "latest": 3.0,
+      "latest_derived": {},
+      "metric": "certificate_counter_witnesses",
+      "points": [
+        {
+          "commit": "648953c81308",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
+          "value": 3.0
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "count"
+    },
+    {
       "better": "lower",
       "first": 38.9298474775,
       "latest": 38.9298474775,
@@ -1803,6 +1826,29 @@
       "unit": "ratio"
     },
     {
+      "better": "neutral",
+      "first": 24.0,
+      "latest": 24.0,
+      "latest_derived": {},
+      "metric": "corrected_invalid_control_rows",
+      "points": [
+        {
+          "commit": "648953c81308",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
+          "value": 24.0
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "count"
+    },
+    {
       "better": "lower",
       "first": 0.8253954896299731,
       "latest": 0.8253954896299731,
@@ -1824,6 +1870,29 @@
       ],
       "problem": "ecdlp:sa23-mw-lattice-lift-complete",
       "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 14.0,
+      "latest": 14.0,
+      "latest_derived": {},
+      "metric": "output_certificate_operations_per_match",
+      "points": [
+        {
+          "commit": "648953c81308",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
+          "value": 14.0
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "count"
     },
     {
       "better": "lower",

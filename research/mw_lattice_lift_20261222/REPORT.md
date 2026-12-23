@@ -118,6 +118,36 @@ that required control cannot be constructed. This is not harmonized away. The
 prospective amendment preserves that interpretation independently of the cold
 slope result.
 
+## Final additive control evidence
+
+Final review found two control-only issues in v2. Its raw bytes and cold wall
+result remain unchanged; new record `20261223T0225Z-mw-lattice-lift-controls-v3`
+supplements them under `AMENDMENT-20261223-controls.md`.
+
+The new evidence has 27 rows: 24 invalid-target controls and three counter
+witnesses. Each invalid control starts at the selected honest target's affine
+index, tries `y+1 mod p`, then scans subsequent affine points. Every row
+serializes the source honest target/index, derived invalid target/index, and
+its rejection. For example, U=7 r0 derives invalid `[3,10]` from honest `[3,9]`
+at affine index 2; U=7 r4 starts at honest `[5,5]` index 3 and advances to
+invalid `[5,7]` index 4 after the first changed point remains on curve.
+`[pcc:unverified]`
+
+The precise multiplication counter is `Poly::mul` calls. The surface check has
+four `RatFn::mul` calls, each invoking two polynomial products, hence 8 per
+surface check. Setup totals are 64/272/1920 at U=7/12/17. Output-certificate
+operations are **14 per match**: 8 polynomial multiplications, 2 degree checks,
+2 fibre evaluations, 1 fibre membership check, and 1 surface identity check.
+The v2 values 5 and 11 are a diagnostic counter erratum only. This correction
+changes no wall interval, recovered section, cold slope, bootstrap value, or
+gate classification. `[pcc:unverified]`
+
+New raw: `benchmarks/20261223-mw-lattice-lift-controls-v3/results.json`, 14,915
+bytes, SHA-256
+`aab1d3c749ea47cfa17d8ccdfdad5cffe56cf06402baa6fb6a84e8466652d011`.
+Its Git checkpoint receipt is `20261223T022505Z-648953c81308`; no new wall-time
+fit is introduced.
+
 ## Generic-solver context
 
 No fresh same-target generic ratio exists. The archived generic msolve 0.10.1
@@ -136,8 +166,9 @@ historical figures are not used for a comparative performance claim.
   `1c25e97ba2db6d73f4aa19f8641a178c0bd5c819fbb8f1c2597e174d72f9e8b2`.
 - Old raw remains at `benchmarks/20261222-mw-lattice-lift/results.json` with
   its original digest and bytes.
-- `cargo test --release --lib mw_`: 21 passed, including fresh U=7 discovery,
-  certificate counters, and all prior lattice/section controls.
+- `cargo test --release --lib mw_`: 22 passed, including fresh U=7 discovery,
+  honest-derived invalid-target controls, certificate counters, and all prior
+  lattice/section controls.
 - Formatting, strict clippy, release `icx` tests, benchrec/progress checks, and
   prose/research gates are recorded in `docs/session-logs/2026-12-22.md` after
   the final run.
