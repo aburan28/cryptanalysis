@@ -2473,6 +2473,17 @@ fn greedy_diff_search(
     let forced_bit: Option<u32> = std::env::var("INJECT_BIT")
         .ok().and_then(|s| s.parse().ok());
 
+    // FREEZE=11 or FREEZE=0,1,2,9,10,11,14,15 — freeze specific words (keep msg2=msg1)
+    let frozen_words: Vec<usize> = std::env::var("FREEZE")
+        .ok()
+        .map(|s| s.split(',').filter_map(|w| w.trim().parse().ok()).collect())
+        .unwrap_or_default();
+    let mut frozen_set = [false; 16];
+    for &w in &frozen_words { if w < 16 { frozen_set[w] = true; } }
+    if !frozen_words.is_empty() {
+        eprintln!("  Frozen words: {:?}", frozen_words);
+    }
+
     while trials < max_trials && start.elapsed() < time_limit {
         let mut msg1 = [0u32; 16];
         for w in &mut msg1 { *w = rng.r#gen(); }
@@ -2492,8 +2503,8 @@ fn greedy_diff_search(
 
             if t == inject_step {
                 msg2[t] = msg1[t] ^ (1u32 << inject_bit);
-            } else if a1 == a2 && e1 == e2 {
-                // States still identical — keep msg2[t] = msg1[t]
+            } else if frozen_set[t] || (a1 == a2 && e1 == e2) {
+                // Frozen word or states identical — keep msg2[t] = msg1[t]
                 msg2[t] = msg1[t];
             } else {
                 // Greedily pick the best correction for msg2[t]
@@ -3039,6 +3050,211 @@ fn targeted_cancel_search(
         "inject_bit": inject_bit,
         "max_cancel_hw": max_cancel_hw,
         "step_diffs": step_diffs,
+    })
+}
+
+/// Two-word injection with expansion cancellation. Inject at two steps
+/// simultaneously, with the injection bits chosen so that all expansion diffs
+/// W[16..r-1] are exactly zero (XOR cancellation via σ₀/σ₁ structure).
+/// Then greedy-correct at all non-injected steps.
+///
+/// The key configuration: inject ΔW[3] = (1<<b) at step 3, and
+/// ΔW[11] = σ₀_xor(1<<b) at step 11. This zeroes W[18] because:
+///   ΔW[18] = σ₀(ΔW[3]) ⊕ ΔW[11] ⊕ ΔW[2] = σ₀_xor(b) ⊕ σ₀_xor(b) ⊕ 0 = 0
+/// (W[2] unchanged, σ₁(ΔW[16]) = 0 since ΔW[16] = 0)
+fn twoword_inject_greedy(
+    r: usize,
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut best_dist = u32::MAX;
+    let mut best_msg1 = [0u32; 16];
+    let mut best_msg2 = [0u32; 16];
+    let mut trials = 0u64;
+    let mut dist_sum = 0u64;
+    let mut best_config = (0usize, 0u32, 0usize, 0u32);
+
+    // Build table of injection configurations: (step_a, diff_a, step_b, diff_b)
+    // that zero all expansion diffs W[16..r]
+    let mut configs: Vec<(usize, u32, usize, u32)> = Vec::new();
+
+    // Config family 1: step 3 bit b + step 11 with σ₀_xor cancellation
+    // ΔW[18] = σ₀(ΔW[3]) + ΔW[11] + ΔW[2] (XOR). With ΔW[2]=0:
+    // Set ΔW[11] = σ₀_xor(1<<b) to cancel.
+    for b in 0..32u32 {
+        let d3 = 1u32 << b;
+        let s0 = small_sigma0(d3);
+        // Verify: neither step 3 nor step 11 affects W[16] or W[17]
+        // W[16] = σ₁(W[14]) + W[9] + σ₀(W[1]) + W[0] — no W[3] or W[11]
+        // W[17] = σ₁(W[15]) + W[10] + σ₀(W[2]) + W[1] — no W[3] or W[11]
+        // ΔW[18] = σ₁(ΔW[16]) + ΔW[11] + σ₀(ΔW[3]) + ΔW[2]
+        //        = 0 + s0 + s0 + 0 = 0  ✓
+        configs.push((3, d3, 11, s0));
+    }
+
+    // Config family 2: other expansion-cancelling pairs
+    // step_a in expansion-invisible {4,5,6,7,8,12,13} + step_b in same set
+    // Both are expansion-invisible, so ΔW[16..18] = 0 by construction
+    for &sa in &[4usize, 5, 6, 7, 8, 12, 13] {
+        for &sb in &[4usize, 5, 6, 7, 8, 12, 13] {
+            if sa >= sb { continue; }
+            // Single-bit injection at both
+            for ba in 0..3u32 {
+                configs.push((sa, 1u32 << ba, sb, 1u32 << ba));
+            }
+        }
+    }
+
+    // Config family 3: step 0 + step 9 same-bit cancellation
+    // W[16] uses W[0] and W[9] directly; same bit cancels them
+    // Neither affects W[17] or W[18] directly
+    for b in 0..32u32 {
+        configs.push((0, 1u32 << b, 9, 1u32 << b));
+    }
+
+    // Config family 4: step 1 + step 10 for W[17] cancellation
+    // W[17] uses σ₀(W[1]) and W[1] and W[10]
+    // Step 1 affects W[16] through σ₀, W[17] through σ₀ + direct
+    // Step 10 affects W[17] through direct
+    // These are coupled — skip for now, too complex
+
+    eprintln!("Two-word injection configs: {} total", configs.len());
+
+    let configs_per_round = configs.len();
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let cfg_idx = (trials as usize) % configs_per_round;
+        let (step_a, diff_a, step_b, diff_b) = configs[cfg_idx];
+
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+        let mut msg2 = msg1;
+
+        let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+        let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+        let mut a2 = a1;
+        let mut e2 = e1;
+
+        // Determine which words are expansion-visible for R=19:
+        // W[16] uses: 14(σ₁), 9(direct), 1(σ₀), 0(direct)
+        // W[17] uses: 15(σ₁), 10(direct), 2(σ₀), 1(direct)
+        // W[18] uses: W[16](σ₁), 11(direct), 3(σ₀), 2(direct)
+        // Expansion-visible: {0,1,2,3,9,10,11,14,15}
+        let exp_visible: [bool; 16] = [
+            true, true, true, true, false, false, false, false,
+            false, true, true, true, false, false, true, true,
+        ];
+
+        for t in 0..16.min(r) {
+            let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+
+            if t == step_a {
+                msg2[t] = msg1[t] ^ diff_a;
+            } else if t == step_b {
+                msg2[t] = msg1[t] ^ diff_b;
+            } else if exp_visible[t] {
+                // Expansion-visible word: freeze to preserve expansion cancellation
+                msg2[t] = msg1[t];
+            } else if a1 == a2 && e1 == e2 {
+                msg2[t] = msg1[t];
+            } else {
+                let mut best_w2 = msg1[t];
+                let mut best_local_hw = u32::MAX;
+
+                // Option 1: same word
+                {
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = msg1[t]; }
+                }
+                // Option 2: zero Δe
+                {
+                    let (_, e2n_unc) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let de = e2n_unc.wrapping_sub(e1n);
+                    let w2_ze = msg1[t].wrapping_sub(de);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_ze);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_ze; }
+                }
+                // Option 3: zero Δa
+                {
+                    let (a2n_unc, _) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let da = a2n_unc.wrapping_sub(a1n);
+                    let w2_za = msg1[t].wrapping_sub(da);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_za);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_za; }
+                }
+                // Option 4: random low-weight diff
+                {
+                    let bit: u32 = rng.gen_range(0..32);
+                    let w2_rand = msg1[t] ^ (1u32 << bit);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_rand);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_rand; }
+                }
+                msg2[t] = best_w2;
+            }
+
+            let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2[t]);
+            a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+            a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+        }
+
+        let dist = collision_dist_r(r, &msg1, &msg2);
+        dist_sum += dist as u64;
+
+        if dist < best_dist {
+            best_dist = dist;
+            best_msg1 = msg1;
+            best_msg2 = msg2;
+            best_config = (step_a, diff_a as u32, step_b, diff_b as u32);
+            if trials < 200 || dist < 20 {
+                eprintln!("    trial {trials}: dist={dist} config=({step_a},{diff_a:#x},{step_b},{diff_b:#x})");
+            }
+            if dist == 0 {
+                return json!({
+                    "status": "COLLISION",
+                    "r": r, "trials": trials,
+                    "time_s": start.elapsed().as_secs_f64(),
+                    "inject_a": {"step": step_a, "diff": format!("{diff_a:#010x}")},
+                    "inject_b": {"step": step_b, "diff": format!("{diff_b:#010x}")},
+                    "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    // Analyze best pair
+    let w1 = expand(&best_msg1, r);
+    let w2 = expand(&best_msg2, r);
+    let mut exp_diffs = Vec::new();
+    for t in 16..r {
+        exp_diffs.push(format!("{:08x}", w1[t] ^ w2[t]));
+    }
+
+    json!({
+        "status": "BEST",
+        "r": r,
+        "best_dist": best_dist,
+        "mean_dist": if trials > 0 { dist_sum as f64 / trials as f64 } else { 0.0 },
+        "trials": trials,
+        "time_s": start.elapsed().as_secs_f64(),
+        "configs_tested": configs_per_round,
+        "best_config": {
+            "step_a": best_config.0,
+            "diff_a": format!("{:#010x}", best_config.1),
+            "step_b": best_config.2,
+            "diff_b": format!("{:#010x}", best_config.3),
+        },
+        "expansion_diffs": exp_diffs,
+        "msg1": best_msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+        "msg2": best_msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
     })
 }
 
@@ -4358,6 +4574,17 @@ pub fn run_cli(args: &Sha2MsgModArgs) -> Result<Value> {
                 .ok().and_then(|s| s.parse().ok()).unwrap_or(5_120_000u64);
             eprintln!("R={r} Parametric greedy search (all 512 step×bit pairs), max {max_trials} trials");
             let result = parametric_greedy_search(r, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "twoword-inject" => {
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(10_000_000u64);
+            eprintln!("R={r} Two-word injection with expansion cancellation, max {max_trials} trials");
+            let result = twoword_inject_greedy(r, max_trials, args.seed, time_limit);
             if let Some(ref path) = args.output {
                 std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
                     .map_err(|e| e.to_string())?;
