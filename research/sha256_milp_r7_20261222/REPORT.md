@@ -282,14 +282,50 @@ Third model added to `sha256_milp.rs`. Variables per step:
 - 32 binary ΔT1[i] and ΔT2[i] (XOR-linear intermediates)
 - 32 binary carry variables c_e[i] for new_e = d + T1
 - 32 binary carry variables c_a[i] for new_a = T1 + T2
-- Objective: minimize Σ(c_e[i] + c_a[i]) (total carry weight)
+- 31 binary weight variables w_e[i], w_a[i] (OR-based xdp+ weight)
+- Objective: minimize Σ w_e[i] + Σ w_a[i]
 
-Carry constraints implement the full majority-function linearization:
-- Upper bound: c[i] ≤ α[i] + β[i] + c[i-1]
-- Lower bounds: c[i] ≥ α[i]+β[i]-1, c[i] ≥ α[i]+c[i-1]-1, c[i] ≥ β[i]+c[i-1]-1
+Carry constraints (upper bound only — carry differences are nondeterministic):
+- Upper bound: cd[i+1] ≤ Δα[i] + Δβ[i] + cd[i]
+- Carry objective coefficient: 0.0 (carries constrain but don't cost)
 
-Bug fixed 2026-12-23: initial version had only the upper bound, allowing
-the solver to trivially set all carries to 0 (recovering XOR-linear, weight=0).
+Weight variables implement the xdp+ formula:
+- w[i] = OR(Δα[i], Δβ[i], cd_in[i])
+- Linearized: w ≥ each input, w ≤ sum of inputs
+- cd_in[i] = cd[i-1] for i>0, absent for i=0
+
+### Bugs fixed (2026-12-23)
+
+1. **Carry objective was wrong (commit ba1b786)**: Initial version minimized
+   carries directly (coeff 1.0). Then added majority-function lower bounds,
+   which were mathematically wrong (carry DIFFERENCES don't follow majority).
+   Correct fix: removed lower bounds, added OR-based weight variables with
+   coeff 1.0, set carry coeff to 0.0.
+
+2. **Expansion aux bound overflow (commit 5a95ca1)**: Expansion 4-way XOR
+   `W[t] = σ₁(W[t-2]) ⊕ W[t-7] ⊕ σ₀(W[t-15]) ⊕ W[t-16]` has 6-8 input
+   terms per bit position (depending on SHR truncation of σ₀, σ₁). The aux
+   variable was hardcoded at 0..=2 but needs up to 0..=4. With dense kernel
+   messages (many active words), 6+ inputs at a bit position exceeded the
+   bound, causing false INFEASIBLE. Fixed to `0..=(n_inputs/2)` dynamically.
+
+3. **Weight carry indexing (commit 5a95ca1)**: Weight variables used `ce[i]`
+   (carry OUT of position i) but should use `ce[i-1]` (carry INTO position i).
+   The xdp+ weight counts positions where carry_in is nonzero. Position 0 has
+   no carry-in. Fixed to `ce[i-1]` for i>0, omitted for i=0.
+
+### Carry-chain MILP results (output-only xdp+ weight)
+
+| R  | Carry-chain weight | Analytical output | Solver time | Kernel hw |
+|----|--------------------|--------------------|-------------|-----------|
+| 16 | **6**              | 6                  | 0.03s       | 27        |
+| 17 | **6**              | 6                  | 0.03s       | 27        |
+| 18 | **113**            | 113                | 60s         | 50        |
+| 19 | TIMEOUT (600s)     | 476                | —           | 139       |
+
+The carry-chain MILP exactly matches the analytical XOR-linear output-only
+weight for every tractable R. The XOR-linear trail is optimal for the output
+additions — carry exploitation cannot improve it.
 
 ### Limitations of the carry-chain objective
 
@@ -307,6 +343,15 @@ Ch and Maj (ΔCh ≈ Δe, ΔMaj ≈ Δa), computing ΔT1 as the XOR of its input
 The actual T1 is a modular sum: even if ΔT1_xor has few active bits, the
 internal carry conditions are nonzero wherever any intermediate difference is
 nonzero.
+
+### Bit-level MILP trail invalidity (2026-12-23)
+
+The bit-level model's R=19 "OPTIMAL weight=5" trail (W[7]=W[12]=0xffffffff)
+was verified to NOT satisfy the boundary conditions under actual XOR-linear
+propagation (boundary hw=64, not 0). The model's word-level activity
+constraints are too weak: they require only "an active output has at least
+one active input" but don't enforce the actual round function logic. The
+bit-level model gives only a very loose lower bound.
 
 ## GF(2) rank analysis (breakthrough, 2026-12-23)
 
@@ -335,19 +380,37 @@ Each bit position 0..30 where either input has nonzero difference contributes
 1 bit of probability (Pr = 1/2 that carry matches the XOR prediction). Bit 31
 (MSB) never generates a carry.
 
-### Full weight analysis (all 7 additions per step)
+### Systematic kernel search and weight analysis (2026-12-23)
 
-| R  | Output-only weight | Full weight | T1 chain | T2 | out_e | out_a | Expansion |
-|----|---|---|---|---|---|---|---|
-| 16 | 6 | **92** | 83 | 3 | 3 | 3 | 0 |
-| 17 | 113 | **92** | 83 | 3 | 3 | 3 | 0 |
-| 18 | 118 | **478** | 301 | 64 | 51 | 62 | 0 |
-| 19 | 487 | **2013** | 1138 | 231 | 268 | 236 | 140 |
-| 20 | 547 | **2242** | 1257 | 255 | 289 | 256 | 185 |
+For each R, searched all 256 single kernel vectors and all pairs (32640
+combinations) for the minimum-weight kernel. Triples searched for R≥18.
 
-The T1 chain dominates the full weight (90% for R=16, 56% for R=19).
-This confirms that the carry-chain MILP's output-only weight is a severe
-underestimate of the true trail weight.
+#### Minimum output-only xdp+ weight (best kernel per R)
+
+| R  | Output-only | Full XOR-linear | Msg hw | Active words |
+|----|-------------|-----------------|--------|--------------|
+| 16 | **6**       | 92              | 27     | 6            |
+| 17 | **6**       | 92              | 27     | 6            |
+| 18 | **113**     | 478             | 50     | 6            |
+| 19 | **476**     | 1776            | 139    | 11           |
+
+R=17 achieves the same weight as R=16 because the optimal kernel has ΔW[16]=0
+(expansion difference vanishes).
+
+#### Full weight breakdown for best-output kernel (R=16)
+
+| Step | T1 chain | T2 | out_e | out_a | Total | Note |
+|------|----------|----|-------|-------|-------|------|
+| 1    | 29       | 0  | 0     | 0     | 29    |      |
+| 2    | 25       | 3  | 3     | 3     | 34    |      |
+| 5    | 29       | 0  | 0     | 0     | 29    |      |
+| Other| 0        | 0  | 0     | 0     | 0     |      |
+| **Total** | **83** | **3** | **3** | **3** | **92** | |
+
+T1 chain dominates (90% of total). Output-only weight is 6 (3+3 from step 2).
+
+The carry-chain MILP confirms: output-only weight = 6 = analytical formula.
+No carry exploitation can improve the output additions.
 
 ### R=16/R=17 structure
 
@@ -377,16 +440,27 @@ differences.
 
 ## Next steps (round 8)
 
-1. **Carry-chain MILP with internal additions**: Extend the carry-chain
-   model to track carries through ALL 7 additions per step, not just
-   the 2 output additions. This gives the true minimum-weight trail.
-2. **Message modification for R=16**: With weight 92 concentrated in
-   3 steps (1, 2, 5), message modification can target the T1-chain
-   carries in those steps. Steps 0, 3-15 have zero weight and contribute
-   no conditions. Estimated effective weight after modification: 30-50.
-3. **Hybrid MILP-SAT**: Use the carry-chain trail to generate partial
+1. **Message modification for R=16/17**: With weight 92 concentrated in
+   3 steps (1, 2, 5), and all 16 message words free (no expansion),
+   message modification can control most T1-chain carry conditions.
+   Steps 0, 3-4, 6-15 have zero weight. The 92 conditions are all in the
+   free-message range, so the effective weight after modification could
+   be very low (0-20 bits). This is the most promising path to a first
+   collision.
+
+2. **Full carry-chain MILP (all 7 additions)**: Extend the model to track
+   carries through ALL additions, not just the 2 output ones. This would
+   give the true minimum xdp+ weight for R=18+ and might reveal non-XOR-
+   linear trails with significantly lower weight than 478.
+
+3. **Non-XOR-linear (signed) differential trails**: The XOR-linear
+   approximation gives one trail per kernel message. Signed-difference
+   models (Δ ∈ {-1,0,+1} per bit) can find trails where Ch and Maj
+   behavior creates cancellations that XOR-linear analysis misses.
+
+4. **Hybrid MILP-SAT**: Use the carry-chain trail to generate partial
    assignments (fix state bits along the high-probability path) and
-   reduce the SAT search space.
+   reduce the SAT search space for R≥18.
 
 ## Files
 
