@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0034Z-shared-coeff-l6o-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,164 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 97609.0,
+      "latest": 97609.0,
+      "latest_derived": {},
+      "metric": "cyclefree_pollard_rho_c20_median_ops30",
+      "points": [
+        {
+          "commit": "815718fd14e0",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 12,
+          "record": "20261223T0034Z-shared-coeff-l6o-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Falsifier NOT triggered (372/372 verified, 0 Abel violations): L((k+1)O) shared coefficient circuits remove k! symmetry and cut L(6O) filter ops30 by 2.93x vs per_root_pkm, but F4 PDP exponent e in [4.84, 12.49] >> k/2 - 1 and rho remains 2,438x lower in ops30 at p=786,433 [pcc:unverified]",
+          "value": 97609.0
+        }
+      ],
+      "problem": "prime-ecdlp-shared-coeff",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 7155809.0,
+      "latest": 7155809.0,
+      "latest_derived": {
+        "value_over_reference": 73.310955
+      },
+      "metric": "engineered_mitm_l6o_c20_median_ops30",
+      "points": [
+        {
+          "commit": "815718fd14e0",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 73.310955
+          },
+          "n": 12,
+          "record": "20261223T0034Z-shared-coeff-l6o-20261222",
+          "reference": 97609.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (372/372 verified, 0 Abel violations): L((k+1)O) shared coefficient circuits remove k! symmetry and cut L(6O) filter ops30 by 2.93x vs per_root_pkm, but F4 PDP exponent e in [4.84, 12.49] >> k/2 - 1 and rho remains 2,438x lower in ops30 at p=786,433 [pcc:unverified]",
+          "value": 7155809.0
+        }
+      ],
+      "problem": "prime-ecdlp-shared-coeff",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 237973329.0,
+      "latest": 237973329.0,
+      "latest_derived": {
+        "value_over_reference": 2438.026504
+      },
+      "metric": "graeffe_tower_l6o_c20_median_ops30",
+      "points": [
+        {
+          "commit": "815718fd14e0",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 2438.026504
+          },
+          "n": 12,
+          "record": "20261223T0034Z-shared-coeff-l6o-20261222",
+          "reference": 97609.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (372/372 verified, 0 Abel violations): L((k+1)O) shared coefficient circuits remove k! symmetry and cut L(6O) filter ops30 by 2.93x vs per_root_pkm, but F4 PDP exponent e in [4.84, 12.49] >> k/2 - 1 and rho remains 2,438x lower in ops30 at p=786,433 [pcc:unverified]",
+          "value": 237973329.0
+        }
+      ],
+      "problem": "prime-ecdlp-shared-coeff",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 187309187.0,
+      "latest": 187309187.0,
+      "latest_derived": {
+        "value_over_reference": 3840.664076
+      },
+      "metric": "msolve_f4_shared_c12_median_ops30",
+      "points": [
+        {
+          "commit": "815718fd14e0",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 3840.664076
+          },
+          "n": 4,
+          "record": "20261223T0034Z-shared-coeff-l6o-20261222",
+          "reference": 48770.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (372/372 verified, 0 Abel violations): L((k+1)O) shared coefficient circuits remove k! symmetry and cut L(6O) filter ops30 by 2.93x vs per_root_pkm, but F4 PDP exponent e in [4.84, 12.49] >> k/2 - 1 and rho remains 2,438x lower in ops30 at p=786,433 [pcc:unverified]",
+          "value": 187309187.0
+        }
+      ],
+      "problem": "prime-ecdlp-shared-coeff",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 697809298.0,
+      "latest": 697809298.0,
+      "latest_derived": {
+        "value_over_reference": 7149.026196
+      },
+      "metric": "per_root_pkm_l6o_c20_median_ops30",
+      "points": [
+        {
+          "commit": "815718fd14e0",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 7149.026196
+          },
+          "n": 12,
+          "record": "20261223T0034Z-shared-coeff-l6o-20261222",
+          "reference": 97609.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (372/372 verified, 0 Abel violations): L((k+1)O) shared coefficient circuits remove k! symmetry and cut L(6O) filter ops30 by 2.93x vs per_root_pkm, but F4 PDP exponent e in [4.84, 12.49] >> k/2 - 1 and rho remains 2,438x lower in ops30 at p=786,433 [pcc:unverified]",
+          "value": 697809298.0
+        }
+      ],
+      "problem": "prime-ecdlp-shared-coeff",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 465852155.0,
+      "latest": 465852155.0,
+      "latest_derived": {
+        "value_over_reference": 4772.635259
+      },
+      "metric": "quotient_mod_u_l6o_c20_median_ops30",
+      "points": [
+        {
+          "commit": "815718fd14e0",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 4772.635259
+          },
+          "n": 12,
+          "record": "20261223T0034Z-shared-coeff-l6o-20261222",
+          "reference": 97609.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Falsifier NOT triggered (372/372 verified, 0 Abel violations): L((k+1)O) shared coefficient circuits remove k! symmetry and cut L(6O) filter ops30 by 2.93x vs per_root_pkm, but F4 PDP exponent e in [4.84, 12.49] >> k/2 - 1 and rho remains 2,438x lower in ops30 at p=786,433 [pcc:unverified]",
+          "value": 465852155.0
+        }
+      ],
+      "problem": "prime-ecdlp-shared-coeff",
+      "unit": "fmul"
     },
     {
       "better": "lower",

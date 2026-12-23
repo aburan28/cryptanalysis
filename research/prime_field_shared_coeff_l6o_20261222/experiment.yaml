@@ -174,4 +174,52 @@ agent:
     git_push: allowed
     open_pr: allowed
 results:
-  status: pending
+  status: completed
+  verdict: LEAD-CLOSED-OBSTRUCTION-CONFIRMED
+  falsifier_triggered: false
+  commit_1_freeze_sha: d2adc2fa8fbd4dde1b026d3227146d2ce303d09d
+  commit_2_implement_sha: 815718fd14e06dfaa2c85a4be89773eef9099cdc
+  measurements_file: research/prime_field_shared_coeff_l6o_20261222/results/measurements.json
+  measurements_sha256: fe6f865dcf424a888caf3e92ea455508e80a4131b0232548f71827fdad5fb585
+  benchrec_record: benchmarks/records/20261223T0034Z-shared-coeff-l6o-20261222.json
+  otto_ledger: research/prime_field_shared_coeff_l6o_20261222/otto_lab/ledger.jsonl
+  otto_entries: 19
+  lean_theorems: 51
+  lean_sorry_count: 0
+  summary_metrics:
+    total_blind_solves: 372
+    verified_blind_solves: 372
+    exact_recovery_rate: 1.0
+    total_abel_violations: 0
+    panel1_census_cells: 72
+    panel2_msolve_runs: 288
+    panel2_censored_runs: 0
+    elapsed_s: 158.6589
+    peak_rss_kb: 9756
+    f4_pdp_exponents_graeffe:
+      k2_neg_control: 1.8200
+      k3_l4o: 4.8413
+      k4_l5o: 9.0891
+      k5_l6o: 12.4862
+    f4_pdp_exponents_quotient:
+      k2_neg_control: 2.3257
+      k3_l4o: 7.6531
+      k4_l5o: 11.6751
+    c20_786433_median_ops30:
+      per_root_pkm_l6o_dlp: 697809298
+      quotient_mod_u_l6o_dlp: 465852155
+      graeffe_tower_l6o_dlp: 237973329
+      engineered_mitm_l6o_dlp: 7155809
+      cyclefree_pollard_rho: 97609
+    c12_3329_f4_e2e_median_ops30:
+      msolve_f4_shared_dlp: 187309187
+      engineered_mitm_k3_dlp: 161552
+      cyclefree_pollard_rho: 48770
+  note: >-
+    Closes open_unexamined atlas lead LEAD-ICP-shared-coefficient-membership [pcc:unverified]:
+    all 372/372 blind ECDLP solves verified [x]G == Q with 0 Abel-sum violations across 72 chart
+    cells and 288 msolve F4 solves [pcc:unverified]. Shared L((k+1)O) coefficient circuits remove
+    k! root-permutation symmetry and cut L(6O) filter ops30 by 2.93x (65.82% Otto-verified mean
+    reduction) over per_root_pkm, but quadratic section parameterization forces Bézout bound
+    (2|B|)^{k-1} and F4 PDP scaling exponent e in [4.84, 12.49] >> k/2 - 1, losing by 33.3x to
+    engineered L(6O) MITM and 2,438x to cyclefree_pollard_rho at p = 786,433 [pcc:unverified].
