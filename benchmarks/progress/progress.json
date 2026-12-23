@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0604Z-ideas-corpus-transforms-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,148 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "idea006_elliptic_net_annihilator_slope",
+      "points": [
+        {
+          "commit": "56f29c6602e3",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 112,
+          "record": "20261223T0604Z-ideas-corpus-transforms-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "All four sub-rho corpus hypotheses falsified (ALL-FOUR-CORPUS-HYPOTHESES-FALSIFIED-NULL-INVARIANTS-CONFIRMED) across 395 prime-field curves and 48/48 verified cold ECDLP solves in 7.705 s while every planted positive control passed at 100%: IDEA-050 96/96 GL_2(F_p)^4 matchgate orbit violation (rank-3 flattening, 0/810,000 GL_2(F_5)^4 bases); IDEA-006 r*(N)=N slope 1.0000 >= 0.25 gate; IDEA-059 min MV_sat/MV_orig = 1.0000 (0 witness mismatches, 1.50x..2.00x de Jonquieres inflation) vs 0.5000x BKK control; IDEA-434 intra-class m=3 yield spread slope -0.1943 (H0 monodromy invariance) and 135.27x cold IC over W=16 Pollard rho at 18b [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-ecdlp-ideas-corpus-transforms",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 96.0,
+      "latest": 96.0,
+      "latest_derived": {},
+      "metric": "idea050_spinor_orbit_violations",
+      "points": [
+        {
+          "commit": "56f29c6602e3",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 96,
+          "record": "20261223T0604Z-ideas-corpus-transforms-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "All four sub-rho corpus hypotheses falsified (ALL-FOUR-CORPUS-HYPOTHESES-FALSIFIED-NULL-INVARIANTS-CONFIRMED) across 395 prime-field curves and 48/48 verified cold ECDLP solves in 7.705 s while every planted positive control passed at 100%: IDEA-050 96/96 GL_2(F_p)^4 matchgate orbit violation (rank-3 flattening, 0/810,000 GL_2(F_5)^4 bases); IDEA-006 r*(N)=N slope 1.0000 >= 0.25 gate; IDEA-059 min MV_sat/MV_orig = 1.0000 (0 witness mismatches, 1.50x..2.00x de Jonquieres inflation) vs 0.5000x BKK control; IDEA-434 intra-class m=3 yield spread slope -0.1943 (H0 monodromy invariance) and 135.27x cold IC over W=16 Pollard rho at 18b [pcc:unverified]",
+          "value": 96.0
+        }
+      ],
+      "problem": "prime-ecdlp-ideas-corpus-transforms",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "idea059_min_cremona_saturated_mv_ratio",
+      "points": [
+        {
+          "commit": "56f29c6602e3",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 96,
+          "record": "20261223T0604Z-ideas-corpus-transforms-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "All four sub-rho corpus hypotheses falsified (ALL-FOUR-CORPUS-HYPOTHESES-FALSIFIED-NULL-INVARIANTS-CONFIRMED) across 395 prime-field curves and 48/48 verified cold ECDLP solves in 7.705 s while every planted positive control passed at 100%: IDEA-050 96/96 GL_2(F_p)^4 matchgate orbit violation (rank-3 flattening, 0/810,000 GL_2(F_5)^4 bases); IDEA-006 r*(N)=N slope 1.0000 >= 0.25 gate; IDEA-059 min MV_sat/MV_orig = 1.0000 (0 witness mismatches, 1.50x..2.00x de Jonquieres inflation) vs 0.5000x BKK control; IDEA-434 intra-class m=3 yield spread slope -0.1943 (H0 monodromy invariance) and 135.27x cold IC over W=16 Pollard rho at 18b [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-ecdlp-ideas-corpus-transforms",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 119282.0,
+      "latest": 119282.0,
+      "latest_derived": {
+        "value_over_reference": 125.593051
+      },
+      "metric": "idea434_cold_velu_ic_18b_gae",
+      "points": [
+        {
+          "commit": "56f29c6602e3",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 125.593051
+          },
+          "n": 4,
+          "record": "20261223T0604Z-ideas-corpus-transforms-20261223",
+          "reference": 949.75,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "All four sub-rho corpus hypotheses falsified (ALL-FOUR-CORPUS-HYPOTHESES-FALSIFIED-NULL-INVARIANTS-CONFIRMED) across 395 prime-field curves and 48/48 verified cold ECDLP solves in 7.705 s while every planted positive control passed at 100%: IDEA-050 96/96 GL_2(F_p)^4 matchgate orbit violation (rank-3 flattening, 0/810,000 GL_2(F_5)^4 bases); IDEA-006 r*(N)=N slope 1.0000 >= 0.25 gate; IDEA-059 min MV_sat/MV_orig = 1.0000 (0 witness mismatches, 1.50x..2.00x de Jonquieres inflation) vs 0.5000x BKK control; IDEA-434 intra-class m=3 yield spread slope -0.1943 (H0 monodromy invariance) and 135.27x cold IC over W=16 Pollard rho at 18b [pcc:unverified]",
+          "value": 119282.0
+        }
+      ],
+      "problem": "prime-ecdlp-ideas-corpus-transforms",
+      "unit": "gae"
+    },
+    {
+      "better": "neutral",
+      "first": -0.194308,
+      "latest": -0.194308,
+      "latest_derived": {},
+      "metric": "idea434_yield_spread_decay_slope",
+      "points": [
+        {
+          "commit": "56f29c6602e3",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 16,
+          "record": "20261223T0604Z-ideas-corpus-transforms-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "All four sub-rho corpus hypotheses falsified (ALL-FOUR-CORPUS-HYPOTHESES-FALSIFIED-NULL-INVARIANTS-CONFIRMED) across 395 prime-field curves and 48/48 verified cold ECDLP solves in 7.705 s while every planted positive control passed at 100%: IDEA-050 96/96 GL_2(F_p)^4 matchgate orbit violation (rank-3 flattening, 0/810,000 GL_2(F_5)^4 bases); IDEA-006 r*(N)=N slope 1.0000 >= 0.25 gate; IDEA-059 min MV_sat/MV_orig = 1.0000 (0 witness mismatches, 1.50x..2.00x de Jonquieres inflation) vs 0.5000x BKK control; IDEA-434 intra-class m=3 yield spread slope -0.1943 (H0 monodromy invariance) and 135.27x cold IC over W=16 Pollard rho at 18b [pcc:unverified]",
+          "value": -0.194308
+        }
+      ],
+      "problem": "prime-ecdlp-ideas-corpus-transforms",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 7.705,
+      "latest": 7.705,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "56f29c6602e3",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 395,
+          "record": "20261223T0604Z-ideas-corpus-transforms-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "All four sub-rho corpus hypotheses falsified (ALL-FOUR-CORPUS-HYPOTHESES-FALSIFIED-NULL-INVARIANTS-CONFIRMED) across 395 prime-field curves and 48/48 verified cold ECDLP solves in 7.705 s while every planted positive control passed at 100%: IDEA-050 96/96 GL_2(F_p)^4 matchgate orbit violation (rank-3 flattening, 0/810,000 GL_2(F_5)^4 bases); IDEA-006 r*(N)=N slope 1.0000 >= 0.25 gate; IDEA-059 min MV_sat/MV_orig = 1.0000 (0 witness mismatches, 1.50x..2.00x de Jonquieres inflation) vs 0.5000x BKK control; IDEA-434 intra-class m=3 yield spread slope -0.1943 (H0 monodromy invariance) and 135.27x cold IC over W=16 Pollard rho at 18b [pcc:unverified]",
+          "value": 7.705
+        }
+      ],
+      "problem": "prime-ecdlp-ideas-corpus-transforms",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

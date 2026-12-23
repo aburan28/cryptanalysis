@@ -3,7 +3,7 @@ id: EXP-IDEAS-CORPUS-TRANSFORMS-001
 experiment_tag: IDEAS-CORPUS-TRANSFORMS-20261223
 version: 1
 title: "Four-panel empirical & Lean-4 preflight across algebraic-geometric, spinor-matchgate, elliptic-net, Cremona-toric, and isogeny-class representations (ECDLP-IDEA-050, ECDLP-IDEA-006, ECDLP-IDEA-059, ECDLP-IDEA-434)"
-status: frozen
+status: completed
 owner: antigravity
 created: "2026-12-23"
 tags:
@@ -184,3 +184,53 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: ALL-FOUR-CORPUS-HYPOTHESES-FALSIFIED-NULL-INVARIANTS-CONFIRMED
+  falsifier_triggered: true
+  commit_1_freeze_sha: 011fa00fe50bd854f5661705b7bdf64d7c2e781a
+  commit_2_implement_sha: 56f29c6602e3c2f03327bcbb2a15a6912cce178c
+  measurements_file: research/prime_field_ideas_corpus_transforms_20261223/results/measurements.json
+  measurements_sha256: 50f4de58965af713454509d2e6d124115350fdc6c8bd6c40b77a5221f6405725
+  benchrec_record: benchmarks/records/20261223T0604Z-ideas-corpus-transforms-20261223.json
+  otto_ledger: research/prime_field_ideas_corpus_transforms_20261223/otto_lab/ledger.jsonl
+  otto_entries: 24
+  lean_theorems: 31
+  lean_sorry_count: 0
+  summary_metrics:
+    elapsed_s: 7.705
+    peak_rss_kb: 226324
+    idea050_curves: 96
+    idea050_spinor_violation_rate: 1.000000
+    idea050_planted_matchgate_pass_rate: 1.000000
+    idea050_exhaustive_gl2_f3_f5_valid_bases: "0/20736, 0/810000"
+    idea050_balanced_width_slope: 0.334410
+    idea006_curves: 112
+    idea006_net_ratio_annihilator_slope: 1.000000
+    idea006_ordinate_annihilator_slope: 1.000274
+    idea006_planted_order4_lrs_shift_recoveries: "112/112 (1.000000)"
+    idea059_curves: 96
+    idea059_min_saturated_mv_ratio: 1.000000
+    idea059_de_jonquieres_2d_3d_mv_ratios: "1.500000 (2D S3), 2.000000 (2D S3_sym), 1.687500 (3D S4)"
+    idea059_torus_witness_mismatches: 0
+    idea059_bkk_positive_control_mv_ratio: 0.500000
+    idea434_isogeny_classes: 16
+    idea434_curves_evaluated: 91
+    idea434_yield_spread_vs_p_slope: -0.194308
+    idea434_weierstrass_iso_drift: 0.000000
+    idea434_verified_cold_ecdlp_solves: "48/48 (1.000000)"
+    idea434_cold_velu_ic_over_single_ic_ratio: 18.067604
+    idea434_cold_velu_ic_over_rho_18b_ratio: 135.271835
+  note: >-
+    All four ideas-corpus preflights (395 evaluated prime-field curves + 48/48 verified cold ECDLP
+    solves) completed in 7.705 s (peak RSS 226,324 KiB) [pcc:unverified].
+    All four sub-rho hypotheses falsified (ALL-FOUR-CORPUS-HYPOTHESES-FALSIFIED-NULL-INVARIANTS-CONFIRMED)
+    while all planted positive controls passed at 100%: (A) ECDLP-IDEA-050 violates the GL_2(F_p)^4
+    spinor-matchgate orbit on 96/96 curves (rank-3 flattening obstruction; 0/810,000 GL_2(F_5)^4 bases;
+    width slope 0.3344); (B) ECDLP-IDEA-006 rank-2 elliptic-net ratio annihilator order r*(N) = N
+    scales with slope 1.0000 >= 0.25 falsification gate vs r* = 4 planted LRS (112/112 O(1) shift
+    recoveries); (C) ECDLP-IDEA-059 Cremona saturation conserves 100% of open-torus witnesses (0
+    mismatches) with MV_sat / MV_orig >= 1.0000 across 96/96 curves (1.50x..2.00x de Jonquieres
+    inflation) vs 0.5000x BKK positive control; (D) ECDLP-IDEA-434 intra-class m=3 yield spread
+    decays with slope -0.1943 (~ -1/6 binomial noise -> H0 monodromy invariance), and cold Velu-selected
+    Pure-IC costs 18.07x single-curve IC and 135.27x W=16 Pollard rho at 18 bits [pcc:unverified].
