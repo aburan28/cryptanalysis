@@ -269,11 +269,21 @@ and verified on scaled and Koblitz controls (see the verified state list).
       `263*N`, so no small-order periodicity and no Frobenius collapse at
       depth `34 < 131`; see the evidence bullet above); (b) a transfer-matrix /
       digit-DP over the digit ladder if the leading quadratic term can be
-      peeled per digit; (c) an arbitrary-shift prefix decomposition (today only
-      `PrefixShift::Zero/MinusE2`) that keeps every digit axis linear-only;
-      (d) a precomputed radix-sum table amortized over the `~2 j*` bisection
-      queries -- doubtful, since the `(G, H)` pairs change with `N`. Acceptance:
-      one `ell >= 1` real digit-box evaluated exactly in
+      peeled per digit -- **the naive per-bit peel is obstructed (analyzed
+      2026-12-23):** the summand exponent is the INTEGER square `z^2` (axis
+      index, not a field element), reduced mod the ODD `2^131-1`, so `2 != 0`
+      in the exponent ring `Z/(2^131-1)Z` and the char-2 Frobenius additivity
+      `(a+b)^2 = a^2+b^2` does not apply to it; the binary expansion
+      `z^2 = Σ_j z_j 4^j + 2·Σ_{j<k} z_j z_k 2^{j+k}` has a nonzero pairwise
+      cross term (verified z=3,5,6,7,12 -> cross 4,8,16,28,64) and
+      `max z^2 = (b-1)^2 ≈ 2^68 < 2^131-1` so no `2^131 ≡ 1` folding helps;
+      a per-bit DP would have to carry the ~2^68 cross-term accumulator
+      (pairwise couplings don't factor), so the transfer-matrix must use a
+      different decomposition; (c) an arbitrary-shift prefix decomposition
+      (today only `PrefixShift::Zero/MinusE2`) that keeps every digit axis
+      linear-only; (d) a precomputed radix-sum table amortized over the
+      `~2 j*` bisection queries -- doubtful, since the `(G, H)` pairs change
+      with `N`. Acceptance: one `ell >= 1` real digit-box evaluated exactly in
       `< 10^4 s` and matched against a small-`b` brute-force reference.
 
 Meeting the first two conditions would establish a real-instance `N = 1`
