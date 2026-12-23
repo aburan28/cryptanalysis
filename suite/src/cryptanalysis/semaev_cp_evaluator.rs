@@ -1,4 +1,6 @@
-//! Charged fixed-target S5 CP-split, direct-grid, Secant-join, and expanded-F4 evaluators.
+//! Charged fixed-target S5 CP-split, direct-grid, Secant-join, expanded-F4, and tropical-shift evaluators.
+
+pub mod tropical;
 
 use super::f4_fp::{
     normalise, solve, with_field_op_counting, F4Options, FieldOpCounts, Ordering, Poly, Verdict,

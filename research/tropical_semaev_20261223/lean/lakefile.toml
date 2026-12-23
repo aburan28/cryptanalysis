@@ -1,0 +1,6 @@
+name = "tropicalSemaev"
+version = "0.1.0"
+defaultTargets = ["TropicalSemaev"]
+
+[[lean_lib]]
+name = "TropicalSemaev"

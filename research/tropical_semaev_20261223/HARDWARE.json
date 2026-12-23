@@ -1,0 +1,53 @@
+{
+  "schema": "hardware-execution-manifest/v1",
+  "study_id": "TROPICAL-SEMAEV-20261223",
+  "scope": "Frozen operation counts only; wall-time and peak-RSS comparisons are not admitted on this contended host.",
+  "host": {
+    "hostname": "wrx90",
+    "kernel_os": "Linux wrx90 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec 2 13:12:37 UTC 2026 x86_64 GNU/Linux",
+    "virtualization": "AMD-V exposed; container/VM status not established",
+    "cpu_vendor": "AuthenticAMD",
+    "cpu_model_reported": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpu_family_model_stepping": "26/8/1",
+    "cpu_generation_independently_known": "unknown",
+    "architecture": "x86_64",
+    "cpus_online": 64,
+    "threads_per_core": 2,
+    "cores_per_socket": 32,
+    "sockets": 1,
+    "cache": {
+      "l1d": "1.5 MiB (32 instances)",
+      "l1i": "1 MiB (32 instances)",
+      "l2": "32 MiB (32 instances)",
+      "l3": "128 MiB (4 instances)"
+    },
+    "numa_nodes": [0],
+    "numa_node0_cpus": "0-63",
+    "memory_technology": "unknown",
+    "memory_speed": "unknown",
+    "memory_channels": "unknown"
+  },
+  "execution": {
+    "allowed_cpus": "0-3,32-35 (current process affinity)",
+    "cpuset_effective": "0-63",
+    "allowed_numa_mems": "0 (single exposed NUMA node)",
+    "selected_affinity": "inherit 0-3,32-35; no exclusivity claimed",
+    "memory_policy": "default; first-touch policy and observed page placement not separately measured",
+    "worker_threads": 1,
+    "rayon_threads": 1,
+    "cpu_quota": "unknown; /sys/fs/cgroup/cpu.max absent",
+    "memory_quota": "unknown; /sys/fs/cgroup/memory.max absent",
+    "cgroup": "0::/user.slice/user-1000.slice/session-150.scope",
+    "cpu_scaling_observed": "83% at manifest collection; frequency boost enabled",
+    "isolation": "unisolated operation-count diagnostics on a contended host",
+    "co_runners": "Other CPU/GPU-intensive research, compiler, Lean, and inference processes were observed. No wall-time tier or placement claim is made.",
+    "gpu": "none used"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "python": "Python 3.14.4",
+    "lean": "leanprover/lean4:v4.34.1"
+  },
+  "checkpoint": "refs/heads/checkpoints/cryptanalysis/research__tropical-semaev-20261223 snapshots/20261223T061407Z-ba3cb8f6fcb5/"
+}
