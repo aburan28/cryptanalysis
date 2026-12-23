@@ -190,3 +190,9 @@ rho would remain to be measured.
   error. Stop operations equal aggregate work:7,047 and7,059, including current target generation. Stop rows have
   explicit resource/complete flags and185/197 partial operations;47 targets remain unevaluated and repeatability is
   unresolved. `[pcc:unverified]`
+- **2026-12-22 Amendment 10:** the original failed review-09 MW qualification receipt is preserved. A local
+  reproduction confirmed zero-budget admission incorrectly passed exact RREF, so `max_operations=0` is now rejected
+  immediately. The new source-bound qualification passes 8/8 MW, 14/14 Xedni, 2/2 Hilbert and 1/1 CLI at
+  `51d50de88c`. Affected F7 has zero residuals. Affected F67 runs stop inside d=5 with zero residuals and exact
+  stop/aggregate operations7,067 and7,066, one error each and205/204 partial operations;47 targets remain
+  unevaluated and repeatability is unresolved. `[pcc:unverified]`

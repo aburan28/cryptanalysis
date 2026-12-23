@@ -25,7 +25,43 @@ auxiliary point has a distinct unknown reduction logarithm. Exact RREF must dete
 Every candidate is independently checked by the coordinate evaluator as `[d]G=Q`.
 
 Implementation: `suite/src/cryptanalysis/mw_basis_completion.rs`, CLI `ca-icx mw-basis-completion`, and controls in
-`suite/tests/icx.rs`. Protocol and nine amendments are in this directory. `[pcc:unverified]`
+`suite/tests/icx.rs`. Protocol and ten amendments are in this directory. `[pcc:unverified]`
+
+## Review-10 zero-budget correction and qualification
+
+The retained `review-09-tests.log` still records the original `7 passed; 1 failed` exact-RREF assertion. That file
+and the separate reproduction failure receipt are preserved unchanged. Local reproduction confirmed that zero
+budget with zero charged work incorrectly passed exact-RREF admission. `MwInvocation::check` now rejects
+`max_operations=0` immediately, and the identical assertion passes without compensating fixture work.
+`[pcc:unverified]`
+
+The new `review-10-qualification.log` starts with execution source
+`51d50de88c07be3c2dc263810fe253ca128f9e51` and ca-icx SHA-256
+`22e73ac3a24d4bc1db5a970f8f4c110f2ec5f43f9f83faff51b96e6cc95ae2c5`, then records **8/8 MW**, 14/14 Xedni,
+2/2 Hilbert and 1/1 CLI passing. This is the passing MW qualification receipt required by the final review.
+`[pcc:unverified]`
+
+The affected F7 result is unchanged: zero residuals and 10,565 operations, with byte-identical `.result` SHA-256
+`6b9776169ca7e412f4771ba4202bcaa41e74a7e5a4f01e8b1315e962f048f427`. Full run hashes are
+`d83db6a1df0f97bf37bb4b02baed9f7261ec7c4bdf328b87ed7e3710f945f8b3` and
+`3f302208d3276d7d4b1baa1a1fd3407526a19f2925edc3105444fdb7593b222d`. `[pcc:unverified]`
+
+Both affected F67 runs stopped inside `d=5` with zero residuals, one forced recovery and one aggregate error:
+
+| Review-10 F67 receipt | Run 1 | Run 2 |
+| --- | ---: | ---: |
+| Targets evaluated | 5/52 | 5/52 |
+| Elapsed milliseconds | 316,375 | 300,109 |
+| Stop operations = aggregate work | 7,067 | 7,066 |
+| Partial `d=5` row work | 205 | 204 |
+| Residual relations | 0 | 0 |
+| Full JSON SHA-256 | `0e79a43ce2d5114f30bafd401610c26d3e3d92d4b810b705b836b29d7c67269f` | `21344b8fcc199e06948f326b12a7569f0fcd670ca8e7b1191cb316bacc846d12` |
+| Result SHA-256 | `847673ad353002296cc1fd6ec09ee73a9b89b506b9e8c1e1fbdfed93159d304f` | `c862eed7fd723d9855dfa9ccf7b5718a45363a9028dd02efc740ec56508779df` |
+
+Both have one stop row with explicit resource/complete flags and 47 unevaluated targets. Result payloads differ in
+partial work, so repeatability is unresolved. The new execution receipt uses binary BLAKE3
+`3dff6c4123d18e3cce67460c135045592ec4d160073e888393a0aa1c44d8efb9`, with Git checkpoint snapshots
+`20261223T045234Z-51d50de88c07` and `20261223T045950Z-51d50de88c07`. `[pcc:unverified]`
 
 ## Review-09 final resource enforcement and outcomes
 
@@ -198,7 +234,7 @@ basis solves, 13 reconstructions, 3,853 auxiliary-curve group operations, 4 LLL 
 - `cargo test --release --lib xedni_solver`: 14/14 passed, including HNF interruption.
 - `cargo test --release --lib prime_relation_hilbert`: 2/2 passed.
 - `cargo test --release --test icx mw_basis_completion`: 1/1 passed.
-- `cargo clippy --release --lib --bin ca-icx --test icx -- -D warnings`: failed on 41 inherited findings in other
+- `cargo clippy --release --lib --bin ca-icx --test icx -- -D warnings`: failed on 40 inherited findings in other
   modules; the first run's sole new-module finding was fixed and the final run has no new-module diagnostic.
 - `cargo fmt --all -- --check`: failed on broad pre-existing formatting differences across the crate. The new
   module is rustfmt-clean; unrelated formatter churn was reverted.
@@ -208,7 +244,7 @@ basis solves, 13 reconstructions, 3,853 auxiliary-curve group operations, 4 LLL 
 
 `[pcc:unverified]` Original, corrected and review-07 reports are under `raw/development-p7*/`,
 `raw/frozen-p67*/`, including `development-p7-review-07-v2` and `frozen-p67-review-07-v2`; qualification logs are
-under `raw/qualification/`. All 66 artifact entries passed remote verification with zero problems. Reproduce the
+under `raw/qualification/`. All 84 artifact entries passed remote verification with zero problems. Reproduce the
 development arm with:
 
 ```sh

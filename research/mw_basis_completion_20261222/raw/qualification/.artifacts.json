@@ -4,18 +4,23 @@
   "checkpoint-git.log": {"sha256": "b1deba60c50396c868ccc70006eb25ca3d790b59f7f09a5e576a93aa0686d4e3", "bytes": 2114},
   "checkpoint-review-07.log": {"sha256": "4885de88fb0b052a74e1a2d0793b53fb0e4f6bff68af11d21b480f12a14c3470", "bytes": 1842},
   "checkpoint-review-09.log": {"sha256": "a1a752a56b0348895a946f9d4af947d139e401516fd15074fd342e0238111713", "bytes": 921},
+  "checkpoint-review-10.log": {"sha256": "7451a0599f16eb172a8052404c54964f0192c20142947a93cb261fb150dca061", "bytes": 921},
   "checkpoint.log": {"sha256": "1aa25874198dd0589608dc1dd62c0ea74c28e3221c96822d483ac46eeda4e3c5", "bytes": 836},
   "clippy-corrected.log": {"sha256": "83f072d11a95a58070612b844075a8ef114a73c5e29cfb511bc2b6af5c442879", "bytes": 23167},
   "clippy-final.log": {"sha256": "83f072d11a95a58070612b844075a8ef114a73c5e29cfb511bc2b6af5c442879", "bytes": 23167},
   "clippy-review-07.log": {"sha256": "83f072d11a95a58070612b844075a8ef114a73c5e29cfb511bc2b6af5c442879", "bytes": 23167},
   "clippy-review-09.log": {"sha256": "83f072d11a95a58070612b844075a8ef114a73c5e29cfb511bc2b6af5c442879", "bytes": 23167},
+  "clippy-review-10.log": {"sha256": "6226bfa2e32ef5c33692451ee69dc919f20e8538e76adbf195d0ae0e8a56fe05", "bytes": 25195},
   "clippy.log": {"sha256": "a5effc6298c364f225daee291c0a7ae3ddd979b2a55f7faa4da0cc4ea0550345", "bytes": 26499},
   "corrected-tests.log": {"sha256": "3b726b5e2a5720908070ab6968c095757b17034c61a9d28d4c44d817e0771423", "bytes": 2660},
   "format-review-07.log": {"sha256": "49e8028a54b68a6506a2a09d2f572ac1fc5a69f6023458fbc27b9e55efdf1711", "bytes": 445993},
   "format-review-09.log": {"sha256": "49e8028a54b68a6506a2a09d2f572ac1fc5a69f6023458fbc27b9e55efdf1711", "bytes": 445993},
+  "format-review-10.log": {"sha256": "49e8028a54b68a6506a2a09d2f572ac1fc5a69f6023458fbc27b9e55efdf1711", "bytes": 445993},
   "format.log": {"sha256": "49e8028a54b68a6506a2a09d2f572ac1fc5a69f6023458fbc27b9e55efdf1711", "bytes": 445993},
   "relevant-tests.log": {"sha256": "050cc9c7d1972d661a46d89b48be728876dcfcb4260b6d3c1d94839434aea048", "bytes": 7168},
   "review-07-tests.log": {"sha256": "96bf27f63c1e5de917b6e49df20c5773cf7d53171369d259e68e91b8994cc38d", "bytes": 7529},
-  "review-09-tests.log": {"sha256": "823abd7527207e0800047a52c3a6c1208947265d927a55c34f14fa211ad4350c", "bytes": 8156}
+  "review-09-tests.log": {"sha256": "823abd7527207e0800047a52c3a6c1208947265d927a55c34f14fa211ad4350c", "bytes": 8156},
+  "review-10-qualification.log": {"sha256": "600218b8f0d71e4bcd3ebe9ad3af90e6784bb95c4ad05e42ec100178e0e6d439", "bytes": 7742},
+  "review-10-reproduction.log": {"sha256": "6c93ad19d87b41c95ee5a50084b5b209581471db2d0b4d5b87f3ef2897076e48", "bytes": 2370}
  }
 }
