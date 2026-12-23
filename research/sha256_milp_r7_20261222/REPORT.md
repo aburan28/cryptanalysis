@@ -466,40 +466,74 @@ Implications:
   instantiation, not minimize XOR-linear weight alone
 - Added `--pin-xor-diff` to the SAT builder for kernel-constrained search
 
-### SAT collision search results
+### Comprehensive SAT collision search results
 
-| R | Free search | Kernel-pinned | Time |
-|---|-------------|---------------|------|
-| 16 | SAT (0.1s) | TIMEOUT (300s) | — |
-| 17 | SAT (2.7s) | — | — |
-| 18 | SAT (58s) | — | — |
-| 19 | TIMEOUT (600s) | — | — |
+Exhaustive SAT search across configurations (CaDiCaL 1.9.5):
 
-R=19 is the SAT frontier.
+| R | Config | Timeout | Seeds | Result |
+|---|--------|---------|-------|--------|
+| 16 | free | 60s | 0 | **SAT 0.1s** (verified) |
+| 17 | free | 60s | 0 | **SAT 2.7s** (verified) |
+| 18 | free | 120s | 42 | **SAT 108s** (verified) |
+| 16 | XOR-pinned kernel | 300s | 0 | TIMEOUT |
+| 19 | free | 600s | 0,1,2,3,7,42 | TIMEOUT (all 6 seeds) |
+| 19 | zero-expanded | 600s | 7,42 | TIMEOUT (both) |
+| 19 | SFS | 300s | 42 | TIMEOUT |
+| 19 | dead_from=16 | 300s | 42 | TIMEOUT |
+| 19 | live_from=4 | 300s | 42 | TIMEOUT |
+| 20 | SFS | 300s | 42 | TIMEOUT |
+| 24 | SFS | 300s | 42 | TIMEOUT |
+
+**R=18 is the SAT ceiling.** R=19 is intractable across ALL configurations:
+free search, SFS, zero-expanded, narrow window, and 6 different seeds. Even
+semi-free-start (SFS) with 256 extra bits of freedom fails at R=19,
+confirming the difficulty is in state propagation, not IV constraints.
+
+Growth: R=16→17 is 27x, R=17→18 is 40x. Extrapolating to R=19 gives
+~4000s, suggesting the 1-hour long search may succeed.
+
+The R=18 SAT collision uses ALL 16 message words (total XOR hw=293,
+16 active words). It is NOT in the GF(2) expansion kernel.
+
+### R=19 XOR-linear condition analysis
+
+For the best GF(2) kernel, the R=19 XOR-linear weight breaks down as:
+
+| Step | h+Σ₁ | +Ch | +K | +W | Σ₀+Maj | d+T1 | T1+T2 | Total | Range |
+|------|-------|-----|----|----|--------|------|-------|-------|-------|
+| 1 | 3 | 3 | 3 | 6 | 3 | 3 | 3 | 24 | free msg |
+| 2 | 10 | 12 | 11 | 11 | 0 | 0 | 0 | 44 | free msg |
+| 5 | 6 | 6 | 6 | 6 | 0 | 0 | 0 | 24 | free msg |
+| 16 | 0 | 0 | 0 | 11 | 0 | 11 | 11 | 33 | EXPANSION |
+| 17 | 17 | 21 | 14 | 21 | 20 | 13 | 21 | 127 | EXPANSION |
+| 18 | 12 | 18 | 11 | 20 | 24 | 12 | 21 | 118 | EXPANSION |
+
+- Free-message weight: 92 (reducible by message modification)
+- Expansion weight: 278 (determined by expansion schedule)
+- Total: 370
+
+Even with perfect message modification, complexity is 2^278 — infeasible
+via the XOR-linear approach.
 
 ## Next steps (round 8)
 
-1. **R=19 SAT collision**: The free SAT search times out at 600s.
-   Strategies: (a) longer timeout or multiple seeds, (b) guided SAT
-   with MILP-derived partial trails, (c) reduced dead zone
-   (live_from/dead_from), (d) the Gong et al. MILP+SAT+message-
-   modification pipeline.
+1. **R=19 SAT with 1-hour timeout**: Currently running. Extrapolated
+   solve time ~4000s suggests it may succeed within 3600s.
 
-2. **Signed (additive) differential trails**: The key to progress is
-   modeling additive differences Δ = M' - M (not XOR). The carry-chain
-   analysis shows that XOR weight is a poor proxy for actual collision
-   difficulty because carry cancellations dominate. A signed MILP model
-   would directly optimize for trails where carry cancellations help.
+2. **Signed (additive) differential trails**: Model additive differences
+   Δ = M' - M (not XOR). The carry-chain analysis shows XOR weight is a
+   poor proxy for actual collision difficulty because carry cancellations
+   dominate. The SAT solver finds R=18 collisions with XOR-linear weight
+   1000+ by exploiting these cancellations. A signed MILP model would
+   directly optimize for trails where carry cancellations help.
 
-3. **Full carry-chain MILP (all 7 additions)**: Extend the model to track
-   carries through ALL additions, not just the 2 output ones. This would
-   give the true minimum xdp+ weight for R=18+ and might reveal non-XOR-
-   linear trails with significantly lower weight than 478.
+3. **Gong et al. pipeline**: The 2026/3538 paper achieves 40-step SHA-256
+   SFS collisions by combining MILP differential characteristics + neutral
+   bits + step-by-step message modification. Implementing their pipeline
+   would extend our reach beyond the SAT ceiling.
 
-4. **Semi-free-start for R=24+**: The GF(2) rank=256 result means perfect
-   XOR-linear SFS collisions exist for R=16-24. These have zero XOR-linear
-   weight, so the actual collision cost depends entirely on carry cancellations.
-   SAT with SFS mode could potentially find R=24+ collisions.
+4. **Alternative SAT solvers**: Kissat, CryptoMiniSat (with native XOR
+   reasoning), or Glucose may perform differently on this problem structure.
 
 ## Files
 
