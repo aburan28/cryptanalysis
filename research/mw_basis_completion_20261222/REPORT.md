@@ -27,6 +27,21 @@ Every candidate is independently checked by the coordinate evaluator as `[d]G=Q`
 Implementation: `suite/src/cryptanalysis/mw_basis_completion.rs`, CLI `ca-icx mw-basis-completion`, and controls in
 `suite/tests/icx.rs`. Protocol and ten amendments are in this directory. `[pcc:unverified]`
 
+## Review-11 qualification binary provenance
+
+`review-10-qualification.log` opened with pre-CLI hash `22e73ac3…`, measured before `cargo test --release --test icx
+mw_basis_completion` linked the final CLI build. The affected panels then used SHA-256
+`710a72f3d4cc37c3ae7f69cdfdc80380a5e4c79f178565fd815f8bb0019dd539` and receipt BLAKE3
+`3dff6c4123d18e3cce67460c135045592ec4d160073e888393a0aa1c44d8efb9`. A probe independently confirmed that exact
+binding, so the scientific outcomes do not require rerunning. `[pcc:unverified]`
+
+The corrected `review-11-qualification.log` starts with `710a72f3…`, records 8/8 MW, 14/14 Xedni, 2/2 Hilbert and
+1/1 CLI passing, and ends with the actual final retained executable SHA-256
+`a9904f5b60c52eeb128bbea6946badb124827fee0efccd6d519d0168896a3675`. A fresh post-qualification probe on that
+executable returns receipt BLAKE3 `8b0f7d7c1e13288c0b84847dda70674ac9e3f2d2f85a915812bd82c48575df5f`.
+`BUILD-RECEIPT.md` preserves the complete command/build sequence and both final binaries.
+`[pcc:unverified]`
+
 ## Review-10 zero-budget correction and qualification
 
 The retained `review-09-tests.log` still records the original `7 passed; 1 failed` exact-RREF assertion. That file
@@ -244,7 +259,7 @@ basis solves, 13 reconstructions, 3,853 auxiliary-curve group operations, 4 LLL 
 
 `[pcc:unverified]` Original, corrected and review-07 reports are under `raw/development-p7*/`,
 `raw/frozen-p67*/`, including `development-p7-review-07-v2` and `frozen-p67-review-07-v2`; qualification logs are
-under `raw/qualification/`. All 84 artifact entries passed remote verification with zero problems. Reproduce the
+under `raw/qualification/`. All 89 artifact entries passed remote verification with zero problems. Reproduce the
 development arm with:
 
 ```sh

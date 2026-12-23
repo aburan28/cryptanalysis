@@ -21,6 +21,7 @@
   "review-07-tests.log": {"sha256": "96bf27f63c1e5de917b6e49df20c5773cf7d53171369d259e68e91b8994cc38d", "bytes": 7529},
   "review-09-tests.log": {"sha256": "823abd7527207e0800047a52c3a6c1208947265d927a55c34f14fa211ad4350c", "bytes": 8156},
   "review-10-qualification.log": {"sha256": "600218b8f0d71e4bcd3ebe9ad3af90e6784bb95c4ad05e42ec100178e0e6d439", "bytes": 7742},
-  "review-10-reproduction.log": {"sha256": "6c93ad19d87b41c95ee5a50084b5b209581471db2d0b4d5b87f3ef2897076e48", "bytes": 2370}
+  "review-10-reproduction.log": {"sha256": "6c93ad19d87b41c95ee5a50084b5b209581471db2d0b4d5b87f3ef2897076e48", "bytes": 2370},
+  "review-11-qualification.log": {"sha256": "8ea44d215fcc05ae00ffc06500e28fe7e61df02ede73a1678b4950bfd5dbb7dc", "bytes": 7847}
  }
 }
