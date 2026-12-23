@@ -1,5 +1,9 @@
 # Experiment Spec: LHW-PREPROCESSING-FRONTIER-20261223
 # Closing open_unexamined atlas lead LEAD-RHO-lhw-preprocessing-frontier (IDEA-20260930-79abd9)
+# Implementation Commit: 33e1aa48fe53c10bb449c41a4c16c712734218ec
+# Otto Audit Status: accept (score 6144, 4 entries, head sha256:8180d444849a5185f6d61566eb80c1e5f2d6ccd13e913a599fd045038e20e706) [pcc:unverified]
+# Lean 4 Verification: 26 theorems (0 sorry) in research/prime_field_lhw_preprocessing_frontier_20261223/lean/LhwPreprocFrontier.lean [pcc:unverified]
+# Empirical Verdict: NOT TRIGGERED (falsifier_triggered=false, 6144/6144 exact solves in 1.752s, min S*T/|U| = 1.017529 >= 0.50; randomized_perm_split_advice beats coppersmith_split_advice by 1.44x-10.30x at m=40, w in {5,6}, S=4096) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-LHW-PREPROC-FRONTIER-001
 version: 1
@@ -56,6 +60,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-lhw-preproc-frontier-20261223
+  commit: 33e1aa48fe53c10bb449c41a4c16c712734218ec
   frozen:
     - path: research/prime_field_lhw_preprocessing_frontier_20261223/PROTOCOL.md
       sha256: 29047142e77a494a1b8d66665e37f9d308f13df22fbfceaa998c3d1c5892503f
@@ -63,6 +68,10 @@ source:
       sha256: 694b5aac9c2a4c48e864bae986bd1973509b3ff871037ddea8ebed6e15462284
     - path: research/prime_field_lhw_preprocessing_frontier_20261223/SEEDS.json
       sha256: caaf36d03b54650761d9a620e69854a3d18193eaec75c28c7482963c285574a9
+    - path: research/prime_field_lhw_preprocessing_frontier_20261223/native/Cargo.toml
+      sha256: 9036afe57a35cdb46ca6b5bc2b449c698da2bec78bcfc2aa408329f0d12145cc
+    - path: research/prime_field_lhw_preprocessing_frontier_20261223/lean/LhwPreprocFrontier.lean
+      sha256: 7a52be9f7c000e50670236dfffa9639ffa965e1f1123fdd729f5adf8475be899
 paths:
   root: research/prime_field_lhw_preprocessing_frontier_20261223
   out: research/prime_field_lhw_preprocessing_frontier_20261223/results
