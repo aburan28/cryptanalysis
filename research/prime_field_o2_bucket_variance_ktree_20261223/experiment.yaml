@@ -1,0 +1,189 @@
+schema: crypto.experiment/v1
+id: EXP-PRIME-O2-BUCKET-VARIANCE-KTREE-001
+experiment_tag: PRIME-O2-BUCKET-VARIANCE-KTREE-20261223
+version: 1
+title: "O2 agreement-kernel relative bucket variance W across 13..20-bit prime-order curves (exact 64-bit NTT & 2M-pair jackknife calibration) and end-to-end 4-list Wagner k-tree ECDLP audit against BSGS and W=16 cycle-free Pollard rho"
+status: planned
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - wagner-k-tree
+  - o2-agreement-kernel
+  - relative-bucket-variance
+  - sum-compatible-filters
+  - quasigroup-combining
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-EXO-four-list-ktree-join
+  protocol: research/prime_field_o2_bucket_variance_ktree_20261223/PROTOCOL.md
+  predictions: research/prime_field_o2_bucket_variance_ktree_20261223/PREDICTIONS.md
+  seeds: research/prime_field_o2_bucket_variance_ktree_20261223/SEEDS.json
+  results: research/prime_field_o2_bucket_variance_ktree_20261223/REPORT.md
+  prior_evidence:
+    - research/lead_sweep_20261110/LEAD-EXO-four-list-ktree-join/RESULT.md
+    - research/prime_ic_lead_heatmap_20261114/leads.json
+question:
+  summary: >-
+    (1) Does the Stage-0 frozen calibration fixture E_0/F_{65539}: y^2 = x^3 + 11 (N = 65287, M = 40)
+    reproduce the exact H-ECDLP-2ade73 / KN-FIND-ffe1df agreement-kernel windows (M*delta in
+    [1.001, 1.004], G = M*max_c pi_c in [1.082, 1.086], SHA-256 null in [1.080, 1.084]), and across
+    the 24-curve 13..20-bit prime-order scaling ladder (M = round(p^{1/3}) and fixed M in {16, 32, 40, 64})
+    does the relative bucket variance W = sum_c q_c (pi_c/delta - 1)^2 of interval_x, residue_x, and
+    quad_char_signed_y satisfy SMALL-W (gamma_MW < 0, a_eff = 3*gamma_MW + 1/2 < 1/2) or LARGE-W?
+    (2) In an end-to-end 4-list Wagner k-tree ECDLP solver benchmark across 14, 16, 18, and 20 bits
+    (48 instances/prime = 192 verified solves), does coordinate-filtered wagner_4tree_interval_x pay
+    the unfiltered M-retry penalty (Work >= (2/G)*sqrt(M*N)) and lose decisively to W=16
+    Montgomery-batched cyclefree_pollard_rho while planted sum-compatible wagner_4tree_planted_dlog
+    achieves sub-rho O(N^{1/3}) / O(N^{5/12}) speedup?
+  questions:
+    - id: Q1
+      text: "On the H-ECDLP-2ade73 Stage-0 frozen fixture (p = 65539, a = 0, b = 11, N = 65287, M = 40), do exact N^2 whole-group evaluations reproduce M*delta in [1.001, 1.004], G in [1.082, 1.086] for interval_x and residue_x, and G in [1.080, 1.084] for sha256_str_x?"
+    - id: Q2
+      text: "Across 24 prime-order curves spanning 13..20 bits and M in {16, 32, 40, 64, round(p^{1/3})}, what are the exact population scaling exponents (alpha_M, beta_p), operating-point slopes (gamma_W, gamma_MW), and Weil-normalized exponents a_eff = 3*gamma_MW + 1/2 across the 6 filter arms and empirical quasigroup/MLE combiners?"
+    - id: Q3
+      text: "Across 192 end-to-end ECDLP instances (48/prime at 14b, 16b, 18b, 20b, 100% verified [k]G_0 = Q), what are the exact mean ops30, curve additions, rotation counts, and empirical exponents of wagner_4tree_interval_x, wagner_4tree_planted_dlog, bsgs_plain, and W=16 cyclefree_pollard_rho?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Stage-0 exact 64-bit NTT reproduces interval_x M*delta = 1.00231, G = 1.08409; residue_x M*delta = 1.00299, G = 1.08398; sha256_str_x G = 1.08207; and planted_dlog_interval_posctrl G = 20.01225 [pcc:unverified]."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "All covered public coordinate/character families follow combinatorial decay W = Theta(M/p) (alpha_M ~ +1.0, beta_p ~ -1.0, with x-even filters sitting at the 2(M-1)/N inversion-orbit floor), giving gamma_MW ~ -1/3 < 0 and a_eff in [-0.80, -0.20] < 0.50 (SMALL-W confirmed), while positive controls exceed nulls by >1000x on V_unif and >500x on W."
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: "wagner_4tree_planted_dlog achieves empirical ops30 slope in [0.30, 0.38] < 0.50 and beats W=16 cyclefree_pollard_rho at 18b and 20b, whereas wagner_4tree_interval_x pays the unfiltered retry penalty with ops30 slope ~1.00 and loses to W=16 cyclefree_pollard_rho by >500x at 20b."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-o2-bucket-variance-ktree-20261223
+  frozen:
+    - path: research/prime_field_o2_bucket_variance_ktree_20261223/PROTOCOL.md
+      sha256: 638fefdeadeb6dd990c95fb99053c404efc9c93a48f35db6012472bfa45fd443
+    - path: research/prime_field_o2_bucket_variance_ktree_20261223/PREDICTIONS.md
+      sha256: 87c0872458cd5b3af568da3cb936470aceec62ebdd39d61893f642d2c2f1d321
+    - path: research/prime_field_o2_bucket_variance_ktree_20261223/SEEDS.json
+      sha256: 83e722e8c11944a42461da70d7ca17fd41b0a33264d91bb168b4a82cc06ffbaf
+paths:
+  root: research/prime_field_o2_bucket_variance_ktree_20261223
+  out: research/prime_field_o2_bucket_variance_ktree_20261223/results
+matrix:
+  axes:
+    bits: [13, 14, 15, 16, 17, 18, 19, 20]
+    filter_arm:
+      - interval_x
+      - residue_x
+      - quad_char_signed_y
+      - sha_feistel_null
+      - marginal_shuffle_null
+      - planted_dlog_interval_posctrl
+    solver_arm:
+      - wagner_4tree_interval_x
+      - wagner_4tree_planted_dlog
+      - bsgs_plain
+      - cyclefree_pollard_rho_w16
+    stream: [A, A_prime]
+  id_template: "b{{bits}}-{{filter_arm}}-{{solver_arm}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_o2_bucket_variance_ktree_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_o2_bucket_variance_ktree_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_o2_bucket_variance_ktree_20261223/native/target/release/o2_bucket_variance_ktree
+      - --out
+      - research/prime_field_o2_bucket_variance_ktree_20261223/results/measurements.json
+    timeout_s: 60
+    outputs:
+      - research/prime_field_o2_bucket_variance_ktree_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.020
+metrics:
+  - id: stage0-interval-x-g
+    kind: derived
+    unit: ratio
+    description: "Selected-bucket gain G = M * max_{c,d} pi_c(d) of interval_x on the frozen Stage-0 fixture p=65539, M=40."
+    primary: true
+  - id: a-eff-interval-x
+    kind: derived
+    unit: exponent
+    description: "Weil-normalized operating-point exponent a_eff = 3 * gamma_MW + 1/2 of interval_x across 13..20 bits at M = round(p^{1/3})."
+    primary: true
+  - id: a-eff-residue-x
+    kind: derived
+    unit: exponent
+    description: "Weil-normalized operating-point exponent a_eff = 3 * gamma_MW + 1/2 of residue_x across 13..20 bits at M = round(p^{1/3})."
+    primary: true
+  - id: ktree-interval-x-vs-rho-20b-ratio
+    kind: derived
+    unit: ratio
+    description: "Ratio of mean ops30 of wagner_4tree_interval_x to W=16 cyclefree_pollard_rho across 48 verified 20-bit ECDLP instances."
+    primary: true
+  - id: ktree-planted-dlog-vs-rho-20b-ratio
+    kind: derived
+    unit: ratio
+    description: "Ratio of mean ops30 of wagner_4tree_planted_dlog to W=16 cyclefree_pollard_rho across 48 verified 20-bit ECDLP instances."
+    primary: true
+  - id: ktree-planted-dlog-ops30-slope
+    kind: derived
+    unit: exponent
+    description: "Empirical log-log ops30 exponent of wagner_4tree_planted_dlog across 14..20 bits."
+    primary: true
+outcome:
+  decision_rules:
+    - id: SMALL-W-CONFIRMED-KTREE-BARRIER-CLOSED
+      about: [Q1, Q2, Q3]
+      when: "stage0_windows_passed == true AND max(a_eff_interval_x, a_eff_residue_x, a_eff_quad_char) < 0.05 AND ci95_hi_a_eff < 0.50 AND posctrl_v_unif_ratio_20b > 100.0 AND posctrl_selective_w_ratio_20b > 50.0 AND ktree_interval_x_vs_rho_20b_ratio > 50.0 AND ktree_planted_dlog_vs_rho_20b_ratio < 1.0 AND ktree_planted_dlog_ops30_slope < 0.42"
+      verdict: "small-w-confirmed-barrier-closed (Stage-0 reproduces H-ECDLP-2ade73 digits; coordinate and character filters obey W = Theta(M/p) with gamma_MW ~ -1/3 < 0 and a_eff < 1/2 closing the Lemma-5 second-moment gap at level 1; coordinate-filtered 4-list Wagner k-tree pays the unfiltered retry penalty and loses to W=16 Pollard rho by >500x at 20b while planted sum-compatible dlog-interval achieves sub-rho O(N^{1/3}) speedup)"
+    - id: FALSIFIER-LARGE-W-OR-SUBRHO-COORDINATE-FILTER
+      about: [Q1, Q2, Q3]
+      when: "stage0_windows_passed == false OR max(a_eff_interval_x, a_eff_residue_x, a_eff_quad_char) >= 0.50 OR quasigroup_g_20b > 1.50 OR ktree_interval_x_vs_rho_20b_ratio <= 1.0"
+      verdict: "large-w-or-subrho-triggered (coordinate/character relative bucket variance fails SMALL-W decay or coordinate-filtered 4-tree matches/beats W=16 Pollard rho)"
+  invalidation:
+    - "Stage-0 fixture p=65539, M=40 misses any H-ECDLP-2ade73 reproduction window."
+    - "Any mismatch between 64-bit NTT and direct O(N^2) pair enumeration on 12b or 13b, or any Cauchy-Schwarz violation G > G_CS + 1e-12."
+    - "Any ECDLP recovery failure [k_rec]G_0 != Q across the 192 instances x 4 solvers."
+    - "Any sorry or non-standard axiom in lean/O2BucketVarianceKTree.lean."
+  censoring:
+    - "Total measurement suite runtime exceeding 60 s."
+reporting:
+  results_file: research/prime_field_o2_bucket_variance_ktree_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_o2_bucket_variance_ktree_20261223/results/measurements.json
+    - research/prime_field_o2_bucket_variance_ktree_20261223/REPORT.md
+    - research/prime_field_o2_bucket_variance_ktree_20261223/REPORT.svg
+    - research/prime_field_o2_bucket_variance_ktree_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
