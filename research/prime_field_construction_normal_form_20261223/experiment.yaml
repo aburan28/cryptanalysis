@@ -3,7 +3,7 @@ id: EXP-CONSTRUCTION-NORMAL-FORM-BIAS-001
 experiment_tag: CONSTRUCTION-NORMAL-FORM-BIAS-20261223
 version: 1
 title: "Decidable canonical normal-form quotienter NF(sys) across 64 prime-field ECDLP proposals (exact F_101 / F_257 fiber equivalence audit) and single-cell / narrow-window log-log exponent estimator bias & dynamic-range calibration across 8..28-bit primes"
-status: frozen
+status: completed
 owner: antigravity
 created: "2026-12-23"
 tags:
@@ -186,3 +186,50 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: MECHANISM-CONFIRMED-NF-QUOTIENT-AND-CALIBRATED-ESTIMATOR
+  falsifier_triggered: false
+  commit_1_freeze_sha: 5be1957b85aafc38b1b967381729ba986f89c52c
+  commit_2_implement_sha: e7fd67dcfc8e660b32424d8d947bab094b14e9d7
+  measurements_file: research/prime_field_construction_normal_form_20261223/results/measurements.json
+  measurements_sha256: 02d1d4e85636aca0108d3539f4e3e7a8c75fdd2a081dd9ee7a209b8c4f25f1fb
+  benchrec_record: benchmarks/records/20261223T0445Z-construction-normal-form-20261223.json
+  otto_ledger: research/prime_field_construction_normal_form_20261223/otto_lab/ledger.jsonl
+  otto_entries: 18
+  lean_theorems: 43
+  lean_sorry_count: 0
+  summary_metrics:
+    elapsed_s: 7.524
+    peak_rss_kb: 596552
+    part_a_raw_proposals: 64
+    part_a_canonical_normal_forms: 19
+    part_a_compression_ratio: 3.368421
+    part_a_fixtures: 16
+    part_a_native_evaluations: 1024
+    part_a_intra_fiber_pair_checks: 1408
+    part_a_intra_fiber_mismatches: 0
+    part_b_verified_real_rho_walks: "2816/2816"
+    part_b_total_scaling_series: 192
+    false_subrho_rate_additive_est_single_cell: 0.500000
+    false_subrho_rate_additive_est_narrow_ols_12_20: 0.750000
+    false_subrho_rate_additive_est_top_diff_24_28: 0.304688
+    false_subrho_rate_additive_est_aic_two_term_debiased: 0.000000
+    false_subrho_rate_all_est_aic_two_term_debiased: 0.000000
+    planted_040_recovery_est_aic_two_term_debiased: "32/32 (1.000000)"
+    pooled_rmse_est_single_cell: 0.110881
+    pooled_rmse_est_narrow_ols_12_20: 0.161466
+    pooled_rmse_est_top_diff_24_28: 0.071757
+    pooled_rmse_est_aic_two_term_debiased: 0.044745
+  note: >-
+    All 1,024 Part A finite-field evaluations and 2,816/2,816 Part B real Pollard-rho ECDLP walks
+    completed in 7.524 s (peak RSS 596,552 KiB) [pcc:unverified].
+    Mechanism confirmed (MECHANISM-CONFIRMED-NF-QUOTIENT-AND-CALIBRATED-ESTIMATOR, closing
+    LEAD-ICP-construction-normal-form): 5-pass decidable normal-form compiler NF(sys) compresses
+    64 prime-field proposals into K_nf = 19 canonical equivalence classes (3.3684x >= 2.50x) with
+    0 / 1,408 intra-fiber solution-set mismatches across F_101 and F_257; uncalibrated narrow-window
+    (75.00% FP, RMSE=0.1615) and single-cell (50.00% FP, RMSE=0.1109) estimators fail the 25%
+    specificity threshold on additive-overhead alpha >= 0.50 models, whereas AIC_c two-term
+    debiased estimation gated on >= 16x dynamic range and > 4 sigma bootstrap separation achieves
+    0.00% (0/160) false-sub-rho triggers, 100.00% (32/32) planted alpha=0.400 recovery, and
+    RMSE=0.0447 [pcc:unverified].

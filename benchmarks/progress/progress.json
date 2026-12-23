@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0445Z-construction-normal-form-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,167 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "false_subrho_rate_aic_two_term_debiased",
+      "points": [
+        {
+          "commit": "e7fd67dcfc8e",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 160,
+          "record": "20261223T0445Z-construction-normal-form-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-NF-QUOTIENT-AND-CALIBRATED-ESTIMATOR, closing LEAD-ICP-construction-normal-form): NF(sys) compresses 64 proposals -> 19 canonical classes (3.3684x, 0/1,408 F_101/F_257 fiber mismatches); uncalibrated narrow OLS (75.00% FP, RMSE=0.1615) and single-cell (50.00% FP, RMSE=0.1109) fail >25% specificity while gated AIC_c two-term debiased estimation achieves 0.00% (0/160) FP, 100.00% (32/32) planted alpha=0.400 recovery, and RMSE=0.0447 across 2,816 verified 8..28b Pollard-rho walks in 7.524 s [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-ecdlp-construction-normal-form-bias",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.75,
+      "latest": 0.75,
+      "latest_derived": {},
+      "metric": "false_subrho_rate_narrow_ols_12_20",
+      "points": [
+        {
+          "commit": "e7fd67dcfc8e",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 128,
+          "record": "20261223T0445Z-construction-normal-form-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-NF-QUOTIENT-AND-CALIBRATED-ESTIMATOR, closing LEAD-ICP-construction-normal-form): NF(sys) compresses 64 proposals -> 19 canonical classes (3.3684x, 0/1,408 F_101/F_257 fiber mismatches); uncalibrated narrow OLS (75.00% FP, RMSE=0.1615) and single-cell (50.00% FP, RMSE=0.1109) fail >25% specificity while gated AIC_c two-term debiased estimation achieves 0.00% (0/160) FP, 100.00% (32/32) planted alpha=0.400 recovery, and RMSE=0.0447 across 2,816 verified 8..28b Pollard-rho walks in 7.524 s [pcc:unverified]",
+          "value": 0.75
+        }
+      ],
+      "problem": "prime-ecdlp-construction-normal-form-bias",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.5,
+      "latest": 0.5,
+      "latest_derived": {},
+      "metric": "false_subrho_rate_single_cell_20b",
+      "points": [
+        {
+          "commit": "e7fd67dcfc8e",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 128,
+          "record": "20261223T0445Z-construction-normal-form-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-NF-QUOTIENT-AND-CALIBRATED-ESTIMATOR, closing LEAD-ICP-construction-normal-form): NF(sys) compresses 64 proposals -> 19 canonical classes (3.3684x, 0/1,408 F_101/F_257 fiber mismatches); uncalibrated narrow OLS (75.00% FP, RMSE=0.1615) and single-cell (50.00% FP, RMSE=0.1109) fail >25% specificity while gated AIC_c two-term debiased estimation achieves 0.00% (0/160) FP, 100.00% (32/32) planted alpha=0.400 recovery, and RMSE=0.0447 across 2,816 verified 8..28b Pollard-rho walks in 7.524 s [pcc:unverified]",
+          "value": 0.5
+        }
+      ],
+      "problem": "prime-ecdlp-construction-normal-form-bias",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 19.0,
+      "latest": 19.0,
+      "latest_derived": {},
+      "metric": "nf_canonical_classes_from_64",
+      "points": [
+        {
+          "commit": "e7fd67dcfc8e",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 64,
+          "record": "20261223T0445Z-construction-normal-form-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-NF-QUOTIENT-AND-CALIBRATED-ESTIMATOR, closing LEAD-ICP-construction-normal-form): NF(sys) compresses 64 proposals -> 19 canonical classes (3.3684x, 0/1,408 F_101/F_257 fiber mismatches); uncalibrated narrow OLS (75.00% FP, RMSE=0.1615) and single-cell (50.00% FP, RMSE=0.1109) fail >25% specificity while gated AIC_c two-term debiased estimation achieves 0.00% (0/160) FP, 100.00% (32/32) planted alpha=0.400 recovery, and RMSE=0.0447 across 2,816 verified 8..28b Pollard-rho walks in 7.524 s [pcc:unverified]",
+          "value": 19.0
+        }
+      ],
+      "problem": "prime-ecdlp-construction-normal-form-bias",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "nf_intra_fiber_mismatches",
+      "points": [
+        {
+          "commit": "e7fd67dcfc8e",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 1408,
+          "record": "20261223T0445Z-construction-normal-form-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-NF-QUOTIENT-AND-CALIBRATED-ESTIMATOR, closing LEAD-ICP-construction-normal-form): NF(sys) compresses 64 proposals -> 19 canonical classes (3.3684x, 0/1,408 F_101/F_257 fiber mismatches); uncalibrated narrow OLS (75.00% FP, RMSE=0.1615) and single-cell (50.00% FP, RMSE=0.1109) fail >25% specificity while gated AIC_c two-term debiased estimation achieves 0.00% (0/160) FP, 100.00% (32/32) planted alpha=0.400 recovery, and RMSE=0.0447 across 2,816 verified 8..28b Pollard-rho walks in 7.524 s [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-ecdlp-construction-normal-form-bias",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.044745,
+      "latest": 0.044745,
+      "latest_derived": {},
+      "metric": "pooled_rmse_aic_two_term_debiased",
+      "points": [
+        {
+          "commit": "e7fd67dcfc8e",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 192,
+          "record": "20261223T0445Z-construction-normal-form-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-NF-QUOTIENT-AND-CALIBRATED-ESTIMATOR, closing LEAD-ICP-construction-normal-form): NF(sys) compresses 64 proposals -> 19 canonical classes (3.3684x, 0/1,408 F_101/F_257 fiber mismatches); uncalibrated narrow OLS (75.00% FP, RMSE=0.1615) and single-cell (50.00% FP, RMSE=0.1109) fail >25% specificity while gated AIC_c two-term debiased estimation achieves 0.00% (0/160) FP, 100.00% (32/32) planted alpha=0.400 recovery, and RMSE=0.0447 across 2,816 verified 8..28b Pollard-rho walks in 7.524 s [pcc:unverified]",
+          "value": 0.044745
+        }
+      ],
+      "problem": "prime-ecdlp-construction-normal-form-bias",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 7.524,
+      "latest": 7.524,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "e7fd67dcfc8e",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 3840,
+          "record": "20261223T0445Z-construction-normal-form-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-NF-QUOTIENT-AND-CALIBRATED-ESTIMATOR, closing LEAD-ICP-construction-normal-form): NF(sys) compresses 64 proposals -> 19 canonical classes (3.3684x, 0/1,408 F_101/F_257 fiber mismatches); uncalibrated narrow OLS (75.00% FP, RMSE=0.1615) and single-cell (50.00% FP, RMSE=0.1109) fail >25% specificity while gated AIC_c two-term debiased estimation achieves 0.00% (0/160) FP, 100.00% (32/32) planted alpha=0.400 recovery, and RMSE=0.0447 across 2,816 verified 8..28b Pollard-rho walks in 7.524 s [pcc:unverified]",
+          "value": 7.524
+        }
+      ],
+      "problem": "prime-ecdlp-construction-normal-form-bias",
+      "unit": "wall_s"
     },
     {
       "better": "lower",
