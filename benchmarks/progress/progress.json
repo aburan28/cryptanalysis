@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0336Z-prime-class-group-ray-bridge",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,148 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 72813.31,
+      "latest": 72813.31,
+      "latest_derived": {
+        "value_over_reference": 2.234196
+      },
+      "metric": "crater_d59_20b_ops30",
+      "points": [
+        {
+          "commit": "a6e2482e2de1",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 2.234196
+          },
+          "n": null,
+          "record": "20261223T0336Z-prime-class-group-ray-bridge",
+          "reference": 32590.38,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "CLASS-GROUP-RAY-FIBER-BRIDGE-20261223 OBSTRUCTION_CONFIRMED: planted cofactor-2 CHM 10240/10240 (100%), prime-order CHM (+1,+1,+1) 15360/15360, Z/p^2 Z E_1 collapse 68320/68320, max prime-order MI sigma 3.2323 (<=3.5, 0/66 F1 triggers), 384/384 cold blind crater_bridged_rho 1.609x-2.234x ops30 vs cyclefree_pollard_rho at 18-20 bits [pcc:unverified]",
+          "value": 72813.31
+        }
+      ],
+      "problem": "prime_class_group_ray_bridge",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 1.609468,
+      "latest": 1.609468,
+      "latest_derived": {},
+      "metric": "crater_min_ops30_ratio_18_20",
+      "points": [
+        {
+          "commit": "a6e2482e2de1",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0336Z-prime-class-group-ray-bridge",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLASS-GROUP-RAY-FIBER-BRIDGE-20261223 OBSTRUCTION_CONFIRMED: planted cofactor-2 CHM 10240/10240 (100%), prime-order CHM (+1,+1,+1) 15360/15360, Z/p^2 Z E_1 collapse 68320/68320, max prime-order MI sigma 3.2323 (<=3.5, 0/66 F1 triggers), 384/384 cold blind crater_bridged_rho 1.609x-2.234x ops30 vs cyclefree_pollard_rho at 18-20 bits [pcc:unverified]",
+          "value": 1.609468
+        }
+      ],
+      "problem": "prime_class_group_ray_bridge",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 3.232262,
+      "latest": 3.232262,
+      "latest_derived": {},
+      "metric": "max_prime_order_mi_sigma",
+      "points": [
+        {
+          "commit": "a6e2482e2de1",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0336Z-prime-class-group-ray-bridge",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLASS-GROUP-RAY-FIBER-BRIDGE-20261223 OBSTRUCTION_CONFIRMED: planted cofactor-2 CHM 10240/10240 (100%), prime-order CHM (+1,+1,+1) 15360/15360, Z/p^2 Z E_1 collapse 68320/68320, max prime-order MI sigma 3.2323 (<=3.5, 0/66 F1 triggers), 384/384 cold blind crater_bridged_rho 1.609x-2.234x ops30 vs cyclefree_pollard_rho at 18-20 bits [pcc:unverified]",
+          "value": 3.232262
+        }
+      ],
+      "problem": "prime_class_group_ray_bridge",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "padic_e1_collapse_rate",
+      "points": [
+        {
+          "commit": "a6e2482e2de1",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0336Z-prime-class-group-ray-bridge",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLASS-GROUP-RAY-FIBER-BRIDGE-20261223 OBSTRUCTION_CONFIRMED: planted cofactor-2 CHM 10240/10240 (100%), prime-order CHM (+1,+1,+1) 15360/15360, Z/p^2 Z E_1 collapse 68320/68320, max prime-order MI sigma 3.2323 (<=3.5, 0/66 F1 triggers), 384/384 cold blind crater_bridged_rho 1.609x-2.234x ops30 vs cyclefree_pollard_rho at 18-20 bits [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime_class_group_ray_bridge",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "planted_cofactor2_accuracy",
+      "points": [
+        {
+          "commit": "a6e2482e2de1",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0336Z-prime-class-group-ray-bridge",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLASS-GROUP-RAY-FIBER-BRIDGE-20261223 OBSTRUCTION_CONFIRMED: planted cofactor-2 CHM 10240/10240 (100%), prime-order CHM (+1,+1,+1) 15360/15360, Z/p^2 Z E_1 collapse 68320/68320, max prime-order MI sigma 3.2323 (<=3.5, 0/66 F1 triggers), 384/384 cold blind crater_bridged_rho 1.609x-2.234x ops30 vs cyclefree_pollard_rho at 18-20 bits [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime_class_group_ray_bridge",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 15.629,
+      "latest": 15.629,
+      "latest_derived": {},
+      "metric": "total_wall_s",
+      "points": [
+        {
+          "commit": "a6e2482e2de1",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0336Z-prime-class-group-ray-bridge",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLASS-GROUP-RAY-FIBER-BRIDGE-20261223 OBSTRUCTION_CONFIRMED: planted cofactor-2 CHM 10240/10240 (100%), prime-order CHM (+1,+1,+1) 15360/15360, Z/p^2 Z E_1 collapse 68320/68320, max prime-order MI sigma 3.2323 (<=3.5, 0/66 F1 triggers), 384/384 cold blind crater_bridged_rho 1.609x-2.234x ops30 vs cyclefree_pollard_rho at 18-20 bits [pcc:unverified]",
+          "value": 15.629
+        }
+      ],
+      "problem": "prime_class_group_ray_bridge",
+      "unit": "wall_s"
     },
     {
       "better": "neutral",

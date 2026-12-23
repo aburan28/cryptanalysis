@@ -228,4 +228,29 @@ agent:
     open_pr: allowed
   escalate_on: [gate_failed, step_failed, spec_drift, any_error]
   instructions: >-
-    Frozen protocol commit prior to Rust/Lean implementation and empirical measurement.
+    Measured on clean commit a6e2482e2de1393bc91cb5a8b1bca85dcfa59ca6 [pcc:unverified]:
+    verdict=OBSTRUCTION_CONFIRMED, falsifier_fired=false (falsifier_f1_fired=false,
+    falsifier_f2_fired=false), controls_all_passed=true (planted cofactor-2 CHM 10240/10240,
+    prime-order CHM (+1,+1,+1) 15360/15360, Z/p^2 Z E_1 collapse 68320/68320, Greenberg 1-jet
+    shift invariance 68344/68344, crater loop linearity 480/480, k=1 Tate self-pairing 64/64
+    at p=197887, r=59), max_pooled_sigma=3.232262 (range [-1.733322, +3.232262] across 66 cells),
+    max_abs_delta_mi_bits=0.053073, odd_half_denom_pos_rate=0.497201, dlp_all_verified=true
+    (384/384 crater_bridged_rho and 384/384 cyclefree_pollard_rho), min_ops30_ratio_18_20=1.609468
+    (up to 2.234197x at 20b), min_wall_ratio_18_20=1.638469 (up to 2.157989x at 20b),
+    total_wall_s=15.629000 [pcc:unverified].
+
+# Measured Results Summary (machine-readable mirror of results/measurements.json) [pcc:unverified]:
+# results:
+#   verdict: OBSTRUCTION_CONFIRMED
+#   falsifier_fired: false
+#   controls_all_passed: true
+#   planted_cofactor2_accuracy: 1.000000
+#   padic_e1_collapse_rate: 1.000000
+#   max_pooled_sigma: 3.232262
+#   min_pooled_sigma: -1.733322
+#   odd_half_denom_pos_rate: 0.497201
+#   min_ops30_ratio_18_20: 1.609468
+#   max_ops30_ratio_18_20: 2.234197
+#   min_wall_ratio_18_20: 1.638469
+#   max_wall_ratio_18_20: 2.157989
+#   total_wall_s: 15.629000
