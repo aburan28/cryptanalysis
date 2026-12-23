@@ -1,0 +1,50 @@
+{
+  "schema": "translation-compression.seeds/v1",
+  "study_id": "translation-compression-20261223",
+  "master_seed_hex": "2026122300000000000000000000000000000000000000000000000000000000000010",
+  "seed_width_bits": 256,
+  "encoding": "lowercase hexadecimal, most-significant byte first",
+  "child_derivation": "SHA-256(UTF-8('translation-compression-20261223/v1') || 0x00 || UTF-8(logical_stream_name) || 0x00 || UTF-8(master_seed_hex)); interpret bytes 0..8 as big-endian u64",
+  "prng": {
+    "name": "Rng64 xorshift64star",
+    "implementation": "suite/src/cryptanalysis/coordinate_search.rs",
+    "initialization": "Rng64::new(child_u64): state = child_u64 * 0x9E3779B97F4A7C15 mod 2^64, bitwise OR 1",
+    "output": "xorshift64* as frozen in the cited Rust source; below(n) = next_u64() mod n",
+    "replays": "same logical stream and draw index; scheduling does not affect draws"
+  },
+  "streams": [
+    {
+      "name": "toy-199/random-permutation/0",
+      "purpose": "Fisher-Yates null permutation on the 199-point coordinate basis",
+      "shared_with": "none"
+    },
+    {
+      "name": "toy-199/random-permutation/1",
+      "purpose": "independent Fisher-Yates null permutation on the 199-point coordinate basis",
+      "shared_with": "none"
+    },
+    {
+      "name": "toy-10039/target/0",
+      "purpose": "fixture-only scalar d = 1 + Rng64.below(10038); solver receives only Q coordinates",
+      "shared_with": "none"
+    },
+    {
+      "name": "toy-10039/target/1",
+      "purpose": "fixture-only scalar d = 1 + Rng64.below(10038); solver receives only Q coordinates",
+      "shared_with": "none"
+    },
+    {
+      "name": "toy-10039/target/2",
+      "purpose": "fixture-only scalar d = 1 + Rng64.below(10038); solver receives only Q coordinates",
+      "shared_with": "none"
+    },
+    {
+      "name": "toy-10039/target/3",
+      "purpose": "fixture-only scalar d = 1 + Rng64.below(10038); solver receives only Q coordinates",
+      "shared_with": "none"
+    }
+  ],
+  "pairing": "candidate, wrong-d null, and independent replay use the same public E, G, Q coordinates; random-permutation nulls use independent streams",
+  "custody": "scalar d exists only in fixture construction and expected-outcome comparison. The PublicInstance and all candidate/certificate/extractor APIs contain E, G, Q coordinates and r only.",
+  "replay": "bitwise equality of canonical mathematical JSON after deleting the software provenance object and output paths; wall time is not measured"
+}
