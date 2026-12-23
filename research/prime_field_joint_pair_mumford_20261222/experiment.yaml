@@ -1,0 +1,177 @@
+schema: crypto.experiment/v1
+id: EXP-JOINT-PAIR-MUMFORD-PROJECTION-001
+experiment_tag: JOINT-PAIR-MUMFORD-PROJECTION-20261222
+atlas_lead: LEAD-EXO-split-jacobian-projection
+version: 1
+title: "Joint-pair Mumford encoding (G, Q) -> D_{G,Q} and same-field (2,2) self/twist-glued E x E / E x E^d projected smoothness vs m=5 IC and Pollard rho"
+status: draft
+owner: antigravity
+created: "2026-12-22"
+tags:
+  - prime-field-ecdlp
+  - split-jacobian-projection
+  - joint-pair-mumford
+  - self-gluing
+  - twist-gluing
+  - cantor-arithmetic
+links:
+  protocol: research/prime_field_joint_pair_mumford_20261222/PROTOCOL.md
+  results: research/prime_field_joint_pair_mumford_20261222/REPORT.md
+  prs:
+    - isogeny-labs/cryptanalysis#3387
+question:
+  summary: >-
+    Closing exotic lead LEAD-EXO-split-jacobian-projection over prime fields F_p (16..20 bits):
+    (1) Does non-isogenous joint-pair Mumford encoding (P_1, P_2) -> D(P_1, P_2) = (u(x), v(x))
+    on an interpolating or fixed genus-2 quintic C : y^2 = f_5(x) over F_p preserve any Cantor
+    homomorphic relation or leak > 0 bits of mutual information (> 3.0 sigma correlation) on
+    x = log_G(Q)? (2) When an ordinary curve E/F_p is (2,2)-glued with itself (E x E ~ Jac(C_self))
+    or its quadratic twist (E x E^d ~ Jac(C_twist)), does joint (P_1, P_2) Mumford projection
+    achieve >= 2.0x smoothness boost over random degree-2 F_p[X] polynomials and beat
+    cyclefree_pollard_rho across 18..20 bits?
+  questions:
+    - id: Q1
+      text: "Does non-isogenous joint-pair Mumford Cantor transport on C_{G,Q} or C_{aux} induce any surviving E(F_p) linear relation or exhibit > 3.0 sigma correlation / non-zero excess MI with x = log_G(Q)?"
+    - id: Q2
+      text: "Does planted homomorphic genus-2 Cantor DLP [x]D_0 = D_target achieve 100% blind recovery across matched 16, 18, 20-bit prime-order genus-2 Jacobians?"
+    - id: Q3
+      text: "Does diagonal or asymmetric joint-pair (2,2) self-gluing (E x E) or twist-gluing (E x E^d) achieve >= 2.0x projected Mumford smoothness boost over uniform degree-2 F_p[X] polynomials and beat cyclefree_pollard_rho at 18..20 bits?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "0/4096 Cantor homomorphism matches, 0 surviving E(F_p) linear relations, max |z| <= 3.0 sigma, and ~0.00 bits excess mutual information over permutation null across 16..20 bits."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Planted homomorphic genus-2 Cantor control recovers 24/24 (100.0%) blind targets [x]_{Cantor} D_0 == D_target across 16, 18, 20-bit prime-order Jacobians."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Diagonal and asymmetric (2,2) self-gluing and twist-gluing match random degree-2 F_p[X] smoothness (~1.0x boost, < 2.0x), scale super-sqrt(p) (slope > 0.75), and remain > 400x slower than cyclefree_pollard_rho at 18..20 bits."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-joint-pair-mumford-20261222
+  frozen:
+    - path: research/prime_field_joint_pair_mumford_20261222/PROTOCOL.md
+    - path: research/prime_field_joint_pair_mumford_20261222/PREDICTIONS.md
+    - path: research/prime_field_joint_pair_mumford_20261222/SEEDS.json
+paths:
+  root: research/prime_field_joint_pair_mumford_20261222
+  out: research/prime_field_joint_pair_mumford_20261222/results
+matrix:
+  axes:
+    curve: [c16, c18, c19, c20]
+    arm: [self_glued_g2, twist_glued_g2, ec_m5_ic, cyclefree_pollard_rho]
+    stream: [A, Ap]
+  id_template: "{{curve}}-{{arm}}-{{stream}}"
+steps:
+  - id: test_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_joint_pair_mumford_20261222/native/Cargo.toml]
+    timeout_s: 120
+  - id: lean_proof
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_joint_pair_mumford_20261222/lean, build]
+    timeout_s: 120
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [test_and_clippy, lean_proof]
+    argv:
+      - research/prime_field_joint_pair_mumford_20261222/native/target/release/joint_pair_mumford
+      - --out
+      - research/prime_field_joint_pair_mumford_20261222/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_joint_pair_mumford_20261222/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.05
+metrics:
+  - id: exact-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of blind ECDLP solves returning x with [x]G == Q (required 1.000 across all 128 ECDLP solves, plus 1.000 across 24 planted genus-2 Cantor solves)."
+    primary: true
+  - id: max-noniso-corr-sigma
+    kind: derived
+    unit: sigma
+    description: "Maximum standardized |z|-score correlation between x = log_G(Q) and non-isogenous joint-pair Mumford Cantor transport across 16..20 bits."
+    primary: true
+  - id: max-noniso-excess-mi-bits
+    kind: derived
+    unit: bits
+    description: "Maximum excess mutual information (bits above matched permutation null) between x = log_G(Q) and Cantor-transported joint-pair Mumford divisors."
+    primary: false
+  - id: max-smoothness-boost-vs-rand-deg2
+    kind: derived
+    unit: ratio
+    description: "Maximum ratio of empirical projected Mumford smoothness (diagonal self-gluing, asymmetric self-gluing, twist-gluing) to uniform random degree-2 F_p[X] splitting probability."
+    primary: true
+  - id: mean-ops30
+    kind: counted
+    unit: ops30
+    description: "Mean charged field operations (fp_mul + fr_mul + fp_sqr + 30*(fp_inv + fr_inv)) per cold blind solve."
+    primary: true
+  - id: mean-wall-ns
+    kind: timing
+    unit: ns
+    description: "Mean cold wall-clock nanoseconds per blind solve."
+    primary: true
+  - id: local-slope-18-20
+    kind: derived
+    unit: exponent
+    description: "Local log-log scaling exponent d log(pooled_mean_ops30) / d log(p) from p=262139 (18b) to p=1048573 (20b)."
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-NONISO-MUMFORD-LEAKAGE
+      about: [Q1]
+      when: "max_noniso_corr_sigma > 3.0 OR noniso_surviving_ec_relations > 0"
+      verdict: "falsified (non-isogenous joint-pair Mumford Cantor transport leaks discrete-log information)"
+    - id: FALSIFIER-GLUED-SMOOTHNESS-SUBRHO
+      about: [Q3]
+      when: "max_smoothness_boost_vs_rand_deg2 >= 2.0 AND (self_glued_g2 or twist_glued_g2 beats cyclefree_pollard_rho in cold ops30 AND wall ns/solve across 18..20 bits)"
+      verdict: "falsified (glued split-Jacobian joint-pair projection achieves >=2x smoothness boost and beats Pollard rho)"
+    - id: OBSTRUCTION-CONFIRMED
+      about: [Q1, Q2, Q3]
+      when: "exact_recovery_rate == 1.0 (128/128 ECDLP + 24/24 planted genus-2 Cantor control) AND neither FALSIFIER-NONISO-MUMFORD-LEAKAGE nor FALSIFIER-GLUED-SMOOTHNESS-SUBRHO triggers"
+      verdict: "obstruction-confirmed (LEAD-EXO-split-jacobian-projection closed: non-isogenous joint-pair Cantor scrambles to 0-homomorphism uniform null; self/twist-glued joint-pair projection stays at ~1.0x random degree-2 smoothness Theta(k^2/p^2) and scales Omega(p) >> O(sqrt(p)))"
+  invalidation:
+    - "Any blind ECDLP solve failing [x]G == Q or planted genus-2 solve failing [x]_{Cantor} D_0 == D_target."
+    - "Any non-zero sorry or non-standard axiom in lean/JointPairMumfordProjection.lean."
+  censoring:
+    - "Wall-clock timeout > 90 s on Stream A + Stream A' run."
+reporting:
+  results_file: research/prime_field_joint_pair_mumford_20261222/REPORT.md
+  required_artifacts:
+    - research/prime_field_joint_pair_mumford_20261222/results/measurements.json
+    - research/prime_field_joint_pair_mumford_20261222/REPORT.md
+    - research/prime_field_joint_pair_mumford_20261222/REPORT.svg
+    - research/prime_field_joint_pair_mumford_20261222/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: pending_measurement
+  note: "Populated in Commit 3 after frozen Commit 1 and Commit 2 implementation."
