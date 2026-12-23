@@ -2428,6 +2428,33 @@ mod tests {
             per_z * (1u64 << 34) as f64);
     }
 
+    /// BENCHMARK: two-hub (ell=1 with top digit axis) evaluator on the real
+    /// field at the N = 2^40+1 shape (hub 2^34, digit 63): measures the
+    /// per-(hub, digit)-tuple cost and extrapolates to the full radix (2^16
+    /// hub values x 63 digit values, ignored; `-- --ignored --nocapture`).
+    #[test]
+    #[ignore]
+    fn ell1x_real_scale_bench() {
+        let irr = IrreduciblePoly::deg_131();
+        let ctx = F2Ctx { irr: &irr, m: 131 };
+        let bases: Vec<F2mElement> = (2u8..5u8)
+            .map(|b| F2mElement::from_biguint(&BigUint::from(b), 131))
+            .collect();
+        let hub_small: u64 = 1 << 16;
+        let digit: u64 = 63;
+        let term = synthetic_ell1x_term(hub_small, digit, 4, 2, 512, true);
+        let forms = unit_forms(&term);
+        let coeffs = ell1x_term_coefficients(ctx, &term, &forms, &bases, hub_small, digit)
+            .unwrap();
+        let t0 = std::time::Instant::now();
+        let _s = ell1x_box_sum_factored_f2m(ctx, &coeffs, hub_small, digit);
+        let el = t0.elapsed().as_secs_f64();
+        let per_pair = el / (hub_small * digit) as f64;
+        println!("ell1x eval: 2^16 hub x 63 digit in {el:.2}s = {per_pair:.2} us/(z,y); extrapolated 2^34 x 63 = {:.0}s single-thread per term, {:.0}s on 64 threads",
+            per_pair * (1u64 << 34) as f64 * digit as f64,
+            per_pair * (1u64 << 34) as f64 * digit as f64 / 64.0);
+    }
+
     /// The factored ell=1 evaluator must reproduce the verified factorized
     /// evaluator on a synthetic ell=1-structure term (box volume
     /// 8*4*4*2*512 = 131072, one coupled component).  The huge axis (length
