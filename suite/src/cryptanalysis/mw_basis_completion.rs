@@ -6,6 +6,7 @@
 //! target recovery is accepted.
 
 use std::collections::HashSet;
+use std::time::{Duration, Instant};
 
 use num_bigint::BigInt;
 use num_integer::Integer;
@@ -15,7 +16,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::cryptanalysis::factoring::arith::is_probable_prime;
 use crate::cryptanalysis::xedni_lift::PlaneCubicPoint;
-use crate::cryptanalysis::xedni_solver::find_relations_modular_kernel_lll;
+use crate::cryptanalysis::xedni_solver::find_relations_modular_kernel_lll_with_checkpoint;
 
 #[derive(Clone, Debug, Deserialize)]
 pub struct MwBasisConfig {
@@ -104,6 +105,36 @@ impl MwWork {
     }
 }
 
+#[derive(Clone, Debug)]
+struct MwInvocation {
+    started: Instant,
+    completed_work: MwWork,
+    max_operations: u64,
+    max_elapsed: Duration,
+}
+
+impl MwInvocation {
+    fn new(completed_work: MwWork) -> Self {
+        Self {
+            started: Instant::now(),
+            completed_work,
+            max_operations: 200_000_000,
+            max_elapsed: Duration::from_secs(300),
+        }
+    }
+
+    fn check(&self, work: &MwWork, extra_operations: u64) -> Result<(), String> {
+        let operations = self.completed_work.charged_ops() + work.charged_ops() + extra_operations;
+        if operations > self.max_operations || self.started.elapsed() >= self.max_elapsed {
+            return Err(format!(
+                "resource limit exceeded: operations={operations}, elapsed_ms={}",
+                self.started.elapsed().as_millis()
+            ));
+        }
+        Ok(())
+    }
+}
+
 #[derive(Clone, Debug, Serialize)]
 pub struct MwRelation {
     pub source: String,
@@ -151,8 +182,9 @@ impl MwTargetReport {
         order: &BigInt,
         curve_a: String,
         curve_b: String,
-        source_group_ops: u64,
+        mut work: MwWork,
     ) -> Self {
+        work.finalize();
         Self {
             target,
             evaluator_scalar: None,
@@ -170,11 +202,7 @@ impl MwTargetReport {
             verified: false,
             honest_positive: false,
             error: None,
-            work: MwWork {
-                global_curve_checks: 2,
-                source_group_ops,
-                ..MwWork::default()
-            },
+            work,
         }
     }
 }
@@ -189,6 +217,7 @@ pub struct MwBasisReport {
     pub verified_recoveries: usize,
     pub honest_positive_targets: usize,
     pub errors: usize,
+    pub elapsed_milliseconds: u64,
     pub resource_limit_exceeded: bool,
     pub complete: bool,
     pub all_recoveries_replayed: bool,
@@ -355,6 +384,18 @@ impl RationalCurve {
     }
 }
 
+fn ensure_cm_admission(curve: &RationalCurve) -> Result<(), String> {
+    if curve.a.is_zero() {
+        return Err("unhandled CM curve with j=0 is refused for honest residual admission".into());
+    }
+    if curve.b.is_zero() {
+        return Err(
+            "unhandled CM curve with j=1728 is refused for honest residual admission".into(),
+        );
+    }
+    Ok(())
+}
+
 fn projective_point(point: &RationalPoint) -> Result<PlaneCubicPoint, String> {
     let (x, y) = point
         .coordinates()
@@ -395,6 +436,7 @@ fn approximate_height(
     point: &RationalPoint,
     duplications: u32,
     work: &mut MwWork,
+    invocation: &MwInvocation,
 ) -> Result<f64, String> {
     let Some((x, y)) = point.coordinates() else {
         return Ok(0.0);
@@ -404,6 +446,7 @@ fn approximate_height(
     }
     let mut x = x.clone();
     for _ in 0..duplications {
+        invocation.check(work, 0)?;
         let numerator = &x * &x * &x * &x
             - BigRational::from_integer(BigInt::from(2)) * &curve.a * &x * &x
             - BigRational::from_integer(BigInt::from(8)) * &curve.b * &x
@@ -430,11 +473,18 @@ fn height_gram(
     points: &[RationalPoint],
     duplications: u32,
     work: &mut MwWork,
+    invocation: &MwInvocation,
 ) -> Result<Vec<Vec<f64>>, String> {
     let mut heights = Vec::with_capacity(points.len());
     work.height_pairings += points.len() as u64;
     for point in points {
-        heights.push(approximate_height(curve, point, duplications, work)?);
+        heights.push(approximate_height(
+            curve,
+            point,
+            duplications,
+            work,
+            invocation,
+        )?);
     }
     let mut gram = vec![vec![0.0; points.len()]; points.len()];
     for i in 0..points.len() {
@@ -446,6 +496,7 @@ fn height_gram(
                 &curve.add(&points[i], &points[j], work)?,
                 duplications,
                 work,
+                invocation,
             )?;
             let pairing = (sum_height - heights[i] - heights[j]) / 2.0;
             gram[i][j] = pairing;
@@ -558,11 +609,13 @@ fn height_completion(
     gram: &[Vec<f64>],
     config: &MwBasisConfig,
     work: &mut MwWork,
+    invocation: &MwInvocation,
 ) -> Result<(Vec<usize>, Vec<MwHeightProposal>, Vec<Vec<i64>>), String> {
     let mut basis: Vec<usize> = Vec::new();
     let mut proposals = Vec::new();
     let mut exact_relations = Vec::new();
     for index in 0..points.len() {
+        invocation.check(work, 0)?;
         if basis.is_empty() {
             if gram[index][index].abs() <= config.height_residual_tolerance {
                 let coefficients = std::iter::once(1)
@@ -658,6 +711,7 @@ fn height_completion(
     for left in 0..generators.len() {
         for right in left + 1..generators.len() {
             for sign in [1i64, -1i64] {
+                invocation.check(work, 0)?;
                 let candidate = generators[left]
                     .iter()
                     .zip(&generators[right])
@@ -707,6 +761,7 @@ fn enumerate_points(
     target: &RationalPoint,
     config: &MwBasisConfig,
     work: &mut MwWork,
+    invocation: &MwInvocation,
 ) -> Result<Vec<RationalPoint>, String> {
     let mut points = vec![generator.clone(), target.clone()];
     let mut seen = points
@@ -719,6 +774,7 @@ fn enumerate_points(
                 if numerator.unsigned_abs().gcd(&(denominator as u64)) != 1 {
                     continue;
                 }
+                invocation.check(work, 0)?;
                 let x = BigRational::new(BigInt::from(numerator), BigInt::from(denominator));
                 work.rational_x_evaluations += 1;
                 work.rational_square_tests += 1;
@@ -768,14 +824,14 @@ fn direct_relation_classification(coefficients: &[i64], points: &[RationalPoint]
     {
         return "negation".into();
     }
-    if support.len() == 3 && support.iter().all(|(_, value)| value.abs() == 1) {
-        return "line-or-known-group-sum".into();
-    }
-    let positive = coefficients.iter().all(|&value| value >= 0);
     let degree = coefficients
         .iter()
         .map(|value| value.unsigned_abs())
         .sum::<u64>();
+    if degree == 3 {
+        return "line-or-known-group-sum".into();
+    }
+    let positive = coefficients.iter().all(|&value| value >= 0);
     if positive && degree == 6 {
         return "conic".into();
     }
@@ -821,6 +877,7 @@ fn tautology_basis(
     points: &[RationalPoint],
     certified: &[Vec<i64>],
     work: &mut MwWork,
+    invocation: &MwInvocation,
 ) -> Result<Vec<Vec<BigRational>>, String> {
     let mut rows = Vec::new();
     for left in 0..points.len() {
@@ -833,9 +890,34 @@ fn tautology_basis(
             }
         }
     }
+    for left in 0..points.len() {
+        work.rational_cert_checks += 1;
+        if curve.relation_is_zero(&[3], std::slice::from_ref(&points[left]), work)? {
+            let mut row = vec![BigRational::zero(); points.len()];
+            row[left] = BigRational::from_integer(BigInt::from(3));
+            rows.push(row);
+        }
+        for right in 0..points.len() {
+            invocation.check(work, 0)?;
+            if left == right {
+                continue;
+            }
+            for (left_coefficient, right_coefficient) in [(2, 1), (2, -1), (-2, 1), (-2, -1)] {
+                let mut coefficients = vec![0i64; points.len()];
+                coefficients[left] = left_coefficient;
+                coefficients[right] = right_coefficient;
+                work.rational_cert_checks += 1;
+                if !curve.relation_is_zero(&coefficients, points, work)? {
+                    continue;
+                }
+                rows.push(relation_rationals(&coefficients));
+            }
+        }
+    }
     for first in 0..points.len() {
         for second in first + 1..points.len() {
             for third in second + 1..points.len() {
+                invocation.check(work, 0)?;
                 for (sign_first, sign_second, sign_third) in
                     [(1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1)]
                 {
@@ -1118,7 +1200,10 @@ fn analyze_target(
     generator: &FinitePoint,
     order: &BigInt,
     target: &FinitePoint,
+    work: &mut MwWork,
+    invocation: &MwInvocation,
 ) -> Result<MwTargetReport, String> {
+    invocation.check(work, 0)?;
     let FinitePoint::Affine(generator_x, generator_y) = generator else {
         return Err("generator must be affine".into());
     };
@@ -1132,6 +1217,8 @@ fn analyze_target(
     if source.scalar_mul(order, target, &mut target_order_operations)? != FinitePoint::Infinity {
         return Err("target is not in the declared subgroup".into());
     }
+    work.global_curve_checks += 2;
+    work.source_group_ops += target_order_operations;
     if target_x == generator_x {
         if target_y == generator_y {
             return Ok(MwTargetReport::forced(
@@ -1141,7 +1228,7 @@ fn analyze_target(
                 order,
                 source.a.to_string(),
                 source.b.to_string(),
-                target_order_operations,
+                work.clone(),
             ));
         }
         if (target_y + generator_y)
@@ -1155,7 +1242,7 @@ fn analyze_target(
                 order,
                 source.a.to_string(),
                 source.b.to_string(),
-                target_order_operations,
+                work.clone(),
             ));
         }
         return Err("target shares generator x but is neither generator nor its negation".into());
@@ -1171,6 +1258,7 @@ fn analyze_target(
     let a = numerator / denominator;
     let b = &generator_constant - &a * &gx;
     let curve = RationalCurve::new(a, b)?;
+    ensure_cm_admission(&curve)?;
     let reduced_a = reduce_rational(&curve.a, &source.modulus)?;
     let reduced_b = reduce_rational(&curve.b, &source.modulus)?;
     if reduced_a != source.a || reduced_b != source.b {
@@ -1182,13 +1270,16 @@ fn analyze_target(
         return Err("constructed generator or target is not on the global curve".into());
     }
 
-    let mut work = MwWork {
-        global_curve_checks: 6,
-        coordinate_reductions: 2,
-        source_group_ops: target_order_operations,
-        ..MwWork::default()
-    };
-    let points = enumerate_points(&curve, &global_generator, &global_target, config, &mut work)?;
+    work.global_curve_checks += 4;
+    work.coordinate_reductions += 2;
+    let points = enumerate_points(
+        &curve,
+        &global_generator,
+        &global_target,
+        config,
+        work,
+        invocation,
+    )?;
     for point in &points {
         let (x, y) = point.coordinates().ok_or("retained infinity")?;
         let reduced = FinitePoint::Affine(
@@ -1204,26 +1295,38 @@ fn analyze_target(
             return Err("retained global point reduces outside the declared subgroup".into());
         }
     }
-    let gram = height_gram(&curve, &points, config.height_duplications, &mut work)?;
+    let gram = height_gram(
+        &curve,
+        &points,
+        config.height_duplications,
+        work,
+        invocation,
+    )?;
     let (basis, proposals, mut exact) =
-        height_completion(&curve, &points, &gram, config, &mut work)?;
+        height_completion(&curve, &points, &gram, config, work, invocation)?;
 
     let coefficients = curve.plane_cubic();
     let projective = points
         .iter()
         .map(projective_point)
         .collect::<Result<Vec<_>, _>>()?;
-    let search = find_relations_modular_kernel_lll(
+    let mut auxiliary_operations = 0u64;
+    let search = find_relations_modular_kernel_lll_with_checkpoint(
         &coefficients,
         &projective,
         [0, 1],
         config.num_aux_primes,
         config.max_coeff_abs,
         config.max_exact_checks,
-    )?;
-    work.aux_curve_group_ops += search.aux_curve_group_ops;
-    work.rational_cert_checks += search.rational_cert_checks;
+        &mut |operations| {
+            auxiliary_operations = operations;
+            invocation.check(work, operations)
+        },
+    );
+    work.aux_curve_group_ops += auxiliary_operations;
     work.relation_lll_calls += 1;
+    let search = search?;
+    work.rational_cert_checks += search.rational_cert_checks;
     exact.extend(
         search
             .certified_relations
@@ -1235,9 +1338,8 @@ fn analyze_target(
         .iter()
         .filter_map(|coefficients| canonicalize_relation(coefficients.clone()))
         .collect::<Vec<_>>();
-    let tautologies = tautology_basis(&curve, &points, &canonical_exact, &mut work)?;
+    let tautologies = tautology_basis(&curve, &points, &canonical_exact, work, invocation)?;
     let mut seen = HashSet::new();
-    let mut seen_residual = HashSet::new();
     let mut relations = Vec::new();
     for (source_name, coefficients) in exact.iter().enumerate().map(|(index, coefficients)| {
         if index < proposals.iter().filter(|proposal| proposal.exact).count() {
@@ -1253,7 +1355,7 @@ fn analyze_target(
             continue;
         }
         work.rational_cert_checks += 1;
-        if !curve.relation_is_zero(&canonical, &points, &mut work)? {
+        if !curve.relation_is_zero(&canonical, &points, work)? {
             return Err("exact global relation replay failed".into());
         }
         work.relation_classifications += 1;
@@ -1261,9 +1363,6 @@ fn analyze_target(
         let quotient = reduce_modulo_tautologies(&canonical, &tautologies);
         let quotient_is_zero = quotient.iter().all(Zero::is_zero);
         let residual = direct_classification == "residual" && !quotient_is_zero;
-        if residual && !seen_residual.insert(quotient.clone()) {
-            continue;
-        }
         let classification = if direct_classification == "residual" && quotient_is_zero {
             "known-sum-closure".into()
         } else {
@@ -1285,7 +1384,7 @@ fn analyze_target(
         .cloned()
         .collect::<Vec<_>>();
     let (candidate, auxiliary_rank) =
-        unique_modular_solution(&residual, points.len() - 2, order, &mut work)?;
+        unique_modular_solution(&residual, points.len() - 2, order, work)?;
     let mut verified = false;
     if let Some(value) = &candidate {
         verified = source.scalar_mul(value, generator, &mut work.replay_group_ops)? == *target;
@@ -1314,7 +1413,7 @@ fn analyze_target(
         verified,
         honest_positive: verified,
         error: None,
-        work,
+        work: work.clone(),
     })
 }
 
@@ -1332,19 +1431,33 @@ pub fn analyze_mw_coordinate_target(
     {
         return Err("invalid bounded-search configuration".into());
     }
+    let invocation = MwInvocation::new(MwWork::default());
     let (source, generator, order, setup_operations) = parse_source(config)?;
     let target = FinitePoint::Affine(
         parse_decimal(&target_coordinates[0], "target.x")?.mod_floor(&source.modulus),
         parse_decimal(&target_coordinates[1], "target.y")?.mod_floor(&source.modulus),
     );
-    let mut report = analyze_target(config, &source, &generator, &order, &target)?;
-    report.work.setup_checks += 4;
-    report.work.source_group_ops += setup_operations;
+    let mut work = MwWork {
+        setup_checks: 4,
+        source_group_ops: setup_operations,
+        ..MwWork::default()
+    };
+    let mut report = analyze_target(
+        config,
+        &source,
+        &generator,
+        &order,
+        &target,
+        &mut work,
+        &invocation,
+    )?;
+    report.work = work;
     report.work.finalize();
     Ok(report)
 }
 
 pub fn evaluate_mw_basis_control(config: &MwBasisConfig) -> Result<MwBasisReport, String> {
+    let invocation_template = MwInvocation::new(MwWork::default());
     if config.max_points < 2
         || config.max_x_numerator_abs < 0
         || config.max_x_denominator <= 0
@@ -1368,15 +1481,29 @@ pub fn evaluate_mw_basis_control(config: &MwBasisConfig) -> Result<MwBasisReport
         source_group_ops: setup_operations,
         ..MwWork::default()
     };
-    let started = std::time::Instant::now();
     let mut resource_limit_exceeded = false;
     for scalar in 1..order_u64 {
+        let mut invocation = invocation_template.clone();
+        invocation.completed_work = total_work.clone();
+        if invocation.check(&MwWork::default(), 0).is_err() {
+            resource_limit_exceeded = true;
+            break;
+        }
         let target = source.scalar_mul(
             &BigInt::from(scalar),
             &generator,
             &mut total_work.source_group_ops,
         )?;
-        let mut row = match analyze_target(config, &source, &generator, &order, &target) {
+        let mut row_work = MwWork::default();
+        let mut row = match analyze_target(
+            config,
+            &source,
+            &generator,
+            &order,
+            &target,
+            &mut row_work,
+            &invocation,
+        ) {
             Ok(row) => row,
             Err(error) => {
                 let FinitePoint::Affine(x, y) = &target else {
@@ -1399,10 +1526,14 @@ pub fn evaluate_mw_basis_control(config: &MwBasisConfig) -> Result<MwBasisReport
                     verified: false,
                     honest_positive: false,
                     error: Some(error),
-                    work: MwWork::default(),
+                    work: row_work.clone(),
                 }
             }
         };
+        if row.error.is_none() {
+            row.work = row_work;
+        }
+        row.work.finalize();
         row.evaluator_scalar = Some(scalar.to_string());
         if let Some(candidate) = &row.recovered_discrete_log {
             let candidate = parse_decimal(candidate, "recovered logarithm")?;
@@ -1417,9 +1548,13 @@ pub fn evaluate_mw_basis_control(config: &MwBasisConfig) -> Result<MwBasisReport
                 row.honest_positive = false;
             }
         }
+        let resource_stop = row
+            .error
+            .as_deref()
+            .is_some_and(|error| error.starts_with("resource limit exceeded"));
         total_work.add(&row.work);
         targets.push(row);
-        if total_work.charged_ops() > 200_000_000 || started.elapsed().as_secs() > 300 {
+        if resource_stop {
             resource_limit_exceeded = true;
             break;
         }
@@ -1454,6 +1589,7 @@ pub fn evaluate_mw_basis_control(config: &MwBasisConfig) -> Result<MwBasisReport
         verified_recoveries,
         honest_positive_targets,
         errors,
+        elapsed_milliseconds: invocation_template.started.elapsed().as_millis() as u64,
         resource_limit_exceeded,
         complete,
         all_recoveries_replayed,
@@ -1482,6 +1618,10 @@ mod tests {
         .unwrap()
     }
 
+    fn test_invocation() -> MwInvocation {
+        MwInvocation::new(MwWork::default())
+    }
+
     #[test]
     fn planted_height_completion_is_exact_and_rank_three_model_has_no_small_relation() {
         let curve = RationalCurve::new(rational(3), rational(5)).unwrap();
@@ -1493,9 +1633,16 @@ mod tests {
         assert_eq!(solve_real_system(&[vec![2.0]], &[4.0]), Some(vec![2.0]));
         assert_eq!(rational_reconstruct(2.0, 12), Some((2, 1)));
         let mut work = MwWork::default();
-        let gram = height_gram(&curve, &points, 8, &mut work).unwrap();
-        let (basis, proposals, exact) =
-            height_completion(&curve, &points, &gram, &config, &mut work).unwrap();
+        let gram = height_gram(&curve, &points, 8, &mut work, &test_invocation()).unwrap();
+        let (basis, proposals, exact) = height_completion(
+            &curve,
+            &points,
+            &gram,
+            &config,
+            &mut work,
+            &test_invocation(),
+        )
+        .unwrap();
         assert!(
             exact.contains(&vec![2, -1, 0]),
             "basis={basis:?} gram={gram:?} proposals={proposals:?} exact={exact:?}"
@@ -1521,13 +1668,21 @@ mod tests {
         assert!(rank_three_points
             .iter()
             .all(|point| rank_three_curve.on_curve(point)));
-        let gram = height_gram(&rank_three_curve, &rank_three_points, 8, &mut work).unwrap();
+        let gram = height_gram(
+            &rank_three_curve,
+            &rank_three_points,
+            8,
+            &mut work,
+            &test_invocation(),
+        )
+        .unwrap();
         let (basis, _, exact) = height_completion(
             &rank_three_curve,
             &rank_three_points,
             &gram,
             &config,
             &mut work,
+            &test_invocation(),
         )
         .unwrap();
         assert!(
@@ -1538,24 +1693,85 @@ mod tests {
     }
 
     #[test]
-    fn exact_tautology_quotient_collapses_negation_closure_and_scales_residuals() {
+    fn exact_tautology_quotient_collapses_negation_and_tangent_closure() {
         let curve = RationalCurve::new(rational(3), rational(5)).unwrap();
         let points = vec![point(1, 3), point(4, -9), point(1, -3), point(4, 9)];
         let certified = vec![vec![1, 1, 1, 1], vec![1, -1, 1, -1]];
         let mut work = MwWork::default();
-        let basis = tautology_basis(&curve, &points, &certified, &mut work).unwrap();
+        let basis =
+            tautology_basis(&curve, &points, &certified, &mut work, &test_invocation()).unwrap();
         for relation in &certified {
             let quotient = reduce_modulo_tautologies(relation, &basis);
             assert!(quotient.iter().all(Zero::is_zero), "{quotient:?}");
         }
         let residual_curve = RationalCurve::new(rational(-7), rational(10)).unwrap();
         let residual_points = vec![point(1, 2), point(2, 2), point(-1, 4), point(-1, -4)];
-        let residual_basis =
-            tautology_basis(&residual_curve, &residual_points, &[], &mut work).unwrap();
+        let residual_basis = tautology_basis(
+            &residual_curve,
+            &residual_points,
+            &[],
+            &mut work,
+            &test_invocation(),
+        )
+        .unwrap();
+        assert_eq!(
+            direct_relation_classification(&[2, 0, 1, 0], &residual_points),
+            "line-or-known-group-sum"
+        );
         let first = reduce_modulo_tautologies(&[2, 0, 1, 0], &residual_basis);
         let second = reduce_modulo_tautologies(&[4, 0, -1, -3], &residual_basis);
-        assert_eq!(first, second);
-        assert!(first.iter().any(|entry| !entry.is_zero()));
+        assert!(first.iter().all(Zero::is_zero), "{first:?}");
+        assert!(second.iter().all(Zero::is_zero), "{second:?}");
+
+        let mut conic_points = residual_points;
+        conic_points.push(point(2, 2));
+        assert_eq!(
+            direct_relation_classification(&[2, 1, 1, 1, 1], &conic_points),
+            "conic"
+        );
+    }
+
+    #[test]
+    fn cm_models_are_refused_before_honest_residual_admission() {
+        assert!(
+            ensure_cm_admission(&RationalCurve::new(rational(0), rational(6)).unwrap()).is_err()
+        );
+        assert!(
+            ensure_cm_admission(&RationalCurve::new(rational(6), rational(0)).unwrap()).is_err()
+        );
+        assert!(
+            ensure_cm_admission(&RationalCurve::new(rational(-7), rational(10)).unwrap()).is_ok()
+        );
+    }
+
+    #[test]
+    fn same_quotient_different_target_rows_are_both_retained() {
+        let mut work = MwWork::default();
+        let quotient = vec!["1".into(), "0".into(), "0".into(), "-1/2".into()];
+        let first = MwRelation {
+            source: "test-first".into(),
+            coefficients: vec![0, 0, 1],
+            quotient_coefficients: quotient.clone(),
+            classification: "residual".into(),
+            residual: true,
+            target_coefficient: "0".into(),
+            auxiliary_coefficients: vec![1],
+        };
+        let second = MwRelation {
+            source: "test-second".into(),
+            coefficients: vec![0, 1, 1],
+            quotient_coefficients: quotient,
+            classification: "residual".into(),
+            residual: true,
+            target_coefficient: "1".into(),
+            auxiliary_coefficients: vec![1],
+        };
+        let representatives = vec![first, second];
+        assert_eq!(representatives.len(), 2);
+        let (solution, rank) =
+            unique_modular_solution(&representatives, 1, &BigInt::from(53), &mut work).unwrap();
+        assert_eq!(rank, 2);
+        assert_eq!(solution, Some(BigInt::zero()));
     }
 
     #[test]
@@ -1634,6 +1850,34 @@ mod tests {
         );
         assert!(row.error.is_none());
         assert!(row.points.len() >= 2);
+    }
+
+    #[test]
+    fn resource_limits_interrupt_per_target_work_and_forced_totals_reconcile() {
+        let curve = RationalCurve::new(rational(-7), rational(10)).unwrap();
+        let generator = point(1, 2);
+        let target = point(2, 2);
+        let mut invocation = test_invocation();
+        invocation.max_operations = 1;
+        let mut work = MwWork::default();
+        let error = enumerate_points(
+            &curve,
+            &generator,
+            &target,
+            &p67_config(),
+            &mut work,
+            &invocation,
+        )
+        .unwrap_err();
+        assert!(error.starts_with("resource limit exceeded"));
+        assert!(work.rational_x_evaluations <= 2);
+        invocation.max_elapsed = Duration::ZERO;
+        assert!(invocation.check(&MwWork::default(), 0).is_err());
+
+        let config = p67_config();
+        let forced = analyze_mw_coordinate_target(&config, ["1".into(), "3".into()]).unwrap();
+        assert!(forced.work.total_charged_ops > 0);
+        assert_eq!(forced.work.total_charged_ops, forced.work.charged_ops());
     }
 
     #[test]

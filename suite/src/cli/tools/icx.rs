@@ -629,6 +629,11 @@ fn mw_basis_completion_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
         "status": "complete",
         "scope": "bounded exact global-relation control with coordinate-only targets and full auxiliary-log rank; no general-recovery or performance claim",
         "input": args.input,
+        "receipt": {
+            "invocation": format!("ca-icx mw-basis-completion --input {} --json", args.input.display()),
+            "binary_blake3": super::ic::binary_hash(),
+            "source_commit": super::ic::git_commit(),
+        },
         "result": report,
     }))
 }

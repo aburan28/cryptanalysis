@@ -634,6 +634,7 @@ fn single_prime_relation_kernel(
     curve: &ModPlaneCubic,
     points_mod_q: &[[u64; 3]],
     ops_counter: &mut u64,
+    checkpoint: &mut dyn FnMut(u64) -> Result<(), String>,
 ) -> Option<(Vec<Vec<BigInt>>, u64)> {
     let r = points_mod_q.len();
     let max_order = hasse_max_order(curve.q);
@@ -650,6 +651,7 @@ fn single_prime_relation_kernel(
         let mut m = 1u64;
         let mut multiples: Vec<[u64; 3]> = vec![curve.origin];
         while !coords_of.contains_key(&cur) {
+            checkpoint(*ops_counter).ok()?;
             multiples.push(cur);
             cur = curve.add(cur, qk)?;
             *ops_counter += 1;
@@ -672,6 +674,7 @@ fn single_prime_relation_kernel(
                 let t_pt = multiples[t];
                 let t_big = BigInt::from(t);
                 for &base_pt in &prev_elements {
+                    checkpoint(*ops_counter).ok()?;
                     let sum_pt = if base_pt == curve.origin {
                         t_pt
                     } else {
@@ -845,6 +848,26 @@ pub fn find_relations_modular_kernel_lll(
     max_coeff_abs: i64,
     max_exact_checks: usize,
 ) -> Result<ModularKernelRelationSearch, String> {
+    find_relations_modular_kernel_lll_with_checkpoint(
+        coefficients,
+        points,
+        origin_pair,
+        num_aux_primes,
+        max_coeff_abs,
+        max_exact_checks,
+        &mut |_| Ok(()),
+    )
+}
+
+pub fn find_relations_modular_kernel_lll_with_checkpoint(
+    coefficients: &[BigInt],
+    points: &[PlaneCubicPoint],
+    origin_pair: [usize; 2],
+    num_aux_primes: usize,
+    max_coeff_abs: i64,
+    max_exact_checks: usize,
+    checkpoint: &mut dyn FnMut(u64) -> Result<(), String>,
+) -> Result<ModularKernelRelationSearch, String> {
     let r = points.len();
     if r < 2 {
         return Err("need at least 2 points for relation search".into());
@@ -865,6 +888,7 @@ pub fn find_relations_modular_kernel_lll(
     let mut lattice: Option<Vec<Vec<BigInt>>> = None;
 
     for &q in AUX_PRIMES {
+        checkpoint(aux_ops)?;
         if used_primes.len() >= num_aux_primes {
             break;
         }
@@ -882,7 +906,7 @@ pub fn find_relations_modular_kernel_lll(
             continue;
         };
         let Some((kern_q, sub_ord)) =
-            single_prime_relation_kernel(&mod_cubic, &pts_q, &mut aux_ops)
+            single_prime_relation_kernel(&mod_cubic, &pts_q, &mut aux_ops, checkpoint)
         else {
             continue;
         };
@@ -892,12 +916,15 @@ pub fn find_relations_modular_kernel_lll(
         });
         used_primes.push(q);
         subgroup_orders.push(sub_ord);
+        checkpoint(aux_ops)?;
     }
 
     let Some(mut basis) = lattice else {
         return Err("failed to find any good auxiliary prime for modular kernel".into());
     };
+    checkpoint(aux_ops)?;
     lll_reduce_hp(&mut basis, 0.99).map_err(str::to_string)?;
+    checkpoint(aux_ops)?;
 
     // Collect short primitive candidate vectors from the LLL-reduced basis and pairwise sums/diffs.
     let mut candidates: Vec<Vec<i64>> = Vec::new();
@@ -962,6 +989,7 @@ pub fn find_relations_modular_kernel_lll(
     let mut exact_checks = 0u64;
     let mut certified = Vec::new();
     for cand in candidates {
+        checkpoint(aux_ops)?;
         if exact_checks as usize >= max_exact_checks {
             break;
         }
