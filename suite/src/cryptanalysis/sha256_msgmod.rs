@@ -1931,10 +1931,14 @@ fn sha256_one_step(t: usize, a_prev: [u32; 4], e_prev: [u32; 4], w: u32) -> (u32
 }
 
 fn collision_dist_r(r: usize, msg1: &[u32; 16], msg2: &[u32; 16]) -> u32 {
+    collision_dist_r_iv(r, msg1, msg2, &IV)
+}
+
+fn collision_dist_r_iv(r: usize, msg1: &[u32; 16], msg2: &[u32; 16], iv: &[u32; 8]) -> u32 {
     let w1 = expand(msg1, r);
     let w2 = expand(msg2, r);
-    let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
-    let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+    let mut a1 = [iv[0], iv[1], iv[2], iv[3]];
+    let mut e1 = [iv[4], iv[5], iv[6], iv[7]];
     let mut a2 = a1;
     let mut e2 = e1;
     let mut a1_v = Vec::with_capacity(r);
@@ -2484,6 +2488,11 @@ fn greedy_diff_search(
         eprintln!("  Frozen words: {:?}", frozen_words);
     }
 
+    // SFS=1 — semi-free-start: randomize IV for each trial
+    let sfs = std::env::var("SFS").ok().map(|s| s == "1").unwrap_or(false);
+    if sfs { eprintln!("  Semi-free-start: randomizing IV"); }
+    let mut best_iv = IV;
+
     while trials < max_trials && start.elapsed() < time_limit {
         let mut msg1 = [0u32; 16];
         for w in &mut msg1 { *w = rng.r#gen(); }
@@ -2493,8 +2502,14 @@ fn greedy_diff_search(
         let inject_step = forced_inject.unwrap_or((trials as usize) % 16);
         let inject_bit = forced_bit.unwrap_or(31);
 
-        let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
-        let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+        let iv_use = if sfs {
+            [rng.r#gen(), rng.r#gen(), rng.r#gen(), rng.r#gen(),
+             rng.r#gen(), rng.r#gen(), rng.r#gen(), rng.r#gen()]
+        } else {
+            IV
+        };
+        let mut a1 = [iv_use[0], iv_use[1], iv_use[2], iv_use[3]];
+        let mut e1 = [iv_use[4], iv_use[5], iv_use[6], iv_use[7]];
         let mut a2 = a1;
         let mut e2 = e1;
 
@@ -2552,24 +2567,30 @@ fn greedy_diff_search(
         }
 
         // Evaluate collision distance (runs expansion steps)
-        let dist = collision_dist_r(r, &msg1, &msg2);
+        let dist = collision_dist_r_iv(r, &msg1, &msg2, &iv_use);
         dist_sum += dist as u64;
 
         if dist < best_dist {
             best_dist = dist;
             best_msg1 = msg1;
             best_msg2 = msg2;
+            if sfs { best_iv = iv_use; }
             if trials < 100 || dist < 40 {
                 eprintln!("    trial {trials}: dist={dist}");
             }
             if dist == 0 {
-                return json!({
+                let mut result = json!({
                     "status": "COLLISION",
                     "r": r, "trials": trials,
                     "time_s": start.elapsed().as_secs_f64(),
                     "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
                     "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
                 });
+                if sfs {
+                    result["iv"] = json!(iv_use.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>());
+                    result["sfs"] = json!(true);
+                }
+                return result;
             }
         }
         trials += 1;
@@ -2578,8 +2599,9 @@ fn greedy_diff_search(
     // Per-step analysis of best pair
     let w1 = expand(&best_msg1, r);
     let w2 = expand(&best_msg2, r);
-    let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
-    let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+    let iv_for_analysis = if sfs { best_iv } else { IV };
+    let mut a1 = [iv_for_analysis[0], iv_for_analysis[1], iv_for_analysis[2], iv_for_analysis[3]];
+    let mut e1 = [iv_for_analysis[4], iv_for_analysis[5], iv_for_analysis[6], iv_for_analysis[7]];
     let mut a2 = a1; let mut e2 = e1;
     let mut step_diffs = Vec::new();
     let mut active_words = 0u32;
@@ -3694,6 +3716,134 @@ fn expaware_greedy_search(
         "exp_weight": exp_weight,
         "inject_step": inject_step, "inject_bit": inject_bit,
         "step_analysis": step_analysis,
+        "time_s": start.elapsed().as_secs_f64(),
+    })
+}
+
+/// Targeted expansion cancellation with message filtering.
+///
+/// For R=19 with bit-0 injection at step 3:
+///   ΔW[18] = ΔW[11]_add + σ₀_add_diff(msg1[3])
+/// σ₀_add_diff takes only 4 values (each ~25%):
+///   0x02004000 (hw=2), 0x01ffc000 (hw=11), 0xfdffc000 (hw=17), 0xfe004000 (hw=8)
+/// For the case σ₀_add_diff = 0xfdffc000, cancellation needs ΔW[11] = 0x02004000 (hw=2).
+/// This filters messages to that 25% and forces ΔW[11] = target at step 11.
+fn targeted_expcancel_search(
+    r: usize,
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut best_dist = u32::MAX;
+    let mut best_msg1 = [0u32; 16];
+    let mut best_msg2 = [0u32; 16];
+    let mut trials = 0u64;
+    let mut filtered_count = 0u64;
+
+    let inject_step = std::env::var("INJECT_STEP")
+        .ok().and_then(|s| s.parse().ok()).unwrap_or(3usize);
+    let inject_bit = std::env::var("INJECT_BIT")
+        .ok().and_then(|s| s.parse().ok()).unwrap_or(0u32);
+
+    eprintln!("  inject_step={inject_step}, inject_bit={inject_bit}");
+    eprintln!("  Filtering to 25% of messages where cancellation is cheap (hw=2)");
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+
+        // Filter: check if σ₀ additive diff for this msg1[inject_step] is cheap
+        let m1_inject = msg1[inject_step];
+        let m2_inject = m1_inject ^ (1u32 << inject_bit);
+        let s0_m1 = small_sigma0(m1_inject);
+        let s0_m2 = small_sigma0(m2_inject);
+        let sigma0_add_diff = s0_m2.wrapping_sub(s0_m1);
+        let target_dw11 = 0u32.wrapping_sub(sigma0_add_diff);
+        let target_hw = target_dw11.count_ones();
+
+        // Only proceed if target is cheap (hw ≤ 4)
+        if target_hw > 4 {
+            filtered_count += 1;
+            trials += 1;
+            continue;
+        }
+
+        let mut msg2 = msg1;
+        msg2[inject_step] = m2_inject;
+
+        let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+        let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+        let mut a2 = a1;
+        let mut e2 = e1;
+
+        for t in 0..16.min(r) {
+            let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+
+            if t == inject_step {
+                // Already set
+            } else if a1 == a2 && e1 == e2 {
+                msg2[t] = msg1[t];
+            } else if t == 11 && r >= 19 {
+                // Force ΔW[11] = target_dw11 (additive) for expansion cancellation
+                msg2[t] = msg1[t].wrapping_add(target_dw11);
+            } else {
+                // Standard greedy 3-way correction
+                let mut best_w2 = msg1[t];
+                let mut best_hw = u32::MAX;
+                {
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_hw { best_hw = hw; best_w2 = msg1[t]; }
+                }
+                {
+                    let (_, e2n_unc) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let de = e2n_unc.wrapping_sub(e1n);
+                    let w2 = msg1[t].wrapping_sub(de);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_hw { best_hw = hw; best_w2 = w2; }
+                }
+                {
+                    let (a2n_unc, _) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let da = a2n_unc.wrapping_sub(a1n);
+                    let w2 = msg1[t].wrapping_sub(da);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_hw { best_hw = hw; best_w2 = w2; }
+                }
+                msg2[t] = best_w2;
+            }
+
+            let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2[t]);
+            a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+            a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+        }
+
+        let dist = collision_dist_r(r, &msg1, &msg2);
+
+        if dist < best_dist {
+            best_dist = dist;
+            best_msg1 = msg1;
+            best_msg2 = msg2;
+            eprintln!("    trial {trials}: dist={dist} (target_dw11={target_dw11:#010x}, hw={target_hw})");
+            if dist == 0 {
+                return json!({
+                    "status": "COLLISION", "r": r,
+                    "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "time_s": start.elapsed().as_secs_f64(),
+                    "trials": trials, "filtered": filtered_count,
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    json!({
+        "r": r, "best_dist": best_dist, "trials": trials,
+        "filtered": filtered_count,
         "time_s": start.elapsed().as_secs_f64(),
     })
 }
@@ -5520,6 +5670,17 @@ pub fn run_cli(args: &Sha2MsgModArgs) -> Result<Value> {
             eprintln!("R={r} Monte Carlo additive trail search, samples/candidate={samples}");
             let result = mc_additive_trail_search(r, samples, args.seed, time_limit);
             eprintln!("  best dist={}", result["best_mean_dist"]);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "targeted-expcancel" => {
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(10_000_000u64);
+            eprintln!("R={r} Targeted expansion cancellation, max {max_trials} trials");
+            let result = targeted_expcancel_search(r, max_trials, args.seed, time_limit);
             if let Some(ref path) = args.output {
                 std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
                     .map_err(|e| e.to_string())?;
