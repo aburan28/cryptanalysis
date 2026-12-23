@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0118Z-humbert-g5-2lp-gttd-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11464,6 +11464,137 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 249205615.0,
+      "latest": 249205615.0,
+      "latest_derived": {},
+      "metric": "cyclefree_pollard_rho_q1327_mean_ops30",
+      "points": [
+        {
+          "commit": "c21ec507329b",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 2,
+          "record": "20261223T0118Z-humbert-g5-2lp-gttd-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "70/70 blind F_{q^4} ECDLP solves verified under 2|B U L|/sqrt(r) <= 0.0322 < 0.45: GTTD 2LP closes 4.00..47.50 pure balanced cycles/solve, cuts ops30 by 49.42% over 1LP 2-core, achieves OLS slope 0.0359/0.0809 in log(r), and beats cyclefree_pollard_rho at q=1327 (0.9039x); strict conjunctive falsifier FALSIFIED due to cofactor-12 blip 4.761x->5.060x at q=619->907; zero transfer to prime-field E(F_p) [pcc:unverified]",
+          "value": 249205615.0
+        }
+      ],
+      "problem": "quartic-ecdlp-humbert-g5",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 143170999.0,
+      "latest": 143170999.0,
+      "latest_derived": {
+        "value_over_reference": 0.57451
+      },
+      "metric": "humbert_0lp_full_q1327_mean_ops30",
+      "points": [
+        {
+          "commit": "c21ec507329b",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 0.57451
+          },
+          "n": 2,
+          "record": "20261223T0118Z-humbert-g5-2lp-gttd-20261222",
+          "reference": 249205615.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "70/70 blind F_{q^4} ECDLP solves verified under 2|B U L|/sqrt(r) <= 0.0322 < 0.45: GTTD 2LP closes 4.00..47.50 pure balanced cycles/solve, cuts ops30 by 49.42% over 1LP 2-core, achieves OLS slope 0.0359/0.0809 in log(r), and beats cyclefree_pollard_rho at q=1327 (0.9039x); strict conjunctive falsifier FALSIFIED due to cofactor-12 blip 4.761x->5.060x at q=619->907; zero transfer to prime-field E(F_p) [pcc:unverified]",
+          "value": 143170999.0
+        }
+      ],
+      "problem": "quartic-ecdlp-humbert-g5",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 10595782415.0,
+      "latest": 10595782415.0,
+      "latest_derived": {
+        "value_over_reference": 42.518233
+      },
+      "metric": "humbert_0lp_q1327_mean_ops30",
+      "points": [
+        {
+          "commit": "c21ec507329b",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 42.518233
+          },
+          "n": 2,
+          "record": "20261223T0118Z-humbert-g5-2lp-gttd-20261222",
+          "reference": 249205615.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "70/70 blind F_{q^4} ECDLP solves verified under 2|B U L|/sqrt(r) <= 0.0322 < 0.45: GTTD 2LP closes 4.00..47.50 pure balanced cycles/solve, cuts ops30 by 49.42% over 1LP 2-core, achieves OLS slope 0.0359/0.0809 in log(r), and beats cyclefree_pollard_rho at q=1327 (0.9039x); strict conjunctive falsifier FALSIFIED due to cofactor-12 blip 4.761x->5.060x at q=619->907; zero transfer to prime-field E(F_p) [pcc:unverified]",
+          "value": 10595782415.0
+        }
+      ],
+      "problem": "quartic-ecdlp-humbert-g5",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 535410291.5,
+      "latest": 535410291.5,
+      "latest_derived": {
+        "value_over_reference": 2.148468
+      },
+      "metric": "humbert_1lp_2core_q1327_mean_ops30",
+      "points": [
+        {
+          "commit": "c21ec507329b",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 2.148468
+          },
+          "n": 2,
+          "record": "20261223T0118Z-humbert-g5-2lp-gttd-20261222",
+          "reference": 249205615.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "70/70 blind F_{q^4} ECDLP solves verified under 2|B U L|/sqrt(r) <= 0.0322 < 0.45: GTTD 2LP closes 4.00..47.50 pure balanced cycles/solve, cuts ops30 by 49.42% over 1LP 2-core, achieves OLS slope 0.0359/0.0809 in log(r), and beats cyclefree_pollard_rho at q=1327 (0.9039x); strict conjunctive falsifier FALSIFIED due to cofactor-12 blip 4.761x->5.060x at q=619->907; zero transfer to prime-field E(F_p) [pcc:unverified]",
+          "value": 535410291.5
+        }
+      ],
+      "problem": "quartic-ecdlp-humbert-g5",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 225267066.5,
+      "latest": 225267066.5,
+      "latest_derived": {
+        "value_over_reference": 0.903941
+      },
+      "metric": "humbert_2lp_gttd_q1327_mean_ops30",
+      "points": [
+        {
+          "commit": "c21ec507329b",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 0.903941
+          },
+          "n": 2,
+          "record": "20261223T0118Z-humbert-g5-2lp-gttd-20261222",
+          "reference": 249205615.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "70/70 blind F_{q^4} ECDLP solves verified under 2|B U L|/sqrt(r) <= 0.0322 < 0.45: GTTD 2LP closes 4.00..47.50 pure balanced cycles/solve, cuts ops30 by 49.42% over 1LP 2-core, achieves OLS slope 0.0359/0.0809 in log(r), and beats cyclefree_pollard_rho at q=1327 (0.9039x); strict conjunctive falsifier FALSIFIED due to cofactor-12 blip 4.761x->5.060x at q=619->907; zero transfer to prime-field E(F_p) [pcc:unverified]",
+          "value": 225267066.5
+        }
+      ],
+      "problem": "quartic-ecdlp-humbert-g5",
+      "unit": "fmul"
     },
     {
       "better": "neutral",

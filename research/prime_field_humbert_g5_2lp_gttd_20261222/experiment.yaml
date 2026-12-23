@@ -173,4 +173,57 @@ agent:
     git_push: allowed
     open_pr: allowed
 results:
-  status: pending
+  status: completed
+  verdict: FALSIFIED-CONJUNCTIVE-MONOTONICITY-SUB-RHO-CROSSOVER-OBSERVED
+  falsifier_triggered: false
+  transfers_to_prime_field_fp: false
+  commit_1_freeze_sha: 47d94a4e825fba4e4056f7bb5bfb2bc07dced4de
+  commit_2_implement_sha: c21ec507329bfbbccbfbd0139d570153e68baefb
+  measurements_file: research/prime_field_humbert_g5_2lp_gttd_20261222/results/measurements.json
+  measurements_sha256: 799ae37a7a8929f62dcffb1b85d47306c74f32d7c40c3db2f1c765186d24594f
+  benchrec_record: benchmarks/records/20261223T0118Z-humbert-g5-2lp-gttd-20261222.json
+  otto_ledger: research/prime_field_humbert_g5_2lp_gttd_20261222/otto_lab/ledger.jsonl
+  otto_entries: 48
+  lean_theorems: 29
+  lean_sorry_count: 0
+  summary_metrics:
+    total_blind_solves: 70
+    verified_blind_solves: 70
+    exact_recovery_rate: 1.0
+    max_pure_ic_folded_ratio: 0.016120
+    max_pure_ic_unfolded_ratio: 0.032240
+    elapsed_s: 87.6639
+    peak_rss_kb: 6964
+    otto_ab_2lp_vs_1lp_ops30_reduction_pct: 49.42
+    ols_slope_log_r_all_7:
+      humbert_0lp: 0.040284
+      humbert_1lp_2core: 0.089523
+      humbert_2lp_gttd: 0.035877
+      humbert_0lp_full: -0.017794
+      cyclefree_pollard_rho: 0.449948
+    ols_slope_log_r_top_4:
+      humbert_0lp: 0.158237
+      humbert_1lp_2core: 0.134400
+      humbert_2lp_gttd: 0.080930
+      humbert_0lp_full: 0.059937
+      cyclefree_pollard_rho: 0.579464
+    q1327_mean_ops30:
+      humbert_0lp: 10595782415.0
+      humbert_1lp_2core: 535410291.5
+      humbert_2lp_gttd: 225267066.5
+      humbert_0lp_full: 143170999.0
+      cyclefree_pollard_rho: 249205615.0
+    q1327_ratio_2lp_over_rho: 0.903941
+    q1327_mean_balanced_2lp_cycles: 47.5
+    q1327_mean_closed_2lp_cycles: 147.0
+  note: >-
+    Executes open_next_step of LEAD-TRF-quartic-genus5-humbert-cover [pcc:unverified]: 70/70 (100%)
+    blind ECDLP solves verify [x]G == Q under strict Pure-IC (2|B U L|/sqrt(r) <= 0.0322 < 0.45),
+    with 3/3 exact degree-10 L_C(T) = L_E(T^4) L_D(T) matches and 5/5 pi_{0*}(T(P)) = [8]P checks
+    [pcc:unverified]. On GTTD |B| = round(0.80 * q^{0.8}), humbert_2lp_gttd closes 4.00..47.50 pure
+    balanced 2LP cycles/solve, cuts ops30 by 49.42% (Otto-corroborated) over 1LP 2-core, achieves
+    OLS slope 0.0359 (all-7) and 0.0809 (top-4) in log(r) (< 0.48), and drops IC/rho ops30 by
+    139.26x from 125.88x (q=127) to 0.9039x (< 1.00x, beating cyclefree_pollard_rho!) at q=1327
+    (r=775,217,362,141, 39.50b), while the strict conjunctive falsifier records FALSIFIED due to a
+    single cofactor-12 (#E/r=12 vs 4) plateau 4.761x -> 5.060x at q=619 -> 907 [pcc:unverified].
+    Strictly specific to F_{q^4}; zero transfer to prime-field E(F_p).
