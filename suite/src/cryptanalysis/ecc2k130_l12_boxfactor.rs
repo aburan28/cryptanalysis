@@ -974,7 +974,7 @@ fn ell1_box_sum_factored_chunked_f2m(
 /// Maximum inner (digit) axis length of the two-hub evaluator: the inner
 /// loop is a single block (the huge denominators are batch-inverted over
 /// the whole inner range).
-const ELL1X_INNER_CAP: u64 = 1 << 20;
+pub(crate) const ELL1X_INNER_CAP: u64 = 1 << 20;
 
 /// Component of a two-hub term.
 enum Ell1XComp {
@@ -1462,6 +1462,23 @@ fn ell1x_box_sum_factored_f2m(
     L: u64,
 ) -> F2mElement {
     ell1x_box_sum_slice_f2m(ctx, coeffs, b, L, 0, b)
+}
+
+/// Public entry point: factored evaluation of one packed term's box sum in
+/// an ell=1 digit box whose top digit axis has length `L` (the two-hub
+/// evaluator).  `b` is the radix hub length (axis 0); `L` must satisfy
+/// `0 < L <= ELL1X_INNER_CAP`.  True-field semantics (the oracle's
+/// semantics); rational exponents via the mod-order interpretation.
+pub fn ell1x_packed_box_sum_f2m(
+    ctx: F2Ctx<'_>,
+    term: &PackedTerm,
+    bases: &[F2mElement],
+    b: u64,
+    L: u64,
+) -> Result<F2mElement, String> {
+    let forms = unit_forms(term);
+    let coeffs = ell1x_term_coefficients(ctx, term, &forms, bases, b, L)?;
+    Ok(ell1x_box_sum_factored_f2m(ctx, &coeffs, b, L))
 }
 
 /// Chunked wrapper for [`ell1x_box_sum_slice_f2m`]: splits the radix-hub
@@ -2684,6 +2701,50 @@ mod tests {
             pw = ctx.mul(&pw, &three);
         }
         assert_eq!(got, direct);
+    }
+
+    /// Structural check for the two-hub oracle dispatch: the packed terms
+    /// of an ell=1 digit box have axis layout [b (radix hub), len_ell (top
+    /// digit), leaves...] — exactly what the two-hub evaluator expects
+    /// (axes[0].len == b, axes[1].len == L).  Verified for the N = b+1 box
+    /// (top digit length 1) and the N = 2b+2 box (top digit length 2, the
+    /// dispatch condition `bx.ell == 1 && bx.len_ell <= ELL1X_INNER_CAP`).
+    #[test]
+    fn real_profile_ell1_box_term_axis_layout() {
+        use crate::cryptanalysis::ecc2k130_l12_profile_provider::{
+            Ecc2k130BoxPackedProvider, ecc2k130_profile_order,
+        };
+        use crate::cryptanalysis::ecc2k130_l12_real_columns::build_ecc2k130_real_columns;
+        use crate::cryptanalysis::ecc2k130_l12_digitboxes::partition_digit_boxes;
+        use crate::cryptanalysis::ecc2k130_l12_prefix::PrefixShift;
+
+        let cols = build_ecc2k130_real_columns().unwrap();
+        let order = ecc2k130_profile_order().unwrap();
+        let provider = Ecc2k130BoxPackedProvider::new(cols.clone(), order, 1).unwrap();
+        let b = BigUint::from(cols.b);
+
+        // N = b + 1: the ell=1 box has top digit length 1.
+        let boxes = partition_digit_boxes(&(b.clone() + BigUint::from(1u8)),
+            cols.b, cols.d as usize).unwrap();
+        let bx = boxes.iter().find(|bx| bx.ell == 1).expect("no ell=1 box");
+        assert_eq!(bx.len_ell, 1);
+        let terms = provider.packed_terms_for_box(PrefixShift::Zero, bx).unwrap();
+        let t = &terms[0];
+        assert_eq!(t.axes[0].len, cols.b, "axis 0 is the radix hub");
+        assert_eq!(t.axes[1].len, 1, "axis 1 is the fixed top digit");
+
+        // N = 2b + 2 = b*2 + 2: the top box is ell=1 with top digit length
+        // 2 — the two-hub dispatch condition holds and the layout is
+        // [b, 2, leaves...].
+        let n2 = &b + &b + BigUint::from(2u8);
+        let boxes2 = partition_digit_boxes(&n2, cols.b, cols.d as usize).unwrap();
+        let bx2 = boxes2.iter().find(|bx| bx.ell == 1)
+            .expect("no ell=1 box for 2b+2");
+        assert_eq!(bx2.len_ell, 2);
+        assert!(bx2.len_ell <= ELL1X_INNER_CAP);
+        let terms2 = provider.packed_terms_for_box(PrefixShift::Zero, bx2).unwrap();
+        assert_eq!(terms2[0].axes[0].len, cols.b);
+        assert_eq!(terms2[0].axes[1].len, 2);
     }
 
     /// Real-term cross-check (ignored): extract the ell=1 factored
