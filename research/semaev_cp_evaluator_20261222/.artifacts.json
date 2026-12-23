@@ -4,9 +4,11 @@
   "analysis-summary-r2.json": {"sha256": "124d92ab1fcc308b2c2a7518d3ebae6209e8571d198de7c7eb1498be348cb6ed", "bytes": 1337504},
   "analysis-summary-r3.json": {"sha256": "a8f1c1ca5317dc686d4a044de87882cbc3185c1df5b6d99e46465ba986924cb5", "bytes": 17584},
   "analysis-summary-r4.json": {"sha256": "35f19f9715e556ce25b4e1b1915da2c75ea4afe30ff2a0cf639a44ebf6784668", "bytes": 17618},
+  "analysis-summary-r5.json": {"sha256": "864b64b0dd048b3e962b85a57564d4af82c923babc0e7ed1c01f49a7e7ef76f9", "bytes": 17615},
   "r1-compiler-stderr.log": {"sha256": "20ada1e5d24ca3d66ae35dc40de60a0bf6883678600337e87097fb47442ea979", "bytes": 1746},
   "results-all-r2.json": {"sha256": "1656cbb8907339d598d579b742c8672525aa1cb26d5567f7d6c8458247c5be86", "bytes": 3011593},
   "results-all-r3.json": {"sha256": "bdfd6114e7c7dc2281c778798f0b38cbb8c107fa5b0b91cfbfb2163a7a6a1190", "bytes": 1632374},
-  "results-all-r4.json": {"sha256": "87aae3f65ad66e8da1fba1932da26398af9d0b0c789e5322e67dda50cb8d4218", "bytes": 1632637}
+  "results-all-r4.json": {"sha256": "87aae3f65ad66e8da1fba1932da26398af9d0b0c789e5322e67dda50cb8d4218", "bytes": 1632637},
+  "results-all-r5.json": {"sha256": "16681b98dd096cddf008277a4124936cc4967d5511ed93d3735dac1779f761dd", "bytes": 1647323}
  }
 }

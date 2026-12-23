@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261223T0309Z-semaev-cp-evaluator-r4",
+  "latest_record": "20261223T0349Z-semaev-cp-evaluator-r5",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 51,
-    "measured": 111,
+    "measured": 112,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9745,6 +9745,18 @@
           "spread": null,
           "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
           "value": 4160820.0
+        },
+        {
+          "commit": "3203bb11be02",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0349Z-semaev-cp-evaluator-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
+          "value": 4160820.0
         }
       ],
       "problem": "ic:semaev-cp-evaluator-toys",
@@ -9824,6 +9836,8 @@
       "first": 1.42,
       "latest": 1.42,
       "latest_derived": {
+        "improvement_vs_first_percent": 0.0,
+        "improvement_vs_previous_percent": 0.0,
         "value_over_reference": 1.577778
       },
       "metric": "cp_over_direct_max",
@@ -9832,6 +9846,7 @@
           "commit": "cfe08b0849bd",
           "date": "2026-12-23",
           "derived": {
+            "improvement_vs_first_percent": 0.0,
             "value_over_reference": 1.577778
           },
           "n": 21,
@@ -9840,6 +9855,22 @@
           "reference_kind": "baseline",
           "spread": null,
           "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 1.42
+        },
+        {
+          "commit": "3203bb11be02",
+          "date": "2026-12-23",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 0.0,
+            "value_over_reference": 1.577778
+          },
+          "n": 21,
+          "record": "20261223T0349Z-semaev-cp-evaluator-r5",
+          "reference": 0.9,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
           "value": 1.42
         }
       ],
@@ -9850,19 +9881,39 @@
       "better": "lower",
       "first": 0.9959192052924639,
       "latest": 0.9959192052924639,
-      "latest_derived": {},
+      "latest_derived": {
+        "improvement_vs_first_percent": 0.0,
+        "improvement_vs_previous_percent": 0.0
+      },
       "metric": "cp_over_direct_min",
       "points": [
         {
           "commit": "cfe08b0849bd",
           "date": "2026-12-23",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
           "n": 21,
           "record": "20261223T0309Z-semaev-cp-evaluator-r4",
           "reference": null,
           "reference_kind": null,
           "spread": null,
           "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 0.9959192052924639
+        },
+        {
+          "commit": "3203bb11be02",
+          "date": "2026-12-23",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 0.0
+          },
+          "n": 21,
+          "record": "20261223T0349Z-semaev-cp-evaluator-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
           "value": 0.9959192052924639
         }
       ],
@@ -9911,6 +9962,18 @@
           "spread": null,
           "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
           "value": 4144393.0
+        },
+        {
+          "commit": "3203bb11be02",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0349Z-semaev-cp-evaluator-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
+          "value": 4144393.0
         }
       ],
       "problem": "ic:semaev-cp-evaluator-toys",
@@ -9957,6 +10020,18 @@
           "reference_kind": null,
           "spread": null,
           "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 0.0
+        },
+        {
+          "commit": "3203bb11be02",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0349Z-semaev-cp-evaluator-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
           "value": 0.0
         }
       ],
@@ -10005,6 +10080,18 @@
           "spread": null,
           "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
           "value": 21.0
+        },
+        {
+          "commit": "3203bb11be02",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0349Z-semaev-cp-evaluator-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
+          "value": 21.0
         }
       ],
       "problem": "ic:semaev-cp-evaluator-toys",
@@ -10028,6 +10115,18 @@
           "spread": null,
           "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
           "value": 19131.0
+        },
+        {
+          "commit": "3203bb11be02",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0349Z-semaev-cp-evaluator-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
+          "value": 19131.0
         }
       ],
       "problem": "ic:semaev-cp-evaluator-toys",
@@ -10036,7 +10135,7 @@
     {
       "better": "neutral",
       "first": 43589928.0,
-      "latest": 51251655.0,
+      "latest": 51579853.0,
       "latest_derived": {},
       "metric": "f4_charged_work_total",
       "points": [
@@ -10075,6 +10174,18 @@
           "spread": null,
           "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
           "value": 51251655.0
+        },
+        {
+          "commit": "3203bb11be02",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0349Z-semaev-cp-evaluator-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
+          "value": 51579853.0
         }
       ],
       "problem": "ic:semaev-cp-evaluator-toys",
@@ -10083,14 +10194,19 @@
     {
       "better": "lower",
       "first": 25256.0,
-      "latest": 25256.0,
-      "latest_derived": {},
+      "latest": 26552.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": -5.1315,
+        "improvement_vs_previous_percent": -5.1315
+      },
       "metric": "f4_logical_memory_max",
       "points": [
         {
           "commit": "cfe08b0849bd",
           "date": "2026-12-23",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
           "n": 21,
           "record": "20261223T0309Z-semaev-cp-evaluator-r4",
           "reference": null,
@@ -10098,6 +10214,21 @@
           "spread": null,
           "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
           "value": 25256.0
+        },
+        {
+          "commit": "3203bb11be02",
+          "date": "2026-12-23",
+          "derived": {
+            "improvement_vs_first_percent": -5.1315,
+            "improvement_vs_previous_percent": -5.1315
+          },
+          "n": 21,
+          "record": "20261223T0349Z-semaev-cp-evaluator-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
+          "value": 26552.0
         }
       ],
       "problem": "ic:semaev-cp-evaluator-toys",
@@ -10106,14 +10237,19 @@
     {
       "better": "lower",
       "first": 11904.0,
-      "latest": 11904.0,
-      "latest_derived": {},
+      "latest": 13200.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": -10.8871,
+        "improvement_vs_previous_percent": -10.8871
+      },
       "metric": "f4_logical_memory_min",
       "points": [
         {
           "commit": "cfe08b0849bd",
           "date": "2026-12-23",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
           "n": 21,
           "record": "20261223T0309Z-semaev-cp-evaluator-r4",
           "reference": null,
@@ -10121,6 +10257,21 @@
           "spread": null,
           "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
           "value": 11904.0
+        },
+        {
+          "commit": "3203bb11be02",
+          "date": "2026-12-23",
+          "derived": {
+            "improvement_vs_first_percent": -10.8871,
+            "improvement_vs_previous_percent": -10.8871
+          },
+          "n": 21,
+          "record": "20261223T0349Z-semaev-cp-evaluator-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
+          "value": 13200.0
         }
       ],
       "problem": "ic:semaev-cp-evaluator-toys",
@@ -10143,6 +10294,18 @@
           "reference_kind": null,
           "spread": null,
           "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 0.0
+        },
+        {
+          "commit": "3203bb11be02",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0349Z-semaev-cp-evaluator-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
           "value": 0.0
         }
       ],
@@ -10213,6 +10376,18 @@
           "reference_kind": null,
           "spread": null,
           "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 142341.0
+        },
+        {
+          "commit": "3203bb11be02",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0349Z-semaev-cp-evaluator-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
           "value": 142341.0
         }
       ],

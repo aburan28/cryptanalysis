@@ -1,0 +1,216 @@
+{
+  "branch": "research/semaev-cp-evaluator-20261222",
+  "closed_utc": "2026-12-23T03:55:12+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "cd suite && RAYON_NUM_THREADS=1 cargo run --release --example semaev_cp_evaluator -- --panel all > ../research/semaev_cp_evaluator_20261222/results-all-r5.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T03:50:03+00:00",
+      "wall_s": 147.432
+    }
+  ],
+  "commit": "3203bb11be02682e29c44b62f273c256e6b84966",
+  "commit_dirty": true,
+  "created_utc": "2026-12-23T03:49:46+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/semaev_cp_evaluator_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "operation-count-unisolated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0349Z-semaev-cp-evaluator-r5",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "cp_over_direct_max",
+      "note": "CP split charged work / direct-grid charged work (candidate/baseline)",
+      "reference": 0.9,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.42
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "cp_over_direct_min",
+      "note": "CP split charged work / direct-grid charged work (candidate/baseline)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9959192052924639
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "exact_four_arm_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 21.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "enumeration_reduced_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "direct_charged_work_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4144393.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "cp_charged_work_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4160820.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "secant_charged_work_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 142341.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "f4_charged_work_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 51579853.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "f4_candidates_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 19131.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "f4_matrices_formed",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "f4_logical_memory_min",
+      "note": "Per-cell inclusive upper-bound live payload, not RSS",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 13200.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "f4_logical_memory_max",
+      "note": "Per-cell inclusive upper-bound live payload, not RSS",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 26552.0
+    }
+  ],
+  "problem": "ic:semaev-cp-evaluator-toys",
+  "raw": [
+    {
+      "bytes": 1647323,
+      "path": "research/semaev_cp_evaluator_20261222/results-all-r5.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/16/16681b98dd096cddf008277a4124936cc4967d5511ed93d3735dac1779f761dd",
+      "sha256": "16681b98dd096cddf008277a4124936cc4967d5511ed93d3735dac1779f761dd",
+      "uploaded": false
+    },
+    {
+      "bytes": 17615,
+      "path": "research/semaev_cp_evaluator_20261222/analysis-summary-r5.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/86/864b64b0dd048b3e962b85a57564d4af82c923babc0e7ed1c01f49a7e7ef76f9",
+      "sha256": "864b64b0dd048b3e962b85a57564d4af82c923babc0e7ed1c01f49a7e7ef76f9",
+      "uploaded": false
+    },
+    {
+      "bytes": 2235,
+      "path": "research/semaev_cp_evaluator_20261222/HARDWARE.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8e/8e0b2322d430795075f7d26bd6da1a8216faa41ed76d788fd9834cbb19af7f50",
+      "sha256": "8e0b2322d430795075f7d26bd6da1a8216faa41ed76d788fd9834cbb19af7f50",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/semaev_cp_evaluator_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/semaev_cp_evaluator_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "semaev-cp-evaluator-r5",
+  "status": "measured",
+  "summary": "Complete solver-internal key work and live-memory bounds: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000; no enumeration reduction; F4 generated 19,131 candidates and zero matrices; kill.",
+  "validation": null
+}
