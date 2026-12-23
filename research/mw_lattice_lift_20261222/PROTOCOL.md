@@ -160,7 +160,7 @@ The primary measured quantity is cold wall time per target:
 T_saturation + T_LDL + T_enumeration + T_certify_outputs`.
 
 `T_discovery` is the archived exhaustive section-enumeration time reported for
-the exact input cell (11.92 s at U=12 and 38.67 s at U=18; U=7 is reported as
+the exact input cell (11.92 s at U=12 and 38.67 s at U=17; U=7 is reported as
 0.00 s at two-decimal resolution and is treated as unresolved small cost, not
 zero). It is shown separately and included in every cold total. Input loading
 and every setup phase are never silently amortized. Per-target repeated setup
