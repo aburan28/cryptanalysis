@@ -696,8 +696,9 @@ pub fn solve_milp_trail_bitlevel(config: &MilpTrailConfig) -> Result<Option<Diff
             // σ₀ bits for position i from dw[t-15]
             let sig0_bits = ssigma0_bits(i);
 
-            // Auxiliary integer variable for the carry
-            let aux = pb.add_integer_column(0.0, 0..=2);
+            // n_inputs = |σ₁| + 1 (W[t-7]) + |σ₀| + 1 (W[t-16])
+            let n_inputs = sig1_bits.len() + 1 + sig0_bits.len() + 1;
+            let aux = pb.add_integer_column(0.0, 0..=((n_inputs / 2) as i32));
 
             let mut terms: Vec<(highs::Col, f64)> = Vec::new();
 
@@ -1214,7 +1215,8 @@ pub fn solve_milp_trail_carrychain(config: &MilpTrailConfig) -> Result<Option<Di
         for i in 0..32 {
             let sig1_bits = ssigma1_bits(i);
             let sig0_bits = ssigma0_bits(i);
-            let aux = pb.add_integer_column(0.0, 0..=2);
+            let n_inputs = sig1_bits.len() + 1 + sig0_bits.len() + 1;
+            let aux = pb.add_integer_column(0.0, 0..=((n_inputs / 2) as i32));
             let mut terms: Vec<(highs::Col, f64)> = Vec::new();
             for &(bit_idx, coeff) in &sig1_bits {
                 terms.push((dw[t - 2][bit_idx], coeff));
@@ -1345,21 +1347,22 @@ pub fn solve_milp_trail_carrychain(config: &MilpTrailConfig) -> Result<Option<Di
             }
             pb.add_row(f64::NEG_INFINITY..=0.0, carry_terms);
 
-            // Weight variable: w_e[i] = OR(Δd[i], ΔT1[i], cd_e[i])
-            // Only for bits 0..30 (bit 31 never generates a carry out)
+            // Weight: w_e[i] = OR(Δd[i], ΔT1[i], cd_in[i])
+            // cd_in[i] = ce[i-1] for i>0, 0 for i=0.
+            // Only bits 0..30 (MSB never generates a carry out).
             if i < 31 {
                 let we = pb.add_integer_column(1.0, 0..=1);
-                // w_e ≥ each input
                 if let Some(dd) = dd_col {
                     pb.add_row(0.0..=f64::INFINITY, [(we, 1.0), (dd, -1.0)]);
                 }
                 pb.add_row(0.0..=f64::INFINITY, [(we, 1.0), (dt1[i], -1.0)]);
-                pb.add_row(0.0..=f64::INFINITY, [(we, 1.0), (ce[i], -1.0)]);
-                // w_e ≤ sum of inputs
                 let mut ub: Vec<(highs::Col, f64)> = vec![(we, 1.0)];
                 if let Some(dd) = dd_col { ub.push((dd, -1.0)); }
                 ub.push((dt1[i], -1.0));
-                ub.push((ce[i], -1.0));
+                if i > 0 {
+                    pb.add_row(0.0..=f64::INFINITY, [(we, 1.0), (ce[i - 1], -1.0)]);
+                    ub.push((ce[i - 1], -1.0));
+                }
                 pb.add_row(f64::NEG_INFINITY..=0.0, ub);
             }
         }
@@ -1394,15 +1397,19 @@ pub fn solve_milp_trail_carrychain(config: &MilpTrailConfig) -> Result<Option<Di
             }
             pb.add_row(f64::NEG_INFINITY..=0.0, carry_terms);
 
-            // Weight variable: w_a[i] = OR(ΔT1[i], ΔT2[i], cd_a[i])
+            // Weight: w_a[i] = OR(ΔT1[i], ΔT2[i], cd_in[i])
             if i < 31 {
                 let wa = pb.add_integer_column(1.0, 0..=1);
                 pb.add_row(0.0..=f64::INFINITY, [(wa, 1.0), (dt1[i], -1.0)]);
                 pb.add_row(0.0..=f64::INFINITY, [(wa, 1.0), (dt2[i], -1.0)]);
-                pb.add_row(0.0..=f64::INFINITY, [(wa, 1.0), (ca[i], -1.0)]);
-                pb.add_row(f64::NEG_INFINITY..=0.0, [
-                    (wa, 1.0), (dt1[i], -1.0), (dt2[i], -1.0), (ca[i], -1.0),
-                ]);
+                let mut ub: Vec<(highs::Col, f64)> = vec![
+                    (wa, 1.0), (dt1[i], -1.0), (dt2[i], -1.0),
+                ];
+                if i > 0 {
+                    pb.add_row(0.0..=f64::INFINITY, [(wa, 1.0), (ca[i - 1], -1.0)]);
+                    ub.push((ca[i - 1], -1.0));
+                }
+                pb.add_row(f64::NEG_INFINITY..=0.0, ub);
             }
         }
     }
