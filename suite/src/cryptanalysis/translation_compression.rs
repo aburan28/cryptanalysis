@@ -756,6 +756,15 @@ fn run_curve_panel(spec: &CurveSpec, seeds: &Value) -> Result<Value, String> {
 }
 
 fn run_panel(protocol: &Value, seeds: &Value, seed_bytes: &[u8]) -> Result<Value, String> {
+    run_panel_with_binding(protocol, seeds, &[], seed_bytes)
+}
+
+fn run_panel_with_binding(
+    protocol: &Value,
+    seeds: &Value,
+    protocol_bytes: &[u8],
+    seed_bytes: &[u8],
+) -> Result<Value, String> {
     validate_manifests(protocol, seeds, seed_bytes)?;
     let specs: Vec<CurveSpec> = serde_json::from_value(protocol["curves"].clone())
         .map_err(|error| format!("parse frozen curves: {error}"))?;
@@ -769,6 +778,8 @@ fn run_panel(protocol: &Value, seeds: &Value, seed_bytes: &[u8]) -> Result<Value
         "operation": "translation-compression",
         "status": "complete",
         "study_id": "translation-compression-20261223",
+        "protocol_sha256": if protocol_bytes.is_empty() { Value::Null } else { json!(sha256_bytes(protocol_bytes)) },
+        "seed_manifest_sha256": sha256_bytes(seed_bytes),
         "claim_status": "[pcc:unverified]",
         "curves": curves,
         "certified_sub_rho_construction_recovery": escalate,
@@ -821,18 +832,18 @@ pub struct TranslationCompressionReplayArgs {
 }
 
 pub fn run_cli(args: &TranslationCompressionArgs) -> Result<Value, String> {
-    let (protocol, _) = read_json(&args.protocol)?;
+    let (protocol, protocol_bytes) = read_json(&args.protocol)?;
     let (seeds, seed_bytes) = read_json(&args.seeds)?;
-    let report = run_panel(&protocol, &seeds, &seed_bytes)?;
+    let report = run_panel_with_binding(&protocol, &seeds, &protocol_bytes, &seed_bytes)?;
     write_new(&args.output, &report)?;
     Ok(report)
 }
 
 pub fn replay_cli(args: &TranslationCompressionReplayArgs) -> Result<Value, String> {
-    let (protocol, _) = read_json(&args.protocol)?;
+    let (protocol, protocol_bytes) = read_json(&args.protocol)?;
     let (seeds, seed_bytes) = read_json(&args.seeds)?;
     let (original, _) = read_json(&args.input)?;
-    let replay = run_panel(&protocol, &seeds, &seed_bytes)?;
+    let replay = run_panel_with_binding(&protocol, &seeds, &protocol_bytes, &seed_bytes)?;
     let matches = original == replay;
     let report = json!({
         "schema": "translation-compression.replay/v1",
