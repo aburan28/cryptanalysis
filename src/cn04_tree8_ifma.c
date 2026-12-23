@@ -49,7 +49,7 @@ void ca_cn04_fe8_init(void) {
     g_inited = 1;
 }
 
-void ca_cn04_fe8_norm(ca_cn04_fe8 *a) {
+static inline void fe8_norm_inl(ca_cn04_fe8 *a) {
     const __m512i mask = _mm512_set1_epi64((long long)MASK52);
     const __m512i r260 = _mm512_set1_epi64((long long)R260);
     __m512i c;
@@ -64,26 +64,66 @@ void ca_cn04_fe8_norm(ca_cn04_fe8 *a) {
     c = _mm512_srli_epi64(a->v[1], 52); a->v[1] = _mm512_and_si512(a->v[1], mask); a->v[2] = _mm512_add_epi64(a->v[2], c);
 }
 
-void ca_cn04_fe8_add(ca_cn04_fe8 *r, const ca_cn04_fe8 *a, const ca_cn04_fe8 *b) {
-    for (int i = 0; i < 5; i++) r->v[i] = _mm512_add_epi64(a->v[i], b->v[i]);
+static inline void fe8_add_inl(ca_cn04_fe8 *r, const ca_cn04_fe8 *a, const ca_cn04_fe8 *b) {
+    r->v[0] = _mm512_add_epi64(a->v[0], b->v[0]);
+    r->v[1] = _mm512_add_epi64(a->v[1], b->v[1]);
+    r->v[2] = _mm512_add_epi64(a->v[2], b->v[2]);
+    r->v[3] = _mm512_add_epi64(a->v[3], b->v[3]);
+    r->v[4] = _mm512_add_epi64(a->v[4], b->v[4]);
 }
 
-void ca_cn04_fe8_sub(ca_cn04_fe8 *r, const ca_cn04_fe8 *a, const ca_cn04_fe8 *b_in) {
+static inline void fe8_sub_inl(ca_cn04_fe8 *r, const ca_cn04_fe8 *a, const ca_cn04_fe8 *b_in) {
     ca_cn04_fe8 b = *b_in;
-    ca_cn04_fe8_norm(&b);
-    for (int i = 0; i < 5; i++)
-        r->v[i] = _mm512_sub_epi64(_mm512_add_epi64(a->v[i], g_bias[i]), b.v[i]);
-    ca_cn04_fe8_norm(r);
+    fe8_norm_inl(&b);
+    r->v[0] = _mm512_sub_epi64(_mm512_add_epi64(a->v[0], g_bias[0]), b.v[0]);
+    r->v[1] = _mm512_sub_epi64(_mm512_add_epi64(a->v[1], g_bias[1]), b.v[1]);
+    r->v[2] = _mm512_sub_epi64(_mm512_add_epi64(a->v[2], g_bias[2]), b.v[2]);
+    r->v[3] = _mm512_sub_epi64(_mm512_add_epi64(a->v[3], g_bias[3]), b.v[3]);
+    r->v[4] = _mm512_sub_epi64(_mm512_add_epi64(a->v[4], g_bias[4]), b.v[4]);
+    fe8_norm_inl(r);
 }
 
-void ca_cn04_fe8_mul(ca_cn04_fe8 *r, const ca_cn04_fe8 *a_in, const ca_cn04_fe8 *b_in) {
-    ca_cn04_fe8 a = *a_in, b = *b_in;
-    ca_cn04_fe8_norm(&a);
-    ca_cn04_fe8_norm(&b);
+/* Fold 10-limb product t0..t9 into normalized 5x52-bit r. */
+static inline void fe8_fold_10(ca_cn04_fe8 *r,
+                               __m512i t0, __m512i t1, __m512i t2, __m512i t3, __m512i t4,
+                               __m512i t5, __m512i t6, __m512i t7, __m512i t8, __m512i t9) {
     const __m512i z = _mm512_setzero_si512();
     const __m512i r260 = _mm512_set1_epi64((long long)R260);
     const __m512i mask = _mm512_set1_epi64((long long)MASK52);
 
+    __m512i c;
+    c = _mm512_srli_epi64(t5, 52); t5 = _mm512_and_si512(t5, mask); t6 = _mm512_add_epi64(t6, c);
+    c = _mm512_srli_epi64(t6, 52); t6 = _mm512_and_si512(t6, mask); t7 = _mm512_add_epi64(t7, c);
+    c = _mm512_srli_epi64(t7, 52); t7 = _mm512_and_si512(t7, mask); t8 = _mm512_add_epi64(t8, c);
+    c = _mm512_srli_epi64(t8, 52); t8 = _mm512_and_si512(t8, mask); t9 = _mm512_add_epi64(t9, c);
+    __m512i c9 = _mm512_srli_epi64(t9, 52); t9 = _mm512_and_si512(t9, mask);
+
+    t0 = mlo(t0, t5, r260); t1 = mhi(t1, t5, r260);
+    t1 = mlo(t1, t6, r260); t2 = mhi(t2, t6, r260);
+    t2 = mlo(t2, t7, r260); t3 = mhi(t3, t7, r260);
+    t3 = mlo(t3, t8, r260); t4 = mhi(t4, t8, r260);
+    t4 = mlo(t4, t9, r260); __m512i ov = mhi(z, t9, r260);
+    ov = mlo(ov, c9, r260);
+
+    r->v[0] = t0; r->v[1] = t1; r->v[2] = t2; r->v[3] = t3; r->v[4] = t4;
+    fe8_norm_inl(r);
+    __m512i ov_lo = _mm512_and_si512(ov, mask);
+    __m512i ov_hi = _mm512_srli_epi64(ov, 52);
+    r->v[0] = mlo(r->v[0], ov_lo, r260);
+    r->v[1] = mhi(r->v[1], ov_lo, r260);
+    r->v[1] = mlo(r->v[1], ov_hi, r260);
+    r->v[2] = mhi(r->v[2], ov_hi, r260);
+    fe8_norm_inl(r);
+}
+
+/* Fast inline 5x52 mul (25 IFMA pairs). Assumes inputs fit in 52 bits after norm. */
+static inline void fe8_mul_inl(ca_cn04_fe8 *r, const ca_cn04_fe8 *a_in, const ca_cn04_fe8 *b_in, int need_norm) {
+    ca_cn04_fe8 a = *a_in, b = *b_in;
+    if (need_norm) {
+        fe8_norm_inl(&a);
+        fe8_norm_inl(&b);
+    }
+    const __m512i z = _mm512_setzero_si512();
     __m512i t0 = z, t1 = z, t2 = z, t3 = z, t4 = z;
     __m512i t5 = z, t6 = z, t7 = z, t8 = z, t9 = z;
 
@@ -103,36 +143,70 @@ void ca_cn04_fe8_mul(ca_cn04_fe8 *r, const ca_cn04_fe8 *a_in, const ca_cn04_fe8 
     MAC(t8, t9, 4, 4);
     #undef MAC
 
-    __m512i c;
-    c = _mm512_srli_epi64(t5, 52); t5 = _mm512_and_si512(t5, mask); t6 = _mm512_add_epi64(t6, c);
-    c = _mm512_srli_epi64(t6, 52); t6 = _mm512_and_si512(t6, mask); t7 = _mm512_add_epi64(t7, c);
-    c = _mm512_srli_epi64(t7, 52); t7 = _mm512_and_si512(t7, mask); t8 = _mm512_add_epi64(t8, c);
-    c = _mm512_srli_epi64(t8, 52); t8 = _mm512_and_si512(t8, mask); t9 = _mm512_add_epi64(t9, c);
-    __m512i c9 = _mm512_srli_epi64(t9, 52); t9 = _mm512_and_si512(t9, mask);
-
-    t0 = mlo(t0, t5, r260); t1 = mhi(t1, t5, r260);
-    t1 = mlo(t1, t6, r260); t2 = mhi(t2, t6, r260);
-    t2 = mlo(t2, t7, r260); t3 = mhi(t3, t7, r260);
-    t3 = mlo(t3, t8, r260); t4 = mhi(t4, t8, r260);
-    t4 = mlo(t4, t9, r260); __m512i ov = mhi(z, t9, r260);
-    /* If c9 != 0 (bit 520 = 2^(2*260)), fold c9 * R260 into ov (which is at bit 260) */
-    ov = mlo(ov, c9, r260);
-
-    r->v[0] = t0; r->v[1] = t1; r->v[2] = t2; r->v[3] = t3; r->v[4] = t4;
-    ca_cn04_fe8_norm(r);
-    /* Fold ov (at bit 260) safely by masking to 52 bits */
-    __m512i ov_lo = _mm512_and_si512(ov, mask);
-    __m512i ov_hi = _mm512_srli_epi64(ov, 52);
-    r->v[0] = mlo(r->v[0], ov_lo, r260);
-    r->v[1] = mhi(r->v[1], ov_lo, r260);
-    r->v[1] = mlo(r->v[1], ov_hi, r260);
-    r->v[2] = mhi(r->v[2], ov_hi, r260);
-    ca_cn04_fe8_norm(r);
+    fe8_fold_10(r, t0, t1, t2, t3, t4, t5, t6, t7, t8, t9);
 }
 
-void ca_cn04_fe8_sqr(ca_cn04_fe8 *r, const ca_cn04_fe8 *a) {
-    ca_cn04_fe8_mul(r, a, a);
+/* Fast symmetric 5x52 squaring: 15 IFMA pairs instead of 25 (-40% mult instructions!). */
+static inline void fe8_sqr_inl(ca_cn04_fe8 *r, const ca_cn04_fe8 *a_in, int need_norm) {
+    ca_cn04_fe8 a = *a_in;
+    if (need_norm) fe8_norm_inl(&a);
+    const __m512i z = _mm512_setzero_si512();
+    const __m512i a0 = a.v[0], a1 = a.v[1], a2 = a.v[2], a3 = a.v[3], a4 = a.v[4];
+    const __m512i a0_2 = _mm512_add_epi64(a0, a0);
+    const __m512i a1_2 = _mm512_add_epi64(a1, a1);
+    const __m512i a2_2 = _mm512_add_epi64(a2, a2);
+    const __m512i a3_2 = _mm512_add_epi64(a3, a3);
+    /* Wait: 2*ai can be 53 bits, so use lo/hi of (ai * aj) doubled in accumulator instead
+     * to stay strictly within 52-bit IFMA inputs (zero dropped top bits!). */
+    (void)a0_2; (void)a1_2; (void)a2_2; (void)a3_2;
+
+    /* Accumulate off-diagonal pairs separately, shift left by 1, then add diagonal squares. */
+    __m512i d0 = z, d1 = z, d2 = z, d3 = z, d4 = z, d5 = z, d6 = z, d7 = z, d8 = z, d9 = z;
+    __m512i o1 = z, o2 = z, o3 = z, o4 = z, o5 = z, o6 = z, o7 = z, o8 = z;
+
+    #define MAC(lo_acc, hi_acc, x, y) do { \
+        lo_acc = mlo(lo_acc, x, y); \
+        hi_acc = mhi(hi_acc, x, y); \
+    } while (0)
+
+    /* Off-diagonal i < j (10 IFMA pairs) */
+    MAC(o1, o2, a0, a1);
+    MAC(o2, o3, a0, a2);
+    MAC(o3, o4, a0, a3); MAC(o3, o4, a1, a2);
+    MAC(o4, o5, a0, a4); MAC(o4, o5, a1, a3);
+    MAC(o5, o6, a1, a4); MAC(o5, o6, a2, a3);
+    MAC(o6, o7, a2, a4);
+    MAC(o7, o8, a3, a4);
+
+    /* Diagonal i == j (5 IFMA pairs) */
+    MAC(d0, d1, a0, a0);
+    MAC(d2, d3, a1, a1);
+    MAC(d4, d5, a2, a2);
+    MAC(d6, d7, a3, a3);
+    MAC(d8, d9, a4, a4);
+    #undef MAC
+
+    /* Combine: diag + 2 * off_diag (max limb ~5*2^52 < 2^55, safe in 64-bit) */
+    __m512i t0 = d0;
+    __m512i t1 = _mm512_add_epi64(d1, _mm512_add_epi64(o1, o1));
+    __m512i t2 = _mm512_add_epi64(d2, _mm512_add_epi64(o2, o2));
+    __m512i t3 = _mm512_add_epi64(d3, _mm512_add_epi64(o3, o3));
+    __m512i t4 = _mm512_add_epi64(d4, _mm512_add_epi64(o4, o4));
+    __m512i t5 = _mm512_add_epi64(d5, _mm512_add_epi64(o5, o5));
+    __m512i t6 = _mm512_add_epi64(d6, _mm512_add_epi64(o6, o6));
+    __m512i t7 = _mm512_add_epi64(d7, _mm512_add_epi64(o7, o7));
+    __m512i t8 = _mm512_add_epi64(d8, _mm512_add_epi64(o8, o8));
+    __m512i t9 = d9;
+
+    fe8_fold_10(r, t0, t1, t2, t3, t4, t5, t6, t7, t8, t9);
 }
+
+/* Public wrappers (always safe on arbitrary unnormalized inputs) */
+void ca_cn04_fe8_norm(ca_cn04_fe8 *a) { fe8_norm_inl(a); }
+void ca_cn04_fe8_add(ca_cn04_fe8 *r, const ca_cn04_fe8 *a, const ca_cn04_fe8 *b) { fe8_add_inl(r, a, b); }
+void ca_cn04_fe8_sub(ca_cn04_fe8 *r, const ca_cn04_fe8 *a, const ca_cn04_fe8 *b) { fe8_sub_inl(r, a, b); }
+void ca_cn04_fe8_mul(ca_cn04_fe8 *r, const ca_cn04_fe8 *a, const ca_cn04_fe8 *b) { fe8_mul_inl(r, a, b, 1); }
+void ca_cn04_fe8_sqr(ca_cn04_fe8 *r, const ca_cn04_fe8 *a) { fe8_sqr_inl(r, a, 1); }
 
 void ca_cn04_fe8_extract_mod_p(uint64_t out[4], const ca_cn04_fe8 *a, int lane) {
     uint64_t limbs[5], tmp[8];
@@ -187,18 +261,20 @@ static inline void pair_step(ca_cn04_fe8 *Xo, ca_cn04_fe8 *No,
                              const ca_cn04_fe8 *xb, const ca_cn04_fe8 *nb,
                              const ca_cn04_fe8 *li, const ca_cn04_fe8 *W, const ca_cn04_fe8 *T) {
     ca_cn04_fe8 t1, t2, m, w;
-    ca_cn04_fe8_sub(&t1, nb, na);
-    ca_cn04_fe8_mul(&m, li, &t1);
-    ca_cn04_fe8_add(&t1, xa, xb);
-    ca_cn04_fe8_mul(&w, W, &t1);
-    ca_cn04_fe8_sqr(Xo, &m);
-    ca_cn04_fe8_sub(Xo, Xo, &w);
-    ca_cn04_fe8_add(&t1, Xo, Xo);
-    ca_cn04_fe8_sub(&t1, &w, &t1);
-    ca_cn04_fe8_mul(&t1, &m, &t1);
-    ca_cn04_fe8_add(&t2, na, nb);
-    ca_cn04_fe8_mul(&t2, T, &t2);
-    ca_cn04_fe8_sub(No, &t1, &t2);
+    fe8_sub_inl(&t1, nb, na);
+    fe8_mul_inl(&m, li, &t1, 0);
+    fe8_add_inl(&t1, xa, xb);
+    fe8_norm_inl(&t1);
+    fe8_mul_inl(&w, W, &t1, 0);
+    fe8_sqr_inl(Xo, &m, 0);
+    fe8_sub_inl(Xo, Xo, &w);
+    fe8_add_inl(&t1, Xo, Xo);
+    fe8_sub_inl(&t1, &w, &t1);
+    fe8_mul_inl(&t1, &m, &t1, 0);
+    fe8_add_inl(&t2, na, nb);
+    fe8_norm_inl(&t2);
+    fe8_mul_inl(&t2, T, &t2, 0);
+    fe8_sub_inl(No, &t1, &t2);
 }
 
 void ca_cn04_secp256k1_tree8_8x(ca_cn04_fe8 *Xo, ca_cn04_fe8 *No, ca_cn04_fe8 *Zo,
@@ -208,37 +284,37 @@ void ca_cn04_secp256k1_tree8_8x(ca_cn04_fe8 *Xo, ca_cn04_fe8 *No, ca_cn04_fe8 *Z
     one.v[1] = one.v[2] = one.v[3] = one.v[4] = _mm512_setzero_si512();
 
     ca_cn04_fe8 h1[4], p1_1, p1_2, E1, s1_2, l[4], W1, T1, Z1;
-    for (int i = 0; i < 4; i++) ca_cn04_fe8_sub(&h1[i], &x[2 * i + 1], &x[2 * i]);
-    ca_cn04_fe8_mul(&p1_1, &h1[0], &h1[1]);
-    ca_cn04_fe8_mul(&p1_2, &p1_1, &h1[2]);
-    ca_cn04_fe8_mul(&E1, &p1_2, &h1[3]);
-    ca_cn04_fe8_mul(&s1_2, &h1[2], &h1[3]);
-    ca_cn04_fe8_mul(&l[0], &h1[1], &s1_2);
-    ca_cn04_fe8_mul(&l[1], &h1[0], &s1_2);
-    ca_cn04_fe8_mul(&l[2], &p1_1, &h1[3]);
+    for (int i = 0; i < 4; i++) fe8_sub_inl(&h1[i], &x[2 * i + 1], &x[2 * i]);
+    fe8_mul_inl(&p1_1, &h1[0], &h1[1], 0);
+    fe8_mul_inl(&p1_2, &p1_1, &h1[2], 0);
+    fe8_mul_inl(&E1, &p1_2, &h1[3], 0);
+    fe8_mul_inl(&s1_2, &h1[2], &h1[3], 0);
+    fe8_mul_inl(&l[0], &h1[1], &s1_2, 0);
+    fe8_mul_inl(&l[1], &h1[0], &s1_2, 0);
+    fe8_mul_inl(&l[2], &p1_1, &h1[3], 0);
     l[3] = p1_2;
-    ca_cn04_fe8_sqr(&W1, &E1); ca_cn04_fe8_add(&W1, &W1, &W1); ca_cn04_fe8_add(&W1, &W1, &W1);
-    ca_cn04_fe8_mul(&T1, &W1, &E1);
-    ca_cn04_fe8_add(&Z1, &E1, &E1);
+    fe8_sqr_inl(&W1, &E1, 0); fe8_add_inl(&W1, &W1, &W1); fe8_add_inl(&W1, &W1, &W1); fe8_norm_inl(&W1);
+    fe8_mul_inl(&T1, &W1, &E1, 0);
+    fe8_add_inl(&Z1, &E1, &E1); fe8_norm_inl(&Z1);
     ca_cn04_fe8 X1[4], N1[4];
     for (int i = 0; i < 4; i++)
         pair_step(&X1[i], &N1[i], &x[2 * i], &n[2 * i], &x[2 * i + 1], &n[2 * i + 1], &l[i], &W1, &T1);
 
     ca_cn04_fe8 h2_0, h2_1, E2, W2, T2, Z2, X2[2], N2[2];
-    ca_cn04_fe8_sub(&h2_0, &X1[1], &X1[0]);
-    ca_cn04_fe8_sub(&h2_1, &X1[3], &X1[2]);
-    ca_cn04_fe8_mul(&E2, &h2_0, &h2_1);
-    ca_cn04_fe8_sqr(&W2, &E2); ca_cn04_fe8_add(&W2, &W2, &W2); ca_cn04_fe8_add(&W2, &W2, &W2);
-    ca_cn04_fe8_mul(&T2, &W2, &E2);
-    ca_cn04_fe8_mul(&Z2, &Z1, &E2); ca_cn04_fe8_add(&Z2, &Z2, &Z2);
+    fe8_sub_inl(&h2_0, &X1[1], &X1[0]);
+    fe8_sub_inl(&h2_1, &X1[3], &X1[2]);
+    fe8_mul_inl(&E2, &h2_0, &h2_1, 0);
+    fe8_sqr_inl(&W2, &E2, 0); fe8_add_inl(&W2, &W2, &W2); fe8_add_inl(&W2, &W2, &W2); fe8_norm_inl(&W2);
+    fe8_mul_inl(&T2, &W2, &E2, 0);
+    fe8_mul_inl(&Z2, &Z1, &E2, 0); fe8_add_inl(&Z2, &Z2, &Z2); fe8_norm_inl(&Z2);
     pair_step(&X2[0], &N2[0], &X1[0], &N1[0], &X1[1], &N1[1], &h2_1, &W2, &T2);
     pair_step(&X2[1], &N2[1], &X1[2], &N1[2], &X1[3], &N1[3], &h2_0, &W2, &T2);
 
     ca_cn04_fe8 h3, W3, T3;
-    ca_cn04_fe8_sub(&h3, &X2[1], &X2[0]);
-    ca_cn04_fe8_sqr(&W3, &h3); ca_cn04_fe8_add(&W3, &W3, &W3); ca_cn04_fe8_add(&W3, &W3, &W3);
-    ca_cn04_fe8_mul(&T3, &W3, &h3);
-    ca_cn04_fe8_mul(Zo, &Z2, &h3); ca_cn04_fe8_add(Zo, Zo, Zo);
+    fe8_sub_inl(&h3, &X2[1], &X2[0]);
+    fe8_sqr_inl(&W3, &h3, 0); fe8_add_inl(&W3, &W3, &W3); fe8_add_inl(&W3, &W3, &W3); fe8_norm_inl(&W3);
+    fe8_mul_inl(&T3, &W3, &h3, 0);
+    fe8_mul_inl(Zo, &Z2, &h3, 0); fe8_add_inl(Zo, Zo, Zo); fe8_norm_inl(Zo);
     pair_step(Xo, No, &X2[0], &N2[0], &X2[1], &N2[1], &one, &W3, &T3);
 }
 
@@ -258,61 +334,61 @@ uint8_t ca_cn04_secp256k1_tree8_8x_checked(ca_cn04_fe8 *Xo, ca_cn04_fe8 *No, ca_
 
 void ca_cn04_secp256k1_dbl_jac_a0_8x(ca_cn04_fe8 *X, ca_cn04_fe8 *Y, ca_cn04_fe8 *Z) {
     ca_cn04_fe8 S, M, T, Y2, Y4, X2, twoS, M2, sub;
-    ca_cn04_fe8_sqr(&Y2, Y);
-    ca_cn04_fe8_mul(&S, X, &Y2);
-    ca_cn04_fe8_add(&S, &S, &S); ca_cn04_fe8_add(&S, &S, &S);
-    ca_cn04_fe8_sqr(&X2, X);
-    ca_cn04_fe8_add(&M, &X2, &X2); ca_cn04_fe8_add(&M, &M, &X2);
-    ca_cn04_fe8_sqr(&M2, &M);
-    ca_cn04_fe8_add(&twoS, &S, &S);
-    ca_cn04_fe8_sub(&T, &M2, &twoS);
-    ca_cn04_fe8_sub(&sub, &S, &T);
-    ca_cn04_fe8_mul(&Y4, &M, &sub);
-    ca_cn04_fe8_sqr(&Y2, &Y2);
-    ca_cn04_fe8_add(&Y2, &Y2, &Y2); ca_cn04_fe8_add(&Y2, &Y2, &Y2); ca_cn04_fe8_add(&Y2, &Y2, &Y2);
-    ca_cn04_fe8_mul(Z, Y, Z);
-    ca_cn04_fe8_add(Z, Z, Z);
+    fe8_sqr_inl(&Y2, Y, 0);
+    fe8_mul_inl(&S, X, &Y2, 0);
+    fe8_add_inl(&S, &S, &S); fe8_add_inl(&S, &S, &S); fe8_norm_inl(&S);
+    fe8_sqr_inl(&X2, X, 0);
+    fe8_add_inl(&M, &X2, &X2); fe8_add_inl(&M, &M, &X2); fe8_norm_inl(&M);
+    fe8_sqr_inl(&M2, &M, 0);
+    fe8_add_inl(&twoS, &S, &S);
+    fe8_sub_inl(&T, &M2, &twoS);
+    fe8_sub_inl(&sub, &S, &T);
+    fe8_mul_inl(&Y4, &M, &sub, 0);
+    fe8_sqr_inl(&Y2, &Y2, 0);
+    fe8_add_inl(&Y2, &Y2, &Y2); fe8_add_inl(&Y2, &Y2, &Y2); fe8_add_inl(&Y2, &Y2, &Y2);
+    fe8_mul_inl(Z, Y, Z, 0);
+    fe8_add_inl(Z, Z, Z); fe8_norm_inl(Z);
     *X = T;
-    ca_cn04_fe8_sub(Y, &Y4, &Y2);
+    fe8_sub_inl(Y, &Y4, &Y2);
 }
 
 void ca_cn04_secp256k1_dbl_tangent_4m3s_8x(ca_cn04_fe8 *X, ca_cn04_fe8 *N,
                                            ca_cn04_fe8 *Z, ca_cn04_fe8 *L) {
     ca_cn04_fe8 g, v, A, D, E, t1, t2, t3, Xp, Np, Lp, Zp;
-    ca_cn04_fe8_sqr(&g, N);
-    ca_cn04_fe8_mul(&v, X, &g);
-    ca_cn04_fe8_sqr(&A, L);
-    ca_cn04_fe8_add(&t1, &v, &v);
-    ca_cn04_fe8_sub(&Xp, &A, &t1);
-    ca_cn04_fe8_sub(&D, &Xp, &v);
-    ca_cn04_fe8_sqr(&E, &D);
-    ca_cn04_fe8_sub(&t1, L, &D);
-    ca_cn04_fe8_sub(&t2, &t1, &g);
-    ca_cn04_fe8_add(&t3, &t1, &g);
-    ca_cn04_fe8_mul(&Np, &t2, &t3);
-    ca_cn04_fe8_add(&t1, &A, &E);
-    ca_cn04_fe8_sub(&Np, &t1, &Np);
-    ca_cn04_fe8_mul(&Lp, L, &Np);
-    ca_cn04_fe8_add(&Lp, &E, &Lp);
-    ca_cn04_fe8_mul(&Zp, N, Z);
+    fe8_sqr_inl(&g, N, 1);
+    fe8_mul_inl(&v, X, &g, 1);
+    fe8_sqr_inl(&A, L, 1);
+    fe8_add_inl(&t1, &v, &v);
+    fe8_sub_inl(&Xp, &A, &t1);
+    fe8_sub_inl(&D, &Xp, &v);
+    fe8_sqr_inl(&E, &D, 0);
+    fe8_sub_inl(&t1, L, &D);
+    fe8_sub_inl(&t2, &t1, &g);
+    fe8_add_inl(&t3, &t1, &g); fe8_norm_inl(&t3);
+    fe8_mul_inl(&Np, &t2, &t3, 0);
+    fe8_add_inl(&t1, &A, &E);
+    fe8_sub_inl(&Np, &t1, &Np);
+    fe8_mul_inl(&Lp, L, &Np, 1);
+    fe8_add_inl(&Lp, &E, &Lp); fe8_norm_inl(&Lp);
+    fe8_mul_inl(&Zp, N, Z, 1);
     *X = Xp; *N = Np; *Z = Zp; *L = Lp;
 }
 
 void ca_cn04_secp256k1_plane_dbl_4m4s_8x(ca_cn04_fe8 *e, ca_cn04_fe8 *t,
                                          ca_cn04_fe8 *s, ca_cn04_fe8 *eta) {
     ca_cn04_fe8 G, u, tt, ee, F, tp, H, sp, etap, ep, ep_t;
-    ca_cn04_fe8_mul(&G, s, e);
-    ca_cn04_fe8_add(&ep_t, e, t);
-    ca_cn04_fe8_sqr(&u, &ep_t);
-    ca_cn04_fe8_sqr(&tt, t);
-    ca_cn04_fe8_sqr(&ee, e);
-    ca_cn04_fe8_sub(&F, &G, &u);
-    ca_cn04_fe8_sqr(&tp, &F);
-    ca_cn04_fe8_mul(&H, &tt, &F);
-    ca_cn04_fe8_mul(&sp, &ee, &G);
-    ca_cn04_fe8_mul(&etap, eta, &F);
-    ca_cn04_fe8_sub(&ep, &H, &tp);
-    ca_cn04_fe8_sub(&ep, &ep, &sp);
+    fe8_mul_inl(&G, s, e, 0);
+    fe8_add_inl(&ep_t, e, t); fe8_norm_inl(&ep_t);
+    fe8_sqr_inl(&u, &ep_t, 0);
+    fe8_sqr_inl(&tt, t, 0);
+    fe8_sqr_inl(&ee, e, 0);
+    fe8_sub_inl(&F, &G, &u);
+    fe8_sqr_inl(&tp, &F, 0);
+    fe8_mul_inl(&H, &tt, &F, 0);
+    fe8_mul_inl(&sp, &ee, &G, 0);
+    fe8_mul_inl(&etap, eta, &F, 0);
+    fe8_sub_inl(&ep, &H, &tp);
+    fe8_sub_inl(&ep, &ep, &sp);
     *e = ep; *t = tp; *s = sp; *eta = etap;
 }
 
@@ -342,10 +418,10 @@ int ca_cn04_secp256k1_selftest(void) {
         Y.v[i] = _mm512_set1_epi64((long long)gy[i]);
         Z.v[i] = _mm512_set1_epi64(i == 0 ? 1 : 0);
     }
-    ca_cn04_fe8_add(&N, &Y, &Y);
-    ca_cn04_fe8_sqr(&X2, &X);
-    ca_cn04_fe8_add(&L, &X2, &X2);
-    ca_cn04_fe8_add(&L, &L, &X2);
+    fe8_add_inl(&N, &Y, &Y); fe8_norm_inl(&N);
+    fe8_sqr_inl(&X2, &X, 0);
+    fe8_add_inl(&L, &X2, &X2);
+    fe8_add_inl(&L, &L, &X2); fe8_norm_inl(&L);
 
     ca_cn04_fe8 jX = X, jY = Y, jZ = Z;
     ca_cn04_secp256k1_dbl_jac_a0_8x(&jX, &jY, &jZ);
@@ -353,10 +429,10 @@ int ca_cn04_secp256k1_selftest(void) {
     ca_cn04_secp256k1_dbl_tangent_4m3s_8x(&tX, &tN, &tZ, &tL);
 
     ca_cn04_fe8 jZ2, tZ2, lhs, rhs;
-    ca_cn04_fe8_sqr(&jZ2, &jZ);
-    ca_cn04_fe8_sqr(&tZ2, &tZ);
-    ca_cn04_fe8_mul(&lhs, &jX, &tZ2);
-    ca_cn04_fe8_mul(&rhs, &tX, &jZ2);
+    fe8_sqr_inl(&jZ2, &jZ, 0);
+    fe8_sqr_inl(&tZ2, &tZ, 0);
+    fe8_mul_inl(&lhs, &jX, &tZ2, 0);
+    fe8_mul_inl(&rhs, &tX, &jZ2, 0);
     for (int lane = 0; lane < 8; lane++) {
         uint64_t lo[4], ro[4];
         ca_cn04_fe8_extract_mod_p(lo, &lhs, lane);
@@ -364,7 +440,6 @@ int ca_cn04_secp256k1_selftest(void) {
         if (memcmp(lo, ro, sizeof(lo)) != 0) return -1;
     }
 
-    /* Verify jX == exp_x2 * jZ^2 mod p */
     ca_cn04_fe8 ex;
     for (int i = 0; i < 5; i++) {
         uint64_t limb = 0;
@@ -375,7 +450,7 @@ int ca_cn04_secp256k1_selftest(void) {
         else limb = exp_x2[3] >> 16;
         ex.v[i] = _mm512_set1_epi64((long long)limb);
     }
-    ca_cn04_fe8_mul(&rhs, &ex, &jZ2);
+    fe8_mul_inl(&rhs, &ex, &jZ2, 0);
     uint64_t lo[4], ro[4];
     ca_cn04_fe8_extract_mod_p(lo, &jX, 0);
     ca_cn04_fe8_extract_mod_p(ro, &rhs, 0);
