@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0602Z-ext-level3-gluing-kuhn-descent-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -2411,6 +2411,167 @@
       ],
       "problem": "elliptic-net-instrument-cost",
       "unit": "ops_per_s"
+    },
+    {
+      "better": "lower",
+      "first": 3551.632528,
+      "latest": 3551.632528,
+      "latest_derived": {},
+      "metric": "fp_18b_kuhn_over_rho_ops30_ratio",
+      "points": [
+        {
+          "commit": "d77688cb0c76",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 6,
+          "record": "20261223T0602Z-ext-level3-gluing-kuhn-descent-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION, resolving LEAD-TRF-trace-level-gluing-and-kuhn-covers and LEAD-TRF-cover-catalog-jacobian-transfer; transfers_to_prime_field_fp: false): general degree-2 Jacobian norm phi_* verified at 100.0% across 3,840 divisor pairs (2,058 irreducible) and 2,400 [3]P round-trips; universal C_{a,b}^{(3)} covers 4,096/4,096 (100.0%) of ordinary curves including the 91.46% non-square C_1 Ciani complement; 306/306 verified blind [k]P == Q solves (0 extra Prym unknowns, 2|B U L|/sqrt(r) <= 0.4298); prime-field F_p obeys O_tilde(p) CRR conservation (slope 1.2610, 3,551.63x > rho at 18b), and non-descended F_{q^2}/F_{q^3} Kuhn loses by 404.96x and 511.04x to native S_3 MITM in 12.536 s [pcc:unverified]",
+          "value": 3551.632528
+        }
+      ],
+      "problem": "ext-ecdlp-level3-gluing-kuhn-descent",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 404.962264,
+      "latest": 404.962264,
+      "latest_derived": {},
+      "metric": "fq2_kuhn_over_s3_mitm_ops30_ratio",
+      "points": [
+        {
+          "commit": "d77688cb0c76",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 36,
+          "record": "20261223T0602Z-ext-level3-gluing-kuhn-descent-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION, resolving LEAD-TRF-trace-level-gluing-and-kuhn-covers and LEAD-TRF-cover-catalog-jacobian-transfer; transfers_to_prime_field_fp: false): general degree-2 Jacobian norm phi_* verified at 100.0% across 3,840 divisor pairs (2,058 irreducible) and 2,400 [3]P round-trips; universal C_{a,b}^{(3)} covers 4,096/4,096 (100.0%) of ordinary curves including the 91.46% non-square C_1 Ciani complement; 306/306 verified blind [k]P == Q solves (0 extra Prym unknowns, 2|B U L|/sqrt(r) <= 0.4298); prime-field F_p obeys O_tilde(p) CRR conservation (slope 1.2610, 3,551.63x > rho at 18b), and non-descended F_{q^2}/F_{q^3} Kuhn loses by 404.96x and 511.04x to native S_3 MITM in 12.536 s [pcc:unverified]",
+          "value": 404.962264
+        }
+      ],
+      "problem": "ext-ecdlp-level3-gluing-kuhn-descent",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 511.035443,
+      "latest": 511.035443,
+      "latest_derived": {},
+      "metric": "fq3_kuhn_over_s3_mitm_ops30_ratio",
+      "points": [
+        {
+          "commit": "d77688cb0c76",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 18,
+          "record": "20261223T0602Z-ext-level3-gluing-kuhn-descent-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION, resolving LEAD-TRF-trace-level-gluing-and-kuhn-covers and LEAD-TRF-cover-catalog-jacobian-transfer; transfers_to_prime_field_fp: false): general degree-2 Jacobian norm phi_* verified at 100.0% across 3,840 divisor pairs (2,058 irreducible) and 2,400 [3]P round-trips; universal C_{a,b}^{(3)} covers 4,096/4,096 (100.0%) of ordinary curves including the 91.46% non-square C_1 Ciani complement; 306/306 verified blind [k]P == Q solves (0 extra Prym unknowns, 2|B U L|/sqrt(r) <= 0.4298); prime-field F_p obeys O_tilde(p) CRR conservation (slope 1.2610, 3,551.63x > rho at 18b), and non-descended F_{q^2}/F_{q^3} Kuhn loses by 404.96x and 511.04x to native S_3 MITM in 12.536 s [pcc:unverified]",
+          "value": 511.035443
+        }
+      ],
+      "problem": "ext-ecdlp-level3-gluing-kuhn-descent",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 4096.0,
+      "latest": 4096.0,
+      "latest_derived": {},
+      "metric": "kuhn_universal_ordinary_coverage",
+      "points": [
+        {
+          "commit": "d77688cb0c76",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 4096,
+          "record": "20261223T0602Z-ext-level3-gluing-kuhn-descent-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION, resolving LEAD-TRF-trace-level-gluing-and-kuhn-covers and LEAD-TRF-cover-catalog-jacobian-transfer; transfers_to_prime_field_fp: false): general degree-2 Jacobian norm phi_* verified at 100.0% across 3,840 divisor pairs (2,058 irreducible) and 2,400 [3]P round-trips; universal C_{a,b}^{(3)} covers 4,096/4,096 (100.0%) of ordinary curves including the 91.46% non-square C_1 Ciani complement; 306/306 verified blind [k]P == Q solves (0 extra Prym unknowns, 2|B U L|/sqrt(r) <= 0.4298); prime-field F_p obeys O_tilde(p) CRR conservation (slope 1.2610, 3,551.63x > rho at 18b), and non-descended F_{q^2}/F_{q^3} Kuhn loses by 404.96x and 511.04x to native S_3 MITM in 12.536 s [pcc:unverified]",
+          "value": 4096.0
+        }
+      ],
+      "problem": "ext-ecdlp-level3-gluing-kuhn-descent",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 2400.0,
+      "latest": 2400.0,
+      "latest_derived": {},
+      "metric": "phi_deg3_roundtrip_and_orthogonality_passed",
+      "points": [
+        {
+          "commit": "d77688cb0c76",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 2400,
+          "record": "20261223T0602Z-ext-level3-gluing-kuhn-descent-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION, resolving LEAD-TRF-trace-level-gluing-and-kuhn-covers and LEAD-TRF-cover-catalog-jacobian-transfer; transfers_to_prime_field_fp: false): general degree-2 Jacobian norm phi_* verified at 100.0% across 3,840 divisor pairs (2,058 irreducible) and 2,400 [3]P round-trips; universal C_{a,b}^{(3)} covers 4,096/4,096 (100.0%) of ordinary curves including the 91.46% non-square C_1 Ciani complement; 306/306 verified blind [k]P == Q solves (0 extra Prym unknowns, 2|B U L|/sqrt(r) <= 0.4298); prime-field F_p obeys O_tilde(p) CRR conservation (slope 1.2610, 3,551.63x > rho at 18b), and non-descended F_{q^2}/F_{q^3} Kuhn loses by 404.96x and 511.04x to native S_3 MITM in 12.536 s [pcc:unverified]",
+          "value": 2400.0
+        }
+      ],
+      "problem": "ext-ecdlp-level3-gluing-kuhn-descent",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 3840.0,
+      "latest": 3840.0,
+      "latest_derived": {},
+      "metric": "phi_pushforward_homomorphism_passed",
+      "points": [
+        {
+          "commit": "d77688cb0c76",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 3840,
+          "record": "20261223T0602Z-ext-level3-gluing-kuhn-descent-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION, resolving LEAD-TRF-trace-level-gluing-and-kuhn-covers and LEAD-TRF-cover-catalog-jacobian-transfer; transfers_to_prime_field_fp: false): general degree-2 Jacobian norm phi_* verified at 100.0% across 3,840 divisor pairs (2,058 irreducible) and 2,400 [3]P round-trips; universal C_{a,b}^{(3)} covers 4,096/4,096 (100.0%) of ordinary curves including the 91.46% non-square C_1 Ciani complement; 306/306 verified blind [k]P == Q solves (0 extra Prym unknowns, 2|B U L|/sqrt(r) <= 0.4298); prime-field F_p obeys O_tilde(p) CRR conservation (slope 1.2610, 3,551.63x > rho at 18b), and non-descended F_{q^2}/F_{q^3} Kuhn loses by 404.96x and 511.04x to native S_3 MITM in 12.536 s [pcc:unverified]",
+          "value": 3840.0
+        }
+      ],
+      "problem": "ext-ecdlp-level3-gluing-kuhn-descent",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 12.536,
+      "latest": 12.536,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "d77688cb0c76",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 306,
+          "record": "20261223T0602Z-ext-level3-gluing-kuhn-descent-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION, resolving LEAD-TRF-trace-level-gluing-and-kuhn-covers and LEAD-TRF-cover-catalog-jacobian-transfer; transfers_to_prime_field_fp: false): general degree-2 Jacobian norm phi_* verified at 100.0% across 3,840 divisor pairs (2,058 irreducible) and 2,400 [3]P round-trips; universal C_{a,b}^{(3)} covers 4,096/4,096 (100.0%) of ordinary curves including the 91.46% non-square C_1 Ciani complement; 306/306 verified blind [k]P == Q solves (0 extra Prym unknowns, 2|B U L|/sqrt(r) <= 0.4298); prime-field F_p obeys O_tilde(p) CRR conservation (slope 1.2610, 3,551.63x > rho at 18b), and non-descended F_{q^2}/F_{q^3} Kuhn loses by 404.96x and 511.04x to native S_3 MITM in 12.536 s [pcc:unverified]",
+          "value": 12.536
+        }
+      ],
+      "problem": "ext-ecdlp-level3-gluing-kuhn-descent",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

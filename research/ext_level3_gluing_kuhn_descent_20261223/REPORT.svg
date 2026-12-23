@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="310" viewBox="0 0 860 310">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="430" y="19" font-family="DejaVu Sans, sans-serif" font-size="11.0" font-weight="bold" fill="#0f172a" text-anchor="middle">EXT-LEVEL3-GLUING-KUHN-DESCENT-20261223: Non-Ciani Census (91.5%) &amp; Cold ops30 Scaling Across F_p, F_{q^2}, F_{q^3}</text>
+<rect x="48" y="44" width="320" height="214" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="208.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="9.0" font-weight="bold" fill="#1e3a8a" text-anchor="middle">A. 3-Stratum Census (4,096 Curves) vs Kuhn 100%</text>
+<line x1="48" y1="258.0" x2="368" y2="258.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="43" y="260.6" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">0%</text>
+<line x1="48" y1="208.5" x2="368" y2="208.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="43" y="211.1" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">25%</text>
+<line x1="48" y1="159.0" x2="368" y2="159.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="43" y="161.6" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">50%</text>
+<line x1="48" y1="109.5" x2="368" y2="109.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="43" y="112.1" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">75%</text>
+<line x1="48" y1="60.0" x2="368" y2="60.0" stroke="#15803d" stroke-width="0.9" stroke-dasharray="4,2"/>
+<text x="43" y="62.6" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">100%</text>
+<rect x="69.0" y="242.3" width="38.0" height="15.7" fill="#16a34a"/>
+<rect x="69.0" y="195.2" width="38.0" height="47.2" fill="#2563eb"/>
+<rect x="69.0" y="60.0" width="38.0" height="135.2" fill="#9333ea"/>
+<text x="88.0" y="252.4" font-family="DejaVu Sans, sans-serif" font-size="6.3" font-weight="bold" fill="#ffffff" text-anchor="middle">7.9%</text>
+<text x="88.0" y="220.9" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#ffffff" text-anchor="middle">23.8%</text>
+<text x="88.0" y="129.8" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#ffffff" text-anchor="middle">68.3%</text>
+<text x="88.0" y="270" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#1e293b" text-anchor="middle">F_p (14-20b)</text>
+<rect x="149.0" y="246.0" width="38.0" height="12.0" fill="#16a34a"/>
+<rect x="149.0" y="197.3" width="38.0" height="48.7" fill="#2563eb"/>
+<rect x="149.0" y="60.0" width="38.0" height="137.3" fill="#9333ea"/>
+<text x="168.0" y="254.2" font-family="DejaVu Sans, sans-serif" font-size="6.3" font-weight="bold" fill="#ffffff" text-anchor="middle">6.1%</text>
+<text x="168.0" y="223.8" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#ffffff" text-anchor="middle">24.6%</text>
+<text x="168.0" y="130.8" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#ffffff" text-anchor="middle">69.3%</text>
+<text x="168.0" y="270" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#1e293b" text-anchor="middle">F_{q^2} (q=43-307)</text>
+<rect x="229.0" y="235.3" width="38.0" height="22.7" fill="#16a34a"/>
+<rect x="229.0" y="172.3" width="38.0" height="63.0" fill="#2563eb"/>
+<rect x="229.0" y="60.0" width="38.0" height="112.3" fill="#9333ea"/>
+<text x="248.0" y="248.9" font-family="DejaVu Sans, sans-serif" font-size="6.3" font-weight="bold" fill="#ffffff" text-anchor="middle">11.5%</text>
+<text x="248.0" y="206.0" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#ffffff" text-anchor="middle">31.8%</text>
+<text x="248.0" y="118.3" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#ffffff" text-anchor="middle">56.7%</text>
+<text x="248.0" y="270" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#1e293b" text-anchor="middle">F_{q^3} (q=17-79)</text>
+<rect x="309.0" y="241.1" width="38.0" height="16.9" fill="#16a34a"/>
+<rect x="309.0" y="187.4" width="38.0" height="53.7" fill="#2563eb"/>
+<rect x="309.0" y="60.0" width="38.0" height="127.4" fill="#9333ea"/>
+<text x="328.0" y="251.7" font-family="DejaVu Sans, sans-serif" font-size="6.3" font-weight="bold" fill="#ffffff" text-anchor="middle">8.5%</text>
+<text x="328.0" y="216.4" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#ffffff" text-anchor="middle">27.1%</text>
+<text x="328.0" y="125.9" font-family="DejaVu Sans, sans-serif" font-size="6.5" font-weight="bold" fill="#ffffff" text-anchor="middle">64.3%</text>
+<text x="328.0" y="270" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#1e293b" text-anchor="middle">Total (4,096)</text>
+<rect x="52" y="274.5" width="8" height="6.5" fill="#9333ea"/>
+<text x="64" y="280.2" font-family="DejaVu Sans, sans-serif" font-size="6.7" fill="#0f172a">S2: Non-Ciani &amp; 3 !| t_E (64.3%, Kuhn covers)</text>
+<rect x="52" y="284.0" width="8" height="6.5" fill="#2563eb"/>
+<text x="64" y="289.7" font-family="DejaVu Sans, sans-serif" font-size="6.7" fill="#0f172a">S1: Non-Ciani &amp; 3 | t_E (27.1%, (3,3) + Kuhn)</text>
+<rect x="52" y="293.5" width="8" height="6.5" fill="#16a34a"/>
+<text x="64" y="299.2" font-family="DejaVu Sans, sans-serif" font-size="6.7" fill="#0f172a">S3: C_1-Square Ciani / (2,2) Glued (8.5%)</text>
+<rect x="418" y="44" width="424" height="214" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="630.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="9.0" font-weight="bold" fill="#1e3a8a" text-anchor="middle">B. Cold log10(ops30) vs log2(r): CRR Conservation vs Weil Descent</text>
+<line x1="418" y1="258.0" x2="842" y2="258.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="413" y="260.6" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">10^4</text>
+<line x1="418" y1="215.2" x2="842" y2="215.2" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="413" y="217.8" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">10^5</text>
+<line x1="418" y1="172.4" x2="842" y2="172.4" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="413" y="175.0" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">10^6</text>
+<line x1="418" y1="129.6" x2="842" y2="129.6" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="413" y="132.2" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">10^7</text>
+<line x1="418" y1="86.8" x2="842" y2="86.8" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="413" y="89.4" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">10^8</text>
+<line x1="418" y1="44.0" x2="842" y2="44.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="413" y="46.6" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="end">10^9</text>
+<line x1="429.0" y1="44" x2="429.0" y2="258" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="429.0" y="270" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="middle">2^10</text>
+<line x1="539.1" y1="44" x2="539.1" y2="258" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="539.1" y="270" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="middle">2^12</text>
+<line x1="649.3" y1="44" x2="649.3" y2="258" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="649.3" y="270" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="middle">2^14</text>
+<line x1="759.4" y1="44" x2="759.4" y2="258" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="759.4" y="270" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="middle">2^16</text>
+<line x1="814.5" y1="44" x2="814.5" y2="258" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="814.5" y="270" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#475569" text-anchor="middle">2^17</text>
+<text x="630.0" y="282" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#1e293b" text-anchor="middle">Subgroup Order r (log2 scale; transfers_to_prime_field_fp: false)</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="1.8" points="600.8,123.7 732.3,92.1 820.8,57.6"/>
+<circle cx="600.8" cy="123.7" r="2.3" fill="#dc2626"/>
+<circle cx="732.3" cy="92.1" r="2.3" fill="#dc2626"/>
+<circle cx="820.8" cy="57.6" r="2.3" fill="#dc2626"/>
+<rect x="424" y="49.0" width="256" height="9.8" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="426" y1="53.8" x2="439" y2="53.8" stroke="#dc2626" stroke-width="1.8"/>
+<text x="443" y="56.3" font-family="DejaVu Sans, sans-serif" font-size="6.7" fill="#0f172a">F_p Kuhn3 Coset 2LP (slope 1.26, 3552x &gt; rho @18b)</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2" points="443.3,149.9 531.2,137.7 615.1,123.3 660.2,102.3 714.1,86.4 788.2,65.0"/>
+<circle cx="443.3" cy="149.9" r="2.3" fill="#ea580c"/>
+<circle cx="531.2" cy="137.7" r="2.3" fill="#ea580c"/>
+<circle cx="615.1" cy="123.3" r="2.3" fill="#ea580c"/>
+<circle cx="660.2" cy="102.3" r="2.3" fill="#ea580c"/>
+<circle cx="714.1" cy="86.4" r="2.3" fill="#ea580c"/>
+<circle cx="788.2" cy="65.0" r="2.3" fill="#ea580c"/>
+<rect x="424" y="59.2" width="256" height="9.8" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="426" y1="64.0" x2="439" y2="64.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2"/>
+<text x="443" y="66.5" font-family="DejaVu Sans, sans-serif" font-size="6.7" fill="#0f172a">F_{q^2} Kuhn3 Coset 2LP (slope 1.09, no F_q descent)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.8" points="443.3,248.6 531.2,236.6 615.1,223.6 660.2,217.6 714.1,209.0 788.2,198.6"/>
+<circle cx="443.3" cy="248.6" r="2.3" fill="#2563eb"/>
+<circle cx="531.2" cy="236.6" r="2.3" fill="#2563eb"/>
+<circle cx="615.1" cy="223.6" r="2.3" fill="#2563eb"/>
+<circle cx="660.2" cy="217.6" r="2.3" fill="#2563eb"/>
+<circle cx="714.1" cy="209.0" r="2.3" fill="#2563eb"/>
+<circle cx="788.2" cy="198.6" r="2.3" fill="#2563eb"/>
+<rect x="424" y="69.4" width="256" height="9.8" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="426" y1="74.2" x2="439" y2="74.2" stroke="#2563eb" stroke-width="1.8"/>
+<text x="443" y="76.7" font-family="DejaVu Sans, sans-serif" font-size="6.7" fill="#0f172a">F_{q^2} Native S_3 (2+1) MITM (405x faster than Kuhn3)</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="1.8" points="443.3,222.4 531.2,222.2 615.1,215.9 660.2,210.8 714.1,206.4 788.2,203.8"/>
+<circle cx="443.3" cy="222.4" r="2.3" fill="#16a34a"/>
+<circle cx="531.2" cy="222.2" r="2.3" fill="#16a34a"/>
+<circle cx="615.1" cy="215.9" r="2.3" fill="#16a34a"/>
+<circle cx="660.2" cy="210.8" r="2.3" fill="#16a34a"/>
+<circle cx="714.1" cy="206.4" r="2.3" fill="#16a34a"/>
+<circle cx="788.2" cy="203.8" r="2.3" fill="#16a34a"/>
+<rect x="424" y="79.6" width="256" height="9.8" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="426" y1="84.4" x2="439" y2="84.4" stroke="#16a34a" stroke-width="1.8"/>
+<text x="443" y="86.9" font-family="DejaVu Sans, sans-serif" font-size="6.7" fill="#0f172a">F_{q^2} S3 Conj-(2,2) Weil Descent (slope 0.29 in r)</text>
+<polyline fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="2,2" points="443.3,222.6 531.2,219.6 615.1,213.8 660.2,211.2 714.1,209.5 788.2,209.1"/>
+<circle cx="443.3" cy="222.6" r="2.3" fill="#475569"/>
+<circle cx="531.2" cy="219.6" r="2.3" fill="#475569"/>
+<circle cx="615.1" cy="213.8" r="2.3" fill="#475569"/>
+<circle cx="660.2" cy="211.2" r="2.3" fill="#475569"/>
+<circle cx="714.1" cy="209.5" r="2.3" fill="#475569"/>
+<circle cx="788.2" cy="209.1" r="2.3" fill="#475569"/>
+<rect x="424" y="89.8" width="256" height="9.8" fill="#ffffff" fill-opacity="0.88"/>
+<line x1="426" y1="94.6" x2="439" y2="94.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="2,2"/>
+<text x="443" y="97.1" font-family="DejaVu Sans, sans-serif" font-size="6.7" fill="#0f172a">W=16 Cycle-Free Pollard rho (O(sqrt(r)) baseline)</text>
+<rect x="504" y="236" width="330" height="17" rx="3" fill="#ecfdf5" stroke="#86efac" stroke-width="0.8"/>
+<text x="669" y="247" font-family="DejaVu Sans, sans-serif" font-size="6.8" font-weight="bold" fill="#166534" text-anchor="middle">Part A phi_*: 3,840/3,840 hom | 2,400/2,400 [3]P | 306/306 [k]P==Q | 29 Lean thms</text>
+</svg>

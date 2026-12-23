@@ -3,7 +3,7 @@ id: EXP-EXT-LEVEL3-GLUING-KUHN-DESCENT-001
 experiment_tag: EXT-LEVEL3-GLUING-KUHN-DESCENT-20261223
 version: 1
 title: "Level-3 (3 | t_E) trace anti-isometry gluing, general degree-2 Mumford Jacobian norm phi_*, and universal monic degree-3 Chebyshev-Kuhn coset-chain genus-2 descent across F_p, F_{q^2}, and F_{q^3} (covering the non-square C_1 Ciani complement)"
-status: frozen
+status: completed
 owner: antigravity
 created: "2026-12-23"
 transfers_to_prime_field_fp: false
@@ -174,3 +174,66 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION
+  falsifier_triggered: false
+  transfers_to_prime_field_fp: false
+  commit_1_freeze_sha: fea049b08c747a449b37cdf38996fda62f929b9c
+  commit_2_implement_sha: d77688cb0c76b09eb4348a07938dd9335357c379
+  measurements_file: research/ext_level3_gluing_kuhn_descent_20261223/results/measurements.json
+  measurements_sha256: ca065d1483621ec3f93cbda25a15c3f1adfdfdea25b9645f5ee3a552fd68b3b3
+  benchrec_record: benchmarks/records/20261223T0602Z-ext-level3-gluing-kuhn-descent-20261223.json
+  otto_ledger: research/ext_level3_gluing_kuhn_descent_20261223/otto_lab/ledger.jsonl
+  otto_entries: 18
+  lean_theorems: 29
+  lean_sorry_count: 0
+  summary_metrics:
+    elapsed_s: 12.536
+    gl2_f3_invertible_total: 48
+    gl2_f3_trace_zero_with_anti_isometry: "18/18 (1.000000)"
+    gl2_f3_trace_nonzero_with_anti_isometry: "0/30 (0.000000)"
+    part_a_curves_certified: "48/48"
+    part_a_divisor_hom_pairs_passed: "3840/3840 (1.000000)"
+    part_a_prym_hom_pairs_passed: "3840/3840 (1.000000)"
+    part_a_irreducible_deg2_divisors_tested: 2058
+    part_a_deg3_roundtrip_points_passed: "2400/2400 (1.000000)"
+    part_a_kani_rosen_orthogonality_passed: "2400/2400 (1.000000)"
+    part_a_jac_order_annihilation_passed: "768/768 (1.000000)"
+    part_b_ordinary_curves_scanned: 4096
+    part_b_stratum_s1_non_ciani_trace3: 1111
+    part_b_stratum_s2_non_ciani_notrace3: 2635
+    part_b_stratum_s3_ciani_square: 350
+    part_b_non_ciani_complement_fraction: 0.914551
+    part_b_kuhn_universal_applicability: "4096/4096 (1.000000)"
+    part_c_verified_e2e_solves: "294/294"
+    planted_controls_passed: "12/12"
+    max_two_bul_over_sqrt_r_kuhn_mitm: 0.429803
+    max_bul_over_sqrt_r_all: 0.427873
+    fp_kuhn_ols_slope_14_18b: 1.260978
+    fp_18b_kuhn_over_rho_geomean: 3551.632528
+    fp_18b_kuhn_over_m5_mitm_geomean: 3068.586505
+    fq2_kuhn_ols_slope_q43_307: 1.085062
+    fq2_conj22_ols_slope_q43_307: 0.289872
+    fq2_kuhn_over_s3_mitm_geomean: 404.962264
+    fq2_kuhn_over_rho_geomean: 262.269640
+    fq2_s3_kuhn_over_conj22_geomean: 308.597043
+    fq3_kuhn_ols_slope_q17_31: 0.736380
+    fq3_ciani222_ols_slope_q17_79: 0.561273
+    fq3_kuhn_over_s3_mitm_geomean_q17_31: 511.035443
+    fq3_kuhn_over_rho_geomean_q17_31: 235.533729
+    fq3_s3_kuhn_over_ciani222_geomean_q17_31: 242.351887
+  note: >-
+    Clean-tree measurement completed in 12.536 s across 48 certified curves and 4,096 scanned ordinary
+    curves spanning F_p (14..20b), F_{q^2} (q=43..307), and F_{q^3} (q=17..79) [pcc:unverified].
+    Mechanism confirmed (MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION, resolving
+    LEAD-TRF-trace-level-gluing-and-kuhn-covers and LEAD-TRF-cover-catalog-jacobian-transfer;
+    transfers_to_prime_field_fp: false): general degree-2 Mumford Jacobian norm phi_* and Prym norm
+    phi_{pry,*} achieved 3,840/3,840 (100.0%) homomorphism (including 2,058 irreducible degree-2
+    divisors), 2,400/2,400 (100.0%) phi_*(phi^*(P)) == [3]P round-trip and Kani-Rosen orthogonality,
+    and exact #Jac == #E * #E'_{pry} certificates; universal Chebyshev-Kuhn C_{a,b}^{(3)} covers
+    4,096/4,096 (100.0%) of ordinary non-j=0,1728 curves including the 91.46% (3,746/4,096) non-square
+    C_1 Ciani complement; 306/306 (100.0%) executed blind [k]P == Q solves pass with 0 extra Prym
+    unknowns and 2|B U L|/sqrt(r) <= 0.4298 < 0.45; prime-field F_p obeys O_tilde(p) Clifford-Riemann-Roch
+    conservation (slope 1.2610, 3,551.63x ops30 vs Pollard rho at 18b), and without Weil subfield descent
+    C_b^{(3)}/F_{q^m} loses by 404.96x (F_{q^2}) and 511.04x (F_{q^3}) to native Weil-descended S_3 MITM [pcc:unverified].
