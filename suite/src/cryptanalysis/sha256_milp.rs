@@ -470,10 +470,30 @@ pub fn solve_milp_trail(config: &MilpTrailConfig) -> Result<Option<DiffTrail>> {
             add_forced_with_blockers(&mut pb, act_a[t+1], src, &bl);
         }
 
+        // --- T2 coupling constraint ---
+        // When a[t] is the sole active T2 input (a[t-1]=a[t-2]=0), T2 is
+        // forced non-zero (Σ₀(Δa)≠0). Then new_a = T1+T2 means either
+        // new_a≠0, or T1=-T2≠0 forcing new_e=d+T1≠0 (when d=0).
+        // So: act_e[t+1] + act_a[t+1] ≥ act_a[t] - act_a[t-1] - act_a[t-2] - act_a[t-3]
+        {
+            let mut terms: Vec<(highs::Col, f64)> = vec![
+                (act_e[t+1], 1.0), (act_a[t+1], 1.0),
+            ];
+            if let Some(c) = get_a(ti) { terms.push((c, -1.0)); }
+            if let Some(c) = get_a(ti-1) { terms.push((c, 1.0)); }
+            if let Some(c) = get_a(ti-2) { terms.push((c, 1.0)); }
+            if let Some(c) = get_a(ti-3) { terms.push((c, 1.0)); }
+            pb.add_row(0.0..=f64::INFINITY, terms);
+        }
+
         // --- Step weight lower bounds ---
         pb.add_row(0.0..=f64::INFINITY, [(w_step[t], 1.0), (act_a[t+1], -1.0)]);
         pb.add_row(0.0..=f64::INFINITY, [(w_step[t], 1.0), (act_e[t+1], -1.0)]);
         pb.add_row(0.0..=f64::INFINITY, [(w_step[t], 1.0), (act_w[t], -1.0)]);
+        // Sum: each active output addition costs weight
+        pb.add_row(0.0..=f64::INFINITY, [
+            (w_step[t], 1.0), (act_a[t+1], -1.0), (act_e[t+1], -1.0),
+        ]);
     }
 
     // ─── Solve ───
@@ -795,8 +815,39 @@ pub fn solve_milp_trail_bitlevel(config: &MilpTrailConfig) -> Result<Option<Diff
         act_w.push(act);
     }
 
-    // Round function weight constraints
+    // Round function constraints
     for t in 0..r {
+        let ti = t as i32;
+        let get_a_up = |idx: i32| -> Option<highs::Col> {
+            if idx < 0 { if config.standard_iv { None } else { Some(act_a[0]) } }
+            else if (idx as usize) <= r { Some(act_a[idx as usize]) }
+            else { None }
+        };
+        let get_e_up = |idx: i32| -> Option<highs::Col> {
+            if idx < 0 { if config.standard_iv { None } else { Some(act_e[0]) } }
+            else if (idx as usize) <= r { Some(act_e[idx as usize]) }
+            else { None }
+        };
+
+        // Collect all 9 input activities
+        let inputs_bl: Vec<highs::Col> = [
+            get_a_up(ti), get_a_up(ti-1), get_a_up(ti-2), get_a_up(ti-3),
+            get_e_up(ti), get_e_up(ti-1), get_e_up(ti-2), get_e_up(ti-3),
+        ].iter().filter_map(|x| *x).chain(std::iter::once(act_w[t])).collect();
+
+        // Upper bound: outputs need at least one active input
+        {
+            let mut terms: Vec<(highs::Col, f64)> = vec![(act_e[t+1], 1.0)];
+            for &c in &inputs_bl { terms.push((c, -1.0)); }
+            pb.add_row(f64::NEG_INFINITY..=0.0, terms);
+        }
+        {
+            let mut terms: Vec<(highs::Col, f64)> = vec![(act_a[t+1], 1.0)];
+            for &c in &inputs_bl { terms.push((c, -1.0)); }
+            pb.add_row(f64::NEG_INFINITY..=0.0, terms);
+        }
+
+        // Step weight lower bounds
         pb.add_row(0.0..=f64::INFINITY, [
             (w_step[t], 1.0), (act_a[t + 1], -1.0)
         ]);
@@ -805,6 +856,10 @@ pub fn solve_milp_trail_bitlevel(config: &MilpTrailConfig) -> Result<Option<Diff
         ]);
         pb.add_row(0.0..=f64::INFINITY, [
             (w_step[t], 1.0), (act_w[t], -1.0)
+        ]);
+        // Sum: each active output addition costs weight
+        pb.add_row(0.0..=f64::INFINITY, [
+            (w_step[t], 1.0), (act_a[t + 1], -1.0), (act_e[t + 1], -1.0),
         ]);
     }
 
@@ -886,6 +941,19 @@ pub fn solve_milp_trail_bitlevel(config: &MilpTrailConfig) -> Result<Option<Diff
         if let Some(src) = get_a_bl(ti) {
             let bl: Vec<_> = all_inputs.iter().filter(|&&b| b != src).copied().collect();
             add_forced_bl(&mut pb, act_a[t+1], src, &bl);
+        }
+
+        // T2 coupling: when a[t] is the sole active T2 input, T2≠0,
+        // so at least one output must be active.
+        {
+            let mut terms: Vec<(highs::Col, f64)> = vec![
+                (act_e[t+1], 1.0), (act_a[t+1], 1.0),
+            ];
+            if let Some(c) = get_a_bl(ti) { terms.push((c, -1.0)); }
+            if let Some(c) = get_a_bl(ti-1) { terms.push((c, 1.0)); }
+            if let Some(c) = get_a_bl(ti-2) { terms.push((c, 1.0)); }
+            if let Some(c) = get_a_bl(ti-3) { terms.push((c, 1.0)); }
+            pb.add_row(0.0..=f64::INFINITY, terms);
         }
     }
 
