@@ -623,6 +623,7 @@ fn mw_basis_completion_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
     let cfg: mw_basis_completion::MwBasisConfig = serde_json::from_slice(&bytes)
         .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
     let report = mw_basis_completion::evaluate_mw_basis_control(&cfg)?;
+    let elapsed_milliseconds = report.elapsed_milliseconds;
     Ok(json!({
         "schema_version": 1,
         "operation": "mw-basis-completion",
@@ -631,6 +632,7 @@ fn mw_basis_completion_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
         "input": args.input,
         "receipt": {
             "invocation": format!("ca-icx mw-basis-completion --input {} --json", args.input.display()),
+            "elapsed_milliseconds": elapsed_milliseconds,
             "binary_blake3": super::ic::binary_hash(),
             "source_commit": super::ic::git_commit(),
         },

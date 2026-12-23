@@ -217,6 +217,7 @@ pub struct MwBasisReport {
     pub verified_recoveries: usize,
     pub honest_positive_targets: usize,
     pub errors: usize,
+    #[serde(skip)]
     pub elapsed_milliseconds: u64,
     pub resource_limit_exceeded: bool,
     pub complete: bool,
