@@ -3,7 +3,7 @@ id: EXP-LOSSY-DOUBLING-PROP-24B-001
 experiment_tag: LOSSY-DOUBLING-PROPAGATION-24B-20261223
 version: 1
 title: "Multi-step disjoint lossy doubling projection panel (16..24 bits, L in {1, 2, 3, 4, 6}), exact diagnosis of the 16-bit z = 16.9 one-step doubling anomaly, endpoint-only (G, Q) forward-backward scalar trellis belief propagation vs planted leaky side-channel hint control, and cold ECDLP cost vs cyclefree_pollard_rho"
-status: in_progress
+status: completed
 owner: antigravity
 created: "2026-12-23"
 tags:
@@ -187,3 +187,49 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: OBSTRUCTION-CONFIRMED-RIGIDITY-AND-SPECTRAL-MIXING
+  falsifier_triggered: false
+  commit_1_freeze_sha: 5b88441d859f793c40344b1623f8160ab17f021a
+  commit_2_implement_sha: 9f77ab6e71247e217ef82371b8b0327ca4dfd237
+  measurements_file: research/prime_field_lossy_doubling_prop_20261223/results/measurements.json
+  measurements_sha256: 57906f9aa24afcc81c14f10139d7f03c57c8da271917c8ce62b8483b76c268d2
+  benchrec_record: benchmarks/records/20261223T0435Z-lossy-doubling-prop-24b-20261223.json
+  otto_ledger: research/prime_field_lossy_doubling_prop_20261223/otto_lab/ledger.jsonl
+  otto_entries: 18
+  lean_theorems: 46
+  lean_sorry_count: 0
+  summary_metrics:
+    elapsed_s: 8.806173
+    peak_rss_kb: 14936
+    joint_22_24b_l4_6_exceed_3_5_pairs: 0
+    max_22b_l4_6_z_perm: 2.459999
+    max_24b_l4_6_z_perm: 2.531856
+    legacy_p39119_with_rep_top3x_z: 16.4479
+    legacy_p39119_random_bij_z: 9.3565
+    legacy_p39119_dedup_top3x_z: 3.5021
+    c16_with_rep_max6_mean_z: 17.1502
+    c16_random_bij_with_rep_mean_z: 14.7362
+    c16_kummer_dedup_x_msb4_mean_z: 0.4349
+    max_bp_bit_z_20_24b: 1.502082
+    c24_endpoint_bp_bit_accuracy: 0.496663
+    c24_endpoint_bp_mitm_mean_ops30: 134885.81
+    c24_cyclefree_rho_mean_ops30: 48969.38
+    c24_bp_mitm_over_rho_ops30: 2.7545
+    c24_planted_sidechannel_mean_ops30: 2563.09
+    c24_planted_sidechannel_mean_wall_ns: 4385.55
+    planted_sidechannel_exact_recovery: "480/480"
+    all_blind_dlp_verified: "1440/1440"
+  note: >-
+    All 1,800 multi-step contingency tables, 10 ablation cells, 2,560 scalar trellis decodes
+    (51,200 bit predictions), and 1,440/1,440 verified blind ECDLP solves completed in 8.806 s
+    (peak RSS 14,936 KiB) [pcc:unverified]. Frozen falsifier NOT triggered
+    (OBSTRUCTION-CONFIRMED-RIGIDITY-AND-SPECTRAL-MIXING): the 2026-11-10 16-bit max z = 16.91
+    anomaly is reproduced (z = +16.45 on p = 39119; +17.15 on c16 vs +14.74 for a pure random
+    bijection) and diagnosed as with-replacement canonical-y / Kummer oversampling N / M_eff
+    against a row-shuffle null, collapsing to z = +0.43 once Kummer-deduplicated; 0/72 multi-step
+    (L in {4, 6}) projection pairs exceed z = 3.5 at both 22 and 24 bits; endpoint-only (G, Q)
+    trellis BP yields 0.000 bits of scalar bias (49.67%..50.30%, max z = +1.50 <= 3.5) and loses
+    2.75x in ops30 (4.78x in wall time) to cyclefree_pollard_rho at 24 bits, whereas planted
+    intermediate 4-bit tags recover 480/480 (100.0%) exact scalars in 4.39 us (< 1 ms) [pcc:unverified].
