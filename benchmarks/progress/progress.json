@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0236Z-semaev-solving-degree-lb-20261222",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,144 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.457143,
+      "latest": 1.457143,
+      "latest_derived": {},
+      "metric": "m3_sym_semaev_ols_slope_vs_d",
+      "points": [
+        {
+          "commit": "6522bf452a79",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 72,
+          "record": "20261223T0236Z-semaev-solving-degree-lb-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Falsifier NOT triggered (2628/2628 Macaulay+F4 runs verified 100% SAT/UNSAT in 52.65 s): sym_semaev matches BFS semi_regular_random_ctrl identically (0 degree drop across all 21 (m,d) cells and 6 primes, slopes 1.000, 1.457, 2.000 >> 0.80) while unsym_semaev grows with slopes 1.000, 1.743, 4.000 >> 0.80 and planted_syzygy_ctrl drops d_FF to 2..3 [pcc:unverified]",
+          "value": 1.457143
+        }
+      ],
+      "problem": "prime-ecdlp-semaev-solving-degree-lb",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 3.0,
+      "latest": 3.0,
+      "latest_derived": {},
+      "metric": "m4_d8_planted_syzygy_d_ff",
+      "points": [
+        {
+          "commit": "6522bf452a79",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 12,
+          "record": "20261223T0236Z-semaev-solving-degree-lb-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Falsifier NOT triggered (2628/2628 Macaulay+F4 runs verified 100% SAT/UNSAT in 52.65 s): sym_semaev matches BFS semi_regular_random_ctrl identically (0 degree drop across all 21 (m,d) cells and 6 primes, slopes 1.000, 1.457, 2.000 >> 0.80) while unsym_semaev grows with slopes 1.000, 1.743, 4.000 >> 0.80 and planted_syzygy_ctrl drops d_FF to 2..3 [pcc:unverified]",
+          "value": 3.0
+        }
+      ],
+      "problem": "prime-ecdlp-semaev-solving-degree-lb",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 3580.0,
+      "latest": 3580.0,
+      "latest_derived": {},
+      "metric": "m4_d8_sym_semaev_max_f4_cols",
+      "points": [
+        {
+          "commit": "6522bf452a79",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 12,
+          "record": "20261223T0236Z-semaev-solving-degree-lb-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Falsifier NOT triggered (2628/2628 Macaulay+F4 runs verified 100% SAT/UNSAT in 52.65 s): sym_semaev matches BFS semi_regular_random_ctrl identically (0 degree drop across all 21 (m,d) cells and 6 primes, slopes 1.000, 1.457, 2.000 >> 0.80) while unsym_semaev grows with slopes 1.000, 1.743, 4.000 >> 0.80 and planted_syzygy_ctrl drops d_FF to 2..3 [pcc:unverified]",
+          "value": 3580.0
+        }
+      ],
+      "problem": "prime-ecdlp-semaev-solving-degree-lb",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2.0,
+      "latest": 2.0,
+      "latest_derived": {},
+      "metric": "m4_sym_semaev_ols_slope_vs_d",
+      "points": [
+        {
+          "commit": "6522bf452a79",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 72,
+          "record": "20261223T0236Z-semaev-solving-degree-lb-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Falsifier NOT triggered (2628/2628 Macaulay+F4 runs verified 100% SAT/UNSAT in 52.65 s): sym_semaev matches BFS semi_regular_random_ctrl identically (0 degree drop across all 21 (m,d) cells and 6 primes, slopes 1.000, 1.457, 2.000 >> 0.80) while unsym_semaev grows with slopes 1.000, 1.743, 4.000 >> 0.80 and planted_syzygy_ctrl drops d_FF to 2..3 [pcc:unverified]",
+          "value": 2.0
+        }
+      ],
+      "problem": "prime-ecdlp-semaev-solving-degree-lb",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 4.0,
+      "latest": 4.0,
+      "latest_derived": {},
+      "metric": "m4_unsym_semaev_ols_slope_vs_d",
+      "points": [
+        {
+          "commit": "6522bf452a79",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 72,
+          "record": "20261223T0236Z-semaev-solving-degree-lb-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Falsifier NOT triggered (2628/2628 Macaulay+F4 runs verified 100% SAT/UNSAT in 52.65 s): sym_semaev matches BFS semi_regular_random_ctrl identically (0 degree drop across all 21 (m,d) cells and 6 primes, slopes 1.000, 1.457, 2.000 >> 0.80) while unsym_semaev grows with slopes 1.000, 1.743, 4.000 >> 0.80 and planted_syzygy_ctrl drops d_FF to 2..3 [pcc:unverified]",
+          "value": 4.0
+        }
+      ],
+      "problem": "prime-ecdlp-semaev-solving-degree-lb",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 52.6545,
+      "latest": 52.6545,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "6522bf452a79",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 2628,
+          "record": "20261223T0236Z-semaev-solving-degree-lb-20261222",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Falsifier NOT triggered (2628/2628 Macaulay+F4 runs verified 100% SAT/UNSAT in 52.65 s): sym_semaev matches BFS semi_regular_random_ctrl identically (0 degree drop across all 21 (m,d) cells and 6 primes, slopes 1.000, 1.457, 2.000 >> 0.80) while unsym_semaev grows with slopes 1.000, 1.743, 4.000 >> 0.80 and planted_syzygy_ctrl drops d_FF to 2..3 [pcc:unverified]",
+          "value": 52.6545
+        }
+      ],
+      "problem": "prime-ecdlp-semaev-solving-degree-lb",
+      "unit": "wall_s"
     },
     {
       "better": "lower",
