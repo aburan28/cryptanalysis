@@ -257,13 +257,42 @@ CC_HD CcPoint cc_point_mul(CcCurve c, CcPoint p, CcInteger k)
     }
     return r;
 }
+// Negation map: choose one representative of {P, -P}.  On a binary curve
+// -(x, y) = (x, y + x); on a prime curve -(x, y) = (x, p - y).  Ties (2-torsion,
+// x = 0, y = 0 and infinity) are fixed points and never flip.  The comparison is
+// a total order on the two candidates, so the choice is deterministic.
+CC_HD int cc_point_canon(CcCurve c, CcPoint p, CcPoint *out)
+{
+    *out = p;
+    if (p.infinity) return 0;
+    CcInteger ny = c.binary ? cc_xor(p.y, p.x) : cc_submod(cc_zero(), p.y, c.modulus);
+    if (cc_cmp(ny, p.y) < 0) {
+        out->y = ny;
+        return 1;
+    }
+    return 0;
+}
+CC_HD CcInteger cc_negmod(CcInteger a, CcInteger n)
+{
+    return cc_is_zero(a) ? a : cc_sub(n, a);
+}
+CC_HD CcWalk cc_walk_canon(CcCurve c, CcWalk w)
+{
+    CcPoint rep;
+    if (cc_point_canon(c, w.point, &rep)) {
+        w.point = rep;
+        w.a = cc_negmod(w.a, c.order);
+        w.b = cc_negmod(w.b, c.order);
+    }
+    return w;
+}
 CC_HD CcWalk cc_walk_step(CcCurve c, CcWalk w)
 {
+    // The walk is a function on the classes {P, -P}: canonicalise the input
+    // (with its tags) so the partition and the step depend on the class only.
+    w = cc_walk_canon(c, w);
     cc_u32 hash = 2166136261u;
-    for (int i = 0; i < 5; ++i) {
-        hash = (hash ^ w.point.x.v[i]) * 16777619u;
-        hash = (hash ^ w.point.y.v[i]) * 16777619u;
-    }
+    for (int i = 0; i < 5; ++i) hash = (hash ^ w.point.x.v[i]) * 16777619u;
     hash = (hash ^ w.point.infinity) * 16777619u;
     cc_u32 bucket = hash % 3u;
     if (bucket == 0) {
@@ -277,7 +306,7 @@ CC_HD CcWalk cc_walk_step(CcCurve c, CcWalk w)
         w.a = cc_addmod(w.a, w.a, c.order);
         w.b = cc_addmod(w.b, w.b, c.order);
     }
-    return w;
+    return cc_walk_canon(c, w);
 }
 CC_HD CcRho cc_rho_advance(CcCurve c, CcRho r, cc_u32 steps)
 {

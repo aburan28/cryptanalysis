@@ -2,11 +2,15 @@ CXX ?= c++
 NVCC ?= nvcc
 ARCH ?= sm_80
 CXXFLAGS ?= -O2 -std=c++17 -Wall -Wextra -Werror
-.PHONY: all host cuda metal clean
+.PHONY: all host host-test cuda metal clean
 all: host
 host: certicom_emulator
 certicom_emulator: emulator.cpp arithmetic.h wire.hpp
 	$(CXX) $(CXXFLAGS) emulator.cpp -o $@
+host-test: arithmetic_test
+	./arithmetic_test
+arithmetic_test: arithmetic_test.cpp arithmetic.h
+	$(CXX) $(CXXFLAGS) arithmetic_test.cpp -o $@
 cuda: certicom_cuda
 certicom_cuda: cuda.cu kernels.cu arithmetic.h wire.hpp
 	$(NVCC) -O2 -std=c++17 -arch=$(ARCH) cuda.cu -o $@

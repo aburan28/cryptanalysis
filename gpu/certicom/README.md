@@ -15,7 +15,7 @@ speedup or full public-challenge solution is claimed.
 
 | Method | Device work | Host work |
 | --- | --- | --- |
-| rho | Parallel independent Floyd walks, point arithmetic, and full-width tag updates. | Seed scheduling, collision solving, restarts and final scalar replay. |
+| rho | Parallel independent Floyd walks on `{P, -P}` classes (negation map: binary `(x, y) -> (x, y + x)`, prime `(x, y) -> (x, p - y)`), point arithmetic, and full-width tag updates with sign flips. | Seed scheduling, collision solving, restarts and final scalar replay. |
 | BSGS | Batched baby points and giant queries, with full-width scalar offsets. | Complete-coordinate lookup tables, interval checks and scalar replay. |
 | index calculus | Query scalar multiplications and batched signed-pair point decomposition. | Factor-base lifting, relation verification, full-rank BigUint modular linear algebra, scheduling and final replay. |
 
