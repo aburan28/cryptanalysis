@@ -267,6 +267,36 @@ fn pow_f2m_signed(ctx: F2Ctx<'_>, base: &F2mElement, exp: &BigInt) -> Result<F2m
     Ok(ctx.pow(base, &e))
 }
 
+/// Brute-force ground-truth reference for the radix-axis quadratic
+/// exponential sum `Sum_{z in [0,B)} G^(z^2) H^z` in F_{2^m}.
+///
+/// The `ell >= 1` digit boxes at large `N` carry this sum over the radix axis
+/// (length `b = 2^34+1`), which is the large-N blocker: the acceptance target
+/// is one such box evaluated exactly in `< 10^4 s` and **matched against a
+/// small-`b` brute-force reference**.  This O(B) enumeration is that reference
+/// — the mathematical quantity any fast evaluator (transfer-matrix / digit-DP /
+/// closed form) must reproduce.  `G = base^{q}` (the self-quadratic coefficient)
+/// and `H = base^{linear}` are supplied field elements; `ctx.pow` reduces the
+/// integer exponent modulo the multiplicative group order automatically, so the
+/// summand is the field element `G^{z^2} H^z` exactly as the box sum defines it.
+fn radix_quadratic_sum_bruteforce_f2m(
+    ctx: F2Ctx<'_>,
+    g: &F2mElement,
+    h: &F2mElement,
+    b: u64,
+) -> F2mElement {
+    let mut sum = ctx.zero();
+    for z in 0..b {
+        let zbu = BigUint::from(z);
+        // z^2 as an integer exponent; for the relevant radix axes
+        // (z < 2^34+1) this is < 2^68, well within the field exponent range.
+        let zsq = &zbu * &zbu;
+        let term = ctx.mul(&ctx.pow(g, &zsq), &ctx.pow(h, &zbu));
+        sum = ctx.add(&sum, &term);
+    }
+    sum
+}
+
 /// Direct `F_{2^m}` sparse connected-component evaluation of a packed-term
 /// box sum.  This is the field-level analogue of the modular factorization
 /// and avoids auxiliary-prime CRT for bounded digit boxes.
@@ -1029,6 +1059,30 @@ mod tests {
             ctx, &term, &bases, &inv,
         ).unwrap();
         assert_eq!(star, plain);
+    }
+
+    /// Sanity check for the brute-force ground-truth reference for the
+    /// radix-axis quadratic sum `Sum_{z in [0,B)} G^(z^2) H^z`.  Verifies the
+    /// tiny-`B` values against the manual definition (B=1 -> 1, B=2 -> 1+G*H,
+    /// B=3 -> 1+G*H+G^4*H^2), so the reference used to validate the large-N
+    /// fast evaluator is itself correct before any fast algorithm is compared
+    /// against it.
+    #[test]
+    fn radix_quadratic_sum_bruteforce_matches_manual_small_b() {
+        let irr = IrreduciblePoly::deg_8();
+        let ctx = F2Ctx { irr: &irr, m: 8 };
+        let g = F2mElement::from_biguint(&BigUint::from(3u8), 8);
+        let h = F2mElement::from_biguint(&BigUint::from(5u8), 8);
+        // B=1: only z=0, sum = G^0 * H^0 = 1.
+        assert_eq!(radix_quadratic_sum_bruteforce_f2m(ctx, &g, &h, 1), ctx.one());
+        // B=2: z=0,1, sum = 1 + G*H.
+        let expected2 = ctx.add(&ctx.one(), &ctx.mul(&g, &h));
+        assert_eq!(radix_quadratic_sum_bruteforce_f2m(ctx, &g, &h, 2), expected2);
+        // B=3: z=0,1,2, sum = 1 + G*H + G^4 * H^2.
+        let g4 = ctx.pow(&g, &BigUint::from(4u8));
+        let h2 = ctx.pow(&h, &BigUint::from(2u8));
+        let expected3 = ctx.add(&expected2, &ctx.mul(&g4, &h2));
+        assert_eq!(radix_quadratic_sum_bruteforce_f2m(ctx, &g, &h, 3), expected3);
     }
 
     #[test]
