@@ -1,6 +1,8 @@
 # Explicit Mordell–Weil lattice lifts of SA-23 — frozen protocol
 
-Status: frozen before new solver outcomes, 2026-12-22. Study ID
+Status: original protocol, frozen before the initial solver outcomes. Its cold
+slope is UNDECIDED for the reasons in `AMENDMENT-20261222.md`; that amendment
+governs the corrected record prospectively. Study ID
 `mw-lattice-lift-20261222`. This is the registered solver reopening of
 `LEAD-ICP-xedni-function-field-sections` and
 `LEAD-TRF-function-field-xedni-lift`, not a rerun of the SA-23 msolve campaign
@@ -39,10 +41,11 @@ unrepresented vector or missing archived vector blocks all scaling claims.
 ## Prescribed-fibre exponent, derived before outcomes
 
 For fixed d, the audited SA-23 cells have S bounded in p. Since a section has
-one value at t0 and the fibre has `p+1` points, for a uniform affine fibre
-point
+one value at t0 and the archived/pullback sections give
+`1 <= |sp_aff(S)| <= S`, for a uniform affine fibre point
 
-`Pr[liftable] = |sp_t0(S)|/(p+1) <= S/(p+1) = Theta(p^-1)`.
+`Pr[liftable] = |sp_aff(S)|/#E_aff`, with `#E_aff = p + O(1)`, hence
+`Pr[liftable] = Theta(p^-1)`.
 
 The fixed-surface prescribed-fibre exponent is therefore **alpha=1**, already
 above the atlas's 1/2 relevance threshold. This is distinct from the older

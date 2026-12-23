@@ -28,7 +28,9 @@ fn integer(value: i64) -> BigInt {
 /// conversion to wall time or a substitute for the archived discovery cost.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
 pub struct SetupCosts {
+    pub parsed_sections: u64,
     pub input_certificate_checks: u64,
+    pub polynomial_multiplications: u64,
     pub polynomial_gcds: u64,
     pub gram_entries: u64,
     pub bareiss_updates: u64,
@@ -47,6 +49,10 @@ pub struct EnumerationReport {
     pub unrepresented_minimal_vectors: u64,
     pub matching_sections: Vec<usize>,
     pub distinct_archived_vectors_seen: u64,
+    pub target_comparisons: u64,
+    pub fibre_group_operations: u64,
+    pub output_certificates: u64,
+    pub output_certificate_operations: u64,
     pub complete: bool,
 }
 
@@ -89,10 +95,14 @@ impl LatticeCell {
             return Err("the explicit section lattice is empty".into());
         }
         let chi = d / 6;
-        let mut setup_costs = SetupCosts::default();
+        let mut setup_costs = SetupCosts {
+            parsed_sections: sections.len() as u64,
+            ..SetupCosts::default()
+        };
         for section in &sections {
             certificate_on_surface(&curve, section, chi)?;
             setup_costs.input_certificate_checks += 1;
+            setup_costs.polynomial_multiplications += 5;
         }
 
         let n = sections.len();
@@ -336,6 +346,7 @@ impl LatticeCell {
                                 report.represented_minimal_vectors += 1;
                                 seen.insert(section_index);
                                 if let (Some(target), Some(values)) = (target, target_values) {
+                                    report.target_comparisons += 1;
                                     if values[section_index] == target {
                                         report.matching_sections.push(section_index);
                                     }
@@ -381,6 +392,64 @@ impl LatticeCell {
         }
         Ok(())
     }
+
+    /// Execute every output certificate and retain its exact work boundary.
+    pub fn certify_matches(
+        &self,
+        t0: u64,
+        target: PrimePoint,
+        report: &mut EnumerationReport,
+    ) -> Result<(), String> {
+        for &section_index in &report.matching_sections {
+            self.section_certificate(section_index, t0, target)?;
+            report.output_certificates += 1;
+            report.output_certificate_operations += 11;
+        }
+        Ok(())
+    }
+}
+
+/// Witness of the first rejected one-coefficient section mutation.
+#[derive(Clone, Debug, Serialize)]
+pub struct MutationControl {
+    pub section_index: usize,
+    pub coordinate: &'static str,
+    pub coefficient_index: usize,
+    pub old_value: u64,
+    pub new_value: u64,
+    pub rejected: bool,
+}
+
+pub fn first_mutation_control(cell: &LatticeCell) -> Result<MutationControl, String> {
+    for (section_index, section) in cell.sections.iter().enumerate() {
+        let (x, y) = section
+            .as_ref()
+            .ok_or_else(|| "zero section in mutation control".to_string())?;
+        for (poly, coordinate, is_x) in [(x.numerator(), "x", true), (y.numerator(), "y", false)] {
+            for coefficient_index in 0..poly.coefficients().len() {
+                let mut values = poly.coefficients().to_vec();
+                let old_value = values[coefficient_index];
+                values[coefficient_index] = (old_value + 1) % cell.p;
+                let changed = RatFn::from_poly(Poly::new(poly.field(), &values));
+                let mutated = if is_x {
+                    Some((changed, y.clone()))
+                } else {
+                    Some((x.clone(), changed))
+                };
+                if !cell.curve.is_on_curve(&mutated) {
+                    return Ok(MutationControl {
+                        section_index,
+                        coordinate,
+                        coefficient_index,
+                        old_value,
+                        new_value: values[coefficient_index],
+                        rejected: true,
+                    });
+                }
+            }
+        }
+    }
+    Err("no off-surface one-coefficient mutation exists".into())
 }
 
 /// Deterministic public target draws from the frozen seed manifest.
@@ -454,19 +523,23 @@ fn draw_index(
         "mw-lattice-lift-20261222/v1/{replicate}/p{}/d{}/t{t0}/{stream}",
         cell.p, cell.d
     );
-    let mut input = b"MWLATTICE20261222".to_vec();
-    input.push(0);
-    input.extend_from_slice(label.as_bytes());
-    let digest = blake3::hash(&input);
-    let mut seed = [0u8; 8];
-    seed.copy_from_slice(&digest.as_bytes()[..8]);
-    let mut prng = SplitMix64(u64::from_le_bytes(seed));
+    let mut prng = SplitMix64::from_label(&label);
     Ok(prng.bounded(bound as u64) as usize)
 }
 
-struct SplitMix64(u64);
+pub struct SplitMix64(u64);
 
 impl SplitMix64 {
+    pub fn from_label(label: &str) -> Self {
+        let mut input = b"MWLATTICE20261222".to_vec();
+        input.push(0);
+        input.extend_from_slice(label.as_bytes());
+        let digest = blake3::hash(&input);
+        let mut seed = [0u8; 8];
+        seed.copy_from_slice(&digest.as_bytes()[..8]);
+        Self(u64::from_le_bytes(seed))
+    }
+
     fn next(&mut self) -> u64 {
         self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
         let mut z = self.0;
@@ -475,7 +548,7 @@ impl SplitMix64 {
         z ^ (z >> 31)
     }
 
-    fn bounded(&mut self, bound: u64) -> u64 {
+    pub fn bounded(&mut self, bound: u64) -> u64 {
         assert!(bound > 0);
         loop {
             let product = (self.next() as u128) * (bound as u128);
@@ -500,6 +573,110 @@ pub fn sa23_surface(p: u64, d: usize) -> Result<SurfaceCurve, String> {
     b[0] = 1;
     b[d] = 1;
     SurfaceCurve::new(RatFn::zero(field), RatFn::from_poly(Poly::new(field, &b)))
+}
+
+/// Exhaustive polynomial-X section discovery for small public cells.
+#[derive(Clone, Debug)]
+pub struct DiscoveryResult {
+    pub sections: Vec<Section>,
+    pub candidates_tested: u64,
+}
+
+pub fn discover_integral_sections(p: u64, d: usize) -> Result<DiscoveryResult, String> {
+    if d == 0 || !d.is_multiple_of(6) {
+        return Err("SA-23 discovery requires a positive d divisible by 6".into());
+    }
+    let field = BaseField::new(p)?;
+    let chi = d / 6;
+    let degree_x = 2 * chi;
+    let candidates_tested = p
+        .checked_pow((degree_x + 1) as u32)
+        .ok_or_else(|| "discovery candidate count overflows u64".to_string())?;
+    let mut constant = vec![0u64; d + 1];
+    constant[0] = 1;
+    constant[d] = 1;
+    let constant = Poly::new(field, &constant);
+    let mut sections = Vec::new();
+    for mut code in 0..candidates_tested {
+        let mut coefficients = vec![0u64; degree_x + 1];
+        for coefficient in &mut coefficients {
+            *coefficient = code % p;
+            code /= p;
+        }
+        let x = Poly::new(field, &coefficients);
+        let rhs = x.mul(&x).mul(&x).add(&constant);
+        if let Some(y) = polynomial_square_root(&rhs)? {
+            let x = RatFn::from_poly(x);
+            for y in [y.clone(), y.neg()] {
+                let section = Some((x.clone(), RatFn::from_poly(y)));
+                if !sections.contains(&section) {
+                    sections.push(section);
+                }
+            }
+        }
+    }
+    Ok(DiscoveryResult {
+        sections,
+        candidates_tested,
+    })
+}
+
+fn polynomial_square_root(rhs: &Poly) -> Result<Option<Poly>, String> {
+    let field = rhs.field();
+    let p = field.p();
+    if rhs.is_zero() {
+        return Ok(Some(Poly::zero(field)));
+    }
+    let degree = rhs.degree().expect("nonzero polynomial");
+    if !degree.is_multiple_of(2) {
+        return Ok(None);
+    }
+    let root_degree = degree / 2;
+    let leading = rhs.coefficients()[degree];
+    let Some(leading_root) =
+        (0..p).find(|value| ((*value as u128 * *value as u128) % p as u128) as u64 == leading)
+    else {
+        return Ok(None);
+    };
+    if leading_root == 0 {
+        return Ok(None);
+    }
+    let inverse = mod_pow((2 * leading_root) % p, p - 2, p);
+    let mut root = vec![0u64; root_degree + 1];
+    root[root_degree] = leading_root;
+    for k in (0..root_degree).rev() {
+        let mut known = 0u64;
+        for i in k + 1..root_degree {
+            let j = root_degree + k - i;
+            if j > k && j < root_degree {
+                known = (known + ((root[i] as u128 * root[j] as u128) % p as u128) as u64) % p;
+            }
+        }
+        let rhs_coefficient = rhs
+            .coefficients()
+            .get(root_degree + k)
+            .copied()
+            .unwrap_or(0);
+        root[k] = (((rhs_coefficient + p - known) as u128 * inverse as u128) % p as u128) as u64;
+    }
+    let root = Poly::new(field, &root);
+    if root.mul(&root) == *rhs {
+        Ok(Some(root))
+    } else {
+        Ok(None)
+    }
+}
+
+fn mod_pow(mut base: u64, mut exponent: u64, modulus: u64) -> u64 {
+    let mut result = 1u64;
+    while exponent != 0 {
+        if exponent & 1 == 1 {
+            result = ((result as u128 * base as u128) % modulus as u128) as u64;
+        }
+        base = ((base as u128 * base as u128) % modulus as u128) as u64;
+        exponent >>= 1;
+    }
+    result
 }
 
 fn parse_archived_sections(field: BaseField, input: &str) -> Result<Vec<Section>, String> {
@@ -1066,6 +1243,43 @@ mod tests {
             cell.validate_target(2, panel.honest)
                 .expect("honest on fibre");
         }
+    }
+
+    #[test]
+    fn fresh_u7_discovery_matches_the_archived_sections() {
+        let discovered = discover_integral_sections(11, 6).expect("fresh U=7 discovery");
+        assert_eq!(discovered.candidates_tested, 1331);
+        let archived = cell(11, 6);
+        assert_eq!(discovered.sections.len(), archived.sections.len());
+        for section in &archived.sections {
+            assert!(discovered.sections.contains(section));
+        }
+        for section in &discovered.sections {
+            certificate_on_surface(&archived.curve, section, 1).expect("discovered certificate");
+        }
+    }
+
+    #[test]
+    fn certificate_and_comparison_counters_are_serialized() {
+        let cell = cell(47, 12);
+        let panel = target_panel(&cell, 2, "r0").expect("panel");
+        let mut report = cell.enumerate(2, Some(panel.planted)).expect("enumeration");
+        assert_eq!(report.target_comparisons, cell.sections.len() as u64);
+        cell.certify_matches(2, panel.planted, &mut report)
+            .expect("output certificates");
+        assert_eq!(
+            report.output_certificates,
+            report.matching_sections.len() as u64
+        );
+        assert_eq!(
+            report.output_certificate_operations,
+            11 * report.output_certificates
+        );
+        assert_eq!(report.fibre_group_operations, 0);
+        assert_eq!(cell.setup_costs.parsed_sections, 34);
+        assert_eq!(cell.setup_costs.polynomial_multiplications, 170);
+        let mutation = first_mutation_control(&cell).expect("mutation witness");
+        assert!(mutation.rejected);
     }
 
     #[test]
