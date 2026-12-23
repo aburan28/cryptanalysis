@@ -2467,8 +2467,10 @@ fn greedy_diff_search(
     let mut trials = 0u64;
     let mut dist_sum = 0u64;
 
-    // Choose injection step from env or cycle through all 16
+    // Choose injection step/bit from env or cycle
     let forced_inject: Option<usize> = std::env::var("INJECT_STEP")
+        .ok().and_then(|s| s.parse().ok());
+    let forced_bit: Option<u32> = std::env::var("INJECT_BIT")
         .ok().and_then(|s| s.parse().ok());
 
     while trials < max_trials && start.elapsed() < time_limit {
@@ -2476,8 +2478,9 @@ fn greedy_diff_search(
         for w in &mut msg1 { *w = rng.r#gen(); }
         let mut msg2 = msg1;
 
-        // Pick injection step: forced or cycled
+        // Pick injection step and bit: forced or cycled
         let inject_step = forced_inject.unwrap_or((trials as usize) % 16);
+        let inject_bit = forced_bit.unwrap_or(31);
 
         let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
         let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
@@ -2488,8 +2491,7 @@ fn greedy_diff_search(
             let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
 
             if t == inject_step {
-                // Force a 1-bit MSB diff at this step
-                msg2[t] = msg1[t] ^ 0x80000000;
+                msg2[t] = msg1[t] ^ (1u32 << inject_bit);
             } else if a1 == a2 && e1 == e2 {
                 // States still identical — keep msg2[t] = msg1[t]
                 msg2[t] = msg1[t];
@@ -2591,6 +2593,442 @@ fn greedy_diff_search(
         "mean_dist": dist_sum as f64 / trials.max(1) as f64,
         "active_head_words": active_words,
         "step_diffs": step_diffs,
+    })
+}
+
+/// Exhaustive injection greedy: for each random msg1, try ALL 512 (step, bit)
+/// injections and keep the one that gives the lowest dist after greedy correction.
+fn exhaustive_inject_greedy(
+    r: usize,
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut best_dist = u32::MAX;
+    let mut best_msg1 = [0u32; 16];
+    let mut best_msg2 = [0u32; 16];
+    let mut best_inject_step = 0usize;
+    let mut best_inject_bit = 0u32;
+    let mut trials = 0u64;
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+
+        // Try all 512 injection options for this msg1
+        for inject_step in 0..16usize {
+            for inject_bit in 0..32u32 {
+                let mut msg2 = msg1;
+                let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+                let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+                let mut a2 = a1;
+                let mut e2 = e1;
+
+                for t in 0..16.min(r) {
+                    let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+
+                    if t == inject_step {
+                        msg2[t] = msg1[t] ^ (1u32 << inject_bit);
+                    } else if a1 == a2 && e1 == e2 {
+                        msg2[t] = msg1[t];
+                    } else {
+                        let mut bw = msg1[t];
+                        let mut bh = u32::MAX;
+                        {
+                            let (a2n, e2n) = sha256_one_step(t, a2, e2, msg1[t]);
+                            let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                            if hw < bh { bh = hw; bw = msg1[t]; }
+                        }
+                        {
+                            let (_, e2u) = sha256_one_step(t, a2, e2, msg1[t]);
+                            let de = e2u.wrapping_sub(e1n);
+                            let w2 = msg1[t].wrapping_sub(de);
+                            let (a2n, e2n) = sha256_one_step(t, a2, e2, w2);
+                            let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                            if hw < bh { bh = hw; bw = w2; }
+                        }
+                        {
+                            let (a2u, _) = sha256_one_step(t, a2, e2, msg1[t]);
+                            let da = a2u.wrapping_sub(a1n);
+                            let w2 = msg1[t].wrapping_sub(da);
+                            let (a2n, e2n) = sha256_one_step(t, a2, e2, w2);
+                            let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                            if hw < bh { bh = hw; bw = w2; }
+                        }
+                        msg2[t] = bw;
+                    }
+
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2[t]);
+                    a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+                    a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+                }
+
+                let dist = collision_dist_r(r, &msg1, &msg2);
+                if dist < best_dist {
+                    best_dist = dist;
+                    best_msg1 = msg1;
+                    best_msg2 = msg2;
+                    best_inject_step = inject_step;
+                    best_inject_bit = inject_bit;
+                    if dist < 20 {
+                        eprintln!("    trial {trials}:  s={inject_step} b={inject_bit}  dist={dist}");
+                    }
+                    if dist == 0 {
+                        return json!({
+                            "status": "COLLISION", "r": r, "trials": trials,
+                            "inject_step": inject_step, "inject_bit": inject_bit,
+                            "time_s": start.elapsed().as_secs_f64(),
+                            "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                            "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                        });
+                    }
+                }
+            }
+        }
+        trials += 1;
+    }
+
+    json!({
+        "status": "no_collision",
+        "r": r, "trials": trials,
+        "time_s": start.elapsed().as_secs_f64(),
+        "best_dist": best_dist,
+        "best_inject_step": best_inject_step,
+        "best_inject_bit": best_inject_bit,
+    })
+}
+
+/// Cascade cancellation greedy: inject at steps 0-3 with σ₀-chain diffs
+/// that zero ALL expansion words W[16..18]. Then use greedy correction at
+/// expansion-invisible steps 4-8,12,13 to minimize state diff.
+fn cascade_greedy_search(
+    r: usize,
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut best_dist = u32::MAX;
+    let mut best_msg1 = [0u32; 16];
+    let mut best_msg2 = [0u32; 16];
+    let mut trials = 0u64;
+    let mut dist_sum = 0u64;
+
+    let inject_bit: u32 = std::env::var("INJECT_BIT")
+        .ok().and_then(|s| s.parse().ok()).unwrap_or(0);
+
+    // Expansion-visible steps for R=19 (must have ΔW=0 for cascade to work)
+    let visible: [bool; 16] = [
+        true, true, true, true, false, false, false, false,
+        false, true, true, true, false, false, true, true
+    ];
+    // Steps 0-3 are injection steps, 4-8,12,13 are correction steps
+    // Steps 9,10,11,14,15 are frozen (ΔW=0 required)
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+        let mut msg2 = msg1;
+
+        // --- Cascade injection: derive diffs at steps 0-3 ---
+        // Step 3: primary injection (1-bit flip)
+        let delta3 = 1u32 << inject_bit;
+        msg2[3] = msg1[3] ^ delta3;
+
+        // Compute additive σ₀ diff at step 3
+        let s0_m1_3 = small_sigma0(msg1[3]);
+        let s0_m2_3 = small_sigma0(msg2[3]);
+        let ds0_3 = s0_m2_3.wrapping_sub(s0_m1_3); // additive diff of σ₀
+
+        // W[18] = σ₁(W[16]) + W[11] + σ₀(W[3]) + W[2]
+        // For ΔW[18]=0: need ΔW[2] = -ds0_3 (and ΔW[11]=0, ΔW[16]=0)
+        msg2[2] = msg1[2].wrapping_sub(ds0_3);
+
+        // Compute additive σ₀ diff at step 2
+        let s0_m1_2 = small_sigma0(msg1[2]);
+        let s0_m2_2 = small_sigma0(msg2[2]);
+        let ds0_2 = s0_m2_2.wrapping_sub(s0_m1_2);
+
+        // W[17] = σ₁(W[15]) + W[10] + σ₀(W[2]) + W[1]
+        // For ΔW[17]=0: need ΔW[1] = -ds0_2
+        msg2[1] = msg1[1].wrapping_sub(ds0_2);
+
+        // Compute additive σ₀ diff at step 1
+        let s0_m1_1 = small_sigma0(msg1[1]);
+        let s0_m2_1 = small_sigma0(msg2[1]);
+        let ds0_1 = s0_m2_1.wrapping_sub(s0_m1_1);
+
+        // W[16] = σ₁(W[14]) + W[9] + σ₀(W[1]) + W[0]
+        // For ΔW[16]=0: need ΔW[0] = -ds0_1
+        msg2[0] = msg1[0].wrapping_sub(ds0_1);
+
+        // Now run compression with greedy correction at invisible steps
+        let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+        let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+        let mut a2 = a1;
+        let mut e2 = e1;
+
+        for t in 0..16.min(r) {
+            let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+
+            if t < 4 {
+                // Injection steps: msg2[t] already set by cascade
+            } else if visible[t] {
+                // Expansion-visible (9,10,11,14,15): must keep ΔW=0
+                msg2[t] = msg1[t];
+            } else {
+                // Invisible correction steps (4,5,6,7,8,12,13)
+                let mut best_w2 = msg1[t];
+                let mut best_local_hw = u32::MAX;
+                // Option 1: same word
+                {
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = msg1[t]; }
+                }
+                // Option 2: zero Δe
+                {
+                    let (_, e2n_unc) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let de = e2n_unc.wrapping_sub(e1n);
+                    let w2_ze = msg1[t].wrapping_sub(de);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_ze);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_ze; }
+                }
+                // Option 3: zero Δa
+                {
+                    let (a2n_unc, _) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let da = a2n_unc.wrapping_sub(a1n);
+                    let w2_za = msg1[t].wrapping_sub(da);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_za);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_za; }
+                }
+                // Option 4: random 1-bit flip
+                {
+                    let bit: u32 = rng.gen_range(0..32);
+                    let w2_rand = msg1[t] ^ (1u32 << bit);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_rand);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_rand; }
+                }
+                msg2[t] = best_w2;
+            }
+
+            let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2[t]);
+            a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+            a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+        }
+
+        let dist = collision_dist_r(r, &msg1, &msg2);
+        dist_sum += dist as u64;
+
+        if dist < best_dist {
+            best_dist = dist;
+            best_msg1 = msg1;
+            best_msg2 = msg2;
+            if dist < 60 {
+                eprintln!("    trial {trials}: dist={dist}");
+            }
+            if dist == 0 {
+                return json!({
+                    "status": "COLLISION",
+                    "r": r, "trials": trials,
+                    "time_s": start.elapsed().as_secs_f64(),
+                    "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    // Per-step analysis
+    let w1 = expand(&best_msg1, r);
+    let w2 = expand(&best_msg2, r);
+    let mut a1s = [IV[0], IV[1], IV[2], IV[3]];
+    let mut e1s = [IV[4], IV[5], IV[6], IV[7]];
+    let mut a2s = a1s; let mut e2s = e1s;
+    let mut step_diffs = Vec::new();
+    let mut exp_diffs = Vec::new();
+    for t in 0..r {
+        let (a1n, e1n) = sha256_one_step(t, a1s, e1s, w1[t]);
+        let (a2n, e2n) = sha256_one_step(t, a2s, e2s, w2[t]);
+        step_diffs.push(json!({
+            "step": t, "da_hw": (a1n ^ a2n).count_ones(),
+            "de_hw": (e1n ^ e2n).count_ones(), "dw_hw": (w1[t] ^ w2[t]).count_ones(),
+        }));
+        if t >= 16 {
+            exp_diffs.push(json!({
+                "step": t, "dw_add": w2[t].wrapping_sub(w1[t]),
+                "dw_xor_hw": (w1[t] ^ w2[t]).count_ones(),
+            }));
+        }
+        a1s = [a1n, a1s[0], a1s[1], a1s[2]]; e1s = [e1n, e1s[0], e1s[1], e1s[2]];
+        a2s = [a2n, a2s[0], a2s[1], a2s[2]]; e2s = [e2n, e2s[0], e2s[1], e2s[2]];
+    }
+
+    json!({
+        "status": "no_collision",
+        "r": r, "trials": trials,
+        "time_s": start.elapsed().as_secs_f64(),
+        "best_dist": best_dist,
+        "mean_dist": dist_sum as f64 / trials.max(1) as f64,
+        "inject_bit": inject_bit,
+        "step_diffs": step_diffs,
+        "expansion_diffs": exp_diffs,
+    })
+}
+
+/// Parametric greedy: cycle through ALL (step, bit) injection pairs.
+/// For each trial, inject 1 bit at a specific (step, bit) and run greedy
+/// correction on remaining steps. Tracks the best dist per (step, bit) pair.
+fn parametric_greedy_search(
+    r: usize,
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut global_best_dist = u32::MAX;
+    let mut global_best_msg1 = [0u32; 16];
+    let mut global_best_msg2 = [0u32; 16];
+    let mut global_best_step = 0usize;
+    let mut global_best_bit = 0u32;
+    let mut trials = 0u64;
+
+    // Track best dist per (step, bit) pair
+    let mut pair_best: [[u32; 32]; 16] = [[u32::MAX; 32]; 16];
+
+    let n_pairs = 16 * 32; // 512 total pairs
+    while trials < max_trials && start.elapsed() < time_limit {
+        let pair_idx = (trials as usize) % n_pairs;
+        let inject_step = pair_idx / 32;
+        let inject_bit = (pair_idx % 32) as u32;
+
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+        let mut msg2 = msg1;
+
+        let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+        let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+        let mut a2 = a1;
+        let mut e2 = e1;
+
+        for t in 0..16.min(r) {
+            let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+
+            if t == inject_step {
+                msg2[t] = msg1[t] ^ (1u32 << inject_bit);
+            } else if a1 == a2 && e1 == e2 {
+                msg2[t] = msg1[t];
+            } else {
+                let mut best_w2 = msg1[t];
+                let mut best_local_hw = u32::MAX;
+                // Option 1: same word
+                {
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = msg1[t]; }
+                }
+                // Option 2: zero Δe
+                {
+                    let (_, e2n_unc) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let de = e2n_unc.wrapping_sub(e1n);
+                    let w2_ze = msg1[t].wrapping_sub(de);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_ze);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_ze; }
+                }
+                // Option 3: zero Δa
+                {
+                    let (a2n_unc, _) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let da = a2n_unc.wrapping_sub(a1n);
+                    let w2_za = msg1[t].wrapping_sub(da);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_za);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_za; }
+                }
+                // Option 4: random 1-bit flip
+                {
+                    let bit: u32 = rng.gen_range(0..32);
+                    let w2_rand = msg1[t] ^ (1u32 << bit);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_rand);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_rand; }
+                }
+                msg2[t] = best_w2;
+            }
+
+            let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2[t]);
+            a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+            a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+        }
+
+        let dist = collision_dist_r(r, &msg1, &msg2);
+        if dist < pair_best[inject_step][inject_bit as usize] {
+            pair_best[inject_step][inject_bit as usize] = dist;
+        }
+        if dist < global_best_dist {
+            global_best_dist = dist;
+            global_best_msg1 = msg1;
+            global_best_msg2 = msg2;
+            global_best_step = inject_step;
+            global_best_bit = inject_bit;
+            if dist < 20 {
+                eprintln!("    trial {trials}: step={inject_step} bit={inject_bit} dist={dist}");
+            }
+            if dist == 0 {
+                return json!({
+                    "status": "COLLISION",
+                    "r": r, "trials": trials,
+                    "inject_step": inject_step, "inject_bit": inject_bit,
+                    "time_s": start.elapsed().as_secs_f64(),
+                    "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    // Build heatmap: best dist per (step, bit) pair
+    let mut heatmap = Vec::new();
+    for s in 0..16 {
+        let mut row = Vec::new();
+        for b in 0..32 {
+            let d = pair_best[s][b];
+            row.push(if d == u32::MAX { -1i64 } else { d as i64 });
+        }
+        heatmap.push(json!({"step": s, "best_dists": row}));
+    }
+
+    // Top 10 (step, bit) pairs by dist
+    let mut all_pairs: Vec<(usize, u32, u32)> = Vec::new();
+    for s in 0..16 {
+        for b in 0u32..32 {
+            let d = pair_best[s][b as usize];
+            if d != u32::MAX { all_pairs.push((s, b, d)); }
+        }
+    }
+    all_pairs.sort_by_key(|&(_, _, d)| d);
+    let top10: Vec<_> = all_pairs.iter().take(10)
+        .map(|&(s, b, d)| json!({"step": s, "bit": b, "dist": d}))
+        .collect();
+
+    json!({
+        "status": "no_collision",
+        "r": r, "trials": trials,
+        "time_s": start.elapsed().as_secs_f64(),
+        "best_dist": global_best_dist,
+        "best_inject_step": global_best_step,
+        "best_inject_bit": global_best_bit,
+        "top10_pairs": top10,
+        "heatmap": heatmap,
     })
 }
 
@@ -3391,6 +3829,39 @@ pub fn run_cli(args: &Sha2MsgModArgs) -> Result<Value> {
                 .ok().and_then(|s| s.parse().ok()).unwrap_or(1_000_000u64);
             eprintln!("R={r} Greedy diff search, max {max_trials} trials");
             let result = greedy_diff_search(r, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "parametric-greedy" => {
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(5_120_000u64);
+            eprintln!("R={r} Parametric greedy search (all 512 step×bit pairs), max {max_trials} trials");
+            let result = parametric_greedy_search(r, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "exhaustive-inject" => {
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(100_000u64);
+            eprintln!("R={r} Exhaustive injection greedy (512 options per msg), max {max_trials} msgs");
+            let result = exhaustive_inject_greedy(r, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "cascade-greedy" => {
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(10_000_000u64);
+            eprintln!("R={r} Cascade cancellation greedy (σ₀-chain at steps 0-3), max {max_trials} trials");
+            let result = cascade_greedy_search(r, max_trials, args.seed, time_limit);
             if let Some(ref path) = args.output {
                 std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
                     .map_err(|e| e.to_string())?;
