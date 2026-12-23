@@ -1,6 +1,6 @@
 {
   "branch": "research/semaev-cp-evaluator-20261222",
-  "closed_utc": null,
+  "closed_utc": "2026-12-23T03:14:31+00:00",
   "commands": [
     {
       "argv": [
@@ -153,14 +153,16 @@
   ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "research/semaev_cp_evaluator_20261222/REPORT.pdf",
     "png": [],
-    "svg": []
+    "svg": [
+      "research/semaev_cp_evaluator_20261222/REPORT-r2.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "semaev-cp-evaluator-r2",
-  "status": "open",
-  "summary": "",
+  "status": "measured",
+  "summary": "Diagnostic run: 21/21 fast-exact cells; F4 incomplete, 0/21 four-arm exact cells. CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction.",
   "validation": null
 }

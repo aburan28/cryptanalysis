@@ -1,3 +1,13 @@
 results-*.json
 analysis-summary-*.json
 *.log
+# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
+!.artifacts.json
+/analysis-summary-r2.json
+/analysis-summary-r3.json
+/analysis-summary-r4.json
+/r1-compiler-stderr.log
+/results-all-r2.json
+/results-all-r3.json
+/results-all-r4.json
+# <<< artifacts

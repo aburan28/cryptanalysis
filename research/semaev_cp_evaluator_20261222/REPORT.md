@@ -1,51 +1,61 @@
 # Charged Semaev CP/Waring same-target relation evaluator (`SEMAEV-CP-EVALUATOR-20261222`)
 
-## Decision: kill the CP relation-engine route under the frozen gates
+## Decision: the corrected r4 accounting preserves the CP kill
 
-The exact fixed-target S5 CP/Waring split is a correct evaluator, but it does not avoid the original enumeration and does not clear the complete-work gate. On all 21 frozen public synthetic cells, direct grid, CP split, Secant keyed join, and expanded F4 returned identical canonical relation-key/signed-witness maps and independent group replay reported no errors. CP/direct charged-work ratios ranged from 0.995887 to 1.433252, so every cell was above the required `< 0.90` threshold. CP and direct visited identical grid counts on every cell. The resulting decision is `kill=true`. [pcc:unverified]
+The exact fixed-target S5 CP/Waring split is a correct evaluator, but it does not avoid the original enumeration and does not clear the complete-work gate. On all 21 frozen public synthetic cells, direct grid, CP split, Secant keyed join, and expanded F4 returned identical canonical relation-key/signed-witness maps and independent group replay reported no errors. Corrected r4 CP/direct charged-work ratios ranged from 0.995919 to 1.420000, so every cell was above the required `< 0.90` threshold. CP and direct visited identical grid counts on every cell. The resulting decision remains `kill=true`. [pcc:unverified]
 
-The small arithmetic wins on some B=8 cells are only contraction-constant changes over the same full grid. They do not establish an algorithmic or general speedup. [pcc:unverified]
+The small arithmetic wins on some B=8 cells are contraction-constant changes over the same full grid. They do not establish an algorithmic or general speedup. R1/r2/r3 and their raw outputs are preserved; r4 is the corrected complete-accounting run, not a rewrite of r3. [pcc:unverified]
 
-## Frozen protocol and custody
+**Enumeration disclosure:** r3 and r4 F4 each generated all **19,131** direct-grid candidates and formed **zero F4 matrices**. R3 rejected **16,378** candidates against the original equations. Four-arm equality is not evidence of four independent sub-enumeration solvers. CP/direct deliberately share one grid pipeline, F4 exhaustively generated the same `(z,w)` candidates, and Secant is the genuinely different enumerator. [pcc:unverified]
 
-- Protocol, predictions, and seeds were committed before outcomes in `4d58ad96f5`; amendment A1 bounds each F4 left-pair solve to five seconds, and amendment A2 defines original-equation filtering of F4 candidates. Seed manifest SHA-256 is `4f270dc8c2b0b25630930ea6211dceff8d7b1cce9144c0046ed7a0a5c8fa2fa4`.
-- The frozen panel has 9 development cells and 12 held-out cells, for 21 total. Development uses F103 curves `(a,b)=(0,5),(-3 mod 103,45),(2,11)` at B=3,5,8. Held-out cells use independent SplitMix64 selections at F101/F107 with B=3,5,8: r1 `(39,53)` and `(106,58)`, r2 `(69,93)` and `(14,2)`. All are public synthetic toy curves.
+## Frozen protocol, amendments, and custody
+
+- Protocol, predictions, and seeds were committed before outcomes in `4d58ad96f5`; seed manifest SHA-256 is `4f270dc8c2b0b25630930ea6211dceff8d7b1cce9144c0046ed7a0a5c8fa2fa4`.
+- A1 bounds each F4 left-pair solve to five seconds. A2 defines original-equation filtering of F4 candidates. A3 completes BTreeMap work and F4 payload accounting, requires all-arm exactness for escalation, and adds the supersingular-order guard. [ERRATUM-A2-20261223.md](ERRATUM-A2-20261223.md) corrects A2's “27 cells” typo to 21 without rewriting A2.
+- The frozen panel has 9 development cells and 12 held-out cells, for 21 total. Development uses F103 curves `(a,b)=(0,5),(-3 mod 103,45),(2,11)` at B=3,5,8. Held-out cells use independent SplitMix64 selections at F101/F107 with B=3,5,8: r1 `(39,53)` and `(106,58)`, r2 `(69,93)` and `(14,2)`. The actual curves are ordinary and unchanged by the new order guard.
 - Every arm receives only field/curve coefficients, base abscissae, and target coordinates. No target scalar or generating endomorphism is an arm input. Planted sign material remains in fixture custody.
-- `charged_work = field_adds + field_muls + field_inversions + key_inserts + key_lookups + candidate_pair_visits`, with cold preprocessing, roots, signs, point lifts, canonicalization, and verification included. F4 candidate generation and original-equation filtering are charged. Group operations, square roots, GCDs, F4 calls, sign trials, and verifications remain separate diagnostics whose arithmetic is not double counted.
-- Logical retained bytes use the frozen payload model and are not RSS. The full per-cell work, ratio, exactness, and logical-memory tables are in [TABLES.md](TABLES.md). [pcc:unverified]
+- `charged_work = field_adds + field_muls + field_inversions + key_inserts + key_lookups + candidate_pair_visits`. It includes cold preprocessing, roots, signs, point lifts, coefficient/monomial/relation maps, per-grid indexing, canonicalization, verification, and F4 candidate generation/filtering. Group operations, square roots, GCDs, F4 calls, sign trials, and verifications are diagnostics whose arithmetic is not double counted.
+- **Ratio orientation:** candidate/baseline. CP/direct means CP split charged work divided by direct-grid charged work; CP/Secant and CP/F4 use the analogous baselines. [TABLES.md](TABLES.md) contains all per-cell work, ratios, exactness, and logical-memory values. [pcc:unverified]
 
-## Exact panel totals
+## Corrected r4 panel totals
 
 | Panel | Direct grid | CP split | Secant join | Expanded F4 |
 |---|---:|---:|---:|---:|
-| Development | 1,855,631 | 1,862,416 | 63,381 | 19,242,097 |
-| Held-out r1 | 1,270,579 | 1,274,913 | 42,082 | 13,033,112 |
-| Held-out r2 | 986,444 | 991,752 | 36,766 | 12,809,907 |
-| All 21 cells | 4,112,654 | 4,129,081 | 142,229 | 45,085,116 |
+| Development | 1,869,626 | 1,876,411 | 63,429 | 21,891,522 |
+| Held-out r1 | 1,279,845 | 1,284,179 | 42,114 | 14,808,158 |
+| Held-out r2 | 994,922 | 1,000,230 | 36,798 | 14,551,975 |
+| All 21 cells | 4,144,393 | 4,160,820 | 142,341 | 51,251,655 |
 
 The Secant keyed join is much cheaper than either polynomial-grid route on these cells. Expanded F4 is the costliest arm on every cell. These are relation-output diagnostics only, with no linear algebra, DLP recovery, matched Pollard-rho run, general speedup, or sub-rho claim. [pcc:unverified]
 
+## Corrected F4 logical memory
+
+R4 F4 logical memory ranges from **11,904 to 25,256 bytes per cell**. The inclusive upper-bound payload model covers retained expanded S4, expanded-S5 construction coefficients/products, each specialized expanded S5 and cloned input, normalized inputs and solver bases, returned candidates, matrices, membership polynomials, left features, lifts, and final relations. It takes the maximum of construction and solver payload per left pair. These values are not process RSS and make no allocator claim. Actual RSS remains unmeasured because no properly isolated measurement was run. [pcc:unverified]
+
 ## Correctness and controls
 
-- All 21/21 cells have `fast_exact=true`, `f4_complete=true`, and `f4_exact=true`; all four canonical maps agree. Raw `exact_outputs_and_replay=true`. [pcc:unverified]
-- Positive planted relations and coefficient, witness-ordinate, off-curve-target, and wrong-field mutations are decided. Every polynomial-zero cell must produce a signed group witness or an explicit error.
-- Independent replay uses the existing `ecc::point::Point::add_vartime` implementation rather than the evaluator's point addition, checks all 16 signs per key, and requires the lexicographically minimal witness. This is an independent arithmetic code path, not an external signed review; standing remains `[pcc:unverified]`.
-- Six focused release tests pass, including published resultant vectors, direct/CP/Secant key-witness parity, expanded-polynomial parity, F4 parity, and planted/mutated controls. Both examples compile. [pcc:unverified]
+- All 21/21 cells have `fast_exact=true`, `all_arm_exact=true`, `f4_complete=true`, and `f4_exact=true`; all four canonical maps agree. Analyzer escalation now requires F4 completeness and exactness as well as direct/CP/Secant exactness. [pcc:unverified]
+- Every evaluator-owned BTreeMap insert/probe/index is charged: lift tables, left/right coefficient tables, per-grid lookups, relation keys, Secant buckets, and F4 monomial collection.
+- Positive planted relations and coefficient, witness-ordinate, off-curve-target, and wrong-field mutations are decided. Supersingular order `p+1` is rejected with a dedicated test; every polynomial-zero cell must produce a signed group witness or an explicit error.
+- Independent replay uses `ecc::point::Point::add_vartime` rather than the evaluator's point addition, checks all 16 signs per key, and requires the lexicographically minimal witness. This is an independent arithmetic code path, not an external signed review; standing remains `[pcc:unverified]`.
+- Eight focused release tests pass, including published resultant vectors, direct/CP/Secant parity, expanded-polynomial parity, F4 parity, map charging, F4 memory, planted/mutated controls, and supersingular rejection. Both examples compile. [pcc:unverified]
 
-## Expanded-F4 history and retained outcomes
+## Preserved run history and record dispositions
 
-1. The first combined B=3 development attempt exceeded five minutes and was stopped without a result. Amendment A1 added explicit five-second per-left-pair censoring.
-2. Frozen r1 failed before any cell with example compile error E0277. It remains open because closing is blocked by the sparse historical benchrec issue below.
-3. Frozen r2 completed all 21 cells. Its F4 candidates were treated as errors, leaving all F4 cells incomplete while direct/CP/Secant results were preserved. Raw SHA-256: `1656cbb8907339d598d579b742c8672525aa1cb26d5567f7d6c8458247c5be86`.
-4. Amendment A2 clarified that `f4_fp::solve` may return a superset from its truncated basis. R3 filters every candidate against the original expanded S5 and both original membership polynomials, counts candidates/rejections, and independently checks direct values. R3 has 21/21 complete and exact F4 cells and no F4 timeout. Raw SHA-256: `bdfd6114e7c7dc2281c778798f0b38cbb8c107fa5b0b91cfbfb2163a7a6a1190`.
+1. The first combined B=3 development attempt exceeded five minutes and was stopped without a result; A1 added explicit per-left-pair censoring.
+2. **R1 — `invalid`:** example compile error E0277 before any cell. Its compiler stderr is `r1-compiler-stderr.log`, archived by SHA-256, with dirty-source checkpoint `snapshots/20261223T013048Z-e46668713c7b/`.
+3. **R2 — `measured` diagnostic:** all 21 fast-arm maps match, but F4 is incomplete at 0/21 four-arm exact cells. This is a valid diagnostic, not a complete four-arm comparison. Raw SHA-256: `1656cbb8907339d598d579b742c8672525aa1cb26d5567f7d6c8458247c5be86`.
+4. **R3 — `measured`:** 21/21 complete and exact F4 cells and no F4 timeout. Raw SHA-256: `bdfd6114e7c7dc2281c778798f0b38cbb8c107fa5b0b91cfbfb2163a7a6a1190`.
+5. **R4 — `measured` corrected accounting:** 21/21 exact four-arm cells, CP/direct ratio 0.995919..1.420000, zero enumeration reduction, and kill. Raw SHA-256: `87aae3f65ad66e8da1fba1932da26398af9d0b0c789e5322e67dda50cb8d4218`.
 
-R2 and r3 are distinct records; no earlier output or failure was rewritten. [pcc:unverified]
+All four records are closed with their required summaries. PDF/SVG attachments are present on measured records. `python3 tools/benchrec.py gate` passes with 176 records and current progress after restoring the full sparse record set and regenerating progress. Raw objects and the study manifest are preserved in isogeny-labs/artifacts PR #17; Git checkpoints alone were not used to satisfy benchrec custody.
 
 ## Validation commands
 
 ```sh
 rustfmt --edition 2021 --check \
   suite/src/cryptanalysis/semaev_cp_evaluator.rs \
+  suite/src/cryptanalysis/f4_fp.rs \
   suite/examples/semaev_cp_evaluator.rs \
   suite/examples/semaev_cp_evaluator_analysis.rs
 
@@ -55,11 +65,19 @@ cargo check --release --example semaev_cp_evaluator \
   --example semaev_cp_evaluator_analysis
 CARGO_PROFILE_RELEASE_LTO=false cargo clippy --release \
   --lib --bin ca-icx --test icx -- -D warnings
+
+cd ..
+python3 tools/pcc/pcc.py lint-prose \
+  research/semaev_cp_evaluator_20261222/REPORT.md \
+  research/semaev_cp_evaluator_20261222/TABLES.md \
+  docs/session-logs/2026-12-22.md
+python3 tools/prepush_research_gate.py --base origin/main
+python3 tools/benchrec.py gate
 ```
 
-The release tests pass 6/6 and both examples compile. Scoped rustfmt passes. Strict Clippy fails on 41 pre-existing errors in unrelated files; no `semaev_cp_evaluator` findings remain. [pcc:unverified]
+The release tests pass 8/8 and both examples compile. Scoped rustfmt and prose lint pass. Strict Clippy fails on 40 pre-existing errors in unrelated files; no `semaev_cp_evaluator` findings remain. The research gate reports `STATUS: OK`. The benchrec gate passes. [pcc:unverified]
 
-The counted run used `RAYON_NUM_THREADS=1` and Git checkpoint `refs/heads/checkpoints/cryptanalysis/research__semaev-cp-evaluator-20261222`, r3 snapshot `20261223T014832Z-b441a5590ce5`. Hardware and execution scope are in [HARDWARE.json](HARDWARE.json). Wall-time and peak-RSS comparisons were not run on this contended, unisolated host; operation counts are primary and no timing tier is claimed.
+The counted runs used `RAYON_NUM_THREADS=1` and supported Git checkpoints. R4's launch checkpoint is `20261223T030956Z-cfe08b0849bd`. Hardware and execution scope are in [HARDWARE.json](HARDWARE.json). Wall-time and peak-RSS comparisons were not run on this contended, unisolated host; operation counts are primary and no timing tier is claimed.
 
 ## Sources checked
 
@@ -67,12 +85,13 @@ The counted run used `RAYON_NUM_THREADS=1` and Git checkpoint `refs/heads/checkp
 - Completed tensor work `cryptanalysis:research/prime_field_semaev_cp_tensor_20261221/{PROTOCOL.md,REPORT.md,native/src/}`. The completed rank census was not rerun.
 - Exact S5 split and earlier controls `crypto-autoresearcher:research/g33_tranche3_20261122/s5_evaluator_circuit_20261123/native_relation_cpp/{README.md,main.cpp}`, `verify.py`, `decision_gap.md`, and `g33_009_direct_point_join_cost_certificate.md`.
 - Prior frozen design `crypto-autoresearcher:research/prime_field_lead_experiments_20261214/protocols/EXP-PFLE-CPRANK.md`.
+- Independent review at `agents/main/tasks/agent-yjm66jem/output.log`: CP kill and canonical outputs independently confirmed.
 - KB fallback: `scripts/research-kb status` exited 127 because no executable/backend is available. Lead-atlas query failed because the sparse sibling checkout lacks the `orchestration` Python module; the accepted lead and authenticated primary sources were read directly.
 
 ## Remaining obligations and limits
 
-- `docs/ACTIVE.md` is reserved by T-948 and was not edited. Its task-line and PR-number annotation remain unresolved, as directed by the resumed-lane instruction.
-- R1/r2/r3 records cannot currently be closed: the sparse checkout omits the historical `20261104T0352Z-descent-walks-k0n53.json` record and other benchmark artifacts. The benchrec gate and PR therefore remain explicitly blocked/draft until storage and record gates can run.
-- Raw result JSON is retained locally and in Git checkpoints. `ARTIFACTS_REMOTE=s3://setec-astronomy-artifacts ... artifacts.py push results-all-r3.json` failed with `NoCredentials`, so no raw file is marked uploaded. R3 closure with report PDF/SVG failed on the sparse historical record above; r1/r2/r3 remain open, and ready-for-review remains blocked.
+- `docs/ACTIVE.md` is reserved by T-948 and was not edited. Its task-line and PR-number annotation remain unresolved.
+- The artifacts repository supplies the accepted content-addressed durable route and manifest. The earlier AWS `NoCredentials` route was not used. CI's separate S3 verification may still require owner synchronization or credentials.
+- Completed `parity` and `source-receipts` checks failed because Actions budget prevented the jobs from starting, according to their check-run annotations; these are infrastructure blocks, not diagnosed source failures. Other checks remain queued and the cryptanalysis PR stays draft for CI.
 - No external signed verifier, wall/RSS run, or performance isolation receipt exists. All results are toy-scale `[pcc:unverified]`, with no general speedup or sub-rho claim.
 - The next useful implementation direction is engineering the keyed Secant relation join's arithmetic and memory. Further CP/Waring rank work does not address the observed full-grid obstruction.

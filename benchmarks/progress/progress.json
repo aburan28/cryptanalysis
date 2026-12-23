@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261221T0708Z-prime-semaev-cp-tensor-r2",
+  "latest_record": "20261223T0309Z-semaev-cp-evaluator-r4",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
-    "invalid": 50,
-    "measured": 108,
+    "invalid": 51,
+    "measured": 111,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9702,6 +9702,522 @@
       ],
       "problem": "ic:relation-phase-threads",
       "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 4129081.0,
+      "latest": 4160820.0,
+      "latest_derived": {},
+      "metric": "cp_charged_work_total",
+      "points": [
+        {
+          "commit": "25e77bdd84e4",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0139Z-semaev-cp-evaluator-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic run: 21/21 fast-exact cells; F4 incomplete, 0/21 four-arm exact cells. CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction.",
+          "value": 4129081.0
+        },
+        {
+          "commit": "b441a5590ce5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0148Z-semaev-cp-evaluator-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "21/21 exact four-arm cells; CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 4129081.0
+        },
+        {
+          "commit": "cfe08b0849bd",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0309Z-semaev-cp-evaluator-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 4160820.0
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.433252427184466,
+      "latest": 1.433252427184466,
+      "latest_derived": {
+        "improvement_vs_first_percent": 0.0,
+        "improvement_vs_previous_percent": 0.0,
+        "value_over_reference": 1.592503
+      },
+      "metric": "cp_direct_ratio_max",
+      "points": [
+        {
+          "commit": "25e77bdd84e4",
+          "date": "2026-12-23",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "value_over_reference": 1.592503
+          },
+          "n": 21,
+          "record": "20261223T0139Z-semaev-cp-evaluator-r2",
+          "reference": 0.9,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Diagnostic run: 21/21 fast-exact cells; F4 incomplete, 0/21 four-arm exact cells. CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction.",
+          "value": 1.433252427184466
+        },
+        {
+          "commit": "b441a5590ce5",
+          "date": "2026-12-23",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 0.0,
+            "value_over_reference": 1.592503
+          },
+          "n": 21,
+          "record": "20261223T0148Z-semaev-cp-evaluator-r3",
+          "reference": 0.9,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "21/21 exact four-arm cells; CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 1.433252427184466
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.995887362718563,
+      "latest": 0.995887362718563,
+      "latest_derived": {},
+      "metric": "cp_direct_ratio_min",
+      "points": [
+        {
+          "commit": "b441a5590ce5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0148Z-semaev-cp-evaluator-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "21/21 exact four-arm cells; CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 0.995887362718563
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.42,
+      "latest": 1.42,
+      "latest_derived": {
+        "value_over_reference": 1.577778
+      },
+      "metric": "cp_over_direct_max",
+      "points": [
+        {
+          "commit": "cfe08b0849bd",
+          "date": "2026-12-23",
+          "derived": {
+            "value_over_reference": 1.577778
+          },
+          "n": 21,
+          "record": "20261223T0309Z-semaev-cp-evaluator-r4",
+          "reference": 0.9,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 1.42
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.9959192052924639,
+      "latest": 0.9959192052924639,
+      "latest_derived": {},
+      "metric": "cp_over_direct_min",
+      "points": [
+        {
+          "commit": "cfe08b0849bd",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0309Z-semaev-cp-evaluator-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 0.9959192052924639
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 4112654.0,
+      "latest": 4144393.0,
+      "latest_derived": {},
+      "metric": "direct_charged_work_total",
+      "points": [
+        {
+          "commit": "25e77bdd84e4",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0139Z-semaev-cp-evaluator-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic run: 21/21 fast-exact cells; F4 incomplete, 0/21 four-arm exact cells. CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction.",
+          "value": 4112654.0
+        },
+        {
+          "commit": "b441a5590ce5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0148Z-semaev-cp-evaluator-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "21/21 exact four-arm cells; CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 4112654.0
+        },
+        {
+          "commit": "cfe08b0849bd",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0309Z-semaev-cp-evaluator-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 4144393.0
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "enumeration_reduced_cells",
+      "points": [
+        {
+          "commit": "25e77bdd84e4",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0139Z-semaev-cp-evaluator-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic run: 21/21 fast-exact cells; F4 incomplete, 0/21 four-arm exact cells. CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction.",
+          "value": 0.0
+        },
+        {
+          "commit": "b441a5590ce5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0148Z-semaev-cp-evaluator-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "21/21 exact four-arm cells; CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 0.0
+        },
+        {
+          "commit": "cfe08b0849bd",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0309Z-semaev-cp-evaluator-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 21.0,
+      "latest_derived": {},
+      "metric": "exact_four_arm_cells",
+      "points": [
+        {
+          "commit": "25e77bdd84e4",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0139Z-semaev-cp-evaluator-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic run: 21/21 fast-exact cells; F4 incomplete, 0/21 four-arm exact cells. CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction.",
+          "value": 0.0
+        },
+        {
+          "commit": "b441a5590ce5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0148Z-semaev-cp-evaluator-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "21/21 exact four-arm cells; CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 21.0
+        },
+        {
+          "commit": "cfe08b0849bd",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0309Z-semaev-cp-evaluator-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 21.0
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 19131.0,
+      "latest": 19131.0,
+      "latest_derived": {},
+      "metric": "f4_candidates_total",
+      "points": [
+        {
+          "commit": "cfe08b0849bd",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0309Z-semaev-cp-evaluator-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 19131.0
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 43589928.0,
+      "latest": 51251655.0,
+      "latest_derived": {},
+      "metric": "f4_charged_work_total",
+      "points": [
+        {
+          "commit": "25e77bdd84e4",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0139Z-semaev-cp-evaluator-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic run: 21/21 fast-exact cells; F4 incomplete, 0/21 four-arm exact cells. CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction.",
+          "value": 43589928.0
+        },
+        {
+          "commit": "b441a5590ce5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0148Z-semaev-cp-evaluator-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "21/21 exact four-arm cells; CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 45085116.0
+        },
+        {
+          "commit": "cfe08b0849bd",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0309Z-semaev-cp-evaluator-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 51251655.0
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 25256.0,
+      "latest": 25256.0,
+      "latest_derived": {},
+      "metric": "f4_logical_memory_max",
+      "points": [
+        {
+          "commit": "cfe08b0849bd",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0309Z-semaev-cp-evaluator-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 25256.0
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "bytes"
+    },
+    {
+      "better": "lower",
+      "first": 11904.0,
+      "latest": 11904.0,
+      "latest_derived": {},
+      "metric": "f4_logical_memory_min",
+      "points": [
+        {
+          "commit": "cfe08b0849bd",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0309Z-semaev-cp-evaluator-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 11904.0
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "bytes"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "f4_matrices_formed",
+      "points": [
+        {
+          "commit": "cfe08b0849bd",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0309Z-semaev-cp-evaluator-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 21.0,
+      "latest": 21.0,
+      "latest_derived": {},
+      "metric": "fast_exact_cells",
+      "points": [
+        {
+          "commit": "25e77bdd84e4",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0139Z-semaev-cp-evaluator-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic run: 21/21 fast-exact cells; F4 incomplete, 0/21 four-arm exact cells. CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction.",
+          "value": 21.0
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 142229.0,
+      "latest": 142341.0,
+      "latest_derived": {},
+      "metric": "secant_charged_work_total",
+      "points": [
+        {
+          "commit": "25e77bdd84e4",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0139Z-semaev-cp-evaluator-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Diagnostic run: 21/21 fast-exact cells; F4 incomplete, 0/21 four-arm exact cells. CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction.",
+          "value": 142229.0
+        },
+        {
+          "commit": "b441a5590ce5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0148Z-semaev-cp-evaluator-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "21/21 exact four-arm cells; CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 142229.0
+        },
+        {
+          "commit": "cfe08b0849bd",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 21,
+          "record": "20261223T0309Z-semaev-cp-evaluator-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold work: 21/21 exact four-arm cells; CP/direct ratio 0.995919..1.420000 (candidate/baseline); no enumeration reduction; F4 generated 19,131 grid candidates and zero matrices; kill.",
+          "value": 142341.0
+        }
+      ],
+      "problem": "ic:semaev-cp-evaluator-toys",
+      "unit": "count"
     },
     {
       "better": "higher",

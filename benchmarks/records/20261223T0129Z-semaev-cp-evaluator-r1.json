@@ -1,6 +1,6 @@
 {
   "branch": "research/semaev-cp-evaluator-20261222",
-  "closed_utc": null,
+  "closed_utc": "2026-12-23T03:14:19+00:00",
   "commands": [
     {
       "argv": [
@@ -31,7 +31,15 @@
   "id": "20261223T0129Z-semaev-cp-evaluator-r1",
   "metrics": [],
   "problem": "ic:semaev-cp-evaluator-toys",
-  "raw": [],
+  "raw": [
+    {
+      "bytes": 1746,
+      "path": "research/semaev_cp_evaluator_20261222/r1-compiler-stderr.log",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/20/20ada1e5d24ca3d66ae35dc40de60a0bf6883678600337e87097fb47442ea979",
+      "sha256": "20ada1e5d24ca3d66ae35dc40de60a0bf6883678600337e87097fb47442ea979",
+      "uploaded": false
+    }
+  ],
   "repo": "cryptanalysis",
   "reports": {
     "pdf": null,
@@ -41,7 +49,7 @@
   "schema": "bench.record/v1",
   "session": null,
   "slug": "semaev-cp-evaluator-r1",
-  "status": "open",
-  "summary": "",
+  "status": "invalid",
+  "summary": "Invalid before outcomes: example compile error E0277. Compiler stderr: research/semaev_cp_evaluator_20261222/r1-compiler-stderr.log; dirty-source checkpoint: snapshots/20261223T013048Z-e46668713c7b/.",
   "validation": null
 }
