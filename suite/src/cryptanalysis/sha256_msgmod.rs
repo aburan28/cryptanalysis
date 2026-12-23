@@ -1028,6 +1028,1746 @@ impl TrailEvaluation {
     }
 }
 
+// ───────────────── Backward condition analysis ─────────────────────────
+
+/// Analyze the backward propagation of conditions from the collision zone.
+///
+/// Starting from the collision condition (Δstate = 0 at steps R-4..R-1),
+/// work backward and count how many bits of message freedom are consumed
+/// by conditions at each step, and what ΔW values are needed.
+fn backward_condition_analysis(r: usize) -> Value {
+    // The collision condition: Δa[t] = Δe[t] = 0 for t = R-4..R-1
+    // Working backward from step R-1:
+    //
+    // At step t, the round function gives:
+    //   a[t] = T₁ + T₂
+    //   e[t] = d + T₁ = a[t-4] + T₁
+    //
+    // Where T₁ = h + Σ₁(e) + Ch(e,f,g) + K + W
+    //       T₂ = Σ₀(a) + Maj(a,b,c)
+    //
+    // The registers at step t are:
+    //   a[t], b=a[t-1], c=a[t-2], d=a[t-3]
+    //   e[t], f=e[t-1], g=e[t-2], h=e[t-3]
+    //
+    // So: T₁ = e[t-4] + Σ₁(e[t-1]) + Ch(e[t-1],e[t-2],e[t-3]) + K[t] + W[t]
+    //     T₂ = Σ₀(a[t-1]) + Maj(a[t-1],a[t-2],a[t-3])
+
+    let off = 4;
+    let len = r + off;
+    let mut da = vec![0i32; len]; // 0 = zero diff, 1 = nonzero, -1 = unknown
+    let mut de = vec![0i32; len];
+
+    // Initial conditions: IV has zero diff
+    for i in 0..4 { da[i] = 0; de[i] = 0; }
+
+    // Collision condition: last 4 steps have zero diff
+    for t in (r-4)..r { da[off + t] = 0; de[off + t] = 0; }
+
+    let mut step_info = Vec::new();
+
+    // Work backward from step r-1
+    for t in (0..r).rev() {
+        let dai = da[off + t]; // Δa[t]
+        let dei = de[off + t]; // Δe[t]
+
+        // State diffs from previous steps
+        let da1 = if t >= 1 { da[off + t - 1] } else { 0 }; // Δa[t-1]
+        let da2 = if t >= 2 { da[off + t - 2] } else { 0 };
+        let da3 = if t >= 3 { da[off + t - 3] } else { 0 };
+        let da4 = if t >= 4 { da[off + t - 4] } else { 0 };
+
+        let de1 = if t >= 1 { de[off + t - 1] } else { 0 };
+        let de2 = if t >= 2 { de[off + t - 2] } else { 0 };
+        let de3 = if t >= 3 { de[off + t - 3] } else { 0 };
+        let de4 = if t >= 4 { de[off + t - 4] } else { 0 };
+
+        // Analyze T₁ components:
+        // Ch(e[t-1], e[t-2], e[t-3]): free when Δe[t-2] = Δe[t-3] = 0
+        let ch_free = de2 == 0 && de3 == 0;
+        // Σ₁(e[t-1]): always deterministic (linear over XOR diffs)
+        // h = e[t-4]: known
+        // K[t]: constant, no diff
+
+        // Analyze T₂ components:
+        // Maj(a[t-1], a[t-2], a[t-3]): free when two of three are zero diff
+        let maj_zero_count = [da1, da2, da3].iter().filter(|&&x| x == 0).count();
+        let maj_free = maj_zero_count >= 2;
+        // Σ₀(a[t-1]): always deterministic
+
+        // From e[t] = a[t-4] + T₁:
+        //   T₁ = e[t] - a[t-4]
+        //   ΔT₁ = Δe[t] - Δa[t-4] (additive)
+        //   If both are zero: ΔT₁ = 0
+
+        // From a[t] = T₁ + T₂:
+        //   ΔT₂ = Δa[t] - ΔT₁
+        //   If both zero: ΔT₂ = 0
+
+        // From ΔT₁ = Δh + ΔΣ₁(e) + ΔCh + ΔW:
+        //   ΔW[t] = ΔT₁ - Δh - ΔΣ₁(e) - ΔCh
+
+        let dt1_zero = dai == 0 && da4 == 0;
+        let dt2_zero = dai == 0 && dei == 0;
+
+        // ΔW[t] is determined when ΔT₁ is known and all Ch terms are determined
+        let dw_determined = dt1_zero && de1 == 0 && ch_free;
+        let dw_zero = dw_determined && de4 == 0;
+
+        step_info.push(json!({
+            "step": t,
+            "da": dai, "de": dei,
+            "da_prev": [da1, da2, da3, da4],
+            "de_prev": [de1, de2, de3, de4],
+            "ch_free": ch_free,
+            "maj_free": maj_free,
+            "dt1_zero": dt1_zero,
+            "dt2_zero": dt2_zero,
+            "dw_determined": dw_determined,
+            "dw_must_be_zero": dw_zero,
+        }));
+    }
+
+    step_info.reverse(); // forward order
+
+    // Count how many steps have zero-condition propagation
+    let free_steps: Vec<usize> = step_info.iter()
+        .filter_map(|s| {
+            if s["ch_free"].as_bool() == Some(true) && s["maj_free"].as_bool() == Some(true) {
+                s["step"].as_u64().map(|v| v as usize)
+            } else { None }
+        }).collect();
+
+    let dw_zero_steps: Vec<usize> = step_info.iter()
+        .filter_map(|s| {
+            if s["dw_must_be_zero"].as_bool() == Some(true) {
+                s["step"].as_u64().map(|v| v as usize)
+            } else { None }
+        }).collect();
+
+    json!({
+        "r": r,
+        "free_steps": free_steps,
+        "dw_zero_steps": dw_zero_steps,
+        "steps": step_info,
+    })
+}
+
+// ─────────────── Trail-guided collision search ─────────────────────────
+
+/// Parse a XOR-difference specification like "8:0x01980300,9:0x00503000"
+/// into a 16-word array where unspecified words are 0.
+fn parse_xor_diff_spec(spec: &str) -> std::result::Result<[u32; 16], String> {
+    let mut dw = [0u32; 16];
+    if spec.is_empty() {
+        return Ok(dw);
+    }
+    for part in spec.split(',') {
+        let (idx_s, val_s) = part.split_once(':')
+            .ok_or_else(|| format!("bad diff spec part: {part}"))?;
+        let idx: usize = idx_s.trim().parse()
+            .map_err(|e| format!("bad index '{idx_s}': {e}"))?;
+        if idx >= 16 {
+            return Err(format!("word index {idx} >= 16"));
+        }
+        let val_s = val_s.trim().trim_start_matches("0x").trim_start_matches("0X");
+        let val = u32::from_str_radix(val_s, 16)
+            .map_err(|e| format!("bad hex '{val_s}': {e}"))?;
+        dw[idx] = val;
+    }
+    Ok(dw)
+}
+
+/// Search for an R-step collision using a fixed XOR-difference trail.
+///
+/// For each random message M, computes M' = M ⊕ ΔM (where ΔM is the
+/// fixed XOR diff for the first 16 words, expanded diffs computed from
+/// the schedule). Measures the collision distance (Hamming weight of
+/// the XOR of the two final states).
+///
+/// Returns statistics and the best collision found (if any).
+pub fn search_trail_collision(
+    r: usize,
+    delta_w_head: &[u32; 16],
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+
+    let mut best_dist = u32::MAX;
+    let mut best_msg = [0u32; 16];
+    let mut trials = 0u64;
+    let mut dist_histogram = [0u64; 257]; // histogram of distances 0..256
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let mut msg: [u32; 16] = [0; 16];
+        for w in &mut msg {
+            *w = rng.r#gen();
+        }
+        let mut msg2 = msg;
+        for i in 0..16 {
+            msg2[i] ^= delta_w_head[i];
+        }
+
+        let w1 = expand(&msg, r);
+        let w2 = expand(&msg2, r);
+        let s1 = compress_words(&w1, r, IV);
+        let s2 = compress_words(&w2, r, IV);
+
+        let mut dist = 0u32;
+        for i in 0..8 {
+            dist += (s1[i] ^ s2[i]).count_ones();
+        }
+        dist_histogram[dist as usize] += 1;
+
+        if dist < best_dist {
+            best_dist = dist;
+            best_msg = msg;
+            if dist == 0 {
+                let elapsed = start.elapsed();
+                return json!({
+                    "status": "COLLISION",
+                    "r": r,
+                    "trials": trials,
+                    "time_s": elapsed.as_secs_f64(),
+                    "msg1": msg.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "state": s1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    // Compute expanded diffs for reporting
+    let zero_msg = [0u32; 16];
+    let w_zero = expand(&zero_msg, r);
+    let w_diff = expand(delta_w_head, r);
+    let expanded_xor: Vec<u32> = (0..r).map(|i| w_zero[i] ^ w_diff[i]).collect();
+
+    // Summarize histogram
+    let mut percentiles = Vec::new();
+    let mut cumul = 0u64;
+    for (d, &count) in dist_histogram.iter().enumerate() {
+        cumul += count;
+        if count > 0 && d <= 20 {
+            percentiles.push(json!({"dist": d, "count": count}));
+        }
+    }
+    let mean_dist: f64 = dist_histogram.iter().enumerate()
+        .map(|(d, &c)| d as f64 * c as f64)
+        .sum::<f64>() / trials as f64;
+
+    json!({
+        "status": "no_collision",
+        "r": r,
+        "trials": trials,
+        "time_s": start.elapsed().as_secs_f64(),
+        "best_dist": best_dist,
+        "best_msg": best_msg.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+        "mean_dist": mean_dist,
+        "low_dist_counts": percentiles,
+        "head_xor_diff": delta_w_head.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+        "expanded_xor_diff": expanded_xor.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+    })
+}
+
+// ─────────────── Greedy message modification ───────────────────────────
+
+/// One step of the SHA-256 round function, returning (a_new, e_new).
+fn sha256_step(a: u32, b: u32, c: u32, d: u32,
+               e: u32, f: u32, g: u32, h: u32,
+               k: u32, w: u32) -> (u32, u32) {
+    let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+    let ch = (e & f) ^ (!e & g);
+    let t1 = h.wrapping_add(s1).wrapping_add(ch).wrapping_add(k).wrapping_add(w);
+    let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+    let maj = (a & b) ^ (a & c) ^ (b & c);
+    let t2 = s0.wrapping_add(maj);
+    (t1.wrapping_add(t2), d.wrapping_add(t1))
+}
+
+/// Given the state before step t and a desired value for a_new,
+/// compute the message word W[t] that produces it.
+fn w_for_target_a(target_a: u32,
+                  a: u32, b: u32, c: u32, _d: u32,
+                  e: u32, f: u32, g: u32, h: u32,
+                  k: u32) -> u32 {
+    let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+    let maj = (a & b) ^ (a & c) ^ (b & c);
+    let t2 = s0.wrapping_add(maj);
+    let t1 = target_a.wrapping_sub(t2);
+    let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+    let ch = (e & f) ^ (!e & g);
+    t1.wrapping_sub(h).wrapping_sub(s1).wrapping_sub(ch).wrapping_sub(k)
+}
+
+/// Greedy message modification for a fixed XOR-difference trail.
+///
+/// For each trial: starts with random W[0..15], applies greedy
+/// modification at each step to minimize the state XOR diff,
+/// then checks if the collision holds through all R steps.
+///
+/// At each free step t (where ΔW[t]=0, meaning W[t] is the same for
+/// both messages), we try multiple candidate a[t] values and pick
+/// the one that minimizes the cumulative state XOR diff.
+pub fn greedy_msg_mod_search(
+    r: usize,
+    delta_w_head: &[u32; 16],
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+
+    let mut best_dist = u32::MAX;
+    let mut best_msg = [0u32; 16];
+    let mut best_per_step = Vec::new();
+    let mut trials = 0u64;
+
+    // Find the first step with nonzero ΔW
+    let first_diff_step = (0..16).find(|&i| delta_w_head[i] != 0).unwrap_or(16);
+    // Find steps where ΔW is zero (message mod is possible)
+    let modifiable: Vec<bool> = (0..16).map(|i| delta_w_head[i] == 0).collect();
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let mut msg: [u32; 16] = [0; 16];
+        for w in &mut msg {
+            *w = rng.r#gen();
+        }
+
+        // Phase 1: greedy modification on steps after the first diff
+        // Run both messages in parallel, modifying free W[t] to minimize diff
+        let mut s1 = IV;
+        let mut s2 = IV;
+
+        // Steps 0 to first_diff_step-1: identical for both messages
+        for t in 0..first_diff_step.min(r) {
+            let w_sched = msg[t]; // same for both
+            let (a_new, e_new) = sha256_step(s1[0], s1[1], s1[2], s1[3],
+                                              s1[4], s1[5], s1[6], s1[7],
+                                              K[t], w_sched);
+            s1 = [a_new, s1[0], s1[1], s1[2], e_new, s1[4], s1[5], s1[6]];
+            s2 = s1; // identical
+        }
+
+        // Steps from first_diff_step onward: may have diffs
+        let mut per_step_dists = Vec::new();
+        for t in first_diff_step.min(r)..r.min(16) {
+            let w1 = msg[t];
+            let w2 = msg[t] ^ delta_w_head[t];
+
+            if modifiable[t] && t > first_diff_step {
+                // Try to choose W[t] to minimize diff
+                // Strategy: try the current value, plus several bit-flip
+                // candidates targeting the most-different bits
+                let mut best_w = w1;
+                let mut best_local_dist = u32::MAX;
+
+                // Current state diff to analyze
+                let state_xor: Vec<u32> = (0..8).map(|i| s1[i] ^ s2[i]).collect();
+
+                // Try candidate a-values that aim to cancel e_diff
+                // e_new = d + T₁, so we want d1 + T₁_1 = d2 + T₁_2
+                // d1 = s1[3], d2 = s2[3], so we need T₁_1 - T₁_2 = d2 - d1
+                // But T₁ depends on W[t] (same for both), h, Σ₁(e), Ch(e,f,g)
+                let candidates = [
+                    w1,                        // keep current
+                    w1 ^ 0x80000000,          // flip MSB
+                    w1 ^ 0x00000001,          // flip LSB
+                    rng.r#gen::<u32>(),         // random
+                    rng.r#gen::<u32>(),
+                    rng.r#gen::<u32>(),
+                    rng.r#gen::<u32>(),
+                ];
+
+                for &cand_w in &candidates {
+                    let mut ts1 = s1;
+                    let mut ts2 = s2;
+                    let (a1, e1) = sha256_step(ts1[0], ts1[1], ts1[2], ts1[3],
+                                               ts1[4], ts1[5], ts1[6], ts1[7],
+                                               K[t], cand_w);
+                    let (a2, e2) = sha256_step(ts2[0], ts2[1], ts2[2], ts2[3],
+                                               ts2[4], ts2[5], ts2[6], ts2[7],
+                                               K[t], cand_w); // same W for both
+                    ts1 = [a1, ts1[0], ts1[1], ts1[2], e1, ts1[4], ts1[5], ts1[6]];
+                    ts2 = [a2, ts2[0], ts2[1], ts2[2], e2, ts2[4], ts2[5], ts2[6]];
+                    let dist: u32 = (0..8).map(|i| (ts1[i] ^ ts2[i]).count_ones()).sum();
+                    if dist < best_local_dist {
+                        best_local_dist = dist;
+                        best_w = cand_w;
+                    }
+                }
+                msg[t] = best_w;
+            }
+
+            // Apply step with the (possibly modified) message word
+            let w1_final = msg[t];
+            let w2_final = msg[t] ^ delta_w_head[t];
+            let (a1, e1) = sha256_step(s1[0], s1[1], s1[2], s1[3],
+                                       s1[4], s1[5], s1[6], s1[7],
+                                       K[t], w1_final);
+            let (a2, e2) = sha256_step(s2[0], s2[1], s2[2], s2[3],
+                                       s2[4], s2[5], s2[6], s2[7],
+                                       K[t], w2_final);
+            s1 = [a1, s1[0], s1[1], s1[2], e1, s1[4], s1[5], s1[6]];
+            s2 = [a2, s2[0], s2[1], s2[2], e2, s2[4], s2[5], s2[6]];
+
+            let dist: u32 = (0..8).map(|i| (s1[i] ^ s2[i]).count_ones()).sum();
+            per_step_dists.push(dist);
+        }
+
+        // Steps 16+: expanded words (not modifiable)
+        let full_w1 = expand(&msg, r);
+        let mut msg2 = msg;
+        for i in 0..16 { msg2[i] ^= delta_w_head[i]; }
+        let full_w2 = expand(&msg2, r);
+
+        for t in 16..r {
+            let (a1, e1) = sha256_step(s1[0], s1[1], s1[2], s1[3],
+                                       s1[4], s1[5], s1[6], s1[7],
+                                       K[t], full_w1[t]);
+            let (a2, e2) = sha256_step(s2[0], s2[1], s2[2], s2[3],
+                                       s2[4], s2[5], s2[6], s2[7],
+                                       K[t], full_w2[t]);
+            s1 = [a1, s1[0], s1[1], s1[2], e1, s1[4], s1[5], s1[6]];
+            s2 = [a2, s2[0], s2[1], s2[2], e2, s2[4], s2[5], s2[6]];
+
+            let dist: u32 = (0..8).map(|i| (s1[i] ^ s2[i]).count_ones()).sum();
+            per_step_dists.push(dist);
+        }
+
+        let final_dist: u32 = (0..8).map(|i| (s1[i] ^ s2[i]).count_ones()).sum();
+
+        if final_dist < best_dist {
+            best_dist = final_dist;
+            best_msg = msg;
+            best_per_step = per_step_dists.clone();
+            if final_dist == 0 {
+                return json!({
+                    "status": "COLLISION",
+                    "r": r,
+                    "trials": trials,
+                    "time_s": start.elapsed().as_secs_f64(),
+                    "msg1": msg.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "per_step_dists": per_step_dists,
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    json!({
+        "status": "no_collision",
+        "r": r,
+        "trials": trials,
+        "time_s": start.elapsed().as_secs_f64(),
+        "best_dist": best_dist,
+        "best_msg": best_msg.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+        "best_per_step_dists": best_per_step,
+    })
+}
+
+/// Enhanced greedy modification: at each modifiable step, perform a
+/// targeted search over many candidate W-values using BMM inversion.
+pub fn enhanced_msg_mod_search(
+    r: usize,
+    delta_w_head: &[u32; 16],
+    max_trials: u64,
+    candidates_per_step: usize,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+
+    let mut best_dist = u32::MAX;
+    let mut best_msg = [0u32; 16];
+    let mut best_per_step = Vec::new();
+    let mut trials = 0u64;
+
+    let first_diff_step = (0..16).find(|&i| delta_w_head[i] != 0).unwrap_or(16);
+    let modifiable: Vec<bool> = (0..16).map(|i| delta_w_head[i] == 0).collect();
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let mut msg: [u32; 16] = [0; 16];
+        for w in &mut msg {
+            *w = rng.r#gen();
+        }
+
+        let mut s1 = IV;
+        let mut s2 = IV;
+
+        for t in 0..first_diff_step.min(r) {
+            let (a_new, e_new) = sha256_step(s1[0], s1[1], s1[2], s1[3],
+                                              s1[4], s1[5], s1[6], s1[7],
+                                              K[t], msg[t]);
+            s1 = [a_new, s1[0], s1[1], s1[2], e_new, s1[4], s1[5], s1[6]];
+            s2 = s1;
+        }
+
+        let mut per_step_dists = Vec::new();
+        for t in first_diff_step.min(r)..r.min(16) {
+            if modifiable[t] && t > first_diff_step {
+                let mut best_w = msg[t];
+                let mut best_local_dist = u32::MAX;
+
+                // Try many random candidates + targeted ones
+                for _c in 0..candidates_per_step {
+                    let cand_w: u32 = rng.r#gen();
+                    let (a1, e1) = sha256_step(s1[0], s1[1], s1[2], s1[3],
+                                               s1[4], s1[5], s1[6], s1[7],
+                                               K[t], cand_w);
+                    let (a2, e2) = sha256_step(s2[0], s2[1], s2[2], s2[3],
+                                               s2[4], s2[5], s2[6], s2[7],
+                                               K[t], cand_w);
+                    let ns1 = [a1, s1[0], s1[1], s1[2], e1, s1[4], s1[5], s1[6]];
+                    let ns2 = [a2, s2[0], s2[1], s2[2], e2, s2[4], s2[5], s2[6]];
+                    let dist: u32 = (0..8).map(|i| (ns1[i] ^ ns2[i]).count_ones()).sum();
+                    if dist < best_local_dist {
+                        best_local_dist = dist;
+                        best_w = cand_w;
+                    }
+                }
+                msg[t] = best_w;
+            }
+
+            let w1_final = msg[t];
+            let w2_final = msg[t] ^ delta_w_head[t];
+            let (a1, e1) = sha256_step(s1[0], s1[1], s1[2], s1[3],
+                                       s1[4], s1[5], s1[6], s1[7],
+                                       K[t], w1_final);
+            let (a2, e2) = sha256_step(s2[0], s2[1], s2[2], s2[3],
+                                       s2[4], s2[5], s2[6], s2[7],
+                                       K[t], w2_final);
+            s1 = [a1, s1[0], s1[1], s1[2], e1, s1[4], s1[5], s1[6]];
+            s2 = [a2, s2[0], s2[1], s2[2], e2, s2[4], s2[5], s2[6]];
+
+            let dist: u32 = (0..8).map(|i| (s1[i] ^ s2[i]).count_ones()).sum();
+            per_step_dists.push(dist);
+        }
+
+        // Steps 16+
+        let full_w1 = expand(&msg, r);
+        let mut msg2 = msg;
+        for i in 0..16 { msg2[i] ^= delta_w_head[i]; }
+        let full_w2 = expand(&msg2, r);
+
+        for t in 16..r {
+            let (a1, e1) = sha256_step(s1[0], s1[1], s1[2], s1[3],
+                                       s1[4], s1[5], s1[6], s1[7],
+                                       K[t], full_w1[t]);
+            let (a2, e2) = sha256_step(s2[0], s2[1], s2[2], s2[3],
+                                       s2[4], s2[5], s2[6], s2[7],
+                                       K[t], full_w2[t]);
+            s1 = [a1, s1[0], s1[1], s1[2], e1, s1[4], s1[5], s1[6]];
+            s2 = [a2, s2[0], s2[1], s2[2], e2, s2[4], s2[5], s2[6]];
+            let dist: u32 = (0..8).map(|i| (s1[i] ^ s2[i]).count_ones()).sum();
+            per_step_dists.push(dist);
+        }
+
+        let final_dist: u32 = (0..8).map(|i| (s1[i] ^ s2[i]).count_ones()).sum();
+
+        if final_dist < best_dist {
+            best_dist = final_dist;
+            best_msg = msg;
+            best_per_step = per_step_dists.clone();
+            if final_dist == 0 {
+                let mut msg2 = msg;
+                for i in 0..16 { msg2[i] ^= delta_w_head[i]; }
+                return json!({
+                    "status": "COLLISION",
+                    "r": r,
+                    "trials": trials,
+                    "time_s": start.elapsed().as_secs_f64(),
+                    "msg1": msg.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "per_step_dists": per_step_dists,
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    json!({
+        "status": "no_collision",
+        "r": r,
+        "trials": trials,
+        "time_s": start.elapsed().as_secs_f64(),
+        "best_dist": best_dist,
+        "best_msg": best_msg.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+        "best_per_step_dists": best_per_step,
+    })
+}
+
+// ───────── Monte Carlo additive trail search ──────────────────────────
+
+fn mc_eval_additive_diff(
+    r: usize,
+    delta_w: &[i64; 16],
+    samples: usize,
+    rng: &mut StdRng,
+) -> (f64, u32, u32) {
+    let mut total_dist = 0u64;
+    let mut best_dist = u32::MAX;
+    let mut worst_dist = 0u32;
+
+    for _ in 0..samples {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+        let mut msg2 = [0u32; 16];
+        for i in 0..16 {
+            msg2[i] = (msg1[i] as i64).wrapping_add(delta_w[i]) as u32;
+        }
+
+        let w1 = expand(&msg1, r);
+        let w2 = expand(&msg2, r);
+        let s1 = compress_words(&w1, r, IV);
+        let s2 = compress_words(&w2, r, IV);
+
+        let mut dist = 0u32;
+        for i in 0..8 { dist += (s1[i] ^ s2[i]).count_ones(); }
+        total_dist += dist as u64;
+        if dist < best_dist { best_dist = dist; }
+        if dist > worst_dist { worst_dist = dist; }
+    }
+    let mean = total_dist as f64 / samples as f64;
+    (mean, best_dist, worst_dist)
+}
+
+fn mc_additive_trail_search(
+    r: usize,
+    samples: usize,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+
+    // Expansion-invisible words for each R
+    let invisible: Vec<usize> = (0..16).filter(|&w| {
+        // A word w is expansion-invisible for R steps if it doesn't appear
+        // as a tap in any W[t] for t in 16..R
+        let mut visible = false;
+        for t in 16..r {
+            let taps = [
+                if t >= 2 { t - 2 } else { 999 },
+                if t >= 7 { t - 7 } else { 999 },
+                if t >= 15 { t - 15 } else { 999 },
+                if t >= 16 { t - 16 } else { 999 },
+            ];
+            if taps.contains(&w) { visible = true; break; }
+        }
+        !visible
+    }).collect();
+
+    eprintln!("  Expansion-invisible words for R={r}: {:?}", invisible);
+
+    let mut results: Vec<Value> = Vec::new();
+    let mut global_best_mean = f64::MAX;
+    let mut global_best_min = u32::MAX;
+
+    // Phase 1: Single-word, single-bit diffs (MSB, bit 0, and selected bits)
+    eprintln!("  Phase 1: single-word single-bit diffs...");
+    let test_bits: Vec<u32> = vec![0, 1, 7, 15, 16, 24, 30, 31];
+    for &word_idx in &invisible {
+        for &bit in &test_bits {
+            if start.elapsed() > time_limit { break; }
+            for sign in [1i64, -1i64] {
+                let delta: i64 = sign * (1i64 << bit);
+                let mut dw = [0i64; 16];
+                dw[word_idx] = delta;
+                let (mean, best, _worst) = mc_eval_additive_diff(r, &dw, samples, &mut rng);
+                if mean < global_best_mean {
+                    global_best_mean = mean;
+                    eprintln!("    NEW BEST mean={mean:.1} min={best} | W[{word_idx}]={}2^{bit}",
+                              if sign > 0 { "+" } else { "-" });
+                }
+                if best < global_best_min {
+                    global_best_min = best;
+                }
+                results.push(json!({
+                    "words": [word_idx],
+                    "diffs": [delta],
+                    "diff_desc": format!("W[{word_idx}]={}2^{bit}", if sign > 0 { "+" } else { "-" }),
+                    "mean_dist": mean,
+                    "min_dist": best,
+                    "samples": samples,
+                }));
+            }
+        }
+    }
+
+    // Phase 2: Two-word diffs (MSB only, all pairs of invisible words)
+    eprintln!("  Phase 2: two-word MSB diffs...");
+    for (idx_a, &wa) in invisible.iter().enumerate() {
+        for &wb in invisible[idx_a+1..].iter() {
+            if start.elapsed() > time_limit { break; }
+            for sa in [1i64, -1i64] {
+                for sb in [1i64, -1i64] {
+                    let mut dw = [0i64; 16];
+                    dw[wa] = sa * (1i64 << 31);
+                    dw[wb] = sb * (1i64 << 31);
+                    let (mean, best, _) = mc_eval_additive_diff(r, &dw, samples, &mut rng);
+                    if mean < global_best_mean {
+                        global_best_mean = mean;
+                        eprintln!("    NEW BEST mean={mean:.1} min={best} | W[{wa}]={}MSB, W[{wb}]={}MSB",
+                                  if sa > 0 { "+" } else { "-" }, if sb > 0 { "+" } else { "-" });
+                    }
+                    if best < global_best_min { global_best_min = best; }
+                    results.push(json!({
+                        "words": [wa, wb],
+                        "diffs": [dw[wa], dw[wb]],
+                        "diff_desc": format!("W[{wa}]={}MSB,W[{wb}]={}MSB",
+                            if sa>0{"+"} else{"-"}, if sb>0{"+"} else{"-"}),
+                        "mean_dist": mean,
+                        "min_dist": best,
+                        "samples": samples,
+                    }));
+                }
+            }
+        }
+    }
+
+    // Sort by mean distance
+    results.sort_by(|a, b| {
+        a["mean_dist"].as_f64().unwrap().partial_cmp(&b["mean_dist"].as_f64().unwrap()).unwrap()
+    });
+    let top10: Vec<Value> = results.iter().take(10).cloned().collect();
+
+    json!({
+        "r": r,
+        "invisible_words": invisible,
+        "total_candidates": results.len(),
+        "best_mean_dist": global_best_mean,
+        "best_min_dist": global_best_min,
+        "samples_per_candidate": samples,
+        "time_s": start.elapsed().as_secs_f64(),
+        "top10": top10,
+    })
+}
+
+// ───────── Linearized local collision builder ─────────────────────────
+
+fn lin_sigma0(x: u32) -> u32 { x.rotate_right(2) ^ x.rotate_right(13) ^ x.rotate_right(22) }
+fn lin_sigma1(x: u32) -> u32 { x.rotate_right(6) ^ x.rotate_right(11) ^ x.rotate_right(25) }
+
+fn linearized_local_collision(
+    r: usize,
+    inject_step: usize,
+    inject_delta: u32,
+    allowed_steps: &[usize],
+    samples: usize,
+    rng: &mut StdRng,
+) -> Value {
+    let mut delta_a = vec![0u32; r];
+    let mut delta_e = vec![0u32; r];
+    let mut delta_w = vec![0u32; r];
+    let mut conditions = vec![0u32; r];
+    let allowed_set: std::collections::HashSet<usize> = allowed_steps.iter().copied().collect();
+
+    for t in 0..r {
+        let da_prev = [
+            if t >= 1 { delta_a[t-1] } else { 0 },
+            if t >= 2 { delta_a[t-2] } else { 0 },
+            if t >= 3 { delta_a[t-3] } else { 0 },
+            if t >= 4 { delta_a[t-4] } else { 0 },
+        ];
+        let de_prev = [
+            if t >= 1 { delta_e[t-1] } else { 0 },
+            if t >= 2 { delta_e[t-2] } else { 0 },
+            if t >= 3 { delta_e[t-3] } else { 0 },
+            if t >= 4 { delta_e[t-4] } else { 0 },
+        ];
+
+        let d_sigma1 = lin_sigma1(de_prev[0]);
+        let d_ch = de_prev[0];
+        let ch_conds = de_prev[0].count_ones();
+        let d_d = da_prev[3];
+        let e_prop = d_d ^ d_sigma1 ^ d_ch;
+
+        if t == inject_step {
+            delta_w[t] = inject_delta;
+            delta_e[t] = e_prop ^ inject_delta;
+            let d_sigma0 = lin_sigma0(da_prev[0]);
+            let d_maj = da_prev[0];
+            let maj_conds = da_prev[0].count_ones();
+            delta_a[t] = delta_e[t] ^ d_sigma0 ^ d_maj;
+            conditions[t] = ch_conds + maj_conds;
+        } else if t > inject_step && allowed_set.contains(&t) && t < r.saturating_sub(4) {
+            delta_w[t] = e_prop;
+            delta_e[t] = 0;
+            let d_sigma0 = lin_sigma0(da_prev[0]);
+            let d_maj = da_prev[0];
+            let maj_conds = da_prev[0].count_ones();
+            delta_a[t] = d_sigma0 ^ d_maj;
+            conditions[t] = ch_conds + maj_conds;
+        } else if t > inject_step {
+            delta_w[t] = 0;
+            delta_e[t] = e_prop;
+            let d_sigma0 = lin_sigma0(da_prev[0]);
+            let d_maj = da_prev[0];
+            let maj_conds = da_prev[0].count_ones();
+            delta_a[t] = e_prop ^ d_sigma0 ^ d_maj;
+            conditions[t] = ch_conds + maj_conds;
+        } else {
+            delta_e[t] = 0;
+            delta_a[t] = 0;
+        }
+    }
+
+    let dead_from = r.saturating_sub(4);
+    let mut collision_dist = 0u32;
+    for t in dead_from..r {
+        collision_dist += delta_a[t].count_ones() + delta_e[t].count_ones();
+    }
+    let total_conds: u32 = conditions.iter().sum();
+
+    // Monte Carlo validation
+    let mut mc_total = 0u64;
+    let mut mc_best = u32::MAX;
+    for _ in 0..samples {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+        let mut msg2 = [0u32; 16];
+        for i in 0..16 {
+            msg2[i] = msg1[i] ^ if i < delta_w.len() { delta_w[i] } else { 0 };
+        }
+        let w1 = expand(&msg1, r);
+        let w2 = expand(&msg2, r);
+        let s1 = compress_words(&w1, r, IV);
+        let s2 = compress_words(&w2, r, IV);
+        let mut dist = 0u32;
+        for i in 0..8 { dist += (s1[i] ^ s2[i]).count_ones(); }
+        mc_total += dist as u64;
+        if dist < mc_best { mc_best = dist; }
+    }
+    let mc_mean = mc_total as f64 / samples as f64;
+
+    let head: Vec<String> = (0..16.min(r)).filter(|&i| delta_w[i] != 0)
+        .map(|i| format!("W[{i}]={:#010x}(hw={})", delta_w[i], delta_w[i].count_ones()))
+        .collect();
+
+    json!({
+        "inject_step": inject_step,
+        "inject_delta": format!("{inject_delta:#010x}"),
+        "allowed_correction_steps": allowed_steps,
+        "linearized_collision_dist": collision_dist,
+        "total_conditions": total_conds,
+        "head_diffs": head,
+        "delta_w_hex": delta_w.iter().take(16).map(|d| format!("{d:08x}")).collect::<Vec<_>>(),
+        "delta_a_hw": delta_a.iter().map(|d| d.count_ones()).collect::<Vec<u32>>(),
+        "delta_e_hw": delta_e.iter().map(|d| d.count_ones()).collect::<Vec<u32>>(),
+        "conditions_per_step": conditions,
+        "mc_mean_dist": mc_mean,
+        "mc_best_dist": mc_best,
+        "mc_samples": samples,
+    })
+}
+
+fn local_collision_search(r: usize, samples: usize, seed: u64, time_limit: Duration) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+
+    let invisible: Vec<usize> = (0..16).filter(|&w| {
+        for t in 16..r {
+            let taps = [t.wrapping_sub(2), t.wrapping_sub(7), t.wrapping_sub(15), t.wrapping_sub(16)];
+            if taps.contains(&w) { return false; }
+        }
+        true
+    }).collect();
+
+    eprintln!("  Expansion-invisible: {:?}", invisible);
+    let mut results: Vec<Value> = Vec::new();
+
+    let bits = [0u32, 7, 15, 16, 24, 30, 31];
+    for &inject_step in &invisible {
+        for &bit in &bits {
+            if start.elapsed() > time_limit { break; }
+            let delta = 1u32 << bit;
+            let correction: Vec<usize> = invisible.iter().copied()
+                .filter(|&s| s > inject_step).collect();
+            let result = linearized_local_collision(r, inject_step, delta, &correction, samples, &mut rng);
+            let lin_dist = result["linearized_collision_dist"].as_u64().unwrap();
+            let mc_mean = result["mc_mean_dist"].as_f64().unwrap();
+            let mc_best = result["mc_best_dist"].as_u64().unwrap();
+            let total_conds = result["total_conditions"].as_u64().unwrap();
+            eprintln!("    W[{inject_step}] bit {bit}: lin={lin_dist}, mc_mean={mc_mean:.1}, mc_best={mc_best}, conds={total_conds}");
+            results.push(json!({
+                "inject_step": inject_step, "bit": bit,
+                "lin_dist": lin_dist, "mc_mean": mc_mean, "mc_best": mc_best,
+                "total_conditions": total_conds, "detail": result,
+            }));
+        }
+    }
+
+    results.sort_by(|a, b| a["mc_mean"].as_f64().unwrap().partial_cmp(&b["mc_mean"].as_f64().unwrap()).unwrap());
+    let top10: Vec<Value> = results.iter().take(10).cloned().collect();
+
+    json!({
+        "r": r, "invisible_words": invisible,
+        "total_candidates": results.len(),
+        "time_s": start.elapsed().as_secs_f64(),
+        "top10": top10,
+    })
+}
+
+// ───────── BMM collision search ───────────────────────────────────────
+
+fn sha256_one_step(t: usize, a_prev: [u32; 4], e_prev: [u32; 4], w: u32) -> (u32, u32) {
+    let sigma1 = e_prev[0].rotate_right(6) ^ e_prev[0].rotate_right(11) ^ e_prev[0].rotate_right(25);
+    let ch = (e_prev[0] & e_prev[1]) ^ (!e_prev[0] & e_prev[2]);
+    let sigma0 = a_prev[0].rotate_right(2) ^ a_prev[0].rotate_right(13) ^ a_prev[0].rotate_right(22);
+    let maj = (a_prev[0] & a_prev[1]) ^ (a_prev[0] & a_prev[2]) ^ (a_prev[1] & a_prev[2]);
+    let t2 = sigma0.wrapping_add(maj);
+    let t1 = e_prev[3].wrapping_add(sigma1).wrapping_add(ch).wrapping_add(K[t]).wrapping_add(w);
+    let e_new = a_prev[3].wrapping_add(t1);
+    let a_new = t1.wrapping_add(t2);
+    (a_new, e_new)
+}
+
+fn collision_dist_r(r: usize, msg1: &[u32; 16], msg2: &[u32; 16]) -> u32 {
+    let w1 = expand(msg1, r);
+    let w2 = expand(msg2, r);
+    let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+    let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+    let mut a2 = a1;
+    let mut e2 = e1;
+    let mut a1_v = Vec::with_capacity(r);
+    let mut e1_v = Vec::with_capacity(r);
+    let mut a2_v = Vec::with_capacity(r);
+    let mut e2_v = Vec::with_capacity(r);
+    for t in 0..r {
+        let (a1n, e1n) = sha256_one_step(t, a1, e1, w1[t]);
+        let (a2n, e2n) = sha256_one_step(t, a2, e2, w2[t]);
+        a1_v.push(a1n); e1_v.push(e1n);
+        a2_v.push(a2n); e2_v.push(e2n);
+        a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+        a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+    }
+    let dead = r.saturating_sub(4);
+    let mut dist = 0u32;
+    for t in dead..r {
+        dist += (a1_v[t] ^ a2_v[t]).count_ones();
+        dist += (e1_v[t] ^ e2_v[t]).count_ones();
+    }
+    dist
+}
+
+fn small_sigma0(x: u32) -> u32 {
+    x.rotate_right(7) ^ x.rotate_right(18) ^ (x >> 3)
+}
+
+fn small_sigma1(x: u32) -> u32 {
+    x.rotate_right(17) ^ x.rotate_right(19) ^ (x >> 10)
+}
+
+fn expansion_aware_search(
+    r: usize,
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut best_dist = u32::MAX;
+    let mut best_msg1 = [0u32; 16];
+    let mut best_msg2 = [0u32; 16];
+    let mut trials = 0u64;
+    let mut dist_sum = 0u64;
+
+    // For R=19: W[16..18] expansion uses W[0..15].
+    // We inject at step 3 and correct at 4-8, then use step 11 to cancel
+    // the expansion diff at step 18.
+    // ΔW[18] = Δσ₀(W[3]) + ΔW[11] + (σ₁(ΔW[16]) + ΔW[2]) = Δσ₀(W[3]) + ΔW[11]
+    // (since ΔW[16]=0 when ΔW[0]=ΔW[1]=ΔW[9]=ΔW[14]=0, and ΔW[2]=0)
+    // Set ΔW[11] = -Δσ₀(W[3]) to get ΔW[18] = 0.
+
+    let inject_step = std::env::var("INJECT_STEP")
+        .ok().and_then(|s| s.parse().ok()).unwrap_or(3usize);
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+        let mut msg2 = msg1;
+
+        let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+        let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+        let mut a2 = a1;
+        let mut e2 = e1;
+
+        // Compute the expansion cancellation target:
+        // σ₀(W2[3]) - σ₀(W1[3]) where W2[3] = W1[3] ^ 0x80000000
+        let s0_w1 = small_sigma0(msg1[inject_step]);
+        let s0_w2 = small_sigma0(msg1[inject_step] ^ 0x80000000);
+        let delta_sigma0 = s0_w2.wrapping_sub(s0_w1);
+        // Target correction: ΔW[11] = -delta_sigma0 so ΔW[18] = 0
+        let target_dw11 = 0u32.wrapping_sub(delta_sigma0);
+
+        for t in 0..16.min(r) {
+            let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+
+            if t == inject_step {
+                msg2[t] = msg1[t] ^ 0x80000000;
+            } else if t == 11 && inject_step == 3 {
+                // Expansion-aware: set ΔW[11] = target_dw11 to cancel ΔW[18]
+                msg2[t] = msg1[t].wrapping_add(target_dw11);
+            } else if a1 == a2 && e1 == e2 {
+                msg2[t] = msg1[t];
+            } else {
+                // Greedy: try zero-e, zero-a, same, random-bit
+                let mut best_w2 = msg1[t];
+                let mut best_local_hw = u32::MAX;
+
+                {
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = msg1[t]; }
+                }
+                {
+                    let (_, e2n_unc) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let de = e2n_unc.wrapping_sub(e1n);
+                    let w2_ze = msg1[t].wrapping_sub(de);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_ze);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_ze; }
+                }
+                {
+                    let (a2n_unc, _) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let da = a2n_unc.wrapping_sub(a1n);
+                    let w2_za = msg1[t].wrapping_sub(da);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_za);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_za; }
+                }
+                {
+                    let bit: u32 = rng.gen_range(0..32);
+                    let w2_rand = msg1[t] ^ (1u32 << bit);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_rand);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_rand; }
+                }
+                msg2[t] = best_w2;
+            }
+
+            let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2[t]);
+            a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+            a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+        }
+
+        let dist = collision_dist_r(r, &msg1, &msg2);
+        dist_sum += dist as u64;
+
+        if dist < best_dist {
+            best_dist = dist;
+            best_msg1 = msg1;
+            best_msg2 = msg2;
+            if trials < 100 || dist < 20 {
+                eprintln!("    trial {trials}: dist={dist}");
+            }
+            if dist == 0 {
+                return json!({
+                    "status": "COLLISION",
+                    "r": r, "trials": trials,
+                    "time_s": start.elapsed().as_secs_f64(),
+                    "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    // Per-step analysis
+    let w1 = expand(&best_msg1, r);
+    let w2 = expand(&best_msg2, r);
+    let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+    let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+    let mut a2 = a1; let mut e2 = e1;
+    let mut step_diffs = Vec::new();
+    for t in 0..r {
+        let (a1n, e1n) = sha256_one_step(t, a1, e1, w1[t]);
+        let (a2n, e2n) = sha256_one_step(t, a2, e2, w2[t]);
+        step_diffs.push(json!({
+            "step": t,
+            "da_hw": (a1n ^ a2n).count_ones(),
+            "de_hw": (e1n ^ e2n).count_ones(),
+            "dw_hw": (w1[t] ^ w2[t]).count_ones(),
+            "da_add": format!("{:08x}", a1n.wrapping_sub(a2n)),
+            "de_add": format!("{:08x}", e1n.wrapping_sub(e2n)),
+        }));
+        a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+        a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+    }
+
+    json!({
+        "status": "no_collision",
+        "r": r, "trials": trials,
+        "time_s": start.elapsed().as_secs_f64(),
+        "best_dist": best_dist,
+        "mean_dist": dist_sum as f64 / trials.max(1) as f64,
+        "step_diffs": step_diffs,
+    })
+}
+
+fn refined_greedy_search(
+    r: usize,
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut global_best_dist = u32::MAX;
+    let mut global_best_msg1 = [0u32; 16];
+    let mut global_best_msg2 = [0u32; 16];
+    let mut trials = 0u64;
+    let refine_iters: usize = std::env::var("REFINE")
+        .ok().and_then(|s| s.parse().ok()).unwrap_or(1000);
+
+    // Phase 1: Greedy search to find good seeds
+    let greedy_budget = max_trials / 2;
+    let mut seeds_found = Vec::new();
+
+    while trials < greedy_budget && start.elapsed() < time_limit {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+        let mut msg2 = msg1;
+
+        let inject_step = (trials as usize) % 16;
+        let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+        let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+        let mut a2 = a1; let mut e2 = e1;
+
+        for t in 0..16.min(r) {
+            let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+            if t == inject_step {
+                msg2[t] = msg1[t] ^ 0x80000000;
+            } else if a1 == a2 && e1 == e2 {
+                msg2[t] = msg1[t];
+            } else {
+                let mut best_w2 = msg1[t];
+                let mut best_hw = u32::MAX;
+                for &candidate in &[
+                    msg1[t],
+                    msg1[t].wrapping_sub({
+                        let (_, e2u) = sha256_one_step(t, a2, e2, msg1[t]);
+                        e2u.wrapping_sub(e1n)
+                    }),
+                    msg1[t].wrapping_sub({
+                        let (a2u, _) = sha256_one_step(t, a2, e2, msg1[t]);
+                        a2u.wrapping_sub(a1n)
+                    }),
+                ] {
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, candidate);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_hw { best_hw = hw; best_w2 = candidate; }
+                }
+                msg2[t] = best_w2;
+            }
+            let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2[t]);
+            a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+            a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+        }
+
+        let dist = collision_dist_r(r, &msg1, &msg2);
+        if dist < 20 {
+            seeds_found.push((dist, msg1, msg2, inject_step));
+        }
+        if dist < global_best_dist {
+            global_best_dist = dist;
+            global_best_msg1 = msg1;
+            global_best_msg2 = msg2;
+            if dist < 20 { eprintln!("    greedy trial {trials}: dist={dist}"); }
+            if dist == 0 {
+                return json!({
+                    "status": "COLLISION", "r": r, "trials": trials,
+                    "time_s": start.elapsed().as_secs_f64(),
+                    "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    eprintln!("  Phase 1: {} seeds with dist<20, global best={}", seeds_found.len(), global_best_dist);
+
+    // Phase 2: Hill-climbing refinement on the best seeds
+    // For each seed, try modifying msg1 words one at a time and re-running
+    // the greedy correction pass
+    seeds_found.sort_by_key(|s| s.0);
+    seeds_found.truncate(100); // top 100
+
+    for (si, (init_dist, msg1_init, _, inj)) in seeds_found.iter().enumerate() {
+        if start.elapsed() >= time_limit { break; }
+        let mut cur_msg1 = *msg1_init;
+        let mut cur_dist = *init_dist;
+        let mut refine_rng = StdRng::seed_from_u64(seed.wrapping_add(si as u64 + 1000));
+
+        for _iter in 0..refine_iters {
+            if start.elapsed() >= time_limit { break; }
+            // Pick a random word to modify (not the injection step)
+            let word_idx = loop {
+                let w: usize = refine_rng.gen_range(0..16);
+                if w != *inj { break w; }
+            };
+            // Try a random perturbation of msg1[word_idx]
+            let old_val = cur_msg1[word_idx];
+            let pert_type: u32 = refine_rng.gen_range(0..3);
+            cur_msg1[word_idx] = match pert_type {
+                0 => refine_rng.r#gen(), // random replacement
+                1 => old_val ^ (1u32 << refine_rng.gen_range(0u32..32)), // flip 1 bit
+                _ => old_val.wrapping_add(refine_rng.gen_range(1u32..256)), // small add
+            };
+
+            // Re-run greedy correction on the perturbed msg1
+            let mut msg2 = cur_msg1;
+            let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+            let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+            let mut a2 = a1; let mut e2 = e1;
+
+            for t in 0..16.min(r) {
+                let (a1n, e1n) = sha256_one_step(t, a1, e1, cur_msg1[t]);
+                if t == *inj {
+                    msg2[t] = cur_msg1[t] ^ 0x80000000;
+                } else if a1 == a2 && e1 == e2 {
+                    msg2[t] = cur_msg1[t];
+                } else {
+                    let mut best_w2 = cur_msg1[t];
+                    let mut best_hw = u32::MAX;
+                    for &candidate in &[
+                        cur_msg1[t],
+                        cur_msg1[t].wrapping_sub({
+                            let (_, e2u) = sha256_one_step(t, a2, e2, cur_msg1[t]);
+                            e2u.wrapping_sub(e1n)
+                        }),
+                        cur_msg1[t].wrapping_sub({
+                            let (a2u, _) = sha256_one_step(t, a2, e2, cur_msg1[t]);
+                            a2u.wrapping_sub(a1n)
+                        }),
+                    ] {
+                        let (a2n, e2n) = sha256_one_step(t, a2, e2, candidate);
+                        let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                        if hw < best_hw { best_hw = hw; best_w2 = candidate; }
+                    }
+                    msg2[t] = best_w2;
+                }
+                let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2[t]);
+                a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+                a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+            }
+
+            let new_dist = collision_dist_r(r, &cur_msg1, &msg2);
+            if new_dist < cur_dist {
+                cur_dist = new_dist;
+                if new_dist < global_best_dist {
+                    global_best_dist = new_dist;
+                    global_best_msg1 = cur_msg1;
+                    global_best_msg2 = msg2;
+                    eprintln!("    refine seed {si}: dist={new_dist}");
+                    if new_dist == 0 {
+                        return json!({
+                            "status": "COLLISION", "r": r, "trials": trials,
+                            "time_s": start.elapsed().as_secs_f64(),
+                            "msg1": cur_msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                            "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                        });
+                    }
+                }
+            } else {
+                cur_msg1[word_idx] = old_val; // revert
+            }
+            trials += 1;
+        }
+    }
+
+    // Analysis
+    let w1 = expand(&global_best_msg1, r);
+    let w2 = expand(&global_best_msg2, r);
+    let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+    let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+    let mut a2 = a1; let mut e2 = e1;
+    let mut step_diffs = Vec::new();
+    for t in 0..r {
+        let (a1n, e1n) = sha256_one_step(t, a1, e1, w1[t]);
+        let (a2n, e2n) = sha256_one_step(t, a2, e2, w2[t]);
+        step_diffs.push(json!({
+            "step": t, "da_hw": (a1n ^ a2n).count_ones(),
+            "de_hw": (e1n ^ e2n).count_ones(), "dw_hw": (w1[t] ^ w2[t]).count_ones(),
+        }));
+        a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+        a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+    }
+
+    json!({
+        "status": "no_collision", "r": r, "trials": trials,
+        "time_s": start.elapsed().as_secs_f64(),
+        "best_dist": global_best_dist,
+        "step_diffs": step_diffs,
+        "seeds_found": seeds_found.len(),
+    })
+}
+
+fn constrained_greedy_search(
+    r: usize,
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut best_dist = u32::MAX;
+    let mut best_msg1 = [0u32; 16];
+    let mut best_msg2 = [0u32; 16];
+    let mut trials = 0u64;
+    let mut dist_sum = 0u64;
+
+    // Expansion-invisible words for R=19:
+    // W[16] = σ₁(W[14]) + W[9] + σ₀(W[1]) + W[0] → needs ΔW[0,1,9,14]=0
+    // W[17] = σ₁(W[15]) + W[10] + σ₀(W[2]) + W[1] → needs ΔW[1,2,10,15]=0
+    // W[18] = σ₁(W[16]) + W[11] + σ₀(W[3]) + W[2] → needs ΔW[2,3,11]+ΔW[16]=0
+    // Invisible set: {4,5,6,7,8,12,13}
+    let invisible: [bool; 16] = [
+        false, false, false, false, true, true, true, true,
+        true, false, false, false, true, true, false, false
+    ];
+
+    // Cycle injection through invisible words
+    let inj_set: Vec<usize> = (0..16).filter(|&i| invisible[i]).collect();
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+        let mut msg2 = msg1;
+
+        let inject_step = inj_set[(trials as usize) % inj_set.len()];
+
+        let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+        let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+        let mut a2 = a1;
+        let mut e2 = e1;
+
+        for t in 0..16.min(r) {
+            let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+
+            if t == inject_step {
+                msg2[t] = msg1[t] ^ 0x80000000;
+            } else if !invisible[t] || (a1 == a2 && e1 == e2) {
+                // Visible word or no diff yet — keep identical
+                msg2[t] = msg1[t];
+            } else {
+                // Greedy correction on invisible words only
+                let mut best_w2 = msg1[t];
+                let mut best_local_hw = u32::MAX;
+
+                {
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = msg1[t]; }
+                }
+                {
+                    let (_, e2n_unc) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let de = e2n_unc.wrapping_sub(e1n);
+                    let w2_ze = msg1[t].wrapping_sub(de);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_ze);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_ze; }
+                }
+                {
+                    let (a2n_unc, _) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let da = a2n_unc.wrapping_sub(a1n);
+                    let w2_za = msg1[t].wrapping_sub(da);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_za);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_za; }
+                }
+                {
+                    let bit: u32 = rng.gen_range(0..32);
+                    let w2_rand = msg1[t] ^ (1u32 << bit);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_rand);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_rand; }
+                }
+                msg2[t] = best_w2;
+            }
+
+            let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2[t]);
+            a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+            a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+        }
+
+        let dist = collision_dist_r(r, &msg1, &msg2);
+        dist_sum += dist as u64;
+
+        if dist < best_dist {
+            best_dist = dist;
+            best_msg1 = msg1;
+            best_msg2 = msg2;
+            if trials < 100 || dist < 20 {
+                eprintln!("    trial {trials}: dist={dist}");
+            }
+            if dist == 0 {
+                return json!({
+                    "status": "COLLISION",
+                    "r": r, "trials": trials,
+                    "time_s": start.elapsed().as_secs_f64(),
+                    "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    let w1 = expand(&best_msg1, r);
+    let w2 = expand(&best_msg2, r);
+    let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+    let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+    let mut a2 = a1; let mut e2 = e1;
+    let mut step_diffs = Vec::new();
+    for t in 0..r {
+        let (a1n, e1n) = sha256_one_step(t, a1, e1, w1[t]);
+        let (a2n, e2n) = sha256_one_step(t, a2, e2, w2[t]);
+        step_diffs.push(json!({
+            "step": t,
+            "da_hw": (a1n ^ a2n).count_ones(),
+            "de_hw": (e1n ^ e2n).count_ones(),
+            "dw_hw": (w1[t] ^ w2[t]).count_ones(),
+        }));
+        a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+        a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+    }
+
+    json!({
+        "status": "no_collision",
+        "r": r, "trials": trials,
+        "time_s": start.elapsed().as_secs_f64(),
+        "best_dist": best_dist,
+        "mean_dist": dist_sum as f64 / trials.max(1) as f64,
+        "step_diffs": step_diffs,
+    })
+}
+
+fn greedy_diff_search(
+    r: usize,
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut best_dist = u32::MAX;
+    let mut best_msg1 = [0u32; 16];
+    let mut best_msg2 = [0u32; 16];
+    let mut trials = 0u64;
+    let mut dist_sum = 0u64;
+
+    // Choose injection step from env or cycle through all 16
+    let forced_inject: Option<usize> = std::env::var("INJECT_STEP")
+        .ok().and_then(|s| s.parse().ok());
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+        let mut msg2 = msg1;
+
+        // Pick injection step: forced or cycled
+        let inject_step = forced_inject.unwrap_or((trials as usize) % 16);
+
+        let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+        let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+        let mut a2 = a1;
+        let mut e2 = e1;
+
+        for t in 0..16.min(r) {
+            let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+
+            if t == inject_step {
+                // Force a 1-bit MSB diff at this step
+                msg2[t] = msg1[t] ^ 0x80000000;
+            } else if a1 == a2 && e1 == e2 {
+                // States still identical — keep msg2[t] = msg1[t]
+                msg2[t] = msg1[t];
+            } else {
+                // Greedily pick the best correction for msg2[t]
+                let mut best_w2 = msg1[t];
+                let mut best_local_hw = u32::MAX;
+
+                // Option 1: same word
+                {
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = msg1[t]; }
+                }
+                // Option 2: zero Δe
+                {
+                    let (_, e2n_unc) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let de = e2n_unc.wrapping_sub(e1n);
+                    let w2_ze = msg1[t].wrapping_sub(de);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_ze);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_ze; }
+                }
+                // Option 3: zero Δa
+                {
+                    let (a2n_unc, _) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let da = a2n_unc.wrapping_sub(a1n);
+                    let w2_za = msg1[t].wrapping_sub(da);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_za);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_za; }
+                }
+                // Option 4: random low-weight diff
+                {
+                    let bit: u32 = rng.gen_range(0..32);
+                    let w2_rand = msg1[t] ^ (1u32 << bit);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_rand);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < best_local_hw { best_local_hw = hw; best_w2 = w2_rand; }
+                }
+                msg2[t] = best_w2;
+            }
+
+            let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2[t]);
+            a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+            a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+        }
+
+        // Evaluate collision distance (runs expansion steps)
+        let dist = collision_dist_r(r, &msg1, &msg2);
+        dist_sum += dist as u64;
+
+        if dist < best_dist {
+            best_dist = dist;
+            best_msg1 = msg1;
+            best_msg2 = msg2;
+            if trials < 100 || dist < 40 {
+                eprintln!("    trial {trials}: dist={dist}");
+            }
+            if dist == 0 {
+                return json!({
+                    "status": "COLLISION",
+                    "r": r, "trials": trials,
+                    "time_s": start.elapsed().as_secs_f64(),
+                    "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    // Per-step analysis of best pair
+    let w1 = expand(&best_msg1, r);
+    let w2 = expand(&best_msg2, r);
+    let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+    let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+    let mut a2 = a1; let mut e2 = e1;
+    let mut step_diffs = Vec::new();
+    let mut active_words = 0u32;
+    for t in 0..r {
+        let (a1n, e1n) = sha256_one_step(t, a1, e1, w1[t]);
+        let (a2n, e2n) = sha256_one_step(t, a2, e2, w2[t]);
+        let dw_hw = (w1[t] ^ w2[t]).count_ones();
+        if dw_hw > 0 && t < 16 { active_words += 1; }
+        step_diffs.push(json!({
+            "step": t, "da_hw": (a1n ^ a2n).count_ones(),
+            "de_hw": (e1n ^ e2n).count_ones(), "dw_hw": dw_hw,
+        }));
+        a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+        a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+    }
+
+    json!({
+        "status": "no_collision",
+        "r": r, "trials": trials,
+        "time_s": start.elapsed().as_secs_f64(),
+        "best_dist": best_dist,
+        "mean_dist": dist_sum as f64 / trials.max(1) as f64,
+        "active_head_words": active_words,
+        "step_diffs": step_diffs,
+    })
+}
+
+fn bmm_collision_search(
+    r: usize,
+    inject_step: usize,
+    inject_bit: u32,
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let inject_delta = 1u32 << inject_bit;
+
+    let mut best_dist = u32::MAX;
+    let mut best_msg1 = [0u32; 16];
+    let mut best_msg2 = [0u32; 16];
+    let mut trials = 0u64;
+    let mut dist_sum = 0u64;
+
+    // Correction steps: the step immediately after injection gets an adaptive
+    // ΔW that zeros the e-chain diff. Additional correction steps try to
+    // absorb the a-chain diff similarly.
+    let correction_steps: Vec<usize> = (inject_step + 1..16.min(r)).collect();
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+        let mut msg2 = msg1;
+        msg2[inject_step] ^= inject_delta;
+
+        // State registers: [t-1, t-2, t-3, t-4]
+        let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+        let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+        let mut a2 = a1;
+        let mut e2 = e1;
+
+        let mut a1_hist = Vec::with_capacity(r);
+        let mut e1_hist = Vec::with_capacity(r);
+        let mut a2_hist = Vec::with_capacity(r);
+        let mut e2_hist = Vec::with_capacity(r);
+
+        // Phase 1: Steps before injection (identical state)
+        for t in 0..inject_step.min(r) {
+            let (a_new, e_new) = sha256_one_step(t, a1, e1, msg1[t]);
+            a1_hist.push(a_new); e1_hist.push(e_new);
+            a2_hist.push(a_new); e2_hist.push(e_new);
+            a1 = [a_new, a1[0], a1[1], a1[2]];
+            e1 = [e_new, e1[0], e1[1], e1[2]];
+            a2 = a1; e2 = e1;
+        }
+
+        // Phase 2: Injection step
+        if inject_step < r {
+            let (a1n, e1n) = sha256_one_step(inject_step, a1, e1, msg1[inject_step]);
+            let (a2n, e2n) = sha256_one_step(inject_step, a2, e2, msg2[inject_step]);
+            a1_hist.push(a1n); e1_hist.push(e1n);
+            a2_hist.push(a2n); e2_hist.push(e2n);
+            a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+            a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+        }
+
+        // Phase 3: Correction steps with ADAPTIVE ΔW
+        // Strategy determined by CORRECT env var:
+        //   "e" (default): zero Δe at each correction step
+        //   "a": zero Δa at each correction step
+        //   "ea": alternate: zero Δe first, then Δa
+        let correct_mode = std::env::var("CORRECT").unwrap_or_else(|_| "e".to_string());
+        for &t in &correction_steps {
+            if t >= r { break; }
+
+            // Compute both steps with same W (uncorrected)
+            let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+            let (a2n_unc, e2n_unc) = sha256_one_step(t, a2, e2, msg1[t]);
+
+            let zero_e = match correct_mode.as_str() {
+                "a" => false,
+                "ea" => (t - inject_step) % 2 == 1, // odd offsets zero Δe
+                _ => true, // "e" and default
+            };
+
+            if zero_e {
+                // Zero Δe[t]: W2[t] = W1[t] - (e2_unc - e1)
+                let de_unc = e2n_unc.wrapping_sub(e1n);
+                msg2[t] = msg1[t].wrapping_sub(de_unc);
+            } else {
+                // Zero Δa[t]: W2[t] = W1[t] - (a2_unc - a1)
+                let da_unc = a2n_unc.wrapping_sub(a1n);
+                msg2[t] = msg1[t].wrapping_sub(da_unc);
+            }
+            let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2[t]);
+
+            a1_hist.push(a1n); e1_hist.push(e1n);
+            a2_hist.push(a2n); e2_hist.push(e2n);
+            a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+            a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+        }
+
+        // Phase 4: Expansion steps (16 to R-1)
+        let w1_expanded = expand(&msg1, r);
+        let w2_expanded = expand(&msg2, r);
+
+        for t in 16..r {
+            let (a1n, e1n) = sha256_one_step(t, a1, e1, w1_expanded[t]);
+            let (a2n, e2n) = sha256_one_step(t, a2, e2, w2_expanded[t]);
+            a1_hist.push(a1n); e1_hist.push(e1n);
+            a2_hist.push(a2n); e2_hist.push(e2n);
+            a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+            a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+        }
+
+        // Collision distance
+        let dead = r.saturating_sub(4);
+        let mut dist = 0u32;
+        for t in dead..r {
+            dist += (a1_hist[t] ^ a2_hist[t]).count_ones();
+            dist += (e1_hist[t] ^ e2_hist[t]).count_ones();
+        }
+
+        dist_sum += dist as u64;
+        if dist < best_dist {
+            best_dist = dist;
+            best_msg1 = msg1;
+            best_msg2 = msg2;
+            if trials < 100 || dist < 60 {
+                eprintln!("    trial {trials}: dist={dist}");
+            }
+            if dist == 0 {
+                return json!({
+                    "status": "COLLISION",
+                    "r": r, "inject_step": inject_step, "inject_bit": inject_bit,
+                    "trials": trials, "time_s": start.elapsed().as_secs_f64(),
+                    "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    // Analyze the per-step diffs for the best pair
+    let w1 = expand(&best_msg1, r);
+    let w2 = expand(&best_msg2, r);
+    let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+    let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+    let mut a2 = a1;
+    let mut e2 = e1;
+    let mut step_diffs = Vec::new();
+    for t in 0..r {
+        let (a1n, e1n) = sha256_one_step(t, a1, e1, w1[t]);
+        let (a2n, e2n) = sha256_one_step(t, a2, e2, w2[t]);
+        step_diffs.push(json!({
+            "step": t,
+            "da_xor": format!("{:08x}", a1n ^ a2n),
+            "da_hw": (a1n ^ a2n).count_ones(),
+            "de_xor": format!("{:08x}", e1n ^ e2n),
+            "de_hw": (e1n ^ e2n).count_ones(),
+            "dw_hw": (w1[t] ^ w2[t]).count_ones(),
+            "da_add": format!("{:08x}", a2n.wrapping_sub(a1n)),
+            "de_add": format!("{:08x}", e2n.wrapping_sub(e1n)),
+        }));
+        a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+        a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+    }
+
+    let mean_dist = dist_sum as f64 / trials.max(1) as f64;
+    json!({
+        "status": "no_collision",
+        "r": r, "inject_step": inject_step, "inject_bit": inject_bit,
+        "correction_steps": correction_steps,
+        "trials": trials, "time_s": start.elapsed().as_secs_f64(),
+        "best_dist": best_dist, "mean_dist": mean_dist,
+        "step_diffs": step_diffs,
+    })
+}
+
 // ───────────────────── CLI ──────────────────────────────────────────────
 
 /// SHA-256 message modification engine for step-reduced collision search.
@@ -1441,6 +3181,258 @@ pub fn run_cli(args: &Sha2MsgModArgs) -> Result<Value> {
                 std::fs::write(path, serde_json::to_string_pretty(
                     &json!({"summary": result, "details": results})).unwrap())
                     .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "verify-collision" => {
+            // Verify a known collision pair and show per-step XOR diffs
+            let iv_spec = std::env::var("COLLISION_IV").unwrap_or_default();
+            let m1_spec = std::env::var("COLLISION_M1").unwrap_or_default();
+            let m2_spec = std::env::var("COLLISION_M2").unwrap_or_default();
+            if iv_spec.is_empty() || m1_spec.is_empty() || m2_spec.is_empty() {
+                return Err("set COLLISION_IV, COLLISION_M1, COLLISION_M2 as comma-separated hex words".into());
+            }
+            let parse_words = |s: &str| -> std::result::Result<Vec<u32>, String> {
+                s.split(',').map(|w| {
+                    let w = w.trim().trim_start_matches("0x");
+                    u32::from_str_radix(w, 16).map_err(|e| format!("bad hex: {e}"))
+                }).collect()
+            };
+            let iv_words = parse_words(&iv_spec)?;
+            let m1_words = parse_words(&m1_spec)?;
+            let m2_words = parse_words(&m2_spec)?;
+            if iv_words.len() != 8 { return Err(format!("IV needs 8 words, got {}", iv_words.len())); }
+            if m1_words.len() != 16 { return Err(format!("M1 needs 16 words, got {}", m1_words.len())); }
+            if m2_words.len() != 16 { return Err(format!("M2 needs 16 words, got {}", m2_words.len())); }
+            let iv: [u32; 8] = iv_words.try_into().unwrap();
+            let m1: [u32; 16] = m1_words.try_into().unwrap();
+            let m2: [u32; 16] = m2_words.try_into().unwrap();
+
+            // Expand and compress step by step
+            let w1 = expand(&m1, r);
+            let w2 = expand(&m2, r);
+
+            eprintln!("R={r} verify-collision: IV={}", iv.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>().join(","));
+            eprintln!("Message XOR diffs:");
+            for i in 0..r {
+                let xd = w1[i] ^ w2[i];
+                if xd != 0 {
+                    eprintln!("  W[{i}] XOR diff = {xd:#010x} (hw={})", xd.count_ones());
+                }
+            }
+
+            let mut first_zero_run = None;
+
+            // Use compress_words for each prefix length
+            let mut results = Vec::new();
+            for t in 1..=r {
+                let s1 = compress_words(&w1, t, iv);
+                let s2 = compress_words(&w2, t, iv);
+                let mut xor_state = [0u32; 8];
+                let mut total_hw = 0u32;
+                for i in 0..8 {
+                    xor_state[i] = s1[i] ^ s2[i];
+                    total_hw += xor_state[i].count_ones();
+                }
+                let da_hw: u32 = (0..4).map(|i| xor_state[i].count_ones()).sum();
+                let de_hw: u32 = (4..8).map(|i| xor_state[i].count_ones()).sum();
+                results.push(json!({
+                    "step": t,
+                    "da_hw": da_hw,
+                    "de_hw": de_hw,
+                    "total_hw": total_hw,
+                    "da_xor": (0..4).map(|i| format!("{:08x}", xor_state[i])).collect::<Vec<_>>(),
+                    "de_xor": (4..8).map(|i| format!("{:08x}", xor_state[i])).collect::<Vec<_>>(),
+                }));
+                if total_hw == 0 && first_zero_run.is_none() {
+                    first_zero_run = Some(t);
+                }
+                eprintln!("  step {t:2}: Δa_hw={da_hw:3}, Δe_hw={de_hw:3}, total={total_hw:3}{}",
+                    if total_hw == 0 { " ← ZERO" } else { "" });
+            }
+
+            Ok(json!({
+                "r": r,
+                "first_zero_step": first_zero_run,
+                "steps": results,
+            }))
+        }
+        "trail-collision" => {
+            // Known trails from the literature:
+            // Mendel 27-step: "8:0x01980300,9:0x00503000,11:0x01980100"
+            // Mendel 38-step: "1:0x00001ffc,5:0x00ff8000,14:0x3e661ec0,15:0x00000004"
+            let diff_spec = std::env::var("TRAIL_DIFF")
+                .unwrap_or_else(|_| "8:0x01980300,9:0x00503000,11:0x01980100".to_string());
+            let dw = parse_xor_diff_spec(&diff_spec)
+                .map_err(|e| format!("bad TRAIL_DIFF: {e}"))?;
+            eprintln!("R={r} trail-collision search: diff={diff_spec}");
+            eprintln!("  head XOR diffs:");
+            for (i, &d) in dw.iter().enumerate() {
+                if d != 0 {
+                    eprintln!("    W[{i}] = {d:#010x} (hw={})", d.count_ones());
+                }
+            }
+            let result = search_trail_collision(r, &dw, args.max_trials, args.seed, time_limit);
+            eprintln!("  best_dist={}, mean={:.1}, trials={}",
+                      result["best_dist"], result["mean_dist"].as_f64().unwrap_or(0.0),
+                      result["trials"]);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "greedy-mod" => {
+            let diff_spec = std::env::var("TRAIL_DIFF")
+                .unwrap_or_else(|_| "8:0x80000000".to_string());
+            let dw = parse_xor_diff_spec(&diff_spec)
+                .map_err(|e| format!("bad TRAIL_DIFF: {e}"))?;
+            eprintln!("R={r} greedy message modification: diff={diff_spec}");
+            eprintln!("  head XOR diffs:");
+            for (i, &d) in dw.iter().enumerate() {
+                if d != 0 {
+                    eprintln!("    W[{i}] = {d:#010x} (hw={})", d.count_ones());
+                }
+            }
+            let result = greedy_msg_mod_search(r, &dw, args.max_trials, args.seed, time_limit);
+            eprintln!("  best_dist={}, trials={}, time={:.1}s",
+                      result["best_dist"], result["trials"], result["time_s"].as_f64().unwrap_or(0.0));
+            if let Some(steps) = result["best_per_step_dists"].as_array() {
+                let dists: Vec<String> = steps.iter().map(|v| format!("{}", v.as_u64().unwrap_or(0))).collect();
+                eprintln!("  per-step: [{}]", dists.join(", "));
+            }
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "enhanced-mod" => {
+            let diff_spec = std::env::var("TRAIL_DIFF")
+                .unwrap_or_else(|_| "8:0x80000000".to_string());
+            let dw = parse_xor_diff_spec(&diff_spec)
+                .map_err(|e| format!("bad TRAIL_DIFF: {e}"))?;
+            let cands = std::env::var("CANDIDATES")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(100usize);
+            eprintln!("R={r} enhanced message modification: diff={diff_spec}, cands={cands}");
+            let result = enhanced_msg_mod_search(r, &dw, args.max_trials, cands, args.seed, time_limit);
+            eprintln!("  best_dist={}, trials={}, time={:.1}s",
+                      result["best_dist"], result["trials"], result["time_s"].as_f64().unwrap_or(0.0));
+            if let Some(steps) = result["best_per_step_dists"].as_array() {
+                let dists: Vec<String> = steps.iter().map(|v| format!("{}", v.as_u64().unwrap_or(0))).collect();
+                eprintln!("  per-step: [{}]", dists.join(", "));
+            }
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "mc-trail" => {
+            // Monte Carlo additive trail evaluator for R=19.
+            // Systematically searches over additive diff patterns in expansion-invisible words.
+            let samples = std::env::var("SAMPLES")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(5000usize);
+            eprintln!("R={r} Monte Carlo additive trail search, samples/candidate={samples}");
+            let result = mc_additive_trail_search(r, samples, args.seed, time_limit);
+            eprintln!("  best dist={}", result["best_mean_dist"]);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "local-collision" => {
+            let samples = std::env::var("SAMPLES")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(2000usize);
+            eprintln!("R={r} linearized local collision search, samples={samples}");
+            let result = local_collision_search(r, samples, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "refined-greedy" => {
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(10_000_000u64);
+            eprintln!("R={r} Refined greedy search (greedy + hill-climb), max {max_trials} trials");
+            let result = refined_greedy_search(r, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "constrained-greedy" => {
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(5_000_000u64);
+            eprintln!("R={r} Constrained greedy (expansion-invisible only), max {max_trials} trials");
+            let result = constrained_greedy_search(r, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "exp-aware" => {
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(5_000_000u64);
+            eprintln!("R={r} Expansion-aware search, max {max_trials} trials");
+            let result = expansion_aware_search(r, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "greedy-diff" => {
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(1_000_000u64);
+            eprintln!("R={r} Greedy diff search, max {max_trials} trials");
+            let result = greedy_diff_search(r, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "bmm-search" => {
+            let inject_step = std::env::var("INJECT_STEP")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(12usize);
+            let inject_bit = std::env::var("INJECT_BIT")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(31u32);
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(1_000_000u64);
+            eprintln!("R={r} BMM collision search: inject W[{inject_step}] bit {inject_bit}, max {max_trials} trials");
+            let result = bmm_collision_search(r, inject_step, inject_bit, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "backward" => {
+            eprintln!("R={r} backward condition analysis");
+            let result = backward_condition_analysis(r);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            // Print summary
+            let steps = result["steps"].as_array().unwrap();
+            for s in steps {
+                let t = s["step"].as_u64().unwrap();
+                let ch = if s["ch_free"].as_bool() == Some(true) { "FREE" } else { "COND" };
+                let maj = if s["maj_free"].as_bool() == Some(true) { "FREE" } else { "COND" };
+                let dw = if s["dw_must_be_zero"].as_bool() == Some(true) {
+                    "ΔW=0"
+                } else if s["dw_determined"].as_bool() == Some(true) {
+                    "ΔW=det"
+                } else {
+                    "ΔW=?"
+                };
+                eprintln!("  step {t:2}: Ch={ch}, Maj={maj}, {dw}");
             }
             Ok(result)
         }
