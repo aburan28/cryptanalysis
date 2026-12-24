@@ -41,7 +41,7 @@ Certificates include the source identity and original charged ledger. Replay out
 
 V2 consumes the declared `wrong-d-delta` stream. For actual target scalar `d`, draw `delta` uniformly from `1..r-1` by the manifest's bounded BLAKE3 rule and construct the response target as `[d+delta mod r]G`. Pre-outcome v2 correction: if this scalar is zero, reject the draw and increment its suffix until the response is nonzero. The result is distinct from `[d]G`, nonzero and coordinate-only at solver input. The v1 deterministic wrong-target rule is documented historically as `[2]G` when `Q=G`, otherwise `[1]G`; it is not reused in v2.
 
-The supplementary fixed root-stage control uses `r=17`, `H=2+3s^2`, `d=4`, and `d_wrong=2=d-2`. Both root lists and the candidate intersection are computed; the test asserts nonempty intersection `{4}` and then rejects its transcript against the correct fixture. This tests target-dependent list/replay behavior rather than accepting an empty-intersection rejection.
+The supplementary fixed root-stage control uses `r=17`, `H=2+3s^2`, `d=4`, and `d_wrong=2=d-2`. Both root lists and the candidate intersection are computed; the test asserts nonempty intersection `{13}` (the `-d` root) and then rejects its transcript against the correct fixture. This tests target-dependent list/replay behavior rather than accepting an empty-intersection rejection.
 
 ## Additive frozen run and replay
 

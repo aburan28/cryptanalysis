@@ -64,7 +64,7 @@ These are synthetic algebraic controls, not ECDLP recoveries and not escalation 
 
 ## Controls and replay
 
-Release unit controls cover exhaustive quadratic-root comparisons against test-only ground truth, planted positives, wrong-`d` rejection, random permutations, tampered transcripts, high-degree early exit, deterministic panel replay, every diagnostic BigUint/affine scalar multiple, and every nonzero target scalar on the order-seven group. The supplementary wrong-`d` control on a planted quadratic reaches both root extractions, explicitly asserts the nonempty candidate intersection `{4}`, and then rejects that candidate's transcript against the correct planted word.
+Release unit controls cover exhaustive quadratic-root comparisons against test-only ground truth, planted positives, wrong-`d` rejection, random permutations, tampered transcripts, high-degree early exit, deterministic panel replay, every diagnostic BigUint/affine scalar multiple, and every nonzero target scalar on the order-seven group. The supplementary wrong-`d` control on a planted quadratic reaches both root extractions, explicitly asserts the nonempty candidate intersection `{13}` (the `-d` root), and then rejects that candidate's transcript against the correct planted word.
 
 The frozen raw files are each 64,644 bytes, below the repository's 64 KiB data threshold:
 
