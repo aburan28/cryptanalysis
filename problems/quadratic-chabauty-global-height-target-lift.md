@@ -55,6 +55,34 @@ no auxiliary unknown logarithm is permitted. [pcc:unverified]
   conclusion, or impossibility theorem is established. A successful bounded construction on 37.a1 covers only the
   frozen synthetic panel. [pcc:unverified]
 
+## Lean proof map and remaining formalization dependencies
+
+`research/quadratic_chabauty_20261223/formal/QuadraticChabauty.lean`, pinned to Lean 4.35.0 and Mathlib
+`cfc55fc58714a59dc06e6e79edc6d1d95140d3c2`, supplies the following checked partial formalization. Its
+`#print axioms` audit is in `research/quadratic_chabauty_20261223/raw/qualification/lean.log`; no declaration has
+`sorryAx` or a custom axiom. `[pcc:unverified]`
+
+- **Exact model transformation:** `shortToOriginal_preserves` and `originalToShort_preserves` prove both curve-map
+  directions; `generator_transformation`, `inverse_transformations`, `short_generator_on_curve`, and
+  `original_generator_on_curve` cover the generator and inverse identities.
+- **Finite reduction/order:** `source_point_count` and `source_order_prime` prove the 17-point prime-order source;
+  `generator11_on_curve`, `generator11_order_seventeen`, and `generator11_no_earlier_identity` prove the generator
+  checks; `generator11_known_log`, `trace11`, and `ordinary11` cover the known log, trace -5, and ordinary
+  reduction. These are proved in-repository facts about the frozen finite model.
+- **Global group-relation certificates:** still only exact Rust certificates. The precise missing Lean dependency
+  is a rational affine/infinity point model with all addition, doubling, inverse, and scalar-multiplication branches,
+  proved equivalent to the emitted rational coordinates and followed by the exact reduction map. No Lean theorem
+  currently asserts the 16 global relations.
+- **Rank and torsion:** LMFDB 37.a1 remains external evidence for rank one, trivial torsion, and generator status.
+  No in-repo descent, saturation, MW-basis, or torsion proof is claimed.
+- **QC heights:** global `p`-adic height and normalized second-kind Coleman definitions, local-place terms,
+  unit-root normalization, precision controls, and scalar-independent candidate extraction are all still missing.
+  The elementary model/finite lemmas do not define or unblock any of these QC components. `[pcc:unverified]`
+
+The next feasible formalization step is the rational group-law/serialization bridge for the 16 relations. Its
+completion would strengthen certificate replay only; the non-enumerative global constructor and genuine QC
+height/Coleman requirements would remain open. `[pcc:unverified]`
+
 ## What would unblock it
 
 - [ ] Supply a global target constructor from coordinates alone with an exact rank-one certificate and no bounded
@@ -88,5 +116,8 @@ would remain. [pcc:unverified]
 
 2026-12-24: the exact bounded 37.a1/p11 construction and exhaustive coordinate-only replay completed as described
 above. The non-enumerative global constructor and genuine global height/Coleman stage remain unresolved. Raw
-evidence and reproduction are in `research/quadratic_chabauty_20261223/REPORT.md`. Completing this record or
-merging its PR does not establish a research result.
+evidence and reproduction are in `research/quadratic_chabauty_20261223/REPORT.md`.
+
+2026-12-24 independent-review follow-up: the model and finite certificates now have checked Lean declarations listed
+above. The global rational group-law bridge, in-repo rank/torsion proof, and QC definitions remain explicitly open.
+Completing this record or merging its PR does not establish a research result.

@@ -13,6 +13,10 @@
 /final-mw-retry.log
 /final-mw.log
 /fmt-check.log
+/lean-initial-failed.log
+/lean-second-failed.log
+/lean-third-failed.log
+/lean.log
 /ledger-check.log
 /render.log
 /runner-timeout.log

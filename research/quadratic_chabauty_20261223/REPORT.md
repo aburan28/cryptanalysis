@@ -94,13 +94,36 @@ search bound and valid missing-lift fixture; the distinction between `[16]P` and
 CLI error channel. No frozen target, seed, rank certificate, or QC admission gate was weakened. Failed development
 logs and the 900-second runner-timeout record are retained under `raw/qualification/`. `[pcc:unverified]`
 
+## Lean proof map and formalization disposition
+
+The new `formal/QuadraticChabauty.lean` uses Lean 4.35.0 and Mathlib revision
+`cfc55fc58714a59dc06e6e79edc6d1d95140d3c2`, pinned in `formal/lean-toolchain` and `formal/lakefile.toml`.
+The actual checked file compiles with the shared pinned Mathlib build; `#print axioms` output is retained in
+`raw/qualification/lean.log`. All declarations below use only standard Lean foundations (`propext`,
+`Classical.choice`, and `Quot.sound` where applicable), with no holes, custom axioms, or native evaluation.
+`lean4checker` is unavailable in this environment. `[pcc:unverified]`
+
+| Mathematical component | Lean declaration and standing |
+| --- | --- |
+| Short-to-minimal and minimal-to-short model maps, generator map, and both inverse identities | Proved by `shortToOriginal_preserves`, `originalToShort_preserves`, `generator_transformation`, and `inverse_transformations`; generator curve equations are `short_generator_on_curve` and `original_generator_on_curve`. |
+| Exact finite point count and primality | Proved by kernel reduction in `source_point_count` (`16+1=17`) and by `source_order_prime`. |
+| Finite generator, order, known logarithm, trace, and ordinary reduction | Proved by `generator11_on_curve`, `generator11_order_seventeen`, `generator11_no_earlier_identity`, `generator11_known_log`, `trace11`, and `ordinary11`. The finite addition model uses `inv11(a)=a^9`, matching the Rust Fermat inverse. |
+| Sixteen exact global relations `Q~=[n]P` | **Rust-certified, not yet Lean-formalized.** A Lean bridge still needs affine/infinity rational points, every addition/doubling/inverse exceptional branch, scalar multiplication, and a proof that this operation matches the emitted rational coordinates. Exact string decoding and global-to-finite reduction must be included in that bridge. |
+| Mordell–Weil rank one, trivial torsion, and generator status | **External LMFDB 37.a1 evidence, not an in-repository rank or torsion proof.** Promoting it would require independent descent/saturation, MW-basis, and torsion certificates linked to this exact model. |
+| Global `p`-adic heights and normalized second-kind Coleman integrals | **Missing definitions and implementation.** No Lean statement is claimed for QC; the required local-place, unit-root, normalization, precision, and candidate-extraction definitions do not yet exist. |
+
+The finite proofs and model identities formalize only the elementary certificates shown. They do not supply the
+missing rational group-law serialization bridge, an independent LMFDB rank/torsion proof, or any part of the QC
+height/Coleman stage. In particular, formalizing those elementary identities would not by itself unblock quadratic
+Chabauty. `[pcc:unverified]`
+
 ## Qualification and infrastructure
 
 Coleman passes 8/8, Mazur–Tate 7/7, and the release `ca-icx` build passes. MW initially passed 7/8, with the
 long target-curve test hitting its inherited 300-second cap at 323.558 seconds under host contention; the fresh
 retry passes 8/8, with that test completing in 130.87 seconds. Both the failed and passing receipts are retained.
 Strict Clippy retains exactly 40 inherited lint errors in unrelated modules, with no diagnostic in the new QC
-module or changed CLI/test files. Final remote verification passes for all 17 qualification artifacts and all 8
+module or changed CLI/test files. Final remote verification passes for all 21 qualification artifacts and all 8
 frozen-panel artifacts, with zero problems. `[pcc:unverified]`
 The full-crate `cargo fmt --all -- --check` is red on inherited formatting outside the new code;
 the new module and appended code are rustfmt-clean. `tools/prepush_research_gate.py --base origin/main` passes.
