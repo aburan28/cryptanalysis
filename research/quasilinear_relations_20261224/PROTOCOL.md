@@ -1,0 +1,103 @@
+# Near-linear prime-field relation collection: protocol v1
+
+Date: 2026-12-24. Branch: `research/quasilinear-relations-20261224`.
+All future observations are `[pcc:unverified]`. Only public synthetic curves are used.
+
+## Objective and admission
+
+Collect B independent, independently replayed factor-base relations and one additional
+independent target-eliminating row, then recover and verify a held-out `dlog_G(Q)`.
+The primary metric is total charged `F_mul_eq` through rank B+1 and verified recovery.
+Report raw `fp_mul`, `fp_sqr`, `fp_inv`, `scalar_ops`, `hash_ops`, `bucket_probes`,
+`filter_ops`, polynomial operations, peak stored field elements, and wall time separately.
+Raw hits, duplicates and zero syzygies receive no rank credit.
+
+Escalation requires exact recovery on every non-censored cell, an empirical exponent
+`1+eta < 2` for charged work versus B, and lower complete work than the incumbent pair
+collector. A candidate that does not reach rank B+1 is incomplete and cannot claim a
+ratio or exponent. Matched same-target negation rho is a separate reference, converted
+through its actual charged field operations. Any sub-rho interpretation additionally
+requires growing-r evidence with all work charged; this first ladder is a relation-stage
+screen.
+
+## Inputs and target custody
+
+Use `residual_walk::generate_instance(bits, seed)` for five deterministic seeds at bits
+16,20,24,28. The generator's planted scalar remains outside every collector input.
+Collectors receive curve parameters, G, Q coordinates, subgroup order, and factor-base
+point coordinates only. The outer evaluator alone compares a returned scalar with the
+planted value after independent `[d]G=Q` replay.
+
+For each instance, use two schedules `B=ceil(r^beta)`, beta=1/3 and 0.4. At the 24-bit
+instances add a fixed-p B-sweep with beta=0.25,1/3,0.4,0.45. A factor-base build that
+cannot supply B distinct non-two-torsion points is invalid, never silently resized.
+Record source revision, protocol/seed hashes, binary SHA-256 and exact command in each
+report manifest.
+
+## Shared exact accounting
+
+All candidate and baseline point arithmetic uses the same counted affine formulas.
+A field multiplication or squaring costs one raw unit; inversions are also reported raw.
+The headline `F_mul_eq` prices `fp_mul + fp_sqr + 16*fp_inv + scalar_ops + hash_ops
++ bucket_probes + filter_ops`, with sensitivity at inversion weights 0 and 32. The
+weight 16 is a declared pricing model, not a timing calibration. No curve group counter
+substitutes for field counters. Polynomial addition, multiplication, division and GCD
+use the same counted field methods. Every SplitMix64 call, table insert/probe, point
+comparison and filter evaluation is charged in its named counter. Setup, verification,
+rank insertion, target replay and failed candidates are included. Peak memory is reported
+but never converted into a fictitious field-work saving.
+
+## Arms
+
+### A0: incumbent pair and Semaev-walk collector
+
+Build the smallest-x base with charged point lifts. Generate all signed pair sums/differences
+as homogeneous relations and independently replay each before echelon insertion. Then sample
+`R=aG+bQ` from frozen streams and apply the exact S3 quadratic pair oracle until a mixed
+relation completes rank B+1. This is the B^2-pair reference. Its complete target search is
+always executed; no homogeneous-only success is allowed.
+
+### A1: fast multipoint/bucket membership
+
+Construct the base product polynomial with a counted product tree and evaluate it at walked
+R x-coordinates with a counted remainder tree. Zero values produce signed one-term relations,
+independently replayed before insertion. Compare the tree against naive membership on identical
+R inputs. The arm stops at its declared query cap if rank B+1 is not reached. This tests whether
+subquadratic membership overcomes one-term hit density; one-term structure is not mislabeled as
+pair decomposition.
+
+### A2: explicit-pool partial-relation cycles
+
+Choose the first `L=ceil(B^(1+epsilon))` nonidentity small-x curve points as the explicit large-prime
+pool, with epsilon=0.10. Generate `R=aG+bQ-P_i`; only residuals lying in L are inserted into the
+exact point-keyed table. Collisions produce closed relations, which are independently replayed
+before rank insertion. Record accepted residuals, pool occupancy, components, nontrivial cycles,
+duplicate/trivial collisions, and all rejected samples. The arm stops at its cap if rank B+1 is
+not reached. The acceptance filter and all residual arithmetic are charged.
+
+### A3: constructive Semaev/fiber slices
+
+For walked R, evaluate the exact S3 quadratic against every base abscissa, solve its discriminant,
+and test both roots against the base. Return signed pair relations after independent group replay.
+The constructive variant additionally retains roots outside the base as partial residuals for A2's
+pool when present. Record the number of quadratics, split discriminants, roots in F, roots in L,
+relations and rank. The measured `r/B^m` density and its effect on eta are reported. No lower-degree
+claim is made from the quadratic representation alone.
+
+## Controls and stop rules
+
+- Product/remainder-tree outputs equal direct polynomial evaluation on every cell.
+- Planted pair and cycle relations replay; mutated coefficients and off-curve targets are rejected.
+- Every accepted row is replayed before rank insertion. Final target recovery replays independently.
+- Repeat each frozen main invocation once and compare mathematical JSON byte-for-byte; this is a
+  repeatability check, not an independent sample.
+- Per-process caps: 2,000,000,000 F_mul_eq, 2 GiB, and 10 minutes CPU. Preserve timeout/censor status.
+- A zero-rank or incomplete arm receives no fitted exponent. Failed controls make the cell inconclusive.
+
+## Evidence
+
+Store protocol, seeds, raw JSON, replay JSON, compact logs, operation tables, source/binary hashes,
+and `ARTIFACTS.json` with SHA-256 values. Use `CHECKPOINT_GCS_BUCKET=clyde-frog` in run custody and
+`ARTIFACTS_REMOTE=s3://clyde-frog/store AWS_PROFILE=isogeny` for the artifact route validated on
+2026-12-11. A supported Git checkpoint may be used for resume custody; raw benchmark artifacts still
+use the requested clyde-frog route. No failed storage gate is bypassed.
