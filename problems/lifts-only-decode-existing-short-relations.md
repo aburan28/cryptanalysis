@@ -197,3 +197,9 @@ rho would remain to be measured.
   `51d50de88c`. Affected F7 has zero residuals. Affected F67 runs stop inside d=5 with zero residuals and exact
   stop/aggregate operations7,067 and7,066, one error each and205/204 partial operations;47 targets remain
   unevaluated and repeatability is unresolved. `[pcc:unverified]`
+- **2026-12-24 quadratic-Chabauty lane:** PR #3418 certifies a bounded target-dependent global construction on
+  LMFDB 37.a1 with rank one, trivial torsion, known-log generator reduction, and exact global/modular relations for
+  all 16 targets at p=11. Two full reports are byte-identical and separate replay passes 16/16 in each layer. The
+  constructor uses generic global-multiple enumeration; actual QC remains blocked on a non-enumerative target
+  constructor and genuine global 11-adic heights with normalized second-kind Coleman integrals. This supplies no
+  new relation source or ECDLP claim. See `research/quadratic_chabauty_20261223/REPORT.md`. `[pcc:unverified]`

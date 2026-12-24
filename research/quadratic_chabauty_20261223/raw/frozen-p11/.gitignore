@@ -1,0 +1,11 @@
+# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
+!.artifacts.json
+/run1.json
+/run1.replay.json
+/run1.replay.stderr.log
+/run1.stderr.log
+/run2.json
+/run2.replay.json
+/run2.replay.stderr.log
+/run2.stderr.log
+# <<< artifacts

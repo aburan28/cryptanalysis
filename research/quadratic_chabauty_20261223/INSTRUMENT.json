@@ -1,0 +1,24 @@
+{
+  "schema": "quadratic-chabauty-instrument/v1",
+  "protocol": "EXP-QC-RANK1-37A-P11-20261223-V1",
+  "source_commit": "57b50172364d740ceaf35b6db675d32d988cedac",
+  "binary": {
+    "path": "suite/target/release/ca-icx",
+    "sha256": "2bfb947f181493b9f682a79ac4490e71dea15ac747e2e2b762bc74df6f907f51",
+    "receipt_blake3": "cd4eacd999777e86d47005f91504aa5f8cb0ba1c34dda9ff695d70aeb776b89e"
+  },
+  "protocol_sha256": "edc230f826cf3d70ca711f13ad92ca972a7d359ef427144638e824aa3a25d75f",
+  "seeds_sha256": "00cea762f0bad44002247abf5f0b177cd11cd0f87061adda2519264d38352451",
+  "input_sha256": "4a28af9232c33ca5157544f743b7a1fa8be0eca83d58877444ba1419d53546a5",
+  "source_sha256": {
+    "suite/src/cryptanalysis/quadratic_chabauty.rs": "220cfd131dc0732f9b403f74ada3a7520639eb0c756f569503cb5fb405aedc74",
+    "suite/src/cryptanalysis/mod.rs": "307eb4ae00f070fbbd20e156238d97a20c96cf5df0838726604609bbac1d049b",
+    "suite/src/cli/tools/icx.rs": "6ad1efe1b13624f477f58b658c0577010e0e597d7addc59513fcf0ea35351761",
+    "suite/tests/icx.rs": "684ddb7fb2e19cd5447972dbdd0695bff9aee431b2026d21c6f0a7498c0fa66c"
+  },
+  "pre_run_checkpoints": [
+    "20261224T202230Z-57b50172364d",
+    "20261224T202317Z-57b50172364d"
+  ],
+  "quadratic_chabauty_status": "blocked"
+}

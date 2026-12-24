@@ -1,12 +1,12 @@
 # Quadratic Chabauty needs a certified global target lift and a genuine global p-adic height
 
-- **Status:** `investigating`
+- **Status:** `open`
 - **Kind:** proof and construction gap; implementation gap; tracking/access limits [pcc:unverified]
 - **Affected work:** `research/quadratic_chabauty_20261223/PROTOCOL.md`, exotic lane 7 on branch
   `research/quadratic-chabauty-20261223`; prior local gauge and global-lifting records in
   `research/prime_lifting_e2e_20261220/REPORT.md` and `problems/lifts-only-decode-existing-short-relations.md`
 - **Next action owner:** quadratic-Chabauty lane
-- **Last updated:** 2026-12-22
+- **Last updated:** 2026-12-24
 
 ## Problem
 
@@ -30,6 +30,13 @@ no auxiliary unknown logarithm is permitted. [pcc:unverified]
   its quadratic identity as missing required terms. `mw_basis_completion` uses real duplication-limit heights only
   to propose relations and explicitly lacks rigorous MW descent/saturation. These are implementation and gauge
   facts, not evidence against quadratic Chabauty on explicitly supplied global points. [pcc:unverified]
+- **Observed (2026-12-24 frozen panel):** source commit `57b50172364d740ceaf35b6db675d32d988cedac`
+  constructed and certified all 16 exact rational target lifts and all 16 modular relations on 37.a1/p11, with
+  known generator logarithm 1, source order 17, and trace -5. Two full reports are byte-identical with SHA-256
+  `9fb188bf6b1b18a6ca410f54a88b1d38b25cf3ed8301a7eb86dbe6b23f3b2b8d`; separate replay certified 16/16 global
+  and modular relations for each. Work is 822 diagnostic operations. The QC stage remains blocked with zero
+  candidates and zero recoveries, so this construction does not satisfy the QC or non-enumerative target-lift
+  requirements. [pcc:unverified]
 - **Derived or proved:** in torsion-free rank one, bilinearity gives `h_p([n]P)=n^2h_p(P)` and additivity of the
   holomorphic Coleman integral gives `I_0([n]P)=nI_0(P)`. These identities constrain an already constructed
   global target; they do not construct a rational target from finite coordinates. Enumeration of the 16 frozen
@@ -62,19 +69,24 @@ would remain. [pcc:unverified]
 
 ## Next discriminating step
 
-- **Action or proof obligation:** execute the frozen 37.a1/p11 exact construction and replay panel, then evaluate
-  whether the height/Coleman admission components exist without using the construction integer.
-- **Inputs and controls:** all 16 nonzero coordinate targets, wrong rank-certificate and singular-model rejection,
-  mutated-lift rejection, inverse-target control, and two byte-identical deterministic payloads.
-- **Execution limits and stop condition:** at most 16 exact global multiples per target; Git checkpoint admission
-  before each frozen invocation; no timing or paid compute. Stop with the exact missing component if C5 cannot run.
-- **Outcomes and next actions:** exact construction success supports only the bounded global-lift result. A genuine
-  height/Coleman pass advances to fresh synthetic instances and full-cost accounting. Missing height/Coleman code
-  leaves this record open. An infrastructure failure leaves the affected run unexecuted.
+- **Action or proof obligation:** implement genuine global 11-adic heights and normalized second-kind Coleman
+  integrals, or supply a non-enumerative certified global target constructor; do not use the construction integer.
+- **Inputs and controls:** retain the completed 16-target 37.a1/p11 panel and its two replay receipts as the exact
+  reference; require unit-root, local-place, normalization, precision-loss, and wrong-candidate controls.
+- **Execution limits and stop condition:** freeze a successor protocol and Git checkpoint before new runs; retain
+  the existing bound and no paid compute until a genuine height/Coleman implementation is admitted.
+- **Outcomes and next actions:** the completed exact construction supports only the bounded global-lift result. A
+  genuine height/Coleman pass advances to fresh synthetic instances and full-cost accounting. Missing components
+  leave this record open. An infrastructure failure leaves the affected successor run unexecuted.
 - **Recheck trigger:** a certified non-enumerative global constructor or a complete reviewed global-height/Coleman
   implementation.
 
 ## Resolution and history
 
 2026-12-22: protocol frozen before implementation and outcomes; draft tracking opened without editing the reserved
-`docs/ACTIVE.md`. Unresolved. Completing this record or merging its PR does not establish a research result.
+`docs/ACTIVE.md`.
+
+2026-12-24: the exact bounded 37.a1/p11 construction and exhaustive coordinate-only replay completed as described
+above. The non-enumerative global constructor and genuine global height/Coleman stage remain unresolved. Raw
+evidence and reproduction are in `research/quadratic_chabauty_20261223/REPORT.md`. Completing this record or
+merging its PR does not establish a research result.
