@@ -343,12 +343,10 @@ impl Sha256Propagator {
         }
     }
 
-    /// Check expansion deps involving a specific word.
-    fn check_expansions_for(&mut self, wid: u32) {
-        let indices: Vec<usize> = self.word_to_exp[wid as usize].clone();
+    /// Check all expansion deps (linear scan — fast for small dep counts).
+    fn check_expansions_all(&mut self) {
         let mut actions: Vec<(u8, u32, u32, [u32; 4])> = Vec::new();
-        for &ei in &indices {
-            let dep = &self.expansions[ei];
+        for dep in &self.expansions {
             let v_tm2 = self.words[dep.w_tm2 as usize].value();
             let v_tm7 = self.words[dep.w_tm7 as usize].value();
             let v_tm15 = self.words[dep.w_tm15 as usize].value();
@@ -524,7 +522,6 @@ impl ExternalPropagator for Sha256Propagator {
     }
 
     fn notify_assignment(&mut self, lits: &[i32]) {
-        let mut completed_words: Vec<u32> = Vec::new();
         for &lit in lits {
             let var = lit.unsigned_abs() as usize;
             if var >= self.var_map.len() {
@@ -536,16 +533,9 @@ impl ExternalPropagator for Sha256Propagator {
                 if self.current_level < self.trail.len() {
                     self.trail[self.current_level].push((info.word_id, info.bit));
                 }
-                if self.words[info.word_id as usize].is_complete() {
-                    completed_words.push(info.word_id);
-                }
             }
         }
-        // Only check deps involving words that just completed
-        for wid in &completed_words {
-            self.check_steps_for(*wid);
-            self.check_expansions_for(*wid);
-        }
+        self.check_expansions_all();
     }
 
     fn notify_new_decision_level(&mut self) {
