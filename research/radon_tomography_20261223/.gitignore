@@ -1,7 +1,7 @@
 results*
 replay*
+!replay.log
 fmt-check.log
-clippy-strict.log
 *.aux
 *.out
 *.toc
