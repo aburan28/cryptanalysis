@@ -714,7 +714,7 @@ impl ExternalPropagator for Sha256Propagator {
 
 /// Solve with CaDiCaL + SHA-256 propagator.
 pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, Value) {
-    solve_progsat_opts(r, timeout, seed, None, false)
+    solve_progsat_opts(r, timeout, seed, None, false, 22)
 }
 
 pub fn solve_progsat_opts(
@@ -723,6 +723,7 @@ pub fn solve_progsat_opts(
     seed: u64,
     config: Option<&str>,
     no_phase_init: bool,
+    phase_trials_log2: u32,
 ) -> (Outcome, f64, Value) {
     let t0 = Instant::now();
 
@@ -907,7 +908,7 @@ pub fn solve_progsat_opts(
         let phase_t0 = Instant::now();
         // 2^22 trials: enough to reach dist=0 at R=19 (P≈2^-15.8), and to find
         // a good near-collision at R=20 where no full collision is reachable.
-        if let Some((m1, m2, dist)) = find_fcoll_near_collision(r, 3, seed, 1 << 22) {
+        if let Some((m1, m2, dist)) = find_fcoll_near_collision(r, 3, seed, 1u64 << phase_trials_log2) {
             let phase_dt = phase_t0.elapsed().as_secs_f64();
             eprintln!(
                 "[progsat] phase init from near-collision, dist={dist} bits ({phase_dt:.2}s)"
@@ -1647,6 +1648,10 @@ pub struct Sha256ProgSatArgs {
     /// a random-search near-collision).
     #[arg(long)]
     no_phase_init: bool,
+
+    /// log2 of the BMM trial budget for near-collision phase seeding.
+    #[arg(long, default_value_t = 22)]
+    phase_trials_log2: u32,
 }
 
 pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
@@ -1667,6 +1672,7 @@ pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
             args.seed,
             args.config.as_deref(),
             args.no_phase_init,
+            args.phase_trials_log2,
         )
     };
 
