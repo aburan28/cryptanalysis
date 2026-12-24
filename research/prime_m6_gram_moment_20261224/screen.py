@@ -6,7 +6,6 @@ import itertools
 import json
 import math
 import random
-import resource
 import sys
 from collections import defaultdict
 O = None
@@ -351,11 +350,21 @@ def development(p, a, b, r, out):
 
 def cold_rho(fn, p, a, G, Q, r, label):
     op, fr = Ops(p), Ops(r)
+    # A cold control independently recovers its public generator coordinate.
+    root_op = Ops(p)
+    b = (G[1]*G[1] - G[0]**3 - a*G[0]) % p
+    for x in range(p):
+        y = root_op.sqrt(rhs(root_op, x, a, b))
+        if y is not None:
+            assert (x, min(y, p-y)) == G
+            break
+    root_cost = root_op.price()
     for attempt in range(32):
         try:
             k = fn(op, fr, G, Q, a, r, child_seed(label) + attempt)
             assert op.scalar(G, k, a) == Q
-            return {'log': k, 'fp_ops': op.price(), 'fr_ops': fr.price(),
+            return {'log': k, 'fp_ops': op.price() + root_cost,
+                    'generator_root_fp_ops': root_cost, 'fr_ops': fr.price(),
                     'counts': dict(op.c), 'attempts': attempt + 1}
         except RuntimeError:
             pass
@@ -406,14 +415,14 @@ def final(p, a, b, r, out):
                               'score_fp_ops': charge,
                               'recovery_fp_ops': recovery_fp_ops,
                               'candidate_cold_fp_ops': setup_cost['fp_ops'] +
-                                  charge + recovery_fp_ops + plain['fp_ops'],
+                                  charge + recovery_fp_ops + plain['fp_ops'] -
+                                  plain['generator_root_fp_ops'],
                               'plain_rho': plain, 'neg_rho': negated},
                              sort_keys=True) + '\n')
     return {'p': p, 'a': a, 'b': b, 'r': r, 'setup': setup_cost,
             'target_selection_fp_ops': select_op.price(),
             'target_rejections': rejected, 'target_count': len(targets),
-            'score_commit': score_commit,
-            'peak_rss_kib': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+            'score_commit': score_commit}
 
 
 def main():
