@@ -177,7 +177,7 @@ is `REPORT.svg`, and `REPORT.pdf` contains this report and the visual.
 
 The positive construction is specific to rational order-five torsion. A scalable route needs compatible global
 sections beyond the Mazur range, a coordinate-only section selector below linear subgroup enumeration, and a
-destination mechanism other than uncharged finite-field DLP. Nonsplit tori and nontrivial `I_n` components remain
+destination mechanism other than ordinary exhaustive finite-field DLP. Nonsplit tori and nontrivial `I_n` components remain
 unimplemented. The next admitted escalation is a coordinate-only construction with exact recovery and derived
 total `o(sqrt(r))`, followed by a separate same-target Pollard-rho protocol; the present certificate does not
 meet that gate.

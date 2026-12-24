@@ -49,12 +49,12 @@ impl GlobalPoint {
         )
     }
 
-    fn reduce(&self, field: &FpField) -> Result<FpPoint, String> {
+    fn reduce(&self, field: &FpField, work: &mut StageCost) -> Result<FpPoint, String> {
         match self {
             Self::Infinity => Ok(FpPoint::Infinity),
             Self::Affine(x, y) => Ok(FpPoint::Affine {
-                x: field.reduce_rational(x)?,
-                y: field.reduce_rational(y)?,
+                x: field.reduce_rational(x, work)?,
+                y: field.reduce_rational(y, work)?,
             }),
         }
     }
@@ -97,7 +97,8 @@ impl GlobalCurve {
         }
     }
 
-    fn neg(&self, point: &GlobalPoint) -> GlobalPoint {
+    fn neg(&self, point: &GlobalPoint, work: &mut StageCost) -> GlobalPoint {
+        work.rational_group_operations += 1;
         match point {
             GlobalPoint::Infinity => GlobalPoint::Infinity,
             GlobalPoint::Affine(x, y) => GlobalPoint::Affine(
@@ -227,10 +228,10 @@ impl FpField {
             .expect("reduction is bounded by the u64 modulus")
     }
 
-    fn reduce_rational(&self, value: &BigRational) -> Result<u64, String> {
+    fn reduce_rational(&self, value: &BigRational, work: &mut StageCost) -> Result<u64, String> {
         let numerator = self.reduce_integer(value.numer());
         let denominator = self.reduce_integer(value.denom());
-        Ok(self.mul(numerator, self.inv(denominator)?))
+        Ok(self.mul(numerator, self.inv(denominator, work)?, work))
     }
 
     fn add(&self, left: u64, right: u64) -> u64 {
@@ -249,11 +250,13 @@ impl FpField {
         self.add(left, self.neg(right))
     }
 
-    fn mul(&self, left: u64, right: u64) -> u64 {
+    fn mul(&self, left: u64, right: u64, work: &mut StageCost) -> u64 {
+        work.field_multiplications += 1;
         ((left as u128 * right as u128) % self.p as u128) as u64
     }
 
-    fn inv(&self, value: u64) -> Result<u64, String> {
+    fn inv(&self, value: u64, work: &mut StageCost) -> Result<u64, String> {
+        work.field_inversions += 1;
         if value == 0 {
             return Err("zero has no field inverse".into());
         }
@@ -272,15 +275,15 @@ impl FpField {
         Ok(old_t.rem_euclid(self.p as i128) as u64)
     }
 
-    fn pow(&self, mut base: u64, mut exponent: u64) -> u64 {
+    fn pow(&self, mut base: u64, mut exponent: u64, work: &mut StageCost) -> u64 {
         let mut result = 1;
         while exponent != 0 {
             if exponent & 1 == 1 {
-                result = self.mul(result, base);
+                result = self.mul(result, base, work);
             }
             exponent >>= 1;
             if exponent != 0 {
-                base = self.mul(base, base);
+                base = self.mul(base, base, work);
             }
         }
         result
@@ -288,13 +291,11 @@ impl FpField {
 }
 
 fn counted_mul(field: &FpField, left: u64, right: u64, work: &mut StageCost) -> u64 {
-    work.field_multiplications += 1;
-    field.mul(left, right)
+    field.mul(left, right, work)
 }
 
 fn counted_inv(field: &FpField, value: u64, work: &mut StageCost) -> Result<u64, String> {
-    work.field_inversions += 1;
-    field.inv(value)
+    field.inv(value, work)
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -323,33 +324,37 @@ struct FpCurve {
 }
 
 impl FpCurve {
-    fn on_curve(&self, point: &FpPoint) -> bool {
+    fn on_curve(&self, point: &FpPoint, work: &mut StageCost) -> bool {
         match *point {
             FpPoint::Infinity => true,
             FpPoint::Affine { x, y } => {
                 let f = &self.field;
                 f.add(
-                    f.mul(y, y),
-                    f.add(f.mul(f.mul(self.a1, x), y), f.mul(self.a3, y)),
-                ) == f.add(
-                    f.mul(f.mul(x, x), x),
+                    f.mul(y, y, work),
                     f.add(
-                        f.mul(f.mul(self.a2, x), x),
-                        f.add(f.mul(self.a4, x), self.a6),
+                        f.mul(f.mul(self.a1, x, work), y, work),
+                        f.mul(self.a3, y, work),
+                    ),
+                ) == f.add(
+                    f.mul(f.mul(x, x, work), x, work),
+                    f.add(
+                        f.mul(f.mul(self.a2, x, work), x, work),
+                        f.add(f.mul(self.a4, x, work), self.a6),
                     ),
                 )
             }
         }
     }
 
-    fn neg(&self, point: &FpPoint) -> FpPoint {
+    fn neg(&self, point: &FpPoint, work: &mut StageCost) -> FpPoint {
+        work.finite_group_operations += 1;
         match *point {
             FpPoint::Infinity => FpPoint::Infinity,
             FpPoint::Affine { x, y } => FpPoint::Affine {
                 x,
                 y: self.field.neg(
                     self.field
-                        .add(y, self.field.add(self.field.mul(self.a1, x), self.a3)),
+                        .add(y, self.field.add(self.field.mul(self.a1, x, work), self.a3)),
                 ),
             },
         }
@@ -362,7 +367,7 @@ impl FpCurve {
         work: &mut StageCost,
     ) -> Result<FpPoint, String> {
         work.finite_group_operations += 1;
-        if !self.on_curve(left) || !self.on_curve(right) {
+        if !self.on_curve(left, work) || !self.on_curve(right, work) {
             return Err("finite group input is off the curve".into());
         }
         match (*left, *right) {
@@ -421,7 +426,7 @@ impl FpCurve {
                     self.a3,
                 );
                 let result = FpPoint::Affine { x: x3, y: y3 };
-                if !self.on_curve(&result) {
+                if !self.on_curve(&result, work) {
                     return Err("finite group formula produced an off-curve point".into());
                 }
                 Ok(result)
@@ -455,7 +460,7 @@ impl FpCurve {
             for y in 0..self.field.p {
                 work.certificate_checks += 1;
                 let point = FpPoint::Affine { x, y };
-                if self.on_curve(&point) {
+                if self.on_curve(&point, work) {
                     points.push(point);
                 }
             }
@@ -463,34 +468,34 @@ impl FpCurve {
         points
     }
 
-    fn invariants(&self) -> (u64, u64) {
+    fn invariants(&self, work: &mut StageCost) -> (u64, u64) {
         let f = &self.field;
-        let b2 = f.add(f.mul(self.a1, self.a1), f.mul(4, self.a2));
-        let b4 = f.add(f.mul(2, self.a4), f.mul(self.a1, self.a3));
-        let b6 = f.add(f.mul(self.a3, self.a3), f.mul(4, self.a6));
+        let b2 = f.add(f.mul(self.a1, self.a1, work), f.mul(4, self.a2, work));
+        let b4 = f.add(f.mul(2, self.a4, work), f.mul(self.a1, self.a3, work));
+        let b6 = f.add(f.mul(self.a3, self.a3, work), f.mul(4, self.a6, work));
         let b8 = f.add(
             f.sub(
                 f.add(
-                    f.mul(f.mul(self.a1, self.a1), self.a6),
-                    f.mul(f.mul(4, self.a2), self.a6),
+                    f.mul(f.mul(self.a1, self.a1, work), self.a6, work),
+                    f.mul(f.mul(4, self.a2, work), self.a6, work),
                 ),
-                f.mul(f.mul(self.a1, self.a3), self.a4),
+                f.mul(f.mul(self.a1, self.a3, work), self.a4, work),
             ),
             f.sub(
-                f.mul(self.a2, f.mul(self.a3, self.a3)),
-                f.mul(self.a4, self.a4),
+                f.mul(self.a2, f.mul(self.a3, self.a3, work), work),
+                f.mul(self.a4, self.a4, work),
             ),
         );
-        let c4 = f.sub(f.mul(b2, b2), f.mul(24, b4));
+        let c4 = f.sub(f.mul(b2, b2, work), f.mul(24, b4, work));
         let discriminant = f.add(
             f.sub(
                 f.sub(
-                    f.neg(f.mul(f.mul(b2, b2), b8)),
-                    f.mul(8, f.mul(f.mul(b4, b4), b4)),
+                    f.neg(f.mul(f.mul(b2, b2, work), b8, work)),
+                    f.mul(8, f.mul(f.mul(b4, b4, work), b4, work), work),
                 ),
-                f.mul(27, f.mul(b6, b6)),
+                f.mul(27, f.mul(b6, b6, work), work),
             ),
-            f.mul(f.mul(9, b2), f.mul(b4, b6)),
+            f.mul(f.mul(9, b2, work), f.mul(b4, b6, work), work),
         );
         (discriminant, c4)
     }
@@ -505,7 +510,7 @@ struct NodalModel {
 
 impl NodalModel {
     fn new(curve: FpCurve, work: &mut StageCost) -> Result<Self, String> {
-        let (discriminant, c4) = curve.invariants();
+        let (discriminant, c4) = curve.invariants(work);
         work.certificate_checks += 2;
         if discriminant != 0 || c4 == 0 {
             return Err("special fibre is not multiplicative".into());
@@ -517,14 +522,17 @@ impl NodalModel {
                 work.certificate_checks += 1;
                 let point = FpPoint::Affine { x, y };
                 let fx = f.sub(
-                    f.mul(curve.a1, y),
+                    f.mul(curve.a1, y, work),
                     f.add(
-                        f.add(f.mul(3, f.mul(x, x)), f.mul(f.mul(2, curve.a2), x)),
+                        f.add(
+                            f.mul(3, f.mul(x, x, work), work),
+                            f.mul(f.mul(2, curve.a2, work), x, work),
+                        ),
                         curve.a4,
                     ),
                 );
-                let fy = f.add(f.add(f.mul(2, y), f.mul(curve.a1, x)), curve.a3);
-                if curve.on_curve(&point) && fx == 0 && fy == 0 {
+                let fy = f.add(f.add(f.mul(2, y, work), f.mul(curve.a1, x, work)), curve.a3);
+                if curve.on_curve(&point, work) && fx == 0 && fy == 0 {
                     nodes.push(point);
                 }
             }
@@ -536,11 +544,14 @@ impl NodalModel {
         let FpPoint::Affine { x: h, .. } = node else {
             unreachable!()
         };
-        let quadratic_x2 = f.sub(f.neg(f.mul(3, h)), curve.a2);
+        let quadratic_x2 = f.sub(f.neg(f.mul(3, h, work)), curve.a2);
         let mut slopes = Vec::new();
         for t in 0..f.p {
             work.certificate_checks += 1;
-            let tangent = f.add(f.add(quadratic_x2, f.mul(curve.a1, t)), f.mul(t, t));
+            let tangent = f.add(
+                f.add(quadratic_x2, f.mul(curve.a1, t, work)),
+                f.mul(t, t, work),
+            );
             if tangent == 0 {
                 slopes.push(t);
             }
@@ -558,8 +569,8 @@ impl NodalModel {
         })
     }
 
-    fn require_smooth(&self, point: &FpPoint) -> Result<(), String> {
-        if !self.curve.on_curve(point) {
+    fn require_smooth(&self, point: &FpPoint, work: &mut StageCost) -> Result<(), String> {
+        if !self.curve.on_curve(point, work) {
             return Err("point is not on the nodal cubic".into());
         }
         if point == &self.node {
@@ -574,15 +585,15 @@ impl NodalModel {
         right: &FpPoint,
         work: &mut StageCost,
     ) -> Result<FpPoint, String> {
-        self.require_smooth(left)?;
-        self.require_smooth(right)?;
+        self.require_smooth(left, work)?;
+        self.require_smooth(right, work)?;
         let result = self.curve.add(left, right, work)?;
-        self.require_smooth(&result)?;
+        self.require_smooth(&result, work)?;
         Ok(result)
     }
 
     fn torus_forward(&self, point: &FpPoint, work: &mut StageCost) -> Result<u64, String> {
-        self.require_smooth(point)?;
+        self.require_smooth(point, work)?;
         work.certificate_checks += 1;
         if point == &FpPoint::Infinity {
             return Ok(1);
@@ -649,7 +660,7 @@ impl NodalModel {
             x: f.add(x_local, h),
             y: f.add(y_local, k),
         };
-        self.require_smooth(&point)?;
+        self.require_smooth(&point, work)?;
         work.equality_checks += 1;
         if self.torus_forward(&point, work)? != value {
             return Err("torus inverse does not round trip".into());
@@ -769,6 +780,7 @@ pub fn run_frozen_certificate() -> Result<FrozenCertificate, String> {
     if discriminant != BigInt::from(-11) || c4 != BigInt::from(16) {
         return Err("frozen global invariants changed".into());
     }
+    model_construction.certificate_checks += 1;
     if !global_curve.on_curve(&global_generator) {
         return Err("global generator is off the curve".into());
     }
@@ -817,8 +829,8 @@ pub fn run_frozen_certificate() -> Result<FrozenCertificate, String> {
     let mut current = GlobalPoint::Infinity;
     for _ in 1..5 {
         current = global_curve.add(&current, &global_generator, &mut model_construction)?;
-        let source = current.reduce(&source_field)?;
-        let special = current.reduce(&auxiliary_field)?;
+        let source = current.reduce(&source_field, &mut model_construction)?;
+        let special = current.reduce(&auxiliary_field, &mut model_construction)?;
         model_construction.certificate_checks += 2;
         if !source_points.contains(&source) {
             return Err("global section reduction is outside the source group".into());
@@ -832,9 +844,12 @@ pub fn run_frozen_certificate() -> Result<FrozenCertificate, String> {
         });
     }
     model_construction.equality_checks += 3;
-    if global_curve.neg(&sections[1].global) != sections[4].global
-        || source_curve.neg(&sections[1].source) != sections[4].source
-        || nodal.curve.neg(&sections[1].special) != sections[4].special
+    if global_curve.neg(&sections[1].global, &mut model_construction) != sections[4].global
+        || source_curve.neg(&sections[1].source, &mut model_construction) != sections[4].source
+        || nodal
+            .curve
+            .neg(&sections[1].special, &mut model_construction)
+            != sections[4].special
     {
         return Err("global/source/special negation certificate failed".into());
     }
@@ -845,8 +860,8 @@ pub fn run_frozen_certificate() -> Result<FrozenCertificate, String> {
                 &sections[right].global,
                 &mut model_construction,
             )?;
-            let expected_source = expected.reduce(&source_field)?;
-            let expected_special = expected.reduce(&auxiliary_field)?;
+            let expected_source = expected.reduce(&source_field, &mut model_construction)?;
+            let expected_special = expected.reduce(&auxiliary_field, &mut model_construction)?;
             model_construction.equality_checks += 2;
             if expected_source
                 != source_curve.add(
@@ -871,7 +886,8 @@ pub fn run_frozen_certificate() -> Result<FrozenCertificate, String> {
 
     let torus_generator = sections[1].torus;
     model_construction.equality_checks += 1;
-    if torus_generator == 1 || auxiliary_field.pow(torus_generator, 5) != 1 {
+    if torus_generator == 1 || auxiliary_field.pow(torus_generator, 5, &mut model_construction) != 1
+    {
         return Err("destination generator does not have exact order five".into());
     }
     model_construction.equality_checks += 1;
@@ -943,11 +959,11 @@ pub fn run_frozen_certificate() -> Result<FrozenCertificate, String> {
     for (prime, a4, a6, x, y, order) in [(7, 0, 3, 1, 2, 13), (67, 3, 5, 1, 3, 53)] {
         let field = FpField::new(prime)?;
         let curve = GlobalCurve::new(0, 0, 0, a4, a6).reduce(&field);
-        let generator = GlobalPoint::integer(x, y).reduce(&field)?;
+        let generator = GlobalPoint::integer(x, y).reduce(&field, &mut model_construction)?;
         let points = curve.enumerate_points(&mut model_construction);
         let multiple = curve.scalar_mul(order, &generator, &mut model_construction)?;
         model_construction.equality_checks += 4;
-        if !curve.on_curve(&generator)
+        if !curve.on_curve(&generator, &mut model_construction)
             || points.len() != order as usize
             || multiple != FpPoint::Infinity
             || (2..order).any(|divisor| order % divisor == 0)
@@ -970,7 +986,7 @@ pub fn run_frozen_certificate() -> Result<FrozenCertificate, String> {
     cold_total.add_assign(&destination);
     cold_total.add_assign(&return_map);
     Ok(FrozenCertificate {
-        schema: "neron-nodal-certificate/v1".into(),
+        schema: "neron-nodal-certificate/v2".into(),
         global_curve: "y^2-y=x^3-x^2 over Q".into(),
         global_discriminant: discriminant.to_string(),
         global_c4: c4.to_string(),
@@ -1053,11 +1069,11 @@ mod tests {
                 *expected
             );
         }
-        assert_eq!(curve.neg(&expected[1]), expected[4]);
+        assert_eq!(curve.neg(&expected[1], &mut work), expected[4]);
         let finite = curve.reduce(&FpField::new(5).unwrap());
-        let finite_generator = expected[1].reduce(&finite.field).unwrap();
-        let finite_order_four = expected[4].reduce(&finite.field).unwrap();
-        assert_eq!(finite.neg(&finite_generator), finite_order_four);
+        let finite_generator = expected[1].reduce(&finite.field, &mut work).unwrap();
+        let finite_order_four = expected[4].reduce(&finite.field, &mut work).unwrap();
+        assert_eq!(finite.neg(&finite_generator, &mut work), finite_order_four);
     }
 
     #[test]
@@ -1085,16 +1101,61 @@ mod tests {
         let source_curve = curve.reduce(&source);
         let nodal = NodalModel::new(curve.reduce(&auxiliary), &mut work).unwrap();
         let generator = GlobalPoint::integer(0, 0);
-        let special = generator.reduce(&auxiliary).unwrap();
+        let special = generator.reduce(&auxiliary, &mut work).unwrap();
         let sections = vec![Section {
-            source: generator.reduce(&source).unwrap(),
+            source: generator.reduce(&source, &mut work).unwrap(),
             torus: nodal.torus_forward(&special, &mut work).unwrap(),
             global: generator.clone(),
             special,
         }];
         let off_subgroup = FpPoint::Affine { x: 2, y: 0 };
-        assert!(!source_curve.on_curve(&off_subgroup));
+        assert!(!source_curve.on_curve(&off_subgroup, &mut work));
         assert!(coordinate_transport(&off_subgroup, &sections, &mut work).is_err());
+    }
+
+    #[test]
+    fn operation_ledger_reconciles_reduction_pow_and_negation() {
+        let curve = GlobalCurve::new(0, -1, -1, 0, 0);
+        let point = GlobalPoint::integer(1, 1);
+        let field = FpField::new(11).unwrap();
+
+        let mut reduction_work = StageCost::default();
+        for _ in 0..50 {
+            point.reduce(&field, &mut reduction_work).unwrap();
+        }
+        assert_eq!(reduction_work.field_multiplications, 100);
+        assert_eq!(reduction_work.field_inversions, 50);
+
+        let mut order_work = StageCost::default();
+        assert_eq!(field.pow(3, 5, &mut order_work), 1);
+        assert_eq!(order_work.field_multiplications, 3);
+        assert_eq!(order_work.field_inversions, 0);
+
+        let mut negation_work = StageCost::default();
+        assert_eq!(
+            curve.neg(&point, &mut negation_work),
+            GlobalPoint::integer(1, 0)
+        );
+        assert_eq!(negation_work.rational_group_operations, 1);
+        let finite_curve = curve.reduce(&field);
+        let finite_point = FpPoint::Affine { x: 1, y: 1 };
+        assert_eq!(
+            finite_curve.neg(&finite_point, &mut negation_work),
+            FpPoint::Affine { x: 1, y: 0 }
+        );
+        assert_eq!(negation_work.finite_group_operations, 1);
+        assert_eq!(negation_work.field_multiplications, 1);
+    }
+
+    #[test]
+    fn cold_total_reconciles_exactly_with_the_four_stage_ledgers() {
+        let certificate = run_frozen_certificate().unwrap();
+        assert_eq!(certificate.schema, "neron-nodal-certificate/v2");
+        let mut cold = certificate.model_construction.clone();
+        cold.add_assign(&certificate.transport);
+        cold.add_assign(&certificate.destination);
+        cold.add_assign(&certificate.return_map);
+        assert_eq!(cold, certificate.cold_total);
     }
 
     #[test]

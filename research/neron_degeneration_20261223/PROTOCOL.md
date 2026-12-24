@@ -127,3 +127,17 @@ Outputs are a source-linked report, SVG schematic and PDF. The session log recor
 The atlas wrapper failed because `orchestration` and `orchestration/research-priority.yaml` are absent; its
 primary rows were read directly. The research-kb executable is unavailable, so no novelty or absence claim is
 based on either failed query.
+
+## Amendment 01 — instrumented field-operation correction (2026-12-24)
+
+Independent review of PR#3415 found that rational-coordinate reduction, generator-order exponentiation and
+negation were not fully charged. The mathematical inputs, maps, custody and decision rules are unchanged. Schema
+`neron-nodal-certificate/v2` instruments every finite-field multiplication and inversion through `StageCost`,
+including on-curve/invariant/node/tangent certificate arithmetic and all 50 affine reductions. The order-five
+power replay is charged by actual exponentiation, and global/finite negations increment their group ledgers.
+Unit controls independently reconcile 50 reductions to100 multiplications/50 inversions, the order power to
+three multiplications, negation counters, and the cold sum of all four stages.
+
+The v1 certificate files and their reported hash are preserved unchanged as superseded accounting evidence.
+New `CERTIFICATE-v2.json` and `CERTIFICATE-v2.replay.json` contain the corrected actual instrumented totals.
+`[pcc:unverified]`
