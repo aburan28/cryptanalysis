@@ -18,6 +18,18 @@ fn truth(value: &Value) -> bool {
     value.as_bool().unwrap_or(false)
 }
 
+fn selected_count(output: &Value) -> usize {
+    output["selections"]
+        .as_array()
+        .map(|selections| {
+            selections
+                .iter()
+                .map(|selection| selection["selected"].as_array().map_or(0, Vec::len))
+                .sum()
+        })
+        .unwrap_or(0)
+}
+
 fn sha256(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
@@ -97,7 +109,7 @@ pub fn analyze_bytes(bytes: &[u8], source: &str, run_id: &str) -> Result<Value, 
                     integer(&output["tropical_integer_ops"]).into(),
                 ),
                 ("memory", integer(&output["logical_retained_bytes"]).into()),
-                ("selected", integer(&stats["retained_shift_nodes"]).into()),
+                ("selected", selected_count(output).into()),
                 ("pre_rows", integer(&stats["pre_elimination_rows"]).into()),
                 (
                     "pre_elements",
@@ -812,6 +824,15 @@ mod tests {
             false
         );
         assert_eq!(replay["mismatches"][0]["field"], "arms");
+    }
+
+    #[test]
+    fn selection_count_sums_nodes_across_left_pairs() {
+        let output = json!({"selections": [
+            {"selected": [[0, 0]]},
+            {"selected": [[0, 0], [1, 0], [0, 1]]}
+        ]});
+        assert_eq!(selected_count(&output), 4);
     }
 
     #[test]

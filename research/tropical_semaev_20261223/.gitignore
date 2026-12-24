@@ -4,10 +4,17 @@ analysis-*.json
 .artifact-repo/
 # >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
 !.artifacts.json
+/HARDWARE-r3-r4.json
 /REPORT-r1.svg
+/REPORT-r2.svg
 /analysis-summary-r1.json
 /analysis-summary-r2.json
+/analysis-summary-r3.json
+/analysis-summary-r4.json
 /replay-summary-r2.json
+/replay-summary-r4.json
 /results-all-r1.json
 /results-all-r2.json
+/results-all-r3.json
+/results-all-r4.json
 # <<< artifacts

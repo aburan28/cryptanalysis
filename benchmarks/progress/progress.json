@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261223T0657Z-tropical-semaev-r2",
+  "latest_record": "20261224T2126Z-tropical-semaev-r4",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 51,
-    "measured": 114,
+    "measured": 116,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1778,6 +1778,108 @@
           "spread": null,
           "summary": "Corrected-control replay: all controls and exact maps pass; zero mismatches versus r1; zero realized matrices, no target/valuation selection effect, no escalation. Tropical/full complete-work ratio 0.963841256466 and pre-elements ratio 0.867584575576 are stage diagnostics only.",
           "value": 7.0
+        },
+        {
+          "commit": "5cca7172f2cc",
+          "date": "2026-12-24",
+          "derived": {},
+          "n": null,
+          "record": "20261224T2126Z-tropical-semaev-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "A2 corrected run: all four arms exact on 7/7 cells; unshifted/full/tropical/null work 2728122/4362458/4204717/4209030; input arrays 243/944/819/819; zero matrices and zero one-sided cells; no escalation.",
+          "value": 7.0
+        },
+        {
+          "commit": "5cca7172f2cc",
+          "date": "2026-12-24",
+          "derived": {},
+          "n": null,
+          "record": "20261224T2126Z-tropical-semaev-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Byte-identical exact r3 replay with zero mismatches; raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71; no escalation.",
+          "value": 7.0
+        }
+      ],
+      "problem": "ecdlp:semaev-tropical-shift-public-toys",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 4209030.0,
+      "latest": 4209030.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": 0.0,
+        "improvement_vs_previous_percent": 0.0
+      },
+      "metric": "null_complete_work",
+      "points": [
+        {
+          "commit": "5cca7172f2cc",
+          "date": "2026-12-24",
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
+          "n": null,
+          "record": "20261224T2126Z-tropical-semaev-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "A2 corrected run: all four arms exact on 7/7 cells; unshifted/full/tropical/null work 2728122/4362458/4204717/4209030; input arrays 243/944/819/819; zero matrices and zero one-sided cells; no escalation.",
+          "value": 4209030.0
+        },
+        {
+          "commit": "5cca7172f2cc",
+          "date": "2026-12-24",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 0.0
+          },
+          "n": null,
+          "record": "20261224T2126Z-tropical-semaev-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Byte-identical exact r3 replay with zero mismatches; raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71; no escalation.",
+          "value": 4209030.0
+        }
+      ],
+      "problem": "ecdlp:semaev-tropical-shift-public-toys",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "one_sided_matrix_cells",
+      "points": [
+        {
+          "commit": "5cca7172f2cc",
+          "date": "2026-12-24",
+          "derived": {},
+          "n": null,
+          "record": "20261224T2126Z-tropical-semaev-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "A2 corrected run: all four arms exact on 7/7 cells; unshifted/full/tropical/null work 2728122/4362458/4204717/4209030; input arrays 243/944/819/819; zero matrices and zero one-sided cells; no escalation.",
+          "value": 0.0
+        },
+        {
+          "commit": "5cca7172f2cc",
+          "date": "2026-12-24",
+          "derived": {},
+          "n": null,
+          "record": "20261224T2126Z-tropical-semaev-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Byte-identical exact r3 replay with zero mismatches; raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71; no escalation.",
+          "value": 0.0
         }
       ],
       "problem": "ecdlp:semaev-tropical-shift-public-toys",
@@ -1813,6 +1915,30 @@
           "spread": null,
           "summary": "Corrected-control replay: all controls and exact maps pass; zero mismatches versus r1; zero realized matrices, no target/valuation selection effect, no escalation. Tropical/full complete-work ratio 0.963841256466 and pre-elements ratio 0.867584575576 are stage diagnostics only.",
           "value": 0.0
+        },
+        {
+          "commit": "5cca7172f2cc",
+          "date": "2026-12-24",
+          "derived": {},
+          "n": null,
+          "record": "20261224T2126Z-tropical-semaev-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "A2 corrected run: all four arms exact on 7/7 cells; unshifted/full/tropical/null work 2728122/4362458/4204717/4209030; input arrays 243/944/819/819; zero matrices and zero one-sided cells; no escalation.",
+          "value": 0.0
+        },
+        {
+          "commit": "5cca7172f2cc",
+          "date": "2026-12-24",
+          "derived": {},
+          "n": null,
+          "record": "20261224T2126Z-tropical-semaev-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Byte-identical exact r3 replay with zero mismatches; raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71; no escalation.",
+          "value": 0.0
         }
       ],
       "problem": "ecdlp:semaev-tropical-shift-public-toys",
@@ -1822,19 +1948,54 @@
       "better": "lower",
       "first": 4204717.0,
       "latest": 4204717.0,
-      "latest_derived": {},
+      "latest_derived": {
+        "improvement_vs_first_percent": 0.0,
+        "improvement_vs_previous_percent": 0.0
+      },
       "metric": "tropical_complete_work",
       "points": [
         {
           "commit": "ba3cb8f6fcb5",
           "date": "2026-12-23",
-          "derived": {},
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
           "n": null,
           "record": "20261223T0632Z-tropical-semaev-r1",
           "reference": null,
           "reference_kind": null,
           "spread": null,
           "summary": "Measured diagnostic: exact maps on all cells, zero realized matrices, zero screen skips, tropical/null selected identical nodes; planted fixture invalid and repaired in r2. No escalation.",
+          "value": 4204717.0
+        },
+        {
+          "commit": "5cca7172f2cc",
+          "date": "2026-12-24",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 0.0
+          },
+          "n": null,
+          "record": "20261224T2126Z-tropical-semaev-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "A2 corrected run: all four arms exact on 7/7 cells; unshifted/full/tropical/null work 2728122/4362458/4204717/4209030; input arrays 243/944/819/819; zero matrices and zero one-sided cells; no escalation.",
+          "value": 4204717.0
+        },
+        {
+          "commit": "5cca7172f2cc",
+          "date": "2026-12-24",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 0.0
+          },
+          "n": null,
+          "record": "20261224T2126Z-tropical-semaev-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Byte-identical exact r3 replay with zero mismatches; raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71; no escalation.",
           "value": 4204717.0
         }
       ],
@@ -1905,6 +2066,49 @@
           "spread": null,
           "summary": "Corrected-control replay: all controls and exact maps pass; zero mismatches versus r1; zero realized matrices, no target/valuation selection effect, no escalation. Tropical/full complete-work ratio 0.963841256466 and pre-elements ratio 0.867584575576 are stage diagnostics only.",
           "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:semaev-tropical-shift-public-toys",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2728122.0,
+      "latest": 2728122.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": 0.0,
+        "improvement_vs_previous_percent": 0.0
+      },
+      "metric": "unshifted_complete_work",
+      "points": [
+        {
+          "commit": "5cca7172f2cc",
+          "date": "2026-12-24",
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
+          "n": null,
+          "record": "20261224T2126Z-tropical-semaev-r3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "A2 corrected run: all four arms exact on 7/7 cells; unshifted/full/tropical/null work 2728122/4362458/4204717/4209030; input arrays 243/944/819/819; zero matrices and zero one-sided cells; no escalation.",
+          "value": 2728122.0
+        },
+        {
+          "commit": "5cca7172f2cc",
+          "date": "2026-12-24",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 0.0
+          },
+          "n": null,
+          "record": "20261224T2126Z-tropical-semaev-r4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Byte-identical exact r3 replay with zero mismatches; raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71; no escalation.",
+          "value": 2728122.0
         }
       ],
       "problem": "ecdlp:semaev-tropical-shift-public-toys",
