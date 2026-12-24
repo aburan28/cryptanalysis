@@ -224,8 +224,8 @@ struct Sha256Propagator {
     trail: Vec<Vec<(u32, u8)>>,
     current_level: usize,
 
-    /// SFS mode: step deps are the sole compression engine.
-    sfs_mode: bool,
+    /// No-CNF mode: step deps are the sole compression engine.
+    nocnf_mode: bool,
 
     /// Statistics.
     n_propagations: u64,
@@ -289,7 +289,7 @@ impl Sha256Propagator {
             clause_idx: 0,
             trail: vec![Vec::new()],
             current_level: 0,
-            sfs_mode: false,
+            nocnf_mode: false,
             n_propagations: 0,
             n_conflicts: 0,
             n_model_checks: 0,
@@ -614,7 +614,7 @@ impl ExternalPropagator for Sha256Propagator {
             if !self.additions.is_empty() {
                 self.check_additions_for(wid);
             }
-            if self.sfs_mode {
+            if self.nocnf_mode {
                 self.check_steps_for(wid);
             }
         }
@@ -1341,16 +1341,25 @@ pub fn solve_fcoll_guided(
     (outcome, dt, stats)
 }
 
-// ─────────────────── step-free search (SFS) mode ───────────────────────
+// ──────────── propagator-only compression mode (no compression CNF) ────────────
+//
+// NOTE ON NAMING: this is NOT "SFS". In this codebase and in the hash
+// cryptanalysis literature, SFS means **semi-free-start** — the attacker also
+// chooses the chaining value (see `sha256_trail_cnf.rs`, `TrailSpec::sfs`).
+// An earlier revision here called this mode "step-free search" and attributed
+// it to Alamgir et al. (2024); that was a misreading of their "SFS", which
+// means semi-free-start. The mode below is a local experiment: drop the
+// compression CNF and let the external propagator carry the step relations.
+// It is kept for the record and is not effective at word granularity.
 
 /// Build a minimal SFS CNF: only expansion constraints + free state vars
 /// + collision equality. No compression step clauses. The propagator
 /// handles compression entirely via step deps.
-fn build_sfs_cnf(r: usize) -> (sha256_trail_cnf::Cnf, SfsCopyInfo, SfsCopyInfo) {
+fn build_nocnf(r: usize) -> (sha256_trail_cnf::Cnf, NoCnfCopyInfo, NoCnfCopyInfo) {
     use sha256_trail_cnf::{Cnf, Lit};
     let mut cnf = Cnf::new();
 
-    let build_copy = |cnf: &mut Cnf| -> SfsCopyInfo {
+    let build_copy = |cnf: &mut Cnf| -> NoCnfCopyInfo {
         // Message words W[0..15]: free variables
         let mut w: Vec<Vec<Lit>> = (0..16).map(|_| cnf.word()).collect();
         // Expansion: W[t] for t >= 16
@@ -1372,7 +1381,7 @@ fn build_sfs_cnf(r: usize) -> (sha256_trail_cnf::Cnf, SfsCopyInfo, SfsCopyInfo) 
         // State variables: FREE (no compression CNF)
         let a: Vec<Vec<Lit>> = (0..r).map(|_| cnf.word()).collect();
         let e: Vec<Vec<Lit>> = (0..r).map(|_| cnf.word()).collect();
-        SfsCopyInfo { msg: w[..16].to_vec(), w, a, e }
+        NoCnfCopyInfo { msg: w[..16].to_vec(), w, a, e }
     };
 
     let c1 = build_copy(&mut cnf);
@@ -1397,7 +1406,7 @@ fn build_sfs_cnf(r: usize) -> (sha256_trail_cnf::Cnf, SfsCopyInfo, SfsCopyInfo) 
 }
 
 #[derive(Clone)]
-struct SfsCopyInfo {
+struct NoCnfCopyInfo {
     msg: Vec<Vec<sha256_trail_cnf::Lit>>,
     w: Vec<Vec<sha256_trail_cnf::Lit>>,
     a: Vec<Vec<sha256_trail_cnf::Lit>>,
@@ -1405,14 +1414,14 @@ struct SfsCopyInfo {
 }
 
 /// SFS solver: compression handled entirely by the external propagator.
-pub fn solve_sfs(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, Value) {
+pub fn solve_nocnf(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, Value) {
     let t0 = Instant::now();
-    let (cnf, c1, c2) = build_sfs_cnf(r);
+    let (cnf, c1, c2) = build_nocnf(r);
     let n_vars = cnf.n_vars();
     let n_clauses = cnf.clauses().len();
 
     eprintln!(
-        "[sfs] R={r}, {n_vars} vars, {n_clauses} clauses (no compression CNF), building solver..."
+        "[nocnf] R={r}, {n_vars} vars, {n_clauses} clauses (no compression CNF), building solver..."
     );
 
     let mut all_words: Vec<WordState> = Vec::new();
@@ -1510,14 +1519,14 @@ pub fn solve_sfs(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, Value
     let n_observed = observed_vars.len();
 
     eprintln!(
-        "[sfs] {n_observed} observed, {} words, {n_expansion_deps} exp deps, {n_step_deps} step deps (ENABLED)",
+        "[nocnf] {n_observed} observed, {} words, {n_expansion_deps} exp deps, {n_step_deps} step deps (ENABLED)",
         all_words.len()
     );
 
     let mut propagator = Sha256Propagator::new(
         n_vars as i32, all_words, Vec::new(), expansions, step_deps,
     );
-    propagator.sfs_mode = true; // enable step propagation
+    propagator.nocnf_mode = true; // enable step propagation
 
     let mut solver = CaDiCal::new();
     solver.set("seed", seed as i32);
@@ -1537,7 +1546,7 @@ pub fn solve_sfs(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, Value
 
     apply_budget(&mut solver, timeout);
 
-    eprintln!("[sfs] solving R={r}...");
+    eprintln!("[nocnf] solving R={r}...");
     let status = solver.solve();
     let dt = t0.elapsed().as_secs_f64();
 
@@ -1595,7 +1604,7 @@ pub fn solve_sfs(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, Value
         "seed": seed,
         "time_s": dt,
         "status": outcome.status(),
-        "mode": "sfs",
+        "mode": "nocnf",
     });
 
     (outcome, dt, stats)
@@ -1618,9 +1627,11 @@ pub struct Sha256ProgSatArgs {
     #[arg(long, default_value_t = 1)]
     seed: u64,
 
-    /// Step-free search: no compression CNF, propagator handles steps.
+    /// Drop the compression CNF and let the propagator carry the step
+    /// relations. NOT semi-free-start (see the note above `build_nocnf`);
+    /// kept for the record, ineffective at word granularity.
     #[arg(long)]
-    sfs: bool,
+    no_compression_cnf: bool,
 
     /// f-collision guided: pin ΔW[injection_word] = δ from an f-collision
     /// on σ₀(x)-x, reducing the search space for R=19+ collisions.
@@ -1659,8 +1670,8 @@ pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
     }
 
     let timeout = Duration::from_secs(args.timeout);
-    let (outcome, dt, stats) = if args.sfs {
-        solve_sfs(r, timeout, args.seed)
+    let (outcome, dt, stats) = if args.no_compression_cnf {
+        solve_nocnf(r, timeout, args.seed)
     } else if args.fcoll {
         solve_fcoll_guided(r, args.inject_word, timeout, args.seed)
     } else {
