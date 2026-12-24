@@ -282,7 +282,7 @@ fn certify_translation(instance: &PublicInstance) -> Result<ActionCertificate, S
         };
         if instance.curve.mul(instance.generator, orbit as u64) != point {
             return Err(format!(
-                "independent scalar replay failed at basis index {i}"
+                "scalar-multiplication cross-check failed at basis index {i}"
             ));
         }
         work.scalar_multiplication_group_operations += scalar_multiplication_work(orbit as u64);
@@ -306,6 +306,38 @@ fn certify_translation(instance: &PublicInstance) -> Result<ActionCertificate, S
         orbit_indices,
         work,
     })
+}
+
+fn extract_target_with_supplied_permutation(
+    instance: &PublicInstance,
+    action: &ActionCertificate,
+    supplied: &[usize],
+) -> Result<Value, String> {
+    if supplied.len() != action.basis.points.len() {
+        return Err("supplied permutation has the wrong basis dimension".into());
+    }
+    let mut work = Work::default();
+    for (i, &point) in action.basis.points.iter().enumerate() {
+        let expected_point = instance.curve.add(point, instance.generator);
+        work.group_additions += 1;
+        let expected = basis_index_or_error(&action.basis, expected_point, &mut work)?;
+        if supplied[i] != expected {
+            return Err(format!(
+                "supplied permutation is not translation-by-G at basis index {i}"
+            ));
+        }
+    }
+    extract_target(instance, action)
+}
+
+fn basis_index_or_error(
+    basis: &CoordinateBasis,
+    point: Pt,
+    work: &mut Work,
+) -> Result<usize, String> {
+    basis
+        .locate(point, work)
+        .ok_or_else(|| "translation image left the coordinate basis".into())
 }
 
 fn exact_dense_rank_control(
@@ -498,10 +530,10 @@ fn extract_target(instance: &PublicInstance, action: &ActionCertificate) -> Resu
         work.field_operations += 2;
     }
     let target_orbit = action.orbit_indices[target_basis_index] as u64;
-    let independent_component = spectral.field.pow(spectral.zeta, target_orbit);
+    let table_derived_component = spectral.field.pow(spectral.zeta, target_orbit);
     work.field_operations += field_power_work(target_orbit);
-    if independent_component != component {
-        return Err("spectral component replay mismatch".into());
+    if table_derived_component != component {
+        return Err("spectral component/table cross-check mismatch".into());
     }
     let (recovered, bsgs_work) = multiplicative_bsgs(&spectral, component, r)?;
     work.accumulate(&bsgs_work);
@@ -531,8 +563,12 @@ fn extract_target(instance: &PublicInstance, action: &ActionCertificate) -> Resu
         "wrong_d": wrong,
         "wrong_d_rejected": wrong_rejected,
         "complete_path_includes_action_certificate": true,
+        "public_orbit_log_table_entries": r,
+        "target_orbit_table_lookup_before_bsgs": true,
+        "scalar_available_from_table_before_bsgs": true,
+        "coordinate_specific_extractor": false,
         "work": work.json(),
-        "work_squared": (total as u128).to_string(),
+        "work_squared": ((total as u128) * (total as u128)).to_string(),
         "subgroup_order": r,
         "below_sqrt_r": below,
         "floor_sqrt_r": integer_sqrt_floor(r),
@@ -707,6 +743,11 @@ fn run_curve_panel(spec: &CurveSpec, seeds: &Value) -> Result<Value, String> {
             }
         }
         let rejected = rejected_at.is_some();
+        let extractor_error =
+            match extract_target_with_supplied_permutation(&probe, &action, &permutation) {
+                Ok(_) => return Err(format!("random permutation null {stream} was accepted")),
+                Err(error) => error,
+            };
         if !rejected {
             return Err(format!("random permutation null {stream} was accepted"));
         }
@@ -714,7 +755,10 @@ fn run_curve_panel(spec: &CurveSpec, seeds: &Value) -> Result<Value, String> {
             "stream": stream,
             "translation_certificate_rejected": rejected,
             "first_mismatch_basis_index": rejected_at,
-            "spectral_extraction_refused": rejected,
+            "extractor_api_called": true,
+            "extractor_api_rejected": true,
+            "extractor_api_error": extractor_error,
+            "spectral_extraction_refused": true,
         }));
     }
 
@@ -736,12 +780,18 @@ fn run_curve_panel(spec: &CurveSpec, seeds: &Value) -> Result<Value, String> {
         "coordinate_basis_size": action.basis.points.len(),
         "translation_certificate": {
             "status": "pass",
-            "independent_scalar_multiplication_replay": "pass",
+            "scalar_multiplication_cross_check": "pass",
             "permutation_nonzeros": r,
+            "storage_class": "linear in r",
+            "coordinate_basis_entries": action.basis.points.len(),
+            "image_index_entries": action.images.len(),
+            "public_orbit_log_entries": action.orbit_indices.len(),
+            "transient_orbit_hash_entries": r,
             "work": action.work.json(),
         },
         "on_the_fly_representation": {
-            "stored_points": 2,
+            "group_law_rule_input_points": 2,
+            "complete_certificate_storage": "linear in r; full basis, image vector, and public orbit/log table are retained",
             "dense_entries_avoided": (r as u128 * r as u128).to_string(),
             "exact_action": true,
             "complete_certificate_work": action.work.total(),
@@ -858,12 +908,16 @@ pub fn replay_cli(args: &TranslationCompressionReplayArgs) -> Result<Value, Stri
         "canonical_mathematical_json_match": matches,
         "original_sha256": canonical_sha256(&original),
         "replay_sha256": canonical_sha256(&replay),
-        "coordinate_only_replay": true,
-        "independent_scalar_multiplication_path": true,
+        "coordinate_only_inputs": true,
+        "separate_process_replay": true,
+        "same_implementation_deterministic_reproduction": true,
+        "independent_verifier": false,
         "claim_status": "[pcc:unverified]",
     });
     if !matches {
-        return Err("independent replay differed from the original mathematical report".into());
+        return Err(
+            "deterministic reproduction differed from the original mathematical report".into(),
+        );
     }
     write_new(&args.output, &report)?;
     Ok(report)
@@ -913,6 +967,13 @@ mod tests {
             let target = probe.curve.mul(probe.generator, expected);
             let row = extract_target(&spec.public(target), &action).unwrap();
             assert_eq!(row["recovered_scalar"], expected);
+            let total = row["work"]["charged_total"].as_u64().unwrap() as u128;
+            assert_eq!(
+                row["work_squared"].as_str().unwrap(),
+                (total * total).to_string()
+            );
+            assert_eq!(row["scalar_available_from_table_before_bsgs"], true);
+            assert_eq!(row["coordinate_specific_extractor"], false);
             assert_eq!(row["wrong_d_rejected"], true);
             if expected == 198 {
                 assert_eq!(row["wrong_d"], 1);
@@ -941,6 +1002,23 @@ mod tests {
                 .unwrap()
                 .len(),
             2
+        );
+        assert!(report["curves"][0]["random_permutation_nulls"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|null| {
+                null["extractor_api_called"] == true
+                    && null["extractor_api_rejected"] == true
+                    && null["spectral_extraction_refused"] == true
+            }));
+        assert_eq!(
+            report["curves"][0]["translation_certificate"]["storage_class"],
+            "linear in r"
+        );
+        assert_eq!(
+            report["curves"][0]["translation_certificate"]["public_orbit_log_entries"],
+            199
         );
         assert_eq!(report["curves"][1]["target_count"], 4);
         assert_eq!(report["curves"][1]["dense_control"], Value::Null);

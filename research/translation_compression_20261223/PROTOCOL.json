@@ -10,6 +10,13 @@
       "change": "Count coordinate-order and binary-search comparisons, hash-table reads/writes, permutation seen-table writes, primality trials, field setup, and rank zero tests; remove an accidental duplicate curve enumeration. Sort the coordinate basis explicitly because lift_x does not guarantee ordinate order. Targets, controls, threshold, and predictions are unchanged."
     }
   ],
+  "post_review_corrections": [
+    {
+      "date": "2026-12-24",
+      "reason": "Independent review of PR #3416 found evidence-serialization and reporting defects",
+      "change": "Serialize work_squared as charged_total squared; disclose linear certificate storage and the full public orbit/log table, including direct target-table scalar availability before BSGS; execute random permutations through a fallible extractor API; label replay as same-implementation deterministic reproduction. Acceptance thresholds, targets, seeds, and work counts are unchanged."
+    }
+  ],
   "pr": 3416,
   "seed_manifest_sha256": "09ffb3dbcbcdfd0e31867030145e71400fd2e61f1c1f02c4863683609e7d33e6",
   "question": "Does exact translation-by-G on the full affine-coordinate delta-function basis admit coordinate-structure compression whose complete construction, certification, target eigencomponent extraction, scalar extraction, and verification cost is strictly below sqrt(r)?",
@@ -46,20 +53,20 @@
   "arms": [
     {
       "name": "coordinate-on-the-fly",
-      "construction": "Store E and G only; evaluate P+G on demand by the existing exact affine group law. Locate images in the lexicographic coordinate basis by binary search.",
-      "certificate": "For every public coordinate-basis point P, evaluate P+G, check its curve membership and uniqueness, and compare against an independent repeated-addition orbit and a scalar-multiplication replay. Charge all r basis evaluations and all lookups.",
+      "construction": "The group-law rule stores E and G; evaluate P+G on demand by the existing exact affine group law. The complete certified representation additionally retains the full r-point coordinate basis, r image indices, and an r-entry public orbit/log table, with a transient r-entry orbit hash map: storage is linear in r.",
+      "certificate": "For every public coordinate-basis point P, evaluate P+G, check its curve membership and uniqueness, and compare repeated-addition orbit construction with a scalar-multiplication cross-check. Charge all r basis evaluations and all lookups.",
       "compression_test": "On toy-199 only, materialize the r by r matrix as a charged control and compute its exact rank over F_p. Exact rank at most 8 would pass the low-rank screen; rank r kills exact low-rank compression."
     },
     {
       "name": "algebraic-spectral-control",
       "construction": "Choose the smallest prime ell = k*r+1 with k >= 1 and an exact primitive r-th root zeta in F_ell. The target delta_Q has first character coefficient zeta^d.",
-      "certificate": "Compute the first eigencomponent by direct summation over all r coordinate-basis points, without reading d. Independently check zeta^r=1, zeta!=1, and the recovered eigencomponent against a direct coordinate evaluation.",
-      "extractor": "Solve zeta^d in F_ell by exact baby-step/giant-step, then accept d only if [d]G equals the supplied Q coordinates. This is explicitly generic cyclic-group diagonalization plus a generic DLP control, never a new solver candidate."
+      "certificate": "Compute the first eigencomponent by direct summation over all r coordinate-basis points, without reading fixture d. Check zeta^r=1, zeta!=1, and cross-check the component using the full public orbit/log table. That table directly exposes the target orbit/scalar before BSGS, so this is not a coordinate-specific extractor.",
+      "extractor": "Solve zeta^d in F_ell by exact baby-step/giant-step, then accept d only if [d]G equals the supplied Q coordinates. This is explicitly generic cyclic-group diagonalization plus a generic DLP control, never a new solver candidate. Disclose the direct public-table lookup before BSGS."
     }
   ],
   "nulls": {
     "wrong_d": "For every recovered d, test d+1 modulo r, mapped into 1..r-1. The coordinate-only [candidate]G=Q certificate must reject it.",
-    "random_permutation": "Each frozen Fisher-Yates permutation must be rejected by the exact translation certificate; spectral extraction is refused when that certificate fails."
+    "random_permutation": "Each frozen Fisher-Yates permutation must be passed to the fallible extraction interface. The interface recomputes exact translation-by-G and must return an error before spectral extraction."
   },
   "work_accounting": {
     "unit": "one affine group addition, scalar-multiplication group operation, coordinate-basis evaluation, coordinate-order/binary-search comparison, field multiplication/division or primality trial in exact arithmetic, rank zero test, dense table write, or hash/seen-table read/write",
@@ -68,7 +75,7 @@
     "rho_comparison": "Report charged_total / floor(sqrt(r)) as a scale diagnostic. No measured Pollard-rho wall-time or speedup claim is made."
   },
   "decision": {
-    "escalate": "All exact action certificates and independent replay pass; every frozen target is recovered and coordinate-verified; every wrong-d and random-permutation null is rejected; and a complete coordinate-structure path satisfies charged_total^2 < r.",
+    "escalate": "All exact action certificates and same-implementation deterministic reproduction pass; every frozen target is recovered and coordinate-verified; every wrong-d and random-permutation null is rejected through actual arithmetic/fallible interfaces; and a complete coordinate-structure path satisfies charged_total^2 < r. Independent verification remains a separate review obligation.",
     "kill": "Kill any arm requiring full rank, full r-cost construction/evaluation, or generic spectral work at or above the threshold. A negative toy result closes only these tested representations and does not prove a universal lower bound."
   },
   "predictions": [
@@ -76,10 +83,12 @@
     "The on-the-fly affine formula is compact per entry but its exact full-basis certificate and spectral recovery cost at least r work, so no path satisfies charged_total^2 < r.",
     "Wrong-d certificates and both random-permutation nulls are rejected."
   ],
-  "replay": "Run the frozen panel, then invoke translation-compression-replay on the emitted JSON. Replay rebuilds only from public coordinates and frozen manifests and requires canonical mathematical JSON equality.",
+  "replay": "Run the frozen panel, then invoke translation-compression-replay on the emitted JSON. Replay rebuilds only from public coordinates and frozen manifests with the same Rust implementation and requires canonical mathematical JSON equality. This is deterministic reproduction, not an independent verifier.",
   "artifact_paths": {
     "raw": "research/translation_compression_20261223/evidence/panel.json",
     "replay": "research/translation_compression_20261223/evidence/replay.json",
+    "corrected_raw": "research/translation_compression_20261223/evidence/panel.corrected.json",
+    "corrected_replay": "research/translation_compression_20261223/evidence/replay.corrected.json",
     "report": "research/translation_compression_20261223/README.md",
     "diagram": "research/translation_compression_20261223/translation-compression.svg",
     "pdf": "research/translation_compression_20261223/translation-compression.pdf"
