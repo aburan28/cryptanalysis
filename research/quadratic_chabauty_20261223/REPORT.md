@@ -105,7 +105,8 @@ frozen-panel artifacts, with zero problems. `[pcc:unverified]`
 The full-crate `cargo fmt --all -- --check` is red on inherited formatting outside the new code;
 the new module and appended code are rustfmt-clean. `tools/prepush_research_gate.py --base origin/main` passes.
 PCC ledger verification is blocked by the inherited `pcc/keyring.json` difference from `origin/main`, unchanged
-here. GitHub Actions failures on the protocol head are budget refusals with no job steps. `[pcc:unverified]`
+here. GitHub Actions failures on the final head are budget refusals with no job steps, including
+`custody-and-rust`, both research gates, and PCC controls. `[pcc:unverified]`
 
 `docs/ACTIVE.md` remains untouched: the assignment reserves it to T-948 and Conductor reports T-952 holding it.
 `docs/session-logs/2026-12-22.md` is exclusively held by T-955 and also remains untouched. Those tracking blockers
