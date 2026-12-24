@@ -466,7 +466,6 @@ fn split_graph_fresh_and_verify_cli_expose_frozen_contracts() {
         .success());
 }
 
-
 #[test]
 fn relation_local_decoder_runs_frozen_controls_through_the_cli() {
     let protocol = concat!(
@@ -502,4 +501,53 @@ fn relation_local_decoder_runs_frozen_controls_through_the_cli() {
         report["rows"].as_u64().unwrap()
     );
     std::fs::remove_file(output).expect("remove temporary JSONL");
+}
+
+#[test]
+fn relation_local_v2_certificates_replay_from_emitted_jsonl() {
+    let protocol = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../research/relation_local_decoder_20261223/PROTOCOL-V2.md"
+    );
+    let seeds = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../research/relation_local_decoder_20261223/seeds-v2.json"
+    );
+    let suffix = format!("{}-{:?}", std::process::id(), std::thread::current().id());
+    let output = std::env::temp_dir().join(format!("rld-v2-{suffix}.jsonl"));
+    let replay = std::env::temp_dir().join(format!("rld-replay-v2-{suffix}.jsonl"));
+    let revision = "0000000000000000000000000000000000000001";
+    let generated = run_json(&[
+        "relation-local-decoder-v2",
+        "--protocol",
+        protocol,
+        "--seeds",
+        seeds,
+        "--output",
+        output.to_str().unwrap(),
+        "--source-revision",
+        revision,
+    ]);
+    assert_eq!(generated["rows"], 85);
+    assert_eq!(generated["certificates"], 85);
+    let replayed = run_json(&[
+        "relation-local-replay",
+        "--input",
+        output.to_str().unwrap(),
+        "--output",
+        replay.to_str().unwrap(),
+        "--source-revision",
+        revision,
+    ]);
+    assert_eq!(replayed["rows"], 85);
+    assert_eq!(replayed["replayed"], 85);
+    let raw = std::fs::read_to_string(&replay).expect("replay JSONL");
+    for line in raw.lines() {
+        let row: serde_json::Value = serde_json::from_str(line).unwrap();
+        assert_eq!(row["ok"], true);
+        assert_eq!(row["replay_identity"]["source_revision"], revision);
+        assert_eq!(row["schema"], "rld.certificate-replay/v2");
+    }
+    std::fs::remove_file(output).unwrap();
+    std::fs::remove_file(replay).unwrap();
 }

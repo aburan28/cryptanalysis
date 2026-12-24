@@ -21,7 +21,12 @@ use crate::ecc::point::Point;
 pub const PROTOCOL_SHA256: &str =
     "37043f73d06ef0ed3c09b4ac95f191b80897b8eefd708acac3d7a8e5edce3460";
 pub const SEEDS_SHA256: &str = "117b6549bced15699556a5d637b0e2bf26dddfe62460525b9a219a13349d7096";
+pub const PROTOCOL_V2_SHA256: &str =
+    "b3b46a7af3581110e7590c3f3f4012079c82440f721a3ee3bc3074d6afa58601";
+pub const SEEDS_V2_SHA256: &str =
+    "73e204ffcddb024b4dff3ef339ff48dae342feec0f64b58081ed1ecd6d34a283";
 const STUDY_ID: &str = "RLD-20261223-v1";
+const EVIDENCE_STUDY_ID: &str = "RLD-20261223-v2";
 const DIAGNOSTIC_P: [u64; 6] = [3, 5, 7, 11, 19, 31];
 const ESCALATION_P: [u64; 3] = [47, 71, 107];
 const SYNTHETIC_R: [u64; 4] = [17, 31, 61, 127];
@@ -109,15 +114,58 @@ pub struct QueryRecord {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Certificate {
-    pub instance: ToyInstance,
-    pub target: PublicPoint,
+pub struct EvidenceIdentity {
+    pub schema: String,
+    pub study_id: String,
+    pub source_revision: String,
+    pub protocol_sha256: String,
+    pub seeds_sha256: String,
+    pub exact_command: String,
+}
+
+impl EvidenceIdentity {
+    fn test() -> Self {
+        Self {
+            schema: "rld.evidence-identity/v2".into(),
+            study_id: EVIDENCE_STUDY_ID.into(),
+            source_revision: "0000000000000000000000000000000000000001".into(),
+            protocol_sha256: PROTOCOL_V2_SHA256.into(),
+            seeds_sha256: SEEDS_V2_SHA256.into(),
+            exact_command: "library test fixture".into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SyntheticFixture {
+    pub modulus: u64,
+    pub target_symbol: u64,
     pub polynomial: Vec<u64>,
+    pub scalar: u64,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ReplayCertificate {
+    pub schema: String,
+    pub identity: EvidenceIdentity,
+    pub case_id: String,
+    pub arm: String,
+    pub replicate: u64,
+    pub instance: Option<ToyInstance>,
+    pub target: Option<PublicPoint>,
+    pub response_target: Option<PublicPoint>,
+    pub polynomial: Option<Vec<u64>>,
     pub transcript: Vec<QueryRecord>,
     pub roots_at_target: Vec<u64>,
     pub roots_shifted: Vec<u64>,
-    pub scalar: u64,
-    pub affine_replay: bool,
+    pub scalar: Option<u64>,
+    pub reason: String,
+    pub charged: Cost,
+    pub charged_units: u64,
+    pub fixture_scalar_muls: u64,
+    pub permutation: Option<Vec<u64>>,
+    pub enumeration: Option<Vec<u64>>,
+    pub synthetic: Option<SyntheticFixture>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -132,7 +180,9 @@ pub struct Gate {
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ExperimentRow {
+    pub schema: String,
     pub study_id: String,
+    pub identity: EvidenceIdentity,
     pub case_id: String,
     pub arm: String,
     pub replicate: u64,
@@ -149,15 +199,25 @@ pub struct ExperimentRow {
     pub total_units: u64,
     pub direct_join_units: Option<u64>,
     pub gate: Option<Gate>,
-    pub certificate: Option<Certificate>,
+    pub certificate: Option<ReplayCertificate>,
     pub fixture_scalar_muls: u64,
     pub full_enumeration_reference: bool,
+    #[serde(skip_serializing, skip_deserializing)]
+    response_target: Option<PublicPoint>,
+    #[serde(skip_serializing, skip_deserializing)]
+    permutation: Option<Vec<u64>>,
+    #[serde(skip_serializing, skip_deserializing)]
+    enumeration: Option<Vec<u64>>,
+    #[serde(skip_serializing, skip_deserializing)]
+    synthetic: Option<SyntheticFixture>,
 }
 
 impl ExperimentRow {
     fn new(case_id: String, arm: &str, replicate: u64) -> Self {
         Self {
+            schema: "rld.experiment-row/v1".into(),
             study_id: STUDY_ID.into(),
+            identity: EvidenceIdentity::test(),
             case_id,
             arm: arm.into(),
             replicate,
@@ -177,11 +237,46 @@ impl ExperimentRow {
             certificate: None,
             fixture_scalar_muls: 0,
             full_enumeration_reference: false,
+            response_target: None,
+            permutation: None,
+            enumeration: None,
+            synthetic: None,
+        }
+    }
+
+    fn set_identity(&mut self, identity: &EvidenceIdentity) {
+        self.schema = "rld.experiment-row/v2".into();
+        self.study_id = identity.study_id.clone();
+        self.identity = identity.clone();
+        if let Some(certificate) = &mut self.certificate {
+            certificate.identity = identity.clone();
         }
     }
 
     fn finish(mut self) -> Self {
         self.total_units = self.cost.total_units();
+        self.certificate = Some(ReplayCertificate {
+            schema: "rld.replay-certificate/v2".into(),
+            identity: self.identity.clone(),
+            case_id: self.case_id.clone(),
+            arm: self.arm.clone(),
+            replicate: self.replicate,
+            instance: self.instance.clone(),
+            target: self.target,
+            response_target: self.response_target,
+            polynomial: self.polynomial.clone(),
+            transcript: self.transcript.clone(),
+            roots_at_target: self.roots_at_target.clone(),
+            roots_shifted: self.roots_shifted.clone(),
+            scalar: self.scalar,
+            reason: self.status.clone(),
+            charged: self.cost.clone(),
+            charged_units: self.total_units,
+            fixture_scalar_muls: self.fixture_scalar_muls,
+            permutation: self.permutation.clone(),
+            enumeration: self.enumeration.clone(),
+            synthetic: self.synthetic.clone(),
+        });
         self
     }
 }
@@ -502,11 +597,12 @@ fn encode_big_point(point: &Point, infinity_symbol: u64) -> u64 {
         .unwrap_or(infinity_symbol)
 }
 
-fn recover_actual(
+fn recover_actual_with_response(
     instance: &ToyInstance,
     target: PublicPoint,
-    wrong_d_null: bool,
+    response_target: Option<PublicPoint>,
 ) -> ExperimentRow {
+    let wrong_d_null = response_target.is_some();
     let arm = if wrong_d_null {
         "wrong_d_null"
     } else {
@@ -516,12 +612,8 @@ fn recover_actual(
     row.instance = Some(instance.clone());
     row.target = Some(target);
     row.fixture_scalar_muls = if wrong_d_null { 2 } else { 1 };
-    let wrong_target = if wrong_d_null {
-        let scalar = if target == instance.g { 2 } else { 1 };
-        affine_mul_raw(instance, instance.g, scalar).expect("nonzero wrong-d target")
-    } else {
-        target
-    };
+    let wrong_target = response_target.unwrap_or(target);
+    row.response_target = Some(wrong_target);
     let attempt = recover_word(instance.r, target.x, |a, b, cost| {
         actual_query(instance, &wrong_target, a, b, cost)
     });
@@ -549,16 +641,6 @@ fn recover_actual(
             } else {
                 "exact".into()
             };
-            row.certificate = Some(Certificate {
-                instance: instance.clone(),
-                target,
-                polynomial: attempt.polynomial.clone().unwrap_or_default(),
-                transcript: attempt.transcript.clone(),
-                roots_at_target: attempt.roots_at_target.clone(),
-                roots_shifted: attempt.roots_shifted.clone(),
-                scalar: *scalar,
-                affine_replay: true,
-            });
             row.cost.add_assign(&replay_cost);
             return row.finish();
         }
@@ -574,6 +656,20 @@ fn recover_actual(
     row.finish()
 }
 
+fn recover_actual(
+    instance: &ToyInstance,
+    target: PublicPoint,
+    wrong_d_null: bool,
+) -> ExperimentRow {
+    let response_target = if wrong_d_null {
+        let scalar = if target == instance.g { 2 } else { 1 };
+        Some(affine_mul_raw(instance, instance.g, scalar).expect("nonzero wrong-d target"))
+    } else {
+        None
+    };
+    recover_actual_with_response(instance, target, response_target)
+}
+
 fn direct_join(instance: &ToyInstance, target: PublicPoint) -> ExperimentRow {
     let mut row = ExperimentRow::new(format!("p{}", instance.p), "direct_join", 0);
     row.instance = Some(instance.clone());
@@ -583,14 +679,17 @@ fn direct_join(instance: &ToyInstance, target: PublicPoint) -> ExperimentRow {
     let curve = instance.curve_params();
     let g = curve.generator();
     let mut join: HashMap<u64, Vec<u64>> = HashMap::new();
+    let mut enumeration = Vec::with_capacity(instance.r as usize);
     for scalar in 0..instance.r {
         row.cost.scalar_muls += 1;
         let point = g.scalar_mul(&BigUint::from(scalar), &curve.a_fe());
+        enumeration.push(encode_big_point(&point, instance.p));
         row.cost.list_operations += 1;
-        join.entry(encode_big_point(&point, instance.p))
+        join.entry(enumeration[scalar as usize])
             .or_default()
             .push(scalar);
     }
+    row.enumeration = Some(enumeration);
     row.cost.list_operations += 1;
     let candidates = join.get(&target.x).cloned().unwrap_or_default();
     row.cost.list_operations += candidates.len() as u64;
@@ -704,6 +803,12 @@ fn planted_positive(r: u64, replicate: u64, master: &[u8; 32]) -> ExperimentRow 
     let d = 1 + derive_u64(master, &case_id, "planted-d", replicate) % (r - 1);
     let planted = vec![c0, 0, c2];
     let target_symbol = eval_poly(&planted, d, r, &mut Cost::default());
+    row.synthetic = Some(SyntheticFixture {
+        modulus: r,
+        target_symbol,
+        polynomial: planted.clone(),
+        scalar: d,
+    });
     let attempt = recover_word(r, target_symbol, |a, b, cost| {
         let argument = add_mod(a, mul_mod(b, d, r, cost), r, cost);
         eval_poly(&planted, argument, r, cost)
@@ -765,6 +870,7 @@ fn permutation_null(
         );
         indices.swap(i as usize, j as usize);
     }
+    let permutation = indices.clone();
     let mut permuted: Vec<u64> = indices
         .into_iter()
         .map(|index| base[index as usize])
@@ -789,6 +895,7 @@ fn permutation_null(
     row.instance = Some(instance.clone());
     row.target = Some(target);
     row.fixture_scalar_muls = instance.r + 1;
+    row.permutation = Some(permutation);
     let attempt = recover_word(instance.r, target.x, |a, b, cost| {
         let argument = add_mod(a, mul_mod(b, d, instance.r, cost), instance.r, cost);
         permuted[argument as usize]
@@ -831,7 +938,7 @@ fn actual_case(
     let case_id = format!("p{}", instance.p);
     let d = 1 + derive_u64(master, &case_id, "target-d", replicate) % (instance.r - 1);
     let target = affine_mul_raw(instance, instance.g, d).expect("nonzero target");
-    let mut candidate = recover_actual(instance, target, false);
+    let mut candidate = recover_actual_with_response(instance, target, None);
     candidate.replicate = replicate;
     let mut direct = direct_join(instance, target);
     direct.replicate = replicate;
@@ -849,10 +956,36 @@ fn actual_case(
         no_candidate_enumeration: true,
         below_gate: below,
     });
-    let mut wrong = recover_actual(instance, target, true);
+    let mut draw_index = 0;
+    let wrong_d = loop {
+        let delta = 1 + bounded_u64(
+            master,
+            &case_id,
+            "wrong-d-delta",
+            replicate,
+            instance.r - 1,
+            draw_index,
+        );
+        let wrong_d = (d + delta) % instance.r;
+        if wrong_d != 0 {
+            break wrong_d;
+        }
+        draw_index += 1;
+    };
+    let wrong_target =
+        affine_mul_raw(instance, instance.g, wrong_d).expect("nonzero wrong-d target");
+    let mut wrong = recover_actual_with_response(instance, target, Some(wrong_target));
     wrong.replicate = replicate;
     let permutation = permutation_null(instance, target, d, replicate, master);
-    (vec![candidate.finish(), direct, wrong, permutation], below)
+    (
+        vec![
+            candidate.finish(),
+            direct.finish(),
+            wrong.finish(),
+            permutation,
+        ],
+        below,
+    )
 }
 
 fn run_panel(panel: &[u64], master: &[u8; 32], rows: &mut Vec<ExperimentRow>) -> (bool, usize) {
@@ -1111,6 +1244,474 @@ fn bounded_u64(
     }
 }
 
+#[derive(Clone, Debug)]
+struct ReplayOutcome {
+    ok: bool,
+    message: String,
+    cost: Cost,
+}
+
+fn replay_group_transcript(
+    instance: &ToyInstance,
+    response_target: PublicPoint,
+    transcript: &[QueryRecord],
+    cost: &mut Cost,
+) -> bool {
+    let mut valid = true;
+    for record in transcript {
+        let left = if record.a == 0 {
+            None
+        } else {
+            affine_mul_counted(instance, instance.g, record.a, cost)
+        };
+        let right = if record.b == 0 {
+            None
+        } else {
+            affine_mul_counted(instance, response_target, record.b, cost)
+        };
+        let point = match (left, right) {
+            (None, None) => None,
+            (Some(point), None) | (None, Some(point)) => Some(point),
+            (Some(left), Some(right)) => {
+                cost.group_adds += 1;
+                affine_add_raw(instance, left, right)
+            }
+        };
+        valid &= point.map_or(instance.p, |point| point.x) == record.symbol;
+    }
+    valid
+}
+
+fn replay_degree_screen(certificate: &ReplayCertificate, cost: &mut Cost) -> bool {
+    let Some(instance) = &certificate.instance else {
+        return false;
+    };
+    let (Some(target), Some(response_target), Some(polynomial)) = (
+        certificate.target,
+        certificate.response_target,
+        certificate.polynomial.as_deref(),
+    ) else {
+        return false;
+    };
+    if certificate.scalar.is_some()
+        || certificate.reason != "high_degree_or_non_polynomial"
+        || certificate.transcript.len() != 4
+    {
+        return false;
+    }
+    let mut valid = charged_on_curve(instance, instance.g, cost)
+        && charged_on_curve(instance, target, cost)
+        && charged_on_curve(instance, response_target, cost);
+    valid &= affine_mul_counted(instance, instance.g, instance.r, cost).is_none();
+    valid &= replay_group_transcript(instance, response_target, &certificate.transcript, cost);
+    if certificate.arm == "wrong_d_null" {
+        valid &= target != response_target;
+    }
+    for (index, record) in certificate.transcript.iter().enumerate() {
+        valid &= record.a == index as u64 && record.b == 0;
+    }
+    let values = [
+        certificate.transcript[0].symbol,
+        certificate.transcript[1].symbol,
+        certificate.transcript[2].symbol,
+    ];
+    valid &= interpolate_012(values, instance.r, cost).as_deref() == Some(polynomial);
+    valid &= eval_poly(polynomial, 3, instance.r, cost) != certificate.transcript[3].symbol;
+    valid
+}
+
+fn replay_permutation(certificate: &ReplayCertificate, cost: &mut Cost) -> bool {
+    let (Some(instance), Some(target), Some(indices), Some(polynomial)) = (
+        &certificate.instance,
+        certificate.target,
+        certificate.permutation.as_deref(),
+        certificate.polynomial.as_deref(),
+    ) else {
+        return false;
+    };
+    if certificate.scalar.is_some()
+        || certificate.reason != "high_degree_or_non_polynomial"
+        || certificate.transcript.len() != 4
+        || indices.len() != instance.r as usize
+    {
+        return false;
+    }
+    let mut actual = Vec::with_capacity(instance.r as usize);
+    for scalar in 0..instance.r {
+        actual.push(
+            affine_mul_counted(instance, instance.g, scalar, cost)
+                .map_or(instance.p, |point| point.x),
+        );
+    }
+    let unique: BTreeSet<u64> = indices.iter().copied().collect();
+    cost.list_operations += indices.len() as u64;
+    let permuted: Vec<u64> = indices
+        .iter()
+        .map(|index| actual.get(*index as usize).copied().unwrap_or(instance.p))
+        .collect();
+    let mut valid = unique.len() == instance.r as usize
+        && indices.iter().all(|index| *index < instance.r)
+        && permuted != actual;
+    valid &= charged_on_curve(instance, target, cost);
+    for (index, record) in certificate.transcript.iter().enumerate() {
+        valid &= record.a == index as u64
+            && record.b == 0
+            && permuted.get(index) == Some(&record.symbol);
+    }
+    let values = [
+        certificate.transcript[0].symbol,
+        certificate.transcript[1].symbol,
+        certificate.transcript[2].symbol,
+    ];
+    valid &= interpolate_012(values, instance.r, cost).as_deref() == Some(polynomial);
+    valid &= eval_poly(polynomial, 3, instance.r, cost) != certificate.transcript[3].symbol;
+    valid
+}
+
+fn replay_direct(certificate: &ReplayCertificate, cost: &mut Cost) -> bool {
+    let (Some(instance), Some(target), Some(enumeration), Some(scalar)) = (
+        &certificate.instance,
+        certificate.target,
+        certificate.enumeration.as_deref(),
+        certificate.scalar,
+    ) else {
+        return false;
+    };
+    if certificate.reason != "exact"
+        || enumeration.len() != instance.r as usize
+        || scalar == 0
+        || scalar >= instance.r
+    {
+        return false;
+    }
+    let mut valid = true;
+    for (index, symbol) in enumeration.iter().enumerate() {
+        valid &= affine_mul_counted(instance, instance.g, index as u64, cost)
+            .map_or(instance.p, |point| point.x)
+            == *symbol;
+    }
+    valid &= enumeration[scalar as usize] == target.x;
+    valid &= enumeration[(instance.r - scalar) as usize % instance.r as usize] == target.x;
+    cost.list_operations += 2;
+    valid &= direct_replay(instance, target, scalar, cost);
+    valid
+}
+
+fn replay_synthetic(certificate: &ReplayCertificate, cost: &mut Cost) -> bool {
+    let (Some(fixture), Some(scalar), Some(polynomial)) = (
+        certificate.synthetic.as_ref(),
+        certificate.scalar,
+        certificate.polynomial.as_deref(),
+    ) else {
+        return false;
+    };
+    let r = fixture.modulus;
+    let mut valid = certificate.reason == "exact_synthetic"
+        && scalar == fixture.scalar
+        && polynomial == fixture.polynomial
+        && scalar != 0
+        && scalar < r;
+    valid &= eval_poly(&fixture.polynomial, fixture.scalar, r, cost) == fixture.target_symbol;
+    for record in &certificate.transcript {
+        let argument = add_mod(record.a, mul_mod(record.b, scalar, r, cost), r, cost);
+        valid &= eval_poly(polynomial, argument, r, cost) == record.symbol;
+    }
+    let mut at_target = polynomial.to_vec();
+    at_target[0] = sub_mod(at_target[0], fixture.target_symbol, r, cost);
+    let Some(roots_at_target) = linear_quadratic_roots(at_target, r, cost) else {
+        return false;
+    };
+    let Some(second) = certificate
+        .transcript
+        .iter()
+        .find(|record| record.a == 1 && record.b == 1)
+    else {
+        return false;
+    };
+    let c0 = add_mod(
+        add_mod(polynomial[0], polynomial[1], r, cost),
+        polynomial[2],
+        r,
+        cost,
+    );
+    let c1 = add_mod(polynomial[1], mul_mod(2, polynomial[2], r, cost), r, cost);
+    let shifted = vec![sub_mod(c0, second.symbol, r, cost), c1, polynomial[2]];
+    let Some(roots_shifted) = linear_quadratic_roots(shifted, r, cost) else {
+        return false;
+    };
+    valid &= roots_at_target == certificate.roots_at_target;
+    valid &= roots_shifted == certificate.roots_shifted;
+    cost.list_operations += 2;
+    valid &= roots_at_target.contains(&scalar) && roots_shifted.contains(&scalar);
+    valid
+}
+
+fn replay_certificate(certificate: &ReplayCertificate) -> ReplayOutcome {
+    let mut cost = Cost::default();
+    let (ok, message) = match certificate.arm.as_str() {
+        "actual_candidate" => {
+            if let Some(scalar) = certificate.scalar {
+                let ok = match (&certificate.instance, certificate.target) {
+                    (Some(instance), Some(target)) => group_replay(
+                        instance,
+                        target,
+                        certificate.polynomial.as_deref(),
+                        &certificate.transcript,
+                        &certificate.roots_at_target,
+                        &certificate.roots_shifted,
+                        scalar,
+                        &mut cost,
+                    ),
+                    _ => false,
+                };
+                (ok, "actual_certificate")
+            } else {
+                (
+                    replay_degree_screen(certificate, &mut cost),
+                    "actual_degree_screen",
+                )
+            }
+        }
+        "wrong_d_null" => (
+            replay_degree_screen(certificate, &mut cost),
+            "wrong_d_base_word_degree_screen",
+        ),
+        "random_permutation_null" => (
+            replay_permutation(certificate, &mut cost),
+            "permutation_base_word_degree_screen",
+        ),
+        "direct_join" => (
+            replay_direct(certificate, &mut cost),
+            "direct_join_certificate",
+        ),
+        "planted_positive" => (
+            replay_synthetic(certificate, &mut cost),
+            "synthetic_algebraic_certificate",
+        ),
+        "escalation_decision" => (
+            certificate.reason == "escalation_not_admitted"
+                && certificate.scalar.is_none()
+                && certificate.transcript.is_empty(),
+            "escalation_decision",
+        ),
+        _ => (false, "unsupported_arm"),
+    };
+    ReplayOutcome {
+        ok,
+        message: message.into(),
+        cost,
+    }
+}
+
+fn valid_revision(revision: &str) -> bool {
+    revision.len() == 40 && revision.bytes().all(|byte| byte.is_ascii_hexdigit())
+}
+
+fn write_new_jsonl<T: Serialize>(path: &PathBuf, values: &[T]) -> Result<(), String> {
+    let mut output = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(path)
+        .map_err(|e| format!("{}: {e}", path.display()))?;
+    for value in values {
+        serde_json::to_writer(&mut output, value).map_err(|e| e.to_string())?;
+        output.write_all(b"\n").map_err(|e| e.to_string())?;
+    }
+    output.sync_all().map_err(|e| e.to_string())
+}
+
+#[derive(Args, Debug)]
+pub struct RelationLocalDecoderV2CliArgs {
+    #[arg(long)]
+    pub protocol: PathBuf,
+    #[arg(long)]
+    pub seeds: PathBuf,
+    #[arg(long)]
+    pub output: PathBuf,
+    #[arg(long)]
+    pub source_revision: String,
+}
+
+pub fn run_v2_cli(args: &RelationLocalDecoderV2CliArgs) -> Result<Value, String> {
+    let protocol =
+        std::fs::read(&args.protocol).map_err(|e| format!("{}: {e}", args.protocol.display()))?;
+    let seeds = std::fs::read(&args.seeds).map_err(|e| format!("{}: {e}", args.seeds.display()))?;
+    if hex::encode(Sha256::digest(&protocol)) != PROTOCOL_V2_SHA256 {
+        return Err("protocol SHA-256 does not match RLD-20261223-v2".into());
+    }
+    if hex::encode(Sha256::digest(&seeds)) != SEEDS_V2_SHA256 {
+        return Err("seed manifest SHA-256 does not match RLD-20261223-v2".into());
+    }
+    if !valid_revision(&args.source_revision) {
+        return Err("source revision must be 40 hexadecimal characters".into());
+    }
+    let manifest: Value = serde_json::from_slice(&seeds).map_err(|e| e.to_string())?;
+    if manifest["study_id"] != EVIDENCE_STUDY_ID || manifest["replicate_ids"] != json!([0, 1, 2]) {
+        return Err("v2 seed manifest identity or replicate panel changed".into());
+    }
+    let master_bytes = hex::decode(
+        manifest["master_seed_hex"]
+            .as_str()
+            .ok_or("master_seed_hex must be a string")?,
+    )
+    .map_err(|e| e.to_string())?;
+    let master: [u8; 32] = master_bytes
+        .try_into()
+        .map_err(|_| "master seed must be 32 bytes")?;
+    let identity = EvidenceIdentity {
+        schema: "rld.evidence-identity/v2".into(),
+        study_id: EVIDENCE_STUDY_ID.into(),
+        source_revision: args.source_revision.clone(),
+        protocol_sha256: PROTOCOL_V2_SHA256.into(),
+        seeds_sha256: SEEDS_V2_SHA256.into(),
+        exact_command: format!(
+            "target/release/ca-icx relation-local-decoder-v2 --protocol {} --seeds {} --output {} --source-revision {} --json",
+            args.protocol.display(),
+            args.seeds.display(),
+            args.output.display(),
+            args.source_revision
+        ),
+    };
+    let mut rows = run_frozen(&master);
+    for row in &mut rows {
+        row.set_identity(&identity);
+    }
+    write_new_jsonl(&args.output, &rows)?;
+    let certificate_count = rows.iter().filter(|row| row.certificate.is_some()).count();
+    let control_failures = rows
+        .iter()
+        .filter(|row| row.status.starts_with("control_failure"))
+        .count();
+    let reference_failures = rows
+        .iter()
+        .filter(|row| row.arm == "direct_join" && !row.exact)
+        .count();
+    let planted_failures = rows
+        .iter()
+        .filter(|row| row.arm == "planted_positive" && !row.exact)
+        .count();
+    Ok(json!({
+        "schema_version": 2,
+        "operation": "relation_local_decoder_v2",
+        "status": if control_failures + reference_failures + planted_failures == 0 { "complete" } else { "checks_failed" },
+        "study_id": EVIDENCE_STUDY_ID,
+        "identity": identity,
+        "output": args.output,
+        "rows": rows.len(),
+        "certificates": certificate_count,
+        "exact_actual": rows.iter().filter(|row| row.arm == "actual_candidate" && row.exact).count(),
+        "control_failures": control_failures,
+        "reference_failures": reference_failures,
+        "planted_failures": planted_failures,
+        "claim_status": "pcc:unverified"
+    }))
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct CertificateReplayRow {
+    pub schema: String,
+    pub source_identity: EvidenceIdentity,
+    pub replay_identity: EvidenceIdentity,
+    pub case_id: String,
+    pub arm: String,
+    pub replicate: u64,
+    pub certificate_sha256: String,
+    pub ok: bool,
+    pub certificate_reason: String,
+    pub replay_result: String,
+    pub certificate_charged: Cost,
+    pub certificate_units: u64,
+    pub replay_cost: Cost,
+    pub replay_units: u64,
+}
+
+#[derive(Args, Debug)]
+pub struct RelationLocalReplayCliArgs {
+    /// Emitted v2 experiment JSONL containing certificates.
+    #[arg(long)]
+    pub input: PathBuf,
+    /// Fresh replay JSONL; never overwritten.
+    #[arg(long)]
+    pub output: PathBuf,
+    #[arg(long)]
+    pub source_revision: String,
+}
+
+pub fn run_replay_cli(args: &RelationLocalReplayCliArgs) -> Result<Value, String> {
+    if !valid_revision(&args.source_revision) {
+        return Err("source revision must be 40 hexadecimal characters".into());
+    }
+    let bytes = std::fs::read(&args.input).map_err(|e| format!("{}: {e}", args.input.display()))?;
+    let mut replay_rows = Vec::new();
+    for line in bytes
+        .split(|byte| *byte == b'\n')
+        .filter(|line| !line.is_empty())
+    {
+        let row: ExperimentRow = serde_json::from_slice(line).map_err(|e| e.to_string())?;
+        let certificate = row
+            .certificate
+            .as_ref()
+            .ok_or("every v2 input row must contain a certificate")?;
+        let outcome = replay_certificate(certificate);
+        let binding_ok = row.schema == "rld.experiment-row/v2"
+            && row.identity == certificate.identity
+            && row.arm == certificate.arm
+            && row.case_id == certificate.case_id
+            && row.replicate == certificate.replicate
+            && row.cost == certificate.charged
+            && row.total_units == certificate.charged_units
+            && row.scalar == certificate.scalar
+            && row.status == certificate.reason;
+        let certificate_bytes = serde_json::to_vec(certificate).map_err(|e| e.to_string())?;
+        let replay_identity = EvidenceIdentity {
+            schema: "rld.evidence-identity/v2".into(),
+            study_id: EVIDENCE_STUDY_ID.into(),
+            source_revision: args.source_revision.clone(),
+            protocol_sha256: certificate.identity.protocol_sha256.clone(),
+            seeds_sha256: certificate.identity.seeds_sha256.clone(),
+            exact_command: format!(
+                "target/release/ca-icx relation-local-replay --input {} --output {} --source-revision {} --json",
+                args.input.display(),
+                args.output.display(),
+                args.source_revision
+            ),
+        };
+        replay_rows.push(CertificateReplayRow {
+            schema: "rld.certificate-replay/v2".into(),
+            source_identity: certificate.identity.clone(),
+            replay_identity,
+            case_id: row.case_id,
+            arm: row.arm,
+            replicate: row.replicate,
+            certificate_sha256: hex::encode(Sha256::digest(&certificate_bytes)),
+            ok: binding_ok && outcome.ok,
+            certificate_reason: certificate.reason.clone(),
+            replay_result: outcome.message,
+            certificate_charged: certificate.charged.clone(),
+            certificate_units: certificate.charged_units,
+            replay_cost: outcome.cost.clone(),
+            replay_units: outcome.cost.total_units(),
+        });
+    }
+    if replay_rows.is_empty() {
+        return Err("replay input has no rows".into());
+    }
+    write_new_jsonl(&args.output, &replay_rows)?;
+    let replayed = replay_rows.iter().filter(|row| row.ok).count();
+    Ok(json!({
+        "schema_version": 2,
+        "operation": "relation_local_certificate_replay",
+        "status": if replayed == replay_rows.len() { "complete" } else { "checks_failed" },
+        "study_id": EVIDENCE_STUDY_ID,
+        "source_revision": args.source_revision,
+        "input": args.input,
+        "output": args.output,
+        "rows": replay_rows.len(),
+        "replayed": replayed,
+        "claim_status": "pcc:unverified"
+    }))
+}
+
 #[derive(Args, Debug)]
 pub struct RelationLocalDecoderCliArgs {
     /// Frozen RLD-20261223-v1 protocol; its SHA-256 is pinned in the binary.
@@ -1322,7 +1923,7 @@ mod tests {
         let r = 17;
         let planted = vec![2, 0, 3];
         let d = 4;
-        let wrong_d = 9;
+        let wrong_d = 2;
         let target_symbol = eval_poly(&planted, d, r, &mut Cost::default());
         let attempt = recover_word(r, target_symbol, |a, b, cost| {
             let response_d = if b == 0 { d } else { wrong_d };
@@ -1332,6 +1933,7 @@ mod tests {
         assert_eq!(attempt.cost.queries, 6);
         assert!(!attempt.roots_at_target.is_empty());
         assert!(!attempt.roots_shifted.is_empty());
+        assert_eq!(attempt.candidates, vec![13]);
         for scalar in &attempt.candidates {
             assert!(!synthetic_replay(
                 &attempt,
@@ -1380,6 +1982,41 @@ mod tests {
             &mut Cost::default(),
         );
         assert!(!valid);
+    }
+
+    #[test]
+    fn every_emitted_certificate_replays_without_regenerating_fixtures() {
+        let identity = EvidenceIdentity::test();
+        let mut rows = run_frozen(&master());
+        for row in &mut rows {
+            row.set_identity(&identity);
+        }
+        for row in &rows {
+            let certificate = row.certificate.as_ref().expect("certificate");
+            assert_eq!(row.replicate, certificate.replicate);
+            assert_eq!(row.cost, certificate.charged);
+            assert_eq!(row.total_units, certificate.charged_units);
+            assert!(
+                replay_certificate(certificate).ok,
+                "{} {}: {:?}",
+                row.arm,
+                row.case_id,
+                certificate
+            );
+        }
+        let direct = rows.iter().find(|row| row.arm == "direct_join").unwrap();
+        let mut tampered = direct.certificate.clone().unwrap();
+        tampered.scalar =
+            Some((tampered.scalar.unwrap() % tampered.instance.as_ref().unwrap().r) + 1);
+        assert!(!replay_certificate(&tampered).ok);
+        let synthetic = rows
+            .iter()
+            .find(|row| row.arm == "planted_positive")
+            .unwrap();
+        let mut tampered = synthetic.certificate.clone().unwrap();
+        tampered.transcript[0].symbol =
+            (tampered.transcript[0].symbol + 1) % tampered.synthetic.as_ref().unwrap().modulus;
+        assert!(!replay_certificate(&tampered).ok);
     }
 
     #[test]
