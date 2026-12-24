@@ -208,6 +208,21 @@ def centered(z, p, io):
     return z-p
 
 
+def unique_noninverse(found,p,n):
+    base,representations=[],[]
+    used=set()
+    collisions=0
+    for _,v,_,u,w,P in found:
+        if P in used or neg(P,p) in used:
+            collisions+=1
+            continue
+        used.add(P)
+        if len(base)<n:
+            base.append(P)
+            representations.append((u,v,w))
+    return base,representations,collisions
+
+
 def setup(p, a, b, r):
     assert a and b and (4*a*a*a+27*b*b)%p
     assert count_points(p,a,b) == r and r != p
@@ -252,17 +267,7 @@ def setup(p, a, b, r):
             assert op.sq(P[1]) == rhs(op,P[0],a,b)
             found.append((0 if v>1 else 1,v,abs(u),u,w,P))
     found.sort(key=lambda row:row[:5])
-    base, representations = [], []
-    used = set()
-    collisions = 0
-    for _,v,_,u,w,P in found:
-        if P in used or neg(P,p) in used:
-            collisions += 1
-            continue
-        used.add(P)
-        if len(base) < n:
-            base.append(P)
-            representations.append((u,v,w))
+    base,representations,collisions=unique_noninverse(found,p,n)
     return base, powers, {'target_n':n,'actual_b':len(base),'D':D,'U':U,'W':W,
                           'candidates_checked':checked,'accepted_rational':len(found),
                           'reduction_collisions':collisions,
@@ -358,15 +363,185 @@ def development(p,a,b,r,out):
             'first_miss':first_miss,'first_false_pass':first_false_pass}
 
 
+def rho_neg(op, fr, G, Q, a_curve, r, seed):
+    rng = random.Random(seed)
+    jumps = []
+    for _ in range(16):
+        u, v = rng.randrange(r), rng.randrange(r)
+        jumps.append((op.point_add(op.scalar(G,u,a_curve), op.scalar(Q,v,a_curve),a_curve),u,v))
+
+    def canonical(state):
+        P, u, v = state
+        if P is not O and P[1] > op.p - P[1]:
+            return (P[0],op.sub(0,P[1])),fr.sub(0,u),fr.sub(0,v)
+        return state
+
+    def step(state):
+        P,u,v = state
+        bucket = 0 if P is O else (P[0]+3*P[1]) % len(jumps)
+        J,ju,jv = jumps[bucket]
+        return canonical((op.point_add(P,J,a_curve),fr.add(u,ju),fr.add(v,jv)))
+
+    for _ in range(30):
+        u,v = rng.randrange(r),rng.randrange(r)
+        start = canonical((op.point_add(op.scalar(G,u,a_curve),op.scalar(Q,v,a_curve),a_curve),u,v))
+        slow,fast = step(start),step(step(start))
+        for _ in range(4*r):
+            if slow[0] == fast[0]:
+                den = fr.sub(fast[2],slow[2])
+                if den:
+                    k = fr.mul(fr.sub(slow[1],fast[1]),fr.inv(den))
+                    if op.scalar(G,k,a_curve) == Q:
+                        return k
+                break
+            slow,fast = step(slow),step(step(fast))
+    raise RuntimeError('neg rho restart cap')
+
+
+def rho_plain(op, fr, G, Q, a_curve, r, seed):
+    rng = random.Random(seed)
+
+    def step(state):
+        P,u,v = state
+        bucket = 0 if P is O else P[0] % 3
+        if bucket == 0:
+            return op.point_add(P,G,a_curve),fr.add(u,1),v
+        if bucket == 1:
+            return op.point_add(P,Q,a_curve),u,fr.add(v,1)
+        return op.point_add(P,P,a_curve),fr.mul(2,u),fr.mul(2,v)
+
+    for _ in range(30):
+        u,v = rng.randrange(r),rng.randrange(r)
+        start = (op.point_add(op.scalar(G,u,a_curve),op.scalar(Q,v,a_curve),a_curve),u,v)
+        slow,fast = step(start),step(step(start))
+        for _ in range(4*r):
+            if slow[0] == fast[0]:
+                den = fr.sub(fast[2],slow[2])
+                if den:
+                    k = fr.mul(fr.sub(slow[1],fast[1]),fr.inv(den))
+                    if op.scalar(G,k,a_curve) == Q:
+                        return k
+                break
+            slow,fast = step(slow),step(step(fast))
+    raise RuntimeError('plain rho restart cap')
+
+
+
+def generator(op,a,b):
+    for x in range(op.p):
+        y=op.sqrt(rhs(op,x,a,b))
+        if y is not None:return x,min(y,op.p-y)
+    raise AssertionError('no finite generator')
+
+
+def cold_rho(fn,p,a,b,G,Q,r,label):
+    op,fr=Ops(p),Ops(r)
+    assert generator(op,a,b)==G
+    generator_cost=op.price()
+    for attempt in range(32):
+        try:
+            k=fn(op,fr,G,Q,a,r,child_seed(label)+attempt)
+            assert op.scalar(G,k,a)==Q
+            return {'log':k,'fp_ops':op.price(),
+                    'generator_fp_ops':generator_cost,'fr_ops':fr.price(),
+                    'counts':dict(op.c),'attempts':attempt+1}
+        except RuntimeError:
+            pass
+    raise RuntimeError('cold rho attempt cap')
+
+
+def witness_search(op,base,a,Q):
+    tested=0
+    for I in itertools.combinations(range(len(base)),6):
+        tested+=1
+        S=None
+        for j in I:S=op.point_add(S,base[j],a)
+        if S==Q:
+            V=None
+            for j in I:V=op.point_add(V,base[j],a)
+            assert V==Q
+            return I,tested
+    return None,tested
+
+
+def final(p,a,b,r,out,freeze):
+    base,powers,initial_setup=setup(p,a,b,r)
+    op_g=Ops(p)
+    G=generator(op_g,a,b)
+    assert op_g.scalar(G,r,a) is None
+    rng=random.Random(child_seed(f'target:{p}'))
+    forbidden=set(base)|{neg(P,p) for P in base}
+    select_op=Ops(p)
+    targets=[];rejected=0
+    while len(targets)<32:
+        x=rng.randrange(p)
+        y=select_op.sqrt(rhs(select_op,x,a,b))
+        if y is None:
+            rejected+=1;continue
+        y=min(y,p-y)
+        if rng.getrandbits(1):y=(-y)%p
+        Q=x,y
+        if Q in forbidden or Q in targets:
+            rejected+=1;continue
+        targets.append(Q)
+    frozen=[]
+    for Q in targets:
+        lift,fp,integer,_,_,den=lift_test(p,a,b,Q,powers,
+            initial_setup['D'],initial_setup['U'],initial_setup['W'])
+        # Integer fourth root is recomputed and charged in each cold setup below.
+        frozen.append({'Q':Q,'lift':lift,'flag':lift is not None,
+                       'test_fp_ops':fp,'test_int_ops':integer,
+                       'denominators_tested':den})
+    freeze.write(json.dumps({'p':p,'frozen':frozen},sort_keys=True)+'\n')
+    freeze.flush()
+    support=exact_support(p,a,base)
+    for i,row in enumerate(frozen):
+        Q=tuple(row['Q'])
+        fresh_base,fresh_powers,setup_cost=setup(p,a,b,r)
+        assert fresh_base==base and fresh_powers==powers
+        assert row['flag']==(lift_test(p,a,b,Q,powers,setup_cost['D'],
+                                    setup_cost['U'],setup_cost['W'])[0] is not None)
+        search_op=Ops(p)
+        witness,tested=(witness_search(search_op,base,a,Q)
+                        if row['flag'] else (None,0))
+        truth=Q in support
+        assert bool(witness)==(truth and row['flag'])
+        plain=cold_rho(rho_plain,p,a,b,G,Q,r,f'plain:{p}:{i}')
+        negative=cold_rho(rho_neg,p,a,b,G,Q,r,f'neg:{p}:{i}')
+        assert plain['log']==negative['log']
+        candidate_fp=(setup_cost['fp_ops']+row['test_fp_ops']+
+                      search_op.price()+plain['fp_ops'])
+        candidate_int=setup_cost['int_ops']+row['test_int_ops']
+        out.write(json.dumps({'p':p,'index':i,**row,'truth':truth,
+                              'base_size':len(base),'witness':witness,
+                              'subsets_tested':tested,'search_fp_ops':search_op.price(),
+                              'setup_fp_ops':setup_cost['fp_ops'],
+                              'setup_int_ops':setup_cost['int_ops'],
+                              'candidate_cold_fp_ops':candidate_fp,
+                              'candidate_cold_int_ops':candidate_int,
+                              'candidate_cold_proxy_ops':candidate_fp+candidate_int,
+                              'plain_rho':plain,'neg_rho':negative},sort_keys=True)+'\n')
+    return {'p':p,'a':a,'b':b,'r':r,'target_count':len(targets),
+            'target_rejections':rejected,'target_selection_fp_ops':select_op.price(),
+            'base_size':len(base),'target_n':math.ceil(2.1*r**(1/6)),
+            'freeze_sha256':hashlib.sha256(json.dumps(frozen,sort_keys=True).encode()).hexdigest()}
+
+
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--stage',choices=('development',),required=True)
+    parser.add_argument('--stage',choices=('development','final'),required=True)
     parser.add_argument('--rows',required=True)
     parser.add_argument('--summary',required=True)
+    parser.add_argument('--freeze')
     args=parser.parse_args()
     summaries=[]
     with open(args.rows,'w') as out:
-        for p,a,b,r in DEV:summaries.append(development(p,a,b,r,out))
+        if args.stage=='development':
+            for p,a,b,r in DEV:summaries.append(development(p,a,b,r,out))
+        else:
+            assert args.freeze
+            with open(args.freeze,'w') as freeze:
+                for p,a,b,r in FINAL:summaries.append(final(p,a,b,r,out,freeze))
     with open(args.summary,'w') as out:
         json.dump({'stage':args.stage,'curves':summaries},out,indent=2,sort_keys=True)
         out.write('\n')
