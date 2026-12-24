@@ -174,6 +174,11 @@ struct Sha256Propagator {
     /// Compression step dependencies (each copy).
     step_deps: Vec<StepDep>,
 
+    /// Word → step dep indices that the word participates in.
+    word_to_step: Vec<Vec<usize>>,
+    /// Word → expansion dep indices that the word participates in.
+    word_to_exp: Vec<Vec<usize>>,
+
     /// Queue of propagations: (literal_to_propagate, reason_clause).
     prop_queue: VecDeque<(i32, Vec<i32>)>,
 
@@ -212,12 +217,32 @@ impl Sha256Propagator {
                 }
             }
         }
+        let n_words = words.len();
+        let mut word_to_step = vec![Vec::new(); n_words];
+        for (si, sd) in step_deps.iter().enumerate() {
+            for opt in &sd.a_in {
+                if let Some(wid) = opt { word_to_step[*wid as usize].push(si); }
+            }
+            for opt in &sd.e_in {
+                if let Some(wid) = opt { word_to_step[*wid as usize].push(si); }
+            }
+            word_to_step[sd.w_in as usize].push(si);
+        }
+        let mut word_to_exp = vec![Vec::new(); n_words];
+        for (ei, ed) in expansions.iter().enumerate() {
+            word_to_exp[ed.w_tm2 as usize].push(ei);
+            word_to_exp[ed.w_tm7 as usize].push(ei);
+            word_to_exp[ed.w_tm15 as usize].push(ei);
+            word_to_exp[ed.w_tm16 as usize].push(ei);
+        }
         Self {
             var_map,
             words,
             additions,
             expansions,
             step_deps,
+            word_to_step,
+            word_to_exp,
             prop_queue: VecDeque::new(),
             current_reason: Vec::new(),
             reason_idx: 0,
@@ -232,11 +257,13 @@ impl Sha256Propagator {
         }
     }
 
-    /// Check compression step dependencies.
-    fn check_steps(&mut self) {
+    /// Check step deps involving a specific word.
+    fn check_steps_for(&mut self, wid: u32) {
         let k = sha256_trail_cnf::K;
+        let indices: Vec<usize> = self.word_to_step[wid as usize].clone();
         let mut actions: Vec<(u8, u32, u32, Vec<u32>)> = Vec::new();
-        for dep in &self.step_deps {
+        for &si in &indices {
+            let dep = &self.step_deps[si];
             // Collect the 8 state inputs
             let mut state = [0u32; 8]; // a,b,c,d,e,f,g,h
             let mut all_known = true;
@@ -316,10 +343,12 @@ impl Sha256Propagator {
         }
     }
 
-    /// Check schedule expansion dependencies.
-    fn check_expansions(&mut self) {
+    /// Check expansion deps involving a specific word.
+    fn check_expansions_for(&mut self, wid: u32) {
+        let indices: Vec<usize> = self.word_to_exp[wid as usize].clone();
         let mut actions: Vec<(u8, u32, u32, [u32; 4])> = Vec::new();
-        for dep in &self.expansions {
+        for &ei in &indices {
+            let dep = &self.expansions[ei];
             let v_tm2 = self.words[dep.w_tm2 as usize].value();
             let v_tm7 = self.words[dep.w_tm7 as usize].value();
             let v_tm15 = self.words[dep.w_tm15 as usize].value();
@@ -495,6 +524,7 @@ impl ExternalPropagator for Sha256Propagator {
     }
 
     fn notify_assignment(&mut self, lits: &[i32]) {
+        let mut completed_words: Vec<u32> = Vec::new();
         for &lit in lits {
             let var = lit.unsigned_abs() as usize;
             if var >= self.var_map.len() {
@@ -506,12 +536,16 @@ impl ExternalPropagator for Sha256Propagator {
                 if self.current_level < self.trail.len() {
                     self.trail[self.current_level].push((info.word_id, info.bit));
                 }
+                if self.words[info.word_id as usize].is_complete() {
+                    completed_words.push(info.word_id);
+                }
             }
         }
-        // Check for propagation opportunities
-        self.check_steps();
-        self.check_expansions();
-        self.check_additions();
+        // Only check deps involving words that just completed
+        for wid in &completed_words {
+            self.check_steps_for(*wid);
+            self.check_expansions_for(*wid);
+        }
     }
 
     fn notify_new_decision_level(&mut self) {
