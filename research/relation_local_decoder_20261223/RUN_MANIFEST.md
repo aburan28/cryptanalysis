@@ -74,3 +74,17 @@ The CLI refuses changed protocol/seed hashes and existing output paths. Raw JSON
 ## Resume and storage
 
 Authorized Git checkpoint route: `CHECKPOINT_TRANSPORT=git scripts/checkpoint.sh push`, remote ref `refs/heads/checkpoints/cryptanalysis/research__relation-local-decoder-20261223`. No checkpoint bypass was used. `.resume/RESUME.md` carries live task state. The artifact-store status showed no configured remote; no large data file will be committed without the required manifest.
+
+## Additive v2 evidence and certificate replay
+
+- V2 executable source: `f757300f96cbbbcf2fd1b9cbd923073123e14c13`; protocol SHA-256 `b3b46a7af3581110e7590c3f3f4012079c82440f721a3ee3bc3074d6afa58601`; seeds SHA-256 `73e204ffcddb024b4dff3ef339ff48dae342feec0f64b58081ed1ecd6d34a283`.
+- `results-v2.jsonl`: 85 `rld.experiment-row/v2` rows, 85 certificates, raw SHA-256 `89467104235254a596361481261aaca1785920a45d8c09f5dd0f3953f9a45a45`; deterministic `results-v2.jsonl.gz` is 5,862 bytes.
+- `certificate-replay-v2.jsonl`: 85/85 certificates replay successfully from emitted rows with original/replay ledgers and source identities, raw SHA-256 `40da5a51af2722df43c93ae75ddcb5ee4f142636b60c7556c3c3af2be4250c63`; deterministic `certificate-replay-v2.jsonl.gz` is 6,113 bytes.
+- Initial v2 raw hashes remain `aed0c367ab6ce912f2dd2ed623ca825e5d1e3007ef79383a13e541f87fe3a3a5` (generation) and `9f43832a50098baedb23197a890f81f4e5920563acac3256fab702883946a760` (replay), retained as the two `*-initial.jsonl.gz` files. Their decompressed hashes were checked before redundant raw copies were removed.
+- Final release units: 10/10 passed in 12m01s. Final binary build passed in 18m11s, including prior queue time. Final CLI generation/replay integration passed in 18m12s, including queue time. Final strict Clippy has 42 pre-existing errors and no decoder diagnostics.
+- Raw logs: `logs/release-unit-v2-final.log`, `logs/release-build-v2-final.log`, `logs/cli-replay-v2-final.log`, `logs/cli-generate-v2-final.log`, `logs/certificate-replay-v2-final.log`, plus all initial/v1 logs. The initial v2 compile failure and cancelled stale builds are retained as `logs/v2-compile-initial-failure.log` and `logs/v2-cancelled-*.log`; the retained final logs include their complete actual commands.
+- The final replay consumed `results-v2.jsonl`; it did not invoke `run_frozen` or regenerate fixtures. Negative certificates carry reasons and no recovered scalar. The six unique actual transcripts and base-screen-only null scope are recorded in `REPORT.md`.
+
+Exact final commands are embedded in every v2 row and replay row. All v2 outcomes are `[pcc:unverified]` and the mathematical decision is unchanged.
+
+The current report PDF, including v2 provenance/replay and the diagram, is five pages and 48,381 bytes. This supersedes the 46,270-byte reviewed-v1 size; the earlier 46,203-byte note was stale bookkeeping.

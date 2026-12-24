@@ -30,7 +30,7 @@ def main():
     expected_admission = bool(gate_rows) and all(row["gate"] and row["gate"]["below_gate"] for row in gate_rows)
     summary = {
         "schema": "rld.summary/v1",
-        "study_id": "RLD-20261223-v1",
+        "study_id": rows[0]["study_id"] if rows else "RLD-20261223-v1",
         "claim_status": "pcc:unverified",
         "rows": len(rows),
         "by_arm": dict(sorted(by_arm.items())),
