@@ -1,6 +1,7 @@
 {
  "schema": "artifacts.manifest/v1",
  "files": {
-  "REPORT.pdf": {"sha256": "4656622ae8826b7894762a4dd157e3e5b7f37dd5f3fa58900ce4e5057d7a5b67", "bytes": 105683, "store": "gcs"}
+  "REPORT.pdf": {"sha256": "4656622ae8826b7894762a4dd157e3e5b7f37dd5f3fa58900ce4e5057d7a5b67", "bytes": 105683, "store": "gcs"},
+  "python_invalid_results.jsonl": {"sha256": "a68169ce092e1d4ec65607fb689b73c20f941dfcc6ba9671d2937bbec9fd8549", "bytes": 219735, "store": "gcs"}
  }
 }
