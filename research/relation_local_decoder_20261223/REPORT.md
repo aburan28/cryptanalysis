@@ -34,11 +34,11 @@ The real `ca-icx relation-local-decoder` command emitted 85 rows, then a second 
 - **Actual candidates:** 0/18 exact; all 18 stopped at the first held-out point with `high_degree_or_non_polynomial`.
 - **Direct join:** 18/18 exact with independent group replay.
 - **Planted quadratic positives:** 12/12 exact with six queries, and all passed the synthetic query/work gate.
-- **Wrong-`d` and random-permutation nulls:** all 36 frozen null rows rejected; no wrong scalar was accepted.
+- **Wrong-`d` and random-permutation nulls:** all 36 frozen null rows rejected at the first held-out base-word degree screen; no wrong scalar was accepted. These rows contain no `F(1,1)` target-dependent query and provide no target-dependent null coverage.
 - **Escalation:** `escalation_not_admitted`; the larger panel did not run.
 - **Protocol checks:** no candidate enumeration, no query-cap violation, no direct-join failure and no planted-control failure.
 
-Each actual rejection used four queries and cost 481 units. The direct-join work grew with group order:
+Each actual rejection used four queries and cost 481 units. The 18 actual rows comprise six unique target-independent curve/base-word transcripts, each repeated across three targets; they are not 18 independent degree tests. The direct-join work grew with group order:
 
 | `(p,r)` | actual outcome | candidate queries / units | direct units over replicates |
 |---|---|---:|---:|
@@ -64,7 +64,7 @@ These are synthetic algebraic controls, not ECDLP recoveries and not escalation 
 
 ## Controls and replay
 
-Release unit controls cover exhaustive quadratic-root comparisons against test-only ground truth, planted positives, wrong-`d` rejection, random permutations, tampered transcripts, high-degree early exit, deterministic panel replay, every diagnostic BigUint/affine scalar multiple, and every nonzero target scalar on the order-seven group. The supplementary wrong-`d` control on a planted quadratic reaches both root extractions before rejecting against the correct planted word.
+Release unit controls cover exhaustive quadratic-root comparisons against test-only ground truth, planted positives, wrong-`d` rejection, random permutations, tampered transcripts, high-degree early exit, deterministic panel replay, every diagnostic BigUint/affine scalar multiple, and every nonzero target scalar on the order-seven group. The supplementary wrong-`d` control on a planted quadratic reaches both root extractions, explicitly asserts the nonempty candidate intersection `{4}`, and then rejects that candidate's transcript against the correct planted word.
 
 The frozen raw files are each 64,644 bytes, below the repository's 64 KiB data threshold:
 
@@ -87,7 +87,7 @@ The named obstruction and discriminating follow-up are in `problems/relation-cod
 - `cargo build --release --bin ca-icx`: passed in 11m16s; a fresh run from that binary reproduced all 85 rows and the frozen SHA-256.
 - Changed-module `rustfmt --check`: passed. Repository-wide `cargo fmt --all -- --check` is red on pre-existing formatting in untouched files, beginning with `suite/examples/decomp_parallel_bench.rs`.
 - Strict Clippy: no decoder diagnostics on `b82eab0424` or the final source. The final gate remains red on 40 pre-existing library errors outside this diff, beginning with `suite/src/cryptanalysis/sym_techniques/hash/characteristic_search.rs:611`. No lint was suppressed.
-- CI `lab-parity` did not start because of the reported Actions budget restriction; this is documented on PR #3421. The same annotation recurs on final head `d1f376305c`, and other applicable checks remain queued. Final-head checks remain a merge obligation.
+- CI `lab-parity` did not start because of the reported Actions budget restriction; this is documented on PR #3421. The same annotation was observed on review head `4934abbc4b` and on `d1f376305c`; the PR carries the current head/check state. Applicable checks remain a merge obligation.
 - `docs/ACTIVE.md` was reserved by Conductor T-952 and left untouched. All lane paths passed Conductor checks.
 - The shared KB executable was unavailable. Atlas CLI summary/match failed in the sibling checkout; the adjacent primary lead `LEAD-ICP-public-score-list-decoder` was read directly. No external atlas file was modified because this task is restricted to this worktree.
 - No general mathematical theorem was minted and no Lean proof is claimed; the outcome is a finite empirical protocol result.

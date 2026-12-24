@@ -10,7 +10,7 @@
 
 Sub-enumeration recovery in RLD-20261223-v1 requires the base word `chi(s)=enc([s]G)` to equal a quadratic polynomial over the prime scalar field. The frozen actual-curve panel did not supply that witness, so local root/list recovery cannot begin and the larger escalation panel is not admitted. All statements here are `[pcc:unverified]`.
 
-The accepted relation codeword is `F(a,b)=chi(a+bd)`, with coordinate-only `Q=[d]G` and injective `x`/infinity encoding into `F_r`, `p<r`. The candidate may use only five base-line points and one target-line point, quadratic interpolation and algebraic roots, followed by exact independent group replay. It has no enumeration fallback.
+The accepted relation codeword is `F(a,b)=chi(a+bd)`, with coordinate-only `Q=[d]G` and an `x`/sign-orbit-plus-infinity encoding into `F_r`, `p<r`. The encoding identifies `P` and `-P`; final full-coordinate replay resolves sign. The candidate may use only five base-line points and one target-line point, quadratic interpolation and algebraic roots, followed by exact independent group replay. It has no enumeration fallback.
 
 ## Evidence and uncertainty
 
