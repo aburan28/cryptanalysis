@@ -8067,12 +8067,24 @@ pub fn fcoll_pipeline(r: usize, x_base: u32, y_base: u32, max_trials: u64, seed:
         let dw16 = w2_exp[16].wrapping_sub(w1[16]);
         let dw17 = w2_exp[17].wrapping_sub(w1[17]);
         let dw18 = if r >= 19 { w2_exp[18].wrapping_sub(w1[18]) } else { 0 };
+        let dw19 = if r >= 20 && w1.len() > 19 { w2_exp[19].wrapping_sub(w1[19]) } else { 0 };
 
         if dw16 == 0 { w16_zero += 1; }
         if dw17 == 0 { w17_zero += 1; }
         if dw16 == 0 && dw17 == 0 { w16_w17_zero += 1; }
         if dw18 == 0 { w18_zero += 1; }
         if dw16 == 0 && dw17 == 0 && dw18 == 0 { all_zero += 1; }
+
+        // Track ΔW[19] when first 3 expansion words are zero (R≥20 analysis)
+        if r >= 20 && dw16 == 0 && dw17 == 0 && dw18 == 0 {
+            // Report ΔW[19] value and hw for every such hit
+            let hw19 = dw19.count_ones();
+            eprintln!("  [W19-analysis] trial {trial}: ΔW[19]=0x{dw19:08x} (hw={hw19}), Δmsg[4]=0x{:08x}, Δmsg[12]=0x{:08x}",
+                msg2[4].wrapping_sub(msg1[4]), msg2[12].wrapping_sub(msg1[12]));
+            if dw19 == 0 {
+                eprintln!("  *** ALL 4 expansion words ZERO at trial {trial}! ***");
+            }
+        }
 
         let dist = collision_dist_r(r, &msg1, &msg2);
         if dist < best_dist {
