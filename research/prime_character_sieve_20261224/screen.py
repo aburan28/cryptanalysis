@@ -231,16 +231,205 @@ def development(p, a, b, r, out):
             'first_missed_relation': miss, 'first_false_pass': false_pass}
 
 
+def rho_neg(op, fr, G, Q, a_curve, r, seed):
+    rng = random.Random(seed)
+    jumps = []
+    for _ in range(16):
+        u, v = rng.randrange(r), rng.randrange(r)
+        jumps.append((op.point_add(op.scalar(G,u,a_curve), op.scalar(Q,v,a_curve),a_curve),u,v))
+
+    def canonical(state):
+        P, u, v = state
+        if P is not O and P[1] > op.p - P[1]:
+            return (P[0],op.sub(0,P[1])),fr.sub(0,u),fr.sub(0,v)
+        return state
+
+    def step(state):
+        P,u,v = state
+        bucket = 0 if P is O else (P[0]+3*P[1]) % len(jumps)
+        J,ju,jv = jumps[bucket]
+        return canonical((op.point_add(P,J,a_curve),fr.add(u,ju),fr.add(v,jv)))
+
+    for _ in range(30):
+        u,v = rng.randrange(r),rng.randrange(r)
+        start = canonical((op.point_add(op.scalar(G,u,a_curve),op.scalar(Q,v,a_curve),a_curve),u,v))
+        slow,fast = step(start),step(step(start))
+        for _ in range(4*r):
+            if slow[0] == fast[0]:
+                den = fr.sub(fast[2],slow[2])
+                if den:
+                    k = fr.mul(fr.sub(slow[1],fast[1]),fr.inv(den))
+                    if op.scalar(G,k,a_curve) == Q:
+                        return k
+                break
+            slow,fast = step(slow),step(step(fast))
+    raise RuntimeError('neg rho restart cap')
+
+
+def rho_plain(op, fr, G, Q, a_curve, r, seed):
+    rng = random.Random(seed)
+
+    def step(state):
+        P,u,v = state
+        bucket = 0 if P is O else P[0] % 3
+        if bucket == 0:
+            return op.point_add(P,G,a_curve),fr.add(u,1),v
+        if bucket == 1:
+            return op.point_add(P,Q,a_curve),u,fr.add(v,1)
+        return op.point_add(P,P,a_curve),fr.mul(2,u),fr.mul(2,v)
+
+    for _ in range(30):
+        u,v = rng.randrange(r),rng.randrange(r)
+        start = (op.point_add(op.scalar(G,u,a_curve),op.scalar(Q,v,a_curve),a_curve),u,v)
+        slow,fast = step(start),step(step(start))
+        for _ in range(4*r):
+            if slow[0] == fast[0]:
+                den = fr.sub(fast[2],slow[2])
+                if den:
+                    k = fr.mul(fr.sub(slow[1],fast[1]),fr.inv(den))
+                    if op.scalar(G,k,a_curve) == Q:
+                        return k
+                break
+            slow,fast = step(slow),step(step(fast))
+    raise RuntimeError('plain rho restart cap')
+
+
+
+def cold_rho(fn, p, a, b, G, Q, r, label):
+    op, fr = Ops(p), Ops(r)
+    root_op = Ops(p)
+    y = root_op.sqrt(rhs(root_op, G[0], a, b))
+    assert (G[0], min(y, p-y)) == G
+    root_cost = root_op.price()
+    for attempt in range(32):
+        try:
+            k = fn(op, fr, G, Q, a, r, child_seed(label) + attempt)
+            assert op.scalar(G, k, a) == Q
+            return {'log': k, 'fp_ops': root_cost + op.price(),
+                    'generator_root_fp_ops': root_cost,
+                    'fr_ops': fr.price(), 'counts': dict(op.c),
+                    'attempts': attempt + 1}
+        except RuntimeError:
+            pass
+    raise RuntimeError('cold rho attempt cap')
+
+
+def triple_table(op, base, a):
+    pair_sums = {}
+    for i, j in itertools.combinations(range(len(base)), 2):
+        pair_sums[(i, j)] = op.point_add(base[i], base[j], a)
+    triples = []
+    table = defaultdict(list)
+    for I in itertools.combinations(range(len(base)), 3):
+        S = op.point_add(pair_sums[I[:2]], base[I[2]], a)
+        triples.append((I, S))
+        table[S].append(I)
+    return triples, table
+
+
+def triple_match(op, base, a, Q, triples, table):
+    overlap = 0
+    for I, S in triples:
+        complement = op.point_add(Q, neg(S, op.p), a)
+        op.c['lookup'] += 1
+        for J in table.get(complement, ()):
+            if set(I).isdisjoint(J):
+                full = None
+                for j in I + J:
+                    full = op.point_add(full, base[j], a)
+                assert full == Q
+                return I + J, overlap
+            overlap += 1
+    return None, overlap
+
+
+def final(p, a, b, r, out, freeze):
+    base, _ = setup(p, a, b, r)
+    G = base[0]
+    assert Ops(p).scalar(G, r, a) is None
+    rng = random.Random(child_seed(f'target:{p}'))
+    forbidden = set(base) | {neg(P, p) for P in base}
+    targets = []
+    select_op = Ops(p)
+    rejected = 0
+    while len(targets) < 32:
+        x = rng.randrange(p)
+        y = select_op.sqrt(rhs(select_op, x, a, b))
+        if y is None:
+            rejected += 1
+            continue
+        y = min(y, p-y)
+        if rng.getrandbits(1):
+            y = (-y) % p
+        Q = (x, y)
+        if Q in forbidden or Q in targets:
+            rejected += 1
+            continue
+        targets.append(Q)
+    frozen = []
+    for Q in targets:
+        op = Ops(p)
+        sign = character(op, Q[0])
+        frozen.append({'Q': Q, 'sign': sign, 'flag': sign == 1,
+                       'character_fp_ops': op.price()})
+    freeze.write(json.dumps({'p': p, 'frozen': frozen}, sort_keys=True) + '\n')
+    freeze.flush()
+    support = exact_support(p, a, base)
+    for i, row in enumerate(frozen):
+        Q = tuple(row['Q'])
+        fresh_base, setup_cost = setup(p, a, b, r)
+        assert fresh_base == base
+        op = Ops(p)
+        table_cost = match_cost = 0
+        table_entries = table_keys = overlap = 0
+        witness = None
+        if row['flag']:
+            triples, table = triple_table(op, fresh_base, a)
+            table_cost = op.price()
+            table_entries = len(triples)
+            table_keys = len(table)
+            witness, overlap = triple_match(op, fresh_base, a, Q, triples, table)
+            match_cost = op.price() - table_cost
+        truth = Q in support
+        assert bool(witness) == (truth and row['flag'])
+        plain = cold_rho(rho_plain, p, a, b, G, Q, r, f'plain:{p}:{i}')
+        negative = cold_rho(rho_neg, p, a, b, G, Q, r, f'neg:{p}:{i}')
+        assert plain['log'] == negative['log']
+        out.write(json.dumps({'p': p, 'index': i, **row, 'truth': truth,
+                              'witness': witness, 'table_entries': table_entries,
+                              'table_keys': table_keys, 'overlaps_rejected': overlap,
+                              'lookups': op.c['lookup'],
+                              'setup_fp_ops': setup_cost['fp_ops'],
+                              'table_fp_ops': table_cost,
+                              'match_fp_ops': match_cost,
+                              'candidate_cold_fp_ops': setup_cost['fp_ops'] +
+                                  row['character_fp_ops'] + table_cost + match_cost +
+                                  plain['fp_ops'] - plain['generator_root_fp_ops'],
+                              'plain_rho': plain, 'neg_rho': negative},
+                             sort_keys=True) + '\n')
+    return {'p': p, 'a': a, 'b': b, 'r': r, 'target_count': len(targets),
+            'target_rejections': rejected,
+            'target_selection_fp_ops': select_op.price(),
+            'freeze_sha256': hashlib.sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest()}
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--stage', choices=('development',), required=True)
+    parser.add_argument('--stage', choices=('development', 'final'), required=True)
     parser.add_argument('--rows', required=True)
     parser.add_argument('--summary', required=True)
+    parser.add_argument('--freeze')
     args = parser.parse_args()
     summaries = []
     with open(args.rows, 'w') as out:
-        for p, a, b, r in DEV:
-            summaries.append(development(p, a, b, r, out))
+        if args.stage == 'development':
+            for p, a, b, r in DEV:
+                summaries.append(development(p, a, b, r, out))
+        else:
+            assert args.freeze
+            with open(args.freeze, 'w') as freeze:
+                for p, a, b, r in FINAL:
+                    summaries.append(final(p, a, b, r, out, freeze))
     with open(args.summary, 'w') as out:
         json.dump({'stage': args.stage, 'curves': summaries}, out,
                   indent=2, sort_keys=True)
