@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   analysis-gate-tests:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
@@ -64,7 +64,7 @@ jobs:
       OPCOUNTS: experiments/koblitz-n83-opcounts-20261023
       RUSTUP_TOOLCHAIN: 1.99.0
       CARGO_TERM_COLOR: never
-    runs-on: ${{ inputs.runs_on || 'ubuntu-24.04' }}
+    runs-on: ${{ inputs.runs_on || (github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04') }}
     # Build about 15 min (two crates), kS about 5 min, kP about 16 min,
     # 20 x (cS 27 s + cP 51 s + rT 3 s) about 27 min on the stacked runner.
     timeout-minutes: 180
