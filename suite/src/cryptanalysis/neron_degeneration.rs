@@ -1128,7 +1128,7 @@ mod tests {
 
         let mut order_work = StageCost::default();
         assert_eq!(field.pow(3, 5, &mut order_work), 1);
-        assert_eq!(order_work.field_multiplications, 3);
+        assert_eq!(order_work.field_multiplications, 4);
         assert_eq!(order_work.field_inversions, 0);
 
         let mut negation_work = StageCost::default();

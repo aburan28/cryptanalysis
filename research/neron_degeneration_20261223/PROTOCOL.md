@@ -136,7 +136,7 @@ negation were not fully charged. The mathematical inputs, maps, custody and deci
 including on-curve/invariant/node/tangent certificate arithmetic and all 50 affine reductions. The order-five
 power replay is charged by actual exponentiation, and global/finite negations increment their group ledgers.
 Unit controls independently reconcile 50 two-coordinate reductions to100 multiplications/100 inversions, the order power to
-three multiplications, negation counters, and the cold sum of all four stages.
+four multiplications, negation counters, and the cold sum of all four stages.
 
 The v1 certificate files and their reported hash are preserved unchanged as superseded accounting evidence.
 New `CERTIFICATE-v2.json` and `CERTIFICATE-v2.replay.json` contain the corrected actual instrumented totals.
