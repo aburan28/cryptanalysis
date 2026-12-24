@@ -84,7 +84,7 @@ The named obstruction and discriminating follow-up are in `problems/relation-cod
 
 - `cargo test --release --lib relation_local_decoder`: 9/9 controls passed on the final source, including the root-stage wrong-`d` unit control; 4593 unrelated tests were filtered out.
 - `cargo test --release --test icx relation_local_decoder_runs_frozen_controls_through_the_cli`: passed.
-- `cargo build --release --bin ca-icx`: final-source build recorded in `RUN_MANIFEST.md`.
+- `cargo build --release --bin ca-icx`: passed in 11m16s; a fresh run from that binary reproduced all 85 rows and the frozen SHA-256.
 - Changed-module `rustfmt --check`: passed. Repository-wide `cargo fmt --all -- --check` is red on pre-existing formatting in untouched files, beginning with `suite/examples/decomp_parallel_bench.rs`.
 - Strict Clippy on `b82eab0424`: no decoder diagnostics; the gate remains red on 41 pre-existing library errors outside this diff, beginning with `suite/src/cryptanalysis/sym_techniques/hash/characteristic_search.rs:611`. No lint was suppressed.
 - Initial CI `lab-parity` did not start because of the reported Actions budget restriction; this is documented on PR #3421. Final-head applicable checks remain a merge obligation.
