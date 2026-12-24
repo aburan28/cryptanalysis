@@ -371,12 +371,13 @@ def run(seed, raw_path=None, policy='first'):
         setup_fp = setup_op.price()
         pool = [Q for Q in points if Q not in set(base)]
         heldout_Q = random.Random(child_seed(seed, f'target:{p}')).choice(pool)
+        census_pool = [Q for Q in pool if Q != heldout_Q]
         stats = [dict(queries=0, hits=0, fp_sum=0, fr_sum=0,
                       rank_sum=0, unresolved_sum=0, max_points=0,
                       max_rows=0, rejected_sum=0, collisions_sum=0,
                       base_hits_sum=0, tested_sum=0) for _ in range(4)]
         sampled = 0
-        for Q in pool:
+        for Q in census_pool:
             prefixes, _ = tree_prefixes(p, a, b, r, base, Q, policy)
             for item in prefixes:
                 stat = stats[item['depth'] - 1]
@@ -399,14 +400,14 @@ def run(seed, raw_path=None, policy='first'):
             sampled += 1
             if time.monotonic() - start > 180:
                 break
-        censored = sampled < len(pool)
+        censored = sampled < len(census_pool)
         summary = []
         for depth in range(1, 5):
             stat = stats[depth - 1]
             hits = stat['hits']
             mean_fp = setup_fp + stat['fp_sum'] / stat['queries']
             mean_fr = stat['fr_sum'] / stat['queries']
-            prob = None if censored else hits / len(pool)
+            prob = None if censored else hits / len(census_pool)
             summary.append(dict(depth=depth, queries=stat['queries'], hits=hits,
                                 p_rel=prob, mean_cold_fp_ops=mean_fp,
                                 mean_fr_ops=mean_fr,
@@ -439,7 +440,8 @@ def run(seed, raw_path=None, policy='first'):
                 + control_fp + verify_op.price())
         all_curves.append(dict(p=p, a=a, b=b, r=r, base_size=n,
                                rejected_base=rejected_base, setup_fp_ops=setup_fp,
-                               target_population=len(pool), censored=censored,
+                               target_population=len(census_pool),
+                               eligible_population=len(pool), censored=censored,
                                heldout_target=list(heldout_Q), heldout_log=rho_log,
                                rho_neg_fp_ops=neg_op.price(),
                                rho_plain_fp_ops=plain_op.price(),
