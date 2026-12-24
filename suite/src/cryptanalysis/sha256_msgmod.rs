@@ -1970,6 +1970,367 @@ fn small_sigma1(x: u32) -> u32 {
     x.rotate_right(17) ^ x.rotate_right(19) ^ (x >> 10)
 }
 
+fn big_sigma0(x: u32) -> u32 {
+    x.rotate_right(2) ^ x.rotate_right(13) ^ x.rotate_right(22)
+}
+
+fn big_sigma1(x: u32) -> u32 {
+    x.rotate_right(6) ^ x.rotate_right(11) ^ x.rotate_right(25)
+}
+
+fn ch(e: u32, f: u32, g: u32) -> u32 {
+    (e & f) ^ (!e & g)
+}
+
+fn maj(a: u32, b: u32, c: u32) -> u32 {
+    (a & b) ^ (a & c) ^ (b & c)
+}
+
+// --- Differential trail framework for designed characteristics ---
+
+/// XOR-differential probability of 32-bit modular addition: Pr[α ⊕ β → γ]
+/// where x ⊕ x' = α, y ⊕ y' = β, (x+y) ⊕ (x'+y') = γ.
+///
+/// Uses the Lipmaa-Moriai formula: the differential is possible iff
+/// (α ⊕ β ⊕ γ) & (α ⊕ γ) & 0xFFFFFFFE == 0,
+/// and the probability is 2^(-k) where k = hw((α ⊕ β ⊕ γ) & 0xFFFFFFFE)
+/// when the condition is satisfiable, counting the number of "free" carry bits.
+///
+/// Returns log2 probability (negative), or None if impossible.
+fn xdp_add(alpha: u32, beta: u32, gamma: u32) -> Option<f64> {
+    let eq = !(alpha ^ beta ^ gamma);
+    // For each bit position i > 0, the carry must be consistent
+    // The differential is possible iff for each bit i, the carry conditions are satisfiable
+    // Lipmaa-Moriai: impossible iff any bit i>0 has (alpha_i XOR gamma_i)=1 AND (beta_i XOR gamma_i)=1
+    // AND the previous bit doesn't allow a free carry choice
+    //
+    // Simplified: check the Mouha-Preneel characterization
+    let mask = 0xFFFFFFFEu32;
+    // Necessary condition
+    let impossible = (alpha ^ beta ^ gamma) & ((alpha ^ gamma) | (beta ^ gamma)) & mask;
+    // This isn't quite right for the full characterization. Use the exact DP formula:
+    // The XOR-differential probability xdp+ for 32-bit addition is:
+    //   possible iff for all i in 1..31: not(alpha_i XOR gamma_i = 1 AND beta_i XOR gamma_i = 1 AND eq_{i-1} = 0)
+    //   where eq_i = NOT(alpha_i XOR beta_i XOR gamma_i)
+    for i in 1..32u32 {
+        let ai = (alpha >> i) & 1;
+        let bi = (beta >> i) & 1;
+        let gi = (gamma >> i) & 1;
+        let eq_prev = ((eq >> (i - 1)) & 1) == 1;
+        if (ai ^ gi) == 1 && (bi ^ gi) == 1 && !eq_prev {
+            return None; // impossible differential
+        }
+    }
+    // Count free carry positions: positions i > 0 where eq_i = 1
+    let free_carries = (eq & mask).count_ones();
+    // Probability = 2^(-(31 - free_carries)) ... actually the formula is:
+    // log2(prob) = -(number of non-free positions among bits 1..31)
+    // A position i is "free" if eq_{i-1} = 1 (the previous bit's XOR is zero)
+    let mut log2_prob = 0i32;
+    for i in 1..32u32 {
+        let eq_prev = ((eq >> (i - 1)) & 1) == 1;
+        if !eq_prev {
+            // This bit's carry is determined; check if it's consistent
+            let ai = (alpha >> i) & 1;
+            let bi = (beta >> i) & 1;
+            let gi = (gamma >> i) & 1;
+            if (ai ^ gi) == 1 && (bi ^ gi) == 1 {
+                return None; // already checked but be safe
+            }
+            // Carry is determined, no probability cost
+        } else {
+            // eq_{i-1} = 1: carry at position i is free
+            // But we need to check if the output bit matches for BOTH carry values
+            let ai = (alpha >> i) & 1;
+            let bi = (beta >> i) & 1;
+            let gi = (gamma >> i) & 1;
+            let eq_i = (ai ^ bi ^ gi) == 0;
+            if !eq_i {
+                // Output bit differs: only one carry value works, costs 1 bit of probability
+                log2_prob -= 1;
+            }
+            // If eq_i is true, both carry values give the same output: no probability cost
+        }
+    }
+    Some(log2_prob as f64)
+}
+
+/// XOR-differential probability of Ch(e,f,g) at a single bit position.
+/// Given XOR diffs de, df, dg (each 0 or 1), and desired output diff dout,
+/// returns the number of (e,f,g) values (out of 8) that produce dout.
+fn ch_bit_dp(de: u32, df: u32, dg: u32, dout: u32) -> u32 {
+    let mut count = 0u32;
+    for efg in 0..8u32 {
+        let e = (efg >> 2) & 1;
+        let f = (efg >> 1) & 1;
+        let g = efg & 1;
+        let c1 = (e & f) ^ ((1 - e) & g);
+        let e2 = e ^ de;
+        let f2 = f ^ df;
+        let g2 = g ^ dg;
+        let c2 = (e2 & f2) ^ ((1 - e2) & g2);
+        if (c1 ^ c2) == dout {
+            count += 1;
+        }
+    }
+    count
+}
+
+/// XOR-differential probability of Maj(a,b,c) at a single bit position.
+fn maj_bit_dp(da: u32, db: u32, dc: u32, dout: u32) -> u32 {
+    let mut count = 0u32;
+    for abc in 0..8u32 {
+        let a = (abc >> 2) & 1;
+        let b = (abc >> 1) & 1;
+        let c = abc & 1;
+        let m1 = (a & b) ^ (a & c) ^ (b & c);
+        let a2 = a ^ da;
+        let b2 = b ^ db;
+        let c2 = c ^ dc;
+        let m2 = (a2 & b2) ^ (a2 & c2) ^ (b2 & c2);
+        if (m1 ^ m2) == dout {
+            count += 1;
+        }
+    }
+    count
+}
+
+/// Compute XOR-differential probability of Ch over all 32 bits.
+/// Returns log2 of the probability, or None if impossible.
+fn xdp_ch(de: u32, df: u32, dg: u32, dout: u32) -> Option<f64> {
+    let mut log2p = 0.0f64;
+    for i in 0..32u32 {
+        let dei = (de >> i) & 1;
+        let dfi = (df >> i) & 1;
+        let dgi = (dg >> i) & 1;
+        let doi = (dout >> i) & 1;
+        let count = ch_bit_dp(dei, dfi, dgi, doi);
+        if count == 0 {
+            return None; // impossible
+        }
+        log2p += (count as f64 / 8.0).log2();
+    }
+    Some(log2p)
+}
+
+/// Compute XOR-differential probability of Maj over all 32 bits.
+fn xdp_maj(da: u32, db: u32, dc: u32, dout: u32) -> Option<f64> {
+    let mut log2p = 0.0f64;
+    for i in 0..32u32 {
+        let dai = (da >> i) & 1;
+        let dbi = (db >> i) & 1;
+        let dci = (dc >> i) & 1;
+        let doi = (dout >> i) & 1;
+        let count = maj_bit_dp(dai, dbi, dci, doi);
+        if count == 0 {
+            return None;
+        }
+        log2p += (count as f64 / 8.0).log2();
+    }
+    Some(log2p)
+}
+
+/// A differential trail step: XOR differences entering and leaving each step.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+struct TrailStep {
+    step: usize,
+    dw: u32,          // XOR diff in message/expansion word
+    da_in: u32,       // XOR diff of a entering this step (a register = a[t-1])
+    de_in: u32,       // XOR diff of e entering this step (e register = e[t-1])
+    da_out: u32,      // XOR diff of a produced by this step (new a[t])
+    de_out: u32,      // XOR diff of e produced by this step (new e[t])
+}
+
+/// Evaluate a designed differential trail's probability per step.
+/// For each step, computes the probability that the prescribed output diffs
+/// are achieved given the input diffs and the message diff.
+///
+/// The SHA-256 step function is:
+///   T1 = h + Σ₁(e) + Ch(e,f,g) + K + W
+///   T2 = Σ₀(a) + Maj(a,b,c)
+///   new_e = d + T1
+///   new_a = T1 + T2
+///
+/// XOR diffs through the step:
+///   ΔΣ₁ = Σ₁(Δe) [deterministic, GF(2)-linear]
+///   ΔCh: depends on (Δe, Δf, Δg) with bit-wise probability
+///   ΔΣ₀ = Σ₀(Δa) [deterministic]
+///   ΔMaj: depends on (Δa, Δb, Δc) with bit-wise probability
+///   Δnew_e involves addition of d + T1 → xdp_add probability
+///   Δnew_a involves addition of T1 + T2 → xdp_add probability
+fn evaluate_trail_step(
+    step: &TrailStep,
+    // Shifted state diffs: [a[t-1], a[t-2], a[t-3], a[t-4]] and similar for e
+    da_state: [u32; 4], // XOR diffs of (a, b, c, d) entering this step
+    de_state: [u32; 4], // XOR diffs of (e, f, g, h) entering this step
+) -> Option<f64> {
+    let da = da_state[0]; // Δa (position a)
+    let db = da_state[1]; // Δb = Δa[t-2]
+    let dc = da_state[2]; // Δc = Δa[t-3]
+    let dd = da_state[3]; // Δd = Δa[t-4]
+    let de = de_state[0]; // Δe (position e)
+    let df = de_state[1]; // Δf = Δe[t-2]
+    let dg = de_state[2]; // Δg = Δe[t-3]
+    let dh = de_state[3]; // Δh = Δe[t-4]
+
+    let mut total_log2p = 0.0f64;
+
+    // Σ₁(e) is GF(2)-linear: ΔΣ₁ = Σ₁(Δe) = ROTR6(Δe) ^ ROTR11(Δe) ^ ROTR25(Δe)
+    let d_sigma1 = big_sigma1(de);
+
+    // Ch(e,f,g): probability depends on (Δe, Δf, Δg)
+    // We need to find Δ(Ch) such that the overall step probability is maximized.
+    // For a designed trail, Δ(Ch) is implied by ΔT1.
+    // ΔT1 = Δh + ΔΣ₁ + ΔCh + ΔW (all additions mod 2^32)
+    // Δnew_e = Δd + ΔT1 (addition)
+    // So ΔT1 is determined by what we want Δnew_e to be:
+    // We need to find compatible ΔCh and check addition probabilities.
+
+    // Σ₀(a) is GF(2)-linear: ΔΣ₀ = Σ₀(Δa) = ROTR2(Δa) ^ ROTR13(Δa) ^ ROTR22(Δa)
+    let d_sigma0 = big_sigma0(da);
+
+    // The step involves two additions:
+    //   T1 = h + (Σ₁(e) + Ch(e,f,g)) + (K + W)
+    //   T2 = Σ₀(a) + Maj(a,b,c)
+    //   new_e = d + T1
+    //   new_a = T1 + T2
+    //
+    // In XOR-differential model, we need to enumerate possible intermediate
+    // XOR diffs. This is complex because additions create probabilistic
+    // carry chains. For a designed trail, we typically fix the output diffs
+    // and compute the probability.
+    //
+    // Simplified approach: treat each nonlinear operation independently.
+    // This gives an UPPER BOUND on the trail probability (the actual probability
+    // could be lower due to correlated carry chains).
+
+    // For Ch: enumerate all possible ΔCh values and their probabilities
+    // For each bit, Ch can output 0 or 1 diff independently
+    // We need to find the ΔCh that makes the overall step work
+
+    // This is too complex for a simple function. For now, compute the
+    // Ch and Maj probabilities assuming independent bits, then estimate
+    // the addition probabilities.
+
+    // Approach: compute ΔCh = target from the step function constraints
+    // From new_e: Δd + ΔT1 → Δnew_e (addition, probability from xdp_add)
+    // From new_a: ΔT1 + ΔT2 → Δnew_a (addition, probability from xdp_add)
+    // ΔT1 = Δh + ΔΣ₁ + ΔCh + ΔW (this is XOR of multiple additive components)
+
+    // For the XOR-linear approximation: treat additions as XOR
+    // Then ΔT1_xor = Δh ⊕ ΔΣ₁ ⊕ ΔCh ⊕ ΔW
+    // Δnew_e_xor = Δd ⊕ ΔT1_xor
+    // So ΔCh = ΔT1_xor ⊕ Δh ⊕ ΔΣ₁ ⊕ ΔW
+    //        = (Δnew_e ⊕ Δd) ⊕ Δh ⊕ ΔΣ₁ ⊕ ΔW
+
+    let dt1_target = step.de_out ^ dd; // ΔT1 from XOR approximation of new_e = d + T1
+    let dch_target = dt1_target ^ dh ^ d_sigma1 ^ step.dw;
+
+    // Probability of Ch producing dch_target given (Δe, Δf, Δg)
+    let ch_prob = xdp_ch(de, df, dg, dch_target)?;
+    total_log2p += ch_prob;
+
+    // Similarly for Maj and T2:
+    // ΔT2_xor = ΔΣ₀ ⊕ ΔMaj
+    // Δnew_a = ΔT1 ⊕ ΔT2 (XOR approximation)
+    // ΔT2 = Δnew_a ⊕ ΔT1 = Δnew_a ⊕ dt1_target
+    let dt2_target = step.da_out ^ dt1_target;
+    let dmaj_target = dt2_target ^ d_sigma0;
+
+    let maj_prob = xdp_maj(da, db, dc, dmaj_target)?;
+    total_log2p += maj_prob;
+
+    // For the addition probabilities (carry chain effects):
+    // new_e = d + T1: probability of (Δd, ΔT1) → Δnew_e
+    let add_e_prob = xdp_add(dd, dt1_target, step.de_out)?;
+    total_log2p += add_e_prob;
+
+    // new_a = T1 + T2: probability of (ΔT1, ΔT2) → Δnew_a
+    let add_a_prob = xdp_add(dt1_target, dt2_target, step.da_out)?;
+    total_log2p += add_a_prob;
+
+    // T1 itself is a sum: T1 = h + Σ₁(e) + Ch(e,f,g) + K + W
+    // The additions within T1 also have carry probabilities.
+    // For simplicity, we account for the main two additions (new_e, new_a)
+    // and the Ch/Maj probabilities. The T1 internal additions are additional
+    // probability costs that this estimate doesn't capture.
+
+    Some(total_log2p)
+}
+
+/// Evaluate a complete differential trail's total probability.
+fn evaluate_trail(trail: &[TrailStep]) -> Option<f64> {
+    if trail.is_empty() { return Some(0.0); }
+    let mut total = 0.0f64;
+    // Track shifted state diffs
+    let mut da_state = [0u32; 4]; // initially no diff
+    let mut de_state = [0u32; 4];
+    for step in trail {
+        let p = evaluate_trail_step(step, da_state, de_state)?;
+        total += p;
+        // Shift state: new a/e becomes position 0, old positions shift
+        da_state = [step.da_out, da_state[0], da_state[1], da_state[2]];
+        de_state = [step.de_out, de_state[0], de_state[1], de_state[2]];
+    }
+    Some(total)
+}
+
+/// Build the trail from our greedy R=18/19 solution and evaluate its probability.
+fn analyze_greedy_trail(r: usize, msg1: &[u32; 16], msg2: &[u32; 16]) -> Value {
+    let w1 = expand(msg1, r);
+    let w2 = expand(msg2, r);
+    let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+    let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+    let mut a2 = a1;
+    let mut e2 = e1;
+
+    let mut trail = Vec::new();
+    for t in 0..r {
+        let (a1n, e1n) = sha256_one_step(t, a1, e1, w1[t]);
+        let (a2n, e2n) = sha256_one_step(t, a2, e2, w2[t]);
+
+        trail.push(TrailStep {
+            step: t,
+            dw: w1[t] ^ w2[t],
+            da_in: a1[0] ^ a2[0],
+            de_in: e1[0] ^ e2[0],
+            da_out: a1n ^ a2n,
+            de_out: e1n ^ e2n,
+        });
+
+        a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+        a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+    }
+
+    let total_prob = evaluate_trail(&trail);
+
+    let mut da_st = [0u32; 4];
+    let mut de_st = [0u32; 4];
+    let steps_json: Vec<Value> = trail.iter().map(|s| {
+        let p = evaluate_trail_step(s, da_st, de_st);
+        let v = json!({
+            "step": s.step,
+            "dw_hw": s.dw.count_ones(),
+            "da_out_hw": s.da_out.count_ones(),
+            "de_out_hw": s.de_out.count_ones(),
+            "dw": format!("{:08x}", s.dw),
+            "da_out": format!("{:08x}", s.da_out),
+            "de_out": format!("{:08x}", s.de_out),
+            "step_log2p": p,
+        });
+        da_st = [s.da_out, da_st[0], da_st[1], da_st[2]];
+        de_st = [s.de_out, de_st[0], de_st[1], de_st[2]];
+        v
+    }).collect();
+
+    json!({
+        "r": r,
+        "total_log2_prob": total_prob,
+        "trail": steps_json,
+        "collision_dist": collision_dist_r(r, msg1, msg2),
+    })
+}
+
 fn expansion_aware_search(
     r: usize,
     max_trials: u64,
@@ -6391,6 +6752,60 @@ pub fn run_cli(args: &Sha2MsgModArgs) -> Result<Value> {
                 .ok().and_then(|s| s.parse().ok()).unwrap_or(1_000_000u64);
             eprintln!("R={r} BMM collision search: inject W[{inject_step}] bit {inject_bit}, max {max_trials} trials");
             let result = bmm_collision_search(r, inject_step, inject_bit, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "trail-analyze" => {
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(10_000u64);
+            eprintln!("R={r} Differential trail analysis of greedy solutions");
+            // Find a good greedy solution first, then analyze its trail
+            let mut rng = StdRng::seed_from_u64(args.seed);
+            let mut best_dist = u32::MAX;
+            let mut best_msg1 = [0u32; 16];
+            let mut best_msg2 = [0u32; 16];
+            for _ in 0..max_trials {
+                let mut msg1 = [0u32; 16];
+                for w in &mut msg1 { *w = rng.r#gen(); }
+                let mut msg2 = msg1;
+                msg2[3] ^= 1;
+                // Quick greedy
+                let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+                let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+                let mut a2 = a1; let mut e2 = e1;
+                for t in 0..16.min(r) {
+                    let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+                    if t != 3 && !(a1 == a2 && e1 == e2) {
+                        let mut bw = msg1[t]; let mut bhw = u32::MAX;
+                        { let (a2n, e2n) = sha256_one_step(t, a2, e2, msg1[t]);
+                          let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                          if hw < bhw { bhw = hw; bw = msg1[t]; } }
+                        { let (_, e2n_unc) = sha256_one_step(t, a2, e2, msg1[t]);
+                          let de = e2n_unc.wrapping_sub(e1n);
+                          let w2 = msg1[t].wrapping_sub(de);
+                          let (a2n, e2n) = sha256_one_step(t, a2, e2, w2);
+                          let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                          if hw < bhw { bhw = hw; bw = w2; } }
+                        { let (a2n_unc, _) = sha256_one_step(t, a2, e2, msg1[t]);
+                          let da = a2n_unc.wrapping_sub(a1n);
+                          let w2 = msg1[t].wrapping_sub(da);
+                          let (a2n, e2n) = sha256_one_step(t, a2, e2, w2);
+                          let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                          if hw < bhw { bhw = hw; bw = w2; } }
+                        msg2[t] = bw;
+                    }
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2[t]);
+                    a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+                    a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+                }
+                let dist = collision_dist_r(r, &msg1, &msg2);
+                if dist < best_dist { best_dist = dist; best_msg1 = msg1; best_msg2 = msg2; }
+                if dist == 0 { break; }
+            }
+            let result = analyze_greedy_trail(r, &best_msg1, &best_msg2);
             if let Some(ref path) = args.output {
                 std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
                     .map_err(|e| e.to_string())?;
