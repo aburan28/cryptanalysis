@@ -5,6 +5,7 @@ import hashlib
 import json
 import random
 import resource
+import sys
 from collections import defaultdict
 
 SEED = 20261224
@@ -339,7 +340,7 @@ def main():
     with open(args.raw,'w',encoding='utf-8') as raw:
         data={'schema':'prime-doubling-orbit-hit/v1','stage':args.stage,'seed':SEED,
               'curves':[screen_curve(c,args.stage,raw) for c in curves]}
-    data['peak_rss_bytes']=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    print(f'peak_rss_bytes={resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}',file=sys.stderr)
     print(json.dumps(data,indent=2))
 
 
