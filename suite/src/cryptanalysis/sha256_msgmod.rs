@@ -7535,7 +7535,20 @@ fn bmm_trail_realize(r: usize, max_trials: u64, seed: u64, time_limit: Duration)
         }
 
         // Steps bmm_start-15: BMM with configurable target strategy per step
+        // If CONSTRAINED=1, only correct at expansion-invisible steps {4,5,6,7,8,12,13}
+        let constrained = std::env::var("CONSTRAINED").ok().map(|s| s == "1").unwrap_or(false);
+        let exp_invisible_set: std::collections::HashSet<usize> = [4,5,6,7,8,12,13].iter().copied().collect();
+
         for t in bmm_start..16.min(r) {
+            // If constrained mode and step is expansion-visible, keep msg2[t] = msg1[t]
+            if constrained && !exp_invisible_set.contains(&t) {
+                // Don't modify msg2[t], just forward compute
+                let (a2n, e2n) = sha256_one_step(t, a2_hist[t], e2_hist[t], msg2[t]);
+                a2_hist[t + 1] = [a2n, a2_hist[t][0], a2_hist[t][1], a2_hist[t][2]];
+                e2_hist[t + 1] = [e2n, e2_hist[t][0], e2_hist[t][1], e2_hist[t][2]];
+                continue;
+            }
+
             let target_a1 = a1_hist[t + 1][0]; // a1 output at step t
             let target_e1 = e1_hist[t + 1][0]; // e1 output at step t
 
