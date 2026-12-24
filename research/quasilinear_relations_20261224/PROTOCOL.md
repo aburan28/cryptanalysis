@@ -101,3 +101,35 @@ and `ARTIFACTS.json` with SHA-256 values. Use `CHECKPOINT_GCS_BUCKET=clyde-frog`
 `ARTIFACTS_REMOTE=s3://clyde-frog/store AWS_PROFILE=isogeny` for the artifact route validated on
 2026-12-11. A supported Git checkpoint may be used for resume custody; raw benchmark artifacts still
 use the requested clyde-frog route. No failed storage gate is bypassed.
+
+## Pre-outcome amendment 2026-12-24: Trace-F4 / SGE coupling and sub-rho custody
+
+This amendment is written after the protocol freeze and before any candidate outcome or benchmark
+run. It adds the requested coupling details without changing the frozen instances, seeds, arms, or
+stop caps.
+
+- The constructive A3 oracle uses the exact S3 quadratic with fixed solving degree `d_solv=2`.
+  Symbolic elimination is recorded once as a straight-line trace; specialization performs only the
+  recorded counted `F_p` operations. Quadratic denominators in a candidate batch are inverted by a
+  counted Montgomery batch inversion. Root membership uses charged exact bucket lookups. There is no
+  degree-B polynomial inside a Groebner basis and no uncharged symbolic setup.
+- A3 uses `F_hub` as the first `ceil(B^theta)` base points, `theta=0.60`, and the remainder as
+  `F_leaf`. Hub-root candidates produce full hub-leaf or hub-hub splits. A root in the explicit A2
+  pool is retained as a signed hub-leaf partial edge and exact residual collisions are cycle-filtered
+  before emission. `|L|=ceil(B^1.10)` remains bounded as frozen. Every bucket join, filter and cycle
+  check is charged.
+- Every arm folds `+P/-P` into one column. Independent rows are still admitted by the charged exact
+  rank tracker. At rank B+1, SGE performs singleton peeling and bounded-fill elimination restricted
+  to leaf columns (pivot row weight at most 8, column occurrence at most 4, result row weight at most
+  16), leaving a hub/target core. The core is solved modulo r by sequential sparse Wiedemann with
+  counted SpMV and Berlekamp-Massey; rectangular systems use implicit normal equations. Back
+  substitution and a final independent coordinate replay are charged. Rank insertion is collection
+  work; SGE/Wiedemann/back-substitution work is also reported separately for the `la_kappa` fit.
+- Eligible coupling sweeps require `B <= r^(3/8)` exactly. The frozen beta=1/3 schedule and the
+  fixed-p beta=0.25,1/3 cells are eligible. Frozen beta=0.40 and 0.45 cells may run only as
+  out-of-regime diagnostics; they are excluded from eligible `rel_eta`, `la_kappa`, sub-rho, and
+  ratio-versus-rho claims. No cell may be silently resized to pass the gate.
+- Per-row output includes `(bits,B,d_solv,trace_muls_per_trial,indep_rank)`, collection and LA work,
+  and paired incumbent/rho work. Fits over complete eligible cells report `rel_eta` and `la_kappa`;
+  incomplete cells contribute no fit. The final decision explicitly distinguishes a trace replay win
+  over A0 from the expected `p/B^m` splitting-density wall.

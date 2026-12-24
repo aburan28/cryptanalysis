@@ -1,0 +1,1174 @@
+use std::cell::Cell;
+use std::collections::HashMap;
+
+use serde::{Deserialize, Serialize};
+
+pub use super::residual_walk::generate_instance;
+use super::residual_walk::{Curve as RawCurve, Instance, Pt};
+
+pub const STUDY_ID: &str = "QUASILINEAR-RELATIONS-20261224";
+pub const DEFAULT_WORK_CAP: u64 = 2_000_000_000;
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Arm {
+    PairIncumbent,
+    Multipoint,
+    PartialPool,
+    SemaevSlice,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
+pub struct OperationCounts {
+    pub fp_mul: u64,
+    pub fp_sqr: u64,
+    pub fp_add: u64,
+    pub fp_inv: u64,
+    pub scalar_ops: u64,
+    pub hash_ops: u64,
+    pub bucket_probes: u64,
+    pub filter_ops: u64,
+    pub poly_ops: u64,
+}
+
+impl OperationCounts {
+    pub fn f_mul_eq(self) -> u64 {
+        self.fp_mul
+            + self.fp_sqr
+            + 16 * self.fp_inv
+            + self.scalar_ops
+            + self.hash_ops
+            + self.bucket_probes
+            + self.filter_ops
+    }
+
+    pub fn f_mul_eq_with_inversion_weight(self, weight: u64) -> u64 {
+        self.f_mul_eq() - 16 * self.fp_inv + weight * self.fp_inv
+    }
+
+    pub fn saturating_sub(self, earlier: Self) -> Self {
+        Self {
+            fp_mul: self.fp_mul.saturating_sub(earlier.fp_mul),
+            fp_sqr: self.fp_sqr.saturating_sub(earlier.fp_sqr),
+            fp_add: self.fp_add.saturating_sub(earlier.fp_add),
+            fp_inv: self.fp_inv.saturating_sub(earlier.fp_inv),
+            scalar_ops: self.scalar_ops.saturating_sub(earlier.scalar_ops),
+            hash_ops: self.hash_ops.saturating_sub(earlier.hash_ops),
+            bucket_probes: self.bucket_probes.saturating_sub(earlier.bucket_probes),
+            filter_ops: self.filter_ops.saturating_sub(earlier.filter_ops),
+            poly_ops: self.poly_ops.saturating_sub(earlier.poly_ops),
+        }
+    }
+}
+
+#[derive(Debug, Default)]
+pub struct Work {
+    fp_mul: Cell<u64>,
+    fp_sqr: Cell<u64>,
+    fp_add: Cell<u64>,
+    fp_inv: Cell<u64>,
+    scalar_ops: Cell<u64>,
+    hash_ops: Cell<u64>,
+    bucket_probes: Cell<u64>,
+    filter_ops: Cell<u64>,
+    poly_ops: Cell<u64>,
+}
+
+impl Work {
+    fn bump(cell: &Cell<u64>) {
+        cell.set(cell.get() + 1);
+    }
+
+    pub fn snapshot(&self) -> OperationCounts {
+        OperationCounts {
+            fp_mul: self.fp_mul.get(),
+            fp_sqr: self.fp_sqr.get(),
+            fp_add: self.fp_add.get(),
+            fp_inv: self.fp_inv.get(),
+            scalar_ops: self.scalar_ops.get(),
+            hash_ops: self.hash_ops.get(),
+            bucket_probes: self.bucket_probes.get(),
+            filter_ops: self.filter_ops.get(),
+            poly_ops: self.poly_ops.get(),
+        }
+    }
+
+    pub fn f_mul_eq(&self) -> u64 {
+        self.snapshot().f_mul_eq()
+    }
+
+    fn mul(&self) {
+        Self::bump(&self.fp_mul);
+    }
+
+    fn sqr(&self) {
+        Self::bump(&self.fp_sqr);
+    }
+
+    fn add(&self) {
+        Self::bump(&self.fp_add);
+    }
+
+    fn inv(&self) {
+        Self::bump(&self.fp_inv);
+    }
+
+    pub fn scalar(&self) {
+        Self::bump(&self.scalar_ops);
+    }
+
+    pub fn hash(&self) {
+        Self::bump(&self.hash_ops);
+    }
+
+    pub fn probe(&self) {
+        Self::bump(&self.bucket_probes);
+    }
+
+    pub fn filter(&self) {
+        Self::bump(&self.filter_ops);
+    }
+
+    pub fn poly(&self) {
+        Self::bump(&self.poly_ops);
+    }
+}
+
+fn add_raw(a: u64, b: u64, modulus: u64) -> u64 {
+    ((a as u128 + b as u128) % modulus as u128) as u64
+}
+
+fn sub_raw(a: u64, b: u64, modulus: u64) -> u64 {
+    if a >= b {
+        a - b
+    } else {
+        modulus - (b - a)
+    }
+}
+
+fn mul_raw(a: u64, b: u64, modulus: u64) -> u64 {
+    ((a as u128 * b as u128) % modulus as u128) as u64
+}
+
+fn inv_raw(a: u64, modulus: u64) -> Option<u64> {
+    if a % modulus == 0 {
+        return None;
+    }
+    let (mut old_r, mut r) = (a % modulus, modulus);
+    let (mut old_s, mut s) = (1u64, 0u64);
+    let mut odd = false;
+    while r != 0 {
+        let q = old_r / r;
+        (old_r, r) = (r, old_r - q * r);
+        (old_s, s) = (s, old_s + q * s);
+        odd = !odd;
+    }
+    if old_r != 1 {
+        None
+    } else if odd && old_s != 0 {
+        Some(modulus - old_s)
+    } else {
+        Some(old_s)
+    }
+}
+
+#[derive(Debug)]
+pub struct CountedCurve {
+    pub p: u64,
+    pub a: u64,
+    pub b: u64,
+    pub r: u64,
+    pub g: Pt,
+    pub work: Work,
+}
+
+impl CountedCurve {
+    pub fn from_raw(raw: &RawCurve) -> Self {
+        Self {
+            p: raw.p,
+            a: raw.a,
+            b: raw.b,
+            r: raw.n,
+            g: raw.g,
+            work: Work::default(),
+        }
+    }
+
+    pub fn add_f(&self, a: u64, b: u64) -> u64 {
+        self.work.add();
+        add_raw(a, b, self.p)
+    }
+
+    pub fn sub_f(&self, a: u64, b: u64) -> u64 {
+        self.work.add();
+        sub_raw(a, b, self.p)
+    }
+
+    pub fn neg_f(&self, a: u64) -> u64 {
+        self.work.add();
+        if a == 0 {
+            0
+        } else {
+            self.p - a
+        }
+    }
+
+    pub fn mul_f(&self, a: u64, b: u64) -> u64 {
+        self.work.mul();
+        mul_raw(a, b, self.p)
+    }
+
+    pub fn sqr_f(&self, a: u64) -> u64 {
+        self.work.sqr();
+        mul_raw(a, a, self.p)
+    }
+
+    pub fn inv_f(&self, a: u64) -> Option<u64> {
+        self.work.inv();
+        inv_raw(a, self.p)
+    }
+
+    pub fn pow_f(&self, mut base: u64, mut exponent: u64) -> u64 {
+        let mut acc = 1 % self.p;
+        base %= self.p;
+        while exponent > 0 {
+            if exponent & 1 == 1 {
+                acc = self.mul_f(acc, base);
+            }
+            base = self.sqr_f(base);
+            exponent >>= 1;
+        }
+        acc
+    }
+
+    pub fn sqrt_f(&self, value: u64) -> Option<u64> {
+        let n = value % self.p;
+        if n == 0 {
+            return Some(0);
+        }
+        if self.p % 4 == 3 {
+            let root = self.pow_f(n, (self.p + 1) / 4);
+            return (self.sqr_f(root) == n).then_some(root);
+        }
+        if self.pow_f(n, (self.p - 1) / 2) != 1 {
+            return None;
+        }
+        let mut q = self.p - 1;
+        let mut s = 0u32;
+        while q % 2 == 0 {
+            q /= 2;
+            s += 1;
+        }
+        let mut z = 2u64;
+        while self.pow_f(z, (self.p - 1) / 2) != self.p - 1 {
+            z += 1;
+        }
+        let mut m = s;
+        let mut c = self.pow_f(z, q);
+        let mut t = self.pow_f(n, q);
+        let mut root = self.pow_f(n, q.div_ceil(2));
+        loop {
+            if t == 1 {
+                return Some(root);
+            }
+            let mut i = 0u32;
+            let mut tt = t;
+            while tt != 1 {
+                tt = self.sqr_f(tt);
+                i += 1;
+                if i == m {
+                    return None;
+                }
+            }
+            let mut b = c;
+            for _ in 0..(m - i - 1) {
+                b = self.sqr_f(b);
+            }
+            m = i;
+            c = self.sqr_f(b);
+            t = self.mul_f(t, c);
+            root = self.mul_f(root, b);
+        }
+    }
+
+    pub fn is_on_curve(&self, point: &Pt) -> bool {
+        self.work.filter();
+        if point.inf {
+            return true;
+        }
+        let lhs = self.sqr_f(point.y);
+        let x2 = self.sqr_f(point.x);
+        let rhs = self.add_f(
+            self.add_f(self.mul_f(x2, point.x), self.mul_f(self.a, point.x)),
+            self.b,
+        );
+        lhs == rhs
+    }
+
+    pub fn neg(&self, point: &Pt) -> Pt {
+        if point.inf || point.y == 0 {
+            *point
+        } else {
+            Pt::affine(point.x, self.p - point.y)
+        }
+    }
+
+    pub fn add_point(&self, u: &Pt, v: &Pt) -> Pt {
+        self.work.filter();
+        if u.inf {
+            return *v;
+        }
+        if v.inf {
+            return *u;
+        }
+        self.work.filter();
+        if u.x == v.x {
+            if self.add_f(u.y, v.y) == 0 {
+                return Pt::INFINITY;
+            }
+            return self.double(u);
+        }
+        let dx = self.sub_f(v.x, u.x);
+        let dy = self.sub_f(v.y, u.y);
+        let lambda = self.mul_f(dy, self.inv_f(dx).expect("distinct x has invertible dx"));
+        let x3 = self.sub_f(self.sub_f(self.sqr_f(lambda), u.x), v.x);
+        let y3 = self.sub_f(self.mul_f(lambda, self.sub_f(u.x, x3)), u.y);
+        Pt::affine(x3, y3)
+    }
+
+    pub fn double(&self, u: &Pt) -> Pt {
+        self.work.filter();
+        if u.inf || u.y == 0 {
+            return Pt::INFINITY;
+        }
+        let num = self.add_f(self.mul_f(3 % self.p, self.sqr_f(u.x)), self.a);
+        let den = self.add_f(u.y, u.y);
+        let lambda = self.mul_f(num, self.inv_f(den).expect("non-two-torsion denominator"));
+        let x3 = self.sub_f(self.sub_f(self.sqr_f(lambda), u.x), u.x);
+        let y3 = self.sub_f(self.mul_f(lambda, self.sub_f(u.x, x3)), u.y);
+        Pt::affine(x3, y3)
+    }
+
+    pub fn sub_point(&self, u: &Pt, v: &Pt) -> Pt {
+        self.add_point(u, &self.neg(v))
+    }
+
+    pub fn mul_point(&self, point: &Pt, scalar: u64) -> Pt {
+        let mut acc = Pt::INFINITY;
+        if scalar == 0 || point.inf {
+            return acc;
+        }
+        let top = 63 - scalar.leading_zeros();
+        for i in (0..=top).rev() {
+            acc = self.double(&acc);
+            if (scalar >> i) & 1 == 1 {
+                acc = self.add_point(&acc, point);
+            }
+        }
+        acc
+    }
+
+    pub fn mul_signed(&self, point: &Pt, coefficient: i64) -> Pt {
+        if coefficient >= 0 {
+            self.mul_point(point, coefficient as u64)
+        } else {
+            self.mul_point(&self.neg(point), coefficient.unsigned_abs())
+        }
+    }
+
+    pub fn combine(&self, q: &Pt, a: u64, b: u64) -> Pt {
+        self.add_point(&self.mul_point(&self.g, a), &self.mul_point(q, b))
+    }
+
+    pub fn lift_x(&self, x: u64) -> Option<Pt> {
+        let rhs = self.add_f(
+            self.add_f(self.mul_f(self.sqr_f(x), x), self.mul_f(self.a, x)),
+            self.b,
+        );
+        let y = self.sqrt_f(rhs)?;
+        let y = if y < self.p - y { y } else { self.p - y };
+        Some(Pt::affine(x, y))
+    }
+}
+
+#[derive(Debug)]
+pub struct PublicInstance {
+    pub curve: CountedCurve,
+    pub q: Pt,
+}
+
+impl PublicInstance {
+    pub fn from_raw(raw: &Instance) -> Self {
+        Self {
+            curve: CountedCurve::from_raw(&raw.curve),
+            q: raw.q,
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct FactorBase {
+    pub points: Vec<Pt>,
+    by_x: HashMap<u64, usize>,
+}
+
+impl FactorBase {
+    pub fn build(curve: &CountedCurve, size: usize) -> Option<Self> {
+        let mut points = Vec::with_capacity(size);
+        let mut by_x = HashMap::with_capacity(size);
+        let mut x = 1u64;
+        while points.len() < size && x < curve.p {
+            if let Some(point) = curve.lift_x(x) {
+                if point.y != 0 {
+                    curve.work.probe();
+                    by_x.insert(x, points.len());
+                    points.push(point);
+                }
+            }
+            x += 1;
+        }
+        (points.len() == size).then_some(Self { points, by_x })
+    }
+
+    pub fn lookup(&self, curve: &CountedCurve, point: &Pt) -> Option<(usize, i64)> {
+        if point.inf {
+            return None;
+        }
+        curve.work.probe();
+        let &index = self.by_x.get(&point.x)?;
+        curve.work.filter();
+        Some((
+            index,
+            if self.points[index].y == point.y {
+                1
+            } else {
+                -1
+            },
+        ))
+    }
+
+    pub fn lookup_x(&self, curve: &CountedCurve, x: u64) -> Option<usize> {
+        curve.work.probe();
+        self.by_x.get(&x).copied()
+    }
+
+    pub fn len(&self) -> usize {
+        self.points.len()
+    }
+}
+
+pub fn build_disjoint_pool(
+    curve: &CountedCurve,
+    base: &FactorBase,
+    size: usize,
+) -> Option<FactorBase> {
+    let mut points = Vec::with_capacity(size);
+    let mut by_x = HashMap::with_capacity(size);
+    let mut x = 1u64;
+    while points.len() < size && x < curve.p {
+        if base.lookup_x(curve, x).is_none() {
+            if let Some(point) = curve.lift_x(x) {
+                if point.y != 0 {
+                    curve.work.probe();
+                    by_x.insert(x, points.len());
+                    points.push(point);
+                }
+            }
+        }
+        x += 1;
+    }
+    (points.len() == size).then_some(FactorBase { points, by_x })
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Relation {
+    pub da: u64,
+    pub db: u64,
+    pub coeffs: Vec<(usize, i64)>,
+}
+
+impl Relation {
+    pub fn new(r: u64, da: u64, db: u64, mut coeffs: Vec<(usize, i64)>) -> Self {
+        coeffs.sort_unstable_by_key(|term| term.0);
+        let mut combined: Vec<(usize, i64)> = Vec::new();
+        for (index, coefficient) in coeffs {
+            if let Some(last) = combined.last_mut() {
+                if last.0 == index {
+                    last.1 += coefficient;
+                    continue;
+                }
+            }
+            combined.push((index, coefficient));
+        }
+        combined.retain(|term| term.1 != 0);
+        Self {
+            da: da % r,
+            db: db % r,
+            coeffs: combined,
+        }
+    }
+
+    pub fn subtract(r: u64, left: &Self, right: &Self) -> Self {
+        let mut coeffs = left.coeffs.clone();
+        coeffs.extend(right.coeffs.iter().map(|&(i, c)| (i, -c)));
+        Self::new(
+            r,
+            sub_raw(left.da, right.da, r),
+            sub_raw(left.db, right.db, r),
+            coeffs,
+        )
+    }
+
+    pub fn row(&self, r: u64, columns: usize) -> (Vec<u64>, u64) {
+        let mut row = vec![0; columns];
+        for &(index, coefficient) in &self.coeffs {
+            let magnitude = coefficient.unsigned_abs() % r;
+            row[index] = if coefficient >= 0 {
+                magnitude
+            } else {
+                (r - magnitude) % r
+            };
+        }
+        row[columns - 1] = (r - self.db % r) % r;
+        (row, self.da % r)
+    }
+}
+
+pub fn verify_relation(instance: &PublicInstance, base: &FactorBase, relation: &Relation) -> bool {
+    if !instance.curve.is_on_curve(&instance.q) {
+        return false;
+    }
+    let mut acc = instance
+        .curve
+        .combine(&instance.q, relation.da, relation.db);
+    for &(index, coefficient) in &relation.coeffs {
+        let Some(point) = base.points.get(index) else {
+            return false;
+        };
+        acc = instance
+            .curve
+            .sub_point(&acc, &instance.curve.mul_signed(point, coefficient));
+    }
+    acc.inf
+}
+
+#[derive(Debug)]
+pub struct RankSystem {
+    r: u64,
+    columns: usize,
+    pivots: Vec<(usize, Vec<u64>, u64)>,
+}
+
+impl RankSystem {
+    pub fn new(r: u64, columns: usize) -> Self {
+        Self {
+            r,
+            columns,
+            pivots: Vec::new(),
+        }
+    }
+
+    fn mul(&self, work: &Work, a: u64, b: u64) -> u64 {
+        work.scalar();
+        mul_raw(a, b, self.r)
+    }
+
+    fn sub(&self, work: &Work, a: u64, b: u64) -> u64 {
+        work.scalar();
+        sub_raw(a, b, self.r)
+    }
+
+    fn inv(&self, work: &Work, a: u64) -> Option<u64> {
+        work.scalar();
+        inv_raw(a, self.r)
+    }
+
+    pub fn rank(&self) -> usize {
+        self.pivots.len()
+    }
+
+    pub fn insert(&mut self, work: &Work, mut row: Vec<u64>, mut rhs: u64) -> bool {
+        assert_eq!(row.len(), self.columns);
+        for (column, pivot, pivot_rhs) in &self.pivots {
+            let factor = row[*column];
+            if factor != 0 {
+                for (value, &pivot_value) in row.iter_mut().zip(pivot.iter()) {
+                    if pivot_value != 0 {
+                        *value = self.sub(work, *value, self.mul(work, factor, pivot_value));
+                    }
+                }
+                rhs = self.sub(work, rhs, self.mul(work, factor, *pivot_rhs));
+            }
+        }
+        let Some(column) = row.iter().position(|&value| value != 0) else {
+            return false;
+        };
+        let inverse = self.inv(work, row[column]).expect("prime modulus pivot");
+        for value in &mut row {
+            *value = self.mul(work, inverse, *value);
+        }
+        rhs = self.mul(work, inverse, rhs);
+        let support: Vec<(usize, u64)> = row
+            .iter()
+            .enumerate()
+            .filter(|&(_, &value)| value != 0)
+            .map(|(index, &value)| (index, value))
+            .collect();
+        let r = self.r;
+        for (_, pivot, pivot_rhs) in &mut self.pivots {
+            let factor = pivot[column];
+            if factor != 0 {
+                for &(index, value) in &support {
+                    pivot[index] =
+                        scalar_sub(work, r, pivot[index], scalar_mul(work, r, factor, value));
+                }
+                *pivot_rhs = scalar_sub(work, r, *pivot_rhs, scalar_mul(work, r, factor, rhs));
+            }
+        }
+        self.pivots.push((column, row, rhs));
+        true
+    }
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct SemaevTrace {
+    pub family: &'static str,
+    pub d_solv: u32,
+    pub degree_depends_on_factor_base: bool,
+    pub coefficient_nodes: u32,
+    pub elimination: &'static str,
+}
+
+pub fn record_s3_trace() -> SemaevTrace {
+    SemaevTrace {
+        family: "prime-field short-Weierstrass S3",
+        d_solv: 2,
+        degree_depends_on_factor_base: false,
+        coefficient_nodes: 18,
+        elimination: "resultant in x3; quadratic formula; batched denominator inversion",
+    }
+}
+
+pub fn s3_coefficients(curve: &CountedCurve, x1: u64, x2: u64) -> (u64, u64, u64) {
+    let product = curve.mul_f(x1, x2);
+    let sum = curve.add_f(x1, x2);
+    let difference = curve.sub_f(x1, x2);
+    let a = curve.sqr_f(difference);
+    let inner = curve.add_f(
+        curve.mul_f(sum, curve.add_f(product, curve.a)),
+        curve.mul_f(2, curve.b),
+    );
+    let b = curve.neg_f(curve.mul_f(2, inner));
+    let part = curve.sub_f(product, curve.a);
+    let c = curve.sub_f(curve.sqr_f(part), curve.mul_f(curve.mul_f(4, curve.b), sum));
+    (a, b, c)
+}
+
+pub fn batch_invert(curve: &CountedCurve, values: &[u64]) -> Option<Vec<u64>> {
+    if values.is_empty() {
+        return Some(Vec::new());
+    }
+    let mut prefix = Vec::with_capacity(values.len());
+    let mut product = 1u64;
+    for &value in values {
+        if value == 0 {
+            return None;
+        }
+        product = curve.mul_f(product, value);
+        prefix.push(product);
+    }
+    let mut inverse = curve.inv_f(product)?;
+    let mut output = vec![0; values.len()];
+    for index in (0..values.len()).rev() {
+        let previous = if index == 0 { 1 } else { prefix[index - 1] };
+        output[index] = curve.mul_f(inverse, previous);
+        inverse = curve.mul_f(inverse, values[index]);
+    }
+    Some(output)
+}
+
+pub fn scalar_inverse(work: &Work, value: u64, modulus: u64) -> Option<u64> {
+    work.scalar();
+    inv_raw(value, modulus)
+}
+
+#[derive(Clone, Debug)]
+struct SparseRow {
+    entries: Vec<(usize, u64)>,
+    rhs: u64,
+}
+
+#[derive(Clone, Debug)]
+struct Elimination {
+    column: usize,
+    row: SparseRow,
+}
+
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct LinearAlgebraStats {
+    pub input_rows: usize,
+    pub input_columns: usize,
+    pub peeled_columns: usize,
+    pub leaf_fill_columns: usize,
+    pub core_rows: usize,
+    pub core_columns: usize,
+    pub spmv: u64,
+    pub bm_steps: u64,
+    pub wiedemann_attempts: u64,
+    pub fill_bound: usize,
+}
+
+fn scalar_mul(work: &Work, r: u64, a: u64, b: u64) -> u64 {
+    work.scalar();
+    mul_raw(a, b, r)
+}
+
+fn scalar_add(work: &Work, r: u64, a: u64, b: u64) -> u64 {
+    work.scalar();
+    add_raw(a, b, r)
+}
+
+fn scalar_sub(work: &Work, r: u64, a: u64, b: u64) -> u64 {
+    work.scalar();
+    sub_raw(a, b, r)
+}
+
+fn scalar_inv(work: &Work, r: u64, a: u64) -> Option<u64> {
+    work.scalar();
+    inv_raw(a, r)
+}
+
+fn sparse_mat_vec(work: &Work, r: u64, rows: &[SparseRow], vector: &[u64]) -> Vec<u64> {
+    let mut output = Vec::with_capacity(rows.len());
+    for row in rows {
+        let mut value = 0;
+        for &(column, coefficient) in &row.entries {
+            value = scalar_add(
+                work,
+                r,
+                value,
+                scalar_mul(work, r, coefficient, vector[column]),
+            );
+        }
+        output.push(value);
+    }
+    output
+}
+
+fn sparse_transpose_vec(
+    work: &Work,
+    r: u64,
+    rows: &[SparseRow],
+    vector: &[u64],
+    columns: usize,
+) -> Vec<u64> {
+    let mut output = vec![0; columns];
+    for (row_index, row) in rows.iter().enumerate() {
+        for &(column, coefficient) in &row.entries {
+            output[column] = scalar_add(
+                work,
+                r,
+                output[column],
+                scalar_mul(work, r, coefficient, vector[row_index]),
+            );
+        }
+    }
+    output
+}
+
+fn dot(work: &Work, r: u64, left: &[u64], right: &[u64]) -> u64 {
+    let mut output = 0;
+    for (&a, &b) in left.iter().zip(right) {
+        output = scalar_add(work, r, output, scalar_mul(work, r, a, b));
+    }
+    output
+}
+
+fn splitmix(work: &Work, state: &mut u64) -> u64 {
+    work.hash();
+    *state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    let mut z = *state;
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    z ^ (z >> 31)
+}
+
+fn berlekamp_massey(
+    work: &Work,
+    r: u64,
+    sequence: &[u64],
+    stats: &mut LinearAlgebraStats,
+) -> Option<Vec<u64>> {
+    let mut c = vec![1u64];
+    let mut b = vec![1u64];
+    let mut length = 0usize;
+    let mut shift = 1usize;
+    let mut previous_delta = 1u64;
+    for (index, &value) in sequence.iter().enumerate() {
+        stats.bm_steps += 1;
+        let mut delta = value;
+        for j in 1..=length.min(c.len() - 1).min(index) {
+            delta = scalar_add(
+                work,
+                r,
+                delta,
+                scalar_mul(work, r, c[j], sequence[index - j]),
+            );
+        }
+        if delta == 0 {
+            shift += 1;
+            continue;
+        }
+        let inverse = scalar_inv(work, r, previous_delta)?;
+        let factor = scalar_mul(work, r, delta, inverse);
+        let old_c = c.clone();
+        if c.len() < b.len() + shift {
+            c.resize(b.len() + shift, 0);
+        }
+        for (j, &coefficient) in b.iter().enumerate() {
+            c[j + shift] = scalar_sub(
+                work,
+                r,
+                c[j + shift],
+                scalar_mul(work, r, factor, coefficient),
+            );
+        }
+        if 2 * length <= index {
+            length = index + 1 - length;
+            b = old_c;
+            previous_delta = delta;
+            shift = 1;
+        } else {
+            shift += 1;
+        }
+    }
+    Some(c)
+}
+
+fn wiedemann(
+    work: &Work,
+    r: u64,
+    rows: &[SparseRow],
+    rhs: &[u64],
+    columns: usize,
+    seed: u64,
+    stats: &mut LinearAlgebraStats,
+) -> Option<Vec<u64>> {
+    if columns == 0 {
+        return Some(Vec::new());
+    }
+    if rows.len() < columns || rows.len() != rhs.len() {
+        return None;
+    }
+    for attempt in 0..8u64 {
+        stats.wiedemann_attempts += 1;
+        let square = rows.len() == columns;
+        let (operator_rows, operator_rhs) = if square {
+            (rows.to_vec(), rhs.to_vec())
+        } else {
+            (
+                Vec::new(),
+                sparse_transpose_vec(work, r, rows, rhs, columns),
+            )
+        };
+        let apply = |vector: &[u64], work: &Work, stats: &mut LinearAlgebraStats| {
+            stats.spmv += if square { 1 } else { 2 };
+            if square {
+                sparse_mat_vec(work, r, &operator_rows, vector)
+            } else {
+                let product = sparse_mat_vec(work, r, rows, vector);
+                sparse_transpose_vec(work, r, rows, &product, columns)
+            }
+        };
+        let mut rng = seed ^ attempt.wrapping_mul(0xD1B5_4A32_D192_ED03);
+        let projection: Vec<u64> = (0..columns).map(|_| splitmix(work, &mut rng) % r).collect();
+        let mut sequence = Vec::with_capacity(2 * columns + 1);
+        let mut vector = operator_rhs.clone();
+        for _ in 0..=2 * columns {
+            sequence.push(dot(work, r, &projection, &vector));
+            vector = apply(&vector, work, stats);
+        }
+        let mut connection = berlekamp_massey(work, r, &sequence, stats)?;
+        while connection.len() > 1 && connection.last() == Some(&0) {
+            connection.pop();
+        }
+        let degree = connection.len().saturating_sub(1);
+        if degree == 0 || degree > columns {
+            continue;
+        }
+        let minimal: Vec<u64> = connection.iter().rev().copied().collect();
+        let leading_inverse = scalar_inv(work, r, minimal[0])?;
+        let mut solution = vec![0; columns];
+        vector = operator_rhs.clone();
+        for coefficient in minimal.iter().skip(1) {
+            for (output, &v) in solution.iter_mut().zip(&vector) {
+                *output = scalar_add(work, r, *output, scalar_mul(work, r, *coefficient, v));
+            }
+            vector = apply(&vector, work, stats);
+        }
+        for output in &mut solution {
+            *output = scalar_mul(work, r, *output, (r - leading_inverse) % r);
+        }
+        let check = sparse_mat_vec(work, r, rows, &solution);
+        if check == rhs {
+            return Some(solution);
+        }
+    }
+    None
+}
+
+pub fn solve_sge_wiedemann(
+    work: &Work,
+    r: u64,
+    relations: &[Relation],
+    base_size: usize,
+    hub_size: usize,
+    seed: u64,
+) -> Option<(Vec<u64>, LinearAlgebraStats)> {
+    let columns = base_size + 1;
+    let mut rows: Vec<SparseRow> = relations
+        .iter()
+        .map(|relation| {
+            let mut entries: Vec<(usize, u64)> = relation
+                .coeffs
+                .iter()
+                .map(|&(index, coefficient)| {
+                    let magnitude = coefficient.unsigned_abs() % r;
+                    (
+                        index,
+                        if coefficient >= 0 {
+                            magnitude
+                        } else {
+                            (r - magnitude) % r
+                        },
+                    )
+                })
+                .filter(|&(_, value)| value != 0)
+                .collect();
+            let target = (r - relation.db % r) % r;
+            if target != 0 {
+                entries.push((base_size, target));
+            }
+            entries.sort_unstable_by_key(|entry| entry.0);
+            SparseRow {
+                entries,
+                rhs: relation.da % r,
+            }
+        })
+        .collect();
+    let mut active: Vec<bool> = vec![true; columns];
+    let mut eliminations = Vec::new();
+    let mut stats = LinearAlgebraStats {
+        input_rows: rows.len(),
+        input_columns: columns,
+        fill_bound: 16,
+        ..LinearAlgebraStats::default()
+    };
+    loop {
+        let mut column_weights = vec![0usize; columns];
+        for row in &rows {
+            for &(column, _) in &row.entries {
+                column_weights[column] += 1;
+            }
+        }
+        let singleton = (0..columns).find(|&column| active[column] && column_weights[column] == 1);
+        let leaf_candidate = (hub_size..base_size).find(|&column| {
+            if !active[column] || column_weights[column] == 0 || column_weights[column] > 4 {
+                return false;
+            }
+            rows.iter()
+                .filter(|row| row.entries.iter().any(|entry| entry.0 == column))
+                .any(|row| row.entries.len() <= 8)
+        });
+        let Some(column) = singleton.or(leaf_candidate) else {
+            break;
+        };
+        let (pivot_index, _) = rows
+            .iter()
+            .enumerate()
+            .filter(|(_, row)| row.entries.iter().any(|entry| entry.0 == column))
+            .min_by_key(|(_, row)| row.entries.len())?;
+        let mut pivot = rows.remove(pivot_index);
+        let pivot_position = pivot.entries.iter().position(|entry| entry.0 == column)?;
+        let pivot_value = pivot.entries[pivot_position].1;
+        let inverse = scalar_inv(work, r, pivot_value)?;
+        for entry in &mut pivot.entries {
+            entry.1 = scalar_mul(work, r, entry.1, inverse);
+        }
+        pivot.rhs = scalar_mul(work, r, pivot.rhs, inverse);
+        let pivot_entries = pivot.entries.clone();
+        let pivot_rhs = pivot.rhs;
+        for row in &mut rows {
+            let Some(position) = row.entries.iter().position(|entry| entry.0 == column) else {
+                continue;
+            };
+            let factor = row.entries[position].1;
+            row.entries.remove(position);
+            for &(pivot_column, value) in &pivot_entries {
+                if pivot_column == column {
+                    continue;
+                }
+                let update = scalar_mul(work, r, factor, value);
+                if let Some(existing) = row.entries.iter_mut().find(|entry| entry.0 == pivot_column)
+                {
+                    existing.1 = scalar_sub(work, r, existing.1, update);
+                } else {
+                    row.entries.push((pivot_column, (r - update) % r));
+                }
+            }
+            row.rhs = scalar_sub(work, r, row.rhs, scalar_mul(work, r, factor, pivot_rhs));
+            row.entries.retain(|entry| entry.1 != 0);
+            row.entries.sort_unstable_by_key(|entry| entry.0);
+            if row.entries.len() > 16 {
+                return None;
+            }
+        }
+        active[column] = false;
+        stats.peeled_columns += 1;
+        if column >= hub_size && column < base_size && singleton != Some(column) {
+            stats.leaf_fill_columns += 1;
+        }
+        eliminations.push(Elimination { column, row: pivot });
+    }
+    let core_columns: Vec<usize> = (0..columns).filter(|&column| active[column]).collect();
+    let mut core_solution = Vec::new();
+    if !core_columns.is_empty() {
+        let mapping: HashMap<usize, usize> = core_columns
+            .iter()
+            .enumerate()
+            .map(|(index, &column)| (column, index))
+            .collect();
+        let core_rows: Vec<SparseRow> = rows
+            .iter()
+            .map(|row| SparseRow {
+                entries: row
+                    .entries
+                    .iter()
+                    .map(|&(column, value)| (mapping[&column], value))
+                    .collect(),
+                rhs: row.rhs,
+            })
+            .collect();
+        let core_rhs: Vec<u64> = core_rows.iter().map(|row| row.rhs).collect();
+        stats.core_rows = core_rows.len();
+        stats.core_columns = core_columns.len();
+        core_solution = wiedemann(
+            work,
+            r,
+            &core_rows,
+            &core_rhs,
+            core_columns.len(),
+            seed,
+            &mut stats,
+        )?;
+    }
+    let mut solution = vec![0; columns];
+    for (index, &column) in core_columns.iter().enumerate() {
+        solution[column] = core_solution[index];
+    }
+    for elimination in eliminations.iter().rev() {
+        let mut value = elimination.row.rhs;
+        for &(column, coefficient) in &elimination.row.entries {
+            if column != elimination.column {
+                value = scalar_sub(
+                    work,
+                    r,
+                    value,
+                    scalar_mul(work, r, coefficient, solution[column]),
+                );
+            }
+        }
+        solution[elimination.column] = value;
+    }
+    for relation in relations {
+        let (row, rhs) = relation.row(r, columns);
+        if dot(work, r, &row, &solution) != rhs {
+            return None;
+        }
+    }
+    Some((solution, stats))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn s3_trace_matches_incumbent_formula() {
+        let raw = generate_instance(16, 11);
+        let curve = CountedCurve::from_raw(&raw.curve);
+        for x1 in [1, 7, 19, 31] {
+            for x2 in [2, 11, 23, 37] {
+                let expected = super::super::residual_walk::s3_in_x3(&raw.curve, x1, x2);
+                assert_eq!(s3_coefficients(&curve, x1, x2), expected);
+            }
+        }
+        let trace = record_s3_trace();
+        assert_eq!(trace.d_solv, 2);
+        assert!(!trace.degree_depends_on_factor_base);
+    }
+
+    #[test]
+    fn batch_inverse_matches_individual() {
+        let raw = generate_instance(16, 23);
+        let curve = CountedCurve::from_raw(&raw.curve);
+        let values = [2, 7, 19, 101, 1009];
+        let batched = batch_invert(&curve, &values).unwrap();
+        for (&value, &inverse) in values.iter().zip(&batched) {
+            assert_eq!(mul_raw(value, inverse, curve.p), 1);
+            assert_eq!(inverse, curve.inv_f(value).unwrap());
+        }
+    }
+
+    #[test]
+    fn relation_replay_rejects_mutation() {
+        let raw = generate_instance(16, 37);
+        let public = PublicInstance::from_raw(&raw);
+        let base = FactorBase::build(&public.curve, 3).unwrap();
+        let point = public.curve.add_point(&public.curve.g, &public.q);
+        let relation = Relation::new(public.curve.r, 1, 1, vec![(0, 1)]);
+        let expected = public
+            .curve
+            .add_point(&point, &public.curve.neg(&base.points[0]));
+        if expected.inf {
+            assert!(verify_relation(&public, &base, &relation));
+        } else {
+            assert!(!verify_relation(&public, &base, &relation));
+        }
+        let valid = Relation::new(public.curve.r, 0, 0, vec![(0, 1), (0, -1)]);
+        assert!(verify_relation(&public, &base, &valid));
+    }
+
+    #[test]
+    fn sparse_wiedemann_solves_unpeeled_core() {
+        let r = 101;
+        let work = Work::default();
+        let relations = vec![
+            Relation::new(r, 7, r - 1, vec![(0, 2)]),
+            Relation::new(r, 11, r - 3, vec![(0, 1)]),
+        ];
+        let (solution, stats) = solve_sge_wiedemann(&work, r, &relations, 1, 1, 19).unwrap();
+        assert_eq!(solution, [2, 3]);
+        assert_eq!(stats.peeled_columns, 0);
+        assert!(stats.spmv > 0);
+        assert!(stats.bm_steps > 0);
+    }
+
+    #[test]
+    fn sge_wiedemann_recovers_coordinate_free_system() {
+        let r = 101;
+        let work = Work::default();
+        let expected = [17, 29, 43, 71];
+        let relations = vec![
+            Relation::new(r, 17, 0, vec![(0, 1)]),
+            Relation::new(r, 29, 0, vec![(1, 1)]),
+            Relation::new(r, 43, 0, vec![(2, 1)]),
+            Relation::new(r, 59, r - 1, vec![(0, 1), (1, 1), (2, 1)]),
+        ];
+        let (solution, stats) = solve_sge_wiedemann(&work, r, &relations, 3, 2, 7).unwrap();
+        assert_eq!(solution, expected);
+        assert_eq!(solution[3], 71);
+        assert!(work.f_mul_eq() > 0);
+        assert_eq!(stats.input_columns, 4);
+    }
+}
