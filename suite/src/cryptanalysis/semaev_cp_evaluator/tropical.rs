@@ -1,19 +1,28 @@
+pub mod analysis;
+
 use super::*;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TropicalArm {
+    Unshifted,
     FullShift,
     TropicalShift,
     NullValuation,
 }
 
 impl TropicalArm {
-    pub const ALL: [Self; 3] = [Self::FullShift, Self::TropicalShift, Self::NullValuation];
+    pub const ALL: [Self; 4] = [
+        Self::Unshifted,
+        Self::FullShift,
+        Self::TropicalShift,
+        Self::NullValuation,
+    ];
 
     pub fn name(self) -> &'static str {
         match self {
+            Self::Unshifted => "unshifted_f4",
             Self::FullShift => "full_shift_f4",
             Self::TropicalShift => "tropical_shift_f4",
             Self::NullValuation => "null_valuation_f4",
@@ -95,6 +104,43 @@ impl TropicalOutput {
     pub fn logical_retained_bytes(&self) -> u64 {
         self.work.logical_retained_bytes() + self.stats.max_auxiliary_bytes
     }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MatrixGate {
+    pub compared: bool,
+    pub pass: bool,
+    pub one_sided: bool,
+    pub full_elements: u64,
+    pub tropical_elements: u64,
+}
+
+pub fn matrix_gate(
+    full_elements: u64,
+    tropical_elements: u64,
+    full_work: u64,
+    tropical_work: u64,
+) -> MatrixGate {
+    let compared = full_elements > 0 && tropical_elements > 0;
+    let one_sided = (full_elements > 0) != (tropical_elements > 0);
+    let pass = compared
+        && tropical_elements.saturating_mul(10) <= full_elements.saturating_mul(9)
+        && tropical_work < full_work;
+    MatrixGate {
+        compared,
+        pass,
+        one_sided,
+        full_elements,
+        tropical_elements,
+    }
+}
+
+pub fn matrix_gate_admitted(gates: &[MatrixGate]) -> bool {
+    let compared = gates.iter().filter(|gate| gate.compared).count();
+    compared > 0
+        && gates
+            .iter()
+            .all(|gate| !gate.one_sided && (!gate.compared || gate.pass))
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -267,6 +313,13 @@ fn shift_graph(
     poly: &Poly,
     arm: TropicalArm,
 ) -> Result<ShiftGraph, String> {
+    if arm == TropicalArm::Unshifted {
+        return Ok(ShiftGraph {
+            selected: vec![[0, 0]],
+            nonconvex: false,
+            auxiliary_bytes: 0,
+        });
+    }
     let nodes = graph_nodes(stats, cf);
     let edges = graph_edges(stats, cf, &nodes);
     let lifted = if arm == TropicalArm::FullShift {
@@ -290,8 +343,8 @@ fn shift_graph(
         }
     }
     stats.retained_shift_nodes += selected.len() as u64;
-    let nonconvex =
-        arm == TropicalArm::TropicalShift && midpoint_hole(&selected, &nodes, Some(stats));
+    let nonconvex = matches!(arm, TropicalArm::TropicalShift | TropicalArm::NullValuation)
+        && midpoint_hole(&selected, &nodes, Some(stats));
     if nonconvex {
         stats.nonconvex_cells += 1;
     }
@@ -651,6 +704,73 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn matrix_gate_requires_both_nonzero_and_rejects_contrary_cells() {
+        let zero_zero = matrix_gate(0, 0, 100, 50);
+        assert!(!zero_zero.compared);
+        assert!(!zero_zero.pass);
+        assert!(!matrix_gate_admitted(&[zero_zero]));
+        let full_only = matrix_gate(100, 0, 100, 1);
+        assert!(full_only.one_sided);
+        assert!(!full_only.pass);
+        assert!(!matrix_gate_admitted(&[full_only]));
+        let tropical_only = matrix_gate(0, 100, 100, 1);
+        assert!(tropical_only.one_sided);
+        assert!(!tropical_only.pass);
+        assert!(!matrix_gate_admitted(&[tropical_only]));
+        let passing = matrix_gate(100, 90, 100, 99);
+        assert!(passing.compared && passing.pass);
+        assert!(matrix_gate_admitted(&[zero_zero, passing]));
+        let contrary = matrix_gate(100, 91, 100, 99);
+        assert!(contrary.compared && !contrary.pass);
+        assert!(!matrix_gate_admitted(&[passing, contrary]));
+        let work_contrary = matrix_gate(100, 90, 100, 100);
+        assert!(!matrix_gate_admitted(&[passing, work_contrary]));
+    }
+
+    #[test]
+    fn null_and_tropical_share_nonconvexity_accounting() {
+        let instance = control_instance();
+        let mut cf = CounterField::new(instance.p);
+        let s4 = expanded_s4_poly(&mut cf, &instance);
+        let a = s3_coeffs_counted(&mut cf, &instance, 2, 3);
+        let left = left_features_counted(&mut cf, &a);
+        let (expanded, _) = expanded_s5_poly(&mut cf, &s4, &left);
+        let mut tropical_stats = TropicalStats::default();
+        let tropical = shift_graph(
+            &mut cf,
+            &mut tropical_stats,
+            &expanded,
+            TropicalArm::TropicalShift,
+        )
+        .unwrap();
+        let mut null_stats = TropicalStats::default();
+        let null = shift_graph(
+            &mut cf,
+            &mut null_stats,
+            &expanded,
+            TropicalArm::NullValuation,
+        )
+        .unwrap();
+        assert_eq!(tropical.selected, null.selected);
+        assert!(tropical.nonconvex && null.nonconvex);
+        assert_eq!(
+            tropical_stats.nonconvexity_tests,
+            null_stats.nonconvexity_tests
+        );
+        assert!(null_stats.nonconvexity_tests > 0);
+        let mut unshifted_stats = TropicalStats::default();
+        let unshifted = shift_graph(
+            &mut cf,
+            &mut unshifted_stats,
+            &expanded,
+            TropicalArm::Unshifted,
+        )
+        .unwrap();
+        assert_eq!(unshifted.selected, vec![[0, 0]]);
+        assert_eq!(unshifted_stats.tropical_integer_ops(), 0);
     }
 
     #[test]

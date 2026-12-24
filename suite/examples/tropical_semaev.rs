@@ -1,5 +1,6 @@
 use cryptanalysis_suite::cryptanalysis::semaev_cp_evaluator::tropical::{
-    evaluate_cell_screen, evaluate_shift, shift_selections, TropicalArm, TropicalOutput,
+    evaluate_cell_screen, evaluate_shift, matrix_gate, matrix_gate_admitted, shift_selections,
+    MatrixGate, TropicalArm, TropicalOutput,
 };
 use cryptanalysis_suite::cryptanalysis::semaev_cp_evaluator::{
     development_instances, evaluate, held_out_instances, independent_group_replay, EvalOutput,
@@ -97,22 +98,17 @@ fn run_cell(name: String, instance: PublicInstance) -> Value {
             _ => false,
         };
     let matrix_gate = match (arms.get("full_shift_f4"), arms.get("tropical_shift_f4")) {
-        (Some(full), Some(tropical)) => {
-            let full_elements = full["stats"]["max_f4_matrix_elements"]
+        (Some(full), Some(tropical)) => matrix_gate(
+            full["stats"]["max_f4_matrix_elements"]
                 .as_u64()
-                .unwrap_or(0);
-            let tropical_elements = tropical["stats"]["max_f4_matrix_elements"]
+                .unwrap_or(0),
+            tropical["stats"]["max_f4_matrix_elements"]
                 .as_u64()
-                .unwrap_or(0);
-            let compared = full_elements > 0 || tropical_elements > 0;
-            let pass = compared
-                && full_elements > 0
-                && tropical_elements * 10 <= full_elements * 9
-                && tropical["complete_work"].as_u64().unwrap_or(u64::MAX)
-                    < full["complete_work"].as_u64().unwrap_or(0);
-            json!({"compared": compared, "pass": pass, "full_elements": full_elements, "tropical_elements": tropical_elements})
-        }
-        _ => json!({"compared": false, "pass": false}),
+                .unwrap_or(0),
+            full["complete_work"].as_u64().unwrap_or(0),
+            tropical["complete_work"].as_u64().unwrap_or(u64::MAX),
+        ),
+        _ => matrix_gate(0, 0, 0, 0),
     };
     json!({
         "cell": name,
@@ -265,14 +261,13 @@ fn main() {
                 .into_iter()
                 .all(|arm| cell["exact"][arm.name()] == true)
         });
-    let matrix_cells = f4_cells
+    let matrix_gates: Vec<MatrixGate> = f4_cells
         .iter()
-        .filter(|cell| cell["matrix_gate"]["compared"] == true)
-        .count();
-    let matrix_gate = matrix_cells > 0
-        && f4_cells.iter().all(|cell| {
-            cell["matrix_gate"]["compared"] != true || cell["matrix_gate"]["pass"] == true
-        });
+        .map(|cell| serde_json::from_value(cell["matrix_gate"].clone()).unwrap())
+        .collect();
+    let matrix_cells = matrix_gates.iter().filter(|gate| gate.compared).count();
+    let one_sided_matrix_cells = matrix_gates.iter().filter(|gate| gate.one_sided).count();
+    let matrix_gate = matrix_gate_admitted(&matrix_gates);
     let nonconvex = f4_cells.iter().any(|cell| {
         cell["arms"]["tropical_shift_f4"]["stats"]["nonconvex_cells"]
             .as_u64()
@@ -320,6 +315,7 @@ fn main() {
             "cell_screen_exact": screen_exact,
             "shift_arms_exact": shift_exact,
             "realized_matrix_cells": matrix_cells,
+            "one_sided_matrix_cells": one_sided_matrix_cells,
             "matrix_and_work_gate": matrix_gate,
             "nonconvex_observed": nonconvex,
             "tropical_null_selection_mismatch_cells": tropical_null_selection_mismatch_cells,
