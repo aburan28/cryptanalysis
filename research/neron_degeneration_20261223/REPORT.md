@@ -1,7 +1,8 @@
 # Degeneration to a nodal cubic through a Néron model
 
-Status: Lean qualification, the final `59149c7913` release tests, and the same-head CLI replay pair pass.
-Strict Clippy stops on 40 inherited findings with none in the new module. Every research statement is `[pcc:unverified]`. Public toy/synthetic instances only;
+Status: Lean qualification, the corrected `79dd36f0fa` eight-test release qualification, and the additive v2
+CLI replay pair pass. Strict Clippy on Rust 1.101.0 stops on42 inherited findings with none in the corrected module. Every research statement is
+`[pcc:unverified]`. Public toy/synthetic instances only;
 no production target, PCC claim, benchmark row, or sub-rho assertion is made.
 
 ## Exact global model and hypotheses
@@ -89,25 +90,31 @@ Rust arithmetic and the latter remains an external theorem citation.
 
 ## Charged work
 
-The deterministic JSON certificate separates model construction, transport, destination solving and return.
-Field multiplications/inversions, group operations, torus multiplications and equality/certificate checks are
-reported in their actual phase. Model setup is included in `cold_total`. One `certificate_check` is the charged
-high-level unit for each exact invariant, on-curve, node, tangent or divisibility test; it includes any raw
-arithmetic inside that test and is not converted into a field operation or timing estimate.
+The deterministic v2 JSON certificate separates model construction, transport, destination solving and return.
+Every finite-field multiplication and inversion requires a mutable `StageCost`, including rational-coordinate
+reduction and all on-curve, invariant, node and tangent certificate internals. Global and finite negations also
+increment their respective group counters. Model setup is included in `cold_total`.
 
 | Phase | Rational group | Finite group | Field mul. | Field inv. | Torus mul. | Equality | Certificate checks |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Model construction | 42 | 65 | 321 | 43 | 0 | 69 | 4,713 |
-| Transport | 0 | 25 | 197 | 68 | 25 | 50 | 29 |
+| Model construction | 43 | 67 | 44,821 | 143 | 0 | 69 | 4,714 |
+| Transport | 0 | 25 | 1,457 | 68 | 25 | 50 | 29 |
 | Destination solving | 0 | 0 | 20 | 0 | 20 | 18 | 0 |
-| Return | 0 | 9 | 57 | 5 | 0 | 4 | 0 |
-| **Cold total** | **42** | **99** | **595** | **116** | **45** | **141** | **4,742** |
+| Return | 0 | 9 | 228 | 5 | 0 | 4 | 0 |
+| **Cold total** | **43** | **101** | **46,526** | **216** | **45** | **141** | **4,743** |
 
 The four target transports perform16 equality checks in total. Destination solving performs20 torus
 multiplications and18 equality checks including power replay; return performs9 finite group operations and4
-source equality checks. These are the exact deterministic ledgers in `CERTIFICATE.json`.
+source equality checks. These are the actual instrumented ledgers in `CERTIFICATE-v2.json`.
 
-No wall time is reported as a benchmark. A missing timing or operation category is not interpreted as zero.
+Independent review identified omitted reduction, exponentiation and negation work in v1. Direct execution
+reconciles 50 two-coordinate reductions to100 multiplications and100 inversions, the order-five power to four
+multiplications, and both negation group counters. A separate test recomputes `cold_total` as the exact sum of
+all four stage ledgers. The v1 certificate files and hash remain unchanged as superseded accounting evidence;
+the corrected v2 files are additive. `[pcc:unverified]`
+
+One `certificate_check` remains a high-level test counter, not a timing estimate. No wall time is reported as a
+benchmark, and no missing timing or operation category is interpreted as zero.
 
 ## Bounded obstruction for the tested rational-section family
 
@@ -129,9 +136,9 @@ Frozen files and hashes:
 
 - `INPUTS.json`: `e8f1037d66bcc316fd25704b036ccbcd4b929572d727324133807b51ab686687`.
 - `SEEDS.json`: `523ca54cb287f69303a4d0cb313ce434b0403f951a4a52305db54f2ad6e2fa6a`.
-- `PROTOCOL.md`: `3f681dbaca8142d9e4f0a6ba8a4127c4b391f127627a6ef540006ea45dd5d9f7` (only prose-lint tags
-  changed after the initial freeze; no mathematical input or decision rule changed).
-- Source commit: `59149c7913bb2231b85cce4e87f8fb53d0543919`.
+- `PROTOCOL.md`: `9981fde5de87d14462c0bb0c2f0e6753d3cd82bdf07e5f1656aa493e05edf1a8`, including
+  Amendment 01; no mathematical input or decision rule changed.
+- Corrected source commit: `79dd36f0fac7f69e13ef15a5d7d70ccdf312d60e`.
 
 Commands:
 
@@ -144,14 +151,15 @@ cd /home/adamburan/work/crypto-lean
 lake env lean /home/adamburan/work/wt-neron-degeneration-20261223/research/neron_degeneration_20261223/NodalCertificates.lean
 ```
 
-At `59149c7913`, `cargo test --release --lib neron_degeneration` passed 6/6 tests on Rust 1.99.1. Git checkpoint
-`20261223T070809Z-59149c7913bb` admitted the run. `tools/prepush_research_gate.py --base origin/main` returned
+At `79dd36f0fa`, `cargo test --release --lib neron_degeneration` passed 8/8 tests on Rust 1.101.0. Git checkpoint
+`20261224T210322Z-79dd36f0fac7` admitted the run. `tools/prepush_research_gate.py --base origin/main` returned
 `STATUS: OK` with zero touched/unverified claims. `pcc ledger verify` remains blocked by the inherited keyring
-parity difference. Final strict Clippy stops on 40 inherited findings and has no finding in the new module.
-The final same-head CLI pair `CERTIFICATE.json` and `CERTIFICATE.replay.json` is byte-identical with SHA-256
-`fa3b1bede3b36150a4d4fbd6c2f5c94db750849609b33ac450b8520c04f75547`; the corrected-head executable SHA-256 is
-`47918d187fe3e2e2064159db3bab1058803d233d7fa7466fef36baba9275339d`. The earlier-head identical payload is
-preserved as `CERTIFICATE-8a2456c713.json`.
+parity difference. Corrected strict Clippy on Rust 1.101.0 stops on42 inherited findings and has no finding in
+the new module.
+The additive same-head pair `CERTIFICATE-v2.json` and `CERTIFICATE-v2.replay.json` is byte-identical with SHA-256
+`f2583389190752a2239fc123d718791b9643570e4e32416ab13ee3a993eb13ad`; the corrected executable SHA-256 is
+`28ad19019c342f43302319e4c6cbf3388789ca1e5898ea352e680b2f139538d2`. The original v1 pair and the
+`CERTIFICATE-8a2456c713.json` development payload remain unchanged at the previously reported hash.
 
 The full-crate format check is red on inherited files; touched Rust files pass `rustfmt --check`. Current GitHub
 checks did not start because of the repository Actions budget, as confirmed by their annotations. `docs/ACTIVE.md`

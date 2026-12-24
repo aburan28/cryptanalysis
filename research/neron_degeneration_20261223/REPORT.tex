@@ -42,15 +42,15 @@ For every evaluator-held $d=1,2,3,4$, only $Q=[d]P$ coordinates enter transfer. 
 \toprule
 Phase & RGrp & FGrp & FMul & FInv & TMul & Eq & Cert \\
 \midrule
-Model & 42 & 65 & 321 & 43 & 0 & 69 & 4713 \\
-Transport & 0 & 25 & 197 & 68 & 25 & 50 & 29 \\
+Model & 43 & 67 & 44821 & 143 & 0 & 69 & 4714 \\
+Transport & 0 & 25 & 1457 & 68 & 25 & 50 & 29 \\
 Destination & 0 & 0 & 20 & 0 & 20 & 18 & 0 \\
-Return & 0 & 9 & 57 & 5 & 0 & 4 & 0 \\
+Return & 0 & 9 & 228 & 5 & 0 & 4 & 0 \\
 \midrule
-Cold total & 42 & 99 & 595 & 116 & 45 & 141 & 4742 \\
+Cold total & 43 & 101 & 46526 & 216 & 45 & 141 & 4743 \\
 \bottomrule
 \end{tabular}}\par
-RGrp/FGrp are rational/finite group operations, FMul/FInv are field multiplications/inversions, TMul is torus multiplication, Eq is equality checking, and Cert is a charged high-level certificate test. Model setup is included in the cold total.
+RGrp/FGrp are rational/finite group operations, FMul/FInv are field multiplications/inversions, TMul is torus multiplication, Eq is equality checking, and Cert is a charged high-level certificate test. Model setup is included in the cold total. In v2 every finite-field multiplication/inversion takes a stage ledger, including certificate internals. Direct probes reconcile 50 two-coordinate reductions to 100/100 multiplications/inversions, the order power to four multiplications, and both negation group counters. The v1 receipts remain unchanged as superseded accounting evidence.
 
 The Rust module checks exact rational and finite arithmetic, invariants, complete point counts, global and special orders, smooth-input rejection, node/tangent certification, forward/inverse maps, homomorphism, destination replay, source return, and negative mutations. The initial tangent-cone defect and its $-3h-a_2$ correction are retained in the session log. Lean checks the source images, finite homomorphism, exact order and inverse identities using only standard axioms; the receipt is \texttt{LEAN-Axioms.txt}.
 
@@ -59,10 +59,10 @@ The controls $E/\mathbb F_7:y^2=x^3+3$, $r=13$, $P=(1,2)$, and $E/\mathbb F_{67}
 
 A scalable continuation needs global sections beyond rational small torsion, a sublinear coordinate-only section selector, and a separately charged destination mechanism. The present certificate does not meet the $o(\sqrt r)$ escalation gate.
 
-The corrected head passes 6/6 focused release tests on Rust 1.99.1 under Git checkpoint \path{20261223T070809Z-59149c7913bb}. The research pre-push gate passes with zero touched claims. Strict Clippy stops on 40 inherited findings, none in the new module. The final same-head reports have identical SHA-256 \path{fa3b1bede3b36150a4d4fbd6c2f5c94db750849609b33ac450b8520c04f75547}; the executable SHA-256 is \path{47918d187fe3e2e2064159db3bab1058803d233d7fa7466fef36baba9275339d}.
+The corrected head passes 8/8 focused release tests on Rust 1.101.0 under Git checkpoint \path{20261224T210322Z-79dd36f0fac7}. The research pre-push gate passes with zero touched claims. Strict Clippy stops on 42 inherited findings, none in the corrected module. The additive v2 same-head reports have identical SHA-256 \path{f2583389190752a2239fc123d718791b9643570e4e32416ab13ee3a993eb13ad}; the executable SHA-256 is \path{28ad19019c342f43302319e4c6cbf3388789ca1e5898ea352e680b2f139538d2}.
 
 Frozen inputs: \texttt{INPUTS.json} SHA-256 \path{e8f1037d66bcc316fd25704b036ccbcd4b929572d727324133807b51ab686687};
-\texttt{SEEDS.json} SHA-256 \path{523ca54cb287f69303a4d0cb313ce434b0403f951a4a52305db54f2ad6e2fa6a}. Source: \path{59149c7913bb2231b85cce4e87f8fb53d0543919}. Protocol and report: \url{https://github.com/isogeny-labs/cryptanalysis/pull/3415}.
+\texttt{SEEDS.json} SHA-256 \path{523ca54cb287f69303a4d0cb313ce434b0403f951a4a52305db54f2ad6e2fa6a}. Source: \path{79dd36f0fac7f69e13ef15a5d7d70ccdf312d60e}. Protocol and report: \url{https://github.com/isogeny-labs/cryptanalysis/pull/3415}.
 
 \clearpage
 \begin{center}
