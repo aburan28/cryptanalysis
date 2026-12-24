@@ -18,10 +18,14 @@ path. GCS uploads use a zero-generation precondition, store the SHA-256 in
 custom metadata, and check it on later reads. Downloads are hashed against
 the manifest before publication.
 
-GitHub Actions currently has AWS artifact secrets only. Jobs that pull from
-GCS need `gcloud` and an identity with `storage.objects.get`; uploads also need
-`storage.objects.create`. Configure that access before moving a file consumed
-by CI, and keep credentials out of Git.
+GitHub Actions can read the GCS evidence prefix through the
+`github-cryptanalysis` workload identity pool and the
+`cryptanalysis-gcs-ci` service account. The `gcs-artifacts` PR label runs a
+read check using `google-github-actions/auth@v3` and
+`google-github-actions/setup-gcloud@v3`. The service account has a
+prefix-scoped `storage.objects.get` grant and no upload role. Workflows that
+consume GCS-tagged manifests must authenticate before `pull`; keep credentials
+out of Git.
 
 ## What lives where
 

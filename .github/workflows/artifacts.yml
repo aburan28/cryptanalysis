@@ -1,5 +1,5 @@
 name: artifacts
-# Data files live in S3 with a manifest in Git (docs/artifacts.md). This runs the
+# Data files live in object storage with a manifest in Git (docs/artifacts.md). This runs the
 # tool's own tests, fails a pull request that adds or modifies a file the policy
 # says belongs in the store, and checks that every workflow naming moved data
 # pulls it. A PR that must commit such a file anyway carries the `large-file-ok`
@@ -103,10 +103,49 @@ jobs:
       - name: Workflows that name moved data pull it
         run: python3 tools/artifacts/wire_workflows.py --check
 
+  gcs-smoke:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'gcs-artifacts')
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/artifacts/
+            /.artifacts/config.json
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.ARTIFACTS_GCS_WIF_PROVIDER }}
+          service_account: ${{ vars.ARTIFACTS_GCS_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Verify a content-addressed GCS object
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import tempfile
+          from dataclasses import replace
+          from pathlib import Path
+          from tools.artifacts.artifacts import Config, Remote
+
+          digest = 'c1435a13a4023a86024ce85a0312cd4cb925d2af78d3f9110614322dd5138afe'
+          cfg = Config.load(Path.cwd())
+          remote = Remote(replace(cfg, remote=cfg.gcs_remote, read_url=None))
+          with tempfile.TemporaryDirectory() as tmp:
+              path = Path(tmp) / 'sample.pdf'
+              remote.get(digest, path)
+              assert path.stat().st_size == 67521
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+          PY
+
   # Preserve the canonical store check and expose the literal merge context.
   required-artifacts:
     name: artifacts
-    needs: [store]
+    needs: [store, gcs-smoke]
     if: always()
     runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
     timeout-minutes: 1
@@ -116,4 +155,8 @@ jobs:
       - name: Require the canonical store job to succeed
         env:
           ARTIFACT_RESULT: ${{ needs.store.result }}
-        run: test "$ARTIFACT_RESULT" = success
+          GCS_RESULT: ${{ needs.gcs-smoke.result }}
+          GCS_REQUIRED: ${{ contains(github.event.pull_request.labels.*.name, 'gcs-artifacts') }}
+        run: |
+          test "$ARTIFACT_RESULT" = success
+          if [ "$GCS_REQUIRED" = true ]; then test "$GCS_RESULT" = success; fi
