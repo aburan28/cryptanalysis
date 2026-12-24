@@ -482,6 +482,33 @@ class S3Argv(unittest.TestCase):
         with self.assertRaises(SystemExit):
             artifacts.object_key("../../etc/passwd")
 
+    def test_ambiguous_s3_head_uses_conditional_put(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "sample"
+            source.write_bytes(b"x")
+            checksum = base64.b64encode(bytes.fromhex(self.d)).decode()
+            replies = [subprocess.CompletedProcess([], 1, "", "AccessDenied (403)"),
+                       subprocess.CompletedProcess([], 0, json.dumps({"ChecksumSHA256": checksum}), "")]
+            with mock.patch.object(self.r, "_run", side_effect=replies) as run:
+                self.assertTrue(self.r.put(self.d, source, 1))
+                self.assertIn("--if-none-match", run.call_args_list[1].args[0])
+
+
+class ControlFileSafety(unittest.TestCase):
+    def test_manifest_and_gitignore_symlinks_are_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            outside = root / "outside"
+            outside.write_text("unchanged")
+            for name, writer in ((".artifacts.json", lambda d: artifacts.write_manifest(d, {})),
+                                 (".gitignore", lambda d: artifacts.write_gitignore(d, ["sample"]))):
+                link = root / name
+                link.symlink_to(outside)
+                with self.assertRaises(SystemExit):
+                    writer(root)
+                self.assertEqual(outside.read_text(), "unchanged")
+                link.unlink()
+
 
 class GCSRemote(unittest.TestCase):
     def setUp(self):

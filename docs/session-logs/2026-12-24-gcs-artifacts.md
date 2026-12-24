@@ -7,6 +7,7 @@
 - The checked-in configuration now names GCS as a second store while leaving historical S3 entries on S3. A scratch-repository `push` then `pull` without a remote override recovered the 2,649,054-byte evidence file from its GCS-tagged manifest entry.
 - Created a GitHub OIDC provider restricted to `isogeny-labs/cryptanalysis`, a dedicated `cryptanalysis-gcs-ci` service account, and a read-only bucket grant conditional on the `cryptanalysis-artifacts/store/` prefix. Repository variables contain the provider and service account names; no service-account key was copied to GitHub. The `gcs-artifacts` label starts a GCS read check. Its CI result is pending.
 - All 18 PR branches now have GCS-tagged manifests and have removed their oversized Git files. Their current heads matched the local worktrees; all 18 passed the artifact policy gate, carried the `gcs-artifacts` label, and had no `large-file-ok` exception.
+- The crypto owner repository had newer S3 race handling and control-file symlink checks than cryptanalysis main. Those protections were ported into this GCS backend; 49 artifact unit tests passed, including focused checks for ambiguous S3 HEAD and symlink refusal. The GCS OIDC CI run remains queued without a runner.
 - Local `gcloud` resolution under this checkout found an outdated `/usr/local/bin/gcloud`; the live check used `ARTIFACTS_GCLOUD=/opt/homebrew/share/google-cloud-sdk/bin/gcloud`.
 
-Started: 2026-12-24T19:59:49Z (UTC). Updated: 2026-12-24T20:32:32Z (UTC).
+Started: 2026-12-24T19:59:49Z (UTC). Updated: 2026-12-24T20:38:50Z (UTC).

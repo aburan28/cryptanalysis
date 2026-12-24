@@ -41,6 +41,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 import urllib.error
 import urllib.request
@@ -233,6 +234,9 @@ def read_manifest(d: Path) -> dict[str, dict]:
 
 
 def write_manifest(d: Path, files: dict[str, dict]) -> None:
+    p = d / MANIFEST
+    if p.is_symlink():
+        die(f"{p}: refusing symbolic link for artifact control file")
     # One entry per line, sorted: concurrent PRs adding files in one
     # directory merge cleanly, and a diff shows exactly which file changed.
     lines = [f'{{\n "schema": "{MANIFEST_SCHEMA}",\n "files": {{']
@@ -245,7 +249,7 @@ def write_manifest(d: Path, files: dict[str, dict]) -> None:
         entry = json.dumps(entry)
         lines.append(f"  {json.dumps(name)}: {entry}{comma}")
     lines.append(" }\n}\n")
-    (d / MANIFEST).write_text("\n".join(lines))
+    p.write_text("\n".join(lines))
 
 
 def gitignore_escape(name: str) -> str:
@@ -257,6 +261,8 @@ def gitignore_escape(name: str) -> str:
 
 def write_gitignore(d: Path, names: list[str]) -> None:
     p = d / ".gitignore"
+    if p.is_symlink():
+        die(f"{p}: refusing symbolic link for artifact control file")
     text = read_text_or_index(p) or ""
     if BEGIN in text:
         head, rest = text.split(BEGIN, 1)
@@ -264,6 +270,8 @@ def write_gitignore(d: Path, names: list[str]) -> None:
         text = head.rstrip("\n") + ("\n" if head.strip() else "") + tail.lstrip("\n")
     block = [BEGIN, "!.artifacts.json", *[gitignore_escape(n) for n in sorted(names)], END]
     text = (text.rstrip("\n") + "\n" if text.strip() else "") + "\n".join(block) + "\n"
+    if p.is_symlink():
+        die(f"{p}: refusing symbolic link for artifact control file")
     p.write_text(text)
 
 
@@ -325,6 +333,7 @@ def object_key(digest: str) -> str:
 
 
 class Remote:
+    HEAD_FORBIDDEN = object()
     def __init__(self, cfg: Config):
         self.cfg = cfg
         r = cfg.remote
@@ -413,7 +422,7 @@ class Remote:
         except FileNotFoundError:
             die(f"`{argv[0]}` not found; install the configured artifact-store CLI")
 
-    def head(self, digest: str) -> int | None:
+    def head(self, digest: str, *, allow_ambiguous_403: bool = False) -> int | None | object:
         """Size of the stored object, or None when absent."""
         if self.kind == "file":
             p = self.dir / object_key(digest)
@@ -451,13 +460,18 @@ class Remote:
             return int(meta["ContentLength"])
         if "Not Found" in p.stderr or "(404)" in p.stderr or "NoSuchKey" in p.stderr:
             return None
+        if allow_ambiguous_403 and ("403" in p.stderr or "AccessDenied" in p.stderr):
+            # An absent key without ListBucket and denied access are ambiguous.
+            # Only an atomic conditional write may resolve that ambiguity.
+            return self.HEAD_FORBIDDEN
         hint = " (S3 answers 403 for an absent key without s3:ListBucket)" if "403" in p.stderr else ""
         die(f"head-object {self.key(digest)}: {p.stderr.strip()}{hint}")
 
     def put(self, digest: str, src: Path, size: int) -> bool:
         """Store the object unless present. Returns True when bytes were sent."""
-        have = self.head(digest)
-        if have is not None:
+        single_s3_put = self.kind == "s3" and size <= SINGLE_PUT_MAX
+        have = self.head(digest, allow_ambiguous_403=single_s3_put)
+        if have is not None and have is not self.HEAD_FORBIDDEN:
             if have != size:
                 die(f"{self.key(digest)}: remote holds {have} bytes, expected {size}")
             return False
@@ -498,11 +512,21 @@ class Remote:
                 die(f"{self.key(digest)}: GCS upload did not publish the expected object")
             return True
         argv = self.put_multipart_args(digest, src) if size > SINGLE_PUT_MAX else self.put_args(digest, src)
-        p = self._run(argv)
+        for attempt in range(3):
+            p = self._run(argv)
+            if (single_s3_put and p.returncode != 0 and attempt < 2 and
+                    ("ConditionalRequestConflict" in p.stderr or "(409)" in p.stderr)):
+                time.sleep(0.25 * (attempt + 1))
+                continue
+            break
         if p.returncode != 0:
-            if "PreconditionFailed" in p.stderr or "ConditionalRequestConflict" in p.stderr:
-                if self.head(digest) == size:  # a concurrent writer stored the same bytes
-                    return False
+            if single_s3_put and ("PreconditionFailed" in p.stderr or "(412)" in p.stderr):
+                with tempfile.TemporaryDirectory() as tmp:
+                    downloaded = Path(tmp) / "existing"
+                    self.get(digest, downloaded)
+                    if downloaded.stat().st_size != size or sha256_file(downloaded) != digest:
+                        die(f"{self.key(digest)}: existing object differs from expected bytes; refused")
+                return False
             die(f"upload {self.key(digest)}: {p.stderr.strip()}")
         if size <= SINGLE_PUT_MAX:
             want = base64.b64encode(bytes.fromhex(digest)).decode()
@@ -748,6 +772,12 @@ def cmd_push(cfg: Config, args) -> int:
             print(f"{s:>14,}  {f}")
         print(f"\n{len(targets)} files, {sum(s for _, s in targets) / 1e6:,.1f} MB (dry run)", file=sys.stderr)
         return 0
+
+    for d in {(cfg.root / f).parent for f, _ in targets}:
+        for name in (MANIFEST, ".gitignore"):
+            p = d / name
+            if p.is_symlink():
+                die(f"{p}: refusing symbolic link for artifact control file")
 
     def one(item: tuple[str, int]) -> tuple[str, str, int, bool]:
         f, size = item
