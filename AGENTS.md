@@ -426,7 +426,7 @@ an earlier attempt or substitute a summary for the native capture.
 
 Do not `git add` data files (run outputs, relation tables, raw logs, archives).
 A non-code file over 1 MiB, or a data-suffixed file (`.jsonl`, `.gz`, `.npy`,
-`.bin`, `.csv`, `.log`, `.part-NNNN`, ...) over 64 KiB, goes to S3 with
+`.bin`, `.csv`, `.log`, `.part-NNNN`, ...) over 64 KiB, goes to the configured artifact store with
 `python3 tools/artifacts/artifacts.py push <path>`, which writes a per-directory
 `.artifacts.json` manifest to commit instead. Run `artifacts.py pull <path>`
 before reading data under a path, and never delete remote objects. The

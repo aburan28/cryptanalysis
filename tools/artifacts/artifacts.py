@@ -44,7 +44,7 @@ import tempfile
 import unicodedata
 import urllib.error
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 MANIFEST = ".artifacts.json"
@@ -114,6 +114,8 @@ class Config:
     cache: Path
     aws: str
     gcloud: str = "gcloud"
+    default_remote: str = ""
+    gcs_remote: str = ""
     policy: dict = field(default_factory=dict)
 
     @classmethod
@@ -137,6 +139,8 @@ class Config:
             cache=Path(cache),
             aws=env.get("ARTIFACTS_AWS", "aws"),
             gcloud=env.get("ARTIFACTS_GCLOUD", "gcloud"),
+            default_remote=raw.get("remote") or env.get("ARTIFACTS_REMOTE", ""),
+            gcs_remote=raw.get("gcs_remote", ""),
             policy=policy,
         )
 
@@ -222,7 +226,8 @@ def read_manifest(d: Path) -> dict[str, dict]:
                 or not isinstance(entry.get("sha256"), str)
                 or len(entry["sha256"]) != 64
                 or any(c not in "0123456789abcdef" for c in entry["sha256"])
-                or type(entry.get("bytes")) is not int or entry["bytes"] < 0):
+                or type(entry.get("bytes")) is not int or entry["bytes"] < 0
+                or entry.get("store") not in (None, "gcs")):
             die(f"{p}: invalid manifest entry {name!r}")
     return files
 
@@ -234,7 +239,10 @@ def write_manifest(d: Path, files: dict[str, dict]) -> None:
     items = sorted(files.items())
     for i, (name, e) in enumerate(items):
         comma = "," if i + 1 < len(items) else ""
-        entry = json.dumps({"sha256": e["sha256"], "bytes": e["bytes"]})
+        entry = {"sha256": e["sha256"], "bytes": e["bytes"]}
+        if e.get("store") == "gcs":
+            entry["store"] = "gcs"
+        entry = json.dumps(entry)
         lines.append(f"  {json.dumps(name)}: {entry}{comma}")
     lines.append(" }\n}\n")
     (d / MANIFEST).write_text("\n".join(lines))
@@ -531,6 +539,15 @@ class Remote:
             die(self.download_error(digest, p.stderr))
 
 
+def remote_for_entry(cfg: Config, entry: dict) -> Remote:
+    """Route a manifest entry to its configured store, ignoring push overrides."""
+    if entry.get("store") == "gcs":
+        if not cfg.gcs_remote.startswith("gs://"):
+            die("GCS manifest entry requires gcs_remote in .artifacts/config.json")
+        return Remote(replace(cfg, remote=cfg.gcs_remote, read_url=None))
+    return Remote(replace(cfg, remote=cfg.default_remote or cfg.remote))
+
+
 # ---------------------------------------------------------------------------
 # Cache: verified, read-only objects shared with `crypto store`
 
@@ -705,6 +722,8 @@ def cmd_push(cfg: Config, args) -> int:
     # resolve a merge by deleting its base/ours/theirs stages.
     if git(cfg.root, "ls-files", "--unmerged", "-z"):
         die("unresolved Git index conflicts; resolve them before offloading")
+    if cfg.remote.startswith("gs://") and cfg.remote != cfg.gcs_remote:
+        die("GCS push remote must match configured gcs_remote")
     remote = None if args.dry_run else Remote(cfg)
     targets: list[tuple[str, int]] = []
     for raw in args.paths:
@@ -761,7 +780,10 @@ def cmd_push(cfg: Config, args) -> int:
     by_dir: dict[Path, dict[str, dict]] = {}
     for f, digest, size, _ in done:
         d = (cfg.root / f).parent
-        by_dir.setdefault(d, read_manifest(d))[Path(f).name] = {"sha256": digest, "bytes": size}
+        entry = {"sha256": digest, "bytes": size}
+        if cfg.remote.startswith("gs://"):
+            entry["store"] = "gcs"
+        by_dir.setdefault(d, read_manifest(d))[Path(f).name] = entry
     for d, files in by_dir.items():
         d.mkdir(parents=True, exist_ok=True)
         write_manifest(d, files)
@@ -806,18 +828,17 @@ def cmd_pull(cfg: Config, args) -> int:
     if not todo:
         print(f"{len(items)} files already present", file=sys.stderr)
         return 0
-    # Temporary S3-free default while the configured bucket is disabled.
-    # File/HTTP remotes retain their normal behavior. Explicit remote reads
-    # remain available once the owner restores or replaces the store.
+    # Historical S3 entries use verified Git recovery by default while the
+    # configured bucket is disabled. GCS entries read their recorded store.
     source = getattr(args, "source", "auto")
-    from_git = source == "git" or (source == "auto" and cfg.remote.startswith("s3://"))
-    remote = None if from_git else Remote(cfg)
-    if from_git:
-        print("using verified cache, Git recovery bundles and full Git history; no S3 reads", file=sys.stderr)
+    if source == "auto" and any(e.get("store") != "gcs" for _, e in todo):
+        print("historical S3 entries use verified cache and Git recovery by default", file=sys.stderr)
 
     def one(item):
         f, e = item
-        reader = GitHistory(cfg, f, e["bytes"]) if from_git else remote
+        from_git = source == "git" or (source == "auto" and e.get("store") != "gcs"
+                                         and (cfg.default_remote or cfg.remote).startswith("s3://"))
+        reader = GitHistory(cfg, f, e["bytes"]) if from_git else remote_for_entry(cfg, e)
         c = ensure_cached(cfg, reader, e["sha256"], e["bytes"])
         place_copy(c, f)
 
@@ -830,11 +851,11 @@ def cmd_pull(cfg: Config, args) -> int:
 
 def cmd_verify(cfg: Config, args) -> int:
     items = selected(cfg.root, [Path(p) for p in args.paths])
-    remote = Remote(cfg) if args.remote else None
     bad = missing = 0
     for d, name, e in items:
         f = d / name
-        if remote is not None:
+        if args.remote:
+            remote = remote_for_entry(cfg, e)
             have = remote.head(e["sha256"])
             if have != e["bytes"]:
                 print(f"REMOTE {'absent' if have is None else f'{have} bytes'}  {rel(cfg.root, f)}")

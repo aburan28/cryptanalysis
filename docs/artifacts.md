@@ -7,14 +7,16 @@ of 4.7 GB of tracked blobs), which made `actions/checkout` fail with "unable to
 write file". The store moves bytes and checks them; it makes no claim about what
 the bytes mean, and the evidence rules in `AGENTS.md` apply unchanged.
 
-The tool supports GCS through an authenticated `gcloud` CLI. To use the
-research evidence store, set
-`ARTIFACTS_REMOTE=gs://setec-astronomy/cryptanalysis-artifacts/store` for each
+The tool supports GCS through an authenticated `gcloud` CLI. Historical
+manifest entries have no `store` field and use the checked-in S3 remote. New
+GCS entries carry `"store": "gcs"` and use the configured `gcs_remote`;
+`pull` and `verify --remote` route each entry to its own store. To push new
+research evidence to GCS, set
+`ARTIFACTS_REMOTE=gs://setec-astronomy/cryptanalysis-artifacts/store` for that
 command. Set `ARTIFACTS_GCLOUD` when the CLI is not at the default executable
 path. GCS uploads use a zero-generation precondition, store the SHA-256 in
-custom metadata, and verify it on later reads. Downloads are hashed against
-the manifest before publication. The checked-in remote setting takes effect
-when no override is set.
+custom metadata, and check it on later reads. Downloads are hashed against
+the manifest before publication.
 
 GitHub Actions currently has AWS artifact secrets only. Jobs that pull from
 GCS need `gcloud` and an identity with `storage.objects.get`; uploads also need

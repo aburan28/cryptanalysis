@@ -525,6 +525,17 @@ class GCSRemote(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     self.r.put(self.d, source, 1)
 
+    def test_manifest_store_routes_independently_of_push_override(self):
+        cfg = artifacts.Config(root=Path("."), remote="gs://bucket/research/store", endpoint=None,
+                               read_url=None, cache=Path("/c"), aws="aws",
+                               default_remote="s3://legacy/store", gcs_remote="gs://bucket/research/store")
+        self.assertEqual(artifacts.remote_for_entry(cfg, {"sha256": self.d}).kind, "s3")
+        self.assertEqual(artifacts.remote_for_entry(cfg, {"sha256": self.d, "store": "gcs"}).kind, "gcs")
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            artifacts.write_manifest(d, {"sample": {"sha256": self.d, "bytes": 1, "store": "gcs"}})
+            self.assertEqual(artifacts.read_manifest(d)["sample"]["store"], "gcs")
+
 
 class WorkflowPaths(unittest.TestCase):
     def test_unrelated_sibling_does_not_pull_whole_archive(self):
