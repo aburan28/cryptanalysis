@@ -38,6 +38,76 @@ struct AddDep {
     out: u32,
 }
 
+/// Schedule expansion dependency: W[t] = σ₁(W[t-2]) + W[t-7] + σ₀(W[t-15]) + W[t-16].
+/// Stores word IDs for all five words.
+#[derive(Clone, Debug)]
+struct ExpansionDep {
+    w_tm2: u32,
+    w_tm7: u32,
+    w_tm15: u32,
+    w_tm16: u32,
+    w_out: u32,
+}
+
+/// Compression step dependency. At step t, the register file is:
+/// a=a[t-1], b=a[t-2], c=a[t-3], d=a[t-4], e=e[t-1], f=e[t-2], g=e[t-3], h=e[t-4]
+/// For t < 4, some inputs are IV constants (stored as known values).
+#[derive(Clone, Debug)]
+struct StepDep {
+    t: usize,
+    // Word IDs for a[t-4], a[t-3], a[t-2], a[t-1] (None = IV constant)
+    a_in: [Option<u32>; 4],
+    // Word IDs for e[t-4], e[t-3], e[t-2], e[t-1]
+    e_in: [Option<u32>; 4],
+    // IV values for inputs that are constants
+    a_iv: [u32; 4],
+    e_iv: [u32; 4],
+    // W[t] word ID
+    w_in: u32,
+    // Output word IDs
+    a_out: u32,
+    e_out: u32,
+}
+
+fn big_sigma0(x: u32) -> u32 {
+    x.rotate_right(2) ^ x.rotate_right(13) ^ x.rotate_right(22)
+}
+
+fn big_sigma1(x: u32) -> u32 {
+    x.rotate_right(6) ^ x.rotate_right(11) ^ x.rotate_right(25)
+}
+
+fn ch(e: u32, f: u32, g: u32) -> u32 {
+    (e & f) ^ (!e & g)
+}
+
+fn maj(a: u32, b: u32, c: u32) -> u32 {
+    (a & b) ^ (a & c) ^ (b & c)
+}
+
+fn sha256_step(a: u32, b: u32, c: u32, d: u32, e: u32, f: u32, g: u32, h: u32, k: u32, w: u32) -> (u32, u32) {
+    let t1 = h.wrapping_add(big_sigma1(e)).wrapping_add(ch(e, f, g)).wrapping_add(k).wrapping_add(w);
+    let t2 = big_sigma0(a).wrapping_add(maj(a, b, c));
+    let new_e = d.wrapping_add(t1);
+    let new_a = t1.wrapping_add(t2);
+    (new_a, new_e)
+}
+
+fn small_sigma0(x: u32) -> u32 {
+    x.rotate_right(7) ^ x.rotate_right(18) ^ (x >> 3)
+}
+
+fn small_sigma1(x: u32) -> u32 {
+    x.rotate_right(17) ^ x.rotate_right(19) ^ (x >> 10)
+}
+
+fn expand_word(w_tm16: u32, w_tm15: u32, w_tm7: u32, w_tm2: u32) -> u32 {
+    w_tm16
+        .wrapping_add(small_sigma0(w_tm15))
+        .wrapping_add(w_tm7)
+        .wrapping_add(small_sigma1(w_tm2))
+}
+
 /// Word-level state for the propagator.
 struct WordState {
     /// Current bit assignments: `val[bit] = Some(true/false)` when assigned.
@@ -98,6 +168,12 @@ struct Sha256Propagator {
     /// Addition dependencies.
     additions: Vec<AddDep>,
 
+    /// Schedule expansion dependencies (each copy).
+    expansions: Vec<ExpansionDep>,
+
+    /// Compression step dependencies (each copy).
+    step_deps: Vec<StepDep>,
+
     /// Queue of propagations: (literal_to_propagate, reason_clause).
     prop_queue: VecDeque<(i32, Vec<i32>)>,
 
@@ -122,7 +198,8 @@ struct Sha256Propagator {
 }
 
 impl Sha256Propagator {
-    fn new(max_var: i32, words: Vec<WordState>, additions: Vec<AddDep>) -> Self {
+    fn new(max_var: i32, words: Vec<WordState>, additions: Vec<AddDep>,
+           expansions: Vec<ExpansionDep>, step_deps: Vec<StepDep>) -> Self {
         let mut var_map = vec![None; (max_var + 1) as usize];
         for (wid, ws) in words.iter().enumerate() {
             for bit in 0..32u8 {
@@ -139,6 +216,8 @@ impl Sha256Propagator {
             var_map,
             words,
             additions,
+            expansions,
+            step_deps,
             prop_queue: VecDeque::new(),
             current_reason: Vec::new(),
             reason_idx: 0,
@@ -151,6 +230,169 @@ impl Sha256Propagator {
             n_conflicts: 0,
             n_model_checks: 0,
         }
+    }
+
+    /// Check compression step dependencies.
+    fn check_steps(&mut self) {
+        let k = sha256_trail_cnf::K;
+        let mut actions: Vec<(u8, u32, u32, Vec<u32>)> = Vec::new();
+        for dep in &self.step_deps {
+            // Collect the 8 state inputs
+            let mut state = [0u32; 8]; // a,b,c,d,e,f,g,h
+            let mut all_known = true;
+            // d=a[t-4], c=a[t-3], b=a[t-2], a=a[t-1]
+            for (i, slot) in [(3, 0usize), (2, 1), (1, 2), (0, 3)].iter() {
+                match dep.a_in[*i] {
+                    Some(wid) => match self.words[wid as usize].value() {
+                        Some(v) => state[*slot] = v,
+                        None => { all_known = false; break; }
+                    }
+                    None => state[*slot] = dep.a_iv[*i],
+                }
+            }
+            if !all_known { continue; }
+            // h=e[t-4], g=e[t-3], f=e[t-2], e=e[t-1]
+            for (i, slot) in [(3, 4usize), (2, 5), (1, 6), (0, 7)].iter() {
+                match dep.e_in[*i] {
+                    Some(wid) => match self.words[wid as usize].value() {
+                        Some(v) => state[*slot] = v,
+                        None => { all_known = false; break; }
+                    }
+                    None => state[*slot] = dep.e_iv[*i],
+                }
+            }
+            if !all_known { continue; }
+            // Check W[t]
+            let w_val = match self.words[dep.w_in as usize].value() {
+                Some(v) => v,
+                None => continue,
+            };
+            // Compute expected step output
+            let (exp_a, exp_e) = sha256_step(
+                state[0], state[1], state[2], state[3],
+                state[4], state[5], state[6], state[7],
+                k[dep.t], w_val,
+            );
+            // Collect reason word IDs (all known inputs)
+            let mut reason_wids = Vec::with_capacity(9);
+            for &opt in &dep.a_in {
+                if let Some(wid) = opt { reason_wids.push(wid); }
+            }
+            for &opt in &dep.e_in {
+                if let Some(wid) = opt { reason_wids.push(wid); }
+            }
+            reason_wids.push(dep.w_in);
+            // Check/propagate a[t]
+            match self.words[dep.a_out as usize].value() {
+                None => actions.push((0, dep.a_out, exp_a, reason_wids.clone())),
+                Some(actual) if actual != exp_a => {
+                    actions.push((1, dep.a_out, 0, reason_wids.clone()));
+                }
+                _ => {}
+            }
+            // Check/propagate e[t]
+            match self.words[dep.e_out as usize].value() {
+                None => actions.push((0, dep.e_out, exp_e, reason_wids)),
+                Some(actual) if actual != exp_e => {
+                    let mut rw = Vec::with_capacity(9);
+                    for &opt in &dep.a_in {
+                        if let Some(wid) = opt { rw.push(wid); }
+                    }
+                    for &opt in &dep.e_in {
+                        if let Some(wid) = opt { rw.push(wid); }
+                    }
+                    rw.push(dep.w_in);
+                    actions.push((1, dep.e_out, 0, rw));
+                }
+                _ => {}
+            }
+        }
+        for (kind, out_wid, val, reason_wids) in actions {
+            if kind == 0 {
+                self.propagate_word_multi(out_wid, val, &reason_wids);
+            } else {
+                self.add_inconsistency_clause_multi(out_wid, &reason_wids);
+            }
+        }
+    }
+
+    /// Check schedule expansion dependencies.
+    fn check_expansions(&mut self) {
+        let mut actions: Vec<(u8, u32, u32, [u32; 4])> = Vec::new();
+        for dep in &self.expansions {
+            let v_tm2 = self.words[dep.w_tm2 as usize].value();
+            let v_tm7 = self.words[dep.w_tm7 as usize].value();
+            let v_tm15 = self.words[dep.w_tm15 as usize].value();
+            let v_tm16 = self.words[dep.w_tm16 as usize].value();
+            let v_out = self.words[dep.w_out as usize].value();
+
+            if let (Some(a), Some(b), Some(c), Some(d)) = (v_tm16, v_tm15, v_tm7, v_tm2) {
+                let expected = expand_word(a, b, c, d);
+                match v_out {
+                    None => {
+                        // Propagate the output word
+                        actions.push((0, dep.w_out, expected,
+                            [dep.w_tm16, dep.w_tm15, dep.w_tm7, dep.w_tm2]));
+                    }
+                    Some(actual) if actual != expected => {
+                        // Inconsistency
+                        actions.push((1, dep.w_out, 0,
+                            [dep.w_tm16, dep.w_tm15, dep.w_tm7, dep.w_tm2]));
+                    }
+                    _ => {}
+                }
+            }
+        }
+        for (kind, out_wid, val, reason_wids) in actions {
+            if kind == 0 {
+                self.propagate_word_multi(out_wid, val, &reason_wids);
+            } else {
+                self.add_inconsistency_clause_multi(out_wid, &reason_wids);
+            }
+        }
+    }
+
+    /// Queue propagation with multi-word reason.
+    fn propagate_word_multi(&mut self, word_id: u32, val: u32, reason_wids: &[u32]) {
+        let ws = &self.words[word_id as usize];
+        if ws.is_complete() {
+            return;
+        }
+        let mut reason = Vec::with_capacity(reason_wids.len() * 32 + 32);
+        for &wid in reason_wids {
+            for bit in 0..32 {
+                let var = self.words[wid as usize].vars[bit];
+                if let Some(v) = self.words[wid as usize].val[bit] {
+                    reason.push(if v { -var } else { var });
+                }
+            }
+        }
+        for bit in 0..32u8 {
+            if ws.val[bit as usize].is_some() {
+                continue;
+            }
+            let expected_bit = (val >> bit) & 1 == 1;
+            let lit = ws.vars[bit as usize];
+            let prop_lit = if expected_bit { lit } else { -lit };
+            let mut clause = reason.clone();
+            clause.push(prop_lit);
+            self.prop_queue.push_back((prop_lit, clause));
+        }
+    }
+
+    /// Add inconsistency clause for multi-word dependency.
+    fn add_inconsistency_clause_multi(&mut self, out_wid: u32, reason_wids: &[u32]) {
+        let mut clause = Vec::with_capacity(160);
+        for &wid in reason_wids.iter().chain(std::iter::once(&out_wid)) {
+            for bit in 0..32 {
+                let var = self.words[wid as usize].vars[bit];
+                if let Some(v) = self.words[wid as usize].val[bit] {
+                    clause.push(if v { -var } else { var });
+                }
+            }
+        }
+        self.n_conflicts += 1;
+        self.clause_queue.push_back(clause);
     }
 
     /// Check all additions for complete-input propagation opportunities.
@@ -267,6 +509,8 @@ impl ExternalPropagator for Sha256Propagator {
             }
         }
         // Check for propagation opportunities
+        self.check_steps();
+        self.check_expansions();
         self.check_additions();
     }
 
@@ -392,14 +636,74 @@ pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, V
     let _c2_a_ids = register(&inst.c2.a);
     let _c2_e_ids = register(&inst.c2.e);
 
-    // Register expansion additions for each copy.
+    // Register expansion verification for each copy.
     // W[t] = σ₁(W[t-2]) + W[t-7] + σ₀(W[t-15]) + W[t-16]
-    // The encoder chains these as: tmp1 = W[t-16] + σ₀(W[t-15]),
-    //   tmp2 = tmp1 + W[t-7], W[t] = tmp2 + σ₁(W[t-2]).
-    // We don't have the intermediate word IDs, so we track only the
-    // final schedule words. When all four input schedule words are known,
-    // we can verify the output.
-    let additions = Vec::new(); // Will be populated as we refine
+    // When all four input schedule words are fully assigned, we can compute
+    // the expected output and propagate or detect inconsistency, bypassing the
+    // entire carry chain of the 4-word addition in the schedule.
+    let mut expansions = Vec::new();
+    for (w_ids, _label) in [(&c1_w_ids, "c1"), (&c2_w_ids, "c2")] {
+        for t in 16..r {
+            if t < w_ids.len() && t >= 16 {
+                expansions.push(ExpansionDep {
+                    w_tm2: w_ids[t - 2],
+                    w_tm7: w_ids[t - 7],
+                    w_tm15: w_ids[t - 15],
+                    w_tm16: w_ids[t - 16],
+                    w_out: w_ids[t],
+                });
+            }
+        }
+    }
+    // Register compression step dependencies for each copy.
+    // At step t: d=a[t-4], c=a[t-3], b=a[t-2], a=a[t-1]
+    //            h=e[t-4], g=e[t-3], f=e[t-2], e=e[t-1]
+    // For t < 4, some inputs come from IV (fixed constants).
+    let iv = sha256_trail_cnf::IV;
+    let mut step_deps = Vec::new();
+    for (a_ids, e_ids, w_ids, _label) in [
+        (&_c1_a_ids, &_c1_e_ids, &c1_w_ids, "c1"),
+        (&_c2_a_ids, &_c2_e_ids, &c2_w_ids, "c2"),
+    ] {
+        // IV register file: a=IV[0], b=IV[1], c=IV[2], d=IV[3],
+        //                    e=IV[4], f=IV[5], g=IV[6], h=IV[7]
+        for t in 0..r {
+            let mut a_in = [None; 4];
+            let mut a_iv_vals = [0u32; 4];
+            let mut e_in = [None; 4];
+            let mut e_iv_vals = [0u32; 4];
+            // Index 0 = t-1, 1 = t-2, 2 = t-3, 3 = t-4
+            for off in 0..4usize {
+                let idx = t as isize - 1 - off as isize;
+                if idx >= 0 {
+                    a_in[off] = Some(a_ids[idx as usize]);
+                } else {
+                    // Map to IV: a[-1]=IV[0], a[-2]=IV[1], a[-3]=IV[2], a[-4]=IV[3]
+                    let iv_idx = (-1 - idx) as usize;
+                    a_iv_vals[off] = iv[iv_idx];
+                }
+                if idx >= 0 {
+                    e_in[off] = Some(e_ids[idx as usize]);
+                } else {
+                    let iv_idx = 4 + (-1 - idx) as usize;
+                    e_iv_vals[off] = iv[iv_idx];
+                }
+            }
+            step_deps.push(StepDep {
+                t,
+                a_in,
+                e_in,
+                a_iv: a_iv_vals,
+                e_iv: e_iv_vals,
+                w_in: w_ids[t],
+                a_out: a_ids[t],
+                e_out: e_ids[t],
+            });
+        }
+    }
+    let n_step_deps = step_deps.len();
+    let n_expansion_deps = expansions.len();
+    let additions = Vec::new();
 
     // Deduplicate observed vars
     observed_vars.sort_unstable();
@@ -408,10 +712,13 @@ pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, V
     observed_vars.retain(|&v| v > 1);
 
     let n_observed = observed_vars.len();
-    eprintln!("[progsat] {n_observed} observed variables, {} words tracked", all_words.len());
+    eprintln!(
+        "[progsat] {n_observed} observed variables, {} words tracked, {n_expansion_deps} expansion deps, {n_step_deps} step deps",
+        all_words.len()
+    );
 
     // Create propagator
-    let propagator = Sha256Propagator::new(n_vars as i32, all_words, additions);
+    let propagator = Sha256Propagator::new(n_vars as i32, all_words, additions, expansions, step_deps);
 
     // Create solver
     let mut solver = CaDiCal::new();
