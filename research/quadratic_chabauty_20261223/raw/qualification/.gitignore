@@ -1,0 +1,20 @@
+# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
+!.artifacts.json
+/development-02-failed.log
+/development-03-failed.log
+/development-cli.log
+/development-tests.log
+/final-build.log
+/final-cli.log
+/final-coleman.log
+/final-fmt-check.log
+/final-lib.log
+/final-mazur.log
+/final-mw-retry.log
+/final-mw.log
+/fmt-check.log
+/ledger-check.log
+/render.log
+/runner-timeout.log
+/strict-clippy.log
+# <<< artifacts

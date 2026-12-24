@@ -1,7 +1,8 @@
 # Rank-one global lift and the quadratic-Chabauty admission boundary
 
-Status: the exact rank-one construction is implemented and development-qualified. Frozen-panel hashes and the
-remaining qualification results are pending. Every empirical statement in this report is `[pcc:unverified]`.
+Status: the exact rank-one construction and exhaustive coordinate-only replay panel are complete; actual
+quadratic Chabauty remains blocked on the missing global height/Coleman components. Every empirical statement in
+this report is `[pcc:unverified]`.
 No `PCC-*` claim is minted, and no ECDLP, general-target, quadratic-Chabauty recovery, or performance claim is made.
 
 ## Question and sources
@@ -96,8 +97,11 @@ logs and the 900-second runner-timeout record are retained under `raw/qualificat
 ## Qualification and infrastructure
 
 Coleman passes 8/8, Mazur–Tate 7/7, and the release `ca-icx` build passes. MW initially passed 7/8, with the
-long target-curve test hitting its inherited 300-second cap at 323.558 seconds under host contention; its retry
-is pending. Strict Clippy and final artifact verification are also pending. `[pcc:unverified]`
+long target-curve test hitting its inherited 300-second cap at 323.558 seconds under host contention; the fresh
+retry passes 8/8, with that test completing in 130.87 seconds. Both the failed and passing receipts are retained.
+Strict Clippy retains exactly 40 inherited lint errors in unrelated modules, with no diagnostic in the new QC
+module or changed CLI/test files. Final remote verification passes for all 17 qualification artifacts and all 8
+frozen-panel artifacts, with zero problems. `[pcc:unverified]`
 The full-crate `cargo fmt --all -- --check` is red on inherited formatting outside the new code;
 the new module and appended code are rustfmt-clean. `tools/prepush_research_gate.py --base origin/main` passes.
 PCC ledger verification is blocked by the inherited `pcc/keyring.json` difference from `origin/main`, unchanged

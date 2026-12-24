@@ -1,0 +1,22 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "development-02-failed.log": {"sha256": "dfef25cc989f6706383e4693d7dd16716341dc76f5323d58f2159f6661d440a1", "bytes": 5054},
+  "development-03-failed.log": {"sha256": "9ad1f04bac25ef2329326073cc20b29c44ddb2e2b3f1d6f25ae073d682b59431", "bytes": 5981},
+  "development-cli.log": {"sha256": "f4849c191706e2eeb81fcdd724abb455a896ccfe26dfd289b22b5da57971ac5a", "bytes": 1030},
+  "development-tests.log": {"sha256": "16ae931b14b6e336441144c974ef6895e1bcc86c2e58f4d029bad741db2d3abc", "bytes": 2159},
+  "final-build.log": {"sha256": "b6708b4cc425696d2f6c7207aa7867f2edd6adb9a23154b30afcc36eb6ced52d", "bytes": 163},
+  "final-cli.log": {"sha256": "d54d9cca47932af341e2d31123c6482cacdac5f55cf21b3c4cf6c1a23c72d743", "bytes": 481},
+  "final-coleman.log": {"sha256": "8ca1e1c79a052136d288fd89ac90ac3319d83809be0ef0ed46497e453322718e", "bytes": 2389},
+  "final-fmt-check.log": {"sha256": "de20ba344880e4381753ba0efd0a5acdfd2083a0ac5e973ea83de5796c8c5892", "bytes": 445430},
+  "final-lib.log": {"sha256": "76f5a4aa9cbc0763b7ace8acca4f2093abba11e1265de2da98fceb2c638bd155", "bytes": 2160},
+  "final-mazur.log": {"sha256": "9ff4d753c76c6b262b372cf84fb009f982f7e83978e1a46e0f744e3d76f49c8d", "bytes": 2046},
+  "final-mw-retry.log": {"sha256": "7feba1edc424c4099335085f87c5862416f95649f728516fdd035677f35c1b12", "bytes": 5782},
+  "final-mw.log": {"sha256": "eaa7781d458338dbbe243e63ebec45ce299619fea4a67415f356d17a5dda4fa2", "bytes": 3183},
+  "fmt-check.log": {"sha256": "150409c738253e5b2c61093a10d358af87b6772d89f2dc8c8767732e3e6eb0c0", "bytes": 445363},
+  "ledger-check.log": {"sha256": "25a1c5f08b585eb18dbe62488f3dc2d0260abfea5aa1a526444cbb7be0f65cdc", "bytes": 204},
+  "render.log": {"sha256": "bce9aa61a27ef6119191c0eadeeb1b2485b3cd0ecdee7afd21b28e46a1a8781f", "bytes": 213},
+  "runner-timeout.log": {"sha256": "165840a1deac3571decc6e8c6eeaa616d55e6ef67e43ffed8317be558fa79a2e", "bytes": 347},
+  "strict-clippy.log": {"sha256": "464bcf6d660b8a7238414a9c117de276555afafa5c98aeb54538a6892a0954c2", "bytes": 25188}
+ }
+}
