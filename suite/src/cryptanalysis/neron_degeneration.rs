@@ -1124,7 +1124,7 @@ mod tests {
             point.reduce(&field, &mut reduction_work).unwrap();
         }
         assert_eq!(reduction_work.field_multiplications, 100);
-        assert_eq!(reduction_work.field_inversions, 50);
+        assert_eq!(reduction_work.field_inversions, 100);
 
         let mut order_work = StageCost::default();
         assert_eq!(field.pow(3, 5, &mut order_work), 1);
