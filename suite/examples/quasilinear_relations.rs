@@ -11,7 +11,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Serialize)]
 struct Report {
+    schema: &'static str,
     arm: Arm,
+    trace_variant: &'static str,
     bits: u32,
     seed: u64,
     beta: f64,
@@ -902,7 +904,13 @@ fn run_cell(bits: u32, seed: u64, beta: f64, arm: Arm) -> (Report, ReplayDocumen
     let rho_work = rho.public.curve.work.snapshot().f_mul_eq();
     let rho_correct = rho.recovered == Some(instance.d);
     let report = Report {
+        schema: "quasilinear-relations-row/v2",
         arm,
+        trace_variant: match arm {
+            Arm::SemaevSlice => "s3_on_curve_factored_v2",
+            Arm::PairIncumbent => "s3_generic_sqrt",
+            _ => "none",
+        },
         bits,
         seed,
         beta,

@@ -151,6 +151,8 @@ def main():
         replay = args.out / f"{tag}.replay.json"
         command = [str(args.binary), "cell", str(bits), str(seed), repr(beta), arm, str(replay)]
         outcome = invoke(command, args.timeout, args.out / f"{tag}.log")
+        if sha256(args.binary) != manifest["binary_sha256"]:
+            raise SystemExit("binary changed during run; preserve this run as mixed and do not fit it")
         reports = [outcome]
         if args.repeat:
             repeat_replay = args.out / f"{tag}.repeat.replay.json"

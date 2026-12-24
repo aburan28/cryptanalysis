@@ -30,7 +30,9 @@ def main():
     sources = [
         STUDY / "PROTOCOL.md",
         STUDY / "SEEDS.json",
+        STUDY / "S3Discriminant.lean",
         STUDY / "run_ladder.py",
+        STUDY / "combine_runs.py",
         STUDY / "fit_results.py",
         ROOT / "suite/src/cryptanalysis/quasilinear_relations.rs",
         ROOT / "suite/examples/quasilinear_relations.rs",

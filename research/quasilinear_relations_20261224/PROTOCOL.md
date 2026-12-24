@@ -148,3 +148,17 @@ any mismatch or witness failure invalidates the optimization. The `smoke-2026122
 retained as engineering version v1 and is not pooled with main-ladder v2 rows. Both versions charge
 batch inversion, root joins, partial cycles, rank insertion, LA and target replay. The predicted
 effect is a lower constant in trace_muls_per_trial, not a change in splitting density.
+
+The primary exponent fits use all complete eligible growing-r beta=1/3 ladder cells. Fixed-p 24-bit
+B-sweep fits are supplementary because holding p fixed can hide the splitting-density factor. A
+positive subquadratic decision requires the growing-r exponent, exact recovery, and the paired cost
+gates. Formalization: `S3Discriminant.lean` proves `s3_discriminant_factor` and `s3_on_curve_root`
+for an arbitrary commutative ring; `lake env lean` passed with only the standard `propext` and
+`Quot.sound` axioms reported by `#print axioms`.
+
+Execution-version custody: the `ladder{16,20,24,28}-20261224T215928Z` shards use the pinned v1
+binary and provide the A0/A1/A2 baselines plus the generic-S3 engineering control. The main v2 run
+executes only A3 from a separately named binary and output directory. A comparison row may pair arms
+across these runs only for the identical `(bits,seed,beta)` and only after each run's repeatability,
+binary hash and replay checks pass. No fit mixes v1 and v2 rows within an arm. The earlier single
+`ladder-20261224T215928Z` invocation was stopped before version mixing and is excluded from fits.

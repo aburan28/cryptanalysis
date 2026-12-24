@@ -48,6 +48,12 @@ def write_svg(path, rows, decision):
 
 def write_pdf(path, result):
     lines = ["Quasilinear relation ladder", "[pcc:unverified]", result["decision"]]
+    for arm, fit in sorted(result["relation_ladder_fits"].items()):
+        if fit:
+            lines.append(f"{arm}: growing-r relation exponent {fit['exponent']:.6f}, n={fit['samples']}")
+    for arm, fit in sorted(result["la_ladder_fits"].items()):
+        if fit:
+            lines.append(f"{arm}: growing-r LA exponent {fit['exponent']:.6f}, n={fit['samples']}")
     for arm, fit in sorted(result["relation_fits"].items()):
         if fit:
             lines.append(f"{arm}: relation exponent {fit['exponent']:.6f}, n={fit['samples']}")
@@ -109,8 +115,16 @@ def main():
     partial = {(r["bits"], r["seed"], r["beta"]): r for r in records if r.get("arm") == "partial"}
     fit_points = defaultdict(list)
     la_points = defaultdict(list)
+    ladder_fit_points = defaultdict(list)
+    ladder_la_points = defaultdict(list)
     for row in records:
-        if not row.get("complete") or not row.get("eligible_sub_rho") or row.get("bits") != 24:
+        if not row.get("complete") or not row.get("eligible_sub_rho"):
+            continue
+        if row.get("beta") == 1 / 3:
+            ladder_fit_points[row["arm"]].append((row["b"], row["collection_work"]))
+            if row.get("la_work", 0) > 0:
+                ladder_la_points[row["arm"]].append((row["b"], row["la_work"]))
+        if row.get("bits") != 24:
             continue
         if row.get("beta") not in (0.25, 1 / 3):
             continue
@@ -119,6 +133,8 @@ def main():
             la_points[row["arm"]].append((row["b"], row["la_work"]))
     relation_fits = {arm: fit(points) for arm, points in fit_points.items()}
     la_fits = {arm: fit(points) for arm, points in la_points.items()}
+    relation_ladder_fits = {arm: fit(points) for arm, points in ladder_fit_points.items()}
+    la_ladder_fits = {arm: fit(points) for arm, points in ladder_la_points.items()}
     output_rows = []
     for row in sorted(records, key=lambda r: (r["bits"], r["seed"], r["beta"], r.get("arm", ""))):
         arm = row.get("arm")
@@ -130,8 +146,10 @@ def main():
             ratio_pair = row["total_work"] / baseline["total_work"]
         if row.get("complete") and walk_partial and walk_partial.get("complete") and walk_partial.get("total_work", 0) > 0:
             ratio_partial = row["total_work"] / walk_partial["total_work"]
-        relation_fit = relation_fits.get(arm)
-        la_fit = la_fits.get(arm)
+        relation_fit = relation_ladder_fits.get(arm)
+        la_fit = la_ladder_fits.get(arm)
+        fixed_relation_fit = relation_fits.get(arm)
+        fixed_la_fit = la_fits.get(arm)
         exact = {
             "bits": row["bits"],
             "seed": row.get("seed"),
@@ -145,6 +163,8 @@ def main():
             "eligible_sub_rho": row.get("eligible_sub_rho", False),
             "rel_eta": relation_fit["exponent"] - 1 if relation_fit else None,
             "la_kappa": la_fit["exponent"] if la_fit else None,
+            "fixed_p_rel_eta": fixed_relation_fit["exponent"] - 1 if fixed_relation_fit else None,
+            "fixed_p_la_kappa": fixed_la_fit["exponent"] if fixed_la_fit else None,
             "collection_work": row.get("collection_work"),
             "la_work": row.get("la_work"),
             "total_work": row.get("total_work"),
@@ -161,9 +181,11 @@ def main():
                 if row.get("quadratics", 0) > 0
                 else None
             ),
+            "predicted_acceptance_2B_over_p": (2 * row["b"] / row["p"]) if row.get("b") and row.get("p") else None,
+            "splitting_wall_p_over_B_squared": (row["p"] / (row["b"] ** 2)) if row.get("b") and row.get("p") else None,
         }
         output_rows.append(exact)
-    semaev_fit = relation_fits.get("semaev")
+    semaev_fit = relation_ladder_fits.get("semaev")
     complete_semaev = [r for r in output_rows if r["arm"] == "semaev" and r["complete"] and r["eligible_sub_rho"]]
     wins = [r for r in complete_semaev if r["ratio_vs_pair"] is not None and r["ratio_vs_pair"] < 1]
     if wins and semaev_fit and semaev_fit["exponent"] < 2:
@@ -174,9 +196,12 @@ def main():
         decision = "no eligible Semaev cell completed rank B+1; scaling and ratio claims remain censored"
     result = {
         "schema": "quasilinear-relations-fit/v1",
-        "eligibility": "complete == true and B <= r^(3/8); fixed-p 24-bit beta in {0.25,1/3} for exponent fits",
+        "eligibility": "complete == true and B <= r^(3/8); growing-r beta=1/3 ladder fits are primary, with fixed-p 24-bit beta in {0.25,1/3} fits separate",
+        "ratio_definition": "candidate_work / reference_work; values above 1 are worse than the reference",
         "relation_fits": relation_fits,
         "la_fits": la_fits,
+        "relation_ladder_fits": relation_ladder_fits,
+        "la_ladder_fits": la_ladder_fits,
         "decision": decision,
         "claim_status": "[pcc:unverified]",
         "rows": output_rows,
@@ -186,7 +211,7 @@ def main():
     lines = [
         "# Quasilinear relation ladder results",
         "",
-        "All outcomes are `[pcc:unverified]`. Exponents use only complete eligible fixed-24-bit cells.",
+        "All outcomes are `[pcc:unverified]`. Primary exponents use complete eligible growing-r beta=1/3 cells; fixed-24-bit fits are supplementary.",
         "",
         f"Decision: {decision}.",
         "",
@@ -205,7 +230,7 @@ def main():
     args.out.with_suffix(".md").write_text("\n".join(lines) + "\n")
     write_svg(args.out.with_suffix(".svg"), output_rows, decision)
     write_pdf(args.out.with_suffix(".pdf"), result)
-    print(json.dumps({"decision": decision, "relation_fits": relation_fits, "la_fits": la_fits}, indent=2))
+    print(json.dumps({"decision": decision, "relation_ladder_fits": relation_ladder_fits, "la_ladder_fits": la_ladder_fits, "fixed_p_relation_fits": relation_fits, "fixed_p_la_fits": la_fits}, indent=2))
 
 
 if __name__ == "__main__":
