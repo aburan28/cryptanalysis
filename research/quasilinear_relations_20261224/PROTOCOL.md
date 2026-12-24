@@ -133,3 +133,18 @@ stop caps.
   and paired incumbent/rho work. Fits over complete eligible cells report `rel_eta` and `la_kappa`;
   incomplete cells contribute no fit. The final decision explicitly distinguishes a trace replay win
   over A0 from the expected `p/B^m` splitting-density wall.
+
+## Engineering amendment 2026-12-24 after smoke v1, before the main ladder
+
+The first smoke row exposed generic modular-square-root work as the dominant S3 trace cost. For two
+on-curve points the quadratic discriminant has the exact identity
+
+`B^2 - 4AC = 16 (x1^3 + a x1 + b) (x2^3 + a x2 + b) = (4 y1 y2)^2`.
+
+The main-ladder A3 trace therefore computes `4*y_R*y_i` directly and omits C, the discriminant and
+Tonelli-Shanks. A0 retains the generic discriminant/root path as its incumbent oracle. The identity
+control checks `root^2 == B^2-4AC` and equality of the A,B coefficients on multiple frozen points;
+any mismatch or witness failure invalidates the optimization. The `smoke-20261224T2150Z` run is
+retained as engineering version v1 and is not pooled with main-ladder v2 rows. Both versions charge
+batch inversion, root joins, partial cycles, rank insertion, LA and target replay. The predicted
+effect is a lower constant in trace_muls_per_trial, not a change in splitting density.

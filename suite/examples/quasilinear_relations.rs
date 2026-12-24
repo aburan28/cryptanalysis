@@ -3,8 +3,8 @@ use std::fs;
 
 use cryptanalysis_suite::cryptanalysis::quasilinear_relations::{
     batch_invert, build_disjoint_pool, generate_instance, record_s3_trace, s3_coefficients,
-    scalar_inverse, solve_sge_wiedemann, Arm, FactorBase, LinearAlgebraStats, PublicInstance,
-    Relation,
+    s3_on_curve_trace, scalar_inverse, solve_sge_wiedemann, Arm, FactorBase, LinearAlgebraStats,
+    PublicInstance, Relation,
 };
 use cryptanalysis_suite::cryptanalysis::residual_walk;
 use serde::{Deserialize, Serialize};
@@ -246,6 +246,7 @@ fn semaev_step(
     hub_size: usize,
     pool: Option<&FactorBase>,
     partials: &mut HashMap<residual_walk::Pt, Relation>,
+    factored_discriminant: bool,
 ) -> (u64, u64, u64) {
     let mut hits = 0;
     let mut quadratics = 0;
@@ -264,15 +265,21 @@ fn semaev_step(
         quadratics += 1;
         collector.trace_trials += 1;
         let before = collector.public.curve.work.snapshot();
-        let (a, b, c) = s3_coefficients(&collector.public.curve, walk.point.x, point.x);
-        let discriminant = collector.public.curve.sub_f(
-            collector.public.curve.sqr_f(b),
-            collector
-                .public
-                .curve
-                .mul_f(4, collector.public.curve.mul_f(a, c)),
-        );
-        equations.push((i, b, discriminant));
+        let (a, b, discriminant, root) = if factored_discriminant {
+            let (a, b, root) = s3_on_curve_trace(&collector.public.curve, &walk.point, &point);
+            (a, b, 0, Some(root))
+        } else {
+            let (a, b, c) = s3_coefficients(&collector.public.curve, walk.point.x, point.x);
+            let discriminant = collector.public.curve.sub_f(
+                collector.public.curve.sqr_f(b),
+                collector
+                    .public
+                    .curve
+                    .mul_f(4, collector.public.curve.mul_f(a, c)),
+            );
+            (a, b, discriminant, None)
+        };
+        equations.push((i, b, discriminant, root));
         denominators.push(collector.public.curve.mul_f(2, a));
         let after = collector.public.curve.work.snapshot();
         collector.trace_fp_muls += after.fp_mul + after.fp_sqr - before.fp_mul - before.fp_sqr;
@@ -283,9 +290,12 @@ fn semaev_step(
     };
     let after = collector.public.curve.work.snapshot();
     collector.trace_fp_muls += after.fp_mul + after.fp_sqr - before.fp_mul - before.fp_sqr;
-    for ((i, b, discriminant), inverse) in equations.into_iter().zip(inverses) {
+    for ((i, b, discriminant, known_root), inverse) in equations.into_iter().zip(inverses) {
         let before = collector.public.curve.work.snapshot();
-        let root = collector.public.curve.sqrt_f(discriminant);
+        let root = match known_root {
+            Some(root) => Some(root),
+            None => collector.public.curve.sqrt_f(discriminant),
+        };
         let Some(root) = root else {
             let after = collector.public.curve.work.snapshot();
             collector.trace_fp_muls += after.fp_mul + after.fp_sqr - before.fp_mul - before.fp_sqr;
@@ -382,7 +392,14 @@ fn semaev_arm(public: PublicInstance, b: usize, cap: u64) -> (Collector, u64, u6
     let mut partials = HashMap::new();
     while collector.rank.rank() < b + 1 && collector.public.curve.work.f_mul_eq() <= cap {
         walk.step(&collector.public);
-        let current = semaev_step(&mut collector, &walk, hub_size, Some(&pool), &mut partials);
+        let current = semaev_step(
+            &mut collector,
+            &walk,
+            hub_size,
+            Some(&pool),
+            &mut partials,
+            true,
+        );
         totals.0 += current.0;
         totals.1 += current.1;
         totals.2 += current.2;
@@ -496,6 +513,9 @@ fn poly_mod(
     denominator: &Poly,
 ) -> Poly {
     curve.work.poly();
+    if numerator.0.is_empty() {
+        return Poly(Vec::new());
+    }
     let n = numerator.degree().expect("nonzero numerator");
     let m = denominator.degree().expect("nonzero denominator");
     if n < m {
@@ -827,7 +847,7 @@ fn run_cell(bits: u32, seed: u64, beta: f64, arm: Arm) -> (Report, ReplayDocumen
             let mut partials = HashMap::new();
             while collector.rank.rank() < b + 1 && collector.public.curve.work.f_mul_eq() <= cap {
                 walk.step(&collector.public);
-                let current = semaev_step(&mut collector, &walk, b, None, &mut partials);
+                let current = semaev_step(&mut collector, &walk, b, None, &mut partials, false);
                 totals.0 += current.0;
                 totals.1 += current.1;
                 totals.2 += current.2;
@@ -946,9 +966,14 @@ fn main() {
             let beta = args[4].parse().unwrap();
             let arm = parse_arm(&args[5]);
             let (report, replay) = run_cell(bits, seed, beta, arm);
-            println!("{}", serde_json::to_string(&report).unwrap());
+            let mut compact = serde_json::to_value(&report).unwrap();
+            compact.as_object_mut().unwrap().remove("relations");
+            println!("{}", serde_json::to_string(&compact).unwrap());
             if let Some(path) = args.get(6) {
                 fs::write(path, serde_json::to_vec_pretty(&replay).unwrap()).unwrap();
+            }
+            if let Some(path) = args.get(7) {
+                fs::write(path, serde_json::to_vec(&report).unwrap()).unwrap();
             }
         }
         Some("replay") => {

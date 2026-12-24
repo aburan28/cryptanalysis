@@ -25,6 +25,65 @@ def fit(points):
     return {"exponent": slope, "intercept": intercept, "samples": len(points), "rss": residual}
 
 
+def write_svg(path, rows, decision):
+    arms = sorted({row["arm"] for row in rows if row.get("arm")})
+    counts = {arm: sum(1 for row in rows if row.get("arm") == arm and row.get("complete")) for arm in arms}
+    width, height = 900, 360
+    maximum = max(counts.values(), default=1) or 1
+    bars = []
+    for index, arm in enumerate(arms):
+        x = 80 + index * 190
+        bar_height = int(180 * counts[arm] / maximum)
+        bars.append(f'<rect x="{x}" y="{230 - bar_height}" width="100" height="{bar_height}" fill="#3568a8"/>')
+        bars.append(f'<text x="{x + 50}" y="255" text-anchor="middle">{arm}</text>')
+        bars.append(f'<text x="{x + 50}" y="{220 - bar_height}" text-anchor="middle">{counts[arm]}</text>')
+    text = decision.replace("&", "&amp;").replace("<", "&lt;")
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+<rect width="100%" height="100%" fill="white"/><text x="30" y="35" font-family="sans-serif" font-size="20">Complete rank B+1 cells by arm</text>
+<line x1="50" y1="230" x2="850" y2="230" stroke="black"/>{''.join(bars)}
+<text x="30" y="300" font-family="sans-serif" font-size="12">Source: results.json; [pcc:unverified]</text>
+<text x="30" y="325" font-family="sans-serif" font-size="12">{text[:130]}</text></svg>'''
+    path.write_text(svg)
+
+
+def write_pdf(path, result):
+    lines = ["Quasilinear relation ladder", "[pcc:unverified]", result["decision"]]
+    for arm, fit in sorted(result["relation_fits"].items()):
+        if fit:
+            lines.append(f"{arm}: relation exponent {fit['exponent']:.6f}, n={fit['samples']}")
+    for arm, fit in sorted(result["la_fits"].items()):
+        if fit:
+            lines.append(f"{arm}: LA exponent {fit['exponent']:.6f}, n={fit['samples']}")
+    lines.append("See the companion Markdown and JSON for every exact row and ratio.")
+    stream_lines = ["BT", "/F1 11 Tf", "50 790 Td", "14 TL"]
+    for line in lines:
+        escaped = line.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+        stream_lines.append(f"({escaped}) Tj T*")
+    stream_lines.append("ET")
+    stream = "\n".join(stream_lines).encode("latin-1", "replace")
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>",
+        b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ]
+    data = bytearray(b"%PDF-1.4\n")
+    offsets = [0]
+    for index, obj in enumerate(objects, 1):
+        offsets.append(len(data))
+        data.extend(f"{index} 0 obj\n".encode())
+        data.extend(obj)
+        data.extend(b"\nendobj\n")
+    xref = len(data)
+    data.extend(f"xref\n0 {len(objects) + 1}\n".encode())
+    data.extend(b"0000000000 65535 f \n")
+    for offset in offsets[1:]:
+        data.extend(f"{offset:010d} 00000 n \n".encode())
+    data.extend(f"trailer << /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode())
+    path.write_bytes(data)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("run", type=Path)
@@ -144,6 +203,8 @@ def main():
             f"{fmt(row['ratio_vs_walk_partial'])} | {fmt(row['ratio_vs_rho'])} | {row['complete']} |"
         )
     args.out.with_suffix(".md").write_text("\n".join(lines) + "\n")
+    write_svg(args.out.with_suffix(".svg"), output_rows, decision)
+    write_pdf(args.out.with_suffix(".pdf"), result)
     print(json.dumps({"decision": decision, "relation_fits": relation_fits, "la_fits": la_fits}, indent=2))
 
 

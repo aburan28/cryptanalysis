@@ -1,0 +1,28 @@
+{
+  "allowed_cpus": [
+    0,
+    1,
+    2,
+    3,
+    32,
+    33,
+    34,
+    35
+  ],
+  "binary": "/home/adamburan/work/wt-quasilinear-relations-20261224/suite/target/release/examples/quasilinear_relations",
+  "binary_sha256": "6ae68458b1033f5b2bf68aaee89d4dd3dd0117efa516db610de5cc68610f09d6",
+  "cgroup_memory_max": "unknown",
+  "cpu_count": 64,
+  "cpu_model": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+  "machine": "x86_64",
+  "memory_kib": 143191248,
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "processor": "",
+  "protocol_sha256": "059bb05ed42681b97e6de6ef9b8ba0081cb6ca7f44f472d612ee3eb9dc4e77e3",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "repeatability": true,
+  "schema": "quasilinear-relations-run/v1",
+  "seeds_sha256": "48a387fe80fb954a81056feb61611c7b7918b0b84219f58eead3e29d0980859a",
+  "started_unix": 1798149062.9943492,
+  "study": "QUASILINEAR-RELATIONS-20261224"
+}

@@ -36,7 +36,7 @@ def main():
         ROOT / "suite/examples/quasilinear_relations.rs",
     ]
     if args.fit:
-        sources.extend([args.fit, args.fit.with_suffix(".md")])
+        sources.extend([args.fit, args.fit.with_suffix(".md"), args.fit.with_suffix(".svg"), args.fit.with_suffix(".pdf")])
     for path in sources:
         if path.exists():
             files.append((path, "source", path.resolve().relative_to(ROOT).as_posix()))

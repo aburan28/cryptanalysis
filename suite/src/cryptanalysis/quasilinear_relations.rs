@@ -151,7 +151,7 @@ fn mul_raw(a: u64, b: u64, modulus: u64) -> u64 {
 }
 
 fn inv_raw(a: u64, modulus: u64) -> Option<u64> {
-    if a % modulus == 0 {
+    if a.is_multiple_of(modulus) {
         return None;
     }
     let (mut old_r, mut r) = (a % modulus, modulus);
@@ -455,6 +455,10 @@ impl FactorBase {
     pub fn len(&self) -> usize {
         self.points.len()
     }
+
+    pub fn is_empty(&self) -> bool {
+        self.points.is_empty()
+    }
 }
 
 pub fn build_disjoint_pool(
@@ -662,6 +666,20 @@ pub fn s3_coefficients(curve: &CountedCurve, x1: u64, x2: u64) -> (u64, u64, u64
     let part = curve.sub_f(product, curve.a);
     let c = curve.sub_f(curve.sqr_f(part), curve.mul_f(curve.mul_f(4, curve.b), sum));
     (a, b, c)
+}
+
+pub fn s3_on_curve_trace(curve: &CountedCurve, left: &Pt, right: &Pt) -> (u64, u64, u64) {
+    let product = curve.mul_f(left.x, right.x);
+    let sum = curve.add_f(left.x, right.x);
+    let difference = curve.sub_f(left.x, right.x);
+    let a = curve.sqr_f(difference);
+    let inner = curve.add_f(
+        curve.mul_f(sum, curve.add_f(product, curve.a)),
+        curve.mul_f(2, curve.b),
+    );
+    let b = curve.neg_f(curve.mul_f(2, inner));
+    let root = curve.mul_f(4, curve.mul_f(left.y, right.y));
+    (a, b, root)
 }
 
 pub fn batch_invert(curve: &CountedCurve, values: &[u64]) -> Option<Vec<u64>> {
@@ -1106,6 +1124,29 @@ mod tests {
         let trace = record_s3_trace();
         assert_eq!(trace.d_solv, 2);
         assert!(!trace.degree_depends_on_factor_base);
+    }
+
+    #[test]
+    fn on_curve_trace_factors_the_s3_discriminant() {
+        let raw = generate_instance(16, 53);
+        let curve = CountedCurve::from_raw(&raw.curve);
+        let base = FactorBase::build(&curve, 4).unwrap();
+        for left in [raw.curve.g, raw.q] {
+            for right in base.points.iter().copied() {
+                if left.x == right.x {
+                    continue;
+                }
+                let (a, b, c) = s3_coefficients(&curve, left.x, right.x);
+                let (trace_a, trace_b, root) = s3_on_curve_trace(&curve, &left, &right);
+                assert_eq!((trace_a, trace_b), (a, b));
+                let discriminant = sub_raw(
+                    mul_raw(b, b, curve.p),
+                    mul_raw(4, mul_raw(a, c, curve.p), curve.p),
+                    curve.p,
+                );
+                assert_eq!(mul_raw(root, root, curve.p), discriminant);
+            }
+        }
     }
 
     #[test]
