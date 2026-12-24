@@ -1,10 +1,25 @@
 # Data files live in the artifact store
 
-Run outputs, relation tables, raw logs and compressed archives are kept in S3,
-not in Git. The tip tree of this repository was dominated by them (about 4.0 GB
+Run outputs, relation tables, raw logs and compressed archives are kept in
+object storage, not in Git. The tip tree of this repository was dominated by
+them (about 4.0 GB
 of 4.7 GB of tracked blobs), which made `actions/checkout` fail with "unable to
 write file". The store moves bytes and checks them; it makes no claim about what
 the bytes mean, and the evidence rules in `AGENTS.md` apply unchanged.
+
+The tool supports GCS through an authenticated `gcloud` CLI. To use the
+research evidence store, set
+`ARTIFACTS_REMOTE=gs://setec-astronomy/cryptanalysis-artifacts/store` for each
+command. Set `ARTIFACTS_GCLOUD` when the CLI is not at the default executable
+path. GCS uploads use a zero-generation precondition, store the SHA-256 in
+custom metadata, and verify it on later reads. Downloads are hashed against
+the manifest before publication. The checked-in remote setting takes effect
+when no override is set.
+
+GitHub Actions currently has AWS artifact secrets only. Jobs that pull from
+GCS need `gcloud` and an identity with `storage.objects.get`; uploads also need
+`storage.objects.create`. Configure that access before moving a file consumed
+by CI, and keep credentials out of Git.
 
 ## What lives where
 

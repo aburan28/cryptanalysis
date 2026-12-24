@@ -483,6 +483,49 @@ class S3Argv(unittest.TestCase):
             artifacts.object_key("../../etc/passwd")
 
 
+class GCSRemote(unittest.TestCase):
+    def setUp(self):
+        cfg = artifacts.Config(root=Path("."), remote="gs://bucket/research/store", endpoint=None,
+                               read_url=None, cache=Path("/c"), aws="aws")
+        self.r = artifacts.Remote(cfg)
+        self.d = hashlib.sha256(b"x").hexdigest()
+
+    def test_write_once_arguments_and_prefix(self):
+        self.assertEqual(self.r.gcs_url(self.d),
+                         f"gs://bucket/research/store/sha256/{self.d[:2]}/{self.d}")
+        args = self.r.gcs_put_args(self.d, Path("sample"))
+        self.assertIn("--if-generation-match=0", args)
+        self.assertIn(f"--custom-metadata=sha256={self.d}", args)
+        self.assertEqual(args[-1], self.r.gcs_url(self.d))
+
+    def test_head_rejects_wrong_metadata_and_distinguishes_absence(self):
+        with mock.patch.object(self.r, "_run", return_value=subprocess.CompletedProcess([], 1, "", "404")):
+            self.assertIsNone(self.r.head(self.d))
+        with mock.patch.object(self.r, "_run", return_value=subprocess.CompletedProcess([], 0,
+                               json.dumps({"size": "1", "custom_fields": {"sha256": "wrong"}}), "")):
+            with self.assertRaises(SystemExit):
+                self.r.head(self.d)
+        with mock.patch.object(self.r, "_run", return_value=subprocess.CompletedProcess([], 1, "", "403")):
+            with self.assertRaises(SystemExit):
+                self.r.head(self.d)
+
+    def test_put_checks_local_bytes_and_remote_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "sample"
+            source.write_bytes(b"x")
+            replies = [subprocess.CompletedProcess([], 1, "", "404"),
+                       subprocess.CompletedProcess([], 0, "", ""),
+                       subprocess.CompletedProcess([], 0,
+                                                json.dumps({"size": "1", "custom_fields": {"sha256": self.d}}), "")]
+            with mock.patch.object(self.r, "_run", side_effect=replies) as run:
+                self.assertTrue(self.r.put(self.d, source, 1))
+                self.assertEqual(run.call_count, 3)
+            source.write_bytes(b"y")
+            with mock.patch.object(self.r, "head", return_value=None):
+                with self.assertRaises(SystemExit):
+                    self.r.put(self.d, source, 1)
+
+
 class WorkflowPaths(unittest.TestCase):
     def test_unrelated_sibling_does_not_pull_whole_archive(self):
         moved = {"ecc2k130/research/runs/result.jsonl"}

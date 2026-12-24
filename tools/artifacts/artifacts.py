@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep data files out of Git: bytes in S3, a small manifest in the repository.
+"""Keep data files out of Git: bytes in S3 or GCS, a small manifest in Git.
 
 A data file (run output, relation table, raw log, compressed archive, ...)
 lives in object storage under its SHA-256. The directory that holds it keeps
@@ -10,8 +10,8 @@ paths it reads; every download is hashed against the manifest before it is
 placed.
 
 The object layout is the one `crypto store` uses (`<prefix>/sha256/ab/<hex>`,
-write-once, checksum-verified), in the same bucket, so the three research
-repositories and `crypto store` share objects and a local cache.
+write-once, checksum-verified). Repositories configured for the same remote
+share objects and a local cache.
 
     artifacts.py status
     artifacts.py plan [PATH ...]            tracked files the policy would move
@@ -113,6 +113,7 @@ class Config:
     read_url: str | None
     cache: Path
     aws: str
+    gcloud: str = "gcloud"
     policy: dict = field(default_factory=dict)
 
     @classmethod
@@ -135,6 +136,7 @@ class Config:
             read_url=env.get("ARTIFACTS_READ_URL") or raw.get("read_url"),
             cache=Path(cache),
             aws=env.get("ARTIFACTS_AWS", "aws"),
+            gcloud=env.get("ARTIFACTS_GCLOUD", "gcloud"),
             policy=policy,
         )
 
@@ -322,6 +324,10 @@ class Remote:
             self.kind = "s3"
             bucket, _, prefix = r[5:].partition("/")
             self.bucket, self.prefix = bucket, prefix.strip("/")
+        elif r.startswith("gs://"):
+            self.kind = "gcs"
+            bucket, _, prefix = r[5:].partition("/")
+            self.bucket, self.prefix = bucket, prefix.strip("/")
         elif r.startswith("file://"):
             self.kind = "file"
             self.dir = Path(r[7:])
@@ -332,7 +338,7 @@ class Remote:
 
     def key(self, digest: str) -> str:
         k = object_key(digest)
-        return f"{self.prefix}/{k}" if self.kind == "s3" and self.prefix else k
+        return f"{self.prefix}/{k}" if self.kind in ("s3", "gcs") and self.prefix else k
 
     def describe(self) -> str:
         return self.cfg.remote or f"{self.cfg.read_url} (read-only)"
@@ -341,6 +347,22 @@ class Remote:
     def _aws(self, *args: str) -> list[str]:
         extra = ["--endpoint-url", self.cfg.endpoint] if self.cfg.endpoint else []
         return [self.cfg.aws, *args, *extra]
+
+    def _gcloud(self, *args: str) -> list[str]:
+        return [self.cfg.gcloud, "--quiet", "storage", *args]
+
+    def gcs_url(self, digest: str) -> str:
+        return f"gs://{self.bucket}/{self.key(digest)}"
+
+    def gcs_head_args(self, digest: str) -> list[str]:
+        return self._gcloud("objects", "describe", self.gcs_url(digest), "--format=json")
+
+    def gcs_put_args(self, digest: str, src: Path) -> list[str]:
+        return self._gcloud("cp", "--if-generation-match=0",
+                            f"--custom-metadata=sha256={digest}", str(src), self.gcs_url(digest))
+
+    def gcs_get_args(self, digest: str, dest: Path) -> list[str]:
+        return self._gcloud("cp", self.gcs_url(digest), str(dest))
 
     def head_args(self, digest: str) -> list[str]:
         return self._aws("s3api", "head-object", "--bucket", self.bucket, "--key", self.key(digest),
@@ -381,7 +403,7 @@ class Remote:
         try:
             return subprocess.run(argv, capture_output=True, text=True)
         except FileNotFoundError:
-            die(f"`{argv[0]}` not found; install the AWS CLI or set ARTIFACTS_AWS")
+            die(f"`{argv[0]}` not found; install the configured artifact-store CLI")
 
     def head(self, digest: str) -> int | None:
         """Size of the stored object, or None when absent."""
@@ -401,6 +423,17 @@ class Remote:
                 if e.code in (403, 404):
                     return None
                 raise
+        if self.kind == "gcs":
+            p = self._run(self.gcs_head_args(digest))
+            if p.returncode == 0:
+                meta = json.loads(p.stdout)
+                got = meta.get("custom_fields", {}).get("sha256")
+                if got != digest:
+                    die(f"{self.key(digest)}: GCS sha256 metadata {got!r} does not match its key")
+                return int(meta["size"])
+            if "404" in p.stderr or "not found" in p.stderr.lower():
+                return None
+            die(f"describe {self.key(digest)}: {p.stderr.strip()}")
         p = self._run(self.head_args(digest))
         if p.returncode == 0:
             meta = json.loads(p.stdout)
@@ -421,7 +454,7 @@ class Remote:
                 die(f"{self.key(digest)}: remote holds {have} bytes, expected {size}")
             return False
         if self.kind == "http":
-            die("the https remote is read-only; pushing needs s3:// or file://")
+            die("the https remote is read-only; pushing needs s3://, gs:// or file://")
         if self.kind == "file":
             dest = self.dir / object_key(digest)
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -444,6 +477,18 @@ class Remote:
                 return True
             finally:
                 tmp.unlink(missing_ok=True)
+        if self.kind == "gcs":
+            if src.stat().st_size != size or sha256_file(src) != digest:
+                die(f"{self.key(digest)}: source changed before publication; refused")
+            p = self._run(self.gcs_put_args(digest, src))
+            if p.returncode != 0:
+                if "412" in p.stderr or "Precondition" in p.stderr:
+                    if self.head(digest) == size:
+                        return False
+                die(f"upload {self.key(digest)}: {p.stderr.strip()}")
+            if self.head(digest) != size:
+                die(f"{self.key(digest)}: GCS upload did not publish the expected object")
+            return True
         argv = self.put_multipart_args(digest, src) if size > SINGLE_PUT_MAX else self.put_args(digest, src)
         p = self._run(argv)
         if p.returncode != 0:
@@ -474,6 +519,12 @@ class Remote:
             except urllib.error.URLError:
                 if self.kind == "http":
                     raise
+        if self.kind == "gcs":
+            p = self._run(self.gcs_get_args(digest, dest))
+            if p.returncode != 0:
+                dest.unlink(missing_ok=True)
+                die(f"download {self.key(digest)} from {self.describe()}: {p.stderr.strip()}")
+            return
         p = self._run(self.get_args(digest, dest))
         if p.returncode != 0:
             dest.unlink(missing_ok=True)
