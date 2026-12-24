@@ -23,7 +23,7 @@
     },
     {
       "path": "tools/artifacts/artifacts.py",
-      "sha256": "0d9227c2d702b1d9ca03449c16068c4556d61dd4f88f288cd90292d5ea29d971",
+      "sha256": "02b7f0aeeb793a2cdbea7ad0a53fafa2a81dd50d3a7646f19875db6c270db867",
       "owner": "crypto",
       "repos": [
         "crypto",

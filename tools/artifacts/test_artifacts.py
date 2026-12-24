@@ -536,6 +536,13 @@ class GCSRemote(unittest.TestCase):
             artifacts.write_manifest(d, {"sample": {"sha256": self.d, "bytes": 1, "store": "gcs"}})
             self.assertEqual(artifacts.read_manifest(d)["sample"]["store"], "gcs")
 
+    def test_gcs_remote_can_be_supplied_for_older_branches(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {
+                "ARTIFACTS_REMOTE": "gs://bucket/research/store",
+                "ARTIFACTS_GCS_REMOTE": "gs://bucket/research/store"}):
+            cfg = artifacts.Config.load(Path(tmp))
+            self.assertEqual(cfg.gcs_remote, cfg.remote)
+
 
 class WorkflowPaths(unittest.TestCase):
     def test_unrelated_sibling_does_not_pull_whole_archive(self):

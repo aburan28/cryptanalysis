@@ -13,7 +13,9 @@ GCS entries carry `"store": "gcs"` and use the configured `gcs_remote`;
 `pull` and `verify --remote` route each entry to its own store. To push new
 research evidence to GCS, set
 `ARTIFACTS_REMOTE=gs://setec-astronomy/cryptanalysis-artifacts/store` for that
-command. Set `ARTIFACTS_GCLOUD` when the CLI is not at the default executable
+command. `ARTIFACTS_GCS_REMOTE` supplies the same store location when working
+on an older branch whose checked-in config predates this setting. Set
+`ARTIFACTS_GCLOUD` when the CLI is not at the default executable
 path. GCS uploads use a zero-generation precondition, store the SHA-256 in
 custom metadata, and check it on later reads. Downloads are hashed against
 the manifest before publication.

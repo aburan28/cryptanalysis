@@ -140,7 +140,7 @@ class Config:
             aws=env.get("ARTIFACTS_AWS", "aws"),
             gcloud=env.get("ARTIFACTS_GCLOUD", "gcloud"),
             default_remote=raw.get("remote") or env.get("ARTIFACTS_REMOTE", ""),
-            gcs_remote=raw.get("gcs_remote", ""),
+            gcs_remote=env.get("ARTIFACTS_GCS_REMOTE") or raw.get("gcs_remote", ""),
             policy=policy,
         )
 
