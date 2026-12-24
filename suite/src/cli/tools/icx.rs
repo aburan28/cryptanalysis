@@ -13,6 +13,7 @@
 //! - `icx xedni-relations` — decode verified relations from supplied lifts;
 //! - `icx xedni-rank-control` — compare lift availability and relation yield;
 //! - `icx mw-basis-completion` — test target-dependent rational lifts and known-log relation reductions;
+//! - `icx quadratic-chabauty` — construct exact rank-one global lifts with an explicit QC admission boundary;
 //! - `icx summation-gb` — compute a reduced S4 basis on an explicit grid;
 //! - `icx <curve>` — shorthand for `inspect`.
 //!
@@ -37,8 +38,8 @@ use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
 use crate::cryptanalysis::{
     ic_engine, lie_coleman_gauge, mw_basis_completion, prime_fp_m3_ir, prime_fp_trail_truth,
     prime_m3_pencil_ratchet, prime_m4_ratchet, prime_qq_prym_relations, prime_relation_hilbert,
-    prime_split_graph, prime_split_graph_replay, torsion_miller_gauge, xedni, xedni_lift,
-    xedni_solver,
+    prime_split_graph, prime_split_graph_replay, quadratic_chabauty, torsion_miller_gauge, xedni,
+    xedni_lift, xedni_solver,
 };
 
 #[derive(Parser)]
@@ -90,6 +91,10 @@ enum Action {
     XedniCoordinateControl(XedniSolveArgs),
     /// Complete target-dependent rational lifts with exact known-log relation reductions.
     MwBasisCompletion(XedniSolveArgs),
+    /// Construct exact global lifts on certified rank-one 37.a1 and record quadratic-Chabauty admission.
+    QuadraticChabauty(XedniSolveArgs),
+    /// Independently replay a rank-one global-lift report without invoking the constructor.
+    QuadraticChabautyVerify(XedniSolveArgs),
     /// Screen signed relation sets for unexpected coordinate-level polynomial dependencies.
     PrimeRelationHilbert(PrimeRelationHilbertArgs),
     /// Test formal Lie/Coleman scalar ratios and free lift-correction gauge on every target.
@@ -637,6 +642,45 @@ fn mw_basis_completion_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
             "source_commit": super::ic::git_commit(),
         },
         "result": report,
+    }))
+}
+
+fn quadratic_chabauty_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: quadratic_chabauty::QuadraticChabautyConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = quadratic_chabauty::construct_rank_one_panel(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "quadratic-chabauty",
+        "status": "complete",
+        "scope": "exact certified rank-one bounded global-lift construction; quadratic-Chabauty recovery remains blocked without genuine global p-adic heights and normalized Coleman integrals",
+        "input": args.input,
+        "receipt": {
+            "invocation": format!("ca-icx quadratic-chabauty --input {} --json", args.input.display()),
+            "binary_blake3": super::ic::binary_hash(),
+            "source_commit": super::ic::git_commit(),
+        },
+        "result": report,
+    }))
+}
+
+fn quadratic_chabauty_verify_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let document: Value = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report: quadratic_chabauty::QuadraticChabautyReport =
+        serde_json::from_value(document["result"].clone())
+            .map_err(|e| format!("parse rank-one result in {}: {e}", args.input.display()))?;
+    let replay = quadratic_chabauty::replay_rank_one_panel(&report)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "quadratic-chabauty-verify",
+        "status": "complete",
+        "input": args.input,
+        "result": replay,
     }))
 }
 
@@ -1251,6 +1295,8 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::XedniSolve(a)) => xedni_solve_cmd(a),
         Some(Action::XedniCoordinateControl(a)) => xedni_coordinate_control_cmd(a),
         Some(Action::MwBasisCompletion(a)) => mw_basis_completion_cmd(a),
+        Some(Action::QuadraticChabauty(a)) => quadratic_chabauty_cmd(a),
+        Some(Action::QuadraticChabautyVerify(a)) => quadratic_chabauty_verify_cmd(a),
         Some(Action::PrimeRelationHilbert(a)) => prime_relation_hilbert_cmd(a),
         Some(Action::LieColemanGauge(a)) => lie_coleman_gauge_cmd(a),
         Some(Action::TorsionMillerGauge(a)) => torsion_miller_gauge_cmd(a),

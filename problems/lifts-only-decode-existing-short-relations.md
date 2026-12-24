@@ -11,7 +11,8 @@
   `research/xedni_lift_relations_20261209/` (PR #2559); coordinate-only E2E
   control and held-out relation screens in
   `research/prime_lifting_e2e_20261220/` (PR #3108); target-dependent rational
-  curves and height-pairing completion in `research/mw_basis_completion_20261222/` (PR #3388)
+  curves and height-pairing completion in `research/mw_basis_completion_20261222/` (PR #3388);
+  rank-one global-lift/quadratic-Chabauty admission in `research/quadratic_chabauty_20261223/` (PR #3418)
 - **Next action owner:** unassigned
 - **Last updated:** 2026-12-22
 

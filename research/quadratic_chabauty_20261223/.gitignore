@@ -1,2 +1,9 @@
-raw/
 REPORT.png
+raw/*
+!raw/.artifacts.json
+!raw/frozen-p11/
+!raw/qualification/
+raw/frozen-p11/*
+!raw/frozen-p11/.artifacts.json
+raw/qualification/*
+!raw/qualification/.artifacts.json

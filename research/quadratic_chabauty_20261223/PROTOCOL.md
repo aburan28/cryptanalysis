@@ -23,14 +23,15 @@ Use LMFDB `37.a1`, transformed exactly from `y^2 + y = x^3 - x` to the short mod
 
 `E/Q: y^2 = x^3 - 16*x + 16`, `P = (0,4)`.
 
-The transformation is `(x_original,y_original) = (4*x_short, 8*y_short - 1/2)`. The external rank certificate is
+The transformation is `(x_original,y_original) = (x_short/4, y_short/8 - 1/2)` (corrected by pre-outcome
+Amendment 01). The external rank certificate is
 the LMFDB `37.a1` record: analytic rank and Mordell–Weil rank one, trivial rational torsion, with `(0,0)` a
 generator on the original model. The Rust implementation must check the model transformation, nonsingularity,
 on-curve generator, good-reduction discriminant conditions, and certificate identity. It must not infer rank from
 numerical heights or from the finite relation search. The accepted rank-certificate key is exactly `LMFDB:37.a1`;
 missing or different keys are hard errors.
 
-At `p=11`, the source is `E/F_11: y^2 = x^3 + 6*x + 5`. Exact point enumeration must prove `#E(F_11)=17`, prime,
+At `p=11`, the source is `E/F_11: y^2 = x^3 + 6*x + 5`. Exact point enumeration must certify `#E(F_11)=17`, prime,
 and `G = reduction(P) = (0,4)` has order 17 and logarithm 1 with respect to itself. The trace is `-5`, so the
 reduction is good and ordinary. These are finite arithmetic certificates, not a new rank proof.
 
@@ -64,7 +65,7 @@ construction integer. It must implement and document all of the following at a s
 
 - Coleman integration of the holomorphic and required second-kind differentials on the good ordinary reduction,
   including Frobenius/unit-root normalization and precision loss;
-- the global `11`-adic height pairing for a declared idle-class character, including the finite-place local-height
+- the global `11`-adic height pairing for a declared idele-class character, including the finite-place local-height
   decomposition and normalization, evaluated independently at `P` and at the supplied global target;
 - the rank-one quadratic relation `h_11(Q~) = n^2 h_11(P)` and the Coleman/global-height quadratic-Chabauty
   equation, without substituting the real duplication-limit height;
@@ -85,8 +86,9 @@ missing global-height/Coleman implementation; construction certificates remain i
 - **C2 global relation:** every one of the 16 coordinate targets receives a unique exact rational lift and both
   global and modular certificates pass. Mutating a lifted `y` coordinate by `+1` is rejected by replay.
 - **C3 custody:** inspection of the construction interface shows only target coordinates; separate replay does not
-  call the constructor or consume evaluator scalars. A target with the `y` coordinate negated selects the inverse
-  global relation, never a forged positive relation.
+  call the constructor or consume evaluator scalars. A target with the `y` coordinate negated selects the
+  order-complement global relation `[16]P`; that rational point is not required to equal `-P` even though their
+  reductions agree (Amendment 03).
 - **C4 deterministic repeatability:** two fresh processes produce byte-identical deterministic mathematical result
   payloads. Timing and executable metadata, if any, are outside that payload.
 - **C5 quadratic Chabauty:** either all admission checks and both replay layers pass for candidates produced from

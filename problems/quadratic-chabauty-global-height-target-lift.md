@@ -42,7 +42,8 @@ no auxiliary unknown logarithm is permitted. [pcc:unverified]
   and candidate extraction that never reads the construction scalar. The shared research-kb executable and the
   lead-atlas wrapper are unavailable (`research-kb` not found; atlas import lacks `orchestration`). `docs/ACTIVE.md`
   remains untouched because the assignment reserves it to T-948 and Conductor currently reports T-952 holding it.
-  [pcc:unverified]
+  Conductor also reports T-955 holding `docs/session-logs/2026-12-22.md` exclusively, so that shared log remains
+  untouched and the lane's own report carries the outcome. [pcc:unverified]
 - **What this evidence does not establish:** no ECDLP recovery, general target coverage, sub-rho cost, security
   conclusion, or impossibility theorem is established. A successful bounded construction on 37.a1 covers only the
   frozen synthetic panel. [pcc:unverified]

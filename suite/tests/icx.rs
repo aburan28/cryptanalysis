@@ -578,3 +578,49 @@ fn mw_basis_completion_cli_preserves_coordinate_custody_and_replay() {
         .iter()
         .all(|row| row["evaluator_scalar"].is_string()));
 }
+
+#[test]
+fn quadratic_chabauty_cli_constructs_and_independently_replays_rank_one_lifts() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/quadratic_chabauty_p11.json"
+    );
+    let v = run_json(&["quadratic-chabauty", "--input", fixture]);
+    assert_eq!(v["operation"], "quadratic-chabauty");
+    assert_eq!(v["result"]["certified_mordell_weil_rank"], 1);
+    assert_eq!(v["result"]["source_point_count"], 17);
+    assert_eq!(v["result"]["targets_evaluated"], 16);
+    assert_eq!(v["result"]["certified_global_lifts"], 16);
+    assert_eq!(v["result"]["certified_modular_relations"], 16);
+    assert_eq!(v["result"]["quadratic_chabauty_status"], "blocked");
+    assert_eq!(v["result"]["quadratic_chabauty_recoveries"], 0);
+
+    let path = std::env::temp_dir().join(format!(
+        "quadratic-chabauty-replay-{}.json",
+        std::process::id()
+    ));
+    std::fs::write(&path, serde_json::to_vec(&v).unwrap()).unwrap();
+    let replay = run_json(&[
+        "quadratic-chabauty-verify",
+        "--input",
+        path.to_str().unwrap(),
+    ]);
+    assert_eq!(replay["result"]["all_replayed"], true);
+    assert_eq!(replay["result"]["targets_replayed"], 16);
+
+    let mut mutated = v;
+    mutated["result"]["targets"][0]["lifted_target"][1] = "5".into();
+    std::fs::write(&path, serde_json::to_vec(&mutated).unwrap()).unwrap();
+    let rejected = icx()
+        .args([
+            "quadratic-chabauty-verify",
+            "--input",
+            path.to_str().unwrap(),
+            "--json",
+        ])
+        .output()
+        .unwrap();
+    assert!(!rejected.status.success());
+    assert!(String::from_utf8_lossy(&rejected.stdout).contains("mutated lifted target"));
+    std::fs::remove_file(path).unwrap();
+}
