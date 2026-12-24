@@ -108,6 +108,13 @@ def main():
                     "status": "timeout" if run["timed_out"] else "no_report",
                 }
             report["timed_out"] = run["timed_out"]
+            aliases = {
+                "pair_incumbent": "pair",
+                "multipoint": "multipoint",
+                "partial_pool": "partial",
+                "semaev_slice": "semaev",
+            }
+            report["arm"] = aliases.get(report.get("arm", raw["cell"]["arm"]), report.get("arm", raw["cell"]["arm"]))
             report["mathematical_json_equal"] = raw.get("mathematical_json_equal")
             report["replay_json_equal"] = raw.get("replay_json_equal")
             records.append(report)
@@ -190,6 +197,10 @@ def main():
     wins = [r for r in complete_semaev if r["ratio_vs_pair"] is not None and r["ratio_vs_pair"] < 1]
     if wins and semaev_fit and semaev_fit["exponent"] < 2:
         decision = "fixed-degree trace replay beats the paired incumbent at the measured eligible scope"
+    elif wins and semaev_fit:
+        decision = "trace replay wins as a constant-factor improvement, but the growing-r p/B^m splitting wall prevents a subquadratic claim"
+    elif wins:
+        decision = "trace replay wins paired cells, but the growing-r exponent remains unavailable or censored"
     elif complete_semaev:
         decision = "fixed-degree trace replay does not clear the incumbent/subquadratic gate; the p/B^m splitting-density wall is observed at the measured scope"
     else:
