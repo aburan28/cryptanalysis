@@ -1741,7 +1741,21 @@ mod catalogue_parity_tests {
         panic!("`{name}` is not in the --list catalogue at all");
     }
 
-    fn assert_declares(name: &str, own: &[(&str, &str)]) {
+    /// Both directions matter, and they fail differently.
+    ///
+    /// A parameter the plug-in declares and the catalogue does not is read as
+    /// non-existent by the validator while the builder honours it: a valid run
+    /// is warned about and every snapshot of `--list` records a falsehood.
+    /// A parameter the catalogue declares and the plug-in does not is the dual
+    /// and is quieter still: the validator accepts the key, the builder ignores
+    /// it, and the run silently does something other than what was asked.
+    /// `implicit` are the stage's framework-level keys, which the catalogue
+    /// documents for the reader but a plug-in's `parameters()` never names
+    /// because they are consumed before it is asked: the oracle stage passes
+    /// `&["m"]` to `check_plugin`, because the arity is read to construct the
+    /// oracle rather than from its `Params`.  The test honours exactly the
+    /// carve-out the validator makes, so it cannot drift from it either.
+    fn assert_declares(name: &str, own: &[(&str, &str)], implicit: &[&str]) {
         let declared = catalogue_parameters(name);
         let missing: Vec<&str> = own
             .iter()
@@ -1754,6 +1768,18 @@ mod catalogue_parity_tests {
              parameters() does (declared: {declared:?}).  The validator reads the catalogue, so \
              these parameters are reported as non-existent while the builder honours them.  Add \
              them to the literal in listing()."
+        );
+        let phantom: Vec<&str> = declared
+            .iter()
+            .map(String::as_str)
+            .filter(|d| !own.iter().any(|(k, _)| k == d) && !implicit.contains(d))
+            .collect();
+        assert!(
+            phantom.is_empty(),
+            "`ic bench --list` declares {phantom:?} for `{name}`, but the plug-in's own \
+             parameters() does not.  The validator accepts those keys and the builder ignores \
+             them, so a run that sets one is silently not doing what it asked.  Remove them from \
+             the literal in listing(), or restore them in the plug-in."
         );
     }
 
@@ -1769,7 +1795,7 @@ mod catalogue_parity_tests {
             own.iter().any(|(k, _)| *k == "select"),
             "the plug-in itself stopped declaring `select`; this test is now checking nothing"
         );
-        assert_declares("binary-subspace", &own);
+        assert_declares("binary-subspace", &own, &[]);
     }
 
     /// The meet-in-the-middle oracle describes itself without an instance,
@@ -1778,7 +1804,7 @@ mod catalogue_parity_tests {
     fn the_catalogue_declares_every_mitm_parameter() {
         let oracle = MitmOracle::new(2);
         let own = <MitmOracle as DecompositionOracle<BinaryGroup<'_>>>::parameters(&oracle).to_vec();
-        assert_declares("mitm", &own);
+        assert_declares("mitm", &own, &["m"]);
     }
 }
 
