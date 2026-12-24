@@ -200,6 +200,10 @@ pub type Lit = i32;
 pub struct Cnf {
     n_vars: u32,
     clauses: Vec<Vec<Lit>>,
+    /// When true, `add()` records (input_a, input_b, output) triples.
+    pub track_adds: bool,
+    /// Recorded addition triples: (a_word, b_word, out_word), each 32 Lits.
+    pub add_records: Vec<(Vec<Lit>, Vec<Lit>, Vec<Lit>)>,
 }
 
 impl Default for Cnf {
@@ -210,8 +214,7 @@ impl Default for Cnf {
 
 impl Cnf {
     pub fn new() -> Self {
-        // variable 1 is TRUE
-        Cnf { n_vars: 1, clauses: vec![vec![1]] }
+        Cnf { n_vars: 1, clauses: vec![vec![1]], track_adds: false, add_records: Vec::new() }
     }
     pub fn n_vars(&self) -> u32 {
         self.n_vars
@@ -285,6 +288,9 @@ impl Cnf {
             if j < 31 {
                 c = self.maj(a[j], b[j], c);
             }
+        }
+        if self.track_adds {
+            self.add_records.push((a.to_vec(), b.to_vec(), out.clone()));
         }
         out
     }
@@ -436,6 +442,8 @@ pub struct TrailSpec {
     /// for listed words and `M2_w = M1_w` for the rest. Encodes as unit
     /// clauses on the per-bit XOR of the two message copies.
     pub pin_xor_diff: Option<std::collections::BTreeMap<usize, u32>>,
+    /// Record addition triples during CNF construction for the propagator.
+    pub track_adds: bool,
 }
 
 impl TrailSpec {
@@ -452,6 +460,7 @@ impl TrailSpec {
             expansion_only: false,
             pin_diff: None,
             pin_xor_diff: None,
+            track_adds: false,
         }
     }
     pub fn target_label(&self) -> &'static str {
@@ -551,6 +560,7 @@ pub fn build(spec: &TrailSpec) -> Result<Instance> {
         return build_expansion_only(spec);
     }
     let mut cnf = Cnf::new();
+    cnf.track_adds = spec.track_adds;
     let cv: Option<Vec<Vec<Lit>>> = spec.sfs.then(|| (0..8).map(|_| cnf.word()).collect());
     let c1 = encode_copy(&mut cnf, r, cv.as_deref(), spec.free_schedule);
     let c2 = encode_copy(&mut cnf, r, cv.as_deref(), spec.free_schedule);
@@ -962,6 +972,7 @@ impl Sha2TrailArgs {
             expansion_only: self.expansion_only,
             pin_diff,
             pin_xor_diff,
+            track_adds: false,
         })
     }
     pub fn seed(&self) -> Result<u64> {

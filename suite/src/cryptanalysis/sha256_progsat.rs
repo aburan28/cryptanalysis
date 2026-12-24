@@ -12,7 +12,7 @@
 //! The external propagator intercepts CaDiCaL's CDCL loop, adding theory
 //! propagations and conflict clauses without restarting the search.
 
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use std::time::{Duration, Instant};
 
 use cadical_sys::{CaDiCal, ExternalPropagator, Status};
@@ -178,10 +178,14 @@ struct Sha256Propagator {
     word_to_step: Vec<Vec<usize>>,
     /// Word → expansion dep indices that the word participates in.
     word_to_exp: Vec<Vec<usize>>,
+    /// Word → addition dep indices that the word participates in (as input).
+    word_to_add: Vec<Vec<usize>>,
 
     /// Queue of propagations: (literal_to_propagate, reason_clause).
     prop_queue: VecDeque<(i32, Vec<i32>)>,
 
+    /// Reason clauses keyed by propagated literal.
+    reason_map: HashMap<i32, Vec<i32>>,
     /// Current reason clause being delivered (for `cb_add_reason_clause_lit`).
     current_reason: Vec<i32>,
     reason_idx: usize,
@@ -195,6 +199,9 @@ struct Sha256Propagator {
     /// Each entry: (word_id, bit) assigned at that level.
     trail: Vec<Vec<(u32, u8)>>,
     current_level: usize,
+
+    /// SFS mode: step deps are the sole compression engine.
+    sfs_mode: bool,
 
     /// Statistics.
     n_propagations: u64,
@@ -235,6 +242,11 @@ impl Sha256Propagator {
             word_to_exp[ed.w_tm15 as usize].push(ei);
             word_to_exp[ed.w_tm16 as usize].push(ei);
         }
+        let mut word_to_add = vec![Vec::new(); n_words];
+        for (ai, ad) in additions.iter().enumerate() {
+            word_to_add[ad.a as usize].push(ai);
+            word_to_add[ad.b as usize].push(ai);
+        }
         Self {
             var_map,
             words,
@@ -243,7 +255,9 @@ impl Sha256Propagator {
             step_deps,
             word_to_step,
             word_to_exp,
+            word_to_add,
             prop_queue: VecDeque::new(),
+            reason_map: HashMap::new(),
             current_reason: Vec::new(),
             reason_idx: 0,
             clause_queue: VecDeque::new(),
@@ -251,6 +265,7 @@ impl Sha256Propagator {
             clause_idx: 0,
             trail: vec![Vec::new()],
             current_level: 0,
+            sfs_mode: false,
             n_propagations: 0,
             n_conflicts: 0,
             n_model_checks: 0,
@@ -343,10 +358,41 @@ impl Sha256Propagator {
         }
     }
 
-    /// Check all expansion deps (linear scan — fast for small dep counts).
-    fn check_expansions_all(&mut self) {
+    /// Check addition deps involving a specific word (indexed lookup).
+    fn check_additions_for(&mut self, wid: u32) {
+        let indices: Vec<usize> = self.word_to_add[wid as usize].clone();
+        let mut actions: Vec<(u8, u32, u32, [u32; 2])> = Vec::new();
+        for &ai in &indices {
+            let dep = &self.additions[ai];
+            let va = self.words[dep.a as usize].value();
+            let vb = self.words[dep.b as usize].value();
+            let v_out = self.words[dep.out as usize].value();
+            if let (Some(a), Some(b)) = (va, vb) {
+                let expected = a.wrapping_add(b);
+                match v_out {
+                    None => actions.push((0, dep.out, expected, [dep.a, dep.b])),
+                    Some(actual) if actual != expected => {
+                        actions.push((1, dep.out, 0, [dep.a, dep.b]));
+                    }
+                    _ => {}
+                }
+            }
+        }
+        for (kind, out_wid, val, reason_wids) in actions {
+            if kind == 0 {
+                self.propagate_word_multi(out_wid, val, &reason_wids);
+            } else {
+                self.add_inconsistency_clause_multi(out_wid, &reason_wids);
+            }
+        }
+    }
+
+    /// Check expansion deps involving a specific word (indexed lookup).
+    fn check_expansions_for(&mut self, wid: u32) {
+        let indices: Vec<usize> = self.word_to_exp[wid as usize].clone();
         let mut actions: Vec<(u8, u32, u32, [u32; 4])> = Vec::new();
-        for dep in &self.expansions {
+        for &ei in &indices {
+            let dep = &self.expansions[ei];
             let v_tm2 = self.words[dep.w_tm2 as usize].value();
             let v_tm7 = self.words[dep.w_tm7 as usize].value();
             let v_tm15 = self.words[dep.w_tm15 as usize].value();
@@ -522,6 +568,7 @@ impl ExternalPropagator for Sha256Propagator {
     }
 
     fn notify_assignment(&mut self, lits: &[i32]) {
+        let mut completed: Vec<u32> = Vec::new();
         for &lit in lits {
             let var = lit.unsigned_abs() as usize;
             if var >= self.var_map.len() {
@@ -533,9 +580,20 @@ impl ExternalPropagator for Sha256Propagator {
                 if self.current_level < self.trail.len() {
                     self.trail[self.current_level].push((info.word_id, info.bit));
                 }
+                if self.words[info.word_id as usize].is_complete() {
+                    completed.push(info.word_id);
+                }
             }
         }
-        self.check_expansions_all();
+        for &wid in &completed {
+            self.check_expansions_for(wid);
+            if !self.additions.is_empty() {
+                self.check_additions_for(wid);
+            }
+            if self.sfs_mode {
+                self.check_steps_for(wid);
+            }
+        }
     }
 
     fn notify_new_decision_level(&mut self) {
@@ -569,8 +627,8 @@ impl ExternalPropagator for Sha256Propagator {
 
     fn cb_propagate(&mut self) -> i32 {
         if let Some((lit, reason)) = self.prop_queue.pop_front() {
-            self.current_reason = reason;
-            self.reason_idx = 0;
+            debug_assert!(reason.contains(&lit), "reason must contain propagated lit {lit}");
+            self.reason_map.insert(lit, reason);
             self.n_propagations += 1;
             lit
         } else {
@@ -578,14 +636,21 @@ impl ExternalPropagator for Sha256Propagator {
         }
     }
 
-    fn cb_add_reason_clause_lit(&mut self, _propagated_lit: i32) -> i32 {
+    fn cb_add_reason_clause_lit(&mut self, propagated_lit: i32) -> i32 {
+        if self.reason_idx == 0 {
+            if let Some(r) = self.reason_map.remove(&propagated_lit) {
+                self.current_reason = r;
+            } else {
+                return 0;
+            }
+        }
         if self.reason_idx < self.current_reason.len() {
             let lit = self.current_reason[self.reason_idx];
             self.reason_idx += 1;
             lit
         } else {
             self.reason_idx = 0;
-            0 // terminate clause
+            0
         }
     }
 
@@ -727,7 +792,9 @@ pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, V
     }
     let n_step_deps = step_deps.len();
     let n_expansion_deps = expansions.len();
+
     let additions = Vec::new();
+    let n_add_deps = 0usize;
 
     // Deduplicate observed vars
     observed_vars.sort_unstable();
@@ -737,7 +804,7 @@ pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, V
 
     let n_observed = observed_vars.len();
     eprintln!(
-        "[progsat] {n_observed} observed variables, {} words tracked, {n_expansion_deps} expansion deps, {n_step_deps} step deps",
+        "[progsat] {n_observed} observed variables, {} words tracked, {n_expansion_deps} expansion deps, {n_add_deps} add deps, {n_step_deps} step deps",
         all_words.len()
     );
 
@@ -811,6 +878,269 @@ pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, V
     (outcome, dt, stats)
 }
 
+// ─────────────────── step-free search (SFS) mode ───────────────────────
+
+/// Build a minimal SFS CNF: only expansion constraints + free state vars
+/// + collision equality. No compression step clauses. The propagator
+/// handles compression entirely via step deps.
+fn build_sfs_cnf(r: usize) -> (sha256_trail_cnf::Cnf, SfsCopyInfo, SfsCopyInfo) {
+    use sha256_trail_cnf::{Cnf, Lit};
+    let mut cnf = Cnf::new();
+
+    let build_copy = |cnf: &mut Cnf| -> SfsCopyInfo {
+        // Message words W[0..15]: free variables
+        let mut w: Vec<Vec<Lit>> = (0..16).map(|_| cnf.word()).collect();
+        // Expansion: W[t] for t >= 16
+        for t in 16..r {
+            let x = w[t - 15].clone();
+            let y = w[t - 2].clone();
+            let s0 = {
+                let (r7, r18, sh3) = (Cnf::rot(&x, 7), Cnf::rot(&x, 18), cnf.shr(&x, 3));
+                cnf.x3(&r7, &r18, &sh3)
+            };
+            let s1 = {
+                let (r17, r19, sh10) = (Cnf::rot(&y, 17), Cnf::rot(&y, 19), cnf.shr(&y, 10));
+                cnf.x3(&r17, &r19, &sh10)
+            };
+            let (w16, w7) = (w[t - 16].clone(), w[t - 7].clone());
+            let nw = cnf.addn(&[&w16, &s0, &w7, &s1]);
+            w.push(nw);
+        }
+        // State variables: FREE (no compression CNF)
+        let a: Vec<Vec<Lit>> = (0..r).map(|_| cnf.word()).collect();
+        let e: Vec<Vec<Lit>> = (0..r).map(|_| cnf.word()).collect();
+        SfsCopyInfo { msg: w[..16].to_vec(), w, a, e }
+    };
+
+    let c1 = build_copy(&mut cnf);
+    let c2 = build_copy(&mut cnf);
+
+    // Collision equality: Δa[R-4..R-1] = Δe[R-4..R-1] = 0
+    for t in r.saturating_sub(4)..r {
+        cnf.eq(&c1.a[t], &c2.a[t]);
+        cnf.eq(&c1.e[t], &c2.e[t]);
+    }
+
+    // M1 ≠ M2 (at least one message bit differs)
+    let mut diff = Vec::with_capacity(32 * 16);
+    for (x, y) in c1.msg.iter().zip(&c2.msg) {
+        for (&p, &q) in x.iter().zip(y) {
+            diff.push(cnf.xor2(p, q));
+        }
+    }
+    cnf.clause(diff);
+
+    (cnf, c1, c2)
+}
+
+#[derive(Clone)]
+struct SfsCopyInfo {
+    msg: Vec<Vec<sha256_trail_cnf::Lit>>,
+    w: Vec<Vec<sha256_trail_cnf::Lit>>,
+    a: Vec<Vec<sha256_trail_cnf::Lit>>,
+    e: Vec<Vec<sha256_trail_cnf::Lit>>,
+}
+
+/// SFS solver: compression handled entirely by the external propagator.
+pub fn solve_sfs(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, Value) {
+    let t0 = Instant::now();
+    let (cnf, c1, c2) = build_sfs_cnf(r);
+    let n_vars = cnf.n_vars();
+    let n_clauses = cnf.clauses().len();
+
+    eprintln!(
+        "[sfs] R={r}, {n_vars} vars, {n_clauses} clauses (no compression CNF), building solver..."
+    );
+
+    let mut all_words: Vec<WordState> = Vec::new();
+    let mut observed_vars: Vec<i32> = Vec::new();
+
+    let mut register = |words: &[Vec<sha256_trail_cnf::Lit>]| -> Vec<u32> {
+        let mut ids = Vec::new();
+        for w in words {
+            let id = all_words.len() as u32;
+            let mut arr = [0i32; 32];
+            for (j, &l) in w.iter().enumerate().take(32) {
+                let v = l.unsigned_abs() as i32;
+                if v > 1 {
+                    arr[j] = v;
+                    observed_vars.push(v);
+                }
+            }
+            all_words.push(WordState::new(arr));
+            ids.push(id);
+        }
+        ids
+    };
+
+    let _c1_msg_ids = register(&c1.msg);
+    let _c2_msg_ids = register(&c2.msg);
+    let c1_w_ids = register(&c1.w);
+    let c2_w_ids = register(&c2.w);
+    let c1_a_ids = register(&c1.a);
+    let c1_e_ids = register(&c1.e);
+    let c2_a_ids = register(&c2.a);
+    let c2_e_ids = register(&c2.e);
+
+    // Expansion deps (same as in solve_progsat)
+    let mut expansions = Vec::new();
+    for (w_ids, _label) in [(&c1_w_ids, "c1"), (&c2_w_ids, "c2")] {
+        for t in 16..r {
+            if t < w_ids.len() {
+                expansions.push(ExpansionDep {
+                    w_tm2: w_ids[t - 2],
+                    w_tm7: w_ids[t - 7],
+                    w_tm15: w_ids[t - 15],
+                    w_tm16: w_ids[t - 16],
+                    w_out: w_ids[t],
+                });
+            }
+        }
+    }
+
+    // Step deps — CRITICAL for SFS: sole source of compression information
+    let iv = sha256_trail_cnf::IV;
+    let mut step_deps = Vec::new();
+    for (a_ids, e_ids, w_ids, _label) in [
+        (&c1_a_ids, &c1_e_ids, &c1_w_ids, "c1"),
+        (&c2_a_ids, &c2_e_ids, &c2_w_ids, "c2"),
+    ] {
+        for t in 0..r {
+            let mut a_in = [None; 4];
+            let mut a_iv_vals = [0u32; 4];
+            let mut e_in = [None; 4];
+            let mut e_iv_vals = [0u32; 4];
+            for off in 0..4usize {
+                let idx = t as isize - 1 - off as isize;
+                if idx >= 0 {
+                    a_in[off] = Some(a_ids[idx as usize]);
+                } else {
+                    let iv_idx = (-1 - idx) as usize;
+                    a_iv_vals[off] = iv[iv_idx];
+                }
+                if idx >= 0 {
+                    e_in[off] = Some(e_ids[idx as usize]);
+                } else {
+                    let iv_idx = 4 + (-1 - idx) as usize;
+                    e_iv_vals[off] = iv[iv_idx];
+                }
+            }
+            step_deps.push(StepDep {
+                t,
+                a_in,
+                e_in,
+                a_iv: a_iv_vals,
+                e_iv: e_iv_vals,
+                w_in: w_ids[t],
+                a_out: a_ids[t],
+                e_out: e_ids[t],
+            });
+        }
+    }
+
+    let n_step_deps = step_deps.len();
+    let n_expansion_deps = expansions.len();
+
+    observed_vars.sort_unstable();
+    observed_vars.dedup();
+    observed_vars.retain(|&v| v > 1);
+    let n_observed = observed_vars.len();
+
+    eprintln!(
+        "[sfs] {n_observed} observed, {} words, {n_expansion_deps} exp deps, {n_step_deps} step deps (ENABLED)",
+        all_words.len()
+    );
+
+    let mut propagator = Sha256Propagator::new(
+        n_vars as i32, all_words, Vec::new(), expansions, step_deps,
+    );
+    propagator.sfs_mode = true; // enable step propagation
+
+    let mut solver = CaDiCal::new();
+    solver.set("seed", seed as i32);
+
+    let clauses = sha256_trail_cnf::shuffled_clauses(&cnf, seed);
+    for clause in &clauses {
+        for &lit in clause {
+            solver.add(lit);
+        }
+        solver.add(0);
+    }
+
+    solver.connect_external_propagator(propagator);
+    for &v in &observed_vars {
+        solver.add_observed_var(v);
+    }
+
+    let timeout_secs = timeout.as_secs() as i32;
+    if timeout_secs > 0 {
+        solver.limit("seconds", timeout_secs);
+    }
+
+    eprintln!("[sfs] solving R={r}...");
+    let status = solver.solve();
+    let dt = t0.elapsed().as_secs_f64();
+
+    // For SFS, extract messages from the SAT model and verify independently
+    let outcome = match status {
+        Status::SATISFIABLE => {
+            let max_v = cnf.n_vars() as i32;
+            let mut vals = vec![false; (max_v + 1) as usize];
+            for v in 1..=max_v {
+                vals[v as usize] = solver.val(v) > 0;
+            }
+            let m1: Vec<u32> = c1.msg.iter().map(|w| {
+                let mut v = 0u32;
+                for (j, &l) in w.iter().enumerate().take(32) {
+                    let var = l.unsigned_abs() as usize;
+                    let bit = if var < vals.len() { vals[var] == (l > 0) } else { false };
+                    if bit { v |= 1 << j; }
+                }
+                v
+            }).collect();
+            let m2: Vec<u32> = c2.msg.iter().map(|w| {
+                let mut v = 0u32;
+                for (j, &l) in w.iter().enumerate().take(32) {
+                    let var = l.unsigned_abs() as usize;
+                    let bit = if var < vals.len() { vals[var] == (l > 0) } else { false };
+                    if bit { v |= 1 << j; }
+                }
+                v
+            }).collect();
+            // Verify by computing SHA-256 compression independently
+            let spec = TrailSpec::collision(r);
+            let verified = sha256_trail_cnf::verify(&spec, &m1, &m2, None);
+            let diff_words: Vec<usize> = (0..m1.len()).filter(|&i| m1[i] != m2[i]).collect();
+            let diff_weight: u32 = m1.iter().zip(&m2).map(|(a, b)| (a ^ b).count_ones()).sum();
+            let delta_mod: Vec<(usize, u32)> = diff_words.iter()
+                .filter(|&&i| i < 16)
+                .map(|&i| (i, m2[i].wrapping_sub(m1[i])))
+                .collect();
+            Outcome::Sat(sha256_trail_cnf::Witness {
+                m1, m2, chaining_value: None, diff_words, diff_weight, delta_mod,
+                verified_independent: verified,
+            })
+        }
+        Status::UNSATISFIABLE => Outcome::Unsat,
+        Status::UNKNOWN => Outcome::Unknown("timeout or budget".into()),
+    };
+
+    let stats = json!({
+        "solver": "cadical-sys SFS (step-free search)",
+        "r": r,
+        "n_vars": n_vars,
+        "n_clauses": n_clauses,
+        "n_observed": n_observed,
+        "n_step_deps": n_step_deps,
+        "seed": seed,
+        "time_s": dt,
+        "status": outcome.status(),
+        "mode": "sfs",
+    });
+
+    (outcome, dt, stats)
+}
+
 // ─────────────────────── CLI ─────────────────────────────────────────────
 
 /// SHA-256 programmatic SAT collision search (CaDiCaL + IPASIR-UP).
@@ -827,6 +1157,10 @@ pub struct Sha256ProgSatArgs {
     /// Solver seed.
     #[arg(long, default_value_t = 1)]
     seed: u64,
+
+    /// Step-free search: no compression CNF, propagator handles steps.
+    #[arg(long)]
+    sfs: bool,
 }
 
 pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
@@ -836,7 +1170,11 @@ pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
     }
 
     let timeout = Duration::from_secs(args.timeout);
-    let (outcome, dt, stats) = solve_progsat(r, timeout, args.seed);
+    let (outcome, dt, stats) = if args.sfs {
+        solve_sfs(r, timeout, args.seed)
+    } else {
+        solve_progsat(r, timeout, args.seed)
+    };
 
     match &outcome {
         Outcome::Sat(w) => {
