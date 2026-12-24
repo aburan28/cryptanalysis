@@ -1,0 +1,30 @@
+{
+  "what": "Published semi-free-start (SFS) colliding message pair for 39-step SHA-256",
+  "source": "arXiv:2611.38903v1 (Porechna et al., 28 Nov 2026), Table 11, Appendix 0.D, which reproduces Li et al. [29] Table 23",
+  "caption_verbatim": "The SFS colliding message pair for 39 steps of SHA-256 [29, Table 23]; the words of M' that differ from M are m8 to m12.",
+  "transcription_note": "Values transcribed from the arXiv HTML rendering. eprint.iacr.org returns HTTP 403 to automated fetches, so Li et al. could not be consulted directly.",
+  "cv": ["b21e3e63","d12deef2","71a28861","1c40a0d4","15bb07fb","b326f54c","020b80dd","0e6446c1"],
+  "M":  ["5ee50e16","b5a4f02b","a58b289e","f713de5d","3b96d2db","215da7e2","3674669a","2ca65d8d",
+         "e99c40e3","172e9a20","02e88746","07021c8f","e8c6e622","b06304c1","43660040","4891771f"],
+  "M_prime": ["5ee50e16","b5a4f02b","a58b289e","f713de5d","3b96d2db","215da7e2","3674669a","2ca65d8d",
+              "a99c40e3","1fae8a20","42e88746","01003fbb","e8d6fe22","b06304c1","43660040","4891771f"],
+  "table11_hash_row": ["f42bbd82","0f057a39","267fcb51","e202bc25","81e4ed41","d74409dd","3247beb6","ec7ed559"],
+  "independent_verification": {
+    "performed_by": "clean-room Python SHA-256, this session, 2026-12-24",
+    "differing_word_indices": [8, 9, 10, 11, 12],
+    "caption_agreement": true,
+    "D8_computed": "0x40000000",
+    "D8_paper_section_3_1": "0x40000000",
+    "D9_computed": "0xf7801000",
+    "D9_paper_section_3_1": "0xf7801000",
+    "collides_at_steps": [37, 38, 39],
+    "diverges_at_steps": [40, 41, 64],
+    "verdict": "CONFIRMED - the published SFS pair is genuine and collides at exactly 39 steps"
+  },
+  "undocumented_row_resolved": {
+    "finding": "Table 11's 'hash' row is the Davies-Meyer feed-forward output after 39 steps, i.e. cv + state_39, not the bare 39-step state and not the full 64-step hash.",
+    "why_it_matters": "The caption does not describe this row. Verified exactly: cv + state_39 equals the printed row; the bare state_39 and the 64-step feed-forward both do not.",
+    "state_39": ["420d7f1f","3dd78b47","b4dd42f0","c5c21b51","6c29e546","241d1491","303c3dd9","de1a8e98"]
+  },
+  "status": "[pcc:unverified] - verified in-session against the transcribed values; no pcc proof kind covers a hash-collision witness"
+}
