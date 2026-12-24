@@ -1,6 +1,6 @@
 {
   "branch": "research/tropical-semaev-20261223",
-  "closed_utc": null,
+  "closed_utc": "2026-12-23T07:19:56+00:00",
   "commands": [
     {
       "argv": [
@@ -98,14 +98,16 @@
   ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "research/tropical_semaev_20261223/REPORT.pdf",
     "png": [],
-    "svg": []
+    "svg": [
+      "research/tropical_semaev_20261223/REPORT-r1.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "tropical-semaev-r1",
-  "status": "open",
-  "summary": "",
-  "validation": null
+  "status": "measured",
+  "summary": "Measured diagnostic: exact maps on all cells, zero realized matrices, zero screen skips, tropical/null selected identical nodes; planted fixture invalid and repaired in r2. No escalation.",
+  "validation": "research/tropical_semaev_20261223/analysis-summary-r1.json"
 }

@@ -1,6 +1,11 @@
 {
  "schema": "artifacts.manifest/v1",
  "files": {
-  "results-all-r1.json": {"sha256": "d469aa858e8d3b767d6621c65310fcd2984996f1fadbcaf3544fe6cd0b27c799", "bytes": 1011150}
+  "REPORT-r1.svg": {"sha256": "716a8b46edcd5f7988b683557c14210470a2290c294cdbc69ed7f87dc998371f", "bytes": 2406},
+  "analysis-summary-r1.json": {"sha256": "f336bd7edd7e41da4280ce1ec74a1759a2ec5c53c9d2f6c68370d06cc2d7fc4f", "bytes": 20810},
+  "analysis-summary-r2.json": {"sha256": "5485cb0d73b2744a0ba9cfc42f7c5eeddee060ec880a925fe6821addd1fcb272", "bytes": 29894},
+  "replay-summary-r2.json": {"sha256": "9d6a02ff23ae608bef905871fb30d8de32e8f17c8d8bbd3cbbd1b638d38b3991", "bytes": 592},
+  "results-all-r1.json": {"sha256": "d469aa858e8d3b767d6621c65310fcd2984996f1fadbcaf3544fe6cd0b27c799", "bytes": 1011150},
+  "results-all-r2.json": {"sha256": "2882802d12c80d1bcf90389ac926792396a8568d68c240efd6953f288a51cf32", "bytes": 1017387}
  }
 }

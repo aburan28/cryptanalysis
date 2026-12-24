@@ -1,7 +1,19 @@
 {
   "branch": "research/tropical-semaev-20261223",
-  "closed_utc": null,
-  "commands": [],
+  "closed_utc": "2026-12-23T07:19:56+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "cd suite && CARGO_PROFILE_RELEASE_LTO=false cargo run --release --example tropical_semaev -- --panel all > ../research/tropical_semaev_20261223/results-all-r2.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T06:59:33+00:00",
+      "wall_s": 541.139
+    }
+  ],
   "commit": "9524ac6db016912c19b593df357300d7fe82cf9e",
   "commit_dirty": true,
   "created_utc": "2026-12-23T06:57:07+00:00",
@@ -15,19 +27,118 @@
     "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
   },
   "id": "20261223T0657Z-tropical-semaev-r2",
-  "metrics": [],
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "f4_cells_exact",
+      "note": "Seven exact cells in each of full, tropical, and null arms; all controls pass",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "realized_matrix_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": null,
+      "name": "tropical_full_complete_work_ratio",
+      "note": "Candidate/full complete work, 4204717/4362458; no realized matrices and no target/valuation selection effect",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.963841256466
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": null,
+      "name": "tropical_full_pre_elements_ratio",
+      "note": "Candidate/full maximum pre-elimination elements, 819/944; not a realized matrix gain",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.867584575576
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "tropical_null_selection_mismatch_cells",
+      "note": "No p-adic selection effect on seven cells; target mutation also leaves selections unchanged",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
   "problem": "ecdlp:semaev-tropical-shift-public-toys",
-  "raw": [],
+  "raw": [
+    {
+      "bytes": 1017387,
+      "path": "research/tropical_semaev_20261223/results-all-r2.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/28/2882802d12c80d1bcf90389ac926792396a8568d68c240efd6953f288a51cf32",
+      "sha256": "2882802d12c80d1bcf90389ac926792396a8568d68c240efd6953f288a51cf32",
+      "uploaded": false
+    },
+    {
+      "bytes": 29894,
+      "path": "research/tropical_semaev_20261223/analysis-summary-r2.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/54/5485cb0d73b2744a0ba9cfc42f7c5eeddee060ec880a925fe6821addd1fcb272",
+      "sha256": "5485cb0d73b2744a0ba9cfc42f7c5eeddee060ec880a925fe6821addd1fcb272",
+      "uploaded": false
+    },
+    {
+      "bytes": 592,
+      "path": "research/tropical_semaev_20261223/replay-summary-r2.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9d/9d6a02ff23ae608bef905871fb30d8de32e8f17c8d8bbd3cbbd1b638d38b3991",
+      "sha256": "9d6a02ff23ae608bef905871fb30d8de32e8f17c8d8bbd3cbbd1b638d38b3991",
+      "uploaded": false
+    },
+    {
+      "bytes": 2398,
+      "path": "research/tropical_semaev_20261223/REPORT.svg",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a1/a1e280c9e10fe37c9b493823177b76972a62b8010fe75f89a01c093cbf582b4f",
+      "sha256": "a1e280c9e10fe37c9b493823177b76972a62b8010fe75f89a01c093cbf582b4f",
+      "uploaded": false
+    },
+    {
+      "bytes": 2360,
+      "path": "research/tropical_semaev_20261223/HARDWARE.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/83/83bfa19beec1be754da4865eda0bc606f547da83a9a8deb5f1f61fe087a6ca79",
+      "sha256": "83bfa19beec1be754da4865eda0bc606f547da83a9a8deb5f1f61fe087a6ca79",
+      "uploaded": false
+    }
+  ],
   "repo": "cryptanalysis",
   "reports": {
-    "pdf": null,
+    "pdf": "research/tropical_semaev_20261223/REPORT.pdf",
     "png": [],
-    "svg": []
+    "svg": [
+      "research/tropical_semaev_20261223/REPORT.svg"
+    ]
   },
   "schema": "bench.record/v1",
   "session": null,
   "slug": "tropical-semaev-r2",
-  "status": "open",
-  "summary": "",
-  "validation": null
+  "status": "measured",
+  "summary": "Corrected-control replay: all controls and exact maps pass; zero mismatches versus r1; zero realized matrices, no target/valuation selection effect, no escalation. Tropical/full complete-work ratio 0.963841256466 and pre-elements ratio 0.867584575576 are stage diagnostics only.",
+  "validation": "research/tropical_semaev_20261223/replay-summary-r2.json"
 }

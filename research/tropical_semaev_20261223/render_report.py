@@ -311,7 +311,7 @@ def footer(canvas, doc):
     canvas.drawString(
         MARGIN,
         7 * mm,
-        "SEMAEV-CP-EVALUATOR-20261222 · Charged same-target relation evaluator · PR #3390 [pcc:unverified]",
+        "TROPICAL-SEMAEV-20261223 · Nonconvex shift evaluator · PR #3422 [pcc:unverified]",
     )
     canvas.drawRightString(PAGE_W - MARGIN, 7 * mm, f"page {doc.page}")
     canvas.restoreState()
@@ -333,16 +333,15 @@ def build() -> None:
         rightMargin=MARGIN,
         topMargin=11 * mm,
         bottomMargin=12 * mm,
-        title="Charged Semaev CP/Waring Same-Target Relation Evaluator",
+        title="Target-Dependent Nonconvex Tropical Semaev Shifts",
         author="Isogeny Labs cryptanalysis research",
-        subject="SEMAEV-CP-EVALUATOR-20261222 exact relation parity and complete cold-work comparison",
+        subject="TROPICAL-SEMAEV-20261223 exact relation parity, shift graphs, and complete work",
     )
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="main")
     doc.addPageTemplates([PageTemplate(id="report", frames=[frame], onPage=footer)])
     story = markdown_flow(ROOT / "REPORT.md")
     story.extend(markdown_flow(ROOT / "TABLES.md"))
-    story.append(PageBreak())
-    story.append(Paragraph("CP split / direct-grid charged-work ratios and the 0.90 gate", H1))
+    story.append(Paragraph("Selected shifts and complete charged work", H1))
     drawing = svg2rlg(str(ROOT / "REPORT.svg"))
     _unify_drawing_fonts(drawing)
     scale = min(doc.width / drawing.width, 235 * mm / drawing.height)
@@ -352,7 +351,7 @@ def build() -> None:
     story.append(drawing)
     story.append(
         Paragraph(
-            "Per-cell charged-work ratios for the exact S5 CP split against direct grid on matched public synthetic targets [pcc:unverified].",
+            "Full, tropical, and null-valuation shift selections and complete work on the frozen public-toy F4 panel [pcc:unverified].",
             CAPTION,
         )
     )

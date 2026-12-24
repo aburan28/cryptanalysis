@@ -101,6 +101,57 @@ def main() -> None:
             min((row.get(f"{arm}_memory", 0) for row in f4_rows), default=0),
             max((row.get(f"{arm}_memory", 0) for row in f4_rows), default=0),
         ]
+        stat_fields = (
+            "graph_nodes", "graph_edges", "retained_shift_nodes", "lifted_terms",
+            "shifted_polynomial_terms", "pre_elimination_rows", "pre_elimination_cols",
+            "pre_elimination_nonzeros", "saturation_checks", "saturation_rejections",
+            "nonconvex_cells",
+        )
+        work_fields = (
+            "field_adds", "field_muls", "field_inversions", "key_inserts", "key_lookups",
+            "f4_runs", "f4_candidates", "f4_candidate_rejections", "f4_matrix_rows",
+            "sign_trials", "group_adds", "point_lifts", "relation_verifications",
+            "root_gcds", "root_field_scans",
+        )
+        summary[f"{arm}_accounting"] = {
+            "r5_charged_work": sum(
+                integer(cell["arms"][arm]["r5_charged_work"])
+                for cell in data["cells"] if arm in cell["arms"]
+            ),
+            "relations": sum(
+                len(cell["arms"][arm]["relations"])
+                for cell in data["cells"] if arm in cell["arms"]
+            ),
+            **{
+                field: sum(
+                    integer(cell["arms"][arm]["stats"][field])
+                    for cell in data["cells"] if arm in cell["arms"]
+                )
+                for field in stat_fields
+            },
+            **{
+                field: sum(
+                    integer(cell["arms"][arm]["work"][field])
+                    for cell in data["cells"] if arm in cell["arms"]
+                )
+                for field in work_fields
+            },
+        }
+    summary["direct_accounting"] = {
+        "charged_work": sum(integer(cell["arms"]["direct_grid"]["charged_work"]) for cell in data["cells"]),
+        "relations": sum(len(cell["arms"]["direct_grid"]["relations"]) for cell in data["cells"]),
+        "grid_cells": sum(integer(cell["arms"]["direct_grid"]["work"]["grid_cells"]) for cell in data["cells"]),
+        "relation_verifications": sum(integer(cell["arms"]["direct_grid"]["work"]["relation_verifications"]) for cell in data["cells"]),
+    }
+    summary["screen_accounting"] = {
+        "complete_work": sum(integer(cell["arms"]["tropical_cell_screen"]["complete_work"]) for cell in data["cells"]),
+        "tropical_integer_ops": sum(integer(cell["arms"]["tropical_cell_screen"]["tropical_integer_ops"]) for cell in data["cells"]),
+        "relations": sum(len(cell["arms"]["tropical_cell_screen"]["relations"]) for cell in data["cells"]),
+        "memory_range": [
+            min(integer(cell["arms"]["tropical_cell_screen"]["logical_retained_bytes"]) for cell in data["cells"]),
+            max(integer(cell["arms"]["tropical_cell_screen"]["logical_retained_bytes"]) for cell in data["cells"]),
+        ],
+    }
     analysis = ROOT / f"analysis-summary-{run_id}.json"
     analysis.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
 
@@ -138,11 +189,11 @@ def main() -> None:
         f'<text x="40" y="67" class="subtitle">Source: {html.escape(source.name)} · frozen {html.escape(run_id)} · [pcc:unverified]</text>',
         '<text x="40" y="105" class="value">Selected shift nodes by left-pair total (42 pairs across 7 F4 cells)</text>',
     ]
-    max_selected = max((row.get("full_shift_f4_selected", 0) for row in f4_rows), default=1)
+    max_selected = max((summary[f"{arm}_selected_total"] for arm in ARMS), default=1)
     x0, y0, bar_h, gap = 330, 135, 28, 42
     for index, arm in enumerate(ARMS):
         value = summary[f"{arm}_selected_total"]
-        bar_width = 700 * value / max_selected if max_selected else 0
+        bar_width = 500 * value / max_selected if max_selected else 0
         y = y0 + index * gap
         color = {"full_shift_f4": "#475569", "tropical_shift_f4": "#0e7490", "null_valuation_f4": "#a855f7"}[arm]
         parts.extend([
@@ -158,7 +209,7 @@ def main() -> None:
     max_log = max((math.log10(max(value, 1)) for value in work_values), default=1)
     for index, arm in enumerate(ARMS):
         value = summary[f"{arm}_work_total"]
-        bar_width = 700 * math.log10(max(value, 1)) / max_log if max_log else 0
+        bar_width = 500 * math.log10(max(value, 1)) / max_log if max_log else 0
         y = 320 + index * gap
         color = {"full_shift_f4": "#475569", "tropical_shift_f4": "#0e7490", "null_valuation_f4": "#a855f7"}[arm]
         parts.extend([

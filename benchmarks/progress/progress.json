@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261223T0349Z-semaev-cp-evaluator-r5",
+  "latest_record": "20261223T0657Z-tropical-semaev-r2",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 51,
-    "measured": 112,
+    "measured": 114,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1747,6 +1747,168 @@
       ],
       "problem": "ecdlp:rho-plain-negmap",
       "unit": "S"
+    },
+    {
+      "better": "neutral",
+      "first": 7.0,
+      "latest": 7.0,
+      "latest_derived": {},
+      "metric": "f4_cells_exact",
+      "points": [
+        {
+          "commit": "ba3cb8f6fcb5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0632Z-tropical-semaev-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Measured diagnostic: exact maps on all cells, zero realized matrices, zero screen skips, tropical/null selected identical nodes; planted fixture invalid and repaired in r2. No escalation.",
+          "value": 7.0
+        },
+        {
+          "commit": "9524ac6db016",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0657Z-tropical-semaev-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected-control replay: all controls and exact maps pass; zero mismatches versus r1; zero realized matrices, no target/valuation selection effect, no escalation. Tropical/full complete-work ratio 0.963841256466 and pre-elements ratio 0.867584575576 are stage diagnostics only.",
+          "value": 7.0
+        }
+      ],
+      "problem": "ecdlp:semaev-tropical-shift-public-toys",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "realized_matrix_cells",
+      "points": [
+        {
+          "commit": "ba3cb8f6fcb5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0632Z-tropical-semaev-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Measured diagnostic: exact maps on all cells, zero realized matrices, zero screen skips, tropical/null selected identical nodes; planted fixture invalid and repaired in r2. No escalation.",
+          "value": 0.0
+        },
+        {
+          "commit": "9524ac6db016",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0657Z-tropical-semaev-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected-control replay: all controls and exact maps pass; zero mismatches versus r1; zero realized matrices, no target/valuation selection effect, no escalation. Tropical/full complete-work ratio 0.963841256466 and pre-elements ratio 0.867584575576 are stage diagnostics only.",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:semaev-tropical-shift-public-toys",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 4204717.0,
+      "latest": 4204717.0,
+      "latest_derived": {},
+      "metric": "tropical_complete_work",
+      "points": [
+        {
+          "commit": "ba3cb8f6fcb5",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0632Z-tropical-semaev-r1",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Measured diagnostic: exact maps on all cells, zero realized matrices, zero screen skips, tropical/null selected identical nodes; planted fixture invalid and repaired in r2. No escalation.",
+          "value": 4204717.0
+        }
+      ],
+      "problem": "ecdlp:semaev-tropical-shift-public-toys",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.963841256466,
+      "latest": 0.963841256466,
+      "latest_derived": {},
+      "metric": "tropical_full_complete_work_ratio",
+      "points": [
+        {
+          "commit": "9524ac6db016",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0657Z-tropical-semaev-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected-control replay: all controls and exact maps pass; zero mismatches versus r1; zero realized matrices, no target/valuation selection effect, no escalation. Tropical/full complete-work ratio 0.963841256466 and pre-elements ratio 0.867584575576 are stage diagnostics only.",
+          "value": 0.963841256466
+        }
+      ],
+      "problem": "ecdlp:semaev-tropical-shift-public-toys",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.867584575576,
+      "latest": 0.867584575576,
+      "latest_derived": {},
+      "metric": "tropical_full_pre_elements_ratio",
+      "points": [
+        {
+          "commit": "9524ac6db016",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0657Z-tropical-semaev-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected-control replay: all controls and exact maps pass; zero mismatches versus r1; zero realized matrices, no target/valuation selection effect, no escalation. Tropical/full complete-work ratio 0.963841256466 and pre-elements ratio 0.867584575576 are stage diagnostics only.",
+          "value": 0.867584575576
+        }
+      ],
+      "problem": "ecdlp:semaev-tropical-shift-public-toys",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "tropical_null_selection_mismatch_cells",
+      "points": [
+        {
+          "commit": "9524ac6db016",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0657Z-tropical-semaev-r2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected-control replay: all controls and exact maps pass; zero mismatches versus r1; zero realized matrices, no target/valuation selection effect, no escalation. Tropical/full complete-work ratio 0.963841256466 and pre-elements ratio 0.867584575576 are stage diagnostics only.",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:semaev-tropical-shift-public-toys",
+      "unit": "count"
     },
     {
       "better": "neutral",
