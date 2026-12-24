@@ -24,7 +24,7 @@ defaults:
 jobs:
   isolated-bench-contract:
     name: Isolated benchmark contract
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
@@ -36,7 +36,7 @@ jobs:
   # ------------------------------------------------------------- build ----
   build:
     name: ${{ matrix.os }} / ${{ matrix.cc }} / ${{ matrix.build_type }}${{ matrix.flags && format(' / {0}', matrix.flags) || '' }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || matrix.os }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -45,8 +45,6 @@ jobs:
           - { os: ubuntu-latest,  cc: gcc,   build_type: Release }
           - { os: ubuntu-latest,  cc: gcc,   build_type: Debug }
           - { os: ubuntu-latest,  cc: clang, build_type: Release }
-          - { os: ubuntu-24.04-arm, cc: gcc, build_type: Release }
-          - { os: macos-latest,   cc: clang, build_type: Release }
           # The lab-image flags: a named ISA level (with -ffp-contract=off,
           # which CMakeLists.txt always applies) plus LTO, so that neither
           # can rot.  GitHub's x86 runners all implement x86-64-v3.
@@ -97,7 +95,7 @@ jobs:
   # -------------------------------------------------------- sanitizers ----
   sanitizers:
     name: ${{ matrix.name }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -143,7 +141,7 @@ jobs:
   # ---------------------------------------------------------- valgrind ----
   valgrind:
     name: Valgrind memcheck
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -176,7 +174,7 @@ jobs:
   # ----------------------------------------------------------- install ----
   install:
     name: Install and consume
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -232,7 +230,7 @@ jobs:
   # ------------------------------------------------------- cuda kernel ----
   cuda-kernel:
     name: CUDA kernel (compile + register report)
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7

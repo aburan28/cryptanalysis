@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   c-modarith:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
     container: debian:13-slim
     timeout-minutes: 20
     steps:
