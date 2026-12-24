@@ -69,6 +69,30 @@ struct StepDep {
     e_out: u32,
 }
 
+/// Apply a solve budget to the solver.
+///
+/// CaDiCaL has **no** `"seconds"` limit — `is_valid_limit` accepts only
+/// `terminate`, `conflicts`, `decisions`, `preprocessing`, `localsearch` and
+/// `ticks` (`cadical/src/limit.cpp`). `limit("seconds", n)` silently returns
+/// false and leaves the solve unbounded, so wall-clock budgets must be
+/// converted to a conflict budget here. The conversion is a measured rate, not
+/// a guarantee: `conflicts_per_sec` is calibrated from this module's own R=17/18
+/// runs (~7k conflicts/s on this container). A conflict budget is also the more
+/// reproducible unit — it does not move with machine speed or load.
+fn apply_budget(solver: &mut CaDiCal, timeout: Duration) {
+    const CONFLICTS_PER_SEC: u64 = 7_000;
+    let secs = timeout.as_secs();
+    if secs == 0 {
+        return;
+    }
+    let budget = secs.saturating_mul(CONFLICTS_PER_SEC).min(i32::MAX as u64) as i32;
+    if solver.limit("conflicts", budget) {
+        eprintln!("[progsat] budget: {budget} conflicts (~{secs}s at {CONFLICTS_PER_SEC}/s)");
+    } else {
+        eprintln!("[progsat] WARNING: conflict limit rejected; solve is UNBOUNDED");
+    }
+}
+
 fn big_sigma0(x: u32) -> u32 {
     x.rotate_right(2) ^ x.rotate_right(13) ^ x.rotate_right(22)
 }
@@ -924,10 +948,7 @@ pub fn solve_progsat_opts(
     }
 
     // Set timeout
-    let timeout_secs = timeout.as_secs() as i32;
-    if timeout_secs > 0 {
-        solver.limit("seconds", timeout_secs);
-    }
+    apply_budget(&mut solver, timeout);
 
     eprintln!("[progsat] solving R={r}...");
 
@@ -1286,10 +1307,7 @@ pub fn solve_fcoll_guided(
         solver.add_observed_var(v);
     }
 
-    let timeout_secs = timeout.as_secs() as i32;
-    if timeout_secs > 0 {
-        solver.limit("seconds", timeout_secs);
-    }
+    apply_budget(&mut solver, timeout);
 
     eprintln!("[fcoll] solving...");
     let status = solver.solve();
@@ -1524,10 +1542,7 @@ pub fn solve_sfs(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, Value
         solver.add_observed_var(v);
     }
 
-    let timeout_secs = timeout.as_secs() as i32;
-    if timeout_secs > 0 {
-        solver.limit("seconds", timeout_secs);
-    }
+    apply_budget(&mut solver, timeout);
 
     eprintln!("[sfs] solving R={r}...");
     let status = solver.solve();
