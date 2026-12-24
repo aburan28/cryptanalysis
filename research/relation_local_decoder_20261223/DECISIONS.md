@@ -19,3 +19,11 @@ All research outcomes are `[pcc:unverified]`.
 - Pinned the actual lockfile BLAKE3 version 1.8.7 and wrote the exact replicate/counter byte layout into the seed manifest before outcomes; the executable checks the amended manifest hash.
 - Initial CI `lab-parity` on commit `ec8137b5ee` did not start: check-run annotation says an Actions budget prevented further use. This is an infrastructure blocker, not a source parity result; later heads still require applicable checks before review/merge.
 - Build record: the first release-test attempt failed on three ordinary Rust compile errors (fixed); `cargo fmt --all` touched unrelated files (all unrelated edits reverted); the second attempt was killed at the 15-minute harness cap while compiling the suite and ran zero tests. A fresh checkpoint preceded the resumed one-hour release-test task.
+
+## 2026-12-22 — D2: negative actual-word result, retain only the low-degree witness route
+
+- Frozen run source `b82eab0424`: 85 rows, 18/18 actual candidates rejected at the first held-out point, 18/18 direct joins replayed exactly, 12/12 synthetic quadratic positives recovered, all 36 frozen null rows rejected, and `escalation_not_admitted`. No actual candidate reached root extraction or exact recovery [pcc:unverified].
+- Raw `results.jsonl` and `replay.jsonl` are byte-identical at SHA-256 `64854f2a265a204b260d816ac15c8b867552ceee7c4a3be24e1f3cebf753e8a7`; every summary validation predicate is true. Each raw file is 64,644 bytes and below the Git data threshold.
+- Decision: `negative-for-this-protocol / local_low_degree_witness_only`. Cheap 481-unit high-degree exits are not recoveries and imply no cost ratio or sub-rho claim. Named the obstruction in `problems/relation-codeword-low-degree-obstruction.md` and indexed it.
+- Added a supplementary planted-word wrong-`d` unit control that reaches both root extractions before rejection, because all frozen actual wrong-`d` rows exit at the base-line degree check. This changes no protocol, gate, seed or frozen output.
+- Strict Clippy rerun has no decoder diagnostics and remains red on 41 unrelated pre-existing library errors. Repository-wide fmt is red on unrelated pre-existing formatting. Neither gate was bypassed.

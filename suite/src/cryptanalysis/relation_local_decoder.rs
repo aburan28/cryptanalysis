@@ -1318,6 +1318,33 @@ mod tests {
     }
 
     #[test]
+    fn wrong_d_null_reaches_root_extraction_and_is_rejected() {
+        let r = 17;
+        let planted = vec![2, 0, 3];
+        let d = 4;
+        let wrong_d = 9;
+        let target_symbol = eval_poly(&planted, d, r, &mut Cost::default());
+        let attempt = recover_word(r, target_symbol, |a, b, cost| {
+            let response_d = if b == 0 { d } else { wrong_d };
+            let argument = add_mod(a, mul_mod(b, response_d, r, cost), r, cost);
+            eval_poly(&planted, argument, r, cost)
+        });
+        assert_eq!(attempt.cost.queries, 6);
+        assert!(!attempt.roots_at_target.is_empty());
+        assert!(!attempt.roots_shifted.is_empty());
+        for scalar in &attempt.candidates {
+            assert!(!synthetic_replay(
+                &attempt,
+                r,
+                &planted,
+                d,
+                *scalar,
+                &mut Cost::default(),
+            ));
+        }
+    }
+
+    #[test]
     fn high_degree_word_stops_after_five_queries() {
         let r = 17;
         let word: Vec<u64> = (0..r).map(|s| (s * s * s + 3 * s + 1) % r).collect();
