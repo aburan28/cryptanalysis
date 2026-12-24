@@ -286,6 +286,23 @@ and verified on scaled and Koblitz controls (see the verified state list).
       with `N`. Acceptance: one `ell >= 1` real digit-box evaluated exactly in
       `< 10^4 s` and matched against a small-`b` brute-force reference.
 
+- [ ] **Sub-volume algorithm for the `ell >= 2` coupled multi-radix sums
+      (added 2026-12-23):** the `ell = 1` radix-axis case above is now served
+      end-to-end by the two-hub factored evaluator (`6866c37a2b`,
+      oracle-dispatched, term-parallel; feasible, ~2 days for a full N=b+1 box
+      on 64 threads).  The open wall is the **coupled** case: the ell+1 digit
+      axes form a clique under strong-Toeplitz cross-coupling (fingerprint
+      depends only on |i-j|) over a *shifted* self-quadratic diagonal — no DFT
+      diagonalization, no shared bases, no product-of-1-D-sums factorization
+      (study report `ell_ge1_findings_report.md`).  Nested streaming costs
+      O(b^ell·L) per term.  **Prior-art check (research-kb catalog rev
+      `60cbb2d6`, 252,733 docs / 1.8M passages, 2026-12-23): no direct prior
+      art** for this coupled char-2 quadratic exponential sum — a successful
+      sub-volume algorithm would be novel.  A research subagent is investigating
+      candidate routes (difference/correlation variables, bounded-state transfer
+      matrix, generating functions, completing the square, meet-in-the-middle)
+      on a deg_8/b=97 prototype.
+
 Meeting the first two conditions would establish a real-instance `N = 1`
 prefix evaluation; full order/log recovery would still require the complete
 digit-box partition, the order/log drivers over it, and the third condition's
