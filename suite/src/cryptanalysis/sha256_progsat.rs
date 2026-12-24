@@ -703,7 +703,7 @@ impl ExternalPropagator for Sha256Propagator {
 
 /// Solve with CaDiCaL + SHA-256 propagator.
 pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, Value) {
-    solve_progsat_opts(r, timeout, seed, None, false, 22, 3)
+    solve_progsat_opts(r, timeout, seed, None, false, 22, 3, false)
 }
 
 pub fn solve_progsat_opts(
@@ -714,6 +714,7 @@ pub fn solve_progsat_opts(
     no_phase_init: bool,
     phase_trials_log2: u32,
     inject_word: usize,
+    spread_delta: bool,
 ) -> (Outcome, f64, Value) {
     let t0 = Instant::now();
 
@@ -883,7 +884,9 @@ pub fn solve_progsat_opts(
         // 2^22 trials: enough to reach dist=0 at R=19 (P≈2^-15.8), and to find
         // a good near-collision at R=20 where no full collision is reachable.
         if let Some((m1, m2, dist)) =
-            find_fcoll_near_collision(r, inject_word, seed, 1u64 << phase_trials_log2)
+            find_fcoll_near_collision(
+                r, inject_word, seed, 1u64 << phase_trials_log2, spread_delta,
+            )
         {
             let phase_dt = phase_t0.elapsed().as_secs_f64();
             eprintln!(
@@ -1004,17 +1007,30 @@ fn find_fcoll_near_collision(
     inject: usize,
     seed: u64,
     trials: u64,
+    spread_delta: bool,
 ) -> Option<([u32; 16], [u32; 16], u32)> {
     use std::collections::HashMap as HM;
     let f = |x: u32| -> u32 { small_sigma0(x).wrapping_sub(x) };
 
     // Birthday search for a collision on f(x) = σ₀(x) − x.
+    //
+    // Sequential probing (the default) walks x upward from a base, so the pair
+    // it finds lies close together and δ = y − x is small — every δ observed so
+    // far is under 2^19. With `spread_delta` the probe order is scrambled, so
+    // the colliding x are far apart and δ is large. That is the control for
+    // whether δ's magnitude is what makes the collision conditions cheap.
     let mut table: HM<u32, u32> = HM::with_capacity(1 << 17);
     let base = (seed.wrapping_mul(0x9e3779b97f4a7c15) >> 32) as u32;
     let mut collision_x = 0u32;
     let mut collision_y = 0u32;
     for i in 0u32..10_000_000 {
-        let x = base.wrapping_add(i);
+        let x = if spread_delta {
+            // scramble the probe order: multiply by an odd constant (a bijection
+            // on u32) so consecutive i land far apart in x
+            base.wrapping_add(i.wrapping_mul(0x9e3779b9))
+        } else {
+            base.wrapping_add(i)
+        };
         let fx = f(x);
         if let Some(&y) = table.get(&fx) {
             if y != x {
@@ -1628,6 +1644,12 @@ pub struct Sha256ProgSatArgs {
     /// log2 of the BMM trial budget for near-collision phase seeding.
     #[arg(long, default_value_t = 22)]
     phase_trials_log2: u32,
+
+    /// Scramble the f-collision birthday probe order so the colliding pair is
+    /// far apart and δ is large. Control for whether δ's magnitude is what
+    /// makes the R=19 collision conditions cheap.
+    #[arg(long)]
+    spread_delta: bool,
 }
 
 pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
@@ -1650,6 +1672,7 @@ pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
             args.no_phase_init,
             args.phase_trials_log2,
             args.inject_word,
+            args.spread_delta,
         )
     };
 
