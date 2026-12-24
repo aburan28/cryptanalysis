@@ -240,25 +240,25 @@ impl Sha256Propagator {
             // Collect the 8 state inputs
             let mut state = [0u32; 8]; // a,b,c,d,e,f,g,h
             let mut all_known = true;
-            // d=a[t-4], c=a[t-3], b=a[t-2], a=a[t-1]
-            for (i, slot) in [(3, 0usize), (2, 1), (1, 2), (0, 3)].iter() {
-                match dep.a_in[*i] {
+            // a_in[0]=a[t-1]=a, a_in[1]=a[t-2]=b, a_in[2]=a[t-3]=c, a_in[3]=a[t-4]=d
+            for i in 0..4usize {
+                match dep.a_in[i] {
                     Some(wid) => match self.words[wid as usize].value() {
-                        Some(v) => state[*slot] = v,
+                        Some(v) => state[i] = v,
                         None => { all_known = false; break; }
                     }
-                    None => state[*slot] = dep.a_iv[*i],
+                    None => state[i] = dep.a_iv[i],
                 }
             }
             if !all_known { continue; }
-            // h=e[t-4], g=e[t-3], f=e[t-2], e=e[t-1]
-            for (i, slot) in [(3, 4usize), (2, 5), (1, 6), (0, 7)].iter() {
-                match dep.e_in[*i] {
+            // e_in[0]=e[t-1]=e, e_in[1]=e[t-2]=f, e_in[2]=e[t-3]=g, e_in[3]=e[t-4]=h
+            for i in 0..4usize {
+                match dep.e_in[i] {
                     Some(wid) => match self.words[wid as usize].value() {
-                        Some(v) => state[*slot] = v,
+                        Some(v) => state[4 + i] = v,
                         None => { all_known = false; break; }
                     }
-                    None => state[*slot] = dep.e_iv[*i],
+                    None => state[4 + i] = dep.e_iv[i],
                 }
             }
             if !all_known { continue; }
