@@ -7282,6 +7282,49 @@ pub fn run_cli(args: &Sha2MsgModArgs) -> Result<Value> {
             }
             Ok(result)
         }
+        "fcoll-search" => {
+            let max_delta = std::env::var("MAX_DELTA")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(10u32);
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(1_000_000u64);
+            eprintln!("R={r} f-collision search: δ=1..{max_delta}, {max_trials} BMM trials per pair");
+            let result = fcoll_search(r, max_delta, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "fcoll-pipeline" => {
+            let x_base = u32::from_str_radix(
+                &std::env::var("FCOLL_X").unwrap_or_else(|_| "6876990f".into())
+                    .trim_start_matches("0x"), 16)
+                .expect("FCOLL_X must be hex u32");
+            let y_base = u32::from_str_radix(
+                &std::env::var("FCOLL_Y").unwrap_or_else(|_| "6876e100".into())
+                    .trim_start_matches("0x"), 16)
+                .expect("FCOLL_Y must be hex u32");
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(100_000_000u64);
+            eprintln!("R={r} f-collision pipeline test, {max_trials} trials");
+            let result = fcoll_pipeline(r, x_base, y_base, max_trials, args.seed);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "fcoll-birthday" => {
+            let n_samples = std::env::var("SAMPLES")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(67_108_864u64); // 2^26
+            eprintln!("R={r} f-collision birthday search with {n_samples} samples");
+            let result = fcoll_birthday(n_samples, args.seed);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
         other => Err(format!("unknown mode: {other}")),
     }
 }
@@ -7861,6 +7904,397 @@ fn expcancel_dual_inject(r: usize, max_trials: u64, seed: u64, time_limit: Durat
             .collect::<Vec<_>>(),
         "best_msg1_hex": best_msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
         "best_msg2_hex": best_msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+    })
+}
+
+/// Birthday search for f(x) = σ₀(x) - x collisions with minimum additive diff.
+/// Sample N random x, build hash table f(x) → x, find collision pairs, report
+/// the ones with smallest |x-y| (additive).
+pub fn fcoll_birthday(n_samples: u64, seed: u64) -> Value {
+    use std::collections::HashMap;
+    let start = std::time::Instant::now();
+    eprintln!("=== f-collision birthday: {} samples ===", n_samples);
+
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut table: HashMap<u32, Vec<u32>> = HashMap::with_capacity(n_samples as usize);
+
+    for i in 0..n_samples {
+        let x: u32 = rng.r#gen();
+        let fv = small_sigma0(x).wrapping_sub(x);
+        table.entry(fv).or_insert_with(Vec::new).push(x);
+        if i % 10_000_000 == 0 && i > 0 {
+            eprint!(".");
+        }
+    }
+    eprintln!("\nTable built in {:.1}s", start.elapsed().as_secs_f64());
+
+    // Deduplicate within each bucket, then find collision pairs
+    let mut pairs: Vec<(u32, u32, u32)> = Vec::new(); // (diff, x, y)
+    let mut total_collisions = 0u64;
+
+    for (_fv, xs) in table.iter_mut() {
+        xs.sort_unstable();
+        xs.dedup();
+        if xs.len() >= 2 {
+            for i in 0..xs.len() {
+                for j in (i+1)..xs.len() {
+                    let diff = xs[j].wrapping_sub(xs[i]); // sorted, so xs[j] > xs[i]
+                    let diff_rev = xs[i].wrapping_sub(xs[j]); // wrap-around
+                    let min_diff = diff.min(diff_rev);
+                    if min_diff > 0 {
+                        pairs.push((min_diff, xs[i], xs[j]));
+                        total_collisions += 1;
+                    }
+                }
+            }
+        }
+    }
+
+    pairs.sort_by_key(|&(d, _, _)| d);
+    pairs.truncate(50); // Keep top 50 smallest
+
+    eprintln!("Found {} collision pairs, min diff = {}",
+        total_collisions, pairs.first().map_or(0, |p| p.0));
+
+    // For each small-diff pair, verify and report
+    let mut pair_results = Vec::new();
+    for &(diff, x, y) in pairs.iter().take(20) {
+        let fx = small_sigma0(x).wrapping_sub(x);
+        let fy = small_sigma0(y).wrapping_sub(y);
+        let add_diff = y.wrapping_sub(x);
+        let dsig = small_sigma0(y).wrapping_sub(small_sigma0(x));
+        pair_results.push(json!({
+            "diff": diff,
+            "diff_hex": format!("0x{diff:08x}"),
+            "x": format!("0x{x:08x}"),
+            "y": format!("0x{y:08x}"),
+            "xor_hw": (x ^ y).count_ones(),
+            "add_diff": format!("0x{add_diff:08x}"),
+            "f_match": fx == fy,
+            "dsigma0": format!("0x{dsig:08x}"),
+            "dsigma0_eq_delta": dsig == add_diff,
+        }));
+    }
+
+    json!({
+        "mode": "fcoll-birthday",
+        "n_samples": n_samples,
+        "total_collisions": total_collisions,
+        "min_diff": pairs.first().map_or(0, |p| p.0),
+        "top_pairs": pair_results,
+        "elapsed_secs": start.elapsed().as_secs_f64(),
+    })
+}
+
+/// Direct BMM pipeline test with a known f-collision pair.
+/// Takes msg1[3]=x, msg2[3]=y where f(x)=f(y) and runs many random trials.
+pub fn fcoll_pipeline(r: usize, x_base: u32, y_base: u32, max_trials: u64, seed: u64) -> Value {
+    let start = std::time::Instant::now();
+    let delta = y_base.wrapping_sub(x_base);
+    let fx = small_sigma0(x_base).wrapping_sub(x_base);
+    let fy = small_sigma0(y_base).wrapping_sub(y_base);
+    eprintln!("=== f-collision pipeline: x=0x{x_base:08x}, y=0x{y_base:08x}, δ={delta} (0x{delta:08x}) ===");
+    eprintln!("  f(x)=0x{fx:08x}, f(y)=0x{fy:08x}, match={}", fx == fy);
+    eprintln!("  XOR hw(x,y) = {}", (x_base ^ y_base).count_ones());
+
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut best_dist = u32::MAX;
+    let mut best_msg1 = [0u32; 16];
+    let mut best_msg2 = [0u32; 16];
+    let mut collision_count = 0u64;
+    let mut w16_zero = 0u64;
+    let mut w17_zero = 0u64;
+    let mut w16_w17_zero = 0u64;
+    let mut w18_zero = 0u64;
+    let mut all_zero = 0u64;
+
+    // Track XOR hw of e1[7]^e2[7] distribution
+    let mut xor_hw_counts = [0u64; 33];
+    let mut min_xor_hw = 33u32;
+
+    for trial in 0..max_trials {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+        msg1[3] = x_base;
+
+        let mut msg2 = msg1;
+        msg2[3] = y_base;
+
+        // Run msg1 trajectory
+        let mut a1_hist = vec![[IV[0], IV[1], IV[2], IV[3]]];
+        let mut e1_hist = vec![[IV[4], IV[5], IV[6], IV[7]]];
+        for t in 0..r.min(16) {
+            let (a1n, e1n) = sha256_one_step(t, a1_hist[t], e1_hist[t], msg1[t]);
+            a1_hist.push([a1n, a1_hist[t][0], a1_hist[t][1], a1_hist[t][2]]);
+            e1_hist.push([e1n, e1_hist[t][0], e1_hist[t][1], e1_hist[t][2]]);
+        }
+
+        // Run msg2 trajectory with BMM: target Δa=0 at steps 4..15
+        let mut a2_hist = vec![[IV[0], IV[1], IV[2], IV[3]]];
+        let mut e2_hist = vec![[IV[4], IV[5], IV[6], IV[7]]];
+        for t in 0..r.min(16) {
+            let w2 = if t >= 4 {
+                compute_free_message_word(t, a1_hist[t + 1][0], a2_hist[t], e2_hist[t])
+            } else {
+                msg2[t]
+            };
+            if t >= 4 { msg2[t] = w2; }
+            let (a2n, e2n) = sha256_one_step(t, a2_hist[t], e2_hist[t], w2);
+            a2_hist.push([a2n, a2_hist[t][0], a2_hist[t][1], a2_hist[t][2]]);
+            e2_hist.push([e2n, e2_hist[t][0], e2_hist[t][1], e2_hist[t][2]]);
+        }
+
+        // Track XOR hw of e1[7] ^ e2[7]
+        if r >= 8 {
+            let xhw = (e1_hist[8][0] ^ e2_hist[8][0]).count_ones();
+            xor_hw_counts[xhw as usize] += 1;
+            if xhw < min_xor_hw { min_xor_hw = xhw; }
+        }
+
+        // Expand and run steps 16+
+        let w1 = expand(&msg1, r);
+        let w2_exp = expand(&msg2, r);
+        for t in 16..r {
+            let (a1n, e1n) = sha256_one_step(t, a1_hist[t], e1_hist[t], w1[t]);
+            a1_hist.push([a1n, a1_hist[t][0], a1_hist[t][1], a1_hist[t][2]]);
+            e1_hist.push([e1n, e1_hist[t][0], e1_hist[t][1], e1_hist[t][2]]);
+
+            let (a2n, e2n) = sha256_one_step(t, a2_hist[t], e2_hist[t], w2_exp[t]);
+            a2_hist.push([a2n, a2_hist[t][0], a2_hist[t][1], a2_hist[t][2]]);
+            e2_hist.push([e2n, e2_hist[t][0], e2_hist[t][1], e2_hist[t][2]]);
+        }
+
+        let dw16 = w2_exp[16].wrapping_sub(w1[16]);
+        let dw17 = w2_exp[17].wrapping_sub(w1[17]);
+        let dw18 = if r >= 19 { w2_exp[18].wrapping_sub(w1[18]) } else { 0 };
+
+        if dw16 == 0 { w16_zero += 1; }
+        if dw17 == 0 { w17_zero += 1; }
+        if dw16 == 0 && dw17 == 0 { w16_w17_zero += 1; }
+        if dw18 == 0 { w18_zero += 1; }
+        if dw16 == 0 && dw17 == 0 && dw18 == 0 { all_zero += 1; }
+
+        let dist = collision_dist_r(r, &msg1, &msg2);
+        if dist < best_dist {
+            best_dist = dist;
+            best_msg1 = msg1;
+            best_msg2 = msg2;
+            if trial < 1000 || dist <= 2 {
+                eprintln!("  trial {trial}: dist={dist}, ΔW16=0x{dw16:08x}, ΔW17=0x{dw17:08x}, ΔW18=0x{dw18:08x}");
+            }
+        }
+        if dist == 0 {
+            collision_count += 1;
+            eprintln!("*** R={r} COLLISION FOUND at trial {trial}! ***");
+            eprintln!("  msg1: {:?}", msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>());
+            eprintln!("  msg2: {:?}", msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>());
+        }
+
+        if trial % 1_000_000 == 0 && trial > 0 {
+            eprintln!("  ... {trial}/{max_trials}: best_dist={best_dist}, w16_zero={w16_zero}, w16w17_zero={w16_w17_zero}, all_zero={all_zero}");
+        }
+    }
+
+    // XOR hw histogram
+    let hw_hist: Vec<_> = xor_hw_counts.iter().enumerate()
+        .filter(|(_, &c)| c > 0)
+        .map(|(hw, &c)| json!({"hw": hw, "count": c, "pct": format!("{:.3}%", 100.0 * c as f64 / max_trials as f64)}))
+        .collect();
+
+    json!({
+        "mode": "fcoll-pipeline",
+        "r": r,
+        "delta": delta,
+        "delta_hex": format!("0x{delta:08x}"),
+        "x_base": format!("0x{x_base:08x}"),
+        "y_base": format!("0x{y_base:08x}"),
+        "f_match": fx == fy,
+        "trials": max_trials,
+        "best_dist": best_dist,
+        "collision_count": collision_count,
+        "P_w16_zero": format!("{w16_zero}/{max_trials} = {:.6}%", 100.0 * w16_zero as f64 / max_trials as f64),
+        "P_w17_zero": format!("{w17_zero}/{max_trials} = {:.6}%", 100.0 * w17_zero as f64 / max_trials as f64),
+        "P_w16_w17_zero": format!("{w16_w17_zero}/{max_trials} = {:.8}%", 100.0 * w16_w17_zero as f64 / max_trials as f64),
+        "P_w18_zero": format!("{w18_zero}/{max_trials} = {:.6}%", 100.0 * w18_zero as f64 / max_trials as f64),
+        "P_all_exp_zero": format!("{all_zero}/{max_trials} = {:.8}%", 100.0 * all_zero as f64 / max_trials as f64),
+        "xor_hw_hist": hw_hist,
+        "min_xor_hw_e7": min_xor_hw,
+        "best_msg1": best_msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+        "best_msg2": best_msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+        "elapsed_secs": start.elapsed().as_secs_f64(),
+    })
+}
+
+/// f-collision search: find pairs (x, x+δ) where σ₀(x+δ) - σ₀(x) = δ mod 2^32.
+/// Such a pair used as (msg1[3], msg2[3]) injection guarantees ΔW[18] = 0
+/// when ΔW[16] = 0 in the step-3 injection + BMM pipeline.
+///
+/// Phase 1: Exhaustive 2^32 search for each δ in 1..max_delta.
+/// Phase 2: For each found pair, run BMM pipeline at R=19 and check collision.
+pub fn fcoll_search(r: usize, max_delta: u32, max_trials: u64, seed: u64, time_limit: Duration) -> Value {
+    let start = std::time::Instant::now();
+    eprintln!("=== f-collision search: σ₀(x+δ)-σ₀(x) = δ for δ=1..{max_delta}, R={r} ===");
+
+    // Phase 1: Find f-collision pairs
+    let mut fcoll_pairs: Vec<(u32, u32)> = Vec::new(); // (delta, x)
+
+    for delta in 1..=max_delta {
+        if start.elapsed() > time_limit { break; }
+        let mut found = false;
+        for x64 in 0u64..=0xFFFF_FFFFu64 {
+            let x = x64 as u32;
+            let y = x.wrapping_add(delta);
+            let diff = small_sigma0(y).wrapping_sub(small_sigma0(x));
+            if diff == delta {
+                eprintln!("  δ={delta}: FOUND x=0x{x:08x}, y=0x{y:08x}, f(x)=0x{:08x}",
+                    small_sigma0(x).wrapping_sub(x));
+                fcoll_pairs.push((delta, x));
+                found = true;
+                break;
+            }
+            if x64 % (1 << 28) == 0 && x64 > 0 {
+                eprint!(".");
+            }
+        }
+        if !found {
+            eprintln!("  δ={delta}: PROVEN no solution in 2^32");
+        }
+    }
+
+    eprintln!("\nPhase 1 complete: {} f-collision pairs found in {:.1}s",
+        fcoll_pairs.len(), start.elapsed().as_secs_f64());
+
+    // Phase 2: For each f-collision pair, run BMM pipeline
+    let mut results = Vec::new();
+    let mut rng = StdRng::seed_from_u64(seed);
+
+    for &(delta, x_base) in &fcoll_pairs {
+        if start.elapsed() > time_limit { break; }
+        let y_base = x_base.wrapping_add(delta);
+
+        eprintln!("\n--- Testing δ={delta}, x=0x{x_base:08x}, y=0x{y_base:08x} ---");
+
+        let mut best_dist = u32::MAX;
+        let mut best_msg1 = [0u32; 16];
+        let mut best_msg2 = [0u32; 16];
+        let mut collision_count = 0u64;
+        let mut w16_zero = 0u64;
+        let mut w17_zero = 0u64;
+        let mut w16_w17_zero = 0u64;
+        let mut w18_zero = 0u64;
+        let mut all_zero = 0u64;
+        let trials_per_pair = max_trials;
+
+        for trial in 0..trials_per_pair {
+            if trial % 100_000 == 0 && trial > 0 && start.elapsed() > time_limit { break; }
+
+            let mut msg1 = [0u32; 16];
+            for w in &mut msg1 { *w = rng.r#gen(); }
+            msg1[3] = x_base; // Fix injection word to f-collision base
+
+            let mut msg2 = msg1;
+            msg2[3] = y_base; // f-collision partner
+
+            // Run msg1 trajectory
+            let mut a1_hist = vec![[IV[0], IV[1], IV[2], IV[3]]];
+            let mut e1_hist = vec![[IV[4], IV[5], IV[6], IV[7]]];
+            for t in 0..r.min(16) {
+                let (a1n, e1n) = sha256_one_step(t, a1_hist[t], e1_hist[t], msg1[t]);
+                a1_hist.push([a1n, a1_hist[t][0], a1_hist[t][1], a1_hist[t][2]]);
+                e1_hist.push([e1n, e1_hist[t][0], e1_hist[t][1], e1_hist[t][2]]);
+            }
+
+            // Run msg2 trajectory with BMM: target Δa=0 at steps 4..15
+            let mut a2_hist = vec![[IV[0], IV[1], IV[2], IV[3]]];
+            let mut e2_hist = vec![[IV[4], IV[5], IV[6], IV[7]]];
+            for t in 0..r.min(16) {
+                let w2 = if t >= 4 {
+                    // BMM: compute msg2[t] to match a1[t+1]
+                    compute_free_message_word(t, a1_hist[t + 1][0], a2_hist[t], e2_hist[t])
+                } else {
+                    msg2[t]
+                };
+                if t >= 4 { msg2[t] = w2; }
+                let (a2n, e2n) = sha256_one_step(t, a2_hist[t], e2_hist[t], w2);
+                a2_hist.push([a2n, a2_hist[t][0], a2_hist[t][1], a2_hist[t][2]]);
+                e2_hist.push([e2n, e2_hist[t][0], e2_hist[t][1], e2_hist[t][2]]);
+            }
+
+            // Expand and run steps 16+
+            let w1 = expand(&msg1, r);
+            let w2 = expand(&msg2, r);
+            for t in 16..r {
+                let (a1n, e1n) = sha256_one_step(t, a1_hist[t], e1_hist[t], w1[t]);
+                a1_hist.push([a1n, a1_hist[t][0], a1_hist[t][1], a1_hist[t][2]]);
+                e1_hist.push([e1n, e1_hist[t][0], e1_hist[t][1], e1_hist[t][2]]);
+
+                let (a2n, e2n) = sha256_one_step(t, a2_hist[t], e2_hist[t], w2[t]);
+                a2_hist.push([a2n, a2_hist[t][0], a2_hist[t][1], a2_hist[t][2]]);
+                e2_hist.push([e2n, e2_hist[t][0], e2_hist[t][1], e2_hist[t][2]]);
+            }
+
+            // Check expansion diffs
+            let dw16 = w2[16].wrapping_sub(w1[16]);
+            let dw17 = w2[17].wrapping_sub(w1[17]);
+            let dw18 = w2[18].wrapping_sub(w1[18]);
+
+            if dw16 == 0 { w16_zero += 1; }
+            if dw17 == 0 { w17_zero += 1; }
+            if dw16 == 0 && dw17 == 0 { w16_w17_zero += 1; }
+            if dw18 == 0 { w18_zero += 1; }
+            if dw16 == 0 && dw17 == 0 && dw18 == 0 { all_zero += 1; }
+
+            let dist = collision_dist_r(r, &msg1, &msg2);
+            if dist < best_dist {
+                best_dist = dist;
+                best_msg1 = msg1;
+                best_msg2 = msg2;
+                eprintln!("  trial {trial}: dist={dist}, ΔW16=0x{dw16:08x}, ΔW17=0x{dw17:08x}, ΔW18=0x{dw18:08x}");
+            }
+            if dist == 0 {
+                collision_count += 1;
+                eprintln!("*** R={r} COLLISION FOUND at trial {trial}! ***");
+                eprintln!("  msg1: {:?}", msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>());
+                eprintln!("  msg2: {:?}", msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>());
+            }
+        }
+
+        let total = trials_per_pair.min(w16_zero + w17_zero + w16_w17_zero + 1);
+        let total_actual = (0..trials_per_pair).take_while(|_| true).count() as u64;
+        results.push(json!({
+            "delta": delta,
+            "delta_hex": format!("{delta:#010x}"),
+            "x_base": format!("0x{x_base:08x}"),
+            "y_base": format!("0x{y_base:08x}"),
+            "best_dist": best_dist,
+            "collision_count": collision_count,
+            "trials": trials_per_pair,
+            "P_w16_zero": format!("{}/{} = {:.4}%", w16_zero, trials_per_pair,
+                100.0 * w16_zero as f64 / trials_per_pair as f64),
+            "P_w17_zero": format!("{}/{} = {:.4}%", w17_zero, trials_per_pair,
+                100.0 * w17_zero as f64 / trials_per_pair as f64),
+            "P_w16_w17_zero": format!("{}/{} = {:.4}%", w16_w17_zero, trials_per_pair,
+                100.0 * w16_w17_zero as f64 / trials_per_pair as f64),
+            "P_w18_zero": format!("{}/{} = {:.4}%", w18_zero, trials_per_pair,
+                100.0 * w18_zero as f64 / trials_per_pair as f64),
+            "P_all_exp_zero": format!("{}/{} = {:.4}%", all_zero, trials_per_pair,
+                100.0 * all_zero as f64 / trials_per_pair as f64),
+            "best_msg1": best_msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+            "best_msg2": best_msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+        }));
+    }
+
+    json!({
+        "mode": "fcoll-search",
+        "r": r,
+        "max_delta": max_delta,
+        "fcoll_pairs_found": fcoll_pairs.len(),
+        "fcoll_pairs": fcoll_pairs.iter().map(|(d, x)| json!({
+            "delta": d, "x": format!("0x{x:08x}"),
+            "y": format!("0x{:08x}", x.wrapping_add(*d)),
+        })).collect::<Vec<_>>(),
+        "pipeline_results": results,
+        "elapsed_secs": start.elapsed().as_secs_f64(),
     })
 }
 
