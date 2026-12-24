@@ -5,6 +5,7 @@
     "keep": [
       "pcc/ledger.jsonl",
       "docs/ic/*.pdf",
+      "ecdlp-ideas/padic-cm-spectral-ecdlp-20261222/REPORT.pdf",
       "experiments/canon-n131-loop-20261014/report.pdf",
       "experiments/fb-archive/index.csv",
       "experiments/ghs-sweeper/HESS_SCOPE.pdf",
