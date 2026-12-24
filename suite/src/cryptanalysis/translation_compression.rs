@@ -513,7 +513,7 @@ fn extract_target(instance: &PublicInstance, action: &ActionCertificate) -> Resu
     if !verified {
         return Err("recovered scalar failed the coordinate certificate".into());
     }
-    let wrong = recovered % r + 1;
+    let wrong = if recovered + 1 == r { 1 } else { recovered + 1 };
     let wrong_rejected = instance.curve.mul(instance.generator, wrong) != instance.target;
     work.scalar_multiplication_group_operations += scalar_multiplication_work(wrong);
     if !wrong_rejected {
@@ -914,6 +914,9 @@ mod tests {
             let row = extract_target(&spec.public(target), &action).unwrap();
             assert_eq!(row["recovered_scalar"], expected);
             assert_eq!(row["wrong_d_rejected"], true);
+            if expected == 198 {
+                assert_eq!(row["wrong_d"], 1);
+            }
             assert_eq!(row["below_sqrt_r"], false);
         }
     }
@@ -927,6 +930,11 @@ mod tests {
         assert_eq!(report["curves"][0]["target_count"], 198);
         assert_eq!(report["curves"][0]["all_targets_recovered"], true);
         assert_eq!(report["curves"][0]["all_wrong_d_rejected"], true);
+        assert!(report["curves"][0]["targets"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|row| { (1..=198).contains(&row["wrong_d"].as_u64().unwrap()) }));
         assert_eq!(
             report["curves"][0]["random_permutation_nulls"]
                 .as_array()
