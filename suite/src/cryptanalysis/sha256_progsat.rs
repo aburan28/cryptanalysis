@@ -227,15 +227,10 @@ struct Sha256Propagator {
     /// SFS mode: step deps are the sole compression engine.
     sfs_mode: bool,
 
-    /// Decision ordering: variables to decide on first, in priority order.
-    /// Used to implement BMM-like message-word-first ordering.
-    decide_order: Vec<i32>,
-
     /// Statistics.
     n_propagations: u64,
     n_conflicts: u64,
     n_model_checks: u64,
-    n_decisions: u64,
 }
 
 impl Sha256Propagator {
@@ -295,11 +290,9 @@ impl Sha256Propagator {
             trail: vec![Vec::new()],
             current_level: 0,
             sfs_mode: false,
-            decide_order: Vec::new(),
             n_propagations: 0,
             n_conflicts: 0,
             n_model_checks: 0,
-            n_decisions: 0,
         }
     }
 
@@ -649,10 +642,6 @@ impl ExternalPropagator for Sha256Propagator {
         self.clause_queue.clear();
     }
 
-    fn cb_decide(&mut self) -> i32 {
-        0 // let the solver decide (VSIDS is better than our ordering)
-    }
-
     fn cb_check_found_model(&mut self, _model: &[i32]) -> bool {
         self.n_model_checks += 1;
         true
@@ -852,24 +841,8 @@ pub fn solve_progsat_opts(
         all_words.len()
     );
 
-    // Build BMM-like decision ordering: message word bits in step order.
-    // For each step t=0..15, decide the bits of M1[t] then M2[t].
-    let mut decide_order = Vec::new();
-    for t in 0..16.min(r) {
-        for &word_lits in [&inst.c1.msg[t], &inst.c2.msg[t]].iter() {
-            for &lit in word_lits {
-                let v = lit.unsigned_abs() as i32;
-                if v > 1 {
-                    decide_order.push(v);
-                }
-            }
-        }
-    }
-    eprintln!("[progsat] decision ordering: {} priority variables", decide_order.len());
-
     // Create propagator
-    let mut propagator = Sha256Propagator::new(n_vars as i32, all_words, additions, expansions, step_deps);
-    propagator.decide_order = decide_order;
+    let propagator = Sha256Propagator::new(n_vars as i32, all_words, additions, expansions, step_deps);
 
     // Create solver
     let mut solver = CaDiCal::new();
