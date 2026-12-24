@@ -86,8 +86,8 @@ The named obstruction and discriminating follow-up are in `problems/relation-cod
 - `cargo test --release --test icx relation_local_decoder_runs_frozen_controls_through_the_cli`: passed.
 - `cargo build --release --bin ca-icx`: passed in 11m16s; a fresh run from that binary reproduced all 85 rows and the frozen SHA-256.
 - Changed-module `rustfmt --check`: passed. Repository-wide `cargo fmt --all -- --check` is red on pre-existing formatting in untouched files, beginning with `suite/examples/decomp_parallel_bench.rs`.
-- Strict Clippy on `b82eab0424`: no decoder diagnostics; the gate remains red on 41 pre-existing library errors outside this diff, beginning with `suite/src/cryptanalysis/sym_techniques/hash/characteristic_search.rs:611`. No lint was suppressed.
-- Initial CI `lab-parity` did not start because of the reported Actions budget restriction; this is documented on PR #3421. Final-head applicable checks remain a merge obligation.
+- Strict Clippy: no decoder diagnostics on `b82eab0424` or the final source. The final gate remains red on 40 pre-existing library errors outside this diff, beginning with `suite/src/cryptanalysis/sym_techniques/hash/characteristic_search.rs:611`. No lint was suppressed.
+- CI `lab-parity` did not start because of the reported Actions budget restriction; this is documented on PR #3421. The same annotation recurs on final head `d1f376305c`, and other applicable checks remain queued. Final-head checks remain a merge obligation.
 - `docs/ACTIVE.md` was reserved by Conductor T-952 and left untouched. All lane paths passed Conductor checks.
 - The shared KB executable was unavailable. Atlas CLI summary/match failed in the sibling checkout; the adjacent primary lead `LEAD-ICP-public-score-list-decoder` was read directly. No external atlas file was modified because this task is restricted to this worktree.
 - No general mathematical theorem was minted and no Lean proof is claimed; the outcome is a finite empirical protocol result.
