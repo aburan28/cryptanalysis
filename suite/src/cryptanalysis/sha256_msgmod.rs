@@ -5135,6 +5135,330 @@ fn bmm_collision_search(
     })
 }
 
+/// Expansion-guided differential search for R=19+.
+///
+/// Instead of random multi-word injection, designs message diffs to minimize
+/// the expansion diff weight at steps 16+, then uses greedy correction for the
+/// remaining state damage. This is a step toward designed differential characteristics.
+///
+/// Strategy: For R=19, the expansion words are W[16..18]. We want ΔW[16]=ΔW[17]=0
+/// and ΔW[18] minimal. We inject at step 3 (1-bit XOR, our best single injection)
+/// and use the cascade equations to set ΔW[0..2] and/or ΔW[9..11] to cancel expansion.
+/// Then greedy-correct the remaining steps.
+///
+/// The key insight: inject at step 3, then design ΔW[11] to minimize ΔW[18].
+/// Instead of exact cancellation (phase2, which costs too much state damage),
+/// we try partial cancellation by choosing ΔW[11] from a family of low-weight values.
+fn expansion_guided_search(
+    r: usize,
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut best_dist = u32::MAX;
+    let mut best_msg1 = [0u32; 16];
+    let mut best_msg2 = [0u32; 16];
+    let mut best_dw18_hw = u32::MAX;
+    let mut trials = 0u64;
+
+    // Try a grid of ΔW[11] values designed to partially cancel σ₀_add(ΔW[3])
+    // We first compute the σ₀ additive diff for bit-0 injection, then search
+    // for ΔW[11] values whose sum with it has low XOR weight.
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+        let mut msg2 = msg1;
+
+        // Primary injection at step 3 bit 0
+        msg2[3] = msg1[3] ^ 1;
+
+        // Compute σ₀ additive diff for this msg1
+        let sigma0_add = small_sigma0(msg2[3]).wrapping_sub(small_sigma0(msg1[3]));
+
+        // Choose ΔW[11] to minimize hw(ΔW[18]) = hw(ΔW[11] + sigma0_add)
+        // Try: exact cancel, partial cancels with 1-2 bit errors, random low-weight
+        let candidates: Vec<u32> = {
+            let exact = (0u32).wrapping_sub(sigma0_add); // exact cancel → ΔW18=0
+            let mut cands = vec![0u32]; // no injection at step 11
+            cands.push(exact); // exact cancellation
+            // Partial: flip 1 bit in the exact cancel value
+            for bit in 0..32u32 {
+                cands.push(exact ^ (1u32 << bit));
+            }
+            // Also try some small additive perturbations
+            for delta in [1u32, 2, 4, 8, 16, 0xFFFFFFFF, 0xFFFFFFFE].iter() {
+                cands.push(exact.wrapping_add(*delta));
+                cands.push(exact.wrapping_sub(*delta));
+            }
+            cands
+        };
+
+        let mut best_cand_dist = u32::MAX;
+        let mut best_cand_msg2 = msg2;
+
+        for &dw11_add in &candidates {
+            let mut m2 = msg1;
+            m2[3] = msg1[3] ^ 1;
+            if dw11_add != 0 {
+                m2[11] = msg1[11].wrapping_add(dw11_add);
+            }
+
+            // Greedy correct remaining steps
+            let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+            let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+            let mut a2 = a1;
+            let mut e2 = e1;
+
+            for t in 0..16.min(r) {
+                let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+
+                if t == 3 || (t == 11 && dw11_add != 0) {
+                    // Injection step — msg2 already set
+                } else if a1 == a2 && e1 == e2 {
+                    m2[t] = msg1[t];
+                } else {
+                    let mut bw = msg1[t];
+                    let mut bhw = u32::MAX;
+                    // same word
+                    {
+                        let (a2n, e2n) = sha256_one_step(t, a2, e2, msg1[t]);
+                        let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                        if hw < bhw { bhw = hw; bw = msg1[t]; }
+                    }
+                    // zero Δe
+                    {
+                        let (_, e2n_unc) = sha256_one_step(t, a2, e2, msg1[t]);
+                        let de = e2n_unc.wrapping_sub(e1n);
+                        let w2 = msg1[t].wrapping_sub(de);
+                        let (a2n, e2n) = sha256_one_step(t, a2, e2, w2);
+                        let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                        if hw < bhw { bhw = hw; bw = w2; }
+                    }
+                    // zero Δa
+                    {
+                        let (a2n_unc, _) = sha256_one_step(t, a2, e2, msg1[t]);
+                        let da = a2n_unc.wrapping_sub(a1n);
+                        let w2 = msg1[t].wrapping_sub(da);
+                        let (a2n, e2n) = sha256_one_step(t, a2, e2, w2);
+                        let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                        if hw < bhw { bhw = hw; bw = w2; }
+                    }
+                    m2[t] = bw;
+                }
+
+                let (a2n, e2n) = sha256_one_step(t, a2, e2, m2[t]);
+                a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+                a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+            }
+
+            let dist = collision_dist_r(r, &msg1, &m2);
+
+            if dist < best_cand_dist {
+                best_cand_dist = dist;
+                best_cand_msg2 = m2;
+            }
+        }
+
+        if best_cand_dist < best_dist {
+            best_dist = best_cand_dist;
+            best_msg1 = msg1;
+            best_msg2 = best_cand_msg2;
+            // Compute ΔW[18] weight for diagnostics
+            let w1 = expand(&msg1, r);
+            let w2 = expand(&best_cand_msg2, r);
+            best_dw18_hw = (w1[18] ^ w2[18]).count_ones();
+            if trials < 200 || best_dist < 10 {
+                eprintln!("    trial {trials}: dist={best_dist}, ΔW18_hw={best_dw18_hw}");
+            }
+            if best_dist == 0 {
+                return json!({
+                    "status": "COLLISION", "r": r, "trials": trials,
+                    "time_s": start.elapsed().as_secs_f64(),
+                    "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    "msg2": best_cand_msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                });
+            }
+        }
+        trials += 1;
+    }
+
+    json!({
+        "status": "no_collision", "r": r,
+        "best_dist": best_dist, "best_dw18_hw": best_dw18_hw,
+        "trials": trials, "time_s": start.elapsed().as_secs_f64(),
+        "msg1": best_msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+        "msg2": best_msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+    })
+}
+
+/// Late-inject search: inject at step 3, greedy-correct to clean state, then
+/// inject at step 14 to create expansion diffs at W[16] that cascade to W[18].
+///
+/// The step-14 injection creates both STATE diffs (cost) and EXPANSION diffs
+/// (potential benefit). The question: does the expansion benefit through the
+/// σ₁(ΔW[14]) → ΔW[16] → σ₁(ΔW[16]) → ΔW[18] path ever outweigh the state cost?
+fn late_inject_search(
+    r: usize,
+    max_trials: u64,
+    seed: u64,
+    time_limit: Duration,
+) -> Value {
+    let start = Instant::now();
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut best_dist = u32::MAX;
+    let mut best_msg1 = [0u32; 16];
+    let mut best_msg2 = [0u32; 16];
+    let mut best_desc = String::new();
+    let mut trials = 0u64;
+
+    // Additive deltas to try at step 14 (relative to msg1[14])
+    let dw14_candidates: Vec<i64> = {
+        let mut v: Vec<i64> = vec![0]; // baseline: no step-14 injection
+        // 1-bit additive diffs
+        for bit in 0..32u32 {
+            v.push(1i64 << bit);
+            v.push(-((1i64) << bit));
+        }
+        // Small values
+        for d in [1i64, 2, 3, 4, 7, 8, 15, 16, 31, 32, 63, 64, 255, 256] {
+            if !v.contains(&d) { v.push(d); }
+            if !v.contains(&-d) { v.push(-d); }
+        }
+        v
+    };
+
+    while trials < max_trials && start.elapsed() < time_limit {
+        let mut msg1 = [0u32; 16];
+        for w in &mut msg1 { *w = rng.r#gen(); }
+
+        // Phase 1: standard greedy inject at step 3 bit 0, correct steps 4-13
+        let mut a1 = [IV[0], IV[1], IV[2], IV[3]];
+        let mut e1 = [IV[4], IV[5], IV[6], IV[7]];
+        let mut msg2_base = msg1;
+        msg2_base[3] = msg1[3] ^ 1;
+
+        let mut a2 = a1;
+        let mut e2 = e1;
+        for t in 0..14.min(r) {
+            let (a1n, e1n) = sha256_one_step(t, a1, e1, msg1[t]);
+            if t == 3 {
+                // injection step
+            } else if a1 == a2 && e1 == e2 {
+                msg2_base[t] = msg1[t];
+            } else {
+                // 3-way greedy correction
+                let mut bw = msg1[t];
+                let mut bhw = u32::MAX;
+                {
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < bhw { bhw = hw; bw = msg1[t]; }
+                }
+                {
+                    let (_, e2n_unc) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let de = e2n_unc.wrapping_sub(e1n);
+                    let w2 = msg1[t].wrapping_sub(de);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < bhw { bhw = hw; bw = w2; }
+                }
+                {
+                    let (a2n_unc, _) = sha256_one_step(t, a2, e2, msg1[t]);
+                    let da = a2n_unc.wrapping_sub(a1n);
+                    let w2 = msg1[t].wrapping_sub(da);
+                    let (a2n, e2n) = sha256_one_step(t, a2, e2, w2);
+                    let hw = (a1n ^ a2n).count_ones() + (e1n ^ e2n).count_ones();
+                    if hw < bhw { bhw = hw; bw = w2; }
+                }
+                msg2_base[t] = bw;
+            }
+            let (a2n, e2n) = sha256_one_step(t, a2, e2, msg2_base[t]);
+            a1 = [a1n, a1[0], a1[1], a1[2]]; e1 = [e1n, e1[0], e1[1], e1[2]];
+            a2 = [a2n, a2[0], a2[1], a2[2]]; e2 = [e2n, e2[0], e2[1], e2[2]];
+        }
+
+        // Phase 2: try different ΔW[14] injections
+        for &dw14 in &dw14_candidates {
+            let mut m2 = msg2_base;
+            m2[14] = msg1[14].wrapping_add(dw14 as u32);
+
+            // For step 15, also try greedy correction (W[15] is free)
+            let (a1_14, e1_14) = sha256_one_step(14, a1, e1, msg1[14]);
+            let (a2_14, e2_14) = sha256_one_step(14, a2, e2, m2[14]);
+
+            let a1_s15 = [a1_14, a1[0], a1[1], a1[2]];
+            let e1_s15 = [e1_14, e1[0], e1[1], e1[2]];
+            let a2_s15 = [a2_14, a2[0], a2[1], a2[2]];
+            let e2_s15 = [e2_14, e2[0], e2[1], e2[2]];
+
+            if r > 15 {
+                // 3-way greedy at step 15
+                let (a1_15, e1_15) = sha256_one_step(15, a1_s15, e1_s15, msg1[15]);
+                let mut bw15 = msg1[15];
+                let mut bhw15 = u32::MAX;
+                if a1_s15 == a2_s15 && e1_s15 == e2_s15 {
+                    bw15 = msg1[15];
+                } else {
+                    {
+                        let (a2n, e2n) = sha256_one_step(15, a2_s15, e2_s15, msg1[15]);
+                        let hw = (a1_15 ^ a2n).count_ones() + (e1_15 ^ e2n).count_ones();
+                        if hw < bhw15 { bhw15 = hw; bw15 = msg1[15]; }
+                    }
+                    {
+                        let (_, e2n_unc) = sha256_one_step(15, a2_s15, e2_s15, msg1[15]);
+                        let de = e2n_unc.wrapping_sub(e1_15);
+                        let w2 = msg1[15].wrapping_sub(de);
+                        let (a2n, e2n) = sha256_one_step(15, a2_s15, e2_s15, w2);
+                        let hw = (a1_15 ^ a2n).count_ones() + (e1_15 ^ e2n).count_ones();
+                        if hw < bhw15 { bhw15 = hw; bw15 = w2; }
+                    }
+                    {
+                        let (a2n_unc, _) = sha256_one_step(15, a2_s15, e2_s15, msg1[15]);
+                        let da = a2n_unc.wrapping_sub(a1_15);
+                        let w2 = msg1[15].wrapping_sub(da);
+                        let (a2n, e2n) = sha256_one_step(15, a2_s15, e2_s15, w2);
+                        let hw = (a1_15 ^ a2n).count_ones() + (e1_15 ^ e2n).count_ones();
+                        if hw < bhw15 { bhw15 = hw; bw15 = w2; }
+                    }
+                }
+                m2[15] = bw15;
+            }
+
+            let dist = collision_dist_r(r, &msg1, &m2);
+            if dist < best_dist {
+                best_dist = dist;
+                best_msg1 = msg1;
+                best_msg2 = m2;
+                best_desc = format!("dW14_add={dw14:#x}");
+                if trials < 200 || best_dist < 6 {
+                    eprintln!("    trial {trials}: dist={best_dist} ({best_desc})");
+                }
+                if best_dist == 0 {
+                    return json!({
+                        "status": "COLLISION", "r": r, "trials": trials,
+                        "time_s": start.elapsed().as_secs_f64(),
+                        "best_desc": best_desc,
+                        "msg1": msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                        "msg2": m2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+                    });
+                }
+            }
+        }
+        trials += 1;
+    }
+
+    json!({
+        "status": "no_collision", "r": r,
+        "best_dist": best_dist, "best_desc": best_desc,
+        "trials": trials, "time_s": start.elapsed().as_secs_f64(),
+        "msg1": best_msg1.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+        "msg2": best_msg2.iter().map(|w| format!("{w:08x}")).collect::<Vec<_>>(),
+    })
+}
+
 /// Multi-inject search: randomized multi-word differential with greedy correction.
 ///
 /// For each trial, randomly choose 2-4 injection steps from the first half of the
@@ -6067,6 +6391,28 @@ pub fn run_cli(args: &Sha2MsgModArgs) -> Result<Value> {
                 .ok().and_then(|s| s.parse().ok()).unwrap_or(1_000_000u64);
             eprintln!("R={r} BMM collision search: inject W[{inject_step}] bit {inject_bit}, max {max_trials} trials");
             let result = bmm_collision_search(r, inject_step, inject_bit, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "late-inject" => {
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(500_000u64);
+            eprintln!("R={r} Late-inject search (step 3 + step 14), max {max_trials} trials");
+            let result = late_inject_search(r, max_trials, args.seed, time_limit);
+            if let Some(ref path) = args.output {
+                std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(result)
+        }
+        "exp-guided" => {
+            let max_trials = std::env::var("TRIALS")
+                .ok().and_then(|s| s.parse().ok()).unwrap_or(1_000_000u64);
+            eprintln!("R={r} Expansion-guided differential search, max {max_trials} trials");
+            let result = expansion_guided_search(r, max_trials, args.seed, time_limit);
             if let Some(ref path) = args.output {
                 std::fs::write(path, serde_json::to_string_pretty(&result).unwrap())
                     .map_err(|e| e.to_string())?;
