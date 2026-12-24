@@ -690,6 +690,16 @@ impl ExternalPropagator for Sha256Propagator {
 
 /// Solve with CaDiCaL + SHA-256 propagator.
 pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, Value) {
+    solve_progsat_opts(r, timeout, seed, None, false)
+}
+
+pub fn solve_progsat_opts(
+    r: usize,
+    timeout: Duration,
+    seed: u64,
+    config: Option<&str>,
+    no_phase_init: bool,
+) -> (Outcome, f64, Value) {
     let t0 = Instant::now();
 
     // Build the instance
@@ -839,6 +849,15 @@ pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, V
     // Create solver
     let mut solver = CaDiCal::new();
 
+    // Configuration presets must be applied while still CONFIGURING.
+    if let Some(name) = config {
+        if solver.configure(name) {
+            eprintln!("[progsat] CaDiCaL configuration: {name}");
+        } else {
+            eprintln!("[progsat] WARNING: '{name}' is not a valid CaDiCaL configuration");
+        }
+    }
+
     // Set solver options
     solver.set("seed", seed as i32);
 
@@ -860,11 +879,21 @@ pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, V
     // Phase initialization: for R≥19, try to find a known collision and
     // set variable phases to bias the solver toward it. This doesn't restrict
     // the solution space (unlike pin_diff) — it just guides CDCL's first descent.
-    if r >= 19 {
+    if r >= 19 && !no_phase_init {
         let phase_t0 = Instant::now();
-        if let Some((m1, m2)) = find_fcoll_collision(r, 3, seed) {
+        // 2^22 trials: enough to reach dist=0 at R=19 (P≈2^-15.8), and to find
+        // a good near-collision at R=20 where no full collision is reachable.
+        if let Some((m1, m2, dist)) = find_fcoll_near_collision(r, 3, seed, 1 << 22) {
             let phase_dt = phase_t0.elapsed().as_secs_f64();
-            eprintln!("[progsat] phase init from f-collision pair ({phase_dt:.2}s)");
+            eprintln!(
+                "[progsat] phase init from near-collision, dist={dist} bits ({phase_dt:.2}s)"
+            );
+            if dist == 0 {
+                eprintln!(
+                    "[progsat] NOTE: seed pair is already a full collision — the SAT run \
+                     below only confirms it; the search was done by random trials."
+                );
+            }
             // Set phases for copy 1 message bits
             for w in 0..16.min(inst.c1.msg.len()) {
                 for bit in 0..32 {
@@ -890,7 +919,7 @@ pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, V
                 }
             }
         } else {
-            eprintln!("[progsat] no f-collision pair found for phase init, proceeding without");
+            eprintln!("[progsat] no f-collision found for phase init, proceeding without");
         }
     }
 
@@ -964,13 +993,24 @@ fn compress_r(msg: &[u32; 16], r: usize) -> [u32; 8] {
     [a, b, c, d, e, f, g, h]
 }
 
-/// Try to find an R-step collision pair using the f-collision injection method.
-/// Returns Some((m1, m2)) on success.
-fn find_fcoll_collision(r: usize, inject: usize, seed: u64) -> Option<([u32; 16], [u32; 16])> {
+/// Search for the best R-step near-collision pair using the f-collision
+/// injection method. Runs `trials` random trials over the free message words
+/// with an f-collision pinned at `inject`, and returns the pair whose final
+/// chaining values differ in the fewest bits, with that distance.
+///
+/// A distance of 0 is a full collision. For R=19 random search reaches 0 in
+/// ~2^15.8 trials; for R=20 it does not (P ≈ 2^-47.8), and the best pair is
+/// used to seed the solver's decision phases instead.
+fn find_fcoll_near_collision(
+    r: usize,
+    inject: usize,
+    seed: u64,
+    trials: u64,
+) -> Option<([u32; 16], [u32; 16], u32)> {
     use std::collections::HashMap as HM;
     let f = |x: u32| -> u32 { small_sigma0(x).wrapping_sub(x) };
 
-    // Birthday search for f-collision
+    // Birthday search for a collision on f(x) = σ₀(x) − x.
     let mut table: HM<u32, u32> = HM::with_capacity(1 << 17);
     let base = (seed.wrapping_mul(0x9e3779b97f4a7c15) >> 32) as u32;
     let mut collision_x = 0u32;
@@ -987,33 +1027,82 @@ fn find_fcoll_collision(r: usize, inject: usize, seed: u64) -> Option<([u32; 16]
         }
         table.insert(fx, x);
     }
-    if collision_x == collision_y { return None; }
+    if collision_x == collision_y {
+        return None;
+    }
     let delta = collision_y.wrapping_sub(collision_x);
+    eprintln!(
+        "[nearcoll] f-collision: x=0x{collision_x:08x}, y=0x{collision_y:08x}, δ=0x{delta:08x}"
+    );
 
-    // Random search over free message words
     let mut rng_state: u64 = seed ^ 0xdeadbeef12345678;
+    let mut best: Option<([u32; 16], [u32; 16], u32)> = None;
+    let iv = sha256_trail_cnf::IV;
+    let kt = sha256_trail_cnf::K;
 
-    for _trial in 0..100_000_000u64 {
+    for _trial in 0..trials {
         let mut m1 = [0u32; 16];
-        for i in 0..16 {
+        for word in m1.iter_mut() {
             rng_state ^= rng_state << 13;
             rng_state ^= rng_state >> 7;
             rng_state ^= rng_state << 17;
-            m1[i] = rng_state as u32;
+            *word = rng_state as u32;
         }
         m1[inject] = collision_x;
-
         let mut m2 = m1;
         m2[inject] = collision_y;
 
+        // Copy 1: plain trajectory over the 16 free words.
+        let mut a1 = vec![[iv[0], iv[1], iv[2], iv[3]]];
+        let mut e1 = vec![[iv[4], iv[5], iv[6], iv[7]]];
+        for t in 0..16 {
+            let (na, ne) = step_from_hist(t, a1[t], e1[t], m1[t], &kt);
+            a1.push([na, a1[t][0], a1[t][1], a1[t][2]]);
+            e1.push([ne, e1[t][0], e1[t][1], e1[t][2]]);
+        }
+
+        // Copy 2: BMM at steps inject+1..15 — solve each free word so that
+        // copy 2's a-register matches copy 1's exactly. This is what makes
+        // the collision probability 2^-15.8 instead of astronomical.
+        let mut a2 = vec![[iv[0], iv[1], iv[2], iv[3]]];
+        let mut e2 = vec![[iv[4], iv[5], iv[6], iv[7]]];
+        for t in 0..16 {
+            let w2 = if t > inject {
+                let w = super::sha256_msgmod::compute_free_message_word(
+                    t, a1[t + 1][0], a2[t], e2[t],
+                );
+                m2[t] = w;
+                w
+            } else {
+                m2[t]
+            };
+            let (na, ne) = step_from_hist(t, a2[t], e2[t], w2, &kt);
+            a2.push([na, a2[t][0], a2[t][1], a2[t][2]]);
+            e2.push([ne, e2[t][0], e2[t][1], e2[t][2]]);
+        }
+
+        // Steps 16..r run on the expanded schedules of both (now fixed) messages.
         let h1 = compress_r(&m1, r);
         let h2 = compress_r(&m2, r);
+        let dist: u32 = h1
+            .iter()
+            .zip(h2.iter())
+            .map(|(x, y)| (x ^ y).count_ones())
+            .sum();
 
-        if h1 == h2 {
-            return Some((m1, m2));
+        if best.as_ref().is_none_or(|&(_, _, d)| dist < d) {
+            best = Some((m1, m2, dist));
+            if dist == 0 {
+                break;
+            }
         }
     }
-    None
+    best
+}
+
+/// One compression step from the 4-deep a/e register history.
+fn step_from_hist(t: usize, a: [u32; 4], e: [u32; 4], w: u32, kt: &[u32]) -> (u32, u32) {
+    sha256_step(a[0], a[1], a[2], a[3], e[0], e[1], e[2], e[3], kt[t], w)
 }
 
 /// Find a collision on f(x) = σ₀(x) - x using birthday search.
@@ -1533,6 +1622,16 @@ pub struct Sha256ProgSatArgs {
     /// Injection word index for f-collision (default: 3).
     #[arg(long, default_value_t = 3)]
     inject_word: usize,
+
+    /// CaDiCaL configuration preset, e.g. "sat" (tuned for satisfiable
+    /// instances), "unsat", "plain". Applied before any clause is added.
+    #[arg(long)]
+    config: Option<String>,
+
+    /// Skip phase initialization at R>=19 (which seeds decision phases from
+    /// a random-search near-collision).
+    #[arg(long)]
+    no_phase_init: bool,
 }
 
 pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
@@ -1547,7 +1646,13 @@ pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
     } else if args.fcoll {
         solve_fcoll_guided(r, args.inject_word, timeout, args.seed)
     } else {
-        solve_progsat(r, timeout, args.seed)
+        solve_progsat_opts(
+            r,
+            timeout,
+            args.seed,
+            args.config.as_deref(),
+            args.no_phase_init,
+        )
     };
 
     match &outcome {
