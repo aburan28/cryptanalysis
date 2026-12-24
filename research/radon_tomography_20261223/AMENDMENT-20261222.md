@@ -62,3 +62,43 @@ No natural-curve spectral extraction, matched-null panel, growing-order cost
 comparison or held-out result had been observed when these corrections were
 made. The earlier direct BSGS/rho planted-target unit control passed at its
 three smoke instances and is not a spectral outcome.
+
+## Independent-review clarifications — 2026-12-24
+
+These clarifications address the two independent-review findings without
+rewriting the frozen protocol or seed hashes. They introduce no new experiment,
+measurement or outcome. The negative result and generic-alignment
+interpretation are unchanged. `[pcc:unverified]`
+
+10. **Accounting is an exact counted subset, not complete spectral work.**
+    Retained counters cover EC additions, doublings and scalar-multiplication
+    internals; target queries; DFT calls and complex multiplications; candidate
+    counts; winner/runner-up replays; BSGS tables/steps; and rho steps/restarts.
+    They omit Fourier root generation, DFT additions, residual subtraction,
+    norm evaluation and accumulation, sparse-peak magnitude square roots and
+    sorting, candidate sorting, allocation and hashing. E4 comparisons use only
+    the named counted subset. This remains E4-safe because that subset already
+    exceeds the frozen threshold everywhere; omitted work cannot reverse the
+    decision. No wall-time or total-operation comparison is claimed.
+
+11. **Candidate evidence is summary-level.** The original wrong-d protocol text
+    promised the distribution and rankings of all wrong candidates. The durable
+    raw JSON actually retains, per arm, candidate count, true candidate rank and
+    score, winner and runner-up identities/scores, best-wrong score, median
+    wrong score, minimum-score tie count, and both replay outcomes. It does not
+    retain the full candidate score vector, so it cannot independently
+    reconstruct every candidate ranking. Evidence claims are narrowed to those
+    retained summaries. Winner correctness is still constrained by the unique
+    minimum and independent point replay; this narrowing does not change any
+    recovery, null, spectrum or reference outcome. `[pcc:unverified]`
+
+12. **The scoped lower-bound observation applies to this design only.** For the
+    frozen full-x-line construction, materializing `phi` requires `r`
+    successive EC additions and the all-candidate method requires a linear scan,
+    so this design has an `Omega(r)` materialization/scan cost. Parseval permits
+    replacing each spectral residual with direct sampled-vector equality,
+    removing the DFT without changing the selected candidate. This says nothing
+    stronger about arbitrary coordinate-only ECDLP methods; the generic-group
+    `Omega(sqrt(r))` bound does not cover algorithms exploiting coordinate
+    representations. This is an interpretation of the existing implementation,
+    not a new measurement. `[pcc:unverified]`

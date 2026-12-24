@@ -10,9 +10,14 @@ All measured and observational statements in the final report are
   `7deaa82902faf34a4555cc79bb4bb094c9f7904a87df373aabae295151a017c2`.
 - Seed manifest: `research/radon_tomography_20261223/seeds.json`, SHA-256
   `5952a166470b3e2bb77346771cb2bae4a498b12c21c626e6193625d6ec188895`.
-- Pre-outcome and invalid-instrument amendments:
+- Pre-outcome, invalid-instrument and independent-review amendments:
   `research/radon_tomography_20261223/AMENDMENT-20261222.md`. These do not alter
-  the frozen seeds, instances, sample sizes or decision thresholds.
+  the frozen seeds, instances, sample sizes or decision thresholds. Items 10-12
+  explicitly narrow spectral accounting to the retained counted subset and
+  candidate evidence to the retained summaries; no complete candidate score
+  vector is retained. They also scope the `Omega(r)` observation to this
+  full-x-line materialization/all-candidate design. No new measurement is
+  introduced, and the valid raw-output/replay hashes below are unchanged.
 - Initial implementation: `a9ce7bd30c`; corrected measured implementation:
   `97d3ccc0eb`. Corrected `suite/src/cryptanalysis/radon_tomography.rs` SHA-256:
   `cbf67f2a12438bcc5cc9f93311167594aa7fe34a5c37db245036c68eaf02552d`.
@@ -136,9 +141,9 @@ Pipeline PDF SHA-256:
 `67a9d7cf0bc2c67ca329e9de1394cef626be279bb648b9f4cfc74206972fe962`.
 The final report PDF embeds the same pipeline and is checked by rendering its
 pages back to images. `REPORT.md` SHA-256:
-`52d293910936f3e4f5fa9515477af6ebb0fd636165f3b9608ffca9b123f04c5a`.
-`REPORT.pdf` is three readable letter pages and 59,742 bytes, SHA-256
-`06939c4800c220403d334cfc0eaa9acd5cc7ae7b079869e09b5003359b6c5b5a`.
+`ece3eb7d097acc30a067f42f39a6ade1daffb843ead7ef353c1e57a1baabb769`.
+`REPORT.pdf` is three readable letter pages and 61,826 bytes, SHA-256
+`5fd58b1dee74fe7a1bbbe1fd4219b8f8565a62bbf641f9ddcb2611c29cd0dab4`.
 
 Additional compact evidence hashes:
 `control-offset-fix-final.log` =

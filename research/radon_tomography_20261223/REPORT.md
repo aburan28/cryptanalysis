@@ -93,7 +93,7 @@ and wrong-direction controls. The exact null recoveries also directly refute
 E2 and show that direction alignment is generic permutation structure, not
 curve-specific `d` leakage. `[pcc:unverified]`
 
-## Complete counted-cost comparison
+## Counted-subset cost comparison
 
 EC work below is group additions plus doublings, including public x-line setup,
 line sampling and winner/runner-up replays. Each actual arm has 36 total and 36
@@ -102,6 +102,13 @@ unique target queries, 14 scalar multiplications, `r` candidates,
 2 and 3 scalar multiplications respectively. All eight BSGS and all eight rho
 runs recover and replay the same target; rho needs zero restarts.
 `[pcc:unverified]`
+
+This is an exact counted subset, not complete spectral work. It excludes root
+generation, DFT additions, residual subtraction/norm/accumulation, sparse-peak
+square roots and sorting, candidate sorting, allocation and hashing. The
+subset already exceeds the frozen E4 threshold everywhere, so these omissions
+cannot reverse the decision. No total-operation or wall-time comparison is
+claimed. See amendment items 10-12.
 
 | Case | EC work | DFT calls | Complex multiplications | BSGS EC work / giant steps | Rho EC work / walk steps |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -114,19 +121,31 @@ runs recover and replay the same target; rho needs zero restarts.
 | dev10177 | 10407 | 30966 | 4459104 | 172 / 45 | 617 / 600 |
 | hold16 | 53664 | 160710 | 23142240 | 305 / 44 | 1400 / 1380 |
 
-E4 fails on every case for both EC work and spectral arithmetic. Candidate DFT
-work is exactly linear in `r`, and the public x-line alone costs `r` additions.
-The measured gap grows into the largest order, where extraction uses 53,664 EC
-operations and 23,142,240 complex multiplications against 305 BSGS or 1400 rho
-EC operations. These are operation counts, not a wall-time speed comparison.
-`[pcc:unverified]`
+E4 fails on every case for both EC work and the counted spectral subset.
+Candidate DFT work is exactly linear in `r`, and the public x-line alone costs
+`r` additions. The measured gap grows into the largest order, where extraction
+uses 53,664 EC operations and 23,142,240 complex multiplications against 305
+BSGS or 1400 rho EC operations. These are operation counts, not a wall-time
+speed comparison. `[pcc:unverified]`
+
+For this frozen full-x-line design specifically, materializing `phi` requires
+`r` successive EC additions and the all-candidate scan requires `Omega(r)`
+candidate work. Parseval permits replacing every spectral residual with direct
+sampled-vector equality, eliminating the DFT without changing the selected
+candidate. This scoped `Omega(r)` materialization/scan observation is not a
+lower bound for arbitrary coordinate-only ECDLP methods; the generic-group
+`Omega(sqrt(r))` bound does not cover algorithms exploiting coordinate
+representations. `[pcc:unverified]`
 
 The raw record additionally carries per-arm incremental/inherited setup,
-adds/doubles/scalar-multiplication splits, unique queries, candidate rankings,
-wrong-candidate residuals, replay splits, BSGS table entries and rho restart
-counts. Null arms explicitly charge the inherited public x-line in their full
-cost while reporting zero incremental EC sampling work for their synthetic
-permuted oracle. `[pcc:unverified]`
+adds/doubles/scalar-multiplication splits, unique queries, candidate count,
+true rank/score, winner/runner-up identities/scores, best-wrong score, median
+wrong score, minimum-score ties, replay splits, BSGS table entries and rho
+restart counts. It does not retain full candidate score vectors and cannot
+independently reconstruct every candidate ranking; amendment item 11 narrows
+the frozen evidence promise accordingly. Null arms explicitly charge the
+inherited public x-line in their full cost while reporting zero incremental EC
+sampling work for their synthetic permuted oracle. `[pcc:unverified]`
 
 ## Replay and evidence locations
 

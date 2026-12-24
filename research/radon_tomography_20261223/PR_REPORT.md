@@ -10,7 +10,7 @@ Full evidence: `REPORT.md`, readable three-page `REPORT.pdf`, `RUN_MANIFEST.md`,
 
 - 8/8 actual curves and 32/32 matched random permutations recover uniquely with zero true-score residual and successful winner replay: 16/16 unconstrained + 16/16 negation-matched nulls. All 40 runner-up replays mismatch. Maximum Parseval error: `4.144068069880106e-16`. `[pcc:unverified]`
 - E2 fails because every null recovers. E3 fails on every case: actual top-4 concentration is below the maximum null on 6/8 and never reaches twice the null/wrong-direction controls. E4 fails on every case in both EC and transform work. `[pcc:unverified]`
-- Every actual arm has 36/36 unique target queries, 14 scalar multiplications, `r` candidates, `3(r+1)` DFT calls and `432(r+1)` complex multiplications. Every charge is included. `[pcc:unverified]`
+- Every actual arm has 36/36 unique target queries, 14 scalar multiplications, `r` candidates, `3(r+1)` DFT calls and `432(r+1)` complex multiplications. This is an exact counted subset, not all spectral work: root generation, DFT additions, residual/norm/accumulation, square roots, peak/candidate sorting, allocation and hashing are omitted. The subset already exceeds E4 everywhere, so the omissions cannot reverse the decision. `[pcc:unverified]`
 - BSGS and rho both recover/replay on 8/8 targets; rho uses zero restarts. `[pcc:unverified]`
 
 | Held-out case | `r` | Actual EC work | Complex multiplications | BSGS EC work | Rho EC work |
@@ -20,14 +20,16 @@ Full evidence: `REPORT.md`, readable three-page `REPORT.pdf`, `RUN_MANIFEST.md`,
 | hold14 | 9539 | 9627 | 4121280 | 189 | 328 |
 | hold16 | 53569 | 53664 | 23142240 | 305 | 1400 |
 
-EC work is additions plus doublings, including public setup, target queries and both replays. The complete eight-case table, per-arm wrong-candidate rankings, operation splits and reference step counts are in `REPORT.md` and raw JSON. `[pcc:unverified]`
+EC work is additions plus doublings, including public setup, target queries and both replays. The complete eight-case table, operation splits and reference step counts are in `REPORT.md` and raw JSON. Candidate evidence is summary-level: true rank/score, winner/runner-up identities/scores, best-wrong and median wrong scores, ties and replay outcomes. Full candidate score vectors are not retained, so the raw JSON cannot independently reconstruct every candidate ranking; amendment item 11 narrows the original protocol promise without rewriting frozen history. `[pcc:unverified]`
+
+For this frozen full-x-line design only, materialization requires `r` successive EC additions and the all-candidate scan has `Omega(r)` candidate work. Parseval allows direct sampled-vector equality to replace each spectral residual without changing the selected candidate. This is not a lower bound for arbitrary coordinate-only ECDLP methods, and no new measurement is claimed. `[pcc:unverified]`
 
 ## Controls, replay, and provenance
 
 - Frozen protocol SHA-256 `7deaa82902faf34a4555cc79bb4bb094c9f7904a87df373aabae295151a017c2`; seeds SHA-256 `5952a166470b3e2bb77346771cb2bae4a498b12c21c626e6193625d6ec188895`. Measured source commit: `97d3ccc0eb`.
 - Final focused release controls: **9 passed, 0 failed**, including actual-vs-public sampling at all 36 points, planted tones/permutation, finite Radon/Fourier slices and both generic references. Planted serialized controls all pass. `[pcc:unverified]`
 - The valid panel and full-panel replay each exited 0. Both 93,517-byte JSON files have SHA-256 `3604e55c57447cc24f9c290124a26a7b76c6cb807cb7df07822a558e6301cad2`; both stdout files have SHA-256 `3ce1b500e539c3768d40d0c5f04caf98322f299087f0f8f643f3dbd464fc56f6`. Both `cmp` commands passed. Measured executable SHA-256: `c0c4249af1d5791efc89b6092139e3e4cc5aa472e701d9f652c24ef1a9e7fc21`. `[pcc:unverified]`
-- `AMENDMENT-20261222.md` retains initial control defects, stale-build cancellations and the invalid `d*v` offset panel. The invalid run supplies no conclusion. The corrected full panel was rerun in full. `[pcc:unverified]`
+- `AMENDMENT-20261222.md` retains initial control defects, stale-build cancellations and the invalid `d*v` offset panel. The invalid run supplies no conclusion. The corrected full panel was rerun in full. Items 10-12 record the independent-review accounting/evidence clarifications and scoped `Omega(r)` observation without changing frozen history or adding a measurement. `[pcc:unverified]`
 
 ## Checks and remaining gaps
 
