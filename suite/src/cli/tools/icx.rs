@@ -107,6 +107,9 @@ enum Action {
     /// SHA-256 message modification engine: neutral-bit search, sufficient conditions,
     /// and differential collision search for step-reduced SHA-256.
     Sha2MsgMod(crate::cryptanalysis::sha256_msgmod::Sha2MsgModArgs),
+    /// SHA-256 programmatic SAT collision search with IPASIR-UP external propagator.
+    #[cfg(feature = "cadical-progsat")]
+    Sha2ProgSat(crate::cryptanalysis::sha256_progsat::Sha256ProgSatArgs),
     /// Typed canonical IR checks and seeded development-census generation for the prime-field m3 screen.
     FpM3Ir(prime_fp_m3_ir::FpM3IrArgs),
     /// Run complete 8-sign m=3 cubic-quotient, Boolean-offset pencil, sublinear-p setup, and DLP S ratchet.
@@ -1109,6 +1112,8 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::Sha2Trail(a)) => crate::cryptanalysis::sha256_trail_cnf::run_cli(a),
         Some(Action::Sha2Milp(a)) => crate::cryptanalysis::sha256_milp::run_cli(a),
         Some(Action::Sha2MsgMod(a)) => crate::cryptanalysis::sha256_msgmod::run_cli(a),
+        #[cfg(feature = "cadical-progsat")]
+        Some(Action::Sha2ProgSat(a)) => crate::cryptanalysis::sha256_progsat::run_cli(a),
         Some(Action::FpM3Ir(a)) => prime_fp_m3_ir::run_cli(a),
         Some(Action::M3PencilRatchet(a)) => prime_m3_pencil_ratchet::run_cli(a),
         Some(Action::M4Ratchet(a)) => prime_m4_ratchet::run_cli(a),
