@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import platform
+import resource
 import subprocess
 import sys
 import time
@@ -41,6 +42,14 @@ def cells(selected_bits, selected_arms):
 
 def invoke(command, timeout, log_path):
     started = time.monotonic()
+    cpu_started = os.times()
+    peak_started = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+
+    def limits():
+        resource.setrlimit(resource.RLIMIT_CPU, (timeout, timeout + 1))
+        memory = 2 * 1024 ** 3
+        resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
+
     try:
         result = subprocess.run(
             command,
@@ -50,6 +59,7 @@ def invoke(command, timeout, log_path):
             stderr=subprocess.PIPE,
             timeout=timeout,
             check=False,
+            preexec_fn=limits,
         )
         outcome = {
             "command": command,
@@ -62,13 +72,46 @@ def invoke(command, timeout, log_path):
         outcome = {
             "command": command,
             "exit_code": None,
-            "stdout": error.stdout or "",
-            "stderr": error.stderr or "",
+            "stdout": (error.stdout or b"").decode() if isinstance(error.stdout, bytes) else (error.stdout or ""),
+            "stderr": (error.stderr or b"").decode() if isinstance(error.stderr, bytes) else (error.stderr or ""),
             "timed_out": True,
         }
+    cpu_finished = os.times()
     outcome["wall_s"] = time.monotonic() - started
+    outcome["cpu_s"] = (
+        cpu_finished.children_user + cpu_finished.children_system
+        - cpu_started.children_user - cpu_started.children_system
+    )
+    outcome["peak_rss_kib"] = max(
+        peak_started,
+        resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+    )
     log_path.write_text(json.dumps(outcome, indent=2, sort_keys=True))
     return outcome
+
+
+def hardware_manifest():
+    cpuinfo = Path("/proc/cpuinfo").read_text() if Path("/proc/cpuinfo").exists() else ""
+    model = next((line.split(":", 1)[1].strip() for line in cpuinfo.splitlines() if line.startswith("model name")), "unknown")
+    memory_kib = None
+    meminfo = Path("/proc/meminfo")
+    if meminfo.exists():
+        for line in meminfo.read_text().splitlines():
+            if line.startswith("MemTotal:"):
+                memory_kib = int(line.split()[1])
+                break
+    cgroup = Path("/sys/fs/cgroup/memory.max")
+    return {
+        "python": sys.version,
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "processor": platform.processor(),
+        "cpu_model": model,
+        "cpu_count": os.cpu_count(),
+        "allowed_cpus": sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
+        "memory_kib": memory_kib,
+        "cgroup_memory_max": cgroup.read_text().strip() if cgroup.exists() else "unknown",
+    }
 
 
 def main():
@@ -93,11 +136,7 @@ def main():
         "protocol_sha256": sha256(STUDY / "PROTOCOL.md"),
         "seeds_sha256": sha256(STUDY / "SEEDS.json"),
         "repeatability": bool(args.repeat),
-        "python": sys.version,
-        "platform": platform.platform(),
-        "machine": platform.machine(),
-        "processor": platform.processor(),
-        "cpu_count": os.cpu_count(),
+        **hardware_manifest(),
         "started_unix": time.time(),
     }
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
@@ -125,6 +164,8 @@ def main():
                 "exit_code": current["exit_code"],
                 "timed_out": current["timed_out"],
                 "wall_s": current["wall_s"],
+                "cpu_s": current["cpu_s"],
+                "peak_rss_kib": current["peak_rss_kib"],
                 "stderr": current["stderr"],
             }
             try:

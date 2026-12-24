@@ -131,8 +131,8 @@ def main():
         "",
         f"Decision: {decision}.",
         "",
-        "| bits | seed | beta | arm | B | d_solv | trace muls/trial | rank | rel_eta | la_kappa | ratio pair | ratio rho | complete |",
-        "|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+        "| bits | seed | beta | arm | B | d_solv | trace muls/trial | rank | rel_eta | la_kappa | ratio pair | ratio partial | ratio rho | complete |",
+        "|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for row in output_rows:
         def fmt(value):
@@ -141,7 +141,7 @@ def main():
             f"| {row['bits']} | {row['seed']} | {fmt(row['beta'])} | {row['arm']} | {fmt(row['B'])} | "
             f"{row['d_solv']} | {fmt(row['trace_muls_per_trial'])} | {row['indep_rank']} | "
             f"{fmt(row['rel_eta'])} | {fmt(row['la_kappa'])} | {fmt(row['ratio_vs_pair'])} | "
-            f"{fmt(row['ratio_vs_rho'])} | {row['complete']} |"
+            f"{fmt(row['ratio_vs_walk_partial'])} | {fmt(row['ratio_vs_rho'])} | {row['complete']} |"
         )
     args.out.with_suffix(".md").write_text("\n".join(lines) + "\n")
     print(json.dumps({"decision": decision, "relation_fits": relation_fits, "la_fits": la_fits}, indent=2))
