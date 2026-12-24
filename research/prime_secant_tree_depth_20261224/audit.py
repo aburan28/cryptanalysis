@@ -27,11 +27,13 @@ def independent_add(P, Q, a, p):
 
 def audit(summary_path, raw_path):
     summary = json.load(open(summary_path, encoding='utf-8'))
+    heldouts = {c['p']: tuple(c['heldout_target']) for c in summary['curves']}
     counts = defaultdict(lambda: [0, 0])
     positives = set()
     with gzip.open(raw_path, 'rt', encoding='utf-8') as stream:
         for line in stream:
             row = json.loads(line)
+            assert tuple(row['target']) != heldouts[row['p']]
             key = row['p'], row['depth']
             counts[key][0] += 1
             counts[key][1] += int(row['closed'])
