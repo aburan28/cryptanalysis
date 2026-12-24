@@ -36,7 +36,8 @@
   <rect x="955" y="110" width="210" height="110" class="box"/>
   <text x="1060" y="140" text-anchor="middle" class="head">Exact certificate</text>
   <text x="975" y="168" class="text">all r images + orbit</text>
-  <text x="975" y="193" class="small">[orbit]G=P replay</text>
+  <text x="975" y="193" class="small">[orbit]G=P cross-check</text>
+  <text x="975" y="211" class="small">linear storage; public log table</text>
 
   <path d="M275 165 H345" class="arrow"/>
   <path d="M595 165 H665" class="arrow"/>
@@ -61,7 +62,7 @@
 
   <rect x="195" y="550" width="810" height="125" class="decision"/>
   <text x="600" y="582" text-anchor="middle" class="head">Escalation gate</text>
-  <text x="600" y="615" text-anchor="middle" class="text">exact action + all recoveries + all null rejections + independent replay</text>
+  <text x="600" y="615" text-anchor="middle" class="text">exact action + all recoveries + nulls + deterministic reproduction</text>
   <text x="600" y="646" text-anchor="middle" class="head">and charged_total² &lt; r</text>
 
   <path d="M300 475 V545" class="arrow"/>

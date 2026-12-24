@@ -8,28 +8,32 @@ Can exact translation by `G` on functions of `E(F_p)` use coordinate structure t
 
 A candidate matters only if its complete on-the-fly construction, exact certificate, target eigencomponent evaluation, scalar extraction, and coordinate verification satisfy `charged_total^2 < r`. Full `r x r` materialization is a charged control. Generic cyclic Fourier diagonalization is also a control and is not presented as a new solver. The protocol and seeds were committed before any panel run:
 
-- `PROTOCOL.json`, including one dated pre-outcome accounting amendment; SHA-256 \seqsplit{37b6101fa21d9c446fdd381216e03a169905e929c0f89cb07dab82ec988c77ca}.
+- `PROTOCOL.json`, including one dated pre-outcome accounting amendment; SHA-256 \seqsplit{261987c4a8251243820a4c7973f5cfdb9dc7e1f792a2154e685404a6befb96dd}.
 - `SEEDS.json`; SHA-256 \seqsplit{09ffb3dbcbcdfd0e31867030145e71400fd2e61f1c1f02c4863683609e7d33e6}.
 - Public toys: `y^2=x^3+2` over `F_211`, `r=199`, `G=(4,53)`; and `y^2=x^3+3x+6` over `F_10007`, `r=10039`, `G=(5,4270)`.
 - Evaluator custody: fixture scalars construct `Q` and compare expected outcomes. `PublicInstance` exposes only the curve, generator, target coordinates, and subgroup order. The small control evaluates every nonzero scalar; the large curve uses four frozen streams.
-- Exact nulls: every target checks `d+1 mod r`; two seeded Fisher-Yates permutations must fail the translation certificate and refuse spectral extraction.
+- Exact nulls: every target checks nonzero `d+1 mod r`; two seeded Fisher-Yates permutations are passed to a fallible extraction interface that recomputes translation-by-G and must return an error before spectral extraction.
 
 ## Implementations tested
 
-1. **Coordinate on-the-fly action.** Store `E` and `G`, evaluate `P+G` with the suite's exact affine group law, and locate images in the coordinate basis by binary search. The exact certificate checks every basis point, uniqueness, the repeated-addition orbit, and an independent `[orbit]G=P` scalar-multiplication replay.
+1. **Coordinate on-the-fly action.** The group-law rule takes `E,G`; the complete certified representation also retains the full `r`-point coordinate basis, `r` image indices, and an `r`-entry public orbit/log table, with a transient orbit hash map. Storage is linear in `r`. The exact certificate checks every basis point, uniqueness, the repeated-addition orbit, and an `[orbit]G=P` scalar-multiplication cross-check.
 2. **Exact low-rank screen.** At `r=199` only, materialize all `39,601` entries and compute exact rank over `F_211`. Rank at most eight was required to retain this representation. Dense writes, zero tests, arithmetic, setup, and the action certificate are charged.
-3. **Algebraic spectral control.** For prime `ell=k*r+1`, choose an exact primitive `r`-th root `zeta`. The first character coefficient of `delta_Q` is `zeta^d`. Direct evaluation scans the entire coordinate basis. Exact multiplicative BSGS extracts `d`, and `[d]G=Q` is the only acceptance certificate. This is generic diagonalization plus generic DLP, fully charged and never promoted as a coordinate solver.
+3. **Algebraic spectral control.** For prime `ell=k*r+1`, choose an exact primitive `r`-th root `zeta`. The first character coefficient of `delta_Q` is `zeta^d`. Direct evaluation scans the entire coordinate basis. The component cross-check reads the target's public orbit-table entry, which directly exposes `d` before BSGS; thus the implementation demonstrates no coordinate-specific extractor. Exact multiplicative BSGS still extracts `d` from the spectral component, and `[d]G=Q` is the acceptance certificate. This is generic diagonalization plus generic DLP with fully disclosed table setup.
 
 ## Outcome
 
-The accepted panel ran at source commit `b209f42095` with `ca-icx` SHA-256 \seqsplit{479f043238b1002401d8fe7998efc3d670203f50362e37c13ff39da3a967c908}. It returned `KILL_FULL_RANK_AND_FULL_COST`.
+The pre-review panel ran at source commit `b209f42095` with `ca-icx` SHA-256 \seqsplit{479f043238b1002401d8fe7998efc3d670203f50362e37c13ff39da3a967c908}. It returned `KILL_FULL_RANK_AND_FULL_COST`, but its `work_squared` fields incorrectly serialized `total`; those fields are superseded by the corrected evidence below.
+
+The corrected panel ran at source commit `245928d511` with `ca-icx` SHA-256 \seqsplit{2c2be9881837d0f5cf7af3586846dfbe6dd2310195dd2b8478ef36a4ade6f876}. It returned `KILL_FULL_RANK_AND_FULL_COST`; every one of the 202 `work_squared` fields equals `charged_total * charged_total`. Examples are `11113 -> 123498769`, `11182 -> 125037124`, and `893472 -> 798292214784`. `[pcc:unverified]`
 
 `certified_sub_rho_construction_recovery = false`. `[pcc:unverified]`
 
 | Exact quantity | `toy-199` | `toy-10039` |
 | --- | ---: | ---: |
 | Coordinate basis / subgroup order | 199 | 10,039 |
-| Points stored by the on-the-fly action (`E,G`) | 2 | 2 |
+| Group-law rule inputs (`E,G`) | 2 | 2 |
+| Complete certificate storage | linear: full basis, images, orbit/log table | linear: full basis, images, orbit/log table |
+| Public orbit/log-table entries | 199 | 10,039 |
 | Dense entries avoided by on-the-fly evaluation | 39,601 | 100,781,521 |
 | Exact full-basis action-certificate work | 8,290 | 673,391 |
 | Dense control entries / exact rank | 39,601 / 199 | not allocated |
@@ -41,13 +45,15 @@ The accepted panel ran at source commit `b209f42095` with `ca-icx` SHA-256 \seqs
 | Minimum work divided by `floor(sqrt(r))` | 11,113/14 | 893,437/100 |
 | Certified paths with `work^2 < r` | 0 | 0 |
 
-The full translation permutation has rank 199, exceeding the frozen rank-eight screen. The two-point on-the-fly formula is exact but its full action certificate already exceeds the threshold before target extraction. The spectral control recovered every scalar, including large-curve `d = 5464, 8435, 4513, 5507`, through exact `zeta^d` certificates and multiplicative BSGS; its complete charged path remains full-cost. `[pcc:unverified]`
+The full translation permutation has rank 199, exceeding the frozen rank-eight screen. The group-law rule uses only `E,G`, but the complete certificate has linear storage and its full-basis work already exceeds the threshold before target extraction. The spectral control recovered every scalar, including large-curve `d = 5464, 8435, 4513, 5507`. Its component cross-check directly reads the public orbit/log table entry for the target, exposing `d` before BSGS; this is not a coordinate-specific recovery mechanism. Its complete charged path remains full-cost. `[pcc:unverified]`
 
-All 202 wrong-d nulls were nonzero and rejected, with `d=198` wrapping to `1`. Both seeded random permutations failed the exact action certificate and refused spectral extraction. No representation was escalated. `[pcc:unverified]`
+All 202 wrong-d nulls were nonzero and rejected, with `d=198` wrapping to `1`. Both seeded random permutations were passed through the fallible extraction interface, which recomputed translation-by-G and returned an actual error before spectral extraction. No representation was escalated. `[pcc:unverified]`
 
-The separate-process replay rebuilt from public coordinates and matched canonical mathematical JSON exactly: canonical SHA-256 \seqsplit{1c2641bdd86c74e4066e0c291ab55827a868093520d5dedbd0a76ef2be20c6e8}. Raw accepted-file SHA-256 values are \seqsplit{78326cf8e1658d656369093b9ad0b91fa9b029019e201c164a4e107f04189ae7} for `panel.json` and \seqsplit{80b651fdd15a3a7671f45d12002a2fee6471bc92cde624e84dbdabdf91c750ee} for `replay.json`. `[pcc:unverified]`
+The pre-review separate-process replay rebuilt from public coordinates with the same Rust implementation and matched canonical mathematical JSON exactly: canonical SHA-256 \seqsplit{1c2641bdd86c74e4066e0c291ab55827a868093520d5dedbd0a76ef2be20c6e8}. This is deterministic reproduction, not an independent verifier. Pre-review raw-file SHA-256 values are \seqsplit{78326cf8e1658d656369093b9ad0b91fa9b029019e201c164a4e107f04189ae7} for `panel.json` and \seqsplit{80b651fdd15a3a7671f45d12002a2fee6471bc92cde624e84dbdabdf91c750ee} for `replay.json`. `[pcc:unverified]`
 
-S3 artifact upload failed first for missing remote configuration and then with `NoCredentials`. Durable evidence is instead in Git checkpoint `snapshots/20261224T205357Z-b209f4209535/` at checkpoint commit \seqsplit{a1be32524fb1a85aedf1b139afa38c71a2cd918b}; its nested `untracked.tar.gz` was listed and contains both accepted raw files and the retained invalid first panel/replay. The invalid pair documents the wrong-d wrap defect and is not outcome evidence.
+Corrected separate-process replay used the same Rust implementation and matched canonical mathematical JSON SHA-256 \seqsplit{5be94d77647412b6342697c70d057244c9a04cfcf515febf2e74f808538348a2}. Its output explicitly records `same_implementation_deterministic_reproduction=true` and `independent_verifier=false`. Corrected raw-file SHA-256 values are \seqsplit{4273e502ba4f9c56cacc9559ee9d4231349d205d89d7def885221c69a6e0e5c5} for `panel.corrected.json` and \seqsplit{0717beda47d0891aae109ba384d73d958b56201fa5f726add227d2b973c3d89d} for `replay.corrected.json`. `[pcc:unverified]`
+
+S3 artifact upload failed first for missing remote configuration and then with `NoCredentials`. Durable evidence is instead in Git checkpoint `snapshots/20261224T205357Z-b209f4209535/` at checkpoint commit \seqsplit{a1be32524fb1a85aedf1b139afa38c71a2cd918b}; its nested `untracked.tar.gz` was listed and contains both pre-review raw files and the retained invalid first panel/replay. Corrected checkpoint `20261224T215925Z-245928d51183` at commit `83f0290fa9f23b9fbe6b56acf0d8524a56aeb2ad` was listed after the Git fetch and contains all six raw files: corrected, pre-review, and invalid pairs. The invalid pair documents the wrong-d wrap defect and is not outcome evidence.
 
 ![Exact evaluator, charged controls, nulls, and escalation gate](translation-compression.png)
 
@@ -69,34 +75,35 @@ rm translation-compression.screen.pdf
 
 ## Development and infrastructure history
 
-- The first compile found a moved `points` vector in basis construction; ownership was fixed before tests ran. The first completed release run then rejected the generator because `lift_x` did not produce the declared numeric ordinate order; the basis now sorts explicitly with the same comparator used by binary search, and every ordering comparison is charged. The next run passed action/rank and spectral tests but found a literal mismatch in the small target-rule dispatcher; the full frozen string is now matched exactly. The following run rejected the initial 70-character master seed before producing targets; `SEEDS.json` now records the pre-outcome 256-bit repair and its new hash. The first CLI panel recovered its targets but inspection found that `d=198` used zero as the wrong-d null instead of the frozen nonzero wrap to one; that panel/replay pair is retained as `*.invalid-wrong-d.json`, and the corrected code is being revalidated before the accepted panel.
-- Source audit caught independent scalar replay using a lexicographic index where the orbit index was required, then caught the same distinction in the direct spectral sum. Both were corrected before any panel outcome; superseded builds were cancelled rather than cited as results.
+- The first compile found a moved `points` vector in basis construction; ownership was fixed before tests ran. The first completed release run then rejected the generator because `lift_x` did not produce the declared numeric ordinate order; the basis now sorts explicitly with the same comparator used by binary search, and every ordering comparison is charged. The next run passed action/rank and spectral tests but found a literal mismatch in the small target-rule dispatcher; the full frozen string is now matched exactly. The following run rejected the initial 70-character master seed before producing targets; `SEEDS.json` now records the pre-outcome 256-bit repair and its new hash. The first CLI panel recovered its targets but inspection found that `d=198` emitted `wrong_d=199` (zero modulo `r`) instead of the frozen nonzero representative `1`; that panel/replay pair is retained as `*.invalid-wrong-d.json`, and the subsequently accepted pre-review panel correctly contains `wrong_d=1`.
+- Source audit caught the scalar-multiplication cross-check using a lexicographic index where the orbit index was required, then caught the same distinction in the direct spectral sum. Both were corrected before any panel outcome; superseded builds were cancelled rather than cited as results.
 - Per-target field-table setup, hash/seen-table accesses, primality trials, rank zero tests, and dense writes were added to the pre-outcome accounting amendment.
 - An accidental `cargo fmt --all` with the active formatter touched unrelated files. All unrelated edits were reverted. Changed-file `rustfmt --config skip_children=true --check` passes; the all-suite check still reports pre-existing drift outside this lane.
-- Early release builds hit the 15-minute harness ceiling or were explicitly superseded by the fixes above. Only the final completed test and CLI commands will be cited as verification.
+- Early release builds hit the 15-minute harness ceiling or were explicitly superseded by the fixes above. Only completed test and CLI commands are cited as verification.
+- Independent review found that `work_squared` serialized `total`, that complete certificate storage and direct table recovery were under-disclosed, and that random-permutation spectral refusal and replay independence were asserted without sufficient execution. Source `245928d511` fixes the field with tests, reports linear storage and direct table scalar exposure, executes both permutations through the fallible extractor, and labels replay as same-implementation deterministic reproduction. Corrected evidence was added without overwriting prior raw files.
 
 ## Verification commands and remaining gaps
 
-- `cargo test --release --lib translation_compression`: final corrected source, **4 passed, 0 failed**, 4,593 filtered out; test execution 0.17s after a 4m24s release build.
-- `cargo build --release --bin ca-icx`: final corrected binary built in 2m31s.
-- The actual frozen panel and replay commands below both completed; canonical replay matched exactly.
+- Pre-review `cargo test --release --lib translation_compression`: **4 passed, 0 failed**; review-fix source `245928d511`: again **4 passed, 0 failed**, including direct `work_squared` and fallible-extractor assertions; test execution 0.28s after a 12m16s release build.
+- Review-fix `cargo build --release --bin ca-icx`: corrected binary built in 6m24s.
+- The corrected frozen panel and replay commands below both completed; same-implementation deterministic reproduction matched canonical JSON exactly.
 
 ```sh
 suite/target/release/ca-icx translation-compression \
   --protocol research/translation_compression_20261223/PROTOCOL.json \
   --seeds research/translation_compression_20261223/SEEDS.json \
-  --output research/translation_compression_20261223/evidence/panel.json --json
+  --output research/translation_compression_20261223/evidence/panel.corrected.json --json
 
 suite/target/release/ca-icx translation-compression-replay \
   --protocol research/translation_compression_20261223/PROTOCOL.json \
   --seeds research/translation_compression_20261223/SEEDS.json \
-  --input research/translation_compression_20261223/evidence/panel.json \
-  --output research/translation_compression_20261223/evidence/replay.json --json
+  --input research/translation_compression_20261223/evidence/panel.corrected.json \
+  --output research/translation_compression_20261223/evidence/replay.corrected.json --json
 ```
 
 - `rustfmt --config skip_children=true --check` on the changed Rust files and `git diff --check`: passed.
 - `python3 tools/pcc/pcc.py lint-prose ...` and `python3 tools/prepush_research_gate.py --base origin/main`: passed with zero touched ledger claims.
-- `cargo clippy --release --lib --bin ca-icx --test icx -- -D warnings`: failed on 40 pre-existing diagnostics in unrelated modules; no diagnostic names `translation_compression.rs`. Rust 1.87 clippy also failed on pre-existing diagnostics, including an old-toolchain unknown-lint error. These strict gates remain red and were not weakened.
+- `cargo clippy --release --lib --bin ca-icx --test icx -- -D warnings`: pre-review active-toolchain run failed on 40 unrelated diagnostics; the review-fix run on clippy 0.1.101 failed on 42 unrelated diagnostics. No diagnostic names `translation_compression.rs`. Rust 1.87 clippy also failed on pre-existing diagnostics, including an old-toolchain unknown-lint error. These strict gates remain red and were not weakened.
 - The all-suite `cargo fmt --all --check` reports pre-existing formatting drift outside this diff. Changed-file rustfmt passes.
 
 The remaining mathematical gap is a coordinate-structure candidate whose complete certified recovery satisfies `charged_total^2 < r`. The next discriminating obligation, controls, and unblock conditions are in `problems/translation-compression-full-basis-cost.md`. No matched-rho speedup, asymptotic lower bound, production-curve result, or verified PCC standing is claimed. `[pcc:unverified]`
