@@ -737,3 +737,4 @@ bench-harness default after row re-measurement.
    (table reduction forced at l>=8); a further gain needs an algorithmic change or a
    different solver line, not kernel micro-tuning.
 3. Measure each with bench records; continue iterating (the perpetuity ratchet).
+# id test2 1798084988
