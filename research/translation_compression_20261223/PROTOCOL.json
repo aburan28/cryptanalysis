@@ -7,11 +7,11 @@
     {
       "date": "2026-12-22",
       "reason": "Close accounting gaps found during implementation, before any panel outcome existed",
-      "change": "Count hash-table reads/writes, permutation seen-table writes, primality trials, field setup, and rank zero tests; remove an accidental duplicate curve enumeration. Targets, controls, threshold, and predictions are unchanged."
+      "change": "Count coordinate-order and binary-search comparisons, hash-table reads/writes, permutation seen-table writes, primality trials, field setup, and rank zero tests; remove an accidental duplicate curve enumeration. Sort the coordinate basis explicitly because lift_x does not guarantee ordinate order. Targets, controls, threshold, and predictions are unchanged."
     }
   ],
   "pr": 3416,
-  "seed_manifest_sha256": "30540c4833095dcbf406ddad012e44a1ff9d0f5b164c6f2ea59e961671f51382",
+  "seed_manifest_sha256": "09ffb3dbcbcdfd0e31867030145e71400fd2e61f1c1f02c4863683609e7d33e6",
   "question": "Does exact translation-by-G on the full affine-coordinate delta-function basis admit coordinate-structure compression whose complete construction, certification, target eigencomponent extraction, scalar extraction, and verification cost is strictly below sqrt(r)?",
   "scope": "Two public prime-order short-Weierstrass toy curves. This is an exact operation-count diagnostic, not a timing benchmark or a claim about production curves. [pcc:unverified]",
   "basis": "delta_O followed by delta_(x,y) for every affine E(F_p) point in lexicographic (x,y) order. No scalar-index basis is available to a candidate. T_G delta_P = delta_(P+G).",
@@ -62,7 +62,7 @@
     "random_permutation": "Each frozen Fisher-Yates permutation must be rejected by the exact translation certificate; spectral extraction is refused when that certificate fails."
   },
   "work_accounting": {
-    "unit": "one affine group addition, scalar-multiplication group operation, coordinate-basis evaluation, binary-search comparison, field multiplication/division or primality trial in exact arithmetic, rank zero test, dense table write, or hash/seen-table read/write",
+    "unit": "one affine group addition, scalar-multiplication group operation, coordinate-basis evaluation, coordinate-order/binary-search comparison, field multiplication/division or primality trial in exact arithmetic, rank zero test, dense table write, or hash/seen-table read/write",
     "charged_total": "all curve enumeration/setup, on-the-fly construction, exact certificates, dense controls, eigencomponent evaluation, scalar extraction, and final [d]G=Q verification; report separate counters as well as their sum",
     "threshold": "For each curve and complete recovery path, escalation requires charged_total^2 < r (strict integer form of charged_total < sqrt(r)). A constant-size formula with r required evaluations does not qualify. Dense r by r materialization is control-only and can never qualify.",
     "rho_comparison": "Report charged_total / floor(sqrt(r)) as a scale diagnostic. No measured Pollard-rho wall-time or speedup claim is made."

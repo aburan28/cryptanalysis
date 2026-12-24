@@ -1,9 +1,16 @@
 {
   "schema": "translation-compression.seeds/v1",
   "study_id": "translation-compression-20261223",
-  "master_seed_hex": "2026122300000000000000000000000000000000000000000000000000000000000010",
+  "master_seed_hex": "0b8b7bc5d344e54d2f2bb88f41d69255e0fb3a239fc790f08d02a1d796503cc9",
   "seed_width_bits": 256,
   "encoding": "lowercase hexadecimal, most-significant byte first",
+  "pre_outcome_repairs": [
+    {
+      "date": "2026-12-23",
+      "reason": "The initial manifest contained 70 hexadecimal characters despite declaring a 256-bit seed; focused tests rejected it before any panel outcome",
+      "change": "Replaced the invalid master seed with SHA-256(UTF-8('translation-compression-20261223/master-seed-repair-1') || 0x0a), exactly 64 hexadecimal characters. All logical streams and derivations remain unchanged; no prior target outcomes exist."
+    }
+  ],
   "child_derivation": "SHA-256(UTF-8('translation-compression-20261223/v1') || 0x00 || UTF-8(logical_stream_name) || 0x00 || UTF-8(master_seed_hex)); interpret bytes 0..8 as big-endian u64",
   "prng": {
     "name": "Rng64 xorshift64star",

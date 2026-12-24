@@ -53,7 +53,7 @@ impl Work {
             + self.hash_table_lookups
     }
 
-    fn add_assign(&mut self, other: &Work) {
+    fn accumulate(&mut self, other: &Work) {
         self.basis_evaluations += other.basis_evaluations;
         self.group_additions += other.group_additions;
         self.scalar_multiplication_group_operations += other.scalar_multiplication_group_operations;
@@ -92,14 +92,16 @@ impl CoordinateBasis {
         points.push(Pt::Inf);
         points.extend(curve.affine_points());
         let basis_evaluations = points_len_as_work(&points);
-        (
-            Self { points },
-            Work {
-                basis_evaluations,
-                field_operations: curve.f.q + primality_trial_work(curve.f.q),
-                ..Work::default()
-            },
-        )
+        let mut work = Work {
+            basis_evaluations,
+            field_operations: curve.f.q + primality_trial_work(curve.f.q),
+            ..Work::default()
+        };
+        points.sort_by(|a, b| {
+            work.binary_search_comparisons += 1;
+            compare_points(*a, *b)
+        });
+        (Self { points }, work)
     }
 
     fn locate(&self, point: Pt, work: &mut Work) -> Option<usize> {
@@ -172,12 +174,12 @@ fn is_prime(n: u64) -> bool {
     if n < 2 {
         return false;
     }
-    if n % 2 == 0 {
+    if n.is_multiple_of(2) {
         return n == 2;
     }
     let mut d = 3u64;
     while d as u128 * d as u128 <= n as u128 {
-        if n % d == 0 {
+        if n.is_multiple_of(d) {
             return false;
         }
         d += 2;
@@ -189,14 +191,14 @@ fn primality_trial_work(n: u64) -> u64 {
     if n < 2 {
         return 0;
     }
-    if n % 2 == 0 {
+    if n.is_multiple_of(2) {
         return 1;
     }
     let mut trials = 1u64;
     let mut d = 3u64;
     while d as u128 * d as u128 <= n as u128 {
         trials += 1;
-        if n % d == 0 {
+        if n.is_multiple_of(d) {
             break;
         }
         d += 2;
@@ -278,12 +280,12 @@ fn certify_translation(instance: &PublicInstance) -> Result<ActionCertificate, S
         let Some(&orbit) = orbit_position.get(&point) else {
             return Err("coordinate point is absent from the G-orbit".into());
         };
-        if instance.curve.mul(instance.generator, i as u64) != point {
+        if instance.curve.mul(instance.generator, orbit as u64) != point {
             return Err(format!(
                 "independent scalar replay failed at basis index {i}"
             ));
         }
-        work.scalar_multiplication_group_operations += scalar_multiplication_work(i as u64);
+        work.scalar_multiplication_group_operations += scalar_multiplication_work(orbit as u64);
         let replay_image = instance.curve.add(point, instance.generator);
         let Some(replay_index) = basis.locate(replay_image, &mut work) else {
             return Err(format!("translation replay left the basis at index {i}"));
@@ -393,7 +395,7 @@ fn spectral_field(r: u64) -> Result<SpectralField, String> {
             .checked_mul(r)
             .and_then(|value| value.checked_add(1))
             .ok_or_else(|| "spectral modulus search overflow".to_string())?;
-        if candidate >= 5 && candidate % 2 == 1 {
+        if candidate >= 5 && !candidate.is_multiple_of(2) {
             work.field_operations += primality_trial_work(candidate);
             if is_prime(candidate) {
                 break candidate;
@@ -473,25 +475,28 @@ fn extract_target(instance: &PublicInstance, action: &ActionCertificate) -> Resu
     let r = instance.subgroup_order;
     let spectral = spectral_field(r)?;
     let mut work = action.work.clone();
-    work.add_assign(&spectral.setup_work);
+    work.field_operations += instance.curve.f.q + primality_trial_work(instance.curve.f.q);
+    work.accumulate(&spectral.setup_work);
 
     let target_basis_index = action
         .basis
         .locate(instance.target, &mut work)
         .ok_or("target left the coordinate basis")?;
-    let mut character = spectral.field.one();
-    let mut component = None;
+    let mut component = spectral.field.zero();
     for (i, &point) in action.basis.points.iter().enumerate() {
-        if point == instance.target {
-            component = Some(character);
-        }
-        character = spectral.field.mul(character, spectral.zeta);
-        work.field_operations += 1;
-        if i + 1 == r as usize && component.is_none() {
-            return Err("direct spectral sum missed the target".into());
-        }
+        let character = spectral
+            .field
+            .pow(spectral.zeta, action.orbit_indices[i] as u64);
+        work.field_operations += field_power_work(action.orbit_indices[i] as u64);
+        let basis_value = if point == instance.target {
+            spectral.field.one()
+        } else {
+            spectral.field.zero()
+        };
+        let term = spectral.field.mul(basis_value, character);
+        component = spectral.field.add(component, term);
+        work.field_operations += 2;
     }
-    let component = component.unwrap();
     let target_orbit = action.orbit_indices[target_basis_index] as u64;
     let independent_component = spectral.field.pow(spectral.zeta, target_orbit);
     work.field_operations += field_power_work(target_orbit);
@@ -499,7 +504,7 @@ fn extract_target(instance: &PublicInstance, action: &ActionCertificate) -> Resu
         return Err("spectral component replay mismatch".into());
     }
     let (recovered, bsgs_work) = multiplicative_bsgs(&spectral, component, r)?;
-    work.add_assign(&bsgs_work);
+    work.accumulate(&bsgs_work);
     if recovered == 0 {
         return Err("extractor returned the excluded zero scalar".into());
     }
@@ -643,7 +648,7 @@ fn run_curve_panel(spec: &CurveSpec, seeds: &Value) -> Result<Value, String> {
     let r = spec.r;
 
     let mut targets = Vec::new();
-    if spec.targets == "every nonzero d from 1 through 198" {
+    if spec.targets == "every nonzero d from 1 through 198, generated by the evaluator" {
         for expected in 1..r {
             targets.push((expected, probe.curve.mul(generator, expected)));
         }
@@ -755,6 +760,7 @@ fn run_curve_panel(spec: &CurveSpec, seeds: &Value) -> Result<Value, String> {
     }))
 }
 
+#[cfg(test)]
 fn run_panel(protocol: &Value, seeds: &Value, seed_bytes: &[u8]) -> Result<Value, String> {
     run_panel_with_binding(protocol, seeds, &[], seed_bytes)
 }
@@ -944,7 +950,7 @@ mod tests {
         }
         for r in [199, 10039] {
             let spectral = spectral_field(r).unwrap();
-            assert_eq!((spectral.modulus - 1) % r, 0);
+            assert!((spectral.modulus - 1).is_multiple_of(r));
             assert_ne!(spectral.zeta, spectral.field.one());
             assert_eq!(spectral.field.pow(spectral.zeta, r), spectral.field.one());
         }
