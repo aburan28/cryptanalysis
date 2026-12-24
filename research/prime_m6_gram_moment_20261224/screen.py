@@ -341,9 +341,9 @@ def development(p, a, b, r, out):
             'useful': useful, 'p_true': positive/eligible,
             'p_useful': useful/eligible, 'mean_score_fp_ops': score_ops/eligible,
             'n_relations': len(base), 'perfect_selector_floor_fp_ops':
-                len(base)*score_ops/positive if positive else None,
+                setup_cost['fp_ops'] + len(base)*score_ops/positive if positive else None,
             'observed_useful_floor_fp_ops':
-                len(base)*score_ops/useful if useful else None,
+                setup_cost['fp_ops'] + len(base)*score_ops/useful if useful else None,
             'false_negative': false_negative, 'false_positive': false_positive,
             'score_collision': collision, 'direct_minor_audits': audits}
 
