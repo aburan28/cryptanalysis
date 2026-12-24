@@ -656,6 +656,7 @@ fn recover_actual_with_response(
     row.finish()
 }
 
+#[cfg(test)]
 fn recover_actual(
     instance: &ToyInstance,
     target: PublicPoint,
