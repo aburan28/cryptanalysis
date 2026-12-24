@@ -1,5 +1,6 @@
 """Directed correctness controls for the toy doubling-orbit screen."""
 import unittest
+from unittest.mock import patch
 from screen import O, Ops, base_setup, count_points, select_target, support, trial
 
 
@@ -41,6 +42,35 @@ class DoublingOrbitControls(unittest.TestCase):
         Q=Ops(p).scalar(G,2,a)
         with self.assertRaises(AssertionError):
             trial(Ops(p),Ops(r),G,Q,a,r,base,2,0,0)
+
+    def test_repeated_base_scalar_and_coincident_target_rejected(self):
+        class FixedDraws:
+            def __init__(self): self.values=iter((0,1,1,2,3,4,5,6,7,8,9,10))
+            def randrange(self,n): return next(self.values)
+        with patch('screen.random.Random',return_value=FixedDraws()):
+            _,base,_,_,rejected=base_setup(1031,2,2,971)
+        self.assertEqual(rejected,2)
+        Q0,_,_=select_target(1031,2,2,{})
+        Q1,_,rejected_target=select_target(1031,2,2,{Q0:1})
+        self.assertNotEqual(Q0,Q1)
+        self.assertGreaterEqual(rejected_target,1)
+
+    def test_forced_hash_collision_keeps_full_point_identity(self):
+        class CollidingPoint(tuple):
+            def __hash__(self): return 7
+        class CollisionMapping:
+            def __init__(self,entries):
+                self.data={CollidingPoint(P):s for P,s in entries}
+            def __contains__(self,P): return CollidingPoint(P) in self.data
+            def __getitem__(self,P): return self.data[CollidingPoint(P)]
+        p,a,r=1031,2,971
+        G,_,_,_,_=base_setup(p,a,2,r)
+        Q=Ops(p).scalar(G,2,a)
+        neg_Q=(Q[0],(-Q[1])%p)
+        mapping=CollisionMapping(((Q,2),(neg_Q,r-2)))
+        self.assertEqual(len(mapping.data),2)
+        self.assertEqual(trial(Ops(p),Ops(r),G,Q,a,r,mapping,1,0,1)['log'],2)
+        self.assertEqual(mapping[neg_Q],r-2)
 
     def test_exact_support_by_full_group_enumeration(self):
         p,a,r=1031,2,971
