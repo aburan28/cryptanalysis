@@ -1,7 +1,7 @@
 # Diagonal gcd mechanism for the unequal-degree `N=8` fractions
 
-- **Date:** 2026-12-22; local valuation argument added 2026-12-23
-- **Status:** generic exponent template has a local Gorenstein/CRT argument; replacement factors are replay-validated at `N=8`
+- **Date:** 2026-12-22; local valuation argument added 2026-12-23; replacement derivation added 2026-12-24
+- **Status:** generic exponent template and the main `N=8` replacement factors have local derivations; the secondary zero-root factor at `a=1` remains replay-validated
 - **Scope:** determinant/top-cofactor gcd of toy Chebyshev quotients; no PCC, deployed-curve, or cube-root claim
 - **Source:** `suite/examples/aux_torus_diagonal_gcd_replay.rs`
 - **Source SHA-256:** `15a02fc3ceb84cd718896628fb37178eafc4d8731a4723c9c9f1ced5e59d9a84`
@@ -119,19 +119,120 @@ L_u:  b + u*(u^2+a) = 0,
 
 the diagonal factor `F_uu(x)=A(u)x+B(u)` becomes the constant `B(u)`.  The gcd
 does not merely lose that factor; it gains a small replacement factor.  These
-factors are the exceptional leading-coefficient layer of the local expansion
-above.  They are currently replay-validated at `N=8`; deriving them directly
-from the same local inverse coefficients is the next proof step.
+factors are the exceptional higher-order layer of the local expansion above.
+
+### Split-factor lemma
+
+Write
+
+```text
+Q(u) = u^3 + a*u + b.
+```
+
+For arbitrary roots `u,v`, the `x`-discriminant of the off-diagonal value is
+
+```text
+disc_x(F_uv) = 16*Q(u)*Q(v).
+```
+
+Consequently, on the line `L_u`, every off-diagonal value `F_uv` is a square:
+
+```text
+F_uv(x) = c_uv * ell_uv(x)^2.
+```
+
+More explicitly, write
+
+```text
+F_uv = (u-v)^2*x^2 - 2*E*x + C,
+E = (u+v)*(u*v+a)+2*b,
+rho = E/(u-v)^2.
+```
+
+On `L_u` one has `F_uv=(u-v)^2*(x-rho)^2`, and direct substitution gives
+
+```text
+(d/dv S3)(u,v,rho) = 0.
+```
+
+Thus
+
+```text
+S_v := (d/dv S3)(u,v,x) = kappa_uv * ell_uv(x)
+```
+
+is divisible by the same split factor.
+
+Only double roots contribute to the replacement.  If `m_v=1` and `u` is the
+double root on the line, the relevant derivative is instead
+
+```text
+(d/du S3)(u,v,rho)
+  = 4*(a+3*u^2)*(a+u^2+u*v+v^2)/(u-v),
+```
+
+which is generically nonzero, so it is not divisible by `ell_uv`.  If both
+roots are simple, the top local functional has no derivative coefficient to
+amplify.
+
+### Higher-order pole change
+
+For a simple-double pair `(u,v)`, with `m_u=1` and `m_v=2`, the top local
+coefficient is
+
+```text
+[s] S^-1 = -S_v/F_uv^2 + O(F_uv^-1).
+```
+
+Generically, after splitting `F_uv=c_uv*ell_uv^2`, this would have pole order
+4 in `ell_uv`.  On `L_u`, the divisibility `S_v=kappa_uv*ell_uv` lowers it to
+order 3.  The determinant has `ell_uv`-valuation
+`2*(2*m_u*m_v)=8`, so the cofactor valuation rises from 4 to 5, and the gcd
+gains one factor `ell_uv`.
+
+For a double-double pair `(u,v)`, the top local coefficient is
+
+```text
+[t*s] S^-1 =
+    S_t*S_v/F_uv^3 - S_tv/F_uv^2 + O(F_uv^-2).
+```
+
+Generically after splitting, the first pole would have order 6 in `ell_uv`.
+On `L_u`, `S_v` contributes one factor `ell_uv`, so the leading pole has
+order 5.  The determinant has `ell_uv`-valuation 16, so the cofactor
+valuation rises from 10 to 11, and the gcd again gains one factor `ell_uv`.
+
+Therefore, away from secondary exceptional intersections and assuming the
+split factors are pairwise coprime, the replacement on `L_u` is
+
+```text
+R_u(x) = prod_{v in D_8, v != u} ell_uv(x),
+D_8 = {0, r, -r},   2*r^2 = 1,
+```
+
+up to a nonzero scalar.  This is the local inverse-coefficient derivation of
+the replayed replacement polynomials.
 
 ### Endpoint roots `u=±1`
 
-The replay validates
+Let `epsilon=u=±1`, so `b=-epsilon*(a+1)`.  The three contributing split
+factors come from the double roots `0,r,-r`:
 
 ```text
-R_u(x) = (x-(b-u)) * (x^2 + u*(4a+10)*x + (2*a^2+8*a+7)).
+F_epsilon,0 = (x + epsilon*(a+2))^2,
+prod_{delta=±1} ell_epsilon,delta*r
+  = x^2 + epsilon*(4a+10)*x + (2*a^2+8*a+7),
 ```
 
-Thus the generic gcd gains net degree 3, while determinant and cofactor each
+where the second equality is up to a nonzero scalar and follows by expanding
+the square factorizations of `F_epsilon,±r`.  Hence
+
+```text
+R_u(x) = (x-(b-u)) * (x^2 + u*(4a+10)*x + (2*a^2+8*a+7)),
+```
+
+because `x-(b-u)=x+u*(a+2)`.  Thus the generic gcd gains net degree 3, while
+determinant and cofactor each
 drop one degree:
 
 ```text
@@ -143,13 +244,23 @@ q_top:   55/55 -> 51/51.
 
 ### Interior double roots `u=±r`
 
-Let `v=-u` be the other double interior root.  The replay validates
+Let `v=-u` be the other double interior root.  Here `u^2=1/2` and
+`b=-u*(a+1/2)`.  The two contributing factorizations are
 
 ```text
-R_u(x) = (x-b) * (v*x - (a+1)).
+F_u,0  = (1/2)*(x + 2*u*(a+1))^2,
+F_u,-u = 2*(x + u*(a+1/2))^2.
 ```
 
-The degree-1 diagonal factor is replaced by this degree-2 factor.  The root
+Therefore
+
+```text
+R_u(x) = (x-b) * (v*x - (a+1))
+       = -u*(x + u*(a+1/2))*(x + 2*u*(a+1)),
+```
+
+up to the displayed nonzero scalar, because `1/u=2*u`.  The degree-1 diagonal
+factor is replaced by this degree-2 factor.  The root
 multiplicity also gives different determinant and cofactor drops:
 
 ```text
@@ -164,14 +275,21 @@ in the previous quotient-inverse replay.
 
 ### Zero double root `u=0`
 
-Here the line is `b=0`, and `F_00(x)=a^2` is already constant.  The replay
-validates the replacement
+Here the line is `b=0`, and `F_00(x)=a^2` is already constant.  The two
+contributing factorizations are
 
 ```text
-R_0(x) = x^2 - 2*a^2
+F_0,r  = (1/2)*(x - 2*a*r)^2,
+F_0,-r = (1/2)*(x + 2*a*r)^2.
 ```
 
-for the tested nonspecial values of `a`, giving
+The replacement is therefore
+
+```text
+R_0(x) = (x-2*a*r)*(x+2*a*r) = x^2 - 2*a^2,
+```
+
+for the nonspecial single-line case, giving
 
 ```text
 Delta: 114 -> 110,
@@ -181,7 +299,17 @@ q_top:   55/55 -> 52/50.
 ```
 
 For the special case `a=1`, the replay finds the enlarged replacement
-`x^2*(x^2-2)`, giving `G`-degree 62 and the reduced fraction `50/48`.
+`x^2*(x^2-2)`, giving `G`-degree 62 and the reduced fraction `50/48`.  The
+extra `x^2` is a secondary endpoint-diagonal collision, since
+
+```text
+F_1,1(x) = -8*x,
+F_-1,-1(x) = 8*x
+```
+
+at `(a,b)=(1,0)`.  It is not generated by the double-root split-factor lemma
+above; keep it replay-validated rather than promoted to the proved template.
+Overlapping-line cases need separate treatment.
 
 ## Verification record
 
@@ -195,19 +323,28 @@ cargo +1.88.0 check --example aux_torus_diagonal_gcd_replay
 
 The replay checks the generic template and all stable replacement cases over
 `p=191`; it rechecks the interior and endpoint replacements over `p=239`.
-Known small-modulus extra cancellations, such as the previously noted off-line
-degree drops, are excluded rather than promoted to a stable family.
+The discriminant, derivative-vanishing, endpoint-product, interior-product,
+and zero-root-product identities added on 2026-12-24 were also rechecked
+symbolically.  Known small-modulus extra cancellations, such as the previously
+noted off-line degree drops, are excluded rather than promoted to a stable
+family.
 
 ## Consequence
 
 The generic gcd exponent template now follows from a local Gorenstein/CRT
-valuation argument, not only from interpolation.  The unequal `52/50` degrees
-are explained by the determinant dropping four degrees, the cofactor dropping
-two, and the gcd gaining one degree on interior double-root lines.  The explicit
-replacement factors give a replay-validated local explanation for all stable
-`N=8` degree tables tested so far.
+valuation argument, not only from interpolation.  The main `N=8` replacement
+polynomials also follow from the next layer of the same local expansion: the
+root line makes each contributing off-diagonal `F_uv` a square, while the
+relevant first derivative is divisible by its split factor, raising the top
+cofactor valuation by exactly one for each contributing double root.
+
+The unequal `52/50` degrees are explained by the determinant dropping four
+degrees, the cofactor dropping two, and the gcd gaining one degree on interior
+double-root lines.  The explicit endpoint, interior, and nonspecial zero-root
+replacements now have a local derivation matching the Rust replay.
 
 This still does not prove the replacement factors for general `N`, an
 `O(r^(1/3))` single-target algorithm, or an auxiliary-torus impossibility
-result.  The next discriminating proof obligation is to derive the replacement
-polynomials from the higher-order terms of the same local inverse expansion.
+result.  The next discriminating proof obligation is the secondary `a=1`
+endpoint-diagonal collision that adds `x^2` to the zero-root replacement,
+followed by a general-`N` statement and rank-profile generator replay.
