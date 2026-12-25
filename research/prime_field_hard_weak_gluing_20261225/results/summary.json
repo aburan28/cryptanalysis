@@ -1,0 +1,63 @@
+{
+  "study_id": "PRIME-HARD-WEAK-GLUING-20261225",
+  "experiment_id": "EXP-HARD-WEAK-GLUING-001",
+  "total_wall_s": 3.8492,
+  "panel1": {
+    "total_pairs": 28,
+    "ss_pairs": 14,
+    "anom_pairs": 14,
+    "smooth_pass": 28,
+    "hom_trials": 2800,
+    "hom_pass": 2800,
+    "dual_pass": 2800,
+    "anom_rational_2torsion_obstruction_checked": 14,
+    "anom_rational_2torsion_obstruction_confirmed": 14
+  },
+  "panel2": {
+    "total_samples": 1400,
+    "aux_1query_recoveries": 1400,
+    "hard_ell2_zero_count": 1400,
+    "max_linear_combo_mi_bits": 0.000000,
+    "lift_ambiguity_mean_distinct_frac": 1.0000
+  },
+  "panel3": {
+    "total_samples": 2800,
+    "mov_control_recoveries": 2800,
+    "hard_annihilation_exact": 2800,
+    "product_decomp_exact": 2800,
+    "shared_2torsion_trivial": 224,
+    "shared_2torsion_total": 224
+  },
+  "panel4_conservation": {
+    "total_smooth_divisors": 156800,
+    "forward_conservation_ok": 974,
+    "forward_conservation_violations": 0,
+    "anom_direct_hits": 419,
+    "anom_free_r_aux_hits": 419,
+    "anom_two_way_exact": 419,
+    "anom_hit_rate_ratio": 1.000000,
+    "ss_direct_hits": 555,
+    "ss_free_r_aux_hits": 555,
+    "ss_hit_rate_ratio": 1.000000
+  },
+  "panel4_e2e": {
+    "total_solves": 224,
+    "rho_verified": 224,
+    "coset_verified": 224,
+    "rho_total_ops": 85748,
+    "coset_total_ops": 444678,
+    "ops_ratio_coset_over_rho": 5.1859,
+    "rho_total_fmuls": 994548,
+    "coset_total_fmuls": 10564620,
+    "fmuls_ratio_coset_over_rho": 10.6225,
+    "wall_ratio_coset_over_rho": 9.8472,
+    "rho_alpha_ops": 0.5534,
+    "coset_alpha_ops": 0.6401,
+    "rho_alpha_fmuls": 0.5255,
+    "coset_alpha_fmuls": 0.4844,
+    "rho_ops30": 167927.35,
+    "coset_ops30": 2164505.22,
+    "rho_fmuls30": 1447914.33,
+    "coset_fmuls30": 9860452.86
+  }
+}
