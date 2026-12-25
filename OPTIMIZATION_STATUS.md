@@ -909,6 +909,53 @@ algorithm, answer, S and verified replay unchanged). Ratchet: the
 in-memory IC pipeline is ~97.4% fewer instructions per run than increment
 2 at the profiled size.
 
+## Increment 18 (2026-12-20): batch the factor-base construction's inversions (PR #3122, stacked on increment 17 / PR #3120)
+
+**Question:** the inversion census (increment 13) attributed 4095 of the
+run's inversions to factor-base construction: `binary_affine_subspace_factor_base`
+calls `points_with_x(x)` per subspace abscissa, and each call does one
+chain field inversion (~780 instructions ≈ 3.2M ≈ 1.6% of the run). The
+subspace abscissae are known ahead — the inversions can be batched.
+
+**Change:** a new `points_with_x_batch` (one Montgomery `batch_inv` for
+the whole batch instead of a chain inversion per abscissa; identical
+points — the batched inverse is the same field inverse, and `x == 0`
+takes the same inversion-free branch) and the builder enumerates the
+abscissae first, then computes the points from the batched inverses.
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 17 | 197.5M – 197.8M | 1.119e3 | true |
+| **increment 18** | **196.7M – 196.9M (4/5 runs)** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~0.4%** | unchanged | |
+
+One run drew a 200.5M hash-order outlier (the documented run-to-run
+spread); the four tight runs do not overlap increment 17's range. The
+batch's peel multiplications cost more than the saved chain inversions
+saved some of the estimate — the net is small but real and deterministic.
+Degree 13: 29.8M (unchanged). Cumulative from increment 2: ~7.68B →
+~196.8M ≈ **97.4%**.
+
+**Correctness:** a new equivalence test (`points_with_x_batch_matches_the_per_abscissa_method`)
+checks the batch against the per-abscissa method on x = 0, solvable and
+trace-one abscissae, and the rebuilt factor base against the
+per-abscissa enumeration it replaced. 242 ic_framework/cli/ic_boundary
+tests pass; the `KIC_SCAN_SIMD=0` scalar control still recovers the log
+(verified=true, S=1.119e3); clippy-neutral (42 pre-existing `-D
+warnings`, 0 added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `points_with_x_batch`;
+  `binary_affine_subspace_factor_base` batches the inversions; the
+  equivalence test.
+
+**Class:** engineering (instructions fell ~0.4%; the factor base's
+4095 chain inversions become one batched inversion; algorithm, answer, S
+and verified replay unchanged). Ratchet: the in-memory IC pipeline is
+~97.4% fewer instructions per run than increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
