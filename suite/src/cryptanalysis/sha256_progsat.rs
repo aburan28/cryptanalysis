@@ -702,8 +702,42 @@ impl ExternalPropagator for Sha256Propagator {
 // ─────────────────────── solving ─────────────────────────────────────────
 
 /// Solve with CaDiCaL + SHA-256 propagator.
+
+/// Write a solver collision as a `witness/v1` file, the portable format that
+/// `ca-icx sha2-witness` verifies. Closing the loop matters: a search result is
+/// only as good as an independent check of it, and emitting the witness lets
+/// the checker be a different program.
+fn emit_witness(
+    path: &std::path::Path,
+    r: usize,
+    w: &sha256_trail_cnf::Witness,
+    sfs: bool,
+) -> std::io::Result<()> {
+    use super::sha256_witness::{self as wit, Witness as PortableWitness};
+    let cv: Vec<u32> = w
+        .chaining_value
+        .map(|c| c.to_vec())
+        .unwrap_or_else(|| sha256_trail_cnf::IV.to_vec());
+    let m1: Vec<u32> = w.m1.iter().copied().take(16).collect();
+    let m2: Vec<u32> = w.m2.iter().copied().take(16).collect();
+    let (digest, _) = wit::compress(&cv, &m1, r, true);
+    let pw = PortableWitness {
+        rounds: r,
+        cv,
+        m1,
+        m2,
+        digest: Some(digest.to_vec()),
+        note: Some(format!(
+            "ca-icx sha2-prog-sat, R={r}, {} start",
+            if sfs { "semi-free" } else { "standard-IV" }
+        )),
+    };
+    let text = serde_json::to_string_pretty(&pw).expect("witness serialises");
+    std::fs::write(path, text + "\n")
+}
+
 pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, Value) {
-    solve_progsat_opts(r, timeout, seed, None, false, 22, 3, false)
+    solve_progsat_opts(r, timeout, seed, None, false, 22, 3, false, false)
 }
 
 pub fn solve_progsat_opts(
@@ -715,11 +749,18 @@ pub fn solve_progsat_opts(
     phase_trials_log2: u32,
     inject_word: usize,
     spread_delta: bool,
+    sfs: bool,
 ) -> (Outcome, f64, Value) {
     let t0 = Instant::now();
 
-    // Build the instance
-    let spec = TrailSpec::collision(r);
+    // Build the instance. With `sfs` the chaining value becomes eight solver
+    // variables shared by both copies rather than the fixed IV, which is the
+    // semi-free-start model.
+    let mut spec = TrailSpec::collision(r);
+    spec.sfs = sfs;
+    if sfs {
+        eprintln!("[progsat] semi-free-start: the solver chooses the chaining value");
+    }
     let inst = sha256_trail_cnf::build(&spec).expect("valid R");
     let n_vars = inst.cnf.n_vars();
     let n_clauses = inst.cnf.clauses().len();
@@ -879,7 +920,7 @@ pub fn solve_progsat_opts(
     // Phase initialization: for R≥19, try to find a known collision and
     // set variable phases to bias the solver toward it. This doesn't restrict
     // the solution space (unlike pin_diff) — it just guides CDCL's first descent.
-    if r >= 19 && !no_phase_init {
+    if r >= 19 && !no_phase_init && !sfs {
         let phase_t0 = Instant::now();
         // 2^22 trials: enough to reach dist=0 at R=19 (P≈2^-15.8), and to find
         // a good near-collision at R=20 where no full collision is reachable.
@@ -1661,6 +1702,18 @@ pub struct Sha256ProgSatArgs {
     /// makes the R=19 collision conditions cheap.
     #[arg(long)]
     spread_delta: bool,
+
+    /// **Semi-free-start**: the solver also chooses the common chaining value
+    /// instead of starting from the FIPS 180-4 IV. A strictly weaker claim
+    /// than a collision, and the model in which the published round-reduced
+    /// records (40..45 rounds) are stated.
+    #[arg(long)]
+    sfs: bool,
+
+    /// On success, write the collision as a `witness/v1` JSON file that
+    /// `ca-icx sha2-witness` can verify independently.
+    #[arg(long, value_name = "PATH")]
+    emit_witness: Option<std::path::PathBuf>,
 }
 
 pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
@@ -1684,6 +1737,7 @@ pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
             args.phase_trials_log2,
             args.inject_word,
             args.spread_delta,
+            args.sfs,
         )
     };
 
@@ -1691,6 +1745,12 @@ pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
         Outcome::Sat(w) => {
             eprintln!("[progsat] COLLISION FOUND in {dt:.2}s!");
             eprintln!("[progsat] verified: {}", w.verified_independent);
+            if let Some(path) = &args.emit_witness {
+                match emit_witness(path, r, w, args.sfs) {
+                    Ok(()) => eprintln!("[progsat] witness written to {}", path.display()),
+                    Err(e) => eprintln!("[progsat] WARNING: could not write witness: {e}"),
+                }
+            }
             println!("{}", serde_json::to_string_pretty(&json!({
                 "status": "SAT",
                 "r": r,

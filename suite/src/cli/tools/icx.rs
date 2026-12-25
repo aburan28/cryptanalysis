@@ -104,6 +104,10 @@ enum Action {
     /// SHA-256 MILP differential-trail search: find minimum-weight differential characteristics
     /// using mixed-integer linear programming (HiGHS solver).
     Sha2Milp(crate::cryptanalysis::sha256_milp::Sha2MilpArgs),
+
+    /// Verify a round-reduced SHA-256 collision witness (standard-IV or
+    /// semi-free-start) and extract its differential trail.
+    Sha2Witness(crate::cryptanalysis::sha256_witness::Sha2WitnessArgs),
     /// SHA-256 message modification engine: neutral-bit search, sufficient conditions,
     /// and differential collision search for step-reduced SHA-256.
     Sha2MsgMod(crate::cryptanalysis::sha256_msgmod::Sha2MsgModArgs),
@@ -1111,6 +1115,7 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::FpTrailTruth(a)) => prime_fp_trail_truth::run_cli(a),
         Some(Action::Sha2Trail(a)) => crate::cryptanalysis::sha256_trail_cnf::run_cli(a),
         Some(Action::Sha2Milp(a)) => crate::cryptanalysis::sha256_milp::run_cli(a),
+        Some(Action::Sha2Witness(a)) => crate::cryptanalysis::sha256_witness::run_cli(a),
         Some(Action::Sha2MsgMod(a)) => crate::cryptanalysis::sha256_msgmod::run_cli(a),
         #[cfg(feature = "cadical-progsat")]
         Some(Action::Sha2ProgSat(a)) => crate::cryptanalysis::sha256_progsat::run_cli(a),

@@ -300,6 +300,7 @@ pub mod sha256_birthday;
 pub mod sha256_trail_cnf;
 pub mod sha256_milp;
 pub mod sha256_msgmod;
+pub mod sha256_witness;
 #[cfg(feature = "cadical-progsat")]
 pub mod sha256_progsat;
 pub mod shor;
