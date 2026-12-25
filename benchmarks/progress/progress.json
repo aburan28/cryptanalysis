@@ -25,14 +25,19 @@
       "reason": "The raw outputs, entry directory and report PDF are absent. The record is pinned in benchmarks/evidence-loss.json and excluded from comparisons; its report.pdf is a loss note.",
       "record": "benchmarks/records/20261121T2238Z-mitm-coset-filter-ratchet.json",
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
+    },
+    {
+      "reason": "Closed historical evidence retained unchanged. Its cold interval omitted closure enumeration and output certification, and U=7 discovery was unresolved; its 1.401260 value is only the OLS slope of discovery-inclusive lower-bound medians and its cold gate is undecided. Corrected measurements use a separate record and raw paths.",
+      "record": "benchmarks/records/20261223T0030Z-mw-lattice-lift.json",
+      "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261223T0435Z-lossy-doubling-prop-24b-20261223",
-  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
+  "latest_record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 108,
+    "measured": 110,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1747,6 +1752,170 @@
       ],
       "problem": "ecdlp:rho-plain-negmap",
       "unit": "S"
+    },
+    {
+      "better": "neutral",
+      "first": 3.0,
+      "latest": 3.0,
+      "latest_derived": {},
+      "metric": "certificate_counter_witnesses",
+      "points": [
+        {
+          "commit": "648953c81308",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
+          "value": 3.0
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 38.9298474775,
+      "latest": 38.9298474775,
+      "latest_derived": {},
+      "metric": "complete_cold_median_u17",
+      "points": [
+        {
+          "commit": "94ccb34f9988",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 38.9298474775
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.5928754980877462,
+      "latest": 1.5928754980877462,
+      "latest_derived": {},
+      "metric": "complete_cold_slope_bits_per_unknown",
+      "points": [
+        {
+          "commit": "94ccb34f9988",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 2000,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.5924945156122436,
+            1.593410135343845
+          ],
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 1.5928754980877462
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 24.0,
+      "latest": 24.0,
+      "latest_derived": {},
+      "metric": "corrected_invalid_control_rows",
+      "points": [
+        {
+          "commit": "648953c81308",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
+          "value": 24.0
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.8253954896299731,
+      "latest": 0.8253954896299731,
+      "latest_derived": {},
+      "metric": "enumeration_slope_bits_per_unknown",
+      "points": [
+        {
+          "commit": "94ccb34f9988",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 0.8253954896299731
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 14.0,
+      "latest": 14.0,
+      "latest_derived": {},
+      "metric": "output_certificate_operations_per_match",
+      "points": [
+        {
+          "commit": "648953c81308",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
+          "value": 14.0
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.9832860412019693,
+      "latest": 0.9832860412019693,
+      "latest_derived": {},
+      "metric": "solver_slope_bits_per_unknown",
+      "points": [
+        {
+          "commit": "94ccb34f9988",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 0.9832860412019693
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "ratio"
     },
     {
       "better": "neutral",
@@ -11077,152 +11246,6 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
-    },
-    {
-      "better": "neutral",
-      "first": 0.4349,
-      "latest": 0.4349,
-      "latest_derived": {},
-      "metric": "c16_kummer_dedup_vs_with_rep_x_msb4_z",
-      "points": [
-        {
-          "commit": "9f77ab6e7124",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": 65536,
-          "record": "20261223T0435Z-lossy-doubling-prop-24b-20261223",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-RIGIDITY-AND-SPECTRAL-MIXING): 16-bit z=16.9 anomaly reproduced (+16.45 on p=39119, +17.15 on c16 vs +14.74 random bijection) and resolved as with-replacement canonical-y/Kummer oversampling (collapsing to z=+0.43 upon Kummer deduplication); 0/72 multi-step L>=4 pairs exceed z=3.5 at 22 & 24 bits; endpoint-only (G, Q) trellis BP yields 0.000 bits bias (49.67%..50.30%, max z=1.50) and loses 2.75x in ops30 to cyclefree_pollard_rho at 24b, whereas planted 4-bit intermediate hints recover 480/480 (100%) scalars in 4.39 us [pcc:unverified]",
-          "value": 0.4349
-        }
-      ],
-      "problem": "prime-ecdlp-lossy-doubling-propagation",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 134885.81,
-      "latest": 134885.81,
-      "latest_derived": {
-        "value_over_reference": 2.754493
-      },
-      "metric": "c24_endpoint_bp_mitm_mean_ops30",
-      "points": [
-        {
-          "commit": "9f77ab6e7124",
-          "date": "2026-12-23",
-          "derived": {
-            "value_over_reference": 2.754493
-          },
-          "n": 96,
-          "record": "20261223T0435Z-lossy-doubling-prop-24b-20261223",
-          "reference": 48969.38,
-          "reference_kind": "matched_rho",
-          "spread": null,
-          "summary": "Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-RIGIDITY-AND-SPECTRAL-MIXING): 16-bit z=16.9 anomaly reproduced (+16.45 on p=39119, +17.15 on c16 vs +14.74 random bijection) and resolved as with-replacement canonical-y/Kummer oversampling (collapsing to z=+0.43 upon Kummer deduplication); 0/72 multi-step L>=4 pairs exceed z=3.5 at 22 & 24 bits; endpoint-only (G, Q) trellis BP yields 0.000 bits bias (49.67%..50.30%, max z=1.50) and loses 2.75x in ops30 to cyclefree_pollard_rho at 24b, whereas planted 4-bit intermediate hints recover 480/480 (100%) scalars in 4.39 us [pcc:unverified]",
-          "value": 134885.81
-        }
-      ],
-      "problem": "prime-ecdlp-lossy-doubling-propagation",
-      "unit": "fmul"
-    },
-    {
-      "better": "lower",
-      "first": 2563.09,
-      "latest": 2563.09,
-      "latest_derived": {
-        "value_over_reference": 0.052341
-      },
-      "metric": "c24_planted_sidechannel_bp_mean_ops30",
-      "points": [
-        {
-          "commit": "9f77ab6e7124",
-          "date": "2026-12-23",
-          "derived": {
-            "value_over_reference": 0.052341
-          },
-          "n": 96,
-          "record": "20261223T0435Z-lossy-doubling-prop-24b-20261223",
-          "reference": 48969.38,
-          "reference_kind": "matched_rho",
-          "spread": null,
-          "summary": "Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-RIGIDITY-AND-SPECTRAL-MIXING): 16-bit z=16.9 anomaly reproduced (+16.45 on p=39119, +17.15 on c16 vs +14.74 random bijection) and resolved as with-replacement canonical-y/Kummer oversampling (collapsing to z=+0.43 upon Kummer deduplication); 0/72 multi-step L>=4 pairs exceed z=3.5 at 22 & 24 bits; endpoint-only (G, Q) trellis BP yields 0.000 bits bias (49.67%..50.30%, max z=1.50) and loses 2.75x in ops30 to cyclefree_pollard_rho at 24b, whereas planted 4-bit intermediate hints recover 480/480 (100%) scalars in 4.39 us [pcc:unverified]",
-          "value": 2563.09
-        }
-      ],
-      "problem": "prime-ecdlp-lossy-doubling-propagation",
-      "unit": "fmul"
-    },
-    {
-      "better": "neutral",
-      "first": 0.0,
-      "latest": 0.0,
-      "latest_derived": {},
-      "metric": "joint_22_24b_multistep_exceed_3_5_pairs",
-      "points": [
-        {
-          "commit": "9f77ab6e7124",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": 72,
-          "record": "20261223T0435Z-lossy-doubling-prop-24b-20261223",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-RIGIDITY-AND-SPECTRAL-MIXING): 16-bit z=16.9 anomaly reproduced (+16.45 on p=39119, +17.15 on c16 vs +14.74 random bijection) and resolved as with-replacement canonical-y/Kummer oversampling (collapsing to z=+0.43 upon Kummer deduplication); 0/72 multi-step L>=4 pairs exceed z=3.5 at 22 & 24 bits; endpoint-only (G, Q) trellis BP yields 0.000 bits bias (49.67%..50.30%, max z=1.50) and loses 2.75x in ops30 to cyclefree_pollard_rho at 24b, whereas planted 4-bit intermediate hints recover 480/480 (100%) scalars in 4.39 us [pcc:unverified]",
-          "value": 0.0
-        }
-      ],
-      "problem": "prime-ecdlp-lossy-doubling-propagation",
-      "unit": "count"
-    },
-    {
-      "better": "neutral",
-      "first": 1.5021,
-      "latest": 1.5021,
-      "latest_derived": {},
-      "metric": "max_endpoint_bp_bit_z_20_24b",
-      "points": [
-        {
-          "commit": "9f77ab6e7124",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": 33792,
-          "record": "20261223T0435Z-lossy-doubling-prop-24b-20261223",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-RIGIDITY-AND-SPECTRAL-MIXING): 16-bit z=16.9 anomaly reproduced (+16.45 on p=39119, +17.15 on c16 vs +14.74 random bijection) and resolved as with-replacement canonical-y/Kummer oversampling (collapsing to z=+0.43 upon Kummer deduplication); 0/72 multi-step L>=4 pairs exceed z=3.5 at 22 & 24 bits; endpoint-only (G, Q) trellis BP yields 0.000 bits bias (49.67%..50.30%, max z=1.50) and loses 2.75x in ops30 to cyclefree_pollard_rho at 24b, whereas planted 4-bit intermediate hints recover 480/480 (100%) scalars in 4.39 us [pcc:unverified]",
-          "value": 1.5021
-        }
-      ],
-      "problem": "prime-ecdlp-lossy-doubling-propagation",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 8.806,
-      "latest": 8.806,
-      "latest_derived": {},
-      "metric": "suite_wall_clock",
-      "points": [
-        {
-          "commit": "9f77ab6e7124",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": 1440,
-          "record": "20261223T0435Z-lossy-doubling-prop-24b-20261223",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Frozen falsifier NOT triggered (OBSTRUCTION-CONFIRMED-RIGIDITY-AND-SPECTRAL-MIXING): 16-bit z=16.9 anomaly reproduced (+16.45 on p=39119, +17.15 on c16 vs +14.74 random bijection) and resolved as with-replacement canonical-y/Kummer oversampling (collapsing to z=+0.43 upon Kummer deduplication); 0/72 multi-step L>=4 pairs exceed z=3.5 at 22 & 24 bits; endpoint-only (G, Q) trellis BP yields 0.000 bits bias (49.67%..50.30%, max z=1.50) and loses 2.75x in ops30 to cyclefree_pollard_rho at 24b, whereas planted 4-bit intermediate hints recover 480/480 (100%) scalars in 4.39 us [pcc:unverified]",
-          "value": 8.806
-        }
-      ],
-      "problem": "prime-ecdlp-lossy-doubling-propagation",
-      "unit": "wall_s"
     },
     {
       "better": "lower",
