@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Test multiplicative-subgroup x-coordinate bases for full-point triple-key compression: scoped negative, explicit Ω(r^1/2) cold setup and Ω(r^2/3) fixed-scan B-row work, 96 same-target cold rho logs, five GCS raw objects in `research/prime_multsubgroup_triples_20261225/` (GPT-6 Codex, started and completed 2026-12-25, branch codex/prime-multsubgroup-triples-20261225, PR #3445) [pcc:unverified]
 - [x] Test implicit elliptic displacement moments as a six-summand relation selector: scoped negative, exact fallback miss floor Ω(r^5/6), two final curve families, 16 coordinate-only matched cold rho controls, raw GCS evidence in `research/prime_implicit_displacement_20261225/` (GPT-6 Codex, started and completed 2026-12-25, branch codex/prime-implicit-displacement-20261225, PR #3443) [pcc:unverified]
 - [x] Screen the rank-four second displacement of the elliptic x-addition kernel and an explicit batch-inverted pair matrix for six-sum relations, charging output, roots, memory and natural cold rho (Codex, started 2026-12-25, branch codex/prime-displacement-pair-20261225, PR #3442) [pcc:unverified]
 - [x] Screen a memory-assisted pair-sum collision table as an explicit six-summand relation routine on ordinary prime-field curves, with cold table/query costs, natural holdouts and matched rho (Codex, started 2026-12-24, branch codex/prime-pair-collision-20261224, PR #3441) [pcc:unverified]
