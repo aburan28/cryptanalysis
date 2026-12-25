@@ -1564,6 +1564,40 @@ quotient setup, would provide the missing inverter on this positive-
 density regular regime. No such trace algorithm is supplied; the
 small final degree alone does not compute the traces. [pcc:unverified]
 
+A direct univariate-residue shortcut does not yet construct these
+traces. For a fixed section `z`, write `A=Q_z*U_z+R_z` in `F_p[X]`.
+At every norm-factor solution `R_z=0`, so `A/U_z=Q_z` has no finite
+pole and all its finite residues vanish. The different differential
+`U_z'(X)/U_z(X) dX` has residue `1` at each selected abscissa, but
+forming it already requires the unknown `U_z`. Summing this
+differential over the regular solution set `V` gives the exact
+identity
+
+`sum_(z in V) U_z'(X)/U_z(X) = L'(X)/L(X)`, where
+`L(X)=prod_(z in V) U_z(X)=Norm_R(U(X))`.
+
+The locator `L` has degree `m*Y=p^o(1)` on the positive-density
+regime above, but evaluating this norm requires the multiplication
+action of `U` on the unknown quotient `R`, or an equivalent
+elimination procedure. Its small output degree is not a construction
+cost bound. On a unique signed instance `L=U_z`, so a genuinely
+fast norm computation would invert directly. [pcc:unverified]
+
+The standard multivariate-residue formula has the same setup gap.
+If `n` equations `F_1,...,F_n` define exactly a reduced complete
+intersection `V`, then summing local residues of
+`h det(dF_i/dz_j)/(F_1...F_n)` gives `sum_(z in V) h(z)`.
+The norm-factor system has `m>n=m-g` remainder equations. Replacing
+them by `n` generic linear combinations can introduce roots that
+violate the discarded equations. Already in one variable, the
+overdetermined ideal `(z, z*P(z))` has the one-point quotient `(z)`,
+while a generic combination `lambda*z+mu*z*P(z)` also vanishes at
+the roots of `lambda+mu*P(z)`; for generic degree-`d` `P`, this
+adds `d` geometric roots. This example does not prove the norm
+system has such a blowup. It shows that residue extraction must
+charge for selecting the exact saturated scheme rather than use its
+small final degree as the setup bound. [pcc:unverified]
+
 The full norm-factor condition has a small **equation circuit**. Because
 `U_(H,C)` is monic in `X`, polynomial long division computes
 `R_(H,C)(X)=A(X) mod U_(H,C)(X)` with `O(K*m)` additions and
@@ -1578,6 +1612,24 @@ the oracle needs all `m` norm roots in the sampled set. The next
 discriminating task is to bound the cost of solving this complete
 remainder circuit, without expanding its `binom(K,m)` possible
 factors. [pcc:unverified]
+
+A local Schur complement of this gate circuit is also cheap, but
+only after a section is known. Write its gate equations in topological
+order as `G_i=v_i-phi_i(z,v_<i)=0`, and its `m` output equations as
+`R_j(z,v)=0`. The gate-by-gate Jacobian `D_v G` is unit triangular.
+Eliminating the gate tangent variables gives the exact Schur
+complement
+
+`D_z R - D_v R*(D_v G)^(-1)*D_z G
+ = D_z[R(z,phi(z))]`.
+
+Forward or reverse automatic differentiation evaluates it in
+`poly(K,m)` field operations at a supplied section, so it can
+certify full local rank there. It does not construct a global Schur
+complement of the polynomial ideal, list unknown sections, or certify
+an empty call. The missing rank bound in lead 5 below concerns that
+global elimination, not this local tangent calculation.
+[pcc:unverified]
 
 ### Ten follow-on leads after the empty directional control
 
