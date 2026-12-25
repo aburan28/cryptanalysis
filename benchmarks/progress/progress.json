@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T2038Z-prime-medium-rho-calibration",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 15,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1732,6 +1732,228 @@
       ],
       "problem": "ecdlp:prime31aux-retrospective",
       "unit": "cpu_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.025283,
+      "latest": 1.025283,
+      "latest_derived": {},
+      "metric": "medium_bsgs_neg_s",
+      "points": [
+        {
+          "commit": "c586fb458cc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 152,
+          "record": "20261225T2038Z-prime-medium-rho-calibration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.994864,
+            1.055754
+          ],
+          "summary": "Wave 55C resolves LEAD-RHO-matched-rho-calibration (H-ECDLP-ff38dc): 888/888 verified solves, 592/592 DP replays, 48/48 A/A bit-exact, med rho.neg=1.0605x <= 1.10x gate, Panel 2 spectral err <= 2.16e-9, 61 Lean 4 theorems (0 sorry).",
+          "value": 1.025283
+        }
+      ],
+      "problem": "ecdlp:prime_medium_rho_calibration_20_44b",
+      "unit": "S"
+    },
+    {
+      "better": "higher",
+      "first": 1.493036,
+      "latest": 1.493036,
+      "latest_derived": {},
+      "metric": "medium_plain_to_neg_speedup",
+      "points": [
+        {
+          "commit": "c586fb458cc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 152,
+          "record": "20261225T2038Z-prime-medium-rho-calibration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55C resolves LEAD-RHO-matched-rho-calibration (H-ECDLP-ff38dc): 888/888 verified solves, 592/592 DP replays, 48/48 A/A bit-exact, med rho.neg=1.0605x <= 1.10x gate, Panel 2 spectral err <= 2.16e-9, 61 Lean 4 theorems (0 sorry).",
+          "value": 1.493036
+        }
+      ],
+      "problem": "ecdlp:prime_medium_rho_calibration_20_44b",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.060495,
+      "latest": 1.060495,
+      "latest_derived": {},
+      "metric": "medium_rho_neg_total_over_floor",
+      "points": [
+        {
+          "commit": "c586fb458cc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 152,
+          "record": "20261225T2038Z-prime-medium-rho-calibration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.967203,
+            1.150385
+          ],
+          "summary": "Wave 55C resolves LEAD-RHO-matched-rho-calibration (H-ECDLP-ff38dc): 888/888 verified solves, 592/592 DP replays, 48/48 A/A bit-exact, med rho.neg=1.0605x <= 1.10x gate, Panel 2 spectral err <= 2.16e-9, 61 Lean 4 theorems (0 sorry).",
+          "value": 1.060495
+        }
+      ],
+      "problem": "ecdlp:prime_medium_rho_calibration_20_44b",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.050546,
+      "latest": 1.050546,
+      "latest_derived": {},
+      "metric": "medium_rho_neg_walk_over_floor",
+      "points": [
+        {
+          "commit": "c586fb458cc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 152,
+          "record": "20261225T2038Z-prime-medium-rho-calibration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.960915,
+            1.138012
+          ],
+          "summary": "Wave 55C resolves LEAD-RHO-matched-rho-calibration (H-ECDLP-ff38dc): 888/888 verified solves, 592/592 DP replays, 48/48 A/A bit-exact, med rho.neg=1.0605x <= 1.10x gate, Panel 2 spectral err <= 2.16e-9, 61 Lean 4 theorems (0 sorry).",
+          "value": 1.050546
+        }
+      ],
+      "problem": "ecdlp:prime_medium_rho_calibration_20_44b",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.119602,
+      "latest": 1.119602,
+      "latest_derived": {},
+      "metric": "medium_rho_plain_total_over_floor",
+      "points": [
+        {
+          "commit": "c586fb458cc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 152,
+          "record": "20261225T2038Z-prime-medium-rho-calibration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.027501,
+            1.21822
+          ],
+          "summary": "Wave 55C resolves LEAD-RHO-matched-rho-calibration (H-ECDLP-ff38dc): 888/888 verified solves, 592/592 DP replays, 48/48 A/A bit-exact, med rho.neg=1.0605x <= 1.10x gate, Panel 2 spectral err <= 2.16e-9, 61 Lean 4 theorems (0 sorry).",
+          "value": 1.119602
+        }
+      ],
+      "problem": "ecdlp:prime_medium_rho_calibration_20_44b",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.16e-09,
+      "latest": 2.16e-09,
+      "latest_derived": {},
+      "metric": "panel2_max_lam2_crosscheck_err",
+      "points": [
+        {
+          "commit": "c586fb458cc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 35,
+          "record": "20261225T2038Z-prime-medium-rho-calibration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55C resolves LEAD-RHO-matched-rho-calibration (H-ECDLP-ff38dc): 888/888 verified solves, 592/592 DP replays, 48/48 A/A bit-exact, med rho.neg=1.0605x <= 1.10x gate, Panel 2 spectral err <= 2.16e-9, 61 Lean 4 theorems (0 sorry).",
+          "value": 2.16e-09
+        }
+      ],
+      "problem": "ecdlp:prime_medium_rho_calibration_20_44b",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.041013,
+      "latest": 1.041013,
+      "latest_derived": {},
+      "metric": "panel2_r32_teske_c",
+      "points": [
+        {
+          "commit": "c586fb458cc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1280,
+          "record": "20261225T2038Z-prime-medium-rho-calibration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55C resolves LEAD-RHO-matched-rho-calibration (H-ECDLP-ff38dc): 888/888 verified solves, 592/592 DP replays, 48/48 A/A bit-exact, med rho.neg=1.0605x <= 1.10x gate, Panel 2 spectral err <= 2.16e-9, 61 Lean 4 theorems (0 sorry).",
+          "value": 1.041013
+        }
+      ],
+      "problem": "ecdlp:prime_medium_rho_calibration_20_44b",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.582429,
+      "latest": 1.582429,
+      "latest_derived": {},
+      "metric": "toy_rho_neg_total_over_floor",
+      "points": [
+        {
+          "commit": "c586fb458cc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 144,
+          "record": "20261225T2038Z-prime-medium-rho-calibration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.47675,
+            1.692925
+          ],
+          "summary": "Wave 55C resolves LEAD-RHO-matched-rho-calibration (H-ECDLP-ff38dc): 888/888 verified solves, 592/592 DP replays, 48/48 A/A bit-exact, med rho.neg=1.0605x <= 1.10x gate, Panel 2 spectral err <= 2.16e-9, 61 Lean 4 theorems (0 sorry).",
+          "value": 1.582429
+        }
+      ],
+      "problem": "ecdlp:prime_medium_rho_calibration_20_44b",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 8.621,
+      "latest": 8.621,
+      "latest_derived": {},
+      "metric": "wall_time_s",
+      "points": [
+        {
+          "commit": "c586fb458cc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2038Z-prime-medium-rho-calibration",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55C resolves LEAD-RHO-matched-rho-calibration (H-ECDLP-ff38dc): 888/888 verified solves, 592/592 DP replays, 48/48 A/A bit-exact, med rho.neg=1.0605x <= 1.10x gate, Panel 2 spectral err <= 2.16e-9, 61 Lean 4 theorems (0 sorry).",
+          "value": 8.621
+        }
+      ],
+      "problem": "ecdlp:prime_medium_rho_calibration_20_44b",
+      "unit": "wall_s"
     },
     {
       "better": "lower",
