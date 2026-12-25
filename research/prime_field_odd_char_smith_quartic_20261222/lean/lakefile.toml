@@ -1,5 +1,0 @@
-name = "smith_quartic_descent"
-defaultTargets = ["SmithQuarticDescent"]
-
-[[lean_lib]]
-name = "SmithQuarticDescent"

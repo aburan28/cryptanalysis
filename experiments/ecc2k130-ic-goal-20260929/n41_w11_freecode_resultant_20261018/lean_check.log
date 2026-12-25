@@ -1,2 +1,0 @@
-'FreeCodeElimination.split_quadratic_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FreeCodeElimination.eliminated_zero_iff_shared_root' depends on axioms: [propext, Classical.choice, Quot.sound]
