@@ -121,6 +121,21 @@ the same estimate excludes two sampled points with the same abscissa, so the
 distinct-root factor encoding loses only `o(1)` probability. The analogous
 statement holds for any fixed-degree map to `P^1`. [pcc:unverified]
 
+Thinning does not make direct subset testing cheap. If `K` is the number
+of kept indices, then `K` is binomial with mean `qB`. The condition
+`m^2/(qB)->0` makes `m` times its relative fluctuation tend to zero in
+probability. Stirling's formula and `m^2/(qB)->0` consequently give
+
+`binom(K,m) = (1+o_p(1)) (qB)^m/m!
+            = (1+o_p(1)) q^m binom(B,m)
+            = (lambda_0+o_p(1)) N`.
+
+At `lambda_0=1/2`, a typical thinned base still presents
+`(1/2+o_p(1))#J=p^{g+o(1)}` possible `m`-subsets. Uniqueness reduces
+the number of *valid* answers; it does not lower the cost of an exhaustive
+candidate scan. This is a bound on that scan, not on structured solvers.
+[pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
