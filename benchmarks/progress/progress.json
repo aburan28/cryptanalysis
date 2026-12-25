@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1621Z-prime-galois-dreg-presentation-inv-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -948,6 +948,144 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel1_degenerate_unit_count",
+      "points": [
+        {
+          "commit": "8622dfc949e6",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 240,
+          "record": "20261225T1621Z-prime-galois-dreg-presentation-inv-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED for LEAD-ICE-curve-presentation-invariance: 0/48 Galois d_solv gap, 0/240 DEGENERATE_UNIT, 140/140 Rust/msolve parity, 0/24 binary Velu wins, 180/180 prime-field parity with universal d_solv=8+|B| and 0/9 special-j/Velu wins, 51 zero-sorry Lean 4 theorems, Otto score 420, 25.566s [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:galois-dreg-presentation-invariance",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel1_galois_dsolv_gap_rate",
+      "points": [
+        {
+          "commit": "8622dfc949e6",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 48,
+          "record": "20261225T1621Z-prime-galois-dreg-presentation-inv-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED for LEAD-ICE-curve-presentation-invariance: 0/48 Galois d_solv gap, 0/240 DEGENERATE_UNIT, 140/140 Rust/msolve parity, 0/24 binary Velu wins, 180/180 prime-field parity with universal d_solv=8+|B| and 0/9 special-j/Velu wins, 51 zero-sorry Lean 4 theorems, Otto score 420, 25.566s [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:galois-dreg-presentation-invariance",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel1_velu_strict_dsolv_wins",
+      "points": [
+        {
+          "commit": "8622dfc949e6",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 24,
+          "record": "20261225T1621Z-prime-galois-dreg-presentation-inv-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED for LEAD-ICE-curve-presentation-invariance: 0/48 Galois d_solv gap, 0/240 DEGENERATE_UNIT, 140/140 Rust/msolve parity, 0/24 binary Velu wins, 180/180 prime-field parity with universal d_solv=8+|B| and 0/9 special-j/Velu wins, 51 zero-sorry Lean 4 theorems, Otto score 420, 25.566s [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:galois-dreg-presentation-invariance",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel2_solution_set_parity_rate",
+      "points": [
+        {
+          "commit": "8622dfc949e6",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 180,
+          "record": "20261225T1621Z-prime-galois-dreg-presentation-inv-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED for LEAD-ICE-curve-presentation-invariance: 0/48 Galois d_solv gap, 0/240 DEGENERATE_UNIT, 140/140 Rust/msolve parity, 0/24 binary Velu wins, 180/180 prime-field parity with universal d_solv=8+|B| and 0/9 special-j/Velu wins, 51 zero-sorry Lean 4 theorems, Otto score 420, 25.566s [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:galois-dreg-presentation-invariance",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel2_special_j_dsolv_wins",
+      "points": [
+        {
+          "commit": "8622dfc949e6",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 9,
+          "record": "20261225T1621Z-prime-galois-dreg-presentation-inv-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED for LEAD-ICE-curve-presentation-invariance: 0/48 Galois d_solv gap, 0/240 DEGENERATE_UNIT, 140/140 Rust/msolve parity, 0/24 binary Velu wins, 180/180 prime-field parity with universal d_solv=8+|B| and 0/9 special-j/Velu wins, 51 zero-sorry Lean 4 theorems, Otto score 420, 25.566s [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:galois-dreg-presentation-invariance",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 25.566,
+      "latest": 25.566,
+      "latest_derived": {},
+      "metric": "total_wall_s",
+      "points": [
+        {
+          "commit": "8622dfc949e6",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 420,
+          "record": "20261225T1621Z-prime-galois-dreg-presentation-inv-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED for LEAD-ICE-curve-presentation-invariance: 0/48 Galois d_solv gap, 0/240 DEGENERATE_UNIT, 140/140 Rust/msolve parity, 0/24 binary Velu wins, 180/180 prime-field parity with universal d_solv=8+|B| and 0/9 special-j/Velu wins, 51 zero-sorry Lean 4 theorems, Otto score 420, 25.566s [pcc:unverified]",
+          "value": 25.566
+        }
+      ],
+      "problem": "ecdlp:galois-dreg-presentation-invariance",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

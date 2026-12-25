@@ -1,5 +1,9 @@
 # Experiment Spec: PRIME-GALOIS-DREG-PRESENTATION-INV-20261225
 # Resolving open_blocked atlas lead LEAD-ICE-curve-presentation-invariance (EXP-DREG-b2e82f, H-DREG-59fb8b, IDEA-20260922-fac3e7)
+# Implementation Commit: 8622dfc949e60d016000d5eb6ac6169cca107197
+# Otto Audit Status: accept (score 420, 4 entries, head sha256:40fc0b62b86d71015ec19a55e92fd12fa01d4bd204b0429b7d2572544f59cdd9) [pcc:unverified]
+# Lean 4 Verification: 51 theorems (0 sorry) in research/prime_field_galois_dreg_presentation_inv_20261225/lean/GaloisDregPresentationInv.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, Panel 1 240 runs 0 DEGENERATE_UNIT 0/48 Galois d_solv gap 0/24 Galois/GL rank-profile gap 140/140 Rust/msolve parity 72/72 planted recovery 0/24 Velu wins 12/12 unmatched SAT confound, Panel 2 180 runs 180/180 F_p parity exact (9,10,13) S_3 support universal d_solv=8+|B| 0 wins, runtime 25.566s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-PRIME-GALOIS-DREG-PRESENTATION-INV-001
 version: 1
@@ -74,14 +78,18 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-galois-dreg-presentation-inv-20261225
-  commit: PENDING_COMMIT_2
+  commit: 8622dfc949e60d016000d5eb6ac6169cca107197
   frozen:
     - path: research/prime_field_galois_dreg_presentation_inv_20261225/PROTOCOL.md
-      sha256: PENDING_FREEZE_HASH
+      sha256: 555d159d853648140a4542212f80f39d760e7e2b1e9400a28718bfcae1f7859f
     - path: research/prime_field_galois_dreg_presentation_inv_20261225/PREDICTIONS.md
-      sha256: PENDING_FREEZE_HASH
+      sha256: 9697181b77edf96c1a82deff871027f522e930522c14874427cb6e76dfcff03c
     - path: research/prime_field_galois_dreg_presentation_inv_20261225/SEEDS.json
-      sha256: PENDING_FREEZE_HASH
+      sha256: b171ee29403228a5e70efd02d3932bd952e0442d52ae94cfd28a665368417513
+    - path: research/prime_field_galois_dreg_presentation_inv_20261225/native/Cargo.toml
+      sha256: 87376577e823c6e28b907668c62d33d78ce86bfa57609b2e868c22149c8b499c
+    - path: research/prime_field_galois_dreg_presentation_inv_20261225/lean/GaloisDregPresentationInv.lean
+      sha256: 452a73a7db82f623033854bec4195e6f89d447bfb013127cba9cfcd932bcbd25
 paths:
   root: research/prime_field_galois_dreg_presentation_inv_20261225
   out: research/prime_field_galois_dreg_presentation_inv_20261225/results
