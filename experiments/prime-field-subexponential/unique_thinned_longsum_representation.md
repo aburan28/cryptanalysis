@@ -839,44 +839,6 @@ ordinary meet-in-the-middle still has a positive exponent and
 comparable memory. These are costs for the specified algorithms,
 not lower bounds for algebraic AG-code decoding. [pcc:unverified]
 
-An alternative **high-multiplicity oracle** avoids colorings. In the
-oriented point chart with affine coordinates `s in F_p^n`, put
-`P(s)=prod_(i=1)^K ell_i(s)`, and define the Hasse derivative
-`D^[alpha]P(s)` as the coefficient of `z^alpha` in `P(s+z)`.
-For `m>=2g`, the degree-`m` residual linear system is basepoint-free,
-so no evaluation form is identically zero. Because each `ell_i` is
-affine linear, the multiplicity of `P` at a
-geometric chart point equals the number of vanishing sampled
-evaluations. A nonzero target-conditioned section has at most `m`
-such zeros. Thus the equations
-
-`D^[alpha]P(s)=0 for every |alpha|<m`
-
-hold **exactly** at the desired regular representations. Their number
-is `M=binom(n+m-1,n)=4^(m+o(m))=p^o(1)`. Maintaining the Taylor
-coefficients of `prod_i (ell_i(s)+L_i(z))` through total `z`-degree
-`m-1` uses `O(K*n*M)` coefficient-ring operations, where `L_i` is
-the linear part of `ell_i`; this is a `p^o(1)` arithmetic-circuit
-description including its construction. It is not an evaluation or
-solution algorithm for the common zeros. [pcc:unverified]
-
-The local high-multiplicity scheme is reduced at a regular witness.
-Let `S` be its `m` zero factors and set
-`H(z)=prod_(i in S) L_i(z)`. The linear parts of the equations with
-`|alpha|=m-1` are the coefficients of the directional derivative
-`D_v H(z)` as the chart point moves by `v`. If all those linear parts
-vanish along `v`, then `D_v H=0`. For sufficiently large `p>m`, factor
-`H` into distinct linear factors with multiplicities less than `p`;
-dividing by each factor to one less than its multiplicity and then
-reducing modulo that factor shows its linear form annihilates `v`.
-The witness evaluation forms span the `n` chart
-directions by the divisor-degree argument above, so `v=0`. Hence
-the Jacobian has rank `n` at every regular witness; on the signed
-unique event the high-multiplicity system has one reduced geometric
-point. A solver must still find that point and certify empty instances
-in `K^(O(1))*2^(O(m))` total work. Standard expanded elimination can
-again encounter `p^(g-o(1))` intermediate complexity. [pcc:unverified]
-
 ### Single-map paired-fiber output and trace target
 
 This paired base has constant-probability representation supply under
