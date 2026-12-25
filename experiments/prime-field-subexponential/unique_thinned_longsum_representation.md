@@ -472,6 +472,44 @@ constraint must cut down that kernel. This is a dimension screen for
 the linearization, not a lower bound for the nonlinear lead.
 [pcc:unverified]
 
+### Paired fibers turn signed inversion into norm-factor inversion
+
+For genus two, sample distinct unramified split abscissae `x_i`, away
+from the target divisor, and put **both** curve points above each
+abscissa into the indexed base. Let `A(X)=prod_i (X-x_i)`. Given the
+target pair `(u,v)`, an unsigned norm-factor oracle may return a
+normalized chart pair `(H,C)` for which the displayed monic norm-root
+polynomial `U_(H,C)` is squarefree of degree `m` and divides `A`.
+At every root `x_i` of `U_(H,C)`, `H(x_i)` cannot vanish: otherwise
+the norm equation forces `C(x_i)=0`, making `x_i` a double root of
+`U_(H,C)`. Hence
+
+`y_i = v(x_i)+u(x_i)*C(x_i)/H(x_i)`
+
+is a defined ordinate, satisfies `y_i^2=f(x_i)`, and chooses exactly
+one of the two stored points. The section `H(y-v)-uC` then gives the
+target decomposition; verify it by Jacobian addition before accepting.
+Testing a supplied candidate by polynomial divisibility and group
+addition costs polynomial work in `K,m,log p`. Finding one remains the
+oracle problem. [pcc:unverified]
+
+This paired base has constant-probability representation supply under
+the preceding random-base experiment: couple each sampled `x_i` to a
+fair independent sign, recover the signed thinned base, and use the
+event that it has a unique representation. For fixed abscissae and
+target, if `Y` counts regular unsigned norm-factor sections and `X`
+counts those surviving a uniform independent signing, then exactly
+`E_sign[X | x,T]=2^(-m)*Y`, since each section specifies one sign at
+each of its `m` roots. Thus the expected unsigned solution count is
+`2^m` times the signed count under the coupled distribution. Since
+`m=o(log p)`, this output multiplicity is `p^o(1)` at the explicit
+scale, but it is not a search-time bound. On the frozen `p=31,
+K=9,m=4` control, unsigned Buchberger elimination used 792 S-pairs
+versus 38 signed S-pairs, so the observed finite solver favored the
+signed formulation. The open task is a `K^(O(1))*2^(O(m))` solver for
+`U_(H,C)|A` that avoids enumerating `binom(K,m)` factors or incurring
+larger intermediate elimination degree. [pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
