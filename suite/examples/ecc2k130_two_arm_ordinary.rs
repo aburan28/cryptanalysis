@@ -11,7 +11,8 @@ use cryptanalysis_suite::{
             encode_projected_five_union_s3_lazy_first_bridge,
             encode_projected_five_union_s3_lazy_three_leaf_bridge,
             encode_projected_five_union_s3_masked,
-            encode_projected_five_union_s3_masked_karatsuba128, UnionFiveSearch,
+            encode_projected_five_union_s3_masked_karatsuba128,
+            encode_projected_five_union_s3_target_root_bridge, UnionFiveSearch,
         },
     },
 };
@@ -102,9 +103,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             && args[1] != "query-three-leaf"
             && args[1] != "query-three-leaf-telemetry"
             && args[1] != "query-three-leaf-batch32"
+            && args[1] != "query-target-root-bridge"
             && args[1] != "verify")
     {
-        return Err("usage: ecc2k130_two_arm_ordinary generate PANEL | query|query-mixed|query-lazy-bridge|query-three-leaf|query-three-leaf-telemetry|query-three-leaf-batch32 PANEL ID RESULT | verify PANEL ID RESULT".into());
+        return Err("usage: ecc2k130_two_arm_ordinary generate PANEL | query|query-mixed|query-lazy-bridge|query-three-leaf|query-three-leaf-telemetry|query-three-leaf-batch32|query-target-root-bridge PANEL ID RESULT | verify PANEL ID RESULT".into());
     }
     let started = Instant::now();
     let target = point(&selected(Path::new(&args[2]), &args[3])?)?;
@@ -156,10 +158,18 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     }
     let mixed = args[1] == "query-mixed";
     let lazy = args[1] == "query-lazy-bridge";
-    let batch32 = args[1] == "query-three-leaf-batch32";
+    let target_root = args[1] == "query-target-root-bridge";
+    let batch32 = args[1] == "query-three-leaf-batch32" || target_root;
     let telemetry = args[1] == "query-three-leaf-telemetry" || batch32;
     let three_leaf = args[1] == "query-three-leaf" || telemetry;
-    let mut encoding = if three_leaf {
+    let mut encoding = if target_root {
+        encode_projected_five_union_s3_target_root_bridge(
+            &kc,
+            &target,
+            5,
+            [false, true, false, true, false],
+        )?
+    } else if three_leaf {
         encode_projected_five_union_s3_lazy_three_leaf_bridge(
             &kc,
             &target,
@@ -184,7 +194,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         encode_projected_five_union_s3_masked(&kc, &target, 5, [false, true, false, true, false])?
     };
     let conversion_started = Instant::now();
-    let converted = if mixed || lazy || three_leaf {
+    let converted = if mixed || lazy || three_leaf || target_root {
         Some(encoding.solver.lower_short_xors_to_cnf(4)?)
     } else {
         None
@@ -213,7 +223,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             .solver
             .enable_telemetry(std::time::Duration::from_secs(1));
     }
-    let (solved, lazy_stats) = if three_leaf {
+    let (solved, lazy_stats) = if target_root {
+        let (result, stats) = encoding.solve_verified_target_root_bridge(&kc, 1)?;
+        (result, Some(stats))
+    } else if three_leaf {
         let (result, stats) = encoding.solve_verified_lazy_three_leaf_bridge(&kc, 1)?;
         (result, Some(stats))
     } else if lazy {
@@ -225,7 +238,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     eprintln!("id={} solver_stats={:?}", args[3], encoding.solver.stats);
     let mut report = json!({"schema":"ecc2k130.two_arm_query/v1","id":args[3],"setup_s":setup_s,"total_s":started.elapsed().as_secs_f64(),"vars":vars,"clauses":clauses,"xors":xors});
     if let Some((lowered_xors, added_clauses)) = converted {
-        report["encoding"] = json!(if batch32 {
+        report["encoding"] = json!(if target_root {
+            "target_root_three_leaf_karatsuba128_mixed_xor4_batch32"
+        } else if batch32 {
             "lazy_three_leaf_karatsuba128_mixed_xor4_batch32"
         } else if telemetry {
             "lazy_three_leaf_karatsuba128_mixed_xor4_telemetry"
@@ -243,6 +258,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     if let Some(stats) = lazy_stats {
         report["theory"] = json!({
             "activations":stats.activations,
+            "target_activations":stats.target_activations,
+            "target_roots":stats.target_roots,
             "blocked_pairs":stats.blocked_pairs,
             "guarded_clauses":stats.guarded_clauses,
             "group_ns":stats.group_ns
