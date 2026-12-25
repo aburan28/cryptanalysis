@@ -1797,6 +1797,36 @@ one containing the chosen residual and anchors, produce a
 new sampled point, or close a relation cycle. Special curves
 of lower gonality use their actual `gamma`. [pcc:unverified]
 
+The **minimal-pencil incidence count** sharpens this for
+generic genera five through seven, even if a pencil is
+chosen *after* observing a random base. For generic genus
+`g`, the variety of degree-`gamma` pencils has
+Brill--Noether dimension `rho=2*gamma-g-2` (zero or one in
+these cases). Choosing a pencil and one of its fibers gives
+an incidence family of dimension at most `rho+1`;
+choosing `t=gamma-2` distinct points inside that fiber is
+finite. In ambient `C^t` of dimension `t`, the fraction
+of rational `t`-tuples that lie together in some such
+fiber is at most `O_g(p^(rho+1-t))` when this exponent is
+negative, by the fixed-complexity point bound. Thus:
+
+| generic genus | `gamma` | `rho` | minimal `t` | incidence codimension `t-rho-1` |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 4 | 1 | 2 | 0 |
+| 6 | 4 | 0 | 2 | 1 |
+| 7 | 5 | 1 | 3 | 1 |
+
+For `K=p^o(1)` independently sampled base points, a union
+bound over at most `K^t` tuples shows that, in generic
+genus six or seven, **no** minimal-gonality pencil fiber
+contains the required `t` base points with probability
+`1-p^(-1+o(1))`. This holds before any target-conditioned
+choice of the pencil. It screens a minimal-size base-to-base
+swap on those random bases, but says nothing about larger
+swaps, special curves, or anchors generated outside the
+base. Genus five has codimension zero here and remains a
+specific pencil-guided lead. [pcc:unverified]
+
 Two standard AG-code/subset-sum searches do not exploit that defect
 enough. First, choose `n=m-g` sampled positions uniformly and solve
 for a section vanishing there. On the unique-witness event, this
@@ -3569,6 +3599,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Shortened-dual Schur-square dimension screen, including genus-two boundary | None | AG-code shortening identification, normal generation above degree `2g`, evaluation injectivity after squaring, and degree-four conic/hyperelliptic classification |
 | Non-hyperelliptic near-witness Schur-square defect at `t=k-2` | None | Canonical multiplication surjectivity, two-point principal-parts dimension, generic degree-`2g` normal generation, and a fast prefix locator |
 | Degree-two residual swap threshold across genera two through seven | None | Pencil extraction from equivalent degree-`t+2` divisors, generic gonality values, plane-quartic canonical lines, genus-four quadric rulings, and residual-divisor update identity |
+| Minimal-gonality pencil incidence screen in generic genera six and seven | None | Brill--Noether dimension, bounded-complexity point count, and random-base tuple union bound |
 | Growing-degree completed-fiber supply and branch-versus-subset tradeoff | None | Uniform character/Cauchy estimate with growing degree, effective fiber sampling/factoring, and a joint solver across slot choices |
 | Universal low factorial moments | None | Section--subset incidence double count, Riemann--Roch dimensions, and top-moment witness identity |
 | Nonnegative factorial-tilt sampler screen | None | Universal moments, monotone ratio, Riemann--Roch lower bound, and operational section sampling |
