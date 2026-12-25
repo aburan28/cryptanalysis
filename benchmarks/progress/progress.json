@@ -27,17 +27,155 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1621Z-bin-halving-rho-step-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
-    "censored": 14,
-    "invalid": 49,
-    "measured": 107,
+    "censored": 15,
+    "invalid": 50,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "lower",
+      "first": 0.957269,
+      "latest": 0.957269,
+      "latest_derived": {},
+      "metric": "best_net_ns_per_useful_step_w64",
+      "points": [
+        {
+          "commit": "243ed4be8c28",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 256,
+          "record": "20261225T1621Z-bin-halving-rho-step-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-HALVING-RHO-STEP-20261225: Panel 1 sect113r1 10000/10000 halving & mixed verified (AA<=0.32%, pure_halv=128.37ns=1.14M, W=64 p75=0.6307x ns/step); Panel 2 4096/4096 DP-replayed [x]P==Q solves (n=23..43, 0 pure-halving collisions over 7.86M steps, OLS=[0.5026,0.5174], n43 step inflation 1.035x/1.118x/1.518x); net ns/useful_step W1=0.7263x (still 1.95x slower than W64 affine), W16=1.0103x, W64=0.9573x (MARGINAL_INCONCLUSIVE, misses <0.95 gate, 0 exponent change); 41 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 37.436s [pcc:unverified]",
+          "value": 0.957269
+        }
+      ],
+      "problem": "binary-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.630735,
+      "latest": 0.630735,
+      "latest_derived": {},
+      "metric": "panel1_best_mixed_ns_ratio_w64",
+      "points": [
+        {
+          "commit": "243ed4be8c28",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 16,
+          "record": "20261225T1621Z-bin-halving-rho-step-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-HALVING-RHO-STEP-20261225: Panel 1 sect113r1 10000/10000 halving & mixed verified (AA<=0.32%, pure_halv=128.37ns=1.14M, W=64 p75=0.6307x ns/step); Panel 2 4096/4096 DP-replayed [x]P==Q solves (n=23..43, 0 pure-halving collisions over 7.86M steps, OLS=[0.5026,0.5174], n43 step inflation 1.035x/1.118x/1.518x); net ns/useful_step W1=0.7263x (still 1.95x slower than W64 affine), W16=1.0103x, W64=0.9573x (MARGINAL_INCONCLUSIVE, misses <0.95 gate, 0 exponent change); 41 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 37.436s [pcc:unverified]",
+          "value": 0.630735
+        }
+      ],
+      "problem": "binary-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel1_halving_verify_rate",
+      "points": [
+        {
+          "commit": "243ed4be8c28",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 10000,
+          "record": "20261225T1621Z-bin-halving-rho-step-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-HALVING-RHO-STEP-20261225: Panel 1 sect113r1 10000/10000 halving & mixed verified (AA<=0.32%, pure_halv=128.37ns=1.14M, W=64 p75=0.6307x ns/step); Panel 2 4096/4096 DP-replayed [x]P==Q solves (n=23..43, 0 pure-halving collisions over 7.86M steps, OLS=[0.5026,0.5174], n43 step inflation 1.035x/1.118x/1.518x); net ns/useful_step W1=0.7263x (still 1.95x slower than W64 affine), W16=1.0103x, W64=0.9573x (MARGINAL_INCONCLUSIVE, misses <0.95 gate, 0 exponent change); 41 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 37.436s [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "binary-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel2_degenerate_ctrl_collisions",
+      "points": [
+        {
+          "commit": "243ed4be8c28",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 256,
+          "record": "20261225T1621Z-bin-halving-rho-step-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-HALVING-RHO-STEP-20261225: Panel 1 sect113r1 10000/10000 halving & mixed verified (AA<=0.32%, pure_halv=128.37ns=1.14M, W=64 p75=0.6307x ns/step); Panel 2 4096/4096 DP-replayed [x]P==Q solves (n=23..43, 0 pure-halving collisions over 7.86M steps, OLS=[0.5026,0.5174], n43 step inflation 1.035x/1.118x/1.518x); net ns/useful_step W1=0.7263x (still 1.95x slower than W64 affine), W16=1.0103x, W64=0.9573x (MARGINAL_INCONCLUSIVE, misses <0.95 gate, 0 exponent change); 41 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 37.436s [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "binary-field-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 4096.0,
+      "latest": 4096.0,
+      "latest_derived": {},
+      "metric": "panel2_exact_solves",
+      "points": [
+        {
+          "commit": "243ed4be8c28",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 4096,
+          "record": "20261225T1621Z-bin-halving-rho-step-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-HALVING-RHO-STEP-20261225: Panel 1 sect113r1 10000/10000 halving & mixed verified (AA<=0.32%, pure_halv=128.37ns=1.14M, W=64 p75=0.6307x ns/step); Panel 2 4096/4096 DP-replayed [x]P==Q solves (n=23..43, 0 pure-halving collisions over 7.86M steps, OLS=[0.5026,0.5174], n43 step inflation 1.035x/1.118x/1.518x); net ns/useful_step W1=0.7263x (still 1.95x slower than W64 affine), W16=1.0103x, W64=0.9573x (MARGINAL_INCONCLUSIVE, misses <0.95 gate, 0 exponent change); 41 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 37.436s [pcc:unverified]",
+          "value": 4096.0
+        }
+      ],
+      "problem": "binary-field-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.502614,
+      "latest": 0.502614,
+      "latest_derived": {},
+      "metric": "panel2_min_ols_exponent",
+      "points": [
+        {
+          "commit": "243ed4be8c28",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 4,
+          "record": "20261225T1621Z-bin-halving-rho-step-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-HALVING-RHO-STEP-20261225: Panel 1 sect113r1 10000/10000 halving & mixed verified (AA<=0.32%, pure_halv=128.37ns=1.14M, W=64 p75=0.6307x ns/step); Panel 2 4096/4096 DP-replayed [x]P==Q solves (n=23..43, 0 pure-halving collisions over 7.86M steps, OLS=[0.5026,0.5174], n43 step inflation 1.035x/1.118x/1.518x); net ns/useful_step W1=0.7263x (still 1.95x slower than W64 affine), W16=1.0103x, W64=0.9573x (MARGINAL_INCONCLUSIVE, misses <0.95 gate, 0 exponent change); 41 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 37.436s [pcc:unverified]",
+          "value": 0.502614
+        }
+      ],
+      "problem": "binary-field-ecdlp",
+      "unit": "ratio"
+    },
     {
       "better": "lower",
       "first": 8.976,

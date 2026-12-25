@@ -1,5 +1,9 @@
 # Experiment Spec: BIN-HALVING-RHO-STEP-20261225
 # Resolving the sole remaining open item of LEAD-RHO-cheaper-step-primitives (KR-RHO-6654ba): Zhang-Wang Binary Point-Halving Pollard Rho Step Walk on sect113r1 (n=113) & Toy (n in {23, 29, 37, 43}) Ordinary Binary Curves
+# Implementation Commit: 243ed4be8c
+# Otto Audit Status: accept (score 4096, 4 entries, head sha256:5c9871288ab0ae0a4d78be568e09ab33354a7ae1a6996083d1cd396680731627) [pcc:unverified]
+# Lean 4 Verification: 41 theorems (0 sorry) in research/bin_halving_rho_step_20261225/lean/BinHalvingRhoStep.lean [pcc:unverified]
+# Empirical Verdict: MARGINAL_INCONCLUSIVE (falsifier_triggered=false, Panel 1 sect113r1 10000/10000 halving & 10000/10000 mixed-walk verified AA<=0.32% pure_halv=128.4ns=1.14M, Panel 2 4096/4096 DP-replayed [x]P==Q solves p100_coll=0 OLS=[0.5026,0.5174], net ns/useful_step W1=0.7263 W16=1.0103 W64=0.9573, runtime 37.436s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-BIN-HALVING-RHO-STEP-001
 version: 1
@@ -59,18 +63,18 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/bin-halving-rho-step-20261225
-  commit: TBD
+  commit: 243ed4be8c
   frozen:
     - path: research/bin_halving_rho_step_20261225/PROTOCOL.md
-      sha256: TBD
+      sha256: c5defea665886474a33158eddfa0596e6d3a8390795be3c406da3c70d9d8b586
     - path: research/bin_halving_rho_step_20261225/PREDICTIONS.md
-      sha256: TBD
+      sha256: 19782dc2ff0eb7ad245a314e316814ca05da4f03017b26f523538fbf86eb306f
     - path: research/bin_halving_rho_step_20261225/SEEDS.json
-      sha256: TBD
+      sha256: 1172cd1fd27fc431d24b6bd7a3fac799831deb54ce0e5461019c666ef8d334aa
     - path: research/bin_halving_rho_step_20261225/native/Cargo.toml
-      sha256: TBD
+      sha256: e9a79c793ab46d4adfd54b4c376d7b616d84dc635d04532a2c45bb2fe026c014
     - path: research/bin_halving_rho_step_20261225/lean/BinHalvingRhoStep.lean
-      sha256: TBD
+      sha256: 78358ae5d04d4f15fefa0a2bea9246eb306f0baaee3e03ad5ec2dff90e9ee303
 paths:
   root: research/bin_halving_rho_step_20261225
   out: research/bin_halving_rho_step_20261225/results
