@@ -1,0 +1,69 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "n13-seed1-chain-m31-balanced.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n13-seed1-chain-m31-serial.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n13-seed2-chain-m31-balanced.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n13-seed2-chain-m31-serial.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n17-seed1-chain-m31-balanced.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n17-seed1-chain-m31-serial.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n17-seed2-chain-m31-balanced.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n17-seed2-chain-m31-serial.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "n7-seed1-chain-m31-balanced.json": {
+   "sha256": "9c3562008bcd40d863561f0c80e908bc4ff591666be194cedba923309d64e8da",
+   "bytes": 12782
+  },
+  "n7-seed1-chain-m31-balanced.txt": {
+   "sha256": "9c3562008bcd40d863561f0c80e908bc4ff591666be194cedba923309d64e8da",
+   "bytes": 12782
+  },
+  "n7-seed1-chain-m31-serial.json": {
+   "sha256": "bb2875249cece890a63b8c213f19612eea8642fb1ebf75a235ed05dc2f9574b7",
+   "bytes": 12762
+  },
+  "n7-seed1-chain-m31-serial.txt": {
+   "sha256": "bb2875249cece890a63b8c213f19612eea8642fb1ebf75a235ed05dc2f9574b7",
+   "bytes": 12762
+  },
+  "n7-seed2-chain-m31-balanced.json": {
+   "sha256": "184dec07d3dd7f5d69a428469ba5944d3bd99d3004bd003069c3c42e54954802",
+   "bytes": 12784
+  },
+  "n7-seed2-chain-m31-balanced.txt": {
+   "sha256": "184dec07d3dd7f5d69a428469ba5944d3bd99d3004bd003069c3c42e54954802",
+   "bytes": 12784
+  },
+  "n7-seed2-chain-m31-serial.json": {
+   "sha256": "a5d209ed095160e35c9cf56d46c2aabfaaf5b9c9e644ff77411cd0df9a3d06ce",
+   "bytes": 12772
+  },
+  "n7-seed2-chain-m31-serial.txt": {
+   "sha256": "a5d209ed095160e35c9cf56d46c2aabfaaf5b9c9e644ff77411cd0df9a3d06ce",
+   "bytes": 12772
+  }
+ }
+}

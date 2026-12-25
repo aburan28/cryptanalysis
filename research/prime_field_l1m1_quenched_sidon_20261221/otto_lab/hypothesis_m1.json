@@ -1,0 +1,97 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:423507c9cac71bfb3ceb9c29bd9744ccf6a0b32f6dedb37d7323863e6a9aba0c",
+  "title": "H1 (Mythos M1): Coordinate factor bases obey Poisson m=2 yield within +-3% rather than Sidon B_2 collision avoidance",
+  "claim": "Across all 6 ordinary prime-order curves y^2 = x^3 + 3x + b at p in {4099, 16411, 65537}, coordinate-constructible factor bases (x_interval_m2, kummer_dickson_m2) and random_negclosed_m2 reduce abs_poisson_yield_gap_ppm = |Y(V)/Y_Poisson(lambda) - 1| * 1e6 by at least 800000 ppm (80%) relative to the planted log-space Bose-Chowla/greedy Sidon B_2 oracle ceiling baseline (sidon_bm_m2).",
+  "mechanism": "Under the discrete-log map log_G : E(F_p) -> Z/rZ, coordinate-defined sets have flat non-trivial Fourier coefficients by Weil/Kohel-Shparlinski character-sum bounds, so unordered pair sums experience random-mapping Poisson collisions Y(V) ~ 1 - exp(-lambda) instead of zero-collision Sidon B_2 behavior Y(V) = lambda.",
+  "novelty_status": "unverified",
+  "prior_art": "Bose-Chowla (1962) B_m sets; Singer (1938) difference sets; Mythos M1 Sidon coverage headroom min(1, lambda)/(1 - exp(-lambda)) <= e/(e - 1).",
+  "arms": {
+    "baseline": {
+      "command": ["sh", "run_arm.sh", "sidon_bm_m2"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Planted log-space Bose-Chowla + greedy Sidon B_2 oracle ceiling control (0 collisions, Y(V) = lambda)"
+    },
+    "aa": {
+      "command": ["sh", "run_arm.sh", "sidon_bm_m2"],
+      "seeds": [101, 102, 103, 104, 105, 106],
+      "description": "Negative A/A control replaying sidon_bm_m2 on seeds 101..106"
+    },
+    "x_interval_m2": {
+      "command": ["sh", "run_arm.sh", "x_interval_m2"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Canonical-sign contiguous x-interval factor base of size B = floor(sqrt(r))"
+    },
+    "kummer_dickson_m2": {
+      "command": ["sh", "run_arm.sh", "kummer_dickson_m2"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Canonical-sign Dickson/Kummer torus x(u) = u^2 - 2 factor base of size B = floor(sqrt(r))"
+    },
+    "random_negclosed_m2": {
+      "command": ["sh", "run_arm.sh", "random_negclosed_m2"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Seeded negation-closed random factor base of size 2 * floor(B / 2)"
+    }
+  },
+  "baseline": "baseline",
+  "predictions": [
+    {
+      "metric": "abs_poisson_yield_gap_ppm",
+      "arm": "x_interval_m2",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 800000,
+      "kill_below_ppm": 650000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "abs_poisson_yield_gap_ppm",
+      "arm": "kummer_dickson_m2",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 800000,
+      "kill_below_ppm": 650000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "abs_poisson_yield_gap_ppm",
+      "arm": "random_negclosed_m2",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 800000,
+      "kill_below_ppm": 650000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "abs_poisson_yield_gap_ppm",
+      "arm": "aa",
+      "relative_to": "baseline",
+      "max_abs_effect_ppm": 10000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "Toy prime orders r <= 65983 do not prove asymptotic Poisson convergence for arbitrary algebraic curve families.",
+    "Bose-Chowla + greedy Sidon B_2 construction reaches |V| ~ 0.71 sqrt(r) (lambda ~ 0.25) rather than lambda = 0.50."
+  ],
+  "falsification_criterion": "Refuted if any coordinate base deviates from Y_Poisson(lambda) by more than 35% of the Sidon ceiling gap (or reaches >= 1.20 * Y_Poisson).",
+  "interpretation_limits": "Exact census over 6 ordinary prime-order curves at p in {4099, 16411, 65537}; does not constitute an arbitrary-curve formal proof beyond the core Lean 4 SidonCeiling inequality.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any claim of a coordinate-input ECDLP speedup",
+      "any claim on cryptographic-size curves",
+      "any PCC claim without a coordinate-input evaluator"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 30,
+    "max_runs": 60
+  },
+  "code": {
+    "run_arm.sh": "0b278fe5077130083eae00fd2ba8729e099a8fca00d8e4af6eeaa346e1e2af83"
+  }
+}

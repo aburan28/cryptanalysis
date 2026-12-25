@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "cheon_auxin_frontier",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

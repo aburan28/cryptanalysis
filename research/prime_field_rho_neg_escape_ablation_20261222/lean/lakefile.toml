@@ -1,0 +1,6 @@
+name = "rho_neg_escape"
+version = "0.1.0"
+defaultTargets = ["RhoNegEscape"]
+
+[[lean_lib]]
+name = "RhoNegEscape"

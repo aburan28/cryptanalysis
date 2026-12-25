@@ -1,0 +1,8 @@
+{
+  "experiment_id": "WEIL-RESTRICTION-JACOBIAN-CLASS-20261222",
+  "mode": "aa-q5",
+  "seed": 20261222051,
+  "results": [
+    {"q": 5, "n": 3, "family": "plane_quartic", "mode": "sampled", "trials": 2000000, "smooth_curves": 1523630, "distinct_lpolys": 2473, "slice_a1_zero_curves": 272117, "slice_a1_a2_zero_curves": 39962, "slice_a1_a2_zero_distinct_a3": 40, "target_trace_count": 28, "matched_target_count": 25, "matched_target_fraction": 0.892857, "matched_target_traces": [-21, -19, -17, -16, -13, -12, -11, -9, -8, -7, -6, -3, -2, -1, 1, 2, 3, 6, 7, 8, 9, 11, 12, 13, 16], "subfield_trace_count": 8, "matched_subfield_count": 7, "matched_subfield_traces": [-22, -18, -14, -4, 4, 14, 18], "matched_target_curve_count": 25040, "elapsed_ms": 111759, "example_witness": "2X^4+3X^3Y+2X^3Z+3X^2Y^2+2X^2YZ+3XY^2Z+4XYZ^2+2XZ^3+4Y^4+Y^3Z+2YZ^3+Z^4"}
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "branch": "research/prime-m6-addition-chain-20261221",
+  "closed_utc": "2026-12-22T00:06:52+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/tmp/prime_m6_chain_gate_v2 > research/prime_m6_addition_chain_20261221/raw-v2.csv"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T00:04:48+00:00",
+      "wall_s": 0.175
+    }
+  ],
+  "commit": "a96d0982e45958dc5a851a4fd1257d77cac460be",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T00:04:19+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0004Z-prime-m6-chain-d3-panel-corrected",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "sparse-macaulay-d3-rank-panel-corrected",
+      "note": "Exact rank on each of four frozen toy rungs with panel-aligned even-y upper-third target; interpolation degrees 8,13,14,18 all exceed D=3.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 626.0
+    }
+  ],
+  "problem": "prime-field-six-summand-decomposition",
+  "raw": [
+    {
+      "bytes": 633,
+      "path": "research/prime_m6_addition_chain_20261221/raw-v2.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9c/9c8924f1ebc51128ba9f7f1f9a34ff950e288df80773b95963e550e9a30c9179",
+      "sha256": "9c8924f1ebc51128ba9f7f1f9a34ff950e288df80773b95963e550e9a30c9179",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_addition_chain_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_addition_chain_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-chain-d3-panel-corrected",
+  "status": "measured",
+  "summary": "Panel-aligned D=3 sparse Macaulay ranks on four frozen public toy curves; signed interpolation degree N-1 and x-membership degree N both exceed the truncation, so no flat-base relation is certified.",
+  "validation": null
+}
