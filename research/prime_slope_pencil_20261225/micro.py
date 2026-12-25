@@ -69,7 +69,7 @@ def compatible(pairs, labels):
     return len({v for k in labels for v in pairs[k]}) == 6
 
 
-def arm(p, a, r, points, secants, mask, workload, forbidden):
+def arm(p, a, r, points, secants, mask, workload, forbidden, target_universe):
     pairs = [(i, j) for i, j, slope in secants if slope in mask]
     op = Ops(p)
     atoms = [op.add(points[i], points[j], a) for i, j in pairs]
@@ -121,7 +121,8 @@ def arm(p, a, r, points, secants, mask, workload, forbidden):
         samples.append({'Q': Q, 'witness': witness, 'fp_ops': op.fp(),
                         'counts': op.snap(), 'lookups': lookups, 'matches': matches,
                         'selection_fp_ops': tr['selection_fp_ops']})
-    p_rel = len(support) / (r - len(forbidden))
+    target_support = support & target_universe
+    p_rel = len(target_support) / len(target_universe)
     mean = sum(row['fp_ops'] for row in samples) / len(samples)
     # The gate grants every hit a new independent row and omits matrix/descent.
     setup = atom_cost['fp_ops'] + table_cost['fp_ops']
@@ -130,8 +131,9 @@ def arm(p, a, r, points, secants, mask, workload, forbidden):
     retained += sum(sys.getsizeof(v) for v in table.values())
     return {'pairs': pairs, 'atoms': atoms, 'K': len(atoms), 'mask_size': len(mask),
             'atom_cost': atom_cost, 'table_cost': table_cost, 'audit_cost': audit_cost,
-            'support_size': len(support), 'eligible': r - len(forbidden), 'p_rel': p_rel,
-            'p_rel_upper': math.comb(len(atoms), 3) / (r - len(forbidden)) if len(atoms) >= 3 else 0,
+            'support_size': len(support), 'target_support_size': len(target_support),
+            'eligible': len(target_universe), 'p_rel': p_rel,
+            'p_rel_upper': math.comb(len(atoms), 3) / len(target_universe) if len(atoms) >= 3 else 0,
             'N_relations_optimistic': len(points), 'mean_query_fp_ops': mean,
             'setup_fp_ops_without_shared': setup, 'gate_fp_ops_without_shared': gate,
             'retained_python_bytes_lower_bound': retained, 'samples': samples}
@@ -152,17 +154,31 @@ def run_curve(c, n):
     random_mask = set(stream('mask', p).sample(range(p), L))
     forbidden = {None, G, *points}
     workload, target_cost = targets(p, a, b, n, forbidden)
-    selected = arm(p, a, r, points, secants, set(range(L)), workload, forbidden)
-    control = arm(p, a, r, points, secants, random_mask, workload, forbidden)
-    shared = op.fp() + base_cost['fp_ops'] + slope_cost['fp_ops'] + target_cost['fp_ops']
+    audit_op = Ops(p)
+    target_universe = set()
+    for x in range(p // 2, p):
+        y = audit_op.sqrt(rhs(audit_op, x, a, b))
+        if y is not None and y != 0:
+            Q = (x, min(y, p - y))
+            if Q not in forbidden:
+                target_universe.add(Q)
+    assert all(tuple(tr['Q']) in target_universe for tr in workload)
+    selected = arm(p, a, r, points, secants, set(range(L)), workload, forbidden, target_universe)
+    control = arm(p, a, r, points, secants, random_mask, workload, forbidden, target_universe)
+    shared = op.fp() + base_cost['fp_ops'] + slope_cost['fp_ops']
+    selection_mean = target_cost['fp_ops'] / len(workload)
     for out in (selected, control):
         if out['gate_fp_ops_without_shared'] is not None:
-            out['gate_fp_ops'] = shared + out['gate_fp_ops_without_shared']
+            out['gate_fp_ops'] = (shared + out['setup_fp_ops_without_shared']
+                                  + (out['mean_query_fp_ops'] + selection_mean) * B / out['p_rel'])
         else:
             out['gate_fp_ops'] = None
     return {'p': p, 'a': a, 'b': b, 'r': r, 'G': G, 'B': B, 'L': L,
             'points': points, 'base_cost': base_cost, 'slope_cost': slope_cost,
-            'target_cost': target_cost, 'generator_fp_ops': op.fp(),
+            'target_cost': target_cost, 'target_selection_mean_fp_ops': selection_mean,
+            'target_universe_size': len(target_universe),
+            'target_universe_audit_fp_ops_not_charged': audit_op.fp(),
+            'generator_fp_ops': op.fp(),
             'forbidden_size': len(forbidden), 'targets': workload,
             'selected': selected, 'random_slope': control}
 
