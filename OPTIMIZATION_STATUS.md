@@ -215,6 +215,60 @@ counted group ops ~3.8× fewer; the named binary baseline candidate moves from
 Ratchet: the in-memory IC pipeline is ~85% fewer instructions per run than
 increment 2 at the profiled size.
 
+## Increment 6 (2026-12-19): gate the log/alog inversion table on the oracle (PR #3100, stacked on increment 5 / PR #3098)
+
+**Question:** the increment-5 default (online subtract scan) still paid the
+increment-3 log/alog table build — a one-time `2^n`-entry table (~115 ms,
+**26.5% of the run** at degree 23, confirmed by a call counter: `Gf2::new` runs
+exactly once and the whole cost is that build) that makes each individual
+inversion O(1). The scan **batches** inversions (Montgomery within each block of
+the `add_many_lazy` kernel calls `batch_inv`, which inverts one product per four
+lanes), so the table's O(1) inversion is redundant with the batching — but the
+build is paid anyway. `mitm`, by contrast, does ~n²/2 **individual** inversions
+(one `f.inv` per pair in `add_abscissa_key`) and needs the table.
+
+**Change:** a policy flag (`set_gf2_log_table_enabled`) gates `build_log_alog`.
+`ic_run.rs::run_curve` sets it from the oracle before building the binary
+instance — false for the default scan, true for `mitm` — and restores the
+default after. The table cache is keyed by `(field bits, policy)` so a later run
+re-enabling the table is not served the stale empty arc; the flag is read once
+per `Gf2` construction and used for both the cache key and the build decision.
+`Gf2::inv` is unchanged (it uses the table when present, else the chain), so
+`batch_inv` automatically follows the policy.
+
+**Measured (degree 23, same toolchain rustc 1.100.1, same machine load, 3 runs
+each; the table-ON arm reproduces the increment-5 behaviour by forcing the flag):**
+
+| arm | instructions | wall | |
+|---|---|---|---|
+| table ON (increment-5 behaviour) | ~1.16B (1,159M – 1,166M) | 0.29 – 0.32 s | |
+| **table OFF (increment-6 default)** | **~979M (978.9M – 979.5M)** | **0.08 – 0.09 s** | **15.7% fewer instructions, ~3.5× wall** |
+
+The wall win is larger than the instruction win because the table's **two random
+8 MB accesses per inversion were cache stalls** (table-ON ran at ~1 IPC; the
+chain inversion, operating on registers/L1, runs at ~3.7 IPC). `mitm` is
+unchanged (~2.877B, table built, `S = 4.117e3`). Cumulative from increment 2:
+~7.68B → ~979M ≈ **87%**.
+
+**Correctness:** the default run recovers the same log — `S = 1.082e3`,
+`verified=true` (scalar replay), same 622 relations from 994 targets; `mitm`
+keeps its table (`S = 4.117e3`, `verified=true`). 138 tests pass (27
+semaev_decomp/ic_run + 72 ic_boundary/koblitz_fast/binary_subtract + 39
+cli::tools::ic); clippy-neutral (42 pre-existing `-D warnings` on the base, 0
+added, none in the changed files).
+
+**Files changed:**
+- `suite/src/cryptanalysis/semaev_decomp.rs` — `set_gf2_log_table_enabled`
+  policy flag; `gf2_tables_cache` keyed by `(bits, policy)`; `build_log_alog`
+  takes the policy and returns empty when disabled.
+- `suite/src/cryptanalysis/ic_run.rs` — `run_curve` sets the policy from the
+  oracle before building the binary instance, restores the default after.
+
+**Class:** engineering (instructions fell ~15.7%, wall ~3.5×, algorithm and
+answers unchanged; the table is now built iff the pipeline does individual
+inversions). Ratchet: the in-memory IC pipeline is ~87% fewer instructions per
+run than increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
