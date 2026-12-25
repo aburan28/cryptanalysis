@@ -1,0 +1,309 @@
+{
+  "branch": "claude/hec-decomposition-code-g3",
+  "closed_utc": "2026-12-07T07:01:38+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "NBS=42 44",
+        "CELL_TIMEOUT=600",
+        "SEEDS=2774241562",
+        "REPLAY_SEEDS=",
+        "ARMS=arm2_a0.6_L1 arm2_a0.6_L2 arm2_a0.667_L1 arm2_a0.667_L2 arm2_a0.7_L1 arm2_a0.7_L2",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomposition-20261204/decomp_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/ab/pilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T02:06:42+00:00",
+      "wall_s": 3522.062
+    },
+    {
+      "argv": [
+        "env",
+        "SEEDS=2774241562",
+        "REPLAY_SEEDS=",
+        "ARMS=arm2_a0.75_L2 arm2_a0.8_L2",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomposition-20261204/decomp_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/ab/pilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T03:06:08+00:00",
+      "wall_s": 186.902
+    },
+    {
+      "argv": [
+        "env",
+        "NBS=34 36 38 40",
+        "ARMS=walk arm1 arm2_a0.6_L1 arm2_a0.6_L2 arm2_a0.667_L1 arm2_a0.667_L2 arm2_a0.7_L1 arm2_a0.7_L2 arm2_a0.75_L2 arm2_a0.8_L2 rho",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomposition-20261204/decomp_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/ab/measured"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T03:09:42+00:00",
+      "wall_s": 8473.767
+    },
+    {
+      "argv": [
+        "env",
+        "NBS=42 44",
+        "ARMS=walk arm1 arm2_a0.6_L2 arm2_a0.667_L2 arm2_a0.7_L2 arm2_a0.75_L2 arm2_a0.8_L2 rho",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomposition-20261204/decomp_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/ab/measured"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T05:30:56+00:00",
+      "wall_s": 4956.66
+    }
+  ],
+  "commit": "842f8f8b05d0d7bd100dfa88aa06f98fdb91e594",
+  "commit_dirty": false,
+  "created_utc": "2026-12-07T01:33:21+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+  },
+  "id": "20261207T0133Z-hec-decomposition-ab",
+  "metrics": [
+    {
+      "baseline": 45764100.0,
+      "better": "lower",
+      "n": 3,
+      "name": "arm2_total_fmul_nb34",
+      "note": "nb=34 Arm 2 (arm2_a0.8_L2) median counted F_q products (LA mulmods + IC mul); baseline = walk median, reference = rho model (expected_group_ops x c_J), D2 holds only at nb 42, 44",
+      "reference": 64157300.0,
+      "reference_kind": "matched_rho",
+      "spread": [
+        106089000.0,
+        122434000.0
+      ],
+      "unit": "fmul",
+      "value": 112164000.0
+    },
+    {
+      "baseline": 1.37544,
+      "better": "lower",
+      "n": 3,
+      "name": "arm2_wall_s_nb34",
+      "note": "nb=34 Arm 2 (arm2_a0.8_L2) median wall (FB+relations+LA), single thread; baseline = walk median, reference = rho model predicted seconds; all runs verified",
+      "reference": 0.863056,
+      "reference_kind": "matched_rho",
+      "spread": [
+        1.87093,
+        2.06125
+      ],
+      "unit": "wall_s",
+      "value": 1.92511
+    },
+    {
+      "baseline": 176655000.0,
+      "better": "lower",
+      "n": 3,
+      "name": "arm2_total_fmul_nb36",
+      "note": "nb=36 Arm 2 (arm2_a0.8_L2) median counted F_q products (LA mulmods + IC mul); baseline = walk median, reference = rho model (expected_group_ops x c_J), D2 holds only at nb 42, 44",
+      "reference": 123536000.0,
+      "reference_kind": "matched_rho",
+      "spread": [
+        209813000.0,
+        268140000.0
+      ],
+      "unit": "fmul",
+      "value": 240985000.0
+    },
+    {
+      "baseline": 1.42416,
+      "better": "lower",
+      "n": 3,
+      "name": "arm2_wall_s_nb36",
+      "note": "nb=36 Arm 2 (arm2_a0.8_L2) median wall (FB+relations+LA), single thread; baseline = walk median, reference = rho model predicted seconds; all runs verified",
+      "reference": 1.7499,
+      "reference_kind": "matched_rho",
+      "spread": [
+        3.71197,
+        5.56955
+      ],
+      "unit": "wall_s",
+      "value": 5.153
+    },
+    {
+      "baseline": 392009000.0,
+      "better": "lower",
+      "n": 3,
+      "name": "arm2_total_fmul_nb38",
+      "note": "nb=38 Arm 2 (arm2_a0.8_L2) median counted F_q products (LA mulmods + IC mul); baseline = walk median, reference = rho model (expected_group_ops x c_J), D2 holds only at nb 42, 44",
+      "reference": 231558000.0,
+      "reference_kind": "matched_rho",
+      "spread": [
+        342574000.0,
+        380783000.0
+      ],
+      "unit": "fmul",
+      "value": 365285000.0
+    },
+    {
+      "baseline": 2.29716,
+      "better": "lower",
+      "n": 3,
+      "name": "arm2_wall_s_nb38",
+      "note": "nb=38 Arm 2 (arm2_a0.8_L2) median wall (FB+relations+LA), single thread; baseline = walk median, reference = rho model predicted seconds; all runs verified",
+      "reference": 3.39327,
+      "reference_kind": "matched_rho",
+      "spread": [
+        7.75984,
+        8.67764
+      ],
+      "unit": "wall_s",
+      "value": 8.64455
+    },
+    {
+      "baseline": 1280040000.0,
+      "better": "lower",
+      "n": 3,
+      "name": "arm2_total_fmul_nb40",
+      "note": "nb=40 Arm 2 (arm2_a0.8_L2) median counted F_q products (LA mulmods + IC mul); baseline = walk median, reference = rho model (expected_group_ops x c_J), D2 holds only at nb 42, 44",
+      "reference": 452155000.0,
+      "reference_kind": "matched_rho",
+      "spread": [
+        717471000.0,
+        744054000.0
+      ],
+      "unit": "fmul",
+      "value": 727742000.0
+    },
+    {
+      "baseline": 3.95214,
+      "better": "lower",
+      "n": 3,
+      "name": "arm2_wall_s_nb40",
+      "note": "nb=40 Arm 2 (arm2_a0.8_L2) median wall (FB+relations+LA), single thread; baseline = walk median, reference = rho model predicted seconds; all runs verified",
+      "reference": 6.48787,
+      "reference_kind": "matched_rho",
+      "spread": [
+        18.3172,
+        20.4973
+      ],
+      "unit": "wall_s",
+      "value": 19.0501
+    },
+    {
+      "baseline": 11877300000.0,
+      "better": "lower",
+      "n": 3,
+      "name": "arm2_total_fmul_nb42",
+      "note": "nb=42 Arm 2 (arm2_a0.75_L2) median counted F_q products (LA mulmods + IC mul); baseline = walk median, reference = rho model (expected_group_ops x c_J), D2 holds only at nb 42, 44",
+      "reference": 915600000.0,
+      "reference_kind": "matched_rho",
+      "spread": [
+        2109910000.0,
+        2208810000.0
+      ],
+      "unit": "fmul",
+      "value": 2174460000.0
+    },
+    {
+      "baseline": 35.7427,
+      "better": "lower",
+      "n": 3,
+      "name": "arm2_wall_s_nb42",
+      "note": "nb=42 Arm 2 (arm2_a0.75_L2) median wall (FB+relations+LA), single thread; baseline = walk median, reference = rho model predicted seconds; all runs verified",
+      "reference": 12.221,
+      "reference_kind": "matched_rho",
+      "spread": [
+        18.8911,
+        19.83
+      ],
+      "unit": "wall_s",
+      "value": 18.8914
+    },
+    {
+      "baseline": 26812500000.0,
+      "better": "lower",
+      "n": 3,
+      "name": "arm2_total_fmul_nb44",
+      "note": "nb=44 Arm 2 (arm2_a0.7_L2) median counted F_q products (LA mulmods + IC mul); baseline = walk median, reference = rho model (expected_group_ops x c_J), D2 holds only at nb 42, 44",
+      "reference": 1792480000.0,
+      "reference_kind": "matched_rho",
+      "spread": [
+        4072270000.0,
+        4351000000.0
+      ],
+      "unit": "fmul",
+      "value": 4095260000.0
+    },
+    {
+      "baseline": 79.7151,
+      "better": "lower",
+      "n": 3,
+      "name": "arm2_wall_s_nb44",
+      "note": "nb=44 Arm 2 (arm2_a0.7_L2) median wall (FB+relations+LA), single thread; baseline = walk median, reference = rho model predicted seconds; all runs verified",
+      "reference": 26.7588,
+      "reference_kind": "matched_rho",
+      "spread": [
+        44.0638,
+        48.584
+      ],
+      "unit": "wall_s",
+      "value": 47.8803
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "rho_model_over_arm2_total_nb44",
+      "note": "D3: rho model total / Arm 2 total at nb=44 (ratio of medians). Below 1 means Arm 2 is above the rho model (2.28x): measured negative for the sub-rho claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4377
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "walk_over_arm2_total_nb44",
+      "note": "D2: walk total / Arm 2 total at nb=44 (ratio of medians); all 3 seeds lower on total and wall",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 6.547
+    }
+  ],
+  "problem": "hec-g3-point-decomposition-ab",
+  "raw": [
+    {
+      "bytes": 222416,
+      "path": "suite/docs/highgenus/evidence/hec-decomposition-20261204/ab-runs.tar.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/94/94a1040ca7d8de001f764524e6aa63c6f4f0c664cd3275907a05c0af182fc53e",
+      "sha256": "94a1040ca7d8de001f764524e6aa63c6f4f0c664cd3275907a05c0af182fc53e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "suite/docs/highgenus/evidence/hec-decomposition-20261204/report.pdf",
+    "png": [],
+    "svg": [
+      "suite/docs/highgenus/evidence/hec-decomposition-20261204/ab-chart.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "hec-decomposition-ab",
+  "status": "measured",
+  "summary": "Genus-3 jacobi point decomposition A/B (240 runs, all verified, 3 seeds): Arm 2 (reduced base + 2 large primes) is a measured improvement over the Enge-Gaudry walk at nb 42 and 44 (total 0.18x/0.15x, wall 0.53x/0.55x, 3 of 3 seeds); no improvement at nb 34-40 (walk faster in wall). Arm 1 never beats the walk. D3 negative: Arm 2 is 2.28x the rho model at nb 44. D4 negative: slope 1.66 vs the 4/3 bound 1.40. [pcc:unverified]",
+  "validation": null
+}

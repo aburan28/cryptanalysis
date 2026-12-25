@@ -1,0 +1,98 @@
+{
+  "type": "hypothesis",
+  "title": "SIG-D6-SYZYGY-CASCADE-20261222: Chained S_3 non-rewritable syzygy excess vs shape-matched null at n=15, D=6",
+  "claim": "Weil-descended chained S_3 over GF(2^5) at n=15, D=6 produces at least a 2% increase in exact non-rewritable Boolean syzygy count N_syz(6) compared with a block-topology- and degree-profile-matched random Boolean null after exact Koszul and idempotent trivial-syzygy subtraction.",
+  "mechanism": "Weil descent of Semaev S_3 creates quadratic dependencies within the 3-link chain whose syzygies are not spanned by Koszul m(f_j e_i + f_i e_j) or Boolean idempotent m(f_j + 1) e_j generators.",
+  "novelty_status": "unverified",
+  "prior_art": "LEAD-ICE-syzygy-cascade-signatures; LEAD-ICE-chained-semaev-dreg-vs-semiregular.",
+  "arms": {
+    "baseline": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "shape_matched_null"
+      ],
+      "seeds": [
+        1101,
+        1202,
+        1303,
+        1404,
+        1505
+      ],
+      "description": "block-topology and degree-profile matched random Boolean null at n=15, D=6"
+    },
+    "chained_s3": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "chained_s3"
+      ],
+      "seeds": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "description": "exact GF(2) Weil-descended chained S_3 over GF(2^5) at n=15, D=6"
+    },
+    "aa": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "aa_replicate"
+      ],
+      "seeds": [
+        2101,
+        2202,
+        2303,
+        2404,
+        2505
+      ],
+      "description": "independent target-point A/A replicate of chained_s3 at n=15, D=6"
+    }
+  },
+  "baseline": "baseline",
+  "predictions": [
+    {
+      "metric": "n_syz",
+      "arm": "chained_s3",
+      "relative_to": "baseline",
+      "direction": "increase",
+      "minimum_effect_ppm": 20000,
+      "kill_below_ppm": 5000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "n_syz",
+      "arm": "aa",
+      "relative_to": "baseline",
+      "max_abs_effect_ppm": 200000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "Instance-specific target points (b, c1, c2, Qx) in GF(2^5)* induce between-instance variance in trivial_rank.",
+    "At n=15, D=6 the system is already near full-rank collapse (hilbert_dim ~ 1.0 to 1.6), so excess N_syz reflects rank deficit rather than lower d_reg."
+  ],
+  "falsification_criterion": "Falsified if chained_s3 shows monotonic growth with n and >= 2x null variance at n=15, or a d_reg deficit >= 1 persisting to n=15.",
+  "interpretation_limits": "Toy-tier exact GF(2) Macaulay measurements for n in {6,9,12,15} and D in {2,3,4,5,6}; supports no claim at cryptographic scale.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any statement about cryptographic-scale ECDLP security",
+      "any wall-clock extrapolation to large fields"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 30,
+    "max_runs": 30
+  },
+  "code": {
+    "results.jsonl": "881f693540ff596fc18960eba29b9a7493383b6c703d480a81c87238ee2ff303",
+    "run_arm.py": "c3158626166b1834d625be4babcee765540835eb93e3727703a5d3a361b9c426"
+  }
+}

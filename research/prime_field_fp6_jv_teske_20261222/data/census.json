@@ -1,0 +1,6 @@
+[
+  {"p":7,"rand_samples":500,"rand_weak_hits":5,"rand_weak_frac":0.010000,"weak_roots":23,"comp_vertices_total":640,"full2_vertices_total":297,"full2_gt4_count":0,"full2_gt4_frac":0.000000,"d_min":0,"d_median":2,"d_p95":4,"d_max":4,"mean_walk_fpm_dge1":229076.77},
+  {"p":11,"rand_samples":400,"rand_weak_hits":1,"rand_weak_frac":0.002500,"weak_roots":32,"comp_vertices_total":1177,"full2_vertices_total":559,"full2_gt4_count":48,"full2_gt4_frac":0.085868,"d_min":0,"d_median":3,"d_p95":5,"d_max":5,"mean_walk_fpm_dge1":320293.50},
+  {"p":13,"rand_samples":300,"rand_weak_hits":0,"rand_weak_frac":0.000000,"weak_roots":32,"comp_vertices_total":922,"full2_vertices_total":429,"full2_gt4_count":48,"full2_gt4_frac":0.111888,"d_min":0,"d_median":2,"d_p95":5,"d_max":5,"mean_walk_fpm_dge1":393845.15},
+  {"p":17,"rand_samples":200,"rand_weak_hits":0,"rand_weak_frac":0.000000,"weak_roots":24,"comp_vertices_total":1178,"full2_vertices_total":565,"full2_gt4_count":48,"full2_gt4_frac":0.084956,"d_min":0,"d_median":3,"d_p95":5,"d_max":5,"mean_walk_fpm_dge1":594147.67}
+]

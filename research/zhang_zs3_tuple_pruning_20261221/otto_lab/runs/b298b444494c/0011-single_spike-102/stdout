@@ -1,0 +1,1 @@
+arm=single_spike seed=102 metrics={"gamma_fe_milli": 0, "gamma_g1_milli": 0, "gamma_g2_milli": 0, "pruning_gain_index": 5000}

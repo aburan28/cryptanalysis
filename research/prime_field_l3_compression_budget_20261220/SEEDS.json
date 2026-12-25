@@ -1,0 +1,23 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "L3-COMPRESSION-20261220",
+  "root_seed": 2026122003,
+  "primes": [100003, 131071],
+  "m_values": [3, 4],
+  "curves_per_prime": 2,
+  "factor_base_kinds": ["asym", "sym"],
+  "l_divisors": [1, 2, 4, 8, 16, 32, 64, 128, 256],
+  "hash_seeds": [
+    2026122001,
+    2026122002,
+    2026122003,
+    2026122004,
+    2026122005,
+    2026122006,
+    2026122007,
+    2026122008,
+    2026122009,
+    2026122010
+  ],
+  "curve_selection_rule": "For each prime p, scan b = 1, 2, ... for the first two curves y^2 = x^3 + 3x + b over F_p with nonsingular discriminant, j != 0, 1728, prime order r = #E(F_p), and r != p."
+}

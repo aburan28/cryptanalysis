@@ -1,0 +1,77 @@
+{
+  "branch": "research/prime-res-jac-scale-20261222",
+  "closed_utc": "2026-12-22T07:31:31+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_res_jac_scale_20261222/native/target/release/res_jac_scale",
+        "--out",
+        "research/prime_field_res_jac_scale_20261222/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T07:29:01+00:00",
+      "wall_s": 15.513
+    }
+  ],
+  "commit": "7754801913935a4dabe7bd11f4cfca0b121d7863",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T07:28:55+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_res_jac_scale_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0728Z-res-jac-scale-n3-n5",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "q11_q13_hyper_odd_matches",
+      "note": "odd t_E ordinary non-subfield matches on odd-q hyperelliptic genus-3 curves at q=11,13",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "weil-restriction-lpoly-scaling",
+  "raw": [
+    {
+      "bytes": 9335,
+      "path": "research/prime_field_res_jac_scale_20261222/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7f/7ffe44faa9b9283f0d168b6a04402a1e22252952a291cf12fcbaeff7bf6af46a",
+      "sha256": "7ffe44faa9b9283f0d168b6a04402a1e22252952a291cf12fcbaeff7bf6af46a",
+      "uploaded": false
+    },
+    {
+      "bytes": 226,
+      "path": "research/prime_field_res_jac_scale_20261222/validation.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/28/28b203ed3d7c138f35b10b7d0a08248ee75812e840128095297bee17ef2a5b79",
+      "sha256": "28b203ed3d7c138f35b10b7d0a08248ee75812e840128095297bee17ef2a5b79",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_res_jac_scale_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_res_jac_scale_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "res-jac-scale-n3-n5",
+  "status": "measured",
+  "summary": "RES-JAC-SCALE-N3-N5-20261222: falsifier NOT triggered; 0 odd t_E hyperelliptic matches across 900k curves (all 12,020 slice curves in 4-partition family via Phi_9 2-adic obstruction); q=13 quartic slice density 0.006090 <= 0.01; n=5 q=3 slice 0.002460. [pcc:unverified]",
+  "validation": "research/prime_field_res_jac_scale_20261222/validation.json"
+}

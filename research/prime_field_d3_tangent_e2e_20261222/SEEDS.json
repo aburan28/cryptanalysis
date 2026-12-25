@@ -1,0 +1,11 @@
+{
+  "experiment_id": "D3-TANGENT-COVER-E2E-20261222",
+  "prng": "splitmix64",
+  "base_seed": "0xD37A_96E2_2026_1222",
+  "primes": [13, 19, 31, 61, 103, 199],
+  "trials_per_prime": 3,
+  "fq3_check_primes": [7, 13, 19],
+  "rho_table_width": 16,
+  "pm_shared_width": 16,
+  "factor_base_notes": "Full admissible C(F_q) lifts up to B = min(q_third, max_lifts) for complete solvability; every setup/lift/pullback/LA op charged."
+}
