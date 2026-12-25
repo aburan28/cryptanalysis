@@ -2083,27 +2083,35 @@ that extract `f` without forcing `Q(f)=0` by its zero count.
 
 **Formalization status for the new directional, residual-divisor,
 anchor, and interpolation bounds:** the written implications above
-have no checked Lean declaration. The proof map is:
+have no **full geometric** Lean theorem. The proof map is:
 
 | Result | Lean declaration | Missing formal bridge |
 | --- | --- | --- |
 | Directional prefix count for `k<=m-g` | None | Riemann--Roch and section--subset incidences |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
-| Weighted zero-word interpolation screen | None | Local multiplicity of `Q_j`, divisor degree, and score inequality |
+| Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
 
-The purely arithmetic interpolation inequality is a feasible first
-lemma, but does not by itself formalize the line-bundle statement.
-The shared-library revision inspected was
-`aburan28/crypto-lean` at `74f8e91395ec7dddc457f858b7aca9b34fe1a7a4`,
-pinning Lean `v4.35.0` and Mathlib
+The arithmetic lemma was compiled with Lean `v4.35.0` from
+`aburan28/crypto-lean` draft PR #58, commit
+`42ce47499aef89318bea19798681984e6a4b1221`, based on revision
+`74f8e91395ec7dddc457f858b7aca9b34fe1a7a4`. Its three
+declarations' `#print axioms` output lists only `propext` and
+`Quot.sound`. A compiled `.olean` also passed both
+`leanchecker CryptoLeanCore.WeightedZeroWord` and
+`leanchecker --fresh CryptoLeanCore.WeightedZeroWord` locally,
+each with exit status zero. The project pins Mathlib
 `cfc55fc58714a59dc06e6e79edc6d1d95140d3c2`. In this Cloud
 workspace, `elan toolchain install leanprover/lean4:v4.35.0`
 failed during extraction with `No space left on device` on a
 32 GB filesystem; the incomplete temporary toolchain was removed.
-No Lean theorem, axiom audit, or kernel check is claimed. The next
-formal step requires enough workspace storage to install the
-pinned toolchain and build the actual theorem module.
+A reduced official Lean distribution was extracted locally and
+compiled the `Init`-only arithmetic module. The full Mathlib proof
+gate could not run locally. GitHub Actions did not start for draft
+PR #58 because GitHub reported an account billing lock, so
+full-project integration is unverified. Neither this arithmetic
+check nor a future integration build would formalize the missing
+line-bundle premise or the full index-calculus algorithm.
 [pcc:unverified]
 
 A uniform target-independent affine hyperplane through the chart
