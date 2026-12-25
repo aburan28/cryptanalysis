@@ -1,0 +1,15 @@
+{
+  "schema": "m31-three-one-table-manifest/v1",
+  "commit": "fed9551432025c0a39f75bc0b1382cf71ad08b31",
+  "host": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (Homebrew)",
+  "python": "3.13.1",
+  "prng": null,
+  "source_sha256": {
+    "experiments/prime-field-auxiliary-ic/m31-three-one-table/PROTOCOL.md": "0caf780321964e087feb8a97c0a0e24f465cd09c7604d268b6ed80277f8bef73",
+    "experiments/prime-field-auxiliary-ic/m31-three-one-table/pilot.rs": "93dc86551349039ffed07bc91413752c0232fb6b0d3f617cb2b786b82f12661f",
+    "experiments/prime-field-auxiliary-ic/m31-three-one-table/run.py": "a1d30ea752beaf9c12600d5709c052b428f3c4aabc33b64c8167e033ffa9e944",
+    "crates/prime-field-auxiliary-ic/src/field.rs": "a7ed21f1a3cd689cf12b1732dec53f2e4397f2d0dda4521b3f7a55902df7f7a2"
+  },
+  "binary_sha256": "a7e9458f9d59fbe379e5df690c4be1b9c8e6484961717fb5c80180c02e347a35"
+}

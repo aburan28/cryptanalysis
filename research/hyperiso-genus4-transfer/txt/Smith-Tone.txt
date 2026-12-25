@@ -1,0 +1,429 @@
+                                                         Introduction
+                                                        Cryptanalysis
+                                                           Conclusion
+
+
+
+
+                                    Practical Attack on All Parameters
+                                     of the HPPC Signature Scheme
+
+
+                  Pierre Briaud1 , Maxime Bros2 , Ray Perlner2 and Daniel Smith-Tone2,3
+
+                                                                1 Simula UiB
+                                         2 National Institute of Standards and Technology
+                                                         3 University of Louisville
+
+
+
+                                                          14 August, 2025
+
+
+14 August, 2025      Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone    Practical Attack on HPPC   SAC 2025   1/18
+                                                      Introduction     Context
+                                                     Cryptanalysis     General Construction
+                                                        Conclusion     HPPC Definition
+
+
+NIST Additional Signatures
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone        Practical Attack on HPPC   SAC 2025   2/18
+                                                      Introduction     Context
+                                                     Cryptanalysis     General Construction
+                                                        Conclusion     HPPC Definition
+
+
+Candidate: HPPC
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone        Practical Attack on HPPC   SAC 2025   3/18
+                                                      Introduction     Context
+                                                     Cryptanalysis     General Construction
+                                                        Conclusion     HPPC Definition
+
+
+Foundational Idea
+
+
+    Exploit the universal property of the tensor product.
+
+                                                                          ⊗
+                                       F2n              V ×W                         V ⊗W
+                                      ϕ                                                       Bb
+                                                                          B
+                                        F2n                                              X
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone        Practical Attack on HPPC   SAC 2025   4/18
+                                                      Introduction     Context
+                                                     Cryptanalysis     General Construction
+                                                        Conclusion     HPPC Definition
+
+
+Foundational Idea
+
+
+    Exploit the universal property of the tensor product to model the product in F2n .
+
+                                                                          ⊗
+                                       F2n             F2n × F2n                       F2n ⊗ F2n
+                                      ϕ                              ϕ −1                     M
+                                                                         (ϕ
+                                                                              ∗ϕ
+                                        F2n                                        )      F2n
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone         Practical Attack on HPPC   SAC 2025   4/18
+                                                      Introduction     Context
+                                                     Cryptanalysis     General Construction
+                                                        Conclusion     HPPC Definition
+
+
+Foundational Idea
+
+
+    Exploit the universal property of the tensor product to model the product in F2n .
+
+                                                                          ⊗
+                                       F2n             F2n × F2n                       F2n ⊗ F2n
+                                      ϕ                              ϕ −1                     M
+                                                                         (ϕ
+                                                                              ∗ϕ
+                                        F2n                                        )      F2n
+
+                                                                                          Cn−1
+                                                                                              
+    Given F2n = F2 [x]/ ⟨f (x)⟩, we have M = In Cf                                ···      f     .
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone         Practical Attack on HPPC   SAC 2025   4/18
+                                                      Introduction     Context
+                                                     Cryptanalysis     General Construction
+                                                        Conclusion     HPPC Definition
+
+
+Utility
+
+
+    The mixed product property allows for some tricks.
+    Mixed Product Property
+                                         (A ⊗ B)(C ⊗ D) = (AC) ⊗ (BD).
+
+
+                                   ϕ−1 (ϕ (Ax) ϕ (Bx)) = M(A ⊗ B)(x ⊗ x).
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone        Practical Attack on HPPC   SAC 2025   5/18
+                                                      Introduction     Context
+                                                     Cryptanalysis     General Construction
+                                                        Conclusion     HPPC Definition
+
+
+SQUARE in this Framework
+
+
+    Consider SQUARE. Choose invertible S, T : Fqn → Fqn and define F (X ) = X 2 .
+    The SQUARE public key is given by P(x) = T ◦ ϕ−1 ◦ F ◦ ϕ ◦ S(x).
+    With the above framework, we may express this map as
+
+                                            P(x) = T (M(S ⊗ S)(x ⊗ x)),
+
+    or, using matrix forms S, T of the linear maps S, T ,
+
+                                              P(x) = TM(S ⊗ S)(x ⊗ x).
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone        Practical Attack on HPPC   SAC 2025   6/18
+                                                      Introduction     Context
+                                                     Cryptanalysis     General Construction
+                                                        Conclusion     HPPC Definition
+
+
+HPPC
+
+    Hidden Product of Polynomials Composition
+    Choose n ∈ Z+ and construct F2n = F [x]/ ⟨f (x)⟩ using the irreducible f . Fix matrices
+    S, T, M as above. Choose two linearized polynomials
+                                                n−1                                   d
+                                                             2i                                     i
+                                                X                                     X
+                                  ℓ1 (X ) =           αi X , and ℓ2 (X ) =                    βi X 2 .
+                                                i=0                                   i=0
+
+    Let L1 , L2 be the matrix forms of ℓ1 , ℓ2 .
+
+                                     P(x) = TM(L1 ⊗ L2 L1 )(S ⊗ S)(x ⊗ x).
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone        Practical Attack on HPPC   SAC 2025   7/18
+                                                          Introduction     Context
+                                                         Cryptanalysis     General Construction
+                                                            Conclusion     HPPC Definition
+
+
+Inversion
+
+
+    Note that if x′ = L1 Sx, we have
+
+                  Q(x′ ) = TM(In ⊗ L2 )(x′ ⊗ x′ ) = TM(L1 ⊗ L2 L1 )(S ⊗ S)(x ⊗ x) = P(x).
+
+    Since M(In ⊗ L2 )(x′ ⊗ x′ ) = ϕ−1 (ϕ(x′ )ϕ(L2 x′ )), allowing X ′ = ϕ(x′ ),
+
+                                                    Q(x′ ) = Tϕ−1 (X ′ ℓ2 (X ′ )).
+
+    We may invert G (X ′ ) = X ′ ℓ2 (X ′ ) (of degree 2d + 1) by Berlekamp.
+
+
+
+
+14 August, 2025       Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone        Practical Attack on HPPC   SAC 2025   8/18
+                                                      Introduction
+                                                                       Direct Attack
+                                                     Cryptanalysis
+                                                                       MinRank Attack
+                                                        Conclusion
+
+
+On Semi-Regularity
+
+
+    The specification of HPPC claims (Section 7.2) that experiments support the
+    semi-regularity of P(x) − y. However...
+            Evidence suggests that experiments used the SageMath command
+            degree of semi regularity.
+            The SageMath command degree of semi regularity assumes a semi-regular
+            input.
+    Thus, no actual experiment testing the semi-regular claim was performed.
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone         Practical Attack on HPPC   SAC 2025   9/18
+                                                      Introduction
+                                                                       Direct Attack
+                                                     Cryptanalysis
+                                                                       MinRank Attack
+                                                        Conclusion
+
+
+Degree Falls
+
+
+    Our work toward a direct attack on HPPC
+            Experiments targeting degree 3 show nontrivial degree falls.
+            Specifically, two steps of F4 at degree 3 exhibit degree falls.
+            We prove the existence and describe the structure of these degree falls in
+            Propositions 1 and 2.
+    These results significantly undermine the claims of security. (The specification uses the
+    direct attack (Table 9) as the limiting attack.)
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone         Practical Attack on HPPC   SAC 2025   10/18
+                                                      Introduction
+                                                                       Direct Attack
+                                                     Cryptanalysis
+                                                                       MinRank Attack
+                                                        Conclusion
+
+
+HPPC is Specially Structured HFE
+
+
+    Recall that the inversion method with the private key uses the equivalent form
+
+                                        P(x) = T ◦ ϕ−1 ◦ G ◦ ℓ1 ◦ ϕ ◦ S(x).
+
+    Setting F = G and S ′ = ϕ−1 ◦ ℓ1 ◦ ϕ ◦ S, we have
+
+                                           P(x) = T ◦ ϕ−1 ◦ F ◦ ϕ ◦ S ′ (x).
+
+    (The HPPC specification only considers F ′ = G ◦ ℓ1 and assumes that this map is of
+    large Q-rank.)
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone         Practical Attack on HPPC   SAC 2025   11/18
+                                                      Introduction
+                                                                       Direct Attack
+                                                     Cryptanalysis
+                                                                       MinRank Attack
+                                                        Conclusion
+
+
+Attacking HPPC as HFE
+
+
+
+    The observation that the central map (the map G above in our formulation) has
+    degree bound 2d + 1 is sufficient to break HPPC.
+            Generic HFE with degree bound D = 2d + 1 has Q-rank d + 1.
+            Using the big field support minors approach of BBCPS-TV22 results in a
+            reduction of security to 74 bits.
+    But this observation is not the end of the story.
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone         Practical Attack on HPPC   SAC 2025   12/18
+                                                      Introduction
+                                                                       Direct Attack
+                                                     Cryptanalysis
+                                                                       MinRank Attack
+                                                        Conclusion
+
+
+More on the Q-rank of HPPC
+    Recall that we can express the central map as
+
+                         G (X ) = ϕ(M(In ⊗ L2 )(ϕ−1 (X ) ⊗ ϕ−1 (X ))) = X ℓ2 (X )
+
+    Using the definition of ℓ2 and the convenient F2n -algebra
+                            n−1
+    A = {(α, α2 , . . . , α2 ) : α ∈ F2n },
+                                                                                                                  
+                                               β0 β1 · · · βd                                0 ···         0      X
+                                             i 0 0 ··· 0                                    0 ···               2 
+                                                                                                           0  X 
+                      h
+                                          n−1 
+         [G (X )] = X X 2 · · · X 2            .. .. . .    .                               .. . .        ..   ..  .
+                                              .    .     . ..                                .     .       .  . 
+                                                                                                                    n−1
+                                                                0      0     ···        0    0 ···         0       X2
+
+    For char(2) HFE attacks, we consider the sum of this matrix and its transpose.
+    Thus, we have a target rank of 2, not d + 1 (= 11 NIST Security Level-II case).
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone         Practical Attack on HPPC        SAC 2025   13/18
+                                                      Introduction
+                                                                       Direct Attack
+                                                     Cryptanalysis
+                                                                       MinRank Attack
+                                                        Conclusion
+
+
+Special as Q-rank 2 HFE
+
+
+    In general, the MinRank attack for even rank HFE in char(2) is complicated:
+            Model rank condition and
+            solve for input transformation simultaneously.
+    Complication arises due to spurious solutions related to the Frobenius:
+                                                 i           i+1
+                                          λF q + µF q                has same Q-rank.
+                            i            i+1
+    For G above, λG q + µG q                   has Q-rank 4 in general.
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone         Practical Attack on HPPC   SAC 2025   14/18
+                                                      Introduction
+                                                                       Direct Attack
+                                                     Cryptanalysis
+                                                                       MinRank Attack
+                                                        Conclusion
+
+
+MinRank Step Easier
+
+
+    The MinRank proceeds similar to the odd characteristic case for HFE.
+        1   Solve MinRank on public quadratic forms (solutions in F2n ),
+        2   Interpret solution as linearized polynomial form of output transformation,
+        3   Impose linear constraints on recovered low rank matrix for known 0 locations,
+        4   Solve for linearized polynomial form of inverse of input transformation.
+    Effective in recovering a private key practically.
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone         Practical Attack on HPPC   SAC 2025   15/18
+                                                      Introduction
+                                                                       Direct Attack
+                                                     Cryptanalysis
+                                                                       MinRank Attack
+                                                        Conclusion
+
+
+The Attack is Practical
+
+
+    Attack running times for each HPPC security level (in seconds).
+
+                  NIST Level n                    κ       Build SM                       Total Time
+                      2      128                 17        11.320                   464.819 ≈ 00 : 07 : 45
+                      4      192                 21        49.570                  5552.319 ≈ 01 : 32 : 32
+                      5      256                 12∗       27.970∗                25290.409 ≈ 07 : 01 : 30∗
+
+    ∗ Due to memory limitations, we included a suboptimal number of columns and solved
+
+    at a higher degree than 2.
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone         Practical Attack on HPPC   SAC 2025   16/18
+                                                         Introduction
+                                                        Cryptanalysis     Questions?
+                                                           Conclusion
+
+
+Directions
+
+    Could HPPC be repaired?
+        As a quadratic scheme...
+             e.g Replace G (X ) = X ℓ2 (X ) with a sum of similar maps
+                                                                        k−1
+                                                                        X            i
+                                                            F (X ) =           X 2 ℓ2,k (X )...
+                                                                         i=0
+
+                  - Still has HFE structure with a degree bound 2d + 1.
+            Using higher rank tensors, e.g. 3-tensors...
+                    It’s been done before, for example 3-WISE, cubic HFE.
+                    Much less efficient with scaling of parameters.
+                    These schemes are also essentially broken.
+
+
+14 August, 2025      Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone       Practical Attack on HPPC   SAC 2025   17/18
+                                                      Introduction
+                                                     Cryptanalysis     Questions?
+                                                        Conclusion
+
+
+
+
+    Thank you for your attention.
+
+    References:
+            https://csrc.nist.gov/Projects/pqc-dig-sig/round-1-additional-signatures
+            [R23] B. G. Rodriguez. HPPC: Hidden Polynomial Product Composition. Cryptol.
+            ePrint Arch. https://eprint.iacr.org/2023/830 (2023).
+            [BBVPS-TV22] J Baena, P Briaud,D. Cabarcas, R. Perlner, D. Smith-Tone and J.
+            Verbel. Improving Support-Minors Rank Attacks: Applications to GeMSS and
+            Rainbow. Crypto 2022, Springer, LNCS 13509, pp.376-405 (2022).
+
+
+
+
+14 August, 2025   Pierre Briaud, Maxime Bros, Ray Perlner and Daniel Smith-Tone     Practical Attack on HPPC   SAC 2025   18/18
+

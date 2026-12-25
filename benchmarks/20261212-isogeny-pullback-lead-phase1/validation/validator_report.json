@@ -1,0 +1,215 @@
+{
+ "schema": "validator-report/v1",
+ "validator": "validator subagent (independent code), 2026-12-12",
+ "status": "pass",
+ "evidence_dir_note": "raw_data paths are relative to this validation directory; the files are byte-identical copies (sha256 pinned, unchanged) of the producer's records, which now live at workspace docs/notes/isogeny-factor-base-yield-20261212/results/lead-sweep/20261212T221245Z-phase1/ (moved out of the git-ignored runs/). Path relayout by the producer after validation; numbers untouched.",
+ "raw_data": [
+  {
+   "path": "raw/bench-prime-16-baseline.json",
+   "sha256": "95b3b177e603f1d962bf7cfa0a12da3ae512817ff1c14d8c40e0924a0a1ce81c",
+   "original_path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/runs/LEAD-isogeny-pullback-base-20261212/20261212T221245Z-phase1/cells/bench-prime-16/baseline.json"
+  },
+  {
+   "path": "raw/bench-prime-16-lead-m2.json",
+   "sha256": "47c64a66b9d6007cbc2a6bc458882be4c88ed6d29d62519d1afe670854d3cfb0",
+   "original_path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/runs/LEAD-isogeny-pullback-base-20261212/20261212T221245Z-phase1/cells/bench-prime-16/lead-m2.json"
+  },
+  {
+   "path": "raw/bench-prime-16-lead-m3.json",
+   "sha256": "06afd22904a6604fdddb701be4183736a2206221e215d7f4cf66249c149c249c",
+   "original_path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/runs/LEAD-isogeny-pullback-base-20261212/20261212T221245Z-phase1/cells/bench-prime-16/lead-m3.json"
+  },
+  {
+   "path": "raw/bench-prime-18-baseline.json",
+   "sha256": "48e7749200799dc8df78be6342bb440a8ebe4c1f3f6dfd93be07cb723e5ca873",
+   "original_path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/runs/LEAD-isogeny-pullback-base-20261212/20261212T221245Z-phase1/cells/bench-prime-18/baseline.json"
+  },
+  {
+   "path": "raw/bench-prime-18-lead-m2.json",
+   "sha256": "95219a9c92b5a4fd2669712679718ef7b5106421987602c59d8645722cd0dd59",
+   "original_path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/runs/LEAD-isogeny-pullback-base-20261212/20261212T221245Z-phase1/cells/bench-prime-18/lead-m2.json"
+  },
+  {
+   "path": "raw/bench-prime-18-lead-m3.json",
+   "sha256": "7d82aff521871224eed148d9b59f14421f7e1fef138556b1a5052636ad833aba",
+   "original_path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/runs/LEAD-isogeny-pullback-base-20261212/20261212T221245Z-phase1/cells/bench-prime-18/lead-m3.json"
+  },
+  {
+   "path": "raw/verdict.json",
+   "sha256": "0e2407f37876f90fb6b4196e6b7fa20c0b0612b96f9e6b132fa4186543197c5d",
+   "original_path": "/home/user/workspace/docs/notes/isogeny-factor-base-yield-20261212/runs/LEAD-isogeny-pullback-base-20261212/20261212T221245Z-phase1/verdict.json"
+  }
+ ],
+ "headline": [
+  {
+   "name": "speedup geomean baseline_S/lead_S bench-prime-16 m=2",
+   "claimed": 0.7167106901620786,
+   "recomputed": 0.7167106901620786,
+   "rel_tol": 1e-09
+  },
+  {
+   "name": "hit-rate ratio geomean lead/baseline bench-prime-16 m=2 (claimed to 3 decimals; rel_tol is that rounding's half-ulp)",
+   "claimed": 0.902,
+   "recomputed": 0.9018018634180345,
+   "rel_tol": 0.0005543237250554324
+  },
+  {
+   "name": "speedup geomean baseline_S/lead_S bench-prime-16 m=3",
+   "claimed": 0.5904166708262374,
+   "recomputed": 0.5904166708262374,
+   "rel_tol": 1e-09
+  },
+  {
+   "name": "hit-rate ratio geomean lead/baseline bench-prime-16 m=3 (claimed to 3 decimals; rel_tol is that rounding's half-ulp)",
+   "claimed": 14.408,
+   "recomputed": 14.407506261632806,
+   "rel_tol": 3.470294280955025e-05
+  },
+  {
+   "name": "speedup geomean baseline_S/lead_S bench-prime-18 m=2",
+   "claimed": 0.7838726372315229,
+   "recomputed": 0.7838726372315229,
+   "rel_tol": 1e-09
+  },
+  {
+   "name": "hit-rate ratio geomean lead/baseline bench-prime-18 m=2 (claimed to 3 decimals; rel_tol is that rounding's half-ulp)",
+   "claimed": 0.937,
+   "recomputed": 0.9372342175995428,
+   "rel_tol": 0.0005336179295624333
+  },
+  {
+   "name": "speedup geomean baseline_S/lead_S bench-prime-18 m=3",
+   "claimed": 0.6349789102809278,
+   "recomputed": 0.6349789102809278,
+   "rel_tol": 1e-09
+  },
+  {
+   "name": "hit-rate ratio geomean lead/baseline bench-prime-18 m=3 (claimed to 3 decimals; rel_tol is that rounding's half-ulp)",
+   "claimed": 22.964,
+   "recomputed": 22.964094681429906,
+   "rel_tol": 2.17732102421181e-05
+  }
+ ],
+ "checks": [
+  {
+   "name": "all rows verified",
+   "pass": true,
+   "detail": "36 rows across 6 arms; rows with verified != true: none; top-level all_verified/status/configurations_run per arm: bench-prime-16/baseline: True/complete/6; bench-prime-16/lead-m2: True/complete/6; bench-prime-16/lead-m3: True/complete/6; bench-prime-18/baseline: True/complete/6; bench-prime-18/lead-m2: True/complete/6; bench-prime-18/lead-m3: True/complete/6"
+  },
+  {
+   "name": "seeds identical across arms",
+   "pass": true,
+   "detail": "per cell, the ordered seed lists of baseline/lead-m2/lead-m3 are equal with 6 distinct seeds: {'bench-prime-16': True, 'bench-prime-18': True}; seeds [123145648762, 123145689265, 123145729768, 123145770271, 123145810774, 123145851277]; same list in both cells: True; first seed equals every manifest cmd --seed: True"
+  },
+  {
+   "name": "S equals total_gae/sqrt(r) and hit_rate equals relations_found/targets_tried in every row",
+   "pass": true,
+   "detail": "S mismatches: none; hit-rate mismatches: none; exhausted rows: none"
+  },
+  {
+   "name": "verdict.json baseline_s/lead_s maps equal the raw row S values; pairs, better flags and FAIL verdict consistent",
+   "pass": true,
+   "detail": "mismatches: none; verdict='FAIL', carried_m=[], no better=true in any (cell, m): True"
+  },
+  {
+   "name": "arm identity: baseline is prime-abscissa+mitm, lead-mK is isogeny-pullback+mitm m=K with summands K, same size, same r and same recovered log per seed",
+   "pass": true,
+   "detail": "problems: none; sizes from manifest: bench-prime-16: prime-abscissa:size=40, bench-prime-18: prime-abscissa:size=63"
+  },
+  {
+   "name": "software binding: every arm records manifest commit with git_dirty false, one binary_blake3, manifest ca-ic sha256 matches the on-disk binary",
+   "pass": true,
+   "detail": "commit 64b5c9ace8e324d44ceb86913f15cd91ccca4bb3; manifest dirty=False; arm mismatches: none; binary_blake3 values: ['83bb2910961e640ccd33a3354288348b9bdd37fce603070afb660e384ea4f405'] (blake3 not re-hashed: no blake3 tool in the standard library); on-disk /home/user/cryptanalysis/suite/target/release/ca-ic sha256 fcd78db0d748185e0cb0409544a2ac4697e81fcafa9d027fd58df97d8643338d == manifest fcd78db0d748185e0cb0409544a2ac4697e81fcafa9d027fd58df97d8643338d; manifest.json sha256 bc5d5de288bc9c6c18c0fac4cabd678ac265f13b02064387adc5c92209643041"
+  },
+  {
+   "name": "rho reference: 8 verified runs, mean_s recomputed, verdict S/rho ratios equal arithmetic-mean(S)/rho mean_s",
+   "pass": true,
+   "detail": "problems: none; rho mean_s: bench-prime-16: 1.8630602906098042, bench-prime-18: 1.6315933722979126; the S/rho figures aggregate S by arithmetic mean while the speedup is a geomean of paired ratios, and they are stated without the AGENTS.md 5a pricing band (0/0.1/1 GAE): context, not a ranking against rho"
+  },
+  {
+   "name": "status files: every arm exited 0 with status ok and no kill",
+   "pass": true,
+   "detail": "problems: none"
+  }
+ ],
+ "paired_ratios": {
+  "bench-prime-16 m=2": {
+   "pairs": 6,
+   "baseline_S_over_lead_S_by_seed": {
+    "123145648762": 0.6896111648436263,
+    "123145689265": 0.7442531992348059,
+    "123145729768": 0.7003634743440543,
+    "123145770271": 0.6772052912584885,
+    "123145810774": 0.7204399763218892,
+    "123145851277": 0.7728525867074585
+   },
+   "lead_hit_over_baseline_hit_by_seed": {
+    "123145648762": 0.8203677510608204,
+    "123145689265": 1.0619198982835347,
+    "123145729768": 0.8868778280542987,
+    "123145770271": 1.0576923076923077,
+    "123145810774": 0.8233476394849786,
+    "123145851277": 0.7993924523892978
+   }
+  },
+  "bench-prime-16 m=3": {
+   "pairs": 6,
+   "baseline_S_over_lead_S_by_seed": {
+    "123145648762": 0.603624818404334,
+    "123145689265": 0.6356425309427112,
+    "123145729768": 0.5381394775449195,
+    "123145770271": 0.5308575415557951,
+    "123145810774": 0.6315877815775484,
+    "123145851277": 0.6118783256488973
+   },
+   "lead_hit_over_baseline_hit_by_seed": {
+    "123145648762": 11.83673469387755,
+    "123145689265": 20.324786324786324,
+    "123145729768": 13.52542372881356,
+    "123145770271": 13.704918032786885,
+    "123145810774": 13.6032,
+    "123145851277": 14.743703703703703
+   }
+  },
+  "bench-prime-18 m=2": {
+   "pairs": 6,
+   "baseline_S_over_lead_S_by_seed": {
+    "123145648762": 0.7666955179335341,
+    "123145689265": 0.7472250173907482,
+    "123145729768": 0.8161606669286722,
+    "123145770271": 0.8077481440488038,
+    "123145810774": 0.8082558106140504,
+    "123145851277": 0.7599731253668448
+   },
+   "lead_hit_over_baseline_hit_by_seed": {
+    "123145648762": 1.0879264191090672,
+    "123145689265": 0.8608187134502924,
+    "123145729768": 1.03515932688865,
+    "123145770271": 0.8289649427680995,
+    "123145810774": 1.0556414219474497,
+    "123145851277": 0.7989466971137034
+   }
+  },
+  "bench-prime-18 m=3": {
+   "pairs": 6,
+   "baseline_S_over_lead_S_by_seed": {
+    "123145648762": 0.6057963357930686,
+    "123145689265": 0.6112508689850996,
+    "123145729768": 0.6471068853776567,
+    "123145770271": 0.6353396603351485,
+    "123145810774": 0.7102886426349296,
+    "123145851277": 0.6061677372286125
+   },
+   "lead_hit_over_baseline_hit_by_seed": {
+    "123145648762": 24.339318885448918,
+    "123145689265": 24.614035087719298,
+    "123145729768": 23.624908424908426,
+    "123145770271": 20.136054421768705,
+    "123145810774": 24.369953051643193,
+    "123145851277": 21.115702479338843
+   }
+  }
+ },
+ "method": "Loaded the six `ca-ic bench --json` cell records and verdict.json from the producer's run directory, hashed each with SHA-256, and indexed every arm's rows by spec.seed using strict [] access so a missing field raises. For each cell and m I paired the baseline and lead rows on identical seeds and took the geometric mean (exp of the fsum of logs over 6) of baseline s / lead s and of lead decomposition.hit_rate / baseline decomposition.hit_rate; the speedup claims are compared at rel_tol 1e-9, the hit-rate claims, which the producer stated to three decimals, at the rounding half-ulp (0.0005/|claimed|). I then checked that every row's verified is literally true with top-level all_verified and status complete, that the ordered seed lists of the three arms agree per cell with six distinct seeds and match the manifest's --seed, and recomputed what the records allow: s = total_gae/sqrt(r), hit_rate = relations_found/targets_tried, verdict.json's baseline_s/lead_s maps, pairs and better flags, arm identity (factor-base name, oracle m, summands, size, r, recovered log per seed), software commit/dirty flags and the manifest's ca-ic sha256 against the on-disk binary, the rho reference mean and the verdict's S/rho ratios (arithmetic mean of S over rho mean_s, the producer's rule), and the per-arm status files. status is pass only when every headline is within its rel_tol and every check passes.",
+ "code_sha256": "cdf4b9c9ffdd6fc2eca5ac12e9940100d81237f56f5314172662dbc12e99143e"
+}

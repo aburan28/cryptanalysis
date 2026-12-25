@@ -1,0 +1,4 @@
+{"checked_entries": 400, "failures": 0, "n": 20, "p": 4099, "r": 4073}
+{"checked_entries": 576, "failures": 0, "n": 24, "p": 65519, "r": 65831}
+{"checked_entries": 784, "failures": 0, "n": 28, "p": 131071, "r": 131009}
+{"checked_entries": 900, "failures": 0, "n": 30, "p": 524287, "r": 524497}

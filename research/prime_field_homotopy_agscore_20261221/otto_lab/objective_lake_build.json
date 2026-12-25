@@ -1,0 +1,11 @@
+{
+  "question_id": "sha256:71ced9949101b37dca2a1a5710851aa94b6ed711e02f459e2ccab805b08e7898",
+  "statement": "Clean standalone `lake build` and `lean HomotopyAgScore.lean` axiom audit succeed with 18 proved theorems, 0 sorryAx, and standard axioms only under leanprover/lean4:v4.34.1.",
+  "type": "objective",
+  "verifier": {
+    "checker": "check_lean_build.py",
+    "checker_sha256": "1cbe381d162c5fa86511ebba844a3cf4a7649dee259837b6971a38f2c5a2f95e",
+    "kind": "certificate",
+    "timeout_seconds": 180
+  }
+}

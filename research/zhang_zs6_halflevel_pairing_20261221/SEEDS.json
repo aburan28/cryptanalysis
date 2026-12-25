@@ -1,0 +1,16 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "ZS6-HALF-LEVEL-PAIRING",
+  "root_seed": 2026122106,
+  "a_ladder": [2, 3, 4],
+  "b_ladder": [5, 10, 17],
+  "g_ladder": [1, 2],
+  "svd_eps": 1e-9,
+  "otto_primary_seeds": [101, 102, 103, 104],
+  "otto_aa_seeds": [201, 202, 203, 204],
+  "prng": "SplitMix64(root_seed ^ (seed_id * 0x9E3779B97F4A7C15) ^ (cell_index * 0xBF58476D1CE4E5B9))",
+  "streams": {
+    "prime_modulus_and_freqs": "role 1: per (seed, B, g), deterministically selects prime M in (2 Y^2 + 17, 4 Y^2 + 97) and coprime frequencies a_1, a_2 in {1, ..., M - 1} with fractional phases theta_k = (2 a_k mod M) / M in [0.15, 0.85] and |theta_2 - theta_1| >= 0.15",
+    "wrapped_irrational_phase": "role 2: per (seed, B, g), deterministically selects irrational real phase alpha_irr in [0.15, 0.85] for explicit modulo-P_0(B) wrapped congruence evaluation"
+  }
+}
