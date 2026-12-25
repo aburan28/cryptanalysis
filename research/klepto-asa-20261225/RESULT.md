@@ -237,12 +237,36 @@ pairs gives:
 | 4 | `113/128` | `49/256` |
 | 8 | `32513/32768` | `16129/65536` |
 
-Candidate collisions and prior random-oracle queries change these ideal
-values by a birthday-scale term; they do not explain the constant advantage
-when the honest encryption min-entropy is large. The same fork applies to
-Figure 16's generic `Gamma_1` when the underlying flexible ASA exposes its
-one-bit carrier to a detector holding the embedded key. Thus the written
-`Pr[L1]=Pr[L2]` step in Theorem 5, and the analogous `Pr[G1]=Pr[G2]` step
+The detector makes its two random-oracle queries only *after* outputs 2 and
+3, so it has no prior queries. If each fresh honest encryption has
+min-entropy at least `eta`, couple the at most `3s` candidate ciphertexts
+to distinct ideal-oracle inputs. A union bound puts coupling failure at
+`epsilon <= C(3s,2) 2^-eta`; the honest outputs 2 and 3 collide with
+probability at most `2^-eta`. Therefore the actual game advantage is at
+least `(q_s^2 + (1-q_s)^2 - 1/2 - epsilon - 2^(-eta-1))/2` whenever this
+quantity is positive. For `s=4`, this is at least
+`49/256 - (133/4) 2^-eta`. The detector uses three encryption-oracle
+calls and two random-oracle queries, whereas Theorem 2's stated upper
+bound for these counts is `2 Adv_IND$(PKE) + 90 2^-eta`. The reset test
+does not use the ciphertext's distribution: either value of the repeated
+bit gives the same agreement probability. Thus negligible PKE IND$ advantage
+and large `eta` cannot account for this constant gap under the written game
+`[pcc:unverified]`.
+
+An abstract countermodel also isolates the generic Theorem 5 transition.
+Let the honest algorithm return a uniform string from an even-size set,
+and let a stateless `fSub` use a secret balanced predicate `F_k` to select
+outputs whose predicate bit equals its requested leak bit, with the same
+`s`-trial cap. The embedded-key holder reads `F_k(y)` from each output.
+When the comparison game independently samples a uniform leak bit on
+every call, averaging over that bit gives exactly independent uniform
+honest outputs, even after a reset. In `Gamma_1`, a fork after output 1
+requests the same saved ciphertext bit twice, so the holder's two predicate
+bits have the table's agreement bias. A keyed pseudorandom balanced
+predicate supplies the usual hidden-key interpretation; the stated gap in
+the *augmented* game already holds for a fixed balanced predicate. Thus the
+written `Pr[L1]=Pr[L2]` step in Theorem 5, and the analogous
+`Pr[G1]=Pr[G2]` step
 in Theorem 2, appear invalid for the stated saved-state reset oracle. This
 does **not** refute a no-reset version, the type-2 construction, or every
 possible asymmetric ASA. Independent review should check the game parsing
