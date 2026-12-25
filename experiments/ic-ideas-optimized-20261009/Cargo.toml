@@ -1,9 +1,0 @@
-[workspace]
-members = [
-    "a1_n53_control",
-    "a1_n53_fast_index",
-    "a1_n53_sorted_index",
-    "a1_n53_bucket_index",
-    "a1_n53_offset_index",
-]
-resolver = "2"

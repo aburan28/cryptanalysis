@@ -1,3 +1,0 @@
-rational roots=420, nonzero=419
-maximum denominator=11, maximum cross-determinant=2046
-independent gcd and pairwise determinant replay passed
