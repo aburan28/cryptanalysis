@@ -1,0 +1,5 @@
+name = "bgg-tropical-bsg-energy"
+defaultTargets = ["BggTropicalBsgEnergy"]
+
+[[lean_lib]]
+name = "BggTropicalBsgEnergy"
