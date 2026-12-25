@@ -30,3 +30,13 @@ removing the first ten generated signatures (rank 256). The wrong holder
 had rank 254 and did not match the signing public key. These are one planted
 correctness control, not independent samples or an asymmetric-exclusivity
 proof `[pcc:unverified]`.
+
+## Source replay, 2026-12-25T16:10:09Z
+
+After the reveal commit `c832171fb9` was pushed, the same release example
+was rerun with the revealed seed and a separate output path. Both the runner
+and a separate `shasum -a 256` invocation returned the frozen root
+`3fbe7992d9fb0060ae211dfa2463d3fd6ded800685bbd3f6e689c61a3129634a`;
+`cmp -s` found the original and replay files byte-identical. This is
+deterministic replay by the same producer and executable, not independent
+verification of the ECDSA or Curve25519 arithmetic `[pcc:unverified]`.
