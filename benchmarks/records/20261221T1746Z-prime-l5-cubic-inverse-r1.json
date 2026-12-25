@@ -1,0 +1,110 @@
+{
+  "branch": "research/prime-l5-cubic-inverse-20261221",
+  "closed_utc": "2026-12-21T17:53:54+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_l5_cubic_inverse_20261221/native/target/release/l5-cubic-inverse",
+        "--out",
+        "research/prime_field_l5_cubic_inverse_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T17:46:23+00:00",
+      "wall_s": 16.229
+    }
+  ],
+  "commit": "bfdc5ee0cafbe8e713b11ab3fe5662033b36060b",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T17:46:23+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T1746Z-prime-l5-cubic-inverse-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "real_fbeta_max_abs_z_u3",
+      "note": "Maximum |z_U3| of centered ||1_A - density||_{U^3} on real A = log_G(F_beta) across 12 (p, beta) cells (p in {1009,2017,4099}, beta in {0.35,0.45,0.55,0.65}; range [-2.0830, +1.7433], all < 3.0) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.083
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "real_fbeta_max_corr_s3",
+      "note": "Maximum Green-Tao centered L^2(Z/rZ) correlation corr(Phi, 1_{S_3}) of inverse-extracted quadratic phase with m=3 decomposability across 12 (p, beta) cells (all < 0.05; L2-normalized max 0.037077) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.016071
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "planted_quad_median_z_u3",
+      "note": "Planted quadratic-Bohr positive control A_quad z_U3 across 12 seeded trials at threshold |F_{0.65}| (diagnostic max 53.5955 at p=2017, beta=0.65) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        4.6636,
+        30.5675
+      ],
+      "unit": "ratio",
+      "value": 25.4213
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "planted_quad_harmonic_recovery_rate",
+      "note": "Fraction of planted A_quad positive-control trials recovering exact m*(c_2, c_1) mod r with m in {1, 2} (11/12 = 0.9167 exact m=1 fundamental + 1/12 exact m=2 second harmonic; 0/12 recovered by linear U^2 Fourier peak) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    }
+  ],
+  "problem": "ic:l5-cubic-inverse",
+  "raw": [
+    {
+      "bytes": 20115,
+      "path": "research/prime_field_l5_cubic_inverse_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/db/db5d43b5bb4821a4a1140b7531128bca2cf36fda49b776ebcb13cb3d9cbc0e50",
+      "sha256": "db5d43b5bb4821a4a1140b7531128bca2cf36fda49b776ebcb13cb3d9cbc0e50",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_l5_cubic_inverse_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_l5_cubic_inverse_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-l5-cubic-inverse-r1",
+  "status": "measured",
+  "summary": "Wave 8B Cross-Math L5 (L5-CUBIC-INVERSE-20261221): exact O(r^2 + |A|^3) 128-bit integer Gowers U^3 norm and derivative-frequency quadratic-phase inverse extractor across 12 (p, beta) cells (p in {1009, 2017, 4099}, beta in {0.35, 0.45, 0.55, 0.65}), plus Otto lab (56 entries, audit --reverify green) and core Lean 4 GowersU3.lean (0 sorry, standard axioms only). Falsifier did not fire (0/12 cells). Real log_G(F_beta) has max |z_U3| = 2.0830 < 3.0 and max corr(Phi, 1_{S_3}) = 0.016071 < 0.05 (P2 confirmed 12/12). Planted quadratic-Bohr positive control A_quad has 0/12 U^2 peak matches vs 11/12 exact m=1 (c_2, c_1) + 1/12 exact m=2 2*(c_2, c_1) recovery (12/12 Bohr harmonic recovery; median z_U3 = 25.42, range 4.66..30.57, diagnostic max 53.60) [pcc:unverified].",
+  "validation": null
+}

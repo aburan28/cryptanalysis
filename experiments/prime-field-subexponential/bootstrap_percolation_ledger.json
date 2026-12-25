@@ -1,0 +1,1628 @@
+{
+  "arity_ledgers": [
+    {
+      "arity": 2,
+      "critical_delta": {
+        "exact": "1/4",
+        "float": 0.25
+      },
+      "global_plus_linear_algebra_optimum": {
+        "alpha": {
+          "exact": "2/3",
+          "float": 0.6666666666666666
+        },
+        "total_exponent": {
+          "exact": "4/3",
+          "float": 1.3333333333333333
+        }
+      },
+      "sample_alpha_rows": [
+        {
+          "alpha": {
+            "exact": "0",
+            "float": 0.0
+          },
+          "charged_total_exponent": {
+            "exact": "2",
+            "float": 2.0
+          },
+          "global_edge_table_exponent": {
+            "exact": "2",
+            "float": 2.0
+          },
+          "root_alternatives_exponent": {
+            "exact": "1",
+            "float": 1.0
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "0",
+            "float": 0.0
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1/4",
+            "float": 0.25
+          },
+          "charged_total_exponent": {
+            "exact": "7/4",
+            "float": 1.75
+          },
+          "global_edge_table_exponent": {
+            "exact": "7/4",
+            "float": 1.75
+          },
+          "root_alternatives_exponent": {
+            "exact": "3/4",
+            "float": 0.75
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1/2",
+            "float": 0.5
+          },
+          "charged_total_exponent": {
+            "exact": "3/2",
+            "float": 1.5
+          },
+          "global_edge_table_exponent": {
+            "exact": "3/2",
+            "float": 1.5
+          },
+          "root_alternatives_exponent": {
+            "exact": "1/2",
+            "float": 0.5
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "1",
+            "float": 1.0
+          }
+        },
+        {
+          "alpha": {
+            "exact": "3/4",
+            "float": 0.75
+          },
+          "charged_total_exponent": {
+            "exact": "3/2",
+            "float": 1.5
+          },
+          "global_edge_table_exponent": {
+            "exact": "5/4",
+            "float": 1.25
+          },
+          "root_alternatives_exponent": {
+            "exact": "1/4",
+            "float": 0.25
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "3/2",
+            "float": 1.5
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1",
+            "float": 1.0
+          },
+          "charged_total_exponent": {
+            "exact": "2",
+            "float": 2.0
+          },
+          "global_edge_table_exponent": {
+            "exact": "1",
+            "float": 1.0
+          },
+          "root_alternatives_exponent": {
+            "exact": "0",
+            "float": 0.0
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "2",
+            "float": 2.0
+          }
+        }
+      ],
+      "subex_seed_alpha_zero": {
+        "global_edge_table_exponent": 2,
+        "root_alternatives_exponent": 1
+      }
+    },
+    {
+      "arity": 3,
+      "critical_delta": {
+        "exact": "4/27",
+        "float": 0.14814814814814814
+      },
+      "global_plus_linear_algebra_optimum": {
+        "alpha": {
+          "exact": "3/4",
+          "float": 0.75
+        },
+        "total_exponent": {
+          "exact": "3/2",
+          "float": 1.5
+        }
+      },
+      "sample_alpha_rows": [
+        {
+          "alpha": {
+            "exact": "0",
+            "float": 0.0
+          },
+          "charged_total_exponent": {
+            "exact": "3",
+            "float": 3.0
+          },
+          "global_edge_table_exponent": {
+            "exact": "3",
+            "float": 3.0
+          },
+          "root_alternatives_exponent": {
+            "exact": "2",
+            "float": 2.0
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "0",
+            "float": 0.0
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1/4",
+            "float": 0.25
+          },
+          "charged_total_exponent": {
+            "exact": "5/2",
+            "float": 2.5
+          },
+          "global_edge_table_exponent": {
+            "exact": "5/2",
+            "float": 2.5
+          },
+          "root_alternatives_exponent": {
+            "exact": "3/2",
+            "float": 1.5
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1/2",
+            "float": 0.5
+          },
+          "charged_total_exponent": {
+            "exact": "2",
+            "float": 2.0
+          },
+          "global_edge_table_exponent": {
+            "exact": "2",
+            "float": 2.0
+          },
+          "root_alternatives_exponent": {
+            "exact": "1",
+            "float": 1.0
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "1",
+            "float": 1.0
+          }
+        },
+        {
+          "alpha": {
+            "exact": "3/4",
+            "float": 0.75
+          },
+          "charged_total_exponent": {
+            "exact": "3/2",
+            "float": 1.5
+          },
+          "global_edge_table_exponent": {
+            "exact": "3/2",
+            "float": 1.5
+          },
+          "root_alternatives_exponent": {
+            "exact": "1/2",
+            "float": 0.5
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "3/2",
+            "float": 1.5
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1",
+            "float": 1.0
+          },
+          "charged_total_exponent": {
+            "exact": "2",
+            "float": 2.0
+          },
+          "global_edge_table_exponent": {
+            "exact": "1",
+            "float": 1.0
+          },
+          "root_alternatives_exponent": {
+            "exact": "0",
+            "float": 0.0
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "2",
+            "float": 2.0
+          }
+        }
+      ],
+      "subex_seed_alpha_zero": {
+        "global_edge_table_exponent": 3,
+        "root_alternatives_exponent": 2
+      }
+    },
+    {
+      "arity": 4,
+      "critical_delta": {
+        "exact": "27/256",
+        "float": 0.10546875
+      },
+      "global_plus_linear_algebra_optimum": {
+        "alpha": {
+          "exact": "4/5",
+          "float": 0.8
+        },
+        "total_exponent": {
+          "exact": "8/5",
+          "float": 1.6
+        }
+      },
+      "sample_alpha_rows": [
+        {
+          "alpha": {
+            "exact": "0",
+            "float": 0.0
+          },
+          "charged_total_exponent": {
+            "exact": "4",
+            "float": 4.0
+          },
+          "global_edge_table_exponent": {
+            "exact": "4",
+            "float": 4.0
+          },
+          "root_alternatives_exponent": {
+            "exact": "3",
+            "float": 3.0
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "0",
+            "float": 0.0
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1/4",
+            "float": 0.25
+          },
+          "charged_total_exponent": {
+            "exact": "13/4",
+            "float": 3.25
+          },
+          "global_edge_table_exponent": {
+            "exact": "13/4",
+            "float": 3.25
+          },
+          "root_alternatives_exponent": {
+            "exact": "9/4",
+            "float": 2.25
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1/2",
+            "float": 0.5
+          },
+          "charged_total_exponent": {
+            "exact": "5/2",
+            "float": 2.5
+          },
+          "global_edge_table_exponent": {
+            "exact": "5/2",
+            "float": 2.5
+          },
+          "root_alternatives_exponent": {
+            "exact": "3/2",
+            "float": 1.5
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "1",
+            "float": 1.0
+          }
+        },
+        {
+          "alpha": {
+            "exact": "3/4",
+            "float": 0.75
+          },
+          "charged_total_exponent": {
+            "exact": "7/4",
+            "float": 1.75
+          },
+          "global_edge_table_exponent": {
+            "exact": "7/4",
+            "float": 1.75
+          },
+          "root_alternatives_exponent": {
+            "exact": "3/4",
+            "float": 0.75
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "3/2",
+            "float": 1.5
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1",
+            "float": 1.0
+          },
+          "charged_total_exponent": {
+            "exact": "2",
+            "float": 2.0
+          },
+          "global_edge_table_exponent": {
+            "exact": "1",
+            "float": 1.0
+          },
+          "root_alternatives_exponent": {
+            "exact": "0",
+            "float": 0.0
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "2",
+            "float": 2.0
+          }
+        }
+      ],
+      "subex_seed_alpha_zero": {
+        "global_edge_table_exponent": 4,
+        "root_alternatives_exponent": 3
+      }
+    },
+    {
+      "arity": 8,
+      "critical_delta": {
+        "exact": "823543/16777216",
+        "float": 0.04908698797225952
+      },
+      "global_plus_linear_algebra_optimum": {
+        "alpha": {
+          "exact": "8/9",
+          "float": 0.8888888888888888
+        },
+        "total_exponent": {
+          "exact": "16/9",
+          "float": 1.7777777777777777
+        }
+      },
+      "sample_alpha_rows": [
+        {
+          "alpha": {
+            "exact": "0",
+            "float": 0.0
+          },
+          "charged_total_exponent": {
+            "exact": "8",
+            "float": 8.0
+          },
+          "global_edge_table_exponent": {
+            "exact": "8",
+            "float": 8.0
+          },
+          "root_alternatives_exponent": {
+            "exact": "7",
+            "float": 7.0
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "0",
+            "float": 0.0
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1/4",
+            "float": 0.25
+          },
+          "charged_total_exponent": {
+            "exact": "25/4",
+            "float": 6.25
+          },
+          "global_edge_table_exponent": {
+            "exact": "25/4",
+            "float": 6.25
+          },
+          "root_alternatives_exponent": {
+            "exact": "21/4",
+            "float": 5.25
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1/2",
+            "float": 0.5
+          },
+          "charged_total_exponent": {
+            "exact": "9/2",
+            "float": 4.5
+          },
+          "global_edge_table_exponent": {
+            "exact": "9/2",
+            "float": 4.5
+          },
+          "root_alternatives_exponent": {
+            "exact": "7/2",
+            "float": 3.5
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "1",
+            "float": 1.0
+          }
+        },
+        {
+          "alpha": {
+            "exact": "3/4",
+            "float": 0.75
+          },
+          "charged_total_exponent": {
+            "exact": "11/4",
+            "float": 2.75
+          },
+          "global_edge_table_exponent": {
+            "exact": "11/4",
+            "float": 2.75
+          },
+          "root_alternatives_exponent": {
+            "exact": "7/4",
+            "float": 1.75
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "3/2",
+            "float": 1.5
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1",
+            "float": 1.0
+          },
+          "charged_total_exponent": {
+            "exact": "2",
+            "float": 2.0
+          },
+          "global_edge_table_exponent": {
+            "exact": "1",
+            "float": 1.0
+          },
+          "root_alternatives_exponent": {
+            "exact": "0",
+            "float": 0.0
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "2",
+            "float": 2.0
+          }
+        }
+      ],
+      "subex_seed_alpha_zero": {
+        "global_edge_table_exponent": 8,
+        "root_alternatives_exponent": 7
+      }
+    },
+    {
+      "arity": 16,
+      "critical_delta": {
+        "exact": "437893890380859375/18446744073709551616",
+        "float": 0.023738275363452854
+      },
+      "global_plus_linear_algebra_optimum": {
+        "alpha": {
+          "exact": "16/17",
+          "float": 0.9411764705882353
+        },
+        "total_exponent": {
+          "exact": "32/17",
+          "float": 1.8823529411764706
+        }
+      },
+      "sample_alpha_rows": [
+        {
+          "alpha": {
+            "exact": "0",
+            "float": 0.0
+          },
+          "charged_total_exponent": {
+            "exact": "16",
+            "float": 16.0
+          },
+          "global_edge_table_exponent": {
+            "exact": "16",
+            "float": 16.0
+          },
+          "root_alternatives_exponent": {
+            "exact": "15",
+            "float": 15.0
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "0",
+            "float": 0.0
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1/4",
+            "float": 0.25
+          },
+          "charged_total_exponent": {
+            "exact": "49/4",
+            "float": 12.25
+          },
+          "global_edge_table_exponent": {
+            "exact": "49/4",
+            "float": 12.25
+          },
+          "root_alternatives_exponent": {
+            "exact": "45/4",
+            "float": 11.25
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "1/2",
+            "float": 0.5
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1/2",
+            "float": 0.5
+          },
+          "charged_total_exponent": {
+            "exact": "17/2",
+            "float": 8.5
+          },
+          "global_edge_table_exponent": {
+            "exact": "17/2",
+            "float": 8.5
+          },
+          "root_alternatives_exponent": {
+            "exact": "15/2",
+            "float": 7.5
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "1",
+            "float": 1.0
+          }
+        },
+        {
+          "alpha": {
+            "exact": "3/4",
+            "float": 0.75
+          },
+          "charged_total_exponent": {
+            "exact": "19/4",
+            "float": 4.75
+          },
+          "global_edge_table_exponent": {
+            "exact": "19/4",
+            "float": 4.75
+          },
+          "root_alternatives_exponent": {
+            "exact": "15/4",
+            "float": 3.75
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "3/2",
+            "float": 1.5
+          }
+        },
+        {
+          "alpha": {
+            "exact": "1",
+            "float": 1.0
+          },
+          "charged_total_exponent": {
+            "exact": "2",
+            "float": 2.0
+          },
+          "global_edge_table_exponent": {
+            "exact": "1",
+            "float": 1.0
+          },
+          "root_alternatives_exponent": {
+            "exact": "0",
+            "float": 0.0
+          },
+          "seed_linear_algebra_exponent": {
+            "exact": "2",
+            "float": 2.0
+          }
+        }
+      ],
+      "subex_seed_alpha_zero": {
+        "global_edge_table_exponent": 16,
+        "root_alternatives_exponent": 15
+      }
+    }
+  ],
+  "critical_scaling": "d=delta_k*b^(-(k-1)), delta_k=(k-1)^(k-1)/k^k",
+  "density_recursion": "x_next=b+(1-b)*(1-(1-x^k)^d)",
+  "finite_calibration": {
+    "fixtures": [
+      {
+        "atom_count": 18,
+        "field_prime": 11,
+        "maximum_absolute_error": 0.6666666666666667,
+        "panels": [
+          {
+            "absolute_error": 0.6666666666666667,
+            "actual_closure_fraction": 0.3333333333333333,
+            "average_alternatives_per_target": 9.88888888888889,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 7,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 0.36625514403292175,
+            "seed_fraction": 0.3333333333333333,
+            "threshold": 1
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 9.88888888888889,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 4,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 1.6956256668190828,
+            "seed_fraction": 0.5555555555555556,
+            "threshold": 2
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 9.88888888888889,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 4,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 2.930041152263374,
+            "seed_fraction": 0.6666666666666666,
+            "threshold": 3
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 9.88888888888889,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 4.652796829751563,
+            "seed_fraction": 0.7777777777777778,
+            "threshold": 4
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 9.88888888888889,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 1,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 9.88888888888889,
+            "seed_fraction": 1.0,
+            "threshold": 5
+          }
+        ]
+      },
+      {
+        "atom_count": 38,
+        "field_prime": 31,
+        "maximum_absolute_error": 0.8421052631578947,
+        "panels": [
+          {
+            "absolute_error": 0.8421052631578947,
+            "actual_closure_fraction": 0.15789473684210525,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 9,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 0.20386583896685875,
+            "seed_fraction": 0.15789473684210525,
+            "threshold": 1
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 4,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 0.943823328550272,
+            "seed_fraction": 0.2631578947368421,
+            "threshold": 2
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 4,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 1.63092671173487,
+            "seed_fraction": 0.3157894736842105,
+            "threshold": 3
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 4,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 2.5898512135419463,
+            "seed_fraction": 0.3684210526315789,
+            "threshold": 4
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 3.8659003537419134,
+            "seed_fraction": 0.42105263157894735,
+            "threshold": 5
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 5.504377652105186,
+            "seed_fraction": 0.47368421052631576,
+            "threshold": 6
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 10.049830802403298,
+            "seed_fraction": 0.5789473684210527,
+            "threshold": 7
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 13.04741369387896,
+            "seed_fraction": 0.631578947368421,
+            "threshold": 8
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 16.58863882259958,
+            "seed_fraction": 0.6842105263157895,
+            "threshold": 9
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 16.58863882259958,
+            "seed_fraction": 0.6842105263157895,
+            "threshold": 10
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 25.483229870857347,
+            "seed_fraction": 0.7894736842105263,
+            "threshold": 11
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 30.927202829935307,
+            "seed_fraction": 0.8421052631578947,
+            "threshold": 12
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 37.096032105339894,
+            "seed_fraction": 0.8947368421052632,
+            "threshold": 13
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 44.035021216841486,
+            "seed_fraction": 0.9473684210526315,
+            "threshold": 14
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 51.78947368421053,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 1,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 51.78947368421053,
+            "seed_fraction": 1.0,
+            "threshold": 15
+          }
+        ]
+      },
+      {
+        "atom_count": 50,
+        "field_prime": 53,
+        "maximum_absolute_error": 0.88,
+        "panels": [
+          {
+            "absolute_error": 0.003294213644129365,
+            "actual_closure_fraction": 0.08,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 16,
+            "predicted_least_fixed_point": 0.08329421364412937,
+            "scaled_density_d_b_cubed": 0.038154240000000006,
+            "seed_fraction": 0.08,
+            "threshold": 1
+          },
+          {
+            "absolute_error": 0.88,
+            "actual_closure_fraction": 0.12,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 25,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 0.12877055999999998,
+            "seed_fraction": 0.12,
+            "threshold": 2
+          },
+          {
+            "absolute_error": 0.84,
+            "actual_closure_fraction": 0.16,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 6,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 0.30523392000000005,
+            "seed_fraction": 0.16,
+            "threshold": 3
+          },
+          {
+            "absolute_error": 0.8,
+            "actual_closure_fraction": 0.2,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 5,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 0.5961600000000001,
+            "seed_fraction": 0.2,
+            "threshold": 4
+          },
+          {
+            "absolute_error": 0.8,
+            "actual_closure_fraction": 0.2,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 5,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 0.5961600000000001,
+            "seed_fraction": 0.2,
+            "threshold": 5
+          },
+          {
+            "absolute_error": 0.76,
+            "actual_closure_fraction": 0.24,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 4,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 1.0301644799999998,
+            "seed_fraction": 0.24,
+            "threshold": 6
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 4,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 2.4418713600000004,
+            "seed_fraction": 0.32,
+            "threshold": 7
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 3.4768051199999994,
+            "seed_fraction": 0.36,
+            "threshold": 8
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 4.769280000000001,
+            "seed_fraction": 0.4,
+            "threshold": 9
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 4.769280000000001,
+            "seed_fraction": 0.4,
+            "threshold": 10
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 4.769280000000001,
+            "seed_fraction": 0.4,
+            "threshold": 11
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 6.347911679999999,
+            "seed_fraction": 0.44,
+            "threshold": 12
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 6.347911679999999,
+            "seed_fraction": 0.44,
+            "threshold": 13
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 8.241315839999999,
+            "seed_fraction": 0.48,
+            "threshold": 14
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 10.47810816,
+            "seed_fraction": 0.52,
+            "threshold": 15
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 13.086904320000002,
+            "seed_fraction": 0.56,
+            "threshold": 16
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 16.09632,
+            "seed_fraction": 0.6,
+            "threshold": 17
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 19.534970880000003,
+            "seed_fraction": 0.64,
+            "threshold": 18
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 27.814440959999995,
+            "seed_fraction": 0.72,
+            "threshold": 19
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 32.71249152,
+            "seed_fraction": 0.76,
+            "threshold": 20
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 44.16830207999999,
+            "seed_fraction": 0.84,
+            "threshold": 21
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 50.783293439999994,
+            "seed_fraction": 0.88,
+            "threshold": 22
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 58.02782976,
+            "seed_fraction": 0.92,
+            "threshold": 23
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 1,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 74.52,
+            "seed_fraction": 1.0,
+            "threshold": 24
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 1,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 74.52,
+            "seed_fraction": 1.0,
+            "threshold": 25
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 74.52,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 1,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 74.52,
+            "seed_fraction": 1.0,
+            "threshold": 26
+          }
+        ]
+      },
+      {
+        "atom_count": 67,
+        "field_prime": 61,
+        "maximum_absolute_error": 0.9104477611940298,
+        "panels": [
+          {
+            "absolute_error": 0.0023827004399271726,
+            "actual_closure_fraction": 0.05970149253731343,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 16,
+            "predicted_least_fixed_point": 0.062084192977240604,
+            "scaled_density_d_b_cubed": 0.03633981454431245,
+            "seed_fraction": 0.05970149253731343,
+            "threshold": 1
+          },
+          {
+            "absolute_error": 0.9104477611940298,
+            "actual_closure_fraction": 0.08955223880597014,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 27,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 0.12264687408705449,
+            "seed_fraction": 0.08955223880597014,
+            "threshold": 2
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 5,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 0.5678096022548819,
+            "seed_fraction": 0.14925373134328357,
+            "threshold": 3
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 4,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 1.558069548587396,
+            "seed_fraction": 0.208955223880597,
+            "threshold": 4
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 4,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 2.3257481308359966,
+            "seed_fraction": 0.23880597014925373,
+            "threshold": 5
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 4.542476818039055,
+            "seed_fraction": 0.29850746268656714,
+            "threshold": 6
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 6.046036644809983,
+            "seed_fraction": 0.3283582089552239,
+            "threshold": 7
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 7.8493999415714875,
+            "seed_fraction": 0.3582089552238806,
+            "threshold": 8
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 9.979821569231808,
+            "seed_fraction": 0.3880597014925373,
+            "threshold": 9
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 15.330859260881816,
+            "seed_fraction": 0.44776119402985076,
+            "threshold": 10
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 18.605985046687973,
+            "seed_fraction": 0.47761194029850745,
+            "threshold": 11
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 26.491724802803777,
+            "seed_fraction": 0.5373134328358209,
+            "threshold": 12
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 31.156848494929882,
+            "seed_fraction": 0.5671641791044776,
+            "threshold": 13
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 36.33981454431244,
+            "seed_fraction": 0.5970149253731343,
+            "threshold": 14
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 42.0678778118597,
+            "seed_fraction": 0.6268656716417911,
+            "threshold": 15
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 3,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 42.0678778118597,
+            "seed_fraction": 0.6268656716417911,
+            "threshold": 16
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 48.368293158479865,
+            "seed_fraction": 0.6567164179104478,
+            "threshold": 17
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 62.7951995325719,
+            "seed_fraction": 0.7164179104477612,
+            "threshold": 18
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 70.97620028186027,
+            "seed_fraction": 0.746268656716418,
+            "threshold": 19
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 79.83857255385446,
+            "seed_fraction": 0.7761194029850746,
+            "threshold": 20
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 99.71645110959335,
+            "seed_fraction": 0.835820895522388,
+            "threshold": 21
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 110.78646711515452,
+            "seed_fraction": 0.8656716417910447,
+            "threshold": 22
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 122.64687408705453,
+            "seed_fraction": 0.8955223880597015,
+            "threshold": 23
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 122.64687408705453,
+            "seed_fraction": 0.8955223880597015,
+            "threshold": 24
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 135.32492688620152,
+            "seed_fraction": 0.9253731343283582,
+            "threshold": 25
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 135.32492688620152,
+            "seed_fraction": 0.9253731343283582,
+            "threshold": 26
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 141.97908761502651,
+            "seed_fraction": 0.9402985074626866,
+            "threshold": 27
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 2,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 155.93471201924697,
+            "seed_fraction": 0.9701492537313433,
+            "threshold": 28
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 1,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 170.77611940298507,
+            "seed_fraction": 1.0,
+            "threshold": 29
+          },
+          {
+            "absolute_error": 0.0,
+            "actual_closure_fraction": 1.0,
+            "average_alternatives_per_target": 170.77611940298507,
+            "critical_delta_arity_four": 0.10546875,
+            "predicted_iterations": 1,
+            "predicted_least_fixed_point": 1.0,
+            "scaled_density_d_b_cubed": 170.77611940298507,
+            "seed_fraction": 1.0,
+            "threshold": 30
+          }
+        ]
+      }
+    ],
+    "model": "independent uniformly mixed children with measured mean alternatives",
+    "source": "arity_four_height_control.json"
+  },
+  "genus_2_7_comparison": [
+    {
+      "charged_total_exponent": {
+        "exact": "8/5",
+        "float": 1.6
+      },
+      "comparison_arity": 4,
+      "comparison_scope": "k=g+2 extrapolates the first nondegenerate genus-two pattern; it is not an existence theorem for every curve model",
+      "genus": 2,
+      "optimal_alpha": {
+        "exact": "4/5",
+        "float": 0.8
+      }
+    },
+    {
+      "charged_total_exponent": {
+        "exact": "5/3",
+        "float": 1.6666666666666667
+      },
+      "comparison_arity": 5,
+      "comparison_scope": "k=g+2 extrapolates the first nondegenerate genus-two pattern; it is not an existence theorem for every curve model",
+      "genus": 3,
+      "optimal_alpha": {
+        "exact": "5/6",
+        "float": 0.8333333333333334
+      }
+    },
+    {
+      "charged_total_exponent": {
+        "exact": "12/7",
+        "float": 1.7142857142857142
+      },
+      "comparison_arity": 6,
+      "comparison_scope": "k=g+2 extrapolates the first nondegenerate genus-two pattern; it is not an existence theorem for every curve model",
+      "genus": 4,
+      "optimal_alpha": {
+        "exact": "6/7",
+        "float": 0.8571428571428571
+      }
+    },
+    {
+      "charged_total_exponent": {
+        "exact": "7/4",
+        "float": 1.75
+      },
+      "comparison_arity": 7,
+      "comparison_scope": "k=g+2 extrapolates the first nondegenerate genus-two pattern; it is not an existence theorem for every curve model",
+      "genus": 5,
+      "optimal_alpha": {
+        "exact": "7/8",
+        "float": 0.875
+      }
+    },
+    {
+      "charged_total_exponent": {
+        "exact": "16/9",
+        "float": 1.7777777777777777
+      },
+      "comparison_arity": 8,
+      "comparison_scope": "k=g+2 extrapolates the first nondegenerate genus-two pattern; it is not an existence theorem for every curve model",
+      "genus": 6,
+      "optimal_alpha": {
+        "exact": "8/9",
+        "float": 0.8888888888888888
+      }
+    },
+    {
+      "charged_total_exponent": {
+        "exact": "9/5",
+        "float": 1.8
+      },
+      "comparison_arity": 9,
+      "comparison_scope": "k=g+2 extrapolates the first nondegenerate genus-two pattern; it is not an existence theorem for every curve model",
+      "genus": 7,
+      "optimal_alpha": {
+        "exact": "9/10",
+        "float": 0.9
+      }
+    }
+  ],
+  "schema": "prime-field-bootstrap-percolation/v1",
+  "scope": [
+    "Exponent identities and critical constants are exact within the independent-child model.",
+    "Finite calibration uses measured mean relation counts but does not assume the curve hypergraph is independent.",
+    "A compressed implicit relation family can evade explicit edge enumeration and is outside this model.",
+    "No wall time is measured and no performance or faster-DLP claim is made."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "branch": "research/prime-lhw-polymem-20261222",
+  "closed_utc": "2026-12-22T07:42:54+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_lhw_polymem_20261222/native/target/release/lhw_polymem",
+        "research/prime_field_lhw_polymem_20261222/results"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T07:41:31+00:00",
+      "wall_s": 1.078
+    }
+  ],
+  "commit": "cfd1a6763fc7deec99492fb4eac998bcd051325b",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T07:41:26+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0741Z-lhw-polymem-collision-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 90,
+      "name": "aa_mismatches",
+      "note": "m20_w5 A/A replicate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 30,
+      "name": "polymem_median_ratio_m20_w4",
+      "note": "m=20, w=4; steps/sqrt(C(m,w)); 4 dyn entries",
+      "reference": 1.05,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 44.24
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 30,
+      "name": "polymem_median_ratio_m20_w5",
+      "note": "m=20, w=5; steps/sqrt(C(m,w)); 4 dyn entries",
+      "reference": 2.12,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 29.85
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 30,
+      "name": "polymem_median_ratio_m24_w4",
+      "note": "m=24, w=4; steps/sqrt(C(m,w)); 4 dyn entries",
+      "reference": 2.07,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 46.71
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 30,
+      "name": "polymem_median_ratio_m24_w5",
+      "note": "m=24, w=5; steps/sqrt(C(m,w)); 4 dyn entries",
+      "reference": 2.62,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 68.35
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 270,
+      "name": "polymem_max_dynamic_entries",
+      "note": "constant O(1) Floyd memory",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4.0
+    }
+  ],
+  "problem": "lhw-ecdlp-polymem",
+  "raw": [
+    {
+      "bytes": 389118,
+      "path": "research/prime_field_lhw_polymem_20261222/results/raw_runs.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5c/5cc27c9edea56b62fd28ec2776e87aef61f2a97194d3a1d32017929829afb0e4",
+      "sha256": "5cc27c9edea56b62fd28ec2776e87aef61f2a97194d3a1d32017929829afb0e4",
+      "uploaded": false
+    },
+    {
+      "bytes": 27421,
+      "path": "research/prime_field_lhw_polymem_20261222/results/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fd/fdbb77a00f89ce8186bcfea6500c3da4c2b7635c4b9bd43adbc741e2ac6ec810",
+      "sha256": "fdbb77a00f89ce8186bcfea6500c3da4c2b7635c4b9bd43adbc741e2ac6ec810",
+      "uploaded": false
+    },
+    {
+      "bytes": 274,
+      "path": "research/prime_field_lhw_polymem_20261222/results/run_meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c0/c0a658fe36f24c269fcc69fe23476ab677b9af4e467e4746d8b44f1d9ecda452",
+      "sha256": "c0a658fe36f24c269fcc69fe23476ab677b9af4e467e4746d8b44f1d9ecda452",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_lhw_polymem_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_lhw_polymem_20261222/REPORT.svg",
+      "research/prime_field_lhw_polymem_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "lhw-polymem-collision-20261222",
+  "status": "measured",
+  "summary": "FALSIFIED: lhw_polymem_rho keeps 4 dynamic entries (<10) with 100% blind recovery (270/270 + 30/30 A/A), but median steps/sqrt(C(m,w)) is 29.85x-68.35x across focal cells (20,4),(20,5),(24,4),(24,5), exceeding 2.5x due to same-side birthday collisions [pcc:unverified]",
+  "validation": null
+}

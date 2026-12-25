@@ -1,0 +1,88 @@
+{
+  "branch": "codex/prime-m6-coordinate-character-20261222",
+  "closed_utc": "2026-12-22T18:33:54+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_coordinate_character_20261222/solve_controls.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T18:26:05+00:00",
+      "wall_s": 0.417
+    }
+  ],
+  "commit": "90cc152159cff403a9838f96b60a9dca6aca233a",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T18:25:58+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1825Z-coordinate-character-controls-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 16,
+      "name": "cold_target_logs_recovered",
+      "note": "Each Q recovered independently by exact 3+3, rho32 and rho3",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 16.0
+    }
+  ],
+  "problem": "prime-field-ecdlp-coordinate-character",
+  "raw": [
+    {
+      "bytes": 15059,
+      "path": "research/prime_m6_coordinate_character_20261222/controls.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/23/23d910e8cc5914a2439ae15353c554c5fd1ff70f1f80100f8b06045a08d1515b",
+      "sha256": "23d910e8cc5914a2439ae15353c554c5fd1ff70f1f80100f8b06045a08d1515b",
+      "uploaded": false
+    },
+    {
+      "bytes": 231,
+      "path": "research/prime_m6_coordinate_character_20261222/controls-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/38/38a97faade23311502f0676978d9a56b2596bca4961ee9cafa84bf6b48acf568",
+      "sha256": "38a97faade23311502f0676978d9a56b2596bca4961ee9cafa84bf6b48acf568",
+      "uploaded": false
+    },
+    {
+      "bytes": 11210,
+      "path": "research/prime_m6_coordinate_character_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3f/3fcae095d129bcb82434d75c8cc7d7b428d9d8d92bf9c04a65ca626068681509",
+      "sha256": "3fcae095d129bcb82434d75c8cc7d7b428d9d8d92bf9c04a65ca626068681509",
+      "uploaded": false
+    },
+    {
+      "bytes": 275,
+      "path": "research/prime_m6_coordinate_character_20261222/exceptions.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/24/242e75b3b66d25b417e8c7a95d67477684c06860107a1277553e66c9a7e9bff3",
+      "sha256": "242e75b3b66d25b417e8c7a95d67477684c06860107a1277553e66c9a7e9bff3",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_coordinate_character_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_coordinate_character_20261222/support.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "coordinate-character-controls-20261222",
+  "status": "measured",
+  "summary": "Sixteen coordinate-only Q logs recovered independently by exact 3+3 and two cold same-Q rho variants",
+  "validation": null
+}
