@@ -1080,6 +1080,23 @@ density relative to the unique-witness regime, but the solver must
 still find a representation in `p^o(1)` work for those targets and
 certify or cheaply abandon the others. [pcc:unverified]
 
+The overprovisioned pointwise-mixing argument can use the smaller
+`m~gL/log L` representation length from the polylogarithmic-base
+schedule, while replacing that schedule's base by the enlarged
+colored base. Choose `t=2^a~m^beta` for any fixed
+`0<beta<1/2`, put `r=m/t`, and again take
+`K_c=ceil(r*N^(1/r))`. Then
+
+`r=Theta_g(L^(1-beta)/(log L)^(1-beta))`,
+`log K_c=Theta_g(L^beta*(log L)^(1-beta))=o(r)`.
+
+Hence `t*K_c=p^o(1)`, `H=N^(1/(a+1))=p^o(1)`, and the same
+near-overlap and Fourier bounds give pointwise pairwise-uniform
+leaf outputs. The full-target second moment and typical fixed-base
+coverage statements follow unchanged. This reduces the sampled
+base scale for a fixed `beta`, but not the `H^t` search burden or
+the missing additive filter. [pcc:unverified]
+
 Even with larger lists, a fresh arbitrary hash of each pair sum does
 not maintain the previous level's bucket constraint after addition.
 If each of the two final retained lists has at most `H` elements and
