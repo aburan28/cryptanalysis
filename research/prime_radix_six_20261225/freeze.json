@@ -21,7 +21,7 @@
       65521,
       131101
     ],
-    "target_law": "coordinate-only: domain='target'; shuffle the integer list range(p//2,p), take first 16/32 x with a square root and use least root y; exclude G and O"
+    "target_law": "coordinate-only: domain='target'; sample x by randrange(p//2,p) without replacement, take first 16/32 with a square root and use least root y; exclude G and O; charge rejected root trials"
   },
   "curves": [
     {
@@ -89,5 +89,11 @@
   "id": "RADIX-SIX-20261225",
   "public_seed_hex": "b658d8cedf4736b0a1822f606878baec",
   "python_prng": "For domain and p, random.Random(int.from_bytes(SHA256(bytes.fromhex(public_seed_hex)+b'|'+domain.encode()+b'|'+str(p).encode()).digest(),'big')); CPython 3.13 Mersenne Twister",
+  "resource_cap": "5 minutes and 512 MiB per curve; timeout is censored, not mathematical failure",
+  "source_sha256": {
+    "choose_curves.py": "eecd0faeba7f79f0e65837325ab15645f4a3e735ae5e6969c3f047a82ea828b1",
+    "controls.py": "5900c035636e002aa06ee91106059d1c43c09231d3bca6a9caf6e77ccdc86fa4",
+    "micro.py": "e32dec4e75b1841471b0df7ad5d886b4042b66ed82fa59da5c65d90a83442480"
+  },
   "statistics": "Exact algebraic bound is primary; toy timings are descriptive. No superiority claim, confidence interval, equivalence test, or asymptotic fit from these four small rungs. All failures retained. No censoring planned."
 }
