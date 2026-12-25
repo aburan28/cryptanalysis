@@ -16,6 +16,7 @@ from toy_jacobian import GenusTwo
 P = 31
 M = 4
 K = 9
+PROTOCOL = "unique_thinning_elimination_protocol.md"
 
 
 def expression(coefficients, x):
@@ -179,7 +180,7 @@ def main():
         if indices != planted or point_sum(curve, indices, points) != curve.neg(target):
             raise AssertionError("signed algebra did not replay to the target")
     print(json.dumps({
-        "protocol": "unique_thinning_elimination_protocol.md",
+        "protocol": PROTOCOL,
         "prime": P,
         "points": points,
         "length": M,
