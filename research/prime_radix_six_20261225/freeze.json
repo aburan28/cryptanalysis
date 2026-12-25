@@ -1,0 +1,24 @@
+{
+  "id": "RADIX-SIX-20261225",
+  "frozen_at_utc": "2026-12-25T01:08:00Z",
+  "public_seed_hex": "b658d8cedf4736b0a1822f606878baec",
+  "python_prng": "For domain and p, random.Random(int.from_bytes(SHA256(bytes.fromhex(public_seed_hex)+b'|'+domain.encode()+b'|'+str(p).encode()).digest(),'big')); CPython 3.13 Mersenne Twister",
+  "curve_search": {
+    "p_dev": [4099, 32749],
+    "p_final": [65521, 131101],
+    "a_b_draw": "domain='curve'; draw a,b by randrange(p), reject singular; retain first curve whose order FactorDB status is P; FactorDB queried before any primality test",
+    "generator": "first non-infinity point by ascending x with least modular square root y",
+    "target_law": "coordinate-only: domain='target'; shuffle the integer list range(p//2,p), take first 16/32 x with a square root and use least root y; exclude G and O"
+  },
+  "candidate": {
+    "B": "least integer B with B**6 >= r",
+    "blocks": "F[j,a]=[a*B**j]G, j=0..5, a=0..B-1, including O as zero digit",
+    "table": "first three radix digits, canonical scalar s in [0,B**3)",
+    "trial": "for k=0,1,...,ceil(r/B**3)-1, compare Q-[k*B**3]G with table; output s+k*B**3; verify",
+    "yield_endpoint": "exact probability B**3/r for one fixed giant-step trial over uniform subgroup target; empirical rate on frozen coordinate targets",
+    "cost_endpoint": "cold Fp M+S+A+I including factor-base, table, failed lookups, verification, root extraction; peak retained bytes; N_relations=1 because factor-base logs known",
+    "gate": "candidate cold cost divided by rho cold cost must trend below r**(1/2) in the exponent, not just improve toy constants"
+  },
+  "controls": "same coordinate targets, cold plain and negation-aware Pollard rho with counted Fp operations; same underlying curve arithmetic; independent [d]G=Q replay",
+  "statistics": "Exact algebraic bound is primary; toy timings are descriptive. No superiority claim, confidence interval, equivalence test, or asymptotic fit from these four small rungs. All failures retained. No censoring planned."
+}
