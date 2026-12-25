@@ -1,0 +1,79 @@
+{
+  "schema": "pplus1-validation/v1",
+  "standing": "producer-run [pcc:unverified]",
+  "checks": {
+    "factor_fixture_mirror": {
+      "status": "pass",
+      "fixtures": ["104", "113", "129", "256"],
+      "products_prime_factors_and_bit_lengths": true
+    },
+    "cm_candidate_mirror": {
+      "status": "pass",
+      "p_below_500_inert_candidates": 426,
+      "rust_test_threshold": 250
+    },
+    "svg_visual_qa": {
+      "status": "pass",
+      "rendered_and_inspected": true
+    },
+    "local_pdf_qa": {
+      "status": "pass",
+      "pages": 6,
+      "contains_reproduction_and_references": true,
+      "first_and_last_pages_rendered": true
+    },
+    "remote_pdf_qa": {
+      "status": "pass",
+      "git_blob_sha": "b2e37813431261c8bb3f2264b4b1f33eb5f1c367",
+      "bytes": 15398,
+      "parsed_pages": 6,
+      "full_text_and_diagram_present": true,
+      "note": "Remote PDF differs from the first local rendering by one ASCII whitespace byte; parsed remote output was checked directly. No byte-identical claim is made."
+    },
+    "rust_example_build_and_tests": {
+      "status": "not_completed",
+      "toolchain": "Rust 1.101.0 temporary installation",
+      "checkout": "public fork sparse checkout succeeded",
+      "foreground_build": "exceeded the 300-second command window",
+      "background_build": "sandbox became unresponsive before a final result was available",
+      "pass_claimed": false
+    },
+    "fork_ci": {
+      "status": "failed_not_source_diagnostic",
+      "head": "b22228f63e455ac832a826bc9e012b1a4c0aebdd",
+      "check_runs": 118,
+      "observation": "Rust, Python, Go, C/C++, packaging and other unrelated jobs failed within seconds; job logs were unavailable through this channel. No source-specific failure or pass is inferred."
+    },
+    "required_clippy_gate": {
+      "status": "not_run"
+    },
+    "independent_pcc_verification": {
+      "status": "not_claimed"
+    }
+  },
+  "remote_git_blob_sha": {
+    "suite/examples/pplus1_solinas.rs": "91dbb26769816b9e926d8c614e768a561c1e64b0",
+    "BOUNDS.svg": "e9afb2a1dd7568f4f164ef09ae5cba6c3c30c7ac",
+    "PROTOCOL.md": "d96aed71cbc29e51fa1e34c505fb21d3f07b0dc9",
+    "REPORT.md": "1faf0b5543b52fb3532ed9234f844d4927e347e3",
+    "REPORT.pdf": "b2e37813431261c8bb3f2264b4b1f33eb5f1c367",
+    "render_report.py": "244278c02c01145955b4a8dcd3289a02c6f71dba"
+  },
+  "historical_exploratory_seeds": {
+    "registration": "post hoc provenance only; not preregistered",
+    "semaev_smoke_targets": "20261225; excluded trace-zero smoke test from arbitrary-curve aggregate",
+    "curve_aggregate": "4242",
+    "104_bit_recovery": "10417",
+    "113_bit_recovery": "113",
+    "129_bit_recovery": "129",
+    "256_bit_recovery": "256",
+    "committed_rust_reproduction": "fixed synthetic scalar; no random generation"
+  },
+  "claim_limits": [
+    "no standard-curve attack",
+    "no index-calculus speedup",
+    "no isolated timing claim",
+    "no literature novelty claim",
+    "no completed Rust test or clippy claim"
+  ]
+}

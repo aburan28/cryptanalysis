@@ -25,10 +25,12 @@
 | Primality of p and listed factors | Producer-run pass | Independent SymPy mirror; not independent PCC verification. |
 | CM candidate-count mirror | Producer-run pass | 426 inert candidates below p=500, above the Rust test's >=250 threshold. |
 | SVG rendering and visual QA | Producer-run pass | `BOUNDS.svg` rendered to PNG and inspected. |
-| PDF parse/text/visual QA | Producer-run pass | Six pages, full section 12 and references present, first/last pages rendered and inspected, ASCII-only bytes. |
-| Rust formatting/build/test | Blocked, not run | No `cargo`, `rustc`, or `rustfmt` in the execution environment. |
-| Full private suite checkout | Blocked | Available authenticated channel exposes file contents but not a clone; unauthenticated Git transport requested credentials. |
-| Required clippy gate | Blocked, not run | Requires the full suite and Rust toolchain. |
+| Local PDF parse/text/visual QA | Producer-run pass | Six pages, full section 12 and references present, first/last pages rendered and inspected. |
+| Remote PDF parse QA | Producer-run pass | Committed Git blob parsed directly as six pages with diagram and full report text. One ASCII whitespace byte differs from the first local rendering; no byte-identical claim is made. |
+| Rust toolchain and checkout | Partial | Rust 1.101.0 was installed temporarily and a public sparse fork checkout succeeded. |
+| Rust example build/tests | Not completed | Foreground build exceeded the 300-second command window; background build environment became unresponsive before a final result. |
+| Required clippy gate | Not run | No completed full-suite build was available. |
+| Fork CI | Failed, not source-diagnostic | 118 checks at the PDF commit included broad failures across unrelated Rust, Python, Go, C/C++, packaging and other jobs within seconds. Logs were unavailable; no source-specific conclusion is drawn. |
 | PCC standing | Unverified | No PCC claim minted and no independent signed verdict. |
 | Isolated benchmark / benchrec | Not claimed | Wall times are exploratory correctness diagnostics, not qualified benchmark comparisons. |
 
@@ -45,4 +47,4 @@ The committed reproduction uses fixed public synthetic fixtures and no random in
 
 ## Claim boundary
 
-All mathematical and measured results remain [pcc:unverified]. The PR does not claim an attack on standardized nonzero-trace P-256 or Curve25519, an index-calculus improvement, a literature-first result, or a qualified wall-time speedup.
+All mathematical and measured results remain [pcc:unverified]. The PR does not claim an attack on standardized nonzero-trace P-256 or Curve25519, an index-calculus improvement, a literature-first result, a completed Rust test/clippy run, or a qualified wall-time speedup.
