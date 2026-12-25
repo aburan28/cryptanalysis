@@ -11,10 +11,13 @@ analysis-*.json
 /analysis-summary-r2.json
 /analysis-summary-r3.json
 /analysis-summary-r4.json
+/analysis-summary-r5.json
 /replay-summary-r2.json
 /replay-summary-r4.json
+/replay-summary-r5.json
 /results-all-r1.json
 /results-all-r2.json
 /results-all-r3.json
 /results-all-r4.json
+/results-all-r5.json
 # <<< artifacts

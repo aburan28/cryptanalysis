@@ -1,0 +1,118 @@
+{
+  "branch": "research/tropical-semaev-20261223",
+  "closed_utc": "2026-12-25T13:51:21+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "test ! -e research/tropical_semaev_20261223/results-all-r5.json && test ! -e suite/target-r5-full-replay && cd suite && CARGO_PROFILE_RELEASE_LTO=false CARGO_TARGET_DIR=target-r5-full-replay cargo run --release --example tropical_semaev -- --panel all > ../research/tropical_semaev_20261223/results-all-r5.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T13:40:57+00:00",
+      "wall_s": 191.698
+    }
+  ],
+  "commit": "d45a71623e2f243223539c5fd1246fa0d114059f",
+  "commit_dirty": true,
+  "created_utc": "2026-12-25T13:40:30+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1340Z-tropical-semaev-r5",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "f4_cells_exact",
+      "note": "Fresh clean-target full process; all four arms exact",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "realized_matrix_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "replay_mismatches",
+      "note": "Rust r3/r5 comparison across 21 cells",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": 4204717.0,
+      "better": "lower",
+      "n": null,
+      "name": "unshifted_complete_work",
+      "note": "Unshifted versus tropical declared work; input/preprocessing only",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2728122.0
+    }
+  ],
+  "problem": "ecdlp:semaev-tropical-shift-public-toys",
+  "raw": [
+    {
+      "bytes": 1057457,
+      "path": "research/tropical_semaev_20261223/results-all-r5.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8c/8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71",
+      "sha256": "8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71",
+      "uploaded": false
+    },
+    {
+      "bytes": 35449,
+      "path": "research/tropical_semaev_20261223/analysis-summary-r5.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/09/091bb685c9debaa717eeda9b88ece8ae36905ebd864e90a0325b99505251b8b4",
+      "sha256": "091bb685c9debaa717eeda9b88ece8ae36905ebd864e90a0325b99505251b8b4",
+      "uploaded": false
+    },
+    {
+      "bytes": 623,
+      "path": "research/tropical_semaev_20261223/replay-summary-r5.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fc/fcc0d0177b16d5e9fe87c97fb04c0099171bee45ff13cc5c4aadbd3a1f7d0e87",
+      "sha256": "fcc0d0177b16d5e9fe87c97fb04c0099171bee45ff13cc5c4aadbd3a1f7d0e87",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/tropical_semaev_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/tropical_semaev_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "tropical-semaev-r5",
+  "status": "measured",
+  "summary": "Fresh clean-target full evaluator execution: 191.698 seconds record interval, exit zero, source d45a71623e; r3/r5 raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71 and Rust comparison has zero mismatches. R4 remains immutable and is withdrawn as replay support. No performance or escalation claim.",
+  "validation": "research/tropical_semaev_20261223/replay-summary-r5.json"
+}

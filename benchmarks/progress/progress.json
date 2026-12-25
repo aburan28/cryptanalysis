@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261224T2126Z-tropical-semaev-r4",
+  "latest_record": "20261225T1340Z-tropical-semaev-r5",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 51,
-    "measured": 116,
+    "measured": 117,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1802,6 +1802,18 @@
           "spread": null,
           "summary": "Byte-identical exact r3 replay with zero mismatches; raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71; no escalation.",
           "value": 7.0
+        },
+        {
+          "commit": "d45a71623e2f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1340Z-tropical-semaev-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Fresh clean-target full evaluator execution: 191.698 seconds record interval, exit zero, source d45a71623e; r3/r5 raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71 and Rust comparison has zero mismatches. R4 remains immutable and is withdrawn as replay support. No performance or escalation claim.",
+          "value": 7.0
         }
       ],
       "problem": "ecdlp:semaev-tropical-shift-public-toys",
@@ -1938,6 +1950,41 @@
           "reference_kind": null,
           "spread": null,
           "summary": "Byte-identical exact r3 replay with zero mismatches; raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71; no escalation.",
+          "value": 0.0
+        },
+        {
+          "commit": "d45a71623e2f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1340Z-tropical-semaev-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Fresh clean-target full evaluator execution: 191.698 seconds record interval, exit zero, source d45a71623e; r3/r5 raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71 and Rust comparison has zero mismatches. R4 remains immutable and is withdrawn as replay support. No performance or escalation claim.",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:semaev-tropical-shift-public-toys",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "replay_mismatches",
+      "points": [
+        {
+          "commit": "d45a71623e2f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1340Z-tropical-semaev-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Fresh clean-target full evaluator execution: 191.698 seconds record interval, exit zero, source d45a71623e; r3/r5 raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71 and Rust comparison has zero mismatches. R4 remains immutable and is withdrawn as replay support. No performance or escalation claim.",
           "value": 0.0
         }
       ],
@@ -2108,6 +2155,21 @@
           "reference_kind": null,
           "spread": null,
           "summary": "Byte-identical exact r3 replay with zero mismatches; raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71; no escalation.",
+          "value": 2728122.0
+        },
+        {
+          "commit": "d45a71623e2f",
+          "date": "2026-12-25",
+          "derived": {
+            "improvement_vs_first_percent": 0.0,
+            "improvement_vs_previous_percent": 0.0
+          },
+          "n": null,
+          "record": "20261225T1340Z-tropical-semaev-r5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Fresh clean-target full evaluator execution: 191.698 seconds record interval, exit zero, source d45a71623e; r3/r5 raw SHA-256 8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71 and Rust comparison has zero mismatches. R4 remains immutable and is withdrawn as replay support. No performance or escalation claim.",
           "value": 2728122.0
         }
       ],

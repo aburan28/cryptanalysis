@@ -9,7 +9,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R /F2 18 0 R >> >> /Contents 4 0 R >>
 endobj
 4 0 obj
-<< /Length 4972 >>
+<< /Length 4990 >>
 stream
 BT /F1 15 Tf 40 800 Td (Target-dependent nonconvex tropical Semaev shifts) Tj ET
 BT /F1 15 Tf 40 785 Td (\(TROPICAL-SEMAEV-20261223\)) Tj ET
@@ -24,32 +24,32 @@ BT /F1 8 Tf 40 635 Td (Thus the panel demonstrates support-driven nonconvexity, 
 BT /F1 8 Tf 40 620 Td (arm forms zero realized matrices, so no realized-matrix reduction can be claimed. [pcc:unverified]) Tj ET
 BT /F1 8 Tf 40 590 Td (R2 passes the repaired planted, off-curve, wrong-curve, wrong-field, valuation-mutation, null, and replay) Tj ET
 BT /F1 8 Tf 40 575 Td (controls. R1's mathematical outputs and all non-timing counters match r2 exactly. R3 adds the minimal unshifted) Tj ET
-BT /F1 8 Tf 40 560 Td (arm and matched null nonconvexity accounting; r4 is byte-identical to r3, with zero Rust replay mismatches. The) Tj ET
-BT /F1 8 Tf 40 545 Td (unshifted arm is exact on 7/7 cells and has smaller input arrays and declared work than every shifted arm.) Tj ET
-BT /F1 8 Tf 40 530 Td (Escalation is false. This is a public-toy construction and negative input/preprocessing diagnostic, with no) Tj ET
-BT /F1 8 Tf 40 515 Td (Macaulay-elimination, valuation-specific, wall-time, RSS, end-to-end DLP, or sub-rho claim. [pcc:unverified]) Tj ET
-BT /F1 12 Tf 40 485 Td (Construction) Tj ET
-BT /F1 8 Tf 40 455 Td (For each left pair, the r5 frontend specializes S5 to f\(z,w\). The integral lift includes every exponent in the) Tj ET
-BT /F1 8 Tf 40 440 Td (total-degree box: a nonzero coefficient c has valuation zero; a zero coefficient is lifted to p with valuation) Tj ET
-BT /F1 8 Tf 40 425 Td (one. At weight u, the implementation computes) Tj ET
-BT /F1 8 Tf 40 395 Td (m\(u\) = min_a \(v_p\(c_a\) + a.u\) and in_u\(F\) = {a : v_p\(c_a\) + a.u = m\(u\)}.) Tj ET
-BT /F1 8 Tf 40 365 Td (The shift graph is G_2={\(i,j\):i,j>=0,i+j<=2}. Retain u exactly when |in_u\(F\)|>=2; always retain \(0,0\). Each) Tj ET
-BT /F1 8 Tf 40 350 Td (retained node contributes the full polynomial z^\(u_z\)w^\(u_w\)f, not just its initial form. Both membership) Tj ET
-BT /F1 8 Tf 40 335 Td (polynomials are added, and the same grevlex degree-12 F4 solver with a five-second per-left-pair deadline is) Tj ET
-BT /F1 8 Tf 40 320 Td (used in all arms. Every returned root is checked against the original equations and every selected shift before) Tj ET
-BT /F1 8 Tf 40 305 Td (sign extraction and independent replay.) Tj ET
-BT /F1 8 Tf 40 275 Td (On every left pair the selected set is {\(0,0\),\(0,1\),\(0,2\),\(1,0\),\(2,0\)}. The omitted midpoint \(1,1\) of retained) Tj ET
-BT /F1 8 Tf 40 260 Td (\(0,2\) and \(2,0\) is the nonconvexity witness. The full arm uses all six nodes. The null arm uses the same) Tj ET
-BT /F1 8 Tf 40 245 Td (algorithm with every valuation forced to zero. [pcc:unverified]) Tj ET
-BT /F1 8 Tf 40 215 Td (Structural closure: for D>=1, the axis nodes \(1,0\) and \(2,0\) are retained exactly when the number of nonzero) Tj ET
-BT /F1 8 Tf 40 200 Td (coefficients on the i=0 axis differs from one; the other axis is symmetric. Node \(1,1\) is retained exactly when) Tj ET
-BT /F1 8 Tf 40 185 Td (the constant is zero and a linear coefficient is nonzero. Null always retains both axis pairs and rejects \(1,1\).) Tj ET
-BT /F1 8 Tf 40 170 Td (Since each axis pair must agree and the origin is retained, any midpoint hole forces both axis pairs present and) Tj ET
-BT /F1 8 Tf 40 155 Td (\(1,1\) absent: exactly the null set. lean/TropicalSemaev.lean::midpoint_hole_forces_null proves this finite) Tj ET
-BT /F1 8 Tf 40 140 Td (statement using only propext. New targets cannot produce a midpoint-hole, null-distinct selection under this) Tj ET
-BT /F1 8 Tf 40 125 Td (selector; a successor requires a changed selector or lift [pcc:unverified].) Tj ET
-BT /F1 8 Tf 40 95 Td (The source is suite/src/cryptanalysis/semaev_cp_evaluator/tropical.rs; charged execution is) Tj ET
-BT /F1 8 Tf 40 80 Td (suite/examples/tropical_semaev.rs. The construction was frozen in ba3cb8f6fc; r1 used 9524ac6db0; A1/r2 used) Tj ET
+BT /F1 8 Tf 40 560 Td (arm and matched null nonconvexity accounting. R5 executes the full evaluator afresh in a new clean Cargo target) Tj ET
+BT /F1 8 Tf 40 545 Td (under a new record; its record interval is 191.698 seconds and its raw bytes match r3 with zero Rust comparison) Tj ET
+BT /F1 8 Tf 40 530 Td (mismatches. R4 is preserved as a historical byte-identical object but is not used as replay evidence. The) Tj ET
+BT /F1 8 Tf 40 515 Td (unshifted arm is exact on 7/7 cells and has smaller input arrays and declared work than every shifted arm.) Tj ET
+BT /F1 8 Tf 40 500 Td (Escalation is false. This is a public-toy construction and negative input/preprocessing diagnostic, with no) Tj ET
+BT /F1 8 Tf 40 485 Td (Macaulay-elimination, valuation-specific, wall-time, RSS, end-to-end DLP, or sub-rho claim. [pcc:unverified]) Tj ET
+BT /F1 12 Tf 40 455 Td (Construction) Tj ET
+BT /F1 8 Tf 40 425 Td (For each left pair, the r5 frontend specializes S5 to f\(z,w\). The integral lift includes every exponent in the) Tj ET
+BT /F1 8 Tf 40 410 Td (total-degree box: a nonzero coefficient c has valuation zero; a zero coefficient is lifted to p with valuation) Tj ET
+BT /F1 8 Tf 40 395 Td (one. At weight u, the implementation computes) Tj ET
+BT /F1 8 Tf 40 365 Td (m\(u\) = min_a \(v_p\(c_a\) + a.u\) and in_u\(F\) = {a : v_p\(c_a\) + a.u = m\(u\)}.) Tj ET
+BT /F1 8 Tf 40 335 Td (The shift graph is G_2={\(i,j\):i,j>=0,i+j<=2}. Retain u exactly when |in_u\(F\)|>=2; always retain \(0,0\). Each) Tj ET
+BT /F1 8 Tf 40 320 Td (retained node contributes the full polynomial z^\(u_z\)w^\(u_w\)f, not just its initial form. Both membership) Tj ET
+BT /F1 8 Tf 40 305 Td (polynomials are added, and the same grevlex degree-12 F4 solver with a five-second per-left-pair deadline is) Tj ET
+BT /F1 8 Tf 40 290 Td (used in all arms. Every returned root is checked against the original equations and every selected shift before) Tj ET
+BT /F1 8 Tf 40 275 Td (sign extraction and independent replay.) Tj ET
+BT /F1 8 Tf 40 245 Td (On every left pair the selected set is {\(0,0\),\(0,1\),\(0,2\),\(1,0\),\(2,0\)}. The omitted midpoint \(1,1\) of retained) Tj ET
+BT /F1 8 Tf 40 230 Td (\(0,2\) and \(2,0\) is the nonconvexity witness. The full arm uses all six nodes. The null arm uses the same) Tj ET
+BT /F1 8 Tf 40 215 Td (algorithm with every valuation forced to zero. [pcc:unverified]) Tj ET
+BT /F1 8 Tf 40 185 Td (Structural closure: for D>=1, the axis nodes \(1,0\) and \(2,0\) are retained exactly when the number of nonzero) Tj ET
+BT /F1 8 Tf 40 170 Td (coefficients on the i=0 axis differs from one; the other axis is symmetric. Node \(1,1\) is retained exactly when) Tj ET
+BT /F1 8 Tf 40 155 Td (the constant is zero and a linear coefficient is nonzero. Null always retains both axis pairs and rejects \(1,1\).) Tj ET
+BT /F1 8 Tf 40 140 Td (Since each axis pair must agree and the origin is retained, any midpoint hole forces both axis pairs present and) Tj ET
+BT /F1 8 Tf 40 125 Td (\(1,1\) absent: exactly the null set. lean/TropicalSemaev.lean::midpoint_hole_forces_null proves this finite) Tj ET
+BT /F1 8 Tf 40 110 Td (statement using only propext. New targets cannot produce a midpoint-hole, null-distinct selection under this) Tj ET
+BT /F1 8 Tf 40 95 Td (selector; a successor requires a changed selector or lift [pcc:unverified].) Tj ET
 BT /F1 7 Tf 40 22 Td (TROPICAL-SEMAEV-20261223 | PR #3422 | [pcc:unverified] | page 1) Tj ET
 
 endstream
@@ -58,49 +58,50 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R /F2 18 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 4969 >>
+<< /Length 5099 >>
 stream
-BT /F1 8 Tf 40 800 Td (c1870689bc. Seed manifest SHA-256 is b1c60ed1bf43cf26800a09b9f58e128b6b2d2d9bd8939d34ff8e04c46ba33527.) Tj ET
-BT /F1 12 Tf 40 770 Td (Exact outcomes and controls) Tj ET
-BT /F1 8 Tf 40 740 Td (- Direct grid and the diagnostic tropical cell screen agree on all 21/21 cells and all 1,526 emitted relations.) Tj ET
-BT /F1 8 Tf 40 725 Td (The screen skips 0 of 19,131 direct evaluations, so it performs no pruning and cannot establish a valued-lift) Tj ET
-BT /F1 8 Tf 40 710 Td (root filter. [pcc:unverified]) Tj ET
-BT /F1 8 Tf 40 695 Td (- Full, tropical, and null F4 each agree with direct grid on all 7/7 B=3 cells and all 33 relations in that) Tj ET
-BT /F1 8 Tf 40 680 Td (subpanel. The prospective unshifted arm in r3/r4 also agrees on 7/7 cells and 33 relations. There are no) Tj ET
-BT /F1 8 Tf 40 665 Td (censored or timed-out cells. [pcc:unverified]) Tj ET
-BT /F1 8 Tf 40 650 Td (- Planted key [2,3,19,19] is retained by direct, full, tropical, and null arms. Off-curve target, same-field) Tj ET
-BT /F1 8 Tf 40 635 Td (wrong curve, wrong field, and invalid lifted valuation are rejected. The synthetic singleton-minimum and) Tj ET
-BT /F1 8 Tf 40 620 Td (midpoint-hole controls are decided. [pcc:unverified]) Tj ET
-BT /F1 8 Tf 40 605 Td (- The distinct valid planted target leaves all six natural-target selections unchanged) Tj ET
-BT /F1 8 Tf 40 590 Td (\(target_selection_changed=false\). Tropical/null selected-node mismatch count is zero on all seven cells.) Tj ET
-BT /F1 8 Tf 40 575 Td ([pcc:unverified]) Tj ET
-BT /F1 8 Tf 40 560 Td (- R1's positive control was invalid because its fixture had no natural relation to plant. A1 repaired the) Tj ET
-BT /F1 8 Tf 40 545 Td (fixture without changing the construction or gates. R2 passes that control and replays every r1 instance, arm) Tj ET
-BT /F1 8 Tf 40 530 Td (output, exactness value, matrix gate, non-timing counter, and replay error field with zero mismatches.) Tj ET
-BT /F1 8 Tf 40 515 Td ([pcc:unverified]) Tj ET
-BT /F1 8 Tf 40 485 Td (Raw SHA-256 values are d469aa858e8d3b767d6621c65310fcd2984996f1fadbcaf3544fe6cd0b27c799 \(r1\),) Tj ET
-BT /F1 8 Tf 40 470 Td (2882802d12c80d1bcf90389ac926792396a8568d68c240efd6953f288a51cf32 \(r2\), and) Tj ET
-BT /F1 8 Tf 40 455 Td (8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71 \(both r3 and r4\). Replay summaries are) Tj ET
-BT /F1 8 Tf 40 440 Td (replay-summary-r2.json \(r1/r2\) and replay-summary-r4.json \(r3/r4\).) Tj ET
-BT /F1 12 Tf 40 410 Td (Input-array size and declared preprocessing work) Tj ET
-BT /F1 8 Tf 40 380 Td (The maximum input-generator x monomial-union array falls from 944 to 819 elements, a 13.2415% reduction. This) Tj ET
-BT /F1 8 Tf 40 365 Td (input array is not an F4 matrix. Total input rows fall from 336 to 294, columns from 4,931 to 4,892, and) Tj ET
-BT /F1 8 Tf 40 350 Td (nonzeros from 20,508 to 17,146. Declared charged work falls from 4,362,458 to 4,204,717, ratio 0.963841256466) Tj ET
-BT /F1 8 Tf 40 335 Td (\(3.6159% lower\); per-cell tropical/full ratios range from 0.963300913 to 0.964363666. These are input-size and) Tj ET
-BT /F1 8 Tf 40 320 Td (generator-handling/normalization reductions under the frozen counter model. Null accounts for about 97.5% of) Tj ET
-BT /F1 8 Tf 40 305 Td (tropical's absolute work reduction and has identical input arrays. [pcc:unverified]) Tj ET
-BT /F1 8 Tf 40 275 Td (They do not meet the escalation gate: every arm's realized maximum matrix is 0 x 0, so there are zero) Tj ET
-BT /F1 8 Tf 40 260 Td (both-nonzero comparison cells. The corrected gate rejects one-sided cells and admits only both-nonzero cells) Tj ET
-BT /F1 8 Tf 40 245 Td (satisfying the size and work bounds. Tropical logical memory is also higher than full-shift memory.) Tj ET
-BT /F1 8 Tf 40 230 Td ([pcc:unverified]) Tj ET
-BT /F1 8 Tf 40 200 Td (Solver mechanism and missing baseline: the solver retains maximum pair degree 12. Higher-degree shifted-S5) Tj ET
-BT /F1 8 Tf 40 185 Td (critical pairs are discarded above that bound, while coprime cubic membership leading monomials lead to) Tj ET
-BT /F1 8 Tf 40 170 Td (univariate root enumeration and substitution, followed by original-equation filtering. These cells therefore do) Tj ET
-BT /F1 8 Tf 40 155 Td (not exercise Macaulay elimination. R1/r2 also omitted the minimal {f,membership_z,membership_w} arm, so those) Tj ET
-BT /F1 8 Tf 40 140 Td (records cannot distinguish tropical selection from simply deleting all redundant shifts. A2 adds that unshifted) Tj ET
-BT /F1 8 Tf 40 125 Td (baseline prospectively in r3/r4 without rewriting r1/r2. [pcc:unverified]) Tj ET
-BT /F1 8 Tf 40 95 Td (The declared model includes the listed r5 field/map work and tropical integer operations, including) Tj ET
-BT /F1 8 Tf 40 80 Td (normalization maps, but excludes generic f4_fp FxSet, FxMap, and per-basis HashSet operations. It is not a claim) Tj ET
+BT /F1 8 Tf 40 800 Td (The source is suite/src/cryptanalysis/semaev_cp_evaluator/tropical.rs; charged execution is) Tj ET
+BT /F1 8 Tf 40 785 Td (suite/examples/tropical_semaev.rs. The construction was frozen in ba3cb8f6fc; r1 used 9524ac6db0; A1/r2 used) Tj ET
+BT /F1 8 Tf 40 770 Td (c1870689bc. Seed manifest SHA-256 is b1c60ed1bf43cf26800a09b9f58e128b6b2d2d9bd8939d34ff8e04c46ba33527.) Tj ET
+BT /F1 12 Tf 40 740 Td (Exact outcomes and controls) Tj ET
+BT /F1 8 Tf 40 710 Td (- Direct grid and the diagnostic tropical cell screen agree on all 21/21 cells and all 1,526 emitted relations.) Tj ET
+BT /F1 8 Tf 40 695 Td (The screen skips 0 of 19,131 direct evaluations, so it performs no pruning and cannot establish a valued-lift) Tj ET
+BT /F1 8 Tf 40 680 Td (root filter. [pcc:unverified]) Tj ET
+BT /F1 8 Tf 40 665 Td (- Full, tropical, and null F4 each agree with direct grid on all 7/7 B=3 cells and all 33 relations in that) Tj ET
+BT /F1 8 Tf 40 650 Td (subpanel. The prospective unshifted arm in r3/r4 also agrees on 7/7 cells and 33 relations. There are no) Tj ET
+BT /F1 8 Tf 40 635 Td (censored or timed-out cells. [pcc:unverified]) Tj ET
+BT /F1 8 Tf 40 620 Td (- Planted key [2,3,19,19] is retained by direct, full, tropical, and null arms. Off-curve target, same-field) Tj ET
+BT /F1 8 Tf 40 605 Td (wrong curve, wrong field, and invalid lifted valuation are rejected. The synthetic singleton-minimum and) Tj ET
+BT /F1 8 Tf 40 590 Td (midpoint-hole controls are decided. [pcc:unverified]) Tj ET
+BT /F1 8 Tf 40 575 Td (- The distinct valid planted target leaves all six natural-target selections unchanged) Tj ET
+BT /F1 8 Tf 40 560 Td (\(target_selection_changed=false\). Tropical/null selected-node mismatch count is zero on all seven cells.) Tj ET
+BT /F1 8 Tf 40 545 Td ([pcc:unverified]) Tj ET
+BT /F1 8 Tf 40 530 Td (- R1's positive control was invalid because its fixture had no natural relation to plant. A1 repaired the) Tj ET
+BT /F1 8 Tf 40 515 Td (fixture without changing the construction or gates. R2 passes that control and replays every r1 instance, arm) Tj ET
+BT /F1 8 Tf 40 500 Td (output, exactness value, matrix gate, non-timing counter, and replay error field with zero mismatches.) Tj ET
+BT /F1 8 Tf 40 485 Td ([pcc:unverified]) Tj ET
+BT /F1 8 Tf 40 455 Td (Raw SHA-256 values are d469aa858e8d3b767d6621c65310fcd2984996f1fadbcaf3544fe6cd0b27c799 \(r1\),) Tj ET
+BT /F1 8 Tf 40 440 Td (2882802d12c80d1bcf90389ac926792396a8568d68c240efd6953f288a51cf32 \(r2\), and) Tj ET
+BT /F1 8 Tf 40 425 Td (8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71 \(r3, historical r4, and fresh r5\).) Tj ET
+BT /F1 8 Tf 40 410 Td (replay-summary-r2.json compares r1/r2; replay-summary-r4.json is retained but no longer establishes execution;) Tj ET
+BT /F1 8 Tf 40 395 Td (replay-summary-r5.json compares r3 with the fresh full r5 process. R5 record 20261225T1340Z-tropical-semaev-r5) Tj ET
+BT /F1 8 Tf 40 380 Td (records the absent-output/target guards, clean-target compilation, full evaluator invocation, exit zero, and) Tj ET
+BT /F1 8 Tf 40 365 Td (191.698-second interval. [pcc:unverified]) Tj ET
+BT /F1 12 Tf 40 335 Td (Input-array size and declared preprocessing work) Tj ET
+BT /F1 8 Tf 40 305 Td (The maximum input-generator x monomial-union array falls from 944 to 819 elements, a 13.2415% reduction. This) Tj ET
+BT /F1 8 Tf 40 290 Td (input array is not an F4 matrix. Total input rows fall from 336 to 294, columns from 4,931 to 4,892, and) Tj ET
+BT /F1 8 Tf 40 275 Td (nonzeros from 20,508 to 17,146. Declared charged work falls from 4,362,458 to 4,204,717, ratio 0.963841256466) Tj ET
+BT /F1 8 Tf 40 260 Td (\(3.6159% lower\); per-cell tropical/full ratios range from 0.963300913 to 0.964363666. These are input-size and) Tj ET
+BT /F1 8 Tf 40 245 Td (generator-handling/normalization reductions under the frozen counter model. Null accounts for about 97.5% of) Tj ET
+BT /F1 8 Tf 40 230 Td (tropical's absolute work reduction and has identical input arrays. [pcc:unverified]) Tj ET
+BT /F1 8 Tf 40 200 Td (They do not meet the escalation gate: every arm's realized maximum matrix is 0 x 0, so there are zero) Tj ET
+BT /F1 8 Tf 40 185 Td (both-nonzero comparison cells. The corrected gate rejects one-sided cells and admits only both-nonzero cells) Tj ET
+BT /F1 8 Tf 40 170 Td (satisfying the size and work bounds. Tropical logical memory is also higher than full-shift memory.) Tj ET
+BT /F1 8 Tf 40 155 Td ([pcc:unverified]) Tj ET
+BT /F1 8 Tf 40 125 Td (Solver mechanism and missing baseline: the solver retains maximum pair degree 12. Higher-degree shifted-S5) Tj ET
+BT /F1 8 Tf 40 110 Td (critical pairs are discarded above that bound, while coprime cubic membership leading monomials lead to) Tj ET
+BT /F1 8 Tf 40 95 Td (univariate root enumeration and substitution, followed by original-equation filtering. These cells therefore do) Tj ET
+BT /F1 8 Tf 40 80 Td (not exercise Macaulay elimination. R1/r2 also omitted the minimal {f,membership_z,membership_w} arm, so those) Tj ET
 BT /F1 7 Tf 40 22 Td (TROPICAL-SEMAEV-20261223 | PR #3422 | [pcc:unverified] | page 2) Tj ET
 
 endstream
@@ -109,52 +110,52 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R /F2 18 0 R >> >> /Contents 8 0 R >>
 endobj
 8 0 obj
-<< /Length 4361 >>
+<< /Length 4418 >>
 stream
-BT /F1 8 Tf 40 800 Td (to count every generic solver operation. R1/r2 also omitted null nonconvexity testing; A2/r3 charges it) Tj ET
-BT /F1 8 Tf 40 785 Td (symmetrically under a new record. [pcc:unverified]) Tj ET
-BT /F2 6 Tf 40 755 Td (| R1/r2 declared quantity \(42 left pairs\) | Full shift | Tropical shift | Null valuation |) Tj ET
-BT /F2 6 Tf 40 740 Td (|---|---:|---:|---:|) Tj ET
-BT /F2 6 Tf 40 725 Td (| Declared charged work | 4,362,458 | 4,204,717 | 4,208,652 |) Tj ET
-BT /F2 6 Tf 40 710 Td (| r5 field/map/candidate work | 4,340,942 | 4,016,795 | 4,016,795 |) Tj ET
-BT /F2 6 Tf 40 695 Td (| Tropical integer operations | 21,516 | 187,922 | 191,857 |) Tj ET
-BT /F2 6 Tf 40 680 Td (| Graph nodes / edges | 252 / 252 | 252 / 252 | 252 / 252 |) Tj ET
-BT /F2 6 Tf 40 665 Td (| Retained shift nodes | 252 | 210 | 210 |) Tj ET
-BT /F2 6 Tf 40 650 Td (| Lifted support terms | 0 | 6,327 | 6,327 |) Tj ET
-BT /F2 6 Tf 40 635 Td (| Shifted polynomial terms | 20,172 | 16,810 | 16,810 |) Tj ET
-BT /F2 6 Tf 40 620 Td (| Input-array rows | 336 | 294 | 294 |) Tj ET
-BT /F2 6 Tf 40 605 Td (| Input-array columns | 4,931 | 4,892 | 4,892 |) Tj ET
-BT /F2 6 Tf 40 590 Td (| Input-array nonzeros | 20,508 | 17,146 | 17,146 |) Tj ET
-BT /F2 6 Tf 40 575 Td (| Maximum input-array elements | 944 | 819 | 819 |) Tj ET
-BT /F2 6 Tf 40 560 Td (| F4 runs | 168 | 168 | 168 |) Tj ET
-BT /F2 6 Tf 40 545 Td (| F4 candidates / original-equation rejections | 378 / 324 | 378 / 324 | 378 / 324 |) Tj ET
-BT /F2 6 Tf 40 530 Td (| Saturation checks / rejections | 3,024 / 324 | 2,646 / 324 | 2,646 / 324 |) Tj ET
-BT /F2 6 Tf 40 515 Td (| Realized matrix rows / maximum elements | 0 / 0 | 0 / 0 | 0 / 0 |) Tj ET
-BT /F2 6 Tf 40 500 Td (| Sign trials / group additions | 864 / 2,691 | 864 / 2,691 | 864 / 2,691 |) Tj ET
-BT /F2 6 Tf 40 485 Td (| Relations / verifications | 33 / 33 | 33 / 33 | 33 / 33 |) Tj ET
-BT /F2 6 Tf 40 470 Td (| Logical retained bytes \(range\) | 13,488..14,352 | 17,144..18,008 | 17,144..18,008 |) Tj ET
-BT /F1 8 Tf 40 440 Td (The prospective r3/r4 comparison, generated by the Rust analysis pipeline, is:) Tj ET
-BT /F2 6 Tf 40 410 Td (| R3/r4 declared quantity \(42 left pairs\) | Unshifted | Full shift | Tropical shift | Null valuation |) Tj ET
-BT /F2 6 Tf 40 395 Td (|---|---:|---:|---:|---:|) Tj ET
-BT /F2 6 Tf 40 380 Td (| Exact cells / relations | 7 / 33 | 7 / 33 | 7 / 33 | 7 / 33 |) Tj ET
-BT /F2 6 Tf 40 365 Td (| Declared charged work | 2,728,122 | 4,362,458 | 4,204,717 | 4,209,030 |) Tj ET
-BT /F2 6 Tf 40 350 Td (| r5 field/map/candidate work | 2,724,424 | 4,340,942 | 4,016,795 | 4,016,795 |) Tj ET
-BT /F2 6 Tf 40 335 Td (| Tropical integer operations | 3,698 | 21,516 | 187,922 | 192,235 |) Tj ET
-BT /F2 6 Tf 40 320 Td (| Graph nodes / edges | 0 / 0 | 252 / 252 | 252 / 252 | 252 / 252 |) Tj ET
-BT /F2 6 Tf 40 305 Td (| Input generators over all pairs | 42 | 252 | 210 | 210 |) Tj ET
-BT /F2 6 Tf 40 290 Td (| Input-array rows | 126 | 336 | 294 | 294 |) Tj ET
-BT /F2 6 Tf 40 275 Td (| Input-array columns | 3,373 | 4,931 | 4,892 | 4,892 |) Tj ET
-BT /F2 6 Tf 40 260 Td (| Input-array nonzeros | 3,698 | 20,508 | 17,146 | 17,146 |) Tj ET
-BT /F2 6 Tf 40 245 Td (| Maximum input-array elements | 243 | 944 | 819 | 819 |) Tj ET
-BT /F2 6 Tf 40 230 Td (| Realized matrix elements / one-sided cells | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |) Tj ET
-BT /F2 6 Tf 40 215 Td (| Nonconvexity tests | 0 | 0 | 378 | 378 |) Tj ET
-BT /F2 6 Tf 40 200 Td (| Saturation checks / rejections | 1,134 / 324 | 3,024 / 324 | 2,646 / 324 | 2,646 / 324 |) Tj ET
-BT /F2 6 Tf 40 185 Td (| Logical retained bytes \(range\) | 13,200..14,064 | 13,488..14,352 | 17,144..18,008 | 17,144..18,008 |) Tj ET
-BT /F1 8 Tf 40 155 Td (The unshifted baseline has both the smallest input array and lowest declared work. Deleting redundant shifts) Tj ET
-BT /F1 8 Tf 40 140 Td (therefore explains the available input/preprocessing reduction; tropical selection provides no advantage over) Tj ET
-BT /F1 8 Tf 40 125 Td (the minimal ideal-equivalent system on this panel. R3/r4 are byte-identical and have zero replay mismatches.) Tj ET
-BT /F1 8 Tf 40 110 Td ([pcc:unverified]) Tj ET
-BT /F1 8 Tf 40 80 Td (The direct-grid total over all 21 cells is 4,144,393 charged work and 19,131 grid cells. The screen costs) Tj ET
+BT /F1 8 Tf 40 800 Td (records cannot distinguish tropical selection from simply deleting all redundant shifts. A2 adds that unshifted) Tj ET
+BT /F1 8 Tf 40 785 Td (baseline prospectively in r3/r4 without rewriting r1/r2. [pcc:unverified]) Tj ET
+BT /F1 8 Tf 40 755 Td (The declared model includes the listed r5 field/map work and tropical integer operations, including) Tj ET
+BT /F1 8 Tf 40 740 Td (normalization maps, but excludes generic f4_fp FxSet, FxMap, and per-basis HashSet operations. It is not a claim) Tj ET
+BT /F1 8 Tf 40 725 Td (to count every generic solver operation. R1/r2 also omitted null nonconvexity testing; A2/r3 charges it) Tj ET
+BT /F1 8 Tf 40 710 Td (symmetrically under a new record. [pcc:unverified]) Tj ET
+BT /F2 6 Tf 40 680 Td (| R1/r2 declared quantity \(42 left pairs\) | Full shift | Tropical shift | Null valuation |) Tj ET
+BT /F2 6 Tf 40 665 Td (|---|---:|---:|---:|) Tj ET
+BT /F2 6 Tf 40 650 Td (| Declared charged work | 4,362,458 | 4,204,717 | 4,208,652 |) Tj ET
+BT /F2 6 Tf 40 635 Td (| r5 field/map/candidate work | 4,340,942 | 4,016,795 | 4,016,795 |) Tj ET
+BT /F2 6 Tf 40 620 Td (| Tropical integer operations | 21,516 | 187,922 | 191,857 |) Tj ET
+BT /F2 6 Tf 40 605 Td (| Graph nodes / edges | 252 / 252 | 252 / 252 | 252 / 252 |) Tj ET
+BT /F2 6 Tf 40 590 Td (| Retained shift nodes | 252 | 210 | 210 |) Tj ET
+BT /F2 6 Tf 40 575 Td (| Lifted support terms | 0 | 6,327 | 6,327 |) Tj ET
+BT /F2 6 Tf 40 560 Td (| Shifted polynomial terms | 20,172 | 16,810 | 16,810 |) Tj ET
+BT /F2 6 Tf 40 545 Td (| Input-array rows | 336 | 294 | 294 |) Tj ET
+BT /F2 6 Tf 40 530 Td (| Input-array columns | 4,931 | 4,892 | 4,892 |) Tj ET
+BT /F2 6 Tf 40 515 Td (| Input-array nonzeros | 20,508 | 17,146 | 17,146 |) Tj ET
+BT /F2 6 Tf 40 500 Td (| Maximum input-array elements | 944 | 819 | 819 |) Tj ET
+BT /F2 6 Tf 40 485 Td (| F4 runs | 168 | 168 | 168 |) Tj ET
+BT /F2 6 Tf 40 470 Td (| F4 candidates / original-equation rejections | 378 / 324 | 378 / 324 | 378 / 324 |) Tj ET
+BT /F2 6 Tf 40 455 Td (| Saturation checks / rejections | 3,024 / 324 | 2,646 / 324 | 2,646 / 324 |) Tj ET
+BT /F2 6 Tf 40 440 Td (| Realized matrix rows / maximum elements | 0 / 0 | 0 / 0 | 0 / 0 |) Tj ET
+BT /F2 6 Tf 40 425 Td (| Sign trials / group additions | 864 / 2,691 | 864 / 2,691 | 864 / 2,691 |) Tj ET
+BT /F2 6 Tf 40 410 Td (| Relations / verifications | 33 / 33 | 33 / 33 | 33 / 33 |) Tj ET
+BT /F2 6 Tf 40 395 Td (| Logical retained bytes \(range\) | 13,488..14,352 | 17,144..18,008 | 17,144..18,008 |) Tj ET
+BT /F1 8 Tf 40 365 Td (The prospective r3/r5 comparison, generated by the Rust analysis pipeline, is:) Tj ET
+BT /F2 6 Tf 40 335 Td (| R3/r5 declared quantity \(42 left pairs\) | Unshifted | Full shift | Tropical shift | Null valuation |) Tj ET
+BT /F2 6 Tf 40 320 Td (|---|---:|---:|---:|---:|) Tj ET
+BT /F2 6 Tf 40 305 Td (| Exact cells / relations | 7 / 33 | 7 / 33 | 7 / 33 | 7 / 33 |) Tj ET
+BT /F2 6 Tf 40 290 Td (| Declared charged work | 2,728,122 | 4,362,458 | 4,204,717 | 4,209,030 |) Tj ET
+BT /F2 6 Tf 40 275 Td (| r5 field/map/candidate work | 2,724,424 | 4,340,942 | 4,016,795 | 4,016,795 |) Tj ET
+BT /F2 6 Tf 40 260 Td (| Tropical integer operations | 3,698 | 21,516 | 187,922 | 192,235 |) Tj ET
+BT /F2 6 Tf 40 245 Td (| Graph nodes / edges | 0 / 0 | 252 / 252 | 252 / 252 | 252 / 252 |) Tj ET
+BT /F2 6 Tf 40 230 Td (| Input generators over all pairs | 42 | 252 | 210 | 210 |) Tj ET
+BT /F2 6 Tf 40 215 Td (| Input-array rows | 126 | 336 | 294 | 294 |) Tj ET
+BT /F2 6 Tf 40 200 Td (| Input-array columns | 3,373 | 4,931 | 4,892 | 4,892 |) Tj ET
+BT /F2 6 Tf 40 185 Td (| Input-array nonzeros | 3,698 | 20,508 | 17,146 | 17,146 |) Tj ET
+BT /F2 6 Tf 40 170 Td (| Maximum input-array elements | 243 | 944 | 819 | 819 |) Tj ET
+BT /F2 6 Tf 40 155 Td (| Realized matrix elements / one-sided cells | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |) Tj ET
+BT /F2 6 Tf 40 140 Td (| Nonconvexity tests | 0 | 0 | 378 | 378 |) Tj ET
+BT /F2 6 Tf 40 125 Td (| Saturation checks / rejections | 1,134 / 324 | 3,024 / 324 | 2,646 / 324 | 2,646 / 324 |) Tj ET
+BT /F2 6 Tf 40 110 Td (| Logical retained bytes \(range\) | 13,200..14,064 | 13,488..14,352 | 17,144..18,008 | 17,144..18,008 |) Tj ET
+BT /F1 8 Tf 40 80 Td (The unshifted baseline has both the smallest input array and lowest declared work. Deleting redundant shifts) Tj ET
 BT /F1 7 Tf 40 22 Td (TROPICAL-SEMAEV-20261223 | PR #3422 | [pcc:unverified] | page 3) Tj ET
 
 endstream
@@ -163,48 +164,48 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R /F2 18 0 R >> >> /Contents 10 0 R >>
 endobj
 10 0 obj
-<< /Length 4920 >>
+<< /Length 4996 >>
 stream
-BT /F1 8 Tf 40 800 Td (23,941,769 complete work, including 1,146,090 tropical integer operations, and has logical memory 17,336..30,608) Tj ET
-BT /F1 8 Tf 40 785 Td (bytes. Its exactness comes from evaluating every direct cell, not from pruning. [pcc:unverified]) Tj ET
-BT /F1 12 Tf 40 755 Td (Logical-memory model and proof map) Tj ET
-BT /F1 8 Tf 40 725 Td (Logical retained memory prices lifted terms at 24 bytes, graph nodes/edges and retained exponents at 16, live) Tj ET
-BT /F1 8 Tf 40 710 Td (field coefficients and matrix elements at 8, point records at 24, and relation entries at 64. It takes maxima) Tj ET
-BT /F1 8 Tf 40 695 Td (over left pairs and simultaneously live states, including S4/S5 construction, normalized inputs, parent+child) Tj ET
-BT /F1 8 Tf 40 680 Td (recursion bases, candidates, matrices, and graph data. The full-box lifted support has at least as many terms as) Tj ET
-BT /F1 8 Tf 40 665 Td (the transient coefficient map at the same 24-byte rate; the expanded-S5 construction payload dominates the) Tj ET
-BT /F1 8 Tf 40 650 Td (fixed-size direct-resultant/GCD temporaries. These are upper-bound logical payloads, not allocator sizes or RSS.) Tj ET
-BT /F1 8 Tf 40 635 Td (No wall-time or RSS comparison was run. [pcc:unverified]) Tj ET
-BT /F1 8 Tf 40 605 Td (research/tropical_semaev_20261223/lean/TropicalSemaev.lean::shift_system_root_preservation formalizes the) Tj ET
-BT /F1 8 Tf 40 590 Td (central pointwise argument: if every additional shift is a multiple of f, simultaneous vanishing of f, both) Tj ET
-BT /F1 8 Tf 40 575 Td (membership polynomials, and all shifts is equivalent to vanishing of the original three equations. lake build &&) Tj ET
-BT /F1 8 Tf 40 560 Td (lean TropicalSemaev.lean succeeds and #print axioms reports only propext, Classical.choice, and Quot.sound. The) Tj ET
-BT /F1 8 Tf 40 545 Td (theorem does not assert F4 completeness, target dependence, matrix reduction, or cell-screen soundness.) Tj ET
-BT /F1 8 Tf 40 530 Td (midpoint_hole_forces_null separately proves the selector's finite structural closure and reports only propext) Tj ET
-BT /F1 8 Tf 40 515 Td ([pcc:unverified].) Tj ET
-BT /F1 12 Tf 40 485 Td (Construction barrier and next discriminating step) Tj ET
-BT /F1 8 Tf 40 455 Td (There are three distinct barriers in this experiment:) Tj ET
-BT /F1 8 Tf 40 425 Td (1. Proved selector closure: target mutation changes no selection, null valuations select the same nodes, and the) Tj ET
-BT /F1 8 Tf 40 410 Td (finite Lean theorem proves that midpoint-hole selection necessarily equals null under this selector. The) Tj ET
-BT /F1 8 Tf 40 395 Td (midpoint hole cannot be marketed as a p-adic improvement, and new targets cannot evade the closure) Tj ET
-BT /F1 8 Tf 40 380 Td ([pcc:unverified].) Tj ET
-BT /F1 8 Tf 40 365 Td (2. No realized elimination: the membership-specialized systems generate and filter candidates without an F4) Tj ET
-BT /F1 8 Tf 40 350 Td (matrix. Removing one input shift per pair cannot establish a Macaulay elimination gain when no elimination) Tj ET
-BT /F1 8 Tf 40 335 Td (matrix exists.) Tj ET
-BT /F1 8 Tf 40 320 Td (3. No finite-field lift theorem for cell rejection: tropical compatibility of an integral lift constrains roots) Tj ET
-BT /F1 8 Tf 40 305 Td (in the corresponding valued lift domain; it does not by itself certify rejection of an arbitrary finite-field) Tj ET
-BT /F1 8 Tf 40 290 Td (root. The current screen avoids that soundness issue only by skipping nothing. No root loss was observed, and no) Tj ET
-BT /F1 8 Tf 40 275 Td (global nonexistence claim follows from the bounded shift/weight panel.) Tj ET
-BT /F1 8 Tf 40 245 Td (problems/tropical-semaev-valued-lift-and-zero-matrix.md records the reopening conditions. The next) Tj ET
-BT /F1 8 Tf 40 230 Td (discriminating construction must change the selector or lift, include the unshifted baseline, leave genuine) Tj ET
-BT /F1 8 Tf 40 215 Td (residual Macaulay elimination, and satisfy the frozen matrix-plus-work gate. A cell-rejection alternative needs) Tj ET
-BT /F1 8 Tf 40 200 Td (a root-lift theorem covering every finite-field root in the declared box and nonzero exact skips. This bounded) Tj ET
-BT /F1 8 Tf 40 185 Td (negative result closes the current construction, not all nonconvex tropical mathematics.) Tj ET
-BT /F1 12 Tf 40 155 Td (Records, artifacts, and validation) Tj ET
-BT /F1 8 Tf 40 125 Td (- Protocol, predictions, and seeds were committed before outcomes in ba3cb8f6fc; A1 preserves r1 and defines the) Tj ET
-BT /F1 8 Tf 40 110 Td (corrected-control replay in AMENDMENT-A1-20261223.md. A2 defines the review repairs and prospective r3/r4 in) Tj ET
-BT /F1 8 Tf 40 95 Td (AMENDMENT-A2-20261224.md.) Tj ET
-BT /F1 8 Tf 40 80 Td (- PROVENANCE-ERRATUM.md links each immutable raw hash and stale record-initialization field to the actual source) Tj ET
+BT /F1 8 Tf 40 800 Td (therefore explains the available input/preprocessing reduction; tropical selection provides no advantage over) Tj ET
+BT /F1 8 Tf 40 785 Td (the minimal ideal-equivalent system on this panel. R3 and fresh r5 are byte-identical and have zero comparison) Tj ET
+BT /F1 8 Tf 40 770 Td (mismatches; r5 supplies the independent process evidence, while r4 is not cited for replay. [pcc:unverified]) Tj ET
+BT /F1 8 Tf 40 740 Td (The direct-grid total over all 21 cells is 4,144,393 charged work and 19,131 grid cells. The screen costs) Tj ET
+BT /F1 8 Tf 40 725 Td (23,941,769 complete work, including 1,146,090 tropical integer operations, and has logical memory 17,336..30,608) Tj ET
+BT /F1 8 Tf 40 710 Td (bytes. Its exactness comes from evaluating every direct cell, not from pruning. [pcc:unverified]) Tj ET
+BT /F1 12 Tf 40 680 Td (Logical-memory model and proof map) Tj ET
+BT /F1 8 Tf 40 650 Td (Logical retained memory prices lifted terms at 24 bytes, graph nodes/edges and retained exponents at 16, live) Tj ET
+BT /F1 8 Tf 40 635 Td (field coefficients and matrix elements at 8, point records at 24, and relation entries at 64. It takes maxima) Tj ET
+BT /F1 8 Tf 40 620 Td (over left pairs and simultaneously live states, including S4/S5 construction, normalized inputs, parent+child) Tj ET
+BT /F1 8 Tf 40 605 Td (recursion bases, candidates, matrices, and graph data. The full-box lifted support has at least as many terms as) Tj ET
+BT /F1 8 Tf 40 590 Td (the transient coefficient map at the same 24-byte rate; the expanded-S5 construction payload dominates the) Tj ET
+BT /F1 8 Tf 40 575 Td (fixed-size direct-resultant/GCD temporaries. These are upper-bound logical payloads, not allocator sizes or RSS.) Tj ET
+BT /F1 8 Tf 40 560 Td (No wall-time or RSS comparison was run. [pcc:unverified]) Tj ET
+BT /F1 8 Tf 40 530 Td (research/tropical_semaev_20261223/lean/TropicalSemaev.lean::shift_system_root_preservation formalizes the) Tj ET
+BT /F1 8 Tf 40 515 Td (central pointwise argument: if every additional shift is a multiple of f, simultaneous vanishing of f, both) Tj ET
+BT /F1 8 Tf 40 500 Td (membership polynomials, and all shifts is equivalent to vanishing of the original three equations. lake build &&) Tj ET
+BT /F1 8 Tf 40 485 Td (lean TropicalSemaev.lean succeeds and #print axioms reports only propext, Classical.choice, and Quot.sound. The) Tj ET
+BT /F1 8 Tf 40 470 Td (theorem does not assert F4 completeness, target dependence, matrix reduction, or cell-screen soundness.) Tj ET
+BT /F1 8 Tf 40 455 Td (midpoint_hole_forces_null separately proves the selector's finite structural closure and reports only propext) Tj ET
+BT /F1 8 Tf 40 440 Td ([pcc:unverified].) Tj ET
+BT /F1 12 Tf 40 410 Td (Construction barrier and next discriminating step) Tj ET
+BT /F1 8 Tf 40 380 Td (There are three distinct barriers in this experiment:) Tj ET
+BT /F1 8 Tf 40 350 Td (1. Proved selector closure: target mutation changes no selection, null valuations select the same nodes, and the) Tj ET
+BT /F1 8 Tf 40 335 Td (finite Lean theorem proves that midpoint-hole selection necessarily equals null under this selector. The) Tj ET
+BT /F1 8 Tf 40 320 Td (midpoint hole cannot be marketed as a p-adic improvement, and new targets cannot evade the closure) Tj ET
+BT /F1 8 Tf 40 305 Td ([pcc:unverified].) Tj ET
+BT /F1 8 Tf 40 290 Td (2. No realized elimination: the membership-specialized systems generate and filter candidates without an F4) Tj ET
+BT /F1 8 Tf 40 275 Td (matrix. Removing one input shift per pair cannot establish a Macaulay elimination gain when no elimination) Tj ET
+BT /F1 8 Tf 40 260 Td (matrix exists.) Tj ET
+BT /F1 8 Tf 40 245 Td (3. No finite-field lift theorem for cell rejection: tropical compatibility of an integral lift constrains roots) Tj ET
+BT /F1 8 Tf 40 230 Td (in the corresponding valued lift domain; it does not by itself certify rejection of an arbitrary finite-field) Tj ET
+BT /F1 8 Tf 40 215 Td (root. The current screen avoids that soundness issue only by skipping nothing. No root loss was observed, and no) Tj ET
+BT /F1 8 Tf 40 200 Td (global nonexistence claim follows from the bounded shift/weight panel.) Tj ET
+BT /F1 8 Tf 40 170 Td (problems/tropical-semaev-valued-lift-and-zero-matrix.md records the reopening conditions. The next) Tj ET
+BT /F1 8 Tf 40 155 Td (discriminating construction must change the selector or lift, include the unshifted baseline, leave genuine) Tj ET
+BT /F1 8 Tf 40 140 Td (residual Macaulay elimination, and satisfy the frozen matrix-plus-work gate. A cell-rejection alternative needs) Tj ET
+BT /F1 8 Tf 40 125 Td (a root-lift theorem covering every finite-field root in the declared box and nonzero exact skips. This bounded) Tj ET
+BT /F1 8 Tf 40 110 Td (negative result closes the current construction, not all nonconvex tropical mathematics.) Tj ET
+BT /F1 12 Tf 40 80 Td (Records, artifacts, and validation) Tj ET
 BT /F1 7 Tf 40 22 Td (TROPICAL-SEMAEV-20261223 | PR #3422 | [pcc:unverified] | page 4) Tj ET
 
 endstream
@@ -213,54 +214,55 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R /F2 18 0 R >> >> /Contents 12 0 R >>
 endobj
 12 0 obj
-<< /Length 4655 >>
+<< /Length 4929 >>
 stream
-BT /F1 8 Tf 40 800 Td (commit and launch/active checkpoints. The closed r1/r2 records are not edited.) Tj ET
-BT /F1 8 Tf 40 785 Td (- R1 record 20261223T0632Z-tropical-semaev-r1: measured diagnostic with invalid planted fixture. R2 record) Tj ET
-BT /F1 8 Tf 40 770 Td (20261223T0657Z-tropical-semaev-r2: corrected-control measured replay. New r3/r4 records are) Tj ET
-BT /F1 8 Tf 40 755 Td (20261224T2126Z-tropical-semaev-r3 and 20261224T2126Z-tropical-semaev-r4.) Tj ET
-BT /F1 8 Tf 40 740 Td (- R1 launch checkpoint snapshots/20261223T063407Z-9524ac6db016/; r2 launch checkpoint) Tj ET
-BT /F1 8 Tf 40 725 Td (snapshots/20261223T065922Z-c1870689bc74/; r3/r4 launch checkpoints snapshots/20261224T212657Z-5cca7172f2cc/ and) Tj ET
-BT /F1 8 Tf 40 710 Td (snapshots/20261224T213507Z-5cca7172f2cc/.) Tj ET
-BT /F1 8 Tf 40 695 Td (- S3 artifact upload failed NoCredentials. Raw r1/r2, analyses, replay summary, and study manifest are preserved) Tj ET
-BT /F1 8 Tf 40 680 Td (in content-addressed isogeny-labs/artifacts merged PR #20 \(merge commit) Tj ET
-BT /F1 8 Tf 40 665 Td (82fe560abdc8c6e8fc5386cf8c74a98743360a297d1bd601a25757473f56f037\). Main-worktree .artifacts.json was generated) Tj ET
-BT /F1 8 Tf 40 650 Td (by the artifact tool through its file:// route. R3/r4 raw objects, Rust analyses, replay, hardware manifest, and) Tj ET
-BT /F1 8 Tf 40 635 Td (r2 figure are in merged artifacts PR #26, merge commit) Tj ET
-BT /F1 8 Tf 40 620 Td (4d327e337029ef5f4192690ff8fbfdf04e01c81fb35da54c40ab8c611b7076a9. CI S3 verification may still require owner) Tj ET
-BT /F1 8 Tf 40 605 Td (synchronization.) Tj ET
-BT /F1 8 Tf 40 575 Td (sh) Tj ET
-BT /F1 8 Tf 40 560 Td (rustfmt --edition 2021 --check \\) Tj ET
-BT /F1 8 Tf 40 545 Td (suite/src/cryptanalysis/semaev_cp_evaluator.rs \\) Tj ET
-BT /F1 8 Tf 40 530 Td (suite/src/cryptanalysis/semaev_cp_evaluator/tropical.rs \\) Tj ET
-BT /F1 8 Tf 40 515 Td (suite/src/cryptanalysis/semaev_cp_evaluator/tropical/analysis.rs \\) Tj ET
-BT /F1 8 Tf 40 500 Td (suite/examples/tropical_semaev.rs \\) Tj ET
-BT /F1 8 Tf 40 485 Td (suite/examples/tropical_semaev_analysis.rs) Tj ET
-BT /F1 8 Tf 40 470 Td (cd suite) Tj ET
-BT /F1 8 Tf 40 455 Td (CARGO_PROFILE_RELEASE_LTO=false cargo test --release --lib semaev_cp_evaluator) Tj ET
-BT /F1 8 Tf 40 440 Td (CARGO_PROFILE_RELEASE_LTO=false cargo check --release --example tropical_semaev \\) Tj ET
-BT /F1 8 Tf 40 425 Td (--example tropical_semaev_analysis) Tj ET
-BT /F1 8 Tf 40 410 Td (CARGO_PROFILE_RELEASE_LTO=false cargo run --release --example tropical_semaev_analysis -- \\) Tj ET
-BT /F1 8 Tf 40 395 Td (analyze ../research/tropical_semaev_20261223/results-all-r4.json r4 \\) Tj ET
-BT /F1 8 Tf 40 380 Td (../research/tropical_semaev_20261223) Tj ET
-BT /F1 8 Tf 40 365 Td (CARGO_PROFILE_RELEASE_LTO=false cargo run --release --example tropical_semaev_analysis -- \\) Tj ET
-BT /F1 8 Tf 40 350 Td (replay ../research/tropical_semaev_20261223/results-all-r3.json \\) Tj ET
-BT /F1 8 Tf 40 335 Td (../research/tropical_semaev_20261223/results-all-r4.json \\) Tj ET
-BT /F1 8 Tf 40 320 Td (../research/tropical_semaev_20261223/replay-summary-r4.json) Tj ET
-BT /F1 8 Tf 40 305 Td (CARGO_PROFILE_RELEASE_LTO=false cargo run --release --example tropical_semaev_analysis -- \\) Tj ET
-BT /F1 8 Tf 40 290 Td (render ../research/tropical_semaev_20261223/REPORT.md \\) Tj ET
-BT /F1 8 Tf 40 275 Td (../research/tropical_semaev_20261223/TABLES.md \\) Tj ET
-BT /F1 8 Tf 40 260 Td (../research/tropical_semaev_20261223/analysis-summary-r4.json \\) Tj ET
-BT /F1 8 Tf 40 245 Td (../research/tropical_semaev_20261223/REPORT.pdf) Tj ET
-BT /F1 8 Tf 40 230 Td (CARGO_PROFILE_RELEASE_LTO=false cargo clippy --release \\) Tj ET
-BT /F1 8 Tf 40 215 Td (--lib --bin ca-icx --test icx -- -D warnings) Tj ET
-BT /F1 8 Tf 40 200 Td (cd ../research/tropical_semaev_20261223/lean) Tj ET
-BT /F1 8 Tf 40 185 Td (lake build && lean TropicalSemaev.lean) Tj ET
-BT /F1 8 Tf 40 140 Td (All 20 Semaev evaluator tests pass, both examples compile, scoped rustfmt and the Lean axiom audit pass. The) Tj ET
-BT /F1 8 Tf 40 125 Td (lane-introduced Python analysis/replay/render files are removed; tropical::analysis and) Tj ET
-BT /F1 8 Tf 40 110 Td (tropical_semaev_analysis.rs generate analysis JSON, tables, SVG, replay summaries, and the PDF in Rust, with) Tj ET
-BT /F1 8 Tf 40 95 Td (mismatch and PDF-structure controls. The final strict-Clippy run under rustc 1.101.0 reports 42 errors in) Tj ET
-BT /F1 8 Tf 40 80 Td (unrelated existing files and no tropical-lane findings; the original run manifest records the earlier rustc) Tj ET
+BT /F1 8 Tf 40 785 Td (- Protocol, predictions, and seeds were committed before outcomes in ba3cb8f6fc; A1 preserves r1 and defines the) Tj ET
+BT /F1 8 Tf 40 770 Td (corrected-control replay in AMENDMENT-A1-20261223.md. A2 defines the review repairs and prospective r3/r4 in) Tj ET
+BT /F1 8 Tf 40 755 Td (AMENDMENT-A2-20261224.md. A3 freezes the fresh clean-target r5 execution in AMENDMENT-A3-20261225.md and) Tj ET
+BT /F1 8 Tf 40 740 Td (withdraws r4 as replay support.) Tj ET
+BT /F1 8 Tf 40 725 Td (- PROVENANCE-ERRATUM.md links each immutable raw hash and stale record-initialization field to the actual source) Tj ET
+BT /F1 8 Tf 40 710 Td (commit and launch/active checkpoints. The closed r1/r2 records are not edited.) Tj ET
+BT /F1 8 Tf 40 695 Td (- R1 record 20261223T0632Z-tropical-semaev-r1: measured diagnostic with invalid planted fixture. R2 record) Tj ET
+BT /F1 8 Tf 40 680 Td (20261223T0657Z-tropical-semaev-r2: corrected-control measured replay. R3/r4 records are) Tj ET
+BT /F1 8 Tf 40 665 Td (20261224T2126Z-tropical-semaev-r3 and 20261224T2126Z-tropical-semaev-r4; r4 remains immutable but its execution) Tj ET
+BT /F1 8 Tf 40 650 Td (provenance is unresolved and it no longer supports replay claims. Fresh r5 record is) Tj ET
+BT /F1 8 Tf 40 635 Td (20261225T1340Z-tropical-semaev-r5.) Tj ET
+BT /F1 8 Tf 40 620 Td (- R1 launch checkpoint snapshots/20261223T063407Z-9524ac6db016/; r2 launch checkpoint) Tj ET
+BT /F1 8 Tf 40 605 Td (snapshots/20261223T065922Z-c1870689bc74/; r3/r4 launch checkpoints snapshots/20261224T212657Z-5cca7172f2cc/ and) Tj ET
+BT /F1 8 Tf 40 590 Td (snapshots/20261224T213507Z-5cca7172f2cc/; r5 launch checkpoint snapshots/20261225T134052Z-d45a71623e2f/.) Tj ET
+BT /F1 8 Tf 40 575 Td (- S3 artifact upload failed NoCredentials. Raw r1/r2, analyses, replay summary, and study manifest are preserved) Tj ET
+BT /F1 8 Tf 40 560 Td (in content-addressed isogeny-labs/artifacts merged PR #20 \(merge commit) Tj ET
+BT /F1 8 Tf 40 545 Td (82fe560abdc8c6e8fc5386cf8c74a98743360a297d1bd601a25757473f56f037\). Main-worktree .artifacts.json was generated) Tj ET
+BT /F1 8 Tf 40 530 Td (by the artifact tool through its file:// route. R3/r4 raw objects, Rust analyses, replay, hardware manifest, and) Tj ET
+BT /F1 8 Tf 40 515 Td (r2 figure are in merged artifacts PR #26, merge commit) Tj ET
+BT /F1 8 Tf 40 500 Td (4d327e337029ef5f4192690ff8fbfdf04e01c81fb35da54c40ab8c611b7076a9. R5 raw object, Rust analysis, and r3/r5 replay) Tj ET
+BT /F1 8 Tf 40 485 Td (are in merged artifacts PR #27, merge commit 41c8548bf6b35110058fba39bcae716897f0789baeb0f0f34c1c5ebda1ae9848.) Tj ET
+BT /F1 8 Tf 40 470 Td (CI S3 verification may still require owner synchronization.) Tj ET
+BT /F1 8 Tf 40 440 Td (sh) Tj ET
+BT /F1 8 Tf 40 425 Td (rustfmt --edition 2021 --check \\) Tj ET
+BT /F1 8 Tf 40 410 Td (suite/src/cryptanalysis/semaev_cp_evaluator.rs \\) Tj ET
+BT /F1 8 Tf 40 395 Td (suite/src/cryptanalysis/semaev_cp_evaluator/tropical.rs \\) Tj ET
+BT /F1 8 Tf 40 380 Td (suite/src/cryptanalysis/semaev_cp_evaluator/tropical/analysis.rs \\) Tj ET
+BT /F1 8 Tf 40 365 Td (suite/examples/tropical_semaev.rs \\) Tj ET
+BT /F1 8 Tf 40 350 Td (suite/examples/tropical_semaev_analysis.rs) Tj ET
+BT /F1 8 Tf 40 335 Td (cd suite) Tj ET
+BT /F1 8 Tf 40 320 Td (CARGO_PROFILE_RELEASE_LTO=false cargo test --release --lib semaev_cp_evaluator) Tj ET
+BT /F1 8 Tf 40 305 Td (CARGO_PROFILE_RELEASE_LTO=false cargo check --release --example tropical_semaev \\) Tj ET
+BT /F1 8 Tf 40 290 Td (--example tropical_semaev_analysis) Tj ET
+BT /F1 8 Tf 40 275 Td (CARGO_PROFILE_RELEASE_LTO=false cargo run --release --example tropical_semaev_analysis -- \\) Tj ET
+BT /F1 8 Tf 40 260 Td (analyze ../research/tropical_semaev_20261223/results-all-r5.json r5 \\) Tj ET
+BT /F1 8 Tf 40 245 Td (../research/tropical_semaev_20261223) Tj ET
+BT /F1 8 Tf 40 230 Td (CARGO_PROFILE_RELEASE_LTO=false cargo run --release --example tropical_semaev_analysis -- \\) Tj ET
+BT /F1 8 Tf 40 215 Td (replay ../research/tropical_semaev_20261223/results-all-r3.json \\) Tj ET
+BT /F1 8 Tf 40 200 Td (../research/tropical_semaev_20261223/results-all-r5.json \\) Tj ET
+BT /F1 8 Tf 40 185 Td (../research/tropical_semaev_20261223/replay-summary-r5.json) Tj ET
+BT /F1 8 Tf 40 170 Td (CARGO_PROFILE_RELEASE_LTO=false cargo run --release --example tropical_semaev_analysis -- \\) Tj ET
+BT /F1 8 Tf 40 155 Td (render ../research/tropical_semaev_20261223/REPORT.md \\) Tj ET
+BT /F1 8 Tf 40 140 Td (../research/tropical_semaev_20261223/TABLES.md \\) Tj ET
+BT /F1 8 Tf 40 125 Td (../research/tropical_semaev_20261223/analysis-summary-r5.json \\) Tj ET
+BT /F1 8 Tf 40 110 Td (../research/tropical_semaev_20261223/REPORT.pdf) Tj ET
+BT /F1 8 Tf 40 95 Td (CARGO_PROFILE_RELEASE_LTO=false cargo clippy --release \\) Tj ET
+BT /F1 8 Tf 40 80 Td (--lib --bin ca-icx --test icx -- -D warnings) Tj ET
 BT /F1 7 Tf 40 22 Td (TROPICAL-SEMAEV-20261223 | PR #3422 | [pcc:unverified] | page 5) Tj ET
 
 endstream
@@ -269,43 +271,50 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 17 0 R /F2 18 0 R >> >> /Contents 14 0 R >>
 endobj
 14 0 obj
-<< /Length 4088 >>
+<< /Length 4901 >>
 stream
-BT /F1 8 Tf 40 800 Td (1.99.1 execution toolchain. The full checkout's benchrec gate passed with 177 historical records before the new) Tj ET
-BT /F1 8 Tf 40 785 Td (runs. [pcc:unverified]) Tj ET
-BT /F1 12 Tf 40 755 Td (Remaining limits) Tj ET
-BT /F1 8 Tf 40 725 Td (docs/ACTIVE.md remains untouched under the user's T-948 reservation and the current T-952 conductor conflict;) Tj ET
-BT /F1 8 Tf 40 710 Td (its task-line/PR annotation is unresolved. Lead-atlas CLI lacked orchestration.fast_yaml and research-KB had no) Tj ET
-BT /F1 8 Tf 40 695 Td (executable; the atlas entry and r5 primary sources were read directly. No external signed verifier, wall/RSS) Tj ET
-BT /F1 8 Tf 40 680 Td (measurement, realized-matrix comparison, target-dependent selection effect, or general performance result) Tj ET
-BT /F1 8 Tf 40 665 Td (exists. All statements remain [pcc:unverified].) Tj ET
-BT /F1 15 Tf 40 650 Td (Frozen per-cell outcomes \(TROPICAL-SEMAEV-20261223\)) Tj ET
-BT /F1 8 Tf 40 620 Td (All values are public-toy [pcc:unverified] declared-counter diagnostics. "Input array" is input generators times) Tj ET
-BT /F1 8 Tf 40 605 Td (their monomial-union cardinality, not an F4 matrix.) Tj ET
-BT /F2 6 Tf 40 575 Td (| Cell | Screen exact | Missing relations | Skips | Nonconvex | Unshifted work | Full work | Tropical work |) Tj ET
-BT /F2 6 Tf 40 560 Td (Null work | Full input array | Tropical input array | Full matrix | Tropical matrix | Tropical memory |) Tj ET
-BT /F2 6 Tf 40 545 Td (|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|) Tj ET
-BT /F2 6 Tf 40 530 Td (| dev-p103-a0-B3 | true | 0 | 0 | 6 | 383471 | 617117 | 594931 | 595565 | 944 | 819 | 0 | 0 | 17152 |) Tj ET
-BT /F2 6 Tf 40 515 Td (| dev-p103-a0-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 500 Td (| dev-p103-a0-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 485 Td (| dev-p103-a100-B3 | true | 0 | 0 | 6 | 382445 | 618653 | 595949 | 596573 | 944 | 819 | 0 | 0 | 17176 |) Tj ET
-BT /F2 6 Tf 40 470 Td (| dev-p103-a100-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 455 Td (| dev-p103-a100-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 440 Td (| dev-p103-a2-B3 | true | 0 | 0 | 6 | 402008 | 634410 | 611581 | 612180 | 944 | 819 | 0 | 0 | 18008 |) Tj ET
-BT /F2 6 Tf 40 425 Td (| dev-p103-a2-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 410 Td (| dev-p103-a2-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 395 Td (| heldout-r1-p101-B3 | true | 0 | 0 | 6 | 385175 | 620301 | 597813 | 598439 | 944 | 819 | 0 | 0 | 17312 |) Tj ET
-BT /F2 6 Tf 40 380 Td (| heldout-r1-p101-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 365 Td (| heldout-r1-p101-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 350 Td (| heldout-r1-p107-B3 | true | 0 | 0 | 6 | 403229 | 634549 | 611936 | 612537 | 944 | 819 | 0 | 0 | 17952 |) Tj ET
-BT /F2 6 Tf 40 335 Td (| heldout-r1-p107-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 320 Td (| heldout-r1-p107-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 305 Td (| heldout-r2-p101-B3 | true | 0 | 0 | 6 | 384938 | 615482 | 593049 | 593652 | 944 | 819 | 0 | 0 | 17640 |) Tj ET
-BT /F2 6 Tf 40 290 Td (| heldout-r2-p101-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 275 Td (| heldout-r2-p101-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 260 Td (| heldout-r2-p107-B3 | true | 0 | 0 | 6 | 386856 | 621946 | 599458 | 600084 | 944 | 819 | 0 | 0 | 17144 |) Tj ET
-BT /F2 6 Tf 40 245 Td (| heldout-r2-p107-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
-BT /F2 6 Tf 40 230 Td (| heldout-r2-p107-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F1 8 Tf 40 800 Td (cd ../research/tropical_semaev_20261223/lean) Tj ET
+BT /F1 8 Tf 40 785 Td (lake build && lean TropicalSemaev.lean) Tj ET
+BT /F1 8 Tf 40 740 Td (All 20 Semaev evaluator tests pass, both examples compile, scoped rustfmt and the Lean axiom audit pass. The) Tj ET
+BT /F1 8 Tf 40 725 Td (lane-introduced Python analysis/replay/render files are removed; tropical::analysis and) Tj ET
+BT /F1 8 Tf 40 710 Td (tropical_semaev_analysis.rs generate analysis JSON, tables, SVG, replay summaries, and the PDF in Rust, with) Tj ET
+BT /F1 8 Tf 40 695 Td (mismatch and PDF-structure controls. The final strict-Clippy run under rustc 1.101.0 reports 42 errors in) Tj ET
+BT /F1 8 Tf 40 680 Td (unrelated existing files and no tropical-lane findings; the original run manifest records the earlier rustc) Tj ET
+BT /F1 8 Tf 40 665 Td (1.99.1 execution toolchain. The full checkout's benchrec gate passed with 177 historical records before the new) Tj ET
+BT /F1 8 Tf 40 650 Td (runs. [pcc:unverified]) Tj ET
+BT /F1 12 Tf 40 620 Td (Remaining limits) Tj ET
+BT /F1 8 Tf 40 590 Td (docs/ACTIVE.md remains untouched under the user's T-948 reservation and the current T-952 conductor conflict;) Tj ET
+BT /F1 8 Tf 40 575 Td (its task-line/PR annotation is unresolved. Lead-atlas CLI lacked orchestration.fast_yaml and research-KB had no) Tj ET
+BT /F1 8 Tf 40 560 Td (executable; the atlas entry and r5 primary sources were read directly. No external signed verifier, wall/RSS) Tj ET
+BT /F1 8 Tf 40 545 Td (measurement, realized-matrix comparison, target-dependent selection effect, or general performance result) Tj ET
+BT /F1 8 Tf 40 530 Td (exists. All statements remain [pcc:unverified].) Tj ET
+BT /F1 15 Tf 40 515 Td (Frozen per-cell outcomes \(TROPICAL-SEMAEV-20261223\)) Tj ET
+BT /F1 8 Tf 40 485 Td (All values are public-toy [pcc:unverified] declared-counter diagnostics. "Input array" is input generators times) Tj ET
+BT /F1 8 Tf 40 470 Td (their monomial-union cardinality, not an F4 matrix.) Tj ET
+BT /F2 6 Tf 40 440 Td (| Cell | Screen exact | Missing relations | Skips | Nonconvex | Unshifted work | Full work | Tropical work |) Tj ET
+BT /F2 6 Tf 40 425 Td (Null work | Full input array | Tropical input array | Full matrix | Tropical matrix | Tropical memory |) Tj ET
+BT /F2 6 Tf 40 410 Td (|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|) Tj ET
+BT /F2 6 Tf 40 395 Td (| dev-p103-a0-B3 | true | 0 | 0 | 6 | 383471 | 617117 | 594931 | 595565 | 944 | 819 | 0 | 0 | 17152 |) Tj ET
+BT /F2 6 Tf 40 380 Td (| dev-p103-a0-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 365 Td (| dev-p103-a0-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 350 Td (| dev-p103-a100-B3 | true | 0 | 0 | 6 | 382445 | 618653 | 595949 | 596573 | 944 | 819 | 0 | 0 | 17176 |) Tj ET
+BT /F2 6 Tf 40 335 Td (| dev-p103-a100-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 320 Td (| dev-p103-a100-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 305 Td (| dev-p103-a2-B3 | true | 0 | 0 | 6 | 402008 | 634410 | 611581 | 612180 | 944 | 819 | 0 | 0 | 18008 |) Tj ET
+BT /F2 6 Tf 40 290 Td (| dev-p103-a2-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 275 Td (| dev-p103-a2-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 260 Td (| heldout-r1-p101-B3 | true | 0 | 0 | 6 | 385175 | 620301 | 597813 | 598439 | 944 | 819 | 0 | 0 | 17312 |) Tj ET
+BT /F2 6 Tf 40 245 Td (| heldout-r1-p101-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 230 Td (| heldout-r1-p101-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 215 Td (| heldout-r1-p107-B3 | true | 0 | 0 | 6 | 403229 | 634549 | 611936 | 612537 | 944 | 819 | 0 | 0 | 17952 |) Tj ET
+BT /F2 6 Tf 40 200 Td (| heldout-r1-p107-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 185 Td (| heldout-r1-p107-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 170 Td (| heldout-r2-p101-B3 | true | 0 | 0 | 6 | 384938 | 615482 | 593049 | 593652 | 944 | 819 | 0 | 0 | 17640 |) Tj ET
+BT /F2 6 Tf 40 155 Td (| heldout-r2-p101-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 140 Td (| heldout-r2-p101-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 125 Td (| heldout-r2-p107-B3 | true | 0 | 0 | 6 | 386856 | 621946 | 599458 | 600084 | 944 | 819 | 0 | 0 | 17144 |) Tj ET
+BT /F2 6 Tf 40 110 Td (| heldout-r2-p107-B5 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
+BT /F2 6 Tf 40 95 Td (| heldout-r2-p107-B8 | true | 0 | 0 | 0 | - | - | - | - | - | - | - | - | - |) Tj ET
 BT /F1 7 Tf 40 22 Td (TROPICAL-SEMAEV-20261223 | PR #3422 | [pcc:unverified] | page 6) Tj ET
 
 endstream
@@ -352,22 +361,22 @@ xref
 0000000058 00000 n 
 0000000154 00000 n 
 0000000292 00000 n 
-0000005316 00000 n 
-0000005454 00000 n 
-0000010475 00000 n 
-0000010613 00000 n 
-0000015026 00000 n 
-0000015165 00000 n 
-0000020138 00000 n 
-0000020278 00000 n 
-0000024986 00000 n 
-0000025126 00000 n 
-0000029267 00000 n 
-0000029407 00000 n 
-0000030572 00000 n 
-0000030643 00000 n 
+0000005334 00000 n 
+0000005472 00000 n 
+0000010623 00000 n 
+0000010761 00000 n 
+0000015231 00000 n 
+0000015370 00000 n 
+0000020419 00000 n 
+0000020559 00000 n 
+0000025541 00000 n 
+0000025681 00000 n 
+0000030635 00000 n 
+0000030775 00000 n 
+0000031940 00000 n 
+0000032011 00000 n 
 trailer
 << /Size 19 /Root 1 0 R >>
 startxref
-30712
+32080
 %%EOF
