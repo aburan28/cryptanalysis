@@ -140,11 +140,11 @@ def load(paths):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", type=Path, nargs="+", required=True)
-    parser.add_argument("--semaev", type=Path, required=True)
+    parser.add_argument("--semaev", type=Path, nargs="+", required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     baseline, baseline_sources, baseline_binaries = load(args.baseline)
-    semaev, semaev_sources, semaev_binaries = load([args.semaev])
+    semaev, semaev_sources, semaev_binaries = load(args.semaev)
     selected = {}
     for key, row in baseline.items():
         if key[3] in ("pair", "multipoint", "partial"):
@@ -187,7 +187,7 @@ def main():
     if missing or extra:
         raise SystemExit(json.dumps(document, indent=2))
     trace_rows = {}
-    for source in [*args.baseline, args.semaev]:
+    for source in dict.fromkeys([*args.baseline, *args.semaev]):
         path = source / "trace_controls.jsonl"
         if not path.exists():
             continue

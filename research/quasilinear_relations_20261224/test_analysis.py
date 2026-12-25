@@ -85,9 +85,9 @@ class AnalysisGuardsTest(unittest.TestCase):
         self.assertFalse(aggregate["aggregate_improvement_gate"])
 
     def test_fixed_p_fit_requires_three_points(self):
-        insufficient = fit_results.fit([(10, 100), (20, 400)])
+        insufficient = fit_results.fixed_p_fit([(10, 100), (20, 400)])
         self.assertIsNone(insufficient.get("exponent"))
-        sufficient = fit_results.fit([(10, 100), (20, 400), (30, 900)])
+        sufficient = fit_results.fixed_p_fit([(10, 100), (20, 400), (30, 900)])
         self.assertAlmostEqual(sufficient["exponent"], 2.0)
         self.assertEqual(len(sufficient["exponent_ci95"]), 2)
 
