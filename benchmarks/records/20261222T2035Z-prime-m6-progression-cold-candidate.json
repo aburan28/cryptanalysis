@@ -1,0 +1,65 @@
+{
+  "branch": "codex/prime-m6-progression-blocks-20261222",
+  "closed_utc": "2026-12-22T20:36:53+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_progression_blocks_20261222/solve_candidate.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T20:35:55+00:00",
+      "wall_s": 1.066
+    }
+  ],
+  "commit": "95f8561257b1fec59fd2b089c52060cd1228db4d",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T20:35:51+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T2035Z-prime-m6-progression-cold-candidate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "cold_candidate_arm_target_solves",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 32.0
+    }
+  ],
+  "problem": "ecdlp:prime-m6-progression-blocks",
+  "raw": [
+    {
+      "bytes": 29682,
+      "path": "research/prime_m6_progression_blocks_20261222/cold-candidate-controls.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d8/d8717d931b706cdeb15bb2d65c4013b152a532d1bd105de7fcab0f3965ed1a8f",
+      "sha256": "d8717d931b706cdeb15bb2d65c4013b152a532d1bd105de7fcab0f3965ed1a8f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_progression_blocks_20261222/cold-candidate-receipt.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-progression-cold-candidate",
+  "status": "measured",
+  "summary": "Correctness-only continuation: both direct lookup arms cold-solved all 16 same natural targets within the fixed 20000-probe cap; no performance claim.",
+  "validation": null
+}

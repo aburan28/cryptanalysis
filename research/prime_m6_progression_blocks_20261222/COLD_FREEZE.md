@@ -1,0 +1,5 @@
+# Correctness-only cold output freeze
+
+The separately frozen correctness continuation at `CORRECTNESS_ADDENDUM.md` produced `cold-candidate-controls.json`, SHA-256 `d8717d931b706cdeb15bb2d65c4013b152a532d1bd105de7fcab0f3965ed1a8f`, from source `solve_candidate.py`, SHA-256 `bb19965a6becb428faefd4881b5ead89d3a63bfc2fbd77461edaf225fc5c3c91`. It stopped at the first verified hit for each arm/target; all 32 arm-target executions recovered the same 16 natural logs independently of the controls. Independent first-hit-prefix replay has not yet run as of this freeze. [pcc:unverified]
+
+The block arm's holdout first-hit probe counts were `519,1062,146,553`, with cold Fp primitive counts `925242,1888191,265335,984793`; the paired arm's counts were `18,1,2,2` and `146791,13608,22716,24025`. Both arms rebuilt their tables per target, included all misses and verification, and used no target scalar as input. These 16-target means are descriptive correctness controls and do not replace the pre-registered 256-mask endpoint, establish an exponent, or support an end-to-end improvement claim. [pcc:unverified]

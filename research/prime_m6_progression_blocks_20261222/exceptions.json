@@ -1,0 +1,21 @@
+{
+  "schema": "progression-block-exceptions/v1",
+  "p": 17,
+  "a": 0,
+  "b": 1,
+  "checks": {
+    "projective_infinity": true,
+    "two_torsion_fixed_orbit": true,
+    "all_equal_triple": true,
+    "repeated_and_cancellation": true,
+    "wrong_sign_rejected": true,
+    "coincident_target": true,
+    "wrong_scalar_map_rejected": true,
+    "overlapping_starts_rejected": true,
+    "unit_scaled_row_same_rank": true,
+    "cancelled_row_zero": true,
+    "multimap_collision": true
+  },
+  "count": 11,
+  "classification": "correctness only; not natural-target performance"
+}
