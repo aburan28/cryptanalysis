@@ -87,6 +87,17 @@ pub trait IndexCalculusCurve: JacobianGroup {
     fn kummer_filter_smooth(&self, _e: &Self::Elem, _bound: usize) -> Option<bool> {
         None
     }
+    /// Reconstruct signed divisor places for an element that has already passed
+    /// [`Self::kummer_filter_smooth`], avoiding a redundant smoothness test on
+    /// survivors (`--kummer-filter`, G2-M). Defaults to [`Self::decompose`].
+    fn decompose_after_kummer(
+        &self,
+        e: &Self::Elem,
+        bound: usize,
+        rng: &mut impl RngCore,
+    ) -> Option<Vec<(PlaceKey, u32)>> {
+        self.decompose(e, bound, rng)
+    }
     /// Use the explicit genus-3 addition and doubling formulas for the group
     /// law where the curve has them (`--explicit-add`): the same divisors and
     /// the same group-operation count. A no-op for a curve without them.
@@ -173,6 +184,26 @@ impl IndexCalculusCurve for HyperellipticCurve {
             e.u.is_smooth(bound, k)
         };
         Some(smooth)
+    }
+
+    fn decompose_after_kummer(
+        &self,
+        e: &Divisor,
+        _bound: usize,
+        rng: &mut impl RngCore,
+    ) -> Option<Vec<(PlaceKey, u32)>> {
+        let k = &self.field;
+        if e.is_identity() {
+            return Some(Vec::new());
+        }
+        // `kummer_filter_smooth` already certified that `e.u` is `bound`-smooth;
+        // go directly to factoring `e.u` and reconstructing signed residues `v mod π`.
+        let mut out = Vec::new();
+        for (pi, c) in e.u.factor(k, rng) {
+            let r = e.v.rem(&pi, k);
+            out.push((PlaceKey { pi, r }, c as u32));
+        }
+        Some(out)
     }
 
     fn set_explicit_add(&self, on: bool) {
@@ -542,18 +573,31 @@ impl LargePrimes {
 
     /// Compute singleton-pruned graph and cycle-yield diagnostics on the
     /// large-prime columns touched by `relations` (G3-R, G5-C).
+    ///
+    /// A 1-LP relation `{v}` is modelled as an edge `{v, R}` to a distinguished
+    /// factor-base root vertex `R = n_lp` (never peeled), so `cycle_rank =
+    /// E - V_graph + C` accurately counts eliminated full relations for both
+    /// 1-LP and 2-LP graphs (for example, two 1-LP relations on a single LP `v`
+    /// form two parallel `{v, R}` edges with `V_graph = 2, E = 2, C = 1` and
+    /// `cycle_rank = 1`).
     pub fn graph_diagnostics(&self, relations: &[Relation]) -> LpGraphDiagnostics {
         let n_lp = self.keys.len();
+        let root = n_lp;
         let mut lp_edges: Vec<Vec<usize>> = Vec::new();
         for rel in relations {
             let mut lps: Vec<usize> = rel
                 .coeffs
                 .iter()
                 .filter_map(|&(col, c)| (c != 0).then(|| col.checked_sub(self.base)).flatten())
+                .filter(|&v| v < n_lp)
                 .collect();
             if !lps.is_empty() {
                 lps.sort_unstable();
                 lps.dedup();
+                if lps.len() == 1 {
+                    // Connect 1-LP relation to the shared factor-base root vertex.
+                    lps.push(root);
+                }
                 lp_edges.push(lps);
             }
         }
@@ -565,15 +609,14 @@ impl LargePrimes {
                 ..Default::default()
             };
         }
-        // Build incidence lists and iteratively peel degree-1 LP vertices.
-        let mut deg = vec![0usize; n_lp];
-        let mut v_to_edges: Vec<Vec<usize>> = vec![Vec::new(); n_lp];
+        // Build incidence lists over 0..=n_lp (root = n_lp is never peeled).
+        let n_verts = n_lp + 1;
+        let mut deg = vec![0usize; n_verts];
+        let mut v_to_edges: Vec<Vec<usize>> = vec![Vec::new(); n_verts];
         for (ei, verts) in lp_edges.iter().enumerate() {
             for &v in verts {
-                if v < n_lp {
-                    deg[v] += 1;
-                    v_to_edges[v].push(ei);
-                }
+                deg[v] += 1;
+                v_to_edges[v].push(ei);
             }
         }
         let mut edge_alive = vec![true; relations_with_lp];
@@ -588,9 +631,9 @@ impl LargePrimes {
                 }
                 edge_alive[ei] = false;
                 for &u in &lp_edges[ei] {
-                    if u < n_lp && deg[u] > 0 {
+                    if deg[u] > 0 {
                         deg[u] -= 1;
-                        if deg[u] == 1 {
+                        if u < n_lp && deg[u] == 1 {
                             queue.push_back(u);
                         }
                     }
@@ -598,11 +641,13 @@ impl LargePrimes {
             }
         }
         let pruned_vertices = (0..n_lp).filter(|&v| deg[v] > 0).count();
+        let root_alive = deg[root] > 0;
+        let v_graph = pruned_vertices + usize::from(root_alive);
         let pruned_edges = edge_alive.iter().filter(|&&a| a).count();
-        // Count connected components over surviving vertices via BFS.
-        let mut visited = vec![false; n_lp];
+        // Count connected components over surviving vertices (including root if alive).
+        let mut visited = vec![false; n_verts];
         let mut components = 0usize;
-        for start in 0..n_lp {
+        for start in 0..n_verts {
             if deg[start] == 0 || visited[start] {
                 continue;
             }
@@ -616,7 +661,7 @@ impl LargePrimes {
                         continue;
                     }
                     for &u in &lp_edges[ei] {
-                        if u < n_lp && deg[u] > 0 && !visited[u] {
+                        if deg[u] > 0 && !visited[u] {
                             visited[u] = true;
                             bfs.push_back(u);
                         }
@@ -624,7 +669,7 @@ impl LargePrimes {
                 }
             }
         }
-        let cycle_rank = (pruned_edges + components).saturating_sub(pruned_vertices);
+        let cycle_rank = (pruned_edges + components).saturating_sub(v_graph);
         LpGraphDiagnostics {
             total_lp_vertices: n_lp,
             relations_with_lp,
@@ -1094,25 +1139,24 @@ pub fn collect_relations_lp<C: IndexCalculusCurve>(
             let decomp_bound = lp
                 .as_deref()
                 .map_or(fb.bound, |l| l.decomp_bound(fb.bound));
-            let kummer_ok = if params.kummer_filter {
+            let dec_opt = if params.kummer_filter {
                 match curve.kummer_filter_smooth(&x, decomp_bound) {
                     Some(true) => {
                         stats.kummer_tested += 1;
                         stats.kummer_survivors += 1;
-                        true
+                        curve.decompose_after_kummer(&x, decomp_bound, rng)
                     }
                     Some(false) => {
                         stats.kummer_tested += 1;
                         stats.kummer_rejected += 1;
-                        false
+                        None
                     }
-                    None => true,
+                    None => curve.decompose(&x, decomp_bound, rng),
                 }
             } else {
-                true
+                curve.decompose(&x, decomp_bound, rng)
             };
-            if kummer_ok {
-            if let Some(dec) = curve.decompose(&x, decomp_bound, rng) {
+            if let Some(dec) = dec_opt {
                 stats.smooth += 1;
                 // Relation: Σ (c_P − e_P) P = α D₁ + β D₂.
                 let mut coeffs: HashMap<usize, i64> = expo.iter().map(|(&i, &e)| (i, -e)).collect();
@@ -1143,7 +1187,6 @@ pub fn collect_relations_lp<C: IndexCalculusCurve>(
                 if params.restart_every > 0 && hits_this_walk >= params.restart_every {
                     continue 'walks;
                 }
-            }
             }
             // Step.
             let j = (hx % r) as usize;
@@ -1310,25 +1353,24 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
             let decomp_bound = lp
                 .as_deref()
                 .map_or(fb.bound, |l| l.decomp_bound(fb.bound));
-            let kummer_ok = if params.kummer_filter {
+            let dec_opt = if params.kummer_filter {
                 match curve.kummer_filter_smooth(&x, decomp_bound) {
                     Some(true) => {
                         stats.kummer_tested += 1;
                         stats.kummer_survivors += 1;
-                        true
+                        curve.decompose_after_kummer(&x, decomp_bound, rng)
                     }
                     Some(false) => {
                         stats.kummer_tested += 1;
                         stats.kummer_rejected += 1;
-                        false
+                        None
                     }
-                    None => true,
+                    None => curve.decompose(&x, decomp_bound, rng),
                 }
             } else {
-                true
+                curve.decompose(&x, decomp_bound, rng)
             };
-            if kummer_ok {
-            if let Some(dec) = curve.decompose(&x, decomp_bound, rng) {
+            if let Some(dec) = dec_opt {
                 stats.smooth += 1;
                 // Relation: Σ (+cᵢ) Pᵢ = α·D₁ + β·D₂.
                 let places: Vec<(PlaceKey, i64)> =
@@ -1406,7 +1448,6 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
                 if params.restart_every > 0 && hits_this_walk >= params.restart_every {
                     continue 'walks;
                 }
-            }
             }
             // Step by one precomputed class: a single group addition, with the
             // exponents tracked so R = α·D₁ + β·D₂ stays exact.
@@ -3206,5 +3247,16 @@ mod tests {
         assert_eq!(diag.pruned_edges, 3);
         assert_eq!(diag.connected_components, 1);
         assert_eq!(diag.cycle_rank, 1);
+
+        // Two 1-LP relations on a single LP vertex must yield cycle_rank == 1
+        // (edges {v, R} and {v, R} to the shared factor-base root R).
+        let mut lp1 = LargePrimes::with_limits(0, 1, 2, 0);
+        let r1 = resolve_places(&fb, Some(&mut lp1), vec![(pk(7), 1)]).unwrap();
+        let r2 = resolve_places(&fb, Some(&mut lp1), vec![(pk(7), 1)]).unwrap();
+        let diag1 = lp1.graph_diagnostics(&[mk_rel(r1), mk_rel(r2)]);
+        assert_eq!(diag1.pruned_vertices, 1);
+        assert_eq!(diag1.pruned_edges, 2);
+        assert_eq!(diag1.connected_components, 1);
+        assert_eq!(diag1.cycle_rank, 1);
     }
 }

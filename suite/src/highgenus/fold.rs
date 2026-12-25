@@ -487,6 +487,10 @@ pub fn build_frobenius_fold<C: Foldable>(
         }
     }
 
+    if reps == 0 {
+        return Err("all factor-base orbits have trivial projection onto <D1>".into());
+    }
+
     Ok(FoldPlan {
         order,
         reps,
@@ -516,6 +520,9 @@ pub fn folded_rank_mod_n(
     for rel in relations {
         let mut row: HashMap<usize, BigUint> = HashMap::new();
         for &(c, ref v) in &rel.coeffs {
+            if c >= cols {
+                continue;
+            }
             let vm = v % n;
             if !vm.is_zero() {
                 let e = row.entry(c).or_insert_with(BigUint::zero);

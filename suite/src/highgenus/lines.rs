@@ -401,10 +401,15 @@ pub fn collect_line_relations_batched<C: LineModel>(
         let mut draw_guard = 0usize;
         while pairs.len() < batch_target && draw_guard < batch_target * 16 {
             draw_guard += 1;
-            let a = (rng.next_u64() as usize) % pts.len();
-            let b = (rng.next_u64() as usize) % pts.len();
+            let raw_a = (rng.next_u64() as usize) % pts.len();
+            let raw_b = (rng.next_u64() as usize) % pts.len();
+            let (a, b) = if raw_a <= raw_b {
+                (raw_a, raw_b)
+            } else {
+                (raw_b, raw_a)
+            };
             let dx = k.sub(pts[b].1, pts[a].1);
-            if dx.is_zero() {
+            if dx.is_zero() || pairs.contains(&(a, b)) {
                 continue;
             }
             pairs.push((a, b));

@@ -3893,46 +3893,87 @@ fn chosen_bound(plan: &[BoundCandidate]) -> Option<usize> {
 }
 
 /// Measured bound selector (`G9-C`, `--bound-selector measured`): runs a small
-/// deterministic calibration sample of reduced divisors on `prep.curve` for each
-/// admissible candidate bound `B`, measures the actual wall-time per smoothness
-/// test and empirical hit rate, combines with a calibrated sparse-LA cost
-/// estimate, and returns `(selected_bound, diagnostics_json)`.
+/// deterministic calibration sample of random reduced divisors on `prep.curve`
+/// for each admissible candidate bound `B`, measures the actual wall-time per
+/// smoothness test and empirical hit rate, calibrates the host's modular
+/// multiplication cost for the sparse-LA term, and returns
+/// `(selected_bound, diagnostics_json, calibration_group_ops)`.
 fn choose_bound_measured<C: IndexCalculusCurveExt>(
     prep: &Prepared<C>,
     plan: &[BoundCandidate],
     seed: u64,
-) -> (Option<usize>, Value) {
+) -> (Option<usize>, Value, u64) {
     let admissible: Vec<&BoundCandidate> = plan.iter().filter(|c| c.admissible).collect();
     if admissible.is_empty() {
-        return (None, Value::Null);
+        return (None, Value::Null, 0);
     }
     let proxy_best = chosen_bound(plan);
     let mut cal_rng = StdRng::seed_from_u64(seed ^ 0x69c0_cafe);
-    // Draw a small deterministic sample of reduced curve elements via random
-    // group steps so every candidate bound is benchmarked on the exact same
-    // divisors.
-    const SAMPLE_TRIALS: usize = 48;
+    let ops0 = prep.curve.group_ops();
+    // Draw unbiased random reduced curve elements (avoiding [1]P, [2]P, ...
+    // where small multiples of a degree-1 place are always 1-smooth).
+    const SAMPLE_TRIALS: usize = 64;
     let mut samples: Vec<C::Elem> = Vec::with_capacity(SAMPLE_TRIALS);
-    let step = prep
-        .planted
-        .as_ref()
-        .map(|pl| pl.d1.clone())
-        .or_else(|| {
-            prep.curve
-                .enumerate_places(1, &mut cal_rng)
-                .ok()
-                .and_then(|v| v.into_iter().next().map(|p| p.elem))
-        })
-        .unwrap_or_else(|| prep.curve.identity());
-    let t_add0 = Instant::now();
-    let mut cur = step.clone();
-    for _ in 0..SAMPLE_TRIALS {
-        cur = prep.curve.add(&cur, &step);
-        samples.push(cur.clone());
+    let t_add_s: f64;
+    if let Some(pl) = &prep.planted {
+        // Precompute 8 independent random step classes in <D1>.
+        let mut steps: Vec<C::Elem> = Vec::with_capacity(8);
+        for _ in 0..8 {
+            let r = random_below(&mut cal_rng, &pl.n);
+            steps.push(prep.curve.scalar_mul(&r, &pl.d1));
+        }
+        let mut cur = steps[0].clone();
+        let t_add0 = Instant::now();
+        for i in 0..SAMPLE_TRIALS {
+            let s = &steps[(cal_rng.next_u64() as usize + i) % steps.len()];
+            cur = prep.curve.add(&cur, s);
+            samples.push(cur.clone());
+        }
+        t_add_s = t_add0.elapsed().as_secs_f64() / SAMPLE_TRIALS as f64;
+    } else {
+        // Fallback when no planted subgroup exists yet: random walk over a
+        // small set of degree-1 places after a burn-in of 2g steps.
+        let basis: Vec<C::Elem> = prep
+            .curve
+            .enumerate_places(1, &mut cal_rng)
+            .unwrap_or_default()
+            .into_iter()
+            .take(8)
+            .map(|p| p.elem)
+            .collect();
+        if basis.is_empty() {
+            return (proxy_best, Value::Null, prep.curve.group_ops() - ops0);
+        }
+        let mut cur = basis[0].clone();
+        for _ in 0..(2 * prep.genus as usize).max(4) {
+            let s = &basis[(cal_rng.next_u64() as usize) % basis.len()];
+            cur = prep.curve.add(&cur, s);
+        }
+        let t_add0 = Instant::now();
+        for _ in 0..SAMPLE_TRIALS {
+            let s = &basis[(cal_rng.next_u64() as usize) % basis.len()];
+            cur = prep.curve.add(&cur, s);
+            samples.push(cur.clone());
+        }
+        t_add_s = t_add0.elapsed().as_secs_f64() / SAMPLE_TRIALS as f64;
     }
-    let t_add_s = t_add0.elapsed().as_secs_f64() / SAMPLE_TRIALS as f64;
-    // Calibrate sparse-LA row-elimination unit cost (~1e-7 s per (places^2 / 64)).
-    let la_unit_s = 1.5e-9_f64;
+
+    // Calibrate sparse-LA mulmod unit cost on this host/build (adapts to CPU
+    // speed and debug vs release builds instead of a hardcoded constant).
+    let la_unit_s = {
+        const CAL_MULS: u64 = 4096;
+        let mod_p: u128 = (1u128 << 61) - 1;
+        let mut acc: u128 = (seed as u128 | 1) % mod_p;
+        let step_m: u128 = 0x517c_c1b7_2722_0a95 % mod_p;
+        let t_la0 = Instant::now();
+        for _ in 0..CAL_MULS {
+            acc = (acc.wrapping_mul(step_m).wrapping_add(1)) % mod_p;
+        }
+        std::hint::black_box(acc);
+        let mulmod_s = t_la0.elapsed().as_secs_f64() / CAL_MULS as f64;
+        // Sparse-LA core cost scales roughly as places^2 / 64 mulmods.
+        (mulmod_s / 64.0).max(1.0e-11)
+    };
 
     let mut best_b: Option<usize> = None;
     let mut best_score = f64::INFINITY;
@@ -3948,7 +3989,15 @@ fn choose_bound_measured<C: IndexCalculusCurveExt>(
         }
         let elapsed_s = t0.elapsed().as_secs_f64();
         let t_smooth_s = elapsed_s / SAMPLE_TRIALS as f64;
-        let t_rel_est_s = c.predicted_trials * (t_add_s + t_smooth_s);
+        // Incorporate empirical smoothness rate when >= 2 hits are observed
+        // (Bayesian-smoothed to avoid division by zero or extreme variance).
+        let empirical_trials = if hits >= 2 && c.walk_smooth_probability > 0.0 {
+            let p_emp = (hits as f64 + 0.5) / (SAMPLE_TRIALS as f64 + 1.0);
+            c.predicted_trials * (c.walk_smooth_probability / p_emp)
+        } else {
+            c.predicted_trials
+        };
+        let t_rel_est_s = empirical_trials * (t_add_s + t_smooth_s);
         let t_la_est_s = c.places_estimate * c.places_estimate * la_unit_s;
         let measured_score = t_rel_est_s + t_la_est_s;
         if measured_score < best_score {
@@ -3961,18 +4010,23 @@ fn choose_bound_measured<C: IndexCalculusCurveExt>(
             "measured_score_s": measured_score,
             "t_add_us": t_add_s * 1.0e6,
             "t_smooth_us": t_smooth_s * 1.0e6,
+            "la_unit_ns": la_unit_s * 1.0e9,
             "sample_trials": SAMPLE_TRIALS,
             "sample_hits": hits,
+            "predicted_trials": c.predicted_trials,
+            "empirical_trials_est": empirical_trials,
             "t_rel_est_s": t_rel_est_s,
             "t_la_est_s": t_la_est_s,
         }));
     }
+    let cal_ops = prep.curve.group_ops() - ops0;
     let diag = json!({
         "selected_by_proxy": proxy_best,
         "selected_by_measured": best_b,
+        "calibration_group_ops": cal_ops,
         "candidates": rows,
     });
-    (best_b, diag)
+    (best_b, diag, cal_ops)
 }
 
 /// What index calculus at one planned bound is predicted to take on this
@@ -4720,7 +4774,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
     prep.curve.set_fast_smooth(params.fast_smooth);
     prep.curve.set_staged_smooth(params.staged_smooth);
     prep.curve.set_explicit_add(params.explicit_add);
-    let ops_run0 = prep.curve.group_ops();
+    let mut ops_run0 = prep.curve.group_ops();
     let err = |e: HgError| e.to_string();
     // A composite (or tiny) subgroup order goes through Pohlig–Hellman.
     if prep.planted.as_ref().is_some_and(|pl| !solver_prime(&pl.n)) {
@@ -4830,7 +4884,9 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
                 chosen_bound(&plan).ok_or_else(|| ic_refusal(&plan, &prep, cap))?
             }
             BoundSelector::Measured => {
-                let (selected, diag) = choose_bound_measured(&prep, &plan, params.seed);
+                let (selected, diag, cal_ops) = choose_bound_measured(&prep, &plan, params.seed);
+                // Exclude bound-selection calibration ops from the run's reported group_ops.
+                ops_run0 += cal_ops;
                 measured_selector_diag = diag;
                 selected.ok_or_else(|| ic_refusal(&plan, &prep, cap))?
             }
@@ -5462,7 +5518,14 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         // - Default: automorphism fold for line relations (`--no-fold` disables).
         let mut fold_kind: Option<&'static str> = None;
         let mut fold_declined_reason: Option<String> = None;
-        let fold_plan = if params.frobenius_fold && !lp_on && params.fb_limit == 0 {
+        let fold_plan = if (params.frobenius_fold || params.rank_fold)
+            && (lp_on || params.fb_limit > 0)
+        {
+            fold_declined_reason = Some(
+                "folding is incompatible with large-prime or reduced-factor-base modes".into(),
+            );
+            None
+        } else if params.frobenius_fold && !lp_on && params.fb_limit == 0 {
             match fold::build_frobenius_fold(&prep.curve, &fb, &planted.n, &planted.d1) {
                 Ok(plan) => {
                     fold_kind = Some("frobenius");
@@ -5502,7 +5565,8 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
                 target_now = 2 * plan.reps + params.extra;
             }
         }
-        let mut last_folded_rank: Option<usize> = None;
+        let mut last_folded_cols_covered: Option<usize> = None;
+        let mut last_folded_eliminated: Option<usize> = None;
         // Fast parallel walk (hyperelliptic over small binary fields) and
         // its relation checkpoint.
         let fast_params = FastWalkParams {
@@ -5745,11 +5809,12 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
                 match &fold_plan {
                     Some(plan) => match fold::fold_relations(&all, plan, &planted.n) {
                         Ok(w) => {
+                            let res = solve_log_sparse_weighted(&w, plan.reps, &planted.n);
                             if params.rank_fold || params.frobenius_fold {
-                                last_folded_rank =
-                                    Some(fold::folded_rank_mod_n(&w, plan.reps, &planted.n));
+                                last_folded_cols_covered = Some(res.stats.columns_in);
+                                last_folded_eliminated = Some(res.stats.eliminated_columns);
                             }
-                            solve_log_sparse_weighted(&w, plan.reps, &planted.n)
+                            res
                         }
                         Err(_) => solve_log_sparse(&all, lp_reg.columns(), &planted.n),
                     },
@@ -5779,6 +5844,15 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
                     break;
                 }
                 target_now = (anchor_rows.len() + fb.len()).min(decomp_rel_cap);
+            } else if let Some(plan) = &fold_plan {
+                if params.rank_fold || params.frobenius_fold {
+                    // Use the sparse solver's column coverage to size the next round.
+                    let covered = last_folded_cols_covered.unwrap_or(0);
+                    let deficit = plan.reps.saturating_sub(covered);
+                    target_now += deficit.max(plan.reps / 8).max(16);
+                } else {
+                    target_now += fb.len() / 8 + 16;
+                }
             } else {
                 target_now += if lp_on {
                     fb.len() / 4 + 16
@@ -5999,7 +6073,8 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
                 "orbit_histogram": plan.orbit_hist,
                 "rank_fold": params.rank_fold,
                 "frobenius_fold": params.frobenius_fold,
-                "folded_rank_mod_n": last_folded_rank,
+                "folded_columns_covered": last_folded_cols_covered,
+                "folded_eliminated_columns": last_folded_eliminated,
             })
         } else if let Some(reason) = &fold_declined_reason {
             json!({
@@ -7663,7 +7738,7 @@ mod tests {
             assert_eq!(v["index_calculus"]["verified"], true, "G2-C walk: {v:#}");
             assert_eq!(v["fold"]["kind"], "automorphism");
             assert_eq!(v["fold"]["rank_fold"], true);
-            assert!(v["fold"]["folded_rank_mod_n"].is_u64());
+            assert!(v["fold"]["folded_columns_covered"].is_u64());
 
             let mut pic = CurveSpec::new(Model::Picard);
             pic.source = Some(Source::Random);
@@ -7677,6 +7752,7 @@ mod tests {
             };
             let vp = run_any(prep_pic, &params_pic).unwrap();
             assert_eq!(vp["index_calculus"]["verified"], true, "G3-C picard: {vp:#}");
+            assert_eq!(vp["fold"]["kind"], "automorphism", "G3-C picard fold: {vp:#}");
         }
 
         // G3-M: batched general smooth plane-quartic line intersections.
@@ -7732,7 +7808,10 @@ mod tests {
             };
             let v = run_any(prep, &params).unwrap();
             assert_eq!(v["index_calculus"]["verified"], true, "G8-C: {v:#}");
-            assert!(v["fold"].is_object(), "G8-C should report fold status: {v:#}");
+            assert_eq!(
+                v["fold"]["kind"], "frobenius",
+                "G8-C should actually apply Frobenius folding on the new-part eigenspace: {v:#}"
+            );
         }
 
         // G9-C: measured cutoff selector vs proxy selector.
