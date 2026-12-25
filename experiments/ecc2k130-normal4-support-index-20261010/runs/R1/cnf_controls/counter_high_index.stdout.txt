@@ -1,2 +1,0 @@
-s SATISFIABLE
-c Not printing satisfying assignment. Use the '--printsol 1' option for that
