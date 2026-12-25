@@ -193,6 +193,14 @@ as `Q = kP` on the exact curve.
   445,043-clause, 7,024-XOR size after short-XOR lowering is larger than the
   prior entire dual-endpoint six-source circuit. The [bounded screen](../suite/docs/ic/runs/ecc2k130-s4-circuit-20261225/RESULT.md)
   has no integrated ordinary-target query or relation yield. [pcc:unverified]
+- **Joint S4 residual-root screen:** A full-width six-source Rust circuit with
+  exact guarded up-to-eight group roots passed planted group/signed-row and
+  altered-target controls at 158,553 variables, 453,551 clauses and 7,810
+  XOR rows. Its first [fresh coordinate-only ordinary branch](../suite/docs/ic/runs/ecc2k130-s4-residual-20261225/RESULT.md)
+  timed out at 60 seconds without a verdict or model; last telemetry showed
+  four conflicts, below the frozen 100-conflict continuation gate. Seven
+  branches were unattempted, verified yield on the one attempt was zero and
+  no independent rank was gained. [pcc:unverified]
 - **Karatsuba product resource gate:** An optional exact GF(2^131) Boolean
   product uses 2,699 coefficient ANDs instead of 17,161, and passed four
   true-product SAT / flipped-output UNSAT pairs. The standalone gadget
