@@ -121,6 +121,42 @@ the same estimate excludes two sampled points with the same abscissa, so the
 distinct-root factor encoding loses only `o(1)` probability. The analogous
 statement holds for any fixed-degree map to `P^1`. [pcc:unverified]
 
+### Local algebra of a regular hyperelliptic witness
+
+There is a further geometric consequence when `C` is hyperelliptic in odd
+characteristic. Form `G_split` from distinct unramified abscissae whose two
+curve points are rational, and work on a normalized projective-section chart
+where the section's degree-`m` zero divisor has distinct abscissae. Write
+`U(s)` for its monic abscissa polynomial. A solution of `U(s)|G_split` is
+a simple point of this target-conditioned section scheme.
+
+Indeed, `G_split` is squarefree, so its monic degree-`m` factor scheme is
+finite etale. To see its tangent space directly, write `G_split=UV` and
+deform the factorization as
+`G_split=(U+epsilon U_1)(V+epsilon V_1)` modulo `epsilon^2`.
+Reduction modulo `U` gives `V U_1=0 mod U`; since `U` and `V` are coprime
+and `deg U_1<m`, this forces `U_1=0`. Thus any first-order deformation of
+the section satisfying `U(s)|G_split` holds all its abscissae fixed.
+The hyperelliptic projection is unramified at these zeros, so the zero
+points themselves are fixed. If a section deformation `s+epsilon t` has
+the same zero divisor, `t/s` has no poles and is constant; the projective
+chart removes that scalar direction. The solution therefore has zero
+Zariski tangent space and is reduced. [pcc:unverified]
+
+Every geometric zero above these split abscissae is rational. Hence every
+regular geometric solution in this chart is a rational **signing** of its
+selected roots. The abscissa predicate `U|G_split` by itself also admits
+the opposite sign at a sampled abscissa. Impose the exact signed-fiber
+condition that the section vanish at the sampled point above each selected
+root, for example by reducing its evaluation at the interpolated sampled
+ordinate polynomial modulo `U`. Then a unique base representation makes
+this **signed, regular chart** a one-point reduced scheme. This does not
+bound the work to construct its equations or recover the point: the factor
+polynomial still has degree `B=p^{o(1)}`, and
+ordinary elimination may pass through much larger intermediate algebras.
+The statement does not include ramified roots, repeated abscissae, or
+other chart boundaries. [pcc:unverified]
+
 Thinning does not make direct subset testing cheap. If `K` is the number
 of kept indices, then `K` is binomial with mean `qB`. The condition
 `m^2/(qB)->0` makes `m` times its relative fluctuation tend to zero in
