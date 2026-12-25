@@ -43,16 +43,16 @@ def limit_memory():
 
 
 def main():
-    if len(sys.argv) != 2 or sys.argv[1] not in {"build", *TESTS}:
-        raise SystemExit("usage: ecc2k130_s4_circuit_runner.py build|group|algebra")
+    if len(sys.argv) != 2 or sys.argv[1] not in {"build", "rebuild", *TESTS}:
+        raise SystemExit("usage: ecc2k130_s4_circuit_runner.py build|rebuild|group|algebra")
     stage = sys.argv[1]
     OUT.mkdir(parents=True, exist_ok=True)
     stdout, stderr, receipt = (OUT / f"{stage}.{suffix}"
                                for suffix in ("stdout", "stderr", "receipt.json"))
     if any(path.exists() for path in (stdout, stderr, receipt)):
         raise FileExistsError(f"{stage} already attempted")
-    if stage == "build":
-        if TARGET.exists():
+    if stage in {"build", "rebuild"}:
+        if stage == "build" and TARGET.exists():
             raise FileExistsError("cold target directory already exists")
         command = ["/workspace/.cargo/bin/cargo", "+1.88.0", "test", "--release",
                    "--lib", "--no-run", "--manifest-path", str(ROOT / "suite/Cargo.toml")]
@@ -76,13 +76,13 @@ def main():
         os.fsync(out.fileno())
         os.fsync(err.fileno())
     after = resource.getrusage(resource.RUSAGE_CHILDREN)
-    if stage == "build" and done.returncode == 0:
+    if stage in {"build", "rebuild"} and done.returncode == 0:
         binary = test_binary()
     report = {
         "schema": "ecc2k130.s4_circuit_stage/v1", "stage": stage, "command": command,
         "returncode": done.returncode,
-        "wall_cap_s": 120 if stage != "build" else None,
-        "address_space_cap_bytes": CAP if stage != "build" else None,
+        "wall_cap_s": 120 if stage not in {"build", "rebuild"} else None,
+        "address_space_cap_bytes": CAP if stage not in {"build", "rebuild"} else None,
         "wall_s": time.monotonic() - started,
         "child_user_s": after.ru_utime - before.ru_utime,
         "child_sys_s": after.ru_stime - before.ru_stime,

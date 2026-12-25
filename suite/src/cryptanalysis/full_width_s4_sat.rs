@@ -115,7 +115,7 @@ mod tests {
     fn exact_s4_case(xs: &[F2mElement; 3], z: &F2mElement) -> SolveResult {
         let kc = curve().unwrap();
         let mut solver = Solver::new(0);
-        let wires = std::array::from_fn(|_| allocate_field(&mut solver));
+        let wires: [u32; 4] = std::array::from_fn(|_| allocate_field(&mut solver));
         add_variable_s4_with_product(
             &mut solver,
             [wires[0], wires[1], wires[2]],
