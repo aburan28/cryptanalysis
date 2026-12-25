@@ -923,6 +923,27 @@ This equality includes extension-field points; it is an equality of
 zero sets, not of scheme structures or solving costs.
 [pcc:unverified]
 
+There are in fact no hidden extension-field zeros in this *oriented,
+rational-point* section scheme. Let
+`L=O((m+g)P_0-D)`, of degree `m`, and let `E` be any `m` distinct
+sampled rational points at which a geometric section vanishes.
+Then `H^0(L(-E))` is a nonzero section space of a degree-zero line
+bundle. On a smooth connected curve, such a space is exactly
+one-dimensional: a nonzero section has an effective zero divisor of
+degree zero and therefore vanishes nowhere. Since `L`, `E`, and the
+evaluation matrix are defined over `F_p`, the one-dimensional
+kernel descends to an `F_p` projective line. Thus every geometric
+root in an `F_p` normalization chart is an `F_p` point and
+corresponds to one subset; a section cannot vanish at more than
+`m` distinct sampled points. For a transversal direction, an empty
+`F_p` chart therefore has no geometric roots and its directional
+ideal is the unit ideal by the Nullstellensatz. This identifies the
+required certificate, but supplies no small-degree certificate or
+fast way to construct it. It assumes the proper residual
+line-bundle evaluations; raw hyperelliptic formulas at points in
+the target divisor need local cancellation before use.
+[pcc:unverified]
+
 One direction need not make the witness scheme reduced: at an
 `m`-zero witness only the equation with `j=m-1` can have nonzero
 linearization. To restore local rank, draw `R=n+2` independent
