@@ -1,0 +1,43 @@
+{
+  "actual_below_gate": 0,
+  "actual_exact": 0,
+  "by_arm": {
+    "actual_candidate": 18,
+    "direct_join": 18,
+    "escalation_decision": 1,
+    "planted_positive": 12,
+    "random_permutation_null": 18,
+    "wrong_d_null": 18
+  },
+  "candidate_enumeration_violations": [],
+  "candidate_query_violations": [],
+  "claim_status": "pcc:unverified",
+  "direct_exact": 18,
+  "direct_failures": [],
+  "escalation_admitted": false,
+  "escalation_rows": [
+    "escalation_not_admitted"
+  ],
+  "null_acceptances": [],
+  "planted_exact": 12,
+  "planted_failures": [],
+  "rows": 85,
+  "schema": "rld.summary/v1",
+  "statuses": {
+    "actual_candidate/high_degree_or_non_polynomial": 18,
+    "direct_join/exact": 18,
+    "escalation_decision/escalation_not_admitted": 1,
+    "planted_positive/exact_synthetic": 12,
+    "random_permutation_null/high_degree_or_non_polynomial": 18,
+    "wrong_d_null/high_degree_or_non_polynomial": 18
+  },
+  "study_id": "RLD-20261223-v1",
+  "validation": {
+    "candidate_no_enumeration": true,
+    "candidate_query_cap": true,
+    "direct_join_exact": true,
+    "escalation_rule": true,
+    "nulls_rejected": true,
+    "planted_controls_exact": true
+  }
+}

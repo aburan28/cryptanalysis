@@ -1,0 +1,1702 @@
+{
+ "schema": "adherence.taxonomy/v1",
+ "id": "ecdlp",
+ "version": 1,
+ "title": "ECDLP research space",
+ "frozen_at": "2026-12-03T01:24:01Z",
+ "built_by": {
+  "role": "adherence-cartographer",
+  "model": "resolve from the session (session_01TCbLH5u9dPRdqnScYYFAEA, subagent a8fa49536459170c1)",
+  "runtime": "claude_code",
+  "prompt_sha256": "676643fc55190559aca0a6a8843a2c3bef2ca5756444c8e9f45d9a7cd0a9ef1a",
+  "scope": "elliptic-curve discrete logarithm (ECDLP) cryptanalysis as practised in this lab: index calculus over prime, binary and extension fields (factor bases, summation polynomials, Groebner/F4/SAT relation finding, linear algebra, descent), generic algorithms (Pollard rho, kangaroo, BSGS) and their automorphism speed-ups, transfers and covers (MOV, Weil descent/GHS, isogenies, Jacobians), curve structure (endomorphisms, CM, Frobenius), benchmarking against matched rho, and formal proofs (Lean)"
+ },
+ "rules": "Frozen: never edit this file. A change is a new version file; runs under different taxonomy hashes are not pooled.",
+ "nodes": [
+  {
+   "id": "ecdlp",
+   "parent": null,
+   "title": "ECDLP cryptanalysis",
+   "description": "Research on solving the elliptic-curve discrete logarithm problem: algorithms, transfers, curve structure, measurement and proofs.",
+   "keywords": [
+    "discrete logarithm",
+    "ecdl",
+    "ecdlp",
+    "elliptic curve",
+    "elliptic curve discrete log"
+   ]
+  },
+  {
+   "id": "ecdlp.ic",
+   "parent": "ecdlp",
+   "title": "Index calculus for elliptic curves",
+   "description": "Index-calculus attacks that collect relations over a factor base by point decomposition and recover logarithms by linear algebra.",
+   "keywords": [
+    "decomposition oracle",
+    "ic pipeline",
+    "ic row",
+    "index calculus",
+    "index-calculus",
+    "point decomposition",
+    "relation collection"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime",
+   "parent": "ecdlp.ic",
+   "title": "Index calculus over prime fields",
+   "description": "Index calculus on curves over F_p, where no subfield exists and factor bases must be small, structured or algebraically defined sets.",
+   "keywords": [
+    "f_p",
+    "gf(p)",
+    "over f_p",
+    "prime curve",
+    "prime field",
+    "prime-field ic",
+    "prime-order subgroup"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.factor-base",
+   "parent": "ecdlp.ic.prime",
+   "title": "Factor base choice (prime fields)",
+   "description": "Choosing the set of points whose logarithms are the unknowns of prime-field index calculus, its size and its membership test.",
+   "keywords": [
+    "atoms",
+    "base choice",
+    "factor base",
+    "factor-base",
+    "fb size",
+    "membership test",
+    "structured base"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.factor-base.small-x",
+   "parent": "ecdlp.ic.prime.factor-base",
+   "title": "Small-abscissa and interval factor bases",
+   "description": "Factor bases of points whose x-coordinate lies in a small interval, window, arithmetic progression or generalized arithmetic progression.",
+   "keywords": [
+    "arithmetic progression",
+    "generalized arithmetic progression",
+    "interval factor base",
+    "small abscissa",
+    "small x",
+    "small-x",
+    "window base"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.factor-base.algebraic",
+   "parent": "ecdlp.ic.prime.factor-base",
+   "title": "Algebraically defined factor bases",
+   "description": "Factor bases with low-degree algebraic membership over F_p such as subgroups, cosets, Dickson images, images of low-degree maps, PKM towers and APS partitions.",
+   "keywords": [
+    "algebraic membership",
+    "aps partition",
+    "coset base",
+    "dickson",
+    "low-degree map",
+    "multiplicative subgroup",
+    "partitioned factor base",
+    "pkm",
+    "pkm tower",
+    "shared coefficient"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.factor-base.subfield",
+   "parent": "ecdlp.ic.prime.factor-base",
+   "title": "Subfield factor bases via extension embedding",
+   "description": "Embedding E(F_p) into E(F_{p^n}) to obtain a subfield-defined factor base for a prime-field target.",
+   "keywords": [
+    "base change",
+    "e(f_{p^n})",
+    "embed into f_{p^n}",
+    "extension field embedding",
+    "subfield factor base"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.semaev",
+   "parent": "ecdlp.ic.prime",
+   "title": "Relation finding by summation polynomials",
+   "description": "Formulating prime-field point decomposition with Semaev summation polynomials, including their presentations, chains, arity, yield and special-j degeneration.",
+   "keywords": [
+    "arity",
+    "decomposition probability",
+    "decomposition system",
+    "digit presentation",
+    "s_3",
+    "s_4",
+    "s_{m+1}",
+    "semaev",
+    "semaev chain",
+    "special j",
+    "summation polynomial",
+    "yield model"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.groebner",
+   "parent": "ecdlp.ic.prime",
+   "title": "Relation finding by Groebner bases (F4/F5)",
+   "description": "Solving prime-field decomposition systems with Groebner-basis engines and analysing their solving degree.",
+   "keywords": [
+    "degree of regularity",
+    "f4",
+    "f5",
+    "fglm",
+    "grobner",
+    "groebner",
+    "gröbner",
+    "hybrid guess-and-determine",
+    "magma",
+    "msolve",
+    "solving degree",
+    "syzygy"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.sat",
+   "parent": "ecdlp.ic.prime",
+   "title": "Relation finding by SAT and XOR solvers",
+   "description": "Encoding prime-field point decomposition as SAT or XOR-SAT instances and solving them with CDCL tools.",
+   "keywords": [
+    "cdcl",
+    "cnf",
+    "cryptominisat",
+    "kissat",
+    "sat encoding",
+    "sat solver",
+    "xor-sat"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.table",
+   "parent": "ecdlp.ic.prime",
+   "title": "Enumeration and table decomposition oracles",
+   "description": "Decomposing targets by enumeration, subtraction, meet-in-the-middle pair tables, root-finding and coincidence harvesting instead of algebraic solving.",
+   "keywords": [
+    "coincidence",
+    "enumeration oracle",
+    "generic oracle",
+    "meet-in-the-middle",
+    "mitm",
+    "pair table",
+    "pair-table",
+    "root-finding",
+    "rootfind",
+    "subtraction oracle"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.lattice",
+   "parent": "ecdlp.ic.prime",
+   "title": "Lattice, subset-sum and Diophantine relation construction",
+   "description": "Constructing relations with lattice reduction, Coppersmith small roots, representation techniques, carry formulations, conics, binary quadratic forms or determinant methods.",
+   "keywords": [
+    "binary quadratic form",
+    "bkz",
+    "carry",
+    "coppersmith",
+    "determinant method",
+    "function-field mirror",
+    "lattice",
+    "lll",
+    "representation technique",
+    "small root",
+    "subset sum",
+    "vieta"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.coding",
+   "parent": "ecdlp.ic.prime",
+   "title": "Elliptic-code decoding as relation finding",
+   "description": "Finding relations as low-weight codewords of elliptic algebraic-geometry codes by list decoding or information-set decoding.",
+   "keywords": [
+    "ag code",
+    "elliptic code",
+    "guruswami-sudan",
+    "information set decoding",
+    "list decoding",
+    "minimum weight codeword",
+    "zhang-liu"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.tensor-network",
+   "parent": "ecdlp.ic.prime",
+   "title": "Tensor-network and holant recasts of decomposition",
+   "description": "Recasting the Semaev decomposition chain or decomposition counts as holant, graphical-algebraic-geometry or tensor-network contractions.",
+   "keywords": [
+    "contraction planner",
+    "gag contraction",
+    "graphical algebraic geometry",
+    "hashed factor base",
+    "holant",
+    "tensor contraction",
+    "tensor network",
+    "transfer matrix"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.free-relations",
+   "parent": "ecdlp.ic.prime",
+   "title": "Free and global relation sources",
+   "description": "Obtaining relations without decomposition from global structures such as Heegner and CM class points, Mordell-Weil collisions, Kummer ladders and Prym witnesses.",
+   "keywords": [
+    "class point",
+    "free relation",
+    "heegner",
+    "known-log point",
+    "kolyvagin",
+    "kummer ladder",
+    "mordell-weil collision",
+    "prym",
+    "squarefree"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.curve-choice",
+   "parent": "ecdlp.ic.prime",
+   "title": "Curve and presentation choice for index calculus",
+   "description": "Choosing the isogenous curve, model or volcano level that minimises charged index-calculus cost and transporting factor bases along isogenies.",
+   "keywords": [
+    "class representative",
+    "curve model choice",
+    "isogenous curve",
+    "isogeny-transported",
+    "presentation invariance",
+    "transported factor base",
+    "volcano level"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.large-prime",
+   "parent": "ecdlp.ic.prime",
+   "title": "Large-prime and partial relations",
+   "description": "Single and double large-prime variants, partial relations from residuals, relation-graph cycles and rank-aware relation collection.",
+   "keywords": [
+    "cycle basis",
+    "double large prime",
+    "large prime",
+    "large-prime",
+    "partial relation",
+    "rank-aware",
+    "relation graph",
+    "residual"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.linear-algebra",
+   "parent": "ecdlp.ic.prime",
+   "title": "Linear algebra on the relation matrix",
+   "description": "Solving the sparse relation matrix modulo the group order by structured Gaussian elimination, Lanczos or Wiedemann, and accounting its rank.",
+   "keywords": [
+    "block wiedemann",
+    "kernel vector",
+    "lanczos",
+    "linear algebra",
+    "matrix rank",
+    "relation matrix",
+    "sparse matrix",
+    "structured gaussian elimination",
+    "wiedemann"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.descent",
+   "parent": "ecdlp.ic.prime",
+   "title": "Descent and individual logarithms",
+   "description": "Computing the logarithm of a specific target once factor-base logarithms are known, including descent, the online phase, retained set-up and multi-target reuse.",
+   "keywords": [
+    "descent phase",
+    "individual log",
+    "individual logarithm",
+    "online phase",
+    "per-target",
+    "retained setup",
+    "retained-setup",
+    "target decomposition"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.prime.engineering",
+   "parent": "ecdlp.ic.prime",
+   "title": "Constant-factor engineering of the IC pipeline",
+   "description": "Native arithmetic, batching, pair-table construction and other constant-factor speed-ups of prime-field index calculus that leave its exponent unchanged.",
+   "keywords": [
+    "batching",
+    "constant factor",
+    "ic engineering",
+    "native arithmetic",
+    "phase speed-up",
+    "pipeline speed-up",
+    "simd"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.binary",
+   "parent": "ecdlp.ic",
+   "title": "Index calculus over binary fields",
+   "description": "Index calculus on curves over F_{2^n} using subspace factor bases and summation polynomials Weil-descended to F_2.",
+   "keywords": [
+    "b-163",
+    "binary curve",
+    "binary field",
+    "binary ic",
+    "char 2",
+    "characteristic 2",
+    "f_{2^m}",
+    "f_{2^n}",
+    "gf(2",
+    "k-163",
+    "sect163",
+    "sect571"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.binary.factor-base",
+   "parent": "ecdlp.ic.binary",
+   "title": "Factor base choice (binary fields)",
+   "description": "Choosing the F_2-subspace or other set that defines the binary factor base at fixed dimension, including cofactor projection and learned selection.",
+   "keywords": [
+    "2-torsion quotient",
+    "cofactor-projected",
+    "dim(v.v)",
+    "factor-base subspace",
+    "geometric progression",
+    "hamming ball",
+    "learned cost model",
+    "linearization excess",
+    "subspace",
+    "trace rank"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.binary.factor-base.quasi-subfield",
+   "parent": "ecdlp.ic.binary.factor-base",
+   "title": "Quasi-subfield polynomial factor bases",
+   "description": "Factor bases defined by quasi-subfield polynomials at prime extension degree following Huang-Kosters-Petit-Yeo-Yun and Euler-Petit.",
+   "keywords": [
+    "euler-petit",
+    "huang-kosters",
+    "qsp",
+    "quasi subfield polynomial",
+    "quasi-subfield"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.binary.weil-descent",
+   "parent": "ecdlp.ic.binary",
+   "title": "Weil-descended summation polynomial systems",
+   "description": "Descending binary summation polynomials to Boolean systems over F_2 and choosing their chained, quadratised or power-sum presentation and writability.",
+   "keywords": [
+    "anf",
+    "binary pdp",
+    "boolean system",
+    "descended system",
+    "gaudry-diem descent",
+    "power-sum",
+    "quadratised",
+    "s_4 chain",
+    "weil-descended",
+    "writability"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.binary.groebner",
+   "parent": "ecdlp.ic.binary",
+   "title": "Boolean Groebner and XL engines",
+   "description": "Solving descended Boolean systems with F4, F5, BRiAl, MutantXL and related engines and measuring their degree of regularity and closure degree.",
+   "keywords": [
+    "boolean f4",
+    "brial",
+    "closure degree",
+    "degree of regularity",
+    "dreg",
+    "f5",
+    "mutantxl",
+    "polybori",
+    "semi-regular",
+    "xl algorithm"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.binary.sat",
+   "parent": "ecdlp.ic.binary",
+   "title": "SAT and XOR solving of the binary decomposition",
+   "description": "Encoding the binary point-decomposition problem for SAT and XOR solvers such as CryptoMiniSat and WDSat, including symmetry-aware CNF encodings.",
+   "keywords": [
+    "cnf encoding",
+    "cryptominisat",
+    "karabina",
+    "nagao encoding",
+    "orbit cnf",
+    "sat solver",
+    "sat/xor",
+    "wdsat",
+    "xor clause"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.binary.table",
+   "parent": "ecdlp.ic.binary",
+   "title": "Generic table oracles for binary index calculus",
+   "description": "Decomposition by pair tables, compact-orbit 4-sum, meet-in-the-middle, exact enumeration and self-collision free relations on binary and Koblitz curves.",
+   "keywords": [
+    "4-sum",
+    "affine 2-flat",
+    "compact-orbit",
+    "exact decomposition",
+    "golden base",
+    "kic lane",
+    "orbit-canonical",
+    "pair-root table",
+    "self-collision"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.binary.koblitz",
+   "parent": "ecdlp.ic.binary",
+   "title": "Frobenius-orbit index calculus on Koblitz curves",
+   "description": "Using the Frobenius endomorphism of Koblitz and subfield curves inside index calculus through orbit factor bases, orbit columns, tau-adic chains and equivariant search.",
+   "keywords": [
+    "conjugate attempt",
+    "equivariant",
+    "koblitz ic",
+    "koblitz index calculus",
+    "orbit column",
+    "orbit factor base",
+    "subfield curve",
+    "tau-adic",
+    "tau-horner"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.binary.large-prime",
+   "parent": "ecdlp.ic.binary",
+   "title": "Large-prime relations (binary)",
+   "description": "Single and double large-prime relation collection for binary and Koblitz index calculus, including free-leg and GTTD variants on subspace bases.",
+   "keywords": [
+    "double large prime",
+    "free-leg",
+    "gttd",
+    "large prime",
+    "partial relation"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.binary.linear-algebra",
+   "parent": "ecdlp.ic.binary",
+   "title": "Orbit-folded linear algebra",
+   "description": "Solving the orbit-folded binary relation matrix with equivariant blocks, sparse filters, Wiedemann and CADO-style merges.",
+   "keywords": [
+    "cado",
+    "equivariant block",
+    "linear algebra",
+    "orbit-folded",
+    "relation matrix",
+    "wiedemann"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.binary.online",
+   "parent": "ecdlp.ic.binary",
+   "title": "Set-up amortisation and online phase (binary)",
+   "description": "Amortising the reusable binary index-calculus set-up over many targets through retained set-up, online ratio, multi-target batches and IC/rho portfolios.",
+   "keywords": [
+    "batch ic",
+    "multi-target",
+    "online ratio",
+    "portfolio",
+    "retained setup",
+    "setup phase",
+    "table a"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.extension",
+   "parent": "ecdlp.ic",
+   "title": "Index calculus over extension fields",
+   "description": "Index calculus on curves over F_{q^n} with n > 1 by Weil restriction to the subfield, following Gaudry, Diem and Joux-Vitse.",
+   "keywords": [
+    "diem",
+    "extension field",
+    "f_{p^n}",
+    "f_{q^n}",
+    "gaudry",
+    "gaudry-diem",
+    "subfield decomposition",
+    "weil restriction"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.extension.composite-binary",
+   "parent": "ecdlp.ic.extension",
+   "title": "Composite-degree binary fields",
+   "description": "Gaudry-Diem decomposition over a proper subfield of F_{2^N} for composite N, such as the c2pnb and Oakley EC2N curves.",
+   "keywords": [
+    "c2pnb",
+    "composite degree",
+    "composite n",
+    "ec2n",
+    "f_{2^155}",
+    "f_{2^185}",
+    "oakley",
+    "x9.62"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.extension.odd-char",
+   "parent": "ecdlp.ic.extension",
+   "title": "Odd-characteristic extension fields",
+   "description": "Symmetrised Gaudry/Diem decomposition on curves over F_{p^n} such as EcGFp5 and EcMasFp5.",
+   "keywords": [
+    "2-torsion symmetrisation",
+    "ecgfp5",
+    "ecmasfp5",
+    "f_{p^5}",
+    "f_{p^6}",
+    "goldilocks",
+    "odd characteristic extension",
+    "symmetrization",
+    "symmetrized gaudry"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.extension.joux-vitse",
+   "parent": "ecdlp.ic.extension",
+   "title": "Joux-Vitse decomposition and oracle-assisted SDHP",
+   "description": "Joux-Vitse (n-1)-point decomposition and oracle-assisted static Diffie-Hellman on extension-field curves.",
+   "keywords": [
+    "(n-1)-point",
+    "joux-vitse",
+    "n-1 point decomposition",
+    "oracle-assisted",
+    "sdhp",
+    "static diffie-hellman"
+   ]
+  },
+  {
+   "id": "ecdlp.ic.complexity",
+   "parent": "ecdlp.ic",
+   "title": "Asymptotic and charged complexity of index calculus",
+   "description": "Theoretical cost of elliptic index calculus across fields: first-fall-degree assumptions, solving-degree predictions and lower bounds, oracle cost floors and charged exponents versus rho.",
+   "keywords": [
+    "assumption 1",
+    "cavity",
+    "charged exponent",
+    "cost floor",
+    "first fall degree",
+    "first-fall",
+    "petit-quisquater",
+    "replica",
+    "solving-degree lower bound",
+    "subexponential"
+   ]
+  },
+  {
+   "id": "ecdlp.generic",
+   "parent": "ecdlp",
+   "title": "Generic algorithms",
+   "description": "Algorithms that use only group operations and equality tests, with cost on the order of the square root of the group order.",
+   "keywords": [
+    "black-box",
+    "collision search",
+    "generic algorithm",
+    "generic attack",
+    "sqrt(n)",
+    "square-root algorithm"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.rho",
+   "parent": "ecdlp.generic",
+   "title": "Pollard rho",
+   "description": "Pollard's rho method for ECDLP with pseudorandom walks and collision detection.",
+   "keywords": [
+    "brent",
+    "collision",
+    "floyd",
+    "pollard",
+    "pollard rho",
+    "rho",
+    "rho walk"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.rho.walk",
+   "parent": "ecdlp.generic.rho",
+   "title": "Iteration functions and walk design",
+   "description": "Choice of the rho iteration function, including r-adding walks, mixing, hashed partitions, best-of-k steps, correlated walks, tag tracing and point-halving steps.",
+   "keywords": [
+    "best-of-k",
+    "correlated walk",
+    "hashed partition",
+    "iteration function",
+    "mixing",
+    "point halving",
+    "r-adding",
+    "step function",
+    "tag tracing",
+    "teske walk"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.rho.parallel",
+   "parent": "ecdlp.generic.rho",
+   "title": "Parallel collision search and distinguished points",
+   "description": "Van Oorschot-Wiener parallel rho with distinguished points, distributed pools and multi-target batching.",
+   "keywords": [
+    "distinguished point",
+    "dp rate",
+    "multi-target rho",
+    "parallel collision",
+    "parallel rho",
+    "pool walk",
+    "van oorschot-wiener"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.rho.precomputation",
+   "parent": "ecdlp.generic.rho",
+   "title": "Precomputation and advice tables",
+   "description": "Bernstein-Lange precomputation and advice tables that trade a one-time table for faster individual solves.",
+   "keywords": [
+    "advice table",
+    "basin",
+    "bernstein-lange",
+    "precomputation",
+    "preprocessing",
+    "table walk",
+    "transported table"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.rho.implementation",
+   "parent": "ecdlp.generic.rho",
+   "title": "Rho step implementation and hardware",
+   "description": "Native cost of one rho step through field arithmetic, canonicalisation, Montgomery simultaneous inversion and CPU, GPU or FPGA kernels.",
+   "keywords": [
+    "affine addition",
+    "batched inversion",
+    "cuda",
+    "fpga",
+    "gpu rho",
+    "iterations per second",
+    "kernel throughput",
+    "montgomery trick",
+    "simultaneous inversion",
+    "step cost"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.kangaroo",
+   "parent": "ecdlp.generic",
+   "title": "Kangaroo and lambda methods",
+   "description": "Pollard kangaroo or lambda, van Oorschot-Wiener and Gaudry-Schost algorithms for interval and full-group ECDLP.",
+   "keywords": [
+    "gaudry-schost",
+    "interval dlp",
+    "kangaroo",
+    "lambda method",
+    "pollard lambda",
+    "tame kangaroo",
+    "wild kangaroo"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.bsgs",
+   "parent": "ecdlp.generic",
+   "title": "Baby-step giant-step",
+   "description": "Shanks baby-step giant-step and its interleaved, negation, paired and grumpy-giants variants that store their steps.",
+   "keywords": [
+    "baby step giant step",
+    "baby-step",
+    "bsgs",
+    "giant-step",
+    "grumpy giants",
+    "interleaved bsgs",
+    "shanks",
+    "store-all"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.auxiliary-input",
+   "parent": "ecdlp.generic",
+   "title": "Cheon's auxiliary-input algorithm",
+   "description": "Solving the ECDLP from auxiliary inputs [x^d]P using divisors of r-1 or r+1.",
+   "keywords": [
+    "[x^d]p",
+    "auxiliary input",
+    "auxiliary-input",
+    "cheon",
+    "r+1 divisor",
+    "r-1 divisor",
+    "strong dh"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.low-weight",
+   "parent": "ecdlp.generic",
+   "title": "Low-weight and restricted-exponent DLP",
+   "description": "Discrete logarithms with low Hamming weight or otherwise restricted exponents, with or without preprocessing.",
+   "keywords": [
+    "lhw",
+    "low hamming weight",
+    "low-weight",
+    "modular filter",
+    "restricted exponent",
+    "weight-w"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.k-tree",
+   "parent": "ecdlp.generic",
+   "title": "Multi-list and k-tree joins",
+   "description": "Wagner k-tree and four-list joins with sum-compatible filters applied to ECDLP-style subset problems.",
+   "keywords": [
+    "4-list",
+    "four-list",
+    "k-list",
+    "k-tree",
+    "list join",
+    "wagner"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.pohlig-hellman",
+   "parent": "ecdlp.generic",
+   "title": "Pohlig-Hellman subgroup reduction",
+   "description": "Reducing a discrete logarithm in a composite-order group to its prime-order subgroups.",
+   "keywords": [
+    "composite order",
+    "crt recombination",
+    "pohlig hellman",
+    "pohlig-hellman",
+    "subgroup reduction"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.automorphism",
+   "parent": "ecdlp.generic",
+   "title": "Automorphism and equivalence-class speed-ups",
+   "description": "Walking on classes of points under a group of automorphisms or other cheap maps to divide generic cost by the square root of the class size.",
+   "keywords": [
+    "automorphism",
+    "canonical representative",
+    "canonicalisation",
+    "class walk",
+    "equivalence class",
+    "quotient walk",
+    "sqrt(|aut|)"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.automorphism.negation",
+   "parent": "ecdlp.generic.automorphism",
+   "title": "Negation map",
+   "description": "Rho on classes {P, -P} for a square-root-of-two speed-up, with fruitless-cycle detection and escape.",
+   "keywords": [
+    "+-p",
+    "cycle escape",
+    "fruitless cycle",
+    "negation",
+    "negation map",
+    "sqrt(2)",
+    "{p,-p}"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.automorphism.frobenius",
+   "parent": "ecdlp.generic.automorphism",
+   "title": "Frobenius map",
+   "description": "Rho on Frobenius orbits of Koblitz and subfield curves for a sqrt(2m) speed-up, including signed-Frobenius canonicalisation and ECC2K-130 sigma walks.",
+   "keywords": [
+    "ecc2k-130",
+    "ecc2k130",
+    "frobenius map",
+    "frobenius orbit",
+    "koblitz rho",
+    "sigma walk",
+    "signed frobenius",
+    "sqrt(2m)"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.automorphism.order-4-6",
+   "parent": "ecdlp.generic.automorphism",
+   "title": "Order-4 and order-6 automorphisms",
+   "description": "Rho on curves with j = 1728 or j = 0 using their order-4 or order-6 automorphisms.",
+   "keywords": [
+    "beta endomorphism",
+    "cube root of unity",
+    "j = 0",
+    "j = 1728",
+    "j=0",
+    "j=1728",
+    "order-4",
+    "order-6"
+   ]
+  },
+  {
+   "id": "ecdlp.generic.automorphism.equivalence",
+   "parent": "ecdlp.generic.automorphism",
+   "title": "Larger equivalence classes",
+   "description": "Quotients beyond Aut(E), by subgroups of (Z/N)^* or endomorphism-generated classes, and whether they beat sqrt(|Aut|).",
+   "keywords": [
+    "(z/n)^*",
+    "beyond sqrt",
+    "endomorphism class",
+    "larger class",
+    "non-automorphism",
+    "subgroup quotient"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer",
+   "parent": "ecdlp",
+   "title": "Transfers and covers",
+   "description": "Mapping the ECDLP into another group where it is easier, such as a finite-field multiplicative group, an additive group, the Jacobian of a cover or a weaker isogenous curve.",
+   "keywords": [
+    "covering curve",
+    "map the dlp",
+    "reduction to",
+    "transfer",
+    "transfer attack"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.pairing",
+   "parent": "ecdlp.transfer",
+   "title": "Pairing transfers",
+   "description": "Pairing-based transfers of the ECDLP and the structure of pairings on the target subgroup.",
+   "keywords": [
+    "bilinear",
+    "pairing",
+    "tate pairing",
+    "weil pairing"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.pairing.mov",
+   "parent": "ecdlp.transfer.pairing",
+   "title": "MOV and Frey-Rueck transfer",
+   "description": "Moving the ECDLP to F_{p^k}^* by the Weil or Tate pairing when the embedding degree k is small.",
+   "keywords": [
+    "embedding degree",
+    "frey-rueck",
+    "frey-rück",
+    "menezes-okamoto-vanstone",
+    "mnt",
+    "mov attack",
+    "mov transfer",
+    "pairing-friendly"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.pairing.target-field",
+   "parent": "ecdlp.transfer.pairing",
+   "title": "Target-field DLP after transfer",
+   "description": "Costing the finite-field discrete logarithm in F_{p^k} after a pairing transfer with NFS, TNFS and exTNFS.",
+   "keywords": [
+    "bls12-381",
+    "bn254",
+    "extnfs",
+    "gf(p^12)",
+    "nfs",
+    "number field sieve",
+    "target field",
+    "tnfs"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.pairing.self-pairing",
+   "parent": "ecdlp.transfer.pairing",
+   "title": "Self-pairings and non-homomorphic transfers",
+   "description": "Searching for nondegenerate self-pairings, distortion maps or Miller-cocycle maps on a prime-order subgroup when the usual pairing is trivial.",
+   "keywords": [
+    "distortion map",
+    "generalized jacobian",
+    "miller cocycle",
+    "miller function",
+    "non-homomorphic",
+    "s-unit",
+    "self-pairing",
+    "zeta-defect"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.anomalous",
+   "parent": "ecdlp.transfer",
+   "title": "Anomalous-curve transfer",
+   "description": "Smart, Satoh-Araki and Semaev p-adic attacks on curves of trace one.",
+   "keywords": [
+    "#e = p",
+    "anomalous",
+    "p-adic elliptic logarithm",
+    "satoh-araki",
+    "smart attack",
+    "trace one"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.weil-descent",
+   "parent": "ecdlp.transfer",
+   "title": "GHS and Weil-descent covers",
+   "description": "Weil descent through GHS and Diem covers that carries the ECDLP to the Jacobian of a higher-genus curve over a subfield.",
+   "keywords": [
+    "cover genus",
+    "descent cover",
+    "gaudry-hess-smart",
+    "ghs",
+    "small-genus cover",
+    "weil descent",
+    "weil restriction jacobian"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.weil-descent.binary",
+   "parent": "ecdlp.transfer.weil-descent",
+   "title": "GHS over binary composite fields",
+   "description": "Generalised GHS covers and Galbraith-Hess-Smart isogeny walks for curves over F_{2^N} with N composite.",
+   "keywords": [
+    "f_{2^n} composite",
+    "galbraith-hess-smart",
+    "generalised ghs",
+    "generalized ghs",
+    "ghs binary",
+    "magic number"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.weil-descent.odd",
+   "parent": "ecdlp.transfer.weil-descent",
+   "title": "Odd-characteristic covers",
+   "description": "Odd-characteristic Weil-descent covers such as the Joux-Vitse weak class over F_{p^6}, Diem plane quartics via Smith's isogeny, genus-5 Humbert covers and GHS genus floors.",
+   "keywords": [
+    "genus floor",
+    "humbert",
+    "joux-vitse sieve",
+    "odd characteristic cover",
+    "odd-char ghs",
+    "plane quartic",
+    "q^{4/3}",
+    "smith isogeny",
+    "weak class"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.jacobian",
+   "parent": "ecdlp.transfer",
+   "title": "Jacobian embeddings and covers",
+   "description": "Embedding E or its subgroup in a genus-g Jacobian over the same field via covers, quadric pencils, gluing and split Jacobians.",
+   "keywords": [
+    "cover catalog",
+    "genus 2",
+    "genus-2",
+    "gluing",
+    "hyperelliptic",
+    "jacobian",
+    "kani",
+    "quadric pencil",
+    "richelot",
+    "split jacobian",
+    "trace-zero"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.jacobian.ic",
+   "parent": "ecdlp.transfer.jacobian",
+   "title": "Discrete logarithms on the cover's Jacobian",
+   "description": "Solving the transferred DLP on a hyperelliptic or plane-curve Jacobian by Gaudry, Nagao or Diem index calculus with its full charge.",
+   "keywords": [
+    "diem attack",
+    "genus-2 decomposition",
+    "hyperelliptic index calculus",
+    "jacobian index calculus",
+    "mumford",
+    "nagao",
+    "sparse fglm"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.isogeny",
+   "parent": "ecdlp.transfer",
+   "title": "Isogeny walks to weak curves",
+   "description": "Walking isogeny graphs from a target curve to a neighbour that is anomalous, has low embedding degree or admits descent.",
+   "keywords": [
+    "isogeny path",
+    "isogeny transfer",
+    "isogeny walk",
+    "modular polynomial",
+    "weak neighbor",
+    "weak neighbour"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.isogeny.trapdoor",
+   "parent": "ecdlp.transfer.isogeny",
+   "title": "Teske-style isogeny trapdoors",
+   "description": "Trapdoor constructions where a secret isogeny leads to an endpoint with a hidden ECDLP weakness.",
+   "keywords": [
+    "backdoor",
+    "secret isogeny",
+    "teske trapdoor",
+    "trapdoor"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.lift",
+   "parent": "ecdlp.transfer",
+   "title": "Lifts to characteristic zero and global fields",
+   "description": "Lifting points or relations from E(F_p) to curves over Q, number fields, function fields or p-adic fields.",
+   "keywords": [
+    "char 0",
+    "characteristic zero",
+    "global lift",
+    "lift",
+    "lifting"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.lift.global",
+   "parent": "ecdlp.transfer.lift",
+   "title": "Global lifts and xedni",
+   "description": "Lifting to E(Q) or E(K) with small canonical height, as in xedni, fixed-rank lifts and kernel-of-reduction arguments.",
+   "keywords": [
+    "canonical height",
+    "e(q)",
+    "fixed rank",
+    "kernel of reduction",
+    "number field",
+    "rational lift",
+    "small height",
+    "xedni"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.lift.function-field",
+   "parent": "ecdlp.transfer.lift",
+   "title": "Function-field lifts and elliptic surfaces",
+   "description": "Lifting relations to Mordell-Weil sections of elliptic surfaces over F_p(t).",
+   "keywords": [
+    "elliptic surface",
+    "f_p(t)",
+    "function field",
+    "function-field xedni",
+    "mordell-weil section"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.lift.padic",
+   "parent": "ecdlp.transfer.lift",
+   "title": "p-adic and canonical lifts",
+   "description": "Canonical and Teichmueller lifts, Serre-Tate CM lifts and p-adic formal-group digits of non-anomalous curves.",
+   "keywords": [
+    "canonical lift",
+    "canonical section",
+    "formal group",
+    "p-adic",
+    "prime-to-p jet",
+    "q_p",
+    "serre-tate",
+    "teichmuller"
+   ]
+  },
+  {
+   "id": "ecdlp.transfer.lift.duality",
+   "parent": "ecdlp.transfer.lift",
+   "title": "Global duality, Selmer groups and Euler systems",
+   "description": "Signature calculus, Huang-Raskind global duality, Kolyvagin Euler-system classes and Iwasawa or Selmer growth used as ECDLP tools.",
+   "keywords": [
+    "euler system",
+    "global duality",
+    "huang-raskind",
+    "iwasawa",
+    "kolyvagin derivative",
+    "selmer",
+    "signature calculus"
+   ]
+  },
+  {
+   "id": "ecdlp.structure",
+   "parent": "ecdlp",
+   "title": "Curve structure",
+   "description": "Arithmetic structure of the target curve that may change attack cost, such as endomorphisms, CM, Frobenius, isogeny class, torsion and model.",
+   "keywords": [
+    "arithmetic structure",
+    "curve family",
+    "curve structure",
+    "discriminant",
+    "j-invariant"
+   ]
+  },
+  {
+   "id": "ecdlp.structure.endomorphism",
+   "parent": "ecdlp.structure",
+   "title": "Endomorphisms",
+   "description": "Non-unit endomorphisms, small CM discriminants and endomorphism-augmented generic or lattice attacks on a prime-order subgroup.",
+   "keywords": [
+    "eigenvalue",
+    "end(e)",
+    "endomorphism",
+    "endomorphism ring",
+    "non-unit endomorphism",
+    "small discriminant",
+    "witness lattice"
+   ]
+  },
+  {
+   "id": "ecdlp.structure.endomorphism.glv-gls",
+   "parent": "ecdlp.structure.endomorphism",
+   "title": "GLV/GLS decomposition",
+   "description": "Gallant-Lambert-Vanstone and Galbraith-Lin-Scott scalar decomposition and isogeny-loop endomorphisms for scalar multiplication.",
+   "keywords": [
+    "galbraith-lin-scott",
+    "gallant-lambert-vanstone",
+    "gls",
+    "glv",
+    "isogeny loop",
+    "scalar decomposition",
+    "scalar multiplication"
+   ]
+  },
+  {
+   "id": "ecdlp.structure.cm",
+   "parent": "ecdlp.structure",
+   "title": "Complex multiplication and class groups",
+   "description": "CM discriminant, class number and class-group action of the curve's endomorphism order, and reductions between class-group problems and the ECDLP.",
+   "keywords": [
+    "cl(o)",
+    "class group",
+    "class number",
+    "cm discriminant",
+    "cm method",
+    "complex multiplication",
+    "d = -3",
+    "d=-3",
+    "hilbert class polynomial"
+   ]
+  },
+  {
+   "id": "ecdlp.structure.frobenius",
+   "parent": "ecdlp.structure",
+   "title": "Frobenius trace and point counting",
+   "description": "The trace and characteristic polynomial of the Frobenius endomorphism, the group order and point counting on the target curve.",
+   "keywords": [
+    "characteristic polynomial",
+    "frobenius trace",
+    "group order",
+    "hasse",
+    "point counting",
+    "schoof",
+    "sea algorithm",
+    "trace of frobenius"
+   ]
+  },
+  {
+   "id": "ecdlp.structure.isogeny-class",
+   "parent": "ecdlp.structure",
+   "title": "Isogeny classes and volcanoes",
+   "description": "Isogeny graphs, l-volcanoes and the invariance of generic ECDLP cost across an isogeny class, including random self-reduction.",
+   "keywords": [
+    "crater",
+    "isogeny class",
+    "isogeny graph",
+    "jao-miller-venkatesan",
+    "jmv",
+    "random self-reduction",
+    "velu",
+    "volcano",
+    "vélu"
+   ]
+  },
+  {
+   "id": "ecdlp.structure.torsion",
+   "parent": "ecdlp.structure",
+   "title": "Torsion and twists",
+   "description": "Torsion subgroups, cofactors, l-torsion Galois modules and quadratic twists of the target curve.",
+   "keywords": [
+    "cofactor",
+    "galois module",
+    "l-torsion",
+    "quadratic twist",
+    "rational 2-torsion",
+    "torsion",
+    "twist"
+   ]
+  },
+  {
+   "id": "ecdlp.structure.model",
+   "parent": "ecdlp.structure",
+   "title": "Curve models and point representations",
+   "description": "Alternative curve models and point representations such as Edwards, Montgomery, Hessian, Kummer lines and x-only arithmetic.",
+   "keywords": [
+    "edwards",
+    "hessian",
+    "kummer line",
+    "montgomery curve",
+    "point representation",
+    "projective coordinates",
+    "weierstrass",
+    "x-only"
+   ]
+  },
+  {
+   "id": "ecdlp.structure.modular",
+   "parent": "ecdlp.structure",
+   "title": "Modular curves, level structure and torsors",
+   "description": "Reformulating the ECDLP through modular curves X_1(N), level structures, torsors, biextensions and elliptic periods.",
+   "keywords": [
+    "biextension",
+    "cubical structure",
+    "deck-orbit",
+    "elliptic period",
+    "level structure",
+    "modular curve",
+    "torsor",
+    "x_1(n)"
+   ]
+  },
+  {
+   "id": "ecdlp.structure.audit",
+   "parent": "ecdlp.structure",
+   "title": "Parameter and provenance audits",
+   "description": "SafeCurves-style audits of deployed or challenge curves for transfer safety, twist security, cofactors and generation provenance.",
+   "keywords": [
+    "brainpool",
+    "generation seed",
+    "nist seed",
+    "parameter audit",
+    "provenance",
+    "rigidity",
+    "safecurves",
+    "transfer-safety",
+    "twist security"
+   ]
+  },
+  {
+   "id": "ecdlp.bench",
+   "parent": "ecdlp",
+   "title": "Measurement and benchmarking",
+   "description": "Measuring ECDLP methods in counted units against a matched rho reference, with controls, replays and validation.",
+   "keywords": [
+    "bench",
+    "benchmark",
+    "counted unit",
+    "ecbench",
+    "measurement"
+   ]
+  },
+  {
+   "id": "ecdlp.bench.matched-rho",
+   "parent": "ecdlp.bench",
+   "title": "Matched rho reference",
+   "description": "Building and calibrating the matched Pollard rho reference for each row, including Koblitz and extension-field rho rulers and finite-size bias.",
+   "keywords": [
+    "finite-size bias",
+    "gap to rho",
+    "matched rho",
+    "rho calibration",
+    "rho reference",
+    "rho ruler",
+    "versus rho",
+    "vs rho"
+   ]
+  },
+  {
+   "id": "ecdlp.bench.cost-accounting",
+   "parent": "ecdlp.bench",
+   "title": "Cost accounting and charged units",
+   "description": "Charging every phase in a common counted unit, pricing unpriced native work across the GAE band and memory, and recording sealed cost bounds.",
+   "keywords": [
+    "charged cost",
+    "cost accounting",
+    "cost bound",
+    "ecbench-bounds",
+    "gae",
+    "group operation count",
+    "memory charged",
+    "phase cost"
+   ]
+  },
+  {
+   "id": "ecdlp.bench.harness",
+   "parent": "ecdlp.bench",
+   "title": "Measurement harness and runs",
+   "description": "Running ecbench sessions and specs on isolated hosts with interleaved arms and recorded benchmark records.",
+   "keywords": [
+    "bench.record",
+    "benchrec",
+    "ecbench run",
+    "ecbench session",
+    "interleaved arms",
+    "isolab",
+    "runbook"
+   ]
+  },
+  {
+   "id": "ecdlp.bench.sweep",
+   "parent": "ecdlp.bench",
+   "title": "Parameter sweeps and lead testing",
+   "description": "Sweeping index-calculus leads across pinned fields and arities m = 2..9 against a baseline arm, with factor-base sweeps and degree-of-regularity triage.",
+   "keywords": [
+    "arity grid",
+    "autolab",
+    "dreg triage",
+    "factor-base-sweep",
+    "lead sweep",
+    "lead-sweep",
+    "m = 2..9",
+    "tournament"
+   ]
+  },
+  {
+   "id": "ecdlp.bench.experiment-design",
+   "parent": "ecdlp.bench",
+   "title": "Controlled experiment design",
+   "description": "Preregistered protocols, A/A arms, positive and negative controls, frozen seeds and instrument calibration for comparative claims.",
+   "keywords": [
+    "a/a",
+    "controlled experiment",
+    "experiment.protocol",
+    "instrument calibration",
+    "negative control",
+    "null model",
+    "positive control",
+    "preregister",
+    "seed panel"
+   ]
+  },
+  {
+   "id": "ecdlp.bench.validation",
+   "parent": "ecdlp.bench",
+   "title": "Replay and validation",
+   "description": "Replay certificates, validator reports, validation gates, run audits and proof-carrying claim checks of measured results.",
+   "keywords": [
+    "nonce-sampled",
+    "pcc",
+    "replay",
+    "replay certificate",
+    "review-run",
+    "run audit",
+    "sheriff",
+    "validation gate",
+    "validation.json"
+   ]
+  },
+  {
+   "id": "ecdlp.bench.profiling",
+   "parent": "ecdlp.bench",
+   "title": "Profiling and hardware counters",
+   "description": "Profiling where time goes and how close a kernel is to the machine's roofline with perf, IPC counters, optlevel and Nsight.",
+   "keywords": [
+    "flame graph",
+    "ipc",
+    "ncu",
+    "nsys",
+    "optlevel",
+    "perf record",
+    "perf stat",
+    "roofline"
+   ]
+  },
+  {
+   "id": "ecdlp.formal",
+   "parent": "ecdlp",
+   "title": "Formal verification",
+   "description": "Machine-checked proofs and certificates for ECDLP mathematics and results, chiefly in Lean 4.",
+   "keywords": [
+    "formal proof",
+    "formalize",
+    "lake build",
+    "lean",
+    "lean 4",
+    "lemma",
+    "mathlib",
+    "theorem"
+   ]
+  },
+  {
+   "id": "ecdlp.formal.curves",
+   "parent": "ecdlp.formal",
+   "title": "Formalised curve algebra",
+   "description": "Lean formalisation of curve arithmetic, isogenies, endomorphisms and summation-polynomial identities.",
+   "keywords": [
+    "crypto-lean",
+    "group law proof",
+    "isogeny in lean",
+    "mathlib elliptic",
+    "summation polynomial lemma",
+    "weierstrass curve"
+   ]
+  },
+  {
+   "id": "ecdlp.formal.algorithms",
+   "parent": "ecdlp.formal",
+   "title": "Formalised algorithm correctness and bounds",
+   "description": "Lean proofs that attack algorithms are correct and of their cost or lower-bound theorems.",
+   "keywords": [
+    "complexity theorem",
+    "correctness proof",
+    "cost theorem",
+    "lean proof",
+    "lower bound proof",
+    "proof map"
+   ]
+  },
+  {
+   "id": "ecdlp.formal.certificates",
+   "parent": "ecdlp.formal",
+   "title": "Checkable certificates",
+   "description": "Certificates of solves and claims checked by Lean, pinned verifiers or zero-knowledge proofs.",
+   "keywords": [
+    "#print axioms",
+    "certificate",
+    "certificate family",
+    "dl certificate",
+    "groth16",
+    "solve certificate",
+    "verifier"
+   ]
+  },
+  {
+   "id": "ecdlp.lower-bound",
+   "parent": "ecdlp",
+   "title": "Lower bounds and computational models",
+   "description": "Proving or probing lower bounds on ECDLP cost in generic and augmented computational models.",
+   "keywords": [
+    "computational model",
+    "hardness",
+    "lower bound",
+    "query complexity"
+   ]
+  },
+  {
+   "id": "ecdlp.lower-bound.generic-group",
+   "parent": "ecdlp.lower-bound",
+   "title": "Generic group model bounds",
+   "description": "Shoup-style square-root lower bounds in the generic group model and attempts to beat the square-root exponent generically.",
+   "keywords": [
+    "generic group model",
+    "ggm",
+    "maurer",
+    "shoup",
+    "sqrt lower bound",
+    "square-root exponent"
+   ]
+  },
+  {
+   "id": "ecdlp.lower-bound.oracle-model",
+   "parent": "ecdlp.lower-bound",
+   "title": "Augmented query models",
+   "description": "Lower bounds for algorithms that also make low-degree coordinate tests, lattice queries or label-valued oracle calls.",
+   "keywords": [
+    "algebraic query",
+    "augmented oracle",
+    "degree-d test",
+    "label-valued",
+    "lattice query",
+    "low-degree query",
+    "query lower bound"
+   ]
+  },
+  {
+   "id": "ecdlp.lower-bound.interpolation",
+   "parent": "ecdlp.lower-bound",
+   "title": "Interpolation-degree bounds",
+   "description": "Lange-Winterhof style lower bounds on the degree of polynomials that interpolate the ECDL or ECDH map.",
+   "keywords": [
+    "interpolating polynomial",
+    "interpolation",
+    "lange-winterhof",
+    "polynomial degree bound"
+   ]
+  },
+  {
+   "id": "ecdlp.lower-bound.fine-grained",
+   "parent": "ecdlp.lower-bound",
+   "title": "Fine-grained hardness",
+   "description": "Relating ECDLP subproblems to k-SUM, 4-SUM and related fine-grained conjectures.",
+   "keywords": [
+    "3-sum",
+    "4-sum conjecture",
+    "fine-grained",
+    "k-sum",
+    "ksum",
+    "s_5 oracle"
+   ]
+  },
+  {
+   "id": "ecdlp.leakage",
+   "parent": "ecdlp",
+   "title": "Leakage and side information",
+   "description": "How partial information about points or the logarithm changes ECDLP cost.",
+   "keywords": [
+    "leak",
+    "leakage",
+    "partial information",
+    "side information"
+   ]
+  },
+  {
+   "id": "ecdlp.leakage.coordinate-statistics",
+   "parent": "ecdlp.leakage",
+   "title": "Coordinate statistics and pseudorandomness",
+   "description": "Searching for statistical bias of coordinates, bits, slopes, characters and higher-order phases with respect to the discrete logarithm.",
+   "keywords": [
+    "additive character",
+    "bit bias",
+    "character sum",
+    "coordinate bias",
+    "cross-ratio",
+    "gowers",
+    "pseudorandom",
+    "quadratic phase",
+    "x-coordinate bias"
+   ]
+  },
+  {
+   "id": "ecdlp.leakage.hnp",
+   "parent": "ecdlp.leakage",
+   "title": "Hidden number problem, hints and advice",
+   "description": "Hidden-number and bit-security conversions of logarithm leakage, auxiliary hints, advice and invertible hint subsets.",
+   "keywords": [
+    "advice",
+    "bit security",
+    "hidden number problem",
+    "hint",
+    "hnp",
+    "invertible subset"
+   ]
+  },
+  {
+   "id": "ecdlp.leakage.oracle",
+   "parent": "ecdlp.leakage",
+   "title": "Coordinate-revealing oracles",
+   "description": "Algorithms given oracle access that reveals x, y, halvings or field-valued functions of points.",
+   "keywords": [
+    "coordinate-revealing",
+    "field-valued",
+    "halving oracle",
+    "oracle access",
+    "revealing oracle",
+    "x oracle"
+   ]
+  },
+  {
+   "id": "ecdlp.alt",
+   "parent": "ecdlp",
+   "title": "Other approaches",
+   "description": "Non-standard ECDLP approaches outside index calculus, generic algorithms and transfers.",
+   "keywords": [
+    "exotic",
+    "novel approach",
+    "other approach",
+    "unconventional"
+   ]
+  },
+  {
+   "id": "ecdlp.alt.ml",
+   "parent": "ecdlp.alt",
+   "title": "Machine learning",
+   "description": "Neural, reinforcement-learning and other learned models applied to the ECDLP or its subroutines.",
+   "keywords": [
+    "learned model",
+    "machine learning",
+    "ml model",
+    "neural",
+    "reinforcement learning",
+    "training run",
+    "transformer"
+   ]
+  },
+  {
+   "id": "ecdlp.alt.quantum",
+   "parent": "ecdlp.alt",
+   "title": "Quantum ECDLP",
+   "description": "Shor's algorithm for the ECDLP and the qubit and gate resources of reversible point-addition circuits.",
+   "keywords": [
+    "quantum",
+    "quantum resource",
+    "qubit",
+    "reversible circuit",
+    "shor",
+    "t-count",
+    "toffoli"
+   ]
+  },
+  {
+   "id": "ecdlp.alt.dynamics",
+   "parent": "ecdlp.alt",
+   "title": "Dynamical approaches",
+   "description": "Lattes-map dynamics on the x-line and lossy objects propagated through scalar multiplication.",
+   "keywords": [
+    "belief propagation",
+    "lattes",
+    "lattès",
+    "lossy",
+    "postcritical",
+    "preimage tree",
+    "x-line dynamics"
+   ]
+  },
+  {
+   "id": "ecdlp.alt.elliptic-nets",
+   "parent": "ecdlp.alt",
+   "title": "Elliptic nets and divisibility sequences",
+   "description": "Elliptic divisibility sequences and elliptic nets as sources of relations or annihilators.",
+   "keywords": [
+    "division polynomial",
+    "elliptic divisibility sequence",
+    "elliptic net",
+    "stange"
+   ]
+  },
+  {
+   "id": "ecdlp.alt.minors",
+   "parent": "ecdlp.alt",
+   "title": "Minors and guess-and-determine attacks",
+   "description": "Minors-based and guess-and-determine ECDLP attacks in the Mahalanobis line, charged against matched rho.",
+   "keywords": [
+    "mahalanobis",
+    "matrix minors",
+    "minors",
+    "minors attack"
+   ]
+  },
+  {
+   "id": "ecdlp.alt.screening",
+   "parent": "ecdlp.alt",
+   "title": "Candidate screens and idea corpora",
+   "description": "Broad discovery screens and idea corpora for non-generic, crypto-size ECDLP mechanisms.",
+   "keywords": [
+    "breakthrough corpus",
+    "candidate screen",
+    "discovery screen",
+    "ecdlp-idea",
+    "goal-crypto",
+    "ideas corpus"
+   ]
+  },
+  {
+   "id": "meta",
+   "parent": null,
+   "title": "Process and bookkeeping",
+   "description": "Repository process, not research content: git, pull requests, reading contracts and instructions, environment setup, task tracking.",
+   "keywords": []
+  },
+  {
+   "id": "off-map",
+   "parent": null,
+   "title": "Outside the taxonomy",
+   "description": "Research content the frozen taxonomy has no node for.",
+   "keywords": []
+  }
+ ],
+ "content_sha256": "b34e344c2e6ca32a9ea0b26420bbdbcc564120788e2d1fb600d334ab46edab8c"
+}

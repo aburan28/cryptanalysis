@@ -1,0 +1,13 @@
+{
+  "schema": "m31-three-one-rho-manifest/v1",
+  "commit": "a15ad524e75c788d7bae65297f52a11b53c87dd0",
+  "host": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "ic_raw_sha256": "b5f5d4848e3fd56bf4548252552aed2c27bd41bdf1f77f62d31888ff58c3559b",
+  "source_sha256": {
+    "common.hpp": "7f54ac2b36ebb0bf569a7a5ae2a376706e336582a74e822d9e04c3f7fab3414e",
+    "compare_rho.cpp": "430b7f5e022314f3a2f2fabac66bd0a6a1deee93cd91395520a48ad831a47de2"
+  },
+  "runner_sha256": "335b7f9e168641391d0751409953b1b1e7d9794dc4942ed2a64dc903fcb860ad",
+  "protocol_sha256": "dd41862f04cf1bb5fc575b9824b8f208b23135da83e53e51db5c1518f00b5071",
+  "binary_sha256": "2e36712c92ba750df934da5e95afef0b869332c1d01324339724c7689a63fe31"
+}

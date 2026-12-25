@@ -1,0 +1,40 @@
+warning: struct `BitSampleIndex` is never constructed
+  --> /Users/adamburan/work/igusa-cm-ecdlp-leads-20261207/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:14:19
+   |
+14 | pub(crate) struct BitSampleIndex {
+   |                   ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new`, `signature`, and `contains_exact` are never used
+  --> /Users/adamburan/work/igusa-cm-ecdlp-leads-20261207/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:21:19
+   |
+20 | impl BitSampleIndex {
+   | ------------------- associated items in this implementation
+21 |     pub(crate) fn new(
+   |                   ^^^
+...
+79 |     fn signature(&self, point: &Point) -> Option<u32> {
+   |        ^^^^^^^^^
+...
+97 |     pub(crate) fn contains_exact(
+   |                   ^^^^^^^^^^^^^^
+
+warning: `hashed-ecdl-tensor` (lib) generated 2 warnings
+warning: fields `lo` and `hi` are never read
+  --> src/highgenus/binfast.rs:54:5
+   |
+47 | pub struct Gf {
+   |            -- fields in this struct
+...
+54 |     lo: Vec<[u8; 16]>,
+   |     ^^
+55 |     hi: Vec<[u8; 16]>,
+   |     ^^
+   |
+   = note: `Gf` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `cryptanalysis-suite` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 0.05s
+     Running unittests src/lib.rs (/Volumes/SSD990-2/.codex/tmp/igusa-cm-cargo-target/debug/deps/cryptanalysis_suite-8ebfc011f9f3f8f2)
