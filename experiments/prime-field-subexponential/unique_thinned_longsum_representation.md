@@ -1593,6 +1593,83 @@ This is a search-for-a-codeword problem; ordinary decoding from a
 supplied nearby received word does not solve it. The fixed Singleton
 defect is a structural lead, not a work bound. [pcc:unverified]
 
+There is an exact **extension-field determinant compression** of
+all these rank tests. Write `d=m-g+1` and let
+`e_i in F_p^d` be the evaluation row at `P_i`. Construct the
+fixed-degree extension `F_Q` with `Q=p^(g+1)` and draw
+independent uniform weights `omega_i in F_Q`, one per sampled
+point. For an indexed `m`-subset `S`, form the additive
+rank-one matrix sum
+
+`G(S)=sum_(i in S) omega_i*e_i*e_i^T in Sym_d(F_Q)`.
+
+Cauchy--Binet gives the polynomial identity
+
+`det G(S)=sum_(I subset S, |I|=d)
+             det(E_I)^2 * prod_(i in I) omega_i`,
+
+where `E_I` is the square evaluation submatrix. The monomials
+are distinct, so this polynomial is identically zero precisely
+when `rank E_S<d`, equivalently when `S` is a target
+representation. If `rank E_S=d`, Schwartz--Zippel bounds the
+chance that the one sampled weighting makes `det G(S)=0` by
+`d/Q`. At the unique-thinning scale
+`binom(K,m)=p^(g+o(1))`, a union bound over **all** `m`-subsets
+gives failure probability at most
+
+`binom(K,m)*d/p^(g+1)=p^(-1+o(1))`.
+
+Thus one random weight panel makes `det G(S)=0` equivalent
+to the true witness rank drop simultaneously for every
+candidate `S`, with probability `1-p^(-1+o(1))`.
+The extension has constant degree, setup of all rank-one
+summands **after computing the target-conditioned section
+basis and evaluation matrix** costs
+`K*d^(O(1))=p^o(1)` field operations, and
+testing a supplied `S` costs `O(m*d^2+d^3)=p^o(1)`.
+The Riemann--Roch basis and evaluations remain charged setup
+in any implementation. [pcc:unverified]
+Using `g+1` independent `F_p` weight panels and requiring
+all determinants to vanish gives the same union bound.
+The weights may be fixed once for a reusable sampled base:
+the bound is uniform in the target line bundle, so averaging
+over target classes shows that one panel is simultaneously
+correct for a `1-o(1)` fraction of targets with high
+probability. If correctness for **all** `N=p^(g+o(1))`
+target classes is required, using the fixed-degree extension
+`F_(p^(2g+1))` and union-bounding over at most
+`N*binom(K,m)=p^(2g+o(1))` target/subset pairs gives
+failure probability `p^(-1+o(1))`. Neither statement
+constructs the target's section basis or searches the subsets.
+[pcc:unverified]
+This is a randomized reduction to **singular rank-one matrix
+subset sum**, not a search algorithm: the additive matrix
+space has dimension `Theta_g(d^2)`, and the compact zero test
+does not identify one of `binom(K,m)=p^(g+o(1))` subsets or
+certify an empty target in `p^o(1)` total work. The remaining
+lead is an algorithm for the Boolean weight-`m` equation
+
+`det(sum_i xi_i*omega_i*e_i*e_i^T)=0,
+ xi_i in {0,1}, sum_i xi_i=m`,
+
+on this promised curve-evaluation family, including no-solution
+certification. A `K^(O(1))*2^(O(m))` positive-and-empty solver
+would cost `p^o(1)` at the stated schedule. Constructing the
+determinant circuit or evaluating one Boolean assignment does
+not provide that solver. [pcc:unverified]
+
+For comparison with a standard decoding route, the desired
+codeword agrees with the zero received word on exactly `m`
+positions and differs on `K-m`. The usual Johnson/Guruswami--Sudan
+agreement scale for degree-`m` evaluation codes is
+`sqrt(K*m)`, strictly above `m` whenever `K>m`.
+On the polylogarithmic-base schedule,
+`m/sqrt(K*m)=sqrt(m/K)=Theta_g(1/sqrt(log p*loglog p))`.
+The desired word is therefore far outside the ordinary
+zero-received-word interpolation radius. A target-dependent
+received word or a promise-aware singular-sum solver would be
+a genuinely different method. [pcc:unverified]
+
 The **dual canonical-circuit formulation** makes that defect
 exact. Let `B=sum_(i=1)^K P_i`, let `L` be the target-conditioned
 degree-`m` line bundle, and put `k=K-m`. The dual AG-code
