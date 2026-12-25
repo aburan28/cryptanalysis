@@ -61,6 +61,12 @@ public consistency test. Even after ten erased signatures, `m=280` gives
 not an impossibility result for a holder-keyed or computationally hidden
 channel `[pcc:unverified]`. It explains why near-threshold fountain recovery
 alone does not establish SETUP output indistinguishability.
+Keying the redundant equations would defeat this *public* consistency test,
+but the present key is `K=X25519(e,A)`: the holder needs the ephemeral `E`
+before computing `K`. A claim that the same hidden key protects delivery of
+`E` must specify an independent bootstrap or a complete public-key channel;
+otherwise it assumes the value it is trying to deliver. This is a design
+obligation, not a general impossibility theorem.
 
 ## Saved-state reset falsification
 
@@ -84,6 +90,23 @@ HMAC bits under `X25519(e,A)` with two public `r`-derived GF(2) row parities of
 the signing scalar, accepting on a match. The signer has an independent `e`;
 using the ECDSA nonce as the DH ephemeral would let an owner who knows the
 signing key reconstruct the nonce and test the selection rule.
+
+There is a limited ideal-model reason to study this `r`-only selector despite
+the negative transport result. Fix a signing key and message. Selection is a
+predicate of `r` alone, so the conditional law of the final low-S `s` given
+`r` is exactly the honest law, even for a detector that knows the signing
+key. In a separate idealization with `M` equally likely possible `r` values
+and an independent random-function acceptance bit of probability
+`p=2^-b` at every `r`, the accepted set is an exchangeable random subset.
+Conditional on all `q` emitted `r` values being distinct, their ordered law
+equals the honest uniform law. A conservative total-variation bound is
+`q(q-1)/(pM) + q(q-1)/(2M) + exp(-pM/8)`, using a lower-tail bound on the
+accepted-set size. This is only an identity/bound in the stated ideal model
+`[pcc:unverified]`. Real ECDSA `r` is not exactly uniform, a fixed HMAC key
+is not a random function, and the publicly transmitted ephemeral and timing
+remain in the detector's view. A computational SETUP argument would have to
+replace each idealization and establish holder exclusivity under an explicit
+X25519 and PRF assumption.
 
 | Frozen arm | Valid signatures | Candidates | Rank | Reverse + 10 erasures | Wrong master |
 | --- | ---: | ---: | ---: | --- | --- |
