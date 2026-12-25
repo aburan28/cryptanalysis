@@ -273,6 +273,16 @@ possible asymmetric ASA. Independent review should check the game parsing
 and collision correction before treating this as a corrected theorem or
 formal disclosure `[pcc:unverified]`.
 
+More generally, suppose a saved state fixes one bit `B`, the augmented
+detector can read a bit from each output using the embedded key, and two
+fresh continuations from that state each read `B` correctly with probability
+`q`, independently conditional on `B`. If honest readouts are independent
+unbiased bits, the equality test has detection-game advantage
+`(q-1/2)^2`. This is a conditional *public-readout* reset lemma, not an
+impossibility theorem for holder-secret readouts. The X25519-keyed ECDSA
+component has no completed `E` transport or full reset game, so this lemma
+neither certifies nor falsifies its end-to-end stealth `[pcc:unverified]`.
+
 ## Independent-ephemeral leakage component
 
 The component assumes an independent X25519 ephemeral public point `E` has
