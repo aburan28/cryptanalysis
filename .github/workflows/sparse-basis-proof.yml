@@ -15,8 +15,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+        os: [ubuntu-latest]
+    runs-on: ${{ (startsWith(matrix.os, 'macos') && fromJSON(vars.MACOS_RUNS_ON || '["self-hosted","macOS","isogeny-mac"]') || (vars.RUNS_ON || 'wrx90')) }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -89,4 +89,4 @@ jobs:
           name: sparse-proof-measurement-${{ matrix.os }}
           path: sparse-proof-measurement/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7

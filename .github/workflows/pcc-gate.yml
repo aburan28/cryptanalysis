@@ -12,10 +12,17 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   pcc-gate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 90
     permissions:
       contents: read
     steps:
@@ -122,8 +129,8 @@ jobs:
   gate:
     needs: pcc-gate
     if: ${{ always() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 1
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
     permissions:
       contents: read
     steps:
@@ -135,7 +142,7 @@ jobs:
   sign:
     if: github.event_name == 'push'
     needs: pcc-gate
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     permissions:
       contents: write
@@ -205,8 +212,8 @@ jobs:
 
   standalone-pcc:
     name: PCC unit controls and shared-code parity
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:

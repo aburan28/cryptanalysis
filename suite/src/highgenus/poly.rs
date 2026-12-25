@@ -728,6 +728,152 @@ impl Poly {
         true
     }
 
+    /// Exact staged smoothness test (`G8-R`): returns the exact same boolean as
+    /// [`Self::is_smooth`], but avoids full Yun squarefree decomposition on
+    /// squarefree inputs (`gcd(u, u') == 1`), uses the single Frobenius check
+    /// `x^q == x (mod u)` for `bound == 1`, and rejects immediately after stage
+    /// `d` whenever the remaining factor satisfies `bound < rem_deg < 2*(d+1)`
+    /// (which forces irreducibility of degree `rem_deg > bound`).
+    pub fn is_smooth_staged(&self, bound: usize, f: &Fp) -> bool {
+        if self.is_zero() {
+            return false;
+        }
+        if self.is_constant() {
+            return true;
+        }
+        if bound == 0 {
+            return false;
+        }
+        if self.degree().unwrap_or(0) <= bound {
+            return true;
+        }
+        let m = self.monic(f);
+        let deriv = m.derivative(f);
+        if !deriv.is_zero() && m.gcd(&deriv, f).is_one() {
+            return m.ddf_staged_smooth(bound, f);
+        }
+        for (w, _) in self.squarefree_decomposition(f) {
+            if w.deg() <= bound as isize {
+                continue;
+            }
+            if !w.ddf_staged_smooth(bound, f) {
+                return false;
+            }
+        }
+        true
+    }
+
+    /// Staged distinct-degree smoothness check for a monic squarefree
+    /// polynomial `self`.
+    fn ddf_staged_smooth(&self, bound: usize, f: &Fp) -> bool {
+        if self.deg() <= bound as isize {
+            return true;
+        }
+        if bound == 1 {
+            return Poly::x().frobenius_mod(self, f) == Poly::x();
+        }
+        let mut g = self.clone();
+        let mut h = Poly::x();
+        let x = Poly::x();
+        for d in 1..=bound {
+            let g_deg = g.deg() as usize;
+            if g_deg <= bound {
+                return true;
+            }
+            if g_deg < 2 * d {
+                return false;
+            }
+            h = h.frobenius_mod(&g, f);
+            let fac = h.sub(&x, f).gcd(&g, f);
+            if !fac.is_constant() {
+                g = g.quo(&fac, f);
+                h = h.rem(&g, f);
+            }
+            let rem_deg = g.deg() as usize;
+            if rem_deg <= bound {
+                return true;
+            }
+            if rem_deg < 2 * (d + 1) {
+                return false;
+            }
+        }
+        g.deg() <= bound as isize
+    }
+
+    /// A cheaper equivalent of `self.is_smooth(1, f)` for a polynomial of
+    /// degree `<= 3` over an odd prime field `F_p` with `p >= 5`, or `None`
+    /// when this fast path does not apply (the caller then uses the generic
+    /// [`Self::is_smooth`]). When it returns `Some`, the boolean is **exactly**
+    /// `self.is_smooth(1, f)` — whether every irreducible factor of `self` is
+    /// linear (equivalently `self` splits completely over `F_p`) — but it
+    /// avoids the generic squarefree + distinct-degree Frobenius (`x^p mod u`)
+    /// on the cases a discriminant settles:
+    ///
+    /// * degree `0` (a nonzero constant) or `1`: linear by inspection;
+    /// * degree `2`, monic `x^2 + b x + c`: two linear factors iff the
+    ///   discriminant `b^2 - 4c` is a square in `F_p` (a double root when it
+    ///   is `0`) — one Legendre symbol, no `x^p mod u`;
+    /// * degree `3`, monic `x^3 + a x^2 + b x + c`: if the cubic discriminant
+    ///   is `0` the polynomial is not squarefree and the generic path decides
+    ///   (`None`); otherwise, by Stickelberger's theorem, a **non-square**
+    ///   discriminant forces the `linear x irreducible-quadratic` type (not
+    ///   `1`-smooth, rejected with one Legendre symbol and no Frobenius), and a
+    ///   **square** discriminant admits only the fully-split and the
+    ///   irreducible-cubic types, told apart by the single Frobenius test
+    ///   `x^p == x (mod self)` (valid because the polynomial is squarefree).
+    ///
+    /// The zero polynomial is not smooth (matching `is_smooth`). No randomness
+    /// is consumed, so substituting this for `is_smooth` in the relation path
+    /// leaves the walk's random stream, and hence every relation, untouched.
+    pub fn is_1_smooth_fast(&self, f: &Fp) -> Option<bool> {
+        if self.is_zero() {
+            return Some(false);
+        }
+        let p = f.q_u64()?;
+        if !f.is_prime_field() || !f.is_odd() || p < 5 {
+            return None;
+        }
+        match self.degree()? {
+            0 | 1 => Some(true),
+            2 => {
+                let m = self.monic(f);
+                let (b, c) = (m.c[1], m.c[0]);
+                // b^2 - 4c
+                let disc = f.sub(f.mul(b, b), f.mul(f.element(4), c));
+                Some(f.is_square(disc))
+            }
+            3 => {
+                let m = self.monic(f);
+                let (a, b, c) = (m.c[2], m.c[1], m.c[0]);
+                // Delta = 18abc - 4a^3 c + a^2 b^2 - 4 b^3 - 27 c^2.
+                let a2 = f.mul(a, a);
+                let a3 = f.mul(a2, a);
+                let b2 = f.mul(b, b);
+                let b3 = f.mul(b2, b);
+                let c2 = f.mul(c, c);
+                let t1 = f.mul(f.mul(f.element(18), f.mul(a, b)), c);
+                let t2 = f.mul(f.element(4), f.mul(a3, c));
+                let t3 = f.mul(a2, b2);
+                let t4 = f.mul(f.element(4), b3);
+                let t5 = f.mul(f.element(27), c2);
+                let disc = f.sub(f.sub(f.add(f.sub(t1, t2), t3), t4), t5);
+                if disc.is_zero() {
+                    // Repeated factor: the generic squarefree path decides.
+                    return None;
+                }
+                if !f.is_square(disc) {
+                    // linear x irreducible quadratic: not 1-smooth.
+                    return Some(false);
+                }
+                // Square discriminant and squarefree: fully split (3 roots) or
+                // an irreducible cubic. Fully split iff x^p == x (mod self).
+                let xp = Poly::x().frobenius_mod(&m, f);
+                Some(xp == Poly::x())
+            }
+            _ => None,
+        }
+    }
+
     /// Uniformly random polynomial of degree `<= deg`.
     pub fn random(deg: usize, f: &Fp, rng: &mut impl RngCore) -> Poly {
         let mut c: Vec<Fe> = (0..=deg).map(|_| f.random(rng)).collect();
@@ -1019,6 +1165,92 @@ mod tests {
             }
         }
         r
+    }
+
+    #[test]
+    fn is_1_smooth_fast_matches_is_smooth() {
+        // The fast path must return the SAME boolean as `is_smooth(1, .)` for
+        // every input on which it decides (returns `Some`), and must decide
+        // every nonzero squarefree polynomial of degree <= 3 over F_p, p >= 5.
+        let mut some_count = 0usize;
+        let mut linear_decided = 0usize;
+        for &p in &[5u64, 7, 23, 1579, 2147483647] {
+            let f = field(p);
+            let mut rng = StdRng::seed_from_u64(0xf5_7001 ^ p);
+            for _ in 0..400 {
+                // Degrees 0..=4 so degree >= 4 (the `None` fall-through) is
+                // exercised alongside the handled degrees.
+                let deg = (rng.next_u32() % 5) as usize;
+                let u = Poly::random(deg, &f, &mut rng);
+                if u.is_zero() {
+                    assert_eq!(u.is_1_smooth_fast(&f), Some(false));
+                    continue;
+                }
+                let generic = u.is_smooth(1, &f);
+                match u.is_1_smooth_fast(&f) {
+                    Some(fast) => {
+                        assert_eq!(
+                            fast, generic,
+                            "p={p} u={u:?} fast={fast} generic={generic}"
+                        );
+                        some_count += 1;
+                        if u.deg() <= 1 {
+                            linear_decided += 1;
+                        }
+                    }
+                    None => {
+                        // Only degree >= 4, or a non-squarefree degree-3
+                        // (cubic discriminant 0), may be deferred.
+                        let d = u.deg();
+                        assert!(
+                            d >= 4 || (d == 3 && !u.is_squarefree(&f)),
+                            "fast path deferred a case it should decide: p={p} deg={d} u={u:?}"
+                        );
+                    }
+                }
+                // Every nonzero squarefree polynomial of degree <= 3 is decided.
+                if u.deg() >= 1 && u.deg() <= 3 && u.is_squarefree(&f) {
+                    assert!(
+                        u.is_1_smooth_fast(&f).is_some(),
+                        "squarefree deg<=3 not decided: p={p} u={u:?}"
+                    );
+                }
+            }
+        }
+        assert!(some_count > 500, "too few decided cases: {some_count}");
+        assert!(linear_decided > 0, "no degree<=1 cases seen");
+
+        // Constructed factorization types over F_23 (one Legendre settles the
+        // 1+2 type without a Frobenius; the square-discriminant cubics need it).
+        let f = field(23);
+        let lin = |r: u64| Poly::from_fe(vec![f.sub(Fe::ZERO, f.element(r)), Fe::ONE], &f); // x - r
+        let fully = product(&[(lin(1), 1), (lin(4), 1), (lin(9), 1)], &f);
+        assert_eq!(fully.is_1_smooth_fast(&f), Some(true));
+        assert!(fully.is_smooth(1, &f));
+        let mut rng = StdRng::seed_from_u64(7);
+        let q = Poly::random_irreducible(2, &f, &mut rng);
+        let one_two = product(&[(lin(2), 1), (q.clone(), 1)], &f);
+        assert_eq!(one_two.is_1_smooth_fast(&f), Some(false));
+        assert!(!one_two.is_smooth(1, &f));
+        let cub = Poly::random_irreducible(3, &f, &mut rng);
+        assert_eq!(cub.is_1_smooth_fast(&f), Some(false));
+        assert!(!cub.is_smooth(1, &f));
+        // Repeated root (discriminant 0): deferred to the generic path, which
+        // reports it smooth (all factors linear).
+        let rep = product(&[(lin(3), 2), (lin(5), 1)], &f);
+        assert_eq!(rep.is_1_smooth_fast(&f), None);
+        assert!(rep.is_smooth(1, &f));
+        // Split vs non-split quadratic.
+        let qsplit = product(&[(lin(6), 1), (lin(8), 1)], &f);
+        assert_eq!(qsplit.is_1_smooth_fast(&f), Some(true));
+        assert_eq!(q.is_1_smooth_fast(&f), Some(false));
+
+        // Small / even characteristic is deferred (p < 5 or not an odd prime).
+        for &p in &[2u64, 3] {
+            let f = field(p);
+            let u = Poly::random_monic(3, &f, &mut rng);
+            assert_eq!(u.is_1_smooth_fast(&f), None, "p={p} must defer");
+        }
     }
 
     #[test]
@@ -1338,6 +1570,77 @@ mod tests {
                 got.sort_by(|a, b| a.c.cmp(&b.c));
                 facs.sort_by(|a, b| a.c.cmp(&b.c));
                 assert_eq!(got, facs, "p={p} d={d}");
+            }
+        }
+    }
+
+    #[test]
+    fn is_smooth_staged_matches_is_smooth_exhaustively() {
+        let mut rng = StdRng::seed_from_u64(808);
+        // Zero and constants across fields.
+        for f in [
+            field(2),
+            field(3),
+            field(5),
+            field(17),
+            Fp::new_ext(&BigUint::from(2u32), 3).unwrap(),
+            Fp::new_ext(&BigUint::from(3u32), 2).unwrap(),
+        ] {
+            for b in 0..=4 {
+                assert_eq!(Poly::zero().is_smooth_staged(b, &f), Poly::zero().is_smooth(b, &f));
+                assert_eq!(Poly::one().is_smooth_staged(b, &f), Poly::one().is_smooth(b, &f));
+            }
+        }
+        // Exhaustive over all monic polynomials of degree 1..=6 over F_2 and F_3.
+        for &p in &[2u64, 3u64] {
+            let f = field(p);
+            for deg in 1..=6usize {
+                let total = p.pow(deg as u32);
+                for mask in 0..total {
+                    let mut c = Vec::with_capacity(deg + 1);
+                    let mut x = mask;
+                    for _ in 0..deg {
+                        c.push(f.element(x % p));
+                        x /= p;
+                    }
+                    c.push(Fe::ONE);
+                    let poly = Poly { c };
+                    for b in 0..=4 {
+                        assert_eq!(
+                            poly.is_smooth_staged(b, &f),
+                            poly.is_smooth(b, &f),
+                            "p={p} deg={deg} b={b} poly={poly:?}"
+                        );
+                    }
+                }
+            }
+        }
+        // Random (including non-squarefree) polynomials of degree 1..=9 over prime & extension fields.
+        for f in [
+            field(5),
+            field(17),
+            Fp::new_ext(&BigUint::from(2u32), 3).unwrap(),
+            Fp::new_ext(&BigUint::from(3u32), 2).unwrap(),
+        ] {
+            for deg in 1..=9usize {
+                for trial in 0..40 {
+                    let poly = if trial % 4 == 0 && deg >= 3 {
+                        // Force repeated factor (non-squarefree).
+                        let base = Poly::random_monic(deg / 2, &f, &mut rng);
+                        let rem = Poly::random_monic(deg - 2 * (deg / 2), &f, &mut rng);
+                        base.sqr(&f).mul(&rem, &f)
+                    } else {
+                        Poly::random_monic(deg, &f, &mut rng)
+                    };
+                    for b in 1..=5 {
+                        assert_eq!(
+                            poly.is_smooth_staged(b, &f),
+                            poly.is_smooth(b, &f),
+                            "field={} deg={deg} b={b}",
+                            f.name()
+                        );
+                    }
+                }
             }
         }
     }

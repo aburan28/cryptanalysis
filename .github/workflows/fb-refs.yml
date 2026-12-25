@@ -12,7 +12,6 @@ on:
     paths:
       - "experiments/**"
       - "ecc2k130/research/**"
-      - ".github/workflows/fb-refs.yml"
   push:
     branches: [main]
     paths:

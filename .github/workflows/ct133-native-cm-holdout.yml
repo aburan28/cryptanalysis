@@ -4,13 +4,19 @@ on:
     paths:
       - experiments/chained-transfer-public-target/ct130-prime31/ct133_*
       - experiments/chained-transfer-public-target/ct130-prime31/CT133_*
-      - .github/workflows/ct133-native-cm-holdout.yml
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   independent-cold-replay:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -47,4 +53,4 @@ jobs:
             experiments/chained-transfer-public-target/ct130-prime31/ct133_2026121*.time
             experiments/chained-transfer-public-target/ct130-prime31/ct133_audit*.json
             experiments/chained-transfer-public-target/ct130-prime31/ct133_sources.sha256
-          retention-days: 30
+          retention-days: 7

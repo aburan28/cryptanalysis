@@ -4,13 +4,13 @@
 
 ## Abstract
 
-Genus-3 hyperelliptic covers have been proposed as a path to sub-rho index calculus for prime-field elliptic-curve discrete logarithm problems (ECDLP). We show that this path is obstructed by a structural mismatch: the cover's factor base size grows with the base field q, independent of the target subgroup order N_E, while rho's cost scales as N_E^{1/2}. For a prime-field ECDLP where N_E ≈ q, the cover's cost is at least q^{4/3}, exceeding rho's q^{1/2} by a factor of q^{5/6}. The measured genus-3 speedup of 0.12 · N_J^{1/2} is valid only when the Jacobian order N_J >> q^{8/3}; it does not transfer to the prime-field ECDLP case.
+Genus-3 hyperelliptic covers have been proposed as a path to sub-rho index calculus for prime-field elliptic-curve discrete logarithm problems (ECDLP). We show that this path is obstructed by a structural mismatch: the cover's factor base size grows with the base field q, independent of the target subgroup order N_E, while rho's cost scales as N_E^{1/2}. For a prime-field ECDLP where N_E ≈ q, the cover's cost is at least q^{4/3}, exceeding rho's q^{1/2} by a factor of q^{5/6}. The measured genus-3 result — a total cost of 0.12× the matched rho model on the Jacobian — is valid only when the Jacobian order N_J >> q^{8/3}; it does not transfer to the prime-field ECDLP case.
 
 ## 1. Introduction
 
 Pollard rho solves an ECDLP of order N in expected O(N^{1/2}) group operations. For a prime-field elliptic curve of base field F_q, the subgroup order N_E is typically close to q (for random curves, |N_E - q| ≤ 2√q by Hasse), so rho's cost is O(q^{1/2}).
 
-Index calculus on a genus-3 hyperelliptic cover has been measured to be faster than rho on the Jacobian itself when the Jacobian order N_J is large. The decomposition study at nb 52 reports a total cost of 0.120 · N_J^{1/2} group operations and wall time 0.079 · N_J^{1/2} seconds, a measured improvement over the Enge–Gaudry walk baseline (total cost 0.18× and 0.15×, wall 0.53× and 0.55×).
+Index calculus on a genus-3 hyperelliptic cover has been measured to be faster than rho on the Jacobian itself when the Jacobian order N_J is large. The decomposition study at nb 52 reports a total cost of 0.120× and a wall time of 0.077× the matched `rhopa` rho model, a measured improvement over the Enge–Gaudry walk baseline (total cost 0.18× and 0.15×, wall 0.53× and 0.55×).
 
 The question is whether this speedup transfers to the prime-field ECDLP. We show that it does not, due to a structural obstruction in the factor base size.
 
@@ -22,10 +22,22 @@ From the decomposition study (nb 52, order-14 fold, comb-on engine):
 
 - Base field: q ~ 2.6 × 10^5 ≈ 2^18
 - Jacobian order: N_J ~ 2^55
-- Total cost: 0.120 · N_J^{1/2} ≈ 0.12 · 2^27.5 ≈ 2^24.4 group operations
-- Wall time: 0.079 · N_J^{1/2} seconds
+- Total cost: 1.267 × 10^9 field multiplications ≈ 2^30.24 (median over three seeds)
+- Wall time: 18.40 s (median)
+- Matched `rhopa` rho model: 1.055 × 10^10 field multiplications ≈ 2^33.30, wall 234.25 s
+- Hence total 0.120× and wall 0.077× the matched rho model
 
 This is a measured improvement over the walk baseline. The order-14 fold is the strongest genus-3 result in this repository.
+
+Two accounting points matter for what follows, because an earlier revision of
+this paper got both wrong. First, 0.120 is a *dimensionless ratio to the rho
+model*, not a coefficient on N_J^{1/2}: the rho model is 2^33.30 field
+multiplications here, whereas N_J^{1/2} = 2^27.5, so writing
+"0.120 · N_J^{1/2}" understates the measured cost by a factor of about 56.
+Second, the ledger's unit is the field multiplication (`total` is the sum of
+`icmul`, `icinv` and `la`), not the group operation; on this cell the measured
+rho arm spends 276.1 field multiplications per group operation, so the solver's
+2^30.24 field multiplications correspond to about 2^22.13 group operations.
 
 ### 2.2 Prime-Field ECDLP Cost
 
@@ -37,11 +49,21 @@ For a prime-field ECDLP on a curve of order N_E:
 
 ### 2.3 The Transfer Ratio
 
-The genus-3 solver's measured cost is 2^24.4 operations. The rho cost for the same base field is 2^9 operations.
+Comparing the two requires one unit. In group operations, the genus-3 solver's
+measured cost is 2^30.24 field multiplications ÷ 276.1 field multiplications
+per group operation ≈ 2^22.13 group operations, against 2^9 group operations
+for rho on a prime field of order ≈ q.
 
-**Transfer ratio:** 2^24.4 / 2^9 = 2^15.4
+**Transfer ratio:** 2^22.13 / 2^9 ≈ 2^13.1
 
-The cover is **2^15.4 worse** than rho for the prime-field ECDLP, despite being faster than rho on the Jacobian itself.
+The cover is **about 2^13 worse** than rho for the prime-field ECDLP, despite being faster than rho on the Jacobian itself.
+
+This ratio is indicative, not a like-for-like measurement: the two sides are
+costed on different objects — a 2^55 Jacobian DLP over F_q versus a 2^18
+prime-field ECDLP — and a group operation is not the same amount of work in the
+two settings. The conversion factor 276.1 is measured on the genus-3 cell only.
+The obstruction argument of §2.4 does not rest on this ratio; it rests on the
+exponent comparison q^{4/3} versus q^{1/2}, which is unit-independent.
 
 ### 2.4 Why the Transfer Fails
 

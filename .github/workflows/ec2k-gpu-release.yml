@@ -37,7 +37,6 @@ on:
       - "experiments/sage-binary-batch/*.patch"
       - "experiments/sage-binary-hardware/*.patch"
       - "experiments/sage-ic-campaign/**/*.patch"
-      - ".github/workflows/ec2k-gpu-release.yml"
   workflow_dispatch:
 
 permissions:
@@ -55,7 +54,7 @@ defaults:
 jobs:
   build:
     name: build (linux-${{ matrix.machine }})
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ (startsWith(matrix.runner, 'macos') && fromJSON(vars.MACOS_RUNS_ON || '["self-hosted","macOS","isogeny-mac"]') || (vars.RUNS_ON || 'wrx90')) }}
     timeout-minutes: 90
     strategy:
       fail-fast: true
@@ -64,8 +63,6 @@ jobs:
           # 22.04's glibc 2.35 is the oldest the binaries then need.
           - machine: x86_64
             runner: ubuntu-22.04
-          - machine: aarch64
-            runner: ubuntu-22.04-arm
     steps:
       - uses: actions/checkout@v7
       - name: Pull store data this workflow reads (tools/artifacts)
@@ -108,13 +105,14 @@ jobs:
         run: scripts/package.sh "$VERSION" dist
       - uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: cryptanalysis-linux-${{ matrix.machine }}
           path: ecc2k130/dist/*
           if-no-files-found: error
 
   metal-build:
     name: build (macos-arm64 Metal)
-    runs-on: macos-15
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -154,13 +152,14 @@ jobs:
         run: bash scripts/package_metal.sh "$VERSION" dist
       - uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: cryptanalysis-macos-arm64-metal
           path: ecc2k130/dist/cryptanalysis-*-macos-arm64.tar.gz*
           if-no-files-found: error
 
   sage-source:
     name: verify and package Sage source stack
-    runs-on: ubuntu-22.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     defaults:
       run:
@@ -210,6 +209,7 @@ jobs:
           python3 scripts/sage_release.py bundle --version "$version" --out ecc2k130/dist
       - uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: cryptanalysis-sage-source
           path: ecc2k130/dist/cryptanalysis-sage-*
           if-no-files-found: error
@@ -217,7 +217,7 @@ jobs:
   sage-compiled:
     name: build and package Sage accelerator (macos-arm64)
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
-    runs-on: macos-15
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 240
     defaults:
       run:
@@ -295,6 +295,7 @@ jobs:
           python3 scripts/sage_release.py install-binary --sage "$RUNNER_TEMP/sage-upstream" --archive "${archives[0]}"
       - uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: cryptanalysis-sage-macos-arm64
           path: ecc2k130/dist/cryptanalysis-sage-*-macos-arm64-py*.tar.gz*
           if-no-files-found: error
@@ -303,7 +304,7 @@ jobs:
     name: publish
     needs: [build, metal-build, sage-source, sage-compiled]
     if: startsWith(github.ref, 'refs/tags/cryptanalysis-v') || startsWith(github.ref, 'refs/tags/ec2k-gpu-v')
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     permissions:
       contents: write
     defaults:

@@ -4,9 +4,16 @@ on:
     paths: ['experiments/nist-333-transfer-20261120/**','.github/workflows/nist-333-transfer.yml']
   workflow_dispatch:
 permissions: {contents: read}
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   exact-replay:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     # The clean suite reaches the no-cache Tian sign replay only after the
     # existing additive and symbolic exact controls.  PR #2471's first hosted
     # run was cancelled at 60 minutes after those controls passed and while
