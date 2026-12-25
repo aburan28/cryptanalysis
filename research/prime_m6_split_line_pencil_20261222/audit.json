@@ -1,0 +1,142 @@
+[
+  {
+    "p": 10007,
+    "r": 9851,
+    "curve_points": 9851,
+    "split_fibers": 2,
+    "probes": 1024,
+    "triple_keys": {
+      "structured": 55,
+      "random": 56
+    },
+    "six_support": {
+      "structured": 406,
+      "random": 441
+    },
+    "hits": {
+      "structured": 47,
+      "random": 41
+    },
+    "known_rank": {
+      "structured": 2,
+      "random": 0
+    },
+    "native_rank": {
+      "structured": 10,
+      "random": 9
+    },
+    "columns": 11,
+    "control_logs": [
+      5195,
+      3051,
+      8306,
+      3675
+    ],
+    "wrong_rows_rejected": 88
+  },
+  {
+    "p": 40009,
+    "r": 39901,
+    "curve_points": 39901,
+    "split_fibers": 2,
+    "probes": 1024,
+    "triple_keys": {
+      "structured": 55,
+      "random": 56
+    },
+    "six_support": {
+      "structured": 404,
+      "random": 461
+    },
+    "hits": {
+      "structured": 15,
+      "random": 13
+    },
+    "known_rank": {
+      "structured": 2,
+      "random": 0
+    },
+    "native_rank": {
+      "structured": 10,
+      "random": 8
+    },
+    "columns": 11,
+    "control_logs": [
+      29452,
+      28852,
+      34977,
+      3103
+    ],
+    "wrong_rows_rejected": 28
+  },
+  {
+    "p": 160001,
+    "r": 159977,
+    "curve_points": 159977,
+    "split_fibers": 3,
+    "probes": 1024,
+    "triple_keys": {
+      "structured": 163,
+      "random": 165
+    },
+    "six_support": {
+      "structured": 2674,
+      "random": 3000
+    },
+    "hits": {
+      "structured": 18,
+      "random": 14
+    },
+    "known_rank": {
+      "structured": 3,
+      "random": 0
+    },
+    "native_rank": {
+      "structured": 13,
+      "random": 12
+    },
+    "columns": 14,
+    "control_logs": [
+      80474,
+      29923,
+      91221,
+      28196
+    ],
+    "wrong_rows_rejected": 32
+  },
+  {
+    "p": 640007,
+    "r": 639311,
+    "curve_points": 639311,
+    "split_fibers": 4,
+    "probes": 1024,
+    "triple_keys": {
+      "structured": 361,
+      "random": 364
+    },
+    "six_support": {
+      "structured": 11278,
+      "random": 12235
+    },
+    "hits": {
+      "structured": 29,
+      "random": 22
+    },
+    "known_rank": {
+      "structured": 4,
+      "random": 0
+    },
+    "native_rank": {
+      "structured": 16,
+      "random": 15
+    },
+    "columns": 17,
+    "control_logs": [
+      256649,
+      143542,
+      333059,
+      439937
+    ],
+    "wrong_rows_rejected": 51
+  }
+]
