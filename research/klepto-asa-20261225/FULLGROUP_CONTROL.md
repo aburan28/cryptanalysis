@@ -79,3 +79,23 @@ abscissae. Check `direct(0)=(0,0)`, `inverse(direct(R-1))=R-1` for
 `R=(p+1)/2`, and `direct(R)` rejects. These fixed checks support a separate
 algebraic bijection argument; they do not exhaust all `R` representatives
 or independently certify the group order `[pcc:unverified]`.
+
+## Cross-language map fixture, frozen 2026-12-25T15:43:35Z
+
+Compare the Rust direct/inverse implementation against the separately coded
+Python reference in `elligator_point_study.py`, which already passed the
+published direct/inverse vector files. Start with representatives `0`, `1`,
+and `R-1`. Then append 128 accepted representatives from consecutive counters
+starting at zero: SHA-256 of the ASCII prefix `klepto-asa-map-v1|` followed
+by a four-byte big-endian counter, interpreted little-endian, masked to 254
+bits, rejecting values at least `R`. Do not deduplicate. For each of the 131
+representatives in order, require `inverse(direct(r))=r` and hash the 32-byte
+little-endian encodings of `(r,x,y)` in that order with SHA-256. The Python
+reference digest is frozen in the Rust test before its first execution; a
+digest mismatch or any failed inverse is a failed control. Run the targeted
+release unit test only after the protocol, source, and expected digest are
+pushed and `scripts/checkpoint.sh gate` succeeds. Record the reference digest,
+counter and rejection count, source commits, Rust outcome, and limits in
+`FULLGROUP_RESULT.md`. This is a deterministic cross-language correctness
+check, not a uniformity sample, proof of all field elements, independent PCC
+verification, or a signer-level security result `[pcc:unverified]`.
