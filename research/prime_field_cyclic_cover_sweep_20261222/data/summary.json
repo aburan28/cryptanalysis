@@ -1,0 +1,21 @@
+{
+"experiment": "CYCLIC-COVER-GENUS-SWEEP-20261222",
+"profile_count_g_le_8": 37,
+"census_cells": 80,
+"cover_constructions": 9,
+"all_covers_pe_div_pc_and_weil_ok": true,
+"fpm_primes_tested": 8,
+"min_genus_d2": 2,
+"min_genus_d3": 3,
+"min_genus_d4_cyclic": 4,
+"min_genus_d5": 5,
+"max_d3_n3_exponent_win_frac": 0.376953,
+"max_d4_n3_exponent_win_frac": 0.000000,
+"max_d5_n3_exponent_win_frac": 0.000000,
+"falsifier_branch1_triggered": true,
+"falsifier_branch1_cell_count": 24,
+"falsifier_branch1_n3_cell_count": 3,
+"falsifier_branch2_triggered": true,
+"falsifier_branch2_cell_count": 4,
+"falsifier_overall_triggered": true
+}

@@ -1,0 +1,70 @@
+{
+  "experiment": "NF-XEDNI-GROWING-RANK-20261225",
+  "atlas_leads": [
+    "LEAD-TRF-global-lift-small-height",
+    "LEAD-ICP-char0-lifting-xedni-smoothness"
+  ],
+  "predecessors": [
+    "cryptanalysis#3272",
+    "cryptanalysis#3392",
+    "closure-note-prop3-prop4-round7-round8"
+  ],
+  "panel1": {
+    "fields": [
+      {"id": "q_sqrt_neg1", "degree": 2, "discriminant": -4, "minpoly": [1, 0, 1]},
+      {"id": "q_sqrt_neg3", "degree": 2, "discriminant": -3, "minpoly": [1, 1, 1]},
+      {"id": "q_sqrt_2", "degree": 2, "discriminant": 8, "minpoly": [-2, 0, 1]},
+      {"id": "q_cbrt_2", "degree": 3, "discriminant": -108, "minpoly": [-2, 0, 0, 1]}
+    ],
+    "inertia_degrees": [1, 2],
+    "rungs_bits": [10, 12, 14, 16, 18],
+    "curves_per_cell": 2,
+    "height_points_per_curve": 40,
+    "arities_m": [3, 4],
+    "blind_trials_per_cell_arity": 16,
+    "planted_trials_per_field_arity": 10,
+    "coeff_bound": 2,
+    "babai_enum_radius": 2
+  },
+  "panel2": {
+    "rungs_bits": [8, 10, 12, 14],
+    "curves_per_rung": 2,
+    "ranks": [6, 7, 8, 9, 10, 12],
+    "mask_modes": ["fresh_mask", "reused_mask"],
+    "reused_pool_size": 20,
+    "trials_per_cell": 16,
+    "planted_ranks": [9, 10, 12],
+    "planted_trials_per_rank": 10,
+    "mitm_coeff_bound_le10": 3,
+    "mitm_coeff_bound_r12_full": 2,
+    "mitm_coeff_bound_r12_sparse": 3,
+    "mitm_r12_sparse_l1": 12,
+    "rho_targets_per_curve": 16,
+    "rho_batch_width": 16,
+    "inv_weight_ops30": 30,
+    "aux_primes": [1000000007, 1000000009, 1000000021]
+  },
+  "panel3": {
+    "target_bits": 256,
+    "mazur_torsion": 16,
+    "rank_min": 2,
+    "rank_max": 32,
+    "silverman_suzuki_star_rank": 32,
+    "weierstrass_linear_params": 5,
+    "plane_cubic_proj_params": 9,
+    "closure_note_rho_g_r2_to_r9": [1.109, 1.141, 1.148, 1.118, 1.065, 1.065, 1.065, 1.065],
+    "round7_lemma3h_rho_thresholds_r7_r8_r9": [32.6, 10.8, 4.94]
+  },
+  "seeds": {
+    "panel1_curve_gen_seed": 2026122531,
+    "panel1_height_sample_seed": 2026122532,
+    "panel1_blind_dep_seed": 2026122533,
+    "panel1_planted_dep_seed": 2026122534,
+    "panel2_curve_gen_seed": 2026122541,
+    "panel2_fresh_mask_seed": 2026122542,
+    "panel2_reused_pool_seed": 2026122543,
+    "panel2_planted_seed": 2026122544,
+    "panel2_rho_targets_seed": 2026122545,
+    "panel2_rho_walk_seed": 2026122546
+  }
+}

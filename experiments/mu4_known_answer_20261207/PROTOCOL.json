@@ -1,0 +1,15 @@
+{
+  "schema": "mu4.local-known-answer/v1",
+  "study_id": "mu4-known-answer-local-20261207",
+  "status_at_freeze": "no run has started",
+  "question": "Can the explicitly selected mu4-enumerate index-calculus pipeline collect a factor-base relation matrix and recover a public known-answer scalar on a small binary curve?",
+  "source": {"repository": "isogeny-labs/cryptanalysis", "commit": "35c8194fd56d42261051881f22c1aff5176220b7", "source_pr": "https://github.com/isogeny-labs/cryptanalysis/pull/2393", "cargo_lock_sha256": "6a858293d7ccea8ac7c04bce58c1415362f46897b0762051dee3b30bc4be19d1", "rustc": "1.100.1 (20ddd0171 2026-11-25)", "build": "CARGO_PROFILE_DEV_DEBUG=0 cargo build --locked --bin ca-ic -j 1", "binary_sha256": "91eec5390c342a9dac477b3754dae00549764b3f2203ddf7332d3acf1a5e5813", "binary_path": "/tmp/mu4-known-answer-ca-ic"},
+  "instance": {"curve_id": "icv1-f2m9-t5-81e744be", "field": "GF(2^9), polynomial z^9+z+1, 0x203", "equation": "y^2+xy=x^3+1", "group_order": 508, "subgroup_order": 127, "cofactor": 4, "public_known_scalar": 3, "target": "deterministically computed by the CLI as [3]G; not a secret or challenge target", "factor_base": "legacy top factor index 0", "summands": 2},
+  "randomness": {"manifest": "seed-manifest.json", "manifest_sha256": "afbd6fe6710ee1b86312065c91a7c2f488176ca7bfe4715f713a87dae016fecb", "seed_decimal": 42, "replay": "one repeat with the identical seed, inputs, executable and limits"},
+  "run": {"backend": "local x86-64, explicitly selected by user", "workers": 1, "env": {"RAYON_NUM_THREADS": "1"}, "max_trials": 5000, "wall_timeout_seconds_each": 60, "virtual_memory_limit_kib": 4194304, "automatic_retries": 0, "command_argv": ["/tmp/mu4-known-answer-ca-ic", "run", "--json", "--degree", "9", "--curve-a", "0", "--subfield", "1", "--curve-b", "1", "--known-log", "3", "--seed", "42", "--factor-index", "0", "--summands", "2", "--max-trials", "5000", "--solver", "mu4-enumerate", "--batch", "1"]},
+  "success": "CLI status complete, result.verified true, recovered scalar 3 and no invalid or inconsistent relations; replay agrees on mathematical result, counts, and factor-base parameters. Preserve all raw outputs and nonzero exits.",
+  "stop": "Stop after one run and one same-seed replay, or on first timeout, process error, mismatched executable hash, malformed output or failed verification. No retries, scaling, paid jobs or performance inference.",
+  "comparison": "This is a functional smoke test. The baseline is the existing independently implemented affine point arithmetic used by the CLI verification; prior unit tests compare the mu4 enumerator to the affine decomposition oracle. There is no A/B timing or general performance claim.",
+  "outputs": ["r01.stdout.json", "r01.stderr.txt", "r01.exit", "r01-replay.stdout.json", "r01-replay.stderr.txt", "r01-replay.exit", "RESULT.json"],
+  "reproducibility": "Replay semantic outputs and counts, not wall-time, CPU-time, memory, or other host resource values. Same seed is a repeatability check, not an independent sample."
+}

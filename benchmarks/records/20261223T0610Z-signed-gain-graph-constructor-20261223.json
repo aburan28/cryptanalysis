@@ -1,0 +1,128 @@
+{
+  "branch": "research/prime-signed-gain-graph-constructor-20261223",
+  "closed_utc": "2026-12-23T06:16:56+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_signed_gain_graph_constructor_20261223/native/target/release/signed_gain_graph_constructor",
+        "--out",
+        "research/prime_field_signed_gain_graph_constructor_20261223/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T06:10:27+00:00",
+      "wall_s": 2.434
+    }
+  ],
+  "commit": "41e7b8250854bf93f95c1c6375aab75b70a6ada1",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T06:10:18+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0610Z-signed-gain-graph-constructor-20261223",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p20b_best_known_label_constructor_e2e_ops30",
+      "note": "Pooled Stream A+A' best known-label constructor (cubic_prony_4seed: 161,163.62 ops30; hash_pair_dict_signed_graph: 180,955.75; poly_tree_signed_graph: 22,993,206.94) vs matched W=16 cyclefree_pollard_rho 22,237.12 at p=1,048,681 (7.25x..1,034.0x slower) [pcc:unverified]",
+      "reference": 22237.12,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 161163.62
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 16,
+      "name": "p20b_poly_over_hash_pair_e2e_ops30_ratio",
+      "note": "Mean E2E ops30 ratio poly_tree_signed_graph / hash_pair_dict_signed_graph on identical signed-witness query streams at 20b (80/80 witness parity, 0 index EC additions on poly_tree) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 127.0654
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 48,
+      "name": "panel2_coord_gain_relation_imbalance_rate",
+      "note": "Fraction of 1,152 nontrivial group-relation fundamental cycles across 48 prime-order curves (12b..18b) failing Zaslavsky cycle balance across all 5 scalar-blind coordinate-only gain families (vs 0.0 imbalance and 1.0 source recall on planted scalar-difference control) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 32,
+      "name": "panel3_delta060_rewire_null_cycle_zscore",
+      "note": "Pooled z-score of elliptic m=5 3+2 MITM 2LP signed multigraph cycle rank vs 32-replicate configuration-model rewire null at supercritical delta=0.60 across 16b..22b (short-cycle z=-0.1435; natural stop delta_nat=0.0278 < 1/4 at 22b) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.3683
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "p22b_2lp_gaingraph_whole_solve_ops30",
+      "note": "Pooled 22b (p=4,195,441) 2lp_gaingraph_ic mean whole-solve ops30 (620,702.25) vs 1lp_2core_ic (555,087.88, 1.12x faster) and matched W=16 cyclefree_pollard_rho (51,456.25, 12.06x faster; forced supercritical delta>=0.60 is 4,045,729.88 = 78.62x slower) [pcc:unverified]",
+      "reference": 51456.25,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 620702.25
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 576,
+      "name": "suite_wall_clock",
+      "note": "Full deterministic Panels 1+2+3 clean-tree measurement suite wall-clock runtime (< 45 s budget) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 2.433
+    }
+  ],
+  "problem": "prime-ecdlp-signed-gain-graph-constructor",
+  "raw": [
+    {
+      "bytes": 44663,
+      "path": "research/prime_field_signed_gain_graph_constructor_20261223/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/99/99de2d31a0e51e36ccea4bac06e7ace78c759d17b97ee800c1c51d0334240d66",
+      "sha256": "99de2d31a0e51e36ccea4bac06e7ace78c759d17b97ee800c1c51d0334240d66",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_signed_gain_graph_constructor_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_signed_gain_graph_constructor_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "signed-gain-graph-constructor-20261223",
+  "status": "measured",
+  "summary": "Frozen falsifiers NOT triggered (ALL-THREE-GAIN-GRAPH-OBSTRUCTIONS-CONFIRMED): 2.433 s clean-tree run (10/10 F_{827} parity, 400/400 Panel 1 runs with 80/80 witness parity & 0 poly_tree index EC adds yet 127.07x ops30 overhead vs hash_pair_dict, >=3.41x complete-label loss vs multi-target BSGS, and 7.25x..1,034.0x E2E loss vs W=16 Pollard rho at 20b; 100.0% relation-cycle Zaslavsky imbalance & 0.0% source recall across all 5 coordinate gain families on 48 curves; elliptic 2LP cycle z=+0.3683 & short-cycle z=-0.1435 vs configuration-model rewire null, subcritical natural stop delta_nat=0.0278 < 0.25 at 22b, 1.12x slower than 1lp_2core_ic and 12.06x slower than Pollard rho) [pcc:unverified]",
+  "validation": "research/prime_field_signed_gain_graph_constructor_20261223/otto_lab/ledger.jsonl"
+}

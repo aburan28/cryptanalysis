@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#365f88"/></marker>
+    <style>
+      .title { font: 700 24px sans-serif; fill: #172033; }
+      .box { fill: #eef4fb; stroke: #54799e; stroke-width: 2; rx: 14; }
+      .control { fill: #f7f1df; stroke: #a47b24; stroke-width: 2; rx: 14; }
+      .gate { fill: #f9e9e7; stroke: #a84a42; stroke-width: 2; rx: 14; }
+      .win { fill: #e9f4e8; stroke: #4d7a4a; stroke-width: 2; rx: 14; }
+      .label { font: 600 16px sans-serif; fill: #172033; text-anchor: middle; }
+      .small { font: 13.5px sans-serif; fill: #34445a; text-anchor: middle; }
+      .arrow { stroke: #365f88; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <text x="600" y="40" class="title">Cheon screen-set study: does a smaller dependency-screen prime set cut the rational tail?</text>
+
+  <rect x="40" y="75" width="270" height="115" class="box"/>
+  <text x="175" y="106" class="label">Corpus (frozen before outcomes)</text>
+  <text x="175" y="132" class="small">tail-screen panel carried over:</text>
+  <text x="175" y="152" class="small">dev p=31, 43; held-out p=59..109,</text>
+  <text x="175" y="172" class="small">bound 8, cell domain unchanged</text>
+
+  <rect x="350" y="75" width="250" height="115" class="box"/>
+  <text x="475" y="106" class="label">Arms (only the prime set varies)</text>
+  <text x="475" y="132" class="small">A: frozen pair {1009,1013} (control)</text>
+  <text x="475" y="152" class="small">D: {1009}   E: {1013}</text>
+  <text x="475" y="172" class="small">F: {1009} + certification screen</text>
+
+  <rect x="640" y="75" width="250" height="115" class="win"/>
+  <text x="765" y="106" class="label">Dependency screen (frozen)</text>
+  <text x="765" y="132" class="small">OR of passes: a cell is rejected</text>
+  <text x="765" y="152" class="small">only when every prime fails; a</text>
+  <text x="765" y="172" class="small">rational relation passes every set</text>
+  <path d="M310 132 L350 132" class="arrow"/><path d="M600 132 L640 132" class="arrow"/>
+
+  <rect x="930" y="75" width="230" height="115" class="gate"/>
+  <text x="1045" y="106" class="label">Certification screen (frozen)</text>
+  <text x="1045" y="132" class="small">arm F composes the single prime</text>
+  <text x="1045" y="152" class="small">with the Mazur mod-prime screen</text>
+  <text x="1045" y="172" class="small">at ell_c=1009 (full stack)</text>
+  <path d="M890 132 L930 132" class="arrow"/>
+
+  <rect x="250" y="240" width="700" height="105" class="box"/>
+  <text x="600" y="270" class="label">Two theorems of the frozen screen logic (P2 is theorem-backed)</text>
+  <text x="600" y="296" class="small">subset monotonicity: for S ⊆ T, rejections(S) ⊇ rejections(T) — a smaller set rejects at least as many cells;</text>
+  <text x="600" y="316" class="small">losslessness for any set: a cell with a rational relation passes every set (bad reduction passes unconditionally).</text>
+  <text x="600" y="336" class="small">A monotonicity violation would be an implementation bug, never a mathematical result; the frozen protocol caught this direction.</text>
+  <path d="M1045 190 L1045 215 L600 215 L600 240" class="arrow"/>
+
+  <rect x="100" y="390" width="300" height="110" class="control"/>
+  <text x="250" y="423" class="label">P1 continuity + losslessness</text>
+  <text x="250" y="449" class="small">arm A equals the frozen tail-screen</text>
+  <text x="250" y="469" class="small">reference row-for-row (held-out), the</text>
+  <text x="250" y="489" class="small">frozen lifting rows (dev); D/E/F identical</text>
+  <rect x="450" y="390" width="300" height="110" class="control"/>
+  <text x="600" y="423" class="label">P2 subset monotonicity</text>
+  <text x="600" y="449" class="small">singleton rejection counts at least</text>
+  <text x="600" y="469" class="small">the pair's on every prime — recomputed</text>
+  <text x="600" y="489" class="small">independently from the raw rows</text>
+  <rect x="800" y="390" width="300" height="110" class="control"/>
+  <text x="950" y="423" class="label">P3 tail reduction per arm</text>
+  <text x="950" y="449" class="small">tail(D), tail(E) <= tail(A), strict</text>
+  <text x="950" y="469" class="small">where rejections strictly increase;</text>
+  <text x="950" y="489" class="small">tail(F) < tail(D) where the cert fired</text>
+  <path d="M600 345 L600 365 L250 365 L250 390" class="arrow"/>
+  <path d="M600 345 L600 390" class="arrow"/>
+  <path d="M600 345 L600 365 L950 365 L950 390" class="arrow"/>
+
+  <rect x="250" y="550" width="700" height="105" class="gate"/>
+  <text x="600" y="580" class="label">P4 — the full stack vs the frozen pair</text>
+  <text x="600" y="606" class="small">arm F's rational tail is strictly below arm A's on every active prime (a dependency-screen rejection</text>
+  <text x="600" y="626" class="small">by the pair or the singleton, or a certification-screen firing) and equal on primes with neither;</text>
+  <text x="600" y="646" class="small">the singleton choice {1009} vs {1013} is measured, not assumed</text>
+  <path d="M600 500 L600 550" class="arrow"/>
+
+  <rect x="150" y="700" width="900" height="70" class="box"/>
+  <text x="600" y="728" class="label">P5 targets: identical recovery sets across arms A and F; every returned candidate coordinate-checked</text>
+  <text x="600" y="752" class="small">coordinate-only contract: the solver receives p and the coordinates of G and Q, never the scalar</text>
+
+  <rect x="150" y="790" width="900" height="55" class="box"/>
+  <text x="600" y="813" class="label">Frozen gates: byte replay, validation script vs the frozen reference, [pcc:unverified] throughout</text>
+  <text x="600" y="835" class="small">charged API ops only; the screen's small-field additions and the cert screen's mod additions stay in their own counter classes; no timing claim</text>
+</svg>

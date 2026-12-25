@@ -1,0 +1,21 @@
+{
+  "experiment_id": "COMBINED-2CORE-LP1-BESTOFK-E2E-20261222",
+  "master_seed_hex": "0x20261222C04B17ED",
+  "domain_targets_hex": "0x1111222233334444",
+  "domain_ic_stream_hex": "0x5555666677778888",
+  "domain_rho_walk_hex": "0x9999AAAABBBBCCCC",
+  "domain_aa_control_hex": "0xDDDDEEEEFFFF0001",
+  "bootstrap_seed_hex": "0xB007574A20261222",
+  "bootstrap_resamples": 2000,
+  "curves": [
+    {"id": "p65537", "p": 65537, "a": 2, "b": 25, "r": 65371, "gx": 2, "gy": 13243, "fb_b": 40, "dp_bits": 4},
+    {"id": "p262147", "p": 262147, "a": 1, "b": 6, "r": 262111, "gx": 2, "gy": 4, "fb_b": 64, "dp_bits": 5},
+    {"id": "p1048583", "p": 1048583, "a": 1, "b": 104, "r": 1048601, "gx": 4, "gy": 49280, "fb_b": 102, "dp_bits": 6},
+    {"id": "p4194319", "p": 4194319, "a": 1, "b": 57, "r": 4194389, "gx": 2, "gy": 2565856, "fb_b": 161, "dp_bits": 6}
+  ],
+  "targets_per_curve": 20,
+  "lp1_mult": 4,
+  "rho_batch_w": 16,
+  "rho_r_steps": 32,
+  "inv_weights": [10, 30]
+}

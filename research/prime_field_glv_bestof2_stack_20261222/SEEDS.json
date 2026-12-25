@@ -1,0 +1,68 @@
+{
+  "experiment_id": "GLV-BESTOF2-STACK-20261222",
+  "batch_width": 16,
+  "step_table_size": 32,
+  "dp_bits": 5,
+  "max_steps_per_walk": 640,
+  "n_solves_per_cell": 200,
+  "bootstrap_resamples": 10000,
+  "streams": {
+    "A": {
+      "target_seed": 2026122201,
+      "walk_seed": 2026122211
+    },
+    "A_prime": {
+      "target_seed": 2026122202,
+      "walk_seed": 2026122212
+    }
+  },
+  "curves": [
+    {
+      "bits": 16,
+      "p": 49279,
+      "b": 3,
+      "n": 49033,
+      "gx": 1,
+      "gy": 2,
+      "omega": 43494,
+      "lambda": 9207
+    },
+    {
+      "bits": 18,
+      "p": 196771,
+      "b": 2,
+      "n": 197569,
+      "gx": 3,
+      "gy": 185102,
+      "omega": 51599,
+      "lambda": 111518
+    },
+    {
+      "bits": 20,
+      "p": 786547,
+      "b": 3,
+      "n": 787519,
+      "gx": 1,
+      "gy": 786545,
+      "omega": 400157,
+      "lambda": 665302
+    },
+    {
+      "bits": 22,
+      "p": 3145903,
+      "b": 3,
+      "n": 3144469,
+      "gx": 1,
+      "gy": 2,
+      "omega": 545872,
+      "lambda": 2615634
+    }
+  ],
+  "arms": [
+    "rho_plain_no_aut",
+    "rho_neg_only",
+    "rho_glv6_only",
+    "rho_bestof2_no_aut",
+    "rho_glv6_bestof2"
+  ]
+}

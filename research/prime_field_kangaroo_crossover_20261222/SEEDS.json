@@ -1,0 +1,23 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "KANGAROO-INTERVAL-CROSSOVER-20261222",
+  "root_seed": 2026122202,
+  "bit_sizes": [20, 22, 24],
+  "alphas": [0.50, 0.70, 0.85, 0.95, 1.00],
+  "solves_per_cell": 200,
+  "streams": [
+    {
+      "name": "A",
+      "curve_seed": 2026122210,
+      "instance_seed": 2026122211,
+      "solver_seed": 2026122212
+    },
+    {
+      "name": "A_prime",
+      "curve_seed": 2026122220,
+      "instance_seed": 2026122221,
+      "solver_seed": 2026122222
+    }
+  ],
+  "curve_selection_rule": "For each stream and bit size b in {20, 22, 24}, select a prime p in [2^b + 1, 2^b + 2^(b-2)] (offset by stream seed so A and A' use distinct primes), then scan A, B >= 1 with 4*A^3 + 27*B^2 != 0 (mod p) until #E(F_p) is prime and has bit length b (ordinary j != 0, 1728 since A, B != 0). Pick the first non-identity point G as generator."
+}

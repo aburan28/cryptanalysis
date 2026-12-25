@@ -1,0 +1,135 @@
+{
+  "branch": "research/prime-sos-survey-crt-20261221",
+  "closed_utc": "2026-12-22T05:21:11+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_sos_survey_crt_20261221/native/target/release/prime_field_sos_survey_crt",
+        "--out",
+        "research/prime_field_sos_survey_crt_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T05:15:12+00:00",
+      "wall_s": 187.943
+    }
+  ],
+  "commit": "19fe7032a215aa65f5e13c015f0c2c76d65fd04b",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T05:14:57+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0514Z-prime-sos-survey-crt",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 320,
+      "name": "min_joint_crt_over_baseline_ops_ratio",
+      "note": "Minimum charged-op ratio of simultaneous J-curve CRT Semaev over best single-curve or sequential CRT BSGS baseline across 16 cells (320/320 exact, AA drift 2.31%) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        103.0786,
+        7407.2
+      ],
+      "unit": "ratio",
+      "value": 103.0786
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 70,
+      "name": "sa_carry_level_slope",
+      "note": "Exact rational SA refutation degree OLS slope per bit across n=5..11 (R2=0.9412) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.571429
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 70,
+      "name": "sa_s3_box_level_slope",
+      "note": "Exact rational SA refutation degree OLS slope per bit on bounded-box S3 bit-planes across n=5..11 (R2=0.9901) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.942857
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 45,
+      "name": "g33_008_p347_deg4_deg6_fooled_pct",
+      "note": "15/15 UNSAT p=347 targets across 3 encodings fool exact rational SA_4/SoS_4 (coupled f3) and SA_6/SoS_6 (eliminated f4) with M_2,M_3 PSD verified by LDL^T [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "baseline": 100.0,
+      "better": "higher",
+      "n": 180,
+      "name": "sp_semaev_sat_witness_recovery_pct",
+      "note": "Backtrack-free SP decimation recovery percent on 180 planted SAT Semaev-CNF instances (1/180 vs 100% planted 3-SAT control; BP=0.0%) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 0.5556
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 694,
+      "name": "control_semantic_mismatches",
+      "note": "0 false-positive pseudoexpectations, 0 false-SAT CNF witnesses, and 320/320 + 320/320 exact CRT scalar recoveries [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "prime_sos_survey_crt",
+  "raw": [
+    {
+      "bytes": 22248,
+      "path": "research/prime_field_sos_survey_crt_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ac/ac3a7abc187bbf95d91fc017ff3d49adb12c3b2ff2db3c1d9c846e0f15509547",
+      "sha256": "ac3a7abc187bbf95d91fc017ff3d49adb12c3b2ff2db3c1d9c846e0f15509547",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_sos_survey_crt_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_sos_survey_crt_20261221/REPORT.svg",
+      "research/prime_field_sos_survey_crt_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-sos-survey-crt",
+  "status": "measured",
+  "summary": "Exact rational SA/SoS refutation degree grows linearly (0.571..0.943/bit; p=347 fooled at d=4,6), SP/BP decimation collapses on Semaev-CNF (0.56%/0.00% vs 100%/96.7% 3-SAT control), and joint J-curve CRT Semaev is 103.08x..7407.20x slower than single/sequential CRT BSGS [pcc:unverified].",
+  "validation": null
+}

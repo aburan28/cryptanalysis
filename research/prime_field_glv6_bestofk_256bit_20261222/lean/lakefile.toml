@@ -1,0 +1,5 @@
+name = "glv6_bestofk_256bit"
+defaultTargets = ["Glv6BestOfk256Bit"]
+
+[[lean_lib]]
+name = "Glv6BestOfk256Bit"

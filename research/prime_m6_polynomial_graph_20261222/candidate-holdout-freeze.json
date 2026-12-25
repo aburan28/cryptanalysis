@@ -1,0 +1,7 @@
+{
+  "schema": "polynomial-graph-holdout-freeze/v1",
+  "output_sha256": "60330516c73d0ae84de926a328cf2bc12821ff0a90dec56f290bce0901c4dfe8",
+  "source_sha256": "81acc382f23acd299e7141fe46351568d0610969136bcec42b3d44f5a0a9d879",
+  "frozen_at_utc": "2026-12-22T18:00:20Z",
+  "pre_holdout_decision_commit": "2e35abee9d"
+}
