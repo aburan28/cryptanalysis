@@ -1,0 +1,190 @@
+schema: crypto.experiment/v1
+id: EXP-LANGE-WINTERHOF-INTERP-BOUND-001
+experiment_tag: LANGE-WINTERHOF-INTERP-BOUND-20261223
+version: 1
+title: "Lange-Winterhof polynomial interpolation degree and sparsity lower bounds for prime-field ECDL/ECDH, adaptive degree-D coordinate-test bias audit (16b..22b), cold interpolation vs W=16 batched Pollard rho, and zero-dep Lean 4 formalization"
+status: frozen
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - lange-winterhof-interpolation
+  - polynomial-degree-lower-bound
+  - low-degree-algebraic-query-bound
+  - weil-equidistribution
+  - pollard-rho-comparison
+links:
+  atlas_lead: LEAD-EXO-lange-winterhof-interpolation
+  related_leads:
+    - LEAD-EXO-low-degree-algebraic-query-bound
+  protocol: research/prime_field_lange_winterhof_interp_bound_20261223/PROTOCOL.md
+  predictions: research/prime_field_lange_winterhof_interp_bound_20261223/PREDICTIONS.md
+  seeds: research/prime_field_lange_winterhof_interp_bound_20261223/SEEDS.json
+  results: research/prime_field_lange_winterhof_interp_bound_20261223/REPORT.md
+  prior_evidence:
+    - research/prime_field_lowdeg_query_lb_20261222/REPORT.md
+question:
+  summary: >-
+    Across 48 ordinary prime-order elliptic curves E/F_p (10b..16b, N = #E(F_p) prime), 22
+    exhaustive ordinary prime-order curves (16b..22b, plus 4 cofactor-2 positive controls), and 32
+    cold solver instances (12b..18b): (Q1) Do exact minimum interpolating polynomial degrees d_min(S)
+    and monomial sparsities t_min(S) for ECDL x([k]P)->k, bivariate (x,y)->k (reduced mod y^2-x^3-ax-b
+    to g_0(x)+y*g_1(x)), and ECDH x([k]P)->x([k^2]P) across omissions s in {0,1,2,4,8,floor(M/10)}
+    saturate the Lange-Winterhof lower bound >= floor((M-2s-1)/4) and match generic random-permutation
+    full degree and density with zero sparse escape? (Q2) Does any exhaustive single-point or adaptive
+    4-tuple ((a_i+b_i k)P) degree-D (D in {1,2,3,4,6,8}) Legendre or polynomial-threshold statistic on
+    ordinary prime-order curves up to 2^22 exceed the Bonferroni-adjusted Weil envelope 5.0 * D/sqrt(N),
+    excluding trivial negation symmetry? (Q3) What is the exact cold ops30 and wall-ms scaling of
+    ecdl_bivariate_interp_solver and ecdh_square_interp_solver vs bsgs_plain and W=16 Montgomery-batched
+    cyclefree_pollard_rho across 12b..18b? (Q4) Can the Lange-Winterhof duplication-shift, additive-shift,
+    bivariate reduction, ECDH degree bound, and adaptive degree-D query bounds be proved in zero-dep
+    core Lean 4 with 0 sorry?
+  questions:
+    - id: Q1
+      text: "Across 48 ordinary prime-order curves (10b..16b) and 6 omission counts s in {0,1,2,4,8,floor(M/10)}, do exact ECDL univariate, bivariate g_1, and ECDH square interpolating degrees d_min(S) saturate >= floor((M-2s-1)/4) and match generic random-permutation full degree and monomial density while planted degree-4 controls recover exact degree 4?"
+    - id: Q2
+      text: "Across 924 exhaustive degree-D (D in {1,2,3,4,6,8}) single-point and adaptive 4-tuple coordinate tests on 22 ordinary prime-order curves (16b..22b), does any statistic exceed the Bonferroni-adjusted Weil floor 5.0 * D / sqrt(N) while planted cofactor-2 and degree-D mask controls trigger > 10 sigma bias?"
+    - id: Q3
+      text: "Across 32 cold prime-order instances (12b..18b), do ecdl_bivariate_interp_solver and ecdh_square_interp_solver scale as Omega(N^2) in ops30 vs O(sqrt(N)) for bsgs_plain and W=16 Montgomery-batched cyclefree_pollard_rho with 100% verified solutions?"
+    - id: Q4
+      text: "Do >= 24 zero-dependency core Lean 4 theorems (0 sorry, standard axioms only) formally prove polynomial root-counting, Lange-Winterhof duplication-shift and additive-shift bounds, bivariate normal-form reduction, and adaptive degree-D query bounds?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "288/288 planted_lowdeg_posctrl cells recover exact d_min == 4 and t_min <= 5; 288/288 ordinary ECDL univariate, bivariate g_1, and ECDH subsets satisfy d_min >= floor((M-2s-1)/4) with median d_min/(|S|-1) >= 0.999 and t_min/|S| >= 0.99 matching rand_perm_null, and 288/288 bivariate g_0 equal constant N/2 (deg 0)."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "24/24 planted cofactor-2 and degree-D polynomial-mask positive controls exceed z > 100 and rho_Weil > 10, while 0/924 exhaustive ordinary prime-order tests across 16b..22b exceed 5.0 * D / sqrt(N)."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "32/32 instances verify 100% outputs (0 wrong answers); interpolation solvers scale with alpha in [1.90, 2.10] (Omega(N^2)) strictly losing to W=16 cyclefree_pollard_rho (alpha in [0.44, 0.56], A/A CI containing 1.00) and bsgs_plain at every rung 12b..18b."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "lean/LangeWinterhofInterpBound.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 24 proved theorems, 0 sorry, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-lange-winterhof-interp-bound-20261223
+  frozen:
+    - path: research/prime_field_lange_winterhof_interp_bound_20261223/PROTOCOL.md
+      sha256: e5e4001a419cc43ca43de89037d0201602da6fae00c37b4d530809526307291c
+    - path: research/prime_field_lange_winterhof_interp_bound_20261223/PREDICTIONS.md
+      sha256: db2d8cedf348bd8fd381ce451e4f96641a15ac59e6ce52cf9f3a3d2bc6a146e9
+    - path: research/prime_field_lange_winterhof_interp_bound_20261223/SEEDS.json
+      sha256: e00a00e04182fad998552757e105e997ec5314e3e6854b1d29677a833170a6dd
+paths:
+  root: research/prime_field_lange_winterhof_interp_bound_20261223
+  out: research/prime_field_lange_winterhof_interp_bound_20261223/results
+matrix:
+  axes:
+    panel:
+      - panel1_interp
+      - panel2_query_bias
+      - panel3_cold_solvers
+    stream: [A, A_prime]
+  id_template: "{{panel}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_lange_winterhof_interp_bound_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_lange_winterhof_interp_bound_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_lange_winterhof_interp_bound_20261223/native/target/release/lange_winterhof_interp_bound
+      - --out
+      - research/prime_field_lange_winterhof_interp_bound_20261223/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_lange_winterhof_interp_bound_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0111
+metrics:
+  - id: panel1-lw-bound-saturation-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of ordinary ECDL/ECDH curve-subset cells satisfying d_min(S) >= floor((M-2s-1)/4)."
+    primary: true
+  - id: panel1-planted-lowdeg-exact-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of planted degree-4 control cells recovering exact d_min == 4 and sparsity <= 5."
+    primary: true
+  - id: panel2-max-ordinary-weil-ratio
+    kind: derived
+    unit: ratio
+    description: "Maximum observed bias / (D / sqrt(N)) across all 924 exhaustive ordinary prime-order coordinate tests (16b..22b)."
+    primary: true
+  - id: panel2-posctrl-detection-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 24 planted cofactor-2 / degree-D mask controls exceeding z > 10 and rho_Weil > 5."
+    primary: true
+  - id: panel3-ecdl-interp-exponent-alpha
+    kind: derived
+    unit: exponent
+    description: "OLS slope d(log2 median ops30)/d(log2 N) of cold ecdl_bivariate_interp_solver across 12b..18b."
+    primary: true
+  - id: panel3-rho-w16-exponent-alpha
+    kind: derived
+    unit: exponent
+    description: "OLS slope d(log2 median ops30)/d(log2 N) of cold W=16 Montgomery-batched cyclefree_pollard_rho across 12b..18b."
+    primary: true
+outcome:
+  decision_rules:
+    - id: LANGE-WINTERHOF-AND-LOWDEG-QUERY-BARRIERS-CONFIRMED
+      about: [Q1, Q2, Q3, Q4]
+      when: "panel1_planted_exact == 1.0 AND panel1_lw_sat == 1.0 AND panel1_min_sparsity_ratio >= 0.95 AND panel2_posctrl_rate == 1.0 AND panel2_ordinary_exceed_5 == 0 AND panel3_wrong == 0 AND panel3_interp_alpha_lo > 1.75 AND panel3_rho_aa_ci_contains_1"
+      verdict: "closed_known / closed_obstructed (toy scope: Lange-Winterhof degree/sparsity lower bounds formally proved and empirically saturated across 100% of 10b..16b curves and subsets; 0/924 exhaustive 16b..22b single-point and adaptive 4-tuple degree-D statistics exceed 5.0 * D/sqrt(N); cold interpolation scales as Omega(N^2) vs O(sqrt(N)) W=16 batched Pollard rho)"
+    - id: LOW-DEGREE-OR-BIAS-ESCAPE-REOPEN
+      about: [Q1, Q2, Q3]
+      when: "panel1_lw_sat < 1.0 OR panel2_ordinary_exceed_5 > 0 OR panel3_interp_alpha_hi < 0.50"
+      verdict: "reopen_for_replication (unexpected low-degree/sparse interpolation escape or above-Weil algebraic query bias observed)"
+  invalidation:
+    - "Any miss (< 288/288) on Panel 1 planted_lowdeg_posctrl exact degree 4 and sparsity <= 5."
+    - "Any miss (< 24/24) on Panel 2 planted algebraic-bias positive controls (z > 10, rho_Weil > 5)."
+    - "Any wrong answer on Panel 3 external [k_rec]P == Q or f_ecdh(x(Q)) == x([k*]Q) verification."
+    - "cyclefree_pollard_rho_w16 / cyclefree_pollard_rho_aa 95% bootstrap ops30 ratio CI excluding 1.00."
+    - "Any sorry or non-standard axiom in lean/LangeWinterhofInterpBound.lean."
+  censoring:
+    - "100% uncensored across all 3 panels; total benchmark suite wall time < 40 s."
+reporting:
+  results_file: research/prime_field_lange_winterhof_interp_bound_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_lange_winterhof_interp_bound_20261223/results/measurements.json
+    - research/prime_field_lange_winterhof_interp_bound_20261223/REPORT.md
+    - research/prime_field_lange_winterhof_interp_bound_20261223/REPORT.svg
+    - research/prime_field_lange_winterhof_interp_bound_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
