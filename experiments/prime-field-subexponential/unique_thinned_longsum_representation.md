@@ -1652,32 +1652,76 @@ Assume `p` is odd. For one panel choose independent signs
 If `rank E_S<d`, its determinant is zero for every sign
 assignment. If `rank E_S=d`, Cauchy--Binet makes
 `f_S(sigma)=det G_sigma(S)` a nonzero multilinear polynomial
-of degree `d` in the `m` signs. A nonzero multilinear
-polynomial of degree at most `d` is nonzero on at least
-`2^(m-d)` points of the sign cube: induct on the number
-of variables, splitting into the coefficient of the last
-variable and the constant part. If the coefficient is
-nonzero, its degree is at most `d-1` and at least one
-of the two evaluations is nonzero wherever that
-coefficient is; if it is zero, both evaluations copy
-the lower-dimensional polynomial. Consequently
+of degree `d` in the `m` signs. The previous
+`2^(-d)` bound is valid but very loose. On the sign cube,
+`sigma_i^2=1`, so multiplication by the never-zero
+`prod_(i in S) sigma_i` rewrites it as
 
-`Pr_sigma(det G_sigma(S) != 0) >= 2^(-d)`
+`(prod_(i in S) sigma_i)*f_S(sigma)
+ =sum_(J subset S, |J|=m-d=g-1)
+    det(E_(S\J))^2 * prod_(j in J) sigma_j`.
 
-for every full-rank `S`, without an extension field.
-Draw `t=ceil((g+2)*2^d*log p)` independent sign panels and
+The right side is a **nonzero multilinear polynomial of
+degree `g-1`**, independent of the growing `m` in its
+degree. A nonzero multilinear polynomial of degree at
+most `h` is nonzero on at least a `2^(-h)` fraction of
+the sign cube over any field of odd characteristic.
+Induct on the number of variables: if the coefficient of
+the last variable is nonzero, it has degree at most
+`h-1`, and at least one of the two sign evaluations is
+nonzero wherever that coefficient is; if it is zero,
+both evaluations copy the lower-dimensional polynomial.
+Therefore, for every full-rank `S`, without an extension
+field,
+
+`Pr_sigma(det G_sigma(S) != 0) >= 2^(-(g-1))`.
+
+Draw `t=ceil((g+2)*2^(g-1)*log p)` independent sign panels and
 declare `S` singular only if **all** `t` determinants
 vanish. A union bound over `binom(K,m)=p^(g+o(1))`
 subsets makes the probability of any false singular
 declaration at most `p^(-2+o(1))`. Taking
-`t=ceil((2g+2)*2^d*log p)` gives the same bound
+`t=ceil((2g+2)*2^(g-1)*log p)` gives the same bound
 simultaneously over all `N=p^(g+o(1))` target classes.
-Since `d=O(log p/loglog p)`, we have
-`t*K*d^(O(1))=p^o(1)` setup and supplied-subset test
-work, including every panel. [pcc:unverified]
+The number of panels is `O_g(log p)`, and
+`t*K*d^(O(1))` setup and supplied-subset test work are
+polylogarithmic in `p` under the explicit schedule, with
+every panel charged.
+[pcc:unverified]
+
+The low-degree complement also gives a **deterministic
+prime-field panel family**. For every `J subset [K]` with
+`|J|<=g-1`, use the sign panel that is `-1` at indices in
+`J` and `+1` elsewhere. There are
+
+`t_det=sum_(j=0)^(g-1) binom(K,j)=O_g(K^(g-1))`
+
+panels, polylogarithmic in `p` for fixed genus. For a
+candidate `S`, set `x_i=(1-sigma_i)/2` for `i in S`.
+The complemented polynomial above has degree at most
+`g-1` in the Boolean `x_i`. Its coefficient at a monomial
+`x_U`, `|U|<=g-1`, is a finite difference of its values
+at `x=1_J` for `J subset U`. Thus if all panels with
+`|J|<=g-1` vanished, every coefficient would vanish,
+contradicting `rank E_S=d`. Rank-deficient subsets vanish
+in every panel. The joint test therefore classifies **all**
+subsets and target classes exactly, without random weights
+or an extension field, using `p^o(1)` charged setup and
+supplied-subset work. [pcc:unverified]
+
+This deterministic family is a poor compressed search state:
+it includes the all-plus panel and every singleton flip.
+For an implicit sum `S`, subtracting the all-plus matrix
+from singleton panel `i` gives
+`-2*1_(i in S)*e_i*e_i^T`. The evaluation row is nonzero
+because `L` is basepoint-free, so the collection explicitly
+reveals every support bit. The `O_g(log p)` random dense
+panel family above avoids this particular singleton
+readout, but neither family supplies a subset search or
+empty-case certificate. [pcc:unverified]
 
 This trades one constant-degree extension-field panel for
-`p^o(1)` binary panels over the prime field. Their states
+polylogarithmically many binary panels over the prime field. Their states
 remain additive, but the combined state has `t*D`
 prime-field coordinates. Small signs do not make the
 evaluation coordinates small integers, and a literal
@@ -1846,10 +1890,12 @@ literature-priority claims. [pcc:unverified]
    sum distribution. Bound all transform states by `p^o(1)`;
    the full transform over `F_Q^D` is too large.
 7. **Restricted-weight panel.** The signed-panel construction
-   above already gives a simultaneous classifier with binary
-   weights and `p^o(1)` panels. Find a merge rule that uses
-   that alphabet without materializing the `t*D`-coordinate
-   state; small signs alone do not control field carries.
+   above gives a simultaneous classifier with `O_g(log p)`
+   random binary panels, or a deterministic polylogarithmic
+   family that exposes the support. Find a merge rule that
+   uses the binary alphabet without materializing the full
+   `t*D`-coordinate state; small signs alone do not control
+   field carries.
 8. **Secant-geometry search.** Intersect the join of partial
    sums of evaluation functionals with `Delta=0` using an
    output-sensitive algorithm. Include empty intersections
