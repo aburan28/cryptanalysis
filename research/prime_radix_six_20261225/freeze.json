@@ -1,11 +1,12 @@
 {
+  "amendment_a1": "Before final holdouts, require all 6B factor-base points to be distinct and nonzero. Development v0 permitted O in six blocks; its outputs are discarded and rerun. Same primary gate, B, target law, families and controls.",
   "candidate": {
     "B": "least integer B with B**6 >= r",
-    "blocks": "F[j,a]=[a*B**j]G, j=0..5, a=0..B-1, including O as zero digit",
+    "blocks": "F[j,a]=[(o_j+a*B**j) mod r]G, j=0..5, a=0..B-1; choose the least positive o_j whose block is nonzero and disjoint from all earlier scalar labels",
     "cost_endpoint": "cold Fp M+S+A+I including factor-base, table, failed lookups, verification, root extraction; peak retained bytes; N_relations=1 because factor-base logs known",
     "gate": "candidate cold cost divided by rho cold cost must trend below r**(1/2) in the exponent, not just improve toy constants",
     "table": "first three radix digits, canonical scalar s in [0,B**3)",
-    "trial": "for k=0,1,...,ceil(r/B**3)-1, compare Q-[k*B**3]G with table; output s+k*B**3; verify",
+    "trial": "Let C=sum(o_j) mod r and Q'=Q-[C]G. For k=0..ceil(r/B**3)-1 compare Q'-[k*B**3]G with first-three-digit table; output (s+k*B**3+C) mod r; verify full point",
     "yield_endpoint": "exact probability B**3/r for one fixed giant-step trial over uniform subgroup target; empirical rate on frozen coordinate targets"
   },
   "controls": "same coordinate targets, cold plain and negation-aware Pollard rho with counted Fp operations; same underlying curve arithmetic; independent [d]G=Q replay",
@@ -91,9 +92,10 @@
   "python_prng": "For domain and p, random.Random(int.from_bytes(SHA256(bytes.fromhex(public_seed_hex)+b'|'+domain.encode()+b'|'+str(p).encode()).digest(),'big')); CPython 3.13 Mersenne Twister",
   "resource_cap": "5 minutes and 512 MiB per curve; timeout is censored, not mathematical failure",
   "source_sha256": {
+    "audit.py": "8f5cc177b77bd41459266f6e636fef6d52c9e0f4dabde047c921cc2b931a3d24",
     "choose_curves.py": "eecd0faeba7f79f0e65837325ab15645f4a3e735ae5e6969c3f047a82ea828b1",
     "controls.py": "5900c035636e002aa06ee91106059d1c43c09231d3bca6a9caf6e77ccdc86fa4",
-    "micro.py": "e32dec4e75b1841471b0df7ad5d886b4042b66ed82fa59da5c65d90a83442480"
+    "micro.py": "c810970de591981bf3cf1ae0c27d0062180d2b0c624d7448cf88e6a28ebbd923"
   },
   "statistics": "Exact algebraic bound is primary; toy timings are descriptive. No superiority claim, confidence interval, equivalence test, or asymptotic fit from these four small rungs. All failures retained. No censoring planned."
 }

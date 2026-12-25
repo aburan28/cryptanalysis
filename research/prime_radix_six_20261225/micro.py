@@ -93,15 +93,23 @@ def make_targets(p,a,b,n,G):
         rows.append({'Q':Q,'selection_fp_ops':op.fp()-last});last=op.fp()
     return rows,{'counts':op.snap(),'field_ops':op.fp(),'rejected':rejected}
 
-def radix_base(op,G,a,B):
-    blocks=[];step=G
+def radix_base(op,G,a,B,r):
+    blocks=[];step=G;used=set();offsets=[];offset_tests=0
     for j in range(6):
         if j:step=op.scalar(step,B,a)
-        row=[];P=None
+        stride=B**j
+        for offset in range(1,r):
+            offset_tests+=1
+            labels=[(offset+digit*stride)%r for digit in range(B)]
+            if 0 not in labels and len(set(labels))==B and not used.intersection(labels):break
+        else:raise AssertionError('no disjoint radix block offset')
+        used.update(labels);offsets.append(offset)
+        row=[];P=op.scalar(G,offset,a)
         for digit in range(B):
             row.append(P);P=op.add(P,step,a)
         blocks.append(row)
-    return blocks
+    assert len(used)==6*B
+    return blocks,offsets,offset_tests
 
 def table_build(op,G,a,B):
     table={};P=None
@@ -123,14 +131,16 @@ def retained_bytes(blocks,table):
         return v
     return size(blocks)+size(table)
 
-def query(op,G,Q,H,a,r,B,table):
-    residual=Q;lookups=0;rejected=0
+def query(op,G,Q,H,shift,shift_scalar,a,r,B,table):
+    residual=op.add(Q,neg(shift,op.p),a);lookups=0;rejected=0
     for k in range((r+B**3-1)//B**3):
         lookups+=1;s=table.get(residual)
         if s is not None:
-            d=s+k*B**3
-            if d<r and op.scalar(G,d,a)==Q:
-                return d,{'lookups':lookups,'rejected':rejected,'counts':op.snap(),'fp_ops':op.fp()}
+            dprime=s+k*B**3
+            if dprime<r:
+                d=(dprime+shift_scalar)%r
+                if op.scalar(G,d,a)==Q:
+                    return d,{'lookups':lookups,'rejected':rejected,'counts':op.snap(),'fp_ops':op.fp()}
             rejected+=1
         if k+1<(r+B**3-1)//B**3:residual=op.add(residual,neg(H,op.p),a)
     raise AssertionError('six-digit coverage failed')
@@ -143,14 +153,15 @@ def curve_run(c,n):
     target_rows,target_meta=make_targets(p,a,b,n,G)
     B=2
     while B**6<r:B+=1
-    baseop=Ops(p);blocks=radix_base(baseop,G,a,B)
+    baseop=Ops(p);blocks,offsets,offset_tests=radix_base(baseop,G,a,B,r)
     tableop=Ops(p);table,H=table_build(tableop,G,a,B)
+    shift_scalar=sum(offsets)%r;shift=tableop.scalar(G,shift_scalar,a)
     assert len(table)==B**3 and table[None]==0
     assert H==tableop.scalar(G,B**3,a)
     samples=[]
     for tr in target_rows:
         Q=tuple(tr['Q']);op=Ops(p)
-        d,meta=query(op,G,Q,H,a,r,B,table)
+        d,meta=query(op,G,Q,H,shift,shift_scalar,a,r,B,table)
         samples.append({'Q':Q,'log':d,'query':meta,'selection_fp_ops':tr['selection_fp_ops']})
     setup=genop.fp()+baseop.fp()+tableop.fp()
     trials=sum(s['query']['lookups'] for s in samples)
@@ -161,7 +172,9 @@ def curve_run(c,n):
     expected_probes=sum((d//B**3)+1 for d in range(r))/r
     memory=retained_bytes(blocks,table)
     return {'p':p,'a':a,'b':b,'r':r,'G':G,'B':B,'n':n,
-            'base_points':len(blocks)*B,'table_size':len(table),
+            'base_points':len(blocks)*B,'block_offsets':offsets,
+            'offset_candidates':offset_tests,
+            'shift_scalar':shift_scalar,'table_size':len(table),
             'p_rel_exact_uniform':p_rel,'p_rel_empirical_stopped':n/trials,
             'mean_fp_per_probe':mean_probe,'expected_probes_exact_uniform':expected_probes,
             'optimistic_gate_fp':gate,'setup_fp_ops':setup,'query_fp_ops':query_fp,
