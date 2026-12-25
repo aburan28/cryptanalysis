@@ -1,0 +1,327 @@
+{
+  "branch": "codex/prime-m6-quadratic-tree-20261222",
+  "closed_utc": "2026-12-22T15:13:00+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_quadratic_tree_20261222/audit.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T15:12:29+00:00",
+      "wall_s": 5.313
+    },
+    {
+      "argv": [
+        "sage",
+        "-python",
+        "research/prime_m6_quadratic_tree_20261222/symbolic.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T15:12:37+00:00",
+      "wall_s": 1.943
+    }
+  ],
+  "commit": "b85dfa4c05cca31c64ca0ac0e7d02c9829e95571",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T15:12:25+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1512Z-prime-m6-quadratic-tree",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "last_good_d_r4073",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "construction_fp_r4073",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 28445.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4071,
+      "name": "p_rel_r4073",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "projected_n_rows_fp_r4073",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 223856.75
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_cold_fp_r4073",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 14370.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "last_good_d_r65831",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "construction_fp_r65831",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2441073.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 65829,
+      "name": "p_rel_r65831",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "projected_n_rows_fp_r65831",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 9319651.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_cold_fp_r65831",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 62544.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "last_good_d_r131009",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "construction_fp_r131009",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2209238.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 131007,
+      "name": "p_rel_r131009",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "projected_n_rows_fp_r131009",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 9727275.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_cold_fp_r131009",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 90400.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1,
+      "name": "last_good_d_r524497",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "construction_fp_r524497",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2051152.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 524495,
+      "name": "p_rel_r524497",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9998856042478956
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "projected_n_rows_fp_r524497",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 9366771.26884409
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_cold_fp_r524497",
+      "note": "Toy component diagnostic; no candidate DLP solve or rank certificate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 73932.0
+    }
+  ],
+  "problem": "ecdlp:prime-m6-quadratic-tree-toy",
+  "raw": [
+    {
+      "bytes": 61007,
+      "path": "research/prime_m6_quadratic_tree_20261222/candidate.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8b/8bebb692bd9cde1ac4559eb190476804f1b0785bccf96c413af6b53e3f2f2e2a",
+      "sha256": "8bebb692bd9cde1ac4559eb190476804f1b0785bccf96c413af6b53e3f2f2e2a",
+      "uploaded": false
+    },
+    {
+      "bytes": 406,
+      "path": "research/prime_m6_quadratic_tree_20261222/candidate-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f5/f540cad5644aee82db26f37ad61add359b19b3cd7f1ca96cd2a73905540f0ab4",
+      "sha256": "f540cad5644aee82db26f37ad61add359b19b3cd7f1ca96cd2a73905540f0ab4",
+      "uploaded": false
+    },
+    {
+      "bytes": 6629,
+      "path": "research/prime_m6_quadratic_tree_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/37/37d07ce1f4083d24b87f7a970531cf03d706fdd889f67963cf743f2cd8228664",
+      "sha256": "37d07ce1f4083d24b87f7a970531cf03d706fdd889f67963cf743f2cd8228664",
+      "uploaded": false
+    },
+    {
+      "bytes": 708,
+      "path": "research/prime_m6_quadratic_tree_20261222/symbolic.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fa/fa0c8e1058f151885e910cb058e071c22f6d0c364996a05d2b344b3ffd74ddd0",
+      "sha256": "fa0c8e1058f151885e910cb058e071c22f6d0c364996a05d2b344b3ffd74ddd0",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_quadratic_tree_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_quadratic_tree_20261222/diagram.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-quadratic-tree",
+  "status": "measured",
+  "summary": "Frozen adaptive quadratic tree construction and signed 3+3 component screen on four ordinary toy curves; post-freeze exact support and rho controls passed, cold gate failed.",
+  "validation": "research/prime_m6_quadratic_tree_20261222/audit.json"
+}

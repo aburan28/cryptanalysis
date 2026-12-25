@@ -1,0 +1,103 @@
+{
+ "schema": "rel-leads-l1-diag/v1",
+ "what": "post-hoc, not a gate input: m = 2 isogeny t = 8 rows rerun one job at a time, 11 GiB ceiling",
+ "replay_vs_phase1_raw": {
+  "compared": 6,
+  "mismatches": []
+ },
+ "status": {
+  "raw": {
+   "status": "ok",
+   "wall_seconds": 226.499,
+   "peak_rss_gib": 2.4149,
+   "killed_by": null,
+   "memory_ceiling_gib": 11.0
+  },
+  "rrsub": {
+   "status": "ok",
+   "wall_seconds": 215.316,
+   "peak_rss_gib": 7.3056,
+   "killed_by": null,
+   "memory_ceiling_gib": 11.0
+  }
+ },
+ "rows": [
+  {
+   "target": "planted",
+   "target_index": 0,
+   "raw_max_cols": 15720,
+   "raw_timed_out": true,
+   "rrsub_max_cols": 35480,
+   "rrsub_timed_out": true,
+   "rrsub_present": true,
+   "rrsub_planted_ok": true,
+   "rrsub_solving_degree_max": 5,
+   "rrsub_n_vars": 15
+  },
+  {
+   "target": "planted",
+   "target_index": 1,
+   "raw_max_cols": 15753,
+   "raw_timed_out": true,
+   "rrsub_max_cols": 35480,
+   "rrsub_timed_out": true,
+   "rrsub_present": true,
+   "rrsub_planted_ok": true,
+   "rrsub_solving_degree_max": 5,
+   "rrsub_n_vars": 15
+  },
+  {
+   "target": "planted",
+   "target_index": 2,
+   "raw_max_cols": 15720,
+   "raw_timed_out": true,
+   "rrsub_max_cols": 35480,
+   "rrsub_timed_out": true,
+   "rrsub_present": true,
+   "rrsub_planted_ok": true,
+   "rrsub_solving_degree_max": 5,
+   "rrsub_n_vars": 15
+  },
+  {
+   "target": "random",
+   "target_index": 3,
+   "raw_max_cols": 14138,
+   "raw_timed_out": false,
+   "rrsub_max_cols": 11438,
+   "rrsub_timed_out": false,
+   "rrsub_present": true,
+   "rrsub_planted_ok": null,
+   "rrsub_solving_degree_max": 5,
+   "rrsub_n_vars": 15,
+   "raw_over_rrsub": 1.2360552544151076
+  },
+  {
+   "target": "random",
+   "target_index": 4,
+   "raw_max_cols": 14138,
+   "raw_timed_out": false,
+   "rrsub_max_cols": 11438,
+   "rrsub_timed_out": false,
+   "rrsub_present": true,
+   "rrsub_planted_ok": null,
+   "rrsub_solving_degree_max": 5,
+   "rrsub_n_vars": 15,
+   "raw_over_rrsub": 1.2360552544151076
+  },
+  {
+   "target": "random",
+   "target_index": 5,
+   "raw_max_cols": 14138,
+   "raw_timed_out": false,
+   "rrsub_max_cols": 11438,
+   "rrsub_timed_out": false,
+   "rrsub_present": true,
+   "rrsub_planted_ok": null,
+   "rrsub_solving_degree_max": 5,
+   "rrsub_n_vars": 15,
+   "raw_over_rrsub": 1.2360552544151076
+  }
+ ],
+ "completed_both": 3,
+ "raw_over_rrsub_geomean_completed": 1.2360552544151076
+}

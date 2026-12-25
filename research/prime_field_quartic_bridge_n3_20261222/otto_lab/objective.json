@@ -1,0 +1,8 @@
+{
+  "type": "objective",
+  "statement": "CianiAutQuotient.lean proves Ciani V_4 involution invariance, projective Klein-four closure, degree-2 quotient maps onto E_x and E_y, and Ciani L-polynomial slice identities in zero-dependency Lean 4 v4.34.1 with zero sorry and standard axioms only.",
+  "verifier": {
+    "kind": "certificate",
+    "checker": "verify_lean.py"
+  }
+}

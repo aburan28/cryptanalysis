@@ -1,0 +1,13 @@
+   Compiling cryptanalysis-suite v0.1.0 (/home/adamburan/work/wt-relation-local-decoder-20261223/suite)
+error[E0599]: `bool` is not an iterator
+   --> src/cryptanalysis/relation_local_decoder.rs:672:40
+    |
+672 |     let response_target = wrong_d_null.map(|_| {
+    |                                        ^^^ `bool` is not an iterator
+    |
+    = note: the following trait bounds were not satisfied:
+            `bool: Iterator`
+            which is required by `&mut bool: Iterator`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `cryptanalysis-suite` (lib test) due to 1 previous error
