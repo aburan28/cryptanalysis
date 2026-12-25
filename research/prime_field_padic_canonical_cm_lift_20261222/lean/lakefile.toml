@@ -1,6 +1,0 @@
-name = "padic_cm_lift"
-version = "0.1.0"
-defaultTargets = ["PadicCmLift"]
-
-[[lean_lib]]
-name = "PadicCmLift"
