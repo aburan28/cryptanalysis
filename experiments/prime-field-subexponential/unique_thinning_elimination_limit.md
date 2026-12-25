@@ -97,6 +97,18 @@ The panel was not retried. This is a negative operational result for
 that implementation and budget, not a lower bound on other solvers or
 an asymptotic exponent. [pcc:unverified]
 
+The [frozen F5B alternative](unique_thinning_m6_f5b_protocol.md) used
+the identical six-point signed equations and 120-second limit, changing
+only SymPy's elimination method. It also exited `124` with zero stdout
+bytes and a [stage log](unique_thinning_m6_f5b.stderr) ending after
+`equations-built`. The [status record](unique_thinning_m6_f5b.json)
+preserves the censored result. Neither method produced a basis or
+S-polynomial count on this panel. The matched failures rule out a
+simple claim that switching from this Buchberger implementation to
+this F5B implementation resolves the finite bottleneck. They do not
+rule out other algebraic algorithms or prove a growing-`m` lower
+bound. [pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json
