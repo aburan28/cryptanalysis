@@ -1,0 +1,6 @@
+7cb65f693da0f19468e620288e1ef7972a751f087dccf5324ec741cbc5c4d7f8  experiments/prime-field-auxiliary-ic/torus-partial-collisions-20261206/Cargo.lock
+e373598434e1ac6d5f4d85dd1f1a94f9d7ba5ca982e8ba0ac401354d17cefb98  experiments/prime-field-auxiliary-ic/torus-partial-collisions-20261206/Cargo.toml
+18b321c69e2bb41401d9ec801204c428f1f0298d835a6a58ba89dad22a9296c3  experiments/prime-field-auxiliary-ic/torus-partial-collisions-20261206/PROTOCOL.md
+1ce78d4d5797d483225564d609a7a48b1a255efba22c29479980942a237693c7  experiments/prime-field-auxiliary-ic/torus-partial-collisions-20261206/compare.rs
+ed4a1323cbf950d2622bc156d117770865ae31e86316313bb73456e9240798d7  experiments/prime-field-auxiliary-ic/torus-partial-collisions-20261206/seeds.csv
+b08b25d186b50302d62e08d2a310b578925c9c051e88c84504721ffce15e5972  experiments/prime-field-auxiliary-ic/torus-partial-collisions-20261206/summarize.py

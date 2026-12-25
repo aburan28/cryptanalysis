@@ -1,0 +1,205 @@
+{
+  "curve_draws": 1,
+  "group": {
+    "factorization": [
+      {
+        "e": 1,
+        "q": "3"
+      },
+      {
+        "e": 1,
+        "q": "116959"
+      }
+    ],
+    "n": "350877",
+    "n_bits": 19,
+    "order": "3157893",
+    "order_bits": 22,
+    "order_phase": {
+      "annihilation_checks": 100,
+      "columns": 100,
+      "crt_primes": 9,
+      "group_ops": 3149,
+      "minors": 3,
+      "relations": 125,
+      "seconds": 0.421771815
+    },
+    "order_source": "relation lattice: gcd of sampled minors, checked to annihilate every factor-base place (a multiple of the exponent of <FB>, not #Jac)"
+  },
+  "group_ops_total": 668,
+  "index_calculus": {
+    "group_ops": 586,
+    "matches_planted": null,
+    "recovered": "312540",
+    "verified": true,
+    "via": "pohlig-hellman"
+  },
+  "instance": {
+    "d1": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          14,
+          4,
+          97
+        ],
+        [
+          0,
+          1,
+          0,
+          25,
+          47,
+          12
+        ],
+        [
+          0,
+          0,
+          1,
+          59,
+          15,
+          12
+        ]
+      ],
+      "mumford": {
+        "u": [
+          26,
+          102,
+          15,
+          1
+        ],
+        "v": [
+          5,
+          86,
+          98
+        ]
+      }
+    },
+    "d2": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          101,
+          93,
+          83
+        ],
+        [
+          0,
+          1,
+          0,
+          43,
+          36,
+          49
+        ],
+        [
+          0,
+          0,
+          1,
+          80,
+          79,
+          4
+        ]
+      ],
+      "mumford": {
+        "u": [
+          72,
+          91,
+          95,
+          1
+        ],
+        "v": [
+          93,
+          92,
+          88
+        ]
+      }
+    },
+    "planted_k": null
+  },
+  "notes": [
+    "group order from the relation lattice: every factor-base place was checked to be killed by h, then the supplied D1 (h·D1 = 0 checked); N is the exact order of D1",
+    "Pohlig-Hellman over 2 prime power(s) of N",
+    "the relations of the order phase are not reused by the Pohlig-Hellman sub-runs; its group operations are in group.order_phase, outside group_ops_total"
+  ],
+  "operation": "hec-run",
+  "pcc": "unverified",
+  "plan": null,
+  "pohlig_hellman": {
+    "bsgs_below": 16777216,
+    "note": "x mod q^e digit by digit in the subgroup of order q; CRT over the prime powers",
+    "subproblems": [
+      {
+        "digit": "0",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 3,
+        "q": "3",
+        "q_bits": 2,
+        "seconds": 0.00038897,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "78622",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 583,
+        "q": "116959",
+        "q_bits": 17,
+        "seconds": 0.052382684,
+        "solver": "bsgs",
+        "sub_run": null
+      }
+    ]
+  },
+  "rho": null,
+  "run_seed": 9,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 0.504757332,
+  "seed": 9,
+  "shape": {
+    "base_point": {
+      "arg": "0:28",
+      "projective": [
+        0,
+        1,
+        92
+      ]
+    },
+    "curve": "9*X^4 + 78*X^3Y + 59*X^3Z + 29*X^2Y^2 + 73*X^2YZ + 97*X^2Z^2 + 20*XY^3 + 49*XY^2Z + 7*XYZ^2 + 64*XZ^3 + 96*Y^4 + 15*Y^3Z + 8*Y^2Z^2 + 43*YZ^3 + 27*Z^4 = 0 over F_103 (working model 58*X^4 + 61*X^3Y + 101*X^3Z + 61*X^2Y^2 + 61*X^2YZ + 81*X^2Z^2 + 13*XY^3 + 96*XY^2Z + 60*XYZ^2 + 15*XZ^3 + 20*Y^4 + 12*Y^3Z + 19*Y^2Z^2 + 8*YZ^3 + 9*Z^4 = 0, Z = 0 free of rational points); base point P0 = (93, 7)",
+    "deg_f": 4,
+    "equation": "F(X, Y, Z) = 0, any smooth plane quartic (15 coefficients, no hyperflex needed): genus 3, non-hyperelliptic; any characteristic",
+    "ext_degree": 1,
+    "field": "F_103",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 4,
+    "model": "plane-quartic",
+    "modulus": null,
+    "p": 103,
+    "plane_quartic": true,
+    "q": "103",
+    "source": "custom"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "b1af5d76928fd4acb651c444deeabb89f70914ed092a82d0c0436db718f64eda",
+    "git_commit": "8b88ba2eaac6f3f6171013ac708d978b178c7721",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}
