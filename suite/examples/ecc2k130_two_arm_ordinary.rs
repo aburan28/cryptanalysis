@@ -8,6 +8,7 @@ use cryptanalysis_suite::{
         binary_semaev_s6::verify_projected_five_sum_with_adjacent,
         ecc2k130_index_calculus::{curve, DEGREE},
         projected_five_union_sat::{
+            encode_projected_five_union_s3_correlated_source,
             encode_projected_five_union_s3_lazy_first_bridge,
             encode_projected_five_union_s3_lazy_three_leaf_bridge,
             encode_projected_five_union_s3_masked,
@@ -22,6 +23,7 @@ use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 
 const DOMAIN: &str = "ECC2K130-ADJ2-ORDINARY-20261225-v1:";
+const PANEL_SHA256: &str = "1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a";
 
 fn hex(value: &str) -> Result<BigUint, String> {
     BigUint::parse_bytes(value.as_bytes(), 16).ok_or_else(|| "invalid hex coordinate".into())
@@ -99,6 +101,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     if args.len() != 5
         || (args[1] != "query"
             && args[1] != "query-mixed"
+            && args[1] != "query-correlated"
             && args[1] != "query-lazy-bridge"
             && args[1] != "query-three-leaf"
             && args[1] != "query-three-leaf-telemetry"
@@ -108,9 +111,16 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             && args[1] != "query-target-root-leaf"
             && args[1] != "verify")
     {
-        return Err("usage: ecc2k130_two_arm_ordinary generate PANEL | query|query-mixed|query-lazy-bridge|query-three-leaf|query-three-leaf-telemetry|query-three-leaf-batch32|query-target-root-bridge|query-target-root-tiered|query-target-root-leaf PANEL ID RESULT | verify PANEL ID RESULT".into());
+        return Err("usage: ecc2k130_two_arm_ordinary generate PANEL | query|query-mixed|query-correlated|query-lazy-bridge|query-three-leaf|query-three-leaf-telemetry|query-three-leaf-batch32|query-target-root-bridge|query-target-root-tiered|query-target-root-leaf PANEL ID RESULT | verify PANEL ID RESULT".into());
     }
     let started = Instant::now();
+    let correlated = args[1] == "query-correlated";
+    if correlated {
+        let digest = format!("{:x}", Sha256::digest(std::fs::read(&args[2])?));
+        if digest != PANEL_SHA256 {
+            return Err("correlated query panel hash differs from frozen panel".into());
+        }
+    }
     let target = point(&selected(Path::new(&args[2]), &args[3])?)?;
     let kc = curve()?;
     if !kc.curve.is_on_curve(&target)
@@ -166,7 +176,14 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let batch32 = args[1] == "query-three-leaf-batch32" || target_root;
     let telemetry = args[1] == "query-three-leaf-telemetry" || batch32;
     let three_leaf = args[1] == "query-three-leaf" || telemetry;
-    let mut encoding = if target_root {
+    let mut encoding = if correlated {
+        encode_projected_five_union_s3_correlated_source(
+            &kc,
+            &target,
+            5,
+            [false, true, false, true, false],
+        )?
+    } else if target_root {
         encode_projected_five_union_s3_target_root_bridge(
             &kc,
             &target,
@@ -198,7 +215,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         encode_projected_five_union_s3_masked(&kc, &target, 5, [false, true, false, true, false])?
     };
     let conversion_started = Instant::now();
-    let converted = if mixed || lazy || three_leaf || target_root {
+    let converted = if correlated || mixed || lazy || three_leaf || target_root {
         Some(encoding.solver.lower_short_xors_to_cnf(4)?)
     } else {
         None
@@ -248,7 +265,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     eprintln!("id={} solver_stats={:?}", args[3], encoding.solver.stats);
     let mut report = json!({"schema":"ecc2k130.two_arm_query/v1","id":args[3],"setup_s":setup_s,"total_s":started.elapsed().as_secs_f64(),"vars":vars,"clauses":clauses,"xors":xors});
     if let Some((lowered_xors, added_clauses)) = converted {
-        report["encoding"] = json!(if leaf_filter {
+        report["encoding"] = json!(if correlated {
+            "correlated_frobenius_source_karatsuba128_mixed_xor4"
+        } else if leaf_filter {
             "target_root_leaf_rationality_tiered_three_leaf_karatsuba128_mixed_xor4_batch32"
         } else if tiered {
             "target_root_tiered_three_leaf_karatsuba128_mixed_xor4_batch32"
