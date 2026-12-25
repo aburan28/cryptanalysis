@@ -510,16 +510,32 @@ signed formulation. The open task is a `K^(O(1))*2^(O(m))` solver for
 `U_(H,C)|A` that avoids enumerating `binom(K,m)` factors or incurring
 larger intermediate elimination degree. [pcc:unverified]
 
+The full norm-factor condition has a small **equation circuit**. Because
+`U_(H,C)` is monic in `X`, polynomial long division computes
+`R_(H,C)(X)=A(X) mod U_(H,C)(X)` with `O(K*m)` additions and
+multiplications in the coefficient ring of the `m-2` chart variables.
+The `m` coefficients of `R_(H,C)` vanish exactly when `U_(H,C)|A`;
+no division by a chart-dependent leading coefficient is needed.
+This is a compact input description, not an `F_p`-point solver:
+expanding or eliminating the coefficient equations may still cost
+`p^Omega(1)`. In particular the single resultant
+`Res_X(A,U_(H,C))=0` asks only for **one** common abscissa, whereas
+the oracle needs all `m` norm roots in the sampled set. The next
+discriminating task is to bound the cost of solving this complete
+remainder circuit, without expanding its `binom(K,m)` possible
+factors. [pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
 inverter that finds representations for a non-negligible fraction of uniform
 targets on a fixed indexed base. The averaging statement above supplies a
 constant fraction of suitable random bases and target classes, but **does
-not find the unique subset**. A separate larger indexed base can generate
+not find the subset or section**. A separate larger indexed base can generate
 the near-uniform masks with known coefficient vectors used in relation
 collection. Its labels and the thinned oracle base together still have
 `p^{o(1)}` size. This only
 shows compatibility with the framework conditional on an efficient unique
-witness solver. No such solver or complete `p^{o(1)}` fixed-genus DLP
-algorithm is established. [pcc:unverified]
+witness solver or paired-fiber norm-factor solver. Neither solver nor a
+complete `p^{o(1)}` fixed-genus DLP algorithm is established.
+[pcc:unverified]
