@@ -135,6 +135,7 @@ pub mod coordinate_quotients;
 pub mod coordinate_search;
 pub mod cover_search;
 pub mod crossbred;
+pub mod cubic_fiber_cuberoot_ic;
 pub mod curve_catalog;
 pub mod degree_reduction;
 pub mod degree_reduction_anf;
