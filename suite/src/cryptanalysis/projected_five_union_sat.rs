@@ -667,7 +667,7 @@ impl ProjectedFiveUnionEncoding {
                 }
             }
         }
-        drop(theory);
+        let _ = theory;
         Ok((outcome, stats))
     }
 
@@ -827,7 +827,7 @@ impl ProjectedFiveUnionEncoding {
                 }
             }
         }
-        drop(theory);
+        let _ = theory;
         Ok((outcome, stats))
     }
 }
