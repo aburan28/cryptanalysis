@@ -1,0 +1,58 @@
+{
+  "experiment_id": "PRIME-RHO-WALK-TRIPLE-20261225",
+  "frozen_date": "2026-12-25",
+  "curve_selection_seed": 2026122500,
+  "panel1_best_of_k": {
+    "seed": 2026122501,
+    "bit_sizes": [16, 18, 20, 22, 24],
+    "k_values": [1, 2, 4, 8],
+    "batch_widths": [1, 16, 64],
+    "branches": 256,
+    "solves_per_bit": {
+      "16": 48,
+      "18": 48,
+      "20": 32,
+      "22": 24,
+      "24": 16
+    },
+    "timing_steps_per_cell": 131072,
+    "random_map_n": 65536,
+    "random_map_replicates": 8
+  },
+  "panel2_correlated_walks": {
+    "seed": 2026122502,
+    "aa_seed": 2026122592,
+    "bit_sizes": [18, 20, 22, 24],
+    "batch_width": 16,
+    "branches": 64,
+    "epoch_length": 64,
+    "solves_per_bit": {
+      "18": 32,
+      "20": 24,
+      "22": 16,
+      "24": 12
+    },
+    "max_steps_multiplier": 40
+  },
+  "panel3_pool_class_quotient": {
+    "seed": 2026122503,
+    "branches": 64,
+    "trap_audit_bit_sizes": [24, 26, 28],
+    "trap_audit_dp_bits": [10, 11, 12, 13],
+    "trap_audit_starts_per_dp": {
+      "10": 3000,
+      "11": 1500,
+      "12": 1000,
+      "13": 500
+    },
+    "trap_ring_len": 16,
+    "e2e_bit_sizes": [20, 22, 24, 26, 28],
+    "e2e_solves_per_bit": {
+      "20": 120,
+      "22": 80,
+      "24": 60,
+      "26": 40,
+      "28": 20
+    }
+  }
+}
