@@ -1,7 +1,0 @@
-# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
-!.artifacts.json
-/benchrec-gate.log
-/ledger-internal.log
-/ledger-prefix.log
-/pcc-canary.log
-# <<< artifacts
