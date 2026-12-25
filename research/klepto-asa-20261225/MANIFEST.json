@@ -1,7 +1,7 @@
 {
   "schema": "synthetic-asa-study-v1",
   "study_id": "klepto-asa-20261225",
-  "protocol_revision": 1,
+  "protocol_revision": 2,
   "secret_seed_sha256": "1aa927d96f7bcee622cf97d31ec17949a20e8bd38c34018541dde1e7a900af17",
   "secret_seed_width_bytes": 32,
   "secret_seed_custody": "Withheld outside the repository until output-root freeze; revealed only for synthetic replay",
@@ -9,6 +9,8 @@
   "byte_order": "big-endian for scalar and signature values",
   "python_version": "3.13.1",
   "cryptography_version": "48.0.0",
+  "scipy_version": "1.15.3",
+  "numpy_version": "2.4.0",
   "curve_arms": ["secp256k1", "P-256"],
   "signatures_per_curve": 150,
   "equations_per_signature": 2,
