@@ -1,0 +1,121 @@
+{
+  "branch": "research/prime-threeway-20261220",
+  "closed_utc": "2026-12-21T00:00:28+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_threeway_20261220/native/target/release/threeway",
+        "--output",
+        "research/prime_field_threeway_20261220/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-20T23:57:24+00:00",
+      "wall_s": 1.499
+    }
+  ],
+  "commit": "b1be5828b6d427bd8ed27bc32044877587be3717",
+  "commit_dirty": false,
+  "created_utc": "2026-12-20T23:57:24+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_threeway_20261220"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261220T2357Z-prime-threeway-r1",
+  "metrics": [
+    {
+      "baseline": 34952.99,
+      "better": "lower",
+      "n": 100,
+      "name": "family1_structural_cold_ops_per_target",
+      "note": "Mean cold field_ops/target for Family 1 structural qq-horner-pseudogcd (B=12, m=4) vs Family 3 generic non-IC k-SUM baseline (319.21x) and matched plain Teske-Brent Pollard rho [pcc:unverified]",
+      "reference": 19489.85,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 11157174.74
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 100,
+      "name": "family3_generic_ksum_cold_ops_per_target",
+      "note": "Mean cold field_ops/target for Family 3 generic non-IC k-SUM/MITM pair table (B=12, m=4); non-IC reference only [pcc:unverified]",
+      "reference": 19489.85,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 34952.99
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 10,
+      "name": "f1_over_f3_cold_ratio",
+      "note": "Mean ratio of Family 1 structural cold ops to Family 3 generic non-IC k-SUM cold ops (10/10 curves) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 319.2051
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 10,
+      "name": "family2_descent_eligible_count",
+      "note": "Family 2 weak-class/descent/cover eligibility count on 10 ordinary prime-order curves (0/10) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 100,
+      "name": "rho_plain_brent_ops_per_target",
+      "note": "Matched plain Teske-Brent Pollard rho (20-partition additive walk, no negation) end-to-end full DLP field_ops/target (755.9 steps, 100/100 verified) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 19489.85
+    }
+  ],
+  "problem": "ic:prime-threeway",
+  "raw": [
+    {
+      "bytes": 28977,
+      "path": "research/prime_field_threeway_20261220/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/40/4044076472dbdb7edbbe2dc7bb2dd56d7ee389fe2d42afce0d99ae6822fb2429",
+      "sha256": "4044076472dbdb7edbbe2dc7bb2dd56d7ee389fe2d42afce0d99ae6822fb2429",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_threeway_20261220/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_threeway_20261220/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-threeway-r1",
+  "status": "measured",
+  "summary": "THREEWAY head-to-head charged comparison on 10 frozen ordinary prime-order curves (p in {100003,131071,262147}, B=12, m=4): P1-P4 confirmed, falsifier did not fire; generic non-IC k-SUM 319.21x cheaper per relation than structural qq-horner-pseudogcd (10/10), descent eligible 0/10, plain Teske-Brent Pollard rho beats all decomposition arms end-to-end (23.27x vs F3 E2E, 7433.46x vs F1 E2E, 10/10), 0 witness failures, 1.000000 A/A parity [pcc:unverified]",
+  "validation": null
+}

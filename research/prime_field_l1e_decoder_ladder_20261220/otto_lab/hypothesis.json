@@ -1,0 +1,170 @@
+{
+  "type": "hypothesis",
+  "title": "L1E decoder ladder at p=16411, m=3: pair-table MITM reduces per-attempt ops over direct enumeration while NTT convolution and split-graph S_3 Horner exceed direct enumeration in field ops",
+  "claim": "At operational arity m = 3 on the ordinary prime-order curve over F_16411 (B = 25), pair_mitm reduces amortized per-attempt group ops by >= 80% relative to direct_enum (while still exceeding T_bench = r^(1/6)/6 by > 10x), whereas oracle-ceiling ntt_conv and coordinate-accessible split_horner both require >= 50% more amortized field ops than direct_enum.",
+  "mechanism": "direct_enum performs B + B^2 group ops; pair_mitm amortizes B^2 setup over B targets plus B online ops (= 2B, ~92% reduction); ntt_conv amortizes O(r log r) NTT butterflies over B targets (~O(B^2 log B) field ops); split_horner evaluates B(B-1)/2 quadratics at B shifts (~O(B^3) field ops).",
+  "novelty_status": "known",
+  "prior_art": "Standard k-SUM / MITM / FFT convolution / Semaev S_3 complexity bounds; this experiment measures exact counted ops on identical prime-order elliptic-curve instances.",
+  "arms": {
+    "direct_enum": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "direct_enum"
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Coordinate-accessible direct enumeration O(B^2) baseline"
+    },
+    "aa_direct_enum": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "aa_direct_enum"
+      ],
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "description": "Negative A/A control: direct_enum on disjoint seeds"
+    },
+    "pair_mitm": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "pair_mitm"
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Coordinate-accessible pair-table MITM O(B) amortized"
+    },
+    "ntt_conv": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "ntt_conv"
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Oracle-ceiling NTT cyclic-convolution over Z/rZ amortized over B targets"
+    },
+    "split_horner": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "split_horner"
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Coordinate-accessible algebraic split-graph m = 3 Semaev S_3 Horner"
+    }
+  },
+  "baseline": "direct_enum",
+  "predictions": [
+    {
+      "metric": "amortized_ops",
+      "arm": "pair_mitm",
+      "relative_to": "direct_enum",
+      "direction": "decrease",
+      "minimum_effect_ppm": 800000,
+      "kill_below_ppm": 500000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "field_ops",
+      "arm": "ntt_conv",
+      "relative_to": "direct_enum",
+      "direction": "increase",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 100000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "field_ops",
+      "arm": "split_horner",
+      "relative_to": "direct_enum",
+      "direction": "increase",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 100000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "amortized_ops",
+      "arm": "aa_direct_enum",
+      "relative_to": "direct_enum",
+      "max_abs_effect_ppm": 50000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "ntt_conv uses oracle discrete logs log_G(V) and log_G(T), so it is an oracle-ceiling upper-bound control, not a coordinate-accessible ECDLP decoder.",
+    "Amortization divides one-time setup cost by B targets (the minimum relation count in index calculus)."
+  ],
+  "falsification_criterion": "Refuted if pair_mitm fails to reduce amortized_ops by >= 50%, or if ntt_conv or split_horner fails to exceed direct_enum field_ops by >= 10%.",
+  "interpretation_limits": "Toy prime p = 16411, m = 3 exact counted operations only; full multi-prime scaling across p in {1031..131071} and m in {3, 4} is recorded in results-summary.json.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any statement about curves of cryptographic size",
+      "any sub-rho ECDLP claim"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 30,
+    "max_runs": 100
+  },
+  "code": {
+    "run_arm.py": "82b2d7d8ad9ba7effa38a7c9c00b78b22316f9a1fe838a78dd56e9faec1aef58"
+  }
+}

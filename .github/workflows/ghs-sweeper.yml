@@ -1,0 +1,51 @@
+name: Rust GHS sweeper
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/ghs-sweeper/**'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/ghs-sweeper/**'
+      - '.github/workflows/ghs-sweeper.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Pull store data this workflow reads (tools/artifacts)
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.ARTIFACTS_AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.ARTIFACTS_AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ vars.ARTIFACTS_AWS_REGION || 'us-west-2' }}
+        run: python3 tools/artifacts/artifacts.py pull --jobs 16 experiments/ghs-sweeper
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt,clippy
+      - name: Pin RUSTUP_TOOLCHAIN for later steps
+        run: |
+          echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
+      - name: Formatting
+        run: cargo fmt --manifest-path experiments/ghs-sweeper/Cargo.toml -- --check
+      - name: Clippy
+        run: cargo clippy --locked --manifest-path experiments/ghs-sweeper/Cargo.toml --all-targets -- -D warnings
+      - name: Fixed census, checkpoint and published-parameter regression tests
+        run: cargo test --release --locked --manifest-path experiments/ghs-sweeper/Cargo.toml --all-targets -- --test-threads=2
