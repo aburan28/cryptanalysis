@@ -263,6 +263,41 @@ arithmetic. Combined with the pooling reduction, it also excludes a
 group-only decision procedure with `p^{o(1)}` work and promised-input
 error `o(1/(m log B))` at the matched `q theta` density. [pcc:unverified]
 
+### Weighted counting and a Fourier-sampling limit
+
+For a fixed kept base, let `f(Z)` count its `m`-subsets summing to `Z`.
+The multivariate count
+
+`F_T(w_1,...,w_K) = sum_(A: |A|=m, sum A=T) prod_(i in A) w_i`
+
+would extract a unique witness directly: if `f(T)=1`, then
+`partial F_T/partial w_i` at the all-one vector is `1` exactly for its
+indices. A straight-line circuit of size `s` for this full weighted
+polynomial would give all these derivatives with `O(s)` reverse-mode
+arithmetic. The existence of a `p^{o(1)}` circuit is the missing step;
+the identity alone is not a counting algorithm. [pcc:unverified]
+
+A direct character estimator does not provide such a circuit. For a
+character `chi` of `J`, the Fourier coefficient of `f` is the degree-`m`
+coefficient of `prod_i(1+u chi(P_i-P_0))`. If `chi` is uniform in the
+character group, `Y=conj(chi(T)) hat(f)(chi)` has mean `f(T)`, but
+orthogonality gives the exact variance
+
+`E|Y-f(T)|^2 = sum_Z f(Z)^2 - f(T)^2`.
+
+At the thinning scale above, `sum_Z f(Z)=binom(K,m)=(1/2+o(1))N`
+on typical bases. On a unique target, `f(T)=1`, and `f(Z)^2>=f(Z)`;
+the variance is therefore at least `(1/2+o(1))N-1`. Even if the
+trivial-character contribution is computed separately, sampling a
+uniform nontrivial character leaves variance of order `N`: Parseval
+gives `N sum_Z f(Z)^2-(sum_Z f(Z))^2 >= (1/4+o(1))N^2` for its total
+nontrivial squared Fourier mass. Thus ordinary independent-character
+averaging needs order `N` samples for bounded variance. Evaluating a
+nontrivial character on a prime-order `J` is itself a discrete-logarithm
+task when its root-of-unity value is represented explicitly. These are
+limits of this estimator, not circuit or coordinate-aware lower bounds.
+[pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
