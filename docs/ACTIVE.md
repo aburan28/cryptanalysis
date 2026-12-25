@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Test a fixed-slope secant-pair pencil as a six-summand prefilter on ordinary prime-field curves (Codex, started and completed 2026-12-25, branch codex/prime-slope-pencil-20261225, PR #3449, conductor T-14190; scoped negative $\Omega(r^{7/12})$ for the explicit table selector, `research/prime_slope_pencil_20261225/REPORT.md`) [pcc:unverified]
 - [x] Test reciprocal-x paired factor bases for explicit six-summand relation generation on ordinary prime-field curves (Codex, started and completed 2026-12-25, branch codex/prime-reciprocal-pair-20261225, PR #3448; scoped negative: $\Omega(r^{5/6})$ fixed-scan query work, `research/prime_reciprocal_pair_20261225/REPORT.md`) [pcc:unverified]
 - [x] Screen Riemann-Roch interpolation prior art, then test an explicit scalar-radix six-summand decomposition (Codex, started and completed 2026-12-25, branch codex/prime-rr-interpolation-20261225, PR #3446; scoped negative: $\Theta(r^{1/2})$ cold time and space, `research/prime_radix_six_20261225/REPORT.md`) [pcc:unverified]
 - [x] Test multiplicative-subgroup x-coordinate bases for full-point triple-key compression: scoped negative, explicit Ω(r^1/2) cold setup and Ω(r^2/3) fixed-scan B-row work, 96 same-target cold rho logs, five GCS raw objects in `research/prime_multsubgroup_triples_20261225/` (GPT-6 Codex, started and completed 2026-12-25, branch codex/prime-multsubgroup-triples-20261225, PR #3445) [pcc:unverified]

@@ -1,0 +1,7 @@
+# Persistent negative result: SPP-20261225
+
+**Scope:** The fixed-slope secant-pair prefilter, $L=\min(p-1,8B^2)$ with $B=\Theta(r^{1/6})$, and the explicit complete pair-table plus residual-scan six-distinct-point selector. This mechanism fails the strictly below-$r^{1/2}$ cold microgate. [pcc:unverified]
+
+**Exact asymptotic failure term:** With $K$ retained pair atoms and $U=\Theta(r)$ eligible coordinate targets, $p_{\rm rel}\le\binom K3/U$. For $K=o(r^{1/3})$, the selector's optimistic $B$ useful rows cost $\Omega(K^2+B r/K^2)=\Omega(r^{7/12})$ at the optimum $K=\Theta(r^{7/24})$. For $K=\Omega(r^{1/3})$, the complete table alone costs $\Omega(r^{2/3})$. Randomly selected slope masks of size $L=8B^2$ yield $\mathbb E K=\binom B2 L/p=\Theta(r^{-1/3})$ for $p\asymp r$, so their asymptotic probability of retaining any atom tends to zero. The deterministic interval's atom count has no proved analogous bound. All omitted LA, descent and verification costs are nonnegative. [pcc:unverified]
+
+**Evidence:** `REPORT.md`, `freeze.json`, `curves.json`, `ARTIFACTS.md`, and `audit.py`. Four toy ordinary prime-order curves and 128 held-out cold matched rho logs. No end-to-end candidate log recovery, certified useful matrix rank, or general selector impossibility is claimed. Do not repeat this slope-mask/table route as a new cube-root lead without a different explicit algebraic query routine that removes the $K$-probe miss cost and cold $K^2$ table cost. [pcc:unverified]
