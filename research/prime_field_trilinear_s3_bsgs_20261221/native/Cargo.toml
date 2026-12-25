@@ -1,0 +1,6 @@
+[package]
+name = "trilinear-s3-bsgs"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

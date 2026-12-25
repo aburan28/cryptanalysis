@@ -1,0 +1,126 @@
+{
+  "branch": "research/bin-c2pnb-gaudry-n4-20261225",
+  "closed_utc": "2026-12-25T16:52:22+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/bin_c2pnb_gaudry_n4_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/bin_c2pnb_gaudry_n4_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T16:49:47+00:00",
+      "wall_s": 6.969
+    }
+  ],
+  "commit": "38ccb659bd58e75c9b9890e76de685c39a3476d2",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T16:49:46+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/bin_c2pnb_gaudry_n4_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1649Z-bin-c2pnb-gaudry-n4",
+  "metrics": [
+    {
+      "baseline": 27.0,
+      "better": "lower",
+      "n": null,
+      "name": "ctrial_304_frob_sparse",
+      "note": "Frobenius-square-reduced D_red=512 Sparse-FGLM extrapolated c_trial at c2pnb304w1 (gate <= 27.0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        22.5268,
+        22.5466
+      ],
+      "unit": "log2_gae",
+      "value": 22.5376
+    },
+    {
+      "baseline": 27.0,
+      "better": "lower",
+      "n": null,
+      "name": "ctrial_304_unreduced_dense",
+      "note": "Unreduced D=4096 Dense FGLM extrapolated c_trial at c2pnb304w1 (fails > 27.0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 32.392
+    },
+    {
+      "baseline": 0.0,
+      "better": "higher",
+      "n": null,
+      "name": "m1_mesh_a_304_margin",
+      "note": "M1 mesh-a margin at c2pnb304w1 under Frobenius-reduced D_red=512 Sparse-FGLM",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 6.0059
+    },
+    {
+      "baseline": 0.0,
+      "better": "higher",
+      "n": null,
+      "name": "m2_txm_p0_max_margin",
+      "note": "Best M2 TxM-p0 margin across all 5 c2pnb rows vs vOW 6nW (dominated on all 5)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": -29.5363
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6,
+      "name": "dlp_recovery_rate",
+      "note": "End-to-end synthetic toy DLP recovery rate at k=5 and k=7 vs matched quotiented Pollard rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    }
+  ],
+  "problem": "ecdlp-binary-c2pnb",
+  "raw": [
+    {
+      "bytes": 22987,
+      "path": "research/bin_c2pnb_gaudry_n4_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/08/08842396928e1f18455fcd8f69f217524597ed997d836aa7cec328ff7a410034",
+      "sha256": "08842396928e1f18455fcd8f69f217524597ed997d836aa7cec328ff7a410034",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_c2pnb_gaudry_n4_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/bin_c2pnb_gaudry_n4_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-c2pnb-gaudry-n4",
+  "status": "measured",
+  "summary": "Resolved LEAD-ICB-composite-degree-c2pnb: Frobenius-square reduction (D=4096->512, 100% msolve 0.11.0 agreement) yields c_trial(304w1)=2^22.54 [22.53,22.55] <= 2^27 keeping M1 mesh-a alive (+6.01b at 304w1, +4.15b at 368w1), while M2 TxM-p0 (-29.54b max) & MM-1 (-4.05b max) remain dominated on all 5 rows; c2tnb has 0 subfields; transfers_to_prime_field_fp=false; 6/6 toy DLP; 32 zero-sorry Lean 4 theorems [pcc:unverified]",
+  "validation": null
+}

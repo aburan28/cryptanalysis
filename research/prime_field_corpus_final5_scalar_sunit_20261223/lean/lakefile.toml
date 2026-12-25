@@ -1,0 +1,5 @@
+name = "CorpusFinal5ScalarSunit"
+defaultTargets = ["CorpusFinal5ScalarSunit"]
+
+[[lean_lib]]
+name = "CorpusFinal5ScalarSunit"

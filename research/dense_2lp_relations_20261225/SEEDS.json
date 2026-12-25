@@ -1,0 +1,37 @@
+{
+  "schema": "dense-2lp-relations-seeds/v1",
+  "study": "DENSE-2LP-RELATIONS-20261225",
+  "master_seed": "0x64656e73652d326c",
+  "seed_width_bits": 64,
+  "generator": {
+    "instances": "residual_walk::generate_instance existing StdRng implementation; planted scalar held by evaluator",
+    "walks_and_nulls": "SplitMix64, unsigned 64-bit wrapping, output z^(z>>31) after the standard two xor/multiply rounds"
+  },
+  "bits": [12, 14, 16, 18],
+  "curve_seeds": [11, 23, 37],
+  "beta": 0.3333333333333333,
+  "pool_epsilon": 0.1,
+  "arms": ["pair", "1lp", "dense2lp"],
+  "streams": {
+    "pair_target_walk": "0x70616972",
+    "1lp_walk": "0x706f6f6c",
+    "dense2lp_walk": "0x64656e7365",
+    "dense2lp_rewire": "0x726577697265",
+    "dense2lp_erdos_renyi": "0x6572646f73",
+    "mutation_control": "0x6d7574617465"
+  },
+  "child_derivation": "initial SplitMix64 state = 0x64656e73652d326c XOR stream_tag XOR curve_seed XOR (bits<<32); no worker or schedule identity enters a stream",
+  "null_replicates": {
+    "degree_preserving_rewire": 32,
+    "erdos_renyi": 32,
+    "swaps_per_replicate": "max(1, 4*unique_edges)"
+  },
+  "inversion_weight": 16,
+  "inversion_sensitivity": [0, 32],
+  "repeatability": "one identical rerun; mathematical and replay JSON byte equality; not an independent replicate",
+  "caps": {
+    "complete_work": 100000000,
+    "memory_gib": 2,
+    "cpu_seconds": 120
+  }
+}

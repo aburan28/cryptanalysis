@@ -1,0 +1,11 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "1e9dadba26dc4223ab5b313b0d9db795ab211f7979ee586ccc65e3a15a0aaca6",
+  "lean_file": "BggTropicalBsgEnergy.lean",
+  "lean_sha256": "e79f447c2ae686d81b960d4d901404f733528d391eb891c33c674905340fbb2c",
+  "panel1_curves": 32,
+  "panel2_cells": 27,
+  "panel3_curves": 48,
+  "lean_theorems": 52,
+  "falsifier_triggered": false
+}

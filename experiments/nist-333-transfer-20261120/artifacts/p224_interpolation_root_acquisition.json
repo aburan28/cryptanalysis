@@ -1,0 +1,153 @@
+{
+  "all_systems_solved": true,
+  "artifacts": [
+    {
+      "divisor_orbit_count": 2,
+      "name": "R",
+      "path": "p224_interpolation_root_r.json",
+      "role": "training",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 1,
+      "sha256": "a5a81d7b452ff347437c554d5cf58794999acda259f0d3596ce3c5a6dd21d1ee"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "P_plus_R",
+      "path": "p224_interpolation_root_p_plus_r.json",
+      "role": "training",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 2,
+      "sha256": "0433d6050046f12b5f5001fa1aacf41ea46034f78218e03f83f820fbfc7f9af9"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "Q_plus_R",
+      "path": "p224_interpolation_root_q_plus_r.json",
+      "role": "training",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 3,
+      "sha256": "fae1f5088af4fc440830431d5f339a8bbe27db488ca302bdecc96eccbef7d8e9"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "two_R",
+      "path": "p224_interpolation_root_two_r.json",
+      "role": "training",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 3,
+      "sha256": "a0824c33ae11a905443c82cc5be804bbbf6ff5664eebd699f1da671375d1649c"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "P_plus_Q_plus_R",
+      "path": "p224_interpolation_root_p_plus_q_plus_r.json",
+      "role": "training",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 3,
+      "sha256": "9cc932c5570fc6a579d520d1f4e0a327ae05ba9955409b0ceb5c4b169725d323"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "two_Q",
+      "path": "p224_interpolation_root_two_q.json",
+      "role": "training",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 3,
+      "sha256": "7d4121461c2d22e3a6707f826503a02ac3dc06b1d220c8b4c5b92ce055f2acee"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "P_plus_two_Q",
+      "path": "p224_interpolation_root_p_plus_two_q.json",
+      "role": "training",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 2,
+      "sha256": "b41fcb39e4ac7df7c3b98596550e35b4d3f8cb1d37230b95b8b02e2fa3a25b48"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "two_P_plus_Q",
+      "path": "p224_interpolation_root_two_p_plus_q.json",
+      "role": "training",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 2,
+      "sha256": "8686a3821b48cb1232fcfc25ecf2ba02d801555488025060c1284f44b7f97236"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "three_P",
+      "path": "p224_interpolation_root_three_p.json",
+      "role": "training",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 3,
+      "sha256": "fb975996e2d781c075ccbd5f101e35d976ffa8fbce6f5a0fefe4b07f20970bfd"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "two_P_plus_R",
+      "path": "p224_interpolation_root_two_p_plus_r.json",
+      "role": "heldout",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 2,
+      "sha256": "870323269387d533c2d218f505a7fa78b2edbabefc36cdb074adae99aa89966b"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "P_plus_two_R",
+      "path": "p224_interpolation_root_p_plus_two_r.json",
+      "role": "heldout",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 3,
+      "sha256": "ce207b619e89126ae22ec3d2f114d176bfac79f3f0573e8cc351be368193da8a"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "two_Q_plus_R",
+      "path": "p224_interpolation_root_two_q_plus_r.json",
+      "role": "heldout",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 2,
+      "sha256": "7781931076181ca3c6505ac9c0459631d25e7f676f02645487253073c4bf316f"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "P_plus_Q_plus_two_R",
+      "path": "p224_interpolation_root_p_plus_q_plus_two_r.json",
+      "role": "heldout",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 3,
+      "sha256": "01a122c53a90932778d5246e59b8ec02d6ca22e1ade61b994e6a33d845540edd"
+    }
+  ],
+  "checks": {
+    "all_156_destination_kummer_images_reencoded": true,
+    "all_156_good_images_reencoded": true,
+    "all_156_roots_descend_to_fp6_divisors": true,
+    "all_156_roots_pass_curve_incidence": true,
+    "all_156_roots_replay_original_equations": true,
+    "all_thirteen_systems_have_complete_bases_and_roots": true,
+    "heldout_roles_remain_frozen": true,
+    "two_six_permutation_orbits_per_fixture": true
+  },
+  "curve": "P-224",
+  "divisor_sign_candidate_count": 26,
+  "format": "nist-p224-interpolation-root-acquisition-v1",
+  "heldout_fixture_count": 4,
+  "input_sha256": {
+    "INTERPOLATION_FIXTURE_PROTOCOL.md": "88feb36c4bf78014d63a5b14b9b1e09688c8bd9748ceab705a05e02934cc9af6",
+    "p224_interpolation_source_fixtures.json": "8d87ac16a0f1af293acc193ab5e58c372ab3ee96fdb59897957497b185aa7326",
+    "p224_interpolation_tian_systems.json": "e90ebfe65e4d00e5ddddb60f1c03cc15c6d1ef885f33981a73702bb5fdab184c"
+  },
+  "new_training_fixture_count": 9,
+  "root_field_degree_histogram": {
+    "1": 1,
+    "2": 5,
+    "3": 7
+  },
+  "scope": "complete exact root acquisition for nine new training and four held-out fixtures; destination sign orientation, interpolation, exceptional charts, transpose, composition, DLP reduction, and speed claims remain open",
+  "signed_destination_fixtures_oriented": false,
+  "standing": "producer-unverified",
+  "two_sign_candidates_acquired_per_fixture": true,
+  "verified_root_count": 156,
+  "weight_three_interpolation_verified": false
+}

@@ -1,0 +1,130 @@
+schema: crypto.experiment/v1
+id: EXP-ICPERF-WRITABILITY-001
+version: 1
+title: Chained S_3 ANF writability, Frobenius-even invariance, and memory-charged Block-Wiedemann crossover across n in {113..571}
+status: draft
+owner: adamburan
+created: 2026-12-25
+tags: [icperf, binary, semaev, chained-s3, anf, frobenius, block-wiedemann, memory-charged]
+links:
+  protocol: research/bin_icperf_writability_20261225/PROTOCOL.md
+  results: research/bin_icperf_writability_20261225/REPORT.md
+
+question:
+  summary: >-
+    Resolve LEAD-ICP-icperf-writability-boundary (EV-ICPERF-784b25, H-ICPERF-7d24fd,
+    H-ICPERF-23397f, H-ICPERF-d9daf6): verify exact chained S_3 vs unchained S_{m+1}
+    Weil-descended Boolean ANF monomial counts on live prime-degree binary fields
+    n in {13,17,23,29,37,43}, test Frobenius-even squaring compression (u_i = e_i^2)
+    on Boolean ANF vs a non-Boolean #3482 positive control, and price written ANF plus
+    Macaulay/Block-Wiedemann solving across n in {113,127,131,163,233,283,409,571}
+    under M0 (time-only), M1 (2D mesh AT), and M2 (TxM memory-charged) metrics
+    [pcc:unverified].
+  questions:
+    - {id: Q1, text: "Does live zero-dep Rust chained S_3 ANF construction match closed-form combinatorial monomial counts with 0 discrepancy across n in {13..43} and m in {3..6} [pcc:unverified]?"}
+    - {id: Q2, text: "Does Frobenius-even squaring (u_i = e_i^2) compress prime-degree binary Boolean ANF degree or monomial count, or is it strictly invariant due to x^2 = x in F_2 [pcc:unverified]?"}
+    - {id: Q3, text: "Does chained S_3 at m = 5, 6 fit under the rho budget once Macaulay/Block-Wiedemann solving and memory (M0, M1, M2) are charged across n in {113..571} [pcc:unverified]?"}
+    - {id: Q4, text: "Where does the exact crossover n* sit for unchained S_{m+1} vs chained S_3 under M0, M1, and M2, and does any result transfer to prime fields F_p [pcc:unverified]?"}
+  predictions:
+    - {id: P1, about: [Q1], text: "Live chained S_3 distinct monomial counts match closed-form M_chain(m,n,l;c_hit) with 0/144 discrepancies and unchained S_{m+1} matches Boolean degree m*min(m-1,l) on 100% of cells [pcc:unverified].", confidence: 0.99}
+    - {id: P2, about: [Q2], text: "Frobenius squaring yields exact 1.000 degree and monomial ratios (0 drop) on 100% of Boolean ANF cells while the non-Boolean F_{2^4}[e_1,e_2] positive control drops degree by exact 2.000x [pcc:unverified].", confidence: 0.99}
+    - {id: P3, about: [Q3, Q4], text: "EV-ICPERF-784b25 unchained M0 write-only deficits replicate within < 0.01 bits and cross rho strictly inside (283, 409] [pcc:unverified].", confidence: 0.99}
+    - {id: P4, about: [Q3, Q4], text: "Chained S_3 at m=5,6 passes M0 write-only ANF on all 8 curves n in {113..571}, yet exceeds rho by > 100 bits once Macaulay/Block-Wiedemann solve is charged (D_reg and D_XL-min), giving n* = infinity and c_req < 0.08 [pcc:unverified].", confidence: 0.95}
+    - {id: P5, about: [Q4], text: "Memory charging pushes even unchained write-only crossover above n=409 under M1 (killing m=4) and above n=571 under M2 (killing m=4,5), with transfers_to_prime_field_fp = false [pcc:unverified].", confidence: 0.95}
+
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-icperf-writability-20261225
+  allow_drift: true
+
+paths:
+  root: research/bin_icperf_writability_20261225
+  out: research/bin_icperf_writability_20261225/data
+
+resources: {vcpus: 16, memory_gb: 8, disk_gb: 5, arch: x86_64}
+
+cells:
+  - {id: panel1-chained-anf, params: {n_list: "13,17,23,29,37,43", m_list: "3,4,5,6", topologies: 2, seeds: 3}, priority: 30,
+     requires: {memory_gb: 1, est_hours: 0.01}, note: "Live chained S_3 Boolean ANF construction and exact closed-form check"}
+  - {id: panel1-unchained-anf, params: {cells: 20, m_list: "2,3,4,5"}, priority: 28,
+     requires: {memory_gb: 1, est_hours: 0.01}, note: "Live unchained S_{m+1} Boolean ANF via resultants and Fast Mobius Transform"}
+  - {id: panel1-frob-control, role: control, params: {boolean_cells: 164, non_boolean_controls: 3}, priority: 29,
+     requires: {memory_gb: 1, est_hours: 0.01}, note: "Frobenius-even invariance check on Boolean ANF vs #3482 non-Boolean positive control"}
+  - {id: panel2-deployed-ladder, params: {n_list: "113,127,131,163,233,283,409,571", m_list: "2,3,4,5,6", metrics: "M0,M1,M2"}, priority: 25,
+     requires: {memory_gb: 1, est_hours: 0.01}, note: "EV-ICPERF-784b25 replication, chained S_3 vs unchained pricing, and M0/M1/M2 crossover sweep"}
+
+steps:
+  - id: build-native
+    title: Build zero-dep Rust binary and verify tests + clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, build, --release, --manifest-path, research/bin_icperf_writability_20261225/native/Cargo.toml]
+    timeout_s: 120
+  - id: run-suite
+    title: Execute Panel 1 + Panel 2 experiment under benchrec
+    scope: once
+    runs_on: host
+    needs: [build-native]
+    argv: [research/bin_icperf_writability_20261225/native/target/release/bin_icperf_writability, --seeds, research/bin_icperf_writability_20261225/SEEDS.json, --out, research/bin_icperf_writability_20261225/data]
+    timeout_s: 45
+    evidence: true
+
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-wrx90
+      backend: local
+      provides: {vcpus: 64, memory_gb: 128, arch: x86_64}
+      timing_valid: false
+      cells: [panel1-chained-anf, panel1-unchained-anf, panel1-frob-control, panel2-deployed-ladder]
+
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+  max_attempts_per_step: 2
+
+metrics:
+  - {id: chained-anf-discrepancies, kind: counted, primary: true, description: "Count of mismatches between live chained S_3 ANF monomial counts and closed-form formula (must be 0)", source: {file: "{{paths.out}}/summary.json", path: chained_anf_discrepancies}}
+  - {id: frob-boolean-max-drop, kind: counted, primary: true, description: "Max Boolean degree drop under Frobenius squaring on prime-degree ANF (must be 0)", source: {file: "{{paths.out}}/summary.json", path: frob_boolean_max_deg_drop}}
+  - {id: ev784-max-abs-err-bits, kind: derived, primary: true, description: "Max absolute bit discrepancy replicating EV-ICPERF-784b25 unchained M0 deficits", source: {file: "{{paths.out}}/summary.json", path: ev784_max_abs_err_bits}}
+  - {id: chained-solve-min-deficit-bits, kind: derived, primary: true, description: "Minimum full-solve deficit (bits above rho) for chained S_3 across n in {113..571} under M0", source: {file: "{{paths.out}}/summary.json", path: chained_solve_m0_min_deficit_bits}}
+  - {id: unchained-write-crossover-m0, kind: counted, description: "Smallest prime n* where unchained S_{m+1} write-only ANF fits under M0 rho budget", source: {file: "{{paths.out}}/summary.json", path: crossover_unchained_write_m0}}
+
+outcome:
+  decision_rules:
+    - {id: CAL-FAIL, about: [Q1, Q3], cells: [panel1-chained-anf, panel2-deployed-ladder], when: "chained_anf_discrepancies != 0 or ev784_max_abs_err_bits >= 0.01", verdict: "Calibration failed; halt"}
+    - {id: FROB-ID, about: [Q2], cells: [panel1-frob-control], when: "frob_boolean_max_deg_drop == 0 and frob_pos_control_ratio == 2.0", verdict: "Frobenius-even squaring gives zero compression on prime-degree Boolean ANF"}
+    - {id: CHAIN-SOLVE-KILL, about: [Q3, Q4], cells: [panel2-deployed-ladder], when: "chained_solve_m0_min_deficit_bits > 100 and chained_m0_crossover_finite == false", verdict: "Chained S_3 beats write-only ANF at m=5,6 yet fails catastrophically once Macaulay/Block-Wiedemann solve is charged"}
+    - {id: MEM-SHIFT, about: [Q4], cells: [panel2-deployed-ladder], when: "crossover_unchained_write_m1 > 409 and crossover_unchained_write_m2 > 571", verdict: "Memory charging pushes even write-only unchained crossover past B-409 (M1) and B-571 (M2)"}
+  invalidation:
+    - "Any discrepancy between live chained S_3 ANF counts and closed-form formula voids Panel 1."
+    - "Failure of the non-Boolean F_{2^4}[e_1,e_2] positive control to show exact 2.0x degree reduction voids Panel 1 Frobenius invariance."
+    - "Replication error >= 0.01 bits against EV-ICPERF-784b25 voids Panel 2."
+  censoring:
+    - "Prime crossover sweeps exceeding n = 2503 without crossing rho are recorded as > 2503 or infinity (proved asymptotically via linear D_reg/N)."
+
+reporting:
+  results_file: research/bin_icperf_writability_20261225/REPORT.md
+  sections: [Executive Summary, Mathematical Setup & Frobenius-Even Separation, Panel 1 Live ANF & Exact Combinatorial Verification, Panel 2 Deployed-Curve Writability & Memory-Charged Crossover, Panel 3 Core Lean 4 Formalization, Scope & Limitations]
+  required_artifacts:
+    - research/bin_icperf_writability_20261225/data/summary.json
+    - research/bin_icperf_writability_20261225/REPORT.md
+    - research/bin_icperf_writability_20261225/REPORT.svg
+    - research/bin_icperf_writability_20261225/REPORT.pdf
+  visuals: true
+
+agent:
+  executor_model: antigravity
+  director_model: antigravity
+  autonomy:
+    launch_paid_host: ask
+    spend_without_asking_usd: 0
+    terminate_own_hosts: allowed
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift]
+  instructions: >-
+    Synthetic toy binary curves and cost-model pricing only; never attempt attacks on deployed curves;
+    tag every empirical count/ratio/exponent with [pcc:unverified] and mint zero PCC-* IDs.

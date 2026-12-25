@@ -1,0 +1,12 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "d1839ab870bf7e48970bcc51a3ec3090a6885e55494d8932795e6c1dd6106eb7",
+  "lean_file": "NonKummerArtinSchreierCovers.lean",
+  "lean_sha256": "0b41ab4851350228e074f1b687efcf498517f2ba050546dd616ae946658f0285",
+  "panel1_covers": 60,
+  "panel2_covers": 48,
+  "panel3_pushforwards": 1920,
+  "panel3_exact_solves": 480,
+  "lean_theorems": 36,
+  "falsifier_triggered": false
+}

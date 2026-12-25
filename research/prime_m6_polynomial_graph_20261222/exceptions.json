@@ -1,0 +1,12 @@
+{
+  "opposite_to_infinity": true,
+  "identity": true,
+  "doubling": true,
+  "all_equal_six": true,
+  "ordered_permutation_same_multiset": true,
+  "cancellation": true,
+  "wrong_scalar_rejected": true,
+  "wrong_sign_rejected": true,
+  "two_torsion": true,
+  "fixed_sign_orbit": true
+}

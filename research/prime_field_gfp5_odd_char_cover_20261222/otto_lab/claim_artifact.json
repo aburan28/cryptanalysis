@@ -1,0 +1,10 @@
+{
+  "results_path": "results/measurements.json",
+  "results_sha256": "9915b4f1c0036f5e9c6f394696a13021683741b9220f087fe66fc41dbc2f5c04",
+  "falsifier_triggered": false,
+  "non_subfield_reducible": 0,
+  "planted_subfield_reducible": 20,
+  "dlp_verified": 63,
+  "p11_ic_over_rho_fpm_x10000": 962541,
+  "breakeven_c_pdp4_bits_x10000": 274150
+}

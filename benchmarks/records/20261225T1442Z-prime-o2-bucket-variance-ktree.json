@@ -1,0 +1,116 @@
+{
+  "branch": "research/prime-o2-bucket-variance-ktree-20261223",
+  "closed_utc": "2026-12-25T14:45:57+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_o2_bucket_variance_ktree_20261223/native/target/release/o2_bucket_variance_ktree",
+        "--out",
+        "research/prime_field_o2_bucket_variance_ktree_20261223/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T14:42:11+00:00",
+      "wall_s": 58.139
+    }
+  ],
+  "commit": "c05e976506155e6b0f6e5f259f34d9b7bd9ff22e",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T14:42:11+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1442Z-prime-o2-bucket-variance-ktree",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 48,
+      "name": "ktree_interval_x_vs_rho_20b",
+      "note": "wagner_4tree_interval_x / W=16 cyclefree_pollard_rho mean ops30 at 20b (48 verified solves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 561.3
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 48,
+      "name": "ktree_planted_dlog_vs_rho_20b",
+      "note": "wagner_4tree_planted_dlog / W=16 cyclefree_pollard_rho mean ops30 at 20b (positive control)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.693
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 65287,
+      "name": "stage0_interval_x_g",
+      "note": "Stage-0 H-ECDLP-2ade73 exact N^2 selected-bucket gain G on p=65539, M=40",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.08409
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1008,
+      "name": "suite_wall_s",
+      "note": "Full 13..20b 24-curve exact 64-bit NTT + 1024-solve 4-tree benchmark wall time on shared wrx90",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 57.991
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1024,
+      "name": "verified_ecdlp_solves",
+      "note": "1024/1024 exact [k]G_0 == Q solves across canonical + diag_5_12 panels",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1024.0
+    }
+  ],
+  "problem": "prime-field-ecdlp-o2-bucket-variance-ktree",
+  "raw": [
+    {
+      "bytes": 71390,
+      "path": "research/prime_field_o2_bucket_variance_ktree_20261223/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a0/a0d30cbd3804060c211d2c0fd40e0a5d3d845bd964fec87a89fffa86434c02ad",
+      "sha256": "a0d30cbd3804060c211d2c0fd40e0a5d3d845bd964fec87a89fffa86434c02ad",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_o2_bucket_variance_ktree_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_o2_bucket_variance_ktree_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-o2-bucket-variance-ktree",
+  "status": "measured",
+  "summary": "SMALL-W-CONFIRMED-KTREE-BARRIER-CLOSED: Stage-0 exact N^2 reproduces H-ECDLP-2ade73 (M*delta=1.00232, G=1.08409); 13..20b 24-curve 64-bit NTT gives a_eff=-0.5400 (interval_x), -0.4721 (residue_x), -0.1358 (quad_char_signed_y) all <0.50; 20b 4-list Wagner k-tree interval_x loses 561.30x vs W=16 Pollard rho while planted_dlog hits 0.693x (1024/1024 solves, 34 Lean theorems, 58.139s clean-tree).",
+  "validation": null
+}

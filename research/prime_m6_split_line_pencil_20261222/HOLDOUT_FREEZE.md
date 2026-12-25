@@ -1,0 +1,5 @@
+# Untouched holdout output freeze
+
+At `2026-12-22 19:52:47 UTC`, `probe.py --phase holdout` completed with the development decision already committed at `7c91f2437821`. The holdout raw SHA-256 is `3442a1b2fe5c8504db3e5c5fd5b23ef8e193aa26c54afe966cbfec59c14c3b61`; the source SHA-256 is `44424b3408c31daec0b929d2a76e9447e40e2eb05a9d30cf6843f62b022fa334`. No target logarithm was known to candidate code or revealed before this output freeze. [pcc:unverified]
+
+On the frozen `p=640007`, `r=639311`, `N=12`, `K=4` curve, the structured arm had `T=361` triple keys and `S=11278` six-sum support, versus paired `T=364`, `S=12235`. The known fiber-row rank is four. Across the same 1024 natural masked sources, structured and paired arms recorded 29 and 22 hits; exact support probability was lower for the structured arm (`11278/639311` versus `12235/639311`), so the hit difference is not a performance gain. The executed cold one-row Fp proxies were `4,083,956` and `868,563`, excluding sparse solve and descent. No candidate solver was built after the development screen failed. [pcc:unverified]

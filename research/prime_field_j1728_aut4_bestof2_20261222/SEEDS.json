@@ -1,0 +1,66 @@
+{
+  "experiment_id": "J1728-AUT4-BESTOF2-20261222",
+  "companions": [
+    "PR #3171",
+    "PR #3358",
+    "PR #3362",
+    "PR #3364"
+  ],
+  "batch_width": 16,
+  "step_table_size": 32,
+  "dp_bits": 5,
+  "max_steps_per_walk": 640,
+  "n_solves_per_cell": 200,
+  "bootstrap_resamples": 10000,
+  "streams": {
+    "A": {
+      "target_seed": 2026122261,
+      "walk_seed": 2026122271
+    },
+    "A_prime": {
+      "target_seed": 2026122262,
+      "walk_seed": 2026122272
+    }
+  },
+  "curves": [
+    {
+      "bits": 20,
+      "p": 1572997,
+      "a": 6,
+      "h": 2,
+      "n": 786613,
+      "gx": 1197623,
+      "gy": 680031,
+      "i": 317370,
+      "lambda": 492499
+    },
+    {
+      "bits": 22,
+      "p": 6291653,
+      "a": 3,
+      "h": 2,
+      "n": 3145589,
+      "gx": 4718740,
+      "gy": 3932284,
+      "i": 1559685,
+      "lambda": 743251
+    },
+    {
+      "bits": 24,
+      "p": 25165913,
+      "a": 3,
+      "h": 2,
+      "n": 12577949,
+      "gx": 18874435,
+      "gy": 3145740,
+      "i": 6527660,
+      "lambda": 10646165
+    }
+  ],
+  "arms": [
+    "rho_plain_no_aut",
+    "aut4_only",
+    "aut4_bestof2_canon",
+    "aut4_bestof3_canon"
+  ]
+}

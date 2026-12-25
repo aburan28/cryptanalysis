@@ -1,0 +1,181 @@
+schema: crypto.experiment/v1
+id: EXP-PLPS-001
+version: 1
+title: "Prime-Field E(F_p) Radical Montgomery-Ladder Ideals, Bloch-Steinberg Regulators, and SEA ell-Torsion Splitting"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - montgomery-ladder
+  - msolve-f4
+  - steinberg-k2
+  - sea-isogeny
+  - lean4
+links:
+  protocol: research/prime_field_ladder_polylog_sea_20261225/PROTOCOL.md
+  results: research/prime_field_ladder_polylog_sea_20261225/REPORT.md
+question:
+  summary: "Test three untouched prime-field E(F_p) algebraic mechanisms (IDEA-111 radical Montgomery-ladder ideals via msolve F4, IDEA-119 Bloch-Steinberg K_2 polylog regulators, and SEA ell-torsion GL_2(F_ell) division-polynomial splitting) against matched cycle-free Pollard rho and calibrated positive controls [pcc:unverified]."
+  questions:
+    - id: Q1
+      text: "Does msolve 0.11.0 F4 on the radical Montgomery-ladder branch ideal beat the 2^{0.5 b} matched Pollard-rho exponent or suffer exponential Macaulay blowup >= 2^{c b} (c > 0.5)?"
+    - id: Q2
+      text: "Do Steinberg K_2 tame symbols, Weil reciprocity, cross-ratios, or F_p dilogarithms leak nonzero MI about k on prime-order E(F_p) vs 100% F_p^* index-calculus recovery?"
+    - id: Q3
+      text: "Do SEA Elkies kernel polynomials f_ell(x), Frobenius eigenvalues lambda_ell, or Velu ell-isogeny statistics leak nonzero MI about k mod ell on prime-order E(F_p) vs 100% cofactor-ell detection?"
+    - id: Q4
+      text: "Do 32+ zero-sorry core Lean 4 theorems formalize ladder branch cardinality, Steinberg/Weil conservation, and coprime-order SEA orthogonality?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "msolve F4 recovers 100% of b<=5 and known-prefix roots while scaling with c_rows > 1.0 and c_cells > 1.6 against matched Pollard rho c_rho ~ 0.50 [pcc:unverified]."
+      confidence: 0.95
+    - id: P2
+      about: [Q2]
+      text: "Weil reciprocity and Cathelineau identities hold 100%, F_p^* control recovers 100% (60/60), and prime-order E(F_p) Bloch/Steinberg MI stays < 0.01 bits (|Z| < 3.5) [pcc:unverified]."
+      confidence: 0.95
+    - id: P3
+      about: [Q3]
+      text: "SEA Elkies/Atkin classification and Velu order conservation hold 100% across 192 pairs, cofactor-ell control achieves 100% detection, and prime-order E(F_p) MI stays < 0.01 bits [pcc:unverified]."
+      confidence: 0.95
+    - id: P4
+      about: [Q4]
+      text: "Zero-dep Lean 4.34.1 module builds cleanly with 0 sorry, standard axioms only, and >= 32 theorems [pcc:unverified]."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-ladder-polylog-sea-20261225
+paths:
+  root: research/prime_field_ladder_polylog_sea_20261225
+  out: research/prime_field_ladder_polylog_sea_20261225/results
+cells:
+  - id: panel1-ladder-f4
+    params:
+      panel: ladder
+      bits: "3..8"
+    role: measure
+  - id: panel2-polylog-k2
+    params:
+      panel: polylog
+      bits: "12..18"
+    role: measure
+  - id: panel3-sea-torsion
+    params:
+      panel: sea
+      bits: "14..20"
+    role: measure
+  - id: panel4-lean4-audit
+    params:
+      panel: lean4
+    role: calibration
+steps:
+  - id: build-native
+    title: "Build release Rust harness and run unit tests"
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_ladder_polylog_sea_20261225/native/Cargo.toml
+    timeout_s: 300
+  - id: run-all-panels
+    title: "Execute all three empirical panels from frozen SEEDS.json"
+    scope: once
+    runs_on: controller
+    needs: [build-native]
+    argv:
+      - research/prime_field_ladder_polylog_sea_20261225/native/target/release/prime_ladder_polylog_sea
+      - --seeds
+      - research/prime_field_ladder_polylog_sea_20261225/SEEDS.json
+      - --out
+      - research/prime_field_ladder_polylog_sea_20261225/results/summary.json
+    timeout_s: 120
+    evidence: true
+    outputs:
+      - research/prime_field_ladder_polylog_sea_20261225/results/summary.json
+  - id: verify-lean
+    title: "Build zero-dep Lean 4.34.1 formalization"
+    scope: once
+    runs_on: controller
+    cwd: research/prime_field_ladder_polylog_sea_20261225/lean
+    argv:
+      - lake
+      - build
+    timeout_s: 300
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-wrx90
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+      est_hourly_usd: 0
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+metrics:
+  - id: f4-rows-exponent
+    kind: derived
+    unit: exponent_per_bit
+    description: "OLS slope of log2(F4 rows reduced) vs unknown scalar bits b [pcc:unverified]."
+    primary: true
+  - id: f4-cells-exponent
+    kind: derived
+    unit: exponent_per_bit
+    description: "OLS slope of log2(peak F4 Macaulay matrix cells) vs unknown scalar bits b [pcc:unverified]."
+  - id: rho-gae-exponent
+    kind: derived
+    unit: exponent_per_bit
+    description: "OLS slope of log2(matched W=16 Pollard rho GAE) vs scalar bits b [pcc:unverified]."
+  - id: polylog-max-abs-z
+    kind: counted
+    unit: z_score
+    description: "Maximum |Z| across prime-order E(F_p) Bloch-Steinberg statistics vs permutation null [pcc:unverified]."
+  - id: sea-max-abs-z
+    kind: counted
+    unit: z_score
+    description: "Maximum |Z| across prime-order E(F_p) SEA Elkies statistics vs permutation null [pcc:unverified]."
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: "f4-rows-exponent >= 0.90 and f4-cells-exponent >= 1.50 with 100% positive-control recovery"
+      verdict: "IDEA-111 refuted as sub-rho mechanism; radical Montgomery-ladder F4 exhibits exponential branch-tree blowup strictly above Pollard rho [pcc:unverified]."
+    - id: R2
+      about: [Q2]
+      when: "Weil reciprocity 100%, F_p^* control 100%, and prime-order E(F_p) max MI < 0.01 bits"
+      verdict: "IDEA-119 refuted; Bloch-Steinberg K_2 regulators carry zero measurable scalar leakage on prime-order E(F_p) [pcc:unverified]."
+    - id: R3
+      about: [Q3]
+      when: "SEA parity 100%, cofactor-ell control 100%, and prime-order E(F_p) max MI < 0.01 bits"
+      verdict: "SEA ell-torsion splitting is orthogonal to prime-order ECDLP when gcd(ell, N) = 1 [pcc:unverified]."
+  invalidation:
+    - "Any positive control drops below 100% exact verification."
+    - "SEEDS.json modified after Commit 1."
+  censoring:
+    - "Any msolve invocation exceeding 15 s timeout is recorded as censored and excluded from completed-solve averages while reported in full."
+reporting:
+  results_file: research/prime_field_ladder_polylog_sea_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_ladder_polylog_sea_20261225/REPORT.md
+    - research/prime_field_ladder_polylog_sea_20261225/REPORT.svg
+    - research/prime_field_ladder_polylog_sea_20261225/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
