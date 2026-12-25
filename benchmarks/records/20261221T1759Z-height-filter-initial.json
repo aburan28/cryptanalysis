@@ -1,0 +1,71 @@
+{
+  "branch": "codex/prime-height-filter-20261221",
+  "closed_utc": "2026-12-21T18:01:08+00:00",
+  "commands": [
+    {
+      "argv": [
+        "experiments/prime-height-filter-20261221/screen"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T18:00:20+00:00",
+      "wall_s": 0.081
+    }
+  ],
+  "commit": "ab88e3c1c91538e8db0404de3c1350082483ff12",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T17:59:28+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T1759Z-height-filter-initial",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 6,
+      "name": "residual_hits_20000",
+      "note": "Descriptive mean across six composite-order fixtures; no ECDLP claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1449.8333
+    }
+  ],
+  "problem": "prime-field-six-summand-height-filter",
+  "raw": [
+    {
+      "bytes": 894,
+      "path": "experiments/prime-height-filter-20261221/raw.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/63/63867d8c5e31bc95b9917a454fc8f75e27ab1c8811beefc486aa618d1015c2d6",
+      "sha256": "63867d8c5e31bc95b9917a454fc8f75e27ab1c8811beefc486aa618d1015c2d6",
+      "uploaded": false
+    },
+    {
+      "bytes": 1434,
+      "path": "experiments/prime-height-filter-20261221/bench-run-1.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/27/27b1e432c8c1a7af997ab643235e4a17c679c3718468d462c2a161c85f66d3e6",
+      "sha256": "27b1e432c8c1a7af997ab643235e4a17c679c3718468d462c2a161c85f66d3e6",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "experiments/prime-height-filter-20261221/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "height-filter-initial",
+  "status": "measured",
+  "summary": "Component six-curve screen, plus exact repeatability run; no ECDLP claim",
+  "validation": null
+}
