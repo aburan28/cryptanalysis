@@ -1417,6 +1417,18 @@ estimate. Semi-regularity is only a prediction for the
 branch equations, and no joint solver or end-to-end speedup
 is established. [pcc:unverified]
 
+In the unique-thinning regime, larger `d` does not improve any
+**currently costed** phase: `binom(K,m)/N` already supplies the
+signed witness, while `d!` increases fiber sourcing, `d^m`
+increases the unsigned output bound, and each branch product
+has higher degree. The costed default remains `d=2` on
+hyperelliptic curves, or the fixed `d=2g+2` used for the
+independent completed-fiber mixing proof. Growing `d`
+becomes useful only if a new joint solver exploits its
+branch structure enough to offset these costs; the
+semi-regular per-choice estimate does not do so.
+[pcc:unverified]
+
 There is a compact heterogeneous-fiber oracle target even though no
 single norm polynomial `A` now exists. In the target-conditioned
 projective section space of dimension `n=m-g`, fix a normalized
