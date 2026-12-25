@@ -1,0 +1,233 @@
+name: analysis
+# artifacts-scope: job
+
+# Static analysis, formatting and coverage.  Everything here is a gate: the
+# tree is clean under all of it today, so a new finding means new code, not a
+# backlog.  Building and testing lives in ci.yml.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analysis-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # --------------------------------------------------------- clang-tidy ----
+  clang-tidy:
+    name: clang-tidy
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install clang-tidy
+        # The runner image ships a packages.microsoft.com apt source that
+        # intermittently 403s; that is unrelated to clang-tidy (an Ubuntu
+        # package), so tolerate a failing third-party repo on update and let
+        # the install be the real gate.
+        run: |
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends clang-tidy
+
+      - name: Generate the compilation database
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCA_BUILD_SHARED=OFF
+
+      - name: Run clang-tidy
+        # .clang-tidy sets WarningsAsErrors, so a finding fails the step.
+        # The two disabled analyzer checks each carry a reason in that file.
+        run: clang-tidy -p build --quiet src/*.c tools/*.c tests/*.c
+
+  # ----------------------------------------------------------- cppcheck ----
+  cppcheck:
+    name: cppcheck
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install cppcheck
+        # See the clang-tidy job: a flaky bundled apt repo must not fail update.
+        run: |
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends cppcheck
+
+      - name: Run cppcheck
+        # ca_modarith.h is a hash-pinned source of the PQC assay
+        # (verification/pqc-assay/sources.sha256); editing it, even for a
+        # style note, invalidates that evidence, so its one style finding
+        # (variableScope of u0) is suppressed for that file only.
+        run: |
+          cppcheck --enable=warning,performance,portability,style \
+                   --inline-suppr --std=c11 --error-exitcode=1 \
+                   --suppress=missingIncludeSystem \
+                   --suppress=variableScope:include/cryptanalysis/ca_modarith.h \
+                   -Iinclude -Isrc -Icuda --quiet \
+                   src tools tests
+
+  # ------------------------------------------------------- gcc analyzer ----
+  gcc-analyzer:
+    name: gcc -fanalyzer
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build with the analyzer, warnings as errors
+        # -fanalyzer is a separate engine from clang-analyzer and catches a
+        # different class of ownership bug, so it is worth the build time.
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug \
+            -DCA_BUILD_TESTS=OFF -DCA_BUILD_SHARED=OFF \
+            -DCMAKE_C_COMPILER=gcc \
+            -DCMAKE_C_FLAGS="-fanalyzer -Wall -Wextra -Werror"
+          cmake --build build -j"$(getconf _NPROCESSORS_ONLN)"
+
+  # ------------------------------------------------------------- format ----
+  format:
+    name: clang-format (changed lines)
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Install clang-format
+        run: |
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends clang-format
+
+      - name: Check the lines this change touches
+        # Only the touched lines, not the whole tree: the sources predate
+        # .clang-format and a wholesale reformat would bury every future diff.
+        # New and edited code still has to match the style.
+        run: |
+          set -eu
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            # A PR checkout is a synthetic merge. Its first parent is the
+            # exact base used for this checkout, even if the base branch
+            # advanced while the workflow waited for a runner.
+            base=$(git rev-parse "HEAD^1")
+          else
+            base=$(git rev-parse "HEAD^" 2>/dev/null || git rev-parse HEAD)
+          fi
+          echo "comparing against $base"
+          # Generated arithmetic headers and frozen campaign source snapshots
+          # are bound into experiment manifests. Format live source, not the
+          # immutable measurement artifacts.
+          mapfile -t paths < <(
+            git diff --name-only --diff-filter=ACMR "$base"...HEAD -- \
+              '*.c' '*.h' '*.cu' '*.cuh' |
+              grep -Ev -f .clang-format-exclusions || true
+          )
+          if [ "${#paths[@]}" -eq 0 ]; then
+            echo "no non-generated C/CUDA files changed"
+            exit 0
+          fi
+          diff=$(git-clang-format --diff --extensions c,h,cu,cuh "$base" -- "${paths[@]}" || true)
+          case "$diff" in
+            ""|*"no modified files to format"*|*"clang-format did not modify any files"*)
+              echo "formatting is clean"
+              ;;
+            *)
+              echo "$diff"
+              echo "::error::clang-format would change the lines above; run git clang-format"
+              exit 1
+              ;;
+          esac
+
+  # --------------------------------------------------------- shell + yml ----
+  lint-scripts:
+    name: shellcheck + actionlint
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: shellcheck
+        run: |
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends shellcheck
+          shellcheck scripts/*.sh deploy/*/*.sh usecases/ecc2k130/deploy/helm/check.sh
+          python3 -m unittest discover -s tests -p test_checkpoint_quoting.py -v
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.23'
+
+      - name: actionlint
+        # Also runs shellcheck over every `run:` block in these workflows.
+        run: |
+          GOBIN="$RUNNER_TEMP/actionlint-bin" go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          "$RUNNER_TEMP/actionlint-bin/actionlint" -color
+
+  # ----------------------------------------------------------- coverage ----
+  coverage:
+    name: coverage
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install gcovr
+        run: |
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends gcovr
+
+      - name: Build instrumented and run the suite
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCA_BUILD_SHARED=OFF \
+            -DCMAKE_C_FLAGS="--coverage -O0 -g" \
+            -DCMAKE_EXE_LINKER_FLAGS="--coverage"
+          cmake --build build -j"$(getconf _NPROCESSORS_ONLN)"
+          ctest --test-dir build --output-on-failure
+
+      - name: Report
+        # The floors sit a little under the current numbers (91% lines, 92%
+        # functions) so ordinary churn does not fail the build, but deleting
+        # a test suite does.  gcov miscounts some branches as negative hits
+        # (GCC PR 68080); that is a known gcov bug, not a coverage gap.
+        run: |
+          set -eu
+          mkdir -p coverage-html
+          gcovr --root . --filter 'src/' --exclude 'src/gpu_cuda_stub.c' \
+                --gcov-ignore-parse-errors negative_hits.warn_once_per_file \
+                --print-summary \
+                --fail-under-line 85 --fail-under-function 88 \
+                --html-details coverage-html/index.html \
+                --txt coverage.txt \
+                build
+
+      - name: Publish the summary
+        if: always()
+        run: |
+          [ -f coverage.txt ] || exit 0
+          {
+            echo '### Line coverage'
+            echo '```'
+            cat coverage.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the HTML report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage-html/
+          if-no-files-found: warn
+          retention-days: 7

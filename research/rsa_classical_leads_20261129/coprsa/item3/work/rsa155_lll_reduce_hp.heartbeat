@@ -1,0 +1,11 @@
+[2026-11-29T06:25:21Z] start rsa155_lll_reduce_hp cap=7200s loadavg=0.33 0.65 0.52 2/146 1845
+[2026-11-29T06:30:21Z] running wall=300s loadavg=2.99 2.08 1.17 5/154 2545 child_cpu=298s VmHWM=34056kB
+[2026-11-29T06:35:22Z] running wall=600s loadavg=3.26 2.84 1.76 4/155 3082 child_cpu=595s VmHWM=34056kB
+[2026-11-29T06:40:22Z] running wall=900s loadavg=3.04 3.02 2.16 4/154 3831 child_cpu=892s VmHWM=34056kB
+[2026-11-29T06:45:22Z] running wall=1200s loadavg=3.05 3.05 2.42 4/154 4046 child_cpu=1190s VmHWM=34056kB
+[2026-11-29T06:50:22Z] running wall=1500s loadavg=4.03 3.48 2.77 7/162 4212 child_cpu=1488s VmHWM=34056kB
+[2026-11-29T06:55:22Z] running wall=1800s loadavg=4.00 3.82 3.12 6/161 4355 child_cpu=1785s VmHWM=34056kB
+[2026-11-29T07:00:22Z] running wall=2100s loadavg=3.99 3.92 3.37 5/158 4491 child_cpu=2083s VmHWM=34056kB
+[2026-11-29T07:05:22Z] running wall=2400s loadavg=4.00 4.00 3.57 6/158 4573 child_cpu=2380s VmHWM=34056kB
+[2026-11-29T07:10:22Z] running wall=2700s loadavg=3.99 3.99 3.69 6/160 4659 child_cpu=2677s VmHWM=113704kB
+[2026-11-29T07:14:02Z] end rsa155_lll_reduce_hp status=ok wall=2920.5s cpu=2893.8s rss=118004kB loadavg=4.00 4.00 3.76 4/159 4720

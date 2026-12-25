@@ -1,0 +1,778 @@
+{
+  "checks": {
+    "P_and_Q_in_declared_subgroup_product": true,
+    "P_and_Q_independent_as_product_subgroup_vectors": true,
+    "P_plus_Q_coordinate_identity": true,
+    "all_coordinates_on_source_curve": true,
+    "two_P_coordinate_identity": true
+  },
+  "curve": "P-224",
+  "fixture_construction": {
+    "generator": [
+      [
+        {
+          "a": [
+            "0xb70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x0"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x0"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0xbd376388b5f723fb4c22dfe6cd4375a05a07476444d5819985007e34"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x0"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x0"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ]
+    ],
+    "scalar_vectors_recorded": true,
+    "scalars_available_to_map_evaluator": false
+  },
+  "fixtures": [
+    {
+      "construction_scalars": [
+        1,
+        2,
+        4
+      ],
+      "map_evaluator_input": "source_argument coordinates only",
+      "name": "P",
+      "source_argument": [
+        [
+          [
+            {
+              "a": [
+                "0xb70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0xbd376388b5f723fb4c22dfe6cd4375a05a07476444d5819985007e34"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0x706a46dc76dcb76798e60e6d89474788d16dc18032d268fd1a704fa6"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x1c2b76a7bc25e7702a704fa986892849fca629487acf3709d2e4e8bb"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0xae99feebb5d26945b54892092a8aee02912930fa41cd114e40447301"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x482580a0ec5bc47e88bc8c378632cd196cb3fa058a7114eb03054c9"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ]
+      ],
+      "source_argument_sha256": "e9078d7430b56f33e721df32138129eb1674a4a46e66e1095847a1e8e97492bf"
+    },
+    {
+      "construction_scalars": [
+        3,
+        5,
+        7
+      ],
+      "map_evaluator_input": "source_argument coordinates only",
+      "name": "Q",
+      "source_argument": [
+        [
+          [
+            {
+              "a": [
+                "0xdf1b1d66a551d0d31eff822558b9d2cc75c2180279fe0d08fd896d04"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0xa3f7f03cadd0be444c0aa56830130ddf77d317344e1af3591981a925"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0x31c49ae75bce7807cdff22055d94ee9021fedbb5ab51c57526f011aa"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x27e8bff1745635ec5ba0c9f1c2ede15414c6507d29ffe37e790a079b"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0xdb2f6be630e246a5cf7d99b85194b123d487e2d466b94b24a03c3e28"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0xf3a30085497f2f611ee2517b163ef8c53b715d18bb4e4808d02b963"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ]
+      ],
+      "source_argument_sha256": "1e5a1f67051b0175aab7ba69003ada5a7e7a96eac2dfaccd090c3701f28926c5"
+    },
+    {
+      "construction_scalars": [
+        4,
+        7,
+        11
+      ],
+      "map_evaluator_input": "source_argument coordinates only",
+      "name": "P_plus_Q",
+      "source_argument": [
+        [
+          [
+            {
+              "a": [
+                "0xae99feebb5d26945b54892092a8aee02912930fa41cd114e40447301"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x482580a0ec5bc47e88bc8c378632cd196cb3fa058a7114eb03054c9"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0xdb2f6be630e246a5cf7d99b85194b123d487e2d466b94b24a03c3e28"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0xf3a30085497f2f611ee2517b163ef8c53b715d18bb4e4808d02b963"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0xef53b6294aca431f0f3c22dc82eb9050324f1d88d377e716448e507c"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x20b510004092e96636cfb7e32efded8265c266dfb754fa6d6491a6da"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ]
+      ],
+      "source_argument_sha256": "3e4a39241300ce131eb3fe3e8b7e8c2f30fa36d7b500ad29193783ca8dbafada"
+    },
+    {
+      "construction_scalars": [
+        2,
+        4,
+        8
+      ],
+      "map_evaluator_input": "source_argument coordinates only",
+      "name": "two_P",
+      "source_argument": [
+        [
+          [
+            {
+              "a": [
+                "0x706a46dc76dcb76798e60e6d89474788d16dc18032d268fd1a704fa6"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x1c2b76a7bc25e7702a704fa986892849fca629487acf3709d2e4e8bb"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0xae99feebb5d26945b54892092a8aee02912930fa41cd114e40447301"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x482580a0ec5bc47e88bc8c378632cd196cb3fa058a7114eb03054c9"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "a": [
+                "0x858e6f9cc6c12c31f5df124aa77767b05c8bc021bd683d2b55571550"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ],
+          [
+            {
+              "a": [
+                "0x46dcd3ea5c43898c5c5fc4fdac7db39c2f02ebee4e3541d1e78047a"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            },
+            {
+              "a": [
+                "0x0"
+              ],
+              "b": [
+                "0x0"
+              ]
+            }
+          ]
+        ]
+      ],
+      "source_argument_sha256": "eb08993fb148e2eddfcee20d2f772b56683053a86f6a89a366b5ef0538263d89"
+    }
+  ],
+  "format": "nist-p224-additive-source-fixtures-v1",
+  "input_sha256": {
+    "p224_descended_quartic.json": "9443194d25b7090998946b1486276ba245b88c254668e1a04cb701d7dcad1365",
+    "p224_finite_field_theta.json": "6efda6ea41ce8e544a0c59a88b1f802889b96f131852cb07675d054f94256805",
+    "p224_jacobian_prerequisites.json": "23eb32da9768c8b34ca936f4b9e7544762a1056824d8cc4b0b6214c3de3616f6",
+    "p224_marking_descent_verification.json": "36b377107a9adf5be4d00d6e72f27832824a593e26a0de8b46c783aa41f02ca7",
+    "symmetric_lift_space.json": "bb356afc5fc90c8f7ee5ea98eacfb4d6a35dd62321b07f80e26675bd69f6bc5e"
+  },
+  "scope": "four exact coordinate-input source fixtures and source group identities; no destination lift, additivity, transpose, DLP, or speedup",
+  "source_group": "E(P-224)^3 over the retained F_(p^6) coefficient field",
+  "standing": "producer-unverified",
+  "subgroup_order": "0xffffffffffffffffffffffffffff16a2e0b8f03e13dd29455c5c2a3d"
+}
