@@ -1,5 +1,9 @@
 # Experiment Spec: ML-LEARNABILITY-BEAM-AUDIT-20261225
 # Resolving open_next_step atlas lead LEAD-EXO-ml-learned-models (EXP-ECDLP-9f7772, IDEA-20260806-94676a, H-ECDLP-77fa7c, H-ECDLP-15dc5f)
+# Implementation Commit: cd701f3d0499bb384584c1414e1079e488379966
+# Otto Audit Status: accept (score 3840, 4 entries, head sha256:7c1edd7061f5bcee07bd2082b325d80240d71e1f9222a84727cb3201f632dc67) [pcc:unverified]
+# Lean 4 Verification: 41 theorems (0 sorry) in research/prime_field_ml_learnability_beam_audit_20261225/lean/MlLearnabilityBeamAudit.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, Panel 1 pos>=99.99% z>=156.7 vs genuine 49.79% max|z|=2.74 max|z_diff|=1.96 pooled TOST [-0.17%,+0.32%], Panel 2 3840/3840 exact solves 0 rho_aa drift 1/768 chance beam hit beam/rho_amort=5.25x-6.01x beam/bl_amort=21.15x-58.64x, Panel 3 pos R^2>=0.9953 vs genuine R^2_corr<=0.0010, runtime 15.295s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-ML-LEARNABILITY-BEAM-AUDIT-001
 version: 1
@@ -68,8 +72,18 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-ml-learnability-beam-audit-20261225
-  commit: "pending"
-  frozen: []
+  commit: cd701f3d0499bb384584c1414e1079e488379966
+  frozen:
+    - path: research/prime_field_ml_learnability_beam_audit_20261225/PROTOCOL.md
+      sha256: 51dc58ba4ffe8a2f56b65ed4fdf9cb856c52b4fe029504bcd1b5511caebd985a
+    - path: research/prime_field_ml_learnability_beam_audit_20261225/PREDICTIONS.md
+      sha256: 751116f2ea5a5159fed7f7cf43b4ba1ef50e5aaa4becc81bfdc18a2d7bca2f92
+    - path: research/prime_field_ml_learnability_beam_audit_20261225/SEEDS.json
+      sha256: fcc085d6a83615f8911404b7f64d2b54dfd5d7b88ed7dfce88745f5775978885
+    - path: research/prime_field_ml_learnability_beam_audit_20261225/native/Cargo.toml
+      sha256: e6878eedaf5388f52af09af427bc7fa9269a4dfd1445e8d8420377b042789032
+    - path: research/prime_field_ml_learnability_beam_audit_20261225/lean/MlLearnabilityBeamAudit.lean
+      sha256: 227bece2f1ea860d3e255304238c5bfb50ac5b2a32322eb6462ac1abc9c4984f
 paths:
   root: research/prime_field_ml_learnability_beam_audit_20261225
   out: research/prime_field_ml_learnability_beam_audit_20261225/results

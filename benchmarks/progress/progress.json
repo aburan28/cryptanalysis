@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1506Z-ml-learnability-beam-audit-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,144 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2.742918,
+      "latest": 2.742918,
+      "latest_derived": {},
+      "metric": "panel1_max_genuine_abs_z",
+      "points": [
+        {
+          "commit": "cd701f3d0499",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 24576,
+          "record": "20261225T1506Z-ml-learnability-beam-audit-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ML-LEARNABILITY-BEAM-AUDIT-20261225: Panel 1 pos>=99.99% (z>=156.7) vs genuine E(F_p) 49.79% (max|z|=2.74, pooled TOST [-0.17%,+0.32%]); Panel 2 3840/3840 exact solves (0 rho A/A drift, 1/768 chance beam hit, EXP-9f7772 5.25x-6.01x worse than cold rho and 21.15x-58.64x worse than equal-memory Bernstein-Lange); Panel 3 pos R^2>=0.9953 vs genuine R^2_corr<=0.0010; runtime 15.295s; Otto audit --reverify exit 0; Lean 4 41 theorems 0 sorry [pcc:unverified]",
+          "value": 2.742918
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.999919,
+      "latest": 0.999919,
+      "latest_derived": {},
+      "metric": "panel1_min_pos_control_acc",
+      "points": [
+        {
+          "commit": "cd701f3d0499",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 24576,
+          "record": "20261225T1506Z-ml-learnability-beam-audit-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ML-LEARNABILITY-BEAM-AUDIT-20261225: Panel 1 pos>=99.99% (z>=156.7) vs genuine E(F_p) 49.79% (max|z|=2.74, pooled TOST [-0.17%,+0.32%]); Panel 2 3840/3840 exact solves (0 rho A/A drift, 1/768 chance beam hit, EXP-9f7772 5.25x-6.01x worse than cold rho and 21.15x-58.64x worse than equal-memory Bernstein-Lange); Panel 3 pos R^2>=0.9953 vs genuine R^2_corr<=0.0010; runtime 15.295s; Otto audit --reverify exit 0; Lean 4 41 theorems 0 sorry [pcc:unverified]",
+          "value": 0.999919
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 3840.0,
+      "latest": 3840.0,
+      "latest_derived": {},
+      "metric": "panel2_exact_solves",
+      "points": [
+        {
+          "commit": "cd701f3d0499",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 3840,
+          "record": "20261225T1506Z-ml-learnability-beam-audit-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ML-LEARNABILITY-BEAM-AUDIT-20261225: Panel 1 pos>=99.99% (z>=156.7) vs genuine E(F_p) 49.79% (max|z|=2.74, pooled TOST [-0.17%,+0.32%]); Panel 2 3840/3840 exact solves (0 rho A/A drift, 1/768 chance beam hit, EXP-9f7772 5.25x-6.01x worse than cold rho and 21.15x-58.64x worse than equal-memory Bernstein-Lange); Panel 3 pos R^2>=0.9953 vs genuine R^2_corr<=0.0010; runtime 15.295s; Otto audit --reverify exit 0; Lean 4 41 theorems 0 sorry [pcc:unverified]",
+          "value": 3840.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 21.148099,
+      "latest": 21.148099,
+      "latest_derived": {},
+      "metric": "panel2_min_beam_vs_bl_amort_ops30",
+      "points": [
+        {
+          "commit": "cd701f3d0499",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 192,
+          "record": "20261225T1506Z-ml-learnability-beam-audit-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ML-LEARNABILITY-BEAM-AUDIT-20261225: Panel 1 pos>=99.99% (z>=156.7) vs genuine E(F_p) 49.79% (max|z|=2.74, pooled TOST [-0.17%,+0.32%]); Panel 2 3840/3840 exact solves (0 rho A/A drift, 1/768 chance beam hit, EXP-9f7772 5.25x-6.01x worse than cold rho and 21.15x-58.64x worse than equal-memory Bernstein-Lange); Panel 3 pos R^2>=0.9953 vs genuine R^2_corr<=0.0010; runtime 15.295s; Otto audit --reverify exit 0; Lean 4 41 theorems 0 sorry [pcc:unverified]",
+          "value": 21.148099
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 5.248028,
+      "latest": 5.248028,
+      "latest_derived": {},
+      "metric": "panel2_min_beam_vs_rho_amort_ops30",
+      "points": [
+        {
+          "commit": "cd701f3d0499",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 192,
+          "record": "20261225T1506Z-ml-learnability-beam-audit-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ML-LEARNABILITY-BEAM-AUDIT-20261225: Panel 1 pos>=99.99% (z>=156.7) vs genuine E(F_p) 49.79% (max|z|=2.74, pooled TOST [-0.17%,+0.32%]); Panel 2 3840/3840 exact solves (0 rho A/A drift, 1/768 chance beam hit, EXP-9f7772 5.25x-6.01x worse than cold rho and 21.15x-58.64x worse than equal-memory Bernstein-Lange); Panel 3 pos R^2>=0.9953 vs genuine R^2_corr<=0.0010; runtime 15.295s; Otto audit --reverify exit 0; Lean 4 41 theorems 0 sorry [pcc:unverified]",
+          "value": 5.248028
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.001034,
+      "latest": 0.001034,
+      "latest_derived": {},
+      "metric": "panel3_max_genuine_r2_corr",
+      "points": [
+        {
+          "commit": "cd701f3d0499",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 12,
+          "record": "20261225T1506Z-ml-learnability-beam-audit-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ML-LEARNABILITY-BEAM-AUDIT-20261225: Panel 1 pos>=99.99% (z>=156.7) vs genuine E(F_p) 49.79% (max|z|=2.74, pooled TOST [-0.17%,+0.32%]); Panel 2 3840/3840 exact solves (0 rho A/A drift, 1/768 chance beam hit, EXP-9f7772 5.25x-6.01x worse than cold rho and 21.15x-58.64x worse than equal-memory Bernstein-Lange); Panel 3 pos R^2>=0.9953 vs genuine R^2_corr<=0.0010; runtime 15.295s; Otto audit --reverify exit 0; Lean 4 41 theorems 0 sorry [pcc:unverified]",
+          "value": 0.001034
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
     },
     {
       "better": "lower",
