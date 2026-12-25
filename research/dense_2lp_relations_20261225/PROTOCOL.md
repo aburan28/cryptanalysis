@@ -148,3 +148,17 @@ atlas files and merged crypto-autoresearcher PR #3328 were read directly.
 - `cryptanalysis:research/quasilinear_relations_20261224/PROTOCOL.md` at parent HEAD
 - `cryptanalysis:suite/src/cryptanalysis/quasilinear_relations.rs`
 - `cryptanalysis:suite/examples/quasilinear_relations.rs`
+
+## Pre-outcome amendment 2026-12-25: seed encoding and control expectations
+
+Before any scaling-cell invocation, the manifest master seed was corrected to the exact
+64-bit value `0x64656e73652d326c`, and every walk/null stream now XORs that value as
+specified by the manifest. No ladder result existed at this change.
+
+The planted odd-cycle control explicitly requires its initial tree/closing projections
+to be trivial and earn zero rank; it then adds another edge within the anchored component
+and requires a nontrivial replayed projection. This distinguishes component anchoring
+from base-rank credit. Independent audit replay additionally reports its raw
+`residual_walk` group-operation count; candidate `complete_work` retains the fully
+counted pre-insertion replay and coordinate target-replay path without mixing the
+independent audit's group-op unit into field-work units.

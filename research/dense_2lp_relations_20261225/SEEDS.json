@@ -1,7 +1,7 @@
 {
   "schema": "dense-2lp-relations-seeds/v1",
   "study": "DENSE-2LP-RELATIONS-20261225",
-  "master_seed": "0x64656e73652d326c702d3230323631323235",
+  "master_seed": "0x64656e73652d326c",
   "seed_width_bits": 64,
   "generator": {
     "instances": "residual_walk::generate_instance existing StdRng implementation; planted scalar held by evaluator",
@@ -20,7 +20,7 @@
     "dense2lp_erdos_renyi": "0x6572646f73",
     "mutation_control": "0x6d7574617465"
   },
-  "child_derivation": "initial SplitMix64 state = stream_tag XOR curve_seed XOR (bits<<32); no worker or schedule identity enters a stream",
+  "child_derivation": "initial SplitMix64 state = 0x64656e73652d326c XOR stream_tag XOR curve_seed XOR (bits<<32); no worker or schedule identity enters a stream",
   "null_replicates": {
     "degree_preserving_rewire": 32,
     "erdos_renyi": 32,
