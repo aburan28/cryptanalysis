@@ -358,6 +358,14 @@ witness passed exact S6/group replay and an altered fixed target was UNSAT
 priority on the 655 seed bits, each exceeded a 30 s cap without a verdict;
 the priority run peaked at 1,107,844 KB RSS. These are censored solver runs,
 not relation absence, yield, or an advantage over rho. [pcc:unverified]
+The same exact public-Q circuit was exported as 27,679,916 bytes of extended
+DIMACS (SHA-256 `a9140940de7eb577e63ebf7f33ee35ab6549db5fb801b00be37e58b20d7e2e8f`)
+in 3.088 s wall and 702,404 KB peak RSS. PyCryptoSat 5.19.0 loaded its
+1,122,681 CNF clauses and 8,777 XOR rows in 1.917 s, then returned `unknown`
+after a 31.066 s one-thread solve under a 30 s internal limit; the full
+process took 33.177 s wall and peaked at 302,596 KB RSS. There was no model
+to replay. This is one censored backend screen, not ordinary-target relation
+yield or a comparative speed result. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation

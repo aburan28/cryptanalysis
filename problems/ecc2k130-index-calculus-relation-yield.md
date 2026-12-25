@@ -82,6 +82,14 @@ as `Q = kP` on the exact curve.
   seed-bit branch priority each timed out at 30 s with no verdict. Peak RSS
   was about 1.1 GB for the bounded query. No natural relation or yield rate
   follows. [pcc:unverified]
+- **XOR-aware backend screen:** A streaming Rust exporter wrote the same
+  public-Q circuit as 27,679,916 bytes of extended DIMACS (SHA-256
+  `a9140940de7eb577e63ebf7f33ee35ab6549db5fb801b00be37e58b20d7e2e8f`)
+  in 3.088 s wall and 702,404 KB peak RSS. PyCryptoSat 5.19.0 loaded it in
+  1.917 s and returned `unknown` after 31.066 s of one-thread solving under
+  a 30 s internal limit. The full process took 33.177 s wall and 302,596 KB
+  peak RSS. No model or relation was produced. This one censored run does not
+  establish a solver speed comparison or noncoverage. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]

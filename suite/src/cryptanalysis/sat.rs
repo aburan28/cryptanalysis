@@ -1934,6 +1934,45 @@ pub fn to_dimacs_xor(solver: &Solver) -> String {
     output
 }
 
+/// Stream original clauses and native XOR rows without building a second
+/// in-memory copy of a large algebraic instance. Set bits in each parity row
+/// are visited directly, so export work scales with row length rather than
+/// `n_vars * n_xors`.
+pub fn write_dimacs_xor<W: std::io::Write>(solver: &Solver, output: &mut W) -> std::io::Result<()> {
+    let constraints = solver.n_orig_clauses + solver.xors.len() + usize::from(solver.is_unsat);
+    writeln!(output, "p cnf {} {}", solver.n_vars, constraints)?;
+    for clause in solver.clauses.iter().take(solver.n_orig_clauses) {
+        for &literal in clause {
+            write!(output, "{literal} ")?;
+        }
+        writeln!(output, "0")?;
+    }
+    for row in &solver.xors {
+        write!(output, "x")?;
+        let mut first = true;
+        for (word_index, &bits) in row.mask.iter().enumerate() {
+            let mut remaining = bits;
+            while remaining != 0 {
+                let bit = remaining.trailing_zeros() as usize;
+                let variable = (word_index * 64 + bit + 1) as Lit;
+                let literal = if first && !row.rhs {
+                    -variable
+                } else {
+                    variable
+                };
+                write!(output, " {literal}")?;
+                first = false;
+                remaining &= remaining - 1;
+            }
+        }
+        writeln!(output, " 0")?;
+    }
+    if solver.is_unsat {
+        writeln!(output, "0")?;
+    }
+    Ok(())
+}
+
 /// Convenience: verify that a model satisfies all clauses.
 pub fn check_model(clauses: &[Vec<Lit>], model: &[bool]) -> bool {
     for c in clauses {
@@ -1970,7 +2009,12 @@ mod tests {
         let p1 = phases(1);
         assert_eq!(p1, phases(1), "same seed must be deterministic");
         for seed in [2u64, 4, 100] {
-            assert_ne!(phases(seed), phases(seed + 1), "seeds {seed} and {}", seed + 1);
+            assert_ne!(
+                phases(seed),
+                phases(seed + 1),
+                "seeds {seed} and {}",
+                seed + 1
+            );
         }
         assert_ne!(p1, phases(2));
     }
@@ -2282,6 +2326,9 @@ mod tests {
         assert!(original.add_xor(&[1, 2, 3], true));
         assert!(original.add_xor(&[2, 4], false));
         let encoded = to_dimacs_xor(&original);
+        let mut streamed = Vec::new();
+        write_dimacs_xor(&original, &mut streamed).expect("stream XOR DIMACS");
+        assert_eq!(streamed, encoded.as_bytes());
         let mut reparsed = parse_dimacs_xor(&encoded).expect("parse exported XOR DIMACS");
         assert_eq!(reparsed.n_xors(), 2);
         assert_eq!(reparsed.solve(), SolveResult::Sat);
