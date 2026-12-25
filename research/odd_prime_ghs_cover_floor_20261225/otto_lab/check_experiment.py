@@ -47,14 +47,12 @@ def main() -> int:
 
     lean_dir = exp / "lean"
     lean_src = (lean_dir / "OddPrimeGhsCoverFloor.lean").read_text(encoding="utf-8")
-    # Check no sorry tactic (ignore comment mentioning "zero `sorry`")
-    code_lines = [
-        ln
-        for ln in lean_src.splitlines()
-        if not ln.strip().startswith("--") and not ln.strip().startswith("/-") and not ln.strip().startswith("*")
-    ]
-    ok_no_sorry = all("sorry" not in ln for ln in code_lines)
-    thm_count = sum(1 for ln in lean_src.splitlines() if ln.startswith("theorem "))
+    # Strip block comments (/- ... -/) and line comments (-- ...) before checking for `sorry`
+    import re
+    stripped = re.sub(r"/-.*?-/", "", lean_src, flags=re.S)
+    stripped = re.sub(r"--[^\n]*", "", stripped)
+    ok_no_sorry = re.search(r"\bsorry\b", stripped) is None
+    thm_count = sum(1 for ln in stripped.splitlines() if ln.lstrip().startswith("theorem "))
     ok_thm_count = thm_count >= 40
     lean_res = subprocess.run(
         ["lake", "build"],

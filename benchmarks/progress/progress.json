@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+  "latest_record": "20261225T1850Z-odd-prime-ghs-cover-floor-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 110,
-    "open": 0
+    "measured": 112,
+    "open": 6
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -953,6 +953,282 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 0.4351,
+      "latest": 0.4351,
+      "latest_derived": {},
+      "metric": "ols_slope_2lp",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 0.4351
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.9105,
+      "latest": 0.9105,
+      "latest_derived": {},
+      "metric": "q83_2lp_vs_full_fpm_ratio",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 0.9105
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 41.97,
+      "latest": 41.97,
+      "latest_derived": {},
+      "metric": "q83_2lp_vs_rho_fpm_ratio",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 41.97
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.4181,
+      "latest": 0.4181,
+      "latest_derived": {},
+      "metric": "q83_pure_ic_ratio",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 0.4181
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 11.29,
+      "latest": 11.29,
+      "latest_derived": {},
+      "metric": "q83_s3_vs_2lp_fpm_ratio",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 11.29
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 67.0,
+      "latest": 67.0,
+      "latest_derived": {},
+      "metric": "lean_theorems",
+      "points": [
+        {
+          "commit": "72aaa76a0c52",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1850Z-odd-prime-ghs-cover-floor-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-TRF-odd-prime-ghs-cover-floor in 30.115s: exact odd-char prime-degree GHS floors (g=3,5,7,1793 for n=3,5,7,11), exact n=7 census (147/365, 1253/13021, 4782/137258, 29344/3247862, slope -2.9995), 0 violations over 214 x 435.8M q=3 structures, charged walk M0/M1/M2 audit, transfers_to_prime_field_fp=false, 67 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 67.0
+        }
+      ],
+      "problem": "ecdlp:odd-prime-ghs-cover-floor",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": -2.999548,
+      "latest": -2.999548,
+      "latest_derived": {},
+      "metric": "n7_oos_density_slope",
+      "points": [
+        {
+          "commit": "72aaa76a0c52",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1850Z-odd-prime-ghs-cover-floor-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-TRF-odd-prime-ghs-cover-floor in 30.115s: exact odd-char prime-degree GHS floors (g=3,5,7,1793 for n=3,5,7,11), exact n=7 census (147/365, 1253/13021, 4782/137258, 29344/3247862, slope -2.9995), 0 violations over 214 x 435.8M q=3 structures, charged walk M0/M1/M2 audit, transfers_to_prime_field_fp=false, 67 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": -2.999548
+        }
+      ],
+      "problem": "ecdlp:odd-prime-ghs-cover-floor",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 29344.0,
+      "latest": 29344.0,
+      "latest_derived": {},
+      "metric": "n7_q11_genus7_hits",
+      "points": [
+        {
+          "commit": "72aaa76a0c52",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1850Z-odd-prime-ghs-cover-floor-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-TRF-odd-prime-ghs-cover-floor in 30.115s: exact odd-char prime-degree GHS floors (g=3,5,7,1793 for n=3,5,7,11), exact n=7 census (147/365, 1253/13021, 4782/137258, 29344/3247862, slope -2.9995), 0 violations over 214 x 435.8M q=3 structures, charged walk M0/M1/M2 audit, transfers_to_prime_field_fp=false, 67 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 29344.0
+        }
+      ],
+      "problem": "ecdlp:odd-prime-ghs-cover-floor",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 147.0,
+      "latest": 147.0,
+      "latest_derived": {},
+      "metric": "n7_q3_genus7_hits",
+      "points": [
+        {
+          "commit": "72aaa76a0c52",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1850Z-odd-prime-ghs-cover-floor-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-TRF-odd-prime-ghs-cover-floor in 30.115s: exact odd-char prime-degree GHS floors (g=3,5,7,1793 for n=3,5,7,11), exact n=7 census (147/365, 1253/13021, 4782/137258, 29344/3247862, slope -2.9995), 0 violations over 214 x 435.8M q=3 structures, charged walk M0/M1/M2 audit, transfers_to_prime_field_fp=false, 67 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 147.0
+        }
+      ],
+      "problem": "ecdlp:odd-prime-ghs-cover-floor",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1253.0,
+      "latest": 1253.0,
+      "latest_derived": {},
+      "metric": "n7_q5_genus7_hits",
+      "points": [
+        {
+          "commit": "72aaa76a0c52",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1850Z-odd-prime-ghs-cover-floor-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-TRF-odd-prime-ghs-cover-floor in 30.115s: exact odd-char prime-degree GHS floors (g=3,5,7,1793 for n=3,5,7,11), exact n=7 census (147/365, 1253/13021, 4782/137258, 29344/3247862, slope -2.9995), 0 violations over 214 x 435.8M q=3 structures, charged walk M0/M1/M2 audit, transfers_to_prime_field_fp=false, 67 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 1253.0
+        }
+      ],
+      "problem": "ecdlp:odd-prime-ghs-cover-floor",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 4782.0,
+      "latest": 4782.0,
+      "latest_derived": {},
+      "metric": "n7_q7_genus7_hits",
+      "points": [
+        {
+          "commit": "72aaa76a0c52",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1850Z-odd-prime-ghs-cover-floor-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-TRF-odd-prime-ghs-cover-floor in 30.115s: exact odd-char prime-degree GHS floors (g=3,5,7,1793 for n=3,5,7,11), exact n=7 census (147/365, 1253/13021, 4782/137258, 29344/3247862, slope -2.9995), 0 violations over 214 x 435.8M q=3 structures, charged walk M0/M1/M2 audit, transfers_to_prime_field_fp=false, 67 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 4782.0
+        }
+      ],
+      "problem": "ecdlp:odd-prime-ghs-cover-floor",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "q3_stratified_violations",
+      "points": [
+        {
+          "commit": "72aaa76a0c52",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1850Z-odd-prime-ghs-cover-floor-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-TRF-odd-prime-ghs-cover-floor in 30.115s: exact odd-char prime-degree GHS floors (g=3,5,7,1793 for n=3,5,7,11), exact n=7 census (147/365, 1253/13021, 4782/137258, 29344/3247862, slope -2.9995), 0 violations over 214 x 435.8M q=3 structures, charged walk M0/M1/M2 audit, transfers_to_prime_field_fp=false, 67 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:odd-prime-ghs-cover-floor",
+      "unit": "count"
     },
     {
       "better": "lower",
