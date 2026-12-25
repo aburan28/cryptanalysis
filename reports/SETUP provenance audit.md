@@ -52,6 +52,22 @@ restricted-exponent assumption. FactorDB returned `P` for `l`,
 [fid 1100000001059905418](https://factordb.com/index.php?id=1100000001059905418),
 fetched 2026-12-25T17:49:52Z `[pcc:unverified]`.
 
+The published **holder abscissa** has a much smaller support gap in this
+idealized scalar-law comparison. Let `S={2^254+8u mod l: 0<=u<2^251}` and
+`N=2^251`. Two exponents in `S` give the same subgroup abscissa exactly
+when they are negatives modulo `l`. Writing them as `8N+8u` and `8N+8v`,
+the negation equation reduces to `u+v=delta`: the left side is below `l`,
+and `16N=8(l-delta)`. Hence `S` intersects `-S` in exactly `delta+1`
+residues. Among the `(l-1)/2=N+(delta-1)/2` nonzero subgroup abscissae,
+exactly `delta` are absent from the clamped image. Each present abscissa
+has probability `1/N` or `2/N`, both at least the uniform reference
+probability `2/(l-1)`. Therefore the **exact** TV between a clamped holder
+abscissa and the abscissa of a uniform nonzero subgroup point is
+`2*delta/(l-1)`, about `7.6668e-39` (roughly `2^-126.62`). This is an
+algebraic identity for the idealized input law, not a computational DDH
+reduction, a bound on the derived key `KDF([a]E)`, or an output-security
+claim for the augmented transcript `[pcc:unverified]`.
+
 ## A bounded augmented byte-output game
 
 Fix the hypothetical `start_session -> aux[32]`, then `sign(m) -> (r,s)` interface, with one fixed auxiliary field per session in *both* arms. Give the detector the ECDSA signing scalar `d`, the published holder abscissa `A_x=x(A)`, adaptive message choice, and all response bytes, but not the holder scalar or internal trial counts. Let the honest arm draw a uniform 256-bit `aux` and fresh independent valid ECDSA nonces. Let the candidate draw the nonzero-`e` full-group Elligator auxiliary field and select each valid nonce when its two HMAC bits match the two public `r`-row parities of `d`. This is a specified byte-only game, distinct from a standard signature-only API and from a time, reset, or state-inspection game. ([augmented control](../research/klepto-asa-20261225/FULLTRANSCRIPT_PROTOCOL.md)) [pcc:unverified]
