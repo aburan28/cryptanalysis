@@ -84,6 +84,19 @@ One more section variable did not prevent completion on this toy panel,
 but these finite counts do not bound the growing-dimension solver.
 [pcc:unverified]
 
+The next [frozen six-point control](unique_thinning_m6_protocol.md) kept
+the same eleven sampled points, so `binom(11,6)=462` candidates again,
+but raised the chart to four variables. Its 120-second run exited `124`.
+The [stage log](unique_thinning_m6.stderr) contains only
+`panel-selected` and `equations-built`; stdout was empty. The
+[status JSON](unique_thinning_m6.json) records the censored outcome.
+Thus selection and symbolic equation construction completed, while
+SymPy Buchberger elimination did not finish within the fixed limit.
+There is no S-pair count, basis, or full target replay for this panel.
+The panel was not retried. This is a negative operational result for
+that implementation and budget, not a lower bound on other solvers or
+an asymptotic exponent. [pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json
