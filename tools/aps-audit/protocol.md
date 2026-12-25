@@ -1,7 +1,0 @@
-# Retrospective protocol
-
-The analyst already saw the data and prior fits. These tests are exploratory. Freeze this plan before new simulations.
-
-Use 12 published means per series (m=3,4,5), equally weighted, on log2 time. Examine two separate questions per series. Does adding a slope change improve a linear baseline? Does one remain after allowing smooth quadratic curvature? Add one continuous hinge at any integer 14–19. Use the maximum fractional reduction in residual sum of squares. Refit the search in each of 100,000 simulations per null and error scenario (seed 20261214). Project out the baseline so coefficients and common noise scale cancel. Primary errors are independent Gaussian. Sensitivity scenarios are independent Student t with 4 degrees of freedom, Gaussian with linearly doubling SD, and Gaussian AR(1) with correlation 0.5. Use plus-one tail estimates and Holm adjustment over six tests within each scenario. Call a result robust within these models only if adjusted p < .05 in every scenario.
-
-Compare one-step predictions at bits 19–22 using only earlier data. Compare linear, quadratic, continuous broken line and smooth bend (softplus width 0.5 bit). Select bend location within each training set by least squares with at least three observations on each side including the knot. Score mean absolute log2 error. These four targets per series provide descriptive evidence only. Neither exercise establishes causation or a physical threshold.
