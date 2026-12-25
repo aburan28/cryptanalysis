@@ -1,0 +1,35 @@
+{
+  "experiment_id": "QUARTIC-ISOGENY-BRIDGE-N3-20261222",
+  "frozen_date": "2026-12-22",
+  "prng": "splitmix64",
+  "falsifier_threshold_aut_fraction": 0.20,
+  "q2_exhaustive": true,
+  "sample_config": {
+    "3": {
+      "seed": 20261222301,
+      "trials": 300000,
+      "max_audit_odd": 200,
+      "max_audit_even": 200
+    },
+    "5": {
+      "seed": 20261222501,
+      "trials": 300000,
+      "max_audit_odd": 120,
+      "max_audit_even": 120
+    },
+    "7": {
+      "seed": 20261222701,
+      "trials": 300000,
+      "max_audit_odd": 60,
+      "max_audit_even": 60
+    }
+  },
+  "ciani_exhaustive_q": [3, 5, 7],
+  "aa_replicate_q5": {
+    "seed": 20261222502,
+    "trials": 300000,
+    "max_audit_odd": 120,
+    "max_audit_even": 120
+  },
+  "planted_ciani_q": [3, 5, 7]
+}

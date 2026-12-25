@@ -1,0 +1,120 @@
+{
+  "branch": "research/prime-bestofk-highpower-20261222",
+  "closed_utc": "2026-12-22T07:36:01+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/home/adamburan/.gemini/antigravity-cli/brain/448876c0-6d3a-4375-b799-9d43db1ba517/scratch/bestofk_highpower",
+        "run",
+        "research/prime_field_bestofk_highpower_20261222/raw/results.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T07:31:50+00:00",
+      "wall_s": 17.038
+    }
+  ],
+  "commit": "c9ce302dd414a3fb78a5613d71562389859c26b5",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T07:31:50+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0731Z-bestofk-w32-highpower",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1500,
+      "name": "ops_ratio_w16_iw10_gmean",
+      "note": "pooled gmean across 3 primes, n=500/curve [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.9047,
+        0.9628
+      ],
+      "unit": "ratio",
+      "value": 0.9333
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1500,
+      "name": "ops_ratio_w32_iw10_gmean",
+      "note": "pooled gmean across 3 primes, n=500/curve [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.9454,
+        1.0039
+      ],
+      "unit": "ratio",
+      "value": 0.9744
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1500,
+      "name": "ops_ratio_w4_iw10_gmean",
+      "note": "pooled gmean across 3 primes, n=500/curve [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.8517,
+        0.9145
+      ],
+      "unit": "ratio",
+      "value": 0.8821
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 10500,
+      "name": "step_speedup_gmean",
+      "note": "gmean across 3 primes and 7 W vs theory sqrt(4/3)=1.154701x [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.300389
+    }
+  ],
+  "problem": "kernel:rho_bestof2_shared_pm",
+  "raw": [
+    {
+      "bytes": 4287872,
+      "path": "research/prime_field_bestofk_highpower_20261222/raw/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4a/4af24a569dc97004bdfe3d18bee69adc30a08d26bcae8381e28bcce1bebc8de9",
+      "sha256": "4af24a569dc97004bdfe3d18bee69adc30a08d26bcae8381e28bcce1bebc8de9",
+      "uploaded": false
+    },
+    {
+      "bytes": 27630,
+      "path": "research/prime_field_bestofk_highpower_20261222/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ed/ed030f4123272b1dde9f3bc199eab878b71fd8d564a1ed19b9be1c14c16f4a20",
+      "sha256": "ed030f4123272b1dde9f3bc199eab878b71fd8d564a1ed19b9be1c14c16f4a20",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_bestofk_highpower_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_bestofk_highpower_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bestofk-w32-highpower",
+  "status": "measured",
+  "summary": "BESTOFK-W32-HIGHPOWER-20261222: 24000/24000 recovered, 0 fruitless cycles, A/A 1.000000. Per-prime gate INCONCLUSIVE (W=16: 1/3, W=32: 0/3 < 0.97x upper CI); pooled W=16 is 0.9333x [0.9047,0.9628], W=32 is 0.9744x [0.9454,1.0039] [pcc:unverified]",
+  "validation": null
+}

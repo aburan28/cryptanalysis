@@ -1,0 +1,5 @@
+name = "two-core-colg-pivot"
+defaultTargets = ["TwoCoreColGPivot"]
+
+[[lean_lib]]
+name = "TwoCoreColGPivot"

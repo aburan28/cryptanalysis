@@ -1,0 +1,75 @@
+{
+  "experiment_id": "FQ2-FQ3-DESCENT-VS-RHO-20261222",
+  "verdict": "FALSIFIED",
+  "controls": {"planted_arm1_ok": true, "planted_arm2_ok": true, "aa_arm1_ok": true, "aa_arm2_ok": true, "all_blind_recovery_ok": true},
+  "arm1_fq2": {
+    "medians": [
+      {"q": 31, "r": 241, "r_bits": 7.9129, "weil_fpm": 20999, "native_s3_fpm": 39151, "rho_fpm": 10314, "weil_vs_native": 1.8644, "weil_vs_rho": 0.4912},
+      {"q": 61, "r": 1867, "r_bits": 10.8665, "weil_fpm": 55608, "native_s3_fpm": 44851, "rho_fpm": 16864, "weil_vs_native": 0.8066, "weil_vs_rho": 0.3033},
+      {"q": 101, "r": 5059, "r_bits": 12.3046, "weil_fpm": 106693, "native_s3_fpm": 322992, "rho_fpm": 21439, "weil_vs_native": 3.0273, "weil_vs_rho": 0.2009},
+      {"q": 151, "r": 23029, "r_bits": 14.4912, "weil_fpm": 197375, "native_s3_fpm": 415571, "rho_fpm": 28080, "weil_vs_native": 2.1055, "weil_vs_rho": 0.1423},
+      {"q": 251, "r": 20873, "r_bits": 14.3494, "weil_fpm": 352329, "native_s3_fpm": 831900, "rho_fpm": 28872, "weil_vs_native": 2.3611, "weil_vs_rho": 0.0819},
+      {"q": 331, "r": 36353, "r_bits": 15.1498, "weil_fpm": 375174, "native_s3_fpm": 1885018, "rho_fpm": 28664, "weil_vs_native": 5.0244, "weil_vs_rho": 0.0764}
+    ],
+    "ols": {
+      "weil_descent": {"intercept": 9.6651, "slope": 0.5777, "ci_low": 0.4214, "ci_high": 0.7339, "r2": 0.9634, "n": 6},
+      "native_s3": {"intercept": 8.6422, "slope": 0.7504, "ci_low": 0.3047, "ci_high": 1.1960, "r2": 0.8452, "n": 6},
+      "pollard_rho": {"intercept": 11.7076, "slope": 0.2120, "ci_low": 0.1757, "ci_high": 0.2483, "r2": 0.9850, "n": 6}
+    }
+  },
+  "arm2_fq3": {
+    "medians": [
+      {"q": 11, "r": 331, "r_bits": 8.3707, "ciani_total_fpm": 97186, "ciani_route_fpm": 3975, "ciani_rootfind_fpm": 3720, "ciani_solve_fpm": 93211, "native_s3_fpm": 224489, "rho_fpm": 36444, "ciani_vs_native": 2.3099, "ciani_vs_rho": 0.3750},
+      {"q": 17, "r": 2411, "r_bits": 11.2354, "ciani_total_fpm": 333307, "ciani_route_fpm": 4668, "ciani_rootfind_fpm": 4409, "ciani_solve_fpm": 328639, "native_s3_fpm": 572861, "rho_fpm": 55236, "ciani_vs_native": 1.7187, "ciani_vs_rho": 0.1657},
+      {"q": 23, "r": 3001, "r_bits": 11.5512, "ciani_total_fpm": 587500, "ciani_route_fpm": 5589, "ciani_rootfind_fpm": 5330, "ciani_solve_fpm": 581911, "native_s3_fpm": 1188476, "rho_fpm": 55996, "ciani_vs_native": 2.0229, "ciani_vs_rho": 0.0953},
+      {"q": 31, "r": 14887, "r_bits": 13.8618, "ciani_total_fpm": 819295, "ciani_route_fpm": 6151, "ciani_rootfind_fpm": 5890, "ciani_solve_fpm": 813144, "native_s3_fpm": 3027841, "rho_fpm": 72934, "ciani_vs_native": 3.6957, "ciani_vs_rho": 0.0890},
+      {"q": 41, "r": 17321, "r_bits": 14.0802, "ciani_total_fpm": 1872534, "ciani_route_fpm": 19535, "ciani_rootfind_fpm": 19272, "ciani_solve_fpm": 1858914, "native_s3_fpm": 8312890, "rho_fpm": 90882, "ciani_vs_native": 4.4394, "ciani_vs_rho": 0.0485},
+      {"q": 47, "r": 13007, "r_bits": 13.6670, "ciani_total_fpm": 1554078, "ciani_route_fpm": 20107, "ciani_rootfind_fpm": 19844, "ciani_solve_fpm": 1527624, "native_s3_fpm": 11139865, "rho_fpm": 81464, "ciani_vs_native": 7.1682, "ciani_vs_rho": 0.0524}
+    ],
+    "ols": {
+      "ciani_fast": {"intercept": 10.8788, "slope": 0.6851, "ci_low": 0.4142, "ci_high": 0.9561, "r2": 0.9249, "n": 6},
+      "native_s3": {"intercept": 9.5370, "slope": 0.9316, "ci_low": 0.4266, "ci_high": 1.4366, "r2": 0.8677, "n": 6},
+      "pollard_rho": {"intercept": 13.3538, "slope": 0.2130, "ci_low": 0.1557, "ci_high": 0.2703, "r2": 0.9638, "n": 6}
+    }
+  },
+  "arm1_cells": [
+    {"q": 31, "rep": 0, "r": 241, "weil_fpm": 20999, "weil_trials": 18, "weil_rels": 15, "native_fpm": 40481, "native_trials": 30, "rho_fpm": 10314, "rho_steps": 14, "rho_escapes": 0, "fb_size": 19, "verified": true},
+    {"q": 31, "rep": 1, "r": 241, "weil_fpm": 31900, "weil_trials": 30, "weil_rels": 19, "native_fpm": 29168, "native_trials": 22, "rho_fpm": 9468, "rho_steps": 17, "rho_escapes": 0, "fb_size": 19, "verified": true},
+    {"q": 31, "rep": 2, "r": 241, "weil_fpm": 17168, "weil_trials": 14, "weil_rels": 10, "native_fpm": 39151, "native_trials": 30, "rho_fpm": 10504, "rho_steps": 17, "rho_escapes": 0, "fb_size": 19, "verified": true},
+    {"q": 61, "rep": 0, "r": 1867, "weil_fpm": 84734, "weil_trials": 52, "weil_rels": 38, "native_fpm": 12641, "native_trials": 4, "rho_fpm": 16864, "rho_steps": 66, "rho_escapes": 0, "fb_size": 39, "verified": true},
+    {"q": 61, "rep": 1, "r": 1867, "weil_fpm": 55608, "weil_trials": 32, "weil_rels": 24, "native_fpm": 44851, "native_trials": 18, "rho_fpm": 68012, "rho_steps": 1952, "rho_escapes": 0, "fb_size": 39, "verified": true},
+    {"q": 61, "rep": 2, "r": 1867, "weil_fpm": 39618, "weil_trials": 21, "weil_rels": 21, "native_fpm": 66452, "native_trials": 30, "rho_fpm": 16351, "rho_steps": 51, "rho_escapes": 0, "fb_size": 39, "verified": true},
+    {"q": 101, "rep": 0, "r": 5059, "weil_fpm": 62074, "weil_trials": 32, "weil_rels": 24, "native_fpm": 328229, "native_trials": 110, "rho_fpm": 21439, "rho_steps": 169, "rho_escapes": 0, "fb_size": 49, "verified": true},
+    {"q": 101, "rep": 1, "r": 5059, "weil_fpm": 106693, "weil_trials": 59, "weil_rels": 34, "native_fpm": 254332, "native_trials": 79, "rho_fpm": 18312, "rho_steps": 55, "rho_escapes": 0, "fb_size": 49, "verified": true},
+    {"q": 101, "rep": 2, "r": 5059, "weil_fpm": 135884, "weil_trials": 78, "weil_rels": 32, "native_fpm": 322992, "native_trials": 101, "rho_fpm": 173032, "rho_steps": 5722, "rho_escapes": 0, "fb_size": 49, "verified": true},
+    {"q": 151, "rep": 0, "r": 23029, "weil_fpm": 261520, "weil_trials": 123, "weil_rels": 85, "native_fpm": 415571, "native_trials": 93, "rho_fpm": 25000, "rho_steps": 147, "rho_escapes": 0, "fb_size": 84, "verified": true},
+    {"q": 151, "rep": 1, "r": 23029, "weil_fpm": 177554, "weil_trials": 84, "weil_rels": 47, "native_fpm": 376893, "native_trials": 77, "rho_fpm": 28080, "rho_steps": 247, "rho_escapes": 0, "fb_size": 84, "verified": true},
+    {"q": 151, "rep": 2, "r": 23029, "weil_fpm": 197375, "weil_trials": 90, "weil_rels": 64, "native_fpm": 829095, "native_trials": 167, "rho_fpm": 29420, "rho_steps": 253, "rho_escapes": 0, "fb_size": 84, "verified": true},
+    {"q": 251, "rep": 0, "r": 20873, "weil_fpm": 140050, "weil_trials": 55, "weil_rels": 28, "native_fpm": 831900, "native_trials": 116, "rho_fpm": 27020, "rho_steps": 119, "rho_escapes": 0, "fb_size": 121, "verified": true},
+    {"q": 251, "rep": 1, "r": 20873, "weil_fpm": 420107, "weil_trials": 183, "weil_rels": 87, "native_fpm": 651924, "native_trials": 92, "rho_fpm": 28872, "rho_steps": 206, "rho_escapes": 0, "fb_size": 121, "verified": true},
+    {"q": 251, "rep": 2, "r": 20873, "weil_fpm": 352329, "weil_trials": 156, "weil_rels": 65, "native_fpm": 1151206, "native_trials": 165, "rho_fpm": 36384, "rho_steps": 451, "rho_escapes": 0, "fb_size": 121, "verified": true},
+    {"q": 331, "rep": 0, "r": 36353, "weil_fpm": 490000, "weil_trials": 220, "weil_rels": 91, "native_fpm": 1870759, "native_trials": 233, "rho_fpm": 28664, "rho_steps": 159, "rho_escapes": 0, "fb_size": 153, "verified": true},
+    {"q": 331, "rep": 1, "r": 36353, "weil_fpm": 337663, "weil_trials": 148, "weil_rels": 53, "native_fpm": 2359302, "native_trials": 281, "rho_fpm": 28419, "rho_steps": 169, "rho_escapes": 0, "fb_size": 153, "verified": true},
+    {"q": 331, "rep": 2, "r": 36353, "weil_fpm": 375174, "weil_trials": 163, "weil_rels": 72, "native_fpm": 1885018, "native_trials": 221, "rho_fpm": 33432, "rho_steps": 371, "rho_escapes": 0, "fb_size": 153, "verified": true}
+  ],
+  "arm2_cells": [
+    {"q": 11, "rep": 0, "r": 331, "ciani_total_fpm": 97186, "ciani_route_fpm": 3975, "ciani_rootfind_fpm": 3720, "ciani_solve_fpm": 93211, "ciani_trials": 28, "ciani_rels": 3, "native_fpm": 224489, "native_trials": 34, "rho_fpm": 35074, "rho_steps": 59, "rho_escapes": 0, "fb_size": 3, "verified": true},
+    {"q": 11, "rep": 1, "r": 331, "ciani_total_fpm": 59261, "ciani_route_fpm": 3975, "ciani_rootfind_fpm": 3720, "ciani_solve_fpm": 55286, "ciani_trials": 16, "ciani_rels": 4, "native_fpm": 122171, "native_trials": 18, "rho_fpm": 126584, "rho_steps": 1131, "rho_escapes": 0, "fb_size": 3, "verified": true},
+    {"q": 11, "rep": 2, "r": 331, "ciani_total_fpm": 186438, "ciani_route_fpm": 3975, "ciani_rootfind_fpm": 3720, "ciani_solve_fpm": 182463, "ciani_trials": 55, "ciani_rels": 3, "native_fpm": 273531, "native_trials": 41, "rho_fpm": 36444, "rho_steps": 31, "rho_escapes": 0, "fb_size": 3, "verified": true},
+    {"q": 17, "rep": 0, "r": 2411, "ciani_total_fpm": 341822, "ciani_route_fpm": 4668, "ciani_rootfind_fpm": 4409, "ciani_solve_fpm": 337154, "ciani_trials": 55, "ciani_rels": 8, "native_fpm": 385021, "native_trials": 28, "rho_fpm": 57930, "rho_steps": 118, "rho_escapes": 0, "fb_size": 8, "verified": true},
+    {"q": 17, "rep": 1, "r": 2411, "ciani_total_fpm": 234238, "ciani_route_fpm": 4668, "ciani_rootfind_fpm": 4409, "ciani_solve_fpm": 229570, "ciani_trials": 37, "ciani_rels": 7, "native_fpm": 572861, "native_trials": 38, "rho_fpm": 53034, "rho_steps": 38, "rho_escapes": 0, "fb_size": 8, "verified": true},
+    {"q": 17, "rep": 2, "r": 2411, "ciani_total_fpm": 333307, "ciani_route_fpm": 4668, "ciani_rootfind_fpm": 4409, "ciani_solve_fpm": 328639, "ciani_trials": 54, "ciani_rels": 9, "native_fpm": 653719, "native_trials": 44, "rho_fpm": 55236, "rho_steps": 65, "rho_escapes": 0, "fb_size": 8, "verified": true},
+    {"q": 23, "rep": 0, "r": 3001, "ciani_total_fpm": 557968, "ciani_route_fpm": 5589, "ciani_rootfind_fpm": 5330, "ciani_solve_fpm": 552379, "ciani_trials": 69, "ciani_rels": 15, "native_fpm": 1150806, "native_trials": 91, "rho_fpm": 52878, "rho_steps": 49, "rho_escapes": 0, "fb_size": 14, "verified": true},
+    {"q": 23, "rep": 1, "r": 3001, "ciani_total_fpm": 587500, "ciani_route_fpm": 5589, "ciani_rootfind_fpm": 5330, "ciani_solve_fpm": 581911, "ciani_trials": 72, "ciani_rels": 15, "native_fpm": 1669910, "native_trials": 131, "rho_fpm": 56792, "rho_steps": 42, "rho_escapes": 0, "fb_size": 14, "verified": true},
+    {"q": 23, "rep": 2, "r": 3001, "ciani_total_fpm": 623938, "ciani_route_fpm": 5589, "ciani_rootfind_fpm": 5330, "ciani_solve_fpm": 618349, "ciani_trials": 77, "ciani_rels": 15, "native_fpm": 1188476, "native_trials": 95, "rho_fpm": 55996, "rho_steps": 57, "rho_escapes": 0, "fb_size": 14, "verified": true},
+    {"q": 31, "rep": 0, "r": 14887, "ciani_total_fpm": 819295, "ciani_route_fpm": 6151, "ciani_rootfind_fpm": 5890, "ciani_solve_fpm": 813144, "ciani_trials": 93, "ciani_rels": 12, "native_fpm": 5145995, "native_trials": 189, "rho_fpm": 72934, "rho_steps": 120, "rho_escapes": 0, "fb_size": 13, "verified": true},
+    {"q": 31, "rep": 1, "r": 14887, "ciani_total_fpm": 647700, "ciani_route_fpm": 6151, "ciani_rootfind_fpm": 5890, "ciani_solve_fpm": 641549, "ciani_trials": 72, "ciani_rels": 10, "native_fpm": 2627246, "native_trials": 99, "rho_fpm": 69860, "rho_steps": 91, "rho_escapes": 0, "fb_size": 13, "verified": true},
+    {"q": 31, "rep": 2, "r": 14887, "ciani_total_fpm": 1128222, "ciani_route_fpm": 6151, "ciani_rootfind_fpm": 5890, "ciani_solve_fpm": 1122071, "ciani_trials": 128, "ciani_rels": 13, "native_fpm": 3027841, "native_trials": 113, "rho_fpm": 74405, "rho_steps": 134, "rho_escapes": 0, "fb_size": 13, "verified": true},
+    {"q": 41, "rep": 0, "r": 17321, "ciani_total_fpm": 1872534, "ciani_route_fpm": 13620, "ciani_rootfind_fpm": 13357, "ciani_solve_fpm": 1858914, "ciani_trials": 149, "ciani_rels": 24, "native_fpm": 10691252, "native_trials": 349, "rho_fpm": 77602, "rho_steps": 160, "rho_escapes": 0, "fb_size": 23, "verified": true},
+    {"q": 41, "rep": 1, "r": 17321, "ciani_total_fpm": 1973245, "ciani_route_fpm": 19535, "ciani_rootfind_fpm": 19272, "ciani_solve_fpm": 1953710, "ciani_trials": 155, "ciani_rels": 23, "native_fpm": 5906664, "native_trials": 195, "rho_fpm": 897516, "rho_steps": 9609, "rho_escapes": 0, "fb_size": 23, "verified": true},
+    {"q": 41, "rep": 2, "r": 17321, "ciani_total_fpm": 1823334, "ciani_route_fpm": 19535, "ciani_rootfind_fpm": 19272, "ciani_solve_fpm": 1803799, "ciani_trials": 146, "ciani_rels": 23, "native_fpm": 8312890, "native_trials": 270, "rho_fpm": 90882, "rho_steps": 281, "rho_escapes": 0, "fb_size": 23, "verified": true},
+    {"q": 47, "rep": 0, "r": 13007, "ciani_total_fpm": 1437512, "ciani_route_fpm": 13450, "ciani_rootfind_fpm": 13187, "ciani_solve_fpm": 1424062, "ciani_trials": 113, "ciani_rels": 25, "native_fpm": 8764539, "native_trials": 188, "rho_fpm": 70796, "rho_steps": 95, "rho_escapes": 0, "fb_size": 25, "verified": true},
+    {"q": 47, "rep": 1, "r": 13007, "ciani_total_fpm": 1554078, "ciani_route_fpm": 26454, "ciani_rootfind_fpm": 26191, "ciani_solve_fpm": 1527624, "ciani_trials": 127, "ciani_rels": 15, "native_fpm": 13086797, "native_trials": 277, "rho_fpm": 81464, "rho_steps": 205, "rho_escapes": 0, "fb_size": 22, "verified": true},
+    {"q": 47, "rep": 2, "r": 13007, "ciani_total_fpm": 1657107, "ciani_route_fpm": 20107, "ciani_rootfind_fpm": 19844, "ciani_solve_fpm": 1637000, "ciani_trials": 128, "ciani_rels": 22, "native_fpm": 11139865, "native_trials": 236, "rho_fpm": 82048, "rho_steps": 202, "rho_escapes": 0, "fb_size": 25, "verified": true}
+  ]
+}

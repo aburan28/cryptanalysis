@@ -1,0 +1,16 @@
+{
+  "experiment_id": "ODD-CHAR-SMITH-QUARTIC-20261222",
+  "lead_id": "LEAD-TRF-odd-char-descent-smith-quartic",
+  "coverage_primes": [5, 7, 11],
+  "coverage_samples_per_prime": {
+    "family_a": 2000,
+    "family_b": 4000,
+    "family_c": 2000
+  },
+  "dlp_primes": [11, 13, 17, 19],
+  "dlp_targets_per_stream": 5,
+  "stream_a_seed": "0x534d495448413031",
+  "stream_a_prime_seed": "0x534d495448413032",
+  "planted_control_seed": "0x534d49544843544c",
+  "coverage_seed": "0x534d495448434f56"
+}

@@ -1,0 +1,154 @@
+{
+  "f": [
+    73,
+    97,
+    32,
+    66,
+    1
+  ],
+  "group_ops": 30,
+  "k": "1034333",
+  "k_d1": null,
+  "k_mod_n": null,
+  "n": null,
+  "n_bits": null,
+  "note": "the order of D1 is not known before relations are collected (it comes from the relation lattice): the check is [k]D1 = D2 alone",
+  "operation": "hec-verify",
+  "order": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "schema": "ic.hec.verify/v1",
+  "schema_version": 1,
+  "seconds": 0.0061636,
+  "shape": {
+    "base_point": null,
+    "curve": "y^3 = (x^4 + 66*x^3 + 32*x^2 + 97*x + 73) over F_103",
+    "deg_f": 4,
+    "equation": "y^3 = f(x), deg f = 4: smooth plane quartic, genus 3",
+    "ext_degree": 1,
+    "field": "F_103",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 3,
+    "model": "picard",
+    "modulus": null,
+    "p": 103,
+    "plane_quartic": true,
+    "q": "103",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "687d4258cde0547e0e91b6915852ec1f02109fe2cd3b426da53e3ba7c34b8be7",
+    "git_commit": "d1b74f521bcfaea24b90a1519ceec0da3aa0f7db",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "targets": {
+    "d1": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            47,
+            40,
+            23
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            43,
+            12,
+            98
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            11,
+            15,
+            34,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          11,
+          15,
+          34,
+          1
+        ],
+        "v": [
+          49,
+          11,
+          58
+        ]
+      }
+    },
+    "d2": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            8,
+            45,
+            88
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [
+            100,
+            12,
+            26
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            63,
+            94,
+            41,
+            1
+          ]
+        ]
+      ],
+      "mumford": {
+        "u": [
+          63,
+          94,
+          41,
+          1
+        ],
+        "v": [
+          11,
+          73,
+          43
+        ]
+      }
+    }
+  },
+  "verified": true
+}
