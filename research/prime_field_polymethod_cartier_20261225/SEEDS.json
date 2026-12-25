@@ -1,0 +1,60 @@
+{
+  "study_id": "PRIME-POLYMETHOD-CARTIER-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T19:15:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255202,
+  "streams": {
+    "panel1_curve_gen_j0": 202612255211,
+    "panel1_curve_gen_generic": 202612255212,
+    "panel1_forced_interp_fb": 202612255221,
+    "panel1_splitting_fb": 202612255222,
+    "panel1_splitting_proj_sample": 202612255223,
+    "panel1_guth_katz_partition": 202612255224,
+    "panel1_guth_katz_random_fb": 202612255225,
+    "panel1_guth_katz_rand_curves": 202612255226,
+    "panel2_curve_gen_j0": 202612255231,
+    "panel2_curve_gen_j1728": 202612255232,
+    "panel2_curve_gen_generic": 202612255233,
+    "panel2_curve_gen_supersingular": 202612255234,
+    "panel2_cartier_scalars": 202612255241,
+    "panel2_cartier_perm_null": 202612255242,
+    "panel2_cartier_pos_control": 202612255243,
+    "panel2_rel3_fb": 202612255244,
+    "panel2_rho_targets": 202612255245,
+    "panel2_rho_walks": 202612255246,
+    "panel2_corr_perm": 202612255247
+  },
+  "panel1_bit_schedule": {
+    "j0": [12, 13, 14, 15, 16, 17, 18, 18],
+    "generic": [12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18]
+  },
+  "panel1_params": {
+    "forced_interp_b_sizes": [8, 12, 16, 24, 32],
+    "splitting_m_values": [3, 4, 5],
+    "splitting_b_by_bits_m3": [32, 48, 64, 96, 128, 192, 256],
+    "splitting_b_by_bits_m4": [24, 32, 40, 48, 64, 80, 96],
+    "splitting_b_by_bits_m5": [20, 24, 28, 32, 40, 48, 56],
+    "splitting_witness_checks_per_cell": 8,
+    "splitting_proj_samples_per_cell": 512,
+    "guth_katz_b_size": 64,
+    "guth_katz_degrees": [2, 3, 4],
+    "guth_katz_struct_curves": 16,
+    "guth_katz_rand_curves": 16
+  },
+  "panel2_bit_schedule": {
+    "j0": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 18],
+    "j1728": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 18],
+    "generic": [12, 12, 12, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 18, 18, 18],
+    "supersingular": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 17, 18, 18, 18]
+  },
+  "panel2_params": {
+    "cartier_points_per_curve": 512,
+    "cartier_low_order_r": 16,
+    "cartier_perm_replicates": 64,
+    "cartier_quantiles": 8,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "corr_perm_replicates": 1000
+  }
+}
