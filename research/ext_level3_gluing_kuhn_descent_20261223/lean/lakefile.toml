@@ -1,5 +1,0 @@
-name = "Level3GluingKuhnDescent"
-defaultTargets = ["Level3GluingKuhnDescent"]
-
-[[lean_lib]]
-name = "Level3GluingKuhnDescent"

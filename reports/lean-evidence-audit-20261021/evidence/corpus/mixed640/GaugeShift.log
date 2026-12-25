@@ -1,2 +1,0 @@
-'PrimeJ0GaugeShift.adjusted_compose' depends on axioms: [propext, Quot.sound]
-'PrimeJ0GaugeShift.gauge_shift' depends on axioms: [propext, Quot.sound]
