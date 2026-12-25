@@ -52,6 +52,48 @@ independent direct/inverse proof or verifier, followed by a preregistered
 raw-custodied distribution comparison when S3 artifact storage is available
 `[pcc:unverified]`.
 
+## Algebraic image and ideal sampler law
+
+The new fixed edge test passed, bringing the targeted release suite to
+`4/4`. It checked that `-1/2` and `A^2-4` are nonsquares in the field,
+that representative zero maps to `(0,0)`, that the highest canonical
+representative round-trips, and that the first out-of-range value is
+rejected. FactorDB returned `P` on 2026-12-25 for field modulus
+[fid 1100000000294462680](https://factordb.com/index.php?id=1100000000294462680)
+and subgroup order
+[fid 1100000001059905418](https://factordb.com/index.php?id=1100000001059905418).
+These checks support, but do not independently certify, the following map
+argument `[pcc:unverified]`.
+
+Let `R=(p+1)/2=2^254-9` and `f(x)=x^3+A*x^2+x`. For nonzero canonical
+`r<R`, put `w=-A/(1+2r^2)`. The nonsquare `-1/2` makes the denominator
+nonzero; the nonsquare discriminant `A^2-4` excludes extra rational
+2-torsion abscissae, so `f(w)` is nonzero. If `f(w)` is square, the direct
+map selects `u=w` and the negative of the canonical square root; the
+inverse's upper-half ordinate branch returns `-(u+A)/(2u)=r^2`. Otherwise
+the direct map selects `u=-w-A`; the identity
+`f(-w-A)=2r^2*f(w)` and nonsquareness of `2` make this branch square, and
+the lower-half ordinate inverse returns `-u/(2(u+A))=r^2`. The canonical
+root of `r^2` is `r`. The zero representative is handled separately. Hence
+`inverse(direct(r))=r` for every canonical `r` under these field facts; the
+implementation's reverse check admits no point outside the direct image.
+This is an algebraic proof sketch, not a Lean or independent-verifier
+certificate `[pcc:unverified]`.
+
+If `e` is exactly uniform in `Z_l` and `T` exactly uniform in the cyclic
+eight-torsion subgroup, then `[e]G+T` is uniform over the full group of
+order `8l` specified for Curve25519 in [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748).
+With the image bijection above, inverse rejection accepts with
+probability `R/(8l)` and yields a uniform representative. The model means
+are `8l/R` full-group point attempts and `2^256/R` 253-bit scalar draws per
+accepted representative, since a scalar draw accepts with probability
+`l/2^253`. An independent two-bit pad makes `4R=2^256-36` equally likely
+byte strings, with exact TV `36/2^256` from uniform 256-bit strings. These
+are distribution and count identities under uniform RNG bytes, **not**
+measured timing or proven DH key secrecy after conditioning. The four-case
+panel's observed means `3` point attempts and `4.5` scalar draws are merely
+fixed-seed controls `[pcc:unverified]`.
+
 ## Build and CLI replay
 
 The release `ca-icx` build passed. After the one-line Clippy cleanup in the
