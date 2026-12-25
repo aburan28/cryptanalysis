@@ -1,0 +1,56 @@
+{
+  "schema": "wave49d.seeds/v1",
+  "frozen_date": "2026-12-25",
+  "immutable_after_commit_1": true,
+  "master_seed": 2026122549,
+  "panel1a_tau_horner": {
+    "ns": [17, 19, 23],
+    "ms": [2, 3],
+    "targets_per_cell": {
+      "n17_m2": 600,
+      "n19_m2": 500,
+      "n23_m2": 200,
+      "n17_m3": 200,
+      "n19_m3": 200,
+      "n23_m3": 80
+    },
+    "subspace_dim_l": {
+      "n17_m2": 8,
+      "n19_m2": 9,
+      "n23_m2": 10,
+      "n17_m3": 6,
+      "n19_m3": 6,
+      "n23_m3": 7
+    },
+    "solve_instances_per_cell": 4,
+    "bootstrap_resamples": 1000,
+    "seeds": {
+      "curve_selection": 490101,
+      "subspace_basis": 490102,
+      "target_stream": 490103,
+      "dlp_secrets": 490104,
+      "bootstrap": 490105
+    }
+  },
+  "panel1b_hamming_ball": {
+    "ns": [17, 19],
+    "weight_max": 2,
+    "random_bases_per_curve": 20,
+    "targets_per_basis": 1500,
+    "full_solve_max_targets": 25000,
+    "seeds": {
+      "normal_basis": 490201,
+      "random_gl_matrices": 490202,
+      "target_stream": 490203,
+      "dlp_secrets": 490204,
+      "bootstrap": 490205
+    }
+  },
+  "panel2_weil_census": {
+    "q": 2,
+    "dimensions": [1, 2, 3, 4, 5, 6],
+    "target_moduli": [131, 163],
+    "control_moduli": [1, 5, 19],
+    "deterministic_seed_free": true
+  }
+}
