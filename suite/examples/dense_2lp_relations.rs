@@ -407,16 +407,22 @@ fn dense_arm(
                 continue;
             };
             for term in terms {
-                collector.accept(PartialRelation {
-                    da: walk.a,
-                    db: walk.b,
-                    base_index: i,
-                    base_coefficient: 1,
-                    u: term.u,
-                    su: sign * term.su,
-                    v: term.v,
-                    sv: sign * term.sv,
-                });
+                let accepted = collector.accept_capped(
+                    PartialRelation {
+                        da: walk.a,
+                        db: walk.b,
+                        base_index: i,
+                        base_coefficient: 1,
+                        u: term.u,
+                        su: sign * term.su,
+                        v: term.v,
+                        sv: sign * term.sv,
+                    },
+                    CAP,
+                );
+                if accepted.is_err() {
+                    break;
+                }
                 if collector.base.complete()
                     || collector.base.public.curve.work.complete_work() > CAP
                 {

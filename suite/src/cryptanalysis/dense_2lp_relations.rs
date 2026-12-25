@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use super::quasilinear_relations::{
     scalar_inverse, verify_relation, FactorBase, PublicInstance, RankSystem, Relation, Work,
+    WorkCapExceeded,
 };
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -153,6 +154,14 @@ pub struct SignedLpGraph {
     stats: SignedGraphStats,
 }
 
+fn cap_guard(work: &Work, cap: u64) -> Result<(), WorkCapExceeded> {
+    if work.complete_work() > cap {
+        Err(WorkCapExceeded)
+    } else {
+        Ok(())
+    }
+}
+
 impl SignedLpGraph {
     pub fn new(work: &Work, r: u64, vertices: usize) -> Self {
         Self {
@@ -193,24 +202,39 @@ impl SignedLpGraph {
         ))
     }
 
-    fn regauge(&mut self, work: &Work, component: usize, factor: i64) {
+    fn regauge(
+        &mut self,
+        work: &Work,
+        component: usize,
+        factor: i64,
+        cap: u64,
+    ) -> Result<(), WorkCapExceeded> {
         if factor == 1 {
-            return;
+            return Ok(());
         }
         self.stats.gauge_changes += 1;
         let vertices = self.components[component].clone();
         for vertex in vertices {
+            cap_guard(work, cap)?;
             work.graph();
             self.gamma[vertex] *= factor;
             self.anchor[vertex] *= factor;
             self.expressions[vertex] =
                 scale_relation(work, self.r, &self.expressions[vertex], factor);
         }
+        cap_guard(work, cap)
     }
 
-    fn set_anchor(&mut self, work: &Work, component: usize, expression: &Relation) {
+    fn set_anchor(
+        &mut self,
+        work: &Work,
+        component: usize,
+        expression: &Relation,
+        cap: u64,
+    ) -> Result<(), WorkCapExceeded> {
         let vertices = self.components[component].clone();
         for vertex in vertices {
+            cap_guard(work, cap)?;
             work.graph();
             self.stats.expression_updates += 1;
             let coefficient = self.anchor[vertex];
@@ -223,22 +247,32 @@ impl SignedLpGraph {
             );
             self.anchor[vertex] = 0;
         }
+        cap_guard(work, cap)
     }
 
-    fn merge_components(&mut self, work: &Work, keep: usize, remove: usize) {
+    fn merge_components(
+        &mut self,
+        work: &Work,
+        keep: usize,
+        remove: usize,
+        cap: u64,
+    ) -> Result<(), WorkCapExceeded> {
         let removed = self.components[remove].clone();
         for &vertex in &removed {
+            cap_guard(work, cap)?;
             work.dsu();
             self.component[vertex] = keep;
             self.components[keep].push(vertex);
         }
         for edge in &mut self.tree {
             if edge.component == remove {
+                cap_guard(work, cap)?;
                 work.graph();
                 edge.component = keep;
             }
         }
         self.components[remove].clear();
+        cap_guard(work, cap)
     }
 
     fn component_tree_edges(&self, component: usize) -> Vec<PartialRelation> {
@@ -250,6 +284,17 @@ impl SignedLpGraph {
     }
 
     pub fn insert(&mut self, work: &Work, partial: PartialRelation) -> Vec<Relation> {
+        self.insert_capped(work, partial, u64::MAX)
+            .expect("uncapped signed graph insertion")
+    }
+
+    pub fn insert_capped(
+        &mut self,
+        work: &Work,
+        partial: PartialRelation,
+        cap: u64,
+    ) -> Result<Vec<Relation>, WorkCapExceeded> {
+        cap_guard(work, cap)?;
         assert!(partial.u != partial.v);
         self.stats.accepted_edges += 1;
         work.graph();
@@ -267,7 +312,8 @@ impl SignedLpGraph {
             let anchor_coefficient = left * self.anchor[u] + right * self.anchor[v];
             if anchor_coefficient == 0 {
                 self.stats.even_cycles += 1;
-                return vec![eliminated];
+                cap_guard(work, cap)?;
+                return Ok(vec![eliminated]);
             }
             self.stats.odd_cycles += 1;
             let inverse = scalar_inverse(work, factor_mod(self.r, anchor_coefficient), self.r)
@@ -278,24 +324,28 @@ impl SignedLpGraph {
                 inverse as i64
             };
             let anchor_expression = scale_relation(work, self.r, &eliminated, inverse);
-            self.set_anchor(work, component_u, &anchor_expression);
+            self.set_anchor(work, component_u, &anchor_expression, cap)?;
             self.stats.anchored_components += 1;
-            let mut projections: Vec<_> = self
-                .component_tree_edges(component_u)
-                .iter()
-                .filter_map(|edge| self.projection(work, edge))
-                .collect();
+            let mut projections = Vec::new();
+            for edge in self.component_tree_edges(component_u) {
+                cap_guard(work, cap)?;
+                if let Some(projection) = self.projection(work, &edge) {
+                    projections.push(projection);
+                }
+                cap_guard(work, cap)?;
+            }
             let closing = self
                 .projection(work, &partial)
                 .expect("odd cycle anchored its component");
             projections.push(closing);
-            return projections;
+            cap_guard(work, cap)?;
+            return Ok(projections);
         }
 
         self.stats.tree_edges += 1;
         let left = partial.su * self.gamma[u];
         let right = partial.sv * self.gamma[v];
-        self.regauge(work, component_v, left * right);
+        self.regauge(work, component_v, left * right, cap)?;
         let normalized = left;
         let residual = scale_relation(
             work,
@@ -316,40 +366,44 @@ impl SignedLpGraph {
         let mut projections = Vec::new();
         match (anchor_u, anchor_v) {
             (0, 0) => {
-                self.merge_components(work, component_u, component_v);
+                self.merge_components(work, component_u, component_v, cap)?;
                 if let Some(projection) = self.projection(work, &partial) {
                     projections.push(projection);
                 }
             }
             (0, _) => {
                 let anchor_expression = scale_relation(work, self.r, &connecting, anchor_v);
-                self.set_anchor(work, component_v, &anchor_expression);
+                self.set_anchor(work, component_v, &anchor_expression, cap)?;
                 self.stats.anchored_components += 1;
-                projections.extend(
-                    self.component_tree_edges(component_v)
-                        .iter()
-                        .filter_map(|edge| self.projection(work, edge)),
-                );
+                for edge in self.component_tree_edges(component_v) {
+                    cap_guard(work, cap)?;
+                    if let Some(projection) = self.projection(work, &edge) {
+                        projections.push(projection);
+                    }
+                    cap_guard(work, cap)?;
+                }
                 for edge in &mut self.tree {
                     if edge.component == component_v {
                         edge.component = component_u;
                     }
                 }
-                self.merge_components(work, component_u, component_v);
+                self.merge_components(work, component_u, component_v, cap)?;
                 if let Some(projection) = self.projection(work, &partial) {
                     projections.push(projection);
                 }
             }
             (_, 0) => {
                 let anchor_expression = scale_relation(work, self.r, &connecting, anchor_u);
-                self.set_anchor(work, component_u, &anchor_expression);
+                self.set_anchor(work, component_u, &anchor_expression, cap)?;
                 self.stats.anchored_components += 1;
-                projections.extend(
-                    self.component_tree_edges(component_u)
-                        .iter()
-                        .filter_map(|edge| self.projection(work, edge)),
-                );
-                self.merge_components(work, component_u, component_v);
+                for edge in self.component_tree_edges(component_u) {
+                    cap_guard(work, cap)?;
+                    if let Some(projection) = self.projection(work, &edge) {
+                        projections.push(projection);
+                    }
+                    cap_guard(work, cap)?;
+                }
+                self.merge_components(work, component_u, component_v, cap)?;
                 if let Some(projection) = self.projection(work, &partial) {
                     projections.push(projection);
                 }
@@ -359,6 +413,7 @@ impl SignedLpGraph {
                 let anchor_scale = anchor_v;
                 let vertices = self.components[component_v].clone();
                 for vertex in vertices {
+                    cap_guard(work, cap)?;
                     work.graph();
                     self.stats.expression_updates += 1;
                     let old_anchor = self.anchor[vertex];
@@ -371,10 +426,11 @@ impl SignedLpGraph {
                     );
                     self.anchor[vertex] = old_anchor * new_anchor_v;
                 }
-                self.merge_components(work, component_u, component_v);
+                self.merge_components(work, component_u, component_v, cap)?;
             }
         }
-        projections
+        cap_guard(work, cap)?;
+        Ok(projections)
     }
 }
 
@@ -467,20 +523,34 @@ impl Dense2lpCollector {
     }
 
     pub fn accept(&mut self, partial: PartialRelation) {
+        self.accept_capped(partial, u64::MAX)
+            .expect("uncapped dense relation acceptance");
+    }
+
+    pub fn accept_capped(
+        &mut self,
+        partial: PartialRelation,
+        cap: u64,
+    ) -> Result<(), WorkCapExceeded> {
+        cap_guard(&self.base.public.curve.work, cap)?;
         if !verify_partial_relation(&self.base.public, &self.base.base, &self.pool, &partial) {
             self.failed_partial_replay += 1;
-            return;
+            return Ok(());
         }
-        let projections = self
-            .graph
-            .insert(&self.base.public.curve.work, partial.clone());
+        cap_guard(&self.base.public.curve.work, cap)?;
+        let projections =
+            self.graph
+                .insert_capped(&self.base.public.curve.work, partial.clone(), cap)?;
         self.partials.push(partial);
         for projection in projections {
+            cap_guard(&self.base.public.curve.work, cap)?;
             self.base.push(projection);
+            cap_guard(&self.base.public.curve.work, cap)?;
             if self.base.complete() {
                 break;
             }
         }
+        Ok(())
     }
 }
 
@@ -878,6 +948,65 @@ mod tests {
                 relation
             ));
         }
+    }
+
+    #[test]
+    fn joining_two_anchored_components_emits_replayed_base_relation() {
+        let (public, base, pool) = fixture();
+        let mut collector = Dense2lpCollector::new(public, base, pool);
+        for vertices in [[0, 1, 2], [3, 4, 5]] {
+            for (base_index, edge) in [(0, 1), (1, 2), (2, 0)].into_iter().enumerate() {
+                let partial = planted(
+                    &collector.base.public,
+                    &collector.base.base,
+                    &collector.pool,
+                    base_index,
+                    vertices[edge.0],
+                    1,
+                    vertices[edge.1],
+                    1,
+                );
+                collector.accept(partial);
+            }
+        }
+        assert_eq!(collector.graph.stats().anchored_components, 2);
+        assert_eq!(collector.base.rank.rank(), 0);
+        let connecting = planted(
+            &collector.base.public,
+            &collector.base.base,
+            &collector.pool,
+            3,
+            0,
+            1,
+            3,
+            1,
+        );
+        collector.accept(connecting);
+        assert!(collector.base.rank.rank() > 0);
+        assert_eq!(collector.base.failed_replay, 0);
+        assert!(collector.base.relations.iter().any(|relation| {
+            !relation.coeffs.is_empty()
+                && verify_relation(&collector.base.public, &collector.base.base, relation)
+        }));
+    }
+
+    #[test]
+    fn capped_projection_batch_stops_without_rank_credit() {
+        let (public, base, pool) = fixture();
+        let mut collector = Dense2lpCollector::new(public, base, pool);
+        let partial = planted(
+            &collector.base.public,
+            &collector.base.base,
+            &collector.pool,
+            0,
+            0,
+            1,
+            1,
+            1,
+        );
+        assert!(collector.accept_capped(partial, 0).is_err());
+        assert_eq!(collector.base.rank.rank(), 0);
+        assert!(collector.partials.is_empty());
     }
 
     #[test]
