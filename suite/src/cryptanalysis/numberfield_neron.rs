@@ -188,7 +188,7 @@ impl Candidate {
         Ok((d, q))
     }
 
-    fn new(numerator: i64, denominator: i64) -> Result<Self, String> {
+    fn new(numerator: i64, denominator: i64, work: &mut StageCost) -> Result<Self, String> {
         let t = BigRational::new(BigInt::from(numerator), BigInt::from(denominator));
         let f = Self::polynomial(&t);
         let (d, q) = Self::squarefree_parts(&f)?;
@@ -221,8 +221,7 @@ impl Candidate {
         let b_real = &t * &tm1_squared * &b_plain;
         let b_surd = &t * &tm1_squared * &b_s * &s.b;
         let b = Quadratic::new(d, &b_real / &two, &b_surd / two);
-        let mut work = StageCost::default();
-        let c = b.scale(t5, &mut work);
+        let c = b.scale(t5, work);
         let curve = GlobalCurve {
             a1: a,
             a2: b,
@@ -230,7 +229,7 @@ impl Candidate {
             a4: Quadratic::zero(d),
             a6: Quadratic::zero(d),
         };
-        let (discriminant, c4) = curve.invariants(&mut work);
+        let (discriminant, c4) = curve.invariants(work);
         if discriminant.is_zero() {
             return Err("singular family member".into());
         }
@@ -537,9 +536,11 @@ struct Residue {
 }
 
 impl Residue {
-    fn new(d: i64, modulus: u64, root: u64) -> Result<Self, String> {
+    fn new(d: i64, modulus: u64, root: u64, work: &mut StageCost) -> Result<Self, String> {
         let field = FpField::new(modulus)?;
         let expected = field.reduce_integer(&BigInt::from(d));
+        work.residue_multiplications += 1;
+        work.certificate_checks += 1;
         let actual = ((root as u128 * root as u128) % modulus as u128) as u64;
         if actual != expected {
             return Err("root does not define the declared quadratic residue map".into());
@@ -579,17 +580,22 @@ fn is_prime(value: u64) -> bool {
     true
 }
 
-fn split_roots(d: i64, prime: u64) -> Vec<u64> {
+fn split_roots(d: i64, prime: u64, work: &mut StageCost) -> Vec<u64> {
     if !is_prime(prime) {
         return Vec::new();
     }
     let modulus = BigInt::from(prime);
     let expected = BigInt::from(d).mod_floor(&modulus).to_u64().unwrap();
+    work.certificate_checks += 1;
     if expected == 0 {
         return Vec::new();
     }
     let roots: Vec<u64> = (0..prime)
-        .filter(|root| ((root * root) % prime) == expected)
+        .filter(|root| {
+            work.residue_multiplications += 1;
+            work.certificate_checks += 1;
+            ((root * root) % prime) == expected
+        })
         .collect();
     if roots.len() == 2 {
         roots
@@ -598,7 +604,7 @@ fn split_roots(d: i64, prime: u64) -> Vec<u64> {
     }
 }
 
-fn hensel_root(d: i64, prime: u64, root: u64) -> Result<u64, String> {
+fn hensel_root(d: i64, prime: u64, root: u64, work: &mut StageCost) -> Result<u64, String> {
     let modulus = prime * prime;
     let expected = BigInt::from(d)
         .mod_floor(&BigInt::from(modulus))
@@ -606,7 +612,11 @@ fn hensel_root(d: i64, prime: u64, root: u64) -> Result<u64, String> {
         .unwrap();
     (0..prime)
         .map(|lift| root + lift * prime)
-        .find(|candidate| ((candidate * candidate) % modulus) == expected)
+        .find(|candidate| {
+            work.residue_multiplications += 1;
+            work.certificate_checks += 1;
+            ((candidate * candidate) % modulus) == expected
+        })
         .ok_or_else(|| "split root failed its Hensel lift".into())
 }
 
@@ -996,6 +1006,7 @@ pub struct SearchSummary {
     pub quadratic_models_constructed: usize,
     pub rows: Vec<SearchRow>,
     pub rejection_counts: BTreeMap<String, u64>,
+    pub cost: StageCost,
 }
 
 #[derive(Clone, Debug)]
@@ -1026,16 +1037,16 @@ fn global_multiples(
     }
     let mut multiples = vec![GlobalPoint::Infinity];
     let mut current = GlobalPoint::Infinity;
-    for scalar in 1..=13 {
+    for _ in 1..13 {
         current = candidate.curve.add(&current, &generator, work)?;
         work.equality_checks += 1;
-        if scalar < 13 && current == GlobalPoint::Infinity {
+        if current == GlobalPoint::Infinity {
             return Err("global generator has order smaller than 13".into());
         }
         multiples.push(current.clone());
     }
     work.equality_checks += 2;
-    if current != GlobalPoint::Infinity
+    if candidate.curve.add(&current, &generator, work)? != GlobalPoint::Infinity
         || candidate.curve.scalar_mul(13, &generator, work)? != GlobalPoint::Infinity
     {
         return Err("global generator is not annihilated by 13".into());
@@ -1048,9 +1059,10 @@ fn screen_source(
     multiples: &[GlobalPoint],
     prime: u64,
     root: u64,
+    work: &mut StageCost,
 ) -> Result<SourceSpec, String> {
-    let mut work = StageCost::default();
-    let residue = Residue::new(candidate.d, prime, root)?;
+    let mut work = &mut *work;
+    let residue = Residue::new(candidate.d, prime, root, &mut work)?;
     if residue.reduce(&candidate.discriminant, &mut work)? == 0 {
         return Err("source_bad_reduction".into());
     }
@@ -1087,9 +1099,10 @@ fn screen_auxiliary(
     multiples: &[GlobalPoint],
     prime: u64,
     root: u64,
+    work: &mut StageCost,
 ) -> Result<AuxiliarySpec, String> {
-    let mut work = StageCost::default();
-    let residue = Residue::new(candidate.d, prime, root)?;
+    let mut work = &mut *work;
+    let residue = Residue::new(candidate.d, prime, root, &mut work)?;
     let delta = residue.reduce(&candidate.discriminant, &mut work)?;
     if delta != 0 {
         return Err("auxiliary_good_reduction".into());
@@ -1100,7 +1113,8 @@ fn screen_auxiliary(
     let lifted = Residue::new(
         candidate.d,
         prime * prime,
-        hensel_root(candidate.d, prime, root)?,
+        hensel_root(candidate.d, prime, root, &mut work)?,
+        &mut work,
     )?;
     if lifted.reduce(&candidate.discriminant, &mut work)? == 0 {
         return Err("auxiliary_discriminant_valuation_not_one".into());
@@ -1137,6 +1151,7 @@ fn search_frozen_family() -> Result<SearchResult, String> {
         quadratic_models_constructed: 0,
         rows: Vec::new(),
         rejection_counts: BTreeMap::new(),
+        cost: StageCost::default(),
     };
     for denominator in 1..=4i64 {
         for numerator in -4..=4i64 {
@@ -1149,7 +1164,7 @@ fn search_frozen_family() -> Result<SearchResult, String> {
                 continue;
             }
             summary.reduced_parameters_enumerated += 1;
-            let candidate = match Candidate::new(numerator, denominator) {
+            let candidate = match Candidate::new(numerator, denominator, &mut summary.cost) {
                 Ok(candidate) => candidate,
                 Err(reason) => {
                     increment(
@@ -1168,8 +1183,7 @@ fn search_frozen_family() -> Result<SearchResult, String> {
                 }
             };
             summary.quadratic_models_constructed += 1;
-            let mut model_work = StageCost::default();
-            let multiples = match global_multiples(&candidate, &mut model_work) {
+            let multiples = match global_multiples(&candidate, &mut summary.cost) {
                 Ok(multiples) => multiples,
                 Err(reason) => {
                     increment(&mut summary.rejection_counts, "global_order_13_failed");
@@ -1186,13 +1200,13 @@ fn search_frozen_family() -> Result<SearchResult, String> {
             };
             let mut sources = Vec::new();
             for prime in (3..=97u64).filter(|prime| is_prime(*prime)) {
-                let roots = split_roots(candidate.d, prime);
+                let roots = split_roots(candidate.d, prime, &mut summary.cost);
                 if roots.is_empty() {
                     increment(&mut summary.rejection_counts, "source_prime_not_split");
                     continue;
                 }
                 for root in roots {
-                    match screen_source(&candidate, &multiples, prime, root) {
+                    match screen_source(&candidate, &multiples, prime, root, &mut summary.cost) {
                         Ok(source) => sources.push(source),
                         Err(reason) => increment(&mut summary.rejection_counts, &reason),
                     }
@@ -1200,13 +1214,13 @@ fn search_frozen_family() -> Result<SearchResult, String> {
             }
             let mut auxiliary_primes = Vec::new();
             for prime in (3..=199u64).filter(|prime| is_prime(*prime)) {
-                let roots = split_roots(candidate.d, prime);
+                let roots = split_roots(candidate.d, prime, &mut summary.cost);
                 if roots.is_empty() {
                     increment(&mut summary.rejection_counts, "auxiliary_prime_not_split");
                     continue;
                 }
                 for root in roots {
-                    match screen_auxiliary(&candidate, &multiples, prime, root) {
+                    match screen_auxiliary(&candidate, &multiples, prime, root, &mut summary.cost) {
                         Ok(auxiliary) => auxiliary_primes.push(auxiliary),
                         Err(reason) => increment(&mut summary.rejection_counts, &reason),
                     }
@@ -1418,10 +1432,10 @@ fn non_torsion_control(work: &mut StageCost) -> Result<(Vec<u64>, u64), String> 
     let mut orders = Vec::new();
     let mut common = 0;
     for prime in (3..=97u64).filter(|prime| is_prime(*prime)) {
-        let Some(root) = split_roots(d, prime).first().copied() else {
+        let Some(root) = split_roots(d, prime, work).first().copied() else {
             continue;
         };
-        let residue = Residue::new(d, prime, root)?;
+        let residue = Residue::new(d, prime, root, work)?;
         let (delta, _) = curve.invariants(work);
         if residue.reduce(&delta, work)? == 0 {
             continue;
@@ -1475,10 +1489,10 @@ fn build_controls(
         .filter(|prime| is_prime(*prime))
         .find(|prime| {
             BigInt::from(candidate.d).mod_floor(&BigInt::from(*prime)) != BigInt::zero()
-                && split_roots(candidate.d, *prime).is_empty()
+                && split_roots(candidate.d, *prime, transport).is_empty()
         })
         .ok_or_else(|| "no non-split control prime found".to_string())?;
-    let non_split_rejected = split_roots(candidate.d, non_split_prime).is_empty();
+    let non_split_rejected = split_roots(candidate.d, non_split_prime, transport).is_empty();
     let (non_torsion_reduction_orders, non_torsion_order_gcd) = non_torsion_control(model)?;
 
     let nonsplit_curve = FpCurve {
@@ -1553,10 +1567,10 @@ fn build_positive(
         source,
         auxiliary,
     } = selection;
-    let mut model = StageCost::default();
+    let mut model = summary.cost.clone();
     let multiples = global_multiples(&candidate, &mut model)?;
-    let source_residue = Residue::new(candidate.d, source.prime, source.root)?;
-    let auxiliary_residue = Residue::new(candidate.d, auxiliary.prime, auxiliary.root)?;
+    let source_residue = Residue::new(candidate.d, source.prime, source.root, &mut model)?;
+    let auxiliary_residue = Residue::new(candidate.d, auxiliary.prime, auxiliary.root, &mut model)?;
     model.equality_checks += 2;
     if source_residue.reduce(&candidate.discriminant, &mut model)? == 0
         || auxiliary_residue.reduce(&candidate.discriminant, &mut model)? != 0
@@ -1569,7 +1583,8 @@ fn build_positive(
     let lifted = Residue::new(
         candidate.d,
         auxiliary.prime * auxiliary.prime,
-        hensel_root(candidate.d, auxiliary.prime, auxiliary.root)?,
+        hensel_root(candidate.d, auxiliary.prime, auxiliary.root, &mut model)?,
+        &mut model,
     )?;
     if lifted.reduce(&candidate.discriminant, &mut model)? == 0 {
         return Err("selected auxiliary discriminant valuation is not one".into());
@@ -1818,24 +1833,30 @@ mod tests {
             value.mul(&value.inv(&mut work).unwrap(), &mut work),
             Quadratic::integer(d, 1)
         );
-        let residue = Residue::new(d, 13, 2).unwrap();
+        let residue = Residue::new(d, 13, 2, &mut work).unwrap();
         assert_eq!(residue.reduce(&sqrt_d, &mut work).unwrap(), 2);
-        assert_eq!(split_roots(d, 3), Vec::<u64>::new());
-        assert_eq!(split_roots(d, 13), vec![2, 11]);
-        let lifted = hensel_root(d, 13, 2).unwrap();
+        assert_eq!(split_roots(d, 3, &mut work), Vec::<u64>::new());
+        assert_eq!(split_roots(d, 13, &mut work), vec![2, 11]);
+        let lifted = hensel_root(d, 13, 2, &mut work).unwrap();
         assert_eq!((lifted * lifted) % 169, 17);
     }
 
     #[test]
     fn literature_t2_model_has_certified_order_13() {
-        let candidate = Candidate::new(2, 1).unwrap();
+        let mut work = StageCost::default();
+        let candidate = Candidate::new(2, 1, &mut work).unwrap();
         assert_eq!(candidate.d, 17);
         assert_eq!(candidate.s.b, rational(1));
-        let mut work = StageCost::default();
         let multiples = global_multiples(&candidate, &mut work).unwrap();
-        assert_eq!(multiples.len(), 14);
+        assert_eq!(multiples.len(), 13);
         assert_eq!(multiples[0], GlobalPoint::Infinity);
-        assert_eq!(multiples[13], GlobalPoint::Infinity);
+        assert_eq!(
+            candidate
+                .curve
+                .scalar_mul(13, &multiples[1], &mut work)
+                .unwrap(),
+            GlobalPoint::Infinity
+        );
         assert!(multiples[1..13]
             .iter()
             .all(|point| point != &GlobalPoint::Infinity));
@@ -1876,6 +1897,24 @@ mod tests {
             "map-certified" => {
                 let positive = first.positive.as_ref().unwrap();
                 assert_eq!(positive.global_generator_order, 13);
+                assert_eq!(positive.parameter, "t=-4/1,D=6641");
+                assert_eq!(positive.source.prime, 31);
+                assert_eq!(positive.source.root, 10);
+                assert_eq!(positive.source.group_order, 26);
+                assert_eq!(positive.source.trace, 6);
+                assert_eq!(positive.auxiliary.prime, 131);
+                assert_eq!(positive.auxiliary.root, 22);
+                assert_eq!(positive.auxiliary.node, "(106,32)");
+                assert_eq!(positive.auxiliary.tangent_slopes, [10, 47]);
+                assert_eq!(positive.auxiliary.torus_generator, 113);
+                assert_eq!(
+                    positive
+                        .sections
+                        .iter()
+                        .map(|section| section.torus_image)
+                        .collect::<Vec<_>>(),
+                    [1, 113, 62, 63, 45, 107, 39, 84, 60, 99, 52, 112, 80]
+                );
                 assert!(positive.source_ordinary);
                 assert_eq!(positive.reduction_homomorphism_pairs, 169);
                 assert_eq!(positive.homomorphism_pairs, 169);

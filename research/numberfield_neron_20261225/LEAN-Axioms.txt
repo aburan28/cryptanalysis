@@ -1,0 +1,13 @@
+Lean 4.35.0; crypto-lean revision cc9cb0eac8164967dc12990d29cf51578a02e7ff.
+Command: lake env lean NumberfieldCertificates.lean (run through the crypto-lean environment).
+
+'NumberfieldNeron.split_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberfieldNeron.homomorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberfieldNeron.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberfieldNeron.generator_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberfieldNeron.inverse_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberfieldNeron.subgroup_roundtrips' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Standalone olean build used `-R research/numberfield_neron_20261225`.
+`leanchecker NumberfieldCertificates` with `.resume` prepended to LEAN_PATH exited 0.
+No sorry, admit, sorryAx, custom research axiom, or native evaluation appears in the source.
