@@ -1,0 +1,222 @@
+# Experiment Spec: NF-XEDNI-GROWING-RANK-20261225
+# Resolving remaining open crevices of LEAD-TRF-global-lift-small-height & LEAD-ICP-char0-lifting-xedni-smoothness
+# (Closure Note Prop 3 Number-Field Height Normalization, Prop 4 Silverman-Suzuki Growing Rank, Round 7-8 r=6..12 & Reused-Mask Audit)
+schema: crypto.experiment/v1
+id: EXP-NF-XEDNI-GROWING-RANK-001
+version: 1
+title: "Number-Field Relative-vs-Absolute Weil Height Normalization (Prop 3), High-Rank r=6..12 & Reused-Mask Xedni Audit (Round 7-8), and Concrete 256-Bit Silverman-Suzuki Rank-Growth Margin Formalization (Prop 4)"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - xedni-calculus
+  - number-field-lifts
+  - weil-height-normalization
+  - growing-rank
+  - reused-masks
+  - silverman-suzuki
+  - lead-atlas-closure
+links:
+  protocol: research/prime_field_nf_xedni_growing_rank_20261225/PROTOCOL.md
+  results: research/prime_field_nf_xedni_growing_rank_20261225/REPORT.md
+  predecessors:
+    - LEAD-TRF-global-lift-small-height
+    - LEAD-ICP-char0-lifting-xedni-smoothness
+    - cryptanalysis#3272
+    - cryptanalysis#3392
+    - KR-IC-cd159a
+question:
+  summary: >-
+    Strictly extending PR #3272 (over-Q LLL congruence lifts) and PR #3392 (p-adic canonical/CM lifts)
+    to resolve the remaining open crevices of LEAD-TRF-global-lift-small-height and
+    LEAD-ICP-char0-lifting-xedni-smoothness: (1) across K in {Q(sqrt(-1)), Q(sqrt(-3)), Q(sqrt(2)),
+    Q(2^{1/3})} and split (f=1) vs inert (f=2) prime ideals at 10b..18b, does exact i128 LLL lifting
+    confirm h_abs ~ (f/d)*log(p) while relative height h_K = d*h_abs ~ f*log(p) keeps Minkowski
+    bit-volume strictly degree-d invariant (and strictly worse for f>1), yielding 0 excess blind m=3,4
+    relations vs 100% planted E(K) detection; (2) across r in {6,7,8,9,10,12} at 8b..14b under both
+    fresh-mask and reused-mask (M=20 pool) schedules, do exact cubic-to-Weierstrass lifts (with
+    preregistered T3 unimodular basis at r=9), r=10,12 cubic overdetermination, SA-05b global collision
+    subtraction, and planted r=9,10,12 positive controls show generic O(1/p) non-trivial yield and
+    E2E ops30 strictly above cold W=16 Pollard rho; (3) at b=256 bits across r=2..32, what exact
+    Silverman-Suzuki packing threshold and Weierstrass/cubic linear-fit overdetermination govern
+    r ~ 256/log2(256) = 32; and (4) does zero-dependency core Lean 4 formally prove Prop 3 height
+    invariance, Weierstrass/cubic fit ceilings, reused-mask floors, T3 unimodularity, and 256-bit
+    packing bounds with >= 26 theorems and 0 sorry?
+  questions:
+    - id: Q1
+      text: "Across K in {Q(sqrt(-1)), Q(sqrt(-3)), Q(sqrt(2)), Q(2^{1/3})} and f in {1, 2} at 10b..18b, do exact i128 LLL lifts match Minkowski h_abs ~ (f/d)*log(p) and h_K ~ f*log(p), with 100% (80/80) planted E(K) m=3,4 detection and 0 excess blind relations?"
+    - id: Q2
+      text: "Across r in {6,7,8,9,10,12} at 8b..14b under fresh-mask and reused-mask (M=20) schedules, do planted r=9,10,12 controls achieve 100% (30/30) detection, blind r=10,12 tuples have 0% linear cubic fits, preregistered T3 stabilize r=9 below 4.94, and both mask models stay at generic non-trivial yield and >1.0x cold W=16 Pollard rho?"
+    - id: Q3
+      text: "At b=256 bits across r=2..32 with Mazur T=16, do exact margins reproduce Closure Note r=2..9 (+114.8..-149.5 bits), quantify Petsche's >10^13 gap, and prove Silverman-Suzuki's poly-height rank s=32 hits 27 Weierstrass / 23 cubic overdetermination constraints?"
+    - id: Q4
+      text: "Does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) prove >= 26 theorems (0 sorry, standard axioms only) covering Prop 3 normalization invariance, Weierstrass/cubic ceilings, T3 unimodularity, reused-mask floors, and 256-bit packing thresholds?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "All 8 (K, f) strata match h_abs slope f/d (+/-0.12) and h_K slope f (+/-0.15); planted E(K) m=3,4 controls detect 80/80 (100%); blind lifts have 0 global E_tilde(K) dependencies and generic mod-p yield (z < 3.0)."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Planted r=9,10,12 controls detect 30/30 (100%); blind r=10,12 linear cubic fit rate is 0%; r=9 preregistered T3 ratio drops below 4.94; post-SA-05b non-trivial yield is generic (z < 3.0 on b >= 10) and both fresh-mask and reused-mask E2E ops30 strictly exceed cold W=16 Pollard rho (>1.0x) with 256/256 exact rho/rho_aa solves and 0 A/A drift."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "256-bit T=16 margins reproduce +114.8..-149.5 bits at r=2..9 and continue monotonically negative to r=32; Silverman-Suzuki requires X/lambda > 2^25 at s<=9 and ~46.8 at s=32 (overdetermined by 27 Weierstrass / 23 plane-cubic equations)."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "lean/NfXedniGrowingRank.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 26 kernel-checked theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-nf-xedni-growing-rank-20261225
+  commit: TBD
+  frozen: []
+paths:
+  root: research/prime_field_nf_xedni_growing_rank_20261225
+  out: research/prime_field_nf_xedni_growing_rank_20261225/results
+matrix:
+  axes:
+    panel1_field: ["q_sqrt_neg1", "q_sqrt_neg3", "q_sqrt_2", "q_cbrt_2"]
+    panel1_inertia: [1, 2]
+    panel2_rung: [8, 10, 12, 14]
+    panel2_rank: [6, 7, 8, 9, 10, 12]
+    panel2_mask_mode: ["fresh_mask", "reused_mask"]
+  id_template: "b{{panel2_rung}}-r{{panel2_rank}}-{{panel2_mask_mode}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_nf_xedni_growing_rank_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of Prop 3 height invariance, Weierstrass/cubic ceilings, reused-mask floors, T3 unimodularity, and 256-bit packing thresholds"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_nf_xedni_growing_rank_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-nf-xedni-growing-rank
+    title: "Execute Panel 1 number-field LLL lifts, Panel 2 high-rank r=6..12 fresh-vs-reused-mask Xedni audit, and Panel 3 256-bit Silverman-Suzuki margin sweep"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_nf_xedni_growing_rank_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/prime_field_nf_xedni_growing_rank_20261225/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_nf_xedni_growing_rank_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_nf_xedni_growing_rank_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.012
+metrics:
+  - id: panel1-planted-detection-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 80 planted dependent E(K) m=3,4 positive controls detected (required 1.0)."
+    source:
+      file: research/prime_field_nf_xedni_growing_rank_20261225/results/measurements.json
+      path: panel1_planted_detection_rate
+    primary: true
+  - id: panel1-min-rel-slope-over-f
+    kind: derived
+    unit: ratio
+    description: "Minimum ratio slope(h_K vs log p) / f across all 8 (K, f) strata (Minkowski invariance predicts ~1.0, required >= 0.85)."
+    source:
+      file: research/prime_field_nf_xedni_growing_rank_20261225/results/measurements.json
+      path: panel1_min_rel_slope_over_f
+    primary: true
+  - id: panel2-planted-detection-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 30 planted rank-deficient r=9,10,12 E'(Q) positive controls detected (required 1.0)."
+    source:
+      file: research/prime_field_nf_xedni_growing_rank_20261225/results/measurements.json
+      path: panel2_planted_detection_rate
+    primary: true
+  - id: panel2-min-xedni-vs-rho-ops30
+    kind: derived
+    unit: ratio
+    description: "Minimum E2E ops30 ratio of Xedni (fresh_mask or reused_mask) over cold W=16 Pollard rho across all 8b..14b x r=6..12 cells (> 1.0 confirms strict loss)."
+    source:
+      file: research/prime_field_nf_xedni_growing_rank_20261225/results/measurements.json
+      path: panel2_min_xedni_vs_rho_ops30
+    primary: true
+  - id: panel3-s32-cubic-overdet
+    kind: derived
+    unit: count
+    description: "Plane-cubic linear-fit overdetermination count s - 9 at Silverman-Suzuki rank s = 32 (23 surplus equations; 27 for 5-coeff Weierstrass)."
+    source:
+      file: research/prime_field_nf_xedni_growing_rank_20261225/results/measurements.json
+      path: panel3_s32_cubic_overdet
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-NF-XEDNI-GROWING-RANK
+      about: [Q1, Q2, Q3]
+      when: "Panel 1 slope(h_K)/f < 0.85 or blind E(K) global/mod-p yield exceeds generic (z >= 3.0), OR Panel 2 fresh/reused-mask non-trivial yield exceeds generic (z >= 3.0 on b >= 10) or E2E ops30 < 1.0x cold W=16 Pollard rho or any blind r=10,12 cubic fits, OR Panel 3 s<=9 reaches 2^128 at poly height"
+      verdict: "falsifier-triggered (non-generic number-field compression, high-rank/reused-mask escape, or 256-bit packing breach detected)"
+    - id: CLOSED-OBSTRUCTED-PROOF-AND-EMPIRICAL
+      about: [Q1, Q2, Q3, Q4]
+      when: "all positive controls pass 100% (Panel 1 80/80, Panel 2 30/30, rho 256/256 with 0 A/A drift), runtime < 40 s, FALSIFIER-NF-XEDNI-GROWING-RANK is NOT triggered, and Lean 4 proves >= 26 theorems with 0 sorry"
+      verdict: "closed_obstructed (proof + three-panel empirical audit close Prop 3 number-field height normalization, Round 7-8 r=6..12 & reused-mask Xedni, and Prop 4 256-bit Silverman-Suzuki linear-fit ceilings)"
+  invalidation:
+    - "Any planted positive control failing detection (Panel 1 < 80/80 or Panel 2 < 30/30)."
+    - "Any of the 256 Panel 2 rho/rho_aa solves failing [x]P == Q, or non-zero rho A/A work drift."
+    - "Any non-zero sorry or non-standard axiom in lean/NfXedniGrowingRank.lean."
+  censoring:
+    - "Full Panel 1 + Panel 2 + Panel 3 runtime must remain strictly < 40 s."
+reporting:
+  results_file: research/prime_field_nf_xedni_growing_rank_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_nf_xedni_growing_rank_20261225/results/measurements.json
+    - research/prime_field_nf_xedni_growing_rank_20261225/REPORT.md
+    - research/prime_field_nf_xedni_growing_rank_20261225/REPORT.svg
+    - research/prime_field_nf_xedni_growing_rank_20261225/REPORT.pdf
+    - research/prime_field_nf_xedni_growing_rank_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]
