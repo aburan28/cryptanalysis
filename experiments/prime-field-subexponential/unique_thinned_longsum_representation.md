@@ -255,6 +255,57 @@ split divisor contains `P` with probability `O_g(1/p)`.
 This weaker boundary estimate suffices for the collision screen.
 [pcc:unverified]
 
+An **average-class Fourier bound** reaches below the pointwise
+threshold. Fix a residual degree `h>g` independent of `p`,
+let `C_h=binom(M,h)`, and let `D_h(T)` count distinct rational
+`h`-point divisors in class `T`. For the probability law
+`nu_h(T)=D_h(T)/C_h`, the coefficient estimate above gives
+each nontrivial Fourier coefficient
+
+`|hat(nu_h)(chi)|=O_(g,h)(p^(-h/2))`.
+
+Parseval, with the uniform target average over `N` classes,
+therefore gives
+
+`E_T[|N*nu_h(T)-1|^2]
+ = sum_(chi nontrivial) |hat(nu_h)(chi)|^2
+ = O_(g,h)(p^(g-h))`.
+
+By Chebyshev, at most
+`O_(g,h)(epsilon^(-2)*p^(2g-h))` classes have
+relative split-count error above `epsilon`. In particular
+for `h=2g` there are only `O_g(epsilon^(-2))` such classes,
+and for `h=2g-1` at most `O_g(p*epsilon^(-2))`.
+This identifies an exceptional-set size, not its classes.
+[pcc:unverified]
+
+The same estimate applies to degree-`h-1` divisors on
+`C(F_p)\{P}`: removing one point changes each curve-character
+sum by at most one. If `g+2<=h<=2g` and an old-label set
+`O` of `U=p^o(1)` points is fixed independently of a
+uniform residual class `T`, apply Chebyshev to `D_h(T)` and
+to every shifted excluded-point count
+`D_(h-1)^(C\{P})(T-[P])`, `P in O`. Choosing
+`epsilon=p^(-delta)` with
+`0<delta<(h-g-1)/2` gives an exceptional fraction at most
+
+`O_(g,h)(epsilon^(-2)*p^(g-h)
+ + U*epsilon^(-2)*p^(g-h+1))=o(1)`.
+
+If `h<=2g-2`, also remove the special line bundles with
+`h^0(K_C tensor L^(-1))>0`. They form at most
+`O_g(p^(2g-2-h))` classes, since their Serre-dual bundles
+lie in `W_(2g-2-h)`; their density is `o(1)`. For
+`h>=2g-1` there are none. Outside these exceptional sets,
+`h^0(L)=h-g+1`, so a uniform projective section splits with
+probability `(1+o(1))/h!`, and a uniform accepted split
+divisor contains each `P in O` with probability
+`(1+o(1))*h/M`. For genus two this covers residual degree
+four; for every fixed genus it covers degrees `g+2` through
+`2g`. It does not cover residual classes or old-label sets
+chosen from the target or an adaptive transcript, nor the
+degree-`g+1` point marginals. [pcc:unverified]
+
 Suppose a procedure keeps an initial set of `U_0=p^o(1)` known
 point labels and makes `R=p^o(1)` relation calls. At each call
 it may choose the target class, old points to force, and residual
@@ -2816,6 +2867,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Result | Lean declaration | Missing formal bridge |
 | --- | --- | --- |
 | Uniform fresh-section split count and private-column screen | None | Curve-character bound, Cauchy coefficient estimate, divisor/section bijection, and accepted-divisor overlap |
+| Average-class split count and point marginals for fixed `g+2<=h<=2g` | None | Character coefficient bound, finite-group Parseval, excluded-point count, special-bundle count, and Riemann--Roch section dimension |
 | Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
 | Canonical basepoint locus, shorter-sum equivalence, and fixed-base coverage at residual degree `2g-1` | None | Riemann--Roch classification, line-bundle class identity, Abel--Jacobi point injectivity, Picard uniformity, binomial coverage, and genus-two split-fiber count |
@@ -3150,9 +3202,10 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
    including negative instances. [pcc:unverified]
 
 5. **Degree-`2g` residual atlas.** The uniform collision screen now
-   reaches residual degree `2g+1`. Classify the split degree-`2g`
-   residual bundles and their point marginals by the exceptional
-   Riemann--Roch strata. At degree `2g-1`, the only deterministic
+   reaches residual degree `2g+1`, and Parseval controls almost
+   every degree-`2g` class. Identify its `O_g(1)` possible
+   constant-error classes and their point marginals. At degree
+   `2g-1`, the only deterministic
    basepoint locus is `K_C(P)`, and the original square-log base
    covers only `o(1)` of targets through this route. An algorithm
    on a larger base still needs to choose the
