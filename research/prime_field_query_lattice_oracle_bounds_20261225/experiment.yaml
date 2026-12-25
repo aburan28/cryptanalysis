@@ -1,5 +1,9 @@
 # Experiment Spec: QUERY-LATTICE-ORACLE-BOUNDS-20261225
 # Closing exotic-oracle atlas leads LEAD-EXO-coordinate-revealing-oracles, LEAD-EXO-low-degree-query-lower-bound, and LEAD-EXO-lattice-query-lower-bound (SA-13c)
+# Implementation Commit: b64e51aef6dade7aa6b67af67cce62fa656d94c9
+# Otto Audit Status: accept (score 3116, 4 entries, head sha256:67d12411d7420f897afeec27aa1d7d9c92f2c0c40d11c1612dfc9c9cac4a9396) [pcc:unverified]
+# Lean 4 Verification: 36 theorems (0 sorry) in research/prime_field_query_lattice_oracle_bounds_20261225/lean/QueryLatticeOracleBounds.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, P1A 48/48 ex 0 coll + 60/60 rho slope=0.4674, P1B 384/384 planted + 384/384 col min_ratio=1.237x D_exp=0.503, P2 160/160 Coppersmith + 1920 blind 0 excess, m2=0.9106 m3=0.5954 m4=0.6569 vs rho=0.5361 in 0.915s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-QUERY-LATTICE-ORACLE-BOUNDS-001
 version: 1
@@ -65,7 +69,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-query-lattice-oracle-bounds-20261225
-  commit: PENDING_IMPL_COMMIT
+  commit: b64e51aef6dade7aa6b67af67cce62fa656d94c9
   frozen:
     - path: research/prime_field_query_lattice_oracle_bounds_20261225/PROTOCOL.md
       sha256: c37c3fb9e59222e88c850e533c8b61d8ff871a697402a0a163733c233dd92642
@@ -73,6 +77,10 @@ source:
       sha256: 92458283d40cd04b14859d32bd101c641152efb66cfadf2a09fdf3c97e93060b
     - path: research/prime_field_query_lattice_oracle_bounds_20261225/SEEDS.json
       sha256: 8b5538ae09370bcb9a83973761b02ebffd7e337a147223180736d7cfed31813b
+    - path: research/prime_field_query_lattice_oracle_bounds_20261225/native/Cargo.toml
+      sha256: 399d210c986420d550b6706221254f381de1eedc83b1d43aed745204bd7dab25
+    - path: research/prime_field_query_lattice_oracle_bounds_20261225/lean/QueryLatticeOracleBounds.lean
+      sha256: 9caf7a2efc45d731c0b34d70387c507bfd025b9ac1b328fa4f80d81d11b332a4
 paths:
   root: research/prime_field_query_lattice_oracle_bounds_20261225
   out: research/prime_field_query_lattice_oracle_bounds_20261225/results

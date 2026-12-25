@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1500Z-query-lattice-oracle-bounds-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11302,6 +11302,121 @@
         }
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.236679,
+      "latest": 1.236679,
+      "latest_derived": {},
+      "metric": "panel1b_min_dl_work_ratio_vs_d1",
+      "points": [
+        {
+          "commit": "b64e51aef6da",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 384,
+          "record": "20261225T1500Z-query-lattice-oracle-bounds-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "QUERY-LATTICE-ORACLE-BOUNDS-20261225: P1A 48/48 exact separation (0 coll) vs 60/60 rho (0.4674); P1B 384/384 planted + 384/384 col (W_DL 1.237x-6.922x of D=1); P2 160/160 Coppersmith vs 1920 blind LLL+BKZ-4 (0 excess, m2=0.9106 m3=0.5954 m4=0.6569 vs rho=0.5361) in 0.915s; Otto audit --reverify exit 0; Lean 4 36 theorems 0 sorry [pcc:unverified]",
+          "value": 1.236679
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.910598,
+      "latest": 0.910598,
+      "latest_derived": {},
+      "metric": "panel2_m2_sa13c_slope",
+      "points": [
+        {
+          "commit": "b64e51aef6da",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 160,
+          "record": "20261225T1500Z-query-lattice-oracle-bounds-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "QUERY-LATTICE-ORACLE-BOUNDS-20261225: P1A 48/48 exact separation (0 coll) vs 60/60 rho (0.4674); P1B 384/384 planted + 384/384 col (W_DL 1.237x-6.922x of D=1); P2 160/160 Coppersmith vs 1920 blind LLL+BKZ-4 (0 excess, m2=0.9106 m3=0.5954 m4=0.6569 vs rho=0.5361) in 0.915s; Otto audit --reverify exit 0; Lean 4 36 theorems 0 sorry [pcc:unverified]",
+          "value": 0.910598
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.595377,
+      "latest": 0.595377,
+      "latest_derived": {},
+      "metric": "panel2_m3_charged_slope",
+      "points": [
+        {
+          "commit": "b64e51aef6da",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 160,
+          "record": "20261225T1500Z-query-lattice-oracle-bounds-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "QUERY-LATTICE-ORACLE-BOUNDS-20261225: P1A 48/48 exact separation (0 coll) vs 60/60 rho (0.4674); P1B 384/384 planted + 384/384 col (W_DL 1.237x-6.922x of D=1); P2 160/160 Coppersmith vs 1920 blind LLL+BKZ-4 (0 excess, m2=0.9106 m3=0.5954 m4=0.6569 vs rho=0.5361) in 0.915s; Otto audit --reverify exit 0; Lean 4 36 theorems 0 sorry [pcc:unverified]",
+          "value": 0.595377
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.536148,
+      "latest": 0.536148,
+      "latest_derived": {},
+      "metric": "panel2_rho_slope",
+      "points": [
+        {
+          "commit": "b64e51aef6da",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 160,
+          "record": "20261225T1500Z-query-lattice-oracle-bounds-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "QUERY-LATTICE-ORACLE-BOUNDS-20261225: P1A 48/48 exact separation (0 coll) vs 60/60 rho (0.4674); P1B 384/384 planted + 384/384 col (W_DL 1.237x-6.922x of D=1); P2 160/160 Coppersmith vs 1920 blind LLL+BKZ-4 (0 excess, m2=0.9106 m3=0.5954 m4=0.6569 vs rho=0.5361) in 0.915s; Otto audit --reverify exit 0; Lean 4 36 theorems 0 sorry [pcc:unverified]",
+          "value": 0.536148
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 3116.0,
+      "latest": 3116.0,
+      "latest_derived": {},
+      "metric": "total_verified_audit_events",
+      "points": [
+        {
+          "commit": "b64e51aef6da",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 3116,
+          "record": "20261225T1500Z-query-lattice-oracle-bounds-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "QUERY-LATTICE-ORACLE-BOUNDS-20261225: P1A 48/48 exact separation (0 coll) vs 60/60 rho (0.4674); P1B 384/384 planted + 384/384 col (W_DL 1.237x-6.922x of D=1); P2 160/160 Coppersmith vs 1920 blind LLL+BKZ-4 (0 excess, m2=0.9106 m3=0.5954 m4=0.6569 vs rho=0.5361) in 0.915s; Otto audit --reverify exit 0; Lean 4 36 theorems 0 sorry [pcc:unverified]",
+          "value": 3116.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
       "unit": "count"
     },
     {
