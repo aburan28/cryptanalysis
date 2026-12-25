@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Research prime-field pencils, jets, ribbons, SAT/SMT solvers, and cover discovery through auxiliary objects with Mythos-designed discriminating experiments (OpenCode, branch opencode/pencils-jets-ribbons-sat-covers-20261219, Conductor T-14046).
 - [ ] Generate and assess at least 12 novel non-generic ECDLP algorithms and specialized faster Groebner-basis mechanisms with plausibility arguments and discriminating experiments (OpenCode, branch opencode/non-generic-ecdlp-breakthroughs-20261218, Conductor T-14037).
 - [ ] Mythos-designed complex-height, integral/differential, and cost-derived ML relation-oracle experiments (OpenCode, branch opencode/high-risk-relation-oracles-20261218, Conductor T-14032).
 - [ ] Mythos-designed large-prime, PKM, torsion-presentation, and cost-distinct isogeny experiments (OpenCode, branch opencode/membership-transport-20261218, Conductor T-14031).

@@ -275,6 +275,7 @@ pub mod koblitz_symmetrised;
 pub mod lattice;
 #[cfg(feature = "fplll")]
 pub mod lattice_fplll;
+pub mod lead_priority;
 pub mod legacy_curve_attacks;
 pub mod m31_p256_resultant_multiradix_ic;
 pub mod matrix_f5_f2;
@@ -308,6 +309,7 @@ pub mod p256_structural;
 pub mod pairing_ghs_attacks;
 pub mod pc_degree_avg;
 pub mod pc_degree_harness;
+pub mod pencils_jets_ribbons_sat_covers;
 pub mod petit_quisquater;
 pub mod plane_quartic_pic;
 pub mod plane_quartic_transfer;
