@@ -1,5 +1,0 @@
-name = "SignedGainGraph"
-defaultTargets = ["SignedGainGraph"]
-
-[[lean_lib]]
-name = "SignedGainGraph"

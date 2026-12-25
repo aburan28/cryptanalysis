@@ -1,7 +1,0 @@
-name = "presentationWall"
-version = "0.1.0"
-defaultTargets = ["PresentationWall"]
-
-# Core Lean 4 only (lean-toolchain pins leanprover/lean4:v4.35.0); no [[require]].
-[[lean_lib]]
-name = "PresentationWall"
