@@ -1,0 +1,9 @@
+{
+  "experiment_id": "LHW-POLYMEM-COLLISION-20261222",
+  "curve": {"p": 33554467, "a": 1, "b": 234, "r": 33562153, "gx": 2, "gy": 32122201},
+  "total_primary_targets": 270,
+  "aa_control_cell": "m20_w5",
+  "aa_control_rows": 90,
+  "aa_mismatches": 0,
+  "elapsed_ms": 1077
+}

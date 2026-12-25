@@ -1,0 +1,85 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:94bfcdb3c2887f4bc70e4fbc411c8cc0cd736a09f808539c876fce9db7ed59fe",
+  "title": "Shioda-Tate plane-cubic pencil dependencies collapse from 100% on planted collinear/coconic tuples to O(1/N) pre-existing hits on generic random tuples with zero non-generic false positives",
+  "claim": "Across q in {31, 61, 127, 251} (8 seeded batches of 250 tuples per prime), switching from planted collinear r=3 and coconic r=6 tuples to generic non-degenerate random tuples reduces reducible-fiber component-relation hits by at least 90% at r=3 and at least 55% at r=6, with zero non-collinear/non-coconic false positives.",
+  "mechanism": "On a reduced 9-base-point blowup S = Bl_{B_1..B_9}(P^2), any shared point of two fiber components has intersection multiplicity >= 2 with E, so reducible fiber components partition the 9 base points disjointly and induce a relation on {sigma_1..sigma_r} iff a line contains 3 of S_0 or a conic contains 6 of S_0 (rate O(1/N)).",
+  "novelty_status": "known",
+  "prior_art": "Shioda 1990 (Mordell-Weil lattices), Cayley-Bacharach theorem for plane cubics, Silverman-Suzuki 1998 (Xedni obstructions).",
+  "arms": {
+    "planted_baseline": {
+      "command": ["bash", "run_arm.sh"],
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "description": "Planted collinear r=3 and planted irreducible-coconic r=6 positive-control tuples (250 per prime per seed)."
+    },
+    "planted_aa": {
+      "command": ["bash", "run_arm.sh"],
+      "seeds": [101, 102, 103, 104, 105, 106, 107, 108],
+      "description": "Planted positive-control arm on disjoint seeds (A/A negative control)."
+    },
+    "random_generic": {
+      "command": ["bash", "run_arm.sh"],
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "description": "Generic non-degenerate random r-tuples (250 per (q, r) cell per seed = 2,000 per cell total)."
+    }
+  },
+  "baseline": "planted_baseline",
+  "predictions": [
+    {
+      "metric": "reducible_hits_r3",
+      "arm": "random_generic",
+      "relative_to": "planted_baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 900000,
+      "kill_below_ppm": 500000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "reducible_hits_r6",
+      "arm": "random_generic",
+      "relative_to": "planted_baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 550000,
+      "kill_below_ppm": 300000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "reducible_hits_r3",
+      "arm": "planted_aa",
+      "relative_to": "planted_baseline",
+      "max_abs_effect_ppm": 50000,
+      "aggregate": "sum"
+    },
+    {
+      "kind": "negative",
+      "metric": "reducible_hits_r6",
+      "arm": "planted_aa",
+      "relative_to": "planted_baseline",
+      "max_abs_effect_ppm": 50000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "At small prime q=31 (N=29), r=6 has C(6,3)+C(7,6)=27 subset tests of probability 1/29 each, causing ~73% legitimate pre-existing saturation that vanishes as O(1/N) at larger primes.",
+    "Non-transverse pencils (codimension >= 1) can exhibit multiplicity-2 tangency at base points, checked separately via unfiltered_no_b2_violations == 0."
+  ],
+  "falsification_criterion": "Refuted if generic random tuples fail to drop reducible-fiber hits below 50% of planted at r=3 or 70% at r=6, or if any non-collinear/non-coconic false positive occurs.",
+  "interpretation_limits": "Toy prime-order curves over q <= 251; establishes the algebraic specialization/Cayley-Bacharach obstruction, not a runtime or cryptographic solve claim.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any cryptographic-size ECDLP speedup claim",
+      "any claim of sub-rho complexity"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 60,
+    "max_runs": 30
+  },
+  "code": {
+    "run_arm.sh": "2566c61411e3d9a77efed75cc4517e280c7673a84171b6d6b1b2855692cd5957"
+  }
+}

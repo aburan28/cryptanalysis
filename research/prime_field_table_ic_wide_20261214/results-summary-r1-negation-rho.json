@@ -1,0 +1,4084 @@
+{
+  "protocol_sha256": "b5fa970c4d6f30fd436ba9f5612e6ff3a28b36da9e04656610187978fff5c2b9",
+  "result": {
+    "cells": [
+      {
+        "cell": "tic-p1031",
+        "curve": {
+          "a": 630,
+          "b": 940,
+          "generator": [
+            93,
+            421
+          ],
+          "group_order": 1049,
+          "p": 1031
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 7,
+                "targets_used": 29,
+                "total_ops": 39930
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 6,
+                "targets_used": 25,
+                "total_ops": 34359
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 7,
+                "targets_used": 22,
+                "total_ops": 30463
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 6,
+                "targets_used": 15,
+                "total_ops": 20961
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 7,
+                "targets_used": 47,
+                "total_ops": 63653
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 4,
+                "targets_used": 21,
+                "total_ops": 28971
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 7,
+                "targets_used": 20,
+                "total_ops": 27882
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 7,
+                "targets_used": 21,
+                "total_ops": 29269
+              }
+            ],
+            "mean_elimination_ops": 357.5,
+            "mean_lookups": 1498.75,
+            "mean_query_ops": 16073.75,
+            "mean_setup_ops_base_and_table": 607.0,
+            "mean_target_generation_ops": 15596.125,
+            "mean_targets_used": 25.0,
+            "mean_total_ops": 34436.0,
+            "mean_verify_ops": 302.875,
+            "n": 6,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 10,
+                "targets_used": 7,
+                "total_ops": 18375
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 11,
+                "targets_used": 5,
+                "total_ops": 13787
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 12,
+                "targets_used": 7,
+                "total_ops": 18399
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 12,
+                "targets_used": 5,
+                "total_ops": 13896
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 12,
+                "targets_used": 7,
+                "total_ops": 18451
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 11,
+                "targets_used": 4,
+                "total_ops": 11353
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 10,
+                "targets_used": 6,
+                "total_ops": 16076
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 10,
+                "targets_used": 7,
+                "total_ops": 18499
+              }
+            ],
+            "mean_elimination_ops": 691.375,
+            "mean_lookups": 863.125,
+            "mean_query_ops": 9199.875,
+            "mean_setup_ops_base_and_table": 1163.0,
+            "mean_target_generation_ops": 3884.25,
+            "mean_targets_used": 6.0,
+            "mean_total_ops": 16104.5,
+            "mean_verify_ops": 302.875,
+            "n": 9,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 19,
+                "targets_used": 3,
+                "total_ops": 14610
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 16,
+                "targets_used": 2,
+                "total_ops": 11018
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 25,
+                "targets_used": 3,
+                "total_ops": 15002
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 14,
+                "targets_used": 3,
+                "total_ops": 14506
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 19,
+                "targets_used": 3,
+                "total_ops": 14592
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 13,
+                "targets_used": 3,
+                "total_ops": 14402
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 16,
+                "targets_used": 3,
+                "total_ops": 14483
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 14,
+                "targets_used": 3,
+                "total_ops": 14592
+              }
+            ],
+            "mean_elimination_ops": 1218.125,
+            "mean_lookups": 757.875,
+            "mean_query_ops": 8114.25,
+            "mean_setup_ops_base_and_table": 1891.0,
+            "mean_target_generation_ops": 1866.5,
+            "mean_targets_used": 2.875,
+            "mean_total_ops": 14150.625,
+            "mean_verify_ops": 302.875,
+            "n": 12,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 48,
+                "targets_used": 2,
+                "total_ops": 23028
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 56,
+                "targets_used": 2,
+                "total_ops": 23360
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 48,
+                "targets_used": 2,
+                "total_ops": 23357
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 43,
+                "targets_used": 2,
+                "total_ops": 23089
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 46,
+                "targets_used": 2,
+                "total_ops": 23557
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 44,
+                "targets_used": 2,
+                "total_ops": 23401
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 56,
+                "targets_used": 2,
+                "total_ops": 23480
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 49,
+                "targets_used": 2,
+                "total_ops": 23119
+              }
+            ],
+            "mean_elimination_ops": 3088.5,
+            "mean_lookups": 1222.625,
+            "mean_query_ops": 13247.875,
+            "mean_setup_ops_base_and_table": 4050.0,
+            "mean_target_generation_ops": 1387.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 23298.875,
+            "mean_verify_ops": 302.875,
+            "n": 18,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 76,
+                "targets_used": 2,
+                "total_ops": 38117
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 76,
+                "targets_used": 2,
+                "total_ops": 37928
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 76,
+                "targets_used": 2,
+                "total_ops": 38390
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 76,
+                "targets_used": 2,
+                "total_ops": 36921
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 76,
+                "targets_used": 2,
+                "total_ops": 37385
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 76,
+                "targets_used": 2,
+                "total_ops": 37528
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 76,
+                "targets_used": 2,
+                "total_ops": 37333
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 76,
+                "targets_used": 2,
+                "total_ops": 37416
+              }
+            ],
+            "mean_elimination_ops": 5170.25,
+            "mean_lookups": 2021.625,
+            "mean_query_ops": 22290.5,
+            "mean_setup_ops_base_and_table": 6455.0,
+            "mean_target_generation_ops": 1387.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 37627.25,
+            "mean_verify_ops": 302.875,
+            "n": 23,
+            "successes": 8
+          }
+        ],
+        "matched_rho_mean_group_steps": 98.5,
+        "matched_rho_mean_ops": 2290.0,
+        "order": 1049,
+        "p": 1031
+      },
+      {
+        "cell": "tic-p4099",
+        "curve": {
+          "a": 3917,
+          "b": 3497,
+          "generator": [
+            28,
+            1944
+          ],
+          "group_order": 4057,
+          "p": 4099
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 8,
+                "targets_used": 17,
+                "total_ops": 37502
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 9,
+                "targets_used": 37,
+                "total_ops": 79746
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 6,
+                "targets_used": 24,
+                "total_ops": 51839
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 9,
+                "targets_used": 23,
+                "total_ops": 50199
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 9,
+                "targets_used": 31,
+                "total_ops": 67061
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 7,
+                "targets_used": 23,
+                "total_ops": 49866
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 8,
+                "targets_used": 34,
+                "total_ops": 73197
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 9,
+                "targets_used": 31,
+                "total_ops": 67061
+              }
+            ],
+            "mean_elimination_ops": 577.875,
+            "mean_lookups": 3078.875,
+            "mean_query_ops": 32727.125,
+            "mean_setup_ops_base_and_table": 930.0,
+            "mean_target_generation_ops": 21849.0,
+            "mean_targets_used": 27.5,
+            "mean_total_ops": 59558.875,
+            "mean_verify_ops": 396.0,
+            "n": 8,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 12,
+                "targets_used": 8,
+                "total_ops": 34214
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 15,
+                "targets_used": 7,
+                "total_ops": 30378
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 14,
+                "targets_used": 6,
+                "total_ops": 26321
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 18,
+                "targets_used": 5,
+                "total_ops": 22929
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 13,
+                "targets_used": 12,
+                "total_ops": 49634
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 14,
+                "targets_used": 9,
+                "total_ops": 38165
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 13,
+                "targets_used": 11,
+                "total_ops": 45791
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 13,
+                "targets_used": 12,
+                "total_ops": 49634
+              }
+            ],
+            "mean_elimination_ops": 1145.75,
+            "mean_lookups": 2309.5,
+            "mean_query_ops": 24435.0,
+            "mean_setup_ops_base_and_table": 1902.0,
+            "mean_target_generation_ops": 6945.0,
+            "mean_targets_used": 8.75,
+            "mean_total_ops": 37133.25,
+            "mean_verify_ops": 396.0,
+            "n": 12,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 25,
+                "targets_used": 4,
+                "total_ops": 30778
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 18,
+                "targets_used": 3,
+                "total_ops": 24568
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 20,
+                "targets_used": 3,
+                "total_ops": 24633
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 19,
+                "targets_used": 3,
+                "total_ops": 24707
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 23,
+                "targets_used": 3,
+                "total_ops": 24738
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 18,
+                "targets_used": 4,
+                "total_ops": 30897
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 19,
+                "targets_used": 4,
+                "total_ops": 31023
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 23,
+                "targets_used": 3,
+                "total_ops": 24738
+              }
+            ],
+            "mean_elimination_ops": 1928.0,
+            "mean_lookups": 1619.375,
+            "mean_query_ops": 17160.25,
+            "mean_setup_ops_base_and_table": 3246.0,
+            "mean_target_generation_ops": 2660.625,
+            "mean_targets_used": 3.375,
+            "mean_total_ops": 27010.25,
+            "mean_verify_ops": 396.0,
+            "n": 16,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 41,
+                "targets_used": 2,
+                "total_ops": 38508
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 46,
+                "targets_used": 2,
+                "total_ops": 38774
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 47,
+                "targets_used": 2,
+                "total_ops": 38291
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 42,
+                "targets_used": 2,
+                "total_ops": 39595
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 46,
+                "targets_used": 2,
+                "total_ops": 38686
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 43,
+                "targets_used": 2,
+                "total_ops": 39172
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 34,
+                "targets_used": 2,
+                "total_ops": 38664
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 46,
+                "targets_used": 2,
+                "total_ops": 38686
+              }
+            ],
+            "mean_elimination_ops": 4191.875,
+            "mean_lookups": 2207.125,
+            "mean_query_ops": 23530.0,
+            "mean_setup_ops_base_and_table": 6888.0,
+            "mean_target_generation_ops": 1584.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 38797.0,
+            "mean_verify_ops": 396.0,
+            "n": 24,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 103,
+                "targets_used": 2,
+                "total_ops": 69923
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 103,
+                "targets_used": 2,
+                "total_ops": 68910
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 103,
+                "targets_used": 2,
+                "total_ops": 68665
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 103,
+                "targets_used": 2,
+                "total_ops": 70548
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 103,
+                "targets_used": 2,
+                "total_ops": 68183
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 103,
+                "targets_used": 2,
+                "total_ops": 68673
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 103,
+                "targets_used": 2,
+                "total_ops": 69841
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 103,
+                "targets_used": 2,
+                "total_ops": 68183
+              }
+            ],
+            "mean_elimination_ops": 8460.125,
+            "mean_lookups": 3966.375,
+            "mean_query_ops": 42691.25,
+            "mean_setup_ops_base_and_table": 12018.0,
+            "mean_target_generation_ops": 1584.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 69115.75,
+            "mean_verify_ops": 396.0,
+            "n": 32,
+            "successes": 8
+          }
+        ],
+        "matched_rho_mean_group_steps": 144.75,
+        "matched_rho_mean_ops": 3511.625,
+        "order": 4057,
+        "p": 4099
+      },
+      {
+        "cell": "tic-p16411",
+        "curve": {
+          "a": 11994,
+          "b": 11526,
+          "generator": [
+            6700,
+            6590
+          ],
+          "group_order": 16573,
+          "p": 16411
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 12,
+                "targets_used": 46,
+                "total_ops": 195038
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 13,
+                "targets_used": 26,
+                "total_ops": 112158
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 13,
+                "targets_used": 13,
+                "total_ops": 58346
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 11,
+                "targets_used": 14,
+                "total_ops": 61956
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 14,
+                "targets_used": 14,
+                "total_ops": 62597
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 14,
+                "targets_used": 18,
+                "total_ops": 78876
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 13,
+                "targets_used": 35,
+                "total_ops": 149521
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 13,
+                "targets_used": 29,
+                "total_ops": 125055
+              }
+            ],
+            "mean_elimination_ops": 1092.5,
+            "mean_lookups": 6434.5,
+            "mean_query_ops": 68023.0,
+            "mean_setup_ops_base_and_table": 2122.0,
+            "mean_target_generation_ops": 27234.875,
+            "mean_targets_used": 24.375,
+            "mean_total_ops": 105443.375,
+            "mean_verify_ops": 536.5,
+            "n": 12,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 19,
+                "targets_used": 7,
+                "total_ops": 64616
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 19,
+                "targets_used": 6,
+                "total_ops": 56413
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 25,
+                "targets_used": 4,
+                "total_ops": 40535
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 23,
+                "targets_used": 5,
+                "total_ops": 48645
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 25,
+                "targets_used": 6,
+                "total_ops": 57224
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 23,
+                "targets_used": 7,
+                "total_ops": 65194
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 24,
+                "targets_used": 5,
+                "total_ops": 48231
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 22,
+                "targets_used": 7,
+                "total_ops": 65011
+              }
+            ],
+            "mean_elimination_ops": 2406.875,
+            "mean_lookups": 3594.875,
+            "mean_query_ops": 37956.75,
+            "mean_setup_ops_base_and_table": 4309.0,
+            "mean_target_generation_ops": 6929.625,
+            "mean_targets_used": 5.875,
+            "mean_total_ops": 55733.625,
+            "mean_verify_ops": 536.5,
+            "n": 18,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 26,
+                "targets_used": 4,
+                "total_ops": 62229
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 26,
+                "targets_used": 3,
+                "total_ops": 48522
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 32,
+                "targets_used": 3,
+                "total_ops": 50218
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 28,
+                "targets_used": 4,
+                "total_ops": 62422
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 27,
+                "targets_used": 4,
+                "total_ops": 62809
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 29,
+                "targets_used": 4,
+                "total_ops": 62813
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 28,
+                "targets_used": 3,
+                "total_ops": 49323
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 26,
+                "targets_used": 4,
+                "total_ops": 62009
+              }
+            ],
+            "mean_elimination_ops": 3631.0,
+            "mean_lookups": 3668.125,
+            "mean_query_ops": 38712.75,
+            "mean_setup_ops_base_and_table": 6709.0,
+            "mean_target_generation_ops": 4285.75,
+            "mean_targets_used": 3.625,
+            "mean_total_ops": 57543.125,
+            "mean_verify_ops": 536.5,
+            "n": 23,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 49,
+                "targets_used": 2,
+                "total_ops": 80958
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 54,
+                "targets_used": 2,
+                "total_ops": 79627
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 53,
+                "targets_used": 2,
+                "total_ops": 80440
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 57,
+                "targets_used": 2,
+                "total_ops": 80095
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 43,
+                "targets_used": 2,
+                "total_ops": 80012
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 51,
+                "targets_used": 2,
+                "total_ops": 80057
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 45,
+                "targets_used": 2,
+                "total_ops": 79248
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 47,
+                "targets_used": 2,
+                "total_ops": 80262
+              }
+            ],
+            "mean_elimination_ops": 7799.875,
+            "mean_lookups": 4759.625,
+            "mean_query_ops": 50377.375,
+            "mean_setup_ops_base_and_table": 14457.0,
+            "mean_target_generation_ops": 2157.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 80087.375,
+            "mean_verify_ops": 536.5,
+            "n": 35,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 139,
+                "targets_used": 2,
+                "total_ops": 140604
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 145,
+                "targets_used": 2,
+                "total_ops": 137997
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 145,
+                "targets_used": 2,
+                "total_ops": 140233
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 145,
+                "targets_used": 2,
+                "total_ops": 137047
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 145,
+                "targets_used": 2,
+                "total_ops": 140286
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 145,
+                "targets_used": 2,
+                "total_ops": 140298
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 145,
+                "targets_used": 2,
+                "total_ops": 137414
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 143,
+                "targets_used": 2,
+                "total_ops": 141544
+              }
+            ],
+            "mean_elimination_ops": 16092.5,
+            "mean_lookups": 8279.375,
+            "mean_query_ops": 88027.5,
+            "mean_setup_ops_base_and_table": 24335.0,
+            "mean_target_generation_ops": 2157.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 139427.875,
+            "mean_verify_ops": 536.5,
+            "n": 46,
+            "successes": 8
+          }
+        ],
+        "matched_rho_mean_group_steps": 172.5,
+        "matched_rho_mean_ops": 4875.125,
+        "order": 16573,
+        "p": 16411
+      },
+      {
+        "cell": "tic-p65537",
+        "curve": {
+          "a": 58716,
+          "b": 51831,
+          "generator": [
+            37084,
+            24012
+          ],
+          "group_order": 65521,
+          "p": 65537
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 17,
+                "targets_used": 52,
+                "total_ops": 393669
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 18,
+                "targets_used": 33,
+                "total_ops": 252757
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 17,
+                "targets_used": 27,
+                "total_ops": 208305
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 17,
+                "targets_used": 39,
+                "total_ops": 296369
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 17,
+                "targets_used": 33,
+                "total_ops": 252413
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 18,
+                "targets_used": 41,
+                "total_ops": 311168
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 17,
+                "targets_used": 22,
+                "total_ops": 171025
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 17,
+                "targets_used": 45,
+                "total_ops": 341230
+              }
+            ],
+            "mean_elimination_ops": 1977.75,
+            "mean_lookups": 17520.0,
+            "mean_query_ops": 185081.75,
+            "mean_setup_ops_base_and_table": 5110.0,
+            "mean_target_generation_ops": 67737.5,
+            "mean_targets_used": 36.5,
+            "mean_total_ops": 278367.0,
+            "mean_verify_ops": 940.0,
+            "n": 16,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 25,
+                "targets_used": 12,
+                "total_ops": 189219
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 24,
+                "targets_used": 11,
+                "total_ops": 174432
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 26,
+                "targets_used": 11,
+                "total_ops": 174802
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 25,
+                "targets_used": 9,
+                "total_ops": 145426
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 25,
+                "targets_used": 11,
+                "total_ops": 174856
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 26,
+                "targets_used": 11,
+                "total_ops": 174625
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 25,
+                "targets_used": 7,
+                "total_ops": 116736
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 26,
+                "targets_used": 11,
+                "total_ops": 174678
+              }
+            ],
+            "mean_elimination_ops": 3638.25,
+            "mean_lookups": 11454.0,
+            "mean_query_ops": 120656.875,
+            "mean_setup_ops_base_and_table": 9933.0,
+            "mean_target_generation_ops": 18974.625,
+            "mean_targets_used": 10.375,
+            "mean_total_ops": 165596.75,
+            "mean_verify_ops": 940.0,
+            "n": 24,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 33,
+                "targets_used": 6,
+                "total_ops": 172165
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 32,
+                "targets_used": 5,
+                "total_ops": 146535
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 34,
+                "targets_used": 6,
+                "total_ops": 171370
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 34,
+                "targets_used": 4,
+                "total_ops": 122626
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 33,
+                "targets_used": 5,
+                "total_ops": 146281
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 35,
+                "targets_used": 5,
+                "total_ops": 146706
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 35,
+                "targets_used": 5,
+                "total_ops": 146845
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 33,
+                "targets_used": 5,
+                "total_ops": 146926
+              }
+            ],
+            "mean_elimination_ops": 6313.875,
+            "mean_lookups": 10167.75,
+            "mean_query_ops": 107059.0,
+            "mean_setup_ops_base_and_table": 15892.0,
+            "mean_target_generation_ops": 9559.125,
+            "mean_targets_used": 5.125,
+            "mean_total_ops": 149931.75,
+            "mean_verify_ops": 940.0,
+            "n": 32,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 49,
+                "targets_used": 2,
+                "total_ops": 153708
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 49,
+                "targets_used": 2,
+                "total_ops": 154330
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 48,
+                "targets_used": 2,
+                "total_ops": 157496
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 50,
+                "targets_used": 2,
+                "total_ops": 155668
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 53,
+                "targets_used": 2,
+                "total_ops": 153572
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 48,
+                "targets_used": 2,
+                "total_ops": 156599
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 49,
+                "targets_used": 2,
+                "total_ops": 157416
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 50,
+                "targets_used": 2,
+                "total_ops": 157629
+              }
+            ],
+            "mean_elimination_ops": 15500.0,
+            "mean_lookups": 9023.375,
+            "mean_query_ops": 95168.875,
+            "mean_setup_ops_base_and_table": 31816.0,
+            "mean_target_generation_ops": 3354.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 155802.25,
+            "mean_verify_ops": 940.0,
+            "n": 48,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 160,
+                "targets_used": 2,
+                "total_ops": 266816
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 154,
+                "targets_used": 2,
+                "total_ops": 270788
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 158,
+                "targets_used": 2,
+                "total_ops": 272091
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 166,
+                "targets_used": 2,
+                "total_ops": 272649
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 155,
+                "targets_used": 2,
+                "total_ops": 271731
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 158,
+                "targets_used": 2,
+                "total_ops": 274945
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 143,
+                "targets_used": 2,
+                "total_ops": 272305
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 158,
+                "targets_used": 2,
+                "total_ops": 275860
+              }
+            ],
+            "mean_elimination_ops": 27801.625,
+            "mean_lookups": 16127.125,
+            "mean_query_ops": 170488.375,
+            "mean_setup_ops_base_and_table": 53437.0,
+            "mean_target_generation_ops": 3354.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 272148.125,
+            "mean_verify_ops": 940.0,
+            "n": 64,
+            "successes": 8
+          }
+        ],
+        "matched_rho_mean_group_steps": 389.875,
+        "matched_rho_mean_ops": 16009.375,
+        "order": 65521,
+        "p": 65537
+      },
+      {
+        "cell": "tic-p262147",
+        "curve": {
+          "a": 115627,
+          "b": 65860,
+          "generator": [
+            121836,
+            4376
+          ],
+          "group_order": 261787,
+          "p": 262147
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 23,
+                "targets_used": 39,
+                "total_ops": 526721
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 24,
+                "targets_used": 55,
+                "total_ops": 740360
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 25,
+                "targets_used": 50,
+                "total_ops": 673629
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 24,
+                "targets_used": 33,
+                "total_ops": 447412
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 24,
+                "targets_used": 39,
+                "total_ops": 526615
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 20,
+                "targets_used": 44,
+                "total_ops": 593469
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 24,
+                "targets_used": 40,
+                "total_ops": 540738
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 23,
+                "targets_used": 41,
+                "total_ops": 553398
+              }
+            ],
+            "mean_elimination_ops": 3448.625,
+            "mean_lookups": 43136.25,
+            "mean_query_ops": 453792.625,
+            "mean_setup_ops_base_and_table": 6993.0,
+            "mean_target_generation_ops": 67157.25,
+            "mean_targets_used": 42.625,
+            "mean_total_ops": 575292.75,
+            "mean_verify_ops": 765.0,
+            "n": 23,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 35,
+                "targets_used": 14,
+                "total_ops": 403701
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 34,
+                "targets_used": 15,
+                "total_ops": 431370
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 34,
+                "targets_used": 11,
+                "total_ops": 323048
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 33,
+                "targets_used": 14,
+                "total_ops": 404879
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 33,
+                "targets_used": 12,
+                "total_ops": 349257
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 36,
+                "targets_used": 16,
+                "total_ops": 460667
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 33,
+                "targets_used": 12,
+                "total_ops": 349708
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 37,
+                "targets_used": 16,
+                "total_ops": 459662
+              }
+            ],
+            "mean_elimination_ops": 6167.375,
+            "mean_lookups": 30854.875,
+            "mean_query_ops": 324351.375,
+            "mean_setup_ops_base_and_table": 14115.0,
+            "mean_target_generation_ops": 21532.875,
+            "mean_targets_used": 13.75,
+            "mean_total_ops": 397786.5,
+            "mean_verify_ops": 765.0,
+            "n": 34,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 47,
+                "targets_used": 7,
+                "total_ops": 385867
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 49,
+                "targets_used": 5,
+                "total_ops": 284187
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 46,
+                "targets_used": 6,
+                "total_ops": 334206
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 46,
+                "targets_used": 4,
+                "total_ops": 237889
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 46,
+                "targets_used": 5,
+                "total_ops": 283988
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 47,
+                "targets_used": 5,
+                "total_ops": 281218
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 48,
+                "targets_used": 6,
+                "total_ops": 335186
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 49,
+                "targets_used": 5,
+                "total_ops": 286497
+              }
+            ],
+            "mean_elimination_ops": 13604.875,
+            "mean_lookups": 22252.375,
+            "mean_query_ops": 233931.75,
+            "mean_setup_ops_base_and_table": 24837.0,
+            "mean_target_generation_ops": 8238.75,
+            "mean_targets_used": 5.375,
+            "mean_total_ops": 303629.75,
+            "mean_verify_ops": 765.0,
+            "n": 46,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 70,
+                "targets_used": 2,
+                "total_ops": 305314
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 67,
+                "targets_used": 2,
+                "total_ops": 298535
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 69,
+                "targets_used": 2,
+                "total_ops": 297545
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 69,
+                "targets_used": 2,
+                "total_ops": 300859
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 66,
+                "targets_used": 2,
+                "total_ops": 293564
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 69,
+                "targets_used": 2,
+                "total_ops": 303055
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 69,
+                "targets_used": 2,
+                "total_ops": 290090
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 69,
+                "targets_used": 2,
+                "total_ops": 305032
+              }
+            ],
+            "mean_elimination_ops": 32849.125,
+            "mean_lookups": 18224.0,
+            "mean_query_ops": 191701.125,
+            "mean_setup_ops_base_and_table": 52728.0,
+            "mean_target_generation_ops": 2982.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 299249.25,
+            "mean_verify_ops": 765.0,
+            "n": 68,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 141,
+                "targets_used": 2,
+                "total_ops": 541262
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 158,
+                "targets_used": 2,
+                "total_ops": 538056
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 158,
+                "targets_used": 2,
+                "total_ops": 544573
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 154,
+                "targets_used": 2,
+                "total_ops": 550164
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 165,
+                "targets_used": 2,
+                "total_ops": 529590
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 147,
+                "targets_used": 2,
+                "total_ops": 544026
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 159,
+                "targets_used": 2,
+                "total_ops": 541017
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 163,
+                "targets_used": 2,
+                "total_ops": 547211
+              }
+            ],
+            "mean_elimination_ops": 68157.0,
+            "mean_lookups": 32760.0,
+            "mean_query_ops": 345016.375,
+            "mean_setup_ops_base_and_table": 92307.0,
+            "mean_target_generation_ops": 2982.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 541987.375,
+            "mean_verify_ops": 765.0,
+            "n": 91,
+            "successes": 8
+          }
+        ],
+        "matched_rho_mean_group_steps": 872.875,
+        "matched_rho_mean_ops": 26261.375,
+        "order": 261787,
+        "p": 262147
+      },
+      {
+        "cell": "tic-p1048583",
+        "curve": {
+          "a": 846332,
+          "b": 218255,
+          "generator": [
+            405665,
+            330807
+          ],
+          "group_order": 1047763,
+          "p": 1048583
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 33,
+                "targets_used": 71,
+                "total_ops": 1779854
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 33,
+                "targets_used": 62,
+                "total_ops": 1555838
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 32,
+                "targets_used": 74,
+                "total_ops": 1854125
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 32,
+                "targets_used": 56,
+                "total_ops": 1408379
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 33,
+                "targets_used": 58,
+                "total_ops": 1458499
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 33,
+                "targets_used": 50,
+                "total_ops": 1259223
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 32,
+                "targets_used": 48,
+                "total_ops": 1210288
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 33,
+                "targets_used": 69,
+                "total_ops": 1730741
+              }
+            ],
+            "mean_elimination_ops": 6203.375,
+            "mean_lookups": 121024.0,
+            "mean_query_ops": 1272144.5,
+            "mean_setup_ops_base_and_table": 13129.0,
+            "mean_target_generation_ops": 118666.5,
+            "mean_targets_used": 61.0,
+            "mean_total_ops": 1532118.375,
+            "mean_verify_ops": 951.0,
+            "n": 32,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 48,
+                "targets_used": 18,
+                "total_ops": 1010305
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 49,
+                "targets_used": 17,
+                "total_ops": 960963
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 48,
+                "targets_used": 18,
+                "total_ops": 1012135
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 49,
+                "targets_used": 16,
+                "total_ops": 907776
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 45,
+                "targets_used": 15,
+                "total_ops": 846547
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 48,
+                "targets_used": 15,
+                "total_ops": 856531
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 49,
+                "targets_used": 16,
+                "total_ops": 903010
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 47,
+                "targets_used": 15,
+                "total_ops": 851133
+              }
+            ],
+            "mean_elimination_ops": 14266.625,
+            "mean_lookups": 73320.0,
+            "mean_query_ops": 770343.5,
+            "mean_setup_ops_base_and_table": 27666.0,
+            "mean_target_generation_ops": 32002.875,
+            "mean_targets_used": 16.25,
+            "mean_total_ops": 918550.0,
+            "mean_verify_ops": 951.0,
+            "n": 48,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 63,
+                "targets_used": 8,
+                "total_ops": 826834
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 64,
+                "targets_used": 7,
+                "total_ops": 736347
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 66,
+                "targets_used": 6,
+                "total_ops": 645614
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 65,
+                "targets_used": 7,
+                "total_ops": 733941
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 62,
+                "targets_used": 5,
+                "total_ops": 550422
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 64,
+                "targets_used": 6,
+                "total_ops": 644561
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 63,
+                "targets_used": 5,
+                "total_ops": 540136
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 64,
+                "targets_used": 8,
+                "total_ops": 831454
+              }
+            ],
+            "mean_elimination_ops": 24396.75,
+            "mean_lookups": 52416.0,
+            "mean_query_ops": 550702.875,
+            "mean_setup_ops_base_and_table": 47309.0,
+            "mean_target_generation_ops": 12888.0,
+            "mean_targets_used": 6.5,
+            "mean_total_ops": 688663.625,
+            "mean_verify_ops": 951.0,
+            "n": 64,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 95,
+                "targets_used": 2,
+                "total_ops": 595133
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 97,
+                "targets_used": 2,
+                "total_ops": 607976
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 92,
+                "targets_used": 2,
+                "total_ops": 597822
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 95,
+                "targets_used": 2,
+                "total_ops": 611685
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 94,
+                "targets_used": 3,
+                "total_ops": 810336
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 94,
+                "targets_used": 3,
+                "total_ops": 810996
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 91,
+                "targets_used": 2,
+                "total_ops": 598770
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 96,
+                "targets_used": 2,
+                "total_ops": 602766
+              }
+            ],
+            "mean_elimination_ops": 73459.5,
+            "mean_lookups": 41040.0,
+            "mean_query_ops": 431330.75,
+            "mean_setup_ops_base_and_table": 103101.0,
+            "mean_target_generation_ops": 4553.25,
+            "mean_targets_used": 2.25,
+            "mean_total_ops": 654435.5,
+            "mean_verify_ops": 951.0,
+            "n": 96,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 184,
+                "targets_used": 2,
+                "total_ops": 1059362
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 165,
+                "targets_used": 2,
+                "total_ops": 1105251
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 175,
+                "targets_used": 2,
+                "total_ops": 1064391
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 169,
+                "targets_used": 2,
+                "total_ops": 1133329
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 152,
+                "targets_used": 2,
+                "total_ops": 1147919
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 146,
+                "targets_used": 2,
+                "total_ops": 1116609
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 148,
+                "targets_used": 2,
+                "total_ops": 1084263
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 165,
+                "targets_used": 2,
+                "total_ops": 1103021
+              }
+            ],
+            "mean_elimination_ops": 167125.875,
+            "mean_lookups": 65024.0,
+            "mean_query_ops": 683782.25,
+            "mean_setup_ops_base_and_table": 180802.0,
+            "mean_target_generation_ops": 4083.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 1101768.125,
+            "mean_verify_ops": 951.0,
+            "n": 128,
+            "successes": 8
+          }
+        ],
+        "matched_rho_mean_group_steps": 1830.375,
+        "matched_rho_mean_ops": 60490.25,
+        "order": 1047763,
+        "p": 1048583
+      },
+      {
+        "cell": "tic-p4194319",
+        "curve": {
+          "a": 1404609,
+          "b": 426380,
+          "generator": [
+            3500197,
+            1235994
+          ],
+          "group_order": 4196581,
+          "p": 4194319
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 46,
+                "targets_used": 65,
+                "total_ops": 3292385
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 47,
+                "targets_used": 81,
+                "total_ops": 4082794
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 46,
+                "targets_used": 69,
+                "total_ops": 3488431
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 44,
+                "targets_used": 61,
+                "total_ops": 3085200
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 46,
+                "targets_used": 75,
+                "total_ops": 3787067
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 46,
+                "targets_used": 100,
+                "total_ops": 5035782
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 47,
+                "targets_used": 88,
+                "total_ops": 4437342
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 44,
+                "targets_used": 70,
+                "total_ops": 3537577
+              }
+            ],
+            "mean_elimination_ops": 13163.625,
+            "mean_lookups": 315157.5,
+            "mean_query_ops": 3311121.625,
+            "mean_setup_ops_base_and_table": 25321.0,
+            "mean_target_generation_ops": 177440.25,
+            "mean_targets_used": 76.125,
+            "mean_total_ops": 3843322.25,
+            "mean_verify_ops": 1118.25,
+            "n": 46,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 68,
+                "targets_used": 21,
+                "total_ops": 2342426
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 68,
+                "targets_used": 20,
+                "total_ops": 2226300
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 68,
+                "targets_used": 21,
+                "total_ops": 2341177
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 68,
+                "targets_used": 20,
+                "total_ops": 2225617
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 68,
+                "targets_used": 22,
+                "total_ops": 2448258
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 66,
+                "targets_used": 22,
+                "total_ops": 2450321
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 67,
+                "targets_used": 24,
+                "total_ops": 2655664
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 65,
+                "targets_used": 22,
+                "total_ops": 2437842
+              }
+            ],
+            "mean_elimination_ops": 32704.75,
+            "mean_lookups": 195908.0,
+            "mean_query_ops": 2057758.5,
+            "mean_setup_ops_base_and_table": 52928.0,
+            "mean_target_generation_ops": 50533.125,
+            "mean_targets_used": 21.5,
+            "mean_total_ops": 2390950.625,
+            "mean_verify_ops": 1118.25,
+            "n": 68,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 90,
+                "targets_used": 8,
+                "total_ops": 1683923
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 90,
+                "targets_used": 7,
+                "total_ops": 1487329
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 90,
+                "targets_used": 10,
+                "total_ops": 2079050
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 89,
+                "targets_used": 8,
+                "total_ops": 1683203
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 90,
+                "targets_used": 10,
+                "total_ops": 2070685
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 85,
+                "targets_used": 8,
+                "total_ops": 1682552
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 91,
+                "targets_used": 9,
+                "total_ops": 1897710
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 84,
+                "targets_used": 10,
+                "total_ops": 2040409
+              }
+            ],
+            "mean_elimination_ops": 64890.75,
+            "mean_lookups": 143325.0,
+            "mean_query_ops": 1505399.625,
+            "mean_setup_ops_base_and_table": 93391.0,
+            "mean_target_generation_ops": 19983.0,
+            "mean_targets_used": 8.75,
+            "mean_total_ops": 1828107.625,
+            "mean_verify_ops": 1118.25,
+            "n": 91,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 133,
+                "targets_used": 3,
+                "total_ops": 1670942
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 135,
+                "targets_used": 3,
+                "total_ops": 1697494
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 134,
+                "targets_used": 3,
+                "total_ops": 1666302
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 134,
+                "targets_used": 3,
+                "total_ops": 1670989
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 136,
+                "targets_used": 3,
+                "total_ops": 1675352
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 134,
+                "targets_used": 3,
+                "total_ops": 1645871
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 131,
+                "targets_used": 3,
+                "total_ops": 1653772
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 135,
+                "targets_used": 3,
+                "total_ops": 1659078
+              }
+            ],
+            "mean_elimination_ops": 188620.25,
+            "mean_lookups": 110160.0,
+            "mean_query_ops": 1157212.5,
+            "mean_setup_ops_base_and_table": 203716.0,
+            "mean_target_generation_ops": 6648.0,
+            "mean_targets_used": 3.0,
+            "mean_total_ops": 1667475.0,
+            "mean_verify_ops": 1118.25,
+            "n": 136,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 185,
+                "targets_used": 2,
+                "total_ops": 2275178
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 183,
+                "targets_used": 2,
+                "total_ops": 2406082
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 178,
+                "targets_used": 2,
+                "total_ops": 2327809
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 179,
+                "targets_used": 2,
+                "total_ops": 2438512
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 180,
+                "targets_used": 2,
+                "total_ops": 2364580
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 176,
+                "targets_used": 2,
+                "total_ops": 2305860
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 178,
+                "targets_used": 2,
+                "total_ops": 2323461
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 181,
+                "targets_used": 2,
+                "total_ops": 2325173
+              }
+            ],
+            "mean_elimination_ops": 462876.375,
+            "mean_lookups": 131768.0,
+            "mean_query_ops": 1384658.25,
+            "mean_setup_ops_base_and_table": 360779.0,
+            "mean_target_generation_ops": 4632.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 2345831.875,
+            "mean_verify_ops": 1118.25,
+            "n": 182,
+            "successes": 8
+          }
+        ],
+        "matched_rho_mean_group_steps": 4898.0,
+        "matched_rho_mean_ops": 176420.375,
+        "order": 4196581,
+        "p": 4194319
+      },
+      {
+        "cell": "tic-p16777259",
+        "curve": {
+          "a": 5510821,
+          "b": 15709167,
+          "generator": [
+            11261959,
+            4628965
+          ],
+          "group_order": 16782691,
+          "p": 16777259
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 65,
+                "targets_used": 107,
+                "total_ops": 10605511
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 63,
+                "targets_used": 130,
+                "total_ops": 12863443
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 65,
+                "targets_used": 111,
+                "total_ops": 10998642
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 65,
+                "targets_used": 125,
+                "total_ops": 12373118
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 66,
+                "targets_used": 95,
+                "total_ops": 9425034
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 65,
+                "targets_used": 96,
+                "total_ops": 9525302
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 64,
+                "targets_used": 76,
+                "total_ops": 7553763
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 66,
+                "targets_used": 90,
+                "total_ops": 8933596
+              }
+            ],
+            "mean_elimination_ops": 25373.25,
+            "mean_lookups": 863200.0,
+            "mean_query_ops": 9066498.5,
+            "mean_setup_ops_base_and_table": 49620.0,
+            "mean_target_generation_ops": 278764.5,
+            "mean_targets_used": 103.75,
+            "mean_total_ops": 10284801.125,
+            "mean_verify_ops": 1344.875,
+            "n": 65,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 100,
+                "targets_used": 27,
+                "total_ops": 6051540
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 97,
+                "targets_used": 39,
+                "total_ops": 8661212
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 97,
+                "targets_used": 30,
+                "total_ops": 6688162
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 98,
+                "targets_used": 39,
+                "total_ops": 8644870
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 95,
+                "targets_used": 30,
+                "total_ops": 6692670
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 96,
+                "targets_used": 33,
+                "total_ops": 7342546
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 92,
+                "targets_used": 24,
+                "total_ops": 5380137
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 96,
+                "targets_used": 30,
+                "total_ops": 6718468
+              }
+            ],
+            "mean_elimination_ops": 81537.625,
+            "mean_lookups": 586655.875,
+            "mean_query_ops": 6161042.0,
+            "mean_setup_ops_base_and_table": 106692.0,
+            "mean_target_generation_ops": 85178.25,
+            "mean_targets_used": 31.5,
+            "mean_total_ops": 7022450.625,
+            "mean_verify_ops": 1344.875,
+            "n": 97,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 130,
+                "targets_used": 12,
+                "total_ops": 4947680
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 126,
+                "targets_used": 13,
+                "total_ops": 5273263
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 129,
+                "targets_used": 12,
+                "total_ops": 4926707
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 129,
+                "targets_used": 14,
+                "total_ops": 5715565
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 125,
+                "targets_used": 14,
+                "total_ops": 5653495
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 130,
+                "targets_used": 17,
+                "total_ops": 6852497
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 126,
+                "targets_used": 11,
+                "total_ops": 4541184
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 125,
+                "targets_used": 11,
+                "total_ops": 4577802
+              }
+            ],
+            "mean_elimination_ops": 151474.625,
+            "mean_lookups": 429312.0,
+            "mean_query_ops": 4508524.75,
+            "mean_setup_ops_base_and_table": 185140.0,
+            "mean_target_generation_ops": 35227.875,
+            "mean_targets_used": 13.0,
+            "mean_total_ops": 5311024.125,
+            "mean_verify_ops": 1344.875,
+            "n": 129,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 190,
+                "targets_used": 4,
+                "total_ops": 4260982
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 192,
+                "targets_used": 4,
+                "total_ops": 4342944
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 192,
+                "targets_used": 4,
+                "total_ops": 4236258
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 188,
+                "targets_used": 4,
+                "total_ops": 4406709
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 190,
+                "targets_used": 4,
+                "total_ops": 4307947
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 189,
+                "targets_used": 4,
+                "total_ops": 4270897
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 188,
+                "targets_used": 4,
+                "total_ops": 4301834
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 188,
+                "targets_used": 4,
+                "total_ops": 4242356
+              }
+            ],
+            "mean_elimination_ops": 467193.0,
+            "mean_lookups": 296448.0,
+            "mean_query_ops": 3113463.0,
+            "mean_setup_ops_base_and_table": 406548.0,
+            "mean_target_generation_ops": 11244.0,
+            "mean_targets_used": 4.0,
+            "mean_total_ops": 4296240.875,
+            "mean_verify_ops": 1344.875,
+            "n": 193,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 246,
+                "targets_used": 2,
+                "total_ops": 4857024
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 249,
+                "targets_used": 2,
+                "total_ops": 4697171
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 250,
+                "targets_used": 2,
+                "total_ops": 4782559
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 252,
+                "targets_used": 2,
+                "total_ops": 4599214
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 248,
+                "targets_used": 2,
+                "total_ops": 4855429
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 250,
+                "targets_used": 2,
+                "total_ops": 4752449
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 255,
+                "targets_used": 2,
+                "total_ops": 4942650
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 251,
+                "targets_used": 2,
+                "total_ops": 4802175
+              }
+            ],
+            "mean_elimination_ops": 1037214.625,
+            "mean_lookups": 263168.0,
+            "mean_query_ops": 2764377.375,
+            "mean_setup_ops_base_and_table": 714196.0,
+            "mean_target_generation_ops": 5783.0,
+            "mean_targets_used": 2.0,
+            "mean_total_ops": 4786083.875,
+            "mean_verify_ops": 1344.875,
+            "n": 257,
+            "successes": 8
+          }
+        ],
+        "matched_rho_mean_group_steps": 20037.25,
+        "matched_rho_mean_ops": 761529.125,
+        "order": 16782691,
+        "p": 16777259
+      },
+      {
+        "cell": "tic-p67108879",
+        "curve": {
+          "a": 20154804,
+          "b": 819061,
+          "generator": [
+            39807115,
+            778823
+          ],
+          "group_order": 67111333,
+          "p": 67108879
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 88,
+                "targets_used": 136,
+                "total_ops": 26201512
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 92,
+                "targets_used": 126,
+                "total_ops": 24298088
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 92,
+                "targets_used": 154,
+                "total_ops": 29646193
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 91,
+                "targets_used": 146,
+                "total_ops": 28144030
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 91,
+                "targets_used": 123,
+                "total_ops": 23726663
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 92,
+                "targets_used": 139,
+                "total_ops": 26779821
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 90,
+                "targets_used": 146,
+                "total_ops": 28107691
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 87,
+                "targets_used": 149,
+                "total_ops": 28684433
+              }
+            ],
+            "mean_elimination_ops": 70532.625,
+            "mean_lookups": 2291152.375,
+            "mean_query_ops": 24061301.125,
+            "mean_setup_ops_base_and_table": 95155.0,
+            "mean_target_generation_ops": 428931.125,
+            "mean_targets_used": 139.875,
+            "mean_total_ops": 26948553.875,
+            "mean_verify_ops": 1481.625,
+            "n": 91,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 135,
+                "targets_used": 35,
+                "total_ops": 15297518
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 133,
+                "targets_used": 44,
+                "total_ops": 19083772
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 135,
+                "targets_used": 43,
+                "total_ops": 18668194
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 136,
+                "targets_used": 43,
+                "total_ops": 18730310
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 137,
+                "targets_used": 44,
+                "total_ops": 19117151
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 132,
+                "targets_used": 41,
+                "total_ops": 17867309
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 135,
+                "targets_used": 32,
+                "total_ops": 14040702
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 131,
+                "targets_used": 42,
+                "total_ops": 18203257
+              }
+            ],
+            "mean_elimination_ops": 192349.5,
+            "mean_lookups": 1487159.875,
+            "mean_query_ops": 15616738.875,
+            "mean_setup_ops_base_and_table": 206340.0,
+            "mean_target_generation_ops": 121956.75,
+            "mean_targets_used": 40.5,
+            "mean_total_ops": 17626026.625,
+            "mean_verify_ops": 1481.625,
+            "n": 136,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 182,
+                "targets_used": 18,
+                "total_ops": 14534150
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 171,
+                "targets_used": 17,
+                "total_ops": 13623801
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 181,
+                "targets_used": 16,
+                "total_ops": 12877013
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 180,
+                "targets_used": 19,
+                "total_ops": 15203133
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 179,
+                "targets_used": 19,
+                "total_ops": 15240080
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 177,
+                "targets_used": 16,
+                "total_ops": 12889971
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 180,
+                "targets_used": 15,
+                "total_ops": 12190126
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 178,
+                "targets_used": 19,
+                "total_ops": 15180246
+              }
+            ],
+            "mean_elimination_ops": 385008.625,
+            "mean_lookups": 1144734.5,
+            "mean_query_ops": 12020758.25,
+            "mean_setup_ops_base_and_table": 364047.0,
+            "mean_target_generation_ops": 51285.0,
+            "mean_targets_used": 17.375,
+            "mean_total_ops": 13967315.0,
+            "mean_verify_ops": 1481.625,
+            "n": 182,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 268,
+                "targets_used": 6,
+                "total_ops": 12432043
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 263,
+                "targets_used": 5,
+                "total_ops": 10715360
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 269,
+                "targets_used": 5,
+                "total_ops": 10539661
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 263,
+                "targets_used": 5,
+                "total_ops": 10438764
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 267,
+                "targets_used": 6,
+                "total_ops": 12051250
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 271,
+                "targets_used": 5,
+                "total_ops": 10439185
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 268,
+                "targets_used": 5,
+                "total_ops": 10929560
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 265,
+                "targets_used": 6,
+                "total_ops": 12112585
+              }
+            ],
+            "mean_elimination_ops": 1275479.875,
+            "mean_lookups": 792404.0,
+            "mean_query_ops": 8321295.875,
+            "mean_setup_ops_base_and_table": 801034.0,
+            "mean_target_generation_ops": 15605.625,
+            "mean_targets_used": 5.375,
+            "mean_total_ops": 11207301.0,
+            "mean_verify_ops": 1481.625,
+            "n": 272,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 353,
+                "targets_used": 3,
+                "total_ops": 13644422
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 355,
+                "targets_used": 3,
+                "total_ops": 13284959
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 354,
+                "targets_used": 3,
+                "total_ops": 13510503
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 352,
+                "targets_used": 3,
+                "total_ops": 13058364
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 358,
+                "targets_used": 2,
+                "total_ops": 10326231
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 356,
+                "targets_used": 2,
+                "total_ops": 10489621
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 355,
+                "targets_used": 3,
+                "total_ops": 13052671
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 356,
+                "targets_used": 2,
+                "total_ops": 10560296
+              }
+            ],
+            "mean_elimination_ops": 2881207.0,
+            "mean_lookups": 689881.5,
+            "mean_query_ops": 7245206.0,
+            "mean_setup_ops_base_and_table": 1415681.0,
+            "mean_target_generation_ops": 7426.25,
+            "mean_targets_used": 2.625,
+            "mean_total_ops": 12240883.375,
+            "mean_verify_ops": 1481.625,
+            "n": 363,
+            "successes": 8
+          }
+        ],
+        "matched_rho_mean_group_steps": 210338.5,
+        "matched_rho_mean_ops": 8413808.75,
+        "order": 67111333,
+        "p": 67108879
+      },
+      {
+        "cell": "tic-p268435459",
+        "curve": {
+          "a": 219267191,
+          "b": 121638345,
+          "generator": [
+            34352172,
+            82921293
+          ],
+          "group_order": 268442071,
+          "p": 268435459
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 126,
+                "targets_used": 178,
+                "total_ops": 68525229
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 126,
+                "targets_used": 183,
+                "total_ops": 70456591
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 126,
+                "targets_used": 192,
+                "total_ops": 73889559
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 125,
+                "targets_used": 199,
+                "total_ops": 76591946
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 126,
+                "targets_used": 180,
+                "total_ops": 69320818
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 128,
+                "targets_used": 189,
+                "total_ops": 72751750
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 128,
+                "targets_used": 200,
+                "total_ops": 76973727
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 127,
+                "targets_used": 191,
+                "total_ops": 73553988
+              }
+            ],
+            "mean_elimination_ops": 163738.25,
+            "mean_lookups": 6241536.0,
+            "mean_query_ops": 65541790.375,
+            "mean_setup_ops_base_and_table": 185516.0,
+            "mean_target_generation_ops": 623695.5,
+            "mean_targets_used": 189.0,
+            "mean_total_ops": 72757951.0,
+            "mean_verify_ops": 1674.875,
+            "n": 129,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 192,
+                "targets_used": 56,
+                "total_ops": 48784555
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 188,
+                "targets_used": 56,
+                "total_ops": 48804630
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 188,
+                "targets_used": 60,
+                "total_ops": 52188983
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 191,
+                "targets_used": 64,
+                "total_ops": 55606979
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 192,
+                "targets_used": 53,
+                "total_ops": 46199403
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 190,
+                "targets_used": 60,
+                "total_ops": 52268082
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 189,
+                "targets_used": 58,
+                "total_ops": 50434238
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 188,
+                "targets_used": 57,
+                "total_ops": 49629814
+              }
+            ],
+            "mean_elimination_ops": 457442.625,
+            "mean_lookups": 4298496.0,
+            "mean_query_ops": 45136408.875,
+            "mean_setup_ops_base_and_table": 407576.0,
+            "mean_target_generation_ops": 187987.125,
+            "mean_targets_used": 58.0,
+            "mean_total_ops": 50489585.5,
+            "mean_verify_ops": 1674.875,
+            "n": 193,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 254,
+                "targets_used": 24,
+                "total_ops": 38302492
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 255,
+                "targets_used": 26,
+                "total_ops": 40990626
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 255,
+                "targets_used": 26,
+                "total_ops": 41086335
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 251,
+                "targets_used": 27,
+                "total_ops": 42697778
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 251,
+                "targets_used": 24,
+                "total_ops": 38195234
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 256,
+                "targets_used": 27,
+                "total_ops": 42940325
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 255,
+                "targets_used": 27,
+                "total_ops": 42742870
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 255,
+                "targets_used": 23,
+                "total_ops": 36804683
+              }
+            ],
+            "mean_elimination_ops": 1080751.125,
+            "mean_lookups": 3355392.0,
+            "mean_query_ops": 35233098.25,
+            "mean_setup_ops_base_and_table": 716094.0,
+            "mean_target_generation_ops": 83032.625,
+            "mean_targets_used": 25.5,
+            "mean_total_ops": 40470042.875,
+            "mean_verify_ops": 1674.875,
+            "n": 257,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 378,
+                "targets_used": 8,
+                "total_ops": 32589908
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 380,
+                "targets_used": 7,
+                "total_ops": 28471482
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 380,
+                "targets_used": 8,
+                "total_ops": 32164234
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 378,
+                "targets_used": 8,
+                "total_ops": 31582259
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 367,
+                "targets_used": 8,
+                "total_ops": 31803120
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 380,
+                "targets_used": 8,
+                "total_ops": 32697424
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 375,
+                "targets_used": 7,
+                "total_ops": 28261829
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 372,
+                "targets_used": 8,
+                "total_ops": 32142786
+              }
+            ],
+            "mean_elimination_ops": 3241103.625,
+            "mean_lookups": 2291520.0,
+            "mean_query_ops": 24062392.75,
+            "mean_setup_ops_base_and_table": 1591280.0,
+            "mean_target_generation_ops": 26159.0,
+            "mean_targets_used": 7.75,
+            "mean_total_ops": 31214130.25,
+            "mean_verify_ops": 1674.875,
+            "n": 385,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 498,
+                "targets_used": 3,
+                "total_ops": 29133904
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 495,
+                "targets_used": 3,
+                "total_ops": 28298318
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 504,
+                "targets_used": 3,
+                "total_ops": 28883911
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 499,
+                "targets_used": 4,
+                "total_ops": 34583433
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 498,
+                "targets_used": 3,
+                "total_ops": 27066766
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 503,
+                "targets_used": 4,
+                "total_ops": 34775130
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 503,
+                "targets_used": 3,
+                "total_ops": 28391490
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 502,
+                "targets_used": 3,
+                "total_ops": 29570445
+              }
+            ],
+            "mean_elimination_ops": 7630511.5,
+            "mean_lookups": 1707264.0,
+            "mean_query_ops": 17928014.5,
+            "mean_setup_ops_base_and_table": 2809340.0,
+            "mean_target_generation_ops": 11119.75,
+            "mean_targets_used": 3.25,
+            "mean_total_ops": 30087924.625,
+            "mean_verify_ops": 1674.875,
+            "n": 513,
+            "successes": 8
+          }
+        ],
+        "matched_rho_mean_group_steps": 379598.5,
+        "matched_rho_mean_ops": 15184243.75,
+        "order": 268442071,
+        "p": 268435459
+      },
+      {
+        "cell": "tic-p1073741827",
+        "curve": {
+          "a": 980281233,
+          "b": 100081662,
+          "generator": [
+            193840373,
+            384296740
+          ],
+          "group_order": 1073771669,
+          "p": 1073741827
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 178,
+                "targets_used": 278,
+                "total_ops": 212453599
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 182,
+                "targets_used": 266,
+                "total_ops": 203324249
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 179,
+                "targets_used": 300,
+                "total_ops": 229231124
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 177,
+                "targets_used": 274,
+                "total_ops": 209461866
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 180,
+                "targets_used": 266,
+                "total_ops": 203325915
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 181,
+                "targets_used": 259,
+                "total_ops": 198040506
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 181,
+                "targets_used": 269,
+                "total_ops": 205505152
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 179,
+                "targets_used": 289,
+                "total_ops": 220821661
+              }
+            ],
+            "mean_elimination_ops": 417131.625,
+            "mean_lookups": 18126335.5,
+            "mean_query_ops": 190335324.25,
+            "mean_setup_ops_base_and_table": 365889.0,
+            "mean_target_generation_ops": 1024033.125,
+            "mean_targets_used": 275.125,
+            "mean_total_ops": 210270509.0,
+            "mean_verify_ops": 1795.5,
+            "n": 182,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 264,
+                "targets_used": 79,
+                "total_ops": 136192891
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 264,
+                "targets_used": 84,
+                "total_ops": 144598686
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 267,
+                "targets_used": 78,
+                "total_ops": 134496327
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 265,
+                "targets_used": 84,
+                "total_ops": 144824568
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 269,
+                "targets_used": 77,
+                "total_ops": 132704671
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 268,
+                "targets_used": 81,
+                "total_ops": 139566156
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 267,
+                "targets_used": 83,
+                "total_ops": 143011402
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 270,
+                "targets_used": 81,
+                "total_ops": 139766242
+              }
+            ],
+            "mean_elimination_ops": 1173560.875,
+            "mean_lookups": 11922916.0,
+            "mean_query_ops": 125193863.625,
+            "mean_setup_ops_base_and_table": 803154.0,
+            "mean_target_generation_ops": 299827.875,
+            "mean_targets_used": 80.875,
+            "mean_total_ops": 139395117.875,
+            "mean_verify_ops": 1795.5,
+            "n": 272,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 356,
+                "targets_used": 34,
+                "total_ops": 107135070
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 360,
+                "targets_used": 33,
+                "total_ops": 103927267
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 355,
+                "targets_used": 34,
+                "total_ops": 106896677
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 353,
+                "targets_used": 33,
+                "total_ops": 104233660
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 358,
+                "targets_used": 35,
+                "total_ops": 110937938
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 353,
+                "targets_used": 36,
+                "total_ops": 113113602
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 359,
+                "targets_used": 36,
+                "total_ops": 113054137
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 354,
+                "targets_used": 32,
+                "total_ops": 101158065
+              }
+            ],
+            "mean_elimination_ops": 2873505.875,
+            "mean_lookups": 8968459.5,
+            "mean_query_ops": 94170942.0,
+            "mean_setup_ops_base_and_table": 1417755.0,
+            "mean_target_generation_ops": 124594.125,
+            "mean_targets_used": 34.125,
+            "mean_total_ops": 107557052.0,
+            "mean_verify_ops": 1795.5,
+            "n": 363,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 533,
+                "targets_used": 11,
+                "total_ops": 87248960
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 534,
+                "targets_used": 10,
+                "total_ops": 81260366
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 539,
+                "targets_used": 11,
+                "total_ops": 87162249
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 531,
+                "targets_used": 10,
+                "total_ops": 80887475
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 531,
+                "targets_used": 10,
+                "total_ops": 79055633
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 528,
+                "targets_used": 10,
+                "total_ops": 79789775
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 524,
+                "targets_used": 10,
+                "total_ops": 79498132
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 535,
+                "targets_used": 10,
+                "total_ops": 79346259
+              }
+            ],
+            "mean_elimination_ops": 8942841.125,
+            "mean_lookups": 6055536.0,
+            "mean_query_ops": 63585093.5,
+            "mean_setup_ops_base_and_table": 3158538.0,
+            "mean_target_generation_ops": 37302.0,
+            "mean_targets_used": 10.25,
+            "mean_total_ops": 81781106.125,
+            "mean_verify_ops": 1795.5,
+            "n": 544,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 709,
+                "targets_used": 5,
+                "total_ops": 88677163
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 708,
+                "targets_used": 5,
+                "total_ops": 89373393
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 709,
+                "targets_used": 5,
+                "total_ops": 88901207
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 706,
+                "targets_used": 5,
+                "total_ops": 87669780
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 701,
+                "targets_used": 5,
+                "total_ops": 82971720
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 714,
+                "targets_used": 5,
+                "total_ops": 89838585
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 713,
+                "targets_used": 5,
+                "total_ops": 88184207
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 712,
+                "targets_used": 5,
+                "total_ops": 88286126
+              }
+            ],
+            "mean_elimination_ops": 22014921.25,
+            "mean_lookups": 5249000.0,
+            "mean_query_ops": 55117218.875,
+            "mean_setup_ops_base_and_table": 5586726.0,
+            "mean_target_generation_ops": 18111.0,
+            "mean_targets_used": 5.0,
+            "mean_total_ops": 87987772.625,
+            "mean_verify_ops": 1795.5,
+            "n": 725,
+            "successes": 8
+          }
+        ],
+        "matched_rho_mean_group_steps": 2081435.75,
+        "matched_rho_mean_ops": 87421026.875,
+        "order": 1073771669,
+        "p": 1073741827
+      },
+      {
+        "cell": "tic-p4294967311",
+        "curve": {
+          "a": 2745588058,
+          "b": 3572613505,
+          "generator": [
+            3780657187,
+            1155261820
+          ],
+          "group_order": 4294972411,
+          "p": 4294967311
+        },
+        "grid": [
+          {
+            "all_recovered": true,
+            "f": 1.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 250,
+                "targets_used": 403,
+                "total_ops": 613306097
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 247,
+                "targets_used": 392,
+                "total_ops": 596624539
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 251,
+                "targets_used": 381,
+                "total_ops": 580188725
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 251,
+                "targets_used": 362,
+                "total_ops": 551151060
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 255,
+                "targets_used": 407,
+                "total_ops": 619676415
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 252,
+                "targets_used": 403,
+                "total_ops": 613263616
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 256,
+                "targets_used": 383,
+                "total_ops": 583161525
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 253,
+                "targets_used": 381,
+                "total_ops": 579896203
+              }
+            ],
+            "mean_elimination_ops": 1087570.5,
+            "mean_lookups": 51186175.75,
+            "mean_query_ops": 537469008.375,
+            "mean_setup_ops_base_and_table": 719514.0,
+            "mean_target_generation_ops": 1694024.125,
+            "mean_targets_used": 389.0,
+            "mean_total_ops": 592158522.5,
+            "mean_verify_ops": 2229.75,
+            "n": 257,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 1.5,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 382,
+                "targets_used": 116,
+                "total_ops": 400339579
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 380,
+                "targets_used": 112,
+                "total_ops": 386591912
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 379,
+                "targets_used": 112,
+                "total_ops": 385894141
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 379,
+                "targets_used": 111,
+                "total_ops": 383095808
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 378,
+                "targets_used": 115,
+                "total_ops": 396144359
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 379,
+                "targets_used": 121,
+                "total_ops": 416737327
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 382,
+                "targets_used": 116,
+                "total_ops": 399621571
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 369,
+                "targets_used": 116,
+                "total_ops": 399658872
+              }
+            ],
+            "mean_elimination_ops": 3293763.375,
+            "mean_lookups": 33966240.0,
+            "mean_query_ops": 356650560.625,
+            "mean_setup_ops_base_and_table": 1595354.0,
+            "mean_target_generation_ops": 502298.375,
+            "mean_targets_used": 114.875,
+            "mean_total_ops": 396010446.125,
+            "mean_verify_ops": 2229.75,
+            "n": 385,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 2.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 507,
+                "targets_used": 46,
+                "total_ops": 288050125
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 504,
+                "targets_used": 47,
+                "total_ops": 294992408
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 505,
+                "targets_used": 45,
+                "total_ops": 281852195
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 505,
+                "targets_used": 48,
+                "total_ops": 300512344
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 497,
+                "targets_used": 47,
+                "total_ops": 294481112
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 505,
+                "targets_used": 49,
+                "total_ops": 307470827
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 508,
+                "targets_used": 49,
+                "total_ops": 306423067
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 507,
+                "targets_used": 51,
+                "total_ops": 318932235
+              }
+            ],
+            "mean_elimination_ops": 7597392.375,
+            "mean_lookups": 25083648.0,
+            "mean_query_ops": 263381456.25,
+            "mean_setup_ops_base_and_table": 2814898.0,
+            "mean_target_generation_ops": 209664.75,
+            "mean_targets_used": 47.75,
+            "mean_total_ops": 299089289.125,
+            "mean_verify_ops": 2229.75,
+            "n": 513,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 3.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 760,
+                "targets_used": 15,
+                "total_ops": 239479917
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 759,
+                "targets_used": 14,
+                "total_ops": 222238595
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 748,
+                "targets_used": 15,
+                "total_ops": 235843432
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 745,
+                "targets_used": 15,
+                "total_ops": 239117906
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 753,
+                "targets_used": 15,
+                "total_ops": 233853540
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 753,
+                "targets_used": 16,
+                "total_ops": 247731693
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 753,
+                "targets_used": 14,
+                "total_ops": 219988610
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 749,
+                "targets_used": 15,
+                "total_ops": 238158308
+              }
+            ],
+            "mean_elimination_ops": 26137371.5,
+            "mean_lookups": 17570112.0,
+            "mean_query_ops": 184489065.625,
+            "mean_setup_ops_base_and_table": 6286378.0,
+            "mean_target_generation_ops": 66343.25,
+            "mean_targets_used": 14.875,
+            "mean_total_ops": 234551500.125,
+            "mean_verify_ops": 2229.75,
+            "n": 769,
+            "successes": 8
+          },
+          {
+            "all_recovered": true,
+            "f": 4.0,
+            "instances": [
+              {
+                "instance": 0,
+                "relations_inserted": 1015,
+                "targets_used": 7,
+                "total_ops": 243581317
+              },
+              {
+                "instance": 1,
+                "relations_inserted": 1003,
+                "targets_used": 6,
+                "total_ops": 214806723
+              },
+              {
+                "instance": 2,
+                "relations_inserted": 1001,
+                "targets_used": 7,
+                "total_ops": 234883386
+              },
+              {
+                "instance": 3,
+                "relations_inserted": 1004,
+                "targets_used": 7,
+                "total_ops": 232935224
+              },
+              {
+                "instance": 4,
+                "relations_inserted": 1009,
+                "targets_used": 7,
+                "total_ops": 244249169
+              },
+              {
+                "instance": 5,
+                "relations_inserted": 1009,
+                "targets_used": 6,
+                "total_ops": 213712574
+              },
+              {
+                "instance": 6,
+                "relations_inserted": 996,
+                "targets_used": 6,
+                "total_ops": 216549722
+              },
+              {
+                "instance": 7,
+                "relations_inserted": 1004,
+                "targets_used": 6,
+                "total_ops": 210930672
+              }
+            ],
+            "mean_elimination_ops": 58371541.375,
+            "mean_lookups": 13644800.0,
+            "mean_query_ops": 143273891.75,
+            "mean_setup_ops_base_and_table": 11134714.0,
+            "mean_target_generation_ops": 28921.5,
+            "mean_targets_used": 6.5,
+            "mean_total_ops": 226456098.375,
+            "mean_verify_ops": 2229.75,
+            "n": 1025,
+            "successes": 8
+          }
+        ],
+        "matched_rho_mean_group_steps": 6921592.25,
+        "matched_rho_mean_ops": 318394445.75,
+        "order": 4294972411,
+        "p": 4294967311
+      }
+    ],
+    "excluded_cells": [
+      {
+        "cell": "tic-p17179869209",
+        "error": "matched negation Pollard rho exhausted 64 restarts"
+      }
+    ]
+  },
+  "schema": "isogeny-labs/prime-table-ic-wide-results/v1",
+  "seeds_sha256": "abffc6e25d629f2ca5cdccd1fa6858b82fa5ad4312422103f23a2e151c934be7",
+  "study_id": "PRIME-FIELD-TABLE-IC-WIDE-20261214"
+}

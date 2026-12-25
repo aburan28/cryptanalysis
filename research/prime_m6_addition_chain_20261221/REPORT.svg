@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+<rect width="900" height="260" fill="#fbfaf7"/>
+<text x="34" y="42" font-family="Arial" font-size="25" fill="#17202b">Six-point chain: the missing base constraint</text>
+<rect x="36" y="84" width="245" height="102" rx="12" fill="#dbeafe" stroke="#2563eb"/>
+<text x="55" y="117" font-family="Arial" font-size="18">Quadratic addition links</text>
+<text x="55" y="150" font-family="Arial" font-size="16">30 variables; D = 3 rank 626</text>
+<path d="M286 135 H390" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="400" y="84" width="205" height="102" rx="12" fill="#fde68a" stroke="#d97706"/>
+<text x="420" y="117" font-family="Arial" font-size="18">Base membership</text>
+<text x="420" y="150" font-family="Arial" font-size="16">L: N-1; B: N on panel</text>
+<path d="M610 135 H697" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="705" y="84" width="155" height="102" rx="12" fill="#fee2e2" stroke="#dc2626"/>
+<text x="724" y="117" font-family="Arial" font-size="18">D = 3 output</text>
+<text x="724" y="150" font-family="Arial" font-size="16">no relations</text>
+<text x="37" y="226" font-family="Arial" font-size="15" fill="#334155">A full-degree implicit sparse solver remains untested. Toy component result only.</text>
+<defs><marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#475569"/></marker></defs>
+</svg>
