@@ -902,3 +902,12 @@ scheme; the [frozen genus-two tangent control](unique_thinning_elimination_limit
 checks rank one versus rank three at one planted point. Constructing
 or solving the growing scheme in `p^{o(1)}` work remains open.
 [pcc:unverified]
+
+The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
+on the frozen `p=31, K=9, m=4` panel timed out after equation
+construction at 120 seconds, without a basis or S-pair count. A
+separate exact grid diagnostic retained the baseline's four field
+solutions, but the expanded weighted input had 16 equations and
+2,154 terms versus four equations and 211 terms for the unsigned
+remainder baseline. This is a finite implementation limit.
+[pcc:unverified]

@@ -128,6 +128,37 @@ not reducedness for all panels, quotient-construction cost, a
 growing-parameter solving bound, or a DLP improvement.
 [pcc:unverified]
 
+The [frozen weighted-elimination comparison](unique_thinning_weighted_elimination_protocol.md)
+used the earlier `p=31, K=9, m=4` target and nine split abscissae.
+The single 120-second SymPy Buchberger run exited `124` after the
+`panel-loaded` and `equations-built` markers. Its [status](unique_thinning_weighted_elimination_status.json)
+records zero stdout bytes, 29 stderr bytes, and **no** basis or
+weighted S-pair count; the earlier unsigned-remainder baseline's
+792 S-pairs cannot be compared with an unreported count. This is a
+censored operational result for that implementation and budget.
+[pcc:unverified]
+
+A separate [frozen post-timeout diagnostic](unique_thinning_weighted_input_diagnostic_protocol.md)
+called no Gröbner solver. Its [raw result](unique_thinning_weighted_input_diagnostic.json)
+replayed byte-for-byte with empty stderr. On the `30*31` regular
+chart grid, the original unsigned remainder equations, four
+unweighted elementary-symmetric equations, and sixteen Vandermonde-
+weighted equations all had the same four zeros. Input sizes were:
+
+| Fixed equation input | Equations | Terms | Maximum total degree |
+| --- | ---: | ---: | ---: |
+| Unsigned remainder baseline | 4 | 211 | 12 |
+| Unweighted symmetric | 4 | 538 | 18 |
+| Vandermonde weighted | 16 | 2,154 | 18 |
+
+The diagnostic JSON SHA-256 is
+`e50ac886911eaaea3356506f00f897c6db99d3467c90dfa129911dafc82323ee`.
+The weighted input is substantially larger in this finite expanded
+SymPy representation, while the grid check confirms its expected
+field-point set. These observations do not explain the timed-out
+elimination's S-pair path, rule out a circuit-aware solver, or bound
+growing-parameter work. [pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json
