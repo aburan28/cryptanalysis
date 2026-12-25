@@ -1,0 +1,259 @@
+
+--------------- INPUT DATA ---------------
+#variables                       4
+#equations                       5
+#invalid equations               0
+field characteristic       5767169
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         1
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+ 10       3       3      65 x 254         4.73%        3 new       0 zero         0.00 | 0.00         
+  9       2       8      11 x 28         40.91%        2 new       0 zero         0.00 | 0.00         
+  8       4      10      14 x 29         46.55%        2 new       2 zero         0.00 | 0.00         
+  7       4      10      14 x 29         48.77%        2 new       2 zero         0.00 | 0.00         
+  6       2      11      11 x 26         52.45%        1 new       1 zero         0.00 | 0.00         
+  6       2      11      11 x 25         52.73%        1 new       1 zero         0.00 | 0.00         
+  6       2      10      10 x 24         56.25%        1 new       1 zero         0.00 | 0.00         
+  7       1      11      13 x 27         49.57%        0 new       1 zero         0.00 | 0.00         
+ 11       4      10     227 x 541         3.05%        4 new       0 zero         0.00 | 0.00         
+ 12      14      18     543 x 923         2.44%       10 new       4 zero         0.00 | 0.00         
+ 12      36      38     736 x 1086        3.17%       26 new      10 zero         0.00 | 0.00         
+ 11      70      88     628 x 916         7.41%       42 new      28 zero         0.00 | 0.00         
+ 10      80     160     499 x 735        13.42%       62 new      18 zero         0.00 | 0.00         
+  9     120     220     434 x 568        22.58%       59 new      61 zero         0.01 | 0.01         
+  8     124     253     352 x 423        30.42%       56 new      68 zero         0.00 | 0.00         
+  7     112     268     275 x 302        36.81%       47 new      65 zero         0.00 | 0.00         
+  6      84     264     196 x 204        41.21%       35 new      49 zero         0.00 | 0.00         
+  5      64     247     133 x 126        42.49%       20 new      44 zero         0.00 | 0.00         
+  4      44     228      82 x 69         40.51%        7 new      37 zero         0.00 | 0.00         
+  3      20     206      38 x 34         33.36%        1 new      19 zero         0.00 | 0.00         
+  2       4     190      10 x 14         37.86%        0 new       4 zero         0.00 | 0.00         
+  4       7     186      25 x 37         29.62%        0 new       7 zero         0.00 | 0.00         
+  5      21     179      74 x 80         27.80%        0 new      21 zero         0.00 | 0.00         
+  6      30     158     138 x 137        23.46%        0 new      30 zero         0.00 | 0.00         
+  7      36     128     214 x 207        18.68%        0 new      36 zero         0.00 | 0.00         
+  8      28      92     286 x 287        13.56%        0 new      28 zero         0.00 | 0.00         
+  9      28      64     396 x 397         9.82%        0 new      28 zero         0.00 | 0.00         
+ 10      22      36     501 x 508         6.53%        0 new      22 zero         0.00 | 0.00         
+ 11      14      14     620 x 635         3.54%        0 new      14 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+reduce final basis       73 x 102         6.63%        8 new       0 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.03 sec
+overall(cpu)            0.03 sec
+select                  0.00 sec  14.7%
+symbolic prep.          0.00 sec   6.4%
+update                  0.01 sec  32.7%
+convert                 0.00 sec   3.5%
+linear algebra          0.01 sec  40.2%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     8
+#terms in basis                 111
+#pairs reduced                  982
+#GM criterion                 73323
+#redundant elements             378
+#rows reduced                  1972
+#zero reductions                601
+max. matrix data                736 x 1086 (3.167%)
+max. symbolic hash table size  2^11
+max. basis hash table size     2^16
+-----------------------------------------
+
+
+fglm steps                                               time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+normal forms
+      12 x 36         23.84%        5 new       0 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+multiplication matrix                                          0.00 | 0.00         
+scalar sequence                                                0.00 | 0.00         
+elimination polynomial                                         0.01 | 0.00         
+parametrizations                                               0.00
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.01 sec
+overall(cpu)            0.00 sec
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+degree of ideal                  29
+#dense rows                      10
+#normal forms                     5
+total density                    57.9%
+density of the free part         56.6%
+density of the nonfree part      59.3%
+deg. elim. pol.                  15
+deg. sqfr. elim. pol.            15
+-----------------------------------------
+
+
+---------------- TIMINGS ----------------
+rational param(elapsed)         0.04 sec
+rational param(cpu)             0.03 sec
+-----------------------------------------
+
+Adding a linear form with an extra variable (lowest w.r.t. monomial order)
+[coefficients of linear form are randomly chosen]
+
+--------------- INPUT DATA ---------------
+#variables                       5
+#equations                       6
+#invalid equations               0
+field characteristic       5767169
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         1
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+  4       1       3      18 x 53         10.69%        1 new       0 zero         0.00 | 0.00         
+  8       2       3     934 x 1287        0.59%        2 new       0 zero         0.00 | 0.00         
+  9       2       6     185 x 638         5.48%        2 new       0 zero         0.00 | 0.00         
+ 10       9       9     281 x 827         5.97%        9 new       0 zero         0.00 | 0.00         
+  9       3      20      14 x 428         9.71%        3 new       0 zero         0.00 | 0.00         
+  8       4      22      14 x 29         46.55%        2 new       2 zero         0.00 | 0.00         
+  7       4      22      14 x 29         48.77%        2 new       2 zero         0.00 | 0.00         
+  6       2      19      11 x 26         52.45%        1 new       1 zero         0.00 | 0.00         
+  6       2      19      11 x 25         52.73%        1 new       1 zero         0.00 | 0.00         
+  6       2      18      10 x 24         56.25%        1 new       1 zero         0.00 | 0.00         
+  7       1      15      13 x 27         49.57%        0 new       1 zero         0.00 | 0.00         
+  8       2      14     114 x 398         4.89%        2 new       0 zero         0.00 | 0.00         
+  9       8      16     279 x 612         4.82%        6 new       3 zero         0.00 | 0.00         
+ 10      26      26     406 x 768         7.36%       12 new      14 zero         0.00 | 0.00         
+ 11      36      36     394 x 774        11.41%       20 new      16 zero         0.00 | 0.00         
+ 12      60      60     458 x 814        16.84%       26 new      34 zero         0.00 | 0.00         
+ 12      40      58     429 x 779        17.07%       30 new      10 zero         0.01 | 0.01         
+ 11      72     110     456 x 744        19.32%       44 new      28 zero         0.01 | 0.01         
+ 10      80     190     439 x 675        20.05%       62 new      18 zero         0.01 | 0.01         
+  9     120     281     443 x 577        23.42%       59 new      61 zero         0.01 | 0.01         
+  8     124     313     376 x 447        27.89%       56 new      68 zero         0.01 | 0.01         
+  7     112     327     281 x 308        35.91%       47 new      65 zero         0.00 | 0.00         
+  6      84     319     194 x 202        42.79%       35 new      49 zero         0.00 | 0.00         
+  5      64     300     132 x 125        45.48%       20 new      44 zero         0.00 | 0.00         
+  4      44     275      82 x 70         43.21%        7 new      37 zero         0.00 | 0.00         
+  3      20     252      38 x 35         40.90%        1 new      19 zero         0.00 | 0.00         
+  2       4     236      10 x 15         50.67%        0 new       4 zero         0.00 | 0.00         
+  4       7     232      24 x 38         35.96%        0 new       7 zero         0.00 | 0.00         
+  5      15     225      62 x 76         35.80%        0 new      15 zero         0.00 | 0.00         
+  6      30     210     138 x 137        28.01%        0 new      30 zero         0.00 | 0.00         
+  7      43     180     210 x 196        25.46%        0 new      43 zero         0.00 | 0.00         
+  8      28     137     244 x 245        23.39%        0 new      28 zero         0.00 | 0.00         
+  9      32     109     382 x 379        17.06%        0 new      32 zero         0.00 | 0.00         
+ 10      32      77     523 x 520        13.31%        0 new      32 zero         0.00 | 0.00         
+ 11      23      45     676 x 682         8.99%        0 new      23 zero         0.00 | 0.00         
+ 12      22      22     824 x 831         7.53%        0 new      22 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+reduce final basis       72 x 101        17.37%       13 new       0 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.06 sec
+overall(cpu)            0.06 sec
+select                  0.01 sec   9.8%
+symbolic prep.          0.01 sec   8.6%
+update                  0.02 sec  29.1%
+convert                 0.00 sec   4.8%
+linear algebra          0.03 sec  46.2%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                    13
+#terms in basis                 309
+#pairs reduced                 1160
+#GM criterion                103036
+#redundant elements             444
+#rows reduced                  2335
+#zero reductions                710
+max. matrix data                934 x 1287 (0.591%)
+max. symbolic hash table size  2^11
+max. basis hash table size     2^16
+-----------------------------------------
+
+
+fglm steps                                               time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+multiplication matrix                                          0.00 | 0.00         
+scalar sequence                                                0.00 | 0.00         
+elimination polynomial                                         0.00 | 0.00         
+parametrizations                                               0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.00 sec
+overall(cpu)            0.00 sec
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+degree of ideal                  29
+#dense rows                       8
+#normal forms                     0
+total density                   100.0%
+density of the free part        100.0%
+deg. elim. pol.                  29
+deg. sqfr. elim. pol.            29
+-----------------------------------------
+
+
+---------------- TIMINGS ----------------
+rational param(elapsed)         0.06 sec
+rational param(cpu)             0.06 sec
+-----------------------------------------
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.10 sec (elapsed) /  0.10 sec (cpu)
+------------------------------------------------------------------------------------

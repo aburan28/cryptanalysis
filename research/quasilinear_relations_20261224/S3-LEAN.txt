@@ -1,0 +1,8 @@
+Command: lake env lean /home/adamburan/work/wt-quasilinear-relations-20261224/research/quasilinear_relations_20261224/S3Discriminant.lean
+Working directory: suite/research/s4_symbolic_20261213
+Result: exit 0
+
+QuasilinearRelations.s3_discriminant_factor depends on axioms: [propext, Quot.sound]
+QuasilinearRelations.s3_on_curve_root depends on axioms: [propext, Quot.sound]
+
+No sorryAx or custom axioms are present.

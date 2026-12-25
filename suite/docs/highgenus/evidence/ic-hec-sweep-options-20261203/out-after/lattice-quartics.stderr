@@ -1,0 +1,23 @@
+  picard         g=3   p=103 N=18 bits  B=1 |FB|=105 lines trials=243 verified=true (1.15s)
+                       order phase: 0.49s, 2888 group ops, 597352 mulmods mod the CRT primes
+                       in additions (c_J = 19781 products): IC 4149, rho 847
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (607835 of them): 4.90 / 76.62 / 722.18 (IC above rho)
+  picard         g=4   skipped: usage: picard curves are plane quartics of genus 3
+  c34            g=3   p=103 N=12 bits  B=1 |FB|=84 lines trials=355 verified=true (3.14s)
+                       order phase: 0.36s, 2671 group ops, 475945 mulmods mod the CRT primes
+                       in additions (c_J = 19347 products): IC 3400, rho 423
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (484211 of them): 8.04 / 122.60 / 1153.63 (IC above rho)
+  c34            g=4   skipped: usage: c34 curves are plane quartics of genus 3
+  plane-quartic  g=3   p=103 N=18 bits  B=1 |FB|=95 lines trials=356 verified=true (0.80s)
+                       order phase: 0.34s, 3258 group ops, 858902 mulmods mod the CRT primes
+                       in additions (c_J = 4303 products): IC 7843, rho 2088
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (870596 of them): 3.76 / 45.46 / 420.77 (IC above rho)
+  plane-quartic  g=4   skipped: usage: plane-quartic curves have genus 3
+  trigonal       g=3   p=103 N=15 bits  B=1 |FB|=121 walk  trials=572 verified=true (6.29s)
+                       order phase: 0.92s, 5388 group ops, 1133264 mulmods mod the CRT primes
+                       in additions (c_J = 19573 products): IC 5999, rho 533
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (1153891 of them): 11.26 / 227.76 / 2176.27 (IC above rho)
+  trigonal       g=4   p=103 N=17 bits  B=1 |FB|=94 walk  trials=12374 verified=true (6.14s)
+                       order phase: 1.61s, 6107 group ops, 886169 mulmods mod the CRT primes
+                       in additions (c_J = 35205 products): IC 6989, rho 702
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (905037 of them): 9.96 / 138.89 / 1299.27 (IC above rho)

@@ -1,0 +1,13 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "L1-M1-QUENCHED-SIDON-20261221",
+  "root_seed": 2026122101,
+  "primes": [4099, 16411, 65537],
+  "curves_per_prime": 2,
+  "arities_m": [2, 3],
+  "bases": ["x_interval", "kummer_dickson", "sidon_bm", "random_negclosed"],
+  "ntt_modulus": 998244353,
+  "ntt_primitive_root": 3,
+  "curve_selection_rule": "Deterministic scan over b = 1, 2, ..., p - 1 on E: y^2 = x^3 + 3x + b over F_p selecting the first 2 nonsingular ordinary curves (4*3^3 + 27*b^2 != 0 mod p, j != 0, 1728) with r = #E(F_p) prime and r != p; generator G is the lexicographically smallest affine point (x, y) with 1 <= y <= (p - 1)/2.",
+  "prng": "SplitMix64 keyed by root_seed ^ (p * 0x9e3779b97f4a7c15) ^ (curve_idx * 0xbf58476d1ce4e5b9) ^ (m * 0x94d049bb133111eb) for random_negclosed pair sampling without replacement."
+}

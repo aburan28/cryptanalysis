@@ -1,0 +1,10 @@
+    Blocking waiting for file lock on build directory
+   Compiling cryptanalysis-suite v0.1.0 (/home/adamburan/work/wt-relation-local-decoder-20261223/suite)
+    Finished `release` profile [optimized] target(s) in 17m 33s
+     Running tests/icx.rs (target/release/deps/icx-7ec8e49fa7c6f767)
+
+running 1 test
+test relation_local_decoder_runs_frozen_controls_through_the_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.05s
+

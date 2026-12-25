@@ -1,0 +1,9 @@
+[m=5 t=3 planted] HQ verdict=sat nsol=1 qdim=1 wall=0.281s | QD verdict=sat nsol=1 qdim=1 wall=0.092s | agree=True
+[m=5 t=3 generic] HQ verdict=unsat nsol=None qdim=None wall=0.144s | QD verdict=unsat nsol=None qdim=None wall=0.138s | agree=True
+[m=5 t=4 planted] HQ verdict=empty nsol=None qdim=None wall=150.862s | QD verdict=empty nsol=None qdim=None wall=150.328s | agree=True
+[m=5 t=4 generic] HQ verdict=empty nsol=None qdim=None wall=152.214s | QD verdict=empty nsol=None qdim=None wall=150.41s | agree=True
+[m=6 t=3 planted] HQ verdict=sat nsol=1 qdim=1 wall=0.083s | QD verdict=sat nsol=1 qdim=1 wall=0.066s | agree=True
+[m=6 t=3 generic] HQ verdict=unsat nsol=None qdim=None wall=0.086s | QD verdict=unsat nsol=None qdim=None wall=0.073s | agree=True
+[m=6 t=4 planted] HQ verdict=empty nsol=None qdim=None wall=156.415s | QD verdict=empty nsol=None qdim=None wall=150.233s | agree=True
+[m=6 t=4 generic] HQ verdict=empty nsol=None qdim=None wall=158.706s | QD verdict=empty nsol=None qdim=None wall=150.312s | agree=True
+[DONE] RESULT.json written

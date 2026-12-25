@@ -1,0 +1,124 @@
+{
+  "type": "hypothesis",
+  "title": "Non-degenerate t=2 and t=3 adaptive and random tuples obey square-root character-sum cancellation relative to degenerate controls",
+  "claim": "Across ordinary prime-order curves y^2 = x^3 + 3x + b at p in {1009, 4099, 16411}, all five non-degenerate tuple families (random_t2, adaptive_doubling_t2, adaptive_shifted_t2, random_t3, adaptive_t3) reduce max_s_p16411_ppm by at least 900000 ppm (90%, i.e. |S| <= 0.10) relative to the degenerate positive control (a_2, b_2) = -(a_1, b_1) where |S| = 1.0.",
+  "mechanism": "For any non-degenerate tuple (T_1(k), ..., T_t(k)) with pairwise distinct non-negated affine maps, the phase function sum_j h_j x(T_j(k)) is a non-constant rational function on E(F_p), yielding Kohel-Shparlinski square-root cancellation O(1/sqrt(r)) rather than coherent phase alignment.",
+  "novelty_status": "unverified",
+  "prior_art": "Kohel-Shparlinski (2000) for t=1; B4 low-degree-query lower bound remainder (crypto research/b4_low_degree_query_bound_20261213).",
+  "arms": {
+    "baseline": {
+      "command": ["sh", "run_arm.sh", "degenerate_t2"],
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "description": "Degenerate positive control (a_2, b_2) = -(a_1, b_1) where x(T_2) = x(T_1) identically"
+    },
+    "aa": {
+      "command": ["sh", "run_arm.sh", "degenerate_t2"],
+      "seeds": [101, 102, 103, 104, 105, 106, 107, 108],
+      "description": "Negative A/A control on disjoint seeds of degenerate_t2"
+    },
+    "random_t2": {
+      "command": ["sh", "run_arm.sh", "random_t2"],
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "description": "Independent random non-degenerate t=2 tuples"
+    },
+    "adaptive_doubling_t2": {
+      "command": ["sh", "run_arm.sh", "adaptive_doubling_t2"],
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "description": "Adaptive doubling-and-shift t=2 tuples (b_2 = 2 b_1, a_2 = a_1 + c)"
+    },
+    "adaptive_shifted_t2": {
+      "command": ["sh", "run_arm.sh", "adaptive_shifted_t2"],
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "description": "Adaptive constant-shift t=2 tuples (b_2 = b_1, a_2 = a_1 + c)"
+    },
+    "random_t3": {
+      "command": ["sh", "run_arm.sh", "random_t3"],
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "description": "Independent random non-degenerate t=3 tuples"
+    },
+    "adaptive_t3": {
+      "command": ["sh", "run_arm.sh", "adaptive_t3"],
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "description": "Adaptive multi-step doubling/tripling/shift t=3 tuples"
+    }
+  },
+  "baseline": "baseline",
+  "predictions": [
+    {
+      "metric": "max_s_p16411_ppm",
+      "arm": "random_t2",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 900000,
+      "kill_below_ppm": 850000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "max_s_p16411_ppm",
+      "arm": "adaptive_doubling_t2",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 900000,
+      "kill_below_ppm": 850000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "max_s_p16411_ppm",
+      "arm": "adaptive_shifted_t2",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 900000,
+      "kill_below_ppm": 850000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "max_s_p16411_ppm",
+      "arm": "random_t3",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 900000,
+      "kill_below_ppm": 850000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "max_s_p16411_ppm",
+      "arm": "adaptive_t3",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 900000,
+      "kill_below_ppm": 850000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "max_s_p16411_ppm",
+      "arm": "aa",
+      "relative_to": "baseline",
+      "max_abs_effect_ppm": 10000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "Finite-size toy primes p <= 16411 do not prove asymptotic cancellation for arbitrary adaptive schedules.",
+    "Frequency set H_t samples 64 non-zero frequencies per t rather than all (p-1)^t frequencies."
+  ],
+  "falsification_criterion": "Refuted if any non-degenerate tuple family achieves less than 85% reduction (|S| > 0.15) relative to the degenerate control at p = 16411.",
+  "interpretation_limits": "Numerical evidence on synthetic ordinary prime-order toy curves p in {1009, 4099, 16411}; does not constitute a formal proof of general adaptive t >= 2 Kohel-Shparlinski bounds.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any claim of a formal proof for arbitrary adaptive schedules",
+      "any claim about cryptographic-size curves",
+      "any PCC claim without a coordinate-input evaluator"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 30,
+    "max_runs": 100
+  },
+  "code": {
+    "run_arm.sh": "6dbdc0c16db0c254668056f2820a012ac4c19867ccd5568ecb45fa58ce2d88b2"
+  }
+}
