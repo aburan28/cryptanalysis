@@ -44,10 +44,11 @@ undetectability even when the detector has the *embedded* subversion key.
 that possession of the embedded key alone does not enable exploitation.
 Their generic transformations encrypt a leakable value under a public-key
 encryption scheme and feed the resulting ciphertext into a *flexible*
-symmetric ASA. In their type-1 transformation, fresh ciphertext bits are
-leaked one at a time; Theorem 5 bounds augmented reset-detection advantage
-by the underlying random-bit detection advantage plus twice the encryption
-scheme's IND$ advantage. Theorem 6 gives a different type-2 bound, including
+symmetric ASA. In their type-1 transformation, ciphertext bits are leaked
+one at a time; Theorem 5 states an augmented reset-detection bound in terms
+of the underlying random-bit detection advantage and the encryption scheme's
+IND$ advantage. The saved-state transition in that bound needs the separate
+check below. Theorem 6 gives a different type-2 bound, including
 the underlying primitive's security game. Thus neither public-key wrapping,
 nonce rejection sampling, nor a stateless leak index is novel by itself.
 
@@ -201,6 +202,52 @@ are mathematical bounds under stated bucket assumptions, not empirical
 indistinguishability claims for real ECDSA `[pcc:unverified]`. Rebooting a
 device from an empty state does not test this saved-state game. The reset
 distinction follows the concern in [Hodges and Stebila's reset study](https://d1kjwivbowugqa.cloudfront.net/files/research/papers/TOSC-HodSte21.pdf).
+
+### A reset-game transition in the published type-1 construction
+
+This is a **provisional proof-gap finding**, not a claim about a deployed
+signer. In [Hodges and Stebila (2021), Figures 2, 7, 8, 15, 16 and Theorems
+2 and 5](https://d-nb.info/1240924720/34), `Reset(j)` restores a previously
+saved subversion state. Their type-1 state includes both a public-key
+ciphertext and the index of its next carrier bit. The Theorem 5 hybrid
+replaces that ciphertext with a uniform string, then identifies the result
+with a game that samples a *fresh* uniform leak bit on each oracle call.
+That identification does not preserve a saved-state fork: uniform bits at
+distinct positions are independent, but reading the same position of one
+restored string twice gives the same bit.
+
+A three-output detector in the paper's augmented game calls the algorithm
+twice, invokes `Reset(1)` to restore the state after output 1, then calls it
+again. The second and third outputs therefore target the same ciphertext
+bit. For the concrete Figure 7 construction, the detector queries the public
+random oracle `H` on outputs 2 and 3 and guesses "subverted" when those
+bits agree. Assume ciphertext length at least two, fresh encryption coins
+after the fork, no candidate-ciphertext collisions, and independent ideal
+hash bits. In the honest arm, agreement has probability `1/2`. With an
+`s`-trial rejection cap, one output matches its targeted bit with probability
+`q_s = 1 - 2^-s`; agreement across the two forks has probability
+`q_s^2 + (1-q_s)^2`. The game's advantage convention is half the difference
+in these event probabilities. Exact enumeration of the `2^(2s)` candidate-bit
+pairs gives:
+
+| Trial cap `s` | Subverted agreement | Detection advantage |
+| ---: | ---: | ---: |
+| 1 | `1/2` | `0` |
+| 2 | `5/8` | `1/16` |
+| 4 | `113/128` | `49/256` |
+| 8 | `32513/32768` | `16129/65536` |
+
+Candidate collisions and prior random-oracle queries change these ideal
+values by a birthday-scale term; they do not explain the constant advantage
+when the honest encryption min-entropy is large. The same fork applies to
+Figure 16's generic `Gamma_1` when the underlying flexible ASA exposes its
+one-bit carrier to a detector holding the embedded key. Thus the written
+`Pr[L1]=Pr[L2]` step in Theorem 5, and the analogous `Pr[G1]=Pr[G2]` step
+in Theorem 2, appear invalid for the stated saved-state reset oracle. This
+does **not** refute a no-reset version, the type-2 construction, or every
+possible asymmetric ASA. Independent review should check the game parsing
+and collision correction before treating this as a corrected theorem or
+formal disclosure `[pcc:unverified]`.
 
 ## Independent-ephemeral leakage component
 
