@@ -1,5 +1,9 @@
 # Experiment Spec: RHO-NATIVE-CANON-SIGMA-AUDIT-20261225
 # Resolving LEAD-RHO-native-step-cost (EXP-CERTBIN-b4d29c, IDEA-20261015-2d8e5a) & LEAD-RHO-ecc2k130-iteration-function
+# Implementation Commit: 027cc833eeb12324fe29f36042af83b1b4a373a7
+# Otto Audit Status: accept (score 2500, 4 entries, head sha256:c7e6bfc6c406200b92c0f632287fef44f3bc1ceeaa0c046a44e23f617a6b05c1) [pcc:unverified]
+# Lean 4 Verification: 58 theorems (0 sorries, 0 warnings) in research/rho_native_canon_sigma_audit_20261225/lean/RhoNativeCanonSigma.lean [pcc:unverified]
+# Empirical Verdict: RESOLVED_DP_ONLY_NEAR_FLOOR (falsifier_triggered=false, P1 ECC2K-130 Design C=2.165x floor [12.19 fmul] vs DP-only Bailey sigma 1.156x [6.51 fmul], class_signed_sigma 1.174x [6.61 fmul], IDEA-20261015-2d8e5a rot_invariant_poly_key 1.200x [6.76 fmul], v3 table 1.258x [7.08 fmul], AA 0.305%; P2 1,536/1,536 verified Koblitz E2E solves n=23..43, #1 class_signed_sigma 29.74 rel ns/solve, #2 rot_invariant_poly_key 30.90 H=0.9947; P3 Fp64 branch-free 1.894x speedup at 0 bit mismatches and 256/256 solves/kernel, OLS 0.5081; benchrec wall 24.561 s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-RHO-NATIVE-CANON-SIGMA-001
 version: 1
@@ -68,7 +72,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/rho-native-canon-sigma-audit-20261225
-  commit: "0000000000000000000000000000000000000000"
+  commit: 027cc833eeb12324fe29f36042af83b1b4a373a7
   frozen:
     - path: research/rho_native_canon_sigma_audit_20261225/PROTOCOL.md
       sha256: 4d6234a5e0357715804d3f44346109356d77931dce5526363bb8057e639e762f
