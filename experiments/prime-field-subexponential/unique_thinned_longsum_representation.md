@@ -1642,11 +1642,54 @@ target classes is required, using the fixed-degree extension
 failure probability `p^(-1+o(1))`. Neither statement
 constructs the target's section basis or searches the subsets.
 [pcc:unverified]
+The **effective additive matrix space is only linear in `m`**.
+For `m>=2g+1`, normal generation makes the section-product map
+`Sym^2 H^0(L) -> H^0(L^2)` surjective. Its dual sends evaluation
+at `P_i` for `L^2` to `e_i*e_i^T`. Since `K>2m` distinct
+evaluation points make `H^0(L^2) -> F_p^K` injective, these
+rank-one matrices span a space of dimension exactly
+
+`D=h^0(L^2)=2m-g+1=2d+g-1`.
+
+Choose an `F_p` basis `B_1,...,B_D` of that span and express
+`e_i*e_i^T=sum_a v_(i,a)*B_a`. The candidate state becomes the
+literal additive vector
+
+`z(S)=sum_(i in S) omega_i*v_i in F_Q^D`,
+
+and the target condition is the degree-`d` hypersurface
+`Delta(z)=det(sum_a z_a*B_a)=0`. Basis construction by ordinary
+linear algebra in the supplied `K` matrices costs `p^o(1)`;
+the curve's Schur-square compression is **exact** for this
+diagonal rank-one lift. The earlier `Theta(d^2)` ambient-matrix
+count was incorrect for this curve-evaluation family.
+[pcc:unverified]
+
 This is a randomized reduction to **singular rank-one matrix
-subset sum**, not a search algorithm: the additive matrix
-space has dimension `Theta_g(d^2)`, and the compact zero test
-does not identify one of `binom(K,m)=p^(g+o(1))` subsets or
-certify an empty target in `p^o(1)` total work. The remaining
+subset sum**, not a search algorithm. A literal Wagner match
+on all `D` additive coordinates would treat a group of size
+`Q^D=p^((g+1)D)`. With `m=2^a` leaf lists, its ideal direct
+leaf length would be `H=(Q^D)^(1/(a+1))`, so
+`log_p H=Theta_g(m/log m)->infinity`: full-vector matching
+fails the `p^o(1)` budget. Every nontrivial exact `F_p`-linear
+quotient has index at least `p`; at `H=p^o(1)` entries per
+leaf, even `H^2` candidate pair sums have expected
+`H^2/p=p^(-1+o(1))` hits in a precommitted uniform
+one-coordinate bucket. More precisely, for a fixed
+`F_p`-linear coordinate `phi:F_Q^D -> F_p` chosen before
+the random weights, `phi(z(S))` is uniform in `F_p` whenever
+at least one coefficient map
+`omega_i |-> phi(omega_i*v_i)` for `i in S` is nonzero.
+The same holds for sums of disjoint candidate subsets; then
+linearity of expectation gives `H^2/p` bucket hits even
+when the pair events are dependent. Coordinates that
+annihilate every summand give a vacuous bucket. This
+screen concerns precommitted exact linear buckets and
+lists, not adaptive predicates using the observed weights.
+Bit-level or determinant-aware filtrations are outside it.
+The compact zero test still does not identify one of
+`binom(K,m)=p^(g+o(1))` subsets or certify an empty target
+in `p^o(1)` total work. The remaining
 lead is an algorithm for the Boolean weight-`m` equation
 
 `det(sum_i xi_i*omega_i*e_i*e_i^T)=0,
