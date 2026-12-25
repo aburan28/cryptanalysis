@@ -1646,6 +1646,33 @@ have further structured rank anomalies. A useful canonical-
 circuit algorithm must exploit that coordinate structure or
 an oracle richer than generic subset ranks. [pcc:unverified]
 
+The **Schur-square dimension of a shortened dual code** gives
+no earlier signal in the large-base schedule. Shorten the
+dual evaluation code at any `t` sampled points `S` and then
+puncture those positions. Up to nonzero coordinate scalings,
+the resulting code evaluates `H^0(H(-S))` on the other
+`K-t` points. For `t<=k-3`, its line-bundle degree is
+`k+2g-2-t>=2g+1`. The normal-generation theorem for a
+line bundle of degree at least `2g+1` makes
+`Sym^2 H^0(H(-S)) -> H^0(2H(-2S))` surjective.
+If `K-t>2*deg(H(-S))`, as in the schedules with `K/k->infinity`,
+evaluation of that square space is injective. The Schur
+square therefore has dimension exactly
+
+`h^0(2H(-2S))=2k+3g-3-2t`,
+
+independent of **which** points were shortened, including
+points of a hidden canonical circuit. A locator based only
+on these dimensions must get within two shortening steps
+of the critical `k`-set before it can see a deviation.
+Normal generation gives the same conclusion for every
+Schur power `a>=2` satisfying
+`a*deg(H(-S))<K-t`: its dimension is
+`a*(k+2g-2-t)-g+1`, again independent of `S`.
+The field entries and more refined invariants may still
+carry information; this is not an AG-code decoding lower
+bound. [pcc:unverified]
+
 Two standard AG-code/subset-sum searches do not exploit that defect
 enough. First, choose `n=m-g` sampled positions uniformly and solve
 for a section vanishing there. On the unique-witness event, this
@@ -3415,6 +3442,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Schur-square compression and cross-point tensor screen | None | Section multiplication rank, evaluation injectivity, polar bilinear argument, and any compact operator for the high Hasse tensors |
 | Dual canonical-circuit criterion for target representations | None | AG-code residue/evaluation duality, Riemann--Roch rank at degrees `2g-1` and `2g-2`, and any fast no-circuit detector |
 | Adaptive planted rank-oracle circuit screen | None | Formal planted-matroid rank model, transcript independence before first hit, and query union bound |
+| Shortened-dual Schur-square dimension screen | None | AG-code shortening identification, normal generation above degree `2g`, and evaluation injectivity after squaring |
 | Growing-degree completed-fiber supply and branch-versus-subset tradeoff | None | Uniform character/Cauchy estimate with growing degree, effective fiber sampling/factoring, and a joint solver across slot choices |
 | Universal low factorial moments | None | Section--subset incidence double count, Riemann--Roch dimensions, and top-moment witness identity |
 | Nonnegative factorial-tilt sampler screen | None | Universal moments, monotone ratio, Riemann--Roch lower bound, and operational section sampling |
