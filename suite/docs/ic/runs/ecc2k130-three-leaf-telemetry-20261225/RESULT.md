@@ -82,3 +82,21 @@ answers and full parity checking before any accepted model. Freeze its
 controls and ordinary panel separately before implementation. No matched
 signed-Frobenius rho speedup, public-target scalar or `p^{o(1)}` oracle
 follows from this diagnostic run. [pcc:unverified]
+
+## Repository checks
+
+The Rust 1.88 release [ca-icx build](ca-icx-build.receipt.json) passed
+after the experiment in 334.755 s wall, 884.234 s child user, 29.807 s
+child system and 4,035,284 KB peak RSS. Its receipt SHA-256 is
+`5a4b450249389d8f6fedef9c803edc3a9f1be453bad7fdf92db9f40be1141269`.
+The required [whole-suite Clippy](clippy.receipt.json) exited 101 after
+99.887 s on 167 existing library diagnostics; none referred to the
+changed SAT or three-leaf modules, and lint stopped before checking the
+example. The complete log remains under `.resume/three-leaf-telemetry-qa/`
+with SHA-256
+`c0ef27bad9803b85e2c69a17871422ca05da2b781a59888a8cf2b44657075b2e`.
+Its receipt SHA-256 is
+`ad36a9a72f41fd18129c9d8f35afb2dc2f3014c4b1e2b9cd1deed955bc27eef7`.
+The research and artifact prepush gates passed. These checks add 434.642 s
+wall and 1,778 committed bytes to the costs above; they do not change
+the frozen target outcome. [pcc:unverified]
