@@ -7,7 +7,7 @@ local, untracked path `/tmp/klepto_fulltranscript_output_20261225.json`.
 The runner printed SHA-256
 `3fbe7992d9fb0060ae211dfa2463d3fd6ded800685bbd3f6e689c61a3129634a`;
 an independent `shasum -a 256` invocation on that file returned the same
-root. The planting seed remains withheld. This commit freezes the root
+root. At this root-freeze commit, the planting seed was withheld. It freezes the root
 before reveal; no population, timing, stealth, exclusivity, or SETUP claim
 is made `[pcc:unverified]`.
 
@@ -51,3 +51,26 @@ per arm) and rejected one deliberately corrupted signature. This is an
 independent backend check of ECDSA signature validity, not of Elligator
 inversion, DH agreement, GF(2) recovery, timing, or owner-known-key stealth
 `[pcc:unverified]`.
+
+## State exposure and trial-count limits
+
+The evaluator creates the signing scalar `d`, holder scalar `a`, ephemeral
+scalar `e`, and selector key `K` inside one process. Its wrong-holder check
+tests only one independent scalar against this fixed transcript. It does
+not model a device owner inspecting code or memory after signing, and it
+does not establish Young–Yung asymmetric exclusivity or survival under
+reverse engineering. In this simulator, an observer with process-state
+access can read `d` directly. A split signer/holder implementation and a
+stated owner observation game are required before making either claim
+`[pcc:unverified]`.
+
+The candidate consumed 662 nonce candidates for 150 accepted signatures.
+The honest arm did not record its nonce-candidate count, so 662 cannot be
+treated as a measured timing ratio. If exact candidate counts were exposed,
+the selector would give a structural distinguisher: in an idealized
+independent two-bit rejection model, one acceptance takes a geometric
+number of trials with success probability 1/4, whereas an honest signer
+without that rejection takes one valid-nonce trial. The total candidate
+count in this one replay is an internal ledger, not an observable in the
+frozen augmented response schema. No wall-clock, cache, power, or
+constant-time cover implementation was measured `[pcc:unverified]`.
