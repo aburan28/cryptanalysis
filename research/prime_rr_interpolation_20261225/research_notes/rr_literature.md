@@ -20,7 +20,7 @@ No. For six factor-base summands of a coordinate-only target (Q), prescribe (Q) 
 
 ### Gaps
 
-- These sources do not prove a lower bound for every possible adaptive (L(7O)) coefficient search. They only identify the fixed-interpolation form as group addition and the earlier tested family.
+- These sources do not prove a lower bound for every possible adaptive (L(7O)) coefficient search. They only identify the fixed-interpolation form as group addition and the earlier tested family. [pcc:unverified]
 
 ## What is the exact yield and cost obstruction for this fixed form?
 
@@ -31,7 +31,7 @@ For an (r)-element prime subgroup and factor base of (B) full points, one fixed 
 ### Cited Findings
 
 - The laboratory's L1 protocol states the factor-base yield identity (\mathbb E[\#\text{decompositions of a uniform target}]=\#\text{multisets}/|G|), independent of a principal-divisor presentation. — [Cryptanalysis L1 protocol](https://github.com/isogeny-labs/cryptanalysis/blob/main/research/relation_leads_20261202/PROTOCOL.md)
-- Semaev's original prime-field proposal makes a faster-than-rho result conditional on an algorithm that solves bounded multivariate equations efficiently; it does not provide that algorithm. — [Semaev, 2004](https://eprint.iacr.org/2004/031.pdf)
+- Semaev's original prime-field proposal makes a faster-than-rho result conditional on an algorithm that solves bounded multivariate equations efficiently; it does not provide that algorithm. — [Semaev, 2004](https://eprint.iacr.org/2004/031.pdf) [pcc:unverified]
 - Diem explicitly distinguishes the known extension-field decomposition method from Semaev's prime-field bounded-coordinate proposal, for which he reports no efficient general solver. — [Diem, *On the discrete logarithm problem in elliptic curves*, pp. 3–4](https://www.math.uni-leipzig.de/~diem/preprints/ind-cal-ell-curves.pdf#page=4)
 
 ### Inferences
@@ -53,7 +53,7 @@ Riemann–Roch supplies the divisor identity, while Semaev and later polynomial 
 
 - Diem's factor-base decomposition proof is for (E(\mathbb F_{q^n})), with (n) summands and a degree-two map to (\mathbb P^1(\mathbb F_q)); he uses Weil restriction in the proof. Its extension-field regime does not instantiate a prime-field (n=1) six-summand oracle. — [Diem, pp. 3–4](https://www.math.uni-leipzig.de/~diem/preprints/ind-cal-ell-curves.pdf#page=4)
 - Semaev summation polynomials are x-only: vanishing means there exist sign choices of points over an algebraic closure whose sum is zero. A full-point relation over (\mathbb F_p) therefore needs rational root and sign recovery plus direct verification. — [Diem, p. 4](https://www.math.uni-leipzig.de/~diem/preprints/ind-cal-ell-curves.pdf#page=4); [Semaev, 2004](https://eprint.iacr.org/2004/031.pdf)
-- Petit et al. describe the ordinary factor-base relation collection (aP+bQ+\sum e_iP_i=0), then linear algebra. Their prime-field improvement discusses special smooth-(p-1) or isogeny variants and explicitly leaves preprocessing and Gröbner cost outside part of the analysis. — [Petit et al., PKC 2016, §§2–3](https://christophe.petit.web.ulb.be/files/16PKC_primeECDLP.pdf)
+- Petit et al. describe the ordinary factor-base relation collection (aP+bQ+\sum e_iP_i=0), then linear algebra. Their prime-field improvement discusses special smooth-(p-1) or isogeny variants and explicitly leaves preprocessing and Gröbner cost outside part of the analysis. — [Petit et al., PKC 2016, §§2–3](https://christophe.petit.web.ulb.be/files/16PKC_primeECDLP.pdf) [pcc:unverified]
 
 ### Inferences
 
