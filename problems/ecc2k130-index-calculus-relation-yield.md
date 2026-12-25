@@ -4,7 +4,7 @@
 - **Kind:** empirical bottleneck and implementation gap
 - **Affected work:** [fixed-parameter workflow](../suite/docs/ic/FIXED_PARAMETERS.md), [exact parameter profile](../suite/docs/ic/params/ecc2k130-fixed.json), [cold full-rank control](../experiments/ecc2k130-cold-fullrank-20261006/RESULT.md), [PR #1758](https://github.com/isogeny-labs/cryptanalysis/pull/1758)
 - **Next action owner:** ECC2K-130 index-calculus research
-- **Last updated:** 2026-11-18
+- **Last updated:** 2026-12-25
 
 ## Problem
 
@@ -160,6 +160,15 @@ as `Q = kP` on the exact curve.
   and rank remained zero under the cap. This closes the bounded SAT
   reduction as a viable relation source under that budget, without a
   noncoverage or asymptotic conclusion. [pcc:unverified]
+- **Dual-endpoint six-source pullback:** Exact group-root clauses replaced the
+  first and last S3 gadgets, reducing the constructed circuit to 130,601
+  variables, 369,417 clauses and 6,510 XOR rows. Rootless, sparse guard,
+  constructed witness, signed-row replay and altered-target controls passed.
+  All eight prospectively frozen coordinate-only [ordinary branch queries](../suite/docs/ic/runs/ecc2k130-dual-endpoint-20261225/RESULT.md)
+  timed out at 35 seconds without a solver verdict or model. The new relation
+  count and rank are zero. This is a solver/resource obstruction under that
+  cap, not evidence that the target has no six-point decomposition or that
+  the factor base is unsuitable. [pcc:unverified]
 - **Karatsuba product resource gate:** An optional exact GF(2^131) Boolean
   product uses 2,699 coefficient ANDs instead of 17,161, and passed four
   true-product SAT / flipped-output UNSAT pairs. The standalone gadget
