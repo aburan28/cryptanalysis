@@ -1,0 +1,14 @@
+ZEROANCHOR	T_00 T_03
+J0	nz=136	T_22 T_33	[]
+J0	nz=136	T_22 T_12	[]
+ZEROANCHOR	T_01 T_02
+ZEROANCHOR	T_02 T_23
+J0	nz=136	T_00 T_11 T_23	[]
+PROGRESS 100 1613s {(False, 136): 78, (False, 135): 10, (False, 134): 6, 'ZEROANCHOR': 3, (True, 136): 3}
+ZEROANCHOR	T_00 T_02 T_23
+J0	nz=136	T_22 T_33 Dshear02	[]
+J0	nz=136	T_22 T_33 Dshear03	[]
+J0	nz=136	T_22 T_33 Dshear12	[]
+J0	nz=136	T_22 T_33 Dshear13	[]
+ZEROANCHOR	T_22 T_02 T_03
+PROGRESS 200 3159s {(False, 136): 162, (False, 135): 18, (False, 134): 8, 'ZEROANCHOR': 5, (True, 136): 7}

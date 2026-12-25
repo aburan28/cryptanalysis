@@ -1,0 +1,8 @@
+  three-point    g=3   failed: budget exhausted: no three-point instance with a subgroup in range
+  three-point    g=5   p=89 N=18 bits  B=1 |FB|=90 walk  trials=10946 verified=true (128.82s)
+Sweep: 2 cell(s) run, 1 verified, 0 skipped, 1 failed in 130.1s; all verified: false
+Report saved: three.json
+
+real	2m10.266s
+user	2m9.049s
+sys	0m0.340s

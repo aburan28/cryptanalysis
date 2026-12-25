@@ -1,0 +1,134 @@
+{
+  "branch": "claude/hec-explicit-add-20261208",
+  "closed_utc": "2026-12-09T02:06:05+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "suite/docs/highgenus/evidence/hec-explicitadd-20261208/explicitadd_ab.sh",
+        "/tmp/claude-0/s/724041149521/scratchpad/measured"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-09T00:39:32+00:00",
+      "wall_s": 4714.067
+    }
+  ],
+  "commit": "4e50ed7d8137f746585dc549444e491d3238d7a6",
+  "commit_dirty": false,
+  "created_utc": "2026-12-09T00:39:16+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261209-hec-explicitadd"
+  ],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39"
+  },
+  "id": "20261209T0039Z-hec-explicitadd",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "total_fieldmul_ratio_f14_nb52",
+      "note": "explicit/Cantor counted field muls, median of 3 seeds, deterministic (A/A=1.000000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.954,
+        0.956
+      ],
+      "unit": "ratio",
+      "value": 0.955
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "relation_mul_ratio_f14_nb52",
+      "note": "relation-collection field muls explicit/Cantor",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.949
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "endtoend_wall_ratio_f14_nb52",
+      "note": "end-to-end seconds explicit/Cantor; within A/A noise band (median 7%, p90 11%, max 17%)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.904,
+        0.921
+      ],
+      "unit": "ratio",
+      "value": 0.914
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "ic_inv_ratio_f14_nb52",
+      "note": "counted IC inversions explicit/Cantor; partly inv(1) accounting per owner caveat",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.662
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "total_vs_matched_rho_f14_nb52",
+      "note": "IC total ops / matched-rho model predicted cost; distance remaining (lever does not address rho gap)",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.031
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "fallback_rate_nb52",
+      "note": "Cantor-fallback additions / total additions, explicit arm",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0004
+    }
+  ],
+  "problem": "hec-g3-explicit-add-ab",
+  "raw": [
+    {
+      "bytes": 24836,
+      "path": "suite/docs/highgenus/evidence/hec-explicitadd-20261208/raw.tar.xz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e7/e7343c01504c69b4a5fe6a96a1d8f3f6ddc7b7ecb804a8cb08c7b25bfb2cba09",
+      "sha256": "e7343c01504c69b4a5fe6a96a1d8f3f6ddc7b7ecb804a8cb08c7b25bfb2cba09",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "suite/docs/highgenus/evidence/hec-explicitadd-20261208/hec-explicitadd-20261208.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "hec-explicitadd",
+  "status": "measured",
+  "summary": "Explicit genus-3 add/double behind --explicit-add: identical to Cantor on >=1e5 pairs + all special cases; substantive E0 holds all arms (frozen P1 False only via planner coeff plan.predicted.c_j); deterministic 4.5-8% counted-field-mul reduction on f14 IC runs (less on f2, none on rho walk); S32 0.70-0.81 partly inv(1) accounting; end-to-end wall within A/A noise band (median 7%, p90 11%); fallback 0.0004. Verified measured improvement over baseline group law; does not close rho gap.",
+  "validation": null
+}
