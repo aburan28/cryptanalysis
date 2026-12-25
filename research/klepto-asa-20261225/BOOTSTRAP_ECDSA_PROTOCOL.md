@@ -5,6 +5,11 @@ This is a planted correctness and detection-screen control for the
 388 low-S secp256k1 ECDSA signatures on one fixed message: 248 bootstrap
 signatures followed by 140 payload signatures. Both honest and candidate
 arms have the same counts and public key. No auxiliary point is emitted.
+The decoder assumes an intact chronological stream and knows that positions
+`0..247` are bootstrap and `248..387` are payload. The two arrays in the
+research JSON represent that fixed temporal boundary, not a stage tag in
+an ECDSA signature. Recovery from an unordered, unlabelled multiset is a
+separate requirement `[pcc:unverified]`.
 The fixed hidden planting seed has SHA-256 commitment
 `b6b7da3e6bd0fc049d34f6a3842feb79c46ab7b3080aff29923227a05dc8d1c6`.
 It is held in `/tmp/klepto_signature_bootstrap_seed_20261225.hex` until the

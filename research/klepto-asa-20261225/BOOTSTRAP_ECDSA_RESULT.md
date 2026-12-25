@@ -42,9 +42,12 @@ in `/tmp/klepto_signature_bootstrap_output_20261225.json`; the committed
 root, seed, and source permit exact regeneration, but do not satisfy the
 repository's artifact-store receipt requirement `[pcc:unverified]`.
 
-**Scope:** this establishes a planted *signature-only recovery mechanism*
-under one fixed seed and fixed public key. It closes the earlier missing-`E`
-transport gap for this synthetic API. It does not establish Young–Yung
+**Scope:** this establishes a planted *signature-only, chronologically
+framed recovery mechanism* under one fixed seed and fixed public key. It
+supplies `E` through this synthetic ordered stream. The [unordered
+audit](BOOTSTRAP_UNORDERED_RESULT.md) shows that the present decoder fails
+after a full unlabelled shuffle, although shuffling within each known stage
+preserves recovery. It does not establish Young–Yung
 SETUP, BPR14 stealth, asymmetric exclusivity, natural-signer applicability,
 constant-time behavior, saved-state reset survival, or any parameter/curve
 backdoor. The public `E` equations and nonce-selection timing need separate
